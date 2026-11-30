@@ -18,7 +18,7 @@ What was found in the code:
 2. **A fairer net.** Three seconds of warm-up are let pass at the start and after every change of place. A slow window (a median under 30 frames a second over four seconds of play) first takes one notch off the drawing size. Only with no notch left, or a size set by hand, and two slow windows running, does an Auto 3D view go back to Classic. Twenty seconds of smooth play settles the renderer; the size goes on easing for as long as it is on Auto.
 3. **A verdict the old net stored is tried once more.** A stored "Classic, settled" that does not carry the new net's mark is read as Auto, not settled. A player who chose Classic by hand after the old net had settled is put back to Auto once by this; choosing Classic again keeps it.
 4. **The first-launch net** asks R3D for a smaller picture before it eases a preset, and no longer sends it to Classic. Leaving 3D is R3D's own net's last resort, at Medium. Its warm-up is three seconds.
-5. **Far-off people step less often** (`js/game.js`, the owner's pick). A wanderer, a Hollow on its round or a foe at rest more than sixteen tiles from every traveller (the co-op figure counts) takes its steps fifteen times a second, each with all the time that has passed, so its clocks and the ground it covers are the same. Anyone near, and any foe roused, stunned or looking into a noise, steps every time. What is owed is kept beside the entity, never on it. No new draw on `Math.random`.
+5. **Far-off people step less often** (`js/game.js`, the owner's pick). A wanderer, a Hollow on its round or a foe at rest more than sixteen tiles from every traveller (the co-op figure counts) takes its steps fifteen times a second, each with all the time that has passed, so its clocks and the ground it covers are the same. Anyone near, and any foe roused, stunned or looking into a noise, steps every time. What is owed is kept beside the entity, never on it, and begins afresh on each change of place; each one's turn is set by where it stands when first seen far off, not by its place in the list, so two games that load the same place step their people alike. A hidden co-op figure is not a traveller. No new draw on `Math.random`.
 6. **The roads' spot search** (`js/roads86.js`). The owner's other pick was building a map when it is first entered. The build was profiled first: one file took between a quarter and a third of it, looking for ten spots along each of eight roads by asking every door and every person about every tile. It now marks the ground near doors and people once and reads the walk in the order it was made, and finds the very same spots.
 7. **The Performance overlay** (Options, or F10) has a new first line: which view is drawing, at what size, and what the world's step costs a frame. Those three numbers say whether a slow machine is short of processor or of graphics chip.
 
@@ -47,6 +47,18 @@ What was found in the code:
 - `test/calendar11.test.js`: the overlay's new line.
 - `test/max20.test.js` 9 of 9 with the longer warm-up.
 - French for the Options row and the overlay line in `tools/i18n/p21b-size.tsv`.
+
+## 4b. Pictures
+
+Taken at the phone's screen size on the build machine (no graphics chip: its frame rate there means nothing).
+
+![The 3D view on the automatic size, with the overlay](../../screenshots/opt2-phone-auto.jpg)
+
+![The smallest size the ladder goes to](../../screenshots/opt2-phone-smallest.jpg)
+
+![The Options row](../../screenshots/opt2-options.jpg)
+
+The overlay's last line, "JS heap", is the browser's own rough figure and is not to be trusted to the megabyte (it read 242 MB in these pictures while the measured heap was 47 MB, with the pictures and maps on top of that). Measured properly on 30 Nov: the game's own heap is 40 MB in play in the Classic view and 47 MB in the 3D view, after 16 MB at the title; pictures, maps and textures add 50 MB and more as the moving paintings' store fills (up to about 70 MB of its own). Between 100 and 200 MB in play, all told; not what slows a phone with 8 GB.
 
 ## 5. For the owner's phone
 

@@ -571,6 +571,12 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 **The optimisation, part two: the graphics chip (29 Nov).** The True 3D view draws with the graphics chip; the Classic view paints every pixel on one processor core. A safety net was sending phones and laptops to Classic for good after four slow seconds at the start of play. Now the warm-up is let pass, a slow stretch first makes the 3D picture smaller (Options has a new row, "3D drawing size"), a phone begins at a small picture as phone games do, and a machine parked in Classic is tried once more. The Performance overlay says which view is drawing, at what size, and what the world's step costs. Far-off people step less often, and the world builds a fifth quicker. The record is `story/Game Layer/Optimisation of 29 Nov 2026, part two - the graphics chip.md`.
 
+| The 3D view at a phone's screen size, on the automatic drawing size, with the overlay's new first line | The smallest size the ladder goes to (517 by 242) |
+|---|---|
+| ![The 3D view at a phone's size](screenshots/opt2-phone-auto.jpg) | ![The smallest drawing size](screenshots/opt2-phone-smallest.jpg) |
+
+![The Options row for the 3D drawing size](screenshots/opt2-options.jpg)
+
 | Scene (classic view, Low, processor slowed four times) | Frames a second before | after |
 | --- | --- | --- |
 | Oakhaven street | 7 | 14 (20 to 24 once settled) |
