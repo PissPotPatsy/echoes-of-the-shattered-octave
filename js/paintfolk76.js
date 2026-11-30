@@ -416,6 +416,9 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
       if (n >= 2) { d[y * w + x] = ((255 << 24) | (((b / n) | 0) << 16) | (((g / n) | 0) << 8) | ((r / n) | 0)) >>> 0; if (em && e >= 2) em[y * w + x] = 1; } }
     return (s._half = { w, h, data: d, emit: em, _mask: em, hs: s.hs, cx: s.cx, paintfolk: true });
   };
+  // in view: within two and a half cells, or ahead of the traveller and within sixty degrees of the middle of the view
+  // (the view itself is about thirty-three degrees each side; the rest is room to turn)
+  const seen = (e, cam) => { const dx = e.x - cam.x, dy = e.y - cam.y, d2 = dx * dx + dy * dy; if (d2 < 6.25) return true; const f = dx * Math.cos(cam.dir) + dy * Math.sin(cam.dir); return f > 0 && f * f > d2 * 0.25; };
   animDirectionalSprite = function (e) {
     // the old chooser always runs first: whatever it does each frame (the game's random numbers it draws, the state it
     // keeps on the figure) happens exactly as it did before this module, whether or not a painting is ready to move
@@ -426,7 +429,15 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
         if (T !== tick) { tick = T; made = 0; }
         const key = e.sprite + '|' + q.anim + '|' + (((q.f % PAINTFOLK.COUNT[q.anim]) + PAINTFOLK.COUNT[q.anim]) % PAINTFOLK.COUNT[q.anim]) + '|' + q.octant;
         let s = PAINTFOLK.cache.get(key);
-        if (!s) { if (made < 2 || !e._pk) { s = PAINTFOLK.frame(e.sprite, q.anim, q.f, q.octant); made++; } else s = e._pk; }   // at most two new pictures a frame: no hitching
+        // (29 Nov 2026, the optimisation) A new picture is painted only for someone in view, and never more than two in
+        // a frame (one when frames are already slow). It used to be painted for everyone within fog distance, behind
+        // the traveller too, and for anyone with no picture yet however many that was: a town needs some 1,700
+        // pictures against a store of 220 to 420, so two were repainted every frame for ever, a third of all the
+        // processor's time in Oakhaven. Someone out of view, or over the frame's allowance, keeps the last picture
+        // they had (or stands as the painting) until their turn.
+        if (s) { if (PAINTFOLK.cache.size > 150) { PAINTFOLK.cache.delete(key); PAINTFOLK.cache.set(key, s); } }   // a picture in use is the last to be dropped
+        else if (made < (typeof ANIM !== 'undefined' && ANIM.dt > 0.05 ? 1 : 2) && seen(e, cam)) { s = PAINTFOLK.frame(e.sprite, q.anim, q.f, q.octant); made++; }
+        else s = e._pk;
         if (s) {
           e._pk = s; e.animSX = 1; e.animSY = 1; e.animSkew = 0; e.animLift = 0;
           const dist = Math.hypot(e.x - cam.x, e.y - cam.y), onScreen = 150 * (Engine.getScale ? Engine.getScale() : 1) / Math.max(0.2, dist) * (e.scale || 1) * s.hs;

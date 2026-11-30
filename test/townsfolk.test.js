@@ -307,6 +307,24 @@ async function boot(browser) {
       return { animOffUs: +(off * 1000).toFixed(2), animOnUs: +(on * 1000).toFixed(2), extraUs: +((on - off) * 1000).toFixed(2), applyTickUs: +(t[20] * 1000).toFixed(2) };
     });
     console.log('frame cost (median, microseconds per call):', JSON.stringify(cost));
+    // (29 Nov 2026, the optimisation) a tick looks only at the people who have routines. It used to walk every entity of
+    // every map, sixty times a second: a twentieth of all the processor's time on a slow machine.
+    const walk = await page.evaluate(() => {
+      const big = Object.keys(G.maps).filter((id) => !TOWNSFOLK.ROSTER.some((r) => r.map === id) && id !== 'tavern').sort((a, b) => G.maps[b].entities.length - G.maps[a].entities.length)[0];
+      const real = G.maps[big].entities; let reads = 0;
+      G.maps[big].entities = new Proxy(real, { get(t, k, r) { if (k === Symbol.iterator || k === 'length' || /^\d+$/.test(String(k))) reads++; return Reflect.get(t, k, r); } });
+      try { for (let i = 0; i < 10; i++) TOWNSFOLK.apply(false, 0.016); } finally { G.maps[big].entities = real; }
+      // and the routines still turn: at night the people who work by day are off the street, and back by day
+      const on0 = GFX.routines; GFX.routines = true; const marked = []; for (const id in G.maps) for (const e of G.maps[id].entities) if (e._tf) marked.push(e);
+      G.tod = 12 / 24; TOWNSFOLK.apply(true); const day = marked.filter((e) => !e.hidden).length; G.tod = 3 / 24; TOWNSFOLK.apply(true); const forced = marked.filter((e) => !e.hidden).length;
+      G.tod = 12 / 24; for (let i = 0; i < 700; i++) TOWNSFOLK.apply(false, 0.016); const ticked = marked.filter((e) => !e.hidden).length;
+      GFX.routines = on0; TOWNSFOLK.apply(true);
+      return { big, ents: real.length, reads, marked: marked.length, day, forced, ticked };
+    });
+    console.log('routine tick:', JSON.stringify(walk));
+    assert.ok(walk.reads === 0, 'a tick walked a map with nobody on the roster (' + walk.reads + ' reads of ' + walk.big + ')');
+    assert.ok(walk.marked > 5 && walk.day > walk.forced && walk.ticked === walk.day, 'the routines still turn by tick as by a cut ' + JSON.stringify(walk));
+    console.log('PASS a tick looks only at the people who have routines, and the routines still turn');
     assert.deepEqual(errors, [], 'no browser runtime errors');
     console.log('PASS no page errors');
   } finally { await browser.close(); }
