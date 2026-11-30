@@ -28,6 +28,13 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
     await page.waitForTimeout(400);
 
     ok(await page.evaluate(() => GFX.moodPortraits === true && !('moodPortraits' in GFX.FX)), 'switch GFX.moodPortraits defaults on and is not in GFX.FX');
+    // (29 Nov 2026, the optimisation) the mood faces are made when a person is first spoken to, not all at start-up: making
+    // some two hundred of them took a sixth of the whole loading time, on the very frames the game was trying to start in
+    await page.waitForTimeout(2500);
+    const early = await page.evaluate(() => Object.keys(PORTRAITS.MAJOR).filter((id) => PORTRAITS.MOODS.some((m) => PORTRAITS.variant(id, m))).length);
+    ok(early === 0, 'no mood face is made before anyone is spoken to (' + early + ' people had theirs three seconds into play)');
+    const lazy = await page.evaluate(async () => { const id = Object.keys(PORTRAITS.MAJOR)[0]; await PORTRAITS.ensure(id); return PORTRAITS.MOODS.every((m) => /^data:image\//.test(PORTRAITS.variant(id, m) || '')); });
+    ok(lazy, 'and a person\'s mood faces are made the moment they are asked for');
     await page.evaluate(() => PORTRAITS.ready());
 
     // ---- 1. the list and the variants ----

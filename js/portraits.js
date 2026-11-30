@@ -329,10 +329,10 @@ const PORTRAITS = (function () {
     // A short settle when the face changes; skipped entirely under reduced motion (checked at swap time).
     st.textContent = '@keyframes pt-settle { from { opacity: .55; } to { opacity: 1; } } .dlg .port img.pt-swap { animation: pt-settle .3s ease-out; }';
     document.head.appendChild(st);
-    // Warm the cache one portrait per idle slot so the first mood change is instant.
-    const ids = Object.keys(MAJOR);
-    const next = () => { const id = ids.shift(); if (!id) return; ensure(id).then(() => setTimeout(next, 30)); };
-    setTimeout(next, 800);
+    // (29 Nov 2026, the optimisation) The mood faces used to be made for everyone at start-up, one person every thirty
+    // milliseconds from 0.8 s after this file loaded: some two hundred pictures, a sixth of the whole loading time, on
+    // the very frames the game was starting in. They are made when a person is first spoken to instead: apply() asks
+    // ensure() for them and swaps the face in when they are ready (a few milliseconds, once for each person).
   }
 
   return { MOODS, MAJOR, FACES, pick, variant, ensure, ready, label, apply, has: id => has(MAJOR, id) };

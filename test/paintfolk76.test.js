@@ -73,6 +73,12 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     { const c = Engine.cam, fx = Math.cos(c.dir), fy = Math.sin(c.dir), count = (dist) => { const p = { kind: 'npc', sprite: 'townsman', x: c.x + fx * dist, y: c.y + fy * dist, scale: 1, facing: 0.3 }; PAINTFOLK.cache.clear();
         for (let k = 0; k < 400; k++) { ANIM.T += 0.02; animDirectionalSprite(p); } return Array.from(PAINTFOLK.cache.keys()).filter((k) => k.startsWith('townsman|idle|')).length; };
       out.farIdle = count(12); out.nearIdle = count(4); }
+    // when frames are already slow (under twenty a second) the pictures wait their turn: one new one every third
+    // frame, so painting them cannot be what keeps the frames slow
+    { const c = Engine.cam, fx = Math.cos(c.dir), fy = Math.sin(c.dir), dt0 = ANIM.dt; PAINTFOLK.cache.clear(); ANIM.T += 1;
+      const crowd = []; for (let i = 0; i < 12; i++) crowd.push({ kind: 'npc', sprite: 'townswoman', x: c.x + fx * (3 + i * 0.3), y: c.y + fy * (3 + i * 0.3), scale: 1, facing: i * 0.8 });
+      ANIM.dt = 0.1; for (let k = 0; k < 9; k++) { ANIM.T += 0.0001; for (const p of crowd) animDirectionalSprite(p); } out.slowNine = PAINTFOLK.cache.size;
+      ANIM.dt = 0.016; PAINTFOLK.cache.clear(); for (let k = 0; k < 9; k++) { ANIM.T += 0.0001; for (const p of crowd) animDirectionalSprite(p); } out.quickNine = PAINTFOLK.cache.size; ANIM.dt = dt0; }
     out.switches = GFX.ART.includes('paintfolk') && GFX.pixelfolk === false;
     return out;
   });
@@ -100,6 +106,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   check(r.unseen.nb === 0 && r.unseen.ns === 0 && r.unseen.nf === 1 && r.unseen.behindStill && r.unseen.frontMoves, 'a new picture is painted only for someone in view: none for a person behind the traveller or out to the side, one for a person ahead (' + JSON.stringify(r.unseen) + ')');
   check(r.burst <= 2 && r.caughtUp, 'never more than two new pictures in a frame, however many people have none yet; over the next frames everyone gets theirs (' + r.burst + ' in the first frame)');
   check(r.farIdle === 1 && r.nearIdle >= 4, 'far off, a standing person keeps to one picture; near, they breathe through them all (' + r.farIdle + ' far, ' + r.nearIdle + ' near)');
+  check(r.slowNine === 3 && r.quickNine >= 8, 'when frames are slow, one new picture every third frame; when they are quick, two a frame (' + r.slowNine + ' and ' + r.quickNine + ' in nine frames)');
   check(r.switches, 'Moving paintings is an art switch, on by default; the drawn pixel figures are off by default');
   check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));
   await browser.close();
