@@ -2271,6 +2271,23 @@ const HUD_BTNS = [
 function hudClick(x, y) { for (const b of HUD_BTNS) if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) { Audio_.sfx.ui(); b.f(); return; } }
 
 // ---------------------------------------------------------------- update
+// Far-off people step less often (the optimisation of 29 Nov 2026). A wanderer, a Hollow on its round or a foe at rest
+// more than sixteen tiles from every traveller takes its steps fifteen times a second, each with all the time that has
+// passed since its last, so its clocks and the ground it covers come out the same. Anyone near steps every time; so does
+// a foe that is roused, stunned or looking into a noise. What is owed is kept beside the entity, never on it (saves and
+// the co-op wire see nothing new), and each one's turn is set by its place in the list, so the work is spread evenly.
+const FAR_D2 = 16 * 16, FAR_STEP = 1 / 15, farOwed = new WeakMap(), NO_FIGS = [];
+function farFigures(ents) { let out = NO_FIGS; for (let i = 0; i < ents.length; i++) { const e = ents[i]; if (e && e.p19fig) { if (out === NO_FIGS) out = []; out.push(e); } } return out; }
+function farTime(e, i, dt, c, figs) {
+  if (e.kind === 'enemy') { if (e.stun > 0 || !(e.dead || e.hidden || e.state === 'idle' || e.state === 'passive')) return farPaid(e, dt); }
+  else if (!(e.wander && (e.kind === 'npc' || e.kind === 'deco')) && !(e.loop && e.kind === 'npc')) return dt;
+  const dx = e.x - c.x, dy = e.y - c.y; if (!(dx * dx + dy * dy > FAR_D2)) return farPaid(e, dt);
+  for (let k = 0; k < figs.length; k++) { const fx = e.x - figs[k].x, fy = e.y - figs[k].y; if (!(fx * fx + fy * fy > FAR_D2)) return farPaid(e, dt); }
+  let o = farOwed.get(e); if (!o) farOwed.set(e, o = { owed: 0, due: FAR_STEP * (((i * 7) & 3) + 1) / 4 });
+  o.owed += dt; o.due -= dt; if (o.due > 1e-9) return 0;
+  const t = o.owed; o.owed = 0; o.due = FAR_STEP; return t;
+}
+function farPaid(e, dt) { const o = farOwed.get(e); if (!o) return dt; farOwed.delete(e); return dt + o.owed; }
 function update(dt) {
   G.time += dt;
   if (G.state !== 'play') return;
@@ -2361,9 +2378,11 @@ function update(dt) {
   tickDistractions(dt);
   tickBodies(dt);
   if (G.dragBody && moving) addNoise(dt * 1.5);
-  // entities
+  // entities. Far-off people step less often (see farTime): `dt` below is each one's own time
+  const stepDt = dt, figs = farFigures(G.ents); let entI = -1;
   for (const e of G.ents) {
-    varyNpcHeight(e);
+    varyNpcHeight(e); entI++;
+    const dt = farTime(e, entI, stepDt, c, figs); if (dt === 0) continue;
     if (e.kind === 'enemy') enemyUpdate(e, dt);
     else if ((e.kind === 'npc' && e.wander) || (e.kind === 'deco' && e.wander)) {
       e.wanderT -= dt; if (e.wanderT <= 0) { e.wanderT = rnd(2, 6); e.dir = rnd(0, 6.28); e.moving = Math.random() < 0.6; }
