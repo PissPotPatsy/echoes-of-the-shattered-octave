@@ -2469,6 +2469,10 @@ Record: `story/Game Layer/Phase 124d - Faces of their own, the next six.md` (eve
 - **Invented (the game's own):** the looks of Perpetua Lisle, Marrit Pell, Brenna Loft and Dunna Sedge, and the name and face of Orrin Pale. None is described in the books.
 - **Made with:** the owner's Hugging Face account, the Space `mcp-tools/Z-Image-Turbo`; about nine pictures a day on the free account.
 
+#### The optimisation of 29 Nov (built, 29 Nov)
+Record: `story/Game Layer/Optimisation of 29 Nov 2026.md`. The owner: "run a deep game wide optimization. It barely runs on my laptop and my phone". No lore is touched. **Built:** a repeatable speed measurement (`tools/dev/speed.js`); the moving paintings paint a new picture only for someone in view, two a frame at most, and fewer for far-off figures; a slow frame steps the world in thirtieths of a second instead of sixtieths (the same seconds pass); the townsfolk's routines, the gear's set count and the collision check stop walking or listing everything; the mood faces are made when a person is first spoken to. About twice the frames a second on a slowed machine, and a fifth off the load.
+- **The one change to how the game runs:** on a frame slower than a twenty-fourth of a second the world's steps are twice as long and half as many. Quick frames are untouched.
+
 #### Phase 124f: faces of their own, the next six (built, 29 Nov)
 Record: `story/Game Layer/Phase 124f - Faces of their own, the next six.md`. Painted portraits for Bethan Marl, Moll Fletch, Anselm Fenn, Dessa Quill, Reeve Alder Mossbrook and Ines Tarn; 23 people served, 240 entries still borrow.
 - **Canon, with its source:** Reeve Alder Mossbrook is "(m, 60s) ... Has not slept properly since 412. Decent, ruined" (Vol II l. 42). The other five are in no book.

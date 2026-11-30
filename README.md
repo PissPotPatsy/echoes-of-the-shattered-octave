@@ -567,6 +567,15 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 ![Phase 124e: the five new portraits, large and at the game's size](screenshots/p124e-own.jpg)
 
+**The optimisation (29 Nov).** The game was measured on a slowed machine and the largest costs taken out: the walking painted people had been repainting two pictures every frame for everyone within fog distance, seen or not. About twice the frames a second in a street, the woods and the quarry, and a fifth off the load. Nothing looks different. The measurement is `tools/dev/speed.js`; the record is `story/Game Layer/Optimisation of 29 Nov 2026.md`.
+
+| Scene (classic view, Low, processor slowed four times) | Frames a second before | after |
+| --- | --- | --- |
+| Oakhaven street | 7 | 14 (20 to 24 once settled) |
+| The tavern | 24 | 42 |
+| The Deep Woods | 14 | 24 |
+| The quarry | 20 | 40 |
+
 **Faces of their own, the next six (Phase 124f).** Bethan Marl, Moll Fletch, Anselm Fenn, Dessa Quill, Reeve Mossbrook and Ines Tarn have painted portraits of their own in the talk window; 23 people do now.
 
 ![Phase 124f: six more faces](screenshots/p124f-faces.jpg)
