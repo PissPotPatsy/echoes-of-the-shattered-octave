@@ -66,6 +66,7 @@ const TOWNSFOLK = (() => {
   const hourNow = () => ((((G.tod % 1) + 1) % 1) * 24 + 1e-7) % 24;
   const active = () => !!GFX.routines && !(G.flags && G.flags.greening);
 
+  let markedList = [], markedFor = null;   // the people with routines, and the maps they were found in (see marked())
   // Mark the originals and append the stand-ins. Runs after every build (the other
   // modules append their own entities first, so ours are the last in the list).
   function attach(maps) {
@@ -75,7 +76,7 @@ const TOWNSFOLK = (() => {
       const e = m.entities.find(o => o.kind === 'npc' && o.id === r.id && !o.transient && Math.abs(o.x - r.x) < 0.01 && Math.abs(o.y - r.y) < 0.01 &&
         !o.lawGuard && !o.nightWatch && !o.requires && !o.until && !o.companion);
       if (!e) continue;
-      e._tf = r;
+      e._tf = r; markedFor = null;
       const tav = maps.tavern;
       if (r.slot != null && tav) {
         const s = TAVERN_SLOTS[r.slot];
@@ -117,14 +118,22 @@ const TOWNSFOLK = (() => {
       if (!st._h) hydrate(st);
     }
   }
+  // The people attach() marked, found once for each set of maps (a new game or a load builds the maps again, and
+  // attach() marks the new ones). Looked for again if the maps in play are not the ones last looked through.
+  function marked() {
+    if (markedFor !== G.maps) { markedList = []; markedFor = G.maps; for (const id in G.maps) for (const e of G.maps[id].entities) if (e._tf) markedList.push(e); }
+    return markedList;
+  }
   // Pure function of tod + switches -> hidden on every roster entity, in every map.
   // force = a cut (load, rest, travel): apply at once. Otherwise a tick of dt seconds.
   function apply(force, dt) {
     if (!G.maps) return;
     if (force) ensureStands();
     const h = hourNow(), on = active();
-    for (const id in G.maps) {
-      for (const e of G.maps[id].entities) {
+    // (29 Nov 2026, the optimisation) only the people who have routines (attach() marked them, a handful). The tick used
+    // to walk every entity of every map, sixty times a second, to find them.
+    {
+      for (const e of marked()) {
         const r = e._tf; if (!r) continue;
         const st = stateAt(r, h), key = (on ? 'on:' : 'off:') + st;
         // A tick only acts on a change of routine (or one still waiting to happen). Between changes it leaves

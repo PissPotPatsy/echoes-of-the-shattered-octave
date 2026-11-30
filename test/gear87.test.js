@@ -110,6 +110,16 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   check(r.hush && r.hushRestored, 'the Hush in full: enemies hear you at half the distance, and the Narrow is left as it was');
   check(r.heat && r.heatOff, 'the Siphon Corps three: steam hurts a third less (and only while worn)');
   check(r.cover && r.coverPro && r.coverOff, 'three of the Registry or of the Proctors pass for Synod cover; nothing worn, none');
+  // (29 Nov 2026, the optimisation) the set count is asked many times a frame; it listed every piece of armour in the game
+  // each time it was asked, only to see whether the list had grown
+  const asks = await page.evaluate(() => { const k0 = Object.keys; let n = 0; Object.keys = function (o) { if (typeof ARMOR !== 'undefined' && o === ARMOR) n++; return k0.apply(Object, arguments); };
+    let same = true; try { const a = GEAR87.counts(); for (let i = 0; i < 100; i++) same = same && GEAR87.counts() === a; } finally { Object.keys = k0; }
+    // and it still notices a change of gear at once
+    const p = G.player, was = p.armor.body, before = JSON.stringify(GEAR87.counts()); const other = Object.keys(GEAR87.SET_OF).find((id) => ARMOR[id] && ARMOR[id].slot === 'body' && id !== was);
+    p.armor.body = other; const after = JSON.stringify(GEAR87.counts()); p.armor.body = was; const back = JSON.stringify(GEAR87.counts());
+    return { n, same, changed: before !== after, back: back === before, other }; });
+  check(asks.n <= 2 && asks.same, 'asked a hundred times with the same gear on, the set count lists the armour at most twice (' + asks.n + ')');
+  check(asks.changed && asks.back, 'and a change of gear is still seen at once (' + asks.other + ')');
   check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
   await browser.close();
   console.log(fails ? fails + ' FAILED' : 'all passed');

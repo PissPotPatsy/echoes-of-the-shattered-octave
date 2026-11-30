@@ -134,14 +134,21 @@ const GEAR87 = (function () {
   // ---------------------------------------------------------------- how much of each set is worn, and what it gives
   const has = (o, k) => o && Object.prototype.hasOwnProperty.call(o, k);
   let memo = null, memoKey = '';   // read every frame by the specials: worked out again only when the gear changes
+  let m0, m1, m2, m3, m4, m5, m6, asked = 0;
   function counts(p) {
     p = p || (typeof G !== 'undefined' && G.player); const out = {};
     if (!p || !p.armor) return out;
     const wid = p.weapons && p.weapons[p.weapon];
-    const a = p.armor, key = [a.head, a.body, a.hands, a.feet, a.shield, a.cape, wid, typeof ARMOR !== 'undefined' ? Object.keys(ARMOR).length : 0].join('|');
-    if (p === (typeof G !== 'undefined' && G.player) && memo && key === memoKey) return memo;
+    const a = p.armor, mine = p === (typeof G !== 'undefined' && G.player);
+    // (29 Nov 2026, the optimisation) The count is asked many times a frame. It used to list every piece of armour in the
+    // game each time, only to learn whether the list had grown, and to build a string to compare. Now the pieces worn
+    // are compared one by one, and the armour is counted again only every 256th ask (about once a second), which is
+    // soon enough for a piece a later file adds.
+    if (mine && memo && m0 === a.head && m1 === a.body && m2 === a.hands && m3 === a.feet && m4 === a.shield && m5 === a.cape && m6 === wid && (++asked & 255)) return memo;
+    const size = typeof ARMOR !== 'undefined' ? Object.keys(ARMOR).length : 0, key = [a.head, a.body, a.hands, a.feet, a.shield, a.cape, wid, size].join('|');
+    if (mine && memo && key === memoKey) return memo;
     const fresh = countsNow(p, wid);
-    if (p === (typeof G !== 'undefined' && G.player)) { memo = fresh; memoKey = key; }
+    if (mine) { memo = fresh; memoKey = key; m0 = a.head; m1 = a.body; m2 = a.hands; m3 = a.feet; m4 = a.shield; m5 = a.cape; m6 = wid; }
     return fresh;
   }
   function countsNow(p, wid) {
