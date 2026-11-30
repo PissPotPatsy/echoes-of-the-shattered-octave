@@ -569,6 +569,8 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 **The optimisation (29 Nov).** The game was measured on a slowed machine and the largest costs taken out: the walking painted people had been repainting two pictures every frame for everyone within fog distance, seen or not. About twice the frames a second in a street, the woods and the quarry, and a fifth off the load. Nothing looks different. The measurement is `tools/dev/speed.js`; the record is `story/Game Layer/Optimisation of 29 Nov 2026.md`.
 
+**The optimisation, part two: the graphics chip (29 Nov).** The True 3D view draws with the graphics chip; the Classic view paints every pixel on one processor core. A safety net was sending phones and laptops to Classic for good after four slow seconds at the start of play. Now the warm-up is let pass, a slow stretch first makes the 3D picture smaller (Options has a new row, "3D drawing size"), a phone begins at a small picture as phone games do, and a machine parked in Classic is tried once more. The Performance overlay says which view is drawing, at what size, and what the world's step costs. Far-off people step less often, and the world builds a fifth quicker. The record is `story/Game Layer/Optimisation of 29 Nov 2026, part two - the graphics chip.md`.
+
 | Scene (classic view, Low, processor slowed four times) | Frames a second before | after |
 | --- | --- | --- |
 | Oakhaven street | 7 | 14 (20 to 24 once settled) |
