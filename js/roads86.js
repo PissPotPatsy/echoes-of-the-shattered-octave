@@ -127,19 +127,34 @@ const ROADS86 = (function () {
   }
 
   // ---------------------------------------------------------------- where things stand: open ground along each stretch, away from doors and people
+  // (The optimisation of 29 Nov 2026: this ran when the world is built and took a third of the whole build, asking every
+  // door and every person about every tile it weighed. It now marks the ground near doors and people once, and reads the
+  // walk in the order it was made. test/roads86 holds the old search and checks this one finds the very same spots.)
+  const DX4 = [1, -1, 0, 0], DY4 = [0, 0, 1, -1];
   function spotsOf(m, n, seed) {
     const W = m.w, H = m.h, dist = new Int32Array(W * H).fill(-1);
     const sx = Math.floor(m.spawn.x), sy = Math.floor(m.spawn.y), q = [sy * W + sx]; dist[q[0]] = 0;
-    const doors = []; for (let i = 0; i < m.cells.length; i++) { const c = m.cells[i]; if (c && c.door) doors.push([i % W, (i / W) | 0]); }
-    const water = (x, y) => /water/.test(String(m.floorTextures && m.floorTextures[m.floorCells[y * W + x]] || ''));
+    // water: asked once of each floor texture, not of each tile
+    const wet = new Map(), water = (j) => { const t = m.floorTextures && m.floorTextures[m.floorCells[j]]; let v = wet.get(t); if (v === undefined) wet.set(t, v = /water/.test(String(t || ''))); return v; };
     // a walk as the game allows it: no blocks, no water, and no slope too steep to climb (as the road tests walk it)
     const g = (x, y) => (m.groundAt ? m.groundAt(x + 0.5, y + 0.5) : 0), steep = (x, y) => !!(m.smooth && m.gradeAt && m.gradeAt(x + 0.5, y + 0.5) > (typeof MAX_GRADE !== 'undefined' ? MAX_GRADE : 1.1));
-    for (let h = 0; h < q.length; h++) { const i = q[h], x = i % W, y = (i / W) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, j = ny * W + nx; if (nx < 1 || ny < 1 || nx >= W - 1 || ny >= H - 1 || dist[j] >= 0 || m.isBlocked(nx, ny) || water(nx, ny) || (steep(nx, ny) && g(nx, ny) > g(x, y) + 0.02)) continue; dist[j] = dist[i] + 1; q.push(j); } }
+    for (let h = 0; h < q.length; h++) { const i = q[h], x = i % W, y = (i / W) | 0; for (let d = 0; d < 4; d++) { const nx = x + DX4[d], ny = y + DY4[d], j = ny * W + nx; if (nx < 1 || ny < 1 || nx >= W - 1 || ny >= H - 1 || dist[j] >= 0 || m.isBlocked(nx, ny) || water(j) || (steep(nx, ny) && g(nx, ny) > g(x, y) + 0.02)) continue; dist[j] = dist[i] + 1; q.push(j); } }
     let max = 0; for (const i of q) max = Math.max(max, dist[i]);
-    const ok = (i) => { const x = i % W, y = (i / W) | 0; if (doors.some(([dx, dy]) => Math.hypot(dx - x, dy - y) < 9)) return false; if (m.entities.some((e) => e && (e.kind === 'npc' || e._p82bPost || e._life) && Math.hypot(e.x - x - 0.5, e.y - y - 0.5) < 3)) return false; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (m.isBlocked(x + dx, y + dy)) return false; return true; };
+    // ground too near a door (under nine tiles) or a person (under three): marked once
+    const shut = new Uint8Array(W * H);
+    for (let i = 0; i < m.cells.length; i++) { const c = m.cells[i]; if (!(c && c.door)) continue; const dx = i % W, dy = (i / W) | 0;
+      for (let y = Math.max(0, dy - 8); y <= Math.min(H - 1, dy + 8); y++) for (let x = Math.max(0, dx - 8); x <= Math.min(W - 1, dx + 8); x++) if ((dx - x) * (dx - x) + (dy - y) * (dy - y) < 81) shut[y * W + x] = 1; }
+    for (const e of m.entities) { if (!(e && (e.kind === 'npc' || e._p82bPost || e._life))) continue;
+      for (let y = Math.max(0, Math.ceil(e.y - 3.5)); y <= Math.min(H - 1, Math.floor(e.y + 2.5)); y++) for (let x = Math.max(0, Math.ceil(e.x - 3.5)); x <= Math.min(W - 1, Math.floor(e.x + 2.5)); x++) {
+        const a = Math.abs(e.x - x - 0.5), b = Math.abs(e.y - y - 0.5); if (a >= 3 || b >= 3) continue;
+        if (a + b < 3 || Math.hypot(e.x - x - 0.5, e.y - y - 0.5) < 3) shut[y * W + x] = 1; } }
+    const ok = (i) => { if (shut[i]) return false; const x = i % W, y = (i / W) | 0; for (let d = 0; d < 4; d++) if (m.isBlocked(x + DX4[d], y + DY4[d])) return false; return true; };
     const out = [];
     for (let k = 0; k < n; k++) {
-      const t = (k + 0.5) / n * max, near = q.filter((i) => Math.abs(dist[i] - t) < 3 && ok(i));
+      // the walk is in order of distance, so the stretch around each mark is one run of it
+      const t = (k + 0.5) / n * max, near = []; let lo = 0, hi = q.length;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (dist[q[mid]] - t > -3) hi = mid; else lo = mid + 1; }
+      for (let h = lo; h < q.length && dist[q[h]] - t < 3; h++) if (Math.abs(dist[q[h]] - t) < 3 && ok(q[h])) near.push(q[h]);
       if (!near.length) continue;
       const i = near[Math.floor(h2(seed + k, n) * near.length) % near.length]; out.push([(i % W) + 0.5, ((i / W) | 0) + 0.5]);
     }

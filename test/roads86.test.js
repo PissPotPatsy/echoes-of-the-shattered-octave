@@ -15,6 +15,45 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   await hit('#btn-new'); await page.locator('#cname').fill('Wren Ashby'); await hit('#c-next'); await hit('.classlist button'); await hit('#c-next'); await hit('#c-next');
   for (let i = 0; i < 20 && !(await page.locator('#c-go').count()); i++) { const c = page.locator('#create-panel .list button').first(); if (await c.count()) await c.dispatchEvent('click'); else await page.locator('#create-panel button').filter({ hasText: /Continue|Begin|Confirm|Accept/ }).first().dispatchEvent('click'); }
   await hit('#c-go'); await hit('#btn-intro-skip'); await page.waitForFunction(() => G.state === 'play');
+  // ---- the spot search is quick, and finds exactly what it always found (the optimisation of 29 Nov 2026). It ran when
+  // the world is built, on seven long roads, and asked every door and every person about every tile it weighed: a third
+  // of the whole build. The old search is kept here, word for word, as the measure.
+  const sp = await page.evaluate(() => {
+    const h2 = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
+    function old(m, n, seed) {
+      const W = m.w, H = m.h, dist = new Int32Array(W * H).fill(-1);
+      const sx = Math.floor(m.spawn.x), sy = Math.floor(m.spawn.y), q = [sy * W + sx]; dist[q[0]] = 0;
+      const doors = []; for (let i = 0; i < m.cells.length; i++) { const c = m.cells[i]; if (c && c.door) doors.push([i % W, (i / W) | 0]); }
+      const water = (x, y) => /water/.test(String(m.floorTextures && m.floorTextures[m.floorCells[y * W + x]] || ''));
+      const g = (x, y) => (m.groundAt ? m.groundAt(x + 0.5, y + 0.5) : 0), steep = (x, y) => !!(m.smooth && m.gradeAt && m.gradeAt(x + 0.5, y + 0.5) > (typeof MAX_GRADE !== 'undefined' ? MAX_GRADE : 1.1));
+      for (let h = 0; h < q.length; h++) { const i = q[h], x = i % W, y = (i / W) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, j = ny * W + nx; if (nx < 1 || ny < 1 || nx >= W - 1 || ny >= H - 1 || dist[j] >= 0 || m.isBlocked(nx, ny) || water(nx, ny) || (steep(nx, ny) && g(nx, ny) > g(x, y) + 0.02)) continue; dist[j] = dist[i] + 1; q.push(j); } }
+      let max = 0; for (const i of q) max = Math.max(max, dist[i]);
+      const ok = (i) => { const x = i % W, y = (i / W) | 0; if (doors.some(([dx, dy]) => Math.hypot(dx - x, dy - y) < 9)) return false; if (m.entities.some((e) => e && (e.kind === 'npc' || e._p82bPost || e._life) && Math.hypot(e.x - x - 0.5, e.y - y - 0.5) < 3)) return false; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (m.isBlocked(x + dx, y + dy)) return false; return true; };
+      const out = [];
+      for (let k = 0; k < n; k++) { const t = (k + 0.5) / n * max, near = q.filter((i) => Math.abs(dist[i] - t) < 3 && ok(i)); if (!near.length) continue; const i = near[Math.floor(h2(seed + k, n) * near.length) % near.length]; out.push([(i % W) + 0.5, ((i / W) | 0) + 0.5]); }
+      out.dist = dist; return out;
+    }
+    const ids = Object.keys(ROADS86.PLAN), res = { ids: ids.length, same: 0, diff: [], asks: 0, oldAsks: 0, spots: 0 };
+    const hy = Math.hypot; let n = 0; Math.hypot = function () { n++; return hy.apply(Math, arguments); };
+    for (const id of ids) {
+      const m = G.maps[id]; if (!m) { res.diff.push(id + ' (no map)'); continue; }
+      let allSame = true;
+      for (const [cnt, seed] of [[10, id.length * 7 + id.charCodeAt(id.length - 1)], [6, 3], [14, 101]]) {
+        n = 0; const a = ROADS86.spotsOf(m, cnt, seed); res.asks += n; n = 0; const b = old(m, cnt, seed); res.oldAsks += n;
+        let same = a.length === b.length && a.dist && a.dist.length === b.dist.length;
+        for (let i = 0; same && i < a.length; i++) same = a[i][0] === b[i][0] && a[i][1] === b[i][1];
+        for (let i = 0; same && i < b.dist.length; i++) same = a.dist[i] === b.dist[i];
+        if (!same) { allSame = false; res.diff.push(id + ' n=' + cnt); } res.spots += b.length;
+      }
+      if (allSame) res.same++;
+    }
+    Math.hypot = hy;
+    return res;
+  });
+  check(sp.ids >= 7 && sp.same === sp.ids && sp.spots > 100, 'the quick spot search finds the very same spots, and the same walk, as the old one on every road (' + sp.same + ' of ' + sp.ids + ' roads, ' + sp.spots + ' spots' + (sp.diff.length ? '; differs: ' + sp.diff.join(', ') : '') + ')');
+  // (what is left is the walk itself asking the ground its slope, which both searches do)
+  check(sp.asks * 2 < sp.oldAsks, 'and asks fewer than half as many distances (' + sp.asks + ' against the old ' + sp.oldAsks + ')');
+
   const r = await page.evaluate(() => {
     window.requestAnimationFrame = () => 0; closeModal(); hide('#event'); G.state = 'play';
     const out = {}, R = ROADS86, msgs = []; const _m = msg; msg = function (t) { msgs.push(String(t)); return _m.apply(this, arguments); };
