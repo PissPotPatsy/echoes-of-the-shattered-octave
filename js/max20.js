@@ -42,7 +42,7 @@ const MAX20 = (() => {
   const SLOW_MS = 1000 / 30;     // a median frame above this is below 30 fps
   const WINDOW_S = 4;            // seconds of play per verdict
   const BUDGET_S = 20;           // seconds of smooth play before the choice is settled
-  const SKIP_S = 1;              // seconds skipped after a preset change or map load
+  const SKIP_S = 3;              // seconds skipped after a preset change or map load: the warm-up (it was 1 until 29 Nov 2026)
   const HITCH_MS = 1000;         // a longer gap is a pause (loading, a tab switch), not a frame; a 4 fps device still counts
   const opts = (typeof window !== 'undefined' && window.__max20 && typeof window.__max20 === 'object') ? window.__max20 : {};
   const automation = (() => { try { return !!(typeof navigator !== 'undefined' && navigator.webdriver); } catch (e) { return false; } })();
@@ -200,12 +200,13 @@ const MAX20 = (() => {
   const measuring = () => live && !S.user && !S.settled && !!S.auto && STEPS.indexOf(S.auto) >= 0 && S.auto !== 'medium';
   function settle(why) { S.settled = true; stats.reason += '; settled ' + S.auto + ' (' + why + ')'; save(); }
   function stepDown(med) {
-    // Phase 21: an automatic true-3D renderer (js/r3d21.js) goes back to the classic raycaster before the preset drops
+    // The true-3D renderer (js/r3d21.js) first draws a smaller picture, a notch at a time (the optimisation of 29 Nov
+    // 2026). It used to be sent back to the classic raycaster here, before any preset was eased, which left machines with
+    // a good graphics chip painting every pixel on the processor. Leaving 3D is now R3D's own net's last resort, at Medium.
     try {
-      if (typeof R3D !== 'undefined' && R3D && typeof R3D.netStep === 'function' && R3D.netStep()) {
-        stats.steps.push({ from: S.auto, to: S.auto, renderer: 'classic', medianMs: Math.round(med * 10) / 10 });
+      if (typeof R3D !== 'undefined' && R3D && typeof R3D.easeSize === 'function' && R3D.easeSize()) {
+        stats.steps.push({ from: S.auto, to: S.auto, renderer: '3d-smaller', medianMs: Math.round(med * 10) / 10 });
         stats.presetS = 0; stats.skipS = SKIP_S; stats.samples.length = 0;
-        notice('Graphics eased to the classic renderer to keep the game smooth — Options to change');
         return;
       }
     } catch (e) { /* no R3D */ }

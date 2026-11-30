@@ -260,6 +260,7 @@ async function go(page) { await page.locator('#c-go').click(); await page.locato
     const pv = await page.evaluate(() => ({ el: document.querySelector('#p11c-perf')?.textContent || '', perf: Object.assign({}, CALENDAR11.perf), on: CALENDAR11.cfg.perf }));
     check(!perfBefore && pv.on && /Frame/.test(pv.el) && /FPS/.test(pv.el) && /Enemies/.test(pv.el), 'F10 shows the overlay: ' + pv.el.replace(/\n/g, ' / '));
     check(pv.perf.median > 0 && pv.perf.median < 500 && pv.perf.p95 >= pv.perf.median && pv.perf.fps > 1 && pv.perf.scale >= 1 && pv.perf.enemies >= 0 && pv.perf.lights >= 0 && pv.perf.particles >= 0, 'overlay numbers are sane: ' + JSON.stringify(pv.perf));
+    check(/View (Classic|True 3D) · \d+ by \d+ · step \d+\.\d ms/.test(pv.el) && (pv.perf.view === 'Classic' || pv.perf.view === 'True 3D') && pv.perf.w >= 320 && pv.perf.h >= 150 && pv.perf.stepMs >= 0, 'the overlay says which view is drawing, at what size, and what the world\'s step costs: ' + pv.el.split('\n')[0]);
     const heap = await page.evaluate(() => !!performance.memory);
     check(!heap || (pv.perf.heapMB > 1 && /JS heap/.test(pv.el)), 'JS heap shown when performance.memory exists');
     const ring = await page.evaluate(() => { const C = CALENDAR11; for (let i = 0; i < 300; i++) C.perfFrame(1000 + i * 10, 2); return { n: C.ring.length, ok: C.pct([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 0.5) }; });

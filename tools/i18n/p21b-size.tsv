@@ -1,0 +1,9 @@
+# The optimisation of 29 Nov 2026 (js/r3d21.js): the Options row for the 3D view's drawing size. english<TAB>french.
+3D drawing size	Taille du dessin 3D
+how much of the screen's detail True 3D draws before scaling up; Auto makes it smaller when frames run slow	la part du détail de l’écran que la 3D réelle dessine avant d’agrandir ; Auto la réduit quand les images ralentissent
+Auto ({0}%)	Auto ({0} %)
+Three-quarters	Trois quarts
+Half	Moitié
+Full	Entière
+Which view is drawing and at what size, the world's step, frame time, frame rate, enemies, lights, particles, memory. F10 toggles it.	Quelle vue dessine et à quelle taille, le pas du monde, temps d'image, cadence, ennemis, lumières, particules, mémoire. F10 l'active ou le coupe.
+View {0} · {1} by {2} · step {3} ms	Vue {0} · {1} sur {2} · pas {3} ms

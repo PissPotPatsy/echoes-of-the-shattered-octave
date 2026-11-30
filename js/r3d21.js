@@ -150,9 +150,12 @@ const R3D = (() => {
   const opts0 = (typeof window !== 'undefined' && window.__r3d21 && typeof window.__r3d21 === 'object') ? window.__r3d21 : {};
   const automation = (() => { try { return !!(typeof navigator !== 'undefined' && navigator.webdriver); } catch (e) { return false; } })();
 
+  // the drawing size's notches (shares of the preset's own size), and the stored verdicts' version
+  const SIZES = [1, 0.8, 0.65, 0.5, 0.4], NET_V = 2, PHONE_PIXELS = 600000;
   const st = {
     available: null, software: false, renderer: '', lost: false, failed: false, failWhy: '',
     mode: 'auto', cap: 80, settled: false,     // stored choices
+    size: 'auto', ease: 0, sized: false,       // the drawing size: 'auto' (the net lowers it, notch by notch) or a share set by hand
     on: false,                                // the resolved switch (mode + device), before per-frame conditions
     shown: false,                             // our canvas is up and the HUD layer is claimed
     inFrame: false, drew: false,              // inside the game's render(); whether this frame was ours
@@ -177,10 +180,15 @@ const R3D = (() => {
         if (o.mode === 'auto' || o.mode === 'on' || o.mode === 'off') st.mode = o.mode;
         if (o.cap === 45 || o.cap === 80) st.cap = o.cap;
         st.settled = o.settled === true;
+        if (o.size === 'auto' || o.size === 1 || o.size === 0.75 || o.size === 0.5) st.size = o.size;
+        if (Number.isInteger(o.ease) && o.ease >= 0 && o.ease < SIZES.length) { st.ease = o.ease; st.sized = true; }
+        // the old net judged the first four seconds of play (the heaviest there are) and left the 3D view for good on one
+        // slow window; a verdict it wrote is tried once more under the new net. A choice made since (net: 2) is kept.
+        if (o.mode === 'off' && o.settled === true && o.net !== NET_V) { st.mode = 'auto'; st.settled = false; }
       }
     } catch (e) { /* no storage */ }
   }
-  function save() { if (automation && !opts0.automation) return; try { localStorage.setItem(KEY, JSON.stringify({ mode: st.mode, cap: st.cap, settled: st.settled })); } catch (e) { /* no storage */ } }
+  function save() { if (automation && !opts0.automation) return; try { const o = { mode: st.mode, cap: st.cap, settled: st.settled, size: st.size, net: NET_V }; if (st.sized) o.ease = st.ease; localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* no storage */ } }
   function originalish() {
     if (typeof GFX === 'undefined') return true;
     if (GFX.preset === 'plain' || GFX.preset === 'original') return true;
@@ -1988,6 +1996,16 @@ void main() {
     if (W !== canvas.width || H !== canvas.height) { canvas.width = W; canvas.height = H; }
     F.devW = W; F.devH = H; F.vpH = Math.round(H * LOG_H / 200); F.vpY = H - F.vpH;
     sizeDirty = false;
+    // a small dense screen (a phone, a tablet) begins at the first notch that keeps the picture near 600,000 pixels:
+    // what phone games draw. Once, on first showing; after that the net and the player's own choice decide.
+    if (!st.sized && st.size === 'auto' && phoneLike(dpr)) {
+      const b = resBase(); let n = 0; while (n < 3 && (W * b * SIZES[n]) * (F.vpH * b * SIZES[n]) > PHONE_PIXELS) n++;
+      st.ease = n; st.sized = true; save(); syncRows();
+    }
+  }
+  function phoneLike(dpr) {
+    if (opts0.phone != null) return !!opts0.phone;
+    try { return dpr >= 2 && typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches; } catch (e) { return false; }
   }
   // antialiasing: 4x on High and above (scale 2 presets) on hardware; never on a software rasteriser
   function msaaWanted() {
@@ -1995,12 +2013,25 @@ void main() {
     if (st.software) return 0;
     const s = typeof GFX !== 'undefined' ? GFX.scale : 1;
     const max = gl.getParameter(gl.MAX_SAMPLES) || 0;
-    return s >= 2 ? Math.min(4, max) : 0;
+    return s >= 2 && sizeK() > 0.7 ? Math.min(4, max) : 0;     // a picture eased this far is short of time: no smoothing pass
+  }
+  // the drawing size: the preset's own share of the screen's pixels, times the notch (Auto) or the share set by hand
+  function resBase() { const s = typeof GFX !== 'undefined' ? GFX.scale : 1; return s >= 2 ? 1 : 0.75; }
+  function sizeK() { return st.size === 'auto' ? SIZES[st.ease] : st.size; }
+  function setSize(v) {
+    if (v !== 'auto' && v !== 1 && v !== 0.75 && v !== 0.5) return st.size;
+    st.size = v; NET.strikes = 0; NET.samples.length = 0; save(); syncRows(); try { netStart(); } catch (e) { /* fine */ }
+    return st.size;
+  }
+  // one notch smaller, if Auto has a notch left. True when it took the step (js/max20.js asks before it eases a preset).
+  function easeSize() {
+    if (!st.shown || st.size !== 'auto' || st.ease >= SIZES.length - 1) return false;
+    st.ease++; st.sized = true; save(); syncRows();
+    return true;
   }
   function resScale() {
     if (opts0.resScale) return clamp(+opts0.resScale || 1, 0.25, 1);
-    const s = typeof GFX !== 'undefined' ? GFX.scale : 1;
-    return s >= 2 ? 1 : 0.75;
+    return resBase() * sizeK();
   }
   // Engine.render's override: draw this frame with R3D. Returns true when drawn.
   function renderFrame(ents, tod, opts, env) {
@@ -2074,7 +2105,7 @@ void main() {
     if (st.mode === 'on') return true;
     // auto: hardware WebGL2 only; automation keeps the classic renderer unless the page opts in
     if (automation && !opts0.automation) return false;
-    return st.available === true && !st.software;
+    return st.available === true && (!st.software || opts0.autoSoftware === true);   // (autoSoftware: the tests' own)
   }
   function wantedNow() {
     return !!(st.on && gl && resourcesOK && !st.lost && !st.failed && !originalish() && typeof GPU18 !== 'undefined' && GPU18.claimHud && typeof G !== 'undefined' && G.map);
@@ -2191,7 +2222,9 @@ void main() {
   const ROWS = [
     ['r3d-mode', '3D renderer', 'True 3D (WebGL2): look up and down freely; Classic: the original raycaster'],
     ['r3d-cap', 'Look range', 'how far up and down the free look turns (Comfort: 45 degrees)'],
+    ['r3d-size', '3D drawing size', 'how much of the screen\'s detail True 3D draws before scaling up; Auto makes it smaller when frames run slow'],
   ];
+  const SIZE_ORDER = ['auto', 1, 0.75, 0.5], SIZE_NAME = { 1: 'Full', 0.75: 'Three-quarters', 0.5: 'Half' };
   function syncRows() {
     if (typeof document === 'undefined') return;
     const b = document.getElementById(ROWS[0][0]);
@@ -2205,6 +2238,8 @@ void main() {
     }
     const c = document.getElementById(ROWS[1][0]);
     if (c) { c.textContent = st.cap === 45 ? 'Comfort (45°)' : 'Full (80°)'; c.setAttribute('aria-pressed', st.cap === 45 ? 'true' : 'false'); }
+    const z = document.getElementById(ROWS[2][0]);
+    if (z) { z.textContent = st.size === 'auto' ? 'Auto (' + Math.round(SIZES[st.ease] * 100) + '%)' : SIZE_NAME[st.size]; z.setAttribute('aria-pressed', st.size === 'auto' ? 'false' : 'true'); }
   }
   function appendRows() {
     const grid = document.querySelector('#modal-panel .ctl-grid');
@@ -2215,6 +2250,7 @@ void main() {
       const small = document.createElement('small'); small.className = 'muted'; small.id = id + '-hint'; small.textContent = hint; lab.appendChild(small);
       const b = document.createElement('button'); b.className = 'dfbtn small'; b.id = id; b.type = 'button'; b.setAttribute('aria-label', name);
       if (id === 'r3d-mode') b.onclick = () => { if (st.available === null) probe(true); setMode(st.shown ? 'off' : 'on'); };
+      else if (id === 'r3d-size') b.onclick = () => { setSize(SIZE_ORDER[(SIZE_ORDER.indexOf(st.size) + 1) % SIZE_ORDER.length]); };
       else b.onclick = () => { st.cap = st.cap === 45 ? 80 : 45; save(); clampPitchForRenderer(); syncRows(); };
       if (anchor && anchor.parentNode === grid) { anchor.insertAdjacentElement('afterend', b); anchor.insertAdjacentElement('afterend', lab); anchor = b; }
       else { grid.appendChild(lab); grid.appendChild(b); }
@@ -2235,18 +2271,27 @@ void main() {
     return true;
   }
 
-  // ---- R3D's own net, for when js/max20.js is not measuring (a Medium pick, a phone): an auto R3D whose median frame
-  // over 4 s of play is slower than 30 fps goes back to the raycaster; 20 s of smooth play settles the choice.
-  const NET = { samples: [], playS: 0, lastT: 0, on: false, skip: 1, windows: [] };
+  // ---- R3D's own net, for when js/max20.js is not measuring (a Medium pick, a phone). The optimisation of 29 Nov 2026:
+  // it used to judge the first four seconds of play and leave the 3D view for good on one slow window, which parked
+  // phones and laptops in the classic painter (every pixel on one processor core, the graphics chip idle). Now it lets
+  // the warm-up pass (three seconds at the start and after every change of place), and a slow window (a median under
+  // 30 fps over 4 s of play) first makes the picture smaller, a notch at a time. Only with no notch left (or a size set
+  // by hand), and two slow windows running, does an auto R3D go back to the raycaster. 20 s of smooth play settles the
+  // renderer; the size goes on easing for as long as it is on Auto.
+  const NET = { samples: [], playS: 0, lastT: 0, on: false, skip: 3, windows: [], strikes: 0, map: null };
   const netLive = !automation || opts0.automation === true;
+  const netLadder = () => st.size === 'auto' && st.ease < SIZES.length - 1;
   function netWanted() {
-    if (!netLive || st.mode !== 'auto' || st.settled || !st.shown) return false;
+    if (!netLive || !st.shown) return false;
+    if (!(st.mode === 'auto' && !st.settled) && !netLadder()) return false;
     try { if (typeof MAX20 !== 'undefined' && MAX20.measuring && MAX20.measuring()) return false; } catch (e) { /* fine */ }
     return true;
   }
   function netFeed(ms) {
     if (!netWanted()) return false;
     if (!(ms > 0) || ms > 1000) return true;
+    const m = typeof G !== 'undefined' ? G.map : null;
+    if (m !== NET.map) { NET.map = m; NET.skip = Math.max(NET.skip, 3); NET.samples.length = 0; }   // a new place warms up first
     if (NET.skip > 0) { NET.skip -= ms / 1000; return true; }
     NET.samples.push(ms); NET.playS += ms / 1000;
     let win = 0; for (const x of NET.samples) win += x / 1000;
@@ -2254,12 +2299,17 @@ void main() {
     const a = NET.samples.slice().sort((x, y) => x - y), med = a[a.length >> 1];
     NET.windows.push(Math.round(med * 10) / 10); NET.samples.length = 0;
     if (med > 1000 / 30) {
-      netStep();
-      try { if (typeof msg === 'function') msg('Graphics eased to the classic renderer to keep the game smooth — Options to change', 'warn', 6500); } catch (e) { /* fine */ }
-      return false;
+      if (easeSize()) { NET.strikes = 0; NET.skip = 1; return netWanted(); }                          // a smaller picture first
+      if (st.mode === 'auto' && !st.settled && ++NET.strikes >= 2) {
+        netStep();
+        try { if (typeof msg === 'function') msg('Graphics eased to the classic renderer to keep the game smooth — Options to change', 'warn', 6500); } catch (e) { /* fine */ }
+        return false;
+      }
+      return netWanted();
     }
-    if (NET.playS >= 20) { st.settled = true; save(); return false; }
-    return true;
+    NET.strikes = 0;
+    if (NET.playS >= 20 && !st.settled && st.mode === 'auto') { st.settled = true; save(); }
+    return netWanted();
   }
   function netTick(t) {
     if (!netWanted()) { NET.on = false; return; }
@@ -2269,7 +2319,7 @@ void main() {
     try { if (document.hidden) return; } catch (e) { /* fine */ }
     netFeed(dt);
   }
-  function netStart() { if (NET.on || !netWanted() || typeof requestAnimationFrame !== 'function') return; NET.on = true; NET.lastT = 0; NET.skip = 1; requestAnimationFrame(netTick); }
+  function netStart() { if (NET.on || !netWanted() || typeof requestAnimationFrame !== 'function') return; NET.on = true; NET.lastT = 0; NET.skip = 3; requestAnimationFrame(netTick); }
 
   // ---- frame cost: median ms per game frame (render(): the 3D view and the HUD) with 12 enemies in view, R3D vs the CPU
   // raycaster, at the given presets. gl.finish() closes each R3D frame so the GPU's share is counted (on a software
@@ -2357,7 +2407,7 @@ void main() {
     // hooks
     on, off,
     // tools and tests
-    netStep, netFeed, net: NET, cpuHooks, measure, dynamicTris: () => mesh.dcount / 3, mesh: () => mesh.info, vframe: () => VCAM, reliefDepth, vdepth, buildMesh: () => { mesh.dirty = true; },
+    netStep, netFeed, net: NET, SIZES, setSize, easeSize, size: () => ({ size: st.size, ease: st.ease, k: sizeK(), scale: resScale() }), cpuHooks, measure, dynamicTris: () => mesh.dcount / 3, mesh: () => mesh.info, vframe: () => VCAM, reliefDepth, vdepth, buildMesh: () => { mesh.dirty = true; },
     groundTint: (m) => groundTint(m || F.map),   // (Phase 106) the hue of a map's ground, for the ground past its edge
     readPixels() {
       if (!gl || !canvas) return null;

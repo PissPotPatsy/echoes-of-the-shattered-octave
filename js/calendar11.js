@@ -555,7 +555,8 @@ const CALENDAR11 = (function () {
   // ================================================================ 6. the performance overlay
   const ring = new Float32Array(120); let ringN = 0, ringI = 0, lastT = 0, renderMs = 0;
   let perfEl = null, perfNext = 0;
-  const perf = { median: 0, p95: 0, fps: 0, scale: 1, enemies: 0, lights: 0, particles: 0, heapMB: null, text: '' };
+  const perf = { median: 0, p95: 0, fps: 0, scale: 1, enemies: 0, lights: 0, particles: 0, heapMB: null, view: '', w: 0, h: 0, stepMs: 0, text: '' };
+  let stepAcc = 0, stepFrames = 0;       // the world's step, timed only while the overlay is up (the optimisation of 29 Nov 2026)
   function pct(sorted, q) { if (!sorted.length) return 0; return sorted[Math.min(sorted.length - 1, Math.floor(q * (sorted.length - 1) + 0.5))]; }
   function perfCompute() {
     const n = Math.min(ringN, ring.length), a = Array.from(ring.subarray(0, n)).sort((x, y) => x - y);
@@ -569,14 +570,29 @@ const CALENDAR11 = (function () {
     perf.particles = typeof PARTICLES !== 'undefined' && PARTICLES.list ? PARTICLES.list.length : 0;
     const pm = typeof performance !== 'undefined' ? performance.memory : null;
     perf.heapMB = pm && pm.usedJSHeapSize ? pm.usedJSHeapSize / 1048576 : null;
-    perf.text = 'Frame ' + perf.median.toFixed(1) + ' ms median · ' + perf.p95.toFixed(1) + ' ms 95th\n' +
+    // which view is drawing, at what size, and what the world's step costs a frame: the three numbers that say whether a
+    // slow machine is short of processor or of graphics chip
+    const r3 = typeof R3D !== 'undefined' && R3D && R3D.shown && R3D.shown();
+    perf.view = r3 ? 'True 3D' : 'Classic';
+    perf.w = r3 ? (R3D.frame.w | 0) : 320 * perf.scale; perf.h = r3 ? (R3D.frame.h | 0) : 150 * perf.scale;
+    perf.stepMs = stepFrames ? stepAcc / stepFrames : 0; stepAcc = 0; stepFrames = 0;
+    perf.text = 'View ' + perf.view + ' · ' + perf.w + ' by ' + perf.h + ' · step ' + perf.stepMs.toFixed(1) + ' ms\n' +
+      'Frame ' + perf.median.toFixed(1) + ' ms median · ' + perf.p95.toFixed(1) + ' ms 95th\n' +
       perf.fps.toFixed(0) + ' FPS · render ' + renderMs.toFixed(1) + ' ms · scale ' + perf.scale + 'x\n' +
       'Enemies ' + perf.enemies + ' · lights ' + perf.lights + ' · particles ' + perf.particles +
       (perf.heapMB != null ? '\nJS heap ' + perf.heapMB.toFixed(1) + ' MB' : '');
     return perf;
   }
+  // the step is wrapped when the overlay is first shown, not at load: by then every module has added its own share to
+  // update(), so the time is the whole step's
+  let stepWired = false;
+  function wireStep() {
+    stepWired = true; if (typeof update !== 'function') return;
+    const _update = update; update = function () { if (!cfg.perf) return _update.apply(this, arguments); const t0 = performance.now(); const r = _update.apply(this, arguments); stepAcc += performance.now() - t0; return r; };
+  }
   function perfFrame(now, ms) {
     if (!cfg.perf) { lastT = 0; return; }
+    if (!stepWired) wireStep();
     if (lastT) { ring[ringI] = now - lastT; ringI = (ringI + 1) % ring.length; ringN = Math.min(ringN + 1, ring.length); }
     lastT = now; renderMs = renderMs * 0.9 + ms * 0.1;
     if (now >= perfNext) {
@@ -597,7 +613,7 @@ const CALENDAR11 = (function () {
       const t0 = performance.now();
       const r = _render.apply(this, arguments);
       try {
-        if (cfg.perf) perfFrame(t0, performance.now() - t0);
+        if (cfg.perf) { stepFrames++; perfFrame(t0, performance.now() - t0); }
         if (cfg.events) { syncMarket(false); tickVendors(); }
         else if (stalls.idx !== -2) syncMarket(true);
       } catch (e) { if (!wireRender.warned) { wireRender.warned = true; console.warn('calendar11: frame work failed', e); } }
@@ -689,7 +705,7 @@ const CALENDAR11 = (function () {
     row(grid, 'c11-events-opt', 'Calendar events', 'The date, the weekly Rota, a market in Oakhaven, and a moon whose phase the Hush follows. Off: none of it.', () => cfg.events, (v) => { cfg.events = v; saveCfg(); try { syncMarket(true); } catch (e) { /* ignore */ } });
     row(grid, 'c11-signs-opt', 'Birth signs', 'Pick a musical mode when you make a character. Off: no picker.', () => cfg.signs, (v) => { cfg.signs = v; saveCfg(); });
     row(grid, 'c11-recap-opt', '“Previously…” recap', 'A short card when you load a save after a break, or from a file.', () => cfg.recap, (v) => { cfg.recap = v; saveCfg(); if (!v) hideRecap(); });
-    row(grid, 'c11-perf-opt', 'Performance overlay', 'Frame time, frame rate, render scale, enemies, lights, particles, memory. F10 toggles it.', () => cfg.perf, (v) => setPerf(v));
+    row(grid, 'c11-perf-opt', 'Performance overlay', 'Which view is drawing and at what size, the world\'s step, frame time, frame rate, enemies, lights, particles, memory. F10 toggles it.', () => cfg.perf, (v) => setPerf(v));
   }
   function wireOptions() {
     if (typeof renderAccessibilityMenu !== 'function') return;
