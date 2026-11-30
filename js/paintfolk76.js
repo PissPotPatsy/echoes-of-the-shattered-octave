@@ -427,7 +427,12 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
       if (GFX.paintfolk !== false && e && !e.deathArt && (e.kind === 'npc' || (e.kind === 'enemy' && e.sprite === 'legionnaire') || e.paintfolk) && e.sprite && PAINTFOLK.ready(e.sprite)) {
         const cam = Engine.cam, q = PIXELFOLK.choose(e, cam), T = typeof ANIM !== 'undefined' ? ANIM.T : 0;
         if (T !== tick) { tick = T; made = 0; }
-        const key = e.sprite + '|' + q.anim + '|' + (((q.f % PAINTFOLK.COUNT[q.anim]) + PAINTFOLK.COUNT[q.anim]) % PAINTFOLK.COUNT[q.anim]) + '|' + q.octant;
+        // (29 Nov 2026) far off (beyond seven cells, a figure some twenty pixels tall) a standing person keeps to one
+        // picture and a walker or talker steps through every other one: a street's crowd, every person on their own
+        // beat and seen from their own side, otherwise needs more pictures than the store holds
+        const N = PAINTFOLK.COUNT[q.anim], fdx = e.x - cam.x, fdy = e.y - cam.y, far = fdx * fdx + fdy * fdy > 49;
+        let fi = ((q.f % N) + N) % N; if (far) fi = q.anim === 'idle' ? 0 : q.anim === 'walk' || q.anim === 'talk' ? fi & ~1 : fi;
+        const key = e.sprite + '|' + q.anim + '|' + fi + '|' + q.octant;
         let s = PAINTFOLK.cache.get(key);
         // (29 Nov 2026, the optimisation) A new picture is painted only for someone in view, and never more than two in
         // a frame (one when frames are already slow). It used to be painted for everyone within fog distance, behind
@@ -436,7 +441,7 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
         // processor's time in Oakhaven. Someone out of view, or over the frame's allowance, keeps the last picture
         // they had (or stands as the painting) until their turn.
         if (s) { if (PAINTFOLK.cache.size > 150) { PAINTFOLK.cache.delete(key); PAINTFOLK.cache.set(key, s); } }   // a picture in use is the last to be dropped
-        else if (made < (typeof ANIM !== 'undefined' && ANIM.dt > 0.05 ? 1 : 2) && seen(e, cam)) { s = PAINTFOLK.frame(e.sprite, q.anim, q.f, q.octant); made++; }
+        else if (made < (typeof ANIM !== 'undefined' && ANIM.dt > 0.05 ? 1 : 2) && seen(e, cam)) { s = PAINTFOLK.frame(e.sprite, q.anim, fi, q.octant); made++; }
         else s = e._pk;
         if (s) {
           e._pk = s; e.animSX = 1; e.animSY = 1; e.animSkew = 0; e.animLift = 0;

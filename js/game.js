@@ -254,9 +254,12 @@ function solidAt(x, y, self) {
     // going down it is allowed, and that is how you tumble off a crag
     if (m.smooth && g > feet + 0.02 && m.gradeAt(x, y) > MAX_GRADE) return true;
   }
-  for (const [dx, dy] of [[-r, -r], [r, -r], [-r, r], [r, r]]) if (m.isBlocked((x + dx) | 0, (y + dy) | 0)) return true;
+  // (29 Nov 2026, the optimisation: the same four corners in the same order, without building five lists on every ask;
+  // this is asked for every mover several times a step)
+  if (m.isBlocked((x - r) | 0, (y - r) | 0) || m.isBlocked((x + r) | 0, (y - r) | 0) || m.isBlocked((x - r) | 0, (y + r) | 0) || m.isBlocked((x + r) | 0, (y + r) | 0)) return true;
   if (self && dist2(x, y, Engine.cam.x, Engine.cam.y) < 0.4) return true;
-  for (const e of G.ents) { if (e === self || !e.solid || e.hidden || e.dead) continue; const rr = (e.radius || 0.3) + 0.22; if (dist2(x, y, e.x, e.y) < rr * rr) return true; }
+  const L = G.ents;
+  for (let i = 0, n = L.length; i < n; i++) { const e = L[i]; if (e === self || !e.solid || e.hidden || e.dead) continue; const rr = (e.radius || 0.3) + 0.22, ex = x - e.x, ey = y - e.y; if (ex * ex + ey * ey < rr * rr) return true; }
   return false;
 }
 // the player's own mover: slides along walls, closes the gap to them, and eases around door-frame corners
@@ -2503,7 +2506,12 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
   musicDirector(dt); if (Audio_.music) Audio_.music.tick(dt);
-  for (let rem = dt; rem > 1e-5;) { const st = Math.min(rem, 1 / 60); update(st); rem -= st; }
+  // (29 Nov 2026, the optimisation) The world moves in fixed steps of a sixtieth of a second. A frame that took a tenth
+  // of a second owed six of them, so the slower the frames, the more each one carried, and the slower they got. When a
+  // frame has taken longer than a twenty-fourth of a second its steps are a thirtieth: the same seconds pass in the
+  // world for half the work. Quick frames step as they always did. (test/slowframes.test.js)
+  const stepMax = dt > 1 / 24 ? 1 / 30 : 1 / 60;
+  for (let rem = dt; rem > 1e-5;) { const st = Math.min(rem, stepMax); update(st); rem -= st; }
   controlsTick();
   render();
   fpsN++; fpsT += dt; if (fpsT >= 1) { fps = fpsN / fpsT; fpsN = 0; fpsT = 0; }
