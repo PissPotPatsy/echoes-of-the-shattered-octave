@@ -444,7 +444,10 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
         // processor's time in Oakhaven. Someone out of view, or over the frame's allowance, keeps the last picture
         // they had (or stands as the painting) until their turn.
         if (s) { if (PAINTFOLK.cache.size > 150) { PAINTFOLK.cache.delete(key); PAINTFOLK.cache.set(key, s); } }   // a picture in use is the last to be dropped
-        else if (made < allowance() && seen(e, cam)) { s = PAINTFOLK.frame(e.sprite, q.anim, fi, q.octant); made++; }
+        // Someone in view and near (within the seven cells) who has no picture at all is painted at once, as always:
+        // close to, the first sight of a person must be the person posed, whatever was painted before (test/doors
+        // compares two games frame for frame as a door opens on someone standing behind it).
+        else if (seen(e, cam) && (made < allowance() || (!e._pk && !far))) { s = PAINTFOLK.frame(e.sprite, q.anim, fi, q.octant); made++; }
         else s = e._pk;
         if (s) {
           e._pk = s; e.animSX = 1; e.animSY = 1; e.animSkew = 0; e.animLift = 0;

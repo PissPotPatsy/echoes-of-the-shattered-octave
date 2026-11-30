@@ -62,9 +62,13 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       ANIM.T += 1; PAINTFOLK.cache.clear();
       const rb = animDirectionalSprite(behind), nb = PAINTFOLK.cache.size, rs = animDirectionalSprite(side), ns = PAINTFOLK.cache.size, rf = animDirectionalSprite(front), nf = PAINTFOLK.cache.size;
       out.unseen = { nb, ns, nf, behindStill: !!rb.sprite && !rb.sprite.paintfolk, frontMoves: !!rf.sprite.paintfolk };
-      // and never more than two new pictures in one frame, however many people have none yet: the rest stand as their
-      // paintings for a frame or two and are given theirs over the next frames
-      ANIM.T += 1; PAINTFOLK.cache.clear(); const crowd = []; for (let i = 0; i < 12; i++) crowd.push(mk(c.x + fx * (4 + i * 0.4), c.y + fy * (4 + i * 0.4), i * 0.8));
+      // someone near (within seven cells) and in view who has no picture at all is painted at once, as always: close to,
+      // the first sight of a person is the person posed (test/doors compares two games as a door opens on someone)
+      ANIM.T += 1; PAINTFOLK.cache.clear(); const close = []; for (let i = 0; i < 5; i++) close.push(mk(c.x + fx * (3 + i * 0.5), c.y + fy * (3 + i * 0.5), i * 0.8));
+      out.nearAtOnce = close.every((p) => !!animDirectionalSprite(p).sprite.paintfolk);
+      // far off, never more than two new pictures in one frame, however many people have none yet: the rest stand as
+      // their paintings for a frame or two and are given theirs over the next frames
+      ANIM.T += 1; PAINTFOLK.cache.clear(); const crowd = []; for (let i = 0; i < 12; i++) crowd.push(mk(c.x + fx * (8 + i * 0.4), c.y + fy * (8 + i * 0.4), i * 0.8));
       for (const p of crowd) animDirectionalSprite(p); out.burst = PAINTFOLK.cache.size;
       for (let k = 0; k < 40; k++) { ANIM.T += 0.004; for (const p of crowd) animDirectionalSprite(p); }
       out.caughtUp = crowd.every((p) => !!animDirectionalSprite(p).sprite.paintfolk); }
@@ -76,7 +80,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     // when frames are already slow (under twenty a second) the pictures wait their turn: one new one every third
     // frame, so painting them cannot be what keeps the frames slow
     { const c = Engine.cam, fx = Math.cos(c.dir), fy = Math.sin(c.dir), dt0 = ANIM.dt; PAINTFOLK.cache.clear(); ANIM.T += 1;
-      const crowd = []; for (let i = 0; i < 12; i++) crowd.push({ kind: 'npc', sprite: 'townswoman', x: c.x + fx * (3 + i * 0.3), y: c.y + fy * (3 + i * 0.3), scale: 1, facing: i * 0.8 });
+      const crowd = []; for (let i = 0; i < 12; i++) crowd.push({ kind: 'npc', sprite: 'townswoman', x: c.x + fx * (8 + i * 0.3), y: c.y + fy * (8 + i * 0.3), scale: 1, facing: i * 0.8 });
       ANIM.dt = 0.1; for (let k = 0; k < 9; k++) { ANIM.T += 0.0001; for (const p of crowd) animDirectionalSprite(p); } out.slowNine = PAINTFOLK.cache.size;
       ANIM.dt = 0.016; PAINTFOLK.cache.clear(); for (let k = 0; k < 9; k++) { ANIM.T += 0.0001; for (const p of crowd) animDirectionalSprite(p); } out.quickNine = PAINTFOLK.cache.size; ANIM.dt = dt0; }
     out.switches = GFX.ART.includes('paintfolk') && GFX.pixelfolk === false;
@@ -104,9 +108,10 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   check(r.sameDraws, "the old chooser runs every time: the game's random draws are the same with moving paintings on and off (" + r.draws + ')');
   check(r.on && r.off && r.other, 'the switch: on draws the moving painting, off the still one, and unrigged creatures are untouched');
   check(r.unseen.nb === 0 && r.unseen.ns === 0 && r.unseen.nf === 1 && r.unseen.behindStill && r.unseen.frontMoves, 'a new picture is painted only for someone in view: none for a person behind the traveller or out to the side, one for a person ahead (' + JSON.stringify(r.unseen) + ')');
-  check(r.burst <= 2 && r.caughtUp, 'never more than two new pictures in a frame, however many people have none yet; over the next frames everyone gets theirs (' + r.burst + ' in the first frame)');
+  check(r.nearAtOnce, 'someone near and in view with no picture yet is painted at once, as always, however many they are');
+  check(r.burst <= 2 && r.caughtUp, 'far off, never more than two new pictures in a frame, however many people have none yet; over the next frames everyone gets theirs (' + r.burst + ' in the first frame)');
   check(r.farIdle === 1 && r.nearIdle >= 4, 'far off, a standing person keeps to one picture; near, they breathe through them all (' + r.farIdle + ' far, ' + r.nearIdle + ' near)');
-  check(r.slowNine === 3 && r.quickNine >= 8, 'when frames are slow, one new picture every third frame; when they are quick, two a frame (' + r.slowNine + ' and ' + r.quickNine + ' in nine frames)');
+  check(r.slowNine === 3 && r.quickNine >= 8, 'when frames are slow, far-off people get one new picture every third frame; when they are quick, two a frame (' + r.slowNine + ' and ' + r.quickNine + ' in nine frames)');
   check(r.switches, 'Moving paintings is an art switch, on by default; the drawn pixel figures are off by default');
   check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));
   await browser.close();
