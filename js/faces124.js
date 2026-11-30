@@ -245,6 +245,13 @@ const FACES124 = (function () {
     p29_agnes: 'own_agnes',           // Agnes Tull, the baker's wife, who "wept with exhaustion into the flour" (Book One, MS l. 308)
     p29_ambrose: 'own_ambrose',       // Ambrose Vettle, chandler (js/thin29.js)
     p29_sim: 'own_sim',               // Sim Fletch, tannery hand, wool in one ear (js/thin29.js)
+    // Phase 124f, the next six (29 Nov 2026; prompts and seeds in tools/faces/MANIFEST.tsv)
+    p13h_wenna: 'own_bethan',         // Bethan Marl, neighbour to the Tarrows (held from 124e; painted again with gentler words)
+    p29_moll: 'own_moll',             // Moll Fletch, tannery hand (js/thin29.js)
+    p15l_clerk: 'own_fenn',           // Anselm Fenn, Consortium clerk (js/ledger15.js)
+    p16h_dessa: 'own_dessa',          // Dessa Quill, letter-writer
+    p16h_mossbrook: 'own_mossbrook',  // Reeve Alder Mossbrook: "m, 60s ... Has not slept properly since 412" (Vol II l. 42)
+    p16h_ines: 'own_ines',            // Ines Tarn, night clerk
   };
   const OWN_FLAG = 'ownFaces', BORROWED = ['townsman', 'townswoman'];
   try {

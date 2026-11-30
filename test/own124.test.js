@@ -27,7 +27,9 @@ const WANT = { p113f_marrable: 'own_marrable', p100_tr_b: 'own_watch132', p113_t
   p95_perpetua: 'own_perpetua', p9_ada: 'own_ada', p46_marrit: 'own_marrit', p12_baker: 'own_brenna', p12_dunna: 'own_dunna',
   orrin: 'own_orrin', p29_sexton: 'own_orrin', p16h_orrin: 'own_orrin',
   // Phase 124e, the next five (25 Nov 2026)
-  p11_dicer: 'own_garrow', p15_dealer: 'own_nessa', p29_agnes: 'own_agnes', p29_ambrose: 'own_ambrose', p29_sim: 'own_sim' };
+  p11_dicer: 'own_garrow', p15_dealer: 'own_nessa', p29_agnes: 'own_agnes', p29_ambrose: 'own_ambrose', p29_sim: 'own_sim',
+  // Phase 124f, the next six (29 Nov 2026). Bethan Marl was held from 124e and is painted again with gentler words.
+  p13h_wenna: 'own_bethan', p29_moll: 'own_moll', p15l_clerk: 'own_fenn', p16h_dessa: 'own_dessa', p16h_mossbrook: 'own_mossbrook', p16h_ines: 'own_ines' };
 // NPC entries in the running game (every map loaded) that showed one of the two borrowed portraits before this phase.
 // A later phase that adds a person with a borrowed face changes this number: change it here, and say so in its record.
 // Phase 127 (26 Nov 2026): 263. The quarry at work adds five quarrymen of the shift (p60_q127_dayA, dayB, dayC, nightA, nightB),

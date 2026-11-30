@@ -567,6 +567,10 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 ![Phase 124e: the five new portraits, large and at the game's size](screenshots/p124e-own.jpg)
 
+**Faces of their own, the next six (Phase 124f).** Bethan Marl, Moll Fletch, Anselm Fenn, Dessa Quill, Reeve Mossbrook and Ines Tarn have painted portraits of their own in the talk window; 23 people do now.
+
+![Phase 124f: six more faces](screenshots/p124f-faces.jpg)
+
 **The callings, part two: the quarry (Phase 127).** The Oakhaven quarry is at work (Options: "The quarry at work"): men at the faces, the drums and the spoil, the shift changing at six under the headframe, a clerk with a tally-book at the rim, and four hundred feet down the book's men at the pumps, "working the long iron handles in pairs, up and down, with a rhythm so perfect it looked like clockwork". A Quarry-Hand sees the sprung leg of a scaffold and the line a rock face will split on, and can shoulder a crate and be taken for one of the shift. A Catalogue Clerk reads the serial stamped in the bronze beside a Legionnaire's grille, and can copy the name the bell murmurs into their book.
 
 ![Phase 127: the quarry at work](screenshots/p127-work-day-3d.jpg)

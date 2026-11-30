@@ -2469,6 +2469,11 @@ Record: `story/Game Layer/Phase 124d - Faces of their own, the next six.md` (eve
 - **Invented (the game's own):** the looks of Perpetua Lisle, Marrit Pell, Brenna Loft and Dunna Sedge, and the name and face of Orrin Pale. None is described in the books.
 - **Made with:** the owner's Hugging Face account, the Space `mcp-tools/Z-Image-Turbo`; about nine pictures a day on the free account.
 
+#### Phase 124f: faces of their own, the next six (built, 29 Nov)
+Record: `story/Game Layer/Phase 124f - Faces of their own, the next six.md`. Painted portraits for Bethan Marl, Moll Fletch, Anselm Fenn, Dessa Quill, Reeve Alder Mossbrook and Ines Tarn; 23 people served, 240 entries still borrow.
+- **Canon, with its source:** Reeve Alder Mossbrook is "(m, 60s) ... Has not slept properly since 412. Decent, ruined" (Vol II l. 42). The other five are in no book.
+- **Invented (the game's own):** every look (the prompts' wording, in the record and `tools/faces/MANIFEST.tsv`). Mossbrook's full white beard is the picture's, not a book's.
+
 #### Phase 127: the callings, part two, the quarry (built, 26 Nov)
 Record: `story/Game Layer/Phase 127 - The callings, part two.md`; design: `Phase 127 - The callings, part two (design, for the builder).md`. **Built:** the quarry at work (`js/quarrywork127.js`, switch "The quarry at work", off in Original and Low): the shift at the faces, the drums and the spoil, the change at six under the headframe, the clerk at the rim, and the grey-smocked men at the pumps; the Quarry-Hand's and the Catalogue Clerk's sights and acts (`js/callings127.js`); the three catches left from Phase 126; the Root-vault's Legionnaire renamed.
 - **Canon, with its source (Book One, full manuscript):** "There were men at the pumps. A dozen of them, in grey smocks, working the long iron handles in pairs, up and down, with a rhythm so perfect it looked like clockwork." (l. 1777); the cable-drums, the glass-channels, the gantries and the depots (l. 1715); a clerk "in Consortium drab with ink on his cuffs and a tally-book" (l. 2598); the serial stamped in the bronze beside a Legionnaire's grille (l. 4828); proctors surrender "the name and the family" (l. 4411), so a proctor's plate is blank; Mirren Salk is the wheelwright's widow whose core is in the Kestrel's hold (l. 4560), so no bell in the game may be her.
