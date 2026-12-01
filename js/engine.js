@@ -117,13 +117,27 @@ const Engine = (() => {
       im.src = src;
     });
   }
+  // The sprites' paintings are decoded one at a time, but written in all together, and only once every script tag has run
+  // (30 Nov 2026). They used to be written in as each was decoded, while the later scripts were still arriving: a module
+  // that dresses people in other colours makes its copies the moment it finds its base painting, so on a slow line it
+  // made them before the modules loaded after it existed (js/faces124.js, which keeps their skin), and on a quick one
+  // after. Two games did not paint the same people. Now no module ever sees a person's painting, or half of them, before
+  // all the modules are there. test/artorder holds this.
+  // The textures and the hands are written in as they are decoded, as they always were: they come first, and the extras
+  // (the Long Night, the Flume, the Cantabile, Phase 22) paint their own walls from them as their scripts load.
+  function scriptsIn() {
+    return new Promise((res) => {
+      const go = () => setTimeout(res, 0);   // after every DOMContentLoaded handler too
+      if (typeof document !== 'undefined' && document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go, { once: true }); else go();
+    });
+  }
   async function loadAll(onProgress) {
     const keys = [
       ...Object.keys(ASSETS.tex).map(k => ['tex', k]),
       ...Object.keys(ASSETS.spr).map(k => ['spr', k]),
       ...Object.keys(ASSETS.fp).map(k => ['fp', k]),
     ];
-    let n = 0;
+    let n = 0; const got = [];
     for (const [kind, k] of keys) {
       const im = await loadDataUrl(ASSETS[kind][k]);
       const c = document.createElement('canvas');
@@ -132,12 +146,12 @@ const Engine = (() => {
       cx.drawImage(im, 0, 0);
       const d = cx.getImageData(0, 0, im.width, im.height);
       const u32 = new Uint32Array(d.data.buffer);
-      if (kind === 'tex') textures[k] = u32;
-      else if (kind === 'spr') { sprites[k] = { w: im.width, h: im.height, data: u32, img: im }; const md = ASSETS.meta && ASSETS.meta[k]; if (md) { sprites[k].hs = md.hs || 1; sprites[k].cx = md.cx == null ? 0.5 : md.cx; sprites[k].dy = md.dy || 0; } }
-      else images[k] = im;
+      if (kind === 'tex') textures[k] = u32; else if (kind === 'spr') got.push([k, im, u32]); else images[k] = im;
       n++;
       if (onProgress) onProgress(n / keys.length);
     }
+    await scriptsIn();
+    for (const [k, im, u32] of got) { sprites[k] = { w: im.width, h: im.height, data: u32, img: im }; const md = ASSETS.meta && ASSETS.meta[k]; if (md) { sprites[k].hs = md.hs || 1; sprites[k].cx = md.cx == null ? 0.5 : md.cx; sprites[k].dy = md.dy || 0; } }
   }
 
   // ---- colour helpers -------------------------------------------------
