@@ -58,4 +58,10 @@ Each of these is a build with its own reading of the books, not a small piece:
 - **Greenroot shut up and frightened** (the owner's ruling of 26 Nov): a few faces at windows, one door that opens, the three "nobody" lines reworded.
 - **Kaelen's needle as a pinch** (finger and thumb together, in two hand styles).
 - **The Opus builder's line**: Phase 127b (the Flambeau Penitent, the Clerk, the Quarry-Hand at the Rite pumps), the headframe's wheel at the shift change (3D view), Phase 126b, Phase 114.
-- **The next faces** (Merrin Oake, Tomas, Ilse Brennan, Lissa Merrow, then the crowds): these need the owner's Chrome open and his Hugging Face allowance.
+- **The next faces**: six were painted the same night (Merrin Oake, Tomas, Ilse Brennan, Lissa Merrow, Hob Wendle, Umber) and go in as Phase 124g on their own branch. The lamplighter and the crowds wait for the next day's allowance on the owner's Hugging Face.
+
+## 8. The full run of every suite
+
+All 234 suites were run on this branch: 233 two at a time, and the 3D suite (`r3d21`, 24 of 24) alone. 222 of the 233 were green in the two-at-a-time run. Each of the eleven that was not was run again alone with the machine quiet, and all eleven were green alone: `air11`, `greening14`, `deepsky113`, `partner19`, `sprites21`, `deep16`, `flume16`, `kit12`, `screens`, `net19`, and `sync19` (green on two of three runs alone; the third was its prediction check, as in section 6).
+
+**One thing learned, for the next full run.** `air11`, `greening14` and `deepsky113` each compare a frame of Oakhaven between two games, and each went red only while two suites shared the machine. The cause is the first optimisation's rule for slow frames (`js/paintfolk76.js`: when a frame takes over a twentieth of a second, fewer walking people are repainted in it, and the rest keep their last picture). A loaded build machine makes slow frames, so the two games being compared can be a walking-step apart. That is the rule working as meant on a slow machine, not a fault in the game; these three join the suites best run alone.
