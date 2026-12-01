@@ -210,7 +210,11 @@ const QUARRYWORK127 = (function () {
       let n = 0;
       pumps.forEach((p, pi) => {   // js/rite43.js's own places at a pump: a pair either side, a third behind at [0, 0.8]
         man('pm' + n++, p.x - 0.75, p.y + 0.15, pi, 1, 0); man('pm' + n++, p.x + 0.75, p.y + 0.15, pi, -1, PI);
-        if (pi < 3) man('pm' + n++, p.x, p.y + 0.8, pi, 0, -PI / 2);
+        if (pi < 3) {
+          man('pm' + n++, p.x, p.y + 0.8, pi, 0, -PI / 2);
+          // the three of a set know their pump and the place each began in (0 left, 1 right, 2 ready): see relief()
+          for (let k = 0; k < 3; k++) Object.assign(out[out.length - 3 + k], { _set: [p.x, p.y], _slot: k });
+        }
         handle('ph' + pi, p.x, p.y + 0.15, pi);
       });
     } else if (m.id === 'clearing') {
@@ -254,6 +258,34 @@ const QUARRYWORK127 = (function () {
     if (e._side) { const k = e._side * s; e.animSY = 1 + 0.035 * k; e.animLift = 0.02 * k; }   // a pair, one up and one down
   }
 
+  // ================================================================ the third man changes places (30 Nov 2026) [PROPOSED]
+  // The design's line, owed since Phase 127: "the third man of each set changes places with one on the handle every 40
+  // strokes; reduce motion: no change". The book has the dozen "working the long iron handles in pairs" (MS 1777); that a
+  // third stands ready is js/rite43.js's own, and that he takes a turn is the game's. Every 40 strokes one man steps back
+  // from the handle and the ready man steps up, the left hand and the right by turns, each set a third of the way round
+  // from the last so the room never changes all at once. Where each man stands is a pure function of the game's clock:
+  // nothing is kept, nothing is saved, and no dice are thrown.
+  const RELIEF = { strokes: 40, walk: 2.6 };
+  const SLOT = [[-0.75, 0.15, 1, 0], [0.75, 0.15, -1, PI], [0, 0.8, 0, -PI / 2]];   // dx, dy, side on the handle, facing
+  function slotAfter(slot, swaps) {
+    let s = slot;
+    for (let k = 1; k <= swaps % 6; k++) { const other = k % 2 ? 0 : 1; if (s === 2) s = other; else if (s === other) s = 2; }   // the ready man and the left, then the right
+    return s;
+  }
+  function relief(ents, t) {
+    const P = RELIEF.strokes * STROKE, still = reduced();
+    for (const e of ents) {
+      if (!e || !e._set || e._slot == null) continue;
+      const tt = still ? 0 : Math.max(0, t) + e._pump * P / 3, j = Math.floor(tt / P), into = tt - j * P;
+      const a = slotAfter(e._slot, j), b = slotAfter(e._slot, j + 1), w = !still && a !== b && into > P - RELIEF.walk ? (into - (P - RELIEF.walk)) / RELIEF.walk : 0;
+      const u = w * w * (3 - 2 * w), A = SLOT[a], B = SLOT[b];
+      // each keeps to his own left as they pass, so the two never walk through one another
+      const bow = w > 0 ? 0.2 * Math.sin(PI * u) : 0, vx = B[0] - A[0], vy = B[1] - A[1], vl = Math.hypot(vx, vy) || 1;
+      e.x = e._set[0] + A[0] + vx * u - vy / vl * bow; e.y = e._set[1] + A[1] + vy * u + vx / vl * bow;
+      e._side = w > 0 ? 0 : A[2]; e.facing = w > 0.5 ? B[3] : A[3];
+    }
+  }
+
   // ================================================================ the wiring
   const ROW = ['gfx-quarryWork127', TX.optLabel, TX.optHint];
   function syncRow() {
@@ -294,7 +326,7 @@ const QUARRYWORK127 = (function () {
       update = function () {
         const r = _u.apply(this, arguments);
         // a place that has gone (the Rite began while you stood in it): take everything down
-        try { if (hasG() && MAPS.indexOf(G.mapId) >= 0) { const t0 = now(); if (!on() && G.ents.some((e) => e && e._q127)) unstage(G.map); stats.sumT += now() - t0; } } catch (e) { warnOnce('update', e); }
+        try { if (hasG() && MAPS.indexOf(G.mapId) >= 0) { const t0 = now(); if (!on() && G.ents.some((e) => e && e._q127)) unstage(G.map); else if (G.mapId === 'rootvault') relief(G.ents, G.time); stats.sumT += now() - t0; } } catch (e) { warnOnce('update', e); }
         return r;
       };
     }
@@ -332,7 +364,7 @@ const QUARRYWORK127 = (function () {
 
   const roster = () => { try { return LIFE60.PLACES.quarry ? LIFE60.PLACES.quarry.roster : null; } catch (e) { return null; } };
   const staged = () => (hasG() ? G.ents.filter((e) => e && (e._q127 || (e._life && /^q127_/.test(e._life)))) : []);
-  const api = { TEXTS, TX, FLAG, on, gone, fight, roster, staged, stats, stage, pose, plan, PLACE, ROW, syncRow, toggle, STROKE };
+  const api = { TEXTS, TX, FLAG, on, gone, fight, roster, staged, stats, stage, pose, plan, PLACE, ROW, syncRow, toggle, STROKE, RELIEF, relief, slotAfter };
   return api;
 })();
 if (typeof window !== 'undefined') window.QUARRYWORK127 = QUARRYWORK127;

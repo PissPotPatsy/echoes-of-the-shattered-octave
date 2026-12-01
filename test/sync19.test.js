@@ -342,6 +342,9 @@ const TRACE = () => {
     // ---- bounded snapshots: a 30-enemy scene around the host
     {
       await host.page.evaluate(() => {
+        // (30 Nov 2026) the scene's dice are seeded: thirty foes chasing by unseeded dice gave 10 to 18 KB/s from one run
+        // to the next against the 20 KB/s the check allows, and the suite failed by turns. The limit is not moved.
+        { let sd = 19190; Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647; }
         loadMap('clearing', { x: 14.5, y: 14.5, dir: 0 }); G.state = 'play'; G.player.hp = G.player.hpMax = 99999;
         for (let i = 0; i < 30; i++) { const a = i / 30 * Math.PI * 2, e = hydrate({ kind: 'enemy', type: i % 3 ? 'hound' : 'proctor', x: 14.5 + Math.cos(a) * 5, y: 14.5 + Math.sin(a) * 5 }); e.state = 'chase'; e.alertT = 99; G.ents.push(e); }
       });

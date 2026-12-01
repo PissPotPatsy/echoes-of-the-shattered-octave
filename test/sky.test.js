@@ -196,6 +196,10 @@ const HELPERS = () => {
       const mean = (f) => { let s = 0; for (const i of f.idx) { const a = f.off.fb[i], b = f.on.fb[i]; s += Math.abs((a & 255) - (b & 255)) + Math.abs(((a >> 8) & 255) - ((b >> 8) & 255)) + Math.abs(((a >> 16) & 255) - ((b >> 16) & 255)); } return f.idx.length ? s / f.idx.length : 0; };
       const fe = fly('whispergrove', 20.5, 20.5, 1.0, 0.5, 100.05, 1.0, 1); const mE = mean(fe), m1 = mean(f1);
       check(fe.idx.length > 0 && mE < m1 * 0.25, 'the flight fades in at its start (each pixel changes by ' + mE.toFixed(1) + ' against ' + m1.toFixed(1) + ' in mid-flight; ' + fe.idx.length + ' px of ' + f1.idx.length + ')');
+      // after dark her four lift-tanks glow "the faint cobalt of drift-glass" (Book One, MS l. 674) while the hull goes dark
+      const fN = fly('whispergrove', 20.5, 20.5, 1.0, 0.0, 106, 1.0, 1);
+      { let tank = 0, hull = 0, hullSum = 0; for (const i of fN.idx) { const p = fN.on.fb[i], r = p & 255, g = (p >> 8) & 255, b = (p >> 16) & 255; if (b > 110 && b > r + 40) tank++; else if (!(r > 200 && g > 150)) { hull++; hullSum += (r + g + b) / 3; } }
+        check(tank >= 8 && hull > 40 && hullSum / hull < 70, 'after dark the Kestrel\'s lift-tanks glow cobalt under a dark hull (' + tank + ' glowing pixels; the hull\'s ' + hull + ' average ' + (hullSum / Math.max(1, hull)).toFixed(0) + ' of 255)'); }
       // outside the 12-second window, nothing
       const fn = fly('whispergrove', 20.5, 20.5, 1.0, 0.5, 130, 1.0, 1); check(fn.idx.length === 0 && !fn.st.active, 'no Kestrel outside its window');
       // the forced hook is only a test hook: clear it and the schedule rules
