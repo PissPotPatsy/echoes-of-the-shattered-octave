@@ -577,6 +577,14 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 ![The Options row for the 3D drawing size](screenshots/opt2-options.jpg)
 
+**Owed, 30 Nov.** Two fresh games now paint the same people: the paintings used to be written in while the later scripts were still arriving, so on a slow line thirty-one recoloured townsfolk were made before the module that keeps their skin existed. In the Root-vault the third pump man changes places every forty strokes. After dark the Drift-Kestrel's four lift-tanks glow cobalt. The grass tufts are cut at twice the size. The record is `story/Game Layer/Owed, 30 Nov 2026 - two games alike, and five small pieces.md`.
+
+| The Kestrel after dark (3D view) | The pumps at the change |
+|---|---|
+| ![The Kestrel after dark](screenshots/owed30-kestrel-night.jpg) | ![The pumps at the change](screenshots/owed30-pumps.jpg) |
+
+![The grass tufts, before (top) and after](screenshots/owed30-tufts.jpg)
+
 | Scene (classic view, Low, processor slowed four times) | Frames a second before | after |
 | --- | --- | --- |
 | Oakhaven street | 7 | 14 (20 to 24 once settled) |
