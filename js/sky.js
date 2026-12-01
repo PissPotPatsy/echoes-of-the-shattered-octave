@@ -487,17 +487,21 @@ const SKY = (() => {
     c: [150, 154, 158], C: [118, 122, 126], R: [96, 100, 104], p: [138, 42, 34], l: [60, 48, 36],
     Y: [120, 168, 236], B: [64, 104, 176], D: [40, 64, 120], S: [58, 42, 24], g: [224, 176, 80], L: [255, 208, 112],
   };
+  // the lift-tanks' three blues: after dark they glow "the faint cobalt of drift-glass" (Book One, MS l. 674) while the
+  // rest of her dims with the sky (30 Nov 2026; owed since the ship was redrawn on 26 Nov)
+  const SHIP_TANK = 'YBD', TANK_GLOW = 0.85;
   const SW = SHIP_ART[0].length, SHH = SHIP_ART.length;
-  const ship = { S: 0, dw: 0, dh: 0, r: null, g: null, b: null, a: null, lamps: [] };
+  const ship = { S: 0, dw: 0, dh: 0, r: null, g: null, b: null, a: null, tank: null, lamps: [] };
   function buildShip(S) {
     const dw = SW * S, dh = SHH * S, n = dw * dh;
-    const r = new Uint8Array(n), g = new Uint8Array(n), b = new Uint8Array(n), a = new Uint8Array(n), lamps = [];
+    const r = new Uint8Array(n), g = new Uint8Array(n), b = new Uint8Array(n), a = new Uint8Array(n), tank = new Uint8Array(n), lamps = [];
     for (let j = 0; j < SHH; j++) for (let i = 0; i < SW; i++) {
       const ch = SHIP_ART[j][i], c = SHIP_PAL[ch]; if (!c) continue;
       if (ch === 'L') lamps.push([i * S, j * S]);
-      for (let yy = 0; yy < S; yy++) for (let xx = 0; xx < S; xx++) { const o = (j * S + yy) * dw + i * S + xx; r[o] = c[0]; g[o] = c[1]; b[o] = c[2]; a[o] = 255; }
+      const tk = SHIP_TANK.indexOf(ch) >= 0 ? 1 : 0;
+      for (let yy = 0; yy < S; yy++) for (let xx = 0; xx < S; xx++) { const o = (j * S + yy) * dw + i * S + xx; r[o] = c[0]; g[o] = c[1]; b[o] = c[2]; a[o] = 255; tank[o] = tk; }
     }
-    Object.assign(ship, { S, dw, dh, r, g, b, a, lamps });
+    Object.assign(ship, { S, dw, dh, r, g, b, a, tank, lamps });
     return true;
   }
   function drawFlyover(F) {
@@ -518,6 +522,7 @@ const SKY = (() => {
     const fade = Math.min(1, f.u * FLY.dur, (1 - f.u) * FLY.dur);   // ease in and out over the first and last second
     const night = nightOf(F);
     const dayM = (0.34 + 0.66 * F.skyDay) * (1 - F.wx.dark * 0.45);
+    const hullM = dayM * 0.8, tankM = night > 0.3 ? hullM + (1 - hullM) * Math.min(1, night) * TANK_GLOW : hullM;   // the tanks keep their own light
     // hazed: the ship is only ever part-covered, and the weather thins it further
     const dens = 0.8 * fade * clamp(1 - F.wx.haze * 1.6, 0.15, 1);
     const x0 = Math.round(xc - dw / 2), y0 = Math.round(yc - dh / 2), flip = f.dir < 0;
@@ -530,7 +535,8 @@ const SKY = (() => {
         const o = yy * w + xx; if (mbuf[o] !== 1) continue;
         const al = sa / 255 * dens;
         const px = fb[o], pr = px & 255, pg = (px >> 8) & 255, pb = (px >> 16) & 255;
-        fb[o] = (255 << 24) | ((pb + (ship.b[so] * dayM * 0.8 - pb) * al) << 16) | ((pg + (ship.g[so] * dayM * 0.8 - pg) * al) << 8) | (pr + (ship.r[so] * dayM * 0.8 - pr) * al);
+        const m = ship.tank[so] ? tankM : hullM;
+        fb[o] = (255 << 24) | ((pb + (ship.b[so] * m - pb) * al) << 16) | ((pg + (ship.g[so] * m - pg) * al) << 8) | (pr + (ship.r[so] * m - pr) * al);
         n++;
       }
     }
@@ -566,7 +572,7 @@ const SKY = (() => {
       return Object.assign({}, forced);
     },
     flightAt,
-    ship: { art: SHIP_ART, pal: SHIP_PAL },   // Phase 21 (js/light21.js draws her on the 3D renderer's sky dome)
+    ship: { art: SHIP_ART, pal: SHIP_PAL, tank: SHIP_TANK, tankGlow: TANK_GLOW },   // Phase 21 (js/light21.js draws her on the 3D renderer's sky dome)
     state() { return Object.assign({}, last); },
     panorama,
     hooks: { stars: drawStars, panoramas: drawPanorama, flyovers: drawFlyover },   // so a test can time each on its own

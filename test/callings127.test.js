@@ -650,6 +650,27 @@ async function startGame(browser, block) {
         out.rvSolid = rv.filter((e) => G.map.isSolidCell(e.x | 0, e.y | 0)).length;
         G.flags.r43 = 1; T.at('rootvault', 34.5, 11.6, -Math.PI / 2, 10 / 24); T.step(2);
         out.rvRite = G.ents.filter((e) => e._q127).length; G.flags.r43 = 0;
+        // 25b. the third man changes places every forty strokes (30 Nov 2026; owed from the design)
+        {
+          T.at('rootvault', 34.5, 11.6, -Math.PI / 2, 10 / 24); T.step(2);
+          const Q = QUARRYWORK127, P = Q.RELIEF.strokes * Q.STROKE, t0 = G.time;
+          const set0 = () => G.ents.filter((e) => e._q127 && e._set && e._pump === 0);
+          const at = (t) => { Q.relief(G.ents, t); return set0().map((e) => [e._q127, +(e.x - e._set[0]).toFixed(3), +(e.y - e._set[1]).toFixed(3), e._side].join(':')).join(' '); };
+          const where = (t) => { Q.relief(G.ents, t); const o = {}; for (const e of set0()) o[e._q127] = Math.abs(e.y - e._set[1] - 0.8) < 1e-6 ? 'ready' : e._side === 1 ? 'left' : e._side === -1 ? 'right' : 'walking'; return o; };
+          const first = where(1), late = where(P - Q.RELIEF.walk - 0.01), mid = where(P - Q.RELIEF.walk / 2), next = where(P + 1), after2 = where(2 * P + 1);
+          const ready = (o) => Object.keys(o).find((k) => o[k] === 'ready');
+          out.relief = { sets: new Set(G.ents.filter((e) => e._set).map((e) => e._pump)).size, men: G.ents.filter((e) => e._set).length,
+            start: Object.values(first).sort().join(','), midWalking: Object.values(mid).filter((v) => v === 'walking').length,
+            changed: ready(first) !== ready(next) && Object.values(next).sort().join(',') === 'left,ready,right', again: ready(next) !== ready(after2) && ready(after2) !== ready(first),
+            lateSame: JSON.stringify(first) === JSON.stringify(late), pure: at(P + 1) === (at(7), at(P + 1)), round: at(6 * P + 1) === at(1),
+            // the sets do not change together: at the moment set 0 is walking, set 1 and set 2 stand
+            stagger: (() => { Q.relief(G.ents, P - Q.RELIEF.walk / 2); return G.ents.filter((e) => e._set && e._pump !== 0 && e._side === 0 && Math.abs(e.y - e._set[1] - 0.8) > 1e-6).length; })(),
+            solid: (() => { let n = 0; for (let t = 0; t < 3 * P; t += 0.37) { Q.relief(G.ents, t); n += G.ents.filter((e) => e._set && G.map.isSolidCell(e.x | 0, e.y | 0)).length; } return n; })(),
+            still: (() => { const was = GFX.reduceMotion; GFX.reduceMotion = true; const a = at(1), b = at(P + 1), c = at(P - 1); GFX.reduceMotion = was; return a === b && b === c; })() };
+          // and the step itself applies it from the game's clock
+          G.time = P + 1; T.step(1); out.relief.byStep = JSON.stringify(where(G.time)) === JSON.stringify((() => { const o = {}; for (const e of set0()) o[e._q127] = Math.abs(e.y - e._set[1] - 0.8) < 1e-6 ? 'ready' : e._side === 1 ? 'left' : e._side === -1 ? 'right' : 'walking'; return o; })());
+          G.time = t0;
+        }
         // the rim clerk
         T.at('clearing', 20.5, 8.5, -Math.PI / 2, 10 / 24); T.step(2);
         const rc = G.ents.find((e) => e._q127 === 'rimclerk');
@@ -668,6 +689,12 @@ async function startGame(browser, block) {
       check(r.gone && r.gone.rite_started === 0 && r.gone.greening === 0, '24. from rite_started, and from the Greening, no walker, pump man, handle or rim clerk in the quarry, the Root-vault or the clearing (' + JSON.stringify(r.gone) + ')');
       check(r.rv === 11 && r.rvHandles === 4 && r.rvOwn === true && r.rvSolid === 0, '25. the Root-vault casing: eleven pump men and the map\'s own Hollow at the pumps, four handles, none in a solid cell (' + r.rv + ', ' + r.rvHandles + ')');
       check(r.rvRite === 0, '25. with js/rite43.js at stage 1 or more the module stages none (' + r.rvRite + ')');
+      { const q = r.relief || {};
+        check(q.sets === 3 && q.men === 9 && q.start === 'left,ready,right' && q.lateSame, '25b. three of the four pumps have a set of three: a man either side of the handle and one standing ready, for forty strokes (' + q.sets + ' sets, ' + q.men + ' men)');
+        check(q.midWalking === 2 && q.changed && q.again, '25b. then the ready man steps up and one steps back (two walking at the change), the left hand and the right by turns');
+        check(q.pure && q.round && q.byStep, '25b. where each man stands is a pure function of the game\'s clock, comes round after six changes, and the step applies it');
+        check(q.stagger === 0 && q.solid === 0, '25b. the three sets never change together, and nobody walks through a wall (' + q.stagger + ', ' + q.solid + ')');
+        check(q.still, '25b. with Reduce motion nobody changes places'); }
       check(r.solid === 0 && r.through === true && r.swing === true && r.enemies === 0, '26. not in the way: nothing staged is solid or an enemy, the player walks through a walker\'s cell, a swing at a walker does no damage and no crime');
       check(r.rim === true && r.rimCard === true, '22. the clerk at the headframe stands on open ground on the rim, not solid, with his look card W8');
     }

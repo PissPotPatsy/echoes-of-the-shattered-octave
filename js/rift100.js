@@ -95,7 +95,7 @@ const RIFT100 = (function () {
     northWalk: S('The wall-walk goes on north, battery after battery, for three miles more. A corporal\'s rope is across it here, and a talk-roster nailed to the post.'),
     southWalk: S('The wall-walk goes on south toward Tower Four and the yard of the Discharge. A rope is across it here.'),
     gate: S('The west gate of Null-Watch'),
-    gateMsg: S('The west gate is shut and the bar is down. Beyond it is the plain, the mooring-field four miles out, and the road to the Redoubt with its ninety posts. The gate-guard talks to you about the price of boot-grease until you go away.'),
+    gateMsg: S('The west gate is shut and the bar is down. Beyond it is the plain, the mooring-field four miles out, and the road to the Redoubt. The gate-guard talks to you about the price of boot-grease until you go away.'),
     gateSign: S('The west gate. The plain is on the other side of it.'),
     hallsDoor: S('The Talking Halls'), hallsOut: S('Out to the street'),
     magPostern: S('Magazine Four\'s postern'),

@@ -32,8 +32,10 @@ PIECES = [
     ('p_cart', 'cart.png', (100, 76), {'anchor': 'bottom'}),
     ('p_crate', 'crate.png', (56, 56), {'anchor': 'bottom'}),
     ('p_statue_broken', 'statue.png', (56, 100), {'anchor': 'bottom'}),
-    ('p_grass1', 'grass2.png', (40, 34), {'anchor': 'bottom', 'flip': True}),   # the broad clump, turned about (the tall tuft painting is too thin at this size)
-    ('p_grass2', 'grass2.png', (40, 34), {'anchor': 'bottom'}),
+    # (30 Nov 2026) the three tufts are cut at twice the stand-ins' size: at 40 by 34 they read as blocks at arm's length.
+    # The engine sizes a sprite by its place in the world, not by its pixels, so they stand as tall as before.
+    ('p_grass1', 'grass2.png', (80, 68), {'anchor': 'bottom', 'flip': True}),   # the broad clump, turned about (the tall tuft painting is too thin at this size)
+    ('p_grass2', 'grass2.png', (80, 68), {'anchor': 'bottom'}),
     ('p_reed1', 'reeds.png', (28, 96), {'anchor': 'bottom'}),
     ('p_cart_broken', 'cart_broken.png', (100, 76), {'anchor': 'bottom'}),
     # wall decals: a cut-out with a transparent margin (the engine lays them over the wall; test/surfaces.test.js wants both)
@@ -47,7 +49,7 @@ PIECES = [
     ('p_statue_broken2', 'statue2.png', (72, 64), {'anchor': 'bottom'}),
     ('p_statue_head', 'statue_head.png', (36, 32), {'anchor': 'bottom', 'margin': 2}),
     # the last of them: the third tuft, the second reed, posters two and three, the second Synod notice
-    ('p_grass3', 'grass3.png', (40, 34), {'anchor': 'bottom', 'tone': (0.62, 0.7)}),   # an autumn tuft, toned to sit with the other two
+    ('p_grass3', 'grass3.png', (80, 68), {'anchor': 'bottom', 'tone': (0.62, 0.7)}),   # an autumn tuft, toned to sit with the other two
     ('p_reed2', 'reeds2.png', (28, 96), {'anchor': 'bottom'}),
     ('d_poster2', 'notice2.png', (64, 64), {'margin': 3}),
     ('d_poster3', 'notice3.png', (64, 64), {'margin': 3}),

@@ -779,8 +779,9 @@ void main() {
       vec2 tq = vec2(uL21Ship.w > 0.5 ? uL21ShipS.x - 1.0 - floor(q.x) : floor(q.x), floor(q.y));
       vec4 sc = texelFetch(uL21ShipT, ivec2(tq), 0);
       if (sc.a > 0.5) {
-        bool lamp = sc.a < 0.9;
+        bool lamp = sc.a < 0.9, tank = sc.a >= 0.9 && sc.a < 0.96;
         vec3 shipC = lamp && uL21Sky2.x > 0.1 ? vec3(1.0, 0.72, 0.28) * 1.6 : sc.rgb * (0.3 + 0.7 * clamp(dot(uL21Hor, vec3(0.5)), 0.0, 1.0)) * 0.85;
+        if (tank && uL21Sky2.x > 0.1) shipC = mix(shipC, sc.rgb, min(1.0, uL21Sky2.x) * 0.85);   // her lift-tanks glow the faint cobalt of drift-glass after dark
         c = mix(c, shipC, uL21Ship.z);
         if (lamp && uL21Sky2.x > 0.1) glowFlag = 1.0;
       }
@@ -1135,7 +1136,7 @@ void main() {
     if (typeof SKY === 'undefined' || !SKY.ship || !SKY.flightAt || !F.outdoor || !flag('flyovers')) return false;
     if (!ship.tex || ship.gl !== gl) {
       const A = SKY.ship.art, PAL = SKY.ship.pal, w = A[0].length, h = A.length, d = new Uint8Array(w * h * 4);
-      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const ch = A[j][i], c = PAL[ch]; if (!c) continue; const o = (j * w + i) * 4; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = ch === 'L' ? 200 : 255; }
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const ch = A[j][i], c = PAL[ch]; if (!c) continue; const o = (j * w + i) * 4; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = ch === 'L' ? 200 : (SKY.ship.tank && SKY.ship.tank.indexOf(ch) >= 0 ? 236 : 255); }   // alpha marks her lamps (200) and her lift-tanks (236)
       ship.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, ship.tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, d);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
