@@ -29,7 +29,9 @@ const WANT = { p113f_marrable: 'own_marrable', p100_tr_b: 'own_watch132', p113_t
   // Phase 124e, the next five (25 Nov 2026)
   p11_dicer: 'own_garrow', p15_dealer: 'own_nessa', p29_agnes: 'own_agnes', p29_ambrose: 'own_ambrose', p29_sim: 'own_sim',
   // Phase 124f, the next six (29 Nov 2026). Bethan Marl was held from 124e and is painted again with gentler words.
-  p13h_wenna: 'own_bethan', p29_moll: 'own_moll', p15l_clerk: 'own_fenn', p16h_dessa: 'own_dessa', p16h_mossbrook: 'own_mossbrook', p16h_ines: 'own_ines' };
+  p13h_wenna: 'own_bethan', p29_moll: 'own_moll', p15l_clerk: 'own_fenn', p16h_dessa: 'own_dessa', p16h_mossbrook: 'own_mossbrook', p16h_ines: 'own_ines',
+  // Phase 124g, the next six (30 Nov 2026). Hob Wendle's file is p_own_wendle: p_hob.jpg is Jabez Barker's old portrait.
+  p16h_steward: 'own_merrin', p9_tomas: 'own_tomas', lib_ilse: 'own_ilse', p30_lissa: 'own_lissa', p30_hob: 'own_wendle', umber: 'own_umber' };
 // NPC entries in the running game (every map loaded) that showed one of the two borrowed portraits before this phase.
 // A later phase that adds a person with a borrowed face changes this number: change it here, and say so in its record.
 // Phase 127 (26 Nov 2026): 263. The quarry at work adds five quarrymen of the shift (p60_q127_dayA, dayB, dayC, nightA, nightB),

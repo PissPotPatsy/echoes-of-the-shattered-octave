@@ -252,6 +252,13 @@ const FACES124 = (function () {
     p16h_dessa: 'own_dessa',          // Dessa Quill, letter-writer
     p16h_mossbrook: 'own_mossbrook',  // Reeve Alder Mossbrook: "m, 60s ... Has not slept properly since 412" (Vol II l. 42)
     p16h_ines: 'own_ines',            // Ines Tarn, night clerk
+    // Phase 124g, the next six (30 Nov 2026; prompts and seeds in tools/faces/MANIFEST.tsv)
+    p16h_steward: 'own_merrin',       // Steward Merrin Oake, Timber Compact (js/heist16.js)
+    p9_tomas: 'own_tomas',            // Reeds-Miner Tomas: "(m, 40s) ... Blunt, kind, three fingers missing" (Vol II l. 43)
+    lib_ilse: 'own_ilse',             // Ilse Brennan: "small, and bent, and white-haired, and her face had gone thin" (Book Four, Part One l. 2011)
+    p30_lissa: 'own_lissa',           // Lissa Merrow: "She was eleven ... an expression of perfect, terrible calm" (Book One, MS l. 1079)
+    p30_hob: 'own_wendle',            // Hob Wendle: "a field-hand of forty, big-shouldered and sheepish" (Book One, ch. 3); p_hob.jpg is Jabez Barker's
+    umber: 'own_umber',               // Umber, a runaway of the Veil (js/data.js); her figure stays Sable's painting
   };
   const OWN_FLAG = 'ownFaces', BORROWED = ['townsman', 'townswoman'];
   try {
