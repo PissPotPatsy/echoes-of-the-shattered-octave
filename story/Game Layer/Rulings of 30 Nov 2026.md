@@ -17,4 +17,13 @@ So the open decisions that could be settled without him were settled by Claude, 
 - Hugging Face PRO (his account and his money).
 - What the Performance overlay reads on his phone and laptop.
 
+## Later the same evening
+
+| When | The owner's words | What it means |
+|---|---|---|
+| 8:31 pm | "is picture 4 one of the massive drills from the story?" (of the Root-vault picture) | Answered: the machine in that picture is one of the four hand pumps (Book One, MS l. 1777). The drill is the Carrow Bore, which "hung in the middle of it on its chains. Its head was buried in the Root to the collar, turning, turning" (MS l. 1775); it is in the same room and a picture of it was sent. In the game it stands about one storey tall, a large drill and not a massive one. |
+| 8:35 pm | "yes add it to the owed list. also each ceiling doesn't just have to be at character height it can vary for more depth and to make things more interesting" | **Ruled: ceilings may differ from place to place.** A room need not be one storey high. **Owed:** the Carrow Bore made to loom as the book has it, in a Root-vault with a roof high enough to hang it from. |
+
+What the engine can do today: each indoor map already has its own ceiling height (`map.ceilZ` in `js/engine.js`; every place leaves it at one storey), and walls reach it. So one height for a whole place is a matter of setting it and checking the place in both views. A ceiling that changes from room to room inside one place is not there yet and would be a piece of engine work in both views.
+
 **"Take care of what's owed"**: see `Owed, 30 Nov 2026 - two games alike, and five small pieces.md`. Done: two fresh games paint the same people; the third pump man; the Kestrel's tanks after dark; the tufts at twice the size; the Redoubt road's line; the shared-game suite's seeded scene. Still owed, and listed there: the mail-cart, Abel Sedge's errand, Greenroot shut up, Kaelen's pinch, the Opus builder's line, the next faces.

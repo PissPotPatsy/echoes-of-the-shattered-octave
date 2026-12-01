@@ -52,6 +52,7 @@ After dark the four tanks keep their cobalt while the hull dims with the sky, in
 
 Each of these is a build with its own reading of the books, not a small piece:
 
+- **The Carrow Bore made to loom** (the owner, 30 Nov, 8:35 pm: "yes add it to the owed list"). The book: "The Carrow Bore hung in the middle of it on its chains. Its head was buried in the Root to the collar, turning, turning, and where it went in, the Root bled." (Book One, MS l. 1775). In the game it is about one storey tall under a one-storey roof. With it, the owner's ruling of the same minute: **ceilings may differ from place to place**, for depth. The Root-vault is the first place to raise (`map.ceilZ` is already there, one height for a whole place); a roof that changes from room to room is engine work in both views.
 - **The mail-cart and its carter** on the Long Common (Book One, MS l. 2622: "the mail-cart brought this up from the Greenroot road. It's been chasing you a fortnight.").
 - **An errand for Abel Sedge**: turf for the clearing's charcoal clamps (Book One l. 604, 608). Abel is the game's own (in no book).
 - **Greenroot shut up and frightened** (the owner's ruling of 26 Nov): a few faces at windows, one door that opens, the three "nobody" lines reworded.
