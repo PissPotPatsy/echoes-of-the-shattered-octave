@@ -24,6 +24,8 @@
 
 ## Each one: the source, and the subject as worded
 
+For Merrin Oake and Tomas the words typed were not kept; their rows here and in the manifest give the list's wording with "a man" said outright, which is how they were typed. The other four are the words as typed.
+
 ### Steward Merrin Oake
 - **Source:** Not in the books; the game's own (`js/heist16.js`).
 - **Subject as worded:** a weather-cured timber steward, a man in his late fifties, lined and weathered, with a short square grey-brown beard cut straight across. Grizzled, clipped hair. Dark, level eyes under heavy brows, a thin clenched mouth. A worn wool coat with a leather yoke at the shoulders, sawdust at the collar, a ribbon of green on the lapel.
