@@ -279,7 +279,9 @@ const QUARRYWORK127 = (function () {
       const tt = still ? 0 : Math.max(0, t) + e._pump * P / 3, j = Math.floor(tt / P), into = tt - j * P;
       const a = slotAfter(e._slot, j), b = slotAfter(e._slot, j + 1), w = !still && a !== b && into > P - RELIEF.walk ? (into - (P - RELIEF.walk)) / RELIEF.walk : 0;
       const u = w * w * (3 - 2 * w), A = SLOT[a], B = SLOT[b];
-      e.x = e._set[0] + A[0] + (B[0] - A[0]) * u; e.y = e._set[1] + A[1] + (B[1] - A[1]) * u;
+      // each keeps to his own left as they pass, so the two never walk through one another
+      const bow = w > 0 ? 0.2 * Math.sin(PI * u) : 0, vx = B[0] - A[0], vy = B[1] - A[1], vl = Math.hypot(vx, vy) || 1;
+      e.x = e._set[0] + A[0] + vx * u - vy / vl * bow; e.y = e._set[1] + A[1] + vy * u + vx / vl * bow;
       e._side = w > 0 ? 0 : A[2]; e.facing = w > 0.5 ? B[3] : A[3];
     }
   }

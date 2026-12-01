@@ -665,6 +665,7 @@ async function startGame(browser, block) {
             lateSame: JSON.stringify(first) === JSON.stringify(late), pure: at(P + 1) === (at(7), at(P + 1)), round: at(6 * P + 1) === at(1),
             // the sets do not change together: at the moment set 0 is walking, set 1 and set 2 stand
             stagger: (() => { Q.relief(G.ents, P - Q.RELIEF.walk / 2); return G.ents.filter((e) => e._set && e._pump !== 0 && e._side === 0 && Math.abs(e.y - e._set[1] - 0.8) > 1e-6).length; })(),
+            apart: (() => { Q.relief(G.ents, P - Q.RELIEF.walk / 2); const w = set0().filter((e) => e._side === 0 && Math.abs(e.y - e._set[1] - 0.8) > 1e-6); return w.length === 2 ? Math.hypot(w[0].x - w[1].x, w[0].y - w[1].y) : -1; })(),
             solid: (() => { let n = 0; for (let t = 0; t < 3 * P; t += 0.37) { Q.relief(G.ents, t); n += G.ents.filter((e) => e._set && G.map.isSolidCell(e.x | 0, e.y | 0)).length; } return n; })(),
             still: (() => { const was = GFX.reduceMotion; GFX.reduceMotion = true; const a = at(1), b = at(P + 1), c = at(P - 1); GFX.reduceMotion = was; return a === b && b === c; })() };
           // and the step itself applies it from the game's clock
@@ -693,7 +694,7 @@ async function startGame(browser, block) {
         check(q.sets === 3 && q.men === 9 && q.start === 'left,ready,right' && q.lateSame, '25b. three of the four pumps have a set of three: a man either side of the handle and one standing ready, for forty strokes (' + q.sets + ' sets, ' + q.men + ' men)');
         check(q.midWalking === 2 && q.changed && q.again, '25b. then the ready man steps up and one steps back (two walking at the change), the left hand and the right by turns');
         check(q.pure && q.round && q.byStep, '25b. where each man stands is a pure function of the game\'s clock, comes round after six changes, and the step applies it');
-        check(q.stagger === 0 && q.solid === 0, '25b. the three sets never change together, and nobody walks through a wall (' + q.stagger + ', ' + q.solid + ')');
+        check(q.stagger === 0 && q.solid === 0 && q.apart > 0.3, '25b. the three sets never change together, nobody walks through a wall, and the two pass each other, not through each other (' + q.stagger + ', ' + q.solid + ', ' + (q.apart || 0).toFixed(2) + ' tiles apart at the middle)');
         check(q.still, '25b. with Reduce motion nobody changes places'); }
       check(r.solid === 0 && r.through === true && r.swing === true && r.enemies === 0, '26. not in the way: nothing staged is solid or an enemy, the player walks through a walker\'s cell, a swing at a walker does no damage and no crime');
       check(r.rim === true && r.rimCard === true, '22. the clerk at the headframe stands on open ground on the rim, not solid, with his look card W8');
