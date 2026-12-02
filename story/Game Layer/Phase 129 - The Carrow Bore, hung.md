@@ -67,7 +67,7 @@ Twenty-eight suites, one at a time, on the branch:
 | `text121` | 68 | 0 |
 | `strangers125` | 24 | 0 |
 | `story-i18n` | 17 | 0 |
-| `pwa18` | 88 | 2 |
+| `pwa18` | 88 | 1 |
 | `firesmoke` | 1 | 0 |
 | `rigging12` | 108 | 0 |
 | `score` | 1 | 0 |
