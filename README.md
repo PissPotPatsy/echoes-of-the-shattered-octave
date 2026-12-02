@@ -18,6 +18,8 @@ Explore Oakhaven and the land past the Hedge, then sail the Drift-Kestrel to Whi
 
 > The older copy at shattered-octavebook1.pplx.app is out of date and is not updated any more; use the links above.
 
+> **What is still to be done, and where the books and the World Bible are kept:** [`HANDOVER.md`](HANDOVER.md).
+
 ## See it move
 
 <table>
@@ -599,6 +601,12 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 **Faces of their own, the next six (Phase 124g).** Steward Merrin Oake, Reeds-Miner Tomas, Ilse Brennan, Lissa Merrow, Hob Wendle and Umber have painted portraits of their own in the talk window; 29 people do now.
 
 ![Phase 124g: six more faces](screenshots/p124g-faces.jpg)
+
+**The Carrow Bore, hung (Phase 129).** The book has the Bore hang "in the middle of it on its chains", its head "buried in the Root to the collar", in a chamber whose walls go "away into the dark above". The Root-vault's roof is now 3.4 storeys up, and the Bore hangs from it on four chains with green-gold glass welling at its foot (Options: "The Carrow Bore on its chains"; off in the Original preset). Before, it stood under a cottage-height roof with its whole screw showing.
+
+| Before | After (Classic view) | After (3D view) |
+|---|---|---|
+| ![Before](screenshots/p129-bore-before.jpg) | ![Classic](screenshots/p129-bore-classic.jpg) | ![3D](screenshots/p129-bore-3d.jpg) |
 
 **The callings, part two: the quarry (Phase 127).** The Oakhaven quarry is at work (Options: "The quarry at work"): men at the faces, the drums and the spoil, the shift changing at six under the headframe, a clerk with a tally-book at the rim, and four hundred feet down the book's men at the pumps, "working the long iron handles in pairs, up and down, with a rhythm so perfect it looked like clockwork". A Quarry-Hand sees the sprung leg of a scaffold and the line a rock face will split on, and can shoulder a crate and be taken for one of the shift. A Catalogue Clerk reads the serial stamped in the bronze beside a Legionnaire's grille, and can copy the name the bell murmurs into their book.
 
