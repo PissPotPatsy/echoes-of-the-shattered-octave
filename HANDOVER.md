@@ -42,7 +42,7 @@ All of it is in `story/` on main (286 files).
 - Book Two Part One (Ch4-7), Book Three (all three parts), Book Four Part One: opening, closing and middle passages taken from the Project's copy were all found in the repo's copy. This is a check by sample, not word for word.
 - World Bible Vol I, II, III, III(b), IV, V, VI, VII, VII(b), the three Source documents and the Game Design Document: passages taken from the Project's copy (three to five each) were all found in the repo's copy. By sample, not word for word.
 - **Only in the repo, not in the Project:** Book One, Book Two Part One Ch1-3, Book Four Part Two, the Series Bible, Source 04, the Library of the Reach. The repo is the only home of these. Keep a copy of the repo somewhere besides GitHub (see section 5).
-- **Only in the Project, not in the repo** (none is a book or a bible volume):
+- **Only in the Project, not in the repo** (none is a book or a bible volume; all copied into `story/Game Layer/From the Project/` on 2 December):
   - `claude/Graphics - Reaching the Benchmark Pictures (research report).md` (9 Nov)
   - `claude/Game - Roadmap and handover (13 Nov 2026).md` (overtaken by the later roadmaps)
   - `claude/Game - R11 Phase 1 / Phase 2 / Phase 4 New In-Game Text (for review).md` (the lines themselves are in the game's code and French files)
@@ -50,6 +50,8 @@ All of it is in `story/` on main (286 files).
   - The Project's three rulings of 14 and 17 November had no file of their own in the repo; they are copied in now as `story/Game Layer/Rulings of 14 Nov 2026 (Phases 89 and 90).md` and `Rulings of 17 Nov 2026 (Phases 95 and 96).md`.
 
 The Project lives on claude.ai and does not depend on the GitHub account.
+
+**2 December: making the Project match the repo exactly.** Every book and bible copy in the Project is older than the repo's. The changes since are small but real: the 29 October books check altered one to four lines in Book Two (both parts), Book Three Parts Two and Three, and Book Four Part One; the ruling of 5 November altered a line of Vol III(b); the date fixes of 20 October altered Vol I and Vol II. Claude's tools can put a file into the Project only after reading every word of it in the conversation, and the full set is about 1.9 MB, so the exact copies were handed to the owner instead: `Shattered Octave books and bible (2 Dec 2026).zip`, 24 files (9 book files, 11 World Bible volumes, 4 sources), each checked byte for byte against the repo. Once he adds them to the Project, the 21 older copies there are deleted (on his word) and the two match.
 
 ## 3. Work still to do, in the order I would take it
 
@@ -77,13 +79,12 @@ The Project lives on claude.ai and does not depend on the GitHub account.
 
 ## 4. Waiting on the owner's word
 
-- **The Carrow Bore** [PROPOSED]: the roof at 3.4 storeys, four chains, the glass as a mound at the foot.
-- **Hob Wendle's portrait**: the pale thread at his collar and the blanket at his shoulders.
-- **The pump men changing places** [PROPOSED].
-- **The numbers on the phone overlay**, once read on the owner's phone.
+**Ruled 2 December ("all proposals accepted", `story/Game Layer/Rulings of 2 Dec 2026.md`):** the Carrow Bore's roof, chains and glass; Hob Wendle's collar thread and blanket; the pump men changing places; the four Project-only documents (now in `story/Game Layer/From the Project/`); the 1 December optimisation record's first recommendation.
+
+Still his, because only he can do them:
+- **The numbers on the phone overlay**, read on his phone.
 - **Whether the sights are too faint** on a phone.
 - **Hugging Face PRO**, if more than eight faces a day are wanted.
-- **The four Project-only documents** in section 2: say the word and they are copied into the repo.
 - The older open questions are in `ROADMAP.md` and in each record's own "for the owner" section.
 
 ## 5. Changing GitHub accounts: what is tied to the present one
