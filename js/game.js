@@ -2102,12 +2102,19 @@ canvas.addEventListener('pointerdown', (ev) => {
   if (G.opts.touch !== 'off') setTouchMode(true);
   if (G.state !== 'play' || !G.touchMode) return;
   const p = canvasPos(ev);
-  if (p.y >= VIEW_H) { hudClick(p.x, p.y); return; }
+  // Phase 131: with the phone layout the bar has no buttons on it, so a thumb resting there steers or looks instead
+  if (p.y >= VIEW_H && !phoneLayout131()) { hudClick(p.x, p.y); return; }
   try { canvas.setPointerCapture(ev.pointerId); } catch (e) { /* fine */ }
-  if (p.x < VW * 0.45 && TS.stick === null) { TS.stick = ev.pointerId; TS.sx = p.x; TS.sy = p.y; stickShow(p.x, p.y); }
-  else if (TS.lookId === null) { TS.lookId = ev.pointerId; TS.lx = ev.clientX; TS.ly = ev.clientY; TS.lt = performance.now(); TS.travel = 0; }
+  touchBegin(ev, p, p.x < VW * 0.45);
 });
-canvas.addEventListener('pointermove', (ev) => {
+// a finger comes down at canvas point p (Phase 131: also from the pads beside the picture, where p lies outside 0..VW)
+function touchBegin(ev, p, stickSide) {
+  if (stickSide && TS.stick === null) { TS.stick = ev.pointerId; TS.sx = p.x; TS.sy = p.y; stickShow(p.x, p.y); }
+  else if (TS.lookId === null) { TS.lookId = ev.pointerId; TS.lx = ev.clientX; TS.ly = ev.clientY; TS.lt = performance.now(); TS.travel = 0; }
+}
+function phoneLayout131() { return typeof PHONE131 !== 'undefined' && PHONE131.on(); }
+canvas.addEventListener('pointermove', (ev) => touchMove(ev));
+function touchMove(ev) {
   if (ev.pointerType !== 'touch' || !G.touchMode) return;
   if (ev.pointerId === TS.stick) {
     const p = canvasPos(ev); let dx = p.x - TS.sx, dy = p.y - TS.sy; const d = Math.hypot(dx, dy);
@@ -2120,7 +2127,7 @@ canvas.addEventListener('pointermove', (ev) => {
     const r = canvas.getBoundingClientRect(), scale = 900 / Math.max(300, r.width); // same feel on phone and tablet
     if (G.state === 'play') look(dx * 1.3 * scale, dy * 1.3 * scale);
   }
-});
+}
 function touchEnd(ev) {
   if (ev.pointerType !== 'touch') return;
   if (ev.pointerId === TS.stick) { TS.stick = null; stickHide(); }
@@ -2270,7 +2277,7 @@ const HUD_BTNS = [
   { x: 86, y: 181, w: 28, h: 11, t: 'SAVE', f: () => { G.state = 'panel'; renderMenu(); } },
   { x: 116, y: 181, w: 34, h: 11, t: 'WEAPON', f: () => cycleWeapon(1) },
 ];
-function hudClick(x, y) { for (const b of HUD_BTNS) if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) { Audio_.sfx.ui(); b.f(); return; } }
+function hudClick(x, y) { if (phoneLayout131()) return; for (const b of HUD_BTNS) if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) { Audio_.sfx.ui(); b.f(); return; } }
 
 // ---------------------------------------------------------------- update
 function update(dt) {
@@ -2446,7 +2453,7 @@ function drawHUD() {
   if (p.glassed) { ctx.fillStyle = '#000'; ctx.fillRect(2, y0 + 5, 2, 40); ctx.fillStyle = '#6fd6e0'; const gh = Math.round(40 * p.glass / 100); ctx.fillRect(2, y0 + 45 - gh, 2, gh); }
   // buttons
   ctx.font = '7px "Alegreya SC", serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
-  for (const b of HUD_BTNS) { ctx.fillStyle = '#1a130d'; ctx.fillRect(b.x, b.y, b.w, b.h); ctx.fillStyle = '#5a4530'; ctx.fillRect(b.x, b.y, b.w, 1); ctx.fillRect(b.x, b.y, 1, b.h); ctx.fillStyle = '#0b0806'; ctx.fillRect(b.x, b.y + b.h - 1, b.w, 1); ctx.fillRect(b.x + b.w - 1, b.y, 1, b.h); ctx.fillStyle = '#d9a441'; ctx.fillText(b.t, b.x + b.w / 2, b.y + b.h / 2 + 0.5); }
+  if (!phoneLayout131()) for (const b of HUD_BTNS) { ctx.fillStyle = '#1a130d'; ctx.fillRect(b.x, b.y, b.w, b.h); ctx.fillStyle = '#5a4530'; ctx.fillRect(b.x, b.y, b.w, 1); ctx.fillRect(b.x, b.y, 1, b.h); ctx.fillStyle = '#0b0806'; ctx.fillRect(b.x, b.y + b.h - 1, b.w, 1); ctx.fillRect(b.x + b.w - 1, b.y, 1, b.h); ctx.fillStyle = '#d9a441'; ctx.fillText(b.t, b.x + b.w / 2, b.y + b.h / 2 + 0.5); }
   // centre: status words
   ctx.fillStyle = '#0e0a07'; ctx.fillRect(156, y0 + 5, 64, 40); ctx.fillStyle = '#5a4530'; ctx.fillRect(156, y0 + 5, 64, 1); ctx.fillRect(156, y0 + 5, 1, 40);
   ctx.font = '8px "Alegreya SC", serif'; ctx.fillStyle = '#d9a441'; ctx.textAlign = 'center';
