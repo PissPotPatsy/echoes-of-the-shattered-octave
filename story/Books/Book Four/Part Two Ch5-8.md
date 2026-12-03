@@ -2223,3 +2223,1082 @@ The sun came up over the peaks to the east.
 It was paler than it had been yesterday. She was almost sure of that. Everyone on the pass was. Nobody said so. In the Tiers you did not say a thing like that. You looked at the person beside you, and they looked back, and you both knew.
 
 And you walked on in their shade.
+
+---
+
+## CHAPTER EIGHT
+### The Rest
+
+> *Noted? — Noted.*
+>
+> — The greeting of the Organum, passed between clerks on the stairs of the Arbiterium. There is nobody in it. Nobody notes anything. It is noted
+
+*Cinderhold, the Shifting Dunes, and the Organum. Stasisday the twenty-second of Frostmonth, to Nullday the twenty-sixth.*
+
+---
+
+The arm had been breathing for three days.
+
+He had noticed it first on the night they left Fortis. Rootday, the dead hour, on the *Equity*'s deck, with the sleet coming sideways off the Titan's Spine and Tobiah asleep in the deckhouse with his ribs bound. Kaelen had been sitting with his back against the bulkhead and the sack on his arm, listening to the Keystone go on asking behind them. It was fainter with every mile. *Is it you? Is it you?* Like a voice calling after a cart that has already turned the corner.
+
+And the glass had pulled.
+
+Not rung. Pulled. The way a tide pulls on a moored hull. Something a long way off to the south-west, past the Peaks and the Valley and the whole width of the continent, had drawn a breath in, slowly, through every piece of Dawning glass in the world. His arm was one of the pieces. He felt the breath go out of him toward the south-west, down the length of the bone and out through the fingers, as if somebody at the far end of a very long rope had taken in a yard of slack.
+
+Then it had let the breath go. The arm had come back to him a little lighter than it went.
+
+In the morning he measured the tideline with Lyra's knotted string, the way he did every morning, though there was nobody now to read the figure to. It had not moved. He wrote it on the deck-beam anyway, under the names, under *Ulf Garrow did not go soft*.
+
+*19 Frostmonth. Dead hour. The arm breathes. South-west. Toward the Heights.*
+
+It breathed again at dawn. And at the dead hour of Rootday night, and at dawn on Hearthday, and at every dawn and every dead hour after, and each time it went on a little longer and pulled a little harder. He did not need to see the other end of the rope. He was an engineer. When something takes up slack on a line at regular intervals, harder every time, you know what is on the far end of it, and you know which way it is going.
+
+*The Light*, he wrote on the beam. *Coming down. In breaths. Dawn and the dead hour. Like something breathing.*
+
+He looked at that for a while. He thought: *Lyra is there. Or near there. Going north to it with the sisters and the priest and Wren.* He held the thought up and turned it over the way he would turn a casting to look for flaws, and found that it was true, and that it was the shape of a thing that should have frightened him, and that it did not.
+
+He filed it.
+
+---
+
+They had three days in the air between the Bastion and the Caldera, and the *Equity* did not like any of them.
+
+She was a cutter. She had been built to carry Justiciar Corvan Lisle and thirty men at speed across a plain in good weather, and she had been flown since then by a deaf bosun, a one-handed captain, a woman with violet eyes, and two engineers. Her number two cell had been leaking since the Shelf. Her trim had been wrong since Kaelen held her by the hawser at the edge of the world with a glass arm and Velocity in it. And the magnetic mist of the Peaks had got into her brass and would not come out; every fitting on her pulled a little to the north-east, toward the lodestone, so that the compass lay to it like a dog at a door, and Kaelen steered by the sun, and Tobiah swore.
+
+Tobiah swore a great deal. Kaelen noticed it, and filed it, and understood it. The boy had not sworn on the Shelf. He had not sworn on the Tramway with Pennick's blood on the valves. He swore now, at the cell and the trim and the compass and the sleet, in a long flat steady stream of quarry language that he must have learned at fourteen on the night shift at Oakhaven. Kaelen understood that it was another blanket. That when the boy was swearing at the number two cell he was not looking at the man at the wheel.
+
+The wound under his ribs had opened in the Keystone chamber and Hadda Steyn's surgeon had closed it again with eleven stitches. The burn on the inside of his left forearm, where it had lain across the bare glass, had come up in a long white blister the shape of the arm that made it. He kept it in a sling and worked the valves one-handed. He did not complain about it. When he thought Kaelen was not looking, he held it a little away from his body, the way you hold a thing that is full.
+
+On the second night, over the brown country north of the Spine, Kaelen said: "I'm sorry about your arm."
+
+Tobiah looked up from the valves.
+
+"I know I should be," said Kaelen. "I know what it cost. I've worked out the weight you put against me, from the burn and the way the stitches tore. It was nearly all you had." He moved the wheel a quarter-spoke. "So I'm saying it. In case it's worth anything to you that I know."
+
+Tobiah looked at him for a long time across the dark deck.
+
+"It's worth something, sir," he said at last. "I don't know what yet."
+
+He went back to the valves. After a while he began to swear again, quietly, at the cell.
+
+---
+
+They were going to Cinderhold because of a chart in Hadda Steyn's rooms and a sentence of Sable's.
+
+The chart was the Compact's own: the old Fortis survey of the continent, drawn on lodestone-grey vellum, with the eight Anchors marked on it in the square angular cant of the first Wardens. Hadda had unrolled it on her table on the night after the Keystone, while Orm slept in the chair by the fire with the register in his lap. She had put her finger on the north-east of it, on a ring of black hachuring like a bite out of the map.
+
+"Heat," she had said. "The Caldera. Nobody's going there. Your plan on the slate had four teams and seven gods, and there's two gods with nobody going." She had moved her finger west and north, to a long pale stippled country with a circle drawn in it. "And Time. The Dunes. The Sandglass." She had looked at him. "You said you'd listen to all seven."
+
+"I did."
+
+"Then you've two left to listen to." She had rolled the chart up again and given it to him. "Before you go and do whatever you're going to do in the Organum. In Fortis we don't sign for a load we haven't weighed."
+
+And the sentence of Sable's was on a slate that had come up to him on the cutter on the night after the last card, under the plan, in her small clear hand, the only line on it that was not Lyra's.
+
+*You said all seven. You meant all seven. I have checked the teams against the Anchors and you are two short. I am recording that I noticed.*
+
+So: Cinderhold. And then the Sandglass. And then, with whatever was left of the four days, the Organum, where an old man had asked him to come before the Longest Night and tell him he was wrong.
+
+*When you've heard the rest*, the old man had said, on the stair at Fortis. *Come and tell me.*
+
+The rest. Kaelen had turned the word over on the first night out, at the wheel, in the sleet. *The rest of them. The rest of the gods.* And then, because he was a man who had been trained in the Conservatory of Bores at seventeen in the theory of resonant structures, and because the old man had chosen every word he had ever spoken into the glass the way a calibrator chooses a reference pitch, the other meaning. The rest. The beat in a bar where nothing sounds. The silence that belongs to the music. The note that the eighth god sang, under the Maw, at the edge of the world, that the Synod had drilled in 413.
+
+He had thought: *He meant both.*
+
+He had filed that too.
+
+---
+
+The Caldera came up out of the north-east on the morning of Stasisday, and it was silent.
+
+He had expected noise. Everybody expected noise of Cinderhold. It was the first thing anyone learned of it, the thing the Conservatory's lecturers said in the first week to make the first-years laugh: *in Cinderhold even the beggars talk in time*. Eleven tiers of black basalt going down into a live volcano like the inside of a funnel, steam hammers on every tier, foundries and forges and bore-shops and slag-chutes, and in the middle of it all, at the bottom of the funnel, on a pillar of basalt over the caldera's throat, the Great Beat. A hammer the size of a cathedral, striking a plate the size of a town square, once every four seconds, day and night, for two hundred years. It had stopped twice in that time. Both times were dated. *Before the First Stopping. After the Second.* People in Cinderhold reckoned their grandmothers' lives by it.
+
+A Cinderholder, the lecturers said, paused in rhythm for the rest of his life. Anywhere. You could find one in a tavern on the Rust Coast at sixty and he would still be stopping in the middle of a sentence to let the Beat go by, though there had not been a Beat in his ears for forty years.
+
+The *Equity* came over the rim of the Caldera in the grey light with the frost on her bag. Kaelen looked down into the funnel. He saw the eleven tiers going down, black, terrace below terrace, the streets on them laid out in rings, smaller and smaller toward the bottom. He saw the steam hammers, the foundry stacks, the slag-chutes like grey tongues hanging down from tier to tier. He saw the pillar at the bottom, black, with the great iron shape on top of it, raised.
+
+Raised. Not striking. Raised at the top of its stroke, as it had been on the last morning it struck, and held there.
+
+No steam came out of anything.
+
+Not from the stacks. Not from the hammers. Not from the vents in the caldera floor, the ones that had breathed, the old surveys said, without a pause since before there was a Synod. The whole funnel lay under the grey sky without a single thread of steam rising out of it. And over everything, over every black terrace and every rooftop and every iron rail, there was something white.
+
+Frost.
+
+"*In Cinderhold?*" said Tobiah, at the valves, very quietly. "*Light. In Cinderhold.*"
+
+Kaelen looked at the frost. It lay on the basalt like salt. It lay on the foundry roofs and the hammer-frames and the slag-chutes. And on the lip of every forge-door he could see from the air, it lay thickest, in a white fan spreading out from the mouth of the forge across the street.
+
+From the forges. As if the cold were coming out of them.
+
+He felt the arm move under the sack. Not the Light's pull. The other thing. The green vein in the glass, the drowned bell of Wendmere, the Velocity note that Vesper's creature had hummed to it on the Rust Coast, woke. He felt it come up through the glass at his collarbone and into his throat where the green was, and burn.
+
+Six hundred and thirty-nine, rising. And from below, from the bottom of the funnel, faint, out of the rock, an answer. Two hundred and eighty-five.
+
+Heat.
+
+He had read about it at the Conservatory and not believed it, the way he had not believed the footnote about the Weighing Hall. The Anchors were not politically neutral, an old monograph said; they stood in intervals to one another, and the intervals were physical facts. Heat and Velocity were a consonance. *The Forge Pair.* Cinderhold's boilers held pressure only because the Archipelago was still moving. He had thought it was a scholar's conceit.
+
+It was not. He stood at the wheel of the *Equity* over the frozen Caldera with the drowned bell burning in his throat, and the god under the funnel heard it, and turned.
+
+---
+
+Nobody met them at the mast.
+
+They came down on Tier Four, at a public mast on a terrace of black basalt between a bore-shop and a tenement, with the frost thick on the iron rungs. Kaelen went down first and stood at the foot of the mast in the frozen street and looked round. There were people. That was the first thing. He had thought, from the air, that the city must be empty, because nothing was moving and nothing smoked. It was not empty.
+
+There was a woman in the doorway of the tenement opposite. She was standing on the step with one hand raised, palm out, the way you raise your hand to stop somebody talking. Her mouth was a little open. She did not move.
+
+There was a man at the corner of the street with a handcart. He had one hand on the cart's handle and the other at his ear, cupped, the way you cup your ear to listen. He did not move either.
+
+Kaelen looked at them for a long time. Then he went across the street to the woman in the doorway and looked at her face.
+
+She was alive. He could see her breathing. Her eyes were open and they moved, a little, to him. But her breath did not smoke in the cold. Everybody's did; his own was going up in front of his face in a grey plume. Hers did not. It went in and out of her open mouth and nothing showed, as if the air coming out of her were the same temperature as the air going in.
+
+He put two fingers on the back of her raised hand.
+
+It was as cold as the basalt.
+
+"*Ember-blind*," said a voice behind him. "*They call it ember-blind. Since Nullday. Every day more.*"
+
+He turned.
+
+A man was standing at the foot of the mast where Kaelen had been. Old, and big in the shoulders, and bald, with a beard like iron filings and a long coat of black leather scorched brown in a hundred places. On his breast, on a chain, a small iron grate. A hearth-grate, the size of a hand, with nothing in it. His hands were scarred from the fingertips to the wrist with old burns, layer on layer, the skin of them shining and tight like the skin on boiled milk.
+
+He did not say anything else. He stood with his mouth a little open, as if there were more coming. Kaelen waited. Behind him he heard Tobiah come down the last rungs and drop into the frost.
+
+The old man's lips moved. Kaelen watched them. They moved without sound, very slightly, four times. Like a man counting under his breath.
+
+Then he went on.
+
+"*Kell*," he said. "*Furnace-Priest. Of the Hearth. Of House Kell, once, before the House put me out of it.*" The pause again. The lips moving. Four. "*I saw your bag come over the rim. Nobody comes over the rim since Nullday. I thought I would see who was mad enough.*"
+
+Kaelen looked at the old man's lips.
+
+"You're counting," he said.
+
+"*Yes.*" Four. "*We all are. The Beat stopped on Nullday at the dead hour, and we are all still counting it. A hundred and twenty thousand of us. In our heads.*" Four. "*We can't stop. You learn it before you learn to speak, here. You speak on the four. Your mother sings to you on the four. You'd no more stop counting the Beat than stop your heart.*" He was quiet. Four. "*But it's been four days. And nobody's count is the same as anybody else's any more. Mine has drifted. Hers has drifted.*" He nodded at the woman in the doorway with her hand raised. "*The whole city used to stop together. Every four seconds. A hundred and twenty thousand people, one breath. You could hear it from the rim, the city stopping and starting. Like a heart.*" Four. "*Four days without the Beat, and Cinderhold has come apart into a hundred and twenty thousand little clocks. All a little wrong. Nobody can talk to anybody. You start a sentence and the man you're talking to stops in the middle of it to let a Beat go by that isn't there, and you stop on yours, and the two of you stand in the street waiting for each other.*"
+
+He looked at the woman.
+
+"*And some of them stop,*" said Furnace-Priest Kell, "*and don't start again.*"
+
+---
+
+He told them the rest walking down.
+
+There was no other way to the bottom. The lifts were steam, and the steam had frozen in its pipes. They went down the public stairs from tier to tier, black basalt, worn into a trough in the middle by two hundred years of boots, with the frost on the treads that Kell told them not to touch.
+
+"*Frost scalds,*" he said, on the stair between Four and Five, and stopped, four, and went on. "*Since the summer, a little. Since Nullday, all of it. The Cold Burn, the Synod's surveyors called it, when it started in the Margin. Heat won't do what it's told. It goes the wrong way.*" He held up one of his scarred hands without looking at it. "*Fire freezes. Frost burns. Put your hand to a stove and you'll lose the skin to the cold. Put your hand to that rail and you'll come away blistered.*"
+
+Tobiah, behind Kaelen, had his good hand an inch from the iron rail of the stair. He took it away.
+
+They went down. Tier Five, Tier Six. Kaelen looked into the forges as they passed. He had never seen a forge in Cinderhold, but he had seen a hundred in the Reach and the Peaks and the Valley, and he knew what a forge should look like through its open door in the grey of a winter morning: a red mouth in the dark, and the heat coming out of it into your face from ten yards off.
+
+The forges of Cinderhold had fire in them. He could see it. In the hearths, on the anvils, in the mouths of the crucible furnaces, fire. It was white. Not the white of a great heat; the white of chalk, of salt, of a frosted pane. It stood up in the hearths in the shape fire stands in, tongues and curls and the long lick of a draught, and it did not move. Frozen in the middle of its own flicker. And from it, out through the forge doors in long white fans across the street, came cold. He felt it on his face as they passed the mouth of a crucible shop on Tier Six. Cold like the cold that comes off a block of ice. It made his eyes water and the tears froze on his lashes.
+
+"*They lit them on Nullday night,*" said Kell. "*When the Beat stopped. Every forge in the city. Because it was cold and they were afraid. And the fires went up the way fires go up, and then they stood still, and went white, and the shops froze round them.*" Four. "*Nobody's put them out. You can't put them out. You'd have to touch them.*"
+
+"Where's the heat going?" said Kaelen.
+
+The old priest stopped on the stair and turned and looked at him. He looked at him for a long time, longer than four, longer than eight. His lips were moving.
+
+"*Down,*" he said at last. "*That's the right question. Nobody in this city has asked me the right question in forty years. It's going down.*"
+
+---
+
+He was a heretic. He told them that too, on the stair between Seven and Eight, as if it were the most ordinary thing in the world to tell two strangers on a staircase. The Furnace-Church of Cinderhold held that heat was the Architects' gift, the warmth of their hands left in the stone when they made the world. That it gave and gave. That a forge was a hymn. And Kell had stood up in the Hearth-chapel of House Kell on the first day of Harvestmonth forty years ago, in front of the Eleven Houses and their Masters and their wives, and preached that heat did not give anything. That it *ate*.
+
+"*It's the only honest one,*" he said, on the stair. Four. "*That's what I said. The others pretend. Light pretends it gives, growth pretends it makes, mass pretends it holds. Heat doesn't pretend. Look at a fire. It eats. Wood, coal, glass, whatever you feed it. It eats and it gives back warmth, and the warmth is only what's left of what it ate.*" Four. "*So I said: the god under this city is eating something. And whatever it's eating, that's what keeps us warm. And we ought to find out what it is, before we thank it.*"
+
+"What did they do?"
+
+"*Put me out of the House.*" He laughed, once. It was a short dry sound like a coal cracking. "*And then the Synod came in '17 and raised the bore-pressure on its drills in the Margin, and nine hundred people on Tier Three died in four seconds of steam, and the Houses said it was an accident and I said it was a meal.*" Four. "*They didn't put me out of anything else. There was nothing else to put me out of.*"
+
+They had come out onto Tier Eight. The heat should have been rising now. Every survey Kaelen had ever read said the lower tiers of Cinderhold were hot enough to kill a man who did not know how to live in them; on Tier Eleven, at the bottom, the indentured worked stripped to the waist in a cool year and were old at thirty. He could see his own breath. The frost on the basalt of Tier Eight was thicker than the frost on Tier Four.
+
+"*And now it's stopped eating,*" said Kell. Four. "*Since Nullday. Whatever it ate, it isn't eating it any more. It's taking the heat back. Out of the forges. Out of the stone. Out of us.*" He looked at a man sitting against the wall of a slag-house at the foot of the stair, with his knees drawn up and his eyes open and no smoke at his lips. "*Out of them first. The poor. The ones on the low tiers who were nearest it. It's drawing all the heat in the Caldera back down into itself, the way a man pulls the blankets round him in the night.*"
+
+He started down the next stair.
+
+"*It's cold,*" said Furnace-Priest Kell, without turning round. "*That's what I think. For the first time in ten thousand years, it's cold. And it's frightened. And it's keeping what's left.*"
+
+---
+
+On Tier Eleven, at the bottom of the funnel, where there was no House, a girl was cleaning a corridor.
+
+They passed her on the way to the deep galleries. The corridor ran along the back of the tier, cut into the basalt of the caldera wall, long and low, lit at intervals by oil lamps that had not frozen because they were not fire enough to matter. The girl was on her knees on the stone with a bucket and a brush. Fourteen, perhaps. Thin. In the grey cotton of the indentured, with a cloth tied over her hair. She was scrubbing the floor in front of an iron door.
+
+The water in her bucket was frozen. She was scrubbing anyway. The brush went over the stone in long even strokes, and every fourth stroke she stopped, and waited, and went on.
+
+Kell stopped beside her.
+
+"*Thessa,*" he said. Quite gently. "*It's frozen, girl. Go up to the Chapel. There's blankets.*"
+
+The girl looked up at him. She did not stop scrubbing.
+
+"*Nobody said to stop,*" she said.
+
+Kell looked at her for a long moment. Then he looked at Kaelen, and shook his head very slightly, and went on along the corridor toward the dark at the end of it.
+
+Kaelen did not go on at once. He looked at the door.
+
+It was a plain door. Iron, riveted, painted black once and rusted brown at the edges. It was sealed: there was a bar across it, bolted into the basalt on either side, with a lead seal on the bar stamped with eleven small marks in a ring and one empty place. Somebody had painted words across the door, above the bar, in the square white capitals of a House notice. *SEALED BY ORDER OF THE ELEVEN HOUSES. 416.*
+
+And under that, small, scratched into the paint with something sharp, in a different hand, a hand used to scratching figures on metal:
+
+*IT WORKS. IT NEEDS NO GLASS. — G.T.*
+
+Kaelen stood in front of the door and read it twice.
+
+He did not know who G.T. was. He did not know what worked. He was a man who had spent ten years building the machines that drew Aether-Glass out of the gods, and he stood in front of a sealed door at the bottom of the Caldera and read the words *it needs no glass*. He felt nothing at all. He noticed that he felt nothing. He noticed, with a kind of mild clear interest, that once, before the willows, these four words scratched on a door would have stopped him in the corridor for an hour.
+
+"*Garret,*" said Thessa, on her knees, behind him. Scrubbing. Stopping on the four. "*Garret Tull. He built it. He went away. They sealed it after.*" Four. "*Nobody's said to stop.*"
+
+Kaelen looked at the door a moment longer.
+
+He took out the stub of grease-pencil he kept for the deck-beam. Under *G.T.*, very small, in his own square capitals, he wrote: *K.V. READ THIS. 22 FROST.* He did not know why. It seemed the kind of thing that ought to be on a record.
+
+Then he followed the priest into the dark.
+
+---
+
+They stopped at the head of the deep galleries for the ballast.
+
+Tobiah had brought it down from the *Equity* in a sack over his good shoulder, all the way from Tier Four. Kaelen had watched him do it and not asked why. Now, at the top of the long sloping gallery that the Deep Guilds had cut into the caldera's throat a hundred years ago, the boy put the sack down on the frozen basalt and opened it.
+
+Pigs of lead. The *Equity*'s ballast. Eight of them, the size of loaves, each with a hole cast through one end for a line.
+
+"I worked it out," said Tobiah. He did not look up. He was threading a length of the cutter's mooring-line through the first of the pigs with one hand and his teeth. "In the Bastion. In the Weighing Hall. When she said it. *Light.*" He pulled the line through. "I thought about it all the way here. Three days. I thought: he's not afraid. That's the brake gone. You can't put a brake back in a man. Not one that's in his head." He threaded the second pig. "But you can put one on him. If you can't stop, sir, you can be made too heavy to go."
+
+He looked up.
+
+"If you're light," said Tobiah Marsh, "we'll make you heavy."
+
+Kaelen looked at the eight pigs of lead on the frozen floor.
+
+He thought about it carefully. He did not decide anything the way he used to decide things, with his stomach. He weighed it the way you weigh a design: the load, the anchor point, the failure mode. Eight pigs at eleven pounds. Ninety pounds, near enough. A belt of them round his waist, a line from the belt to a man behind him with one good arm and a ring-bolt in the gallery wall to take a turn round. He would be able to walk. Slowly. He would not be able to walk faster than a man could pay out line. And at the end of the line, he would stop, whatever was in him or was not.
+
+It was good engineering. It was what you did with a machine that had lost its governor. You did not argue with it. You chained it to the floor.
+
+"Yes," he said. "That'll do."
+
+Kell had been watching from the gallery mouth with his scarred hands folded over the empty grate on his breast. He did not say anything until Tobiah had the belt round Kaelen's waist and the line made fast to it and a turn taken round a rusted ring-bolt in the wall. Then he came and stood in front of Kaelen and looked at the lead.
+
+"*In Fortis,*" he said, four, "*they'd call a man with that on him heavy.*"
+
+"In Fortis," said Kaelen, "they'd want to know who put it there."
+
+The old priest looked at him for a long moment. Then he looked at Tobiah, at the sling, at the boy's face.
+
+"*Yes,*" he said. "*They would.*"
+
+---
+
+The deep glass was asking.
+
+He heard it before they had gone a hundred yards down the gallery. The Deep Guilds' seams: the richest Aether-Glass on the continent, the surveys said, veins of it in the black basalt as thick as a man's arm, red-amber, running down into the caldera's throat. The Guilds had cut the gallery to follow the great seam down. It ran along the left wall at the height of a man's shoulder, a band of dark red glass in the black stone, polished by a hundred years of hands that had steadied themselves against it.
+
+The miners said it whispered. Everybody in the Conservatory had heard the story and laughed at it. *The Deep Guilds say the glass whispers to them, and the Deep Guilds also say there's a dragon in the caldera.* There was a dragon in the caldera. Kell said so, flatly, on the stair, as if it were a fact about the weather. Nine hundred years old, and asleep since Nullday, and nobody wanted to know what would wake it.
+
+The glass did not whisper.
+
+It asked. All of it, the whole seam, the length of the gallery, very faintly, in two hundred and eighty-five, rising. And at the top, the lift.
+
+He walked down the gallery with ninety pounds of lead round his waist and the line paying out behind him through Tobiah's good hand, and the glass in the wall asked him as he passed it, a yard at a time. *Is it you? Is it you?* His own glass answered. He could not stop it. The green vein in his throat took up the two hundred and eighty-five and burned with it and gave back the six hundred and thirty-nine, the consonance, the Forge Pair, so that he walked down the gallery in a sound that was two notes at once and not unpleasant. That was the worst of it, if he had been able to feel worst. It was not unpleasant at all. It was like being sung to.
+
+It got colder.
+
+That was the thing he would write on the deck-beam, afterward, because it was the only thing he could think of to write that was true and that a reader who had not been there would understand. *It got colder, going down into a volcano.* The frost on the gallery walls was thicker than the frost on Tier Eleven, and the frost on Tier Eleven had been thicker than the frost on Tier Four. The lamp in Kell's hand burned smaller and smaller, as if it were ashamed. Their breath went up and froze and fell back on them as a fine white dust. At four hundred yards Tobiah's teeth began to chatter so hard Kaelen could hear them over the asking.
+
+"*Not far,*" said Kell. Four. "*Not far now.*"
+
+---
+
+The Ignis Hearth was a hole in the floor of the world, and something at the bottom of it was holding its breath.
+
+The gallery came out on the lip of it. A shaft, round, sixty feet across, going straight down into the caldera's throat. The Deep Guilds had built an iron gantry out over it from the gallery mouth, a platform of riveted plate on cantilevered beams, where the old Hearth-priests had stood once a year to throw the year's first coal down into the god. Kell told them that. He told them in a whisper. It was the first time he had whispered.
+
+The shaft walls were glass. All of it. The great seam came down out of the gallery and spread, and the whole of the shaft below the gantry was lined with it, red and amber and deep wine-dark, going down and down. And at the bottom, so far down that the eye could not tell how far, light.
+
+Not light. A colour. The colour at the edge of seeing that you get when you press your fists into your shut eyes. Deep red, the red of a coal in the very last minute before it goes grey. Pulsing, very slowly. Getting a little brighter. Getting a little dimmer. And from the bottom of the shaft, up past the glass walls and the gantry and into the gallery mouth, cold.
+
+Cold coming *up*. Out of the volcano.
+
+He understood it at once. It was very simple. A thing at the bottom of the shaft had been burning for ten thousand years to keep a country warm, and it was tired, and it was cold, and it was drawing the heat back. All the heat in the Caldera. Out of the forges and the stone and the people on the low tiers who had been nearest it. Down the glass walls of the shaft, the way water runs down a drain. Down into itself. Holding it. Very close. Getting a little brighter. A little dimmer. The way a man breathes when he is curled up against the cold.
+
+He felt it see him.
+
+---
+
+It did not turn toward him, as the Keystone had. It was too far gone for that. It was curled too tight. He felt it notice. He felt the whole of the god's attention, at the bottom of a shaft of glass in the dark, without uncurling, open one eye.
+
+The arm went hot.
+
+Not the glass. The green in it. The drowned bell. Six hundred and thirty-nine, Velocity, the Forge Pair. The god at the bottom of the shaft heard the note it had been in consonance with for ten thousand years, from the other side of the world, coming down its own gallery toward it in a man's arm. It had kept Cinderhold's boilers in pressure. It had been the reason the Archipelago's winds were warm. And it reached for it. Not for him. For the note. The way you reach in your sleep for the warm side of a bed where somebody you love used to lie.
+
+*Is it you?*
+
+It came up the shaft. It came up through the glass walls and the iron of the gantry and the soles of his boots and the lead round his waist, and up into his throat. Two hundred and eighty-five, rising, cold, and at the top, the lift.
+
+*Have you come?*
+
+*Can I put it down now?*
+
+*Can I let it go out?*
+
+He walked out onto the gantry.
+
+---
+
+He noticed it after he had done it, the way he had in Fortis. He was in the gallery mouth, and then he was on the iron plate of the gantry, one step, two, over the shaft, with the cold coming up past him and the red at the bottom getting a little brighter. And he knew exactly what he was doing, as he had known in Fortis. He could feel how close the god was. How easy. He was carrying the note it wanted. All he had to do was walk to the end of the gantry and give it to the god, and let it have the warm side of the bed, and let it go out.
+
+He took another step.
+
+The lead dragged at his waist.
+
+He took another. Slower. The pigs swung against his hips and the line came taut behind him. Through the line, through the belt, through his spine, he felt Tobiah at the gallery mouth with a turn round the ring-bolt and his good hand on the rope, paying out. A yard. Another. Slower than Kaelen wanted to walk. Exactly as slow as a boy with one arm could let a rope go.
+
+Another step.
+
+*Is it you?*
+
+He was half-way along the gantry. The iron plate was white with frost, and the frost was scalding through the soles of his boots; he could smell the leather. The red at the bottom of the shaft was brighter. The god was not curled so tight. It was uncurling, a little, toward the note, toward him. He could feel it.
+
+He took another step, and the line stopped.
+
+He leaned into it. He felt the lead pull back at his waist, and the line behind the lead, and the turn of rope round the ring-bolt in the gallery wall, and a boy's hand. He leaned harder. Nothing in him said *stop*. Nothing in him said *wait*. He leaned his whole weight forward against ninety pounds of lead and a mooring-line, toward the end of the gantry and the god at the bottom of the shaft. The line held.
+
+It held.
+
+He stood on the iron over the shaft, leaning, held. And he noticed, with a kind of slow astonishment that was the nearest thing to a feeling he had had in a month, that he had stopped.
+
+He had not stopped. He had not decided anything. There was nothing in him that had stopped. He had been stopped. By eight pigs of lead off a Justiciary cutter, and a line, and a ring-bolt that some Deep Guild miner had hammered into the basalt a hundred years ago to hang a lamp from, and a boy. From outside. The way you stop a machine with no governor. You do not ask it. You chain it to the floor.
+
+*The brake does not have to be inside you*, he thought.
+
+He did not know what to do with that. He held it. It was heavy.
+
+---
+
+At the gallery mouth, Tobiah began to haul.
+
+He could not, really. He had one arm, and eleven stitches, and a man of fourteen stone in ninety pounds of lead at the end of the line. But he had a turn round the ring-bolt. Kaelen felt it through the rope: the boy taking in a hand's breadth, and holding it on the bolt, and taking in another. The way you warp a ship in against a tide. A hand's breadth at a time. Every one of them cost something. Kaelen could hear it in the boy's breath at the gallery mouth, and in a sound he made each time, low, through his teeth.
+
+He let himself be hauled.
+
+It was the only thing he could do. He could not make himself walk back; there was nothing in him to make. So he stood on the gantry and leaned, and let the line take him backward. One step. Another. Toward the gallery. The god at the bottom of the shaft reaching up for the note in his arm and not getting it. The red light dimming, and brightening, and dimming.
+
+*Is it you?*
+
+He did not answer it. That was all. He did not answer it.
+
+And then, at the gallery mouth, with his back against the scalding glass of the seam and the line slack in Tobiah's hand and the boy sitting on the frozen floor with his head between his knees, he felt the other thing come.
+
+---
+
+Dawn.
+
+He knew it before he knew what it was. Dawnday, the twenty-third, the seventh hour, at the bottom of the Caldera, half a mile under the rock, where there was no dawn. The arm knew. The Light-glass knew. Something a long way off to the south-west, across the whole width of the continent, drew a breath.
+
+It was not like the others.
+
+It came through the glass of his arm and took him by the bone and pulled. South-west. Hard. He had been leaning back against the gallery wall and he came off it. He was on his knees on the frozen stone with his left arm out in front of him, pointing, south-west, through half a mile of basalt, toward the Heights. The glass dragged at the socket of his shoulder like a horse dragging a man by the reins. He heard the joint creak. The lead pigs swung round him. The line came taut again, sideways, round the ring-bolt.
+
+And at the same time, from below, from the bottom of the shaft, the god of Heat reached up for the green in the arm, and pulled the other way.
+
+He knelt on the floor of the gallery mouth between two gods, with his arm out, being pulled down and pulled south-west at once, by things that did not know he was there, that only knew there was a note in him they wanted. He felt the glass at his collarbone begin to sing two notes so loud he could not hear the god's question any more. He felt the tideline at his throat burn. He felt something in the shoulder joint begin to give.
+
+And the lead held him.
+
+Ninety pounds of it, round his waist, and a line, and a ring-bolt, and Tobiah Marsh on his knees beside him with both arms round the rope, the bad one too, out of the sling, holding on.
+
+It went on a long time. Longer than any breath he had felt since Fortis. He could feel the Light going down out of somewhere, a great slow tide of it, through every piece of Dawning glass on the continent, and he could feel, very faintly, at the very end of the rope, past the Heights, in the white, something holding against it. Something small, and gold, and burning, at the far end of the line, held up against the breath with everything it had. He did not know what it was. He thought for a moment, with mild interest, that it was very like what Tobiah was doing.
+
+Then the breath ended.
+
+The arm came back to him. He knelt on the frozen floor with it in his lap, cyan, lit, the green in it blazing, and the god at the bottom of the shaft subsided, and curled, and went back to holding its breath. *Is it you. Is it you.* Fainter. Further down.
+
+Tobiah was making the low sound through his teeth. He had not let go of the rope.
+
+"You can let go," said Kaelen.
+
+"I know," said Tobiah. He did not let go.
+
+---
+
+Kell had not moved through any of it. He was standing at the end of the gantry, where Kaelen had been trying to go, looking down into the shaft with the dimmed lamp in his scarred hand. Kaelen did not know how long he had been there. He had walked past them both while they knelt, and out onto the scalding iron, and he had not stopped on the four.
+
+He was not counting any more. Kaelen could see his lips, in the last of the lamplight. They were still.
+
+He stood at the end of the gantry for a long time, looking down at the red at the bottom of the world, pulsing, a little brighter, a little dimmer. Then he took the empty grate off his chest, the little iron hearth on its chain that every Furnace-Priest of Cinderhold wore over his heart, and held it out over the shaft.
+
+"*I said you ate,*" said Furnace-Priest Kell, to the god. Not in a whisper. In the full voice of a man who had preached in a chapel for twenty years and been put out of it. "*Forty years I've said it. You eat, and we call what's left over warmth. I was right.*" A breath. "*I was wrong about what you were eating. I thought it was us.*"
+
+He was quiet.
+
+"*It was you,*" he said. "*Wasn't it. All along. Ten thousand years. You've been eating yourself. To keep us warm.*"
+
+He opened his hand.
+
+The little iron grate went down the shaft, turning, catching the red light, past the glass walls, down and down, until Kaelen could not see it. He did not hear it land.
+
+"*Thank you,*" said Kell. "*Somebody ought to have said it. I'm sorry it's me.*"
+
+Then he turned round and came back along the gantry over the shaft, with the scalding frost burning through his boots, and stopped in front of Kaelen on his knees in the gallery mouth, and looked down at him. At the arm in his lap. At the lead round his waist. At the boy holding the rope.
+
+"*What did it say to you?*" said Kell.
+
+"*Is it you,*" said Kaelen. "*Have you come. Can I let it go out.*"
+
+"*And what were you going to say?*"
+
+Kaelen thought about it.
+
+"Yes," he said.
+
+The old priest looked at him for a long time. His lips did not move. Then he looked at Tobiah, sitting on the floor with both arms wrapped round the line and his face grey and wet and his sling hanging empty.
+
+"*Thank the Architects for lead,*" said Kell. "*And for boys who carry it down eleven tiers without being told.*"
+
+---
+
+They left the Caldera at the fourth hour after noon with the frost on the bag and the eight pigs of lead back in the *Equity*'s ballast-well. Kell did not see them off. He had gone up to the Hearth-chapel of House Kell on Tier Two, he said, to stand in the pulpit he had been put out of forty years ago and tell the Eleven Houses what was at the bottom of their city, whether they wanted to hear it or not. "*It's the first time in forty years*," he had said, and stopped on the four, "*that I've been sure they'll be cold enough to listen.*"
+
+They flew north-west through the night, over the black country between the Caldera and the Erg. Tobiah slept at the valves with the line still round his good wrist. Kaelen had not asked him to keep it there. He had not asked him to take it off either.
+
+At the dead hour of Dawnday night the arm breathed again.
+
+He was at the wheel. It pulled him south-west, hard, as hard as it had at the bottom of the Caldera, and went on, and on, and the wheel went round under his hands a quarter-turn toward the Heights before he caught it. He held the course. He held it with his right hand and let the left go where it was pulled, out over the rail, pointing, like a man pointing at something on the horizon that nobody else could see.
+
+Somewhere at the far end of the rope, he felt it take something. Something on the edge of the white, that had been in the white for seven years and was not holding on any more. He did not know what. He felt it go, the way you feel a weight go off the end of a line. Not torn off. Let go of.
+
+He wrote it on the beam in the morning, under the rest.
+
+*24 Frostmonth. Dead hour. Long breath. Something let go at the far end. Not torn. Let go.*
+
+He did not know that it was an old man on the Pilgrim Chain, in the arms of a woman with broken wings, being carried out to an altar to tell a god his name. He would not know for days. He would read it on a slate.
+
+---
+
+Dawn on Driftday came up over the Erg of Singing Silica, and the arm breathed, and it was shorter.
+
+He felt it begin the way the others had. The pull, south-west, through the glass, down the bone. He braced for it. He had learned to brace: right hand on the wheel, feet set, the left arm let go out over the rail. It pulled. It pulled harder. It was going to be like the one at the bottom of the Caldera, he thought, the long one, the one with the small gold thing at the far end holding against it.
+
+And then it stopped.
+
+Not at the bottom of the breath. In the middle of it. As if something at the far end of the line had put a hand flat on the rope.
+
+He stood at the wheel with his arm out over the rail and waited for it to go on. It did not. It hung there, the pull, a yard of slack half taken in, held. And under it, under the long tired outward sigh of the Light, so faint that he would not have heard it if he had not spent seven years in a charcoal-burner's hut listening to the Root through a glass arm, something else. Low. Steady. Coming up the line from the far end. Not five hundred and twenty-eight.
+
+A hundred and seventy-four.
+
+He knew it. He had known it since he was eleven, with his knees in the dirt of the Ashgrove orchard and a girl with scabbed knees telling him he was humming it wrong. He knew it as well as his own name. And he could not, for the life of him, have said what it was doing there: at the far end of the Light's breath, at the bottom of the world, in the Heights, where there was no root and no orchard and no Cantor with a voice. Hummed, he thought. Not sung. By a great many people, very quietly, under their breath.
+
+The breath let go. The arm came back to him.
+
+"Shorter," he said, aloud.
+
+Tobiah was awake at the valves. He had felt the ship yaw. "Sir?"
+
+"The breath. It was shorter. Shorter than the last. Shorter than the one before that, on Dawnday." He looked down at the arm in its sack. "Something stopped it half-way."
+
+"Is that good?"
+
+Kaelen thought about it for a long time.
+
+"I don't know," he said. "I can't tell whether something stopped it, or whether it's just getting tired of breathing."
+
+He wrote that on the beam too. He wrote *174*, and looked at it, and did not know why he had written it, and did not rub it out.
+
+---
+
+The Erg had snow on it.
+
+Tobiah said, when they came over the last of the black hills into the dunes at the second hour of the morning, that it was like flying over a sea that had stopped. The Erg went away north and west under them to the edge of the world, dune behind dune behind dune, great slow crescents of sand three hundred feet high with their horns all pointing the same way. And every one of them was white on its windward face and gold on its lee, where the snow had not reached. Gold and white, gold and white, to the horizon.
+
+It was silent.
+
+That was the Erg of Singing Silica. Everybody knew that. Kaelen had read the monograph: sand that held pitch, grain against grain, so that a dune moving in the wind chorded, and a sandstorm was a scream in a key, and the Bazaar had built a dome of acoustic glass two kilometres across to break the sand's voice before it drove the city mad. He had expected to hear it from the air. He had expected the dunes to be singing.
+
+They were not. The snow had stopped them. It lay on every windward face, wet and heavy and frozen, and the sand under it could not move. Nothing chorded. Three hundred miles of the greatest instrument on the continent, and somebody had laid a hand flat on every string.
+
+And under the silence, in the arm, faint, from somewhere ahead, a note. Four hundred and seventeen.
+
+Time.
+
+It was not asking. Not the way the others had. He listened to it for an hour as the *Equity* came on over the white and gold, and it was not asking him. It was not turning toward him, or reaching, or seeing him at all. It was looking past him. Forward. As if he were not there. As if he were a man standing in a doorway in front of a window, and the thing behind him wanted to see out of the window, down the road, to see who was coming up it.
+
+---
+
+The Sandglass Bazaar lay under its dome like a jewel under a cloche, in a hollow of the Erg, with the snow on the glass.
+
+It had to be seen to be believed, the monograph said, and Kaelen had not believed it. He did now. The dome came up out of the dunes ahead of them in the grey noon. A single shell of glass two kilometres across and four hundred feet high, made of ten thousand panes in a net of bronze, every pane cut to a different angle, so that the light coming through it broke into colours. Long seams of colour lay across everything inside. Across the roofs and the streets and the minarets, red and violet and green and gold, slow bars of rainbow on the stone.
+
+The snow on the glass had broken them up. The colours lay inside in patches now, between the white.
+
+They came down at a mast outside the dome's east gate. There were a great many masts and very few ships. And at the gate, under the bronze arch, a man in a long coat of saffron wool with a ledger, who looked at Kaelen's arm in its sack and his open collar and the green in his throat, and said, without being asked, "*The Dial-Keeper's expecting you.*"
+
+Kaelen looked at him.
+
+"Nobody knew we were coming," said Tobiah.
+
+The clerk looked at Tobiah. He had the kind of face a man gets who has been a clerk at the gate of the greatest market on the continent for thirty years and has heard every kind of lie there is.
+
+"*She's been expecting you since Massday,*" he said. "*She came down to the gate herself on Massday to tell me. A man with a glass arm, and a boy with a burned one. On Driftday, before noon.*" He looked at Tobiah's sling. "*She said the boy's burn would be on the left. She was right.*" He made a mark in his ledger. "*It's not uncommon, here. Not lately. Things arriving before they're sent.*"
+
+---
+
+The Dial-Keeper of Sandglass was a woman of seventy called Yusra al-Mahrek, and she was the nearest thing the Shifting Dunes had to a head of state, and she received them in a kitchen.
+
+It was a small kitchen at the back of a house on the Dial Floor, with a brass stove and a tiled table and a window that looked out through the dome at the snow. She was small and brown and very upright, with grey hair in a long plait and her sleeves pushed up. She was making coffee. She made it the Sandglass way, in a long-handled pot on the stove, three times brought to the boil and three times taken off. She did not say anything until it was done, and poured, and set in front of them in small brass cups. Then she sat down across the tiled table from Kaelen and looked at him.
+
+"*You'll want to know how I knew,*" she said.
+
+"No," said Kaelen. "I'd like to know what you knew. How is the less interesting part."
+
+Yusra al-Mahrek looked at him for a long moment. Then she laughed, once, softly, and took a sip of her coffee.
+
+"*He said you'd be like that,*" she said.
+
+"Who did?"
+
+"*The man I told.*" She set the cup down. "*Seven years ago I told one person what I'm about to tell you. Only one. I didn't tell the Houses or the Collegium or my own daughter. I wrote it in a letter, and sent it to the Organum, to the only man in the world I thought might understand it. And he wrote back. Very kindly. In a small square hand.*" She looked at Kaelen's arm. "*He's written to me every month since. He told me in Ashfall that one day a man with a glass arm would come to the Sandglass to listen, and that I should tell him everything, because he'd want to know, and because the man in the Organum would rather it came from me.*"
+
+Kaelen did not say anything.
+
+"*He's a very courteous correspondent,*" said Yusra al-Mahrek. "*I think you know that.*"
+
+---
+
+She told him in the kitchen. In the plain dry voice of a woman who had sat on the Dial Floor for forty years and watched every contract in the province expire and be made again.
+
+The Chrono-Dial of the Sands was under the Floor. Everybody in the Dunes knew that. The Spire of Time, the Church called it. In the Dunes it had only ever been the Dial. A great disc of bronze and glass, fifty yards across, set in the bedrock under the Dial Floor at the very centre of the Bazaar, turning. It had always turned. One revolution a year, to the hour. The Dial-Keepers had read it for nine hundred years, the way the Reef-Readers read the sea: the set of its hands told them the season and the hour and the slow drift of things. Every term in the Dunes, every marriage and lease and oath and mourning, was reckoned against it.
+
+And in the autumn of 412, the year of the Fracture, it had begun to be read.
+
+"*Not by us,*" said Yusra. "*We'd been reading it for nine hundred years. We know what it looks like when we read it. We go down, and we look, and we come up, and the Dial goes on. This was something else.*" She turned her cup on the tiles. "*Something was reading it from inside. Drawing on it. Not drawing its power, the way the Synod draws on the others with its bores. Drawing on what it knows. Causes, and what comes of them. What happens next.*" She looked out of the window at the snow on the dome. "*A Loom-Warden came to me in '13. Before the Wardens exiled him. He'd seen the same thing in the threads. He thought it was coming from the Maw. Something in the dark, he said, reading ahead to see where we'd be weakest.*"
+
+"Was he right?"
+
+"*No.*" She did not hesitate. "*He was wrong in four hundred threads, which is a kind of being right, if you're a Loom-Warden. But he was wrong.*" She turned the cup again. "*I worked it out in '15. It took me three years of going down every night and sitting with it. It's not reading ahead to see where we're weakest. It's not reading ahead at all, the way a general reads a map. It's reading one night.*"
+
+She looked at him.
+
+"*One night. Over and over. Every night since 412, something in the Dial has gone forward through the year to one night and looked at it, and come back, and gone forward again and looked again. A hundred times a night. A thousand.*" Her voice was very level. "*Like a child running to the window. To see if anyone's coming up the road.*"
+
+"The thirtieth," said Kaelen.
+
+"*The thirtieth. The Longest Night.*" She put down her cup. "*It isn't the Maw that's reading it. It's the Dial. It's the god. It's reading itself. Checking. Every night for seven years, it's gone forward to the Longest Night to see whether anyone has come.*"
+
+---
+
+He went down to the Dial in the afternoon.
+
+She took him herself, down a stair from the back of the kitchen into the bedrock, with a lamp. Tobiah came behind. Kaelen had not asked him to. He had not taken the line off his wrist either.
+
+The Dial was in a round chamber under the Floor, as she had said. A disc of bronze fifty yards across, set flush in a floor of polished stone, inlaid with rings of glass, green and gold and pale lilac and deep red, eight rings, one for every Anchor. In the middle, the hub: a boss of black glass the size of a cart-wheel. And from the hub, two hands. Long blades of bronze, reaching to the rim. One of them moving.
+
+He could see it move. That was the first thing. A clock's hand that turned once a year should not move so that you could see it. This one did. It went round, smoothly, the length of the disc, past all eight rings, faster than a man could walk. And stopped. At a place on the rim marked with a small line of black glass.
+
+And came back.
+
+All the way back. Round the disc, the other way, to where the second hand stood still. Where the year actually was. *Now*. And stopped there, for the space of a breath, beside the still hand.
+
+And went round again. To the black line on the rim. And stopped. And came back.
+
+He stood at the edge of the Dial with the lamp and watched it do it. Out, to the line. Back, to now. Out. Back. Over and over, smoothly, without a sound. It did not hurry. It did not tire. It went out to the Longest Night and looked and came back and stood beside *now* for a breath, and then it went out to look again.
+
+*Like a child running to the window.*
+
+And through the arm, very faint, four hundred and seventeen. Rising. Lifting at the end each time the hand reached the black line. *Is it — is it —* and then falling, as the hand came back. Not a question about him. He was not in it. A question about the road.
+
+*Is anyone coming? Is it the night? Is anyone—*
+
+"*It's quicker,*" said Yusra al-Mahrek, beside him, very quietly. "*Since Nullday. Since the eighteenth. It used to go out once a minute. Now look at it.*"
+
+He looked at it.
+
+"*And it doesn't go past the line,*" said the Dial-Keeper. "*That's the thing I wrote to the Organum about in '15, when I understood it, and the thing he wrote back about so kindly. It goes out to the Longest Night. To the dead hour of the Longest Night. And it stops. It never goes one minute past.*" She held the lamp a little higher, so that its light fell on the rim beyond the black line. The bronze there was dull, unpolished, as if nothing had ever passed over it. "*Either nothing happens after that hour. Or whatever is reading it stops needing to look.*"
+
+---
+
+They had stopped taking contracts on the Dial Floor.
+
+She told him that on the way up the stair. It was the oldest law in the Dunes that every term must have a term: an oath specified its own duration, a lease its own end, a marriage the day it would be renewed or let go. And since Massday, nobody on the Floor would sign anything that ran past the thirtieth. Not the great Houses. Not the stasis-merchants. Not the hour-merchants, who bought and sold time itself in vials. The Tuners' Collegium had certified nothing dated past the Longest Night for a week. There were men on the Floor who had been married for forty years, whose marriage-term fell due in the spring, and who had gone to the Dial-Keeper's clerks to renew it, and had been asked politely what date they would like written, and had not been able to answer.
+
+"*They're not afraid,*" said Yusra. "*Not most of them. It's not fear. You can't write a date on a contract that the Dial won't show. It's not that you mustn't. It's that the pen won't go. You sit there with the pen over the line and you can't think what comes after.*"
+
+They had come out into the kitchen. The light through the window had gone a deeper grey. Tobiah sat down at the tiled table without being asked and put his good hand flat on it and stared at it.
+
+"What will you do?" said Kaelen. "On the thirtieth."
+
+The Dial-Keeper of Sandglass looked at him across her small kitchen.
+
+"*Go down,*" she said. "*And sit with it. At the dead hour. The Dial-Keepers used to. Every Longest Night. My grandmother told me. Before the Collegium decided it was superstition. You went down with a lamp and sat on the rim and watched the hands go round the year, so that the Dial would know somebody was watching.*" She was quiet for a moment. "*It's been a long time since anybody sat with it. I think that's why it keeps going to the window.*"
+
+He opened his mouth to answer her.
+
+---
+
+Nothing came out.
+
+He felt it before he understood it. He had drawn the breath, and shaped the word with his mouth, the way you do. *That's what somebody ought to do*, he had been going to say. A plain sentence. An engineer's sentence, about a machine that needed watching. He had the whole of it ready, the way you have a step ready on a stair. And the first word did not come out.
+
+Nothing did. His mouth was open. His throat was moving. The breath was going out of him through his open mouth. There was no sound.
+
+Not a whisper. Not a croak. Not the ring of the glass. Nothing. As if the air had forgotten how to carry it.
+
+One second. Two.
+
+He put his right hand to his throat. He felt the green there under the skin, and the glass at the edge of it, and the muscles of his throat working, and no sound. Tobiah was on his feet. Yusra al-Mahrek had not moved; she was watching him across the table with her hands flat on the tiles and her face perfectly still.
+
+Five. Six.
+
+He tried again. He pushed the breath out of him as hard as he could, the way you shout across a quarry. *Tobiah.* Nothing. His mouth made the shape of the name. His throat did the thing a throat does. The kitchen was silent. He could hear the stove tick. He could hear Tobiah breathe.
+
+Eight. Nine.
+
+And then his own mouth said, in a voice that was not his:
+
+"*Oh — it's lovely — listen — it's lovely, it's—*"
+
+A young man's voice. Light, and cheerful, and delighted, the way a man sounds when he has heard something wonderful across the water and wants the person beside him to hear it too. It came out of Kaelen's mouth, in Kaelen's breath, out of Kaelen's throat. It was not his voice. It was nobody he knew. He had heard it before, he thought. Somewhere. Once. He could not think where.
+
+"*—listen—*"
+
+And stopped.
+
+And his own voice came back, in the middle of the sentence he had begun a quarter of a minute ago, ringing, two notes, the Light and the drowned bell:
+
+"—*what*—"
+
+He shut his mouth.
+
+---
+
+Nobody said anything for a long time.
+
+Tobiah was standing at the end of the table with his good hand at his mouth. His face was white. He was looking at Kaelen as if Kaelen were something that had come up out of the ground.
+
+"That wasn't you," said Tobiah. His voice was very small. "Sir. That wasn't your voice."
+
+"No," said Kaelen.
+
+He looked at Yusra al-Mahrek.
+
+The Dial-Keeper had not moved. Her hands were still flat on the tiles. She was looking at his throat.
+
+"*That,*" she said, "*was a receipt.*"
+
+He waited.
+
+"*It happens here,*" said Yusra. "*Since the Fracture. Not often. Since Nullday, more.*" Her voice was very careful. "*An effect, before its cause. A woman in Mirage Rest, in '16, began to bleed from a wound in her side that nobody had given her. She bled for nine days. She spent the nine days trying to work out what to avoid. The Collegium has her journal; I've read it. And on the ninth day a cart-shaft came through a market-stall and went into her side at exactly that place, and she died of it, and there was nothing she could have done.*" She paused. "*It wasn't a warning, the Collegium said. A warning is something you can use. It was a receipt. The world handing her the bill before she'd bought anything.*"
+
+She looked at his throat.
+
+"*Something is going to happen to your voice,*" said the Dial-Keeper. "*Not today. Not here. But it's been paid for. That was the receipt.*"
+
+---
+
+He wrote it on the beam that night, at the mast outside the dome, by lantern-light.
+
+*24 Frostmonth. Sandglass. The Dial reads one night. The 30th. Dead hour. Not past it.*
+
+*Receipt. Nine seconds no voice. Then a voice not mine. A young man. Cheerful. "It's lovely, listen." I think I have heard it before. I cannot think where.*
+
+He looked at it for a while.
+
+*Something is going to happen to my voice.*
+
+He looked at that for a while longer. He noticed that he was waiting to be afraid of it, the way you wait for a bruise to come up after a blow, and that nothing came up. He noticed that his hand on the grease-pencil was quite steady.
+
+He filed it.
+
+Tobiah was not asleep. He was sitting against the deckhouse with his knees drawn up and the line round his wrist, the other end of it trailing across the deck to where Kaelen sat, not tied to anything. He had been watching Kaelen write.
+
+"Sir," said Tobiah. "Can I ask you something?"
+
+"Yes."
+
+"When it happened. In the kitchen. When your voice went." Tobiah did not look up from his knees. "Were you frightened? Even a bit? Even for a second?"
+
+Kaelen thought about it carefully.
+
+"No," he said. "I was interested."
+
+Tobiah nodded slowly, as if he had known.
+
+"I was," he said. "I was so frightened I thought I'd be sick. I thought — I thought it was going to keep going. That it was going to be that voice for ever, and you'd be in there, and I'd be talking to you through it." He stopped. "I was frightened for you, sir. Since you can't be."
+
+He was quiet for a while.
+
+"Is that all right?" he said. "Doing it for you?"
+
+Kaelen looked at him across the dark deck.
+
+"Lyra said that," he said. "At the Watch. On the wall. She said she could carry it for both of us. For a while."
+
+"What did you say?"
+
+"I said, not forever."
+
+Tobiah looked down at the line round his wrist.
+
+"No," he said. "Not forever. Just till you've got somebody else to do it."
+
+---
+
+He felt the note stop at the dead hour of Driftday night.
+
+He did not know at first what had stopped. He was asleep, for once, on the deck of the *Equity* at the mast outside the dome, in the snow, with his back against the deckhouse and Tobiah's line lying across his boots. He woke because something was missing. The way you wake in the night in a house with a clock in it when the clock stops. Not because of a sound. Because of the end of one.
+
+He sat up in the dark and listened.
+
+The arm was breathing. The long breath, the one that came at the dead hour, pulling south-west. He knew that. That was not what had woken him. He held still and let it pull, and listened under it, the way he had listened under the Root for seven years. And under the breath, where something had always been, there was nothing.
+
+He had not known it was there. That was the thing he would try to explain to Lyra, afterward, on her slate, and not be able to. He had not known. Seven years. Since the morning in the Foundry, since the arm set, there had been a sound in the glass that he had stopped hearing the way a miller stops hearing his wheel. Very faint. Very far off. Steady. Five hundred and twenty-eight, flat, unbroken, without a breath in it. Held.
+
+The Pure Note. The Basilica's. Nine choristers in the shade-side stalls on the ninth tier of Sol-Luminary, taking it one from another without a pause, since the morning of the Fracture. He had heard it in his arm every hour of every day for seven years. Under his sleep, under his work, under his voice. He had heard it under the Root, and in the Hedge, and on the wall of Null-Watch. He had never once noticed it.
+
+And it had stopped. In the middle. Not at the end of a phrase. The way a voice stops when there is no more of it.
+
+And the Light, with nobody holding it, asked.
+
+---
+
+It came through the arm like water through a breach.
+
+He had heard the Light ask before. In the Foundry, on the three hundredth morning, for three seconds, before the bulkhead. On Lumina, with Lyra's hand in his. He had heard it under the ring-down every day since the Fracture without knowing what it was, under the held note, through the held note, the way you hear a man calling on the far side of a closed door.
+
+The door was open.
+
+*Is it you?*
+
+It filled him. It came up out of the glass at the collarbone and into the green in his throat and up into his skull, and there was nothing in front of it any more. No note held over it. No yes. For seven years somebody had been standing between the Light and its own question, singing *yes, yes, yes* in a flat unbroken voice so that it would not hear itself ask. And they had stopped. And it heard itself.
+
+*Have you come?*
+
+*Is it the night?*
+
+He sat on the deck of the *Equity* in the snow with the god's question pouring through him and his arm out in front of him, pulled south-west, toward a city he could not see that had gone white from the rim to the tip. He did not know that yet either. He felt it. He felt the Light come down the last of the city like a tide coming up the last yard of a beach. He felt it go round something at the bottom, something iron, nine things, hanging. He felt it take something small on one of them, two hundred feet down, that went out of the world at the far end of the rope as gently as ash going up a chimney.
+
+And then the breath ended.
+
+And the question went on. *Is it you? Is it you?*
+
+And then there was a space.
+
+---
+
+He heard it. He was sure of that much. He would not be sure of anything else about that night, but he was sure of that.
+
+The question came, rising, lifting at the end. *Is it you?* And then, before it came again, a space. A breath long. Not the god stopping. He knew what a god stopping sounded like; he had heard the Root stop asking when Lyra sang the falling fifth. This was not that. The god did not stop. It waited. Between one asking and the next it left a gap the length of a breath. As if it had asked something, and been told something, and was turning it over before it asked again.
+
+He had heard a gap like it once before. He tried to think where. On Tier Four, in Cinderhold, two people in a frozen street, each stopped in the middle of a sentence to let a beat go by that was not there, waiting for each other.
+
+No. Somewhere else. At the Dial. The long hand standing for a breath beside *now*, before it went out to the window again.
+
+No.
+
+He sat in the snow and listened to the space in the Light's question and could not find what it was like. He knew it was like something. He could see the shape of it, the way he could see the shape of a load-path in a frame. He could not find what went in it.
+
+*Kaelen.*
+
+The old man.
+
+---
+
+*Did you feel that?*
+
+"Yes," said Kaelen. Aloud, on the deck. Tobiah stirred against the deckhouse and did not wake.
+
+*Somebody has stopped holding it.* A breath, slow and careful, with the bottle-sound at the end. *The Basilica. The nine. I've listened to them for seven years through every piece of Dawning glass on the continent. I used to time my letters by them. I would sit down to write at the change of shift, when the old alto in the third stall handed it to the tenor beside her. She had a little catch at the end of her breath. Every four hours, for seven years.*
+
+He was quiet for a long time.
+
+*She's stopped. They've all stopped.*
+
+"What does it mean?"
+
+*It means there's nobody left in the Basilica.* The voice did not change. A doctor at a bedside, reading a chart. *They would never have stopped while Severin lived. He'd never have let them. He'd have sat at the foot of the iron wall and held the note himself, in that voice of his that couldn't find a pitch to save its life, before he let it stop.* A breath. *I think Severin is dead.*
+
+Kaelen did not say anything.
+
+*I can't hear him,* said Casimir Vaelen. *I never could. He had no glass. He never so much as touched it; he said it would be presumptuous. I've written to him every week for seven years and I've never once heard his voice. Only the note. I used to think of the note as his voice, a little. Isn't that foolish?*
+
+"Were you his friend?"
+
+The old man did not answer at once.
+
+*I was his correspondent,* he said at last. *He never once answered a letter himself. His reader did. A canon called Placidus Sorell, a very tired and very good man, who read my letters to him at the night office in the voice of God, because otherwise Severin would have walked into the white on the ninth night after the Fracture. I knew. I guessed it the first winter, from his sermons; they began to quote my letters, without the names. I let it stand.* A breath. *I'd do it again. He'd not have lived the winter.*
+
+"And the last letter?"
+
+*I told him not to move them.* Very quietly. *The people under the city. The Tiers. Eighteen thousand of them. I wrote on Hearthday and told him it wouldn't hurt them, and that they'd be better at home in the shade they'd made than on a ladder over a drop in the dark.* A pause. *It won't hurt them. I've listened to the Light take a great many people. Nobody screams. I'm right about that. I've always been right about that.*
+
+He was quiet again. When he spoke, it was more slowly.
+
+*I put his name at the top. I always did. My dear Severin. Placidus always left it out; he had to, or Severin would have known it wasn't the Light.* The bottle-sound, at the end of the breath. *I hope somebody read him the last one properly. That's all. I hope that before the end somebody read it to him with his name in it.*
+
+Kaelen sat in the snow with the question pouring through his arm and said nothing at all. There was nothing he knew that he could say. He did not know that a woman with broken wings had read it to him in a black chapel with his name in it. He did not know that the old man in the glass was wrong about the Tiers. He would know both later, on a slate, and he would think, reading them, of this moment: the old man asking him to hope, and him having nothing to hope with.
+
+"I'm sorry," he said. Because it was the kind of thing you said, and because he could see the shape of where it went.
+
+*Thank you,* said the old man. *That's very kind. I know what it costs you to say it, now. Which is nothing. But you said it.*
+
+---
+
+*Listen to it,* said Casimir Vaelen. *Now. With nobody holding it.*
+
+He listened.
+
+*It's slower,* said the old man. *Do you hear? It's asking more slowly. There's a gap between, now, that wasn't there on Hearthday.* His voice changed. Not much. The way a doctor's voice changes at a bedside when the breathing alters. *It's very tired. Seven years of nobody letting it hear itself, and then all at once it can, and it's tired. It's nearly ready.*
+
+Kaelen listened to the space.
+
+He knew it was not tiredness. He did not know how he knew. He had heard tiredness: in the Keystone, at the bottom of the world, the weight held up an inch off the floor by arms that were failing. In the Heat god curled at the bottom of its shaft, holding the last of the warmth to itself. He knew what a tired god sounded like. And this was not it. This was a gap with something in it. A gap like the one you leave in a conversation.
+
+He opened his mouth to say so.
+
+He did not know how to say it. He did not have a word for it. He had a shape, and nothing to put in the shape. And the old man had listened to them for eighty years, and knew more about how a god sounded than any man who had ever lived, and said *tired*. And Kaelen had nothing. Only the space. Only the feeling, which was not a feeling, that he had heard something like it before and could not think where.
+
+He shut his mouth.
+
+*Four days,* said the old man. *Come to the Organum. You've heard the rest now.*
+
+"Not all of them. Four. Mass and Heat and Time with my own glass, and the Light always. The others—"
+
+*The others heard the rest for you,* said Casimir Vaelen. *Your Cantor at the Root. Your scribe in the Woods. Your captain at the trench. I've been listening to all of it, as well as I can, through you, at a distance. That's what a company is for, I'm told. I never had one.* The voice was very gentle. *Come and tell me I'm wrong. I'd like you to. I'd like very much to be told.*
+
+The attention eased back. A hand taken off a shoulder.
+
+Kaelen sat on the deck in the snow for a long time. Then he took the grease-pencil out of his coat and went to the deck-beam by the light of the dome, which glowed faintly through its snow, red and violet and gold in patches, from the lamps inside.
+
+*25 Frostmonth. Dead hour. The Pure Note stopped. It had been in the arm seven years and I never heard it until it stopped.*
+
+*The Light asked with nobody in front of it.*
+
+*There is a space in it now. V. says tiredness. It is not tiredness. I do not know what it is. It is like something. I cannot think what.*
+
+He looked at it. He thought about writing *Severin Ashe*, under the names, because he thought the old man would have liked it. He did not know whether Severin Ashe was dead. He had only the old man's word, and the old man's word was a correspondence.
+
+He wrote it anyway. At the bottom of the list. *Severin Ashe. High Patriarch. I think.*
+
+---
+
+They flew east through Memoryday, out of the Erg, over the white country between the Dunes and the Woods.
+
+He did not talk much. Tobiah did not talk at all. The boy flew the valves with the line round his good wrist and the burn in its sling and watched the sky, and once, in the afternoon, Kaelen saw him crying at the valves without making any sound, the tears running down his long face and freezing at his jaw. He did not ask why. He thought he knew. He filed it.
+
+At dusk they came over the Spectral Woods, and the Woods were white. Frozen mist hung between the willows in a rime like breath that had stopped. Far off to the north, in the white, there was a sound. Singing. Hundreds of voices, perhaps thousands, in harmony, beautiful, a children's hymn. The arm heard it and did not like it, and he did not know why, and he steered south of it, a long way south, without being asked.
+
+At the dead hour of Memoryday night, the arm did not breathe.
+
+He waited for it. He sat at the wheel and braced, right hand on the spokes, feet set. Nothing came. No pull. No south-west. The Light did not breathe out, because there was nothing left in the Heights for it to breathe on; it had all gone white. He felt the question going on, in the arm, unheld, with the space in it. Nothing pulled.
+
+He found that he missed it. The way you miss a weight you have been carrying for so long you have stopped knowing it is there.
+
+He noticed that. He did not know what to do with it.
+
+---
+
+The Organum came up out of the plain on the morning of Nullday, the twenty-sixth, the old rest-day. The day people feared.
+
+He had been there once. At twenty-seven, for his commission, in a new coat, in a hired carriage, on a summer morning, with every pipe in the city sounding the Arbiterium's welcome-chord for the new engineers of the year, seven of them in a row on the steps of the Choir-Hall, and the old men of the Consortium shaking their hands.
+
+It did not look like a city. It had never looked like a city. It looked like what it was: an instrument. A great organ the size of a town, laid out on the plain east of the Woods over the place where the eight roots of the world met under the ground. Its towers were pipes, tall and thin and grey, in ranks, hundreds of them, from the little ones at the edge no higher than a house to the great ones at the centre over the Choir-Hall, four hundred feet, open at the top. Its streets ran between the ranks the way the walkways of an organ-loft run between the pipes. When the Synod spoke, the city played. Every decree, every writ, every verdict of the Arbiterium had a chord, and the chord sounded from the pipes over the whole of the plain, so that the farmers in the fields for twenty miles could hear the law being made.
+
+It was silent.
+
+Snow lay on the plain. Snow lay in the open mouths of the pipes. There was smoke from a few chimneys, not many. On the road from the west gate, a line of carts going out, very slowly, loaded with crates, with men in grey walking beside them. The Office, he supposed. Moving its archive somewhere. Away.
+
+Tobiah brought the *Equity* down at a waymark on the west road, two miles out, in a field of snow, and let go of the valves.
+
+---
+
+"I'm coming with you," said Tobiah.
+
+"No."
+
+"Sir—"
+
+"No." Kaelen did not raise his voice. He did not need to; it rang. "He asked me alone. I said I'd come alone. And I need you to go somewhere else."
+
+Tobiah looked at him.
+
+"The Light's come down past the city," said Kaelen. "All of it. Sol-Luminary's white from top to bottom. I felt it go. If Lyra's alive, she's somewhere in the Heights, or near them, with whatever came out from under that city. And whatever she's doing, she'll be coming here. By the thirtieth. On foot, if she has to." He looked at the boy. "She'll need a ship. The *Kestrel*'s on the Coast. The *Equity*'s the only one."
+
+Tobiah did not move.
+
+"Go to the Heights," said Kaelen. "Find her. Bring her here. And Seraphina, and the others, whoever's left. Bring them all."
+
+"And you'll be in there," said Tobiah. "With him. For four days. On your own."
+
+"Yes."
+
+"And there'll be a god under you. Eight of them. Asking. And you'll walk toward it." The boy's voice cracked. "And there's nobody to hold on."
+
+Kaelen thought about it.
+
+"No," he agreed. "There's nobody to hold on."
+
+Tobiah looked at him for a long time across the deck of the *Equity* in the snow. Then he turned round and went to the ballast-well, and knelt, and took something out of it with his good hand, and came back, and held it out.
+
+A pig of lead. One. The size of a loaf, with the hole cast through one end.
+
+"It's eleven pounds," said Kaelen.
+
+"Eleven pounds four ounces, sir." Tobiah did not lower his hand. "I weighed it. On the scale in Hadda Steyn's rooms. I weighed all eight of them, the night before we left the Bastion, so I'd know what I was putting on you." He swallowed. "In Fortis they'd cut that in the wall."
+
+Kaelen took it.
+
+It was cold, and heavy, and exactly the weight a boy had said it was. He held it in his right hand and looked at it. Then he put it in the inside pocket of his coat, on the left, over the place where the glass met his ribs. It dragged the coat down on that side. He could feel it against him when he breathed.
+
+"Will you stop?" said Tobiah. "At the bottom of the ladder?"
+
+"I don't know," said Kaelen. Because it was true. "I'll carry it down."
+
+---
+
+He wrote on the beam before he went.
+
+The whole of it was full now. The *Equity*'s deck-beam, from the bulkhead to the mast-step, in his square grease-pencil capitals: the copy of the names from the *Kestrel*, Hob Wendle and the eight pump-men and Tamsin Reed and all the rest; and under them a month of entries. *Mote took the fear. I CANNOT FIND IT. Ulf Garrow did not go soft. The arm breathes. 174. Receipt. There is a space in it. Severin Ashe, I think.*
+
+He found the last clear hand's breadth of wood at the foot of the mast-step and wrote:
+
+*26 Frostmonth. Nullday. The Organum. Heard four myself. The others heard the rest for me. Going in alone, as invited.*
+
+*11 lb 4 oz.*
+
+And under it, after a moment, without knowing why:
+
+*Heavy enough?*
+
+He looked at it. He had never written a question on the beam. Everything on it was a record: a name, a date, a measurement, a thing that had happened. He looked at the small curl of the question mark at the end of the line in grease-pencil on the grey wood, going up at the end.
+
+He did not rub it out.
+
+"The beam's for Lyra," he said. "Show it to her. It's all on there. Everything I couldn't say to her on the wall."
+
+Tobiah nodded. He did not seem to be able to speak.
+
+"And tell her—" Kaelen stopped.
+
+He could see the shape of it. He could see exactly where it went, the thing a man says at the end, on a cutter in the snow, to a boy who is going to carry it to a woman who asked him on a wall of black obsidian whether he was there. He looked for what went in the shape.
+
+"Tell her I'm still here," he said. "All of me that was. She asked."
+
+---
+
+The *Equity* went up at the third hour of the morning with Tobiah alone at the valves, and turned south-west, toward the Heights, very low, because the boy had never flown her alone and was afraid of the trim.
+
+Kaelen watched her go. He watched the black bag go small over the white plain, with the sun coming up behind him, pale, paler than it had been yesterday. He watched until she was gone.
+
+*You ought to feel that*, said the engineer in the back of his head.
+
+He knew. He felt the lead against his ribs. He turned round and walked toward the Organum.
+
+---
+
+It was two miles. He walked them in the snow on the west road, past the carts going the other way. The men in grey beside the carts looked at his arm, and at his throat, and at his face, and looked away. Nobody stopped him. Nobody said anything. At the west gate there was nobody at all; the gate stood open, an arch of grey stone under a short rank of grey pipes, with snow in their mouths.
+
+He went in.
+
+And the arm heard them.
+
+All of them. At once. He had known it would and it did not matter that he had known. The Organum was built over the Keynote, the place where the eight roots of the world met, and the moment he passed under the arch of the west gate he was standing over all of them, and the glass knew it, and every one of them knew the glass.
+
+*Is it you?*
+
+Mass, the Keystone, a weight held an inch off the floor of the world, its question coming up out of the plain under him like a slow tide. Heat, curled at the bottom of a shaft, holding the last of the warmth, reaching for the green in his arm. Time, the long hand going out to the window and back, out and back, faster. Velocity, the drowned bell in his own throat, and under it, far off to the west, under the sea, something drawing on it, slow and steady, like a pump that nobody was working any more. Memory, losing its place in a list, and going back to the start, *Halder Wick*, and losing it sooner. Growth.
+
+Growth was different. He stopped in the street to listen to it. It was asking, like the others. Very faint, from very far off in the west, through the root under the Woods and the root under the plain. *Is it you.* But under the asking there was something else, the way under the Light's breath on Driftday there had been something else. A tune. Five notes, and a turn, and five again, lower, and a fall. All the way to the end. And then again. And beside it, so faint he could barely hear it, breath. Somebody breathing. Four counts in, a long fall out.
+
+He did not know who it was. He did not know the tune. He had known it once. He was sure of that. He had known it at eleven with his knees in the dirt of an orchard. He could not think what it was called.
+
+And the Light. With nobody holding it. *Is it you? Is it the night?* And the space.
+
+Seven. Seven gods asking, under one city, at once, the same question in seven voices, each in its own note, each rising at the end.
+
+And between them, the eighth.
+
+---
+
+It did not ask.
+
+He stood in the street of the Organum between the grey ranks of pipes, with the snow coming down into their open mouths, and listened to the eighth god under the world. It was not asking anything. It was not singing anything. It was doing what it had always done, the old monograph said, the one he had read at the Conservatory and not believed. Eight hundred and fifty-two. The rest.
+
+Not silence. Not the Quiet at the edge of the world, where his arm had gone dead and the old man's voice had gone out like a lamp. Not the Hush. This was the other thing. The silence that belongs to the music. The beat in a bar where nothing sounds, so that the next bar can begin. It lay between the other seven like the spaces between the pipes of the city, and it held them apart, so that each of them could be heard. Without it they would have been one sound. A unison. A roar.
+
+He stood in it.
+
+He understood, standing there, why the Synod had drilled it first, in 413. Why the old man had wanted this city built over this place. You cannot make eight voices into one while there is a rest between them. You have to take the rest out first.
+
+And he understood, standing in the rest under the Organum with seven gods asking on either side of him, that it was the same gap. The one on Tier Four, in Cinderhold, between two people in a frozen street, each waiting for the other's beat. The one at the Dial, the long hand standing for a breath beside *now*. The one in the Light's question, since the dead hour of Driftday.
+
+A space where somebody might answer.
+
+He did not know what that meant. He knew it meant something. He felt the lead against his ribs, eleven pounds four ounces, and the shape of a thing that should have gone into him and did not, and he stood in the snow and held it.
+
+He filed it. He thought it was important.
+
+He could not feel why.
+
+---
+
+"*Noted?*"
+
+A clerk. A young man, very thin, in Office grey, with a ledger under his arm and snow on his shoulders, standing at the corner of the street where it opened into a square. He had said it the way the Organum said it, on the stairs of the Arbiterium, to anyone, the way the Reach said *does it ring*. It had no one in it.
+
+Kaelen looked at him.
+
+"I don't know the answer," he said.
+
+The clerk blinked.
+
+"*Noted,*" he said. "*The answer is noted.*" He opened his ledger. He looked at the page, and then at Kaelen's arm, and then at his throat, and then at his face, and swallowed. "*Engineer Vance. You are expected. A room is prepared. Escort is provided.*"
+
+"By whom?"
+
+The clerk looked at him.
+
+"*It is provided,*" he said.
+
+"Who prepared the room?"
+
+The young man stood in the snow with his ledger open and his mouth a little open, and Kaelen watched him try. He watched him go looking, in a head that had been trained since childhood never to put a person at the end of a verb, for the word that went there. It took him a long time. He was not used to the shape of it.
+
+"*He did,*" said the clerk at last. Very quietly. As if he were confessing something. "*The Supreme Arbiter. Himself. This morning. I'm not supposed to say.*" He looked down at his ledger. "*He lit the fire himself. He said you'd be cold.*"
+
+Kaelen looked at him.
+
+"Thank you," he said.
+
+The clerk looked up, startled, the way people in the Organum always looked when they were thanked for a thing. Then he turned and went across the square, and Kaelen followed him.
+
+They were half-way across when the city played.
+
+---
+
+Not loud. He would remember that. He had heard the Organum play a writ at twenty-seven, the whole city at once, every pipe, a chord so loud it had shaken the coins in his pocket. This was not that. One rank of pipes, somewhere near the centre, very softly, one note, in the snow.
+
+He knew it.
+
+He had set it on a calibrator at the Conservatory at nineteen, the first morning of his first year in the bore-shops. The reference tone. The first figure in the first column of the method he had written at twenty-four, that the Conservatory had named after him, that the Arbiterium had improved in a small square hand and the Synod had used to drill the Light. The tone every engineer in the Consortium tuned to before they touched a bore. The first pitch of the Vance Sequence.
+
+The old man had had it played for him. As a courtesy. A welcome. The way you play a guest's own anthem when he comes into the hall.
+
+It was exactly in tune.
+
+He stood in the square in the snow and listened to it, and under it, through the arm, the seven gods asking and the rest between them, and the lead against his ribs. And he understood that the old man had chosen it, as he chose everything, with perfect care, and that it was kind, and that it was the worst thing anybody had ever done to him. And he could see that it was the worst, quite clearly, the way you see a crack in a casting. And he could not feel it.
+
+The note ended.
+
+The clerk was waiting for him at the far side of the square, at the foot of a flight of grey steps, under a door.
+
+He put his right hand flat over the pocket where the lead was, the way Hadda Steyn had put her hand on the tuning-weight at her throat at the stair-head in Fortis. He held it there a moment.
+
+Then he went up the steps.
+
+*End of Part Two.*
