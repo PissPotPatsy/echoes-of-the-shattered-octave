@@ -75,12 +75,13 @@ Twenty suites in one batch on the branch, then again after the fixes:
 | `pwa18` | 89 | 0 |
 | `r3d21` | 24 | 0 |
 | `smalllife` | 1 | 0 |
-| `screens` | 16 | 1 |
+| `screens` | 60 | 0 |
 | `folk20` | 16 | 0 |
 | `lateart` | 14 | 0 |
 | `artorder` | 6 | 0 |
 
 - **`voices` and `voice-acting` were red in the first batch, rightly:** Ketty and the carter had no voice profile, and 15 lines from Phase 113 (the Rift trooper, Old Marrable) and the Quartermaster's errand line had never been recorded. All were given voices and recorded (Kokoro, through `tools/voices/`); both suites then passed. Every line in the game is now recorded but the 11 sung or wordless ones.
+- **`screens`** stopped in the batch when its browser crashed ("Target crashed", 16 checks in); run again it passed 60 of 60.
 - `owed130`, `lateart`, `artorder` and `pwa18` were run again after main (the title-sooner piece and the books) was merged in: all green.
 - **The voices.** Ketty's and the carter's greetings and answers are recorded. The carter's letter line and Abel's errand lines come through the quest path, which the voice tools record for nobody; they are read aloud the way every errand line is.
 

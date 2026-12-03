@@ -53,6 +53,8 @@ The Project lives on claude.ai and does not depend on the GitHub account.
 
 **2 December: making the Project match the repo exactly.** Every book and bible copy in the Project is older than the repo's. The changes since are small but real: the 29 October books check altered one to four lines in Book Two (both parts), Book Three Parts Two and Three, and Book Four Part One; the ruling of 5 November altered a line of Vol III(b); the date fixes of 20 October altered Vol I and Vol II. Claude's tools can put a file into the Project only after reading every word of it in the conversation, and the full set is about 1.9 MB, so the exact copies were handed to the owner instead: `Shattered Octave books and bible (2 Dec 2026).zip`, 24 files (9 book files, 11 World Bible volumes, 4 sources), each checked byte for byte against the repo. Once he adds them to the Project, the 21 older copies there are deleted (on his word) and the two match.
 
+**3 December.** Another conversation wrote Book Four Chapter Eight, *The Rest*, and the book rulings of 2 December (Series Bible v1.7) into the Project and to GitHub as pull request #183, which is merged. The zip was made again from main: `Shattered Octave books and bible (3 Dec 2026).zip`, 25 files, and replaces the first. The Project's own copies of Chapter Eight (in two halves) and of the Series Bible (still v1.6 there, as its own note says) are older than these.
+
 ## 3. Work still to do, in the order I would take it
 
 **Owed (small, each has its book lines found)**
