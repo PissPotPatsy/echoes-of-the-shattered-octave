@@ -1,6 +1,6 @@
 # Book rulings of 2 December 2026
 
-Four of the Series Bible's open decisions, settled by the author on the evening of 2 Dec 2026, and the canon Book Four, Chapter 8 adds. All of it is written into **Series Bible v1.7** (GitHub: `story/World Bibles/Series Bible (canon).md`). The project's copy of the Series Bible is still v1.6; where they differ, v1.7 and this record win.
+Six of the Series Bible's open decisions, settled by the author on the evening of 2 Dec 2026 (which leaves none open), and the canon Book Four, Chapter 8 adds. All of it is written into **Series Bible v1.7** (GitHub: `story/World Bibles/Series Bible (canon).md`). The project's copy of the Series Bible is still v1.6; where they differ, v1.7 and this record win.
 
 | His words | Ruling | What follows |
 | --- | --- | --- |
@@ -8,6 +8,13 @@ Four of the Series Bible's open decisions, settled by the author on the evening 
 | "the fate is solennes to decide so do with that what you will." | **Ignatius Crane's fate is Solenne's, and Claude decides what she decides.** The call: she never forgives him and never kills him. She goes on making him look, as in Ch 5–7. After the Organum she gives him away: *"You're not mine. You're theirs."* "Theirs" means the 18,081 at the pass, a city's worth of people walking a winter country with no city left. He walks them and counts them for the rest of his life. It is the one thing he was good at that never burned anybody, and he is never allowed to think he has earned it. | Part IX (Solenne and Ignatius) is closed. It lands in Book Four, Part Three, or Book Five. |
 | "lets go with your pick 3." | **The Architects became the flesh.** They did not leave and they did not walk out into the silence. They gave up being singers and became people, mortal, and kept the promise to teach the flesh by becoming it. The nameless woman of Ilse Brennan's letter, who first sang the Root its lullaby, was one of them. Their line taught the next girl, and the girl after her, and over ten thousand years the teaching wore down into the Cantors' orchard craft. **So the relief the gods were promised was the Cantors all along.** Then the Church called the second note a sin, and the Synod sealed the stairs, and the world shut out its own relief shift. | Part III's [DECISION] is closed; the old recommendation (the Architects hold the door, and the Hush speaks in their voices) is struck and kept in the bible's appendix. The Hush stays faceless. It fits the Ninth doctrine (*"the ninth will be born"*: born of the flesh the Architects became) and the Accord ending. **Where it lands:** Book Five, Act One, in the doctrine recovered from the Tomb of the Astrolabe. Ilse's letter (Book Four, Ch 4) is already its seed. |
 | "the chord is the heroes company and the chord is the band in the night sky so long as it does not conflict. keep both and make the overlap deliberate." | **Keep both names. The overlap is deliberate.** The band of stars across the night sky (game layer, ruled 22 Oct; the river of stars with eight notes along it, Phase 113b; the Fold's sky, approved 22 Nov) is the older name. The heroes' company is called after it. | One line in Book Five makes the link: eight lights along it, and none of them sounding the same. Checked: no book names the sky band, and the Fold's records name it only as the band of stars, so nothing conflicts. |
+
+## Later the same evening (9:03 pm)
+
+| His words | Ruling | What follows |
+| --- | --- | --- |
+| "the names get my sign off." | **The invented names are signed off**: the bible's list (House Aubade, the Vaelens, Ilias Marren, Jory Quill, the Fenns, Garret Tull, Mote, Stratum, Ysolde Carrow, Severin Ashe, Pellam Quist, Oona Salt, Abbess Wenna, the Oakhaven townsfolk) and every name the books have added since. | Open Decision closed. |
+| "The books can get very very graphic." | **The graphic ceiling is raised.** Violence, wounds, body horror, law-rot, and what the Cacophony and the Bleach do to a body are rendered in full, close and unflinching, from Book Four, Part Three on. | One line is kept as it was: harm to children is present, felt and consequential, but never rendered in detail. No cruelty for spectacle. |
 
 Also corrected in v1.7: **the Longest Night is a Stasisday** (the Book Four dial had said Rootday).
 
