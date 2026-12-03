@@ -457,7 +457,7 @@ const SOULS91 = (function () {
   // ---------------------------------------------------------------- wiring
   let prevMap = null;
   function wire() {
-    loadCfg(); items(); art();
+    loadCfg(); items(); (typeof LATEART !== 'undefined' ? LATEART.later('souls91', art) : art());
     if (typeof buildAllMaps === 'function') { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); try { items(); art(); join(maps); } catch (e) { warnOnce('build', e); } return maps; }; }
     if (typeof useDeco === 'function') { const _ud = useDeco; useDeco = function (e) { try { if (useOwn(e)) return undefined; } catch (err) { warnOnce('use', err); } return _ud.apply(this, arguments); }; }
     if (typeof useItem === 'function') { const _ui = useItem; useItem = function (slot) { if (slot && slot.id === 'p91_bead') { say(TX.beadKeep, '', 4000); return undefined; } return _ui.apply(this, arguments); }; }

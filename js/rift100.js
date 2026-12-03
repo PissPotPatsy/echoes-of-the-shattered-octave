@@ -1099,7 +1099,7 @@ const RIFT100 = (function () {
   // ---------------------------------------------------------------- wiring
   const ORIG = {};
   function wire() {
-    defs(); art();
+    defs(); (typeof LATEART !== 'undefined' ? LATEART.later('rift100', art) : art());
     if (typeof buildAllMaps === 'function') { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); try { join(maps); } catch (e) { warnOnce('build', e); } return maps; }; }
     if (typeof useDeco === 'function') { const _ud = useDeco; useDeco = function (e) { try { if (useOwn(e)) return undefined; } catch (err) { warnOnce('use', err); } return _ud.apply(this, arguments); }; }
     if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function (id) { try { if (id === MAP && G.maps && G.maps[MAP]) wallLight(true); } catch (e) { warnOnce('light', e); } const r = _l.apply(this, arguments); try { quiet = 0; relieved = false; atParapet = 0; talkT = 0; lookT = 0; lastSafe = null; warnedQuiet = false; sClock = 0; sStage = -1; rang = false; try { document.getElementById('view').classList.remove('unwrite'); } catch (e2) { /* */ } sync(); } catch (e) { warnOnce('load', e); } return r; }; }

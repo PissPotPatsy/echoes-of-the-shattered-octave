@@ -352,7 +352,7 @@ const DRYFLUME85 = (function () {
 
   // ---------------------------------------------------------------- hooks
   function wire() {
-    gear(); art();
+    gear(); (typeof LATEART !== 'undefined' ? LATEART.later('dryflume85', art) : art());
     if (typeof buildAllMaps === 'function') { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); try { gear(); art(); join(maps); } catch (e) { warnOnce('build', e); } return maps; }; }
     if (typeof useDeco === 'function') { const _ud = useDeco; useDeco = function (e) { try { if (useOwn(e)) return undefined; } catch (err) { warnOnce('use', err); } return _ud.apply(this, arguments); }; }
     if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function () { const r = _l.apply(this, arguments); try { if (G.map && G.map.id === MAP) { surge.t = 0; surge.phase = 'dry'; setSump('dry'); } sync(); } catch (e) { warnOnce('load', e); } return r; }; }

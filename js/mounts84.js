@@ -448,7 +448,7 @@ const MOUNTS84 = (function () {
 
   // ---------------------------------------------------------------- hooks
   function wire() {
-    art();
+    (typeof LATEART !== 'undefined' ? LATEART.later('mounts84', art) : art());
     if (typeof buildAllMaps === 'function') { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); try { art(); placeMiles(maps); placeStables(maps); } catch (e) { warnOnce('build', e); } return maps; }; }
     if (typeof loadMap === 'function') {
       const _l = loadMap;

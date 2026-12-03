@@ -803,7 +803,7 @@ const PILGRIM95 = (function () {
 
   // ================================================================ wiring
   function wire() {
-    defs(); art();
+    defs(); (typeof LATEART !== 'undefined' ? LATEART.later('pilgrim95', art) : art());
     if (typeof buildAllMaps === 'function') { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); try { join(maps); } catch (e) { warnOnce('build', e); } return maps; }; }
     if (typeof useDeco === 'function') { const _ud = useDeco; useDeco = function (e) { try { if (useOwn(e)) return undefined; } catch (err) { warnOnce('use', err); } return _ud.apply(this, arguments); }; }
     if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function () { const r = _l.apply(this, arguments); try { fires.length = 0; censers.length = 0; prev = null; outT = 0; burnAcc = 0; fireAcc = 0; lastShade = true; turned = false; lastHour = ''; fireCool = 2; sync(); if (onChain() && fint('p95_robe', 1) === 1) once(21, TX.mouthPass, '', 7000); } catch (e) { warnOnce('load', e); } return r; }; }

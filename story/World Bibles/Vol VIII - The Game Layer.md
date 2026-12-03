@@ -2473,6 +2473,9 @@ Record: `story/Game Layer/Phase 124d - Faces of their own, the next six.md` (eve
 Record: `story/Game Layer/Optimisation of 29 Nov 2026.md`. The owner: "run a deep game wide optimization. It barely runs on my laptop and my phone". No lore is touched. **Built:** a repeatable speed measurement (`tools/dev/speed.js`); the moving paintings paint a new picture only for someone in view, two a frame at most, and fewer for far-off figures; a slow frame steps the world in thirtieths of a second instead of sixtieths (the same seconds pass); the townsfolk's routines, the gear's set count and the collision check stop walking or listing everything; the mood faces are made when a person is first spoken to. About twice the frames a second on a slowed machine, and a fifth off the load.
 - **The one change to how the game runs:** on a frame slower than a twenty-fourth of a second the world's steps are twice as long and half as many. Quick frames are untouched.
 
+#### The optimisation: the title sooner (built, 2 Dec)
+Record: `story/Game Layer/Optimisation of 2 Dec 2026 - the title sooner.md`. No lore is touched and nothing a player sees changes: twenty place files paint their pictures after the title is up (`js/lateart.js`), or at the start of a game if a player starts at once.
+
 #### The optimisation, a second look (built, 1 Dec)
 Record: `story/Game Layer/Optimisation of 1 Dec 2026 - a second look.md`. The owner: "go back over everything one more time and see where else if anywhere it can be optimized further without sacrificing quality". No lore is touched and nothing a player sees changes: the moving painter and the model builder do the same sums more cheaply (fingerprints of every pixel before and after are equal), and the touch buttons' "hidden" mark is written only when it changes.
 

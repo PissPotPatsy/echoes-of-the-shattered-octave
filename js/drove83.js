@@ -444,7 +444,7 @@ const DROVE83 = (function () {
 
   // ---------------------------------------------------------------- hooks
   function wire() {
-    art(); wire3d();
+    (typeof LATEART !== 'undefined' ? LATEART.later('drove83', art) : art()); wire3d();
     if (typeof buildAllMaps === 'function') {
       const _b = buildAllMaps;
       buildAllMaps = function () {
