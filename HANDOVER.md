@@ -32,9 +32,9 @@ All of it is in `story/` on main (286 files).
 | Book One, *The Silenced Province* | the full manuscript, and 26 chapter files | 90,404 |
 | Book Two, *The Great Discord* | Part One Ch1-3; Part One Ch4-7; Part Two Ch8-14 | 8,153; 27,983; 54,431 |
 | Book Three, *The Hall of Carriage* | Part One Ch1-4; Part Two Ch5-8; Part Three Ch9-12 | 37,117; 30,540; 27,448 |
-| Book Four, *The Relief Shift* | Part One Ch1-4; Part Two Ch5-8 (as far as it is drafted) | 39,246; 35,768 |
+| Book Four, *The Relief Shift* | Part One Ch1-4; Part Two Ch5-8 (Chapter Eight, *The Rest*, added 2 Dec in another conversation, pull request #183: the end of Part Two) | 39,246; 52,927 |
 
-**World Bible (`story/World Bibles/`)**: the Series Bible (canon), Vol I, II, III, III(b), IV, V, VI, VII, VII(b) and VIII. **Source Material**: 01 to 04. **The Library of the Reach**: the 65 in-game books and the serial. **Game Layer**: every phase's record.
+**World Bible (`story/World Bibles/`)**: the Series Bible (canon, v1.7 since 2 Dec), the Book Rulings of 2 Dec 2026, Vol I, II, III, III(b), IV, V, VI, VII, VII(b) and VIII. **Source Material**: 01 to 04. **The Library of the Reach**: the 65 in-game books and the serial. **Game Layer**: every phase's record.
 
 **How it was checked against the claude.ai Project**
 

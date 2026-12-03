@@ -54,7 +54,35 @@ Ketty Gorran and her words; Noll Haskett, Old Bess and their words; the mail-car
 
 ## The run
 
-RUN_RESULTS
+Twenty suites in one batch on the branch, then again after the fixes:
+
+| Suite | Passed | Failed |
+|---|---|---|
+| `owed130` | 19 | 0 |
+| `parish` | 94 | 0 |
+| `bearings82b` | 33 | 0 |
+| `touches76` | 26 | 0 |
+| `cargo56` | 15 | 0 |
+| `eaves78` | 78 | 0 |
+| `greening14` | 49 | 0 |
+| `mounts84` | 25 | 0 |
+| `road79` | 17 | 0 |
+| `road79b` | 28 | 0 |
+| `roads86` | 19 | 0 |
+| `story-i18n` | 17 | 0 |
+| `voice-acting` | 4 | 0 |
+| `voices` | 14 | 0 |
+| `pwa18` | 89 | 0 |
+| `r3d21` | 24 | 0 |
+| `smalllife` | 1 | 0 |
+| `screens` | 16 | 1 |
+| `folk20` | 16 | 0 |
+| `lateart` | 14 | 0 |
+| `artorder` | 6 | 0 |
+
+- **`voices` and `voice-acting` were red in the first batch, rightly:** Ketty and the carter had no voice profile, and 15 lines from Phase 113 (the Rift trooper, Old Marrable) and the Quartermaster's errand line had never been recorded. All were given voices and recorded (Kokoro, through `tools/voices/`); both suites then passed. Every line in the game is now recorded but the 11 sung or wordless ones.
+- `owed130`, `lateart`, `artorder` and `pwa18` were run again after main (the title-sooner piece and the books) was merged in: all green.
+- **The voices.** Ketty's and the carter's greetings and answers are recorded. The carter's letter line and Abel's errand lines come through the quest path, which the voice tools record for nobody; they are read aloud the way every errand line is.
 
 ## Files
 
