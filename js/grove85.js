@@ -239,7 +239,7 @@ const GROVE85 = (function () {
   }
 
   function wire() {
-    gear(); art();
+    gear(); (typeof LATEART !== 'undefined' ? LATEART.later('grove85', art) : art());
     if (typeof buildAllMaps === 'function') { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); try { gear(); art(); join(maps); } catch (e) { warnOnce('build', e); } return maps; }; }
     if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function (id) {
       const from = typeof G !== 'undefined' ? G.mapId : null;

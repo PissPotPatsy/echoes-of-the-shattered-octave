@@ -349,7 +349,7 @@ const BLACKSQUARE96 = (function () {
 
   // ================================================================ wiring
   function wire() {
-    art();
+    (typeof LATEART !== 'undefined' ? LATEART.later('blacksquare96', art) : art());
     // the square's colour grade: cold, not the candle-warm grade every interior gets by default (or the white dome reads as parchment)
     try { if (typeof POST !== 'undefined' && POST.config && POST.config.grade && !POST.config.grade[MAP]) POST.config.grade[MAP] = 'crypt'; } catch (e) { warnOnce('grade', e); }
     if (typeof buildAllMaps === 'function') { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); try { join(maps); } catch (e) { warnOnce('build', e); } return maps; }; }

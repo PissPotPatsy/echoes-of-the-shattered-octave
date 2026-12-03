@@ -363,7 +363,7 @@ const FLUME83 = (function () {
 
   // ---------------------------------------------------------------- hooks
   function wire() {
-    art(); wire3d();
+    (typeof LATEART !== 'undefined' ? LATEART.later('flume83', art) : art()); wire3d();
     if (typeof buildAllMaps === 'function') {
       const _b = buildAllMaps;
       buildAllMaps = function () {

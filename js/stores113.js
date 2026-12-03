@@ -480,7 +480,7 @@ const STORES113 = (function () {
 
   // ---------------------------------------------------------------- wiring
   function wire() {
-    art();
+    (typeof LATEART !== 'undefined' ? LATEART.later('stores113', art) : art());
     if (typeof NPCS !== 'undefined' && NPCS.p100_qm && NPCS.p100_qm.topics && !(TX.work in NPCS.p100_qm.topics)) NPCS.p100_qm.topics[TX.work] = TX.ask1;   // (the answer is given by askWork; this is what puts the button up)
     if (typeof buildAllMaps === 'function') { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); try { join(maps); } catch (e) { warnOnce('build', e); } return maps; }; }
     if (typeof useDeco === 'function') { const _ud = useDeco; useDeco = function (e) { try { if (useOwn(e)) return undefined; } catch (err) { warnOnce('use', err); } return _ud.apply(this, arguments); }; }

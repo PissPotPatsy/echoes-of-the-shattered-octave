@@ -94,10 +94,18 @@ const PAINTFOLK = (() => {
     for (let i = 0; i < w * h; i++) { const c = src[i], a = A_(c) >= 128 ? 1 : 0; pm[i * 4] = R_(c) * a; pm[i * 4 + 1] = G_(c) * a; pm[i * 4 + 2] = B_(c) * a; pm[i * 4 + 3] = a; }
     const cr = (t) => { const t2 = t * t, t3 = t2 * t; return [-0.5 * t3 + t2 - 0.5 * t, 1.5 * t3 - 2.5 * t2 + 1, -1.5 * t3 + 2 * t2 + 0.5 * t, 0.5 * t3 - 0.5 * t2]; };
     const up = new Float32Array(W * H * 3), al = new Uint8Array(W * H);
+    // (1 Dec 2026) the same sums, made cheaper: each column's four weights are worked out once, not once a pixel, and a
+    // pixel whose sixteen source pixels are all clear is left clear without summing sixteen noughts. Same numbers out.
+    const colX0 = new Int32Array(W), colW = new Array(W);
+    for (let X = 0; X < W; X++) { const fx = (X + 0.5) / K - 0.5, x0 = Math.floor(fx); colX0[X] = x0; colW[X] = cr(fx - x0); }
+    const solid = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) solid[i] = pm[i * 4 + 3] ? 1 : 0;
+    const rowAny = new Uint8Array(w);                              // for this row of the enlargement: is any of its four source rows solid at x
     for (let Y = 0; Y < H; Y++) {
       const fy = (Y + 0.5) / K - 0.5, y0 = Math.floor(fy), wy = cr(fy - y0);
+      rowAny.fill(0); for (let j = 0; j < 4; j++) { const yy = min(h - 1, max(0, y0 - 1 + j)) * w; for (let x = 0; x < w; x++) if (solid[yy + x]) rowAny[x] = 1; }
       for (let X = 0; X < W; X++) {
-        const fx = (X + 0.5) / K - 0.5, x0 = Math.floor(fx), wx = cr(fx - x0);
+        const x0 = colX0[X], wx = colW[X];
+        if (!(rowAny[min(w - 1, max(0, x0 - 1))] | rowAny[min(w - 1, max(0, x0))] | rowAny[min(w - 1, max(0, x0 + 1))] | rowAny[min(w - 1, max(0, x0 + 2))])) continue;
         let r = 0, g = 0, b = 0, a = 0;
         for (let j = 0; j < 4; j++) { const yy = min(h - 1, max(0, y0 - 1 + j)); for (let i = 0; i < 4; i++) { const xx = min(w - 1, max(0, x0 - 1 + i)), k = (yy * w + xx) * 4, wt = wy[j] * wx[i]; r += pm[k] * wt; g += pm[k + 1] * wt; b += pm[k + 2] * wt; a += pm[k + 3] * wt; } }
         const o = Y * W + X, near = src[min(h - 1, (Y / K) | 0) * w + min(w - 1, (X / K) | 0)];
@@ -106,18 +114,18 @@ const PAINTFOLK = (() => {
     }
     // unsharp mask (3x3 gaussian, only over the figure's own pixels)
     const out = new Uint32Array(W * H), G3 = [1, 2, 1, 2, 4, 2, 1, 2, 1], AMT = 0.85;
+    const sharp = (c, bl, n) => { const v = c + AMT * (c - bl / n); return v < 0 ? 0 : v > 255 ? 255 : v | 0; };
     for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) {
       const o = Y * W + X; if (!al[o]) continue;
       let r = 0, g = 0, b = 0, n = 0;
       for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const xx = X + i, yy = Y + j; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const q = yy * W + xx; if (!al[q]) continue; const wt = G3[(j + 1) * 3 + i + 1]; r += up[q * 3] * wt; g += up[q * 3 + 1] * wt; b += up[q * 3 + 2] * wt; n += wt; }
-      const f = (c, bl) => { const v = c + AMT * (c - bl / n); return v < 0 ? 0 : v > 255 ? 255 : v | 0; };
-      out[o] = (255 << 24 | f(up[o * 3 + 2], b) << 16 | f(up[o * 3 + 1], g) << 8 | f(up[o * 3], r)) >>> 0;
+      out[o] = (255 << 24 | sharp(up[o * 3 + 2], b, n) << 16 | sharp(up[o * 3 + 1], g, n) << 8 | sharp(up[o * 3], r, n)) >>> 0;
     }
     return { w: W, h: H, data: out, al };
   }
 
   // ---------------------------------------------------------------- 2. cut it into parts with depth
-  function distSeg(px, py, s) { const dx = s[2] - s[0], dy = s[3] - s[1], l2 = dx * dx + dy * dy; let t = l2 ? ((px - s[0]) * dx + (py - s[1]) * dy) / l2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; return hyp(px - s[0] - dx * t, py - s[1] - dy * t); }
+  function distSeg(px, py, s) { const dx = s[2] - s[0], dy = s[3] - s[1], l2 = dx * dx + dy * dy; let t = l2 ? ((px - s[0]) * dx + (py - s[1]) * dy) / l2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; const ex = px - s[0] - dx * t, ey = py - s[1] - dy * t; return Math.sqrt(ex * ex + ey * ey); }
   function build(id, sp, rig) {
     const img = enlarge(sp), W0 = img.w, H = img.h, ghosts = rig.ghosts || [], W = W0 * (1 + ghosts.length), N = W * H;
     // one wide sheet: the painting on the first page, each hidden part (a "ghost") on a page of its own to the right
@@ -126,7 +134,12 @@ const PAINTFOLK = (() => {
     // distance to the silhouette's edge (two-pass chamfer), in enlarged pixels
     const dist = new Float32Array(N);
     for (let i = 0; i < N; i++) dist[i] = al[i] ? 1e6 : 0;
-    const pass = (x0, x1, dx, y0, y1, dy) => { for (let y = y0; y !== y1; y += dy) for (let x = x0; x !== x1; x += dx) { const i = y * W + x; if (!dist[i]) continue; let d = dist[i]; const e = (xx, yy, c) => { const v = xx < 0 || yy < 0 || xx >= W0 || yy >= H ? 0 : dist[yy * W + xx]; if (v + c < d) d = v + c; }; e(x - dx, y, 1); e(x, y - dy, 1); e(x - dx, y - dy, 1.414); e(x + dx, y - dy, 1.414); dist[i] = d; } };
+    const pass = (x0, x1, dx, y0, y1, dy) => { for (let y = y0; y !== y1; y += dy) for (let x = x0; x !== x1; x += dx) { const i = y * W + x; if (!dist[i]) continue; let d = dist[i], v; const xa = x - dx, xb = x + dx, ya = y - dy, okA = xa >= 0 && xa < W0, okB = xb >= 0 && xb < W0, okY = ya >= 0 && ya < H;
+      v = okA ? dist[y * W + xa] : 0; if (v + 1 < d) d = v + 1;
+      v = okY ? dist[ya * W + x] : 0; if (v + 1 < d) d = v + 1;
+      v = okA && okY ? dist[ya * W + xa] : 0; if (v + 1.414 < d) d = v + 1.414;
+      v = okB && okY ? dist[ya * W + xb] : 0; if (v + 1.414 < d) d = v + 1.414;
+      dist[i] = d; } };
     pass(0, W0, 1, 0, H, 1); pass(W0 - 1, -1, -1, H - 1, -1, -1);
     // every pixel goes to the part whose bone it is nearest (measured in that bone's own thickness)
     const owner = new Int8Array(N).fill(-1), parts = rig.parts.map(([name, bone, segs, o]) => ({ name, bone, segs, o: o || {}, off: 0 }));
@@ -244,6 +257,7 @@ const PAINTFOLK = (() => {
       for (let n = 0; n < 8; n++) { const qx = (n & 1 ? X1 : X0) - j0x, qy = (n & 2 ? cap : -cap) - j0y, qz = (n & 4 ? Z1 : Z0) - j0z, wx = c[0] + R[0] * qx + R[1] * qy + R[2] * qz, wy = c[1] + R[3] * qx + R[4] * qy + R[5] * qz, wz = c[2] + R[6] * qx + R[7] * qy + R[8] * qz, u = wx * erx + wy * ery; if (u < u0) u0 = u; if (u > u1) u1 = u; if (wz < v0) v0 = wz; if (wz > v1) v1 = wz; }
       const px0 = max(0, Math.floor(GX + u0)), px1 = min(SW - 1, Math.ceil(GX + u1)), py0 = max(0, Math.floor(GY - v1)), py1 = min(SHH - 1, Math.ceil(GY - v0));
       const side = abs(Dy) < 0.5, nearR = Dx > 0, back = P.o.back;
+      const flat = Dz === 0, rowL = P.rowL, rowR = P.rowR;
       const iDx = abs(Dx) < 1e-6 ? 0 : 1 / Dx, iDy = abs(Dy) < 1e-6 ? 0 : 1 / Dy, iDz = abs(Dz) < 1e-6 ? 0 : 1 / Dz;
       for (let py = py0; py <= py1; py++) { const v = GY - py - 0.5; for (let px = px0; px <= px1; px++) {
         const u = px + 0.5 - GX, ox = basex + u * ax + v * bxx, oy = basey + u * ay + v * bxy, oz = basez + u * az + v * bxz;
@@ -252,11 +266,16 @@ const PAINTFOLK = (() => {
         if (iDy) { t1 = (-cap - oy) * iDy; t2 = (cap - oy) * iDy; if (t1 > t2) { const q = t1; t1 = t2; t2 = q; } if (t1 > ta) ta = t1; if (t2 < tb) tb = t2; } else if (oy < -cap || oy > cap) continue;
         if (iDz) { t1 = (Z0 - oz) * iDz; t2 = (Z1 - oz) * iDz; if (t1 > t2) { const q = t1; t1 = t2; t2 = q; } if (t1 > ta) ta = t1; if (t2 < tb) tb = t2; } else if (oz < Z0 || oz > Z1) continue;
         if (ta > tb) continue;
+        // (1 Dec 2026) a ray that stays in one row of the painting (four in five do: the part is upright) reads that
+        // row's own span once; outside it nothing of this part can be met, so those steps look nothing up. Same picture.
+        let fiy = 0, fL = 0, fR = -1, fbase = 0;
+        if (flat) { fiy = Math.floor(H - oz); if (fiy < 0 || fiy >= H) continue; fL = rowL[fiy]; if (fL < 0) continue; fR = rowR[fiy]; fbase = fiy * W; }
         const o = py * SW + px, zmin = zb[o]; if (tb <= zmin) continue; if (ta < zmin) ta = zmin;
         for (let tt = tb; tt >= ta; tt -= 0.5) {
-          const ix = Math.floor(ox + tt * Dx + cxk), iy = Math.floor(H - (oz + tt * Dz));
-          if (ix < 0 || iy < 0 || ix >= W || iy >= H) continue;
-          const i = iy * W + ix; if (own[i] !== pid) continue;
+          let ix, iy, i;
+          if (flat) { ix = Math.floor(ox + tt * Dx + cxk); if (ix < fL || ix > fR) continue; iy = fiy; i = fbase + ix; }
+          else { ix = Math.floor(ox + tt * Dx + cxk); iy = Math.floor(H - (oz + tt * Dz)); if (ix < 0 || iy < 0 || ix >= W || iy >= H) continue; i = iy * W + ix; }
+          if (own[i] !== pid) continue;
           const y = oy + tt * Dy, th = thick[i]; if (y > th || y < -th) continue;
           let col;
           if (side && P.rowL[iy] >= 0) {                        // seen edge-on: the painting's own cloth carried round the flank

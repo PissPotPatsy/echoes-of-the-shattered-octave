@@ -492,7 +492,7 @@ const ARMS12 = (() => {
       const css = document.createElement('style'); css.id = 'arms12-style';
       css.textContent = '#touchui:has(#p12a-bash:not([hidden])) { top: 24cqh; } .p12a-off { margin-top: .6cqh; } .p12a-off h4 { margin: .8cqh 0 .4cqh; font-family: var(--font-sc); color: var(--gold); font-weight: normal; }';
       document.head.appendChild(css);
-      const sync = () => { try { b.hidden = !(S.bash && G.player && G.state === 'play' && shieldUsable()); } catch (e) { b.hidden = true; } };
+      const sync = () => { let v = true; try { v = !(S.bash && G.player && G.state === 'play' && shieldUsable()); } catch (e) { v = true; } if (b.hidden !== v) b.hidden = v; };
       const _u = update; update = function () { const r = _u.apply(this, arguments); sync(); return r; };
     }
   }

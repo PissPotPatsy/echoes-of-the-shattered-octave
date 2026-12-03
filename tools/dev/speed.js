@@ -33,7 +33,7 @@ function fold(profile) {
     let reqs = 0, bytes = 0, jsReqs = 0, jsBytes = 0; page.on('response', async (r) => { try { const b = (await r.body()).length; reqs++; bytes += b; if (/\.js(\?|$)/.test(r.url())) { jsReqs++; jsBytes += b; } } catch (e) { /* none */ } });
     await cdp.send('Performance.enable');
     const t0 = Date.now();
-    await page.goto(url + '/index.html?nosw=1', { timeout: 900000 });
+    await page.goto(url + '/index.html?nosw=1' + (process.env.LATEART ? '&lateart=' + process.env.LATEART : ''), { timeout: 900000 });
     await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites.proctor && !document.querySelector('#loading')?.classList.contains('on'), null, { timeout: 600000 });
     const tTitle = Date.now() - t0;
     const pm = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]));
