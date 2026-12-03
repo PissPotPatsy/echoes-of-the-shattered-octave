@@ -14,6 +14,14 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && Engine.sprites.lyra && typeof PAINTFOLK !== 'undefined', null, { timeout: 90000 });
   const r = await page.evaluate(() => {
     const out = { ids: PAINTFOLK.ids(), has: {}, per: {} };
+    // (1 Dec 2026) a fingerprint of the four hand-rigged paintings: the model's every pixel, owner and thickness, and 96
+    // pictures of each (four animations, three moments, eight sides). Taken before the painter was made cheaper.
+    { const bits = (a) => (a instanceof Float32Array ? new Uint32Array(a.buffer, a.byteOffset, a.length) : a);
+      const h = (a, s) => { a = bits(a); let x = s >>> 0; for (let i = 0; i < a.length; i++) x = Math.imul(x ^ a[i], 16777619) >>> 0; return x; };
+      out.pin = {};
+      for (const id of ['kaelen', 'townsman', 'legionnaire', 'lyra']) { const M = PAINTFOLK.model(id); if (!M) continue; let s = 2166136261; s = h(M.data, s); s = h(M.owner, s); s = h(M.thick, s);
+        for (const an of ['idle', 'walk', 'talk', 'attack']) for (const ph of [0.1, 0.45, 0.8]) for (let o = 0; o < 8; o++) { const f = PAINTFOLK.render(id, an, ph, o * Math.PI / 4); if (f) { s = h(f.data, s); s = Math.imul(s ^ f.w, 16777619) >>> 0; s = Math.imul(s ^ f.h, 16777619) >>> 0; } }
+        out.pin[id] = s; } }
     const same = (a, b) => a.w === b.w && a.h === b.h && a.data.every((v, i) => v === b.data[i]);
     for (const id of out.ids) {
       out.has[id] = PAINTFOLK.has(id); const src = Engine.sprites[id], o = {};
@@ -87,6 +95,8 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     return out;
   });
   check(['kaelen', 'townsman', 'legionnaire', 'lyra'].every((id) => r.has[id]), 'the four hand-rigged paintings are loaded');
+  { const PIN = { kaelen: 2890919680, townsman: 3583858562, legionnaire: 2293500408, lyra: 3095618000 }, off = Object.keys(PIN).filter((id) => r.pin[id] !== PIN[id]);
+    check(!off.length, 'the pictures are, to the last pixel, what they were before the painter was made cheaper on 1 Dec 2026 (if one of these four paintings was itself repainted, take the fingerprint again)' + (off.length ? ' (changed: ' + off.map((id) => id + ' ' + r.pin[id]).join(', ') + ')' : '')); }
   for (const id of r.ids) {
     const o = r.per[id];
     check(o.size[1] >= o.size[3] * 2 - 2 && o.size[1] <= o.size[3] * 2 && Math.abs(o.hs - 1) < 0.01, id + ': twice the painting\'s pixels, the same height in the world (' + o.size.join(',') + ')');

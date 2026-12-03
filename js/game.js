@@ -2154,10 +2154,12 @@ function controlsTick() {
   if (G.state === 'play' && G.playStart == null) G.playStart = G.time;
   const showLock = G.state === 'play' && !G.touchMode && G.time > (G.playStart || 0) + 1.5 && G.time - (G.playStart || 0) < 45;
   if (showLock !== G._lockHint) { G._lockHint = showLock; $('#lockhint').classList.toggle('on', showLock); }
-  $('#t-pocket').hidden = !G.touchMode || G.state !== 'play' || !pickpocketTarget();
-  $('#t-body').hidden = !G.touchMode || G.state !== 'play' || !bodyTarget();
-  $('#t-cover').hidden = !G.touchMode || G.state !== 'play' || !G.has('a_synodrobe');
-  if (G.state !== 'play') $('#cover-status').hidden = true;
+  // (1 Dec 2026) written only when it changes: writing the same value every frame made the browser restyle the page every frame
+  { const hide = (sel, v) => { const el = $(sel); if (el.hidden !== v) el.hidden = v; };
+    hide('#t-pocket', !G.touchMode || G.state !== 'play' || !pickpocketTarget());
+    hide('#t-body', !G.touchMode || G.state !== 'play' || !bodyTarget());
+    hide('#t-cover', !G.touchMode || G.state !== 'play' || !G.has('a_synodrobe'));
+    if (G.state !== 'play') hide('#cover-status', true); }
   const showTouch = G.state === 'play' && G.touchMode;
   if (showTouch !== G._touchUi) { G._touchUi = showTouch; $('#touchui').classList.toggle('on', showTouch); }
 }
@@ -2394,7 +2396,7 @@ function update(dt) {
   if (body) hint += `${hint ? ' · ' : ''}G: ${body.stashedIn ? 'recover body' : G.dragBody ? 'drop / conceal body' : 'drag body'} · controller left stick`;
   const coverText = wearingDisguise() ? disguiseStatus() + ' · Y / Cover / controller Back' : '';
   if ($('#cover-status').textContent !== coverText) $('#cover-status').textContent = coverText;
-  $('#cover-status').hidden = !coverText;
+  { const cs = $('#cover-status'), v = !coverText; if (cs.hidden !== v) cs.hidden = v; }
   if (hint !== G.hint) { G.hint = hint; $('#hint').textContent = hint; }
   const far = !!usable && !inReach; if (far !== G.hintFar) { G.hintFar = far; $('#hint').classList.toggle('far', far); }
 }

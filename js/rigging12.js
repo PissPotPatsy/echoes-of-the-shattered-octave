@@ -843,7 +843,7 @@ const RIGGING = (function () {
           yPrev = y;
           // the touch button
           const tb = document.getElementById('t-rig');
-          if (tb) { const cx = G.touchMode && G.state === 'play' ? context() : null; tb.hidden = !cx; if (cx) tb.textContent = cx.kind === 'hook' ? 'Hook' : 'Shove'; }
+          if (tb) { const cx = G.touchMode && G.state === 'play' ? context() : null; if (tb.hidden !== !cx) tb.hidden = !cx; if (cx) { const w = cx.kind === 'hook' ? 'Hook' : 'Shove'; if (tb.textContent !== w) tb.textContent = w; } }
         } catch (e) { /* no pad */ }
         suppressY = took;
         try { return _ct.apply(this, arguments); } finally { suppressY = false; }
