@@ -217,6 +217,28 @@
   "speed": 0.84,
   "voice": "am_michael"
  },
+ "p113_trooper": {
+  "fx": [
+   "room"
+  ],
+  "lang": "en-us",
+  "pitch": 0,
+  "speed": 0.9,
+  "voice": "af_aoede"
+ },
+ "p113f_marrable": {
+  "fx": [
+   [
+    "whisper",
+    0.35
+   ],
+   "room"
+  ],
+  "lang": "en-us",
+  "pitch": -2,
+  "speed": 0.88,
+  "voice": "af_river"
+ },
  "p11_dicer": {
   "fx": [
    "room"
@@ -297,6 +319,24 @@
   "pitch": 0,
   "speed": 0.84,
   "voice": "am_santa"
+ },
+ "p130_carter": {
+  "fx": [
+   "room"
+  ],
+  "lang": "en-us",
+  "pitch": -1,
+  "speed": 0.82,
+  "voice": "am_adam"
+ },
+ "p130_ketty": {
+  "fx": [
+   "room"
+  ],
+  "lang": "en-gb",
+  "pitch": 0,
+  "speed": 0.87,
+  "voice": "bf_isabella"
  },
  "p13h_wenna": {
   "fx": [

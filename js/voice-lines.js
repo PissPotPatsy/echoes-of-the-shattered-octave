@@ -17850,6 +17850,14 @@ const VOICE_LINES = {
 "src": "voices/p100_qm/p100_qm.t.8bc217.mp3",
 "t": "In the Peaks. I hit an officer who had hit a boy. Spring of '13. They sent me to the end of the world for it. It had only just become the end."
 },
+"p100_qm.t.8c5bc4": {
+"auto": true,
+"d": 12.86,
+"kind": "topic",
+"speaker": "p100_qm",
+"src": "voices/p100_qm/p100_qm.t.8c5bc4.mp3",
+"t": "You have two hands and no number. That is rare here. There is a crate come on the cart at the west gate, chalked Q. Bring it down to Nine. I would go myself, but the wall is four miles and I have walked it."
+},
 "p100_roster.g.6f0f28": {
 "auto": true,
 "d": 4.8,
@@ -20937,6 +20945,103 @@ const VOICE_LINES = {
 "speaker": "p100_watcher",
 "src": "voices/p100_watcher/p100_watcher.t.4fc592.mp3",
 "t": "You talk to their breathing. In, and out. If it changes, you talk closer. It has never failed yet in this hall, and nobody wants to be the one it fails for."
+},
+"p113_trooper.g.7723ad": {
+"auto": true,
+"d": 7.42,
+"kind": "greet",
+"speaker": "p113_trooper",
+"src": "voices/p113_trooper/p113_trooper.g.7723ad.mp3",
+"t": "forty-one, forty-two, forty-three, and that's the cable-eyes on the north face of Six done, now the south face, forty-four"
+},
+"p113_trooper.g.841d80": {
+"auto": true,
+"d": 3.91,
+"kind": "greet",
+"speaker": "p113_trooper",
+"src": "voices/p113_trooper/p113_trooper.g.841d80.mp3",
+"t": "forty-four, forty-five\u2014 don't make me lose my place\u2014 forty-six"
+},
+"p113_trooper.g.e90c0f": {
+"auto": true,
+"d": 3.22,
+"kind": "greet",
+"speaker": "p113_trooper",
+"src": "voices/p113_trooper/p113_trooper.g.e90c0f.mp3",
+"t": "forty-seven! Forty-eight! See, I can do it loud as well"
+},
+"p113_trooper.t.27345b": {
+"auto": true,
+"d": 15.89,
+"kind": "topic",
+"match": "There is something on the stage out there that finishes nobody's sentences. It has had three of ours by the jaw, over the years, and brought every one of them back in talking. That is more than the bell does. So nobody has reported it.",
+"speaker": "p113_trooper",
+"src": "voices/p113_trooper/p113_trooper.t.27345b.mp3",
+"t": "We have no subject for it. There is something on the stage out there that finishes nobody's sentences. It has had three of ours by the jaw, over the years, and brought every one of them back in talking. That is more than the bell does. So nobody has reported it."
+},
+"p113_trooper.t.6a39c6": {
+"auto": true,
+"d": 11.28,
+"kind": "topic",
+"speaker": "p113_trooper",
+"src": "voices/p113_trooper/p113_trooper.t.6a39c6.mp3",
+"t": "The iron eyes the cable runs through. Somebody counts them every watch. If the count comes out different, either an eye has gone or the counter has, and both are worth knowing."
+},
+"p113f_marrable.g.66eb8e": {
+"auto": true,
+"d": 1.94,
+"kind": "greet",
+"speaker": "p113f_marrable",
+"src": "voices/p113f_marrable/p113f_marrable.g.66eb8e.mp3",
+"t": "Still here. Still counting."
+},
+"p113f_marrable.t.201717": {
+"auto": true,
+"d": 5.95,
+"kind": "topic",
+"speaker": "p113f_marrable",
+"src": "voices/p113f_marrable/p113f_marrable.t.201717.mp3",
+"t": "The Church calls them sheep-stones and lets them stand. We call them sheep-stones too, when the Church is asking."
+},
+"p113f_marrable.t.4724a6": {
+"auto": true,
+"d": 3.58,
+"kind": "topic",
+"speaker": "p113f_marrable",
+"src": "voices/p113f_marrable/p113f_marrable.t.4724a6.mp3",
+"t": "It does not make you. It only says which door you came in by."
+},
+"p113f_marrable.t.4e9d18": {
+"auto": true,
+"d": 12.48,
+"kind": "topic",
+"speaker": "p113f_marrable",
+"src": "voices/p113f_marrable/p113f_marrable.t.4e9d18.mp3",
+"t": "The Keepers are under the ground, and they are tired. We cannot go down to them. The stairs were shut before my grandmother's grandmother. So we look up, where their lamps are, and say good night to each by name. It is not much. It is what there is."
+},
+"p113f_marrable.t.7d99db": {
+"auto": true,
+"d": 13.06,
+"kind": "topic",
+"speaker": "p113f_marrable",
+"src": "voices/p113f_marrable/p113f_marrable.t.7d99db.mp3",
+"t": "They do not move. The sun goes over, and the Lantern goes over, and the five loose ones go where they like. The Fold stays where it was put. Set a stone to a lamp and it will be there for your children's children. Name me another thing you can say that of."
+},
+"p113f_marrable.t.b0bfde": {
+"auto": true,
+"d": 5.78,
+"kind": "topic",
+"speaker": "p113f_marrable",
+"src": "voices/p113f_marrable/p113f_marrable.t.b0bfde.mp3",
+"t": "Every lamp up there was lit for somebody. Nobody is lost who has been counted. That is the whole of it."
+},
+"p113f_marrable.t.c18bcd": {
+"auto": true,
+"d": 9.26,
+"kind": "topic",
+"speaker": "p113f_marrable",
+"src": "voices/p113f_marrable/p113f_marrable.t.c18bcd.mp3",
+"t": "Since the year the sky went grey the count comes up short, down toward the Spire of Decay. We count them anyway. You count the ones that are missing too. A shepherd knows that."
 },
 "p11_dicer.g.402d44": {
 "auto": true,
@@ -25449,6 +25554,102 @@ const VOICE_LINES = {
 "speaker": "p12_herald",
 "src": "voices/p12_herald/p12_herald.t.4f10f1.mp3",
 "t": "A feast for the whole district. Attendance is a courtesy and will be noted."
+},
+"p130_carter.g.485d93": {
+"auto": true,
+"d": 5.81,
+"kind": "greet",
+"speaker": "p130_carter",
+"src": "voices/p130_carter/p130_carter.g.485d93.mp3",
+"t": "I rest her here, halfway. Nothing ever stands on this bit of road, and I like it that way."
+},
+"p130_carter.g.9e1f51": {
+"auto": true,
+"d": 3.26,
+"kind": "greet",
+"speaker": "p130_carter",
+"src": "voices/p130_carter/p130_carter.g.9e1f51.mp3",
+"t": "No riders. No parcels without the Office stamp."
+},
+"p130_carter.g.c2074a": {
+"auto": true,
+"d": 6.72,
+"kind": "greet",
+"speaker": "p130_carter",
+"src": "voices/p130_carter/p130_carter.g.c2074a.mp3",
+"t": "Mind her hind feet; she has had a long road. Mail for Oakhaven and the Hedge, and what goes back down."
+},
+"p130_carter.t.2e1a9a": {
+"auto": true,
+"d": 8.18,
+"kind": "topic",
+"speaker": "p130_carter",
+"src": "voices/p130_carter/p130_carter.t.2e1a9a.mp3",
+"t": "Old Bess. She knows the road better than I do. She will not go past the howe after dark, and I have stopped arguing with her about it."
+},
+"p130_carter.t.4925db": {
+"auto": true,
+"d": 8.64,
+"kind": "topic",
+"speaker": "p130_carter",
+"src": "voices/p130_carter/p130_carter.t.4925db.mp3",
+"t": "Greenroot to the Hedge and back, twice a week. Greenroot is shut up tight, mind. I throw their bag over the mill gate and I do not stop."
+},
+"p130_ketty.g.3dc5a6": {
+"auto": true,
+"d": 2.5,
+"kind": "greet",
+"speaker": "p130_ketty",
+"src": "voices/p130_ketty/p130_ketty.g.3dc5a6.mp3",
+"t": "No further. Say what you want from there."
+},
+"p130_ketty.g.8b41a3": {
+"auto": true,
+"d": 2.78,
+"kind": "greet",
+"speaker": "p130_ketty",
+"src": "voices/p130_ketty/p130_ketty.g.8b41a3.mp3",
+"t": "Whatever it is, no. Say it from the step."
+},
+"p130_ketty.g.eb0c86": {
+"auto": true,
+"d": 5.4,
+"kind": "greet",
+"speaker": "p130_ketty",
+"src": "voices/p130_ketty/p130_ketty.g.eb0c86.mp3",
+"t": "That is close enough. Say it from the step. You are not Church: Church comes in a column, singing."
+},
+"p130_ketty.t.8f9154": {
+"auto": true,
+"d": 10.75,
+"kind": "topic",
+"speaker": "p130_ketty",
+"src": "voices/p130_ketty/p130_ketty.t.8f9154.mp3",
+"t": "We are still here, the mill end. Near four hundred of us, and not one goes up the parish row after dark. The miller grinds. The doctor keeps his ward locked, and we do not ask who is in it."
+},
+"p130_ketty.t.aa2128": {
+"auto": true,
+"d": 18.12,
+"kind": "topic",
+"speaker": "p130_ketty",
+"src": "voices/p130_ketty/p130_ketty.t.aa2128.mp3",
+"t": "They went quiet. The summer before last, one house at a time. The Joss house first: you could tell by the reed. Then the Pells, then the rest. The Cantor put a lamp in every window and went down the charnel stair after them, and she did not come up. We shut our shutters. That is all we did. We shut our shutters."
+},
+"p130_ketty.t.eb1cc0": {
+"auto": true,
+"d": 9.72,
+"kind": "topic",
+"speaker": "p130_ketty",
+"src": "voices/p130_ketty/p130_ketty.t.eb1cc0.mp3",
+"t": "The mail-cart still comes through. The carter throws the bag over the mill gate and does not stop. Oakhaven does not come down any more. I cannot say I blame it."
+},
+"p130_ketty.t.fd813a": {
+"auto": true,
+"d": 12.67,
+"kind": "topic",
+"speaker": "p130_ketty",
+"src": "voices/p130_ketty/p130_ketty.t.fd813a.mp3",
+"t": "The quiet went house to house down that row, and nobody can say what carries it. Not the hounds. They only sit on the Flume bank of an evening and look at us. So we keep in, and we keep the reeds hung and the lamps lit."
 },
 "p13h_wenna.g.250ede": {
 "auto": true,

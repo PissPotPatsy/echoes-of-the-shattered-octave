@@ -57,9 +57,9 @@ The Project lives on claude.ai and does not depend on the GitHub account.
 
 **Owed (small, each has its book lines found)**
 
-1. **Greenroot shut up and frightened** (the owner's ruling of 26 Nov, decision 1c): faces at windows, one door that opens; the three lines that say "nobody" reworded. Findings: `story/Game Layer/Phase 128 - The roads filled (findings and options, for ruling).md`.
-2. **The mail-cart and its carter** on the Greenroot road (Book One manuscript l. 2622). The carter must not be Davin Hale (he is in the Boar on Hearthday and dead by the clerk's ledger, l. 1496, 1622).
-3. **Abel Sedge's errand**: turves for a charcoal clamp (l. 604, 608). Kaelen's scene is not touched.
+1. **Done 2 Dec (Phase 130):** ~~Greenroot shut up and frightened~~ (the owner's ruling of 26 Nov, decision 1c): faces at windows, one door that opens; the three lines that say "nobody" reworded. Findings: `story/Game Layer/Phase 128 - The roads filled (findings and options, for ruling).md`.
+2. **Done 2 Dec (Phase 130):** ~~The mail-cart and its carter~~ on the Greenroot road (Book One manuscript l. 2622). The carter must not be Davin Hale (he is in the Boar on Hearthday and dead by the clerk's ledger, l. 1496, 1622).
+3. **Done 2 Dec (Phase 130):** ~~Abel Sedge's errand~~: turves for a charcoal clamp (l. 604, 608). Kaelen's scene is not touched.
 4. **Kaelen's pinch for the needle.**
 5. **The faces.** 29 people have a portrait of their own; 234 entries still borrow one. Next: Godwin Pettigrew the lamplighter again (his first picture came out ten years too young and is not in the game), then the night-hummers, Bastien Corvo, Abel Sedge, Mother Hurst. The list is `tools/faces/PROMPTS.tsv`. **Type the list's ages as written**: it words people older on purpose because the tool paints young. The free allowance is about eight pictures a day.
 

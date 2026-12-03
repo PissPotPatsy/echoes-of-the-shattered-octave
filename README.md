@@ -602,6 +602,12 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 ![Phase 124g: six more faces](screenshots/p124g-faces.jpg)
 
+**What was owed on the roads (Phase 130).** Greenroot is no longer empty: past the parish row that went quiet in 417, the rest of the hamlet stands shut at the north of the green, a face at a cracked shutter by day and a lamp by night, and Ketty Gorran will talk to you from her step and no further. On the Long Common the mail-cart rests halfway, its carter with a letter that "has been chasing" a skyship's captain "a fortnight" (Book One), until the Office's clerk takes it up the Kestrel's ladder. On the Watch Downs Abel Sedge has turf for the charcoal-burner's clamps.
+
+| Greenroot: a watcher by day, a lamp by night, Ketty at her door | The mail-cart on the Long Common |
+|---|---|
+| ![Greenroot](screenshots/p130-greenroot.jpg) | ![The mail-cart](screenshots/p130-mailcart.jpg) |
+
 **The Carrow Bore, hung (Phase 129).** The book has the Bore hang "in the middle of it on its chains", its head "buried in the Root to the collar", in a chamber whose walls go "away into the dark above". The Root-vault's roof is now 3.4 storeys up, and the Bore hangs from it on four chains with green-gold glass welling at its foot (Options: "The Carrow Bore on its chains"; off in the Original preset). Before, it stood under a cottage-height roof with its whole screw showing.
 
 | Before | After (Classic view) | After (3D view) |
