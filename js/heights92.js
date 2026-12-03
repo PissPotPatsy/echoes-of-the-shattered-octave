@@ -796,7 +796,7 @@ const HEIGHTS92 = (function () {
 
   // ---------------------------------------------------------------- wiring
   function wire() {
-    defs(); art();
+    defs(); (typeof LATEART !== 'undefined' ? LATEART.later('heights92', art) : art());
     if (typeof document !== 'undefined' && document.head && !document.getElementById('p92-style')) { const st = document.createElement('style'); st.id = 'p92-style'; st.textContent = '#fx.p92-white { background: rgba(255, 252, 236, 0.22); }'; document.head.appendChild(st); }
     if (typeof buildAllMaps === 'function') { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); try { join(maps); } catch (e) { warnOnce('build', e); } return maps; }; }
     if (typeof useDeco === 'function') { const _ud = useDeco; useDeco = function (e) { try { if (useOwn(e)) return undefined; } catch (err) { warnOnce('use', err); } return _ud.apply(this, arguments); }; }

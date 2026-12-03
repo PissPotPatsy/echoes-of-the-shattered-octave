@@ -388,7 +388,7 @@ const BOARDS82B = (function () {
     } } catch (e) { /* the pack shows it without a picture */ }
     // Fenwick Sloe sells the chimes beside the grave-bells, at a copper (one sovereign) each [PROPOSED]
     try { const d = typeof NPCS !== 'undefined' && NPCS.p17c_sloe; if (d && Array.isArray(d.shop) && !d.shop.some((s) => s.item === 'p82b_chime')) d.shop.push({ item: 'p82b_chime', price: 1 }); } catch (e) { warnOnce('shop', e); }
-    try { art(); } catch (e) { warnOnce('art', e); }
+    try { (typeof LATEART !== 'undefined' ? LATEART.later('boards82b', art) : art()); } catch (e) { warnOnce('art', e); }
     if (typeof buildAllMaps === 'function') {
       const _b = buildAllMaps;
       buildAllMaps = function () { const maps = _b.apply(this, arguments); try { art(); placeAll(maps); } catch (e) { warnOnce('place', e); } return maps; };
