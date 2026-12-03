@@ -276,8 +276,8 @@ const PARISH = (function () {
   const TOPIC_PARISH = 'The third parish';
   const TOPIC_DEFS = {
     [TOPIC_ROAD]: {
-      low: 'East out of the clearing, between the oaks, the old cart-road. It goes to Greenroot. Nobody has been down it since the Cantors were called. Mind the wet ground; there is something in the reed-beds that makes a man sad enough to sit down in it.',
-      high: 'The Greenroot road leaves the clearing by the east hedge and runs three miles to the parish on the Flume, past the reed-beds. The Church came up it. Nobody has gone down it since the summer the third Cantor sent her note.',
+      low: 'East out of the clearing, between the oaks, the old cart-road. It goes to Greenroot. Nobody from here has been down it since the Cantors were called; only the mail-cart still comes up it. Mind the wet ground; there is something in the reed-beds that makes a man sad enough to sit down in it.',
+      high: 'The Greenroot road leaves the clearing by the east hedge and runs three miles to the parish on the Flume, past the reed-beds. The Church came up it, and the mail-cart still does. Nobody from Oakhaven has gone down it since the summer the third Cantor sent her note.',
     },
     [TOPIC_PARISH]: {
       low: 'Greenroot. Three miles east by the road, off the clearing, outside the Hedge. They sent no word after the summer. I do not ask. You should not either, in a loud voice.',
@@ -555,9 +555,9 @@ const PARISH = (function () {
   const ROAD_OPEN_LABEL = 'The Greenroot road';
   const ROAD_SHUT_LABEL = 'The east hedge';
   const ROAD_CLOSED = 'The hedge has grown across the old cart-road, thick and green and ringing faintly. Whatever road ran east of here is under the green now. Leave it with the others.';
-  const CLOSED_LINE = 'Gone. The Greening came up through that road the night the oaks began to ring, and nobody is going down it now. Leave it with the others.';
-  const J_ROAD = 'Harrow says an old cart-road leaves the clearing by the east hedge and runs to a parish called Greenroot, off the Flume. Nobody has gone down it since the summer the third Cantor sent her note.';
-  const J_ARRIVE = 'Greenroot. Tables laid, doors shut, kettles cold, and nobody. The chapel stands on the knoll to the east, barred from the inside. There is a stair into the earth by the charnel house.';
+  const CLOSED_LINE = 'Gone. The Greening came up through that road the night the oaks began to ring. It is not your road now. Leave it with the others.';
+  const J_ROAD = 'Harrow says an old cart-road leaves the clearing by the east hedge and runs to a parish called Greenroot, off the Flume. Nobody from Oakhaven has gone down it since the summer the third Cantor sent her note.';
+  const J_ARRIVE = 'Greenroot. Along the parish row: tables laid, doors shut, kettles cold, and nobody home. Past the green the shutters of the mill end are closed too, and behind one of them somebody is watching. The chapel stands on the knoll to the east, barred from the inside. There is a stair into the earth by the charnel house.';
   const J_REG = 'I have the Greenroot register. Cantor Mabyn Verrow\'s last line stops in the middle of a sentence. It should go to someone who will read it to the end: Ignatius, who would have the Church file it, or Lyra, who would keep it with Tobin\'s pages.';
   const J_FILED = 'I gave the Greenroot register to Ignatius Crane. He read it standing, all of it, and then he said it would be filed. I do not know what it will be filed under.';
   const J_KEPT = 'I gave the Greenroot register to Lyra. She read the names aloud, quietly, to the end, and put it with Tobin\'s pages. She said a book that is read to the end is not lost.';

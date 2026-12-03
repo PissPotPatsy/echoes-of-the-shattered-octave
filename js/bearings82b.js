@@ -41,7 +41,7 @@ const BEARINGS82B = (function () {
     { id: 'middle_west', map: 'p79_greenroad', to: ['p79_road_w'], text: S('A finger-post. THE LONG COMMON. Under it, smaller: OAKHAVEN, half a day.') },
     { id: 'middle_east', map: 'p79_greenroad', to: ['p79_road_e'], text: S('A finger-post. GREENROOT WOOD. Under it, smaller: GREENROOT, a day.') },
     { id: 'wood_west', map: 'p79_road_e', to: ['p79_greenroad'], text: S('A finger-post. THE LEAP. Under it, smaller: OAKHAVEN, a day.') },
-    { id: 'wood_east', map: 'p79_road_e', to: ['greenroot'], text: S('A finger-post. GREENROOT HAMLET. Somebody has chalked under it: nobody.') },
+    { id: 'wood_east', map: 'p79_road_e', to: ['greenroot'], text: S('A finger-post. GREENROOT HAMLET. Somebody has chalked under it: shut.') },
     { id: 'greenroot_west', map: 'greenroot', to: ['p79_road_e'], text: S('A finger-post. OAKHAVEN, two days. The paint is fresh. Nobody is left to have painted it.') },
     { id: 'stones', map: 'p47_stones', to: ['clearing'], text: S('A finger-post with one arm, pointing back the way you came. THE HEDGE.') },
     { id: 'flume_west', map: 'flume_road', to: ['oakhaven'], text: S('A finger-post. OAKHAVEN, by the sluice-arch.') },

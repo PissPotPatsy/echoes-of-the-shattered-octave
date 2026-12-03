@@ -32,9 +32,9 @@ All of it is in `story/` on main (286 files).
 | Book One, *The Silenced Province* | the full manuscript, and 26 chapter files | 90,404 |
 | Book Two, *The Great Discord* | Part One Ch1-3; Part One Ch4-7; Part Two Ch8-14 | 8,153; 27,983; 54,431 |
 | Book Three, *The Hall of Carriage* | Part One Ch1-4; Part Two Ch5-8; Part Three Ch9-12 | 37,117; 30,540; 27,448 |
-| Book Four, *The Relief Shift* | Part One Ch1-4; Part Two Ch5-8 (as far as it is drafted) | 39,246; 35,768 |
+| Book Four, *The Relief Shift* | Part One Ch1-4; Part Two Ch5-8 (Chapter Eight, *The Rest*, added 2 Dec in another conversation, pull request #183: the end of Part Two) | 39,246; 52,927 |
 
-**World Bible (`story/World Bibles/`)**: the Series Bible (canon), Vol I, II, III, III(b), IV, V, VI, VII, VII(b) and VIII. **Source Material**: 01 to 04. **The Library of the Reach**: the 65 in-game books and the serial. **Game Layer**: every phase's record.
+**World Bible (`story/World Bibles/`)**: the Series Bible (canon, v1.7 since 2 Dec), the Book Rulings of 2 Dec 2026, Vol I, II, III, III(b), IV, V, VI, VII, VII(b) and VIII. **Source Material**: 01 to 04. **The Library of the Reach**: the 65 in-game books and the serial. **Game Layer**: every phase's record.
 
 **How it was checked against the claude.ai Project**
 
@@ -53,13 +53,15 @@ The Project lives on claude.ai and does not depend on the GitHub account.
 
 **2 December: making the Project match the repo exactly.** Every book and bible copy in the Project is older than the repo's. The changes since are small but real: the 29 October books check altered one to four lines in Book Two (both parts), Book Three Parts Two and Three, and Book Four Part One; the ruling of 5 November altered a line of Vol III(b); the date fixes of 20 October altered Vol I and Vol II. Claude's tools can put a file into the Project only after reading every word of it in the conversation, and the full set is about 1.9 MB, so the exact copies were handed to the owner instead: `Shattered Octave books and bible (2 Dec 2026).zip`, 24 files (9 book files, 11 World Bible volumes, 4 sources), each checked byte for byte against the repo. Once he adds them to the Project, the 21 older copies there are deleted (on his word) and the two match.
 
+**3 December.** Another conversation wrote Book Four Chapter Eight, *The Rest*, and the book rulings of 2 December (Series Bible v1.7) into the Project and to GitHub as pull request #183, which is merged. The zip was made again from main: `Shattered Octave books and bible (3 Dec 2026).zip`, 25 files, and replaces the first. The Project's own copies of Chapter Eight (in two halves) and of the Series Bible (still v1.6 there, as its own note says) are older than these.
+
 ## 3. Work still to do, in the order I would take it
 
 **Owed (small, each has its book lines found)**
 
-1. **Greenroot shut up and frightened** (the owner's ruling of 26 Nov, decision 1c): faces at windows, one door that opens; the three lines that say "nobody" reworded. Findings: `story/Game Layer/Phase 128 - The roads filled (findings and options, for ruling).md`.
-2. **The mail-cart and its carter** on the Greenroot road (Book One manuscript l. 2622). The carter must not be Davin Hale (he is in the Boar on Hearthday and dead by the clerk's ledger, l. 1496, 1622).
-3. **Abel Sedge's errand**: turves for a charcoal clamp (l. 604, 608). Kaelen's scene is not touched.
+1. **Done 2 Dec (Phase 130):** ~~Greenroot shut up and frightened~~ (the owner's ruling of 26 Nov, decision 1c): faces at windows, one door that opens; the three lines that say "nobody" reworded. Findings: `story/Game Layer/Phase 128 - The roads filled (findings and options, for ruling).md`.
+2. **Done 2 Dec (Phase 130):** ~~The mail-cart and its carter~~ on the Greenroot road (Book One manuscript l. 2622). The carter must not be Davin Hale (he is in the Boar on Hearthday and dead by the clerk's ledger, l. 1496, 1622).
+3. **Done 2 Dec (Phase 130):** ~~Abel Sedge's errand~~: turves for a charcoal clamp (l. 604, 608). Kaelen's scene is not touched.
 4. **Kaelen's pinch for the needle.**
 5. **The faces.** 29 people have a portrait of their own; 234 entries still borrow one. Next: Godwin Pettigrew the lamplighter again (his first picture came out ten years too young and is not in the game), then the night-hummers, Bastien Corvo, Abel Sedge, Mother Hurst. The list is `tools/faces/PROMPTS.tsv`. **Type the list's ages as written**: it words people older on purpose because the tool paints young. The free allowance is about eight pictures a day.
 

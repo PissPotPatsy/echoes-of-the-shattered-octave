@@ -1559,6 +1559,11 @@
     "kind": "topic",
     "key": "Reading",
     "text": "I can't. I can write my name and two words more. It has been enough."
+   },
+   {
+    "kind": "topic",
+    "key": "Work",
+    "text": "\"You have two hands and no number. That is rare here. There is a crate come on the cart at the west gate, chalked Q. Bring it down to Nine. I would go myself, but the wall is four miles and I have walked it.\""
    }
   ],
   "tier": "",
@@ -1836,6 +1841,108 @@
     "kind": "topic",
     "key": "The sleepers",
     "text": "You talk to their breathing. In, and out. If it changes, you talk closer. It has never failed yet in this hall, and nobody wants to be the one it fails for."
+   }
+  ],
+  "tier": "",
+  "rumour": false
+ },
+ "p113_trooper": {
+  "name": "A trooper of the Watch",
+  "sprite": "p100_tr_b",
+  "portrait": "townswoman",
+  "profile": {
+   "f0": 206,
+   "fs": 1.07,
+   "style": "human",
+   "silent": false,
+   "authored": true
+  },
+  "lines": [
+   {
+    "kind": "greet",
+    "key": "polite",
+    "text": "\"—forty-one, forty-two, forty-three, and that's the cable-eyes on the north face of Six done, now the south face, forty-four—\""
+   },
+   {
+    "kind": "greet",
+    "key": "normal",
+    "text": "\"—forty-four, forty-five— don't make me lose my place— forty-six—\""
+   },
+   {
+    "kind": "greet",
+    "key": "blunt",
+    "text": "\"—forty-seven! Forty-eight! See, I can do it loud as well—\""
+   },
+   {
+    "kind": "topic",
+    "key": "Cable-eyes",
+    "text": "The iron eyes the cable runs through. Somebody counts them every watch. If the count comes out different, either an eye has gone or the counter has, and both are worth knowing."
+   },
+   {
+    "kind": "topic",
+    "key": "The cart gate",
+    "text": "\"We have no subject for it.\" She says it in the middle of cable-eyes, as if it were a cable-eye. \"There is something on the stage out there that finishes nobody's sentences. It has had three of ours by the jaw, over the years, and brought every one of them back in talking. That is more than the bell does. So nobody has reported it.\" She goes back to cable-eyes."
+   }
+  ],
+  "tier": "",
+  "rumour": false
+ },
+ "p113f_marrable": {
+  "name": "Old Marrable, a lamp-teller",
+  "sprite": "p113f_marrable",
+  "portrait": "townswoman",
+  "profile": {
+   "f0": 176,
+   "fs": 1.03,
+   "style": "breathy",
+   "silent": false,
+   "authored": true
+  },
+  "lines": [
+   {
+    "kind": "greet",
+    "key": "polite",
+    "text": "\"Still here. Still counting.\""
+   },
+   {
+    "kind": "greet",
+    "key": "normal",
+    "text": "\"Still here. Still counting.\""
+   },
+   {
+    "kind": "greet",
+    "key": "blunt",
+    "text": "\"Still here. Still counting.\""
+   },
+   {
+    "kind": "topic",
+    "key": "The Fold",
+    "text": "\"The Keepers are under the ground, and they are tired. We cannot go down to them. The stairs were shut before my grandmother's grandmother. So we look up, where their lamps are, and say good night to each by name. It is not much. It is what there is.\""
+   },
+   {
+    "kind": "topic",
+    "key": "The lamps",
+    "text": "\"Every lamp up there was lit for somebody. Nobody is lost who has been counted. That is the whole of it.\""
+   },
+   {
+    "kind": "topic",
+    "key": "The stones",
+    "text": "\"They do not move. The sun goes over, and the Lantern goes over, and the five loose ones go where they like. The Fold stays where it was put. Set a stone to a lamp and it will be there for your children's children. Name me another thing you can say that of.\""
+   },
+   {
+    "kind": "topic",
+    "key": "The count",
+    "text": "\"Since the year the sky went grey the count comes up short, down toward the Spire of Decay. We count them anyway. You count the ones that are missing too. A shepherd knows that.\""
+   },
+   {
+    "kind": "topic",
+    "key": "The Church",
+    "text": "\"The Church calls them sheep-stones and lets them stand. We call them sheep-stones too, when the Church is asking.\""
+   },
+   {
+    "kind": "topic",
+    "key": "The signs",
+    "text": "\"It does not make you. It only says which door you came in by.\""
    }
   ],
   "tier": "",
@@ -2130,6 +2237,98 @@
     "kind": "topic",
     "key": "The Rite",
     "text": "A feast for the whole district. Attendance is a courtesy and will be noted."
+   }
+  ],
+  "tier": "",
+  "rumour": false
+ },
+ "p130_carter": {
+  "name": "Noll Haskett, the mail-carter",
+  "sprite": "townsman",
+  "portrait": "townsman",
+  "profile": {
+   "f0": 108,
+   "fs": 0.93,
+   "style": "human",
+   "silent": false,
+   "authored": true
+  },
+  "lines": [
+   {
+    "kind": "greet",
+    "key": "polite",
+    "text": "Mind her hind feet; she has had a long road. Mail for Oakhaven and the Hedge, and what goes back down."
+   },
+   {
+    "kind": "greet",
+    "key": "normal",
+    "text": "I rest her here, halfway. Nothing ever stands on this bit of road, and I like it that way."
+   },
+   {
+    "kind": "greet",
+    "key": "blunt",
+    "text": "No riders. No parcels without the Office stamp."
+   },
+   {
+    "kind": "topic",
+    "key": "The road",
+    "text": "Greenroot to the Hedge and back, twice a week. Greenroot is shut up tight, mind. I throw their bag over the mill gate and I do not stop."
+   },
+   {
+    "kind": "topic",
+    "key": "The mare",
+    "text": "Old Bess. She knows the road better than I do. She will not go past the howe after dark, and I have stopped arguing with her about it."
+   }
+  ],
+  "tier": "",
+  "rumour": false
+ },
+ "p130_ketty": {
+  "name": "Ketty Gorran, at her door",
+  "sprite": "p130_ketty",
+  "portrait": "townswoman",
+  "profile": {
+   "f0": 196,
+   "fs": 1.02,
+   "style": "human",
+   "silent": false,
+   "authored": true
+  },
+  "lines": [
+   {
+    "kind": "greet",
+    "key": "polite",
+    "text": "That is close enough. Say it from the step. You are not Church: Church comes in a column, singing."
+   },
+   {
+    "kind": "greet",
+    "key": "normal",
+    "text": "No further. Say what you want from there."
+   },
+   {
+    "kind": "greet",
+    "key": "blunt",
+    "text": "Whatever it is, no. Say it from the step."
+   },
+   {
+    "kind": "topic",
+    "key": "The parish row",
+    "text": "They went quiet. The summer before last, one house at a time. The Joss house first: you could tell by the reed. Then the Pells, then the rest. The Cantor put a lamp in every window and went down the charnel stair after them, and she did not come up. We shut our shutters. That is all we did. We shut our shutters."
+   },
+   {
+    "kind": "topic",
+    "key": "The rest of Greenroot",
+    "text": "We are still here, the mill end. Near four hundred of us, and not one goes up the parish row after dark. The miller grinds. The doctor keeps his ward locked, and we do not ask who is in it."
+   },
+   {
+    "kind": "topic",
+    "key": "The shutters",
+    "text": "The quiet went house to house down that row, and nobody can say what carries it. Not the hounds. They only sit on the Flume bank of an evening and look at us. So we keep in, and we keep the reeds hung and the lamps lit."
+   },
+   {
+    "kind": "topic",
+    "key": "The road",
+    "text": "The mail-cart still comes through. The carter throws the bag over the mill gate and does not stop. Oakhaven does not come down any more. I cannot say I blame it."
    }
   ],
   "tier": "",
@@ -5994,7 +6193,7 @@
    {
     "kind": "topic",
     "key": "Oakhaven",
-    "text": "Seventy years in one parish. It was louder when I was a girl. Everything was."
+    "text": "Fifty-one years, and nearly all of them in this parish. It was louder when I was a girl. Everything was."
    },
    {
     "kind": "topic",

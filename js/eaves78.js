@@ -80,7 +80,8 @@ const EAVES78 = (() => {
     // Outside the Hedge: Oakhaven's own country. Kaelen's hut ("the stile outside his hut"), and the quarry headframe, which the
     // books make of iron ("the iron legs of the frame ... rivets going like gunshots") with "a plank shed against the foot" of it
     clearing: { builds: 'plank and thatch; stone and iron at the quarry', shutters: 'green-grey', only: ["the quarry's iron headframe and its plank shed"], roof: 'e78_thatch', plan: (m) => planSolid(m) },
-    // Greenroot Hamlet, among the iron-bark oaks. The game finds it empty: "Tables laid, doors shut, kettles cold, and nobody.
+    // Greenroot Hamlet, among the iron-bark oaks. The game's Greenroot is its parish row (Phase 9; since Phase 130 the mill end's
+    // shuttered houses stand at the north of the green): "Tables laid, doors shut, kettles cold, and nobody home.
     // The chapel stands on the knoll to the east, barred from the inside"; the bibles give it "a chapel with a silent reed", and
     // its spire is on Oakhaven's skyline (ruled canon). So: the Reach's timber under oak shingles, every shutter closed, no
     // window lit, and the chapel's spire over all of it.
