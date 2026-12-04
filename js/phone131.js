@@ -14,10 +14,11 @@
 //  - What the bar showed comes back small, drawn over the top of the picture: the compass at the top in the middle, with
 //    the quest marks and the objective's star and its name under it; the timers under that; health, stamina, voice and
 //    noise as four thin bars at the top right, with the weapon, the day and the hour.
-//  - The left thumb: the stick floats wherever it lands on the left of the screen (a faint ring shows its home at the
+//  - The thumbs (the owner moved the buttons to the right at 7:14 pm): the stick floats wherever it lands on the left of the screen (a faint ring shows its home at the
 //    bottom left); Strike (big, tap to thrust, swipe to slash), Block (hold to keep the guard up), Use, and Sing (a tap
-//    sings the last song again, the Murmur at first; a long press opens the Song-book) sit in an arc above it. Buttons
-//    that come and go (Body, Purse, Cover, Hook, Bash, Mode, the fork) appear beside the arc only when they apply.
+//    sings the last song again, the Murmur at first; a long press opens the Song-book) sit in an arc at the bottom right. Buttons
+//    that come and go (Body, Purse, Cover, Hook, Bash, Mode, the fork) appear beside the arc only when they apply. The
+//    right thumb turns the view anywhere on the right that is not a button.
 //  - Top left: the Menu (a sheet of large buttons for Character, Inventory, Song-book, Logbook, Map, Rest, Names, How to
 //    play, Murmur, Save and options) and "+", a small tray that opens with Run, Throw, Weapon and the Song-book.
 //  - The right thumb turns the view anywhere on the right of the screen; a tap there uses or strikes, as before.
@@ -157,7 +158,9 @@
   const SPOT = { ring: [84, 86, 62], block: [62, 196, 30], strike: [158, 190, 44], use: [126, 286, 30], sing: [48, 270, 30],
     menu: [30, 381, 22], more: [30, 327, 22] };
   const CTX = [[236, 132], [244, 214], [222, 292], [176, 352], [112, 356], [262, 56], [312, 140]];
-  function place(id, spot, u, H) { const e = document.getElementById(id); if (!e) return; const [x, y, r] = spot; e.style.left = Math.round(x * u) + 'px'; e.style.top = Math.round(H - y * u) + 'px'; if (r) { e.style.width = e.style.height = Math.round(2 * r * u) + 'px'; e.style.fontSize = Math.round(r * u * (r > 40 ? 0.42 : 0.5)) + 'px'; } }
+  // (3 Dec 2026, 7:14 pm, the owner: "move the buttons from the left to the right side please") Strike, Block, Use, Sing
+  // and the buttons that come and go stand on the right, mirrored (R); the stick's home, Menu and "+" stay on the left
+  function place(id, spot, u, H, R) { const e = document.getElementById(id); if (!e) return; const [x, y, r] = spot; e.style.left = Math.round(R ? st.geo.W - x * u : x * u) + 'px'; e.style.top = Math.round(H - y * u) + 'px'; if (r) { e.style.width = e.style.height = Math.round(2 * r * u) + 'px'; e.style.fontSize = Math.round(r * u * (r > 40 ? 0.42 : 0.5)) + 'px'; } }
   function adopt() {
     // the core buttons and any that other modules put in #touchui, moved into the phone's layer (and back when it ends)
     const hud = $('#p131-hud'), ui = $('#touchui'); if (!hud || !ui) return;
@@ -175,8 +178,8 @@
   function arrange() {
     const g = st.geo; if (!g) return;
     const u = Math.max(0.8, Math.min(1.5, g.H / 412)); st.u = u;
-    place('p131-ring', SPOT.ring, u, g.H); place('t-atk', SPOT.strike, u, g.H); place('p131-block', SPOT.block, u, g.H);
-    place('t-use', SPOT.use, u, g.H); place('p131-sing', SPOT.sing, u, g.H); place('p131-menu2', SPOT.menu, u, g.H); place('p131-more', SPOT.more, u, g.H);
+    place('p131-ring', SPOT.ring, u, g.H); place('t-atk', SPOT.strike, u, g.H, true); place('p131-block', SPOT.block, u, g.H, true);
+    place('t-use', SPOT.use, u, g.H, true); place('p131-sing', SPOT.sing, u, g.H, true); place('p131-menu2', SPOT.menu, u, g.H); place('p131-more', SPOT.more, u, g.H);
     ['t-run', 't-throw', 'p131-wep2', 't-song'].forEach((id, i) => place(id, [86 + i * 54, 327, 22], u, g.H));
     st.ctxIds = '-'; arrangeCtx();
   }
@@ -186,7 +189,7 @@
     const vis = Array.from(hud.children).filter((b) => b.classList && b.classList.contains('tb') && b.id && !CORE.includes(b.id) && !b.id.startsWith('p131') && !b.hidden);
     const ids = vis.map((b) => b.id).join(',');
     if (ids === st.ctxIds) return; st.ctxIds = ids;
-    vis.forEach((b, i) => { const s = CTX[Math.min(i, CTX.length - 1)]; place(b.id, [s[0], s[1], 24], st.u, st.geo.H); });
+    vis.forEach((b, i) => { const s = CTX[Math.min(i, CTX.length - 1)]; place(b.id, [s[0], s[1], 24], st.u, st.geo.H, true); });
   }
 
   function layout() {
@@ -274,8 +277,10 @@
     const narrow = G.unwriting ? 'UNWRITING' : G.noise > 7 ? 'TOO LOUD' : G.noise < 1.5 ? (G.map && G.map.siphoned ? 'TOO STILL' : 'STILL') : G.noise > 4.5 ? 'LOUD' : 'THE NARROW';
     ctx.textAlign = 'right'; ctx.font = '6px "Alegreya SC", serif';
     shadowText(ctx, narrow, bx + bw, by, G.unwriting ? '#c0c8e0' : G.noise > 7 ? '#ff6a40' : '#d9a441'); by += 7;
-    try { const w = currentWeapon(); ctx.font = '6px "Alegreya", serif'; shadowText(ctx, w.name + (w.ammo ? ' · ' + (p[w.ammo] || 0) : ''), bx + bw, by, '#e8dcc0'); by += 7; } catch (e) { /* no weapon line */ }
-    try { shadowText(ctx, DAYS[G.day % 8] + ' · ' + timeName(), bx + bw, by, '#c8b898'); } catch (e) { /* no clock */ }
+    // the weapon and the day at the top left of the compass and the place at its top right, small, out of the thumbs' way
+    ctx.font = '6px "Alegreya", serif'; ctx.textAlign = 'right';
+    try { const w = currentWeapon(); shadowText(ctx, w.name + (w.ammo ? ' · ' + (p[w.ammo] || 0) : ''), x0 - 4, top + 2.5, '#e8dcc0'); } catch (e) { /* no weapon line */ }
+    try { shadowText(ctx, DAYS[G.day % 8] + ' · ' + timeName(), x0 - 4, top + 9, '#c8b898'); } catch (e) { /* no clock */ }
     ctx.restore();
   }
   function shadowText(ctx, t, x, y, col) { ctx.fillStyle = 'rgba(0,0,0,.85)'; ctx.fillText(t, x + 0.6, y + 0.6); ctx.fillStyle = col; ctx.fillText(t, x, y); }

@@ -68,7 +68,9 @@ const overlap = (a, b) => a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.
       const R = await rects(page, ids);
       check(R.length === 6, 'Strike, Block, Use, Sing, Menu and "+" are all there (' + R.map((b) => b.id).join(',') + ')');
       check(R.every((b) => b.x >= 0 && b.y >= 0 && b.x + b.w <= 915 && b.y + b.h <= 412), 'all on the screen');
-      check(R.every((b) => b.x + b.w <= 915 * 0.36), 'all within reach of the left thumb (the left third of the screen)');
+      const RA = R.filter((b) => !/menu|more/.test(b.id)), RM = R.filter((b) => /menu|more/.test(b.id));
+      check(RA.every((b) => b.x >= 915 * 0.64), 'Strike, Block, Use and Sing are on the right, within the right thumb\'s reach (the owner, 7:14 pm)');
+      check(RM.every((b) => b.x + b.w <= 915 * 0.12), 'Menu and "+" stay at the top left');
       check(R.every((b) => b.w >= 40 && b.h >= 40), 'all at least 40 pixels across (' + R.map((b) => Math.round(b.w)).join(',') + ')');
       let clash = 0; for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) if (overlap(R[i], R[j])) clash++;
       check(clash === 0, 'no two of them overlap');
@@ -85,7 +87,7 @@ const overlap = (a, b) => a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.
       check(await page.evaluate(() => TS.stick === null && G.touch.fy === 0 && G.state === 'play'), 'letting go stops');
       // the right thumb turns the view
       const d0 = await page.evaluate(() => Engine.cam.dir);
-      await finger(page, '#view', 'pointerdown', 700, 200, 12); await finger(page, '#view', 'pointermove', 760, 200, 12); await finger(page, '#view', 'pointerup', 760, 200, 12);
+      await finger(page, '#view', 'pointerdown', 560, 200, 12); await finger(page, '#view', 'pointermove', 620, 200, 12); await finger(page, '#view', 'pointerup', 620, 200, 12);
       check(Math.abs((await page.evaluate(() => Engine.cam.dir)) - d0) > 0.01, 'a drag on the right turns the view');
       // Block: held, the guard stays up
       const bc = await centre(page, '#p131-block');
@@ -128,7 +130,7 @@ const overlap = (a, b) => a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.
       check(await page.evaluate(() => { PHONE131.openSheet(); const off = getComputedStyle(document.querySelector('#p131-hud')).display === 'none'; closeModal(); G.state = 'play'; controlsTick(); return off && getComputedStyle(document.querySelector('#p131-hud')).display !== 'none'; }), 'the buttons are away while a panel is open, and back in play');
       // buttons that come and go appear beside the arc
       const ctxb = await page.evaluate(() => { const b = document.querySelector('#t-body'); window.__bt = window.bodyTarget; window.bodyTarget = () => ({ x: 0, y: 0 }); controlsTick(); const r = b.getBoundingClientRect(); return { shown: !b.hidden, x: r.left, y: r.top, w: r.width, h: r.height, id: 't-body' }; });
-      check(ctxb.shown && ctxb.w >= 40 && R.every((b) => !overlap(b, ctxb)) && ctxb.x + ctxb.w <= 915 * 0.45, 'Body appears beside the arc when there is a body, clear of the other buttons (' + JSON.stringify(ctxb) + ')');
+      check(ctxb.shown && ctxb.w >= 40 && R.every((b) => !overlap(b, ctxb)) && ctxb.x >= 915 * 0.55, 'Body appears beside the arc when there is a body, clear of the other buttons (' + JSON.stringify(ctxb) + ')');
       await page.evaluate(() => { window.bodyTarget = window.__bt; controlsTick(); });
       // the bar's contents over the top of the picture
       const hud = await page.evaluate(() => { drawHUD(); const v = PHONE131.vis(), cv = Engine.ctx.canvas, sx = cv.width / VW, sy = cv.height / VH; const px = (x, y) => Array.from(Engine.ctx.getImageData(Math.round(x * sx), Math.round(y * sy), 1, 1).data).slice(0, 3); return { v, compass: px(130, v.y0 + 4), bar: px(v.x1 - 30, v.y0 + 4) }; });
