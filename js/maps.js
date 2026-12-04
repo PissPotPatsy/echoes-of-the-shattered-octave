@@ -5,6 +5,38 @@
 
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
+// The distance from a point to the nearest of a list of points [x0, y0, x1, y1, ...], exactly as a scan of the whole
+// list gives it (the same Math.hypot of the same pair wins), with less looking. The list is cut into runs of sixteen
+// points, each with the box round it; a run whose box is further off than the best found so far cannot hold a nearer
+// point and is passed over (the box's distance is taken a hair short, so rounding never passes over one that could).
+// The run whose box is nearest is read first. The long roads ask this tens of thousands of times while they are built
+// (the optimisation of 4 Dec 2026). An empty list gives 1e9, as the scans did.
+function nearestOf(line, run) {
+  run = run || 16;
+  const scan = (x, y) => { let best = 1e9; for (let i = 0; i < line.length; i += 2) { const d = Math.hypot(line[i] - x, line[i + 1] - y); if (d < best) best = d; } return best; };
+  const n = line.length >> 1; if (n < run * 3) return scan;
+  for (let i = 0; i < line.length; i++) if (!isFinite(line[i])) return scan;
+  const R = Math.ceil(n / run), bx0 = new Float64Array(R), by0 = new Float64Array(R), bx1 = new Float64Array(R), by1 = new Float64Array(R);
+  for (let r = 0; r < R; r++) {
+    let a0 = Infinity, b0 = Infinity, a1 = -Infinity, b1 = -Infinity;
+    for (let i = r * run; i < Math.min(n, (r + 1) * run); i++) { const px = line[2 * i], py = line[2 * i + 1]; if (px < a0) a0 = px; if (px > a1) a1 = px; if (py < b0) b0 = py; if (py > b1) b1 = py; }
+    bx0[r] = a0; by0[r] = b0; bx1[r] = a1; by1[r] = b1;
+  }
+  const lbs = new Float64Array(R);
+  const readRun = (r, x, y, best) => { for (let i = r * run, e = Math.min(n, (r + 1) * run); i < e; i++) { const d = Math.hypot(line[2 * i] - x, line[2 * i + 1] - y); if (d < best) best = d; } return best; };
+  return (x, y) => {
+    if (!isFinite(x) || !isFinite(y)) return scan(x, y);
+    let first = 0, low = Infinity;
+    for (let r = 0; r < R; r++) {
+      const dx = Math.max(0, bx0[r] - x, x - bx1[r]), dy = Math.max(0, by0[r] - y, y - by1[r]);
+      const lb = Math.sqrt(dx * dx + dy * dy) * (1 - 1e-9) - 1e-9; lbs[r] = lb; if (lb < low) { low = lb; first = r; }
+    }
+    let best = readRun(first, x, y, 1e9);
+    for (let r = 0; r < R; r++) if (r !== first && lbs[r] < best) best = readRun(r, x, y, best);
+    return best;
+  };
+}
+
 const WALL = (tex) => ({ tex });
 const DOOR = (opts) => Object.assign({ tex: 't_door', door: true }, opts || {});
 

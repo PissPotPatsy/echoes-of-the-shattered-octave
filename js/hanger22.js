@@ -461,16 +461,24 @@ const HANGER22 = (function () {
   const TREE_RE = /^p22_(beech|ash|yew|haw|elder|bellash|glassthorn)$|^oak$|^willow$|^p22_wooltree$/;
   // n tries at random spots (or at pick(rng) when given), never closer than gap to anything solid, never in water or a door
   function plantTrees(m, list, avoid, pick, n, gap, rng) {
-    const taken = m.entities.filter((e) => e.solid || e.use || e.kind !== 'deco').map((e) => [e.x, e.y]);
+    // what a new tree keeps clear of, filed by cell, so each try looks only at the cells within `gap` of it (the same
+    // answer as looking at them all: a point nearer than `gap` lies in one of those cells)
+    const taken = new Map(), take = (x, y) => { const key = Math.floor(y) * 65536 + Math.floor(x); const l = taken.get(key); if (l) l.push(x, y); else taken.set(key, [x, y]); };
+    for (const e of m.entities) if (e.solid || e.use || e.kind !== 'deco') take(e.x, e.y);
+    const tooNear = (x, y) => {
+      if (!isFinite(x) || !isFinite(y)) return false;
+      for (let j = Math.floor(y - gap); j <= Math.floor(y + gap); j++) for (let i = Math.floor(x - gap); i <= Math.floor(x + gap); i++) { const l = taken.get(j * 65536 + i); if (l) for (let q = 0; q < l.length; q += 2) if (Math.hypot(x - l[q], y - l[q + 1]) < gap) return true; }
+      return false;
+    };
     let k = 0;
     for (let i = 0; i < n; i++) {
       const at = pick ? pick(rng) : [1.4 + rng() * (m.w - 2.8), 1.4 + rng() * (m.h - 2.8)]; if (!at) continue;
       const x = at[0], y = at[1], cx = Math.floor(x), cy = Math.floor(y);
-      if (x < 1.4 || y < 1.4 || x > m.w - 1.4 || y > m.h - 1.4 || m.get(cx, cy) || avoid(cx, cy, x, y) || taken.some(([tx, ty]) => Math.hypot(x - tx, y - ty) < gap)) continue;
+      if (x < 1.4 || y < 1.4 || x > m.w - 1.4 || y > m.h - 1.4 || m.get(cx, cy) || avoid(cx, cy, x, y) || tooNear(x, y)) continue;
       let bad = false; for (let dy = -1; dy <= 1 && !bad; dy++) for (let dx = -1; dx <= 1; dx++) { const f = m.floorCells[(cy + dy) * m.w + cx + dx]; if (/water|shallow/.test((m.floorTextures && m.floorTextures[f]) || '') || m.doors[(cy + dy) * m.w + cx + dx]) { bad = true; break; } }
       if (bad) continue;
       const [sprite, sc, label] = list[(rng() * list.length) | 0];
-      m.deco(sprite, +x.toFixed(2), +y.toFixed(2), { radius: sprite === 'p22_glassthorn' ? 0.3 : 0.34, scale: sc * (0.85 + rng() * 0.35), label }); taken.push([x, y]); k++;
+      m.deco(sprite, +x.toFixed(2), +y.toFixed(2), { radius: sprite === 'p22_glassthorn' ? 0.3 : 0.34, scale: sc * (0.85 + rng() * 0.35), label }); take(x, y); k++;
     }
     return k;
   }

@@ -121,7 +121,7 @@ const DROVE83 = (function () {
   const GRASS = 0, MOSS = 1, WATER = 2, CHALK = 3, TRACK = 4, MEADOW = 5;
   const FLOORS = ['t_grass', 't_moss', 't_water', 't_p20_chalk', 't_p20_track', 't_p22_meadow'];
   function lineCells(m, pts, w, fn) { along(pts, 0.4, (px, py) => { for (let dy = 0; dy < w; dy++) for (let dx = 0; dx < w; dx++) { const x = Math.floor(px - (w - 1) / 2) + dx, y = Math.floor(py - (w - 1) / 2) + dy; if (x >= 1 && y >= 1 && x < m.w - 1 && y < m.h - 1) fn(x, y, y * m.w + x); } }); }
-  const distTo = (pts) => { const L = []; along(pts, 0.5, (x, y) => L.push(x, y)); return (x, y) => { let b = 1e9; for (let i = 0; i < L.length; i += 2) { const d = Math.hypot(L[i] - x, L[i + 1] - y); if (d < b) b = d; } return b; }; };
+  const distTo = (pts) => { const L = []; along(pts, 0.5, (x, y) => L.push(x, y)); return nearestOf(L); };   // (the same answer as a scan of every point; js/maps.js)
   // lower the ground: every corner within `wid` of the line comes down toward `floor`, softly at the edge
   function carve(m, test, x0, y0, x1, y1) {
     const V = m.ensureVerts(), W1 = m.w + 1;
