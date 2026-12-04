@@ -1,0 +1,15 @@
+{
+  "about": "Each realm's great city, laid out by the realm's note with the Cymatic City Engine (Phase 89: fundamental 48 Hz, seed 1, the city preset). Only a realm's largest city is laid out by its note (owner, 4 Dec 2026). The Organum has no note of its own and is not here. tools/cymatic/regen.mjs makes every file below from this table.",
+  "engine": "1.7.9",
+  "underworld": { "ley": true, "underworld": { "catacombs": true, "deeps": true } },
+  "places": [
+    { "realm": "reach",   "realmName": "the Resonant Reach",  "city": "Oakhaven",          "frequency": 174, "mod": "under_oakhaven" },
+    { "realm": "cinder",  "realmName": "Cinderhold",          "city": "Cinderhold",        "frequency": 285, "mod": "under_cinderhold" },
+    { "realm": "peaks",   "realmName": "the Iron Peaks",      "city": "Bastion Fortis",    "frequency": 396, "plate": "square", "mod": "under_bastion_fortis" },
+    { "realm": "dunes",   "realmName": "the Shifting Dunes",  "city": "Sandglass Bazaar",  "frequency": 417, "mod": "under_sandglass_bazaar" },
+    { "realm": "heights", "realmName": "the Dawning Heights", "city": "Sol-Luminary",      "frequency": 528, "mod": "under_sol_luminary", "grid": { "preset": "tiers92", "file": "js/heights92_grid.js", "frozen": true } },
+    { "realm": "coast",   "realmName": "the Rust Coast",      "city": "Port Cantabile",    "frequency": 639, "mod": "under_port_cantabile" },
+    { "realm": "woods",   "realmName": "the Spectral Woods",  "city": "Whisper-Grove",     "frequency": 741, "mod": "under_whisper_grove" },
+    { "realm": "rift",    "realmName": "the Rift",            "city": "Null-Watch",        "frequency": 852, "mod": "under_null_watch", "grid": { "preset": "wall100", "file": "js/rift100_grid.js", "frozen": true } }
+  ]
+}
