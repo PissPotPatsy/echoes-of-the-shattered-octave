@@ -159,13 +159,20 @@ function verbatim(t, lines) {
         out.seated = !!ly && ly.sprite === 'lyra_seated' && Math.hypot(ly.x - V.stool[0], ly.y - V.stool[1]) < 0.01 && !!st && st.hidden === true
           && !!B && B.h < A.h && Math.abs(B.hs / B.h - (A.hs || 1) / A.h) < 1e-9 && B.w === A.w + 2 * P
           && opaque(1, seat) && opaque(B.w - 2, seat) && !opaque(1, seat - 3) && same;
-        out.seatedSeen = ly && [ly.sprite, ly.x.toFixed(2), ly.y.toFixed(2), st && st.hidden, B && B.w + 'x' + B.h, same].join(' '); }
+        out.seatedSeen = ly && [ly.sprite, ly.x.toFixed(2), ly.y.toFixed(2), st && st.hidden, B && B.w + 'x' + B.h, same].join(' ');
+        // from the count on (stage 6) she is up, taking the pumped off the handles (MS 3314): standing, the chair back
+        const r0 = G.flags.r43; G.flags.r43 = 6; RITE43.stageVault(G.map);
+        out.upAt6 = T.ent('lyra').sprite === 'lyra' && T.ent('stool').hidden === false;
+        G.flags.r43 = r0; RITE43.stageVault(G.map); out.upAt6 = out.upAt6 && T.ent('lyra').sprite === 'lyra_seated'; }
       // 5e (Phase 134): at the "glass" beat the glass hand alone, laid flat at her neck (MS 3076); Kaelen on his knees,
       // no standing legs drawn under the view (MS 3044)
       { const st = BOOTS125.stats, was = GFX.heroHands; GFX.heroHands = true;
         out.toGlass = T.beat('glass');
-        st.pinch = 0; st.ready = 0; st.rest = 0; st.fist = 0; render(); out.flatHand = [st.rest, st.pinch + st.ready, st.fist];
-        out.kneel = BOOTS125.kneeling() === true && BOOTS125.lowered() === true;
+        const feet0 = BODY21.stats.drawn.feet;
+        st.pinch = 0; st.ready = 0; st.rest = 0; st.fist = 0; render(); out.flatHand = [st.rest, st.pinch, st.ready, st.fist];
+        out.kneel = BOOTS125.kneeling() === true && BOOTS125.lowered() === true && BODY21.stats.drawn.feet === feet0;
+        // the collar beat after it: the needle still in the right hand, the glass thumb ready; no fist comes back
+        out.toCollar = T.beat('collar'); st.pinch = 0; st.ready = 0; st.rest = 0; st.fist = 0; render(); out.collarHands = [st.rest, st.pinch, st.ready, st.fist];
         GFX.heroHands = was; }
       // 5: the pinch held too long
       out.toPinch = T.beat('pinch');
@@ -215,8 +222,8 @@ function verbatim(t, lines) {
     check(missN.length === 0 && needle.fortunate && needle.stage4 && needle.back && !needle.fuse, '4. the captions are MS 3044-3110 (missing ' + missN.join(',') + '); "I. Am. Fortunate."; Crane comes down and goes back up; stage 4; nothing of the fuse here');
     check(!!needle.sees && needle.sees.length === 0, '4. no card or message has Crane seeing (' + (needle.sees || []).join(' | ') + ')');
     check(needle.toPinch && needle.hint && needle.slip1 && needle.again && needle.pinched, '5. holding the pinch two seconds is a grey slip, "slow would look wrong"; after "Again" the same beat, r43 still 3');
-    check(needle.seated, '5d. Lyra on the stool (MS 3086): her seated picture at the stool\'s place, the vault\'s chair put away, shorter at the same scale, the stool\'s seat either side of her, the same twice (' + needle.seatedSeen + ')');
-    check(needle.toGlass && String(needle.flatHand) === '1,0,0' && needle.kneel, '5e. at the glass beat the glass hand alone, flat at her neck (MS 3076); Kaelen kneels: no standing legs (' + needle.flatHand + ', ' + needle.kneel + ')');
+    check(needle.seated && needle.upAt6, '5d. Lyra on the stool (MS 3086): her seated picture at the stool\'s place, the vault\'s chair put away, shorter at the same scale, the stool\'s seat either side of her, the same twice (' + needle.seatedSeen + ')');
+    check(needle.toGlass && String(needle.flatHand) === '1,1,0,0' && needle.kneel && needle.toCollar && String(needle.collarHands) === '0,1,1,0', '5e. at the glass beat the glass hand flat at her neck (MS 3076) and the needle already in the right (MS 3044); at the collar the glass thumb ready; no fist; Kaelen kneels: no standing legs drawn (' + needle.flatHand + ' / ' + needle.collarHands + ', ' + needle.kneel + ')');
     check(String(needle.pinchFlat) === '1,1,0' && String(needle.pinchHeld) === '2,0,0' && needle.pinchLow && needle.pinchOrig, '5c. the needle held in a pinch of the right hand; the glass thumb held off the finger, then pinching while Use is held (MS 3076, 3086); no fist (' + needle.pinchFlat + ' / ' + needle.pinchHeld + ', lowered ' + needle.pinchLow + ', Original ' + needle.pinchOrig + ')');
     check(needle.toPegs && needle.toLook && needle.crouched && needle.slip2 && needle.slip3 && needle.plays && needle.done, '5. a move while Crane crouches a foot away is a slip, "Kaelen did not move."; after two slips the beat plays itself');
     check(needle.callingAfter && needle.slips >= 3 && needle.holdCard, '12. the Glass-Hand\'s line after the needle; p125b_slips counted; the Hold card follows');

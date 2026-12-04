@@ -257,16 +257,19 @@ const BOOTS125 = (function () {
   // ---- 1 · the needle: Kaelen
   DEF.needle = {
     hero: 'kaelen', she: false, map: 'rootvault',
-    // (Phase 134) on his knees at her stool (MS l. 3044): the eye half-way in from where the figure of him stands, close
-    // enough that her throat is within reach of his hands, and looking at her throat, not at the floor
+    // (Phase 134) on his knees at her stool (MS l. 3044): the eye three tenths of the way in from where the figure of him
+    // stands, close enough that her throat is within reach of his hands [PROPOSED], and looking at her throat, not at the
+    // floor (pitch -9) [PROPOSED]. The eye's height is not lowered: her face then sits where the hands can reach
     place() { const v = V(), k = 0.3, x = v.kaelenStool[0] + (v.stool[0] - v.kaelenStool[0]) * k, y = v.kaelenStool[1] + (v.stool[1] - v.kaelenStool[1]) * k; return { x, y, dir: Math.atan2(v.stool[1] - y, v.stool[0] - x), pitch: -9 }; },
     hide: () => [ent43('kaelen')],
     card: 'n_kneel', go: TX.kneel,
     beats: [
-      { k: 'turn', cap: ['n_turn'], dur: 5 },
-      { k: 'closer', cap: ['n_closer'], dur: 4 },
-      { k: 'glass', cap: ['n_glass'], dur: 5 },
-      { k: 'collar', cap: ['n_collar'], dur: 4 },
+      // (Phase 134) he "picked up the needle" kneeling (MS l. 3044) and kneels "with the needle in his fingers" (l. 3046):
+      // it is in his right hand from the first beat
+      { k: 'turn', cap: ['n_turn'], dur: 5, prop: 'needle' },
+      { k: 'closer', cap: ['n_closer'], dur: 4, prop: 'needle' },
+      { k: 'glass', cap: ['n_glass'], dur: 5, prop: 'needle' },
+      { k: 'collar', cap: ['n_collar'], dur: 4, prop: 'needle' },
       { k: 'pinch', hint: TX.pinchHint, prop: 'needle',
         tick(dt) { if (S.input.use) S.held += dt; if (S.held > 1.6) return slip('n_fast'); },
         until: () => S.x.released, onInput(n, down) { if (n === 'use' && !down && S.held > 0) S.x.released = true; } },
@@ -613,7 +616,7 @@ const BOOTS125 = (function () {
   // hand at her throat, "thumb along the line of the muscle" (MS 3076), until it catches "a pinch of skin ... with the
   // glass thumb" (MS 3086). Only with hands that can pinch (pixel or sculpted). Which hand holds the needle (ruled 4 Dec):
   // the book has the glass hand pinch, so the needle is in the right.
-  const NEEDLE_R = [182, 66], NEEDLE_L = [148, 70], NEEDLE_FLAT = [138, 56];   // view pixels; y up from the view's foot
+  const NEEDLE_R = [182, 66], NEEDLE_L = [148, 70], NEEDLE_FLAT = [137, 62];   // (the flat hand's palm on the side of her neck)   // view pixels; y up from the view's foot
   // (the sculpted hands draw only in the 3D view: with them on in the classic view and the pixel hands off, nothing could
   // draw a pinch, and the ordinary hands stay)
   const pinchHands = () => { try { return (typeof PIXELHANDS110 === 'object' && !!PIXELHANDS110.pinchHand && PIXELHANDS110.on()) || (typeof SCULPTED112 === 'object' && !!SCULPTED112 && SCULPTED112.on() && typeof R3D === 'object' && !!R3D.active && R3D.active()); } catch (e) { return false; } };
@@ -621,7 +624,7 @@ const BOOTS125 = (function () {
   const flatBeat = () => S.at === 'needle' && S.beat === 'glass';
   // (Phase 134) Kaelen kneels through the needle (MS l. 3044, "knelt down on the boards in front of her stool")
   const kneeling = () => S.at === 'needle' && S.bi >= 0;
-  const atNeedle = () => S.at === 'needle' && (propNow() === 'needle' || flatBeat()) && pinchHands();
+  const atNeedle = () => S.at === 'needle' && propNow() === 'needle' && pinchHands();
   // the glass hand: ready at her throat, the thumb held off the finger, until the pinch is taken (the player holds Use);
   // pinching while the needle goes through; ready again once the blood comes (the book does not say when it lets go; ruled 4 Dec)
   const glassPinch = () => S.beat === 'needle' || (S.beat === 'pinch' && (S.input.use || S.held > 0));
@@ -631,6 +634,14 @@ const BOOTS125 = (function () {
   function shake() {
     if (S.at !== 'needle') return [0, 0];
     const n = Math.floor(S.t * 9 + S.bi * 31); return [Math.round(hash(n) * 2 - 1), Math.round(hash(n + 977) * 2 - 1)];
+  }
+  // an open hand laid flat (sculpted, else pixel), its palm at (x, y): the lid's hand and the glass hand on her neck
+  function restAt(ctx, i, x, y) {
+    let ok = false;
+    try { ok = typeof BODY21 === 'object' && !!BODY21.sculptRest && !!BODY21.sculptRest(ctx, i, x, y); } catch (e) { ok = false; }
+    if (!ok) try { ok = typeof PIXELHANDS110 === 'object' && !!PIXELHANDS110.restHand && !!PIXELHANDS110.restHand(ctx, i, x, y); } catch (e) { ok = false; }
+    if (ok) stats.rest++;
+    return ok;
   }
   function needleHands(ctx) {
     const VH = typeof VIEW_H === 'number' ? VIEW_H : 150, [jx, jy] = shake();
@@ -642,15 +653,9 @@ const BOOTS125 = (function () {
       if (ok) stats[ready ? 'ready' : 'pinch']++;
       return ok;
     };
-    if (flatBeat()) {   // the glass hand alone, laid flat on her neck, the thumb along the muscle; the right hand is down
-      let ok = false;
-      try { ok = typeof BODY21 === 'object' && !!BODY21.sculptRest && !!BODY21.sculptRest(ctx, 0, NEEDLE_FLAT[0], VH - NEEDLE_FLAT[1]); } catch (e) { ok = false; }
-      if (!ok) try { ok = typeof PIXELHANDS110 === 'object' && !!PIXELHANDS110.restHand && !!PIXELHANDS110.restHand(ctx, 0, NEEDLE_FLAT[0], VH - NEEDLE_FLAT[1]); } catch (e) { ok = false; }
-      if (ok) { stats.rest++; stats.props++; }
-      try { if (typeof BODY21 === 'object' && BODY21.sculptClimbEnd) BODY21.sculptClimbEnd(ctx); } catch (e) { /* none */ }
-      return;
-    }
-    let drew = pinch(0, NEEDLE_L[0], VH - NEEDLE_L[1], !glassPinch());
+    let drew = false;
+    if (flatBeat()) drew = restAt(ctx, 0, NEEDLE_FLAT[0], VH - NEEDLE_FLAT[1]);   // the glass hand laid flat on her neck
+    else drew = pinch(0, NEEDLE_L[0], VH - NEEDLE_L[1], !glassPinch());
     drew = pinch(1, NEEDLE_R[0], VH - NEEDLE_R[1], false) || drew;
     try { if (typeof BODY21 === 'object' && BODY21.sculptClimbEnd) BODY21.sculptClimbEnd(ctx); } catch (e) { /* none */ }
     if (drew) stats.props++;
@@ -672,11 +677,8 @@ const BOOTS125 = (function () {
     let drew = false;
     for (const [i, x, yy] of at) {
       let ok = false;
-      if (rest) {
-        try { ok = typeof BODY21 === 'object' && !!BODY21.sculptRest && !!BODY21.sculptRest(ctx, i, x, yy); } catch (e) { ok = false; }
-        if (!ok) try { ok = typeof PIXELHANDS110 === 'object' && !!PIXELHANDS110.restHand && !!PIXELHANDS110.restHand(ctx, i, x, yy); } catch (e) { ok = false; }
-        if (ok) stats.rest++;
-      } else {
+      if (rest) ok = restAt(ctx, i, x, yy);
+      else {
         try { ok = typeof BODY21 === 'object' && !!BODY21.sculptClimb && !!BODY21.sculptClimb(ctx, i, x, yy); } catch (e) { ok = false; }
         if (!ok) try { ok = typeof PIXELHANDS110 === 'object' && !!PIXELHANDS110.climbHand(ctx, i, x, yy); } catch (e) { ok = false; }
         if (ok) stats.fist++;

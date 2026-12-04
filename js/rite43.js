@@ -398,12 +398,14 @@ const RITE43 = (function () {
     // the map's own Hollow at the pumps stands aside for the twelve
     for (const e of m.entities) if (e && e.kind === 'npc' && e.id === 'hollow' && !e._r43 && m.casingRoom && e.x > m.casingRoom.x && e.x < m.casingRoom.x + m.casingRoom.w && e.y > m.casingRoom.y && e.y < m.casingRoom.y + m.casingRoom.h) e.hidden = true;
     fig('stool', 'chair', V.stool, { scale: 0.6, radius: 0.2, label: TX.lookStool, look: TX.lookLyraStoolText });
-    // (Phase 134, 4 Dec) on the stool, not beside it (MS l. 3086): her seated picture (js/seated134.js), at the stool's place
-    const seat = typeof SEATED134 === 'object' && SEATED134 ? SEATED134.sprite() : 'lyra', sat = seat !== 'lyra';
+    // (Phase 134, 4 Dec) on the stool, not beside it (MS l. 3000, 3086), from the descent through the Hold (stages 2-5):
+    // her seated picture (js/seated134.js), at the stool's place. From the count on (6, 7) she is up and taking the
+    // pumped off the handles by the wrist (MS l. 3314), and stands as before
+    const seat = s <= 5 && typeof SEATED134 === 'object' && SEATED134 ? SEATED134.sprite() : 'lyra', sat = seat === (typeof SEATED134 === 'object' && SEATED134 ? SEATED134.NAME : '');
     const lp = sat ? [V.stool[0], V.stool[1]] : [V.stool[0], V.stool[1] + 0.35];
     const ly = fig('lyra', seat, lp, { facing: Math.PI, label: s >= 4 ? TX.lookLyraWire : TX.lookLyraStool, look: s >= 4 ? TX.lookLyraWireText : TX.lookLyraStoolText });
     ly.sprite = seat; ly.x = lp[0]; ly.y = lp[1];
-    // (the stool she sits on is in her seated picture: the vault's chair is put away while she is on it)
+    // (the stool she sits on is in her seated picture: the vault's chair is put away while she is on it [PROPOSED])
     { const st = keyed(m, 'stool'); if (st) st.hidden = sat; }
     ly.label = s >= 4 ? TX.lookLyraWire : TX.lookLyraStool; ly.look = s >= 4 ? TX.lookLyraWireText : TX.lookLyraStoolText;
     const atDrum = s >= 4;

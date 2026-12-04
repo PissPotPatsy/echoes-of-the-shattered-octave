@@ -10,9 +10,11 @@
 //  foreshortened into a short lit band of skirt across the lap, the two knees under it; under it the shadow the lap
 //  throws, then the skirt hanging from the knees to the feet, narrower than it falls standing. Shorter by the thighs, at
 //  the same pixels to the
-//  unit (hs). Under her, drawn in the same picture, the book's stool: a plain wooden seat whose ends show either side of
-//  her hips and four splayed legs, two of them outside her skirt, down to the floor (the vault's high-backed chair is put
-//  away while she sits: a figure seen only from the front reads as seated by what she sits on). No random numbers.
+//  unit (hs). Under her, drawn in the same picture, the book's stool (it says only "stool", l. 3044, 3086; its look is
+//  [PROPOSED]): a plain wooden seat whose ends show either side of her hips and splayed legs outside her skirt, down to the
+//  floor, with a stretcher (the vault's high-backed chair is put away while she sits [PROPOSED]: a figure seen only from
+//  the front reads as seated by what she sits on). Her clothes are her painting's (shawl and brown dress), not the white
+//  shift of the Rite (l. 3000), as her standing figure there already was. No random numbers.
 //
 //  SEATED134.sprite()   the seated picture's name ('lyra_seated'), made the first time it is asked for; 'lyra' if her
 //                       painting is not loaded yet
@@ -70,10 +72,10 @@ const SEATED134 = (() => {
     const legW = Math.max(2, Math.round(3 * s));
     for (let y = seat + th; y < h; y++) {
       const t = (y - seat - th) / Math.max(1, h - 1 - seat - th), d = Math.round(t * 2 * s);
-      for (let j = 0; j < legW; j++) {
-        const xl = x0 + 1 - d + j, xr = x1 - 1 + d - j, k = j === 0 ? 1 : j === legW - 1 ? 2 : 1;
+      for (let j = 0; j < legW; j++) {   // each leg lit on its outer edge, shaded on its inner
+        const xl = x0 + 1 - d + j, xr = x1 - 1 + d - j, k = j === 0 ? 0 : j === legW - 1 ? 2 : 1;
         if (xl >= 0) out[y * w + xl] = wood(k, xl, y);
-        if (xr < w) out[y * w + xr] = wood(k === 1 && j === 0 ? 1 : k, xr, y);
+        if (xr < w) out[y * w + xr] = wood(k, xr, y);
       }
     }
     // a stretcher between the legs, two thirds of the way down (only its ends show past her skirt)
@@ -81,7 +83,7 @@ const SEATED134 = (() => {
     for (let x = x0 + 1; x < x1; x++) out[st * w + x] = wood(2, x, st);
     // her figure over it
     for (let y = 0; y < h; y++) for (let x = 0; x < w0; x++) { const c = fig[y * w0 + x]; if (A_(c) >= 128) out[y * w + x + P] = c; }
-    return { w, h, data: out, hs: (sp.hs || 1) * h / H0, cx: sp.cx == null ? 0.5 : sp.cx, dy: sp.dy || 0 };
+    return { w, h, data: out, hs: (sp.hs || 1) * h / H0, cx: ((sp.cx == null ? 0.5 : sp.cx) * w0 + P) / w, dy: sp.dy || 0 };
   }
 
   function sprite() {
