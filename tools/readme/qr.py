@@ -12,7 +12,7 @@ import sys
 
 import segno
 
-URL = sys.argv[1] if len(sys.argv) > 1 else 'https://dribblejerp-klunkdunker.github.io/echoes-of-the-shattered-octave/?touch=1'
+URL = sys.argv[1] if len(sys.argv) > 1 else 'https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/?touch=1'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'screenshots', 'readme', 'qr-phone.png')
 
 qr = segno.make(URL, error='h', micro=False)
