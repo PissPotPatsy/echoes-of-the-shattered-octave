@@ -193,7 +193,21 @@ const PIXELHANDS110 = (() => {
   // the grip the 'grip' curl closes round (option 3's sword grip): its centre and its axis (toward the little finger)
   const GRIP_C = [0.125, 9.05, -2.75], GRIP_AX = rot([1, 0, 0], [0, 0, 1], -15 * D2R);
 
-  // o: { curl: 'fist'|'grip'|'open', wear, glass, foreLen, dev, flexW, noSleeve }
+  // (4 Dec) the pinch: "caught a pinch of skin ... with the glass thumb, drove the needle through it" (Book One, MS l. 3086).
+  // The index finger bent at its first two joints, its tip turned back toward the thumb; the thumb's tip set against the
+  // pad of it; the other three curled under, each a little more than the one before. tip: the index finger's tip, pad:
+  // the point of its pad the thumb meets, C: where finger and thumb meet (what is held is held there), thumb: tm, ti, tt
+  const PINCH = (() => {
+    const flex = [[46, 50, 20], [50, 64, 36], [60, 74, 42], [70, 80, 46]], spread = [-4, 2, 6, 11];
+    const J = fingerJoints(0, flex[0], spread[0]), th = (flex[0][0] + flex[0][1] + flex[0][2]) * D2R;
+    // the pad faces the way the finger is curling: back along it, toward the palm's side
+    const n = [0, -Math.sin(th), -Math.cos(th)], pad = add(lerp3(J[2], J[3], 0.72), mul(n, FING[0].r[2] * 0.95));
+    const tt = add(pad, mul(n, 0.8)), tm = [-4.6, 5.3, -2.6], ti = [-4.45, 7.9, -4.5];
+    // ready to pinch: the thumb held off the finger's pad, a finger's breadth away
+    const away = add(mul(n, 2.5), [-0.8, 0, 0.2]);
+    return { flex, spread, tip: J[3], pad, C: lerp3(pad, tt, 0.15), thumb: [tm, ti, tt], open: [add(tm, mul(away, 0.2)), add(ti, mul(away, 0.6)), add(tt, away)] };
+  })();
+  // o: { curl: 'fist'|'grip'|'open'|'hook'|'pinch', wear, glass, foreLen, dev, flexW, noSleeve }
   function addHand(S, P, o) {
     const wear = o.wear, glass = !!o.glass, g = S.gid; S.gid += 20;
     const G = { palm: g, f: [g + 1, g + 2, g + 3, g + 4], thumb: g + 5, wrist: g + 6, cuff: g + 7, hem: g + 8, sleeve: g + 9, trim: g + 10, roll: g + 11, thenar: g + 12, hypo: g + 13 };
@@ -203,8 +217,8 @@ const PIXELHANDS110 = (() => {
     const curl = o.curl;
     const flex = curl === 'fist' ? [[86, 102, 66], [88, 102, 64], [90, 100, 62], [92, 98, 60]]
       : (curl === 'grip' || curl === 'hook') ? [[74, 96, 52], [80, 96, 52], [84, 94, 52], [88, 92, 50]]
-        : [[6, 10, 6], [4, 8, 5], [6, 9, 6], [10, 12, 8]];
-    const spread = curl === 'open' ? [-9, -2, 5, 12] : [-2, 0, 1, 3];
+        : curl === 'pinch' ? PINCH.flex : [[6, 10, 6], [4, 8, 5], [6, 9, 6], [10, 12, 8]];
+    const spread = curl === 'open' ? [-9, -2, 5, 12] : curl === 'pinch' ? PINCH.spread : [-2, 0, 1, 3];
     const fingers = [];
     for (let i = 0; i < 4; i++) {
       const J = fingerJoints(i, flex[i], spread[i]), F = FING[i]; fingers.push(J);
@@ -227,6 +241,7 @@ const PIXELHANDS110 = (() => {
     if (curl === 'open') { tm = [-4.3, 5.0, -1.1]; ti = [-5.7, 7.4, -1.0]; tt = [-6.5, 9.5, -0.8]; ell(S, P, [-3.3, 6.1, -0.55], [[1.25, 0, 0], [0, 2.1, 0], [0, 0, 0.7]], hm, G.palm, { palm: 1 }); }
     else if (curl === 'grip') { tm = [-4.5, 5.6, -3.4]; ti = [-3.6, 8.3, -5.6]; tt = [-1.2, 9.1, -5.9]; }
     else if (curl === 'hook') { tm = [-4.4, 4.9, -1.0]; ti = [-5.0, 6.9, -0.9]; tt = [-5.1, 8.5, -1.1]; }
+    else if (curl === 'pinch') { [tm, ti, tt] = o.ready ? PINCH.open : PINCH.thumb; }
     else { tm = [-4.4, 5.5, -3.1]; ti = [-3.5, 8.1, -5.1]; tt = [-0.8, 8.6, -5.2]; }
     ell(S, P, [-2.45, 3.5, -1.45], [[1.8, 0, 0], [0.35, 2.75, 0], [0, 0, 1.6]], hm, G.thenar, { palm: 1, pad: 1 });
     cap(S, P, cmc, tm, 1.5, 1.22, hm, G.thumb, { thumb: 0 });
@@ -299,7 +314,7 @@ const PIXELHANDS110 = (() => {
         const d = norm(sub(J[3], J[2])), zc = norm(sub([0, 0, 1], mul(d, dot([0, 0, 1], d))));
         line(S, P, [add(lerp3(J[2], J[3], 0.45), mul(zc, FING[i].r[2] * 0.85)), add(lerp3(J[2], J[3], 0.92), mul(zc, FING[i].r[2] * 0.62))], 'nail', G.f[i]);
       }
-      const d = norm(sub(tt, ti)), side = curl === 'open' ? [0.25, -0.2, 1] : [-0.75, 0.1, 0.6], zc = norm(sub(side, mul(d, dot(side, d))));
+      const d = norm(sub(tt, ti)), side = curl === 'open' ? [0.25, -0.2, 1] : curl === 'pinch' ? [-0.7, -0.45, 0.55] : [-0.75, 0.1, 0.6], zc = norm(sub(side, mul(d, dot(side, d))));
       line(S, P, [add(lerp3(ti, tt, 0.5), mul(zc, 0.85)), add(lerp3(ti, tt, 0.92), mul(zc, 0.62))], 'nail', G.thumb);
     }
     if (hm === M.GLOVE && (wear.material === 'leather')) line(S, P, [add(tm, [0, 0, 1.0]), add(ti, [0.2, 0, 0.95]), add(lerp3(ti, tt, 0.7), [0.2, 0, 0.85])], 'dark', G.thumb);
@@ -929,6 +944,47 @@ const PIXELHANDS110 = (() => {
     return true;
   }
 
+  // ---------------------------------------------------------------- a pinch (js/boots125.js, Kaelen at the needle)
+  // (4 Dec) The thumb and the index finger together, seen from behind and a little above: the back of the hand toward
+  // you, the pinch at its top on the thumb's side, the forearm down and out of the bottom of the view. What is pinched
+  // (the needle, a fold of skin) is at (PN.px, PN.py). To the fist's own measure, 4 picture pixels to a view pixel.
+  const PN = { w: 110, h: 150, px: 30, py: 24 };     // in view pixels: the picture's size, where finger and thumb meet
+  const PN_TUNE = { fd: [-0.55, 0.45, -0.7], dz: [0.7, 0.55, 0.3], roll: 10, flexW: 15, foreLen: 46, across: 34 };
+  function pinchPose(left) {
+    const T = PN_TUNE, P = { f: frame(T.fd, T.dz), s: T.across * 4 / 9.2 / GR, ax: 0, ay: 0, D, mirror: !!left, roll: left ? -T.roll : T.roll };
+    const c = scr(P, PINCH.C); P.ax = (left ? PN.w - PN.px : PN.px) * 4 / GR - c[0]; P.ay = PN.py * 4 / GR - c[1];
+    return P;
+  }
+  // ready: the thumb held a finger's breadth off the finger, not yet pinching
+  function pinchArt(look, left, ready) {
+    const ck = KEYP + 'p|' + (left ? 'L' : 'R') + (ready ? 'o' : '') + '|' + lookKey(look), cache = FP87.cache; let hit = cache.get(ck); if (hit) return hit;
+    const Wf = PN.w * 4, Hf = PN.h * 4; plain(Wf, Hf);
+    const wear = wearOf(look), S = Scene();
+    addHand(S, pinchPose(left), { curl: 'pinch', ready: !!ready, wear, glass: !!left && !!(look && look.glassArm), foreLen: PN_TUNE.foreLen, flexW: PN_TUNE.flexW });
+    const out = finish(compose(shadeScene(S, wear), null), 0, Wf, Hf);
+    hit = { canvas: out.canvas, emis: out.emis };
+    if (cache.size > 40) cache.clear();
+    cache.set(ck, hit);
+    return hit;
+  }
+  // i: 0 the left hand, 1 the right; (x, y): where finger and thumb meet, in view pixels. A left picture is the right
+  // one's mirror: its pinch is near its right edge, and the hand lies to the left of it
+  function pinchHand(ctx, i, x, y, ready) {
+    if (!on()) return false;
+    let look = null; try { look = typeof GEARLOOK21 === 'object' && G.player ? GEARLOOK21.of(G.player) : null; } catch (e) { look = null; }
+    if (!look) return false;
+    const a = pinchArt(look, i === 0, ready), ox = i === 0 ? PN.w - PN.px : PN.px;
+    ctx.drawImage(a.canvas, x - ox, y - PN.py, PN.w, PN.h);
+    return true;
+  }
+  // how far the thumb's tip stands off the index finger's last joint, in cm (0 or less: touching), measured from the
+  // solids addHand draws: the thumb tip's capsule end (0.86) against the finger's last segment (F.r[2] tapering to 0.82)
+  function pinchGap(ready) {
+    const J = fingerJoints(0, PINCH.flex[0], PINCH.spread[0]), p = (ready ? PINCH.open : PINCH.thumb)[2], a = J[2], b = J[3];
+    const ab = sub(b, a), t = Math.max(0, Math.min(1, dot(sub(p, a), ab) / dot(ab, ab))), r = FING[0].r[2] * (1 - 0.18 * t);
+    return Math.hypot(...sub(p, add(a, mul(ab, t)))) - r - 0.86;
+  }
+
   // ---------------------------------------------------------------- the arm behind a shield (js/body21.js)
   // Phase 111. The shield rides the left forearm, its face toward you: the forearm comes up from below behind it, the palm
   // against its back, and the four fingers are hooked over its rim onto the face. Two pictures, to the same measure: the
@@ -963,9 +1019,9 @@ const PIXELHANDS110 = (() => {
   const PALM_C = [0, 5, 0];
   function poses(kind, id, look) {
     if (!_paint) return null;
-    const lone = kind === 'c' || kind === 'o' || kind === 'r';
+    const lone = kind === 'c' || kind === 'o' || kind === 'r' || kind === 'p';
     const r = lone ? null : kind === 'w' ? _paint(id, look, { noHands: true }) : _paintHands(look, id, { noHands: true }); if (!r && !lone) return null;
-    const LN = kind === 'c' ? CL : kind === 'r' ? RS : OA, Wf = lone ? LN.w * 4 : r.canvas.width, Hf = lone ? LN.h * 4 : r.canvas.height; plain(Wf, Hf);
+    const LN = kind === 'c' ? CL : kind === 'r' ? RS : kind === 'p' ? PN : OA, Wf = lone ? LN.w * 4 : r.canvas.width, Hf = lone ? LN.h * 4 : r.canvas.height; plain(Wf, Hf);
     const wear = wearOf(look), out = { w: Wf, h: Hf, weapon: kind === 'w' ? r.canvas : null, hands: [] };
     const give = (P, curl, anchor, glass, dev, flexW) => {
       const a = scr(P, anchor); let arm = [0, -1, 0]; if (dev) arm = rot(arm, [0, 0, 1], dev * D2R); if (flexW) arm = rot(arm, [1, 0, 0], flexW * D2R);
@@ -985,6 +1041,14 @@ const PIXELHANDS110 = (() => {
       const left = id === 'L', P = restPose(left);
       give(P, 'open', PALM_C, left && !!(look && look.glassArm), 0, 0);
       // (as in the climb: the wrist bends back, so the forearm falls down the view and does not come at the eye)
+      const h = out.hands[0], a = [h.arm[0] * 0.5, -0.95, 0.3], l = Math.hypot(a[0], a[1], a[2]); h.arm = [a[0] / l, a[1] / l, a[2] / l];
+      return out;
+    }
+    if (kind === 'p') {
+      // (4 Dec) a pinch (pinchArt above): id 'L' the left hand, 'R' the right; placed by where finger and thumb meet
+      // (id 'Lo', 'Ro': ready to pinch, the thumb held off the finger)
+      const left = id[0] === 'L', P = pinchPose(left);
+      give(P, id[1] === 'o' ? 'pinchReady' : 'pinch', PINCH.C, left && !!(look && look.glassArm), 0, 0);
       const h = out.hands[0], a = [h.arm[0] * 0.5, -0.95, 0.3], l = Math.hypot(a[0], a[1], a[2]); h.arm = [a[0] / l, a[1] / l, a[2] / l];
       return out;
     }
@@ -1097,6 +1161,6 @@ const PIXELHANDS110 = (() => {
     return finish(compose(shadeScene(S, wear), null), 0, spec.w, spec.h);
   }
 
-  return { FLAG, GR, on, setOn, paint, paintHands, climbHand, climbArt, restHand, restArt, RS, offArm, songCanvas, poses, CL, OA, wearOf, ROW, stats, MRG, original: () => (FP87 && FP87._px110) || null, _raise: (o) => { RAISE = Object.assign({}, RAISE, o); }, _dev: { hands: devHands } };
+  return { FLAG, GR, on, setOn, paint, paintHands, climbHand, climbArt, restHand, restArt, RS, pinchHand, pinchArt, PN, pinchGap, PINCH, offArm, songCanvas, poses, CL, OA, wearOf, ROW, stats, MRG, original: () => (FP87 && FP87._px110) || null, _raise: (o) => { RAISE = Object.assign({}, RAISE, o); }, _dev: { hands: devHands, pinchTune: (o) => { Object.assign(PN_TUNE, o); if (typeof FP87 === 'object' && FP87.cache) FP87.cache.clear(); } } };
 })();
 if (typeof window !== 'undefined') window.PIXELHANDS110 = PIXELHANDS110;
