@@ -72,7 +72,7 @@ The Project lives on claude.ai and does not depend on the GitHub account.
 6. **A roof that changes height from room to room inside one place.** Places already differ from one another (the Root-vault is now 3.4 storeys); inside one place the roof is one height. Engine work in both views.
 7. **Phase 114**: Redoubt Zero and the Edge, the dawn Refusal heard inside Null-Watch.
 8. **Phase 127b and 126b**: the rest of the callings. The headframe wheel.
-9. **Speed**: each map built when first entered; the newer places' textures painted on arrival; the hundred tickers thinned; the moving paintings' own cost; the script files packed (the owner's ruling).
+9. **Speed.** **Done 4 Dec (Phase 135):** ~~the world built faster~~, a third off building the 104 maps, the world the same to the last bit (record: `story/Game Layer/Phase 135 - The world built faster.md`). Still open, each looked at there and left for a reason: each map built only when first entered (77 files reach across maps); the hundred tickers (the walk check cannot be filed by cell without changing answers); the moving paintings' own cost (ruled out: people would stand still longer); the script files stay unpacked (the owner's ruling of 30 Nov).
 10. The later Rift places, then the Middle Country; then Fortis, Cinderhold and the Dunes; then the Coast and the Woods (the building order ruled on 14 Nov).
 
 **Only a person can do these**
