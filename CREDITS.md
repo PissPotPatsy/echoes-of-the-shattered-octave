@@ -46,7 +46,7 @@ Every sound effect is generated live with WebAudio in `js/audio.js`; no sample f
 
 ## Contributors
 
-- Project owner: the GitHub account in the README's Pages link, `dribblejerp-klunkdunker`. Design, story and direction are the project's own; the repository cannot verify more than that.
+- Project owner: the GitHub account in the README's Pages link, `pisspotpatsy`. Design, story and direction are the project's own; the repository cannot verify more than that.
 - Code, from git history at the time of the audit: 93 commits authored as "Claude", 1 as "Codebuff". Commit trailers name Claude Opus 5.5 (74), Claude Sonnet 5.5 (6) and Codebuff (1) as co-authors. The game was built with AI assistance.
 
 ## Keeping this current
