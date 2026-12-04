@@ -214,7 +214,7 @@ const BOOTS125 = (function () {
   const MOMENTS = { needle: 1, hold: 2, bolts: 3, rope: 4, names: 5, coda: 6 };
   const BIT = { needle: 1, hold: 2, bolts: 4, rope: 8, names: 16, coda: 32 };
   const S = { at: null, part: 1, beat: null, bi: -1, t: 0, clock: 0, home: null, anchor: null, opts: null, def: null, card: false, wait: false, slips: {}, auto: {}, log: [], input: { use: false, song: false }, press: 0, held: 0, weapon: null, x: {} };
-  const stats = { props: 0, slips: 0, rest: 0, fist: 0, pinch: 0, ready: 0 };
+  const stats = { props: 0, slips: 0, rest: 0, fist: 0, pinch: 0, ready: 0 };   // ready: glass hands drawn with the thumb held off
   const active = () => S.at;
   // whose boots, for the HUD's name line (js/game.js drawHUD): the hero's own name as the book writes it, or null
   const hudName = () => { try { const h = S.at && S.def && HEROES[S.def.hero]; return (h && h.name) || null; } catch (e) { return null; } };
@@ -612,15 +612,23 @@ const BOOTS125 = (function () {
   // glass thumb" (MS 3086). Only with hands that can pinch (pixel or sculpted). [PROPOSED] which hand holds the needle:
   // the book has the glass hand pinch, so the needle is in the right.
   const NEEDLE_R = [196, 52], NEEDLE_L = [154, 54];   // view pixels; y up from the view's foot
-  const pinchHands = () => { try { return (typeof PIXELHANDS110 === 'object' && !!PIXELHANDS110.pinchHand && PIXELHANDS110.on()) || (typeof SCULPTED112 === 'object' && !!SCULPTED112 && SCULPTED112.on()); } catch (e) { return false; } };
+  // (the sculpted hands draw only in the 3D view: with them on in the classic view and the pixel hands off, nothing could
+  // draw a pinch, and the ordinary hands stay)
+  const pinchHands = () => { try { return (typeof PIXELHANDS110 === 'object' && !!PIXELHANDS110.pinchHand && PIXELHANDS110.on()) || (typeof SCULPTED112 === 'object' && !!SCULPTED112 && SCULPTED112.on() && typeof R3D === 'object' && !!R3D.active && R3D.active()); } catch (e) { return false; } };
   const atNeedle = () => S.at === 'needle' && propNow() === 'needle' && pinchHands();
   // the glass hand: ready at her throat, the thumb held off the finger, until the pinch is taken (the player holds Use);
-  // pinching while the needle goes through; ready again once the blood comes
+  // pinching while the needle goes through; ready again once the blood comes [PROPOSED: the book does not say when it lets go]
   const glassPinch = () => S.beat === 'needle' || (S.beat === 'pinch' && (S.input.use || S.held > 0));
   const lowered = () => !!S.at && handsOn() && !!S.def && (S.def.pose === 'stool' || S.def.pose === 'none' || S.def.pose === 'lid' || (S.def.pose === 'rail' && S.weapon !== 'axe') || atNeedle());
   // the two fists, through the climbing hands of js/fp-hands.js (pixel or sculpted), set on the stool's edges or the rail
+  // his hands shake, and nothing steadies them (MS 3046): one view pixel, hashed; the needle and the hands that hold it alike
+  function shake() {
+    if (S.at !== 'needle') return [0, 0];
+    const n = Math.floor(S.t * 9 + S.bi * 31); return [Math.round(hash(n) * 2 - 1), Math.round(hash(n + 977) * 2 - 1)];
+  }
   function needleHands(ctx) {
-    const VH = typeof VIEW_H === 'number' ? VIEW_H : 150;
+    const VH = typeof VIEW_H === 'number' ? VIEW_H : 150, [jx, jy] = shake();
+    ctx.translate(jx, jy);
     const pinch = (i, x, y, ready) => {
       let ok = false;
       try { ok = typeof BODY21 === 'object' && !!BODY21.sculptPinch && !!BODY21.sculptPinch(ctx, i, x, y, ready); } catch (e) { ok = false; }
@@ -672,7 +680,7 @@ const BOOTS125 = (function () {
     ctx.save(); ctx.translate(jx, jy);
     if (which === 'needle' && atNeedle()) {
       // (4 Dec) the needle held at its eye in the right hand's pinch, its point toward the glass hand; the copper wire
-      // falls from the eye over the back of the hand
+      // falls from the eye over the back of the hand [PROPOSED]. The hands shake with it (needleHands)
       const ex = NEEDLE_R[0], ey = VH - NEEDLE_R[1], tx = NEEDLE_L[0] + 6, ty = VH - NEEDLE_L[1] - 1;
       for (let i = 0; i < 34; i++) { const a = i / 33, x = ex + (tx - ex) * a, y = ey + (ty - ey) * a - Math.sin(a * Math.PI) * 5; px(ctx, i % 6 === 0 ? '#eef3f6' : '#b8c2c8', x, y, i > 29 ? 1 : 2, 1); }
       for (let i = 0; i < 22; i++) { const x = ex + 2 + i * 1.3, y = ey + 1 + i * 0.6 + i * i * 0.035 + (hash(i * 7) - 0.5); px(ctx, i % 3 ? '#b8743c' : '#d9925a', x, y, 1, 1); }
@@ -698,8 +706,7 @@ const BOOTS125 = (function () {
   function drawOverlay() {
     if (!S.at || !handsOn() || !hasG() || G.state !== 'play') return;
     const ctx = Engine.ctx, w = propNow(); if (!ctx || !w) return;
-    let jx = 0, jy = 0;
-    if (S.at === 'needle') { const n = Math.floor(S.t * 9 + S.bi * 31); jx = Math.round(hash(n) * 2 - 1); jy = Math.round(hash(n + 977) * 2 - 1); }   // his hands shake, and nothing steadies them (MS 3046)
+    const [jx, jy] = shake();
     drawProp(ctx, w, jx, jy);
   }
 
@@ -858,6 +865,6 @@ const BOOTS125 = (function () {
   };
   const FIFTH = (() => { try { return RITE43.FIFTH; } catch (e) { return []; } })();
 
-  return { TX, TEXTS, CAPS, CALLING, HEROES, FLAGS, MOMENTS, S, stats, lowered, NEEDLE_R, NEEDLE_L, FIFTH, coda, can, active, hudName, enter, exit, input, reset, slip, tick, callingLines, voiceIds, validate, migrateCoda, heroLook, handsOn, lookDeg, FLAG, ROW };
+  return { TX, TEXTS, CAPS, CALLING, HEROES, FLAGS, MOMENTS, S, stats, lowered, NEEDLE_R, NEEDLE_L, pinchHands, FIFTH, coda, can, active, hudName, enter, exit, input, reset, slip, tick, callingLines, voiceIds, validate, migrateCoda, heroLook, handsOn, lookDeg, FLAG, ROW };
 })();
 if (typeof window !== 'undefined') window.BOOTS125 = BOOTS125;

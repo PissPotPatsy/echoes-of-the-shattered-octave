@@ -1244,7 +1244,7 @@ const BODY21 = (() => {
     return SCULPTED112.place('r', i === 0 ? 'L' : 'R', REC.look, [m.a * s, m.b * s, m.c * s, m.d * s, m.a * dx + m.c * dy + m.e, m.b * dx + m.d * dy + m.f]);
   }
   // (4 Dec) a pinch, finger and thumb together (PIXELHANDS110.pinchArt), for the sculpted hands: (x, y) is where they
-  // meet. A left picture is the right one's mirror and lies to the right of its pinch. Drawn with the climb's own flush.
+  // meet. A left picture is the right one's mirror: the hand lies to the left of its pinch. Drawn with the climb's own flush.
   function sculptPinch(ctx, i, x, y, ready) {
     if (!sculptOn() || !PIXELHANDS110.PN) return false;
     const PN = PIXELHANDS110.PN, m = REC.inv.multiply(ctx.getTransform()), dx = x - (i === 0 ? PN.w - PN.px : PN.px), dy = y - PN.py, s = 0.25;

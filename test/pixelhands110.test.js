@@ -165,7 +165,7 @@ async function step(text, fn) { try { await fn(); passed++; console.log('PASS ' 
         const p = G.player; p.glassed = true; const look = GEARLOOK21.of(p), PN = PIXELHANDS110.PN;
         const R = PIXELHANDS110.pinchArt(look, false), L = PIXELHANDS110.pinchArt(look, true);
         // the thumb's tip and the index finger's tip meet (cm, in the hand's own frame)
-        const gap = PIXELHANDS110.pinchGap();
+        const gap = PIXELHANDS110.pinchGap(), gapReady = PIXELHANDS110.pinchGap(true);
         const c = document.createElement('canvas'); c.width = 320; c.height = 150; const x = c.getContext('2d');
         const okOn = PIXELHANDS110.pinchHand(x, 1, 200, 90) && PIXELHANDS110.pinchHand(x, 0, 120, 90);
         // the picture covers the pinch's own place: the fingertips are there
@@ -173,11 +173,11 @@ async function step(text, fn) { try { await fn(); passed++; console.log('PASS ' 
         const col = (cx, cy) => { const d = x.getImageData(cx - 20, cy - 4, 40, 50).data; let r = 0, b = 0, n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] === 255) { r += d[i]; b += d[i + 2]; n++; } return { r: Math.round(r / (n || 1)), b: Math.round(b / (n || 1)) }; };
         GFX.pixelHands = false; const okOff = PIXELHANDS110.pinchHand(x, 1, 200, 90); GFX.pixelHands = true;
         const P = PIXELHANDS110.poses('p', 'R', look), Q = PIXELHANDS110.poses('p', 'L', look);
-        return { size: R.canvas.width + 'x' + R.canvas.height, want: PN.w * 4 + 'x' + PN.h * 4, sameL: L.canvas.width === R.canvas.width, gap, okOn, okOff, atR: at(200, 90), atL: at(120, 90), R: col(200, 90), L: col(120, 90),
+        return { size: R.canvas.width + 'x' + R.canvas.height, want: PN.w * 4 + 'x' + PN.h * 4, sameL: L.canvas.width === R.canvas.width, gap, gapReady, okOn, okOff, atR: at(200, 90), atL: at(120, 90), R: col(200, 90), L: col(120, 90),
           pose: P && P.hands.length === 1 ? P.hands[0].curl + (P.hands[0].left ? ' L' : ' R') : String(P && P.hands.length), poseL: Q && Q.hands.length === 1 ? Q.hands[0].curl + (Q.hands[0].left ? ' L' : ' R') + (Q.hands[0].glass ? ' glass' : '') : '' };
       });
       assert.ok(r.size === r.want && r.sameL && r.okOn === true && r.okOff === false, JSON.stringify(r));
-      assert.ok(r.gap < 0.6, 'the thumb\'s tip meets the index finger\'s pad ' + JSON.stringify(r));
+      assert.ok(Math.abs(r.gap) < 0.4 && r.gapReady > 1.2, 'the thumb\'s tip meets the index finger\'s last joint, and stands off it when ready ' + JSON.stringify(r));
       assert.ok(r.atR >= 20 && r.atL >= 20, 'the fingertips are at the pinch\'s place ' + JSON.stringify(r));
       assert.ok(r.L.b > r.L.r + 30 && r.R.r > r.R.b, 'the glass hand pinches on the left, the right as worn ' + JSON.stringify(r));
       assert.ok(r.pose === 'pinch R' && r.poseL === 'pinch L glass', 'the sculpted hands are given the same pinch ' + JSON.stringify(r));

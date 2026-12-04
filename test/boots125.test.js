@@ -159,6 +159,10 @@ function verbatim(t, lines) {
         BOOTS125.input('use', true); T.step(1, 0.05);
         st.pinch = 0; st.ready = 0; st.fist = 0; render(); out.pinchHeld = [st.pinch, st.ready, st.fist];
         out.pinchLow = !!(typeof FPHANDS === 'object' && FPHANDS.st) && BOOTS125.lowered() === true;
+        // the Original hands (neither pixel nor sculpted): the ordinary fists stay, no pinch is drawn
+        const px = GFX.pixelHands, sc = GFX.sculptedHands; GFX.pixelHands = false; GFX.sculptedHands = false;
+        st.pinch = 0; st.ready = 0; render(); out.pinchOrig = BOOTS125.lowered() === false && st.pinch + st.ready === 0;
+        GFX.pixelHands = px; GFX.sculptedHands = sc;
         GFX.heroHands = was; }
       BOOTS125.input('use', true); T.step(40, 0.05);
       const e1 = T.last(); out.slip1 = !!e1 && /An Echo/.test(e1.t) && /That is not how it went\./.test(e1.b) && /slow would look wrong/.test(e1.b) && T.grey();
@@ -194,7 +198,7 @@ function verbatim(t, lines) {
     check(missN.length === 0 && needle.fortunate && needle.stage4 && needle.back && !needle.fuse, '4. the captions are MS 3044-3110 (missing ' + missN.join(',') + '); "I. Am. Fortunate."; Crane comes down and goes back up; stage 4; nothing of the fuse here');
     check(!!needle.sees && needle.sees.length === 0, '4. no card or message has Crane seeing (' + (needle.sees || []).join(' | ') + ')');
     check(needle.toPinch && needle.hint && needle.slip1 && needle.again && needle.pinched, '5. holding the pinch two seconds is a grey slip, "slow would look wrong"; after "Again" the same beat, r43 still 3');
-    check(String(needle.pinchFlat) === '1,1,0' && String(needle.pinchHeld) === '2,0,0' && needle.pinchLow, '5c. the needle held in a pinch of the right hand; the glass thumb held off the finger, then pinching while Use is held (MS 3076, 3086); no fist (' + needle.pinchFlat + ' / ' + needle.pinchHeld + ', lowered ' + needle.pinchLow + ')');
+    check(String(needle.pinchFlat) === '1,1,0' && String(needle.pinchHeld) === '2,0,0' && needle.pinchLow && needle.pinchOrig, '5c. the needle held in a pinch of the right hand; the glass thumb held off the finger, then pinching while Use is held (MS 3076, 3086); no fist (' + needle.pinchFlat + ' / ' + needle.pinchHeld + ', lowered ' + needle.pinchLow + ', Original ' + needle.pinchOrig + ')');
     check(needle.toPegs && needle.toLook && needle.crouched && needle.slip2 && needle.slip3 && needle.plays && needle.done, '5. a move while Crane crouches a foot away is a slip, "Kaelen did not move."; after two slips the beat plays itself');
     check(needle.callingAfter && needle.slips >= 3 && needle.holdCard, '12. the Glass-Hand\'s line after the needle; p125b_slips counted; the Hold card follows');
 

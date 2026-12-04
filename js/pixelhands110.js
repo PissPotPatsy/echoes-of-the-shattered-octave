@@ -968,7 +968,7 @@ const PIXELHANDS110 = (() => {
     return hit;
   }
   // i: 0 the left hand, 1 the right; (x, y): where finger and thumb meet, in view pixels. A left picture is the right
-  // one's mirror, so on the screen it lies to the right of its pinch
+  // one's mirror: its pinch is near its right edge, and the hand lies to the left of it
   function pinchHand(ctx, i, x, y, ready) {
     if (!on()) return false;
     let look = null; try { look = typeof GEARLOOK21 === 'object' && G.player ? GEARLOOK21.of(G.player) : null; } catch (e) { look = null; }
@@ -977,8 +977,13 @@ const PIXELHANDS110 = (() => {
     ctx.drawImage(a.canvas, x - ox, y - PN.py, PN.w, PN.h);
     return true;
   }
-  // how far the thumb's tip stands from the index finger's pad, in cm (0: touching)
-  const pinchGap = () => Math.max(0, Math.hypot(...sub(PINCH.thumb[2], PINCH.pad)) - 0.86);
+  // how far the thumb's tip stands off the index finger's last joint, in cm (0 or less: touching), measured from the
+  // solids addHand draws: the thumb tip's capsule end (0.86) against the finger's last segment (F.r[2] tapering to 0.82)
+  function pinchGap(ready) {
+    const J = fingerJoints(0, PINCH.flex[0], PINCH.spread[0]), p = (ready ? PINCH.open : PINCH.thumb)[2], a = J[2], b = J[3];
+    const ab = sub(b, a), t = Math.max(0, Math.min(1, dot(sub(p, a), ab) / dot(ab, ab))), r = FING[0].r[2] * (1 - 0.18 * t);
+    return Math.hypot(...sub(p, add(a, mul(ab, t)))) - r - 0.86;
+  }
 
   // ---------------------------------------------------------------- the arm behind a shield (js/body21.js)
   // Phase 111. The shield rides the left forearm, its face toward you: the forearm comes up from below behind it, the palm
@@ -1156,6 +1161,6 @@ const PIXELHANDS110 = (() => {
     return finish(compose(shadeScene(S, wear), null), 0, spec.w, spec.h);
   }
 
-  return { FLAG, GR, on, setOn, paint, paintHands, climbHand, climbArt, restHand, restArt, RS, pinchHand, pinchArt, PN, pinchGap, PINCH, _pinchTune: (o) => { Object.assign(PN_TUNE, o); FP87.cache.clear(); }, offArm, songCanvas, poses, CL, OA, wearOf, ROW, stats, MRG, original: () => (FP87 && FP87._px110) || null, _raise: (o) => { RAISE = Object.assign({}, RAISE, o); }, _dev: { hands: devHands } };
+  return { FLAG, GR, on, setOn, paint, paintHands, climbHand, climbArt, restHand, restArt, RS, pinchHand, pinchArt, PN, pinchGap, PINCH, offArm, songCanvas, poses, CL, OA, wearOf, ROW, stats, MRG, original: () => (FP87 && FP87._px110) || null, _raise: (o) => { RAISE = Object.assign({}, RAISE, o); }, _dev: { hands: devHands, pinchTune: (o) => { Object.assign(PN_TUNE, o); if (typeof FP87 === 'object' && FP87.cache) FP87.cache.clear(); } } };
 })();
 if (typeof window !== 'undefined') window.PIXELHANDS110 = PIXELHANDS110;
