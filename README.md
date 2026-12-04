@@ -606,6 +606,16 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 ![Phase 124g: six more faces](screenshots/p124g-faces.jpg)
 
+**The phone layout (Phase 131).** On a phone held sideways the picture fills the whole screen; what the stone bar showed comes back small over the top (the compass, health and the rest). The left thumb has the stick; the right has Strike, Block (hold it), Use and Sing (a tap sings the last song again; a long press opens the Song-book) in an arc at the bottom right, and turns the view anywhere else on the right. Buttons that come and go appear beside the arc when they apply; Menu holds what the bar's CHAR to SAVE buttons did, and "+" opens a small tray with Run, Throw, Weapon and the Song-book. The compass now carries a star for the main road's next step (Old Harrow, Lyra's house, the North Gate, Kaelen's hut, Depot Three, and on to the Kestrel's line), on a computer too. Old Harrow no longer shows three arms from behind. Options, Controls, "Phone layout" puts the old layout back.
+
+| Before | After (the owner's phone, 3D view, Cinematic) |
+|---|---|
+| ![Before](screenshots/p131-before.jpg) | ![After](screenshots/p131-phone-3d.jpg) |
+
+| The "+" tray open | The Menu sheet |
+|---|---|
+| ![Tray](screenshots/p131-phone-tray.jpg) | ![Menu](screenshots/p131-menu.jpg) |
+
 **What was owed on the roads (Phase 130).** Greenroot is no longer empty: past the parish row that went quiet in 417, the rest of the hamlet stands shut at the north of the green, a face at a cracked shutter by day and a lamp by night, and Ketty Gorran will talk to you from her step and no further. On the Long Common the mail-cart rests halfway, its carter with a letter that "has been chasing" a skyship's captain "a fortnight" (Book One), until the Office's clerk takes it up the Kestrel's ladder. On the Watch Downs Abel Sedge has turf for the charcoal-burner's clamps.
 
 | Greenroot: a watcher by day, a lamp by night, Ketty at her door | The mail-cart on the Long Common |

@@ -463,7 +463,9 @@
     legs(x) { stride(x, x.S.cut.bootR, x.S.cut.bootL, -9, 9, 149, 5); },
     back(B, S) {
       paintOut(B, [[[26, 4], [56, 4], [60, 40], [22, 40]]], S.pt.hood, { grain: 0.15, smooth: 60 });
-      paintOut(B, [[[30, 44], [52, 44], [52, 130], [30, 130]]], S.pt.cloth, { vertical: true, like: S.pt.cloth.mean, tol: 60, grain: 0.5 });
+      // (3 Dec 2026, Phase 131) the whole cloak, side to side: a strip only down the middle left the painting's hands, the
+      // belt and its knot showing through at the back on either side, and from behind he seemed to have three arms
+      paintOut(B, [[[18, 40], [62, 40], [66, 70], [64, 100], [66, 146], [14, 146], [16, 100], [14, 70]]], S.pt.cloth, { vertical: true, like: S.pt.cloth.mean, tol: 60, grain: 0.5 });
     },
     dress(x) {
       const { C, S, th, axT, P, v } = x;
