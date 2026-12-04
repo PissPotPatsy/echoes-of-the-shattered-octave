@@ -1,156 +1,209 @@
-// Phase 131: the phone layout (the owner, 3 Dec 2026: "The section that starts with char and ends with weapon needs some
-// work so that I can play on my phone without touching anything important or covering my phone screen").
+// Phase 131: the phone layout. The owner, 3 Dec 2026: "The section that starts with char and ends with weapon needs some
+// work so that I can play on my phone without touching anything important or covering my phone screen", then, on seeing a
+// first version with the buttons in dark strips beside the picture: "I do not like the black strips on the side it must be
+// a full screen game. Just put the strike, use, block, murmer or sing where its easily reachable with my left thumb.
+// anything else that is not immediately necessary can be a smaller section that expands when clicked on." He chose the
+// layout "stick left, actions above it" (as in the mobile shooters' left-side fire button) and a real Block.
 //
-// With the touch controls on and the switch on (Options -> Controls -> Phone layout, on by default):
-//  - The bar's eleven buttons (CHAR ... WEAPON) are not drawn and do not answer a touch. A Menu button opens a sheet of
-//    large buttons for the same things (Murmur and Save included); a Weapon button swaps the weapon in one tap. Touching
-//    the bar now steers (left half) or looks (right half), as the picture above it does.
-//  - Where the screen is wider than the picture (a phone held sideways leaves a dark strip at each side), the controls
-//    move into those strips: the stick and the Menu and Weapon buttons on the left, Strike, Use, Run, Throw, Songs and
-//    the buttons that come and go on the right. Nothing sits on the picture. A finger anywhere in the left strip is the
-//    stick; a drag in the right strip turns the view (a tap there does nothing, so a resting thumb never strikes).
-//  - Where there is no strip (a tablet), the buttons stay over the picture as before and Menu and Weapon sit at its top
-//    right.
+// With the touch controls on and Options -> Controls -> "Phone layout" on (the default):
+//  ON A PHONE HELD SIDEWAYS (a screen at least 1.75 times as wide as it is tall):
+//  - The picture fills the whole screen. The view above the stone bar is 320 by 150, almost a phone's shape, so it is
+//    scaled to cover the screen (a sliver is trimmed top and bottom, or at the sides on a squarer phone) and the bar falls
+//    below the screen. Every layer (the CPU view, both GPU layers and the HUD layer) gets the same box, so nothing drawn
+//    on them moves against anything else, and touches map as before.
+//  - What the bar showed comes back small, drawn over the top of the picture: the compass at the top in the middle, with
+//    the quest marks and the objective's star and its name under it; the timers under that; health, stamina, voice and
+//    noise as four thin bars at the top right, with the weapon, the day and the hour.
+//  - The left thumb: the stick floats wherever it lands on the left of the screen (a faint ring shows its home at the
+//    bottom left); Strike (big, tap to thrust, swipe to slash), Block (hold to keep the guard up), Use, and Sing (a tap
+//    sings the last song again, the Murmur at first; a long press opens the Song-book) sit in an arc above it. Buttons
+//    that come and go (Body, Purse, Cover, Hook, Bash, Mode, the fork) appear beside the arc only when they apply.
+//  - Top left: the Menu (a sheet of large buttons for Character, Inventory, Song-book, Logbook, Map, Rest, Names, How to
+//    play, Murmur, Save and options) and "+", a small tray that opens with Run, Throw, Weapon and the Song-book.
+//  - The right thumb turns the view anywhere on the right of the screen; a tap there uses or strikes, as before.
+//  ON A TABLET (no room for a full picture without cutting off its sides): the buttons stay over the picture as before,
+//  the bar's eleven buttons give way to Menu and Weapon at the top right, and a touch on the bar steers or looks.
 // Switched off, the game is exactly as it was. Nothing here touches saves, the world or any random stream.
 (function () {
   'use strict';
   const TX = {
-    menu: 'Menu', weapon: 'Weapon', title: 'Menu', close: 'Close',
+    menu: 'Menu', weapon: 'Weapon', title: 'Menu', paces: '{0} paces', pace: '1 pace', close: 'Close', block: 'Block', sing: 'Sing', songbook: 'Songs',
     menuAria: 'Open the menu: character, inventory, songs, log, map, rest, names, help and saving',
     weaponAria: 'Change to the next weapon',
-    opt: 'Phone layout', optHint: 'the buttons beside the picture, and one Menu button in place of the buttons on the bar',
+    blockAria: 'Hold to keep your guard up',
+    singAria: 'Tap to sing the last song again; hold to open the Song-book',
+    moreAria: 'More: run, throw, weapon and the Song-book',
+    opt: 'Phone layout', optHint: 'the picture fills the screen, the buttons under the left thumb, and one Menu button in place of the buttons on the bar',
     on: 'On', off: 'Off',
     labels: { CHAR: 'Character', INV: 'Inventory', SONG: 'Song-book', LOG: 'Logbook', MAP: 'Map', REST: 'Rest', NAMES: 'Names', HELP: 'How to play', MURMUR: 'Murmur', SAVE: 'Save and options' },
   };
   const KEY = 'octave-phone131';
-  const GAP = 6, MINROOM = 60;
-  const st = { side: false, over: false, shown: false, room: 0, btn: 0, cols: 2, loc: 'en', built: false, sheets: 0 };
+  const WIDE = 1.75;                                   // a screen this much wider than tall gets the full picture
+  const CORE = ['t-atk', 't-use', 't-run', 't-throw', 't-song'];
+  const st = { full: false, over: false, shown: false, built: false, loc: 'en', sheets: 0, vis: null, geo: null,
+    homes: new Map(), ctxIds: '', blockHeld: false, lastSong: null, singT: 0, singHold: false, tray: false, trayT: 0, u: 1 };
   const $ = (s) => document.querySelector(s);
   const hasG = () => typeof G !== 'undefined' && G && G.opts;
 
   function wanted() {
     if (!hasG()) return true;
-    if (typeof G.opts.phoneLayout !== 'boolean') { let v = true; try { const s = localStorage.getItem(KEY); if (s === '0') v = false; } catch (e) { /* private mode */ } G.opts.phoneLayout = v; }
+    if (typeof G.opts.phoneLayout !== 'boolean') { let v = true; try { if (localStorage.getItem(KEY) === '0') v = false; } catch (e) { /* private mode */ } G.opts.phoneLayout = v; }
     return G.opts.phoneLayout;
   }
   function setWanted(v) { if (!hasG()) return; G.opts.phoneLayout = !!v; try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) { /* private mode */ } layout(); }
   function on() { return hasG() && !!G.touchMode && wanted(); }
 
   const CSS = `
-#p131-left, #p131-pad-l, #p131-pad-r { display: none; }
-#game.p131on #p131-left.on { display: flex; }
-#p131-left { position: absolute; z-index: 3; gap: 1.2cqw; }
-#game.p131over #p131-left { top: 2cqh; right: 1.5cqw; flex-direction: row; }
-#p131-left .tb { font-family: var(--font-sc); color: var(--gold); background: radial-gradient(circle at 40% 35%, rgba(60,45,30,.82), rgba(20,14,9,.82)); border: 2px solid; border-color: var(--edge-l) var(--edge-d) var(--edge-d) var(--edge-l); border-radius: 50%; width: 7.5cqw; height: 12cqh; font-size: 1.5cqw; touch-action: none; user-select: none; -webkit-user-select: none; padding: 0; }
+#p131-left, #p131-hud { display: none; }
+#game.p131over #p131-left.on { display: flex; }
+#p131-left { position: absolute; z-index: 3; gap: 1.2cqw; top: 2cqh; right: 1.5cqw; flex-direction: row; }
+#p131-left .tb, #p131-hud .tb { font-family: var(--font-sc); color: var(--gold); background: radial-gradient(circle at 40% 35%, rgba(60,45,30,.72), rgba(20,14,9,.72)); border: 2px solid; border-color: var(--edge-l) var(--edge-d) var(--edge-d) var(--edge-l); border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none; padding: 0; line-height: 1.05; }
+#p131-left .tb { width: 7.5cqw; height: 12cqh; font-size: 1.5cqw; }
 #p131-left .tb.held { filter: brightness(1.5); transform: scale(.95); }
-#game.p131side { overflow: visible; }
-#game.p131side #p131-left { top: var(--p131-gap); right: calc(100% + var(--p131-gap)); width: calc(var(--p131-room) - 2 * var(--p131-gap)); flex-direction: row; flex-wrap: wrap; justify-content: center; gap: var(--p131-gap); }
-#game.p131side #p131-left .tb { width: var(--p131-btn-l); height: var(--p131-btn-l); font-size: calc(var(--p131-btn-l) * .2); }
-#p131-pad-l::after { content: ''; position: absolute; left: 50%; top: 68%; width: min(76%, 26vh); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid rgba(217,164,65,.22); background: radial-gradient(circle, rgba(217,164,65,.10) 0 22%, transparent 23%); pointer-events: none; transition: opacity .2s; }
-#game:has(#t-stick.on) #p131-pad-l::after { opacity: 0; }
-#game.p131side #p131-pad-l.on, #game.p131side #p131-pad-r.on { display: block; position: absolute; top: 0; bottom: 0; width: var(--p131-room); z-index: 2; touch-action: none; }
-#game.p131side #p131-pad-l { right: 100%; }
-#game.p131side #p131-pad-r { left: 100%; }
-#game.p131side #touchui { left: calc(100% + var(--p131-gap)) !important; right: auto !important; top: auto !important; bottom: var(--p131-gap) !important; width: calc(var(--p131-room) - 2 * var(--p131-gap)); grid-template-columns: repeat(var(--p131-cols), var(--p131-btn)) !important; gap: var(--p131-gap) !important; justify-content: center; align-content: end; align-items: center !important; }
-#game.p131side #touchui .tb, #game.p131side #touchui .tb.small, #game.p131side #touchui .tb.big { width: var(--p131-btn) !important; height: var(--p131-btn) !important; font-size: calc(var(--p131-btn) * .22) !important; padding: 0; order: 0; }
-#game.p131side #touchui #t-song { order: 10; } #game.p131side #touchui #t-throw { order: 11; }
-#game.p131side #touchui #t-run { order: 12; } #game.p131side #touchui #t-use { order: 13; grid-column: -2 / -1; }
-#game.p131side #touchui #t-atk { order: 20; grid-column: 1 / -1; width: 100% !important; height: calc(var(--p131-btn) * 1.2) !important; border-radius: 999px; font-size: calc(var(--p131-btn) * .26) !important; }
-#game.cine24 #p131-left, #game.cine24 #p131-pad-l, #game.cine24 #p131-pad-r, #game.p7-photo #p131-left { visibility: hidden !important; }
+#p131-hud .tb.held { filter: brightness(1.5); transform: translate(-50%, -50%) scale(.95); }
+#p131-hud .tb.lit { color: #1a130d; background: radial-gradient(circle at 40% 35%, #f0d890, #b07d2e); }
+#game.p131full { overflow: visible; }
+#game.p131full > canvas, #game.p131full > #fx { left: var(--p131-cx) !important; top: var(--p131-cy) !important; width: var(--p131-cw) !important; height: var(--p131-ch) !important; right: auto !important; bottom: auto !important; }
+#game.p131full #cine14-veil { left: var(--p131-cx) !important; top: var(--p131-cy) !important; width: var(--p131-cw) !important; height: var(--p131-vh) !important; right: auto !important; bottom: auto !important; inset: auto; }
+#game.p131full #touchui { display: none !important; }
+#game.p131full #p131-hud.on { display: block; }
+#p131-hud { position: absolute; z-index: 3; left: var(--p131-sx); top: var(--p131-sy); width: var(--p131-sw); height: var(--p131-sh); pointer-events: none; }
+#p131-hud .tb { position: absolute; pointer-events: auto; transform: translate(-50%, -50%); }
+#p131-hud .tb[hidden] { display: none; }
+#p131-hud .tb small { display: block; font-size: .72em; opacity: .8; font-family: var(--font-body); font-variant: normal; text-transform: none; letter-spacing: 0; }
+#p131-ring { position: absolute; border-radius: 50%; border: 2px solid rgba(217,164,65,.28); background: radial-gradient(circle, rgba(217,164,65,.12) 0 24%, transparent 25%); transform: translate(-50%, -50%); pointer-events: none; transition: opacity .2s; }
+#game:has(#t-stick.on) #p131-ring { opacity: 0; }
+#p131-tray { position: absolute; left: 0; top: 0; display: none; pointer-events: none; }
+#p131-hud.tray #p131-tray { display: block; }
+#game.cine24 #p131-left, #game.cine24 #p131-hud, #game.p7-photo #p131-left, #game.p7-photo #p131-hud { visibility: hidden !important; }
 .p131-sheet { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4cqh 1.6cqw; margin-top: 1.5cqh; }
 .p131-sheet .dfbtn { min-height: 13cqh; font-size: 2.8cqw; width: 100%; }
 #modal-panel:has(.p131-sheet) { width: 70cqw; }
 `;
 
+  function el(tag, attrs, html) { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v); if (html != null) e.innerHTML = html; return e; }
   function build() {
     if (st.built) return true;
-    const game = $('#game'); if (!game || typeof tbtn !== 'function') return false;
-    const style = document.createElement('style'); style.id = 'p131-style'; style.textContent = CSS; document.head.appendChild(style);
-    const left = document.createElement('div'); left.id = 'p131-left';
-    left.innerHTML = `<button id="p131-menu" class="tb" aria-label="${TX.menuAria}">${TX.menu}</button><button id="p131-wep" class="tb" aria-label="${TX.weaponAria}">${TX.weapon}</button>`;
-    const padL = document.createElement('div'); padL.id = 'p131-pad-l';
-    const padR = document.createElement('div'); padR.id = 'p131-pad-r';
-    const ui = $('#touchui');
-    game.insertBefore(padL, ui); game.insertBefore(padR, ui); game.insertBefore(left, ui);
-    tbtn('#p131-menu', null, openSheet);
-    tbtn('#p131-wep', null, () => { if (typeof cycleWeapon === 'function') cycleWeapon(1); });
-    pad(padL, true); pad(padR, false);
+    const game = $('#game'), ui = $('#touchui'); if (!game || !ui || typeof tbtn !== 'function') return false;
+    document.head.appendChild(el('style', { id: 'p131-style' }, CSS));
+    // the tablet's two buttons
+    const left = el('div', { id: 'p131-left' }, `<button id="p131-menu" class="tb" aria-label="${TX.menuAria}">${TX.menu}</button><button id="p131-wep" class="tb" aria-label="${TX.weaponAria}">${TX.weapon}</button>`);
+    // the phone's layer, the size of the screen
+    const hud = el('div', { id: 'p131-hud' });
+    hud.appendChild(el('div', { id: 'p131-ring' }));
+    hud.appendChild(el('button', { id: 'p131-menu2', class: 'tb', 'aria-label': TX.menuAria }, TX.menu));
+    hud.appendChild(el('button', { id: 'p131-more', class: 'tb', 'aria-label': TX.moreAria }, '+'));
+    hud.appendChild(el('button', { id: 'p131-block', class: 'tb', 'aria-label': TX.blockAria }, TX.block));
+    hud.appendChild(el('button', { id: 'p131-sing', class: 'tb', 'aria-label': TX.singAria }, `${TX.sing}<small id="p131-sing-n"></small>`));
+    const tray = el('div', { id: 'p131-tray' });
+    tray.appendChild(el('button', { id: 'p131-wep2', class: 'tb', 'aria-label': TX.weaponAria }, TX.weapon));
+    hud.appendChild(tray);
+    game.insertBefore(left, ui); game.insertBefore(hud, ui);
+    tbtn('#p131-menu', null, openSheet); tbtn('#p131-menu2', null, openSheet);
+    tbtn('#p131-wep', null, swapWeapon); tbtn('#p131-wep2', null, () => { swapWeapon(); closeTray(); });
+    tbtn('#p131-more', null, () => { st.tray = !st.tray; st.trayT = 0; hud.classList.toggle('tray', st.tray); });
+    // Block: held, the guard stays up (js/guard.js turns aside a blow in the first instant and halves it after)
+    tbtn('#p131-block', () => { st.blockHeld = true; guard(); }, null);
+    const bl = $('#p131-block'), off = () => { st.blockHeld = false; };
+    bl.addEventListener('pointerup', off); bl.addEventListener('pointercancel', off); bl.addEventListener('lostpointercapture', off);
+    // Sing: a tap sings the last song again, a long press opens the Song-book
+    const sg = $('#p131-sing');
+    tbtn('#p131-sing', () => { st.singT = performance.now(); st.singHold = false; }, () => { if (!st.singHold) singAgain(); });
+    sg.addEventListener('pointerup', () => { st.singT = 0; }); sg.addEventListener('pointercancel', () => { st.singT = 0; });
+    if (typeof castSong === 'function') { const _cs = castSong; castSong = function (id) { if (typeof id === 'string' && typeof SONGS !== 'undefined' && SONGS[id]) st.lastSong = id; return _cs.apply(this, arguments); }; }
     st.built = true;
     return true;
   }
-
-  // the strips beside the picture: the left one is the stick, the right one turns the view
-  function pad(el, isLeft) {
-    el.addEventListener('pointerdown', (ev) => {
-      if (ev.pointerType === 'mouse') return;
-      ev.preventDefault();
-      try { Audio_.init(); Audio_.resume(); } catch (e) { /* sound comes later */ }
-      if (G.state !== 'play' || !G.touchMode) return;
-      try { el.setPointerCapture(ev.pointerId); } catch (e) { /* fine */ }
-      if (isLeft && TS.stick !== null) return;          // one stick at a time
-      if (!isLeft && TS.lookId !== null) return;
-      touchBegin(ev, canvasPos(ev), isLeft);
-    });
-    el.addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse') touchMove(ev); });
-    const end = (ev) => {
-      if (ev.pointerType === 'mouse') return;
-      if (!isLeft && ev.pointerId === TS.lookId) { TS.lookId = null; return; }   // a rest or a drag here, never a strike
-      touchEnd(ev);
-    };
-    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  function swapWeapon() { if (typeof cycleWeapon === 'function') cycleWeapon(1); }
+  function guard() { try { if (typeof triggerBlock === 'function' && G.state === 'play') triggerBlock(); } catch (e) { /* no guard */ } }
+  function closeTray() { st.tray = false; const h = $('#p131-hud'); if (h) h.classList.remove('tray'); }
+  function songNow() {
+    const known = (G.player && G.player.songs) || [];
+    if (st.lastSong && known.includes(st.lastSong)) return st.lastSong;
+    return known.includes('murmur') ? 'murmur' : known[0] || null;
   }
+  function singAgain() { const id = songNow(); if (id && typeof castSong === 'function') castSong(id); }
+  function openBook() { if (G.state !== 'play' || typeof renderSongs !== 'function') return; G.state = 'panel'; renderSongs(); }
 
   function label(t) { return TX.labels[t] || (t.charAt(0) + t.slice(1).toLowerCase()); }
   function openSheet() {
     if (typeof G === 'undefined' || G.state !== 'play') return;
     const items = (typeof HUD_BTNS !== 'undefined' ? HUD_BTNS : []).filter((b) => b.t !== 'WEAPON');
-    G.state = 'panel';
+    G.state = 'panel'; closeTray();
     const html = `<h2>${TX.title}</h2><button class="dfbtn small close" id="x">${TX.close}</button><div class="p131-sheet">${items.map((b, i) => `<button class="dfbtn" data-p131="${i}">${label(b.t)}</button>`).join('')}</div>`;
     openModal(html, 'p131menu'); st.sheets++; sync(true);
     $('#x').onclick = () => { closeModal(); G.state = 'play'; };
-    document.querySelectorAll('[data-p131]').forEach((el) => {
-      el.onclick = () => {
-        const b = items[+el.dataset.p131]; if (!b) return;
+    document.querySelectorAll('[data-p131]').forEach((b) => {
+      b.onclick = () => {
+        const it = items[+b.dataset.p131]; if (!it) return;
         try { Audio_.sfx.ui(); } catch (e) { /* silent */ }
-        // the bar's buttons were pressed during play; the panel ones open over this sheet, the rest act on the world
-        closeModal(); G.state = 'play'; b.f();
+        closeModal(); G.state = 'play'; it.f();      // as the bar's button did, pressed in play
       };
     });
     xlate($('#modal-panel'));
   }
-
   function xlate(root) { try { if (root && typeof ACCESS !== 'undefined' && ACCESS.locale !== 'en') ACCESS.translateTree(root); } catch (e) { /* English stays */ } }
 
+  // ---- where everything goes
   function measure() {
-    const game = $('#game'); if (!game) return;
-    const r = game.getBoundingClientRect(), W = document.documentElement.clientWidth || window.innerWidth;
-    const room = Math.floor((W - r.width) / 2);
-    let cols = 2, btn = Math.floor((room - 3 * GAP) / 2);
-    if (btn < 40) { cols = 1; btn = room - 2 * GAP; }
-    btn = Math.max(36, Math.min(72, btn, Math.floor((r.height - 8 * GAP) / 6.4)));
-    st.room = room; st.cols = cols; st.btn = btn; st.h = r.height;
-    return room >= MINROOM;
+    const game = $('#game'); if (!game) return null;
+    const r = game.getBoundingClientRect(), W = document.documentElement.clientWidth || window.innerWidth, H = document.documentElement.clientHeight || window.innerHeight;
+    const cw = Math.max(W, H * 320 / 150), ch = cw * 200 / 320, vh = cw * 150 / 320;
+    const left = (W - cw) / 2, top = (H - vh) / 2;
+    return { W, H, gx: r.left, gy: r.top, cw, ch, left, top, wide: W / H >= WIDE,
+      vis: { x0: -left / cw * 320, x1: (W - left) / cw * 320, y0: -top / ch * 200, y1: (H - top) / ch * 200 } };
+  }
+  // the left thumb's places, in screen pixels from the bottom-left corner, for a phone 412 pixels tall: [x, y up, radius]
+  const SPOT = { ring: [84, 86, 62], block: [62, 196, 30], strike: [158, 190, 44], use: [126, 286, 30], sing: [48, 270, 30],
+    menu: [30, 381, 22], more: [30, 327, 22] };
+  const CTX = [[236, 132], [244, 214], [222, 292], [176, 352], [112, 356], [262, 56], [312, 140]];
+  function place(id, spot, u, H) { const e = document.getElementById(id); if (!e) return; const [x, y, r] = spot; e.style.left = Math.round(x * u) + 'px'; e.style.top = Math.round(H - y * u) + 'px'; if (r) { e.style.width = e.style.height = Math.round(2 * r * u) + 'px'; e.style.fontSize = Math.round(r * u * (r > 40 ? 0.42 : 0.5)) + 'px'; } }
+  function adopt() {
+    // the core buttons and any that other modules put in #touchui, moved into the phone's layer (and back when it ends)
+    const hud = $('#p131-hud'), ui = $('#touchui'); if (!hud || !ui) return;
+    for (const b of Array.from(ui.children)) {
+      if (!b.id || !b.classList.contains('tb')) continue;
+      if (!st.homes.has(b.id)) st.homes.set(b.id, true);
+      (b.id === 't-run' || b.id === 't-throw' || b.id === 't-song' ? $('#p131-tray') : hud).appendChild(b);
+    }
+  }
+  function giveBack() {
+    const ui = $('#touchui'); if (!ui) return;
+    for (const id of Array.from(st.homes.keys())) { const b = document.getElementById(id); if (!b) continue; b.style.left = b.style.top = b.style.width = b.style.height = b.style.fontSize = ''; ui.appendChild(b); }
+    st.homes.clear(); st.ctxIds = '';
+  }
+  function arrange() {
+    const g = st.geo; if (!g) return;
+    const u = Math.max(0.8, Math.min(1.5, g.H / 412)); st.u = u;
+    place('p131-ring', SPOT.ring, u, g.H); place('t-atk', SPOT.strike, u, g.H); place('p131-block', SPOT.block, u, g.H);
+    place('t-use', SPOT.use, u, g.H); place('p131-sing', SPOT.sing, u, g.H); place('p131-menu2', SPOT.menu, u, g.H); place('p131-more', SPOT.more, u, g.H);
+    ['t-run', 't-throw', 'p131-wep2', 't-song'].forEach((id, i) => place(id, [86 + i * 54, 327, 22], u, g.H));
+    st.ctxIds = '-'; arrangeCtx();
+  }
+  function arrangeCtx() {
+    if (!st.full || !st.geo) return;
+    const hud = $('#p131-hud'); if (!hud) return;
+    const vis = Array.from(hud.children).filter((b) => b.classList && b.classList.contains('tb') && b.id && !CORE.includes(b.id) && !b.id.startsWith('p131') && !b.hidden);
+    const ids = vis.map((b) => b.id).join(',');
+    if (ids === st.ctxIds) return; st.ctxIds = ids;
+    vis.forEach((b, i) => { const s = CTX[Math.min(i, CTX.length - 1)]; place(b.id, [s[0], s[1], 24], st.u, st.geo.H); });
   }
 
   function layout() {
     if (!build()) return;
-    const game = $('#game'), want = on(), roomy = want && measure();
-    st.side = want && !!roomy; st.over = want && !roomy;
-    game.classList.toggle('p131on', want); game.classList.toggle('p131side', st.side); game.classList.toggle('p131over', st.over);
-    if (st.side) { game.style.setProperty('--p131-room', st.room + 'px'); game.style.setProperty('--p131-gap', GAP + 'px'); game.style.setProperty('--p131-btn-l', st.btn + 'px'); game.style.setProperty('--p131-cols', String(st.cols)); st.fitN = -1; fit(); }
-    const m = $('#p131-menu'); if (m) { if (want) m.setAttribute('data-flourish-target', 'inventory'); else m.removeAttribute('data-flourish-target'); }
+    const game = $('#game'), want = on(), g = want ? measure() : null;
+    const full = !!(want && g && g.wide), over = !!(want && !full);
+    const was = st.full;
+    st.full = full; st.over = over; st.geo = full ? g : null; st.vis = full ? g.vis : null;
+    game.classList.toggle('p131on', want); game.classList.toggle('p131full', full); game.classList.toggle('p131over', over);
+    if (full) {
+      const set = (k, v) => game.style.setProperty(k, (Math.round(v * 100) / 100) + 'px');
+      set('--p131-cx', g.left - g.gx); set('--p131-cy', g.top - g.gy); set('--p131-cw', g.cw); set('--p131-ch', g.ch); set('--p131-vh', g.cw * 150 / 320);
+      set('--p131-sx', -g.gx); set('--p131-sy', -g.gy); set('--p131-sw', g.W); set('--p131-sh', g.H);
+      adopt(); arrange();
+    } else if (was) { giveBack(); closeTray(); }
+    for (const id of ['#p131-menu', '#p131-menu2']) { const m = $(id); if (m) { if (want && (id === '#p131-menu2') === full) m.setAttribute('data-flourish-target', 'inventory'); else m.removeAttribute('data-flourish-target'); } }
     sync(true);
-  }
-
-  // the right strip holds Strike under two columns of buttons; buttons that come and go (Body, Cover, Purse, Hook, Bash,
-  // the fork, the mode) shrink the rest so that all of them fit the strip's height
-  function fit() {
-    if (!st.side) return;
-    let n = 0; const ui = $('#touchui'); if (ui) for (const el of ui.children) if (el.id !== 't-atk' && !el.hidden) n++;
-    if (n === st.fitN) return; st.fitN = n;
-    const rows = Math.ceil((n + (st.cols > 1 ? 1 : 0)) / st.cols), room = (st.h - GAP * (rows + 2)) / (rows + 1.2);
-    const btn = Math.max(30, Math.floor(Math.min(st.btn, room)));
-    $('#game').style.setProperty('--p131-btn', btn + 'px'); st.fitBtn = btn;
   }
 
   // shown only in play, written only when it changes
@@ -159,13 +212,74 @@
     const show = G.state === 'play' && on();
     if (show !== st.shown || force) {
       st.shown = show;
-      for (const id of ['#p131-left', '#p131-pad-l', '#p131-pad-r']) { const el = $(id); if (el) el.classList.toggle('on', show); }
+      for (const id of ['#p131-left', '#p131-hud']) { const e = $(id); if (e) e.classList.toggle('on', show); }
     }
-    if (on() !== (st.side || st.over)) layout();
-    if (show) fit();
+    if (on() !== (st.full || st.over)) layout();
+    if (st.full) {
+      const ui = $('#touchui'); if (ui && ui.querySelector('.tb')) adopt();
+      arrangeCtx();
+      if (st.blockHeld) guard();
+      if (st.singT && !st.singHold && performance.now() - st.singT > 450) { st.singHold = true; st.singT = 0; const s = $('#p131-sing'); if (s) s.classList.remove('held'); openBook(); }
+      const n = $('#p131-sing-n'), id = G.player ? songNow() : null, nm = id && typeof SONGS !== 'undefined' && SONGS[id] ? SONGS[id].name : '';
+      if (n && n.textContent !== nm) { n.textContent = nm; xlate(n); }
+      if (st.tray && show) { st.trayT += 1; if (st.trayT > 60 * 6) closeTray(); }
+    }
+    if (!show) { st.blockHeld = false; if (st.tray) closeTray(); }
     const loc = typeof ACCESS !== 'undefined' ? ACCESS.locale : 'en';
-    if (loc !== st.loc) { st.loc = loc; xlate($('#p131-left')); }
+    if (loc !== st.loc) { st.loc = loc; xlate($('#p131-left')); xlate($('#p131-hud')); }
   }
+
+  // ---- the bar's contents, small, over the top of the full picture (logical 320 x 200 coordinates)
+  function hudOver() {
+    if (!st.full || !st.vis || typeof Engine === 'undefined' || !Engine.ctx || !G.player || G.state === 'title') return;
+    const ctx = Engine.ctx, v = st.vis, p = G.player, top = v.y0 + 3, cx = 160;
+    ctx.save(); ctx.textBaseline = 'middle';
+    // the compass
+    const cw = 96, x0 = cx - cw / 2, h = 9, heading = Engine.cam.dir + Math.PI / 2;
+    ctx.fillStyle = 'rgba(14,10,7,.62)'; ctx.fillRect(x0, top, cw, h); ctx.fillStyle = 'rgba(90,69,48,.9)'; ctx.fillRect(x0, top + h, cw, 1);
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, top, cw, h); ctx.clip(); ctx.font = '7px "Alegreya SC", serif'; ctx.textAlign = 'center';
+    const pts = [['N', 0], ['NE', 0.785], ['E', 1.571], ['SE', 2.356], ['S', 3.142], ['SW', 3.927], ['W', 4.712], ['NW', 5.498]];
+    for (const [lab, a] of pts) { let rel = a - heading; while (rel > Math.PI) rel -= 2 * Math.PI; while (rel < -Math.PI) rel += 2 * Math.PI; if (Math.abs(rel) > 1.6) continue; ctx.fillStyle = lab.length === 1 ? '#d9a441' : '#8a7a68'; ctx.fillText(lab, cx + rel / 1.6 * (cw / 2), top + h / 2 + 0.5); }
+    // the quest marks (js/compass97.js)
+    try {
+      if (typeof COMPASS97 !== 'undefined') for (const m of COMPASS97.seen()) {
+        if (Math.abs(m.rel) > 1.6) continue; const x = cx + m.rel / 1.6 * (cw / 2), y = top + h / 2;
+        ctx.beginPath(); if (m.kind === 'side') ctx.arc(x, y, 1.8, 0, Math.PI * 2); else { ctx.moveTo(x, y - 2.4); ctx.lineTo(x + 2, y); ctx.lineTo(x, y + 2.4); ctx.lineTo(x - 2, y); ctx.closePath(); }
+        ctx.fillStyle = m.kind === 'side' ? '#9fd8ff' : '#ffd24a'; ctx.fill();
+      }
+    } catch (e) { /* marks stay off */ }
+    ctx.restore();
+    ctx.fillStyle = '#fff1c8'; ctx.fillRect(cx, top, 1, h);
+    let line = top + h + 6;
+    // the objective's star (js/objective131.js) and its name
+    try {
+      const m = typeof OBJ131 !== 'undefined' ? OBJ131.drawOn(ctx, x0, top + h / 2, cw, 1.6, 3.6) : null;
+      if (m) { ctx.font = '6px "Alegreya SC", serif'; ctx.textAlign = 'center'; shadowText(ctx, tr(m.label) + ' · ' + (Math.round(m.d) <= 1 ? tr(TX.pace) : tr(TX.paces).replace('{0}', Math.round(m.d))), cx, line, '#fff1c8'); line += 7; }
+    } catch (e) { /* no star */ }
+    // the timers the bar showed
+    ctx.font = '7px "Alegreya SC", serif'; ctx.textAlign = 'center';
+    const clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    if (G.escapeTimer > 0) shadowText(ctx, 'GREENING ' + clock(G.escapeTimer), cx, line, '#7fe060');
+    else if (G.boreHold > 0) shadowText(ctx, 'HOLD ' + clock(G.boreHold), cx, line, '#7fe060');
+    else if (G.rootWard > 0) shadowText(ctx, 'ROOT NOTE', cx, line, '#a9e07a');
+    else if (G.whistleT > 0) shadowText(ctx, 'REED', cx, line, '#a9e07a');
+    // health, stamina, voice and the Narrow at the top right
+    const bw = 44, bx = v.x1 - bw - 5; let by = top;
+    const bars = [[p.hp / p.hpMax, '#b23a2a'], [p.fat / p.fatMax, '#4e8a3a'], [p.voice / p.voiceMax, '#3d6aa8']];
+    if (p.glassed) bars.push([p.glass / 100, '#6fd6e0']);
+    for (const [f, col] of bars) { ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(bx - 0.5, by - 0.5, bw + 1, 3.5); ctx.fillStyle = col; ctx.fillRect(bx, by, Math.round(bw * Math.max(0, Math.min(1, f || 0))), 2.5); by += 4.5; }
+    const nz = Math.max(0, Math.min(1, (G.noise || 0) / 10));
+    ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(bx - 0.5, by - 0.5, bw + 1, 3.5); ctx.fillStyle = G.noise > 7 ? '#e0442a' : G.noise < 1.5 ? '#9aa0b0' : '#d98b2a'; ctx.fillRect(bx, by, Math.round(bw * nz), 2.5);
+    ctx.fillStyle = '#ff6a40'; ctx.fillRect(bx + bw * 0.7, by - 1, 1, 4.5); by += 9;
+    const narrow = G.unwriting ? 'UNWRITING' : G.noise > 7 ? 'TOO LOUD' : G.noise < 1.5 ? (G.map && G.map.siphoned ? 'TOO STILL' : 'STILL') : G.noise > 4.5 ? 'LOUD' : 'THE NARROW';
+    ctx.textAlign = 'right'; ctx.font = '6px "Alegreya SC", serif';
+    shadowText(ctx, narrow, bx + bw, by, G.unwriting ? '#c0c8e0' : G.noise > 7 ? '#ff6a40' : '#d9a441'); by += 7;
+    try { const w = currentWeapon(); ctx.font = '6px "Alegreya", serif'; shadowText(ctx, w.name + (w.ammo ? ' · ' + (p[w.ammo] || 0) : ''), bx + bw, by, '#e8dcc0'); by += 7; } catch (e) { /* no weapon line */ }
+    try { shadowText(ctx, DAYS[G.day % 8] + ' · ' + timeName(), bx + bw, by, '#c8b898'); } catch (e) { /* no clock */ }
+    ctx.restore();
+  }
+  function shadowText(ctx, t, x, y, col) { ctx.fillStyle = 'rgba(0,0,0,.85)'; ctx.fillText(t, x + 0.6, y + 0.6); ctx.fillStyle = col; ctx.fillText(t, x, y); }
+  function tr(s) { try { if (typeof STORY_I18N !== 'undefined' && STORY_I18N.translate) { const o = STORY_I18N.translate(s); if (typeof o === 'string' && o) return o; if (o && typeof o.t === 'string') return o.t; } } catch (e) { /* English */ } return s; }
 
   function controlsRow() {
     const grid = document.querySelector('#modal-panel .ctl-grid'); if (!grid || $('#c-p131')) return;
@@ -179,11 +293,15 @@
     if (typeof window.controlsTick === 'function') { const _ct = window.controlsTick; window.controlsTick = function () { const r = _ct.apply(this, arguments); try { sync(false); } catch (e) { /* the old controls carry on */ } return r; }; }
     if (typeof window.setTouchMode === 'function') { const _tm = window.setTouchMode; window.setTouchMode = function () { const r = _tm.apply(this, arguments); try { layout(); } catch (e) { /* as before */ } return r; }; }
     if (typeof window.renderControls === 'function') { const _rc = window.renderControls; window.renderControls = function () { const r = _rc.apply(this, arguments); try { controlsRow(); } catch (e) { /* the panel stays as it was */ } return r; }; }
+    if (typeof window.drawHUD === 'function') { const _dh = window.drawHUD; window.drawHUD = function () { const r = _dh.apply(this, arguments); try { hudOver(); } catch (e) { /* the bar is below the screen; the rest still plays */ } return r; }; }
+    // the stick is drawn where the thumb is: js/game.js places it in the 320 x 200 frame of #game, which the full picture
+    // no longer matches, so it is put back under the thumb here
+    if (typeof window.stickShow === 'function') { const _ss = window.stickShow; window.stickShow = function (x, y) { const r = _ss.apply(this, arguments); try { if (st.full) { const v = $('#view').getBoundingClientRect(), gr = $('#game').getBoundingClientRect(), s = $('#t-stick').style; s.left = ((v.left + x / 320 * v.width - gr.left) / gr.width * 100) + '%'; s.top = ((v.top + y / 200 * v.height - gr.top) / gr.height * 100) + '%'; } } catch (e) { /* where it was */ } return r; }; }
     window.addEventListener('resize', () => { try { layout(); } catch (e) { /* next frame */ } });
     window.addEventListener('orientationchange', () => setTimeout(() => { try { layout(); } catch (e) { /* next frame */ } }, 250));
     layout();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 
-  window.PHONE131 = { TX, on, wanted, setWanted, layout, fit, openSheet, label, state: st, side: () => st.side, over: () => st.over };
+  window.PHONE131 = { TX, on, wanted, setWanted, layout, openSheet, label, songNow, singAgain, hudOver, refresh: () => { st.ctxIds = '-'; arrangeCtx(); }, state: st, full: () => st.full, over: () => st.over, vis: () => st.vis };
 })();

@@ -3,8 +3,26 @@ Weapon	Arme
 Open the menu: character, inventory, songs, log, map, rest, names, help and saving	Ouvrir le menu : personnage, inventaire, chants, journal, carte, repos, noms, aide et sauvegarde
 Change to the next weapon	Passer à l'arme suivante
 Phone layout	Disposition pour téléphone
-the buttons beside the picture, and one Menu button in place of the buttons on the bar	les boutons à côté de l'image, et un seul bouton Menu à la place des boutons de la barre
+the picture fills the screen, the buttons under the left thumb, and one Menu button in place of the buttons on the bar	l'image remplit l'écran, les boutons sous le pouce gauche, et un seul bouton Menu à la place des boutons de la barre
 Character	Personnage
 Map	Carte
 Names	Noms
 Save and options	Sauvegarde et options
+Block	Parer
+Sing	Chanter
+Songs	Chants
+Hold to keep your guard up	Maintenez pour garder la garde haute
+Tap to sing the last song again; hold to open the Song-book	Touchez pour rechanter le dernier chant ; maintenez pour ouvrir le livre de chants
+More: run, throw, weapon and the Song-book	Plus : courir, lancer, arme et livre de chants
+{0} paces	{0} pas
+1 pace	1 pas
+Old Harrow, at the North Gate	Le vieux Harrow, à la Porte Nord
+Lyra Ashgrove, Cooper's Row	Lyra Ashgrove, rue des Tonneliers
+Old Harrow: the North Gate	Le vieux Harrow : la Porte Nord
+Kaelen Vance's hut	La cabane de Kaelen Vance
+The coil, in Depot Three	La bobine, au Dépôt Trois
+Kaelen, with the coil	Kaelen, avec la bobine
+The shaft gate to the Root-vault	La grille du puits vers le caveau de la Racine
+The Siphon Casing	Le carter de siphon
+The North Gate: the Kestrel's line	La Porte Nord : la corde du Kestrel
+Your objective, {0}, is {1}, about {2} paces.	Votre objectif, {0}, est {1}, à environ {2} pas.

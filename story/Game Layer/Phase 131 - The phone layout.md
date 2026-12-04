@@ -1,49 +1,78 @@
-# Phase 131: the phone layout (3 Dec 2026)
+# Phase 131: the phone layout, the objective on the compass, and Old Harrow's back (3 Dec 2026)
 
 **The owner, 3 Dec 2026, 5:44 pm:** "What can we do about the UI for mobile devices? The section that starts with char and ends with weapon needs some work so that I can play on my phone without touching anything important or covering my phone screen." Earlier the same day: "when you send screenshots send them in the cinematic setting". He plays on a Moto G Power (2026), held sideways, and is building an APK of the game for it.
 
-No lore is touched. This is the game's own screen furniture.
+**A first version** put the touch buttons in the dark strips the picture left at each side. **The owner, 6:26 pm:** "I do not like the black strips on the side it must be a full screen game. Just put the strike, use, block, murmer or sing where its easily reachable with my left thumb. anything else that is not immediately necessary can be a smaller section that expands when clicked on. What is the best format used by mobile game developers maybe that's the route to look in. Also side note old harrow has 3 arms. Also I want current objectives to show up on the compass. one more thing how do I leave oakhaven?" Asked how the thumbs should share the work, he chose **"Stick left, actions above it"** (the walking stick bottom left, Strike and the rest in an arc just above it, the right thumb only turns the view), and for Block, **"Add a real Block"**.
 
-## What was wrong
+No lore is touched by the layout. The objective's star follows the main road of Book One as the game already tells it.
 
-On a phone held sideways the picture keeps its own shape (8 by 5), so a Moto G's long screen leaves a dark strip about 2 cm wide at each side. The touch buttons (Strike, Use, Run, Throw, Songs) sat on the picture instead of in those strips. The bar's eleven buttons (CHAR, INV, SONG, LOG, MAP, REST, NAMES, HELP, MURMUR, SAVE, WEAPON) sat where the left thumb rests, and any touch on one opened its panel at once. Strike sat on top of the compass.
+## What mobile games do (the research, briefly)
 
-![Before](../../screenshots/p131-before.jpg)
+The platform guides (Apple's game-controls guidance, Android's) and the large mobile titles (Diablo Immortal, Call of Duty Mobile, Fortnite) agree: the picture fills the screen and the controls sit on it, half see-through; a floating stick under one thumb; one large attack button with three or four smaller ones in an arc around it; only five or six controls showing at once, the rest appearing when they apply or kept behind a small button; and, in the larger games, a layout the player can drag about and mirror. Call of Duty Mobile's "left-side fire button" puts the attack where the left thumb can reach it while it walks, which is what the owner chose.
 
 ## What was built
 
-`js/phone131.js` (loaded just before `js/mast123.js`), a few lines in `js/game.js`, `test/phone131.test.js` (41 checks), `tools/i18n/p131-phone.tsv`.
+`js/phone131.js` and `js/objective131.js` (loaded just before `js/mast123.js`), a few lines in `js/game.js`, one line each in `js/paintfolk76.js` and `js/people25.js`, `test/phone131.test.js`, `tools/i18n/p131-phone.tsv`.
 
-With the touch controls on and the new switch on (Options, Controls, "Phone layout", on by default):
+With the touch controls on and Options, Controls, "Phone layout" on (the default):
 
-- **The bar's eleven buttons give way to two.** They are not drawn and do not answer a touch. **Menu** opens a sheet of ten large buttons that do what the bar's did: Character, Inventory, Song-book, Logbook, Map, Rest, Names, How to play, Murmur, Save and options. **Weapon** changes to the next weapon in one tap, for a fight. Things picked up now fly to the Menu button, where the inventory lives.
-- **The bar is safe to touch.** A thumb on its left half is the stick, on its right half turns the view, as the picture above it does.
-- **On a phone held sideways the controls move into the dark strips.** The left strip: Menu and Weapon at the top, and the stick everywhere below them (a faint ring shows where the thumb goes). The right strip: Strike across the bottom, Use above it on the right, Run, Throw and Songs, and above them the buttons that come and go (Body, Cover, Purse, Hook, Bash, the fork, Mode). When many show at once they all shrink to fit. A drag anywhere in the right strip turns the view; a tap there does nothing, so a resting thumb never strikes. Nothing sits on the picture.
-- **On a tablet** there are no strips: the buttons stay over the picture as before, and Menu and Weapon sit at its top right.
-- **Switched off**, the game is exactly as it was, and the choice is kept between visits (`localStorage` key `octave-phone131`). With a mouse nothing changes.
+**On a phone held sideways** (a screen at least 1.75 times as wide as it is tall):
+- **The picture fills the screen.** The view above the stone bar is 320 by 150, almost a phone's own shape (2.13 to 1; the Moto G is 2.22 to 1), so it is scaled to cover the screen and the bar falls below it. On the Moto G about 8 pixels are trimmed at the top and 9 at the bottom. All the picture's layers (the CPU view, both GPU layers, the HUD layer, the Cinematic preset's veil) get the same box, so the 3D view and everything drawn over it line up, and touches land where they did.
+- **What the bar showed comes back small over the top of the picture:** the compass across the top middle, with the quest marks and the objective's star and its name under it; the Greening and Hold timers under that; health, stamina, voice (and glass, when it is in you) and the Narrow as thin bars at the top right, with the Narrow's word, the weapon and its shot, the day and the hour.
+- **The left thumb.** The stick floats wherever the thumb lands on the left of the screen (a faint ring shows its home at the bottom left). Above it, in an arc: **Strike** (the largest; tap to thrust, swipe to slash, as before), **Block** (hold it: the guard stays up), **Use**, and **Sing** (a tap sings the last song again, the Murmur at first, and the button names it; a long press opens the Song-book). The buttons that come and go (Body, Purse, Cover, Hook, Bash, Mode, the fork) appear beside the arc only when they apply.
+- **Top left:** **Menu**, a sheet of ten large buttons for what the bar's buttons did (Character, Inventory, Song-book, Logbook, Map, Rest, Names, How to play, Murmur, Save and options), and **+**, a small tray that opens with Run, Throw, Weapon and the Song-book and closes after a choice or six seconds.
+- **The right thumb** turns the view anywhere on the right; a tap there uses or strikes, as before.
 
-Cut-scenes hide Menu and Weapon as they hide the other buttons, and all of them are away while a panel is open.
+**On a tablet** a picture cut to the screen's shape would lose a third of its width, so the buttons stay over the letterboxed picture as before; the bar's eleven buttons give way to Menu and Weapon at the picture's top right, and a touch on the bar steers or looks.
 
-| The owner's phone, 3D view | Every button that can come at once |
+**Switched off**, the game is exactly as it was, and the choice is kept between visits (`localStorage` key `octave-phone131`). With a mouse nothing changes.
+
+**Block.** The game already had a guard, which I missed when I told the owner it had none: F raises it (`triggerBlock()`, made to work by `js/guard.js` in Phase 10). For the first instant a blow is turned aside; after that it is halved, or cut to a third with a shield; crossbow bolts, traps, falls and Songs are never blocked. The touch Block button raises the same guard and, while held, keeps raising it. No new rule was needed.
+
+## The objective on the compass
+
+`js/objective131.js` follows the main road of Book One from the story's own flags and puts one star on the compass for the next step: a white star with a gold rim, larger than the quest diamonds. When the place is on another map the star is on the door that leads there.
+
+| Step | The star | Until |
+|---|---|---|
+| 1 | Old Harrow, at the North Gate | you have met him |
+| 2 | Lyra Ashgrove, Cooper's Row (the door of her house) | she has asked you to find Kaelen |
+| 3 | Old Harrow: the North Gate | he has unbarred it |
+| 4 | Kaelen Vance's hut | you have met him |
+| 5 | The coil, in Depot Three (the quarry) | you carry it |
+| 6 | Kaelen, with the coil | he has given you the pass |
+| 7 | The shaft gate to the Root-vault | Hearthday's Rite has begun |
+| 8 | The Siphon Casing | the bit has snapped |
+| 9 | The North Gate: the Kestrel's line | Part Two ends |
+
+After that the compass keeps its quest-giver marks as before; no star is invented for later steps. Options "Map Objective Markers" off hides the star with the other marks. On a computer the star is on the bar's compass.
+
+**How to leave Oakhaven** (the owner's question): go to Lyra Ashgrove (Cooper's Row, the green door, south side of the square); she asks you to find Kaelen Vance; then talk to Old Harrow at the North Gate, who unbars it on her word. The star now leads the way.
+
+## Old Harrow's three arms
+
+From the front Old Harrow is his painting. From behind he was drawn by the "moving paintings" (`js/paintfolk76.js`), which rig any painting it is given by eye. On Harrow it found no arms: his lantern hand, his staff hand and his belt knot are one dark mass at his waist, so all three were carried round to his back and showed through the cloak as three arms. `js/people25.js` already had a rig made for him by hand, with the lantern and the staff on their own arms; he now keeps that one (added to the moving paintings' "never" list). Its back is now painted as cloak from side to side, where before only a strip down the middle was. The white point on his hood, seen from every side, is not part of this. No automated check was found that tells his old back from the new one reliably (the lumps were the cloak's own colours), so this was checked by eye, in the pictures below.
+
+| Before, from behind | After, from behind | After, from the side |
+|---|---|---|
+| ![Before](../../screenshots/p131-harrow-before.jpg) | ![After](../../screenshots/p131-harrow-after.jpg) | ![Side](../../screenshots/p131-harrow-side.jpg) |
+
+## Pictures (Cinematic preset, the Moto G's size, 915 by 412 CSS pixels)
+
+| Before | After, Classic view | After, 3D view |
+|---|---|---|
+| ![Before](../../screenshots/p131-before.jpg) | ![Classic](../../screenshots/p131-phone.jpg) | ![3D](../../screenshots/p131-phone-3d.jpg) |
+
+| The "+" tray open, and Body beside the arc | The Menu sheet |
 |---|---|
-| ![3D view](../../screenshots/p131-phone-3d.jpg) | ![All buttons](../../screenshots/p131-phone-all-buttons.jpg) |
-
-| The Menu sheet | A tablet |
-|---|---|
-| ![Menu](../../screenshots/p131-menu.jpg) | ![Tablet](../../screenshots/p131-tablet.jpg) |
-
-All pictures on the Cinematic preset, at the Moto G's size (915 by 412 CSS pixels) and a 1024 by 768 tablet.
-
-## Sizes
-
-On the Moto G each strip is 127 CSS pixels (about 2.2 cm). The buttons are 54 pixels (about 9 mm), Strike 114 by 65. With all eleven right-hand buttons showing they shrink to about 44.
+| ![Tray](../../screenshots/p131-phone-tray.jpg) | ![Menu](../../screenshots/p131-menu.jpg) |
 
 ## Decisions that are the owner's
 
-- **The empty stone where the bar's buttons were.** It is left plain. It could hold larger health, stamina and voice bars, or their names.
-- **Which buttons belong in which strip.** Menu and Weapon on the left (the left thumb is free between steps), everything that acts on the world on the right.
-- **Whether a tap in the right strip should Use or Strike** as a tap on the picture does. It does nothing now, so a resting thumb is safe.
+- **The button positions.** Chosen for the Moto G held sideways with the left thumb working; the bigger mobile games let the player drag them. An Edit-layout screen is the natural next piece if these are not right.
+- **Whether a tap on the right should still Use or Strike.** It does, as before.
+- **Later objectives.** The star covers Book One's main road to the end of Part Two; the later parts could be added the same way.
 
 ## Checks run
 
-`phone131` 41 of 41; the suites that touch the touch controls, the bar or the panels: `touchlink36`, `frames`, `playtools`, `flourish11`, `arms12`, `rigging12`, `origins`, `motion10`, `needs`, `hardcore`, `law`, `roads15`, `weather`, `travel`, `story-i18n`, `pwa18` (results in the pull request).
+`phone131` (all its checks, on the Moto G's size, a tablet and a computer), and the suites that touch the touch controls, the bar, the compass, the moving paintings and the panels (results in the pull request).
