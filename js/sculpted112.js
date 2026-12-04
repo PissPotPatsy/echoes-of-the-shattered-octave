@@ -154,7 +154,22 @@ const SCULPTED112 = (() => {
     fist: { f: [[90, 117, 72, 2, -7], [92, 118, 72, 0.5, -2.5], [94, 118, 70, -2, 3], [96, 116, 68, -4, 8]], t: { z: [-0.83, -0.05, 0.55], zs: [[-0.83, -0.05, 0.55], [-0.6, -0.15, -0.78], [-0.12, 0.3, -0.95]], pts: [[-3.75, 4.7, -2.7], [-3.0, 6.9, -5.0], [-0.35, 7.5, -5.25]] } },
     grip: { f: [[80, 100, 60, -4], [82, 102, 60, -1], [84, 102, 60, 3], [86, 100, 58, 6]], t: { z: [-0.89, -0.27, 0.36], zs: [[-0.89, -0.27, 0.36], [-0.6, -0.2, -0.77], [-0.2, 0.25, -0.95]], pts: [[-3.75, 4.9, -2.5], [-3.2, 7.3, -4.7], [-0.9, 8.3, -5.4]] } },
     open: { f: [[6, 8, 5, -9], [4, 6, 4, -2], [6, 8, 5, 5], [9, 10, 6, 12]], t: { d: [-0.72, 0.64, -0.26], z: [-0.55, -0.15, 0.82], f: [10, 12] } },
+    pinch: { f: [[46, 50, 20, -4], [50, 64, 36, 2], [60, 74, 42, 6], [70, 80, 46, 11]], t: null },
+    pinchReady: { f: null, t: null },
   };
+  // (4 Dec) the pinch (PIXELHANDS110's, to the same angles): the thumb's tip set against the pad of the index finger's
+  // last joint, its nail turned away from it. C: where finger and thumb meet, the hand's anchor
+  const PINCH_G = (() => {
+    const P = POSE.pinch, fd = FING[0], fr = fingerChain(fd, P.f[0]), dz = fr[2].Z, padN = mul(dz, -1);
+    const rD = fd.r[2] * 0.85 * 0.76;
+    const pad = add(add(fr[2].o, mul(sub(fr[3].o, fr[2].o), 0.72)), mul(padN, rD));
+    const tt = add(pad, mul(padN, 0.72));
+    P.t = { z: [-0.85, -0.1, 0.5], zs: [[-0.85, -0.1, 0.5], [-0.6, -0.5, 0.6], norm(add(padN, [-0.35, 0, 0]))], pts: [[-4.2, 5.5, -2.6], [-4.1, 8.0, -4.4], tt] };
+    // ready to pinch: the thumb held a finger's breadth off the pad (as PIXELHANDS110's)
+    const away = add(mul(padN, 2.5), [-0.8, 0, 0.2]), R = POSE.pinchReady;
+    R.f = P.f; R.t = { z: P.t.z, zs: P.t.zs, pts: [add(P.t.pts[0], mul(away, 0.2)), add(P.t.pts[1], mul(away, 0.6)), add(tt, away)] };
+    return add(pad, mul(sub(tt, pad), 0.15));
+  })();
   // the sword's grip in the right hand's frame: its middle, and its turn about the hand's z so that it lies along the
   // knuckles' line (the index's knuckle higher than the little finger's)
   const GRIP_G = [0.3, 8.0, -2.55], GRIP_ROT = -7.8, GRIP_R = 1.37;
@@ -891,9 +906,9 @@ void main(){ vec4 c=texture2D(u_tex, v_uv); if (c.a < 0.5) discard; gl_FragColor
     let E = CACHE.get(key); if (E) return E;
     if (v < 2 && built > 0) return null;
     built++;
-    const pose = h.curl === 'grip' ? 'grip' : h.curl === 'open' ? 'open' : 'fist';
+    const pose = h.curl === 'grip' ? 'grip' : h.curl === 'open' ? 'open' : h.curl === 'pinch' ? 'pinch' : h.curl === 'pinchReady' ? 'pinchReady' : 'fist';
     const fAng = v < 2 ? POSE.open.f.map((a, k) => a.map((x, i) => lerp(x, REST[k][i], SPREAD[v]))) : null;
-    const f0 = handFrame([0, 0, 0], h.Y, h.Z, h.left), anchor = pose === 'grip' ? GRIP_G : PALM;
+    const f0 = handFrame([0, 0, 0], h.Y, h.Z, h.left), anchor = pose === 'grip' ? GRIP_G : pose === 'pinch' || pose === 'pinchReady' ? PINCH_G : PALM;
     const fr = F(mul(rotv(f0, anchor), -1), f0.X, f0.Y, f0.Z);
     const sc = newScene();
     buildHand(sc, { frame: fr, pose, wrap: pose === 'grip', mat: M.mat, sleeve: M.sleeve, arm: norm(h.arm), f: fAng, climb: !!climb });

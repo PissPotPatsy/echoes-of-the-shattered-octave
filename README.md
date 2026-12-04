@@ -606,6 +606,12 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 ![Phase 124g: six more faces](screenshots/p124g-faces.jpg)
 
+**Kaelen's pinch (Phase 133).** In Kaelen's boots at the needle the two plain fists are gone. His right hand holds the needle at its eye between finger and thumb, the copper wire falling from it; his glass hand waits at her throat with the thumb held off the finger, and when you hold Use the glass thumb closes ("caught a pinch of skin ... with the glass thumb", Book One). Both the pixel hands and the sculpted hands of the 3D view have the pinch.
+
+| Before | Ready (the glass thumb off) | Pinching (Use held) | Sculpted hands, 3D view |
+|---|---|---|---|
+| ![Before](screenshots/p133-before.jpg) | ![Ready](screenshots/p133-pinch-ready.jpg) | ![Pinching](screenshots/p133-pinch-held.jpg) | ![Sculpted](screenshots/p133-pinch-sculpted.jpg) |
+
 **The title's flight (Phase 132).** Behind the title a slow flight over six of the game's places now plays, made by the game itself on the Cinematic preset: the Deep Grove, Whisper-Grove's Sunken Court, Port Cantabile at sunset, Oakhaven at dusk, Kaelen's hut outside the Hedge, and the moon over the Hedge. It is silent, loops, stops the moment the title goes, and fills the screen on a phone held sideways. Options, "The title's flight" turns it off (it is off in the Original preset).
 
 | Whisper-Grove | Port Cantabile at sunset | Oakhaven at dusk |

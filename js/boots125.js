@@ -214,7 +214,7 @@ const BOOTS125 = (function () {
   const MOMENTS = { needle: 1, hold: 2, bolts: 3, rope: 4, names: 5, coda: 6 };
   const BIT = { needle: 1, hold: 2, bolts: 4, rope: 8, names: 16, coda: 32 };
   const S = { at: null, part: 1, beat: null, bi: -1, t: 0, clock: 0, home: null, anchor: null, opts: null, def: null, card: false, wait: false, slips: {}, auto: {}, log: [], input: { use: false, song: false }, press: 0, held: 0, weapon: null, x: {} };
-  const stats = { props: 0, slips: 0, rest: 0, fist: 0 };
+  const stats = { props: 0, slips: 0, rest: 0, fist: 0, pinch: 0, ready: 0 };
   const active = () => S.at;
   // whose boots, for the HUD's name line (js/game.js drawHUD): the hero's own name as the book writes it, or null
   const hudName = () => { try { const h = S.at && S.def && HEROES[S.def.hero]; return (h && h.name) || null; } catch (e) { return null; } };
@@ -606,11 +606,42 @@ const BOOTS125 = (function () {
   // ================================================================ the hands, the props, the tremor (behind GFX.heroHands)
   const lookFor = (own) => { if (!S.at || !handsOn() || !S.def) return null; return heroLook(own, S.def.hero); };
   try { if (typeof GEARLOOK21 === 'object' && GEARLOOK21.setLookHook) GEARLOOK21.setLookHook((own) => lookFor(own)); } catch (e) { warnOnce('look hook', e); }
-  const lowered = () => !!S.at && handsOn() && !!S.def && (S.def.pose === 'stool' || S.def.pose === 'none' || S.def.pose === 'lid' || (S.def.pose === 'rail' && S.weapon !== 'axe'));
   const propNow = () => { if (!S.at || !handsOn() || S.bi < 0) return null; const b = defBeats()[S.bi]; if (S.at === 'names' && atLedger()) return 'ledger'; return (b && b.prop) || null; };
+  // (4 Dec) Kaelen at the needle: the needle held in a pinch of his right hand (finger and thumb together), and his glass
+  // hand at her throat, "thumb along the line of the muscle" (MS 3076), until it catches "a pinch of skin ... with the
+  // glass thumb" (MS 3086). Only with hands that can pinch (pixel or sculpted). [PROPOSED] which hand holds the needle:
+  // the book has the glass hand pinch, so the needle is in the right.
+  const NEEDLE_R = [196, 52], NEEDLE_L = [154, 54];   // view pixels; y up from the view's foot
+  const pinchHands = () => { try { return (typeof PIXELHANDS110 === 'object' && !!PIXELHANDS110.pinchHand && PIXELHANDS110.on()) || (typeof SCULPTED112 === 'object' && !!SCULPTED112 && SCULPTED112.on()); } catch (e) { return false; } };
+  const atNeedle = () => S.at === 'needle' && propNow() === 'needle' && pinchHands();
+  // the glass hand: ready at her throat, the thumb held off the finger, until the pinch is taken (the player holds Use);
+  // pinching while the needle goes through; ready again once the blood comes
+  const glassPinch = () => S.beat === 'needle' || (S.beat === 'pinch' && (S.input.use || S.held > 0));
+  const lowered = () => !!S.at && handsOn() && !!S.def && (S.def.pose === 'stool' || S.def.pose === 'none' || S.def.pose === 'lid' || (S.def.pose === 'rail' && S.weapon !== 'axe') || atNeedle());
   // the two fists, through the climbing hands of js/fp-hands.js (pixel or sculpted), set on the stool's edges or the rail
+  function needleHands(ctx) {
+    const VH = typeof VIEW_H === 'number' ? VIEW_H : 150;
+    const pinch = (i, x, y, ready) => {
+      let ok = false;
+      try { ok = typeof BODY21 === 'object' && !!BODY21.sculptPinch && !!BODY21.sculptPinch(ctx, i, x, y, ready); } catch (e) { ok = false; }
+      if (!ok) try { ok = typeof PIXELHANDS110 === 'object' && !!PIXELHANDS110.pinchHand && !!PIXELHANDS110.pinchHand(ctx, i, x, y, ready); } catch (e) { ok = false; }
+      if (ok) stats[ready ? 'ready' : 'pinch']++;
+      return ok;
+    };
+    let drew = pinch(0, NEEDLE_L[0], VH - NEEDLE_L[1], !glassPinch());
+    drew = pinch(1, NEEDLE_R[0], VH - NEEDLE_R[1], false) || drew;
+    try { if (typeof BODY21 === 'object' && BODY21.sculptClimbEnd) BODY21.sculptClimbEnd(ctx); } catch (e) { /* none */ }
+    if (drew) stats.props++;
+  }
   function extraHands(ctx) {
     if (!S.at || !handsOn() || !S.def || S.bi < 0) return;
+    if (atNeedle()) {
+      // (the forearms run on down out of the view: they stop at its foot, and do not cross the bar under it)
+      const vw = typeof VW === 'number' ? VW : 320, VH = typeof VIEW_H === 'number' ? VIEW_H : 150;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, vw, VH); ctx.clip();
+      try { needleHands(ctx); } finally { ctx.restore(); }
+      return;
+    }
     const pose = S.def.pose === 'rail' && S.weapon === 'axe' ? null : S.def.pose;
     if (pose !== 'stool' && pose !== 'rail' && pose !== 'lid') return;
     const VH = typeof VIEW_H === 'number' ? VIEW_H : 150, y = pose === 'rail' ? VH - 44 : VH - 34;
@@ -639,7 +670,13 @@ const BOOTS125 = (function () {
   function drawProp(ctx, which, jx, jy) {
     const VH = typeof VIEW_H === 'number' ? VIEW_H : 150;
     ctx.save(); ctx.translate(jx, jy);
-    if (which === 'needle') {   // the long silver needle curved like a new moon, and the copper wire after it (MS 3040)
+    if (which === 'needle' && atNeedle()) {
+      // (4 Dec) the needle held at its eye in the right hand's pinch, its point toward the glass hand; the copper wire
+      // falls from the eye over the back of the hand
+      const ex = NEEDLE_R[0], ey = VH - NEEDLE_R[1], tx = NEEDLE_L[0] + 6, ty = VH - NEEDLE_L[1] - 1;
+      for (let i = 0; i < 34; i++) { const a = i / 33, x = ex + (tx - ex) * a, y = ey + (ty - ey) * a - Math.sin(a * Math.PI) * 5; px(ctx, i % 6 === 0 ? '#eef3f6' : '#b8c2c8', x, y, i > 29 ? 1 : 2, 1); }
+      for (let i = 0; i < 22; i++) { const x = ex + 2 + i * 1.3, y = ey + 1 + i * 0.6 + i * i * 0.035 + (hash(i * 7) - 0.5); px(ctx, i % 3 ? '#b8743c' : '#d9925a', x, y, 1, 1); }
+    } else if (which === 'needle') {   // the long silver needle curved like a new moon, and the copper wire after it (MS 3040)
       for (let i = 0; i < 26; i++) { const a = i / 25, x = 176 + a * 34, y = VH - 58 - Math.sin(a * Math.PI) * 9; px(ctx, i % 5 === 0 ? '#e8eef2' : '#b8c2c8', x, y, 2, 1); }
       for (let i = 0; i < 30; i++) { const x = 210 + i * 1.6, y = VH - 58 + i * 0.9 + (hash(i * 7) - 0.5); px(ctx, i % 3 ? '#b8743c' : '#d9925a', x, y, 1, 1); }
     } else if (which === 'key') {   // the tuning key (MS 3092)
@@ -821,6 +858,6 @@ const BOOTS125 = (function () {
   };
   const FIFTH = (() => { try { return RITE43.FIFTH; } catch (e) { return []; } })();
 
-  return { TX, TEXTS, CAPS, CALLING, HEROES, FLAGS, MOMENTS, S, stats, FIFTH, coda, can, active, hudName, enter, exit, input, reset, slip, tick, callingLines, voiceIds, validate, migrateCoda, heroLook, handsOn, lookDeg, FLAG, ROW };
+  return { TX, TEXTS, CAPS, CALLING, HEROES, FLAGS, MOMENTS, S, stats, lowered, NEEDLE_R, NEEDLE_L, FIFTH, coda, can, active, hudName, enter, exit, input, reset, slip, tick, callingLines, voiceIds, validate, migrateCoda, heroLook, handsOn, lookDeg, FLAG, ROW };
 })();
 if (typeof window !== 'undefined') window.BOOTS125 = BOOTS125;

@@ -153,6 +153,13 @@ function verbatim(t, lines) {
       // 5: the pinch held too long
       out.toPinch = T.beat('pinch');
       out.hint = T.heard(/Hold to pinch\. Let go to drive the needle\./);
+      // 5c (4 Dec): the needle in a pinch of the right hand; the glass thumb held ready, then pinching (MS 3076, 3086)
+      { const st = BOOTS125.stats, was = GFX.heroHands; GFX.heroHands = true;
+        st.pinch = 0; st.ready = 0; st.fist = 0; render(); out.pinchFlat = [st.pinch, st.ready, st.fist];
+        BOOTS125.input('use', true); T.step(1, 0.05);
+        st.pinch = 0; st.ready = 0; st.fist = 0; render(); out.pinchHeld = [st.pinch, st.ready, st.fist];
+        out.pinchLow = !!(typeof FPHANDS === 'object' && FPHANDS.st) && BOOTS125.lowered() === true;
+        GFX.heroHands = was; }
       BOOTS125.input('use', true); T.step(40, 0.05);
       const e1 = T.last(); out.slip1 = !!e1 && /An Echo/.test(e1.t) && /That is not how it went\./.test(e1.b) && /slow would look wrong/.test(e1.b) && T.grey();
       BOOTS125.input('use', false); T.press(0);
@@ -187,6 +194,7 @@ function verbatim(t, lines) {
     check(missN.length === 0 && needle.fortunate && needle.stage4 && needle.back && !needle.fuse, '4. the captions are MS 3044-3110 (missing ' + missN.join(',') + '); "I. Am. Fortunate."; Crane comes down and goes back up; stage 4; nothing of the fuse here');
     check(!!needle.sees && needle.sees.length === 0, '4. no card or message has Crane seeing (' + (needle.sees || []).join(' | ') + ')');
     check(needle.toPinch && needle.hint && needle.slip1 && needle.again && needle.pinched, '5. holding the pinch two seconds is a grey slip, "slow would look wrong"; after "Again" the same beat, r43 still 3');
+    check(String(needle.pinchFlat) === '1,1,0' && String(needle.pinchHeld) === '2,0,0' && needle.pinchLow, '5c. the needle held in a pinch of the right hand; the glass thumb held off the finger, then pinching while Use is held (MS 3076, 3086); no fist (' + needle.pinchFlat + ' / ' + needle.pinchHeld + ', lowered ' + needle.pinchLow + ')');
     check(needle.toPegs && needle.toLook && needle.crouched && needle.slip2 && needle.slip3 && needle.plays && needle.done, '5. a move while Crane crouches a foot away is a slip, "Kaelen did not move."; after two slips the beat plays itself');
     check(needle.callingAfter && needle.slips >= 3 && needle.holdCard, '12. the Glass-Hand\'s line after the needle; p125b_slips counted; the Hold card follows');
 
