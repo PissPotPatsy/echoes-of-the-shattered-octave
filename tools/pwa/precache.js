@@ -11,7 +11,7 @@
 //         the stylesheets name (fonts), and the runtime folders img/, fonts/, locales/ (portraits, paintings,
 //         translations). Installed with the service worker; the install fails (and the old version keeps running)
 //         if any of it cannot be fetched.
-// MEDIA = music/ and voices/ (about 53 MB of MP3). Not fetched at install: cached the first time the game plays
+// MEDIA = music/, voices/ and video/ (the MP3s, and the title's flight since Phase 132). Not fetched at install: cached the first time the game plays
 //         them, or all at once from Options > "Download the audio for offline play".
 // BUILD = a hash over CORE contents and the MEDIA names and sizes. Any change gives sw.js new bytes, which is what
 //         makes a browser install the new version.
@@ -27,7 +27,7 @@ const BEGIN = '// <precache:begin>', END = '// <precache:end>';
 // What counts as a runtime file in each folder. Anything else (READMEs, licence texts, build scripts, scripts' json,
 // .keep) is development material and is not served from the offline cache.
 const CORE_DIRS = { img: /\.(jpg|jpeg|png|webp|svg)$/i, fonts: /\.(woff2?|ttf|otf)$/i, locales: /\.json$/i, css: /\.css$/i, js: /\.js$/i, 'assets/icons': /\.(png|svg)$/i };
-const MEDIA_DIRS = { music: /\.(mp3|ogg|m4a|wav)$/i, voices: /\.(mp3|ogg|m4a|wav)$/i };
+const MEDIA_DIRS = { music: /\.(mp3|ogg|m4a|wav)$/i, voices: /\.(mp3|ogg|m4a|wav)$/i, video: /\.(webm|mp4)$/i };
 const ROOT_FILES = ['manifest.webmanifest'];
 const STAGE_EXTRA = [/^fonts\/OFL-.*\.txt$/, /^\.nojekyll$/];
 

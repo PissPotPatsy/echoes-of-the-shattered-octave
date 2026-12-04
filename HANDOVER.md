@@ -63,6 +63,7 @@ The Project lives on claude.ai and does not depend on the GitHub account.
 2. **Done 2 Dec (Phase 130):** ~~The mail-cart and its carter~~ on the Greenroot road (Book One manuscript l. 2622). The carter must not be Davin Hale (he is in the Boar on Hearthday and dead by the clerk's ledger, l. 1496, 1622).
 3. **Done 2 Dec (Phase 130):** ~~Abel Sedge's errand~~: turves for a charcoal clamp (l. 604, 608). Kaelen's scene is not touched.
 3a. **Done 3 Dec (Phase 131):** ~~the phone layout~~ (the picture full screen on a phone, the stick left, Strike, Block, Use and Sing at the bottom right, Menu and a "+" tray), the objective's star on the compass (Book One to the Kestrel's line), Old Harrow's back. Record: `story/Game Layer/Phase 131 - The phone layout.md`. Next, if asked: a screen to drag the buttons about; the star for the later parts.
+3b. **Done 3 Dec (Phase 132):** ~~the title's flight~~, a forty-three-second flight over six places behind the title, made by the game itself. Record: `story/Game Layer/Phase 132 - The title's flight.md`. To add a place: a line in `tools/title/shots.json`, then `tools/title/flyover.js` and `tools/title/compose.py`.
 4. **Kaelen's pinch for the needle.**
 5. **The faces.** 29 people have a portrait of their own; 234 entries still borrow one. Next: Godwin Pettigrew the lamplighter again (his first picture came out ten years too young and is not in the game), then the night-hummers, Bastien Corvo, Abel Sedge, Mother Hurst. The list is `tools/faces/PROMPTS.tsv`. **Type the list's ages as written**: it words people older on purpose because the tool paints young. The free allowance is about eight pictures a day.
 
@@ -77,7 +78,7 @@ The Project lives on claude.ai and does not depend on the GitHub account.
 **Only a person can do these**
 
 - Play it on the owner's phone and laptop: the 3D view's speed, and whether the sights are too faint on a phone.
-- "Play together" with his brother, two devices on a real network.
+- "Play together" with his brother, two devices on a real network (two phones should work: the hosting phone runs the world and must keep its screen on).
 - A full playthrough in English and French for feel, pacing, loudness and difficulty.
 
 ## 4. Waiting on the owner's word

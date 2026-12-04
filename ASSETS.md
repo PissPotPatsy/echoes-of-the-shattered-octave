@@ -164,6 +164,15 @@ None of these has a recorded author, tool or licence in the repository. How they
 
 Total 65 files, about 1549 KB.
 
+## Video (video/)
+
+The title's flight (Phase 132, `js/titlefly132.js`): rendered from the game itself, the 3D view on the Cinematic preset with the camera steered through six of its own places (`tools/title/flyover.js` renders the frames from `tools/title/shots.json`; `tools/title/compose.py` crossfades and encodes them). No outside footage, music or art. 43 seconds, 960 by 450, 30 frames a second, silent.
+
+| File | Size | Format | Status |
+|---|---|---|---|
+| `flyover.webm` | 5.2 MB | VP9 | own capture |
+| `flyover.mp4` | 3.9 MB | H.264 (for browsers without VP9) | own capture |
+
 ## Embedded art (js/assets.js)
 
 One 2.4 MB JavaScript file of base64 PNGs: `tex` (19 wall and floor textures), `spr` (193 sprites for creatures, people and props), `fp` (11 first-person weapons) and `meta` (110 entries for directional views and similar). Author, tool and licence **not recorded: unverified**. Side and back views, flinches, death poses and similar variants are derived from these sprites at run time.
