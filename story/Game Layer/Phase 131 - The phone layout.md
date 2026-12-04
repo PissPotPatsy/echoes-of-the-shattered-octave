@@ -18,7 +18,7 @@ With the touch controls on and Options, Controls, "Phone layout" on (the default
 
 **On a phone held sideways** (a screen at least 1.75 times as wide as it is tall):
 - **The picture fills the screen.** The view above the stone bar is 320 by 150, almost a phone's own shape (2.13 to 1; the Moto G is 2.22 to 1), so it is scaled to cover the screen and the bar falls below it. On the Moto G about 8 pixels are trimmed at the top and 9 at the bottom. All the picture's layers (the CPU view, both GPU layers, the HUD layer, the Cinematic preset's veil) get the same box, so the 3D view and everything drawn over it line up, and touches land where they did.
-- **What the bar showed comes back small over the top of the picture:** the compass across the top middle, with the quest marks and the objective's star and its name under it; the Greening and Hold timers under that; health, stamina, voice (and glass, when it is in you) and the Narrow as thin bars at the top right, with the Narrow's word, the weapon and its shot, the day and the hour.
+- **What the bar showed comes back small over the top of the picture:** the compass across the top middle, with the quest marks and the objective's star and its name under it; the Greening and Hold timers under that; health, stamina, voice (and glass, when it is in you) and the Narrow as thin bars at the top right, with the Narrow's word under them.
 - **The thumbs.** The stick floats wherever the left thumb lands on the left of the screen (a faint ring shows its home at the bottom left). At the bottom right, in an arc under the right thumb (**the owner, 7:14 pm: "move the buttons from the left to the right side please"**; they had been in an arc above the stick, as he first chose): **Strike** (the largest; tap to thrust, swipe to slash, as before), **Block** (hold it: the guard stays up), **Use**, and **Sing** (a tap sings the last song again, the Murmur at first, and the button names it; a long press opens the Song-book). The buttons that come and go (Body, Purse, Cover, Hook, Bash, Mode, the fork) appear beside the arc only when they apply. The weapon and the day sit small at the left of the compass.
 - **Top left:** **Menu**, a sheet of ten large buttons for what the bar's buttons did (Character, Inventory, Song-book, Logbook, Map, Rest, Names, How to play, Murmur, Save and options), and **+**, a small tray that opens with Run, Throw, Weapon and the Song-book and closes after a choice or six seconds.
 - **The right thumb** also turns the view anywhere on the right that is not a button; a tap there uses or strikes, as before.
@@ -69,7 +69,7 @@ From the front Old Harrow is his painting. From behind he was drawn by the "movi
 
 ## Decisions that are the owner's
 
-- **The button positions.** Chosen for the Moto G held sideways with the left thumb working; the bigger mobile games let the player drag them. An Edit-layout screen is the natural next piece if these are not right.
+- **The button positions.** Chosen for the Moto G held sideways: the stick under the left thumb, the fight buttons under the right (the owner moved them there); the bigger mobile games let the player drag them. An Edit-layout screen is the natural next piece if these are not right.
 - **Whether a tap on the right should still Use or Strike.** It does, as before.
 - **Later objectives.** The star covers Book One's main road to the end of Part Two; the later parts could be added the same way.
 
