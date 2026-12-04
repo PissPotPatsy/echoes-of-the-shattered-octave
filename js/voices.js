@@ -480,7 +480,7 @@ const VOICES = (() => {
       ['Voice build tools', 'kokoro-onnx (MIT), onnxruntime (MIT), pedalboard (GPL-3.0) and ffmpeg, used offline by tools/voices/build.py; none ships with the game', 'Their own licences; not bundled', []],
     ] },
     { title: 'Contributors', rows: [
-      ['Project owner', 'The GitHub account named in the README\'s Pages link (dribblejerp-klunkdunker)', 'Design, story and direction: stated by the project, not verifiable from the repository', []],
+      ['Project owner', 'The GitHub account named in the README\'s Pages link (pisspotpatsy)', 'Design, story and direction: stated by the project, not verifiable from the repository', []],
       ['Code', 'Git history (at the time of the audit): 93 commits by "Claude", 1 by "Codebuff"; co-author trailers name Claude Opus 5.5, Claude Sonnet 5.5 and Codebuff', 'AI-assisted; see CREDITS.md', []],
     ] },
   ];

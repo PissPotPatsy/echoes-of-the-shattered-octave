@@ -5,12 +5,12 @@
 A first-person dark-fantasy RPG for the browser, made in the style of *The Elder Scrolls II: Daggerfall* and built on the *Echoes of the Shattered Octave* series bible.
 
 <p align="center">
-  <a href="https://dribblejerp-klunkdunker.github.io/echoes-of-the-shattered-octave/"><img src="screenshots/readme/btn-play.png" alt="Play in your browser" height="64"></a>
+  <a href="https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/"><img src="screenshots/readme/btn-play.png" alt="Play in your browser" height="64"></a>
   &nbsp;
-  <a href="https://dribblejerp-klunkdunker.github.io/echoes-of-the-shattered-octave/?touch=1"><img src="screenshots/readme/btn-phone.png" alt="Play on your phone" height="64"></a>
+  <a href="https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/?touch=1"><img src="screenshots/readme/btn-phone.png" alt="Play on your phone" height="64"></a>
 </p>
 
-<p align="center"><a href="https://dribblejerp-klunkdunker.github.io/echoes-of-the-shattered-octave/">dribblejerp-klunkdunker.github.io/echoes-of-the-shattered-octave/</a> · on a phone: <a href="https://dribblejerp-klunkdunker.github.io/echoes-of-the-shattered-octave/?touch=1">the same link with <code>?touch=1</code></a></p>
+<p align="center"><a href="https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/">pisspotpatsy.github.io/echoes-of-the-shattered-octave/</a> · on a phone: <a href="https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/?touch=1">the same link with <code>?touch=1</code></a></p>
 
 The game is published from `main` to GitHub Pages on every merge, so the link is always the current build. It installs as an app, keeps working offline, and "Play together" on the title screen lets a second player join from a phone.
 
@@ -58,11 +58,11 @@ To play together, both players press **Play together** on the title screen: one 
 <table>
 <tr>
 <td width="62%"><img src="screenshots/readme/phone.gif" alt="The game on a phone held sideways: a thumb stick on the left, Songs, Run, Throw, Use and Strike on the right"></td>
-<td width="38%" align="center"><a href="https://dribblejerp-klunkdunker.github.io/echoes-of-the-shattered-octave/?touch=1"><img src="screenshots/readme/qr-card.png" alt="QR code for the phone link" width="220"></a></td>
+<td width="38%" align="center"><a href="https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/?touch=1"><img src="screenshots/readme/qr-card.png" alt="QR code for the phone link" width="220"></a></td>
 </tr>
 </table>
 
-1. Open **[the phone link](https://dribblejerp-klunkdunker.github.io/echoes-of-the-shattered-octave/?touch=1)** on your phone, or scan the code above. The touch controls are there from the first frame.
+1. Open **[the phone link](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/?touch=1)** on your phone, or scan the code above. The touch controls are there from the first frame.
 2. Hold the phone sideways. Held upright, the game says so in the black band under the view.
 3. Left thumb: the stick moves you. Right thumb: drag to look, tap to use or strike. Songs, Run, Throw, Use and Strike sit on the right.
 4. To keep it, use your browser's *Add to Home Screen*. It then opens like an app, without the browser's bars, and plays offline.
@@ -71,7 +71,7 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 ## New in this build: moving paintings, buildings with real shape, and the long road
 
-*This is the work of pull request #119 (Phases 75 to 79). The play buttons at the top of this page open the game GitHub publishes from `main`, so they carry all of this from the moment that pull request is merged: **[play in your browser](https://dribblejerp-klunkdunker.github.io/echoes-of-the-shattered-octave/)** · **[play on your phone](https://dribblejerp-klunkdunker.github.io/echoes-of-the-shattered-octave/?touch=1)**.*
+*This is the work of pull request #119 (Phases 75 to 79). The play buttons at the top of this page open the game GitHub publishes from `main`, so they carry all of this from the moment that pull request is merged: **[play in your browser](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/)** · **[play on your phone](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/?touch=1)**.*
 
 **Everyone moves.** Every person and creature keeps their painting and now walks, talks and strikes with real limbs.
 
@@ -1015,7 +1015,7 @@ The game's fonts are bundled in `fonts/`, so captures render in the intended typ
 
 ### Host it on GitHub Pages
 
-Go to **Settings → Pages** and set **Source** to "GitHub Actions". The workflow in `.github/workflows/pages.yml` publishes the game on every push to `main` (it checks the offline file list first; after changing game files, run `node tools/pwa/precache.js`). This repository is published at [dribblejerp-klunkdunker.github.io/echoes-of-the-shattered-octave](https://dribblejerp-klunkdunker.github.io/echoes-of-the-shattered-octave/).
+Go to **Settings → Pages** and set **Source** to "GitHub Actions". The workflow in `.github/workflows/pages.yml` publishes the game on every push to `main` (it checks the offline file list first; after changing game files, run `node tools/pwa/precache.js`). This repository is published at [pisspotpatsy.github.io/echoes-of-the-shattered-octave](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/).
 
 ## Controls
 

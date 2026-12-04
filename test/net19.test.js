@@ -155,7 +155,7 @@ const until = (page, fn, arg, ms) => page.waitForFunction(fn, arg, { timeout: ms
       o.bomb = [z.length, await tryU('OCT1.' + btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), 'a')];
       // QR: pinned matrices (verified while writing against an independent encoder and a decoder) and structure
       const h = (q) => { let x = 2166136261; for (const row of q.modules) for (const m of row) x = Math.imul(x ^ (m ? 1 : 0), 16777619) >>> 0; return q.version + ':' + q.mask + ':' + x.toString(16); };
-      o.qr = [h(NET19.QR.encode('http://127.0.0.1:4051/#join=ABC-DEF', 'M')), h(NET19.QR.encode('https://dribblejerp-klunkdunker.github.io/echoes-of-the-shattered-octave/#join=KRT-4MW', 'M')), h(NET19.QR.encode('HELLO', 'L')), NET19.QR.encode('x'.repeat(400), 'M')];
+      o.qr = [h(NET19.QR.encode('http://127.0.0.1:4051/#join=ABC-DEF', 'M')), h(NET19.QR.encode('https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/#join=KRT-4MW', 'M')), h(NET19.QR.encode('HELLO', 'L')), NET19.QR.encode('x'.repeat(400), 'M')];
       return o;
     });
     ok(JSON.stringify(pure.codes) === JSON.stringify(['KRT4MW', 'KRT4MW', 'KRT4MW', '', '', '', '', '']) && pure.rand, 'join codes: case/space/dash/link forgiven; wrong length, characters outside the alphabet, markup and junk refused; random codes valid ' + JSON.stringify(pure.codes));
@@ -167,7 +167,7 @@ const until = (page, fn, arg, ms) => page.waitForFunction(fn, arg, { timeout: ms
       ok(pure.rto > 0 && pure.rto <= 15000, 'a reconnect attempt that never settles is given up after reconnectTimeoutMs (' + pure.rto + ' ms)');
     }
     ok(JSON.stringify(pure.man) === JSON.stringify(['ok', 'bad-code', 'bad-code', 'bad-code', 'bad-code', 'bad-code', 'bad-code']) && pure.bomb[0] < 16384 && pure.bomb[1] === 'bad-code', 'manual codes: kind checked, size cap, prefix, SDP shape, extra keys, truncation, and a deflate bomb (' + pure.bomb[0] + ' B -> 2 MB) refused ' + JSON.stringify(pure.man));
-    const QR_GOLD = ['3:1:9003c04f', '6:3:9d4fd8b5', '1:0:45b76c15'];
+    const QR_GOLD = ['3:1:9003c04f', '5:4:91d58cad', '1:0:45b76c15'];
     console.log('  qr hashes ' + JSON.stringify(pure.qr.slice(0, 3)));
     ok(JSON.stringify(pure.qr.slice(0, 3)) === JSON.stringify(QR_GOLD) && pure.qr[3] === null, 'QR encoder: pinned matrices for a local link, the GitHub Pages link and HELLO/L; too long -> null');
 
