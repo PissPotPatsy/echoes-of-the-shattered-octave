@@ -76,3 +76,12 @@ From the front Old Harrow is his painting. From behind he was drawn by the "movi
 ## Checks run
 
 `phone131` (all its checks, on the Moto G's size, a tablet and a computer), and the suites that touch the touch controls, the bar, the compass, the moving paintings and the panels (results in the pull request).
+
+
+## Added 5 Dec 2026: the Lantern and the Pony in the tray
+
+The owner: "yes add the buttons to the phones tray". A check of every keyboard key against the touch controls found two things a phone could not do:
+- light the lantern (the U key);
+- get up on the pony or down off her (the X key). Tapping her gets you up, but nothing got you down.
+
+The "+" tray now holds Run, Throw, Weapon, Songs, **Lantern** and **Pony**, each closing the tray after use (`screenshots/p131-tray-lantern-pony.jpg`). The test is `test/phone131.test.js`. Every other key either has a button already or belongs to a panel or minigame with its own on-screen buttons.

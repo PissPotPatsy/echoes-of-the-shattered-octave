@@ -2473,6 +2473,9 @@ Record: `story/Game Layer/Phase 124d - Faces of their own, the next six.md` (eve
 Record: `story/Game Layer/Optimisation of 29 Nov 2026.md`. The owner: "run a deep game wide optimization. It barely runs on my laptop and my phone". No lore is touched. **Built:** a repeatable speed measurement (`tools/dev/speed.js`); the moving paintings paint a new picture only for someone in view, two a frame at most, and fewer for far-off figures; a slow frame steps the world in thirtieths of a second instead of sixtieths (the same seconds pass); the townsfolk's routines, the gear's set count and the collision check stop walking or listing everything; the mood faces are made when a person is first spoken to. About twice the frames a second on a slowed machine, and a fifth off the load.
 - **The one change to how the game runs:** on a frame slower than a twenty-fourth of a second the world's steps are twice as long and half as many. Quick frames are untouched.
 
+#### The phone's tray: the Lantern and the Pony (built, 5 Dec)
+The owner: "yes add the buttons to the phones tray". No lore is touched. The phone layout's "+" tray gains Lantern and Pony, the two actions that had only keys (U and X). Record: `story/Game Layer/Phase 131 - The phone layout.md`, the 5 Dec addition.
+
 #### Rulings of 5 December 2026: every keeper's gear, and the balance rule
 Record: `story/Game Layer/Rulings of 5 Dec 2026.md`.
 - Every built keeper, and the Reach's four road keepers, will leave a pair chosen by calling, from its own land's lore (prototypes in Phase 114f, approved as drawn).

@@ -120,6 +120,15 @@ const overlap = (a, b) => a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.
       const w1 = await page.evaluate(() => ({ w: G.player.weapon, tray: document.querySelector('#p131-hud').classList.contains('tray') }));
       check(wb.n < 2 || w1.w === (wb.w0 + 1) % wb.n, 'Weapon in the tray changes the weapon (' + wb.w0 + ' -> ' + w1.w + ')');
       check(!w1.tray, 'and the tray closes');
+      // (5 Dec, the owner: "yes add the buttons to the phones tray") the Lantern and the Pony, which had only keys
+      await tap(page, '#p131-more', 21);
+      const T2 = await rects(page, ['#p131-lamp', '#p131-pony']), vw = await page.evaluate(() => innerWidth);
+      check(T2.length === 2 && T2.every((b) => b.x >= 0 && b.x + b.w <= vw), 'the tray also holds the Lantern and the Pony, on the screen');
+      const l0 = await page.evaluate(() => !!UPG.lantern);
+      await tap(page, '#p131-lamp', 22);
+      const l1 = await page.evaluate(() => ({ lit: !!UPG.lantern, tray: document.querySelector('#p131-hud').classList.contains('tray') }));
+      check(l1.lit === !l0 && !l1.tray, 'Lantern lights or douses the lantern, and the tray closes');
+      await page.evaluate(() => { UPG.lantern = false; });
       // the Menu sheet
       await tap(page, '#p131-menu2', 18);
       const sh = await page.evaluate(() => ({ panel: G.openPanel, labels: Array.from(document.querySelectorAll('#modal-panel [data-p131]')).map((b) => b.textContent) }));
