@@ -896,6 +896,8 @@ const Engine = (() => {
           const base = (smooth && smooth[ci]) ? gAt(CX + tIn * rdx, CY + tIn * rdy, cx, cy) : (heightMap ? heightMap[ci] : 0);
           capZ = null;
           if (c && c.door) {
+            // (Phase 137) the ceiling steps down into the doorway: its face, seen from below, whatever the door is doing
+            if (ceilCol) { const cF = cAt(pci), cN = cAt(ci); if (cN < cF - 0.02) clip = riser(x, rdx, rdy, tIn, cN, cF, wallX, side, edgeTex, -1e9, null, clip); }
             const d = doors[ci]; const openAmt = d ? d.open : 0;
             if (openAmt < 0.98) {
               let tD, frac, hit = true, dSide = side;
@@ -907,10 +909,11 @@ const Engine = (() => {
               if (hit && frac >= openAmt) {
                 clip = riser(x, rdx, rdy, tIn, zOut, base, wallX, side, sideOf(cx, cy), -1e9, null, clip);
                 clip = surf(x, rdx, rdy, tIn, base, tD, base, texOfFloor(cx, cy), clip);
+                if (ceilCol) csurf(x, rdx, rdy, tIn, tD, cAt(ci), ceilTexOf(ci), clip);   // (Phase 137) the doorway's own ceiling, to the leaf
                 const dTex = textures[c.tex] || stoneTex;
                 clip = riser(x, rdx, rdy, tD, base, base + 1, frac - openAmt, dSide, dTex, base, dTex, clip, ci);
-                // a lintel over the door, up to the ceiling of a tall room
-                const wTopF = ceilCol ? cAt(pci) : wallTop0;
+                // a lintel over the door, up to the ceiling of a tall room (Phase 137: of the doorway itself)
+                const wTopF = ceilCol ? cAt(ci) : wallTop0;
                 if (wTopF > base + 1) clip = riser(x, rdx, rdy, tD, base + 1, wTopF, frac - openAmt, dSide, stoneTex, base + 1, stoneTex, clip);
                 if (tD < nearest) nearest = tD;
                 // past a closed door: only taller things beyond can still show

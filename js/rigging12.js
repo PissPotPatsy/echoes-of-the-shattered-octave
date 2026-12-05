@@ -251,7 +251,7 @@ const RIGGING = (function () {
     if (k === 'chand') {
       if (e._p12r.fall) return;                        // mid-fall: the animation owns the entity
       if (hasBit('p12r_ch', i, 8)) { e.sprite = 'p12r_wreck'; e.scale = 0.42; e.yOff = 0; e.lightCol = null; e.glow = 0; e.label = 'The wreck of a chandelier. The room is darker for it.'; }
-      else { const z = (G.map && G.map.ceilAt) ? G.map.ceilAt(Math.floor(e.x), Math.floor(e.y)) : ((G.map && G.map.ceilZ) || 1), tall = z > 1.6, drop = e._p12r.drop; e.sprite = tall ? 'p12r_chandt' : 'p12r_chand'; e.scale = z - drop; e.yOff = -drop; e.lightCol = [58, 38, 12]; e.label = 'A chandelier hangs on a rusted chain that creaks when nobody touches it. A shot or a clean cut would bring it down.'; }
+      else { const z = (G.map && G.map.ceilAt) ? G.map.ceilAt(Math.floor(e.x), Math.floor(e.y)) : ((G.map && G.map.ceilZ) || 1), tall = z > 1.6, drop = e._p12r.drop = tall ? 1.35 : 0.55; e.sprite = tall ? 'p12r_chandt' : 'p12r_chand'; e.scale = z - drop; e.yOff = -drop; e.lightCol = [58, 38, 12]; e.label = 'A chandelier hangs on a rusted chain that creaks when nobody touches it. A shot or a clean cut would bring it down.'; }
     } else if (k === 'scaff') {
       if (e._p12r.fall) return;
       if (hasBit('p12r_sc', i, 8)) { e.sprite = 'p12r_scrap'; e.scale = 0.5; e.label = 'What is left of a scaffold.'; }
