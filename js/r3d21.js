@@ -768,8 +768,14 @@ vec4 r3dLandmarks(float az, float te) {
     const decOf = (ci) => { const n = decals && decals[ci]; return n && Engine.textures[n] ? worldTex(n) : -1; };
     const wTop0 = wallTop0(m);
     const tex = (name) => { const L = worldTex(name); return L < 0 ? worldTex('t_stone') : L; };
+    // (Phase 137) rooms with their own ceiling heights (map.ceilH; 0 = the map's ceilZ). A wall reaches the tallest
+    // ceiling beside it: from a lower room the excess is above that room's ceiling, hidden by it, as the CPU's walk
+    // stops each wall at the ceiling of the room it is seen from.
+    const CH = (m.ceil && m.ceilH) || null;
+    const ceilOf = (cx, cy) => { if (!CH || cx < 0 || cy < 0 || cx >= W || cy >= H) return wTop0; const v = CH[cy * W + cx]; return v > 0 ? v : wTop0; };
+    const blockCeil = (cx, cy) => { let z = 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x2 = cx + dx, y2 = cy + dy; if (x2 < 0 || y2 < 0 || x2 >= W || y2 >= H || isBlock(grid[y2 * W + x2])) continue; const v = ceilOf(x2, y2); if (v > z) z = v; } return z || wTop0; };
     // surface height of a cell at fractional (fx, fy): blocks their top, open cells their ground
-    const blockTop = (c, cx, cy, fx, fy) => relief ? (c.top != null ? c.top : Math.max(cellGround(m, cx, cy, fx, fy) + 1, wTop0)) : (c.top != null ? c.top : 1);
+    const blockTop = (c, cx, cy, fx, fy) => relief ? (c.top != null ? c.top : Math.max(cellGround(m, cx, cy, fx, fy) + 1, CH ? blockCeil(cx, cy) : wTop0)) : (c.top != null ? c.top : 1);
     const surfAt = (cx, cy, fx, fy) => {
       const c = grid[cy * W + cx];
       if (isBlock(c)) return blockTop(c, cx, cy, fx, fy);
@@ -931,10 +937,12 @@ vec4 r3dLandmarks(float az, float te) {
       const ci = cy * W + cx, c = grid[ci];
       if (!c || !c.door || !relief) continue;
       const base = cellGround(m, cx, cy, 0.5, 0.5), or = doorOrient(m, cx, cy);
-      if (wTop0 > base + 1) {
+      if ((CH ? Math.max(ceilOf(cx - 1, cy), ceilOf(cx + 1, cy), ceilOf(cx, cy - 1), ceilOf(cx, cy + 1)) : wTop0) > base + 1) {
         const L = tex('t_stone');
         for (const p of doorPlanes(or)) for (const sgn of [1, -1]) {
           const nx = p === 'x' ? sgn : 0, ny = p === 'y' ? sgn : 0;
+          // (Phase 137) each face of the lintel reaches the ceiling of the room it faces
+          const wTop0 = CH ? ceilOf(cx + nx, cy + ny) : wallTop0(m); if (!(wTop0 > base + 1)) continue;
           const x0 = p === 'x' ? cx + 0.5 : cx, y0 = p === 'x' ? cy : cy + 0.5, x1 = p === 'x' ? cx + 0.5 : cx + 1, y1 = p === 'x' ? cy + 1 : cy + 0.5;
           const flip = (p === 'x' && sgn < 0) || (p === 'y' && sgn > 0);
           const u0 = flip ? 1 : 0, u1 = flip ? 0 : 1, side = p === 'y' ? 0.8 : 1;
@@ -944,12 +952,26 @@ vec4 r3dLandmarks(float az, float te) {
         }
       }
     }
-    // ---- ceilings (interiors): one plane at ceilZ over every cell a full wall does not fill
+    // ---- ceilings (interiors): one plane at ceilZ over every cell a full wall does not fill (each at its own height
+    // where rooms differ, Phase 137, with the face of each step down seen from the taller room)
     if (m.ceil && Engine.textures[m.ceil]) {
-      const cz = m.ceilZ || 1;
       const cl = m.ceilCells, ctl = m.ceilTextures;
+      if (CH) {
+        const edge = (m.ceilEdgeTex && Engine.textures[m.ceilEdgeTex]) ? m.ceilEdgeTex : 't_stone';
+        for (let cy = 0; cy < H; cy++) for (let cx = 0; cx < W; cx++) {
+          if (isBlock(grid[cy * W + cx])) continue;
+          const zA = ceilOf(cx, cy);
+          for (let k = 0; k < 4; k++) {
+            const nx2 = cx + DIRS[k][0], ny2 = cy + DIRS[k][1];
+            if (nx2 < 0 || ny2 < 0 || nx2 >= W || ny2 >= H || isBlock(grid[ny2 * W + nx2])) continue;
+            const zN = ceilOf(nx2, ny2);
+            if (zN < zA - 0.02) pushFace(nx2, ny2, k ^ 1, zN, zN, zA, zA, edge, -1, zA, zA);
+          }
+        }
+      }
       for (let cy = 0; cy < H; cy++) for (let cx = 0; cx < W; cx++) {
         const ci = cy * W + cx, c = grid[ci];
+        const cz = CH ? ceilOf(cx, cy) : (m.ceilZ || 1);
         if (isBlock(c) && blockTop(c, cx, cy, 0.5, 0.5) >= cz - 1e-4 && c.top == null) continue;
         let name = m.ceil;
         if (cl && ctl) { const idx = cl[ci]; if (idx && ctl[idx] && Engine.textures[ctl[idx]]) name = ctl[idx]; }
@@ -1122,7 +1144,7 @@ vec4 r3dLandmarks(float az, float te) {
   }
   function arrSig(a) { if (!a) return 0; let h = 0x811c9dc5 | 0; for (let i = 0; i < a.length; i++) { const v = a[i]; h = Math.imul(h ^ (typeof v === 'number' ? (v * 4096) | 0 : hs(v)), 16777619) | 0; } return h; }
   function objSig(o) { if (!o) return 0; let h = 7; for (const k in o) h = Math.imul(h ^ ((+k) | 0) ^ hs(o[k]), 16777619) | 0; return h; }
-  const refs = (m) => [m.cells, m.lvls, m.verts, m.smooth, m.floorCells, m.ceilCells, m.decals, m.sideTex, m.floorTextures, m.ceilTextures, m.ceil, m.floor, m.ceilZ, m.relief];
+  const refs = (m) => [m.cells, m.lvls, m.verts, m.smooth, m.floorCells, m.ceilCells, m.ceilH, m.decals, m.sideTex, m.floorTextures, m.ceilTextures, m.ceil, m.floor, m.ceilZ, m.relief];
   let lastRefs = [], lastCellSig = 0, lastArrSig = 0, arrT = 0;
   function needRebuild(m) {
     if (mesh.dirty || mesh.map !== m || !mesh.vao) return true;

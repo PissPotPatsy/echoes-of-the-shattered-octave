@@ -832,7 +832,7 @@ void main() {
           const r = 0.12 + 0.34 * k, a = 0.8 * (1 - k * 0.8) * 0.65;
           pushParticle(false, e.x, e.y, z, 0, r, r, 2, 0, 150 / 255, 126 / 255, 96 / 255, a, 0.38 * (1 - 0.5 * k), 2);
         } else if (g.style === 'ceiling') {
-          const top = mapNow && mapNow.ceilZ ? mapNow.ceilZ : (mapNow && mapNow.ceil ? 1 : 2);
+          const top = mapNow && mapNow.ceilH && mapNow.ceil && mapNow.ceilAt ? mapNow.ceilAt(Math.floor(e.x), Math.floor(e.y)) : (mapNow && mapNow.ceilZ ? mapNow.ceilZ : (mapNow && mapNow.ceil ? 1 : 2));   // (Phase 137: the room's own ceiling)
           const lo = g.t < CFG.markT ? groundAt(e.x, e.y) + 0.95 * (1 - (g.t / CFG.markT) * 0.35) : groundAt(e.x, e.y) + (e.scale || 1);
           const sway = reduce ? 0 : Math.sin(g.t * 5) * 0.01;
           pushParticle(false, e.x + sway, e.y, (top + lo) / 2, 0, 0.008, Math.max(0.01, (top - lo) / 2), 1, 0, 205 / 255, 200 / 255, 220 / 255, 0.6, 0, true);

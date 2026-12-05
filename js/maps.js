@@ -95,6 +95,11 @@ class GameMap {
   isBlocked(x, y) { if (this.isSolidCell(x, y)) return true; return !!(this.floorCells && x >= 0 && y >= 0 && x < this.w && y < this.h && this.floorCells[y * this.w + x] === 2); }
   // --- elevation ---------------------------------------------------------
   ensureLvls() { if (!this.lvls) this.lvls = new Float32Array(this.w * this.h); return this.lvls; }
+  // --- ceilings that change height room to room (Phase 137) ------------------
+  // map.ceilH holds a cell's own ceiling height (absolute, as ceilZ); 0 means the map's own ceilZ. Null on every map
+  // that has one ceiling height throughout, so those keep the renderers' old paths, pixel for pixel.
+  ceilAt(x, y) { const z0 = this.ceilZ || 1; if (!this.ceilH || x < 0 || y < 0 || x >= this.w || y >= this.h) return z0; const v = this.ceilH[y * this.w + x]; return v > 0 ? v : z0; }
+  setCeil(x0, y0, x1, y1, z) { if (!this.ceilH) this.ceilH = new Float32Array(this.w * this.h); for (let y = Math.max(0, y0); y <= Math.min(this.h - 1, y1); y++) for (let x = Math.max(0, x0); x <= Math.min(this.w - 1, x1); x++) this.ceilH[y * this.w + x] = z; return this; }
   lvlAt(x, y) { return this.groundAt(x, y); }
   // The height of the ground at a world point: sloped cells blend their four
   // corners, every other cell is flat at its own level.
