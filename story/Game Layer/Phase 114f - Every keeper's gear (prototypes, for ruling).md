@@ -32,3 +32,5 @@ Each keeper's own leaving goes to the calling it suits best, marked "already lef
 1. Keep, change or swap any piece.
 2. Some green pieces are not the keeper's own leaving but pieces of the place's existing set: the Winchman's Cap, the Brake-Lever, the Bearer's Cowl, the Pilgrim's Sandals and Robe, and the Scavenger's Blacks. For those callings the pair would hold nothing new. Should those be new pieces instead?
 3. The Reach's four road keepers (the Hiss, the Briar Queen, the Hollow Dog, the Sunk Bell) are keepers too, of the roads. Should they also leave pairs?
+
+**Answered, 5 Dec:** "1 yes. 2 no. 3 yes": the pieces as drawn; the reused set pieces stay; the road keepers too. And: "although these weapons are good they cannot be the best ones in the game by a long shot". Every number on these sheets will be brought under the limits in `Rulings of 5 Dec 2026.md` when built; the Stray's Bell-Plate, drawn at armour 12, will be 7.

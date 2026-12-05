@@ -18,6 +18,10 @@
 // damagePlayer, drownedShriek, beginLockpick, updateNarrow); js/lighting.js asks poleLit(), js/redoubt114.js asks burstMul().
 // Nothing is drawn by chance into the world, no entity is added to any map, and nothing here runs until a piece is held.
 // Flags (small ints): p114g_e (the Edge's pair given: 1), p114g_r (the Redoubt's pair given: 1).
+// THE OWNER'S RULE (5 Dec 2026): "although these weapons are good they cannot be the best ones in the game by a long shot".
+// So no keeper's weapon does more than 16 damage a second on average (mean damage over speed; the game's best do 25 to 38),
+// no body armour is above 7 (the best is 13), and no other piece above 2 (3 for a helm or a shield; the best are 5).
+// Each piece's worth is its one gift, not its numbers. test/gear114d.test.js holds every piece to this.
 'use strict';
 
 const GEAR114D = (function () {
@@ -30,12 +34,12 @@ const GEAR114D = (function () {
     mitten: S('Lead Mitten'), mittenDesc: S('A Lead Brother\'s mitten, hammered and pressed to the shape of a hand, as their masks are pressed to the face. Worn over the glass hand, the tideline climbs a third slower.'),
     jar: S('The Listening-Jar'), jarDesc: S('A grey clay jar, lined with lead, that the reliefs press to the rock to listen for the wells. A Cantor knows the other use: pressed to the hollow of the throat. Hum through it and the note goes out of you and comes back. While you hold it your Songs cost a third less Voice.'),
     hood: S('A Lead Brother\'s Hood'), hoodDesc: S('Tall, grey, and hung with a sheet of hammered lead with no holes in it. Your Songs carry half as far, and lose nothing.'),
-    ecarb: S('Relief\'s Carbine, Well-Aged'), ecarbDesc: S('A Watch carbine found where a well crossed the reliefs\' walk. The stock went light and grey as pumice in a second; the rust rubs off the barrel like dust. It fires twice as often as a pistol. Takes glass shot.'),
+    ecarb: S('Relief\'s Carbine, Well-Aged'), ecarbDesc: S('A Watch carbine found where a well crossed the reliefs\' walk. The stock went light and grey as pumice in a second; the rust rubs off the barrel like dust. It fires a little quicker than a pistol. Takes glass shot.'),
     boots: S('Relief\'s Lead-Soled Boots'), bootsDesc: S('Boots hobnailed in lead for the grey rock. Running in them makes no more noise than walking.'),
     mallet: S('Peg-Mallet'), malletDesc: S('The mallet that set the marking-pegs for the Brothers\' reliefs. What it hits staggers.'),
     oilcloth: S('Chart-Keeper\'s Oilcloth'), oilclothDesc: S('A grey-green oilcloth coat with the last copy of the well chart sewn into its lining. When a gravewell is close, you know where it lies.'),
     pole: S('Relief\'s Lantern-Pole'), poleDesc: S('An iron pole with a lantern at its head under a lead hood, as the reliefs carry going out across the grey. While you hold it your lantern is lit and throws its light half as far again.'),
-    habit: S('A Lead Brother\'s Habit'), habitDesc: S('A hooded habit with plates of lead sewn into it in rows. The heaviest quiet armour there is: the Brothers are the only men on the Watch allowed to be silent.'),
+    habit: S('A Lead Brother\'s Habit'), habitDesc: S('A hooded habit with plates of lead sewn into it in rows. Heavy, and quiet: the Brothers are the only men on the Watch allowed to be silent.'),
     driver: S('Peg-Driver'), driverDesc: S('The sledge that drives pegs into the bare grey rock, its iron full of the Edge\'s dust. Twice the damage against stone, iron and the armoured.'),
     apron: S('Relief\'s Kneeling Apron'), apronDesc: S('Leather to the shin, lead plates sewn where a man kneels to set a peg. Standing still at your work, you take a third less harm.'),
     // Redoubt Zero
@@ -73,18 +77,18 @@ const GEAR114D = (function () {
 
   // ---------------------------------------------------------------- the pieces
   const WEAPON_DEFS = {
-    p114g_lsword: { name: TX.lsword, img: 'fp_sword', dmg: [6, 13], reach: 1.45, noise: 0.6, speed: 0.45, type: 'iron', value: 90, desc: TX.lswordDesc },
+    p114g_lsword: { name: TX.lsword, img: 'fp_sword', dmg: [5, 11], reach: 1.45, noise: 0.6, speed: 0.5, type: 'iron', value: 90, desc: TX.lswordDesc },
     p114g_jar: { name: TX.jar, img: 'fp_mace', dmg: [3, 8], reach: 1.6, noise: 0.8, speed: 0.5, type: 'song', sung: true, voiceCost: 1, value: 80, desc: TX.jarDesc },
-    p114g_ecarbine: { name: TX.ecarb, img: 'fp_pistol', dmg: [10, 19], reach: 11, noise: 4.0, speed: 0.45, type: 'shot', ranged: true, ammo: 'pellets', twoHanded: true, value: 110, desc: TX.ecarbDesc },
-    p114g_mallet: { name: TX.mallet, img: 'fp_mace', dmg: [4, 9], reach: 1.2, noise: 0.7, speed: 0.4, type: 'iron', blunt: true, value: 60, desc: TX.malletDesc },
-    p114g_pole: { name: TX.pole, img: 'fp_mace', dmg: [7, 14], reach: 1.9, noise: 0.9, speed: 0.62, type: 'iron', blunt: true, twoHanded: true, value: 90, desc: TX.poleDesc },
-    p114g_driver: { name: TX.driver, img: 'fp_mace', dmg: [9, 18], reach: 1.4, noise: 2.2, speed: 0.75, type: 'iron', blunt: true, twoHanded: true, value: 100, desc: TX.driverDesc },
-    p114g_tile: { name: TX.tile, img: 'fp_knife', dmg: [7, 14], reach: 1.3, noise: 1.0, speed: 0.4, type: 'tile', value: 110, desc: TX.tileDesc },
+    p114g_ecarbine: { name: TX.ecarb, img: 'fp_pistol', dmg: [8, 15], reach: 11, noise: 4.0, speed: 0.75, type: 'shot', ranged: true, ammo: 'pellets', twoHanded: true, value: 110, desc: TX.ecarbDesc },
+    p114g_mallet: { name: TX.mallet, img: 'fp_mace', dmg: [4, 9], reach: 1.2, noise: 0.7, speed: 0.42, type: 'iron', blunt: true, value: 60, desc: TX.malletDesc },
+    p114g_pole: { name: TX.pole, img: 'fp_mace', dmg: [6, 13], reach: 1.9, noise: 0.9, speed: 0.62, type: 'iron', blunt: true, twoHanded: true, value: 90, desc: TX.poleDesc },
+    p114g_driver: { name: TX.driver, img: 'fp_mace', dmg: [8, 16], reach: 1.4, noise: 2.2, speed: 0.75, type: 'iron', blunt: true, twoHanded: true, value: 100, desc: TX.driverDesc },
+    p114g_tile: { name: TX.tile, img: 'fp_knife', dmg: [5, 11], reach: 1.3, noise: 1.0, speed: 0.5, type: 'tile', value: 110, desc: TX.tileDesc },
     p114g_bell: { name: TX.bell, img: 'fp_pistol', dmg: [3, 7], reach: 7, noise: 5, speed: 1.0, type: 'song', sung: true, voiceCost: 4, value: 120, desc: TX.bellDesc },
-    p114g_rcarbine: { name: TX.rcarb, img: 'fp_pistol', dmg: [11, 21], reach: 13, noise: 5, speed: 1.0, type: 'shot', ranged: true, ammo: 'pellets', twoHanded: true, value: 130, desc: TX.rcarbDesc },
+    p114g_rcarbine: { name: TX.rcarb, img: 'fp_pistol', dmg: [10, 20], reach: 13, noise: 5, speed: 1.0, type: 'shot', ranged: true, ammo: 'pellets', twoHanded: true, value: 130, desc: TX.rcarbDesc },
     p114g_bar: { name: TX.bar, img: 'fp_mace', dmg: [4, 10], reach: 1.3, noise: 1.0, speed: 0.45, type: 'iron', blunt: true, value: 60, desc: TX.barDesc },
-    p114g_rammer: { name: TX.rammer, img: 'fp_mace', dmg: [8, 16], reach: 2.1, noise: 1.8, speed: 0.7, type: 'iron', blunt: true, twoHanded: true, value: 100, desc: TX.rammerDesc },
-    p114g_maul: { name: TX.maul, img: 'fp_mace', dmg: [10, 20], reach: 1.45, noise: 2.6, speed: 0.8, type: 'bronze', blunt: true, twoHanded: true, value: 140, desc: TX.maulDesc },
+    p114g_rammer: { name: TX.rammer, img: 'fp_mace', dmg: [7, 15], reach: 2.1, noise: 1.8, speed: 0.7, type: 'iron', blunt: true, twoHanded: true, value: 100, desc: TX.rammerDesc },
+    p114g_maul: { name: TX.maul, img: 'fp_mace', dmg: [8, 17], reach: 1.45, noise: 2.6, speed: 0.8, type: 'bronze', blunt: true, twoHanded: true, value: 140, desc: TX.maulDesc },
   };
   const BAYONET = { name: TX.rcarb, img: 'fp_pistol', dmg: [5, 11], reach: 1.6, noise: 1.2, speed: 0.6, type: 'iron', twoHanded: true, value: 130, desc: TX.rcarbDesc };
   const ARMOR_DEFS = {
@@ -92,14 +96,14 @@ const GEAR114D = (function () {
     a_p114g_hood: { name: TX.hood, slot: 'head', ar: 2, noise: -0.4, value: 70, desc: TX.hoodDesc },
     a_p114g_boots: { name: TX.boots, slot: 'feet', ar: 2, noise: -0.3, value: 60, desc: TX.bootsDesc },
     a_p114g_oilcloth: { name: TX.oilcloth, slot: 'body', ar: 4, noise: 0, value: 70, desc: TX.oilclothDesc },
-    a_p114g_habit: { name: TX.habit, slot: 'body', ar: 9, noise: -0.3, value: 120, desc: TX.habitDesc },
-    a_p114g_apron: { name: TX.apron, slot: 'body', ar: 7, noise: 0.2, value: 80, desc: TX.apronDesc },
-    a_p114g_vambrace: { name: TX.vambrace, slot: 'hands', ar: 3, noise: 0.2, value: 90, desc: TX.vambraceDesc },
+    a_p114g_habit: { name: TX.habit, slot: 'body', ar: 7, noise: -0.3, value: 120, desc: TX.habitDesc },
+    a_p114g_apron: { name: TX.apron, slot: 'body', ar: 6, noise: 0.2, value: 80, desc: TX.apronDesc },
+    a_p114g_vambrace: { name: TX.vambrace, slot: 'hands', ar: 2, noise: 0.2, value: 90, desc: TX.vambraceDesc },
     a_p114g_cups: { name: TX.cups, slot: 'head', ar: 1, noise: 0, value: 80, desc: TX.cupsDesc },
-    a_p114g_plate: { name: TX.plate, slot: 'body', ar: 9, noise: 0.6, value: 110, desc: TX.plateDesc },
-    a_p114g_qmcoat: { name: TX.qmcoat, slot: 'body', ar: 7, noise: 0.4, value: 90, desc: TX.qmcoatDesc },
-    a_p114g_penal: { name: TX.penal, slot: 'body', ar: 10, noise: 0.5, value: 120, desc: TX.penalDesc },
-    a_p114g_mantlet: { name: TX.mantlet, slot: 'shield', ar: 4, noise: 0.3, value: 90, desc: TX.mantletDesc },
+    a_p114g_plate: { name: TX.plate, slot: 'body', ar: 7, noise: 0.6, value: 110, desc: TX.plateDesc },
+    a_p114g_qmcoat: { name: TX.qmcoat, slot: 'body', ar: 6, noise: 0.4, value: 90, desc: TX.qmcoatDesc },
+    a_p114g_penal: { name: TX.penal, slot: 'body', ar: 7, noise: 0.5, value: 120, desc: TX.penalDesc },
+    a_p114g_mantlet: { name: TX.mantlet, slot: 'shield', ar: 3, noise: 0.3, value: 90, desc: TX.mantletDesc },
   };
   // which pair each keeper leaves, by calling
   const PAIRS = {
