@@ -190,6 +190,21 @@ const EDGE114 = (function () {
     if (typeof NPCS !== 'undefined' && NPCS.p114e_trooper) { w.entities.splice(base + added, 0, { kind: 'npc', id: 'p114e_trooper', x: P.trooper[0], y: P.trooper[1], sprite: NPCS.p114e_trooper.sprite, scale: 1, solid: true, radius: 0.35, facing: Math.atan2(door.front[1] - P.trooper[1], door.front[0] - P.trooper[0]) }); added++; }
     w.entities.splice(base + added, 0, { kind: 'deco', sprite: 'p114e_masks3', x: P.masks[0], y: P.masks[1], scale: 1, solid: false, radius: 0.1, yOff: -0.45, label: TX.masks, _decor: true, _p114e: 'masks' }); added++;
     w.baseCount = base + added;
+    // the brazier at the foot of Tower Six (Book Three, Part One, 1842; placed by js/roads128.js in the built-up ground
+    // beside it): the lane now reaches the tower's foot, so it stands there, against the tower's wall, clear of the postern
+    try {
+      const br = w.entities.find((e) => e && e._p128 === 'brazier6');
+      if (br) {
+        const want = [door.front[0] - side[0] * 2.6, door.front[1] - side[1] * 2.6]; let best = null, bd = 1e9;
+        for (let j = 0; j < w.h; j++) for (let i = 0; i < Wm; i++) {
+          const k = j * Wm + i; if (!lane[k]) continue;
+          if (![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([di, dj]) => kind[(j + dj) * Wm + i + di] === 3)) continue;
+          if (Math.hypot(i + 0.5 - door.front[0], j + 0.5 - door.front[1]) < 1.6 || Math.hypot(i + 0.5 - P.trooper[0], j + 0.5 - P.trooper[1]) < 1.2 || Math.hypot(i + 0.5 - P.masks[0], j + 0.5 - P.masks[1]) < 0.9) continue;
+          const d = Math.hypot(i + 0.5 - want[0], j + 0.5 - want[1]); if (d < bd) { bd = d; best = [i, j]; }
+        }
+        if (best) { br.x = best[0] + 0.5; br.y = best[1] + 0.5; P.brazier = [br.x, br.y]; }
+      }
+    } catch (e) { warnOnce('brazier', e); }
     return true;
   }
 

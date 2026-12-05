@@ -169,18 +169,27 @@ const REDOUBT114 = (function () {
       const blob = (cx, cy, rx, ry, c, rot) => { x.fillStyle = c; x.beginPath(); x.ellipse(cx, cy, rx, ry, rot || 0, 0, PI * 2); x.fill(); };
       // the mound: a heap wider at the foot, lumped where things are packed into it
       const LUMPS = [[88, 140, 80, 34], [60, 116, 40, 34], [118, 112, 44, 36], [88, 88, 44, 40], [52, 84, 22, 22], [126, 76, 26, 24], [92, 52, 28, 24], [72, 60, 18, 16]];
-      const inside = (px0, py0, pad) => LUMPS.some(([cx, cy, rx, ry]) => Math.hypot((px0 - cx) / (rx + pad), (py0 - cy) / (ry + pad)) < 1);
-      for (let k = 0; k < 900; k++) { const px0 = h2(k, 41) * 176, py0 = 20 + h2(k, 42) * 156; if (!inside(px0, py0, 8) || inside(px0, py0, 0)) continue; const v = 170 + ((h2(k, 43) * 70) | 0); px(x, `rgba(${v},${v + 3},${v + 9},${(0.3 + h2(k, 44) * 0.5).toFixed(2)})`, px0 | 0, py0 | 0, 1 + ((h2(k, 45) * 2) | 0), 1 + ((h2(k, 46) * 2) | 0)); }   // the not-colour round it, ragged
-      for (const [cx, cy, rx, ry] of LUMPS) blob(cx, cy, rx, ry, '#17181c');
-      // tiles, eaten and worn: black squares at every angle, the glaze catching
-      for (let k = 0; k < 90; k++) { const cx = 10 + h2(k, 11) * 156, cy = 30 + h2(k, 12) * 144; if (!inside(cx, cy, -6)) continue; x.save(); x.translate(cx, cy); x.rotate(h2(k, 13) * PI); const b = 12 + ((h2(k, 14) * 14) | 0); px(x, `rgb(${b},${b + 1},${b + 5})`, -6, -6, 12, 12); px(x, 'rgba(160,164,180,0.45)', -5, -5, 10, 1); px(x, 'rgba(160,164,180,0.25)', -5, -4, 1, 8); x.restore(); }
-      // grey coats with their numbers, sleeves hanging, folded in among the tiles
-      for (const [cx, cy, rot] of [[54, 118, -0.3], [100, 136, 0.15], [128, 104, 0.45], [78, 82, -0.6], [112, 64, 0.2]]) { x.save(); x.translate(cx, cy); x.rotate(rot); x.fillStyle = '#5e616a'; x.beginPath(); x.moveTo(-10, -12); x.lineTo(10, -12); x.lineTo(13, 14); x.lineTo(-13, 14); x.closePath(); x.fill(); px(x, '#4a4d56', -16, -10, 6, 18); px(x, '#4a4d56', 10, -10, 6, 18); px(x, '#80838c', -10, -12, 20, 2); px(x, '#d8d4c4', -5, -6, 10, 5); px(x, '#2a2420', -4, -5, 2, 3); px(x, '#2a2420', -1, -5, 2, 3); px(x, '#2a2420', 2, -5, 2, 3); x.restore(); }
+      const depth = (px0, py0) => Math.max(...LUMPS.map(([cx, cy, rx, ry]) => 1 - Math.hypot((px0 - cx) / rx, (py0 - cy) / ry)));
+      // the not-colour round it: a thick ragged halo of white static, brightest at its edge, so the shape stands off any ground
+      for (let k = 0; k < 2600; k++) { const px0 = h2(k, 41) * 176, py0 = 8 + h2(k, 42) * 168, d = depth(px0, py0); if (d > 0.02 || d < -0.42) continue; const t = 1 + d / 0.42, v = 200 + ((h2(k, 43) * 55) | 0); px(x, `rgba(${v},${v},${Math.min(255, v + 12)},${(0.25 + t * 0.7 * (0.5 + h2(k, 44) * 0.5)).toFixed(2)})`, px0 | 0, py0 | 0, 1 + ((h2(k, 45) * 2) | 0), 1); }
+      for (const [cx, cy, rx, ry] of LUMPS) blob(cx, cy, rx, ry, '#141519');
+      // a cold rim of light along the top of each lump
+      for (const [cx, cy, rx, ry] of LUMPS) { x.strokeStyle = 'rgba(190,196,214,0.55)'; x.lineWidth = 2; x.beginPath(); x.ellipse(cx, cy, rx - 1, ry - 1, 0, PI * 1.12, PI * 1.88); x.stroke(); }
+      // tiles, eaten and worn: black squares at every angle, the glaze catching hard
+      for (let k = 0; k < 110; k++) { const cx = 10 + h2(k, 11) * 156, cy = 30 + h2(k, 12) * 144; if (depth(cx, cy) < 0.12) continue; x.save(); x.translate(cx, cy); x.rotate(h2(k, 13) * PI); const b = 26 + ((h2(k, 14) * 20) | 0); px(x, '#06060a', -7, -7, 14, 14); px(x, `rgb(${b},${b + 2},${b + 8})`, -6, -6, 12, 12); px(x, 'rgba(220,226,244,0.85)', -5, -5, 10, 1); px(x, 'rgba(220,226,244,0.5)', -5, -4, 1, 8); px(x, 'rgba(120,126,150,0.6)', 1, 1, 4, 1); x.restore(); }
+      // grey coats with their numbers, sleeves hanging, folded in among the tiles: paler, so they read
+      for (const [cx, cy, rot] of [[54, 118, -0.3], [100, 136, 0.15], [128, 104, 0.45], [78, 82, -0.6], [112, 64, 0.2], [64, 146, 0.4]]) { x.save(); x.translate(cx, cy); x.rotate(rot); x.fillStyle = '#868a95'; x.beginPath(); x.moveTo(-10, -12); x.lineTo(10, -12); x.lineTo(13, 14); x.lineTo(-13, 14); x.closePath(); x.fill(); px(x, '#6c707a', -16, -10, 6, 18); px(x, '#6c707a', 10, -10, 6, 18); px(x, '#b4b8c2', -10, -12, 20, 2); px(x, '#5a5e68', -1, -10, 2, 24); px(x, '#ece8d8', -6, -7, 12, 6); px(x, '#1a1612', -5, -6, 2, 4); px(x, '#1a1612', -2, -6, 2, 4); px(x, '#1a1612', 2, -6, 2, 4); for (const [lx, ly] of [[-9, 0], [3, 0], [-9, 7], [3, 7]]) { px(x, '#9ea2ac', lx, ly, 6, 5); px(x, '#c4c8d0', lx, ly, 6, 1); px(x, '#3e4048', lx, ly + 4, 6, 1); } x.restore(); }
+      // the geometry of the people it has eaten (Vol II, 545): the outline of a head and shoulders, and nothing inside it
+      for (const [cx, cy] of [[70, 100], [104, 92], [88, 124], [118, 132]]) { x.strokeStyle = 'rgba(200,204,220,0.75)'; x.lineWidth = 1.5; x.beginPath(); x.arc(cx, cy - 10, 5.5, 0, PI * 2); x.moveTo(cx - 13, cy + 10); x.quadraticCurveTo(cx - 12, cy - 2, cx, cy - 2); x.quadraticCurveTo(cx + 12, cy - 2, cx + 13, cy + 10); x.stroke(); }
       // a brass gun-mouth, and the barrel of another, half swallowed
-      blob(126, 70, 20, 14, '#9a742a', 0.2); blob(126, 70, 15, 9.5, '#d0aa52', 0.2); blob(127, 71, 9, 5.5, '#2a1c0c', 0.2); px(x, '#f0d890', 112, 62, 16, 1);
-      x.save(); x.translate(56, 92); x.rotate(-0.5); px(x, '#6a5420', -18, -4, 30, 8); px(x, '#b08a3a', -18, -4, 30, 2); blob(12, 0, 5, 6, '#2a1c0c'); x.restore();
-      for (let k = 0; k < 80; k++) { const cx = h2(k, 31) * 176, cy = 30 + h2(k, 32) * 146; if (inside(cx, cy, -2)) px(x, 'rgba(8,8,12,0.55)', cx | 0, cy | 0, 1, 3); }
+      x.save(); x.translate(124, 72); x.rotate(-0.25); x.fillStyle = '#a47c2c'; x.beginPath(); x.moveTo(-26, -4); x.lineTo(-6, -6); x.quadraticCurveTo(4, -8, 10, -20); x.lineTo(14, 20); x.quadraticCurveTo(4, 8, -6, 6); x.lineTo(-26, 4); x.closePath(); x.fill();   // the throat flaring to the bell
+      blob(12, 0, 7, 20, '#e2bc5e'); blob(13, 0, 4.5, 15, '#22160a'); px(x, '#fff0b8', -24, -4, 28, 2); x.restore();
+      x.save(); x.translate(56, 92); x.rotate(-0.5); px(x, '#8a6c28', -20, -5, 34, 10); px(x, '#d8b05a', -20, -5, 34, 3); blob(14, 0, 6, 7, '#22160a'); x.restore();
+      // and the white static that crawls over all of it
+      for (let k = 0; k < 260; k++) { const cx = h2(k, 31) * 176, cy = 30 + h2(k, 32) * 146; if (depth(cx, cy) > 0) px(x, `rgba(235,238,250,${(0.25 + h2(k, 33) * 0.5).toFixed(2)})`, cx | 0, cy | 0, 1, 1); }
     });
+    // its halo and its brass take no shadow: they show at night, too
+    try { const sp = Engine.sprites.p114z_amalgam; if (sp && Engine.setEmissive) { const d = new Uint8Array(sp.data.buffer), mask = new Uint8Array(sp.w * sp.h); for (let i = 0; i < sp.w * sp.h; i++) { const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2], al = d[i * 4 + 3]; mask[i] = al > 60 && ((r > 195 && g > 195 && b > 195) || (r > 200 && g > 160 && b < 120)) ? 1 : 0; } Engine.setEmissive('p114z_amalgam', mask); } } catch (e) { warnOnce('glow', e); }
     // a pine crate in straw, stencilled with a grove and a number
     add('p114z_crate', 48, 44, 0.62, (x) => { px(x, '#b89a66', 4, 8, 40, 32); px(x, '#d4b880', 4, 8, 40, 2); for (const i of [4, 18, 32]) px(x, '#8a6e44', i, 8, 2, 32); px(x, '#8a6e44', 4, 22, 40, 2); px(x, '#3a3020', 12, 14, 10, 1); px(x, '#3a3020', 16, 12, 2, 8); px(x, '#3a3020', 26, 28, 12, 1); for (let k = 0; k < 18; k++) px(x, '#d8c890', ((h2(k, 1) * 46) | 0), 38 + ((h2(k, 2) * 5) | 0), 3, 1); });
     // the rotation board: rows of ninety boxes, most of them crossed

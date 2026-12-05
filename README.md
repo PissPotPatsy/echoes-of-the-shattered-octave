@@ -573,6 +573,18 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 **The optimisation, part two: the graphics chip (29 Nov).** The True 3D view draws with the graphics chip; the Classic view paints every pixel on one processor core. A safety net was sending phones and laptops to Classic for good after four slow seconds at the start of play. Now the warm-up is let pass, a slow stretch first makes the 3D picture smaller (Options has a new row, "3D drawing size"), a phone begins at a small picture as phone games do, and a machine parked in Classic is tried once more. The Performance overlay says which view is drawing, at what size, and what the world's step costs. The world builds a fifth quicker. (Stepping far-off people less often was built too, measured at nothing, and taken out.) The record is `story/Game Layer/Optimisation of 29 Nov 2026, part two - the graphics chip.md`.
 
+**Redoubt Zero, the Edge and the dawn Refusal (4 to 5 Dec, Phase 114).** The Rift's third part, read from the books first. **The dawn Refusal:** at the sixth hour Null-Watch fires forty batteries of white noise out over the edge of the world; you hear the chant, "Fire.", and the roar from the Talking Halls or the streets, and feel something very far down turn over and settle. The wall is the crews' at that hour, so nobody stands on it with glass, as the book needs. **The Edge:** out through Tower Six's postern onto thirty yards of grey rock, the Lead Brothers along the lip, and three invisible gravewells drifting among them; the midges show you where not to step, and Two-Oh-Eight's pegs mark them for the Brothers' reliefs. **Redoubt Zero:** by Kestrel to the closest built thing to the Maw: its yard and rotation board, its two taverns (Forty-Four still at his table), and its apron of black tiles. Look at the Maw from the top and you forget you were looking, and the Maw's immune response comes up over the lip: no fight, only seventy-five seconds to live through behind lead while the floor stops agreeing to be there. Options, "The dawn Refusal". Record: `story/Game Layer/Phase 114 - Redoubt Zero, the Edge and the dawn Refusal (record).md`.
+
+| The Null-Amalgam on Redoubt Zero's apron (3D view, Cinematic) | The same at night: its halo and its brass give their own light |
+|---|---|
+| ![The keeper on the apron](screenshots/p114-redoubt-keeper.jpg) | ![At night](screenshots/p114-redoubt-keeper-night.jpg) |
+| From the Redoubt's top: the gap the look made, and what came | |
+| ![From the top](screenshots/p114-redoubt-top.jpg) | |
+| A Lead Brother on the Edge | Tower Six's postern, and the masks on their nails |
+| ![A Lead Brother](screenshots/p114-edge-brother.jpg) | ![Tower Six's postern](screenshots/p114-edge-postern.jpg) |
+| Redoubt Zero's yard, from the mooring-mast | The Tally: Forty-Four at his table |
+| ![The yard](screenshots/p114-redoubt-yard.jpg) | ![The Tally](screenshots/p114-redoubt-tally.jpg) |
+
 **Rooms of their own height (4 Dec, Phase 137).** A place no longer has one ceiling for every room. In the Cloister of the Lost Choir the choir-room rises under its painted barrel vault ("high and narrow", as Book One has it) and the nine-foot Aegis stands under it at last, while the vestry stays a small low room; in the Malting the old malt-store where the presses stand is the tallest room and the archive is still "a long low room under the kiln". Both views draw it; every other place is unchanged, frame for frame and vertex for vertex. Options, "Rooms of their own height". Record: `story/Game Layer/Phase 137 - Rooms of their own height.md`.
 
 | The Cloister's choir-room under its vault (3D view, Cinematic) | The low vestry, seen from the choir-room |
