@@ -2474,7 +2474,7 @@ Record: `story/Game Layer/Optimisation of 29 Nov 2026.md`. The owner: "run a dee
 - **The one change to how the game runs:** on a frame slower than a twenty-fourth of a second the world's steps are twice as long and half as many. Quick frames are untouched.
 
 #### The phone's tray: the Lantern and the Pony (built, 5 Dec)
-The owner: "yes add the buttons to the phones tray". No lore is touched. The phone layout's "+" tray gains Lantern and Pony, the two actions that had only keys (U and X). Record: `story/Game Layer/Phase 131 - The phone layout.md`, the 5 Dec addition.
+The owner: "yes add the buttons to the phones tray". No lore is touched. The phone layout's "+" tray gains Lantern and Pony, the two actions that had only keys (U and X). The same morning ("put the + button at the bottom and bring the buttons on the right down close to the bottom"), "+" moved to the bottom beside the stick, its tray opening along the bottom, and the right-hand arc came down 116 pixels, in the same shape. Record: `story/Game Layer/Phase 131 - The phone layout.md`, the 5 Dec addition.
 
 #### Rulings of 5 December 2026: every keeper's gear, and the balance rule
 Record: `story/Game Layer/Rulings of 5 Dec 2026.md`.

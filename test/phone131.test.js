@@ -70,7 +70,11 @@ const overlap = (a, b) => a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.
       check(R.every((b) => b.x >= 0 && b.y >= 0 && b.x + b.w <= 915 && b.y + b.h <= 412), 'all on the screen');
       const RA = R.filter((b) => !/menu|more/.test(b.id)), RM = R.filter((b) => /menu|more/.test(b.id));
       check(RA.every((b) => b.x >= 915 * 0.64), 'Strike, Block, Use and Sing are on the right, within the right thumb\'s reach (the owner, 7:14 pm)');
-      check(RM.every((b) => b.x + b.w <= 915 * 0.12), 'Menu and "+" stay at the top left');
+      const menu = RM.find((b) => /menu/.test(b.id)), more = RM.find((b) => /more/.test(b.id));
+      check(menu && menu.x + menu.w <= 915 * 0.12 && menu.y < 412 * 0.3, 'Menu stays at the top left');
+      // (5 Dec, the owner: "put the + button at the bottom and bring the buttons on the right down close to the bottom")
+      check(more && more.y + more.h >= 412 - 12 && more.x < 915 * 0.4, '"+" sits at the bottom, on the left');
+      const stk = RA.find((b) => b.id === 't-atk'); check(stk && 412 - (stk.y + stk.h) <= 40, 'Strike stands close to the bottom (' + (stk ? Math.round(412 - stk.y - stk.h) : '?') + ' px)');
       check(R.every((b) => b.w >= 40 && b.h >= 40), 'all at least 40 pixels across (' + R.map((b) => Math.round(b.w)).join(',') + ')');
       let clash = 0; for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) if (overlap(R[i], R[j])) clash++;
       check(clash === 0, 'no two of them overlap');
