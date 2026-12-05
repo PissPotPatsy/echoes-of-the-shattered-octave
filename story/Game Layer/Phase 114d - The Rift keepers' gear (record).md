@@ -56,5 +56,4 @@
 
 ## For the owner
 
-- Phase 114d's question 4 still waits: should the other realms' keepers leave a pair chosen by calling, when their gear is next looked at?
-- The Listening-Jar shows in first person as a re-toned club picture, like other plain weapons. A painted jar-in-the-hand picture can follow if you want one.
+- **Answered, 5 Dec:** "yes the other keeps should do the same" (question 4: the other realms' keepers will leave a pair chosen by calling, from their own lands; their prototypes come first). "yes do a proper jar in hand picture": done. The Listening-Jar is painted in first person (`js/fp87.js`, head `jar`), a grey clay jar with a lead-lined mouth held in the hand with no handle (`screenshots/p114d-jar.jpg`).

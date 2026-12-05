@@ -61,6 +61,7 @@ const FP87 = (function () {
     p100_mallet: { head: 'kegmallet', haft: 'ash', len: 0.42 },
     p113_sprag: { head: 'sprag', haft: 'ash', len: 0.36 },   // Phase 113 C: a billet of ash shod with iron; the handle is the billet's own end, polished
     p87_sledge: { head: 'nightsledge', haft: 'ash' },
+    p114g_jar: { head: 'jar', haft: 'none', len: 0.17 },   // Phase 114d (the owner, 5 Dec: "do a proper jar in hand picture"): the Listening-Jar, held up by its foot
   };
   const BLADE_KINDS = { sword: 1, longsword: 1, greatsword: 1, knife: 1, dirk: 1 };   // throwing knives stay with the ranged (a fan of three)
   const HEAD_KINDS = { axe: 1, mace: 1, hammer: 1, maul: 1, spear: 1, glaive: 1 };
@@ -175,7 +176,7 @@ const FP87 = (function () {
   }
 
   // ---------------------------------------------------------------- hafted weapons (local frame: grip at 0,0; the head up -y)
-  function haftCol(f, e) { const g = e.col.grip || [110, 76, 46]; return f.haft === 'red' ? [132, 46, 36] : f.haft === 'pale' ? [196, 172, 128] : f.haft === 'iron' ? [80, 84, 90] : f.haft === 'shell' ? [232, 226, 210] : f.haft === 'bough' ? [62, 60, 52] : g; }
+  function haftCol(f, e) { const g = e.col.grip || [110, 76, 46]; return f.haft === 'red' ? [132, 46, 36] : f.haft === 'pale' ? [196, 172, 128] : f.haft === 'iron' ? [80, 84, 90] : f.haft === 'shell' ? [232, 226, 210] : f.haft === 'bough' ? [62, 60, 52] : f.haft === 'clay' ? [118, 106, 94] : g; }
   function drawHaft(x, f, e, top, bot, w, seed) {
     const c = haftCol(f, e);
     if (f.haft === 'bough' || f.haft === 'antler') { // a natural limb: bulges and a twist
@@ -184,6 +185,7 @@ const FP87 = (function () {
     x.fillStyle = lin(x, -w / 2, 0, w / 2, 0, [[0, mix(c, [255, 240, 220], 0.35)], [0.35, c], [1, mul(c, 0.45)]]); x.fill();
     x.save(); x.clip();
     if (f.haft === 'iron') { x.fillStyle = 'rgba(255,255,255,0.35)'; x.fillRect(-w / 2 + 2, top, 1.5, bot - top); }
+    else if (f.haft === 'clay') speckle(x, -w / 2, top, w, bot - top, 90, [60, 52, 44], 0.45, seed + 11);   // fired clay: no grain, a speckle of grit
     else for (let i = 0; i < 9; i++) { const u = (hash(i, seed, 5) - 0.5) * w * 0.7; x.strokeStyle = css(mul(c, 0.6), 0.5); x.lineWidth = 0.8; x.beginPath(); x.moveTo(u, top); x.bezierCurveTo(u + 2, top + (bot - top) * 0.3, u - 2, top + (bot - top) * 0.7, u + 1, bot); x.stroke(); }
     if (f.haft === 'red') for (let y = top + 30; y < bot - 10; y += 26) { x.fillStyle = 'rgba(20,10,8,0.5)'; x.fillRect(-w / 2, y, w, 3); }
     x.restore();
@@ -294,6 +296,18 @@ const FP87 = (function () {
         x.beginPath(); x.moveTo(-7, y + 22); x.quadraticCurveTo(-12, y + 34, -6, y + 40); x.lineTo(6, y + 38); x.quadraticCurveTo(10, y + 30, 6, y + 22); x.closePath(); x.fillStyle = lin(x, -8, 0, 8, 0, [[0, [196, 70, 52]], [1, [110, 30, 22]]]); x.fill();   // the rag
         x.beginPath(); x.moveTo(-6, y + 38); x.lineTo(-14, y + 50); x.lineTo(-8, y + 49); x.closePath(); x.fill();
         rrect(x, -6, y + 56, 12, 9, 1.5); x.fillStyle = lin(x, -6, 0, 6, 0, [[0, [236, 206, 120]], [1, [150, 112, 40]]]); x.fill(); x.fillStyle = 'rgba(60,40,10,0.8)'; x.fillRect(-3, y + 59, 6, 1); x.fillRect(-3, y + 62, 4, 1);   // the tag and its number
+        break; }
+      case 'jar': { // the Listening-Jar (Phase 114d): a squat grey clay jar, its mouth lined with lead, cupped in the hand as to the throat
+        // (Book One, ch. 6: "a clay jar pressed to the hollow of her own throat, the way Cantors had tested themselves")
+        const CL = [143, 129, 114], CLL = [200, 188, 170], CLD = [86, 76, 66], by = y - 18;
+        ell(x, 0, by, 27, 25); x.fillStyle = rad(x, -10, by - 11, 2, 33, [[0, CLL], [0.45, CL], [1, CLD]]); x.fill(); x.lineWidth = 1.2; x.strokeStyle = 'rgba(52,44,36,0.9)'; x.stroke();
+        x.save(); x.clip(); speckle(x, -27, by - 25, 54, 50, 110, [70, 60, 50], 0.4, seed + 21);
+        for (let k = 0; k < 5; k++) { x.strokeStyle = 'rgba(60,50,40,0.26)'; x.lineWidth = 0.8; x.beginPath(); x.ellipse(0, by - 16 + k * 8, 26, 3.6, 0, 0.15, Math.PI - 0.15); x.stroke(); }   // the throwing rings of the wheel
+        x.fillStyle = 'rgba(255,248,232,0.22)'; ell(x, -11, by - 8, 6, 10); x.fill(); x.restore();                                          // the lit shoulder
+        rrect(x, -12, by - 37, 24, 13, 3); x.fillStyle = lin(x, -12, 0, 12, 0, [[0, CLL], [0.5, CL], [1, CLD]]); x.fill(); x.lineWidth = 1; x.strokeStyle = 'rgba(52,44,36,0.9)'; x.stroke();   // the neck
+        ell(x, 0, by - 38, 16, 5.6); x.fillStyle = lin(x, -16, 0, 16, 0, [[0, [204, 208, 216]], [0.5, [125, 129, 137]], [1, [80, 84, 92]]]); x.fill(); x.lineWidth = 1; x.strokeStyle = 'rgba(40,42,48,0.9)'; x.stroke();   // the lead lip
+        ell(x, 0, by - 38, 10.5, 3.2); x.fillStyle = 'rgb(18,16,20)'; x.fill();                                                             // the mouth
+        x.fillStyle = 'rgba(232,236,242,0.8)'; x.fillRect(-14, by - 40.5, 7, 1.2);                                                          // light on the lead
         break; }
       default: break;
     }
@@ -669,7 +683,7 @@ const FP87 = (function () {
     } else {
       // the heads are drawn in a small frame and scaled to the hand (HS), the haft as thick as a fist can close on
       const HS = pole ? 2.5 : 2.3, bot = pole ? 170 : two ? 150 : 90, w = f.hw || (pole ? 28 : two ? 30 : 24);
-      drawHaft(x, f, e, -len + 20, bot, w, seed);
+      if (f.haft !== 'none') drawHaft(x, f, e, -len + 20, bot, w, seed);   // (none: the hand holds the head itself, as the Listening-Jar)
       x.save(); x.translate(0, -len + 20); x.scale(HS, HS); drawHead(x, f, e, 0, seed); x.restore();
     }
     // the right hand closes round the grip
