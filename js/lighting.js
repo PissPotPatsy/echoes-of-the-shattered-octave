@@ -82,7 +82,8 @@ const LIGHTING = (() => {
     return amb > 0 ? Math.min(1, Math.max(INTERIOR_K, AMBIENT_FLOOR / amb)) : 1;
   }
   function lanternLight() {
-    if (!GFX.darkInteriors || typeof UPG === 'undefined' || !UPG.lantern) return null;
+    const pole = typeof GEAR114D !== 'undefined' && GEAR114D.poleLit && GEAR114D.poleLit();   // (Phase 114d: the Relief's Lantern-Pole lights itself)
+    if (!GFX.darkInteriors || typeof UPG === 'undefined' || !(UPG.lantern || pole)) return null;
     const c = Engine.cam, m = G.map, outdoor = m && m.outdoor;
     const night = outdoor ? 1 - dayness(G.tod == null ? 0.5 : G.tod) : 1;
     const k = outdoor ? 0.12 + 0.88 * night : 1;
@@ -90,7 +91,7 @@ const LIGHTING = (() => {
     const flick = 0.95 + 0.05 * Math.sin((typeof ANIM !== 'undefined' ? ANIM.T : 0) * 7.3);
     lantern.x = c.x + Math.cos(c.dir) * 0.35; lantern.y = c.y + Math.sin(c.dir) * 0.35;
     const g = (outdoor ? 1.6 : 1) * k * flick;   // open air swallows light, so the lantern burns brighter out there
-    lantern.cr = 44 * g; lantern.cg = 28 * g; lantern.cb = 8 * g; lantern.r = outdoor ? 5 + 1 * night : 6;
+    lantern.cr = 44 * g; lantern.cg = 28 * g; lantern.cb = 8 * g; lantern.r = outdoor ? 5 + 1 * night : 6; if (pole) lantern.r *= 1.5;
     return lantern;
   }
 

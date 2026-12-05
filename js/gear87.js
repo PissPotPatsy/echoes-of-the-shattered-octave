@@ -95,6 +95,16 @@ const GEAR87 = (function () {
     { id: 'watch', name: S('The Watch\'s Issue'), home: 'Null-Watch, the Continental Rift',
       armor: ['a_p100_coat', 'a_p100_mitts', 'a_p100_felts'], weapons: ['p100_spike', 'p100_mallet', 'p113_sprag'],   // Phase 113 C: Carter's Sprag, from the stage at the lip
       t: { special: 'talk' }, f: { special: 'bell' }, tLine: S('on the wall, quiet takes half as long again to come on you'), fLine: S('a manned battery\'s bell reaches you from twice as far') },
+    // Phase 114d: what the Rift's two keepers leave, one weapon and one armour piece for each calling (5 Dec 2026). A
+    // keeper's six armour pieces are one place in its set (whichever one the calling got), so its pair is the full set.
+    { id: 'p114edge', name: S('What the Wells Kept'), home: 'the Edge, Null-Watch',
+      armor: [['a_p114g_mitten', 'a_p114g_hood', 'a_p114g_boots', 'a_p114g_oilcloth', 'a_p114g_habit', 'a_p114g_apron']],
+      weapons: ['p114g_lsword', 'p114g_jar', 'p114g_ecarbine', 'p114g_mallet', 'p114g_pole', 'p114g_driver'],
+      t: {}, f: { noise: -0.25 }, tLine: S('(a pair: there is no third piece)'), fLine: S('the pair together: footsteps 20% quieter') },
+    { id: 'p114redoubt', name: S('What the Amalgam Gave Back'), home: 'Redoubt Zero, the Maw\'s southern lip',
+      armor: [['a_p114g_vambrace', 'a_p114g_cups', 'a_p114g_plate', 'a_p114g_qmcoat', 'a_p114g_penal', 'a_p114g_mantlet']],
+      weapons: ['p114g_tile', 'p114g_bell', 'p114g_rcarbine', 'p114g_bar', 'p114g_rammer', 'p114g_maul'],
+      t: {}, f: { ar: 2 }, tLine: S('(a pair: there is no third piece)'), fLine: S('the pair together: +2 armour') },
   ];
   const BY_ID = {}; for (const s of SETS) BY_ID[s.id] = s;
   // which set a piece belongs to (the design puts every piece in exactly one)

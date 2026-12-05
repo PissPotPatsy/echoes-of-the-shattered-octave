@@ -2473,6 +2473,24 @@ Record: `story/Game Layer/Phase 124d - Faces of their own, the next six.md` (eve
 Record: `story/Game Layer/Optimisation of 29 Nov 2026.md`. The owner: "run a deep game wide optimization. It barely runs on my laptop and my phone". No lore is touched. **Built:** a repeatable speed measurement (`tools/dev/speed.js`); the moving paintings paint a new picture only for someone in view, two a frame at most, and fewer for far-off figures; a slow frame steps the world in thirtieths of a second instead of sixtieths (the same seconds pass); the townsfolk's routines, the gear's set count and the collision check stop walking or listing everything; the mood faces are made when a person is first spoken to. About twice the frames a second on a slowed machine, and a fifth off the load.
 - **The one change to how the game runs:** on a frame slower than a twenty-fourth of a second the world's steps are twice as long and half as many. Quick frames are untouched.
 
+#### Phase 114d: the Rift keepers' gear (built, 5 Dec)
+Record: `story/Game Layer/Phase 114d - The Rift keepers' gear (record).md`.
+- **Ruled by the owner, 5 Dec:**
+  - "yes a weapon and armor ... specialized for them as well as the armor ... match the region and land ... Use lore".
+  - "I accept. yes the player should get both. anything the cantor gets weapon wise should be something she sings with".
+- **Canon:**
+  - The Lead Brothers' "sheet of hammered lead ... with no holes in it", and "the only men on the Watch allowed to be silent" (Book Three, Part One, ch. 3).
+  - "A pair of ear-cups made of lead" on the battery's intercept-tuner (ibid.). A lantern carried out across the grey (ibid.). General Ward's "dented breastplate" (ibid.). "211 on his breast" (ibid.).
+  - Lead coats, carbines and bayonets, and rammers (Book Three, Part Two, ch. 5 to 8).
+  - "Dampening cannons" of "lead mortar" (Series Bible). "Every legionnaire wears lead." (Series Bible)
+  - The Amalgam's "tiles, cannon, and two hundred and six Null-Watch personnel", and its white noise (Vol II).
+  - The Cantors' clay jar "pressed to the hollow of her own throat" (Book One, ch. 6).
+- **Invented [PROPOSED]:**
+  - The twenty-four pieces, their names and gifts.
+  - The reliefs' listening-jar, lantern-pole, kneeling apron and peg-mallet.
+  - The penal coat's number, 163.
+  - The two sets, "What the Wells Kept" and "What the Amalgam Gave Back".
+
 #### Phase 138: the sounds, as they should be (built, 5 Dec)
 Record: `story/Game Layer/Phase 138 - The sounds, as they should be (record).md`. The owner: "I want to make sure all the sounds in this game sound like they are supposed to". Every sound was recorded from the game's own output, measured, and set against the books.
 - **Canon:** the Glass-Shot Pistol is a flintlock, "The pan flashed and the pistol kicked" (Book Two P1 ch. 4 to 7, l. 1365), and "the shot was a physical blow" (Book One MS l. 1570). The Dissonance Hounds are "built of overlapping wrong notes", and their death "sounds like a violin being tuned by someone furious" (Vol II). Under a Quiet, "you cannot hear your own kitchen" (Vol IV). The Steam Golem (`js/data.js`). Sergeant Vause is "(f, 30s, Synod)" (Vol II).
