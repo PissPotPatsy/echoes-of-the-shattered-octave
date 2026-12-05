@@ -146,7 +146,7 @@ const ROAD79B = (function () {
     m.set(W - 1, sp.ge, DOOR({ tex: 't_hedge', portal: toEast, label: R.TX.toGreen }));
     const inside = (x, y) => x >= 1 && y >= 1 && x <= W - 2 && y <= H - 2, fl = (x, y) => m.floorCells[y * W + x];
     const line = []; along(sp.road, 0.5, (x, y) => line.push(x, y));
-    const roadNear = (x, y) => { let best = 1e9; for (let i = 0; i < line.length; i += 2) { const d = Math.hypot(line[i] - x, line[i + 1] - y); if (d < best) best = d; } return best; };
+    const roadNear = nearestOf(line);   // (the same answer as a scan of every point; js/maps.js)
     // water: streams (two cells wide), lakes, islands in them, marsh (ankle-deep, walkable), becks (one cell, walkable)
     const wet = new Uint8Array(W * H), soft = new Uint8Array(W * H), band = new Uint8Array(W * H);
     for (const st of sp.streams || []) along(st, 0.4, (px_, py) => { for (const dx of [0, 1]) { const x = Math.floor(px_) + dx, y = Math.floor(py); if (inside(x, y)) wet[y * W + x] = 1; } });
