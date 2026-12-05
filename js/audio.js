@@ -43,6 +43,7 @@ const Audio_ = (() => {
   const out = () => route || sfxBus;
   function withRoute(node, fn) { const prev = route; route = node || null; try { return fn(); } finally { route = prev; } }
   function later(f, ms) { const r = route; return setTimeout(() => withRoute(r, f), ms); }
+  let droneOsc = null, droneHz = 174, hush = null;
   let ctx = null, master = null, droneGain = null, wind = null, windGain = null, muted = false, lampOsc = null, lampGain = null, sfxBus = null, echoSend = null, echoDelay = null, echoTone = null, echoFb = null;
   function init() {
     if (ctx) return;
@@ -50,7 +51,10 @@ const Audio_ = (() => {
     master = ctx.createGain(); master.gain.value = 0.55;
     // a low-pass on everything, opened wide; muffle() closes it for deafness and the Hush
     muffler = ctx.createBiquadFilter(); muffler.type = 'lowpass'; muffler.frequency.value = 20000; muffler.Q.value = 0.5;
-    master.connect(muffler); muffler.connect(ctx.destination);
+    // the hush: a gain of its own after the master, so that a Quiet taking the world's sound away never fights the
+    // master's own dips (js/dread.js) or the mute (the sound audit of 5 Dec 2026)
+    hush = ctx.createGain(); hush.gain.value = 1;
+    master.connect(hush); hush.connect(muffler); muffler.connect(ctx.destination);
     // sfx bus with a reverb-ish echo send (caves and cathedrals ring)
     sfxBus = ctx.createGain(); sfxBus.gain.value = 1; sfxBus.connect(master);
     echoSend = ctx.createGain(); echoSend.gain.value = 0.06;
@@ -60,8 +64,8 @@ const Audio_ = (() => {
     sfxBus.connect(echoSend); echoSend.connect(echoDelay); echoDelay.connect(echoTone); echoTone.connect(echoFb); echoFb.connect(echoDelay); echoTone.connect(master);
     // drone: 174 Hz and a quarter-tone-flat partner, beating slowly
     droneGain = ctx.createGain(); droneGain.gain.value = 0; droneGain.connect(master);
-    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), o3 = ctx.createOscillator();
-    o1.type = 'sine'; o1.frequency.value = 174; o2.type = 'sine'; o2.frequency.value = 171.5; o3.type = 'triangle'; o3.frequency.value = 87;
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), o3 = ctx.createOscillator(); droneOsc = [o1, o2, o3];
+    o1.type = 'sine'; o1.frequency.value = droneHz; o2.type = 'sine'; o2.frequency.value = droneHz * 171.5 / 174; o3.type = 'triangle'; o3.frequency.value = droneHz / 2;
     const g3 = ctx.createGain(); g3.gain.value = 0.25;
     o1.connect(droneGain); o2.connect(droneGain); o3.connect(g3).connect(droneGain);
     o1.start(); o2.start(); o3.start();
@@ -73,8 +77,11 @@ const Audio_ = (() => {
     wind.connect(bp).connect(windGain).connect(master); wind.start();
     const lfo = ctx.createOscillator(); lfo.frequency.value = 0.07; const lg = ctx.createGain(); lg.gain.value = 250; lfo.connect(lg).connect(bp.frequency); lfo.start();
     // hush-lamp reed whistle (tiny)
-    lampOsc = ctx.createOscillator(); lampOsc.type = 'sine'; lampOsc.frequency.value = 1760; lampGain = ctx.createGain(); lampGain.gain.value = 0; lampOsc.connect(lampGain).connect(master); lampOsc.start();
-    const l2 = ctx.createOscillator(); l2.frequency.value = 5.3; const l2g = ctx.createGain(); l2g.gain.value = 0.004; l2.connect(l2g).connect(lampGain.gain); l2.start();
+    // (its flutter scales the whistle, a third either way; it used to be added to the volume itself, so that with the
+    // lamps "off" the whistle never stopped: a faint 1760 Hz whine under everything, found by the sound audit of 5 Dec 2026)
+    lampOsc = ctx.createOscillator(); lampOsc.type = 'sine'; lampOsc.frequency.value = 1760; lampGain = ctx.createGain(); lampGain.gain.value = 0;
+    const flutter = ctx.createGain(); flutter.gain.value = 1; lampOsc.connect(flutter).connect(lampGain).connect(master); lampOsc.start();
+    const l2 = ctx.createOscillator(); l2.frequency.value = 5.3; const l2g = ctx.createGain(); l2g.gain.value = 0.33; l2.connect(l2g).connect(flutter.gain); l2.start();
   }
   function resume() { if (ctx && ctx.state === 'suspended') ctx.resume(); }
   function setScene(kind) {
@@ -87,11 +94,20 @@ const Audio_ = (() => {
     const E = ({ town: [0.06, 0.10, 1700], inside: [0.10, 0.11, 1500], wild: [0.08, 0.12, 1900], dungeon: [0.22, 0.14, 1100], root: [0.26, 0.17, 900], grove: [0.12, 0.13, 1700], cloister: [0.28, 0.21, 1500], coda: [0.22, 0.18, 1200], mausoleum: [0.27, 0.20, 1300], arena: [0.20, 0.15, 1400] }[kind]) || [0.08, 0.12, 1700];
     if (echoSend) { echoSend.gain.value = E[0]; echoDelay.delayTime.value = E[1]; echoTone.frequency.value = E[2]; echoFb.gain.value = 0.3 + E[0] * 0.5; }
   }
+  // the drone takes the note of the realm you are in (the sound audit of 5 Dec 2026): the Reach 174, the Heights 528,
+  // the Woods 741, the Coast 639, the Rift 852 (Phase 89's figures, as js/souls91.js has them), folded down to sit
+  // between 120 and 240 Hz, its quarter-tone-wrong partner and its sub following
+  function setNote(hz) {
+    hz = Number(hz); if (!Number.isFinite(hz) || hz <= 0) return; while (hz >= 240) hz /= 2; while (hz < 120) hz *= 2;
+    if (Math.abs(hz - droneHz) < 0.01) return; droneHz = hz;
+    if (!ctx || !droneOsc) return;
+    const t = ctx.currentTime; droneOsc[0].frequency.setTargetAtTime(hz, t, 0.8); droneOsc[1].frequency.setTargetAtTime(hz * 171.5 / 174, t, 0.8); droneOsc[2].frequency.setTargetAtTime(hz / 2, t, 0.8);
+  }
   function noiseBurst(dur, vol, freq, q, type) {
     if (!ctx || muted) return;
     const n = ctx.createBufferSource(); const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate); const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1; n.buffer = buf;
     const f = ctx.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = freq; f.Q.value = q || 1;
-    const g = ctx.createGain(); g.gain.setValueAtTime(vol, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    const t0 = ctx.currentTime, g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.003); g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);   // (a 3 ms rise: no click at the start)
     n.connect(f).connect(g).connect(out()); n.start();
   }
   function tone(freq, dur, vol, type, slideTo) {
@@ -101,6 +117,37 @@ const Audio_ = (() => {
     const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, ctx.currentTime); g.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
     o.connect(g).connect(out()); o.start(); o.stop(ctx.currentTime + dur + 0.05);
   }
+  // a bowed string: a sawtooth through a body-like band, with a vibrato, its pitch led through bends (time 0..1, ratio)
+  function bowed(freq, dur, vol, bends, bright) {
+    if (!ctx || muted) return;
+    const t = ctx.currentTime, o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(freq, t);
+    for (const [k, r] of (bends || [])) o.frequency.linearRampToValueAtTime(freq * r, t + dur * k);
+    const v = ctx.createOscillator(); v.frequency.value = 5.5 + rnd() * 2; const vg = ctx.createGain(); vg.gain.value = freq * 0.014; v.connect(vg).connect(o.frequency);
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = Math.min(9000, freq * (bright || 3)); bp.Q.value = 0.8;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.05, dur * 0.2)); g.gain.setValueAtTime(vol, t + dur * 0.75); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(bp).connect(g).connect(out()); o.start(t); v.start(t); o.stop(t + dur + 0.05); v.stop(t + dur + 0.05);
+  }
+  // a struck bell: the partials of a real one (hum, prime, minor third, fifth, nominal and the bright upper ones), the
+  // low ones ringing longest; f is the prime. sag (a ratio) bends the whole bell down as it rings (a cracked one, dying)
+  function bellStrike(f, vol, len, sag) {
+    if (!ctx || muted) return;
+    const t = ctx.currentTime;
+    for (const [r, a, d] of [[0.5, 0.55, 1.0], [1, 1, 0.8], [1.19, 0.5, 0.55], [1.5, 0.32, 0.45], [2, 0.6, 0.4], [2.51, 0.25, 0.25], [2.66, 0.2, 0.22], [3.01, 0.16, 0.18], [4.07, 0.1, 0.1]]) {
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(f * r, t); if (sag) o.frequency.exponentialRampToValueAtTime(f * r * sag, t + len * d);
+      const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol * a, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + len * d);
+      o.connect(g).connect(out()); o.start(t); o.stop(t + len * d + 0.05);
+    }
+    noiseBurst(0.03, vol * 0.8, 3200, 0.8, 'bandpass');   // the clapper on the bronze
+  }
+  // the world's sound going out, and coming back (a Quiet: "you cannot hear your own kitchen", Vol IV)
+  function duck(to, down, hold, up) {
+    if (!ctx || muted || !hush) return;
+    const t = ctx.currentTime, g = hush.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t);
+    g.linearRampToValueAtTime(to, t + down); g.setValueAtTime(to, t + down + hold); g.linearRampToValueAtTime(1, t + down + hold + up);
+  }
+  // only the Steam Golem lets off steam; the rest of the armoured (the Aegis, the Chord-Wardens, the Pressman) are iron
+  // and stone. With no foe named (an old call), the Steam Golem is meant: it is the first of them
+  function steamy(def) { return !def || def.sprite === 'golem' || /steam/i.test(String(def.name || '')); }
   function famOf(def) {
     if (!def) return 'man';
     if (def.core) return 'core';
@@ -110,44 +157,49 @@ const Audio_ = (() => {
     return 'man';
   }
   const sfx = {
+    // footsteps, levelled against each other (the audit found stone 16 dB under grass, and grass a hiss)
     step: (surface) => {
-      if (surface === 'water') { noiseBurst(0.16, 0.13, 900 + rnd() * 400, 0.9, 'bandpass'); return; }
-      if (surface === 'grass') { noiseBurst(0.09, 0.1, 700 + rnd() * 300, 0.7, 'highpass'); return; }
-      if (surface === 'wood') { noiseBurst(0.05, 0.12, 120 + rnd() * 60, 1.4, 'bandpass'); tone(90 + rnd() * 30, 0.06, 0.05, 'triangle'); return; }
-      noiseBurst(0.08, 0.12, 300 + rnd() * 200, 0.8, 'lowpass');
+      if (surface === 'water') { noiseBurst(0.18, 0.16, 650 + rnd() * 250, 1.1, 'bandpass'); tone(170 + rnd() * 40, 0.08, 0.035, 'sine', 110); return; }
+      if (surface === 'grass') { noiseBurst(0.12, 0.08, 1500 + rnd() * 400, 0.7, 'bandpass'); return; }
+      if (surface === 'wood') { noiseBurst(0.06, 0.2, 230 + rnd() * 60, 1.4, 'bandpass'); tone(105 + rnd() * 25, 0.08, 0.09, 'triangle'); return; }
+      noiseBurst(0.07, 0.3, 700 + rnd() * 250, 0.9, 'bandpass'); tone(160 + rnd() * 30, 0.03, 0.03, 'triangle');
     },
     enemy: (def, ev) => {
       const fam = famOf(def);
       if (ev === 'alert') {
         if (fam === 'core') { sfx.bell(); return; }
         if (fam === 'beast') { sfx.hound(); return; }
-        if (fam === 'golem') { sfx.golem(); return; }
-        if (fam === 'quiet') { noiseBurst(0.3, 0.1, 2200, 1.2, 'highpass'); return; }
+        if (fam === 'golem') { sfx.golem(def); return; }
+        if (fam === 'quiet') { duck(0.22, 0.35, 0.5, 1.6); tone(6200, 1.6, 0.012, 'sine'); return; }
         tone(320, 0.22, 0.12, 'square', 180); noiseBurst(0.15, 0.12, 1200, 1); return;
       }
       if (ev === 'attack') {
-        if (fam === 'beast') { noiseBurst(0.22, 0.22, 700, 0.6, 'bandpass'); tone(140, 0.18, 0.12, 'sawtooth', 90); return; }
-        if (fam === 'golem') { noiseBurst(0.3, 0.3, 200, 0.8, 'lowpass'); tone(70, 0.3, 0.16, 'triangle', 45); return; }
+        // the Cacophony do not bite: "they harmonize with you and drag your Signature sharp" (Vol II)
+        if (fam === 'beast') { const f = 300 + rnd() * 60; bowed(f, 0.4, 0.07, [[1, 1.14]], 4); bowed(f * 1.06, 0.4, 0.06, [[1, 1.2]], 4); noiseBurst(0.12, 0.08, 3000, 0.8, 'bandpass'); return; }
+        if (fam === 'golem') { noiseBurst(0.3, 0.3, 200, 0.8, 'lowpass'); tone(70, 0.3, 0.16, 'triangle', 45); if (steamy(def)) noiseBurst(0.35, 0.06, 4200, 0.7, 'highpass'); return; }
         if (fam === 'core') { tone(660, 0.25, 0.12, 'sine', 330); return; }
-        if (fam === 'quiet') { noiseBurst(0.18, 0.12, 900, 0.7, 'bandpass'); return; }
+        if (fam === 'quiet') { duck(0.4, 0.12, 0.15, 0.6); return; }
         noiseBurst(0.2, 0.2, 500, 0.6, 'bandpass'); tone(110, 0.16, 0.1, 'triangle', 70); return;
       }
       if (ev === 'hurt') {
         if (fam === 'core') { tone(880, 0.18, 0.12, 'sine', 620); noiseBurst(0.08, 0.14, 2400, 1); return; }
-        if (fam === 'quiet') { noiseBurst(0.1, 0.08, 1800, 1.2, 'highpass'); return; }
-        if (fam === 'golem') { noiseBurst(0.14, 0.24, 300, 0.9, 'lowpass'); return; }
+        if (fam === 'quiet') { duck(0.6, 0.08, 0.05, 0.4); return; }
+        if (fam === 'golem') { noiseBurst(0.14, 0.24, 300, 0.9, 'lowpass'); tone(150, 0.12, 0.05, 'square', 110); if (steamy(def)) noiseBurst(0.2, 0.05, 4000, 0.7, 'highpass'); return; }
+        if (fam === 'beast') { bowed(520 + rnd() * 80, 0.22, 0.07, [[0.4, 1.3], [1, 0.82]], 4); return; }
         noiseBurst(0.12, 0.18, 800 + rnd() * 300, 1.1, 'bandpass'); tone(220, 0.12, 0.08, 'sawtooth', 120); return;
       }
       if (ev === 'death') {
         if (fam === 'core') return;
-        if (fam === 'beast') { noiseBurst(0.6, 0.26, 900, 0.5, 'bandpass'); tone(180, 0.7, 0.14, 'sawtooth', 40); return; }
-        if (fam === 'golem') { noiseBurst(0.5, 0.3, 160, 0.8, 'lowpass'); tone(60, 0.8, 0.16, 'triangle', 30); return; }
-        if (fam === 'quiet') { noiseBurst(0.4, 0.1, 2600, 1, 'highpass'); return; }
+        // "Death looks like a seizure and sounds like a violin being tuned by someone furious." (Vol II)
+        if (fam === 'beast') { const f = 360 + rnd() * 80; bowed(f, 1.1, 0.09, [[0.08, 1.09], [0.17, 0.93], [0.27, 1.14], [0.38, 0.9], [0.5, 1.22], [0.62, 0.86], [0.75, 1.1], [1, 0.62]], 4); noiseBurst(0.5, 0.05, 2600, 0.6, 'bandpass'); return; }
+        if (fam === 'golem') { noiseBurst(0.5, 0.3, 160, 0.8, 'lowpass'); tone(60, 0.8, 0.16, 'triangle', 30); if (steamy(def)) noiseBurst(1.4, 0.08, 3600, 0.6, 'highpass'); return; }
+        if (fam === 'quiet') { duck(0.3, 0.02, 0.1, 1.2); noiseBurst(1.2, 0.03, 400, 0.5, 'lowpass'); return; }
         noiseBurst(0.3, 0.16, 500, 0.7, 'lowpass'); tone(160, 0.5, 0.1, 'triangle', 60); return;
       }
       if (fam === 'core') { tone(528, 0.5, 0.035, 'sine'); return; }
-      if (fam === 'quiet') { noiseBurst(0.25, 0.05, 2400, 1.4, 'highpass'); return; }
-      if (fam === 'golem') { tone(48, 0.6, 0.05, 'triangle'); return; }
+      if (fam === 'quiet') { tone(6200, 0.8, 0.004, 'sine'); return; }
+      if (fam === 'golem') { tone(48, 0.6, 0.05, 'triangle'); if (steamy(def)) noiseBurst(0.5, 0.02, 3800, 0.7, 'highpass'); return; }
+      if (fam === 'beast') { bowed(410 + rnd() * 60, 0.7, 0.02, [[1, 1.03]], 3); return; }
       noiseBurst(0.2, 0.05, 600 + rnd() * 300, 1, 'bandpass');
     },
     bird: () => { const f = 1800 + rnd() * 900; tone(f, 0.09, 0.05, 'sine', f * 1.3); later(() => tone(f * 1.15, 0.08, 0.04, 'sine', f * 0.9), 140); },
@@ -158,20 +210,26 @@ const Audio_ = (() => {
     hit: () => { noiseBurst(0.12, 0.35, 250, 0.8, 'lowpass'); tone(90, 0.15, 0.2, 'triangle', 50); },
     glasshit: () => { tone(528, 0.5, 0.18, 'sine'); tone(1056, 0.4, 0.06, 'sine'); noiseBurst(0.1, 0.2, 2000, 1); },
     bow: () => { noiseBurst(0.12, 0.3, 1400, 0.6, 'bandpass'); tone(180, 0.18, 0.12, 'triangle', 90); },
-    shot: () => { noiseBurst(0.35, 0.6, 700, 0.4, 'lowpass'); tone(1200, 0.25, 0.1, 'sine', 300); },
-    hound: () => { noiseBurst(0.5, 0.25, 1800, 0.9, 'bandpass'); noiseBurst(0.3, 0.15, 350, 2, 'bandpass'); },
-    bell: () => { tone(440, 1.4, 0.18, 'sine'); tone(880 * 1.01, 1.0, 0.07, 'sine'); tone(1320, 0.5, 0.03, 'sine'); },
-    bellDie: () => { tone(440, 2.6, 0.2, 'sine', 300); tone(660, 1.4, 0.05, 'sine'); },
-    golem: () => { noiseBurst(0.6, 0.3, 500, 0.5, 'lowpass'); tone(60, 0.5, 0.3, 'square', 40); },
+    // a flintlock: the pan flashes, then the report ("the shot was a physical blow", Book One; "The pan flashed and the pistol kicked", Book Two)
+    shot: () => { noiseBurst(0.05, 0.12, 4200, 0.8, 'highpass'); later(() => { noiseBurst(0.45, 0.75, 2200, 0.5, 'lowpass'); noiseBurst(0.3, 0.45, 160, 0.9, 'bandpass'); tone(75, 0.3, 0.35, 'sine', 38); }, 45); },
+    // the hounds: overlapping wrong notes, a semitone and a tritone off one another, leaning together (Vol II)
+    hound: () => { const f = 290 + rnd() * 70; bowed(f, 0.75, 0.05, [[1, 1.04]], 3.5); bowed(f * 1.059, 0.7, 0.045, [[1, 0.99]], 3.5); bowed(f * 1.414, 0.65, 0.035, [[1, 1.06]], 3.5); noiseBurst(0.4, 0.04, 2800, 0.6, 'bandpass'); },
+    bell: () => bellStrike(440, 0.1, 2.0),
+    bellDie: () => { bellStrike(440, 0.11, 2.8, 0.68); noiseBurst(0.25, 0.12, 1800, 0.6, 'bandpass'); },
+    // the Steam Golem: iron, and steam let off
+    golem: (def) => { noiseBurst(0.6, 0.3, 500, 0.5, 'lowpass'); tone(60, 0.5, 0.3, 'square', 40); later(() => noiseBurst(0.05, 0.18, 1300, 3, 'bandpass'), 260); if (steamy(def)) noiseBurst(0.7, 0.05, 4200, 0.7, 'highpass'); },
     hurt: () => { noiseBurst(0.2, 0.35, 180, 1, 'lowpass'); tone(130, 0.3, 0.2, 'sawtooth', 70); },
     door: () => { tone(120, 0.5, 0.12, 'sawtooth', 70); noiseBurst(0.4, 0.1, 500, 0.5, 'lowpass'); },
+    // a floorboard giving under a foot (js/boards82b.js), and glass breaking (js/boar48.js): both were asked for and never made
+    creak: () => { bowed(150 + rnd() * 30, 0.45, 0.05, [[0.5, 0.86], [1, 0.95]], 2.5); noiseBurst(0.05, 0.1, 260, 1.2, 'bandpass'); },
+    shatter: () => { noiseBurst(0.3, 0.22, 4800, 0.7, 'highpass'); for (let k = 0; k < 6; k++) later(() => tone(2400 + rnd() * 3200, 0.12 + rnd() * 0.2, 0.03, 'sine'), k * 35 + rnd() * 30); },
     pickup: () => { tone(660, 0.1, 0.12); later(() => tone(990, 0.15, 0.12), 90); },
     ui: () => tone(520, 0.05, 0.06, 'square'),
     song: (hz, dur) => { tone(hz, dur || 1.2, 0.2, 'sine'); tone(hz * 2, dur || 1.2, 0.05, 'sine'); tone(hz * 3.01, (dur || 1.2) * 0.7, 0.02, 'sine'); },
     fifth: () => { tone(174, 0.6, 0.22, 'sine'); later(() => tone(174, 0.9, 0.22, 'sine', 116), 500); },
     murmur: () => tone(130 + rnd() * 10, 0.5, 0.05, 'triangle'),
     press: () => { tone(741, 0.9, 0.3, 'square'); tone(741 * 2, 0.5, 0.08, 'sine'); },
-    quiet: () => { if (ctx && !muted) { const t = ctx.currentTime; master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0.05, t + 0.3); master.gain.linearRampToValueAtTime(0.55, t + 1.6); } },
+    quiet: () => duck(0.09, 0.3, 0, 1.3),
     crack: () => { noiseBurst(1.2, 0.5, 200, 0.3, 'lowpass'); tone(174, 2.5, 0.3, 'sine', 60); tone(45, 2, 0.3, 'sawtooth'); },
     voice: () => { tone(220, 0.35, 0.08, 'triangle', 180); later(() => tone(196, 0.5, 0.08, 'triangle', 160), 300); },
   };
@@ -234,5 +292,5 @@ const Audio_ = (() => {
     return { request, preload, tick, debug, seek, get enabled() { return enabled; }, set enabled(v) { enabled = !!v; }, get current() { return want; }, get unlocked() { return unlocked; } };
   })();
 
-  return { init, resume, setScene, sfx, toggleMute, music, muffle, get muffled() { return muffleAmt; }, get ctx() { return ctx; }, withRoute, get master() { return master; }, get sfxBus() { return sfxBus; }, hum, get hums() { const o = {}; for (const k in hums) o[k] = hums[k].level; return o; }, get ready() { return !!ctx; }, get muted() { return muted; } };
+  return { init, resume, setScene, setNote, get note() { return droneHz; }, sfx, toggleMute, music, muffle, get muffled() { return muffleAmt; }, get ctx() { return ctx; }, withRoute, get master() { return master; }, get hushNode() { return hush; }, get sfxBus() { return sfxBus; }, hum, get hums() { const o = {}; for (const k in hums) o[k] = hums[k].level; return o; }, get ready() { return !!ctx; }, get muted() { return muted; } };
 })();

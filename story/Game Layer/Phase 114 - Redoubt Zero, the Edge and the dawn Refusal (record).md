@@ -24,6 +24,8 @@ The Kestrel flies there [PROPOSED mooring], as the book's crates came; no causew
 
 ## For the owner
 
+**Answered, 5 Dec:** "I approve of the proposals": every [PROPOSED] above stands. On the keepers' gear: "yes a weapon and armor", each fitted to the calling being played and to the land, from the lore. The prototypes are in `Phase 114d - The Rift keepers' gear (prototypes, for ruling).md`.
+
 - Every [PROPOSED] above: the wall cleared at the Refusal, the bunks, the Edge's length, the midges and the pegs, Two-Oh-Eight and the masks, the Kestrel's mooring at the Redoubt, its shape and its people, the taverns' names, Forty-Four, the mantlets, the look bringing the keeper, the encounter's numbers (seventy-five seconds; a third of you a burst; a burst every six and a half seconds), and Jory Pell of Greystairs. Say if any should change.
 - The keepers' realm gear (Souls rule 5): the Drift of Wells leaves the mask, and the Amalgam the patch; neither leaves a weapon or a piece of armour. Say if each should, and what.
 - Owed: the voices of Two-Oh-Eight and the Redoubt's three people (their lines are read aloud until the voices are next built).
