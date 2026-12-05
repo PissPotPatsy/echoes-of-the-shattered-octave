@@ -1,4 +1,4 @@
-// PREVIEW_URL-free: node tools/dev/framehash.js <url> <out.json>
+// node tools/dev/framehash.js <url> <out.json>
 // The Classic view's frame of a set of places, every clock pinned (as test/light21 takes it), hashed byte for byte, to
 // compare one build with another (Phase 137: every place without rooms of their own height the same as main). Run it
 // three times on the reference first: a place whose frame differs between runs there (sun-shaft motes, a clock that is
