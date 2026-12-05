@@ -1571,12 +1571,12 @@ const CANTABILE17 = (function () {
     AU.ctx = ctx;
     const root = ctx.createGain(); root.gain.value = 0; root.connect(A.sfxBus); AU.root = root;
     // the reef: two sines (the key and its octave) with a slow shimmer
-    const dg = ctx.createGain(); dg.gain.value = 0.0; dg.connect(root);
+    const dg = ctx.createGain(); dg.gain.value = 0.0; const dsh = ctx.createGain(); dsh.gain.value = 1; dg.connect(dsh); dsh.connect(root);   // (the shimmer rides on dsh, around 1: on dg's own level it swung ±0.35 about a level of 0.05, and sounded when the harbour counted; the sound audit, 5 Dec 2026)
     const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), o3 = ctx.createOscillator();
     o1.type = 'sine'; o2.type = 'sine'; o3.type = 'triangle';
     o1.frequency.value = B.NOTE_HZ[T.key]; o2.frequency.value = B.NOTE_HZ[T.key] * 2.003; o3.frequency.value = B.NOTE_HZ[T.key] * 0.5;
     const g2 = ctx.createGain(); g2.gain.value = 0.32; const g3 = ctx.createGain(); g3.gain.value = 0.5;
-    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.18; const lg = ctx.createGain(); lg.gain.value = 0.35; lfo.connect(lg); lg.connect(dg.gain);
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.18; const lg = ctx.createGain(); lg.gain.value = 0.35; lfo.connect(lg); lg.connect(dsh.gain);
     o1.connect(dg); o2.connect(g2); g2.connect(dg); o3.connect(g3); g3.connect(dg);
     for (const o of [o1, o2, o3, lfo]) o.start();
     AU.drone = { o: [o1, o2, o3], g: dg };
@@ -1585,9 +1585,9 @@ const CANTABILE17 = (function () {
     let last = 0, seed = 11; for (let i = 0; i < len; i++) { seed = (seed * 16807) % 2147483647; const w = seed / 2147483647 * 2 - 1; last = (last + 0.05 * w) / 1.05; d[i] = last * 3.4; }
     const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; lp.Q.value = 0.4;
-    const sg = ctx.createGain(); sg.gain.value = 0;
-    const sl = ctx.createOscillator(); sl.frequency.value = 0.11; const slg = ctx.createGain(); slg.gain.value = 0.35; sl.connect(slg); slg.connect(sg.gain);
-    src.connect(lp); lp.connect(sg); sg.connect(root); src.start(); sl.start();
+    const sg = ctx.createGain(); sg.gain.value = 0; const ssh = ctx.createGain(); ssh.gain.value = 1;   // (the surf's breathing rides on ssh, as the reef's shimmer does)
+    const sl = ctx.createOscillator(); sl.frequency.value = 0.11; const slg = ctx.createGain(); slg.gain.value = 0.35; sl.connect(slg); slg.connect(ssh.gain);
+    src.connect(lp); lp.connect(sg); sg.connect(ssh); ssh.connect(root); src.start(); sl.start();
     AU.surf = { g: sg, lp }; AU.srcs = [o1, o2, o3, lfo, src, sl];
   }
   // off the harbour's maps (or muted) the bed is faded out and its sources stopped: nothing of it runs, and nothing is

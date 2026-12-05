@@ -32781,7 +32781,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.g.3e08a0": {
 "auto": true,
-"d": 3.58,
+"d": 3.36,
 "kind": "greet",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.g.3e08a0.mp3",
@@ -32789,7 +32789,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.g.3e8bea": {
 "auto": true,
-"d": 5.35,
+"d": 4.7,
 "kind": "greet",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.g.3e8bea.mp3",
@@ -32797,7 +32797,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.g.ab0940": {
 "auto": true,
-"d": 8.35,
+"d": 6.89,
 "kind": "greet",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.g.ab0940.mp3",
@@ -32805,7 +32805,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.aether-glass.high": {
 "auto": true,
-"d": 17.59,
+"d": 14.9,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.aether-glass.high.mp3",
@@ -32813,7 +32813,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.aether-glass.low": {
 "auto": true,
-"d": 4.46,
+"d": 4.18,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.aether-glass.low.mp3",
@@ -32821,7 +32821,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.bless.0": {
 "auto": true,
-"d": 1.63,
+"d": 2.09,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.bless.0.mp3",
@@ -32829,7 +32829,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.bless.1": {
 "auto": true,
-"d": 1.51,
+"d": 1.94,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.bless.1.mp3",
@@ -32837,7 +32837,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.bless.2": {
 "auto": true,
-"d": 1.15,
+"d": 1.46,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.bless.2.mp3",
@@ -32845,7 +32845,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.governor-vance.high": {
 "auto": true,
-"d": 10.78,
+"d": 8.83,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.governor-vance.high.mp3",
@@ -32853,7 +32853,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.governor-vance.low": {
 "auto": true,
-"d": 4.63,
+"d": 4.22,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.governor-vance.low.mp3",
@@ -32861,7 +32861,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.hush-lamps.high": {
 "auto": true,
-"d": 11.02,
+"d": 8.78,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.hush-lamps.high.mp3",
@@ -32869,7 +32869,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.hush-lamps.low": {
 "auto": true,
-"d": 3.98,
+"d": 3.82,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.hush-lamps.low.mp3",
@@ -32877,7 +32877,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.kaelen-vance.high": {
 "auto": true,
-"d": 14.35,
+"d": 12.02,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.kaelen-vance.high.mp3",
@@ -32885,7 +32885,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.kaelen-vance.low": {
 "auto": true,
-"d": 8.18,
+"d": 6.98,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.kaelen-vance.low.mp3",
@@ -32893,7 +32893,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.lyra-ashgrove.high": {
 "auto": true,
-"d": 11.93,
+"d": 9.74,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.lyra-ashgrove.high.mp3",
@@ -32901,7 +32901,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.lyra-ashgrove.low": {
 "auto": true,
-"d": 6.24,
+"d": 5.35,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.lyra-ashgrove.low.mp3",
@@ -32909,7 +32909,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.oakhaven.high": {
 "auto": true,
-"d": 15.86,
+"d": 13.01,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.oakhaven.high.mp3",
@@ -32917,7 +32917,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.oakhaven.low": {
 "auto": true,
-"d": 5.62,
+"d": 4.82,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.oakhaven.low.mp3",
@@ -32925,7 +32925,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.refuse.0": {
 "auto": true,
-"d": 2.78,
+"d": 2.74,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.refuse.0.mp3",
@@ -32933,7 +32933,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.refuse.1": {
 "auto": true,
-"d": 1.87,
+"d": 2.26,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.refuse.1.mp3",
@@ -32941,7 +32941,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.refuse.2": {
 "auto": true,
-"d": 0.72,
+"d": 0.91,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.refuse.2.mp3",
@@ -32949,7 +32949,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-cacophony.high": {
 "auto": true,
-"d": 14.14,
+"d": 11.66,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-cacophony.high.mp3",
@@ -32957,7 +32957,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-cacophony.low": {
 "auto": true,
-"d": 4.01,
+"d": 3.91,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-cacophony.low.mp3",
@@ -32965,7 +32965,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-catalogue.high": {
 "auto": true,
-"d": 15.82,
+"d": 12.79,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-catalogue.high.mp3",
@@ -32973,7 +32973,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-catalogue.low": {
 "auto": true,
-"d": 3.74,
+"d": 3.58,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-catalogue.low.mp3",
@@ -32981,7 +32981,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-church.high": {
 "auto": true,
-"d": 16.25,
+"d": 13.27,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-church.high.mp3",
@@ -32989,7 +32989,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-church.low": {
 "auto": true,
-"d": 10.32,
+"d": 8.62,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-church.low.mp3",
@@ -32997,7 +32997,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-drift-kestrel.high": {
 "auto": true,
-"d": 9.19,
+"d": 7.82,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-drift-kestrel.high.mp3",
@@ -33005,7 +33005,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-drift-kestrel.low": {
 "auto": true,
-"d": 4.15,
+"d": 3.98,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-drift-kestrel.low.mp3",
@@ -33013,7 +33013,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-flambeaux.high": {
 "auto": true,
-"d": 14.88,
+"d": 11.98,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-flambeaux.high.mp3",
@@ -33021,7 +33021,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-flambeaux.low": {
 "auto": true,
-"d": 4.2,
+"d": 3.89,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-flambeaux.low.mp3",
@@ -33029,7 +33029,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-flume.high": {
 "auto": true,
-"d": 14.11,
+"d": 11.69,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-flume.high.mp3",
@@ -33037,7 +33037,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-flume.low": {
 "auto": true,
-"d": 10.01,
+"d": 8.06,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-flume.low.mp3",
@@ -33045,7 +33045,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-grafters.high": {
 "auto": true,
-"d": 10.58,
+"d": 9.12,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-grafters.high.mp3",
@@ -33053,7 +33053,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-grafters.low": {
 "auto": true,
-"d": 3.14,
+"d": 3.17,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-grafters.low.mp3",
@@ -33061,7 +33061,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-hedge.high": {
 "auto": true,
-"d": 13.39,
+"d": 11.38,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-hedge.high.mp3",
@@ -33069,7 +33069,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-hedge.low": {
 "auto": true,
-"d": 7.66,
+"d": 6.19,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-hedge.low.mp3",
@@ -33077,7 +33077,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-hush.high": {
 "auto": true,
-"d": 15.36,
+"d": 12.46,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-hush.high.mp3",
@@ -33085,7 +33085,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-hush.low": {
 "auto": true,
-"d": 4.68,
+"d": 4.25,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-hush.low.mp3",
@@ -33093,7 +33093,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-iron-synod.high": {
 "auto": true,
-"d": 14.71,
+"d": 12.36,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-iron-synod.high.mp3",
@@ -33101,7 +33101,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-iron-synod.low": {
 "auto": true,
-"d": 3.96,
+"d": 3.72,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-iron-synod.low.mp3",
@@ -33109,7 +33109,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-mausoleum-of-chords.high": {
 "auto": true,
-"d": 17.59,
+"d": 14.54,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-mausoleum-of-chords.high.mp3",
@@ -33117,7 +33117,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-mausoleum-of-chords.low": {
 "auto": true,
-"d": 11.86,
+"d": 9.5,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-mausoleum-of-chords.low.mp3",
@@ -33125,7 +33125,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-narrow.high": {
 "auto": true,
-"d": 15.31,
+"d": 12.38,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-narrow.high.mp3",
@@ -33133,7 +33133,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-narrow.low": {
 "auto": true,
-"d": 5.21,
+"d": 4.87,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-narrow.low.mp3",
@@ -33141,7 +33141,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-office-cutter.high": {
 "auto": true,
-"d": 15.7,
+"d": 13.15,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-office-cutter.high.mp3",
@@ -33149,7 +33149,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-office-cutter.low": {
 "auto": true,
-"d": 5.81,
+"d": 5.21,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-office-cutter.low.mp3",
@@ -33157,7 +33157,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-quarry.high": {
 "auto": true,
-"d": 13.32,
+"d": 10.78,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-quarry.high.mp3",
@@ -33165,7 +33165,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-quarry.low": {
 "auto": true,
-"d": 4.97,
+"d": 4.44,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-quarry.low.mp3",
@@ -33173,7 +33173,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-quiet-faith.high": {
 "auto": true,
-"d": 16.68,
+"d": 14.06,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-quiet-faith.high.mp3",
@@ -33181,7 +33181,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-quiet-faith.low": {
 "auto": true,
-"d": 3.46,
+"d": 3.26,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-quiet-faith.low.mp3",
@@ -33189,7 +33189,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-rite.high": {
 "auto": true,
-"d": 17.11,
+"d": 14.06,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-rite.high.mp3",
@@ -33197,7 +33197,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-rite.low": {
 "auto": true,
-"d": 6.29,
+"d": 5.38,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-rite.low.mp3",
@@ -33205,7 +33205,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-root.high": {
 "auto": true,
-"d": 14.95,
+"d": 12.24,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-root.high.mp3",
@@ -33213,7 +33213,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-root.low": {
 "auto": true,
-"d": 5.57,
+"d": 4.97,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-root.low.mp3",
@@ -33221,7 +33221,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-scribe-in-the-mist.high": {
 "auto": true,
-"d": 14.74,
+"d": 12.62,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-scribe-in-the-mist.high.mp3",
@@ -33229,7 +33229,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.the-scribe-in-the-mist.low": {
 "auto": true,
-"d": 11.3,
+"d": 9.17,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.the-scribe-in-the-mist.low.mp3",
@@ -33237,7 +33237,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.vesper.high": {
 "auto": true,
-"d": 12.46,
+"d": 10.49,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.vesper.high.mp3",
@@ -33245,7 +33245,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.vesper.low": {
 "auto": true,
-"d": 1.2,
+"d": 1.54,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.vesper.low.mp3",
@@ -33253,7 +33253,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.vox-bottles.high": {
 "auto": true,
-"d": 9.29,
+"d": 7.63,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.vox-bottles.high.mp3",
@@ -33261,7 +33261,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.vox-bottles.low": {
 "auto": true,
-"d": 5.54,
+"d": 4.75,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.vox-bottles.low.mp3",
@@ -33269,7 +33269,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.whisper-grove.high": {
 "auto": true,
-"d": 16.32,
+"d": 13.42,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.whisper-grove.high.mp3",
@@ -33277,7 +33277,7 @@ const VOICE_LINES = {
 },
 "p16h_vause.shared.whisper-grove.low": {
 "auto": true,
-"d": 14.5,
+"d": 11.9,
 "kind": "shared",
 "speaker": "p16h_vause",
 "src": "voices/p16h_vause/p16h_vause.shared.whisper-grove.low.mp3",
