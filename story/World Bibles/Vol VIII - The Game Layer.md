@@ -2490,6 +2490,7 @@ Record: `story/Game Layer/Phase 114d - The Rift keepers' gear (record).md`.
   - The reliefs' listening-jar, lantern-pole, kneeling apron and peg-mallet.
   - The penal coat's number, 163.
   - The two sets, "What the Wells Kept" and "What the Amalgam Gave Back".
+- **Ruled by the owner, 5 Dec, later:** "yes the other keeps should do the same": every realm's keepers will leave a pair chosen by the calling played, from their own land's lore (prototypes first). "yes do a proper jar in hand picture": the Listening-Jar is painted held in the hand.
 
 #### Phase 138: the sounds, as they should be (built, 5 Dec)
 Record: `story/Game Layer/Phase 138 - The sounds, as they should be (record).md`. The owner: "I want to make sure all the sounds in this game sound like they are supposed to". Every sound was recorded from the game's own output, measured, and set against the books.
