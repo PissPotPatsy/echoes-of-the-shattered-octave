@@ -102,7 +102,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const p = G.player; const keepArmor = Object.assign({}, p.armor), keepW = p.weapons.slice(), keepWi = p.weapon;
     p.armor.body = 'a_p100_coat'; p.armor.hands = 'a_p100_mitts'; p.armor.feet = 'a_p100_felts'; out.setTalk = GEAR87.special('talk') && !GEAR87.special('bell');
     G.murmurT = 0; R.talk(); run(B.TALK_S + 0.05); R.setQuiet(0); run(3, 0.1); out.slowQuiet = Math.abs(R.state().quiet - 2) < 0.11;
-    out.sets = GEAR87.SETS.length === 19 && GEAR87.SETS[18].id === 'watch';
+    out.sets = GEAR87.SETS.length >= 19 && GEAR87.SETS[18].id === 'watch';   // (Phase 114d added the Rift keepers' two sets after it)
     Object.assign(p.armor, { body: keepArmor.body, hands: keepArmor.hands, feet: keepArmor.feet }); p.weapons = keepW; p.weapon = keepWi;
     // ---- the battery rail: dead until the chock is knocked out at Nine's end; then three stops
     const rail = (which) => G.ents.find((e) => e && e._p100 === 'rail_' + which);

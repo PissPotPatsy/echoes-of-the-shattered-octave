@@ -38,6 +38,8 @@ The kit is the Watch's standing kit: lead coats, carbines, rammers, ear-cups and
 
 ## For the owner
 
+**Answered, 5 Dec:** "I accept. yes the player should get both. anything the cantor gets weapon wise should be something she sings with". Built; see `Phase 114d - The Rift keepers' gear (record).md`. Question 4 is still open.
+
 1. **Keep, change or swap any piece** (the names, the pictures, the numbers, what each one does).
 2. **Both keepers, or one?** As drawn, each keeper leaves a pair, so a player who does both gets two weapons and two armour pieces.
 3. **The Cantor's weapons:** the crook and the Bell-Mouth keep to "you have never picked up a sword". Is a staff all right for her, or should both her pieces be things she sings with?

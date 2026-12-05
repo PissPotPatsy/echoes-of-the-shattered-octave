@@ -448,7 +448,9 @@ const REDOUBT114 = (function () {
         enc.burstT = K.BURST_EVERY; enc.warned = false;
         const dd = Math.hypot(c.x - enc.x, c.y - enc.y);
         if (dd <= K.REACH) {
-          if (exposed(c.x, c.y)) { enc.hits++; p.hp = (Number(p.hp) || 0) - (Number(p.hpMax) || 10) * K.HIT; say(TX.burstHit, 'bad', 5000); try { if (typeof fx === 'function') fx('hurt', 400); } catch (e) { /* cosmetic */ } if (p.hp <= 0) { p.hp = 0; try { die(TX.burst); } catch (e) { warnOnce('die', e); } fail(); return; } }
+          const gm = (typeof GEAR114D !== 'undefined' && GEAR114D.burstMul) ? GEAR114D.burstMul() : 1;   // (Phase 114d: the penal coat's lead, the tuner's ear-cups)
+          if (exposed(c.x, c.y) && gm === 0) say(GEAR114D.TX.burstCoat, 'good', 3500);
+          else if (exposed(c.x, c.y)) { enc.hits++; p.hp = (Number(p.hp) || 0) - (Number(p.hpMax) || 10) * K.HIT * gm; say(TX.burstHit, 'bad', 5000); try { if (typeof fx === 'function') fx('hurt', 400); } catch (e) { /* cosmetic */ } if (p.hp <= 0) { p.hp = 0; try { die(TX.burst); } catch (e) { warnOnce('die', e); } fail(); return; } }
           else say(TX.burstCover, 'good', 3500);
         }
       }
