@@ -231,6 +231,11 @@ const OWED130 = (() => {
       gm._p130 = true; const W = gm.w;
       gm.rect(...GR.h1, 't_house'); gm.rect(...GR.h2, 't_house');
       gm.set(GR.door1[0], GR.door1[1], DOOR({ locked: '__never', lockMsg: TX.doorShut, label: TX.doorLabel }));
+      // js/trees83.js has already grown Greenroot's trees, in its own wrap of the build, to the room they had before these
+      // houses stood: an oak either side of the first (9.6 and 15.5 along the top) kept a crown sized for open ground that
+      // now reaches into the walls (test/trees83, from Phase 130 on). So they are put back as they were and grown again
+      // to the room they have now. Every other map's trees are left exactly as they are.
+      if (gm._t83 && typeof TREES83 !== 'undefined' && TREES83.apply && TREES83.sync) { try { TREES83.apply(gm, false); delete gm._t83; TREES83.sync({ greenroot: gm }); } catch (e) { /* the trees keep the size they had */ } }
       // the windows are people, not an effect: js/decals.js owns map.decals and clears them when its switch is off,
       // so they are kept here and put back after it every time it writes (decals(), below)
       gm._p130Dec = { [GR.win1[1] * W + GR.win1[0]]: 'p130_win_a', [GR.win2[1] * W + GR.win2[0]]: 'p130_win_b' };

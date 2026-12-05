@@ -3,6 +3,11 @@
 // ============================================================
 'use strict';
 const Audio_ = (() => {
+  // The sounds' own random numbers (noise, a pitch's wobble): never the game's Math.random. A hiss fills its noise with
+  // thousands of draws, and whether a sound plays in a given step can turn on the real clock (js/ripples.js spaces them
+  // by it), so drawing them from the shared stream shifted what the game drew next by machine speed (found 4 Dec 2026:
+  // test/kit12's seeded fight differed in its draw count about one run in seven). js/spatial-audio.js keeps its own the same way.
+  const rnd = (() => { let s = (Date.now() ^ 0x5bd1e995) >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; })();
   let muffler = null, muffleAmt = 0;
   // 0 = clear, 1 = heavily muffled (about 450 Hz); eases so it never clicks
   function muffle(a) {
@@ -61,7 +66,7 @@ const Audio_ = (() => {
     o1.connect(droneGain); o2.connect(droneGain); o3.connect(g3).connect(droneGain);
     o1.start(); o2.start(); o3.start();
     // wind: filtered noise
-    const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1;
     wind = ctx.createBufferSource(); wind.buffer = buf; wind.loop = true;
     const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 400; bp.Q.value = 0.6;
     windGain = ctx.createGain(); windGain.gain.value = 0;
@@ -84,7 +89,7 @@ const Audio_ = (() => {
   }
   function noiseBurst(dur, vol, freq, q, type) {
     if (!ctx || muted) return;
-    const n = ctx.createBufferSource(); const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate); const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; n.buffer = buf;
+    const n = ctx.createBufferSource(); const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate); const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1; n.buffer = buf;
     const f = ctx.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = freq; f.Q.value = q || 1;
     const g = ctx.createGain(); g.gain.setValueAtTime(vol, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
     n.connect(f).connect(g).connect(out()); n.start();
@@ -106,10 +111,10 @@ const Audio_ = (() => {
   }
   const sfx = {
     step: (surface) => {
-      if (surface === 'water') { noiseBurst(0.16, 0.13, 900 + Math.random() * 400, 0.9, 'bandpass'); return; }
-      if (surface === 'grass') { noiseBurst(0.09, 0.1, 700 + Math.random() * 300, 0.7, 'highpass'); return; }
-      if (surface === 'wood') { noiseBurst(0.05, 0.12, 120 + Math.random() * 60, 1.4, 'bandpass'); tone(90 + Math.random() * 30, 0.06, 0.05, 'triangle'); return; }
-      noiseBurst(0.08, 0.12, 300 + Math.random() * 200, 0.8, 'lowpass');
+      if (surface === 'water') { noiseBurst(0.16, 0.13, 900 + rnd() * 400, 0.9, 'bandpass'); return; }
+      if (surface === 'grass') { noiseBurst(0.09, 0.1, 700 + rnd() * 300, 0.7, 'highpass'); return; }
+      if (surface === 'wood') { noiseBurst(0.05, 0.12, 120 + rnd() * 60, 1.4, 'bandpass'); tone(90 + rnd() * 30, 0.06, 0.05, 'triangle'); return; }
+      noiseBurst(0.08, 0.12, 300 + rnd() * 200, 0.8, 'lowpass');
     },
     enemy: (def, ev) => {
       const fam = famOf(def);
@@ -131,7 +136,7 @@ const Audio_ = (() => {
         if (fam === 'core') { tone(880, 0.18, 0.12, 'sine', 620); noiseBurst(0.08, 0.14, 2400, 1); return; }
         if (fam === 'quiet') { noiseBurst(0.1, 0.08, 1800, 1.2, 'highpass'); return; }
         if (fam === 'golem') { noiseBurst(0.14, 0.24, 300, 0.9, 'lowpass'); return; }
-        noiseBurst(0.12, 0.18, 800 + Math.random() * 300, 1.1, 'bandpass'); tone(220, 0.12, 0.08, 'sawtooth', 120); return;
+        noiseBurst(0.12, 0.18, 800 + rnd() * 300, 1.1, 'bandpass'); tone(220, 0.12, 0.08, 'sawtooth', 120); return;
       }
       if (ev === 'death') {
         if (fam === 'core') return;
@@ -143,9 +148,9 @@ const Audio_ = (() => {
       if (fam === 'core') { tone(528, 0.5, 0.035, 'sine'); return; }
       if (fam === 'quiet') { noiseBurst(0.25, 0.05, 2400, 1.4, 'highpass'); return; }
       if (fam === 'golem') { tone(48, 0.6, 0.05, 'triangle'); return; }
-      noiseBurst(0.2, 0.05, 600 + Math.random() * 300, 1, 'bandpass');
+      noiseBurst(0.2, 0.05, 600 + rnd() * 300, 1, 'bandpass');
     },
-    bird: () => { const f = 1800 + Math.random() * 900; tone(f, 0.09, 0.05, 'sine', f * 1.3); later(() => tone(f * 1.15, 0.08, 0.04, 'sine', f * 0.9), 140); },
+    bird: () => { const f = 1800 + rnd() * 900; tone(f, 0.09, 0.05, 'sine', f * 1.3); later(() => tone(f * 1.15, 0.08, 0.04, 'sine', f * 0.9), 140); },
     rat: () => { noiseBurst(0.07, 0.06, 2600, 2, 'bandpass'); later(() => noiseBurst(0.05, 0.05, 3000, 2, 'bandpass'), 110); },
     rain: () => noiseBurst(1.6, 0.06, 1400, 0.4, 'lowpass'),
     thunder: () => { noiseBurst(2.2, 0.42, 180, 0.6, 'lowpass'); tone(48, 1.8, 0.22, 'triangle', 26); },
@@ -164,7 +169,7 @@ const Audio_ = (() => {
     ui: () => tone(520, 0.05, 0.06, 'square'),
     song: (hz, dur) => { tone(hz, dur || 1.2, 0.2, 'sine'); tone(hz * 2, dur || 1.2, 0.05, 'sine'); tone(hz * 3.01, (dur || 1.2) * 0.7, 0.02, 'sine'); },
     fifth: () => { tone(174, 0.6, 0.22, 'sine'); later(() => tone(174, 0.9, 0.22, 'sine', 116), 500); },
-    murmur: () => tone(130 + Math.random() * 10, 0.5, 0.05, 'triangle'),
+    murmur: () => tone(130 + rnd() * 10, 0.5, 0.05, 'triangle'),
     press: () => { tone(741, 0.9, 0.3, 'square'); tone(741 * 2, 0.5, 0.08, 'sine'); },
     quiet: () => { if (ctx && !muted) { const t = ctx.currentTime; master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0.05, t + 0.3); master.gain.linearRampToValueAtTime(0.55, t + 1.6); } },
     crack: () => { noiseBurst(1.2, 0.5, 200, 0.3, 'lowpass'); tone(174, 2.5, 0.3, 'sine', 60); tone(45, 2, 0.3, 'sawtooth'); },
@@ -215,7 +220,7 @@ const Audio_ = (() => {
           // seamless loop: the start of the file already holds the reverb tail of its own end
           start(e, other, 0); e.cur ^= 1; e.xf = XF;
         }
-        if (e.playing && !T.loop && act.ended) { e.playing = false; e.gap = T.gap[0] + Math.random() * (T.gap[1] - T.gap[0]); }
+        if (e.playing && !T.loop && act.ended) { e.playing = false; e.gap = T.gap[0] + rnd() * (T.gap[1] - T.gap[0]); }
         if (e.xf > 0) e.xf = Math.max(0, e.xf - dt);
         const nowAct = e.cur ? e.b : e.a, nowOld = e.cur ? e.a : e.b;
         const v = Math.max(0, Math.min(1, e.vol * VOL));
