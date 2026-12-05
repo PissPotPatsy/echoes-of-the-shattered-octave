@@ -118,7 +118,7 @@ const FLUME83 = (function () {
   const TRACK = 1, WATER = 2, SHALLOW = 3, PLANK = 4, MOSS = 5, MUD = 6;
   function floors() { return ['t_grass', typeof ROAD79 !== 'undefined' && ROAD79.ROAD ? ROAD79.ROAD : 't_cobble', 't_water', 't_shallows', 'p17c_plank', 't_moss', 't_moss_p20b_a']; }
   function lineCells(m, pts, w, fn) { const W = m.w; along(pts, 0.4, (px, py) => { for (let dy = 0; dy < w; dy++) for (let dx = 0; dx < w; dx++) { const x = Math.floor(px - (w - 1) / 2) + dx, y = Math.floor(py - (w - 1) / 2) + dy; if (x >= 1 && y >= 1 && x < m.w - 1 && y < m.h - 1) fn(x, y, y * W + x); } }); }
-  const distTo = (pts) => { const L = []; along(pts, 0.5, (x, y) => L.push(x, y)); return (x, y) => { let b = 1e9; for (let i = 0; i < L.length; i += 2) { const d = Math.hypot(L[i] - x, L[i + 1] - y); if (d < b) b = d; } return b; }; };
+  const distTo = (pts) => { const L = []; along(pts, 0.5, (x, y) => L.push(x, y)); return nearestOf(L); };   // (the same answer as a scan of every point; js/maps.js)
 
   // ---------------------------------------------------------------- build: the Stride
   function buildStride(up, down) {

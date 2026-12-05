@@ -385,8 +385,8 @@ const BEARINGS82B = (function () {
     for (const e of m.entities) { if (!e || e.dead) continue; if (Math.hypot(e.x - x, e.y - y) < (e.solid ? (e.radius || 0.3) + 0.55 : 0.5)) return false; }
     return true;
   };
-  function gateTo(maps, m, to) {
-    const gates = gatesOf(maps);
+  function gateTo(maps, m, to, known) {
+    const gates = known || gatesOf(maps);
     return gates.find((g) => g.from === m.id && g.to === to) || null;
   }
   function postSpot(maps, m, gs) {
@@ -418,10 +418,14 @@ const BEARINGS82B = (function () {
   const targets = (P) => { const R = (typeof window !== 'undefined' && window.P82B_REMAP && window.P82B_REMAP[P.map]) || {}; return P.to.map((t) => R[t] || t); };
   function placePosts(maps) {
     const placed = [];
+    // the ways between places are read once: a post is a thing standing on the ground, never a way, so placing one
+    // leaves them as they were (they were read afresh for every post before, to the same list)
+    let gates = null;
     for (const P of allPosts()) {
       const m = maps[P.map]; if (!m || !m.entities) continue;
       if (m.entities.some((e) => e && e._p82bPost === P.id)) continue;
-      const to = targets(P), gs = to.map((t) => gateTo(maps, m, t)).filter(Boolean); if (gs.length !== to.length) continue;
+      if (!gates) gates = gatesOf(maps);
+      const to = targets(P), gs = to.map((t) => gateTo(maps, m, t, gates)).filter(Boolean); if (gs.length !== to.length) continue;
       const at = postSpot(maps, m, gs);
       if (!at) { warnOnce('no room for ' + P.id, P); continue; }
       // Greenroot's own rule (js/parish.js): a hint is one short line, and the long words are read with `look`

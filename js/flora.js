@@ -110,38 +110,62 @@ const FLORA = (() => {
     if (cache[key]) { for (const s of cache[key]) addTuft(map, Object.assign({}, s)); return; }
     const rng = mulberry32(hashStr(map.id) ^ 0xF10A);
     // cell classes
-    const texAt = (x, y) => (x < 0 || y < 0 || x >= map.w || y >= map.h) ? null : floorName(map, x, y);
+    // The floor's name and whether a cell is blocked are read once a cell here (nothing changes them while the tufts
+    // are placed: the tufts go into the map only at the end), instead of thousands of times through the same calls.
+    const MW = map.w, MH = map.h, texOf = new Array(MW * MH), blk = new Uint8Array(MW * MH);
+    for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) { texOf[y * MW + x] = floorName(map, x, y); blk[y * MW + x] = map.isBlocked(x, y) ? 1 : 0; }
+    const texAt = (x, y) => (x < 0 || y < 0 || x >= MW || y >= MH) ? null : texOf[y * MW + x];
+    const isB = (x, y) => (x < 0 || y < 0 || x >= MW || y >= MH) ? map.isBlocked(x, y) : blk[y * MW + x] === 1;
     // patches near where the player arrives are favoured, so the grass is met rather than hidden in the far corners
     const near0 = (x, y) => 1 + 3 * Math.exp(-Math.hypot(x - map.spawn.x, y - map.spawn.y) / 9);
     const grassCells = [], reedCells = [], shallowCells = [];
+    // how many cobble cells and water cells lie in any box of the map, from running totals (a cell's 5 x 5 or 3 x 3
+    // neighbourhood is then four reads, not twenty-five or nine; cells off the map count as neither, as before)
+    const W1 = MW + 1, cob = new Int32Array(W1 * (MH + 1)), wat = new Int32Array(W1 * (MH + 1));
+    for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) { const t = texOf[y * MW + x], o = (y + 1) * W1 + x + 1;
+      cob[o] = (t === 't_cobble' ? 1 : 0) + cob[o - 1] + cob[o - W1] - cob[o - W1 - 1]; wat[o] = (t === 't_water' ? 1 : 0) + wat[o - 1] + wat[o - W1] - wat[o - W1 - 1]; }
+    const inBox = (S, x0, y0, x1, y1) => { x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(MW - 1, x1); y1 = Math.min(MH - 1, y1); if (x0 > x1 || y0 > y1) return 0;
+      return S[(y1 + 1) * W1 + x1 + 1] - S[y0 * W1 + x1 + 1] - S[(y1 + 1) * W1 + x0] + S[y0 * W1 + x0]; };
     for (let y = 1; y < map.h - 1; y++) for (let x = 1; x < map.w - 1; x++) {
-      if (map.isBlocked(x, y)) continue;
+      if (isB(x, y)) continue;
       const t = texAt(x, y);
       if (t === 't_grass' || t === 't_moss') {
         // grass near a road gets extra weight so the verges grow thick
-        let road = 0; for (let dy = -2; dy <= 2 && !road; dy++) for (let dx = -2; dx <= 2; dx++) if (texAt(x + dx, y + dy) === 't_cobble') { road = 1; break; }
+        const road = inBox(cob, x - 2, y - 2, x + 2, y + 2) > 0 ? 1 : 0;
         grassCells.push([x, y, (road ? 3 : 1) * near0(x, y)]);
       }
       if (t === 't_grass' || t === 't_moss' || t === 't_shallows') {
-        let near = false; for (let dy = -1; dy <= 1 && !near; dy++) for (let dx = -1; dx <= 1; dx++) if (texAt(x + dx, y + dy) === 't_water') { near = true; break; }
+        const near = inBox(wat, x - 1, y - 1, x + 1, y + 1) > 0;
         if (near) reedCells.push([x, y, near0(x, y)]); else if (t === 't_shallows' && map.floor === 't_shallows') shallowCells.push([x, y, near0(x, y)]);
       }
     }
     const doors = []; for (const k in map.doors) doors.push([(k % map.w) + 0.5, ((k / map.w) | 0) + 0.5]);
     const solids = map.entities.filter(e => e.solid && !e.dead).map(e => [e.x, e.y, (e.radius || 0.3) + 0.08]);
+    // The doors, the solid things and the scenery's props a tuft must keep clear of, each listed under every cell its
+    // circle reaches: a point in a cell can only be inside a circle listed there, so testing that cell's list gives
+    // the same answer as testing them all.
+    const discs = new Map();
+    const disc = (x, y, r) => { const d = [x, y, r]; for (let j = Math.floor(y - r); j <= Math.floor(y + r); j++) for (let i = Math.floor(x - r); i <= Math.floor(x + r); i++) { const k = j * 65536 + i, l = discs.get(k); if (l) l.push(d); else discs.set(k, [d]); } };
+    for (const d of doors) disc(d[0], d[1], 1.2);
+    for (const so of solids) disc(so[0], so[1], so[2]);
+    for (const p of (map._scn || [])) disc(p.x, p.y, (p.radius || 0.3) + 0.4);
     const spots = [];
+    // The tufts already placed, by the cell they stand in: a new tuft is tested only against the nine cells round it
+    // (every spacing is under one cell, so nothing further off can be too close). Same answer as testing them all.
+    const byCell = new Map(), cellKey = (x, y) => Math.floor(y) * 65536 + Math.floor(x);
+    const keep = (e) => { const k = cellKey(e.x, e.y); const l = byCell.get(k); if (l) l.push(e); else byCell.set(k, [e]); spots.push(e); };
     const free = (x, y, type, spacing) => {
       const cx = Math.floor(x), cy = Math.floor(y), t = texAt(cx, cy);
-      if (cx < 1 || cy < 1 || cx >= map.w - 1 || cy >= map.h - 1 || map.isBlocked(cx, cy)) return false;
+      if (cx < 1 || cy < 1 || cx >= map.w - 1 || cy >= map.h - 1 || isB(cx, cy)) return false;
       if (type === 'grass' ? !(t === 't_grass' || t === 't_moss') : !(t === 't_grass' || t === 't_moss' || t === 't_shallows')) return false;
-      for (const [dx, dy] of [[0.3, 0], [-0.3, 0], [0, 0.3], [0, -0.3]]) if (map.isBlocked(Math.floor(x + dx), Math.floor(y + dy))) return false;
-      for (const d of doors) if (Math.hypot(x - d[0], y - d[1]) < 1.2) return false;
-      for (const s of solids) if (Math.hypot(x - s[0], y - s[1]) < s[2]) return false;
-      for (const p of (map._scn || [])) if (Math.hypot(x - p.x, y - p.y) < (p.radius || 0.3) + 0.4) return false;
-      for (const p of spots) if (Math.hypot(x - p.x, y - p.y) < spacing) return false;
+      for (const [dx, dy] of [[0.3, 0], [-0.3, 0], [0, 0.3], [0, -0.3]]) if (isB(Math.floor(x + dx), Math.floor(y + dy))) return false;
+      const near = discs.get(cy * 65536 + cx); if (near) for (const d of near) if (Math.hypot(x - d[0], y - d[1]) < d[2]) return false;
+      for (let j = cy - 1; j <= cy + 1; j++) for (let i = cx - 1; i <= cx + 1; i++) { const l = byCell.get(j * 65536 + i); if (l) for (const p of l) if (Math.hypot(x - p.x, y - p.y) < spacing) return false; }
       return true;
     };
-    const weighted = (list) => { let sum = 0; for (const c of list) sum += c[2]; let t = rng() * sum; for (const c of list) { t -= c[2]; if (t <= 0) return c; } return list[0]; };
+    // Each list's total is summed once, in the same order as before (so to the same last bit), not on every pick.
+    const sums = new Map();
+    const weighted = (list) => { let sum = sums.get(list); if (sum === undefined) { sum = 0; for (const c of list) sum += c[2]; sums.set(list, sum); } let t = rng() * sum; for (const c of list) { t -= c[2]; if (t <= 0) return c; } return list[0]; };
     const fill = (type, cells, budget) => {
       if (!budget || !cells.length) return;
       const target = Math.min(CAP - spots.length, budget), stop = spots.length + target;
@@ -152,7 +176,7 @@ const FLORA = (() => {
           for (let tries = 0; tries < 6; tries++) {
             const a = rng() * Math.PI * 2, r = Math.sqrt(rng()) * spread, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
             if (!free(x, y, type, type === 'reed' ? 0.42 : 0.28)) continue;
-            const e = makeTuft(rng, type, +x.toFixed(2), +y.toFixed(2)); spots.push(e); break;
+            const e = makeTuft(rng, type, +x.toFixed(2), +y.toFixed(2)); keep(e); break;
           }
         }
       }
