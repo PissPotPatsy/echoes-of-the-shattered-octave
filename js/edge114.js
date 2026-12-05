@@ -225,7 +225,7 @@ const EDGE114 = (function () {
   // ---------------------------------------------------------------- joined into the world
   function join(maps) {
     if (!maps || maps[EDGE] || !maps[MAP] || typeof GameMap === 'undefined' || typeof RIFT100 === 'undefined' || !maps.p113_tip) return false;
-    defs(); art();
+    defs();
     if (!onWall(maps[MAP])) return false;
     maps[EDGE] = buildEdge();
     const back = maps[EDGE].cells[E0.door[1] * EW + E0.door[0]]; if (back && back.portal) { back.portal.x = P.front[0]; back.portal.y = P.front[1]; back.portal.dir = P.dir + PI; }
@@ -403,10 +403,10 @@ const EDGE114 = (function () {
 
   // ---------------------------------------------------------------- wiring
   function wire() {
-    defs(); (typeof LATEART !== 'undefined' ? LATEART.later('edge114', art) : art());
+    defs();   // (the pictures are drawn the first time the Watch is entered: nothing of this place is needed before)
     if (typeof buildAllMaps === 'function') { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); try { join(maps); } catch (e) { warnOnce('build', e); } return maps; }; }
     if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function (id) {
-      try { if (id === EDGE && G.maps && G.maps[EDGE]) edgeLight(true); } catch (e) { warnOnce('light', e); }
+      try { if (id === EDGE || id === MAP) art(); if (id === EDGE && G.maps && G.maps[EDGE]) edgeLight(true); } catch (e) { warnOnce('light', e); }
       const r = _l.apply(this, arguments);
       try { inWellT = 0; arriveSaid = false; if (walker.stage && walker.stage < 5) resetWalker(); if (id !== EDGE) relief.on = false; sync(); if (id === EDGE) { resetWalker(); if (walker.stage === 0 && seen(4)) walker.stage = 5; } } catch (e) { warnOnce('load', e); }
       return r; }; }
