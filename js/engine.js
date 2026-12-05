@@ -295,6 +295,8 @@ const Engine = (() => {
     if (m.lvls) { any = true; for (let i = 0; i < m.lvls.length; i++) if (m.lvls[i] + 1 > top) top = m.lvls[i] + 1; }
     if (m.verts) { any = true; for (let i = 0; i < m.verts.length; i++) if (m.verts[i] > top) top = m.verts[i]; }
     for (let i = 0; i < m.cells.length; i++) { const c = m.cells[i]; if (c && c.top != null) { any = true; if (c.top > top) top = c.top; } }
+    // ceilings that change height room to room (map.ceilH, Phase 137) are drawn by the relief walk
+    if (m.ceilH) for (let i = 0; i < m.ceilH.length; i++) if (m.ceilH[i] > 0) { any = true; break; }
     m.relief = any; m.maxTop = top;
     return any;
   }
@@ -441,12 +443,16 @@ const Engine = (() => {
     }
     const ceilZ = map.ceilZ || 1;                     // absolute ceiling height (interiors)
     const ceilMap = map.ceilCells, ceilTexList = map.ceilTextures ? map.ceilTextures.map(n => textures[n]) : null;
+    // Phase 137: a room may have its own ceiling height (map.ceilH). Then the relief walk draws the ceilings too, from
+    // the top of the screen down, each cell at its own height; every other map keeps the row cast below untouched.
+    const ceilCol = relief && !outdoor && !!ceilTex && !!map.ceilH;
     const decals = map.decals || null;                // cell index -> decal texture name
     const MAT_W = 4, MAT_G = 5;
 
     for (let y = 0; y < h; y++) {
       const isFloor = y > horizon;
       if (relief && isFloor) continue;   // the column pass owns the ground on relief maps
+      if (ceilCol) continue;             // ...and, where rooms differ in height, the ceilings too (Phase 137)
       if (!isFloor) {
         if (outdoor) {
           const sy = Math.max(0, Math.min(h - 1, y - ((cam.pitch + cam.bob) * S | 0) + (h >> 2)));
@@ -726,6 +732,7 @@ const Engine = (() => {
     // past tall faces for as long as anything taller could still show above.
     if (relief) {
       const CX = cam.x, CY = cam.y, CZ = cam.z;   // hoisted: these are read per pixel
+      let clipT = 0;                              // (Phase 137) the first row not yet filled from the top
       const sideTex = map.sideTex || null;     // per-cell riser texture names
       const maxTop = map.maxTop != null ? map.maxTop : 2;
       const ditherOn = !!opts.dither;
@@ -740,7 +747,7 @@ const Engine = (() => {
         if (t1 <= t0) return clip;
         const yA = horizon + h * (CZ - z0) / t0, yB = horizon + h * (CZ - z1) / t1;
         if (!(yB < yA)) return clip;                  // edge-on, or seen from behind
-        let ys = Math.ceil(yB); if (ys < 0) ys = 0;
+        let ys = Math.ceil(yB); if (ys < clipT) ys = clipT;
         let ye = yA < h ? Math.floor(yA) : h - 1; if (ye > clip - 1) ye = clip - 1;
         if (ye < ys) return clip;
         const dt = t1 - t0, dz = z1 - z0, K = h * (CZ - z0);
@@ -773,7 +780,7 @@ const Engine = (() => {
       const riser = (x, rdx, rdy, t, zLo, zHi, wallX, side, texHi, zSplit, texLo, clip, ci) => {
         if (zHi - zLo < 0.02) return clip;
         const yT = horizon + h * (CZ - zHi) / t, yBt = horizon + h * (CZ - zLo) / t;
-        let ys = yT | 0; if (ys < 0) ys = 0;
+        let ys = yT | 0; if (ys < clipT) ys = clipT;
         let ye = yBt < h ? yBt | 0 : h - 1; if (ye > clip - 1) ye = clip - 1;
         if (ye < ys) return clip;
         let tx = (wallX * TEX) | 0;
@@ -804,8 +811,39 @@ const Engine = (() => {
           fb[o] = outdoor ? tint(px, fUse, fogR, fogG, fogB, cr, cg, cb) : shade(px, fUse, cr, cg, cb);
           dbuf[o] = t; mbuf[o] = MAT_W;
         }
+        // (Phase 137) a face that meets the ceilings drawn from the top moves that front down; one that does not is
+        // ground's, as before
+        if (ceilCol && ys <= clipT) { clipT = ye + 1; return ye >= clip - 1 ? ys : clip; }
         return ys < clip ? ys : clip;
       };
+      // (Phase 137) a ceiling: a level plane above the eye, from t0 to t1, drawn from the top of the screen down
+      const csurf = (x, rdx, rdy, t0, t1, z, tex, clip) => {
+        if (t0 < 0.03) t0 = 0.03;
+        if (t1 <= t0 || z <= CZ + 1e-4) return;
+        const yA = horizon + h * (CZ - z) / t0, yB = horizon + h * (CZ - z) / t1;
+        let ys = Math.ceil(yA); if (ys < clipT) ys = clipT;
+        let ye = Math.floor(yB); if (ye > clip - 1) ye = clip - 1; if (ye > horizon) ye = horizon;
+        if (ye < ys) return;
+        const dz = z - CZ;
+        let o = ys * w + x;
+        for (let y = ys; y <= ye; y++, o += w) {
+          const pp = horizon - y; if (pp <= 0) break;
+          const t = h * dz / pp;
+          const fx = CX + t * rdx, fy = CY + t * rdy;
+          const tx = ((fx - Math.floor(fx)) * TEX) & 63, ty = ((fy - Math.floor(fy)) * TEX) & 63;
+          let px = tex[ty * TEX + tx];
+          if (far) { const fm = farMix(t); if (fm > 0) px = fm >= 1 ? avgOf(tex) : mixPx(px, avgOf(tex), fm); }
+          let f = light * (1 - t * fogMul); if (f < 0) f = 0;
+          f = ambient + (1 - ambient) * f; f *= flick;
+          if (nL && (y === ys || (y & 3) === 0)) { if (t < 10) { sampleLightV(fx, fy); lcr = LR; lcg = LG; lcb = LB; } else lcr = lcg = lcb = 0; }
+          const fi = Math.round(f * 255) / 255;
+          fb[o] = shade(px, fi, lcr, lcg, lcb); dbuf[o] = t; mbuf[o] = 7;
+        }
+        if (ys <= clipT) clipT = ye + 1;
+      };
+      const CH = map.ceilH, cAt = (ci) => { const v = CH ? CH[ci] : 0; return v > 0 ? v : ceilZ; };
+      const ceilTexOf = (ci) => { if (ceilMap && ceilTexList) { const idx = ceilMap[ci]; if (idx && ceilTexList[idx]) return ceilTexList[idx]; } return ceilTex; };
+      const edgeTex = (map.ceilEdgeTex && textures[map.ceilEdgeTex]) || stoneTex;
       // interiors: walls reach the ceiling unless they carry their own top
       const wallTop0 = map.ceil ? ceilZ : 0;
       const maxIter = far ? Math.max(160, mw + mh + 2) : 160;   // FAR: a ray may cross the whole map
@@ -818,11 +856,14 @@ const Engine = (() => {
         if (rdx < 0) { stepX = -1; sdx = (CX - cx) * ddx; } else { stepX = 1; sdx = (cx + 1 - CX) * ddx; }
         if (rdy < 0) { stepY = -1; sdy = (CY - cy) * ddy; } else { stepY = 1; sdy = (cy + 1 - CY) * ddy; }
         let clip = h, side = 0, tIn = 0, nearest = 1e9;
+        clipT = 0;
         let capZ = null, capTex = null;     // set while the ray crosses the top of a block
         for (let iter = 0; iter < maxIter; iter++) {
           // -- the surface of the cell the ray is crossing, from tIn to tOut
           const tOut = sdx < sdy ? sdx : sdy;
           let zOut;
+          const pci = cy * mw + cx;
+          if (ceilCol) csurf(x, rdx, rdy, tIn, tOut, cAt(pci), ceilTexOf(pci), clip);
           if (capZ !== null) {
             zOut = capZ;
             if (capZ < CZ) clip = surf(x, rdx, rdy, tIn, capZ, tOut, capZ, capTex, clip);
@@ -842,9 +883,9 @@ const Engine = (() => {
           }
           // nothing further can show: the screen is full, or the tallest thing
           // on the map would still project below what is already drawn
-          if (clip <= 0) break;
-          // (when the eye is above everything, things only approach the horizon)
-          if (tOut > 0.05 && (maxTop >= CZ ? horizon + h * (CZ - maxTop) / tOut : horizon) >= clip) break;
+          if (clip <= clipT) break;
+          // (when the eye is above everything, things only approach the horizon; with ceilings to draw, the walk goes on)
+          if (!ceilCol && tOut > 0.05 && (maxTop >= CZ ? horizon + h * (CZ - maxTop) / tOut : horizon) >= clip) break;
           // -- step into the next cell
           if (sdx < sdy) { sdx += ddx; cx += stepX; side = 0; } else { sdy += ddy; cy += stepY; side = 1; }
           if (cx < 0 || cy < 0 || cx >= mw || cy >= mh) break;
@@ -855,6 +896,8 @@ const Engine = (() => {
           const base = (smooth && smooth[ci]) ? gAt(CX + tIn * rdx, CY + tIn * rdy, cx, cy) : (heightMap ? heightMap[ci] : 0);
           capZ = null;
           if (c && c.door) {
+            // (Phase 137) the ceiling steps down into the doorway: its face, seen from below, whatever the door is doing
+            if (ceilCol) { const cF = cAt(pci), cN = cAt(ci); if (cN < cF - 0.02) clip = riser(x, rdx, rdy, tIn, cN, cF, wallX, side, edgeTex, -1e9, null, clip); }
             const d = doors[ci]; const openAmt = d ? d.open : 0;
             if (openAmt < 0.98) {
               let tD, frac, hit = true, dSide = side;
@@ -866,24 +909,27 @@ const Engine = (() => {
               if (hit && frac >= openAmt) {
                 clip = riser(x, rdx, rdy, tIn, zOut, base, wallX, side, sideOf(cx, cy), -1e9, null, clip);
                 clip = surf(x, rdx, rdy, tIn, base, tD, base, texOfFloor(cx, cy), clip);
+                if (ceilCol) csurf(x, rdx, rdy, tIn, tD, cAt(ci), ceilTexOf(ci), clip);   // (Phase 137) the doorway's own ceiling, to the leaf
                 const dTex = textures[c.tex] || stoneTex;
                 clip = riser(x, rdx, rdy, tD, base, base + 1, frac - openAmt, dSide, dTex, base, dTex, clip, ci);
-                // a lintel over the door, up to the ceiling of a tall room
-                if (wallTop0 > base + 1) clip = riser(x, rdx, rdy, tD, base + 1, wallTop0, frac - openAmt, dSide, stoneTex, base + 1, stoneTex, clip);
+                // a lintel over the door, up to the ceiling of a tall room (Phase 137: of the doorway itself)
+                const wTopF = ceilCol ? cAt(ci) : wallTop0;
+                if (wTopF > base + 1) clip = riser(x, rdx, rdy, tD, base + 1, wTopF, frac - openAmt, dSide, stoneTex, base + 1, stoneTex, clip);
                 if (tD < nearest) nearest = tD;
                 // past a closed door: only taller things beyond can still show
-                capZ = Math.max(base + 1, wallTop0); capTex = dTex; tIn = tD;
+                capZ = Math.max(base + 1, wTopF); capTex = dTex; tIn = tD;
                 continue;
               }
             }
             // an open (or missed) door is ground
             if (base > zOut) clip = riser(x, rdx, rdy, tIn, zOut, base, wallX, side, sideOf(cx, cy), -1e9, null, clip);
+            if (ceilCol) { const cF = cAt(pci), cN = cAt(ci); if (cN < cF - 0.02) clip = riser(x, rdx, rdy, tIn, cN, cF, wallX, side, edgeTex, -1e9, null, clip); }
             continue;
           }
           if (c) {
             // a block: its face rises from whatever ground is in front to its
             // top; above its own base it wears the wall texture
-            const top = c.top != null ? c.top : Math.max(base + 1, wallTop0);
+            const top = c.top != null ? c.top : Math.max(base + 1, ceilCol ? cAt(pci) : wallTop0);
             const wTex = textures[c.tex] || stoneTex;
             if (tIn < nearest && top > zOut + 0.02) nearest = tIn;
             clip = riser(x, rdx, rdy, tIn, zOut, top, wallX, side, wTex, base, sideOf(cx, cy), clip, ci);
@@ -895,12 +941,16 @@ const Engine = (() => {
             if (tIn < nearest) nearest = tIn;
             clip = riser(x, rdx, rdy, tIn, zOut, base, wallX, side, sideOf(cx, cy), -1e9, null, clip);
           }
+          // (Phase 137) the ceiling steps down into this cell: the face of the step, seen from below
+          if (ceilCol) { const cF = cAt(pci), cN = cAt(ci); if (cN < cF - 0.02) clip = riser(x, rdx, rdy, tIn, cN, cF, wallX, side, edgeTex, -1e9, null, clip); }
         }
         // what the ray never reached is air: haze below the horizon, sky above
         zbuf[x] = nearest; ztop[x] = clip;
         // rows at or above the horizon already hold sky or ceiling (and their depth)
         let o = (horizon + 1) * w + x;
         for (let y = horizon + 1; y < clip; y++, o += w) { if (y < 0) continue; dbuf[o] = 1e9; mbuf[o] = 0; fb[o] = fogPx; }
+        // (Phase 137) where the ceilings are drawn here, what no ray reached above is the dark of the room
+        if (ceilCol) { const yE = Math.min(clip, horizon + 1); let q = clipT * w + x; for (let y = clipT; y < yE; y++, q += w) { if (y < 0) continue; dbuf[q] = 1e9; mbuf[q] = 0; fb[q] = fogPx; } }
       }
     }
 

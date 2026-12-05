@@ -573,6 +573,14 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 **The optimisation, part two: the graphics chip (29 Nov).** The True 3D view draws with the graphics chip; the Classic view paints every pixel on one processor core. A safety net was sending phones and laptops to Classic for good after four slow seconds at the start of play. Now the warm-up is let pass, a slow stretch first makes the 3D picture smaller (Options has a new row, "3D drawing size"), a phone begins at a small picture as phone games do, and a machine parked in Classic is tried once more. The Performance overlay says which view is drawing, at what size, and what the world's step costs. The world builds a fifth quicker. (Stepping far-off people less often was built too, measured at nothing, and taken out.) The record is `story/Game Layer/Optimisation of 29 Nov 2026, part two - the graphics chip.md`.
 
+**Rooms of their own height (4 Dec, Phase 137).** A place no longer has one ceiling for every room. In the Cloister of the Lost Choir the choir-room rises under its painted barrel vault ("high and narrow", as Book One has it) and the nine-foot Aegis stands under it at last, while the vestry stays a small low room; in the Malting the old malt-store where the presses stand is the tallest room and the archive is still "a long low room under the kiln". Both views draw it; every other place is unchanged, frame for frame and vertex for vertex. Options, "Rooms of their own height". Record: `story/Game Layer/Phase 137 - Rooms of their own height.md`.
+
+| The Cloister's choir-room under its vault (3D view, Cinematic) | The low vestry, seen from the choir-room |
+|---|---|
+| ![The Cloister's choir-room](screenshots/p137-cloister-choir-3d.jpg) | ![The vestry doorway](screenshots/p137-cloister-vestry-3d.jpg) |
+| From the Malting's raised clerks' hall, the low door to the archive (Classic) | Pressing Room I, the old malt-store |
+| ![The Malting archive door](screenshots/p137-malting-archive.jpg) | ![The Malting pressing room](screenshots/p137-malting-press-3d.jpg) |
+
 **The world built faster (4 Dec, Phase 135).** Starting or loading a game builds all 104 places first. That build is now a third faster, and starting a game on the slowed machine takes 13.5 seconds where it took 15.2 (two seconds of play included). The places come out the same to the last bit: every map is fingerprinted before and after (`tools/dev/mapprint.js`), and `test/build135` keeps it so. Record: `story/Game Layer/Phase 135 - The world built faster.md`.
 
 **The title sooner (2 Dec).** Twenty of the newer places painted their pictures before the title could appear; they now do it while you are at the title and the character screens. On the slowed machine the title comes 2.2 seconds sooner (9.1 and 8.6 s before, 6.8 and 6.5 s after), with the very same pictures. Record: `story/Game Layer/Optimisation of 2 Dec 2026 - the title sooner.md`.

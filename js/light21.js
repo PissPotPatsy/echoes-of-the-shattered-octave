@@ -568,7 +568,9 @@ vec3 r3dShade(R3DSurf s) {
       const i = cy * W + cx, c = grid[i];
       let z;
       let slope = false;
-      if (c && !c.door) z = relief ? (c.top != null ? c.top : Math.max(groundC(cx, cy) + 1, wTop0)) : (c.top != null ? c.top : 1);
+      // (Phase 137) where rooms have their own ceilings a wall stands as tall as the tallest ceiling beside it (js/r3d21.js)
+      const wTopHere = (m.ceil && m.ceilH && m.ceilAt) ? Math.max(m.ceilAt(cx + 1, cy), m.ceilAt(cx - 1, cy), m.ceilAt(cx, cy + 1), m.ceilAt(cx, cy - 1)) : wTop0;
+      if (c && !c.door) z = relief ? (c.top != null ? c.top : Math.max(groundC(cx, cy) + 1, wTopHere)) : (c.top != null ? c.top : 1);
       else if (relief && m.smooth && m.smooth[i] && m.verts) { const W1 = W + 1, v = cy * W1 + cx, V = m.verts; z = Math.min(V[v], V[v + 1], V[v + W1], V[v + W1 + 1]); slope = true; }
       else z = groundC(cx, cy);
       d[i] = z * ZK; if (d[i] > maxH) maxH = d[i];

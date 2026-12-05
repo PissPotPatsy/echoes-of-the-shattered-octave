@@ -231,7 +231,7 @@ const RIGGING = (function () {
     ANCHORS.forEach((a, i) => add(a.map, propEnt(maps[a.map], { sprite: 'p12r_post', x: a.x, y: a.y, scale: a.scale || 1.0, use: 'p12r_look', glow: 0.2, _p12r: { k: 'anchor', i } })));
     CHANDS.forEach((c, i) => {
       const m = maps[c.map]; if (!m) return;
-      const z = m.ceilZ || 1, tall = z > 1.6, drop = tall ? 1.35 : 0.55, sc = z - drop;
+      const z = m.ceilAt ? m.ceilAt(Math.floor(c.x), Math.floor(c.y)) : (m.ceilZ || 1), tall = z > 1.6, drop = tall ? 1.35 : 0.55, sc = z - drop;   // (the ceiling of the room it hangs in: Phase 137)
       add(c.map, propEnt(m, { sprite: tall ? 'p12r_chandt' : 'p12r_chand', x: c.x, y: c.y, scale: sc, yOff: -drop, lightCol: [58, 38, 12], use: 'p12r_look', _p12r: { k: 'chand', i, drop } }));
     });
     SCAFFS.forEach((s, i) => add(s.map, propEnt(maps[s.map], { sprite: 'p12r_scaffold', x: s.x, y: s.y, scale: 1.35, use: 'p12r_look', _p12r: { k: 'scaff', i } })));
@@ -251,7 +251,7 @@ const RIGGING = (function () {
     if (k === 'chand') {
       if (e._p12r.fall) return;                        // mid-fall: the animation owns the entity
       if (hasBit('p12r_ch', i, 8)) { e.sprite = 'p12r_wreck'; e.scale = 0.42; e.yOff = 0; e.lightCol = null; e.glow = 0; e.label = 'The wreck of a chandelier. The room is darker for it.'; }
-      else { const z = (G.map && G.map.ceilZ) || 1, tall = z > 1.6, drop = e._p12r.drop; e.sprite = tall ? 'p12r_chandt' : 'p12r_chand'; e.scale = z - drop; e.yOff = -drop; e.lightCol = [58, 38, 12]; e.label = 'A chandelier hangs on a rusted chain that creaks when nobody touches it. A shot or a clean cut would bring it down.'; }
+      else { const z = (G.map && G.map.ceilAt) ? G.map.ceilAt(Math.floor(e.x), Math.floor(e.y)) : ((G.map && G.map.ceilZ) || 1), tall = z > 1.6, drop = e._p12r.drop = tall ? 1.35 : 0.55; e.sprite = tall ? 'p12r_chandt' : 'p12r_chand'; e.scale = z - drop; e.yOff = -drop; e.lightCol = [58, 38, 12]; e.label = 'A chandelier hangs on a rusted chain that creaks when nobody touches it. A shot or a clean cut would bring it down.'; }
     } else if (k === 'scaff') {
       if (e._p12r.fall) return;
       if (hasBit('p12r_sc', i, 8)) { e.sprite = 'p12r_scrap'; e.scale = 0.5; e.label = 'What is left of a scaffold.'; }
