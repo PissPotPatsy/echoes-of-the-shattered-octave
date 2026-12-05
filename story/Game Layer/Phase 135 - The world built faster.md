@@ -56,9 +56,9 @@ A run varies: the same code gave 2.6 to 3.6 s for the cold build here. The media
 ## Tests
 
 - `test/build135.test.js`: 9 of 9.
-- **Every suite, the whole set of 240**, on the branch, in two halves at once (that is, under load): 227 green the first time; 5,353 checks passed, 15 failed, in 13 suites.
-  - **Eight pass when run again alone**, and every one is a check on timing or speed or a frame-by-frame comparison, the kinds that go red when two browsers share the two-core machine: `air11` 64/64, `cinematic24` 6/6, `net19` 52/52, `sync19` 56/56, `flume16` 93/93, `hands109p` 8/8, `pixelhands110` 14/14, `light21` 21/21.
-  - **Five fail in exactly the same way on main**, so they are not this pass's: `trees83` (two Greenroot oaks whose crowns reach a wall), `own124` (the count of borrowed faces has changed since the count was written), `kit12` (its seeded fight, and the browser crashing during it), `hands122` (the nails' pixel count on the bare fist), `screens` (a screenshot that times out or crashes the browser on this machine). This machine's browser is newer than the old build machine's, which may be why. They are listed for a later look.
+- **Every suite, the whole set of 240**, on the branch, in two halves at once (that is, under load), with a newer Playwright than the machine's own (1.65.2, Chromium 1255; see `story/Game Layer/The failing suites, 4 Dec 2026 (record).md`): 227 green the first time; 5,353 checks passed, 15 failed, in 13 suites.
+  - **Every one of the thirteen was traced** (the same record). Run again with the machine's own Playwright (`/opt/npm-tools`, 1.63.0), one at a time, on this branch: `cinematic24` 6/6, `net19` 52/52, `sync19` 56/56, `flume16` 93/93, `hands109p` 8/8, `pixelhands110` 14/14, `light21` 21/21, `hands122` 9/9, `screens` 60/60, `build135` 9/9; `air11` 64/64 twice (one more run before that had failed a timing check, as it does on main now and then).
+  - **Three were faults in main itself, not this pass's**, and are mended on their own branch: `trees83` (two Greenroot oaks reaching into Phase 130's houses), `own124` (Phase 130's two people who borrow faces), `kit12` (the birds' and rats' timer, and the sounds drawing from the game's random stream).
 - **Not done:** a look on a real device; a Codex review (not installed on the new account).
 
 ## Files
