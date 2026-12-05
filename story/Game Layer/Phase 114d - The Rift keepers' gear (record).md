@@ -15,6 +15,11 @@
 
 ## The pieces
 
+**Numbers changed the same day** under the owner's rule that keeper gear cannot be "the best ones in the game by a long shot" (`Rulings of 5 Dec 2026.md`): every weapon is at most 16 damage a second, body armour at most 7. The tables below show the numbers as first built. Now:
+- **Weapons:** the Lead-Bound Sword is 5–11 at 0.5; the Carbine 8–15 at 0.75; the Lantern-Pole 6–13; the Peg-Driver 8–16; the Black-Tile Edge 5–11 at 0.5; the Watch Carbine 10–20; the Rammer 7–15; the Maul 8–17.
+- **Armour:** the Habit, the Breastplate and the Penal Coat are 7; the Apron and the Store-Keeper's Coat 6; the Vambrace 2; the Mantlet 3.
+- **Set:** "What the Amalgam Gave Back" is +1 armour.
+
 **The Edge (what the Wells kept):**
 
 | Calling | Weapon | Armour |

@@ -20,6 +20,11 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   check(!/Math\.random\s*\(\s*\)\s*[<>]/.test(src.replace(/Math\.random\(\) < 1 \/ 3/, '')), 'nothing else is left to chance (only the breastplate\'s one-in-three)');
   for (const id of Object.keys(M.ART)) { const g = M.grid(id); if (g.filter(Boolean).length < 120) { check(false, 'the picture of ' + id + ' is drawn'); } }
   check(Object.keys(M.ART).length === 24, 'every piece has its picture');
+  // the owner, 5 Dec: "although these weapons are good they cannot be the best ones in the game by a long shot"
+  const dps = (w) => (w.dmg[0] + w.dmg[1]) / 2 / (w.speed || 1), CAP = { body: 7, head: 3, shield: 3, hands: 2, feet: 2 };
+  const overW = Object.entries(M.WEAPON_DEFS).filter(([, w]) => dps(w) > 16).map(([k, w]) => k + ' ' + dps(w).toFixed(1));
+  const overA = Object.entries(M.ARMOR_DEFS).filter(([, a]) => a.ar > CAP[a.slot]).map(([k, a]) => k + ' ' + a.ar);
+  check(!overW.length && !overA.length && dps(M.BAYONET) <= 16, 'none of it is near the best in the game: no weapon over 16 damage a second (the best do 25 to 38), no body armour over 7 (the best is 13)' + (overW.length || overA.length ? ': ' + overW.concat(overA).join(', ') : ''));
   const tsv = fs.readFileSync(path.join(__dirname, '..', 'tools', 'i18n', 'p114-gear.tsv'), 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('\t'));
   const en = new Set(tsv.map((l) => l[0])), missing = M.TEXTS.filter((t) => !en.has(t));
   check(!missing.length && tsv.every((l) => l.length === 2 && l[1].trim()), 'every line has its French' + (missing.length ? ': missing ' + missing.slice(0, 2).join(' | ') : ''));

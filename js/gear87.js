@@ -104,7 +104,7 @@ const GEAR87 = (function () {
     { id: 'p114redoubt', name: S('What the Amalgam Gave Back'), home: 'Redoubt Zero, the Maw\'s southern lip',
       armor: [['a_p114g_vambrace', 'a_p114g_cups', 'a_p114g_plate', 'a_p114g_qmcoat', 'a_p114g_penal', 'a_p114g_mantlet']],
       weapons: ['p114g_tile', 'p114g_bell', 'p114g_rcarbine', 'p114g_bar', 'p114g_rammer', 'p114g_maul'],
-      t: {}, f: { ar: 2 }, tLine: S('(a pair: there is no third piece)'), fLine: S('the pair together: +2 armour') },
+      t: {}, f: { ar: 1 }, tLine: S('(a pair: there is no third piece)'), fLine: S('the pair together: +1 armour') },
   ];
   const BY_ID = {}; for (const s of SETS) BY_ID[s.id] = s;
   // which set a piece belongs to (the design puts every piece in exactly one)
