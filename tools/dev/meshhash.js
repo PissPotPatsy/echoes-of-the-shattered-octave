@@ -3,7 +3,7 @@
 // so before any extension adds its own triangles), to compare one build with another (Phase 137).
 // Phase 140: the guard waits on the boot (EAVES78, Engine.canvas, the title); Engine.sprites.proctor does not exist
 // (Engine.sprites holds textures), so the old guard waited forever. G.maps is read only after the create flow.
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright'); const fs = require('fs');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright'); const fs = require('fs'); const open140 = require('./open140');
 const [url, out] = process.argv.slice(2);
 const IDS = ['tavern', 'chapel', 'greenhall', 'quarry', 'rootvault', 'cloister', 'catacombs', 'oakhaven', 'deepwoods', 'p94_anchorage', 'p95_house', 'mill', 'p22_hanger', 'mausoleum', 'belfry', 'malting', 'wickhouse', 'surgery', 'lyra_house', 'watchhouse', 'underhedge', 'clearing', 'whispergrove', 'greenroot'];
 (async () => {
@@ -11,10 +11,7 @@ const IDS = ['tavern', 'chapel', 'greenhall', 'quarry', 'rootvault', 'cloister',
   const p = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage(); p.setDefaultTimeout(600000);
   await p.addInitScript(() => { window.__r3d21 = { automation: true }; });
   await p.goto(url + '/index.html?nosw=1');
-  await p.waitForFunction(() => typeof EAVES78 !== 'undefined' && typeof Engine !== 'undefined' && !!Engine.canvas && G.state === 'title', null, { polling: 250 });
-  await hit('#btn-new'); await p.locator('#cname').fill('Wren Ashby'); await hit('#c-next'); await hit('.classlist button'); await hit('#c-next'); await hit('#c-next');
-  for (let i = 0; i < 20 && !(await p.locator('#c-go').count()); i++) { const c = p.locator('#create-panel .list button').first(); if (await c.count()) await c.dispatchEvent('click'); else await p.locator('#create-panel button').filter({ hasText: /Continue|Begin|Confirm|Accept/ }).first().dispatchEvent('click'); }
-  await hit('#c-go'); await hit('#btn-intro-skip'); await p.waitForFunction(() => G.state === 'play');
+  await open140(p);
   await p.evaluate(() => {
     window.requestAnimationFrame = () => 0; R3D.setMode('on'); window.__mh = {};
     R3D.extendMesh((m, h) => { const B = h.B; const v = new Uint8Array(B.v.buffer, B.v.byteOffset, B.nv * 12 * 4), ix = new Uint8Array(B.i.buffer, B.i.byteOffset, B.ni * B.i.BYTES_PER_ELEMENT); let x = 0x811c9dc5 | 0; for (let i = 0; i < v.length; i++) x = Math.imul(x ^ v[i], 16777619); for (let i = 0; i < ix.length; i++) x = Math.imul(x ^ ix[i], 16777619); window.__mh[m.id] = (x >>> 0).toString(16) + ' v' + B.nv + ' i' + B.ni; return 0; });

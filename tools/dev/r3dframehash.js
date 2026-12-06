@@ -5,17 +5,13 @@
 // js/r3d21.js l. 248) at six and at noon. Today, with no wheel, every rest frame equals main's — the baseline
 // the build is judged against. Run it twice on the reference first: a frame that changes between runs (motes, a
 // clock not pinned) is not comparable.
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright'); const fs = require('fs');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright'); const fs = require('fs'); const open140 = require('./open140');
 const [url, out] = process.argv.slice(2);
 (async () => {
   const b = await chromium.launch({ args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage(); p.setDefaultTimeout(600000);
   await p.goto(url + '/index.html?nosw=1');
-  await p.waitForFunction(() => typeof EAVES78 !== 'undefined' && typeof Engine !== 'undefined' && !!Engine.canvas && G.state === 'title' && typeof R3D !== 'undefined' && !!document.getElementById('r3d21-gl'), null, { polling: 250 });
-  const hit = (sel) => p.locator(sel).first().dispatchEvent('click');
-  await hit('#btn-new'); await p.locator('#cname').fill('Wren Ashby'); await hit('#c-next'); await hit('.classlist button'); await hit('#c-next'); await hit('#c-next');
-  for (let i = 0; i < 20 && !(await p.locator('#c-go').count()); i++) { const c = p.locator('#create-panel .list button').first(); if (await c.count()) await c.dispatchEvent('click'); else await hit('#c-next'); }
-  await hit('#c-go'); await hit('#btn-intro-skip'); await p.waitForFunction(() => G.state === 'play');
+  await open140(p);
   const res = await p.evaluate(() => {
     if (R3D.setMode) R3D.setMode('on');
     let h = null;

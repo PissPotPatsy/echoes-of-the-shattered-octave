@@ -93,7 +93,7 @@ The old tools do not reach the 3D view, so two of the four checks are new files 
 1. **`tools/dev/meshhash.js` (exists):** the quarry's merged hash is the **same at six −10 s, six +0.5 s and noon**; with `GFX.wheel140` off it **equals main's**, and with it on it differs from main's by the wheel's two quads only; every other place's hash equals main's. This is the proof that the rest of the quarry is untouched.
 2. **`tools/dev/wheelhash.js` (new):** hashes the wheel's own small mesh (vertex, index) at 0° and at the turn's mid-angles (90°, 180°, 270°); the four differ from one another, and at rest — every hour but the 1.6 s of the two changes — the hash equals the 0° hash. It reports the wheel's angle from the game's hour, not from a stored value.
 3. **`tools/dev/framehash.js` (exists; edited):** add the quarry's six (tod 0.25) and noon (0.5) scenes to its scene list; at those times the classic frame **equals main's** — the classic view never moves. The tool renders one frame per scene and has no delta, so the mid-turn frame is the 3D tool's alone.
-4. **`tools/dev/r3dframehash.js` (new):** with the 3D view on, screenshots `#r3d21-gl` at the same times and hashes the PNG bytes: six −10 s equals main's, six +0.5 s **differs** (the wheel is turning), six +2 s and noon equal main's (the wheel is back at its start), and with `GFX.wheel140` off six +0.5 s equals main's.
+4. **`tools/dev/r3dframehash.js` (new):** with the 3D view on, screenshots `#r3d21-gl` at the same times and hashes the PNG bytes: six −10 s equals main's, six +0.5 s **differs** (the wheel is turning), six +2 s and noon equal main's (the wheel is back at its start), and with `GFX.wheel140` off six +0.5 s equals main's. The tool has two scenes today (six, noon); the build adds the mid-turn times.
 
 The 3D tool pins what `framehash` pins (every clock, the weather, the animated decos and the camera) so a run is byte-stable: run it three times on main first, as `framehash`'s header requires.
 
@@ -123,8 +123,9 @@ The 3D tool pins what `framehash` pins (every clock, the weather, the animated d
 ### 6.1 Files the builder owns
 
 - `js/wheel140.js` (new) — the wheel's small mesh, its angle from the hour, its turn, its switch; registered as a pass at order 25.
+- `tools/dev/open140.js` (new, written) — the boot guard and the game's own create flow, once, for the four hash tools.
 - `tools/dev/wheelhash.js` (new, written) — the wheel's own mesh hash at four angles.
-- `tools/dev/r3dframehash.js` (new, written) — the 3D view's frame hash at four times, from `#r3d21-gl`.
+- `tools/dev/r3dframehash.js` (new, written) — the 3D view's frame hash at six and noon today (the build adds the mid-turn times), from `#r3d21-gl`.
 - `test/wheel140.test.js` (new).
 - The record, `story/Game Layer/Phase 140 - ... (record).md`; the Vol VIII entry; the README section with its pictures; the ROADMAP box; `ASSETS.md` if a picture is added.
 
