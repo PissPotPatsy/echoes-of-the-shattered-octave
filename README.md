@@ -73,6 +73,8 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 *This is the work of pull request #119 (Phases 75 to 79). The play buttons at the top of this page open the game GitHub publishes from `main`, so they carry all of this from the moment that pull request is merged: **[play in your browser](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/)** · **[play on your phone](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/?touch=1)**.*
 
+**The roadmap recounted (Phase 139, 6 December 2026).** Docs only: no game code, asset or in-game line changed. The open count was wrong — 42 boxes, not 54 — and five "next:" lines were stale: four pointed at work finished in November, and the fifth at pack weight and wear, which the plan's P4.6 owns. Seven boxes that were already built are now ticked, each with the phase that built it; every remaining box is placed with the stage that closes it, or named as not claimed. [`ROADMAP.md`](ROADMAP.md) is the count's source; [`HANDOVER.md`](HANDOVER.md) mirrors it; record: [`story/Game Layer/Phase 139 - Where the work stands (record).md`](story/Game%20Layer/Phase%20139%20-%20Where%20the%20work%20stands%20(record).md).
+
 **Everyone moves.** Every person and creature keeps their painting and now walks, talks and strikes with real limbs.
 
 <table>

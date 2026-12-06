@@ -1,13 +1,14 @@
-# What is still to be done (1 December 2026)
+# What is still to be done (1 December 2026; recount and Phase 139 added 6 December 2026)
 
 Written for the owner before he changes GitHub accounts, and for whoever picks the work up next. Everything built so far is merged to `main`. This file lists what is not done, what is waiting on the owner, what is at risk in an account change, and how the work is done here.
 
-The full list of every unticked item is `ROADMAP.md` (54 open boxes). This file puts the live ones first.
+The full list of every unticked item is `ROADMAP.md` (**30 open boxes**, recounted 6 December 2026 by Phase 139; the 54 this file carried until this recount). This file puts the live ones first.
 
 ## 1. Everything is on main
 
 - Latest pieces merged: the owed work of 30 November (pull request #178), six more faces (#179), and the Carrow Bore hung (Phase 129; the pull request that carries this file).
 - No working copy on the build machine held unpushed or uncommitted work when this was written, apart from that last pull request.
+- Phase 139 (6 December 2026) recounted the roadmap against the records: seven built boxes ticked with the phase that built each, five stale "next:" lines removed and one dated block standing in their place ("Where the work stands, 6 December 2026"), and the open count brought to 30. Record: `story/Game Layer/Phase 139 - Where the work stands (record).md`. Docs only; no code, asset or French changed.
 - Eight old branches on GitHub hold commits that are **not** on main. They are old trials whose pull requests were closed unmerged, or that never had one. Nothing here should be merged without looking, and nothing should be deleted without the owner's word:
 
 | Branch | Commits not on main | What it is |
