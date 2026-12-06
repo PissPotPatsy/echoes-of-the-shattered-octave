@@ -2,7 +2,7 @@
 
 Written for the owner before he changes GitHub accounts, and for whoever picks the work up next. Everything built so far is merged to `main`. This file lists what is not done, what is waiting on the owner, what is at risk in an account change, and how the work is done here.
 
-The full list of every unticked item is `ROADMAP.md` (**30 open boxes**, recounted 6 December 2026 by Phase 139; the 54 this file carried until this recount). This file puts the live ones first.
+The full list of every unticked item is `ROADMAP.md` (**49 open boxes**, recounted 6 December 2026; 30 at Phase 139, and Phase 141's own row is open only for the owner's suite run). This file puts the live ones first.
 
 ## 1. Everything is on main
 

@@ -127,7 +127,7 @@ const CHURCH55 = (function () {
     try {
       if (f.p127_tail === 1 && S_.run && typeof CALLINGS127B === 'object' && Engine.cam) {
         const tail = CALLINGS127B.tailPlace(S_.head);
-        inPlace = typeof tail === 'number' && Math.abs(Engine.cam.x - ROAD_X) <= 1.6 && Math.abs(Engine.cam.y - tail) <= 1.6;
+        inPlace = typeof tail === 'number' && Math.hypot(Engine.cam.x - ROAD_X, Engine.cam.y - tail) <= 1.6;
       }
     } catch (e) { inPlace = false; }
     if (!f.p55_heard && S_.head < STOP_Y && (Number(G.noise) || 0) > LOUD && !inPlace) {

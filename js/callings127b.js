@@ -57,12 +57,14 @@ const CALLINGS127B = (function () {
 
   // ================================================================ the sight (§3.3)
   const INK = '#7a5a3a', GOLD = '#e8b048', RED = '#b04830', PALE = '#fff0c0', GORGET = '#e8c860', COLLAR = '#c8c8c8', FLAME = '#ffd070';
-  // the Inquisitor and the furnace-crane are one figure (the census's crane and its censer); the choir is the
-  // sixteen deacons, the Flambeaux the six proctors, the sisters the crowd's townswomen (church55 stages all of them)
+  // the Inquisitor is the furnace-crane (church55's _p55 'crane'/'crane2', rite43's _r43 'crane', the ignatius npc);
+  // his censer is its own figure and carries only the arc; the choir is the sixteen deacons, the Flambeaux the six
+  // proctors, and the sisters are rite43's own 'sis0'/'sis1' (a sprite check alone would mark the whole crowd)
   const RANK = (e) => {
     if (!e || e.hidden || e.dead) return null;
     const sp = String(e.sprite || ''), q = String(e._p55 || ''), r = String(e._r43 || '');
-    if (q === 'crane' || q === 'crane2' || q === 'cens' || r === 'crane' || e.id === 'ignatius') return 'inquisitor';
+    if (q === 'cens') return 'censer';
+    if (q === 'crane' || q === 'crane2' || r === 'crane' || e.id === 'ignatius') return 'inquisitor';
     if (sp === 'herald') return 'herald';
     if (sp === 'deacon') return 'choir';
     if (sp === 'sis0' || sp === 'sis1' || r === 'sis0' || r === 'sis1') return 'sisters';
@@ -96,12 +98,19 @@ const CALLINGS127B = (function () {
     try { if (!g.visiblePt(x, y, d)) return null; } catch (err) { /* no depth buffer */ }
     return { x, y, h: 14, proj: true };
   }
-  // the Inquisitor: one red-gold pip, ringed, over the head; the censer's arc dotted under the hand
+  // the Inquisitor: one red-gold pip, ringed, over the head
   function drawInquisitor(g, t, fade, rec) {
     const p = at(g, t, 1.75); if (!p) return false;
     const x = p.x, y = p.y - (p.proj ? 1 : 6), a = fade * 0.95;
     px(g, x - 1, y - 1, 5, 5, INK, a); px(g, x, y, 3, 3, GOLD, a); px(g, x + 1, y + 1, 1, 1, RED, a);
-    if (t.e && t.e.sprite === 'p12_censer') { for (let k = 0; k < 5; k++) px(g, x - 6 - k * 2, y + 7 + (k & 1), 1, 1, GOLD, a * (0.8 - k * 0.12)); }
+    rec.x = x; rec.y = y;
+    return true;
+  }
+  // the censer: the arc dotted under the hand, and no pip (the crane wears that)
+  function drawCenser(g, t, fade, rec) {
+    const p = at(g, t, 1.62); if (!p) return false;
+    const x = p.x, y = p.y, a = fade * 0.9;
+    for (let k = 0; k < 5; k++) px(g, x - 6 - k * 2, y + 7 + (k & 1), 1, 1, GOLD, a * (0.8 - k * 0.12));
     rec.x = x; rec.y = y;
     return true;
   }
@@ -196,19 +205,20 @@ const CALLINGS127B = (function () {
     f.p127_reliefT = (Number(f.p127_reliefT) || 0) + Math.max(0, Math.min(0.25, Number(dt) || 0));
     if (f.p127_reliefT < 90) return false;
     let told = 0; try { told = Number(MALTING61.toldCount()) || 0; } catch (e) { told = 0; }
+    let here = false; try { here = G.mapId === ((typeof MALTING61 === 'object' && MALTING61.YARD) || 'p61_yard'); } catch (e) { here = false; }
     if (told >= 4) {   // C2: enough of the benches told, and he believes the transit warrant
       f.p127_relief = 3; f.p127_believed = 1;
-      say(TX.believed, '', 7000);
+      if (here) say(TX.believed, '', 7000);
     } else {
       f.p127_relief = 2;
-      say(TX.clerkBack, '', 6000);
+      if (here) say(TX.clerkBack, '', 6000);
     }
     return true;
   }
   C().register('penitent', {
     radius: 10,
     targets,
-    draw: { inquisitor: drawInquisitor, herald: drawHerald, choir: drawChoir, sisters: drawSisters, flambeaux: drawFlambeaux },
+    draw: { inquisitor: drawInquisitor, censer: drawCenser, herald: drawHerald, choir: drawChoir, sisters: drawSisters, flambeaux: drawFlambeaux },
     lines: { first: TX.first },
   });
   // the Clerk's clock, read from the archivist's own registration (js/callings127.js): the relief's ninety
@@ -216,7 +226,7 @@ const CALLINGS127B = (function () {
   function clerkTick(dt) {
     try {
       let yard = 'p61_yard'; try { if (typeof MALTING61 === 'object' && MALTING61.YARD) yard = MALTING61.YARD; } catch (e) { /* name */ }
-      if (G.mapId === yard) reliefDone(dt);   // the ninety seconds are the yard's own
+      reliefDone(dt);   // ninety seconds of play; the lines are said only while you are in the yard
       if (Number(F().p127_relief) === 3 && G.mapId !== yard) F().p127_relief = 2;   // believed for one visit
     } catch (e) { warnOnce('relief', e); }
   }
