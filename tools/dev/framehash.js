@@ -2,8 +2,8 @@
 // The Classic view's frame of a set of places, every clock pinned (as test/light21 takes it), hashed byte for byte, to
 // compare one build with another (Phase 137: every place without rooms of their own height the same as main). Run it
 // three times on the reference first: a place whose frame differs between runs there (sun-shaft motes, a clock that is
-// not pinned) cannot be compared this way. Phase 140: the guard waits on what this build has (EAVES78, G.maps,
-// Engine.canvas); Engine.sprites.proctor does not exist (Engine.sprites holds textures).
+// not pinned) cannot be compared this way. Phase 140: the guard waits on the boot (EAVES78, Engine.canvas, the
+// title); Engine.sprites.proctor does not exist (Engine.sprites holds textures).
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright'); const fs = require('fs');
 const [url, out, r3dArg] = process.argv.slice(2), r3d = r3dArg === '1';
 const SCENES = [['tavern', 8.5, 10.5, -0.5, 0.5], ['tavern', 4.5, 7.5, 0, 0.9], ['chapel', 6.5, 10.5, -0.5, 0.5], ['greenhall', 8.5, 9.5, -0.5, 0.6], ['quarry', null, null, 0, 0.4], ['rootvault', null, null, 0.3, 0.4], ['cloister', null, null, 0.5, 0.5], ['catacombs', null, null, 0, 0.5], ['oakhaven', 23.5, 6.5, 0.5, 0.5], ['deepwoods', 27.5, 30.5, -0.5, 0.95], ['p94_anchorage', null, null, 0, 0.5], ['p95_house', null, null, 0, 0.5], ['mill', 2.0, 6.5, 0, 0.5], ['p22_hanger', null, null, 0, 0.5]];
@@ -12,8 +12,7 @@ const SCENES = [['tavern', 8.5, 10.5, -0.5, 0.5], ['tavern', 4.5, 7.5, 0, 0.9], 
   const p = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage(); p.setDefaultTimeout(600000);
   if (r3d) await p.addInitScript(() => { window.__r3d21 = { automation: true }; });
     await p.goto(url + '/index.html?nosw=1');
-  await p.waitForFunction(() => typeof EAVES78 !== 'undefined' && typeof G !== 'undefined' && !!G.maps && typeof Engine !== 'undefined' && !!Engine.canvas && G.state === 'title', null, { polling: 250 });
-  const hit = async (sel) => { const l = p.locator(sel).first(); if (await l.count()) await l.dispatchEvent('click'); };
+  await p.waitForFunction(() => typeof EAVES78 !== 'undefined' && typeof Engine !== 'undefined' && !!Engine.canvas && G.state === 'title', null, { polling: 250 });
   await hit('#btn-new'); await p.locator('#cname').fill('Wren Ashby'); await hit('#c-next'); await hit('.classlist button'); await hit('#c-next'); await hit('#c-next');
   for (let i = 0; i < 20 && !(await p.locator('#c-go').count()); i++) { const c = p.locator('#create-panel .list button').first(); if (await c.count()) await c.dispatchEvent('click'); else await p.locator('#create-panel button').filter({ hasText: /Continue|Begin|Confirm|Accept/ }).first().dispatchEvent('click'); }
   await hit('#c-go'); await hit('#btn-intro-skip'); await p.waitForFunction(() => G.state === 'play');

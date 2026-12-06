@@ -130,7 +130,7 @@ The 3D tool pins what `framehash` pins (every clock, the weather, the animated d
 
 ### 6.2 Existing files to edit, exactly where
 
-- `tools/dev/meshhash.js`, `tools/dev/framehash.js`: their startup guard `Engine.sprites.proctor` does not exist in this build (`Engine.sprites` holds textures such as `p_barrel`), so they wait forever — wait on `EAVES78`, `G.maps` and `Engine.canvas` instead, the same three lines `wheelhash` uses.
+- `tools/dev/meshhash.js`, `tools/dev/framehash.js`: their startup guard `Engine.sprites.proctor` does not exist in this build (`Engine.sprites` holds textures such as `p_barrel`), so they wait forever — wait on the boot (`EAVES78`, `Engine.canvas`, the title) and start a game through the title and its name before they read `G.maps`, as `wheelhash` does.
 
 
 - `js/eaves78.js` ll. 912-913: export the wheel's quads and their place instead of appending them (behind the switch: off keeps today's path).

@@ -1,6 +1,6 @@
 # Phase 140: the wheel at the shift change (record)
 
-*6 December 2026. Plan ID **P1.1** — its second half, the wheel; the first half (the callings, part three, 127b) is not built, and 127D §3.4, §3.5 and §6.8 carry it. Repo number **140**. Branch `p140-wheel`, from `main` at `51deb95`. **A design and three tools:** no game code, no in-game line, no asset and no test changed.*
+*6 December 2026. Plan ID **P1.1** — its second half, the wheel; the first half (the callings, part three, 127b) is not built, and 127D §3.4, §3.5 and §6.8 carry it. Repo number **140**. Branch `p140-wheel`, from `main` at `51deb95`. **A design, two new tools and a guard fix in two old ones:** no game code, no in-game line, no asset and no test changed.*
 
 ## Why this phase exists
 
@@ -16,7 +16,7 @@ In one paragraph: the wheel is the two quads of the `e78_sheave` at the quarry h
 
 `tools/dev/meshhash.js` and `tools/dev/framehash.js` waited for `Engine.sprites.proctor`. No such object exists in this build: `Engine.sprites` holds the sprite textures (`p_barrel`, `p_crate`, `crow_stand`, `rat_idle`, … — probed in the live game), so `Engine.sprites.proctor` is undefined and both tools wait forever.
 
-Both now wait on what exists — `EAVES78`, `G.maps`, `Engine.canvas` and `G.state === 'title'` — and click only the title and create-panel steps that are present (the game's own "Begin" and name steps, which this build's create flow has changed). The hashes they take are unchanged: `meshhash` still extends `R3D.extendMesh`; `framehash` still reads `Engine.canvas`.
+Both now wait on the **boot** — `EAVES78`, `Engine.canvas` and `G.state === 'title'` — and read `G.maps` only after their own create flow (the title's "Begin", the name, out into the game) has started a game: `G.maps` does not exist at the title. The click sequence is unchanged (the game's steps are all present), and the hashes are unchanged: `meshhash` still extends `R3D.extendMesh`; `framehash` still reads `Engine.canvas`.
 
 ## 3. The two new tools
 
@@ -25,7 +25,7 @@ Both now wait on what exists — `EAVES78`, `G.maps`, `Engine.canvas` and `G.sta
 | `tools/dev/wheelhash.js` (42 lines) | the wheel's two quads at 0°, 90°, 180° and 270°, vertex by vertex | `meshhash` hashes the merged mesh, which on main includes the wheel and after the build does not (`Engine.sprites.proctor` is not the only stale bit: `R3D.extendMesh`'s extension runs after eaves78's) |
 | `tools/dev/r3dframehash.js` (44 lines) | the 3D view's PNG frame at six and noon, pinned as `framehash` pins its clocks | `framehash` hashes `Engine.canvas`, the 2D canvas (`tools/dev/framehash.js` ll. 35-37) |
 
-Both read the maps' extras through `EAVES78.planOf` — no map load and no separate wheel — so they run on main today.
+Both read the maps' extras through `EAVES78.planOf` — no map load and no separate wheel — so they run on main today, after their own create flow has started a game.
 
 ## 4. What was measured, on the live game
 
@@ -34,11 +34,13 @@ Both read the maps' extras through `EAVES78.planOf` — no map load and no separ
 - Its four hashes today: `1c2f0825` (0°), `ba9da905` (90°), `c2bbf395` (180°), `cdd89c7d` (270°) — all four differ, so the turn will be visible.
 - The classic view at the clearing, six and noon, pinned as `framehash` pins its clocks: `b8c697ef 320x200` and `1f097dac 320x200`.
 - The globals the tools use exist: `G.maps`, `EAVES78.planOf`; `Engine` is a global lexical binding (`window.Engine` is undefined — the old probes read `window` and saw nothing); `#r3d21-gl` is the 3D canvas (`js/r3d21.js` l. 248); `Engine.canvas` is the 2D one.
-- The old tools could not run for a second reason: their guard reads `window`'s own properties in some probes; that is why the phase probed the bare name.
 
-## 5. What was not verified
+## 5. What was run, and what was not
 
-- **`r3dframehash` has not been run**: it needs a browser for its PNG screenshots, and this sandbox's Chromium cannot start (`libglib-2.0.so.0` is absent). Its rest frames are the baseline, not a number.
+- **The 12 Node suites:** 11 are green (`books`, `desktop`, `library26`, `phase1-integration`, `phase1_completion`, `phase2`, `phase3`, `phase4567`, `pixelfolk75`, `security`, `walls77`); `text121` does not run here (`Cannot find module '/opt/npm-tools/node_modules/acorn'`).
+- **`precache --check`:** `sw.js is current (4b3d862f6c8f)` (no `?v=` changed).
+- **The tools' Node entry points have not been run here**: this sandbox's Chromium cannot start (`libglib-2.0.so.0` is absent). Their flow was run instead — the boot guard at the title (`G.maps` false), the title's "Begin", the name, play, `G.maps` true, the headframe, `1c2f0825`/`ba9da905`/`c2bbf395`/`cdd89c7d` — in the platform browser, and printed the four hashes; the records above are that run.
+- **`r3dframehash`'s frames are the baseline, not a number**: its PNG screenshots need a browser, and the platform browser was not driven through them this turn.
 - **No push and no PR**: there is no git credential and no `gh`; `ROADMAP.md` is 337 KB and the GitHub integration writes whole files, so this branch (or a patch bundle) is for the owner to apply.
 - **127b is not built**: the callings, part three, is pointed at 127D §3.4, §3.5 and §6.8, not restated or built here.
 
