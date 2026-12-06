@@ -38,6 +38,12 @@ const CALLINGS127B = (function () {
     staveAnswered: S('A stave of glass-fire turns toward you. You know what it means, and you answer it as a bearer does: eyes down, palms open, a half-step back into the line. The stave turns back to the road.'),
     restSpared: S('You have slept under the Pure Note in a dozen parishes. You sleep under it now.'),
     atSquare: S('At the square you are set down at the edge of the crowd, and old Harrow at the gatehouse sees you go by and does not say anything at all.'),
+    reliefAsk: S('The clerk walks the line with his book, telling the benches what will happen to them. He has your name on his page.'),
+    reliefYes: S('Relieve him on the line'),
+    reliefNo: S('Not today'),
+    relieved: S('You take the book and the line. The clerk walks to the front door, and nobody stops him; the yard is quiet behind him.'),
+    reliefJournal: S('I held the line at the Relief Station for ninety seconds. Nobody was noticed.'),
+    clerkBack: S('The clerk comes back to his line and takes up his book again.'),
     journal: S('I know the Church from inside: who walks first, who carries, what a stave turned toward you means. For a while I can walk among them and not be looked at.'),
   };
   // the Board's line, for the Bell Yard and the Cloister decals (the second landing's mark)
@@ -57,17 +63,31 @@ const CALLINGS127B = (function () {
     if (sp === 'deacon') return 'choir';
     if (sp === 'sis0' || sp === 'sis1') return 'sisters';
     if (sp === 'proctor') return 'flambeaux';
+    if (e.use === 'p31_board') return 'board';
+    if (sp === 'cloaks') return 'tapes';
     return null;
   };
   function targets(add) {
     if (!hasG()) return;
-    for (const e of G.ents) { const k = RANK(e); if (k) add({ e, kind: k }); }
+    // free: the figures are decos, and a deco carries no _screen under the 3D view; the draws project the body
+    for (const e of G.ents) { const k = RANK(e); if (k) add({ e, kind: k, free: true }); }
   }
   const px = (g, x, y, w, h, col, a) => { try { g.px(Math.round(x), Math.round(y), w, h, col, a); } catch (e) { /* the HUD is gone */ } };
+  // where a body is on the screen: its sprite's rect if the view has one, else the projection of a point at height z
+  function at(g, t, z) {
+    const e = t.e; if (!e) return null;
+    if (t.s) return { x: Math.round((t.s.x0 + t.s.x1) / 2), y: Math.round(t.s.y0 + (t.s.y1 - t.s.y0) * 0.5), h: t.s.y1 - t.s.y0, s: t.s };
+    let p = null; try { p = g.toView(e.x, e.y, z); } catch (err) { p = null; }
+    if (!p) return null;
+    const x = Math.round(p.x), y = Math.round(p.y), d = p.depth;
+    if (!(x > -8 && x < (typeof VW === 'number' ? VW : 320) + 8 && y > -8 && y < 150 + 8)) return null;
+    try { if (!g.visiblePt(x, y, d)) return null; } catch (err) { /* no depth buffer */ }
+    return { x, y, h: 14, proj: true };
+  }
   // the Inquisitor: one red-gold pip, ringed, over the head; the censer's arc dotted under the hand
   function drawInquisitor(g, t, fade, rec) {
-    const s = t.s; if (!s) return false;
-    const x = Math.round((s.x0 + s.x1) / 2), y = Math.round(s.y0 - 6), a = fade * 0.95;
+    const p = at(g, t, 1.75); if (!p) return false;
+    const x = p.x, y = p.y - (p.proj ? 1 : 6), a = fade * 0.95;
     px(g, x - 1, y - 1, 5, 5, INK, a); px(g, x, y, 3, 3, GOLD, a); px(g, x + 1, y + 1, 1, 1, RED, a);
     if (t.e && t.e.sprite === 'p12_censer') { for (let k = 0; k < 5; k++) px(g, x - 6 - k * 2, y + 7 + (k & 1), 1, 1, GOLD, a * (0.8 - k * 0.12)); }
     rec.x = x; rec.y = y;
@@ -75,30 +95,30 @@ const CALLINGS127B = (function () {
   }
   // the herald: a small sunburst seal on a ribbon, white-gold (MS 2303)
   function drawHerald(g, t, fade, rec) {
-    const s = t.s; if (!s) return false;
-    const x = Math.round((s.x0 + s.x1) / 2), y = Math.round(s.y0 - 7), a = fade * 0.95;
+    const p = at(g, t, 1.7); if (!p) return false;
+    const x = p.x, y = p.y - (p.proj ? 1 : 7), a = fade * 0.95;
     px(g, x - 2, y, 5, 1, INK, a); px(g, x, y + 1, 3, 2, PALE, a); px(g, x + 1, y - 1, 1, 4, PALE, a); px(g, x, y + 3, 3, 1, RED, a);
     rec.x = x; rec.y = y;
     return true;
   }
   // the choir: a gold gorget dot at the throat (MS 2263)
   function drawChoir(g, t, fade, rec) {
-    const s = t.s; if (!s) return false;
-    const x = Math.round((s.x0 + s.x1) / 2), y = Math.round(s.y0 + (s.y1 - s.y0) * 0.42), a = fade * 0.9;
+    const p = at(g, t, 1.38); if (!p) return false;
+    const x = p.x, y = p.y, a = fade * 0.9;
     px(g, x, y, 1, 1, GORGET, a); rec.x = x; rec.y = y;
     return true;
   }
   // the sisters: a gold collar tick on grey (MS 2836)
   function drawSisters(g, t, fade, rec) {
-    const s = t.s; if (!s) return false;
-    const x = Math.round((s.x0 + s.x1) / 2), y = Math.round(s.y0 + (s.y1 - s.y0) * 0.38), a = fade * 0.85;
+    const p = at(g, t, 1.42); if (!p) return false;
+    const x = p.x, y = p.y, a = fade * 0.85;
     px(g, x - 1, y, 3, 1, COLLAR, a); rec.x = x; rec.y = y;
     return true;
   }
   // the Flambeaux: the cage's flame, 3 px of white-gold flicker over amber, with an iron line when grounded
   function drawFlambeaux(g, t, fade, rec) {
-    const s = t.s; if (!s) return false;
-    const h = s.y1 - s.y0, x = Math.round((s.x0 + s.x1) / 2), y = Math.round(s.y0 - 5);
+    const p = at(g, t, 2.05); if (!p) return false;
+    const h = p.h, x = p.x, y = p.y - (p.proj ? 1 : 5);
     const ph = (typeof G.tod === 'number' ? G.tod : 0) * 997 + (t.e && t.e.y ? t.e.y : 0);
     const fl = 0.7 + 0.3 * Math.abs(Math.sin(ph * 6.283));
     const a = fade * fl;
@@ -108,11 +128,65 @@ const CALLINGS127B = (function () {
     rec.x = x; rec.y = y;
     return true;
   }
+  // the household board (Bell Yard, Cloister): the entry number where the book gives one, a blank line for the rest
+  const DIGITS = { 0: '111101101101111', 1: '010110010010111', 2: '111001111100111', 3: '111001111001111', 4: '101101111001001', 5: '111100111001111', 6: '111100111101111', 7: '111001001001001', 8: '111101111101111', 9: '111101111001111' };
+  function drawBoard(g, t, fade, rec) {
+    const p = at(g, t, 1.25); if (!p) return false;
+    const BOOK = { renn: 40101, aye: 39802, salk: 40991 };
+    const n = String((t.e && (t.e._entry || (t.e.board && BOOK[t.e.board]))) || '');
+    const w = /^\d{4,6}$/.test(n) ? 2 + n.length * 4 : 12;
+    const x0 = p.x - (w >> 1), y = p.y - (p.proj ? 10 : 9), a = fade * 0.9;
+    px(g, x0 - 1, y - 1, w + 2, 7, INK, a); px(g, x0, y, w, 5, PALE, a);
+    if (/^\d{4,6}$/.test(n)) {
+      let cx = x0 + 1;
+      for (const ch of n) { const f = DIGITS[ch]; if (!f) continue; for (let i = 0; i < 15; i++) if (f[i] === '1') px(g, cx + (i % 3), y + 1 + Math.floor(i / 3), 1, 1, INK, a); cx += 4; }
+    } else px(g, x0 + 2, y + 2, w - 4, 1, RED, a * 0.8);   // no entry: a blank line
+    rec.x = x0 + (w >> 1); rec.y = y + 2;
+    return true;
+  }
+  // the Cloister's name-tapes: nine red collar ticks and one collar with holes (Book One ch. 20)
+  function drawTapes(g, t, fade, rec) {
+    const p = at(g, t, 1.15); if (!p) return false;
+    const y = p.y, x0 = p.x - 10, a = fade * 0.9;
+    for (let i = 0; i < 10; i++) {
+      const x = x0 + i * 2;
+      if (i === 9) { px(g, x, y, 1, 3, INK, a); px(g, x + 1, y, 1, 3, INK, a); px(g, x, y + 1, 2, 1, '#20161a', a * 0.9); }
+      else px(g, x, y, 1, 2, RED, a);
+    }
+    rec.x = x0 + 9; rec.y = y;
+    return true;
+  }
+  // the Clerk at the Malting queue: "Relieve him on the line" — E on him as Clerk opens a card; choosing it
+  // takes his place at the trestle (p127_relief 1) and he walks for the front door. After ninety seconds he
+  // is back (p127_relief 2); while he is gone the yard's notice is never taken. The book's option (c).
+  function reliefQuest() {
+    if (!hasG() || calling() !== 'penitent' || Number(F().p127_relief) > 0) return null;
+    return { text: TX.reliefAsk, choices: [
+      { t: TX.reliefYes, f: () => {
+        const f = F();
+        f.p127_relief = 1; f.p127_reliefT = 0;
+        say(TX.relieved, '', 7000);
+        try { journal('main', TX.reliefJournal); } catch (e) { warnOnce('journal', e); }
+        return null;
+      } },
+      { t: TX.reliefNo, f: () => null },
+    ] };
+  }
+  function reliefDone(dt) {
+    const f = F();
+    if (Number(f.p127_relief) !== 1) return false;
+    f.p127_reliefT = (Number(f.p127_reliefT) || 0) + Math.max(0, Math.min(0.25, Number(dt) || 0));
+    if (f.p127_reliefT < 90) return false;
+    f.p127_relief = 2;
+    say(TX.clerkBack, '', 6000);
+    return true;
+  }
   C().register('penitent', {
     radius: 10,
     targets,
-    draw: { inquisitor: drawInquisitor, herald: drawHerald, choir: drawChoir, sisters: drawSisters, flambeaux: drawFlambeaux },
+    draw: { inquisitor: drawInquisitor, herald: drawHerald, choir: drawChoir, sisters: drawSisters, flambeaux: drawFlambeaux, board: drawBoard, tapes: drawTapes },
     lines: { first: TX.first },
+    tick: (dt) => { try { reliefDone(dt); } catch (e) { warnOnce('relief', e); } },
   });
 
   // ================================================================ the acts (§3.3, §3.4)
@@ -173,6 +247,6 @@ const CALLINGS127B = (function () {
   // a Quarry-Hand's own arm takes the handle's stroke, so the hold is shorter (R1)
   function pumpMul() { return calling() === 'quarry' ? 0.6 : 1; }
 
-  return { TX, TEXTS, boardLine, targets, gateChoice, tailPlace, squareLanding, losePlace, answerStave, lidSpared, restOnce, pumpMul, RANK };
+  return { TX, TEXTS, boardLine, targets, gateChoice, tailPlace, squareLanding, losePlace, reliefQuest, reliefDone, answerStave, lidSpared, restOnce, pumpMul, RANK };
 })();
 if (typeof window !== 'undefined') window.CALLINGS127B = CALLINGS127B;

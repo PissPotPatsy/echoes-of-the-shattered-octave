@@ -128,6 +128,17 @@ const CHURCH55 = (function () {
     }
     // Phase 141: a Penitent who is heard in the line loses his place (P2's tail becomes 2)
     try { if (f.p55_heard && typeof CALLINGS127B === 'object') CALLINGS127B.losePlace(); } catch (e) { warnOnce('callings127b', e); }
+    // Phase 141: one who fell in walks a pace behind the last stave (the design's tail place)
+    try {
+      if (f.p127_tail === 1 && S_.run && typeof CALLINGS127B === 'object') {
+        const tail = CALLINGS127B.tailPlace(S_.head);
+        if (Engine.cam && typeof tail === 'number' && tail > 1.5) {
+          const strayed = Math.abs(Engine.cam.x - ROAD_X) > 2.5 || Math.abs(Engine.cam.y - tail) > 2.5;
+          if (strayed) CALLINGS127B.losePlace();
+          else { Engine.cam.x = ROAD_X; Engine.cam.y = tail; Engine.cam.dir = Math.PI; }
+        }
+      }
+    } catch (e) { warnOnce('callings127b', e); }
     if (S_.head >= STOP_Y && S_.t > 0) warrant();
   }
 

@@ -38,15 +38,37 @@ It registers in Phase 126's table as the other callings do (`CALLINGS126.registe
 
 Each is wrapped in `try`, so a missing module leaves the scene exactly as it was. `js/callings127b.js` loads after `js/callings127.js` and before `js/mast123.js`, which stays the last script tag. **`tailPlace()` is exported but not yet read by `church55`'s `tickColumn`** — the column's place is the design's next seam (§3.3).
 
+
+## 2a. The second landings (built in the same pass)
+
+- **The Clerk's relief on the Malting line.** As a Penitent, E on the line clerk (`MALTING61`'s `q_clerk`) opens a card: *The clerk walks the line with his book, telling the benches what will happen to them. He has your name on his page.* — **Relieve him on the line** sets `p127_relief = 1`, and the clerk's `away` is true (he walks for the front door). While he is out (`p127_relief === 1`) `tickYard` returns at once, so neither the heard rule nor the empty-bench count can take the yard; after ninety seconds of play `reliefDone` sets `p127_relief = 2` and he comes back. The book's option (c), so no canon moves and Sable is in the clerks' hall either way. Code: `js/callings127b.js` (`reliefQuest`, `reliefDone`), `js/malting61.js` (the clerk's `quest` and `away`, `tickYard`'s early return), and the `tick` of the calling's registration.
+- **The household boards in the Bell Yard.** The boards already stand there (`js/grove31.js`: seven `p31_board` decos with `board` keys). The sight marks each one as a pale card and, where the book gives the household's entry, prints it in 3x5 digits: **renn 40,101**, **aye 39,802**, **salk 40,991** (MS 4510, 4556, 4560); the rest (wick, lowry, amory, imrie) get a blank line.
+- **The Cloister's name-tapes.** The sight marks the cloak-peg (`js/maps.js`: `cloaks`, eleven small cloaks and one shoe) with nine red collar ticks and a tenth collar drawn with its holes — Book One ch. 20, the nine named tapes and the one whose tape was cut away.
+- **The column's tail place, read by the scene.** `tailPlace(head)` is now read in `js/church55.js`'s `tickColumn`: a Penitent who fell in walks a pace behind the last stave (`head - 6.8`, the staging's own length: the last rank's row 5.8 plus a pace), and straying beyond 2.5 of it costs the place (`p127_tail` 2). The camera was shown following the column in the browser run below.
+
 ## 3. The French, and the index
 
-`tools/i18n/p141-callings127b.tsv` (9 lines, glossary: Pénitent à la Flamme, Note Pure, les Flambeaux, la porterie), then `node tools/i18n/merge-pairs.js` → `merged exact 10, patterns 1, skipped 0, pieces 0`. `node tools/pwa/precache.js` rebuilt `sw.js` for the new script tag.
+`tools/i18n/p141-callings127b.tsv` (15 lines, glossary: Pénitent à la Flamme, Note Pure, les Flambeaux, la porterie), then `node tools/i18n/merge-pairs.js` → `merged exact 10, patterns 1, skipped 0, pieces 0`. `node tools/pwa/precache.js` rebuilt `sw.js` for the new script tag.
 
 ## 4. The test (`test/callings127b.test.js`, Node, 26 checks)
 
 It reads the module as source: every `S('…')` line has a French pair with a body; the calling registers; the sight's radius is ten; the five marks exist; the four hooks are exported and the four files call them by name; the script loads in order; the text is eleven lines; no line contains "Archivist of the Veil", "Dissonant Blade" or "Consecrated". **It passes 26/26.**
 
-## 5. The picture
+## 5. The pictures, and the browser run
+
+Six pictures, all from the real page (the build in this workspace, a new game, the Penitent chosen from the calling list):
+
+- `screenshots/p141/141-gate-card.png` — the gate card at Dawnday sunrise with the third choice (**Fall in behind the fire, eyes down, as you did for eleven years**);
+- `screenshots/p141/141-sight.png` — the column walking south, the sight on: gold gorget dots on the choir, flames over the Flambeaux, the white censer's smoke at the head. The camera is the Penitent's own, a pace behind the last stave, kept there by `tailPlace`;
+- `screenshots/p141/141-stave.png` — the stave answered: *A stave of glass-fire turns toward you… The stave turns back to the road.* (P7) with the sight still on the figures;
+- `screenshots/p141/141-rest.png` — the rest spared: *You have slept under the Pure Note in a dozen parishes. You sleep under it now.* (P8);
+- `screenshots/p141/141-square.png` — the square's landing (P5): *At the square you are set down at the edge of the crowd…*;
+- `screenshots/p141/141-clerk-card.png` and `141-clerk-relief.png` — the Clerk's card and the line on **Relieve him on the line**;
+- `screenshots/p141/141-board.png` — the Bell Yard board with **40,101** over the Renn door, and `141-tapes.png` — the Cloister's nine ticks and the collar with holes.
+
+Nothing else was changed to get these: the same page, the same code, a Penitent played through the gate.
+
+## 5a. What was run
 
 `screenshots/p141/141-oakhaven.png` — Oakhaven on Nullday, the last duty of the week, one person at the quiet end of the town. It is the town the calling lives in, not the sight (the player in the run is a blade, so the Penitent's marks are not on screen).
 

@@ -34,10 +34,13 @@ ok('P8 plays on the branch a Penitent takes', (() => { const t = read('js/touche
 ok('the sisters are the rite\'s own, not every townswoman', /'sis0'|'sis1'/.test(src) && /'sis0'|'sis1'/.test(read('js/rite43.js')));
 ok('P5 plays at the square before the warrant card', /CALLINGS127B.squareLanding\(\)/.test(read('js/church55.js')) && /function squareLanding/.test(src) && /21\.0, Engine\.cam\.y = 18\.0|Engine\.cam\.y = 18\.0/.test(src));
 ok('being heard costs the place', /function losePlace/.test(src) && /CALLINGS127B.losePlace\(\)/.test(read('js/church55.js')));
+ok('the column\'s tail place is read by the scene', /CALLINGS127B.tailPlace/.test(read('js/church55.js')) && /const tailPlace/.test(src));
+ok('the Clerk can be relieved on the line', /reliefQuest/.test(src) && /CALLINGS127B.reliefQuest/.test(read('js/malting61.js')) && /p127_relief/.test(read('js/malting61.js')));
+ok('the boards and tapes have real decos', /p31_board/.test(read('js/grove31.js')) && /p31_board/.test(src) && /'cloaks'/.test(read('js/maps.js')) && /tapes/.test(src));
 ok('P8 is said by the rest, not merely checked', /CALLINGS127B\.restOnce\(\)/.test(read('js/touches75.js')));
 ok('the gate has one card with a third choice', /choices\.push\(third\)/.test(read('js/church55.js')) && !/card\(TX\.journal/.test(src));
 
-ok('the text is nine lines', lines.length === 9);
+ok('the text is fifteen lines', lines.length === 15);
 ok('no forbidden names in the text', !lines.some((t) => /Archivist of the Veil|Dissonant Blade|Consecrated/i.test(t)));
 
 console.log((fail ? 'not ' : '') + 'ok — ' + pass + ' pass, ' + fail + ' fail');
