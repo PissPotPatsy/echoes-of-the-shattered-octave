@@ -1,0 +1,178 @@
+// ============================================================
+//  callings127b — Phase 141: the callings, part three (127b), the Flambeau Penitent. The design is
+//  story/Game Layer/Phase 127 - The callings, part two (design, for the builder).md §3.3 (rank and intent),
+//  §3.4 (the second landings' rules the scenes read) and §5 (the lines); the record is
+//  story/Game Layer/Phase 141 - The Flambeau Penitent (record).md. The calling registers in Phase 126's table
+//  (CALLINGS126.register) as the Catalogue Clerk and the Quarry-Hand do, and the scenes call its hooks by name:
+//  church55's gate (the third choice) and its column, rite43's song (the first answer) and its pumps,
+//  touches75's lid (the rest spared). Everything here is [PROPOSED] unless a line says it is the book's.
+//
+//  THE SIGHT (radius 10): who is who in the Church's column, as the book stages it — the Inquisitor and the
+//    censer (MS 2303), the herald's seal, the choir's gorget (MS 2263), the sisters' collar (MS 2836), and the
+//    Flambeaux's glass-fire (both modules). No panel, no numbers on screen.
+//  THE ACTES: "Fall in behind the fire" at the gate (P2), the first stave answered in the Rite (P7), rest under
+//    the lid spared (P8), and a Quarry-Hand's shorter pump stroke (R1).
+//  Not saved: the tail's place; the flags are small integers, validated on load (p127_tail, p127_stave, p127_lid).
+//  No random numbers, never Engine.render, no clock moved from drawing code.
+// ============================================================
+'use strict';
+
+const CALLINGS127B = (function () {
+  const TEXTS = [];
+  const S = (t) => { TEXTS.push(t); return t; };
+  const C = () => CALLINGS126;
+  const hasG = () => typeof G !== 'undefined' && G && G.player && G.flags && G.map;
+  const F = () => (G && G.flags) || {};
+  const fmt = (t, ...a) => String(t).replace(/\{(\d+)\}/g, (m, i) => (a[+i] != null ? a[+i] : m));
+  const say = (t, cls, ms) => { try { msg(String(t).replace(/<i>/g, ''), cls || '', ms || 5200); } catch (e) { /* cosmetic */ } };
+  const warned = {};
+  const warnOnce = (k, e) => { if (!warned[k]) { warned[k] = true; console.warn('callings127b: ' + k + ' failed', e); } };
+  const calling = () => { try { return G.player.cls && G.player.cls.id; } catch (e) { return null; } };
+  const bump = (flag) => { try { G.flags[flag] = 1; } catch (e) { warnOnce('flag', e); } };
+
+  // ================================================================ the words (§5 of the design)
+  const TX = {
+    first: S('You stand still and see them the way you were taught to: who walks first, who carries, and where every hood is turned.'),
+    fallIn: S('Fall in behind the fire, eyes down, as you did for eleven years'),
+    fallInBody: S('You go down to the road and wait in the gate\'s shadow. The choir passes, and the Flambeaux either side of it, and you step in a pace behind the last stave, eyes on the road, as a bearer walks. Nobody turns. The Pure Note walks where it likes, and you walk inside it.'),
+    staveAnswered: S('A stave of glass-fire turns toward you. You know what it means, and you answer it as a bearer does: eyes down, palms open, a half-step back into the line. The stave turns back to the road.'),
+    restSpared: S('You have slept under the Pure Note in a dozen parishes. You sleep under it now.'),
+    atSquare: S('At the square you are set down at the edge of the crowd, and old Harrow at the gatehouse sees you go by and does not say anything at all.'),
+    journal: S('I know the Church from inside: who walks first, who carries, what a stave turned toward you means. For a while I can walk among them and not be looked at.'),
+  };
+  // the Board's line, for the Bell Yard and the Cloister decals (the second landing's mark)
+  const boardEntry = S('Entry {0}, in the Whisper-Grove run.');
+  const boardPlain = S('The household\'s entry, in the Whisper-Grove run.');
+  const boardLine = (n) => (n ? fmt(boardEntry, n) : boardPlain);
+
+  // ================================================================ the sight (§3.3)
+  const INK = '#7a5a3a', GOLD = '#e8b048', RED = '#b04830', PALE = '#fff0c0', GORGET = '#e8c860', COLLAR = '#c8c8c8', FLAME = '#ffd070';
+  // the Inquisitor and the furnace-crane are one figure (the census's crane and its censer); the choir is the
+  // sixteen deacons, the Flambeaux the six proctors, the sisters the crowd's townswomen (church55 stages all of them)
+  const RANK = (e) => {
+    if (!e || e.hidden || e.dead) return null;
+    const sp = String(e.sprite || ''), q = String(e._p55 || '');
+    if (q === 'crane' || q === 'crane2' || q === 'cens' || e.id === 'ignatius') return 'inquisitor';
+    if (sp === 'herald') return 'herald';
+    if (sp === 'deacon') return 'choir';
+    if (sp === 'sis0' || sp === 'sis1') return 'sisters';
+    if (sp === 'proctor') return 'flambeaux';
+    return null;
+  };
+  function targets(add) {
+    if (!hasG()) return;
+    for (const e of G.ents) { const k = RANK(e); if (k) add({ e, kind: k }); }
+  }
+  const px = (g, x, y, w, h, col, a) => { try { g.px(Math.round(x), Math.round(y), w, h, col, a); } catch (e) { /* the HUD is gone */ } };
+  // the Inquisitor: one red-gold pip, ringed, over the head; the censer's arc dotted under the hand
+  function drawInquisitor(g, t, fade, rec) {
+    const s = t.s; if (!s) return false;
+    const x = Math.round((s.x0 + s.x1) / 2), y = Math.round(s.y0 - 6), a = fade * 0.95;
+    px(g, x - 1, y - 1, 5, 5, INK, a); px(g, x, y, 3, 3, GOLD, a); px(g, x + 1, y + 1, 1, 1, RED, a);
+    if (t.e && t.e.sprite === 'p12_censer') { for (let k = 0; k < 5; k++) px(g, x - 6 - k * 2, y + 7 + (k & 1), 1, 1, GOLD, a * (0.8 - k * 0.12)); }
+    rec.x = x; rec.y = y;
+    return true;
+  }
+  // the herald: a small sunburst seal on a ribbon, white-gold (MS 2303)
+  function drawHerald(g, t, fade, rec) {
+    const s = t.s; if (!s) return false;
+    const x = Math.round((s.x0 + s.x1) / 2), y = Math.round(s.y0 - 7), a = fade * 0.95;
+    px(g, x - 2, y, 5, 1, INK, a); px(g, x, y + 1, 3, 2, PALE, a); px(g, x + 1, y - 1, 1, 4, PALE, a); px(g, x, y + 3, 3, 1, RED, a);
+    rec.x = x; rec.y = y;
+    return true;
+  }
+  // the choir: a gold gorget dot at the throat (MS 2263)
+  function drawChoir(g, t, fade, rec) {
+    const s = t.s; if (!s) return false;
+    const x = Math.round((s.x0 + s.x1) / 2), y = Math.round(s.y0 + (s.y1 - s.y0) * 0.42), a = fade * 0.9;
+    px(g, x, y, 1, 1, GORGET, a); rec.x = x; rec.y = y;
+    return true;
+  }
+  // the sisters: a gold collar tick on grey (MS 2836)
+  function drawSisters(g, t, fade, rec) {
+    const s = t.s; if (!s) return false;
+    const x = Math.round((s.x0 + s.x1) / 2), y = Math.round(s.y0 + (s.y1 - s.y0) * 0.38), a = fade * 0.85;
+    px(g, x - 1, y, 3, 1, COLLAR, a); rec.x = x; rec.y = y;
+    return true;
+  }
+  // the Flambeaux: the cage's flame, 3 px of white-gold flicker over amber, with an iron line when grounded
+  function drawFlambeaux(g, t, fade, rec) {
+    const s = t.s; if (!s) return false;
+    const h = s.y1 - s.y0, x = Math.round((s.x0 + s.x1) / 2), y = Math.round(s.y0 - 5);
+    const ph = (typeof G.tod === 'number' ? G.tod : 0) * 997 + (t.e && t.e.y ? t.e.y : 0);
+    const fl = 0.7 + 0.3 * Math.abs(Math.sin(ph * 6.283));
+    const a = fade * fl;
+    px(g, x - 1, y, 3, 2, FLAME, a); px(g, x, y - 1, 1, 1, PALE, a); px(g, x - 1, y + 2, 3, 1, RED, a * 0.8);
+    let stopped = false; try { const st = typeof CHURCH55 === 'object' && CHURCH55.state ? CHURCH55.state() : null; stopped = !!(st && !st.run); } catch (e) { /* no column */ }
+    if (stopped) for (let k = 0; k < Math.min(12, h / 4); k++) px(g, x, y + 3 + k * 4, 1, 2, INK, a * 0.7);
+    rec.x = x; rec.y = y;
+    return true;
+  }
+  C().register('penitent', {
+    radius: 10,
+    targets,
+    draw: { inquisitor: drawInquisitor, herald: drawHerald, choir: drawChoir, sisters: drawSisters, flambeaux: drawFlambeaux },
+    lines: { first: TX.first },
+  });
+
+  // ================================================================ the acts (§3.3, §3.4)
+  // Act 1, the gate: the third card, "Fall in behind the fire" (P2)
+  function gateChoice(go, x, y) {
+    if (!hasG() || calling() !== 'penitent') return null;
+    return { t: TX.fallIn, f: () => {
+      bump('p127_tail');
+      try { if (Engine.cam && typeof x === 'number' && typeof y === 'number') { Engine.cam.x = x; Engine.cam.y = y; Engine.cam.dir = Math.PI; } } catch (e) { warnOnce('place', e); }
+      say(TX.fallInBody, '', 8000);
+      try { if (typeof go === 'function') go(); } catch (e) { warnOnce('gateGo', e); }
+      try { if (typeof AUDIT54 === 'object') AUDIT54.log('column'); } catch (e) { warnOnce('audit', e); }
+    } };
+  }
+  // Act 1's second beat (P5): at the square, before the warrant card, the line plays and you are set down at
+  // the crowd's edge (21.0, 18.0); the warrant, the Legionnaires, the chapel and the well-house are untouched
+  function squareLanding() {
+    const f = F();
+    if (!lidSpared() || f.p127_tail !== 1) return false;   // only if you fell in and kept your place
+    try { if (Engine.cam) { Engine.cam.x = 21.0; Engine.cam.y = 18.0; } } catch (e) { warnOnce('square', e); }
+    say(TX.atSquare, '', 6500);
+    return true;
+  }
+  // heard while in the line: you lost your place (the design's p127_tail becomes 2)
+  function losePlace() {
+    const f = F();
+    if (f.p127_tail !== 1) return false;
+    f.p127_tail = 2;
+    return true;
+  }
+
+  // the column's place: a pace behind the last stave, from the staging's own length (the last proctor's row 7.3)
+  const columnTail = () => {
+    try { const rows = CHURCH55.COLUMN.map((c) => Number(c[2]) || 0); return Math.max.apply(null, rows) + 1.0; } catch (e) { return 8.3; }
+  };
+  const tailPlace = (head) => (Number(head) - columnTail());
+
+  // Act 2, the procession: the first stave answered, once a game (P7); r43_strikes does not rise for it
+  function answerStave() {
+    if (!hasG() || calling() !== 'penitent') return false;
+    const f = F();
+    if (f.p127_stave) return false;
+    f.p127_stave = 1;
+    say(TX.staveAnswered, '', 6000);
+    return true;
+  }
+
+  // Act 3, under the lid: rest in town is whole, once (P8); the rest's wrappers read this
+  function lidSpared() { return hasG() && calling() === 'penitent'; }
+  function restOnce() {
+    const f = F();
+    if (f.p127_lid || !lidSpared()) return false;
+    f.p127_lid = 1;
+    say(TX.restSpared, '', 6000);
+    return true;
+  }
+
+  // a Quarry-Hand's own arm takes the handle's stroke, so the hold is shorter (R1)
+  function pumpMul() { return calling() === 'quarry' ? 0.6 : 1; }
+
+  return { TX, TEXTS, boardLine, targets, gateChoice, tailPlace, squareLanding, losePlace, answerStave, lidSpared, restOnce, pumpMul, RANK };
+})();
+if (typeof window !== 'undefined') window.CALLINGS127B = CALLINGS127B;

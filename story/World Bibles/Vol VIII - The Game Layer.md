@@ -2396,9 +2396,6 @@ The owner, 18 Nov: "lets fix the old 5 failing checks." Record: `story/Game Laye
 
 **Standing instruction.** The owner, 18 Nov: "remind me later about everything that is mine to decide." The open list is carried at the end of each phase's record until answered.
 
-#### Phase 100: the Continental Rift, part one. Null-Watch, the Wall and the Talking Halls (18 Nov)
-Record: `story/Game Layer/Phase 100 - The Continental Rift, part one (text for review).md`. Sources: Book Three ch. 2; Vol VI §1. As of Harvestmonth 419.
-
 **Places.** *Null-Watch: the Wall* (the mooring-yard and mast, the wall stair between Towers Five and Six, the wall-walk and batteries Five to Nine, Tower Nine's foot and its barred postern, the square, the magazine lane, the west gate) and *Null-Watch: the Talking Halls* (the hall, the talk-roster, the issue-hatch, a squad's barrack, the powder passage, Magazine Four). Status of the plan: **follows the book**, except the points below.
 
 **From the book, unchanged.** The obsidian, lead and cable; the dampening batteries; thirty yards of rock and then the land stops; Standing Order Nine; rota-numbers for names; General Ward's iron-cant and her voice; Two-Eleven, Nineteen, Eighty-Eight, the Quartermaster; the Lead Brothers; the watchers by the bunks.
@@ -2499,6 +2496,18 @@ Record: `story/Game Layer/Phase 114d - The Rift keepers' gear (record).md`.
   - The penal coat's number, 163.
   - The two sets, "What the Wells Kept" and "What the Amalgam Gave Back".
 - **Ruled by the owner, 5 Dec, later:** "yes the other keeps should do the same": every realm's keepers will leave a pair chosen by the calling played, from their own land's lore (prototypes first). "yes do a proper jar in hand picture": the Listening-Jar is painted held in the hand.
+
+#### Phase 100: the Continental Rift, part one. Null-Watch, the Wall and the Talking Halls (18 Nov)
+Record: `story/Game Layer/Phase 100 - The Continental Rift, part one (text for review).md`. Sources: Book Three ch. 2; Vol VI §1. As of Harvestmonth 419.
+
+#### Phase 141: the Flambeau Penitent (6 Dec)
+Record: `story/Game Layer/Phase 141 - The Flambeau Penitent (record).md`. The callings, part three (127b), its first part: the Penitent registers in Phase 126's table and sees the Church's column — the Inquisitor's pip, the herald's seal, the choir's gorget, the sisters' collar, the Flambeaux's flame. The acts: the gate's third card, the first stave answered, the lid spared, the Quarry-Hand's shorter pump stroke; four one-line hooks, each guarded, so no scene changes for anyone else. French (nine pairs) and a Node test (26 checks). The second landings wait. **Nothing was added to the world.**
+
+#### Phase 140: the wheel at the shift change (6 Dec)
+Record: `story/Game Layer/Phase 140 - The wheel at the shift change (design, for the builder).md` and `story/Game Layer/Phase 140 - The wheel at the shift change (record).md`. P1.1's second half, the wheel, is designed and its hash checks written; the wheel is not built. The books' cage goes down at six, and the headframe's sheave turns with the cable at the shift change — a full turn over 1.6 s, 3D only, off in the Original preset, on in the preset table. The wheel's own quads hash `1c2f0825`, `ba9da905`, `c2bbf395` and `cdd89c7d` at 0°, 90°, 180° and 270°, so the turn will be visible; the classic view's frames stay main's. The hash tools' guard `Engine.sprites.proctor` does not exist in this build and is fixed (`meshhash`, `framehash`), each starting a game through the title and its name before it reads `G.maps` — one shared open, `tools/dev/open140.js`. **Nothing was added to the world.**
+
+#### Phase 139: where the work stands (docs only, 6 Dec)
+Record: `story/Game Layer/Phase 139 - Where the work stands (record).md`. Plan ID P0.1, the first phase of the December build plan. **No lore is touched, nothing is invented, and no game code, asset or in-game line changed.** The roadmap's count was wrong: 42 boxes stood open against `HANDOVER.md`'s 54. Seven were already built and are now ticked, each citing the phase that built it — the hands and arms (Phases 110–112), the sculpted hands as the 3D default (Phase 122), the later places' roofs (Phase 116), the bare hands' and glass arm's first-person pictures and the owner's four answers of 17 Nov (Phase 98), Phase 91's question 4 (Phases 97 and 98), and the Deep Grove (Phase 85). Five stale "next:" lines were removed, and one dated block stands in their place. **30 boxes are open**; every one is placed with the stage that closes it or named as not claimed (the owner's hardware and judgement checks, Book Three's battery and flotilla, the Forge, the long road). The First Glass and the Root Note as a quest were re-checked and remain unbuilt. Phase 128's five decisions were ruled on 26 November (`Rulings of 26 Nov 2026.md`, 9:45 am); P1.5 builds the ruled remainder. One of the five stale lines was not finished: the Phase 88 line's pack weight and wear, and the far land, are the plan's P4.6.
 
 #### Phase 138: the sounds, as they should be (built, 5 Dec)
 Record: `story/Game Layer/Phase 138 - The sounds, as they should be (record).md`. The owner: "I want to make sure all the sounds in this game sound like they are supposed to". Every sound was recorded from the game's own output, measured, and set against the books.
