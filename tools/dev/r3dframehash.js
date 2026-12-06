@@ -38,6 +38,7 @@ const [url, out] = process.argv.slice(2);
       try {
         G.tod = warm ? 0.5 : tod; Engine.setTime(5); Engine.setWeather({ haze: 0, dark: 0, cloud: 0, tint: [196, 200, 214], flash: 0 }); Engine.setFlicker(1);
         render(G.ents, G.tod);   // the game's global render: r3d21 draws the 3D view inside it
+        render(G.ents, G.tod);   // the first frame after a rebuild can upload a texture; read the settled second
         return document.getElementById('r3d21-gl').toDataURL('image/png');
       } finally { Math.random = rn; performance.now = pn; Date.now = dn; }
     }, [tod, wheel, warm]);

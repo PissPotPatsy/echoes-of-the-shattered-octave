@@ -1,6 +1,7 @@
 // node tools/dev/meshhash.js <url> <out.json>
 // The 3D view's static mesh of each listed place, vertex and index for vertex and index, hashed (taken in an extension,
-// so before any extension adds its own triangles), to compare one build with another (Phase 137).
+// after the map's own triangles and eaves78's, so the headframe — and, from Phase 140, its wheel — are in the hash),
+// to compare one build with another (Phase 137).
 // Phase 140: the guard waits on the boot (EAVES78, Engine.canvas, the title); Engine.sprites.proctor does not exist
 // (Engine.sprites holds textures), so the old guard waited forever. G.maps is read only after the create flow.
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright'); const fs = require('fs'); const open140 = require('./open140');

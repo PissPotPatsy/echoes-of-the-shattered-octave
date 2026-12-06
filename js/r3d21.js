@@ -1174,9 +1174,10 @@ vec4 r3dLandmarks(float az, float te) {
   function extendMesh(fn) { if (typeof fn === 'function' && !meshExt.includes(fn)) { meshExt.push(fn); mesh.dirty = true; } return fn; }
   // (Phase 140) move a range of the merged mesh's vertices in place (a vertex is VSTRIDE floats), for a part of the
   // map that turns without rebuilding the map's whole buffer. v0 is a vertex index in the mesh as built; the caller's
-  // range is valid until the next build.
+  // range is valid until the next build. A range the last build did not have, or a length that is not whole vertices, is refused.
   function meshUpdate(v0, floats) {
-    if (!gl || !mesh.vbo || !floats || !(v0 >= 0)) return false;
+    if (!gl || !mesh.vbo || !floats || !(v0 >= 0) || !mesh.info || (floats.length % VSTRIDE)) return false;
+    if (v0 + floats.length / VSTRIDE > mesh.info.verts) return false;
     gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vbo);
     gl.bufferSubData(gl.ARRAY_BUFFER, v0 * VSTRIDE * 4, floats);
     return true;

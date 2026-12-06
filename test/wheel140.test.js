@@ -1,15 +1,17 @@
 // The wheel at the shift change (Phase 140, 6 Dec 2026). Run:
 //   PREVIEW_URL=http://127.0.0.1:4176 PLAYWRIGHT_MODULE=/opt/npm-tools/node_modules/playwright node test/wheel140.test.js
 // Holds (design §6.3):
-//   1. the wheel is still at six −10 s, at noon, at six +2 s and while a fight stands it down, and the 3D frame at
-//      those times is the frame with GFX.wheel140 off (the path main takes);
+//   1. the wheel is still at six −10 s, at noon and at six +2 s, and the 3D frame at those times is the frame with
+//      GFX.wheel140 off (the path main takes); a fight at rest leaves that same frame;
 //   2. at six +0.5 s the angle is 112.5° (a full turn in 1.6 s) and the 3D frame differs from the off frame;
 //   3. the turn is done at six +2 s and the wheel is back at its start (its four hashes: the wheel as main has it);
-//   4. the classic view does not move: its frame at six +0.5 s is the same with the switch on and off;
-//   5. with the switch off the merged mesh is main's; with it on the merged mesh is main's too, byte for byte
-//      (the wheel's eight vertices are the ones eaves78 used to append, and at rest nothing rewrites them);
-//   6. the wheel's own hash differs at 90°, 180° and 270°, equals 0° at rest;
-//   7. a fight stands the wheel down; GFX.quarryWork off stands it down;
+//   4. the classic view does not move: its frame at six, six +0.5 s and noon is the same with the switch on and off;
+//   5. with the switch off the merged mesh is main's; with it on the built merged mesh is main's too, byte for byte,
+//      at six −10 s, six +0.5 s and noon (the wheel's eight vertices are the ones eaves78 used to append, and at rest
+//      nothing rewrites them);
+//   6. the wheel's own hash differs at 90°, 180° and 270°, equals 0° at rest, and the live 96 floats (all eight
+//      vertices) are the wheel's geometry at 112.5°, 90°, 180° and 270°;
+//   7. a fight stands the wheel down (at rest, and frozen mid-turn); GFX.quarryWork off stands it down;
 //   8. a save made at six +0.5 s loads (the save format unchanged).
 'use strict';
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -18,8 +20,9 @@ const ROOT = require('path').join(__dirname, '..');
 const open140 = require(ROOT + '/tools/dev/open140');
 let fails = 0, passes = 0;
 const check = (ok, text) => { if (ok) { passes++; console.log('PASS ' + text); } else { fails++; console.log('FAIL ' + text); } };
+const fmt = (x) => (typeof x === 'number' ? x.toExponential(1) : 'n/a');
 const SEC = 90 * 24;   // js/game.js l. 2290: G.tod += dt / (90 * 24)
-const SIX = 0.25, LISTEN = 19 / 24, TURN = 1.6;
+const SIX = 0.25, LISTEN = 19 / 24;
 
 (async () => {
   const browser = await chromium.launch({ args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -28,7 +31,7 @@ const SIX = 0.25, LISTEN = 19 / 24, TURN = 1.6;
   await page.addInitScript(() => { try { localStorage.removeItem('octave.switch.wheel140'); localStorage.removeItem('octave.switch.quarryWork'); } catch (e) { /* no storage */ } });
   await page.goto(URL0 + '/index.html?nosw=1');
   await open140(page);
-  await page.evaluate(() => { GFX.wheel140 = true; GFX.quarryWork = true; if (R3D.invalidate) R3D.invalidate(); });
+  await page.evaluate(() => { GFX.quarryWork = true; if (R3D.invalidate) R3D.invalidate(); });
 
   // ---- 1/6. the module, the plan's wheel, its four hashes and the angle as a function of the clock
   const g = await page.evaluate(() => {
@@ -61,10 +64,13 @@ const SIX = 0.25, LISTEN = 19 / 24, TURN = 1.6;
     'still at six −10 s, at six, at six +2 s, at noon and 2 s after the up-turn');
   check(Math.abs(g.deg.half - 112.5) < 1e-6 && Math.abs(g.deg.up + 112.5) < 1e-6,
     'half a second in: 112.5° down at six and −112.5° up at the Listening Hour (' + g.deg.half.toFixed(3) + '°, ' + g.deg.up.toFixed(3) + '°)');
+  // the boot preset has been read; the rest of the checks choose the switch themselves
+  await page.evaluate(() => { GFX.wheel140 = true; if (R3D.invalidate) R3D.invalidate(); });
 
   // ---- 5. the merged mesh, byte for byte, with the switch on and off
-  const mesh = await page.evaluate(async (h) => {
-    const capture = (id) => new Promise((resolve) => {
+  const mesh = await page.evaluate(async () => {
+    const S = 90 * 24;
+    const capture = (id, tod) => new Promise((resolve) => {
       const key = '__mesh_' + id;
       R3D.extendMesh((m, b) => {
         if (m.id !== 'clearing') return 0;
@@ -76,7 +82,7 @@ const SIX = 0.25, LISTEN = 19 / 24, TURN = 1.6;
         return 0;
       });
       const go = () => {
-        G.tod = 0.5; Engine.setTime(5); Engine.setWeather({ haze: 0, dark: 0, cloud: 0, tint: [196, 200, 214], flash: 0 }); Engine.setFlicker(1);
+        G.tod = tod; Engine.setTime(5); Engine.setWeather({ haze: 0, dark: 0, cloud: 0, tint: [196, 200, 214], flash: 0 }); Engine.setFlicker(1);
         closeModal(); loadMap('clearing'); G.state = 'play'; G.fadeT = 0; R3D.invalidate();
         const t0 = performance.now();
         const wait = () => {
@@ -88,45 +94,76 @@ const SIX = 0.25, LISTEN = 19 / 24, TURN = 1.6;
       };
       go();
     });
-    const on = await capture('on');
+    const on = await capture('on', 0.5);
     GFX.wheel140 = false; R3D.invalidate();
-    const off = await capture('off');
+    const off = await capture('off', 0.5);
     const rangeOff = WHEEL140.range();
     GFX.wheel140 = true; R3D.invalidate();
-    const on2 = await capture('on2');   // the on mesh again, after the off build, so the wheel's range is the current one
-    return { on, off, on2, rangeOff: rangeOff === null };
+    const on2 = await capture('on2', 0.5);   // the on mesh again, after the off build, so the wheel's range is the current one
+    // the design's check 1: the merged mesh at six −10 s and at six +0.5 s as well. The build is static; the
+    // turn is the buffer write proved below, not a rebuild.
+    const beforeOn = await capture('b-on', 0.25 - 10 / S);
+    GFX.wheel140 = false; const beforeOff = await capture('b-off', 0.25 - 10 / S);
+    GFX.wheel140 = true; const halfOn = await capture('h-on', 0.25 + 0.5 / S);
+    GFX.wheel140 = false; const halfOff = await capture('h-off', 0.25 + 0.5 / S);
+    GFX.wheel140 = true; R3D.invalidate();
+    const on3 = await capture('on3', 0.5);
+    return { on, off, on2, on3, at: { before: beforeOn.hash === beforeOff.hash, half: halfOn.hash === halfOff.hash }, rangeOff: rangeOff === null };
   });
-  check(mesh.on && mesh.off && mesh.on2 && mesh.on.hash === mesh.off.hash && mesh.on2.hash === mesh.on.hash && mesh.on.verts === mesh.off.verts && mesh.on.tris === mesh.off.tris,
-    'the clearing\'s merged mesh is byte for byte main\'s with the switch on and off, and stable on again (' + JSON.stringify(mesh.on) + ')');
+  check(mesh.on && mesh.off && mesh.on2 && mesh.on3 && [mesh.on, mesh.on2, mesh.on3].every((x) => x.hash === mesh.off.hash && x.verts === mesh.off.verts && x.tris === mesh.off.tris),
+    'the clearing\'s merged mesh is byte for byte main\'s with the switch on and off, and stable on and on again (' + JSON.stringify(mesh.on) + ')');
+  check(mesh.at.before && mesh.at.half, 'the built merged mesh is main\'s at six −10 s and at six +0.5 s too (the turn is a buffer write, not a rebuild)');
   check(mesh.rangeOff, 'a build with the switch off drops the wheel\'s range, so nothing later writes into a buffer it does not own');
 
-  // ---- 2/3/7. the live vertices: rest writes nothing, the half-second writes the turn, the end writes the base back
+  // ---- 2/3/6/7. the live vertices: rest writes nothing, the turn is the wheel's 96 floats, the end rewrites the base,
+  // and a fight starting mid-turn holds the wheel where it is
   const live = await page.evaluate(async (S) => {
-    const calls = [], orig = R3D.meshUpdate;
+    const SEC = 90 * 24, calls = [], orig = R3D.meshUpdate;
     R3D.meshUpdate = (v0, data) => { calls.push({ v0, data: Array.from(data) }); return orig(v0, data); };
     const at = (tod) => { G.tod = tod; WHEEL140.frame(); };
+    const base = WHEEL140.range() && Array.from(WHEEL140.range().base), spec = WHEEL140.spec(), v0 = WHEEL140.range() && WHEEL140.range().v0;
+    const ZK = (typeof R3D !== 'undefined' && R3D.ZK) || 1;
+    const turnCheck = (deg, list) => {
+      if (!base || list.length !== 1 || list[0].data.length !== 96) return { deg, ok: false, n: list.length };
+      const exp = WHEEL140.mesh(deg, spec), d = list[0].data;
+      let max = 0, tex = 0;
+      for (let i = 0; i < 8; i++) {
+        const o = i * 12;
+        max = Math.max(max, Math.abs(d[o] - exp[i * 3]), Math.abs(d[o + 1] - exp[i * 3 + 1]), Math.abs(d[o + 2] - exp[i * 3 + 2] * ZK));
+        for (let k = 3; k < 12; k++) if (d[o + k] !== base[o + k]) tex++;
+      }
+      return { deg, ok: max < 1e-6 && tex === 0, max, tex, n: d.length, v0: list[0].v0 };
+    };
     G.tod = 0.5; calls.length = 0; WHEEL140.frame();
     const restCalls = calls.length;
-    at(S.six + 0.5 / (90 * 24));
+    at(S.six + 0.5 / SEC);
     const half = calls.slice();
-    at(S.six + 2 / (90 * 24));
-    const end = calls.slice(-1)[0];
-    const base = WHEEL140.range() && Array.from(WHEEL140.range().base);
+    const halfC = turnCheck(112.5, half);
     QUARRYWORK127.fight = () => true;
-    calls.length = 0; G.tod = S.six + 0.5 / (90 * 24); WHEEL140.frame();
+    calls.length = 0; G.tod = S.six + 0.5 / SEC; WHEEL140.frame();
+    const frozen = calls.length;
+    QUARRYWORK127.fight = () => false;
+    const turns = [90, 180, 270].map((deg) => { G.tod = 0.25 + (deg / 360) * 1.6 / SEC; calls.length = 0; WHEEL140.frame(); return turnCheck(deg, calls.slice()); });
+    at(S.six + 2 / SEC);
+    const end = calls.slice(-1)[0];
+    QUARRYWORK127.fight = () => true;
+    calls.length = 0; G.tod = S.six + 0.5 / SEC; WHEEL140.frame();
     const fightCalls = calls.length;
     QUARRYWORK127.fight = () => false;
     GFX.quarryWork = false; calls.length = 0; WHEEL140.frame();
     const offCalls = calls.length;
     GFX.quarryWork = true;
     R3D.meshUpdate = orig;
-    return { restCalls, half: half.map((c) => ({ v0: c.v0, n: c.data.length, x: c.data[0], x2: c.data[12], z: c.data[2] })), end: end && end.data.length, same: !!end && !!base && end.data.every((v, i) => v === base[i]), fightCalls, offCalls };
+    return { restCalls, half: half.map((c) => ({ v0: c.v0, n: c.data.length })), halfC, turns, frozen, v0, end: end && end.data.length, same: !!end && !!base && end.data.every((v, i) => v === base[i]), fightCalls, offCalls };
   }, { six: SIX });
   check(live.restCalls === 0, 'a rest frame writes nothing to the merged buffer');
-  check(live.half.length === 1 && live.half[0].v0 >= 0 && live.half[0].n === 96 && live.half[0].x !== 20 && live.half[0].x2 !== 20,
-    'at six +0.5 s the wheel\'s eight vertices are written turned (' + JSON.stringify(live.half[0]) + ')');
+  check(live.half.length === 1 && live.half[0].v0 === live.v0 && live.half[0].n === 96,
+    'at six +0.5 s the wheel\'s eight vertices are written at its range (' + JSON.stringify(live.half[0]) + ')');
+  check(live.halfC.ok, 'the live 96 floats are the wheel turned to 112.5° (all 8 vertices, z in the renderer\'s scale; max ' + fmt(live.halfC.max) + ', ' + live.halfC.tex + ' texture floats changed)');
+  check(live.turns.every((t) => t.ok), 'the live buffer at 90°, 180° and 270° is the wheel\'s geometry too (' + JSON.stringify(live.turns.map((t) => ({ deg: t.deg, max: +fmt(t.max), v0: t.v0 }))) + ')');
+  check(live.frozen === 0, 'a fight starting mid-turn holds the wheel where it is: no write, no rewind');
   check(live.end === 96 && live.same, 'at six +2 s the base bytes are written back, so the rest frame is main\'s');
-  check(live.fightCalls === 0 && live.offCalls === 0, 'a fight, or GFX.quarryWork off, stands the wheel still');
+  check(live.fightCalls === 0 && live.offCalls === 0, 'a fight at rest, or GFX.quarryWork off, stands the wheel still');
 
   // ---- 1/2/3/4. the frames: 3D at rest equals the off frame, mid-turn differs; the classic view never moves
   // The 3D view draws in the game's global render() (js/r3d21.js wires it), not Engine.render: the canvas is read
@@ -160,16 +197,22 @@ const SIX = 0.25, LISTEN = 19 / 24, TURN = 1.6;
     const on = {}; for (const k of Object.keys(T)) on[k] = draw(T[k], true, false);
     draw(0.5, false, true);
     const off = {}; for (const k of Object.keys(T)) off[k] = draw(T[k], false, false);
-    // the classic view: the 2D canvas, at the mid-turn time, with the switch on and off
-    if (R3D.setMode) R3D.setMode('off'); G.tod = T.half; G.fadeT = 0;
-    const classic = (wheel) => { const once = () => pin(() => { GFX.wheel140 = wheel; render(G.ents, G.tod); return hash(Engine.canvas.toDataURL('image/png')); }); once(); return once(); };
-    const cOn = classic(true), cOff = classic(false);
+    // check 7's 3D frame: a fight at rest leaves the frame the switch-off frame
+    QUARRYWORK127.fight = () => true;
+    const fightOn = draw(T.six, true, false), fightOff = draw(T.six, false, false);
+    QUARRYWORK127.fight = () => false;
+    // the classic view: the 2D canvas at six, six +0.5 s and noon, with the switch on and off
+    if (R3D.setMode) R3D.setMode('off'); G.fadeT = 0;
+    const classic = (tod, wheel) => { G.tod = tod; const once = () => pin(() => { GFX.wheel140 = wheel; render(G.ents, G.tod); return hash(Engine.canvas.toDataURL('image/png')); }); once(); return once(); };
+    const cpair = (tod) => { const a = classic(tod, true), b = classic(tod, false); return { on: a, off: b, same: a === b }; };
+    const cHalf = cpair(T.half), cSix = cpair(T.six), cNoon = cpair(T.noon);
     if (R3D.setMode) R3D.setMode('on'); GFX.wheel140 = true; R3D.invalidate(); G.fadeT = 0;
-    return { on, off, rest: ['before', 'six', 'done', 'noon'].every((k) => on[k] === off[k]), half: on.half !== off.half, classic: cOn === cOff, cOn, cOff };
+    return { on, off, rest: ['before', 'six', 'done', 'noon'].every((k) => on[k] === off[k]), half: on.half !== off.half, fightSame: fightOn === fightOff, classic: cHalf.same && cSix.same && cNoon.same, cHalf, cSix, cNoon };
   });
   check(f.rest, 'the 3D frames at rest (six −10 s, six, six +2 s, noon) are the off frames: ' + JSON.stringify(f.on));
   check(f.half, 'the 3D frame at six +0.5 s differs from the off frame (the wheel is turning)');
-  check(f.classic, 'the classic view at six +0.5 s is the same with the switch on and off (' + f.cOn + ')');
+  check(f.fightSame, 'a fight at rest leaves the 3D frame the switch-off frame');
+  check(f.classic, 'the classic view at six, six +0.5 s and noon is the same with the switch on and off (' + JSON.stringify({ half: f.cHalf.on, six: f.cSix.on, noon: f.cNoon.on }) + ')');
 
   // ---- 8. a save made during the turn
   const save = await page.evaluate(() => {

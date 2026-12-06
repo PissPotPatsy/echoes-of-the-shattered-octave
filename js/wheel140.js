@@ -24,7 +24,8 @@
 //  THE SEAM (existing things only)
 //    * GFX.quarryWork (js/quarrywork127.js ll. 51-58): with the quarry at work off there are no shifts, and
 //      the wheel does not turn.
-//    * QUARRYWORK127.fight() (its api, l. 367): a fight stands the shift down, and the wheel does not turn.
+//    * QUARRYWORK127.fight() (its api, l. 367): a fight stands the shift down, and the wheel does not turn; one
+//      starting in the 1.6 s holds the wheel where it is, so it never rewinds through the turn.
 //    * G.tod: the clock. No new hour is invented.
 //
 //  THE SWITCH
@@ -157,6 +158,11 @@ const WHEEL140 = (function () {
     } catch (e) { range = null; lastAngle = 0; return; }
     let a = 0;
     try { a = angle(); } catch (e) { warnOnce('angle', e); }
+    // A fight starting (or the quarry going quiet) in the middle of the 1.6 s holds the wheel where it is; it
+    // does not rewind it. When the shift is no longer stood down the clock takes it up again, and if the window
+    // has passed it comes back to rest then. (The design says the wheel does not turn while the shift is down;
+    // a snap back through 112.5° would be a turn, backwards, and worse.)
+    if (a === 0 && lastAngle !== 0 && (!shiftsOn() || fighting())) return;
     if (a === lastAngle) return;
     lastAngle = a;
     try {
@@ -183,7 +189,7 @@ const WHEEL140 = (function () {
   }
   try { if (typeof GFX !== 'undefined' && GFX.onChange) GFX.onChange(syncSwitch); } catch (e) { warnOnce('change', e); }
 
-  return { FLAG, TURN_S, SIX, LISTEN, on, append, spec, mesh: meshAt, hash: hashAt, angleAt, angle, frame, shiftsOn, fighting, range: () => range };
+  return { on, append, spec, mesh: meshAt, hash: hashAt, angleAt, angle, frame, range: () => range };
 })();
 if (typeof window !== 'undefined') window.WHEEL140 = WHEEL140;
 if (typeof module !== 'undefined' && module.exports) module.exports = WHEEL140;
