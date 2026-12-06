@@ -90,7 +90,7 @@ The run was staged from the console on the committed build, with the service wor
 
 ## 7. What is not built, and why
 
-- **No push, no PR yet:** `git push` exits 128 (no credential, no `gh`). The integration's account has **write** and its branch API works — a probe branch at `51deb95` was created, given an 89-byte file commit (`694c92a`, left dangling) and deleted — but its tools carry whole files in the call and this branch is about 13.2 MB (ten pictures 9,047,218; French 2,098,894), a size no write was tested at, so `GITHUB_CREATE_A_PULL_REQUEST` answered 422 `head invalid` while the branch is absent. **Unblock:** a fine-grained token with contents write, saved under Settings → Project settings → Secrets as `GITHUB_TOKEN` (never in chat), then `git -c credential.helper='!f() { echo username=x-access-token; echo password=$GITHUB_TOKEN; }; f' push -u origin p141-penitent`; or install `gh`, sign the cloud browser in (it is signed out today), `gh auth login` and `gh auth setup-git`. The PR text is in `p141-penitent-pr.md`, and `git fetch ./p141-penitent.bundle p141-penitent:p141-penitent` gives the branch's three commits.
+- **Pushed, with PR #18:** `p141-penitent` is on GitHub and PR #18 is open against `main`. The earlier transport note — no credential, patch bundle and token recipe — is superseded; the branch was delivered through a temporary Actions import and no token is needed now. The owner's run remains the gate.
 - **Nobody walked it with the keys:** the camera was placed at the tail for the picture; a hand-played walk of the whole column is the owner's run's job.
 - **The wheel** is Phase 140's design, not this branch.
 
