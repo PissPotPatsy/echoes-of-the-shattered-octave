@@ -11,8 +11,8 @@
 ## 0. The short version, and the cut
 
 - **What turns:** the quarry's headframe wheel — the sheave at the head of the pit-head, the two small quads carrying the `e78_sheave` texture (rim, hub, six spokes) at `js/eaves78.js` ll. 912-913.
-- **When:** at the shift change, twice a day — down at six, and up at the Listening Hour (`js/quarrywork127.js` l. 46, `TX.dayGreet`: "Down at six, up at the Listening Hour"; l. 10: "the change at six is life74's own (kept)"). It is still at every other moment.
-- **Where:** **the 3D view only.** The classic view's headframe is a flat picture in the merged map art and never moves (R26; 127D l. 527).
+- **When:** at the shift change — **down at six**, the code's own change (`js/life74-smallplaces.js` ll. 33-36; `js/quarrywork127.js` l. 10: "the change at six is life74's own"), and **up at the Listening Hour**, the book's and the greet's (`TX.dayGreet`, `js/quarrywork127.js` l. 46), not a shift change in code — **[PROPOSED]**. It is still at every other moment.
+- **Where:** **the 3D view only.** The classic view's headframe is a flat picture in the classic map only (eaves78's own quads, `js/eaves78.js` ll. 353, 902-928) and never moves (R26; 127D l. 527).
 - **How:** the wheel is **always its own small mesh**, drawn in a new pass at order 25 (between 'world' 20 and 'sprites' 30, §3.3); it turns **a full turn** over 1.6 s at each change (§3.2).
 - **The switch:** `GFX.wheel140`, **on in the preset table** (`js/presets.js` ll. 323-337, `startValue`/`fxWanted`), persisted by `PRESETS.keep` (the pattern of `js/quarrywork127.js` ll. 51-58); off gives back today's still wheel exactly.
 - **The checks:** with the switch off the merged mesh is main's, and with it on the merged mesh differs by the wheel's two quads only (`meshhash`); the wheel's own mesh is hashed by a **new** `tools/dev/wheelhash.js`; the classic view stays main's (`framehash`, with the quarry's six and noon scenes added); the 3D view is hashed by a **new** `tools/dev/r3dframehash.js` from a screenshot of `#r3d21-gl`. §3.4 owns the list.
@@ -30,6 +30,7 @@
 | The sheave's geometry: `Lsh = L_('e78_sheave')`, `wr = 0.5`, `wz = z1 + wr * 0.72` (`z1 = e.z + 2.7`); two quads at `e.y ± 0.02`, one unit across | `js/eaves78.js` ll. 912-913 |
 | The sheave's texture: a pit-head wheel (rim, hub, six spokes) "on nothing" | `js/eaves78.js` ll. 524, 532, 559 (`e78_sheave`) |
 | The headframe is a building extra (`b.extras`), and `eaves78` appends its quads to the map's merged mesh through `R3D.extendMesh` | `js/eaves78.js` ll. 353, 890-928, 975-976 |
+| The headframe is one building extra, and it is on one map: `clearing` ("Outside the Hedge"), labelled "The quarry headframe", at (20.5, 3), `z` 1, ridge 1 | `EAVES78.planOf(G.maps.clearing)`, probed; `js/eaves78.js` l. 353 |
 | The 3D view's mesh: one merged buffer per map, rebuilt when a reference or a cell signature changes; `invalidate()` and `extendMesh(fn)` | `js/r3d21.js` ll. 1150-1174, 2424 |
 | The 3D view's passes, sorted by order: 'sky' 0, 'prepass' 10, **'world' 20**, 'sprites' 30, 'body' 40 (free), 'transparent' 50, 'post' 90; `addPass(p)` adds one, a pass with an existing name replaces it | `js/r3d21.js` ll. 69-92, 1388-1448, 2423, 2445 |
 | The shifts: "the change at six is life74's own (kept)"; the day and night shifts on the quarry map; the men are LIFE60 walkers | `js/quarrywork127.js` ll. 7-23, 44-48, 147-166; `js/life74-smallplaces.js` ll. 33-36 |
@@ -40,7 +41,7 @@
 
 **What the wheel is not.** It is not a sprite or a decal, and nothing reads it: no light, no shadow, no collision, no save.
 
-**What the audit of this design found, and this revision fixes:** (1) the first draft put the wheel in its own mesh *and* claimed `meshhash` would see it — it cannot; (2) the first draft claimed `framehash` would see the 3D view — it hashes the classic canvas; (3) there were no scenes at six or noon in either tool; (4) a half-turn (180°) ends a six-spoke wheel as the same picture.
+**The first half (127b).** The callings, part three, is built from 127D §3.4, §3.5 and §6.8 — the builder reads those sections and builds them before the wheel. This design does not restate them.
 
 ---
 
@@ -53,7 +54,7 @@
 **MS 1767** — the reason it turns: "The cage went down on its cable in the dark — a hundred feet, two hundred — the stone walls of the shaft sliding past close enough to touch, lit by the single lamp Tobiah held and by the green glow coming up from below." The wheel turns as the cable pays out, when the cage goes down. In the game nothing rides the cage and nothing is drawn on the cable; the turn is the wheel's alone.
 
 **What must never be done:**
-1. **Never turn it in the classic view.** The classic headframe is a flat picture in the map's art; R26 limits the piece to "the 3D view only".
+1. **Never turn it in the classic view.** The classic headframe is eaves78's own flat picture in the classic map; R26 limits the piece to "the 3D view only".
 2. **Never invent a clock hour.** Six and the Listening Hour are already the game's own (`js/life74-smallplaces.js` ll. 33-36; `js/quarrywork127.js` l. 46).
 3. **Never turn it while a fight stands the shift down.** A live enemy in chase stands the shift down (`js/quarrywork127.js` ll. 22-23); the wheel does not turn then.
 4. **Never move the cage, the cable or the men.** Only the wheel turns.
@@ -79,7 +80,7 @@ The wheel's two quads are appended to the map's merged mesh (`eaves78` → `b.ex
 
 - **(a) The wheel is always its own small mesh (recommended).** `eaves78` stops appending the wheel's quads to the merged buffer and exports them with their place (`e.x`, `e.y`, `wz`); `js/wheel140.js` draws them with a rotation about the wheel's axis in a **new pass at order 25** (`R3D.addPass({ name: 'wheel140', order: 25, draw })`, between 'world' 20 and 'sprites' 30; it draws into the scene target like 'world'). The merged mesh differs from main's by the wheel's two quads at every hour — a constant difference; with the switch off it equals main's. The rest frames are main's (the wheel is drawn at its start angle), the turn is a real rotation, and its own mesh is hashable by a new tool (§3.4).
 
-**The one seam.** The wheel reads the shift state through **one new export** in `js/quarrywork127.js`: `shiftChange()` — the change's time, and whether a fight stands the shift down (`js/quarrywork127.js` ll. 22-23). Nothing else is read. With `quarryWork`'s switch off there are no shifts, and the wheel does not turn.
+**The one seam, and it is not new.** The wheel reads the shift state from three things that exist: `QUARRYWORK127.fight()` (the api, `js/quarrywork127.js` l. 367; the rule ll. 22-23) to know whether a fight stands the shift down, `GFX.quarryWork` (its switch, ll. 51-58's pattern), and `G.tod` (six is 0.25; hour = `G.tod` * 24, `js/aldric63.js` l. 31). No new export is invented. With `quarryWork`'s switch off there are no shifts, and the wheel does not turn.
 - **(b)** Keep the wheel in the merged mesh and rebuild the mesh at the change. `meshhash` would prove it, but a rebuild is a jump (or a whole map's mesh rebuilt every frame for 1.6 s — not acceptable), and R26 says "making that part of the mesh move", which a jump is not.
 - **(c)** Rotate the wheel's texture coordinates in the shader. The rim would stay and only the spokes would swim — not a wheel turning.
 
@@ -122,19 +123,21 @@ The 3D tool pins what `framehash` pins (every clock, the weather, the animated d
 ### 6.1 Files the builder owns
 
 - `js/wheel140.js` (new) — the wheel's small mesh, its angle from the hour, its turn, its switch; registered as a pass at order 25.
-- `tools/dev/wheelhash.js` (new) — the wheel's own mesh hash at four angles.
-- `tools/dev/r3dframehash.js` (new) — the 3D view's frame hash at four times, from `#r3d21-gl`.
+- `tools/dev/wheelhash.js` (new, written) — the wheel's own mesh hash at four angles.
+- `tools/dev/r3dframehash.js` (new, written) — the 3D view's frame hash at four times, from `#r3d21-gl`.
 - `test/wheel140.test.js` (new).
 - The record, `story/Game Layer/Phase 140 - ... (record).md`; the Vol VIII entry; the README section with its pictures; the ROADMAP box; `ASSETS.md` if a picture is added.
 
 ### 6.2 Existing files to edit, exactly where
+
+- `tools/dev/meshhash.js`, `tools/dev/framehash.js`: their startup guard `Engine.sprites.proctor` does not exist in this build (`Engine.sprites` holds textures such as `p_barrel`), so they wait forever — wait on `EAVES78`, `G.maps` and `Engine.canvas` instead, the same three lines `wheelhash` uses.
+
 
 - `js/eaves78.js` ll. 912-913: export the wheel's quads and their place instead of appending them (behind the switch: off keeps today's path).
 - `js/wheel140.js`: `R3D.addPass({ name: 'wheel140', order: 25, draw } )` — the pass draws after 'world' (order 20) and before 'sprites' (order 30) (`js/r3d21.js` ll. 69-92, 2423).
 - `index.html`: the script tag, after `js/eaves78.js`.
 - `tools/dev/framehash.js` ll. 8: the quarry's six and noon scenes.
 - `sw.js`: the precache (via `node tools/pwa/precache.js`).
-- `js/data.js`: nothing.
 
 ### 6.3 Failing checks first (written, seen red)
 
@@ -158,9 +161,26 @@ The 3D tool pins what `framehash` pins (every clock, the weather, the animated d
 - The wheel at rest after, at noon.
 Three pictures, `screenshots/p140/`; one of them in the README's Phase 140 section.
 
-### 6.6 The hash checks on this machine
+### 6.6 The hash checks, and what they say today
 
-`meshhash` and `framehash` expect Playwright at `/opt/npm-tools/node_modules/playwright`; **that path does not exist in this workspace** (checked, 6 Dec: `/opt/npm-tools` is absent). Both tools honour `PLAYWRIGHT_MODULE`; Playwright 1.65.2 is reachable from npm and installs outside the repo (for example `/tmp/pw`), with the browser at `PLAYWRIGHT_BROWSERS_PATH`. The repo's `package.json`, lockfile and `node_modules` must not change: the hash tools are dev-only and run with the environment, not added as dependencies. The two new tools follow the same rule.
+Both tools are written — `tools/dev/wheelhash.js` and `tools/dev/r3dframehash.js` — and they run the way the old ones do (`PLAYWRIGHT_MODULE=… PLAYWRIGHT_BROWSERS_PATH=… node tools/dev/wheelhash.js <url> <out.json>`), because a browser is needed and this sandbox's Chromium cannot start (`libglib-2.0.so.0` is absent).
+
+**The wheel, today, hashed by `wheelhash`.** It finds the headframe in `clearing` ("Outside the Hedge"), the building labelled "The quarry headframe", at (20.5, 3), `z` 1. The wheel is its two quads at `wz` 4.06 (`wr` 0.5, `wz = z + 2.7 + wr * 0.72`, `js/eaves78.js` ll. 912-913). Its four hashes:
+
+| angle | hash |
+|---|---|
+| 0° | `1c2f0825` |
+| 90° | `ba9da905` |
+| 180° | `c2bbf395` |
+| 270° | `cdd89c7d` |
+
+All four differ, so the turn is visible. After the build, at rest, the game's own wheel must hash `1c2f0825` at every hour; at six +0.5 s its own frame must differ from main's (the wheel is turning); at six −10 s and at noon it must equal main's.
+
+**The classic view, today, hashed by `framehash`.** At the clearing, six and noon, with the clocks pinned as `framehash` pins them: `b8c697ef 320x200` at six, `1f097dac 320x200` at noon. Both must equal main's after the build, at every hour — the classic view never moves (R26).
+
+**What is not run here.** `r3dframehash` is written but has not been run in this sandbox: it needs a browser for its PNG screenshots. Today, with the wheel in the merged mesh and not turning, every rest frame is identical at rest, which is the baseline it will check.
+
+---
 
 ### 6.7 Size
 
