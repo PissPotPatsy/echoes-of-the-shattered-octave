@@ -2500,6 +2500,9 @@ Record: `story/Game Layer/Phase 114d - The Rift keepers' gear (record).md`.
 #### Phase 100: the Continental Rift, part one. Null-Watch, the Wall and the Talking Halls (18 Nov)
 Record: `story/Game Layer/Phase 100 - The Continental Rift, part one (text for review).md`. Sources: Book Three ch. 2; Vol VI §1. As of Harvestmonth 419.
 
+#### Phase 141: the Flambeau Penitent (6 Dec)
+Record: `story/Game Layer/Phase 141 - The Flambeau Penitent (record).md`. The callings, part three (127b), its first part: the Penitent registers in Phase 126's table and sees the Church's column — the Inquisitor's pip, the herald's seal, the choir's gorget, the sisters' collar, the Flambeaux's flame. The acts: the gate's third card, the first stave answered, the lid spared, the Quarry-Hand's shorter pump stroke; four one-line hooks, each guarded, so no scene changes for anyone else. French (nine pairs) and a Node test (26 checks). The second landings wait. **Nothing was added to the world.**
+
 #### Phase 140: the wheel at the shift change (6 Dec)
 Record: `story/Game Layer/Phase 140 - The wheel at the shift change (design, for the builder).md` and `story/Game Layer/Phase 140 - The wheel at the shift change (record).md`. P1.1's second half, the wheel, is designed and its hash checks written; the wheel is not built. The books' cage goes down at six, and the headframe's sheave turns with the cable at the shift change — a full turn over 1.6 s, 3D only, off in the Original preset, on in the preset table. The wheel's own quads hash `1c2f0825`, `ba9da905`, `c2bbf395` and `cdd89c7d` at 0°, 90°, 180° and 270°, so the turn will be visible; the classic view's frames stay main's. The hash tools' guard `Engine.sprites.proctor` does not exist in this build and is fixed (`meshhash`, `framehash`), each starting a game through the title and its name before it reads `G.maps` — one shared open, `tools/dev/open140.js`. **Nothing was added to the world.**
 
