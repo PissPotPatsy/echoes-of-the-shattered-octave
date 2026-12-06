@@ -10,7 +10,7 @@
 //      at six −10 s, six +0.5 s and noon (the wheel's eight vertices are the ones eaves78 used to append, and at rest
 //      nothing rewrites them);
 //   6. the wheel's own hash differs at 90°, 180° and 270°, equals 0° at rest, and the live 96 floats (all eight
-//      vertices) are the wheel's geometry at 112.5°, 90°, 180° and 270°;
+//      vertices) are the wheel's geometry at 112.5°, 90°, 180°, 270° and the up-turn's −112.5°;
 //   7. a fight stands the wheel down (at rest, and frozen mid-turn); GFX.quarryWork off stands it down;
 //   8. a save made at six +0.5 s loads (the save format unchanged).
 'use strict';
@@ -140,6 +140,7 @@ const SIX = 0.25, LISTEN = 19 / 24;
     const half = calls.slice();
     const halfC = turnCheck(112.5, half);
     const turns = [90, 180, 270].map((deg) => { G.tod = 0.25 + (deg / 360) * 1.6 / SEC; calls.length = 0; WHEEL140.frame(); return turnCheck(deg, calls.slice()); });
+    G.tod = S.listen + 0.5 / SEC; calls.length = 0; WHEEL140.frame(); const up = turnCheck(-112.5, calls.slice());
     at(S.six + 2 / SEC);
     const end = calls.slice(-1)[0];
     // the design's interruption: a fight at 112.5° holds; a release inside the window stays held (no forward
@@ -153,6 +154,10 @@ const SIX = 0.25, LISTEN = 19 / 24;
     const heldInside = calls.length;
     calls.length = 0; G.tod = 0.25 + 1.7 / SEC; WHEEL140.frame();
     const heldEnd = calls.slice(-1)[0];
+    // a fight already on when the window opens holds at rest: a late start at six +1 s would write 225°
+    calls.length = 0; G.tod = 0.25 + 0.01 / SEC; QUARRYWORK127.fight = () => true; WHEEL140.frame(); const startA = calls.length;
+    QUARRYWORK127.fight = () => false; calls.length = 0; G.tod = 0.25 + 1.0 / SEC; WHEEL140.frame(); const startB = calls.length;
+    calls.length = 0; G.tod = 0.25 + 1.7 / SEC; WHEEL140.frame(); const startC = calls.length;
     QUARRYWORK127.fight = () => true;
     calls.length = 0; G.tod = S.six + 0.5 / SEC; WHEEL140.frame();
     const fightCalls = calls.length;
@@ -161,16 +166,18 @@ const SIX = 0.25, LISTEN = 19 / 24;
     const offCalls = calls.length;
     GFX.quarryWork = true;
     R3D.meshUpdate = orig;
-    return { restCalls, half: half.map((c) => ({ v0: c.v0, n: c.data.length })), halfC, turns, frozen, heldInside, heldEnd: heldEnd && heldEnd.data.length, heldSame: !!heldEnd && !!base && heldEnd.data.every((v, i) => v === base[i]), v0, end: end && end.data.length, same: !!end && !!base && end.data.every((v, i) => v === base[i]), fightCalls, offCalls };
-  }, { six: SIX });
+    return { restCalls, half: half.map((c) => ({ v0: c.v0, n: c.data.length })), halfC, turns, up, frozen, heldInside, heldEnd: heldEnd && heldEnd.data.length, heldSame: !!heldEnd && !!base && heldEnd.data.every((v, i) => v === base[i]), startA, startB, startC, v0, end: end && end.data.length, same: !!end && !!base && end.data.every((v, i) => v === base[i]), fightCalls, offCalls };
+  }, { six: SIX, listen: LISTEN });
   check(live.restCalls === 0, 'a rest frame writes nothing to the merged buffer');
   check(live.half.length === 1 && live.half[0].v0 === live.v0 && live.half[0].n === 96,
     'at six +0.5 s the wheel\'s eight vertices are written at its range (' + JSON.stringify(live.half[0]) + ')');
   check(live.halfC.ok, 'the live 96 floats are the wheel turned to 112.5° (all 8 vertices, z in the renderer\'s scale; max ' + fmt(live.halfC.max) + ', ' + live.halfC.tex + ' texture floats changed)');
   check(live.turns.every((t) => t.ok), 'the live buffer at 90°, 180° and 270° is the wheel\'s geometry too (' + JSON.stringify(live.turns.map((t) => ({ deg: t.deg, max: +fmt(t.max), v0: t.v0 }))) + ')');
+  check(live.up.ok, 'the live buffer at the up-turn is the wheel turned −112.5° (max ' + fmt(live.up.max) + ')');
   check(live.frozen === 0, 'a fight starting mid-turn holds the wheel where it is: no write, no rewind');
   check(live.heldInside === 0, 'a fight released inside the 1.6 s stays held: no forward jump to the clock');
   check(live.heldEnd === 96 && live.heldSame, 'when the window is out the held wheel returns to rest in one write');
+  check(live.startA === 0 && live.startB === 0 && live.startC === 0, 'a fight already on when the window opens holds at rest: no late start at six +1 s');
   check(live.end === 96 && live.same, 'at six +2 s the base bytes are written back, so the rest frame is main\'s');
   check(live.fightCalls === 0 && live.offCalls === 0, 'a fight at rest, or GFX.quarryWork off, stands the wheel still');
 
