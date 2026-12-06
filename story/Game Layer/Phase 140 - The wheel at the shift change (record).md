@@ -1,0 +1,72 @@
+# Phase 140: the wheel at the shift change (record)
+
+*6 December 2026. Plan ID **P1.1** — its second half, the wheel; the first half (the callings, part three, 127b) is not built, and 127D §3.4, §3.5 and §6.8 carry it. Repo number **140**. Branch `p140-wheel`, from `main` at `51deb95`. **A design and three tools:** no game code, no in-game line, no asset and no test changed.*
+
+## Why this phase exists
+
+The owner asked to start P1.1 as Phase 140 at high effort, "with the wheel's mesh and frame hash checks". P1.1's full section is not in the repo — the plan's text ends at P0.1 — so this phase is the wheel's half: the design for the builder, the two hash tools the old tools cannot be, and the guard fix those old tools need.
+
+## 1. The design
+
+`story/Game Layer/Phase 140 - The wheel at the shift change (design, for the builder).md`, 202 lines: the ruling (R26, 7:22 am: "decision 1 yes"), the books (MS 1713, 1741, 1767), the turn, the switch, the four checks, the build plan, the cut from P1.1, and the owner's questions.
+
+In one paragraph: the wheel is the two quads of the `e78_sheave` at the quarry headframe's head (`js/eaves78.js` ll. 912-913). At each shift change it turns **a full turn** over 1.6 s — down at six, the code's own change (`js/life74-smallplaces.js` ll. 33-36), one way; up at the Listening Hour, the book's and the greet's (`TX.dayGreet`, `js/quarrywork127.js` l. 46), the other way, `[PROPOSED]`. It is **3D only**: the classic view never moves (R26; 127D l. 527). It is always its own small mesh, drawn in a new pass at order 25; the switch `GFX.wheel140` is on in the preset table (`js/presets.js` ll. 323-337), persisted by `PRESETS.keep`; its seam is not new (`QUARRYWORK127.fight()`, api l. 367, rule ll. 22-23; `GFX.quarryWork`; six from `G.tod` 0.25). 90° was rejected: a quarter turn would rest turned, and every rest frame after six would differ from main's until the up.
+
+## 2. The guard fix (the two old hash tools)
+
+`tools/dev/meshhash.js` and `tools/dev/framehash.js` waited for `Engine.sprites.proctor`. No such object exists in this build: `Engine.sprites` holds the sprite textures (`p_barrel`, `p_crate`, `crow_stand`, `rat_idle`, … — probed in the live game), so `Engine.sprites.proctor` is undefined and both tools wait forever.
+
+Both now wait on what exists — `EAVES78`, `G.maps`, `Engine.canvas` and `G.state === 'title'` — and click only the title and create-panel steps that are present (the game's own "Begin" and name steps, which this build's create flow has changed). The hashes they take are unchanged: `meshhash` still extends `R3D.extendMesh`; `framehash` still reads `Engine.canvas`.
+
+## 3. The two new tools
+
+| File | What it hashes | Why the old tools cannot |
+|---|---|---|
+| `tools/dev/wheelhash.js` (42 lines) | the wheel's two quads at 0°, 90°, 180° and 270°, vertex by vertex | `meshhash` hashes the merged mesh, which on main includes the wheel and after the build does not (`Engine.sprites.proctor` is not the only stale bit: `R3D.extendMesh`'s extension runs after eaves78's) |
+| `tools/dev/r3dframehash.js` (44 lines) | the 3D view's PNG frame at six and noon, pinned as `framehash` pins its clocks | `framehash` hashes `Engine.canvas`, the 2D canvas (`tools/dev/framehash.js` ll. 35-37) |
+
+Both read the maps' extras through `EAVES78.planOf` — no map load and no separate wheel — so they run on main today.
+
+## 4. What was measured, on the live game
+
+- The headframe is one building extra on the `clearing` map ("Outside the Hedge"), labelled "The quarry headframe", at (20.5, 3), `z` 1 — and the extra really carries `z` (`js/eaves78.js` l. 353).
+- The wheel sits at `wz` 4.06 (`wr` 0.5, `z1 = z + 2.7`, `wz = z1 + wr * 0.72`, ll. 912-913).
+- Its four hashes today: `1c2f0825` (0°), `ba9da905` (90°), `c2bbf395` (180°), `cdd89c7d` (270°) — all four differ, so the turn will be visible.
+- The classic view at the clearing, six and noon, pinned as `framehash` pins its clocks: `b8c697ef 320x200` and `1f097dac 320x200`.
+- The globals the tools use exist: `G.maps`, `EAVES78.planOf`; `Engine` is a global lexical binding (`window.Engine` is undefined — the old probes read `window` and saw nothing); `#r3d21-gl` is the 3D canvas (`js/r3d21.js` l. 248); `Engine.canvas` is the 2D one.
+- The old tools could not run for a second reason: their guard reads `window`'s own properties in some probes; that is why the phase probed the bare name.
+
+## 5. What was not verified
+
+- **`r3dframehash` has not been run**: it needs a browser for its PNG screenshots, and this sandbox's Chromium cannot start (`libglib-2.0.so.0` is absent). Its rest frames are the baseline, not a number.
+- **No push and no PR**: there is no git credential and no `gh`; `ROADMAP.md` is 337 KB and the GitHub integration writes whole files, so this branch (or a patch bundle) is for the owner to apply.
+- **127b is not built**: the callings, part three, is pointed at 127D §3.4, §3.5 and §6.8, not restated or built here.
+
+## 6. The picture
+
+`screenshots/p140/140-before.png` — the clearing at the foot of the pit-head in the first-person view ("Outside the Hedge · clear"), where the wheel stands above. It does not show the wheel itself: the wheel is at the head of the frame, above the player's eye, and the three terrace pictures (§6.5 of the design) are the build's to take.
+
+## 7. The audits (three passes this turn)
+
+1. **First:** the mesh proof could not be run as written — `meshhash` includes eaves78's headframe, so the merged hash cannot equal main's once the wheel is separate; the six and noon scenes were missing; a 90° turn was claimed to be "the same picture", and 180° to differ.
+2. **Second:** a classic mid-turn scene `framehash` cannot render (no delta per scene), a suite that does not exist (`test/quarrywork127.test.js`), a duplicated pass, and a `shiftChange()` export invented.
+3. **Third:** the invented seam replaced by the existing `fight()`/`quarryWork`/`G.tod`; the up-turn marked `[PROPOSED]`; the headframe's map named (`clearing`); the stale guard found and fixed in the old tools; the two new tools written. After that, the acceptance it names — the four hashes — was measured and is in §4.
+
+## 8. The [PROPOSED] list
+
+- the up-turn at the Listening Hour — the book's and `TX.dayGreet`'s "up at the Listening Hour", not a shift change in code (design §3.1; record §1);
+- the turn's direction (the way the cable runs; reversed at the up) — design §7, question 1;
+- the pictures' three views from the terrace — design §6.5 and §7, question 6;
+- 127b's lines, when they are built, are listed in 127D's record, not here.
+
+## 9. Rulings needed
+
+1. Is **a full turn** at each change right, or should the wheel return at the Listening Hour instead (design §7, question 1)?
+2. Is the up-turn the book's, and is it at the Listening Hour (question 2)?
+3. Where are the three pictures taken from — the terrace, with the wheel above the plank shed (question 6)?
+
+## 10. Next model and effort
+
+- **The build** (the wheel's mesh, the switch, the pass and the eight checks): **Sonnet, high effort** — `js/wheel140.js`, `js/presets.js`, the pass list, `test/wheel140.test.js`, against the design's §3.4 checks.
+- **Before it, 127b** (the callings, part three): **Sonnet, high effort** — 127D §3.4, §3.5 and §6.8.
+- **The owner's run:** `test/wheel140.test.js` (the 8 checks) with `PREVIEW_URL`/`PLAYWRIGHT_MODULE`; `test/callings127.test.js`, `test/life74.test.js`, `test/eaves78.test.js`, `test/rooms137.test.js`; and the two new tools with a Playwright installed (`PLAYWRIGHT_MODULE`, `PLAYWRIGHT_BROWSERS_PATH`).
