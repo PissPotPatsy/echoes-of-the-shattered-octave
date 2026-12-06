@@ -1,5 +1,6 @@
 // The wheel at the shift change (Phase 140, 6 Dec 2026). Run:
-//   PREVIEW_URL=http://127.0.0.1:4176 PLAYWRIGHT_MODULE=/opt/npm-tools/node_modules/playwright node test/wheel140.test.js
+//   PREVIEW_URL=http://127.0.0.1:4176 PLAYWRIGHT_MODULE=/path/to/playwright node test/wheel140.test.js
+// A host without the browser's X/glib libraries needs LD_LIBRARY_PATH too; the Phase 140 record §11 has the local install.
 // Holds (design §6.3):
 //   1. the wheel is still at six −10 s, at noon and at six +2 s, and the 3D frame at those times is the frame with
 //      GFX.wheel140 off (the path main takes); a fight at rest leaves that same frame;
@@ -21,6 +22,7 @@ const open140 = require(ROOT + '/tools/dev/open140');
 let fails = 0, passes = 0;
 const check = (ok, text) => { if (ok) { passes++; console.log('PASS ' + text); } else { fails++; console.log('FAIL ' + text); } };
 const fmt = (x) => (typeof x === 'number' ? x.toExponential(1) : 'n/a');
+const goodCapture = (x) => !!x && !x.error && typeof x.hash === 'string' && x.verts > 0 && x.tris > 0;
 const SEC = 90 * 24;   // js/game.js l. 2290: G.tod += dt / (90 * 24)
 const SIX = 0.25, LISTEN = 19 / 24;
 
@@ -31,10 +33,13 @@ const SIX = 0.25, LISTEN = 19 / 24;
   await page.addInitScript(() => { try { localStorage.removeItem('octave.switch.wheel140'); localStorage.removeItem('octave.switch.quarryWork'); } catch (e) { /* no storage */ } });
   await page.goto(URL0 + '/index.html?nosw=1');
   await open140(page);
-  await page.evaluate(() => { GFX.quarryWork = true; if (R3D.invalidate) R3D.invalidate(); });
+  // The boot preset leaves the 3D view on Auto, and Auto boots to the classic view; nothing builds a 3D mesh until
+  // the view is shown. The mesh and frame checks need the world pass, so turn it on and wait for its first draw.
+  await page.evaluate(() => { if (R3D.setMode) R3D.setMode('on'); GFX.quarryWork = true; if (R3D.invalidate) R3D.invalidate(); });
+  await page.waitForFunction(() => !!(R3D.active && R3D.active()), null, { timeout: 120000 });
 
   // ---- 1/6. the module, the plan's wheel, its four hashes and the angle as a function of the clock
-  const g = await page.evaluate(() => {
+  const g = await page.evaluate((S) => {
     let h = null;
     for (const id of Object.keys(G.maps)) {
       try {
@@ -50,20 +55,20 @@ const SIX = 0.25, LISTEN = 19 / 24;
       built: typeof WHEEL140 !== 'undefined', on: typeof WHEEL140 !== 'undefined' && WHEEL140.on(),
       hashes: typeof WHEEL140 !== 'undefined' ? { 0: WHEEL140.hash(0, spec), 90: WHEEL140.hash(90, spec), 180: WHEEL140.hash(180, spec), 270: WHEEL140.hash(270, spec) } : null,
       angles: {
-        before: angle(SIX - 10 / SEC), six: angle(SIX), half: angle(SIX + 0.5 / SEC), done: angle(SIX + 2 / SEC),
-        noon: angle(0.5), up: angle(LISTEN + 0.5 / SEC), upDone: angle(LISTEN + 2 / SEC),
+        before: angle(S.six - 10 / S.sec), six: angle(S.six), half: angle(S.six + 0.5 / S.sec), done: angle(S.six + 2 / S.sec),
+        noon: angle(0.5), up: angle(S.listen + 0.5 / S.sec), upDone: angle(S.listen + 2 / S.sec),
       },
-      deg: typeof WHEEL140 !== 'undefined' ? { half: WHEEL140.angleAt(SIX + 0.5 / SEC) * 180 / Math.PI, up: WHEEL140.angleAt(LISTEN + 0.5 / SEC) * 180 / Math.PI } : null,
+      deg: typeof WHEEL140 !== 'undefined' ? { half: WHEEL140.angleAt(S.six + 0.5 / S.sec) * 180 / Math.PI, up: WHEEL140.angleAt(S.listen + 0.5 / S.sec) * 180 / Math.PI } : null,
     };
-  });
+  }, { six: SIX, listen: LISTEN, sec: SEC });
   if (g.error) { console.log('FAIL ' + g.error); await browser.close(); process.exit(1); }
   check(g.built && g.on, 'WHEEL140 is loaded and the switch is on at the boot preset');
   check(g.hashes && g.hashes[0] === '1c2f0825' && g.hashes[90] === 'ba9da905' && g.hashes[180] === 'c2bbf395' && g.hashes[270] === 'cdd89c7d',
     'the wheel\'s four hashes are the design\'s: ' + JSON.stringify(g.hashes));
   check(g.angles.before === 0 && g.angles.six === 0 && g.angles.done === 0 && g.angles.noon === 0 && g.angles.upDone === 0,
     'still at six −10 s, at six, at six +2 s, at noon and 2 s after the up-turn');
-  check(Math.abs(g.deg.half - 112.5) < 1e-6 && Math.abs(g.deg.up + 112.5) < 1e-6,
-    'half a second in: 112.5° down at six and −112.5° up at the Listening Hour (' + g.deg.half.toFixed(3) + '°, ' + g.deg.up.toFixed(3) + '°)');
+  check(!!g.deg && Math.abs(g.deg.half - 112.5) < 1e-6 && Math.abs(g.deg.up + 112.5) < 1e-6,
+    'half a second in: 112.5° down at six and −112.5° up at the Listening Hour (' + (g.deg ? g.deg.half.toFixed(3) + '°, ' + g.deg.up.toFixed(3) + '°' : 'no module') + ')');
   // the boot preset has been read; the rest of the checks choose the switch themselves
   await page.evaluate(() => { GFX.wheel140 = true; if (R3D.invalidate) R3D.invalidate(); });
 
@@ -108,11 +113,12 @@ const SIX = 0.25, LISTEN = 19 / 24;
     GFX.wheel140 = false; const halfOff = await capture('h-off', 0.25 + 0.5 / S);
     GFX.wheel140 = true; R3D.invalidate();
     const on3 = await capture('on3', 0.5);
-    return { on, off, on2, on3, at: { before: beforeOn.hash === beforeOff.hash, half: halfOn.hash === halfOff.hash }, rangeOff: rangeOff === null };
+    return { on, off, on2, on3, at: { before: beforeOn, half: halfOn, beforeOff, halfOff }, atSame: { before: beforeOn.hash === beforeOff.hash, half: halfOn.hash === halfOff.hash }, rangeOff: rangeOff === null };
   });
-  check(mesh.on && mesh.off && mesh.on2 && mesh.on3 && [mesh.on, mesh.on2, mesh.on3].every((x) => x.hash === mesh.off.hash && x.verts === mesh.off.verts && x.tris === mesh.off.tris),
+  check([mesh.on, mesh.off, mesh.on2, mesh.on3].every(goodCapture) && [mesh.on, mesh.on2, mesh.on3].every((x) => x.hash === mesh.off.hash && x.verts === mesh.off.verts && x.tris === mesh.off.tris),
     'the clearing\'s merged mesh is byte for byte main\'s with the switch on and off, and stable on and on again (' + JSON.stringify(mesh.on) + ')');
-  check(mesh.at.before && mesh.at.half, 'the built merged mesh is main\'s at six −10 s and at six +0.5 s too (the turn is a buffer write, not a rebuild)');
+  check([mesh.at.before, mesh.at.half, mesh.at.beforeOff, mesh.at.halfOff].every(goodCapture) && mesh.atSame.before && mesh.atSame.half,
+    'the built merged mesh is main\'s at six −10 s and at six +0.5 s too (the turn is a buffer write, not a rebuild)');
   check(mesh.rangeOff, 'a build with the switch off drops the wheel\'s range, so nothing later writes into a buffer it does not own');
 
   // ---- 2/3/6/7. the live vertices: rest writes nothing, the turn is the wheel's 96 floats, the end rewrites the base,
@@ -165,9 +171,13 @@ const SIX = 0.25, LISTEN = 19 / 24;
     GFX.quarryWork = false; calls.length = 0; WHEEL140.frame();
     const offCalls = calls.length;
     GFX.quarryWork = true;
+    GFX.wheel140 = false; calls.length = 0; G.tod = S.six + 0.5 / SEC; WHEEL140.frame();
+    const wheelOffCalls = calls.length;
+    GFX.wheel140 = true;
     R3D.meshUpdate = orig;
-    return { restCalls, half: half.map((c) => ({ v0: c.v0, n: c.data.length })), halfC, turns, up, frozen, heldInside, heldEnd: heldEnd && heldEnd.data.length, heldSame: !!heldEnd && !!base && heldEnd.data.every((v, i) => v === base[i]), startA, startB, startC, v0, end: end && end.data.length, same: !!end && !!base && end.data.every((v, i) => v === base[i]), fightCalls, offCalls };
+    return { hasRange: !!(base && base.length === 96 && typeof orig === 'function' && v0 !== null && v0 !== undefined), restCalls, half: half.map((c) => ({ v0: c.v0, n: c.data.length })), halfC, turns, up, frozen, heldInside, heldEnd: heldEnd && heldEnd.data.length, heldSame: !!heldEnd && !!base && heldEnd.data.every((v, i) => v === base[i]), startA, startB, startC, v0, end: end && end.data.length, same: !!end && !!base && end.data.every((v, i) => v === base[i]), fightCalls, offCalls, wheelOffCalls };
   }, { six: SIX, listen: LISTEN });
+  check(live.hasRange, 'the wheel holds its 96-float range in the built clearing mesh');
   check(live.restCalls === 0, 'a rest frame writes nothing to the merged buffer');
   check(live.half.length === 1 && live.half[0].v0 === live.v0 && live.half[0].n === 96,
     'at six +0.5 s the wheel\'s eight vertices are written at its range (' + JSON.stringify(live.half[0]) + ')');
@@ -180,6 +190,7 @@ const SIX = 0.25, LISTEN = 19 / 24;
   check(live.startA === 0 && live.startB === 0 && live.startC === 0, 'a fight already on when the window opens holds at rest: no late start at six +1 s');
   check(live.end === 96 && live.same, 'at six +2 s the base bytes are written back, so the rest frame is main\'s');
   check(live.fightCalls === 0 && live.offCalls === 0, 'a fight at rest, or GFX.quarryWork off, stands the wheel still');
+  check(live.wheelOffCalls === 0, 'GFX.wheel140 off leaves the wheel\'s range alone (no write at a turn)');
 
   // ---- 1/2/3/4. the frames: 3D at rest equals the off frame, mid-turn differs; the classic view never moves
   // The 3D view draws in the game's global render() (js/r3d21.js wires it), not Engine.render: the canvas is read
@@ -217,18 +228,32 @@ const SIX = 0.25, LISTEN = 19 / 24;
     QUARRYWORK127.fight = () => true;
     const fightOn = draw(T.six, true, false), fightOff = draw(T.six, false, false);
     QUARRYWORK127.fight = () => false;
-    // the classic view: the 2D canvas at six, six +0.5 s and noon, with the switch on and off
+    // the classic view: the 2D canvas at six, six +0.5 s and noon, with the switch on and off. The frame has
+    // its own life that is nothing to do with the wheel: the clearing's screen-space leaves are cleared, and
+    // the stars, the windbells' leaves and the flash/motion passes are switched off for the comparison. Held
+    // still, the classic frame is bit-identical from render to render (verified over twelve draws); the two
+    // switch states are then comparable byte for byte.
     if (R3D.setMode) R3D.setMode('off'); G.fadeT = 0;
-    const classic = (tod, wheel) => { G.tod = tod; const once = () => pin(() => { GFX.wheel140 = wheel; render(G.ents, G.tod); return hash(Engine.canvas.toDataURL('image/png')); }); once(); return once(); };
+    const QUIET = { stars: false, leaves: false, reduceMotion: true, noFlash: true }, wasQuiet = {};
+    for (const k of Object.keys(QUIET)) { wasQuiet[k] = GFX[k]; GFX[k] = QUIET[k]; }
+    const classic = (tod, wheel) => { G.tod = tod; const once = () => pin(() => {
+      GFX.wheel140 = wheel;
+      try { if (typeof PARTICLES !== 'undefined' && PARTICLES.list) PARTICLES.list.length = 0; } catch (e) { /* no particles */ }
+      render(G.ents, G.tod); return hash(Engine.canvas.toDataURL('image/png'));
+    }); once(); return once(); };
     const cpair = (tod) => { const a = classic(tod, true), b = classic(tod, false); return { on: a, off: b, same: a === b }; };
     const cHalf = cpair(T.half), cSix = cpair(T.six), cNoon = cpair(T.noon);
+    for (const k of Object.keys(QUIET)) GFX[k] = wasQuiet[k];
     if (R3D.setMode) R3D.setMode('on'); GFX.wheel140 = true; R3D.invalidate(); G.fadeT = 0;
     return { on, off, rest: ['before', 'six', 'done', 'noon'].every((k) => on[k] === off[k]), half: on.half !== off.half, fightSame: fightOn === fightOff, classic: cHalf.same && cSix.same && cNoon.same, cHalf, cSix, cNoon };
   });
   check(f.rest, 'the 3D frames at rest (six −10 s, six, six +2 s, noon) are the off frames: ' + JSON.stringify(f.on));
   check(f.half, 'the 3D frame at six +0.5 s differs from the off frame (the wheel is turning)');
   check(f.fightSame, 'a fight at rest leaves the 3D frame the switch-off frame');
-  check(f.classic, 'the classic view at six, six +0.5 s and noon is the same with the switch on and off (' + JSON.stringify({ half: f.cHalf.on, six: f.cSix.on, noon: f.cNoon.on }) + ')');
+  // a frame that never drew anything would make every on/off pair equal: six and noon must not be equal
+  check(f.on.six !== f.on.noon, 'the 3D view drew a real frame: six and noon differ (' + f.on.six + ' / ' + f.on.noon + ')');
+  check(f.cSix.on !== f.cNoon.on, 'the classic view drew a real frame: six and noon differ (' + f.cSix.on + ' / ' + f.cNoon.on + ')');
+  check(f.classic, 'the classic view at six, six +0.5 s and noon is the same with the switch on and off (' + JSON.stringify({ half: [f.cHalf.on, f.cHalf.off], six: [f.cSix.on, f.cSix.off], noon: [f.cNoon.on, f.cNoon.off] }) + ')');
 
   // ---- 8. a save made during the turn
   const save = await page.evaluate(() => {

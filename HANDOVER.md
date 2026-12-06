@@ -106,7 +106,7 @@ Still his, because only he can do them:
 
 ## 6. How the work is done here
 
-**Running the suites:** use the machine's own Playwright, `PLAYWRIGHT_MODULE=/opt/npm-tools/node_modules/playwright`. A newer one (installed with `npm i playwright`) draws a little differently, and `hands122` and `screens` go red with nothing wrong (`story/Game Layer/The failing suites, 4 Dec 2026 (record).md`). Heavy suites one at a time: the session's processes share a 6 GB memory ceiling.
+**Running the suites:** use the machine's own Playwright, `PLAYWRIGHT_MODULE=/opt/npm-tools/node_modules/playwright`. A newer one (installed with `npm i playwright`) draws a little differently, and `hands122` and `screens` go red with nothing wrong (`story/Game Layer/The failing suites, 4 Dec 2026 (record).md`). On a host without that install, point `PLAYWRIGHT_MODULE` at any Playwright install: the Phase 140 wheel test ran from `$HOME/pw/node_modules/playwright`, with the image's missing X/glib libraries unpacked under `$HOME/sysroot` and reached by `LD_LIBRARY_PATH` (record §11). Heavy suites one at a time: the session's processes share a 6 GB memory ceiling.
 
 **Rules that may not be broken**
 
