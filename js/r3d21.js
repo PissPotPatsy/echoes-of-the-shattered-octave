@@ -1172,6 +1172,15 @@ vec4 r3dLandmarks(float az, float te) {
   function invalidate() { mesh.dirty = true; }
   const meshExt = [];
   function extendMesh(fn) { if (typeof fn === 'function' && !meshExt.includes(fn)) { meshExt.push(fn); mesh.dirty = true; } return fn; }
+  // (Phase 140) move a range of the merged mesh's vertices in place (a vertex is VSTRIDE floats), for a part of the
+  // map that turns without rebuilding the map's whole buffer. v0 is a vertex index in the mesh as built; the caller's
+  // range is valid until the next build.
+  function meshUpdate(v0, floats) {
+    if (!gl || !mesh.vbo || !floats || !(v0 >= 0)) return false;
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vbo);
+    gl.bufferSubData(gl.ARRAY_BUFFER, v0 * VSTRIDE * 4, floats);
+    return true;
+  }
 
   // ---------------------------------------------------------------------------------------------------- shaders: world
   const WORLD_VS = `
@@ -2421,7 +2430,7 @@ void main() {
     active: () => st.shown && st.drew, shown: () => st.shown, available: () => st.available === true, mode: () => st.mode, setMode, sync, probe,
     // passes and shaders
     addPass, removePass, getPass, passes: () => passList.map(p => ({ name: p.name, order: p.order })), program, use, setChunk, chunk, bindScene, bindOutput, resolveScene,
-    gl: () => gl, worldTex, textureDirty, invalidate, extendMesh,
+    gl: () => gl, worldTex, textureDirty, invalidate, extendMesh, meshUpdate,
     // sprites
     sprites: { submit, setProvider, defaultProvider, dirty: (sp) => atlas.dirty(sp), atlas: () => ({ tex: atlas.tex, pages: atlas.pages, page: atlas.PAGE }), entry: (sp) => atlas.get(sp), count: () => spr.n },
     // picking and read-back

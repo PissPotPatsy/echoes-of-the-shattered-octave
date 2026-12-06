@@ -910,7 +910,12 @@ const EAVES78 = (() => {
             box(a[0] - r, a[1] - r, a[0] + r, c2[1] + r, a[2] - 0.05, a[2] + 0.05, Li, Li, 1); box(c2[0] - r, a[1] - r, c2[0] + r, c2[1] + r, a[2] - 0.05, a[2] + 0.05, Li, Li, 1); }
           for (const sy of [-1, 1]) { beam(at(0, -1, sy), at(0.36, 1, sy)); beam(at(0.36, 1, sy), at(0.7, -1, sy)); }
           const Lsh = L_('e78_sheave'), wr = 0.5, wz = z1 + wr * 0.72;
-          for (const ny_ of [-1, 1]) quad([[e.x - wr, e.y + ny_ * 0.02, wz - wr], [e.x + wr, e.y + ny_ * 0.02, wz - wr], [e.x + wr, e.y + ny_ * 0.02, wz + wr], [e.x - wr, e.y + ny_ * 0.02, wz + wr]], [[0, 1], [1, 1], [1, 0], [0, 0]], Lsh, MAT.wall, 0.9 + 10, [0, ny_, 0]);
+          // (Phase 140) the wheel turns at the shift change: with GFX.wheel140 on, js/wheel140.js appends these two
+          // quads to this same mesh itself and keeps their eight vertices, so it can turn them in place. Off, the old
+          // path below is untouched and the mesh is main's by construction.
+          const wheel = { x: e.x, y: e.y, wz, wr, layer: Lsh };
+          if (typeof WHEEL140 !== 'undefined' && WHEEL140.append(B, m, wheel, MAT)) tris += 4;
+          else for (const ny_ of [-1, 1]) quad([[e.x - wr, e.y + ny_ * 0.02, wz - wr], [e.x + wr, e.y + ny_ * 0.02, wz - wr], [e.x + wr, e.y + ny_ * 0.02, wz + wr], [e.x - wr, e.y + ny_ * 0.02, wz + wr]], [[0, 1], [1, 1], [1, 0], [0, 0]], Lsh, MAT.wall, 0.9 + 10, [0, ny_, 0]);
           const sx0 = b.x0 + 0.5, sy0 = b.y0 + 0.5;               // "the night-shift office was a plank shed against the foot of the headframe"
           box(sx0, sy0, sx0 + 2.0, sy0 + 1.5, z0, z0 + 0.62, Lw, Lw, 0.95);
           const r0 = [sx0 - 0.1, sy0 - 0.1, z0 + 0.6], r1 = [sx0 + 2.1, sy0 - 0.1, z0 + 0.6], r2 = [sx0 + 2.1, sy0 + 1.6, z0 + 0.92], r3 = [sx0 - 0.1, sy0 + 1.6, z0 + 0.92];

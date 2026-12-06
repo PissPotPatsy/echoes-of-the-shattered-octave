@@ -2,7 +2,8 @@
 // Phase 140: the quarry headframe's wheel — its two quads (the e78_sheave texture) at 0, 90, 180 and 270
 // degrees, hashed vertex by vertex, to prove the turn before the wheel turns. It reads the maps (G.maps) and
 // eaves78's plan (EAVES78.planOf), so it runs on main today, where the wheel is at rest: the four hashes are
-// the wheel turned by that much, a fixed picture to compare every rest frame against after the build.
+// the wheel turned by that much, a fixed picture to compare every rest frame against after the build. After
+// the build it hashes WHEEL140's own geometry and reports whether the two agree ("agree": true).
 // Run it twice on the reference first: a page whose maps or headframe are not found is not comparable.
 // It waits on the boot (EAVES78, Engine.canvas, the title) and starts a game through the title and its name, as
 // the old tools do; G.maps does not exist at the title. The old tools' guard Engine.sprites.proctor does
@@ -36,7 +37,15 @@ const [url, out] = process.argv.slice(2);
       }
       return (hh >>> 0).toString(16);
     };
-    return { headframe: h, z1: Math.round(z1 * 1000) / 1000, wz: Math.round(wz * 1000) / 1000, angles: { 0: hash(0), 90: hash(90), 180: hash(180), 270: hash(270) } };
+    // (Phase 140) after the build the wheel's own mesh is js/wheel140.js's; hash that, or the same geometry here on
+    // main (where there is no module). The two must agree at every angle, which is the tool's first proof.
+    const spec = { x: h.x, y: h.y, wz, wr, layer: -1 };
+    const built = typeof WHEEL140 !== 'undefined';
+    const at = (deg) => built ? WHEEL140.hash(deg, spec) : hash(deg);
+    const out = { headframe: h, z1: Math.round(z1 * 1000) / 1000, wz: Math.round(wz * 1000) / 1000, built, angles: { 0: at(0), 90: at(90), 180: at(180), 270: at(270) } };
+    if (built) out.module = { on: WHEEL140.on(), live: Math.round(WHEEL140.angle() * 1e6) / 1e6, liveDeg: Math.round(WHEEL140.angle() * 180 / Math.PI * 1000) / 1000 };
+    out.agree = built ? [0, 90, 180, 270].every((d) => at(d) === hash(d)) : null;
+    return out;
   });
   fs.writeFileSync(out, JSON.stringify(res, null, 1)); console.log(JSON.stringify(res));
   await b.close();

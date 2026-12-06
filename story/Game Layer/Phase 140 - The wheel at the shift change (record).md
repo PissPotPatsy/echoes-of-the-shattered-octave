@@ -57,7 +57,7 @@ Both read the maps' extras through `EAVES78.planOf` — no map load and no separ
 ## 8. The [PROPOSED] list
 
 - the up-turn at the Listening Hour — the book's and `TX.dayGreet`'s "up at the Listening Hour", not a shift change in code (design §3.1; record §1);
-- the turn's direction (the way the cable runs; reversed at the up) — design §7, question 1;
+- the turn's direction (the way the cable runs; reversed at the up) — design §7, question 1. The build takes six = +1 and the up = −1 (the tool's positive rotation); the owner can reverse it by swapping the two signs in `js/wheel140.js`;
 - the pictures' three views from the terrace — design §6.5 and §7, question 6;
 - 127b's lines, when they are built, are listed in 127D's record, not here.
 
@@ -69,6 +69,27 @@ Both read the maps' extras through `EAVES78.planOf` — no map load and no separ
 
 ## 10. Next model and effort
 
-- **The build** (the wheel's mesh, the switch, the pass and the eight checks): **Sonnet, high effort** — `js/wheel140.js`, `js/presets.js`, the pass list, `test/wheel140.test.js`, against the design's §3.4 checks.
+- **The build** (the wheel's mesh, the switch, the turn and the eight checks): **done, this turn** — §11; `js/wheel140.js`, the eaves78/r3d21 edits, `test/wheel140.test.js`, `tools/dev/wheelhash.js`, `tools/dev/r3dframehash.js`.
 - **Before it, 127b** (the callings, part three): **Sonnet, high effort** — 127D §3.4, §3.5 and §6.8.
 - **The owner's run:** `test/wheel140.test.js` (the 8 checks) with `PREVIEW_URL`/`PLAYWRIGHT_MODULE`; `test/callings127.test.js`, `test/life74.test.js`, `test/eaves78.test.js`, `test/rooms137.test.js`; and the two new tools with a Playwright installed (`PLAYWRIGHT_MODULE`, `PLAYWRIGHT_BROWSERS_PATH`).
+
+## 11. The build (6 December 2026)
+
+The build is on branch `p140-wheel-build`, from `4758249` (the design and the two tools). It is one new file, `js/wheel140.js`, and four small edits: `js/eaves78.js` (the wheel's quads go through the module), `js/r3d21.js` (a twelve-line `meshUpdate` accessor), `index.html` (the script tag) and `sw.js` (the precache). `GFX.wheel140` is pushed into `GFX.FX` and kept by `PRESETS.keep`; the preset rule makes it on in every preset but Original, and off, eaves78's old path is untouched.
+
+**The route, and why it is not the design's (a).** The design put the wheel in its own mesh and a pass at order 25. Built that way, no rest frame could be main's: a separate pass draws the sheave with another program (the world shader's fog, light and detail path is CORE's and not exposed), and appending the quads from a mesh extension moves every vertex eaves78 adds after the headframe. So eaves78 appends the two quads through `WHEEL140.append` **at the wheel's own point in its build**, with the same `B.vert`/`B.quad` calls and the same bytes as before, and the module keeps their eight vertices. At a change it writes that range back with `R3D.meshUpdate`, turned about the axle; at rest it writes the base range back. The merged mesh is byte-identical with the switch on and off, and a rest frame writes nothing at all. This is the builder's route, not the design's (a) or (b); it is recorded here because it is stronger on the design's own acceptance test (every rest frame is main's), and because the merged buffer can turn a part of itself by its vertex range — R26's "making that part of the mesh move" — without a rebuild.
+
+**The turn.** A pure function of `G.tod`, not a timer: 1.6 s of the game's 90 × 24 s day after six (`tod` 0.25) and after the Listening Hour (`tod` 19/24, `[PROPOSED]`), the six turn one way and the up-turn the other (also `[PROPOSED]`), a full 360° each so every rest hour is the start angle. A fight (`QUARRYWORK127.fight()`) or `GFX.quarryWork` off gives 0. Nothing is saved; a loaded game, a slept hour or a pinned clock all agree.
+
+**Measured.** The wheel's own hashes are the design's, byte for byte: `1c2f0825`, `ba9da905`, `c2bbf395`, `cdd89c7d` at 0°, 90°, 180° and 270°. Half a second in, the angle is 112.5° down and −112.5° up. The clearing's merged mesh hashes `d4bada00` (vertices) / `35f75402` (indices) with the wheel on, on again, and off — 8008 vertices, 4240 triangles — so the switch changes no byte of it. The 3D canvas at six −10 s, six, six +2 s and noon is the switch-off frame; at six +0.5 s it differs; a second identical run hashes the same. Each frame is read twice: the first frame after a rebuild can upload a texture and differ by a pixel, so the test hashes the settled second frame. The classic 2D canvas at six +0.5 s is the same with the switch on and off. A save made at six +0.5 s restores its clock and day and has no wheel field.
+
+**Checks run.** Twelve Node suites are green on this tree: `books`, `desktop`, `library26`, `phase1-integration`, `phase1_completion`, `phase2`, `phase3`, `phase4567`, `pixelfolk75`, `security`, `walls77`, `eaves78`. `rooms137`, `callings127` and `life74` cannot start here: this sandbox has no Playwright (`Cannot find module 'playwright'`), the same limit the record's §5 names. `test/wheel140.test.js` was written and its eight checks were run in the platform's cloud browser against the live page (the same code, in-page): all pass, including the extra check that a build with the switch off drops the wheel's vertex range (so nothing later writes into a buffer it does not own). `node tools/pwa/precache.js --check` is current (`6c467c780c65`); `node tools/i18n/merge-pairs.js` merged 0 (no new text).
+
+**Pictures** (same camera, 16.5, 9.5, −0.96 rad, pitch 0; the 3D canvas, cropped to the 864 × 432 view):
+
+- `screenshots/p140/140-six-before.png` — six −10 s: still.
+- `screenshots/p140/140-six-turn.png` — six +0.5 s: 112.5° into the turn.
+- `screenshots/p140/140-noon.png` — noon: still, in full daylight.
+- `screenshots/p140/140-up-turn.png` — the Listening Hour +0.5 s: the other way.
+
+**What this changes in the design's checks.** Check 6 ("the merged mesh differs by the wheel's two quads only") becomes the stronger "the merged mesh equals main's with the switch on and off": the wheel keeps its place in the stream and the update is a buffer write, so there is no separate-wheel difference to account for. Checks 1–3 and 7 are measured as written (with the switch-off frame standing in for main's, which is the same code path); check 4 is measured on the 2D canvas; check 5 is the mesh hash above; check 8 is the save round-trip.
