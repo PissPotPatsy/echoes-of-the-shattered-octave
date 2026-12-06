@@ -127,7 +127,7 @@ const CHURCH55 = (function () {
     try {
       if (f.p127_tail === 1 && S_.run && typeof CALLINGS127B === 'object' && Engine.cam) {
         const tail = CALLINGS127B.tailPlace(S_.head);
-        inPlace = typeof tail === 'number' && Math.abs(Engine.cam.x - ROAD_X) <= 1.6 && Math.abs(Engine.cam.y - tail) <= 1.6;
+        inPlace = typeof tail === 'number' && Math.hypot(Engine.cam.x - ROAD_X, Engine.cam.y - tail) <= 1.6;
       }
     } catch (e) { inPlace = false; }
     if (!f.p55_heard && S_.head < STOP_Y && (Number(G.noise) || 0) > LOUD && !inPlace) {
@@ -136,11 +136,17 @@ const CHURCH55 = (function () {
     }
     // Phase 141: a Penitent who is heard in the line loses his place (P2's tail becomes 2)
     try { if (f.p55_heard && typeof CALLINGS127B === 'object') CALLINGS127B.losePlace(); } catch (e) { warnOnce('callings127b', e); }
-    // Phase 141: one who fell in walks a pace behind the last stave; stray beyond 2.5 and the place is lost
+    // Phase 141: stray beyond 2.5 and the old rule runs (the design's §3.3): heard, logged, the place lost
     try {
       if (f.p127_tail === 1 && S_.run && typeof CALLINGS127B === 'object' && Engine.cam) {
         const tail = CALLINGS127B.tailPlace(S_.head);
-        if (typeof tail === 'number' && tail > 1.5 && (Math.abs(Engine.cam.x - ROAD_X) > 2.5 || Math.abs(Engine.cam.y - tail) > 2.5)) CALLINGS127B.losePlace();
+        if (typeof tail === 'number' && tail > 1.5 && Math.hypot(Engine.cam.x - ROAD_X, Engine.cam.y - tail) > 2.5) {
+          if (!f.p55_heard) {
+            f.p55_heard = true; say(TX.heard, 'warn', 6000);
+            try { if (typeof AUDIT54 !== 'undefined') AUDIT54.log('gate'); } catch (e) { warnOnce('audit', e); }
+          }
+          CALLINGS127B.losePlace();
+        }
       }
     } catch (e) { warnOnce('callings127b', e); }
     if (S_.head >= STOP_Y && S_.t > 0) warrant();

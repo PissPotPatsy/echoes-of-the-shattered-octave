@@ -40,30 +40,31 @@ const CALLINGS127B = (function () {
     fallInBody: S('You go down to the road and wait in the gate\'s shadow. The choir passes, and the Flambeaux either side of it, and you step in a pace behind the last stave, eyes on the road, as a bearer walks. Nobody turns. The Pure Note walks where it likes, and you walk inside it.'),
     staveAnswered: S('A stave of glass-fire turns toward you. You know what it means, and you answer it as a bearer does: eyes down, palms open, a half-step back into the line. The stave turns back to the road.'),
     restSpared: S('You have slept under the Pure Note in a dozen parishes. You sleep under it now.'),
-    atSquare: S('At the square you are set down at the edge of the crowd, and old Harrow at the gatehouse sees you go by and does not say anything at all.'),
+    atSquare: S('At the square you step out of the line and into the crowd before the herald unrolls the warrant. Nobody in red looks round. Old Harrow, at the gatehouse, saw you go by, and does not say anything at all.'),
     reliefAsk: S('You fall in beside him and say it the Office\'s way: Form Nine, the line every twenty minutes, name, age, trade, and a second clerk at the door. He looks at your hands, which have ink in the right places, and goes in for his tea.'),
     reliefYes: S('Relieve him on the line'),
     reliefNo: S('Not today'),
     reliefTalk: S('Ask him about the line'),
     believed: S('The clerk comes back from the front door and counts the benches. "Sent on to transit," you tell him, "per the warrant." He believes you. He writes it down.'),
     pumpArm: S('You take the handle\'s stroke on your own arm, so it does not pull him back.'),
-    relieved: S('You take the book and the line. The clerk walks to the front door, and nobody stops him; the yard is quiet behind him.'),
     reliefJournal: S('I held the line at the Relief Station for ninety seconds. Nobody was noticed.'),
     clerkBack: S('The clerk comes back to his line and takes up his book again.'),
     journal: S('I know the Church from inside: who walks first, who carries, what a stave turned toward you means. For a while I can walk among them and not be looked at.'),
   };
   // the Board's line, for the Bell Yard and the Cloister decals (the second landing's mark)
   const boardEntry = S('Entry {0}, in the Whisper-Grove run.');
-  const boardLine = (n) => fmt(boardEntry, n);
+  const boardLine = (n) => fmt(boardEntry, String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
 
   // ================================================================ the sight (§3.3)
   const INK = '#7a5a3a', GOLD = '#e8b048', RED = '#b04830', PALE = '#fff0c0', GORGET = '#e8c860', COLLAR = '#c8c8c8', FLAME = '#ffd070';
-  // the Inquisitor and the furnace-crane are one figure (the census's crane and its censer); the choir is the
-  // sixteen deacons, the Flambeaux the six proctors, the sisters the crowd's townswomen (church55 stages all of them)
+  // the Inquisitor is the furnace-crane (church55's _p55 'crane'/'crane2', rite43's _r43 'crane', the ignatius npc);
+  // his censer is its own figure and carries only the arc; the choir is the sixteen deacons, the Flambeaux the six
+  // proctors, and the sisters are rite43's own 'sis0'/'sis1' (a sprite check alone would mark the whole crowd)
   const RANK = (e) => {
     if (!e || e.hidden || e.dead) return null;
     const sp = String(e.sprite || ''), q = String(e._p55 || ''), r = String(e._r43 || '');
-    if (q === 'crane' || q === 'crane2' || q === 'cens' || r === 'crane' || e.id === 'ignatius') return 'inquisitor';
+    if (q === 'cens') return 'censer';
+    if (q === 'crane' || q === 'crane2' || r === 'crane' || e.id === 'ignatius') return 'inquisitor';
     if (sp === 'herald') return 'herald';
     if (sp === 'deacon') return 'choir';
     if (sp === 'sis0' || sp === 'sis1' || r === 'sis0' || r === 'sis1') return 'sisters';
@@ -97,12 +98,19 @@ const CALLINGS127B = (function () {
     try { if (!g.visiblePt(x, y, d)) return null; } catch (err) { /* no depth buffer */ }
     return { x, y, h: 14, proj: true };
   }
-  // the Inquisitor: one red-gold pip, ringed, over the head; the censer's arc dotted under the hand
+  // the Inquisitor: one red-gold pip, ringed, over the head
   function drawInquisitor(g, t, fade, rec) {
     const p = at(g, t, 1.75); if (!p) return false;
     const x = p.x, y = p.y - (p.proj ? 1 : 6), a = fade * 0.95;
     px(g, x - 1, y - 1, 5, 5, INK, a); px(g, x, y, 3, 3, GOLD, a); px(g, x + 1, y + 1, 1, 1, RED, a);
-    if (t.e && t.e.sprite === 'p12_censer') { for (let k = 0; k < 5; k++) px(g, x - 6 - k * 2, y + 7 + (k & 1), 1, 1, GOLD, a * (0.8 - k * 0.12)); }
+    rec.x = x; rec.y = y;
+    return true;
+  }
+  // the censer: the arc dotted under the hand, and no pip (the crane wears that)
+  function drawCenser(g, t, fade, rec) {
+    const p = at(g, t, 1.62); if (!p) return false;
+    const x = p.x, y = p.y, a = fade * 0.9;
+    for (let k = 0; k < 5; k++) px(g, x - 6 - k * 2, y + 7 + (k & 1), 1, 1, GOLD, a * (0.8 - k * 0.12));
     rec.x = x; rec.y = y;
     return true;
   }
@@ -146,7 +154,7 @@ const CALLINGS127B = (function () {
   const BOOK = { renn: 40101, aye: 39802, salk: 40991 };   // MS 4510, 4556, 4560
   function drawBoard(g, t, fade, rec) {
     const p = at(g, t, 1.25); if (!p) return false;
-    const n = String((t.e && (t.e._entry || (t.e.board && BOOK[t.e.board]))) || '');
+    const n = String((t.e && t.e.board && BOOK[t.e.board]) || '');
     const w = /^\d{4,6}$/.test(n) ? 2 + n.length * 4 : 12;
     const x0 = p.x - (w >> 1), y = p.y - (p.proj ? 10 : 9), a = fade * 0.9;
     px(g, x0 - 1, y - 1, w + 2, 7, INK, a); px(g, x0, y, w, 5, PALE, a);
@@ -183,7 +191,6 @@ const CALLINGS127B = (function () {
       { t: TX.reliefYes, f: () => {
         const f = F();
         f.p127_relief = 1; f.p127_reliefT = 0;
-        say(TX.relieved, '', 7000);
         try { journal('main', TX.reliefJournal); } catch (e) { warnOnce('journal', e); }
         return null;
       } },
@@ -198,30 +205,29 @@ const CALLINGS127B = (function () {
     f.p127_reliefT = (Number(f.p127_reliefT) || 0) + Math.max(0, Math.min(0.25, Number(dt) || 0));
     if (f.p127_reliefT < 90) return false;
     let told = 0; try { told = Number(MALTING61.toldCount()) || 0; } catch (e) { told = 0; }
+    let here = false; try { here = G.mapId === ((typeof MALTING61 === 'object' && MALTING61.YARD) || 'p61_yard'); } catch (e) { here = false; }
     if (told >= 4) {   // C2: enough of the benches told, and he believes the transit warrant
       f.p127_relief = 3; f.p127_believed = 1;
-      say(TX.believed, '', 7000);
+      if (here) say(TX.believed, '', 7000);
     } else {
       f.p127_relief = 2;
-      say(TX.clerkBack, '', 6000);
+      if (here) say(TX.clerkBack, '', 6000);
     }
     return true;
   }
   C().register('penitent', {
     radius: 10,
     targets,
-    draw: { inquisitor: drawInquisitor, herald: drawHerald, choir: drawChoir, sisters: drawSisters, flambeaux: drawFlambeaux, board: drawBoard, tapes: drawTapes },
+    draw: { inquisitor: drawInquisitor, censer: drawCenser, herald: drawHerald, choir: drawChoir, sisters: drawSisters, flambeaux: drawFlambeaux },
     lines: { first: TX.first },
   });
   // the Clerk's clock, read from the archivist's own registration (js/callings127.js): the relief's ninety
   // seconds, and the believed visit ending when the yard is left
   function clerkTick(dt) {
     try {
-      reliefDone(dt);
-      if (Number(F().p127_relief) === 3) {
-        let yard = 'p61_yard'; try { if (typeof MALTING61 === 'object' && MALTING61.YARD) yard = MALTING61.YARD; } catch (e) { /* name */ }
-        if (G.mapId !== yard) F().p127_relief = 2;
-      }
+      let yard = 'p61_yard'; try { if (typeof MALTING61 === 'object' && MALTING61.YARD) yard = MALTING61.YARD; } catch (e) { /* name */ }
+      reliefDone(dt);   // ninety seconds of play; the lines are said only while you are in the yard
+      if (Number(F().p127_relief) === 3 && G.mapId !== yard) F().p127_relief = 2;   // believed for one visit
     } catch (e) { warnOnce('relief', e); }
   }
 
@@ -231,6 +237,7 @@ const CALLINGS127B = (function () {
     if (!hasG() || calling() !== 'penitent') return null;
     return { t: TX.fallIn, f: () => {
       bump('p127_tail');
+      if (!F().p127_j) { F().p127_j = 1; try { journal('main', TX.journal); } catch (e) { warnOnce('journal127', e); } }
       try { if (Engine.cam && typeof x === 'number' && typeof y === 'number') { Engine.cam.x = x; Engine.cam.y = y; Engine.cam.dir = Math.PI / 2; } } catch (e) { warnOnce('place', e); }   // south, down the Greenroot road
       say(TX.fallInBody, '', 8000);
       try { if (typeof go === 'function') go(); } catch (e) { warnOnce('gateGo', e); }
@@ -254,7 +261,7 @@ const CALLINGS127B = (function () {
     return true;
   }
 
-  // the column's place: a pace behind the last stave, from the staging's own length (the last proctor's row 7.3)
+  // the column's place: a pace behind the last stave, from the staging's own length (the last rank's row + 1)
   const columnTail = () => {
     try { const rows = CHURCH55.COLUMN.map((c) => Number(c[2]) || 0); return Math.max.apply(null, rows) + 1.0; } catch (e) { return 8.3; }
   };

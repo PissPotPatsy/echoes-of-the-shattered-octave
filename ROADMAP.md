@@ -1,14 +1,12 @@
 # Echoes of the Shattered Octave — Master Roadmap
 
-> **What is still to be done, in short, and how the work is done:** [`HANDOVER.md`](HANDOVER.md) (1 December 2026; recount 6 December 2026).
+> **What is still to be done, in short, and how the work is done:** [`HANDOVER.md`](HANDOVER.md) (1 December 2026).
 
 This document tracks the full evolution of **Echoes of the Shattered Octave — Book One: The Silenced Province**, from the completed hand-painted 26-enemy animation pass and Daggerfall-style regional travel maps through the ten highest-impact upgrades and all nine domain expansions (World & Exploration, Combat, Character & Progression, Items & Economy, Quests & Story, Companions, Audio, Visuals, Interface & QoL, and Technical).
 
 ---
 
 ## Start here (handover, 13 Nov 2026)
-
-> **Superseded for the count and the state of the work — see "Where the work stands (6 December 2026)" below.** This block is kept as the 13 November handover it was.
 
 **Where the work is.** Branch `phase-75-pixel-folk`, pull request #119 (mergeable; merging is the owner's click, and it is what updates the GitHub Pages play links). Everything is committed and pushed.
 
@@ -59,81 +57,6 @@ This document tracks the full evolution of **Echoes of the Shattered Octave — 
 - [x] reviewed by an independent agent (16 claims checked against the books, all held; its two lore questions added to the record as questions 10 and 11)
 - [x] the owner's eleven answers (17 Nov: "phase 95 is good I accept all recommendations")
 
-## Where the work stands (6 December 2026)
-
-*Written by the build agent in Phase 139 (plan ID P0.1), the first phase of the December build plan. It removes five stale "next:" lines that stood under Phases 94, 92, 90, 89 and 88 — their texts are kept in [`story/Game Layer/Phase 139 - Where the work stands (record).md`](story/Game%20Layer/Phase%20139%20-%20Where%20the%20work%20stands%20(record).md) — and it states the count the rest of the plan is scheduled from. No game code, asset or in-game line changed.*
-
-**The baseline.** `main` at `51deb95` (5 December 2026); the last phase record is Phase 138. This pass claims repo number **139**. `HANDOVER.md` carries the same open count.
-
-**The wheel at the shift change (6 December 2026, Phase 140, plan ID P1.1's second half).** The wheel at the quarry headframe: the design for the builder, the two hash tools and the guard fix. A full turn at each shift change (the four hashes differ), 3D only, its own mesh at a new pass; no game code changed. This pass claims repo number **140**. `HANDOVER.md`'s count is unchanged — nothing was closed.
-
-**The Flambeau Penitent (6 December 2026, Phase 141, plan ID P1.1's callings, part three).** A new calling in Phase 126's table: the sight on the Church's column (the Inquisitor, the herald, the choir, the sisters, the Flambeaux), the gate's third card, the square's landing, the first stave answered, the lid spared, and a Quarry-Hand's shorter hold. **The second landings, on the Catalogue Clerk:** the relief on the Malting line (C1, and C2 with four or more told), the household boards in the Bell Yard (40,101, 39,802, 40,991, C3 on the board's card), the Cloister's nine name-tapes and the collar with holes, and the column's tail place read by the scene (1.6 exemption, lost beyond 2.5). Played in the browser. French (seventeen pairs), a Node test (47 checks). This pass claims repo number **141**.
-
-**The count.** `ROADMAP.md` is the source of this count and `HANDOVER.md` mirrors it. 42 boxes were open. Seven were already built and are ticked in place, each citing the phase and record that built it. Five were stale "next:" lines, removed; this block stands in their place (their texts are kept in the record). **30 boxes are open**, and every one is either covered by a stage of the plan or listed under "Not claimed by this plan".
-
-**Ticked, with what built it (7).**
-
-| Box | Built by | Record |
-|---|---|---|
-| the hands and arms overhaul (18 Nov) | Phases 110–112 | `Phase 110 - The pixel-art hands in the game.md`; `Phase 111 - The pixel hands, touched up.md`; `Phase 112 - The sculpted hands, lit by the world.md` |
-| the sculpted hands as the 3D default | Phase 122 | `Phase 122 - The sculpted hands finished, and the default.md` |
-| roofs for the later places (Sun-Peak Vigil, Null-Watch, Cross Pool) | Phase 116 | `Phase 116 - Roofs for the later places.md` |
-| new first-person pictures for the bare hands and the glass arm's pose | Phase 98 | `Phase 98 - What was owed ... (for review).md`, §1 |
-| the owner's answers of 17 Nov: the glass arm on the left; the straight punch; the four names; weapons, not worn pieces | Phase 98 | the same record, §1 and §2 |
-| the reminder owed of Phase 91's question 4 (the Reach's keepers' leavings) | Phases 97 and 98 | `Phase 97 - The White Mile (text for review).md` §5; Phase 98 §2 |
-| the Deep Grove (R5, the optional one) | Phase 85 | `Phase 85 - New In-Game Text (for review).md` §4 |
-
-Seven are ticked here; four more were finished and removed with the stale "next:" lines below: the Pilgrim Chain and the Altar (Phase 95), the White Mile (Phase 97), the Souls rules (Phase 91) and the layouts (Phase 90). Their citations are in the phase record, §4. The fifth stale line, under Phase 88, was **not** finished: its pack weight and wear, and the far land, are placed with the plan's P4.6, which builds them.
-
-**Open, and the stage that closes it (24).**
-
-| Open box | Stage |
-|---|---|
-| later parts of the Rift: the seven smaller places, then the Middle Country | P4.4, then P4.5 |
-| the Madder birth on day 0 (Hold the Pitch) | P1.3 |
-| Ilse Brennan as the voiceless song-teacher | P1.3 (her portrait stays the borrowed picture; that is the owner's art) |
-| NPCs notice your calling (Vosk, Ignatius, Vane, Bettany, Tobiah) | P1.2 |
-| pay the ledger off (names on the deck-beam, candles at Canopy, real dates) | P1.2 |
-| an Echo card if you answered the Hedge | P1.2 |
-| a "Listen" verb for the glassed calling | P1.2 |
-| let the nine days count (Rootday, Dawnday, missable) | P1.2 |
-| dialect and feast talk, and the residue encounter answered by tone | P1.2 |
-| recurring voices you cannot see; hounds round the camp fire | P1.4 |
-| the Pure Note drone from `rite_ready`; the famine graves | P1.4 |
-| saves from earlier builds still load | P5.1 |
-| store copy written only from verified features | P5.2 |
-| credits and licences re-checked | P5.2 |
-| a pass revising the weaker books; different devices for the two lamplighter books | P2.3 |
-| a second wave of books, toward 100 without padding | P2.5 |
-| the books that carry story (Hymn 9's words, the eight pump-men) | P2.3 |
-| art: a painted Ilse, painted book and pile sprites, painted library interiors | P4.8 (the portrait itself is the owner's) |
-| French for the books themselves | P2.4 |
-| #25: the rest of the ranked table (r and t, and the remaining touches) | P2.2 |
-| the brainstorm's 24 further contradictions | P2.1 |
-| W5, interiors | P3.1 |
-| W6, the wilds, caves and crypts | P3.2 |
-| the week (market days, Nullday, the festivals) | P3.3 |
-
-**Not claimed by this plan (6).**
-
-| Box | Why not |
-|---|---|
-| two devices on a real network, measured on real hardware | the owner's: P5.3 writes the ten-minute checklist, it does not perform the measurement |
-| the battery waits for Bastion Fortis's walls; the flotilla waits for its book's time | deferred to Book Three's country, which the plan does not build |
-| the Forge offer (the horn as a hearing component; the Kestrel and the cutter as recipes) | a different project, named out of scope by the owner |
-| a full human playtest on real hardware, English and French | the owner's; P5.4 hands it over as a named gate |
-| the performance check on a low-end laptop and a phone | the owner's; P5.3 measures the build machine and writes the checklist |
-| the long road: a world that takes a while to cross | no phase re-scales the built world; P4.1–P4.3 add three roads and P4.5 the Middle Country's first country, which is not the same thing |
-
-**`[~]` rows.** 50 rows carry `[~]`: four pilot entries (the Phase 75–78 pilots), the 45 rows of the 23 Nov audit checklist, and the desktop-packages row. The pilots are historical; the audit rows' remainders belong to P4.8 (the art pilots) and P1.5/P4.9 (the rest); the desktop row is owner-only. The five companion rows that carry `[~]` in backticks wait for the companion pass.
-
-**The two deferred items, re-checked (still not built).**
-
-- **The First Glass** (Light-Glass origins): still not built. No code or story file carries the Dawning Choir specimen; the Light-glass that exists is the enchanting material and the drowned-chapel plate, not the origin.
-- **The Root Note as a quest:** still not built as a quest. The note exists as sound (Kaelen's 174 Hz hum below 35% health) and as a spellmaking Root Note; nothing asks the player to keep the cadence before the Rite. Both stay unbuilt; the plan keeps them so.
-
-**Phase 128's five decisions were ruled on 26 November** (`Rulings of 26 Nov 2026.md`, "9:45 am": "I apporve of your recommendations"). The rulings: Greenroot between — shut up and frightened now, peopled in full as its own phase later; the toll board stays; "the road to the Redoubt with its ninety posts" becomes "the road to the Redoubt"; the name "the Hundred Hollows" stays; the drove road is left as it is. Built since: the reworded line (`Owed, 30 Nov 2026 - two games alike, and five small pieces.md` §5) and the grass tufts at twice the size (§4). Still owed: Greenroot shut up and frightened (§7). P1.5 builds the ruled remainder; it does not re-ask the five.
-
 **Phase 96: the Heights' remaining places, read against the books by an army of lore readers (16 Nov).** Owner: an agent army, Standard size, Opus throughout. Sub-agents cannot spawn sub-agents in this environment, so the army ran flat from the Commander.
 - [x] eight lore briefs, each quoting book and bible by file and line
 - [x] withdrawn as not lore-bound, with a findings record each: the nine anchor-houses; the cloud deck and the valley farms
@@ -170,14 +93,14 @@ Seven are ticked here; four more were finished and removed with the stale "next:
 - [x] the Watch's Issue: set 19, looks, icons, first-person paintings, voices
 - [x] `test/rift100.test.js`, 35 checks; French (284 lines); the record; Vol VIII; README
 - [x] every suite (201) run two at a time: 184 passed first time; the 17 others run alone. Three real faults found and fixed: Two-Eleven's painting was drawn 12 pixels above the bottom of its frame, so the painting rigger did not see a person standing (`paintfolk76`); `owed98` pinned the number of sets at 18 (Phase 98 added none; it now allows later ones); `sprites21` counted the newest, nearly empty sheet as waste (the packer now records what each sheet holds, and the check judges the full sheets). The other fourteen pass alone: load, not faults (`air11`, `couriers`, `festivals12`, `flourish11`, `props14`, `cinematic24`, `far14`, `flume16`, `net19`, `sync19`, `together19`, `screens`, `skies14`, `r3d21`)
-- [ ] later parts of the Rift: **the seven smaller places (P4.4), then the Middle Country (P4.5).** Already built: the Rift Wall's designs A and C (Phase 113; ruled 22 Nov, A then C) and Redoubt Zero and the Edge (Phase 114). The books put no ledge under the Shelf, so the Under-Shelves are not a thing to build.
+- [ ] later parts of the Rift: the Rift Wall and the Under-Shelves, Redoubt Zero, the Edge, the seven smaller places; then the Middle Country
 - [x] the eleven old pull requests (plan accepted by the owner 18 Nov; done 18-19 Nov), each brought up to `main` and every suite run on all of them together:
   - merged: #118 small canon touches III (as #136), #45 Phase 20/21 follow-ups (#137), #41 Phase 20 docs (#138), #40 co-op goodbye during a dropped link (#139, with a new check), #39 World Bible I-II dates (#140, checked against Book Four and Vol V)
   - closed, already in `main` another way: #105 (the small places, rebuilt as `js/life74-smallplaces.js`), #36 (Phase 15, all four modules in `main` and refined since); #23 (nothing to merge)
   - [x] the owner's three (19 Nov, "take care of these"): #88 merged (Book Four, Part Two, ch. 5-7, now manuscript); #48 closed (replaced by Phases 75-76, the moving paintings the owner chose); #44 closed (replaced by Phase 77, sharp walls and ground). Record: `story/Game Layer/Rulings of 19 Nov 2026.md`
   - found on the way: `touches75`'s palm check had placed its townswoman inside a rebuilt house front (it passed only when a passer-by saw you); `paintfolk76` allowed five still paintings but counted four
 - [x] **owner, 18 Nov: "yes every town should have raised houses"**: done in Phase 108 (21 Nov, branch `p108`): the ten other towns with roofs (44 houses), each in its own proportions; record `story/Game Layer/Phase 108 - Every town raised.md`
-  - [x] for the owner: the later places (Sun-Peak Vigil, Null-Watch, Cross Pool) have no roofed houses to raise; their roofs come when their regions are next built on — **built in Phase 116** (`story/Game Layer/Phase 116 - Roofs for the later places.md`: pale stone and snow at the Vigil, lead at the Null-Watch, slate in the Low Rings; the invented parts are [PROPOSED]; it follows the eaves switch).
+  - [ ] for the owner: the later places (Sun-Peak Vigil, Null-Watch, Cross Pool) have no roofed houses to raise; their roofs come when their regions are next built on
 - [x] **owner, 18 Nov: "any time there is dialogue it should be read aloud in the best possible voices available"**, then "continue using Kokoro for now": done in Phase 102 (19 Nov, branch `p101-voices`). Every person's own greetings and topic answers, 1,138 lines for 170 people, rendered ahead of time with Kokoro (no model in the player's browser: the files play anywhere). New tools `tools/voices/dump-dialogue.js` and `tools/voices/extract.py`; 122 people cast automatically from their profiles (the list is in the record, for the owner). Voices 12 MB to 32 MB; the offline download 59 MB to 81 MB. Not yet: the shared `TOPICS` answers, French (Kokoro has one French voice), and the owner's review of the casting
 - [x] **owner, 19 Nov: "Yes make the answers anyone can give should be voiced. Leave the French voices out for now."**: done in Phase 103 (19 Nov, branch `p103-voices`). The 27 shared topics (plain and informed), the rumours, the refusals and the blessings, recorded once per voice group: a group for each Kokoro voice, so everyone answers in their own voice, plus children, the breathy Hollows, and Kaelen, the Aegis and Quist in their own. 1,818 recordings, 82 MB; the offline download 81 MB to 163 MB. Found on the way: Bettis Renn had a man's voice (now a woman's). Record: `story/Game Layer/Phase 103 - The answers anyone can give, voiced.md`
 - [x] **owner, 19 Nov: "give every character their own voices"**: done in Phase 104 (20 Nov, branch `p104-own-voices`). Each person says the shared answers in their own casting; 7,940 recordings, 372 MB; the offline download 163 MB to 453 MB (keeping these online only would bring it back to about 80 MB: the owner's call). Same evening: no hearth pegs for the keepers' trophies; the reader's keys kept. Record: `story/Game Layer/Phase 104 - Every character's own voice for the shared answers.md`
@@ -185,9 +108,9 @@ Seven are ticked here; four more were finished and removed with the stale "next:
 - [x] **owner, 20 Nov: "I also want to go back and make sure that visually the game looks right with assets", "proceed"**: Phase 106, the visual sweep (branch `p106-sweep`). All 101 places photographed (3D ahead, behind, night; classic) and looked at. Fixed: the near ceiling black on a cell line in the 3D view (a dozen rooms), the pale void past hilly maps' edges, road-walkers stepping out of the gate through you, the orchard's frost cards. Record with what was left and why: `story/Game Layer/Phase 106 - The visual sweep.md`
   - [x] for the owner (Phase 106 findings), ruled 20 Nov: ceiling variants (P107: five more timber ceilings by room); older sprites blocky close up (P107: "Sharp figures"); the Rift's moiré (ruled: keep the shimmer)
   - [x] Phase 107 part two (P107): the Hanger's beeches as plain smooth grey trunks with no bark; natural edges (hedgerows, the wood's edge) on the ten places that had borrowed the Hedge's wall; Oakhaven keeps the Hedge
-- [x] **owner, 18 Nov: "when its an opportune time the hands and arms need a massive overhaul as well"**: Phase 109 (21 Nov, branch `p109-hands`) built the three options for the owner's choice (sculpted and lit, painted, pixel art; nothing in the game changed); record `story/Game Layer/Phase 109 - The hands and arms, three options (for ruling).md`. **Ruled 21 Nov: "lets use the pixel art in the game for now but I do want to eventually use the sculpted lit by the world".** — **built across Phases 110–112** (`Phase 110 - The pixel-art hands in the game.md`, `Phase 111 - The pixel hands, touched up.md`, `Phase 112 - The sculpted hands, lit by the world.md`).
+- [ ] **owner, 18 Nov: "when its an opportune time the hands and arms need a massive overhaul as well"**: Phase 109 (21 Nov, branch `p109-hands`) built the three options for the owner's choice (sculpted and lit, painted, pixel art; nothing in the game changed); record `story/Game Layer/Phase 109 - The hands and arms, three options (for ruling).md`. **Ruled 21 Nov: "lets use the pixel art in the game for now but I do want to eventually use the sculpted lit by the world".**
   - [x] Phase 110 (P110): the pixel-art hands in the game (every weapon, the swings, the Song, the glass arm, the off hand, the climb); still to touch up: the arm behind a shield, the glass's daylight brightness and the Song tint
-  - [x] **later (the owner's aim): the sculpted hands, lit by the world** (`tools/hands109/hands109s.js`) replace the pixel ones in the 3D view; fix its bare fist first; keep the module and `test/hands109s.test.js` working until then — **built in Phase 122** (`Phase 122 - The sculpted hands finished, and the default.md`: on in Medium and above, off in Original and Low; the classic view keeps the pixel hands).
+  - [ ] **later (the owner's aim): the sculpted hands, lit by the world** (`tools/hands109/hands109s.js`) replace the pixel ones in the 3D view; fix its bare fist first; keep the module and `test/hands109s.test.js` working until then
 
 **Phase 99: the five old failing checks (18 Nov, branch `p99-checks`).** Owner: "lets fix the old 5 failing checks. if nothing needs to be merged lets move on." Built by the Commander alone. Record: [`story/Game Layer/Phase 99 - The five old failing checks (for review).md`](story/Game%20Layer/Phase%2099%20-%20The%20five%20old%20failing%20checks%20(for%20review).md). Nothing added to the world; no new words.
 - [x] `logmap` (13): the air fight chooses its journal entry before writing it, so the logbook's scan can read it (`js/air93.js`); the check knows painted sketches are picture files
@@ -206,7 +129,7 @@ Seven are ticked here; four more were finished and removed with the stale "next:
 - [x] `test/owed98.test.js`, 23 checks; French; the record; Vol VIII
 - [x] every suite (200) run; found and fixed: no milestones at the Vigil's and the Cliffs' finger-posts (P96); the cloth-pole as quiet as the Old Cantor's Staff (P92); the Flambeau's own painting
 - [x] red on `main` before this work: `logmap`, `smalllife`, `sprites21`, `sync19`, `net19` (all five fixed in P99). Correction, 18 Nov: `origins`, `motion10` and `ledger15` were red at this commit too and were missed in this report (fixed in P99)
-- [x] the owner's answers: the glass arm on the left; the straight punch; the four names; weapons, not worn pieces — **built in Phase 98** (`Phase 98 - What was owed (the hands, the glass arm, the Reach's keepers' leavings) (for review).md`, §1 and §2).
+- [ ] the owner's answers: the glass arm on the left; the straight punch; the four names; weapons, not worn pieces
 
 **Phase 94: the Dawning Heights, part two: the Anchorage (15 Nov, branch `p94-anchorage`, on Fable 5.2).** Owner, 15 Nov: "you now have fable so go forth". `js/anchorage94.js`, test `test/anchorage94.test.js` (17 checks), French `tools/i18n/p94-anchorage.tsv`. Record: [`story/Game Layer/Phase 94 - The Dawning Heights, part two (text for review).md`](story/Game%20Layer/Phase%2094%20-%20The%20Dawning%20Heights%2C%20part%20two%20(text%20for%20review).md).
 - [x] the book changed the plan: the Anchorage is the inside of the city's frame (Book Two: an inverted cone over a gulf, the chains down from the Spire to the rim and on into the frame), not shafts in the mountain
@@ -217,6 +140,7 @@ Seven are ticked here; four more were finished and removed with the stale "next:
 - [x] Phase 92 matched to the books again: the Flambeau in red with a fire-stave, the offerings on the line, the Wired's note, the black angel
 - [x] the three new foes (the Lamplighter, the bleach-hound, the Nineteen) have their walking and striking drawings: five poses each, so the Lamplighter draws his fire-stave back and swings it, and the `creatures` suite (red on them since Phase 92) passes again
 - [x] the owner's eight answers (16 Nov: "I accept all, merge and proceed"): all eight stand as built; #125 to #129 merged into main
+- [ ] next: the Pilgrim Chain and the Altar, then the White Mile; two of the Heights' four keepers are built (the reminder of Phase 91's question 4 comes with the fourth)
 
 **Phase 93: flying and fighting in the air (15 Nov, branch `p93-air`; ruled and built the same night).** Owner, 15 Nov: "yes I want the flying combat to be a system"; "if it will help use my idtechengine". Record: [`story/Game Layer/Phase 93 - Flying and fighting in the air (design, for ruling).md`](story/Game%20Layer/Phase%2093%20-%20Flying%20and%20fighting%20in%20the%20air%20(design%2C%20for%20ruling).md); the flight-card mock `screenshots/p93/hud-mock.jpg`, drawn by `tools/design/hud93.py`.
 - [x] the canon read: the Kestrel unarmed (Book One ch. 8), the courier-cutter and its horn (ch. 21), the boarding by grapnel (Book Three ch. 8), the laid guns (Book Three ch. 1)
@@ -235,7 +159,8 @@ Seven are ticked here; four more were finished and removed with the stale "next:
 - [x] the Souls rules from the start: three shade-lamps (SOULS91 group h); the keeper's week; his hood and amber glass (rule 5); a Piece in the Heights rings at 528
 - [x] the Umbral folk: Mother Ysolde Carrow, Anselm Dray (boots), the woman under the black canvas (cloak, cloth-pole, the mirror), Joss Feveril; the fifteenth gear set, the Umbral Tiers
 - [x] matched to Book Two ch. 9 (15 Nov): the Keel Docks are eleven iron cradles (the Kestrel in the fourth from the end, a Church packet and two freighters); the harbourmaster comes veiled, with two pole-men, and takes your mirror into the velvet bag until you leave the chains; Brenna Corliss's chandlery under the ROPE sign sells black cloth by the bolt
-- [x] **reminder owed:** when the Heights' four keepers are all built, remind the owner of Phase 91's question 4 (trophies and realm gear for the Reach's two keepers): "remind me of 4 later when it is time" (15 Nov) — **answered**: the fourth keeper was built in Phase 97 and the question settled in Phase 98, §2.
+- [ ] next: the Anchorage, the Pilgrim Chain and the Altar, the White Mile, then the Heights' smaller places
+- [ ] **reminder owed:** when the Heights' four keepers are all built, remind the owner of Phase 91's question 4 (trophies and realm gear for the Reach's two keepers): "remind me of 4 later when it is time" (15 Nov)
 Record: [`story/Game Layer/Phase 92 - The Dawning Heights, part one (text for review).md`](story/Game%20Layer/Phase%2092%20-%20The%20Dawning%20Heights%2C%20part%20one%20(text%20for%20review).md).
 
 **Phase 91: the Souls rules, in the Reach (14 Nov, branch `p91-souls`). Rulings, 15 Nov: 1 yes (a Piece rings its realm's note), 2 yes (resting passes one hour), 3 yes (waking stays inside the place), 4 later.**** Owner, 14 Nov: "you have my approval for all now you may proceed". `js/souls91.js`, test `test/souls91.test.js`, French `tools/i18n/p91-souls.tsv`:
@@ -253,6 +178,7 @@ Record: [`story/Game Layer/Phase 91 - The Souls Rules (text for review).md`](sto
 - [x] the eight great cities at walking scale (500 steps across) with the heart's way in, lamps, keepers and doors; the Organum's ranks with 712 pipes where the eight figures cross (`screenshots/p90/city-*.jpg`)
 - [x] the 65 smaller places sketched room by room; six numbers for the owner (city size, the Piece, lamps, the hour-bead at 120 sovereigns, keepers' gear, the building order)
 - [x] approved by the owner, 14 Nov: "you have my approval for all now you may proceed" (all six numbers as written)
+- [ ] next: **Phase 91, the Souls rules** (lamps, the Piece, shortcuts) in the Reach's built great places, then the Dawning Heights
 Record: [`story/Game Layer/Phase 90 - The Layouts (for ruling).md`](story/Game%20Layer/Phase%2090%20-%20The%20Layouts%20(for%20ruling).md).
 
 **Phase 89: the Continent, lore and great cities (14 Nov, branch `p89-continent`; for the owner's ruling, nothing built).** Owner, 14 Nov: "lets pack as much information in as possible about the locations and the inhabitants... design the layout of each place so that we know what they will look like before doing the actual graphical designs... inspired by elden ring and dark souls... In each region there must be an large city or large town and I want the layout designed around the frequency in that region using cymatics." Done:
@@ -262,12 +188,14 @@ Record: [`story/Game Layer/Phase 90 - The Layouts (for ruling).md`](story/Game%2
 - [x] twenty questions for the owner, each with a recommendation
 - [x] approved by the owner, 14 Nov: "i agree with your recommendation about the new countries and all proposals pass"
 - [x] the painted map of the continent (`tools/maps/continent89.py`, `screenshots/p89/continent-map.jpg`)
+- [ ] next: **Phase 90, the layouts** (every place drawn as a plan before any graphics); then the building, country by country in the books' order (the Heights first). Part B's old 89 and 90 (measurements on a real machine; full runs and release notes) move after it.
 Record: [`story/Game Layer/Phase 89 - The Continent (lore and great cities, for ruling).md`](story/Game%20Layer/Phase%2089%20-%20The%20Continent%20(lore%20and%20great%20cities,%20for%20ruling).md).
 
 **Phase 88: the rules and the feel (14 Nov, branch `phase-88-feel`).** Owner, 14 Nov: "blocking should cost fatigue, there needs to be fall damage, enemies should follow. I agree with your recommendation. Lets proceed and when this is done I want everything pushed and merged." Done:
 - [x] blocking costs fatigue; winded, no guard (`js/rules88.js`); the Arsenal's kite block, the Captains' ship's height and the Barrow-Wardens' door back to their first wording, and acting
 - [x] enemies chasing you follow you through doors (not bosses, keepers or anything that cannot walk; four at most)
 - [x] the weapon's weight, the shield's knocks, swings that follow your drag (`js/feel88.js`); the swing's trail follows the painted blade again (`js/flourish11.js`)
+- [ ] next, for the owner's ruling: pack weight and wear (the Daggerfall list's 3 and 4, each with a switch, numbers first); then the far land (5). And the expansion to the whole continent (Phase 89, written) (the owner, 14 Nov: "if the map needs to be expanded I am 100% ok with doing so"): a plan for all eight realms and the places of Books Two to Four, for his ruling, before anything is built.
 **Phase 88 verification (14 Nov, every suite, 185 of them, three at a time).** 13 failed under load. Fixed in the build: `flourish11` (the swing's trail follows the painted blade; it had been failing on `main` too) and its warmth check taught to compare per pixel. Passed alone, under no load: `festivals12`, `flume16`, `logmap`, `together19`, `cinematic24`, `couriers`, `extras17`, `ledger15`, `screens` (on its second run); `body21`'s seeded trace passed on its second run (its known flake). `far14`, failing on `main` before, passed. Known in the build container: `net19`, `sync19`, `sprites21`.
 Record: [`story/Game Layer/Phase 88 - New In-Game Text (for review).md`](story/Game%20Layer/Phase%2088%20-%20New%20In-Game%20Text%20(for%20review).md).
 
@@ -276,7 +204,7 @@ Record: [`story/Game Layer/Phase 88 - New In-Game Text (for review).md`](story/G
 - [x] (b) the cape slot and the fourteen matching sets with three-piece and full-set bonuses (`js/gear87.js`); every calling starts in its own set's clothes with its own weapon
 - [x] (c) the fifty-two new pieces, each with its own look on the card, in the pack and in first person, and French (`js/items87.js`, `js/gearlook21.js`, `js/card21.js`); the set-specials act where they say (nine lines reworded to say only what the game does)
 - [x] (d) six ranged weapons and their shot; every ranged weapon (but the throwing knives) has its own first-person picture
-- [x] (d) still owed: new first-person pictures for the bare hands and the glass arm's pose (they keep the old ones) — **built in Phase 98** (`js/fp87.js`, `js/fp-hands.js`; record `Phase 98 - What was owed ... (for review).md`, §1).
+- [ ] (d) still owed: new first-person pictures for the bare hands and the glass arm's pose (they keep the old ones)
 - [x] (e) where everything is found: home shops, the people who carry it, the deepest strongboxes
 **Phase 87 verification (14 Nov, a full run of every suite, 184 of them, three at a time).** 18 failed under load. Fixed: `kit12` (taught: the Blade now starts in three Siphon Corps pieces, which take a third off fire, so the self-burn check takes the clothes off first). Passed alone, under no load: `festivals12`, `flume16`, `partner19`, `screens`, `cinematic24`, `couriers`, `extras17`, `kit12`, `longnight17`, `air11`, `folk14`, `light21`, `together19`. Failing on `main` too, before this phase (not from this work): `flourish11` (the sword's trail), `far14` (the view-distance trace). Known in the build container: `net19`, `sync19`, `sprites21`.
 Record: [`story/Game Layer/Phase 87 - New In-Game Text (for review).md`](story/Game%20Layer/Phase%2087%20-%20New%20In-Game%20Text%20(for%20review).md). Next, for the owner's ruling: [`story/Game Layer/After Phase 87 - Daggerfall Unity ideas (for ruling).md`](story/Game%20Layer/After%20Phase%2087%20-%20Daggerfall%20Unity%20ideas%20(for%20ruling).md).
@@ -303,6 +231,10 @@ Record: [`story/Game Layer/Phase 87 - New In-Game Text (for review).md`](story/G
 
 **Tools.** `tools/dev/` holds the scripts for taking pictures, filming walks, and running suites, with a README.
 
+## The Flambeau Penitent (6 December 2026)
+
+**The Flambeau Penitent (6 December 2026, Phase 141, plan ID P1.1's callings, part three).** A new calling in Phase 126's table: the sight on the Church's column (the Inquisitor, the herald, the choir, the sisters, the Flambeaux), the gate's third card, the square's landing, the first stave answered, the lid spared, and a Quarry-Hand's shorter hold. **The second landings, on the Catalogue Clerk:** the relief on the Malting line (C1, and C2 with four or more told), the household boards in the Bell Yard (40,101, 39,802, 40,991, C3 on the board's card), the Cloister's nine name-tapes and the collar with holes, and the column's tail place read by the scene (1.6 exemption, lost beyond 2.5). Run in the browser (a staged console run, as the record says). French (sixteen pairs), a Node test (51 checks). This pass claims repo number **141**; `HANDOVER.md` carries the open count.
+
 ## Fable 5.2 roadmap (21 Nov 2026)
 
 The owner, 21 Nov: "give me a prompt for the next session using fable 5.2 on these next objectives and any others that will benefit from fable. put it into a road map and give it phases". The full plan, what "done" means for each phase, the open decisions and **the prompt to start the next session** are in [`story/Game Layer/Roadmap for Fable 5.2 (21 Nov 2026).md`](story/Game%20Layer/Roadmap%20for%20Fable%205.2%20(21%20Nov%202026).md).
@@ -321,8 +253,7 @@ The owner, 21 Nov: "give me a prompt for the next session using fable 5.2 on the
 | rooms of their own height (4 Dec, the owner on 30 Nov: "each ceiling doesn't just have to be at character height it can vary for more depth"; HANDOVER item 6; see `story/Game Layer/Phase 137 - Rooms of their own height.md`) | [x] a ceiling per cell in both views, the step between rooms drawn, walls and lintels to each room's ceiling (P137); [x] the Cloister's choir-room raised under its vault, the vestry low; [x] the Malting's pressing room and hall raised, the archive low; [x] every other place unchanged (`tools/dev/framehash.js`, `meshhash.js`); [ ] more places, from their own lines in the books (the owner's word) |
 | Redoubt Zero, the Edge and the dawn Refusal (4 to 5 Dec, the owner: "I approve of your proposal. proceed"; HANDOVER item 7; Phase 114; see `story/Game Layer/Phase 114 - Redoubt Zero, the Edge and the dawn Refusal (record).md`) | [x] the lore brief and the design from the books; [x] 114a the dawn Refusal heard and felt inside Null-Watch, the wall the crews' at that hour (Audit 8); [x] 114b the Edge through Tower Six's postern, the Lead Brothers, the Drift of Wells crossed with pegs; [x] 114c Redoubt Zero by air, its yard, taverns and apron, the look, the Null-Amalgam survived, the rota-patch and the Discharge; [ ] voices for the four new people; [ ] the owner's word on the [PROPOSED] list |
 | the sounds, as they should be (5 Dec, the owner: "I want to make sure all the sounds in this game sound like they are supposed to"; Phase 138; see `story/Game Layer/Phase 138 - The sounds, as they should be (record).md`) | [x] every sound recorded and measured against the books: the pistol a flintlock, bells with partials, the Cacophony as wrong notes, the Quiets as silence, the Steam Golem's steam, the drone on each realm's note, two leaks stopped, the creak and the shatter made, Sergeant Vause recast |
-| the wheel at the shift change (6 Dec, the owner: "start P1.1 as Phase 140 at high effort, with the wheel's mesh and frame hash checks"; Phase 140, P1.1's second half; see `story/Game Layer/Phase 140 - The wheel at the shift change (design, for the builder).md` and `(record).md`) | [x] the design; [x] `wheelhash` + `r3dframehash` written; their flow proves the turn on `main` (the four hashes differ); [x] the guard fix in `meshhash`/`framehash`; [ ] the build: the wheel's mesh, the switch, the pass and the 8-check test |
-| the Flambeau Penitent (6 Dec, the plan's P1.1, the callings part three; Phase 141; see `story/Game Layer/Phase 141 - The Flambeau Penitent (record).md`) | [x] the calling, its sight and the gate, square, stave and rest; [x] the Catalogue Clerk's second landings (C1/C2, the boards with 40,101, the tapes); [x] the column's tail place read by the scene (1.6/2.5); [x] French (seventeen pairs) and the Node test (47 checks); [x] 11 Node suites green (`text121` needs acorn); [x] played in the browser (nine pictures); [ ] the owner's callings suite and a hand-played walk |
+| the Flambeau Penitent (6 Dec, the plan's P1.1, the callings part three; Phase 141; see `story/Game Layer/Phase 141 - The Flambeau Penitent (record).md`) | [x] the calling, its sight and the gate, square, stave and rest; [x] the Catalogue Clerk's second landings (C1/C2, the boards with 40,101, the tapes); [x] the column's tail place read by the scene (1.6/2.5); [x] French (sixteen pairs) and the Node test (51 checks); [x] 11 Node suites green (`text121` needs acorn); [x] run in the browser (a staged console run; nine pictures); [ ] the owner's callings suite and a hand-played walk |
 | the Rift keepers' gear (5 Dec, the owner: "yes a weapon and armor ... specialized for them", then "I accept. yes the player should get both. anything the cantor gets weapon wise should be something she sings with"; Phase 114d; see `story/Game Layer/Phase 114d - The Rift keepers' gear (record).md`) | [x] each keeper leaves a weapon and armour for the calling played, from its own land; both pairs; the Cantor's sung Listening-Jar and Bell-Mouth; two sets |
 | owed, 30 Nov (the owner: "lets take care of what's owed"; see `story/Game Layer/Owed, 30 Nov 2026 - two games alike, and five small pieces.md` and `Rulings of 30 Nov 2026.md`) | [x] two fresh games paint the same people (`smalllife` and `r3d21` steady); [x] the third pump man changes places; [x] the Kestrel's tanks glow after dark; [x] the tufts at twice the size; [x] "the road to the Redoubt" without its ninety posts; [x] the shared-game suite's scene seeded; [x] Cass Yelland and the Clerk's serials stand, the scripts are not packed (settled under the owner's word); [x] the Carrow Bore hung from a 3.4-storey Root-vault (P129, 1 Dec; `story/Game Layer/Phase 129 - The Carrow Bore, hung.md`); [ ] a roof that changes height from room to room inside one place (engine work in both views; places already differ from one another) (the owner, 30 Nov: "each ceiling doesn't just have to be at character height"); [x] the mail-cart and its carter (P130); [x] Abel Sedge's errand (P130); [x] Greenroot shut up and frightened (P130, 2 Dec; `story/Game Layer/Phase 130 - What was owed on the roads.md`); [x] Kaelen's pinch (P133); [ ] the next faces | The same people on every load; four small things the books or the design asked for |
 | Lyra on the stool (4 Dec, the owner: "yes please make a seated picture of her. approve of 2. yes draw it flat"; see `story/Game Layer/Phase 134 - Lyra on the stool.md`) | [x] Lyra seated on the book's stool at the Rite (a picture made from her painting); [x] Kaelen kneels close and looks at her throat, no standing legs; [x] the glass hand flat on her neck at the "glass" beat; [x] the Phase 133 choices ruled | Kaelen's scene at the needle is the book's |
@@ -520,7 +451,7 @@ Gate: each joins a map that is already reachable, keeps the Hedge rule, closes c
 - [x] 5. **The Governor's house.** The aired room; Aldric's hidden roots. (`js/governor46.js`, `test/r5governor46.test.js`: the north-row door by the Greenhall; the step the town tells both ways, the table laid for one, the lease and the famine winter's list, the dressing-table with the linen squares and the Grafters' note, and upstairs the room aired again in autumn. Marrit Pell, the housekeeper, and the errand "The Coat on the Peg" are [PROPOSED].)
 - [x] 6. **The standing-stone ring.** Next in line per the Author Rulings; its contents marked [PROPOSED]. (`js/stones47.js`, `test/r5stones47.test.js`: a second gap in the clearing's east hedge, beside the Greenroot road's. The Weekstones, one per weekday sunwise from the Root, Nullday's lying flat; the tongue-stones; "Counted in Eights", a held note at each stone at its own Anchor's pitch and the eighth let go. All [PROPOSED].)
 - [x] 7. *(optional)* **The Reedside Conservatory and reed orchard,** with Ilse Brennan. The old stair stays sealed. (`js/conservatory59.js`, `test/r5conservatory59.test.js`: a door in the east wall of Ilse's Reading Room. The reed-hall of Book Four, high dark beams and a fire of wind-reed stalks; Ilse's line of 408 still on the slate board; the reed-rack, four hundred pegs and forty reeds; L. Ashgrove's old exercise slate; from Dawnday, three pages on Ilse's desk beginning "Lyra," (the letter she wrote the week the Church came). The youngest student and the tending note, held together (Hold the Pitch). The reed orchard against the east Hedge: the oldest tree's hollow and the tally-board of nights; a flagstone heaved by roots where the Hedge meets the wall, which rings faintly and does not move. The never-wiped slate, the old slates, the youngest student and the hollow's answer are [PROPOSED].)
-- [x] 8. *(optional, highest risk)* **The Deep Grove.** Built in Phase 85 (`js/grove85.js`, `test/grove85.test.js`, 11 checks; record `Phase 85 - New In-Game Text (for review).md`, §4).
+- [ ] 8. *(optional, highest risk)* **The Deep Grove.**
 
 ### R6 — Lore and quests, chosen by playtest
 Gate: owner picks from this list after the R1–R4 playtest; nothing here is required to sell.
