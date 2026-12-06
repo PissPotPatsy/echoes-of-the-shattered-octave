@@ -536,7 +536,9 @@ const RITE43 = (function () {
     if (e.hidden || !e._name) return true;
     if (e._said) { say(fmt(TX.unhookName, e._name), '', 4000); return true; }
     if (R.unhook && R.unhook.e === e) return true;
-    R.unhook = { e, t: UNHOOK_SECS * (typeof CALLINGS127B === 'object' ? CALLINGS127B.pumpMul() : 1) }; say(TX.unhookStart, '', 3000); return true;
+    R.unhook = { e, t: UNHOOK_SECS * (typeof CALLINGS127B === 'object' ? CALLINGS127B.pumpMul() : 1) };
+    try { if (typeof CALLINGS127B === 'object' && CALLINGS127B.pumpStarted) CALLINGS127B.pumpStarted(); } catch (e2) { /* the arm's line */ }
+    say(TX.unhookStart, '', 3000); return true;
   }
   function pour() {
     const f = F(); if (stage() !== 6) return;

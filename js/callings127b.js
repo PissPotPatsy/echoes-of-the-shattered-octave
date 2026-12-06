@@ -3,9 +3,12 @@
 //  story/Game Layer/Phase 127 - The callings, part two (design, for the builder).md §3.3 (rank and intent),
 //  §3.4 (the second landings' rules the scenes read) and §5 (the lines); the record is
 //  story/Game Layer/Phase 141 - The Flambeau Penitent (record).md. The calling registers in Phase 126's table
-//  (CALLINGS126.register) as the Catalogue Clerk and the Quarry-Hand do, and the scenes call its hooks by name:
-//  church55's gate (the third choice) and its column, rite43's song (the first answer) and its pumps,
-//  touches75's lid (the rest spared). Everything here is [PROPOSED] unless a line says it is the book's.
+//  (CALLINGS126.register) for the Penitent, and the scenes call its hooks by name: church55's gate (the third
+//  choice) and its column, rite43's song (the first answer) and its pumps, touches75's lid (the rest spared).
+//  The Catalogue Clerk's own second landings (the design's §3.4) are owned here too, and 127's archivist
+//  registration reads them: clerkMarks and MARKS (the Bell Yard's boards, the Cloister's tapes), boardAppend
+//  (C3, on the board's own card) and reliefQuest/reliefDone (the Malting line, C1 and C2). Everything here is
+//  [PROPOSED] unless a line says it is the book's.
 //
 //  THE SIGHT (radius 10): who is who in the Church's column, as the book stages it — the Inquisitor and the
 //    censer (MS 2303), the herald's seal, the choir's gorget (MS 2263), the sisters' collar (MS 2836), and the
@@ -38,9 +41,12 @@ const CALLINGS127B = (function () {
     staveAnswered: S('A stave of glass-fire turns toward you. You know what it means, and you answer it as a bearer does: eyes down, palms open, a half-step back into the line. The stave turns back to the road.'),
     restSpared: S('You have slept under the Pure Note in a dozen parishes. You sleep under it now.'),
     atSquare: S('At the square you are set down at the edge of the crowd, and old Harrow at the gatehouse sees you go by and does not say anything at all.'),
-    reliefAsk: S('The clerk walks the line with his book, telling the benches what will happen to them. He has your name on his page.'),
+    reliefAsk: S('You fall in beside him and say it the Office\'s way: Form Nine, the line every twenty minutes, name, age, trade, and a second clerk at the door. He looks at your hands, which have ink in the right places, and goes in for his tea.'),
     reliefYes: S('Relieve him on the line'),
     reliefNo: S('Not today'),
+    reliefTalk: S('Ask him about the line'),
+    believed: S('The clerk comes back from the front door and counts the benches. "Sent on to transit," you tell him, "per the warrant." He believes you. He writes it down.'),
+    pumpArm: S('You take the handle\'s stroke on your own arm, so it does not pull him back.'),
     relieved: S('You take the book and the line. The clerk walks to the front door, and nobody stops him; the yard is quiet behind him.'),
     reliefJournal: S('I held the line at the Relief Station for ninety seconds. Nobody was noticed.'),
     clerkBack: S('The clerk comes back to his line and takes up his book again.'),
@@ -48,8 +54,7 @@ const CALLINGS127B = (function () {
   };
   // the Board's line, for the Bell Yard and the Cloister decals (the second landing's mark)
   const boardEntry = S('Entry {0}, in the Whisper-Grove run.');
-  const boardPlain = S('The household\'s entry, in the Whisper-Grove run.');
-  const boardLine = (n) => (n ? fmt(boardEntry, n) : boardPlain);
+  const boardLine = (n) => fmt(boardEntry, n);
 
   // ================================================================ the sight (§3.3)
   const INK = '#7a5a3a', GOLD = '#e8b048', RED = '#b04830', PALE = '#fff0c0', GORGET = '#e8c860', COLLAR = '#c8c8c8', FLAME = '#ffd070';
@@ -57,16 +62,24 @@ const CALLINGS127B = (function () {
   // sixteen deacons, the Flambeaux the six proctors, the sisters the crowd's townswomen (church55 stages all of them)
   const RANK = (e) => {
     if (!e || e.hidden || e.dead) return null;
-    const sp = String(e.sprite || ''), q = String(e._p55 || '');
-    if (q === 'crane' || q === 'crane2' || q === 'cens' || e.id === 'ignatius') return 'inquisitor';
+    const sp = String(e.sprite || ''), q = String(e._p55 || ''), r = String(e._r43 || '');
+    if (q === 'crane' || q === 'crane2' || q === 'cens' || r === 'crane' || e.id === 'ignatius') return 'inquisitor';
     if (sp === 'herald') return 'herald';
     if (sp === 'deacon') return 'choir';
-    if (sp === 'sis0' || sp === 'sis1') return 'sisters';
+    if (sp === 'sis0' || sp === 'sis1' || r === 'sis0' || r === 'sis1') return 'sisters';
     if (sp === 'proctor') return 'flambeaux';
-    if (e.use === 'p31_board') return 'board';
-    if (sp === 'cloaks') return 'tapes';
     return null;
   };
+  // the Catalogue Clerk's marks (§3.4, sight only): the Bell Yard's own name-boards and the Cloister's cloak-peg.
+  // The boards are decos and carry no _screen under the 3D view, so they are free targets, projected like the ranks.
+  function clerkMarks(add) {
+    if (!hasG()) return;
+    for (const e of G.ents) {
+      if (!e || e.hidden) continue;
+      if (e.use === 'p31_board') add({ e, kind: 'board', free: true });
+      else if (String(e.sprite || '') === 'cloaks') add({ e, kind: 'tapes', free: true });
+    }
+  }
   function targets(add) {
     if (!hasG()) return;
     // free: the figures are decos, and a deco carries no _screen under the 3D view; the draws project the body
@@ -130,9 +143,9 @@ const CALLINGS127B = (function () {
   }
   // the household board (Bell Yard, Cloister): the entry number where the book gives one, a blank line for the rest
   const DIGITS = { 0: '111101101101111', 1: '010110010010111', 2: '111001111100111', 3: '111001111001111', 4: '101101111001001', 5: '111100111001111', 6: '111100111101111', 7: '111001001001001', 8: '111101111101111', 9: '111101111001111' };
+  const BOOK = { renn: 40101, aye: 39802, salk: 40991 };   // MS 4510, 4556, 4560
   function drawBoard(g, t, fade, rec) {
     const p = at(g, t, 1.25); if (!p) return false;
-    const BOOK = { renn: 40101, aye: 39802, salk: 40991 };
     const n = String((t.e && (t.e._entry || (t.e.board && BOOK[t.e.board]))) || '');
     const w = /^\d{4,6}$/.test(n) ? 2 + n.length * 4 : 12;
     const x0 = p.x - (w >> 1), y = p.y - (p.proj ? 10 : 9), a = fade * 0.9;
@@ -159,9 +172,14 @@ const CALLINGS127B = (function () {
   // the Clerk at the Malting queue: "Relieve him on the line" — E on him as Clerk opens a card; choosing it
   // takes his place at the trestle (p127_relief 1) and he walks for the front door. After ninety seconds he
   // is back (p127_relief 2); while he is gone the yard's notice is never taken. The book's option (c).
-  function reliefQuest() {
-    if (!hasG() || calling() !== 'penitent' || Number(F().p127_relief) > 0) return null;
-    return { text: TX.reliefAsk, choices: [
+  // C3: the household's entry appended to the board's own card, for the Clerk only
+  function boardAppend(e) {
+    if (!hasG() || calling() !== 'archivist' || !e || e.use !== 'p31_board') return '';
+    const n = BOOK[e.board]; return n ? boardLine(n) : '';
+  }
+  function reliefQuest(talk) {
+    if (!hasG() || calling() !== 'archivist' || Number(F().p127_relief) > 0) return null;
+    const choices = [
       { t: TX.reliefYes, f: () => {
         const f = F();
         f.p127_relief = 1; f.p127_reliefT = 0;
@@ -170,15 +188,23 @@ const CALLINGS127B = (function () {
         return null;
       } },
       { t: TX.reliefNo, f: () => null },
-    ] };
+    ];
+    if (typeof talk === 'string' && talk) choices.push({ t: TX.reliefTalk, f: () => talk });   // the talk he still offers
+    return { text: TX.reliefAsk, choices };
   }
   function reliefDone(dt) {
     const f = F();
     if (Number(f.p127_relief) !== 1) return false;
     f.p127_reliefT = (Number(f.p127_reliefT) || 0) + Math.max(0, Math.min(0.25, Number(dt) || 0));
     if (f.p127_reliefT < 90) return false;
-    f.p127_relief = 2;
-    say(TX.clerkBack, '', 6000);
+    let told = 0; try { told = Number(MALTING61.toldCount()) || 0; } catch (e) { told = 0; }
+    if (told >= 4) {   // C2: enough of the benches told, and he believes the transit warrant
+      f.p127_relief = 3; f.p127_believed = 1;
+      say(TX.believed, '', 7000);
+    } else {
+      f.p127_relief = 2;
+      say(TX.clerkBack, '', 6000);
+    }
     return true;
   }
   C().register('penitent', {
@@ -186,8 +212,18 @@ const CALLINGS127B = (function () {
     targets,
     draw: { inquisitor: drawInquisitor, herald: drawHerald, choir: drawChoir, sisters: drawSisters, flambeaux: drawFlambeaux, board: drawBoard, tapes: drawTapes },
     lines: { first: TX.first },
-    tick: (dt) => { try { reliefDone(dt); } catch (e) { warnOnce('relief', e); } },
   });
+  // the Clerk's clock, read from the archivist's own registration (js/callings127.js): the relief's ninety
+  // seconds, and the believed visit ending when the yard is left
+  function clerkTick(dt) {
+    try {
+      reliefDone(dt);
+      if (Number(F().p127_relief) === 3) {
+        let yard = 'p61_yard'; try { if (typeof MALTING61 === 'object' && MALTING61.YARD) yard = MALTING61.YARD; } catch (e) { /* name */ }
+        if (G.mapId !== yard) F().p127_relief = 2;
+      }
+    } catch (e) { warnOnce('relief', e); }
+  }
 
   // ================================================================ the acts (§3.3, §3.4)
   // Act 1, the gate: the third card, "Fall in behind the fire" (P2)
@@ -195,7 +231,7 @@ const CALLINGS127B = (function () {
     if (!hasG() || calling() !== 'penitent') return null;
     return { t: TX.fallIn, f: () => {
       bump('p127_tail');
-      try { if (Engine.cam && typeof x === 'number' && typeof y === 'number') { Engine.cam.x = x; Engine.cam.y = y; Engine.cam.dir = Math.PI; } } catch (e) { warnOnce('place', e); }
+      try { if (Engine.cam && typeof x === 'number' && typeof y === 'number') { Engine.cam.x = x; Engine.cam.y = y; Engine.cam.dir = Math.PI / 2; } } catch (e) { warnOnce('place', e); }   // south, down the Greenroot road
       say(TX.fallInBody, '', 8000);
       try { if (typeof go === 'function') go(); } catch (e) { warnOnce('gateGo', e); }
       try { if (typeof AUDIT54 === 'object') AUDIT54.log('column'); } catch (e) { warnOnce('audit', e); }
@@ -205,7 +241,7 @@ const CALLINGS127B = (function () {
   // the crowd's edge (21.0, 18.0); the warrant, the Legionnaires, the chapel and the well-house are untouched
   function squareLanding() {
     const f = F();
-    if (!lidSpared() || f.p127_tail !== 1) return false;   // only if you fell in and kept your place
+    if (calling() !== 'penitent' || f.p127_tail !== 1) return false;   // only if you fell in and kept your place
     try { if (Engine.cam) { Engine.cam.x = 21.0; Engine.cam.y = 18.0; } } catch (e) { warnOnce('square', e); }
     say(TX.atSquare, '', 6500);
     return true;
@@ -246,7 +282,11 @@ const CALLINGS127B = (function () {
 
   // a Quarry-Hand's own arm takes the handle's stroke, so the hold is shorter (R1)
   function pumpMul() { return calling() === 'quarry' ? 0.6 : 1; }
+  function pumpStarted() {
+    if (!hasG() || calling() !== 'quarry' || F().p127_pump) return false;
+    F().p127_pump = 1; say(TX.pumpArm, '', 5000); return true;
+  }
 
-  return { TX, TEXTS, boardLine, targets, gateChoice, tailPlace, squareLanding, losePlace, reliefQuest, reliefDone, answerStave, lidSpared, restOnce, pumpMul, RANK };
+  return { TX, TEXTS, boardAppend, clerkMarks, clerkTick, MARKS: { board: drawBoard, tapes: drawTapes }, targets, gateChoice, tailPlace, squareLanding, losePlace, reliefQuest, reliefDone, answerStave, lidSpared, restOnce, pumpMul, pumpStarted, RANK };
 })();
 if (typeof window !== 'undefined') window.CALLINGS127B = CALLINGS127B;

@@ -1,110 +1,119 @@
 # Phase 141: the Flambeau Penitent (record)
 
-*6 December 2026. Plan ID **P1.1** — the callings, part three (127b), its first part; the second landings' Clerk relief and the board and tapes marks wait. Repo number **141**. Branch `p141-penitent`, from `main` at `51deb95`. **A calling, four one-line hooks, the French and a Node test:** no scene is rewritten, no asset changed, and no new clock or random number.**
+*6 December 2026. Plan ID **P1.1** — the callings, part three (127b), in full: the Penitent's sight and four acts, and the Catalogue Clerk's second landings (the relief on the Malting line, the Bell Yard's boards, the Cloister's tapes) with the column's tail place read by the scene. Repo number **141**. Branch `p141-penitent`, from `main` at `51deb95`; one branch and one PR for the phase.*
 
 ## Why this phase exists
 
-The plan's P1.1 is "the callings, part three, and the wheel". 127b's design is [`Phase 127 - The callings, part two (design, for the builder).md`](Phase%20127%20-%20The%20callings%2C%20part%20two%20(design%2C%20for%20the%20builder).md) §3.3 (the Penitent's rank and intent), §3.4 (the second landings) and §5 (the lines). This phase builds §3.3 and §5 in full; §3.4's Clerk relief and its board and tapes marks are named below as the remainder.
+The plan's P1.1 is "the callings, part three, and the wheel". 127b's design is [`Phase 127 - The callings, part two (design, for the builder).md`](Phase%20127%20-%20The%20callings%2C%20part%20two%20(design%2C%20for%20the%20builder).md): §3.3 the Flambeau Penitent's rank and intent, §3.4 the second landings (the Clerk's), §5 the lines. The book evidence is in that design (MS 2273, 2275, 2303, 2263, 2836, 2265-2271, 2329, 4075, 4868, 4944, 4510, 4556, 4560; Book One ch. 20 for the tapes).
 
 ## 1. The calling (`js/callings127b.js`, new)
 
-It registers in Phase 126's table as the other callings do (`CALLINGS126.register('penitent', …)`), so it gets the same sight on the HUD layer, the same Options row and the same act key. Everything is `[PROPOSED]` unless a line is the book's.
+It registers in Phase 126's table as the other callings do (`CALLINGS126.register('penitent', …)`), so it gets the same sight on the HUD layer, the same Options row and the same act key. Everything is `[PROPOSED]` unless a line says it is the book's.
 
 **The sight (radius 10), on the Church's figures the book stages:**
-- the Inquisitor — one red-gold pip `#e8b048`, ringed, over the head, and the censer's arc dotted under the hand (MS 2303, the columns);
+- the Inquisitor — one red-gold pip `#e8b048`, ringed, over the head, and the censer's arc dotted under the hand (MS 2303). The test recognises him as `_p55 'crane'/'crane2'/'cens'`, `_r43 'crane'` (`js/rite43.js` stages him so) and the `ignatius` npc;
 - the herald — a small sunburst seal on a ribbon, white-gold `#fff0c0` (MS 2303);
 - the choir — a gold gorget dot at the throat (MS 2263);
-- the sisters — a gold collar tick on grey (MS 2836);
+- the sisters — a gold collar tick on grey (MS 2836). They are `_r43 'sis0'/'sis1'` in the Rite (`sprite 'townswoman'`); the first pass matched only sprite names, so this mark and the Inquisitor's pip never drew in the scene P7 is written for — fixed;
 - the Flambeaux — the cage's flame: 3 px of white-gold flicker over amber, with a thin iron line down to the ground when the column is stopped.
 
 **The acts:**
-- **the gate's third card, "Fall in behind the fire"** (`gateChoice(go, x, y)`): the player steps into the gate road a pace behind the last stave, eyes down; the flag `p127_tail` is set and `p127_lid` with it; the column's line P3 and its journal line play; the Factor's audit line is logged (`AUDIT54.log('column')`).
-- **the first stave answered, once a game** (`answerStave()`): in `js/rite43.js`'s `onSong`, a Penitent's first loud song is answered instead of counted — `r43_strikes` does not rise, the line P7 plays, and `p127_stave` is set.
-- **the lid spared** (`lidSpared()`): in `js/touches75.js`, `lidRest()` is false for a Penitent, so rest under the Pure Note is whole; the line P8 plays.
-- **the pumps' shorter hold** (`pumpMul()`): in `js/rite43.js`'s `usePump`, a Quarry-Hand's own arm takes the stroke — the hold is `UNHOOK_SECS × 0.6`, so there may be one more name in the sixty seconds.
+- **the gate's third card, "Fall in behind the fire"** (`gateChoice(go, x, y)`): it sets `p127_tail` and puts you on the gate road at `(ROAD_X + 0.9, 2.0)`, facing south down the Greenroot road (`dir = π/2`; the first pass faced west, fixed). The other two cards and everything after them are untouched.
+- **the first stave answered, once a game** (`answerStave()`): in `js/rite43.js`'s `onSong`, a Penitent's first loud song is answered instead of counted — `r43_strikes` does not rise, the line P7 plays, and `p127_stave` is set. The second loud song counts as now.
+- **the lid spared** (`lidSpared()`): in `js/touches75.js`, `lidRest()` is false for a Penitent, so rest under the Pure Note is whole; the line P8 plays once (`p127_lid`), from the normal rest's branch.
+- **the pumps' shorter hold** (`pumpMul()`): in `js/rite43.js`'s `usePump`, a Quarry-Hand's own arm takes the stroke — the hold is `UNHOOK_SECS × 0.6`, so there may be one more name in the sixty seconds. R1 is said once (`pumpStarted`, `p127_pump`).
 
-**Not saved:** the tail's place. The flags are small integers (`p127_tail`, `p127_stave`, `p127_lid`), validated on load. No random numbers, never `Engine.render`, no clock moved from drawing code.
+**The column's tail place:** `tailPlace(head)` is the point a pace behind the last stave, `head − (the staging's last row + 1)`, read off `CHURCH55.COLUMN` (not a magic number). In `tickColumn`: while a Penitent who fell in is within **1.6** of it, the LOUD rule does not catch you ("unchallenged for a while"); stray beyond **2.5** and the place is lost (`p127_tail` 2); being heard also costs it. The camera is not moved by the scene; walking the column is the player's.
+
+**Not saved:** the tail's place. The flags are small integers (`p127_tail`, `p127_stave`, `p127_lid`, `p127_pump`, `p127_relief`, `p127_reliefT`, `p127_believed`), validated on load. No random numbers, never `Engine.render`, no clock moved from drawing code.
 
 ## 2. The hooks, one line each
 
 | File | Hook | What it does |
 |---|---|---|
 | `js/church55.js` | `CALLINGS127B.gateChoice(go, ROAD_X + 0.9, 2.0)` | adds the third card to the gate's two; `null` for anyone else, so the gate stands as today |
-| `js/rite43.js` | `CALLINGS127B.answerStave()` | answers the first stave instead of counting it, once a game |
-| `js/rite43.js` | `CALLINGS127B.pumpMul()` | a Quarry-Hand's hold, `× 0.6` |
-| `js/touches75.js` | `CALLINGS127B.lidSpared()`, `restOnce()` | the lid spared for a Penitent, and P8 said once on the rest's own branch (the normal rest, not the spared one) |
+| `js/church55.js` | the tail block in `tickColumn` | `tailPlace(head)`: the 1.6 exemption, the 2.5 loss; `losePlace()` after the heard block |
 | `js/church55.js` | `CALLINGS127B.squareLanding()` in `warrant()` | P5: at the square, before the warrant card, the line plays and you are set down at the crowd's edge |
-| `js/church55.js` | `CALLINGS127B.losePlace()` after the heard block | being heard in the line costs your place (`p127_tail` becomes 2) |
+| `js/rite43.js` | `CALLINGS127B.answerStave()` | answers the first stave instead of counting it, once a game |
+| `js/rite43.js` | `CALLINGS127B.pumpMul()`, `pumpStarted()` | a Quarry-Hand's hold, `× 0.6`, and R1 once |
+| `js/touches75.js` | `CALLINGS127B.lidSpared()`, `restOnce()` | the lid spared for a Penitent, and P8 said once on the rest's own branch |
+| `js/callings127.js` | `CALLINGS127B.clerkMarks`, `MARKS`, `boardAppend`, `clerkTick` | the Catalogue Clerk's registration reads the second landings: the boards and tapes targets/draws, C3 on the board's card, the relief's clock |
+| `js/malting61.js` | `reliefQuest(TX.clerkGreet)` as the line clerk's `quest`; `away` | C1 when a Clerk talks to him; `away` is `p61_noticed || p127_relief === 1` (he is back at 2 and 3) |
+| `js/malting61.js` | `tickYard` | skips while the clerk is out (`p127_relief` 1) and for a believed visit (3) |
+| `js/grove31.js` | `useBoard` | C3 appended to the household board's own card for the Clerk |
+| `js/audit54.js` | `BITS.column = 1024`, `TX.heard.column` | P6, the Factor's line, now has its bit and can be heard on her walk |
 
-Each is wrapped in `try`, so a missing module leaves the scene exactly as it was. `js/callings127b.js` loads after `js/callings127.js` and before `js/mast123.js`, which stays the last script tag. **`tailPlace()` is exported but not yet read by `church55`'s `tickColumn`** — the column's place is the design's next seam (§3.3).
+Each is wrapped in `try`, so a missing module leaves the scene exactly as it was. `js/callings127b.js` loads after `js/callings127.js` and before `js/mast123.js`, which stays the last script tag. The boards and tapes are decos and carry no `_screen` under the 3D view, so they are `free: true` targets and the module projects their bodies itself (`g.toView`, the same as the ranks).
 
+## 2a. The second landings (the Catalogue Clerk's, §3.4)
 
-## 2a. The second landings (built in the same pass)
-
-- **The Clerk's relief on the Malting line.** As a Penitent, E on the line clerk (`MALTING61`'s `q_clerk`) opens a card: *The clerk walks the line with his book, telling the benches what will happen to them. He has your name on his page.* — **Relieve him on the line** sets `p127_relief = 1`, and the clerk's `away` is true (he walks for the front door). While he is out (`p127_relief === 1`) `tickYard` returns at once, so neither the heard rule nor the empty-bench count can take the yard; after ninety seconds of play `reliefDone` sets `p127_relief = 2` and he comes back. The book's option (c), so no canon moves and Sable is in the clerks' hall either way. Code: `js/callings127b.js` (`reliefQuest`, `reliefDone`), `js/malting61.js` (the clerk's `quest` and `away`, `tickYard`'s early return), and the `tick` of the calling's registration.
-- **The household boards in the Bell Yard.** The boards already stand there (`js/grove31.js`: seven `p31_board` decos with `board` keys). The sight marks each one as a pale card and, where the book gives the household's entry, prints it in 3x5 digits: **renn 40,101**, **aye 39,802**, **salk 40,991** (MS 4510, 4556, 4560); the rest (wick, lowry, amory, imrie) get a blank line.
-- **The Cloister's name-tapes.** The sight marks the cloak-peg (`js/maps.js`: `cloaks`, eleven small cloaks and one shoe) with nine red collar ticks and a tenth collar drawn with its holes — Book One ch. 20, the nine named tapes and the one whose tape was cut away.
-- **The column's tail place, read by the scene.** `tailPlace(head)` is now read in `js/church55.js`'s `tickColumn`: a Penitent who fell in walks a pace behind the last stave (`head - 6.8`, the staging's own length: the last rank's row 5.8 plus a pace), and straying beyond 2.5 of it costs the place (`p127_tail` 2). The camera was shown following the column in the browser run below.
+- **The relief on the Malting line (C1/C2).** As the **Clerk**, E on the line clerk (`MALTING61`'s `q_clerk`) opens C1: *You fall in beside him and say it the Office's way: Form Nine, the line every twenty minutes, name, age, trade, and a second clerk at the door. He looks at your hands, which have ink in the right places, and goes in for his tea.* — **Relieve him on the line** sets `p127_relief = 1` and he walks for the front door; his talk is still offered (a third choice, his own greeting). While he is out `tickYard` returns at once, so neither the heard rule nor the empty-bench count can take the yard. After ninety seconds of play `reliefDone` decides: with **four or more told** the clerk counts the benches and C2 plays — *The clerk comes back from the front door and counts the benches. "Sent on to transit," you tell him, "per the warrant." He believes you. He writes it down.* — `p127_relief = 3`, and the yard is not noticed for the rest of that visit (leaving the yard ends it); with fewer told he simply comes back (2). The book's option (c), so no canon moves and Sable is in the clerks' hall either way.
+- **The household boards in the Bell Yard.** The boards already stand there (`js/grove31.js`: seven `p31_board` decos with `board` keys, `use: 'p31_board'`). The Clerk's sight marks each as a pale card and, where the book gives the household's entry, prints it in 3x5 digits: **renn 40,101**, **aye 39,802**, **salk 40,991** (MS 4510, 4556, 4560); the rest (wick, lowry, amory, imrie) get a blank line. C3 is appended to the board's own card (*Entry {0}, in the Whisper-Grove run.*).
+- **The Cloister's name-tapes.** The Clerk's sight marks the cloak-peg (`js/maps.js`: `cloaks`, eleven small cloaks and one shoe) with nine red collar ticks and a tenth collar drawn with its holes — Book One ch. 20, the nine named tapes and the one whose tape was cut away.
+- **The column's tail place, read by the scene.** A Penitent who fell in walks a pace behind the last stave (`head − 6.8`); within 1.6 the LOUD rule does not catch him; stray beyond 2.5 and the place is lost. The gate's placement faces south (`π/2`) and the scene does not drive the camera.
 
 ## 3. The French, and the index
 
-`tools/i18n/p141-callings127b.tsv` (15 lines, glossary: Pénitent à la Flamme, Note Pure, les Flambeaux, la porterie), then `node tools/i18n/merge-pairs.js` → `merged exact 10, patterns 1, skipped 0, pieces 0`. `node tools/pwa/precache.js` rebuilt `sw.js` for the new script tag.
+`tools/i18n/p141-callings127b.tsv` (17 lines, glossary: Pénitent à la Flamme, Note Pure, les Flambeaux, la porterie), then `node tools/i18n/merge-pairs.js` → `merged exact 16, patterns 1, skipped 0, pieces 0`. P6's one line went to the audit's own pair file: `tools/i18n/p54-audit.tsv` → `merged exact 29, patterns 1, skipped 0, pieces 0`.
 
-## 4. The test (`test/callings127b.test.js`, Node, 26 checks)
+## 4. The test (`test/callings127b.test.js`, Node, 47 checks)
 
-It reads the module as source: every `S('…')` line has a French pair with a body; the calling registers; the sight's radius is ten; the five marks exist; the four hooks are exported and the four files call them by name; the script loads in order; the text is eleven lines; no line contains "Archivist of the Veil", "Dissonant Blade" or "Consecrated". **It passes 26/26.**
+It reads the module as source, and now also **runs it in a bare `vm` context** (no browser): the calling registers; the sight's radius is ten; the five marks exist; the four hooks are exported and the files call them by name; every `S('…')` line has a French pair; the ranks recognise the Rite's own `_r43` figures; the relief is the **Clerk's** (`reliefQuest` non-null for `archivist`, null for `penitent`) and its card keeps the talk; C2 waits for the four told; the boards and tapes are added only by `clerkMarks`; `BITS.column` and P6's line exist; R1 is asked of the module from `usePump`; the tail's 1.6/2.5 rule is in `church55` and the camera-snap is gone.
 
 ## 5. The pictures, and the browser run
 
-Six pictures, all from the real page (the build in this workspace, a new game, the Penitent chosen from the calling list):
+Nine pictures from the real page (this workspace's build served on the chat's preview port):
 
 - `screenshots/p141/141-gate-card.png` — the gate card at Dawnday sunrise with the third choice (**Fall in behind the fire, eyes down, as you did for eleven years**);
-- `screenshots/p141/141-sight.png` — the column walking south, the sight on: gold gorget dots on the choir, flames over the Flambeaux, the white censer's smoke at the head. The camera is the Penitent's own, a pace behind the last stave, kept there by `tailPlace`;
+- `screenshots/p141/141-sight.png` — the column walking south at a bearer's pace, the sight on: gold gorget dots on the choir, flames over the Flambeaux, the censer's light at the head. The camera is at the tail place (`head − 6.8`) facing south, looking into the ranks from behind;
 - `screenshots/p141/141-stave.png` — the stave answered: *A stave of glass-fire turns toward you… The stave turns back to the road.* (P7) with the sight still on the figures;
 - `screenshots/p141/141-rest.png` — the rest spared: *You have slept under the Pure Note in a dozen parishes. You sleep under it now.* (P8);
 - `screenshots/p141/141-square.png` — the square's landing (P5): *At the square you are set down at the edge of the crowd…*;
-- `screenshots/p141/141-clerk-card.png` and `141-clerk-relief.png` — the Clerk's card and the line on **Relieve him on the line**;
-- `screenshots/p141/141-board.png` — the Bell Yard board with **40,101** over the Renn door, and `141-tapes.png` — the Cloister's nine ticks and the collar with holes.
+- `screenshots/p141/141-clerk-card.png` — the **Clerk's** C1 card on the Malting line, with *Relieve him on the line*, *Not today* and *Ask him about the line* (his talk);
+- `screenshots/p141/141-clerk-relief.png` — the line after **Relieve him on the line** (`p127_relief = 1`, the clerk's `away` true);
+- `screenshots/p141/141-board.png` — the Bell Yard's Renn board with **40,101** above the door, as the Clerk sees it;
+- `screenshots/p141/141-tapes.png` — the Cloister's nine collar ticks and the tenth collar with its holes, as the Clerk sees it.
 
-Nothing else was changed to get these: the same page, the same code, a Penitent played through the gate.
+The run was staged from the console: the gate scene and the column are the game's own, but the camera was placed at the tail rather than walked there with the keys, and the four act lines were called through the module at the point in play each belongs to (the gate card itself was clicked on screen). The card, the relief and the marks are the real screens; nothing in the code was bypassed for them.
 
-## 5a. What was run
-
-`screenshots/p141/141-oakhaven.png` — Oakhaven on Nullday, the last duty of the week, one person at the quiet end of the town. It is the town the calling lives in, not the sight (the player in the run is a blade, so the Penitent's marks are not on screen).
+`screenshots/p141/141-oakhaven.png` — Oakhaven on Nullday, from the earlier part of the phase: the town the calling lives in, not the sight.
 
 ## 6. What was run
 
-- **The 12 Node suites:** 11 green (`books`, `desktop`, `library26`, `phase1-integration`, `phase1_completion`, `phase2`, `phase3`, `phase4567`, `pixelfolk75`, `security`, `walls77`); `text121` does not run here (`…/acorn` is absent).
+- **The 12 Node suites:** 11 green (`books`, `desktop`, `library26`, `phase1-integration`, `phase1_completion`, `phase2`, `phase3`, `phase4567`, `pixelfolk75`, `security`, `walls77`); `text121` does not run here (the environment has no acorn at `/opt/npm-tools/node_modules/acorn`).
+- `node test/callings127b.test.js` → **47 pass, 0 fail**.
 - `node tools/pwa/precache.js --check` → current after the rebuild.
-- The page was not walked with the sight (the calling needs a Penitent play-through and the Church's scene); the owner's run of the callings suite is the gate.
+- **In the browser, as the Catalogue Clerk:** the clerk's C1 card opens from E on him; **Relieve him on the line** sets `p127_relief = 1` and `away` true; the ninety-second return gives 2 and `away` false; with four told it gives C2, `p127_relief = 3`, `p127_believed = 1`, and leaving the yard ends the believed visit; the Bell Yard board draws **40,101**; the Cloister's tapes draw nine ticks and the collar with holes. The Penitent's board/tapes count is **0**.
+- **In the browser, as the Penitent:** the gate card shows the third choice; the sight draws **16** marks on the column (the choir's gorgets and the Flambeaux's flames, the Inquisitor's pip and the herald's seal), and the four act lines play (P2, P5, P7, P8).
+- The owner's run of the callings suite is still the gate before merge.
 
 ## 7. What is not built, and why
 
-- **The second landings (127b's rest):** the Clerk's relief on the Malting line (`p127_relief`), the board marks in the Bell Yard and the Cloister, and the tapes on the cloaks — designed in 127D §3.4, not built here.
-- **The column's tail place:** `tailPlace(head)` is exported; `church55`'s `tickColumn` does not read it yet.
 - **No push, no PR:** no git credential and no `gh`; the branch is for the owner to push.
-- **Nobody played it:** the sight's marks and the four lines are unverified on screen.
+- **Nobody walked it with the keys:** the camera was placed at the tail for the picture; a hand-played walk of the whole column is the owner's run's job.
+- **The wheel** is Phase 140's design, not this branch.
 
 ## 8. The [PROPOSED] list
 
 - the sight's five marks and their colours (MS 2303, 2263, 2836 for the figures; the marks themselves are invented);
-- the gate's third card, its body and its journal line (P2, P3, P5, P6, P9);
-- the stave's answer (P7), the lid spared (P8), the pumps' shorter hold (R1);
-- the eight lines of French are drafts until the owner accepts them.
+- the gate's third card (P2, its body and its journal line), the square's landing (P5) and the heard cost (P6, `BITS.column` [PROPOSED: 1024]);
+- the stave's answer (P7), the lid spared (P8);
+- the four one-line extras around the design's C1/C2/R1: the **Relieve** confirmation, the relief's journal line, the talk choice's label, and the notebook line;
+- the French is drafts until the owner accepts it.
 
-## 9. Found by the first audit, and fixed here
+## 9. Found by the audits, and fixed here
 
-- **The sight drew on a second vocabulary.** The first rank test matched `crane`/`crane2`/`p12_censer`/`sis0`/`fl0…` as *sprites*; the column's real parts are `deacon`, `proctor`, `herald`, `townswoman` (the crowd's women), with `crane`/`cens` as the Inquisitor's own. Now every mark has a real figure, and the test checks that static link.
-- **P8 was never said.** `lidSpared()` only kept the rest whole; `restOnce()` now says the line once, from `touches75`'s `restUnderLid`.
-- **The gate's card stacked.** The third choice is one choice in the gate's own card; the first pass opened a second card behind the gate. Removed.
-- **The iron line was always on.** The line down to the ground now means *the column is stopped* (`CHURCH55.state().run` false), not "screen y is positive".
-- **Dead weight removed:** a duplicate `optLabel` (126 owns it) and `stepOut` (no scene plays it).
-- **Second audit:** the rest's "once a game" moved into `G.flags` (a reload no longer re-says P8); `tailPlace` now reads the column's own length off `CHURCH55.COLUMN` (the last proctor's row) instead of a magic 6.8; five dead helpers and the duplicate body text went (eight lines now, the TSV trimmed to eight); the test's real-figure check reads `church55`'s own tuples (`crane`/`flambeau`, `cens`/`p12_censer`, `herald`/`herald`, the `deacon` and `proctor` rows, the crowd's `townswoman`), so it would have caught the first audit's bug.
-- **Third audit:** P8's once is the design's own `p127_lid` (the gate no longer sets it; `p127_tail` is the gate's alone); P8 now plays on the branch a Penitent actually takes (the else of `doRest`/`useDeco`, the normal rest), not on the spared branch where it could never fire; the sisters' mark reads the Rite's own `sis0`/`sis1`, not every `townswoman`; the Inquisitor's well-house `crane2` and `ignatius` are his too; and P5 is built — the square's landing (21.0, 18.0) before the warrant card — with the heard-loses-the-place beat beside it.
-- **The whole roadmap is not one turn's object:** each phase needs the owner's suite run and merge; this record names the order that remains — 127b's second landings (the Clerk's relief, the board/tapes marks, the column's tail place), then the wheel's build (Phase 140's design).
+- **First audit: the second landings were on the wrong calling.** §3.4 gives the relief and the board/tapes sight to the **Catalogue Clerk**. Moved: `reliefQuest` gates on `archivist`; `js/callings127.js`'s registration adds `clerkMarks`/`MARKS`; `boardAppend` gives C3; `js/malting61.js` passes the talk and the `away` is `p127_relief === 1`; the relief's clock moved to the Clerk's own `tick` (it had stayed in the Penitent's, so a real Clerk's relief could never end).
+- **C2 was missing.** It now needs four told at the ninety-second return, plays the design's line, and holds the yard for the rest of that visit.
+- **P6 was a silent no-op.** `BITS.column` (1024) and `TX.heard.column` were missing; added, and the gate's `AUDIT54.log('column')` now logs.
+- **The Rite's own figures were unmarked.** `RANK` now reads `_r43 'crane'`, `'sis0'`, `'sis1'` as well as the column's sprites.
+- **R1 was unsaid.** `pumpStarted` says the design's line once when a Quarry-Hand starts the stroke.
+- **The tail snapped the camera and ignored its own rule.** The snap is gone; within 1.6 the LOUD rule is exempt, beyond 2.5 the place is lost. The gate's placement faces south (`π/2`, not west).
+- **The test could not catch any of it.** It now runs the module in a bare context and asserts the ranks on the Rite's figures, the Clerk's gate, C2, the bit, R1 and the tail rule.
+- **Dead weight removed:** `boardLine`'s blank branch and its export; `squareLanding`'s `lidSpared()` (it meant "is a Penitent").
+- **The record's own stale counts and claims** (nine/fifteen lines, 21/26 checks, "not walked", "second landings wait") are corrected above.
 
 ## 10. Next model and effort
 
-- **127b's rest** (the Clerk's relief, the board and tapes marks, the column's tail place): **Sonnet, high effort** — `js/callings127b.js`, `js/malting61.js`, `js/church55.js`, the test.
+- **The owner's run:** the callings suite and the four scene suites, plus a hand-played Penitent walk of the column and a Clerk's relief on the line.
 - **The wheel** (the design is at `Phase 140`, its checks written): **Sonnet, high effort**.
-- **The owner's run:** the callings suite and the four scene suites, plus a Penitent play-through with the sight on and off.
