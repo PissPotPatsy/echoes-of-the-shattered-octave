@@ -17,9 +17,10 @@
 //    A full turn (360°) at each change, 1.6 s of the game's own clock (G.tod += dt / (90 * 24), js/game.js
 //    l. 2290): six (tod 0.25, js/life74-smallplaces.js ll. 33-36) and the Listening Hour (19:00, tod 19/24,
 //    [PROPOSED]: the book's and js/quarrywork127.js l. 46's "up at the Listening Hour"). The angle is a pure
-//    function of G.tod, so a loaded game, a slept hour or a pinned clock all agree, and the turn is invisible
-//    in a save. Six turns one way (the cage goes down), the Listening Hour the other (it comes up) —
-//    [PROPOSED]: the direction is design §7 question 1.
+//    function of G.tod while uninterrupted, so a loaded game, a slept hour or a pinned clock all agree, and the
+//    turn is invisible in a save. A fight holds it (and cancels it at the window's edge), which is the one state
+//    not saved; a load during a hold shows the clock's pose. Six turns one way (the cage goes down), the
+//    Listening Hour the other (it comes up) — [PROPOSED]: the direction is design §7 question 1.
 //
 //  THE SEAM (existing things only)
 //    * GFX.quarryWork (js/quarrywork127.js ll. 51-58): with the quarry at work off there are no shifts, and
@@ -62,6 +63,7 @@ const WHEEL140 = (function () {
 
   let range = null;      // { map, spec, v0, base } the wheel's eight vertices in the built merged mesh
   let lastAngle = 0;     // the angle the buffer currently holds, so a rest frame writes nothing
+  let held = false;      // a fight interrupted a turn: hold the pose until its 1.6 s window is out
   let builtThis = false; // did this build put the wheel in? (a build without it invalidates the range)
   let lastOn = on();
 
@@ -101,16 +103,23 @@ const WHEEL140 = (function () {
     try { return typeof QUARRYWORK127 !== 'undefined' && !!QUARRYWORK127.fight && !!QUARRYWORK127.fight(); }
     catch (e) { return false; }
   }
-  // a pure function of the clock: 0 at rest, the turn's angle in the 1.6 s after six or the Listening Hour.
-  // The two turns go opposite ways (the cable runs); both end at 0, so nothing accumulates over a day.
-  function angleAt(tod) {
-    if (!on() || !shiftsOn() || fighting()) return 0;
+  // where the clock is in the turn, or null outside its 1.6 s window; the turn's angle is this phase times
+  // TAU, one way at six and the other at the Listening Hour. Both end at the window's edge, so nothing
+  // accumulates over a day.
+  function turnAt(tod) {
     const t = ((Number(tod) || 0) % 1 + 1) % 1;
     for (const [at, dir] of [[SIX, 1], [LISTEN, -1]]) {
       const d = t - at;
-      if (d >= 0 && d * SEC_PER_DAY < TURN_S) return dir * TAU * (d * SEC_PER_DAY / TURN_S);
+      if (d >= 0 && d * SEC_PER_DAY < TURN_S) return { phase: d * SEC_PER_DAY / TURN_S, dir };
     }
-    return 0;
+    return null;
+  }
+  // the turn's angle at the clock, 0 at rest and while a fight (or the quarry) stands it down; the visible
+  // wheel is not this function during a hold (js/wheel140.js frame), and the hold is not saved.
+  function angleAt(tod) {
+    if (!on() || !shiftsOn() || fighting()) return 0;
+    const w = turnAt(tod);
+    return w ? w.dir * TAU * w.phase : 0;
   }
   const angle = () => angleAt(typeof G !== 'undefined' ? G.tod : 0);
 
@@ -133,6 +142,7 @@ const WHEEL140 = (function () {
     base.set(B.v.subarray(v0 * VSTRIDE, (v0 + 8) * VSTRIDE));
     range = { map: m.id, spec: lastSpec, v0, base };
     lastAngle = 0;
+    held = false;
     builtThis = true;
     return true;
   }
@@ -154,15 +164,26 @@ const WHEEL140 = (function () {
     // a rebuild for another place, or with the switch off, leaves the range pointing into a buffer it does not own
     try {
       const mi = typeof R3D !== 'undefined' && R3D.mesh ? R3D.mesh() : null;
-      if (!mi || mi.map !== range.map || mi.verts < range.v0 + 8) { range = null; lastAngle = 0; return; }
-    } catch (e) { range = null; lastAngle = 0; return; }
+      if (!mi || mi.map !== range.map || mi.verts < range.v0 + 8) { range = null; lastAngle = 0; held = false; return; }
+    } catch (e) { range = null; lastAngle = 0; held = false; return; }
+    const tod = (typeof G !== 'undefined' && typeof G.tod === 'number') ? G.tod : 0;
+    let w = null;
+    try { w = turnAt(tod); } catch (e) { warnOnce('phase', e); }
+    // A fight starting (or the quarry going quiet) in the middle of the 1.6 s holds the wheel where it is. It
+    // does not rewind at once, and it does not take the clock up again on release: it stays held until the
+    // window is out, then returns to rest in one write. A forward jump on release would be a turn the shift
+    // never made; a turn died at a fight should be cancelled, not resumed. (The design says the wheel does not
+    // turn while the shift is down; the hold and the one return are the builder's reading, [PROPOSED].)
+    if (held) {
+      if (w) return;
+      held = false;
+    }
     let a = 0;
-    try { a = angle(); } catch (e) { warnOnce('angle', e); }
-    // A fight starting (or the quarry going quiet) in the middle of the 1.6 s holds the wheel where it is; it
-    // does not rewind it. When the shift is no longer stood down the clock takes it up again, and if the window
-    // has passed it comes back to rest then. (The design says the wheel does not turn while the shift is down;
-    // a snap back through 112.5° would be a turn, backwards, and worse.)
-    if (a === 0 && lastAngle !== 0 && (!shiftsOn() || fighting())) return;
+    try { a = angleAt(tod); } catch (e) { warnOnce('angle', e); }
+    // a fight already on when the window opens cancels that shift too: hold at rest, so a release mid-window does
+    // not start the turn late at the clock's angle
+    if (a === 0 && lastAngle === 0 && w && (!shiftsOn() || fighting())) { held = true; return; }
+    if (a === 0 && lastAngle !== 0 && w && (!shiftsOn() || fighting())) { held = true; return; }
     if (a === lastAngle) return;
     lastAngle = a;
     try {
@@ -183,7 +204,7 @@ const WHEEL140 = (function () {
         R3D.on('frame', () => frame());
         // a rebuild that did not append the wheel (the switch off, or the quarry at work off) leaves the old
         // range pointing into a buffer it does not own: drop it after every build that did not set a new one.
-        R3D.on('meshbuilt', () => { if (!builtThis) { range = null; lastAngle = 0; } builtThis = false; });
+        R3D.on('meshbuilt', () => { if (!builtThis) { range = null; lastAngle = 0; held = false; } builtThis = false; });
       }
     } catch (e) { warnOnce('frame', e); }
   }
