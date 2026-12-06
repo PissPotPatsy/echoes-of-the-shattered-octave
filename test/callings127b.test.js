@@ -8,6 +8,21 @@ let pass = 0, fail = 0;
 const ok = (name, cond) => { if (cond) { pass++; console.log('ok ' + name); } else { fail++; console.log('not ok ' + name); } };
 
 const src = read('js/callings127b.js');
+const vm = require('vm');
+// the module itself, run in a bare context: what the browser would execute, minus the browser
+function loadB(cls, ents) {
+  const sandbox = {
+    console, window: {}, msg: () => {}, journal: () => {},
+    CALLINGS126: { register: () => {} },
+    G: { mapId: 'oakhaven', map: {}, player: { cls: { id: cls } }, flags: {}, ents: ents || [] },
+    MALTING61: { toldCount: () => 0, YARD: 'p61_yard' },
+    CHURCH55: { COLUMN: [['crane', 'flambeau', 0, 0]], state: () => ({ run: true }) },
+  };
+  sandbox.window = sandbox;
+  vm.runInNewContext(src, sandbox);
+  return sandbox.CALLINGS127B;
+}
+
 const lines = [...src.matchAll(/S\('((?:[^'\\]|\\.)*)'\)/g)].map((m) => m[1].replace(/\\'/g, "'"));
 const html = read('index.html');
 
@@ -34,10 +49,23 @@ ok('P8 plays on the branch a Penitent takes', (() => { const t = read('js/touche
 ok('the sisters are the rite\'s own, not every townswoman', /'sis0'|'sis1'/.test(src) && /'sis0'|'sis1'/.test(read('js/rite43.js')));
 ok('P5 plays at the square before the warrant card', /CALLINGS127B.squareLanding\(\)/.test(read('js/church55.js')) && /function squareLanding/.test(src) && /21\.0, Engine\.cam\.y = 18\.0|Engine\.cam\.y = 18\.0/.test(src));
 ok('being heard costs the place', /function losePlace/.test(src) && /CALLINGS127B.losePlace\(\)/.test(read('js/church55.js')));
+ok('the column\'s tail place is read by the scene', /CALLINGS127B.tailPlace/.test(read('js/church55.js')) && /const tailPlace/.test(src));
+ok('the Clerk can be relieved on the line', /reliefQuest/.test(src) && /CALLINGS127B.reliefQuest/.test(read('js/malting61.js')) && /p127_relief/.test(read('js/malting61.js')));
+ok('the relief is the Catalogue Clerk\'s, not the Penitent\'s', (() => { const B = loadB('archivist'), P = loadB('penitent'); return !!B.reliefQuest('talk') && !P.reliefQuest('talk'); })());
+ok('the relief card keeps his talk', (() => { const B = loadB('archivist'); return B.reliefQuest('the talk').choices.some((c) => c.t === 'Ask him about the line'); })());
+ok('C2 takes the four told and the believed visit', /p127_believed/.test(src) && /toldCount\(\)/.test(src) && /relief === 3/.test(read('js/malting61.js')));
+ok('the clerk comes back when the ninety seconds end', /p127_relief\) === 1/.test(read('js/malting61.js')));
+ok('the boards and tapes have real decos', /p31_board/.test(read('js/grove31.js')) && /p31_board/.test(src) && /'cloaks'/.test(read('js/maps.js')) && /tapes/.test(src));
+ok('the boards and tapes are the Clerk\'s sight, not the Penitent\'s', (() => { const k = []; loadB('archivist', [{ use: 'p31_board' }, { sprite: 'cloaks' }, { sprite: 'deacon' }]).clerkMarks((x) => k.push(x.kind)); return k.join(',') === 'board,tapes' && !/return 'board'/.test(src); })());
+ok('the Clerk\'s own registration reads the second landings', /CALLINGS127B\.clerkMarks/.test(read('js/callings127.js')) && /CALLINGS127B\.MARKS/.test(read('js/callings127.js')));
 ok('P8 is said by the rest, not merely checked', /CALLINGS127B\.restOnce\(\)/.test(read('js/touches75.js')));
+ok('RANK reads the Rite\'s own figures', (() => { const B = loadB('penitent'); return B.RANK({ sprite: 'flambeau', _r43: 'crane' }) === 'inquisitor' && B.RANK({ sprite: 'townswoman', _r43: 'sis0' }) === 'sisters' && B.RANK({ sprite: 'deacon' }) === 'choir' && B.RANK({ sprite: 'proctor' }) === 'flambeaux' && B.RANK({ sprite: 'herald' }) === 'herald'; })());
+ok('the column\'s bit exists, so P6 can be heard', /column: 1024/.test(read('js/audit54.js')) && /column: S\(/.test(read('js/audit54.js')) && /AUDIT54\.log\('column'\)/.test(src));
+ok('R1 is said when the Quarry-Hand takes the stroke', /pumpStarted/.test(src) && /CALLINGS127B\.pumpStarted/.test(read('js/rite43.js')));
+ok('the tail is unchallenged within 1.6 and lost beyond 2.5', /inPlace/.test(read('js/church55.js')) && /<= 1\.6/.test(read('js/church55.js')) && /> 2\.5/.test(read('js/church55.js')) && !/Engine\.cam\.x = ROAD_X; Engine\.cam\.y = tail/.test(read('js/church55.js')));
 ok('the gate has one card with a third choice', /choices\.push\(third\)/.test(read('js/church55.js')) && !/card\(TX\.journal/.test(src));
 
-ok('the text is nine lines', lines.length === 9);
+ok('the text is seventeen lines', lines.length === 17);
 ok('no forbidden names in the text', !lines.some((t) => /Archivist of the Veil|Dissonant Blade|Consecrated/i.test(t)));
 
 console.log((fail ? 'not ' : '') + 'ok — ' + pass + ' pass, ' + fail + ' fail');
