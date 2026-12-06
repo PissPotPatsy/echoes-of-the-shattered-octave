@@ -122,5 +122,5 @@ The run was staged from the console on the committed build, with the service wor
 
 ## 10. Next model and effort
 
-- **The owner's run:** the callings suite and the four scene suites, plus a hand-played Penitent walk of the column and a Clerk's relief on the line.
+- **The owner's run:** the callings suite and the four scene suites, plus a hand-played Penitent walk of the column and a Clerk's relief on the line. The step-by-step [hand-play checklist](Phase%20141%20-%20The%20Flambeau%20Penitent%20%28hand-play%20checklist%29.md) is beside this record.
 - **The wheel** (the design is at `Phase 140`, its checks written): **Sonnet, high effort**.
