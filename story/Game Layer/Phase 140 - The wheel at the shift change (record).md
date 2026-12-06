@@ -1,6 +1,6 @@
 # Phase 140: the wheel at the shift change (record)
 
-*6 December 2026. Plan ID **P1.1** — its second half, the wheel; the first half (the callings, part three, 127b) is not built, and 127D §3.4, §3.5 and §6.8 carry it. Repo number **140**. The design and the tools are on branch `p140-wheel`, from `main` at `51deb95`; the build is on `p140-wheel-build` (§11). **The design phase: a design, two new tools, a shared open and a guard fix in two old ones — no game code, no in-game line, no asset and no test changed. The build: §11, `js/wheel140.js` and its checks.***
+*6 December 2026. Plan ID **P1.1** — its second half, the wheel; the first half (the callings, part three, 127b) is built separately in Phase 141 (PR #18), not on this branch; 127D §3.4, §3.5 and §6.8 carry its design. Repo number **140**. The design and the tools are on branch `p140-wheel`, from `main` at `51deb95`; the build is on `p140-wheel-build` (§11). **The design phase: a design, two new tools, a shared open and a guard fix in two old ones — no game code, no in-game line, no asset and no test changed. The build: §11, `js/wheel140.js` and its checks.***
 
 ## Why this phase exists
 
@@ -41,8 +41,8 @@ Both read the maps' extras through `EAVES78.planOf` — no map load and no separ
 - **`precache --check` (the design phase):** `sw.js is current (4b3d862f6c8f)` (no `?v=` changed). The build's is §11 (`d25fb8603732`).
 - **The tools' Node entry points have not been run here**: this sandbox's Chromium cannot start (`libglib-2.0.so.0` is absent). Their flow was run instead — the boot guard at the title (`G.maps` false), the title's "Begin", the name, play, `G.maps` true, the headframe, `1c2f0825`/`ba9da905`/`c2bbf395`/`cdd89c7d` — in the platform browser, and printed the four hashes; the records above are that run. The classic view's numbers are `framehash`'s own pin, which renders the `deco` entities only, and they follow the game's story flags — one run: `f9c4faf4` and `de839098`, 640x400.
 - **`r3dframehash`'s frames are the baseline, not a number**: its PNG screenshots need a browser, and the platform browser was not driven through them in the design phase. The build read them (§11).
-- **No push and no PR**: there is no git credential and no `gh`; `ROADMAP.md` is 337 KB and the GitHub integration writes whole files, so this branch (or a patch bundle) is for the owner to apply.
-- **127b is not built**: the callings, part three, is pointed at 127D §3.4, §3.5 and §6.8, not restated or built here.
+- **Pushed, with PR #19**: `p140-wheel-build` is on GitHub, and PR #19 (stacked on #17, `p139-docs-truth`) carries this branch. The older `p140-wheel` branch is the design-phase sibling, not the build; do not merge it.
+- **127b is not built on this branch**: the callings, part three, is built in Phase 141 (`p141-penitent`, PR #18); this branch is the wheel only.
 
 ## 6. The picture
 
@@ -84,7 +84,7 @@ The build's four pictures are §11: the headframe at six −10 s, six +0.5 s, no
 ## 10. Next model and effort
 
 - **The build** (the wheel's mesh, the switch, the turn and the eight checks): **done, this turn** — §11; `js/wheel140.js`, the eaves78/r3d21 edits, `test/wheel140.test.js`, `tools/dev/wheelhash.js`, `tools/dev/r3dframehash.js`.
-- **127b** (the callings, part three) is still open, after the build: **Sonnet, high effort** — 127D §3.4, §3.5 and §6.8.
+- **127b** (the callings, part three) is built in Phase 141 (`p141-penitent`, PR #18), not here — 127D §3.4, §3.5 and §6.8.
 - **The owner's run:** `test/wheel140.test.js` (the eight design checks and the extras, §11) with `PREVIEW_URL`/`PLAYWRIGHT_MODULE`; `test/callings127.test.js`, `test/life74.test.js`, `test/eaves78.test.js`, `test/rooms137.test.js`; and the two new tools with a Playwright installed (`PLAYWRIGHT_MODULE`, `PLAYWRIGHT_BROWSERS_PATH`).
 
 ## 11. The build (6 December 2026)
