@@ -280,7 +280,9 @@ const MALTING61 = (function () {
   }
   function tickYard(dt) {
     if (!hasG() || G.mapId !== YARD || G.state !== 'play' || guest()) return;
-    const f = F(), relief = Number(f.p127_relief); if (f.p61_noticed || f.press_taken || relief === 1 || relief === 3) return;
+    const f = F(), relief = Number(f.p127_relief);
+    if (f.p61_noticed || f.press_taken) return;
+    if (relief === 1 || relief === 3) { pendingHeard = false; return; }   // while he is out, nothing is noticed
     if (pendingHeard) { pendingHeard = false; notice(true); return; }
     if (toldCount() >= NOTICE) { emptyT += Math.min(0.1, Math.max(0, Number(dt) || 0.033)); if (emptyT >= NOTICE_DELAY) notice(false); } else emptyT = 0;
   }
