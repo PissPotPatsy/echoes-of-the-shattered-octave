@@ -522,7 +522,7 @@ Gate: owner picks from this list after the R1–R4 playtest; nothing here is req
 - [x] **The Madder birth on day 0,** using Hold the Pitch. (P1.3, 6 Dec: `js/p13madder.js`)
 - [x] **Ilse Brennan** as the voiceless song-teacher. (P1.3, 6 Dec: her lesson in `js/narrow28.js`; her voice line corrected) (Lissa Merrow is in the Hollow since R5a.)
 - [x] **The Weeping Canopy over the Grove, and under it.** (Phase 146a/b, 7 Dec: `js/canopy146.js`; the plaza a mile on a side, ruled; design D baked into the sky in both views, the crystals twinkling; the root path and Under the Canopy; P1.2's candles moved to the foot; two new scores)
-- [ ] **The pool's memories:** sixty strangers' moments in the water at the Canopy's foot, at random. (Phase 146e)
+- [x] **The pool's memories:** seventy-six strangers' moments in the water at the Canopy's foot, at random, none again till all are seen. (Phase 146e, 7 Dec: `js/memories146.js`)
 - [ ] **The Willow Walks and the Plaza of the Willows** (the world plan's Road 4, off the Court's east side). (Phase 146c)
 - [ ] **A Cordon checkpoint, with Cordon-Captain Reyes met and his report on the hut's table.** (Phase 146d)
 - [x] **NPCs notice your calling:** Vosk, Ignatius, Vane, Bettany, Tobiah. (P1.2, 6 Dec: `js/p12conseq.js`; Vosk was Phase 126's)

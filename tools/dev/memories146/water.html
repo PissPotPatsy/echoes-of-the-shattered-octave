@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>memories146 water</title>
+<style>body{margin:0;background:#06040c;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;font:15px Georgia,serif}
+canvas{image-rendering:pixelated;width:576px}p{color:#d8cdef;font-style:italic;max-width:560px;text-align:center;line-height:1.5;margin:18px 0 0}</style></head><body>
+<canvas id="c" width="192" height="132"></canvas><p id="l"></p>
+<script src="../../../js/memories146.js"></script>
+<script>
+// one frame of the water at time t for memory i: window.at(i, t, drop) (frames for GIFs and the record)
+const M = MEMORIES146, cv = document.getElementById('c');
+window.at = (i, t, drop) => { M.frameAt(cv, i, t, drop); document.getElementById('l').textContent = t > 1.8 ? M.M[i].line : ''; document.getElementById('l').style.opacity = t > 1.8 ? Math.min(1, (t - 1.8) / 1.2) : 0; };
+window.__done = true;
+</script></body></html>

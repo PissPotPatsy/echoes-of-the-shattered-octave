@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>memories146 sheet</title>
+<style>body{margin:0;background:#111;color:#ccc;font:11px sans-serif}canvas{image-rendering:pixelated}</style></head><body>
+<canvas id="c"></canvas>
+<script src="../../../js/memories146.js"></script>
+<script>
+// every memory, painted, in a grid of 6 across, each drawn twice up with its number (for review)
+const M = MEMORIES146, cols = 6, s = 2, pad = 14, cw = M.W * s + 8, ch = M.H * s + pad + 6;
+const first = +(new URLSearchParams(location.search).get('from') || 0), n = Math.min(M.N - first, +(new URLSearchParams(location.search).get('n') || 30));
+const cv = document.getElementById('c'); cv.width = cols * cw; cv.height = Math.ceil(n / cols) * ch;
+const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.fillStyle = '#ccc'; g.font = '11px sans-serif';
+const tmp = document.createElement('canvas'); tmp.width = M.W; tmp.height = M.H; const tg = tmp.getContext('2d');
+for (let k = 0; k < n; k++) {
+  const i = first + k, x = (k % cols) * cw + 4, y = Math.floor(k / cols) * ch;
+  tg.putImageData(new ImageData(M.paint(i), M.W, M.H), 0, 0);
+  g.drawImage(tmp, x, y + pad, M.W * s, M.H * s); g.fillText(i + ' ' + M.M[i].place + '/' + M.M[i].hour, x, y + 10);
+}
+window.__done = true;
+</script></body></html>
