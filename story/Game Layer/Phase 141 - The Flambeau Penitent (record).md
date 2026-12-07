@@ -86,7 +86,7 @@ The run was staged from the console on the committed build, with the service wor
 - **In the browser, as the Catalogue Clerk:** the clerk's C1 card opens from E on him; **Relieve him on the line** sets `p127_relief = 1` and `away` true; the ninety-second return gives 2 and `away` false; with four told it gives C2, `p127_relief = 3`, `p127_believed = 1`, and leaving the yard ends the believed visit; the Bell Yard board draws **40,101**; the Cloister's tapes draw nine ticks and the collar with holes. The Penitent's board/tapes count is **0**.
 - **In the browser, as the Penitent:** the gate card shows the third choice; the sight draws **14–16** marks on the column (the choir's gorgets and the Flambeaux's flames; from the tail view the front figures' pip and seal were occluded, so the 14 recorded were the choir and the Flambeaux); the four act lines play (P2, P5, P7, P8). P8 is not said before the Church comes (`p127_lid` stays 0 on a rest in Oakhaven with `church_come` false, then 1 with it true), and the P5 line is the design's.
 - **The two scene hooks were run, not merely called:** keeping the tail place to the stop, `CHURCH55.warrant()` fired and its own `squareLanding()` moved the camera to (21.0, 18.0) with the P5 line; and in the Rite, `RITE43.begin()` then `RITE43.onSong('fifth')` set `p127_stave` while `r43_strikes` stayed 0 — the real integrations, through the games' own entry points.
-- The owner's run of the callings suite is still the gate before merge.
+- The owner's run of the callings suite remains the acceptance gate; the merge is already in.
 
 ## 7. What is not built, and why
 
