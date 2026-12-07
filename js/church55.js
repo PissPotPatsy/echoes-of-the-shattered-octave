@@ -122,10 +122,33 @@ const CHURCH55 = (function () {
     if (!S_.creaked && S_.t > 3) { S_.creaked = true; say(TX.creak, 'voice', 4200); }
     // hands over mouths: a noise while it passes and a hood turns
     const f = F();
-    if (!f.p55_heard && S_.head < STOP_Y && (Number(G.noise) || 0) > LOUD) {
+    // Phase 141: within 1.6 of your place in the line the LOUD rule does not catch you ("unchallenged for a while")
+    let inPlace = false;
+    try {
+      if (f.p127_tail === 1 && S_.run && typeof CALLINGS127B === 'object' && Engine.cam) {
+        const tail = CALLINGS127B.tailPlace(S_.head);
+        inPlace = typeof tail === 'number' && Math.hypot(Engine.cam.x - ROAD_X, Engine.cam.y - tail) <= 1.6;
+      }
+    } catch (e) { inPlace = false; }
+    if (!f.p55_heard && S_.head < STOP_Y && (Number(G.noise) || 0) > LOUD && !inPlace) {
       f.p55_heard = true; say(TX.heard, 'warn', 6000);
       try { if (typeof AUDIT54 !== 'undefined') AUDIT54.log('gate'); } catch (e) { warnOnce('audit', e); }
     }
+    // Phase 141: a Penitent who is heard in the line loses his place (P2's tail becomes 2)
+    try { if (f.p55_heard && typeof CALLINGS127B === 'object') CALLINGS127B.losePlace(); } catch (e) { warnOnce('callings127b', e); }
+    // Phase 141: stray beyond 2.5 and the old rule runs (the design's §3.3): heard, logged, the place lost
+    try {
+      if (f.p127_tail === 1 && S_.run && typeof CALLINGS127B === 'object' && Engine.cam) {
+        const tail = CALLINGS127B.tailPlace(S_.head);
+        if (typeof tail === 'number' && tail > 1.5 && Math.hypot(Engine.cam.x - ROAD_X, Engine.cam.y - tail) > 2.5) {
+          if (!f.p55_heard) {
+            f.p55_heard = true; say(TX.heard, 'warn', 6000);
+            try { if (typeof AUDIT54 !== 'undefined') AUDIT54.log('gate'); } catch (e) { warnOnce('audit', e); }
+          }
+          CALLINGS127B.losePlace();
+        }
+      }
+    } catch (e) { warnOnce('callings127b', e); }
     if (S_.head >= STOP_Y && S_.t > 0) warrant();
   }
 
@@ -134,10 +157,13 @@ const CHURCH55 = (function () {
     const f = F(); if (stage() !== 0) return;
     f.p55 = 1; f.church_come = true;   // days35 then has nothing left to announce
     stageGate(G.map);
-    showEvent(TX.gateTitle, TX.gate, [
+    const choices = [
       { t: TX.toGate, f: () => { f.p55_way = 1; try { loadMap(OAK, GATEHOUSE); } catch (e) { warnOnce('gate', e); } go(); } },
       { t: TX.stay, f: () => { f.p55_way = 2; go(); } },
-    ]);
+    ];
+    // Phase 141: the Penitent's third card, beside the gate (the design's §3.3; null for anyone else)
+    try { if (typeof CALLINGS127B === 'object') { const third = CALLINGS127B.gateChoice(go, ROAD_X + 0.9, 2.0); if (third) choices.push(third); } } catch (e) { warnOnce('callings127b', e); }
+    showEvent(TX.gateTitle, TX.gate, choices);
   }
   function go() {
     S_.t = 0; S_.head = GATE_Y; S_.note = -NOTE_EVERY; S_.creaked = false; S_.run = true;
@@ -147,6 +173,8 @@ const CHURCH55 = (function () {
   }
   function warrant() {
     if (!S_.run) return; S_.run = false;
+    // Phase 141: at the square, before the warrant card, the Penitent's second beat (P5) plays
+    try { if (typeof CALLINGS127B === 'object') CALLINGS127B.squareLanding(); } catch (e) { warnOnce('callings127b', e); }
     const f = F(); if (stage() !== 1) return;
     const m = G.map;
     put(m, 'lyra', Object.assign({ kind: 'deco', sprite: 'lyra', x: LYRA.x, y: LYRA.y, scale: 0.9, facing: -PI / 2 }, look(TX.lookLyra, TX.lookLyraText)));

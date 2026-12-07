@@ -93,7 +93,8 @@ const TOUCHES75 = (function () {
     f.p75_said = day();
     say(k === 1 ? TX.noSleep : TX.wet, '', 8000);
   }
-  const lidRest = () => hasG() && !guest() && !inExtra() && noteHolds() && inTown();
+  const lidPlace = () => hasG() && !guest() && !inExtra() && noteHolds() && inTown();
+  const lidRest = () => lidPlace() && !(typeof CALLINGS127B === 'object' && CALLINGS127B.lidSpared());
   // the rest's own words, no longer true: its count of the hours, and a deep, snoring sleep
   const DROPPED = /^You (rest four hours|sleep eight hours|sleep deeply, and snore)/;
   // doRest, or the bed in your own house: the original runs with the hours halved; what it gave back is halved too
@@ -184,7 +185,9 @@ const TOUCHES75 = (function () {
       const _d = doRest;
       doRest = function () {
         let under = false; try { under = lidRest(); } catch (e) { warnOnce('rest', e); }
-        return under ? restUnderLid(_d, this, arguments) : _d.apply(this, arguments);
+        if (under) return restUnderLid(_d, this, arguments);
+        try { if (typeof CALLINGS127B === 'object' && lidPlace()) CALLINGS127B.restOnce(); } catch (e) { warnOnce('rest127b', e); }
+        return _d.apply(this, arguments);
       };
     }
     if (typeof castSong === 'function') {
@@ -201,7 +204,9 @@ const TOUCHES75 = (function () {
       const _ud = useDeco;
       useDeco = function (e) {
         let under = false; try { under = !!e && e.use === 'house_bed' && lidRest(); } catch (err) { warnOnce('bed', err); }
-        return under ? restUnderLid(_ud, this, arguments) : _ud.apply(this, arguments);
+        if (under) return restUnderLid(_ud, this, arguments);
+        try { if (typeof CALLINGS127B === 'object' && lidPlace()) CALLINGS127B.restOnce(); } catch (e2) { warnOnce('rest127b', e2); }
+        return _ud.apply(this, arguments);
       };
     }
     if (typeof useItem === 'function') {

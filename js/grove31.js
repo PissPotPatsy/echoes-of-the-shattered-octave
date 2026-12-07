@@ -317,7 +317,8 @@ const GROVE31 = (function () {
   function useBoard(e) {
     const row = NAMES.find((r) => r[0] === e.board); if (!row) return;
     const f = F(), done = !!f['p31_n_' + row[0]];
-    showEvent(TX.board, row[2], done ? [{ t: TX.leave, f: null }] : [{ t: TX.write, f: () => writeName(row[0]) }, { t: TX.leave, f: null }]);
+    let extra = ''; try { if (typeof CALLINGS127B === 'object' && CALLINGS127B.boardAppend) extra = CALLINGS127B.boardAppend(e); } catch (err) { extra = ''; }
+    showEvent(TX.board, row[2] + (extra ? '<br><br>' + extra : ''), done ? [{ t: TX.leave, f: null }] : [{ t: TX.write, f: () => writeName(row[0]) }, { t: TX.leave, f: null }]);
   }
   function useBarrel() {
     const f = F(), done = !!f.p31_n_aye;
