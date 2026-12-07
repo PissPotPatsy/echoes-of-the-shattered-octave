@@ -17,18 +17,19 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const Q = new URLSearchParams(location.search), V = Q.get('v') || 'A', VIEW = Q.get('view') || 'court';
-const W = 1280, H = 800;
+const W = +(Q.get('w') || 1280), H = +(Q.get('h') || 800);
+const NIGHT = Q.get('night') === '1', ANIM = Q.get('anim') === '1';   // a moonless night under the Chord; the crystals twinkling one by one
 let seed = 4177 + V.charCodeAt(0) * 31;
 const rnd = () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const R = (a, b) => a + (b - a) * rnd();
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(W, H); renderer.setPixelRatio(1);
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = NIGHT ? 1.2 : 1.05;
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-const LILAC = new THREE.Color('#b48cff'), MIST = new THREE.Color('#5d4f86');
-scene.fog = new THREE.FogExp2(MIST, VIEW === 'far' ? 0.00026 : 0.00034);
+const LILAC = new THREE.Color('#b48cff'), MIST = new THREE.Color(NIGHT ? '#161229' : '#5d4f86');
+scene.fog = new THREE.FogExp2(MIST, (VIEW === 'far' ? 0.00026 : 0.00034) * (NIGHT ? 0.8 : 1));
 
 // ---------------------------------------------------------------- textures, painted in code
 function canvasTex(w, h, paint, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); paint(g, w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (rep) t.repeat.set(rep[0], rep[1]); t.anisotropy = 8; return t; }
@@ -88,6 +89,7 @@ const DESIGNS = {
   C: { name: 'The Lantern Canopy', H: 880, R0: 280, strands: 10, twist: 0.4, top: 40, tiers: [{ h: [640, 780], reach: 860, rise: 260, n: 44, frond: 'ground', per: 14, dome: 1500 }], crown: 'fountain', roots: 18, rootReach: [1.2, 1.7] },
 };
 const D = DESIGNS[V];
+let BEADS = null;
 
 const barkMat = new THREE.MeshStandardMaterial({ map: barkTex([6, 3]), color: '#d6dde6', roughness: 0.78, metalness: 0.05, emissive: '#ffffff', emissiveMap: veinTex([6, 3], 70), emissiveIntensity: 1.25 });
 const rootMat = new THREE.MeshStandardMaterial({ map: barkTex([4, 2]), color: '#e8edf3', roughness: 0.7, emissive: '#ffffff', emissiveMap: veinTex([4, 2], 40), emissiveIntensity: 1.1 });
@@ -182,9 +184,11 @@ const canopy = new THREE.Group(); scene.add(canopy);
   }
   canopy.add(new THREE.Mesh(mergeGeometries(boughs), boughMat));
   canopy.add(new THREE.Mesh(mergeGeometries(fronds), frondMat));
-  const bg = new THREE.OctahedronGeometry(1, 0), im = new THREE.InstancedMesh(bg, crystalMat, beads.length), m4 = new THREE.Matrix4();
+  const bg = new THREE.OctahedronGeometry(1, 0), m4 = new THREE.Matrix4();
+  const im = new THREE.InstancedMesh(bg, (ANIM || NIGHT) ? new THREE.MeshBasicMaterial({ color: '#ffffff', fog: true }) : crystalMat, beads.length); BEADS = im;
   beads.forEach((b, i) => { m4.compose(new THREE.Vector3(b[0], b[1], b[2]), new THREE.Quaternion().setFromEuler(new THREE.Euler(R(0, 3), R(0, 3), 0)), new THREE.Vector3(b[3] * 0.7, b[3] * 1.6, b[3] * 0.7)); im.setMatrixAt(i, m4); });
   canopy.add(im);
+  if (ANIM || NIGHT) { const c = new THREE.Color(0.5, 0.45, 0.6); for (let i = 0; i < beads.length; i++) im.setColorAt(i, c); }
   if (D.spike) { const sp = new THREE.ConeGeometry(D.top * 2.2, 170, 7, 1); sp.translate(0, D.H + 70, 0); canopy.add(new THREE.Mesh(sp, crystalMat)); }
   if (false) { const cap = new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2); cap.scale(D.crown === 'dome' ? 330 : 300, 150, D.crown === 'dome' ? 330 : 300); cap.translate(0, D.H - 40, 0); canopy.add(new THREE.Mesh(cap, new THREE.MeshStandardMaterial({ color: '#a9bfb6', roughness: 0.8, emissive: '#7a5ac8', emissiveIntensity: 0.12, map: barkTex([8, 4]) }))); }
 }
@@ -232,10 +236,55 @@ pool.rotation.x = -Math.PI / 2; scene.add(pool);
   const stars = new THREE.BufferGeometry(), sp = []; for (let i = 0; i < 1400; i++) { const a = R(0, Math.PI * 2), e = R(0.25, 1.5); sp.push(8500 * Math.cos(e) * Math.cos(a), 8500 * Math.sin(e), 8500 * Math.cos(e) * Math.sin(a)); } stars.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
   scene.add(new THREE.Points(stars, new THREE.PointsMaterial({ color: '#e8e0ff', size: 2, sizeAttenuation: false, fog: false })));
 }
+// the night: the Chord, the band of star-dust (the owner's Phase 21 ruling), drawn as the game draws it (Phase 113b): a river
+// of stars with dust lanes and a bright core low in the east, eight faint note-stars along it in the notes' colours, three far galaxies
+if (NIGHT) {
+  scene.children.filter((o) => o.isMesh && o.geometry.type === 'SphereGeometry' && o.material.isShaderMaterial).forEach((o) => scene.remove(o));
+  scene.children.filter((o) => o.isPoints).forEach((o) => scene.remove(o));
+  scene.children.filter((o) => o.isSprite).forEach((o) => { o.material.color.set('#4a3d78'); o.material.opacity = 0.1; });
+  let ns = 9127; const nr = () => { ns |= 0; ns = (ns + 0x6D2B79F5) | 0; let t = Math.imul(ns ^ (ns >>> 15), 1 | ns); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const gauss = () => Math.sqrt(-2 * Math.log(nr() + 1e-9)) * Math.cos(6.2832 * nr());
+  const d1 = new THREE.Vector3(-0.9, 0.07, -0.43).normalize(), d2 = new THREE.Vector3(0.5, 0.8, -0.33).normalize();
+  const n = new THREE.Vector3().crossVectors(d1, d2).normalize(), u = d1.clone(), v = new THREE.Vector3().crossVectors(n, u).normalize();
+  const core = d1.clone();   // the core, low in the east
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(9000, 64, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { N: { value: n }, C: { value: core } },
+    vertexShader: 'varying vec3 vp; void main(){ vp = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `uniform vec3 N; uniform vec3 C; varying vec3 vp;
+      float h3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+      float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+                   mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+      float fbm(vec3 p){ float a = 0.5, s = 0.0; for (int k = 0; k < 5; k++) { s += a * vn(p); p *= 2.03; a *= 0.5; } return s; }
+      void main(){ vec3 d = normalize(vp); float h = d.y;
+        vec3 c = mix(vec3(0.085,0.06,0.15), vec3(0.022,0.018,0.05), smoothstep(0.0,0.22,h)); c = mix(c, vec3(0.004,0.004,0.012), smoothstep(0.22,0.85,h));
+        float off = dot(d, N), w = fbm(d * 7.0), cw = exp(-pow(distance(d, C) / 0.42, 2.0));
+        float band = exp(-pow((off + 0.025 * (w - 0.5)) / (0.07 + 0.05 * cw), 2.0)) * smoothstep(0.28, 0.8, fbm(d * 11.0 + 3.0)) * (0.6 + 0.8 * fbm(d * 40.0));
+        float lane = exp(-pow((off - 0.012 + 0.035 * (fbm(d * 5.0 + 9.0) - 0.5)) / 0.022, 2.0)) * smoothstep(0.3, 0.6, fbm(d * 9.0 + 1.0));
+        band *= 1.0 - 0.92 * lane; band *= 1.0 + 1.6 * cw;
+        vec3 bc = mix(vec3(0.34,0.31,0.52), vec3(0.95,0.82,0.92), cw);
+        c += bc * band * 0.085 * smoothstep(-0.02, 0.08, h);
+        gl_FragColor = vec4(c, 1.0); }` }));
+  sky.renderOrder = -1; scene.add(sky);
+  const pos = [], col = [], sz = [];
+  const add = (dir, rgb, k, size) => { if (dir.y < 0.015) return; dir.normalize().multiplyScalar(8500); pos.push(dir.x, dir.y, dir.z); col.push(rgb[0] * k, rgb[1] * k, rgb[2] * k); sz.push(size); };
+  const tint = () => { const t = nr(); return t < 0.15 ? [1.0, 0.85, 0.7] : t < 0.4 ? [0.8, 0.86, 1.0] : [0.95, 0.94, 1.0]; };
+  for (let i = 0; i < 7000; i++) { const k = Math.pow(nr(), 3.2); add(new THREE.Vector3(gauss(), Math.abs(gauss()) + 0.05, gauss()), tint(), 0.25 + 1.3 * k, 1.4 + 2.6 * k); }
+  for (let i = 0; i < 26000; i++) { const a = nr() * 6.2832, w = gauss() * 0.06 * (1 + 0.8 * Math.exp(-Math.pow(a / 0.6, 2))); const k = Math.pow(nr(), 4);
+    add(u.clone().multiplyScalar(Math.cos(a)).addScaledVector(v, Math.sin(a)).addScaledVector(n, w), tint(), 0.18 + 1.0 * k, 1.1 + 2.0 * k); }
+  const NOTE_RGB = [[74, 156, 98], [180, 96, 62], [118, 128, 150], [186, 158, 86], [108, 196, 206], [100, 154, 206], [154, 112, 200], [124, 114, 134]];   // the game's eight notes, Rootday to Nullday
+  NOTE_RGB.forEach((c, k) => { const m = Math.max(...c), a = 0.25 + k * 0.23; add(u.clone().multiplyScalar(Math.cos(a)).addScaledVector(v, Math.sin(a)).addScaledVector(n, 0.03 * Math.sin(k * 2.1)), [0.6 + 0.4 * c[0] / m, 0.6 + 0.4 * c[1] / m, 0.6 + 0.4 * c[2] / m], 1.7, 5.0); });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('col', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('sz', new THREE.Float32BufferAttribute(sz, 1));
+  scene.add(new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending,
+    vertexShader: 'attribute float sz; attribute vec3 col; varying vec3 vc; void main(){ vc = col; gl_PointSize = sz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'varying vec3 vc; void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.0, d); gl_FragColor = vec4(vc * a * a, 1.0); }' })));
+  const gal = canvasTex(256, 128, (gg, w, h) => { const gr = gg.createRadialGradient(128, 64, 0, 128, 64, 64); gr.addColorStop(0, 'rgba(255,245,250,0.95)'); gr.addColorStop(0.15, 'rgba(220,200,240,0.5)'); gr.addColorStop(1, 'rgba(120,100,180,0)'); gg.fillStyle = gr; gg.save(); gg.translate(128, 64); gg.scale(2, 0.55); gg.translate(-128, -64); gg.fillRect(0, 0, w, h); gg.restore(); });
+  [[-0.55, 0.62, -0.56, 0.6, 210], [0.35, 0.75, -0.55, -0.4, 150], [-0.15, 0.35, -0.95, 1.1, 120]].forEach(([x, y, z, rot, s]) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: gal, transparent: true, opacity: 0.55, depthWrite: false, fog: false, blending: THREE.AdditiveBlending, rotation: rot })); sp.position.copy(new THREE.Vector3(x, y, z).normalize().multiplyScalar(8400)); sp.scale.set(s, s * 0.5, 1); scene.add(sp); });
+}
 // light: twilight from above, and the pools' lilac from below, so every face is lit from the chin
-scene.add(new THREE.HemisphereLight('#8a7fc4', '#6a48b8', 1.05));
-const moon = new THREE.DirectionalLight('#c8c6ff', 0.55); moon.position.set(-2000, 2600, 1200); scene.add(moon);
-const under = new THREE.DirectionalLight('#a57cff', 0.7); under.position.set(300, -400, 900); scene.add(under);   // the pools' light, from below
+scene.add(NIGHT ? new THREE.HemisphereLight('#2a2652', '#40267f', 0.32) : new THREE.HemisphereLight('#8a7fc4', '#6a48b8', 1.05));
+const moon = new THREE.DirectionalLight('#c8c6ff', NIGHT ? 0.0 : 0.55); moon.position.set(-2000, 2600, 1200); scene.add(moon);
+const under = new THREE.DirectionalLight('#a57cff', NIGHT ? 0.38 : 0.7); under.position.set(300, -400, 900); scene.add(under);   // the pools' light, from below
 
 
 // ---------------------------------------------------------------- the views
@@ -247,7 +296,18 @@ const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, cam));
 composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.85, 0.55, 0.72));
 composer.addPass(new OutputPass());
-composer.render();
+// the crystals, each in its own slow time: dim, then swelling to a bright point for a second or two, then dim again.
+// One loop of LOOP seconds; each crystal flares once or twice in it, at its own moment (a hash of its index, no random draws)
+const LOOP = 12;
+window.__setT = (t) => {
+  if (BEADS) { const c = new THREE.Color(); for (let i = 0; i < BEADS.count; i++) {
+    const ph = (Math.sin(i * 12.9898) * 43758.5453) % 1, k = 1 + ((Math.sin(i * 78.233) * 9631.17) % 1 > 0.55 ? 1 : 0);
+    const s = Math.sin(6.2832 * (k * t / LOOP + ph)), w = Math.pow(Math.max(0, s), 14);
+    const b = 0.42 + 3.4 * w; c.setRGB(b * (0.82 + 0.18 * w), b * (0.72 + 0.28 * w), b); BEADS.setColorAt(i, c); }
+    BEADS.instanceColor.needsUpdate = true; }
+  composer.render();
+};
+window.__setT(+(Q.get('t') || 0));
 window.__done = true;
 </script>
 </body></html>

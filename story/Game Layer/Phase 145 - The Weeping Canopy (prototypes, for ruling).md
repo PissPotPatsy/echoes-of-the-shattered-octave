@@ -21,12 +21,15 @@ All three are drawn at full scale in metres, with the willows (about 30 m) for s
 | **B. The Spire that Weeps** | `145-canopy-B-court.jpg` | `145-canopy-B-far.jpg` |
 | **C. The Lantern Canopy** | `145-canopy-C-court.jpg` | `145-canopy-C-far.jpg` |
 | **D. B's spire under A's canopy** (asked for, 7 Dec) | `145-canopy-D-court.jpg` | `145-canopy-D-far.jpg` |
+| **D at night** (asked for, 7 Dec) | `145-canopy-D-court-night.jpg` | `145-canopy-D-far-night.jpg` |
 
 - **A. The First Willow.** It is the Grove's first willow grown to a kilometre. The trunk is about 500 m across at the foot, flaring into the roots, and the crown is one great weeping dome about 1.2 km wide. From under it you see the trunk climbing into a falling curtain hung with crystal.
 - **B. The Spire that Weeps.** It is the most "spire": a needle of fused wood 1.15 km high with a crystal point that catches the light. Its crown hangs in three weeping tiers, like a bell-tower of willow. The roots spread widest at the foot, and you can see the most sky round it.
 - **C. The Lantern Canopy.** It is the most "canopy": the crown arches out about 1.7 km and pours back down to the pools all round, so the Grove stands *under* it ("the Canopy keeps the whole Grove"). From outside it is a weeping dome; from inside, a cathedral of hanging fronds lit by crystal.
 
 - **D. The Spire under its Canopy** (the owner asked to see B with A's canopy). B's braided needle, 1.15 km with its crystal point, rises clean through the First Willow's single weeping dome (about 1.2 km across, its top near 1 km). The point stands above the dome. The trunk's foot is about 460 m across, and its roots are thick as towers.
+
+- **D at night, and the crystals twinkling** (asked for, 7 Dec). The crystals at the frond tips each flare on their own, slowly: dim, then a bright point for a second or two, then dim, once or twice in a 12-second loop, each at its own moment (`145-canopy-D-twinkle-night.mp4`, `145-canopy-D-twinkle-dusk.mp4`). The night is moonless and follows the game's deep night sky (Phase 113b, approved 22 Nov): the Chord as a river of stars with dust lanes and a bright core low on the horizon, eight faint note-stars along it in the notes' colours, three far galaxies. The twinkle is [PROPOSED]. Make them again with `node tools/dev/canopy145/shoot2.js frames "v=D&view=court&night=1&anim=1" <dir> 96 12`.
 
 ## Where the books put it, and who lived by it
 
