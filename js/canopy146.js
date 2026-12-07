@@ -28,7 +28,8 @@
 //     Chorister's names through the bark (Vol V §3; Book Four ch. 4: "Low, thin, wavering. Not words, exactly. The shapes of
 //     words. Names."), a pool that shows a stranger's morning (Series Bible), and a few Hollows who walked here before 416.
 //     Danger 0: nothing here is a monster.
-//  Flags: p146_listen (0/1: heard the Chorister), p146_pool (0/1). Nothing uses Math.random; no hydrate.
+//  Flags: p146_listen (0/1: heard the Chorister), p146_pool (0..999: looks into the pool, js/memories146.js). Nothing
+//  uses Math.random; no hydrate.
 // ============================================================
 'use strict';
 
@@ -357,14 +358,17 @@ const CANOPY146 = (function () {
     try { if (typeof Audio_ !== 'undefined' && Audio_.sfx && Audio_.sfx.song) Audio_.sfx.song(741, 1.2); } catch (e) { /* silent */ }
     showEvent(TX.listenTitle, TX.listen, [{ t: TX.listenOn, f: () => { showEvent(TX.listenTitle, TX.listen2, [{ t: TX.leave, f: end }]); } }, { t: TX.leave, f: end }]);
   }
+  // the pool: a stranger's memory in the water, at random (js/memories146.js, Phase 146e); without it, the one line
   function pool() {
     if (!hasG()) return;
-    if (Number(F().p146_pool) === 1) { say(TX.poolAgain); return; }
+    if (typeof MEMORIES146 !== 'undefined' && MEMORIES146.look && MEMORIES146.look()) return;
+    if (Number(F().p146_pool) >= 1) { say(TX.poolAgain); return; }
     F().p146_pool = 1; say(TX.pool, '', 7000);
   }
   function sanitize() {
     if (!hasG()) return;
-    for (const k of ['p146_listen', 'p146_pool']) { const v = Number(F()[k]); F()[k] = v === 1 ? 1 : 0; }
+    { const v = Number(F().p146_listen); F().p146_listen = v === 1 ? 1 : 0; }
+    { const v = Number(F().p146_pool); F().p146_pool = Number.isInteger(v) && v >= 0 && v <= 999 ? v : 0; }   // the looks, counted (js/memories146.js)
   }
 
   // ---------------------------------------------------------------- the seams
