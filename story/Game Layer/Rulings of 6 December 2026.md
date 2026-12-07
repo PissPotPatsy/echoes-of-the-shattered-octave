@@ -38,3 +38,8 @@ The owner asked for "the proper fixes": the design's recommended answers were ta
 7. **Vosk and the Clerk:** they stay as built (Phase 126, Phase 57); no duplicate notices.
 
 **Corrected while building:** the design had the Penitent answer "the chapter at Ebb Cross". Ebb Cross is a parish in Book Three whose people were harvested in 417; the Penitent calling's own story puts their chapter "far from the Reach". The answer is now "a chapter far from here". The design's Vane line had the Weighing "a week past"; it is the first Massday of Sheafmonth (Vol VII), a month before the game opens, so he says "last month". The design had Bettany notice the Madder birth for any Cantor; she now remembers whether you were there (P1.3).
+
+## Added 7 December 2026
+
+- **The Madder birth:** "have the player just listen from the doorway." Built: the jar and the minigame are gone; the player stands in the Madders' doorway and hears the birth.
+- **The Weeping Canopy:** the owner asked what the Bibles say it looks like (answered from Vol I l. 311, Vol II §Memory & Entropy, Vol V §The Stacks, Book Four Part One ch. 4, and the Grove's own library book).

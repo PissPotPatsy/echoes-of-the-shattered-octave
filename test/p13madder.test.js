@@ -1,7 +1,7 @@
 // P1.3: the Madder birth on day 0, and Ilse Brennan teaching the tending breath (6 Dec 2026). Run:
 //   PREVIEW_URL=http://127.0.0.1:4232 PLAYWRIGHT_MODULE=/opt/npm-tools/node_modules/playwright node test/p13madder.test.js
-// The design's §8: the static checks, then the browser: the doorstep card and its three choices, Not now reopening, the
-// real Hold the Pitch through the clay jar (steady and shaky: the baby lives either way), the step, the missed birth, the
+// The design's §8: the static checks, then the browser: the doorstep card and its two choices, Not now reopening, the
+// birth heard from the doorway (the owner's ruling of 7 Dec 2026: no minigame), the missed birth, the
 // clamp, the bees' birth skep, Ilse's lesson, the switch, and a save that keeps the birth.
 'use strict';
 const fs = require('fs');
@@ -29,7 +29,7 @@ const T = (re) => [...src.matchAll(re)].map((m) => m[1].replace(/\\'/g, "'"));
 const lines = T(/S\('((?:[^'\\]|\\.)*)'\)/g);
 const tsv = (f) => new Map(read('tools/i18n/' + f).split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.split('\t')));
 const fr13 = tsv('p13-madder.tsv');
-check(lines.length >= 25 && lines.every((t) => fr13.has(t) && fr13.get(t)), 'every birth line has its French (' + lines.length + ' lines)');
+check(lines.length >= 15 && lines.every((t) => fr13.has(t) && fr13.get(t)), 'every birth line has its French (' + lines.length + ' lines)');
 check(!lines.some((t) => /\bnamed?\b.*\b(girl|baby)\b|\bthe baby, [A-Z]/.test(t)), 'the baby is never named');
 const n28 = read('js/narrow28.js'), fr28 = tsv('p28-narrow.tsv');
 const ilseBlock = n28.slice(n28.indexOf('lib_ilse: {'), n28.indexOf('tobin: {'));
@@ -85,37 +85,27 @@ check(tsv('p9-quests.tsv').has('The straw is quiet. Whatever is coming has not c
     check(t0.day === 0 && Math.abs(t0.tod - 0.74) < 0.05, 'a new game still starts at dusk on day 0 (the owner\'s ruling: the start time is kept)');
 
     // 1. the doorstep card; 1b. Not now leaves it open, and it reopens after stepping away and back
-    const c1 = await ev(() => { H.reset(); H.approach(); const o = { shown: H.shown(), title: H.title(), body: H.body(), btns: H.btns(), flag: G.flags.p13_birth, done: H.trig().done }; H.click(2); o.after = { flag: G.flags.p13_birth, done: H.trig().done, shown: H.shown() }; checkTriggers(); o.stay = H.shown(); H.approach(); o.again = H.shown() && H.title(); o.j = G.journal.length; return o; });
-    check(c1.shown && c1.title === "The Madders' door" && /hush-lamp/.test(c1.body) && /jar/.test(c1.body) && JSON.stringify(c1.btns) === '["Go in","Stay on the step","Not now"]' && c1.flag === 0 && !c1.done,
-      'day 0 at the door: the card, the hush-lamp and the jar, Go in / Stay on the step / Not now, and nothing committed');
+    const c1 = await ev(() => { H.reset(); H.approach(); const o = { shown: H.shown(), title: H.title(), body: H.body(), btns: H.btns(), flag: G.flags.p13_birth, done: H.trig().done }; H.click(1); o.after = { flag: G.flags.p13_birth, done: H.trig().done, shown: H.shown() }; checkTriggers(); o.stay = H.shown(); H.approach(); o.again = H.shown() && H.title(); o.j = G.journal.length; return o; });
+    check(c1.shown && c1.title === "The Madders' door" && /hush-lamp/.test(c1.body) && /felt/.test(c1.body) && JSON.stringify(c1.btns) === '["Stand in the doorway and listen","Not now"]' && c1.flag === 0 && !c1.done,
+      'day 0 at the door: the card, the felt and the hush-lamp, Stand in the doorway and listen / Not now, and nothing committed');
     check(c1.after.flag === 0 && !c1.after.done && !c1.after.shown && !c1.stay && c1.again === "The Madders' door" && c1.j === 0, 'Not now commits nothing and does not reopen in place; stepping away and back opens it again');
 
-    // 2. Go in, the real Hold the Pitch held steadily
+    // 2. the doorway: the birth heard, in the book's order, and no minigame (the owner's ruling, 7 Dec 2026)
     const c2 = await ev(async () => {
-      const o = {}; H.click(0); o.room = { title: H.title(), body: H.body(), btns: H.btns(), flag: G.flags.p13_birth };
-      REEDS.forceManual = true; H.click(0); await new Promise((r) => setTimeout(r, 50)); o.panel = !!REEDS.session; o.noScore = !!(REEDS.session && REEDS.session.noScore); H.bot('perfect');
-      await new Promise((r) => setTimeout(r, 400)); REEDS.forceManual = false;
-      o.flag = G.flags.p13_birth; o.done = H.trig().done; o.title = H.title(); o.body = H.body(); o.btns = H.btns(); o.j0 = G.journal.length;
+      const o = {}; H.click(0); o.flag = G.flags.p13_birth; o.done = H.trig().done; o.title = H.title(); o.body = H.body(); o.btns = H.btns(); o.panel = !!(typeof REEDS !== 'undefined' && REEDS.session && !REEDS.session.done); o.j0 = G.journal.length;
       H.click(0); o.cry = { title: H.title(), body: H.body() }; o.j0 += G.journal.length;
       H.click(0); o.tea = { title: H.title(), body: H.body(), btns: H.btns() }; H.click(0); o.j = G.journal.map((x) => x.text); o.shown = H.shown();
+      o.twice = P13MADDER.listen();
       H.at(10, 29.5); checkTriggers(); H.approach(); o.repeat = H.shown();
       return o;
     });
-    check(c2.room.title === "The Madders' house" && /Ruth Madder/.test(c2.room.body) && /bite-strap/.test(c2.room.body) && c2.room.btns[0] === 'Hold the jar' && c2.room.flag === 0, 'Go in: the room from the book, the jar in your hands, and still nothing committed');
-    check(c2.panel && c2.noScore, 'the hold is the real Hold the Pitch panel, with no score printed');
-    check(c2.flag === 2 && c2.done && c2.title === 'Here she comes' && /Your hands stay steady/.test(c2.body) && /three thousand times/.test(c2.body) && /kettle beginning to think about boiling/.test(c2.body) && c2.cry.title === 'A good Narrow cry' && /A good Narrow cry\. She'll live\./.test(c2.cry.body) && c2.j0 === 0,
-      'a steady hold: p13_birth 2, the trigger done, the book\'s cry and Bettany\'s line, and no logbook line until the card is left');
-    check(/Every mending borrows/.test(c2.tea.body) && /You'll stay for tea/.test(c2.tea.body) && /I promised Nell Carder I'd look at Pim\."/.test(c2.tea.body) && !/Listening Hour/.test(c2.tea.body) && c2.tea.btns[0] === 'Leave them to it',
-      'the tea: the book\'s lines, Lyra\'s shortened for the dusk start (no "before the Listening Hour")');
-    check(c2.j.length === 1 && /I held the clay jar for Ruth Madder/.test(c2.j[0]) && !c2.shown && !c2.repeat, 'one logbook line, the card closed, and it never opens again');
-
-    // 3. a shaky hold (and an abort is the same): the baby lives; 4. the step
-    const c3 = await ev(() => { H.reset(); H.approach(); H.click(0); const ok = P13MADDER.finish(0.2); const o = { ok, flag: G.flags.p13_birth, body: H.body() }; o.twice = P13MADDER.finish(0.9); o.flag2 = G.flags.p13_birth; H.click(0); o.body += H.body(); H.click(0); H.click(0); o.j = G.journal.map((x) => x.text); return o; });
-    check(c3.ok && c3.flag === 1 && /It was enough/.test(c3.body) && /She'll live/.test(c3.body) && !c3.twice && c3.flag2 === 1 && c3.j.length === 1, 'a shaky hold: p13_birth 1, Bettany\'s hand over yours, the same cry, no fail and no second birth');
-    const c4 = await ev(() => { H.reset(); H.approach(); H.click(1); const o = { flag: G.flags.p13_birth, done: H.trig().done, title: H.title(), body: H.body(), panel: !!(REEDS.session && !REEDS.session.done) }; H.click(0); o.j = G.journal.map((x) => x.text); return o; });
-    check(c4.flag === 1 && c4.done && c4.title === 'On the step' && /through the wool and the wood/.test(c4.body) && /She'll live/.test(c4.body) && !c4.panel && c4.j.length === 1 && /I was at the Madders' door on Nullday/.test(c4.j[0]),
-      'Stay on the step: p13_birth 1, the cry heard through the felt, no hold, the watched logbook line');
-
+    check(c2.flag === 1 && c2.done && c2.title === 'In the doorway' && /In the Narrow, love/.test(c2.body) && /three thousand times/.test(c2.body) && /kettle beginning to think about boiling/.test(c2.body) && !c2.panel && c2.j0 === 0,
+      'in the doorway: p13_birth 1, the trigger done, the birth heard as the book has it, no Hold the Pitch, and no logbook line yet');
+    check(c2.cry.title === 'A good Narrow cry' && /A good Narrow cry\. She'll live\./.test(c2.cry.body), 'the cry, and Bettany\'s line');
+    check(/You'll stay for tea/.test(c2.tea.body) && /I promised Nell Carder I'd look at Pim\."/.test(c2.tea.body) && !/Listening Hour/.test(c2.tea.body) && /comes out past you/.test(c2.tea.body) && c2.tea.btns[0] === 'Leave them to it',
+      'the tea: the book\'s lines, Lyra\'s shortened for the dusk start, and she goes out past you');
+    check(c2.j.length === 1 && /I stood in the Madders' doorway/.test(c2.j[0]) && !c2.shown && !c2.twice && !c2.repeat, 'one logbook line, the card closed, no second birth, and it never opens again');
+    check(!/holdPitch|REEDS|finish\(/.test(code), 'no minigame is left in the module');
     // 5. missed: day 1 comes first; the clamp
     const c5 = await ev(() => {
       H.reset(); const o = { doorBefore: H.door() }; G.day = 1; P13MADDER.refresh(true); o.flag = G.flags.p13_birth; o.done = H.trig().done; o.door = H.door(); P13MADDER.refresh(true); checkTriggers(); o.j = G.journal.map((x) => x.text);
@@ -165,7 +155,7 @@ check(tsv('p9-quests.tsv').has('The straw is quiet. Whatever is coming has not c
 
     // 6. a save made after the birth keeps it
     const c6 = await ev(() => {
-      H.reset(); H.approach(); H.click(1); H.click(0);
+      H.reset(); H.approach(); H.click(0); H.click(0); H.click(0); H.click(0);
       const s = JSON.parse(JSON.stringify(snapshotGame()));
       G.flags.p13_birth = 0; H.trig().done = false;
       restoreGame(s);
