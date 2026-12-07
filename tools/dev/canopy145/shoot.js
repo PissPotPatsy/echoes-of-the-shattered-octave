@@ -3,7 +3,7 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
 (async () => {
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const want = process.argv.slice(2);
-  for (const v of ['A', 'B', 'C']) for (const view of ['court', 'far']) {
+  for (const v of (process.env.VS || 'A,B,C,D').split(',')) for (const view of ['court', 'far']) {
     if (want.length && !want.includes(v + view)) continue;
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     page.on('pageerror', (e) => console.log('ERR', v, view, e.message));
