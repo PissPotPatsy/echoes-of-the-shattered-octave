@@ -1029,7 +1029,8 @@ const FESTIVALS12 = (function () {
     const canopy = mode === 'canopy';
     if (lanternUi.open || !hasG() || !G.player || !(canopy ? canopyNight() : lanternNight())) return null;
     const near = canopy ? P12CONSEQ.SHELF : [22.0, 40.6];
-    if (G.mapId !== 'whispergrove' || Math.hypot(Engine.cam.x - near[0], Engine.cam.y - near[1]) > 3.2) { say(canopy ? P12CONSEQ.TX.canopy.far : TX.grove.far, '', 3000); return null; }
+    const at = canopy && P12CONSEQ.CMAP ? P12CONSEQ.CMAP : 'whispergrove';   // (Phase 146) the shelf stands at the Canopy's foot
+    if (G.mapId !== at || Math.hypot(Engine.cam.x - near[0], Engine.cam.y - near[1]) > 3.2) { say(canopy ? P12CONSEQ.TX.canopy.far : TX.grove.far, '', 3000); return null; }
     if (canopy) { try { P12CONSEQ.rebuildCanopy(); } catch (e) { warnOnce('canopy', e); } }
     lanternUi.open = true; G.state = 'panel';
     const T = canopy ? Object.assign({ intro: CALENDAR11.CANOPY.grove[0] }, P12CONSEQ.TX.canopy) : TX.grove;

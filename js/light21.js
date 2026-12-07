@@ -649,6 +649,33 @@ float bay(ivec2 p) { return (float(r3dBayer(p)) + 0.5) / 16.0; }
 // uL21Deep x darkness, y star visibility, z the Spire of Decay's bearing (-100: none), w the pixel scale; uL21Met a shooting
 // star's head and tail (az, el, az, el; el < -0.5: none). Both zero: the branch below is never taken.
 uniform highp usampler2D uL21DeepT; uniform vec4 uL21Deep; uniform vec4 uL21Met;
+// (Phase 146) the Weeping Canopy over the Grove: js/canopy146.js's baked maps (1536 x 384 RGBA8, row 0 the zenith):
+// one 3072 x 384 RGBA8 map on unit 13 (the one unit free of CORE 0-5, SPRITES 6-7, the panoramas 8-9, the Kestrel 10,
+// the deep sky 11, the weather's roofs 12, the shadow map 14 and the heights 15): columns 0-1535 rgb the lit colour, a the
+// distance byte (0: sky); columns 1536-3071 rgb the glow, a the crystal's phase byte (0: none);
+// uL21Can x on, y glow, z twinkle, w the turn to the trunk; uL21CanL x the light, y fog a metre, z haze, w the twinkle's round
+uniform sampler2D uL21CanT; uniform vec4 uL21Can; uniform vec4 uL21CanL; uniform vec4 uL21CanL2;
+vec3 l21Canopy(vec3 dir, float az, vec3 c, inout float gf) {
+  float el = asin(clamp(dir.z, 0.0, 1.0));
+  int col = int(floor(((az + uL21Can.w) / 6.2831853 + 0.5) * 1536.0)); col = ((col % 1536) + 1536) % 1536;
+  ivec2 tp = ivec2(col, 383 - min(383, int(floor(el * 244.46199))));
+  vec4 a = texelFetch(uL21CanT, tp, 0);
+  float db = floor(a.a * 255.0 + 0.5); if (db < 0.5) return c;
+  float d = (db - 1.0) / 254.0 * 4000.0;
+  float f = clamp(0.08 + 0.55 * (1.0 - exp(-d * uL21CanL.y)) + uL21CanL.z, 0.0, 0.92);
+  vec3 o = mix(a.rgb * uL21CanL.x, uL21PanoAir.rgb, f);
+  vec4 g = texelFetch(uL21CanT, tp + ivec2(1536, 0), 0);
+  float pb = floor(g.a * 255.0 + 0.5);
+  o += g.rgb * uL21Can.y * (1.0 - f * 0.6) * (pb > 0.5 ? 0.3 : uL21CanL2.x);
+  if (pb > 0.5) {
+    float p = (pb - 1.0) / 254.0, k = fract(p * 7.31) > 0.55 ? 2.0 : 1.0, s = sin(6.2831853 * (k * uL21T.x / uL21CanL.w + p));
+    float wv = s > 0.0 ? pow(s, 30.0) * uL21Can.z : 0.0, cb = (0.05 + 2.4 * wv) * uL21Can.y * 0.5;
+    o *= 1.0 - 0.55 * (1.0 - wv);
+    o += vec3(0.82 + 0.18 * wv, 0.72 + 0.28 * wv, 1.0) * cb * (1.0 + wv * 1.6);
+    gf = max(gf, wv > 0.3 ? 1.0 : 0.0);
+  } else { gf = 0.0; }
+  return o;
+}
 vec3 l21Deep(vec3 dir, float az, vec3 c, ivec2 pix) {
   float d = uL21Deep.x, rk = smoothstep(0.35, 0.75, d), dk = smoothstep(0.75, 0.92, d);
   float el = asin(clamp(dir.z, 0.0, 1.0));
@@ -838,6 +865,7 @@ void main() {
   } else if (uL21LmOn == 1 && te >= 0.0) {
     vec4 lm = r3dLandmarks(az, te); if (lm.a > 0.5) { c = lm.rgb; glowFlag = 0.0; }
   }
+  if (uL21Can.x > 0.5 && te >= 0.0) c = l21Canopy(dir, az, c, glowFlag);
   // (Phase 106) below the horizon, where no ground was drawn (past the edge of a hilly map), the ground goes on in its
   // own colour under the same light and fades into the haze with distance, instead of a flat pale void
   if (te < 0.0) { float gd = uEye.z / max(1e-4, -te); float gf = clamp(1.0 - gd * uFog.w, 0.0, 1.0); c = mix(c, c * uL21GroundTint * 0.8, gf); glowFlag = 0.0; }
@@ -1068,6 +1096,7 @@ void main() {
     pano.tex = null; pano.pal = null; pano.key = ''; pano.ok = false; pano.n = 0;
     ship.tex = null; smap.tex = null; smap.fb = null;
     deep.dummy = null; try { if (typeof DEEPSKY113 !== 'undefined' && DEEPSKY113.resetGL) DEEPSKY113.resetGL(); } catch (e) { /* none */ }
+    can.dummy = null; try { if (typeof CANOPY146 !== 'undefined' && CANOPY146.resetGL) CANOPY146.resetGL(); } catch (e) { /* none */ }
     programs();
   }
   function tri(gl) { gl.bindVertexArray(S.vao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null); }
@@ -1171,6 +1200,22 @@ void main() {
     else { v4(gl, u.uL21Deep, 0, 0, -100, 1); v4(gl, u.uL21Met, 0, -1, 0, -1); }
   }
 
+  // (Phase 146) js/canopy146.js's Canopy on unit 13; a 1 x 1 empty map and zeros when it has nothing to draw
+  const can = { gl: null, dummy: null };
+  function canopyBind(gl, u, F) {
+    let r = null;
+    gl.activeTexture(gl.TEXTURE13);
+    try { if (typeof CANOPY146 !== 'undefined' && CANOPY146.skyGL) r = CANOPY146.skyGL(gl, F); } catch (e) { warnOnce('canopy', e); r = null; }
+    if (!r && (!can.dummy || can.gl !== gl)) {
+      can.gl = gl; can.dummy = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, can.dummy);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    }
+    if (u.uL21CanT) { gl.activeTexture(gl.TEXTURE13); gl.bindTexture(gl.TEXTURE_2D, r ? r.t : can.dummy); gl.uniform1i(u.uL21CanT, 13); }
+    if (r) { v4(gl, u.uL21Can, r.k[0], r.k[1], r.k[2], r.k[3]); v4(gl, u.uL21CanL, r.l[0], r.l[1], r.l[2], r.l[3]); v4(gl, u.uL21CanL2, r.vein == null ? 0.16 : r.vein, 0, 0, 0); }
+    else { v4(gl, u.uL21Can, 0, 0, 0, 0); v4(gl, u.uL21CanL, 1, 0, 0, 12); v4(gl, u.uL21CanL2, 0.16, 0, 0, 0); }
+  }
+
   // ------------------------------------------------------------------------------------------------ the sky pass
   const skyPass = {
     name: 'sky', order: 0,
@@ -1206,11 +1251,13 @@ void main() {
         if (u.uL21ShipS) gl.uniform2f(u.uL21ShipS, ship.w, ship.h);
         v4(gl, u.uL21Sky2, P.sky2[0], P.sky2[1], P.sky2[2], P.sky2[3]);
         deepBind(gl, u, F);
+        canopyBind(gl, u, F);
         if (u.uL21Aur) gl.uniform3fv(u.uL21Aur, new Float32Array([].concat(P.aur[0], P.aur[1], P.aur[2])));
         if (u.uL21Size) gl.uniform2f(u.uL21Size, sw, sh);
         if (u.uL21LmOn) gl.uniform1i(u.uL21LmOn, !P.panoOn ? 1 : 0);
         if (u.uL21GroundTint) { const t = R3D.groundTint ? R3D.groundTint(F.map) : [1, 1, 1]; gl.uniform3f(u.uL21GroundTint, t[0], t[1], t[2]); }
         tri(gl);
+        gl.activeTexture(gl.TEXTURE13); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0);   // (Phase 146) unit 13 is js/cover105.js's array too: leave it as found
       }
       R3D.bindScene(gl, F);
       const b = R3D.use(pr.blit);

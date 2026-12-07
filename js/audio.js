@@ -241,6 +241,7 @@ const Audio_ = (() => {
   const TRACKS = {
     title: { gap: [4, 6] }, town: { gap: [18, 40] }, wild: { gap: [20, 45] }, dungeon: { gap: [14, 30] },
     tavern: { gap: [6, 12] }, ending: { gap: [5, 8] }, grove: { gap: [16, 34] }, coda: { gap: [16, 34] },
+    canopy: { gap: [16, 34] }, undercanopy: { gap: [10, 22] },   // (Phase 146) the Grove under the Weeping Canopy, and its foot
     combat: { loop: 128 * 60 / 128 }, greening: { loop: 128 * 60 / 140 },
     opening: { gap: [2, 2] },   // the opening cinematic's own piece (js/cinematic24.js): asked for while it runs, from the top each time
   };
