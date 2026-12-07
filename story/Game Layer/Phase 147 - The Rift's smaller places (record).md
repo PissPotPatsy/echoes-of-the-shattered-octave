@@ -4,6 +4,10 @@ The owner said "proceed" on the next item of the list: the Continental Rift's se
 
 The code is `js/battery147.js`, with its test in `test/battery147.test.js` (18 checks) and its French in `tools/i18n/p147-battery.tsv`.
 
+## Ruled 7 December 2026
+
+The owner: "I accept your proposal." Everything marked [PROPOSED] below is **approved**. See `Rulings of 7 Dec 2026.md`.
+
 ## The seven, checked against the books and against what is built
 
 | The plan's place (Phase 89) | What the books and the game already say | Built now? |

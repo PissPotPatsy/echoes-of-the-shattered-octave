@@ -39,6 +39,7 @@ This document tracks the full evolution of **Echoes of the Shattered Octave — 
 - Nothing new joins Oakhaven (the Hedge is a story boundary); a new road goes only between places already joined, or to a dead end off a place already reachable (rulings of 22 Oct).
 - Nothing visual may use random numbers. Every new line gets French (`tools/i18n/*.tsv`, then `node tools/i18n/merge-pairs.js`). After any `?v=` change run `node tools/pwa/precache.js`.
 - End every report with the model and effort the next step needs.
+- "I do not want any location, region or place even buildings to look and feel empty unless specifically stated or it just makes sense" (7 Dec): every place is peopled and furnished as the books allow; empty only where the books say so or emptiness is the point.
 - "Every update needs to be added to the game lore" (15 Nov): each phase's places, people, creatures, customs, items and rulings go into `story/World Bibles/Vol VIII - The Game Layer.md` (Part IV, phase by phase) in the same commit. Phases 75 to 92 were added on 15 Nov.
 
 **Not yet done, and known:** the three two-player suites (`sync19`, `net19`, `together19`) fail in the build container and need a real machine; `sprites21` fails its GL-pixel check in the build container on the commit before 82b as well (not 82b's; wants a look on a real machine); in the picture tool a pale rectangle sometimes sits in the middle of the view after moving between places, and nobody has checked whether a player sees it.
