@@ -211,6 +211,8 @@ const CHURCH55 = (function () {
         { t: TX.heldToo, f: () => { f.p55_glass = 2; end(); showEvent(TX.wellTitle, TX.glassAnsHeld, [{ t: TX.leave, f: null }]); } },
         { t: TX.nothing, f: () => { f.p55_glass = 3; end(); showEvent(TX.wellTitle, TX.glassAnsNone, [{ t: TX.leave, f: null }]); } },
       ]);
+    } else if (typeof P12CONSEQ !== 'undefined' && !P12CONSEQ.off() && P12CONSEQ.ignatiusNotice(end)) {
+      // P1.2 (6 Dec 2026): a Flambeau Penitent is seen for what they were (js/p12conseq.js); everyone else as before
     } else showEvent(TX.wellTitle, TX.well, [{ t: TX.leave, f: () => end() }]);
   }
 
