@@ -88,6 +88,13 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![The deep memories, as painted](screenshots/p146/146f-deep-1.jpg) | ![More of them](screenshots/p146/146f-deep-2.jpg) |
 | ![Three depths in the water](screenshots/p146/146f-water.jpg) | Films: `screenshots/p146/146f-deep-98.mp4`, `146f-deep-110.mp4` |
 
+**The Rift's smaller places (Phase 147, 7 December 2026).** Of the plan's seven smaller places of the Rift, the books leave two to build, and both are now in the game. A stair door on the wall-walk at Tower Six goes up into **Battery Six**, as Book Three has it: a round room of obsidian open to the east under its lead hood, with the nine-foot brass mouth on its rail, the cylinder, the bellows the size of a cart, the wheel chalked at four and a quarter, the dials and their lead ear-cups, and a crew of twelve, all of them talking. At the Refusal it is the crews', and a stranger is walked down. In the Talking Halls, a man who went to listen left his footlocker, and in it **the Sermon of the Chaplain**, which is in every footlocker on the Watch. It is good, and that is the problem.
+
+| | |
+|---|---|
+| ![Battery Six](screenshots/p147/147-battery.jpg) | ![The stair door at Tower Six](screenshots/p147/147-stairface.jpg) |
+| ![One-Sixty-Two's footlocker](screenshots/p147/147-halls.jpg) | ![The Sermon of the Chaplain](screenshots/p147/147-sermon.jpg) |
+
 **The Willow Walks and the Plaza of the Willows (Phase 146c, 7 December 2026).** East of the Court, a marble causeway half under water runs through the Long Colonnade, past a drowned house where the looters keep a tally (NOT AGAIN, in another hand) and a salvage crew who do not speak; at night a voice from the north says names. It ends in **the Plaza of the Willows**, sunken white marble a foot under water, where the four Hollows of Book Four stand at their places among twenty more, and through the arch the Plaza of the Fountains, not entered. Sable has a new subject: count three loops for her census, standing still and quiet by each.
 
 | | |
