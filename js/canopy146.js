@@ -39,7 +39,7 @@ const CANOPY146 = (function () {
   const FLAG = 'canopySky', TWINKLE = 'canopyTwinkle';
   // which baked spot each Grove map sees, and the turn that puts the trunk's axis where that map has it (radians added
   // to the map's bearing before the lookup; the trunk is due north of both the Court and the foot)
-  const VIEWS = { whispergrove: 'court', p31_bellyard: 'court', p61_yard: 'court', p146_under: 'under' };
+  const VIEWS = { whispergrove: 'court', p31_bellyard: 'court', p61_yard: 'court', p146_walks: 'court', p146_willows: 'court', p146_cordon: 'court', p146_under: 'under' };
   const TURN = { court: 0, under: Math.atan2(-353, 70) + Math.PI / 2 };
   const SRC = (spot) => 'img/canopy146/' + spot;
   // the Court's root edge and the root path; the foot's way back
@@ -410,7 +410,7 @@ const CANOPY146 = (function () {
   // (music/undercanopy.mp3) at the trunk's foot. Both are rendered by tools/music/render_cues146.py from
   // tools/music/pieces/canopy.py and undercanopy.py. In the Extended score the Grove's own piece still takes its turns
   // with the cue (js/score.js CUES_FOR). A cloistered request (the Cloister, at half volume) is left alone.
-  const CUE = { whispergrove: 'canopy', p31_bellyard: 'canopy', p61_yard: 'canopy', p146_under: 'undercanopy' };
+  const CUE = { whispergrove: 'canopy', p31_bellyard: 'canopy', p61_yard: 'canopy', p146_walks: 'canopy', p146_willows: 'canopy', p146_under: 'undercanopy' };
   function cueFor(id, mapId) { return id === 'grove' && mapId && CUE[mapId] ? CUE[mapId] : id; }
   function wireScore() {
     if (typeof Audio_ === 'undefined' || !Audio_.music || Audio_.music._c146) return;

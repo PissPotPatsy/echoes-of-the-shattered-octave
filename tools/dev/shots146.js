@@ -1,6 +1,6 @@
 // Phase 146: the Weeping Canopy over the Grove and under it, into screenshots/p146/146-*.jpg (JPEG, q 85), 1280 x 800.
 //   PREVIEW_URL=http://127.0.0.1:4232 tools/dev/browser.sh node tools/dev/shots146.js [OUTDIR] [name ...]
-// Names: gifcourt court courtnight courtc under undernight underlevel courtlevel yard (default: all). Each is the 3D view in Cinematic but courtc (classic, Medium).
+// Names: walks colonnade walksnight plaza doorway gifcourt court courtnight courtc under undernight underlevel courtlevel yard (default: all). Each is the 3D view in Cinematic but courtc (classic, Medium).
 'use strict';
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright');
 const fs = require('fs'), path = require('path');
@@ -49,6 +49,7 @@ const want = (k) => !ONLY.length || ONLY.includes(k);
   const settle3d = async () => { for (let i = 0; i < 5; i++) { await page.waitForTimeout(80); await ev(() => SH.frame()); } };
   const shot = async (name, whole) => { const clip = whole ? await gameBox() : await canvasBox(); const f = path.join(OUT, '146-' + name + '.jpg'); await page.screenshot({ path: f, type: 'jpeg', quality: 85, clip }); console.log('wrote', f); };
   await page.waitForFunction(() => CANOPY146.skies().court && CANOPY146.skies().court.ready && CANOPY146.skies().under && CANOPY146.skies().under.ready, null, { timeout: 120000 });
+  const pathY = (x) => 11 + Math.round(4 * Math.sin(x * 0.12) + 1.5 * Math.sin(x * 0.31 + 1));   // js/willows146.js's causeway
   const scene = async (name, map, x, y, dir, pitch, tod, mode) => {
     if (!want(name)) return;
     console.log(name, JSON.stringify(await ev(([map, x, y, dir, pitch, tod, mode]) => {
@@ -81,6 +82,11 @@ const want = (k) => !ONLY.length || ONLY.includes(k);
   await scene('undernight', 'p146_under', 20.5, 24.5, -Math.PI / 2, 0.78, 0.95);
   await scene('underlevel', 'p146_under', 20.5, 22.5, -Math.PI / 2, 0.12, 0.8);
   await scene('courtlevel', 'whispergrove', 26.5, 12.5, -Math.PI / 2 + 0.25, 0.3, 0.77);
+  await scene('walks', 'p146_walks', 14.5, pathY(14) + 0.5, 0.15, 0.06, 0.77);
+  await scene('colonnade', 'p146_walks', 24.5, pathY(24) + 0.5, 0.05, 0.04, 0.8);
+  await scene('walksnight', 'p146_walks', 34.5, pathY(34) + 0.5, 0.0, 0.08, 0.95);
+  await scene('plaza', 'p146_willows', 3.5, 17.5, 0, 0.05, 0.76);
+  await scene('doorway', 'p146_willows', 20.5, 4.6, -Math.PI / 2, 0.02, 0.74);
   await scene('yard', 'p31_bellyard', 31.5, 11.5, -Math.PI / 2 - 0.4, 0.5, 0.74);
   await browser.close();
 })();
