@@ -1,0 +1,38 @@
+name: publish-p13-final
+on:
+  push:
+    branches: [publish-p13-final]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Merge and publish
+        run: |
+          set -euo pipefail
+          git config user.name "Codebuff"
+          git config user.email "noreply@codebuff.com"
+          git fetch origin p139-docs-truth p141-penitent p140-wheel
+          git merge --no-ff origin/p139-docs-truth -m "merge: record Phase 139 as pushed"
+          git merge --no-ff origin/p141-penitent -m "merge: the Flambeau Penitent (Phase 141)" || true
+          git checkout origin/p140-wheel -- README.md ROADMAP.md "story/World Bibles/Vol VIII - The Game Layer.md"
+          cat .publish/chunks/payload.b64.* | base64 -d > /tmp/payload.txz
+          echo "0ab892371785caed1b9f09fc05a093649c4a10ad972064386570331ea9877df1  /tmp/payload.txz" | sha256sum -c -
+          tar -xJf /tmp/payload.txz -C /tmp
+          echo "8e8dd3db39930b8fdcae6696d28c4851234bc6ea07685f48a15d5e5034d8fe92  /tmp/p13.md" | sha256sum -c -
+          echo "8940af845978bf864aff10f8cb3da544f7e29b32af1973b4dd5d953a31ea732b  /tmp/p141-docs.patch" | sha256sum -c -
+          cp /tmp/p13.md "story/Game Layer/P1.3 - The Madder birth and the voiceless song-teacher (design, for the builder).md"
+          git apply /tmp/p141-docs.patch
+          git checkout --ours sw.js
+          node tools/pwa/precache.js
+          rm -rf .publish .github/workflows/publish-p13-final.yml
+          git add -A
+          git commit -m "merge: P1.3, Phase 139 and Phase 141"
+          git push origin HEAD:p12-conseq-design
+          git push origin HEAD:main
