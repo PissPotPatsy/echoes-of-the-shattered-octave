@@ -1,6 +1,6 @@
 # ECHOES OF THE SHATTERED OCTAVE
 
-### Series Bible · v1.7
+### Series Bible · v1.8
 
 *Canon for the dark-fantasy trilogy and its RPG adaptation. Built from the Aethelgard master reference, the narrative bible, and the asset dossiers — reconciled, expanded, and taken somewhere darker.*
 
@@ -222,7 +222,7 @@ The western islands and the **Rust Coast**. **Port Cantabile**, built on singing
 
 ### The Spectral Woods · Memory · 741 Hz
 
-The continent's heart: silver weeping willows, phosphorescent pools, lilac mist. **Whisper-Grove**, the sunken marble capital; the **Cloister of the Lost Choir**; the **Mausoleum of Chords**; the Whisper Catacombs of the Phantom Weaver. The Memory Anchor was silenced in 416. Seventy-four thousand people forgot themselves overnight, and they still wander the plazas as Hollows, repeating the last things they did. The reflecting pools show strangers' memories. The Catalogue's harvest-houses still work at the edge of the mist.
+The continent's heart: silver weeping willows, phosphorescent pools, lilac mist. **Whisper-Grove**, the sunken marble capital, grown up round the foot of the **Weeping Canopy** (the Memory Anchor, a kilometre-high spire of fused wood and crystal) at the heart of the Woods; its civic heart, the **Weeping Plaza**, is a square of white marble a mile on a side laid round the Canopy's roots (ruled 7 Dec 2026); the **Cloister of the Lost Choir**; the **Mausoleum of Chords**; the Whisper Catacombs of the Phantom Weaver. The Memory Anchor was silenced in 416. Seventy-four thousand people forgot themselves overnight, and they still wander the plazas as Hollows, repeating the last things they did. The reflecting pools show strangers' memories. The Catalogue's harvest-houses still work at the edge of the mist.
 
 ### The Continental Rift · Decay · 852 Hz
 
@@ -721,6 +721,7 @@ Added in v1.4 from the manuscript, because the game builds on them. Where the ma
 - **v1.4** (29 Oct 2026): brought into line with the manuscripts after the books check. Sable's age (forty-one, Book One ch. 22); the last traces of the old Aegis entry (her voice line and the Aegis's bonds); the cut rope's six days; a new list, *Book One details on record*, under Part XI; and the "Chord" naming question under Open Decisions. The replaced lines are in the appendix.
 - **v1.5** (5 Nov 2026): Book Four Part Two begun (Ch 5–7 drafted, Ch 8 mapped), with the canon each chapter adds. **The author ruled that a death no longer needs an heir**; Part X's succession rule is rewritten to match, and the old text is in the appendix.
 - **v1.6** (23 Nov 2026): **the author ruled that the Null-Amalgam is as World Bible Vol I and Vol II have it**: it already walks the Maw, wearing what it has eaten. This bible had it as a body still forming below the Maw. Three lines are brought into line (Part III, the Gate of Decay; Part VII, the Cacophony and the Hush; Part VIII, Antagonists and Key Figures), and a row is added to the Canon Ledger. The manuscript is kept beside the ruling: Book Three has a sleeper under the Shelf that turns over at every Refusal, so the thing the Hush feeds through the bores stays below the Maw, and the Amalgam that walks is what Vol I calls it, the Maw's immune response. The author confirmed that reading the same day. He also ruled that the Amalgam, where it is met, is survived: not beaten, and not simply passed. The bores are still umbilical cords. The replaced lines are in the appendix.
+- **v1.8** (7 Dec 2026): the Weeping Plaza is a mile on a side, laid round the foot of the Weeping Canopy, with its basin round the roots (it was "the size of four fields"); Whisper-Grove stands round the Canopy at the heart of the Woods. Book One Ch 14 and the two library books that quote it are changed to match. See `Book Rulings of 7 Dec 2026.md`.
 - **v1.7** (2 Dec 2026, later the same evening): the invented names signed off; the graphic ceiling raised to very graphic, with the children line kept (Open Decisions).
 - **v1.7** (2 Dec 2026): Book Four, Part Two completed with Chapter 8, *The Rest*, and the canon it adds. The author's rulings of 2 Dec: the planned deaths approved; Ignatius's fate is Solenne's, decided as recorded in Part IX; **the Architects became the flesh** (Part III; the old recommendation is in the appendix); "the Chord" names both the company and the band in the sky, deliberately. The Longest Night corrected to a Stasisday in the Book Four dial. Recorded in full in `World Bibles/Book Rulings of 2 Dec 2026.md`.
 

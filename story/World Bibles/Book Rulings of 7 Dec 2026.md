@@ -1,0 +1,11 @@
+# Book rulings of 7 December 2026
+
+One ruling, by the author on the morning of 7 Dec 2026, made while choosing the Weeping Canopy's shape for the game. It is written into **Series Bible v1.8** (`story/World Bibles/Series Bible (canon).md`).
+
+| His words | Ruling | What follows |
+| --- | --- | --- |
+| "we might need to change the lore to fit this gargantuan tree into the map. 4 fields is clearly not enough space. So follow the lore and put it in the heart of the woods with the homes, buildings, businesses or whatever else is in the Bible around it. stick with the lore except where the 4 fields is concerned so be sure to change that in the books and lore Bible please." | **The Weeping Plaza is a square of white marble a mile on a side, laid round the foot of the Weeping Canopy.** The colonnade on three sides and the Moot-house on the fourth stand as before. The shallow basin where the city floated lamps runs **round the roots** (it ran "down the middle", where the tree now stands). Whisper-Grove stands round the Canopy at the heart of the Woods, as Book Three ("toward the heart of the Woods, where Whisper-Grove lay sunk in its marble plazas") and Book Four ("the kilometre-high spire ... at the heart of the Woods") already have it. | Changed to match: **Book One, Ch 14** (the manuscript and the chapter file); the in-game library books *A Lantern on the Basin* and *The Plaza and the Canopy, as the Old People Tell It* (and their canon notes); Vol I §III.7; Vol II (Whisper-Grove); the Series Bible (the Woods). Nothing else in the books gave the plaza a size. |
+
+**Why a mile.** The Canopy is a kilometre high. The shape the owner is choosing among (Phase 145, design D) has a trunk about 460 m across at the foot, roots reaching about 600 m out, and a weeping crown about 1.2 km across. A mile (about 1.6 km) on a side leaves a band of open marble round the roots, and puts the colonnade near the crown's drip line, where the fronds hang.
+
+**Unchanged.** The other plazas (the Plaza of the Willows, the Plaza of the Fountains) are their own sunken squares among the quarters. The House of the Silent Veil is still on its rise, on the way from the Woods' edge to the Canopy, with the Canopy's roots under it (Book Four, Part One, Ch 4).

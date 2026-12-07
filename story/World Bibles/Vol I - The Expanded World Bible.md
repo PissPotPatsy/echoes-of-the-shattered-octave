@@ -308,7 +308,7 @@ In sealed rooms, clocks run backwards. The Bazaar's lower vaults are full of sea
 
 *Revision note (2026-10-20): dates aligned with the game — the Silencing is 416.*
 
-**The land.** A twilight forest of silver weeping willows standing in phosphorescent reflecting pools. The Weeping Canopy — the Anchor itself — is grown into the forest rather than built on it, a spire of fused wood and crystal a kilometer high. Lilac mist at ground level, always.
+**The land.** A twilight forest of silver weeping willows standing in phosphorescent reflecting pools. The Weeping Canopy — the Anchor itself — is grown into the forest rather than built on it, a spire of fused wood and crystal a kilometer high. Whisper-Grove grew up round its foot, at the heart of the Woods, and its civic heart, the Weeping Plaza, is a square of white marble a mile on a side laid round the roots, with a colonnade on three sides, the Moot-house on the fourth and a shallow basin round the roots (ruled 7 Dec 2026; it had been "the size of four fields", too small for the tree). Lilac mist at ground level, always.
 
 **Government.** None. There has been no functioning government in Whisper-Grove since 416 because there is no one who remembers being appointed.
 
