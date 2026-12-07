@@ -42,7 +42,7 @@ Every sound effect is generated live with WebAudio in `js/audio.js`; no sample f
 - Python's `http.server` serves the game locally for play and tests (not bundled).
 - `tools/music/` (`lib.py`, `pieces/*.py`, `render_all.py`, `check.py`, `chroma.py`) composes and renders the Extended score offline with FluidSynth (LGPL-2.1+) and the FluidR3 GM soundfont (MIT), mido (MIT), numpy, soundfile, pyloudnorm (MIT), pedalboard (GPL-3.0, a build tool only) and ffmpeg. None ships with the game.
 - `tools/voices/build.py` renders the voice lines offline with kokoro-onnx (MIT), onnxruntime (MIT), pedalboard (GPL-3.0) and ffmpeg. None ships with the game.
-- The repository has no `package.json`, no build step and no npm dependency.
+- Node tooling is checked in as `package.json`: one script, `archil:check`, and one dependency, `disk` 1.8.0, for an Archil disk that keeps files beyond a run. Neither is needed to build or play the game, which has no build step.
 
 ## Contributors
 
