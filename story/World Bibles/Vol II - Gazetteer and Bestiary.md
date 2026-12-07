@@ -354,7 +354,7 @@ Polyglot, rhythmic, profane, shanty-inflected. Greeting: *"What's she singing?"*
 ### Settlements
 
 **WHISPER-GROVE** *(capital, pop. ~74,000 Unstrung)*
-Sunken marble plazas, lilac mist, a kilometre-high spire of fused wood and crystal. No government since 416. No economy. Looting crews come monthly and have learned not to speak.
+Sunken marble plazas, lilac mist, a kilometre-high spire of fused wood and crystal (the Weeping Canopy), round whose foot the city stands at the heart of the Woods. The Weeping Plaza, the civic heart, is a square of white marble a mile on a side laid round the Canopy's roots (ruled 7 Dec 2026). No government since 416. No economy. Looting crews come monthly and have learned not to speak.
 - **The Catalogue Plaza** — where Sable sits with the Bound Ledger. Vignette's setting.
 - **The Loop Quarters** — residential. People are *in their homes*. Doors are open. Meals are on tables, three years old.
 - **The Cordon** — Synod containment. "Restorative administration." Four checkpoints, no one admitted, no one leaving because no one thinks to.
