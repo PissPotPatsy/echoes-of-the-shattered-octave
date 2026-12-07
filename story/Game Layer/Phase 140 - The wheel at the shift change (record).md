@@ -10,6 +10,8 @@ The owner asked to start P1.1 as Phase 140 at high effort, "with the wheel's mes
 
 `story/Game Layer/Phase 140 - The wheel at the shift change (design, for the builder).md`, 203 lines: the ruling (R26, 7:22 am: "decision 1 yes"), the books (MS 1713, 1741, 1767), the turn, the switch, the four checks, the build plan, the cut from P1.1, and the owner's questions.
 
+**Changed on 6 December 2026 (the owner's ruling):** the turn is now three slow turns over thirty seconds, eased from rest and to rest (`TURN_S = 30`, `TURNS = 3`), because one turn in 1.6 s was over before anyone could see it. The 1.6 s below is the turn as first built; `test/wheel140.test.js` now checks 80° five seconds in, and the hold and the window's edge at thirty seconds.
+
 In one paragraph: the wheel is the two quads of the `e78_sheave` at the quarry headframe's head (`js/eaves78.js` ll. 912-913). At each shift change it turns **a full turn** over 1.6 s — down at six, the code's own change (`js/life74-smallplaces.js` ll. 33-36), one way; up at the Listening Hour, the book's and the greet's (`TX.dayGreet`, `js/quarrywork127.js` l. 46), the other way, `[PROPOSED]`. It is **3D only**: the classic view never moves (R26; 127D l. 527). It is always its own small mesh, drawn in a new pass at order 25; the switch `GFX.wheel140` is on in the preset table (`js/presets.js` ll. 323-337), persisted by `PRESETS.keep`; its seam is not new (`QUARRYWORK127.fight()`, api l. 367, rule ll. 22-23; `GFX.quarryWork`; six from `G.tod` 0.25). 90° was rejected: a quarter turn would rest turned, and every rest frame after six would differ from main's until the up.
 
 ## 2. The guard fix (the two old hash tools)

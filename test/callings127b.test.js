@@ -71,6 +71,14 @@ ok('R1 is said when the Quarry-Hand takes the stroke', /pumpStarted/.test(src) &
 ok('the tail is unchallenged within 1.6 and straying runs the old rule beyond 2.5', /inPlace/.test(read('js/church55.js')) && /<= 1\.6/.test(read('js/church55.js')) && /Math\.hypot\([^)]*\) > 2\.5/.test(read('js/church55.js')) && /AUDIT54\.log\('gate'\)/.test(read('js/church55.js')) && !/Engine\.cam\.x = ROAD_X; Engine\.cam\.y = tail/.test(read('js/church55.js')));
 ok('the gate has one card with a third choice', /choices\.push\(third\)/.test(read('js/church55.js')) && !/card\(TX\.journal/.test(src));
 
+ok('the script tag carries a version, like every other', /js\/callings127b\.js\?v=\d+/.test(html));
+ok('the flags are brought back into range on load', (() => {
+  const X = loadBX('penitent'); const f = X.G.flags;
+  Object.assign(f, { p127_tail: '1', p127_stave: 7, p127_lid: true, p127_pump: -1, p127_relief: 2.5, p127_believed: 'x', p127_reliefT: 1e9 });
+  X.CALLINGS127B.sanitize();
+  return f.p127_tail === 1 && f.p127_stave === 0 && f.p127_lid === 1 && f.p127_pump === 0 && f.p127_relief === 0 && f.p127_believed === 0 && f.p127_reliefT === 90;
+})());
+ok('the sanitizer runs from a loadMap wrapper', /loadMap = function/.test(src) && /sanitize\(\)/.test(src));
 ok('the text is sixteen lines', lines.length === 16);
 ok('no forbidden names in the text', !lines.some((t) => /Archivist of the Veil|Dissonant Blade|Consecrated/i.test(t)));
 

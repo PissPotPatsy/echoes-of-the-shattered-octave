@@ -25,7 +25,7 @@ It registers in Phase 126's table as the other callings do (`CALLINGS126.registe
 
 **The column's tail place:** `tailPlace(head)` is the point a pace behind the last stave, `head − (the staging's last row + 1)`, read off `CHURCH55.COLUMN` (not a magic number). In `tickColumn`: while a Penitent who fell in is within **1.6** of it, the LOUD rule does not catch you ("unchallenged for a while"); stray beyond **2.5** and the place is lost (`p127_tail` 2); being heard also costs it. The camera is not moved by the scene; walking the column is the player's.
 
-**Not saved:** the tail's place. The flags are small integers (`p127_tail`, `p127_stave`, `p127_lid`, `p127_pump`, `p127_relief`, `p127_reliefT`, `p127_believed`), validated on load. No random numbers, never `Engine.render`, no clock moved from drawing code.
+**Not saved:** the tail's place. The flags are small integers (`p127_tail`, `p127_stave`, `p127_lid`, `p127_pump`, `p127_relief`, `p127_reliefT`, `p127_believed`), brought back into range on every load by `CALLINGS127B.sanitize` (added 6 Dec in the review; until then this line was not true). No random numbers, never `Engine.render`, no clock moved from drawing code.
 
 ## 2. The hooks, one line each
 
@@ -62,21 +62,17 @@ It reads the module as source, and now also **runs it in a bare `vm` context** (
 
 ## 5. The pictures, and the browser run
 
-Nine pictures from the real page (this workspace's build served on the chat's preview port):
+**Retaken on 6 December 2026** (the review of this phase): the first pictures were ten tall PNGs (864 × 1622, about 1 MB each) with black bars, not in the Cinematic preset. They were replaced by five landscape JPEGs (1280 × 800, quality 85) in the Cinematic preset and the 3D view, staged by `tools/dev/shots141.js` (`tools/dev/shots141.sh` runs each scene in a page of its own):
 
-- `screenshots/p141/141-gate-card.png` — the gate card at Dawnday sunrise with the third choice (**Fall in behind the fire, eyes down, as you did for eleven years**);
-- `screenshots/p141/141-sight.png` — the column walking south at a bearer's pace, the sight on: gold gorget dots on the choir, flames over the Flambeaux, the censer's light at the head. The camera is at the tail place (`head − 6.8`) facing south, looking into the ranks from behind;
-- `screenshots/p141/141-stave.png` — the stave answered: *A stave of glass-fire turns toward you… The stave turns back to the road.* (P7) with the sight still on the figures;
-- `screenshots/p141/141-rest.png` — the rest spared in town, with the note holding: *You have slept under the Pure Note in a dozen parishes. You sleep under it now.* (P8). Before the note holds and outside the town the line is not said at all;
-- `screenshots/p141/141-square.png` — the square's landing (P5, the design's line): *At the square you step out of the line and into the crowd before the herald unrolls the warrant. Nobody in red looks round. Old Harrow, at the gatehouse, saw you go by, and does not say anything at all.*;
-- `screenshots/p141/141-clerk-card.png` — the **Clerk's** C1 card on the Malting line, with *Relieve him on the line*, *Not today* and *Ask him about the line* (his talk);
-- `screenshots/p141/141-clerk-relief.png` — the card after choosing **Relieve him on the line**, with the journal line written (`p127_relief = 1`, the clerk's `away` true);
-- `screenshots/p141/141-board.png` — the Bell Yard's Renn board with **40,101** above the door, as the Clerk sees it;
-- `screenshots/p141/141-tapes.png` — the Cloister's nine collar ticks and the tenth collar with its holes, as the Clerk sees it.
+- `screenshots/p141/141-gate-card.jpg` — the gate card at Dawnday sunrise with the third choice (**Fall in behind the fire, eyes down, as you did for eleven years**);
+- `screenshots/p141/141-sight.jpg` — the column walking south, the sight on, from just behind the tail place (`CALLINGS127B.tailPlace(head)`), looking into the ranks from behind;
+- `screenshots/p141/141-clerk-card.jpg` — the **Clerk's** C1 card on the Malting line, with *Relieve him on the line*, *Not today* and *Ask him about the line*;
+- `screenshots/p141/141-board.jpg` — the Bell Yard's Renn board with **40,101** above the door, as the Clerk sees it. Taking it found a fault: the south row's boards (Renn, Aye, Imrie) stood at y 13.9, inside the wall's own cell, so in the 3D view the board and the Clerk's number were hidden. They now stand at 14.1, in Ashlane, as the north row's stand at 4.1 (`js/grove31.js`);
+- `screenshots/p141/141-oakhaven.jpg` — Oakhaven on Nullday afternoon, the town the calling lives in.
+
+The stave, the rest, the square and the relief's second card were not retaken; their lines are checked by the test and the hand-play checklist.
 
 The run was staged from the console on the committed build, with the service worker unregistered and its caches cleared first (the earlier tab had been serving a cached pre-fix build). The gate scene and the column are the game's own, but the camera was placed at the tail rather than walked there with the keys, and the act lines were called through the module at the point in play each belongs to (the gate card and the Clerk's card and choice were clicked on screen). The card, the relief and the marks are the real screens; nothing in the code was bypassed for them.
-
-`screenshots/p141/141-oakhaven.png` — Oakhaven on Nullday, from the earlier part of the phase: the town the calling lives in, not the sight.
 
 ## 6. What was run
 

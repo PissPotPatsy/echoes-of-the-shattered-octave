@@ -240,7 +240,7 @@ const GROVE31 = (function () {
       const [x, y, key, portal] = YARD_DOORS[k];
       if (portal) m.set(x, y, DOOR({ portal: { map: portal, x: 3.5, y: 5.0, dir: -PI / 2 }, label: key === 'wick' ? TX.wick : TX.renn }));
       else m.set(x, y, DOOR({ locked: '__never', lockMsg: TX.shut, label: TX.board }));
-      if (key) m.deco('sign', x + 1.15, y === 3 ? 4.1 : 13.9, { solid: false, scale: 0.55, radius: 0.15, label: TX.board, use: 'p31_board', board: key });
+      if (key) m.deco('sign', x + 1.15, y === 3 ? 4.1 : 14.1, { solid: false, scale: 0.55, radius: 0.15, label: TX.board, use: 'p31_board', board: key });   // the south row's board stands in Ashlane, outside the wall's cell (6 Dec 2026)
     }
     // the Bell Yard: dry lamps, the window-box, the sweeper, the woman at the window
     for (const x of [6.5, 12.5, 18.5, 24.5, 29.5]) m.deco('lamp', x, 7.5, { radius: 0.12, scale: 0.85, glow: 0, drylamp: true, label: TX.lamp });
