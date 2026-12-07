@@ -74,7 +74,7 @@ const P12CONSEQ = (function () {
     bettDoor: S('"I keep the door."'),
     bettDead: S('"I sing the dead down."'),
     bettNot: S('"Not any more."'),
-    bettDoorThere: S('"So you do. You were at Ruth\'s on Nullday. A good Narrow cry is a door too, and you held it open."'),
+    bettDoorThere: S('"So you do. You were in Ruth\'s doorway on Nullday. A good Narrow cry is a door too, and you stood in it."'),
     bettDoorAway: S('"Then you know a good Narrow cry is a door too. Ruth Madder\'s girl came through one on Nullday."'),
     bettDeadAns: S('"Then you know why I hum badly," she says. "It\'s the only way I can do it at all."'),
     bettNotAns: S('She looks at you a while longer, and lets it lie.'),

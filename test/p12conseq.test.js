@@ -99,7 +99,7 @@ check(base === '' || base === null, 'js/thread70.js and js/epilogue.js are untou
       G.flags.p12_amb = 7; talk(vane); o.weigh = H.log().join(' | '); H.close(); talk(vane); o.weigh2 = H.log().filter((t) => /Weighing/.test(t)).length; H.close();
       // Bettany: the Cantor's breath, and whether you were at the birth
       H.go('oakhaven', 51.5, 18.6); const bett = H.ent('oakhaven', (e) => e.id === 'bettany');
-      H.cls('cantor'); G.flags.p13_birth = 2; G.flags.p12_amb = 15; talk(bett); o.bett = { title: H.title(), body: H.body() }; H.click(0); o.bettAns = H.body(); H.close();
+      H.cls('cantor'); G.flags.p13_birth = 1; G.flags.p12_amb = 15; talk(bett); o.bett = { title: H.title(), body: H.body() }; H.click(0); o.bettAns = H.body(); H.close();
       talk(bett); o.bettAgain = H.shown(); H.close();
       // Tobiah: the Quarry-Hand's branch of his book
       H.cls('quarry'); G.flags.p57_book = 0; TOBIAH57.book(null); o.tob = { body: H.body(), btns: H.btns() }; H.click(1); o.tobAns = { body: H.body(), book: G.flags.p57_book, bit: G.flags.p12_npc & 8 }; H.close();
@@ -118,7 +118,7 @@ check(base === '' || base === null, 'js/thread70.js and js/epilogue.js are untou
       'a Corsair: Vane sees the count, names Last Rites and Second Opinion, then his own talk');
     check(!n.vaneAgain.card && n.vaneAgain.state === 'dialogue', 'Vane\'s notice is once');
     check(/Weighing at Fortis was last month/.test(n.weigh) && n.weigh2 === 0, 'Vane\'s Weighing line comes once, after his greeting');
-    check(n.bett.title === 'Old Bettany' && /breathe like a Cantor/.test(n.bett.body) && /You were at Ruth's on Nullday/.test(n.bettAns) && !n.bettAgain, 'a Cantor: Bettany hears the breath, remembers you at the Madder birth, once');
+    check(n.bett.title === 'Old Bettany' && /breathe like a Cantor/.test(n.bett.body) && /You were in Ruth's doorway on Nullday/.test(n.bettAns) && !n.bettAgain, 'a Cantor: Bettany hears the breath, remembers you at the Madder birth, once');
     check(/You cut stone/.test(n.tob.body) && n.tob.btns.join() === '"Yes.","Once."' && n.tobAns.book === 6 && n.tobAns.bit === 8 && /does not ask you to sign it/.test(n.tobAns.body) && !n.tobBlade.some((b) => /Once/.test(b)),
       'a Quarry-Hand: Tobiah sees the hands (p57_book 6); the Glass-Hand\'s branch is untouched');
     check(/You carried for the Flambeaux/.test(n.well.body) && /I have held it/.test(n.well.body) && n.well.btns.length === 3 && n.wellAns.pen === 2 && n.wellAns.bit === 1 && /mercy of it/.test(n.wellAns.body),

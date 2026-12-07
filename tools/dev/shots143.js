@@ -1,4 +1,4 @@
-// P1.3's pictures (6 Dec 2026), Cinematic, 1280 x 800: the Madders' door card, Here she comes, A good Narrow cry.
+// P1.3's pictures (6-7 Dec 2026), Cinematic, 1280 x 800: the Madders' door card, In the doorway, A good Narrow cry.
 //   PREVIEW_URL=http://127.0.0.1:4232 tools/dev/browser.sh node tools/dev/shots143.js screenshots/p143
 // (the third picture of the door alone is a dusk wall, kept out of the README)
 'use strict';
@@ -27,8 +27,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/no
   await page.screenshot({ path: process.argv[2] + '/143-door.jpg', type: 'jpeg', quality: 85, clip: await gameBox() });
   await page.evaluate(() => { Engine.cam.x = 7.0; Engine.cam.y = 29.5; checkTriggers(); });
   await page.screenshot({ path: process.argv[2] + '/143-door-card.jpg', type: 'jpeg', quality: 85, clip: await gameBox() });
-  await page.evaluate(() => { document.querySelector('#event-panel button[data-i="0"]').click(); P13MADDER.finish(0.8); });
-  await page.screenshot({ path: process.argv[2] + '/143-here-she-comes.jpg', type: 'jpeg', quality: 85, clip: await gameBox() });
+  await page.evaluate(() => { document.querySelector('#event-panel button[data-i="0"]').click(); });
+  await page.screenshot({ path: process.argv[2] + '/143-doorway.jpg', type: 'jpeg', quality: 85, clip: await gameBox() });
   await page.evaluate(() => { document.querySelector('#event-panel button[data-i="0"]').click(); });
   await page.screenshot({ path: process.argv[2] + '/143-narrow-cry.jpg', type: 'jpeg', quality: 85, clip: await gameBox() });
   await browser.close();
