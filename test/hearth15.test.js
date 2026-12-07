@@ -253,7 +253,7 @@ const btnsInside = (page) => page.evaluate(() => {
     });
     assert.deepEqual(where.fails, [], 'sites: ' + where.fails);
 
-    await page.evaluate(() => { window.__msgs = []; window.__rmsg = msg; msg = (t) => window.__msgs.push(String(t)); const cf = G.map.entities.find((e) => e.use === 'campfire'); useDeco(cf); });
+    await page.evaluate(() => { window.__msgs = []; window.__rmsg = msg; msg = (t) => window.__msgs.push(String(t)); G.flags.p12_listen = 1; G.flags.p12_echo = 1; /* P1.2's Listen and Echo cards come first at this fire (js/p12conseq.js) */ const cf = G.map.entities.find((e) => e.use === 'campfire'); useDeco(cf); });
     const ev1 = await page.evaluate(() => ({ title: document.querySelector('#event-panel h2').textContent, btns: Array.from(document.querySelectorAll('#event-panel button')).map((b) => b.textContent) }));
     assert.equal(ev1.title, 'The camp fire'); assert.deepEqual(ev1.btns, ['Sit by the fire for a while.', 'Cook something.', 'Step back.']);
     await page.locator('#event-panel button', { hasText: 'Cook something.' }).click();

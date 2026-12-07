@@ -1474,7 +1474,7 @@ function interact() {
   if (w) msg(wallLabel(w.cell), '', 1800);
 }
 function decoLabel(e) { return e.label || ({ oak: 'An iron-bark oak. When the wind moves it, it rings like bronze.', lamp: 'A hush-lamp. Its reed-whistle never lets the street go silent.', crates: 'Crates, iron-banded.', bones: 'Bones, and a torn cloth. A hound\'s bed: no sound carries here.', pump: 'A steam pump. Hollows work these.', bed: 'A straw bed.', table: 'A table.', shelf: 'Shelves of ledgers and jars.', hearth: 'A hearth, kept low.', chair: 'A chair with a sap-mark chalked on it.', sign: 'A signpost. The boards have been scraped blank.', grate: 'The tannery culvert. Beyond it, the Hedge. At the dead hour, it speaks.', lever: 'A sluice lever. It is chained.', bore: 'The bore.', cores: 'Crates of glass cores.', burlsick: 'One of the burl-sick. Roots in the skin. They do not see you.' })[e.sprite] || 'Something.'; }
-function wallLabel(cell) { return ({ t_hedge: 'The Hedge. Three men deep of thorn and packed wool.', t_glassrock: 'Rock veined with green-gold glass. It is faintly warm, and it hums.', t_marble: 'Old marble.', t_greymarble: 'Drowned marble, grey-white, furred with lilac lichen to the waterline.', t_catacomb: 'Burial niches, five deep. Somebody has strung lilac thread across the skulls.', t_mausoleum: 'Violet marble, carved with staves of music from floor to vault. Put your ear to it and it hums.', t_deepwood: 'Silver willow, trunk against trunk, too thick to pass. The fronds move when nothing else does.', t_brass: 'Riveted brass. Verdigris.', t_house: 'Plaster and oak timber.', t_wood: 'Old planks.', t_stone: 'Cold stone.', t_door: 'A door.' })[cell.tex] || 'A wall.'; }
+function wallLabel(cell) { return ({ t_hedge: 'The Hedge. Three men deep of thorn and packed wool.', t_glassrock: 'Rock veined with green-gold glass. It is faintly warm, and it hums.', t_marble: 'Old marble.', t_greymarble: 'Drowned marble, grey-white, furred with lilac lichen to the waterline.', t_catacomb: 'Burial niches, five deep. Somebody has strung lilac thread across the skulls.', t_mausoleum: 'Violet marble, carved with staves of music from floor to vault. Put your ear to it and it hums.', t_deepwood: 'Silver willow, trunk against trunk, too thick to pass. The fronds move when nothing else does.', t_brass: 'Riveted brass. Verdigris.', t_house: 'Plaster and oak timber.', t_wood: 'Old planks.', t_stone: 'Cold stone.', t_door: 'A door.', p12_canopy_tex: 'The Weeping Canopy. Fused wood and crystal, grown into the forest and not built on it, a kilometre high. The grain goes up out of the light; the top is a point in it, too small to see.' })[cell.tex] || 'A wall.'; }
 function pickUp(e, theftConfirmed = false) {
   if (e.dead || e.hidden) return;
   if (e.owner && lawActive() && !ITEMS[e.item].key && !theftConfirmed) { confirmTheft(e); return; }
@@ -1895,16 +1895,23 @@ function renderCharacter() {
   <p class="muted">Kills ${p.kills} · Names kept ${G.ledger.length} · ${p.gold} sovereigns<br>Oakhaven bounty ${crimeState().bounty} · Assaults ${crimeState().assaults} · Escapes ${crimeState().escapes}<br>Jail served ${crimeState().jailHours} hours${crimeState().custody ? ' · In custody' : ''}${crimeState().evidence ? ' · Gear held in watch-house evidence' : ''}</p></div></div>`, 'char');
   $('#x').onclick = () => { closeModal(); G.state = 'play'; };
 }
+function p12Date(d) {   // P1.2: a real date for the ledger and the logbook; the weekday if js/p12conseq.js is off or absent
+  d = d | 0; const old = DAYS[((d % 8) + 8) % 8] || DAYS[0];
+  try { if (typeof P12CONSEQ !== 'undefined') return P12CONSEQ.date(d) || old; } catch (e) { /* the weekday */ }
+  return old;
+}
 function renderLog() {
   const main = G.journal.filter(j => j.cat === 'main'), side = G.journal.filter(j => j.cat === 'side');
   // journal text is plain prose: strip angle brackets here too, not only when a save is loaded
-  const fmt = (j) => `<p><span class="muted">${DAYS[(j.day | 0) % 8] || DAYS[0]} —</span> ${String(j.text == null ? '' : j.text).replace(/[<>]/g, '')}</p>`;
-  openModal(`<h2>Logbook</h2><button class="dfbtn small close" id="x">Close</button><p class="muted">${DAYS[G.day % 8]}, autumn, 419 SR · ${timeName()}</p><h3>The Rite</h3>${main.map(fmt).join('')}<h3>Other matters</h3>${side.map(fmt).join('') || '<p class="muted">Nothing yet.</p>'}`, 'log');
+  // P1.2: real dates (js/p12conseq.js; with it off or absent, the weekday as before) and the count to Hearthday
+  const fmt = (j) => `<p><span class="muted">${p12Date(j.day | 0)} —</span> ${String(j.text == null ? '' : j.text).replace(/[<>]/g, '')}</p>`;
+  const p12On = typeof P12CONSEQ !== 'undefined' && !P12CONSEQ.off(), count = p12On ? P12CONSEQ.daysLine() : '';
+  openModal(`<h2>Logbook</h2><button class="dfbtn small close" id="x">Close</button><p class="muted">${p12Date(G.day)}${p12On ? '' : ', autumn'}, 419 SR · ${timeName()}${count ? ` · <span>${count}</span>` : ''}</p><h3>The Rite</h3>${main.map(fmt).join('')}<h3>Other matters</h3>${side.map(fmt).join('') || '<p class="muted">Nothing yet.</p>'}`, 'log');
   $('#x').onclick = () => { closeModal(); G.state = 'play'; };
 }
 function renderLedger() {
   openModal(`<h2>The Ledger</h2><button class="dfbtn small close" id="x">Close</button><p class="muted">Every Carillon Legionnaire dies saying a name. Whoever keeps the list, keeps them.</p>
-  <table>${G.ledger.map((l, i) => `<tr><td class="n">Entry ${i + 1}</td><td>${l.name}</td><td class="muted">${l.where}, ${DAYS[l.day % 8]}</td></tr>`).join('') || '<tr><td class="muted">No entries. You have not yet been close enough to a bell when it stopped.</td></tr>'}</table>`, 'ledger');
+  <table>${G.ledger.map((l, i) => `<tr><td class="n">Entry ${i + 1}</td><td>${l.name}</td><td class="muted">${l.where}, ${p12Date(l.day | 0)}</td></tr>`).join('') || '<tr><td class="muted">No entries. You have not yet been close enough to a bell when it stopped.</td></tr>'}</table>`, 'ledger');
   $('#x').onclick = () => { closeModal(); G.state = 'play'; };
 }
 function renderSongs() {

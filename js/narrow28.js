@@ -127,6 +127,20 @@ const NARROW28 = (function () {
       journal: S('Bettany taught me the tending note the way she hums a birth through a clay jar: mostly breath, the voice riding on it.'),
       curve: [[0, 174], [5, 174]], width: 70, duration: 5,
     },
+    // P1.3 (6 Dec 2026): Ilse Brennan teaches the tending breath once her lost books are home, by slate, hands and breath
+    // (Book Four Part One ch. 4; Vol V). The key is her keeper's id, so the button appears in her dialogue. [PROPOSED: the
+    // lines; free, and as many tries as it takes.] With P13MADDER switched off her quest grants the song as it always did.
+    lib_ilse: {
+      song: 'tending', price: 0,
+      gate: (f) => !!f.libq_ilse_done && !(typeof P13MADDER !== 'undefined' && P13MADDER.enabled && !P13MADDER.enabled()),
+      title: S('The tending breath'),
+      hint: S('Four counts in, a long fall out. Let the note sit where her hands are.'),
+      offer: S('She takes your hands, turns them palm up, and breathes on them: four counts in, a long fall out. Then again, slower, until you are breathing with her. She writes: "Trees hear breath before voice. So do children."'),
+      done: S('She writes: "There. Your hands knew before your ears. Use it low."'),
+      fail: S('She writes: "Again. Lower. Slower. The breath first."'),
+      journal: S('Ilse Brennan taught me the tending breath without a voice: four counts in, a long fall out, her hands and her slate. It is the same note Bettany sells.'),
+      curve: [[0, 174], [5, 174]], width: 70, duration: 5,
+    },
     tobin: {
       song: 'fifth', price: 0, gate: (f) => !!f.p6t_page_2,
       title: S('The falling fifth'),

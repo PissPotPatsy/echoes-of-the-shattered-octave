@@ -1074,7 +1074,8 @@ Object.assign(ENEMIES, {
 NPCS.mourner = {
   name: 'A Hollow mourner', sprite: 'mourner', portrait: 'townswoman', tier: 'low',
   greet: { polite: '"...lilies for the Cantor... lilies..."', normal: '"...we\'re late... the bell hasn\'t gone..."', blunt: 'She walks past you with her lilies.' }, topics: {},
-  quest: (g) => ({ text: g.flags.bell_rung ? 'She is kneeling at a grave with her lilies laid out on it in a careful row, and she is not walking any more. "...there," she says, to no one. "...there now."' : 'A Hollow in a black veil, carrying a bunch of pale lilies that glow faintly. She walks from the yard to the Mausoleum door and back, and back, waiting for something. "...the bell hasn\'t gone..." she says. "...we can\'t start till the bell..."' }),
+  // P1.2: once answered at the Mausoleum door (js/p12conseq.js, p12_res), her line remembers what you said, until the bell
+  quest: (g) => ({ text: (!g.flags.bell_rung && typeof P12CONSEQ !== 'undefined' && P12CONSEQ.mournerAfter()) || (g.flags.bell_rung ? 'She is kneeling at a grave with her lilies laid out on it in a careful row, and she is not walking any more. "...there," she says, to no one. "...there now."' : 'A Hollow in a black veil, carrying a bunch of pale lilies that glow faintly. She walks from the yard to the Mausoleum door and back, and back, waiting for something. "...the bell hasn\'t gone..." she says. "...we can\'t start till the bell..."') }),
 };
 TOPICS['Vesper'] = { low: 'Never heard the name.', high: 'The first mate of the Wave-Cutter, in 414. She went into a tonal trench with the tow. Captain Vane held the axe for ten heartbeats before he cut the hawser. Forty-eight men lived.' };
 TOPIC_KEYS.push('Vesper');

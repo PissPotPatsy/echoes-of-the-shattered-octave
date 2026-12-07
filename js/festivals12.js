@@ -722,6 +722,7 @@ const FESTIVALS12 = (function () {
           if (e && e.use === 'p12f_ritenotice') { showEvent(TX.rite.noticeTitle, TX.rite.noticeBody, [{ t: TX.rite.noticeBtn, f: null }]); return; }
           if (e && e.use === 'p12f_stand') { say(e.label, '', 4500); return; }
           if (e && e.use === 'p12f_basket') { if (lanternNight()) openLanterns(); return; }
+          if (e && e.use === 'p12_canopy' && canopyNight()) { openLanterns('canopy'); return; }
           if (e && e.use === 'fish_spot' && eelNight() && phase() !== 'rite') { quietFish(e); return; }
         } catch (err) { warnOnce('use', err); }
         return _use.apply(this, arguments);
@@ -1020,25 +1021,35 @@ const FESTIVALS12 = (function () {
     return e;
   }
   const lanternUi = { open: false };
-  function openLanterns() {
-    if (lanternUi.open || !hasG() || !G.player || !lanternNight()) return null;
-    if (G.mapId !== 'whispergrove' || Math.hypot(Engine.cam.x - 22.0, Engine.cam.y - 40.6) > 3.2) { say(TX.grove.far, '', 3000); return null; }
+  // P1.2 (6 Dec 2026): the same panel, in a second mode, lights candles at the foot of the Weeping Canopy on Canopy night
+  // (js/p12conseq.js owns their state: the 14-bit mask p12_canopy_lit). The Drowned Lanterns' mode is as it was.
+  const canopyNight = () => cfg.on && hasG() && !!flags().part3 && typeof P12CONSEQ !== 'undefined' && !P12CONSEQ.off() &&
+    typeof CALENDAR11 !== 'undefined' && CALENDAR11.isCanopy(dayNow()) && todNow() >= B.NIGHT_FROM;
+  function openLanterns(mode) {
+    const canopy = mode === 'canopy';
+    if (lanternUi.open || !hasG() || !G.player || !(canopy ? canopyNight() : lanternNight())) return null;
+    const near = canopy ? P12CONSEQ.SHELF : [22.0, 40.6];
+    if (G.mapId !== 'whispergrove' || Math.hypot(Engine.cam.x - near[0], Engine.cam.y - near[1]) > 3.2) { say(canopy ? P12CONSEQ.TX.canopy.far : TX.grove.far, '', 3000); return null; }
+    if (canopy) { try { P12CONSEQ.rebuildCanopy(); } catch (e) { warnOnce('canopy', e); } }
     lanternUi.open = true; G.state = 'panel';
-    const T = TX.grove;
+    const T = canopy ? Object.assign({ intro: CALENDAR11.CANOPY.grove[0] }, P12CONSEQ.TX.canopy) : TX.grove;
     openModal(`<h2></h2><div class="f12"><p class="f12-say" id="f12-intro"></p><h3 class="f12-h" id="f12-h"></h3>
       <div class="f12-list" id="f12-list" role="listbox"></div>
       <div class="btns"><button class="dfbtn small" id="f12-stop" type="button"></button></div><p class="muted f12-keys" id="f12-keys"></p></div>`, 'p12f_lanterns');
     const token = G.panelToken, q = (id) => document.getElementById(id);
     document.querySelector('#modal-panel h2').textContent = T.title;
     q('f12-intro').textContent = T.intro; q('f12-h').textContent = T.names; q('f12-keys').textContent = T.keys; q('f12-stop').textContent = T.stop;
-    const list = q('f12-list'), names = lanternNames(), rows = [];
-    const addRow = (label, name) => {
+    const list = q('f12-list'), names = canopy ? P12CONSEQ.canopyNames() : lanternNames(), rows = [];
+    const addRow = (label, name, slot) => {
       const b = el('button', { class: 'dfbtn f12-row', type: 'button', role: 'option' }); b.textContent = label;     // save-derived text only ever goes in through textContent
-      b.addEventListener('click', () => { setLantern(name); refresh(); });
+      const lit = () => canopy && slot !== null && !!(Number(flags().p12_canopy_lit) & (1 << slot));
+      if (lit()) b.classList.add('dear');
+      b.addEventListener('click', () => { if (canopy) { P12CONSEQ.setCandle(slot, name); if (lit()) b.classList.add('dear'); } else setLantern(name); refresh(); });
       list.appendChild(b); rows.push(b);
     };
-    for (const n of names) addRow(n, n);
-    addRow(T.generic, null);
+    if (canopy) for (const r of names) addRow(r.name, r.name, r.i);
+    else for (const n of names) addRow(n, n, null);
+    addRow(T.generic, null, null);
     let sel = 0;
     function refresh() { rows.forEach((b, i) => { b.classList.toggle('sel', i === sel); b.setAttribute('aria-selected', i === sel ? 'true' : 'false'); }); if (rows[sel]) rows[sel].scrollIntoView({ block: 'nearest' }); }
     function close() { window.removeEventListener('keydown', onKey, true); cancelAnimationFrame(raf); lanternUi.open = false; if (G.panelToken === token && G.openPanel === 'p12f_lanterns') closeModal(); if (G.state === 'panel' && !G.openPanel) G.state = 'play'; G.keys = {}; }
@@ -1224,7 +1235,7 @@ const FESTIVALS12 = (function () {
 
   return {
     cfg, saveCfg, B, TX, TEXTS: LIST, FLAGS, FIELD, SONG, NAMED, ITEM_DEFS, NPC_DEFS,
-    phaseOf, phase, isDeadHour, isEelNight, isLanternNight, eelNight, lanternNight, crewOn, riteOn, questOpen, cutDone,
+    phaseOf, phase, isDeadHour, isEelNight, isLanternNight, eelNight, lanternNight, canopyNight, crewOn, riteOn, questOpen, cutDone,
     ensureMap, syncCurrent, removeAll, specsFor, sayEntry, folkLine, sanitizeFlags, fint, fset,
     newCut, openCut, onCutResult, finishCut, get cutUi() { return cutUi; },
     quietFish, tickFish, tickEelWarn, haul, state, eat, hangFigure, harrowQuest, dunnaQuest,

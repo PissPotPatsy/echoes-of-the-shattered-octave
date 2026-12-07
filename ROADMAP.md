@@ -83,19 +83,11 @@ This document tracks the full evolution of **Echoes of the Shattered Octave — 
 
 Seven are ticked here; four more were finished and removed with the stale "next:" lines below: the Pilgrim Chain and the Altar (Phase 95), the White Mile (Phase 97), the Souls rules (Phase 91) and the layouts (Phase 90). Their citations are in the phase record, §4. The fifth stale line, under Phase 88, was **not** finished: its pack weight and wear, and the far land, are placed with the plan's P4.6, which builds them.
 
-**Open, and the stage that closes it (24).**
+**Open, and the stage that closes it (16).**
 
 | Open box | Stage |
 |---|---|
 | later parts of the Rift: the seven smaller places, then the Middle Country | P4.4, then P4.5 |
-| the Madder birth on day 0 (Hold the Pitch) | P1.3 |
-| Ilse Brennan as the voiceless song-teacher | P1.3 (her portrait stays the borrowed picture; that is the owner's art) |
-| NPCs notice your calling (Vosk, Ignatius, Vane, Bettany, Tobiah) | P1.2 |
-| pay the ledger off (names on the deck-beam, candles at Canopy, real dates) | P1.2 |
-| an Echo card if you answered the Hedge | P1.2 |
-| a "Listen" verb for the glassed calling | P1.2 |
-| let the nine days count (Rootday, Dawnday, missable) | P1.2 |
-| dialect and feast talk, and the residue encounter answered by tone | P1.2 |
 | recurring voices you cannot see; hounds round the camp fire | P1.4 |
 | the Pure Note drone from `rite_ready`; the famine graves | P1.4 |
 | saves from earlier builds still load | P5.1 |
@@ -527,16 +519,16 @@ Gate: each joins a map that is already reachable, keeps the Hedge rule, closes c
 ### R6 — Lore and quests, chosen by playtest
 Gate: owner picks from this list after the R1–R4 playtest; nothing here is required to sell.
 - [x] **Book One's 24 unused epigraphs placed as documents in the world.** For example: the Grafting Office handbook, K. Vance on calibration, Catalogue Circular 12, the crates' bill of lading, the Warrant of Purification, the Rubric of the Rite. Done (10 Nov, js/epigraphs73.js): nineteen papers in the held-document reader, word for word with the book's attributions, each gated to its chapter. Five were already in the game word for word and are not placed again (ch. 1 the rhyme, ch. 3 the Grafting Office handbook and ch. 7 the Warrant's line in the library, ch. 15 the Veil's rules, ch. 22 Quist). Placements and gates are [PROPOSED] (`story/Game Layer/Phase 73 - The Epigraphs - New In-Game Text.md`).
-- [ ] **The Madder birth on day 0,** using Hold the Pitch.
-- [ ] **Ilse Brennan** as the voiceless song-teacher. (Lissa Merrow is in the Hollow since R5a.)
-- [ ] **NPCs notice your calling:** Vosk, Ignatius, Vane, Bettany, Tobiah.
-- [ ] **Pay the ledger off:** names on the Kestrel's deck-beam, candles at Canopy, real dates in ledger rows.
-- [ ] **An Echo card if you answered the Hedge.** Hew Callan remembers. Vane's long gun and his pistols.
-- [ ] **A "Listen" verb for the glassed calling.** "Who holds the line tonight?" at the Part Four camp.
-- [ ] **Let the nine days count.** The Grafters on Rootday and the Church on Dawnday, missable without failing anything.
+- [x] **The Madder birth on day 0,** using Hold the Pitch. (P1.3, 6 Dec: `js/p13madder.js`)
+- [x] **Ilse Brennan** as the voiceless song-teacher. (P1.3, 6 Dec: her lesson in `js/narrow28.js`; her voice line corrected) (Lissa Merrow is in the Hollow since R5a.)
+- [x] **NPCs notice your calling:** Vosk, Ignatius, Vane, Bettany, Tobiah. (P1.2, 6 Dec: `js/p12conseq.js`; Vosk was Phase 126's)
+- [x] **Pay the ledger off:** names on the Kestrel's deck-beam, candles at Canopy, real dates in ledger rows. (P1.2, 6 Dec: the beam was Phase 50's; the Weeping Canopy, a kilometre high, and its candle shelf; real dates)
+- [x] **An Echo card if you answered the Hedge.** (P1.2, 6 Dec: at the first Deep Woods campfire, Echo I's own line. Corrected: "Hew Callan remembers" was a line in no book and is cut; Vane's long gun is his own and goes over the side at the slag-pit, Phase 56; his pistols are named in his notice.)
+- [x] **A "Listen" verb for the glassed calling.** "Who holds the line tonight?" at the Part Four camp. (P1.2, 6 Dec)
+- [x] **Let the nine days count.** The Grafters on Rootday and the Church on Dawnday, missable without failing anything. (P1.2, 6 Dec: the logbook counts down to Hearthday; the days themselves were Phases 55 and 67)
 - [ ] **Recurring voices you can't see,** a gentle version on by default. Hounds circling the camp fire.
 - [ ] **The Pure Note drone from `rite_ready`.** Famine graves.
-- [ ] **Dialect and feast talk:** off-reed, growing, Candlefast, rumours of the Weighing. One residue encounter answered by tone.
+- [x] **Dialect and feast talk:** off-reed, growing, Candlefast, rumours of the Weighing. One residue encounter answered by tone. (P1.2, 6 Dec: four lines once each, and a Hollow mourner at the Mausoleum door)
 
 ### R7 — Release preparation
 Gate: the owner signs off.
