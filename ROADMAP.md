@@ -83,13 +83,11 @@ This document tracks the full evolution of **Echoes of the Shattered Octave — 
 
 Seven are ticked here; four more were finished and removed with the stale "next:" lines below: the Pilgrim Chain and the Altar (Phase 95), the White Mile (Phase 97), the Souls rules (Phase 91) and the layouts (Phase 90). Their citations are in the phase record, §4. The fifth stale line, under Phase 88, was **not** finished: its pack weight and wear, and the far land, are placed with the plan's P4.6, which builds them.
 
-**Open, and the stage that closes it (24).**
+**Open, and the stage that closes it (22).**
 
 | Open box | Stage |
 |---|---|
 | later parts of the Rift: the seven smaller places, then the Middle Country | P4.4, then P4.5 |
-| the Madder birth on day 0 (Hold the Pitch) | P1.3 |
-| Ilse Brennan as the voiceless song-teacher | P1.3 (her portrait stays the borrowed picture; that is the owner's art) |
 | NPCs notice your calling (Vosk, Ignatius, Vane, Bettany, Tobiah) | P1.2 |
 | pay the ledger off (names on the deck-beam, candles at Canopy, real dates) | P1.2 |
 | an Echo card if you answered the Hedge | P1.2 |
@@ -527,8 +525,8 @@ Gate: each joins a map that is already reachable, keeps the Hedge rule, closes c
 ### R6 — Lore and quests, chosen by playtest
 Gate: owner picks from this list after the R1–R4 playtest; nothing here is required to sell.
 - [x] **Book One's 24 unused epigraphs placed as documents in the world.** For example: the Grafting Office handbook, K. Vance on calibration, Catalogue Circular 12, the crates' bill of lading, the Warrant of Purification, the Rubric of the Rite. Done (10 Nov, js/epigraphs73.js): nineteen papers in the held-document reader, word for word with the book's attributions, each gated to its chapter. Five were already in the game word for word and are not placed again (ch. 1 the rhyme, ch. 3 the Grafting Office handbook and ch. 7 the Warrant's line in the library, ch. 15 the Veil's rules, ch. 22 Quist). Placements and gates are [PROPOSED] (`story/Game Layer/Phase 73 - The Epigraphs - New In-Game Text.md`).
-- [ ] **The Madder birth on day 0,** using Hold the Pitch.
-- [ ] **Ilse Brennan** as the voiceless song-teacher. (Lissa Merrow is in the Hollow since R5a.)
+- [x] **The Madder birth on day 0,** using Hold the Pitch. (P1.3, 6 Dec: `js/p13madder.js`)
+- [x] **Ilse Brennan** as the voiceless song-teacher. (P1.3, 6 Dec: her lesson in `js/narrow28.js`; her voice line corrected) (Lissa Merrow is in the Hollow since R5a.)
 - [ ] **NPCs notice your calling:** Vosk, Ignatius, Vane, Bettany, Tobiah.
 - [ ] **Pay the ledger off:** names on the Kestrel's deck-beam, candles at Canopy, real dates in ledger rows.
 - [ ] **An Echo card if you answered the Hedge.** Hew Callan remembers. Vane's long gun and his pistols.

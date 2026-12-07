@@ -463,6 +463,11 @@ const ok = (m) => console.log('PASS ' + m);
       G.noise = 8; G.song.t = 0; G.attack.t = 0; castSong('murmur'); out.loud = { flags: __h.flagsP9(), msg: document.querySelector('#msgs').textContent };
       // far from any skep nothing is told
       __h.go('oakhaven', 40.5, 40.5, 0); G.noise = 1; G.song.t = 0; castSong('murmur'); out.far = __h.flagsP9();
+      // P1.3: before the Madder birth the birth skep has nothing to hear (js/p13madder.js), and nothing is told
+      __h.go('oakhaven', 28.6, 35.9, -Math.PI / 2); G.noise = 1; const day0 = G.day; G.day = 0; G.flags.p13_birth = 0; useDeco(hv(1));
+      out.notYet = { state: G.state, flags: __h.flagsP9(), msg: document.querySelector('#msgs').textContent };
+      G.state = 'play'; G.song.t = 0; G.attack.t = 0; castSong('murmur'); out.notYetSong = __h.flagsP9();
+      G.flags.p13_birth = 1; G.day = day0; G.state = 'play';
       // E at the straw: the event offers murmuring
       __h.go('oakhaven', 28.6, 35.9, -Math.PI / 2); G.noise = 1; useDeco(hv(1)); out.ev = { state: G.state, title: document.querySelector('#event h2') && document.querySelector('#event h2').textContent, btns: [...document.querySelectorAll('#event button')].map(b => b.textContent) };
       document.querySelector('#event button[data-i="0"]').click(); out.after1 = __h.flagsP9(); out.msg1 = document.querySelector('#msgs').textContent; out.label1 = hv(1).label;
@@ -474,6 +479,7 @@ const ok = (m) => console.log('PASS ' + m);
       return out;
     });
     assert.equal(tell.label0, TX_label('skepUntold')); assert.deepEqual(tell.loud.flags, { p9q_bees: 1 }); assert(/Softer/.test(tell.loud.msg)); assert.deepEqual(tell.far, { p9q_bees: 1 });
+    assert.notEqual(tell.notYet.state, 'event'); assert.deepEqual(tell.notYet.flags, { p9q_bees: 1 }); assert(/has not come yet/.test(tell.notYet.msg), tell.notYet.msg); assert.deepEqual(tell.notYetSong, { p9q_bees: 1 });
     assert.equal(tell.ev.state, 'event'); assert.equal(tell.ev.title, 'The skep'); assert.deepEqual(tell.ev.btns, ['Murmur the news to them', 'Step back']);
     assert.deepEqual(tell.after1, { p9q_bees: 1, p9q_bees_told: 1 }); assert(/Madders/.test(tell.msg1)); assert.equal(tell.label1, TX_label('skepTold')); assert(/hums back, softly/.test(tell.again));
     assert.deepEqual(tell.after2, { p9q_bees: 1, p9q_bees_told: 3 }); assert.deepEqual(tell.after3, { p9q_bees: 2, p9q_bees_told: 7 }); assert(/All three skeps/.test(tell.j));
