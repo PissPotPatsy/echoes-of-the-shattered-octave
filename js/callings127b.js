@@ -15,7 +15,7 @@
 //    Flambeaux's glass-fire (both modules). No panel, no numbers on screen.
 //  THE ACTES: "Fall in behind the fire" at the gate (P2), the first stave answered in the Rite (P7), rest under
 //    the lid spared (P8), and a Quarry-Hand's shorter pump stroke (R1).
-//  Not saved: the tail's place; the flags are small integers, validated on load (p127_tail, p127_stave, p127_lid).
+//  Not saved: the tail's place; the flags are small integers, brought back into range on every load (sanitize()).
 //  No random numbers, never Engine.render, no clock moved from drawing code.
 // ============================================================
 'use strict';
@@ -294,6 +294,28 @@ const CALLINGS127B = (function () {
     F().p127_pump = 1; say(TX.pumpArm, '', 5000); return true;
   }
 
-  return { TX, TEXTS, boardAppend, clerkMarks, clerkTick, MARKS: { board: drawBoard, tapes: drawTapes }, targets, gateChoice, tailPlace, squareLanding, losePlace, reliefQuest, reliefDone, answerStave, lidSpared, restOnce, pumpMul, pumpStarted, RANK };
+  // ================================================================ the save
+  // The flags are small integers; a hand-edited or old save is brought back into range on every load (a value
+  // out of range reads as not yet done). p127_reliefT is the relief's seconds, 0..90.
+  const RANGE = { p127_tail: 2, p127_stave: 1, p127_lid: 1, p127_pump: 1, p127_j: 1, p127_relief: 3, p127_believed: 1 };
+  function sanitize() {
+    if (typeof G === 'undefined' || !G || !G.flags) return;
+    const f = G.flags;
+    for (const k of Object.keys(RANGE)) {
+      if (!(k in f)) continue;
+      const v = Number(f[k]);
+      f[k] = Number.isInteger(v) && v >= 0 && v <= RANGE[k] ? v : 0;
+    }
+    if ('p127_reliefT' in f) {
+      const t = Number(f.p127_reliefT);
+      f.p127_reliefT = Number.isFinite(t) ? Math.max(0, Math.min(90, t)) : 0;
+    }
+  }
+  if (typeof loadMap === 'function') {
+    const _l = loadMap;
+    loadMap = function () { const r = _l.apply(this, arguments); try { sanitize(); } catch (e) { warnOnce('sanitize', e); } return r; };
+  }
+
+  return { TX, TEXTS, sanitize, boardAppend, clerkMarks, clerkTick, MARKS: { board: drawBoard, tapes: drawTapes }, targets, gateChoice, tailPlace, squareLanding, losePlace, reliefQuest, reliefDone, answerStave, lidSpared, restOnce, pumpMul, pumpStarted, RANK };
 })();
 if (typeof window !== 'undefined') window.CALLINGS127B = CALLINGS127B;

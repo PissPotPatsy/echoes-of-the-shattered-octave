@@ -14,8 +14,10 @@
 //    every vertex eaves78 adds after the headframe; the wheel's place in the stream is main's too.)
 //
 //  THE TURN
-//    A full turn (360°) at each change, 1.6 s of the game's own clock (G.tod += dt / (90 * 24), js/game.js
-//    l. 2290): six (tod 0.25, js/life74-smallplaces.js ll. 33-36) and the Listening Hour (19:00, tod 19/24,
+//    Three slow turns (3 × 360°) at each change, over 30 s of the game's own clock (G.tod += dt / (90 * 24),
+//    js/game.js l. 2290), easing up from rest and easing down to it, as a winding engine lets a cage down or
+//    brings it up. The owner's ruling of 6 Dec 2026: the 1.6 s turn was over before anyone could see it. At
+//    six (tod 0.25, js/life74-smallplaces.js ll. 33-36) and the Listening Hour (19:00, tod 19/24,
 //    [PROPOSED]: the book's and js/quarrywork127.js l. 46's "up at the Listening Hour"). The angle is a pure
 //    function of G.tod while uninterrupted, so a loaded game, a slept hour or a pinned clock all agree, and the
 //    turn is invisible in a save. A fight holds it (and cancels it at the window's edge), which is the one state
@@ -26,7 +28,7 @@
 //    * GFX.quarryWork (js/quarrywork127.js ll. 51-58): with the quarry at work off there are no shifts, and
 //      the wheel does not turn.
 //    * QUARRYWORK127.fight() (its api, l. 367): a fight stands the shift down, and the wheel does not turn; one
-//      starting in the 1.6 s holds the wheel where it is, so it never rewinds through the turn.
+//      starting in the 30 s holds the wheel where it is, so it never rewinds through the turn.
 //    * G.tod: the clock. No new hour is invented.
 //
 //  THE SWITCH
@@ -44,7 +46,8 @@ const WHEEL140 = (function () {
   const FLAG = 'wheel140';
   const SIX = 6 / 24, LISTEN = 19 / 24;      // the engine's tod: hour / 24
   const SEC_PER_DAY = 90 * 24;               // js/game.js l. 2290
-  const TURN_S = 1.6;                        // design §3.2: done before a player can reach the headframe
+  const TURN_S = 30;                         // the owner's ruling, 6 Dec 2026: about thirty seconds of slow turns
+  const TURNS = 3;                           // whole turns, so the wheel ends where it began
   const TAU = Math.PI * 2;
   const VSTRIDE = 12;                        // js/r3d21.js's vertex: pos 3, uv 2, tex/mat/side 4, normal 3
   const QUAD_UV = [[0, 1], [1, 1], [1, 0], [0, 0]];   // as eaves78 appends them
@@ -63,7 +66,7 @@ const WHEEL140 = (function () {
 
   let range = null;      // { map, spec, v0, base } the wheel's eight vertices in the built merged mesh
   let lastAngle = 0;     // the angle the buffer currently holds, so a rest frame writes nothing
-  let held = false;      // a fight interrupted a turn: hold the pose until its 1.6 s window is out
+  let held = false;      // a fight interrupted a turn: hold the pose until its 30 s window is out
   let builtThis = false; // did this build put the wheel in? (a build without it invalidates the range)
   let lastOn = on();
 
@@ -103,8 +106,8 @@ const WHEEL140 = (function () {
     try { return typeof QUARRYWORK127 !== 'undefined' && !!QUARRYWORK127.fight && !!QUARRYWORK127.fight(); }
     catch (e) { return false; }
   }
-  // where the clock is in the turn, or null outside its 1.6 s window; the turn's angle is this phase times
-  // TAU, one way at six and the other at the Listening Hour. Both end at the window's edge, so nothing
+  // where the clock is in the turn, or null outside its 30 s window; the turn's angle is TURNS × TAU times
+  // this phase, eased (slow from rest, slow to rest), one way at six and the other at the Listening Hour. Both end at the window's edge, so nothing
   // accumulates over a day.
   function turnAt(tod) {
     const t = ((Number(tod) || 0) % 1 + 1) % 1;
@@ -119,7 +122,9 @@ const WHEEL140 = (function () {
   function angleAt(tod) {
     if (!on() || !shiftsOn() || fighting()) return 0;
     const w = turnAt(tod);
-    return w ? w.dir * TAU * w.phase : 0;
+    if (!w) return 0;
+    const p = w.phase, e = p * p * (3 - 2 * p);   // smoothstep: no lurch at either end
+    return w.dir * TAU * TURNS * e;
   }
   const angle = () => angleAt(typeof G !== 'undefined' ? G.tod : 0);
 
@@ -169,7 +174,7 @@ const WHEEL140 = (function () {
     const tod = (typeof G !== 'undefined' && typeof G.tod === 'number') ? G.tod : 0;
     let w = null;
     try { w = turnAt(tod); } catch (e) { warnOnce('phase', e); }
-    // A fight starting (or the quarry going quiet) in the middle of the 1.6 s holds the wheel where it is. It
+    // A fight starting (or the quarry going quiet) in the middle of the 30 s holds the wheel where it is. It
     // does not rewind at once, and it does not take the clock up again on release: it stays held until the
     // window is out, then returns to rest in one write. A forward jump on release would be a turn the shift
     // never made; a turn died at a fight should be cancelled, not resumed. (The design says the wheel does not
@@ -210,7 +215,7 @@ const WHEEL140 = (function () {
   }
   try { if (typeof GFX !== 'undefined' && GFX.onChange) GFX.onChange(syncSwitch); } catch (e) { warnOnce('change', e); }
 
-  return { on, append, spec, mesh: meshAt, hash: hashAt, angleAt, angle, frame, range: () => range };
+  return { TURN_S, TURNS, on, append, spec, mesh: meshAt, hash: hashAt, angleAt, angle, frame, range: () => range };
 })();
 if (typeof window !== 'undefined') window.WHEEL140 = WHEEL140;
 if (typeof module !== 'undefined' && module.exports) module.exports = WHEEL140;
