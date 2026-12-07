@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>The Weeping Canopy, prototypes</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// The Weeping Canopy (the Memory Anchor of the Spectral Woods), three prototypes for the owner's ruling, 7 Dec 2026.
+// Canon: a spire of fused wood and crystal a kilometre high, grown into a forest of silver weeping willows standing in
+// phosphorescent pools; lilac mist at ground level; roots a kilometre long, thick as towers, white and silver (Vol I l. 311;
+// Vol II; Vol V; Book Four Part One ch. 4). [PROPOSED]: the weeping crown, the veins of lilac crystal, every shape here.
+// Units are metres. ?v=A|B|C&view=court|far
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const Q = new URLSearchParams(location.search), V = Q.get('v') || 'A', VIEW = Q.get('view') || 'court';
+const W = 1280, H = 800;
+let seed = 4177 + V.charCodeAt(0) * 31;
+const rnd = () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const R = (a, b) => a + (b - a) * rnd();
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const LILAC = new THREE.Color('#b48cff'), MIST = new THREE.Color('#5d4f86');
+scene.fog = new THREE.FogExp2(MIST, VIEW === 'far' ? 0.00026 : 0.00034);
+
+// ---------------------------------------------------------------- textures, painted in code
+function canvasTex(w, h, paint, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); paint(g, w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (rep) t.repeat.set(rep[0], rep[1]); t.anisotropy = 8; return t; }
+// bark: silver-grey grain running along the strand (u), with knots and pale ridges
+const barkTex = (rep) => canvasTex(1024, 256, (g, w, h) => {
+  g.fillStyle = '#9aa3ad'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 900; i++) { const y = R(0, h), l = R(80, 600), x = R(-100, w); g.strokeStyle = `rgba(${rnd() < 0.5 ? '230,236,244' : '60,66,78'},${R(0.08, 0.3)})`; g.lineWidth = R(1, 4); g.beginPath(); g.moveTo(x, y); for (let k = 1; k <= 8; k++) g.lineTo(x + l * k / 8, y + Math.sin(k * 1.3 + y) * R(1, 5)); g.stroke(); }
+  for (let i = 0; i < 30; i++) { const x = R(0, w), y = R(0, h); const gr = g.createRadialGradient(x, y, 1, x, y, R(6, 16)); gr.addColorStop(0, 'rgba(40,44,54,0.7)'); gr.addColorStop(1, 'rgba(40,44,54,0)'); g.fillStyle = gr; g.fillRect(x - 20, y - 20, 40, 40); }
+}, rep);
+// the veins of lilac crystal: wandering seams along the grain, branching, with crystal nodes where they cross
+const veinTex = (rep, n) => canvasTex(1024, 256, (g, w, h) => {
+  g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+  const seam = (x, y, len, wid, a) => {
+    g.lineCap = 'round';
+    for (const [lw, col] of [[wid * 5, `rgba(150,100,255,${0.12 * a})`], [wid * 2.2, `rgba(190,140,255,${0.45 * a})`], [wid, `rgba(245,225,255,${a})`]]) {
+      g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(x, y); let yy = y;
+      for (let k = 1; k <= 24; k++) { yy += Math.sin(k * 0.9 + x * 0.01) * R(2, 7); g.lineTo(x + len * k / 24, yy); } g.stroke();
+    }
+    if (rnd() < 0.6) { const kx = x + R(0.2, 0.8) * len, ky = y + R(-6, 6); const gr = g.createRadialGradient(kx, ky, 0, kx, ky, wid * 9); gr.addColorStop(0, `rgba(255,240,255,${a})`); gr.addColorStop(0.3, `rgba(190,140,255,${0.6 * a})`); gr.addColorStop(1, 'rgba(120,80,255,0)'); g.fillStyle = gr; g.fillRect(kx - 60, ky - 60, 120, 120); }
+  };
+  for (let i = 0; i < n; i++) { const y = R(10, h - 10), x = R(-200, w); seam(x, y, R(260, 900), R(1.2, 3.2), R(0.6, 1)); if (rnd() < 0.5) seam(x + R(50, 300), y + R(-20, 20), R(80, 260), R(0.6, 1.6), R(0.4, 0.8)); }
+}, rep);
+const poolTex = canvasTex(1024, 1024, (g, w, h) => {
+  g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 120; i++) { const x = R(0, w), y = R(0, h), r = R(30, 140); const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${rnd() < 0.85 ? '170,120,255' : '120,190,230'},${R(0.15, 0.45)})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
+}, [44, 44]);
+const mistTex = canvasTex(512, 128, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0.85)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 60; i++) { const x = R(0, w), y = R(0, h), r = R(20, 70); const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, 'rgba(0,0,0,0.5)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }
+});
+
+// ---------------------------------------------------------------- a sweep with a radius that changes along the curve
+function sweep(curve, radiusAt, segs, radial) {
+  const frames = curve.computeFrenetFrames(segs, false), pos = [], nor = [], uv = [], idx = [];
+  for (let i = 0; i <= segs; i++) {
+    const t = i / segs, p = curve.getPointAt(t), N = frames.normals[i], B = frames.binormals[i], r = radiusAt(t);
+    for (let j = 0; j <= radial; j++) {
+      const a = j / radial * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+      const nx = c * N.x + s * B.x, ny = c * N.y + s * B.y, nz = c * N.z + s * B.z;
+      pos.push(p.x + r * nx, p.y + r * ny, p.z + r * nz); nor.push(nx, ny, nz); uv.push(t, j / radial);
+    }
+  }
+  for (let i = 0; i < segs; i++) for (let j = 0; j < radial; j++) { const a = i * (radial + 1) + j, b = a + radial + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return g;
+}
+const spline = (pts) => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], p[1], p[2])), false, 'centripetal');
+
+// ---------------------------------------------------------------- the three designs [PROPOSED]
+const DESIGNS = {
+  // A. The First Willow: a braided trunk a kilometre high under one great weeping dome; the fronds fall a third of the way down
+  A: { name: 'The First Willow', H: 1000, R0: 250, strands: 8, twist: 0.55, top: 26, tiers: [{ h: [640, 760], reach: 600, rise: 330, n: 34, frond: [300, 480], per: 22, dome: 2600 }], crown: 'dome', roots: 16, rootReach: [1.4, 2.6] },
+  // B. The Spire that Weeps: a needle of fused wood and crystal, its crown hung in three weeping tiers like a bell-tower of willow
+  B: { name: 'The Spire that Weeps', H: 1150, R0: 210, strands: 6, twist: 1.15, top: 10, tiers: [{ h: [470, 540], reach: 340, rise: 70, n: 22, frond: [220, 300], per: 16, dome: 800 }, { h: [680, 740], reach: 250, rise: 60, n: 18, frond: [170, 230], per: 14, dome: 560 }, { h: [870, 920], reach: 160, rise: 50, n: 14, frond: [120, 160], per: 12, dome: 340 }], crown: 'tiers', spike: true, roots: 14, rootReach: [1.3, 2.2] },
+  // C. The Lantern Canopy: the crown arches out and pours back down to the pools, a curtain a kilometre and a half across
+  C: { name: 'The Lantern Canopy', H: 880, R0: 280, strands: 10, twist: 0.4, top: 40, tiers: [{ h: [640, 780], reach: 860, rise: 260, n: 44, frond: 'ground', per: 14, dome: 1500 }], crown: 'fountain', roots: 18, rootReach: [1.2, 1.7] },
+};
+const D = DESIGNS[V];
+
+const barkMat = new THREE.MeshStandardMaterial({ map: barkTex([6, 3]), color: '#d6dde6', roughness: 0.78, metalness: 0.05, emissive: '#ffffff', emissiveMap: veinTex([6, 3], 70), emissiveIntensity: 1.25 });
+const rootMat = new THREE.MeshStandardMaterial({ map: barkTex([4, 2]), color: '#e8edf3', roughness: 0.7, emissive: '#ffffff', emissiveMap: veinTex([4, 2], 40), emissiveIntensity: 1.1 });
+const boughMat = new THREE.MeshStandardMaterial({ map: barkTex([3, 1]), color: '#cdd5de', roughness: 0.8, emissive: '#ffffff', emissiveMap: veinTex([3, 1], 30), emissiveIntensity: 1.0 });
+const frondMat = new THREE.MeshStandardMaterial({ color: '#a9bfb6', roughness: 0.65, metalness: 0.15, emissive: '#8a62e0', emissiveIntensity: 0.4, vertexColors: true });
+const crystalMat = new THREE.MeshStandardMaterial({ color: '#e8d8ff', roughness: 0.15, metalness: 0.1, emissive: '#b98cff', emissiveIntensity: 2.2, transparent: true, opacity: 0.95 });
+
+const canopy = new THREE.Group(); scene.add(canopy);
+// the trunk: strands of fused wood braided round a crystal-veined core, swelling to tower-thick buttresses at the foot
+{
+  const geos = [];
+  const coreProfile = []; for (let i = 0; i <= 40; i++) { const t = i / 40; coreProfile.push(new THREE.Vector2(D.R0 * 0.5 * Math.pow(1 - t, 0.9) + D.top * 0.5 + D.R0 * 0.75 * Math.exp(-t * 11), t * D.H)); }
+  const core = new THREE.LatheGeometry(coreProfile, 64); const cuv = core.attributes.uv; for (let i = 0; i < cuv.count; i++) { const u = cuv.getX(i), v = cuv.getY(i); cuv.setXY(i, v * 3, u); }
+  canopy.add(new THREE.Mesh(core, barkMat));
+  for (let s = 0; s < D.strands; s++) {
+    const a0 = s / D.strands * Math.PI * 2, pts = [];
+    for (let i = 0; i <= 28; i++) { const t = i / 28, r = D.R0 * 0.6 * Math.pow(1 - t, 0.85) + D.top * 0.4 + D.R0 * 0.6 * Math.exp(-t * 10), a = a0 + D.twist * t * Math.PI * 2 + Math.sin(t * 9 + s) * 0.06; pts.push([Math.cos(a) * r, t * D.H * 0.995, Math.sin(a) * r]); }
+    geos.push(sweep(spline(pts), (t) => D.R0 * 0.28 * Math.pow(1 - t, 0.9) + D.top * 0.22 + D.R0 * 0.3 * Math.exp(-t * 10), 120, 14));
+  }
+  canopy.add(new THREE.Mesh(mergeGeometries(geos), barkMat));
+  // the roots: thick as towers at the trunk, arching out through the willows and down into the pools
+  const rg = [];
+  for (let k = 0; k < D.roots; k++) {
+    const a = k / D.roots * Math.PI * 2 + R(-0.12, 0.12), out = D.R0 * R(D.rootReach[0], D.rootReach[1]), up = R(90, 220), r0 = R(42, 70);
+    const p = (r, y) => [Math.cos(a + (r / out) * R(-0.08, 0.08)) * r, y, Math.sin(a + (r / out) * R(-0.08, 0.08)) * r];
+    rg.push(sweep(spline([p(D.R0 * 0.3, up + 120), p(D.R0 * 0.8, up + 40), p(D.R0 * 1.25, up * 0.7), p(out * 0.78, up * 0.3), p(out, -20)]), (t) => r0 * (1 - t * 0.72), 56, 14));
+  }
+  canopy.add(new THREE.Mesh(mergeGeometries(rg), rootMat));
+}
+// the crown: boughs out from the trunk, then the weeping fronds hung from them, each tipped with a bead of lilac crystal
+{
+  const boughs = [], fronds = [], beads = [];
+  const trunkR = (y) => D.R0 * 0.62 * Math.pow(1 - y / D.H, 0.85) + D.top * 0.4;
+  for (const tier of D.tiers) {
+    for (let b = 0; b < tier.n; b++) {
+      const a = b / tier.n * Math.PI * 2 + R(-0.1, 0.1), h0 = R(tier.h[0], tier.h[1]), reach = tier.reach * R(0.55, 0.8), rise = tier.rise * R(0.55, 0.9), rt = trunkR(h0) * 0.8;
+      const sag = D.crown === 'fountain' ? -rise * 1.6 : -rise * 0.35;
+      const P = (r, y) => new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
+      const curve = new THREE.CatmullRomCurve3([P(rt, h0), P(rt + reach * 0.3, h0 + rise * 0.9), P(rt + reach * 0.65, h0 + rise), P(rt + reach, h0 + rise + sag)], false, 'centripetal');
+      boughs.push(sweep(curve, (t) => (D.crown === 'tiers' ? 9 : 13) * (1 - t * 0.85) + 1.2, 40, 8));
+      for (let f = 0; f < tier.per; f++) {
+        const t = Math.pow(R(0.15, 1), 0.7), p0 = curve.getPointAt(t), off = R(-14, 14);
+        p0.x += -Math.sin(a) * off; p0.z += Math.cos(a) * off;
+        const L = tier.frond === 'ground' ? Math.max(30, p0.y - R(2, 30)) : R(tier.frond[0], tier.frond[1]) * (0.55 + 0.45 * t);
+        const drift = R(4, 22), dx = Math.cos(a) * drift, dz = Math.sin(a) * drift, sw = R(-1, 1);
+        const pts = []; for (let i = 0; i <= 6; i++) { const u = i / 6; pts.push(new THREE.Vector3(p0.x + dx * Math.sin(u * 1.4) + sw * 6 * Math.sin(u * 3), p0.y - L * u, p0.z + dz * Math.sin(u * 1.4) + sw * 6 * Math.cos(u * 3))); }
+        const fc = new THREE.CatmullRomCurve3(pts);
+        const g = sweep(fc, (u) => (2.6 - 2.0 * u) * (tier.frond === 'ground' ? 1.3 : 1), 12, 4);
+        // silver-green at the bough, washing to lilac toward the tip
+        const col = []; const cnt = g.attributes.position.count; for (let i = 0; i < cnt; i++) { const u = g.attributes.uv.getX(i); const c = new THREE.Color('#b9cfc4').lerp(new THREE.Color('#c7a8ff'), Math.pow(u, 2.2)); col.push(c.r, c.g, c.b); }
+        g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); fronds.push(g);
+        const tip = fc.getPointAt(1); beads.push([tip.x, tip.y, tip.z, R(2.5, 5.5)]);
+        if (rnd() < 0.5) { const mid = fc.getPointAt(R(0.45, 0.8)); beads.push([mid.x, mid.y, mid.z, R(1.4, 2.8)]); }
+      }
+    }
+  }
+  // the curtain: fronds hung from the whole underside of each crown, outer ones longest, so it reads as one weeping dome
+  const hang = (p0, L, a, ground) => {
+    const drift = R(2, 16), dx = Math.cos(a) * drift, dz = Math.sin(a) * drift, sw = R(-1, 1);
+    const pts = []; for (let i = 0; i <= 6; i++) { const u = i / 6; pts.push(new THREE.Vector3(p0.x + dx * Math.sin(u * 1.4) + sw * 5 * Math.sin(u * 3), p0.y - L * u, p0.z + dz * Math.sin(u * 1.4) + sw * 5 * Math.cos(u * 3))); }
+    const fc = new THREE.CatmullRomCurve3(pts), g = sweep(fc, (u) => (2.4 - 1.9 * u) * (ground ? 1.25 : 1), 10, 4);
+    const col = []; for (let i = 0; i < g.attributes.position.count; i++) { const u = g.attributes.uv.getX(i); const c = new THREE.Color('#b9cfc4').lerp(new THREE.Color('#c7a8ff'), Math.pow(u, 2.2)); col.push(c.r, c.g, c.b); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); fronds.push(g);
+    if (rnd() < 0.55) { const tip = fc.getPointAt(ground ? R(0.55, 0.85) : 1); beads.push([tip.x, tip.y, tip.z, R(2.2, 5)]); }
+  };
+  for (const tier of D.tiers) {
+    const hMid = (tier.h[0] + tier.h[1]) / 2, rt = trunkR(hMid) * 0.7;
+    for (let k = 0; k < (tier.dome || 0); k++) {
+      const a = R(0, Math.PI * 2), q = Math.sqrt(rnd()), r = rt + tier.reach * q * R(0.85, 1.05);
+      const y = hMid + tier.rise * (1.15 - 1.1 * q * q) + R(-14, 14) + (D.crown === 'fountain' ? -tier.rise * 1.2 * q * q * q : 0);
+      const p0 = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
+      const ground = tier.frond === 'ground' && q > 0.72;
+      const L = ground ? Math.max(30, y - R(2, 40)) : (tier.frond === 'ground' ? R(160, 320) : R(tier.frond[0], tier.frond[1])) * (0.3 + 0.8 * q) * R(0.55, 1.2);
+      hang(p0, L, a, ground);
+    }
+  }
+  // the crown's top: branchlets that arch up and out from the dome before they fall, as a willow's do, so the crown
+  // rises in a round, combed mass instead of ending in a flat frame
+  for (const tier of D.tiers) {
+    const hMid = (tier.h[0] + tier.h[1]) / 2, rt = trunkR(hMid) * 0.7, n = Math.round((tier.dome || 0) * 0.6);
+    for (let k = 0; k < n; k++) {
+      const a = R(0, Math.PI * 2), q = Math.pow(rnd(), 0.75), r = rt + tier.reach * q * R(0.75, 0.98);
+      const y = hMid + tier.rise * (1.2 - 1.1 * q * q) + (D.crown === 'fountain' ? -tier.rise * 1.2 * q * q * q : 0);
+      const up = R(18, 70) * (1.1 - q * 0.6) * (D.crown === 'tiers' ? 0.7 : 1), out = R(14, 50), ca = Math.cos(a), sa = Math.sin(a);
+      const L = (tier.frond === 'ground' ? R(120, 260) : R(tier.frond[0], tier.frond[1]) * 0.6) * (0.3 + 0.9 * q) * R(0.6, 1.15);
+      const pts = [[0, 0], [out * 0.45, up], [out * 0.9, up * 0.85], [out * 1.2, up * 0.2], [out * 1.35, -L * 0.45], [out * 1.42, -L]].map(([o, h]) => new THREE.Vector3(ca * (r + o), y + h, sa * (r + o)));
+      const fc = new THREE.CatmullRomCurve3(pts), g = sweep(fc, (u) => 2.2 - 1.7 * u, 14, 4);
+      const col = []; for (let i = 0; i < g.attributes.position.count; i++) { const u = g.attributes.uv.getX(i); const c = new THREE.Color('#c2d6cc').lerp(new THREE.Color('#c9aaff'), Math.pow(u, 2.0)); col.push(c.r, c.g, c.b); }
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); fronds.push(g);
+      if (rnd() < 0.4) { const tip = fc.getPointAt(1); beads.push([tip.x, tip.y, tip.z, R(2, 4.5)]); }
+    }
+  }
+  canopy.add(new THREE.Mesh(mergeGeometries(boughs), boughMat));
+  canopy.add(new THREE.Mesh(mergeGeometries(fronds), frondMat));
+  const bg = new THREE.OctahedronGeometry(1, 0), im = new THREE.InstancedMesh(bg, crystalMat, beads.length), m4 = new THREE.Matrix4();
+  beads.forEach((b, i) => { m4.compose(new THREE.Vector3(b[0], b[1], b[2]), new THREE.Quaternion().setFromEuler(new THREE.Euler(R(0, 3), R(0, 3), 0)), new THREE.Vector3(b[3] * 0.7, b[3] * 1.6, b[3] * 0.7)); im.setMatrixAt(i, m4); });
+  canopy.add(im);
+  if (D.spike) { const sp = new THREE.ConeGeometry(D.top * 2.2, 170, 7, 1); sp.translate(0, D.H + 70, 0); canopy.add(new THREE.Mesh(sp, crystalMat)); }
+  if (false) { const cap = new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2); cap.scale(D.crown === 'dome' ? 330 : 300, 150, D.crown === 'dome' ? 330 : 300); cap.translate(0, D.H - 40, 0); canopy.add(new THREE.Mesh(cap, new THREE.MeshStandardMaterial({ color: '#a9bfb6', roughness: 0.8, emissive: '#7a5ac8', emissiveIntensity: 0.12, map: barkTex([8, 4]) }))); }
+}
+
+// ---------------------------------------------------------------- the Woods around it
+// the pools: still black water lit lilac from below
+const pool = new THREE.Mesh(new THREE.PlaneGeometry(14000, 14000), new THREE.MeshStandardMaterial({ color: '#0d0f1a', roughness: 0.08, metalness: 0.85, emissive: '#ffffff', emissiveMap: poolTex, emissiveIntensity: 0.5 }));
+pool.rotation.x = -Math.PI / 2; scene.add(pool);
+// the sunken plaza of drowned marble, where the court view stands
+{
+  const marble = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#c9c4cf'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(80,70,100,0.5)'; for (let i = 0; i <= 8; i++) { g.lineWidth = 3; g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); } for (let i = 0; i < 200; i++) { g.strokeStyle = `rgba(120,110,140,${R(0.05, 0.2)})`; g.lineWidth = 1; g.beginPath(); g.moveTo(R(0, w), R(0, h)); g.lineTo(R(0, w), R(0, h)); g.stroke(); } }, [10, 10]);
+  const plaza = new THREE.Mesh(new THREE.CircleGeometry(120, 48), new THREE.MeshStandardMaterial({ map: marble, roughness: 0.35, metalness: 0.1, color: '#8d879a' }));
+  plaza.rotation.x = -Math.PI / 2; plaza.position.set(0, 0.4, D.R0 * 3.1 + 260); scene.add(plaza);
+  for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, s = new THREE.Mesh(new THREE.BoxGeometry(R(3, 6), R(4, 14), R(3, 6)), new THREE.MeshStandardMaterial({ color: '#5d5868', roughness: 0.9 })); s.position.set(plaza.position.x + Math.cos(a) * 112, 3, plaza.position.z + Math.sin(a) * 112); s.rotation.y = R(0, 3); scene.add(s); }
+}
+// the silver weeping willows: one willow built from the same pieces, instanced through the Woods (30 m high)
+{
+  const tg = [], fg = [];
+  tg.push(sweep(spline([[0, 0, 0], [0.6, 8, 0.2], [-0.3, 16, 0.4], [0.2, 22, 0]]), (t) => 1.4 * (1 - t * 0.6), 10, 6));
+  for (let f = 0; f < 46; f++) {
+    const a = f / 46 * Math.PI * 2 + R(-0.2, 0.2), r = R(2, 9), y = R(19, 27), L = R(12, 22);
+    const pts = []; for (let i = 0; i <= 4; i++) { const u = i / 4; pts.push(new THREE.Vector3(Math.cos(a) * (r + u * 3), y + (i === 0 ? 0 : 1.5 * Math.sin(u * 2)) - L * u * u, Math.sin(a) * (r + u * 3))); }
+    const g = sweep(new THREE.CatmullRomCurve3(pts), (u) => 0.5 - 0.35 * u, 6, 3);
+    const col = []; for (let i = 0; i < g.attributes.position.count; i++) { const u = g.attributes.uv.getX(i); const c = new THREE.Color('#c3d3cc').lerp(new THREE.Color('#b9a6e6'), u * u); col.push(c.r, c.g, c.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); fg.push(g);
+  }
+  const trunkG = mergeGeometries(tg), frondG = mergeGeometries(fg);
+  const spots = []; const plazaZ = D.R0 * 3.1 + 260;
+  for (let i = 0; i < 6000 && spots.length < 1700; i++) { const r = D.R0 * 1.3 + Math.pow(rnd(), 1.6) * 4200, a = R(0, Math.PI * 2), x = Math.cos(a) * r, z = Math.sin(a) * r; if (Math.hypot(x, z - plazaZ) < 150) continue; spots.push([x, z, R(0.7, 1.35), R(0, 6.28)]); }
+  const tm = new THREE.InstancedMesh(trunkG, new THREE.MeshStandardMaterial({ color: '#c8cfd8', roughness: 0.8 }), spots.length);
+  const fm = new THREE.InstancedMesh(frondG, new THREE.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.7, emissive: '#6a50b0', emissiveIntensity: 0.14 }), spots.length);
+  const m4 = new THREE.Matrix4(); spots.forEach((s, i) => { m4.compose(new THREE.Vector3(s[0], 0, s[1]), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, s[3], 0)), new THREE.Vector3(s[2], s[2], s[2])); tm.setMatrixAt(i, m4); fm.setMatrixAt(i, m4); });
+  scene.add(tm); scene.add(fm);
+}
+// lilac mist at ground level, always: soft drifts of it among the willows, thickest round the roots
+{
+  const puff = canvasTex(256, 256, (g, w, h) => { const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const sm = new THREE.SpriteMaterial({ map: puff, color: '#c9b6f2', transparent: true, opacity: 0.16, depthWrite: false, fog: true });
+  for (let i = 0; i < 520; i++) { const r = Math.pow(rnd(), 1.4) * 3600 + D.R0 * 0.6, a = R(0, Math.PI * 2), sz = R(60, 220); const sp = new THREE.Sprite(sm); sp.position.set(Math.cos(a) * r, R(4, 22), Math.sin(a) * r); sp.scale.set(sz * 2.4, sz * 0.5, 1); scene.add(sp); }
+}
+// the sky: deep twilight above, lilac at the horizon
+{
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(9000, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: {}, vertexShader: 'varying vec3 vp; void main(){ vp = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'varying vec3 vp; void main(){ float h = normalize(vp).y; vec3 hor = vec3(0.50,0.40,0.70); vec3 mid = vec3(0.20,0.16,0.38); vec3 top = vec3(0.04,0.04,0.12); vec3 c = mix(hor, mid, smoothstep(0.0,0.25,h)); c = mix(c, top, smoothstep(0.25,0.9,h)); gl_FragColor = vec4(c,1.0); }' }));
+  scene.add(sky);
+  const stars = new THREE.BufferGeometry(), sp = []; for (let i = 0; i < 1400; i++) { const a = R(0, Math.PI * 2), e = R(0.25, 1.5); sp.push(8500 * Math.cos(e) * Math.cos(a), 8500 * Math.sin(e), 8500 * Math.cos(e) * Math.sin(a)); } stars.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+  scene.add(new THREE.Points(stars, new THREE.PointsMaterial({ color: '#e8e0ff', size: 2, sizeAttenuation: false, fog: false })));
+}
+// light: twilight from above, and the pools' lilac from below, so every face is lit from the chin
+scene.add(new THREE.HemisphereLight('#8a7fc4', '#6a48b8', 1.05));
+const moon = new THREE.DirectionalLight('#c8c6ff', 0.55); moon.position.set(-2000, 2600, 1200); scene.add(moon);
+const under = new THREE.DirectionalLight('#a57cff', 0.7); under.position.set(300, -400, 900); scene.add(under);   // the pools' light, from below
+
+
+// ---------------------------------------------------------------- the views
+const cam = new THREE.PerspectiveCamera(VIEW === 'far' ? 42 : 74, W / H, 1, 20000);
+const plazaZ = D.R0 * 3.1 + 260;
+if (VIEW === 'court') { if (D.crown === 'fountain') { cam.position.set(-60, 1.7, 700); cam.lookAt(0, D.H * 0.6, 0); } else { cam.position.set(-18, 1.7, plazaZ + 40); cam.lookAt(0, D.H * 0.5, 0); } }
+else { cam.position.set(1750, 230, 2300); cam.lookAt(0, D.H * 0.5, 0); }
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, cam));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.85, 0.55, 0.72));
+composer.addPass(new OutputPass());
+composer.render();
+window.__done = true;
+</script>
+</body></html>
