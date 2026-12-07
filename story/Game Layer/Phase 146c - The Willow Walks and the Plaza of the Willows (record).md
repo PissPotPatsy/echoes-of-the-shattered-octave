@@ -2,6 +2,10 @@
 
 Design: `Phase 146 - The Canopy's Grove (design).md`, section 146c. Code: `js/willows146.js`. Test: `test/willows146.test.js`. French: `tools/i18n/p146-willows.tsv`.
 
+## Ruled 7 December 2026
+
+The owner accepted the invented text: "this was the proposal. Text marked [PROPOSED]: all the invented text, including the report, the troopers' lines and the twenty other Hollow loops." Everything marked [PROPOSED] below is **approved**. See `Rulings of 7 Dec 2026.md`.
+
 ## What was built
 
 **The Court's east door** (47, 21) opens on **the Willow Walks**, the world plan's Road 4 (Phase 81).
