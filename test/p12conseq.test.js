@@ -171,16 +171,17 @@ check(base === '' || base === null, 'js/thread70.js and js/epilogue.js are untou
 
     // 2b. the Weeping Canopy and its candles
     const w = await ev(() => {
-      const o = {}; H.close(); const m = G.maps.whispergrove; const cell = m.get(31, 12);
-      o.cell = cell ? { tex: cell.tex, top: cell.top, h: cell.p12canopy, relief: !!m.relief } : null;
-      { const calls = []; const B = { vert: (...a) => { calls.push(a); return calls.length - 1; }, quad: () => {} }; o.mesh = { tris: P12CONSEQ.canopyMesh(m, { B, tex: () => 7, MAT: { wall: 2 } }), zs: [...new Set(calls.map((c) => c[2]))].sort((a, b) => a - b) }; } o.look = wallLabel(cell || {});
-      const shelf = m.entities.find((e) => e.use === 'p12_canopy'); o.shelf = shelf ? [shelf.x, shelf.y] : null;
-      o.dry = [m.get(31, 13), m.floorAt ? m.floorAt(31, 13) : null];
+      // (Phase 146) the Canopy is in the sky over the Grove now, and the shelf stands at its foot, on CANOPY146.UNDER
+      const o = {}; H.close(); const wg = G.maps.whispergrove, cell = wg.get(31, 12), m = G.maps[CANOPY146.UNDER];
+      o.cell = cell ? { tex: cell.tex, h: cell.p12canopy } : null; o.relief = !!wg.relief; o.cmap = P12CONSEQ.CMAP;
+      { const calls = []; const B = { vert: (...a) => { calls.push(a); return calls.length - 1; }, quad: () => {} }; o.mesh = { tris: P12CONSEQ.canopyMesh(wg, { B, tex: () => 7, MAT: { wall: 2 } }) }; }
+      const shelf = m.entities.find((e) => e.use === 'p12_canopy'); o.shelf = shelf ? [shelf.x, shelf.y] : null; o.want = CANOPY146.SHELF;
+      o.dry = [m.get(Math.floor(shelf.x), Math.floor(shelf.y))];
       G.ledger.length = 0; G.ledger.push({ name: 'Hal Ransome', where: 'Oakhaven', day: 0 }, { name: 'Edda Quill', where: 'Oakhaven', day: 1 }, { name: 'Gethin Coote', where: 'the quarry', day: 6 });
       Object.assign(G.flags, { part3: true, p12_canopy: 0, p12_canopy_lit: 0 }); const dls = G.flags.p12f_dls;
       FESTIVALS12.cfg.on = true;
       // not Canopy night: the shelf's own line
-      G.day = 20; G.tod = 0.9; H.go('whispergrove', 31.5, 14.5); window.__msgs.length = 0; useDeco(shelf); o.offNight = { open: G.openPanel || null, msg: window.__msgs.join(' ') };
+      G.day = 20; G.tod = 0.9; H.go(CANOPY146.UNDER, shelf.x, shelf.y + 1.0); window.__msgs.length = 0; useDeco(shelf); o.offNight = { open: G.openPanel || null, msg: window.__msgs.join(' ') };
       // Canopy night
       let d = 25; while (!CALENDAR11.isCanopy(d) && d < 400) d++; G.day = d; G.tod = 0.9; o.day = d;
       useDeco(shelf); o.panel = { open: G.openPanel, title: (document.querySelector('#modal-panel h2') || {}).textContent, rows: [...document.querySelectorAll('#f12-list button')].map((b) => b.textContent) };
@@ -188,15 +189,14 @@ check(base === '' || base === null, 'js/thread70.js and js/epilogue.js are untou
       o.after = { mask: G.flags.p12_canopy_lit, first: G.flags.p12_canopy, flames: m.entities.filter((e) => e._p12c !== undefined).map((e) => e._p12c), dls: G.flags.p12f_dls === dls, journal: G.journal[0] && G.journal[0].text };
       document.getElementById('f12-stop').click();
       const snap = JSON.parse(JSON.stringify(snapshotGame())); G.flags.p12_canopy_lit = 0; restoreGame(snap);
-      o.restored = { mask: G.flags.p12_canopy_lit, flames: G.maps.whispergrove.entities.filter((e) => e._p12c !== undefined).map((e) => e._p12c), map: G.mapId };
+      o.restored = { mask: G.flags.p12_canopy_lit, flames: G.maps[CANOPY146.UNDER].entities.filter((e) => e._p12c !== undefined).map((e) => e._p12c), map: G.mapId };
       // the south landing's Drowned Lanterns are their own
       o.lanterns = typeof FESTIVALS12.openLanterns === 'function';
       G.day = 0; H.close(); return o;
     });
     if (w.dbg) console.log('DBG', JSON.stringify(w));
-    check(w.cell && w.cell.tex === 'p12_canopy_tex' && w.cell.top === undefined && w.cell.h === 550 && !w.cell.relief && /a kilometre high/.test(w.look), 'the Weeping Canopy: a wall cell at (31,12), fused wood and crystal, with its own look line; Whisper-Grove keeps its flat renderer');
-    check(w.mesh.tris === 8 && JSON.stringify(w.mesh.zs) === '[1,550]', 'in the 3D view its four faces rise from the wall\'s top to 550 (a kilometre)');
-    check(w.shelf && w.shelf[0] === 31.5 && w.shelf[1] === 13.5 && !w.dry[0], 'the candle shelf stands at (31.5, 13.5) on the dry lip');
+    check(w.cmap === 'p146_under' && !(w.cell && (w.cell.tex === 'p12_canopy_tex' || w.cell.h)) && !w.relief && w.mesh.tris === 0, '(Phase 146) the one tall column is not built: the Canopy is in the sky, and Whisper-Grove keeps its flat renderer');
+    check(w.shelf && w.shelf[0] === w.want[0] && w.shelf[1] === w.want[1] && !w.dry[0], 'the candle shelf stands at the trunk\'s foot, under the Canopy (' + JSON.stringify(w.shelf) + ')');
     check(!w.offNight.open && /On Canopy night people set candles here/.test(w.offNight.msg), 'on any other night the shelf only says what it is for');
     check(w.panel.open === 'p12f_lanterns' && w.panel.title === 'Candles at the Canopy' && JSON.stringify(w.panel.rows) === JSON.stringify(['Hal Ransome', 'Edda Quill', 'Gethin Coote', 'For the ones not written down']),
       'Canopy night (day ' + w.day + '): "Candles at the Canopy", one row per ledger name');

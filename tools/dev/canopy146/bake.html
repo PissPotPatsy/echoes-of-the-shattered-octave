@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>The Weeping Canopy, prototypes</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// The Weeping Canopy (the Memory Anchor of the Spectral Woods), three prototypes for the owner's ruling, 7 Dec 2026.
+// Canon: a spire of fused wood and crystal a kilometre high, grown into a forest of silver weeping willows standing in
+// phosphorescent pools; lilac mist at ground level; roots a kilometre long, thick as towers, white and silver (Vol I l. 311;
+// Vol II; Vol V; Book Four Part One ch. 4). [PROPOSED]: the weeping crown, the veins of lilac crystal, every shape here.
+// Units are metres. ?v=A|B|C&view=court|far
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const Q = new URLSearchParams(location.search), V = Q.get('v') || 'A', VIEW = Q.get('view') || 'court';
+const W = +(Q.get('w') || 1280), H = +(Q.get('h') || 800);
+const NIGHT = Q.get('night') === '1', ANIM = Q.get('anim') === '1';   // a moonless night under the Chord; the crystals twinkling one by one
+let seed = 4177 + V.charCodeAt(0) * 31;
+const rnd = () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const R = (a, b) => a + (b - a) * rnd();
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = NIGHT ? 1.2 : 1.05;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const LILAC = new THREE.Color('#b48cff'), MIST = new THREE.Color(NIGHT ? '#161229' : '#5d4f86');
+scene.fog = new THREE.FogExp2(MIST, (VIEW === 'far' ? 0.00026 : 0.00034) * (NIGHT ? 0.8 : 1));
+
+// ---------------------------------------------------------------- textures, painted in code
+function canvasTex(w, h, paint, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); paint(g, w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (rep) t.repeat.set(rep[0], rep[1]); t.anisotropy = 8; return t; }
+// bark: silver-grey grain running along the strand (u), with knots and pale ridges
+const barkTex = (rep) => canvasTex(1024, 256, (g, w, h) => {
+  g.fillStyle = '#9aa3ad'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 900; i++) { const y = R(0, h), l = R(80, 600), x = R(-100, w); g.strokeStyle = `rgba(${rnd() < 0.5 ? '230,236,244' : '60,66,78'},${R(0.08, 0.3)})`; g.lineWidth = R(1, 4); g.beginPath(); g.moveTo(x, y); for (let k = 1; k <= 8; k++) g.lineTo(x + l * k / 8, y + Math.sin(k * 1.3 + y) * R(1, 5)); g.stroke(); }
+  for (let i = 0; i < 30; i++) { const x = R(0, w), y = R(0, h); const gr = g.createRadialGradient(x, y, 1, x, y, R(6, 16)); gr.addColorStop(0, 'rgba(40,44,54,0.7)'); gr.addColorStop(1, 'rgba(40,44,54,0)'); g.fillStyle = gr; g.fillRect(x - 20, y - 20, 40, 40); }
+}, rep);
+// the veins of lilac crystal: wandering seams along the grain, branching, with crystal nodes where they cross
+const veinTex = (rep, n) => canvasTex(1024, 256, (g, w, h) => {
+  g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+  const seam = (x, y, len, wid, a) => {
+    g.lineCap = 'round';
+    for (const [lw, col] of [[wid * 5, `rgba(150,100,255,${0.12 * a})`], [wid * 2.2, `rgba(190,140,255,${0.45 * a})`], [wid, `rgba(245,225,255,${a})`]]) {
+      g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(x, y); let yy = y;
+      for (let k = 1; k <= 24; k++) { yy += Math.sin(k * 0.9 + x * 0.01) * R(2, 7); g.lineTo(x + len * k / 24, yy); } g.stroke();
+    }
+    if (rnd() < 0.6) { const kx = x + R(0.2, 0.8) * len, ky = y + R(-6, 6); const gr = g.createRadialGradient(kx, ky, 0, kx, ky, wid * 9); gr.addColorStop(0, `rgba(255,240,255,${a})`); gr.addColorStop(0.3, `rgba(190,140,255,${0.6 * a})`); gr.addColorStop(1, 'rgba(120,80,255,0)'); g.fillStyle = gr; g.fillRect(kx - 60, ky - 60, 120, 120); }
+  };
+  for (let i = 0; i < n; i++) { const y = R(10, h - 10), x = R(-200, w); seam(x, y, R(260, 900), R(1.2, 3.2), R(0.6, 1)); if (rnd() < 0.5) seam(x + R(50, 300), y + R(-20, 20), R(80, 260), R(0.6, 1.6), R(0.4, 0.8)); }
+}, rep);
+const poolTex = canvasTex(1024, 1024, (g, w, h) => {
+  g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 120; i++) { const x = R(0, w), y = R(0, h), r = R(30, 140); const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${rnd() < 0.85 ? '170,120,255' : '120,190,230'},${R(0.15, 0.45)})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
+}, [44, 44]);
+const mistTex = canvasTex(512, 128, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0.85)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 60; i++) { const x = R(0, w), y = R(0, h), r = R(20, 70); const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, 'rgba(0,0,0,0.5)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }
+});
+
+// ---------------------------------------------------------------- a sweep with a radius that changes along the curve
+function sweep(curve, radiusAt, segs, radial) {
+  const frames = curve.computeFrenetFrames(segs, false), pos = [], nor = [], uv = [], idx = [];
+  for (let i = 0; i <= segs; i++) {
+    const t = i / segs, p = curve.getPointAt(t), N = frames.normals[i], B = frames.binormals[i], r = radiusAt(t);
+    for (let j = 0; j <= radial; j++) {
+      const a = j / radial * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+      const nx = c * N.x + s * B.x, ny = c * N.y + s * B.y, nz = c * N.z + s * B.z;
+      pos.push(p.x + r * nx, p.y + r * ny, p.z + r * nz); nor.push(nx, ny, nz); uv.push(t, j / radial);
+    }
+  }
+  for (let i = 0; i < segs; i++) for (let j = 0; j < radial; j++) { const a = i * (radial + 1) + j, b = a + radial + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return g;
+}
+const spline = (pts) => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], p[1], p[2])), false, 'centripetal');
+
+// ---------------------------------------------------------------- the three designs [PROPOSED]
+const DESIGNS = {
+  // A. The First Willow: a braided trunk a kilometre high under one great weeping dome; the fronds fall a third of the way down
+  A: { name: 'The First Willow', H: 1000, R0: 250, strands: 8, twist: 0.55, top: 26, tiers: [{ h: [640, 760], reach: 600, rise: 330, n: 34, frond: [300, 480], per: 22, dome: 2600 }], crown: 'dome', roots: 16, rootReach: [1.4, 2.6] },
+  // B. The Spire that Weeps: a needle of fused wood and crystal, its crown hung in three weeping tiers like a bell-tower of willow
+  B: { name: 'The Spire that Weeps', H: 1150, R0: 210, strands: 6, twist: 1.15, top: 10, tiers: [{ h: [470, 540], reach: 340, rise: 70, n: 22, frond: [220, 300], per: 16, dome: 800 }, { h: [680, 740], reach: 250, rise: 60, n: 18, frond: [170, 230], per: 14, dome: 560 }, { h: [870, 920], reach: 160, rise: 50, n: 14, frond: [120, 160], per: 12, dome: 340 }], crown: 'tiers', spike: true, roots: 14, rootReach: [1.3, 2.2] },
+  // D. B's needle with A's crown: the Spire that Weeps rising through the First Willow's dome, its crystal point clear above
+  D: { name: 'The Spire under its Canopy', H: 1150, R0: 230, strands: 6, twist: 1.15, top: 10, tiers: [{ h: [600, 700], reach: 600, rise: 280, n: 34, frond: [300, 480], per: 22, dome: 2600 }], crown: 'dome', spike: true, roots: 16, rootReach: [1.4, 2.6] },
+  // C. The Lantern Canopy: the crown arches out and pours back down to the pools, a curtain a kilometre and a half across
+  C: { name: 'The Lantern Canopy', H: 880, R0: 280, strands: 10, twist: 0.4, top: 40, tiers: [{ h: [640, 780], reach: 860, rise: 260, n: 44, frond: 'ground', per: 14, dome: 1500 }], crown: 'fountain', roots: 18, rootReach: [1.2, 1.7] },
+};
+const D = DESIGNS[V];
+let BEADS = null;
+
+const BT = barkTex([16, 6]), RT = barkTex([10, 4]), BGT = barkTex([6, 2]);
+const barkMat = new THREE.MeshStandardMaterial({ map: BT, bumpMap: BT, bumpScale: 6, color: '#d6dde6', roughness: 0.78, metalness: 0.05, emissive: '#ffffff', emissiveMap: veinTex([6, 3], 70), emissiveIntensity: 1.25 });
+const rootMat = new THREE.MeshStandardMaterial({ map: RT, bumpMap: RT, bumpScale: 6, color: '#e8edf3', roughness: 0.7, emissive: '#ffffff', emissiveMap: veinTex([4, 2], 40), emissiveIntensity: 1.1 });
+const boughMat = new THREE.MeshStandardMaterial({ map: BGT, bumpMap: BGT, bumpScale: 4, color: '#cdd5de', roughness: 0.8, emissive: '#ffffff', emissiveMap: veinTex([3, 1], 30), emissiveIntensity: 1.0 });
+const frondMat = new THREE.MeshStandardMaterial({ color: '#a9bfb6', roughness: 0.65, metalness: 0.15, emissive: '#8a62e0', emissiveIntensity: 0.4, vertexColors: true });
+const crystalMat = new THREE.MeshStandardMaterial({ color: '#e8d8ff', roughness: 0.15, metalness: 0.1, emissive: '#b98cff', emissiveIntensity: 2.2, transparent: true, opacity: 0.95 });
+
+const canopy = new THREE.Group(); scene.add(canopy);
+// the trunk: strands of fused wood braided round a crystal-veined core, swelling to tower-thick buttresses at the foot
+{
+  const geos = [];
+  const coreProfile = []; for (let i = 0; i <= 40; i++) { const t = i / 40; coreProfile.push(new THREE.Vector2(D.R0 * 0.5 * Math.pow(1 - t, 0.9) + D.top * 0.5 + D.R0 * 0.75 * Math.exp(-t * 11), t * D.H)); }
+  const core = new THREE.LatheGeometry(coreProfile, 64); const cuv = core.attributes.uv; for (let i = 0; i < cuv.count; i++) { const u = cuv.getX(i), v = cuv.getY(i); cuv.setXY(i, v * 3, u); }
+  canopy.add(new THREE.Mesh(core, barkMat));
+  for (let s = 0; s < D.strands; s++) {
+    const a0 = s / D.strands * Math.PI * 2, pts = [];
+    for (let i = 0; i <= 28; i++) { const t = i / 28, r = D.R0 * 0.6 * Math.pow(1 - t, 0.85) + D.top * 0.4 + D.R0 * 0.6 * Math.exp(-t * 10), a = a0 + D.twist * t * Math.PI * 2 + Math.sin(t * 9 + s) * 0.06; pts.push([Math.cos(a) * r, t * D.H * 0.995, Math.sin(a) * r]); }
+    geos.push(sweep(spline(pts), (t) => D.R0 * 0.28 * Math.pow(1 - t, 0.9) + D.top * 0.22 + D.R0 * 0.3 * Math.exp(-t * 10), 120, 14));
+  }
+  canopy.add(new THREE.Mesh(mergeGeometries(geos), barkMat));
+  // the roots: thick as towers at the trunk, arching out through the willows and down into the pools
+  const rg = [];
+  for (let k = 0; k < D.roots; k++) {
+    const a = k / D.roots * Math.PI * 2 + R(-0.12, 0.12), out = D.R0 * R(D.rootReach[0], D.rootReach[1]), up = R(90, 220), r0 = R(42, 70);
+    const p = (r, y) => [Math.cos(a + (r / out) * R(-0.08, 0.08)) * r, y, Math.sin(a + (r / out) * R(-0.08, 0.08)) * r];
+    rg.push(sweep(spline([p(D.R0 * 0.3, up + 120), p(D.R0 * 0.8, up + 40), p(D.R0 * 1.25, up * 0.7), p(out * 0.78, up * 0.3), p(out, -20)]), (t) => r0 * (1 - t * 0.72), 56, 14));
+  }
+  canopy.add(new THREE.Mesh(mergeGeometries(rg), rootMat));
+}
+// the crown: boughs out from the trunk, then the weeping fronds hung from them, each tipped with a bead of lilac crystal
+{
+  const boughs = [], fronds = [], beads = [];
+  const trunkR = (y) => D.R0 * 0.62 * Math.pow(1 - y / D.H, 0.85) + D.top * 0.4;
+  for (const tier of D.tiers) {
+    for (let b = 0; b < tier.n; b++) {
+      const a = b / tier.n * Math.PI * 2 + R(-0.1, 0.1), h0 = R(tier.h[0], tier.h[1]), reach = tier.reach * R(0.55, 0.8), rise = tier.rise * R(0.55, 0.9), rt = trunkR(h0) * 0.8;
+      const sag = D.crown === 'fountain' ? -rise * 1.6 : -rise * 0.35;
+      const P = (r, y) => new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
+      const curve = new THREE.CatmullRomCurve3([P(rt, h0), P(rt + reach * 0.3, h0 + rise * 0.9), P(rt + reach * 0.65, h0 + rise), P(rt + reach, h0 + rise + sag)], false, 'centripetal');
+      boughs.push(sweep(curve, (t) => (D.crown === 'tiers' ? 9 : 13) * (1 - t * 0.85) + 1.2, 40, 8));
+      for (let f = 0; f < tier.per; f++) {
+        const t = Math.pow(R(0.15, 1), 0.7), p0 = curve.getPointAt(t), off = R(-14, 14);
+        p0.x += -Math.sin(a) * off; p0.z += Math.cos(a) * off;
+        const L = tier.frond === 'ground' ? Math.max(30, p0.y - R(2, 30)) : R(tier.frond[0], tier.frond[1]) * (0.55 + 0.45 * t);
+        const drift = R(4, 22), dx = Math.cos(a) * drift, dz = Math.sin(a) * drift, sw = R(-1, 1);
+        const pts = []; for (let i = 0; i <= 6; i++) { const u = i / 6; pts.push(new THREE.Vector3(p0.x + dx * Math.sin(u * 1.4) + sw * 6 * Math.sin(u * 3), p0.y - L * u, p0.z + dz * Math.sin(u * 1.4) + sw * 6 * Math.cos(u * 3))); }
+        const fc = new THREE.CatmullRomCurve3(pts);
+        const g = sweep(fc, (u) => (2.6 - 2.0 * u) * (tier.frond === 'ground' ? 1.3 : 1), 12, 4);
+        // silver-green at the bough, washing to lilac toward the tip
+        const col = []; const cnt = g.attributes.position.count; for (let i = 0; i < cnt; i++) { const u = g.attributes.uv.getX(i); const c = new THREE.Color('#b9cfc4').lerp(new THREE.Color('#c7a8ff'), Math.pow(u, 2.2)); col.push(c.r, c.g, c.b); }
+        g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); fronds.push(g);
+        const tip = fc.getPointAt(1); beads.push([tip.x, tip.y, tip.z, R(2.5, 5.5)]);
+        if (rnd() < 0.5) { const mid = fc.getPointAt(R(0.45, 0.8)); beads.push([mid.x, mid.y, mid.z, R(1.4, 2.8)]); }
+      }
+    }
+  }
+  // the curtain: fronds hung from the whole underside of each crown, outer ones longest, so it reads as one weeping dome
+  const hang = (p0, L, a, ground) => {
+    const drift = R(2, 16), dx = Math.cos(a) * drift, dz = Math.sin(a) * drift, sw = R(-1, 1);
+    const pts = []; for (let i = 0; i <= 6; i++) { const u = i / 6; pts.push(new THREE.Vector3(p0.x + dx * Math.sin(u * 1.4) + sw * 5 * Math.sin(u * 3), p0.y - L * u, p0.z + dz * Math.sin(u * 1.4) + sw * 5 * Math.cos(u * 3))); }
+    const fc = new THREE.CatmullRomCurve3(pts), g = sweep(fc, (u) => (2.4 - 1.9 * u) * (ground ? 1.25 : 1), 10, 4);
+    const col = []; for (let i = 0; i < g.attributes.position.count; i++) { const u = g.attributes.uv.getX(i); const c = new THREE.Color('#b9cfc4').lerp(new THREE.Color('#c7a8ff'), Math.pow(u, 2.2)); col.push(c.r, c.g, c.b); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); fronds.push(g);
+    if (rnd() < 0.55) { const tip = fc.getPointAt(ground ? R(0.55, 0.85) : 1); beads.push([tip.x, tip.y, tip.z, R(2.2, 5)]); }
+  };
+  for (const tier of D.tiers) {
+    const hMid = (tier.h[0] + tier.h[1]) / 2, rt = trunkR(hMid) * 0.7;
+    for (let k = 0; k < (tier.dome || 0); k++) {
+      const a = R(0, Math.PI * 2), q = Math.sqrt(rnd()), r = rt + tier.reach * q * R(0.85, 1.05);
+      const y = hMid + tier.rise * (1.15 - 1.1 * q * q) + R(-14, 14) + (D.crown === 'fountain' ? -tier.rise * 1.2 * q * q * q : 0);
+      const p0 = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
+      const ground = tier.frond === 'ground' && q > 0.72;
+      const L = ground ? Math.max(30, y - R(2, 40)) : (tier.frond === 'ground' ? R(160, 320) : R(tier.frond[0], tier.frond[1])) * (0.3 + 0.8 * q) * R(0.55, 1.2);
+      hang(p0, L, a, ground);
+    }
+  }
+  // the crown's top: branchlets that arch up and out from the dome before they fall, as a willow's do, so the crown
+  // rises in a round, combed mass instead of ending in a flat frame
+  for (const tier of D.tiers) {
+    const hMid = (tier.h[0] + tier.h[1]) / 2, rt = trunkR(hMid) * 0.7, n = Math.round((tier.dome || 0) * 0.6);
+    for (let k = 0; k < n; k++) {
+      const a = R(0, Math.PI * 2), q = Math.pow(rnd(), 0.75), r = rt + tier.reach * q * R(0.75, 0.98);
+      const y = hMid + tier.rise * (1.2 - 1.1 * q * q) + (D.crown === 'fountain' ? -tier.rise * 1.2 * q * q * q : 0);
+      const up = R(18, 70) * (1.1 - q * 0.6) * (D.crown === 'tiers' ? 0.7 : 1), out = R(14, 50), ca = Math.cos(a), sa = Math.sin(a);
+      const L = (tier.frond === 'ground' ? R(120, 260) : R(tier.frond[0], tier.frond[1]) * 0.6) * (0.3 + 0.9 * q) * R(0.6, 1.15);
+      const pts = [[0, 0], [out * 0.45, up], [out * 0.9, up * 0.85], [out * 1.2, up * 0.2], [out * 1.35, -L * 0.45], [out * 1.42, -L]].map(([o, h]) => new THREE.Vector3(ca * (r + o), y + h, sa * (r + o)));
+      const fc = new THREE.CatmullRomCurve3(pts), g = sweep(fc, (u) => 2.2 - 1.7 * u, 14, 4);
+      const col = []; for (let i = 0; i < g.attributes.position.count; i++) { const u = g.attributes.uv.getX(i); const c = new THREE.Color('#c2d6cc').lerp(new THREE.Color('#c9aaff'), Math.pow(u, 2.0)); col.push(c.r, c.g, c.b); }
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); fronds.push(g);
+      if (rnd() < 0.4) { const tip = fc.getPointAt(1); beads.push([tip.x, tip.y, tip.z, R(2, 4.5)]); }
+    }
+  }
+  canopy.add(new THREE.Mesh(mergeGeometries(boughs), boughMat));
+  canopy.add(new THREE.Mesh(mergeGeometries(fronds), frondMat));
+  const bg = new THREE.OctahedronGeometry(1, 0), m4 = new THREE.Matrix4();
+  const im = new THREE.InstancedMesh(bg, (ANIM || NIGHT) ? new THREE.MeshBasicMaterial({ color: '#ffffff', fog: true }) : crystalMat, beads.length); BEADS = im;
+  beads.forEach((b, i) => { m4.compose(new THREE.Vector3(b[0], b[1], b[2]), new THREE.Quaternion().setFromEuler(new THREE.Euler(R(0, 3), R(0, 3), 0)), new THREE.Vector3(b[3] * 0.7, b[3] * 1.6, b[3] * 0.7)); im.setMatrixAt(i, m4); });
+  canopy.add(im);
+  if (ANIM || NIGHT) { const c = new THREE.Color(0.5, 0.45, 0.6); for (let i = 0; i < beads.length; i++) im.setColorAt(i, c); }
+  if (D.spike) { const sp = new THREE.ConeGeometry(D.top * 2.2, 170, 7, 1); sp.translate(0, D.H + 70, 0); canopy.add(new THREE.Mesh(sp, crystalMat)); }
+  if (false) { const cap = new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2); cap.scale(D.crown === 'dome' ? 330 : 300, 150, D.crown === 'dome' ? 330 : 300); cap.translate(0, D.H - 40, 0); canopy.add(new THREE.Mesh(cap, new THREE.MeshStandardMaterial({ color: '#a9bfb6', roughness: 0.8, emissive: '#7a5ac8', emissiveIntensity: 0.12, map: barkTex([8, 4]) }))); }
+}
+
+// ---------------------------------------------------------------- the Woods around it
+// the pools: still black water lit lilac from below
+const pool = new THREE.Mesh(new THREE.PlaneGeometry(14000, 14000), new THREE.MeshStandardMaterial({ color: '#0d0f1a', roughness: 0.08, metalness: 0.85, emissive: '#ffffff', emissiveMap: poolTex, emissiveIntensity: 0.5 }));
+pool.rotation.x = -Math.PI / 2; scene.add(pool);
+// the sunken plaza of drowned marble, where the court view stands
+{
+  const marble = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#c9c4cf'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(80,70,100,0.5)'; for (let i = 0; i <= 8; i++) { g.lineWidth = 3; g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); } for (let i = 0; i < 200; i++) { g.strokeStyle = `rgba(120,110,140,${R(0.05, 0.2)})`; g.lineWidth = 1; g.beginPath(); g.moveTo(R(0, w), R(0, h)); g.lineTo(R(0, w), R(0, h)); g.stroke(); } }, [10, 10]);
+  const plaza = new THREE.Mesh(new THREE.CircleGeometry(120, 48), new THREE.MeshStandardMaterial({ map: marble, roughness: 0.35, metalness: 0.1, color: '#8d879a' }));
+  plaza.rotation.x = -Math.PI / 2; plaza.position.set(0, 0.4, D.R0 * 3.1 + 260); scene.add(plaza);
+  for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, s = new THREE.Mesh(new THREE.BoxGeometry(R(3, 6), R(4, 14), R(3, 6)), new THREE.MeshStandardMaterial({ color: '#5d5868', roughness: 0.9 })); s.position.set(plaza.position.x + Math.cos(a) * 112, 3, plaza.position.z + Math.sin(a) * 112); s.rotation.y = R(0, 3); scene.add(s); }
+}
+// the silver weeping willows: one willow built from the same pieces, instanced through the Woods (30 m high)
+{
+  const tg = [], fg = [];
+  tg.push(sweep(spline([[0, 0, 0], [0.6, 8, 0.2], [-0.3, 16, 0.4], [0.2, 22, 0]]), (t) => 1.4 * (1 - t * 0.6), 10, 6));
+  for (let f = 0; f < 46; f++) {
+    const a = f / 46 * Math.PI * 2 + R(-0.2, 0.2), r = R(2, 9), y = R(19, 27), L = R(12, 22);
+    const pts = []; for (let i = 0; i <= 4; i++) { const u = i / 4; pts.push(new THREE.Vector3(Math.cos(a) * (r + u * 3), y + (i === 0 ? 0 : 1.5 * Math.sin(u * 2)) - L * u * u, Math.sin(a) * (r + u * 3))); }
+    const g = sweep(new THREE.CatmullRomCurve3(pts), (u) => 0.5 - 0.35 * u, 6, 3);
+    const col = []; for (let i = 0; i < g.attributes.position.count; i++) { const u = g.attributes.uv.getX(i); const c = new THREE.Color('#c3d3cc').lerp(new THREE.Color('#b9a6e6'), u * u); col.push(c.r, c.g, c.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); fg.push(g);
+  }
+  const trunkG = mergeGeometries(tg), frondG = mergeGeometries(fg);
+  const spots = []; const plazaZ = D.R0 * 3.1 + 260;
+  for (let i = 0; i < 6000 && spots.length < 1700; i++) { const r = D.R0 * 1.3 + Math.pow(rnd(), 1.6) * 4200, a = R(0, Math.PI * 2), x = Math.cos(a) * r, z = Math.sin(a) * r; if (Math.hypot(x, z - plazaZ) < 150) continue; spots.push([x, z, R(0.7, 1.35), R(0, 6.28)]); }
+  const tm = new THREE.InstancedMesh(trunkG, new THREE.MeshStandardMaterial({ color: '#c8cfd8', roughness: 0.8 }), spots.length);
+  const fm = new THREE.InstancedMesh(frondG, new THREE.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.7, emissive: '#6a50b0', emissiveIntensity: 0.14 }), spots.length);
+  const m4 = new THREE.Matrix4(); spots.forEach((s, i) => { m4.compose(new THREE.Vector3(s[0], 0, s[1]), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, s[3], 0)), new THREE.Vector3(s[2], s[2], s[2])); tm.setMatrixAt(i, m4); fm.setMatrixAt(i, m4); });
+  scene.add(tm); scene.add(fm);
+}
+// lilac mist at ground level, always: soft drifts of it among the willows, thickest round the roots
+{
+  const puff = canvasTex(256, 256, (g, w, h) => { const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const sm = new THREE.SpriteMaterial({ map: puff, color: '#c9b6f2', transparent: true, opacity: 0.16, depthWrite: false, fog: true });
+  for (let i = 0; i < 520; i++) { const r = Math.pow(rnd(), 1.4) * 3600 + D.R0 * 0.6, a = R(0, Math.PI * 2), sz = R(60, 220); const sp = new THREE.Sprite(sm); sp.position.set(Math.cos(a) * r, R(4, 22), Math.sin(a) * r); sp.scale.set(sz * 2.4, sz * 0.5, 1); scene.add(sp); }
+}
+// the sky: deep twilight above, lilac at the horizon
+{
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(9000, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: {}, vertexShader: 'varying vec3 vp; void main(){ vp = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'varying vec3 vp; void main(){ float h = normalize(vp).y; vec3 hor = vec3(0.50,0.40,0.70); vec3 mid = vec3(0.20,0.16,0.38); vec3 top = vec3(0.04,0.04,0.12); vec3 c = mix(hor, mid, smoothstep(0.0,0.25,h)); c = mix(c, top, smoothstep(0.25,0.9,h)); gl_FragColor = vec4(c,1.0); }' }));
+  scene.add(sky);
+  const stars = new THREE.BufferGeometry(), sp = []; for (let i = 0; i < 1400; i++) { const a = R(0, Math.PI * 2), e = R(0.25, 1.5); sp.push(8500 * Math.cos(e) * Math.cos(a), 8500 * Math.sin(e), 8500 * Math.cos(e) * Math.sin(a)); } stars.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+  scene.add(new THREE.Points(stars, new THREE.PointsMaterial({ color: '#e8e0ff', size: 2, sizeAttenuation: false, fog: false })));
+}
+// the night: the Chord, the band of star-dust (the owner's Phase 21 ruling), drawn as the game draws it (Phase 113b): a river
+// of stars with dust lanes and a bright core low in the east, eight faint note-stars along it in the notes' colours, three far galaxies
+if (NIGHT) {
+  scene.children.filter((o) => o.isMesh && o.geometry.type === 'SphereGeometry' && o.material.isShaderMaterial).forEach((o) => scene.remove(o));
+  scene.children.filter((o) => o.isPoints).forEach((o) => scene.remove(o));
+  scene.children.filter((o) => o.isSprite).forEach((o) => { o.material.color.set('#4a3d78'); o.material.opacity = 0.1; });
+  let ns = 9127; const nr = () => { ns |= 0; ns = (ns + 0x6D2B79F5) | 0; let t = Math.imul(ns ^ (ns >>> 15), 1 | ns); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const gauss = () => Math.sqrt(-2 * Math.log(nr() + 1e-9)) * Math.cos(6.2832 * nr());
+  const d1 = new THREE.Vector3(-0.9, 0.07, -0.43).normalize(), d2 = new THREE.Vector3(0.5, 0.8, -0.33).normalize();
+  const n = new THREE.Vector3().crossVectors(d1, d2).normalize(), u = d1.clone(), v = new THREE.Vector3().crossVectors(n, u).normalize();
+  const core = d1.clone();   // the core, low in the east
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(9000, 64, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { N: { value: n }, C: { value: core } },
+    vertexShader: 'varying vec3 vp; void main(){ vp = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `uniform vec3 N; uniform vec3 C; varying vec3 vp;
+      float h3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+      float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+                   mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+      float fbm(vec3 p){ float a = 0.5, s = 0.0; for (int k = 0; k < 5; k++) { s += a * vn(p); p *= 2.03; a *= 0.5; } return s; }
+      void main(){ vec3 d = normalize(vp); float h = d.y;
+        vec3 c = mix(vec3(0.085,0.06,0.15), vec3(0.022,0.018,0.05), smoothstep(0.0,0.22,h)); c = mix(c, vec3(0.004,0.004,0.012), smoothstep(0.22,0.85,h));
+        float off = dot(d, N), w = fbm(d * 7.0), cw = exp(-pow(distance(d, C) / 0.42, 2.0));
+        float band = exp(-pow((off + 0.025 * (w - 0.5)) / (0.07 + 0.05 * cw), 2.0)) * smoothstep(0.28, 0.8, fbm(d * 11.0 + 3.0)) * (0.6 + 0.8 * fbm(d * 40.0));
+        float lane = exp(-pow((off - 0.012 + 0.035 * (fbm(d * 5.0 + 9.0) - 0.5)) / 0.022, 2.0)) * smoothstep(0.3, 0.6, fbm(d * 9.0 + 1.0));
+        band *= 1.0 - 0.92 * lane; band *= 1.0 + 1.6 * cw;
+        vec3 bc = mix(vec3(0.34,0.31,0.52), vec3(0.95,0.82,0.92), cw);
+        c += bc * band * 0.085 * smoothstep(-0.02, 0.08, h);
+        gl_FragColor = vec4(c, 1.0); }` }));
+  sky.renderOrder = -1; scene.add(sky);
+  const pos = [], col = [], sz = [];
+  const add = (dir, rgb, k, size) => { if (dir.y < 0.015) return; dir.normalize().multiplyScalar(8500); pos.push(dir.x, dir.y, dir.z); col.push(rgb[0] * k, rgb[1] * k, rgb[2] * k); sz.push(size); };
+  const tint = () => { const t = nr(); return t < 0.15 ? [1.0, 0.85, 0.7] : t < 0.4 ? [0.8, 0.86, 1.0] : [0.95, 0.94, 1.0]; };
+  for (let i = 0; i < 7000; i++) { const k = Math.pow(nr(), 3.2); add(new THREE.Vector3(gauss(), Math.abs(gauss()) + 0.05, gauss()), tint(), 0.25 + 1.3 * k, 1.4 + 2.6 * k); }
+  for (let i = 0; i < 26000; i++) { const a = nr() * 6.2832, w = gauss() * 0.06 * (1 + 0.8 * Math.exp(-Math.pow(a / 0.6, 2))); const k = Math.pow(nr(), 4);
+    add(u.clone().multiplyScalar(Math.cos(a)).addScaledVector(v, Math.sin(a)).addScaledVector(n, w), tint(), 0.18 + 1.0 * k, 1.1 + 2.0 * k); }
+  const NOTE_RGB = [[74, 156, 98], [180, 96, 62], [118, 128, 150], [186, 158, 86], [108, 196, 206], [100, 154, 206], [154, 112, 200], [124, 114, 134]];   // the game's eight notes, Rootday to Nullday
+  NOTE_RGB.forEach((c, k) => { const m = Math.max(...c), a = 0.25 + k * 0.23; add(u.clone().multiplyScalar(Math.cos(a)).addScaledVector(v, Math.sin(a)).addScaledVector(n, 0.03 * Math.sin(k * 2.1)), [0.6 + 0.4 * c[0] / m, 0.6 + 0.4 * c[1] / m, 0.6 + 0.4 * c[2] / m], 1.7, 5.0); });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('col', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('sz', new THREE.Float32BufferAttribute(sz, 1));
+  scene.add(new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending,
+    vertexShader: 'attribute float sz; attribute vec3 col; varying vec3 vc; void main(){ vc = col; gl_PointSize = sz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'varying vec3 vc; void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.0, d); gl_FragColor = vec4(vc * a * a, 1.0); }' })));
+  const gal = canvasTex(256, 128, (gg, w, h) => { const gr = gg.createRadialGradient(128, 64, 0, 128, 64, 64); gr.addColorStop(0, 'rgba(255,245,250,0.95)'); gr.addColorStop(0.15, 'rgba(220,200,240,0.5)'); gr.addColorStop(1, 'rgba(120,100,180,0)'); gg.fillStyle = gr; gg.save(); gg.translate(128, 64); gg.scale(2, 0.55); gg.translate(-128, -64); gg.fillRect(0, 0, w, h); gg.restore(); });
+  [[-0.55, 0.62, -0.56, 0.6, 210], [0.35, 0.75, -0.55, -0.4, 150], [-0.15, 0.35, -0.95, 1.1, 120]].forEach(([x, y, z, rot, s]) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: gal, transparent: true, opacity: 0.55, depthWrite: false, fog: false, blending: THREE.AdditiveBlending, rotation: rot })); sp.position.copy(new THREE.Vector3(x, y, z).normalize().multiplyScalar(8400)); sp.scale.set(s, s * 0.5, 1); scene.add(sp); });
+}
+// light: twilight from above, and the pools' lilac from below, so every face is lit from the chin
+scene.add(NIGHT ? new THREE.HemisphereLight('#2a2652', '#40267f', 0.32) : new THREE.HemisphereLight('#8a7fc4', '#6a48b8', 1.05));
+const moon = new THREE.DirectionalLight('#c8c6ff', NIGHT ? 0.0 : 0.55); moon.position.set(-2000, 2600, 1200); scene.add(moon);
+const under = new THREE.DirectionalLight('#a57cff', NIGHT ? 0.38 : 0.7); under.position.set(300, -400, 900); scene.add(under);   // the pools' light, from below
+
+
+// ---------------------------------------------------------------- the views
+const cam = new THREE.PerspectiveCamera(VIEW === 'far' ? 42 : 74, W / H, 1, 20000);
+const plazaZ = D.R0 * 3.1 + 260;
+if (VIEW === 'court') { if (D.crown === 'fountain') { cam.position.set(-60, 1.7, 700); cam.lookAt(0, D.H * 0.6, 0); } else { cam.position.set(-18, 1.7, plazaZ + 40); cam.lookAt(0, D.H * 0.5, 0); } }
+else { cam.position.set(1750, 230, 2300); cam.lookAt(0, D.H * 0.5, 0); }
+
+// ================================================================ BAKE (Phase 146): full-sky maps of the Canopy as seen from one spot
+// ?bake=1&cx=&cz=&ey=  (metres; the Court is cz=640 south of the trunk's axis). window.__bake = { col, glow, dist, cry } data URLs,
+// each an equirectangular map of the upper half of the sky, BW columns round (az = atan2(z, x), the game's map axes) by BH rows
+// from the horizon to the zenith.
+if (Q.get('bake') === '1') {
+  const BW = +(Q.get('bw') || 3072), BH = BW / 4, FACE = +(Q.get('face') || 1536);
+  scene.children.forEach((o) => { if (o !== canopy && !o.isLight) o.visible = false; });
+  scene.fog = null; scene.background = new THREE.Color(0, 0, 0);
+  renderer.toneMapping = THREE.NoToneMapping;
+  const pos = new THREE.Vector3(+(Q.get('cx') || 0), +(Q.get('ey') || 1.7), +(Q.get('cz') || 640));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const key = new THREE.DirectionalLight('#e6dcff', 1.6); key.position.set(-2400, 1100, 1500); key.target.position.set(0, 400, 0);
+  key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0004; key.shadow.normalBias = 2;
+  Object.assign(key.shadow.camera, { left: -1500, right: 1500, top: 1500, bottom: -1500, near: 100, far: 7000 }); key.shadow.camera.updateProjectionMatrix();
+  scene.add(key); scene.add(key.target);
+  canopy.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  scene.children.forEach((o) => { if (o.isHemisphereLight) o.intensity *= 0.55; });
+  const crt = new THREE.WebGLCubeRenderTarget(FACE, { generateMipmaps: false });
+  const cc = new THREE.CubeCamera(0.5, 30000, crt); cc.position.copy(pos); scene.add(cc);
+  const out = new THREE.WebGLRenderTarget(BW, BH, { depthBuffer: false });
+  const eq = new THREE.ShaderMaterial({ uniforms: { cube: { value: crt.texture }, mode: { value: 0 } }, depthTest: false, depthWrite: false,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: `uniform samplerCube cube; uniform int mode; varying vec2 vUv;
+      vec3 aces(vec3 x){ return clamp(x * (2.51 * x + 0.03) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
+      void main(){ float az = vUv.x * 6.2831853 - 3.14159265, el = vUv.y * 1.5707963;
+        vec3 d = vec3(cos(az) * cos(el), sin(el), sin(az) * cos(el));
+        vec4 c = textureCube(cube, d);
+        if (mode == 0) c.rgb = pow(aces(c.rgb * 1.05), vec3(1.0 / 2.2));
+        if (mode == 1) c.rgb = pow(clamp(c.rgb * 0.5, 0.0, 1.0), vec3(1.0 / 2.2));
+        gl_FragColor = vec4(c.rgb, 1.0); }` });
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), eq), qs = new THREE.Scene(); qs.add(quad);
+  const qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const grab = (mode) => {
+    cc.update(renderer, scene);
+    eq.uniforms.mode.value = mode; renderer.setRenderTarget(out); renderer.render(qs, qc); renderer.setRenderTarget(null);
+    const px = new Uint8Array(BW * BH * 4); renderer.readRenderTargetPixels(out, 0, 0, BW, BH, px);
+    const c = document.createElement('canvas'); c.width = BW; c.height = BH; const g = c.getContext('2d'), id = g.createImageData(BW, BH);
+    for (let y = 0; y < BH; y++) id.data.set(px.subarray((BH - 1 - y) * BW * 4, (BH - y) * BW * 4), y * BW * 4);   // row 0 = the zenith at the top
+    g.putImageData(id, 0, 0); return c.toDataURL('image/png');
+  };
+  const meshes = []; canopy.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  const keep = meshes.map((o) => o.material), lights = scene.children.filter((o) => o.isLight), li = lights.map((l) => l.intensity);
+  const R = {};
+  // 1. colour: lit by the dusk light, no glow
+  const saved = new Map(); [barkMat, rootMat, boughMat, frondMat, crystalMat].forEach((m) => { saved.set(m, m.emissiveIntensity); m.emissiveIntensity = m === crystalMat ? 0.3 : m === frondMat ? 0.08 : +(Q.get('veins') || 0.22); });
+  if (BEADS) BEADS.material = crystalMat;
+  R.col = grab(0);
+  // 2. glow: the lights out, the glow alone (veins, fronds' faint lilac, the crystals)
+  saved.forEach((v, m) => { m.emissiveIntensity = v; }); lights.forEach((l) => { l.intensity = 0; }); key.intensity = 0;
+  R.glow = grab(1);
+  lights.forEach((l, i) => { l.intensity = li[i]; }); key.intensity = 1.6;
+  // 3. distance (metres / 4000) in red, coverage in green
+  scene.overrideMaterial = new THREE.ShaderMaterial({ uniforms: { P: { value: pos } }, vertexShader: 'varying vec3 wp; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); wp = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: 'uniform vec3 P; varying vec3 wp; void main(){ gl_FragColor = vec4(clamp(distance(wp, P) / 4000.0, 0.0, 1.0), 1.0, 0.0, 1.0); }' });
+  if (BEADS) { BEADS.material = scene.overrideMaterial; }
+  R.dist = grab(2);
+  scene.overrideMaterial = null;
+  // 4. the crystals: each bead's phase in red over a flag in green, everything else black (so it still hides the beads behind it)
+  const black = new THREE.MeshBasicMaterial({ color: 0x000000 }); meshes.forEach((o) => { o.material = black; });
+  if (BEADS) {
+    BEADS.material = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const c = new THREE.Color(); for (let i = 0; i < BEADS.count; i++) { const ph = 1 / 255 + (((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1) * (254 / 255); c.setRGB(ph, 1, 0); BEADS.setColorAt(i, c); }
+    BEADS.instanceColor.needsUpdate = true;
+  }
+  R.cry = grab(2);
+  meshes.forEach((o, i) => { o.material = keep[i]; });
+  window.__bake = R; window.__done = true;
+  throw new Error('baked');   // stop here: no composer, no frame
+}
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, cam));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.85, 0.55, 0.72));
+composer.addPass(new OutputPass());
+// the crystals, each in its own slow time: dim, then swelling to a bright point for a second or two, then dim again.
+// One loop of LOOP seconds; each crystal flares once or twice in it, at its own moment (a hash of its index, no random draws)
+const LOOP = 12;
+window.__setT = (t) => {
+  if (BEADS) { const c = new THREE.Color(); for (let i = 0; i < BEADS.count; i++) {
+    const ph = (Math.sin(i * 12.9898) * 43758.5453) % 1, k = 1 + ((Math.sin(i * 78.233) * 9631.17) % 1 > 0.55 ? 1 : 0);
+    const s = Math.sin(6.2832 * (k * t / LOOP + ph)), w = Math.pow(Math.max(0, s), 14);
+    const b = 0.42 + 3.4 * w; c.setRGB(b * (0.82 + 0.18 * w), b * (0.72 + 0.28 * w), b); BEADS.setColorAt(i, c); }
+    BEADS.instanceColor.needsUpdate = true; }
+  composer.render();
+};
+window.__setT(+(Q.get('t') || 0));
+window.__done = true;
+</script>
+</body></html>

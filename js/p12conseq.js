@@ -42,7 +42,11 @@ const P12CONSEQ = (function () {
   const int = (k) => { const v = Number(F()[k]); return Number.isFinite(v) ? v | 0 : 0; };
 
   const GROVE = 'whispergrove', DEEP = 'deepwoods';
-  const CANOPY_CELL = [31, 12], SHELF = [31.5, 13.5], CANOPY_TOP = 550, CANOPY_TEX = 'p12_canopy_tex';
+  // (Phase 146) the Canopy is js/canopy146.js's now: drawn in the sky over the Grove, and walked to at its foot; the shelf
+  // and its candles stand on that map (CANOPY146.UNDER, at CANOPY146.SHELF), and the one tall column is not built
+  const C146 = typeof CANOPY146 !== 'undefined' && CANOPY146 && CANOPY146.UNDER;
+  const CMAP = C146 ? CANOPY146.UNDER : GROVE;
+  const CANOPY_CELL = [31, 12], SHELF = C146 ? CANOPY146.SHELF.slice() : [31.5, 13.5], CANOPY_TOP = 550, CANOPY_TEX = 'p12_canopy_tex';
   const NPC_BIT = { ignatius: 1, vane: 2, bettany: 4, tobiah: 8 };
 
   // ================================================================ the words
@@ -351,7 +355,7 @@ const P12CONSEQ = (function () {
   }
   function rebuildCanopy() {
     try {
-      const m = G.maps && G.maps[GROVE]; if (!m) return 0;
+      const m = G.maps && G.maps[CMAP]; if (!m) return 0;
       for (let k = m.entities.length - 1; k >= 0; k--) if (m.entities[k] && m.entities[k]._p12c !== undefined) m.entities.splice(k, 1);
       if (off()) return 0;
       let n = 0;
@@ -365,7 +369,7 @@ const P12CONSEQ = (function () {
     if (i === null || i === undefined) { say(T.saidGeneric, 'voice', 6000); firstCandle(); return true; }
     if (isLit(i)) { say(fmt(T.lit, name || ''), '', 3500); return false; }
     if (!markCanopy(i)) return false;
-    try { const m = G.maps[GROVE]; if (m) placeFlame(m, i); } catch (e) { warnOnce('flame', e); }
+    try { const m = G.maps[CMAP]; if (m) placeFlame(m, i); } catch (e) { warnOnce('flame', e); }
     try { Audio_.sfx.song(392, 1.0); } catch (e) { /* no audio */ }
     say(fmt(T.said, name || ''), 'voice', 7000);
     firstCandle();
@@ -377,7 +381,7 @@ const P12CONSEQ = (function () {
   // as js/r3d21.js builds its own wall faces (u across the face, v in world units down from the top, so the seamless
   // texture repeats once a unit with no rung). The classic view draws the cell as the wall it is (R26: 3D only).
   function canopyMesh(m, h) {
-    if (!m || m.id !== GROVE || !h || !h.B || off()) return 0;
+    if (C146 || !m || m.id !== GROVE || !h || !h.B || off()) return 0;
     const [x, y] = CANOPY_CELL, c = m.get(x, y); if (!c || c.tex !== CANOPY_TEX) return 0;
     const B = h.B, L = h.tex(CANOPY_TEX), mat = h.MAT.wall, z0 = 1, z1 = CANOPY_TOP;
     const FACES = [[x + 1, y, x + 1, y + 1, 0, 1, 1, 0, 1], [x, y, x, y + 1, 1, 0, -1, 0, 1], [x, y + 1, x + 1, y + 1, 1, 0, 0, 1, 0.8], [x, y, x + 1, y, 0, 1, 0, -1, 0.8]];
@@ -399,11 +403,12 @@ const P12CONSEQ = (function () {
       buildAllMaps = function () {
         const maps = _b.apply(this, arguments);
         try {
-          const m = maps && maps[GROVE];
+          const m = maps && maps[CMAP];
           if (m) {
             // a plain wall cell, so the map keeps its flat renderer (a cell with its own top would turn the whole of
-            // Whisper-Grove over to the relief walk); the kilometre above it is the 3D view's (canopyMesh below)
-            m.set(CANOPY_CELL[0], CANOPY_CELL[1], { tex: CANOPY_TEX, p12canopy: CANOPY_TOP });
+            // Whisper-Grove over to the relief walk); the kilometre above it is the 3D view's (canopyMesh below).
+            // Since Phase 146 the Canopy is in the sky and has its own foot: no column
+            if (!C146) m.set(CANOPY_CELL[0], CANOPY_CELL[1], { tex: CANOPY_TEX, p12canopy: CANOPY_TOP });
             // the shelf is a real entity: it goes before the scenery's transient props (js/scenery.js keeps those last),
             // and after baseCount, so saved entity indexes never shift
             const shelf = { kind: 'deco', sprite: 'p12_shelf', x: SHELF[0], y: SHELF[1], solid: true, radius: 0.3, scale: 0.5, label: TX.shelf, use: 'p12_canopy' };
@@ -445,12 +450,12 @@ const P12CONSEQ = (function () {
     }
     if (typeof loadMap === 'function') {
       const _l = loadMap;
-      loadMap = function () { const r = _l.apply(this, arguments); try { sanitize(); if (G.mapId === GROVE) rebuildCanopy(); } catch (e) { warnOnce('load', e); } return r; };
+      loadMap = function () { const r = _l.apply(this, arguments); try { sanitize(); if (G.mapId === CMAP) rebuildCanopy(); } catch (e) { warnOnce('load', e); } return r; };
     }
   }
   wire();
 
-  return { TX, TEXTS, SHELF, CANOPY_CELL, CANOPY_TOP, CANOPY_TEX, off, sanitize, markNpc, seenNpc, ignatiusNotice, noticeFor, ambient, residue, mournerAfter,
+  return { TX, TEXTS, SHELF, CMAP, CANOPY_CELL, CANOPY_TOP, CANOPY_TEX, off, sanitize, markNpc, seenNpc, ignatiusNotice, noticeFor, ambient, residue, mournerAfter,
     echoIfDue, listenIfDue, campUse, date, daysLine, canopyNames, markCanopy, setCandle, rebuildCanopy, paintCanopy, canopyMesh };
 })();
 if (typeof window !== 'undefined') window.P12CONSEQ = P12CONSEQ;
