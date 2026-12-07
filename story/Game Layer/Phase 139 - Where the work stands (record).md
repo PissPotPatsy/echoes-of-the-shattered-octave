@@ -106,7 +106,7 @@ What is built from them: the reworded line (`Owed, 30 Nov 2026 - two games alike
 
 ## 11. What was not verified
 
-- **Nothing was pushed.** The branch is local and the delivery is a patch; there is no pull request for it yet.
+- **Delivered after this record was written:** the branch was pushed and merged as PR #17 (merge commit `df4c2fac`); the patch was not separately applied to a clean clone before that merge.
 - The patch was not applied to a clean clone by anyone but the author.
 - Each ticked box was verified against its record and the existence of the code the record names. None was replayed in the browser in this phase; if a record is itself wrong, this phase repeats its error rather than catching it.
 - Markdown table rendering is not checked by any test; the tables were read as text.

@@ -90,7 +90,7 @@ The run was staged from the console on the committed build, with the service wor
 
 ## 7. What is not built, and why
 
-- **Pushed, with PR #18:** `p141-penitent` is on GitHub and PR #18 is open against `main`. The earlier transport note — no credential, patch bundle and token recipe — is superseded; the branch was delivered through a temporary Actions import and no token is needed now. The owner's run remains the gate.
+- **Merged, with PR #18:** `p141-penitent` was pushed and PR #18 merged into `main` at `c0597cc8`. The earlier transport note — no credential, patch bundle and token recipe — is superseded; the branch was delivered through a temporary Actions import and no token is needed now. The owner's run remains the gate.
 - **Nobody walked it with the keys:** the camera was placed at the tail for the picture; a hand-played walk of the whole column is the owner's run's job.
 - **The wheel** is Phase 140's design, not this branch.
 
