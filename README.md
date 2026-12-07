@@ -88,6 +88,13 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![The Willow Walks at dusk](screenshots/p146/146c-walks.jpg) | ![The Walks at night](screenshots/p146/146c-walksnight.jpg) |
 | ![The Plaza of the Willows](screenshots/p146/146c-plaza.jpg) | ![The woman in the doorway](screenshots/p146/146c-doorway.jpg) |
 
+**A Cordon checkpoint, and Cordon-Captain Reyes (Phase 146d, 7 December 2026).** South from the Court, the road out of the Grove runs through the woods to the Synod's Cordon: a striped barrier down and chained, four troopers in iron-grey who keep the field manual and will not look at you, a Hollow standing at the pole till evening, a board of rotations three weeks long, four bowls of porridge nobody has eaten. Cordon-Captain Reyes is by his hut: he rotates his men every three weeks, because longer and they stop eating, and writes an honest report every week that nobody reads. This week's is on the table in the hut. Read it to the end. Nobody here is hostile, and nothing can be lost.
+
+| | |
+|---|---|
+| ![The road out, and the Cordon](screenshots/p146/146d-cordon.jpg) | ![The barrier at dusk](screenshots/p146/146d-barrier.jpg) |
+| ![Cordon-Captain Reyes](screenshots/p146/146d-reyes.jpg) | ![Talking to Reyes](screenshots/p146/146d-reyestalk.jpg) |
+
 **The six calling consequences (P1.2, 6 December 2026).** The people who matter notice what you were: Ignatius Crane sees a Flambeau Penitent's bearer's habit and asks which chapter; Vane sees a Corsair count the room and names his pistols, Last Rites and Second Opinion; Bettany hears a Cantor's breath and remembers whether you were at the Madder birth; Tobiah sees a Quarry-Hand's hands. The ledger and the logbook print real dates, and the logbook counts the nine days down to Hearthday. The Weeping Canopy now stands in Whisper-Grove's Sunken Court as the books describe it, the Memory Anchor, fused wood and crystal a kilometre high, and on Canopy night you can set a candle at its foot for each name in your ledger. If you answered the voice in the Hedge, the first fire in the Deep Woods brings a grey Echo card; a Glass-Hand can lay the glass on the stone and Listen. Four lines of dialect and feast talk, and a Hollow mourner at the Mausoleum door still waiting for the bell, answered by tone. A new test (45 checks). Record: [`story/Game Layer/P1.2 - The six calling consequences (record).md`](story/Game%20Layer/P1.2%20-%20The%20six%20calling%20consequences%20(record).md).
 
 | | |

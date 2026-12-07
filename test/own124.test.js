@@ -36,7 +36,7 @@ const WANT = { p113f_marrable: 'own_marrable', p100_tr_b: 'own_watch132', p113_t
 // A later phase that adds a person with a borrowed face changes this number: change it here, and say so in its record.
 // Phase 127 (26 Nov 2026): 263. The quarry at work adds five quarrymen of the shift (p60_q127_dayA, dayB, dayC, nightA, nightB),
 // who borrow the townsman's face as the clearing's quarrymen do. They are a crowd: their faces come with the crowds' (FACES124.POOL).
-const BORROWED_BEFORE = 269;   // 263, then 265 from Phase 130 (4 Dec 2026): Ketty Gorran at her door and Noll Haskett the mail-carter borrow the townsfolk's faces; 266 from Phase 114b (4 Dec 2026): Two-Oh-Eight at Tower Six's postern borrows the townsman's; 269 from Phase 114c: Rota-Sergeant Seventy, the Tally's sutler and Store-Clerk One-Twelve at Redoubt Zero
+const BORROWED_BEFORE = 270;   // 263, then 265 from Phase 130 (4 Dec 2026): Ketty Gorran at her door and Noll Haskett the mail-carter borrow the townsfolk's faces; 266 from Phase 114b (4 Dec 2026): Two-Oh-Eight at Tower Six's postern borrows the townsman's; 269 from Phase 114c: Rota-Sergeant Seventy, the Tally's sutler and Store-Clerk One-Twelve at Redoubt Zero; 270 from Phase 146d (7 Dec 2026): Cordon-Captain Reyes borrows the townsman's (his prompt is queued in tools/faces/PROMPTS.tsv)
 const BORROWED = ['townsman', 'townswoman'];
 
 function jpegSize(file) {

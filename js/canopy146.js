@@ -39,7 +39,7 @@ const CANOPY146 = (function () {
   const FLAG = 'canopySky', TWINKLE = 'canopyTwinkle';
   // which baked spot each Grove map sees, and the turn that puts the trunk's axis where that map has it (radians added
   // to the map's bearing before the lookup; the trunk is due north of both the Court and the foot)
-  const VIEWS = { whispergrove: 'court', p31_bellyard: 'court', p61_yard: 'court', p146_walks: 'court', p146_willows: 'court', p146_cordon: 'court', p146_under: 'under' };
+  const VIEWS = { whispergrove: 'court', p31_bellyard: 'court', p61_yard: 'court', p146_walks: 'court', p146_willows: 'court', p146_under: 'under' };
   const TURN = { court: 0, under: Math.atan2(-353, 70) + Math.PI / 2 };
   const SRC = (spot) => 'img/canopy146/' + spot;
   // the Court's root edge and the root path; the foot's way back
