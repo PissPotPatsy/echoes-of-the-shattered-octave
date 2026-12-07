@@ -1,11 +1,16 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>memories146 water</title>
 <style>body{margin:0;background:#06040c;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;font:15px Georgia,serif}
 canvas{image-rendering:pixelated;width:576px}p{color:#d8cdef;font-style:italic;max-width:560px;text-align:center;line-height:1.5;margin:18px 0 0}</style></head><body>
-<canvas id="c" width="192" height="132"></canvas><p id="l"></p>
+<canvas id="c" width="192" height="132"></canvas><p id="l"></p><small id="d" style="margin-top:8px;color:#a89c7c;letter-spacing:0.04em;font:13px Georgia,serif"></small>
 <script src="../../../js/memories146.js"></script>
 <script>
 // one frame of the water at time t for memory i: window.at(i, t, drop) (frames for GIFs and the record)
 const M = MEMORIES146, cv = document.getElementById('c');
-window.at = (i, t, drop) => { M.frameAt(cv, i, t, drop); document.getElementById('l').textContent = t > 1.8 ? M.M[i].line : ''; document.getElementById('l').style.opacity = t > 1.8 ? Math.min(1, (t - 1.8) / 1.2) : 0; };
+// (146f) a deep memory's line comes later, in old gold, and the depth line under it
+window.at = (i, t, drop) => {
+  M.frameAt(cv, i, t, drop); const old = M.M[i].old | 0, t0 = 1.8 + old * 0.7, l = document.getElementById('l'), d = document.getElementById('d');
+  l.textContent = t > t0 ? M.M[i].line : ''; l.style.opacity = t > t0 ? Math.min(1, (t - t0) / 1.2) : 0; l.style.color = old ? '#ddd0b2' : '#d8cdef';
+  const t1 = 3.6 + old * 0.5; d.textContent = old >= 3 ? M.TX.deepest : old === 2 ? M.TX.deeper : ''; d.style.opacity = t > t1 ? Math.min(1, (t - t1) / 2.4) : 0;
+};
 window.__done = true;
 </script></body></html>
