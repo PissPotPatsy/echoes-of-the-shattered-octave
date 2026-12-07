@@ -4,6 +4,10 @@ The owner's approval (7 Dec): "lets go with His report is on the table and cordo
 
 Design: `Phase 146 - The Canopy's Grove (design).md`, section 146d. Code: `js/cordon146.js`. Test: `test/cordon146.test.js`. French: `tools/i18n/p146-cordon.tsv`.
 
+## Ruled 7 December 2026
+
+The owner accepted the invented text: "this was the proposal. Text marked [PROPOSED]: all the invented text, including the report, the troopers' lines and the twenty other Hollow loops." Everything marked [PROPOSED] below is **approved**. See `Rulings of 7 Dec 2026.md`.
+
 ## What was built
 
 **A door in the Court's south edge** at (20, 47), west of the Kestrel's landing, leads to **the Cordon, on the road out** (28 × 40). The road runs south out of the Grove through the woods.

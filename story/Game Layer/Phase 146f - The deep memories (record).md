@@ -66,7 +66,7 @@ The canon behind the masons' supper, the crowned realms and the nine civilizatio
 
 ## About "the proposal"
 
-The owner wrote "I accept your proposal." This chat's earlier turns had been compacted and could not be reread. The proposal was taken to be growing the pool beyond seventy-six memories, which this does.
+The owner's "I accept your proposal" was about the invented text of 146c and 146d, not about this phase. He said so the same evening ("this was the proposal. Text marked [PROPOSED]: all the invented text, including the report, the troopers' lines and the twenty other Hollow loops"). That approval is recorded in `Rulings of 7 Dec 2026.md`. The deep memories' own text stays [PROPOSED] until he rules on it.
 
 ## Pictures
 
