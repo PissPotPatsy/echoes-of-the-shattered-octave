@@ -81,6 +81,13 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Looking up from the Court at night](screenshots/p146/146-courtnight.jpg) | ![At the trunk's foot](screenshots/p146/146-under.jpg) |
 | ![A stranger's memory in the pool](screenshots/p146/146e-pool-ingame.jpg) | ![The memories, as painted](screenshots/p146/146e-memories-1.jpg) |
 
+**The Willow Walks and the Plaza of the Willows (Phase 146c, 7 December 2026).** East of the Court, a marble causeway half under water runs through the Long Colonnade, past a drowned house where the looters keep a tally (NOT AGAIN, in another hand) and a salvage crew who do not speak; at night a voice from the north says names. It ends in **the Plaza of the Willows**, sunken white marble a foot under water, where the four Hollows of Book Four stand at their places among twenty more, and through the arch the Plaza of the Fountains, not entered. Sable has a new subject: count three loops for her census, standing still and quiet by each.
+
+| | |
+|---|---|
+| ![The Willow Walks at dusk](screenshots/p146/146c-walks.jpg) | ![The Walks at night](screenshots/p146/146c-walksnight.jpg) |
+| ![The Plaza of the Willows](screenshots/p146/146c-plaza.jpg) | ![The woman in the doorway](screenshots/p146/146c-doorway.jpg) |
+
 **The six calling consequences (P1.2, 6 December 2026).** The people who matter notice what you were: Ignatius Crane sees a Flambeau Penitent's bearer's habit and asks which chapter; Vane sees a Corsair count the room and names his pistols, Last Rites and Second Opinion; Bettany hears a Cantor's breath and remembers whether you were at the Madder birth; Tobiah sees a Quarry-Hand's hands. The ledger and the logbook print real dates, and the logbook counts the nine days down to Hearthday. The Weeping Canopy now stands in Whisper-Grove's Sunken Court as the books describe it, the Memory Anchor, fused wood and crystal a kilometre high, and on Canopy night you can set a candle at its foot for each name in your ledger. If you answered the voice in the Hedge, the first fire in the Deep Woods brings a grey Echo card; a Glass-Hand can lay the glass on the stone and Listen. Four lines of dialect and feast talk, and a Hollow mourner at the Mausoleum door still waiting for the bell, answered by tone. A new test (45 checks). Record: [`story/Game Layer/P1.2 - The six calling consequences (record).md`](story/Game%20Layer/P1.2%20-%20The%20six%20calling%20consequences%20(record).md).
 
 | | |
