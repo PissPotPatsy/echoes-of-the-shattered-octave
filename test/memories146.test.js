@@ -86,6 +86,29 @@ check(!/\bChristmas|Noël|carol/i.test(src + read('tools/i18n/p146-memories.tsv'
     check(JSON.stringify(b.clamped) === '[0,0,0]', 'bad flags are put back to 0');
     check(b.rmSame, 'reduce motion: the water does not ripple');
     check(JSON.stringify(b.saved) === '[5,3]', 'a save keeps the seen set');
+    // Phase 146f: the deep memories, from ages erased by time
+    const d = await page.evaluate(async () => {
+      const M = MEMORIES146, o = {}, OLD16 = ['kitchen', 'bedroom', 'workshop', 'street', 'orchard', 'field', 'river', 'shore', 'plaza', 'market', 'hill', 'wood', 'hall', 'doorway', 'snowlane', 'deck'];
+      const deep = M.M.map((m, i) => [i, m.old | 0, m.place]).filter((q) => q[1] > 0);
+      o.deep = deep.length; o.depths = [1, 2, 3].map((k) => deep.filter((q) => q[1] === k).length);
+      o.newPlaces = [...new Set(deep.map((q) => q[2]).filter((p) => !OLD16.includes(p)))].length;
+      o.firstDeep = deep[0][0]; o.firstOld = M.M.slice(0, deep[0][0]).every((m) => !m.old);
+      o.room = M.KEYS.length * 30 >= M.N;
+      const i3 = deep.find((q) => q[1] === 3)[0], i1 = deep.find((q) => q[1] === 1)[0];
+      M.show(i3, { t0: performance.now() / 1000 - 6 }); await new Promise((r) => setTimeout(r, 400));
+      const dl = document.getElementById('mem146-deep'); o.deepLine = dl && dl.textContent === M.TX.deepest && dl.style.opacity === '1'; M.ui.close();
+      M.show(i1, { t0: performance.now() / 1000 - 6 }); await new Promise((r) => setTimeout(r, 400));
+      o.shallowLine = document.getElementById('mem146-deep').textContent === ''; M.ui.close();
+      // deeper water: at the same moment a deep memory has come up less far than a near one
+      const cv = document.createElement('canvas'); cv.width = M.VW; cv.height = M.VH; const g = cv.getContext('2d');
+      const diff = (i) => { M.frameAt(cv, i, 2.4, null); const a = g.getImageData(40, 30, 112, 70).data; M.frameAt(cv, i, 20, null); const b = g.getImageData(40, 30, 112, 70).data; let s = 0; for (let k = 0; k < a.length; k += 4) s += Math.abs(a[k] - b[k]); return s; };
+      o.slower = diff(i3) > diff(i1);
+      return o;
+    });
+    check(d.deep >= 48 && d.depths.every((n) => n >= 12) && d.newPlaces >= 15, 'the deep memories: ' + d.deep + ' from lost ages (' + d.depths.join(', ') + ' by depth), in ' + d.newPlaces + ' places that stand nowhere now');
+    check(d.firstOld && d.room, 'the first seventy-six keep their numbers (a save\'s seen set still means the same), and the seen flags hold them all');
+    check(d.deepLine && d.shallowLine, 'the oldest come up with "very far down" under them; the time of the crowns with no depth line');
+    check(d.slower, 'a deep memory rises more slowly through the water than a near one');
     check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
   } catch (e) { fails++; console.log('FAIL ' + (e && e.stack || e)); }
   finally { await browser.close(); }

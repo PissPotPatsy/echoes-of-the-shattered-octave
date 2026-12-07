@@ -81,6 +81,13 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Looking up from the Court at night](screenshots/p146/146-courtnight.jpg) | ![At the trunk's foot](screenshots/p146/146-under.jpg) |
 | ![A stranger's memory in the pool](screenshots/p146/146e-pool-ingame.jpg) | ![The memories, as painted](screenshots/p146/146e-memories-1.jpg) |
 
+**The deep memories (Phase 146f, 7 December 2026).** The Canopy has been catching the dead for ten thousand years, so the pool now also shows memories from ages nobody remembers, in buildings that stand nowhere any more. They come from three depths. The time of the crowns has a crowned hall, the masons laying the Weeping Plaza for their supper, a city of canals, a water-bridge of arches, and a city of white domes and bells. The long middle of the Octave has a city cut into a red cliff, stone giants at a valley gate, a stepped mountain of brick, a roofless hall of pillars, fields stepping down into the clouds, and a town in the trees. The oldest have houses on stilts over a lake, a ring of earth bank, a wall of stones bigger than houses, a painted cave, a dugout boat, and a whole people asleep on a hill with nothing yet to watch for. There are forty-eight of them, none named. The deeper a memory, the slower it rises, the fainter and more gold it is, and the more silt drifts past it.
+
+| | |
+|---|---|
+| ![The deep memories, as painted](screenshots/p146/146f-deep-1.jpg) | ![More of them](screenshots/p146/146f-deep-2.jpg) |
+| ![Three depths in the water](screenshots/p146/146f-water.jpg) | Films: `screenshots/p146/146f-deep-98.mp4`, `146f-deep-110.mp4` |
+
 **The Willow Walks and the Plaza of the Willows (Phase 146c, 7 December 2026).** East of the Court, a marble causeway half under water runs through the Long Colonnade, past a drowned house where the looters keep a tally (NOT AGAIN, in another hand) and a salvage crew who do not speak; at night a voice from the north says names. It ends in **the Plaza of the Willows**, sunken white marble a foot under water, where the four Hollows of Book Four stand at their places among twenty more, and through the arch the Plaza of the Fountains, not entered. Sable has a new subject: count three loops for her census, standing still and quiet by each.
 
 | | |

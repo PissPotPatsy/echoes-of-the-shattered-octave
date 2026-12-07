@@ -16,7 +16,10 @@
 //     animals and things), painted in code at 160 x 100 pixels. [PROPOSED: every scene and line.]
 //  3. AT RANDOM. A private random stream (never Math.random, so no seeded trace shifts) draws one not yet seen; when all
 //     of them have been seen the bag fills again, never repeating the last one first. The seen set is three 30-bit flags,
-//     p146_mem_a, p146_mem_b and p146_mem_c; p146_pool counts the looks (0..999).
+//     p146_mem_a to p146_mem_e (d and e added in 146f); p146_pool counts the looks (0..999).
+//  4. THE DEEP MEMORIES (Phase 146f, 7 Dec 2026). Forty-eight more, from ages and peoples erased by time: the time of the
+//     crowns, the long middle of the Octave, and the oldest, each in buildings that no longer stand anywhere. They come up
+//     from further down: slower, fainter, gone to old gold, with silt rising past them. See the deep memories' block.
 // ============================================================
 'use strict';
 
@@ -249,6 +252,184 @@ const MEMORIES146 = (function () {
       P.rect(118, 8, 3, 66, lit(L, DARKWOOD)); P.poly([[121, 10], [150, 40], [121, 60]], lit(L, [220, 210, 190]));
       return { ground: 92, light: [50, 20], inside: false };
     },
+    // ---- the vanished places (Phase 146f): what the ten thousand years held, and holds no longer. None is named.
+    crownhall(P, L, r) {   // a crowned realm's hall, before the Reckoning: tall windows, banners, a dais
+      P.rect(0, 0, W, H, tone(lit(L, STONE), 0.5));
+      for (let k = 0; k < 4; k++) {
+        const x = 12 + k * 40; P.vgrad(x, 12, 12, 40, L.top, L.low); P.poly([[x, 12], [x + 6, 3], [x + 12, 12]], L.low);
+        P.shaft(x, 52, 12, x - 14, 96, 22, L.sun, 0.2 * L.sk);
+      }
+      const BAN = [[150, 40, 40], [40, 70, 130], [190, 150, 50], [50, 110, 70]];
+      for (let k = 0; k < 4; k++) { const x = 30 + k * 40, c = BAN[k]; P.rect(x, 4, 9, 30, lit(L, c, 1)); P.poly([[x, 34], [x + 4.5, 39], [x + 9, 34]], lit(L, c, 1)); P.rect(x + 3, 12, 3, 3, lit(L, [220, 190, 90], 1)); }
+      P.rect(0, 72, W, 28, lit(L, tone(STONE, 0.72))); for (let y = 74; y < H; y += 6) P.line(0, y, W, y, lit(L, tone(STONE, 0.6)));
+      P.rect(46, 64, 68, 8, lit(L, tone(STONE, 0.95), 1)); P.rect(52, 58, 56, 6, lit(L, tone(STONE, 1.0), 1));
+      P.rect(74, 34, 12, 24, lit(L, [120, 36, 40])); P.rect(72, 30, 16, 5, lit(L, [200, 160, 60], 1)); P.rect(72, 52, 16, 6, lit(L, [110, 30, 34]));
+      return { ground: 94, light: [52, 30], inside: true, win: [12, 12, 12, 40] };
+    },
+    works(P, L, r) {   // the Weeping Plaza being laid, in the time of the crowns: marble half down, a treadwheel crane
+      P.vgrad(0, 0, W, 56, L.top, L.low);
+      for (let k = 0; k < 10; k++) P.ell(r() * 120, 52, 10 + r() * 10, 9, lerp3(L.low, [70, 84, 80], 0.6));
+      P.poly([[136, 0], [W, 0], [W, 74], [150, 66], [142, 40]], lerp3(L.low, [206, 196, 212], 0.55));   // a root, pale, at the edge of things
+      P.rect(0, 56, W, 44, lit(L, EARTH));
+      for (let y = 72; y < H; y += 7) for (let x = W - 18; x > 70 - (y - 72) * 2.2; x -= 18) { P.rect(x, y, 17, 6, lit(L, [232, 228, 236], 1)); P.line(x, y + 6, x + 17, y + 6, lit(L, [180, 176, 190])); }
+      const wc = lit(L, DARKWOOD, 1);
+      for (let k = 0; k < 40; k++) { const a = k / 40 * Math.PI * 2; P.set(34 + Math.cos(a) * 13, 42 + Math.sin(a) * 13, wc); P.set(34 + Math.cos(a) * 12, 42 + Math.sin(a) * 12, wc); }
+      for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI; P.line(34 - Math.cos(a) * 12, 42 - Math.sin(a) * 12, 34 + Math.cos(a) * 12, 42 + Math.sin(a) * 12, wc); }
+      P.line(34, 42, 72, 12, wc); P.line(35, 42, 73, 12, wc); P.line(72, 12, 72, 46, [200, 190, 160]); P.rect(65, 46, 14, 8, lit(L, [236, 232, 240], 1));
+      P.rect(6, 62, 22, 8, lit(L, [228, 224, 232], 1)); P.rect(10, 55, 16, 7, lit(L, [236, 232, 240], 1));
+      return { ground: 94, light: [20, 24], inside: false };
+    },
+    canals(P, L, r) {   // a city of canals: tall narrow houses with green bulb roofs, little bridges, lamp-boats
+      P.vgrad(0, 0, W, 44, L.top, L.low);
+      const HC = [[176, 150, 120], [160, 120, 100], [196, 180, 150], [150, 140, 128]];
+      for (let x = 0; x < W; x += 15) {
+        const h = 30 + ((x * 7) % 13), c = HC[(x / 15) % 4 | 0], y0 = 70 - h;
+        P.rect(x, y0, 14, h + 4, lit(L, c, 1)); P.ell(x + 7, y0 - 3, 6, 5, lit(L, [80, 140, 124], 1)); P.line(x + 7, y0 - 10, x + 7, y0 - 8, lit(L, [80, 140, 124]));
+        for (let wy = y0 + 6; wy < 64; wy += 10) P.rect(x + 4, wy, 3, 5, L.sk < 0.6 ? L.lamp : tone(DARKWOOD, 0.6));
+      }
+      P.vgrad(0, 72, W, 28, lerp3(L.low, [40, 70, 84], 0.55), lerp3(L.top, [16, 26, 40], 0.6));
+      for (let k = 0; k < 36; k++) { const y = 74 + r() * 24, x = r() * W; P.line(x, y, x + 3 + r() * 6, y, lerp3(L.low, [255, 255, 255], 0.3), 0.45); }
+      for (let x = 40; x <= 120; x++) { const y = 60 - Math.sin((x - 40) / 80 * Math.PI) * 8; P.rect(x, y, 1, 4, lit(L, tone(STONE, 0.95), 1)); }
+      return { ground: 92, light: [80, 18], inside: false };
+    },
+    aqueduct(P, L, r) {   // a water-bridge of two tiers of arches across a valley
+      P.vgrad(0, 0, W, 62, L.top, L.low);
+      P.poly([[0, 62], [40, 50], [90, 58], [130, 48], [W, 56], [W, 70], [0, 70]], lerp3(L.low, [96, 110, 100], 0.55));
+      P.vgrad(0, 66, W, 22, lerp3(L.low, [110, 124, 96], 0.6), lit(L, [90, 116, 70]));
+      for (let k = 0; k < 14; k++) P.ell(r() * W, 70 + r() * 10, 6 + r() * 6, 4, lit(L, [70, 96, 60]), 0.8);
+      const c = lit(L, [200, 176, 136], 1), d = lit(L, [170, 146, 110]);
+      P.rect(0, 22, W, 7, c); P.rect(0, 22, W, 1, [210, 226, 240], 0.7); P.rect(0, 50, W, 5, c);
+      for (let x = -4; x < W; x += 20) {
+        P.rect(x, 29, 5, 21, c); P.poly([[x + 5, 29], [x + 9, 29], [x + 5, 33]], c); P.poly([[x + 20, 29], [x + 16, 29], [x + 20, 33]], c);
+        P.rect(x - 1, 55, 7, 32, c); P.poly([[x + 6, 55], [x + 11, 55], [x + 6, 61]], c); P.poly([[x + 21, 55], [x + 16, 55], [x + 21, 61]], c);
+        P.rect(x + 4, 29, 1, 21, d); P.rect(x + 5, 55, 1, 32, d);
+      }
+      P.rect(0, 86, W, 14, lit(L, GRASS, 1)); for (let k = 0; k < 80; k++) P.set(r() * W, 86 + r() * 14, lit(L, tone(GRASS, 0.8 + r() * 0.4)));
+      return { ground: 96, light: [130, 14], inside: false };
+    },
+    domes(P, L, r) {   // a city of white domes and slender bell-towers, seen from a roof terrace
+      P.vgrad(0, 0, W, 62, L.top, L.low);
+      P.rect(0, 56, W, 14, lit(L, [200, 192, 180]));
+      for (let k = 0; k < 12; k++) {
+        const x = 6 + k * 13.5 + r() * 6, y = 46 + r() * 10, s = 4 + r() * 6, c = [232 - r() * 20, 226 - r() * 20, 214 - r() * 20];
+        P.rect(x - s - 2, y + 2, 2 * s + 4, 22, lit(L, tone(c, 0.92))); P.rect(x - s - 2, y + 2, 2 * s + 4, 1, lit(L, tone(c, 0.7)));
+        P.ell(x, y, s, s * 0.95, lit(L, c, 1)); P.ell(x + s * 0.35, y + s * 0.2, s * 0.6, s * 0.7, lit(L, tone(c, 0.82)), 0.6); P.rect(x - 0.5, y - s - 3, 1, 3, lit(L, [186, 134, 64], 1));
+        P.rect(x - 1, y + 8, 2, 4, tone(L.shade, 0.7)); if (L.sk < 0.6 && r() < 0.6) P.rect(x - 1, y + 8, 2, 4, L.lamp, 0.9);
+      }
+      for (let k = 0; k < 4; k++) {
+        const x = 16 + k * 40 + (k % 2) * 6, top = 12 + (k % 3) * 5;
+        P.rect(x, top, 6, 60 - top, lit(L, [232, 226, 216], 1)); P.rect(x - 1, top, 8, 8, tone(L.shade, 0.75));
+        P.ell(x + 3, top + 5, 2.6, 3, lit(L, [190, 136, 60], 1)); P.poly([[x - 2, top], [x + 3, top - 9], [x + 8, top]], lit(L, [186, 134, 64], 1));
+      }
+      P.rect(0, 70, W, 30, lit(L, [216, 198, 172])); P.rect(0, 66, W, 5, lit(L, [232, 218, 192], 1));
+      return { ground: 94, light: [122, 12], inside: false };
+    },
+    cliff(P, L, r) {   // a city cut into a red cliff: rows of doorways, ledges, stairs
+      P.vgrad(0, 0, W, 22, L.top, L.low); P.rect(0, 18, W, 72, lit(L, [170, 104, 80]));
+      for (let y = 20; y < 88; y += 5) P.line(0, y + r() * 2, W, y + r() * 2, lit(L, [150, 92, 72]), 0.6);
+      for (const y of [24, 40, 56]) {
+        P.rect(0, y + 10, W, 2, lit(L, [204, 140, 104], 1));
+        for (let x = (y / 8) % 14; x < W; x += 14) { P.rect(x, y, 6, 10, tone(L.shade, 0.7)); P.poly([[x, y], [x + 3, y - 3], [x + 6, y]], tone(L.shade, 0.7)); if (L.sk < 0.85 && r() < 0.5) P.rect(x + 1, y + 4, 4, 6, L.lamp, 0.85); }
+        for (let k = 0; k < 8; k++) P.rect(20 + y + k * 2, y + 12 + k * 2, 3, 1, lit(L, [206, 146, 110], 1));
+      }
+      P.rect(0, 88, W, 12, lit(L, [150, 118, 88]));
+      return { ground: 98, light: [24, 0], inside: false };
+    },
+    colossi(P, L, r) {   // two stone giants at a valley gate, the road between them
+      P.vgrad(0, 0, W, 72, L.top, L.low);
+      P.poly([[0, 70], [0, 30], [26, 40], [44, 56], [60, 70]], lerp3(L.low, [110, 100, 110], 0.5)); P.poly([[W, 70], [W, 26], [130, 42], [112, 58], [100, 70]], lerp3(L.low, [110, 100, 110], 0.5));
+      P.rect(0, 70, W, 30, lit(L, [160, 140, 110])); P.poly([[70, 70], [90, 70], [120, 100], [40, 100]], lit(L, [186, 166, 130], 1));
+      for (const x of [30, 130]) {
+        const c = lit(L, [176, 160, 136], 1), s = lit(L, [130, 118, 104]);
+        P.rect(x - 14, 80, 28, 7, s); P.rect(x - 9, 24, 18, 56, c); P.ell(x, 16, 7, 8.5, c); P.rect(x - 13, 28, 4, 34, c); P.rect(x + 9, 28, 4, 34, c);
+        P.rect(x - 2, 62, 4, 18, s); P.rect(x + (x < 80 ? 5 : -9), 24, 4, 56, s);
+      }
+      return { ground: 96, light: [80, 8], inside: false };
+    },
+    steps(P, L, r) {   // a stepped mountain of brick with a long ramp, and the flat roofs round it
+      P.vgrad(0, 0, W, 66, L.top, L.low); const c = [190, 152, 104];
+      for (let k = 0; k < 5; k++) { const w = 116 - k * 22, y = 64 - k * 10; P.rect(80 - w / 2, y, w, 10, lit(L, tone(c, 0.88 + k * 0.03), 1)); P.rect(80 - w / 2, y + 9, w, 1, lit(L, tone(c, 0.6))); }
+      P.poly([[73, 74], [87, 74], [84, 24], [76, 24]], lit(L, tone(c, 1.06), 1)); for (let y = 26; y < 74; y += 3) P.line(76 - (y - 24) * 0.06, y, 84 + (y - 24) * 0.06, y, lit(L, tone(c, 0.8)));
+      P.rect(0, 62, W, 20, lit(L, [160, 132, 98])); for (let x = 9; x < W; x += 18) P.rect(x, 64 + (x % 5), 12, 18, lit(L, [168, 138, 102]));
+      for (let x = 0; x < W; x += 18) { const h = 8 + (x * 3) % 6; P.rect(x, 82 - h, 16, h, lit(L, [176, 146, 108], 1)); P.rect(x + 6, 78, 4, 4, tone(L.shade, 0.7)); }
+      P.rect(0, 82, W, 18, lit(L, [168, 140, 100]));
+      return { ground: 96, light: L.sk < 0.5 ? [80, 24] : [30, 10], inside: false };
+    },
+    pillars(P, L, r) {   // a hall of carved pillars, open to the sky
+      P.rect(0, 0, W, H, tone(lit(L, [190, 176, 150]), 0.5)); P.vgrad(0, 0, W, 9, L.top, L.low);
+      for (let k = 0; k < 7; k++) {
+        const x = 4 + k * 24; P.rect(x, 8, 11, 80, lit(L, [204, 190, 162], 1)); P.rect(x - 2, 6, 15, 4, lit(L, [214, 200, 172], 1));
+        for (let y = 14; y < 84; y += 8) { P.rect(x + 2, y, 7, 2, lit(L, [150, 136, 110])); P.set(x + 4, y + 4, lit(L, [140, 126, 100])); P.set(x + 6, y + 4, lit(L, [140, 126, 100])); }
+        P.shaft(x + 13, 9, 7, x + 17, 94, 12, L.sun, 0.24 * L.sk);
+      }
+      P.rect(0, 88, W, 12, lit(L, [172, 158, 132])); P.ell(80, 95, 30, 3, lerp3(L.top, [50, 70, 100], 0.5));
+      return { ground: 94, light: [80, 0], inside: true, win: [0, 0, W, 9] };
+    },
+    terraces(P, L, r) {   // terraced fields stepping down a mountain into the clouds; a long stair
+      P.vgrad(0, 0, W, 44, L.top, L.low);
+      P.poly([[0, 44], [18, 30], [34, 40], [58, 24], [80, 42], [0, 44]], lerp3(L.low, [130, 130, 150], 0.5));
+      P.vgrad(0, 42, W, 58, lerp3(L.low, [250, 250, 252], 0.55), lerp3(L.low, [236, 236, 244], 0.3));
+      for (let k = 0; k < 24; k++) P.ell(r() * W, 46 + r() * 50, 16 + r() * 18, 4 + r() * 3, lerp3(L.low, [255, 255, 255], 0.6), 0.4);
+      for (let j = 0; j < 7; j++) { const y = 40 + j * 9, x0 = 112 - j * 18; P.rect(x0, y, W - x0, 9, lit(L, tone(GRASS, 0.9 + (j % 2) * 0.1), 1)); P.rect(x0, y + 7, W - x0, 2, lit(L, tone(STONE, 0.8))); P.rect(x0 - 2, y, 2, 9, lit(L, tone(STONE, 0.7))); }
+      for (let k = 0; k < 20; k++) P.rect(126 - k * 0.4, 40 + k * 3, 8, 2, lit(L, tone(STONE, 1.0), 1));
+      for (const [x, y] of [[60, 66], [96, 48], [24, 88]]) { P.rect(x - 5, y - 6, 10, 6, lit(L, tone(STONE, 0.9), 1)); P.poly([[x - 7, y - 6], [x, y - 13], [x + 7, y - 6]], lit(L, [170, 140, 80], 1)); }
+      return { ground: 98, light: [30, 10], inside: false };
+    },
+    treetown(P, L, r) {   // a town up in great trees: platforms, round houses, rope bridges
+      P.vgrad(0, 0, W, H, lerp3(L.top, [50, 70, 50], 0.4), lerp3(L.low, [70, 90, 60], 0.4));
+      const T = [22, 82, 140];
+      for (const x of T) P.rect(x - 8, 0, 16, 100, lit(L, [92, 72, 56], 1));
+      for (let k = 0; k + 1 < T.length; k++) for (const dy of [0, 4]) for (let x = T[k] + 18; x < T[k + 1] - 18; x++) { const t = (x - T[k] - 18) / (T[k + 1] - T[k] - 36); P.set(x, 40 + dy + Math.sin(t * Math.PI) * 6, lit(L, [190, 170, 130])); }
+      for (const x of T) {
+        P.rect(x - 18, 40, 36, 3, lit(L, WOOD, 1)); P.ell(x, 33, 12, 8, lit(L, [156, 124, 84], 1)); P.poly([[x - 15, 31], [x, 18], [x + 15, 31]], lit(L, [120, 110, 64], 1));
+        P.rect(x - 2, 33, 4, 7, L.sk < 0.6 ? L.lamp : tone(DARKWOOD, 0.6)); P.line(x + 14, 43, x + 14, 90, lit(L, [190, 170, 130])); P.line(x + 17, 43, x + 17, 90, lit(L, [190, 170, 130]));
+      }
+      P.rect(0, 90, W, 10, lit(L, [70, 80, 50]));
+      return { ground: 96, light: [80, 0], inside: false };
+    },
+    stilts(P, L, r) {   // round houses on stilts over a lake, a plank walk between them
+      P.vgrad(0, 0, W, 50, L.top, L.low); P.rect(0, 48, W, 2, lerp3(L.low, [70, 84, 80], 0.6));
+      P.vgrad(0, 50, W, 50, lerp3(L.low, [80, 100, 110], 0.5), lerp3(L.top, [24, 40, 52], 0.6));
+      for (const x of [24, 74, 128]) {
+        for (const dx of [-10, -3, 4, 11]) { P.line(x + dx, 52, x + dx, 72, lit(L, DARKWOOD)); P.line(x + dx, 72, x + dx, 90, lerp3(lit(L, DARKWOOD), L.top, 0.6), 0.5); }
+        P.rect(x - 14, 50, 28, 3, lit(L, WOOD, 1)); P.rect(x - 11, 38, 22, 12, lit(L, [150, 120, 80], 1)); P.poly([[x - 16, 40], [x, 24], [x + 16, 40]], lit(L, [178, 152, 92], 1));
+        P.rect(x - 3, 42, 6, 8, L.sk < 0.6 ? L.lamp : tone(DARKWOOD, 0.6));
+        P.poly([[x - 16, 74], [x, 92], [x + 16, 74]], lerp3(lit(L, [178, 152, 92]), L.top, 0.7), 0.35);
+      }
+      P.rect(36, 51, 26, 2, lit(L, WOOD, 1)); P.rect(88, 51, 26, 2, lit(L, WOOD, 1));
+      for (let k = 0; k < 30; k++) { const y = 60 + r() * 38, x = r() * W; P.line(x, y, x + 4 + r() * 6, y, lerp3(L.low, [255, 255, 255], 0.3), 0.4); }
+      return { ground: 50, light: [134, 18], inside: false };
+    },
+    ringfort(P, L, r) {   // inside a ring of earth bank and palisade: a round house under thatch
+      P.vgrad(0, 0, W, 52, L.top, L.low);
+      P.poly([[0, 60], [W, 56], [W, 70], [0, 72]], lit(L, [96, 116, 66], 1));
+      for (let x = 0; x < W; x += 3) P.rect(x, 42 + Math.sin(x * 0.05) * 2, 2, 16, lit(L, [112, 88, 62]));
+      P.rect(58, 52, 44, 18, lit(L, [150, 122, 92], 1)); P.poly([[52, 54], [80, 22], [108, 54]], lit(L, [172, 142, 84], 1)); P.rect(76, 58, 8, 12, tone(L.shade, 0.6));
+      for (let k = 0; k < 18; k++) P.set(80 + Math.sin(k * 0.7) * 3, 20 - k * 1.2, [180, 176, 170], 0.45);
+      P.rect(0, 70, W, 30, lit(L, EARTH));
+      return { ground: 94, light: [30, 14], inside: false };
+    },
+    giantwall(P, L, r) {   // a wall of stones bigger than houses, fitted without mortar; a corbelled gate
+      P.vgrad(0, 0, W, 30, L.top, L.low);
+      for (let y = 20; y < 90;) {
+        const h = 10 + r() * 9;
+        for (let x = -r() * 12; x < W;) { const w = 16 + r() * 24; P.poly([[x + r() * 2, y], [x + w, y + r() * 2], [x + w - r() * 2, y + h], [x, y + h - r() * 2]], lit(L, tone(STONE, 0.72 + r() * 0.3), 1)); P.line(x + w, y, x + w - 1, y + h, lit(L, tone(STONE, 0.45))); x += w; }
+        P.line(0, y + h, W, y + h, lit(L, tone(STONE, 0.45))); y += h;
+      }
+      P.poly([[68, 90], [68, 52], [80, 38], [92, 52], [92, 90]], tone(L.shade, 0.55)); P.rect(62, 50, 36, 4, lit(L, tone(STONE, 1.0), 1));
+      P.rect(0, 90, W, 10, lit(L, EARTH));
+      return { ground: 96, light: [20, 10], inside: false };
+    },
+    cave(P, L, r) {   // a cave by firelight, its wall painted
+      P.rect(0, 0, W, H, [28, 20, 16]);
+      for (let k = 0; k < 46; k++) P.ell(r() * W, r() * 84, 10 + r() * 18, 6 + r() * 10, [58 + r() * 24, 44 + r() * 16, 34 + r() * 12], 0.5);
+      P.rect(0, 86, W, 14, [44, 32, 26]);
+      const ochre = [150, 56, 36];
+      for (const [x, y, s] of [[60, 34, 1.1], [104, 28, 0.9], [130, 46, 0.7]]) beast(P, x, y, s, ochre);
+      for (const [x, y] of [[36, 30], [42, 36], [150, 24]]) hand(P, x, y, ochre);
+      P.glow(30, 86, 70, [255, 140, 60], 0.9); P.glow(30, 88, 20, [255, 220, 150], 0.9);
+      return { ground: 94, light: [30, 84], inside: true, win: [0, 0, 0, 0] };
+    },
   };
 
   // ---------------------------------------------------------------- the weather and the air
@@ -267,7 +448,8 @@ const MEMORIES146 = (function () {
 
   // ---------------------------------------------------------------- people and animals (silhouettes lit from one side)
   // x: the feet's centre, g: the ground line, h: height in pixels; opt: { sit, kneel, child, old, skirt, face (1 right, -1
-  // left), arm: 'up' | 'out' | 'hold' | 'reach' | 'down', carry: true, hair: colour, col: clothes colour }
+  // left), arm: 'up' | 'out' | 'hold' | 'reach' | 'down', carry: true, hair: colour, col: clothes colour, robe (to the
+  // ground), hood, staff (Phase 146f) }
   function person(P, L, x, g, h, opt) {
     const o = opt || {}, f = o.face || 1, sh = o.sit ? 0.62 : o.kneel ? 0.7 : 1, H0 = h * sh;
     const body = tone(o.col || [70, 60, 70], L.amb * 0.9 + 0.1), rim = lerp3(body, L.sun, 0.45), skin = lit(L, o.skin || [214, 170, 130]);
@@ -275,6 +457,7 @@ const MEMORIES146 = (function () {
     const head = h * 0.105, top = g - H0, stoop = o.old ? h * 0.08 * f : 0;
     // legs (or the seat)
     if (o.sit) { P.rect(x - h * 0.12, g - h * 0.28, h * 0.32 * f > 0 ? h * 0.32 : h * 0.32, h * 0.08, body); P.rect(x + (f > 0 ? h * 0.18 : -h * 0.22), g - h * 0.28, h * 0.06, h * 0.28, body); }
+    else if (o.robe) P.poly([[x - h * 0.13, g - H0 * 0.8], [x + h * 0.13, g - H0 * 0.8], [x + h * 0.2, g], [x - h * 0.2, g]], body);
     else if (o.skirt) P.poly([[x - h * 0.16, g], [x - h * 0.08, g - H0 * 0.48], [x + h * 0.08, g - H0 * 0.48], [x + h * 0.16, g]], body);
     else { P.rect(x - h * 0.09, g - H0 * 0.46, h * 0.07, H0 * 0.46, body); P.rect(x + h * 0.02, g - H0 * 0.46, h * 0.07, H0 * 0.46, body); }
     // the trunk
@@ -298,6 +481,8 @@ const MEMORIES146 = (function () {
     const hair = o.hair || (o.old ? [196, 196, 196] : HAIRS[Math.abs(Math.round(x * 7 + h * 3)) % HAIRS.length]);
     if (!o.hat) { P.ell(sx - f * h * 0.015, top + head * 0.62, head * 0.92, head * 0.7, tone(hair, L.amb * 0.9 + 0.1)); if (o.skirt && !o.child) P.rect(sx - f * head * 0.9 - (f > 0 ? head * 0.4 : 0), top + head * 0.8, head * 0.45, head * 1.4, tone(hair, L.amb * 0.9 + 0.1)); }
     if (o.hat) P.rect(sx - head * 1.3, top + head * 0.2, head * 2.6, head * 0.5, tone(o.hat, L.amb));
+    if (o.hood) { P.ell(sx - f * head * 0.2, top + head * 0.9, head * 1.15, head * 1.25, body); P.ell(sx + f * head * 0.4, top + head * 1.1, head * 0.5, head * 0.62, skin); }
+    if (o.staff) P.line(sx + f * h * 0.3, top - h * 0.08, sx + f * h * 0.3, g, lit(L, DARKWOOD));
     // rim light on the side toward the light
     for (let y = Math.floor(top); y < g; y++) for (let k = 0; k < 2; k++) {
       const xs = lx > 0 ? x + h * 0.14 - k : x - h * 0.14 + k; const c = P.get(xs, y);
@@ -336,11 +521,15 @@ const MEMORIES146 = (function () {
   function crown(P, L, x, y) { P.poly([[x - 6, y], [x - 6, y - 5], [x - 3, y - 2], [x, y - 6], [x + 3, y - 2], [x + 6, y - 5], [x + 6, y]], [230, 190, 80]); }
   function floatlamps(P, L, r, n) { for (let k = 0; k < n; k++) { const x = r() * W, y = 70 + r() * 16; P.glow(x, y, 5, [255, 190, 110], 0.8); P.rect(x - 1, y - 1, 3, 2, [255, 230, 170]); } }
   function stones(P, L, x, y, n) { for (let k = 0; k < n; k++) P.ell(x + (k % 4) * 9, y - Math.floor(k / 4) * 5, 4.5, 2.6, lit(L, tone(STONE, 0.8 + (k % 3) * 0.08))); }
+  // the deep memories' things: a running beast and a hand, in ochre on a cave wall (Phase 146f)
+  function beast(P, x, y, s, c) { P.ell(x, y, 11 * s, 4.5 * s, c, 0.85); P.ell(x + 11 * s, y - 3 * s, 3.5 * s, 2.5 * s, c, 0.85); P.line(x + 12 * s, y - 5 * s, x + 16 * s, y - 11 * s, c, 0.8); P.line(x + 10 * s, y - 5 * s, x + 11 * s, y - 12 * s, c, 0.8); for (const [dx, k] of [[-8, -1], [-5, 1], [6, -1], [9, 1]]) P.line(x + dx * s, y + 3 * s, x + (dx + k * 4) * s, y + 10 * s, c, 0.8); P.line(x - 11 * s, y - 1 * s, x - 15 * s, y + 3 * s, c, 0.8); }
+  function hand(P, x, y, c) { P.glow(x, y, 8, c, 0.5); for (let k = 0; k < 4; k++) P.line(x - 3 + k * 2, y - 2, x - 4 + k * 2.4, y - 7, [44, 32, 26]); P.ell(x, y, 3, 3, [44, 32, 26]); P.line(x + 3, y, x + 6, y - 3, [44, 32, 26]); }
 
   // ---------------------------------------------------------------- the memories
   // each: [place, hour, line, paint(P, L, r, at)] — at = the place's anchors. Every line is someone's moment, plain.
   const M = [];
-  const mem = (place, hour, air, line, paint) => M.push({ place, hour, air, line, paint });
+  // the sixth argument is the depth of a deep memory (Phase 146f): 1 the time of the crowns, 2 the long middle, 3 the oldest
+  const mem = (place, hour, air, line, paint, old) => M.push({ place, hour, air, line, paint, old: old | 0 });
   const ppl = (g) => g;
   mem('kitchen', 'morning', 'motes', 'Shutters open. Someone\'s hands set out two cups, and then, after a moment, a third.', (P, L, r, a) => { table(P, L, 60, a.ground - 14, 56); cups(P, L, 70, a.ground - 14, 3); steam(P, L, 71, a.ground - 18); bread(P, L, 104, a.ground - 14); person(P, L, 40, a.ground + 6, 46, { skirt: true, arm: 'reach', face: 1, hair: [80, 56, 40], col: [120, 90, 80] }); });
   mem('orchard', 'afternoon', 'motes', 'A child asleep in the long grass under an apple tree. Someone has put a hat over her face.', (P, L, r, a) => { P.ell(74, a.ground - 4, 22, 5, tone([150, 100, 96], L.amb)); P.ell(54, a.ground - 6, 5, 4.5, lit(L, [214, 170, 130])); P.ell(54, a.ground - 9, 9, 3, lit(L, [206, 176, 104])); P.rect(46, a.ground - 10, 16, 2, lit(L, [190, 160, 96])); P.ell(94, a.ground - 3, 4, 3, tone([150, 100, 96], L.amb)); basket(P, L, 108, a.ground, [200, 60, 50]); });
@@ -422,6 +611,67 @@ const MEMORIES146 = (function () {
   mem('deck', 'dusk', null, 'A ship coming home, and someone on the quay who has been there every evening for a month.', (P, L, r, a) => { P.rect(0, 60, 40, 12, lit(L, STONE)); person(P, L, 20, 60, 30, { skirt: true, arm: 'up', face: 1, col: [80, 70, 90] }); person(P, L, 100, a.ground - 18, 42, { arm: 'up', face: -1, col: [70, 70, 80] }); });
   mem('street', 'night', 'stars', 'Walking someone home, and the long way round, and both pretending it is the short way.', (P, L, r, a) => { person(P, L, 74, a.ground, 42, { skirt: true, face: 1, col: [110, 90, 110] }); person(P, L, 86, a.ground, 44, { arm: 'hold', face: -1, col: [70, 70, 80] }); lantern(P, L, 92, a.ground - 22); });
 
+  // ---------------------------------------------------------------- the deep memories (Phase 146f)
+  // The owner, 7 Dec 2026: "if its been collecting memories for 10 thousand years have it at random show memories from
+  // times long lost to time including entirely different buildings, structures etc. Things that no longer exist in this
+  // world, erased by time." Canon: the Canopy has held every soul that died within the Anchor's reach for ten thousand
+  // years (Vol V §3); the Long Octave of "eight crowned realms" before the Synod's year 0 (Series Bible, Part V); the
+  // Weeping Plaza "laid, they say, in the time of the crowns, before the Reckoning, by masons who were paid in nothing but
+  // supper for forty years" (the Moot clerk's history); "I have catalogued the deaths of nine civilizations. Not one of
+  // them went quietly, and not one of them wrote down the reason" (Sable's note, Vol I §1.4). So the deep memories are of
+  // ages and peoples nobody remembers, and none is named. The last argument is the depth: 1, the time of the crowns;
+  // 2, the long middle of the Octave; 3, the oldest. [PROPOSED: every place, scene and line.]
+  // the time of the crowns
+  mem('crownhall', 'afternoon', 'motes', 'A page asleep on the steps below a throne, and the queen stepping over him rather than wake him.', (P, L, r, a) => { P.ell(66, 61, 9, 3, tone([70, 60, 110], L.amb)); P.ell(57, 59, 3, 3, lit(L, [214, 170, 130])); person(P, L, 96, 64, 40, { skirt: true, robe: true, arm: 'out', face: -1, col: [110, 40, 60] }); crown(P, L, 96, 26); }, 1);
+  mem('crownhall', 'lamp', null, 'Banners being taken down from a great hall\'s walls by lamplight, one at a time, and folded very carefully.', (P, L, r, a) => { lantern(P, L, 120, a.ground - 30); person(P, L, 40, a.ground, 44, { arm: 'up', face: 1, col: [80, 70, 70] }); P.line(30, a.ground - 44, 30, 8, lit(L, WOOD)); person(P, L, 104, a.ground, 40, { skirt: true, arm: 'hold', arm2: 'hold', face: -1, col: [90, 80, 110] }); P.rect(96, a.ground - 24, 18, 6, lit(L, [150, 40, 40], 1)); }, 1);
+  mem('crownhall', 'morning', 'motes', 'A crowning seen from the very back of the crowd, over a great many hats.', (P, L, r, a) => { person(P, L, 80, 58, 22, { robe: true, face: 1, col: [200, 180, 120] }); crown(P, L, 80, 37); for (let k = 0; k < 16; k++) { const x = 4 + k * 10 + r() * 4, y = a.ground - 4 - r() * 6; P.ell(x, y - 10, 6, 7, tone([60 + r() * 50, 50 + r() * 30, 50 + r() * 30], L.amb)); P.rect(x - 7, y - 16, 14, 3, tone([50 + r() * 60, 40 + r() * 40, 40], L.amb)); } }, 1);
+  mem('works', 'dusk', null, 'Masons at their supper on a half-laid square of white marble. The supper is the pay. Nobody seems to mind tonight.', (P, L, r, a) => { fire(P, L, 96, a.ground - 4, 0.8); for (let k = 0; k < 5; k++) person(P, L, 70 + k * 14 + (k > 1 ? 14 : 0), a.ground, 30, { sit: true, arm: k % 2 ? 'hold' : 'out', face: k < 2 ? 1 : -1, col: [100 + k * 8, 90, 80] }); bread(P, L, 82, a.ground - 4); }, 1);
+  mem('works', 'morning', 'motes', 'An old mason teaching a boy to set a marble slab by the sound it makes when it beds down.', (P, L, r, a) => { P.rect(84, a.ground - 6, 22, 6, lit(L, [236, 232, 240], 1)); person(P, L, 76, a.ground, 40, { old: true, kneel: true, arm: 'reach', face: 1, col: [110, 100, 90] }); person(P, L, 116, a.ground, 26, { child: true, kneel: true, arm: 'reach', face: -1, col: [120, 90, 70] }); }, 1);
+  mem('works', 'noon', null, 'A treadwheel crane, two men walking inside the wheel, and a white block going up very slowly into the sun.', (P, L, r, a) => { person(P, L, 30, 54, 18, { arm: 'out', face: 1, col: [100, 80, 70] }); person(P, L, 38, 54, 18, { arm: 'out', face: 1, col: [80, 70, 60] }); person(P, L, 110, a.ground, 34, { arm: 'up', face: -1, col: [110, 90, 70] }); }, 1);
+  mem('canals', 'night', 'stars', 'Lamp-boats going down a canal between tall houses with green bulb roofs, and somebody singing in every one.', (P, L, r, a) => { for (const [x, y] of [[30, 80], [80, 86], [130, 92]]) { P.poly([[x - 14, y - 3], [x + 14, y - 3], [x + 10, y], [x - 10, y]], lit(L, DARKWOOD)); lantern(P, L, x + 8, y - 4); person(P, L, x - 4, y - 3, 16, { arm: 'up', face: 1, col: [90, 80, 100] }); } }, 1);
+  mem('canals', 'morning', null, 'A woman lowering a basket on a rope from a high window to a boat, and the boatman putting bread in it.', (P, L, r, a) => { P.line(52, 34, 52, 74, [210, 200, 170]); basket(P, L, 52, 78); person(P, L, 52, 34, 14, { skirt: true, arm: 'out', face: 1, col: [130, 70, 70] }); P.poly([[40, 80], [86, 80], [80, 86], [46, 86]], lit(L, DARKWOOD)); person(P, L, 66, 80, 22, { arm: 'reach', face: -1, col: [80, 90, 110] }); }, 1);
+  mem('canals', 'rain', 'rain', 'Two children under a little arched bridge, out of the rain, counting the boats.', (P, L, r, a) => { P.rect(56, 62, 50, 2, lit(L, tone(STONE, 0.8))); person(P, L, 72, 70, 18, { child: true, sit: true, arm: 'out', face: 1, col: [120, 80, 70] }); person(P, L, 86, 70, 17, { child: true, sit: true, skirt: true, face: 1, col: [80, 110, 120] }); boat(P, L, 130, 88); }, 1);
+  mem('aqueduct', 'afternoon', 'motes', 'A shepherd lying in the shade of a great water-bridge, listening to the water go over his head.', (P, L, r, a) => { P.ell(70, a.ground - 3, 18, 4, tone([110, 90, 70], L.amb)); P.ell(52, a.ground - 5, 4, 4, lit(L, [214, 170, 130])); P.line(88, a.ground - 2, 104, a.ground - 18, lit(L, DARKWOOD)); for (let k = 0; k < 5; k++) sheep(P, L, 112 + k * 9, a.ground - (k % 2) * 3, 0.8); }, 1);
+  mem('aqueduct', 'dawn', null, 'Workers on top of the arches, walking the empty channel, sweeping out the leaves before the water is let in.', (P, L, r, a) => { for (const x of [40, 78, 116]) person(P, L, x, 22, 16, { arm: 'reach', face: 1, col: [100, 90, 80] }); P.line(48, 22, 52, 12, lit(L, WOOD)); }, 1);
+  mem('aqueduct', 'dusk', null, 'A family walking home along the road under the arches, the smallest one riding on the father\'s shoulders.', (P, L, r, a) => { person(P, L, 70, a.ground, 40, { arm: 'up', face: 1, col: [90, 80, 70] }); person(P, L, 70, a.ground - 36, 16, { child: true, sit: true, face: 1, col: [140, 90, 70] }); person(P, L, 92, a.ground, 38, { skirt: true, face: 1, col: [120, 90, 100] }); person(P, L, 52, a.ground, 24, { child: true, arm: 'out', face: 1, col: [80, 100, 80] }); }, 1);
+  mem('domes', 'dawn', 'motes', 'From a rooftop, a city of white domes, and every bell-tower in it beginning to ring at once for the morning.', (P, L, r, a) => { person(P, L, 40, a.ground, 30, { robe: true, arm: 'out', face: 1, col: [120, 100, 140] }); for (let k = 0; k < 4; k++) for (let j = 1; j < 4; j++) P.set(19 + k * 40 + (k % 2) * 6 + j * 3, 14 + (k % 3) * 5 - j, [255, 240, 200], 0.5); }, 1);
+  mem('domes', 'noon', null, 'Washing laid out to dry on a flat white roof, and a cat asleep on the warmest sheet.', (P, L, r, a) => { for (let k = 0; k < 5; k++) P.rect(14 + k * 28, a.ground - 6, 22, 4, lit(L, [[240, 240, 236], [200, 170, 120], [150, 180, 200]][k % 3], 1)); cat(P, L, 102, a.ground - 6, 1, -1); }, 1);
+  mem('domes', 'dusk', null, 'Two old men on a roof terrace, arguing about which bell is out of tune, and both of them wrong.', (P, L, r, a) => { person(P, L, 66, a.ground, 34, { old: true, robe: true, arm: 'up', face: 1, col: [90, 80, 110] }); person(P, L, 96, a.ground, 34, { old: true, robe: true, arm: 'out', face: -1, col: [120, 90, 70] }); }, 1);
+  mem('domes', 'night', 'stars', 'A girl on a rooftop pointing out the stars to her brother, naming every one, and making half of them up.', (P, L, r, a) => { person(P, L, 70, a.ground, 28, { child: true, skirt: true, arm: 'up', face: 1, col: [130, 100, 140] }); person(P, L, 86, a.ground, 22, { child: true, sit: true, face: 1, col: [90, 110, 120] }); }, 1);
+  // the long middle of the Octave
+  mem('cliff', 'dusk', null, 'Lamps being lit in doorways cut into a red cliff, one row after another, all the way up.', (P, L, r, a) => { person(P, L, 46, 34, 10, { arm: 'reach', face: 1, col: [110, 80, 70] }); candle(P, L, 50, 33, 0.6); person(P, L, 90, a.ground, 30, { robe: true, arm: 'up', face: -1, col: [150, 120, 70] }); }, 2);
+  mem('cliff', 'morning', null, 'A boy climbing the cut steps of the cliff with a water jar on his head, not spilling any.', (P, L, r, a) => { person(P, L, 72, 66, 16, { child: true, arm: 'up', face: 1, col: [180, 150, 100] }); P.ell(72, 48, 3, 3, lit(L, [170, 110, 80], 1)); }, 2);
+  mem('cliff', 'afternoon', 'wind', 'Cloth hung to dry from every ledge of a cliff city, red and yellow, all of it blowing one way.', (P, L, r, a) => { for (const y of [36, 52, 68]) for (let x = 8; x < W; x += 22) P.poly([[x, y], [x + 10, y - 1], [x + 14, y + 6], [x + 3, y + 8]], lit(L, (x / 22) % 2 < 1 ? [190, 60, 44] : [220, 180, 60], 1)); }, 2);
+  mem('colossi', 'morning', 'motes', 'A caravan passing between two stone giants at a valley gate. The beasts do not look up. The children do.', (P, L, r, a) => { for (let k = 0; k < 3; k++) horse(P, L, 60 + k * 22, a.ground - k * 6, 0.55, 1); person(P, L, 108, a.ground - 4, 18, { child: true, arm: 'up', face: -1, col: [150, 110, 80] }); person(P, L, 46, a.ground, 26, { robe: true, hood: true, face: 1, col: [120, 100, 80] }); }, 2);
+  mem('colossi', 'dusk', null, 'A man on a ladder against a stone giant\'s foot, re-cutting a worn toe, as his father did.', (P, L, r, a) => { P.line(36, 86, 46, 60, lit(L, WOOD)); P.line(40, 86, 50, 60, lit(L, WOOD)); person(P, L, 46, 74, 18, { arm: 'reach', face: -1, col: [110, 90, 70] }); }, 2);
+  mem('colossi', 'snow', 'snow', 'Snow on the shoulders of two stone giants, and a shepherd sheltering between their feet.', (P, L, r, a) => { for (const x of [30, 130]) { P.rect(x - 13, 26, 26, 3, [244, 246, 252]); P.ell(x, 9, 6, 2, [244, 246, 252]); } P.rect(0, 70, W, 30, [226, 230, 240]); person(P, L, 74, a.ground, 26, { robe: true, hood: true, staff: true, arm: 'out', face: 1, col: [100, 80, 70] }); sheep(P, L, 92, a.ground, 0.8); }, 2);
+  mem('steps', 'night', 'stars', 'A fire on the top of a stepped mountain of brick, and the whole city out on its roofs to watch it lit.', (P, L, r, a) => { fire(P, L, 80, 24, 0.8); for (let k = 0; k < 9; k++) person(P, L, 8 + k * 18, 70 - (k * 3) % 6, 10, { arm: k % 3 ? 'down' : 'up', face: k < 4 ? 1 : -1, col: [70, 60, 60] }); }, 2);
+  mem('steps', 'noon', null, 'Brick-makers laying out a thousand bricks to dry in rows under the sun. Someone has pressed a word into the wet clay of one.', (P, L, r, a) => { for (let y = 86; y < 98; y += 4) for (let x = 6; x < W - 10; x += 8) P.rect(x, y, 6, 2, lit(L, [170, 110, 80], 1)); person(P, L, 60, 86, 28, { kneel: true, arm: 'reach', face: 1, col: [200, 180, 150] }); person(P, L, 120, 86, 30, { arm: 'hold', face: -1, col: [180, 150, 120] }); }, 2);
+  mem('steps', 'dawn', 'motes', 'A slow line of people going up the long ramp with baskets of grain on their heads, singing the same four notes.', (P, L, r, a) => { for (let k = 0; k < 6; k++) { const y = 72 - k * 8, x = 80 + (k % 2 ? 1 : -1); person(P, L, x, y, 9, { arm: 'up', face: 1, col: [180, 160, 130] }); P.ell(x, y - 10, 2.5, 1.5, lit(L, [200, 170, 90], 1)); } }, 2);
+  mem('pillars', 'noon', 'motes', 'A hall of carved pillars with no roof, and a child running between them, faster than the light can follow.', (P, L, r, a) => { person(P, L, 92, a.ground, 26, { child: true, arm: 'out', arm2: 'up', face: 1, col: [200, 170, 110] }); }, 2);
+  mem('pillars', 'dusk', null, 'An old woman sweeping between pillars carved with faces, and talking to each face as she goes.', (P, L, r, a) => { person(P, L, 70, a.ground, 38, { old: true, skirt: true, robe: true, arm: 'reach', face: 1, col: [110, 90, 100] }); P.line(84, a.ground - 18, 92, a.ground, lit(L, WOOD)); P.ell(93, a.ground - 1, 4, 1.5, lit(L, [190, 170, 110])); }, 2);
+  mem('pillars', 'morning', null, 'A wedding between the pillars, the two of them standing in a shaft of light that somebody has timed exactly.', (P, L, r, a) => { P.shaft(66, 9, 24, 66, 94, 30, L.sun, 0.35); person(P, L, 74, a.ground, 42, { robe: true, arm: 'hold', face: 1, col: [220, 210, 190] }); person(P, L, 86, a.ground, 44, { robe: true, arm: 'hold', face: -1, col: [120, 60, 50] }); }, 2);
+  mem('terraces', 'morning', 'fog', 'Fields stepping down a mountain into the clouds, and a girl running down the long stair to be first to the bottom.', (P, L, r, a) => { person(P, L, 124, 76, 14, { child: true, skirt: true, arm: 'out', face: -1, col: [190, 60, 60] }); }, 2);
+  mem('terraces', 'afternoon', null, 'Harvest on the high fields, everybody in a line, and somebody\'s grandmother setting the pace.', (P, L, r, a) => { for (let k = 0; k < 6; k++) person(P, L, 104 + k * 9, 66, 12, { kneel: k % 2 === 0, old: k === 0, skirt: k % 2 === 1, arm: 'reach', face: -1, col: [140 + k * 10, 110, 80] }); }, 2);
+  mem('terraces', 'dusk', null, 'A man rebuilding a fallen field-wall stone by stone, alone, because tomorrow is the planting.', (P, L, r, a) => { stones(P, L, 80, 92, 7); person(P, L, 70, a.ground, 34, { kneel: true, arm: 'reach', face: 1, col: [120, 100, 80] }); }, 2);
+  mem('treetown', 'dusk', 'fireflies', 'A town built up in the trees, rope bridges between the houses, and a mother calling her children in from one landing to the next.', (P, L, r, a) => { person(P, L, 92, 40, 18, { skirt: true, arm: 'out', face: -1, col: [120, 80, 90] }); person(P, L, 58, 46, 10, { child: true, arm: 'up', face: 1, col: [90, 110, 80] }); }, 2);
+  mem('treetown', 'morning', 'motes', 'A baby being lowered in a basket on a rope from the high houses to the ground, laughing the whole way down.', (P, L, r, a) => { P.line(60, 41, 60, 74, [210, 200, 170]); basket(P, L, 60, 78); P.ell(60, 73, 2.5, 2.5, lit(L, [214, 170, 130])); person(P, L, 68, a.ground, 34, { skirt: true, arm: 'up', face: -1, col: [130, 110, 80] }); }, 2);
+  mem('treetown', 'night', 'stars', 'Lanterns all along a rope bridge for a wedding, and the two of them crossing it very carefully, holding hands.', (P, L, r, a) => { for (let x = 42; x < 64; x += 5) lantern(P, L, x, 40 + Math.sin((x - 40) / 24 * Math.PI) * 6); person(P, L, 48, 44, 14, { robe: true, arm: 'out', face: 1, col: [220, 210, 190] }); person(P, L, 56, 46, 14, { robe: true, arm: 'out', face: 1, col: [120, 60, 50] }); }, 2);
+  // the oldest
+  mem('stilts', 'dawn', 'fog', 'Houses on stilts over a lake, mist on the water, and a boy fishing from a doorway with his feet in the lake.', (P, L, r, a) => { person(P, L, 74, a.ground, 14, { child: true, sit: true, face: 1, col: [150, 120, 90] }); P.line(80, 44, 96, 70, [220, 220, 210]); }, 3);
+  mem('stilts', 'noon', null, 'A girl running along the walk over the water with a fish held up in both hands for somebody to see.', (P, L, r, a) => { person(P, L, 98, a.ground, 18, { child: true, skirt: true, arm: 'up', face: 1, col: [170, 140, 100] }); P.ell(98, a.ground - 22, 3.5, 1.4, lit(L, [200, 210, 220], 1)); }, 3);
+  mem('stilts', 'night', 'stars', 'Fires in the round houses over the lake, and their reflections, and somebody rowing home between them.', (P, L, r, a) => { for (const x of [24, 74, 128]) { P.glow(x, 44, 14, [255, 150, 70], 0.8); P.glow(x, 82, 10, [255, 150, 70], 0.4); } P.poly([[92, 84], [116, 84], [112, 88], [96, 88]], lit(L, DARKWOOD)); person(P, L, 104, 84, 12, { sit: true, arm: 'out', face: -1, col: [70, 60, 60] }); }, 3);
+  mem('ringfort', 'rain', 'rain', 'Inside the ring of the earth bank, cattle being driven in out of the rain, and a dog doing most of the work.', (P, L, r, a) => { for (let k = 0; k < 3; k++) horse(P, L, 40 + k * 26, a.ground - k * 2, 0.5, 1); dog(P, L, 120, a.ground, 0.9, -1); person(P, L, 140, a.ground, 30, { hood: true, robe: true, staff: true, face: -1, col: [80, 70, 60] }); }, 3);
+  mem('ringfort', 'dusk', null, 'Smoke going up from a round house\'s thatch, and a woman on the bank watching the road, waiting for somebody.', (P, L, r, a) => { person(P, L, 130, 58, 18, { skirt: true, robe: true, face: 1, col: [110, 80, 70] }); }, 3);
+  mem('ringfort', 'morning', null, 'Children rolling down the inside of the great earth bank, climbing up, and rolling down again.', (P, L, r, a) => { P.ell(40, 78, 6, 3, tone([140, 100, 70], L.amb)); P.ell(52, 74, 3, 3, lit(L, [214, 170, 130])); person(P, L, 110, 76, 16, { child: true, arm: 'up', face: -1, col: [100, 120, 80] }); person(P, L, 130, 72, 15, { child: true, arm: 'out', face: 1, col: [150, 100, 80] }); }, 3);
+  mem('giantwall', 'afternoon', 'motes', 'Forty people on ropes hauling one stone the size of a house, and a child riding on top of it, being told to get off.', (P, L, r, a) => { P.rect(96, 70, 40, 22, lit(L, tone(STONE, 0.95), 1)); person(P, L, 116, 70, 12, { child: true, arm: 'up', face: -1, col: [150, 100, 80] }); for (let k = 0; k < 8; k++) person(P, L, 10 + k * 10, a.ground, 20, { arm: 'out', face: 1, col: [120 + k * 6, 100, 80] }); P.line(10, a.ground - 13, 96, 80, [200, 180, 140]); }, 3);
+  mem('giantwall', 'dusk', null, 'A gate in a wall of giant stones, and a sentry asleep in it, his spear leaning on the doorpost.', (P, L, r, a) => { person(P, L, 80, 90, 22, { sit: true, face: 1, col: [100, 80, 60] }); P.line(90, 90, 92, 60, lit(L, DARKWOOD)); P.poly([[90, 60], [92, 54], [94, 60]], lit(L, [170, 170, 176], 1)); }, 3);
+  mem('giantwall', 'noon', null, 'Somebody pressing a palm flat against a giant stone in the wall, as if to feel whether it is warm.', (P, L, r, a) => { person(P, L, 118, a.ground, 38, { robe: true, hood: true, arm: 'reach', face: -1, col: [150, 120, 90] }); }, 3);
+  mem('cave', 'lamp', null, 'By firelight, somebody painting a running beast on the cave wall with a red hand, and everybody else holding their breath.', (P, L, r, a) => { person(P, L, 54, a.ground, 40, { arm: 'up', face: 1, col: [96, 70, 50] }); for (let k = 0; k < 3; k++) person(P, L, 96 + k * 16, a.ground, 30, { sit: true, face: -1, col: [80, 60, 44] }); }, 3);
+  mem('cave', 'lamp', null, 'A hand pressed to the rock and red blown over it, and then the hand lifted away, and left there.', (P, L, r, a) => { hand(P, 96, 50, [170, 60, 40]); person(P, L, 110, a.ground, 40, { arm: 'reach', face: -1, col: [96, 70, 50] }); }, 3);
+  mem('cave', 'lamp', null, 'A small child asleep on a pile of furs at the back of a cave, under the painted beasts.', (P, L, r, a) => { P.ell(110, a.ground - 4, 22, 6, [110, 86, 62]); P.ell(104, a.ground - 8, 8, 3, tone([90, 70, 50], L.amb)); P.ell(97, a.ground - 9, 2.6, 2.6, lit(L, [214, 170, 130])); }, 3);
+  mem('shore', 'dawn', 'fog', 'People in skins pushing a dugout boat into the water, very early, with no word said.', (P, L, r, a) => { P.poly([[60, 74], [118, 74], [112, 80], [66, 80]], lit(L, DARKWOOD)); for (let k = 0; k < 3; k++) person(P, L, 54 + k * 26, 84, 30, { arm: 'reach', face: 1, col: [120, 96, 70] }); }, 3);
+  mem('hill', 'night', 'stars', 'A whole people asleep on a hillside under the stars, nobody keeping watch, nothing yet to watch for.', (P, L, r, a) => { for (let k = 0; k < 14; k++) { const x = 8 + k * 11 + r() * 4, y = 74 + (k % 3) * 6; P.ell(x, y, 5, 2, tone([100, 86, 70], L.amb)); P.ell(x - 5, y - 1, 1.6, 1.6, lit(L, [214, 170, 130])); } fire(P, L, 80, 86, 0.4); }, 3);
   // ---------------------------------------------------------------- painting one
   const cache = {};
   function paint(i) {
@@ -447,14 +697,16 @@ const MEMORIES146 = (function () {
   const reduce = () => typeof GFX !== 'undefined' && !!GFX.reduceMotion;
   function frameAt(cv, i, t, drop) {
     const g = cv.getContext('2d'), img = g.createImageData(VW, VH), D = img.data, src = paint(i);
-    const T = 8.2, fin = clamp((t - 0.9) / 1.4, 0, 1), fout = drop ? clamp(1 - (t - drop.t) / 1.6, 0, 1) : 1, vis = fin * fin * (3 - 2 * fin) * fout;
+    // a deep memory (146f) comes up from further down: slower, fainter, its colours gone to old gold, silt rising past it
+    const old = (M[i] && M[i].old) | 0;
+    const T = 8.2, fin = clamp((t - 0.9 - 0.45 * old) / (1.4 + 0.8 * old), 0, 1), fout = drop ? clamp(1 - (t - drop.t) / 1.6, 0, 1) : 1, vis = fin * fin * (3 - 2 * fin) * fout * (1 - 0.06 * old);
     const amp = reduce() ? 0 : 0.6 + 2.6 * (1 - fin) + (drop ? 2.2 * clamp((t - drop.t) / 0.8, 0, 1) : 0);
     const cx = VW / 2, cy = VH / 2;
     for (let y = 0; y < VH; y++) for (let x = 0; x < VW; x++) {
       const u = (x + 0.5 - cx) / (VW * 0.47), v = (y + 0.5 - cy) / (VH * 0.45), r2 = u * u + v * v, q = (y * VW + x) * 4;
       if (r2 > 1) { D[q + 3] = 0; continue; }
       // the water itself: near black, lilac where the light comes up from the pool
-      const edge = clamp((1 - r2) / 0.35, 0, 1);
+      const edge = clamp((1 - r2) / (0.35 + 0.12 * old), 0, 1);
       let wr = 14 + 40 * (1 - r2) * (0.5 + 0.5 * Math.sin(t * 0.7)), wg = 10 + 28 * (1 - r2), wb = 28 + 70 * (1 - r2);
       // the picture, through the moving surface
       let dx = Math.sin(y * 0.21 + t * 1.9) * amp + Math.sin(y * 0.07 - t * 0.8) * amp * 0.6, dy = Math.sin(x * 0.17 + t * 1.3) * amp * 0.4;
@@ -466,6 +718,7 @@ const MEMORIES146 = (function () {
       // memory's colour: toward lilac, a little faded, darker at the edges where it goes back into the water
       const lum = (pr * 0.3 + pg * 0.59 + pb * 0.11) / 255;
       pr = mix(pr, LILAC[0] * (0.25 + lum), 0.32); pg = mix(pg, LILAC[1] * (0.25 + lum), 0.32); pb = mix(pb, LILAC[2] * (0.25 + lum), 0.32);
+      if (old) { const g0 = lum * 255, k0 = 0.15 * old; pr = mix(pr, g0 * 1.06 + 10, k0); pg = mix(pg, g0 * 0.97 + 6, k0); pb = mix(pb, g0 * 0.76, k0); }
       const k = vis * edge * (inPic ? 1 : 0) * (0.86 + 0.14 * Math.sin(t * 1.1 + x * 0.05));
       let R = mix(wr, pr, k), Gc = mix(wg, pg, k), B = mix(wb, pb, k);
       // the frond-shadows drifting over it, and the glints on the surface
@@ -482,6 +735,11 @@ const MEMORIES146 = (function () {
     for (let n = 0; n < 9; n++) {
       const mx = Math.round(cx + Math.sin(t * 0.3 + n * 1.7) * VW * 0.32), my = Math.round(cy + Math.cos(t * 0.23 + n * 2.3) * VH * 0.3), q = (my * VW + mx) * 4;
       if (D[q + 3]) { D[q] += 70; D[q + 1] += 60; D[q + 2] += 90; }
+    }
+    // silt, rising slowly past a deep memory
+    for (let n = 0; n < 10 * old; n++) {
+      const mx = (n * 53 + 17) % VW, my = Math.round(VH - 1 - ((t * (2.5 + (n % 4)) + n * 19) % VH)), q = (my * VW + mx) * 4;
+      if (D[q + 3]) { D[q] += 26; D[q + 1] += 24; D[q + 2] += 18; }
     }
     g.putImageData(img, 0, 0);
   }
@@ -501,11 +759,15 @@ const MEMORIES146 = (function () {
       const ln = document.createElement('p'); ln.id = 'mem146-line';
       ln.style.cssText = 'max-width:min(560px,86vw);margin:18px 0 0;color:#d8cdef;font-style:italic;text-align:center;line-height:1.5;opacity:0;transition:opacity 1.6s';
       const hint = document.createElement('small'); hint.id = 'mem146-hint'; hint.style.cssText = 'margin-top:12px;color:#8a7fb0;opacity:0;transition:opacity 1s';
-      host.appendChild(cv); host.appendChild(ln); host.appendChild(hint); document.body.appendChild(host);
+      const deep = document.createElement('small'); deep.id = 'mem146-deep'; deep.style.cssText = 'margin-top:8px;color:#a89c7c;letter-spacing:0.04em;opacity:0;transition:opacity 2.4s';
+      host.appendChild(cv); host.appendChild(ln); host.appendChild(deep); host.appendChild(hint); document.body.appendChild(host);
     }
     host.style.display = 'flex';
     const cv = document.getElementById('mem146-cv'), ln = document.getElementById('mem146-line'), hint = document.getElementById('mem146-hint');
     ln.textContent = T_(M[i].line); ln.style.opacity = '0'; hint.textContent = T_(TX.stepBack); hint.style.opacity = '0';
+    const old = M[i].old | 0, deep = document.getElementById('mem146-deep');
+    ln.style.color = old ? '#ddd0b2' : '#d8cdef';
+    if (deep) { deep.textContent = old >= 3 ? T_(TX.deepest) : old === 2 ? T_(TX.deeper) : ''; deep.style.opacity = '0'; }
     ui.t0 = o.t0 != null ? o.t0 : performance.now() / 1000;
     const close = () => {
       if (!ui.open) return; ui.open = false; cancelAnimationFrame(ui.raf); host.style.display = 'none';
@@ -520,11 +782,12 @@ const MEMORIES146 = (function () {
     const step = () => {
       if (!ui.open) return;
       const tt = performance.now() / 1000 - ui.t0;
-      if (!ui.drop && tt > 6.4) ui.drop = { t: tt, x: VW * (0.3 + 0.4 * ((i * 0.618) % 1)), y: VH * (0.35 + 0.3 * ((i * 0.377) % 1)) };
-      if (tt > 1.8) ln.style.opacity = '1';
-      if (tt > 8.4) hint.style.opacity = '1';
+      if (!ui.drop && tt > 6.4 + old * 0.9) ui.drop = { t: tt, x: VW * (0.3 + 0.4 * ((i * 0.618) % 1)), y: VH * (0.35 + 0.3 * ((i * 0.377) % 1)) };
+      if (tt > 1.8 + old * 0.7) ln.style.opacity = '1';
+      if (deep && old >= 2 && tt > 3.6 + old * 0.5) deep.style.opacity = '1';
+      if (tt > 8.4 + old * 0.9) hint.style.opacity = '1';
       try { frameAt(cv, i, tt, ui.drop); } catch (e) { warnOnce('frame', e); }
-      if (tt < 9) ui.raf = requestAnimationFrame(step);
+      if (tt < 9 + old * 0.9) ui.raf = requestAnimationFrame(step);
     };
     try { frameAt(cv, i, 0, null); } catch (e) { warnOnce('frame0', e); }
     ui.raf = requestAnimationFrame(step);
@@ -533,7 +796,7 @@ const MEMORIES146 = (function () {
 
   // ---------------------------------------------------------------- at random, none again till all are seen
   const N = M.length;
-  const KEYS = ['p146_mem_a', 'p146_mem_b', 'p146_mem_c'];   // 30 memories to a flag
+  const KEYS = ['p146_mem_a', 'p146_mem_b', 'p146_mem_c', 'p146_mem_d', 'p146_mem_e'];   // 30 memories to a flag (d and e from 146f)
   const seenOf = () => { const f = G.flags, s = []; for (let k = 0; k < N; k++) s.push(!!(((+f[KEYS[(k / 30) | 0]] | 0) >>> 0) & (1 << (k % 30)))); return s; };
   function markSeen(i) { const f = G.flags, k = KEYS[(i / 30) | 0]; f[k] = ((+f[k] | 0) | (1 << (i % 30))) & 0x3fffffff; }
   function pick() {
@@ -567,6 +830,9 @@ const MEMORIES146 = (function () {
     title: S('A stranger\'s memory, in the water'),
     stepBack: S('Step back from the water'),
     jFirst: S('In a pool between the Canopy\'s roots I saw a stranger\'s morning, as the Grove\'s children are taught: look, and do not stare.'),
+    // under a deep memory (146f)
+    deeper: S('It came up from far down.'),
+    deepest: S('It came up from very far down, and slowly.'),
   };
   for (const m of M) TEXTS.push(m.line);
 
