@@ -20,10 +20,19 @@ All three are drawn at full scale in metres, with the willows (about 30 m) for s
 | **A. The First Willow** | `145-canopy-A-court.jpg` | `145-canopy-A-far.jpg` |
 | **B. The Spire that Weeps** | `145-canopy-B-court.jpg` | `145-canopy-B-far.jpg` |
 | **C. The Lantern Canopy** | `145-canopy-C-court.jpg` | `145-canopy-C-far.jpg` |
+| **D. B's spire under A's canopy** (asked for, 7 Dec) | `145-canopy-D-court.jpg` | `145-canopy-D-far.jpg` |
 
 - **A. The First Willow.** It is the Grove's first willow grown to a kilometre. The trunk is about 500 m across at the foot, flaring into the roots, and the crown is one great weeping dome about 1.2 km wide. From under it you see the trunk climbing into a falling curtain hung with crystal.
 - **B. The Spire that Weeps.** It is the most "spire": a needle of fused wood 1.15 km high with a crystal point that catches the light. Its crown hangs in three weeping tiers, like a bell-tower of willow. The roots spread widest at the foot, and you can see the most sky round it.
 - **C. The Lantern Canopy.** It is the most "canopy": the crown arches out about 1.7 km and pours back down to the pools all round, so the Grove stands *under* it ("the Canopy keeps the whole Grove"). From outside it is a weeping dome; from inside, a cathedral of hanging fronds lit by crystal.
+
+- **D. The Spire under its Canopy** (the owner asked to see B with A's canopy). B's braided needle, 1.15 km with its crystal point, rises clean through the First Willow's single weeping dome (about 1.2 km across, its top near 1 km). The point stands above the dome. The trunk's foot is about 460 m across, and its roots are thick as towers.
+
+## Where the books put it, and who lived by it
+
+- **Where:** "grown into the forest rather than built on it" (Vol I); "at the heart of the Woods" (Book Four Part One ch. 4). In Book Four the frozen path from the House of the Veil forks: the left way goes to the Canopy, the right down into the deep Woods. The Moot clerk's history (in-game library) says it is seen "from any street in the Grove, if you look up past the roofs", and that the House of the Veil is "a long day's walk" away, with the roots coming through its cellars. No book puts it in the plaza.
+- **What it is for:** it is the Memory Anchor (741 Hz). Its Echo caught each soul that died within its reach as the soul decayed, and held it in its roots: the old faith's heaven, the Veil's "stacks". The god in it, the Chorister of Memory, has recited the names of the 74,000 Unstrung since 416. Silenced, not destroyed, it archives nothing new, and the dead already in it are aware.
+- **Who lived there:** the Grove grew up *around* it ("people like to live near something that remembers"); it was a city of about 74,000, with a Moot, joiners, coopers, lamp-makers, carters and schools, and those 74,000 still live there as the looping Unstrung, in their own homes. No book has anyone living on or in the tree; the only ones in it are the archived dead in its roots.
 
 ## What building it in the game would mean
 
