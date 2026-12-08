@@ -112,7 +112,7 @@ check(/index\.html/.test('index.html') && /js\/life155\.js\?v=\d+/.test(read('in
     check(r.fight.foe && r.fight.onApron && r.fight.troopers === 3, 'a fret-crawler, a real foe, on the Redoubt\'s apron, three troopers at it (' + JSON.stringify(r.fight) + ')');
     check(r.fight.blows && r.fight.still && r.fight.gone, 'the troopers\' blows tell on it; left to them, it ends dead and still, and is gone after');
     check(r.fight.mine && r.fight.stays, 'the player may kill it (ruled 8 Dec: "Let me join in"), and it stays dead on coming back');
-    check(r.work.length === 26 && r.work.every((w) => w.n >= 1 && w.unreach === 0 && w.road === 0 && w.hound === 0 && w.water && w.talk), 'hunters and fishers in thirteen places (more, ruled 8 Dec), where you can walk to them, off the roads, away from the hounds, the fishers at the water, talking of it: ' + JSON.stringify(r.work.filter((w) => !(w.n >= 1 && w.unreach === 0 && w.road === 0 && w.hound === 0 && w.water && w.talk))));
+    check(r.work.length === 28 && r.work.every((w) => w.n >= 1 && w.unreach === 0 && w.road === 0 && w.hound === 0 && w.water && w.talk), 'hunters and fishers in fourteen places (more, ruled 8 Dec), where you can walk to them, off the roads, away from the hounds, the fishers at the water, talking of it: ' + JSON.stringify(r.work.filter((w) => !(w.n >= 1 && w.unreach === 0 && w.road === 0 && w.hound === 0 && w.water && w.talk))));
     check(!r.saved, 'nobody of this is saved');
     check(errors.length === 0, 'no page errors or warnings' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
   } catch (e) { fails++; console.log('FAIL ' + (e && e.stack || e)); }

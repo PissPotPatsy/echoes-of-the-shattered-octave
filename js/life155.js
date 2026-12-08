@@ -65,11 +65,14 @@ const LIFE155 = (function () {
     for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (t <= l || i === pts.length - 1) { const f = l ? Math.max(0, Math.min(1, t / l)) : 0; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, -(b[1] - a[1]) / (l || 1), (b[0] - a[0]) / (l || 1)]; } t -= l; }
     const p = pts[pts.length - 1]; return [p[0], p[1], 0, 1];
   }
+  // ways across places that have no road of their own (Phase 156: the Watch Downs), given by other modules
+  const ROUTES = {};
+  function extraWay(id) { try { return ROUTES[id] && typeof G !== 'undefined' && G.maps ? ROUTES[id](G.maps[id]) : null; } catch (e) { warnOnce('route ' + id, e); return null; } }
   // which end of a road faces a place: the end nearer the door that leads there (or toward the next door along)
   const orientCache = {};
   function oriented(id, prev) {
     const k = id + '<' + prev; if (orientCache[k]) return orientCache[k];
-    const pts = id === 'p92_tiers' ? tiersWay() : roadOf(id); if (!pts || pts.length < 2) return null;
+    const pts = id === 'p92_tiers' ? tiersWay() : (roadOf(id) || extraWay(id)); if (!pts || pts.length < 2) return null;
     let out = pts;
     try {
       const m = G.maps[id]; let best = null, bd = 1e9;
@@ -138,7 +141,7 @@ const LIFE155 = (function () {
   // hunters, small game only: morning and evening, away from the hounds
   for (const id of ['deepwoods', 'p22_hanger', 'p20_downs', 'p79_road_w', 'p79_road_e', 'p83_stride']) for (const [h0, h1] of [[6.5, 10], [16.5, 19]]) EV.push({ key: 'hunt_' + id + h0, maps: [id], days: 0.6, from: h0, to: h1, kind: 'hunt' });
   // fishing at the water's edge
-  for (const id of ['cantabile_cay', 'cantabile_harbour', 'flume_landing', 'p49_meadow', 'p83_poundstair', 'oakhaven', 'p22_combe']) for (const [h0, h1] of [[5, 11], [15, 19.5]]) EV.push({ key: 'fish_' + id + h0, maps: [id], days: 0.75, from: h0, to: h1, kind: 'fish' });
+  for (const id of ['cantabile_cay', 'cantabile_harbour', 'flume_landing', 'p49_meadow', 'p83_poundstair', 'oakhaven', 'p22_combe', 'p85_crosspool']) for (const [h0, h1] of [[5, 11], [15, 19.5]]) EV.push({ key: 'fish_' + id + h0, maps: [id], days: 0.75, from: h0, to: h1, kind: 'fish' });
   function evWindow(ev, day) {
     if (hash(day, strHash(ev.key), 3) >= ev.days) return null;
     if (ev.hourOf) { const h0 = ev.hourOf(day); return [h0, h0 + ev.len]; }
@@ -324,6 +327,6 @@ const LIFE155 = (function () {
     if (typeof update === 'function') { const _u = update; update = function (dt) { const r = _u.apply(this, arguments); try { tick(dt); } catch (e) { warnOnce('tick', e); } return r; }; }
   }
   try { wire(); } catch (e) { warnOnce('wire', e); }
-  return { slain, KILL, reach, J, EV, plan, wanted, sync, tick, live, destSpot, placeFor, evWindow, paint, SPEED, oriented, walkSegs };
+  return { ROUTES, slain, KILL, reach, J, EV, plan, wanted, sync, tick, live, destSpot, placeFor, evWindow, paint, SPEED, oriented, walkSegs };
 })();
 if (typeof window !== 'undefined') window.LIFE155 = LIFE155;
