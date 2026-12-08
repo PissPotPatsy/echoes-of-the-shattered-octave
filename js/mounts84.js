@@ -183,8 +183,11 @@ const MOUNTS84 = (function () {
   function chart(m) { try { return typeof BEARINGS82B !== 'undefined' ? BEARINGS82B.chartName(m) : m.name; } catch (e) { return m.name; } }
   function placeMiles(maps) {
     for (const id in maps) {
-      const m = maps[id]; if (!m || !m.outdoor || !m.entities || m._p84miles) continue; m._p84miles = true;
+      const m = maps[id]; if (!m || !m.outdoor || !m.entities) continue; m._p84miles = true;
       for (const e of posts(m)) {
+        // a post that already has its milestone is passed by, so a post placed later (Phase 150 places the Weeping
+        // Canopy's after its maps are built) gets one when this runs again, and none gets two
+        if (m.entities.some((q) => q && q._p84mile === e._p82bPost)) continue;
         let spot = null;
         for (let k = 0; k < 8 && !spot; k++) { const a = k * PI / 4, x = e.x + Math.cos(a) * 1.1, y = e.y + Math.sin(a) * 1.1; if (!m.isBlocked(Math.floor(x), Math.floor(y)) && !m.entities.some((q) => q !== e && Math.hypot(q.x - x, q.y - y) < 0.5)) spot = [x, y]; }
         if (!spot) continue;

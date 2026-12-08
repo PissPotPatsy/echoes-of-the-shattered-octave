@@ -44,7 +44,7 @@ const PEOPLE148 = (function () {
 
   const TX = {
     trooper: S('A trooper of the Watch'), gunner: S('A gunner of the Watch'), sentry: S('A sentry of the Watch'), watcher: S('A watcher by the bunks'),
-    umbral: S('One of the Umbral folk'), crew: S('A chain-crewman'), scavName: S('A scavenger of the Tiers'),
+    umbral: S('One of the Umbral folk'), combeName: S('One of Wethercombe'), drover: S('A drover'), childCay: S('One of Hesper\'s children'), carerName: S('One of Hesper\'s people'), crew: S('A chain-crewman'), scavName: S('A scavenger of the Tiers'),
     hammock: S('A hammock slung under the walkway, and in it, rolled in black blankets, somebody asleep. A row of them, like bats.'),
     hammockEmpty: S('A hammock slung under the walkway, empty. Whoever sleeps in it is up and about in the dark.'),
     hushlamp: S('A hush-lamp on a hook, with a reed-whistle in its chimney, so the walkway is never entirely silent.'),
@@ -157,6 +157,32 @@ const PEOPLE148 = (function () {
       S('Barely a breath, not looking up from the needle: "—black on black. You sew by feel. You stop looking after the first year—"'),
     ],
     hold: S('Barely a breath: "—Mam chalks the jars every night. If a mark\'s lower in the morning, somebody drank. It\'s always me—"'),
+    // Wethercombe at the apple harvest (Phase 22's hamlet; Harvestmonth)
+    combe: [
+      S('"—a ladder for the high ones, and don\'t bruise them. A bruised apple is a cider apple—"'),
+      S('"—two years shut, and the trees bore anyway. Nobody to pick them. We let them drop and the wasps had them—"'),
+      S('"—Rust Coast ewes, she says. They\'ll not take to the chalk. Sheep like what they\'re born to—"'),
+      S('"—the Ram wants scouring before Frostmonth, or he goes green and nobody sees him from the road—"'),
+      S('"—stook it in sixes, not fives. Sixes stand. Fives fall over and you look a fool—"'),
+      S('"—the bleating\'s at the hedge again, after dark. Don\'t go to the hedge after dark—"'),
+    ],
+    bellwether: [
+      S('"—this is last year\'s cider. This year\'s is still on the trees—"'),
+      S('"—a drover\'s thirst is a long road\'s thirst, Gideon, and the road was long—"'),
+      S('"—mutton again. Mutton six ways. I\'ve had five of the ways this week—"'),
+    ],
+    // Driftwood Cay: the orphan-house's children and Hesper's people (Book Two: "Hesper's people take in wreck-orphans")
+    cay: [
+      S('"—that one\'s my bell. No it isn\'t. Yes it is, it rings lower than yours—"'),
+      S('"—Hesper says count the gulls and come in when you get to a hundred. I\'ve got to forty-one twice—"'),
+      S('"—I\'m the reef and you\'re the boat, and the boat has to get past me without singing—"'),
+      S('"—my da\'s ship was the Gannet. Was. Hesper says say was. It helps, she says—"'),
+      S('"—don\'t step on the hooks. You never ever step on the hooks—"'),
+    ],
+    carer: [
+      S('"—nine for supper, two that won\'t sit, one that won\'t stop singing, and that\'s a good night—"'),
+      S('"—peg it low, or the wind has it out to the harbour mouth, and Quain won\'t fetch it back—"'),
+    ],
     // the Refusal: everybody says the days together
     chant: S('With everyone on the wall, not stopping: "Rootday, Hearthday, Massday, Stasisday, Dawnday, Driftday, Memoryday, Nullday—"'),
     // the switch
@@ -275,13 +301,64 @@ const PEOPLE148 = (function () {
     paintedSol = true;
     return true;
   }
+  // the country and the Coast (Phase 150): a body in a smock or a jersey, trousers or a skirt and apron, a hat or a
+  // bare head; the same at a child's height
+  let paintedVil = false;
+  function paintVillage() {
+    if (paintedVil) return true;
+    if (typeof Engine === 'undefined' || !Engine.addSprite || typeof document === 'undefined') return false;
+    const add = (name, w, h, fn) => {
+      if (Engine.sprites[name]) return;
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); fn(x);
+      Engine.addSprite(name, { w, h, cx: 0.5, dy: 0, data: new Uint32Array(x.getImageData(0, 0, w, h).data.buffer.slice(0)) });
+    };
+    const body = (x, o) => {
+      const cx = 32, top = o.small ? 56 : 0, k = o.small ? 0.65 : 1, X = (v) => cx + v * k, Y = (v) => top + v * k;
+      // legs: trousers or a skirt
+      if (o.skirt) { x.fillStyle = o.skirt; x.beginPath(); x.moveTo(X(-14), Y(150)); x.lineTo(X(-10), Y(96)); x.lineTo(X(10), Y(96)); x.lineTo(X(14), Y(150)); x.closePath(); x.fill(); }
+      else { fill(x, o.legs, X(-10), Y(96), 9 * k, 54 * k); fill(x, o.legs, X(1), Y(96), 9 * k, 54 * k); }
+      fill(x, o.boots || '#2a2018', X(-11), Y(148), 10 * k, 10 * k); fill(x, o.boots || '#2a2018', X(1), Y(148), 10 * k, 10 * k);
+      // the body: smock, jersey or coat
+      x.fillStyle = o.top; x.beginPath(); x.moveTo(X(-14), Y(102)); x.lineTo(X(-12), Y(52)); x.lineTo(X(12), Y(52)); x.lineTo(X(14), Y(102)); x.closePath(); x.fill();
+      if (o.smock) for (let j = 58; j < 80; j += 4) fill(x, o.smock, X(-8), Y(j), 16 * k, 1);
+      if (o.apron) fill(x, o.apron, X(-10), Y(84), 20 * k, 50 * k);
+      fill(x, o.top, X(-20), Y(56), 7 * k, 42 * k); fill(x, o.top, X(13), Y(56), 7 * k, 42 * k);
+      fill(x, o.skin, X(-19), Y(98), 6 * k, 6 * k); fill(x, o.skin, X(13), Y(98), 6 * k, 6 * k);
+      // the head
+      fill(x, o.skin, X(-8), Y(30), 16 * k, 20 * k); fill(x, '#1c1614', X(-4), Y(37), 2, 2); fill(x, '#1c1614', X(3), Y(37), 2, 2); fill(x, '#6a4436', X(-2), Y(44), 4 * k, 1);
+      fill(x, o.hair, X(-9), Y(25), 18 * k, 7 * k); if (o.long) { fill(x, o.hair, X(-10), Y(30), 3 * k, 18 * k); fill(x, o.hair, X(7), Y(30), 3 * k, 18 * k); }
+      if (o.hat) { fill(x, o.hat, X(-13), Y(25), 26 * k, 4 * k); fill(x, o.hat, X(-8), Y(15), 16 * k, 11 * k); }
+      if (o.scarf) fill(x, o.scarf, X(-9), Y(24), 18 * k, 8 * k);
+      if (o.fn) o.fn(x, cx);
+    };
+    const B = (name, o) => add(name, 64, 160, (x) => body(x, o));
+    // Wethercombe: smocks, aprons, a drover's hat and crook, an apple basket on the hip, a ladder on the shoulder
+    B('p150_farmer', { top: '#b8ac8a', smock: '#9a8e6e', legs: '#4a3e30', skin: '#c89e80', hair: '#5a3e26', hat: '#6a5a3a' });
+    B('p150_farmwife', { top: '#6a4a3a', skirt: '#4a3a30', apron: '#d8d0bc', skin: '#d8b8a0', hair: '#7a5a3a', scarf: '#8a3a2a' });
+    B('p150_picker', { top: '#7a8a5a', legs: '#4a4030', skin: '#c8a888', hair: '#3a2a1e', fn: (x, cx) => { fill(x, '#8a6a3a', cx + 12, 90, 16, 12); fill(x, '#b83a2a', cx + 14, 87, 4, 4); fill(x, '#c84a2a', cx + 19, 86, 4, 4); fill(x, '#a83020', cx + 24, 88, 3, 3); } });
+    B('p150_ladder', { top: '#9a9a7a', smock: '#7a7a5a', legs: '#3e3428', skin: '#b89070', hair: '#2a2018', fn: (x, cx) => { fill(x, '#8a6a40', cx + 14, 6, 3, 120); fill(x, '#8a6a40', cx + 24, 6, 3, 120); for (let j = 14; j < 124; j += 14) fill(x, '#8a6a40', cx + 14, j, 13, 2); } });
+    B('p150_drover', { top: '#5a4a3a', legs: '#3a3026', skin: '#b08a6a', hair: '#4a3a2a', hat: '#2e2620', fn: (x, cx) => { fill(x, '#6a5236', cx - 24, 20, 3, 132); x.strokeStyle = '#6a5236'; x.lineWidth = 3; x.beginPath(); x.arc(cx - 28, 22, 5, Math.PI * 1.9, Math.PI * 0.6, true); x.stroke(); } });
+    B('p150_farmgirl', { top: '#8a5a4a', skirt: '#5a4a3a', apron: '#d0c8b4', skin: '#e0c0a8', hair: '#a07040', long: true });
+    B('p150_farmkid', { top: '#9a6a4a', legs: '#4a3e30', skin: '#d8b49a', hair: '#8a6030', small: true });
+    B('p150_farmkid2', { top: '#6a7a8a', skirt: '#4a4a5a', skin: '#e0c4ac', hair: '#3a2a1e', long: true, small: true });
+    // Driftwood Cay: jerseys and oilskins, the Coast's children; Hesper's people in aprons
+    B('p150_cay1', { top: '#3a4a5a', legs: '#2a2a30', skin: '#c8a080', hair: '#2a1e16', small: true });
+    B('p150_cay2', { top: '#8a3a2a', skirt: '#3a3a44', skin: '#e2c8b0', hair: '#b08050', long: true, small: true });
+    B('p150_cay3', { top: '#c8a83a', legs: '#3a3428', skin: '#9a7050', hair: '#141010', small: true });
+    B('p150_cay4', { top: '#4a5a3a', legs: '#2e2a26', skin: '#d8b898', hair: '#5a3a22', small: true, hat: '#2a3a4a' });
+    B('p150_cay5', { top: '#6a5a7a', skirt: '#2e2e3a', skin: '#b88a68', hair: '#2a1a12', long: true, small: true });
+    B('p150_carer1', { top: '#3a4450', skirt: '#2a2e36', apron: '#d8d4c8', skin: '#d4b498', hair: '#6a6660', scarf: '#5a6a7a' });
+    B('p150_carer2', { top: '#5a3a30', skirt: '#3a2e2a', apron: '#cfc8b8', skin: '#a07858', hair: '#1a1410', long: true });
+    paintedVil = true;
+    return true;
+  }
   const UMBRAL = ['p149_u1', 'p149_u2', 'p149_u3', 'p149_u4', 'p149_u5', 'p149_u6', 'p92_folk_a', 'p92_folk_b', 'p92_folk_c', 'p92_folk_d'];
   const umbral = (k) => UMBRAL[k % UMBRAL.length];
   const LOOK_NAMES = LOOKS.map((l) => l[0]).concat(['p100_tr_a', 'p100_tr_b', 'p100_tr_c', 'p100_tr_d']);
   const look = (k) => LOOK_NAMES[k % LOOK_NAMES.length];
 
   // the four kinds of person; NPCS entries so every system that reads NPCS[e.id] finds one (their talk is ours, below)
-  const KINDS = { p148_trooper: 'trooper', p148_gunner: 'gunner', p148_sentry: 'sentry', p148_watcher: 'watcher', p149_umbral: 'umbral', p149_crew: 'crew', p149_scav: 'scavName' };
+  const KINDS = { p148_trooper: 'trooper', p148_gunner: 'gunner', p148_sentry: 'sentry', p148_watcher: 'watcher', p149_umbral: 'umbral', p149_crew: 'crew', p149_scav: 'scavName', p150_combe: 'combeName', p150_drover: 'drover', p150_child: 'childCay', p150_carer: 'carerName' };
   function defs() {
     if (typeof NPCS === 'undefined') return;
     for (const id in KINDS) if (!NPCS[id]) NPCS[id] = { name: TX[KINDS[id]], sprite: 'p100_tr_a', portrait: 'townsman', tier: 'low', greet: { polite: TX.greet, normal: TX.greet, blunt: TX.greet }, topics: {} };
@@ -315,6 +392,11 @@ const PEOPLE148 = (function () {
     }
     // one standing person
     function one(x, y, facing, sprite, opts) { if (!clear(x, y)) return 0; add(Object.assign({ sprite, x, y, facing }, opts || {})); return 1; }
+    // one standing person at the nearest clear spot within a step and a half of (x, y)
+    function near(x, y, facing, sprite, opts) {
+      for (let r = 0; r <= 1.5; r += 0.5) for (let a = 0; a < (r ? 8 : 1); a++) { const px = x + Math.cos(a * PI / 4) * r, py = y + Math.sin(a * PI / 4) * r; if (clear(px, py)) { add(Object.assign({ sprite, x: px, y: py, facing }, opts || {})); return 1; } }
+      return 0;
+    }
     // a walking pair along a path (checked cell by cell: every point of it must be open and clear of solid things)
     function walkers(pts, k, opts) {
       opts = opts || {};
@@ -326,7 +408,7 @@ const PEOPLE148 = (function () {
       for (const sd of (opts.single ? [0] : [-off, off])) add(Object.assign({ g, sprite: sd < 0 || opts.single ? (opts.a || L(k)) : (opts.b || L(k + 5)), x: pts[0][0], y: pts[0][1], walk: { pts, off: sd, len, speed: opts.speed || 0.5, t0 } }, opts.extra || {}));
       return opts.single ? 1 : 2;
     }
-    return { add, pair, one, walkers, clear, blocked, out };
+    return { add, pair, one, near, walkers, clear, blocked, out };
   }
   const pathLen = (pts) => { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; };
   // the point at distance t along a path, and the unit normal there: [x, y, nx, ny, dirx, diry]
@@ -676,7 +758,74 @@ const PEOPLE148 = (function () {
     K.one(6.6, 2.6, 0, 'p149_child2', { id: 'p149_umbral', set: 'hold' });   // the boy at the water-jars
     return K.out.length;
   }
-  const DRESSERS = { p149_home_a: dressHome, p149_hold_a: dressHold, p100_wall: dressWall, p100_halls: dressHalls, p114_redoubt: dressRedoubt, p114_taverns: dressTaverns, p114_guard: dressGuard,
+  // ---------------------------------------------------------------- Wethercombe (Phase 22's hamlet; Phase 150)
+  // [PROPOSED] throughout, as Wethercombe itself is: the apple harvest in the orchard (it is Harvestmonth), the stooks by
+  // the barn, the yard of the Bellwether, the fold. The pylon's ground is the hounds': nobody goes south of the fold.
+  function dressCombe(m) {
+    if (typeof SHEEPWALK22 === 'undefined') return 0;
+    const K = kit(m, { look: (q) => ['p150_farmer', 'p150_farmwife', 'p150_picker', 'p150_farmgirl'][q % 4] }); let k = 400;
+    const C = (extra) => Object.assign({ id: 'p150_combe', set: 'combe', night: 'home' }, extra || {});
+    // the orchard: pickers at the trees, a ladder going between the rows, a basket on the hip
+    const T = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) T.push([41.5 + c * 3.2 + (r % 2) * 1.5, 24.5 + r * 3.1]);
+    [1, 4, 6, 9, 11, 14, 2, 13].forEach((ti, n) => { const [x, y] = T[ti]; K.near(x + (n % 2 ? 0.95 : -0.95), y + 0.35, n % 2 ? PI : 0, n % 3 === 0 ? 'p150_picker' : n % 3 === 1 ? 'p150_farmwife' : 'p150_farmgirl', C()); });
+    K.walkers([[41.0, 26.05], [52.0, 26.05]], k++, { single: true, off: 0, speed: 0.4, a: 'p150_ladder', extra: C() });
+    K.walkers([[52.0, 32.25], [41.0, 32.25]], k++, { single: true, off: 0, speed: 0.55, a: 'p150_picker', extra: C() });
+    // children in the orchard, after the windfalls
+    K.near(T[5][0] + 1.4, T[5][1] + 1.4, 0.6, 'p150_farmkid', C()); K.near(T[10][0] + 1.4, T[10][1] + 1.2, -2.0, 'p150_farmkid2', C());
+    // the stooks by the barn, and the barn door
+    K.near(50.0, 9.0, 0, 'p150_farmer', C()); K.near(48.6, 12.6, -PI / 2, 'p150_farmgirl', C()); K.pair(41.2, 9.6, 0.2, k++, C());
+    // the Bellwether's yard: drovers come in off the road, one at the trough
+    K.pair(30.5, 23.0, 0.1, k++, C({ id: 'p150_drover', set: 'combe', a: 'p150_drover', b: 'p150_farmer', night: 'stay' }));
+    K.near(34.0, 21.6, PI, 'p150_drover', C({ id: 'p150_drover', night: 'stay' }));
+    // the farmyard by the house, and the drove-road down from the stile
+    K.near(38.6, 21.4, PI / 2, 'p150_farmwife', C()); K.near(40.6, 22.6, PI, 'p150_farmkid', C());
+    K.walkers([[34.5, 3.0], [34.5, 13.0], [35.0, 21.0]], k++, { single: true, off: 0, speed: 0.5, a: 'p150_drover', extra: C({ id: 'p150_drover' }) });
+    // at the fold with the Farrants, a neighbour leaning on the wall
+    K.near(30.0, 31.2, 0.4, 'p150_farmer', C());
+    return K.out.length;
+  }
+  function dressBellwether(m) {
+    const K = kit(m); let k = 450;
+    const D = (extra) => Object.assign({ id: 'p150_drover', set: 'bellwether' }, extra || {});
+    for (const [x, y, f, spr] of [[7.5, 5.2, -PI / 2, 'p150_drover'], [8.7, 4.0, PI, 'p150_farmer'], [9.5, 8.7, -PI / 2, 'p150_drover'], [10.7, 7.5, PI, 'p150_farmwife'], [4.0, 8.7, -PI / 2, 'p150_farmer'], [3.0, 4.2, -PI / 2, 'p150_drover']]) K.one(x, y, f, spr, D());
+    void k;
+    return K.out.length;
+  }
+  function dressFarmCellar(m) {
+    const K = kit(m);
+    K.one(5.2, 3.0, -PI / 2, 'p150_farmkid', { id: 'p150_combe', set: 'combe' });   // sent down for apples
+    return K.out.length;
+  }
+  // ---------------------------------------------------------------- Driftwood Cay and the orphan-house (Phase 150)
+  // "Hesper's people take in wreck-orphans" (Book Two, 342); "nine children at supper tonight" (Hesper, Phase 17). By day
+  // the children are out on the Cay, round the house and the wash-line, never on the burying-ground's hooks; by night
+  // they are in, at the long table and in their cots.
+  function dressCay(m) {
+    const K = kit(m); let k = 500;
+    const Ch = (extra) => Object.assign({ id: 'p150_child', set: 'cay', night: 'home' }, extra || {});
+    for (const [x, y, f, spr] of [[13.2, 22.4, 0.4, 'p150_cay1'], [15.0, 22.9, PI, 'p150_cay2'], [8.4, 19.4, PI / 2, 'p150_cay3'], [17.6, 20.6, -2.4, 'p150_cay4'], [19.4, 22.6, 2.2, 'p150_cay5'], [16.2, 14.6, 1.2, 'p150_cay2'], [10.4, 22.2, -0.6, 'p150_cay4'], [21.6, 18.4, PI, 'p150_cay1']]) K.near(x, y, f, spr, Ch());
+    if (!K.walkers([[14.0, 21.4], [20.0, 20.0]], k++, { single: true, off: 0, speed: 0.9, a: 'p150_cay3', extra: Ch() }) && !K.walkers([[22.0, 22.8], [28.0, 22.0]], k++, { single: true, off: 0, speed: 0.9, a: 'p150_cay3', extra: Ch() })) K.near(24.0, 21.0, 0, 'p150_cay3', Ch());   // one running
+    K.one(7.0, 16.8, PI / 2, 'p150_carer1', { id: 'p150_carer', set: 'carer', night: 'home' });                      // at the wash-line
+    return K.out.length;
+  }
+  function dressOrphans(m) {
+    const K = kit(m);
+    const Ch = (night) => ({ id: 'p150_child', set: 'cay', night });
+    // by night, at supper and in their cots; by day, the little ones and the sick at home
+    for (const [x, y, f, spr] of [[5.6, 1.6, PI / 2, 'p150_cay1'], [7.4, 1.6, PI / 2, 'p150_cay2'], [9.2, 1.6, PI / 2, 'p150_cay3'], [5.6, 3.6, -PI / 2, 'p150_cay4'], [7.4, 3.6, -PI / 2, 'p150_cay5'], [9.2, 3.6, -PI / 2, 'p150_cay1']]) K.one(x, y, f, spr, Ch('nightonly'));
+    for (const [x, y, f, spr] of [[6.0, 7.8, 0, 'p150_cay2'], [12.0, 7.8, PI, 'p150_cay3']]) K.one(x, y, f, spr, Ch('stay'));
+    K.one(10.2, 2.6, PI, 'p150_carer2', { id: 'p150_carer', set: 'carer' });   // at the pot
+    K.one(13.4, 3.0, PI, 'p150_carer1', { id: 'p150_carer', set: 'carer', night: 'nightonly' });
+    return K.out.length;
+  }
+  function dressOrphCellar(m) {
+    const K = kit(m);
+    K.one(5.0, 3.6, 0, 'p150_carer2', { id: 'p150_carer', set: 'carer', night: 'home' });   // down for the salt-fish
+    return K.out.length;
+  }
+
+  const DRESSERS = { p22_combe: dressCombe, p22_bellwether: dressBellwether, p150_farmcellar: dressFarmCellar,
+    cantabile_cay: dressCay, p150_orphans: dressOrphans, p150_orphcellar: dressOrphCellar, p149_home_a: dressHome, p149_hold_a: dressHold, p100_wall: dressWall, p100_halls: dressHalls, p114_redoubt: dressRedoubt, p114_taverns: dressTaverns, p114_guard: dressGuard,
     p92_tiers: dressTiers, p94_anchorage: dressAnchorage, p97_mile: dressMile };
   function dress(maps) {
     if (!maps) return 0;
@@ -690,7 +839,7 @@ const PEOPLE148 = (function () {
   function dressOne(m) {
     if (!m || !DRESSERS[m.id] || m.entities.some((e) => e && e._p148)) return 0;
     if (m.baseCount == null) m.baseCount = m.entities.length;
-    paint(); paintSol(); defs();
+    paint(); paintSol(); paintVillage(); defs();
     try { m._p148 = DRESSERS[m.id](m) || 0; return m._p148; } catch (e) { warnOnce('dress ' + m.id, e); return 0; }
   }
 
@@ -710,7 +859,7 @@ const PEOPLE148 = (function () {
   // how many of them a frame can afford: all of them from High up, most at Medium, a little over half at Low (the same
   // ones always, by a fixed hash; the wall-walk and the Halls keep everybody, the streets and yards thin first)
   const level = () => { const q = typeof GFX !== 'undefined' && Number.isFinite(+GFX.particles) ? +GFX.particles : 1; return Math.max(0.5, Math.min(1, 0.3 + 0.56 * q)); };
-  const keeps = (p, lv) => lv >= 1 || (p.set !== 'say' && p.set !== 'redoubt' && p.set !== 'tiers') || hash(p.g, 31, 148) < lv;
+  const keeps = (p, lv) => lv >= 1 || (p.set !== 'say' && p.set !== 'redoubt' && p.set !== 'tiers' && p.set !== 'combe') || hash(p.g, 31, 148) < lv;
   let lastShow = null;
   function tick(dt) {
     if (!hasG() || !G.map || !G.map._p148 || !Array.isArray(G.ents)) return;
@@ -733,12 +882,12 @@ const PEOPLE148 = (function () {
   // ---------------------------------------------------------------- talk: what they are saying to the one beside them
   const turn = {};
   function lineFor(e) {
-    const p = e._p148, set = ['wall', 'halls', 'redoubt', 'tavern', 'tiers', 'chains', 'scav'].includes(p.set) ? p.set : p.set === 'fortyfour' ? 'fortyfour' : 'say';
+    const p = e._p148, set = ['wall', 'halls', 'redoubt', 'tavern', 'tiers', 'chains', 'scav', 'combe', 'bellwether', 'cay', 'carer'].includes(p.set) ? p.set : p.set === 'fortyfour' ? 'fortyfour' : 'say';
     if (set === 'fortyfour') return TX.fortyFour + ' ' + TX.tail2;
     if (p.set === 'hold') return TX.hold;
     if (p.set === 'home') { const n = turn.home = ((turn.home == null ? p.k : turn.home) + 1) % TX.home.length; return TX.home[n]; }
     // the Tiers do not speak at night; by day they whisper, and the chain-crews and scavengers keep to their own talk
-    if (set === 'tiers' || set === 'chains' || set === 'scav') {
+    if (set === 'tiers' || set === 'chains' || set === 'scav' || set === 'combe' || set === 'bellwether' || set === 'cay' || set === 'carer') {
       const pool = set === 'tiers' && night() ? TX.tiersNight : TX[set];
       const n = turn[set + night()] = ((turn[set + night()] == null ? Math.floor(hash(p.k, 1, 3) * pool.length) : turn[set + night()]) + 1) % pool.length;
       return pool[n] + (set === 'tiers' && night() ? '' : ' ' + [TX.tail0, TX.tail1, TX.tail2][(p.k + n) % 3]);
@@ -790,6 +939,6 @@ const PEOPLE148 = (function () {
   }
   try { wire(); } catch (e) { warnOnce('wire', e); }
 
-  return { TX, TEXTS, on, setOn, level, DRESSERS, LOOKS, CARRY, dress, dressOne, dressWall, dressHalls, dressRedoubt, dressTaverns, dressGuard, dressTiers, dressAnchorage, dressMile, dressHome, dressHold, paintSol, tick, settle, talkTo, lineFor, paint, hash, along, pathLen, night };
+  return { TX, TEXTS, on, setOn, level, DRESSERS, LOOKS, CARRY, dress, dressOne, dressWall, dressHalls, dressRedoubt, dressTaverns, dressGuard, dressTiers, dressAnchorage, dressMile, dressHome, dressHold, dressCombe, dressBellwether, dressFarmCellar, dressCay, dressOrphans, dressOrphCellar, paintSol, paintVillage, tick, settle, talkTo, lineFor, paint, hash, along, pathLen, night };
 })();
 if (typeof window !== 'undefined') window.PEOPLE148 = PEOPLE148;
