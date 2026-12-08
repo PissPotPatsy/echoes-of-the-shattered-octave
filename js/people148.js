@@ -44,7 +44,7 @@ const PEOPLE148 = (function () {
 
   const TX = {
     trooper: S('A trooper of the Watch'), gunner: S('A gunner of the Watch'), sentry: S('A sentry of the Watch'), watcher: S('A watcher by the bunks'),
-    umbral: S('One of the Umbral folk'), combeName: S('One of Wethercombe'), drover: S('A drover'), childCay: S('One of Hesper\'s children'), carerName: S('One of Hesper\'s people'), crew: S('A chain-crewman'), scavName: S('A scavenger of the Tiers'),
+    umbral: S('One of the Umbral folk'), combeName: S('One of Wethercombe'), drover: S('A drover'), childCay: S('One of Hesper\'s children'), carerName: S('One of Hesper\'s people'), traveller: S('A traveller'), carter: S('A carter'), timberName: S('A timber-carter'), crew: S('A chain-crewman'), scavName: S('A scavenger of the Tiers'),
     hammock: S('A hammock slung under the walkway, and in it, rolled in black blankets, somebody asleep. A row of them, like bats.'),
     hammockEmpty: S('A hammock slung under the walkway, empty. Whoever sleeps in it is up and about in the dark.'),
     hushlamp: S('A hush-lamp on a hook, with a reed-whistle in its chimney, so the walkway is never entirely silent.'),
@@ -179,6 +179,37 @@ const PEOPLE148 = (function () {
       S('"—my da\'s ship was the Gannet. Was. Hesper says say was. It helps, she says—"'),
       S('"—don\'t step on the hooks. You never ever step on the hooks—"'),
     ],
+    // the long roads (Phase 152) [PROPOSED]: the Reach's roads are travelled, quietly. "Nobody had heard singing on the
+    // Greenroot road in two years" (Book One); the hounds come to singing; "You keep a fire small on this road" (Phase 79)
+    road: [
+      S('"—keep it low. Low. They come to a voice on this road, not to feet—"'),
+      S('"—the fourth milestone has a hay-barn. We sleep there and not before—"'),
+      S('"—flour for the Boar, dye for the works, and a crate I\'m not to ask about—"'),
+      S('"—small fire tonight. A big one says come and look—"'),
+      S('"—Greenroot\'s shut up. Doors latched in the day. Nobody would sell me so much as a cup of water—"'),
+      S('"—the mail went by this morning. Didn\'t stop. Never does, past the Delph—"'),
+    ],
+    flume: [
+      S('"—timber for the Landing, and the Landing sends it on to Fortis, and Fortis never sends the wagon back—"'),
+      S('"—the lockkeeper wants paying twice: once to open, once to forget he did—"'),
+      S('"—don\'t hum by the gates. The wood remembers a note—"'),
+      S('"—broadsheets up from the Landing, a month old, every one of them about the Church—"'),
+    ],
+    drove: [
+      S('"—forty ewes and a lame one, up to Wethercombe, and the Bellwether at the end of it—"'),
+      S('"—you don\'t whistle the dog on this road. You keep it close and you point—"'),
+      S('"—eight hundred a fair-day, my father drove. Forty\'s a fair-day now—"'),
+      S('"—the mist comes up off the pits at dusk. Be at the pinfold by then—"'),
+    ],
+    roadNight: [
+      S('Asleep by the small fire, rolled in a blanket, boots on.'),
+      S('Awake, a hand up for quiet: "Sit if you like. Don\'t talk."'),
+    ],
+    cart: S('A carter\'s cart, the load roped under a tarpaulin, the shafts down.'),
+    timberCart: S('A wagon of Reach timber, iron-bough, chained down, for the Landing.'),
+    smallFire: S('A small fire, kept small, in a ring of stones.'),
+    bedroll: S('A bedroll laid out by the fire.'),
+    sheep: S('Ewes resting on the verge, close together, the drovers near them.'),
     carer: [
       S('"—nine for supper, two that won\'t sit, one that won\'t stop singing, and that\'s a good night—"'),
       S('"—peg it low, or the wind has it out to the harbour mouth, and Quain won\'t fetch it back—"'),
@@ -358,7 +389,7 @@ const PEOPLE148 = (function () {
   const look = (k) => LOOK_NAMES[k % LOOK_NAMES.length];
 
   // the four kinds of person; NPCS entries so every system that reads NPCS[e.id] finds one (their talk is ours, below)
-  const KINDS = { p148_trooper: 'trooper', p148_gunner: 'gunner', p148_sentry: 'sentry', p148_watcher: 'watcher', p149_umbral: 'umbral', p149_crew: 'crew', p149_scav: 'scavName', p150_combe: 'combeName', p150_drover: 'drover', p150_child: 'childCay', p150_carer: 'carerName' };
+  const KINDS = { p148_trooper: 'trooper', p148_gunner: 'gunner', p148_sentry: 'sentry', p148_watcher: 'watcher', p149_umbral: 'umbral', p149_crew: 'crew', p149_scav: 'scavName', p150_combe: 'combeName', p150_drover: 'drover', p150_child: 'childCay', p150_carer: 'carerName', p152_traveller: 'traveller', p152_carter: 'carter', p152_timber: 'timberName' };
   function defs() {
     if (typeof NPCS === 'undefined') return;
     for (const id in KINDS) if (!NPCS[id]) NPCS[id] = { name: TX[KINDS[id]], sprite: 'p100_tr_a', portrait: 'townsman', tier: 'low', greet: { polite: TX.greet, normal: TX.greet, blunt: TX.greet }, topics: {} };
@@ -857,10 +888,99 @@ const PEOPLE148 = (function () {
     K.one(3.4, 4.0, 0, 'p149_crew2', C); K.one(8.2, 4.0, PI, 'p149_crew1', Object.assign({ night: 'nightonly' }, C));
     return K.out.length;
   }
+  // ---------------------------------------------------------------- the long roads (Phase 152)
+  // [PROPOSED] who is on the roads: carters with the Office's freight and the Reach's timber, travellers on foot in twos,
+  // drovers bringing a few ewes up to Wethercombe. By day they walk; at night those still on the road are at a halt by a
+  // small fire, asleep by their cart or their ewes (bedrolls enough for each), and the walkers have gone in. Nobody stands
+  // within ten cells of a hound or a drone, and nobody walks within eight.
+  const ROADLOOK = (q) => ['p150_farmer', 'p150_farmwife', 'p150_drover', 'p150_picker', 'p150_farmgirl'][((q % 5) + 5) % 5];
+  function roadKit(m) {
+    const hounds = m.entities.filter((e) => e && e.kind === 'enemy');
+    return kit(m, { look: ROADLOOK, avoidLamps: true, okCell: (x, y) => !hounds.some((h) => Math.hypot(h.x - x, h.y - y) < 10) });
+  }
+  const cellPts = (pts) => pts.map(([x, y]) => [x + 0.5, y + 0.5]);
+  const onPath = (pts, f, side) => { const L = pathLen(pts), [x, y, nx, ny] = along(pts, Math.max(0, Math.min(L, L * f))); return [x + nx * side, y + ny * side, nx, ny]; };
+  function prop(m, sprite, x, y, label, o) { m.deco(sprite, x, y, Object.assign({ radius: 0.4, scale: 1, solid: true, label, nopick: true, transient: true, _p148: { set: 'deco' } }, o || {})); }
+  // a halt on the verge: the cart (or the ewes), the fire, a bedroll for each, and the people by it day and night
+  function halt(m, K, pts, f, side, o) {
+    for (const df of [0, 0.03, -0.03, 0.06, -0.06, 0.1, -0.1]) for (const sd of [side, -side]) {
+      const [x, y, nx, ny] = onPath(pts, f + df, sd), out = sd > 0 ? 1 : -1, fx = x + nx * out * 1.7, fy = y + ny * out * 1.7;
+      if (!K.clear(x, y, 0.9) || !K.clear(fx, fy, 0.6)) continue;
+      if (o.cart) prop(m, 'p_cart', x, y, o.cartLabel || TX.cart, { radius: 0.6, scale: 0.95 });
+      else for (let i = 0; i < 6; i++) { const a = i * 1.05; prop(m, 'p22_sheep', x + Math.cos(a) * (0.6 + (i % 2) * 0.5), y + Math.sin(a) * (0.6 + (i % 2) * 0.5), TX.sheep, { radius: 0.3, scale: 0.75, solid: false }); }
+      prop(m, 'campfire', fx, fy, TX.smallFire, { radius: 0.3, scale: 0.55, solid: false, glow: 0.35, lightCol: [120, 70, 30] });
+      const tx = -ny, ty = nx; let n = 0;
+      for (const [k2, spr] of o.who.entries()) {
+        const bx = fx + tx * (k2 ? 1.3 : -1.3), by = fy + ty * (k2 ? 1.3 : -1.3);
+        prop(m, 'p97_bedroll', bx + nx * out * 0.6, by + ny * out * 0.6, TX.bedroll, { radius: 0.1, scale: 1, solid: false });
+        n += K.near(bx, by, Math.atan2(fy - by, fx - bx), spr, { id: o.id, set: o.set, night: 'stay' });
+      }
+      return n;
+    }
+    return 0;
+  }
+  // walkers on part of the road (a pair, or one alone), by day only; if that stretch is not clear, they stand on it
+  // (the roads are dangerous: a stretch is walked only where no hound or drone lies within eight cells of it; if the
+  // planned stretch is not, the nearest one along the road that is; failing that, someone stands on a safe verge)
+  function travel(m, K, pts, f0, f1, k, o) {
+    const L = pathLen(pts), span = f1 - f0, foes = m.entities.filter((e) => e && e.kind === 'enemy');
+    const safeAt = (x, y) => !foes.some((h) => Math.hypot(h.x - x, h.y - y) < 8);
+    const extra = { id: o.id, set: o.set, night: 'home' };
+    for (const d of [0, 0.03, -0.03, 0.06, -0.06, 0.1, -0.1, 0.15, -0.15, 0.2, -0.2, 0.3, -0.3]) {
+      const a = f0 + d, b = a + span; if (a < 0.02 || b > 0.98) continue;
+      const sub = []; for (let t = L * a; t <= L * b; t += 2) { const [x, y] = along(pts, t); sub.push([x, y]); }
+      if (sub.length < 3 || !sub.every(([x, y]) => safeAt(x, y))) continue;
+      if (K.walkers(sub, k, Object.assign({ off: 0.45, speed: 0.55, extra }, o.walk || {}))) return o.walk && o.walk.single ? 1 : 2;
+    }
+    for (let f = f0; f <= f1 + 0.2; f += 0.02) for (const sd of [1.6, -1.6, 2.4, -2.4]) { const [x, y] = onPath(pts, f, sd); if (safeAt(x, y) && K.near(x, y, 0, ROADLOOK(k), extra)) return 1; }
+    return 0;
+  }
+  const T = { id: 'p152_traveller', set: 'road' }, C = { id: 'p152_carter', set: 'road' }, TB = { id: 'p152_timber', set: 'flume' }, DR = { id: 'p150_drover', set: 'drove' };
+  function roadOf(id) {
+    try {
+      if (typeof ROAD79B !== 'undefined' && id === ROAD79B.WEST) return cellPts(ROAD79B.SPW.road);
+      if (typeof ROAD79B !== 'undefined' && id === ROAD79B.EAST) return cellPts(ROAD79B.SPE.road);
+      if (typeof ROAD79 !== 'undefined' && id === ROAD79.MAP) return cellPts(ROAD79.ROADPTS);
+      if (typeof FLUME83 !== 'undefined' && id === FLUME83.STRIDE) return cellPts(FLUME83.SROAD);
+      if (typeof FLUME83 !== 'undefined' && id === FLUME83.STAIR) return cellPts(FLUME83.PROAD);
+      if (typeof DROVE83 !== 'undefined' && id === DROVE83.WETHERS) return cellPts(DROVE83.WROAD);
+      if (typeof DROVE83 !== 'undefined' && id === DROVE83.HOLLOWS) return cellPts(DROVE83.HROAD);
+    } catch (e) { warnOnce('road ' + id, e); }
+    return null;
+  }
+  const ROADPLAN = {
+    // the Greenroot road: the Long Common, the middle stretch, Greenroot Wood
+    p79_road_w: [['halt', 0.36, 2.6, { cart: true, who: ['p150_farmer', 'p150_drover'] }, C], ['travel', 0.08, 0.2, {}, T], ['travel', 0.27, 0.33, { walk: { single: true, a: 'p150_picker' } }, C],
+      ['travel', 0.44, 0.52, {}, T], ['travel', 0.55, 0.66, { walk: { single: true, a: 'p150_farmwife' } }, T], ['travel', 0.74, 0.86, {}, T]],
+    p79_greenroad: [['halt', 0.62, 2.6, { cart: true, who: ['p150_drover', 'p150_farmer'] }, C], ['travel', 0.12, 0.24, {}, T], ['travel', 0.36, 0.46, { walk: { single: true, a: 'p150_picker' } }, T],
+      ['travel', 0.5, 0.58, {}, T], ['travel', 0.8, 0.9, {}, C]],
+    p79_road_e: [['halt', 0.42, 2.6, { cart: true, who: ['p150_farmer', 'p150_farmwife'] }, T], ['travel', 0.1, 0.22, {}, T], ['travel', 0.26, 0.34, { walk: { single: true, a: 'p150_drover' } }, C],
+      ['travel', 0.6, 0.7, {}, T], ['travel', 0.78, 0.88, { walk: { single: true, a: 'p150_picker' } }, T]],
+    // the Flume road: the Stride and the Pound Stair, timber going down to the Landing
+    p83_stride: [['halt', 0.45, 2.6, { cart: true, cartLabel: 'timber', who: ['p150_farmer', 'p150_drover'] }, TB], ['travel', 0.1, 0.22, {}, TB], ['travel', 0.28, 0.38, {}, T],
+      ['travel', 0.7, 0.82, { walk: { single: true, a: 'p150_farmwife' } }, T]],
+    p83_poundstair: [['halt', 0.5, 2.6, { cart: true, cartLabel: 'timber', who: ['p150_drover', 'p150_farmer'] }, TB], ['travel', 0.2, 0.32, {}, TB], ['travel', 0.6, 0.72, { walk: { single: true, a: 'p150_picker' } }, T],
+      ['travel', 0.84, 0.94, {}, T]],
+    // the drove road: a few ewes coming up to Wethercombe
+    p83_wethers: [['halt', 0.55, 2.8, { who: ['p150_drover', 'p150_farmgirl'] }, DR], ['travel', 0.15, 0.27, { walk: { a: 'p150_drover', b: 'p150_drover' } }, DR],
+      ['travel', 0.75, 0.85, { walk: { a: 'p150_drover', b: 'p150_farmer' } }, DR]],
+    p83_hollows: [['halt', 0.55, 2.8, { who: ['p150_drover', 'p150_farmer'] }, DR], ['travel', 0.1, 0.2, { walk: { single: true, a: 'p150_farmgirl' } }, DR],
+      ['travel', 0.3, 0.42, { walk: { a: 'p150_drover', b: 'p150_farmer' } }, DR], ['travel', 0.7, 0.8, { walk: { single: true, a: 'p150_drover' } }, DR]],
+  };
+  function dressRoad(m) {
+    const plan = ROADPLAN[m.id], pts = roadOf(m.id); if (!plan || !pts || pts.length < 2) return 0;
+    const K = roadKit(m); let k = 700;
+    for (const [what, a, b, o, who] of plan) {
+      if (what === 'halt') halt(m, K, pts, a, b, Object.assign({}, o, who, o.cartLabel === 'timber' ? { cartLabel: TX.timberCart } : {}));
+      else travel(m, K, pts, a, b, k++, Object.assign({}, o, who));
+    }
+    return K.out.length;
+  }
   const DRESSERS = { p22_combe: dressCombe, p22_bellwether: dressBellwether, p150_farmcellar: dressFarmCellar,
     cantabile_cay: dressCay, p150_orphans: dressOrphans, p150_orphcellar: dressOrphCellar, p149_home_a: dressHome, p149_hold_a: dressHold, p100_wall: dressWall, p100_halls: dressHalls, p114_redoubt: dressRedoubt, p114_taverns: dressTaverns, p114_guard: dressGuard,
     p92_tiers: dressTiers, p94_anchorage: dressAnchorage, p97_mile: dressMile,
-    p151_cot_hay: dressCot, p151_cot_cob: dressCot, p151_cot_yeo: dressCot, p151_bellrooms: dressRooms, p151_halls: dressLong, p151_rzb_n: dressBarrack, p151_rzb_s: dressBarrack, p151_berth: dressBerth };
+    p151_cot_hay: dressCot, p151_cot_cob: dressCot, p151_cot_yeo: dressCot, p151_bellrooms: dressRooms, p151_halls: dressLong, p151_rzb_n: dressBarrack, p151_rzb_s: dressBarrack, p151_berth: dressBerth,
+    p79_road_w: dressRoad, p79_greenroad: dressRoad, p79_road_e: dressRoad, p83_stride: dressRoad, p83_poundstair: dressRoad, p83_wethers: dressRoad, p83_hollows: dressRoad };
   function dress(maps) {
     if (!maps) return 0;
     paint(); defs();
@@ -916,12 +1036,14 @@ const PEOPLE148 = (function () {
   // ---------------------------------------------------------------- talk: what they are saying to the one beside them
   const turn = {};
   function lineFor(e) {
-    const p = e._p148, set = ['wall', 'halls', 'redoubt', 'tavern', 'tiers', 'chains', 'scav', 'combe', 'bellwether', 'cay', 'carer'].includes(p.set) ? p.set : p.set === 'fortyfour' ? 'fortyfour' : 'say';
+    const p = e._p148, set = ['wall', 'halls', 'redoubt', 'tavern', 'tiers', 'chains', 'scav', 'combe', 'bellwether', 'cay', 'carer', 'road', 'flume', 'drove'].includes(p.set) ? p.set : p.set === 'fortyfour' ? 'fortyfour' : 'say';
     if (set === 'fortyfour') return TX.fortyFour + ' ' + TX.tail2;
     if (p.set === 'hold') return TX.hold;
     if (p.set === 'home') { const n = turn.home = ((turn.home == null ? p.k : turn.home) + 1) % TX.home.length; return TX.home[n]; }
     // the Tiers do not speak at night; by day they whisper, and the chain-crews and scavengers keep to their own talk
-    if (set === 'tiers' || set === 'chains' || set === 'scav' || set === 'combe' || set === 'bellwether' || set === 'cay' || set === 'carer') {
+    // on the long roads at night they are at the small fire, asleep or keeping watch, and nobody talks
+    if ((set === 'road' || set === 'flume' || set === 'drove') && night()) return TX.roadNight[(p.k + (turn.rn = (turn.rn || 0) + 1)) % TX.roadNight.length];
+    if (set === 'tiers' || set === 'chains' || set === 'scav' || set === 'combe' || set === 'bellwether' || set === 'cay' || set === 'carer' || set === 'road' || set === 'flume' || set === 'drove') {
       const pool = set === 'tiers' && night() ? TX.tiersNight : TX[set];
       const n = turn[set + night()] = ((turn[set + night()] == null ? Math.floor(hash(p.k, 1, 3) * pool.length) : turn[set + night()]) + 1) % pool.length;
       return pool[n] + (set === 'tiers' && night() ? '' : ' ' + [TX.tail0, TX.tail1, TX.tail2][(p.k + n) % 3]);
@@ -973,6 +1095,6 @@ const PEOPLE148 = (function () {
   }
   try { wire(); } catch (e) { warnOnce('wire', e); }
 
-  return { TX, TEXTS, on, setOn, level, DRESSERS, LOOKS, CARRY, dress, dressOne, dressWall, dressHalls, dressRedoubt, dressTaverns, dressGuard, dressTiers, dressAnchorage, dressMile, dressHome, dressHold, dressCombe, dressBellwether, dressFarmCellar, dressCay, dressOrphans, dressOrphCellar, dressCot, dressRooms, dressLong, dressBarrack, dressBerth, paintSol, paintVillage, tick, settle, talkTo, lineFor, paint, hash, along, pathLen, night };
+  return { TX, TEXTS, on, setOn, level, DRESSERS, LOOKS, CARRY, dress, dressOne, dressWall, dressHalls, dressRedoubt, dressTaverns, dressGuard, dressTiers, dressAnchorage, dressMile, dressHome, dressHold, dressCombe, dressBellwether, dressFarmCellar, dressCay, dressOrphans, dressOrphCellar, dressCot, dressRooms, dressLong, dressBarrack, dressBerth, dressRoad, ROADPLAN, roadOf, paintSol, paintVillage, tick, settle, talkTo, lineFor, paint, hash, along, pathLen, night };
 })();
 if (typeof window !== 'undefined') window.PEOPLE148 = PEOPLE148;
