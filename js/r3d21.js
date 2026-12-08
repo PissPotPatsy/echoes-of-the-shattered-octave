@@ -1571,7 +1571,9 @@ void main() {
     const m = F.map;
     const n = 0.02, far = Math.max(48, (m ? Math.hypot(m.w, m.h) : 64) * 1.25, (env ? env.fogDist : 12) * 2 + 4);
     F.near = n; F.far = far;
-    const ax = FX / 160, ay = FX / 75, sy = bob / 75, A = (far + n) / (far - n), Bz = -2 * far * n / (far - n);
+    // (Phase 153) a zoom: a narrower lens, for a sighting closing in on a figure in the sky (1 = the game's own lens)
+    const zk = camZoom > 1 ? camZoom : 1;
+    const ax = FX / 160 * zk, ay = FX / 75 * zk, sy = bob / 75, A = (far + n) / (far - n), Bz = -2 * far * n / (far - n);
     const re = R[0] * E[0] + R[1] * E[1] + R[2] * E[2], ue = U[0] * E[0] + U[1] * E[1] + U[2] * E[2], fe = Fw[0] * E[0] + Fw[1] * E[1] + Fw[2] * E[2];
     // view (rows: R, U, -F) and projection with the lens shift, multiplied out
     const V = F.view;
@@ -2203,8 +2205,11 @@ void main() {
   function wantedNowNoMap() { return !!(gl && resourcesOK && !st.lost && !st.failed && !originalish() && typeof GPU18 !== 'undefined' && GPU18.claimHud); }
 
   // ---- the camera: free look in angle space, clamped per renderer
+  let camZoom = 1;
   const camera = {
     angle: () => Math.atan(((typeof Engine !== 'undefined' && Engine.cam.pitch) || 0) / FX),
+    // (Phase 153) the lens: 1 is the game's own; more closes in (a sighting at a standing-stone), 1 to 8
+    zoom: () => camZoom, setZoom(z) { camZoom = clamp(+z || 1, 1, 8); return camZoom; },
     setAngle(a) { a = clamp(+a || 0, -camera.limit(), camera.limit()); Engine.cam.pitch = FX * Math.tan(a); return a; },
     // the widest look the active renderer can show: R3D 80 degrees (comfort 45); the CPU's y-shear up to CPU_ROWS rows;
     // the Original preset keeps the old 40 rows

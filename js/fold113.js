@@ -536,7 +536,11 @@ const FOLD113 = (function () {
     if (V.open || TURN.on || !hasG()) return;
     const id = s.kind === 'wether' ? wetherFig(s.wether, G.day) : s.fig;
     const a = aimAt(id, G.day, G.tod), c = Engine.cam, lim = camLimit();
-    Object.assign(TURN, { on: true, t0: now(), dur: 500, s, id,
+    // (Phase 153) the owner: a sighting should "pan to and zoom into the constellation". Where the figure will be seen
+    // in the sky (night, dark enough, the 3D view), the turn is slower and the lens then closes in on it, the figure's
+    // lines drawn over the real stars, before the story opens
+    const zoomed = zoomable(s, id);
+    Object.assign(TURN, { on: true, t0: now(), dur: zoomed ? 1400 : 500, s, id, zoomed, zoomDone: false,
       from: { x: c.x, y: c.y, dir: c.dir, pa: camAngle() },
       to: { x: s.sx, y: s.sy, dir: a.az, pa: clamp(Math.max(0, a.el), -lim, lim) } });
     try { releaseMouse(); } catch (e) { /* not ready */ }
@@ -553,8 +557,116 @@ const FOLD113 = (function () {
   }
   function finishTurn() {
     if (!TURN.on) return;
-    poseAt(1); Engine.cam.dir = TURN.to.dir; TURN.on = false;
+    poseAt(1); Engine.cam.dir = TURN.to.dir;
+    if (TURN.zoomed && !TURN.zoomDone) { TURN.zoomDone = true; closeIn(TURN.s, TURN.id); return; }
+    TURN.on = false; TURN.zoomed = false; TURN.zoomDone = false;
     openView(TURN.s, TURN.id);
+  }
+  // ---------------------------------------------------------------- (Phase 153) closing in on the figure
+  // the mode the view would open in (as openView decides it), so the zoom happens only when the sky will show the figure
+  function modeOf(s, id) {
+    const f = FIG[id] || null; if (!f || s.blind) return 'blind';
+    const a = aimAt(id, G.day, G.tod);
+    if (isDay(G.tod)) return 'face';
+    if ((f.kind === 'wanderer' || f.kind === 'lantern') && a.el < 0.017) return 'face';
+    if (visibleOf(id) < 0.45) return 'face';
+    return f.kind === 'lantern' ? 'moon' : 'sky';
+  }
+  const r3dLive = () => { try { return typeof R3D !== 'undefined' && R3D.active && R3D.active() && R3D.camera && R3D.camera.setZoom && R3D.project; } catch (e) { return false; } };
+  function zoomable(s, id) { return r3dLive() && modeOf(s, id) !== 'blind' && modeOf(s, id) !== 'face'; }
+  // the figure's own stars (as js/deepsky113.js lays them tonight) as directions, and how wide it is round its aim
+  function figStars(id) {
+    try {
+      ensureTable(true);
+      const T = window.STARLORE113, f = FIG[id];
+      if (f && (f.kind === 'wanderer' || f.kind === 'lantern')) { const a = aimAt(id, G.day, G.tod); return { stars: [{ az: a.az, el: a.el, mag: 1 }], lines: [] }; }
+      const C = T && T.cons ? T.cons.find((c) => c.id === id) : null;
+      return C ? { stars: C.stars, lines: C.frame ? [[0, 2], [2, 1], [1, 3], [3, 0]] : C.lines } : { stars: [], lines: [] };
+    } catch (e) { warnOnce('figstars', e); return { stars: [], lines: [] }; }
+  }
+  function zoomFor(id, aim) {
+    const F = figStars(id), A = dirOfAE(aim.az, aim.el);
+    let th = 0.02; for (const st of F.stars) th = Math.max(th, Math.acos(clamp(dot(A, dirOfAE(st.az, st.el)), -1, 1)));
+    const half = Math.atan(75 / FXL);                       // the view's half-height, at the game's own lens
+    return clamp(Math.tan(half) / Math.tan(Math.min(1.2, th * 1.35)), 1, FIG[id] && FIG[id].kind === 'wanderer' ? 6 : 5);
+  }
+  const Z = { cv: null, raf: 0, t0: 0, z0: 1, z1: 1, phase: 'idle', id: null };
+  function overlay() {
+    if (Z.cv || typeof document === 'undefined') return Z.cv;
+    const cv = document.createElement('canvas'); cv.id = 'p153-sky'; cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:4;image-rendering:auto';
+    document.body.appendChild(cv); Z.cv = cv; return cv;
+  }
+  // where the 3D view sits on the page (the HUD is below it)
+  function viewRect() {
+    const can = R3D.canvas && R3D.canvas(), F = R3D.frame; if (!can || !F) return null;
+    const r = can.getBoundingClientRect(), ky = r.height / (can.height || 1);
+    const vpH = F.vpH || can.height, vpY = F.vpY || 0;
+    return { left: r.left, top: r.top + (can.height - vpY - vpH) * ky, width: r.width, height: vpH * ky };
+  }
+  function drawFigure(fade) {
+    const cv = overlay(), R = viewRect(); if (!cv || !R) return;
+    const dpr = clamp((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 1, 2);
+    if (cv.width !== Math.round(R.width * dpr) || cv.height !== Math.round(R.height * dpr)) { cv.width = Math.round(R.width * dpr); cv.height = Math.round(R.height * dpr); }
+    cv.style.left = R.left + 'px'; cv.style.top = R.top + 'px'; cv.style.width = R.width + 'px'; cv.style.height = R.height + 'px';
+    const ctx = cv.getContext('2d'); if (!ctx) return;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    if (fade <= 0) return;
+    const F = R3D.frame, E = F.eye, kx = cv.width / 320, ky = cv.height / 150, zk = R3D.ZK || 0.61875;
+    const P = figStars(Z.id).stars.map((st) => {
+      const d = dirOfAE(st.az, st.el), q = R3D.project(E[0] + d[0] * 400, E[1] + d[1] * 400, (E[2] + d[2] * 400) / zk);
+      return q ? { x: q.x * kx, y: q.y * ky, m: st.mag || 0.4 } : null;
+    });
+    const L = figStars(Z.id).lines;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(236,222,170,' + (0.55 * fade).toFixed(3) + ')'; ctx.lineWidth = Math.max(1, 1.4 * dpr);
+    for (const [a, b] of L) { const A = P[a], B = P[b]; if (!A || !B) continue; const dx = B.x - A.x, dy = B.y - A.y, l = Math.hypot(dx, dy) || 1, g = Math.min(l * 0.18, 7 * dpr); ctx.beginPath(); ctx.moveTo(A.x + dx / l * g, A.y + dy / l * g); ctx.lineTo(B.x - dx / l * g, B.y - dy / l * g); ctx.stroke(); }
+    for (const p of P) { if (!p) continue; const r = (2 + 5 * p.m) * dpr; const gr = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 2.4); gr.addColorStop(0, 'rgba(255,248,226,' + (0.9 * fade).toFixed(3) + ')'); gr.addColorStop(0.35, 'rgba(240,226,180,' + (0.35 * fade).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(240,226,180,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.4, 0, TAU); ctx.fill(); }
+  }
+  function stopZoom() { if (Z.raf) { clearTimeout(Z.raf); Z.raf = 0; } }
+  function hideSite(s, on) {
+    try {
+      if (on) { Z.hid = []; for (const e of (G.map && G.map.entities) || []) if (e && e._p113f === s.key && !e.hidden) { e.hidden = true; Z.hid.push(e); } }
+      else if (Z.hid) { for (const e of Z.hid) e.hidden = false; Z.hid = null; }
+    } catch (e) { warnOnce('hide', e); }
+  }
+  function closeIn(s, id) {
+    stopZoom();
+    Object.assign(Z, { id, t0: now(), z0: 1, z1: zoomFor(id, aimAt(id, G.day, G.tod)), phase: 'in' });
+    const IN = 1500, HOLD = 1400;
+    const step = () => {
+      const t = now() - Z.t0;
+      if (Z.phase === 'in') {
+        const k = clamp(t / IN, 0, 1), e = k * k * (3 - 2 * k);
+        try { R3D.camera.setZoom(Z.z0 + (Z.z1 - Z.z0) * e); } catch (er) { /* none */ }
+        // the stone has done its work once the eye is on the figure: as the lens closes in, the stone and its peg step
+        // out of the way (only for the sighting; they are back the moment the view closes)
+        if (k > 0.35 && !Z.hid) hideSite(s, true);
+        skyPump(4); drawFigure(smooth(0.35, 1, k));
+        if (k >= 1) { Z.phase = 'hold'; Z.t0 = now(); }
+      } else if (Z.phase === 'hold') {
+        drawFigure(1);
+        if (t >= HOLD) { Z.phase = 'open'; stopZoom(); drawFigure(0); finishTurn(); return; }
+      }
+      Z.raf = setTimeout(step, 16);
+    };
+    Z.raf = setTimeout(step, 16);
+  }
+  // after the view closes, the lens opens out again and the lines go
+  function openOut() {
+    stopZoom();
+    hideSite(null, false);
+    const z0 = (() => { try { return R3D.camera.zoom(); } catch (e) { return 1; } })();
+    if (!(z0 > 1)) { drawFigure(0); Z.phase = 'idle'; return; }
+    Z.phase = 'out'; Z.t0 = now();
+    const step = () => {
+      const k = clamp((now() - Z.t0) / 450, 0, 1), e = k * k * (3 - 2 * k);
+      try { R3D.camera.setZoom(z0 + (1 - z0) * e); } catch (er) { /* none */ }
+      drawFigure(1 - k);
+      if (k >= 1) { Z.phase = 'idle'; Z.raf = 0; try { R3D.camera.setZoom(1); } catch (er) { /* none */ } return; }
+      Z.raf = setTimeout(step, 16);
+    };
+    Z.raf = setTimeout(step, 16);
   }
   const esc = (t) => String(t);
   let styled = false;
@@ -613,7 +725,8 @@ const FOLD113 = (function () {
   function ownSign() { const v = hasG() && G.flags ? G.flags.p11c_sign : 0; return Number.isInteger(v) && v >= 1 && v <= 7 ? v : 0; }
   function closeView() {
     for (const t of V.timers) clearTimeout(t); V.timers = [];
-    TURN.on = false;
+    TURN.on = false; TURN.zoomed = false; TURN.zoomDone = false;
+    try { if (Z.phase !== 'idle' || (typeof R3D !== 'undefined' && R3D.camera && R3D.camera.zoom && R3D.camera.zoom() > 1)) openOut(); } catch (e) { /* none */ }
     if (!V.open) return;
     V.open = false;
     try { hide('#event'); } catch (e) { /* none */ }
@@ -784,6 +897,59 @@ const FOLD113 = (function () {
     blit(ctx, W, H, P, buf, cw);
   }
 
+  // ================================================================ (Phase 153) the stones as real stone
+  // The owner, 7 Dec: the stones "should all look more like what we have in real life". With js/megaliths153.js loaded,
+  // every stone here is painted by its painter at three times the pixels (four for the pegs and the Sparrow's): the same
+  // height in the world, the eye at the same fraction of the stone and the same size, the notch's V as deep, the
+  // figure's cup-marks pecked in the face. `force` replaces pictures already made (this module can paint before that one
+  // has loaded; js/megaliths153.js calls again with force once the maps are built).
+  let hiDone = false;
+  function paintHi(force) {
+    const M3 = typeof MEGALITH153 !== 'undefined' && MEGALITH153.draw ? MEGALITH153 : null, K3 = 3;
+    if (!M3 || hiDone || typeof Engine === 'undefined' || !Engine.addSprite) return false;
+    hiDone = true;
+    const mk = (name, w, h, hs, draw) => {
+      if (!force && Engine.sprites && Engine.sprites[name]) return;
+      const d = new Uint32Array(w * h);
+      const px = (x, y, r, g, b) => { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < w && y < h) d[y * w + x] = (255 << 24) | ((clamp(b, 0, 255) | 0) << 16) | ((clamp(g, 0, 255) | 0) << 8) | (clamp(r, 0, 255) | 0); };
+      const get = (x, y) => (x >= 0 && y >= 0 && x < w && y < h ? d[y * w + x] : 0);
+      const clr = (x, y) => { if (x >= 0 && y >= 0 && x < w && y < h) d[y * w + x] = 0; };
+      draw(px, w, h, get, clr); const sp = Engine.addSprite(name, { w, h, data: d, hs, cx: 0.5, dy: 0 }); sp._m153 = true;
+    };
+    // the cup-marks again, at the new size: each a pecked cup with a shadowed lip, the scratched line between
+    const cupsHi = (px, get, id, x0, y0, x1, y1, K) => {
+      const p = pattern(id, (x1 - x0) / K, (y1 - y0) / K);
+      const dim = (x, y, k) => { const c = get(x | 0, y | 0); if (!c) return; px(x, y, (c & 255) * k, ((c >>> 8) & 255) * k, ((c >>> 16) & 255) * k); };
+      for (const [a, b] of p.lines) { const A = p.pts[a], B = p.pts[b], L = Math.hypot(B[0] - A[0], B[1] - A[1]) * K; for (let st = 0; st <= L; st += 0.5) { const f = L ? st / L : 0; dim(x0 + (A[0] + (B[0] - A[0]) * f) * K, y0 + (A[1] + (B[1] - A[1]) * f) * K, 0.72); } }
+      for (const q of p.pts) { const cx = x0 + q[0] * K, cy = y0 + q[1] * K, r = (q[2] > 0.5 ? 1.6 : 1.2) * K * 0.6; for (let y = Math.floor(cy - r - 1); y <= cy + r + 1; y++) for (let x = Math.floor(cx - r - 1); x <= cx + r + 1; x++) { const dd = Math.hypot(x + 0.5 - cx, y + 0.5 - cy); if (dd < r) dim(x, y, 0.38 + 0.25 * (dd / r) * (y > cy ? 1.4 : 0.6)); else if (dd < r + 1 && y > cy) dim(x, y, 1.12); } }
+    };
+    const needleHi = (id, cant, seed) => (px, w, h, get, clr) => {
+      const ey = (NE_EY + 0.5) * K3;
+      M3.draw(px, clr, w, h, { seed: 113 + seed * 7, get, base: 0.43, top: 0.2, head: 'point', headH: 0.15, rough: 0.05, lean: cant ? 34 : ((seed % 3) - 1) * 6, pivot: ey, eye: { cx: w / 2, cy: ey, r: NE_RPX * K3 }, rock: seed % 2 ? 'granite' : 'sarsen' });
+      if (id) cupsHi(px, get, id, w / 2 - 9 * K3, ey + 10 * K3, w / 2 + 9 * K3, h - 9 * K3, K3);
+    };
+    for (const id of SIGNS.concat(['k_cockerel'])) mk('p113f_needle_' + id, NE_W * K3, NE_H * K3, NE_HS, needleHi(id, false, FIG[id].bit + 2));
+    mk('p113f_cant', NE_W * K3, NE_H * K3, NE_HS, needleHi('k_owl', true, 5));
+    const notchHi = (id, seed) => (px, w, h, get, clr) => {
+      const nd = Math.round(h * (1 - NO_F) * 2);
+      M3.draw(px, clr, w, h, { seed: 213 + seed * 5, get, base: 0.47, top: 0.42, head: 'square', headH: 0.06, rough: 0.04, lean: ((seed % 3) - 1) * 3, notch: { depth: nd, k: 0.42 }, rock: 'sarsen' });
+      cupsHi(px, get, id, w / 2 - 8 * K3, nd + 6 * K3, w / 2 + 8 * K3, h - 8 * K3, K3);
+    };
+    for (const id of ['g_farfold', 'g_wheel', 'g_fleeces']) mk('p113f_notch_' + id, NO_W * K3, NO_H * K3, NO_HS, notchHi(id, FIG[id].bit));
+    const pegHi = (red, low, seed) => (px, w, h, get, clr) => {
+      M3.draw(px, clr, w, h, { seed, get, base: low ? 0.46 : 0.36, top: low ? 0.4 : 0.3, head: 'round', headH: 0.2, rough: 0.07, margin: 0.12, foot: 0.25, ochre: red ? 1 : 0 });
+      const cx = w / 2, cy = h * 0.2; for (let y = Math.floor(cy - 3); y <= cy + 3; y++) for (let x = Math.floor(cx - 4); x <= cx + 4; x++) { const c = get(x, y); if (c && Math.hypot((x + 0.5 - cx) / 1.4, y + 0.5 - cy) < 2.6) px(x, y, (c & 255) * 0.45, ((c >>> 8) & 255) * 0.45, ((c >>> 16) & 255) * 0.45); }
+    };
+    mk('p113f_peg', 48, 48, 0.42, pegHi(false, false, 311));
+    mk('p113f_pegred', 48, 48, 0.42, pegHi(true, false, 313));
+    mk('p113f_notchlow', 64, 56, 0.6, pegHi(false, true, 317));
+    mk('p113f_sparrow', 72, 40, 0.36, (px, w, h, get, clr) => {
+      M3.draw(px, clr, w, h, { shape: 'boulder', seed: 331, get, base: 0.46, margin: 0.06, foot: 0.2 });
+      for (const [x, y] of [[7, 3], [10, 4], [8, 6]]) { const cx = (x + 0.5) * 4, cy = (y + 0.5) * 4; for (let yy = cy - 3; yy <= cy + 3; yy++) for (let xx = cx - 3; xx <= cx + 3; xx++) { const c = get(xx | 0, yy | 0); if (c && Math.hypot(xx - cx, yy - cy) < 2.2) px(xx, yy, (c & 255) * 0.42, ((c >>> 8) & 255) * 0.42, ((c >>> 16) & 255) * 0.42); } }
+    });
+    return true;
+  }
+
   // ================================================================ sprites (code only)
   function paint() {
     if (typeof Engine === 'undefined' || !Engine.addSprite) return;
@@ -826,6 +992,7 @@ const FOLD113 = (function () {
       for (let a = 0; a < TAU; a += 0.12) { const x = ecx + Math.cos(a) * (NE_RPX + 0.6), y = NE_EY + 0.5 + Math.sin(a) * (NE_RPX + 0.6); if (get(x | 0, y | 0)) px(x, y, 70, 68, 62); }
       if (id) cups(px, id, w / 2 - 9, NE_EY + 10, w / 2 + 9, h - 9);
     };
+    paintHi(false);   // (Phase 153) the stones as real stone, when js/megaliths153.js is loaded; the old ones stay as the fallback
     for (const id of SIGNS.concat(['k_cockerel'])) mk('p113f_needle_' + id, NE_W, NE_H, NE_HS, needle(id, false, FIG[id].bit + 2));
     mk('p113f_cant', NE_W, NE_H, NE_HS, needle('k_owl', true, 5));
     // a notch-stone's tall stone: square-shouldered, a V cut in its head; the short one is the peg you stand at
@@ -993,7 +1160,7 @@ const FOLD113 = (function () {
   return {
     TX, TEXTS, FIG, ORDER, ALL_BITS, KEEPERS, SIGNS, LOOSE, SITES, MARR, WEEK_LABEL,
     buildLore, middle, road, roadAE, chord, aimAt, aim, wetherOrder, wetherFig, place, sites, siteOf, trackDist, sightClear,
-    view: V, closeView, finishTurn, visibleOf, tick, flag, eyeScreenR, useOwn, ensureTable, marrHere,
+    view: V, closeView, finishTurn, visibleOf, tick, flag, eyeScreenR, useOwn, ensureTable, marrHere, paintHi, zoom: Z, zoomFor, modeOf, figStars,
     draw: { face: drawFace, moon: drawMoon, blind: drawBlind },
   };
 })();
