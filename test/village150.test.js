@@ -57,7 +57,7 @@ check(/Hesper's people take in wreck-orphans/.test(src) && /after the game's sea
       o.combe = C.length; o.orchard = C.filter((e) => e.x > 40 && e.x < 54 && e.y > 22 && e.y < 36).length;
       const hounds = c.entities.filter((e) => e && e.kind === 'enemy');
       o.combeBad = C.filter((e) => e.y > 40 || hounds.some((h) => Math.hypot(h.x - e.x, h.y - e.y) < 9) || (!e._p148.walk && c.isBlocked(e.x | 0, e.y | 0))).length;
-      o.combeLine = P.TX.combe.some((l) => P.lineFor(C[0]).indexOf(l) === 0);
+      { const said = P.lineFor(C[0]); o.combeLine = P.TX.combe.some((l) => said.indexOf(l) === 0); }
       G.tod = 0.97; P.settle(); o.combeNight = vis(c);
       // the Bellwether
       const inn = enter('p22_bellwether', 6.5, 8.4, 0.6); o.inn = ppl(inn).length;
@@ -71,7 +71,7 @@ check(/Hesper's people take in wreck-orphans/.test(src) && /after the game's sea
       useDeco(G.map.entities.find((e) => e && e.use === 'p150_fup')); o.back = G.mapId === H.FARM;
       // Driftwood Cay: out by day, in by night
       const k = enter('cantabile_cay', 20.5, 24.0, 0.5); o.cayDay = vis(k); o.cayKids = ppl(k).filter((e) => e.id === 'p150_child').length;
-      o.cayLine = P.TX.cay.some((l) => P.lineFor(ppl(k).find((e) => e.id === 'p150_child')).indexOf(l) === 0);
+      { const said = P.lineFor(ppl(k).find((e) => e.id === 'p150_child')); o.cayLine = P.TX.cay.some((l) => said.indexOf(l) === 0); }
       o.hooks = ppl(k).filter((e) => k.entities.some((g) => g && (g._grave || g._hook != null) && Math.hypot(g.x - e.x, g.y - e.y) < 0.7)).length;
       G.tod = 0.97; P.settle(); o.cayNight = vis(k);
       const odoor = k.get(11, 16); o.orphDoor = !!odoor && odoor.door && odoor.portal && odoor.portal.map === H.ORPH;
@@ -87,12 +87,12 @@ check(/Hesper's people take in wreck-orphans/.test(src) && /after the game's sea
       return o;
     });
     check(r.untouched, 'built maps are untouched, and the four new rooms-maps are built');
-    check(r.combe >= 18 && r.orchard >= 8 && r.combeBad === 0 && r.combeLine, 'Wethercombe at the apple harvest: ' + r.combe + ' (' + r.orchard + ' in the orchard), none near the hounds\' ground, and their own talk');
+    check(r.combe >= 18 && r.orchard >= 8 && r.combeBad === 0 && r.combeLine, 'Wethercombe at the apple harvest: ' + r.combe + ' (' + r.orchard + ' in the orchard), none near the hounds\' ground, and their own talk' + (r.combeBad || !r.combeLine ? ' [bad ' + r.combeBad + ', line ' + r.combeLine + ']' : ''));
     check(r.combeNight < r.combe / 2, 'by night Wethercombe is indoors (' + r.combeNight + ' out)');
     check(r.inn >= 5, 'the Bellwether\'s drinkers (' + r.inn + ')');
     check(r.farmDoor && r.farmRooms && r.farmDoors && r.farmPeople >= 3, 'the Farrants\' door opens on a passage, the kitchen, the best room and the dairy, each with its door; Ada Farrant and the girl at the churn');
     check(r.cellar && r.back, 'steps down to the apple cellar, a child sent down for apples, and back up');
-    check(r.cayKids >= 9 && r.cayDay >= 9 && r.cayLine && r.hooks === 0, 'Driftwood Cay: Hesper\'s children out on the Cay by day (' + r.cayDay + '), never on the graves\' hooks, and their own talk');
+    check(r.cayKids >= 9 && r.cayDay >= 9 && r.cayLine && r.hooks === 0, 'Driftwood Cay: Hesper\'s children out on the Cay by day (' + r.cayDay + '), never on the graves\' hooks, and their own talk' + (r.hooks || !r.cayLine ? ' [hooks ' + r.hooks + ', line ' + r.cayLine + ', kids ' + r.cayKids + ']' : ' [kids ' + r.cayKids + ']'));
     check(r.cayNight === 0 && r.orphNight >= 8 && r.orphDay < r.orphNight, 'by night the children are in: at the long table (' + r.orphNight + ' in by night, ' + r.orphDay + ' by day)');
     check(r.orphDoor && r.cots === 9 && r.rock && r.rockBack, 'the orphan-house door opens; nine cots; steps down into the rock cellar and back');
     check(r.lowRings, 'the Low Rings left as the books leave them: abandoned');

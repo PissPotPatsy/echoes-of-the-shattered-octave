@@ -88,7 +88,7 @@ check(/Book Two, Part Two, ch\. 9 and 10/.test(src) && /black-painted\s+window/.
       // the Anchorage's crews; the White Mile's shelf by night
       loadMap('p94_anchorage', { x: ANCHORAGE94.P.arrive[0], y: ANCHORAGE94.P.arrive[1], dir: Math.PI / 2 }); G.state = 'play'; update(0.016);
       const A = ppl(G.map); o.crew = A.length; o.crewTop = A.every((e) => e.y < 30 || Math.hypot(e.x - ANCHORAGE94.P.lamp2[0], e.y - ANCHORAGE94.P.lamp2[1]) < 5);
-      o.crewLine = P.TX.chains.some((l) => P.lineFor(A[0]).indexOf(l) === 0);
+      { const said = P.lineFor(A[0]); o.crewLine = P.TX.chains.some((l) => said.indexOf(l) === 0); }
       loadMap('p97_mile', { x: WHITEMILE97.P.arrive[0], y: WHITEMILE97.P.arrive[1], dir: 0 }); G.state = 'play'; G.tod = 0.4; P.settle();
       const M = ppl(G.map); o.mileDay = M.filter((e) => !e.hidden).length; G.tod = 0.1; P.settle(); o.mileNight = M.filter((e) => !e.hidden).length;
       // nothing saved

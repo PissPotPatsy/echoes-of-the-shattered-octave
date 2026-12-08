@@ -396,6 +396,11 @@ const PEOPLE148 = (function () {
     }
     // one standing person
     function one(x, y, facing, sprite, opts) { if (!clear(x, y)) return 0; add(Object.assign({ sprite, x, y, facing }, opts || {})); return 1; }
+    // one standing person at the nearest clear spot within a step and a half of (x, y)
+    function near(x, y, facing, sprite, opts) {
+      for (let r = 0; r <= 1.5; r += 0.5) for (let a = 0; a < (r ? 8 : 1); a++) { const px = x + Math.cos(a * PI / 4) * r, py = y + Math.sin(a * PI / 4) * r; if (clear(px, py)) { add(Object.assign({ sprite, x: px, y: py, facing }, opts || {})); return 1; } }
+      return 0;
+    }
     // a walking pair along a path (checked cell by cell: every point of it must be open and clear of solid things)
     function walkers(pts, k, opts) {
       opts = opts || {};
@@ -407,7 +412,7 @@ const PEOPLE148 = (function () {
       for (const sd of (opts.single ? [0] : [-off, off])) add(Object.assign({ g, sprite: sd < 0 || opts.single ? (opts.a || L(k)) : (opts.b || L(k + 5)), x: pts[0][0], y: pts[0][1], walk: { pts, off: sd, len, speed: opts.speed || 0.5, t0 } }, opts.extra || {}));
       return opts.single ? 1 : 2;
     }
-    return { add, pair, one, walkers, clear, blocked, out };
+    return { add, pair, one, near, walkers, clear, blocked, out };
   }
   const pathLen = (pts) => { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; };
   // the point at distance t along a path, and the unit normal there: [x, y, nx, ny, dirx, diry]
@@ -764,23 +769,23 @@ const PEOPLE148 = (function () {
     if (typeof SHEEPWALK22 === 'undefined') return 0;
     const K = kit(m, { look: (q) => ['p150_farmer', 'p150_farmwife', 'p150_picker', 'p150_farmgirl'][q % 4] }); let k = 400;
     const C = (extra) => Object.assign({ id: 'p150_combe', set: 'combe', night: 'home' }, extra || {});
-    // the orchard: pickers at the trees, a ladder going between them, a basket on the hip
+    // the orchard: pickers at the trees, a ladder going between the rows, a basket on the hip
     const T = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) T.push([41.5 + c * 3.2 + (r % 2) * 1.5, 24.5 + r * 3.1]);
-    [1, 4, 6, 9, 11, 14].forEach((ti, n) => { const [x, y] = T[ti]; K.one(x + (n % 2 ? 0.95 : -0.95), y + 0.35, n % 2 ? PI : 0, n % 3 === 0 ? 'p150_picker' : n % 3 === 1 ? 'p150_farmwife' : 'p150_farmgirl', C()); });
-    K.walkers([[T[0][0] + 1.6, T[0][1] + 1.5], [T[3][0] - 0.4, T[3][1] + 1.5]], k++, { single: true, off: 0, speed: 0.4, a: 'p150_ladder', extra: C() });
-    K.walkers([[T[8][0] + 1.6, T[8][1] + 1.5], [T[11][0] - 0.4, T[11][1] + 1.5]], k++, { single: true, off: 0, speed: 0.55, a: 'p150_picker', extra: C() });
+    [1, 4, 6, 9, 11, 14, 2, 13].forEach((ti, n) => { const [x, y] = T[ti]; K.near(x + (n % 2 ? 0.95 : -0.95), y + 0.35, n % 2 ? PI : 0, n % 3 === 0 ? 'p150_picker' : n % 3 === 1 ? 'p150_farmwife' : 'p150_farmgirl', C()); });
+    K.walkers([[41.0, 26.05], [52.0, 26.05]], k++, { single: true, off: 0, speed: 0.4, a: 'p150_ladder', extra: C() });
+    K.walkers([[52.0, 32.25], [41.0, 32.25]], k++, { single: true, off: 0, speed: 0.55, a: 'p150_picker', extra: C() });
     // children in the orchard, after the windfalls
-    K.one(T[5][0] + 1.4, T[5][1] + 1.4, 0.6, 'p150_farmkid', C()); K.one(T[10][0] + 1.4, T[10][1] + 1.2, -2.0, 'p150_farmkid2', C());
+    K.near(T[5][0] + 1.4, T[5][1] + 1.4, 0.6, 'p150_farmkid', C()); K.near(T[10][0] + 1.4, T[10][1] + 1.2, -2.0, 'p150_farmkid2', C());
     // the stooks by the barn, and the barn door
-    K.one(50.0, 9.0, 0, 'p150_farmer', C()); K.one(48.6, 12.6, -PI / 2, 'p150_farmgirl', C()); K.pair(41.2, 9.6, 0.2, k++, C());
+    K.near(50.0, 9.0, 0, 'p150_farmer', C()); K.near(48.6, 12.6, -PI / 2, 'p150_farmgirl', C()); K.pair(41.2, 9.6, 0.2, k++, C());
     // the Bellwether's yard: drovers come in off the road, one at the trough
     K.pair(30.5, 23.0, 0.1, k++, C({ id: 'p150_drover', set: 'combe', a: 'p150_drover', b: 'p150_farmer', night: 'stay' }));
-    K.one(34.0, 21.6, PI, 'p150_drover', C({ id: 'p150_drover', night: 'stay' }));
+    K.near(34.0, 21.6, PI, 'p150_drover', C({ id: 'p150_drover', night: 'stay' }));
     // the farmyard by the house, and the drove-road down from the stile
-    K.one(38.6, 21.4, PI / 2, 'p150_farmwife', C()); K.one(40.6, 23.6, PI, 'p150_farmkid', C());
-    K.walkers([[34.5, 3.0], [34.0, 13.0], [32.0, 21.5]], k++, { single: true, off: 0, speed: 0.5, a: 'p150_drover', extra: C({ id: 'p150_drover' }) });
+    K.near(38.6, 21.4, PI / 2, 'p150_farmwife', C()); K.near(40.6, 22.6, PI, 'p150_farmkid', C());
+    K.walkers([[34.5, 3.0], [34.5, 13.0], [35.0, 21.0]], k++, { single: true, off: 0, speed: 0.5, a: 'p150_drover', extra: C({ id: 'p150_drover' }) });
     // at the fold with the Farrants, a neighbour leaning on the wall
-    K.one(30.0, 31.2, 0.4, 'p150_farmer', C());
+    K.near(30.0, 31.2, 0.4, 'p150_farmer', C());
     return K.out.length;
   }
   function dressBellwether(m) {
@@ -809,8 +814,8 @@ const PEOPLE148 = (function () {
   function dressCay(m) {
     const K = kit(m); let k = 500;
     const Ch = (extra) => Object.assign({ id: 'p150_child', set: 'cay', night: 'home' }, extra || {});
-    for (const [x, y, f, spr] of [[13.2, 22.4, 0.4, 'p150_cay1'], [15.0, 22.9, PI, 'p150_cay2'], [8.4, 19.4, PI / 2, 'p150_cay3'], [17.6, 20.6, -2.4, 'p150_cay4'], [19.4, 22.6, 2.2, 'p150_cay5'], [16.2, 14.6, 1.2, 'p150_cay2'], [9.8, 22.8, -0.6, 'p150_cay4'], [21.6, 18.4, PI, 'p150_cay1']]) K.one(x, y, f, spr, Ch());
-    K.walkers([[13.0, 23.6], [21.0, 21.6]], k++, { single: true, off: 0, speed: 0.9, a: 'p150_cay3', extra: Ch() });   // one running
+    for (const [x, y, f, spr] of [[13.2, 22.4, 0.4, 'p150_cay1'], [15.0, 22.9, PI, 'p150_cay2'], [8.4, 19.4, PI / 2, 'p150_cay3'], [17.6, 20.6, -2.4, 'p150_cay4'], [19.4, 22.6, 2.2, 'p150_cay5'], [16.2, 14.6, 1.2, 'p150_cay2'], [10.4, 22.2, -0.6, 'p150_cay4'], [21.6, 18.4, PI, 'p150_cay1']]) K.near(x, y, f, spr, Ch());
+    if (!K.walkers([[14.0, 21.4], [20.0, 20.0]], k++, { single: true, off: 0, speed: 0.9, a: 'p150_cay3', extra: Ch() }) && !K.walkers([[22.0, 22.8], [28.0, 22.0]], k++, { single: true, off: 0, speed: 0.9, a: 'p150_cay3', extra: Ch() })) K.near(24.0, 21.0, 0, 'p150_cay3', Ch());   // one running
     K.one(7.0, 16.8, PI / 2, 'p150_carer1', { id: 'p150_carer', set: 'carer', night: 'home' });                      // at the wash-line
     return K.out.length;
   }
