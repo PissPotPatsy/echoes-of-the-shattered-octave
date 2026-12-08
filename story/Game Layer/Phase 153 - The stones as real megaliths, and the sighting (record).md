@@ -68,8 +68,8 @@ These suites also pass: fold113 (its sightings still frame each figure's brighte
 
 ## 7. For the owner
 
-These items are **[PROPOSED]**, waiting for a ruling:
-- how the stones look;
-- the stone stepping out of the way during the close-in;
-- the lines drawn over the sky;
-- the ring's walk moved outside the stones.
+All four were **ruled on 8 December** ("Keep the new look", "Keep it", "Keep the lines", "Keep it outside"; `story/Game Layer/Rulings of 8 Dec 2026.md`):
+- how the stones look: **approved**;
+- the stone stepping out of the way during the close-in: **approved**;
+- the lines drawn over the sky: **approved**;
+- the ring's walk moved outside the stones: **approved**.

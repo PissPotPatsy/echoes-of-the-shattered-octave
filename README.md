@@ -102,6 +102,13 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
 | ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
 
+**A living world (Phase 155, 7 December 2026).** People now have lives beyond their own place, a few at a time. Wethercombe's drovers walk the drove road to Oakhaven's gate and back. Oakhaven's carters take the Flume road to Stillwater Landing and the Greenroot road to Greenroot. The Tiers' scavengers climb to the White Mile at the dead hour. The Watch's relief waits at the Wall's mast and stands in Redoubt Zero's yard. Travellers caught by nightfall camp by a small fire. Now and then a fret-crawler comes up on Redoubt Zero's apron, and you can fight it beside the Watch or leave it to them. Hunters work snares for hares in six woods and commons. People fish in seven places, from Driftwood Cay to Oakhaven's water-meadow.
+
+| | |
+|---|---|
+| ![The Watch and a fret-crawler on Redoubt Zero's apron](screenshots/p155/155-fight2.jpg) | ![Hunters at a snare in the Deep Woods](screenshots/p155/155-hunt.jpg) |
+| ![Fishing on the Narrow, Driftwood Cay](screenshots/p155/155-fish.jpg) | ![Drovers camped on the drove road at night](screenshots/p155/155-camp.jpg) |
+
 **Fireplaces still, nothing floating (Phase 154, 7 December 2026).** A game-wide check: hearths, campfires, braziers and torches no longer stretch up and down, only their flames move; 1,496 trees, stones, tufts and props on hillsides are set down into the slope instead of hanging over it; and seventeen pictures that stood on air (fallen logs, pews, the safe, the map-table, the winch) stand on their foot.
 
 | | |
