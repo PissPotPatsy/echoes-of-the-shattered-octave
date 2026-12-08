@@ -644,7 +644,12 @@ const VALLEY180 = (function () {
       applyMode(G.map, true);
       try { if (G.player) { G.player.feet = G.map.groundAt(Engine.cam.x, Engine.cam.y); G.player.fallV = 0; G.player.fallFrom = null; Engine.cam.z = G.player.feet + 0.88; } } catch (e) { /* none */ }
     }
-    try { if (typeof Weather !== 'undefined' && Weather.hold) Weather.hold('clear'); } catch (e) { /* the sky is the engine's */ }
+    // (Phase 183) the Valley's own sky: the standing rain, which does not fall (so nothing is drawn falling), no wind on the
+    // floor; the HUD names it. Without the weather model, the old hold.
+    try {
+      if (typeof WEATHER183 !== 'undefined' && WEATHER183.on && WEATHER183.on()) { WEATHER183.own(MAP, { state: 'rain', draw: 'clear', label: WEATHER183.WORDS.standing, rain: 0, snow: 0, wind: 0, fog: 0.1, wet: 0, lying: 0 }); if (Weather.release && Weather.held) Weather.release(); }
+      else if (typeof Weather !== 'undefined' && Weather.hold) Weather.hold('clear');
+    } catch (e) { /* the sky is the engine's */ }
   }
   function leave() {
     const result = { id: ID, text: fint('p180_thrown') ? TX.resultThrew : TX.result, thrown: fint('p180_thrown') };

@@ -1817,7 +1817,8 @@ void main() {
     loadMap(ROAD); G.state = 'play'; G.keys = {};
     try { journal('main', L.j0); } catch (e) { /* none */ }
     card(L.cardH, L.day + '<br><br>' + L.card, L.cardGo);
-    try { if (typeof Weather !== 'undefined' && Weather.hold) Weather.hold('overcast'); } catch (e) { /* the engine's sky */ }
+    // (Phase 183) the weather model gives the Organum its grey (js/weather183.js, region 'organum'); the old hold without it
+    try { if (!(typeof WEATHER183 !== 'undefined' && WEATHER183.on && WEATHER183.on()) && typeof Weather !== 'undefined' && Weather.hold) Weather.hold('overcast'); } catch (e) { /* the engine's sky */ }
     return true;
   }
   // walking off the road's east end comes to the city's west edge, and back
