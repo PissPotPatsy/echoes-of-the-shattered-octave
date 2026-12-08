@@ -552,6 +552,7 @@ Gate: the owner signs off.
   - The second Synod notice.
 
   Painted with Canva and keyed, October 2026. Optional afterwards: 128-pixel textures, which only show on High and above.
+- [x] **The suites red before Phase 162 made green** (Phase 170, 8 Dec; record `story/Game Layer/Phase 170 - The suites that were red before (record).md`): `cantabile17` and the `air11` purity check were game faults, mended; `towns108`, `scenery` and the `air11` haze check were tests taught what later phases added. `hanger22` is a load-sensitive flake.
 - [ ] **Performance check** on a low-end laptop and a phone.
 - [ ] **Saves:** saves from earlier builds still load. **Checked 8 Dec for the lived-in rooms** (Phase 167: `test/saves167.test.js`; the four Phase 123 saves load and every room can be walked into from them; a save made in a room keeps the room's own things at their own places). Saves older than Phase 123 have no fixture yet.
 - [ ] **Store copy written only from verified features,** with screenshots taken from the real build.

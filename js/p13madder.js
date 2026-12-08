@@ -34,6 +34,8 @@ const P13MADDER = (function () {
   const warned = {};
   const warnOnce = (k, e) => { if (!warned[k]) { warned[k] = true; console.warn('p13madder: ' + k + ' failed', e); } };
   const guest = () => { try { return typeof SYNC19 !== 'undefined' && !!SYNC19.isGuest(); } catch (e) { return false; } };
+  // an Extra (Port Cantabile and the rest) runs in its own session: it must never write a Book One flag (test/cantabile17)
+  const inExtra = () => { try { return typeof EXTRAS17 !== 'undefined' && !!EXTRAS17.inExtra(); } catch (e) { return false; } };
   const later = () => { const f = F(); return !!(f.greening || f.escaped || f.part3 || f.part4); };
 
   const MAP = 'oakhaven', ID = 'p13_birth';
@@ -85,7 +87,7 @@ const P13MADDER = (function () {
   }
   // the save brought into range, the missed birth recorded once, the door's line kept right
   function refresh(force) {
-    if (!hasG()) return;
+    if (!hasG() || inExtra()) return;
     const f = F();
     const b = Number(f.p13_birth);
     const was = [1, 2, 9].includes(b) ? b : 0;

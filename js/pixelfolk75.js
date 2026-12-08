@@ -466,7 +466,7 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
     const T = typeof ANIM !== 'undefined' ? ANIM.T : 0, seed = e._seed || 0;
     const heading = Number.isFinite(e.facing) ? e.facing : Math.atan2(cam.y - e.y, cam.x - e.x);
     const rel = Math.atan2(cam.y - e.y, cam.x - e.x) - heading, octant = ((Math.round(-rel / (Math.PI / 4)) % 8) + 8) % 8;
-    if (e._pfx != null) { const d = Math.hypot(e.x - e._pfx, e.y - e._pfy); if (d < 1) e._pfd = (e._pfd || 0) + d; }
+    if (e._pfx != null) { const d = Math.hypot(e.x - e._pfx, e.y - e._pfy); if (d > 0 && d < 1) e._pfd = (e._pfd || 0) + d; }   // (only when it moved: a body standing still gains no field, test/air11 purity)
     e._pfx = e.x; e._pfy = e.y;
     const pose = e.animSprite && e.animSprite.startsWith(e.sprite) ? e.animSprite.slice(e.sprite.length) : '';
     let anim = 'idle', f = Math.floor(T * 2 + seed * 3);

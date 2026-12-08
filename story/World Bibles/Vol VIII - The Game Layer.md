@@ -2533,6 +2533,12 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 170: the suites that were red before (8 Dec)
+Record: `story/Game Layer/Phase 170 - The suites that were red before (record).md`. No lore changed. Two small game faults mended (Madder's people were rebuilt during the Cantabile trip; a person standing still gained a walking-distance field), and three tests taught what later phases added (the Yeos' raised cottage, the famine graves as scenery, the refugees' camp shimmering behind the Deep Woods fire).
+
+#### Phase 169: credits and licences re-checked (8 Dec)
+Record: `story/Game Layer/Phase 169 - Credits and licences re-checked (record).md`. No lore changed. The Canopy's music and the Phase 162 sprite's voice were credited; what the repository cannot show is marked unverified for the owner.
+
 #### Phase 168: the famine graves, and the Pure Note through the walls (built, 8 Dec)
 Record: `story/Game Layer/Phase 168 - The famine graves, and the Pure Note through the walls (record).md`.
 - **Canon.**
