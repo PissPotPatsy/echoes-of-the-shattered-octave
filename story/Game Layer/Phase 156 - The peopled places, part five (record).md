@@ -80,7 +80,7 @@ The cellar is left to Corwin Aye's barrel.
 - The crowds' switch in Options turns them off.
 - Built maps are untouched.
 
-## 3. New lines (all [PROPOSED])
+## 3. New lines (approved 8 Dec)
 
 The camp, by day:
 - "—four hundred and thirty-two, she said. In the hold. Talking in their sleep. I can't go down there—"
@@ -155,7 +155,7 @@ Every line has its French. The French follows the game's established words: le c
 
 ## 4. For the owner
 
-These are **[PROPOSED]**:
+**Approved 8 Dec** ("I approve of the proposals. proceed"; `story/Game Layer/Rulings of 8 Dec 2026.md`). These were proposed:
 - where the twenty-one and the nine sit, and who stays awake at night;
 - the clerks' hours (upstairs by night);
 - the three Hollows in the Moot-house and its gallery;

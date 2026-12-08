@@ -102,6 +102,13 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
 | ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
 
+**A second look at the four towns (Phase 157, 8 December 2026).** The Boar & Dulcimer fills to "a third full" in the evening, as Book One has it, and Oakhaven's lamplighters walk the hush-lamps at dusk. Port Cantabile's Long Mole, Lantern Yard and Salt Stair get the people of Book Two: old men on the Mole, the glass-shot seller, a broadsheet crier, the rope-and-tar seller, and people on the wet flights. Stillwater Landing gets dock hands by day and smugglers by night. Whisper-Grove is left to its Hollows.
+
+| | |
+|---|---|
+| ![The Boar in the evening](screenshots/p157/157-boar.jpg) | ![The Long Mole](screenshots/p157/157-mole.jpg) |
+| ![The Lantern Yard's broadsheet](screenshots/p157/157-yard.jpg) | ![Stillwater Landing's quay](screenshots/p157/157-landing.jpg) |
+
 **The peopled places, part five (Phase 156, 8 December 2026).** The Deep Woods camp now has the *Kestrel*'s twenty-one refugees and nine children, as Book One counts them: Hetty Bram counting the nine in a nest of canvas, Bettany's sick-place, Pennick with his bound leg, and a second small fire. Nine clerks of the Catalogue keep the Malting's clerks' hall by day, as the book has it. Whisper-Grove's Hollows keep their loops in the Moot-house, two more salvagers work Cross Pool, and Phase 155's travellers are seen crossing the Watch Downs. The Cloister is left empty, as the book leaves it.
 
 | | |
