@@ -553,7 +553,7 @@ Gate: the owner signs off.
 
   Painted with Canva and keyed, October 2026. Optional afterwards: 128-pixel textures, which only show on High and above.
 - [ ] **Performance check** on a low-end laptop and a phone.
-- [ ] **Saves:** saves from earlier builds still load.
+- [ ] **Saves:** saves from earlier builds still load. **Checked 8 Dec for the lived-in rooms** (Phase 167: `test/saves167.test.js`; the four Phase 123 saves load and every room can be walked into from them; a save made in a room keeps the room's own things at their own places). Saves older than Phase 123 have no fixture yet.
 - [ ] **Store copy written only from verified features,** with screenshots taken from the real build.
 - [ ] **Credits and licences re-checked:** CREDITS.md and ASSETS.md.
 
