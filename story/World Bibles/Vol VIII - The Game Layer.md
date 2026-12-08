@@ -2533,6 +2533,26 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 171: the Middle Country, read against the books (8 Dec; held for the owner)
+Record: `story/Game Layer/Phase 171 - The Middle Country, lore brief (for the owner).md`, with the readers' notes in `Phase 171 notes/`. Nothing built.
+- **Canon, newly gathered:**
+  - Registry Square's four sides: the Arbiterium (N), the Treasury and the Rolls (W), the Office (S), the Hall (E), and Ambrose in the south-east corner (Book Three P1:1912).
+  - The Arbiterium's sixty-foot mast (B3 P2:523).
+  - The Hall's one goods-hoist, from Sorting to the Receiving yard (B3 P2:1381).
+  - The Lock is rung from above (B3 P2:897, 905).
+  - The Valley: in the Heights' foothills, eleven miles long, the forty-arch viaduct, the Inland Express standing since 398, a mile-long curtain of rain at the east end, Hob's Cutting's notice (B3 P1:9–61).
+  - The Tramway still runs outside the Valley (MS 6204; B4 P1:152).
+  - The Malting is in the Spectral Woods, not the Middle Country (MS 4588).
+- **Overturned in the Phase 89/90 plan:**
+  - the Lock as a keeper tripped by trespass;
+  - the hoist to the terminus;
+  - the Hall's public counter;
+  - the Falling Guard;
+  - the Tramway shortcut over the Valley;
+  - Justiciar Edmund Sorrel reading as he fights (the Justiciary fight in silence; "Sorrel" is one letter from Canon Sorell);
+  - the White Room as a door in a corridor (it is under the city).
+- **Waiting for the owner:** three designs (A: the square from outside and the Valley as it stands, recommended; B: the plan corrected; C: hold), who the player is there, and the pipe heights (100–600 ft in Book Three, house-high to 400 ft in Book Four).
+
 #### Phase 170: the suites that were red before (8 Dec)
 Record: `story/Game Layer/Phase 170 - The suites that were red before (record).md`. No lore changed. Two small game faults mended (Madder's people were rebuilt during the Cantabile trip; a person standing still gained a walking-distance field), and three tests taught what later phases added (the Yeos' raised cottage, the famine graves as scenery, the refugees' camp shimmering behind the Deep Woods fire).
 
