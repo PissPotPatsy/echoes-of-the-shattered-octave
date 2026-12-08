@@ -487,8 +487,12 @@ const LIVED160 = (() => {
     const R = ROOMS[m.id]; if (!R) return false;
     if (!on()) { restore(m); return false; }
     if (m._l160s) return false;
-    const orig = { ceilH: m.ceilH ? new Float32Array(m.ceilH) : null, ceilEdgeTex: m.ceilEdgeTex, floor: m.floor, cells: [] };
-    if (R.ceil) {
+    const orig = { ceilH: m.ceilH ? new Float32Array(m.ceilH) : null, ceilZ: m.ceilZ, ceilEdgeTex: m.ceilEdgeTex, floor: m.floor, cells: [] };
+    // a room with one of Phase 14's tall mirrors keeps one ceiling height for the whole room (map.ceilZ): the engine draws
+    // a mirror only on a map without relief, and a ceiling that changes cell by cell is relief (Phase 165)
+    const mirrored = (() => { try { return typeof PROPS14 !== 'undefined' && PROPS14.MIRRORS.some((q) => q.map === m.id); } catch (e) { return false; } })();
+    if (R.ceil && mirrored && !R.shape && !m.ceilH) m.ceilZ = R.ceil;
+    else if (R.ceil) {
       if (!m.ceilH) m.setCeil(0, 0, m.w - 1, m.h - 1, R.ceil);
       // the doors keep a doorway's height
       for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { const c = m.get(x, y); if (c && (c.door || c.portal)) m.ceilH[y * m.w + x] = 1.06; }
@@ -505,7 +509,7 @@ const LIVED160 = (() => {
   }
   function restore(m) {
     const o = m && m._l160s; if (!o) return false;
-    m.ceilH = o.ceilH; m.ceilEdgeTex = o.ceilEdgeTex; m.floor = o.floor;
+    m.ceilH = o.ceilH; m.ceilZ = o.ceilZ; m.ceilEdgeTex = o.ceilEdgeTex; m.floor = o.floor;
     for (const [x, y, c] of o.cells) m.set(x, y, c);
     delete m._l160s; return true;
   }
@@ -554,7 +558,9 @@ const LIVED160 = (() => {
       } else if (t === 'barrel') p = { t: 'barrel', x: e.x, y: e.y };
       else if (t === 'hearth') {
         const oven = /oven/i.test(String(e.label || ''));
-        p = onWall(m, e.x, e.y, 0.17, { t: 'hearth', oven, lit: e.sprite !== 'p31_coldhearth' || !!R.stoveLit, dusty: e.sprite === 'p31_coldhearth' && !R.stoveLit, kettle: (R.kind === 'home' || e.sprite === 'p31_coldhearth') && !oven, mantel: R.kind === 'home' ? ['jar', 'candle', 'cup'] : R.kind === 'inn' ? ['mug', 'jar', 'mug'] : null });
+        p = onWall(m, e.x, e.y, 0.17, { t: 'hearth', oven, lit: (e.sprite !== 'p31_coldhearth' || !!R.stoveLit) && !R.cold && !/\bcold\b|no fire/i.test(String(e.label || '')),   // (Phase 165: a hearth the room's words call cold is cold)
+           dusty: e.sprite === 'p31_coldhearth' && !R.stoveLit, kettle: (R.kind === 'home' || e.sprite === 'p31_coldhearth') && !oven, mantel: R.kind === 'home' ? ['jar', 'candle', 'cup'] : R.kind === 'inn' ? ['mug', 'jar', 'mug'] : null });
+        if (p && !p.lit && e.sprite === 'hearth' && typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites.p31_coldhearth) { e._l160was = e.sprite; e.sprite = 'p31_coldhearth'; }   // (cold: no fire in its picture, and no firelight)
         p.top = m.ceilAt ? m.ceilAt(p.x | 0, p.y | 0) : 1; p.wall = nearestWall(m, e.x, e.y);
       }
       else if (t === 'lamp') { if (!R.beam) continue; p = { t: 'hush', x: e.x, y: e.y, beam: true }; }
@@ -814,6 +820,7 @@ const LIVED160 = (() => {
   function undress(m) {
     if (!m) return;
     if (HOOKS.undress) try { HOOKS.undress(m); } catch (e) { warnOnce('undress hook', e); }
+    for (const e of m.entities) if (e && e._l160was) { e.sprite = e._l160was; delete e._l160was; }   // (a cold hearth's picture back)
     if (m._l160) { for (const e of m._l160.things) { const i = m.entities.indexOf(e); if (i >= 0) m.entities.splice(i, 1); } }
     for (let i = m.entities.length - 1; i >= 0; i--) if (m.entities[i] && m.entities[i]._l160) m.entities.splice(i, 1);
     delete m._l160; if (PEOPLE.map === m) PEOPLE.reset();

@@ -108,6 +108,12 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 |---|---|
 | ![The Malting's clerks at their desks](screenshots/p161/161-malting.jpg) | ![A Wethercombe cottage's stack](screenshots/p161/161-combe.jpg) |
 
+**The rooms that slipped through (Phase 165, 8 December 2026).** Ten rooms the earlier passes missed are now lived in, or left as their story leaves them. Your own house on Cooper's Row has joists and two small leaded windows. The Tarrows' house and the Wick House are dusty, with their hearths cold, no fire in the picture and no firelight. The Silent Veil's scriptorium has a limewashed vault, its west stove cold and its east one lit. The Bellwether's drovers sleep upstairs under the thatch, and the cellars are hewn and dark.
+
+| | |
+|---|---|
+| ![Your house on Cooper's Row](screenshots/p165/165-cooper_house-12.jpg) | ![The scriptorium of the Silent Veil](screenshots/p165/165-lib_scriptorium-12.jpg) |
+
 **Book Three's rooms: Redoubt Zero and Null-Watch (Phase 164, 8 December 2026).** In the taverns of Redoubt Zero, "where the dead don't rot", the off-duty troopers now sit to the tables with a tankard each, round the clock. Forty-Four keeps his table, a cup in front of him. The guard-room under the Redoubt, the old store in the Wall and Battery Six are vaults of obsidian banded in lead. Every window at the Redoubt and in the Wall is shuttered in lead against the Maw, except Battery Six's, which is open to the east.
 
 | | |
