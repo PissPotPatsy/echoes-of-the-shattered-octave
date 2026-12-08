@@ -1526,8 +1526,8 @@ void main() {
     teaGo: S('Rule your first page'),
     ruleH: S('Your first page'),
     rule: S('The clerk at the next desk shows you how the Office rules a page: three-quarters of an inch, and a double rule in red. You rule twenty pages. You are not told what will be written on them.'),
-    ruleGo: S('Work on toward the hour'),
-    hourMsg: S('The hour: every pipe in the city at once, one great chord out across the plain. Every clerk in every office looks up from his desk, and then down again.'),
+    ruleGo: S('Work on toward the writ'),
+    hourMsg: S('A writ passed: every pipe in the city at once, one great chord out across the plain. Every clerk in every office looks up from his desk, and then down again.'),
     hourSquare: S('In the square the clerks stop, look up, and go on.'),
     errandH: S('A docket for the Hall'),
     errand: S('A senior clerk gives you a docket in a buff folder. "Across the square. The long grey building on the east side, no plate on the door. Receiving is the counter on the ground floor. Get it stamped and come straight back." He says it as if it were nothing, and it is nothing.'),
@@ -1542,7 +1542,7 @@ void main() {
     endH: S('The lamps'),
     end: S('You give in the docket. The afternoon goes by in ruled pages. When the lamps are lit all down the long desks, the senior clerk says, "That will do for a first day," and you put on your coat and go out into Registry Square, where the pipes are breathing in the dusk, and you find you have already stopped hearing them.'),
     endGo: S('Leave the extra'),
-    result: S('A first day at the Office of the Catalogue: the address, the tea, the hour, a docket stamped in red wax.'),
+    result: S('A first day at the Office of the Catalogue: the address, the tea, the writ, a docket stamped in red wax.'),
     clerk: S('A clerk of the Office with a ledger under his arm. He does not talk; nobody talks in the open here.'),
     clerkW: S('A clerk of the Office, a woman, with a ledger under her arm. She does not look at you.'),
     traveller: S('A traveller on the west road'),
@@ -1658,7 +1658,7 @@ void main() {
     p179_coffee: () => { msg(fl('p179c') ? L.coffee2 : L.coffee, '', 9000); setf('p179c', 1); },
     p179_stamp: () => { if (stage() === 4) { setf('p179', 5); msg(L.stamp, '', 12000); } else msg(L.counterWoman, '', 4000); },
   };
-  // ---- the breath of the pipes and the hour (B3 P2:507, 511): a slow noise bed and a soft chord with no top and no bottom
+  // ---- the breath of the pipes and the chord (ruled 8 Dec 2026: the city plays for a law, not the hour; the hourly trigger below is unchanged) (B3 P2:507, 511): a slow noise bed and a soft chord with no top and no bottom
   const snd = { on: false, nodes: null, lvl: 0 };
   const hour = { last: -1, t: 0 };
   function soundInit() {

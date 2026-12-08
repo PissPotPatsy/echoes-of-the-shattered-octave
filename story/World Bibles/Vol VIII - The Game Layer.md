@@ -2536,6 +2536,18 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
 #### Bosun Teller's greeting dropped (8 Dec, the owner's ruling)
 - **Ruled 8 Dec:** "drop it." Bosun Teller's recorded greeting "Consignment Nineteen. Count is correct." (Phase 172's leftover, from the early idea that the cutter carried a consignment) is removed: `voices/script.json`, `js/voice-lines.js` and `voices/bosun/bosun.intro.0.mp3`. He now opens with his count ("Count stands at four hundred thirty-two.").
 
+#### Phase 184: the Organum plays only for the law (8 Dec, the owner's ruling)
+- **Ruled 8 Dec:** "The organs should be heard but only when a new law is passed ... Yes change that otherwise that may be annoying to the players since the in game hours are not actually hours." The Organum's pipes are played only when a new law, writ, decree or verdict is passed. The city does not sound the hours and plays no hymns on feast-days. The wind's breath in the pipes stays (it is the wind, not the organ played). The Edict of Symmetry's nine hours stays (it was a law).
+- **Books changed (the owner's ruling applied to the manuscript):** Book Three, Part Two Ch5-8, l.511 ("The Organum did not sound the hours, and it did not keep the feasts; the bellows under the Choir-Hall drove air into the ranks only when a law was made. Every decree of the Synod, every writ of the Office, every verdict of the Arbiterium had its chord..."), l.513 ("through the chords of a thousand writs") and l.895 ("Not a writ. She knew the writs; she had heard a thousand of them.").
+- **Game lines changed (English, each with its French in `tools/i18n/p184-hours.tsv`):**
+  - `js/epilogue.js`, the Clerk of Intake's memo: "Re: the hour" to "Re: the writ"; "has played the hour every hour since the Edict" to "has played every writ since the Edict".
+  - `js/epilogue.js`, the Organum notice: "the city plays the hour, and that the hour will be played" to "the city plays the law, and that the law will be played".
+  - `js/epilogue.js`, the pencil note: "you can hear it play the hour" to "you can hear it play a writ".
+  - `js/library26-books.js` (source `tools/library/books/b_lives.json`), "A Shepherd's Ear" (Owen Hatherly): "on the hour the bellows ... and the hour comes down on you" to "when a writ is passed the bellows ... and the writ comes down on you"; "I stopped hearing the hour" to "I stopped hearing the writs"; "walked across Registry Square at the hour" to "as a writ was passed, and the whole city sounded its chord". The library books have no French file.
+  - `js/rumours.js`, `x_organum_nine`: "played the hour for nine hours together" to "played the Edict for nine hours together". `x_organum_office` needed no change.
+  - `js/organum179.js` (text only, behaviour unchanged): the clerk's chord message "The hour: every pipe in the city at once" to "A writ passed: every pipe in the city at once"; "Work on toward the hour" to "Work on toward the writ"; the result line "the tea, the hour," to "the tea, the writ,".
+- **Open:** `js/organum179.js` still fires its chord at every in-game hour change on the clerk's first day; only its words were changed. The behaviour is the owner's to rule on.
+
 #### Phase 180: the Valley of Velocity (built, 8 Dec)
 Record: `story/Game Layer/Phase 180 - The Valley of Velocity (record).md`. Design A (ruled 8 Dec): the Valley as it stands, no keeper.
 - **Canon (Book Three, Part One, ch. 1):**
