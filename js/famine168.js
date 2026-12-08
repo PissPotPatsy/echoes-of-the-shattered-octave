@@ -72,7 +72,7 @@ const FAMINE168 = (function () {
     let k = 0;
     for (const [x, y, sprite, scale, t] of GRAVES) {
       const c = m.get(x | 0, y | 0); if (c) continue;   // never into a wall
-      m.entities.push({ kind: 'deco', sprite, x, y, scale, solid: false, radius: 0.08, label: TX[t], transient: true, _p168: 1 });
+      m.entities.push({ kind: 'deco', sprite, x, y, scale, solid: false, radius: 0.08, label: TX[t], transient: true, _decor: true, _p168: 1 });   // (_decor: story content, like the notice boards)
       k++;
     }
     return k;

@@ -173,7 +173,7 @@ const HELPERS = () => {
       for (const i of idx) {
         const x = i % w, y = (i / w) | 0;
         if (x < sc.x0 - sc.x1 * 0 - (sc.x1 - sc.x0) * 0.6 || x > sc.x1 + (sc.x1 - sc.x0) * 0.6 || y > sc.y0 + (sc.y1 - sc.y0) * 0.35 + 1 || y < sc.y0 - (sc.y1 - sc.y0) * 1.0 - 1) outside++;
-        if (a.mbuf[i] === 6 || a.mbuf[i] === 8) srcPx++;
+        if ((a.mbuf[i] === 6 || a.mbuf[i] === 8) && a.dbuf[i] <= sc.z + 0.02) srcPx++;   // a sprite far behind the fire (the refugees' camp, Phase 156) rightly shimmers
         if (y < sc.y0) above++;
       }
       o.camp = { n: idx.length, outside, srcPx, above, box: [sc.x0, sc.y0, sc.x1, sc.y1] };
