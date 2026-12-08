@@ -830,8 +830,8 @@ const PEOPLE148 = (function () {
   // turns in the bunk-halls; the chain-crews off the winch are in their berth. [PROPOSED] who is where.
   function dressCot(m) {
     const K = kit(m), C = (night) => ({ id: 'p150_combe', set: 'combe', night });
-    const at = { p151_cot_hay: [[3.0, 2.4, 0, 'p150_farmer', 'nightonly'], [4.6, 4.2, PI, 'p150_farmwife', 'nightonly'], [2.4, 4.6, 0, 'p150_farmkid', 'nightonly'], [1.6, 3.0, 0, 'p150_farmwife', 'stay']],
-      p151_cot_cob: [[2.6, 5.0, 0, 'p150_farmer', 'nightonly'], [4.4, 3.0, PI, 'p150_farmwife', 'nightonly'], [8.2, 6.0, PI, 'p150_farmkid2', 'nightonly'], [8.6, 5.6, PI / 2, 'p150_farmkid', 'nightonly'], [2.6, 2.4, 0, 'p150_farmgirl', 'nightonly']],
+    const at = { p151_cot_hay: [[3.0, 2.4, 0, 'p150_farmer', 'nightonly'], [4.6, 4.2, PI, 'p150_farmwife', 'nightonly'], [2.6, 4.8, 0, 'p150_farmkid', 'nightonly'], [1.6, 3.0, 0, 'p150_farmwife', 'stay']],
+      p151_cot_cob: [[6.0, 5.4, 0, 'p150_farmer', 'nightonly'], [8.2, 3.2, PI, 'p150_farmwife', 'nightonly'], [2.2, 5.6, 0, 'p150_farmkid2', 'nightonly'], [2.6, 6.4, PI / 2, 'p150_farmkid', 'nightonly'], [8.4, 5.6, PI, 'p150_farmgirl', 'nightonly']],
       p151_cot_yeo: [[3.0, 2.0, 0, 'p150_picker', 'nightonly'], [5.2, 3.4, PI, 'p150_farmgirl', 'nightonly'], [5.6, 1.6, PI / 2, 'p150_farmwife', 'stay']] }[m.id] || [];
     for (const [x, y, f, spr, night] of at) K.one(x, y, f, spr, C(night));
     return K.out.length;
@@ -849,7 +849,7 @@ const PEOPLE148 = (function () {
   }
   function dressBarrack(m) {
     const K = kit(m); let k = 640;
-    K.pair(5.5, 6.0, 0.3, k++, { set: 'redoubt' }); K.one(5.5, 11.4, PI / 2, look(k++), { set: 'redoubt' });
+    K.pair(3.3, 9.0, 0.3, k++, { set: 'redoubt' }); K.one(7.7, 4.0, PI / 2, look(k++), { set: 'redoubt' });
     return K.out.length;
   }
   function dressBerth(m) {

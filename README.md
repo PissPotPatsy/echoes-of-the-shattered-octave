@@ -102,6 +102,14 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
 | ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
 
+**Room for everyone (Phase 151, 7 December 2026).** Every peopled place now has beds for its people. Behind the Talking Halls four more bunk-halls run off a corridor, the Watch sleeping in them by turns while somebody talks by the sleepers. Redoubt Zero's barrack blocks open on rows of bunks under a slate of ninety-day strokes, and the Anchorage's chain-crews have a berth by the winch. In Wethercombe the pickers go home at night to three new thatched cottages, the drovers climb to the rooms over the Bellwether, and behind the bales in the tithe barn the Last Sheaf waits, plaited and hidden, until the Church has gone.
+
+| | |
+|---|---|
+| ![The long bunk-halls](screenshots/p151/151-halls.jpg) | ![A barrack at Redoubt Zero](screenshots/p151/151-barrack.jpg) |
+| ![The Haywards' cottage at night](screenshots/p151/151-hay.jpg) | ![The Cobleys' kitchen](screenshots/p151/151-cob.jpg) |
+| ![The Yeos' cottage](screenshots/p151/151-yeo.jpg) | ![The Last Sheaf, hidden in the barn](screenshots/p151/151-sheaf.jpg) |
+
 **The peopled places, part three: Wethercombe and Driftwood Cay (Phase 150, 7 December 2026).** It is apple harvest in Wethercombe: pickers at the trees, a ladder carried between the rows, children after the windfalls, stooks going up by the barn, drovers in the Bellwether's yard and at its tables. The Hursts' farmhouse has its beds, its churn and its mending now, and steps cut in the chalk go down to an apple cellar. Out on Driftwood Cay, Hesper's orphans play round the house and the wash-line by day, and at night the door opens on a passage of boots from big to small, a kitchen with the long table, nine cots, the carers' room and a rock cellar for the salt-fish. The Low Rings stay empty, as the books leave them.
 
 | | |

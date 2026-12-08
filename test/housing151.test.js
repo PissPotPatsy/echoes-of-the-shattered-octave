@@ -3,7 +3,7 @@
 //   PREVIEW_URL=http://127.0.0.1:4232 PLAYWRIGHT_MODULE=/opt/npm-tools/node_modules/playwright node test/housing151.test.js
 // Static: js/housing151.js loaded after js/homes150.js, no chance, French for every line.
 // Browser: the Talking Halls' door to four more bunk-halls, and bunks enough for the Wall and the Halls by turns; Redoubt
-// Zero's two barracks open, bunks enough for the Redoubt; the Anchorage's crews' berth, a hammock for each man; three
+// Zero's two barracks open, bunks enough for the Redoubt; the Anchorage's crews' berth, a bunk for each man; three
 // cottages in Wethercombe, with beds for everyone who goes home at night, and the families in them by night; the rooms
 // over the Bellwether, the drovers in them by night; the Last Sheaf hidden in the tithe barn; the Cay's carers' two beds;
 // every new door goes and comes back; nobody saved; no page errors.
@@ -69,10 +69,10 @@ check(/barracks\. Line-talk never stops\. New arrivals cannot\s*\/\/\s*sleep for
       o.rzDoors = door(rz, 17, 44) === H.RZN && door(rz, 17, 57) === H.RZS;
       const bn = enter(H.RZN, 8.8, 7.5, 0.5), bs = enter(H.RZS, 8.8, 7.5, 0.5);
       o.bunksRZ = count(bn, /^p100_bunk/) + count(bs, /^p100_bunk/); o.rz = rzPeople + tavPeople; o.rzBack = back(H.RZN) && back(H.RZS);
-      // the Anchorage: a hammock for each man on the chains
+      // the Anchorage: a bunk for each man on the chains
       const an = enter(H.ANCH, 40.5, 6.6, 0.5); const crew = ppl(an).filter((e) => e.id === 'p149_crew').length;
       o.berthDoor = door(an, H.D.anch[0], H.D.anch[1]) === H.BERTH;
-      const be = enter(H.BERTH, 10.0, 4.5, 0.5); o.hammocks = count(be, /^p149_hammock/); o.crew = crew; o.berthBack = back(H.BERTH);
+      const be = enter(H.BERTH, 10.0, 4.5, 0.5); o.hammocks = count(be, /^p100_bunk/); o.crew = crew; o.berthBack = back(H.BERTH);
       // Wethercombe: everyone who goes home at night, against the homes in the combe
       const c = enter('p22_combe', 34.5, 2.5, 0.5);
       o.goHome = ppl(c).filter((e) => e._p148.night === 'home' && e.id !== 'p150_drover').length;
@@ -100,7 +100,7 @@ check(/barracks\. Line-talk never stops\. New arrivals cannot\s*\/\/\s*sleep for
     check(r.hallsDoor && r.longBack && r.longPeople >= 6, 'a door in the Talking Halls\' west wall to four more bunk-halls, people in them (' + r.longPeople + '), and back');
     check(r.bunksWatch * 3 >= r.watch, 'the Watch sleeps by turns: ' + r.bunksWatch + ' bunks, three to a bunk, for the ' + r.watch + ' on the Wall and in the Halls by day');
     check(r.rzDoors && r.rzBack && r.bunksRZ * 3 >= r.rz, 'Redoubt Zero\'s two barracks open: ' + r.bunksRZ + ' bunks by turns for ' + r.rz);
-    check(r.berthDoor && r.berthBack && r.hammocks >= r.crew, 'the crews\' berth: ' + r.hammocks + ' hammocks for ' + r.crew + ' on the chains');
+    check(r.berthDoor && r.berthBack && r.hammocks >= r.crew, 'the crews\' berth: ' + r.hammocks + ' bunks for ' + r.crew + ' on the chains');
     check(r.cotDoors && r.cotBeds && r.cotBack && r.reach, 'three cottages in the combe, each with its beds, every door there and back, and no ground shut off');
     check(r.cap >= r.goHome, 'everyone in Wethercombe who goes home at night has a bed: ' + r.cap + ' places for ' + r.goHome);
     check(r.cotNight >= 9 && r.cotDay < r.cotNight, 'the families are home by night (' + r.cotNight + '), out by day (' + r.cotDay + ' left in)');
