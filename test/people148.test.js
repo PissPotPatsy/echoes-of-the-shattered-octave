@@ -62,7 +62,7 @@ check(/Book Three, Part One, ch\. 2, 770/.test(src) && /on every wall-walk and t
       G.tod = 0.55;
       loadMap(R.MAP, { x: 130.5, y: 110.5, dir: 0 }); G.state = 'play';
       const wall = G.maps[R.MAP], d = wall._p100, kind = (x, y) => d.kind[(y | 0) * wall.w + (x | 0)];
-      const ppl = (m) => m.entities.filter((e) => e && e._p148 && e.kind === 'npc');
+      const ppl = (m) => m.entities.filter((e) => e && e._p148 && !e._p155 && e.kind === 'npc');
       const W = ppl(wall);
       o.n = W.length;
       o.onWalk = W.filter((e) => kind(e.x, e.y) === 4).length;
@@ -101,7 +101,7 @@ check(/Book Three, Part One, ch\. 2, 770/.test(src) && /on every wall-walk and t
       loadMap(R.MAP, { x: 130.5, y: 110.5, dir: 0 }); G.state = 'play';
       o.again = ppl(G.maps[R.MAP]).length === o.n && ppl(G.maps[R.HALLS]).length === 0;
       // they walk; and they wait while you stand in their way
-      const wk = G.ents.find((e) => e && e._p148 && e._p148.walk && kind(e.x, e.y) === 1);
+      const wk = G.ents.find((e) => e && e._p148 && !e._p155 && e._p148.walk && kind(e.x, e.y) === 1);
       const c = Engine.cam; c.x = 30; c.y = 60; // out of everybody's way
       const x0 = wk.x, y0 = wk.y; for (let i = 0; i < 20; i++) update(0.05);
       o.walks = Math.hypot(wk.x - x0, wk.y - y0) > 0.15;
@@ -112,7 +112,7 @@ check(/Book Three, Part One, ch\. 2, 770/.test(src) && /on every wall-walk and t
       c.x = 130.5; c.y = 110.5;
       // talk: their line, no panel; on the wall it counts as your talk
       const ev0 = document.querySelector('#event'); const shown0 = ev0 && !ev0.classList.contains('hidden') && ev0.style.display !== 'none';
-      const one = G.ents.find((e) => e && e._p148 && !e._p148.walk && kind(e.x, e.y) === 1);
+      const one = G.ents.find((e) => e && e._p148 && !e._p155 && !e._p148.walk && kind(e.x, e.y) === 1);
       document.querySelector('#msgs').innerHTML = '';
       R.setQuiet(5); talk(one);
       const said = document.querySelector('#msgs').textContent;
@@ -124,13 +124,13 @@ check(/Book Three, Part One, ch\. 2, 770/.test(src) && /on every wall-walk and t
       G.tod = 5.9 / 24; o.chant = P.lineFor(gw) === P.TX.chant || !(typeof REFUSAL114 !== 'undefined' && REFUSAL114.on());
       // night: the streets thin, the wall does not
       G.tod = 0.02; P.settle();
-      o.nightStreet = G.ents.filter((e) => e && e._p148 && kind(e.x, e.y) === 1 && !e.hidden).length;
-      o.nightWall = G.ents.filter((e) => e && e._p148 && kind(e.x, e.y) === 4 && !e.hidden).length;
+      o.nightStreet = G.ents.filter((e) => e && e._p148 && !e._p155 && kind(e.x, e.y) === 1 && !e.hidden).length;
+      o.nightWall = G.ents.filter((e) => e && e._p148 && !e._p155 && kind(e.x, e.y) === 4 && !e.hidden).length;
       G.tod = 0.55; P.settle();
-      o.dayStreet = G.ents.filter((e) => e && e._p148 && kind(e.x, e.y) === 1 && !e.hidden).length;
+      o.dayStreet = G.ents.filter((e) => e && e._p148 && !e._p155 && kind(e.x, e.y) === 1 && !e.hidden).length;
       // the switch
-      P.setOn(false); o.offHidden = G.ents.filter((e) => e && e._p148).every((e) => e.hidden);
-      P.setOn(true); o.onShown = G.ents.filter((e) => e && e._p148 && kind(e.x, e.y) === 4).every((e) => !e.hidden);
+      P.setOn(false); o.offHidden = G.ents.filter((e) => e && e._p148 && !e._p155).every((e) => e.hidden);
+      P.setOn(true); o.onShown = G.ents.filter((e) => e && e._p148 && !e._p155 && kind(e.x, e.y) === 4).every((e) => !e.hidden);
       // the frame cost, in the CPU raycaster (Medium): with and without, the median of 21 frames each
       try { PRESETS.apply('medium'); if (typeof R3D !== 'undefined') R3D.setMode('off', { noSave: true }); } catch (e) { /* none */ }
       const med = () => { const ts = []; for (let i = 0; i < 21; i++) { c.x = 130.5; c.y = 110.5; c.dir = 0; const a = performance.now(); update(0.016); render(); ts.push(performance.now() - a); } ts.sort((p, q) => p - q); return ts[10]; };

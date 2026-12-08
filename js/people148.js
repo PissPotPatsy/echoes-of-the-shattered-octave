@@ -201,6 +201,28 @@ const PEOPLE148 = (function () {
       S('"—eight hundred a fair-day, my father drove. Forty\'s a fair-day now—"'),
       S('"—the mist comes up off the pits at dusk. Be at the pinfold by then—"'),
     ],
+    // a living world (Phase 155) [PROPOSED]: hunters after small game only (ruled 7 Dec), people fishing, and the
+    // Watch's relief coming and going by the mast
+    hunt: [
+      S('"—hares, only hares. The other things on this hill you leave to themselves—"'),
+      S('"—wire, not string. String sings in the wind, and you know what comes to singing—"'),
+      S('"—two this morning, and a pigeon. That\'s a pot for three days—"'),
+      S('"—still, now. A hare hears you think—"'),
+    ],
+    fish: [
+      S('"—nothing bites while the grave-bells are going. Wait for the wind to drop—"'),
+      S('"—eels, down from the Flume. They ran late this year. Everything runs late this year—"'),
+      S('"—a line, a hook, and the patience of the dead. I\'ve two of the three—"'),
+      S('"—gurnard if the tide\'s kind, crab if it isn\'t—"'),
+    ],
+    relief: [
+      S('"—ninety days. I counted every one of them on the slate, and I\'ll count the next ninety—"'),
+      S('"—relief\'s on the mast. Keep talking till they\'re down the ladder, then keep talking—"'),
+      S('"—the Redoubt for ninety, the Wall for ninety. Nobody asks which is worse. Everybody knows—"'),
+    ],
+    hunterName: S('A hunter'), fisherName: S('Someone fishing'),
+    snare: S('A snare: a stake, a loop of wire set low where the hares run.'), brace: S('A brace of hares on a stick.'),
+    rod: S('A rod and a line in the water.'), crawler: S('A fret-crawler, flat against the stone until it moved.'),
     roadNight: [
       S('Asleep by the small fire, rolled in a blanket, boots on.'),
       S('Awake, a hand up for quiet: "Sit if you like. Don\'t talk."'),
@@ -389,7 +411,7 @@ const PEOPLE148 = (function () {
   const look = (k) => LOOK_NAMES[k % LOOK_NAMES.length];
 
   // the four kinds of person; NPCS entries so every system that reads NPCS[e.id] finds one (their talk is ours, below)
-  const KINDS = { p148_trooper: 'trooper', p148_gunner: 'gunner', p148_sentry: 'sentry', p148_watcher: 'watcher', p149_umbral: 'umbral', p149_crew: 'crew', p149_scav: 'scavName', p150_combe: 'combeName', p150_drover: 'drover', p150_child: 'childCay', p150_carer: 'carerName', p152_traveller: 'traveller', p152_carter: 'carter', p152_timber: 'timberName' };
+  const KINDS = { p148_trooper: 'trooper', p148_gunner: 'gunner', p148_sentry: 'sentry', p148_watcher: 'watcher', p149_umbral: 'umbral', p149_crew: 'crew', p149_scav: 'scavName', p150_combe: 'combeName', p150_drover: 'drover', p150_child: 'childCay', p150_carer: 'carerName', p152_traveller: 'traveller', p152_carter: 'carter', p152_timber: 'timberName', p155_hunter: 'hunterName', p155_fisher: 'fisherName' };
   function defs() {
     if (typeof NPCS === 'undefined') return;
     for (const id in KINDS) if (!NPCS[id]) NPCS[id] = { name: TX[KINDS[id]], sprite: 'p100_tr_a', portrait: 'townsman', tier: 'low', greet: { polite: TX.greet, normal: TX.greet, blunt: TX.greet }, topics: {} };
@@ -1036,14 +1058,14 @@ const PEOPLE148 = (function () {
   // ---------------------------------------------------------------- talk: what they are saying to the one beside them
   const turn = {};
   function lineFor(e) {
-    const p = e._p148, set = ['wall', 'halls', 'redoubt', 'tavern', 'tiers', 'chains', 'scav', 'combe', 'bellwether', 'cay', 'carer', 'road', 'flume', 'drove'].includes(p.set) ? p.set : p.set === 'fortyfour' ? 'fortyfour' : 'say';
+    const p = e._p148, set = ['wall', 'halls', 'redoubt', 'tavern', 'tiers', 'chains', 'scav', 'combe', 'bellwether', 'cay', 'carer', 'road', 'flume', 'drove', 'hunt', 'fish', 'relief'].includes(p.set) ? p.set : p.set === 'fortyfour' ? 'fortyfour' : 'say';
     if (set === 'fortyfour') return TX.fortyFour + ' ' + TX.tail2;
     if (p.set === 'hold') return TX.hold;
     if (p.set === 'home') { const n = turn.home = ((turn.home == null ? p.k : turn.home) + 1) % TX.home.length; return TX.home[n]; }
     // the Tiers do not speak at night; by day they whisper, and the chain-crews and scavengers keep to their own talk
     // on the long roads at night they are at the small fire, asleep or keeping watch, and nobody talks
     if ((set === 'road' || set === 'flume' || set === 'drove') && night()) return TX.roadNight[(p.k + (turn.rn = (turn.rn || 0) + 1)) % TX.roadNight.length];
-    if (set === 'tiers' || set === 'chains' || set === 'scav' || set === 'combe' || set === 'bellwether' || set === 'cay' || set === 'carer' || set === 'road' || set === 'flume' || set === 'drove') {
+    if (set === 'tiers' || set === 'chains' || set === 'scav' || set === 'combe' || set === 'bellwether' || set === 'cay' || set === 'carer' || set === 'road' || set === 'flume' || set === 'drove' || set === 'hunt' || set === 'fish' || set === 'relief') {
       const pool = set === 'tiers' && night() ? TX.tiersNight : TX[set];
       const n = turn[set + night()] = ((turn[set + night()] == null ? Math.floor(hash(p.k, 1, 3) * pool.length) : turn[set + night()]) + 1) % pool.length;
       return pool[n] + (set === 'tiers' && night() ? '' : ' ' + [TX.tail0, TX.tail1, TX.tail2][(p.k + n) % 3]);

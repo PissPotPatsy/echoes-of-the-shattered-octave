@@ -38,7 +38,7 @@ check(/Nobody had heard singing on the\s*\/\/\s*Greenroot road in two years/.tes
       window.requestAnimationFrame = () => 0;
       const P = PEOPLE148, o = { maps: {} }, flags = JSON.stringify(G.flags);
       try { PRESETS.apply('high'); } catch (e) { /* none */ }
-      const ppl = (m) => m.entities.filter((e) => e && e._p148 && e.kind === 'npc');
+      const ppl = (m) => m.entities.filter((e) => e && e._p148 && !e._p155 && e.kind === 'npc');
       const vis = (m) => ppl(m).filter((e) => !e.hidden).length;
       const built = buildAllMaps(); o.untouched = Object.keys(P.ROADPLAN).every((id) => built[id] && ppl(built[id]).length === 0);
       for (const id of Object.keys(P.ROADPLAN)) {
@@ -46,7 +46,7 @@ check(/Nobody had heard singing on the\s*\/\/\s*Greenroot road in two years/.tes
         G.tod = 0.5; loadMap(id, { x: sx, y: sy, dir: 0 }); G.state = 'play'; update(0.016); const m = G.map;
         const all = ppl(m), hounds = m.entities.filter((e) => e && e.kind === 'enemy');
         const d = { day: vis(m), walk: all.filter((e) => e._p148.walk).length, stay: all.filter((e) => e._p148.night === 'stay').length,
-          rolls: m.entities.filter((e) => e && e.sprite === 'p97_bedroll').length, fire: m.entities.some((e) => e && e.sprite === 'campfire' && e._p148),
+          rolls: m.entities.filter((e) => e && !e._p155 && e.sprite === 'p97_bedroll').length, fire: m.entities.some((e) => e && e.sprite === 'campfire' && e._p148),
           nearHound: all.filter((e) => (e._p148.walk ? e._p148.walk.pts : [[e.homeX, e.homeY]]).some(([x, y]) => hounds.some((h) => Math.hypot(h.x - x, h.y - y) < 8))).length };
         const said = P.lineFor(all[0]); d.line = ['road', 'flume', 'drove'].some((k) => P.TX[k].some((l) => said.indexOf(l) === 0));
         G.tod = 0.97; P.settle(); d.night = vis(m); d.nightLine = P.TX.roadNight.indexOf(P.lineFor(all.find((e) => e._p148.night === 'stay') || all[0])) >= 0;
