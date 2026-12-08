@@ -236,6 +236,8 @@ const HELPERS = () => {
       castSong('tending'); out.voiceUnder = p.voice; out.songMsg = /water takes the note/.test(__msgs());
       castSong('murmur'); out.murmur = G.murmurT;
       out.muffUnder = Audio_.muffled; out.duck = DEEP16.musicVol(1);
+      // (Phase 175) what the music is actually asked for under water, through every wrapper on the request (js/canopy146.js wraps it on top of this module's)
+      { const was = [Audio_.music.current, Audio_.music.wantVolume]; Audio_.music.request(was[0] || 'grove', 1); out.reqUnder = Audio_.music.wantVolume; Audio_.music.request(was[0], was[1]); }
       G.attack.t = 0; G.song.t = 0; const w = currentWeapon(); attack('swing'); out.atk = G.attack.t / w.speed;
       const e = G.map.entities.find((x) => x.kind === 'enemy'); const n0 = G.noise; document.querySelector('#msgs').innerHTML = ''; drownedShriek(e); out.shriekNoise = G.noise - n0; out.shriekMsg = __msgs();
       // in the air of a pocket, a Song carries again
@@ -244,7 +246,8 @@ const HELPERS = () => {
       // and on land
       __go('whispergrove', 24.5, 43.5, 0); __run(2, {}); out.muffLand = Audio_.muffled; out.duckLand = DEEP16.musicVol(1); out.hudLand = document.getElementById('p16d-breath').hidden;
       G.attack.t = 0; G.song.t = 0; attack('swing'); out.atkLand = G.attack.t / w.speed; out.z = Engine.cam.z;
-      out.req = !!(Audio_.music.request && Audio_.music.request._p16d);
+      { const was = [Audio_.music.current, Audio_.music.wantVolume]; Audio_.music.request(was[0] || 'grove', 1); out.reqLand = Audio_.music.wantVolume; Audio_.music.request(was[0], was[1]); }
+      out.req = Math.abs(out.reqUnder - DEEP16.B.MUSIC_DUCK) < 1e-6 && out.reqLand === 1;
       return out;
     });
     check(sw.voiceUnder === 20 && sw.songMsg && sw.murmur === 4, 'under water a Song does not carry and costs nothing; the murmur still works');
