@@ -102,6 +102,13 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
 | ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
 
+**The peopled places, part two: Sol-Luminary (Phase 149, 7 December 2026).** The Umbral Tiers live as Book Two has them: black-clad people on the walkways in the dark, some with a lantern shuttered to a slit, fathers with a child on the chest, whole families asleep by day in hammocks slung under the walkways "in rows like bats", every shutter open a crack with a lamp turned down behind it and sometimes an eye. By day they whisper; by night they do not speak at all, and that is when they are out. Up the first ladders a door with VELL burned beside it opens on a hanging house of five rooms off a black-walled hallway, with a hold slung under it over the drop. The Anchorage's chain-crews work the winch with Bardo, and scavengers sit on the White Mile's shelf at the dead hour.
+
+| | |
+|---|---|
+| ![The Tiers by night](screenshots/p149/149-way2night.jpg) | ![The black market by night](screenshots/p149/149-marketnight.jpg) |
+| ![The Vells' front room](screenshots/p149/149-home2.jpg) | ![The hold under the house](screenshots/p149/149-hold.jpg) |
+
 **The Willow Walks and the Plaza of the Willows (Phase 146c, 7 December 2026).** East of the Court, a marble causeway half under water runs through the Long Colonnade, past a drowned house where the looters keep a tally (NOT AGAIN, in another hand) and a salvage crew who do not speak; at night a voice from the north says names. It ends in **the Plaza of the Willows**, sunken white marble a foot under water, where the four Hollows of Book Four stand at their places among twenty more, and through the arch the Plaza of the Fountains, not entered. Sable has a new subject: count three loops for her census, standing still and quiet by each.
 
 | | |
