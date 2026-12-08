@@ -102,6 +102,13 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
 | ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
 
+**The peopled places, part five (Phase 156, 8 December 2026).** The Deep Woods camp now has the *Kestrel*'s twenty-one refugees and nine children, as Book One counts them: Hetty Bram counting the nine in a nest of canvas, Bettany's sick-place, Pennick with his bound leg, and a second small fire. Nine clerks of the Catalogue keep the Malting's clerks' hall by day, as the book has it. Whisper-Grove's Hollows keep their loops in the Moot-house, two more salvagers work Cross Pool, and Phase 155's travellers are seen crossing the Watch Downs. The Cloister is left empty, as the book leaves it.
+
+| | |
+|---|---|
+| ![The Deep Woods camp by day](screenshots/p156/156-camp2.jpg) | ![The Malting's clerks' hall](screenshots/p156/156-hall.jpg) |
+| ![The camp by night](screenshots/p156/156-campnight.jpg) | ![Hollows in the Moot-house](screenshots/p156/156-moot.jpg) |
+
 **A living world (Phase 155, 7 December 2026).** People now have lives beyond their own place, a few at a time. Wethercombe's drovers walk the drove road to Oakhaven's gate and back. Oakhaven's carters take the Flume road to Stillwater Landing and the Greenroot road to Greenroot. The Tiers' scavengers climb to the White Mile at the dead hour. The Watch's relief waits at the Wall's mast and stands in Redoubt Zero's yard. Travellers caught by nightfall camp by a small fire. Now and then a fret-crawler comes up on Redoubt Zero's apron, and you can fight it beside the Watch or leave it to them. Hunters work snares for hares in six woods and commons. People fish in seven places, from Driftwood Cay to Oakhaven's water-meadow.
 
 | | |

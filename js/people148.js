@@ -1057,7 +1057,10 @@ const PEOPLE148 = (function () {
 
   // ---------------------------------------------------------------- talk: what they are saying to the one beside them
   const turn = {};
+  // other modules' crowds bring their own talk (Phase 156 on): EXTRA[set](e, night) -> the line
+  const EXTRA = {};
   function lineFor(e) {
+    if (e && e._p148 && EXTRA[e._p148.set]) return EXTRA[e._p148.set](e, night());
     const p = e._p148, set = ['wall', 'halls', 'redoubt', 'tavern', 'tiers', 'chains', 'scav', 'combe', 'bellwether', 'cay', 'carer', 'road', 'flume', 'drove', 'hunt', 'fish', 'relief'].includes(p.set) ? p.set : p.set === 'fortyfour' ? 'fortyfour' : 'say';
     if (set === 'fortyfour') return TX.fortyFour + ' ' + TX.tail2;
     if (p.set === 'hold') return TX.hold;
@@ -1117,6 +1120,6 @@ const PEOPLE148 = (function () {
   }
   try { wire(); } catch (e) { warnOnce('wire', e); }
 
-  return { TX, TEXTS, on, setOn, level, DRESSERS, LOOKS, CARRY, dress, dressOne, dressWall, dressHalls, dressRedoubt, dressTaverns, dressGuard, dressTiers, dressAnchorage, dressMile, dressHome, dressHold, dressCombe, dressBellwether, dressFarmCellar, dressCay, dressOrphans, dressOrphCellar, dressCot, dressRooms, dressLong, dressBarrack, dressBerth, dressRoad, ROADPLAN, roadOf, paintSol, paintVillage, tick, settle, talkTo, lineFor, paint, hash, along, pathLen, night };
+  return { kit, KINDS, EXTRA, TX, TEXTS, on, setOn, level, DRESSERS, LOOKS, CARRY, dress, dressOne, dressWall, dressHalls, dressRedoubt, dressTaverns, dressGuard, dressTiers, dressAnchorage, dressMile, dressHome, dressHold, dressCombe, dressBellwether, dressFarmCellar, dressCay, dressOrphans, dressOrphCellar, dressCot, dressRooms, dressLong, dressBarrack, dressBerth, dressRoad, ROADPLAN, roadOf, paintSol, paintVillage, tick, settle, talkTo, lineFor, paint, hash, along, pathLen, night };
 })();
 if (typeof window !== 'undefined') window.PEOPLE148 = PEOPLE148;
