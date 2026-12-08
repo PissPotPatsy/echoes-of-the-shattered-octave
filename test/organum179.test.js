@@ -62,6 +62,9 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     // the Chapel and its glass
     const ch = await E(() => { loadMap('p179_chapel'); Weather.hold('clear'); G.tod = 15 / 24; Engine.cam.x = 18; Engine.cam.y = 12; Engine.cam.dir = 0; R3D.camera.setAngle(1.0); render(); const g = ORGANUM179.glassAt(); interact(); return { g: g && g.text, people: G.ents.filter((e) => e._p179).length, light: ORGANUM179.sunAmt().k }; });
     check(!!ch.g && ch.people >= 2 && ch.light > 0.5, 'the Chapel: people at prayer, the sun through the glass, a panel read from below');
+    // the apse: the mural and the statue at its centre, read from the nave
+    const ap = await E(() => { Engine.cam.x = 16.5; Engine.cam.y = 20; Engine.cam.dir = Math.PI / 2; R3D.camera.setAngle(Math.atan2(8.5 - 0.88, 14.4)); render(); const a = ORGANUM179.apseAt(); R3D.camera.setAngle(Math.atan2(22.5, 14.4)); const b = ORGANUM179.apseAt(); return { a, b, M: ORGANUM179.MURAL }; });
+    check(ap.a === ap.M.statue && ap.b === ap.M.dome, 'the apse: the statue at the mural\'s centre and the painted half-dome, each with its look');
     // the end of the day
     const end = await E(() => { loadMap('p179_city', { x: 196.5, y: 115.3, dir: Math.PI / 2 }); R3D.camera.setAngle(0); render(); interact(); const b = document.querySelector('#event button'); const t = document.querySelector('#event').textContent; if (b) b.click(); return { lamps: /lamps/.test(t), back: G.state === 'title' && !EXTRAS17.inExtra() }; });
     check(end.lamps && end.back, 'back at the Office the day ends at the lamps, and the extra finishes');
