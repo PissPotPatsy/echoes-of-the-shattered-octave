@@ -15,6 +15,7 @@
 //   --near                      also take a close view at eye height of the nearest sitter
 //   --window                    also take a view of the room's first window (Phase 162), from two cells in front of it
 //   --at x,y,dir[,pitch]        put the camera here instead of picking (an outdoor map, a view the picker cannot find)
+//   --pre 'js'                  run this in the page before the rooms are loaded (to show a variant for a ruling)
 //
 // The camera picker: every walkable spot at least 0.45 from furniture, 24 directions; a spot scores the
 // pieces, sitters and the hearth it sees within 60 degrees and 1.2 to 7 cells with a clear line, loses for
@@ -26,7 +27,7 @@ const fs = require('fs'), path = require('path');
 const args = process.argv.slice(2);
 const OUT = args.shift(), PRE = args.shift();
 if (!OUT || !PRE) { console.error('usage: roomshots.js OUTDIR PREFIX [--flags a=1,b=2] [--day N] [--dump] [--classic] [--near] room[@hour][:film] ...'); process.exit(2); }
-const opt = { flags: {}, day: 2, dump: false, classic: false, near: false, window: false, at: null };
+const opt = { flags: {}, day: 2, dump: false, classic: false, near: false, window: false, at: null, pre: '' };
 const rooms = [];
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
@@ -36,6 +37,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--classic') opt.classic = true;
   else if (a === '--near') opt.near = true;
   else if (a === '--window') opt.window = true;
+  else if (a === '--pre') opt.pre = String(args[++i] || '');
   else if (a === '--at') { const v = String(args[++i] || '').split(',').map(Number); if (v.length >= 3 && v.every(Number.isFinite)) opt.at = { x: v[0], y: v[1], dir: v[2], pitch: v[3] || 0.06 }; }
   else { const m = /^([a-z0-9_]+)(?:@([\d.]+))?(?::(film))?$/.exec(a); if (m) rooms.push({ id: m[1], h: m[2] ? +m[2] : 19, film: !!m[3] }); else console.error('skipped', a); }
 }
@@ -59,6 +61,7 @@ for (let i = 0; i < args.length; i++) {
     PRESETS.apply('cinematic');
     R3D.setMode('on', { noSave: true });
     Object.assign(G.flags, opt.flags);
+    if (opt.pre) (0, eval)(opt.pre);
     const pin = (fn) => { const rn = Math.random; let sd = 11; Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647; try { return fn(); } finally { Math.random = rn; } };
     window.SH = {
       at(map, h) {
