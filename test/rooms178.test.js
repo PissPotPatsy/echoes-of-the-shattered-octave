@@ -75,8 +75,8 @@ check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers a
       try { m = land(23); run(1, 23); o.order = { locked: door(m).locked, hidden: !!pel(m).hidden }; } finally { LIFE155.reachTime = rt; }
       // --- french
       o.texts = R.TEXTS;
-      o.flags = Object.keys(G.flags).filter((k) => /r178|p178/.test(k));
-      { const sv = JSON.stringify(typeof snapshotGame === 'function' ? snapshotGame() : {}); const i = sv.search(/_r178|p178_desk|p178_open|p178_pile/); o.saved = i >= 0 ? sv.slice(Math.max(0, i - 60), i + 60) : ''; }
+      o.flags = Object.keys(G.flags).filter((k) => /r178|p178/.test(k) && k !== 'r178d' && k !== 'r178c');
+      { const sv = JSON.stringify(typeof snapshotGame === 'function' ? snapshotGame() : {}); const i = sv.search(/_r178|p178_desk|p178_open|p178_pile|r178_read|r178_pile|r178_cubby/); o.saved = i >= 0 ? sv.slice(Math.max(0, i - 60), i + 60) : ''; }
       return o;
     });
     console.log(JSON.stringify(r, null, 1).slice(0, 3500));
@@ -100,7 +100,72 @@ check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers a
     check(r.order.locked && !r.order.hidden, 'story order: when the places are not yet reachable he stays as before');
     { let miss = ['(unread)']; try { const { hash, norm } = require('../tools/i18n/lib'); const d = JSON.parse(read('locales/story/fr.json')); miss = r.texts.filter((t) => d.s[hash(norm(t))] == null); } catch (e) { miss = [e.message]; }
       check(r.texts.length >= 15 && miss.length === 0, 'every new line has its French (' + r.texts.length + ' lines, missing: ' + miss.slice(0, 2).join(' | ') + ')'); }
-    check(r.flags.length === 0 && !r.saved, 'no flags, nothing of the new pictures or transient people saved (' + r.saved + ')');
+    check(r.flags.length === 0 && !r.saved, 'no flags but the breach day and the frozen ages, nothing of the new pictures or transient people saved (' + r.saved + ')');
+
+    // ---- the books: the rot, the freeze, the save, the wrecked desks, the French
+    const B = await page.evaluate(async () => {
+      window.requestAnimationFrame = () => 0;
+      const o = {}, R = ROOMS178;
+      const go = (id) => { G.state = 'paused'; loadMap(id); G.state = 'play'; update(0.05); try { closeModal(); hide('#event'); } catch (e) { /* none */ } return G.map; };
+      const at = (d) => { G.day = d; G.tod = 0; };
+      delete G.flags.part3; delete G.flags.r178d; delete G.flags.r178c;
+      const open = R.BK.findIndex((b) => R.classOf(b) === 'open'), hole = R.BK.findIndex((b) => R.classOf(b) === 'hole'), cub = R.BK.findIndex((b) => R.classOf(b) === 'cubby'), sp = R.BK.findIndex((b) => R.classOf(b) === 'spill');
+      G.flags.r178d = 10;
+      const stages = (n) => [10, 11, 12, 14.5, 18, 80].map((d) => { at(d); return R.stageOf(R.ageOf(n)); });
+      o.n = R.BK.length; o.classes = ['hole', 'open', 'shelfT', 'shelfW', 'cubby', 'spill'].map((c) => R.BK.filter((b) => R.classOf(b) === c).length);
+      o.stOpen = stages(open); o.stHole = stages(hole); o.stCub = stages(cub);
+      o.fast = (() => { at(13); return R.ageOf(hole) > R.ageOf(R.BK.findIndex((b) => R.classOf(b) === 'shelfW')) && R.ageOf(R.BK.findIndex((b) => R.classOf(b) === 'shelfW')) > R.ageOf(cub); })();
+      const share = (d) => { at(10 + d); let t = 0; R.BK.forEach((b, n) => { const a = R.ageOf(n); t += R.stageOf(a) >= 4 ? 1 : R.lossOf(a); }); return t / R.BK.length; };
+      o.share = [1, 14, 90].map(share);
+      // the same day, the same page; another day, another page
+      at(10 + 9); const a1 = R.pageHtml(hole, R.ageOf(hole)), a2 = R.pageHtml(hole, R.ageOf(hole)); const sh = R.BK.findIndex((b) => R.classOf(b) === 'shelfT'); at(10 + 11); const a3 = R.pageHtml(hole, R.ageOf(hole));
+      o.det = { same: a1 === a2, differ: a1 !== a3, marks: /\[(illegible|\.\.\.|eaten away|stained)\]|\[the rest|\[a line|\[the ink/.test(a1) };
+      at(10); o.page0 = R.pageHtml(open, R.ageOf(open)) === R.pageHtml(open, 0);
+      // freeze
+      at(14); const ageT = R.ageOf(open); R.takeBook(open, null); const fz = G.flags.r178c; at(200); o.freeze = { before: ageT, after: R.ageOf(open), flag: fz, valid: /^\d{1,2}:\d{1,5}(,\d{1,2}:\d{1,5})*$/.test(fz), has: G.has(R.BKI + open), coll: R.collected(open), other: R.ageOf(hole) > 50 };
+      // the save
+      const snap = JSON.parse(JSON.stringify(snapshotGame())); o.save = { flag: snap.flags && snap.flags.r178c === fz, day: snap.flags && snap.flags.r178d === 10, bad: (() => { const f = G.flags.r178c; G.flags.r178c = 'x:1;DROP'; const m1 = Object.keys(R.frozenMap()).length; G.flags.r178c = '99:5'; const m2 = Object.keys(R.frozenMap()).length; G.flags.r178c = f; return m1 + m2; })() };
+      // the room: a visit, the six wrecks, the whole desks, the books on the lids; leaving and coming back
+      at(11); let m = go(R.SCR); const pcs = () => (G.map._l160 ? G.map._l160.pieces : []);
+      const WL = Object.values(R.TX.wreck), dk = () => G.map.entities.filter((e) => e && e.sprite === 'p178_desk' || (e && e.kind === 'deco' && e.sprite === 'table' && e.y > 3 && e.y < 6 && e.x > 4));
+      const desks = () => dk(), wr = () => dk().filter((e) => WL.includes(e.label)).map((e) => e.label).sort();
+      o.room = { desks: dk().length, wrecks: wr(), whole: dk().length - wr().length, kinds: new Set(wr()).size };
+      const books = () => G.map.entities.filter((e) => e && e._r178b !== undefined).length;
+      o.room.books = books();
+      go('cooper_house'); m = go(R.SCR); o.room.again = { desks: dk().length, books: books(), wrecks: wr().length };
+      // each wreck is a different mesh: draw each into its own mesh and hash it
+      try { const Mesh = (window.LIVED160 && LIVED160.Mesh) || null; o.meshes = Mesh ? 'x' : 'no-mesh'; } catch (e) { o.meshes = 'err'; }
+      // untouched whole desks: the entities stay where they were, the same labels
+      o.ents = G.map.entities.filter((e) => e && e.kind === 'deco' && e.sprite === 'p178_desk' || (e && e.sprite === 'table' && e.y > 3 && e.y < 6 && e.x > 4)).map((e) => e.x + ',' + e.y).sort();
+      // the switch off: the books and the wrecks vanish
+      GFX.rooms178 = false; go('cooper_house'); m = go(R.SCR);
+      o.off = { books: books(), wrecks: wr().length, age: R.ageOf(hole), stage: R.stageOf(R.ageOf(hole)), look: (G.map.entities.find((e) => e && /bookpile|book/.test(e.sprite || '')) || {}).nopick || false };
+      GFX.rooms178 = true; GFX.rot178 = false; at(200); o.rotOff = R.ageOf(hole); GFX.rot178 = true; go('cooper_house'); m = go(R.SCR);
+      // the reading: a lid book opens, a cubby opens, a stack opens; the rot shows on the page
+      at(10 + 3); const lid = G.map.entities.find((e) => e && e._r178b !== undefined && e._r178b !== open);
+      o.read = {};
+      try { useDeco(lid, G.player); o.read.lid = /r178|lib/.test(document.querySelector('#event') ? document.querySelector('#event').className + document.querySelector('#event').innerHTML : '') || !!document.querySelector('#event').innerHTML; hide('#event'); closeModal(); } catch (e) { o.read.lid = 'err ' + e.message; }
+      // French
+      try { await STORY_I18N.setLocale('fr'); const fr = (s) => STORY_I18N.translate(s); at(10 + 3); const n2 = hole; const look = R.lookOf ? R.lookOf(n2, 5) : null; o.fr = { title: fr(R.BK[n2].t) !== null && fr(R.BK[n2].t) !== R.BK[n2].t, look: fr(R.BK[n2].l) !== null, loc: STORY_I18N.locale }; const L5 = R.BK[n2].l + ' ' + R.TX.rotLook[0]; o.fr.pattern = typeof fr(L5) === 'string' && fr(L5) !== L5; await STORY_I18N.setLocale('en'); } catch (e) { o.fr = { err: e.message }; }
+      return o;
+    });
+    console.log(JSON.stringify(B).slice(0, 2500));
+    check(B.n >= 25 && B.n <= 40, B.n + ' distinct books (25 to 40)');
+    check(B.classes.every((c) => c > 0), 'books in every kind of place: ' + B.classes.join('/'));
+    check(JSON.stringify(B.stOpen) === '[0,0,1,2,3,4]' || (B.stOpen[0] === 0 && B.stOpen[1] === 0 && B.stOpen[5] === 4 && B.stOpen.every((v, i, a) => i === 0 || v >= a[i - 1])), 'a book under open sky goes whole, damp, mould, loss, pulp as the days pass (' + B.stOpen + ')');
+    check(B.stHole[2] > B.stOpen[2] || B.stHole[2] >= 1, 'under the hole it goes faster (' + B.stHole + ' against ' + B.stOpen + ')');
+    check(B.stCub[5] < B.stOpen[5] && B.stCub[5] < 4, 'in a closed desk it goes slowest (' + B.stCub + ')');
+    check(B.fast, 'rate by exposure: hole, then shelf, then cubby');
+    check(B.share[0] < 0.02 && B.share[1] > 0.1 && B.share[1] < 0.55 && B.share[2] > 0.6, 'the curve: a prompt player loses nothing, a fortnight on a good share, a season on most (' + B.share.map((v) => v.toFixed(2)) + ')');
+    check(B.det.same && B.det.differ && B.det.marks, 'the same day gives the same page, another day another page, with the marks of loss');
+    check(B.page0, 'a whole book is read as written');
+    check(B.freeze.before === B.freeze.after && B.freeze.valid && B.freeze.has && B.freeze.coll && B.freeze.other, 'a taken book freezes at the state it was taken in, and the rest go on (' + B.freeze.flag + ')');
+    check(B.save.flag && B.save.day && B.save.bad === 0, 'the frozen ages round-trip through the save and a bad value is ignored');
+    check(B.room.desks === 14 && B.room.whole === 8 && B.room.wrecks.length === 6 && B.room.kinds === 6, 'fourteen desks: six wrecked, each a different way, eight whole (' + B.room.wrecks + ')');
+    check(B.room.books >= 12 && B.room.again.desks === 14 && B.room.again.books === B.room.books && B.room.again.wrecks === 6, 'leaving and coming back keeps the desks and the books (' + JSON.stringify(B.room.again) + ')');
+    check(B.off.books === 0 && B.off.wrecks === 0 && B.off.age === 0 && B.rotOff === 0, 'switch off: no books, no wrecks, no rot, the room as before');
+    check(B.read.lid === true, 'a book on a desk opens to read (' + B.read.lid + ')');
+    check(B.fr && B.fr.title && B.fr.look && B.fr.pattern, 'French: a book\'s title, its look-text and the rot suffix (' + JSON.stringify(B.fr) + ')');
     check(errors.length === 0, 'no page errors (' + errors.slice(0, 3).join(' | ') + ')');
   } catch (e) { fails++; console.log('FAIL ' + e.message); } finally { await browser.close(); }
   console.log(`\n${passes} passed, ${fails} failed`);

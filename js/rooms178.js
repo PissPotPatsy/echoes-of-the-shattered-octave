@@ -43,13 +43,25 @@ const ROOMS178 = (function () {
 
   // ---------------------------------------------------------------- the words
   const TX = {
-    desk: S('A sloped desk, an ink-well cut into its top. The rain has been in; the ink has run down the slope.'),
+    desk: S('A sloped desk with an ink-well cut into its top. It looks as though its scribe has only just got up.'),
     third: S('The third desk from the east end, on the north side. Someone sat here for years.'),
     stoveE: S('The east stove, cold. Old ash lies in it, from something burned here long ago. The stoves have not been lit in three years.'),
-    ledger: S('A ledger left open on its desk, swollen with the rain that has come in through the roof. The pages are sodden and starting to stick.'),
-    sheet: S('A sloped desk with a sheet still pinned to it, soaked to pulp. A slate has come down on the lid beside it.'),
-    gash: S('A long gash in the roof, torn open from edge to edge. The wood at its edges is pale where it has only just split.'),
     tarp: S('Oiled canvas, nailed along the wall over the shelves and lashed at the corners. Somebody meant these books kept dry.'),
+    wreck: {
+      flat: S('A desk crushed flat under a fallen rafter, its legs splayed.'),
+      split: S('A desk broken in two down the middle by a beam. The wood at the break is still pale.'),
+      slate: S('A desk with a sheet of roof slate driven through its lid.'),
+      tipped: S('A desk on its side, one leg snapped off and lying beside it.'),
+      endsmash: S('A desk with one end smashed down to the floor and the other still standing.'),
+      wedged: S('A desk shoved out of its place and wedged against the east stove.'),
+    },
+    rotLook: [S('The pages have begun to cockle with the damp.'), S('Mould has bloomed on it, green-grey and black.'), S('Much of the writing has gone: words, and whole lines.'), S('It has rotted to a sodden pulp. Nothing in it can be read.')],
+    cubbyHint: S('Something is wedged in the book-well under the lid.'),
+    take: S('Take it with you.'), putBack: S('Put it back.'), shut: S('Close the book.'), back: S('Back to the books.'), took: S('You take the book.'),
+    leaveBooks: S('Leave the books.'), booksTitle: S('Books'),
+    pulp: S('The pages have fused into one sodden, mouldering block. Nothing in it can be read.'),
+    stackLabel: S('Books pulled down from the shelf and stacked on the floor. Read them.'),
+    stackIntro: [S('The hymnals, pulled down in a stack at the foot of the shelf.'), S('The Synod\'s rulings, kept pinned together and set down in a heap.'), S('The ledgers: skins, fuel, the kitchens and the lending-book.'), S('The scribes\' notes, questions and corrections.')],
     // Tobit Dree's house
     houseName: S('The Lockkeeper\'s House'),
     doorNight: S('The lockkeeper\'s door. A light under it.'),
@@ -68,6 +80,7 @@ const ROOMS178 = (function () {
   // ============================================================ 1. THE SCRIPTORIUM
   const OPEN = 'p178_open', CEILZ = 1.5;   // (no texture of this name: the 3D view draws no ceiling, and the walls rise to ceilZ)
   const DESK_SPRITE = 'p178_desk', PILE_SPRITE = 'p178_pile';
+  const beam3 = R2.beam3;
   const DESK_X = [4.5, 6.0, 7.5, 9.0, 10.5, 12.0, 13.5], DESK_Y = [3.3, 5.6];   // fourteen: seven in each of two rows
   const SABLE = { x: 9.0, y: 3.3 };   // by the second window from the east end (window x 10.5 is the second; the desk nearest it, to the west)
   const WINDOWS_X = [14.5, 10.5, 4.5], WINDOWS_S = [12.4, 10.2, 5.6, 3.4];   // (the south wall keeps clear of the door at 8 and the stoves at 2.2 and 14.8)
@@ -84,6 +97,22 @@ const ROOMS178 = (function () {
   function alias(name, src) { try { if (typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[src] && !Engine.sprites[name]) Engine.sprites[name] = Engine.sprites[src]; } catch (e) { warnOnce('alias', e); } }
   const nearEnt = (m, sprite, x, y) => m.entities.find((e) => e && e.kind === 'deco' && e.sprite === sprite && Math.abs(e.x - x) < 0.1 && Math.abs(e.y - y) < 0.1);
 
+  const SPILL_AT = { '4.5,5.6': [5.0, 6.5], '6,5.6': [6.7, 6.45], '9,5.6': [9.55, 6.5], '10.5,5.6': [10.0, 6.45], '12,5.6': [11.4, 6.5], '13.5,5.6': [12.9, 6.45] };
+  function placeBooks(m, o) {
+    const sprite = typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites.lib_book ? 'lib_book' : PILE_SPRITE;
+    BK.forEach((b, n) => {
+      const w = b.at;
+      if (w[0] === 'lid' || w[0] === 'spill') {
+        const pos = w[0] === 'lid' ? [w[1] - 0.12, w[2] + 0.02] : SPILL_AT[w[1] + ',' + w[2]];
+        o.added.push(m.add({ kind: 'deco', sprite, x: pos[0], y: pos[1], scale: 0.3, yOff: w[0] === 'lid' ? -0.42 : 0, solid: false, radius: 0.17, label: b.l, use: 'r178_read', transient: true, _r178b: n }));
+      } else if (w[0] === 'cubby') {
+        const d = nearEnt(m, DESK_SPRITE, w[1], w[2]);
+        if (d) { o.uses.push([d, d.use]); d.use = 'r178_cubby'; d._r178c = n; }
+      }
+    });
+    for (let k = 0; k < 4; k++) o.added.push(m.add({ kind: 'deco', sprite: PILE_SPRITE, x: STACK_AT[k][0], y: STACK_AT[k][1], scale: 0.32, yOff: 0, solid: false, radius: 0.2, label: TX.stackLabel, use: 'r178_pile', transient: true, _r178pile: k }));
+  }
+
   // the map as it is while the phase is on, and as it was
   function applyScr(m, want) {
     if (!m || m.id !== SCR) return;
@@ -92,21 +121,21 @@ const ROOMS178 = (function () {
       const o = { outdoor: m.outdoor, ceil: m.ceil, ceilZ: m.ceilZ, hadZ: Object.prototype.hasOwnProperty.call(m, 'ceilZ'), fogColor: m.fogColor, fogDist: m.fogDist, ents: [], sprites: [], labels: [], added: [] };
       m.outdoor = true; m.ceil = OPEN; m.ceilZ = CEILZ; m.fogColor = [64, 70, 66]; m.fogDist = 20;
       // the eight desks the library built stay where they are, drawn by this phase; six more go between them
+      o.uses = []; o.nopick = [];
       for (const e of m.entities) {
         if (!e || e.kind !== 'deco') continue;
         if (e.sprite === 'table') { o.sprites.push([e, 'table']); e.sprite = DESK_SPRITE; }
-        else if (e.sprite === 'bookpile') { o.sprites.push([e, 'bookpile']); o.labels.push([e, e.label]); e.sprite = PILE_SPRITE; e.label = TX.ledger; }
+        else if (e.sprite === 'bookpile') { o.sprites.push([e, 'bookpile']); e.sprite = null; e.nopick = true; o.nopick.push(e); }   // (the two piles are gone: the books are the readable ones below)
       }
-      const third = m.entities.find((e) => e && e.sprite === DESK_SPRITE && Math.abs(e.x - 7.5) < 0.1 && Math.abs(e.y - 3.3) < 0.1);
-      if (third) { o.labels.push([third, third.label]); third.label = TX.desk; }
-      const nowThird = m.entities.find((e) => e && e.sprite === DESK_SPRITE && Math.abs(e.x - 10.5) < 0.1 && Math.abs(e.y - 3.3) < 0.1);
-      if (nowThird) { o.labels.push([nowThird, nowThird.label]); nowThird.label = TX.third; }
+      const labelFor = (x, y) => (wreckAt(x, y) ? TX.wreck[wreckAt(x, y)] : Math.abs(x - 10.5) < 0.1 && Math.abs(y - 3.3) < 0.1 ? TX.third : TX.desk);
+      for (const e of m.entities) if (e && e.sprite === DESK_SPRITE) { o.labels.push([e, e.label]); e.label = labelFor(e.x, e.y); }
       for (const e of m.entities) if (e && e.kind === 'deco' && e.sprite === 'hearth' && /duty-scribe lit/.test(String(e.label || ''))) { o.labels.push([e, e.label]); e.label = TX.stoveE; }
       for (const y of DESK_Y) for (const x of DESK_X) {
         if (nearEnt(m, DESK_SPRITE, x, y)) continue;
-        const e = m.add({ kind: 'deco', sprite: DESK_SPRITE, x, y, scale: 0.6, radius: 0.4, solid: true, label: y > 4 && x === 6 ? TX.sheet : TX.desk, transient: true, _r178: 1 });
+        const e = m.add({ kind: 'deco', sprite: DESK_SPRITE, x, y, scale: 0.6, radius: 0.4, solid: true, label: labelFor(x, y), transient: true, _r178: 1 });
         o.added.push(e);
       }
+      try { placeBooks(m, o); } catch (e) { warnOnce('books', e); }
       Object.defineProperty(m, '_r178', { value: o, writable: true, configurable: true, enumerable: false });
     } else if (!want && m._r178) {
       const o = m._r178;
@@ -115,6 +144,8 @@ const ROOMS178 = (function () {
       for (const [e, s] of o.sprites) e.sprite = s;
       for (const [e, l] of o.labels) e.label = l;
       for (const e of o.added) { const i = m.entities.indexOf(e); if (i >= 0) m.entities.splice(i, 1); }
+      for (const [e, u] of (o.uses || [])) { if (u === undefined) delete e.use; else e.use = u; delete e._r178c; }
+      for (const e of (o.nopick || [])) delete e.nopick;
       m._r178 = null;
     }
   }
@@ -131,6 +162,7 @@ const ROOMS178 = (function () {
 
   // a scribe's sloped desk: the lid rises away from the writer (the high edge to the north, to the windows)
   DRAW.sdesk = function (M, p) {
+    if (p.wreck) return wreckDesk(M, p);
     const hl = 0.6, hw = 0.28, x = p.x, y = p.y, lo = 0.46, hi = 0.62, col = WET.wood, lid = WET.lid;
     const zl = (yy) => lo + (hi - lo) * ((y + hw) - yy) / (2 * hw);
     M.quad([x - hl, y + hw, lo], [x + hl, y + hw, lo], [x + hl, y - hw, hi], [x - hl, y - hw, hi], [0, 0.27, 0.96], lid, 0, [[0, 0], [1.2, 0], [1.2, 0.56], [0, 0.56]]);
@@ -167,6 +199,251 @@ const ROOMS178 = (function () {
     bx(-0.015, 0.015, -0.085, 0.085, 0, 0.17, mul(WET.wood, 1.1));                     // the seat, standing on its edge
     for (const b of [-0.06, 0.06]) for (const z of [0.03, 0.14]) bx(0.015, 0.25, b - 0.014, b + 0.014, z - 0.014, z + 0.014, mul(WET.wood, 0.9));   // the legs, level
   }
+  // ---- the desks the roof fell on, each wrecked its own way (the south row: "The beams that had come down ... lay across the desks
+  //      on the south side, black and soft"; which six and how are [PROPOSED]; the seventh south desk, at 7.5, was not hit)
+  const WRECKS = { '4.5,5.6': 'flat', '6,5.6': 'split', '9,5.6': 'slate', '10.5,5.6': 'tipped', '12,5.6': 'endsmash', '13.5,5.6': 'wedged' };
+  const wreckAt = (x, y) => WRECKS[(+x) + ',' + (+y)];
+  function wreckDesk(M, p) {
+    const x = p.x, y = p.y, hl = 0.6, hw = 0.28, col = WET.wood, lid = WET.lid, raf = WET.rafter, pale = WET.bleach, sl = WET.slate;
+    const B = (a, b, w, d, c, mt) => beam3(M, a, b, w, d, c, mt || 0);
+    const leg = (a, b, c) => B(a, b, 0.05, 0.05, c || mul(col, 0.85));
+    const kind = p.wreck;
+    const endsAndLegs = (sides, lo, zl) => { for (const sa of sides) { M.box(x + sa * (hl - 0.02) - 0.015, y - hw, 0.12, x + sa * (hl - 0.02) + 0.015, y + hw, lo - 0.03, mul(col, 0.9), 0); M.box(x + sa * (hl - 0.05) - 0.025, y + hw - 0.05, 0, x + sa * (hl - 0.05) + 0.025, y + hw, lo - 0.035, mul(col, 0.85), 0); M.box(x + sa * (hl - 0.05) - 0.025, y - hw, 0, x + sa * (hl - 0.05) + 0.025, y - hw + 0.05, zl, mul(col, 0.85), 0); } };
+    if (kind === 'flat') {   // crushed flat under a rafter, the legs splayed
+      B([x - hl, y + 0.06, 0.16], [x + hl, y - 0.02, 0.2], 0.54, 0.04, lid);
+      M.box(x - 0.04, y - 0.26, 0.2, x + 0.05, y + 0.3, 0.222, pale, 0);
+      B([x - 0.62, y - 0.18, 0.05], [x - 0.82, y + 0.5, 0.06], 0.3, 0.03, mul(col, 0.9)); B([x + 0.62, y - 0.18, 0.05], [x + 0.9, y + 0.45, 0.06], 0.3, 0.03, mul(col, 0.9));
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) leg([x + sx * 0.5, y + sy * 0.2, 0.04], [x + sx * (sy > 0 ? 0.9 : 0.8), y + sy * 0.62, 0.05]);
+      B([x - 0.35, y + 0.1, 0.09], [x + 0.3, y - 0.06, 0.11], 0.5, 0.025, mul(col, 0.8));
+      B([x + 0.2, y - 1.0, 0.78], [x + 0.12, y + 0.25, 0.27], 0.17, 0.2, raf); B([x + 0.12, y + 0.25, 0.27], [x + 0.05, y + 1.05, 0.12], 0.17, 0.2, raf);
+      B([x + 0.2, y - 1.0, 0.78], [x + 0.22, y - 1.1, 0.8], 0.19, 0.22, pale);
+    } else if (kind === 'split') {   // broken in two down the middle by a beam
+      B([x - hl, y, 0.48], [x - 0.06, y, 0.12], 0.54, 0.04, lid); B([x + hl, y, 0.48], [x + 0.06, y, 0.12], 0.54, 0.04, lid);
+      M.box(x - 0.1, y - 0.27, 0.1, x - 0.04, y + 0.27, 0.17, pale, 0); M.box(x + 0.04, y - 0.27, 0.1, x + 0.1, y + 0.27, 0.17, pale, 0);
+      M.box(x - 0.02, y - 0.2, 0.08, x + 0.02, y + 0.2, 0.24, pale, 0);
+      endsAndLegs([-1, 1], 0.46, 0.44);
+      B([x - 0.45, y, 0.2], [x - 0.04, y, 0.09], 0.5, 0.025, mul(col, 0.8)); B([x + 0.45, y, 0.2], [x + 0.04, y, 0.09], 0.5, 0.025, mul(col, 0.8));
+      B([x - 0.3, y - 1.05, 1.0], [x, y + 0.05, 0.22], 0.17, 0.2, raf); B([x, y + 0.05, 0.22], [x + 0.18, y + 0.95, 0.1], 0.17, 0.2, raf);
+      B([x - 0.3, y - 1.05, 1.0], [x - 0.31, y - 1.13, 1.03], 0.19, 0.22, pale);
+    } else if (kind === 'slate') {   // a sheet of roof-slate driven through the lid; the desk is otherwise whole
+      DRAW.sdesk(M, Object.assign({}, p, { wreck: null, nostuff: true }));
+      B([x - 0.12, y - 0.14, 1.0], [x + 0.16, y + 0.2, 0.4], 0.5, 0.03, sl, 6);
+      for (let i = 0; i < 7; i++) { const t = i / 7 * 6.283, r = 0.17 + 0.08 * hash(i, 5, 178); B([x + 0.02, y + 0.03, 0.6], [x + 0.02 + Math.cos(t) * r, y + 0.03 + Math.sin(t) * r * 0.7, 0.64 + 0.05 * (i % 2)], 0.035, 0.02, pale); }
+      B([x - 0.42, y + 0.05, 0.76], [x - 0.3, y + 0.2, 0.55], 0.3, 0.025, mul(sl, 0.9), 6);
+      M.box(x + 0.3, y - 0.75, 0, x + 0.52, y - 0.62, 0.014, sl, 6); M.box(x - 0.55, y + 0.62, 0, x - 0.3, y + 0.74, 0.012, mul(sl, 1.1), 6); M.box(x + 0.7, y + 0.5, 0, x + 0.84, y + 0.7, 0.012, sl, 6);
+    } else if (kind === 'tipped') {   // on its side, the lid facing the room, one leg snapped off and lying beside it
+      M.box(x - hl, y + 0.3, 0, x + hl, y + 0.34, 0.58, lid, 0);
+      M.box(x - hl + 0.03, y + 0.14, 0.04, x + hl - 0.03, y + 0.17, 0.52, mul(col, 0.8), 0);
+      for (const sa of [-1, 1]) M.box(x + sa * (hl - 0.02) - 0.015, y + 0.0, 0.0, x + sa * (hl - 0.02) + 0.015, y + 0.3, 0.5, mul(col, 0.9), 0);
+      for (const sa of [-1, 1]) for (const z of [0.07, 0.4]) { if (sa > 0 && z > 0.3) { B([x + sa * 0.55, y + 0.3, z], [x + sa * 0.55, y + 0.2, z], 0.05, 0.05, mul(col, 0.85)); B([x + sa * 0.55, y + 0.2, z], [x + sa * 0.56, y + 0.15, z], 0.06, 0.06, pale); continue; } leg([x + sa * 0.55, y + 0.3, z], [x + sa * 0.55, y - 0.25, z]); }
+      B([x + 0.95, y + 0.62, 0.03], [x + 1.28, y + 0.12, 0.03], 0.05, 0.05, mul(col, 0.85)); B([x + 1.28, y + 0.12, 0.03], [x + 1.31, y + 0.07, 0.03], 0.06, 0.06, pale);
+    } else if (kind === 'endsmash') {   // one end smashed down to the floor, the other still standing
+      B([x - hl, y, 0.52], [x, y, 0.55], 0.54, 0.04, lid);
+      endsAndLegs([-1], 0.5, 0.48);
+      B([x - 0.45, y, 0.17], [x - 0.03, y, 0.17], 0.5, 0.025, mul(col, 0.8));
+      B([x, y, 0.5], [x + hl + 0.1, y + 0.1, 0.1], 0.54, 0.04, lid);
+      M.box(x - 0.05, y - 0.27, 0.48, x + 0.04, y + 0.27, 0.57, pale, 0); M.box(x + 0.04, y - 0.2, 0.4, x + 0.1, y + 0.1, 0.5, pale, 0);
+      B([x + hl + 0.05, y - 0.2, 0.05], [x + hl + 0.42, y + 0.4, 0.07], 0.3, 0.03, mul(col, 0.9));
+      leg([x + 0.5, y + 0.2, 0.04], [x + 0.95, y + 0.55, 0.05]); leg([x + 0.5, y - 0.2, 0.04], [x + 0.7, y - 0.35, 0.05]); B([x + 0.7, y - 0.35, 0.05], [x + 0.74, y - 0.38, 0.05], 0.06, 0.06, pale);
+      B([x + 0.5, y - 1.1, 0.8], [x + 0.65, y + 0.3, 0.2], 0.17, 0.2, raf); B([x + 0.5, y - 1.1, 0.8], [x + 0.49, y - 1.2, 0.83], 0.19, 0.22, pale);
+    } else if (kind === 'wedged') {   // shoved off its place, east end up on the stove, a leg gone
+      const cx = x + 0.42, cy = y + 0.32, th = 0.65, c = Math.cos(th), s = Math.sin(th), R = (u, v, z) => [cx + u * c - v * s, cy + u * s + v * c, z];
+      B(R(-hl, 0, 0.3), R(hl, 0, 0.8), 0.54, 0.04, lid);
+      B(R(-hl + 0.1, 0, 0.12), R(hl - 0.1, 0, 0.58), 0.5, 0.025, mul(col, 0.8));
+      for (const v of [-0.22, 0.22]) leg(R(-0.55, v, 0), R(-0.55, v, 0.3));
+      leg(R(0.5, -0.22, 0.05), R(0.5, -0.22, 0.76)); B(R(0.62, 0.22, 0.04), R(0.82, 0.4, 0.05), 0.05, 0.05, mul(col, 0.85)); B(R(0.82, 0.4, 0.05), R(0.86, 0.43, 0.05), 0.06, 0.06, pale);
+      B(R(-hl, -0.2, 0.28), R(-hl - 0.05, 0.28, 0.3), 0.04, 0.2, mul(col, 0.9));
+    }
+  }
+  // what the fall threw about near a wrecked desk: inkhorns, loose fresh pages (the books themselves are the readable ones)
+  function clutter(M, x, y, k) {
+    for (let i = 0; i < 3; i++) { const hx = x + (hash(k, i, 211) - 0.5) * 1.8, hy = y + 0.4 + 0.8 * hash(k, i + 5, 211); M.box(hx - 0.022, hy - 0.022, 0, hx + 0.022, hy + 0.022, 0.055, WET.horn, 2); }
+    for (let i = 0; i < 3; i++) { const px = x + (hash(k, i, 212) - 0.5) * 2.0, py = y + 0.3 + 0.9 * hash(k, i + 7, 212), a = hash(k, i + 3, 213) * 3, c = Math.cos(a) * 0.1, s = Math.sin(a) * 0.14; M.quad([px - c, py - s, 0.004], [px + s, py - c, 0.004], [px + c, py + s, 0.004], [px - s, py + c, 0.004], [0, 0, 1], [0.8, 0.76, 0.64], 1, [[0, 0], [1, 0], [1, 1], [0, 1]]); }
+  }
+  // ============================================================ 3. THE BOOKS ON THE DESKS, AND HOW THEY ROT
+  // The roof came down only days before the player arrives (Book Four, 1244, 1262), so the books nothing fell on are whole: they
+  // are put on the desks and shelves to be read, and then they decay with the game's own days (G.day and G.tod, never the wall
+  // clock; no random numbers: a seeded hash per book and word), faster the more they are open to the weather: under the gash and
+  // in the rain, then on an open desk, then on a shelf under the canvas, then inside a desk. A book you take stops rotting at the
+  // age it had when you took it (G.flags.r178c, "number:tenths-of-a-day,..." validated on read); the day of the breach is kept in
+  // G.flags.r178d (the first day the cutter chase is over, or the first day the room is entered). Everything here is [PROPOSED]:
+  // the books, their places, the rates and the curve. Switches: GFX.rooms178 (all of it) and GFX.rot178 (off: the books stay as they are).
+  const BK = [
+    { t: S("The Hymn of the Eleventh Bell, half copied"), m: S("A copying-book, scribe Cinnabar, 416 SR"), l: S("A copying-book open at a hymn. The last line is unfinished and the pen lies across it."), p: [S("Eleventh bell, and the lamps trimmed. / Eleventh bell, and the doors barred. / Who has not come in has been counted. / Who has been counted is not lost. / Eleventh bell, and the stoves banked low. / Eleventh bell, and the names read through, / and if the reader's voice should fail,"), S("In the margin, small: The Office wants the pitched hand taken out of every copy that goes to the Organum. I have copied this one in the old hand anyway. Let them find it, and let them have to ask what it says.")], at: ["lid", 4.5, 3.3] },
+    { t: S("A Reckoning of Ink for the Month"), m: S("The duty-scribe's ink account, 416 SR"), l: S("A narrow account-book, the columns ruled in red. Ink, gall and vinegar, by the pint."), p: [S("Oak-gall, four pounds, from the Woods' own oaks, which are the only oaks the Office has not yet counted. Copperas, one pound. Gum, half a pound. Rain-water, the whole of the butt by the east door. Vinegar for the desks: three pints, to be used on the last day of the month and not before, whatever the clerks say about the smell."), S("Brought forward from last month: nothing. Carried to next month: nothing. Somebody has written under the total, in a hand that is not the duty-scribe's: Who is going to make it, after us?")], at: ["lid", 6.0, 3.3] },
+    { t: S("Register of Skins, Received and Sent"), m: S("The vellum-ledger, 415 to 416 SR"), l: S("A tall ledger, bound in calf, ruled by hand. Skins received on the left, skins sent on the right."), p: [S("Received, spring 415: forty skins, calf, from the tannery at Whisper-Grove, good, with two flayed through. Received, summer: thirty-eight, calf. Received, Harvestmonth: none. The tannery has no more to send, or has been told not to."), S("Sent, to the Organum, by order of the Office of the Catalogue: the whole of the north press, the whole of the south press, every register older than three hundred years. Four hundred and twelve skins' worth, in sixty-one crates. The Registrar's receipt is pinned here. It says only: Received. It does not say what.")], at: ["lid", 7.5, 3.3] },
+    { t: S("A Page of the Cleaning-Roll"), m: S("The scriptorium's cleaning-roll, 416 SR"), l: S("A single stiff sheet in a frame, ruled in columns. Names down one side and a month across the top."), p: [S("Desks to be cleaned with vinegar on the last day of every month, each scribe her own desk and the desk beside it for her penance, if she has one. Floor, by the novices. Stoves, by the duty-scribe, ash to the compost, never to the floor. Windows, by whoever is tallest."), S("The last column is the month of Harvestmonth, 416. Every name has a tick but one, and under that one someone has written, in a very steady hand: Left in order of rank, and tidily. The desks were done. I did mine twice.")], at: ["lid", 9.0, 3.3] },
+    { t: S("Synod Ruling Thirty-One: On the Transfer of Registers"), m: S("A printed ruling of the Iron Synod, 416 SR"), l: S("A printed sheet, folded in three and sealed with the Synod's iron wheel. Somebody has underlined most of it."), p: [S("The Synod, considering that registers kept outside the Office's own custody are registers kept at the Office's risk, and considering that the House of the Silent Veil has kept such registers for eleven hundred years without once being asked to account for them, rules that all registers in the House's keeping are transferred to the Organum for safe-keeping, to be consulted by application, and that the House's scribes are thereafter at the Office's disposal."), S("Underlined: safe-keeping. In the margin, in the Rule's own words: Do not comfort yourself. Below, in another hand: She is right. It is not safe-keeping. It is a cellar.")], at: ["lid", 12.0, 3.3] },
+    { t: S("The Stove-Book"), m: S("Kept by whoever lit the east stove, 414 to 416 SR"), l: S("A small greasy book, tied shut with a lace. Each page is a day and each day is a line."), p: [S("Second bell. Lit the east stove, split kindling, six logs of hornbeam. The vellum cold to the touch until the third bell. Ink thick. Two novices late, forgiven. The stove draws well when the wind is in the north."), S("Second bell. Lit the east stove. No kindling left; used the Synod's circular on the Standing Law, which I judged its best use. Second bell. Lit the stove. Second bell. Lit the stove. Last page: Second bell. I lit it. It is the last time I will. It drew very well.")], at: ["lid", 13.5, 3.3] },
+    { t: S("The Standing Law, with a Clerk's Notes"), m: S("A bound extract, the Office's copy, with pencil"), l: S("A thin bound extract of the Standing Law. The margins are crowded with small, tidy, disapproving pencil."), p: [S("Article nine: A record is a record only when the Office holds it. (Pencil: Then the House's eleven hundred years are not records. They are what, rumour?) Article twelve: No person shall write the names of the dead without licence. (Pencil: Then we have been unlicensed since the first age. We shall endeavour to continue.)"), S("Article twenty: Wherever the text is silent, the Office is silent. Last note, on the back board, pressed so hard the pencil has gone through: The text is not silent. It is gagged. Somebody should write that down. Somebody should always write that down.")], at: ["lid", 7.5, 5.6] },
+    { t: S("A Letter, Not Sent"), m: S("Found under the lid of a desk, 416 SR"), l: S("A folded letter, wedged in the book-well under the lid. It is addressed, and has never been sealed."), p: [S("Dear Hanne, they say you can see the Veil-house's lights from the Woods' edge on a clear night, which I do not believe, because we have never lit more than two. I am writing to say I am well. I am writing to say the bread is poor. I am writing to say the Office has asked us to be tidy about leaving, and I have never been tidier in my life."), S("I have copied your name into the register of the living, which the Rule does not forbid. It is the only list in the House that is not full. If you come to the Woods, come by the east door. We always leave it on the latch.")], at: ["cubby", 6.0, 3.3] },
+    { t: S("The Little Office of the Hours"), m: S("A scribe's own copy, much thumbed"), l: S("A small prayer-book, worn at one corner and soft with handling. It was kept where the hand falls first."), p: [S("At the first bell, before you open your eyes: I am here. At the second bell, before you light the stove: I am here. At the third bell, before you touch the pen: what I write will be what happened. At the fourth bell, before you eat: and whom it happened to. At the sixth, in the afternoon, when the light goes thin: and I will not comfort myself."), S("The margins are full of ticks, one for each day, years of them, in two kinds of ink. On the last page, in a different pencil, small: I am still here.")], at: ["cubby", 10.5, 3.3] },
+    { t: S("A List of the House's Complaints"), m: S("In the hand of the scribe styled Woad, 415 SR"), l: S("A single sheet, closely written, headed with a number that has been scratched out and written again, larger."), p: [S("One. The stoves are lit at the second bell and by the fifth the ink has thickened. Two. The Office's inspectors do not wipe their feet. Three. The tannery's skins are thinner every year and the Office's price is the same. Four. We were asked to write what happened and we were asked to stop. We cannot do both."), S("Five, in a different ink, added later: We have decided to write it down anyway and to leave it where we are certain it will not be read, so that it will exist.")], at: ["cubby", 12.0, 3.3] },
+    { t: S("A Receipt-Book of Small Remedies"), m: S("Kept in a desk by the south wall, 410 to 416 SR"), l: S("A narrow notebook of receipts, the pages stained by what was made from them."), p: [S("For cold hands at the desk: wool mittens with the fingers cut off, and a hot stone in the lap. For ink that will not flow: a pinch of salt and patience. For the cough that comes to every scribe in the third winter: honey and thyme, and a window opened for an hour on the south side, where the wind is kind."), S("For the grief that has no cure: copy out one name, slowly, in the best hand you have. It does not help. It is not meant to. But it is a thing to do with the hands.")], at: ["cubby", 7.5, 5.6] },
+    { t: S("Hymnal of the Hours, First Part: Lauds and the Stove"), m: S("Copied fair, the House's own notation, 398 SR"), l: S("A thick hymnal in the House's pitched hand, the notes cut like small wedges."), p: [S("For the second bell, while the stove is lit: / A small fire for a cold room, / A small light for a long page, / A small voice for a large silence, / And the three together are a House."), S("A note at the foot, in a later hand: Sung flat on purpose in the third line. The first scribe who sang it right was dismissed for pride.")], at: ["shelf", 0] },
+    { t: S("Hymnal of the Hours, Second Part: Vespers and the Names"), m: S("Copied fair, 398 SR, with later additions"), l: S("The second volume of the hymnal. The Vespers pages are the most worn."), p: [S("When the light goes, we read. Not to remember. To be the place where it is kept. A name is a door left on the latch, and we are the latch, and we are tired, and we hold. The hymn is only the reading with a tune on it, so that the youngest and the oldest can carry it between them over the long names."), S("On the flyleaf, a tally of the years this volume has been sung from, in fives. The last mark has been added with a different pen, shakily: and one more.")], at: ["shelf", 0] },
+    { t: S("Hymnal of the Seasons: Harvestmonth"), m: S("Seasonal copy, 404 SR"), l: S("A slim volume with a sheaf of corn pressed flat between the pages, long since gone to dust."), p: [S("The apples are in and the cellar is full. The Woods are red and the pool is still. Sing the long notes now, for the days are short, and there will be time. Harvestmonth is the month of counting: what the year gave, what the year took, and which names are to be entered before the frost.")], at: ["shelf", 0] },
+    { t: S("The Hymn for the Names, in Four Voices"), m: S("The House's oldest surviving setting, copied 380 SR"), l: S("A heavy sheet-book, the staves ruled in four colours of ink, one for each voice."), p: [S("The first voice carries the name. The second carries the age. The third carries the trade, and the fourth the last thing said, if it was heard. Sung together, one name takes the length of a breath. A hundred names take a morning. The House has never sung all of them. It was not built to finish; it was built to continue.")], at: ["shelf", 0] },
+    { t: S("Synod Ruling Twelve: On the Licensing of Copyists"), m: S("A printed ruling of the Iron Synod, 412 SR"), l: S("A printed ruling, the first of three the House kept pinned together."), p: [S("All persons who copy for hire or for the keeping of any record shall hold the Office's licence. The licence shall be renewed every year at the Organum, in person, on the Office's calendar. Houses of long standing shall be exempt from the fee but not the form.")], at: ["shelf", 1] },
+    { t: S("Synod Ruling Nineteen: On the Burning of Duplicate Material"), m: S("A printed ruling of the Iron Synod, 414 SR"), l: S("The second ruling. The margin has a ruled line, ink and pencil, down the whole of its length."), p: [S("Where a record is held in more than one copy, the surplus copies shall be destroyed, the Office retaining the principal. Surplus shall include any copy made without the Office's licence, any copy held in a place the Office has not inspected, and any copy a person might reasonably be expected to remember."), S("Pencil, next to the last clause, very small: Which means anyone who has read it.")], at: ["shelf", 1] },
+    { t: S("Synod Ruling Twenty-Seven: On Fuel and Light in the Houses"), m: S("A printed ruling of the Iron Synod, 415 SR"), l: S("A dull ruling, much less underlined than the others. It was a ruling nobody thought important."), p: [S("Houses in receipt of the Office's allowance shall burn no more than six logs a day in any one stove, nor more than two candles in any one room. Allowances shall be reviewed at the quarter, and reduced in houses that have not demonstrated need."), S("Under it, one line, in the duty-scribe's hand: Six logs. I counted. It is not enough for a room this size. I lit seven.")], at: ["shelf", 1] },
+    { t: S("The Office's Letter of Absorption"), m: S("A fair copy kept by the House, 416 SR"), l: S("A fair copy of a letter on the Office's grey paper. The House kept it, the way you keep a splinter you cannot pull."), p: [S("The Office of the Catalogue has the honour to inform the House of the Silent Veil that, in the interest of efficiency and of the permanent safety of the record, the House is hereby absorbed into the Office's holdings, with effect from the first of Harvestmonth. The House's scribes will be reassigned. The House's building is no longer required."), S("Signed, for the Registrar-General: a clerk. His name is not legible. Under it, the House's reply, in full: We have received your letter. It will be kept.")], at: ["shelf", 1] },
+    { t: S("Ledger of Skins Received, 413"), m: S("The vellum-ledger of the year 413 SR"), l: S("A ledger of a good year, the columns full, the hand easy. Nothing in it is in a hurry."), p: [S("Forty skins in the spring, forty in the summer, forty-two in the autumn, the extra two a gift from the tanner's wife with a note: for the little ones, for practice. Calf for the Rule's copies, kid for the hymnals, sheep for the day-books. Paid in full each quarter; no complaint on either side.")], at: ["shelf", 2] },
+    { t: S("The Fuel-Book of the East Stove"), m: S("Kept by the duty-scribe, 412 to 416 SR"), l: S("A fuel ledger, the tallies in fives. The columns are all the same until the last page."), p: [S("Hornbeam, forty loads. Beech, twelve. Oak, none; oak is for the beams, not the fire, and the House has never burned its own roof. A load is what two novices can carry on a pole between them, for which the novices are paid in extra bread."), S("The last page: Loads for the year 416: eleven. Loads remaining: all. The woodshed is full. The woodshed will be full.")], at: ["shelf", 2] },
+    { t: S("The Kitchen's Day-Book"), m: S("The kitchens below the scriptorium, 415 SR"), l: S("A greasy day-book of the kitchens, smelling faintly of onions even now."), p: [S("Bread, forty loaves a day, thirty-one on Rootday when the baker is ill. Soup, in the big pot. Cheese when the dairy-woman remembers. Beer, small, for the novices; strong, for the scribes who have copied more than three hundred lines. The smell comes up through the floor of the scriptorium every morning, and the novices say that is the best part of the work.")], at: ["shelf", 2] },
+    { t: S("The Register of Copies Lent"), m: S("The lending-book, 406 to 416 SR"), l: S("A lending-book: who borrowed what, from whom, and whether it came back."), p: [S("A copy of the Rule, to the schoolmaster at Whisper-Grove: returned. A hymnal, to a cantor passing through from the Reach: returned, with a pressed flower in it, which we kept. The Almanack of 399, to a farmer: returned, with a thumbprint. The register of the burials of the Mausoleum, to the Office, for inspection, 416: not returned. Not returned. Not returned.")], at: ["shelf", 2] },
+    { t: S("The Rule of the House, with the Marginal Notes of Four Hands"), m: S("A copy of the Rule, annotated over sixty years"), l: S("A copy of the Rule, so crowded with marginal notes that the printed text is a skeleton for them."), p: [S("Beside the first rule, in brown ink: Everything else is only this, explained. Beside the second, in black: And what it means is that someone is going to read it who has never met them. Beside the third, in pencil, pressed deep: I have tried. I have tried every day for thirty years. I have comforted myself every single time.")], at: ["shelf", 3] },
+    { t: S("Questions of Novices, with the Answers Given"), m: S("Kept for the teaching of the youngest, 400 SR"), l: S("A battered primer in question and answer, made to be read aloud by a tired teacher."), p: [S("Why must the ink be black? Because the page is white and the eye must find it in a poor light. Why must the hand be level? Because a crooked line is hard to forgive and harder to forget. Why do we keep the names of those we never met? Because someone must, and we are here."), S("In the margin, in a small round hand: What if nobody comes? Underneath, in an older hand: Then we have kept it for nobody, which is the hardest and the truest way.")], at: ["shelf", 3] },
+    { t: S("A List of Corrections, Fourth Quarter"), m: S("Kept by the scribe styled Woad, 413 SR"), l: S("A list of mistakes found in the House's copies: each line a small apology."), p: [S("Hymnal, p. 14: a flat for a natural, three times. Register of the living, p. 90: a woman entered under her mother's name; the daughter is not dead, and must be moved. Day-book, p. 212: the duty-scribe has written the stove lit when it was the lamp. A single error in a thousand lines is a good record; the House is not satisfied with it.")], at: ["shelf", 3] },
+    { t: S("Draft of a Petition to the Registrar-General"), m: S("Thrown from a desk by the fall, 416 SR"), l: S("A sheaf of pages flung from a crushed desk. The top page is a draft, crossed out and begun again."), p: [S("To Registrar-General Quist, with respect: We ask only that the registers be kept together and in the order in which we have kept them, since the order is itself a record. We ask only that the scribes be allowed to visit them. We ask only that they not be burned."), S("Crossed out, all of it, and under it, in a harder hand: We ask nothing. They will do as they have decided. Write what happened.")], at: ["spill", 4.5, 5.6] },
+    { t: S("An Account of the Last Night in the House"), m: S("By a scribe who did not give her name, 416 SR"), l: S("A few loose pages, flung out when the desk split. The writing is rapid and not very neat."), p: [S("The last night in the House. We sat up. Nobody wanted to be the first to say that it was the last. At the second bell somebody lit the east stove from habit and somebody else laughed and then did not laugh. We read the names, all of them, the whole night, in four voices and then three and then two. By morning one of us was reading alone and we let her."), S("We left in order of rank, and tidily. I do not know what I expected to feel when I put down the pen. It was only a pen. It had taken thirty-one years to become something else.")], at: ["spill", 6.0, 5.6] },
+    { t: S("A Hymnal, with a Boot-Print"), m: S("The hymn of the Eleventh Bell, a fair copy"), l: S("A hymnal lying face-down in the wreck, a clean boot-print across its open page."), p: [S("Eleventh bell, and the lamps trimmed. Eleventh bell, and the doors barred. Who has not come in has been counted. Who has been counted is not lost."), S("Whoever copied this did not know the second verse, or has not been shown it. The page ends, and the pen has been laid down on the empty space beneath, as though it were still intended to be finished.")], at: ["spill", 9.0, 5.6] },
+    { t: S("A Scribe's Commonplace Book, Splintered"), m: S("The sayings of a scribe, thrown from a tilted desk"), l: S("A commonplace book thrown clear of a desk that has fallen on its side. It has lost its cover to a splinter."), p: [S("The pen is not a weapon. It is a drill. We go down by it, into what happened, slowly, through the layers of what was said about it, until we reach something that was not said and was not meant to be said and is true. That is all the craft there is. The rest is vinegar and patience.")], at: ["spill", 10.5, 5.6] },
+    { t: S("A Fair Copy of the Eleventh-Bell Rule"), m: S("A half of a copy, from a desk with its end smashed"), l: S("The half of a copy: a book torn along its spine when the desk-end was driven down, the pages fanned across the floor."), p: [S("Eleventh bell. The doors are to be barred, the stove banked, the lamps put out by the last one in. The duty-scribe shall walk the long room once with a candle and say the names of the desks aloud, each by its place and each by whoever last sat there, so that nothing in the room is left unaccounted for in the night.")], at: ["spill", 12.0, 5.6] },
+    { t: S("A Desk-Calendar, Counting Down"), m: S("A scribe's private calendar, 416 SR"), l: S("A narrow calendar caught under a desk that has been shoved against the stove. The days are crossed off, and then the crossing-off stops."), p: [S("Seven days. Six. Five. (A neat line through each.) Four, three. Two. One. The last cross is very small and very carefully made, and beneath it: I have decided to count it as a day I lived in the House, and not as the day I left.")], at: ["spill", 13.5, 5.6] }
+  ];
+  const BKI = 'r178b_';
+  const rotOn = () => { try { return on() && (typeof GFX === 'undefined' || GFX.rot178 !== false); } catch (e) { return false; } };
+  const flagsOf = () => (hasG() ? G.flags : null);
+  const MARKS_W = [S('[illegible]'), S('[...]'), S('[eaten away]'), S('[stained]')];
+  const MARKS_L = [S('[the rest of the line is lost]'), S('[a line gone to the damp]'), S('[the ink has run here]')];
+  const RATE = { hole: 2.0, open: 1.0, shelfT: 0.6, shelfW: 0.35, cubby: 0.25, spill: 2.2 };   // days of rot per day, by exposure
+  const STAGES = [0, 1.5, 4, 7, 60];   // whole, damp, mould, loss of the text, pulp (in days of rot)
+  const stageOf = (a) => (a < STAGES[1] ? 0 : a < STAGES[2] ? 1 : a < STAGES[3] ? 2 : a < STAGES[4] ? 3 : 4);
+  const lossOf = (a) => (a < STAGES[3] ? 0 : Math.min(1, Math.pow((a - STAGES[3]) / (STAGES[4] - STAGES[3]), 0.8)));
+  // the day of the breach
+  function breachDay(note) {
+    const f = flagsOf(); if (!f) return null;
+    let d = f.r178d;
+    if (!(typeof d === 'number' && Number.isInteger(d) && d >= 0 && d < 100000)) { if (!note) return null; d = G.day | 0; f.r178d = d; }
+    return d;
+  }
+  function noteBreach() {
+    const f = flagsOf(); if (!f || f.r178d !== undefined) return;
+    if ((Number(f.c68) | 0) >= 1 || f.part4) breachDay(true);
+  }
+  const daysSince = () => { const d = breachDay(false); if (d == null || !hasG()) return 0; return Math.max(0, (G.day * 24 + G.tod * 24 - d * 24) / 24); };
+  const FZ_RE = /^\d{1,2}:\d{1,5}(,\d{1,2}:\d{1,5})*$/;
+  function frozenMap() {
+    const f = flagsOf(), s = f && f.r178c, o = Object.create(null);
+    if (typeof s !== 'string' || !FZ_RE.test(s)) return o;
+    for (const kv of s.split(',')) { const [n, t] = kv.split(':').map(Number); if (n < BK.length) o[n] = t / 10; }
+    return o;
+  }
+  function freezeBook(n, a) {
+    const f = flagsOf(); if (!f) return;
+    const o = frozenMap(); o[n] = Math.max(0, Math.min(9999, a));
+    f.r178c = Object.keys(o).map(Number).sort((x, y) => x - y).map((k) => k + ':' + Math.round(o[k] * 10)).join(',');
+  }
+  const collected = (n) => frozenMap()[n] !== undefined;
+  // where a book is, and so how fast it goes: the gash runs across the middle of the roof
+  const SHELF_AT = [[1.5, 1.3], [6.5, 1.3], [11.5, 1.3], [1.3, 2.5]], STACK_AT = [[1.75, 2.1], [6.5, 2.15], [11.5, 2.15], [2.1, 3.15]];
+  const GASH = [5.0, 13.0];   // [PROPOSED] where the roof is open, along the room
+  function classOf(b) {
+    const w = b.at, x = w[0] === 'shelf' ? SHELF_AT[w[1]][0] : w[1], inGash = x > GASH[0] && x < GASH[1];
+    if (w[0] === 'spill') return 'spill';
+    if (w[0] === 'cubby') return 'cubby';
+    if (w[0] === 'shelf') return inGash ? 'shelfT' : 'shelfW';
+    return inGash ? 'hole' : 'open';
+  }
+  // the age of a book in days of rot: frozen when it was taken, else the days since the breach by its exposure
+  function ageOf(n) {
+    if (!rotOn()) return 0;
+    const z = frozenMap()[n]; if (z !== undefined) return z;
+    return daysSince() * RATE[classOf(BK[n])];
+  }
+  // the page, as the damp leaves it: words, then lines, go; decided by a seeded hash so the same age gives the same page
+  function degrade(text, n, pi, L) {
+    if (L <= 0) return text;
+    const lines = text.split(' / ');
+    return lines.map((ln, li) => {
+      const chunks = ln.split(/(?<=[.!?:;])\s+/);
+      const out = chunks.map((c, ci) => {
+        const key = pi * 53 + li * 11 + ci;
+        if (L > 0.3 && hash(n, key, 31) < (L - 0.3) * 1.35) return trL(MARKS_L[Math.floor(hash(n, key, 37) * MARKS_L.length) % MARKS_L.length]);
+        const ws = c.split(' '), res = []; let run = false;
+        ws.forEach((w, wi) => {
+          if (hash(n * 7 + 1, key * 29 + wi, 41) < L * 0.8) { if (!run) { res.push(trL(MARKS_W[Math.floor(hash(n, key * 29 + wi, 43) * MARKS_W.length) % MARKS_W.length])); run = true; } } else { res.push(w); run = false; }
+        });
+        return res.join(' ');
+      });
+      return out.join(' ');
+    }).join(' / ');
+  }
+  function trL(s) { try { if (typeof STORY_I18N !== 'undefined' && STORY_I18N.locale && STORY_I18N.locale !== 'en') { const r = STORY_I18N.translate(s); if (typeof r === 'string') return r; } } catch (e) { /* English */ } return s; }
+  // the look of a page: stains and mould as backgrounds on its paragraphs (no images, nothing per frame)
+  function paraStyle(n, pi, a) {
+    const st = stageOf(a), L = lossOf(a), bg = [];
+    if (st >= 1) for (let k = 0; k < 1 + st; k++) {
+      const x = 6 + 88 * hash(n * 3 + pi, k, 51), y = 10 + 80 * hash(n * 3 + pi, k, 52), r = 28 + 40 * hash(n * 3 + pi, k, 53);
+      bg.push('radial-gradient(ellipse ' + r.toFixed(0) + '% ' + (r * 0.7).toFixed(0) + '% at ' + x.toFixed(0) + '% ' + y.toFixed(0) + '%,rgba(112,76,34,' + (0.08 + 0.05 * st).toFixed(2) + '),transparent 72%)');
+    }
+    if (st >= 2) {
+      const cnt = Math.min(16, 2 + Math.floor(a * 0.6));
+      for (let k = 0; k < cnt; k++) {
+        const x = 4 + 92 * hash(n * 5 + pi, k, 54), y = 6 + 88 * hash(n * 5 + pi, k, 55), r = 2 + 6 * hash(n * 5 + pi, k, 56), c = k % 3 ? 'rgba(84,104,78,.62)' : 'rgba(16,16,14,.72)';
+        bg.push('radial-gradient(circle at ' + x.toFixed(0) + '% ' + y.toFixed(0) + '%,' + c + ' 0,' + c + ' ' + r.toFixed(1) + 'px,transparent ' + (r + 2).toFixed(1) + 'px)');
+      }
+    }
+    let css = '';
+    if (bg.length) css += 'background-image:' + bg.join(',') + ';';
+    if (st >= 1) css += 'transform:rotate(' + ((hash(n, pi, 61) - 0.5) * 0.9).toFixed(2) + 'deg);';
+    if (L > 0) css += 'opacity:' + (1 - 0.35 * L).toFixed(2) + ';';
+    return css;
+  }
+  const esc = (t) => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  function pageHtml(n, a) {
+    const b = BK[n], st = stageOf(a), L = lossOf(a);
+    let paras = st >= 4 ? [trL(TX.pulp)] : b.p.map((s, pi) => degrade(trL(s), n, pi, L));
+    return '<p class="lib-meta"><i><span>' + esc(trL(b.m)) + '</span></i></p>' + paras.map((s, pi) => '<p' + (rotOn() ? ' style="' + paraStyle(n, pi, a) + '"' : '') + '>' + s.split(' / ').map(esc).join('<br>') + '</p>').join('');
+  }
+  function lookOf(n, a) {
+    const b = BK[n], st = stageOf(a);
+    return st === 0 ? b.l : b.l + ' ' + TX.rotLook[st - 1];
+  }
+  function showBook(n, ctx) {
+    ctx = ctx || {};
+    const b = BK[n], a = ageOf(n), st = stageOf(a), choices = [];
+    if (!ctx.pack && !collected(n) && st < 4) choices.push({ t: TX.take, f: () => takeBook(n, ctx.ent) });
+    choices.push(ctx.back ? { t: TX.back, f: ctx.back } : { t: ctx.pack ? TX.shut : TX.putBack, f: null });
+    try { if (typeof closeModal === 'function') closeModal(); } catch (e) { /* none */ }
+    showEvent(b.t, pageHtml(n, a), choices);
+    return true;
+  }
+  function takeBook(n, ent) {
+    try {
+      freezeBook(n, ageOf(n));
+      if (typeof G.give === 'function') G.give(BKI + n);
+      if (typeof msg === 'function') msg(TX.took, 'good', 3000);
+      if (ent && G.map && Array.isArray(G.map.entities)) { const i = G.map.entities.indexOf(ent); if (i >= 0 && ent.transient) G.map.entities.splice(i, 1); else if (ent) { ent.sprite = null; ent.nopick = true; ent.use = undefined; } }
+      if (G.map && G.map._l160) L6.refresh();
+    } catch (e) { warnOnce('take', e); }
+    try { if (typeof closeModal === 'function') closeModal(); } catch (e) { /* none */ }
+  }
+  function stackMenu(k) {
+    const list = BK.map((b, n) => [b, n]).filter(([b, n]) => b.at[0] === 'shelf' && b.at[1] === k && !collected(n));
+    if (!list.length) return;
+    const choices = list.map(([b, n]) => ({ t: b.t, f: () => showBook(n, { back: () => stackMenu(k) }) }));
+    choices.push({ t: TX.leaveBooks, f: null });
+    showEvent(TX.booksTitle, '<p>' + esc(trL(TX.stackIntro[k])) + '</p>', choices);
+  }
+  // 3D: a closed book lying flat, by its stage of rot
+  const COVERS = [[0.38, 0.14, 0.12], [0.18, 0.3, 0.22], [0.3, 0.2, 0.12], [0.16, 0.2, 0.32], [0.5, 0.38, 0.14], [0.12, 0.11, 0.1], [0.3, 0.14, 0.26], [0.3, 0.3, 0.3]];
+  DRAW.sbook = function (M, p) {
+    const n = p.n, st = p.st, c = mul(COVERS[(n * 5 + 3) % COVERS.length], 1 - 0.1 * st), L = 0.22, W = 0.155, th = 0.03, yaw = p.yaw || 0, cx = Math.cos(yaw), sy = Math.sin(yaw);
+    const at = (u, v, z) => [p.x + cx * u - sy * v, p.y + sy * u + cx * v, z];
+    const slab = (len, w, z0, z1, col) => beam3(M, at(-len / 2, 0, (z0 + z1) / 2), at(len / 2, 0, (z0 + z1) / 2), w, z1 - z0, col, 1);
+    const z = p.z;
+    if (st >= 4) { slab(0.2, 0.15, z, z + 0.022, [0.3, 0.3, 0.26]); }
+    else {
+      slab(L, W, z, z + 0.008, c); slab(L - 0.012, W - 0.012, z + 0.008, z + 0.022, mul([0.82, 0.76, 0.62], 1 - 0.12 * st)); slab(L, W, z + 0.022, z + 0.03, c);
+      beam3(M, at(L / 2 - 0.01, -0.03, z + 0.032), at(L / 2 + 0.03, -0.03, z + 0.032), 0.012, 0.004, [0.7, 0.55, 0.2], 1);   // a ribbon
+    }
+    const top = z + (st >= 4 ? 0.024 : 0.032);
+    if (st >= 1) { const u = -0.07 + 0.1 * hash(n, 71, 178), v = -0.04 + 0.06 * hash(n, 72, 178); M.quad(at(u - 0.05, v - 0.03, top), at(u + 0.05, v - 0.03, top), at(u + 0.05, v + 0.03, top), at(u - 0.05, v + 0.03, top), [0, 0, 1], [0.12, 0.1, 0.07], 7, [[0, 0], [1, 0], [1, 1], [0, 1]]); }
+    if (st >= 2) for (let k = 0; k < Math.min(12, 3 + st * 2); k++) { const u = (hash(n, 80 + k, 178) - 0.5) * (L - 0.03), v = (hash(n, 100 + k, 178) - 0.5) * (W - 0.03), s = 0.006 + 0.012 * hash(n, 120 + k, 178), col = k % 3 ? [0.33, 0.4, 0.31] : [0.06, 0.06, 0.05]; M.quad(at(u - s, v - s, top + 0.001), at(u + s, v - s, top + 0.001), at(u + s, v + s, top + 0.001), at(u - s, v + s, top + 0.001), [0, 0, 1], col, 7, [[0, 0], [1, 0], [1, 1], [0, 1]]); }
+  };
+
   // the roof as the Kestrel left it a few days ago (Book Four, 1240-1262: "The roof was gone. The Kestrel had come down through it
   // in Harvestmonth ... The beams had been rotten for years before that"; "The beams that had come down ... lay across the desks on
   // the south side, black and soft"): old black rafters and a few boards and slates at either end, a long torn gash between them,
@@ -230,12 +507,6 @@ const ROOMS178 = (function () {
       M.quad([x - w, y, z], [x - w * 0.9, y + dy * 1.3, z - L * 0.8], [x + w * 0.6, y + dy, z - L], [x + w, y, z], [0, s ? 1 : -1, 0], mul(WET.canvas, 0.6), 1, [[0, 0], [1, 0], [1, 1], [0, 1]]);
       if (i % 2 === 0) M.box(x + w * 0.3 - 0.008, y - 0.008, z - L - 0.5, x + w * 0.3 + 0.008, y + 0.008, z, WET.tar, 1);   // a tarred line
     });
-    // the beams that came down across the south row of desks (y 5.6, lid about 0.6): black and soft, split pale at the ends
-    [[5.7, 0.25], [9.2, -0.3], [12.7, 0.2]].forEach(([x, sk], i) => {
-      beam(M, P(x, b1 + 0.35, 0.14), P(x + sk, b1 - 2.5, 0.78), 0.17, 0.2, mul(WET.rafter, 0.9), 0);
-      beam(M, P(x + sk, b1 - 2.5, 0.78), P(x + sk + 0.02, b1 - 2.7, 0.8), 0.12, 0.15, WET.bleach, 0);
-      beam(M, P(x + 0.4, b1 + 0.3, 0.1), P(x + 0.55 + sk, b1 - 1.5, 0.64), 0.07, 0.09, mul(WET.rafter, 1.1), 0);   // a rafter lying with it
-    });
   }
   // slates, a few fresh leaves, and the wet where the rain comes through the gash
   function litter(m, M, g, wins) {
@@ -248,7 +519,6 @@ const ROOMS178 = (function () {
       const w = 0.05 + 0.08 * hash(i, 3, seed), d = 0.04 + 0.06 * hash(i, 4, seed);
       M.box(x - w, y - d, 0, x + w, y + d, 0.012 + 0.014 * hash(i, 6, seed), hash(i, 5, seed) < 0.3 ? WET.plaster : WET.slate, 6);
     }
-    for (const [sx, sy, sk] of [[6.2, 5.55, 1], [9.5, 5.7, 2], [12.5, 5.5, 3], [10.7, 5.75, 4], [4.4, 5.6, 5]]) M.box(sx - 0.1, sy - 0.07, 0.57 + 0.05 * (sk % 2), sx + 0.1, sy + 0.07, 0.585 + 0.05 * (sk % 2), WET.slate, 6);
     // a few fresh autumn leaves, blown in with the rain
     for (let i = 0; i < 26; i++) {
       const x = g0 - 1 + (g1 - g0 + 2) * hash(i, 11, seed + 1), y = b0 + 0.3 + (b1 - b0 - 0.6) * hash(i, 12, seed + 1);
@@ -299,23 +569,43 @@ const ROOMS178 = (function () {
     const g = R2.geom(m); if (!g) return;
     // everything this room has so far is wet: darker and a little cool (glass and fire as they were)
     for (let i = 0; i < M.a.length; i += 12) { const mt = M.a[i + 9]; if (mt === 3 || mt === 8 || mt >= 9) continue; M.a[i + 6] *= 0.86; M.a[i + 7] *= 0.88; M.a[i + 8] *= 0.86; }
+    // both stoves are cold: the ember strip lived160 draws in a hearth goes to ash, and ash lies in the east stove
+    const hs = (all || []).filter((p) => p && p.t === 'hearth');
+    for (let i = 0; i < M.a.length; i += 12) if (M.a[i + 9] === 3 && M.a[i + 6] > 0.7 && hs.some((p) => Math.hypot(M.a[i] - p.x, M.a[i + 1] - p.y) < 1.2)) { M.a[i + 6] = WET.ash[0] * 0.6; M.a[i + 7] = WET.ash[1] * 0.6; M.a[i + 8] = WET.ash[2] * 0.6; M.a[i + 9] = 1; }
+    for (const p of hs) if (p.x > 8) M.box(p.x - 0.3, p.y - 0.28, 0.02, p.x + 0.3, p.y + 0.05, 0.09, WET.ash, 1);
     const wins = m._r162w || [];
-    // the fourteen desks
+    // the fourteen desks: six wrecked, each its own way, eight whole
     const desks = m.entities.filter((e) => e && e.kind === 'deco' && (e.sprite === DESK_SPRITE)).sort((a, b) => a.y - b.y || a.x - b.x);
     desks.forEach((e, i) => {
-      const pile = m.entities.find((q) => q && q.sprite === PILE_SPRITE && Math.hypot(q.x - e.x, q.y - e.y) < 0.2);
-      const piece = { t: 'sdesk', x: e.x, y: e.y, ax: 0, k: i, pile: !!pile, sheet: e.label === TX.sheet };
-      DRAW.sdesk(M, piece); PIECE.set(e, piece); if (pile) PIECE.set(pile, piece);
+      const kind = wreckAt(e.x, e.y), piece = { t: 'sdesk', x: e.x, y: e.y, ax: 0, k: i, wreck: kind || null };
+      DRAW.sdesk(M, piece); PIECE.set(e, piece);
+      if (kind) { clutter(M, e.x, e.y, i); if (kind === 'flat') tipStool(M, e.x + 0.15, e.y + 1.05, 2.1); return; }
       // the stool: Sable's square to its desk; the others pushed back, askew, or down on the floor
       const sx = e.x, sy = e.y + 0.62, h = hash(i, 8, 178), sable = Math.abs(e.x - SABLE.x) < 0.1 && Math.abs(e.y - SABLE.y) < 0.1;
       if (sable) DRAW.stool(M, { x: sx, y: e.y + 0.55, col: mul(WET.wood, 1.2) });
       else if (h < 0.3) DRAW.stool(M, { x: sx + 0.1 * (h - 0.15) * 6, y: e.y + 0.75, col: WET.wood });
       else if (h < 0.55) tipStool(M, sx + 0.1, e.y + 0.72, 1.2 + 3 * h);
       else if (h < 0.75) DRAW.stool(M, { x: sx - 0.28, y: e.y + 0.7 + 0.2 * h, col: WET.wood });
+      if (e._r178c !== undefined) e.label = collected(e._r178c) ? TX.desk : (Math.abs(e.x - 10.5) < 0.1 && Math.abs(e.y - 3.3) < 0.1 ? TX.third : TX.desk) + ' ' + TX.cubbyHint;
+      if (e._r178c !== undefined && collected(e._r178c)) e.use = undefined;
     });
-    // the strip of embers the stove draws is put out: ash colour, no glow, in both stoves
-    for (const p of all) if (p.t === 'hearth') for (let i = 0; i < M.a.length; i += 12) { if (M.a[i + 9] !== 3 || Math.hypot(M.a[i] - p.x, M.a[i + 1] - p.y) > 1.2 || M.a[i + 6] < 0.7) continue; M.a[i + 6] = WET.ash[0] * 0.8; M.a[i + 7] = WET.ash[1] * 0.8; M.a[i + 8] = WET.ash[2] * 0.8; M.a[i + 9] = 1; }
-    for (const p of all) if (p.t === 'hearth' && p.x > 10) { const [ax, ay] = U.P2(p, 0, -(p.side || 1) * 0.1); M.box(ax - 0.17, ay - 0.1, 0.02, ax + 0.17, ay + 0.1, 0.07, WET.ash, 1); M.box(ax - 0.08, ay - 0.05, 0.07, ax + 0.1, ay + 0.06, 0.1, mul(WET.ash, 0.85), 1); }   // the ash in the east stove
+    // the books: on the lids, thrown on the floor by the fall, and stacked at the foot of the shelves; each as rotten as its days and place make it
+    BK.forEach((b, n) => {
+      if (collected(n)) return;
+      const w = b.at, a = ageOf(n), st = stageOf(a);
+      if (w[0] === 'lid') DRAW.sbook(M, { n, st, x: w[1] - 0.12, y: w[2] + 0.02, z: 0.535, yaw: (hash(n, 1, 178) - 0.5) * 0.3 });
+      else if (w[0] === 'spill') { const q = SPILL_AT[w[1] + ',' + w[2]]; DRAW.sbook(M, { n, st, x: q[0], y: q[1], z: 0.004, yaw: hash(n, 2, 178) * 6.28 }); }
+    });
+    for (let i = m.entities.length - 1; i >= 0; i--) {
+      const e = m.entities[i]; if (!e) continue;
+      if (e._r178b !== undefined) { if (collected(e._r178b)) { m.entities.splice(i, 1); continue; } e.label = lookOf(e._r178b, ageOf(e._r178b)); PIECE.set(e, { t: 'sbook', x: e.x, y: e.y }); }
+    }
+    for (let k = 0; k < 4; k++) {
+      let z = 0.004, cnt = 0;
+      BK.forEach((b, n) => { if (b.at[0] === 'shelf' && b.at[1] === k && !collected(n)) { DRAW.sbook(M, { n, st: stageOf(ageOf(n)), x: STACK_AT[k][0] + (hash(n, 3, 178) - 0.5) * 0.05, y: STACK_AT[k][1] + (hash(n, 4, 178) - 0.5) * 0.05, z, yaw: (hash(n, 5, 178) - 0.5) * 0.5 }); z += 0.036; cnt++; } });
+      const pe = m.entities.find((q) => q && q._r178pile === k);
+      if (pe) { if (!cnt) m.entities.splice(m.entities.indexOf(pe), 1); else PIECE.set(pe, { t: 'sbook', x: pe.x, y: pe.y }); }
+    }
     openAbove(m, M, g);
     litter(m, M, g, wins);
     for (const p of all) if (p.t === 'shelf') tarp(M, p);
@@ -526,7 +816,7 @@ const ROOMS178 = (function () {
     loadMap = function (id) {
       try {
         if (hasG() && G.maps) {
-          if (id === SCR && G.maps[SCR]) applyScr(G.maps[SCR], on());
+          if (id === SCR && G.maps[SCR]) { const sm = G.maps[SCR], ap = sm._r178; if (ap && ap.added.some((e) => sm.entities.indexOf(e) < 0)) applyScr(sm, false); /* (the engine drops a left map's transient things: put them back) */ applyScr(sm, on()); if (on()) breachDay(true); }
           if (id === TOB) { ensureTobit(); wireQuest(); }
         }
       } catch (e) { warnOnce('load pre', e); }
@@ -551,6 +841,37 @@ const ROOMS178 = (function () {
       try { LT.acc += dt; if (LT.acc >= 0.05) { const d = LT.acc; LT.acc = 0; landingTick(d, false); } } catch (e) { warnOnce('landing', e); }
     };
   }
+
+  // ---- reading, taking, and the clock of the breach
+  if (typeof ITEMS !== 'undefined') BK.forEach((b, n) => { if (!ITEMS[BKI + n]) ITEMS[BKI + n] = { name: b.t, sprite: 'lib_book', use: 'r178_book', value: 1, key: true, desc: b.l + ' Read it from your pack; reading does not use it up.' }; });
+  if (typeof READING !== 'undefined' && READING && READING.SOURCES) BK.forEach((b) => { READING.SOURCES[b.t] = { style: 'parch', kind: 'Volume' }; });
+  if (typeof useDeco === 'function') {
+    const _ud = useDeco;
+    useDeco = function (e) {
+      try {
+        if (e && e.use === 'r178_read' && on()) { showBook(e._r178b, { ent: e }); return undefined; }
+        if (e && e.use === 'r178_cubby' && on()) { if (!collected(e._r178c)) showBook(e._r178c, { ent: null }); return undefined; }
+        if (e && e.use === 'r178_pile' && on()) { stackMenu(e._r178pile); return undefined; }
+      } catch (err) { warnOnce('use', err); }
+      return _ud.apply(this, arguments);
+    };
+  }
+  if (typeof useItem === 'function') {
+    const _ui = useItem;
+    useItem = function (slot) {
+      try { if (slot && typeof slot.id === 'string' && slot.id.indexOf(BKI) === 0) { const n = +slot.id.slice(BKI.length); if (BK[n] && G.has(slot.id)) showBook(n, { pack: true }); return undefined; } } catch (err) { warnOnce('item', err); }
+      return _ui.apply(this, arguments);
+    };
+  }
+  if (typeof update === 'function') {
+    const _up = update; let bt = 0;
+    update = function (dt) {
+      const r = _up.apply(this, arguments);
+      bt += Number(dt) || 0;
+      if (bt >= 1) { bt = 0; try { if (hasG() && G.state === 'play') noteBreach(); } catch (e) { warnOnce('breach', e); } }
+      return r;
+    };
+  }
   if (typeof GFX !== 'undefined' && GFX.onChange) GFX.onChange(() => {
     try {
       if (!hasG() || !G.map) return;
@@ -560,6 +881,6 @@ const ROOMS178 = (function () {
       else if (m.id === TOB) { m._l160 && L6.refresh(); }
     } catch (e) { warnOnce('change', e); }
   });
-  return { TX, TEXTS, SCR, TOB, LAND, H, DESK_X, DESK_Y, SABLE, WINDOWS_X, on, applyScr, buildTobit, seated, insideNow, landingTick, tobitTick, LT, T178 };
+  return { TX, TEXTS, BK, BKI, SCR, TOB, LAND, H, stageOf, lossOf, ageOf, degrade, pageHtml, daysSince, breachDay, frozenMap, collected, takeBook, showBook, RATE, classOf, WRECKS, DESK_X, DESK_Y, SABLE, WINDOWS_X, on, applyScr, buildTobit, seated, insideNow, landingTick, tobitTick, LT, T178 };
 })();
 if (typeof window !== 'undefined') window.ROOMS178 = ROOMS178;

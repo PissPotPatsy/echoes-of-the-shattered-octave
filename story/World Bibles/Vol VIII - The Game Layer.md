@@ -2548,6 +2548,7 @@ Record: `story/Game Layer/Phase 178 - The scriptorium roofless, and Tobit Dree's
   - the shelves under canvas;
   - the cold stoves;
   - Tobit's hours (in at 18:30), his house, its furniture, the green lantern, and the news he sells inside.
+  - third pass: six wrecked desks on the south row (the book says only "the desks on the south side"), thirty-two readable books with invented text, and the rot rates and curve (Book Four shows snow and dry ink; the owner chose a fresh, rainy ruin).
 
 #### Phase 177: the graveyard (built, 8 Dec)
 Record: `story/Game Layer/Phase 177 - The graveyard (record).md`.
