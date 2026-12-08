@@ -44,6 +44,10 @@ const PEOPLE148 = (function () {
 
   const TX = {
     trooper: S('A trooper of the Watch'), gunner: S('A gunner of the Watch'), sentry: S('A sentry of the Watch'), watcher: S('A watcher by the bunks'),
+    umbral: S('One of the Umbral folk'), crew: S('A chain-crewman'), scavName: S('A scavenger of the Tiers'),
+    hammock: S('A hammock slung under the walkway, and in it, rolled in black blankets, somebody asleep. A row of them, like bats.'),
+    hammockEmpty: S('A hammock slung under the walkway, empty. Whoever sleeps in it is up and about in the dark.'),
+    hushlamp: S('A hush-lamp on a hook, with a reed-whistle in its chimney, so the walkway is never entirely silent.'),
     greet: S('"—keep talking, friend, it all counts—"'),
     // what they say after the line (they do not stop)
     tail0: S('They do not stop for you.'), tail1: S('The other one nods at you without stopping: keep talking.'), tail2: S('Neither of them looks round.'),
@@ -111,6 +115,45 @@ const PEOPLE148 = (function () {
     ],
     // at Forty-Four's table: "We talk to him like the rest. Somebody has to." (Phase 114)
     fortyFour: S('"—and that\'s the news from the wall, Forty-Four, and you\'re not missing much. The stew\'s the same. Seventy\'s the same—"'),
+    // the Umbral Tiers, in the Narrow (Book Two: "we speak in the Narrow here"), by day
+    tiers: [
+      S('Barely a breath, to the one beside them: "—hush. The row\'s asleep. Don\'t wake the row—"'),
+      S('Barely a breath: "—black thread, black needle, black cloth. You\'d think we\'d lose the needle. We never do—"'),
+      S('Barely a breath: "—seven years in the shade. My boy\'s never seen his own shadow. He doesn\'t know he has one—"'),
+      S('Barely a breath: "—a hammock\'s warmer than a house, if you\'ve the blanket for it and the row either side of you—"'),
+      S('Barely a breath: "—the gulls had my washing again. White gulls. Everything that comes down from up there is white—"'),
+      S('Barely a breath: "—the fourth tier\'s selling water by the cup again. By the cup—"'),
+      S('Barely a breath: "—don\'t look up past the line, love. Look at me. Look at the dark—"'),
+      S('Barely a breath: "—Anselm says new soles by Dawnday. Anselm always says Dawnday—"'),
+      S('Barely a breath: "—count the ladders, not the rungs. Counting rungs is how you fall—"'),
+    ],
+    // the Tiers by night: "The Tiers did not speak at night." (Book Two, ch. 10)
+    tiersNight: [
+      S('They look at you, and lay a finger on the black cloth over their lips.'),
+      S('A small shake of the head, and their eyes go down. The Tiers do not speak at night.'),
+      S('A child looks at you from behind a coat, and a black-gloved hand draws it back into the dark.'),
+    ],
+    // the Chain-Yards' crews (Vol II: "crews on three-month contracts and a 1-in-9 mortality rate")
+    chains: [
+      S('"—three months and out, that\'s the contract. One in nine don\'t get the out—"'),
+      S('"—grease the pins, not the links. Grease a link and she slides out from under you—"'),
+      S('"—Bardo swore at that winch for a full minute and never said the same word twice. You have to admire it—"'),
+      S('"—you hear the seventh? Count it. Seven\'s the one that throws you—"'),
+      S('"—my notch is for Dacre. Everybody wears one. Some wear three—"'),
+    ],
+    // the White Mile's shelf, at the dead hour (Book Two: "where the Tiers go up to the line to scavenge")
+    scav: [
+      S('Barely a breath: "—the noble houses had silver in the walls. Not on them. In them. You have to know which wall—"'),
+      S('Barely a breath: "—cloth on the pole. If the cloth goes white, you come back. You don\'t argue with the cloth—"'),
+    ],
+    // the Vells, in their hanging house (Phase 149 [PROPOSED]): they see you come in, and say so in the Narrow
+    home: [
+      S('Barely a breath: "—shut the door behind you. Quietly. The row\'s asleep—"'),
+      S('Barely a breath: "—you came up the ladders? Then you\'ve come far enough. Sit, if you\'re sitting—"'),
+      S('Barely a breath: "—three hammocks, five of us, and the baby on the hook. We sleep in turns—"'),
+      S('Barely a breath, not looking up from the needle: "—black on black. You sew by feel. You stop looking after the first year—"'),
+    ],
+    hold: S('Barely a breath: "—Mam chalks the jars every night. If a mark\'s lower in the morning, somebody drank. It\'s always me—"'),
     // the Refusal: everybody says the days together
     chant: S('With everyone on the wall, not stopping: "Rootday, Hearthday, Massday, Stasisday, Dawnday, Driftday, Memoryday, Nullday—"'),
     // the switch
@@ -154,11 +197,74 @@ const PEOPLE148 = (function () {
     painted = ok;
     return ok;
   }
+  // the Umbral folk (Phase 149): black hooded coats and shawls, pale faces kept down, as js/heights92.js draws them; some
+  // with the black cloth wound over the face to the eyes (Book Two: "until only your eyes showed"); a father with a child
+  // on his chest (Book Two: "every father with a child on his chest"); children; the chain-crews' harness and notched
+  // link (Vol II; Phase 94); the hammocks slung under the walkways (Book Two: "rolled in black blankets in rows like bats")
+  let paintedSol = false;
+  function paintSol() {
+    if (paintedSol) return true;
+    if (typeof Engine === 'undefined' || !Engine.addSprite || typeof document === 'undefined') return false;
+    const add = (name, w, h, hs, fn) => {
+      if (Engine.sprites[name]) return;
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); fn(x);
+      Engine.addSprite(name, { w, h, hs, cx: 0.5, dy: 0, data: new Uint32Array(x.getImageData(0, 0, w, h).data.buffer.slice(0)) });
+    };
+    const folk = (x, o) => {
+      const cx = 32, top = o.top || 0, sc = o.small ? 0.7 : 1, Y = (v) => top + v * sc, X = (v) => cx + v * sc;
+      x.fillStyle = o.coat; x.beginPath(); x.moveTo(X(-16), Y(158)); x.lineTo(X(-12), Y(52)); x.lineTo(X(12), Y(52)); x.lineTo(X(16), Y(158)); x.closePath(); x.fill();
+      fill(x, o.trim, X(-1), Y(56), 2, 100 * sc);
+      if (o.belt) fill(x, o.belt, X(-13), Y(92), 26 * sc, 4);
+      if (o.harness) { x.strokeStyle = '#2a1c12'; x.lineWidth = 3; x.beginPath(); x.moveTo(X(-11), Y(56)); x.lineTo(X(11), Y(96)); x.moveTo(X(11), Y(56)); x.lineTo(X(-11), Y(96)); x.stroke(); fill(x, '#6a6e74', X(-3), Y(74), 6, 5); }
+      if (o.link) { fill(x, '#6a6e74', X(-4), Y(64), 8, 6); for (let k = 0; k < o.link; k++) fill(x, '#1a1a1e', X(-4 + k * 2), Y(64), 1, 1); }
+      fill(x, o.coat, X(-20), Y(58), 7 * sc, 54 * sc); fill(x, o.coat, X(13), Y(58), 7 * sc, 54 * sc);
+      fill(x, o.hands || o.skin, X(-19), Y(110), 5 * sc, 6 * sc); fill(x, o.hands || o.skin, X(14), Y(110), 5 * sc, 6 * sc);
+      fill(x, o.skin, X(-7), Y(30), 14 * sc, 18 * sc); fill(x, '#1a1416', X(-4), Y(37), 2, 2); fill(x, '#1a1416', X(2), Y(37), 2, 2);
+      if (o.wound) fill(x, '#0c0b10', X(-8), Y(40), 16 * sc, 10 * sc); else fill(x, '#5a4040', X(-2), Y(43), 4 * sc, 1);
+      x.fillStyle = o.hood; x.beginPath(); x.moveTo(X(-12), Y(54)); x.lineTo(X(-11), Y(26)); x.quadraticCurveTo(X(0), Y(12), X(11), Y(26)); x.lineTo(X(12), Y(54)); x.lineTo(X(7), Y(50)); x.lineTo(X(8), Y(30)); x.quadraticCurveTo(X(0), Y(22), X(-8), Y(30)); x.lineTo(X(-7), Y(50)); x.closePath(); x.fill();
+      if (o.shawl) fill(x, o.shawl, X(-15), Y(52), 30 * sc, 10 * sc);
+      fill(x, '#0a0808', X(-14), Y(152), 10 * sc, 6 * sc); fill(x, '#0a0808', X(4), Y(152), 10 * sc, 6 * sc);
+      if (o.fn) o.fn(x, cx);
+    };
+    const F = (name, o, h) => add(name, 64, h || 160, undefined, (x) => folk(x, o));
+    F('p149_u1', { coat: '#17161b', hood: '#0d0c11', trim: '#2a2830', skin: '#dccfc4' });
+    F('p149_u2', { coat: '#1d1a21', hood: '#110f15', trim: '#3a2e30', skin: '#e4d8ce', shawl: '#2c242a', wound: true });
+    F('p149_u3', { coat: '#201e1a', hood: '#13110f', trim: '#3a342a', skin: '#cbbba9', belt: '#5a4a34' });
+    F('p149_u4', { coat: '#141318', hood: '#0b0a0e', trim: '#26242c', skin: '#b89e86', wound: true });
+    F('p149_u5', { coat: '#1a1820', hood: '#0f0e14', trim: '#4a3a24', skin: '#d8cabc', shawl: '#1e1a22' });
+    F('p149_u6', { coat: '#22201f', hood: '#151312', trim: '#2a2622', skin: '#a8866c', belt: '#3a2a1e' });
+    // a father with a child on his chest, wrapped in black, a small pale face showing
+    F('p149_father', { coat: '#1a181d', hood: '#0e0d12', trim: '#2a2830', skin: '#d0c2b4', fn: (x, cx) => { fill(x, '#0f0e12', cx - 11, 64, 22, 28); fill(x, '#0f0e12', cx - 8, 60, 16, 6); fill(x, '#e2d8cc', cx - 4, 66, 8, 8); fill(x, '#1a1416', cx - 2, 69, 1, 1); fill(x, '#1a1416', cx + 1, 69, 1, 1); } });
+    // a bolt of black cloth on the shoulder (Brenna sells it by the bolt)
+    F('p149_bolt', { coat: '#1c1a1e', hood: '#100f13', trim: '#3a2e30', skin: '#d4c6b8', fn: (x, cx) => { fill(x, '#08080a', cx + 6, 44, 26, 12); fill(x, '#1c1c22', cx + 6, 47, 26, 1); fill(x, '#1c1c22', cx + 6, 51, 26, 1); } });
+    // a water-jar on the hip (water is sold by the cup on the fourth tier [PROPOSED])
+    F('p149_jar', { coat: '#201c1c', hood: '#131010', trim: '#3a2a24', skin: '#c6b2a0', shawl: '#2a2224', fn: (x, cx) => { fill(x, '#6a5a48', cx + 12, 92, 14, 20); fill(x, '#8a7860', cx + 14, 88, 10, 5); fill(x, '#4a3e30', cx + 12, 108, 14, 3); } });
+    // children: smaller, hooded, standing to a grown-up's hip
+    F('p149_child', { coat: '#19171c', hood: '#0d0c10', trim: '#2a2830', skin: '#e6dcd2', small: true, top: 48 });
+    F('p149_child2', { coat: '#1f1c1a', hood: '#12100e', trim: '#3a3028', skin: '#c8b4a2', small: true, top: 48, shawl: '#2a2420' });
+    // the chain-crews: harness straps, a notched link at the breast, tar-black hands; a grease-pot, a spanner
+    F('p149_crew1', { coat: '#2a2620', hood: '#1c1914', trim: '#4a3e2c', skin: '#c4a88c', hands: '#141210', harness: true, link: 3 });
+    F('p149_crew2', { coat: '#24211d', hood: '#181510', trim: '#3a3226', skin: '#b4967c', hands: '#141210', harness: true, link: 1, fn: (x, cx) => { fill(x, '#3a3226', cx + 12, 112, 12, 10); fill(x, '#141210', cx + 13, 110, 10, 3); } });
+    F('p149_crew3', { coat: '#2c2822', hood: '#1e1a16', trim: '#4a4030', skin: '#d0b49a', hands: '#141210', harness: true, link: 2, fn: (x, cx) => { fill(x, '#5a5e66', cx - 24, 96, 4, 22); fill(x, '#5a5e66', cx - 27, 94, 10, 4); } });
+    // the hammocks: two posts' worth of tarred cord and a sag of black blanket; one, two or none asleep in it
+    const hammock = (x, n) => {
+      x.strokeStyle = '#3a2e22'; x.lineWidth = 2; x.beginPath(); x.moveTo(2, 4); x.lineTo(16, 20); x.moveTo(94, 4); x.lineTo(80, 20); x.stroke();
+      x.fillStyle = '#121116'; x.beginPath(); x.moveTo(14, 18); x.quadraticCurveTo(48, 44, 82, 18); x.lineTo(82, 24); x.quadraticCurveTo(48, 50, 14, 24); x.closePath(); x.fill();
+      for (let k = 0; k < n; k++) { const bx = 26 + k * 24; x.fillStyle = '#0a090d'; x.beginPath(); x.ellipse(bx + 10, 26, 13, 8, 0, 0, Math.PI * 2); x.fill(); fill(x, '#1c1b22', bx, 24, 20, 1); if (k === 0) { fill(x, '#d8ccc0', bx - 4, 22, 5, 4); } }
+    };
+    add('p149_hammock1', 96, 52, 0.5, (x) => hammock(x, 1));
+    add('p149_hammock2', 96, 52, 0.5, (x) => hammock(x, 2));
+    add('p149_hammock0', 96, 52, 0.5, (x) => hammock(x, 0));
+    paintedSol = true;
+    return true;
+  }
+  const UMBRAL = ['p149_u1', 'p149_u2', 'p149_u3', 'p149_u4', 'p149_u5', 'p149_u6', 'p92_folk_a', 'p92_folk_b', 'p92_folk_c', 'p92_folk_d'];
+  const umbral = (k) => UMBRAL[k % UMBRAL.length];
   const LOOK_NAMES = LOOKS.map((l) => l[0]).concat(['p100_tr_a', 'p100_tr_b', 'p100_tr_c', 'p100_tr_d']);
   const look = (k) => LOOK_NAMES[k % LOOK_NAMES.length];
 
   // the four kinds of person; NPCS entries so every system that reads NPCS[e.id] finds one (their talk is ours, below)
-  const KINDS = { p148_trooper: 'trooper', p148_gunner: 'gunner', p148_sentry: 'sentry', p148_watcher: 'watcher' };
+  const KINDS = { p148_trooper: 'trooper', p148_gunner: 'gunner', p148_sentry: 'sentry', p148_watcher: 'watcher', p149_umbral: 'umbral', p149_crew: 'crew', p149_scav: 'scavName' };
   function defs() {
     if (typeof NPCS === 'undefined') return;
     for (const id in KINDS) if (!NPCS[id]) NPCS[id] = { name: TX[KINDS[id]], sprite: 'p100_tr_a', portrait: 'townsman', tier: 'low', greet: { polite: TX.greet, normal: TX.greet, blunt: TX.greet }, topics: {} };
@@ -399,7 +505,118 @@ const PEOPLE148 = (function () {
     return K.out.length;
   }
 
-  const DRESSERS = { p100_wall: dressWall, p100_halls: dressHalls, p114_redoubt: dressRedoubt, p114_taverns: dressTaverns, p114_guard: dressGuard };
+  // ---------------------------------------------------------------- Sol-Luminary: the Umbral Tiers (Phase 149)
+  // CANON (Book Two, Part Two, ch. 9 and 10): the lower half of the city "In the city's own shadow"; "People slept in
+  // hammocks slung under the walkways ... Whole families of them, rolled in black blankets in rows like bats, swinging
+  // gently over the drop, because the hanging houses were full" (923); "Every few walkways there was a hush-lamp on a
+  // hook" (925); "Every shutter on every hanging house was open a crack" (745); "every face in every cracked shutter, every
+  // father with a child on his chest" (2217); "The Tiers slept in the morning; they lived at night" (2911); "The Tiers did
+  // not speak at night" (925); "we speak in the Narrow here" (Phase 92, the harbourmaster). The Bleach, the keeper's
+  // square and the hounds' ground are left as they are: nobody lives where the white or the hounds are.
+  function dressTiers(m) {
+    if (typeof HEIGHTS92 === 'undefined' || !m._p92) return 0;
+    const H = HEIGHTS92, d = m._p92, W = m.w, K = kit(m); let k = 200;
+    const kindAt = (x, y) => { const i = x | 0, j = y | 0; return i < 0 || j < 0 || i >= W || j >= m.h ? -1 : d.kind[j * W + i]; };
+    const foes = m.entities.filter((e) => e && e.kind === 'enemy');
+    const safe = (x, y) => y > 80 && !d.bleach[(y | 0) * W + (x | 0)] && !foes.some((e) => Math.hypot(e.x - x, e.y - y) < 9);
+    const U = (extra) => Object.assign({ id: 'p149_umbral', set: 'tiers' }, extra || {});
+    const pts = (route, a, b) => { const R = H.ROUTES[route]; const out = []; const L = pathLen(R); for (let t = a * L; t <= b * L; t += 2) { const [x, y] = along(R, t); out.push([x + 0.5, y + 0.5]); } return out; };
+    // walkers on the ways up: silent, slow; by day fewer (the Tiers sleep in the morning), by night all of them
+    const beats = [['ladders', 0.02, 0.2], ['ladders', 0.22, 0.42], ['ladders', 0.45, 0.62], ['ladders', 0.66, 0.84], ['market', 0.05, 0.45], ['market', 0.5, 0.95],
+      ['waist', 0.02, 0.2], ['waist', 0.24, 0.42], ['toSquare', 0.02, 0.2], ['toSquare', 0.24, 0.4]];
+    beats.forEach(([r, a, b], i) => {
+      const p = pts(r, a, b); if (p.length < 3 || !p.every(([x, y]) => safe(x, y))) return;
+      K.walkers(p, k++, { off: i % 3 === 2 ? 0 : 0.42, single: i % 3 === 2, speed: 0.38, a: i % 4 === 1 ? 'p149_father' : umbral(k), b: umbral(k + 4), extra: U({ night: i % 2 ? 'nightonly' : 'stay' }) });
+    });
+    // at their doors: a walkway cell beside a hanging house, every so often by a fixed hash; a grown-up, sometimes a child
+    const placed = [];
+    for (let j = 80; j < m.h - 4; j++) for (let i = 2; i < W - 2; i++) {
+      if (kindAt(i, j) !== 1 || hash(i, j, 149) > 0.05) continue;
+      const houseSide = [[1, 0], [-1, 0], [0, 1], [0, -1]].find(([a, b]) => kindAt(i + a, j + b) === 2); if (!houseSide) continue;
+      if (!safe(i + 0.5, j + 0.5) || placed.some(([a, b]) => Math.abs(a - i) + Math.abs(b - j) < 7)) continue;
+      const fx = Math.atan2(-houseSide[1], -houseSide[0]);   // facing out of the door, onto the walkway
+      const x = i + 0.5 + houseSide[0] * 0.15, y = j + 0.5 + houseSide[1] * 0.15;
+      if (!K.one(x, y, fx, umbral(k++), U({ night: hash(i, j, 3) < 0.5 ? 'stay' : 'nightonly' }))) continue;
+      placed.push([i, j]);
+      if (hash(i, j, 7) < 0.35) K.one(x - houseSide[1] * 0.75, y + houseSide[0] * 0.75, fx, hash(i, j, 8) < 0.5 ? 'p149_child' : 'p149_child2', U({ night: 'nightonly' }));
+    }
+    // the docks: hands at the cradles and the winch, and two talking by the harbourmaster's house
+    for (const [x, y, f, spr] of [[76.5, 216.5, PI / 2, 'p149_u3'], [84.5, 217.0, PI / 2, 'p149_bolt'], [92.5, 216.5, PI / 2, 'p149_u6'], [58.5, 213.5, 0, 'p149_jar']]) K.one(x, y, f, spr, U());
+    K.pair(68.5, 211.5, 0.4, k++, U()); K.pair(100.5, 213.5, 2.2, k++, U({ night: 'nightonly' }));
+    // the black market under its canvas: buyers, close together, saying nothing aloud
+    for (const [x, y, f] of [[82.0, 150.8, -PI / 2], [86.8, 150.6, -PI / 2], [80.5, 153.5, -1.0], [88.5, 153.2, -2.1], [84.4, 154.6, -PI / 2]]) K.one(x, y, f, umbral(k++), U());
+    // the cobbler's terrace: waiting on soles
+    for (const [x, y, f] of [[18.5, 124.5, 0.3], [26.5, 127.5, 2.6]]) K.one(x, y, f, umbral(k++), U());
+    // the hammocks under the walkways: a walkway cell with the drop beside it, by a fixed hash, in rows of two or three
+    let rows = 0;
+    for (let j = 84; j < 204 && rows < 46; j += 1) for (let i = 2; i < W - 2 && rows < 46; i++) {
+      if (kindAt(i, j) !== 1 || hash(i, j, 61) > 0.03 || !safe(i + 0.5, j + 0.5)) continue;
+      const gulf = [[1, 0], [-1, 0], [0, 1], [0, -1]].find(([a, b]) => kindAt(i + a, j + b) === 0 && kindAt(i + 2 * a, j + 2 * b) === 0); if (!gulf) continue;
+      const lv = m.groundAt(i + 0.5, j + 0.5), n = 1 + ((hash(i, j, 62) * 3) | 0);
+      for (let q = 0; q < n; q++) {
+        const sx = i + 0.5 + gulf[0] * 1.05 + gulf[1] * (q - (n - 1) / 2) * 1.3, sy = j + 0.5 + gulf[1] * 1.05 + gulf[0] * (q - (n - 1) / 2) * 1.3;
+        if (kindAt(sx, sy) !== 0) continue;
+        const two = hash(i, j, 63 + q) < 0.35;
+        m.add({ kind: 'deco', sprite: two ? 'p149_hammock2' : 'p149_hammock1', x: sx, y: sy, scale: 1, solid: false, radius: 0.05, yOff: m.groundAt(sx, sy) - (lv - 0.55),
+          label: TX.hammock, nopick: true, transient: true, _p148: { set: 'hammock', two, k: rows } });
+        rows++;
+      }
+    }
+    // hush-lamps on their hooks, every few walkways, near where people are
+    const lamps = [];
+    for (const e of K.out) {
+      if (lamps.some(([a, b]) => Math.hypot(a - e.x, b - e.y) < 12)) continue;
+      const lx = e.x + 0.9, ly = e.y + 0.4; if (K.blocked(lx, ly) || kindAt(lx, ly) !== 1) continue;
+      m.deco('p96c_hushlamp', lx, ly, { radius: 0.05, scale: 0.8, solid: false, glow: 0.35, lightCol: [150, 110, 70], label: TX.hushlamp, nopick: true, transient: true, _p148: { set: 'deco' } });
+      lamps.push([lx, ly]);
+    }
+    return K.out.length;
+  }
+  // ---------------------------------------------------------------- the Anchorage: the Chain-Yards' crews (Phase 149)
+  // CANON: "where the sky-chains are maintained by crews on three-month contracts and a 1-in-9 mortality rate" (Vol II);
+  // Winchmaster Bardo "Swears beautifully" (Vol II); "Every crewman wears one. A notch for every man you lost." (Phase 94).
+  // The crews work the top of the frame, round the winch-room and the door, and the third bone's landing with its lamp;
+  // the deep frame is the mites', the crawlers' and the Nineteen's, and nobody works there now [PROPOSED].
+  function dressAnchorage(m) {
+    if (typeof ANCHORAGE94 === 'undefined') return 0;
+    const P = ANCHORAGE94.P, K = kit(m); let k = 300;
+    const C = (extra) => Object.assign({ id: 'p149_crew', set: 'chains' }, extra || {});
+    const crew = ['p149_crew1', 'p149_crew2', 'p149_crew3'];
+    for (const [x, y, f] of [[P.winch[0] + 1.6, P.winch[1] - 0.8, PI], [P.winch[0] - 1.8, P.winch[1] - 1.2, 0], [P.winch[0] + 2.4, P.winch[1] + 1.4, -PI / 2], [P.arrive[0] + 1.6, P.arrive[1] + 0.8, PI / 2], [P.lamp1[0] + 1.4, P.lamp1[1] + 1.0, -0.4]]) K.one(x, y, f, crew[k++ % 3], C());
+    K.pair(P.winch[0] - 3.2, P.winch[1] + 2.4, 0.2, k++, C({ a: 'p149_crew1', b: 'p149_crew3' }));
+    K.pair(P.lamp2[0] - 2.0, P.lamp2[1] - 0.6, 1.2, k++, C({ a: 'p149_crew2', b: 'p149_crew1' }));
+    K.one(P.lamp2[0] - 1.0, P.lamp2[1] + 1.6, -PI / 2, 'p149_crew3', C());
+    return K.out.length;
+  }
+  // ---------------------------------------------------------------- the White Mile's shelf, at the dead hour (Phase 149)
+  // CANON: "where the Tiers go up to the line to scavenge" (Book Two, 735); the shelf is Phase 97's [PROPOSED]. By night
+  // only: the Tiers live at night, and by day the two lights together are more than anything can stand in.
+  function dressMile(m) {
+    if (typeof WHITEMILE97 === 'undefined') return 0;
+    const P = WHITEMILE97.P, K = kit(m);
+    const S2 = (extra) => Object.assign({ id: 'p149_scav', set: 'scav', night: 'nightonly' }, extra || {});
+    for (const [x, y, f, spr] of [[P.scav[0] + 2.2, P.scav[1] - 0.6, PI, 'p149_u4'], [P.scav[0] + 3.6, P.scav[1] - 1.8, -PI / 2, 'p149_u2'], [P.bedroll[0] + 2.0, P.bedroll[1] + 0.9, 0.3, 'p149_bolt']]) K.one(x, y, f, spr, S2());
+    return K.out.length;
+  }
+
+  // ---------------------------------------------------------------- the Vells' hanging house (js/homes149.js)
+  function dressHome(m) {
+    if (typeof HOMES149 === 'undefined') return 0;
+    const K = kit(m), H = (extra) => Object.assign({ id: 'p149_umbral', set: 'home' }, extra || {});
+    K.one(6.2, 3.2, 0, 'p149_u5', H());                                   // the grandmother at the table
+    K.one(13.0, 2.6, 0, 'p149_u2', H());                                  // at the frame, sewing black cloth by feel
+    K.one(8.8, 3.3, PI, 'p149_child', H());                               // a child at the table
+    K.one(1.5, 4.0, PI / 2, 'p149_father', H({ night: 'nightonly' }));     // by night, up and about, the baby on his chest
+    K.one(13.6, 9.6, PI, 'p149_u3', H({ night: 'nightonly' }));           // by night, at the chest of black cloths
+    return K.out.length;
+  }
+  function dressHold(m) {
+    const K = kit(m);
+    K.one(6.6, 2.6, 0, 'p149_child2', { id: 'p149_umbral', set: 'hold' });   // the boy at the water-jars
+    return K.out.length;
+  }
+  const DRESSERS = { p149_home_a: dressHome, p149_hold_a: dressHold, p100_wall: dressWall, p100_halls: dressHalls, p114_redoubt: dressRedoubt, p114_taverns: dressTaverns, p114_guard: dressGuard,
+    p92_tiers: dressTiers, p94_anchorage: dressAnchorage, p97_mile: dressMile };
   function dress(maps) {
     if (!maps) return 0;
     paint(); defs();
@@ -412,7 +629,7 @@ const PEOPLE148 = (function () {
   function dressOne(m) {
     if (!m || !DRESSERS[m.id] || m.entities.some((e) => e && e._p148)) return 0;
     if (m.baseCount == null) m.baseCount = m.entities.length;
-    paint(); defs();
+    paint(); paintSol(); defs();
     try { m._p148 = DRESSERS[m.id](m) || 0; return m._p148; } catch (e) { warnOnce('dress ' + m.id, e); return 0; }
   }
 
@@ -432,7 +649,7 @@ const PEOPLE148 = (function () {
   // how many of them a frame can afford: all of them from High up, most at Medium, a little over half at Low (the same
   // ones always, by a fixed hash; the wall-walk and the Halls keep everybody, the streets and yards thin first)
   const level = () => { const q = typeof GFX !== 'undefined' && Number.isFinite(+GFX.particles) ? +GFX.particles : 1; return Math.max(0.5, Math.min(1, 0.3 + 0.56 * q)); };
-  const keeps = (p, lv) => lv >= 1 || p.set !== 'say' && p.set !== 'redoubt' || hash(p.g, 31, 148) < lv;
+  const keeps = (p, lv) => lv >= 1 || (p.set !== 'say' && p.set !== 'redoubt' && p.set !== 'tiers') || hash(p.g, 31, 148) < lv;
   let lastShow = null;
   function tick(dt) {
     if (!hasG() || !G.map || !G.map._p148 || !Array.isArray(G.ents)) return;
@@ -441,8 +658,11 @@ const PEOPLE148 = (function () {
     const alarm = G.mapId === 'p114_redoubt' && G.ents.some((e) => e && e._p114zYard && !e._p148 && e.kind === 'npc' && e.hidden);
     const key = show + ':' + nt + ':' + lv + ':' + alarm;
     for (const e of G.ents) {
-      const p = e && e._p148; if (!p || e.kind !== 'npc') continue;
-      if (key !== lastShow) e.hidden = !show || (nt && p.night === 'home') || !keeps(p, lv) || (alarm && !!e._p114zYard);
+      const p = e && e._p148; if (!p) continue;
+      // the hammocks: full by day (the Tiers sleep in the morning), most of them empty by night
+      if (p.set === 'hammock') { if (key !== lastShow) { const up = nt && hash(p.k, 5, 149) < 0.75; e.sprite = !show ? (p.two ? 'p149_hammock2' : 'p149_hammock1') : up ? 'p149_hammock0' : p.two ? 'p149_hammock2' : 'p149_hammock1'; e.label = up ? TX.hammockEmpty : TX.hammock; } continue; }
+      if (e.kind !== 'npc') continue;
+      if (key !== lastShow) e.hidden = !show || (nt && p.night === 'home') || (!nt && p.night === 'nightonly') || !keeps(p, lv) || (alarm && !!e._p114zYard);
       if (!e.hidden && p.walk && G.state === 'play') placeWalker(e, Math.min(0.1, Math.max(0, Number(dt) || 0)));
     }
     lastShow = key;
@@ -452,8 +672,16 @@ const PEOPLE148 = (function () {
   // ---------------------------------------------------------------- talk: what they are saying to the one beside them
   const turn = {};
   function lineFor(e) {
-    const p = e._p148, set = ['wall', 'halls', 'redoubt', 'tavern'].includes(p.set) ? p.set : p.set === 'fortyfour' ? 'fortyfour' : 'say';
+    const p = e._p148, set = ['wall', 'halls', 'redoubt', 'tavern', 'tiers', 'chains', 'scav'].includes(p.set) ? p.set : p.set === 'fortyfour' ? 'fortyfour' : 'say';
     if (set === 'fortyfour') return TX.fortyFour + ' ' + TX.tail2;
+    if (p.set === 'hold') return TX.hold;
+    if (p.set === 'home') { const n = turn.home = ((turn.home == null ? p.k : turn.home) + 1) % TX.home.length; return TX.home[n]; }
+    // the Tiers do not speak at night; by day they whisper, and the chain-crews and scavengers keep to their own talk
+    if (set === 'tiers' || set === 'chains' || set === 'scav') {
+      const pool = set === 'tiers' && night() ? TX.tiersNight : TX[set];
+      const n = turn[set + night()] = ((turn[set + night()] == null ? Math.floor(hash(p.k, 1, 3) * pool.length) : turn[set + night()]) + 1) % pool.length;
+      return pool[n] + (set === 'tiers' && night() ? '' : ' ' + [TX.tail0, TX.tail1, TX.tail2][(p.k + n) % 3]);
+    }
     try { if (set === 'wall' && typeof REFUSAL114 !== 'undefined' && REFUSAL114.on() && REFUSAL114.inWindow(REFUSAL114.hour())) return TX.chant; } catch (x) { /* none */ }
     const pool = night() && set !== 'halls' ? TX.night.concat(TX[set] || TX.say) : set === 'say' ? TX.say : TX[set].concat(TX.say.slice(0, 5));
     const n = turn[set] = ((turn[set] == null ? Math.floor(hash(p.k, 1, 2) * pool.length) : turn[set]) + 1) % pool.length;
@@ -501,6 +729,6 @@ const PEOPLE148 = (function () {
   }
   try { wire(); } catch (e) { warnOnce('wire', e); }
 
-  return { TX, TEXTS, on, setOn, level, DRESSERS, LOOKS, CARRY, dress, dressOne, dressWall, dressHalls, dressRedoubt, dressTaverns, dressGuard, tick, settle, talkTo, lineFor, paint, hash, along, pathLen, night };
+  return { TX, TEXTS, on, setOn, level, DRESSERS, LOOKS, CARRY, dress, dressOne, dressWall, dressHalls, dressRedoubt, dressTaverns, dressGuard, dressTiers, dressAnchorage, dressMile, dressHome, dressHold, paintSol, tick, settle, talkTo, lineFor, paint, hash, along, pathLen, night };
 })();
 if (typeof window !== 'undefined') window.PEOPLE148 = PEOPLE148;
