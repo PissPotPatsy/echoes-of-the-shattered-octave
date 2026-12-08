@@ -44,16 +44,19 @@ const LIFE155 = (function () {
   // (or a function of the built maps), wait: a spot at home to wait at before setting out (the Watch's relief)
   const J = [];
   const add = (o) => J.push(Object.assign({ off: 0, every: 3, stay: 2.5 }, o));
-  // Wethercombe to Oakhaven's gate and back: one of three, each on their own day
-  [['p150_drover', 'p150_farmer'], ['p150_farmwife'], ['p150_farmgirl', 'p150_picker']].forEach((who, i) => add({ key: 'combe' + i, home: 'p22_combe', dest: 'oakhaven', chain: ['p83_hollows', 'p83_wethers', 'p20_downs', 'clearing'], who, id: 'p150_drover', set: 'drove', every: 3, off: i, dep: 6 + i * 0.75, stay: 3 }));
+  // "More often" (the owner, 8 Dec): a group or two out on each road most hours of the day, still in turns, so that
+  // no place has more than four or five small groups (a dozen people at most) away at once.
+  // Wethercombe to Oakhaven's gate and back: four groups, two setting out each day
+  [['p150_drover', 'p150_farmer'], ['p150_farmwife'], ['p150_farmgirl', 'p150_picker'], ['p150_farmer']].forEach((who, i) => add({ key: 'combe' + i, home: 'p22_combe', dest: 'oakhaven', chain: ['p83_hollows', 'p83_wethers', 'p20_downs', 'clearing'], who, id: 'p150_drover', set: 'drove', every: 2, off: i >> 1, dep: [6, 9, 6.5, 9.5][i], stay: 3 }));
+  // and the other way: Oakhaven's people out to Wethercombe, one group each day
+  [['p150_picker', 'p150_farmwife'], ['p150_farmer']].forEach((who, i) => add({ key: 'oakcombe' + i, home: 'oakhaven', dest: 'p22_combe', chain: ['clearing', 'p20_downs', 'p83_wethers', 'p83_hollows'], who, id: 'p152_traveller', set: 'drove', every: 2, off: i, dep: 7.5, stay: 3 }));
   // Oakhaven's carters: to Stillwater Landing by the Flume road, and to Greenroot by the Greenroot road
-  [['p150_farmer', 'p150_drover'], ['p150_drover']].forEach((who, i) => add({ key: 'flume' + i, home: 'oakhaven', dest: 'flume_landing', chain: ['flume_road', 'p83_stride', 'p83_poundstair'], who, id: 'p152_timber', set: 'flume', every: 2, off: i, dep: 7 + i, stay: 2.5 }));
-  [['p150_drover', 'p150_farmwife'], ['p150_picker']].forEach((who, i) => add({ key: 'green' + i, home: 'clearing', dest: 'greenroot', chain: ['p79_road_w', 'p79_greenroad', 'p79_road_e'], who, id: 'p152_carter', set: 'road', every: 2, off: i, dep: 6.5 + i * 1.5, stay: 1.5 }));
-  // the Tiers to the White Mile: up the waist at the dead hour, the shelf till four, and down
-  add({ key: 'scav0', home: 'p92_tiers', dest: 'p97_mile', chain: [], tiersUp: true, who: ['p149_u4', 'p149_u2'], id: 'p149_scav', set: 'scav', every: 2, off: 0, dep: 0.25, stay: 2.5 });
-  add({ key: 'scav1', home: 'p92_tiers', dest: 'p97_mile', chain: [], tiersUp: true, who: ['p149_bolt'], id: 'p149_scav', set: 'scav', every: 2, off: 1, dep: 0.5, stay: 2.5 });
+  [['p150_farmer', 'p150_drover'], ['p150_drover'], ['p150_picker', 'p150_farmer']].forEach((who, i) => add({ key: 'flume' + i, home: 'oakhaven', dest: 'flume_landing', chain: ['flume_road', 'p83_stride', 'p83_poundstair'], who, id: 'p152_timber', set: 'flume', every: 2, off: [0, 1, 0][i], dep: [7, 7.5, 11][i], stay: 2.5 }));
+  [['p150_drover', 'p150_farmwife'], ['p150_picker'], ['p150_farmer', 'p150_drover']].forEach((who, i) => add({ key: 'green' + i, home: 'clearing', dest: 'greenroot', chain: ['p79_road_w', 'p79_greenroad', 'p79_road_e'], who, id: 'p152_carter', set: 'road', every: 2, off: [0, 1, 1][i], dep: [6.5, 6.5, 9][i], stay: 1.5 }));
+  // the Tiers to the White Mile: up the waist at the dead hour, the shelf till four, and down; every night now
+  [['p149_u4', 'p149_u2'], ['p149_bolt'], ['p149_u2']].forEach((who, i) => add({ key: 'scav' + i, home: 'p92_tiers', dest: 'p97_mile', chain: [], tiersUp: true, who, id: 'p149_scav', set: 'scav', every: 1, off: 0, dep: [0.25, 0.5, 1][i], stay: 2.5 - i * 0.4 }));
   // the Wall to Redoubt Zero by the mast: the relief waits in the mooring-yard, and is at the Redoubt's mast-yard after
-  [0, 1, 2].forEach((i) => add({ key: 'relief' + i, home: 'p100_wall', dest: 'p114_redoubt', chain: [], who: ['p100_tr_a', 'p100_tr_c'], id: 'p148_trooper', set: 'relief', every: 3, off: i, dep: 10 + i * 0.5, stay: 4, wait: [305.5, 99.5], at: (m) => (typeof REDOUBT114 !== 'undefined' ? [REDOUBT114.Z.arrive[0] + 2.4, REDOUBT114.Z.arrive[1] - 1.6] : null), byAir: 1.5 }));
+  [0, 1, 2].forEach((i) => add({ key: 'relief' + i, home: 'p100_wall', dest: 'p114_redoubt', chain: [], who: [['p100_tr_a', 'p100_tr_c'], ['p100_tr_b', 'p100_tr_d'], ['p100_tr_c']][i], id: 'p148_trooper', set: 'relief', every: 1, off: 0, dep: [10, 13.5, 16][i], stay: 4, wait: [[305.5, 99.5], [303.5, 101.5], [307.5, 101]][i], at: (m) => (typeof REDOUBT114 !== 'undefined' ? [REDOUBT114.Z.arrive[0] + 2.4 - i * 1.3, REDOUBT114.Z.arrive[1] - 1.6 + (i & 1) * 1.1] : null), byAir: 1.5 }));
 
   // where a road runs through a place (the people of Phase 152 walk the same roads)
   function roadOf(id) { try { return typeof PEOPLE148 !== 'undefined' && PEOPLE148.roadOf ? PEOPLE148.roadOf(id) : null; } catch (e) { return null; } }
@@ -133,9 +136,9 @@ const LIFE155 = (function () {
   // the Watch at the Rift: a fret-crawler on Redoubt Zero's apron, some days, at an hour of its own
   EV.push({ key: 'fight', maps: ['p114_redoubt'], days: 0.5, len: 0.45, hourOf: (d) => 8 + hash(d, 1, 155) * 9, kind: 'fight' });
   // hunters, small game only: morning and evening, away from the hounds
-  for (const id of ['deepwoods', 'p22_hanger', 'p20_downs']) for (const [h0, h1] of [[6.5, 10], [16.5, 19]]) EV.push({ key: 'hunt_' + id + h0, maps: [id], days: 0.6, from: h0, to: h1, kind: 'hunt' });
+  for (const id of ['deepwoods', 'p22_hanger', 'p20_downs', 'p79_road_w', 'p79_road_e', 'p83_stride']) for (const [h0, h1] of [[6.5, 10], [16.5, 19]]) EV.push({ key: 'hunt_' + id + h0, maps: [id], days: 0.6, from: h0, to: h1, kind: 'hunt' });
   // fishing at the water's edge
-  for (const id of ['cantabile_cay', 'cantabile_harbour', 'flume_landing']) for (const [h0, h1] of [[5, 11], [15, 19.5]]) EV.push({ key: 'fish_' + id + h0, maps: [id], days: 0.75, from: h0, to: h1, kind: 'fish' });
+  for (const id of ['cantabile_cay', 'cantabile_harbour', 'flume_landing', 'p49_meadow', 'p83_poundstair', 'oakhaven', 'p22_combe']) for (const [h0, h1] of [[5, 11], [15, 19.5]]) EV.push({ key: 'fish_' + id + h0, maps: [id], days: 0.75, from: h0, to: h1, kind: 'fish' });
   function evWindow(ev, day) {
     if (hash(day, strHash(ev.key), 3) >= ev.days) return null;
     if (ev.hourOf) { const h0 = ev.hourOf(day); return [h0, h0 + ev.len]; }
@@ -221,7 +224,15 @@ const LIFE155 = (function () {
     } else {
       const ev = o.ev, [x, y, a] = o.at, T = TXp();
       if (ev.kind === 'fight') {
-        list.push(prop(key, 'fretcrawler', x, y, T.crawler || '', { _crawler: 1, scale: 1 }));
+        // a real foe ("Let me join in", the owner, 8 Dec): the player may fight it beside the troopers. Arriving late,
+        // it has taken the troopers' blows already; arriving after they have killed it (or after you did), it lies still
+        const f = fightF(o, hourNow());
+        if (slain[key] || f >= KILL || typeof ENEMIES === 'undefined' || !ENEMIES.fretcrawler || typeof hydrate !== 'function') list.push(flat(key, x, y));
+        else {
+          const e = { kind: 'enemy', type: 'fretcrawler', x, y, facing: a, transient: true, _p155: key, _crawler: 1 };
+          hydrate(e); e.hp = Math.max(1, Math.ceil(e.hpMax * (1 - f / KILL))); e.alertT = 4;
+          list.push(e);
+        }
         [0, 2.1, 4.2].forEach((da, i) => list.push(person(m, key, i, ['p100_tr_a', 'p100_tr_b', 'p100_tr_d'][i], 'p148_trooper', 'wall', x + Math.cos(da) * 1.25, y + Math.sin(da) * 1.25, da + PI)));
       } else if (ev.kind === 'hunt') {
         list.push(prop(key, 'p155_snare', x + Math.cos(a) * 0.55, y + Math.sin(a) * 0.55, T.snare || '', { scale: 0.6 }));
@@ -237,6 +248,10 @@ const LIFE155 = (function () {
     }
     return list;
   }
+  // the fight: a fret-crawler the troopers kill at about three-fifths of its window if nobody helps
+  const KILL = 0.62, slain = {};
+  const fightF = (o, h) => Math.max(0, Math.min(1, (h - o.w[0]) / (o.w[1] - o.w[0])));
+  function flat(key, x, y) { return prop(key, 'fretcrawler', x, y, TXp().crawler || '', { _crawler: 1, _flat: 1, scale: 0.5 }); }
   function move(list, o, h) {
     if (o.walk) {
       const s = o.seg, L = pathLen(s.pts), k = Math.max(0, Math.min(1, (h - s.t0) / (s.t1 - s.t0))), f = s.f0 + (s.f1 - s.f0) * k;
@@ -245,15 +260,20 @@ const LIFE155 = (function () {
       return;
     }
     if (o.ev && o.ev.kind === 'fight') {
-      // the troopers close and strike in turn; the crawler writhes, then is flattened and still
-      const f = Math.max(0, Math.min(1, (h - o.w[0]) / (o.w[1] - o.w[0]))), c = list[0], t = h * 90;
-      if (c && c._crawler) {
-        if (f < 0.62) { c.sprite = Math.floor(t * 4) % 2 ? 'fretcrawler_a1' : 'fretcrawler_a2'; c.scale = 1; }
-        else { c.sprite = 'fretcrawler'; c.scale = Math.max(0.35, 1 - (f - 0.62) * 3); c.label = (TXp().crawler || ''); }
+      // the troopers close and strike in turn; its strength goes as their blows land (never above what they leave it),
+      // and the player's blows count as well. When it is dead, by their hands or the player's, it lies flat and still
+      const f = fightF(o, h), t = h * 90, c = list[0], key = c && c._p155;
+      if (c && c.kind === 'enemy' && !c._gone) {
+        const cap = c.hpMax * (1 - f / KILL);
+        if (!c.dead && cap <= 0) { c.dead = true; c.solid = false; c.hidden = true; }   // the troopers' kill: no reward for the player
+        else if (!c.dead && c.hp > Math.ceil(cap)) { c.hp = Math.max(1, Math.ceil(cap)); c.animHurt = Math.max(c.animHurt || 0, 0.4); }   // a trooper's blow lands: it flinches, and shows
+        if (c.dead) { c._gone = true; slain[key] = true; const fl = flat(key, c.x, c.y); list.push(fl); if (G.map && G.map.entities) G.map.entities.push(fl); }
       }
-      for (let i = 1; i < list.length; i++) {
-        const e = list[i], da = [0, 2.1, 4.2][i - 1], lunge = f < 0.62 ? Math.max(0, Math.sin(t * 3.2 + i * 2.1)) * 0.45 : 0;
-        const r = 1.25 - lunge; e.x = c.x + Math.cos(da) * r; e.y = c.y + Math.sin(da) * r; e.facing = da + PI;
+      const live = c && c.kind === 'enemy' && !c.dead, at = live ? c : (list.find((e) => e && e._flat) || c);
+      for (let i = 1, k = 0; i < list.length; i++) {
+        const e = list[i]; if (!e || e.kind !== 'npc') continue;
+        const da = [0, 2.1, 4.2][k] + (live ? 0 : 0.4), lunge = live ? Math.max(0, Math.sin(t * 3.2 + k * 2.1)) * 0.45 : 0; k++;
+        const r = (live ? 1.25 : 1.6) - lunge; e.x = at.x + Math.cos(da) * r; e.y = at.y + Math.sin(da) * r; e.facing = da + PI;
       }
     }
   }
@@ -304,6 +324,6 @@ const LIFE155 = (function () {
     if (typeof update === 'function') { const _u = update; update = function (dt) { const r = _u.apply(this, arguments); try { tick(dt); } catch (e) { warnOnce('tick', e); } return r; }; }
   }
   try { wire(); } catch (e) { warnOnce('wire', e); }
-  return { reach, J, EV, plan, wanted, sync, tick, live, destSpot, placeFor, evWindow, paint, SPEED, oriented, walkSegs };
+  return { slain, KILL, reach, J, EV, plan, wanted, sync, tick, live, destSpot, placeFor, evWindow, paint, SPEED, oriented, walkSegs };
 })();
 if (typeof window !== 'undefined') window.LIFE155 = LIFE155;

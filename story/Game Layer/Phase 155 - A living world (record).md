@@ -81,28 +81,40 @@ Names and labels:
 
 Every line has its French.
 
-## 4. Decisions that are the owner's
+## 4. The owner's rulings (8 Dec)
 
-- **[PROPOSED]** Who travels, which days, at what hours, and how long they stay.
-- **[PROPOSED]** That travellers camp on the road at night rather than walk it.
-- **[PROPOSED]** How often the fret-crawler comes (about one day in two), and that it dies without the player.
-- **[PROPOSED]** Where the hunters and fishers work, and every line above.
+Shown the pictures, he ruled (`story/Game Layer/Rulings of 8 Dec 2026.md`):
+- **"More often."** The journeys were doubled:
+  - Wethercombe sends four groups, two a day;
+  - Oakhaven sends two groups out to Wethercombe, one a day;
+  - three groups of carters go each way to Stillwater Landing and Greenroot;
+  - three groups of scavengers go up every night;
+  - the relief comes three times a day.
+  
+  No place has more than five small groups away at once.
+- **"Keep the camps."** As built.
+- **"Let me join in."** The fret-crawler is now a real foe, fought the game's own way:
+  - it is half-seen until it moves or is struck (Vol II);
+  - the troopers' blows wear it down and show it, and left to them they kill it at about three-fifths of its window;
+  - the player may fight it; if the player kills it, the reward and the loot are the player's;
+  - once dead, it stays dead for that day, even after the player leaves and comes back.
+- **"Keep, more places."** The lines are approved. Hunters were added on the Long Common, in Greenroot Wood and on the Stride. Fishing was added in the water-meadow (canon by Oakhaven, Book One), the Flume's Pound Stair, Oakhaven and Wethercombe. Greenroot's water was tried and dropped: there is no ground there far enough from its hounds.
 
 ## 5. Checks
 
-`test/life155.test.js` (17 checks):
+`test/life155.test.js` (18 checks):
 - the French;
 - no random numbers;
 - small game only;
 - the four journeys are there;
-- at most two of a place away at once over twelve days;
+- more often, but at most five groups of a place away at once over twelve days;
 - nobody on a road by night;
 - walkers on each stretch at its hour;
 - open ground at the far end;
 - the camp has a fire and a bedroll each;
 - leaving a place takes its travellers with it;
 - the relief in the mooring-yard and the mast-yard;
-- the fight on the apron, with three troopers, ending still and then gone;
+- the fight on the apron: a real foe with three troopers; their blows tell; left to them it ends dead and still, then gone; the player may kill it, and it stays dead;
 - the hunters and fishers are reachable, off the roads, away from hounds, the fishers at the water, and talking of their work;
 - nothing saved;
 - no page errors.

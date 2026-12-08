@@ -1,7 +1,7 @@
 // Phase 155: a living world. Pictures into screenshots/p155/155-*.jpg, films' frames into screenshots/p155/155-gif*/
 // (JPEG, q 85), 1280 x 800, in the Cinematic preset.
 //   PREVIEW_URL=http://127.0.0.1:39471 tools/dev/browser.sh node tools/dev/shots152.js [OUTDIR] [PREFIX=before] [name ...]
-// Names: fight fight2 hunt fish fish2 walk camp relief arrive scav gifight gifwalk (default: all).
+// Names: fight fight2 hunt hunt2 hunt3 fish fish2 fish3 fish4 fish5 fish6 walk camp relief arrive scav gifight gifwalk join gifjoin (default: all).
 'use strict';
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright');
 const fs = require('fs'), path = require('path');
@@ -93,6 +93,23 @@ const want = (k) => !ONLY.length || ONLY.includes(k);
   { const [d, h] = await evDay('hunt_p20_downs16.5'); await look('hunt2', 'p20_downs', d, h, "(q) => q.id === 'p155_hunter'", 4, 0.7, 0.06); }
   { const [d, h] = await evDay('fish_cantabile_cay5'); await look('fish', 'cantabile_cay', d, h + 2.5, "(q) => q.id === 'p155_fisher'", 3.6, 0.5, -0.12); }
   { const [d, h] = await evDay('fish_flume_landing15'); await look('fish2', 'flume_landing', d, h, "(q) => q.id === 'p155_fisher'", 3.6, 0.5, -0.12); }
+  { const [d, h] = await evDay('hunt_p79_road_w6.5'); await look('hunt3', 'p79_road_w', d, h, "(q) => q.id === 'p155_hunter'", 3.6, -0.6, 0.06); }
+  for (const [n, map, key] of [['fish3', 'p49_meadow', 'fish_p49_meadow5'], ['fish4', 'oakhaven', 'fish_oakhaven15'], ['fish5', 'p83_poundstair', 'fish_p83_poundstair5'], ['fish6', 'p22_combe', 'fish_p22_combe15']]) { const [d, h] = await evDay(key); await look(n, map, d, h + 1.5, "(q) => q.id === 'p155_fisher'", 3.6, 0.5, -0.12); }
+  // joining in: the player stands at the fight and strikes the crawler with the troopers
+  if (want('join') || want('gifjoin')) {
+    await look('join', 'p114_redoubt', fd, fw[0] + 0.02, '(q) => q._crawler', 3.2, 0.3, -0.3);
+    if (want('gifjoin')) {
+      const dir2 = path.join(OUT, PRE + '-gifjoin'); fs.mkdirSync(dir2, { recursive: true }); const clip = await canvasBox();
+      for (let i = 0; i < 70; i++) {
+        await ev((i) => { const c = G.ents.find((q) => q && q._crawler && q.kind === 'enemy'); const cam = Engine.cam;
+          if (c && !c.dead) { const d = Math.hypot(c.x - cam.x, c.y - cam.y); if (d > 2.1) { cam.x += (c.x - cam.x) / d * 0.1; cam.y += (c.y - cam.y) / d * 0.1; } SH.place(cam.x, cam.y, Math.atan2(c.y - cam.y, c.x - cam.x), -0.32); if (i > 10 && i % 7 === 0) { try { G.player.atkCool = 0; attack(['slash right', 'chop down', 'slash left'][i % 3]); } catch (e) { /* none */ } } }
+          G.tod += 0.12 / 90 / 24; const t = G.tod; SH.step(1); G.tod = t; LIFE155.sync(); G.player.hp = G.player.hpMax; SH.clearMsgs(); SH.frame(); }, i);
+        await page.waitForTimeout(40); await ev(() => SH.frame());
+        await page.screenshot({ path: path.join(dir2, 'f' + String(i).padStart(3, '0') + '.png'), clip });
+      }
+      console.log('frames', dir2);
+    }
+  }
   const jd = await ev(() => { const j = LIFE155.J.find((q) => q.key === 'combe0'); let d = 0; while (!LIFE155.plan(j, d)) d++; return [d, LIFE155.plan(j, d)]; });
   const [cd, segs] = jd; const wseg = segs.find((s) => s.map === 'p83_wethers' && s.pts && !s.camp), camp = segs.find((s) => s.camp);
   await look('walk', 'p83_wethers', cd, wseg.t0 + (wseg.t1 - wseg.t0) * 0.4, "(q) => q.kind === 'npc'", 6, -2.4, 0.05);

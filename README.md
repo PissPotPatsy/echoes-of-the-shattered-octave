@@ -102,7 +102,7 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
 | ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
 
-**A living world (Phase 155, 7 December 2026).** People now have lives beyond their own place, a few at a time. Wethercombe's drovers walk the drove road to Oakhaven's gate and back. Oakhaven's carters take the Flume road to Stillwater Landing and the Greenroot road to Greenroot. The Tiers' scavengers climb to the White Mile at the dead hour. The Watch's relief waits at the Wall's mast and stands in Redoubt Zero's yard. Travellers caught by nightfall camp by a small fire. Now and then the Watch kills a fret-crawler on Redoubt Zero's apron, hunters work snares for hares, and people fish on Driftwood Cay, the Cantabile mole and Stillwater's basin.
+**A living world (Phase 155, 7 December 2026).** People now have lives beyond their own place, a few at a time. Wethercombe's drovers walk the drove road to Oakhaven's gate and back. Oakhaven's carters take the Flume road to Stillwater Landing and the Greenroot road to Greenroot. The Tiers' scavengers climb to the White Mile at the dead hour. The Watch's relief waits at the Wall's mast and stands in Redoubt Zero's yard. Travellers caught by nightfall camp by a small fire. Now and then a fret-crawler comes up on Redoubt Zero's apron, and you can fight it beside the Watch or leave it to them. Hunters work snares for hares in six woods and commons. People fish in seven places, from Driftwood Cay to Oakhaven's water-meadow.
 
 | | |
 |---|---|

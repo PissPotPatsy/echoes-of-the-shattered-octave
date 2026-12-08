@@ -72,13 +72,20 @@ check(/index\.html/.test('index.html') && /js\/life155\.js\?v=\d+/.test(read('in
       const rj = L.J.find((j) => j.key === 'relief0'); let rd = 0; while (!L.plan(rj, rd)) rd++;
       const wait = go('p100_wall', rd, rj.dep - 0.3, [305, 101]).filter((e) => e.kind === 'npc'); o.wait = wait.length && wait.every((e) => e.x > 296 && e.x < 318 && e.y > 90 && e.y < 108);
       const rz = go('p114_redoubt', rd, rj.dep + 2).filter((e) => e.kind === 'npc' && e.id === 'p148_trooper'); o.arrive = rz.length >= 2 && rz.every((e) => Math.hypot(e.x - REDOUBT114.Z.arrive[0], e.y - REDOUBT114.Z.arrive[1]) < 5);
-      // 4. the fight on the apron
+      // 4. the fight on the apron: a real foe; the troopers kill it if you do not, and you may kill it yourself
       let fd = 0, w = null; while (!(w = L.evWindow(L.EV[0], fd))) fd++;
       const A = REDOUBT114.Z.apron;
       const f1 = go('p114_redoubt', fd, w[0] + 0.05); const cr = f1.find((e) => e._crawler), tr = f1.filter((e) => e.kind === 'npc' && /^p100_tr_/.test(e.sprite) && Math.hypot(e.x - cr.x, e.y - cr.y) < 2);
-      o.fight = { crawler: !!cr && /^fretcrawler_a[12]$/.test(cr.sprite), onApron: !!cr && cr.x >= A[0] && cr.x <= A[2] && cr.y >= A[1] && cr.y <= A[3], troopers: tr.length };
-      G.tod = (w[0] + (w[1] - w[0]) * 0.9) / 24; update(0.2); o.fight.still = cr.sprite === 'fretcrawler' && cr.scale < 1;
+      o.fight = { foe: !!cr && cr.kind === 'enemy' && cr.type === 'fretcrawler' && !cr.dead && cr.hp > 0 && cr.hp <= cr.hpMax, onApron: !!cr && cr.x >= A[0] && cr.x <= A[2] && cr.y >= A[1] && cr.y <= A[3], troopers: tr.length };
+      const hp0 = cr.hp; G.tod = (w[0] + (w[1] - w[0]) * 0.4) / 24; update(0.2); o.fight.blows = cr.hp < hp0;
+      G.tod = (w[0] + (w[1] - w[0]) * 0.9) / 24; update(0.2); o.fight.still = cr.dead && G.map.entities.some((e) => e && e._flat && !e.hidden);
       G.tod = (w[1] + 0.1) / 24; update(0.2); o.fight.gone = !G.map.entities.some((e) => e && e._crawler);
+      // the player's own kill: the reward is the player's, and it stays dead on coming back
+      let fd2 = fd + 1, w2 = null; while (!(w2 = L.evWindow(L.EV[0], fd2))) fd2++;
+      const f2 = go('p114_redoubt', fd2, w2[0] + 0.05); const c2 = f2.find((e) => e._crawler && e.kind === 'enemy');
+      const xp0 = G.player.xp, k0 = G.player.kills; c2.hp = 0; killEnemy(c2); update(0.2);
+      o.fight.mine = G.player.kills === k0 + 1 && G.map.entities.some((e) => e && e._flat && !e.hidden);
+      const back = go('p114_redoubt', fd2, w2[0] + 0.1); o.fight.stays = !back.some((e) => e._crawler && e.kind === 'enemy') && back.some((e) => e._flat);
       // 5. hunters and fishers: off the roads, away from the hounds, the fishers at the water
       o.work = [];
       const WALK = /road|track|cobble|_path|path$|sett|flag|lane|causeway|street|pave/i, WATER = /water|sea|tide|basin|surf|wave|harbour|brine|shallow/i;
@@ -95,16 +102,17 @@ check(/index\.html/.test('index.html') && /js\/life155\.js\?v=\d+/.test(read('in
       G.flags = JSON.parse(flags);
       return o;
     });
-    check(r.maxAway >= 1 && r.maxAway <= 2, 'no place has more than two of its travellers away at once over twelve days (most: ' + r.maxAway + ')');
+    check(r.maxAway >= 2 && r.maxAway <= 5, 'more often (ruled 8 Dec), but no place has more than five small groups away at once over twelve days (most: ' + r.maxAway + ')');
     check(r.nightWalk === 0, 'nobody walks a road between nine at night and five in the morning, but the scavengers (' + r.nightWalk + ')');
     check(r.walks.length >= 3 && r.walks.every((w) => w.n >= 1 && w.d < 1.2), 'Wethercombe\'s drovers are seen walking each stretch of the way at its hour: ' + JSON.stringify(r.walks));
     check(r.dest.n >= 1 && r.dest.ok, 'and stand at the far end, on open ground (' + JSON.stringify(r.dest) + ')');
     check(r.camp && r.camp.fire && r.camp.rolls === r.camp.folk && r.camp.folk >= 1, 'a night on the road: a small fire and a bedroll each (' + JSON.stringify(r.camp) + ')');
     check(r.leftClean, 'leaving a place takes its travellers with it');
     check(r.wait && r.arrive, 'the Watch\'s relief waits in the Wall\'s mooring-yard and stands in the Redoubt\'s mast-yard after');
-    check(r.fight.crawler && r.fight.onApron && r.fight.troopers === 3, 'a fret-crawler on the Redoubt\'s apron, three troopers at it (' + JSON.stringify(r.fight) + ')');
-    check(r.fight.still && r.fight.gone, 'and it ends still, and is gone after');
-    check(r.work.length === 12 && r.work.every((w) => w.n >= 1 && w.unreach === 0 && w.road === 0 && w.hound === 0 && w.water && w.talk), 'hunters and fishers where you can walk to them, off the roads, away from the hounds, the fishers at the water, talking of it: ' + JSON.stringify(r.work.filter((w) => !(w.n >= 1 && w.unreach === 0 && w.road === 0 && w.hound === 0 && w.water && w.talk))));
+    check(r.fight.foe && r.fight.onApron && r.fight.troopers === 3, 'a fret-crawler, a real foe, on the Redoubt\'s apron, three troopers at it (' + JSON.stringify(r.fight) + ')');
+    check(r.fight.blows && r.fight.still && r.fight.gone, 'the troopers\' blows tell on it; left to them, it ends dead and still, and is gone after');
+    check(r.fight.mine && r.fight.stays, 'the player may kill it (ruled 8 Dec: "Let me join in"), and it stays dead on coming back');
+    check(r.work.length === 26 && r.work.every((w) => w.n >= 1 && w.unreach === 0 && w.road === 0 && w.hound === 0 && w.water && w.talk), 'hunters and fishers in thirteen places (more, ruled 8 Dec), where you can walk to them, off the roads, away from the hounds, the fishers at the water, talking of it: ' + JSON.stringify(r.work.filter((w) => !(w.n >= 1 && w.unreach === 0 && w.road === 0 && w.hound === 0 && w.water && w.talk))));
     check(!r.saved, 'nobody of this is saved');
     check(errors.length === 0, 'no page errors or warnings' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
   } catch (e) { fails++; console.log('FAIL ' + (e && e.stack || e)); }
