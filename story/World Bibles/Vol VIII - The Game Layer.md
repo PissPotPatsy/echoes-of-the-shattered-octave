@@ -2533,6 +2533,20 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 163: Sol-Luminary's rooms, lived in, and Stillwater's findings (built, 8 Dec)
+Record: `story/Game Layer/Phase 163 - Sol-Luminary's rooms, and Stillwater (record).md`. Book Two's rooms go on past Port Cantabile, to the Umbral Tiers, the anchor-house, the Basilica school and the Vigil, as of Harvestmonth 419.
+- **Canon.**
+  - "the windows painted black and the awnings drawn" (Book Two, Part Two, 635); "shuttered lamps" (741); "the hanging houses were full" (923).
+  - The gutted house's "black-painted window" (941); the anchor-houses, "squat towers of stone" (1243).
+  - The school's black lancets and the Vigil's window on the white peaks (Phase 96, ruled).
+- **Built.**
+  - The Tiers' rooms under black beams, with every window painted over and no daylight.
+  - The hanging-house family seated at their table with cups, and one at the frame for black cloth.
+  - Stone and limewashed vaults on ribs for the anchor-house, the school and the cell.
+  - The Vigil's one window letting in the day; the school's benches and desk in 3D.
+- **Stillwater.** Nothing built: the lockkeeper's door is shut by design (Phase 16), and the books give no room. Three choices are left for the owner.
+- **[PROPOSED].** The heights; the family's hours at the table; the stool's line.
+
 #### Phase 162: ceilings to the house, windows to the day, and Book Two's rooms (built, 8 Dec)
 Record: `story/Game Layer/Phase 162 - Ceilings, windows and Book Two's rooms (record).md`. The owner, 8 Dec: "lighting through windows is an excellent idea. decide the ceiling heights and shapes by what the building looks like and by how rich or wealthy and handy that person may be."
 - **Canon.**

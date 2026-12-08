@@ -126,11 +126,16 @@ const ROOMS162 = (function () {
     p16k_kestrel_below: { kind: 'ship', ceil: null, beam: null, seats: 'none', own: true },
     p50_hold: { kind: 'ship', ceil: null, beam: null, seats: 'none', own: true },
   });
-  for (const id in HOUSE) {
-    const R = ROOMS[id], H = HOUSE[id]; if (!R) continue;
+  function house(id, H) {
+    if (H) HOUSE[id] = H; else H = HOUSE[id];
+    const R = ROOMS[id]; if (!R || !H) return;
     R.means = H.means; R.handy = !!H.handy; R.front = !!H.front;
     if (H.shape) { R.shape = H.shape; R.ceil = H.top; R.plate = H.plate; R.top = H.top; R.finish = H.finish; R.truss = H.truss; R.ribs = H.ribs; R.rose = H.rose; }
+    if (H.blackout) R.blackout = true;
+    if (H.glass) R.glass = H.glass;
   }
+  for (const id in HOUSE) house(id);
+  const HANDS = [];   // later phases' own hand pieces (js/rooms163.js on)
 
   // ---------------------------------------------------------------- the room's extent and its ceiling's profile
   function geom(m) {
@@ -308,7 +313,7 @@ const ROOMS162 = (function () {
     modest: { n: 2, style: 'leads', w: 0.42, h: 0.46, sill: 0.5, mat: 9, tint: [0.86, 0.94, 0.9], k: 0.85 },
     well: { n: 3, style: 'curtain', w: 0.5, h: 0.6, sill: 0.45, mat: 10, tint: [0.92, 0.96, 1.0], k: 1.0 },
     rich: { n: 4, style: 'curtain', w: 0.56, h: 0.78, sill: 0.4, mat: 10, tint: [0.95, 0.97, 1.0], k: 1.15 },
-    civic: { n: 3, style: 'tall', w: 0.48, h: 0.8, sill: 0.5, mat: 10, tint: [0.88, 0.94, 0.96], k: 1.05 },
+    civic: { n: 3, style: 'tall', w: 0.46, h: 0.98, sill: 0.5, mat: 10, tint: [0.88, 0.94, 0.96], k: 1.05 },
     work: { n: 2, style: 'leads', w: 0.5, h: 0.42, sill: 0.6, mat: 9, tint: [0.8, 0.88, 0.84], k: 0.9 },
     ship: { n: 2, style: 'scuttle', w: 0.24, h: 0.24, sill: 0.55, mat: 9, tint: [0.9, 0.95, 1.0], k: 0.45 },
   };
@@ -318,36 +323,46 @@ const ROOMS162 = (function () {
     cantabile_widow: { at: [[6.6, 'front']], move: { sign: 'hide' } },            // "One window onto the harbour" (Phase 17's text)
     cantabile_chandler: { at: [[9.4, 'front']], move: { p17c_helm: 'sill' } },    // "a diving-helm in the window" (Book Two, Ch1-3, 427)
   };
-  const ADOPT = /(^|_)window$/;   // the windows earlier phases painted: theirs are the spots (homes150, governor46, grove31)
+  const ADOPT = /(^|_)(window|lancet|sqlancet)$/;   // the windows earlier phases painted: theirs are the spots (homes150, governor46, grove31, school96)
+  const adopts = (e) => e && e.kind === 'deco' && (ADOPT.test(String(e.sprite)) || (e.sprite === 'sign' && /^A window/i.test(String(e.label || ''))));
 
+  // the walls with the outside behind them: from the wall, outward to the map's edge, nothing but solid (a thick wall, a
+  // rock face, the house's own mass); never a wall between two rooms
+  const solidAt = (m, x, y) => { const c = m.get(x, y); return !!c && !c.door && !c.portal && c.top == null; };
+  function outsideWall(m, wx, wy, nx, ny) {
+    for (let x = wx, y = wy; x >= 0 && y >= 0 && x < m.w && y < m.h; x -= nx, y -= ny) if (!solidAt(m, x, y)) return false;
+    return true;
+  }
   function wallSpots(m, R) {
     const W = m.w, H = m.h, out = [];
     const doorAt = (x, y) => { const c = m.get(x, y); return c && (c.door || c.portal); };
-    let front = null;
-    if (R.front) for (let y = 0; y < H && !front; y++) for (let x = 0; x < W; x++) if ((x === 0 || y === 0 || x === W - 1 || y === H - 1) && doorAt(x, y)) { front = x === 0 ? 'w' : x === W - 1 ? 'e' : y === 0 ? 'n' : 's'; break; }
     const sides = { n: [0, 1], s: [0, -1], w: [1, 0], e: [-1, 0] };
+    // the front: the side the way out is on (a room cut into rock, a row built back to back)
+    let front = null;
+    if (R.front) for (let i = 0; i < m.cells.length && !front; i++) { const c = m.cells[i]; if (!c || !c.portal) continue; const x = i % W, y = (i / W) | 0; for (const [side, [nx, ny]] of Object.entries(sides)) if (U.walkFree(m, x + nx + 0.5, y + ny + 0.5) && !doorAt(x + nx, y + ny)) { front = side; break; } }
     for (const [side, [nx, ny]] of Object.entries(sides)) {
       if (front && side !== front) continue;
-      const len = nx ? H : W;
-      for (let t = 1; t < len - 1; t++) {
-        const wx = nx ? (side === 'w' ? 0 : W - 1) : t, wy = nx ? t : (side === 'n' ? 0 : H - 1);
-        const ix = wx + nx, iy = wy + ny, c = m.get(wx, wy);
-        if (!c || c.door || c.portal || c.top != null || !U.walkFree(m, ix + 0.5, iy + 0.5)) continue;
+      for (let iy = 0; iy < H; iy++) for (let ix = 0; ix < W; ix++) {
+        const wx = ix - nx, wy = iy - ny;
+        if (wx < 0 || wy < 0 || wx >= W || wy >= H) continue;
+        if (!U.walkFree(m, ix + 0.5, iy + 0.5) || doorAt(ix, iy) || !solidAt(m, wx, wy) || !outsideWall(m, wx, wy, nx, ny)) continue;
         let near = false; for (let d = -1; d <= 1; d++) { const qx = nx ? wx : wx + d, qy = nx ? wy + d : wy; if (doorAt(qx, qy)) near = true; }
         if (near) continue;
-        out.push({ side, nx, ny, x: nx ? (side === 'w' ? 1 : W - 1) : wx + 0.5, y: nx ? wy + 0.5 : (side === 'n' ? 1 : H - 1), t });
+        const t = nx ? iy : ix;
+        out.push({ side, nx, ny, x: nx ? (nx > 0 ? ix : ix + 1) : ix + 0.5, y: nx ? iy + 0.5 : (ny > 0 ? iy : iy + 1), t, wx, wy });
       }
     }
     return out;
   }
   function chooseWindows(m, R, pieces) {
-    const M_ = MEANS[R.means] || MEANS.modest, f = R.shape ? profile(R, geom(m)) : null, g = geom(m);
+    // (`glass`: a house whose windows are finer or plainer than its means: the Vigil's one small glazed window)
+    const M_ = Object.assign({}, MEANS[R.means] || MEANS.modest, R.glass ? (({ n, ...rest }) => rest)(MEANS[R.glass]) : {}), f = R.shape ? profile(R, geom(m)) : null, g = geom(m);
     const ceilAt = (x, y) => { if (f && g) { const [a, b] = g.ab(x, y); return f(a, b); } return m.ceilAt ? m.ceilAt(x | 0, y | 0) : (m.ceilZ || 1); };
     const spots = wallSpots(m, R), chosen = [];
     const blocked = (s) => {
       const cx = s.x + s.nx * 0.25, cy = s.y + s.ny * 0.25;
       for (const p of pieces) { if (p.t === 'item' || p.t === 'rug' || p.t === 'counter' || p.x == null) continue; const r = p.t === 'hearth' ? 1.25 : /shelf|bed|board|settle|pegs|seal|dulcimer|desk|wallshelf|ladder|basin/.test(p.t) ? 1.0 : 0.35; if (Math.hypot(p.x - cx, p.y - cy) < r) return true; }
-      for (const e of m.entities) if (e && !e.hidden && e.kind === 'deco' && e.sprite && !e._l160 && !ADOPT.test(String(e.sprite)) && Math.hypot(e.x - cx, e.y - cy) < 0.7) return true;   // (a banner, a board, a rack hung on the wall)
+      for (const e of m.entities) if (e && !e.hidden && e.kind === 'deco' && e.sprite && !e._l160 && !adopts(e) && Math.hypot(e.x - cx, e.y - cy) < 0.7) return true;   // (a banner, a board, a rack hung on the wall)
       return false;
     };
     const fit = (s) => { const top = ceilAt(s.x + s.nx * 0.05, s.y + s.ny * 0.05) - 0.1, sill = Math.min(M_.sill, top - 0.25); const h = Math.min(M_.h, top - sill); return h >= 0.24 ? { sill, h } : null; };
@@ -356,12 +371,12 @@ const ROOMS162 = (function () {
     const book = BOOK[m.id];
     if (book) for (const [x] of book.at) { const s = spots.slice().sort((a, b) => Math.abs((a.nx ? a.y : a.x) - x) - Math.abs((b.nx ? b.y : b.x) - x))[0]; if (s) take(s, 'book'); }
     // 2. the windows earlier phases painted
-    for (const e of m.entities) if (e && e.kind === 'deco' && ADOPT.test(String(e.sprite))) {
+    for (const e of m.entities) if (adopts(e)) {
       const s = spots.slice().sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y))[0];
-      if (s && Math.hypot(s.x - e.x, s.y - e.y) < 1.2 && !chosen.some((c) => c.side === s.side && c.t === s.t) && take(s, 'painted')) chosen[chosen.length - 1].ent = e;
+      if (s && Math.hypot(s.x - e.x, s.y - e.y) < 1.2 && !chosen.some((c) => c.side === s.side && c.t === s.t) && take(s, 'painted')) { const w = chosen[chosen.length - 1]; w.ent = e; w.black = !!R.blackout || /black/i.test(String(e.label || '')); }
     }
     // 3. the rest, as many as the house could pay for, spread out
-    if (!book) {
+    if (!book && !R.blackout) {   // (the Umbral Tiers paint their windows black: no more are cut)
       const pool = spots.filter((s) => !blocked(s));
       const order = pool.map((s, i) => ({ s, k: hash(s.t, s.side.charCodeAt(0), U.hashStr(m.id)) - (Math.min(s.t, (s.nx ? m.h : m.w) - s.t) > 2 ? 0.4 : 0) })).sort((a, b) => a.k - b.k).map((o) => o.s);
       for (const s of order) {
@@ -385,7 +400,8 @@ const ROOMS162 = (function () {
       }
       return;
     }
-    M.quad(at(-hw, 0.006, z0), at(hw, 0.006, z0), at(hw, 0.006, z1), at(-hw, 0.006, z1), n, w.tint, w.mat, [[0, 0], [w.w, 0], [w.w, w.h], [0, w.h]]);
+    if (w.black) M.quad(at(-hw, 0.006, z0), at(hw, 0.006, z0), at(hw, 0.006, z1), at(-hw, 0.006, z1), n, [0.035, 0.034, 0.04], 2, [[0, 0], [w.w, 0], [w.w, w.h], [0, w.h]]);   // painted black: nothing comes through
+    else M.quad(at(-hw, 0.006, z0), at(hw, 0.006, z0), at(hw, 0.006, z1), at(-hw, 0.006, z1), n, w.tint, w.mat, [[0, 0], [w.w, 0], [w.w, w.h], [0, w.h]]);
     // a box from along s0..s1, out o0..o1 from the wall, z0..z1
     const B = (s0, s1, o0, o1, za, zb, col, mat) => { const p = at(s0, o0, za), q = at(s1, o1, zb); M.box(Math.min(p[0], q[0]), Math.min(p[1], q[1]), za, Math.max(p[0], q[0]), Math.max(p[1], q[1]), zb, col, mat); };
     // the frame round it: jambs, head and sill, deeper in the rock
@@ -448,6 +464,7 @@ const ROOMS162 = (function () {
   const seat = (p, list) => { p.seats = list; return p; };
   HOOKS.hand = function (m, out, F) {
     const id = m.id;
+    for (const fn of HANDS) try { fn(m, out, F); } catch (e) { warnOnce('hand ' + id, e); }
     if (id === 'cantabile_office') {
       // the long table, and a bench down each side of it where the Harbour's hands sit between tides
       const T = F.tables.find((t) => t.len > 1.2) || F.tables[F.tables.length - 1];
@@ -497,8 +514,7 @@ const ROOMS162 = (function () {
       if (R.kind === 'home' && w.style !== 'scuttle' && hash(i, 5, seed) < 0.6) w.items = ['jar', 'candle', 'cup'][Math.floor(hash(i, 6, seed) * 3)];
       drawWindow(M, w, seed + i);
       // the light inside it
-      const L = { kind: 'deco', sprite: null, x: w.x + w.nx * 1.35, y: w.y + w.ny * 1.35, lightCol: [0, 0, 0], solid: false, nopick: true, transient: true, _l160: 1, _r162: 'light' };
-      m.entities.push(L); w.light = L;
+      if (!w.black) { const L = { kind: 'deco', sprite: null, x: w.x + w.nx * 1.35, y: w.y + w.ny * 1.35, lightCol: [0, 0, 0], solid: false, nopick: true, transient: true, _l160: 1, _r162: 'light' }; m.entities.push(L); w.light = L; }
       // its picture for the classic renderer (hidden under the 3D one); a window an earlier phase painted keeps its own
       const piece = { t: 'window', x: w.x, y: w.y };
       if (w.ent) PIECE.set(w.ent, piece);
@@ -522,6 +538,6 @@ const ROOMS162 = (function () {
   };
 
   talkWire();
-  return { TX, TEXTS, HOUSE, MEANS, BOOK, geom, profile, chooseWindows, skyNow, dayness, SKY, beam3, paintWindow };
+  return { house, HANDS, TX, TEXTS, HOUSE, MEANS, BOOK, geom, profile, chooseWindows, skyNow, dayness, SKY, beam3, paintWindow };
 })();
 if (typeof window !== 'undefined') window.ROOMS162 = ROOMS162;
