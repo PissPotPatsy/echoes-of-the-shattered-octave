@@ -2533,7 +2533,24 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
-#### Phase 159: interiors at work, part one: Oakhaven (built, 8 Dec)
+#### Phase 160: rooms lived in, and the hearths (built, 8 Dec)
+Record: `story/Game Layer/Phase 160 - Rooms lived in (record).md`. The owner, 8 Dec, two standing rules. **Rooms are lived in:** every building, home, business, tavern and library has what would normally be in it, built to the room's structure, ceiling included, with flat 3D tables and benches where people sit, eat, read and work, and come and go. **Hearths are 3D,** floor to ceiling, with their chimneys on the roof over them. **Nobody sits at an empty table:** food and drink are in front of them, or carried there. Status: **ruled**.
+- **Canon.**
+  - The Boar: "Low black beams", the settles, the dulcimer with its strings cut on two iron hooks over the hearth, leather tankards, tables covered in felt, hush-lamps from every beam, the black board of rules, the flags (Book One, MS 1369 to 1382, 1510, 1614). Hetty puts the mug on the bar (1380).
+  - The Greenhall's carved tie-beams and posts, and the Queen's seal behind the Governor's chair (682).
+  - Lyra's house: her father's chair with its dented cushion, the notebooks on the shelf over the settle, the seven pipes on their pegs, her own chair, the loft, the cup, jar and slate (500 to 506, 2417).
+  - Orla rooted down through the floor, shoots on the chair-arms (1221, 1955).
+  - The hot brick in flannel on the Carders' hearth-rug (987).
+  - "Every household kept a knife by the washbasin"; the loaves rising past their tins (308).
+- **Built.**
+  - 25 rooms of the Reach before the Rite, each with its own ceiling height and beams, joists or rafters, and its furniture in 3D.
+  - Stone hearths floor to ceiling with real fires.
+  - The Boar's, Lyra's, Orla's and the baker's chimneys moved on their roofs over the hearths inside.
+  - People sitting with 3D legs. They fetch what they eat, drink or read at the bar, the pot or the shelf, and carry it to their seat; the empties stay after them.
+  - Wethercombe's households at table at meals and asleep at night.
+- **[PROPOSED].** Every ceiling height but the Boar's; the beam styles; the felt's colour; the dust sheet in the shut-up cottage; who sits where and when; Wethercombe's households; the readers, customers, people at prayer and the tannery hand; 36 lines.
+
+#### Phase 159: interiors at work, part one: Oakhaven (built, 8 Dec; approved 8 Dec)
 Record: `story/Game Layer/Phase 159 - Interiors at work, Oakhaven (record).md`. The owner, 8 Dec: "choose the largest next phase and proceed": ROADMAP W5, interiors, built in the story's order, Oakhaven before the Rite first.
 - **Canon.** The Greenhall's carved beams, the Synod's and the Consortium's banners, the Queen's seal where the Cantor's chair stood, the Governor's petitions (Book One, MS 682 to 684); the baker's husband (652); the tannery's reek and culvert (326, 2051); Rooke's census of the burl-sick (2397); Orla Hale rooted in her chair (1015); Lyra's notebooks (544).
 - **Built.** Banners, two Legionnaires at the Greenhall's door and three petitioners by day; Tull the baker at his oven; two tannery hands; a patient at Rooke's; a customer at the chandler's; things on the shelves at Orla Hale's, Lyra's and the Boar. Gone with the Greening. Status: the canon as cited; who, when and every line **[PROPOSED]**.

@@ -39,6 +39,8 @@ check(!/Math\.random/.test(src), 'people157 uses no random numbers');
       window.requestAnimationFrame = () => 0;
       const o = {}, flags = JSON.stringify(G.flags), Q = PEOPLE148, X = PEOPLE157.TX;
       try { PRESETS.apply('high'); } catch (e) { /* none */ }
+      // (Phase 160 seats these people: this suite tests the standing ones it put there, so the rooms are as built)
+      if (typeof LIVED160 !== 'undefined') GFX.lived160 = false;
       const go = (id, h) => { G.tod = h / 24; const m = G.maps[id]; loadMap(id, { x: m.spawn.x, y: m.spawn.y, dir: 0 }); G.state = 'play'; update(0.2); Q.settle(); update(0.2); return m; };
       const mine = (m, re) => m.entities.filter((e) => e && e.kind === 'npc' && re.test(e.id || ''));
       const vis = (l) => l.filter((e) => !e.hidden);
