@@ -2533,6 +2533,16 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 168: the famine graves, and the Pure Note through the walls (built, 8 Dec)
+Record: `story/Game Layer/Phase 168 - The famine graves, and the Pure Note through the walls (record).md`.
+- **Canon.**
+  - "I buried the Wetherby twins, and the Hale girl, and the miller's three, and eleven more that winter ... in ground so hard the sexton had to burn fires on it" (Book One, MS 849).
+  - The Pure Note "held over the town of Oakhaven without end, by day and by night, until the Rite" (2311), "like a lid" (2323).
+- **Built.**
+  - Sixteen stones east of the chapel for the seventeen dead, the earth black at their feet.
+  - The Pure Note heard through the walls of Oakhaven's houses (muffled), and full in the chapel, from the Church's coming to the Rite.
+- **[PROPOSED].** The graves' place and look; the twins sharing one grave.
+
 #### Phase 166: the scriptorium corrected by the book, and W6's lore brief (8 Dec)
 Record: `story/Game Layer/Phase 166 - W6 lore brief, the wilds, caves, crypts and dungeons (for the owner).md`.
 - **Canon.** The Veil-house "stood with no roof on it and eleven hundred years of records rotting in its cellars" (Book One, 5674). Its scriptorium had "Fourteen desks. Mine was by the second window." (4135)

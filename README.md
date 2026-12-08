@@ -108,6 +108,12 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 |---|---|
 | ![The Malting's clerks at their desks](screenshots/p161/161-malting.jpg) | ![A Wethercombe cottage's stack](screenshots/p161/161-combe.jpg) |
 
+**The famine graves, and the Pure Note through the walls (Phase 168, 8 December 2026).** Beside the chapel now stand the stones of the winter the orchards went, as Aldric counts them: the Wetherby twins in one grave, the Hale girl, the miller's three no bigger than loaves, and eleven more in a row, the earth black where the sexton burned fires to dig. And from the Church's coming until the Rite, the Pure Note is heard through the walls of every house in Oakhaven, and in full inside the chapel, where the choir is singing it.
+
+| |
+|---|
+| ![The famine graves beside the chapel](screenshots/p168/168-graves.jpg) |
+
 **The rooms that slipped through (Phase 165, 8 December 2026).** Ten rooms the earlier passes missed are now lived in, or left as their story leaves them. Your own house on Cooper's Row has joists and two small leaded windows. The Tarrows' house and the Wick House are dusty, with their hearths cold, no fire in the picture and no firelight. The Silent Veil's scriptorium has a limewashed vault, its west stove cold and its east one lit. The Bellwether's drovers sleep upstairs under the thatch, and the cellars are hewn and dark.
 
 | | |
