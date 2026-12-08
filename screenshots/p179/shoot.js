@@ -47,8 +47,11 @@ const OUT = process.argv[2], SPEC = JSON.parse(fs.readFileSync(process.argv[3], 
   const ev = (fn, arg) => page.evaluate(fn, arg);
   for (const s of SPEC) {
     const t0 = Date.now();
-    await ev((s) => { if (s.classic) R3D.setMode('off', { noSave: true }); else R3D.setMode('on', { noSave: true }); SH.at(s); SH.step(2); SH.place(s.x, s.y, s.dir, s.a); SH.frame(); }, s);
-    for (let i = 0; i < 3; i++) { await page.waitForTimeout(60); await ev((s) => { SH.place(s.x, s.y, s.dir, s.a); SH.frame(); }, s); }
+    await ev((s) => { if (s.classic) R3D.setMode('off', { noSave: true }); else R3D.setMode('on', { noSave: true }); SH.at(s); SH.step(2);
+      if (s.near) { const w = ORGANUM179.WALK.slice().sort((a, b) => Math.hypot(a.x - s.x, a.y - s.y) - Math.hypot(b.x - s.x, b.y - s.y))[0]; if (w) { const fx = Math.cos(w.facing), fy = Math.sin(w.facing); s.x = w.x + fx * s.near - fy * 0.8; s.y = w.y + fy * s.near + fx * 0.8; s.dir = Math.atan2(w.y - s.y, w.x - s.x); } }
+      SH.place(s.x, s.y, s.dir, s.a); SH.frame(); }, s);
+    const s2 = await ev((s) => s, s); Object.assign(s, await ev(() => ({})));
+    for (let i = 0; i < 3; i++) { await page.waitForTimeout(60); await ev((s) => { if (!s.near) SH.place(s.x, s.y, s.dir, s.a); SH.frame(); }, s); }
     const clip = await canvasBox();
     if (s.film) {
       const dir2 = path.join(OUT, s.name + '-film'); fs.mkdirSync(dir2, { recursive: true });
@@ -62,7 +65,7 @@ const OUT = process.argv[2], SPEC = JSON.parse(fs.readFileSync(process.argv[3], 
     } else {
       const f = path.join(OUT, s.name + '.jpg');
       await page.screenshot({ path: f, type: 'jpeg', quality: 85, clip });
-      const st = await ev(() => ({ gl: ORGANUM179.GLS.ms, cpu: ORGANUM179.cpuStats, plan: ORGANUM179.plan().stats, r3d: R3D.mode && R3D.mode() }));
+      const st = await ev(() => ({ m: ORGANUM179.measure(), gl: ORGANUM179.GLS.ms, cpu: ORGANUM179.cpuStats, plan: ORGANUM179.plan().stats, r3d: R3D.mode && R3D.mode() }));
       console.log('wrote', f, Date.now() - t0, 'ms', JSON.stringify(st));
     }
   }

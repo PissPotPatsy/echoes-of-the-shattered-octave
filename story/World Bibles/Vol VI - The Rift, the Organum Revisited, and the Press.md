@@ -191,7 +191,7 @@ Vol IV established the Organum from the outside. Book Three went in. Everything 
 ### 3.1 The city is an instrument — RULING
 The Organum stands on the **Keynote**: the one place where the eight roots of the eight Anchors meet and every law can be reached at once. The Synod did not build a palace on it. It built an **organ**.
 
-- The towers are **pipes**. Hundreds of them, from house-high at the city's edge through great ranks of 400 feet to the 600-foot giants round the Choir-Hall (ruled 8 Dec 2026), grey, narrow, with mouths cut near the top and lead caps, standing in ranks and sweeping banks across the city.
+- The towers are **pipes**. About seventeen hundred of them (ruled 8 Dec 2026), from house-high at the city's edge through great ranks of 400 feet to the 600-foot giants round the Choir-Hall (ruled 8 Dec 2026), grey, narrow, with mouths cut near the top and lead caps, standing in ranks and sweeping banks across the city.
 - The streets run between them in straight lines, **laid out like the ranks of a keyboard**.
 - Wind off the low land sounds them continuously: a low vast breath, a chord with no top and no bottom, felt in the chest and the teeth.
 - Bellows under the Choir-Hall drive the ranks on the hour. The city **sounds the hour** in one chord audible thirty miles out. On feast days it plays hymns. When the Edict of Symmetry was proclaimed in 389 it played for nine hours and three people in the lower town bled from the ears.

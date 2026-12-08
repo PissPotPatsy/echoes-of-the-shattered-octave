@@ -2561,11 +2561,17 @@ Record: `story/Game Layer/Phase 181 - Bed at eleven, and Reyes's line on Hale (r
 - **Bed at eleven.** Households' beds take their sleepers at 23:00, not 22:00. That is `js/lived160.js`'s night, Phase 176's painted sleepers, and Tobit Dree, who now goes to bed at 22:55 with his candle lit till then. The late cup now runs into the evening and ends by 22:45 (households 20:45–22:45, the orphanage 20:30–22:30), inside the owner's six-to-eleven. The Cordon's hut and the taverns are unchanged: they keep their own watches.
 - **Reyes's weekly return [PROPOSED, Phase 146d].** "I have put him on the brazier where I can see him" no longer matched Phase 176's three watches, where nobody stands at the brazier between turns. It now reads "When he is off the pole I keep him in the hut, where I can see him." It stays true at every hour of the rota: off the pole, a trooper is at the hut's table or on its cots. French: "Quand il n'est pas à la barrière, je le garde dans la cabane, où je peux le voir." Trooper Hale is the game's (Phase 146d), not Book Three's Orrin Hale.
 
-#### Phase 179: the Organum, first version (built, 8 Dec; the look still being worked)
+#### Phase 179: the Organum (built, 8 Dec; stage 4 merged, the look still being worked)
 Record: `story/Game Layer/Phase 179 - The Organum (record).md`. An extra in its own session, Harvestmonth 419; the player is a new clerk on his first day (ruled).
 - **Canon:** see the Phase 171 brief §2. Built from it: the pipes (as ruled 8 Dec: house-high at the edge, great ranks to four hundred feet, six-hundred-foot giants round the Choir-Hall); the keyboard streets; the west gate under a short rank of pipes; Registry Square's four sides; the Arbiterium's mast; Ambrose's stall; the Hall of Carriage's Receiving room, no further; the hour chord; Quist's Rootday address; Hester Vell's tea.
 - **Ruled 8 Dec:** the Chapel of the Organum as the Church's great church, under a roof of stained glass on steel and copper, telling the Church's own story.
 - **[PROPOSED]:** the city's plan and the number of pipes; the Chapel's place, its nave, apse and bronze tuning bar, the sixteen windows' scenes; the clerk's day in order; the people's hours.
+- **Ruled 8 Dec (afternoon):** "the wall at the end of the domed church should have a massive mural that point to the epitome of the religious order and perhaps a large statue attacked to the wall in the very center with the mural point to and radiating off of it."
+- **Stages 3 and 4 (8 Dec) [PROPOSED]:**
+  - **The apse mural:** painted gold rays radiate from the statue across the wall and half-dome. Round it are the eight Spires in their laws' colours, ranks of choristers, the Synod and the nine crowned, under ONE NOTE · ONE LAW · ONE HAND.
+  - **The statue:** a faceless Architect, hooded and robed, on a corbel, holding a gilded Spire point-down at the breast. The bar over the altar was taken away, because with the Spire it read as a cross.
+  - **The vault:** every bay is a leaded scene, read from the door to the apse: the Architects' making, the eight Spires, the Synod raising the first pipes, the stewards, the Law given, the surplus of the Light, the crown restored, the Pure Note. Each scene has look-text and French, and the floor's coloured pools come from the scene above.
+  - **The approach:** a rise two miles out on the road, from which the walled city shows whole at true scale.
 
 #### Phase 178: the scriptorium roofless, and Tobit Dree's house (built, 8 Dec)
 Record: `story/Game Layer/Phase 178 - The scriptorium roofless, and Tobit Dree's house (record).md`.
