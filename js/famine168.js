@@ -15,6 +15,8 @@
 //    The note through the walls: Phase 55 hums it over the town (0.2) from the Church's coming at sunrise on Dawnday to the
 //      Rite or the Greening; now it is heard indoors too, through the walls of every Oakhaven house (0.06), and in the
 //      chapel itself, where the choir is singing it, full (0.3). Same note, 528.
+//  Phase 177: the graves now stand in the burying ground js/graves177.js lays (its switch, GFX.graves177); with that
+//    switch off, they stand here beside the chapel as Phase 168 placed them.
 //  No switch: the graves are the town's own history and stand always (transient: never saved); the note follows the sound
 //  settings like Phase 55's. No random numbers.
 // ============================================================
@@ -66,7 +68,9 @@ const FAMINE168 = (function () {
     [57.05, 5.4, 'p168_small', 0.26, 'miller'], [57.35, 5.4, 'p168_small', 0.26, 'miller'], [57.65, 5.4, 'p168_small', 0.26, 'miller'],
   ];
   for (let i = 0; i < 11; i++) GRAVES.push([55.85 + (i % 4) * 0.6, 6.4 + Math.floor(i / 4) * 1.0, 'p168_stone', 0.32, 'eleven']);
+  // Phase 177 (js/graves177.js) moved the graves into a burying ground of their own; with its switch off they stand here
   function place(m) {
+    if (typeof GRAVES177 !== 'undefined' && GRAVES177.on()) return 0;
     if (!m || m.id !== OAK || m.entities.some((e) => e && e._p168)) return 0;
     paintAll();
     let k = 0;
