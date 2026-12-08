@@ -366,7 +366,7 @@ const ROOMS178 = (function () {
     // light: the candle on the table while he is up, at dusk and dawn
     const lamp = m._r178light; if (lamp) { const lit = on() && ((h >= 18 && h < 22.2) || (h >= 5.6 && h < 6.7)); lamp.lightCol = lit ? [66, 48, 22] : [0, 0, 0]; }
     // his bed
-    const bed = m.entities.find((e) => e && e.sprite === 'bed');
+    const bed = m.entities.find((e) => e && (e.sprite === 'bed' || e._s176spr === 'bed'));   // (js/shifts176.js paints the sleeper into the bed's picture at night)
     if (bed) bed.label = h >= 22 || h < 6 ? TX.bedAsleep : TX.bed;
     const show = on() && crowdsOn() && L6.peopled(TOB) && reachNow();
     let cur = PE.list.find((e) => e._r178);
