@@ -1598,7 +1598,7 @@ void main() {
     teaGo: S('Rule your first page'),
     ruleH: S('Your first page'),
     rule: S('The clerk at the next desk shows you how the Office rules a page: three-quarters of an inch, and a double rule in red. You rule twenty pages. You are not told what will be written on them.'),
-    ruleGo: S('Work on toward the hour'),
+    ruleGo: S('Work on toward the writ'),
     errandH: S('A docket for the Hall'),
     errand: S('A senior clerk gives you a docket in a buff folder. "Across the square. The long grey building on the east side, no plate on the door. Receiving is the counter on the ground floor. Get it stamped and come straight back." He says it as if it were nothing, and it is nothing.'),
     errandGo: S('Take the docket across the square'),
@@ -1612,7 +1612,7 @@ void main() {
     endH: S('The lamps'),
     end: S('You give in the docket. The afternoon goes by in ruled pages. When the lamps are lit all down the long desks, the senior clerk says, "That will do for a first day," and you put on your coat and go out into Registry Square, where the pipes are breathing in the dusk, and you find you have already stopped hearing them.'),
     endGo: S('Leave the extra'),
-    result: S('A first day at the Office of the Catalogue: the address, the tea, the hour, a docket stamped in red wax.'),
+    result: S('A first day at the Office of the Catalogue: the address, the tea, the writ, a docket stamped in red wax.'),
     clerk: S('A clerk of the Office with a ledger under his arm. He does not talk; nobody talks in the open here.'),
     clerkW: S('A clerk of the Office, a woman, with a ledger under her arm. She does not look at you.'),
     traveller: S('A traveller on the west road'),
@@ -1745,7 +1745,7 @@ void main() {
     p179_coffee: () => { msg(fl('p179c') ? L.coffee2 : L.coffee, '', 9000); setf('p179c', 1); },
     p179_stamp: () => { if (stage() === 4) { setf('p179', 5); msg(L.stamp, '', 12000); } else msg(L.counterWoman, '', 4000); },
   };
-  // ---- the breath of the pipes and the hour (B3 P2:507, 511): a slow noise bed and a soft chord with no top and no bottom
+  // ---- the breath of the pipes and the writ's chord (B3 P2:507, 511; never on the hour): a slow noise bed and a soft chord with no top and no bottom
   const snd = { on: false, nodes: null, lvl: 0 };
   const hour = { last: -1, t: 0 };
   function soundInit() {
@@ -1758,11 +1758,11 @@ void main() {
     for (const [f, q, g] of [[70, 3, 0.9], [140, 4, 0.6], [290, 6, 0.32], [610, 8, 0.12]]) { const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; const gg = ctx.createGain(); gg.gain.value = g; src.connect(bp).connect(gg).connect(breath); }
     const lfo = ctx.createOscillator(); lfo.frequency.value = 0.07; const lg = ctx.createGain(); lg.gain.value = 0.22; lfo.connect(lg).connect(breath.gain); lfo.start();
     const chord = ctx.createGain(); chord.gain.value = 0.05; chord.connect(out);
-    const hourG = ctx.createGain(); hourG.gain.value = 0; hourG.connect(out);
+    const writG = ctx.createGain(); writG.gain.value = 0; writG.connect(out);
     // the chord: many pipes a little apart, every octave from the giants down to the small ones
-    for (const f of [43.65, 65.4, 87.3, 98, 130.8, 146.8, 174.6, 196, 261.6, 293.7, 349.2, 392, 523.3]) for (const dt of [-0.3, 0.27]) { const o = ctx.createOscillator(); o.type = f < 100 ? 'sine' : 'triangle'; o.frequency.value = f * (1 + dt / 100); const g = ctx.createGain(); g.gain.value = 0.18 / Math.sqrt(f / 40); o.connect(g); g.connect(chord); const g2 = ctx.createGain(); g2.gain.value = 0.5 / Math.sqrt(f / 40); o.connect(g2).connect(hourG); o.start(); }
+    for (const f of [43.65, 65.4, 87.3, 98, 130.8, 146.8, 174.6, 196, 261.6, 293.7, 349.2, 392, 523.3]) for (const dt of [-0.3, 0.27]) { const o = ctx.createOscillator(); o.type = f < 100 ? 'sine' : 'triangle'; o.frequency.value = f * (1 + dt / 100); const g = ctx.createGain(); g.gain.value = 0.18 / Math.sqrt(f / 40); o.connect(g); g.connect(chord); const g2 = ctx.createGain(); g2.gain.value = 0.5 / Math.sqrt(f / 40); o.connect(g2).connect(writG); o.start(); }
     src.start();
-    snd.nodes = { out, chord, hourG, ctx, breath, lg };
+    snd.nodes = { out, chord, writG, ctx, breath, lg };
   }
   function writTick() {
     if (!hasG() || !(isOurs(G.mapId) || G.mapId === RECV)) return;
@@ -1770,7 +1770,7 @@ void main() {
     if (!fl('p179wr') && hr >= WRIT.h && hr < WRIT.h + 0.25 && G.state === 'play') {
       setf('p179wr', 1); WRIT.fired++; WRIT.t = 0; hour.t = 10;
       msg(WRIT.text, 'voice', 12000);
-      const n = snd.nodes; if (n) { const t = n.ctx.currentTime, g = n.hourG.gain, top = G.mapId === CITY ? 1.4 : G.mapId === ROAD ? 0.8 : 0.6;
+      const n = snd.nodes; if (n) { const t = n.ctx.currentTime, g = n.writG.gain, top = G.mapId === CITY ? 1.4 : G.mapId === ROAD ? 0.8 : 0.6;
         try { g.cancelScheduledValues(t); g.setValueAtTime(0, t); g.linearRampToValueAtTime(top, t + 2.5); g.setValueAtTime(top, t + 10.5); g.linearRampToValueAtTime(0, t + 14); } catch (e) { /* none */ } }
     }
   }
