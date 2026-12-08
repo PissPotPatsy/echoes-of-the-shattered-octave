@@ -248,6 +248,9 @@
     try { startGame(); } finally { for (const k of Object.keys(CREATE)) if (!(k in keep)) delete CREATE[k]; Object.assign(CREATE, keep); }
     // startGame opened the intro scroll and queued Oakhaven behind it: close it before it can fire
     G.state = 'x17'; try { hide('#intro'); } catch (e) { /* ignore */ }
+    // (8 Dec 2026, Phase 180) and the opening cinematic (js/cinematic24.js wraps startGame) with it: put away unwatched,
+    // as a skip, so it never goes on to Oakhaven over the extra
+    try { if (typeof CINEMATIC24 !== 'undefined' && CINEMATIC24.running && CINEMATIC24.running()) CINEMATIC24.end(true); } catch (e) { warnOnce('cinematic', e); }
     G.journal = []; G.ledger = [];
     try { if (typeof Weather !== 'undefined' && Weather.load) Weather.load(null); } catch (e) { /* ignore */ }
   }
