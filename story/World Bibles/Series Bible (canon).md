@@ -230,7 +230,7 @@ The far east, where the continent ends in **the Maw of the Octave**. **Null-Watc
 
 ### The Organum
 
-The Synod's capital, east of the Spectral Woods, built over the place where the eight Anchor-roots meet underground: **the Keynote**. The city is an instrument. Its towers are pipes, its streets are ranks, and when the Synod speaks, the city plays. The Glass Court sits in the Choir-Hall. Under it, the Supreme Arbiter has been building the **Planetary Engine** for thirty years.
+The Synod's capital, east of the Spectral Woods, built over the place where the eight Anchor-roots meet underground: **the Keynote**. The city is an instrument. Its towers are pipes, from house-high at the edge through great ranks of four hundred feet to six-hundred-foot giants round the Choir-Hall (ruled 8 Dec 2026); its streets are ranks, and when the Synod speaks, the city plays. The Glass Court sits in the Choir-Hall. The **Chapel of the Organum**, older than the pipes, is the Church of the Pure Note's great church: its whole roof is stained glass on ribs of steel and copper, telling the Church's own story (ruled 8 Dec 2026). Under it, the Supreme Arbiter has been building the **Planetary Engine** for thirty years.
 
 ---
 

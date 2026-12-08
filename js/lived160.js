@@ -1136,7 +1136,7 @@ const LIVED160 = (() => {
 
   // ---------------------------------------------------------------- the dynamic mesh: what is in front of whoever sits, and the sleepers
   function dynMesh(m, L) {
-    const h = hourNow(), night = h < 6 || h >= 22;
+    const h = hourNow(), night = h < 6 || h >= 23;   // (8 Dec 2026, the owner: meals to eleven, so bed at eleven)
     const sitting = PEOPLE.map === m ? PEOPLE.list.filter((e) => e._l160p.state === 'sit') : [];
     const R = ROOMS[m.id];
     const sleepers = R && R.household && night && peopled(m.id) && on() && crowds();
