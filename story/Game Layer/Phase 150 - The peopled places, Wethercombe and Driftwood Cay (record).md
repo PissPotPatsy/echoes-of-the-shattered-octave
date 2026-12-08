@@ -89,9 +89,9 @@ All the lines have their French.
 
 These suites also pass: bearings82b (33), mounts84, willows146, cordon146, canopy146, memories146, people148, sol149, r4thin29, sheepwalk22, own124, text121, mast123, strangers125, story-i18n, flume16, hanger22 and drove83.
 
-## 5. For the owner
+## 5. Ruled 7 December 2026
 
-These items are **[PROPOSED]** and waiting for a ruling:
+The owner: "I accept proposals." These items, all [PROPOSED] when built, are **approved**:
 - every villager's, drover's, child's and carer's line;
 - who stands where;
 - the Hursts' furniture and the apple cellar;
