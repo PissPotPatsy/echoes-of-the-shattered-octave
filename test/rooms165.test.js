@@ -45,7 +45,7 @@ check(!/Math\.random|localStorage/.test(src), 'rooms165 uses no random numbers a
         o.rooms[id] = v;
       }
       const hearths = (id) => { const m = go(id, 12); return m ? m._l160.pieces.filter((p) => p.t === 'hearth').map((p) => (p.lit === false ? 'cold' : 'lit') + ':' + (p.ent ? p.ent.sprite : '-')) : null; };
-      o.tarrow = hearths('p13h_tarrow'); o.wick = hearths('wickhouse'); o.scr = hearths('lib_scriptorium');
+      o.tarrow = hearths('p13h_tarrow'); o.wick = hearths('wickhouse'); o.scr = hearths('lib_scriptorium'); o.scr178 = typeof ROOMS178 !== 'undefined' && ROOMS178 && ROOMS178.on();
       { const m = go('p13h_tarrow', 12); o.tarrowLight = (Engine && typeof G !== 'undefined') ? m.entities.filter((e) => e && e.sprite === 'hearth' && !e.hidden).length : -1; go('cooper_house', 12); o.tarrowBack = G.maps.p13h_tarrow.entities.filter((e) => e && e.sprite === 'hearth').length; }
       { const m = go('p151_bellrooms', 23.5); LIVED160.dynMesh(m, m._l160); o.sleepers = /\|1$/.test(m._l160.dynKey); }
       o.flags = Object.keys(G.flags).filter((k) => /r165|p165/.test(k));
@@ -55,7 +55,7 @@ check(!/Math\.random|localStorage/.test(src), 'rooms165 uses no random numbers a
     const R = r.rooms;
     check(Object.values(R).filter((v) => v !== 'not loaded').every((v) => v.verts > 200) && Object.values(R).filter((v) => v === 'not loaded').length <= 1, 'every room dressed (' + Object.entries(R).map(([k, v]) => k + ' ' + (v.verts || v)).join(', ') + ')');
     check(r.tarrow && r.tarrow.every((h) => h === 'cold:p31_coldhearth') && r.wick.every((h) => h === 'cold:p31_coldhearth') && r.tarrowLight === 0, 'the Tarrows\' and the Wick House\'s hearths are cold: no fire, the picture cold, no firelight (' + r.tarrow + ' / ' + r.wick + ')');
-    check(r.scr && r.scr.some((h) => h.startsWith('cold')) && r.scr.some((h) => h.startsWith('lit')), 'the scriptorium: the west stove cold, the east one lit (' + r.scr + ')');
+    check(r.scr && r.scr.some((h) => h.startsWith('cold')) && (r.scr.some((h) => h.startsWith('lit')) || r.scr178), 'the scriptorium: the west stove cold, the east one lit (both cold once Phase 178 has taken the roof off) (' + r.scr + ')');
     check(r.tarrowBack >= 1, 'the hearth\'s picture comes back when the room is left');
     check(['p16h_vestry', 'p30_cellar', 'p150_farmcellar', 'p150_orphcellar'].every((id) => !R[id] || R[id] === 'not loaded' || R[id].win === 0), 'the cellars and the undercroft have no windows');
     check(Object.values(R).every((v) => v === 'not loaded' || v.under === undefined || v.under === 0), 'the shaped ceilings stay under the cells\' ceiling');

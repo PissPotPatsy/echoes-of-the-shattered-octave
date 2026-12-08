@@ -64,3 +64,7 @@ Paper lanterns are set on the lit water of the drowned capital for the names of 
 | **Canopy** | First Memoryday of Ashfall | Candles (already in). |
 
 None of this moves a Vol VII date or contradicts a chapter header. The calendar arithmetic stands untouched.
+
+## Note: Leaffall (ruled 8 Dec 2026)
+
+**Leaffall** is the Reach's old country name for **Harvestmonth**, the name the old people and the manuscripts still use ("the sixteenth of Leaffall, 419"). It is the same month: Leaffall the sixteenth is Harvestmonth the sixteenth. Official papers, the Church and the game use Harvestmonth.
