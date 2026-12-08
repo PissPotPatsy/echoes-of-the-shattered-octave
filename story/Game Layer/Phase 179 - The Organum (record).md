@@ -106,3 +106,9 @@ Open:
 - **The weather** (WEATHER183, read through a guard): the breath is the wind in the mouths, loud as the wind times how westerly it is (none from the east or in a calm); the Chapel's pools follow the sun.
 - **Looks**: the vault's white glass brought to cream and ivory; the plain round the city out to the horizon in fields fading into haze, no disc edge; the pews' backs turned to the north side so the people face the altar, seated on the seats.
 - Tests: the Chapel fills at the offices and empties after, the canon only in office, nine different offices; the writ once at its hour, no hour chord; the breath with the west wind; the pools with the sun. French: in `tools/i18n/p179-organum.tsv` (not merged into fr.json, as asked).
+
+## 12. Stage 6b: real pews, sitting, the land (9 Dec 2026)
+
+- Pews rebuilt [PROPOSED]: a thin seat plank at 0.27 on carved end-boards with a poppy-head finial, an open back (a rail and a top rail at 0.55, five muntins), a kneeler in front; dark oak with worn tops. The seated people sit on the seat (their pictures lifted to it). The player may sit at the end of a pew during an office (Use in a pew; moving stands you up).
+- The land: the city's paving stops inside the wall; round it the low land runs out to the horizon in fields and furrows with hedges between, a second road north-west toward the Woods, sixty farms (house and barn); the far ring is drawn under the haze to the horizon, so no dark band.
+- Open: seen from the choir step looking back, the seated people do not show (from the door and the side they do); the cause was not found. From the rise at noon, the slope below the crest still reads as a dark wedge.

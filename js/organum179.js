@@ -286,7 +286,7 @@ const ORGANUM179 = (function () {
     return m;
   }
   // the rise two miles out: the road comes over it and the whole city lies spread below on its plain [PROPOSED height]
-  const crestAt = (x) => 40 * Math.pow(Math.max(0, 1 - Math.max(0, x - 14) / 190), 1.7);
+  const crestAt = (x) => 30 * Math.pow(Math.max(0, 1 - Math.max(0, x - 14) / 190), 1.7);
   function buildRoad() {
     const m = new GameMap(ROAD, TX.road, ROAD_W, ROAD_H, { outdoor: true, floor: 'p179_turf', floorTextures: ['p179_turf', 'p179_road'], fogDist: 64, fogColor: [138, 144, 152], ambient: 0.5, music: 'town', danger: 0, spawn: { x: 10.5, y: ROAD_Y + 0.5, dir: 0 } });
     // the low land falls gently east from a crest by the waymark: the city lies below in its plain
@@ -734,8 +734,13 @@ vec3 o179Glass(float side, float u, float v, float sl) {
     // pews: two blocks down the nave, oak, with ends; aisles left open for the people's processions
     const Pw = [0, MAT.wood, 0.5, -1], Qw = [0, 0, 1, 0];
     for (let r = 0; r < 12; r++) for (const [xa, xb] of [[10.2, 15.6], [17.4, 22.8]]) {
-      const y = 4.2 + r * 1.5; boxSolid(M, xa, y, xb, y + 0.5, 0, 0.44, Pw, Qw); boxSolid(M, xa, y - 0.04, xb, y + 0.08, 0.44, 0.92, Pw, Qw);   // the back on the north side: the people face the altar
-      boxSolid(M, xa - 0.08, y - 0.05, xa, y + 0.6, 0, 1.1, Pw, Qw); boxSolid(M, xb, y - 0.05, xb + 0.08, y + 0.6, 0, 1.1, Pw, Qw);
+      const y = 4.2 + r * 1.5, Pt = [0, MAT.wood, 0.75, -1];
+      boxSolid(M, xa, y + 0.05, xb, y + 0.48, 0.25, 0.29, Pt, Qw);                       // the seat, a plank at a sitter's knee
+      boxSolid(M, xa, y + 0.07, xb, y + 0.11, 0.38, 0.47, Pw, Qw);                       // the back: a rail and a top rail,
+      boxSolid(M, xa, y + 0.06, xb, y + 0.12, 0.5, 0.56, Pt, Qw);                        // open below the seat
+      for (let i = 0; i <= 4; i++) { const xx = xa + (xb - xa) * i / 4; boxSolid(M, xx - 0.025, y + 0.07, xx + 0.025, y + 0.11, 0.29, 0.5, Pw, Qw); }
+      boxSolid(M, xa, y + 0.92, xb, y + 0.98, 0.07, 0.11, Pw, Qw);                       // the kneeler in front
+      for (const xe of [xa - 0.06, xb]) { boxSolid(M, xe, y, xe + 0.06, y + 0.55, 0, 0.6, Pw, Qw); boxSolid(M, xe - 0.01, y + 0.02, xe + 0.07, y + 0.14, 0.6, 0.72, Pt, Qw); boxSolid(M, xe, y + 0.0, xe + 0.06, y + 0.06, 0.72, 0.78, Pt, Qw); }   // carved ends, the poppy-head
     }
     // the choir: stalls facing each other on the step before the apse
     for (const [xa, xb] of [[9.4, 10.4], [22.6, 23.6]]) { boxSolid(M, xa, 23.2, xb, 27.4, 0.3, 0.78, Pw, Qw); boxSolid(M, xa < 12 ? xa - 0.15 : xb, 23.2, xa < 12 ? xa : xb + 0.15, 27.4, 0.3, 2.2, Pw, Qw); }
@@ -878,7 +883,7 @@ vec4 o179Clip(vec3 p) {
   float f = uFwdH.w, n = uFwdH.z, d0 = f * 0.7;
   if (c.w > d0) {
     // beyond 0.7 of the far plane: a compressed distance, so the far city stays in front of the far plane, in order
-    float dc = d0 + (c.w - d0) * (0.29 * f) / max(1.0, 2600.0 - d0);
+    float dc = d0 + 0.295 * f * (1.0 - exp(-(c.w - d0) / 2600.0));
     float zn = (f + n) / (f - n) - 2.0 * f * n / ((f - n) * dc);
     c.z = zn * c.w;
   }
@@ -1078,7 +1083,18 @@ void main() {
     if (abs(q.y - 0.7) < 0.06 && abs(q.x) < 1.0) a = vec3(0.86, 0.87, 0.9);
   }
   else if (m == 15) { a = vec3(0.07, 0.07, 0.08); }
-  else if (m == 20) { float n1 = o179n(vG.xy * 0.02), n2 = o179n(vG.xy * 0.11); a = mix(vec3(0.24, 0.3, 0.19), vec3(0.33, 0.35, 0.24), n1) * (0.85 + 0.2 * n2); }
+  else if (m == 20) {
+    // the low land: fields in strips and squares, hedges between them, a second road north-west to the Woods [PROPOSED]
+    vec2 w = vG.xy, f = w / vec2(46.0, 34.0); vec2 fi = floor(f), ff = fract(f);
+    float k = o179h(fi), n2 = o179n(w * 0.11);
+    vec3 crop = k < 0.35 ? vec3(0.27, 0.33, 0.2) : k < 0.6 ? vec3(0.42, 0.38, 0.22) : k < 0.8 ? vec3(0.3, 0.36, 0.22) : vec3(0.36, 0.3, 0.2);
+    a = crop * (0.88 + 0.18 * n2);
+    if (k > 0.35 && k < 0.6) a *= 0.92 + 0.1 * step(0.5, fract(dot(w, vec2(0.7, 0.7)) * 0.35));   // furrows
+    float hedge = min(min(ff.x, 1.0 - ff.x) * 46.0, min(ff.y, 1.0 - ff.y) * 34.0);
+    if (hedge < 1.1) a = vec3(0.13, 0.19, 0.1) * (0.8 + 0.4 * o179h(floor(w * 0.7)));
+    vec2 rd = normalize(vec2(-0.78, -0.63)); float along = dot(w - vec2(${CX}.0, ${CY}.0), rd), across = abs(dot(w - vec2(${CX}.0, ${CY}.0), vec2(-rd.y, rd.x)));
+    if (along > ${RC}.0 && across < 2.6) a = vec3(0.45, 0.41, 0.34) * (0.9 + 0.15 * n2);
+  }
   else if (m == 17) {
     // the mural: lit by the day through the vault (warmer and brighter on clear hours), by the candles at its foot on grey ones
     a = texture(uO179Mural, vec2(uv.x, uv.y)).rgb;
@@ -1092,7 +1108,8 @@ void main() {
   else if (m == 16) { float st = step(0.5, fract(uv.x / 0.5)); a = mix(vec3(0.62, 0.58, 0.5), vec3(0.55, 0.52, 0.5), st) * (0.9 + 0.1 * o179n(uv * 4.0)); }
   else if (m == 13) { a = vec3(0.42, 0.3, 0.16) * (0.8 + 0.4 * o179n(uv * vec2(8.0, 1.0))); }
   else if (m == 14) { a = vec3(1.0, 0.78, 0.42) * 1.6; em = 1.0; }
-  else if (m == 6) { a = vec3(0.28, 0.19, 0.12) * (0.85 + 0.2 * o179n(uv * vec2(1.0, 9.0))); }
+  else if (m == 6 && vP.z > 0.7) { a = vec3(0.3, 0.2, 0.12) * (0.9 + 0.2 * o179n(uv * vec2(12.0, 1.5))); }   // worn tops
+  else if (m == 6) { a = vec3(0.17, 0.11, 0.07) * (0.85 + 0.2 * o179n(uv * vec2(1.0, 9.0))); }
   else if (m == 7) {
     // the city's ground and its low roofs, seen from far off
     float n1 = o179n(vG.xy * 0.18), n2 = o179n(vG.xy * 0.9);
@@ -1174,7 +1191,7 @@ void main() {
     const P = plan(), M = new Mesh();
     // the city's ground, under everything (the map's own ground covers it where the map is)
     { const n = 72, z = -0.04, Pm = [0, MAT.ground, 0, -1], Q = [0, 0, 1, 0];
-      for (let i = 0; i < n; i++) { const t0 = TAU * i / n, t1 = TAU * (i + 1) / n, R = RC + 6; M.tri([CX, CY, z], [CX + Math.cos(t0) * R, CY + Math.sin(t0) * R, z], [CX + Math.cos(t1) * R, CY + Math.sin(t1) * R, z], [0, 0, 1], [0, 0], [0, 0], [0, 0], Pm, Q); } }
+      for (let i = 0; i < n; i++) { const t0 = TAU * i / n, t1 = TAU * (i + 1) / n, R = RC - 1.5; M.tri([CX, CY, z], [CX + Math.cos(t0) * R, CY + Math.sin(t0) * R, z], [CX + Math.cos(t1) * R, CY + Math.sin(t1) * R, z], [0, 0, 1], [0, 0], [0, 0], [0, 0], Pm, Q); } }
     // the wall ring, a little proud of the wall's cells so they are hidden in it; the gate passage left open
     const gateGap = Math.asin((GATE.half + 0.2) / RC), towerGap = Math.asin(GATE.tower / RC);
     const nW = 360, isGate = (t0, t1) => { const tm = (t0 + t1) / 2; let d = Math.abs(((tm - Math.PI) % TAU + TAU) % TAU); d = Math.min(d, TAU - d); return d < gateGap; };
@@ -1229,10 +1246,16 @@ void main() {
     }
     choirHall(M);
     mastAndCutter(M);
+    // farms on the plain [PROPOSED]: a house and a barn, here and there, never on the roads
+    for (let i = 0; i < 60; i++) { const ang = hh(i, 1, 91) * TAU, rr = RC + 60 + hh(i, 2, 91) * 1400, fx = CX + Math.cos(ang) * rr, fy = CY + Math.sin(ang) * rr;
+      if (Math.abs(fy - CY) < 40 && fx < CX) continue;
+      const hb = { x0: fx, y0: fy, x1: fx + 6, y1: fy + 4, seed: hh(i, 3, 91) }, bb = { x0: fx + 9, y0: fy - 2, x1: fx + 18, y1: fy + 5, seed: hh(i, 4, 91) };
+      boxWalls(M, hb, 2.6, MAT.facade, 2.3, 0.1, false, 2.6, 0); pitchedRoof(M, hb, 2.6, hb.seed); boxWalls(M, bb, 3.2, MAT.chest, 0, 0, false, 3, 0); pitchedRoof(M, bb, 3.2, bb.seed); }
     // the low land round the city, out to the horizon: fields in the haze, so the city sits in its plain with no edge
-    { const n = 96, z = -0.06, Pm = [0, MAT.plain, 0, -1], Q = [0, 0, 1, 0];
-      for (let j = 0; j < 4; j++) { const r0 = [RC + 2, RC + 120, RC + 360, RC + 800][j], r1 = [RC + 120, RC + 360, RC + 800, RC + 1600][j];
-        for (let i = 0; i < n; i++) { const t0 = TAU * i / n, t1 = TAU * (i + 1) / n; M.quad([CX + Math.cos(t0) * r0, CY + Math.sin(t0) * r0, z], [CX + Math.cos(t1) * r0, CY + Math.sin(t1) * r0, z], [CX + Math.cos(t1) * r1, CY + Math.sin(t1) * r1, z], [CX + Math.cos(t0) * r1, CY + Math.sin(t0) * r1, z], [0, 0, 1], [[0, 0], [1, 0], [1, 1], [0, 1]], Pm, Q); } } }
+    { const n = 96, z = forRoad ? 0.004 : -0.06, Pm = [0, MAT.plain, 0, -1], Q = [0, 0, 1, 0];
+      const inRoad = (x, y) => forRoad && x > -OFF[ROAD].x - 4 && x < ROAD_W - OFF[ROAD].x + 4 && y > -OFF[ROAD].y - 4 && y < ROAD_H - OFF[ROAD].y + 4;   // the road's own ground is the road map's
+      for (let j = 0; j < 4; j++) { const r0 = [RC - 2, RC + 120, RC + 600, RC + 2500][j], r1 = [RC + 120, RC + 600, RC + 2500, RC + 14000][j];
+        for (let i = 0; i < n; i++) { const t0 = TAU * i / n, t1 = TAU * (i + 1) / n; if ([[t0, r0], [t1, r0], [t0, r1], [t1, r1], [(t0 + t1) / 2, (r0 + r1) / 2]].some(([t, r]) => inRoad(CX + Math.cos(t) * r, CY + Math.sin(t) * r))) continue; M.quad([CX + Math.cos(t0) * r0, CY + Math.sin(t0) * r0, z], [CX + Math.cos(t1) * r0, CY + Math.sin(t1) * r0, z], [CX + Math.cos(t1) * r1, CY + Math.sin(t1) * r1, z], [CX + Math.cos(t0) * r1, CY + Math.sin(t0) * r1, z], [0, 0, 1], [[0, 0], [1, 0], [1, 1], [0, 1]], Pm, Q); } } }
     // the flocks round the giants (scale against the 600-footers), rooks or pigeons, wheeling [PROPOSED]
     for (let f = 0; f < 3; f++) for (let i = 0; i < 26; i++) {
       const Pb = [0, MAT.bird, f * 2.1 + i * 0.23 + hh(i, f, 61), (f === 1 ? -1 : 1) * (0.05 + 0.02 * f)], Qb = [CX + (f - 1) * 6, CY + (f - 1) * 4, 44 + f * 9 + hh(i, f, 62) * 7, 52 + f * 14 + hh(i, f, 63) * 10];
@@ -1676,6 +1699,7 @@ void main() {
   }
   const USE = {
     p179_look: (e) => msg(e.look || e.label || '', '', 9000),
+    p179_sit: () => {},
     p179_hush: (e) => { const A = hasG() && officeAt(G.tod * 24, G.day | 0); msg(A && A.t >= 0 && A.t <= OLEN ? (e._canon ? SV.canon : (e._chor ? SV.hush2 : SV.hush)) : (e.look || ''), '', 6000); },
     p179_coffee: () => { msg(fl('p179c') ? L.coffee2 : L.coffee, '', 9000); setf('p179c', 1); },
     p179_stamp: () => { if (stage() === 4) { setf('p179', 5); msg(L.stamp, '', 12000); } else msg(L.counterWoman, '', 4000); },
@@ -1731,6 +1755,7 @@ void main() {
   const SV = {
     canon: S('Canon Ambrel Voss, in white and gold, at the altar step before the statue'),
     hush: S('Without turning, very low: "Hush. The office."'),
+    sit: S('You sit down at the end of the pew, among the clerks. Move to stand up again.'),
     hush2: S('A look, and a finger to the lips. Nobody speaks in the Chapel while the note is held.'),
     in: S('The bell for the office: people come in from the lower town and the square and take their places in the pews.'),
     out: S('The office is ended. The people get up and file out in silence.'),
@@ -1755,8 +1780,9 @@ void main() {
     return null;
   }
   const svc = { key: '', said: {} };
+  const seat179 = { on: false, x: 0, y: 0 };
   function seats(n) {   // the pew places, the front rows first: two blocks of twelve rows, six a pew
-    const out = []; for (let r = 0; r < 12 && out.length < n; r++) for (const [xa, xb] of [[10.2, 15.6], [17.4, 22.8]]) for (let i = 0; i < 6 && out.length < n; i++) out.push([xa + 0.45 + i * (xb - xa - 0.9) / 5, 4.45 + r * 1.5, r]);
+    const out = []; for (let r = 0; r < 12 && out.length < n; r++) for (const [xa, xb] of [[10.2, 15.6], [17.4, 22.8]]) for (let i = 0; i < 6 && out.length < n; i++) out.push([xa + 0.45 + i * (xb - xa - 0.9) / 5, 4.42 + r * 1.5, r]);
     return out;
   }
   function stageOffice(m) {
@@ -1765,7 +1791,7 @@ void main() {
     const seat = (n) => (typeof LIVED160 !== 'undefined' && LIVED160.seatedSprite ? LIVED160.seatedSprite(n, false) : n);
     if (!A) { put(m, 'pr0', { sprite: seat('townswoman'), x: 11.1, y: 7.45, facing: Math.PI / 2, label: L.pray, look: L.pray, use: 'p179_look' }); return; }
     const n = NUM[A.nm], S0 = seats(n), who = ['p179_clerk', 'p179_clerkw', 'townsman', 'townswoman', 'p179_clerk', 'p179_clerkw'];
-    S0.forEach(([sx, sy, r], i) => { const sp = r === 0 && i < 4 ? 'deacon' : who[i % who.length]; const e = put(m, 'w' + i, { sprite: sp, x: sx, y: sy, facing: Math.PI / 2, label: L.pray, look: L.pray, use: 'p179_hush', _wor: true, _seat: [sx, sy], _base: sp, _delay: (i % 12) * 0.012 + Math.floor(i / 12) * 0.03 }); void e; });
+    S0.forEach(([sx, sy, r], i) => { const sp = r === 0 && i < 4 ? 'deacon' : who[i % who.length]; const e = put(m, 'w' + i, { sprite: sp, x: sx, y: sy + 0.05, facing: Math.PI / 2, label: L.pray, look: L.pray, use: 'p179_hush', _wor: true, _seat: [sx, sy], _base: sp, _delay: (i % 12) * 0.012 + Math.floor(i / 12) * 0.03 }); void e; });
     for (let i = 0; i < 8; i++) put(m, 'ch' + i, { sprite: 'p179_chor', x: i < 4 ? 10.0 : 23.0, y: 23.7 + (i % 4) * 1.0, facing: i < 4 ? 0 : Math.PI, label: L.pray, look: L.pray, use: 'p179_hush', _wor: true, _chor: true });
     put(m, 'canon', { sprite: 'p179_canon', x: AP.x, y: 28.9, facing: -Math.PI / 2, label: SV.canon, look: SV.canon, use: 'p179_hush', solid: true, _canon: true });
   }
@@ -1784,7 +1810,7 @@ void main() {
         const [sx, sy] = e._seat, path = [[AP.x, 0.9], [AP.x, sy], [sx, sy]], L1 = sy - 0.9, L2 = Math.abs(sx - AP.x), d = k * (L1 + L2);
         e.hidden = k <= 0.001 || (outT >= 1);
         if (d <= L1) { e.x = AP.x; e.y = 0.9 + d; e.facing = outT > 0 ? -Math.PI / 2 : Math.PI / 2; } else { e.x = AP.x + Math.sign(sx - AP.x) * (d - L1); e.y = sy; e.facing = Math.sign(sx - AP.x) > 0 ? 0 : Math.PI; }
-        const sitting = k >= 1 && t >= 0 && t <= OLEN && !hymn; e.sprite = sitting ? seat(e._base) : e._base; e.yOff = sitting ? -0.44 : 0; if (sitting) e.facing = Math.PI / 2;   // on the seat, not the floor void path;
+        const sitting = k >= 1 && t >= 0 && t <= OLEN && !hymn; e.sprite = sitting ? seat(e._base) : e._base; e.yOff = sitting ? -0.27 : 0; if (sitting) e.facing = undefined;   // on the seat, not the floor; a seated picture has one face void path;
       }
       if (e._canon) { e.hidden = t < -0.05 || t > OLEN + 0.05; const ph = Math.floor(t * 60 / 4) % 3; e.animSprite = ph === 1 && Engine.sprites.deacon_a1 ? null : null; e.facing = ph === 2 ? Math.PI / 2 : -Math.PI / 2; e._gest = ph; e.sprite = ph === 1 ? 'p179_canon_up' : 'p179_canon'; }
     }
@@ -1932,6 +1958,7 @@ void main() {
     if (WRIT.t >= 0) { WRIT.t += dt || 0.05; if (WRIT.t < 12 && !plain()) Engine.cam.bob = Math.sin(WRIT.t * 37) * 0.6 * Math.min(1, WRIT.t / 2.5) * Math.max(0, 1 - (WRIT.t - 9) / 3); if (WRIT.t > 40) WRIT.t = -1; }
     onArea();
     try { tickOffice(); } catch (e) { warnOnce('office', e); }
+    if (seat179.on) { const c = Engine.cam; if (G.mapId !== CHAPEL || Math.hypot(c.x - seat179.x, c.y - seat179.y) > 0.08) seat179.on = false; else c.z = 0.6; }
     const c = Engine.cam;
     if (G.mapId === ROAD && c.x > ROAD_W - 1.6) loadMap(CITY, { x: 2.2, y: clamp(c.y - OFF[ROAD].y, 2, MH - 3), dir: c.dir });
     else if (G.mapId === CITY && c.x < 1.4) loadMap(ROAD, { x: ROAD_W - 2.4, y: clamp(c.y + OFF[ROAD].y, 2, ROAD_H - 3), dir: c.dir });
@@ -1976,6 +2003,8 @@ void main() {
         try {
           if (hasG() && G.map && (isOurs(G.mapId) || G.mapId === RECV)) {
             if (glassLook()) return;
+            if (G.mapId === CHAPEL && !seat179.on) { const c = Engine.cam, A = officeAt(G.tod * 24, G.day | 0), inPew = ((c.x > 10.2 && c.x < 15.6) || (c.x > 17.4 && c.x < 22.8)) && c.y > 4 && c.y < 22.5;
+              if (A && A.t > -0.1 && A.t < OLEN && inPew) { const r = Math.round((c.y - 4.45) / 1.5); seat179.on = true; seat179.x = c.x; seat179.y = 4.45 + r * 1.5; c.y = seat179.y; c.dir = Math.PI / 2; msg(SV.sit, '', 5000); return; } }
             const e = Engine.pick(G.ents, typeof USE_RANGE !== 'undefined' ? USE_RANGE : 1.6);
             if (e && e._p179 && USE[e.use]) { USE[e.use](e); return; }
             const w = Engine.pickWall(2.0);
@@ -2021,6 +2050,6 @@ void main() {
     const a = R3D.project(gx, gy, 0), b = R3D.project(gx, gy, 1), c = R3D.project(g.x + off.x, g.y + off.y, 0), d = R3D.project(g.x + off.x, g.y + off.y, 100);
     return { person: a && b ? +(a.y - b.y).toFixed(1) : null, giant: c && d ? +(c.y - d.y).toFixed(1) : null, ratio: a && b && c && d ? +(((c.y - d.y) / (a.y - b.y)) * (Math.hypot(g.x - 33, g.y - CY) + 1e-9) / Math.max(1, Math.hypot(g.x - 33, g.y - CY))).toFixed(1) : null };
   }
-  return { breathK, WRIT, officeAt, OFFICES, SV, svc, measure, MURAL, apseAt, paintMural, L, stage, objective, WALK, snd, hour, RECV, glassAt, sunDir, sunAmt, LGL, GLASS, paintGlass, FOG, LOOK, ID, CITY, ROAD, CHAPEL, TX, TEXTS, plan, buildCity, buildRoad, buildMaps, goto, pass, GLS, cpuStats, OFF, start, tierFt, radiusOf, C: { CX, CY, RC, SQ, PRE, CHAP, CLOSE, PLAZA, HALLR, RING } };
+  return { seat179, breathK, WRIT, officeAt, OFFICES, SV, svc, measure, MURAL, apseAt, paintMural, L, stage, objective, WALK, snd, hour, RECV, glassAt, sunDir, sunAmt, LGL, GLASS, paintGlass, FOG, LOOK, ID, CITY, ROAD, CHAPEL, TX, TEXTS, plan, buildCity, buildRoad, buildMaps, goto, pass, GLS, cpuStats, OFF, start, tierFt, radiusOf, C: { CX, CY, RC, SQ, PRE, CHAP, CLOSE, PLAZA, HALLR, RING } };
 })();
 if (typeof window !== 'undefined') window.ORGANUM179 = ORGANUM179;
