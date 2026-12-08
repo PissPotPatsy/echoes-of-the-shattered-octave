@@ -2533,6 +2533,12 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### The owner's afternoon rulings (8 Dec)
+Recorded in `story/Game Layer/Rulings of 8 Dec 2026.md` (the afternoon table) and `story/World Bibles/Book Rulings of 8 Dec 2026.md`.
+- **Canon changed in the books:** the Organum's pipes rise from house-high at the edge through great ranks of four hundred feet to six-hundred-foot giants round the Choir-Hall (Book Three Part Two 507, 893; Book Four Part Two 3110; Vol VI §3.1).
+- **Canon clarified:** Leaffall is the Reach's old name for Harvestmonth (Vol VII (b)).
+- **Approved:** Phase 160's inventions, the ceilings of Phases 162–165 and their lines; Design A for the Middle Country, with the player as a new clerk on his first day; the scriptorium roofless with fourteen desks; lead shutters kept at Redoubt Zero; Tobit Dree's house; taverns round the clock with a second keeper; meals between 6 am and 11 pm; the graveyards at the towns' far edges. The Cordon's three shifts are [PROPOSED].
+
 #### Phase 175: deep16 green (8 Dec)
 No lore changed. The music under water was always ducked to 0.45; the suite now checks the volume the player gets, not which wrapper is outermost. See the Phase 174 record.
 

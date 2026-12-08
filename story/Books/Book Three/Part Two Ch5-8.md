@@ -504,7 +504,7 @@ It was a city built on a chord.
 
 Under it, deep under the grey stone, the eight roots of the eight Anchors met. The Keynote, the old texts called it: the one place on the continent where every law could be reached at once. And the Synod had built its capital on top of it. Not as a palace or a fortress. As an *instrument*.
 
-The towers were pipes. That was the first thing anyone saw. Hundreds of them, rising out of the low grey sprawl of the city in ranks, like the pipes of an organ standing on end. Tall and thin and grey, with narrow mouths cut in their sides near the top, and lead caps. Some were a hundred feet high and some were six hundred. They stood in rows, in tiers, in sweeping curved banks across the city from end to end. The streets ran between them in straight lines, laid out like the ranks of a keyboard. And when the wind came across the low land from the Woods it went into the mouths of the towers and they sounded. Not loudly. A low, vast, continuous breath, every pipe at once, a chord with no top and no bottom, felt in the chest and the teeth more than heard.
+The towers were pipes. That was the first thing anyone saw. Hundreds of them, rising out of the low grey sprawl of the city in ranks, like the pipes of an organ standing on end. Tall and thin and grey, with narrow mouths cut in their sides near the top, and lead caps. The least of them, at the city's edge, stood no higher than a house; the great ranks rose to four hundred feet; and round the Choir-Hall stood the giants, six hundred feet of grey pipe. They stood in rows, in tiers, in sweeping curved banks across the city from end to end. The streets ran between them in straight lines, laid out like the ranks of a keyboard. And when the wind came across the low land from the Woods it went into the mouths of the towers and they sounded. Not loudly. A low, vast, continuous breath, every pipe at once, a chord with no top and no bottom, felt in the chest and the teeth more than heard.
 
 When the Synod spoke, the city played.
 
@@ -890,7 +890,7 @@ It came up through the floor first, as a shudder in the soles of her boots, thou
 
 Then the sound.
 
-Every pipe in the city at once. Every tower, every rank, from the hundred-footers in the lower city to the six-hundred-foot giants round the Choir-Hall. Not the hour. She knew the hour; she had heard it ten thousand times. This was not the hour. This was a chord she had heard only once in her life, in her first month at the Office, at a drill. It was the deepest the city could sound, and the widest, every note in every rank at full breath at once, so loud that it did not sound like sound. It sounded like the air turning solid. The lamp on its bracket on the wall flickered and nearly went out. Somewhere below her, through two floors of stone, glass broke.
+Every pipe in the city at once. Every tower, every rank, from the house-high pipes of the lower city to the six-hundred-foot giants round the Choir-Hall. Not the hour. She knew the hour; she had heard it ten thousand times. This was not the hour. This was a chord she had heard only once in her life, in her first month at the Office, at a drill. It was the deepest the city could sound, and the widest, every note in every rank at full breath at once, so loud that it did not sound like sound. It sounded like the air turning solid. The lamp on its bracket on the wall flickered and nearly went out. Somewhere below her, through two floors of stone, glass broke.
 
 The Lock.
 
