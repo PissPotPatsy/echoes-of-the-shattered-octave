@@ -427,6 +427,7 @@ function bodyTarget() {
   const c = Engine.cam;
   let best = null, distance = Infinity;
   for (const body of G.ents) {
+    if (!body.corpse) continue;   // (8 Dec 2026: only a body can be a body; Wethercombe's grass alone is 1,900 entities)
     const d = dist2(c.x, c.y, body.x, body.y);
     if (d < distance && bodyReachable(body) && Math.abs(normAng(Math.atan2(body.y - c.y, body.x - c.x) - c.dir)) < 0.85) { best = body; distance = d; }
   }

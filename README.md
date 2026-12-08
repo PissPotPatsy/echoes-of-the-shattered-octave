@@ -102,6 +102,13 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
 | ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
 
+**The optimisation of 8 December 2026.** Three costs measured and removed, each giving the same answers as before:
+- a look for a body under the crosshair no longer asks about every tuft of grass, which was the largest cost of Wethercombe's world step;
+- the 3D view's sprite chooser is no longer timed with two clock reads per sprite per frame;
+- the painted people are enlarged in two passes, 1.5 times as fast, pixel for pixel the same.
+
+The speed tool now measures six more places. Record: `story/Game Layer/Optimisation of 8 Dec 2026.md`.
+
 **Rooms lived in (Phase 160, 8 December 2026).** Twenty-five rooms of the Reach before the Rite now have their own structure:
 - the ceiling is at the room's own height, held up by beams, joists or rafters (the Boar's "low black beams", the Greenhall's carved tie-beams and posts);
 - the hearths are stone from the floor to the ceiling, with a real fire, and the chimney outside stands on the roof over them;

@@ -368,13 +368,17 @@ const LIVED160 = (() => {
       const [fx0, fy0] = fy(-d / 2 + depth * 0.55);
       M.cbox(fx0, fy0, 0, op * 0.8, 0.05, 0.02, p.ax, [0.9, 0.35, 0.08], 3, { bottom: false });
       for (const sb of [-0.03, 0.03]) { const [lx, ly] = P2(p, 0, s * (-d / 2 + depth * 0.55) + sb); M.cbox(lx, ly, 0.015 + (sb > 0 ? 0.03 : 0), op * 0.7, 0.025, 0.045 + (sb > 0 ? 0.03 : 0), p.ax, [0.16, 0.1, 0.06], 0); }
-      // tongues of flame, each wide and red at the root, narrowing yellow to the tip, set at uneven depths
-      if (p.lit !== false) for (let i = 0; i < 6; i++) {
-        const a = (i - 2.5) * op * 0.22 + (hash(i, 5, 7) - 0.5) * 0.05, hh = (p.oven ? 0.06 : 0.1) + 0.09 * hash(i, 3, 7), dd = (hash(i, 9, 7) - 0.5) * 0.08;
-        const [qx, qy] = P2(p, a, s * (-d / 2 + depth * 0.5 + dd)), w = 0.03 + 0.015 * hash(i, 4, 7);
-        M.cbox(qx, qy, 0.04, w, w * 0.8, 0.04 + hh * 0.45, p.ax, [1.0, 0.42, 0.1], 8);
-        M.cbox(qx, qy, 0.04 + hh * 0.4, w * 0.62, w * 0.5, 0.04 + hh * 0.78, p.ax, [1.0, 0.62, 0.18], 8);
-        M.cbox(qx, qy, 0.04 + hh * 0.75, w * 0.3, w * 0.25, 0.04 + hh, p.ax, [1.0, 0.86, 0.45], 8);
+      // the fire: a glowing bed across the opening, and tongues of flame over it, wide and red at the root, narrowing
+      // yellow to the tip, overlapping, of uneven heights and depths (they flicker in the shader)
+      if (p.lit !== false) {
+        const [gx, gy] = fy(-d / 2 + depth * 0.5); M.cbox(gx, gy, 0.02, op * 0.85, 0.06, 0.05, p.ax, [1.0, 0.45, 0.12], 8);
+        for (let i = 0; i < 9; i++) {
+          const a = (i - 4) * op * 0.17 + (hash(i, 5, 7) - 0.5) * 0.04, hh = (p.oven ? 0.07 : 0.11) + 0.12 * hash(i, 3, 7) * (1 - Math.abs(i - 4) / 6), dd = (hash(i, 9, 7) - 0.5) * 0.09;
+          const [qx, qy] = P2(p, a, s * (-d / 2 + depth * 0.5 + dd)), w = 0.045 + 0.03 * hash(i, 4, 7);
+          M.cbox(qx, qy, 0.04, w, w * 0.7, 0.04 + hh * 0.5, p.ax, [1.0, 0.38, 0.08], 8);
+          M.cbox(qx + 0.004, qy, 0.04 + hh * 0.42, w * 0.66, w * 0.5, 0.04 + hh * 0.8, p.ax, [1.0, 0.6, 0.16], 8);
+          M.cbox(qx - 0.004, qy, 0.04 + hh * 0.75, w * 0.32, w * 0.28, 0.04 + hh, p.ax, [1.0, 0.85, 0.42], 8);
+        }
       }
       if (p.kettle) { const [kx, ky] = fy(-d / 2 + depth * 0.5); M.box(kx - 0.004, ky - 0.004, oh * 0.55, kx + 0.004, ky + 0.004, oh - 0.01, C.iron, 4); M.box(kx - 0.05, ky - 0.04, oh * 0.33, kx + 0.05, ky + 0.04, oh * 0.55, [0.12, 0.12, 0.13], 4); }
       if (p.mantel) for (let i = 0; i < p.mantel.length; i++) { const [ix, iy] = P2(p, -hl + 0.15 + i * (2 * hl - 0.3) / Math.max(1, p.mantel.length - 1), s * (-d / 2 - 0.04)); putItem(M, p.mantel[i], ix, iy, oh + 0.15, 0, i); }

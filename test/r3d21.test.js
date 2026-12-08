@@ -286,6 +286,9 @@ const HELPERS = () => {
     // R3D reproduces with the CPU's own dbuf on a grid of pixels of each CPU frame.
     const res = await page.evaluate(() => {
       const out = { views: 0, picked: 0, same: 0, diffs: [], depthN: 0, depthBad: 0, depthEx: [] };
+      // (Phase 160: the rooms lived in add beams and furniture that R3D draws and writes depth for, and the CPU frame
+      // does not; this checks the port of the CPU's own walk, so the rooms are as built here)
+      const lived = typeof GFX !== 'undefined' ? GFX.lived160 : undefined; if (typeof LIVED160 !== 'undefined') GFX.lived160 = false;
       const maps = [['tavern', 4], ['oakhaven', 4], ['deepwoods', 3], ['clearing', 3], ['quarry', 3], ['cantabile_harbour', 3]];
       for (const [id, nEnt] of maps) {
         S.stage(id, G.maps[id].spawn.x, G.maps[id].spawn.y, G.maps[id].spawn.dir || 0, 0.5);
@@ -322,6 +325,7 @@ const HELPERS = () => {
           }
         }
       }
+      if (typeof LIVED160 !== 'undefined') GFX.lived160 = lived;
       return out;
     });
     console.log('  pick grid: ' + res.views + ' picks, ' + res.picked + ' found something on the CPU, ' + res.same + ' identical; relief depth samples ' + res.depthN + ', mismatched ' + res.depthBad);

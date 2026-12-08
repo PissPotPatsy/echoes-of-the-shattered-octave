@@ -79,12 +79,12 @@ const want = (k) => !ONLY.length || ONLY.includes(k);
     }
     console.log('frames', dir2);
   };
-  await film('boarfilm', 'tavern', 16.3, 13.8, 9.6, -2.72, 0.07, 80, 0.35);
+  await film('boarfilm', 'tavern', 16.6, 13.2, 3.2, 2.75, 0.05, 80, 0.35);
   await view('hearth', 'tavern', 19, 12.4, 6.5, 0.0, 0.1);
   await view('lyrahearth', 'lyra_house', 20, 4.6, 4.5, Math.PI, 0.12);
-  await view('roof', 'oakhaven', 13, 35.6, 19.6, -2.13, 0.28);
+  await view('roof', 'oakhaven', 13, 29.5, 22.5, -1.2, 0.3);
   await view('lyraroof', 'oakhaven', 13, 19.4, 27.0, 0.75, 0.3);
-  await film('supperfilm', 'p151_cot_cob', 17.98, 7.0, 7.3, -Math.PI / 2, 0.02, 70, 0.35);
+  await film('supperfilm', 'p151_cot_cob', 17.99, 8.9, 7.3, -1.95, 0.1, 90, 0.35);
   await view('tavern', 'tavern', 19, 8.4, 9.9, -0.95, 0.12);
   await view('tavern2', 'tavern', 19, 6.2, 6.0, 0.08, 0.05);
   await view('tavern3', 'tavern', 19, 12.6, 3.0, 1.9, 0.0);
