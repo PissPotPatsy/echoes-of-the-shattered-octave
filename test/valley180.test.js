@@ -91,6 +91,7 @@ const check = (ok, text) => { if (ok) { passes++; console.log('PASS ' + text); }
       o.edgeOnCar = K.EDGE > K.CAR.y0 && K.EDGE < K.CAR.y1;
       o.curtainFt = (K.CUR.top - floor) * 6;
       o.rainAtCar = V.inCurtain(K.CAR.x + 1.5, K.CAR.y1 - 0.5, 1.5) && !V.inCurtain(K.XV, K.CAR.y0 - 8, 1.5);
+      o.band = V.inCurtain(K.XV, 360, 40) && V.inCurtain(K.XV + 30, 360, 100) && !V.inCurtain(K.XV - 50, 360, 40) && !V.inCurtain(K.XV + 50, 360, 40) && !V.inCurtain(-300, 360, 10) && !V.inCurtain(100, 300, 60);
       // the river: under the thirtieth arch (between the 29th and 30th piers counted from the embankment)
       o.riverUnder = V.riverDist(K.XV, (K.CK(29) + K.CK(30)) / 2) < 2 && V.riverDist(K.XV, K.CK(29)) > 2.5 && V.riverDist(K.XV, K.CK(30)) > 2.5;
       // the length and the east end
@@ -114,6 +115,7 @@ const check = (ok, text) => { if (ok) { passes++; console.log('PASS ' + text); }
     check(geo.arches === 40 && Math.abs(geo.crownFt - 140) < 6 && Math.abs(geo.openFt - 80) < 3, 'forty arches, ' + geo.crownFt.toFixed(0) + ' ft at the crown, ' + geo.openFt.toFixed(0) + ' ft between the piers (Book Three, 307)');
     check(geo.carMid > 0.42 && geo.carMid < 0.52 && geo.edgeOnCar && geo.rainAtCar, 'the Express stands about half-way across the viaduct (' + (geo.carMid * 100).toFixed(0) + '%), in the curtain\'s edge, its north end out of the rain [PROPOSED: where the edge falls]');
     check(geo.curtainFt > 900 && geo.curtainFt < 1100, 'the standing rain goes up to about a thousand feet (' + geo.curtainFt.toFixed(0) + ' ft; Book Three, 49)');
+    check(geo.band, 'the rain is a wall across the east end, astride the viaduct, with clear air on either side of it [PROPOSED: its thickness]');
     check(geo.riverUnder, 'the still river passes under the thirtieth arch, between the 29th and 30th piers (Book Three, 339)');
     check(geo.westFloor > 5 && geo.headWall > 60, 'eleven miles of Valley west to the head-wall, which rises at its end (Book Three, 39, 467)');
     check(geo.toRain && geo.toDoor && geo.noFurther && geo.offDeck, 'on foot: the Combe, the rim road, Hob\'s Cutting, the gate\'s wicket, the embankment and the trackbed to the rain, and the depot\'s door; not past the rain, not off the deck');
@@ -209,13 +211,18 @@ const check = (ok, text) => { if (ok) { passes++; console.log('PASS ' + text); }
     check(dep.map === 'p180_depot' && dep.l160 && dep.pieces >= 6 && dep.room && dep.sleepers && dep.back === 'p180_valley', 'the depot\'s barrack room is lived in (js/lived160.js): table, chairs, cots with sleepers by night, the stove, the rack; and out again to the yard');
 
     // ---- the 3D view: the passes and the mesh; the classic view keeps a deck
-    const gfx = await E(() => {
-      const o = {};
+    const first = await E(() => {
       PRESETS.apply('cinematic'); R3D.setMode('on', { noSave: true });
       T.at(24.6, 225, Math.PI / 2); G.tod = 17.5 / 24; G.fadeT = 0;
-      render(); T.step(2, 0.016); render(); render();
+      render(); T.step(2, 0.016); render();
+      return { mesh: R3D.stats.lastMesh, full: VALLEY180.MESH.full };
+    });
+    await page.waitForFunction(() => VALLEY180.LAZY.done, null, { timeout: 60000 });
+    const gfx = await E(() => {
+      const o = {};
+      render(); render();
       o.active = R3D.active(); o.passes = R3D.passes().map((p) => p.name || p);
-      o.mesh = R3D.stats.lastMesh; o.mode = G.map._p180.mode; o.deckLvl = G.map.lvls[200 * G.map.w + 24];
+      o.mesh = R3D.stats.lastMesh; o.full = VALLEY180.MESH.full; o.idx = VALLEY180.MESH.tris; o.mode = G.map._p180.mode; o.deckLvl = G.map.lvls[200 * G.map.w + 24];
       o.parapetCell = !!G.map.cells[200 * G.map.w + 22];
       // the JS cost of the module per frame (its tick): under a millisecond
       const t0 = performance.now(); for (let i = 0; i < 200; i++) { G.state = 'play'; G.keys = {}; update(0.016); } o.ms = (performance.now() - t0) / 200;
@@ -228,7 +235,8 @@ const check = (ok, text) => { if (ok) { passes++; console.log('PASS ' + text); }
       return o;
     });
     if (process.env.DEBUG) console.log('gfx', JSON.stringify(gfx));
-    check(gfx.active && gfx.passes.includes('valley180') && gfx.passes.includes('valley180-rain') && gfx.mesh && gfx.mesh.map === 'p180_valley' && gfx.mesh.tris > 200000, 'the 3D view: the Express and gate pass, the rain pass, and the mesh with the viaduct and the country past the map (' + (gfx.mesh && gfx.mesh.tris) + ' triangles)');
+    check(gfx.active && gfx.passes.includes('valley180') && gfx.passes.includes('valley180-rain') && gfx.mesh && gfx.mesh.map === 'p180_valley' && gfx.full && gfx.idx > 60000 && gfx.idx <= 150000, 'the 3D view: the Express and gate pass, the rain pass, and the mesh with the viaduct and the country, at ' + gfx.idx + ' triangles (no more than 150,000 for the owner\'s phone)');
+    check(first.mesh && !first.full && first.mesh.tris < gfx.idx, 'the first frame builds only what is near (' + (first.mesh && first.mesh.tris) + ' triangles, ' + (first.mesh && first.mesh.ms) + ' ms); the far valley and the trees follow after it');
     check(gfx.mode === 'gl' && gfx.deckLvl < -20 && !gfx.parapetCell, 'under the 3D view the map\'s ground under the viaduct is the valley floor (the arches are built); you stand on the deck all the same');
     check(gfx.cpuMode === 'cpu' && gfx.cpuDeck === 0 && gfx.cpuParapet && gfx.cpuLit > 20 && gfx.feet === 0, 'the classic view gets a solid deck with its parapets, and draws (' + gfx.cpuLit + ' lit samples)');
     check(gfx.ms < 25, 'a frame of the game\'s update with the Valley running: ' + gfx.ms.toFixed(2) + ' ms (SwiftShader, two cores)');
@@ -253,6 +261,25 @@ const check = (ok, text) => { if (ok) { passes++; console.log('PASS ' + text); }
     });
     check(out.inx === null && out.after === book.before && out.maps.length === 0, 'going back up into the foothills ends the extra: Book One comes back exactly as it was, with no Valley in it');
     check(/walked the old trackbed to the standing rain/.test(out.res) && /threw a stone/i.test(out.res), 'the extra\'s card remembers the visit (and the stone, which is going still)');
+
+    // ---- every extra starts in its own place: the game's opening (js/cinematic24.js) is put away, and never ends in Oakhaven
+    const all = await E(() => {
+      const out = [];
+      try { CINEMATIC24.set.play = true; } catch (e) { /* the default */ }
+      for (const x of EXTRAS17.list().filter((r) => !r.hidden)) {
+        G.state = 'play'; window.__ev.length = 0;
+        let r = false; try { r = EXTRAS17.start(x.id); } catch (e) { r = 'err ' + e.message; }
+        const map = G.mapId, cine = typeof CINEMATIC24 !== 'undefined' && CINEMATIC24.running();
+        // were the opening still running, its end would go on to Oakhaven: let it end, and see where you are
+        if (cine) { try { CINEMATIC24.end(false); } catch (e) { /* none */ } }
+        out.push({ id: x.id, r, map, cine, after: G.mapId, inx: EXTRAS17.inExtra() });
+        try { EXTRAS17.quit(); } catch (e) { /* left */ }
+        try { closeModal(); hide('#event'); hide('#title'); } catch (e) { /* none */ }
+      }
+      return out;
+    });
+    if (process.env.DEBUG) console.log('extras', JSON.stringify(all));
+    check(all.length >= 5 && all.every((o) => o.r === true && !o.cine && o.map && o.map !== 'oakhaven' && o.after === o.map && o.inx === o.id), 'every extra (' + all.map((o) => o.id + '→' + o.map).join(', ') + ') starts in its own place, with the game\'s opening put away (js/extras17.js)');
 
     // ---- outside the extra nothing of the Valley acts
     const inert = await E(() => {

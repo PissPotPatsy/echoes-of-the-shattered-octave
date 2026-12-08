@@ -2,7 +2,7 @@
 
 8 December 2026. The owner chose Design A of the Phase 171 brief (§6): the Valley as it stands, no keeper. "Spend a lot of time on making it look good."
 
-Module: `js/valley180.js`. Test: `test/valley180.test.js` (40 checks). French: `tools/i18n/p180-valley.tsv` (92 pairs). Pictures: `screenshots/p180/`.
+Module: `js/valley180.js`. Test: `test/valley180.test.js` (43 checks). French: `tools/i18n/p180-valley.tsv` (92 pairs). Pictures: `screenshots/p180/`.
 
 ## 1. How the player gets there
 
@@ -56,7 +56,7 @@ So the extra is registered with `EXTRAS17` (id `valley`, tag "An extra · Harves
 - The rails north of the gate are bright: the Tramway still runs up to the Cutting.
 
 **The curtain.**
-- It spans x −105 to 87 and stands up to the south wall.
+- It is a band astride the viaduct, not a wall across the whole Valley: about 72 cells (some 700 ft) thick, x −10 to 62 with ragged sides, running from the middle of the car south to the south wall (224 cells, about 2,200 ft; the Valley is less than a mile across here). There is clear air on either side of it. From the Combe it reads as a grey-silver veil hanging across the Valley's east end.
 - Its north face is near-vertical and ragged. It crosses the deck at the middle of the car, so the car's north end stands just out of the rain and you can stand abreast of its windows.
 - The river's course outside the thirtieth arch and the river gorge out through the Combe's south end are also [PROPOSED].
 
@@ -97,10 +97,12 @@ So the extra is registered with `EXTRAS17` (id `valley`, tag "An extra · Harves
 - **The 3D view** (`R3D.extendMesh`) gets the valley floor under the viaduct, and builds:
   - the forty arches: soffits, voussoir rings, spandrels, battered piers on plinths, impost bands, abutments with wing walls;
   - the string course, the parapets with coping, the trackbed and four rails;
-  - the river ribbon, about 1,900 trees, and the depot's slate roof and chimney;
+  - the river ribbon, up to 720 trees (five-sided crowns), and the depot's slate roof and chimney;
   - the gate posts;
   - the country past the map's edges in three rings to the head-wall.
 - It drops what the classic view needs and the 3D view replaces (`t_p180_vside`, `t_p180_gateblk`, the apron).
+- It keeps the map's own relief only where you can walk or see it close (6-cell blocks within two of the walk mask, off the deck). Everything else is drawn by the rings, which are coarser: 6 cells, then 30, then 120.
+- It builds in two stages. The first frame gets the near country only. The far rings, the far river and the trees follow 30 ms after the first frame (`VALLEY180.LAZY`).
 
 **Pass `valley180` (order 24).**
 - The Express: green lacquer, brass beading, the crest and letterboard. Inside: plush seats, racks, standing lamp flames, and fourteen passengers.
@@ -108,7 +110,9 @@ So the extra is registered with `EXTRAS17` (id `valley`, tag "An extra · Harves
 - The yard's pump, handcart and stacked sleepers.
 
 **Pass `valley180-rain` (order 36).**
-- The curtain: world-fixed sheets of beads, so the drops keep still and part as you move. The face reads as a wall, the rain hangs in folds, and the beads show near to and a sheen far off.
+- The curtain: world-fixed sheets in a shader, across and along the band. Each drop is a short vertical bead in rows on a fixed lattice (hashed, so the drops keep still and part as you move), and the sheets fade out at the band's ragged sides. Far off they add up to a veil; near to they read as beads.
+- The beads catch the light: silver by day, the sunset's colours at dusk, faint by night (`rainLight`).
+- The nearest drops are point beads drawn by a shader round you (no buffers), fading out close to the eye and with distance. The train shows through them, softened.
 - The car's lamps light the drops around it, more at night.
 - The nearest drops one by one; burst drops running away; the stone, its line of dust, the white line through the rain, the holes; the spire-root's spark.
 - The painted panorama ridges are off for this map (its own walls are the horizon).
@@ -140,11 +144,14 @@ The canon lines are kept word for word; the arrival is in the book's own second 
 
 | File | What it shows |
 |---|---|
-| `180-combe.jpg` | From the Combe at sundown, down the Valley: the curtain, the viaduct with the lit car, the river, the head-wall. |
+| `180-combe-day.jpg` | From the Combe by day, down the Valley: the curtain as a grey-silver veil over the east end, clear air beyond it, the viaduct with the car, the river, the head-wall. |
+| `180-combe-dusk.jpg` | The same at sundown: the veil takes the sunset's colours. |
 | `180-combe-night.jpg` | The same at night: "silver-grey under the stars", the car lit, the viaduct black on the grey. |
 | `180-viaduct-express.jpg` | From the rim road: the forty arches marching into the rain, the car at the far end. |
 | `180-deck.jpg` | The trackbed toward the car and the rain at dusk. |
-| `180-rain-close.jpg` | At the rain's edge beside the car: passengers in their hats, lamps, drops lit by them. |
+| `180-rain-close.jpg` | At the rain's edge beside the car: passengers in their hats, lamps, beads hanging in rows, lit by them. |
+| `180-train-rain.jpg` | The train through the rain by day, softened by the beads. |
+| `180-train-rain-dusk.jpg` | The same at dusk. |
 | `180-night.jpg` | The car at night. |
 | `180-river.jpg` | Over the parapet, the still silver river with its ripples. |
 | `180-notice.jpg` | The notice on the gate. |
@@ -155,21 +162,31 @@ The canon lines are kept word for word; the arrival is in the book's own second 
 
 ## 8. Measured
 
-- **Map load:** the 3D mesh is 620k triangles (the map's relief and the extension). It builds in 1.1–1.6 s on this machine's software renderer.
+- **Weight** (`/tmp` harness on this machine's software renderer, two cores, Cinematic; same views before and after):
+
+| | Before | After |
+|---|---|---|
+| 3D mesh at the first frame | 619,150 triangles (623,572 vertices), built in 1,429 ms | 68,110 triangles, built in 509 ms |
+| 3D mesh after the lazy build | (none) | 100,574 triangles (124,210 vertices), built in 356 ms, after the first frame |
+| Starting the extra to the first frame | 3,906 ms, of which the first frame was 2,812 ms | 2,447 ms, of which the first frame was 1,399 ms |
+| Frame from the Combe / on the deck / at the rain's edge | 8.5 / 10.7 / 10.5 ms | 2.9 / 6.3 / 4.1 ms |
+
+  How: the map's relief is kept only near the walk (above); coarser rings and skirts; trees capped at 720 with five-sided crowns; vertices shared; the rain's near beads are shader points, not buffers; the far parts are built after the first frame. The arches were already one merged mesh. The test holds the full mesh at 60,000 to 150,000 triangles.
 - **Per frame:** the game's whole update with the Valley running took 0.76 ms in the test. The module's own work per frame is the walk check, any stones and dust, and the burst drops. The car mesh, the sheets and the near drops are static buffers, so there is nothing per entity per frame.
 - **Determinism and saves:** hashes only; nothing visual uses `Math.random`. The save holds only `p180_seen` and `p180_thrown`.
 
 ## 9. Suites
 
-- `test/valley180.test.js` — 40 passed.
+- `test/valley180.test.js` — 43 passed. New since the first report: the band has clear air on either side; the first frame builds only the near country and the full mesh stays under 150,000 triangles; every extra starts in its own place with the opening put away.
 - `test/order158.test.js` — 12 passed.
-- `test/extras17.test.js` — all checks passed.
+- `test/extras17.test.js`, `test/prologue17.test.js`, `test/cantabile17.test.js` (40), `test/longnight17.test.js` (68), `test/bell69.test.js`, `test/thread70.test.js`, `test/rift100.test.js`, `test/sol149.test.js` (18) — all passed.
 
 ## 10. Open, for the owner
 
-1. **The game's opening plays when any extra starts.** `js/cinematic24.js` wraps `startGame`, and `js/extras17.js`'s `freshSession` hides only the old intro scroll. Left running, the opening would end in Oakhaven. This extra puts it away in its own `start()`. The other extras need the same fix in `extras17.js` (not this phase's file).
+1. **Fixed: the game's opening no longer plays when an extra starts.** `js/cinematic24.js` wraps `startGame`, and `js/extras17.js`'s `freshSession` hid only the old intro scroll, so the opening ran on and ended in Oakhaven. `freshSession` now puts it away as a skip (one line, for every extra), and this module's own workaround is gone.
 2. **The Vol VIII entry** is not written. It is a shared file; the caller can add it from this record.
 3. **The deck casts no shadow** on the valley floor in the 3D view. The 3D lighting's shadows come from the map's heights, and under the viaduct those are the floor.
-4. **The mesh is heavy** for phones. A Low-preset version with fewer trees and coarser rings may be wanted.
-5. **The passengers are block figures** in the game's pixel style.
-6. **The depot's sleepers lie only at night** (Phase 160's household rule), not round the clock as the troopers' three shifts would have it.
+4. **The car's ends** are lit as its west flank, a shade darker: the engine's occlusion along y reads the deck and turned them black. At night they are still nearly black.
+5. **Phone timings** above are from this machine's software renderer, not the owner's Moto G Power.
+6. **The passengers are block figures** in the game's pixel style.
+7. **The depot's sleepers lie only at night** (Phase 160's household rule), not round the clock as the troopers' three shifts would have it.
