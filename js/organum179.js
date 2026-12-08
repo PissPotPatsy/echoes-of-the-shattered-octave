@@ -67,8 +67,8 @@ const ORGANUM179 = (function () {
   const CROSS = [64, 112, 152, 236];                // cross streets north-south (half width 3)
   const PRE = { x0: 156, x1: 232, y0: 57, y1: 143 };        // Registry Square's precinct (its four sides and lanes)
   const SQ = { x0: 178, x1: 214, y0: 84, y1: 116 };         // the square itself
-  const CLOSE = { x0: 68, x1: 108, y0: 106, y1: 143 };      // the Chapel's close
-  const CHAP = { x0: 76, x1: 100, y0: 112, y1: 139 };       // the Chapel (walls)
+  const CLOSE = { x0: 116, x1: 148, y0: 106, y1: 143 };      // the Chapel's close
+  const CHAP = { x0: 116, x1: 148, y0: 108, y1: 143 };       // the Chapel (walls)
   const PLAZA = 60, HALLR = 26, RING = 40;                  // the Choir-Hall precinct, the hall, the giants' ring
   const GATE = { half: 4.5, tower: 8 };
   // the road map: map coords = city coords + OFF[ROAD]
@@ -126,19 +126,20 @@ const ORGANUM179 = (function () {
           const py = ya + cd / 2;
           let x = xa + 1, g = 0;
           while (x < xb - 1) {
-            const n = 3 + Math.floor(hh(xa, k, g) * 5), prof = Math.floor(hh(k, g, xa + 3) * 3);
+            const km = Math.abs(2 * k + 1), kind = g % 4;   // mirrored rows share their rhythm: the skyline is one instrument
+            const n = kind === 0 || kind === 2 ? 3 : 5 + 2 * Math.floor(hh(xa, km, g) * 2), prof = kind === 0 || kind === 2 ? 3 : kind === 1 ? 0 : 1;
             let placed = 0, prevR = 0;
             for (let i = 0; i < n; i++) {
               const q = n > 1 ? i / (n - 1) : 0.5, a = Math.abs(2 * q - 1);
-              const m = prof === 0 ? 0.74 + 0.26 * a : prof === 1 ? 1 - 0.28 * a : 1 - 0.28 * q;
-              const hu = (tierFt(x, py) / 6) * m;
+              const m = prof === 0 ? 0.7 + 0.3 * a : prof === 1 ? 1 - 0.3 * a : (i === 1 ? 1.08 : 0.9);   // V flat, inverted-V flat, a mitred tower of three
+              const hu = Math.min(400 / 6, (tierFt(x, py) / 6) * m);
               const r = Math.min(radiusOf(hu), cd / 2 - 0.22);
               const cx = x + (i === 0 ? r : prevR + r + 0.28 * (prevR + r) + 0.12);
               if (cx + r > xb + 0.6) break;
               addPipe(cx, py, r, ct, hu, Math.PI + (hh(Math.round(cx * 4), k, 7) - 0.5) * 1.1, false, 0);
               x = cx; prevR = r; placed++;
             }
-            x += prevR + (outer ? 18 : 7) + hh(g, k, 11) * (outer ? 22 : 10);
+            x += prevR + (outer ? 16 : 5) + hh(g, km, 11) * (outer ? 14 : 4);
             g++;
             if (!placed) x += 4;
           }
@@ -170,7 +171,7 @@ const ORGANUM179 = (function () {
     ];
     for (const b of SQB) blds.push(Object.assign({ kind: 'square', roof: 'flat', seed: hh(b.x0, b.y0, 77) }, b));
     // ---- the Chapel of the Organum (the owner's addition; its look [PROPOSED])
-    blds.push({ name: 'chapel', x0: CHAP.x0, y0: CHAP.y0, x1: CHAP.x1, y1: CHAP.y1, top: 10, storeys: 0, kind: 'chapel', front: 0, roof: 'glass', seed: 0.3, door: (CHAP.x0 + CHAP.x1 + 1) / 2, plate: false });
+    blds.push({ name: 'chapel', x0: CHAP.x0, y0: CHAP.y0, x1: CHAP.x1, y1: CHAP.y1, top: 14, storeys: 0, kind: 'chapel', front: 0, roof: 'glass', seed: 0.3, door: (CHAP.x0 + CHAP.x1 + 1) / 2, plate: false });
     // ---- the giants round the Choir-Hall: twelve, 600 ft, open at the top (B3 P2:893; B4 P2:3110)
     const giants = [];
     for (let i = 0; i < 12; i++) {
@@ -252,11 +253,17 @@ const ORGANUM179 = (function () {
     }
     for (const c of P.chests) for (let y = Math.max(0, c.y0); y <= Math.min(MH - 1, c.y1); y++) for (let x = Math.max(0, c.x0); x <= Math.min(MW - 1, c.x1); x++) m.set(x, y, cellOf('p179_chest', +c.top.toFixed(2), 'p179_chest'));
     for (const b of P.blds) {
-      const tex = b.kind === 'chapel' ? 'p179_old' : 'p179_ashlar', top = b.kind === 'chapel' ? 10 : b.top;
-      for (let y = Math.max(0, b.y0); y <= Math.min(MH - 1, b.y1); y++) for (let x = Math.max(0, b.x0); x <= Math.min(MW - 1, b.x1); x++) m.set(x, y, cellOf(tex, top, 'p179_lead'));
+      if (b.kind === 'chapel') {
+        for (let y = b.y0; y <= b.y1; y++) for (let x = b.x0; x <= b.x1; x++) { const lx = x - b.x0, ly = y - b.y0; if (ly < VY1) m.set(x, y, cellOf('p179_old', CZT, 'p179_lead')); else if (Math.hypot(lx + 0.5 - AP.x, ly + 0.5 - AP.y) < AP.r + 0.6) m.set(x, y, cellOf('p179_old', 21, 'p179_lead')); }
+        continue;
+      }
+      for (let y = Math.max(0, b.y0); y <= Math.min(MH - 1, b.y1); y++) for (let x = Math.max(0, b.x0); x <= Math.min(MW - 1, b.x1); x++) m.set(x, y, cellOf('p179_ashlar', b.top, 'p179_lead'));
     }
     // the Chapel's door, on its north side to the close
-    m.set(CHAP.x0 + 12, CHAP.y0, DOOR({ portal: { map: CHAPEL, x: 12.5, y: 1.7, dir: Math.PI / 2 }, label: GLASS.door, top: 10 }));
+    m.set(CHAP.x0 + Math.floor(CXM), CHAP.y0, DOOR({ portal: { map: CHAPEL, x: CXM, y: 1.7, dir: Math.PI / 2 }, label: GLASS.door, top: CZT }));
+    // the Office's door on the square (the clerk's day) and the Hall's plain door (to Receiving, and no farther)
+    m.set(196, 117, DOOR({ label: L.office, p179: 'office' }));
+    m.set(215, 100, DOOR({ portal: { map: RECV, x: 11, y: 10.2, dir: -Math.PI / 2 }, label: L.hallDoor }));
     // Registry Square's flags, the Chapel's close and the Choir-Hall precinct in flags too
     for (let y = SQ.y0; y <= SQ.y1; y++) for (let x = SQ.x0; x <= SQ.x1; x++) m.setFloor(x, y, 1);
     for (let y = CLOSE.y0; y <= CLOSE.y1; y++) for (let x = CLOSE.x0; x <= CLOSE.x1; x++) if (!m.get(x, y)) m.setFloor(x, y, 1);
@@ -291,244 +298,321 @@ const ORGANUM179 = (function () {
   // ================================================================================================ THE CHAPEL OF THE ORGANUM
   // Canon gives the name (Book One MS 2345). The owner's ruling (8 Dec): the game's great church of the Pure Note, the oldest
   // building in the city, older than the pipes; its roof all stained glass on ribs of steel and copper (the copper gone green);
-  // the glass tells the Church's own story (Series Bible l. 115, 117-122, 179-180), not the truth beneath it. [PROPOSED] look.
-  // The inside is its own map, 25 x 28 (the building's own footprint): walls 10 high, the glass rising to 17.5 at the ridge.
-  const CW = 25, CH = 28, CZT = 10, CRISE = 7.5, CXM = CW / 2;
-  const BAY0 = (CH - 8 * 3.2) / 2;   // eight bays of 3.2 along the nave, centred
-  // The panels, north (by the door) to south (by the altar). East slope: the doctrine in order; west: the eight Spires.
+  // the glass tells the Church's own story (Series Bible l. 115, 117-122, 179-180), not the truth beneath it. [PROPOSED] look:
+  // a hall church of nave and two aisles under one great pointed vault of glass on a lattice of dark steel ribs with green
+  // copper bosses, clustered piers and pointed arcades, and an apse at the south end with the choir and the altar; over the
+  // altar no cross: the Pure Note's own sign, a single great tuning bar. The inside is its own map, 33 x 36 (the footprint).
+  const CW = 33, CH = 36, CZT = 14, VR = 19, VY0 = 1, VY1 = 27, BAYL = 3.25, AP = { x: 16.5, y: 27, r: 8 };
+  const CXM = CW / 2, ARC_A = Math.acos((CXM - VR) / VR), ARCH = VR * (Math.PI - ARC_A);   // half the vault's arc, along it
+  const VZ = CZT + Math.sqrt(VR * VR - (VR - CXM) * (VR - CXM));                            // the vault's crown
+  const PIERX = [8, 25];
+  // The panels, north (by the door) to south (by the altar). East: the doctrine in order; west: the eight Spires.
   const GLASS = {
     east: [
-      S('The Architects. Two tall figures in white, crowned with light, lean out of a gold sky and pin the round world to eight stone Spires with eight golden nails. Under them, in the lead: THEY MADE AND THEY FASTENED.'),
-      S('The Iron Synod. Three figures stand before the eight Spires with their hands raised: a judge in black with a silver scale, a priest in white and gold, a clerk in grey with a ledger and a key. Over them: STEWARDS OF THE SPIRES.'),
-      S('Aether-Glass. A sun pours glittering crystals down from a Spire\'s crown, and kneeling people hold up bowls to catch them. Nobody is hurt. The scroll says: THE SURPLUS OF THE LIGHT, GIVEN FREELY.'),
-      S('Dissonance. A man with his mouth open sings two notes, drawn as two red jagged lines, and the ground cracks under him. Flames lick at his feet. The scroll: THE SECOND NOTE IS SIN.'),
-      S('The catechism. A child kneels before a priest with a book. Small letters run round the edge of the glass, and you can read them if you stand under it: Q. WHAT IS HOLINESS? A. ONE NOTE, HELD WITHOUT END. Q. WHAT IS SIN? A. THE SECOND NOTE.'),
-      S('The founding. Men in grey lay a great square stone on a plain, and the first pipe rises behind them, grey, with a lead cap. A bright star stands over it. Under it: 0 SR. THE SYNOD AT THE ORGANUM.'),
-      S('The Glass Coronation. A queen sits on a throne with her eyes shut and a crown on her head, and in her breast a heart of blue glass shines. Robed men set the crown on her and bow. Under it: c. 120 SR. THE CROWN RESTORED.'),
-      S('The Pure Note. Rows of singers in white, every mouth open on the same round note, and one gold line runs straight over all their heads from one edge of the glass to the other. Under it: ONE NOTE. ONE LAW. ONE HAND.'),
+      S('The Architects. Two tall figures in white and gold lean down out of a starry sky and pin the round world to eight stone Spires with eight gold nails. The painted scroll at their feet: They made, and they fastened.'),
+      S('The Iron Synod. A judge in black with a silver scale, a priest in white and gold and a clerk in grey with a ledger and a key stand before the eight Spires with their hands lifted. The scroll: Stewards of the Spires.'),
+      S('Aether-Glass. Out of a Spire\'s crown a sun pours bright crystals like rain, and kneeling people hold up bowls to catch them. Nobody is hurt. The scroll: The surplus of the Light, given freely.'),
+      S('Dissonance. A man sings with his mouth wide, and the two notes coming out of him are painted as two red jagged lines; the ground cracks under him and flames lick at his feet. The scroll: The second note is sin.'),
+      S('The catechism. A child kneels before a priest who holds an open book. The two scrolls between them can be read from under the glass: What is holiness? One note, held without end. What is sin? The second note.'),
+      S('The founding. Men in grey set a great square stone on an empty plain, and behind them the first pipe rises, grey, under its lead cap, with a star over it. The scroll: The Synod at the Organum, in the year nought.'),
+      S('The Glass Coronation. A queen sits enthroned with her eyes closed, and in her breast a heart of blue glass shines through her robe; two robed men set the crown on her head and bow. The scroll: The crown restored, about the year 120.'),
+      S('The Pure Note. Row on row of singers in white, every mouth open on the same round note, and one gold line runs straight over all their heads from edge to edge of the glass. The scroll: One Note. One Law. One Hand.'),
     ],
     west: [
-      S('A Spire of grey stone, singing in green-gold: Growth. Vines and wheat climb its flanks, and the glass round it is the colour of new leaves.'),
-      S('A Spire singing in red and orange: Heat. Tongues of flame stand on its crown like a candle\'s, and a forge glows at its foot.'),
-      S('A Spire singing in deep amber: Mass. Stones and mountains lie heavy round its foot, and the earth is drawn in thick dark leads.'),
+      S('A Spire of grey stone singing in green and gold: Growth. Vines climb it and wheat bows at its foot, and the glass round it is the green of new leaves.'),
+      S('A Spire singing in red and orange: Heat. Flames stand on its crown like a candle\'s, and a forge glows at its foot.'),
+      S('A Spire singing in deep amber: Mass. Hills and stones lie heavy round its foot, drawn in thick dark leads.'),
       S('A Spire singing in blue: Time. An hourglass is set in its side, and a ring of stars turns round it.'),
-      S('A Spire singing in white and gold: Light. A sun with long straight rays sits on its crown, and the glass round it is the palest and brightest in the roof.'),
-      S('A Spire singing in sharp green: Velocity. Arrows and birds fly past it in long streaks, all one way.'),
-      S('A Spire singing in violet: Memory. Little faces look out of the glass round it, row on row, each in a small round pane.'),
-      S('A Spire singing in grey and violet-black: Decay. Leaves fall round it and lie at its foot, and they are drawn very beautifully.'),
+      S('A Spire singing in white and gold: Light. A sun with long straight rays sits on its crown; the glass round it is the palest and brightest in the roof.'),
+      S('A Spire singing in green: Velocity. Birds and arrows fly past it in long streaks, all one way.'),
+      S('A Spire singing in violet: Memory. Little faces look out of roundels round it, row on row.'),
+      S('A Spire singing in grey and violet: Decay. Leaves fall round it and lie at its foot, painted very finely.'),
     ],
-    upper: S('High in the roof the glass has no figures: rays, stars and rings of notes, gold and blue, running up to the copper ridge.'),
-    rib: S('The ribs that hold the glass are steel, and copper over the steel; the copper has gone green in long streaks where the rain runs.'),
-    enter: S('The Chapel of the Organum. Old stone, and over it a whole roof of coloured glass. Look up.'),
+    upper: S('High in the vault the glass is pale grisaille, silver-grey with painted leaves, set with small coloured roundels, and at the crown a band of blue with gold stars.'),
+    bar: S('Over the altar, where another church might hang a cross, a single great tuning bar of dark bronze hangs on chains: the Pure Note\'s sign. It is not struck at the ordinary offices.'),
+    enter: S('The Chapel of the Organum. Old stone, and over it a whole vault of coloured glass. Look up.'),
     door: S('The door of the Chapel of the Organum'),
     out: S('The door out to the lower town'),
   };
-  // painting the glass: sixteen scenes, 112 x 256 each, in an atlas of 8 x 2, leaded in black
-  const GW = 112, GH = 256;
+
+  // ---- painting the glass: sixteen lancets, 160 x 540 each, in an atlas of 8 x 2. The scene is drawn flat; then every colour
+  // region is cut into irregular pieces (a Voronoi of the panel), each piece its own streaky glass, the leads following both
+  // the shapes and the cuts; then the painted detail (grisaille: faces, folds, foliage, the scroll's letters) goes over it.
+  const GW = 160, GH = 540;
   let glassCanvas = null;
   function paintGlass() {
     if (glassCanvas || typeof document === 'undefined') return glassCanvas;
-    const cv = document.createElement('canvas'); cv.width = GW * 8; cv.height = GH * 2;
-    const x = cv.getContext('2d');
-    const LEAD = '#141214';
-    const law = [['#7fbf4a', '#d9c85a'], ['#e0502a', '#f2a03a'], ['#8a5a24', '#c48a3a'], ['#3a64c8', '#9ab8f0'], ['#f4eed0', '#f2d060'], ['#2fbf6a', '#a8f0a0'], ['#8a4ad0', '#c8a0f0'], ['#5a5466', '#7a4a8a']];
-    const quarry = (ox, oy, w, h, base, seed) => {   // the background: small irregular quarries of glass in one hue
-      for (let j = 0; j < h; j += 14) for (let i = 0; i < w; i += 12) {
-        const k = hh(i + ox, j + oy, seed); x.fillStyle = shade(base, 0.72 + k * 0.5); x.fillRect(ox + i, oy + j, 12, 14);
-        x.strokeStyle = LEAD; x.lineWidth = 1.4; x.strokeRect(ox + i + 0.5, oy + j + 0.5, 12, 14);
-      }
+    const W = GW * 8, H = GH * 2;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d', { willReadFrequently: true });
+    const pv = document.createElement('canvas'); pv.width = W; pv.height = H;
+    const p = pv.getContext('2d');   // the painted layer
+    const C = { ruby: '#a01822', blue: '#1c3c9a', deep: '#14286e', green: '#2f7a3a', gold: '#e0a82a', white: '#ece6d2', flesh: '#e8c8a8', purple: '#5a2a7a', amber: '#c07a22', grey: '#8a8c90', dgrey: '#5a5c62', black: '#202024', lblue: '#7ab0e0', red: '#d04020', orange: '#f08a20', pale: '#f6eebc', brown: '#6a4224', violet: '#8a4ad0', teal: '#1f6a6a' };
+    const T = (n) => n * Math.PI / 180;
+    const P = { // the painter's brushes
+      fill(c, f) { x.fillStyle = c; x.beginPath(); f(x); x.fill(); },
+      paint(w, f, a) { p.strokeStyle = 'rgba(40,22,12,' + (a || 0.85) + ')'; p.lineWidth = w; p.lineCap = 'round'; p.lineJoin = 'round'; p.beginPath(); f(p); p.stroke(); },
+      dot(cx, cy, r, a) { p.fillStyle = 'rgba(40,22,12,' + (a || 0.85) + ')'; p.beginPath(); p.arc(cx, cy, r, 0, 7); p.fill(); },
     };
-    function shade(hex, k) { const n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255; const f = (v) => clamp(Math.round(v * k), 0, 255); return 'rgb(' + f(r) + ',' + f(g) + ',' + f(b) + ')'; }
-    const poly = (pts, fill, lw) => { x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) x.lineTo(pts[i][0], pts[i][1]); x.closePath(); x.fillStyle = fill; x.fill(); x.strokeStyle = LEAD; x.lineWidth = lw || 2; x.stroke(); };
-    const circ = (cx, cy, r, fill, lw) => { x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.fillStyle = fill; x.fill(); x.strokeStyle = LEAD; x.lineWidth = lw || 2; x.stroke(); };
-    const line = (x0, y0, x1, y1, col, lw) => { x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.strokeStyle = col; x.lineWidth = lw || 2; x.stroke(); };
-    // a robed figure standing, its head at (cx, top), height hgt
-    const figure = (cx, top, hgt, robe, halo, face) => {
-      const w = hgt * 0.32;
-      if (halo) circ(cx, top + hgt * 0.07, hgt * 0.11, halo, 1.5);
-      poly([[cx - w * 0.35, top + hgt * 0.15], [cx + w * 0.35, top + hgt * 0.15], [cx + w * 0.6, top + hgt], [cx - w * 0.6, top + hgt]], robe);
-      line(cx, top + hgt * 0.25, cx, top + hgt * 0.95, shade('#000000', 1), 1);
-      circ(cx, top + hgt * 0.07, hgt * 0.07, face || '#f0d8b8', 1.5);
-    };
-    const spire = (cx, base, hgt, w, stone) => poly([[cx - w / 2, base], [cx - w * 0.3, base - hgt * 0.8], [cx, base - hgt], [cx + w * 0.3, base - hgt * 0.8], [cx + w / 2, base]], stone || '#8c8a90');
-    const scroll = (ox, oy, txt, size) => {
-      poly([[ox + 6, oy], [ox + GW - 6, oy], [ox + GW - 10, oy + 16], [ox + 10, oy + 16]], '#efe6c8', 1.6);
-      x.fillStyle = '#2a1a10'; x.font = 'bold ' + (size || 7) + 'px serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.fillText(txt, ox + GW / 2, oy + 8.5, GW - 22);
-    };
-    const frame = (ox, oy, col) => {   // the border of each light: a band of small coloured squares
-      for (let i = 0; i < GW; i += 8) for (const yy of [oy, oy + GH - 8]) { x.fillStyle = (i / 8) & 1 ? col : '#d8b040'; x.fillRect(ox + i, yy, 8, 8); x.strokeStyle = LEAD; x.lineWidth = 1.2; x.strokeRect(ox + i + 0.5, yy + 0.5, 8, 8); }
-      for (let j = 0; j < GH; j += 8) for (const xx of [ox, ox + GW - 8]) { x.fillStyle = (j / 8) & 1 ? col : '#d8b040'; x.fillRect(xx, oy + j, 8, 8); x.strokeStyle = LEAD; x.lineWidth = 1.2; x.strokeRect(xx + 0.5, oy + j + 0.5, 8, 8); }
-      x.strokeStyle = LEAD; x.lineWidth = 3; x.strokeRect(ox + 1.5, oy + 1.5, GW - 3, GH - 3);
-    };
-    // the doctrine, row 0 (east slope)
-    const E = [
-      (ox, oy) => {   // the Architects
-        quarry(ox, oy, GW, GH, '#d8a830', 11);
-        circ(ox + 56, oy + 150, 26, '#3a7ab8'); poly([[ox + 44, oy + 140], [ox + 60, oy + 132], [ox + 68, oy + 150], [ox + 52, oy + 162]], '#6aa050', 1.5);
-        for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, sx = ox + 56 + Math.cos(a) * 46, sy = oy + 150 + Math.sin(a) * 46; spire(sx, sy + 8, 18, 8); line(ox + 56 + Math.cos(a) * 26, oy + 150 + Math.sin(a) * 26, sx, sy - 4, '#f2d060', 2); }
-        figure(ox + 26, oy + 30, 70, '#f4f0e8', '#f2d060'); figure(ox + 86, oy + 30, 70, '#f4f0e8', '#f2d060');
-        scroll(ox, oy + 224, 'THEY MADE AND THEY FASTENED');
-      },
-      (ox, oy) => {   // the Synod as steward
-        quarry(ox, oy, GW, GH, '#5a2a6a', 12);
-        for (let i = 0; i < 8; i++) spire(ox + 12 + i * 12.5, oy + 110, 50 + (i % 3) * 8, 10);
-        figure(ox + 28, oy + 112, 84, '#1a1a22', null); circ(ox + 28, oy + 150, 6, '#d8d8e0', 1.2);
-        figure(ox + 56, oy + 104, 92, '#f4ecd0', '#f2d060');
-        figure(ox + 84, oy + 112, 84, '#8a8c92', null); poly([[ox + 92, oy + 150], [ox + 102, oy + 150], [ox + 102, oy + 162], [ox + 92, oy + 162]], '#c89a3a', 1.2);
-        scroll(ox, oy + 224, 'STEWARDS OF THE SPIRES');
-      },
-      (ox, oy) => {   // Aether-Glass, the surplus
-        quarry(ox, oy, GW, GH, '#2a3a8a', 13);
-        spire(ox + 56, oy + 120, 90, 22); circ(ox + 56, oy + 32, 16, '#f6e070');
-        for (let i = 0; i < 26; i++) { const px = ox + 30 + hh(i, 1, 14) * 52, py = oy + 50 + hh(i, 2, 14) * 120; poly([[px, py - 4], [px + 3, py], [px, py + 4], [px - 3, py]], i & 1 ? '#7fd0f0' : '#b8f0ff', 1); }
-        for (let i = 0; i < 3; i++) { const fx = ox + 22 + i * 34; figure(fx, oy + 160, 58, ['#a04030', '#3a7a40', '#c89a3a'][i], null); poly([[fx - 12, oy + 168], [fx + 12, oy + 168], [fx + 8, oy + 176], [fx - 8, oy + 176]], '#d0d0d8', 1.4); }
-        scroll(ox, oy + 224, 'THE SURPLUS OF THE LIGHT');
-      },
-      (ox, oy) => {   // dissonance as sin
-        quarry(ox, oy, GW, GH, '#3a3a5a', 15);
-        figure(ox + 56, oy + 70, 110, '#5a4a3a', null);
-        for (let k = 0; k < 2; k++) { let px = ox + 66, py = oy + 82 + k * 14; x.beginPath(); x.moveTo(px, py); for (let i = 0; i < 6; i++) { px += 7; py += (i & 1 ? -6 : 6); x.lineTo(px, py); } x.strokeStyle = '#e02020'; x.lineWidth = 3; x.stroke(); }
-        for (let i = 0; i < 7; i++) poly([[ox + 14 + i * 14, oy + 210], [ox + 20 + i * 14, oy + 176 - (i % 3) * 10], [ox + 26 + i * 14, oy + 210]], i & 1 ? '#f08020' : '#e03a1a', 1.5);
-        line(ox + 20, oy + 186, ox + 92, oy + 196, LEAD, 3);
-        scroll(ox, oy + 224, 'THE SECOND NOTE IS SIN');
-      },
-      (ox, oy) => {   // the catechism
-        quarry(ox, oy, GW, GH, '#1f5a5a', 16);
-        figure(ox + 72, oy + 70, 120, '#f4ecd0', '#f2d060'); poly([[ox + 50, oy + 120], [ox + 66, oy + 116], [ox + 66, oy + 136], [ox + 50, oy + 140]], '#8a2a2a', 1.2);
-        figure(ox + 34, oy + 132, 58, '#6a7aa0', null);
-        x.save(); x.fillStyle = '#efe6c8'; x.font = 'bold 6px serif'; x.textAlign = 'center';
-        const q = ['Q. WHAT IS HOLINESS?', 'A. ONE NOTE, HELD', 'WITHOUT END.', 'Q. WHAT IS SIN?', 'A. THE SECOND NOTE.'];
-        q.forEach((t, i) => x.fillText(t, ox + 56, oy + 20 + i * 9, GW - 20)); x.restore();
-        scroll(ox, oy + 224, 'THE CATECHISM');
-      },
-      (ox, oy) => {   // the founding, 0 SR
-        quarry(ox, oy, GW, GH, '#3a5a8a', 17);
-        poly([[ox + 48, oy + 30], [ox + 64, oy + 30], [ox + 64, oy + 190], [ox + 48, oy + 190]], '#9a9ca2'); poly([[ox + 46, oy + 22], [ox + 66, oy + 22], [ox + 66, oy + 32], [ox + 46, oy + 32]], '#5a5c64'); poly([[ox + 53, oy + 40], [ox + 59, oy + 40], [ox + 59, oy + 56], [ox + 53, oy + 56]], '#141214', 1);
-        circ(ox + 90, oy + 22, 6, '#fff4c0', 1.2);
-        figure(ox + 24, oy + 150, 56, '#7a7c82', null); figure(ox + 90, oy + 150, 56, '#7a7c82', null);
-        poly([[ox + 26, oy + 196], [ox + 86, oy + 196], [ox + 90, oy + 214], [ox + 22, oy + 214]], '#b8b4a8');
-        scroll(ox, oy + 224, '0 SR · THE SYNOD AT THE ORGANUM', 6);
-      },
-      (ox, oy) => {   // the Glass Coronation, c. 120 SR
-        quarry(ox, oy, GW, GH, '#7a1a2a', 18);
-        poly([[ox + 30, oy + 90], [ox + 82, oy + 90], [ox + 86, oy + 200], [ox + 26, oy + 200]], '#c89a3a');
-        figure(ox + 56, oy + 78, 120, '#3a2a6a', null);
-        circ(ox + 56, oy + 118, 7, '#6ad0ff', 1.5);
-        poly([[ox + 44, oy + 70], [ox + 48, oy + 60], [ox + 53, oy + 68], [ox + 56, oy + 56], [ox + 59, oy + 68], [ox + 64, oy + 60], [ox + 68, oy + 70]], '#f2d060', 1.5);
-        figure(ox + 16, oy + 110, 70, '#f4ecd0', null); figure(ox + 96, oy + 110, 70, '#1a1a22', null);
-        scroll(ox, oy + 224, 'c. 120 SR · THE CROWN RESTORED', 6);
-      },
-      (ox, oy) => {   // the Pure Note and unison
-        quarry(ox, oy, GW, GH, '#e8e0c0', 19);
-        line(ox + 8, oy + 40, ox + GW - 8, oy + 40, '#f2c030', 5); line(ox + 8, oy + 40, ox + GW - 8, oy + 40, LEAD, 1);
-        for (let r = 0; r < 4; r++) for (let i = 0; i < 4; i++) { const fx = ox + 20 + i * 24 + (r & 1) * 6, fy = oy + 60 + r * 38; figure(fx, fy, 40, '#f8f6f0', null); circ(fx, fy + 4, 1.6, '#141214', 0.5); }
-        scroll(ox, oy + 224, 'ONE NOTE · ONE LAW · ONE HAND', 6);
-      },
-    ];
-    for (let i = 0; i < 8; i++) { const ox = i * GW; E[i](ox, 0); frame(ox, 0, '#2a4aa0'); }
-    // the eight Spires, row 1 (west slope)
-    for (let i = 0; i < 8; i++) {
-      const ox = i * GW, oy = GH, [c0, c1] = law[i];
-      quarry(ox, oy, GW, GH, c0, 20 + i);
-      for (let r = 6; r >= 1; r--) circ(ox + 56, oy + 80, r * 13, shade(c1, 0.6 + r * 0.08), 1.5);
-      spire(ox + 56, oy + 216, 170, 36, '#8c8a90');
-      for (let j = 0; j < 6; j++) line(ox + 44 + j * 2, oy + 200 - j * 24, ox + 68 - j * 2, oy + 200 - j * 24, LEAD, 1.2);
-      // its sign
-      const sx = ox + 56, sy = oy + 120;
-      if (i === 0) { for (let k = 0; k < 5; k++) poly([[sx - 6, sy + k * 14], [sx - 18, sy + k * 14 - 6], [sx - 6, sy + k * 14 - 4]], '#6ac040', 1); }
-      if (i === 1) for (let k = 0; k < 3; k++) poly([[ox + 44 + k * 12, oy + 50], [ox + 50 + k * 12, oy + 26 - k % 2 * 6], [ox + 56 + k * 12, oy + 50]], '#f8b030', 1.2);
-      if (i === 2) for (let k = 0; k < 4; k++) poly([[ox + 8 + k * 26, oy + 222], [ox + 20 + k * 26, oy + 196], [ox + 34 + k * 26, oy + 222]], '#6a4a2a', 1.5);
-      if (i === 3) poly([[sx - 9, sy - 10], [sx + 9, sy - 10], [sx, sy], [sx + 9, sy + 10], [sx - 9, sy + 10], [sx, sy]], '#e8e0c0', 1.5);
-      if (i === 4) { circ(sx, oy + 40, 14, '#fff8d0'); for (let k = 0; k < 12; k++) { const a = k / 12 * TAU; line(sx + Math.cos(a) * 16, oy + 40 + Math.sin(a) * 16, sx + Math.cos(a) * 30, oy + 40 + Math.sin(a) * 30, '#fff0a0', 2); } }
-      if (i === 5) for (let k = 0; k < 4; k++) { const yy = oy + 50 + k * 30; line(ox + 10, yy, ox + 40, yy, '#c8ffd0', 2); poly([[ox + 40, yy - 4], [ox + 48, yy], [ox + 40, yy + 4]], '#c8ffd0', 1); }
-      if (i === 6) for (let k = 0; k < 6; k++) circ(ox + 20 + (k % 2) * 72, oy + 60 + (k >> 1) * 40, 8, '#f0d8e8', 1.4);
-      if (i === 7) for (let k = 0; k < 9; k++) { const lx = ox + 14 + hh(k, 3, 30) * 84, ly = oy + 40 + k * 20; poly([[lx, ly], [lx + 6, ly + 3], [lx, ly + 6], [lx - 6, ly + 3]], '#8a6a4a', 1); }
-      frame(ox, oy, c0);
+    const rect = (c, x0, y0, w, h) => P.fill(c, (g) => g.rect(x0, y0, w, h));
+    const circ = (c, cx, cy, r) => P.fill(c, (g) => g.arc(cx, cy, r, 0, 7));
+    const poly = (c, pts) => P.fill(c, (g) => { g.moveTo(pts[0][0], pts[0][1]); for (const q of pts.slice(1)) g.lineTo(q[0], q[1]); g.closePath(); });
+    // a figure: head with painted face, a robe falling in folds, hands; facing slightly left or right
+    function figure(cx, top, h, robe, o) {
+      o = o || {}; const w = h * 0.3, hr = h * 0.075, hy = top + hr;
+      if (o.halo) circ(o.halo, cx, hy, hr * 1.7);
+      poly(robe, [[cx - w * 0.28, top + h * 0.17], [cx + w * 0.28, top + h * 0.17], [cx + w * 0.55, top + h], [cx - w * 0.55, top + h]]);
+      if (o.mantle) poly(o.mantle, [[cx - w * 0.3, top + h * 0.18], [cx + w * 0.1, top + h * 0.2], [cx - w * 0.15, top + h * 0.75], [cx - w * 0.5, top + h * 0.9]]);
+      circ(o.hair || C.brown, cx, hy - hr * 0.15, hr * 1.08); circ(C.flesh, cx + (o.face || 0) * hr * 0.15, hy + hr * 0.12, hr * 0.9);
+      if (o.crown) poly(C.gold, [[cx - hr, hy - hr * 0.6], [cx - hr * 0.7, hy - hr * 1.6], [cx - hr * 0.3, hy - hr], [cx, hy - hr * 1.8], [cx + hr * 0.3, hy - hr], [cx + hr * 0.7, hy - hr * 1.6], [cx + hr, hy - hr * 0.6]]);
+      // the painted detail: brows, eyes, nose, mouth; the folds of the robe; the hands
+      const fx = cx + (o.face || 0) * hr * 0.15, fy = hy + hr * 0.12;
+      P.paint(1.2, (g) => { g.moveTo(fx - hr * 0.55, fy - hr * 0.3); g.quadraticCurveTo(fx - hr * 0.3, fy - hr * 0.45, fx - hr * 0.1, fy - hr * 0.3); g.moveTo(fx + hr * 0.1, fy - hr * 0.3); g.quadraticCurveTo(fx + hr * 0.3, fy - hr * 0.45, fx + hr * 0.55, fy - hr * 0.3); g.moveTo(fx, fy - hr * 0.2); g.lineTo(fx - hr * 0.1, fy + hr * 0.25); g.lineTo(fx + hr * 0.08, fy + hr * 0.3); });
+      P.dot(fx - hr * 0.32, fy - hr * 0.12, hr * 0.1); P.dot(fx + hr * 0.32, fy - hr * 0.12, hr * 0.1);
+      P.paint(1.1, (g) => { if (o.sing) { g.arc(fx, fy + hr * 0.55, hr * 0.17, 0, 7); } else { g.moveTo(fx - hr * 0.22, fy + hr * 0.55); g.lineTo(fx + hr * 0.22, fy + hr * 0.55); } });
+      P.paint(1.6, (g) => { for (let k = -2; k <= 2; k++) { g.moveTo(cx + k * w * 0.09, top + h * 0.3); g.quadraticCurveTo(cx + k * w * 0.16 + w * 0.04, top + h * 0.65, cx + k * w * 0.2, top + h * 0.98); } }, 0.6);
+      if (o.hands !== false) { circ(C.flesh, cx - w * 0.32, top + h * (o.raise ? 0.18 : 0.45), hr * 0.38); circ(C.flesh, cx + w * 0.32, top + h * (o.raise ? 0.18 : 0.45), hr * 0.38); }
     }
+    function spire(cx, base, h, w, c) { poly(c || C.grey, [[cx - w / 2, base], [cx - w * 0.32, base - h * 0.78], [cx, base - h], [cx + w * 0.32, base - h * 0.78], [cx + w / 2, base]]); P.paint(1.2, (g) => { for (let k = 1; k < 8; k++) { const yy = base - h * k / 9, ww = w * (0.5 - 0.18 * k / 9); g.moveTo(cx - ww, yy); g.lineTo(cx + ww, yy); } }, 0.55); }
+    // the frame of a lancet: a foliage border on ruby, pearls, a pointed head; the field a blue diaper; a medallion
+    function lancet(ox, oy, field, med) {
+      rect(C.ruby, ox, oy, GW, GH);
+      // the vine of the border, leaves and pearls (painted on the ruby: a green vine is glass of its own)
+      for (let j = 0; j < GH; j += 26) { circ(C.green, ox + 9, oy + j + 13, 5); circ(C.green, ox + GW - 9, oy + j + 13, 5); circ(C.white, ox + 9, oy + j, 2.4); circ(C.white, ox + GW - 9, oy + j, 2.4); }
+      P.paint(1.4, (g) => { for (const bx of [ox + 9, ox + GW - 9]) { g.moveTo(bx, oy); for (let j = 0; j < GH; j += 13) g.quadraticCurveTo(bx + ((j / 13) & 1 ? 5 : -5), oy + j + 6, bx, oy + j + 13); } }, 0.7);
+      // the field inside the border: diaper of small blue lozenges with red at the crossings
+      rect(field || C.blue, ox + 18, oy + 18, GW - 36, GH - 36);
+      P.paint(1, (g) => { for (let k = -GH; k < GH; k += 18) { g.moveTo(ox + 18, oy + 18 + k); g.lineTo(ox + GW - 18, oy + 18 + k + (GW - 36)); g.moveTo(ox + GW - 18, oy + 18 + k); g.lineTo(ox + 18, oy + 18 + k + (GW - 36)); } }, 0.35);
+      // the pointed head of the lancet
+      poly(C.deep, [[ox + 18, oy + 18], [ox + GW / 2, oy + 4], [ox + GW - 18, oy + 18], [ox + GW - 18, oy + 60], [ox + GW / 2, oy + 30], [ox + 18, oy + 60]]);
+      circ(C.gold, ox + GW / 2, oy + 34, 9); P.paint(1.2, (g) => { for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; g.moveTo(ox + GW / 2 + Math.cos(a) * 3, oy + 34 + Math.sin(a) * 3); g.lineTo(ox + GW / 2 + Math.cos(a) * 8, oy + 34 + Math.sin(a) * 8); } }, 0.6);
+      // the medallion: a quatrefoil (or a roundel) with a white pearled rim, its ground ruby or green
+      const mx = ox + GW / 2, my = oy + 60 + (GH - 170) / 2, r = (GW - 50) / 2;
+      if (med === 'round') { circ(C.white, mx, my, r + 6); circ(field === C.ruby ? C.blue : C.ruby, mx, my, r); }
+      else { const lobes = [[0, -1], [1, 0], [0, 1], [-1, 0]]; for (const [a, b] of lobes) circ(C.white, mx + a * r * 0.48, my + b * r * 0.48 * 2.2, r * 0.62 + 5); for (const [a, b] of lobes) circ(field === C.ruby ? C.blue : C.ruby, mx + a * r * 0.48, my + b * r * 0.48 * 2.2, r * 0.62); rect(field === C.ruby ? C.blue : C.ruby, mx - r * 0.6, my - r * 1.3, r * 1.2, r * 2.6); }
+      return { mx, my, r };
+    }
+    // a painted scroll (a banderole) with the text in painted letters
+    function scroll(ox, oy, lines) {
+      const y0 = oy + GH - 66, w = GW - 40;
+      P.fill(C.pale, (g) => { g.moveTo(ox + 20, y0); g.bezierCurveTo(ox + 50, y0 - 8, ox + 110, y0 + 8, ox + GW - 20, y0); g.lineTo(ox + GW - 20, y0 + 16 * lines.length + 8); g.bezierCurveTo(ox + 110, y0 + 16 * lines.length + 16, ox + 50, y0 + 16 * lines.length, ox + 20, y0 + 16 * lines.length + 8); g.closePath(); });
+      p.fillStyle = 'rgba(40,22,12,0.92)'; p.font = 'italic bold 11px Georgia, serif'; p.textAlign = 'center'; p.textBaseline = 'middle';
+      lines.forEach((t, i) => p.fillText(t, ox + GW / 2, y0 + 12 + i * 16, w));
+    }
+    const SCENES_E = [
+      (ox, oy) => { const m = lancet(ox, oy, C.blue); circ(C.lblue, m.mx, m.my + 40, 30); poly(C.green, [[m.mx - 18, m.my + 30], [m.mx + 4, m.my + 22], [m.mx + 16, m.my + 44], [m.mx - 6, m.my + 58]]);
+        for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, sx = m.mx + Math.cos(a) * 50, sy = m.my + 40 + Math.sin(a) * 50; spire(sx, sy + 9, 20, 9); P.paint(1.6, (g) => { g.moveTo(m.mx + Math.cos(a) * 30, m.my + 40 + Math.sin(a) * 30); g.lineTo(sx, sy - 5); }, 0.5); circ(C.gold, sx, sy - 6, 2.2); }
+        figure(m.mx - 28, m.my - 110, 120, C.white, { halo: C.gold, mantle: C.gold, raise: true, face: 1 }); figure(m.mx + 28, m.my - 110, 120, C.white, { halo: C.gold, mantle: C.gold, raise: true, face: -1 });
+        scroll(ox, oy, ['They made,', 'and they fastened.']); },
+      (ox, oy) => { const m = lancet(ox, oy, C.ruby, 'round'); for (let i = 0; i < 8; i++) spire(ox + 30 + i * 14, m.my - 20, 50 + (i % 3) * 9, 12);
+        figure(m.mx - 34, m.my - 30, 110, C.black, { hair: C.dgrey, face: 1 }); circ(C.white, m.mx - 34, m.my + 30, 7);
+        figure(m.mx, m.my - 40, 120, C.white, { halo: C.gold, mantle: C.gold });
+        figure(m.mx + 34, m.my - 30, 110, C.dgrey, { face: -1 }); rect(C.amber, m.mx + 40, m.my + 28, 12, 16);
+        scroll(ox, oy, ['Stewards of', 'the Spires.']); },
+      (ox, oy) => { const m = lancet(ox, oy, C.blue); spire(m.mx, m.my + 20, 150, 30); circ(C.pale, m.mx, m.my - 126, 18);
+        for (let i = 0; i < 30; i++) { const px = m.mx - 34 + hh(i, 1, 14) * 68, py = m.my - 100 + hh(i, 2, 14) * 150; poly(i & 1 ? C.lblue : C.pale, [[px, py - 5], [px + 3, py], [px, py + 5], [px - 3, py]]); }
+        for (let i = 0; i < 3; i++) { const fx = m.mx - 44 + i * 44; figure(fx, m.my + 30, 70, [C.ruby, C.green, C.purple][i], { raise: true }); P.fill(C.grey, (g) => g.ellipse(fx, m.my + 38, 14, 5, 0, 0, 7)); }
+        scroll(ox, oy, ['The surplus of the Light,', 'given freely.']); },
+      (ox, oy) => { const m = lancet(ox, oy, C.ruby, 'round'); figure(m.mx - 6, m.my - 90, 170, C.brown, { sing: true, face: 1 });
+        for (let k = 0; k < 2; k++) P.fill(C.red, (g) => { let px = m.mx + 6, py = m.my - 62 + k * 16; g.moveTo(px, py); for (let i = 0; i < 6; i++) { px += 8; py += (i & 1 ? -7 : 7); g.lineTo(px, py + 3); } for (let i = 0; i < 6; i++) { px -= 8; py += (i & 1 ? 7 : -7); g.lineTo(px, py); } });
+        for (let i = 0; i < 8; i++) poly(i & 1 ? C.orange : C.red, [[m.mx - 60 + i * 15, m.my + 90], [m.mx - 53 + i * 15, m.my + 48 - (i % 3) * 12], [m.mx - 46 + i * 15, m.my + 90]]);
+        P.paint(2.6, (g) => { g.moveTo(m.mx - 60, m.my + 70); g.lineTo(m.mx - 20, m.my + 78); g.lineTo(m.mx + 10, m.my + 66); g.lineTo(m.mx + 56, m.my + 80); }, 0.9);
+        scroll(ox, oy, ['The second note', 'is sin.']); },
+      (ox, oy) => { const m = lancet(ox, oy, C.blue); figure(m.mx + 30, m.my - 80, 170, C.white, { halo: C.gold, mantle: C.gold, face: -1 }); rect(C.ruby, m.mx + 2, m.my - 10, 26, 30); P.paint(1.2, (g) => { g.moveTo(m.mx + 15, m.my - 10); g.lineTo(m.mx + 15, m.my + 20); });
+        figure(m.mx - 34, m.my + 10, 80, C.lblue, { face: 1, raise: true });
+        P.fill(C.pale, (g) => { g.moveTo(m.mx - 60, m.my - 120); g.bezierCurveTo(m.mx - 20, m.my - 130, m.mx + 20, m.my - 110, m.mx + 60, m.my - 120); g.lineTo(m.mx + 60, m.my - 88); g.bezierCurveTo(m.mx + 20, m.my - 78, m.mx - 20, m.my - 98, m.mx - 60, m.my - 88); g.closePath(); });
+        p.fillStyle = 'rgba(40,22,12,0.92)'; p.font = 'italic bold 10px Georgia, serif'; p.textAlign = 'center'; p.fillText('What is holiness?', m.mx, m.my - 111); p.fillText('What is sin?', m.mx, m.my - 97);
+        scroll(ox, oy, ['One note, held without end.', 'The second note.']); },
+      (ox, oy) => { const m = lancet(ox, oy, C.ruby, 'round'); rect(C.grey, m.mx - 9, m.my - 120, 18, 170); rect(C.dgrey, m.mx - 12, m.my - 130, 24, 12); rect(C.black, m.mx - 3, m.my - 108, 6, 20); circ(C.pale, m.mx + 34, m.my - 130, 7);
+        figure(m.mx - 40, m.my - 10, 90, C.dgrey, { face: 1 }); figure(m.mx + 40, m.my - 10, 90, C.dgrey, { face: -1 }); rect(C.white, m.mx - 34, m.my + 80, 68, 18);
+        scroll(ox, oy, ['The Synod at the Organum,', 'in the year nought.']); },
+      (ox, oy) => { const m = lancet(ox, oy, C.blue); poly(C.gold, [[m.mx - 34, m.my - 40], [m.mx + 34, m.my - 40], [m.mx + 40, m.my + 90], [m.mx - 40, m.my + 90]]);
+        figure(m.mx, m.my - 60, 150, C.purple, { crown: true, mantle: C.ruby, hair: C.gold }); circ(C.lblue, m.mx, m.my - 6, 8);
+        figure(m.mx - 52, m.my - 30, 100, C.white, { face: 1, raise: true }); figure(m.mx + 52, m.my - 30, 100, C.black, { face: -1, raise: true });
+        scroll(ox, oy, ['The crown restored,', 'about the year 120.']); },
+      (ox, oy) => { const m = lancet(ox, oy, C.ruby, 'round'); rect(C.gold, ox + 24, m.my - 112, GW - 48, 7);
+        for (let r = 0; r < 4; r++) for (let i = 0; i < 4; i++) figure(ox + 40 + i * 27 + (r & 1) * 8, m.my - 90 + r * 48, 50, C.white, { sing: true, hands: false });
+        scroll(ox, oy, ['One Note. One Law.', 'One Hand.']); },
+    ];
+    const LAW = [[C.green, C.gold], [C.red, C.orange], [C.amber, C.brown], [C.blue, C.lblue], [C.pale, C.gold], [C.green, C.lblue], [C.violet, C.purple], [C.dgrey, C.purple]];
+    const NAMES = ['Growth', 'Heat', 'Mass', 'Time', 'Light', 'Velocity', 'Memory', 'Decay'];
+    for (let i = 0; i < 8; i++) {
+      const ox = i * GW, oy = 0; SCENES_E[i](ox, oy);
+      const oy2 = GH, [c0, c1] = LAW[i], m = lancet(ox, oy2, C.deep, i & 1 ? 'round' : 'quatre');
+      for (let r = 5; r >= 1; r--) circ(r & 1 ? c0 : c1, m.mx, m.my - 70, r * 11);
+      spire(m.mx, m.my + 110, 230, 44);
+      const sx = m.mx, sy = m.my;
+      if (i === 0) { for (let k = 0; k < 6; k++) poly(C.green, [[sx - 8, sy + k * 22 - 40], [sx - 26, sy + k * 22 - 50], [sx - 10, sy + k * 22 - 32]]); for (let k = 0; k < 5; k++) poly(C.gold, [[m.mx - 50 + k * 22, m.my + 110], [m.mx - 46 + k * 22, m.my + 76], [m.mx - 42 + k * 22, m.my + 110]]); }
+      if (i === 1) for (let k = 0; k < 3; k++) poly(k === 1 ? C.pale : C.orange, [[sx - 16 + k * 16, sy - 116], [sx - 8 + k * 16, sy - 150 - (k === 1 ? 10 : 0)], [sx + k * 16, sy - 116]]);
+      if (i === 2) for (let k = 0; k < 4; k++) poly(C.brown, [[ox + 20 + k * 32, m.my + 112], [ox + 36 + k * 32, m.my + 80], [ox + 54 + k * 32, m.my + 112]]);
+      if (i === 3) { poly(C.pale, [[sx - 12, sy - 14], [sx + 12, sy - 14], [sx, sy], [sx + 12, sy + 14], [sx - 12, sy + 14], [sx, sy]]); for (let k = 0; k < 10; k++) circ(C.gold, sx + Math.cos(k * 0.63) * 40, sy - 70 + Math.sin(k * 0.63) * 40, 2.5); }
+      if (i === 4) { circ(C.pale, sx, sy - 160, 18); for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; poly(C.gold, [[sx + Math.cos(a) * 20, sy - 160 + Math.sin(a) * 20], [sx + Math.cos(a + 0.12) * 38, sy - 160 + Math.sin(a + 0.12) * 38], [sx + Math.cos(a - 0.12) * 38, sy - 160 + Math.sin(a - 0.12) * 38]]); } }
+      if (i === 5) for (let k = 0; k < 5; k++) { const yy = m.my - 110 + k * 36; poly(C.lblue, [[ox + 24, yy], [ox + 56, yy - 3], [ox + 66, yy], [ox + 56, yy + 3]]); poly(C.white, [[ox + GW - 60, yy + 16], [ox + GW - 44, yy + 10], [ox + GW - 30, yy + 16], [ox + GW - 44, yy + 13]]); }
+      if (i === 6) for (let k = 0; k < 6; k++) { const fx = ox + 36 + (k % 2) * 88, fy = m.my - 100 + (k >> 1) * 56; circ(C.white, fx, fy, 13); circ(C.flesh, fx, fy, 9); P.dot(fx - 3, fy - 2, 1); P.dot(fx + 3, fy - 2, 1); }
+      if (i === 7) for (let k = 0; k < 10; k++) { const lx = ox + 26 + hh(k, 3, 30) * 108, ly = m.my - 120 + k * 22; poly(k & 1 ? C.brown : C.amber, [[lx, ly], [lx + 8, ly + 4], [lx, ly + 8], [lx - 8, ly + 4]]); P.paint(0.8, (g) => { g.moveTo(lx - 7, ly + 4); g.lineTo(lx + 7, ly + 4); }); }
+      scroll(ox, oy2, [NAMES[i]]);
+    }
+    // ---- cut the glass: regions by colour, pieces by a jittered Voronoi; leads on both; streaks in every piece
+    const img = x.getImageData(0, 0, W, H), d = img.data, out = new Uint8ClampedArray(d.length);
+    const CS = 17, gw = Math.ceil(W / CS) + 1, gh = Math.ceil(H / CS) + 1, sx = new Float32Array(gw * gh), sy = new Float32Array(gw * gh);
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { sx[j * gw + i] = (i + 0.15 + hh(i, j, 51) * 0.7) * CS; sy[j * gw + i] = (j + 0.15 + hh(i, j, 52) * 0.7) * CS; }
+    const piece = new Int32Array(W * H);
+    for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) {
+      const ci = (xx / CS) | 0, cj = (y / CS) | 0; let best = 1e9, bi = 0;
+      for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const i = ci + a, j = cj + b; if (i < 0 || j < 0 || i >= gw || j >= gh) continue; const k = j * gw + i, dx = sx[k] - xx, dy = sy[k] - y, dd = dx * dx + dy * dy; if (dd < best) { best = dd; bi = k; } }
+      piece[y * W + xx] = bi;
+    }
+    const col = (o) => (d[o] << 16) | (d[o + 1] << 8) | d[o + 2];
+    for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) {
+      const i = y * W + xx, o = i * 4, c = col(o), pc = piece[i];
+      let lead = false;
+      if (xx > 0 && y > 0) { const cl = col(o - 4), cu = col(o - W * 4); const diff = (a, b) => Math.abs((a >> 16) - (b >> 16)) + Math.abs(((a >> 8) & 255) - ((b >> 8) & 255)) + Math.abs((a & 255) - (b & 255)) > 40; if (diff(c, cl) || diff(c, cu)) lead = true; else if ((pc !== piece[i - 1] || pc !== piece[i - W]) && hh(pc, piece[i - 1] + piece[i - W], 53) < 0.85) lead = true; }
+      if (lead) { out[o] = 18; out[o + 1] = 16; out[o + 2] = 18; out[o + 3] = 255; continue; }
+      // the glass of this piece: its own shade and tint, streaks across it, seeds and bubbles
+      const k1 = hh(pc, c & 4095, 54), ang = hh(pc, 1, 55) * 3.1, st = Math.sin((xx * Math.cos(ang) + y * Math.sin(ang)) * 0.55 + k1 * 20) * 0.5 + 0.5;
+      const sh = 0.78 + 0.38 * k1 + 0.12 * (st - 0.5) + (hh(xx, y, 56) - 0.5) * 0.06, tint = (hh(pc, 2, 57) - 0.5) * 18;
+      out[o] = clamp(d[o] * sh + tint, 0, 255); out[o + 1] = clamp(d[o + 1] * sh, 0, 255); out[o + 2] = clamp(d[o + 2] * sh - tint, 0, 255); out[o + 3] = 255;
+    }
+    // thicken the leads by one pixel
+    const o2 = new Uint8ClampedArray(out);
+    for (let y = 1; y < H - 1; y++) for (let xx = 1; xx < W - 1; xx++) { const o = (y * W + xx) * 4; if (out[o + 4] === 18 && out[o + 5] === 16 || out[o + W * 4] === 18 && out[o + W * 4 + 1] === 16) { o2[o] = 18; o2[o + 1] = 16; o2[o + 2] = 18; } }
+    x.putImageData(new ImageData(o2, W, H), 0, 0);
+    // the painted layer over the glass, then the panel's outer lead
+    x.globalCompositeOperation = 'multiply'; x.drawImage(pv, 0, 0); x.globalCompositeOperation = 'source-over';
+    x.strokeStyle = '#121012'; x.lineWidth = 4; for (let i = 0; i < 8; i++) for (let j = 0; j < 2; j++) x.strokeRect(i * GW + 2, j * GH + 2, GW - 4, GH - 4);
     glassCanvas = cv;
     return cv;
   }
-  // GLSL: the glass of the roof at (side 0 west / 1 east, u along the nave from the north gable, v up the slope from the eave)
+  // GLSL: the glass of the vault at (side 0 west / 1 east, u along the nave, v along the vault's arc from its springing)
   const GLASS_GLSL = `
 uniform sampler2D uO179Glass;
 vec3 o179Glass(float side, float u, float v, float sl) {
-  float bayF = (u - ${BAY0.toFixed(3)}) / 3.2; float bay = floor(bayF); float fu = fract(bayF);
-  bool scene = bay >= 0.0 && bay < 8.0 && v > 0.35 && v < 7.35;
-  if (scene) {
-    vec2 uv = vec2((bay + (side > 0.5 ? fu : 1.0 - fu)) / 8.0, (side > 0.5 ? 0.5 : 0.0) + ((v - 0.35) / 7.0) * 0.5);
+  float bayF = (u - ${VY0.toFixed(2)}) / ${BAYL.toFixed(2)}; float bay = floor(bayF); float fu = fract(bayF);
+  if (bay >= 0.0 && bay < 8.0 && v > 1.4 && v < 12.4) {
+    vec2 uv = vec2((bay + (side > 0.5 ? fu : 1.0 - fu)) / 8.0, (side > 0.5 ? 0.5 : 0.0) + ((v - 1.4) / 11.0) * 0.5);
     return texture(uO179Glass, uv).rgb;
   }
-  // the upper lights and the ends: a deep blue field of small quarries, gold stars, gold rays rising to the ridge
-  vec2 q = vec2(u * 2.2, v * 2.0); vec2 f = fract(q); vec2 i = floor(q);
-  float k = o179h(i + side * 7.0);
-  float t = clamp((v - 7.35) / max(0.5, sl - 7.35), 0.0, 1.0);
-  vec3 c = mix(vec3(0.1, 0.16, 0.48), vec3(0.16, 0.12, 0.42), o179h(i * 0.7 + 3.0)) * (0.8 + 0.4 * k);
-  if (k > 0.955) c = vec3(0.95, 0.78, 0.32);                                  // a star
-  float ray = abs(fract((u - ${BAY0.toFixed(3)}) / 3.2 + 0.5 * t) - 0.5);
-  if (ray < 0.035 + 0.03 * t) c = mix(c, vec3(0.92, 0.72, 0.3), 0.8);          // gold rays leaning to the ridge
-  c = mix(c, vec3(0.75, 0.3, 0.5), 0.25 * smoothstep(0.7, 1.0, t));             // rose toward the ridge
-  if (abs(v - 7.6) < 0.18 || v < 0.35) c = vec3(0.7, 0.16, 0.14);              // a red band over the scenes
-  if (f.x < 0.07 || f.y < 0.07) c = vec3(0.02);
+  // above the lancets: pale grisaille in diamond quarries with painted leaves, small coloured roundels, and at the crown
+  // a band of blue with gold stars; a band of ruby below
+  vec2 q = vec2(u * 1.6 + v * 1.6, u * 1.6 - v * 1.6); vec2 f = fract(q); vec2 i = floor(q);
+  vec3 c = vec3(0.36, 0.38, 0.35) * (0.88 + 0.16 * o179h(i));
+  float leaf = o179n(vec2(u, v) * 3.0); if (leaf > 0.62) c *= 0.82;
+  vec2 rc = vec2(fract(bayF) - 0.5, (v - 17.5) / ${BAYL.toFixed(2)});
+  float rr = length(rc); if (rr < 0.17) c = rr > 0.14 ? vec3(0.6, 0.48, 0.2) : (mod(bay, 2.0) < 0.5 ? vec3(0.42, 0.07, 0.1) : vec3(0.08, 0.17, 0.42));
+  if (v > sl - 2.4) { c = vec3(0.1, 0.18, 0.55) * (0.85 + 0.3 * o179h(i)); if (o179h(i + 3.0) > 0.86) c = vec3(0.95, 0.78, 0.3); }
+  if (v < 1.4 || (v > 12.4 && v < 13.1)) c = vec3(0.6, 0.1, 0.12);
+  if (f.x < 0.05 || f.y < 0.05) c = vec3(0.03);
   return c;
 }`;
+  // the inside map: the outer walls, the aisles' piers, the apse at the south end, the step up to the choir
+  const inApse = (x, y) => y >= VY1 && Math.hypot((x + 0.5 - AP.x) * 1.0, (y + 0.5 - AP.y)) < AP.r - 0.4 && Math.abs(x + 0.5 - AP.x) < AP.r - 0.4;
   function buildChapel() {
-    const m = new GameMap(CHAPEL, TX.chapel, CW, CH, { outdoor: false, floor: 'p179_flag', fogDist: 40, fogColor: [34, 32, 36], ambient: 0.55, music: 'inside', danger: 0, spawn: { x: CXM, y: 1.8, dir: Math.PI / 2 } });
-    for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) if (x === 0 || y === 0 || x === CW - 1 || y === CH - 1) m.set(x, y, cellOf('p179_old', CZT, 'p179_lead'));
-    m.set(12, 0, DOOR({ portal: { map: CITY, x: CHAP.x0 + 12.5, y: CHAP.y0 - 1.4, dir: -Math.PI / 2 }, label: GLASS.out, top: CZT }));
-    // the altar, a step up at the south end
-    for (let x = 6; x <= 18; x++) for (let y = 23; y <= 26; y++) m.setLvl(x, y, 0.35);
+    const m = new GameMap(CHAPEL, TX.chapel, CW, CH, { outdoor: false, floor: 'p179_flag', fogDist: 60, fogColor: [34, 32, 36], ambient: 0.55, music: 'inside', danger: 0, spawn: { x: CXM, y: 1.8, dir: Math.PI / 2 } });
+    for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) {
+      const edge = x === 0 || y === 0 || x === CW - 1 || (y >= VY1 && !inApse(x, y)) || y === CH - 1;
+      if (edge) m.set(x, y, cellOf('p179_old', y >= VY1 ? 18 : CZT, 'p179_lead'));
+    }
+    for (const px of PIERX) for (let y = VY0 + BAYL; y < VY1 - 0.1; y += BAYL) m.set(px, Math.floor(y), cellOf('p179_old', 15, 'p179_old'));
+    m.set(Math.floor(CXM), 0, DOOR({ portal: { map: CITY, x: CHAP.x0 + CXM, y: CHAP.y0 - 1.3, dir: -Math.PI / 2 }, label: GLASS.out, top: CZT }));
+    for (let y = VY1 - 4; y < CH; y++) for (let x = 0; x < CW; x++) if (!m.get(x, y) && (y >= VY1 || Math.abs(x + 0.5 - AP.x) < AP.r)) m.setLvl(x, y, y >= VY1 + 1 ? 0.6 : 0.3);
     m.bright = true;   // lit by the glass all day (js/light21.js: a place lit by its own light is never dark)
     m.baseCount = 0;
     return m;
   }
-  // the inside: the glass roof (seen from under it), its ribs, the gable walls up to it, the pews, the altar, candles
-  function chapelRoof(M, ox, oy, inside) {
-    const X0 = ox - 0.03, X1 = ox + CW + 0.03, Y0 = oy, Y1 = oy + CH, xm = ox + CXM, zt = CZT, rise = CRISE, span = CW, sl = Math.hypot(span / 2, rise);
-    const Q = [0, 0, 1, sl];
-    const s = inside ? -1 : 1;
-    // west slope (side 0): u along the nave from the north gable (y), v up the slope
-    M.quad([X0, Y0, zt], [X0, Y1, zt], [xm, Y1, zt + rise], [xm, Y0, zt + rise], nrm3([-rise * s, 0, span / 2 * s]), [[0, 0], [CH, 0], [CH, sl], [0, sl]], [0, MAT.glass, 0, -1], Q);
-    M.quad([X1, Y0, zt], [X1, Y1, zt], [xm, Y1, zt + rise], [xm, Y0, zt + rise], nrm3([rise * s, 0, span / 2 * s]), [[0, 0], [CH, 0], [CH, sl], [0, sl]], [0, MAT.glass, 1, -1], Q);
-    const Pc = [0, MAT.copper, 0, -1], Qr = [0, 0, 1, 0];
-    for (let y = BAY0; y <= CH - BAY0 + 0.01; y += 1.6) for (const sd of [-1, 1]) {
-      const xe = sd < 0 ? X0 : X1, n = nrm3([sd * rise * s, 0, span / 2 * s]), o = 0.08 * s, w = inside ? 0.07 : 0.09;
-      const A = [xe + n[0] * o, oy + y - w, zt + n[2] * o], B = [xe + n[0] * o, oy + y + w, zt + n[2] * o], C = [xm + n[0] * o, oy + y + w, zt + rise + n[2] * o], D = [xm + n[0] * o, oy + y - w, zt + rise + n[2] * o];
-      M.quad(A, B, C, D, n, [[0, 0], [0.2, 0], [0.2, sl], [0, sl]], Pc, Qr);
+  // the vault's surface: (side, s 0..1 from the springing to the crown) -> [x, z]
+  function vaultAt(side, s) { const a = Math.PI - s * (Math.PI - ARC_A); const x = VR + VR * Math.cos(a), z = CZT + VR * Math.sin(a); return side ? [CW - x, z] : [x, z]; }
+  // the great vault of glass and its lattice of ribs; from inside (the Chapel's map) or outside (the city, offset ox, oy)
+  function chapelVault(M, ox, oy, inside) {
+    const N = 14, s = inside ? -1 : 1, Pg = (side) => [0, MAT.glass, side, -1], Q = [0, 0, 1, ARCH];
+    for (const side of [0, 1]) for (let i = 0; i < N; i++) {
+      const [xa, za] = vaultAt(side, i / N), [xb, zb] = vaultAt(side, (i + 1) / N), va = ARCH * i / N, vb = ARCH * (i + 1) / N;
+      const n = nrm3([(side ? 1 : -1) * (zb - za) * s * (side ? -1 : 1) * -1 * (side ? -1 : 1), 0, 0]); void n;
+      const mx = (xa + xb) / 2 - (side ? CW - VR : VR), mz = (za + zb) / 2 - CZT, nn = nrm3([mx * s, 0, mz * s]);
+      M.quad([ox + xa, oy + VY0, za], [ox + xa, oy + VY1, za], [ox + xb, oy + VY1, zb], [ox + xb, oy + VY0, zb], nn, [[VY0, va], [VY1, va], [VY1, vb], [VY0, vb]], Pg(side), Q);
     }
-    // purlins along the slopes (steel): the lower and upper tiers' frames
-    for (const v of [0.35, 7.35, 11]) for (const sd of [-1, 1]) {
-      const t = v / sl, xe = sd < 0 ? X0 : X1, x = xe + (xm - xe) * t, z = zt + rise * t, n = nrm3([sd * rise * s, 0, span / 2 * s]), o = 0.09 * s, dz = 0.09;
-      M.quad([x + n[0] * o, Y0, z - dz + n[2] * o], [x + n[0] * o, Y1, z - dz + n[2] * o], [x + n[0] * o, Y1, z + dz + n[2] * o], [x + n[0] * o, Y0, z + dz + n[2] * o], n, [[0, 0], [CH, 0], [CH, 0.2], [0, 0.2]], [0, MAT.iron, 0, -1], Qr);
+    // the ribs: transverse at every bay, diagonals across each bay, purlins along the vault; dark steel, a hair inside
+    const Pr = [0, MAT.iron, 0, -1], Pc = [0, MAT.copper, 0, -1], Qr = [0, 0, 1, 0], off = inside ? 0.12 : -0.06;
+    const pt = (side, t, y, o) => { const [xx, zz] = vaultAt(side, t), cx = side ? CW - VR : VR, l = Math.hypot(xx - cx, zz - CZT); return [ox + xx - (xx - cx) / l * o, oy + y, zz - (zz - CZT) / l * o]; };
+    const strip = (A, B, w, P) => { const d = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], side = nrm3(cross(d, [0, 0, 1])); const sx2 = Math.abs(d[1]) > 0.5 ? [w, 0, 0] : [0, w, 0]; void side; M.quad([A[0] - sx2[0], A[1] - sx2[1], A[2]], [A[0] + sx2[0], A[1] + sx2[1], A[2]], [B[0] + sx2[0], B[1] + sx2[1], B[2]], [B[0] - sx2[0], B[1] - sx2[1], B[2]], [0, 0, -s], [[0, 0], [1, 0], [1, 1], [0, 1]], P, Qr); };
+    const K = 12;
+    for (let y = VY0; y <= VY1 + 0.01; y += BAYL) for (const side of [0, 1]) for (let i = 0; i < K; i++) strip(pt(side, i / K, y, off), pt(side, (i + 1) / K, y, off), 0.13, Pr);
+    for (let y = VY0; y < VY1 - 0.01; y += BAYL) for (const side of [0, 1]) for (const dir of [1, -1]) for (let i = 0; i < K; i++) {
+      const t0 = i / K, t1 = (i + 1) / K, ya = dir > 0 ? y + BAYL * 0.5 * t0 : y + BAYL - BAYL * 0.5 * t0, yb = dir > 0 ? y + BAYL * 0.5 * t1 : y + BAYL - BAYL * 0.5 * t1;
+      const A = pt(side, t0, ya, off), B = pt(side, t1, yb, off); M.quad([A[0], A[1] - 0.06, A[2]], [A[0], A[1] + 0.06, A[2]], [B[0], B[1] + 0.06, B[2]], [B[0], B[1] - 0.06, B[2]], [0, 0, -s], [[0, 0], [1, 0], [1, 1], [0, 1]], Pr, Qr);
     }
-    M.quad([xm - 0.15, Y0, zt + rise - 0.1 * s], [xm + 0.15, Y0, zt + rise - 0.1 * s], [xm + 0.15, Y1, zt + rise - 0.1 * s], [xm - 0.15, Y1, zt + rise - 0.1 * s], [0, 0, -s], [[0, 0], [0.3, 0], [0.3, 30], [0, 30]], Pc, Qr);
+    for (const t of [1.4 / ARCH, 12.4 / ARCH, 0.75, 1]) for (const side of [0, 1]) { const A = pt(side, t, VY0, off), B = pt(side, t, VY1, off); M.quad([A[0], A[1], A[2] - 0.08], [B[0], B[1], B[2] - 0.08], [B[0], B[1], B[2] + 0.08], [A[0], A[1], A[2] + 0.08], [0, 0, -s], [[0, 0], [1, 0], [1, 1], [0, 1]], Pr, Qr); }
+    // green copper bosses where the ribs cross: at the crown of every bay line and mid-bay, and on the purlins
+    for (let y = VY0; y <= VY1 + 0.01; y += BAYL / 2) for (const side of [0, 1]) for (const t of [1, 0.75, 12.4 / ARCH]) {
+      const c = pt(side, t, y, off + (inside ? 0.04 : -0.04)), r = 0.28;
+      for (let k = 0; k < 8; k++) { const a0 = k / 8 * TAU, a1 = (k + 1) / 8 * TAU; M.tri([c[0], c[1], c[2]], [c[0] + Math.cos(a0) * r, c[1] + Math.sin(a0) * r, c[2]], [c[0] + Math.cos(a1) * r, c[1] + Math.sin(a1) * r, c[2]], [0, 0, -s], [0, 0], [1, 0], [0, 1], Pc, Qr); }
+    }
+  }
+  // the end walls following the vault's section (north, over the door; south, over the chancel arch)
+  function vaultEnds(M, ox, oy, inside) {
+    const Pm = [0, MAT.old, 0.2, -1], Q = [0, 0, 4, VZ + 1], N = 14;
+    for (const [y, ny] of [[VY0 - (inside ? 0 : 1), inside ? 1 : -1], [VY1, inside ? -1 : 1]]) for (const side of [0, 1]) for (let i = 0; i < N; i++) {
+      const [xa, za] = vaultAt(side, i / N), [xb, zb] = vaultAt(side, (i + 1) / N);
+      // south end, inside: the chancel arch is open below z 21 between the aisles' piers
+      const lo = (y === VY1 && inside) ? (Math.abs((xa + xb) / 2 - AP.x) < AP.r ? 21 : CZT) : CZT;
+      if (Math.min(za, zb) <= lo) { M.quad([ox + xa, oy + y, lo], [ox + xb, oy + y, lo], [ox + xb, oy + y, Math.max(lo, zb)], [ox + xa, oy + y, Math.max(lo, za)], [0, ny, 0], [[xa, lo], [xb, lo], [xb, zb], [xa, za]], Pm, Q); continue; }
+      M.quad([ox + xa, oy + y, lo], [ox + xb, oy + y, lo], [ox + xb, oy + y, zb], [ox + xa, oy + y, za], [0, ny, 0], [[xa, lo], [xb, lo], [xb, zb], [xa, za]], Pm, Q);
+    }
   }
   function chapelInside(M) {
-    chapelRoof(M, 0, 0, true);
-    const Pm = [0, MAT.old, 0.2, -1], Q = [0, 0, 4, CZT + CRISE + 1];
-    // the gable walls inside, from the wall top to the glass
-    M.tri([1, 1, CZT], [CW - 1, 1, CZT], [CXM, 1, CZT + CRISE * (CXM - 0) / CXM], [0, 1, 0], [0, CZT], [CW, CZT], [CXM, CZT + CRISE], Pm, Q);
-    M.tri([CW - 1, CH - 1, CZT], [1, CH - 1, CZT], [CXM, CH - 1, CZT + CRISE], [0, -1, 0], [0, CZT], [CW, CZT], [CXM, CZT + CRISE], Pm, Q);
-    M.quad([0, 1, CZT], [1, 1, CZT], [1, 1, CZT + 0.6], [0, 1, CZT], [0, 1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]], Pm, Q);
-    // massive old piers down both walls, carrying the ribs' feet [PROPOSED]
-    for (let y = BAY0; y <= CH - BAY0 + 0.01; y += 3.2) for (const [x0, x1] of [[1, 1.9], [CW - 1.9, CW - 1]]) {
-      if (y < 1.5 || y > CH - 1.5) continue;
-      boxSolid(M, x0, y - 0.55, x1, y + 0.55, 0, CZT + 0.4, [0, MAT.old, hh(Math.round(y * 3), x0 | 0, 41), -1], [0, 0, 4, CZT + 0.4]);
+    chapelVault(M, 0, 0, true); vaultEnds(M, 0, 0, true);
+    const Po = (k) => [0, MAT.old, 0.3 + k * 0.01, -1], Q = [0, 0, 4, 30];
+    // the outer walls inside above the cells' tops, to the springing: nothing (the cells reach 14); a moulded string-course
+    for (const x of [1, CW - 1]) boxSolid(M, x - 0.25, VY0, x + 0.25, VY1, CZT - 0.45, CZT, Po(0), Q);
+    // clustered piers: a square core and four round shafts, with capitals, at every bay of the arcades
+    for (const px of PIERX) for (let y = VY0 + BAYL; y < VY1 - 0.1; y += BAYL) {
+      const cx = px + 0.5, cy = Math.floor(y) + 0.5;
+      boxSolid(M, cx - 0.62, cy - 0.62, cx + 0.62, cy + 0.62, 0, 15, Po(1), Q);
+      for (const [dx, dy] of [[0.62, 0], [-0.62, 0], [0, 0.62], [0, -0.62]]) shaft(M, cx + dx, cy + dy, 0.28, 0, 15.2, Po(2), Q);
+      boxSolid(M, cx - 0.98, cy - 0.98, cx + 0.98, cy + 0.98, 10.2, 10.6, Po(3), Q);
+      boxSolid(M, cx - 0.9, cy - 0.9, cx + 0.9, cy + 0.9, 0, 0.5, Po(3), Q);
     }
-    // pews: two blocks of eleven, oak, with backs
+    // the arcades: pointed arches between the piers, the wall above them to 15.6, both faces and the soffits
+    for (const px of PIERX) for (let y = VY0; y < VY1 - 0.1; y += BAYL) {
+      const ya = y + (y === VY0 ? 0 : 0.62) + 0.01, yb = y + BAYL - 0.62, span = yb - ya, n = 12;
+      if (y + BAYL > VY1 + 0.01) continue;
+      const zs = (t) => { const u = Math.abs(t - 0.5) * 2; return 10.6 + 3.4 * Math.sqrt(Math.max(0, 1 - u * u)) * (1 - 0.15 * u); };
+      for (let i = 0; i < n; i++) {
+        const t0 = i / n, t1 = (i + 1) / n, y0 = ya + span * t0, y1 = ya + span * t1, z0 = zs(t0), z1 = zs(t1);
+        for (const [x, nx] of [[px + 0.1, -1], [px + 0.9, 1]]) M.quad([x, y0, z0], [x, y1, z1], [x, y1, 15.6], [x, y0, 15.6], [nx, 0, 0], [[y0, z0], [y1, z1], [y1, 15.6], [y0, 15.6]], Po(4), Q);
+        M.quad([px + 0.1, y0, z0], [px + 0.9, y0, z0], [px + 0.9, y1, z1], [px + 0.1, y1, z1], [0, 0, -1], [[0, y0], [1, y0], [1, y1], [0, y1]], Po(4), Q);
+      }
+      boxSolid(M, px + 0.05, ya - 0.7, px + 0.95, yb + 0.7, 15.6, 15.9, Po(5), Q);
+    }
+    // pews: two blocks down the nave, oak, with ends; aisles left open for the people's processions
     const Pw = [0, MAT.wood, 0.5, -1], Qw = [0, 0, 1, 0];
-    for (let r = 0; r < 11; r++) for (const [xa, xb] of [[3.2, 10.6], [14.4, 21.8]]) {
-      const y = 5 + r * 1.55, d = 0.5, sz = 0.42, bz = 0.95;
-      // seat
-      boxSolid(M, xa, y, xb, y + d, 0, sz, Pw, Qw);
-      // back
-      boxSolid(M, xa, y + d - 0.08, xb, y + d + 0.04, sz, bz, Pw, Qw);
+    for (let r = 0; r < 12; r++) for (const [xa, xb] of [[10.2, 15.6], [17.4, 22.8]]) {
+      const y = 4.2 + r * 1.5; boxSolid(M, xa, y, xb, y + 0.5, 0, 0.44, Pw, Qw); boxSolid(M, xa, y + 0.42, xb, y + 0.54, 0.44, 1.05, Pw, Qw);
+      boxSolid(M, xa - 0.08, y - 0.05, xa, y + 0.6, 0, 1.1, Pw, Qw); boxSolid(M, xb, y - 0.05, xb + 0.08, y + 0.6, 0, 1.1, Pw, Qw);
     }
-    // the altar: plain stone, under the south gable
-    boxSolid(M, 9.5, 24.2, 15.5, 25.6, 0.35, 1.5, [0, MAT.old, 0.6, -1], Q);
-    // candle stands (iron) and their flames (glowing, material 3: lit stone colour, emissive)
-    for (const cx of [8.5, 16.5]) { boxSolid(M, cx - 0.07, 24.8, cx + 0.07, 24.94, 0.35, 2.1, [0, MAT.iron, 0, -1], Qw); }
+    // the choir: stalls facing each other on the step before the apse
+    for (const [xa, xb] of [[9.4, 10.4], [22.6, 23.6]]) { boxSolid(M, xa, 23.2, xb, 27.4, 0.3, 0.78, Pw, Qw); boxSolid(M, xa < 12 ? xa - 0.15 : xb, 23.2, xa < 12 ? xa : xb + 0.15, 27.4, 0.3, 2.2, Pw, Qw); }
+    // the apse: its walls inside (lancets of glass in them), a ribbed stone half-dome over it
+    const nA = 8;
+    for (let k = 0; k < nA; k++) {
+      const a0 = k / nA * Math.PI, a1 = (k + 1) / nA * Math.PI, R = AP.r - 0.4;
+      const A = [AP.x + Math.cos(a0) * R, AP.y + Math.sin(a0) * R], B = [AP.x + Math.cos(a1) * R, AP.y + Math.sin(a1) * R];
+      M.wall(A[0], A[1], B[0], B[1], 0, 21, -Math.cos((a0 + a1) / 2), -Math.sin((a0 + a1) / 2), [0, MAT.old, 0.4, -1], [0, 0, 4, 21]);
+      const wl = (t) => [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t];
+      const [p0x, p0y] = wl(0.3), [p1x, p1y] = wl(0.7), nn = [-Math.cos((a0 + a1) / 2), -Math.sin((a0 + a1) / 2), 0];
+      M.quad([p0x + nn[0] * 0.05, p0y + nn[1] * 0.05, 5], [p1x + nn[0] * 0.05, p1y + nn[1] * 0.05, 5], [p1x + nn[0] * 0.05, p1y + nn[1] * 0.05, 17], [p0x + nn[0] * 0.05, p0y + nn[1] * 0.05, 17], nn, [[VY0 + k % 8 * BAYL + 1, 1.5], [VY0 + k % 8 * BAYL + 2.3, 1.5], [VY0 + k % 8 * BAYL + 2.3, 12.3], [VY0 + k % 8 * BAYL + 1, 12.3]], [0, MAT.glass, k & 1, -1], [0, 0, 1, ARCH]);
+      for (let j = 0; j < 6; j++) {   // the half-dome in rings
+        const e0 = j / 6 * Math.PI / 2, e1 = (j + 1) / 6 * Math.PI / 2, r0 = R * Math.cos(e0), r1 = R * Math.cos(e1), z0 = 21 + R * 0.7 * Math.sin(e0), z1 = 21 + R * 0.7 * Math.sin(e1);
+        M.quad([AP.x + Math.cos(a0) * r0, AP.y + Math.sin(a0) * r0, z0], [AP.x + Math.cos(a1) * r0, AP.y + Math.sin(a1) * r0, z0], [AP.x + Math.cos(a1) * r1, AP.y + Math.sin(a1) * r1, z1], [AP.x + Math.cos(a0) * r1, AP.y + Math.sin(a0) * r1, z1], [-Math.cos((a0 + a1) / 2) * Math.sin(e0 + 0.2), -Math.sin((a0 + a1) / 2) * Math.sin(e0 + 0.2), -1], [[a0 * 4, z0], [a1 * 4, z0], [a1 * 4, z1], [a0 * 4, z1]], [0, j === 5 ? MAT.glass : MAT.old, 0.45, -1], [0, 0, 4, ARCH]);
+      }
+    }
+    // the altar: plain stone; over it the great tuning bar of dark bronze, on two chains from the half-dome
+    boxSolid(M, 13.5, 30, 19.5, 31.8, 0.6, 2.0, [0, MAT.old, 0.6, -1], Q);
+    boxSolid(M, 12.4, 31.1, 20.6, 31.5, 6.2, 7.0, [0, MAT.brass, 0.5, -1], Qw);
+    for (const cx of [13, 20]) boxSolid(M, cx - 0.03, 31.27, cx + 0.03, 31.33, 7.0, 23.5, [0, MAT.iron, 0, -1], Qw);
+    // tall candle stands either side of the altar
+    for (const cx of [12, 21]) { boxSolid(M, cx - 0.07, 30.8, cx + 0.07, 30.94, 0.6, 2.8, [0, MAT.iron, 0, -1], Qw); boxSolid(M, cx - 0.05, 30.82, cx + 0.05, 30.92, 2.8, 3.05, [0, MAT.flame, 0, -1], Qw); }
   }
+  function shaft(M, cx, cy, r, z0, z1, P, Q) { const n = 8; for (let k = 0; k < n; k++) { const a0 = k / n * TAU, a1 = (k + 1) / n * TAU, nx = Math.cos((a0 + a1) / 2), ny = Math.sin((a0 + a1) / 2); M.wall(cx + Math.cos(a1) * r, cy + Math.sin(a1) * r, cx + Math.cos(a0) * r, cy + Math.sin(a0) * r, z0, z1, nx, ny, P, Q); } }
   function boxSolid(M, x0, y0, x1, y1, z0, z1, P, Q) {
     M.wall(x1, y0, x0, y0, z0, z1, 0, -1, P, Q); M.wall(x0, y1, x1, y1, z0, z1, 0, 1, P, Q);
     M.wall(x0, y0, x0, y1, z0, z1, -1, 0, P, Q); M.wall(x1, y1, x1, y0, z0, z1, 1, 0, P, Q);
@@ -540,6 +624,7 @@ vec3 o179Glass(float side, float u, float v, float sl) {
     const h = (hasG() ? G.tod : 0.5) * 24, az = (h - 6) / 12 * Math.PI, el = Math.sin(clamp((h - 6) / 12, 0, 1) * Math.PI) * 0.73;
     return [Math.cos(az) * Math.cos(el), Math.sin(az) * Math.cos(el), Math.sin(el), el];
   }
+  function smoothstep01(a, b, x) { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
   // how strong the sun through the glass is: full on a clear day, dim and cool on the Organum's grey ones, none at night
   function sunAmt() {
     const s = sunDir(); if (s[3] < 0.04) return { k: 0, grey: 1 };
@@ -547,53 +632,42 @@ vec3 o179Glass(float side, float u, float v, float sl) {
     const grey = w === 'clear' ? 0 : w === 'overcast' ? 0.85 : 1;
     return { k: smoothstep01(0.04, 0.25, s[3]) * (grey ? 0.22 : 1), grey };
   }
-  function smoothstep01(a, b, x) { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
-  // the coloured light: a full-frame pass over what is drawn, finding each point's way to the sun through the glass
+  // the coloured light: a full-frame pass over what is drawn, finding each point's way to the sun through the vault
   const LIGHT_VS = `
 out vec2 vNdc;
 void main() { vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0); vNdc = p; gl_Position = vec4(p, 0.0, 1.0); }`;
   const LIGHT_FS_SRC = () => COMMON + GLASS_GLSL + `
 uniform sampler2D uO179Depth; uniform vec4 uO179Sun; uniform vec4 uO179L;   // sun dir (game), strength; x grey, y shafts
 in vec2 vNdc; layout(location=0) out vec4 oColor;
-const float ZT = ${CZT.toFixed(1)}, RISE = ${CRISE.toFixed(1)}, W = ${CW.toFixed(1)}, H = ${CH.toFixed(1)}, XM = ${CXM.toFixed(2)};
-// from a point (game units) toward the sun: the glass it comes through, or nothing (a wall or a gable is in the way)
+const float ZT = ${CZT.toFixed(1)}, R = ${VR.toFixed(1)}, W = ${CW.toFixed(1)}, Y0 = ${VY0.toFixed(1)}, Y1 = ${VY1.toFixed(1)}, ARCH = ${ARCH.toFixed(3)};
+// from a point (game units) toward the sun: the glass it comes through, or nothing (a wall, an end, a rib in the way)
 vec3 o179Through(vec3 p, vec3 s) {
-  float best = 1e9; float side = 0.0;
-  // west slope: z = ZT + RISE * x / XM; east: z = ZT + RISE * (W - x) / XM
-  float kA = RISE / XM;
-  float dA = (s.z - kA * s.x); if (abs(dA) > 1e-4) { float t = (ZT + kA * p.x - p.z) / dA; vec3 h = p + s * t; if (t > 0.0 && h.x <= XM) { best = t; side = 0.0; } }
-  float dB = (s.z + kA * s.x); if (abs(dB) > 1e-4) { float t = (ZT + kA * (W - p.x) - p.z) / dB; vec3 h = p + s * t; if (t > 0.0 && h.x >= XM && t < best) { best = t; side = 1.0; } }
-  if (best > 1e8) return vec3(0.0);
-  vec3 h = p + s * best;
-  if (h.y < 1.0 || h.y > H - 1.0 || h.x < 0.0 || h.x > W) return vec3(0.0);
-  // the long walls below the eaves
-  if (p.z < ZT) { float tw = s.x > 0.0 ? (W - 1.0 - p.x) / s.x : (1.0 - p.x) / s.x; if (tw > 0.0 && p.z + s.z * tw < ZT) return vec3(0.0); }
-  float v = length(vec2(side > 0.5 ? W - h.x : h.x, h.z - ZT));
-  if (abs(fract((h.y - ${BAY0.toFixed(3)}) / 1.6 + 0.5) - 0.5) < 0.05) return vec3(0.0);   // a rib's shadow
-  return o179Glass(side, h.y, v, length(vec2(XM, RISE)));
+  float tB = 1e9, side = 0.0; vec2 d = s.xz; float a = dot(d, d); if (a < 1e-6) return vec3(0.0);
+  for (int k = 0; k < 2; k++) {
+    vec2 c = vec2(k == 0 ? R : W - R, ZT), o = p.xz - c; float b = dot(o, d), cc = dot(o, o) - R * R, disc = b * b - a * cc;
+    if (disc < 0.0) continue; float t = (-b + sqrt(disc)) / a; if (t > 0.0 && t < tB) { tB = t; side = float(k); }
+  }
+  if (tB > 1e8) return vec3(0.0);
+  vec3 h = p + s * tB;
+  if (h.z < ZT || h.y < Y0 || h.y > Y1) return vec3(0.0);
+  if (abs(fract((h.y - Y0) / ${BAYL.toFixed(2)} + 0.5) - 0.5) * ${BAYL.toFixed(2)} < 0.1) return vec3(0.0);   // a rib's shadow
+  float v = side < 0.5 ? R * (3.14159265 - atan(h.z - ZT, h.x - R)) : R * atan(h.z - ZT, h.x - (W - R));
+  return o179Glass(side, h.y, v, ARCH);
 }
 void main() {
   vec2 uv = vNdc * 0.5 + 0.5;
-  float d = texture(uO179Depth, uv).r;
+  float dd = texture(uO179Depth, uv).r;
   vec3 s = uO179Sun.xyz; float amt = uO179Sun.w;
-  vec4 a = uInvViewProj * vec4(vNdc, 1.0, 1.0), b = uInvViewProj * vec4(vNdc, -1.0, 1.0);
-  vec3 o = b.xyz / b.w, dirGL = normalize(a.xyz / a.w - o);
   vec3 col = vec3(0.0);
-  if (uO179L.y < 0.5 && d < 0.99999) {
-    vec4 w = uInvViewProj * vec4(vNdc, d * 2.0 - 1.0, 1.0); vec3 p = w.xyz / w.w; p.z /= uRight.w;
-    vec3 g = o179Through(p + vec3(0.0, 0.0, 0.02), s);
-    col = g * (0.35 + g) * 1.5 * amt;
-  }
-  // shafts in the air: a few samples along the view to the surface
+  vec4 w = uInvViewProj * vec4(vNdc, dd * 2.0 - 1.0, 1.0); vec3 pf = w.xyz / w.w; pf.z /= uRight.w;
+  if (uO179L.y < 0.5 && dd < 0.99999) { vec3 g = o179Through(pf + vec3(0.0, 0.0, 0.02), s); col = g * (0.35 + g) * 1.5 * amt; }
   if (uO179L.y > 0.5) {
     vec3 pe = vec3(uEye.xy, uEye.z / uRight.w);
-    vec4 w = uInvViewProj * vec4(vNdc, d * 2.0 - 1.0, 1.0); vec3 pf = w.xyz / w.w; pf.z /= uRight.w;
-    float L = min(length(pf - pe), 34.0); vec3 dir = normalize(pf - pe);
+    float L = min(length(pf - pe), 40.0); vec3 dir = normalize(pf - pe);
     vec3 acc = vec3(0.0); float jit = o179h(gl_FragCoord.xy) * 0.9;
-    for (int i = 0; i < 14; i++) { float t = (float(i) + jit) / 14.0 * L; vec3 q = pe + dir * t; if (q.z > ZT + 1.0) continue; acc += o179Through(q, s); }
-    col += acc / 14.0 * L * 0.016 * amt;
+    for (int i = 0; i < 16; i++) { float t = (float(i) + jit) / 16.0 * L; vec3 q = pe + dir * t; acc += o179Through(q, s) * (0.6 + 0.8 * o179n(q.xy * 0.4 + q.z * 0.3 + uView2.z * 0.05)); }
+    col += acc / 16.0 * L * 0.014 * amt;
   }
-  // grey days: dim and cool
   float l = dot(col, vec3(0.3, 0.59, 0.11)); col = mix(col, vec3(l) * vec3(0.8, 0.88, 1.05), uO179L.x * 0.55);
   oColor = vec4(col, 1.0);
 }`;
@@ -644,8 +718,10 @@ vec3 o179Lit(vec3 alb, vec3 pos, vec3 nrm, float em) {
   vec3 c = r3dShade(s);
   // the tops of the great ranks go up into the grey: haze grows with height, toward the sky behind them
   vec3 vd = normalize(pos - uEye.xyz);
-  float kz = smoothstep(14.0, 105.0, pos.z / uRight.w) * 0.5 * uO179b.w;
-  c = mix(c, o179Sky(vd), clamp(kz * (0.35 + 0.65 * smoothstep(4.0, 60.0, d)), 0.0, 0.7));
+  float zg = pos.z / uRight.w;
+  float kz = (smoothstep(14.0, 105.0, zg) * 0.35 + smoothstep(62.0, 96.0, zg) * 0.6) * uO179b.w;   // the cloud base: the giants pierce it
+  c = mix(c, uFogPx.rgb * 1.04, clamp(exp(-zg / 5.0) * 0.38 * smoothstep(25.0, 120.0, d) * uO179b.w, 0.0, 0.4));   // mist low in the lower town
+  c = mix(c, o179Sky(vd), clamp(kz * (0.45 + 0.55 * smoothstep(4.0, 60.0, d)), 0.0, 0.88));
   // more air than the map's own fog: the far ranks go pale, the tops paler than the feet
   float k = 1.0 - exp(-max(0.0, d - 12.0) * uO179b.z * 0.004);
   k *= 0.75 + 0.25 * smoothstep(0.0, 60.0, pos.z / uRight.w);
@@ -704,18 +780,18 @@ void main() {
     // the seam at the back
     if (abs(abs(ang) - 3.14159) * r < 0.05) a *= 0.72;
     // the mouth near the top (B3 P2:507): a narrow slot, the pressed upper lip above it, the lower lip under
-    float zm1 = zc - 0.7 * r, zm0 = zm1 - 1.25 * r, mw = 0.17 * r;
+    float zm1 = zc - 0.7 * r, zm0 = zm1 - 1.7 * r, mw = 0.24 * r;
     float au = abs(u);
     if (au < mw && z > zm0 && z < zm1) { a = vec3(0.025, 0.027, 0.03); }
     else if (z >= zm1 && z < zm1 + 1.2 * r && au < mw * 1.25 * sqrt(max(0.0, 1.0 - (z - zm1) / (1.2 * r)))) a *= 1.28;
     else if (z <= zm0 && z > zm0 - 0.9 * r && au < mw * 1.15 * sqrt(max(0.0, 1.0 - (zm0 - z) / (0.9 * r)))) a *= 1.16;
     // rain has run down from the mouth for centuries
-    else if (au < mw * 1.8 && z < zm0 && z > zm0 - 14.0 * r) a *= 0.86 + 0.1 * o179n(vec2(u * 9.0, z * 0.4));
+    else if (au < mw * 2.2 && z < zm0 && z > zm0 - 22.0 * r) a *= 0.7 + 0.18 * o179n(vec2(u * 9.0, z * 0.4)) + 0.12 * (zm0 - z) / (22.0 * r);
   }
   if (part == 0) { a *= 0.86; if (z < z0 + 0.12) a *= 0.6; }
   if (open < 0.5 && (part == 2 || part == 3 || part == 4)) {
     // the lead cap: dull, darker, white-bloomed where the weather comes from
-    a = vec3(0.29, 0.30, 0.33) * (0.9 + 0.2 * o179n(vec2(u * 3.0, z * 2.0)));
+    a = vec3(0.21, 0.22, 0.24) * (0.9 + 0.2 * o179n(vec2(u * 3.0, z * 2.0)));
     a += vec3(0.08) * smoothstep(0.55, 0.9, o179n(vec2(u * 1.3 + 7.0, z * 1.1)));
   }
   if (open > 0.5 && part == 3) a = vec3(0.035, 0.035, 0.04);
@@ -731,12 +807,19 @@ void main() {
   // ---- the static mesh: facades, roofs, the wall ring, the gate, the Choir-Hall, the mast, the cutter, the Chapel
   // vertex: pos3 nrm3 uv2 p4 q4 = 16 floats.  p: x storey height (0 none), y material, z seed, w door u (-1 none)
   // q: x share of lit windows, y brass plate (1/0), z bay width, w the wall's top (height of the face)
-  const MAT = { facade: 0, slate: 1, lead: 2, stone: 3, iron: 4, envelope: 5, wood: 6, ground: 7, old: 8, glass: 9, copper: 10, hallStone: 11, chest: 12 };
+  const MAT = { facade: 0, slate: 1, lead: 2, stone: 3, iron: 4, envelope: 5, wood: 6, ground: 7, old: 8, glass: 9, copper: 10, hallStone: 11, chest: 12, brass: 13, flame: 14, bird: 15, awning: 16 };
   const MESH_VS = COMMON + CLIP + `
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm; layout(location=2) in vec2 aUV; layout(location=3) in vec4 aP; layout(location=4) in vec4 aQ;
 out vec3 vPos; out vec3 vNrm; out vec2 vUV; flat out vec4 vP; flat out vec4 vQ; out vec3 vG;
 void main() {
   vec3 g = vec3(aPos.xy + uO179.xy, aPos.z);
+  if (int(aP.y + 0.5) == 15) {
+    // a bird of the flocks that wheel round the giants: aQ (centre x, y, radius, height), aP.z phase, aP.w speed
+    float t = uView2.z * aP.w + aP.z; vec2 c = aQ.xy + uO179.xy;
+    float hd = t + 1.5708 * sign(aP.w); vec2 f = vec2(cos(hd), sin(hd)), sd = vec2(-f.y, f.x);
+    float flap = aPos.z * sin(uView2.z * 7.0 + aP.z * 13.0) * 0.35;
+    g = vec3(c + aQ.z * vec2(cos(t), sin(t)) + f * aPos.x + sd * aPos.y, aQ.w + 3.0 * sin(t * 0.7 + aP.z) + flap);
+  }
   vec3 p = vec3(g.xy, g.z * uRight.w);
   vPos = p; vG = g; vNrm = normalize(vec3(aNrm.xy, aNrm.z / uRight.w)); vUV = aUV; vP = aP; vQ = aQ;
   gl_Position = o179Clip(p);
@@ -805,6 +888,10 @@ void main() {
     if (abs(q.x) < 0.07 && abs(q.y) < 1.2) a = vec3(0.86, 0.87, 0.9);
     if (abs(q.y - 0.7) < 0.06 && abs(q.x) < 1.0) a = vec3(0.86, 0.87, 0.9);
   }
+  else if (m == 15) { a = vec3(0.07, 0.07, 0.08); }
+  else if (m == 16) { float st = step(0.5, fract(uv.x / 0.5)); a = mix(vec3(0.62, 0.58, 0.5), vec3(0.55, 0.52, 0.5), st) * (0.9 + 0.1 * o179n(uv * 4.0)); }
+  else if (m == 13) { a = vec3(0.42, 0.3, 0.16) * (0.8 + 0.4 * o179n(uv * vec2(8.0, 1.0))); }
+  else if (m == 14) { a = vec3(1.0, 0.78, 0.42) * 1.6; em = 1.0; }
   else if (m == 6) { a = vec3(0.28, 0.19, 0.12) * (0.85 + 0.2 * o179n(uv * vec2(1.0, 9.0))); }
   else if (m == 7) {
     // the city's ground and its low roofs, seen from far off
@@ -816,12 +903,12 @@ void main() {
     // the Chapel's roof of stained glass: from inside it glows with the day behind it; from outside it is dark, leaded,
     // with the sky's sheen on it
     vec3 gl = o179Glass(vP.z, uv.x, uv.y, vQ.w);
-    if (uO179c.x > 0.5) { a = gl * (0.3 + 0.55 * uO179c.y) * mix(vec3(0.82, 0.9, 1.05), vec3(1.0), clamp(uO179c.y * 1.5, 0.0, 1.0)); em = 1.0; }
+    if (uO179c.x > 0.5) { a = gl * (0.28 + 0.4 * uO179c.y) * mix(vec3(0.82, 0.9, 1.05), vec3(1.0), clamp(uO179c.y * 1.5, 0.0, 1.0)); em = 1.0; }
     else { vec3 vd = normalize(vPos - uEye.xyz); float fr = pow(1.0 - abs(dot(vd, normalize(vNrm))), 3.0); a = gl * 0.42 + uO179Sky * (0.12 + 0.5 * fr); em = 0.0; }
   }
   vec3 n = normalize(vNrm);
   vec3 col = (em > 0.5 && m == 9) ? a : em > 0.5 ? mix(a, uFogPx.rgb, clamp(1.0 - exp(-max(0.0, length(vPos.xy - uEye.xy) - 12.0) * uO179b.z * 0.004), 0.0, 0.85)) : o179Lit(a, vPos, n, 0.0);
-  oColor = vec4(col, 1.0); oAux = vec4((em > 0.5 ? 8.0 : 4.0) / 255.0, em * (m == 9 ? 0.35 : 1.0), 0.0, 1.0);
+  oColor = vec4(col, 1.0); oAux = vec4((em > 0.5 ? 8.0 : 4.0) / 255.0, em * (m == 9 ? 0.18 : 1.0), 0.0, 1.0);
 }`;
 
   // ---- mesh building (JS): quads with the vertex layout above
@@ -935,6 +1022,20 @@ void main() {
     }
     choirHall(M);
     mastAndCutter(M);
+    // the flocks round the giants (scale against the 600-footers), rooks or pigeons, wheeling [PROPOSED]
+    for (let f = 0; f < 3; f++) for (let i = 0; i < 26; i++) {
+      const Pb = [0, MAT.bird, f * 2.1 + i * 0.23 + hh(i, f, 61), (f === 1 ? -1 : 1) * (0.05 + 0.02 * f)], Qb = [CX + (f - 1) * 6, CY + (f - 1) * 4, 44 + f * 9 + hh(i, f, 62) * 7, 52 + f * 14 + hh(i, f, 63) * 10];
+      M.tri([0.25, 0, 0], [-0.18, 0, 0], [0, 0.42, 1], [0, 0, 1], [0, 0], [0, 0], [0, 0], Pb, Qb);
+      M.tri([0.25, 0, 0], [0, -0.42, 1], [-0.18, 0, 0], [0, 0, 1], [0, 0], [0, 0], [0, 0], Pb, Qb);
+    }
+    // Ambrose's stall at the square's south-east corner: a counter, the copper urn, the faded striped awning
+    { const Pw = [0, MAT.wood, 0.7, -1], Qw = [0, 0, 1, 0];
+      boxSolid(M, 211.4, 113.6, 213.0, 114.3, 0, 0.62, Pw, Qw);
+      shaft(M, 212.1, 113.95, 0.16, 0.62, 1.05, [0, MAT.brass, 0.3, -1], Qw);
+      M.quad([210.9, 113.2, 1.75], [214.6, 113.2, 1.75], [214.6, 116.6, 2.25], [210.9, 116.6, 2.25], nrm3([0, -0.5, 3.4]), [[0, 0], [3.7, 0], [3.7, 3.4], [0, 3.4]], [0, MAT.awning, 0, -1], Qw);
+      for (const [px, py] of [[211, 113.3], [214.5, 113.3]]) boxSolid(M, px - 0.03, py - 0.03, px + 0.03, py + 0.03, 0, 1.75, [0, MAT.iron, 0, -1], Qw); }
+    // the waymark on the west road (only from the road), two miles out (B4 P2:3116)
+    if (forRoad) { const wx = 9.2 - OFF[ROAD].x, wy = ROAD_Y + 3.2 - OFF[ROAD].y, gz = 6.4; boxSolid(M, wx - 0.25, wy - 0.18, wx + 0.25, wy + 0.18, gz - 0.5, gz + 0.9, [0, MAT.stone, 0.8, -1], [0, 0, 1, 0]); }
     return new Float32Array(M.a);
   }
   // the Choir-Hall [PROPOSED look: the books give its steps and the bellows under it]: a great round drum of pale stone with
@@ -984,29 +1085,28 @@ void main() {
     M.quad(A, B, [C[0], C[1], C[2] - 0.08], [D[0], D[1], D[2] - 0.08], [0, 1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]], [0, MAT.iron, 0, -1], [0, 0, 1, 0]);
   }
   // the Chapel from outside: old massive walls with deep buttresses, and the roof all of glass on copper and steel ribs
-  function chapelOutside(M, b, forRoad) {
-    const X0 = b.x0 - 0.03, Y0 = b.y0 - 0.03, X1 = b.x1 + 1.03, Y1 = b.y1 + 1.03, zt = 10, rise = 7.5;
-    boxWalls(M, Object.assign({}, b, { door: b.door, front: 0 }), zt, MAT.old, 99, 0, false, 4, 0.03);
-    // buttresses down both long sides
-    for (let y = Y0 + 2.5; y < Y1 - 1; y += 4.5) for (const [x, nx] of [[X0, -1], [X1, 1]]) {
-      const bb = { x0: nx < 0 ? x - 1.6 : x, y0: y - 0.6, x1: nx < 0 ? x - 0.01 : x + 1.6 - 1, y1: y + 0.6 - 1, front: -1, seed: 0.1 };
-      const xa = nx < 0 ? x - 1.6 : x, xb = nx < 0 ? x : x + 1.6;
-      const Pm = [0, MAT.old, 0.1, -1], Q = [0, 0, 4, 8.5];
-      M.wall(xa, y + 0.6, xb, y + 0.6, 0, 8.5, 0, 1, Pm, Q); M.wall(xb, y - 0.6, xa, y - 0.6, 0, 8.5, 0, -1, Pm, Q);
-      const xo = nx < 0 ? xa : xb; if (nx < 0) M.wall(xo, y - 0.6, xo, y + 0.6, 0, 6.5, -1, 0, Pm, Q); else M.wall(xo, y + 0.6, xo, y - 0.6, 0, 6.5, 1, 0, Pm, Q);
-      // a sloped top from the outer face (6.5) to the wall (8.5)
-      const zi = 8.5, zo = 6.5, xi = nx < 0 ? xb : xa;
-      M.quad([xo, y - 0.6, zo], [xo, y + 0.6, zo], [xi, y + 0.6, zi], [xi, y - 0.6, zi], nrm3([nx * 2, 0, 1.6]), [[0, 0], [1, 0], [1, 1], [0, 1]], Pm, Q);
-      void bb;
+  function chapelOutside(M, b) {
+    const X0 = b.x0 - 0.03, Y0 = b.y0 - 0.03, X1 = b.x1 + 1.03, Yn = b.y0 + VY1, zt = CZT;
+    boxWalls(M, { x0: b.x0, y0: b.y0, x1: b.x1, y1: Yn - 1, front: 0, door: b.door, seed: b.seed }, zt, MAT.old, 99, 0, false, 4, 0.03);
+    // deep buttresses down both long sides, stepping in as they rise
+    const Pm = [0, MAT.old, 0.1, -1], Q = [0, 0, 4, 12];
+    for (let y = b.y0 + VY0 + BAYL; y < Yn - 0.5; y += BAYL) for (const [x, nx] of [[X0, -1], [X1, 1]]) {
+      const xa = nx < 0 ? x - 2.2 : x, xb = nx < 0 ? x : x + 2.2, xo = nx < 0 ? xa : xb;
+      M.wall(xa, y + 0.7, xb, y + 0.7, 0, 12, 0, 1, Pm, Q); M.wall(xb, y - 0.7, xa, y - 0.7, 0, 12, 0, -1, Pm, Q);
+      if (nx < 0) M.wall(xo, y - 0.7, xo, y + 0.7, 0, 8, -1, 0, Pm, Q); else M.wall(xo, y + 0.7, xo, y - 0.7, 0, 8, 1, 0, Pm, Q);
+      const xi = nx < 0 ? xb : xa;
+      M.quad([xo, y - 0.7, 8], [xo, y + 0.7, 8], [xi, y + 0.7, 12], [xi, y - 0.7, 12], nrm3([nx * 4, 0, 2.2]), [[0, 0], [1, 0], [1, 1], [0, 1]], Pm, Q);
     }
-    chapelRoof(M, b.x0, b.y0, false);
-    const xm = (X0 + X1) / 2, span = X1 - X0;
-    // the gable ends: old stone up to the glass
-    const Pm = [0, MAT.old, 0.2, -1], Q = [0, 0, 4, zt + rise + 1];
-    M.tri([X1, Y0, zt], [X0, Y0, zt], [xm, Y0, zt + rise], [0, -1, 0], [0, zt], [span, zt], [span / 2, zt + rise], Pm, Q);
-    M.tri([X0, Y1, zt], [X1, Y1, zt], [xm, Y1, zt + rise], [0, 1, 0], [0, zt], [span, zt], [span / 2, zt + rise], Pm, Q);
-    void forRoad;
+    chapelVault(M, b.x0, b.y0, false); vaultEnds(M, b.x0, b.y0, false);
+    // the apse outside: a half-octagon of old stone to 21, its roof a lead half-cone
+    const nA = 8, ax = b.x0 + AP.x, ay = b.y0 + AP.y, R = AP.r + 0.6;
+    for (let k = 0; k < nA; k++) {
+      const a0 = k / nA * Math.PI, a1 = (k + 1) / nA * Math.PI, A = [ax + Math.cos(a0) * R, ay + Math.sin(a0) * R], B = [ax + Math.cos(a1) * R, ay + Math.sin(a1) * R];
+      M.wall(B[0], B[1], A[0], A[1], 0, 21, Math.cos((a0 + a1) / 2), Math.sin((a0 + a1) / 2), [0, MAT.old, 0.4, -1], [0, 0, 4, 21]);
+      M.tri([A[0], A[1], 21], [B[0], B[1], 21], [ax, ay, 27], nrm3([Math.cos((a0 + a1) / 2) * 6, Math.sin((a0 + a1) / 2) * 6, R]), [0, 0], [1, 0], [0.5, 1], [0, MAT.lead, 0, -1], [0, 0, 1, 0]);
+    }
   }
+
 
   // ---- GL state and the pass
   const SKY_VS = `
@@ -1084,12 +1184,14 @@ void main() {
     if (!prog._u) prog._u = { o: gl.getUniformLocation(p, 'uO179'), b: gl.getUniformLocation(p, 'uO179b'), sky: gl.getUniformLocation(p, 'uO179Sky') };
     const f = FOG[id];
     gl.uniform4f(prog._u.o, off.x, off.y, f[0], f[1]);
-    if (prog._u.b) gl.uniform4f(prog._u.b, LOOK.sheen, LOOK.lamp, LOOK.haze * (id === ROAD ? LOOK.roadHaze : 1), grey() ? LOOK.hz : LOOK.hz * 0.4);
+    if (prog._u.b) gl.uniform4f(prog._u.b, LOOK.sheen, LOOK.lamp * lampK(), LOOK.haze * (id === ROAD ? LOOK.roadHaze : 1), (grey() ? LOOK.hz : LOOK.hz * 0.4) * (id === ROAD ? 0.7 : 1));
     if (prog._u.c === undefined) { prog._u.c = gl.getUniformLocation(p, 'uO179c'); prog._u.glass = gl.getUniformLocation(p, 'uO179Glass'); }
     if (prog._u.c) { const sa = sunAmt(); gl.uniform4f(prog._u.c, id === CHAPEL ? 1 : 0, sa.k, 0, 0); }
     if (prog._u.glass) { gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, glassTex(gl)); gl.uniform1i(prog._u.glass, 7); gl.activeTexture(gl.TEXTURE0); }
     if (prog._u.sky) { const e = F.env || {}; const k = (e.skyDay != null ? e.skyDay : 0.7); gl.uniform3f(prog._u.sky, 0.6 * k, 0.64 * k, 0.7 * k); }
   }
+  // lamps: lit at the eighth hour of the morning (B3 P2:553), fewer by midday, all of them from dusk
+  function lampK() { const h = hasG() ? G.tod * 24 : 8; return h < 9.5 || h > 17.5 ? 1.15 : h < 11 ? 0.8 : h > 16 ? 0.85 : 0.45; }
   const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
   const pass = {
     name: 'organum179', order: 26,
@@ -1183,10 +1285,208 @@ void main() {
     dispose() { LGL.fb = null; LGL.depth = null; LGL.w = 0; },
   };
 
+  // ================================================================================================ THE LIFE OF THE CITY
+  // Harvestmonth 419, Rootday the 7th [PROPOSED date]: before every scene the books set here (brief §1). The people are
+  // transient (never saved), restaged on every load from the stage of the clerk's day (G.flags.p179, a small integer).
+  const L = {
+    day: S('Rootday, the seventh of Harvestmonth, 419. Your first day.'),
+    cardH: S('The west road'),
+    card: S('You have walked since before light, with your letter of appointment in your coat: a new clerk of the Office of the Catalogue, to present himself at the Office on the south side of Registry Square on Rootday morning. The road comes over the last low rise, and there it is across the plain: not a city. An instrument. The wind from the Woods is at your back, and it goes on ahead of you into the mouths of the pipes, and the whole plain breathes.'),
+    cardGo: S('Walk on to the west gate'),
+    j0: S('My first day at the Office of the Catalogue. Present myself on the south side of Registry Square, Rootday morning.'),
+    waymark: S('A waymark by the road: THE ORGANUM, II MILES. Someone has scratched the miles out and written under them, very small: you will hear it first.'),
+    gate: S('The west gate: an arch of grey stone under a short rank of grey pipes. A proctor in grey oilcloth reads your letter, all of it, and gives it back. "Registry Square. Straight on. The Office is the south side." He does not say anything else.'),
+    proctor: S('A proctor: grey oilcloth, silver mesh over the face, a felted rod. He does not look at you.'),
+    plaque: S('A brass plaque on a house front, worn dull: IN THIS STREET, IN 389, WHEN THE EDICT OF SYMMETRY WAS PROCLAIMED, THE CITY PLAYED FOR NINE HOURS. Under it someone has put a small bunch of dried lavender, held with a pin.'),
+    square: S('Registry Square. Four sides of grey stone, four storeys, no ornament, a brass plate by every door; the paving grey. Clerks cross in twos and threes with ledgers under their arms, and they do not talk. Nobody in Registry Square talks in the open; it is not done.'),
+    ambrose: S('Ambrose'),
+    ambroseLook: S('A small round man of seventy with white whiskers and a leather apron, behind a copper urn, under a striped awning so faded you cannot tell what colour the stripes were.'),
+    coffee: S('Ambrose pours without asking: black, a little sugar, in a thick white cup with a chip on the rim. He does not ask your name, or what you do. The coffee is very hot and very good.'),
+    coffee2: S('Ambrose is already reaching for a white cup. He still does not ask your name.'),
+    office: S('The Office of the Catalogue'),
+    officeDoor: S('A brass plate by the door: OFFICE OF THE CATALOGUE. The new clerks go in at this door on Rootday.'),
+    hall: S('A long grey building with no plate on its plain grey door. Nobody in the square looks at it.'),
+    hallDoor: S('The door of the long grey building, grey-painted oak, the brass knob worn bright by thousands of hands'),
+    addrH: S('The Rootday address'),
+    addr: S('Eleven new clerks stand in a row in a room on the ground floor, under lamps lit at the eighth hour. The Registrar-General comes in: a small man, small the way a sparrow is small, neat, in a coat of very good grey cloth, with ink on his right hand to the second knuckle and kind pale tired eyes. He speaks softly and dryly, like a pen moving on paper, for exactly as long as it takes. At the end he says what he says every Rootday: "Every name is a unit." Then he thanks them, and goes back up to the fourth floor.'),
+    addrGo: S('Go up to your desk'),
+    teaH: S('Tea'),
+    tea: S('Your hands are shaking a little at the new desk. A woman in a grey cardigan, with grey hair pinned up and spectacles on a chain, brings you a cup of tea and sits down beside you with her knitting, something long and blue, needles going click, click, click. She talks to you very kindly about nothing at all until your hands stop. "Deputy Registrar Vell, dear," she says when she gets up. "Hester. You\'ll do."'),
+    teaGo: S('Rule your first page'),
+    ruleH: S('Your first page'),
+    rule: S('The clerk at the next desk shows you how the Office rules a page: three-quarters of an inch, and a double rule in red. You rule twenty pages. You are not told what will be written on them.'),
+    ruleGo: S('Work on toward the hour'),
+    hourMsg: S('The hour: every pipe in the city at once, one great chord out across the plain. Every clerk in every office looks up from his desk, and then down again.'),
+    hourSquare: S('In the square the clerks stop, look up, and go on.'),
+    errandH: S('A docket for the Hall'),
+    errand: S('A senior clerk gives you a docket in a buff folder. "Across the square. The long grey building on the east side, no plate on the door. Receiving is the counter on the ground floor. Get it stamped and come straight back." He says it as if it were nothing, and it is nothing.'),
+    errandGo: S('Take the docket across the square'),
+    recv: S('Receiving and Carriage'),
+    recvIn: S('A long room under clerestory windows, lamps lit all down it on brass arms, a long counter like a bank\'s; behind it clerks at desks, in front of it crates on the stone floor in rows, nailed shut, stencilled. It smells, under the ink and the floor polish, faintly of honey.'),
+    counterWoman: S('The clerk at the counter: a woman of forty with a pen behind her ear and ink on her fingers'),
+    stamp: S('The woman at the counter takes your docket, reads it, opens a drawer, and presses a red wax seal onto it with a brass die: a key crossed with a quill, inside a ring. "Thank you," she says, and does not look up again. That is as far as Receiving goes for a clerk of the Office.'),
+    crates: S('Wooden crates in rows on the stone floor, nailed shut and stencilled. Some say GLASS — FRAGILE and are packed in straw. Put your ear close to the others and there is something, very faint, like voices a long way off. The clerks at the desks never look up.'),
+    stair: S('A stone stair goes up at the end of the room. It is not for you: Receiving is the counter.'),
+    back: S('Go back across the square to the Office with the stamped docket.'),
+    endH: S('The lamps'),
+    end: S('You give in the docket. The afternoon goes by in ruled pages. When the lamps are lit all down the long desks, the senior clerk says, "That will do for a first day," and you put on your coat and go out into Registry Square, where the pipes are breathing in the dusk, and you find you have already stopped hearing them.'),
+    endGo: S('Leave the extra'),
+    result: S('A first day at the Office of the Catalogue: the address, the tea, the hour, a docket stamped in red wax.'),
+    clerk: S('A clerk of the Office with a ledger under his arm. He does not talk; nobody talks in the open here.'),
+    clerkW: S('A clerk of the Office, a woman, with a ledger under her arm. She does not look at you.'),
+    traveller: S('A traveller on the west road'),
+    pray: S('Someone at prayer, very still, under the coloured light.'),
+    chapelPriest: S('A priest of the Church at the altar rail, saying the hour\'s office in one long note.'),
+    objGate: S('Go in by the west gate'),
+    objSquare: S('Registry Square: the Office is on the south side'),
+    objHall: S('Take the docket to Receiving, in the long grey building on the east side of the square'),
+    objBack: S('Back to the Office with the stamped docket'),
+  };
+  const fl = (k) => (hasG() ? (G.flags[k] | 0) : 0);
+  const setf = (k, v) => { if (hasG()) G.flags[k] = clamp(v | 0, 0, 99); };
+  const stage = () => fl('p179');
+  // ---- the people's pictures: the clerks in Office grey, Ambrose (made from the game's own people, recoloured)
+  function paintPeople() {
+    const make = (name, base, fn) => {
+      if (typeof Engine === 'undefined' || !Engine.sprites || Engine.sprites[name] || !Engine.sprites[base]) return;
+      const sp = Engine.sprites[base], d = new Uint32Array(sp.data);
+      for (let i = 0; i < d.length; i++) { const px = d[i]; if ((px >>> 24) < 8) continue; const r = px & 255, g = (px >> 8) & 255, b = (px >> 16) & 255, o = fn(r, g, b, i % sp.w, (i / sp.w) | 0, sp.w, sp.h); d[i] = ((px & 0xff000000) | (clamp(o[2], 0, 255) << 16) | (clamp(o[1], 0, 255) << 8) | clamp(o[0], 0, 255)) >>> 0; }
+      Engine.addSprite(name, { w: sp.w, h: sp.h, data: d, hs: sp.hs, cx: sp.cx, dy: sp.dy });
+    };
+    const lum = (r, g, b) => 0.3 * r + 0.59 * g + 0.11 * b;
+    const skin = (r, g, b) => r > g + 18 && r > b + 30 && r > 110;
+    const grey = (r, g, b, x, y, w, h) => (y < h * 0.24 && skin(r, g, b)) ? [r, g, b] : (() => { const l = lum(r, g, b); return [52 + l * 0.42, 54 + l * 0.42, 60 + l * 0.44]; })();
+    make('p179_clerk', 'townsman', grey); make('p179_clerkw', 'townswoman', grey);
+    make('p179_ambrose', 'townsman', (r, g, b, x, y, w, h) => { if (y < h * 0.24) return skin(r, g, b) ? [r, g, b] : [222, 220, 214]; const l = lum(r, g, b); return y > h * 0.35 && y < h * 0.8 && Math.abs(x - w / 2) < w * 0.22 ? [88 + l * 0.3, 60 + l * 0.2, 40 + l * 0.15] : [70 + l * 0.4, 66 + l * 0.4, 62 + l * 0.4]; });
+  }
+  // ---- walkers: people who go to and fro along fixed rounds (never saved; their place comes from the clock)
+  const keyed = (m, k) => (m && m.entities || []).find((e) => e && e._p179 === k);
+  function put(m, k, e) { let have = keyed(m, k); if (have) return have; have = Object.assign({ kind: 'deco', solid: false, radius: 0.3, scale: 1 }, e, { transient: true, _p179: k }); m.entities.push(have); return have; }
+  function dropAll(m) { if (!m) return; for (let i = m.entities.length - 1; i >= 0; i--) if (m.entities[i] && m.entities[i]._p179) m.entities.splice(i, 1); }
+  // a round is a closed list of points; a walker at speed v, offset o along it; posAt gives where it is at a time
+  function posAt(R, t) { let tot = 0; const seg = []; for (let i = 0; i < R.length; i++) { const a = R[i], b = R[(i + 1) % R.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); seg.push(l); tot += l; } let d = ((t % tot) + tot) % tot; for (let i = 0; i < R.length; i++) { if (d <= seg[i]) { const a = R[i], b = R[(i + 1) % R.length], k = d / seg[i]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, Math.atan2(b[1] - a[1], b[0] - a[0])]; } d -= seg[i]; } return [R[0][0], R[0][1], 0]; }
+  const WALK = [];
+  function walker(m, k, sprite, R, v, o, label, extra) { const e = put(m, k, Object.assign({ sprite, label, look: label, use: 'p179_look' }, extra || {})); e._r = R; e._v = v; e._o = o; WALK.push(e); return e; }
+  function stageCity(m) {
+    WALK.length = 0;
+    // clerks in twos and threes: round the square, along the main street, through the lanes
+    const sq = [[180, 86], [212, 86], [212, 114], [180, 114]], mainSt = [[40, 99], [176, 99], [176, 102], [40, 102]];
+    for (let g = 0; g < 6; g++) for (let i = 0; i < 2 + (g % 2); i++) walker(m, 'sq' + g + '_' + i, i === 1 ? 'p179_clerkw' : 'p179_clerk', sq, 1.1, g * 21 + i * 0.9, i === 1 ? L.clerkW : L.clerk, { _dy: i * 0.7 });
+    for (let g = 0; g < 7; g++) for (let i = 0; i < 2; i++) walker(m, 'ms' + g + '_' + i, i ? 'p179_clerkw' : 'p179_clerk', mainSt, 1.25, g * 40 + i * 0.8, i ? L.clerkW : L.clerk, { _dy: i * 0.8 });
+    walker(m, 'proc0', 'proctor', [[182, 90], [210, 90], [210, 110], [182, 110]], 0.8, 10, L.proctor);
+    walker(m, 'proc1', 'proctor', [[60, 100.5], [150, 100.5]], 0.7, 0, L.proctor);
+    put(m, 'gateproc', { sprite: 'proctor', x: 31.5, y: 96.2, facing: Math.PI / 2, label: L.proctor, look: L.proctor, use: 'p179_look', solid: true });
+    // Ambrose at the south-east corner (B3 P2:557, 571)
+    put(m, 'ambrose', { sprite: 'p179_ambrose', x: 213.2, y: 115.2, facing: Math.PI * 1.25, label: L.ambrose, look: L.ambroseLook, use: 'p179_coffee', solid: true, scale: 0.9 });
+  }
+  function stageRoad(m) {
+    WALK.length = 0;
+    const R = [[12, ROAD_Y + 1.2], [ROAD_W - 4, ROAD_Y + 1.2], [ROAD_W - 4, ROAD_Y - 0.6], [12, ROAD_Y - 0.6]];
+    for (let i = 0; i < 6; i++) walker(m, 'tr' + i, i % 3 === 2 ? 'townswoman' : (i % 3 ? 'p179_clerk' : 'townsman'), R, 1.0 + (i % 3) * 0.15, i * 90, L.traveller);
+  }
+  function stageChapel(m) {
+    WALK.length = 0;
+    const seat = typeof LIVED160 !== 'undefined' && LIVED160.seatedSprite ? (n) => LIVED160.seatedSprite(n, false) : (n) => n;
+    const hr = hasG() ? G.tod * 24 : 10;
+    // people at prayer: a few at work hours, more at the morning and evening offices and after the meal hours [PROPOSED]
+    const n = hr < 6 || hr > 23 ? 1 : (hr >= 7 && hr < 9) || (hr >= 17 && hr < 20) ? 14 : 6;
+    for (let i = 0; i < n; i++) { const blk = i & 1, r = (i * 5 + 3) % 12; put(m, 'pr' + i, { sprite: seat(i % 3 ? 'townswoman' : 'p179_clerk'), x: (blk ? 18.4 : 11.2) + ((i * 7) % 4) * 1.1, y: 4.45 + r * 1.5, facing: Math.PI / 2, label: L.pray, look: L.pray, use: 'p179_look' }); }
+    put(m, 'priest', { sprite: 'deacon', x: 16.5, y: 28.6, facing: -Math.PI / 2, label: L.chapelPriest, look: L.chapelPriest, use: 'p179_look', solid: true });
+  }
+  function stageRecv(m) {
+    WALK.length = 0;
+    put(m, 'counterw', { sprite: 'p179_clerkw', x: 9.5, y: 3.4, facing: Math.PI / 2, label: L.counterWoman, use: 'p179_stamp', solid: true });
+    const seat = typeof LIVED160 !== 'undefined' && LIVED160.seatedSprite ? (n) => LIVED160.seatedSprite(n, false) : (n) => n;
+    for (let i = 0; i < 6; i++) put(m, 'desk' + i, { sprite: seat(i & 1 ? 'p179_clerkw' : 'p179_clerk'), x: 3 + i * 3.1, y: 1.7, facing: Math.PI / 2, label: L.clerk, look: L.clerk, use: 'p179_look' });
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) put(m, 'crate' + r + '_' + i, { sprite: 'crates', x: 2.5 + i * 3.2 + (r & 1) * 0.8, y: 6.6 + r * 1.3, scale: 0.7, label: L.crates, look: L.crates, use: 'p179_look', solid: true });
+  }
+  function tickWalkers() {
+    if (!WALK.length) return;
+    const t = (hasG() ? G.tod * 86400 / 60 : 0);   // a minute of the day is a second of walking
+    for (const e of WALK) { const p = posAt(e._r, t * e._v + e._o); const a = p[2]; e.x = p[0] - Math.sin(a) * (e._dy || 0); e.y = p[1] + Math.cos(a) * (e._dy || 0); e.facing = a; }
+  }
+  // ---- the Receiving room of the Hall of Carriage: as far as the counter, never past it (brief §5)
+  const RECV = 'p179_recv';
+  function buildRecv() {
+    const m = new GameMap(RECV, L.recv, 22, 12, { floor: 'p179_flag', ceil: 't_stone', fogDist: 18, fogColor: [30, 28, 26], ambient: 0.5, music: 'inside', danger: 0, spawn: { x: 11, y: 10.4, dir: -Math.PI / 2 } });
+    m.border('p179_ashlar'); m.ceilZ = 2.6; m.bright = true;   // lamps lit all down it on brass arms (B3 P2:615)
+    for (let x = 1; x <= 20; x++) m.set(x, 4, cellOf('p179_chest', 0.55, 'p179_lead'));   // the counter like a bank's
+    m.set(11, 11, DOOR({ portal: { map: CITY, x: 213.4, y: 100.5, dir: Math.PI }, label: L.back }));
+    m.set(20, 2, DOOR({ label: L.stair, locked: '__never', lockMsg: L.stair }));
+    m.baseCount = 0;
+    return m;
+  }
+  // ---- the clerk's day
+  function objective() { const s = stage(); return s <= 1 ? L.objGate : s === 2 ? L.objSquare : s === 3 || s === 4 ? L.objHall : s === 5 ? L.objBack : ''; }
+  function onArea() {
+    if (!hasG() || !G.map) return;
+    const c = Engine.cam, s = stage();
+    if (G.mapId === ROAD && Math.hypot(c.x - 9.2, c.y - ROAD_Y - 3.2) < 4 && !fl('p179w')) { setf('p179w', 1); msg(L.waymark, '', 9000); }
+    if (G.mapId === CITY) {
+      if (s <= 1 && c.x > 26 && Math.abs(c.y - CY) < 6) { setf('p179', 2); msg(L.gate, '', 10000); }
+      if (!fl('p179p') && Math.hypot(c.x - 90.5, c.y - 96.5) < 2.6) { setf('p179p', 1); msg(L.plaque, '', 11000); }
+      if (s >= 2 && !fl('p179q') && c.x > SQ.x0 && c.x < SQ.x1 && c.y > SQ.y0 && c.y < SQ.y1) { setf('p179q', 1); msg(L.square, '', 11000); }
+    }
+  }
+  function card(title, html, go, after) { try { showEvent(title, html, [{ t: go, f: () => { try { if (after) after(); } catch (e) { warnOnce('card', e); } } }]); } catch (e) { warnOnce('card', e); } }
+  function officeDoor() {
+    const s = stage();
+    if (s <= 2) {
+      card(L.addrH, L.addr, L.addrGo, () => card(L.teaH, L.tea, L.teaGo, () => card(L.ruleH, L.rule, L.ruleGo, () => {
+        G.tod = (Math.floor(G.tod * 24) + 1) / 24 - 0.5 / 1440; hour.last = -1;
+        setf('p179', 3); setTimeout(() => card(L.errandH, L.errand, L.errandGo, () => { setf('p179', 4); }), 6500);
+      })));
+      return true;
+    }
+    if (s === 5) { setf('p179', 6); G.tod = Math.max(G.tod, 17.6 / 24); card(L.endH, L.end, L.endGo, () => { try { EXTRAS17.finish({ id: ID, text: L.result }); } catch (e) { warnOnce('finish', e); } }); return true; }
+    msg(L.officeDoor, '', 5000); return true;
+  }
+  const USE = {
+    p179_look: (e) => msg(e.look || e.label || '', '', 9000),
+    p179_coffee: () => { msg(fl('p179c') ? L.coffee2 : L.coffee, '', 9000); setf('p179c', 1); },
+    p179_stamp: () => { if (stage() === 4) { setf('p179', 5); msg(L.stamp, '', 12000); } else msg(L.counterWoman, '', 4000); },
+  };
+  // ---- the breath of the pipes and the hour (B3 P2:507, 511): a slow noise bed and a soft chord with no top and no bottom
+  const snd = { on: false, nodes: null, lvl: 0 };
+  const hour = { last: -1, t: 0 };
+  function soundInit() {
+    const A = typeof Audio_ !== 'undefined' ? Audio_ : null; if (!A || !A.ctx || !A.master || snd.nodes) return;
+    const ctx = A.ctx, out = ctx.createGain(); out.gain.value = 0; out.connect(A.master);
+    const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), ch = buf.getChannelData(0);
+    let s1 = 179; for (let i = 0; i < len; i++) { s1 = (s1 * 1664525 + 1013904223) >>> 0; ch[i] = (s1 / 4294967296) * 2 - 1; }
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const breath = ctx.createGain(); breath.gain.value = 0.5; breath.connect(out);
+    for (const [f, q, g] of [[70, 3, 0.9], [140, 4, 0.6], [290, 6, 0.32], [610, 8, 0.12]]) { const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; const gg = ctx.createGain(); gg.gain.value = g; src.connect(bp).connect(gg).connect(breath); }
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.07; const lg = ctx.createGain(); lg.gain.value = 0.22; lfo.connect(lg).connect(breath.gain); lfo.start();
+    const chord = ctx.createGain(); chord.gain.value = 0.05; chord.connect(out);
+    const hourG = ctx.createGain(); hourG.gain.value = 0; hourG.connect(out);
+    // the chord: many pipes a little apart, every octave from the giants down to the small ones
+    for (const f of [43.65, 65.4, 87.3, 98, 130.8, 146.8, 174.6, 196, 261.6, 293.7, 349.2, 392, 523.3]) for (const dt of [-0.3, 0.27]) { const o = ctx.createOscillator(); o.type = f < 100 ? 'sine' : 'triangle'; o.frequency.value = f * (1 + dt / 100); const g = ctx.createGain(); g.gain.value = 0.18 / Math.sqrt(f / 40); o.connect(g); g.connect(chord); const g2 = ctx.createGain(); g2.gain.value = 0.5 / Math.sqrt(f / 40); o.connect(g2).connect(hourG); o.start(); }
+    src.start();
+    snd.nodes = { out, chord, hourG, ctx };
+  }
+  function soundTick() {
+    const ours = hasG() && G.map && (isOurs(G.mapId) || G.mapId === RECV) && G.state !== 'title';
+    if (ours) soundInit();
+    if (!snd.nodes) return;
+    const want = !ours ? 0 : G.mapId === CITY ? 0.55 : G.mapId === ROAD ? 0.3 : 0.16;
+    if (Math.abs(want - snd.lvl) > 0.01) { snd.lvl = want; try { snd.nodes.out.gain.setTargetAtTime(want, snd.nodes.ctx.currentTime, 1.2); } catch (e) { /* none */ } }
+    if (!ours) return;
+    const h = Math.floor(G.tod * 24);
+    if (hour.last >= 0 && h !== hour.last) {
+      const t = snd.nodes.ctx.currentTime, g = snd.nodes.hourG.gain;
+      try { g.cancelScheduledValues(t); g.setValueAtTime(0, t); g.linearRampToValueAtTime(G.mapId === CITY ? 1 : 0.6, t + 1.2); g.setValueAtTime(G.mapId === CITY ? 1 : 0.6, t + 4); g.linearRampToValueAtTime(0, t + 7.5); } catch (e) { /* none */ }
+      msg(L.hourMsg, 'voice', 7000); hour.t = 4;
+      if (G.mapId === CITY) setTimeout(() => { try { msg(L.hourSquare, '', 5000); } catch (e) { /* none */ } }, 1500);
+    }
+    hour.last = h;
+  }
+
   // ================================================================================================ THE CLASSIC VIEW
   // Every pipe in front of the eye is cast as an analytic cylinder, column by column, against the frame's own depth. A vertical
   // cylinder's light is one value down a column, so a column of a pipe is one shade and one strip of bands.
   const cpuStats = { ms: 0, px: 0, pipes: 0 };
+  const CPU = { order: null, dist: null, covT: new Int16Array(0), covB: new Int16Array(0) };
   function cpuHook(F) {
     if (!on() || !F || !F.map || !F.fb || !F.outdoor) return;
     const id = F.map.id; if (id !== CITY && id !== ROAD) return;
@@ -1197,10 +1497,17 @@ void main() {
     const fr = F.fogR, fg = F.fogG, fbB = F.fogB;
     const fz = FOG[id], D0 = fz[0], K = fz[1], simple = plain();
     let px = 0, np = 0;
-    for (let i = 0; i < P.pipes.length; i++) {
-      const p = P.pipes[i];
+    // near pipes first; per column, the rows a nearer pipe's body already covers are skipped (they would fail the depth test)
+    const N = P.pipes.length; if (!CPU.order || CPU.order.length !== N) { CPU.order = new Int32Array(N); CPU.dist = new Float32Array(N); }
+    if (CPU.covT.length !== w) { CPU.covT = new Int16Array(w); CPU.covB = new Int16Array(w); }
+    const covT = CPU.covT, covB = CPU.covB; covT.fill(32767); covB.fill(-1);
+    let nv = 0; const fogFar = (1 / fogMul - D0) / K + D0;
+    for (let i = 0; i < N; i++) { const p = P.pipes[i], sx = p.x + off.x - cam.x, sy = p.y + off.y - cam.y, ty = invDet * (-planeY * sx + planeX * sy); if (ty < p.r + 0.1 || ty > fogFar) continue; CPU.dist[i] = ty; CPU.order[nv++] = i; }
+    const ord = CPU.order.subarray(0, nv); ord.sort((a, b) => CPU.dist[a] - CPU.dist[b]);
+    for (let oi = 0; oi < nv; oi++) {
+      const p = P.pipes[ord[oi]];
       const cxw = p.x + off.x, cyw = p.y + off.y, sx = cxw - cam.x, sy = cyw - cam.y;
-      const trY = invDet * (-planeY * sx + planeX * sy); if (trY < p.r + 0.1) continue;
+      const trY = CPU.dist[ord[oi]];
       const trX = invDet * (dirY * sx - dirX * sy);
       const scx = (w / 2) * (1 + trX / trY), hw = (w / 2) * (p.r * 1.12 + 0.3) / (pl * trY);
       let xs = Math.floor(scx - hw), xe = Math.ceil(scx + hw); if (xe < 0 || xs >= w) continue;
@@ -1211,7 +1518,7 @@ void main() {
       np++;
       const ox = cam.x - cxw, oy = cam.y - cyw, cc = ox * ox + oy * oy - p.r * p.r;
       const capH = p.open ? 0.3 * p.r : 0.55 * p.r, zc = p.z1 - capH, foot = Math.min(1.3 * p.r, (p.z1 - p.z0) * 0.15);
-      const zm1 = zc - 0.7 * p.r, zm0 = zm1 - 1.25 * p.r, mw = 0.17 * p.r, bh = 7.3;
+      const zm1 = zc - 0.7 * p.r, zm0 = zm1 - 1.7 * p.r, mw = 0.24 * p.r, bh = 7.3;
       const alb = 120 * (0.88 + 0.22 * p.seed);
       for (let x = xs; x <= xe; x++) {
         const camX = 2 * (x + 0.5) / w - 1, rdx = dirX + planeX * camX, rdy = dirY + planeY * camX;
@@ -1227,25 +1534,34 @@ void main() {
         const dc = t < D0 ? t : D0 + (t - D0) * K;
         let f = 1 - dc * fogMul; if (f < 0.04) f = 0.04;
         const yA = Math.max(0, Math.floor(horizon + (h / t) * (cam.z - p.z1))), yB = Math.min(h - 1, Math.ceil(horizon + (h / t) * (cam.z - p.z0)));
-        let o = yA * w + x;
+        const ct = covT[x], cb = covB[x];
+        if (ct <= yA && cb >= yB) continue;
+        // this column's colours, worked out once: body, band, mouth, lip, cap, foot (lit and hazed)
+        const col = (v) => { const c = v * sh, r = (c * 0.96 * f + fr * (1 - f)) * light, g = (c * 0.99 * f + fg * (1 - f)) * light, bl = (c * 1.05 * f + fbB * (1 - f)) * light; return ((255 << 24) | ((bl > 255 ? 255 : bl | 0) << 16) | ((g > 255 ? 255 : g | 0) << 8) | (r > 255 ? 255 : r | 0)) >>> 0; };
         const back = Math.abs(Math.abs(ang) - Math.PI) * p.r < 0.05;
+        const cBody = col(back ? alb * 0.75 : alb), cBand = col(alb * 0.7), cCap = col(p.open ? alb * 1.05 : 76), cFoot = col(alb * 0.86);
+        const inMouth = u < mw, inLip = u < mw * 1.25, cMouth = inMouth ? (((255 << 24) | (Math.round(fbB * (1 - f) * light) << 16) | (Math.round(fg * (1 - f) * light) << 8) | Math.round(fr * (1 - f) * light)) >>> 0) : 0, cLip = inLip ? col(alb * 1.25) : 0;
+        const detail = !simple && t < 140;
+        const k = t / h;
+        let o = yA * w + x;
+        const yFoot = Math.min(yB, Math.floor(horizon + (h / t) * (cam.z - p.z0 - foot)));
         for (let y = yA; y <= yB; y++, o += w) {
+          if (y >= ct && y <= cb) { const sk = cb - y; y += sk; o += sk * w; continue; }
           if (t >= dbuf[o]) continue;
-          const z = cam.z - (y - horizon) * t / h;
-          let v = alb, k = sh;
-          if (z < p.z0 + foot) { const rz = p.r * (0.7 + 0.3 * (z - p.z0) / foot); if (lat > rz) continue; v *= 0.86; }
-          else if (z > zc) { v = p.open ? v * 1.05 : 76; }
-          else if (!simple) {
-            const bd = Math.abs(((z - p.z0) / bh) % 1 - 0.5) * bh;
-            if (bd > bh * 0.5 - 0.09) v *= 0.7;
-            if (u < mw && z > zm0 && z < zm1) { v = 7; k = 1; }
-            else if (u < mw * 1.25 && z >= zm1 && z < zm1 + 1.2 * p.r) v *= 1.25;
-            if (back) v *= 0.75;
-          }
-          const c = v * k, r = (c * 0.96 * f + fr * (1 - f)) * light, g = (c * 0.99 * f + fg * (1 - f)) * light, bl = (c * 1.05 * f + fbB * (1 - f)) * light;
-          fb[o] = ((255 << 24) | ((bl > 255 ? 255 : bl | 0) << 16) | ((g > 255 ? 255 : g | 0) << 8) | (r > 255 ? 255 : r | 0)) >>> 0;
-          dbuf[o] = t; mbuf[o] = 4; px++;
+          const z = cam.z - (y - horizon) * k;
+          let c;
+          if (z < p.z0 + foot) { const rz = p.r * (0.7 + 0.3 * (z - p.z0) / foot); if (lat > rz) continue; c = cFoot; }
+          else if (z > zc) c = cCap;
+          else if (detail) {
+            if (inMouth && z > zm0 && z < zm1) c = cMouth;
+            else if (inLip && z >= zm1 && z < zm1 + 1.2 * p.r) c = cLip;
+            else { const q = (z - p.z0) / bh; c = Math.abs(q - Math.floor(q) - 0.5) * bh > bh * 0.5 - 0.09 ? cBand : cBody; }
+          } else c = cBody;
+          fb[o] = c; dbuf[o] = t; mbuf[o] = 4; px++;
         }
+        // the body's rows (not the narrowing foot) now cover this column
+        const bT = yA, bB = yFoot;
+        if (bB >= bT) { if (covB[x] < 0) { covT[x] = bT; covB[x] = bB; } else if (bT <= covB[x] + 1 && bB >= covT[x] - 1) { covT[x] = Math.min(covT[x], bT); covB[x] = Math.max(covB[x], bB); } else if (bB - bT > covB[x] - covT[x]) { covT[x] = bT; covB[x] = bB; } }
       }
     }
     cpuStats.ms = now() - t0; cpuStats.px = px; cpuStats.pipes = np;
@@ -1258,21 +1574,22 @@ void main() {
     G.maps[CITY] = buildCity();
     G.maps[ROAD] = buildRoad();
     G.maps[CHAPEL] = buildChapel();
+    G.maps[RECV] = buildRecv();
   }
   // which panel of the glass is over the crosshair (the Chapel's own frame), or null
   function glassAt() {
     if (!hasG() || G.mapId !== CHAPEL) return null;
     const c = Engine.cam, ang = (typeof R3D !== 'undefined' && R3D.camera && R3D.mode && R3D.mode() !== 'off') ? R3D.camera.angle() : Math.atan((c.pitch || 0) / 242.42);
-    if (ang < 0.35) return null;
+    if (ang < 0.3) return null;
     const s = [Math.cos(c.dir) * Math.cos(ang), Math.sin(c.dir) * Math.cos(ang), Math.sin(ang)], p = [c.x, c.y, c.z];
-    const kA = CRISE / CXM; let best = 1e9, side = 0;
-    { const dA = s[2] - kA * s[0]; if (Math.abs(dA) > 1e-4) { const t = (CZT + kA * p[0] - p[2]) / dA; if (t > 0 && p[0] + s[0] * t <= CXM) { best = t; side = 0; } } }
-    { const dB = s[2] + kA * s[0]; if (Math.abs(dB) > 1e-4) { const t = (CZT + kA * (CW - p[0]) - p[2]) / dB; if (t > 0 && p[0] + s[0] * t >= CXM && t < best) { best = t; side = 1; } } }
-    if (best > 1e8) return null;
-    const hx = p[0] + s[0] * best, hy = p[1] + s[1] * best, hz = p[2] + s[2] * best;
-    if (hy < 1 || hy > CH - 1) return null;
-    const v = Math.hypot(side ? CW - hx : hx, hz - CZT), bay = Math.floor((hy - BAY0) / 3.2);
-    if (bay < 0 || bay > 7 || v > 7.35) return { text: GLASS.upper };
+    let tB = 1e9, side = 0; const a = s[0] * s[0] + s[2] * s[2];
+    for (let k = 0; k < 2; k++) { const cx = k ? CW - VR : VR, ox = p[0] - cx, oz = p[2] - CZT, b = ox * s[0] + oz * s[2], cc = ox * ox + oz * oz - VR * VR, d = b * b - a * cc; if (d < 0) continue; const t = (-b + Math.sqrt(d)) / a; if (t > 0 && t < tB) { tB = t; side = k; } }
+    if (tB > 1e8) return null;
+    const hx = p[0] + s[0] * tB, hy = p[1] + s[1] * tB, hz = p[2] + s[2] * tB;
+    if (hy < VY0 || hy > VY1) return hy > VY1 && hy < CH ? { text: GLASS.bar } : null;
+    if (hz < CZT) return null;
+    const v = side ? VR * Math.atan2(hz - CZT, hx - (CW - VR)) : VR * (Math.PI - Math.atan2(hz - CZT, hx - VR)), bay = Math.floor((hy - VY0) / BAYL);
+    if (bay < 0 || bay > 7 || v > 12.4 || v < 1.4) return { text: GLASS.upper };
     return { text: (side ? GLASS.east : GLASS.west)[bay], side, bay };
   }
   function glassLook() { const g = glassAt(); if (!g) return false; msg(g.text, '', 9000); return true; }
@@ -1281,14 +1598,21 @@ void main() {
     // the new clerk carries no blade [PROPOSED]
     if (G.player) { G.player.weapons = ['hands']; G.player.weapon = 0; }
     G.journal = []; G.tod = 8 / 24; G.noise = 1;
+    for (const k of Object.keys(G.flags)) if (/^p179/.test(k)) delete G.flags[k];
     buildMaps();
+    G.tod = 7.5 / 24; setf('p179', 1);
     loadMap(ROAD); G.state = 'play'; G.keys = {};
+    try { journal('main', L.j0); } catch (e) { /* none */ }
+    card(L.cardH, L.day + '<br><br>' + L.card, L.cardGo);
     try { if (typeof Weather !== 'undefined' && Weather.hold) Weather.hold('overcast'); } catch (e) { /* the engine's sky */ }
     return true;
   }
   // walking off the road's east end comes to the city's west edge, and back
-  function tick() {
-    if (!hasG() || !G.map || !isOurs(G.mapId) || G.state !== 'play') return;
+  function tick(dt) {
+    try { soundTick(); } catch (e) { warnOnce('sound', e); }
+    if (!hasG() || !G.map || !(isOurs(G.mapId) || G.mapId === RECV) || G.state !== 'play') return;
+    if (hour.t > 0) hour.t -= dt || 0.05; else tickWalkers();
+    onArea();
     const c = Engine.cam;
     if (G.mapId === ROAD && c.x > ROAD_W - 1.6) loadMap(CITY, { x: 2.2, y: clamp(c.y - OFF[ROAD].y, 2, MH - 3), dir: c.dir });
     else if (G.mapId === CITY && c.x < 1.4) loadMap(ROAD, { x: ROAD_W - 2.4, y: clamp(c.y + OFF[ROAD].y, 2, ROAD_H - 3), dir: c.dir });
@@ -1303,18 +1627,63 @@ void main() {
     ];
     for (const id of [CITY, ROAD]) if (!LANDMARKS[id]) LANDMARKS[id] = L;
   }
+  const OPT = { label: S('The Organum in 3D '), hint: S('the pipes, fronts, glass and coloured light of the Organum extra; off: its cells alone'), on: S('On'), off: S('Off') };
+  function optionsRow() {
+    if (typeof renderAccessibilityMenu !== 'function' || typeof document === 'undefined') return;
+    const _acc = renderAccessibilityMenu;
+    renderAccessibilityMenu = function () {
+      const r = _acc.apply(this, arguments);
+      try {
+        const grid = document.querySelector('#modal-panel .ctl-grid');
+        if (grid && !document.getElementById('gfx-organum179')) {
+          const label = document.createElement('span'); label.className = 'gfx-label'; label.appendChild(document.createTextNode(OPT.label));
+          const sm = document.createElement('small'); sm.className = 'muted'; sm.textContent = OPT.hint; label.appendChild(sm);
+          const b = document.createElement('button'); b.className = 'dfbtn small'; b.id = 'gfx-organum179'; b.type = 'button'; b.setAttribute('aria-label', OPT.label.trim());
+          const sync = () => { b.textContent = on() ? OPT.on : OPT.off; b.setAttribute('aria-pressed', on() ? 'true' : 'false'); };
+          b.onclick = () => { GFX[FLAG] = !on(); if (typeof GFX.changed === 'function') GFX.changed(); sync(); };
+          sync(); grid.appendChild(label); grid.appendChild(b);
+        }
+      } catch (e) { /* the menu opens without the row */ }
+      return r;
+    };
+  }
   function wire() {
-    landmarks();
+    landmarks(); optionsRow();
     if (typeof R3D !== 'undefined' && R3D.addPass) { try { R3D.addPass(pass); R3D.addPass(lightPass); } catch (e) { warnOnce('pass', e); } }
     // in the Chapel, Use while looking up at the glass reads the panel over you
     if (typeof interact === 'function') {
       const _i = interact;
-      interact = function () { try { if (glassLook()) return; } catch (e) { warnOnce('glass look', e); } return _i.apply(this, arguments); };
+      interact = function () {
+        try {
+          if (hasG() && G.map && (isOurs(G.mapId) || G.mapId === RECV)) {
+            if (glassLook()) return;
+            const e = Engine.pick(G.ents, typeof USE_RANGE !== 'undefined' ? USE_RANGE : 1.6);
+            if (e && e._p179 && USE[e.use]) { USE[e.use](e); return; }
+            const w = Engine.pickWall(2.0);
+            if (w && w.cell && w.cell.p179 === 'office') { officeDoor(); return; }
+          }
+        } catch (e) { warnOnce('use', e); }
+        return _i.apply(this, arguments);
+      };
     }
     if (typeof Engine !== 'undefined' && Engine.addPostHook) Engine.addPostHook((F) => { try { cpuHook(F); } catch (e) { warnOnce('cpu', e); } }, -9.4);
+    if (typeof loadMap === 'function') {
+      const _l = loadMap;
+      loadMap = function (id) {
+        const r = _l.apply(this, arguments);
+        try {
+          if (hasG() && G.map && (isOurs(id) || id === RECV)) {
+            paintPeople(); dropAll(G.map); WALK.length = 0;
+            if (id === CITY) stageCity(G.map); else if (id === ROAD) stageRoad(G.map); else if (id === CHAPEL) { stageChapel(G.map); if (!fl('p179ch')) { setf('p179ch', 1); msg(GLASS.enter, '', 8000); } } else if (id === RECV) { stageRecv(G.map); if (!fl('p179r')) { setf('p179r', 1); msg(L.recvIn, '', 11000); } }
+            tickWalkers();
+          }
+        } catch (e) { warnOnce('stage', e); }
+        return r;
+      };
+    }
     if (typeof update === 'function') {
       const _u = update;
-      update = function () { const r = _u.apply(this, arguments); try { tick(); } catch (e) { warnOnce('tick', e); } return r; };
+      update = function (dt) { const r = _u.apply(this, arguments); try { tick(dt); } catch (e) { warnOnce('tick', e); } return r; };
     }
     try { if (typeof EXTRAS17 !== 'undefined' && EXTRAS17.register) EXTRAS17.register({ id: ID, title: TX.title, tag: TX.tag, blurb: TX.blurb, start }); } catch (e) { warnOnce('register', e); }
   }
@@ -1325,6 +1694,6 @@ void main() {
     if (!G.maps[CITY]) buildMaps();
     loadMap(id, { x, y, dir: dir || 0 });
   }
-  return { glassAt, sunDir, sunAmt, LGL, GLASS, paintGlass, FOG, LOOK, ID, CITY, ROAD, CHAPEL, TX, TEXTS, plan, buildCity, buildRoad, buildMaps, goto, pass, GLS, cpuStats, OFF, start, tierFt, radiusOf, C: { CX, CY, RC, SQ, PRE, CHAP, CLOSE, PLAZA, HALLR, RING } };
+  return { L, stage, objective, WALK, snd, hour, RECV, glassAt, sunDir, sunAmt, LGL, GLASS, paintGlass, FOG, LOOK, ID, CITY, ROAD, CHAPEL, TX, TEXTS, plan, buildCity, buildRoad, buildMaps, goto, pass, GLS, cpuStats, OFF, start, tierFt, radiusOf, C: { CX, CY, RC, SQ, PRE, CHAP, CLOSE, PLAZA, HALLR, RING } };
 })();
 if (typeof window !== 'undefined') window.ORGANUM179 = ORGANUM179;
