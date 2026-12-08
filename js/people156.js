@@ -55,7 +55,7 @@ const PEOPLE156 = (function () {
       S('"—don\'t sing. Whatever you do, out here, don\'t sing. Not even to the little ones—"'),
       S('"—we threw everything we could over the side, and she still went down sixty feet before she held—"'),
       S('"—Rooke was still pulling people off the lane when the line came down. I never saw him after—"'),
-      S('"—my sister went down the Greenroot road in the spring. If she walked, she\'s in that queue. Was—"'),
+      S('"—my sister was out on the Greenroot road when the green came. Four days on foot to anywhere, if she walked—"'),
       S('"—the Captain says an Office cutter. Inside the hour, he says. He said that four hours ago—"'),
     ],
     // the camp at night: a few awake, keeping their voices down

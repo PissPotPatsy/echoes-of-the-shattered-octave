@@ -209,11 +209,17 @@ const PEOPLE148 = (function () {
       S('"—two this morning, and a pigeon. That\'s a pot for three days—"'),
       S('"—still, now. A hare hears you think—"'),
     ],
+    // at sea (the Cay, the harbour) and in fresh water (the Flume, the ponds, the drowned quarter): not the same fish
+    // and not the same bells (Phase 158, the story in order: the grave-bells are the Cay's)
     fish: [
       S('"—nothing bites while the grave-bells are going. Wait for the wind to drop—"'),
-      S('"—eels, down from the Flume. They ran late this year. Everything runs late this year—"'),
       S('"—a line, a hook, and the patience of the dead. I\'ve two of the three—"'),
       S('"—gurnard if the tide\'s kind, crab if it isn\'t—"'),
+    ],
+    fishFresh: [
+      S('"—eels, down from the Flume. They ran late this year. Everything runs late this year—"'),
+      S('"—a line, a hook, and the patience of the dead. I\'ve two of the three—"'),
+      S('"—roach, and a perch with ideas above its station. The water\'s tired, like everything—"'),
     ],
     relief: [
       S('"—ninety days. I counted every one of them on the slate, and I\'ll count the next ninety—"'),
@@ -1061,14 +1067,14 @@ const PEOPLE148 = (function () {
   const EXTRA = {};
   function lineFor(e) {
     if (e && e._p148 && EXTRA[e._p148.set]) return EXTRA[e._p148.set](e, night());
-    const p = e._p148, set = ['wall', 'halls', 'redoubt', 'tavern', 'tiers', 'chains', 'scav', 'combe', 'bellwether', 'cay', 'carer', 'road', 'flume', 'drove', 'hunt', 'fish', 'relief'].includes(p.set) ? p.set : p.set === 'fortyfour' ? 'fortyfour' : 'say';
+    const p = e._p148, set = ['wall', 'halls', 'redoubt', 'tavern', 'tiers', 'chains', 'scav', 'combe', 'bellwether', 'cay', 'carer', 'road', 'flume', 'drove', 'hunt', 'fish', 'fishFresh', 'relief'].includes(p.set) ? p.set : p.set === 'fortyfour' ? 'fortyfour' : 'say';
     if (set === 'fortyfour') return TX.fortyFour + ' ' + TX.tail2;
     if (p.set === 'hold') return TX.hold;
     if (p.set === 'home') { const n = turn.home = ((turn.home == null ? p.k : turn.home) + 1) % TX.home.length; return TX.home[n]; }
     // the Tiers do not speak at night; by day they whisper, and the chain-crews and scavengers keep to their own talk
     // on the long roads at night they are at the small fire, asleep or keeping watch, and nobody talks
     if ((set === 'road' || set === 'flume' || set === 'drove') && night()) return TX.roadNight[(p.k + (turn.rn = (turn.rn || 0) + 1)) % TX.roadNight.length];
-    if (set === 'tiers' || set === 'chains' || set === 'scav' || set === 'combe' || set === 'bellwether' || set === 'cay' || set === 'carer' || set === 'road' || set === 'flume' || set === 'drove' || set === 'hunt' || set === 'fish' || set === 'relief') {
+    if (set === 'tiers' || set === 'chains' || set === 'scav' || set === 'combe' || set === 'bellwether' || set === 'cay' || set === 'carer' || set === 'road' || set === 'flume' || set === 'drove' || set === 'hunt' || set === 'fish' || set === 'fishFresh' || set === 'relief') {
       const pool = set === 'tiers' && night() ? TX.tiersNight : TX[set];
       const n = turn[set + night()] = ((turn[set + night()] == null ? Math.floor(hash(p.k, 1, 3) * pool.length) : turn[set + night()]) + 1) % pool.length;
       return pool[n] + (set === 'tiers' && night() ? '' : ' ' + [TX.tail0, TX.tail1, TX.tail2][(p.k + n) % 3]);

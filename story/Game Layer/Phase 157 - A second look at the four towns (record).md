@@ -67,7 +67,7 @@ Both the Boar's evening and the lamplighters go when Oakhaven's people go, after
 - The crowds' switch in Options turns them off.
 - Built maps are untouched.
 
-## 3. New lines (all [PROPOSED])
+## 3. New lines (approved 8 Dec)
 
 The Boar, each followed by "They drink the way Oakhaven drinks: as if it were a prayer.":
 - "—the quarry's bleeding green again. Two years and it hasn't stopped—"
@@ -118,7 +118,7 @@ Every line has its French, in the game's established words: le Sanglier & Tympan
 
 ## 4. For the owner
 
-These are **[PROPOSED]**:
+**Approved 8 Dec** ("keep everything lore accurate but I accept the proposals"; `story/Game Layer/Rulings of 8 Dec 2026.md`). These were proposed:
 - who sits where in the Boar;
 - the lamplighters' rounds and hours;
 - the people on the Mole, in the Yard and on the Stair, and the two pairs at night;
