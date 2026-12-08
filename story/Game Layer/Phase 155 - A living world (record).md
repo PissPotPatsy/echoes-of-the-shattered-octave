@@ -7,7 +7,7 @@ Asked three questions, he answered:
 - **What the hunters take:** "Small game only (Recommended)". Hares, rabbits, pigeons.
 - **Which journeys:** all four offered. Wethercombe to Oakhaven; Oakhaven and its roads; the Tiers to the White Mile; the Wall to Redoubt Zero.
 
-Module: `js/life155.js` (LIFE155). New lines in `js/people148.js`, with French in `tools/i18n/p148-people.tsv`. Test: `test/life155.test.js` (17 checks). Pictures: `screenshots/p155/`.
+Module: `js/life155.js` (LIFE155). New lines in `js/people148.js`, with French in `tools/i18n/p148-people.tsv`. Test: `test/life155.test.js` (18 checks). Pictures: `screenshots/p155/`.
 
 ## 1. What the lore says
 
@@ -27,10 +27,10 @@ Module: `js/life155.js` (LIFE155). New lines in `js/people148.js`, with French i
 - They are seen walking each stretch of road at a walking pace (80 cells a game hour).
 - They spend a few hours at the far end, then walk back.
 - Where a place has no road drawn through it (a town's streets, the clearing, the Downs), they pass through unseen.
-- Each place's travellers take turns: one day in three, or one in two. Over twelve days the test never finds more than two groups of one place away at the same time.
+- Each place's travellers take turns. As first built, one group set out every two or three days; after the ruling of 8 Dec (section 4) it is a group or two each day, and over twelve days the test never finds more than five groups of one place away at the same time.
 - The place's own people (Phases 148 to 152) never leave.
 
-The journeys:
+The journeys as first built (section 4 has how often they go now):
 
 | From | To | Way | Who | How often |
 |---|---|---|---|---|
