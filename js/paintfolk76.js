@@ -100,14 +100,23 @@ const PAINTFOLK = (() => {
     for (let X = 0; X < W; X++) { const fx = (X + 0.5) / K - 0.5, x0 = Math.floor(fx); colX0[X] = x0; colW[X] = cr(fx - x0); }
     const solid = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) solid[i] = pm[i * 4 + 3] ? 1 : 0;
     const rowAny = new Uint8Array(w);                              // for this row of the enlargement: is any of its four source rows solid at x
+    // (8 Dec 2026, the optimisation: the sixteen-tap sum done as two passes, four across each source row once, then
+    // four down: eight multiplies a pixel where there were thirty-two, the same weights. Enlarging is what a place's
+    // arrival waits on while its people are rigged.)
+    const hz = new Float64Array(h * W * 4);
+    for (let yy = 0; yy < h; yy++) for (let X = 0; X < W; X++) {
+      const x0 = colX0[X], wx = colW[X]; let r = 0, g = 0, b = 0, a = 0;
+      for (let i = 0; i < 4; i++) { const k = (yy * w + min(w - 1, max(0, x0 - 1 + i))) * 4, wt = wx[i]; if (!pm[k + 3]) continue; r += pm[k] * wt; g += pm[k + 1] * wt; b += pm[k + 2] * wt; a += wt; }
+      const o = (yy * W + X) * 4; hz[o] = r; hz[o + 1] = g; hz[o + 2] = b; hz[o + 3] = a;
+    }
     for (let Y = 0; Y < H; Y++) {
       const fy = (Y + 0.5) / K - 0.5, y0 = Math.floor(fy), wy = cr(fy - y0);
       rowAny.fill(0); for (let j = 0; j < 4; j++) { const yy = min(h - 1, max(0, y0 - 1 + j)) * w; for (let x = 0; x < w; x++) if (solid[yy + x]) rowAny[x] = 1; }
       for (let X = 0; X < W; X++) {
-        const x0 = colX0[X], wx = colW[X];
+        const x0 = colX0[X];
         if (!(rowAny[min(w - 1, max(0, x0 - 1))] | rowAny[min(w - 1, max(0, x0))] | rowAny[min(w - 1, max(0, x0 + 1))] | rowAny[min(w - 1, max(0, x0 + 2))])) continue;
         let r = 0, g = 0, b = 0, a = 0;
-        for (let j = 0; j < 4; j++) { const yy = min(h - 1, max(0, y0 - 1 + j)); for (let i = 0; i < 4; i++) { const xx = min(w - 1, max(0, x0 - 1 + i)), k = (yy * w + xx) * 4, wt = wy[j] * wx[i]; r += pm[k] * wt; g += pm[k + 1] * wt; b += pm[k + 2] * wt; a += pm[k + 3] * wt; } }
+        for (let j = 0; j < 4; j++) { const k = (min(h - 1, max(0, y0 - 1 + j)) * W + X) * 4, wt = wy[j]; r += hz[k] * wt; g += hz[k + 1] * wt; b += hz[k + 2] * wt; a += hz[k + 3] * wt; }
         const o = Y * W + X, near = src[min(h - 1, (Y / K) | 0) * w + min(w - 1, (X / K) | 0)];
         if (a >= 0.5) { al[o] = 1; if (a > 0.9) { up[o * 3] = r / a; up[o * 3 + 1] = g / a; up[o * 3 + 2] = b / a; } else if (A_(near) >= 128) { up[o * 3] = R_(near); up[o * 3 + 1] = G_(near); up[o * 3 + 2] = B_(near); } else { up[o * 3] = r / a; up[o * 3 + 1] = g / a; up[o * 3 + 2] = b / a; } }
       }
