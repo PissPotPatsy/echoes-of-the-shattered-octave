@@ -102,6 +102,18 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
 | ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
 
+**Rooms lived in (Phase 160, 8 December 2026).** Twenty-five rooms of the Reach before the Rite now have their own structure:
+- the ceiling is at the room's own height, held up by beams, joists or rafters (the Boar's "low black beams", the Greenhall's carved tie-beams and posts);
+- the hearths are stone from the floor to the ceiling, with a real fire, and the chimney outside stands on the roof over them;
+- the furniture is in 3D: tables (felt at the Boar), benches, settles, stools, chairs, beds and shelves full of books, jars and loaves.
+
+People sit at them with legs of their own, and come and go through the day. At the Boar they fetch their tankard at the bar and carry it to a seat; at a Wethercombe supper they take their bowl from the pot; in the reading rooms they take a book from the shelf. Their empties stay after them. Wethercombe's beds have sleepers at night.
+
+| | |
+|---|---|
+| ![The Boar in the evening](screenshots/p160/160-tavern3.jpg) | ![The Boar's hearth](screenshots/p160/160-hearth.jpg) |
+| ![Sitting on the Greenhall's bench](screenshots/p160/160-bench2.jpg) | ![The Cobleys at supper](screenshots/p160/160-cottage.jpg) |
+
 **Interiors at work, Oakhaven (Phase 159, 8 December 2026).** The first part of the interiors work. The Greenhall gets the Synod's and the Consortium's banners, two Legionnaires at its door and petitioners waiting. Tull the baker is at his oven beside his wife, two hands work the tannery's pumps, a patient waits at Rooke's surgery, and a customer is at the chandler's. Orla Hale's and Lyra's houses and the Boar get the things the book gives them. All of it is gone after the Greening.
 
 | | |
