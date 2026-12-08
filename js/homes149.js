@@ -78,13 +78,12 @@ const HOMES149 = (function () {
     deco('p16f_lamp', 9.6, 1.6, TX.lamp, { solid: false, radius: 0.05, glow: 0.3, lightCol: [150, 104, 60], scale: 0.7 });
     deco('p31_window', 4.4, 1.3, TX.window, { solid: false, radius: 0.05 }); deco('p31_window', 10.6, 4.6, TX.window, { solid: false, radius: 0.05 });
     // the sleeping room: the hammocks across it, the cradle on its hook
-    for (const [x, y] of [[6.0, 8.4], [9.0, 8.4], [6.0, 10.6]]) deco('p149_hammock1', x, y, TX.hammock, { radius: 0.5, yOff: -0.35 });
+    for (const [x, y] of [[6.0, 8.4], [9.0, 8.4], [6.0, 10.6]]) deco('p149_hammock1', x, y, TX.hammock, { radius: 0.5, yOff: -0.2 });
     deco('p92_cradle', 9.4, 10.6, TX.cradle, { radius: 0.4, scale: 0.42 });
-    deco('p16f_lamp', 4.5, 11.4, TX.lamp, { solid: false, radius: 0.05, glow: 0.18, lightCol: [140, 96, 56], scale: 0.6 });
+    deco('p16f_lamp', 4.5, 11.4, TX.lamp, { solid: false, radius: 0.05, glow: 0.3, lightCol: [160, 112, 64], scale: 0.6 });
     // the workroom: the frame with a length of black cloth on it, the bolts, a stool
-    deco('loom', 13.8, 2.4, TX.loom, { radius: 0.6 });
+    deco('p12_table', 14.0, 1.9, TX.loom, { radius: 0.5, scale: 0.8 });
     deco('p_crate', 15.3, 1.6, TX.bolts, { radius: 0.4 }); deco('p_crate', 15.3, 4.5, TX.bolts, { radius: 0.4 });
-    deco('p85_stool', 13.0, 3.8, TX.bench, { radius: 0.3 });
     deco('p16f_lamp', 12.4, 1.5, TX.lamp, { solid: false, radius: 0.05, glow: 0.28, lightCol: [150, 104, 60], scale: 0.7 });
     // the hatch-room: the chest of black cloths, and the hatch with the ladder down
     deco('chest', 15.2, 10.6, TX.chest, { radius: 0.4 });

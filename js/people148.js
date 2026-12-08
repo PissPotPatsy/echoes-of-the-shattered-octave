@@ -48,6 +48,9 @@ const PEOPLE148 = (function () {
     hammock: S('A hammock slung under the walkway, and in it, rolled in black blankets, somebody asleep. A row of them, like bats.'),
     hammockEmpty: S('A hammock slung under the walkway, empty. Whoever sleeps in it is up and about in the dark.'),
     hushlamp: S('A hush-lamp on a hook, with a reed-whistle in its chimney, so the walkway is never entirely silent.'),
+    crack: S('A shutter, open a crack. Behind it, a lamp turned down to a slit.'),
+    crewLamp: S('The crew\'s lamp, hung low on a length of chain.'),
+    crackFace: S('A shutter, open a crack, and an eye at the crack, watching you go by. It does not blink first.'),
     greet: S('"—keep talking, friend, it all counts—"'),
     // what they say after the line (they do not stop)
     tail0: S('They do not stop for you.'), tail1: S('The other one nods at you without stopping: keep talking.'), tail2: S('Neither of them looks round.'),
@@ -205,10 +208,12 @@ const PEOPLE148 = (function () {
   function paintSol() {
     if (paintedSol) return true;
     if (typeof Engine === 'undefined' || !Engine.addSprite || typeof document === 'undefined') return false;
-    const add = (name, w, h, hs, fn) => {
+    const add = (name, w, h, hs, fn, glowTest) => {
       if (Engine.sprites[name]) return;
       const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); fn(x);
-      Engine.addSprite(name, { w, h, hs, cx: 0.5, dy: 0, data: new Uint32Array(x.getImageData(0, 0, w, h).data.buffer.slice(0)) });
+      const px = x.getImageData(0, 0, w, h).data;
+      Engine.addSprite(name, { w, h, hs, cx: 0.5, dy: 0, data: new Uint32Array(px.buffer.slice(0)) });
+      if (glowTest && Engine.setEmissive) { const mask = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) mask[i] = glowTest(px[i * 4], px[i * 4 + 1], px[i * 4 + 2], px[i * 4 + 3]) ? 1 : 0; Engine.setEmissive(name, mask); }
     };
     const folk = (x, o) => {
       const cx = 32, top = o.top || 0, sc = o.small ? 0.7 : 1, Y = (v) => top + v * sc, X = (v) => cx + v * sc;
@@ -226,7 +231,14 @@ const PEOPLE148 = (function () {
       fill(x, '#0a0808', X(-14), Y(152), 10 * sc, 6 * sc); fill(x, '#0a0808', X(4), Y(152), 10 * sc, 6 * sc);
       if (o.fn) o.fn(x, cx);
     };
-    const F = (name, o, h) => add(name, 64, h || 160, undefined, (x) => folk(x, o));
+    const F = (name, o, h, glow) => add(name, 64, h || 160, undefined, (x) => folk(x, o), glow);
+    // a black lantern shuttered to a slit, carried low (the harbourmaster's, Book Two ch. 9) (not lit as a light: the moving
+    // paintings' rig carries an emissive mask onto the wrong parts of a figure)
+    const slit = (x, cx) => { fill(x, '#141416', cx + 12, 112, 10, 15); fill(x, '#1e1e22', cx + 13, 110, 8, 2); fill(x, '#ffcc70', cx + 16, 115, 2, 8); };
+    const slitGlow = (r, g, b, a) => a > 200 && r > 240 && g > 190 && b < 140;
+    F('p149_slit1', { coat: '#18171c', hood: '#0d0c11', trim: '#2a2830', skin: '#dccfc4', fn: slit });
+    F('p149_slit2', { coat: '#1e1b21', hood: '#110f15', trim: '#3a2e30', skin: '#e0d4ca', shawl: '#2c242a', wound: true, fn: slit });
+    void slitGlow;
     F('p149_u1', { coat: '#17161b', hood: '#0d0c11', trim: '#2a2830', skin: '#dccfc4' });
     F('p149_u2', { coat: '#1d1a21', hood: '#110f15', trim: '#3a2e30', skin: '#e4d8ce', shawl: '#2c242a', wound: true });
     F('p149_u3', { coat: '#201e1a', hood: '#13110f', trim: '#3a342a', skin: '#cbbba9', belt: '#5a4a34' });
@@ -255,6 +267,11 @@ const PEOPLE148 = (function () {
     add('p149_hammock1', 96, 52, 0.5, (x) => hammock(x, 1));
     add('p149_hammock2', 96, 52, 0.5, (x) => hammock(x, 2));
     add('p149_hammock0', 96, 52, 0.5, (x) => hammock(x, 0));
+    // a shutter open a crack, a lamp turned down to a slit behind it; and one with somebody's eye at the crack
+    const crack = (x, face) => { fill(x, '#0c0b0e', 0, 0, 14, 44); fill(x, '#ffc468', 6, 6, 2, 32); fill(x, '#ffd890', 6, 14, 2, 12); if (face) { fill(x, '#e4d6c8', 5, 16, 4, 8); fill(x, '#141012', 6, 18, 2, 2); } };
+    const crackGlow = (r, g, b, a) => a > 200 && r > 240 && g > 180;
+    add('p149_crack', 14, 44, 0.42, (x) => crack(x, false), crackGlow);
+    add('p149_crackface', 14, 44, 0.42, (x) => crack(x, true), crackGlow);
     paintedSol = true;
     return true;
   }
@@ -273,12 +290,15 @@ const PEOPLE148 = (function () {
   // ---------------------------------------------------------------- the dressing kit
   // Every person is appended after the map's baseCount and transient. spec: { id, sprite, x, y, facing, walk?, set? }
   // walk: { pts: [[x, y], ...] (a path walked there and back), off: side-step for a pair, speed, t0 } (not solid)
-  function kit(m) {
+  function kit(m, opt) {
+    const avoidLamps = !!(opt && opt.avoidLamps), L = (opt && opt.look) || look, okCell = (opt && opt.okCell) || (() => true);
     const out = [];
     const people = () => m.entities.filter((e) => e && e.kind === 'npc');
     const solidNear = (x, y, r) => m.entities.some((e) => e && e.solid && !e.hidden && e.kind !== 'item' && Math.hypot(e.x - x, e.y - y) < r + (e.radius || 0.35));
     const blocked = (x, y) => { try { return m.isBlocked(x | 0, y | 0); } catch (e) { return true; } };
-    const clear = (x, y, r) => !blocked(x, y) && !blocked(x - 0.3, y) && !blocked(x + 0.3, y) && !blocked(x, y - 0.3) && !blocked(x, y + 0.3) && !solidNear(x, y, r == null ? 0.45 : r) && !people().some((e) => Math.hypot(e.x - x, e.y - y) < 0.75);
+    // (and never right under a lamp: a lamp's light washes a figure beside it white)
+    const lampNear = (x, y) => m.entities.some((e) => e && e.kind === 'deco' && (e.glow || 0) > 0.2 && !e._p148 && Math.hypot(e.x - x, e.y - y) < 1.4);
+    const clear = (x, y, r) => !blocked(x, y) && okCell(x, y) && !(avoidLamps && lampNear(x, y)) && !blocked(x - 0.3, y) && !blocked(x + 0.3, y) && !blocked(x, y - 0.3) && !blocked(x, y + 0.3) && !solidNear(x, y, r == null ? 0.45 : r) && !people().some((e) => Math.hypot(e.x - x, e.y - y) < 0.75);
     function add(spec) {
       const e = m.add({ kind: 'npc', id: spec.id || 'p148_trooper', name: TX[KINDS[spec.id || 'p148_trooper']], sprite: spec.sprite, scale: 1, x: spec.x, y: spec.y, facing: spec.facing || 0,
         solid: !spec.walk, radius: 0.28, transient: true, _p148: { set: spec.set || 'say', k: out.length, g: spec.g != null ? spec.g : out.length, walk: spec.walk || null, s: 0, night: spec.night || 'stay' } });
@@ -289,8 +309,8 @@ const PEOPLE148 = (function () {
       opts = opts || {}; const dx = Math.cos(ang) * 0.55, dy = Math.sin(ang) * 0.55;
       if (!clear(x - dx, y - dy) || !clear(x + dx, y + dy)) return 0;
       const g = out.length;
-      add(Object.assign({ sprite: opts.a || look(k), x: x - dx, y: y - dy, facing: ang, g }, opts));
-      add(Object.assign({ sprite: opts.b || look(k + 3), x: x + dx, y: y + dy, facing: ang + PI, g }, opts));
+      add(Object.assign({ sprite: opts.a || L(k), x: x - dx, y: y - dy, facing: ang, g }, opts));
+      add(Object.assign({ sprite: opts.b || L(k + 3), x: x + dx, y: y + dy, facing: ang + PI, g }, opts));
       return 2;
     }
     // one standing person
@@ -303,7 +323,7 @@ const PEOPLE148 = (function () {
       for (let t = 0; t <= len; t += 0.5) { const [x, y, nx, ny] = along(pts, t); for (const sd of [-off, off]) { const px = x + nx * sd, py = y + ny * sd; if (blocked(px, py) || solidNear(px, py, 0.25)) return 0; } }
       const t0 = hash(k, 7, 148) * len * 2;
       const g = out.length;
-      for (const sd of (opts.single ? [0] : [-off, off])) add(Object.assign({ g, sprite: sd < 0 || opts.single ? (opts.a || look(k)) : (opts.b || look(k + 5)), x: pts[0][0], y: pts[0][1], walk: { pts, off: sd, len, speed: opts.speed || 0.5, t0 } }, opts.extra || {}));
+      for (const sd of (opts.single ? [0] : [-off, off])) add(Object.assign({ g, sprite: sd < 0 || opts.single ? (opts.a || L(k)) : (opts.b || L(k + 5)), x: pts[0][0], y: pts[0][1], walk: { pts, off: sd, len, speed: opts.speed || 0.5, t0 } }, opts.extra || {}));
       return opts.single ? 1 : 2;
     }
     return { add, pair, one, walkers, clear, blocked, out };
@@ -515,7 +535,8 @@ const PEOPLE148 = (function () {
   // square and the hounds' ground are left as they are: nobody lives where the white or the hounds are.
   function dressTiers(m) {
     if (typeof HEIGHTS92 === 'undefined' || !m._p92) return 0;
-    const H = HEIGHTS92, d = m._p92, W = m.w, K = kit(m); let k = 200;
+    const H = HEIGHTS92, d = m._p92, W = m.w; let k = 200;
+    const K = kit(m, { avoidLamps: true, look: (q) => umbral(q), okCell: (x, y) => { const t = d.kind[(y | 0) * W + (x | 0)]; return t === 1 || t === 5; } });
     const kindAt = (x, y) => { const i = x | 0, j = y | 0; return i < 0 || j < 0 || i >= W || j >= m.h ? -1 : d.kind[j * W + i]; };
     const foes = m.entities.filter((e) => e && e.kind === 'enemy');
     const safe = (x, y) => y > 80 && !d.bleach[(y | 0) * W + (x | 0)] && !foes.some((e) => Math.hypot(e.x - x, e.y - y) < 9);
@@ -526,19 +547,44 @@ const PEOPLE148 = (function () {
       ['waist', 0.02, 0.2], ['waist', 0.24, 0.42], ['toSquare', 0.02, 0.2], ['toSquare', 0.24, 0.4]];
     beats.forEach(([r, a, b], i) => {
       const p = pts(r, a, b); if (p.length < 3 || !p.every(([x, y]) => safe(x, y))) return;
-      K.walkers(p, k++, { off: i % 3 === 2 ? 0 : 0.42, single: i % 3 === 2, speed: 0.38, a: i % 4 === 1 ? 'p149_father' : umbral(k), b: umbral(k + 4), extra: U({ night: i % 2 ? 'nightonly' : 'stay' }) });
+      K.walkers(p, k++, { off: i % 3 === 2 ? 0 : 0.42, single: i % 3 === 2, speed: 0.38, a: i % 4 === 1 ? 'p149_father' : i % 2 ? 'p149_slit2' : 'p149_slit1', b: umbral(k + 4), extra: U({ night: i % 2 ? 'nightonly' : 'stay' }) });
     });
+    // along the ways people take up and down (the first ladders, the market way, the waist, the climb): people standing
+    // at the edges in twos and threes, close enough to whisper, every few steps, on both sides
+    for (const r of ['ladders', 'market', 'waist', 'toSquare']) {
+      const R = H.ROUTES[r], L = pathLen(R);
+      for (let t = 3, i = 0; t < L - 2; t += 4.2, i++) {
+        const [x, y, nx, ny] = along(R, t), side = i % 2 ? 1 : -1;
+        for (const off of [2.2, 2.6, 1.8]) {
+          const px = x + 0.5 + nx * side * off, py = y + 0.5 + ny * side * off;
+          if (!safe(px, py) || kindAt(px, py) !== 1) continue;
+          const night = hash(i, r.length, 158) < 0.45 ? 'nightonly' : 'stay';
+          if (hash(i, r.length, 159) < 0.5 ? K.pair(px, py, Math.atan2(ny, nx), k++, U({ night })) : K.one(px, py, Math.atan2(-ny * side, -nx * side), umbral(k++), U({ night }))) break;
+        }
+      }
+    }
     // at their doors: a walkway cell beside a hanging house, every so often by a fixed hash; a grown-up, sometimes a child
     const placed = [];
     for (let j = 80; j < m.h - 4; j++) for (let i = 2; i < W - 2; i++) {
-      if (kindAt(i, j) !== 1 || hash(i, j, 149) > 0.05) continue;
+      if (kindAt(i, j) !== 1 || hash(i, j, 149) > 0.1) continue;
       const houseSide = [[1, 0], [-1, 0], [0, 1], [0, -1]].find(([a, b]) => kindAt(i + a, j + b) === 2); if (!houseSide) continue;
-      if (!safe(i + 0.5, j + 0.5) || placed.some(([a, b]) => Math.abs(a - i) + Math.abs(b - j) < 7)) continue;
+      if (!safe(i + 0.5, j + 0.5) || placed.some(([a, b]) => Math.abs(a - i) + Math.abs(b - j) < 5)) continue;
       const fx = Math.atan2(-houseSide[1], -houseSide[0]);   // facing out of the door, onto the walkway
       const x = i + 0.5 + houseSide[0] * 0.15, y = j + 0.5 + houseSide[1] * 0.15;
       if (!K.one(x, y, fx, umbral(k++), U({ night: hash(i, j, 3) < 0.5 ? 'stay' : 'nightonly' }))) continue;
       placed.push([i, j]);
       if (hash(i, j, 7) < 0.35) K.one(x - houseSide[1] * 0.75, y + houseSide[0] * 0.75, fx, hash(i, j, 8) < 0.5 ? 'p149_child' : 'p149_child2', U({ night: 'nightonly' }));
+    }
+    // out on the broad planks between the houses: pairs and families, standing close, by a fixed hash; most of them by night
+    const open = [];
+    for (let j = 84; j < 204; j++) for (let i = 3; i < W - 3; i++) {
+      if (kindAt(i, j) !== 1 || hash(i, j, 151) > 0.012 || !safe(i + 0.5, j + 0.5)) continue;
+      let n1 = 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if (kindAt(i + a, j + b) === 1) n1++;
+      if (n1 < 9 || open.some(([a, b]) => Math.abs(a - i) + Math.abs(b - j) < 8)) continue;
+      const night = hash(i, j, 152) < 0.6 ? 'nightonly' : 'stay';
+      if (!K.pair(i + 0.5, j + 0.5, hash(i, j, 153) * PI, k++, U({ night, a: hash(i, j, 154) < 0.3 ? 'p149_father' : umbral(k), b: hash(i, j, 155) < 0.3 ? 'p149_slit1' : umbral(k + 3) }))) continue;
+      open.push([i, j]);
+      if (hash(i, j, 156) < 0.4) K.one(i + 0.5 + 0.2, j + 0.5 + 0.8, 0, hash(i, j, 157) < 0.5 ? 'p149_child' : 'p149_child2', U({ night }));
     }
     // the docks: hands at the cradles and the winch, and two talking by the harbourmaster's house
     for (const [x, y, f, spr] of [[76.5, 216.5, PI / 2, 'p149_u3'], [84.5, 217.0, PI / 2, 'p149_bolt'], [92.5, 216.5, PI / 2, 'p149_u6'], [58.5, 213.5, 0, 'p149_jar']]) K.one(x, y, f, spr, U());
@@ -547,6 +593,17 @@ const PEOPLE148 = (function () {
     for (const [x, y, f] of [[82.0, 150.8, -PI / 2], [86.8, 150.6, -PI / 2], [80.5, 153.5, -1.0], [88.5, 153.2, -2.1], [84.4, 154.6, -PI / 2]]) K.one(x, y, f, umbral(k++), U());
     // the cobbler's terrace: waiting on soles
     for (const [x, y, f] of [[18.5, 124.5, 0.3], [26.5, 127.5, 2.6]]) K.one(x, y, f, umbral(k++), U());
+    // "Every shutter on every hanging house was open a crack": along the house-fronts that face a walkway, a lamp turned
+    // down to a slit behind a cracked shutter, and here and there an eye at the crack
+    let cracks = 0;
+    for (let j = 60; j < m.h - 4 && cracks < 360; j++) for (let i = 2; i < W - 2 && cracks < 360; i++) {
+      if (kindAt(i, j) !== 1 || hash(i, j, 77) > 0.26 || d.bleach[j * W + i]) continue;
+      const side = [[1, 0], [-1, 0], [0, 1], [0, -1]].find(([a, b]) => kindAt(i + a, j + b) === 2); if (!side) continue;
+      const x = i + 0.5 + side[0] * 0.47, y = j + 0.5 + side[1] * 0.47, face = hash(i, j, 78) < 0.22;
+      m.add({ kind: 'deco', sprite: face ? 'p149_crackface' : 'p149_crack', x, y, scale: 1, solid: false, radius: 0.02, yOff: -0.75,
+        label: face ? TX.crackFace : TX.crack, nopick: true, transient: true, _p148: { set: 'deco' } });
+      cracks++;
+    }
     // the hammocks under the walkways: a walkway cell with the drop beside it, by a fixed hash, in rows of two or three
     let rows = 0;
     for (let j = 84; j < 204 && rows < 46; j += 1) for (let i = 2; i < W - 2 && rows < 46; i++) {
@@ -554,20 +611,22 @@ const PEOPLE148 = (function () {
       const gulf = [[1, 0], [-1, 0], [0, 1], [0, -1]].find(([a, b]) => kindAt(i + a, j + b) === 0 && kindAt(i + 2 * a, j + 2 * b) === 0); if (!gulf) continue;
       const lv = m.groundAt(i + 0.5, j + 0.5), n = 1 + ((hash(i, j, 62) * 3) | 0);
       for (let q = 0; q < n; q++) {
-        const sx = i + 0.5 + gulf[0] * 1.05 + gulf[1] * (q - (n - 1) / 2) * 1.3, sy = j + 0.5 + gulf[1] * 1.05 + gulf[0] * (q - (n - 1) / 2) * 1.3;
+        const sx = i + 0.5 + gulf[0] * 0.95 + gulf[1] * (q - (n - 1) / 2) * 1.3, sy = j + 0.5 + gulf[1] * 0.95 + gulf[0] * (q - (n - 1) / 2) * 1.3;
         if (kindAt(sx, sy) !== 0) continue;
         const two = hash(i, j, 63 + q) < 0.35;
-        m.add({ kind: 'deco', sprite: two ? 'p149_hammock2' : 'p149_hammock1', x: sx, y: sy, scale: 1, solid: false, radius: 0.05, yOff: m.groundAt(sx, sy) - (lv - 0.55),
-          label: TX.hammock, nopick: true, transient: true, _p148: { set: 'hammock', two, k: rows } });
+        m.add({ kind: 'deco', sprite: two ? 'p149_hammock2' : 'p149_hammock1', x: sx, y: sy, scale: 1, solid: false, radius: 0.05, yOff: m.groundAt(sx, sy) - (lv - 0.32),
+          label: TX.hammock, nopick: true, transient: true, _p148: { set: 'hammock', two, k: rows, from: [i + 0.5, j + 0.5] } });
         rows++;
       }
     }
     // hush-lamps on their hooks, every few walkways, near where people are
     const lamps = [];
     for (const e of K.out) {
-      if (lamps.some(([a, b]) => Math.hypot(a - e.x, b - e.y) < 12)) continue;
-      const lx = e.x + 0.9, ly = e.y + 0.4; if (K.blocked(lx, ly) || kindAt(lx, ly) !== 1) continue;
-      m.deco('p96c_hushlamp', lx, ly, { radius: 0.05, scale: 0.8, solid: false, glow: 0.35, lightCol: [150, 110, 70], label: TX.hushlamp, nopick: true, transient: true, _p148: { set: 'deco' } });
+      if (e._p148.walk || lamps.some(([a, b]) => Math.hypot(a - e.x, b - e.y) < 6)) continue;
+      let lx = null, ly = null;
+      for (const [ox, oy] of [[0.9, 0.4], [-0.9, 0.4], [0.4, 0.9], [0.4, -0.9]]) { const x = e.x + ox, y = e.y + oy; if (!K.blocked(x, y) && kindAt(x, y) === 1) { lx = x; ly = y; break; } }
+      if (lx == null) continue;
+      m.deco('p96c_hushlamp', lx, ly, { radius: 0.05, scale: 0.8, solid: false, glow: 0.3, lightCol: [118, 86, 56], label: TX.hushlamp, nopick: true, transient: true, _p148: { set: 'deco' } });
       lamps.push([lx, ly]);
     }
     return K.out.length;
@@ -586,6 +645,8 @@ const PEOPLE148 = (function () {
     K.pair(P.winch[0] - 3.2, P.winch[1] + 2.4, 0.2, k++, C({ a: 'p149_crew1', b: 'p149_crew3' }));
     K.pair(P.lamp2[0] - 2.0, P.lamp2[1] - 0.6, 1.2, k++, C({ a: 'p149_crew2', b: 'p149_crew1' }));
     K.one(P.lamp2[0] - 1.0, P.lamp2[1] + 1.6, -PI / 2, 'p149_crew3', C());
+    // their own lamp at the winch, hung low on a link
+    m.deco('p94_chainlamp', P.winch[0] - 2.4, P.winch[1] + 0.6, { radius: 0.05, scale: 0.8, solid: false, glow: 0.3, lightCol: [120, 90, 60], label: TX.crewLamp, nopick: true, transient: true, _p148: { set: 'deco' } });
     return K.out.length;
   }
   // ---------------------------------------------------------------- the White Mile's shelf, at the dead hour (Phase 149)
