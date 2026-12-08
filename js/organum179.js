@@ -131,7 +131,7 @@ const ORGANUM179 = (function () {
             let placed = 0, prevR = 0;
             for (let i = 0; i < n; i++) {
               const q = n > 1 ? i / (n - 1) : 0.5, a = Math.abs(2 * q - 1);
-              const m = prof === 0 ? 0.7 + 0.3 * a : prof === 1 ? 1 - 0.3 * a : (i === 1 ? 1.08 : 0.9);   // V flat, inverted-V flat, a mitred tower of three
+              const m = prof === 0 ? (0.5 + 0.38 * a) : prof === 1 ? (0.88 - 0.38 * a) : (i === 1 ? 1.08 : 0.94);   // V flat, inverted-V flat, a mitred tower of three
               const hu = Math.min(400 / 6, (tierFt(x, py) / 6) * m);
               const r = Math.min(radiusOf(hu), cd / 2 - 0.22);
               const cx = x + (i === 0 ? r : prevR + r + 0.28 * (prevR + r) + 0.12);
@@ -230,6 +230,12 @@ const ORGANUM179 = (function () {
       if ((y & 31) === 0 || ((x + off) % 48) === 0) v = 52;
       return g(v, [1.02, 0.99, 0.95]);
     });
+    makeTex('p179_nave', (x, y) => {   // the Chapel's inside: dressed ashlar with bevelled joints, lit from above
+      const row = y >> 4, off = (row & 1) * 16, bx = ((x + off) >> 5), id = bx + row * 17, jy = y & 15, jx = (x + off) & 31;
+      let v = 118 + hh(id, row, 21) * 22 + hh(x >> 1, y >> 1, 22) * 8;
+      if (jy === 0 || jx === 0) v = 64; else if (jy === 1 || jx === 1) v += 18; else if (jy === 15 || jx === 31) v -= 22;
+      return g(v, [1.03, 0.98, 0.9]);
+    });
     makeTex('p179_turf', (x, y) => { const v = hh(x, y, 15), w = hh(x >> 2, y >> 2, 16); return [62 + v * 18 + w * 10, 74 + v * 20 + w * 12, 52 + v * 10]; });
     makeTex('p179_road', (x, y) => { const v = hh(x, y, 17), w = hh(x >> 3, y >> 3, 18); return [104 + v * 20 + w * 10, 96 + v * 18 + w * 8, 84 + v * 14]; });
     makeTex('p179_yard', (x, y) => { const v = hh(x, y, 19); return [96 + v * 22, 96 + v * 22, 98 + v * 20]; });
@@ -279,13 +285,15 @@ const ORGANUM179 = (function () {
     m.baseCount = 0;
     return m;
   }
+  // the rise two miles out: the road comes over it and the whole city lies spread below on its plain [PROPOSED height]
+  const crestAt = (x) => 40 * Math.pow(Math.max(0, 1 - Math.max(0, x - 14) / 190), 1.7);
   function buildRoad() {
     const m = new GameMap(ROAD, TX.road, ROAD_W, ROAD_H, { outdoor: true, floor: 'p179_turf', floorTextures: ['p179_turf', 'p179_road'], fogDist: 64, fogColor: [138, 144, 152], ambient: 0.5, music: 'town', danger: 0, spawn: { x: 10.5, y: ROAD_Y + 0.5, dir: 0 } });
     // the low land falls gently east from a crest by the waymark: the city lies below in its plain
     const V = m.ensureVerts(), W1 = ROAD_W + 1;
     for (let vy = 0; vy <= ROAD_H; vy++) for (let vx = 0; vx <= ROAD_W; vx++) {
       const u = vx / ROAD_W, side = Math.abs(vy - ROAD_Y) / (ROAD_H / 2);
-      const crest = 6.5 * Math.pow(Math.max(0, 1 - u * 1.15), 1.6);
+      const crest = crestAt(vx);
       const roll = 0.6 * Math.sin(vx * 0.05 + vy * 0.11) * side + 0.4 * Math.sin(vx * 0.021 - vy * 0.07) * side;
       V[vy * W1 + vx] = crest + roll * (1 - u * 0.8);
     }
@@ -329,7 +337,6 @@ const ORGANUM179 = (function () {
       S('A Spire singing in grey and violet: Decay. Leaves fall round it and lie at its foot, painted very finely.'),
     ],
     upper: S('High in the vault the glass is pale grisaille, silver-grey with painted leaves, set with small coloured roundels, and at the crown a band of blue with gold stars.'),
-    bar: S('Over the altar, where another church might hang a cross, a single great tuning bar of dark bronze hangs on chains: the Pure Note\'s sign. It is not struck at the ordinary offices.'),
     enter: S('The Chapel of the Organum. Old stone, and over it a whole vault of coloured glass. Look up.'),
     door: S('The door of the Chapel of the Organum'),
     out: S('The door out to the lower town'),
@@ -483,25 +490,107 @@ const ORGANUM179 = (function () {
     glassCanvas = cv;
     return cv;
   }
+  // ---- the apse's mural [PROPOSED subject, the Church's own telling]: from the statue at its centre the light of the
+  // Pure Note radiates in gold over the whole wall; round it the eight Spires, each singing its law as a ray of colour
+  // that runs in to the statue; below, rank on rank of choristers in unison, every mouth open on one note; the Synod as
+  // steward at either hand; the nine crowned of the Glass Coronation kneeling at the edges; over it all, in the half-dome,
+  // stars and the words ONE NOTE · ONE LAW · ONE HAND. 1600 x 1000; u 0 is the apse's east end, the canvas's foot z 0.
+  const MURAL = {
+    statue: S('The statue at the centre of the apse: one of the celestial Architects, robed to the feet, the hood empty where a face would be, holding a gilded Spire point-down before its breast as though pinning it to the world. Everything painted on the wall runs to it.'),
+    spires: S('Round the statue, painted on the curve of the wall, the eight Spires on their clouds, each singing its law as a ray of colour, green, red, amber, blue, white, green, violet and grey, and every ray runs in to the Architect\'s hands.'),
+    choir: S('Low across the wall, rank on rank of choristers in white, hundreds of small painted faces, every mouth open on the same round note; a gold line runs over all their heads to the statue\'s feet.'),
+    synod: S('At either hand of the statue, larger than the choristers: a judge in black with a silver scale, a patriarch in white and gold with his hands lifted, a registrar in grey with a ledger. Stewards, the painter has made them, standing in the light that comes from the Architect.'),
+    crowned: S('At the two ends of the wall, nine crowned figures kneel facing the centre, each with a small heart of blue glass painted shining in the breast. One of them is a child.'),
+    dome: S('Over the mural the half-dome is painted night-blue and set with gold stars, and round its foot, in letters as tall as a man: ONE NOTE · ONE LAW · ONE HAND.'),
+  };
+  let muralCanvas = null;
+  function paintMural() {
+    if (muralCanvas || typeof document === 'undefined') return muralCanvas;
+    const W = 1600, H = 1000, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d'), VW = 0.68, zy = (z) => H * (1 - z / 21 * VW);
+    const cx = W / 2, cy = zy(8.4);
+    // the ground: night-blue in the dome, warm ochre at the foot
+    let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0e1a4a'); g.addColorStop(0.3, '#1c2a66'); g.addColorStop(0.36, '#6a5a3a'); g.addColorStop(1, '#8a6a3a'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 260; i++) { const sx = hh(i, 1, 71) * W, sy = hh(i, 2, 71) * H * 0.3; x.fillStyle = '#f0d070'; x.beginPath(); x.arc(sx, sy, 1.5 + hh(i, 3, 71) * 2.5, 0, 7); x.fill(); }
+    // the radiance, and its rays to every edge
+    g = x.createRadialGradient(cx, cy, 20, cx, cy, 700); g.addColorStop(0, 'rgba(255,236,170,0.95)'); g.addColorStop(0.18, 'rgba(240,196,100,0.8)'); g.addColorStop(0.5, 'rgba(210,150,60,0.55)'); g.addColorStop(1, 'rgba(160,100,40,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2, w = i & 1 ? 0.012 : 0.022; x.fillStyle = i & 1 ? 'rgba(255,240,180,0.22)' : 'rgba(240,190,90,0.28)'; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a - w) * 1800, cy + Math.sin(a - w) * 1800); x.lineTo(cx + Math.cos(a + w) * 1800, cy + Math.sin(a + w) * 1800); x.closePath(); x.fill(); }
+    x.fillStyle = '#f0c050'; x.beginPath(); x.ellipse(cx, zy(8.6), 132, 246, 0, 0, 7); x.fill();
+    g = x.createRadialGradient(cx, zy(8.6), 30, cx, zy(8.6), 240); g.addColorStop(0, '#2a4aa8'); g.addColorStop(1, '#0c1650'); x.fillStyle = g; x.beginPath(); x.ellipse(cx, zy(8.6), 120, 232, 0, 0, 7); x.fill();
+    for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2; x.fillStyle = '#f4d878'; x.beginPath(); x.arc(cx + Math.cos(a) * 126, zy(8.6) + Math.sin(a) * 239, 4, 0, 7); x.fill(); }
+    // the eight Spires on their clouds, each singing its law in a ray of colour to the centre
+    const LAWC = ['#5ab04a', '#e04a24', '#c07a22', '#3a6ad8', '#fff2c0', '#30c070', '#9a5ae0', '#7a7488'];
+    for (let i = 0; i < 8; i++) {
+      const t = (i + 0.5) / 8, sxp = 70 + t * (W - 140), syp = zy(15.5) - Math.sin(t * Math.PI) * 160;
+      x.fillStyle = LAWC[i].replace('#', '') && 'rgba(' + parseInt(LAWC[i].slice(1, 3), 16) + ',' + parseInt(LAWC[i].slice(3, 5), 16) + ',' + parseInt(LAWC[i].slice(5, 7), 16) + ',0.42)';
+      x.beginPath(); x.moveTo(sxp - 10, syp - 110); x.lineTo(sxp + 10, syp - 110); x.lineTo(cx + 18, cy - 20); x.lineTo(cx - 18, cy - 20); x.closePath(); x.fill();
+      for (let k = 0; k < 5; k++) { x.fillStyle = 'rgba(236,232,224,0.9)'; x.beginPath(); x.ellipse(sxp - 40 + k * 20, syp + 10 + (k % 2) * 6, 30, 16, 0, 0, 7); x.fill(); }
+      g = x.createLinearGradient(sxp - 24, 0, sxp + 24, 0); g.addColorStop(0, '#6a6a72'); g.addColorStop(0.5, '#b8b6b8'); g.addColorStop(1, '#5a5a62'); x.fillStyle = g;
+      x.beginPath(); x.moveTo(sxp - 26, syp); x.lineTo(sxp - 14, syp - 100); x.lineTo(sxp, syp - 130); x.lineTo(sxp + 14, syp - 100); x.lineTo(sxp + 26, syp); x.closePath(); x.fill();
+      x.strokeStyle = LAWC[i]; x.lineWidth = 3; for (let r = 1; r <= 3; r++) { x.beginPath(); x.arc(sxp, syp - 130, r * 14, 0, 7); x.stroke(); }
+    }
+    // the words round the foot of the half-dome
+    x.fillStyle = '#7a1418'; x.fillRect(0, zy(21) - 34, W, 44); x.fillStyle = '#f2d070'; x.font = 'bold 30px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('ONE NOTE  ·  ONE LAW  ·  ONE HAND', W / 2, zy(21) - 12);
+    // a painted figure (fresco): robe, head, a round singing mouth if asked
+    const fig = (fx, fy, h, robe, o) => { o = o || {}; const w = h * 0.34; x.fillStyle = robe; x.beginPath(); x.moveTo(fx - w * 0.3, fy - h * 0.8); x.lineTo(fx + w * 0.3, fy - h * 0.8); x.lineTo(fx + w * 0.55, fy); x.lineTo(fx - w * 0.55, fy); x.closePath(); x.fill();
+      x.fillStyle = 'rgba(0,0,0,0.18)'; x.fillRect(fx + w * 0.05, fy - h * 0.75, w * 0.06, h * 0.72);
+      if (o.halo) { x.fillStyle = '#f4d060'; x.beginPath(); x.arc(fx, fy - h * 0.88, h * 0.13, 0, 7); x.fill(); }
+      x.fillStyle = '#e8c8a8'; x.beginPath(); x.arc(fx, fy - h * 0.88, h * 0.09, 0, 7); x.fill();
+      if (o.crown) { x.fillStyle = '#f0c040'; x.fillRect(fx - h * 0.09, fy - h * 1.0, h * 0.18, h * 0.05); }
+      if (o.sing) { x.fillStyle = '#3a1a10'; x.beginPath(); x.arc(fx, fy - h * 0.85, h * 0.025, 0, 7); x.fill(); }
+      if (o.heart) { x.fillStyle = '#6ad0ff'; x.beginPath(); x.arc(fx, fy - h * 0.58, h * 0.05, 0, 7); x.fill(); } };
+    // the choristers in their ranks across the foot of the wall, a gold note-line over them to the statue
+    for (let r = 0; r < 4; r++) for (let i = 0; i < 46; i++) { const fx = 30 + i * 34 + (r & 1) * 17, fy = H - 12 - r * 46; if (Math.abs(fx - cx) < 110 + r * 10) continue; fig(fx, fy, 52, r & 1 ? '#f4f0e6' : '#e8e2d2', { sing: true }); }
+    x.strokeStyle = '#f4c840'; x.lineWidth = 5; x.beginPath(); x.moveTo(20, H - 196); x.quadraticCurveTo(cx * 0.6, H - 230, cx - 40, zy(3.6)); x.moveTo(W - 20, H - 196); x.quadraticCurveTo(W - cx * 0.6, H - 230, cx + 40, zy(3.6)); x.stroke();
+    // the Synod as steward at either hand of the statue, large
+    fig(cx - 250, zy(1.0), 300, '#16161c'); x.fillStyle = '#d8d8e0'; x.fillRect(cx - 300, zy(5.2), 100, 6); fig(cx - 160, zy(1.6), 280, '#8a8c92');
+    fig(cx + 220, zy(1.0), 310, '#f4ecd0', { halo: true }); x.fillStyle = '#e0b040'; x.fillRect(cx + 170, zy(6.2), 100, 14);
+    // the nine crowned of the Glass Coronation kneeling at the edges, facing the centre
+    for (let i = 0; i < 9; i++) { const left = i < 4, k = left ? i : i - 4, fx = left ? 60 + k * 58 : W - 60 - k * 58, fy = zy(3.4) + (k % 2) * 20; fig(fx, fy, i === 6 ? 120 : 160, ['#5a2a7a', '#7a1a24', '#1a3a7a', '#2a5a3a'][i % 4], { crown: true, heart: true }); }
+    // fresco grain and a soft age to it
+    const id = x.getImageData(0, 0, W, H), d = id.data;
+    for (let i = 0; i < d.length; i += 4) { const p = i >> 2, n = (hh(p % W >> 1, (p / W | 0) >> 1, 72) - 0.5) * 18; d[i] = clamp(d[i] + n, 0, 255); d[i + 1] = clamp(d[i + 1] + n, 0, 255); d[i + 2] = clamp(d[i + 2] + n * 0.8, 0, 255); }
+    x.putImageData(id, 0, 0);
+    muralCanvas = cv; return cv;
+  }
+  function apseAt() {
+    if (!hasG() || G.mapId !== CHAPEL) return null;
+    const c = Engine.cam, ang = (typeof R3D !== 'undefined' && R3D.camera && R3D.mode && R3D.mode() !== 'off') ? R3D.camera.angle() : Math.atan((c.pitch || 0) / 242.42);
+    const dx = Math.cos(c.dir), dy = Math.sin(c.dir), R = AP.r - 1.2, ox = c.x - AP.x, oy = c.y - AP.y;
+    const b = ox * dx + oy * dy, cc = ox * ox + oy * oy - R * R, disc = b * b - cc; if (disc < 0) return null;
+    const t = -b + Math.sqrt(disc); if (t < 0) return null;
+    const hx = c.x + dx * t, hy = c.y + dy * t, hz = c.z + Math.tan(ang) * t; if (hy < AP.y) return null;
+    const u = Math.atan2(hy - AP.y, hx - AP.x) / Math.PI;
+    if (Math.abs(u - 0.5) < 0.09 && hz > 2 && hz < 14) return MURAL.statue;
+    if (hz > 21) return MURAL.dome; if (hz > 11) return MURAL.spires;
+    if (u < 0.2 || u > 0.8) return MURAL.crowned; if (Math.abs(u - 0.5) < 0.24 && hz > 1.5) return MURAL.synod;
+    return MURAL.choir;
+  }
   // GLSL: the glass of the vault at (side 0 west / 1 east, u along the nave, v along the vault's arc from its springing)
   const GLASS_GLSL = `
 uniform sampler2D uO179Glass;
+uniform sampler2D uO179Mural;
 vec3 o179Glass(float side, float u, float v, float sl) {
   float bayF = (u - ${VY0.toFixed(2)}) / ${BAYL.toFixed(2)}; float bay = floor(bayF); float fu = fract(bayF);
   if (bay >= 0.0 && bay < 8.0 && v > 1.4 && v < 12.4) {
     vec2 uv = vec2((bay + (side > 0.5 ? fu : 1.0 - fu)) / 8.0, (side > 0.5 ? 0.5 : 0.0) + ((v - 1.4) / 11.0) * 0.5);
     return texture(uO179Glass, uv).rgb;
   }
-  // above the lancets: pale grisaille in diamond quarries with painted leaves, small coloured roundels, and at the crown
-  // a band of blue with gold stars; a band of ruby below
-  vec2 q = vec2(u * 1.6 + v * 1.6, u * 1.6 - v * 1.6); vec2 f = fract(q); vec2 i = floor(q);
-  vec3 c = vec3(0.36, 0.38, 0.35) * (0.88 + 0.16 * o179h(i));
-  float leaf = o179n(vec2(u, v) * 3.0); if (leaf > 0.62) c *= 0.82;
-  vec2 rc = vec2(fract(bayF) - 0.5, (v - 17.5) / ${BAYL.toFixed(2)});
-  float rr = length(rc); if (rr < 0.17) c = rr > 0.14 ? vec3(0.6, 0.48, 0.2) : (mod(bay, 2.0) < 0.5 ? vec3(0.42, 0.07, 0.1) : vec3(0.08, 0.17, 0.42));
-  if (v > sl - 2.4) { c = vec3(0.1, 0.18, 0.55) * (0.85 + 0.3 * o179h(i)); if (o179h(i + 3.0) > 0.86) c = vec3(0.95, 0.78, 0.3); }
+  // above the lancets: every bay a jewelled window of its own, in tiers up to the crown: a medallion (a quatrefoil or a
+  // roundel by turns) of ruby and gold on a field of deep blue or green, a border of small coloured quarries; leaded
+  float tierH = 4.6, tv = (v - 13.1) / tierH, tier = floor(tv); vec2 lc = vec2(fract(bayF) - 0.5, fract(tv) - 0.5) * vec2(${BAYL.toFixed(2)}, tierH);
+  float kind = mod(bay + tier + side, 2.0);
+  vec3 field = mod(tier + bay, 3.0) < 1.0 ? vec3(0.06, 0.36, 0.28) : vec3(0.08, 0.15, 0.6);
+  vec2 cut = floor(vec2(u, v) * vec2(2.6, 2.4)); float pk = o179h(cut + side * 9.0 + tier);
+  vec3 c = field * (0.75 + 0.5 * pk);
+  float rr = kind < 0.5 ? length(lc) : min(min(length(lc - vec2(0.45, 0.0)), length(lc + vec2(0.45, 0.0))), min(length(lc - vec2(0.0, 0.6)), length(lc + vec2(0.0, 0.6))));
+  if (rr < 1.05) { c = mix(vec3(0.62, 0.06, 0.1), vec3(0.85, 0.2, 0.12), pk) ; if (rr < 0.55) c = mix(vec3(0.9, 0.7, 0.25), vec3(1.0, 0.86, 0.45), pk); if (rr < 0.22) c = vec3(0.3, 0.55, 0.95); if (abs(rr - 1.05) < 0.07 || abs(rr - 0.55) < 0.05) c = vec3(0.92, 0.88, 0.7); }
+  float edge = min(0.5 * ${BAYL.toFixed(2)} - abs(lc.x), 0.5 * tierH - abs(lc.y));
+  if (edge < 0.32) { vec2 qq = floor(vec2(u, v) * 5.0); c = mix(vec3(0.85, 0.15, 0.12), vec3(0.95, 0.75, 0.2), step(0.5, o179h(qq))); if (o179h(qq + 3.0) > 0.8) c = vec3(0.2, 0.6, 0.3); }
+  if (v > sl - 2.2) { c = vec3(0.1, 0.18, 0.62) * (0.85 + 0.3 * pk); if (o179h(cut + 3.0) > 0.85) c = vec3(0.95, 0.78, 0.3); }
   if (v < 1.4 || (v > 12.4 && v < 13.1)) c = vec3(0.6, 0.1, 0.12);
-  if (f.x < 0.05 || f.y < 0.05) c = vec3(0.03);
+  vec2 f = fract(vec2(u, v) * vec2(2.6, 2.4)); if (f.x < 0.06 || f.y < 0.06 || (edge < 0.34 && edge > 0.28) || (rr < 1.12 && rr > 0.98 && kind > 9.0)) c = vec3(0.03);
   return c;
 }`;
   // the inside map: the outer walls, the aisles' piers, the apse at the south end, the step up to the choir
@@ -510,7 +599,7 @@ vec3 o179Glass(float side, float u, float v, float sl) {
     const m = new GameMap(CHAPEL, TX.chapel, CW, CH, { outdoor: false, floor: 'p179_flag', fogDist: 60, fogColor: [34, 32, 36], ambient: 0.55, music: 'inside', danger: 0, spawn: { x: CXM, y: 1.8, dir: Math.PI / 2 } });
     for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) {
       const edge = x === 0 || y === 0 || x === CW - 1 || (y >= VY1 && !inApse(x, y)) || y === CH - 1;
-      if (edge) m.set(x, y, cellOf('p179_old', y >= VY1 ? 18 : CZT, 'p179_lead'));
+      if (edge) m.set(x, y, cellOf('p179_nave', y >= VY1 ? 18 : CZT, 'p179_lead'));
     }
     for (const px of PIERX) for (let y = VY0 + BAYL; y < VY1 - 0.1; y += BAYL) m.set(px, Math.floor(y), cellOf('p179_old', 15, 'p179_old'));
     m.set(Math.floor(CXM), 0, DOOR({ portal: { map: CITY, x: CHAP.x0 + CXM, y: CHAP.y0 - 1.3, dir: -Math.PI / 2 }, label: GLASS.out, top: CZT }));
@@ -562,13 +651,18 @@ vec3 o179Glass(float side, float u, float v, float sl) {
     chapelVault(M, 0, 0, true); vaultEnds(M, 0, 0, true);
     const Po = (k) => [0, MAT.old, 0.3 + k * 0.01, -1], Q = [0, 0, 4, 30];
     // the outer walls inside above the cells' tops, to the springing: nothing (the cells reach 14); a moulded string-course
-    for (const x of [1, CW - 1]) boxSolid(M, x - 0.25, VY0, x + 0.25, VY1, CZT - 0.45, CZT, Po(0), Q);
+    for (const x of [1, CW - 1]) { boxSolid(M, x - 0.25, VY0, x + 0.25, VY1, CZT - 0.45, CZT, Po(0), Q); boxSolid(M, x - 0.35, VY0, x + 0.35, VY1, 6.8, 7.1, Po(9), Q); }
+    // the aisles' walls: a blind arcade of shafts and pointed heads at every bay
+    for (const [x, sx] of [[1, 1], [CW - 1, -1]]) for (let y = VY0; y < VY1 - 0.1; y += BAYL / 2) { shaft(M, x + sx * 0.15, y + 0.2, 0.13, 0, 6.8, Po(10), Q); boxSolid(M, x + (sx > 0 ? 0 : -0.3), y + 0.05, x + (sx > 0 ? 0.3 : 0), y + 0.35, 6.4, 6.8, Po(11), Q); }
     // clustered piers: a square core and four round shafts, with capitals, at every bay of the arcades
     for (const px of PIERX) for (let y = VY0 + BAYL; y < VY1 - 0.1; y += BAYL) {
       const cx = px + 0.5, cy = Math.floor(y) + 0.5;
       boxSolid(M, cx - 0.62, cy - 0.62, cx + 0.62, cy + 0.62, 0, 15, Po(1), Q);
       for (const [dx, dy] of [[0.62, 0], [-0.62, 0], [0, 0.62], [0, -0.62]]) shaft(M, cx + dx, cy + dy, 0.28, 0, 15.2, Po(2), Q);
       boxSolid(M, cx - 0.98, cy - 0.98, cx + 0.98, cy + 0.98, 10.2, 10.6, Po(3), Q);
+      // the carved capital: an astragal, a bell of leaves (stepped), the abacus
+      boxSolid(M, cx - 0.78, cy - 0.78, cx + 0.78, cy + 0.78, 9.45, 9.6, Po(6), Q); boxSolid(M, cx - 0.84, cy - 0.84, cx + 0.84, cy + 0.84, 9.6, 9.85, Po(7), Q); boxSolid(M, cx - 0.92, cy - 0.92, cx + 0.92, cy + 0.92, 9.85, 10.2, Po(8), Q);
+      for (const [dx, dy] of [[0.9, 0], [-0.9, 0], [0, 0.9], [0, -0.9]]) boxSolid(M, cx + dx - 0.14, cy + dy - 0.14, cx + dx + 0.14, cy + dy + 0.14, 9.55, 10.15, [0, MAT.marble, 0.3, -1], Q);
       boxSolid(M, cx - 0.9, cy - 0.9, cx + 0.9, cy + 0.9, 0, 0.5, Po(3), Q);
     }
     // the arcades: pointed arches between the piers, the wall above them to 15.6, both faces and the soffits
@@ -591,24 +685,39 @@ vec3 o179Glass(float side, float u, float v, float sl) {
     }
     // the choir: stalls facing each other on the step before the apse
     for (const [xa, xb] of [[9.4, 10.4], [22.6, 23.6]]) { boxSolid(M, xa, 23.2, xb, 27.4, 0.3, 0.78, Pw, Qw); boxSolid(M, xa < 12 ? xa - 0.15 : xb, 23.2, xa < 12 ? xa : xb + 0.15, 27.4, 0.3, 2.2, Pw, Qw); }
-    // the apse: its walls inside (lancets of glass in them), a ribbed stone half-dome over it
-    const nA = 8;
+    // the apse (the owner, 8 Dec: "a massive mural that point to the epitome of the religious order ... a large statue
+    // attached to the wall in the very center with the mural point to and radiating off of it"): the whole curved wall and
+    // the half-dome are one painted mural [PROPOSED: its subject, the Church's own telling]; at its centre on a corbel the
+    // statue of a celestial Architect, robed and faceless, holding a gilded Spire point-down as though pinning it to the world
+    const nA = 12, R = AP.r - 1.2, PM = (z) => [0, MAT.mural, 0, -1], QM = [0, 0, 1, 0], VW = 0.68;
     for (let k = 0; k < nA; k++) {
-      const a0 = k / nA * Math.PI, a1 = (k + 1) / nA * Math.PI, R = AP.r - 0.4;
-      const A = [AP.x + Math.cos(a0) * R, AP.y + Math.sin(a0) * R], B = [AP.x + Math.cos(a1) * R, AP.y + Math.sin(a1) * R];
-      M.wall(A[0], A[1], B[0], B[1], 0, 21, -Math.cos((a0 + a1) / 2), -Math.sin((a0 + a1) / 2), [0, MAT.old, 0.4, -1], [0, 0, 4, 21]);
-      const wl = (t) => [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t];
-      const [p0x, p0y] = wl(0.3), [p1x, p1y] = wl(0.7), nn = [-Math.cos((a0 + a1) / 2), -Math.sin((a0 + a1) / 2), 0];
-      M.quad([p0x + nn[0] * 0.05, p0y + nn[1] * 0.05, 5], [p1x + nn[0] * 0.05, p1y + nn[1] * 0.05, 5], [p1x + nn[0] * 0.05, p1y + nn[1] * 0.05, 17], [p0x + nn[0] * 0.05, p0y + nn[1] * 0.05, 17], nn, [[VY0 + k % 8 * BAYL + 1, 1.5], [VY0 + k % 8 * BAYL + 2.3, 1.5], [VY0 + k % 8 * BAYL + 2.3, 12.3], [VY0 + k % 8 * BAYL + 1, 12.3]], [0, MAT.glass, k & 1, -1], [0, 0, 1, ARCH]);
-      for (let j = 0; j < 6; j++) {   // the half-dome in rings
-        const e0 = j / 6 * Math.PI / 2, e1 = (j + 1) / 6 * Math.PI / 2, r0 = R * Math.cos(e0), r1 = R * Math.cos(e1), z0 = 21 + R * 0.7 * Math.sin(e0), z1 = 21 + R * 0.7 * Math.sin(e1);
-        M.quad([AP.x + Math.cos(a0) * r0, AP.y + Math.sin(a0) * r0, z0], [AP.x + Math.cos(a1) * r0, AP.y + Math.sin(a1) * r0, z0], [AP.x + Math.cos(a1) * r1, AP.y + Math.sin(a1) * r1, z1], [AP.x + Math.cos(a0) * r1, AP.y + Math.sin(a0) * r1, z1], [-Math.cos((a0 + a1) / 2) * Math.sin(e0 + 0.2), -Math.sin((a0 + a1) / 2) * Math.sin(e0 + 0.2), -1], [[a0 * 4, z0], [a1 * 4, z0], [a1 * 4, z1], [a0 * 4, z1]], [0, j === 5 ? MAT.glass : MAT.old, 0.45, -1], [0, 0, 4, ARCH]);
+      const a0 = k / nA * Math.PI, a1 = (k + 1) / nA * Math.PI, u0 = k / nA, u1 = (k + 1) / nA;
+      const A = [AP.x + Math.cos(a0) * R, AP.y + Math.sin(a0) * R], B = [AP.x + Math.cos(a1) * R, AP.y + Math.sin(a1) * R], nn = [-Math.cos((a0 + a1) / 2), -Math.sin((a0 + a1) / 2), 0];
+      M.quad([A[0], A[1], 0], [B[0], B[1], 0], [B[0], B[1], 21], [A[0], A[1], 21], nn, [[u0, 0], [u1, 0], [u1, VW], [u0, VW]], PM(), QM);
+      for (let j = 0; j < 6; j++) {
+        const e0 = j / 6 * Math.PI / 2, e1 = (j + 1) / 6 * Math.PI / 2, r0 = R * Math.cos(e0), r1 = R * Math.cos(e1), z0 = 21 + R * 0.7 * Math.sin(e0), z1 = 21 + R * 0.7 * Math.sin(e1), v0 = VW + (1 - VW) * j / 6, v1 = VW + (1 - VW) * (j + 1) / 6;
+        M.quad([AP.x + Math.cos(a0) * r0, AP.y + Math.sin(a0) * r0, z0], [AP.x + Math.cos(a1) * r0, AP.y + Math.sin(a1) * r0, z0], [AP.x + Math.cos(a1) * r1, AP.y + Math.sin(a1) * r1, z1], [AP.x + Math.cos(a0) * r1, AP.y + Math.sin(a0) * r1, z1], [nn[0] * Math.cos(e0 + 0.13), nn[1] * Math.cos(e0 + 0.13), -Math.sin(e0 + 0.13)], [[u0, v0], [u1, v0], [u1, v1], [u0, v1]], PM(), QM);
       }
+    }
+    // the statue, against the wall at the centre of the apse (its back at y = AP.y + R)
+    { const sx = AP.x, sy = AP.y + R - 0.05, Pm = [0, MAT.marble, 0.2, -1], Pg = [0, MAT.gilt, 0.9, -1];
+      boxSolid(M, sx - 1.6, sy - 1.5, sx + 1.6, sy, 2.4, 3.2, Pm, QM);                 // the corbel
+      boxSolid(M, sx - 1.0, sy - 1.0, sx + 1.0, sy, 1.2, 2.4, Pm, QM);
+      const ring = (z0, z1, r0, r1, dy, n) => { n = n || 14; for (let i = 0; i < n; i++) { const a0 = Math.PI + i / n * Math.PI, a1 = Math.PI + (i + 1) / n * Math.PI; const P0 = (a, r, z) => [sx + Math.cos(a) * r, sy - 0.2 + Math.sin(a) * r * 0.75 + dy, z]; const nx = Math.cos((a0 + a1) / 2), ny = Math.sin((a0 + a1) / 2); M.quad(P0(a0, r0, z0), P0(a1, r0, z0), P0(a1, r1, z1), P0(a0, r1, z1), nrm3([nx, ny, (r0 - r1) / Math.max(0.1, z1 - z0)]), [[0, z0], [1, z0], [1, z1], [0, z1]], Pm, QM); } };
+      ring(3.2, 4.0, 1.45, 1.35, 0); ring(4.0, 9.4, 1.35, 0.95, 0); ring(9.4, 10.4, 0.95, 0.9, 0); ring(10.4, 11.2, 0.9, 0.42, 0);   // the robe, the shoulders
+      ring(11.2, 12.4, 0.5, 0.48, -0.05); ring(12.4, 13.1, 0.48, 0.05, -0.05);    // the hood, no face under it
+      // the face that is not there: the hood's dark opening
+      M.quad([sx - 0.28, sy - 0.62, 11.35], [sx + 0.28, sy - 0.62, 11.35], [sx + 0.22, sy - 0.62, 12.2], [sx - 0.22, sy - 0.62, 12.2], [0, -1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]], [0, MAT.iron, 0, -1], QM);
+      // the arms reaching forward to the Spire held point-down before the breast
+      boxSolid(M, sx - 0.95, sy - 1.35, sx - 0.35, sy - 0.6, 7.6, 8.2, Pm, QM); boxSolid(M, sx + 0.35, sy - 1.35, sx + 0.95, sy - 0.6, 7.6, 8.2, Pm, QM);
+      const st = (z0, z1, r0, r1) => { for (let i = 0; i < 8; i++) { const a0 = i / 8 * TAU, a1 = (i + 1) / 8 * TAU, cy = sy - 1.7; M.quad([sx + Math.cos(a0) * r0, cy + Math.sin(a0) * r0, z0], [sx + Math.cos(a1) * r0, cy + Math.sin(a1) * r0, z0], [sx + Math.cos(a1) * r1, cy + Math.sin(a1) * r1, z1], [sx + Math.cos(a0) * r1, cy + Math.sin(a0) * r1, z1], [Math.cos((a0 + a1) / 2), Math.sin((a0 + a1) / 2), 0.1], [[0, z0], [1, z0], [1, z1], [0, z1]], Pg, QM); } };
+      st(3.6, 9.2, 0.02, 0.38); st(9.2, 10.0, 0.38, 0.3); st(10.0, 13.8, 0.3, 0.02);
+      // candles and lamps at its foot: a long iron stand of candles across the step
+      boxSolid(M, sx - 3.4, sy - 2.4, sx + 3.4, sy - 2.2, 0.6, 1.4, [0, MAT.iron, 0, -1], QM);
+      for (let i = 0; i < 15; i++) { const cx = sx - 3.2 + i * 6.4 / 14; boxSolid(M, cx - 0.04, sy - 2.34, cx + 0.04, sy - 2.26, 1.4, 1.62 + (i % 3) * 0.06, [0, MAT.marble, 0.1, -1], QM); boxSolid(M, cx - 0.03, sy - 2.33, cx + 0.03, sy - 2.27, 1.62 + (i % 3) * 0.06, 1.74 + (i % 3) * 0.06, [0, MAT.flame, 0, -1], QM); }
     }
     // the altar: plain stone; over it the great tuning bar of dark bronze, on two chains from the half-dome
     boxSolid(M, 13.5, 30, 19.5, 31.8, 0.6, 2.0, [0, MAT.old, 0.6, -1], Q);
-    boxSolid(M, 12.4, 31.1, 20.6, 31.5, 6.2, 7.0, [0, MAT.brass, 0.5, -1], Qw);
-    for (const cx of [13, 20]) boxSolid(M, cx - 0.03, 31.27, cx + 0.03, 31.33, 7.0, 23.5, [0, MAT.iron, 0, -1], Qw);
     // tall candle stands either side of the altar
     for (const cx of [12, 21]) { boxSolid(M, cx - 0.07, 30.8, cx + 0.07, 30.94, 0.6, 2.8, [0, MAT.iron, 0, -1], Qw); boxSolid(M, cx - 0.05, 30.82, cx + 0.05, 30.92, 2.8, 3.05, [0, MAT.flame, 0, -1], Qw); }
   }
@@ -660,7 +769,7 @@ void main() {
   vec3 s = uO179Sun.xyz; float amt = uO179Sun.w;
   vec3 col = vec3(0.0);
   vec4 w = uInvViewProj * vec4(vNdc, dd * 2.0 - 1.0, 1.0); vec3 pf = w.xyz / w.w; pf.z /= uRight.w;
-  if (uO179L.y < 0.5 && dd < 0.99999) { vec3 g = o179Through(pf + vec3(0.0, 0.0, 0.02), s); col = g * (0.35 + g) * 1.5 * amt; }
+  if (uO179L.y < 0.5 && dd < 0.99999) { vec3 g = o179Through(pf + vec3(0.0, 0.0, 0.02), s); col = g * (0.35 + g) * 1.05 * amt; }
   if (uO179L.y > 0.5) {
     vec3 pe = vec3(uEye.xy, uEye.z / uRight.w);
     float L = min(length(pf - pe), 40.0); vec3 dir = normalize(pf - pe);
@@ -725,7 +834,7 @@ vec3 o179Lit(vec3 alb, vec3 pos, vec3 nrm, float em) {
   // more air than the map's own fog: the far ranks go pale, the tops paler than the feet
   float k = 1.0 - exp(-max(0.0, d - 12.0) * uO179b.z * 0.004);
   k *= 0.75 + 0.25 * smoothstep(0.0, 60.0, pos.z / uRight.w);
-  return mix(c, uFogPx.rgb, clamp(k, 0.0, 0.9));
+  return mix(c, uFogPx.rgb * vec3(0.9, 0.97, 1.12), clamp(k, 0.0, 0.9));
 }`;
   const PIPE_VS = COMMON + CLIP + `
 layout(location=0) in vec3 aT;
@@ -807,7 +916,7 @@ void main() {
   // ---- the static mesh: facades, roofs, the wall ring, the gate, the Choir-Hall, the mast, the cutter, the Chapel
   // vertex: pos3 nrm3 uv2 p4 q4 = 16 floats.  p: x storey height (0 none), y material, z seed, w door u (-1 none)
   // q: x share of lit windows, y brass plate (1/0), z bay width, w the wall's top (height of the face)
-  const MAT = { facade: 0, slate: 1, lead: 2, stone: 3, iron: 4, envelope: 5, wood: 6, ground: 7, old: 8, glass: 9, copper: 10, hallStone: 11, chest: 12, brass: 13, flame: 14, bird: 15, awning: 16 };
+  const MAT = { facade: 0, slate: 1, lead: 2, stone: 3, iron: 4, envelope: 5, wood: 6, ground: 7, old: 8, glass: 9, copper: 10, hallStone: 11, chest: 12, brass: 13, flame: 14, bird: 15, awning: 16, mural: 17, marble: 18, gilt: 19 };
   const MESH_VS = COMMON + CLIP + `
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm; layout(location=2) in vec2 aUV; layout(location=3) in vec4 aP; layout(location=4) in vec4 aQ;
 out vec3 vPos; out vec3 vNrm; out vec2 vUV; flat out vec4 vP; flat out vec4 vQ; out vec3 vG;
@@ -861,15 +970,18 @@ void main() {
         if (m == 8 && abs(uv.x - vP.w) < 0.04) a *= 0.6;
       } else if (abs(bu) < ww && f > sh * w0 && f < sh * w1) {
         bool rim = abs(bu) > ww - 0.08 || f < sh * w0 + 0.08 || f > sh * w1 - 0.08;
+        bool reveal = !rim && (bu < -ww + 0.24 || f > sh * w1 - 0.26);   // the reveal: the window set deep in the wall
         bool bar = abs(bu) < 0.04 || abs(f - sh * (w0 + (w1 - w0) * 0.62)) < 0.04;
         float lit = step(o179h(vec2(bi * 1.7 + seed * 91.0, s * 3.1 + seed * 13.0)), vQ.x);
         if (rim) a = stoneC * 1.12;
+        else if (reveal) a = stoneC * 0.42;
         else if (bar) a = vec3(0.16, 0.15, 0.14);
         else if (lit > 0.5) { float k = 0.75 + 0.25 * o179h(vec2(bi, s) + seed); a = vec3(1.0, 0.68, 0.36) * k * (0.6 + 0.25 * smoothstep(sh * w0, sh * w1, f)) * uO179b.y; em = 1.0; }
         else a = vec3(0.07, 0.08, 0.095) + vec3(0.05) * smoothstep(sh * w1, sh * w0, f) * 0.6;
       }
       // the brass plate by the door (B3 P1:1908), none on the Hall of Carriage
-      if (vQ.y > 0.5 && vP.w >= 0.0 && uv.x > vP.w + 0.95 && uv.x < vP.w + 1.4 && uv.y > 1.25 && uv.y < 1.62) { a = vec3(0.78, 0.6, 0.28); }
+      if (sh > 0.0 && f > sh * w0 - 0.2 && f < sh * w0 - 0.02 && abs(bu) < ww + 0.12 && !door) a = stoneC * 1.22;   // the sill
+      if (vQ.y > 0.5 && vP.w >= 0.0 && uv.x > vP.w + 0.95 && uv.x < vP.w + 1.55 && uv.y > 1.2 && uv.y < 1.72) { a = vec3(0.82, 0.62, 0.28) * (abs(uv.y - 1.46) < 0.03 ? 0.6 : 1.0); em = 0.0; }
     }
   } else if (m == 1) {
     float row = floor(uv.y / 0.28); float off = mod(row, 2.0) * 0.25;
@@ -889,6 +1001,16 @@ void main() {
     if (abs(q.y - 0.7) < 0.06 && abs(q.x) < 1.0) a = vec3(0.86, 0.87, 0.9);
   }
   else if (m == 15) { a = vec3(0.07, 0.07, 0.08); }
+  else if (m == 17) {
+    // the mural: lit by the day through the vault (warmer and brighter on clear hours), by the candles at its foot on grey ones
+    a = texture(uO179Mural, vec2(uv.x, uv.y)).rgb;
+    float cand = exp(-max(0.0, vG.z - 1.6) / 3.2) * exp(-pow((uv.x - 0.5) * 6.0, 2.0)) * (0.45 + 0.4 * (1.0 - uO179c.y));
+    float glow = exp(-length(vec2((uv.x - 0.5) * 3.0, (uv.y - 0.27) * 2.2)) * 2.4);
+    a = a * (0.42 + 0.26 * uO179c.y + 0.3 * glow) + vec3(1.0, 0.7, 0.36) * cand * 0.32;
+    em = 1.0;
+  }
+  else if (m == 19) { a = vec3(0.98, 0.78, 0.32) * (0.8 + 0.3 * o179n(uv * 6.0)) * (0.7 + 0.5 * uO179c.y); em = 1.0; }
+  else if (m == 18) { a = vec3(0.86, 0.84, 0.78) * (0.9 + 0.1 * o179n(uv * vec2(3.0, 0.7))); a *= 1.0 + 0.35 * uO179c.y; }
   else if (m == 16) { float st = step(0.5, fract(uv.x / 0.5)); a = mix(vec3(0.62, 0.58, 0.5), vec3(0.55, 0.52, 0.5), st) * (0.9 + 0.1 * o179n(uv * 4.0)); }
   else if (m == 13) { a = vec3(0.42, 0.3, 0.16) * (0.8 + 0.4 * o179n(uv * vec2(8.0, 1.0))); }
   else if (m == 14) { a = vec3(1.0, 0.78, 0.42) * 1.6; em = 1.0; }
@@ -907,7 +1029,7 @@ void main() {
     else { vec3 vd = normalize(vPos - uEye.xyz); float fr = pow(1.0 - abs(dot(vd, normalize(vNrm))), 3.0); a = gl * 0.42 + uO179Sky * (0.12 + 0.5 * fr); em = 0.0; }
   }
   vec3 n = normalize(vNrm);
-  vec3 col = (em > 0.5 && m == 9) ? a : em > 0.5 ? mix(a, uFogPx.rgb, clamp(1.0 - exp(-max(0.0, length(vPos.xy - uEye.xy) - 12.0) * uO179b.z * 0.004), 0.0, 0.85)) : o179Lit(a, vPos, n, 0.0);
+  vec3 col = (em > 0.5 && (m == 9 || m == 17 || m == 19)) ? a : em > 0.5 ? mix(a, uFogPx.rgb, clamp(1.0 - exp(-max(0.0, length(vPos.xy - uEye.xy) - 12.0) * uO179b.z * 0.004), 0.0, 0.85)) : o179Lit(a, vPos, n, 0.0);
   oColor = vec4(col, 1.0); oAux = vec4((em > 0.5 ? 8.0 : 4.0) / 255.0, em * (m == 9 ? 0.18 : 1.0), 0.0, 1.0);
 }`;
 
@@ -1017,6 +1139,13 @@ void main() {
       const lamp = b.kind === 'house' ? 0.16 : b.kind === 'office' ? 0.3 : 0.42;
       const bay = b.kind === 'house' ? 2.6 : 3.2;
       boxWalls(M, b, b.top, MAT.facade, 2.3, lamp, b.plate, bay, eps);
+      if (b.roof === 'flat') {   // the cornice: a plain projecting band at the top, no ornament (B3 P2:553); a string course over the ground floor
+        const Pc = [0, MAT.stone, b.seed, -1], Qc = [0, 0, 1, b.top];
+        for (const [o, z0, z1] of [[0.32, b.top - 0.55, b.top - 0.12], [0.12, 2.25, 2.4]]) {
+          boxSolid(M, b.x0 - o, b.y0 - o, b.x1 + 1 + o, b.y0, z0, z1, Pc, Qc); boxSolid(M, b.x0 - o, b.y1 + 1, b.x1 + 1 + o, b.y1 + 1 + o, z0, z1, Pc, Qc);
+          boxSolid(M, b.x0 - o, b.y0, b.x0, b.y1 + 1, z0, z1, Pc, Qc); boxSolid(M, b.x1 + 1, b.y0, b.x1 + 1 + o, b.y1 + 1, z0, z1, Pc, Qc);
+        }
+      }
       if (b.roof === 'pitch') pitchedRoof(M, b, b.top, b.seed);
       else if (forRoad || !b.onMap) flatTop(M, b.x0, b.y0, b.x1 + 1, b.y1 + 1, b.top, MAT.lead, b.seed);
     }
@@ -1035,7 +1164,7 @@ void main() {
       M.quad([210.9, 113.2, 1.75], [214.6, 113.2, 1.75], [214.6, 116.6, 2.25], [210.9, 116.6, 2.25], nrm3([0, -0.5, 3.4]), [[0, 0], [3.7, 0], [3.7, 3.4], [0, 3.4]], [0, MAT.awning, 0, -1], Qw);
       for (const [px, py] of [[211, 113.3], [214.5, 113.3]]) boxSolid(M, px - 0.03, py - 0.03, px + 0.03, py + 0.03, 0, 1.75, [0, MAT.iron, 0, -1], Qw); }
     // the waymark on the west road (only from the road), two miles out (B4 P2:3116)
-    if (forRoad) { const wx = 9.2 - OFF[ROAD].x, wy = ROAD_Y + 3.2 - OFF[ROAD].y, gz = 6.4; boxSolid(M, wx - 0.25, wy - 0.18, wx + 0.25, wy + 0.18, gz - 0.5, gz + 0.9, [0, MAT.stone, 0.8, -1], [0, 0, 1, 0]); }
+    if (forRoad) { const wx = 9.2 - OFF[ROAD].x, wy = ROAD_Y + 3.2 - OFF[ROAD].y, gz = crestAt(9.2) + 0.45; boxSolid(M, wx - 0.25, wy - 0.18, wx + 0.25, wy + 0.18, gz - 0.5, gz + 0.9, [0, MAT.stone, 0.8, -1], [0, 0, 1, 0]); }
     return new Float32Array(M.a);
   }
   // the Choir-Hall [PROPOSED look: the books give its steps and the bellows under it]: a great round drum of pale stone with
@@ -1167,6 +1296,14 @@ void main() {
   }
   const FOG = { [CITY]: [70, 0.38], [ROAD]: [60, 0.22], [CHAPEL]: [200, 1] };
   OFF[CHAPEL] = { x: 0, y: 0 };
+  function canvasTex(gl, k, paint) {
+    GLS.tex = GLS.tex || {}; if (GLS.tex[k]) return GLS.tex[k];
+    const cv = paint(), t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return (GLS.tex[k] = t);
+  }
   function glassTex(gl) {
     if (GLS.glassTex) return GLS.glassTex;
     const cv = paintGlass(), t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -1177,16 +1314,17 @@ void main() {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return (GLS.glassTex = t);
   }
-  const LOOK = { sheen: 0.75, lamp: 1, haze: 1, roadHaze: 0.22, hz: 1, sky: 1 };
+  const LOOK = { sheen: 0.75, lamp: 1, haze: 1, roadHaze: 0.14, hz: 1, sky: 1 };
   const grey = () => { try { const w = typeof Weather !== 'undefined' ? Weather.state : 'overcast'; return w !== 'clear'; } catch (e) { return true; } };
   function setU(gl, prog, F, id) {
     const p = prog.p, off = OFF[id];
     if (!prog._u) prog._u = { o: gl.getUniformLocation(p, 'uO179'), b: gl.getUniformLocation(p, 'uO179b'), sky: gl.getUniformLocation(p, 'uO179Sky') };
     const f = FOG[id];
     gl.uniform4f(prog._u.o, off.x, off.y, f[0], f[1]);
-    if (prog._u.b) gl.uniform4f(prog._u.b, LOOK.sheen, LOOK.lamp * lampK(), LOOK.haze * (id === ROAD ? LOOK.roadHaze : 1), (grey() ? LOOK.hz : LOOK.hz * 0.4) * (id === ROAD ? 0.7 : 1));
-    if (prog._u.c === undefined) { prog._u.c = gl.getUniformLocation(p, 'uO179c'); prog._u.glass = gl.getUniformLocation(p, 'uO179Glass'); }
+    if (prog._u.b) gl.uniform4f(prog._u.b, LOOK.sheen, LOOK.lamp * lampK(), LOOK.haze * (id === ROAD ? LOOK.roadHaze : 1), (grey() ? LOOK.hz : LOOK.hz * 0.4) * (id === ROAD ? 0.45 : 1));
+    if (prog._u.c === undefined) { prog._u.c = gl.getUniformLocation(p, 'uO179c'); prog._u.glass = gl.getUniformLocation(p, 'uO179Glass'); prog._u.mural = gl.getUniformLocation(p, 'uO179Mural'); }
     if (prog._u.c) { const sa = sunAmt(); gl.uniform4f(prog._u.c, id === CHAPEL ? 1 : 0, sa.k, 0, 0); }
+    if (prog._u.mural) { gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D, canvasTex(gl, 'mural', paintMural)); gl.uniform1i(prog._u.mural, 8); gl.activeTexture(gl.TEXTURE0); }
     if (prog._u.glass) { gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, glassTex(gl)); gl.uniform1i(prog._u.glass, 7); gl.activeTexture(gl.TEXTURE0); }
     if (prog._u.sky) { const e = F.env || {}; const k = (e.skyDay != null ? e.skyDay : 0.7); gl.uniform3f(prog._u.sky, 0.6 * k, 0.64 * k, 0.7 * k); }
   }
@@ -1236,7 +1374,7 @@ void main() {
       gl.bindVertexArray(null);
       GLS.ms = now() - t0;
     },
-    dispose() { GLS.glassTex = null; GLS.tpl = {}; GLS.mesh = {}; GLS.inst = { vbo: null, n: 0, data: null, key: '' }; GLS.sortAt = null; },
+    dispose() { GLS.glassTex = null; GLS.tex = {}; GLS.tpl = {}; GLS.mesh = {}; GLS.inst = { vbo: null, n: 0, data: null, key: '' }; GLS.sortAt = null; },
   };
 
   // the sun through the glass: pools of colour on what is drawn, and shafts in the air (after the people, order 45)
@@ -1586,13 +1724,13 @@ void main() {
     for (let k = 0; k < 2; k++) { const cx = k ? CW - VR : VR, ox = p[0] - cx, oz = p[2] - CZT, b = ox * s[0] + oz * s[2], cc = ox * ox + oz * oz - VR * VR, d = b * b - a * cc; if (d < 0) continue; const t = (-b + Math.sqrt(d)) / a; if (t > 0 && t < tB) { tB = t; side = k; } }
     if (tB > 1e8) return null;
     const hx = p[0] + s[0] * tB, hy = p[1] + s[1] * tB, hz = p[2] + s[2] * tB;
-    if (hy < VY0 || hy > VY1) return hy > VY1 && hy < CH ? { text: GLASS.bar } : null;
+    if (hy < VY0 || hy > VY1) return null;
     if (hz < CZT) return null;
     const v = side ? VR * Math.atan2(hz - CZT, hx - (CW - VR)) : VR * (Math.PI - Math.atan2(hz - CZT, hx - VR)), bay = Math.floor((hy - VY0) / BAYL);
     if (bay < 0 || bay > 7 || v > 12.4 || v < 1.4) return { text: GLASS.upper };
     return { text: (side ? GLASS.east : GLASS.west)[bay], side, bay };
   }
-  function glassLook() { const g = glassAt(); if (!g) return false; msg(g.text, '', 9000); return true; }
+  function glassLook() { const g = glassAt() || (() => { const t = apseAt(); return t ? { text: t } : null; })(); if (!g) return false; msg(g.text, '', 9000); return true; }
   function start() {
     paintTextures();
     // the new clerk carries no blade [PROPOSED]
@@ -1694,6 +1832,14 @@ void main() {
     if (!G.maps[CITY]) buildMaps();
     loadMap(id, { x, y, dir: dir || 0 });
   }
-  return { L, stage, objective, WALK, snd, hour, RECV, glassAt, sunDir, sunAmt, LGL, GLASS, paintGlass, FOG, LOOK, ID, CITY, ROAD, CHAPEL, TX, TEXTS, plan, buildCity, buildRoad, buildMaps, goto, pass, GLS, cpuStats, OFF, start, tierFt, radiusOf, C: { CX, CY, RC, SQ, PRE, CHAP, CLOSE, PLAZA, HALLR, RING } };
+  function measure() {
+    // the heights the renderer draws, in screen pixels from where the eye is: a person (one unit) at the gate and the
+    // nearest giant (600 ft), by R3D's own projection
+    if (typeof R3D === 'undefined' || !R3D.project || !hasG()) return null;
+    const off = OFF[G.mapId] || { x: 0, y: 0 }, g = plan().pipes.find((p) => p.kind === 2 && Math.abs(p.y - CY) < 12 && p.x < CX), gx = 33 + off.x, gy = CY + off.y;
+    const a = R3D.project(gx, gy, 0), b = R3D.project(gx, gy, 1), c = R3D.project(g.x + off.x, g.y + off.y, 0), d = R3D.project(g.x + off.x, g.y + off.y, 100);
+    return { person: a && b ? +(a.y - b.y).toFixed(1) : null, giant: c && d ? +(c.y - d.y).toFixed(1) : null, ratio: a && b && c && d ? +(((c.y - d.y) / (a.y - b.y)) * (Math.hypot(g.x - 33, g.y - CY) + 1e-9) / Math.max(1, Math.hypot(g.x - 33, g.y - CY))).toFixed(1) : null };
+  }
+  return { measure, MURAL, apseAt, paintMural, L, stage, objective, WALK, snd, hour, RECV, glassAt, sunDir, sunAmt, LGL, GLASS, paintGlass, FOG, LOOK, ID, CITY, ROAD, CHAPEL, TX, TEXTS, plan, buildCity, buildRoad, buildMaps, goto, pass, GLS, cpuStats, OFF, start, tierFt, radiusOf, C: { CX, CY, RC, SQ, PRE, CHAP, CLOSE, PLAZA, HALLR, RING } };
 })();
 if (typeof window !== 'undefined') window.ORGANUM179 = ORGANUM179;
