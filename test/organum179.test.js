@@ -79,11 +79,22 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       const vis = () => G.ents.filter((e) => e._p179 && e._wor && !e._chor && !e.hidden).length, canon = () => G.ents.some((e) => e._canon && !e.hidden);
       loadMap('p179_chapel'); const out = {};
       G.tod = 12.3 / 24; update(0.05); out.mid = vis(); out.midCanon = canon();
-      G.tod = 6.8 / 24; update(0.05); out.dawn = vis();
+      // the nave fills from the altar end: the reserved rows, then the first open row, and the share of the seats for each office
+      const rowFill = () => { const c = {}; for (const e of G.ents) if (e._p179 && e._wor && !e._chor && !e.hidden) c[e._row] = (c[e._row] || 0) + 1; return c; };
+      const N = ORGANUM179.NSEAT, R = ORGANUM179.NROW, Q = ORGANUM179.RESV;
+      let rf = rowFill(); out.resv = rf[R - 1] === 12 && rf[R - 2] === 12; out.firstOpen = (rf[R - 1 - Q] || 0) / 12; out.midFrac = out.mid / N;
+      out.backHalf = Object.keys(rf).filter((r) => +r < R / 2).length;
+      out.resvWho = G.ents.filter((e) => e._resv && !e.hidden).every((e) => /p179_officer|p179_chor|p179_clerk/.test(e._base));
+      G.tod = 19.3 / 24; update(0.05); out.eveFrac = vis() / N;
+      G.tod = 6.8 / 24; update(0.05); out.dawn = vis(); out.dawnFrac = out.dawn / N; rf = rowFill(); out.dawnBack = Object.keys(rf).filter((r) => +r < R * 2 / 3 - 1).length;
       G.tod = 13.6 / 24; update(0.05); out.after = vis(); out.afterCanon = canon();
       const O = ORGANUM179.OFFICES; out.distinct = new Set(O.map((o) => o[2] + o[3].join() + o[4])).size;
       return out; });
     check(of.mid >= 40 && of.midCanon && of.dawn > 0 && of.dawn < of.mid, 'the midday office fills the pews (' + of.mid + '), the dawn office thinner (' + of.dawn + '), the canon up front');
+    check(of.resv && of.resvWho && of.firstOpen >= 0.8, 'the first two rows kept for the Synod\'s officers and the Office heads, full; the first open row ' + Math.round(of.firstOpen * 100) + '% filled');
+    check(of.midFrac >= 0.8 && of.backHalf > 0, 'midday fills the nave to the back (' + Math.round(of.midFrac * 100) + '% of the seats)');
+    check(of.dawnFrac > 0.25 && of.dawnFrac < 0.42 && of.dawnBack === 0, 'dawn is the front third (' + Math.round(of.dawnFrac * 100) + '%), nobody behind it');
+    check(of.eveFrac > 0.42 && of.eveFrac < 0.6, 'evening about half (' + Math.round(of.eveFrac * 100) + '%)');
     check(of.after === 0 && !of.afterCanon, 'after the office the Chapel empties and the canon is gone');
     check(of.distinct === 9, 'nine different offices, three a day for three days');
     // the end of the day

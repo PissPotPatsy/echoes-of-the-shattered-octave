@@ -286,16 +286,30 @@ const ORGANUM179 = (function () {
     return m;
   }
   // the rise two miles out: the road comes over it and the whole city lies spread below on its plain [PROPOSED height]
-  const crestAt = (x) => 30 * Math.pow(Math.max(0, 1 - Math.max(0, x - 14) / 190), 1.7);
+  // One smooth hill: flat on top by the waymark, easing down east to the plain (no kink at the crest, no step at the foot), and
+  // falling away as gently west and to either side, past the road map's own edges, so the map is not a raised table with
+  // cliff sides (their faces, and the heightfield's shadow off them, were the dark wedges either side of the road). The same
+  // numbers give the road map's ground and the low land's skirt round it (buildStatic), so the two meet without a seam.
+  const RISE = { top: 30, x0: 6, x1: 232, west: 220, side: 210 };
+  // east of the crest (just behind the waymark): a short rounded shoulder (6 cells), then a long concave fall that flattens into the plain, so from the
+  // waymark the whole slope and the plain below it are in view, lit, down to the walls
+  const crestAt = (x) => {
+    if (x < 0) return RISE.top * (1 - smoothstep01(0, RISE.west, -x));
+    const e = x - RISE.x0; if (e <= 0) return RISE.top;
+    const xs = e < 6 ? e * e / 12 : e - 3;
+    return RISE.top * Math.pow(Math.max(0, 1 - xs / (RISE.x1 - RISE.x0 - 3)), 1.7);
+  };
+  const riseLat = (y) => { const d = Math.abs(y - ROAD_H / 2) - ROAD_H / 2; return d <= 0 ? 1 : 1 - smoothstep01(0, RISE.side, d); };
+  const riseRoll = (x, y) => { if (x < 0 || x > ROAD_W || y < 0 || y > ROAD_H) return 0; const side = Math.abs(y - ROAD_Y) / (ROAD_H / 2); return (0.6 * Math.sin(x * 0.05 + y * 0.11) + 0.4 * Math.sin(x * 0.021 - y * 0.07)) * Math.sin(Math.PI * Math.min(1, side)) * smoothstep01(14, 40, x) * (1 - smoothstep01(190, ROAD_W, x)); };
+  const riseAt = (x, y) => crestAt(x) * riseLat(y) + riseRoll(x, y);   // road-map coordinates, in cells
+  const SKIRT = { x0: -RISE.west - 20, x1: ROAD_W, y0: -RISE.side - 16, y1: ROAD_H + 224 };   // road-map coordinates (the skirt grid's own last rows)
+  const inSkirt = (wx, wy) => { const x = wx + OFF[ROAD].x, y = wy + OFF[ROAD].y; return x >= SKIRT.x0 && x <= SKIRT.x1 && y >= SKIRT.y0 && y <= SKIRT.y1; };   // world coordinates
   function buildRoad() {
     const m = new GameMap(ROAD, TX.road, ROAD_W, ROAD_H, { outdoor: true, floor: 'p179_turf', floorTextures: ['p179_turf', 'p179_road'], fogDist: 64, fogColor: [138, 144, 152], ambient: 0.5, music: 'town', danger: 0, spawn: { x: 10.5, y: ROAD_Y + 0.5, dir: 0 } });
     // the low land falls gently east from a crest by the waymark: the city lies below in its plain
     const V = m.ensureVerts(), W1 = ROAD_W + 1;
     for (let vy = 0; vy <= ROAD_H; vy++) for (let vx = 0; vx <= ROAD_W; vx++) {
-      const u = vx / ROAD_W, side = Math.abs(vy - ROAD_Y) / (ROAD_H / 2);
-      const crest = crestAt(vx);
-      const roll = 0.6 * Math.sin(vx * 0.05 + vy * 0.11) * side + 0.4 * Math.sin(vx * 0.021 - vy * 0.07) * side;
-      V[vy * W1 + vx] = crest + roll * (1 - u * 0.8);
+      V[vy * W1 + vx] = riseAt(vx, vy);
     }
     m.syncSlopes(0, 0, ROAD_W - 1, ROAD_H - 1);
     for (let x = 0; x < ROAD_W; x++) for (let y = ROAD_Y - 2; y <= ROAD_Y + 2; y++) m.setFloor(x, y, 1);
@@ -902,9 +916,11 @@ vec3 o179Sky(vec3 vd) {
 }
 vec3 o179Lit(vec3 alb, vec3 pos, vec3 nrm, float em) {
   vec2 dv = pos.xy - uEye.xy; float d = length(dv);
-  float dc = d < uO179.z ? d : uO179.z + (d - uO179.z) * uO179.w;
+  // em < 0: ground, lit where it is (the far pipes' light is drawn in toward the eye, which on the rise would put the
+  // fields' light under the hill and into its shadow)
+  float dc = (d < uO179.z || em < -0.5) ? d : uO179.z + (d - uO179.z) * uO179.w;
   R3DSurf s; s.albedo = alb; s.pos = vec3(uEye.xy + dv * (dc / max(d, 1e-3)), pos.z); s.nrm = nrm;
-  s.side = abs(nrm.x) > 0.5 ? 0.9 : 1.0; s.mat = 4.0; s.emissive = em; s.fi = 1.0; s.ladd = vec3(0.0); s.kind = 0;
+  s.side = abs(nrm.x) > 0.5 ? 0.9 : 1.0; s.mat = 4.0; s.emissive = max(em, 0.0); s.fi = 1.0; s.ladd = vec3(0.0); s.kind = 0;
   vec3 c = r3dShade(s);
   // the tops of the great ranks go up into the grey: haze grows with height, toward the sky behind them
   vec3 vd = normalize(pos - uEye.xyz);
@@ -1124,7 +1140,7 @@ void main() {
     else { vec3 vd = normalize(vPos - uEye.xyz); float fr = pow(1.0 - abs(dot(vd, normalize(vNrm))), 3.0); a = gl * 0.42 + uO179Sky * (0.12 + 0.9 * fr) + vec3(1.0, 0.85, 0.55) * pow(fr, 6.0) * 0.8; em = fr > 0.85 ? 1.0 : 0.0; }
   }
   vec3 n = normalize(vNrm);
-  vec3 col = (em > 0.5 && (m == 9 || m == 17 || m == 19)) ? a : em > 0.5 ? mix(a, uFogPx.rgb, clamp(1.0 - exp(-max(0.0, length(vPos.xy - uEye.xy) - 12.0) * uO179b.z * 0.004), 0.0, 0.85)) : o179Lit(a, vPos, n, 0.0);
+  vec3 col = (em > 0.5 && (m == 9 || m == 17 || m == 19)) ? a : em > 0.5 ? mix(a, uFogPx.rgb, clamp(1.0 - exp(-max(0.0, length(vPos.xy - uEye.xy) - 12.0) * uO179b.z * 0.004), 0.0, 0.85)) : o179Lit(a, vPos, n, m == 20 ? -1.0 : 0.0);
   oColor = vec4(col, 1.0); oAux = vec4((em > 0.5 && m != 17 && m != 19 ? 8.0 : 4.0) / 255.0, em * (m == 9 ? 0.08 : (m == 17 || m == 19) ? 0.0 : 1.0), 0.0, 1.0);
 }`;
 
@@ -1249,13 +1265,35 @@ void main() {
     // farms on the plain [PROPOSED]: a house and a barn, here and there, never on the roads
     for (let i = 0; i < 60; i++) { const ang = hh(i, 1, 91) * TAU, rr = RC + 60 + hh(i, 2, 91) * 1400, fx = CX + Math.cos(ang) * rr, fy = CY + Math.sin(ang) * rr;
       if (Math.abs(fy - CY) < 40 && fx < CX) continue;
+      if (forRoad && inSkirt(fx, fy) || forRoad && inSkirt(fx + 18, fy + 5)) continue;   // not half-buried in the rise
       const hb = { x0: fx, y0: fy, x1: fx + 6, y1: fy + 4, seed: hh(i, 3, 91) }, bb = { x0: fx + 9, y0: fy - 2, x1: fx + 18, y1: fy + 5, seed: hh(i, 4, 91) };
       boxWalls(M, hb, 2.6, MAT.facade, 2.3, 0.1, false, 2.6, 0); pitchedRoof(M, hb, 2.6, hb.seed); boxWalls(M, bb, 3.2, MAT.chest, 0, 0, false, 3, 0); pitchedRoof(M, bb, 3.2, bb.seed); }
     // the low land round the city, out to the horizon: fields in the haze, so the city sits in its plain with no edge
     { const n = 96, z = forRoad ? 0.004 : -0.06, Pm = [0, MAT.plain, 0, -1], Q = [0, 0, 1, 0];
-      const inRoad = (x, y) => forRoad && x > -OFF[ROAD].x - 4 && x < ROAD_W - OFF[ROAD].x + 4 && y > -OFF[ROAD].y - 4 && y < ROAD_H - OFF[ROAD].y + 4;   // the road's own ground is the road map's
+      const inRoad = (x, y) => forRoad && inSkirt(x, y);   // the hill's skirt (below) covers all of its box
       for (let j = 0; j < 4; j++) { const r0 = [RC - 2, RC + 120, RC + 600, RC + 2500][j], r1 = [RC + 120, RC + 600, RC + 2500, RC + 14000][j];
-        for (let i = 0; i < n; i++) { const t0 = TAU * i / n, t1 = TAU * (i + 1) / n; if ([[t0, r0], [t1, r0], [t0, r1], [t1, r1], [(t0 + t1) / 2, (r0 + r1) / 2]].some(([t, r]) => inRoad(CX + Math.cos(t) * r, CY + Math.sin(t) * r))) continue; M.quad([CX + Math.cos(t0) * r0, CY + Math.sin(t0) * r0, z], [CX + Math.cos(t1) * r0, CY + Math.sin(t1) * r0, z], [CX + Math.cos(t1) * r1, CY + Math.sin(t1) * r1, z], [CX + Math.cos(t0) * r1, CY + Math.sin(t0) * r1, z], [0, 0, 1], [[0, 0], [1, 0], [1, 1], [0, 1]], Pm, Q); } } }
+        for (let i = 0; i < n; i++) { const t0 = TAU * i / n, t1 = TAU * (i + 1) / n; if ([[t0, r0], [t1, r0], [t0, r1], [t1, r1], [(t0 + t1) / 2, (r0 + r1) / 2]].every(([t, r]) => inRoad(CX + Math.cos(t) * r, CY + Math.sin(t) * r))) continue; M.quad([CX + Math.cos(t0) * r0, CY + Math.sin(t0) * r0, z], [CX + Math.cos(t1) * r0, CY + Math.sin(t1) * r0, z], [CX + Math.cos(t1) * r1, CY + Math.sin(t1) * r1, z], [CX + Math.cos(t0) * r1, CY + Math.sin(t0) * r1, z], [0, 0, 1], [[0, 0], [1, 0], [1, 1], [0, 1]], Pm, Q); } } }
+    // the hill's skirt (from the road only): the low land's fields laid over the rise round the road map and on its lower
+    // slopes, so from your feet to the city it is one country of fields and hedges; the pasture on the crest (x < 36, which
+    // is a hedge line of the fields' own pattern) and the road stay the map's own ground
+    if (forRoad) {
+      const ox = -OFF[ROAD].x, oy = -OFF[ROAD].y, Pm = [0, MAT.plain, 0, -1], Q = [0, 0, 1, 0];
+      const xs = [], ys = [];
+      for (let x = -RISE.west - 20; x < 0; x += 8) xs.push(x); for (let x = 0; x < ROAD_W; x += 6) xs.push(x); xs.push(ROAD_W);
+      for (let y = -RISE.side - 16; y < 0; y += 8) ys.push(y); for (let y = 0; y <= ROAD_H; y += 4) { if (y === ROAD_Y) ys.push(ROAD_Y - 2, ROAD_Y + 3); else ys.push(y); }
+      for (let y = ROAD_H + 8; y <= ROAD_H + RISE.side + 16; y += 8) ys.push(y);
+      ys.sort((a, b) => a - b);
+      const lift = (x, y) => (x >= 0 && x <= ROAD_W && y >= 0 && y <= ROAD_H) ? 0.06 + 0.0004 * x : 0.004;   // over the map's ground: just above it
+      for (let j = 0; j + 1 < ys.length; j++) for (let i = 0; i + 1 < xs.length; i++) {
+        const x0 = xs[i], x1 = xs[i + 1], y0 = ys[j], y1 = ys[j + 1], mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+        const inMap = mx > 0 && mx < ROAD_W && my > 0 && my < ROAD_H;
+        if (inMap && (mx < 36 || (my > ROAD_Y - 2 && my < ROAD_Y + 3))) continue;   // the crest's pasture and the road itself
+        const z = (x, y) => riseAt(x, y) + lift(mx, my);
+        const z00 = z(x0, y0), z10 = z(x1, y0), z11 = z(x1, y1), z01 = z(x0, y1);
+        const n = nrm3([-((z10 - z00) + (z11 - z01)) / (2 * (x1 - x0)), -((z01 - z00) + (z11 - z10)) / (2 * (y1 - y0)), 1]);
+        M.quad([ox + x0, oy + y0, z00], [ox + x0, oy + y1, z01], [ox + x1, oy + y1, z11], [ox + x1, oy + y0, z10], n, [[0, 0], [0, 1], [1, 1], [1, 0]], Pm, Q);
+      }
+    }
     // the flocks round the giants (scale against the 600-footers), rooks or pigeons, wheeling [PROPOSED]
     for (let f = 0; f < 3; f++) for (let i = 0; i < 26; i++) {
       const Pb = [0, MAT.bird, f * 2.1 + i * 0.23 + hh(i, f, 61), (f === 1 ? -1 : 1) * (0.05 + 0.02 * f)], Qb = [CX + (f - 1) * 6, CY + (f - 1) * 4, 44 + f * 9 + hh(i, f, 62) * 7, 52 + f * 14 + hh(i, f, 63) * 10];
@@ -1269,7 +1307,7 @@ void main() {
       M.quad([210.9, 113.2, 1.75], [214.6, 113.2, 1.75], [214.6, 116.6, 2.25], [210.9, 116.6, 2.25], nrm3([0, -0.5, 3.4]), [[0, 0], [3.7, 0], [3.7, 3.4], [0, 3.4]], [0, MAT.awning, 0, -1], Qw);
       for (const [px, py] of [[211, 113.3], [214.5, 113.3]]) boxSolid(M, px - 0.03, py - 0.03, px + 0.03, py + 0.03, 0, 1.75, [0, MAT.iron, 0, -1], Qw); }
     // the waymark on the west road (only from the road), two miles out (B4 P2:3116)
-    if (forRoad) { const wx = 9.2 - OFF[ROAD].x, wy = ROAD_Y + 3.2 - OFF[ROAD].y, gz = crestAt(9.2) + 0.45; boxSolid(M, wx - 0.25, wy - 0.18, wx + 0.25, wy + 0.18, gz - 0.5, gz + 0.9, [0, MAT.stone, 0.8, -1], [0, 0, 1, 0]); }
+    if (forRoad) { const wx = 9.2 - OFF[ROAD].x, wy = ROAD_Y + 3.2 - OFF[ROAD].y, gz = riseAt(9.2, ROAD_Y + 3.2) + 0.45; boxSolid(M, wx - 0.25, wy - 0.18, wx + 0.25, wy + 0.18, gz - 0.5, gz + 0.9, [0, MAT.stone, 0.8, -1], [0, 0, 1, 0]); }
     return new Float32Array(M.a);
   }
   // the Choir-Hall [PROPOSED look: the books give its steps and the bellows under it]: a great round drum of pale stone with
@@ -1579,6 +1617,7 @@ void main() {
     clerkW: S('A clerk of the Office, a woman, with a ledger under her arm. She does not look at you.'),
     traveller: S('A traveller on the west road'),
     pray: S('Someone at prayer, very still, under the coloured light.'),
+    prayHead: S('The reserved rows at the front: the Synod\'s officers, judges in black and priests in white, and the heads of the Offices in grey behind them. Nobody else sits there.'),
     chapelPriest: S('A priest of the Church at the altar rail, saying the hour\'s office in one long note.'),
     objGate: S('Go in by the west gate'),
     objSquare: S('Registry Square: the Office is on the south side'),
@@ -1611,6 +1650,8 @@ void main() {
     make('p179_clerk', 'townsman', grey); make('p179_clerkw', 'townswoman', grey);
     const white = (r, g, b, x, y, w, h) => (y < h * 0.24 && skin(r, g, b)) ? [r, g, b] : (() => { const l = lum(r, g, b); return [150 + l * 0.38, 146 + l * 0.38, 138 + l * 0.36]; })();
     const gold = (r, g, b, x, y, w, h) => (y < h * 0.24 && skin(r, g, b)) ? [r, g, b] : (() => { const l = lum(r, g, b); return Math.abs(x - w / 2) < w * 0.07 && y > h * 0.3 ? [200, 160, 70] : [160 + l * 0.34, 154 + l * 0.34, 140 + l * 0.3]; })();
+    const black = (r, g, b, x, y, w, h) => (y < h * 0.24 && skin(r, g, b)) ? [r, g, b] : (() => { const l = lum(r, g, b); return Math.abs(x - w / 2) < w * 0.05 && y > h * 0.3 && y < h * 0.6 ? [170, 172, 178] : [26 + l * 0.22, 26 + l * 0.22, 32 + l * 0.24]; })();
+    make('p179_officer', 'townsman', black);   // [PROPOSED] a Synod judge's black, a silver chain of office down the front
     make('p179_chor', 'townswoman', white); make('p179_canon', 'deacon', gold); make('p179_canon_up', 'deacon_a1', gold);
     make('p179_ambrose', 'townsman', (r, g, b, x, y, w, h) => { if (y < h * 0.24) return skin(r, g, b) ? [r, g, b] : [222, 220, 214]; const l = lum(r, g, b); return y > h * 0.35 && y < h * 0.8 && Math.abs(x - w / 2) < w * 0.22 ? [88 + l * 0.3, 60 + l * 0.2, 40 + l * 0.15] : [70 + l * 0.4, 66 + l * 0.4, 62 + l * 0.4]; });
   }
@@ -1774,15 +1815,28 @@ void main() {
     ['evening', 0, S('The evening office. The reading: the catechism, as every child learns it.'), [S('"You learned it before you could read. Say it with me."'), S('"One Note. One Law. One Hand."'), S('"Now sleep, and keep it in your mouth like a stone."')], S('The night hymn: "One Note. One Law. One Hand," sung three times, slower each time.')],
   ];
   const OSLOTS = { dawn: 6.5, midday: 12, evening: 19 }, OLEN = 50 / 60, OPRE = 20 / 60, OPOST = 15 / 60;   // hours
-  const NUM = { dawn: 14, midday: 46, evening: 28 };
+  // [PROPOSED] the places: twelve rows of twelve; the two at the altar end kept for the Synod's officers and the Office heads.
+  // Midday fills the nave to the back, dawn the front third, evening about half.
+  const NROW = 12, PERROW = 12, NSEAT = NROW * PERROW, RESV = 2;
+  const NUM = { dawn: 48, midday: 124, evening: 72 };
   function officeAt(hr, day) {   // the office now, or about to be, or just ended: { o, k, t (hours from its start) }
     for (const nm of ['dawn', 'midday', 'evening']) { const t = hr - OSLOTS[nm]; if (t >= -OPRE && t <= OLEN + OPOST) { const k = ((day % 3) * 3 + ['dawn', 'midday', 'evening'].indexOf(nm)) % 9; return { o: OFFICES[k], k, t, nm }; } }
     return null;
   }
   const svc = { key: '', said: {} };
   const seat179 = { on: false, x: 0, y: 0 };
-  function seats(n) {   // the pew places, the front rows first: two blocks of twelve rows, six a pew
-    const out = []; for (let r = 0; r < 12 && out.length < n; r++) for (const [xa, xb] of [[10.2, 15.6], [17.4, 22.8]]) for (let i = 0; i < 6 && out.length < n; i++) out.push([xa + 0.45 + i * (xb - xa - 0.9) / 5, 4.42 + r * 1.5, r]);
+  // the pew places from the FRONT (the altar end, row 11) backwards; past the reserved rows a seat here and there stays empty,
+  // a coat on it or nobody, so a full nave still reads as people and not as a grid. [x, y, row, rank from the front]
+  function seats(n) {
+    const out = [];
+    for (let q = 0; q < NROW && out.length < n; q++) {
+      const r = NROW - 1 - q;
+      for (const [xa, xb] of [[10.2, 15.6], [17.4, 22.8]]) for (let i = 0; i < 6 && out.length < n; i++) {
+        const h = ((r * 131 + i * 17 + (xa > 16 ? 7 : 0)) * 2654435761 >>> 0) % 100;
+        if (q >= RESV && h < 7) continue;
+        out.push([xa + 0.45 + i * (xb - xa - 0.9) / 5, 4.42 + r * 1.5, r, q]);
+      }
+    }
     return out;
   }
   function stageOffice(m) {
@@ -1791,7 +1845,12 @@ void main() {
     const seat = (n) => (typeof LIVED160 !== 'undefined' && LIVED160.seatedSprite ? LIVED160.seatedSprite(n, false) : n);
     if (!A) { put(m, 'pr0', { sprite: seat('townswoman'), x: 11.1, y: 7.45, facing: Math.PI / 2, label: L.pray, look: L.pray, use: 'p179_look' }); return; }
     const n = NUM[A.nm], S0 = seats(n), who = ['p179_clerk', 'p179_clerkw', 'townsman', 'townswoman', 'p179_clerk', 'p179_clerkw'];
-    S0.forEach(([sx, sy, r], i) => { const sp = r === 0 && i < 4 ? 'deacon' : who[i % who.length]; const e = put(m, 'w' + i, { sprite: sp, x: sx, y: sy + 0.05, facing: Math.PI / 2, label: L.pray, look: L.pray, use: 'p179_hush', _wor: true, _seat: [sx, sy], _base: sp, _delay: (i % 12) * 0.012 + Math.floor(i / 12) * 0.03 }); void e; });
+    // the front row the Synod's officers, the second the Office heads in their grey; behind them whoever came. The front rows
+    // walk in first (they go farthest up the aisle), and the back rows leave first.
+    S0.forEach(([sx, sy, r, q], i) => {
+      const sp = q === 0 ? (i % 2 ? 'p179_chor' : 'p179_officer') : q === 1 ? (i % 2 ? 'p179_clerkw' : 'p179_clerk') : who[(i * 7 + q) % who.length];
+      put(m, 'w' + i, { sprite: sp, x: sx, y: sy + 0.05, facing: Math.PI / 2, label: q < RESV ? L.prayHead : L.pray, look: q < RESV ? L.prayHead : L.pray, use: 'p179_hush', _wor: true, _seat: [sx, sy], _row: r, _resv: q < RESV, _base: sp, _delay: q * 0.016 + (i % PERROW) * 0.006 });
+    });
     for (let i = 0; i < 8; i++) put(m, 'ch' + i, { sprite: 'p179_chor', x: i < 4 ? 10.0 : 23.0, y: 23.7 + (i % 4) * 1.0, facing: i < 4 ? 0 : Math.PI, label: L.pray, look: L.pray, use: 'p179_hush', _wor: true, _chor: true });
     put(m, 'canon', { sprite: 'p179_canon', x: AP.x, y: 28.9, facing: -Math.PI / 2, label: SV.canon, look: SV.canon, use: 'p179_hush', solid: true, _canon: true });
   }
@@ -1806,7 +1865,7 @@ void main() {
       if (!e || !e._p179) continue;
       if (e._wor && !e._chor) {
         // in through the door, down the middle aisle, along the pew; out again after, the back rows first
-        const inT = clamp((t + OPRE - e._delay) / 0.12, 0, 1), outT = clamp((t - OLEN - (0.2 - e._delay * 0.5)) / 0.12, 0, 1), k = outT > 0 ? 1 - outT : inT;
+        const inT = clamp((t + OPRE - e._delay) / 0.08, 0, 1), outT = clamp((t - OLEN - (0.2 - e._delay * 0.5)) / 0.12, 0, 1), k = outT > 0 ? 1 - outT : inT;
         const [sx, sy] = e._seat, path = [[AP.x, 0.9], [AP.x, sy], [sx, sy]], L1 = sy - 0.9, L2 = Math.abs(sx - AP.x), d = k * (L1 + L2);
         e.hidden = k <= 0.001 || (outT >= 1);
         if (d <= L1) { e.x = AP.x; e.y = 0.9 + d; e.facing = outT > 0 ? -Math.PI / 2 : Math.PI / 2; } else { e.x = AP.x + Math.sign(sx - AP.x) * (d - L1); e.y = sy; e.facing = Math.sign(sx - AP.x) > 0 ? 0 : Math.PI; }
@@ -1968,10 +2027,11 @@ void main() {
     if (typeof LANDMARKS === 'undefined') return;
     const L = [
       { a: Math.PI, aw: 0.9, h: 0.05, p: 0.8, ridge: 0.9, seed: 3.3, far: 0.5, c: [62, 70, 74] },
-      { a: -1.2, aw: 0.7, h: 0.035, p: 1.2, ridge: 0.4, seed: 1.7, far: 0.8, c: [118, 124, 132] },
-      { a: 1.4, aw: 0.8, h: 0.03, p: 1.2, ridge: 0.4, seed: 5.1, far: 0.85, c: [120, 126, 134] },
     ];
     for (const id of [CITY, ROAD]) if (!LANDMARKS[id]) LANDMARKS[id] = L;
+    // the painted panorama (js/sky.js's rolling country and lone trees, a grey band above the horizon) is not drawn round the
+    // low land: the Organum's own plain runs out to the haze, as js/valley180.js does for its map
+    try { if (typeof SKY !== 'undefined' && SKY && typeof SKY.panorama === 'function' && !SKY.panorama.p179) { const _p = SKY.panorama; SKY.panorama = function (id) { if ((id === ROAD || id === CITY) && on()) return []; return _p.apply(this, arguments); }; SKY.panorama.p179 = true; } } catch (e) { warnOnce('sky', e); }
   }
   const OPT = { label: S('The Organum in 3D '), hint: S('the pipes, fronts, glass and coloured light of the Organum extra; off: its cells alone'), on: S('On'), off: S('Off') };
   function optionsRow() {
@@ -2050,6 +2110,6 @@ void main() {
     const a = R3D.project(gx, gy, 0), b = R3D.project(gx, gy, 1), c = R3D.project(g.x + off.x, g.y + off.y, 0), d = R3D.project(g.x + off.x, g.y + off.y, 100);
     return { person: a && b ? +(a.y - b.y).toFixed(1) : null, giant: c && d ? +(c.y - d.y).toFixed(1) : null, ratio: a && b && c && d ? +(((c.y - d.y) / (a.y - b.y)) * (Math.hypot(g.x - 33, g.y - CY) + 1e-9) / Math.max(1, Math.hypot(g.x - 33, g.y - CY))).toFixed(1) : null };
   }
-  return { seat179, breathK, WRIT, officeAt, OFFICES, SV, svc, measure, MURAL, apseAt, paintMural, L, stage, objective, WALK, snd, hour, RECV, glassAt, sunDir, sunAmt, LGL, GLASS, paintGlass, FOG, LOOK, ID, CITY, ROAD, CHAPEL, TX, TEXTS, plan, buildCity, buildRoad, buildMaps, goto, pass, GLS, cpuStats, OFF, start, tierFt, radiusOf, C: { CX, CY, RC, SQ, PRE, CHAP, CLOSE, PLAZA, HALLR, RING } };
+  return { seat179, seats, NUM, NSEAT, NROW, RESV, breathK, WRIT, officeAt, OFFICES, SV, svc, measure, MURAL, apseAt, paintMural, L, stage, objective, WALK, snd, hour, RECV, glassAt, sunDir, sunAmt, LGL, GLASS, paintGlass, FOG, LOOK, ID, CITY, ROAD, CHAPEL, TX, TEXTS, plan, buildCity, buildRoad, buildMaps, goto, pass, GLS, cpuStats, OFF, start, tierFt, radiusOf, C: { CX, CY, RC, SQ, PRE, CHAP, CLOSE, PLAZA, HALLR, RING } };
 })();
 if (typeof window !== 'undefined') window.ORGANUM179 = ORGANUM179;
