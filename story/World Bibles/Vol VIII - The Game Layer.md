@@ -2533,6 +2533,18 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 162: ceilings to the house, windows to the day, and Book Two's rooms (built, 8 Dec)
+Record: `story/Game Layer/Phase 162 - Ceilings, windows and Book Two's rooms (record).md`. The owner, 8 Dec: "lighting through windows is an excellent idea. decide the ceiling heights and shapes by what the building looks like and by how rich or wealthy and handy that person may be."
+- **Canon.**
+  - The Greenhall: "every beam in it was carved ... running the length of the tie-beams" (Book One, MS 682). It is one great room open to its carved trusses.
+  - The Coast's shops are "cut back into the rock", and the chandler has "a diving-helm in the window" (Book Two, Part One Ch1-3, 427). Marrin Tace's room has "One window onto the harbour, a table laid for one ... a second chair" (Phase 17, ruled).
+  - The Hollow: nothing above one storey, back to back under one long thatch; Wethercombe is flint and thatch (eaves78, eaves82). Oakhaven's houses are jettied and two-storey, so their ceilings stay flat.
+- **Built.**
+  - Each room's house: its means and handiness. The ceiling's shape follows the building: open to the roof (thatch, boards, straw, driftwood; collars, tie-beams, king-posts, carved), a ribbed vault (the chapel), hewn rock, a ship's deck (frames, knees, scuttles), coved plaster with a cornice and a rose. Heights follow the means, and the classic renderer gets the same heights cell by cell.
+  - Windows in the outside walls, as many and as fine as the house could pay for. Their glass shows the sky by the hour, and the daylight comes in.
+  - Book Two's rooms: the Harbour's hands at the office's long table; the chandler's customers; Marrin Tace's table laid for one, the second chair and her one window, with the helm in the chandler's; Hesper's children seated at the long tables at meals and asleep in their cots; the Kestrel's mess cups, deck and hold.
+- **[PROPOSED].** Every means, shape and height in the HOUSE table; the window styles; the daylight's strength; the Harbour office as timber with limewashed beams; Driftwood Cay's driftwood roof; the Kestrel's headroom (1.47 below, 1.39 in the hold); the meal hours at Hesper's; the nine new lines.
+
 #### Phase 161: Whisper-Grove's rooms, and Wethercombe's chimneys (built, 8 Dec)
 Record: `story/Game Layer/Phase 161 - Whisper-Grove's rooms, and Wethercombe's chimneys (record).md`. Under the standing rule "rooms lived in", in the story's order.
 - **Canon.**

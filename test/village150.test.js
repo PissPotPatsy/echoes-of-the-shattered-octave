@@ -47,6 +47,7 @@ check(/Hesper's people take in wreck-orphans/.test(src) && /after the game's sea
       window.requestAnimationFrame = () => 0;
       const P = PEOPLE148, H = HOMES150, o = {}, flags = JSON.stringify(G.flags);
       try { PRESETS.apply('high'); } catch (e) { /* none */ }
+      GFX.lived160 = false;   // (Phases 160 and 162 seat the Bellwether's drinkers and Hesper's children: this suite tests Phase 150's own standing people)
       const ppl = (m) => m.entities.filter((e) => e && e._p148 && e.kind === 'npc');
       const vis = (m) => ppl(m).filter((e) => !e.hidden).length;
       const built = buildAllMaps();

@@ -41,15 +41,16 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
       const o = {}, flags = JSON.stringify(G.flags), L = LIVED160;
       const go = (id, h, pos) => { G.day = 3; G.tod = h / 24; loadMap(id, pos || undefined); G.state = 'play'; G.keys = {}; update(0.05); update(0.05); try { closeModal(); hide('#event'); } catch (x) { /* none */ } return G.maps[id]; };
       const sitting = () => L.PEOPLE.list.filter((e) => e._l160p.state === 'sit');
-      // 1. structure
+      // 1. structure (Phase 162's shaped ceilings are tested in test/rooms162.test.js)
       const tav = go('tavern', 12);
       o.tavCeil = tav.ceilAt(8, 6); o.tavDoor = tav.ceilAt(8, 11); o.tavFloor = tav.floor; o.tavBar = tav.get(3, 2) && tav.get(3, 2).top;
-      o.heights = Object.keys(L.ROOMS).filter((id) => L.ROOMS[id].ceil).every((id) => { const m = G.maps[id]; if (!m) return true; const sp = m.spawn; return Math.abs(m.ceilAt(sp.x | 0, sp.y | 0) - L.ROOMS[id].ceil) < 1e-6; });
+      o.heights = Object.keys(L.ROOMS).filter((id) => L.ROOMS[id].ceil && !L.ROOMS[id].shape).every((id) => { const m = G.maps[id]; if (!m) return true; const sp = m.spawn; return Math.abs(m.ceilAt(sp.x | 0, sp.y | 0) - L.ROOMS[id].ceil) < 1e-6; });
       // 2. every room dressed: a mesh, its pieces, nothing on a wall
       o.rooms = {};
       for (const id of Object.keys(L.ROOMS)) {
         if (!G.maps[id]) { o.rooms[id] = 'missing'; continue; }
-        const m = go(id, 12), D = m._l160;
+        const m = go(id, 12); if (G.mapId !== id) { delete o.rooms[id]; continue; }   // (a ship behind a story flag puts you ashore: Phase 162's suite boards her)
+        const D = m._l160;
         const onWall = D ? D.pieces.filter((p) => p.t !== 'item' && p.t !== 'counter' && p.x != null && p.t !== 'pegs' && p.t !== 'board' && p.t !== 'dulcimer' && p.t !== 'seal' && p.t !== 'wallshelf' && p.t !== 'shelf' && p.t !== 'ladder' && m.isBlocked(p.x | 0, p.y | 0) && !(m.get(p.x | 0, p.y | 0) || {}).top).length : -1;
         o.rooms[id] = D ? { verts: D.stat.length / 12, pieces: D.pieces.length, seats: D.seats.length, onWall } : 'none';
       }
