@@ -12,8 +12,8 @@
 //     Gideon Thrale the Bellwether, the sutler the Tally. Whoever is off is not there (abed, upstairs, in the rota's
 //     rest); whoever is on stands behind the bar. The night keepers are [PROPOSED], and so are their lines. The book gives
 //     none of this, and does not say the Boar ever shuts (Book One, MS 1369 to 1382, 1510, 1614).
-//  2. MEAL HOURS. Every household that sits to eat does so between six in the morning and ten at night (the beds take
-//     their sleepers at ten, js/lived160.js): breakfast, the midday meal, supper, and a late cup.
+//  2. MEAL HOURS. Every household that sits to eat does so between six in the morning and eleven at night (the beds take
+//     their sleepers at eleven, js/lived160.js; ten until the owner's ruling of 8 Dec 2026): breakfast, the midday meal, supper, and a late cup.
 //  3. THE CORDON. Phase 146d's troopers (js/cordon146.js) keep three watches: 00 to 08, 08 to 16 and 16 to 24. In each,
 //     one stands at the barrier, one sits writing at the hut's table (js/lived160.js seats him), and the other two sleep
 //     on their cots in the hut. The man at the barrier goes to the cots at the change; the one who wrote takes the pole.
@@ -237,9 +237,9 @@ const SHIFTS176 = (function () {
   }
   const trooperLook = (i) => 'p146c_tr_' + 'abcd'[((i % 4) + 4) % 4];
 
-  // ---------------------------------------------------------------- 2. meal hours: six in the morning to ten at night
-  // (the beds take their sleepers at ten; js/lived160.js)
-  const cupLate = () => { const h = hourNow(); return h >= 20.25 && h < 22 ? 'cup' : 'bowl'; };
+  // ---------------------------------------------------------------- 2. meal hours: six in the morning to eleven at night
+  // (the beds take their sleepers at eleven; js/lived160.js)
+  const cupLate = () => { const h = hourNow(); return h >= 20.25 && h < 23 ? 'cup' : 'bowl'; };
   function applyRoles() {
     unsetAll();
     if (!on()) return;
@@ -274,8 +274,8 @@ const SHIFTS176 = (function () {
     // the Redoubt's taverns (already open at every hour: the profile makes the small hours quieter)
     if (T) setProp(T, 'fill', { get: () => fillAt('p114_taverns') });
     // the households: breakfast, the midday meal, supper, a late cup
-    if (Hh) { setProp(Hh, 'hours', { value: [[6.5, 7.5], [12, 13], [18, 19.25], [20.5, 21.5]] }); setProp(Hh, 'item', { get: cupLate }); }
-    if (O) { setProp(O, 'hours', { value: [[7, 7.75], [12, 12.75], [18, 19.25], [20.5, 21.25]] }); setProp(O, 'item', { get: cupLate }); }
+    if (Hh) { setProp(Hh, 'hours', { value: [[6.5, 7.5], [12, 13], [18, 19.25], [20.75, 22.75]] }); setProp(Hh, 'item', { get: cupLate }); }
+    if (O) { setProp(O, 'hours', { value: [[7, 7.75], [12, 12.75], [18, 19.25], [20.5, 22.5]] }); setProp(O, 'item', { get: cupLate }); }
     // the hanging house of the Umbral Tiers keeps the night-folk's day ("The Tiers slept in the morning; they lived at night", Book Two, Part Two, 2911): its family sit to eat from eleven to eleven
     if (U) { setProp(U, 'hours', { value: [[11, 23]] }); if (U.work) setProp(U.work, 'hours', { value: [[11, 21]] }); }
     // the Cordon's hut: the one who writes at the table is whoever has it this watch
@@ -397,7 +397,7 @@ const SHIFTS176 = (function () {
   }
   function syncSleepers(m) {
     const R = L6.ROOMS[m.id]; if (!R || !m.entities) return;
-    const h = hourNow(), night = h < 6 || h >= 22;
+    const h = hourNow(), night = h < 6 || h >= 23;
     const asleep = on() && L6.on() && L6.peopled(m.id) && ((m.id === HUT && cordonOn()) || (R.household && night));
     for (const e of m.entities) {
       if (!e || e.kind !== 'deco') continue;

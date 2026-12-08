@@ -332,8 +332,8 @@ const ROOMS178 = (function () {
 
   // ---- the lockkeeper's hours (the clock, not the wall clock)
   // outside: on the porch from 06:40 to 18:30; in at dusk. Inside: breakfast 06:00-06:30, to the door at 06:30; supper from
-  // 18:35 (a bowl and a mug to 19:40), the mug and the ledger till 21:55, then to bed (the household's sleepers show at 22:00).
-  const H = { out0: 6.65, in0: 18.5, sup0: 18.55, sup1: 19.7, bed0: 21.9, wake: 6.0, brk1: 6.5 };
+  // 18:35 (a bowl and a mug to 19:40), the mug and the ledger till 22:55, then to bed (the household's sleepers show at 23:00).
+  const H = { out0: 6.65, in0: 18.5, sup0: 18.55, sup1: 19.7, bed0: 22.9, wake: 6.0, brk1: 6.5 };
   const inEvening = (h) => h >= H.sup0 && h < H.bed0;
   const inMorning = (h) => h >= H.wake && h < H.brk1;
   const seated = (h) => inEvening(h) || inMorning(h);
@@ -364,10 +364,10 @@ const ROOMS178 = (function () {
     const PE = L6.PEOPLE, h = hourNow();
     for (const e of PE.list) if (e._r178 && e._p148) delete e._p148;   // (his own talk and trade, not a bystander's line)
     // light: the candle on the table while he is up, at dusk and dawn
-    const lamp = m._r178light; if (lamp) { const lit = on() && ((h >= 18 && h < 22.2) || (h >= 5.6 && h < 6.7)); lamp.lightCol = lit ? [66, 48, 22] : [0, 0, 0]; }
+    const lamp = m._r178light; if (lamp) { const lit = on() && ((h >= 18 && h < 23.2) || (h >= 5.6 && h < 6.7)); lamp.lightCol = lit ? [66, 48, 22] : [0, 0, 0]; }
     // his bed
     const bed = m.entities.find((e) => e && (e.sprite === 'bed' || e._s176spr === 'bed'));   // (js/shifts176.js paints the sleeper into the bed's picture at night)
-    if (bed) bed.label = h >= 22 || h < 6 ? TX.bedAsleep : TX.bed;
+    if (bed) bed.label = h >= 23 || h < 6 ? TX.bedAsleep : TX.bed;
     const show = on() && crowdsOn() && L6.peopled(TOB) && reachNow();
     let cur = PE.list.find((e) => e._r178);
     const first = T178.m !== m; T178.m = m;
