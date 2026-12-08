@@ -175,7 +175,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       loadMap(next);
       // scenery props and grass (js/scenery.js, js/flora.js) and other decorations their modules re-create on
       // every visit (marked _decor: chimneys, torches, stand-ins) are transient by design and are not corpses
-      const effect = e => e.transient && !e._scn && !e._flora && !e._decor;
+      // nor are the living world's people and their things (Phases 148 to 157, `_p148`) or Tobin's page that Phase 154 sets down (`_p154c`)
+      const effect = e => e.transient && !e._scn && !e._flora && !e._decor && !e._p148 && !e._p154c;
       check(!map.entities.some(effect), 'departure clears all old-area corpses/effects');
       loadMap(id, cam);
       check(!G.ents.some(effect), 'revisit does not resurrect corpses');

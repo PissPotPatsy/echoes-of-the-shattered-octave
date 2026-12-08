@@ -2533,6 +2533,9 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 174: a full run of every suite (8 Dec)
+Record: `story/Game Layer/Phase 174 - A full run of every suite (record).md`. No lore changed. The lived-in rooms' Options line now has its French ("Pièces habitées"). Seven older suites were taught about the lived-in rooms and the living world, and three suites stay red as they were before today (deep16, portraits, sync19).
+
 #### Phase 173: the rooms measured for speed (8 Dec)
 Record: `story/Game Layer/Optimisation of 8 Dec 2026, part two - the rooms measured.md`. No lore changed and no code changed: the lived-in rooms of Phases 162–168 cost 0.3% of the processor at most; the larger costs found are the picture itself and first-time painting of people's poses.
 

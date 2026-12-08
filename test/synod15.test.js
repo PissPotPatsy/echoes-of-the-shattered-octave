@@ -409,8 +409,9 @@ const sigEnts = (page) => page.evaluate(() => JSON.stringify(G.map.entities.map(
     const ON = await boot(browser); allErrors.push(ON.errors);
     await ON.page.evaluate(() => { SYNOD15.cfg.sermons = false; SYNOD15.cfg.wash = false; SYNOD15.cfg.eclipse = false; });
     check(await OFF.page.evaluate(() => typeof SYNOD15 === 'undefined'), 'the control game really runs without the module');
+    // (Phase 160's lived-in rooms are off on both pages: their people come and go by each page's own clock)
     for (const [day, tod, map] of [[4, 0.75, 'chapel'], [5, 0.3, 'chapel'], [4, 0.75, 'oakhaven'], [7, 0.8, 'tavern']]) {
-      for (const P of [OFF.page, ON.page]) await P.evaluate(([day, tod, map]) => { for (const k of Object.keys(G.flags)) delete G.flags[k]; G.day = day; G.tod = tod; G.state = 'play'; loadMap(map); G.state = 'play'; if (window.SYNOD15) SYNOD15.syncChapel(); }, [day, tod, map]);
+      for (const P of [OFF.page, ON.page]) await P.evaluate(([day, tod, map]) => { for (const k of Object.keys(G.flags)) delete G.flags[k]; G.day = day; G.tod = tod; G.state = 'play'; GFX.lived160 = false; loadMap(map); G.state = 'play'; if (window.SYNOD15) SYNOD15.syncChapel(); }, [day, tod, map]);
       await OFF.page.waitForTimeout(100);
       const sa = await sigEnts(OFF.page), sb = await sigEnts(ON.page); const A_ = JSON.parse(sa).map(x => JSON.stringify(x)), B_ = JSON.parse(sb).map(x => JSON.stringify(x));
       check(sa === sb, `switch off: ${map} on day ${day} has the same entities as a game without the module: only-without ${A_.filter(x => !B_.includes(x)).slice(0, 4).join(' ')} only-with ${B_.filter(x => !A_.includes(x)).slice(0, 4).join(' ')}`);

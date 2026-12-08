@@ -254,7 +254,9 @@ async function boot(browser, opts) {
       o.reach = { door: reach(8.5, 9.5, 8.5, 10.6), cellar: reach(8.5, 9.5, 3.5, 8.4), bonesSide: reach(8.5, 9.5, 3.4, 6.5), bar: reach(8.5, 9.5, 5.5, 4.6), hearth: reach(8.5, 9.5, 13.9, 6.5) };
       check(o.reach.door && o.reach.cellar && o.reach.bonesSide && o.reach.bar, 'seated patrons block no path: spawn reaches the door, the cellar, the Bones table and the bar ' + JSON.stringify(o.reach));
       // nobody moved by the seating itself
-      const before = ents.map(e => [e.x, e.y]); __still(); __run(30); const moved = ents.filter((e, i) => e.id !== 'hetty' && Math.hypot(e.x - before[i][0], e.y - before[i][1]) > 1e-9).length;
+      // (Phase 160's lived-in rooms bring their own people, who come, fetch and go: they are held out; this is folk14's seating)
+      const l160 = (e) => Object.keys(e).some((k) => k.startsWith('_l160'));
+      const before = ents.map(e => [e.x, e.y]); __still(); __run(30); const moved = ents.filter((e, i) => e.id !== 'hetty' && !l160(e) && Math.hypot(e.x - before[i][0], e.y - before[i][1]) > 1e-9).length;
       check(moved === 0, 'seating moves nobody (positions identical after 30 s)');
       // the cycle: tankards and spoons, four lifts, tankard tilts, spoon does not
       const kinds = new Set(), lifts = new Set(), tilt = new Set(); let drinks = 0, lastK = -1;
@@ -281,7 +283,7 @@ async function boot(browser, opts) {
       G.tod = 19 / 24; Weather.hold('clear'); __stage('tavern', 8.5, 10.4, -Math.PI / 2); TOWNSFOLK.apply(true); __run(1);
       const h = G.ents.find(e => e.id === 'hetty'), home = [h.homeX, h.homeY];
       Engine.cam.x = 15.5; Engine.cam.y = 10.5;      // the player waits far off, in the corner
-      const others = G.ents.filter(e => e !== h && (e.kind === 'npc' || e.kind === 'deco')).map(e => [e, e.x, e.y]);
+      const others = G.ents.filter(e => e !== h && (e.kind === 'npc' || e.kind === 'deco') && !Object.keys(e).some((k) => k.startsWith('_l160'))).map(e => [e, e.x, e.y]);   // the lived-in rooms' own people and their cups come and go (Phase 160)
       FOLK14.serve.since = 100;
       let maxAway = 0, nearPatron = 1e9, minClear = 1e9, hit = false, back = false; const states = new Set();
       for (let i = 0; i < 1200; i++) {
@@ -324,6 +326,8 @@ async function boot(browser, opts) {
       // Phase 76 (js/paintfolk76.js) rigs a painting in a quiet moment, on a timer: when a person's picture changes from still to
       // moving is not the same on two pages, so the moving paintings are held out of this comparison of the folk14 switches.
       if (typeof GFX !== 'undefined') GFX.paintfolk = false;
+      // and Phase 160's lived-in rooms, whose people come and go by the game's clock (this compares the folk14 switches only)
+      if (typeof GFX !== 'undefined') GFX.lived160 = false;
       const trace = [], pos = [];
       const saved = { animCreature, animDirectionalSprite, update, loadMap, restoreGame };
       const sums = new WeakMap(); const sum = (sp) => { let v = sums.get(sp); if (v === undefined) { v = 2166136261; for (let i = 0; i < sp.data.length; i++) { v ^= sp.data[i]; v = Math.imul(v, 16777619); } v = (v >>> 0) ^ (sp.w * 1000 + sp.h); sums.set(sp, v); } return v; };
