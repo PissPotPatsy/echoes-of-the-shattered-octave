@@ -115,7 +115,7 @@ const HOMES150 = (function () {
         ['p95_ladder', 4.5, 4.3, TX.stepsRock, { solid: false, radius: 0.3, use: 'p150_odown' }], LAMP(7.5, 1.3, TX.longTable, 0.3),
         ...[[5.0, 6.5], [7.0, 6.5], [9.0, 6.5], [11.0, 6.5], [13.4, 6.5], [5.0, 9.2], [7.0, 9.2], [9.0, 9.2], [11.0, 9.2]].map(([x, y]) => ['bed', x, y, TX.cots, { radius: 0.4, scale: 0.6 }]),
         LAMP(13.6, 9.4, TX.cots, 0.18), ['p31_window', 14.6, 7.8, TX.window, { solid: false, radius: 0.05 }],
-        ['p29_bed', 13.6, 1.6, TX.carers, { radius: 0.45, scale: 0.8 }], ['p12_basket', 12.4, 3.6, TX.carers, { radius: 0.3 }], LAMP(14.4, 3.6, TX.carers, 0.24),
+        ['p29_bed', 13.6, 1.6, TX.carers, { radius: 0.45, scale: 0.8 }], ['p29_bed', 12.3, 1.5, TX.carers, { radius: 0.4, scale: 0.75 }], ['p12_basket', 12.4, 3.6, TX.carers, { radius: 0.3 }], LAMP(14.4, 3.6, TX.carers, 0.24),
       ] });
   }
   function buildOrphCellar() {

@@ -824,9 +824,43 @@ const PEOPLE148 = (function () {
     return K.out.length;
   }
 
+  // ---------------------------------------------------------------- room for everyone (Phase 151, js/housing151.js)
+  // the owner, 7 Dec: "enough housing for the amount of people that live in each area". The pickers go home at night,
+  // and home is one of three cottages; the drovers who stay are in the rooms over the Bellwether; the Watch sleeps by
+  // turns in the bunk-halls; the chain-crews off the winch are in their berth. [PROPOSED] who is where.
+  function dressCot(m) {
+    const K = kit(m), C = (night) => ({ id: 'p150_combe', set: 'combe', night });
+    const at = { p151_cot_hay: [[3.0, 2.4, 0, 'p150_farmer', 'nightonly'], [4.6, 4.2, PI, 'p150_farmwife', 'nightonly'], [2.4, 4.6, 0, 'p150_farmkid', 'nightonly'], [1.6, 3.0, 0, 'p150_farmwife', 'stay']],
+      p151_cot_cob: [[2.6, 5.0, 0, 'p150_farmer', 'nightonly'], [4.4, 3.0, PI, 'p150_farmwife', 'nightonly'], [8.2, 6.0, PI, 'p150_farmkid2', 'nightonly'], [8.6, 5.6, PI / 2, 'p150_farmkid', 'nightonly'], [2.6, 2.4, 0, 'p150_farmgirl', 'nightonly']],
+      p151_cot_yeo: [[3.0, 2.0, 0, 'p150_picker', 'nightonly'], [5.2, 3.4, PI, 'p150_farmgirl', 'nightonly'], [5.6, 1.6, PI / 2, 'p150_farmwife', 'stay']] }[m.id] || [];
+    for (const [x, y, f, spr, night] of at) K.one(x, y, f, spr, C(night));
+    return K.out.length;
+  }
+  function dressRooms(m) {
+    const K = kit(m), D = { id: 'p150_drover', set: 'bellwether', night: 'nightonly' };
+    for (const [x, y, f] of [[1.6, 6.4, -PI / 2], [5.4, 4.6, PI / 2], [7.4, 6.2, -PI / 2], [11.6, 4.6, PI / 2]]) K.one(x, y, f, 'p150_drover', D);
+    return K.out.length;
+  }
+  function dressLong(m) {
+    const K = kit(m); let k = 600;
+    for (const [x, y, f] of [[8.0, 14.0, 0], [27.0, 14.8, PI], [36.0, 14.0, PI / 2]]) K.pair(x, y, f, k++, { set: 'halls' });
+    for (const [x, y] of [[8.0, 6.0], [30.0, 6.0], [8.0, 22.5], [30.0, 22.5]]) K.one(x, y, (k++ % 2) ? 0 : PI, look(k), { set: 'halls' });
+    return K.out.length;
+  }
+  function dressBarrack(m) {
+    const K = kit(m); let k = 640;
+    K.pair(5.5, 6.0, 0.3, k++, { set: 'redoubt' }); K.one(5.5, 11.4, PI / 2, look(k++), { set: 'redoubt' });
+    return K.out.length;
+  }
+  function dressBerth(m) {
+    const K = kit(m), C = { id: 'p149_crew', set: 'chains' };
+    K.one(3.4, 4.0, 0, 'p149_crew2', C); K.one(8.2, 4.0, PI, 'p149_crew1', Object.assign({ night: 'nightonly' }, C));
+    return K.out.length;
+  }
   const DRESSERS = { p22_combe: dressCombe, p22_bellwether: dressBellwether, p150_farmcellar: dressFarmCellar,
     cantabile_cay: dressCay, p150_orphans: dressOrphans, p150_orphcellar: dressOrphCellar, p149_home_a: dressHome, p149_hold_a: dressHold, p100_wall: dressWall, p100_halls: dressHalls, p114_redoubt: dressRedoubt, p114_taverns: dressTaverns, p114_guard: dressGuard,
-    p92_tiers: dressTiers, p94_anchorage: dressAnchorage, p97_mile: dressMile };
+    p92_tiers: dressTiers, p94_anchorage: dressAnchorage, p97_mile: dressMile,
+    p151_cot_hay: dressCot, p151_cot_cob: dressCot, p151_cot_yeo: dressCot, p151_bellrooms: dressRooms, p151_halls: dressLong, p151_rzb_n: dressBarrack, p151_rzb_s: dressBarrack, p151_berth: dressBerth };
   function dress(maps) {
     if (!maps) return 0;
     paint(); defs();
@@ -939,6 +973,6 @@ const PEOPLE148 = (function () {
   }
   try { wire(); } catch (e) { warnOnce('wire', e); }
 
-  return { TX, TEXTS, on, setOn, level, DRESSERS, LOOKS, CARRY, dress, dressOne, dressWall, dressHalls, dressRedoubt, dressTaverns, dressGuard, dressTiers, dressAnchorage, dressMile, dressHome, dressHold, dressCombe, dressBellwether, dressFarmCellar, dressCay, dressOrphans, dressOrphCellar, paintSol, paintVillage, tick, settle, talkTo, lineFor, paint, hash, along, pathLen, night };
+  return { TX, TEXTS, on, setOn, level, DRESSERS, LOOKS, CARRY, dress, dressOne, dressWall, dressHalls, dressRedoubt, dressTaverns, dressGuard, dressTiers, dressAnchorage, dressMile, dressHome, dressHold, dressCombe, dressBellwether, dressFarmCellar, dressCay, dressOrphans, dressOrphCellar, dressCot, dressRooms, dressLong, dressBarrack, dressBerth, paintSol, paintVillage, tick, settle, talkTo, lineFor, paint, hash, along, pathLen, night };
 })();
 if (typeof window !== 'undefined') window.PEOPLE148 = PEOPLE148;
