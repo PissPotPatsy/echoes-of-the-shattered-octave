@@ -166,8 +166,10 @@ const HELPERS = () => {
     const hz = await page.evaluate(() => {
       const o = {};
       S.stage('deepwoods', 27.5, 38.0, 1.57, 0.5);
-      const camp = G.ents.find(e => e.sprite === 'campfire');
-      const a = S.frame(G.ents, [], 5), b = S.frame(G.ents, ['heatHaze'], 5), idx = S.diff(a, b);
+      // only what stands still: the game loop runs beside the test, and the camp's people (Phase 156) walk between two renders
+      const E = G.ents.filter(e => e.kind !== 'npc' && e.kind !== 'enemy');
+      const camp = E.find(e => e.sprite === 'campfire');
+      const a = S.frame(E, [], 5), b = S.frame(E, ['heatHaze'], 5), idx = S.diff(a, b);
       const sc = camp._screen, w = a.w;
       let outside = 0, srcPx = 0, above = 0;
       for (const i of idx) {
@@ -178,12 +180,12 @@ const HELPERS = () => {
       }
       o.camp = { n: idx.length, outside, srcPx, above, box: [sc.x0, sc.y0, sc.x1, sc.y1] };
       // the shimmer moves with time
-      const c2 = S.frame(G.ents, ['heatHaze'], 5.3); o.moves = S.diff(b, c2).length;
+      const c2 = S.frame(E, ['heatHaze'], 5.3); o.moves = S.diff(b, c2).length;
       // reduce motion = off
-      GFX.reduceMotion = true; const r = S.frame(G.ents, ['heatHaze'], 5); o.rm = S.diff(a, r).length; GFX.reduceMotion = false;
+      GFX.reduceMotion = true; const r = S.frame(E, ['heatHaze'], 5); o.rm = S.diff(a, r).length; GFX.reduceMotion = false;
       // depth: something standing in front of the fire is not moved
       const cam = Engine.cam, man = S.npc('townsman', cam.x, cam.y + 1.9);
-      const e2 = G.ents.concat([man]), a2 = S.frame(e2, [], 5), b2 = S.frame(e2, ['heatHaze'], 5), idx2 = S.diff(a2, b2);
+      const e2 = E.concat([man]), a2 = S.frame(e2, [], 5), b2 = S.frame(e2, ['heatHaze'], 5), idx2 = S.diff(a2, b2);
       o.front = { moved: idx2.filter(i => a2.mbuf[i] === 6 && a2.dbuf[i] < camp._screen.z - 0.1).length };
       // the Steam Golem, outdoors in front of the far country
       S.stage('oakhaven', 23.5, 20.5, -1.57, 0.5); const gol = S.mk('golem', 23.5, 17.0);

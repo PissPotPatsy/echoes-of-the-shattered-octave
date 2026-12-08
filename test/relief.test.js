@@ -39,8 +39,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       check(G.map.relief === true && G.map.lvls === null, 'Oakhaven has relief (towers, roofs, parapets) but still no height field');
       check(Math.abs(G.map.maxTop - 4.1) < 1e-6, 'the Chapel tower is the tallest thing in Oakhaven');   // Phase 97: raised with the houses (the owner: "the roofs are to low")
       check(G.map.get(49, 11).top === 0.3 && G.map.get(36, 19) === null && G.map.get(20, 49).top === 0.32, 'the plinth and parapets keep their heights after the town is built; where the mast stood is open ground (Phase 123: it is on the quarry rim)');
-      go('tavern', 8.5, 10.5, 0);
+      // the Boar as built (Phase 160's lived-in rooms give it its beams and a ceiling of its own height, which is relief)
+      GFX.lived160 = false; go('tavern', 8.5, 10.5, 0);
       check(G.map.relief === false, 'interiors without relief keep the flat renderer');
+      GFX.lived160 = true; go('tavern', 8.5, 10.5, 0);
+      check(G.map.relief === true, 'the Boar lived in (Phase 160) has its own ceiling height, so it is drawn with relief');
       go('oakhaven', 23.5, 20.5, -1.57);
       check(G.player.feet === 0 && Engine.cam.z === 0.88, 'Oakhaven streets stand at the new eye height');
 

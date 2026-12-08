@@ -70,6 +70,9 @@ async function boot(browser, block) {
       // from still to moving is not the same on two pages. The Chapel scene draws its people; hold the moving paintings out
       // of this page-to-page comparison (as test/folk14.test.js does).
       GFX.paintfolk = false;
+      // the same for the lived-in rooms (Phase 160, art, so on in Original too): their people come and go by the game's clock,
+      // which does not run at the same pace on two pages; and Phase 162's window lights follow the hour
+      GFX.lived160 = false;
       return scenes.map(([m, x, y, d, tod]) => { go(m, x, y, d); return hash(grab(tod, d, m === 'chapel')); });
     }, { scenes, preset });
     for (const flag of ['rite', 'plain']) {
