@@ -554,6 +554,8 @@ She had not known what she expected. Something. That it would look different, no
 
 And pigeons. She had forgotten the pigeons.
 
+Beyond the Arbiterium's roof stood the one thing in the Organum that had been made beautiful on purpose: the Chapel of the Organum, older than the pipes, its whole roof a field of stained glass on ribs of steel and copper gone green. On a grey morning it showed nothing, a dark hump of leading against the sky. She had seen it once on a clear day, in her first spring, and stood in the square with her ledger against her chest while the colours came down through it, until a clerk behind her said *Noted?* and she moved on.
+
 Clerks crossed the square in twos and threes with ledgers under their arms. They did not talk. Nobody in Registry Square talked in the open; it was not done. Their footsteps went across the paving, and the pipes breathed in the wind overhead, a low vast chord with no top and no bottom. And in the south-east corner of the square, under a striped canvas awning so faded you could not tell what colour the stripes had been, a coffee stall.
 
 She stopped.
