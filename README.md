@@ -102,6 +102,12 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
 | ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
 
+**Whisper-Grove's rooms, and Wethercombe's chimneys (Phase 161, 8 December 2026).** Whisper-Grove's people are Hollows, who set their tables and never sit down to them. So their houses stand as the night left them, under three years of dust: Halder Wick's table laid for four with a loaf gone to stone, Ivo Renn's two bowls, the hearths cold. The Cloister has its risers in three tiers with chalk crosses and one small shoe. The Malting's clerks sit at their desks, and a Cordon trooper writes his weekly return. Wethercombe's thatched cottages now have their stone stacks over the hearths, smoking.
+
+| | |
+|---|---|
+| ![The Malting's clerks at their desks](screenshots/p161/161-malting.jpg) | ![A Wethercombe cottage's stack](screenshots/p161/161-combe.jpg) |
+
 **The optimisation of 8 December 2026.** Three costs measured and removed, each giving the same answers as before:
 - a look for a body under the crosshair no longer asks about every tuft of grass, which was the largest cost of Wethercombe's world step;
 - the 3D view's sprite chooser is no longer timed with two clock reads per sprite per frame;
