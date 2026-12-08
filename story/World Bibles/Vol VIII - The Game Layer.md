@@ -2533,11 +2533,23 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
-#### Phase 179: the Organum, first version (built, 8 Dec; the look still being worked)
+#### Phase 181: bed at eleven, and Reyes's line on Hale (8 Dec, the owner's rulings)
+Record: `story/Game Layer/Phase 181 - Bed at eleven, and Reyes's line on Hale (record).md`.
+- **Ruled 8 Dec:** "yes move the bed time" and "yes change the line if needed".
+- **Bed at eleven.** Households' beds take their sleepers at 23:00, not 22:00. That is `js/lived160.js`'s night, Phase 176's painted sleepers, and Tobit Dree, who now goes to bed at 22:55 with his candle lit till then. The late cup now runs into the evening and ends by 22:45 (households 20:45–22:45, the orphanage 20:30–22:30), inside the owner's six-to-eleven. The Cordon's hut and the taverns are unchanged: they keep their own watches.
+- **Reyes's weekly return [PROPOSED, Phase 146d].** "I have put him on the brazier where I can see him" no longer matched Phase 176's three watches, where nobody stands at the brazier between turns. It now reads "When he is off the pole I keep him in the hut, where I can see him." It stays true at every hour of the rota: off the pole, a trooper is at the hut's table or on its cots. French: "Quand il n'est pas à la barrière, je le garde dans la cabane, où je peux le voir." Trooper Hale is the game's (Phase 146d), not Book Three's Orrin Hale.
+
+#### Phase 179: the Organum (built, 8 Dec; stage 4 merged, the look still being worked)
 Record: `story/Game Layer/Phase 179 - The Organum (record).md`. An extra in its own session, Harvestmonth 419; the player is a new clerk on his first day (ruled).
 - **Canon:** see the Phase 171 brief §2. Built from it: the pipes (as ruled 8 Dec: house-high at the edge, great ranks to four hundred feet, six-hundred-foot giants round the Choir-Hall); the keyboard streets; the west gate under a short rank of pipes; Registry Square's four sides; the Arbiterium's mast; Ambrose's stall; the Hall of Carriage's Receiving room, no further; the hour chord; Quist's Rootday address; Hester Vell's tea.
 - **Ruled 8 Dec:** the Chapel of the Organum as the Church's great church, under a roof of stained glass on steel and copper, telling the Church's own story.
 - **[PROPOSED]:** the city's plan and the number of pipes; the Chapel's place, its nave, apse and bronze tuning bar, the sixteen windows' scenes; the clerk's day in order; the people's hours.
+- **Ruled 8 Dec (afternoon):** "the wall at the end of the domed church should have a massive mural that point to the epitome of the religious order and perhaps a large statue attacked to the wall in the very center with the mural point to and radiating off of it."
+- **Stages 3 and 4 (8 Dec) [PROPOSED]:**
+  - **The apse mural:** painted gold rays radiate from the statue across the wall and half-dome. Round it are the eight Spires in their laws' colours, ranks of choristers, the Synod and the nine crowned, under ONE NOTE · ONE LAW · ONE HAND.
+  - **The statue:** a faceless Architect, hooded and robed, on a corbel, holding a gilded Spire point-down at the breast. The bar over the altar was taken away, because with the Spire it read as a cross.
+  - **The vault:** every bay is a leaded scene, read from the door to the apse: the Architects' making, the eight Spires, the Synod raising the first pipes, the stewards, the Law given, the surplus of the Light, the crown restored, the Pure Note. Each scene has look-text and French, and the floor's coloured pools come from the scene above.
+  - **The approach:** a rise two miles out on the road, from which the walled city shows whole at true scale.
 
 #### Phase 178: the scriptorium roofless, and Tobit Dree's house (built, 8 Dec)
 Record: `story/Game Layer/Phase 178 - The scriptorium roofless, and Tobit Dree's house (record).md`.
@@ -2548,6 +2560,18 @@ Record: `story/Game Layer/Phase 178 - The scriptorium roofless, and Tobit Dree's
   - the shelves under canvas;
   - the cold stoves;
   - Tobit's hours (in at 18:30), his house, its furniture, the green lantern, and the news he sells inside.
+
+#### Phase 176: taverns round the clock, meal hours and the Cordon's shifts (built, 8 Dec)
+Record: `story/Game Layer/Phase 176 - Taverns round the clock, meal hours and the Cordon's shifts (record).md`.
+- **Ruled:** "Taverns should be around the clock with a new person working at different times during the day when others would normally be off"; "Meal hours between 6 am and 11 pm."
+- **Canon kept:** Hetty Bram keeps the Boar (Book One); her place at the bar is as the map has it (MS 1514 puts her out from behind it in a scene not played). The Umbral Tiers sleep in the morning (Book Two 2911), so the Vells' hanging house eats from 11:00 to 23:00.
+- **[PROPOSED]:**
+  - the night and early keepers: Maren Hallam, Corwen Tolle, Ludo Ibb, Nance Tewke, and two Redoubt sutlers;
+  - each tavern's hour-by-hour patrons;
+  - the household meals (breakfast, midday, supper, a late cup);
+  - the Cordon's three eight-hour watches (one at the barrier, one writing at the hut table, two asleep), which the owner left open;
+  - sleepers drawn in their beds;
+  - the Boar's beams as smoked oak.
 
 #### Phase 177: the graveyard (built, 8 Dec)
 Record: `story/Game Layer/Phase 177 - The graveyard (record).md`.
