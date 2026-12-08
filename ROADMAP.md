@@ -621,7 +621,7 @@ Gate: each scene is playable start to finish, closes cleanly, and changes lines,
   - ~~the Grafters' round~~ (done: #22 above);
   - ~~the Prologue~~ (done: #23 above);
   - ~~Echo I as an extra~~ (done: #24 above).
-- [ ] **The brainstorm's 24 further contradictions,** folded into R2's canon sweep. Biggest: **The four named ones are fixed (canon pass, 28 Oct, PRs #73–#81):** the crates are in the Kestrel's hold; Bettis Renn is Ivo's wife; Hob Wendle dies aboard and the tanner is Abner Fenning; the Wearer is met once. The rest of the 24 stay open; the list is in the Story Brainstorm §5.
+- [x] **The brainstorm's 24 further contradictions,** **audited 8 Dec (Phase 172; record `story/Game Layer/Phase 172 - The 24 contradictions audited (record).md`): 20 fixed in the game, 2 ruled, 2 left to the books; one leftover (the bosun's voiced "Consignment Nineteen") for the owner.** folded into R2's canon sweep. Biggest: **The four named ones are fixed (canon pass, 28 Oct, PRs #73–#81):** the crates are in the Kestrel's hold; Bettis Renn is Ivo's wife; Hob Wendle dies aboard and the tanner is Abner Fenning; the Wearer is met once. The rest of the 24 stay open; the list is in the Story Brainstorm §5.
   - ~~the crates are in Hetty's cellar, not the Kestrel's hold~~ (fixed: PR #74);
   - ~~Bettis Renn is a man in the game~~ (fixed: the canon pass, `test/canon32.test.js`);
   - ~~Hob survives~~ (fixed: PR #75);
