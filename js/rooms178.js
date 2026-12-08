@@ -207,53 +207,76 @@ const ROOMS178 = (function () {
     const x = p.x, y = p.y, hl = 0.6, hw = 0.28, col = WET.wood, lid = WET.lid, raf = WET.rafter, pale = WET.bleach, sl = WET.slate;
     const B = (a, b, w, d, c, mt) => beam3(M, a, b, w, d, c, mt || 0);
     const leg = (a, b, c) => B(a, b, 0.05, 0.05, c || mul(col, 0.85));
+    const SLC = [0.19, 0.22, 0.29], LEAD = [0.33, 0.34, 0.37], k = p.k || 0;
+    const slate = (cx, cy, z, ang, w, l, tz) => { const c = Math.cos(ang) * l / 2, s = Math.sin(ang) * l / 2; B([cx - c, cy - s, z - tz], [cx + c, cy + s, z + tz], w, 0.028, SLC, 6); };
+    const lead = (cx, cy, z, ang, w, l, tz) => { const c = Math.cos(ang) * l / 2, s = Math.sin(ang) * l / 2; B([cx - c, cy - s, z - tz], [cx + c, cy + s, z + tz], w, 0.014, LEAD, 1); };
+    // a jagged shard: a pale splinter standing out of a break, tapering to a point
+    const shard = (bx, by, bz, ang, len, lean) => { const c = Math.cos(ang) * lean * len, s = Math.sin(ang) * lean * len; B([bx, by, bz], [bx + c, by + s, bz + len], 0.055, 0.04, pale); B([bx + c, by + s, bz + len], [bx + c * 1.6, by + s * 1.6, bz + len * 1.6], 0.024, 0.02, mul(pale, 1.1)); };
+    const jag = (x0, y0, z0, n, ax, ay, len) => { for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; shard(x0 + ax * t, y0 + ay * t, z0, 3.2 * hash(k, i, 231), len * (0.6 + 0.9 * hash(k, i, 232)), 0.18 + 0.3 * hash(k, i, 233)); } };
     const kind = p.wreck;
     const endsAndLegs = (sides, lo, zl) => { for (const sa of sides) { M.box(x + sa * (hl - 0.02) - 0.015, y - hw, 0.12, x + sa * (hl - 0.02) + 0.015, y + hw, lo - 0.03, mul(col, 0.9), 0); M.box(x + sa * (hl - 0.05) - 0.025, y + hw - 0.05, 0, x + sa * (hl - 0.05) + 0.025, y + hw, lo - 0.035, mul(col, 0.85), 0); M.box(x + sa * (hl - 0.05) - 0.025, y - hw, 0, x + sa * (hl - 0.05) + 0.025, y - hw + 0.05, zl, mul(col, 0.85), 0); } };
-    if (kind === 'flat') {   // crushed flat under a rafter, the legs splayed
-      B([x - hl, y + 0.06, 0.16], [x + hl, y - 0.02, 0.2], 0.54, 0.04, lid);
-      M.box(x - 0.04, y - 0.26, 0.2, x + 0.05, y + 0.3, 0.222, pale, 0);
-      B([x - 0.62, y - 0.18, 0.05], [x - 0.82, y + 0.5, 0.06], 0.3, 0.03, mul(col, 0.9)); B([x + 0.62, y - 0.18, 0.05], [x + 0.9, y + 0.45, 0.06], 0.3, 0.03, mul(col, 0.9));
-      for (const sx of [-1, 1]) for (const sy of [-1, 1]) leg([x + sx * 0.5, y + sy * 0.2, 0.04], [x + sx * (sy > 0 ? 0.9 : 0.8), y + sy * 0.62, 0.05]);
-      B([x - 0.35, y + 0.1, 0.09], [x + 0.3, y - 0.06, 0.11], 0.5, 0.025, mul(col, 0.8));
-      B([x + 0.2, y - 1.0, 0.78], [x + 0.12, y + 0.25, 0.27], 0.17, 0.2, raf); B([x + 0.12, y + 0.25, 0.27], [x + 0.05, y + 1.05, 0.12], 0.17, 0.2, raf);
-      B([x + 0.2, y - 1.0, 0.78], [x + 0.22, y - 1.1, 0.8], 0.19, 0.22, pale);
-    } else if (kind === 'split') {   // broken in two down the middle by a beam
-      B([x - hl, y, 0.48], [x - 0.06, y, 0.12], 0.54, 0.04, lid); B([x + hl, y, 0.48], [x + 0.06, y, 0.12], 0.54, 0.04, lid);
-      M.box(x - 0.1, y - 0.27, 0.1, x - 0.04, y + 0.27, 0.17, pale, 0); M.box(x + 0.04, y - 0.27, 0.1, x + 0.1, y + 0.27, 0.17, pale, 0);
-      M.box(x - 0.02, y - 0.2, 0.08, x + 0.02, y + 0.2, 0.24, pale, 0);
+    if (kind === 'flat') {   // crushed flat under heaped slates, a sheet of lead and a rafter; the legs splayed out sideways
+      B([x - hl, y + 0.06, 0.2], [x - 0.03, y + 0.02, 0.15], 0.54, 0.04, lid); B([x + 0.04, y - 0.04, 0.13], [x + hl, y - 0.02, 0.22], 0.54, 0.04, lid);
+      jag(x - 0.05, y - 0.27, 0.15, 6, 0, 0.54, 0.2);
+      B([x - 0.62, y - 0.18, 0.05], [x - 0.95, y + 0.5, 0.06], 0.3, 0.03, mul(col, 0.9)); B([x + 0.62, y - 0.18, 0.05], [x + 1.0, y + 0.45, 0.06], 0.3, 0.03, mul(col, 0.9));
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) { leg([x + sx * 0.5, y + sy * 0.2, 0.04], [x + sx * (sy > 0 ? 1.0 : 0.85), y + sy * 0.66, 0.05]); B([x + sx * (sy > 0 ? 1.0 : 0.85), y + sy * 0.66, 0.05], [x + sx * (sy > 0 ? 1.04 : 0.89), y + sy * 0.7, 0.05], 0.06, 0.06, pale); }
+      for (let i = 0; i < 8; i++) slate(x - 0.45 + 0.13 * i, y - 0.2 + 0.4 * hash(k, i, 234), 0.24 + 0.045 * (i % 3), 0.4 + 2.4 * hash(k, i, 235), 0.28, 0.46, 0.04);
+      lead(x + 0.08, y + 0.05, 0.38, 0.3, 0.55, 1.0, 0.05); lead(x + 0.4, y + 0.1, 0.3, 1.1, 0.35, 0.6, -0.03);
+      B([x + 0.15, y - 1.05, 0.1], [x + 0.1, y + 0.0, 0.5], 0.17, 0.2, raf); B([x + 0.1, y + 0.0, 0.5], [x + 0.04, y + 1.0, 0.14], 0.17, 0.2, raf);
+      B([x + 0.15, y - 1.05, 0.1], [x + 0.17, y - 1.14, 0.1], 0.19, 0.22, pale);
+    } else if (kind === 'split') {   // broken in two by the rafter that still lies across the break, the halves angled down into a V
+      B([x - hl, y, 0.5], [x - 0.07, y, 0.1], 0.54, 0.04, lid); B([x + hl, y, 0.5], [x + 0.07, y, 0.1], 0.54, 0.04, lid);
+      jag(x - 0.09, y - 0.27, 0.1, 6, 0, 0.54, 0.24); jag(x + 0.09, y - 0.27, 0.1, 6, 0, 0.54, 0.24);
       endsAndLegs([-1, 1], 0.46, 0.44);
-      B([x - 0.45, y, 0.2], [x - 0.04, y, 0.09], 0.5, 0.025, mul(col, 0.8)); B([x + 0.45, y, 0.2], [x + 0.04, y, 0.09], 0.5, 0.025, mul(col, 0.8));
-      B([x - 0.3, y - 1.05, 1.0], [x, y + 0.05, 0.22], 0.17, 0.2, raf); B([x, y + 0.05, 0.22], [x + 0.18, y + 0.95, 0.1], 0.17, 0.2, raf);
-      B([x - 0.3, y - 1.05, 1.0], [x - 0.31, y - 1.13, 1.03], 0.19, 0.22, pale);
-    } else if (kind === 'slate') {   // a sheet of roof-slate driven through the lid; the desk is otherwise whole
+      B([x - 0.45, y, 0.2], [x - 0.07, y, 0.08], 0.5, 0.025, mul(col, 0.8)); B([x + 0.45, y, 0.2], [x + 0.07, y, 0.08], 0.5, 0.025, mul(col, 0.8));
+      B([x, y - 1.1, 0.12], [x, y + 0.05, 0.3], 0.17, 0.2, raf); B([x, y + 0.05, 0.3], [x + 0.05, y + 0.95, 0.12], 0.17, 0.2, raf);
+      B([x, y - 1.1, 0.12], [x - 0.02, y - 1.18, 0.13], 0.19, 0.22, pale);
+      slate(x - 0.3, y + 0.3, 0.3, 0.5, 0.26, 0.42, 0.06);
+    } else if (kind === 'slate') {   // a big slate standing upright out of the lid, the lid cracked all round it
       DRAW.sdesk(M, Object.assign({}, p, { wreck: null, nostuff: true }));
-      B([x - 0.12, y - 0.14, 1.0], [x + 0.16, y + 0.2, 0.4], 0.5, 0.03, sl, 6);
-      for (let i = 0; i < 7; i++) { const t = i / 7 * 6.283, r = 0.17 + 0.08 * hash(i, 5, 178); B([x + 0.02, y + 0.03, 0.6], [x + 0.02 + Math.cos(t) * r, y + 0.03 + Math.sin(t) * r * 0.7, 0.64 + 0.05 * (i % 2)], 0.035, 0.02, pale); }
-      B([x - 0.42, y + 0.05, 0.76], [x - 0.3, y + 0.2, 0.55], 0.3, 0.025, mul(sl, 0.9), 6);
-      M.box(x + 0.3, y - 0.75, 0, x + 0.52, y - 0.62, 0.014, sl, 6); M.box(x - 0.55, y + 0.62, 0, x - 0.3, y + 0.74, 0.012, mul(sl, 1.1), 6); M.box(x + 0.7, y + 0.5, 0, x + 0.84, y + 0.7, 0.012, sl, 6);
-    } else if (kind === 'tipped') {   // on its side, the lid facing the room, one leg snapped off and lying beside it
+      B([x - 0.08, y + 0.1, 0.5], [x + 0.05, y - 0.04, 1.28], 0.55, 0.04, SLC, 6);
+      for (let i = 0; i < 9; i++) { const t = i / 9 * 6.283, r = 0.17 + 0.1 * hash(i, 5, 178); shard(x + Math.cos(t) * 0.12, y + 0.03 + Math.sin(t) * 0.1, 0.57, t, 0.1 + 0.1 * hash(i, 6, 178), 0.5); void r; }
+      slate(x - 0.45, y + 0.05, 0.56, 0.2, 0.28, 0.36, 0.05);
+    } else if (kind === 'tipped') {   // on its side, the lid facing the room, a leg snapped off and lying apart
       M.box(x - hl, y + 0.3, 0, x + hl, y + 0.34, 0.58, lid, 0);
       M.box(x - hl + 0.03, y + 0.14, 0.04, x + hl - 0.03, y + 0.17, 0.52, mul(col, 0.8), 0);
       for (const sa of [-1, 1]) M.box(x + sa * (hl - 0.02) - 0.015, y + 0.0, 0.0, x + sa * (hl - 0.02) + 0.015, y + 0.3, 0.5, mul(col, 0.9), 0);
-      for (const sa of [-1, 1]) for (const z of [0.07, 0.4]) { if (sa > 0 && z > 0.3) { B([x + sa * 0.55, y + 0.3, z], [x + sa * 0.55, y + 0.2, z], 0.05, 0.05, mul(col, 0.85)); B([x + sa * 0.55, y + 0.2, z], [x + sa * 0.56, y + 0.15, z], 0.06, 0.06, pale); continue; } leg([x + sa * 0.55, y + 0.3, z], [x + sa * 0.55, y - 0.25, z]); }
-      B([x + 0.95, y + 0.62, 0.03], [x + 1.28, y + 0.12, 0.03], 0.05, 0.05, mul(col, 0.85)); B([x + 1.28, y + 0.12, 0.03], [x + 1.31, y + 0.07, 0.03], 0.06, 0.06, pale);
-    } else if (kind === 'endsmash') {   // one end smashed down to the floor, the other still standing
-      B([x - hl, y, 0.52], [x, y, 0.55], 0.54, 0.04, lid);
+      for (const sa of [-1, 1]) for (const z of [0.07, 0.4]) { if (sa > 0 && z > 0.3) { B([x + sa * 0.55, y + 0.3, z], [x + sa * 0.55, y + 0.2, z], 0.05, 0.05, mul(col, 0.85)); shard(x + sa * 0.55, y + 0.2, z - 0.02, 1.2, 0.12, 0.3); continue; } leg([x + sa * 0.55, y + 0.3, z], [x + sa * 0.55, y - 0.25, z]); }
+      B([x + 0.95, y + 0.62, 0.03], [x + 1.3, y + 0.1, 0.03], 0.05, 0.05, mul(col, 0.85)); shard(x + 1.3, y + 0.1, 0.03, 2.4, 0.1, 0.5);
+      jag(x - hl, y + 0.34, 0.5, 5, 2 * hl, 0, 0.1);
+      slate(x + 0.2, y + 0.9, 0.2, 0.3, 0.3, 0.5, 0.15); lead(x - 0.5, y + 0.7, 0.02, 0.2, 0.5, 0.8, 0);
+    } else if (kind === 'endsmash') {   // one end smashed down to the floor, the other still standing, a rafter lying on the wreck
+      B([x - hl, y, 0.52], [x - 0.02, y, 0.55], 0.54, 0.04, lid);
       endsAndLegs([-1], 0.5, 0.48);
       B([x - 0.45, y, 0.17], [x - 0.03, y, 0.17], 0.5, 0.025, mul(col, 0.8));
-      B([x, y, 0.5], [x + hl + 0.1, y + 0.1, 0.1], 0.54, 0.04, lid);
-      M.box(x - 0.05, y - 0.27, 0.48, x + 0.04, y + 0.27, 0.57, pale, 0); M.box(x + 0.04, y - 0.2, 0.4, x + 0.1, y + 0.1, 0.5, pale, 0);
-      B([x + hl + 0.05, y - 0.2, 0.05], [x + hl + 0.42, y + 0.4, 0.07], 0.3, 0.03, mul(col, 0.9));
-      leg([x + 0.5, y + 0.2, 0.04], [x + 0.95, y + 0.55, 0.05]); leg([x + 0.5, y - 0.2, 0.04], [x + 0.7, y - 0.35, 0.05]); B([x + 0.7, y - 0.35, 0.05], [x + 0.74, y - 0.38, 0.05], 0.06, 0.06, pale);
-      B([x + 0.5, y - 1.1, 0.8], [x + 0.65, y + 0.3, 0.2], 0.17, 0.2, raf); B([x + 0.5, y - 1.1, 0.8], [x + 0.49, y - 1.2, 0.83], 0.19, 0.22, pale);
-    } else if (kind === 'wedged') {   // shoved off its place, east end up on the stove, a leg gone
+      B([x + 0.02, y, 0.5], [x + hl + 0.15, y + 0.12, 0.05], 0.54, 0.04, lid);
+      jag(x - 0.02, y - 0.27, 0.5, 7, 0, 0.54, 0.2); jag(x + 0.14, y - 0.2, 0.4, 4, 0, 0.4, 0.15);
+      B([x + hl + 0.05, y - 0.2, 0.05], [x + hl + 0.5, y + 0.4, 0.07], 0.3, 0.03, mul(col, 0.9));
+      leg([x + 0.5, y + 0.2, 0.04], [x + 1.0, y + 0.6, 0.05]); leg([x + 0.5, y - 0.2, 0.04], [x + 0.7, y - 0.35, 0.05]); shard(x + 0.7, y - 0.35, 0.04, 3.7, 0.1, 0.4);
+      B([x + 0.5, y - 1.1, 0.1], [x + 0.55, y + 0.3, 0.3], 0.17, 0.2, raf); B([x + 0.5, y - 1.1, 0.1], [x + 0.49, y - 1.2, 0.1], 0.19, 0.22, pale);
+      lead(x + 0.6, y + 0.15, 0.2, 1.0, 0.4, 0.8, -0.06);
+    } else if (kind === 'wedged') {   // shoved off its place and wedged in front of the east stove, a leg gone
       const cx = x + 0.42, cy = y + 0.32, th = 0.65, c = Math.cos(th), s = Math.sin(th), R = (u, v, z) => [cx + u * c - v * s, cy + u * s + v * c, z];
       B(R(-hl, 0, 0.3), R(hl, 0, 0.8), 0.54, 0.04, lid);
       B(R(-hl + 0.1, 0, 0.12), R(hl - 0.1, 0, 0.58), 0.5, 0.025, mul(col, 0.8));
       for (const v of [-0.22, 0.22]) leg(R(-0.55, v, 0), R(-0.55, v, 0.3));
-      leg(R(0.5, -0.22, 0.05), R(0.5, -0.22, 0.76)); B(R(0.62, 0.22, 0.04), R(0.82, 0.4, 0.05), 0.05, 0.05, mul(col, 0.85)); B(R(0.82, 0.4, 0.05), R(0.86, 0.43, 0.05), 0.06, 0.06, pale);
+      leg(R(0.5, -0.22, 0.05), R(0.5, -0.22, 0.76)); B(R(0.62, 0.22, 0.04), R(0.82, 0.4, 0.05), 0.05, 0.05, mul(col, 0.85)); shard(...R(0.86, 0.43, 0.04), 2.0, 0.1, 0.5);
       B(R(-hl, -0.2, 0.28), R(-hl - 0.05, 0.28, 0.3), 0.04, 0.2, mul(col, 0.9));
+      shard(...R(0.5, -0.22, 0.76), 1.0, 0.14, 0.4); shard(...R(0.45, 0.22, 0.76), 4.0, 0.12, 0.4);
+      B([x - 0.5, y - 0.8, 0.1], [x + 0.3, y - 0.95, 0.26], 0.15, 0.17, raf); B([x - 0.5, y - 0.8, 0.1], [x - 0.53, y - 0.74, 0.1], 0.17, 0.19, pale);
+      slate(x - 0.1, y + 0.6, 0.02, 0.9, 0.3, 0.45, 0);
     }
+    rubble(M, x, y, k);
+  }
+  // the fan of what came down round a wrecked desk: broken slates, laths, splinters, a patch of plaster dust, torn lead flashing
+  function rubble(M, x, y, k) {
+    const SLC = [0.19, 0.22, 0.29], flat = (cx, cy, z, ang, w, l, col, mt) => { const c = Math.cos(ang) * l / 2, s = Math.sin(ang) * l / 2; beam3(M, [cx - c, cy - s, z], [cx + c, cy + s, z + 0.012], w, 0.02, col, mt); };
+    const dust = (cx, cy, r, a) => { const c = Math.cos(a), s = Math.sin(a), P = (u, v) => [cx + u * c - v * s, cy + u * s + v * c, 0.006]; M.quad(P(-r, -r * 0.7), P(r, -r * 0.8), P(r * 0.9, r * 0.6), P(-r * 0.8, r * 0.7), [0, 0, 1], [0.52, 0.5, 0.45], 1, [[0, 0], [1, 0], [1, 1], [0, 1]]); };
+    dust(x + 0.1, y + 0.2, 0.7, 0.3 + hash(k, 1, 241)); dust(x - 0.4, y + 0.9, 0.4, hash(k, 2, 241) * 3);
+    for (let i = 0; i < 10; i++) { const r = 0.5 + 1.1 * hash(k, i, 242), a = (hash(k, i, 243) - 0.1) * 3.1; flat(x + Math.cos(a) * r * 1.3, y + Math.sin(a) * r * 0.9 + 0.2, 0.004, hash(k, i, 244) * 3.1, 0.14 + 0.2 * hash(k, i, 245), 0.2 + 0.3 * hash(k, i, 246), SLC, 6); }
+    for (let i = 0; i < 4; i++) flat(x + (hash(k, i, 247) - 0.5) * 2.0, y + (hash(k, i, 248) - 0.3) * 1.6, 0.003, hash(k, i, 249) * 3.1, 0.035, 0.5 + 0.4 * hash(k, i, 250), WET.boards, 0);   // roof laths
+    for (let i = 0; i < 6; i++) flat(x + (hash(k, i, 251) - 0.5) * 1.8, y + (hash(k, i, 252) - 0.3) * 1.4, 0.005, hash(k, i, 253) * 3.1, 0.025, 0.12 + 0.15 * hash(k, i, 254), WET.bleach, 0);   // splinters
+    flat(x - 0.9, y + 0.5, 0.004, 0.5 + hash(k, 9, 255), 0.18, 0.7, [0.33, 0.34, 0.37], 1);   // a strip of torn lead flashing
   }
   // what the fall threw about near a wrecked desk: inkhorns, loose fresh pages (the books themselves are the readable ones)
   function clutter(M, x, y, k) {
@@ -489,8 +512,10 @@ const ROOMS178 = (function () {
       }
     }
     // the ridge: whole at the ends, torn out of the gash
-    for (const [r0, r1] of [[a0 + 0.2, g0 + 0.5], [g1 - 0.2, a1 - 0.3], [g0 + 2.4, g0 + 3.5]]) beam(M, P(r0, bm, zt - 0.02), P(r1, bm, zt - 0.02), 0.11, 0.11, WET.rafter, 0);
+    for (const [r0, r1] of [[a0 + 0.2, g0 + 0.5], [g1 - 0.2, a1 - 0.3]]) beam(M, P(r0, bm, zt - 0.02), P(r1, bm, zt - 0.02), 0.11, 0.11, WET.rafter, 0);
     beam(M, P(g0 + 0.5, bm, zt - 0.02), P(g0 + 0.9, bm + 0.05, zt - 0.1), 0.08, 0.08, WET.bleach, 0);
+    beam(M, P(g0 + 0.9, bm + 0.05, zt - 0.1), P(g0 + 2.5, bm + 0.2, zt - 1.1), 0.11, 0.11, WET.rafter, 0);   // the ridge's broken length, hanging from the splintered joint with its far end dropped
+    beam(M, P(g0 + 2.5, bm + 0.2, zt - 1.1), P(g0 + 2.58, bm + 0.22, zt - 1.2), 0.09, 0.09, WET.bleach, 0);
     // the tie-beams: whole at the ends, broken in the gash
     for (let a = a0 + 0.9, k = 0; a < a1 - 0.5; a += 1.8, k++) {
       const whole = !inGash(a, bm, k) || k === 4, h = hash(k, 60, seed);
