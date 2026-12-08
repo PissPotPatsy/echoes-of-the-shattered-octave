@@ -119,7 +119,8 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
     check(Math.abs(r.tavCeil - 1.22) < 1e-6 && Math.abs(r.tavDoor - 1.06) < 1e-6 && r.tavFloor === 't_flag' && r.tavBar === 0.5, 'the Boar: low black beams at 1.22, the door a doorway, the flags, the bar cut down to a counter (MS 1369, 1510)');
     check(r.heights, 'every room has its own ceiling height');
     const rooms = Object.entries(r.rooms);
-    check(rooms.every(([, v]) => v !== 'none' && v !== 'missing' && v.verts > 600), 'every room dressed: a mesh of its own (' + rooms.map(([k, v]) => k + ' ' + (v.verts || v)).join(', ') + ')');
+    check(rooms.every(([k, v]) => v !== 'none' && v !== 'missing' && v.verts > (k === 'p97_gutted' ? 200 : 600)),   // (Phase 163: the gutted house has nothing in it but its black beams)
+     'every room dressed: a mesh of its own (' + rooms.map(([k, v]) => k + ' ' + (v.verts || v)).join(', ') + ')');
     check(rooms.every(([, v]) => !v.onWall), 'no piece stands in a wall');
     check(r.boarSit >= 8 && r.boarSeated && r.boarStanding157 === 0, 'the Boar in the evening: ' + r.boarSit + ' sitting (seated pictures), none of Phase 157\'s left standing');
     check(r.boarDyn > 200, 'their tankards and legs are on the table and under it (' + r.boarDyn + ' vertices)');

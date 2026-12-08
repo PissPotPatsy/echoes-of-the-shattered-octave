@@ -65,7 +65,7 @@ check(!/localStorage/.test(src), 'rooms162 saves nothing');
         if (W.length > cap) o.badWin.push(id + ': ' + W.length + ' > ' + cap);
         for (const w of W) {
           const wx = Math.floor(w.x - w.nx * 0.5), wy = Math.floor(w.y - w.ny * 0.5), c = m.get(wx, wy);
-          if (!(wx === 0 || wy === 0 || wx === m.w - 1 || wy === m.h - 1)) o.badWin.push(id + ': not an outside wall');
+          { let out = true; for (let x = wx, y = wy; x >= 0 && y >= 0 && x < m.w && y < m.h; x -= w.nx, y -= w.ny) { const q = m.get(x, y); if (!q || q.door || q.portal || q.top != null) out = false; } if (!out) o.badWin.push(id + ': not an outside wall'); }
           if (!c || c.door || c.portal) o.badWin.push(id + ': on a door');
           if (w.why === 'means' && L && L.pieces.some((p) => p.t === 'hearth' && Math.hypot(p.x - w.x, p.y - w.y) < 1.0)) o.badWin.push(id + ': over a hearth');
           if (!(w.sill > 0.2 && w.sill + w.h < (m.ceilAt ? m.ceilAt(wx + w.nx, wy + w.ny) : 2))) o.badWin.push(id + ': through the ceiling');

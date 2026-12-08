@@ -108,6 +108,12 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 |---|---|
 | ![The Malting's clerks at their desks](screenshots/p161/161-malting.jpg) | ![A Wethercombe cottage's stack](screenshots/p161/161-combe.jpg) |
 
+**Sol-Luminary's rooms (Phase 163, 8 December 2026).** Under Sol-Luminary, in the Umbral Tiers, every window is painted black and no daylight gets in. In a hanging house the family sit to their scrubbed table with a cup each, speaking in the Narrow, and one of them works at the frame for black cloth. The anchor-house, the Basilica school and the Vigil have stone and limewashed vaults on ribs. The school's lancets are black glass; the Abbess's one small window shows the white peaks. Stillwater Landing turned out to have no rooms to build: its lockkeeper keeps his door shut by design. Three choices for it are in the record.
+
+| | |
+|---|---|
+| ![A hanging house: the family at table, in the dark](screenshots/p163/163-p149_home_a-12.jpg) | ![The Abbess's cell at the Vigil](screenshots/p163/163-p96_cell-11.jpg) |
+
 **Ceilings to the house, windows to the day, and Book Two's rooms (Phase 162, 8 December 2026).** Every room now has a house behind it, and the house decides its ceiling. A two-storey house in Oakhaven keeps its flat beams. The Hollow's back-to-back rows and Wethercombe's flint cottages are open to the thatch, with crooked poles in the poorest. The Greenhall rises to its carved trusses, and the tithe barn to its king-posts. The chapel has a ribbed vault, the Governor's house coved plaster with a rose, and the Coast's rooms are cut into the rock. The *Kestrel* has a ship's deck overhead.
 
 Windows sit in the outside walls, as many and as fine as the people could pay for: a shuttered cloth hole, small leads, diamond panes with curtains, round scuttles. The daylight comes in through them by the hour. In Port Cantabile, the Harbour's hands sit at the office's long table, the chandler has his customers and his helm in the window, and Marrin Tace keeps her table laid for one beside her second chair. Hesper's children sit down to supper on Driftwood Cay.

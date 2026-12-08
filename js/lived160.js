@@ -945,7 +945,7 @@ const LIVED160 = (() => {
     if (!base) return list;
     if (base.stand) { base.stand.forEach(([x, y, f], i) => list.push({ i, x, y, f, role: base, stand: true })); return list; }
     if (base.chairs) { L.pieces.filter((p) => p.t === 'chair').forEach((p, i) => { if (i % 3 === 1) list.push({ i, x: p.x, y: p.y, f: p.f, z: 0.25, role: base }); }); return list; }
-    if (base.work) { L.seats.filter((s) => s.role === 'work').forEach((s, i) => list.push(Object.assign({ i }, s, { role: base.work }))); return list; }
+    if (base.work) { L.seats.filter((s) => s.role === 'work').forEach((s, i) => list.push(Object.assign({ i: 100 + i }, s, { role: base.work }))); if (!base.hours) return list; }   // (a room can have both: Phase 163's hanging house)
     L.seats.forEach((s, i) => {
       if (s.role === 'work') return;
       const role = s.role === 'hearth' && base.hearth ? Object.assign({}, base, base.hearth) : base;
