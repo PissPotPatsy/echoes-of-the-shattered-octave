@@ -634,13 +634,14 @@ vec3 o179Glass(float side, float u, float v, float sl) {
   const float LH = ${(GH * 2 / ATH).toFixed(5)}, RH = ${(FRH / ATH).toFixed(5)};
   if (bay >= 0.0 && bay < 8.0 && v > 1.4 && v < 12.4) {
     vec2 uv = vec2((bay + (side > 0.5 ? fu : 1.0 - fu)) / 8.0, 1.0 - LH + LH * ((side > 0.5 ? 0.5 : 0.0) + ((v - 1.4) / 11.0) * 0.5));
-    return texture(uO179Glass, uv).rgb;
+    return min(texture(uO179Glass, uv).rgb, vec3(0.8, 0.74, 0.6));
   }
   if (bay >= 0.0 && bay < 8.0 && v > 13.1) {
     // the frieze of this bay, across the vault from the west eave over the crown to the east eave
     float xf = side < 0.5 ? 1.0 - (v - 13.1) / (sl - 13.1) * 0.5 : (v - 13.1) / (sl - 13.1) * 0.5;
     float top = 1.0 - LH - bay * RH;
-    return texture(uO179Glass, vec2(xf, top - RH + fu * RH)).rgb;
+    vec3 g = texture(uO179Glass, vec2(xf, top - RH + fu * RH)).rgb; float l = dot(g, vec3(0.3, 0.59, 0.11));
+    return l > 0.7 ? mix(g, vec3(0.78, 0.72, 0.58), 0.6) * (0.85 + 0.15 * o179n(vec2(u, v) * 7.0)) : g;
   }
   vec3 c = vec3(0.6, 0.1, 0.12);
   vec2 f = fract(vec2(u, v) * vec2(2.6, 2.4)); if (f.x < 0.06 || f.y < 0.06) c = vec3(0.03);
@@ -733,7 +734,7 @@ vec3 o179Glass(float side, float u, float v, float sl) {
     // pews: two blocks down the nave, oak, with ends; aisles left open for the people's processions
     const Pw = [0, MAT.wood, 0.5, -1], Qw = [0, 0, 1, 0];
     for (let r = 0; r < 12; r++) for (const [xa, xb] of [[10.2, 15.6], [17.4, 22.8]]) {
-      const y = 4.2 + r * 1.5; boxSolid(M, xa, y, xb, y + 0.5, 0, 0.44, Pw, Qw); boxSolid(M, xa, y + 0.42, xb, y + 0.54, 0.44, 1.05, Pw, Qw);
+      const y = 4.2 + r * 1.5; boxSolid(M, xa, y, xb, y + 0.5, 0, 0.44, Pw, Qw); boxSolid(M, xa, y - 0.04, xb, y + 0.08, 0.44, 0.92, Pw, Qw);   // the back on the north side: the people face the altar
       boxSolid(M, xa - 0.08, y - 0.05, xa, y + 0.6, 0, 1.1, Pw, Qw); boxSolid(M, xb, y - 0.05, xb + 0.08, y + 0.6, 0, 1.1, Pw, Qw);
     }
     // the choir: stalls facing each other on the step before the apse
@@ -810,6 +811,7 @@ vec3 o179Glass(float side, float u, float v, float sl) {
   // how strong the sun through the glass is: full on a clear day, dim and cool on the Organum's grey ones, none at night
   function sunAmt() {
     const s = sunDir(); if (s[3] < 0.04) return { k: 0, grey: 1 };
+    const W2 = wx(); if (W2) { const sun = clamp(+W2.sun || 0, 0, 1); return { k: smoothstep01(0.04, 0.25, s[3]) * sun, grey: 1 - sun }; }
     const w = typeof Weather !== 'undefined' ? Weather.state : 'overcast';
     const grey = w === 'clear' ? 0 : w === 'overcast' ? 0.85 : 1;
     return { k: smoothstep01(0.04, 0.25, s[3]) * (grey ? 0.22 : 1), grey };
@@ -867,6 +869,7 @@ void main() {
 float o179h(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float o179n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(o179h(i), o179h(i + vec2(1.0, 0.0)), f.x), mix(o179h(i + vec2(0.0, 1.0)), o179h(i + vec2(1.0, 1.0)), f.x), f.y); }
 uniform vec4 uO179;    // xy: city -> this map offset; z: fog compression start (units); w: its slope
+uniform vec4 uO179e;   // x: seconds since the writ's chord (or -1)
 uniform vec4 uO179b;   // x: sheen, y: lamp brightness, z: haze boost, w: height haze
 `;
   const CLIP = `
@@ -989,7 +992,7 @@ void main() {
   // ---- the static mesh: facades, roofs, the wall ring, the gate, the Choir-Hall, the mast, the cutter, the Chapel
   // vertex: pos3 nrm3 uv2 p4 q4 = 16 floats.  p: x storey height (0 none), y material, z seed, w door u (-1 none)
   // q: x share of lit windows, y brass plate (1/0), z bay width, w the wall's top (height of the face)
-  const MAT = { facade: 0, slate: 1, lead: 2, stone: 3, iron: 4, envelope: 5, wood: 6, ground: 7, old: 8, glass: 9, copper: 10, hallStone: 11, chest: 12, brass: 13, flame: 14, bird: 15, awning: 16, mural: 17, marble: 18, gilt: 19 };
+  const MAT = { facade: 0, slate: 1, lead: 2, stone: 3, iron: 4, envelope: 5, wood: 6, ground: 7, old: 8, glass: 9, copper: 10, hallStone: 11, chest: 12, brass: 13, flame: 14, bird: 15, awning: 16, mural: 17, marble: 18, gilt: 19, plain: 20 };
   const MESH_VS = COMMON + CLIP + `
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm; layout(location=2) in vec2 aUV; layout(location=3) in vec4 aP; layout(location=4) in vec4 aQ;
 out vec3 vPos; out vec3 vNrm; out vec2 vUV; flat out vec4 vP; flat out vec4 vQ; out vec3 vG;
@@ -1000,7 +1003,8 @@ void main() {
     float t = uView2.z * aP.w + aP.z; vec2 c = aQ.xy + uO179.xy;
     float hd = t + 1.5708 * sign(aP.w); vec2 f = vec2(cos(hd), sin(hd)), sd = vec2(-f.y, f.x);
     float flap = aPos.z * sin(uView2.z * 7.0 + aP.z * 13.0) * 0.35;
-    g = vec3(c + aQ.z * vec2(cos(t), sin(t)) + f * aPos.x + sd * aPos.y, aQ.w + 3.0 * sin(t * 0.7 + aP.z) + flap);
+    float lift = uO179e.x >= 0.0 ? min(uO179e.x, 8.0) * 3.5 * exp(-uO179e.x / 14.0) : 0.0;
+    g = vec3(c + (aQ.z + lift * 0.6) * vec2(cos(t), sin(t)) + f * aPos.x + sd * aPos.y, aQ.w + 3.0 * sin(t * 0.7 + aP.z) + flap + lift);
   }
   vec3 p = vec3(g.xy, g.z * uRight.w);
   vPos = p; vG = g; vNrm = normalize(vec3(aNrm.xy, aNrm.z / uRight.w)); vUV = aUV; vP = aP; vQ = aQ;
@@ -1074,6 +1078,7 @@ void main() {
     if (abs(q.y - 0.7) < 0.06 && abs(q.x) < 1.0) a = vec3(0.86, 0.87, 0.9);
   }
   else if (m == 15) { a = vec3(0.07, 0.07, 0.08); }
+  else if (m == 20) { float n1 = o179n(vG.xy * 0.02), n2 = o179n(vG.xy * 0.11); a = mix(vec3(0.24, 0.3, 0.19), vec3(0.33, 0.35, 0.24), n1) * (0.85 + 0.2 * n2); }
   else if (m == 17) {
     // the mural: lit by the day through the vault (warmer and brighter on clear hours), by the candles at its foot on grey ones
     a = texture(uO179Mural, vec2(uv.x, uv.y)).rgb;
@@ -1224,6 +1229,10 @@ void main() {
     }
     choirHall(M);
     mastAndCutter(M);
+    // the low land round the city, out to the horizon: fields in the haze, so the city sits in its plain with no edge
+    { const n = 96, z = -0.06, Pm = [0, MAT.plain, 0, -1], Q = [0, 0, 1, 0];
+      for (let j = 0; j < 4; j++) { const r0 = [RC + 2, RC + 120, RC + 360, RC + 800][j], r1 = [RC + 120, RC + 360, RC + 800, RC + 1600][j];
+        for (let i = 0; i < n; i++) { const t0 = TAU * i / n, t1 = TAU * (i + 1) / n; M.quad([CX + Math.cos(t0) * r0, CY + Math.sin(t0) * r0, z], [CX + Math.cos(t1) * r0, CY + Math.sin(t1) * r0, z], [CX + Math.cos(t1) * r1, CY + Math.sin(t1) * r1, z], [CX + Math.cos(t0) * r1, CY + Math.sin(t0) * r1, z], [0, 0, 1], [[0, 0], [1, 0], [1, 1], [0, 1]], Pm, Q); } } }
     // the flocks round the giants (scale against the 600-footers), rooks or pigeons, wheeling [PROPOSED]
     for (let f = 0; f < 3; f++) for (let i = 0; i < 26; i++) {
       const Pb = [0, MAT.bird, f * 2.1 + i * 0.23 + hh(i, f, 61), (f === 1 ? -1 : 1) * (0.05 + 0.02 * f)], Qb = [CX + (f - 1) * 6, CY + (f - 1) * 4, 44 + f * 9 + hh(i, f, 62) * 7, 52 + f * 14 + hh(i, f, 63) * 10];
@@ -1394,6 +1403,8 @@ void main() {
     if (!prog._u) prog._u = { o: gl.getUniformLocation(p, 'uO179'), b: gl.getUniformLocation(p, 'uO179b'), sky: gl.getUniformLocation(p, 'uO179Sky') };
     const f = FOG[id];
     gl.uniform4f(prog._u.o, off.x, off.y, f[0], f[1]);
+    if (prog._u.e === undefined) prog._u.e = gl.getUniformLocation(p, 'uO179e');
+    if (prog._u.e) gl.uniform4f(prog._u.e, WRIT.t, 0, 0, 0);
     if (prog._u.b) gl.uniform4f(prog._u.b, LOOK.sheen, LOOK.lamp * lampK(), LOOK.haze * (id === ROAD ? LOOK.roadHaze : 1), (grey() ? LOOK.hz : LOOK.hz * 0.4) * (id === ROAD ? 0.45 : 1));
     if (prog._u.c === undefined) { prog._u.c = gl.getUniformLocation(p, 'uO179c'); prog._u.glass = gl.getUniformLocation(p, 'uO179Glass'); prog._u.mural = gl.getUniformLocation(p, 'uO179Mural'); }
     if (prog._u.c) { const sa = sunAmt(); gl.uniform4f(prog._u.c, id === CHAPEL ? 1 : 0, sa.k, 0, 0); }
@@ -1527,8 +1538,6 @@ void main() {
     ruleH: S('Your first page'),
     rule: S('The clerk at the next desk shows you how the Office rules a page: three-quarters of an inch, and a double rule in red. You rule twenty pages. You are not told what will be written on them.'),
     ruleGo: S('Work on toward the hour'),
-    hourMsg: S('The hour: every pipe in the city at once, one great chord out across the plain. Every clerk in every office looks up from his desk, and then down again.'),
-    hourSquare: S('In the square the clerks stop, look up, and go on.'),
     errandH: S('A docket for the Hall'),
     errand: S('A senior clerk gives you a docket in a buff folder. "Across the square. The long grey building on the east side, no plate on the door. Receiving is the counter on the ground floor. Get it stamped and come straight back." He says it as if it were nothing, and it is nothing.'),
     errandGo: S('Take the docket across the square'),
@@ -1554,6 +1563,15 @@ void main() {
     objBack: S('Back to the Office with the stamped docket'),
   };
   const fl = (k) => (hasG() ? (G.flags[k] | 0) : 0);
+  // the weather (js/weather183.js, another team's, read through a guard): wind 0..1, dir it blows from (270 west), sun 0..1
+  const wx = () => { try { if (typeof WEATHER183 !== 'undefined' && WEATHER183.at) return WEATHER183.at(hasG() ? G.mapId : CITY) || null; } catch (e) { /* none */ } return null; };
+  const WX0 = { wind: 0.4, dir: 270, rain: 0, cloud: 0.8, sun: 0.2 };
+  // the breath is the wind in the pipes' mouths, from the Woods: loud as the wind, and only as it comes from the west
+  function breathK() { const w = wx() || WX0; return clamp(+w.wind || 0, 0, 1) * Math.max(0, Math.cos(((+w.dir || 0) - 270) * Math.PI / 180)); }
+  // the writ's chord (the owner, 8 Dec: the organ is heard only when a law is passed; B4 P2:3110 "Every decree, every writ,
+  // every verdict of the Arbiterium had a chord"; B4 P2:3284 a writ "shaken the coins in his pocket"). On the clerk's day
+  // the Arbiterium passes one writ, at the tenth hour [PROPOSED: the hour and the writ].
+  const WRIT = { h: 10.5, text: S('The writ\'s chord: every pipe in the city at once, a great chord that shakes the windows in their leads, held and held. Across the square every clerk looks up. The Arbiterium has passed a writ: the rates of carriage on the Cloister road are fixed, from the first of Ashfall.'), t: -1, fired: 0 };
   const setf = (k, v) => { if (hasG()) G.flags[k] = clamp(v | 0, 0, 99); };
   const stage = () => fl('p179');
   // ---- the people's pictures: the clerks in Office grey, Ambrose (made from the game's own people, recoloured)
@@ -1568,6 +1586,9 @@ void main() {
     const skin = (r, g, b) => r > g + 18 && r > b + 30 && r > 110;
     const grey = (r, g, b, x, y, w, h) => (y < h * 0.24 && skin(r, g, b)) ? [r, g, b] : (() => { const l = lum(r, g, b); return [52 + l * 0.42, 54 + l * 0.42, 60 + l * 0.44]; })();
     make('p179_clerk', 'townsman', grey); make('p179_clerkw', 'townswoman', grey);
+    const white = (r, g, b, x, y, w, h) => (y < h * 0.24 && skin(r, g, b)) ? [r, g, b] : (() => { const l = lum(r, g, b); return [150 + l * 0.38, 146 + l * 0.38, 138 + l * 0.36]; })();
+    const gold = (r, g, b, x, y, w, h) => (y < h * 0.24 && skin(r, g, b)) ? [r, g, b] : (() => { const l = lum(r, g, b); return Math.abs(x - w / 2) < w * 0.07 && y > h * 0.3 ? [200, 160, 70] : [160 + l * 0.34, 154 + l * 0.34, 140 + l * 0.3]; })();
+    make('p179_chor', 'townswoman', white); make('p179_canon', 'deacon', gold); make('p179_canon_up', 'deacon_a1', gold);
     make('p179_ambrose', 'townsman', (r, g, b, x, y, w, h) => { if (y < h * 0.24) return skin(r, g, b) ? [r, g, b] : [222, 220, 214]; const l = lum(r, g, b); return y > h * 0.35 && y < h * 0.8 && Math.abs(x - w / 2) < w * 0.22 ? [88 + l * 0.3, 60 + l * 0.2, 40 + l * 0.15] : [70 + l * 0.4, 66 + l * 0.4, 62 + l * 0.4]; });
   }
   // ---- walkers: people who go to and fro along fixed rounds (never saved; their place comes from the clock)
@@ -1645,7 +1666,7 @@ void main() {
     const s = stage();
     if (s <= 2) {
       card(L.addrH, L.addr, L.addrGo, () => card(L.teaH, L.tea, L.teaGo, () => card(L.ruleH, L.rule, L.ruleGo, () => {
-        G.tod = (Math.floor(G.tod * 24) + 1) / 24 - 0.5 / 1440; hour.last = -1;
+        if (G.tod * 24 < WRIT.h && !fl('p179wr')) G.tod = WRIT.h / 24 - 0.5 / 1440;
         setf('p179', 3); setTimeout(() => card(L.errandH, L.errand, L.errandGo, () => { setf('p179', 4); }), 6500);
       })));
       return true;
@@ -1655,6 +1676,7 @@ void main() {
   }
   const USE = {
     p179_look: (e) => msg(e.look || e.label || '', '', 9000),
+    p179_hush: (e) => { const A = hasG() && officeAt(G.tod * 24, G.day | 0); msg(A && A.t >= 0 && A.t <= OLEN ? (e._canon ? SV.canon : (e._chor ? SV.hush2 : SV.hush)) : (e.look || ''), '', 6000); },
     p179_coffee: () => { msg(fl('p179c') ? L.coffee2 : L.coffee, '', 9000); setf('p179c', 1); },
     p179_stamp: () => { if (stage() === 4) { setf('p179', 5); msg(L.stamp, '', 12000); } else msg(L.counterWoman, '', 4000); },
   };
@@ -1667,7 +1689,7 @@ void main() {
     const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), ch = buf.getChannelData(0);
     let s1 = 179; for (let i = 0; i < len; i++) { s1 = (s1 * 1664525 + 1013904223) >>> 0; ch[i] = (s1 / 4294967296) * 2 - 1; }
     const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
-    const breath = ctx.createGain(); breath.gain.value = 0.5; breath.connect(out);
+    const breath = ctx.createGain(); breath.gain.value = 0; breath.connect(out);
     for (const [f, q, g] of [[70, 3, 0.9], [140, 4, 0.6], [290, 6, 0.32], [610, 8, 0.12]]) { const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; const gg = ctx.createGain(); gg.gain.value = g; src.connect(bp).connect(gg).connect(breath); }
     const lfo = ctx.createOscillator(); lfo.frequency.value = 0.07; const lg = ctx.createGain(); lg.gain.value = 0.22; lfo.connect(lg).connect(breath.gain); lfo.start();
     const chord = ctx.createGain(); chord.gain.value = 0.05; chord.connect(out);
@@ -1675,7 +1697,17 @@ void main() {
     // the chord: many pipes a little apart, every octave from the giants down to the small ones
     for (const f of [43.65, 65.4, 87.3, 98, 130.8, 146.8, 174.6, 196, 261.6, 293.7, 349.2, 392, 523.3]) for (const dt of [-0.3, 0.27]) { const o = ctx.createOscillator(); o.type = f < 100 ? 'sine' : 'triangle'; o.frequency.value = f * (1 + dt / 100); const g = ctx.createGain(); g.gain.value = 0.18 / Math.sqrt(f / 40); o.connect(g); g.connect(chord); const g2 = ctx.createGain(); g2.gain.value = 0.5 / Math.sqrt(f / 40); o.connect(g2).connect(hourG); o.start(); }
     src.start();
-    snd.nodes = { out, chord, hourG, ctx };
+    snd.nodes = { out, chord, hourG, ctx, breath, lg };
+  }
+  function writTick() {
+    if (!hasG() || !(isOurs(G.mapId) || G.mapId === RECV)) return;
+    const hr = G.tod * 24;
+    if (!fl('p179wr') && hr >= WRIT.h && hr < WRIT.h + 0.25 && G.state === 'play') {
+      setf('p179wr', 1); WRIT.fired++; WRIT.t = 0; hour.t = 10;
+      msg(WRIT.text, 'voice', 12000);
+      const n = snd.nodes; if (n) { const t = n.ctx.currentTime, g = n.hourG.gain, top = G.mapId === CITY ? 1.4 : G.mapId === ROAD ? 0.8 : 0.6;
+        try { g.cancelScheduledValues(t); g.setValueAtTime(0, t); g.linearRampToValueAtTime(top, t + 2.5); g.setValueAtTime(top, t + 10.5); g.linearRampToValueAtTime(0, t + 14); } catch (e) { /* none */ } }
+    }
   }
   function soundTick() {
     const ours = hasG() && G.map && (isOurs(G.mapId) || G.mapId === RECV) && G.state !== 'title';
@@ -1684,14 +1716,86 @@ void main() {
     const want = !ours ? 0 : G.mapId === CITY ? 0.55 : G.mapId === ROAD ? 0.3 : 0.16;
     if (Math.abs(want - snd.lvl) > 0.01) { snd.lvl = want; try { snd.nodes.out.gain.setTargetAtTime(want, snd.nodes.ctx.currentTime, 1.2); } catch (e) { /* none */ } }
     if (!ours) return;
-    const h = Math.floor(G.tod * 24);
-    if (hour.last >= 0 && h !== hour.last) {
-      const t = snd.nodes.ctx.currentTime, g = snd.nodes.hourG.gain;
-      try { g.cancelScheduledValues(t); g.setValueAtTime(0, t); g.linearRampToValueAtTime(G.mapId === CITY ? 1 : 0.6, t + 1.2); g.setValueAtTime(G.mapId === CITY ? 1 : 0.6, t + 4); g.linearRampToValueAtTime(0, t + 7.5); } catch (e) { /* none */ }
-      msg(L.hourMsg, 'voice', 7000); hour.t = 4;
-      if (G.mapId === CITY) setTimeout(() => { try { msg(L.hourSquare, '', 5000); } catch (e) { /* none */ } }, 1500);
+    const k = breathK(), n = snd.nodes;
+    try { n.breath.gain.setTargetAtTime(0.5 * k, n.ctx.currentTime, 2); n.lg.gain.setTargetAtTime(0.22 * k, n.ctx.currentTime, 2); n.chord.gain.setTargetAtTime(0.05 * k, n.ctx.currentTime, 2); } catch (e) { /* none */ }
+    writTick();
+  }
+
+  // ================================================================================================ THE OFFICES IN THE CHAPEL
+  // The owner (8 Dec): "when the church is in service the place should be filled with people as well as a man up front
+  // holding the service, each service should be different". Canon: the dawn office (B4 P2:715), the morning hymn (B4 P2:996),
+  // the night office (Series Bible, Book Four ch. 6), censers on iron stands down the aisles (B4 P2:1110), hymns played on
+  // feast-days (B3 P2:511; Harvestmonth has none, Vol VII), Hymn 9 (B3 P2:975), the catechism (Series Bible l. 117-120), a
+  // canon of the Church (Canon Placidus Sorell, Book Four). [PROPOSED]: the three offices a day here (dawn at 6.5h, midday at
+  // the noon chord, evening at 19h), the celebrant Canon Ambrel Voss, the readings, homilies and hymns, the numbers.
+  const SV = {
+    canon: S('Canon Ambrel Voss, in white and gold, at the altar step before the statue'),
+    hush: S('Without turning, very low: "Hush. The office."'),
+    hush2: S('A look, and a finger to the lips. Nobody speaks in the Chapel while the note is held.'),
+    in: S('The bell for the office: people come in from the lower town and the square and take their places in the pews.'),
+    out: S('The office is ended. The people get up and file out in silence.'),
+    stand: S('The congregation stands for the hymn.'),
+  };
+  // nine offices, three a day for three days, then round again; each tied to one bay of the vault in turn
+  const OFFICES = [
+    ['dawn', 0, S('The dawn office. The reading: the Architects made the world and fastened it to the eight Spires.'), [S('"Look up. Over the first bay they are leaning down out of the stars."'), S('"They did not make it and leave it loose. They fastened it. Every nail is a law."'), S('"So we keep the laws, and the laws keep us."')], S('The morning hymn: "Wake, and be one note with the morning."')],
+    ['midday', 1, S('The midday office, at the noon chord. The reading: each Spire sings one law, and the eight make the Octave.'), [S('"Eight Spires, eight laws, and not one of them sings two notes."'), S('"The grain grows by one. The fire burns by one. Your heart keeps time by one."'), S('"When you are tempted to add a voice, remember the second bay."')], S('Hymn 9: "One voice from the eight, and the eight from the One."')],
+    ['evening', 2, S('The evening office. The reading: the Synod founded at the Organum, in the year nought.'), [S('"They laid a stone on an empty plain, and the first pipe rose behind it."'), S('"Four hundred and nineteen years, and the stone has not moved."'), S('"Go home quietly. The city is breathing for you."')], S('The evening hymn: "Hold the note through the night, and hand it to the dawn."')],
+    ['dawn', 3, S('The dawn office. The reading: the Synod made steward of the Spires.'), [S('"A steward does not own the house. He keeps it."'), S('"The judge, the priest and the clerk: three hands on one rope."'), S('"Your desk is a part of that rope. Rule your pages straight."')], S('The morning hymn, second verse: "Every hand on the rope, every voice on the note."')],
+    ['midday', 4, S('The midday office. The reading: the Law given, weighed in the balance and written in the writ.'), [S('"The Law is a balance, and the balance is level."'), S('"No verb with a person at the end of it. The Law does not hate you."'), S('"It only weighs."')], S('Hymn 14: "Level the pans, and the world stands still and true."')],
+    ['evening', 5, S('The evening office. The reading: Aether-Glass, the surplus of the Light, given freely.'), [S('"The Light gives more than it needs. That is what a gift is."'), S('"We hold up our bowls. Nobody is hurt."'), S('"Give thanks for the glass in the lamps you will light tonight."')], S('The evening hymn: "Out of the brightness, more than enough."')],
+    ['dawn', 6, S('The dawn office. The reading: the Glass Coronation, about the year 120, the crown restored.'), [S('"The old realms knelt, and the crown was given back."'), S('"Their names stand on every decree. Their hands are steady."'), S('"Pray for the nine, who sign for us all."')], S('The morning hymn, third verse: "Crowned in the morning, steady in the dark."')],
+    ['midday', 7, S('The midday office. The reading: the Pure Note, and the second note cast out.'), [S('"What is holiness? One note, held without end."'), S('"What is sin? The second note."'), S('"Look at the eighth bay, at the man in brown, and do not be him."')], S('Hymn 1, the Unison: one note, held, with no words at all.')],
+    ['evening', 0, S('The evening office. The reading: the catechism, as every child learns it.'), [S('"You learned it before you could read. Say it with me."'), S('"One Note. One Law. One Hand."'), S('"Now sleep, and keep it in your mouth like a stone."')], S('The night hymn: "One Note. One Law. One Hand," sung three times, slower each time.')],
+  ];
+  const OSLOTS = { dawn: 6.5, midday: 12, evening: 19 }, OLEN = 50 / 60, OPRE = 20 / 60, OPOST = 15 / 60;   // hours
+  const NUM = { dawn: 14, midday: 46, evening: 28 };
+  function officeAt(hr, day) {   // the office now, or about to be, or just ended: { o, k, t (hours from its start) }
+    for (const nm of ['dawn', 'midday', 'evening']) { const t = hr - OSLOTS[nm]; if (t >= -OPRE && t <= OLEN + OPOST) { const k = ((day % 3) * 3 + ['dawn', 'midday', 'evening'].indexOf(nm)) % 9; return { o: OFFICES[k], k, t, nm }; } }
+    return null;
+  }
+  const svc = { key: '', said: {} };
+  function seats(n) {   // the pew places, the front rows first: two blocks of twelve rows, six a pew
+    const out = []; for (let r = 0; r < 12 && out.length < n; r++) for (const [xa, xb] of [[10.2, 15.6], [17.4, 22.8]]) for (let i = 0; i < 6 && out.length < n; i++) out.push([xa + 0.45 + i * (xb - xa - 0.9) / 5, 4.45 + r * 1.5, r]);
+    return out;
+  }
+  function stageOffice(m) {
+    dropAll(m); WALK.length = 0;
+    const hr = G.tod * 24, A = officeAt(hr, G.day | 0);
+    const seat = (n) => (typeof LIVED160 !== 'undefined' && LIVED160.seatedSprite ? LIVED160.seatedSprite(n, false) : n);
+    if (!A) { put(m, 'pr0', { sprite: seat('townswoman'), x: 11.1, y: 7.45, facing: Math.PI / 2, label: L.pray, look: L.pray, use: 'p179_look' }); return; }
+    const n = NUM[A.nm], S0 = seats(n), who = ['p179_clerk', 'p179_clerkw', 'townsman', 'townswoman', 'p179_clerk', 'p179_clerkw'];
+    S0.forEach(([sx, sy, r], i) => { const sp = r === 0 && i < 4 ? 'deacon' : who[i % who.length]; const e = put(m, 'w' + i, { sprite: sp, x: sx, y: sy, facing: Math.PI / 2, label: L.pray, look: L.pray, use: 'p179_hush', _wor: true, _seat: [sx, sy], _base: sp, _delay: (i % 12) * 0.012 + Math.floor(i / 12) * 0.03 }); void e; });
+    for (let i = 0; i < 8; i++) put(m, 'ch' + i, { sprite: 'p179_chor', x: i < 4 ? 10.0 : 23.0, y: 23.7 + (i % 4) * 1.0, facing: i < 4 ? 0 : Math.PI, label: L.pray, look: L.pray, use: 'p179_hush', _wor: true, _chor: true });
+    put(m, 'canon', { sprite: 'p179_canon', x: AP.x, y: 28.9, facing: -Math.PI / 2, label: SV.canon, look: SV.canon, use: 'p179_hush', solid: true, _canon: true });
+  }
+  function tickOffice() {
+    if (!hasG() || G.mapId !== CHAPEL || !G.map) return;
+    const hr = G.tod * 24, A = officeAt(hr, G.day | 0), key = A ? A.k + ':' + (G.day | 0) : 'none';
+    if (key !== svc.key) { svc.key = key; svc.said = {}; stageOffice(G.map); }
+    if (!A) return;
+    const seat = (n) => (typeof LIVED160 !== 'undefined' && LIVED160.seatedSprite ? LIVED160.seatedSprite(n, false) : n);
+    const t = A.t, hymn = t > 0.55 && t < 0.72;
+    for (const e of G.map.entities) {
+      if (!e || !e._p179) continue;
+      if (e._wor && !e._chor) {
+        // in through the door, down the middle aisle, along the pew; out again after, the back rows first
+        const inT = clamp((t + OPRE - e._delay) / 0.12, 0, 1), outT = clamp((t - OLEN - (0.2 - e._delay * 0.5)) / 0.12, 0, 1), k = outT > 0 ? 1 - outT : inT;
+        const [sx, sy] = e._seat, path = [[AP.x, 0.9], [AP.x, sy], [sx, sy]], L1 = sy - 0.9, L2 = Math.abs(sx - AP.x), d = k * (L1 + L2);
+        e.hidden = k <= 0.001 || (outT >= 1);
+        if (d <= L1) { e.x = AP.x; e.y = 0.9 + d; e.facing = outT > 0 ? -Math.PI / 2 : Math.PI / 2; } else { e.x = AP.x + Math.sign(sx - AP.x) * (d - L1); e.y = sy; e.facing = Math.sign(sx - AP.x) > 0 ? 0 : Math.PI; }
+        const sitting = k >= 1 && t >= 0 && t <= OLEN && !hymn; e.sprite = sitting ? seat(e._base) : e._base; e.yOff = sitting ? -0.44 : 0; if (sitting) e.facing = Math.PI / 2;   // on the seat, not the floor void path;
+      }
+      if (e._canon) { e.hidden = t < -0.05 || t > OLEN + 0.05; const ph = Math.floor(t * 60 / 4) % 3; e.animSprite = ph === 1 && Engine.sprites.deacon_a1 ? null : null; e.facing = ph === 2 ? Math.PI / 2 : -Math.PI / 2; e._gest = ph; e.sprite = ph === 1 ? 'p179_canon_up' : 'p179_canon'; }
     }
-    hour.last = h;
+    // the words, as the player hears them
+    const say = (id, txt, cls) => { if (!svc.said[id]) { svc.said[id] = 1; msg(txt, cls || 'voice', 8000); } };
+    if (t > -OPRE && t < -OPRE + 0.05) say('in', SV.in, '');
+    if (t > 0.02) say('r', A.o[2]);
+    A.o[3].forEach((h, i) => { if (t > 0.15 + i * 0.12) say('h' + i, h); });
+    if (hymn) { say('st', SV.stand, ''); say('hy', A.o[4]); }
+    try { if (typeof Audio_ !== 'undefined' && Audio_.hum) Audio_.hum(hymn ? 0.5 : 0, [196, 220, 261.6][A.k % 3], 'p179choir'); } catch (e) { /* none */ }
+    if (t > OLEN) say('out', SV.out, '');
   }
 
   // ================================================================================================ THE CLASSIC VIEW
@@ -1825,7 +1929,9 @@ void main() {
     try { soundTick(); } catch (e) { warnOnce('sound', e); }
     if (!hasG() || !G.map || !(isOurs(G.mapId) || G.mapId === RECV) || G.state !== 'play') return;
     if (hour.t > 0) hour.t -= dt || 0.05; else tickWalkers();
+    if (WRIT.t >= 0) { WRIT.t += dt || 0.05; if (WRIT.t < 12 && !plain()) Engine.cam.bob = Math.sin(WRIT.t * 37) * 0.6 * Math.min(1, WRIT.t / 2.5) * Math.max(0, 1 - (WRIT.t - 9) / 3); if (WRIT.t > 40) WRIT.t = -1; }
     onArea();
+    try { tickOffice(); } catch (e) { warnOnce('office', e); }
     const c = Engine.cam;
     if (G.mapId === ROAD && c.x > ROAD_W - 1.6) loadMap(CITY, { x: 2.2, y: clamp(c.y - OFF[ROAD].y, 2, MH - 3), dir: c.dir });
     else if (G.mapId === CITY && c.x < 1.4) loadMap(ROAD, { x: ROAD_W - 2.4, y: clamp(c.y + OFF[ROAD].y, 2, ROAD_H - 3), dir: c.dir });
@@ -1887,7 +1993,7 @@ void main() {
         try {
           if (hasG() && G.map && (isOurs(id) || id === RECV)) {
             paintPeople(); dropAll(G.map); WALK.length = 0;
-            if (id === CITY) stageCity(G.map); else if (id === ROAD) stageRoad(G.map); else if (id === CHAPEL) { stageChapel(G.map); if (!fl('p179ch')) { setf('p179ch', 1); msg(GLASS.enter, '', 8000); } } else if (id === RECV) { stageRecv(G.map); if (!fl('p179r')) { setf('p179r', 1); msg(L.recvIn, '', 11000); } }
+            if (id === CITY) stageCity(G.map); else if (id === ROAD) stageRoad(G.map); else if (id === CHAPEL) { svc.key = ''; tickOffice(); if (!fl('p179ch')) { setf('p179ch', 1); msg(GLASS.enter, '', 8000); } } else if (id === RECV) { stageRecv(G.map); if (!fl('p179r')) { setf('p179r', 1); msg(L.recvIn, '', 11000); } }
             tickWalkers();
           }
         } catch (e) { warnOnce('stage', e); }
@@ -1915,6 +2021,6 @@ void main() {
     const a = R3D.project(gx, gy, 0), b = R3D.project(gx, gy, 1), c = R3D.project(g.x + off.x, g.y + off.y, 0), d = R3D.project(g.x + off.x, g.y + off.y, 100);
     return { person: a && b ? +(a.y - b.y).toFixed(1) : null, giant: c && d ? +(c.y - d.y).toFixed(1) : null, ratio: a && b && c && d ? +(((c.y - d.y) / (a.y - b.y)) * (Math.hypot(g.x - 33, g.y - CY) + 1e-9) / Math.max(1, Math.hypot(g.x - 33, g.y - CY))).toFixed(1) : null };
   }
-  return { measure, MURAL, apseAt, paintMural, L, stage, objective, WALK, snd, hour, RECV, glassAt, sunDir, sunAmt, LGL, GLASS, paintGlass, FOG, LOOK, ID, CITY, ROAD, CHAPEL, TX, TEXTS, plan, buildCity, buildRoad, buildMaps, goto, pass, GLS, cpuStats, OFF, start, tierFt, radiusOf, C: { CX, CY, RC, SQ, PRE, CHAP, CLOSE, PLAZA, HALLR, RING } };
+  return { breathK, WRIT, officeAt, OFFICES, SV, svc, measure, MURAL, apseAt, paintMural, L, stage, objective, WALK, snd, hour, RECV, glassAt, sunDir, sunAmt, LGL, GLASS, paintGlass, FOG, LOOK, ID, CITY, ROAD, CHAPEL, TX, TEXTS, plan, buildCity, buildRoad, buildMaps, goto, pass, GLS, cpuStats, OFF, start, tierFt, radiusOf, C: { CX, CY, RC, SQ, PRE, CHAP, CLOSE, PLAZA, HALLR, RING } };
 })();
 if (typeof window !== 'undefined') window.ORGANUM179 = ORGANUM179;
