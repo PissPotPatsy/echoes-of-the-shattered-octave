@@ -14,6 +14,7 @@
 //   --classic                   also take the wide view with the 3D renderer off
 //   --near                      also take a close view at eye height of the nearest sitter
 //   --window                    also take a view of the room's first window (Phase 162), from two cells in front of it
+//   --at x,y,dir[,pitch]        put the camera here instead of picking (an outdoor map, a view the picker cannot find)
 //
 // The camera picker: every walkable spot at least 0.45 from furniture, 24 directions; a spot scores the
 // pieces, sitters and the hearth it sees within 60 degrees and 1.2 to 7 cells with a clear line, loses for
@@ -25,7 +26,7 @@ const fs = require('fs'), path = require('path');
 const args = process.argv.slice(2);
 const OUT = args.shift(), PRE = args.shift();
 if (!OUT || !PRE) { console.error('usage: roomshots.js OUTDIR PREFIX [--flags a=1,b=2] [--day N] [--dump] [--classic] [--near] room[@hour][:film] ...'); process.exit(2); }
-const opt = { flags: {}, day: 2, dump: false, classic: false, near: false, window: false };
+const opt = { flags: {}, day: 2, dump: false, classic: false, near: false, window: false, at: null };
 const rooms = [];
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
@@ -35,6 +36,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--classic') opt.classic = true;
   else if (a === '--near') opt.near = true;
   else if (a === '--window') opt.window = true;
+  else if (a === '--at') { const v = String(args[++i] || '').split(',').map(Number); if (v.length >= 3 && v.every(Number.isFinite)) opt.at = { x: v[0], y: v[1], dir: v[2], pitch: v[3] || 0.06 }; }
   else { const m = /^([a-z0-9_]+)(?:@([\d.]+))?(?::(film))?$/.exec(a); if (m) rooms.push({ id: m[1], h: m[2] ? +m[2] : 19, film: !!m[3] }); else console.error('skipped', a); }
 }
 (async () => {
@@ -122,12 +124,12 @@ for (let i = 0; i < args.length; i++) {
   const shot = async (name) => { const clip = await canvasBox(); const f = path.join(OUT, PRE + '-' + name + '.jpg'); await page.screenshot({ path: f, type: 'jpeg', quality: 85, clip }); console.log('wrote', f); };
   for (const r of rooms) {
     if (opt.dump) { const d = await ev(([id, h]) => { SH.at(id, h); SH.step(2); return SH.dump(); }, [r.id, r.h]); console.log('== ' + r.id, JSON.stringify(d.spawn)); console.log(d.grid.join('\n')); console.log(d.ents.join(' ')); if (d.pieces) console.log('pieces:', d.pieces.join(' ')); continue; }
-    const c = await ev(([id, h, film]) => { SH.at(id, h); SH.step(2); if (!film) SH.wait(40); return SH.pick(); }, [r.id, r.h, r.film]);
+    const c = await ev(([id, h, film, at]) => { SH.at(id, h); SH.step(2); if (!film) SH.wait(40); return at ? Object.assign({ s: 0 }, at) : SH.pick(); }, [r.id, r.h, r.film, opt.at]);
     if (!c) { console.log(r.id, 'no spot found'); continue; }
     console.log(r.id, '@' + r.h, 'camera', JSON.stringify(c));
     const name = r.id + (r.h !== 19 ? '-' + String(r.h).replace('.', '_') : '');
     if (!r.film) {
-      await ev((c) => { SH.place(c.x, c.y, c.dir, 0.06); SH.frame(); }, c); await settle(); await shot(name);
+      await ev((c) => { SH.place(c.x, c.y, c.dir, c.pitch || 0.06); SH.frame(); }, c); await settle(); await shot(name);
       if (opt.near) { const n = await ev((c) => SH.nearSitter(c), c); if (n) { await ev((n) => { SH.place(n.x, n.y, n.dir, -0.04); SH.frame(); }, n); await settle(); await shot(name + '-near'); } }
       if (opt.window) { const w = await ev(() => { const W = G.map._r162w || []; const w = W[0]; if (!w) return null; let d = 2.2; while (d > 0.8 && G.map.isBlocked((w.x + w.nx * d) | 0, (w.y + w.ny * d) | 0)) d -= 0.2; return { x: w.x + w.nx * d, y: w.y + w.ny * d, dir: Math.atan2(-w.ny, -w.nx) }; }); if (w) { await ev((w) => { SH.place(w.x, w.y, w.dir, 0.1); SH.frame(); }, w); await settle(); await shot(name + '-window'); } }
       if (opt.classic) { await ev((c) => { R3D.setMode('off', { noSave: true }); SH.place(c.x, c.y, c.dir, 0.06); SH.frame(); }, c); await settle(); await shot(name + '-classic'); await ev(() => R3D.setMode('on', { noSave: true })); }

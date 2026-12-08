@@ -540,7 +540,7 @@ Gate: owner picks from this list after the R1–R4 playtest; nothing here is req
 - [x] **A "Listen" verb for the glassed calling.** "Who holds the line tonight?" at the Part Four camp. (P1.2, 6 Dec)
 - [x] **Let the nine days count.** The Grafters on Rootday and the Church on Dawnday, missable without failing anything. (P1.2, 6 Dec: the logbook counts down to Hearthday; the days themselves were Phases 55 and 67)
 - [ ] **Recurring voices you can't see,** a gentle version on by default. Hounds circling the camp fire.
-- [ ] **The Pure Note drone from `rite_ready`.** Famine graves.
+- [x] **The Pure Note drone from `rite_ready`.** Famine graves. (The drone was Phase 55's, from the Church's coming at sunrise on Dawnday as the book has it; Phase 168, 8 Dec: `js/famine168.js`, the note through the walls of Oakhaven's houses and full in the chapel, and the seventeen famine dead in sixteen stones beside the chapel, MS 849)
 - [x] **Dialect and feast talk:** off-reed, growing, Candlefast, rumours of the Weighing. One residue encounter answered by tone. (P1.2, 6 Dec: four lines once each, and a Hollow mourner at the Mausoleum door)
 
 ### R7 — Release preparation
