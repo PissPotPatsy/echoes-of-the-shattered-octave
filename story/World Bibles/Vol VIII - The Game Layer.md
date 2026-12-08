@@ -2533,6 +2533,28 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 182: each place dresses its own (8 Dec; Stage A, audited and designed, nothing built)
+The owner, 8 Dec: "Not every place of course has the same people and some places that look wildly different from one another should have people that dress different as well." Audit, lore and design: `army/P182-DRESS/AUDIT.md`, `LORE.md`, `DESIGN.md`. Pictures before: `screenshots/p182/before-*.jpg`.
+- **Canon, gathered for the crowds:**
+  - Reach clothes: "Homespun and sacking and good boots caked to the ankle in dried green; two carters' smocks; a woman in the grey apron of a dye-works" (MS 4882). The night-hummers' "stools and their shawls" (MS 412). Children's cloaks, "wool, mostly brown", with names sewn in (MS 4684, 5306).
+  - Consortium drab with caps; grey smocks at the pumps (MS 1723, 2944, 1777).
+  - Whisper-Grove's Hollows: "a good wool coat", "a Whisper-Grove apron three years filthy" (MS 4093, 5034).
+  - Port Cantabile in "warm weather"; "you do not board in good wool"; dockhands and net-women; the knitted cap tied down (Book Two P1:350, 51, 45; Ch4-7:425).
+  - The Tiers' black cloth "by the bolt", and the Keel Docks' veils (B2 P2:953, 643, 711).
+  - The Watch's lead-plated grey coats and stitched rota-numbers (B3 P1:783, 797). The Office's grey coats, and grey smocks and felt gloves (B3 P2:701, 961).
+  - The Express's passengers "had their hats on" (B3 P1:109).
+- **Found:**
+  - The Watch's coats are worn by default crowds at Port Cantabile and on Stillwater Landing (`js/people157.js` pairs with no look, falling back to `js/people148.js`'s trooper list).
+  - Oakhaven's recolours dress Port Cantabile.
+  - Wethercombe's drovers drink in the Boar and drive Oakhaven's timber.
+  - Oakhaven's children wear the Cantabile child.
+  - Two Oakhaven women's looks named in `js/lived160.js` do not exist.
+- **Right as it is:** the Malting's queue and the Deep Woods camp in Reach clothes (MS 4882); Null-Watch and Redoubt Zero in one uniform (Series Bible 229).
+- **[PROPOSED], held for the owner:**
+  - the palettes and garments of Oakhaven, the Reach outside, Stillwater, Whisper-Grove, Port Cantabile and the Organum (DESIGN.md section 1);
+  - the switch `GFX.dress182`, "Each place dresses its own", off in Original.
+- **Open:** the Cordon in Justiciary black or not; the Grafters' masks (book against game, line 651 here).
+
 #### Phase 181: bed at eleven, and Reyes's line on Hale (8 Dec, the owner's rulings)
 Record: `story/Game Layer/Phase 181 - Bed at eleven, and Reyes's line on Hale (record).md`.
 - **Ruled 8 Dec:** "yes move the bed time" and "yes change the line if needed".
