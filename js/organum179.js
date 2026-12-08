@@ -473,9 +473,8 @@ const ORGANUM179 = (function () {
     // west eave (x 0) over the crown (x 640) to the east eave (x 1280), heads toward the apse (canvas top) [PROPOSED scenes,
     // the Church's own telling: Series Bible l. 115, 117-122, 179-180, 244, 248]
     const FY = GH * 2, FH = FRH;
-    const band = (k, field, title) => { const oy = FY + k * FH; rect(C.ruby, 0, oy, W, FH); rect(field, 0, oy + 12, W, FH - 24); for (let i = 0; i < W; i += 24) { circ(i & 16 ? C.gold : C.green, i + 12, oy + 6, 4); circ(i & 16 ? C.green : C.gold, i + 12, oy + FH - 6, 4); }
-      P.fill(C.pale, (g) => { g.moveTo(560, oy + FH - 34); g.lineTo(720, oy + FH - 34); g.lineTo(712, oy + FH - 16); g.lineTo(568, oy + FH - 16); g.closePath(); });
-      p.fillStyle = 'rgba(40,22,12,0.92)'; p.font = 'italic bold 11px Georgia, serif'; p.textAlign = 'center'; p.textBaseline = 'middle'; p.fillText(title, 640, oy + FH - 25, 150); return oy; };
+    const band = (k, field, title) => { const oy = FY + k * FH; rect(C.ruby, 0, oy, W, FH); rect(field, 0, oy + 12, W, FH - 24); P.paint(1, (g) => { for (let i = -FH; i < W; i += 22) { g.moveTo(i, oy + 12); g.lineTo(i + FH - 24, oy + FH - 12); g.moveTo(i + FH - 24, oy + 12); g.lineTo(i, oy + FH - 12); } }, 0.45); for (let i = 0; i < W; i += 24) { circ(i & 16 ? C.gold : C.green, i + 12, oy + 6, 4); circ(i & 16 ? C.green : C.gold, i + 12, oy + FH - 6, 4); }
+      for (const tx of [110, 1170]) { P.fill(C.pale, (g) => { g.moveTo(tx - 90, oy + FH - 34); g.lineTo(tx + 90, oy + FH - 34); g.lineTo(tx + 82, oy + FH - 16); g.lineTo(tx - 82, oy + FH - 16); g.closePath(); }); p.fillStyle = 'rgba(40,22,12,0.92)'; p.font = 'italic bold 11px Georgia, serif'; p.textAlign = 'center'; p.textBaseline = 'middle'; p.fillText(title, tx, oy + FH - 25, 170); } return oy; };
     const FR = [
       (oy) => { circ(C.lblue, 640, oy + 70, 46); poly(C.green, [[612, oy + 60], [646, oy + 44], [668, oy + 72], [630, oy + 96]]);   // I: the making
         for (const fx of [360, 470, 810, 920]) figure(fx, oy + 18, 106, C.white, { halo: C.gold, mantle: C.gold, raise: true, face: fx < 640 ? 1 : -1 });
@@ -498,7 +497,26 @@ const ORGANUM179 = (function () {
     ];
     const FT = ['They made, and they fastened', 'The Octave: eight Spires, eight laws', 'The Synod at the Organum', 'Stewards of the Spires', 'The Law given', 'The surplus of the Light', 'The crown restored', 'One Note. One Law. One Hand.'];
     const FC = [C.blue, C.deep, C.teal, C.blue, C.deep, C.teal, C.blue, C.deep];
-    for (let k = 0; k < 8; k++) { const oy = band(k, FC[k], FT[k]); FR[k](oy); }
+    // the figures are drawn large: each half of a bay's vault carries one great figure lying from the eave to the crown,
+    // its head at the crown, the two halves mirrored, and the bay's emblem at the crown between their heads
+    const big = (k, oy, left, robe, o) => { for (const c of [x, p]) { c.save(); c.translate(left ? 610 : 670, oy + FH / 2); c.rotate(left ? Math.PI / 2 : -Math.PI / 2); } figure(0, 0, 430, robe, o); x.restore(); p.restore(); };
+    const BIG = [
+      [C.white, { halo: C.gold, mantle: C.gold, raise: true }, (oy) => { circ(C.lblue, 640, oy + 75, 52); poly(C.green, [[612, oy + 62], [650, oy + 44], [672, oy + 78], [628, oy + 104]]); }],
+      [C.grey, null, (oy) => { circ(C.pale, 640, oy + 75, 34); for (let r = 1; r <= 3; r++) P.paint(2.5, (g) => g.arc(640, oy + 75, 34 + r * 12, 0, 7), 0.5); }],
+      [C.dgrey, { raise: true }, (oy) => { rect(C.grey, 600, oy + 20, 80, 110); rect(C.dgrey, 594, oy + 14, 92, 12); rect(C.black, 630, oy + 40, 20, 30); }],
+      [C.black, { mantle: C.white }, (oy) => { for (let i = 0; i < 3; i++) spire(610 + i * 30, oy + 140, 120, 22); }],
+      [C.black, { raise: true }, (oy) => { P.paint(3, (g) => { g.moveTo(590, oy + 50); g.lineTo(690, oy + 50); g.moveTo(640, oy + 20); g.lineTo(640, oy + 120); }); circ(C.white, 596, oy + 70, 16); circ(C.white, 684, oy + 70, 16); }],
+      [C.ruby, { raise: true }, (oy) => { circ(C.pale, 640, oy + 75, 40); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; poly(C.lblue, [[640 + Math.cos(a) * 46, oy + 75 + Math.sin(a) * 46], [640 + Math.cos(a + 0.1) * 64, oy + 75 + Math.sin(a + 0.1) * 64], [640 + Math.cos(a - 0.1) * 64, oy + 75 + Math.sin(a - 0.1) * 64]]); } }],
+      [C.purple, { crown: true, mantle: C.ruby, hair: C.gold }, (oy) => { poly(C.gold, [[600, oy + 100], [610, oy + 40], [625, oy + 80], [640, oy + 30], [655, oy + 80], [670, oy + 40], [680, oy + 100]]); circ(C.lblue, 640, oy + 112, 10); }],
+      [C.white, { sing: true, hands: false }, (oy) => { rect(C.gold, 600, oy + 10, 80, 130); P.paint(2, (g) => { g.moveTo(640, oy + 10); g.lineTo(640, oy + 140); }); }],
+    ];
+    for (let k = 0; k < 8; k++) {
+      const oy = band(k, FC[k], FT[k]), [robe, o, emb] = BIG[k];
+      big(k, oy, true, robe, Object.assign({ face: 0 }, o || {})); big(k, oy, false, robe, Object.assign({ face: 0 }, o || {}));
+      emb(oy);
+      if (k === 7) { for (const c of [x, p]) { c.save(); c.translate(230, oy + FH / 2); c.rotate(Math.PI / 2); } figure(0, 0, 150, C.brown, { sing: true }); x.restore(); p.restore(); }
+    }
+
     // ---- cut the glass: regions by colour, pieces by a jittered Voronoi; leads on both; streaks in every piece
     const img = x.getImageData(0, 0, W, H), d = img.data, out = new Uint8ClampedArray(d.length);
     const CS = 17, gw = Math.ceil(W / CS) + 1, gh = Math.ceil(H / CS) + 1, sx = new Float32Array(gw * gh), sy = new Float32Array(gw * gh);
@@ -749,10 +767,22 @@ vec3 o179Glass(float side, float u, float v, float sl) {
       }
       // the cowl's hollow where a face would be: a dark recess, rimmed by the hood
       for (let i = 0; i < 10; i++) { const a0 = i / 10 * TAU, a1 = (i + 1) / 10 * TAU, cz = 11.95, cyF = sy - 0.15 - 0.86 * 0.78 - 0.02; M.tri([sx, cyF + 0.05, cz], [sx + Math.cos(a0) * 0.36, cyF, cz + Math.sin(a0) * 0.5], [sx + Math.cos(a1) * 0.36, cyF, cz + Math.sin(a1) * 0.5], [0, -1, 0], [0, 0], [1, 0], [0, 1], [0, MAT.iron, 0, -1], QM); }
-      // the arms down the sides and the forearms in to the hands at the breast, where they hold the Spire
-      boxSolid(M, sx - 1.32, sy - 0.95, sx - 1.0, sy - 0.4, 8.6, 10.4, Pm, QM); boxSolid(M, sx + 1.0, sy - 0.95, sx + 1.32, sy - 0.4, 8.6, 10.4, Pm, QM);
-      boxSolid(M, sx - 1.25, sy - 1.42, sx - 0.18, sy - 0.98, 8.55, 9.0, Pm, QM); boxSolid(M, sx + 0.18, sy - 1.42, sx + 1.25, sy - 0.98, 8.55, 9.0, Pm, QM);
-      boxSolid(M, sx - 0.3, sy - 1.6, sx - 0.05, sy - 1.3, 8.45, 9.15, Pm, QM); boxSolid(M, sx + 0.05, sy - 1.6, sx + 0.3, sy - 1.3, 8.45, 9.15, Pm, QM);
+      // the arms: draped sleeves from the shoulders down and in to the hands, which are clasped round the Spire's grip;
+      // the sleeves' cloth hangs in folds below the forearms
+      const tube = (A, B, rA, rB, n) => { const d = sub(B, A), L = Math.hypot(d[0], d[1], d[2]) || 1, t = [d[0] / L, d[1] / L, d[2] / L], u0 = nrm3(cross(t, Math.abs(t[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), v0 = cross(t, u0);
+        for (let i = 0; i < n; i++) { const a0 = i / n * TAU, a1 = (i + 1) / n * TAU, o = (r, a) => [u0[0] * Math.cos(a) * r + v0[0] * Math.sin(a) * r, u0[1] * Math.cos(a) * r + v0[1] * Math.sin(a) * r, u0[2] * Math.cos(a) * r + v0[2] * Math.sin(a) * r];
+          const p0 = o(rA, a0), p1 = o(rA, a1), q1 = o(rB, a1), q0 = o(rB, a0), nm = nrm3(o(1, (a0 + a1) / 2));
+          M.quad([A[0] + p0[0], A[1] + p0[1], A[2] + p0[2]], [A[0] + p1[0], A[1] + p1[1], A[2] + p1[2]], [B[0] + q1[0], B[1] + q1[1], B[2] + q1[2]], [B[0] + q0[0], B[1] + q0[1], B[2] + q0[2]], nm, [[0, 0], [1, 0], [1, 1], [0, 1]], Pm, QM); } };
+      for (const sd of [-1, 1]) {
+        const sh = [sx + sd * 1.18, sy - 0.62, 10.25], el = [sx + sd * 1.08, sy - 1.05, 8.75], wr = [sx + sd * 0.26, sy - 1.42, 9.0];
+        tube(sh, el, 0.34, 0.4, 8);                        // the upper arm in its sleeve
+        tube(el, wr, 0.46, 0.3, 8);                        // the forearm, the sleeve widening at the elbow
+        // the sleeve's hanging cloth: a fold dropping from under the forearm, deepest at the elbow
+        for (let f = 0; f < 3; f++) { const t0 = f / 3, t1 = (f + 1) / 3, P0 = [el[0] + (wr[0] - el[0]) * t0, el[1] + (wr[1] - el[1]) * t0, el[2] + (wr[2] - el[2]) * t0], P1 = [el[0] + (wr[0] - el[0]) * t1, el[1] + (wr[1] - el[1]) * t1, el[2] + (wr[2] - el[2]) * t1], d0 = 1.3 * (1 - t0) + 0.3, d1 = 1.3 * (1 - t1) + 0.3;
+          M.quad([P0[0], P0[1] - 0.05, P0[2] - 0.25], [P1[0], P1[1] - 0.05, P1[2] - 0.2], [P1[0] + sd * 0.05, P1[1] - 0.12, P1[2] - d1], [P0[0] + sd * 0.08, P0[1] - 0.15, P0[2] - d0], [0, -1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]], Pm, QM); }
+        // the hand, a rounded fist round the grip
+        tube([sx + sd * 0.3, sy - 1.45, 8.75], [sx + sd * 0.06, sy - 1.5, 8.85], 0.17, 0.15, 6); tube([sx + sd * 0.06, sy - 1.5, 8.85], [sx + sd * 0.06, sy - 1.52, 9.25], 0.15, 0.12, 6);
+      }
       const st = (z0, z1, r0, r1) => { for (let i = 0; i < 8; i++) { const a0 = i / 8 * TAU, a1 = (i + 1) / 8 * TAU, cy = sy - 1.45; M.quad([sx + Math.cos(a0) * r0, cy + Math.sin(a0) * r0, z0], [sx + Math.cos(a1) * r0, cy + Math.sin(a1) * r0, z0], [sx + Math.cos(a1) * r1, cy + Math.sin(a1) * r1, z1], [sx + Math.cos(a0) * r1, cy + Math.sin(a0) * r1, z1], [Math.cos((a0 + a1) / 2), Math.sin((a0 + a1) / 2), 0.1], [[0, z0], [1, z0], [1, z1], [0, z1]], Pg, QM); } };
       st(3.8, 8.4, 0.02, 0.24); st(8.4, 9.3, 0.24, 0.2); st(9.3, 12.4, 0.2, 0.02);
       // candles and lamps at its foot: a long iron stand of candles across the step
@@ -1069,7 +1099,7 @@ void main() {
     // with the sky's sheen on it
     vec3 gl = o179Glass(vP.z, uv.x, uv.y, vQ.w);
     if (uO179c.x > 0.5) { a = gl * gl * (0.42 + 0.5 * uO179c.y) * mix(vec3(0.82, 0.9, 1.05), vec3(1.0), clamp(uO179c.y * 1.5, 0.0, 1.0)); em = 1.0; }
-    else { vec3 vd = normalize(vPos - uEye.xyz); float fr = pow(1.0 - abs(dot(vd, normalize(vNrm))), 3.0); a = gl * 0.42 + uO179Sky * (0.12 + 0.5 * fr); em = 0.0; }
+    else { vec3 vd = normalize(vPos - uEye.xyz); float fr = pow(1.0 - abs(dot(vd, normalize(vNrm))), 3.0); a = gl * 0.42 + uO179Sky * (0.12 + 0.9 * fr) + vec3(1.0, 0.85, 0.55) * pow(fr, 6.0) * 0.8; em = fr > 0.85 ? 1.0 : 0.0; }
   }
   vec3 n = normalize(vNrm);
   vec3 col = (em > 0.5 && (m == 9 || m == 17 || m == 19)) ? a : em > 0.5 ? mix(a, uFogPx.rgb, clamp(1.0 - exp(-max(0.0, length(vPos.xy - uEye.xy) - 12.0) * uO179b.z * 0.004), 0.0, 0.85)) : o179Lit(a, vPos, n, 0.0);
@@ -1357,7 +1387,7 @@ void main() {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return (GLS.glassTex = t);
   }
-  const LOOK = { sheen: 0.75, lamp: 1, haze: 1, roadHaze: 0.14, hz: 1, sky: 1 };
+  const LOOK = { sheen: 0.75, lamp: 1, haze: 1, roadHaze: 0.3, hz: 1, sky: 1 };
   const grey = () => { try { const w = typeof Weather !== 'undefined' ? Weather.state : 'overcast'; return w !== 'clear'; } catch (e) { return true; } };
   function setU(gl, prog, F, id) {
     const p = prog.p, off = OFF[id];

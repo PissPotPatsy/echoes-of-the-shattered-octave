@@ -66,3 +66,10 @@ No Hall beyond Receiving (the stair is shut; no portal past the counter), no Loc
 - **The road**: unchanged in this stage beyond what stage 3 did. Note for the owner: the coordinator asked for mouths "a third up"; the book has them "near the top" (B3 P2:507), so they stay near the top. The scale is true (measured in §8).
 - **The square**: busier at the morning, noon and evening hours (twelve groups of clerks instead of six).
 - Pictures: `-stage3` are the before; `p179-vault-bay1`, `-vault-bay6`, `-statue`, `-square-busy` new; `p179-chapel-floor-light.gif` (the nave floor 8.5h to 16.5h).
+
+## 10. Stage 5, the look (9 Dec 2026)
+
+- **The vault's figures, large.** Each bay now carries two great figures lying across the vault from the eaves to the crown, heads meeting at the crown, mirrored, with the bay's emblem between their heads (the world, the singing Spire, the first pipe, three Spires, the balance, the sun of crystals, the crown, the gold note-line; in the eighth bay the brown singer of the second note), on a field of diamond quarries; the titles moved to the eaves. Same scenes, look-texts and French as stage 4 [PROPOSED composition].
+- **The statue's arms**: draped sleeves from the shoulders down and in, widening at the elbow, with the cloth hanging in folds below each forearm; the hands rounded fists clasped round the Spire's grip.
+- **The road**: the mouths stay near the top, as the book has them (B3 P2:507); far ranks fade more into the sky (stronger haze on the road); the Chapel's glass vault now glints at a grazing angle.
+- Pictures: `-stage4` are the before; `p179-vault-up` (from mid-nave straight up), `-vault-bay1`, `-vault-bay6`, `-statue`, `-statue-34`, `-chapel-from-door`, `-road-rise` (15.5h, clear), `-road-near` (near the gate).
