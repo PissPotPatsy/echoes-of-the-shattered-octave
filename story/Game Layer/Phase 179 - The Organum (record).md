@@ -46,7 +46,7 @@ No Hall beyond Receiving (the stair is shut; no portal past the counter), no Loc
 ## 7. Open, for the owner
 
 - The road is shortened; true two miles would make the first sight smaller.
-- About 1,700 pipes: more than "hundreds" if every small one is counted.
+- About 1,700 pipes: **ruled 8 Dec, kept; the books now say "seventeen hundred".**
 - The people glide (no walk frames for the recoloured clerks); the clerks do not yet look up as figures, the message says so.
 - The Chapel's classic view has no coloured pools; the Office's interior is told in cards, not walked.
 
@@ -73,3 +73,28 @@ No Hall beyond Receiving (the stair is shut; no portal past the counter), no Loc
 - **The statue's arms**: draped sleeves from the shoulders down and in, widening at the elbow, with the cloth hanging in folds below each forearm; the hands rounded fists clasped round the Spire's grip.
 - **The road**: the mouths stay near the top, as the book has them (B3 P2:507); far ranks fade more into the sky (stronger haze on the road); the Chapel's glass vault now glints at a grazing angle.
 - Pictures: `-stage4` are the before; `p179-vault-up` (from mid-nave straight up), `-vault-bay1`, `-vault-bay6`, `-statue`, `-statue-34`, `-chapel-from-door`, `-road-rise` (15.5h, clear), `-road-near` (near the gate).
+
+
+## Stages 3 to 5 (8 Dec, afternoon and evening)
+
+The owner asked for the look to be awe-inspiring and for a mural and statue on the apse wall. Three more passes followed, each sent back with art direction.
+
+- **Stage 3:**
+  - The apse mural: gold rays from the statue across the wall and half-dome, the eight Spires in their laws' colours, the choristers, the Synod and the nine crowned, ONE NOTE · ONE LAW · ONE HAND, fifteen candles. The bar over the altar was taken away, because with the Spire it read as a cross.
+  - Jewel-tone windows, dressed ashlar, carved capitals, a blind arcade.
+  - A 240-ft rise two miles out on the road. Measured scale: a giant is 8.2 times a person at the gate (8.5 expected) and 26.6 times from the road (26 expected).
+  - The square's window reveals, sills and cornices.
+- **Stage 4:**
+  - The vault tells the Church's own story, bay by bay from the door to the apse: the Architects' making, the eight Spires, the Synod raising the first pipes, the stewards, the Law given, the surplus of the Light, the crown restored, the Pure Note. Each scene has look-text and French, and the floor's coloured pools come from the scene above.
+  - The statue is carved: hooded, robed and faceless, holding the gilded Spire.
+  - The mural is painted gold, not a glare.
+  - The square is busier at morning, noon and evening.
+- **Stage 5:**
+  - The vault's figures are drawn large: two great figures to a bay, heads meeting at the crown, with the bay's emblem between them.
+  - The statue has draped sleeves and hands clasped round the Spire.
+  - The road has layered haze, and the Chapel's glass glints.
+
+Open:
+- The white robes in the vault glare.
+- The city's ground stands on a visible disc against the far plain.
+- Services in the Chapel (ruled 8 Dec) are stage 6.
