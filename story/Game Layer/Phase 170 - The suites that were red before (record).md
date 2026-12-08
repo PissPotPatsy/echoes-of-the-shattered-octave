@@ -2,7 +2,7 @@
 
 8 Dec 2026. Branch `p170-red`. Skills used: octave-phase-cycle, diagnosing-bugs (a red test for each fault before any change).
 
-Five suites were already red on main before Phases 162–169 began. They were set aside then as not those phases' doing. This phase traces each one to its cause and turns it green. Four faults were in the tests' assumptions; two were real faults in the game.
+Five suites were already red on main before Phases 162–169 began. They were set aside then as not those phases' doing. This phase traces each one to its cause and turns it green. Three were tests' assumptions that later phases had overtaken; two were real faults in the game.
 
 ## What each was, and what was done
 
