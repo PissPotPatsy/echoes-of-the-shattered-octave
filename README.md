@@ -108,6 +108,12 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 |---|---|
 | ![The Malting's clerks at their desks](screenshots/p161/161-malting.jpg) | ![A Wethercombe cottage's stack](screenshots/p161/161-combe.jpg) |
 
+**Book Three's rooms: Redoubt Zero and Null-Watch (Phase 164, 8 December 2026).** In the taverns of Redoubt Zero, "where the dead don't rot", the off-duty troopers now sit to the tables with a tankard each, round the clock. Forty-Four keeps his table, a cup in front of him. The guard-room under the Redoubt, the old store in the Wall and Battery Six are vaults of obsidian banded in lead. Every window at the Redoubt and in the Wall is shuttered in lead against the Maw, except Battery Six's, which is open to the east.
+
+| | |
+|---|---|
+| ![The taverns of Redoubt Zero](screenshots/p164/164-p114_taverns-20.jpg) | ![The guard-room under the Redoubt](screenshots/p164/164-p114_guard-12.jpg) |
+
 **Sol-Luminary's rooms (Phase 163, 8 December 2026).** Under Sol-Luminary, in the Umbral Tiers, every window is painted black and no daylight gets in. In a hanging house the family sit to their scrubbed table with a cup each, speaking in the Narrow, and one of them works at the frame for black cloth. The anchor-house, the Basilica school and the Vigil have stone and limewashed vaults on ribs. The school's lancets are black glass; the Abbess's one small window shows the white peaks. Stillwater Landing turned out to have no rooms to build: its lockkeeper keeps his door shut by design. Three choices for it are in the record.
 
 | | |
