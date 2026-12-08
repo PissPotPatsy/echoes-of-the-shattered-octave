@@ -2549,6 +2549,18 @@ Record: `story/Game Layer/Phase 178 - The scriptorium roofless, and Tobit Dree's
   - the cold stoves;
   - Tobit's hours (in at 18:30), his house, its furniture, the green lantern, and the news he sells inside.
 
+#### Phase 176: taverns round the clock, meal hours and the Cordon's shifts (built, 8 Dec)
+Record: `story/Game Layer/Phase 176 - Taverns round the clock, meal hours and the Cordon's shifts (record).md`.
+- **Ruled:** "Taverns should be around the clock with a new person working at different times during the day when others would normally be off"; "Meal hours between 6 am and 11 pm."
+- **Canon kept:** Hetty Bram keeps the Boar (Book One); her place at the bar is as the map has it (MS 1514 puts her out from behind it in a scene not played). The Umbral Tiers sleep in the morning (Book Two 2911), so the Vells' hanging house eats from 11:00 to 23:00.
+- **[PROPOSED]:**
+  - the night and early keepers: Maren Hallam, Corwen Tolle, Ludo Ibb, Nance Tewke, and two Redoubt sutlers;
+  - each tavern's hour-by-hour patrons;
+  - the household meals (breakfast, midday, supper, a late cup);
+  - the Cordon's three eight-hour watches (one at the barrier, one writing at the hut table, two asleep), which the owner left open;
+  - sleepers drawn in their beds;
+  - the Boar's beams as smoked oak.
+
 #### Phase 177: the graveyard (built, 8 Dec)
 Record: `story/Game Layer/Phase 177 - The graveyard (record).md`.
 - **Canon:** the salt on the paths, "salt lay in white drifts along the paths" (MS 3418); the paupers' corner (MS 3418); the burnt earth under the eleven (MS 849). The book hints that the churchyard lies to the north (MS 3612).
