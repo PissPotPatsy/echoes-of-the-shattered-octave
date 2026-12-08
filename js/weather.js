@@ -101,6 +101,8 @@ const Weather = (() => {
     }
     const m = M();
     if (m) { try { m.tickLook(dt); } catch (e) { /* the look */ } }
+    // (Phase 183) the trees' lean downwind, once a frame: the wind across the view (js/anim.js reads it)
+    if (typeof ANIM === 'object' && ANIM) { let tl = 0; try { if (m && m.fx() && !held && !pinned && G.map.outdoor && !(typeof GFX !== 'undefined' && GFX.reduceMotion)) tl = Math.max(-1, Math.min(1, m.across(Engine.cam.dir))) * 0.06; } catch (e) { tl = 0; } ANIM.treeLean = tl; }
     if (m && pinned && !held && pinUntil >= 0 && gameHours() >= pinUntil) { pinned = false; pinUntil = -1; }
     if (pinned || held) { blend = 1; apply(); return; }
     const f = fx(state);

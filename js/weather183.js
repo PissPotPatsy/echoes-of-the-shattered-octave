@@ -155,7 +155,7 @@ const WEATHER183 = (() => {
     if (R.radFog && cloud < 0.5 && wind < 0.3) fog = Math.max(fog, R.radFog * clamp(1 - (wind - 0.12) / 0.18, 0, 1) * (hour < 10 ? bell(hour, 6.5, 2.2) : hour > 20 ? 0.5 : 0));
     if (R.hillFog && cloud > 0.75) fog = Math.max(fog, R.hillFog * (cloud - 0.75) / 0.25);
     // the Coast's morning sea-fog: light onshore wind (from the west quarter), burning off by late morning [PROPOSED]
-    if (R.seaFog && wind < 0.42 && pr < 0.1 && hour > 3 && hour < 11.5) {
+    if (R.seaFog && wind < 0.42 && pr < 0.1 && (dT > 0.1 || cloud < 0.3) && hour > 3 && hour < 11.5) {   // warm moist air, or a still clear night, over the cold sea
       const onshore = Math.max(0, Math.cos((dir - 270) * Math.PI / 180));
       fog = Math.max(fog, R.seaFog * onshore * clamp((0.42 - wind) / 0.1, 0, 1) * sstep(3, 5, hour) * (1 - sstep(9, 11.5, hour)));
     }
@@ -362,7 +362,7 @@ const WEATHER183 = (() => {
   const DIRS = [S('north'), S('north-east'), S('east'), S('south-east'), S('south'), S('south-west'), S('west'), S('north-west')];
   const WORDS = {
     clear: S('clear'), overcast: S('overcast'), rain: S('rain'), lightRain: S('light rain'), storm: S('storm'), mist: S('mist'), snow: S('snow'),
-    sleet: S('sleet'), haze: S('haze'), lilac: S('lilac mist'), grey: S('grey'), still: S('still'), pitchless: S('wind off the edge, without a sound'),
+    sleet: S('sleet'), haze: S('haze'), lilac: S('lilac mist'), seaFog: S('sea-fog'), grey: S('grey'), still: S('still'), pitchless: S('wind off the edge, without a sound'),
     standing: S('the standing rain'),
   };
   const WINDS = {};
@@ -374,6 +374,7 @@ const WEATHER183 = (() => {
     if ((st === 'rain' || st === 'snow') && w.kind === 'sleet') return WORDS.sleet;
     if (st === 'rain' && w.rain < 0.3) return WORDS.lightRain;
     if (st === 'mist' && w.region === 'woods') return WORDS.lilac;
+    if (st === 'mist' && w.region === 'coast') return WORDS.seaFog;
     if (st === 'overcast' && w.region === 'organum') return WORDS.grey;
     if (st === 'clear' && w.fog > 0.25) return WORDS.haze;
     return WORDS[st] || WORDS.clear;

@@ -1,0 +1,69 @@
+// Phase 183 pictures, Cinematic, the 3D view: the model's own weather at chosen days and hours (never a held sky).
+// PREVIEW_URL=http://127.0.0.1:<port> tools/dev/browser.sh node tools/dev/shots183.js [OUTDIR]
+// Each shot sets G.day and G.tod, then pins the model's state for that hour with hold+release (blend 1, no fade-in).
+// GIF frames go in OUTDIR/gif-front/; make the GIF with tools/dev/mkgif.py.
+const path = require('path'); const fs = require('fs');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright');
+const OUT = process.argv[2] || path.join(__dirname, 'out', 'p183');
+fs.mkdirSync(OUT, { recursive: true });
+const N = -0.5;   // facing north (x east, y south): a westerly crosses the view to the right
+const SHOTS = [
+  // name, map, x, y, dir (x PI), day, hour, full (HUD in the picture)
+  ['p183-rain-wind', 'oakhaven', 22, 14, N, 2, 12.1, 0],
+  ['p183-dry-before', 'oakhaven', 22, 14, N, 7, 13.0, 0],
+  ['p183-rain-after', 'oakhaven', 22, 14, N, 7, 14.6, 0],
+  ['p183-puddles', 'oakhaven', 22, 14, N, 18, 12.6, 0],
+  ['p183-seafog', 'cantabile_harbour', null, null, null, 6, 6.6, 0],
+  ['p183-westerly', 'oakhaven', 22, 14, -2.28 / Math.PI, 5, 15.6, 0],   // north-west, at the chimneys (test/firesmoke.test.js)
+  ['p183-snow', 'oakhaven', 22, 14, N, 75, 13.2, 0],
+  ['p183-hud', 'oakhaven', 22, 14, N, 2, 12.1, 1],
+];
+(async () => {
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+  const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+  await page.addInitScript(() => { window.__r3d21 = { automation: true }; });
+  await page.goto((process.env.PREVIEW_URL || 'http://127.0.0.1:4175') + '/index.html?nosw=1');
+  await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && !document.querySelector('#loading')?.classList.contains('on'), null, { timeout: 120000 });
+  const hit = (sel) => page.locator(sel).first().dispatchEvent('click');
+  await hit('#btn-new'); await page.locator('#cname').fill('Wren Ashby'); await hit('#c-next'); await hit('.classlist button'); await hit('#c-next'); await hit('#c-next');
+  for (let i = 0; i < 20 && !(await page.locator('#c-go').count()); i++) { const c = page.locator('#create-panel .list button').first(); if (await c.count()) await c.dispatchEvent('click'); else await page.locator('#create-panel button').filter({ hasText: /Continue|Begin|Confirm|Accept/ }).first().dispatchEvent('click'); }
+  await hit('#c-go'); await hit('#btn-intro-skip'); await page.waitForFunction(() => G.state === 'play');
+  await page.evaluate(() => {
+    GFX.illustratedScreens = false; PRESETS.apply('cinematic'); GFX.changed();
+    if (typeof R3D !== 'undefined') R3D.setMode('on');
+    window.requestAnimationFrame = () => 0;
+    window.STEP = (ms) => { window.advanceTime(ms); const n = document.querySelector('#msgs'); if (n) n.innerHTML = ''; const h = document.querySelector('#hint'); if (h) h.textContent = ''; };
+    // the model's state for this hour, at once (hold+release leaves the blend at 1)
+    window.SKY183 = () => { const w = WEATHER183.at(G.mapId, G.day, G.tod * 24); Weather.hold(w.draw); Weather.release(); Weather.tick(0.016); };
+    window.GO = (id, x, y, dir, day, hour) => {
+      closeModal(); hide('#event'); G.day = day; G.tod = hour / 24;
+      if (x == null) loadMap(id); else loadMap(id, { x, y, dir });
+      G.state = 'play'; G.fadeT = 0; UPG.tutorial = false; SKY183();
+      for (const e of G.ents) if ((e.kind === 'npc' || e.kind === 'enemy') && Math.hypot(e.x - Engine.cam.x, e.y - Engine.cam.y) < 2.2) e.hidden = true;
+    };
+  });
+  const hold = async (x, y, d) => page.evaluate(([x, y, d]) => { const c = G.player; if (x != null) { c.x = x; c.y = y; c.dir = d; Engine.cam.x = x; Engine.cam.y = y; Engine.cam.dir = d; } G.vel.x = G.vel.y = 0; }, [x, y, d]);
+  for (const [name, map, x, y, dir, day, hour, full] of SHOTS) {
+    if (process.env.ONLY && !process.env.ONLY.split(',').includes(name)) continue;
+    await page.evaluate(([map, x, y, dir, day, hour]) => GO(map, x, y, dir == null ? null : dir * Math.PI, day, hour), [map, x, y, dir, day, hour]);
+    for (let k = 0; k < 6; k++) { await hold(x, y, dir == null ? null : dir * Math.PI); await page.evaluate(([d, h]) => { G.day = d; G.tod = h / 24; for (let i = 0; i < 6; i++) STEP(1000 / 30); }, [day, hour]); await page.waitForTimeout(450); }
+    const info = await page.evaluate(() => { const w = WEATHER183.here(); return [G.mapId, G.day, (G.tod * 24).toFixed(2), Weather.state, w.wind.toFixed(2), Math.round(w.dir), w.wet.toFixed(2), w.lying.toFixed(2), weatherLine(), R3D.active()].join(' | '); });
+    await page.screenshot({ path: path.join(OUT, name + '.png'), clip: { x: 0, y: 0, width: 1280, height: full ? 800 : 600 } });
+    console.log('shot', name, info);
+  }
+  // a front arriving at Oakhaven, Memoryday the thirteenth of Harvestmonth (G.day 7): clear, cloud thickening, rain, wind rising
+  const gd = path.join(OUT, 'gif-front'); if (!process.env.ONLY) { fs.rmSync(gd, { recursive: true, force: true }); fs.mkdirSync(gd, { recursive: true }); }
+  const n = process.env.ONLY ? 0 : +(process.env.FRAMES || 24);
+  if (n) await page.evaluate(() => GO('oakhaven', 22, 14, -0.5 * Math.PI, 7, 8));
+  for (let i = 0; i < n; i++) {
+    const hour = 8 + 9.5 * i / (n - 1);
+    await hold(22, 14, -0.5 * Math.PI);
+    await page.evaluate((h) => { G.day = 7; G.tod = h / 24; SKY183(); for (let k = 0; k < 4; k++) { G.tod = h / 24; STEP(1000 / 30); } }, hour);
+    await page.waitForTimeout(380);
+    await page.screenshot({ path: path.join(gd, String(i).padStart(4, '0') + '.png'), clip: { x: 0, y: 0, width: 1280, height: 800 } });
+  }
+  console.log('gif frames', n, gd);
+  if (errs.length) console.log('ERRORS', errs.slice(0, 4));
+  await browser.close();
+})();

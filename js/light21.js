@@ -463,7 +463,7 @@ vec3 r3dShade(R3DSurf s) {
   if (uL21Wet.x > 0.01 && s.kind == 0 && n.z > 0.7 && !water) {
     vec2 q = s.pos.xy;
     float nz = l21Noise(q * 0.9) * 0.7 + l21Noise(q * 3.1) * 0.3;
-    pud = smoothstep(0.8 - uL21Wet.x * 0.3, 0.84 - uL21Wet.x * 0.3, nz) * uL21Wet.y;
+    pud = smoothstep(0.8 - uL21Wet.x * 0.17, 0.84 - uL21Wet.x * 0.17, nz) * uL21Wet.y;
     s.albedo *= mix(1.0, 0.78, uL21Wet.x) * (1.0 - 0.5 * pud);
   }
   vec3 c;
