@@ -13,6 +13,7 @@ const ANIM = {
   trees: new Set(['oak', 'willow']),
   hanging: new Set(['cloaks', 'web', 'cocoon', 'sign', 'bigbell']),
   fire: new Set(['campfire', 'hearth']),
+  pureFlame: new Set(['p12_flames']),   // (Phase 154) sprites that are nothing but flame
   lamp: new Set(['lamp']),
 };
 
@@ -259,8 +260,11 @@ function animDeco(e, dt, T, outdoor) {
   } else if (ANIM.hanging.has(sp)) {
     e.animSkew = (sp === 'bigbell' ? 0.012 : 0.03) * Math.sin(T * (sp === 'bigbell' ? 0.7 : 1.3) + s);
   } else if (ANIM.fire.has(sp)) {
-    e.animSY = 1 + 0.05 * Math.sin(T * 11 + s) + 0.03 * Math.sin(T * 17.3 + s * 2);
-    e.animSX = 1 - 0.03 * Math.sin(T * 13 + s);
+    // (Phase 154) the owner: "fireplaces bounce". A hearth, a brazier, a torch, a campfire's stones and logs, a beacon's
+    // cairn do not stretch: only their flames move (the four flame frames above) and their light flickers. A sprite that
+    // is all flame (ANIM.pureFlame) may still breathe a little.
+    if (ANIM.pureFlame.has(sp)) { e.animSY = 1 + 0.03 * Math.sin(T * 11 + s) + 0.02 * Math.sin(T * 17.3 + s * 2); e.animSX = 1 - 0.02 * Math.sin(T * 13 + s); }
+    else { e.animSY = 1; e.animSX = 1; }
     e.animGlow = 0.82 + 0.14 * Math.sin(T * 9.1 + s) + 0.04 * Math.sin(T * 23);
   } else if (ANIM.lamp.has(sp)) {
     e.animGlow = (e.glow || 0.7) * (0.92 + 0.08 * Math.sin(T * 6.3 + s) + 0.04 * Math.sin(T * 15.7));

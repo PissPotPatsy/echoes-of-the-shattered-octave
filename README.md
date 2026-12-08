@@ -102,6 +102,12 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
 | ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
 
+**Fireplaces still, nothing floating (Phase 154, 7 December 2026).** A game-wide check: hearths, campfires, braziers and torches no longer stretch up and down, only their flames move; 1,496 trees, stones, tufts and props on hillsides are set down into the slope instead of hanging over it; and seventeen pictures that stood on air (fallen logs, pews, the safe, the map-table, the winch) stand on their foot.
+
+| | |
+|---|---|
+| ![The hearth, before and after](screenshots/p154/154-hearth-before-after.gif) | ![A fallen log, before and after](screenshots/p154/154-before-after.jpg) |
+
 **The stones as real megaliths (Phase 153, 7 December 2026).** The Fold's standing stones, the Weekstones and the Grey Wethers are painted again as weathered sarsen and granite, with lichen, rain-streaks and fissures, holed stones like Men-an-Tol and boulders like the Marlborough Downs' sarsens, and they stand off the walkways now. Using one at night turns the view onto its figure in the sky and closes in on it, the figure's lines drawn over the real stars, before its story opens.
 
 | | |
