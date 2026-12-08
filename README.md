@@ -102,6 +102,13 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
 | ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
 
+**The long roads peopled (Phase 152, 7 December 2026).** The Reach's roads are travelled now, the way Book One has them: quietly, because the hounds come to a voice. Travellers walk the Greenroot road in twos, carters rest at a cart on the verge beside a small fire, timber wagons go down the Flume road to the Landing, and drovers bring a few ewes up the drove road to Wethercombe. At night the walkers have gone in, and only the halts are left, by a fire kept small, a bedroll each, and nobody talking.
+
+| | |
+|---|---|
+| ![A carters' halt on the Long Common](screenshots/p152/152-common.jpg) | ![The same halt at night](screenshots/p152/152-commonnight.jpg) |
+| ![Drovers and their fire on the Grey Wethers](screenshots/p152/152-wethers.jpg) | ![A timber wagon on the Stride](screenshots/p152/152-stride.jpg) |
+
 **Room for everyone (Phase 151, 7 December 2026).** Every peopled place now has beds for its people. Behind the Talking Halls four more bunk-halls run off a corridor, the Watch sleeping in them by turns while somebody talks by the sleepers. Redoubt Zero's barrack blocks open on rows of bunks under a slate of ninety-day strokes, and the Anchorage's chain-crews have a berth by the winch. In Wethercombe the pickers go home at night to three new thatched cottages, the drovers climb to the rooms over the Bellwether, and behind the bales in the tithe barn the Last Sheaf waits, plaited and hidden, until the Church has gone.
 
 | | |

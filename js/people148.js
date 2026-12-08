@@ -199,7 +199,7 @@ const PEOPLE148 = (function () {
       S('"—forty ewes and a lame one, up to Wethercombe, and the Bellwether at the end of it—"'),
       S('"—you don\'t whistle the dog on this road. You keep it close and you point—"'),
       S('"—eight hundred a fair-day, my father drove. Forty\'s a fair-day now—"'),
-      S('"—the mist comes up off the Hollows at dusk. Be at the pinfold by then—"'),
+      S('"—the mist comes up off the pits at dusk. Be at the pinfold by then—"'),
     ],
     roadNight: [
       S('Asleep by the small fire, rolled in a blanket, boots on.'),
