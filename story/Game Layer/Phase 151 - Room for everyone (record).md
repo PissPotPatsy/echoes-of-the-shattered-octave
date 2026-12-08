@@ -83,9 +83,9 @@ The carers' room in Hesper's orphan-house now has the two beds its own label alw
 
 These suites also pass: people148, sol149, village150, anchorage94, battery147, rift100, redoubt114, refusal114, festivals12, fold113, stores113, eaves82, pilgrim95, sheepwalk22, r4thin29, own124, text121, mast123, strangers125, story-i18n, drove83, hanger22, bearings82b, mounts84, cinematic24 and library26.
 
-## 6. For the owner
+## 6. Ruled 7 December 2026
 
-These items are **[PROPOSED]**, waiting for a ruling:
+The owner: "I approve. proceed." These items, all [PROPOSED] when built, are **approved**:
 - the four bunk-halls and their names;
 - the Watch sleeping by turns, three to a bunk;
 - Redoubt Zero's two barracks inside;
