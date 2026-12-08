@@ -1010,7 +1010,7 @@ const LIVED160 = (() => {
   const SPEED = 0.6;
   function makePerson(m, place, look, k) {
     const r = place.role;
-    const d = doorOf(m) || [m.spawn.x, m.spawn.y];
+    const en = entryFor(m, m._l160, place), d = en ? en.inner : (doorOf(m) || [m.spawn.x, m.spawn.y]);
     const e = m.add({ kind: 'npc', id: r.id, name: r.name || undefined, sprite: look, scale: 1, x: d[0], y: d[1], facing: place.f, solid: false, radius: 0.26, transient: true,
       _p148: { set: r.set, k, g: k, s: 0, night: 'stay' }, _l160p: { place, look, state: 'away', path: null, s: 0, wait: 0 } });
     if (!r.name && typeof NPCS !== 'undefined' && NPCS[r.id]) e.name = NPCS[r.id].name;
@@ -1033,7 +1033,7 @@ const LIVED160 = (() => {
   function standUp(e) { const P = e._l160p; e.sprite = P.look; e.yOff = 0; }
   // the walk: door -> (the bar) -> the place, or the place -> the door
   function startWalk(m, L, e, out) {
-    const P = e._l160p, pl = P.place, R = ROOMS[m.id], sp = m.spawn;
+    const P = e._l160p, pl = P.place, R = ROOMS[m.id], en = entryFor(m, L, pl), sp = en ? { x: en.inner[0], y: en.inner[1] } : m.spawn;
     const legs = [];
     // on the way in they fetch what they will have in front of them, and carry it to the table
     P.bar = null; P.fetch = null; P.carry = null;
@@ -1042,10 +1042,24 @@ const LIVED160 = (() => {
     const pts = []; let ax = e.x, ay = e.y; const pauses = [];
     for (const [x, y, wait] of legs) { const p = pathTo(m, L, ax, ay, x, y); if (!p) return false; if (pts.length) p.shift(); for (const q of p) pts.push(q); if (wait) pauses.push([pts.length - 1, wait]); ax = x; ay = y; }
     if (!out && !pl.stand) pts.push([pl.x, pl.y]);
-    if (out) { const door = doorOf(m); if (door) pts.push(door); }
+    if (out) { const door = en ? en.door : doorOf(m); if (door) pts.push(door); }
     P.path = pts; P.seg = 0; P.u = 0; P.pauses = pauses; P.state = out ? 'leaving' : 'coming'; P.wait = 0;
     standUp(e); e.hidden = false;
     return true;
+  }
+  // the way in to a place: the door its people can reach it from (a map of two rooms with a door each, Phase 164's taverns);
+  // the spawn's door first, as before
+  function entryFor(m, L, pl) {
+    if (!m || !L || !pl) return null;
+    if (pl._entry !== undefined && pl._entryMap === m) return pl._entry;
+    const doors = [];
+    for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { const c = m.get(x, y); if (!c || !c.portal) continue;
+      for (const [dx, dy] of [[0, -1], [0, 1], [1, 0], [-1, 0]]) if (walkFree(m, x + dx + 0.5, y + dy + 0.5) && !(m.get(x + dx, y + dy) || {}).portal) { doors.push({ inner: [x + dx + 0.5, y + dy + 0.5], door: [x + 0.5 + dx * 0.3, y + 0.5 + dy * 0.3], d: Math.hypot(x + 0.5 - m.spawn.x, y + 0.5 - m.spawn.y) }); break; } }
+    doors.sort((a, b) => a.d - b.d);
+    const tx = pl.x - Math.cos(pl.f) * (pl.stand ? 0 : 0.32), ty = pl.y - Math.sin(pl.f) * (pl.stand ? 0 : 0.32);
+    let pick = null; for (const D of doors) { if (pathTo(m, L, D.inner[0], D.inner[1], tx, ty)) { pick = D; break; } }
+    pl._entry = pick; pl._entryMap = m;
+    return pick;
   }
   function doorOf(m) {
     const sp = m.spawn; let best = null;
@@ -1241,7 +1255,7 @@ void main() {
   const SUPERSEDED = { malting: ['p156_clerk'], tavern: ['p157_drinker'], greenhall: ['p159_petitioner'], surgery: ['p159_patient'], p22_bellwether: ['p150_drover'], p29_chandler: ['p159_customer'] };
   function supersede(m) {
     const ids = SUPERSEDED[m.id]; if (!ids || !on()) return;
-    const hit = (e) => ids.some((k) => (typeof k === 'string' ? k === e.id : k.id === e.id && e.x >= k.area[0] && e.y >= k.area[1] && e.x <= k.area[2] && e.y <= k.area[3]));
+    const hit = (e) => ids.some((k) => (typeof k === 'string' ? k === e.id : k.id === e.id && (!k.set || (e._p148 && e._p148.set === k.set)) && e.x >= k.area[0] && e.y >= k.area[1] && e.x <= k.area[2] && e.y <= k.area[3]));
     for (let i = m.entities.length - 1; i >= 0; i--) { const e = m.entities[i]; if (e && e.kind === 'npc' && e.transient && e._p148 && !e._l160p && hit(e)) m.entities.splice(i, 1); }
   }
 
@@ -1402,6 +1416,6 @@ void main() {
   wire();
 
   const U = { freeAt, walkFree, hash, hashStr, mul, onWall, nearestWall, run, P2, putItem: (M, k, x, y, z, a, b) => putItem(M, k, x, y, z, a, b), groundAt };
-  return { HOOKS, U, CONVERT, SUPERSEDED, chimneySpots, placeChimneys, combeStacks, combeSmoke, TX, TEXTS, ROOMS, ROLES, C, on, structure, restore, dress, undress, refresh, seatedSprite, seatedFrom, pathTo, placesFor, taken, PEOPLE, PIECE, GLS, pass, tick, dynMesh, peopled, Mesh, DRAW };
+  return { HOOKS, U, CONVERT, SUPERSEDED, entryFor, chimneySpots, placeChimneys, combeStacks, combeSmoke, TX, TEXTS, ROOMS, ROLES, C, on, structure, restore, dress, undress, refresh, seatedSprite, seatedFrom, pathTo, placesFor, taken, PEOPLE, PIECE, GLS, pass, tick, dynMesh, peopled, Mesh, DRAW };
 })();
 if (typeof window !== 'undefined') window.LIVED160 = LIVED160;

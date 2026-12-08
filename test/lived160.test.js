@@ -79,7 +79,7 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
       go('oakhaven', 12); o.chimneys = G.map._fs.chimneys.filter((e) => e._l160room && (G.map.get(e.x | 0, e.y | 0) || {}).tex === 't_roof').map((e) => e._l160room);
       // 5. every seat can be walked to from the door
       o.reach = {};
-      for (const id of Object.keys(L.ROOMS)) { const m = G.maps[id]; if (!m || !m._l160 && !(go(id, 12) && m._l160)) continue; const D = m._l160; if (!D.seats.length) continue; let ok = 0; for (const s of D.seats) if (L.pathTo(m, D, m.spawn.x, m.spawn.y, s.x - Math.cos(s.f) * 0.32, s.y - Math.sin(s.f) * 0.32)) ok++; o.reach[id] = ok + '/' + D.seats.length; }
+      for (const id of Object.keys(L.ROOMS)) { const m = G.maps[id]; if (!m || !m._l160 && !(go(id, 12) && m._l160)) continue; const D = m._l160; if (!D.seats.length) continue; let ok = 0; for (const s of D.seats) if ((() => { const en = L.entryFor(m, D, s); return en ? en.inner : [m.spawn.x, m.spawn.y]; })() && L.pathTo(m, D, ...((() => { const en = L.entryFor(m, D, s); return en ? en.inner : [m.spawn.x, m.spawn.y]; })()), s.x - Math.cos(s.f) * 0.32, s.y - Math.sin(s.f) * 0.32)) ok++; o.reach[id] = ok + '/' + D.seats.length; }
       // 6. Wethercombe: a household at supper, the beds full at night
       go('p151_cot_cob', 18.7); o.supper = sitting().length; o.supperBowls = sitting().every((e) => e._l160p.place.role.item === 'bowl');
       go('p151_cot_cob', 23.5); L.dynMesh(G.map, G.map._l160); o.sleepers = /\|1$/.test(G.map._l160.dynKey);

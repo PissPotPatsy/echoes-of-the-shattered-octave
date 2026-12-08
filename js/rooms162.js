@@ -133,6 +133,7 @@ const ROOMS162 = (function () {
     if (H.shape) { R.shape = H.shape; R.ceil = H.top; R.plate = H.plate; R.top = H.top; R.finish = H.finish; R.truss = H.truss; R.ribs = H.ribs; R.rose = H.rose; }
     if (H.blackout) R.blackout = true;
     if (H.glass) R.glass = H.glass;
+    if (H.shutters) { R.shutters = true; R.shutterLabel = H.shutterLabel || null; }
   }
   for (const id in HOUSE) house(id);
   const HANDS = [];   // later phases' own hand pieces (js/rooms163.js on)
@@ -269,13 +270,13 @@ const ROOMS162 = (function () {
     } else if (R.shape === 'vault' || R.shape === 'rock') {
       const rock = R.shape === 'rock', A = steps(a0, a1, Math.max(2, Math.ceil((a1 - a0) / (rock ? 0.35 : 0.8)))), B = steps(b0, b1, rock ? 10 : 14);
       const jit = rock ? (i, j) => (j === 0 || j === B.length - 1 ? 0 : (hash(i, j, seed) - 0.5) * 0.07 - 0.02 * hash(i >> 1, j >> 1, seed + 1)) : null;
-      const base = rock ? [0.36, 0.33, 0.3] : R.finish === 'lime' ? mul(C.lime, 0.78) : C.stone;
+      const base = rock ? [0.36, 0.33, 0.3] : R.finish === 'lime' ? mul(C.lime, 0.78) : R.finish === 'obsidian' ? [0.13, 0.12, 0.15] : C.stone;   // (obsidian: Null-Watch and Redoubt Zero, Phase 164)
       surface(M, g, f, A, B, (i, j) => mul(base, rock ? 0.8 + 0.3 * hash(i, j, seed + 2) : 0.96 + 0.06 * hash(i, j, seed + 2)), rock ? 6 : 2, jit);
       if (R.ribs) {
         const n = Math.max(1, Math.round((a1 - a0) / R.ribs));
         for (let k = 0; k < n; k++) {
           const a = a0 + (k + 0.5) * (a1 - a0) / n;
-          for (let j = 0; j < B.length - 1; j++) beam3(M, g.pt(a, B[j], f(a, B[j]) - 0.035), g.pt(a, B[j + 1], f(a, B[j + 1]) - 0.035), 0.13, 0.07, mul(C.stone, 1.1), 6);
+          for (let j = 0; j < B.length - 1; j++) beam3(M, g.pt(a, B[j], f(a, B[j]) - 0.035), g.pt(a, B[j + 1], f(a, B[j + 1]) - 0.035), 0.13, 0.07, R.finish === 'obsidian' ? [0.42, 0.43, 0.46] : mul(C.stone, 1.1), R.finish === 'obsidian' ? 4 : 6);   // (lead bands on obsidian)
           hang(a, (aa, b) => f(aa, b) - 0.07);
         }
       } else for (let a = a0 + 0.8; a < a1 - 0.4; a += 1.2) hang(a, (aa, b) => f(aa, b) - 0.04);   // (iron hooks in the rock)
@@ -324,7 +325,7 @@ const ROOMS162 = (function () {
     cantabile_chandler: { at: [[9.4, 'front']], move: { p17c_helm: 'sill' } },    // "a diving-helm in the window" (Book Two, Ch1-3, 427)
   };
   const ADOPT = /(^|_)(window|lancet|sqlancet)$/;   // the windows earlier phases painted: theirs are the spots (homes150, governor46, grove31, school96)
-  const adopts = (e) => e && e.kind === 'deco' && (ADOPT.test(String(e.sprite)) || (e.sprite === 'sign' && /^A window/i.test(String(e.label || ''))));
+  const adopts = (e) => e && e.kind === 'deco' && !e.lightCol && (ADOPT.test(String(e.sprite)) || (e.sprite === 'sign' && /^A window/i.test(String(e.label || ''))));
 
   // the walls with the outside behind them: from the wall, outward to the map's edge, nothing but solid (a thick wall, a
   // rock face, the house's own mass); never a wall between two rooms
@@ -376,13 +377,13 @@ const ROOMS162 = (function () {
       if (s && Math.hypot(s.x - e.x, s.y - e.y) < 1.2 && !chosen.some((c) => c.side === s.side && c.t === s.t) && take(s, 'painted')) { const w = chosen[chosen.length - 1]; w.ent = e; w.black = !!R.blackout || /black/i.test(String(e.label || '')); }
     }
     // 3. the rest, as many as the house could pay for, spread out
-    if (!book && !R.blackout) {   // (the Umbral Tiers paint their windows black: no more are cut)
+    if (!book && (!R.blackout || R.shutters)) {   // (the Umbral Tiers paint their windows black: no more are cut; Redoubt Zero's are cut and shuttered in lead)
       const pool = spots.filter((s) => !blocked(s));
       const order = pool.map((s, i) => ({ s, k: hash(s.t, s.side.charCodeAt(0), U.hashStr(m.id)) - (Math.min(s.t, (s.nx ? m.h : m.w) - s.t) > 2 ? 0.4 : 0) })).sort((a, b) => a.k - b.k).map((o) => o.s);
       for (const s of order) {
         if (chosen.length >= M_.n) break;
         if (chosen.some((c) => Math.hypot(c.x - s.x, c.y - s.y) < 2.4)) continue;
-        take(s, 'means');
+        if (take(s, 'means') && R.blackout) { const w = chosen[chosen.length - 1]; w.black = true; w.lead = !!R.shutters; }
       }
     }
     return chosen;
@@ -400,7 +401,7 @@ const ROOMS162 = (function () {
       }
       return;
     }
-    if (w.black) M.quad(at(-hw, 0.006, z0), at(hw, 0.006, z0), at(hw, 0.006, z1), at(-hw, 0.006, z1), n, [0.035, 0.034, 0.04], 2, [[0, 0], [w.w, 0], [w.w, w.h], [0, w.h]]);   // painted black: nothing comes through
+    if (w.black) M.quad(at(-hw, 0.006, z0), at(hw, 0.006, z0), at(hw, 0.006, z1), at(-hw, 0.006, z1), n, w.lead ? [0.3, 0.31, 0.34] : [0.035, 0.034, 0.04], w.lead ? 4 : 2, [[0, 0], [w.w, 0], [w.w, w.h], [0, w.h]]);   // painted black: nothing comes through
     else M.quad(at(-hw, 0.006, z0), at(hw, 0.006, z0), at(hw, 0.006, z1), at(-hw, 0.006, z1), n, w.tint, w.mat, [[0, 0], [w.w, 0], [w.w, w.h], [0, w.h]]);
     // a box from along s0..s1, out o0..o1 from the wall, z0..z1
     const B = (s0, s1, o0, o1, za, zb, col, mat) => { const p = at(s0, o0, za), q = at(s1, o1, zb); M.box(Math.min(p[0], q[0]), Math.min(p[1], q[1]), za, Math.max(p[0], q[0]), Math.max(p[1], q[1]), zb, col, mat); };
@@ -519,7 +520,7 @@ const ROOMS162 = (function () {
       const piece = { t: 'window', x: w.x, y: w.y };
       if (w.ent) PIECE.set(w.ent, piece);
       else {
-        const sp = paintWindow(w.style), lab = w.style === 'shutter' ? TX.windowPoor : w.style === 'scuttle' ? TX.scuttle : w.rock ? TX.rockWindow : w.style === 'curtain' ? TX.windowRich : TX.window;
+        const sp = paintWindow(w.style), lab = w.lead && R.shutterLabel ? R.shutterLabel : w.style === 'shutter' ? TX.windowPoor : w.style === 'scuttle' ? TX.scuttle : w.rock ? TX.rockWindow : w.style === 'curtain' ? TX.windowRich : TX.window;
         const e = { kind: 'deco', sprite: sp, x: w.x + w.nx * 0.06, y: w.y + w.ny * 0.06, scale: w.h, yOff: -w.sill, solid: false, radius: 0.05, label: lab, transient: true, _l160: 1, _r162: 'window' };
         m.entities.push(e); PIECE.set(e, piece); things.push(e);
       }

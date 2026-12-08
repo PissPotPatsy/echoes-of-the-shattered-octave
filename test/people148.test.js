@@ -133,6 +133,7 @@ check(/Book Three, Part One, ch\. 2, 770/.test(src) && /on every wall-walk and t
       P.setOn(true); o.onShown = G.ents.filter((e) => e && e._p148 && !e._p155 && kind(e.x, e.y) === 4).every((e) => !e.hidden);
       // the frame cost, in the CPU raycaster (Medium): with and without, the median of 21 frames each
       try { PRESETS.apply('medium'); if (typeof R3D !== 'undefined') R3D.setMode('off', { noSave: true }); } catch (e) { /* none */ }
+      GFX.lived160 = false;   // (Phases 160 to 164 seat the standing people of this phase: it tests its own)
       const med = () => { const ts = []; for (let i = 0; i < 21; i++) { c.x = 130.5; c.y = 110.5; c.dir = 0; const a = performance.now(); update(0.016); render(); ts.push(performance.now() - a); } ts.sort((p, q) => p - q); return ts[10]; };
       // (warmed first: the moving paintings draw each new pose once and keep it)
       c.x = 130.5; c.y = 110.5; c.dir = 0; med(); med(); med();
@@ -142,6 +143,7 @@ check(/Book Three, Part One, ch\. 2, 770/.test(src) && /on every wall-walk and t
       o.cost = +(withP - without).toFixed(2); o.costWith = +withP.toFixed(2);
       // Redoubt Zero: the yard, the taverns, the guard-room; the yard's people go indoors with the rest at the alarm
       try { PRESETS.apply('high'); } catch (e) { /* none */ }
+      GFX.lived160 = false;   // (Phases 160 to 164 seat the standing people of this phase: it tests its own)
       const RZ = REDOUBT114;
       loadMap(RZ.RZ, { x: 31.5, y: 61.0, dir: -Math.PI / 2 }); G.state = 'play';
       const Y = ppl(G.maps[RZ.RZ]);

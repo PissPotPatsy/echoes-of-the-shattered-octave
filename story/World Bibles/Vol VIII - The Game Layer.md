@@ -2533,6 +2533,15 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 164: Book Three's rooms, lived in: Redoubt Zero and Null-Watch (built, 8 Dec)
+Record: `story/Game Layer/Phase 164 - Book Three's rooms, Redoubt Zero and Null-Watch (record).md`. In the story's order after Book Two's rooms, as of Harvestmonth 419.
+- **Canon.** "the taverns of Redoubt Zero, where the dead don't rot" (Book One, 1367); "Every legionnaire wears lead" (Series Bible, 229); Battery Six, "a round room of obsidian at the top of Tower Six" (Book Three, Part One, ch. 3); the Redoubt "a squat round tower of obsidian and lead" (Phase 114, ruled).
+- **Built.**
+  - The taverns' troopers seated at the tables with tankards, round the clock; the counter's still standing; Forty-Four's cup in front of him.
+  - Obsidian vaults banded in lead for the guard-room, the old store and Battery Six (open to the day).
+  - Low black beams in the barracks, the Talking Halls and the bunk-halls; the barracks' stoves lit.
+- **[PROPOSED].** Every window at the Redoubt and in the Wall shuttered in lead against the Maw; the heights; the taverns' hours.
+
 #### Phase 163: Sol-Luminary's rooms, lived in, and Stillwater's findings (built, 8 Dec)
 Record: `story/Game Layer/Phase 163 - Sol-Luminary's rooms, and Stillwater (record).md`. Book Two's rooms go on past Port Cantabile, to the Umbral Tiers, the anchor-house, the Basilica school and the Vigil, as of Harvestmonth 419.
 - **Canon.**
