@@ -102,6 +102,11 @@ const LIVED160 = (() => {
       S('"—for my brother, on the Flume road. For the Pure Note to keep him. Keep him—"'),
       S('"—quietly, in the Narrow. They say the bell-frame listens still—"'),
     ],
+    trooper: S('A Cordon trooper'),
+    report: [
+      S('"—weekly return. Nothing in, nothing out. I write it every week and it is true every week—"'),
+      S('"—don\'t stand in the door. You let the cold in, and the cold isn\'t the worst of what\'s out there—"'),
+    ],
     hide: [
       S('"—you scrape with the grain, not against it, or you\'ll scrape a hole—"'),
       S('"—the reek? You stop smelling it after the first year. Your wife doesn\'t—"'),
@@ -136,6 +141,18 @@ const LIVED160 = (() => {
     p151_cot_hay: { kind: 'home', ceil: 1.25, beam: 'joist', seats: 'bench', household: true },
     p151_cot_yeo: { kind: 'home', ceil: 1.25, beam: 'joist', seats: 'bench', household: true },
     greenroot_chapel: { kind: 'chapel', ceil: null, beam: null, seats: 'none' },
+    // Phase 161: Whisper-Grove (Book One, Part Three). Its people are Hollows: they "walk their loop, or wash their plate,
+    // or set their table" (MS 4157) and never sit down to eat. 'still': the rooms as the night left them, under three
+    // years of dust, laid and never used; no fire lit, no one at table. The Malting's clerks and the Cordon's troopers
+    // are living, and sit at their work. (The Cloister's and the Malting's ceilings are Phase 137's.)
+    cloister: { kind: 'still', ceil: null, beam: null, seats: 'none', grove: true },
+    malting: { kind: 'hall', ceil: null, beam: null, seats: 'chair', grove: true },
+    lib_moot: { kind: 'still', ceil: 1.7, beam: 'plain', seats: 'none', grove: true },
+    p31_gallery: { kind: 'still', ceil: 1.3, beam: 'joist', seats: 'none', grove: true },
+    p31_cellar: { kind: 'work', ceil: 1.15, beam: 'joist', seats: 'none', grove: true },
+    p31_wick: { kind: 'still', ceil: 1.3, beam: 'joist', seats: 'none', grove: true },
+    p31_renn: { kind: 'still', ceil: 1.3, beam: 'joist', seats: 'none', grove: true },
+    p146_hut: { kind: 'work', ceil: 1.2, beam: 'plain', seats: 'none', grove: true },
     p59_hall: { kind: 'hall', ceil: null, beam: null, seats: 'none' },
   };
 
@@ -350,6 +367,13 @@ const LIVED160 = (() => {
       for (let z = 0.15; z < z1 - 0.1; z += 0.16) { const k = Math.floor(z / 0.16) % 3; M.box(p.x - 0.078, p.y - 0.078, z, p.x + 0.078, p.y + 0.078, z + (k === 0 ? 0.03 : 0.018), k === 1 ? C.carvedLit : mul(C.carved, 0.85), 0); }
     },
     item(M, p) { putItem(M, p.k, p.x, p.y, p.z, p.f || 0, p.seed || 0); },
+    riser(M, p) {
+      const h = p.h || 0.12; M.box(p.x - 0.5, p.y - 0.55, 0, p.x + 0.5, p.y + 0.55, h, C.oak, 0);
+      M.box(p.x - 0.07, p.y - 0.008, h, p.x + 0.07, p.y + 0.008, h + 0.002, C.chalk, 2); M.box(p.x - 0.008, p.y - 0.07, h, p.x + 0.008, p.y + 0.07, h + 0.002, C.chalk, 2);
+    },
+    leaves(M, p) {   // leaf-mould blown in at the door, and dead seedlings (MS 4668)
+      for (let i = 0; i < 26; i++) { const a = hash(i, 1, 4) * 6.283, r = 0.2 + 1.3 * hash(i, 2, 4), x = p.x + Math.cos(a) * r, y = p.y + Math.sin(a) * r * 0.7, w = 0.03 + 0.03 * hash(i, 3, 4); M.box(x - w, y - w * 0.7, 0, x + w, y + w * 0.7, 0.004, [[0.5, 0.36, 0.18], [0.36, 0.26, 0.14], [0.6, 0.48, 0.26]][i % 3], 1, { bottom: false }); }
+    },
     // the hearth: a stone chimney breast from the floor to the ceiling, the fire in a real opening, the hearthstone,
     // the mantel; a kettle on its hook in a house. p.oven: the bakery's bread oven, brick, its mouth low and arched.
     hearth(M, p) {
@@ -425,6 +449,10 @@ const LIVED160 = (() => {
     else if (k === 'loaf') { M.box(x - 0.06, y - 0.035, z, x + 0.06, y + 0.035, z + 0.04, C.bread, 2); M.box(x - 0.045, y - 0.025, z + 0.04, x + 0.045, y + 0.025, z + 0.05, C.breadDark, 2); }
     else if (k === 'tin') { M.box(x - 0.06, y - 0.04, z, x + 0.06, y + 0.04, z + 0.035, C.iron, 4); M.box(x - 0.058, y - 0.038, z + 0.035, x + 0.058, y + 0.038, z + 0.075, C.bread, 2); }
     else if (k === 'brick') { M.box(x - 0.06, y - 0.035, z, x + 0.06, y + 0.035, z + 0.04, [0.62, 0.55, 0.5], 1); }
+    else if (k === 'shoe') { M.box(x - 0.04, y - 0.022, z, x + 0.04, y + 0.022, z + 0.018, C.leather, 1); M.box(x - 0.04, y - 0.02, z + 0.018, x - 0.005, y + 0.02, z + 0.04, C.leather, 1); }
+    else if (k === 'stoneloaf') { M.box(x - 0.07, y - 0.04, z, x + 0.07, y + 0.04, z + 0.045, [0.52, 0.52, 0.5], 6); }
+    else if (k === 'emptybowl') { M.box(x - 0.05, y - 0.05, z, x + 0.05, y + 0.05, z + 0.03, C.clay, 2); M.box(x + 0.06, y - 0.006, z, x + 0.14, y + 0.006, z + 0.006, C.pewter, 4); }
+    else if (k === 'chairback') { M.box(x - 0.12, y - 0.01, z, x + 0.12, y + 0.01, z + 0.2, C.oak, 0); for (const d of [-0.06, 0.06]) M.box(x + d - 0.01, y - 0.05, z, x + d + 0.01, y + 0.05, z + 0.06, C.iron, 4); }
     else if (k === 'papers') { for (let i = 0; i < 4; i++) M.box(x - 0.06 + i * 0.004, y - 0.045, z + i * 0.004, x + 0.06 + i * 0.004, y + 0.045, z + i * 0.004 + 0.004, i % 2 ? [0.86, 0.82, 0.7] : [0.8, 0.76, 0.62], 7); }
   }
 
@@ -432,7 +460,8 @@ const LIVED160 = (() => {
   const cellBlocked = (m, x, y) => { try { const c = m.get(x | 0, y | 0); return !!c && c.top == null; } catch (e) { return true; } };
   const freeAt = (m, x, y) => !cellBlocked(m, x, y);
   // floor you can walk on: no wall, and no counter either
-  const walkFree = (m, x, y) => { try { return !m.get(x | 0, y | 0); } catch (e) { return false; } };
+  // (a room's inner doors open for whoever walks through them; a locked one does not, nor the way out)
+  const walkFree = (m, x, y) => { try { const c = m.get(x | 0, y | 0); return !c || (!!c.door && !c.locked && !c.portal); } catch (e) { return false; } };
   // how far open floor runs from (x, y) along (dx, dy), up to `max`
   function run(m, x, y, dx, dy, max) { let t = 0; while (t < max && walkFree(m, x + dx * (t + 0.05), y + dy * (t + 0.05))) t += 0.05; return t; }
   // the nearest wall: [dx, dy, distance]
@@ -479,7 +508,7 @@ const LIVED160 = (() => {
   }
 
   // the pieces of a room: the painted things it already has, made 3D, and what it lacked
-  const CONVERT = { table: 'table', p9p_table: 'table', chair: 'chair', bed: 'bed', p29_bed: 'bed', shelf: 'shelf', p9p_pew: 'pew', p46_desk: 'desk', p_barrel: 'barrel', bookpile: 'bookpile', lamp: 'lamp', hearth: 'hearth' };
+  const CONVERT = { table: 'table', p9p_table: 'table', chair: 'chair', bed: 'bed', p29_bed: 'bed', shelf: 'shelf', p9p_pew: 'pew', p46_desk: 'desk', p_barrel: 'barrel', bookpile: 'bookpile', lamp: 'lamp', hearth: 'hearth', p31_coldhearth: 'hearth', p100_table: 'table', bench: 'pew', p31_desk: 'desk' };
   function furnish(m) {
     const R = ROOMS[m.id], pieces = [], ents = m.entities.filter((e) => e && e.kind === 'deco' && !e._p148 && !e.hidden && CONVERT[e.sprite]);
     const room = { id: m.id, kind: R.kind, m };
@@ -493,6 +522,11 @@ const LIVED160 = (() => {
         p = { t: 'table', x: e.x, y: e.y, ax: ex >= ey ? 0 : 1, len: big ? 1.5 : (R.kind === 'library' ? 1.2 : 1.05), wid: big ? 0.6 : 0.55, felt: !!R.felt };
         if (R.kind === 'shut') pieces.push(Object.assign({ t: 'sheet' }, p));
         tables.push(p);
+      } else if (t === 'chair' && /riser/i.test(String(e.label || ''))) {
+        // the Cloister's risers: "oak risers in three tiers", the back row highest, a chalk cross on each (MS 4680)
+        p = { t: 'riser', x: e.x, y: e.y };
+      } else if (t === 'chair' && /^a bench/i.test(String(e.label || ''))) {
+        p = { t: 'bench', x: e.x, y: e.y, ax: 0, len: 1.0 };
       } else if (t === 'chair') {
         const near = tables.concat(ents.filter((o) => CONVERT[o.sprite] === 'table').map((o) => ({ x: o.x, y: o.y }))).sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y))[0];
         let f;
@@ -517,7 +551,7 @@ const LIVED160 = (() => {
       } else if (t === 'barrel') p = { t: 'barrel', x: e.x, y: e.y };
       else if (t === 'hearth') {
         const oven = /oven/i.test(String(e.label || ''));
-        p = onWall(m, e.x, e.y, 0.17, { t: 'hearth', oven, kettle: R.kind === 'home' && !oven, mantel: R.kind === 'home' ? ['jar', 'candle', 'cup'] : R.kind === 'inn' ? ['mug', 'jar', 'mug'] : null });
+        p = onWall(m, e.x, e.y, 0.17, { t: 'hearth', oven, lit: e.sprite !== 'p31_coldhearth', dusty: e.sprite === 'p31_coldhearth', kettle: (R.kind === 'home' || e.sprite === 'p31_coldhearth') && !oven, mantel: R.kind === 'home' ? ['jar', 'candle', 'cup'] : R.kind === 'inn' ? ['mug', 'jar', 'mug'] : null });
         p.top = m.ceilAt ? m.ceilAt(p.x | 0, p.y | 0) : 1; p.wall = nearestWall(m, e.x, e.y);
       }
       else if (t === 'lamp') { if (!R.beam) continue; p = { t: 'hush', x: e.x, y: e.y, beam: true }; }
@@ -644,13 +678,36 @@ const LIVED160 = (() => {
     } else if (id === 'p22_bellwether') {
       out.push(seat({ t: 'settle', x: 11.2, y: 3.3, ax: 1, len: 1.2, side: 1, label: TX.settle }, [{ x: 11.08, y: 2.95, f: PI }, { x: 11.08, y: 3.65, f: PI }]));
       for (const [x, k] of [[2.2, 'mug'], [3.0, 'mug']]) out.push({ t: 'item', k, x, y: 2.7, z: 0.42 });
+    } else if (id === 'cloister') {
+      // the risers: the row nearest the Aegis is the highest
+      const rs = F.pieces.filter((q) => q.t === 'riser');
+      // the game has two rows; the book three: the third behind the others, where there is floor
+      { const y0 = Math.min(...rs.map((q) => q.y)), xs = rs.filter((q) => Math.abs(q.y - y0) < 0.05).map((q) => q.x); for (const x of xs) if (freeAt(m, x, y0 - 1.1)) { const q = { t: 'riser', x, y: y0 - 1.1 }; rs.push(q); out.push(q); } }
+      const ys = [...new Set(rs.map((q) => +q.y.toFixed(1)))].sort((a, b) => a - b);
+      for (const q of rs) q.h = 0.08 + 0.09 * (ys.length - 1 - ys.indexOf(+q.y.toFixed(1)));
+      if (rs.length) { const q = rs[(rs.length / 2) | 0]; out.push({ t: 'item', k: 'shoe', x: q.x + 0.35, y: Math.max(...ys) + 0.75, z: 0, f: 0.4 }); }
+      out.push({ t: 'leaves', x: m.spawn.x, y: m.spawn.y + 0.2 });
+    } else if (id === 'p31_wick') {
+      // "A table laid for four, under three years of dust: four plates, four cups, a loaf gone to grey stone"; one plate
+      // gone (the blue one, which he carries to the plaza)
+      const T = F.tables.find((q) => q.ent && /laid/i.test(String(q.ent.label || ''))) || F.tables[0];
+      if (T) { const chairs = F.pieces.filter((q) => q.t === 'chair'); chairs.forEach((c, i) => { const a = Math.atan2(T.y - c.y, T.x - c.x), x = c.x + Math.cos(a) * 0.42, y = c.y + Math.sin(a) * 0.42; if (i !== 2) out.push({ t: 'item', k: 'plate', x, y, z: 0.42 }); out.push({ t: 'item', k: 'cup', x: x + 0.09, y: y - 0.06, z: 0.42 }); }); out.push({ t: 'item', k: 'stoneloaf', x: T.x, y: T.y, z: 0.42 }); }
+      const J = F.tables.find((q) => q.ent && /joiner/i.test(String(q.ent.label || ''))); if (J) { J.col = C.oakDark; out.push({ t: 'item', k: 'chairback', x: J.x + 0.2, y: J.y, z: 0.42 }); }
+    } else if (id === 'p31_renn') {
+      // "Two bowls and two spoons, set out for supper and never used, and a crock of salt"
+      const T = F.tables[0]; if (T) { out.push({ t: 'item', k: 'emptybowl', x: T.x - 0.25, y: T.y, z: 0.42 }, { t: 'item', k: 'emptybowl', x: T.x + 0.25, y: T.y, z: 0.42 }, { t: 'item', k: 'jar', x: T.x, y: T.y + 0.1, z: 0.42 }); }
+    } else if (id === 'p31_gallery') {
+      // Sable's desk in the muniment store: the Ledger, the pen, her lamp (MS 4195)
+      const D = F.pieces.find((q) => q.t === 'desk'); if (D) out.push({ t: 'item', k: 'ledger', x: D.x, y: D.y, z: 0.42, f: Math.PI / 2 });
+    } else if (id === 'p146_hut') {
+      const T = F.tables[0]; if (T) out.push({ t: 'item', k: 'papers', x: T.x + 0.2, y: T.y, z: 0.42 }, { t: 'item', k: 'cup', x: T.x - 0.25, y: T.y + 0.1, z: 0.42 });
     } else if (R && R.household) {
       // a Wethercombe house: the bowls set out, the basin and its knife
       for (const T of F.tables) out.push({ t: 'item', k: 'jar', x: T.x, y: T.y, z: 0.42 });
       const sp = m.spawn; out.push({ t: 'basin', x: sp.x + (freeAt(m, sp.x + 0.9, sp.y) ? 0.7 : -0.7), y: sp.y + (freeAt(m, sp.x, sp.y + 0.9) ? 0.6 : -0.6), label: TX.basinCombe });
     }
     // herbs drying from the beams in the houses and the surgery
-    if (R && (R.kind === 'home' || id === 'surgery') && R.kind !== 'shut' && id !== 'p46_house' && id !== 'p46_room') {
+    if (R && (R.kind === 'home' || id === 'surgery') && R.kind !== 'shut' && !R.grove && id !== 'p46_house' && id !== 'p46_room') {
       const sp = m.spawn; for (let i = 0; i < 2; i++) { const x = 1.5 + (m.w - 3) * (0.25 + 0.5 * i), y = 1.6 + (i ? 0.3 : 0); if (freeAt(m, x, y)) out.push({ t: 'herbs', x, y, beam: true }); }
       void sp;
     }
@@ -742,6 +799,8 @@ const LIVED160 = (() => {
     if (R.kind === 'inn' && m.id === 'tavern') for (const b of beams) for (const t of [3.3, 7.6]) { const x = b.across === 'y' ? b.c : t, y = b.across === 'y' ? t : b.c; if (freeAt(m, x, y)) DRAW.hush(M, { x, y, z1: b.z(x, y) }); }
     // the felt tables keep their tankards between drinkers; every house table its candle
     for (const T of F.tables) if (R.kind === 'home' && !R.household && m.id !== 'p46_house') putItem(M, 'candle', T.x + 0.3, T.y + 0.1, 0.42, 0, 0);
+    // three years of dust: every colour greyed toward the dust's (light, fire and glass left as they are)
+    if (R.kind === 'still') for (let i = 0; i < M.a.length; i += 12) { const mt = M.a[i + 9]; if (mt === 3 || mt === 8) continue; for (let k = 6; k < 9; k++) M.a[i + k] = M.a[i + k] * 0.62 + 0.2; }
     const L = { stat: M.f32(), seats: sat.seats, pieces: all, things, beams, sleepers: F.pieces.filter((p) => p.t === 'bed'), ver: (dress.ver = (dress.ver || 0) + 1), dynKey: '', dyn: new Float32Array(0) };
     m._l160 = L;
     return L;
@@ -848,6 +907,10 @@ const LIVED160 = (() => {
     lib_bonded: { hours: [[9, 17.5]], stay: 2.2, fill: 0.6, looks: ['p150_drover', 'townsman', 'p150_farmwife'], set: 'l160read', id: 'p160_reader', name: TX.reader, item: 'book', via: 'shelf' },
     tannery: { work: { hours: [[7, 18]], stay: 3, fill: 0.9, looks: ['p60_man_b', 'townsman'], set: 'l160hide', id: 'p160_hand', name: TX.hand } },
     household: { hours: [[6.5, 7.5], [12, 13], [18, 19.25]], stay: 1.0, fill: 0.92, looks: COMBE, set: 'l160homeCombe', id: 'p160_family', name: TX.family, item: 'bowl', meal: true, via: 'hearth', leave: true },
+    // Phase 161: the Malting's clerks at their desks, in Office grey (Phase 156's, now seated); a Cordon trooper at the
+    // hut's table with the weekly return
+    malting: { hours: [[8, 18]], stay: 5, fill: 0.95, looks: ['p61_clerk', 'townsman'], set: 'p156clerk', id: 'p156_clerk', name: null, item: 'ledger' },
+    p146_hut: { hours: [[7, 21]], stay: 4, fill: 0.85, looks: ['p146c_tr_a', 'p146c_tr_b'], set: 'l160report', id: 'p161_trooper', name: TX.trooper, item: 'ledger' },
     // standing visits: customers at the counter
     p29_bakery: { stand: [[5.0, 3.0, -PI / 2], [6.0, 4.0, -PI / 2]], hours: [[6, 11], [15, 18]], stay: 0.25, fill: 0.5, looks: OAK_WOMEN.concat(['townsman']), set: 'l160buy', id: 'p160_buyer', name: TX.buyer },
     p29_chandler: { stand: [[3.6, 3.4, 0]], hours: [[9, 17]], stay: 0.3, fill: 0.45, looks: ['townsman', 'townswoman', 'p60_man_a'], set: 'l160buy', id: 'p160_buyer', name: TX.buyer },
@@ -857,7 +920,10 @@ const LIVED160 = (() => {
   const oakGone = () => { try { return typeof LIFE60_OAK !== 'undefined' && LIFE60_OAK.gone(); } catch (e) { return false; } };
   // the Reach's own time: Oakhaven's rooms with Oakhaven's people, the rest with the Reach
   const OAK_ROOMS = new Set(['tavern', 'greenhall', 'lyra_house', 'orla_house', 'p30_carders', 'p46_house', 'p46_room', 'p29_cottage', 'p29_bakery', 'p29_chandler', 'surgery', 'tannery', 'mill', 'watchhouse', 'chapel', 'lib_conservatory', 'p59_hall']);
-  const peopled = (id) => (OAK_ROOMS.has(id) ? !oakGone() : reachTime());
+  // Whisper-Grove's rooms belong to Part Three: the Malting's clerks until the alarm or the press is taken
+  const partThree = () => { try { const f = G.flags; return !!f.part3 && !f.part4; } catch (e) { return false; } };
+  const maltingGone = () => { try { return typeof PEOPLE156 !== 'undefined' && PEOPLE156.MALTING_GONE(); } catch (e) { return false; } };
+  const peopled = (id) => (ROOMS[id] && ROOMS[id].grove ? partThree() && !(id === 'malting' && maltingGone()) : OAK_ROOMS.has(id) ? !oakGone() : reachTime());
 
   const hourNow = () => (hasG() && Number.isFinite(+G.tod) ? +G.tod * 24 : 12);
   const clockNow = () => (hasG() ? (+G.day || 0) * 24 + hourNow() : hourNow());
@@ -1150,13 +1216,14 @@ void main() {
     q.EXTRA.l160buy = (e) => pick('b', TX.buy, e);
     q.EXTRA.l160pray = (e) => pick('p', TX.pray, e);
     q.EXTRA.l160hide = (e) => pick('d', TX.hide, e);
-    if (typeof NPCS !== 'undefined') for (const [id, name] of [['p160_patron', TX.patron], ['p160_reader', TX.reader], ['p160_family', TX.family], ['p160_buyer', TX.buyer], ['p160_worship', TX.worship], ['p160_hand', TX.hand]])
+    q.EXTRA.l160report = (e) => pick('o', TX.report, e);
+    if (typeof NPCS !== 'undefined') for (const [id, name] of [['p160_patron', TX.patron], ['p160_reader', TX.reader], ['p160_family', TX.family], ['p160_buyer', TX.buyer], ['p160_worship', TX.worship], ['p160_hand', TX.hand], ['p161_trooper', TX.trooper]])
       if (!NPCS[id]) NPCS[id] = { name, sprite: 'townsman', portrait: 'townsman', tier: 'low', greet: { polite: name, normal: name, blunt: name }, topics: {} };
   }
 
   // the standing people the earlier phases put where people now sit (the Boar's evening, the Greenhall's petitioners,
   // Rooke's patient, the Bellwether's drovers): they sit now, so the standing ones go
-  const SUPERSEDED = { tavern: ['p157_drinker'], greenhall: ['p159_petitioner'], surgery: ['p159_patient'], p22_bellwether: ['p150_drover'], p29_chandler: ['p159_customer'] };
+  const SUPERSEDED = { malting: ['p156_clerk'], tavern: ['p157_drinker'], greenhall: ['p159_petitioner'], surgery: ['p159_patient'], p22_bellwether: ['p150_drover'], p29_chandler: ['p159_customer'] };
   function supersede(m) {
     const ids = SUPERSEDED[m.id]; if (!ids || !on()) return;
     for (let i = m.entities.length - 1; i >= 0; i--) { const e = m.entities[i]; if (e && e.kind === 'npc' && e.transient && e._p148 && !e._l160p && ids.includes(e.id)) m.entities.splice(i, 1); }
@@ -1167,13 +1234,14 @@ void main() {
   // a brick stack under it). Where a room here has a hearth, its house's chimney is moved to stand over that hearth: the
   // room's plan is laid onto the house's roof the way the door says (the door's wall to the door's wall, depth to depth).
   const isRoof = (c) => c && c.tex === 't_roof' && c.top >= 1.3 && c.top <= 1.8;
-  function chimneySpots() {
+  function chimneySpots(ext) {
+    ext = ext || 'oakhaven';
     const out = [];
     if (!hasG() || !G.maps) return out;
     for (const id in ROOMS) {
       const im = G.maps[id]; if (!im) continue;
       const hearth = im.entities.find((e) => e && e.kind === 'deco' && e.sprite === 'hearth' && !e._p148); if (!hearth) continue;
-      let door = null; for (let y = 0; y < im.h && !door; y++) for (let x = 0; x < im.w; x++) { const c = im.get(x, y); if (c && c.portal && c.portal.map === 'oakhaven') { door = { x: x + 0.5, y: y + 0.5, p: c.portal }; break; } }
+      let door = null; for (let y = 0; y < im.h && !door; y++) for (let x = 0; x < im.w; x++) { const c = im.get(x, y); if (c && c.portal && c.portal.map === ext) { door = { x: x + 0.5, y: y + 0.5, p: c.portal }; break; } }
       if (!door) continue;
       // inside: the way in from the door, and the room's extent along it and across it
       let ni = [0, 0]; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!im.get((door.x + dx) | 0, (door.y + dy) | 0)) ni = [dx, dy];
@@ -1214,6 +1282,45 @@ void main() {
     return moved;
   }
 
+  // Phase 161: Wethercombe's roofs (js/eaves82.js plans its flint-and-thatch houses) get a stone stack over each hearth
+  // inside, laid the same way, door to door; and, as its houses are lived in and their kettles on the hook, a smoking
+  // chimney on it (js/firesmoke.js draws the smoke; js/eaves78.js stands the pot on the stack).
+  const COMBE_ID = 'p22_combe';
+  function stackFor(sp, b) {
+    const ne = [-Math.round(Math.cos(sp.odir)), -Math.round(Math.sin(sp.odir))], te = [-ne[1], ne[0]];
+    let dMin = 1e9, dMax = -1e9, lMin = 1e9, lMax = -1e9;
+    for (const [x, y] of [[b.x0, b.y0], [b.x1 + 1, b.y0], [b.x0, b.y1 + 1], [b.x1 + 1, b.y1 + 1]]) { const d = (x - sp.ox) * ne[0] + (y - sp.oy) * ne[1], l = (x - sp.ox) * te[0] + (y - sp.oy) * te[1]; dMin = Math.min(dMin, d); dMax = Math.max(dMax, d); lMin = Math.min(lMin, l); lMax = Math.max(lMax, l); }
+    const d = dMin + sp.hd * (dMax - dMin), l = lMin + sp.hu * (lMax - lMin);
+    const x = sp.ox + ne[0] * d + te[0] * l, y = sp.oy + ne[1] * d + te[1] * l;
+    return { x: Math.max(b.x0 + 0.4, Math.min(b.x1 + 0.6, x)), y: Math.max(b.y0 + 0.4, Math.min(b.y1 + 0.6, y)) };
+  }
+  function combeStacks(m, plan) {
+    if (!m || m.id !== COMBE_ID || !on() || !plan || !plan.houses) return 0;
+    let n = 0;
+    for (const sp of chimneySpots(COMBE_ID)) {
+      let b = null;
+      for (const k of [0.9, 1.5, 2.1]) { const cx = Math.floor(sp.ox - Math.round(Math.cos(sp.odir)) * k), cy = Math.floor(sp.oy - Math.round(Math.sin(sp.odir)) * k); b = plan.houses.find((q) => cx >= q.x0 && cx <= q.x1 && cy >= q.y0 && cy <= q.y1); if (b) break; }
+      if (!b) continue;
+      const st = stackFor(sp, b); st._l160 = sp.id; b.stacks = (b.stacks || []).filter((q) => !q._l160); b.stacks.push(st); n++;
+    }
+    return n;
+  }
+  function combeSmoke(m) {
+    if (!m || m.id !== COMBE_ID || typeof EAVES78 === 'undefined') return 0;
+    if (!m._fs) m._fs = { chimneys: [], fires: [] };   // (Wethercombe is built after js/firesmoke.js places its smoke)
+    for (let i = m.entities.length - 1; i >= 0; i--) if (m.entities[i] && m.entities[i]._l160ch) m.entities.splice(i, 1);
+    m._fs.chimneys = m._fs.chimneys.filter((e) => !e._l160ch);
+    if (!on() || (typeof GFX !== 'undefined' && GFX.smoke === false) || !peopled(COMBE_ID)) return 0;
+    const plan = EAVES78.planOf(m); let n = 0;
+    for (const b of plan.houses) for (const st of (b.stacks || [])) {
+      if (!st._l160) continue;
+      const c = m.get(st.x | 0, st.y | 0), top = c && c.top != null ? c.top : 1;
+      const e = { kind: 'deco', sprite: 'chimney', x: +st.x.toFixed(2), y: +st.y.toFixed(2), scale: 0.45, yOff: -(top + 0.03), solid: false, nopick: true, transient: true, _decor: true, _fs: 'chimney', _fsTop: top + 0.58, _l160ch: st._l160, label: 'A chimney stack' };
+      m._fs.chimneys.push(e); m.entities.push(e); n++;
+    }
+    return n;
+  }
+
   // ---------------------------------------------------------------- the seams
   function refresh() {
     if (!hasG() || !G.map) return;
@@ -1238,6 +1345,7 @@ void main() {
         const r = _l.apply(this, arguments);
         try { if (prev && prev !== G.map) undress(prev); if (hasG() && G.map && ROOMS[G.mapId]) { undress(G.map); if (on()) { dress(G.map); supersede(G.map); } } } catch (e) { warnOnce('dress', e); }
         try { if (hasG() && G.mapId === 'oakhaven') placeChimneys(G.map); } catch (e) { warnOnce('chimneys', e); }
+        try { if (hasG() && G.mapId === COMBE_ID) combeSmoke(G.map); } catch (e) { warnOnce('combe smoke', e); }
         return r;
       };
     }
@@ -1249,6 +1357,7 @@ void main() {
       try { R3D.addPass(pass); } catch (e) { warnOnce('pass', e); }
       try { R3D.on('frame', (F) => { hideNow = pass.enabled(F) && !!GLS.prog && !!GLS.prog.p; }); } catch (e) { warnOnce('frame', e); }
     }
+    if (typeof EAVES78 !== 'undefined' && Array.isArray(EAVES78.POST)) EAVES78.POST.push((m, plan) => { try { combeStacks(m, plan); } catch (e) { warnOnce('combe stacks', e); } });
     if (typeof SPRITES21 !== 'undefined' && SPRITES21 && typeof SPRITES21.frame === 'function') {
       const _f = SPRITES21.frame;
       SPRITES21.frame = function (ents, view) { if (hideNow && ents && ents.length) { try { ents = ents.filter((e) => !e || !PIECE.has(e)); } catch (e) { /* as given */ } } return _f.call(this, ents, view); };
@@ -1276,6 +1385,6 @@ void main() {
   }
   wire();
 
-  return { chimneySpots, placeChimneys, TX, TEXTS, ROOMS, ROLES, C, on, structure, restore, dress, undress, refresh, seatedSprite, seatedFrom, pathTo, placesFor, taken, PEOPLE, PIECE, GLS, pass, tick, dynMesh, peopled, Mesh, DRAW };
+  return { chimneySpots, placeChimneys, combeStacks, combeSmoke, TX, TEXTS, ROOMS, ROLES, C, on, structure, restore, dress, undress, refresh, seatedSprite, seatedFrom, pathTo, placesFor, taken, PEOPLE, PIECE, GLS, pass, tick, dynMesh, peopled, Mesh, DRAW };
 })();
 if (typeof window !== 'undefined') window.LIVED160 = LIVED160;

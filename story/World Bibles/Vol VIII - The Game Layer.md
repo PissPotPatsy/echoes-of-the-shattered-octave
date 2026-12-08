@@ -2533,6 +2533,21 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 161: Whisper-Grove's rooms, and Wethercombe's chimneys (built, 8 Dec)
+Record: `story/Game Layer/Phase 161 - Whisper-Grove's rooms, and Wethercombe's chimneys (record).md`. Under the standing rule "rooms lived in", in the story's order.
+- **Canon.**
+  - Hollows "walk their loop, or wash their plate, or set their table" and never sit to a meal (Book One, MS 4157, 4313).
+  - The Cloister's "oak risers in three tiers" with chalk crosses, one small shoe, leaf-mould in the porch (4668 to 4680).
+  - The Malting's clerks at their desks (4912 to 4950).
+  - Sable's desk and Ledger (4195); Corwin Aye's barrel (4556).
+  - Halder Wick's table laid for four with a loaf gone to stone, and Ivo Renn's two bowls (Phase 31, ruled).
+- **Built.**
+  - Whisper-Grove's houses as the night left them: laid, dusty, cold, nobody at table.
+  - The Cloister's three tiers of risers.
+  - The Malting's clerks seated, in Part Three only.
+  - Wethercombe's five houses with stone stacks over their hearths, smoking.
+- **[PROPOSED].** The Moot-house's and the gallery's ceilings; the dust's tone; the Cordon trooper at the hut's table and his two lines.
+
 #### Phase 160: rooms lived in, and the hearths (built, 8 Dec)
 Record: `story/Game Layer/Phase 160 - Rooms lived in (record).md`. The owner, 8 Dec, two standing rules. **Rooms are lived in:** every building, home, business, tavern and library has what would normally be in it, built to the room's structure, ceiling included, with flat 3D tables and benches where people sit, eat, read and work, and come and go. **Hearths are 3D,** floor to ceiling, with their chimneys on the roof over them. **Nobody sits at an empty table:** food and drink are in front of them, or carried there. Status: **ruled**.
 - **Canon.**

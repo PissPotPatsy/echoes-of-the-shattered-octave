@@ -95,6 +95,19 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
       o.pics = [st.h, se && se.h, se && +se.hs.toFixed(2)];
       // 10. talk
       go('lib_conservatory', 11); const rd = L.PEOPLE.list.find((e) => e.id === 'p160_reader'); o.readTalk = rd ? L.TX.read.some((l) => PEOPLE148.lineFor(rd).indexOf(l) === 0) : 'no reader';
+      // 12. Phase 161: Whisper-Grove. Halder Wick's table laid for four under dust, one plate gone, nobody at it; the
+      // hearths cold; the Cloister's risers in tiers; the Malting's clerks at their desks in Part Three only
+      G.flags.part3 = true;
+      const wick = go('p31_wick', 13), WP = wick._l160.pieces;
+      o.wick = { plates: WP.filter((q) => q.k === 'plate').length, cups: WP.filter((q) => q.k === 'cup').length, loaf: WP.some((q) => q.k === 'stoneloaf'), cold: WP.filter((q) => q.t === 'hearth').every((q) => q.lit === false), people: L.PEOPLE.list.length };
+      const clo = go('cloister', 21), hs = [...new Set(clo._l160.pieces.filter((q) => q.t === 'riser').map((q) => q.h.toFixed(2)))];
+      o.risers = hs.length;
+      go('malting', 11); o.clerks = sitting().filter((e) => e.id === 'p156_clerk').length; o.standingClerks = G.ents.filter((e) => e && e.id === 'p156_clerk' && !e._l160p).length;
+      G.flags.part4 = true; go('malting', 11); o.clerksPart4 = L.PEOPLE.list.length; delete G.flags.part4; delete G.flags.part3;
+      go('malting', 11); o.clerksBefore = L.PEOPLE.list.length;
+      // Wethercombe's roofs: a stack over each lived-in hearth, and its smoke
+      go('p22_combe', 11); const plan = EAVES78.planOf(G.map);
+      o.stacks = plan.houses.flatMap((b) => (b.stacks || []).filter((q) => q._l160).map((q) => q._l160)); o.smoke = G.ents.filter((e) => e && e._l160ch).length;
       // 11. nothing saved
       o.transient = G.ents.filter((e) => e && (e._l160 || e._l160p)).every((e) => e.transient);
       o.flagsSame = !Object.keys(G.flags).some((k) => /l160|p160|lived/.test(k)) && !Object.keys(JSON.parse(flags)).some((k) => !(k in G.flags));
@@ -124,6 +137,10 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
     check(r.offCeil == null && r.offBar == null && r.offFloor !== 't_flag' && r.offThings === 0 && !r.offDressed && r.backOn, 'switched off, the Boar is as built (ceiling, bar, floor, nothing added); on again, as lived in');
     check(r.pics[1] < r.pics[0] * 0.85, 'a seated picture is a sitter\'s height (' + JSON.stringify(r.pics) + ')');
     check(r.readTalk === true, 'a reader talks like one');
+    check(r.wick.plates === 3 && r.wick.cups === 4 && r.wick.loaf && r.wick.cold && r.wick.people === 0, 'Halder Wick\'s table laid for four under dust, one plate gone, the loaf gone to stone, the hearth cold, nobody at it (Phase 31; MS 4157) (' + JSON.stringify(r.wick) + ')');
+    check(r.risers === 3, 'the Cloister\'s risers stand in three tiers (MS 4680)');
+    check(r.clerks >= 6 && r.standingClerks === 0 && r.clerksPart4 === 0 && r.clerksBefore === 0, 'the Malting\'s clerks sit at their desks in Part Three, and nowhere else in the story (' + r.clerks + ' seated)');
+    check(['p151_cot_cob', 'p151_cot_hay', 'p151_cot_yeo'].every((id) => r.stacks.includes(id)) && r.smoke >= 3, 'Wethercombe\'s cottages each have a stack over the hearth inside, smoking (' + r.stacks.join(', ') + '; ' + r.smoke + ' smoking)');
     check(r.transient && r.flagsSame, 'nothing saved: every person and thing added is transient, no flag written');
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
   } catch (e) { check(false, 'test ran: ' + e.message); } finally { await browser.close(); }
