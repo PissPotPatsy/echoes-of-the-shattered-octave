@@ -102,6 +102,14 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
 | ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
 
+**The peopled places, part three: Wethercombe and Driftwood Cay (Phase 150, 7 December 2026).** It is apple harvest in Wethercombe: pickers at the trees, a ladder carried between the rows, children after the windfalls, stooks going up by the barn, drovers in the Bellwether's yard and at its tables. The Hursts' farmhouse has its beds, its churn and its mending now, and steps cut in the chalk go down to an apple cellar. Out on Driftwood Cay, Hesper's orphans play round the house and the wash-line by day, and at night the door opens on a passage of boots from big to small, a kitchen with the long table, nine cots, the carers' room and a rock cellar for the salt-fish. The Low Rings stay empty, as the books leave them.
+
+| | |
+|---|---|
+| ![The orchard at harvest](screenshots/p150/150-orchard.jpg) | ![The Bellwether's yard](screenshots/p150/150-yard.jpg) |
+| ![The Hursts' farmhouse](screenshots/p150/150-farm2.jpg) | ![The apple cellar](screenshots/p150/150-fcellar.jpg) |
+| ![Driftwood Cay by day](screenshots/p150/150-cay.jpg) | ![The orphan-house kitchen at night](screenshots/p150/150-orph2.jpg) |
+
 **The peopled places, part two: Sol-Luminary (Phase 149, 7 December 2026).** The Umbral Tiers live as Book Two has them: black-clad people on the walkways in the dark, some with a lantern shuttered to a slit, fathers with a child on the chest, whole families asleep by day in hammocks slung under the walkways "in rows like bats", every shutter open a crack with a lamp turned down behind it and sometimes an eye. By day they whisper; by night they do not speak at all, and that is when they are out. Up the first ladders a door with VELL burned beside it opens on a hanging house of five rooms off a black-walled hallway, with a hold slung under it over the drop. The Anchorage's chain-crews work the winch with Bardo, and scavengers sit on the White Mile's shelf at the dead hour.
 
 | | |
