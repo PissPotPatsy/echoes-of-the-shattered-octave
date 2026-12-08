@@ -40,6 +40,7 @@ Heights, hours and the lead shutters are [PROPOSED]; people are 1.0 tall.
 
 - **`shutters`.** A blackout room can still have windows cut by its means, shuttered in lead (grey, no light). Each gets its own look-at line.
 - **A lit window-lamp is never adopted as a window.** Phase 100's passage lights are `p100_window` sprites with light of their own; they stay lamps.
+- **People come in by the door from which they can reach their seat** (`entryFor` in js/lived160.js). The Tally and the Lead Cup are two rooms, each with its own door. Before, everyone came in by the spawn's door, and the Lead Cup's seats could not be reached.
 - **A superseded person can be matched by talk set as well as id and area.** This keeps the trooper who talks about Forty-Four.
 - **Obsidian** is a vault finish, with lead bands for ribs.
 
