@@ -11,7 +11,7 @@ Phases 160 to 164 went through the books' rooms in the story's order. These room
 | Your house on Cooper's Row (`cooper_house`) | the player's own, Oakhaven, two storeys | joists, 1.3 | two, small leads | lit |
 | The Tarrows' house (`p13h_tarrow`) | "nobody has answered it for two years" (Phase 13h); kept as left, dusty | joists, 1.28 | as a poor house | cold: "A tin kettle. There is no fire" |
 | The Wick House (`wickhouse`) | Whisper-Grove, Part Three; dusty | joists, 1.3 | two | cold: "A cold hearth" |
-| The Scriptorium of the Silent Veil (`lib_scriptorium`) | Whisper-Grove; dusty, the sloped desks in 3D | a limewashed vault on ribs, 1.5 / 2.1 | three | west "cold"; east lit ("The duty-scribe lit this one first") |
+| The Scriptorium of the Silent Veil (`lib_scriptorium`) | Whisper-Grove; dusty, the sloped desks in 3D | as Phase 26 built it (corrected in Phase 166: the Veil-house "stood with no roof on it", Book One, 5674) | three | west "cold"; east lit ("The duty-scribe lit this one first") |
 | The Bellwether's rooms upstairs (`p151_bellrooms`) | "A passage under the thatch, four doors off it. Somebody is snoring." (Phase 151) | open to the thatch, 1.1 / 1.95 | two | — |
 | The chapel's vestry and undercroft (`p16h_vestry`) | below ground | a low stone vault, 1.2 / 1.6 | none | — |
 | Depot Three (`p16h_depot3`) | the clerks' room at the quarry | plain beams, 1.5 | two | — |
