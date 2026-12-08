@@ -2533,6 +2533,18 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 165: the rooms that slipped through, lived in (built, 8 Dec)
+Record: `story/Game Layer/Phase 165 - The rooms that slipped through (record).md`. Book One's rooms the earlier passes missed, and three cellars.
+- **Canon / earlier phases.**
+  - The Tarrows' "nobody has answered it for two years" and "There is no fire" (Phase 13h).
+  - The Wick House's "A cold hearth"; the scriptorium's west stove "cold" and the east one the duty-scribe "lit ... first".
+  - The Bellwether's "passage under the thatch ... Somebody is snoring" (Phase 151); the apple cellar "cut into the chalk" (Phase 150).
+- **Built.**
+  - Ceilings, windows and 3D furniture for each.
+  - Cold hearths drawn cold, their pictures and their firelight out with them.
+  - The drovers asleep upstairs at the Bellwether at night.
+- **[PROPOSED].** The heights; the east stove still lit in Part Three.
+
 #### Phase 164: Book Three's rooms, lived in: Redoubt Zero and Null-Watch (built, 8 Dec)
 Record: `story/Game Layer/Phase 164 - Book Three's rooms, Redoubt Zero and Null-Watch (record).md`. In the story's order after Book Two's rooms, as of Harvestmonth 419.
 - **Canon.** "the taverns of Redoubt Zero, where the dead don't rot" (Book One, 1367); "Every legionnaire wears lead" (Series Bible, 229); Battery Six, "a round room of obsidian at the top of Tower Six" (Book Three, Part One, ch. 3); the Redoubt "a squat round tower of obsidian and lead" (Phase 114, ruled).

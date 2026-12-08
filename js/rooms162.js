@@ -334,6 +334,11 @@ const ROOMS162 = (function () {
     for (let x = wx, y = wy; x >= 0 && y >= 0 && x < m.w && y < m.h; x -= nx, y -= ny) if (!solidAt(m, x, y)) return false;
     return true;
   }
+  // a wall cell something else already uses: Phase 14's tall mirrors are glass set in the wall
+  function taken(m, x, y) {
+    try { const P = typeof PROPS14 !== 'undefined' && PROPS14 && PROPS14.MIRRORS; if (P && P.some((q) => q.map === m.id && q.cx === x && q.cy === y)) return true; } catch (e) { /* none */ }
+    return false;
+  }
   function wallSpots(m, R) {
     const W = m.w, H = m.h, out = [];
     const doorAt = (x, y) => { const c = m.get(x, y); return c && (c.door || c.portal); };
@@ -347,6 +352,7 @@ const ROOMS162 = (function () {
         const wx = ix - nx, wy = iy - ny;
         if (wx < 0 || wy < 0 || wx >= W || wy >= H) continue;
         if (!U.walkFree(m, ix + 0.5, iy + 0.5) || doorAt(ix, iy) || !solidAt(m, wx, wy) || !outsideWall(m, wx, wy, nx, ny)) continue;
+        if (taken(m, wx, wy)) continue;
         let near = false; for (let d = -1; d <= 1; d++) { const qx = nx ? wx : wx + d, qy = nx ? wy + d : wy; if (doorAt(qx, qy)) near = true; }
         if (near) continue;
         const t = nx ? iy : ix;
