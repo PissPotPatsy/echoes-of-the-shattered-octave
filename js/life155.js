@@ -46,13 +46,25 @@ const LIFE155 = (function () {
   const add = (o) => J.push(Object.assign({ off: 0, every: 3, stay: 2.5 }, o));
   // "More often" (the owner, 8 Dec): a group or two out on each road most hours of the day, still in turns, so that
   // no place has more than four or five small groups (a dozen people at most) away at once.
-  // Wethercombe to Oakhaven's gate and back: four groups, two setting out each day
-  [['p150_drover', 'p150_farmer'], ['p150_farmwife'], ['p150_farmgirl', 'p150_picker'], ['p150_farmer']].forEach((who, i) => add({ key: 'combe' + i, home: 'p22_combe', dest: 'oakhaven', chain: ['p83_hollows', 'p83_wethers', 'p20_downs', 'clearing'], who, id: 'p150_drover', set: 'drove', every: 2, off: i >> 1, dep: [6, 9, 6.5, 9.5][i], stay: 3 }));
-  // and the other way: Oakhaven's people out to Wethercombe, one group each day
-  [['p150_picker', 'p150_farmwife'], ['p150_farmer']].forEach((who, i) => add({ key: 'oakcombe' + i, home: 'oakhaven', dest: 'p22_combe', chain: ['clearing', 'p20_downs', 'p83_wethers', 'p83_hollows'], who, id: 'p152_traveller', set: 'drove', every: 2, off: i, dep: 7.5, stay: 3 }));
+  // The story in order (Phase 158, the owner 8 Dec: "make sure that everything happens in order based off the lore"):
+  //   Oakhaven is shut in. The Hedge gate is "a real gate, oak and iron, always locked" (Book One, MS 472), opened by Old
+  //   Harrow for the charcoal barrows and the Consortium's freight (1705, 1883); "nobody walked outside the Hedge in the
+  //   Listening Hour" (492). So Wethercombe's people come as far as the gate and wait outside it, in the charcoal
+  //   clearing; Oakhaven's own people do not walk out to Wethercombe (that journey of 8 Dec is withdrawn); the Timber
+  //   Compact's carters keep the Flume road. And when the Greening comes (Oakhaven's people gone), none of these journeys
+  //   is made: the Reach's roads are the refugees' then, and the story has gone to Whisper-Grove.
+  const reachTime = () => { try { const f = G.flags; return !(f.greening || f.escaped || f.part3 || f.part4); } catch (e) { return true; } };
+  const gateSpot = (m) => {
+    let door = null; if (m && m.cells) m.cells.forEach((c, i) => { if (!door && c && c.portal && c.portal.map === 'oakhaven') door = [i % m.w + 0.5, (i / m.w | 0) + 0.5]; });
+    if (!door) return null;
+    for (let r = 2.5; r <= 6; r += 0.5) for (let a = 0; a < 16; a++) { const x = door[0] + Math.cos(a * PI / 8) * r, y = door[1] + Math.sin(a * PI / 8) * r; if (open(m, x, y) && open(m, x + 0.7, y) && open(m, x - 0.7, y)) return [x, y]; }
+    return null;
+  };
+  // Wethercombe to the Hedge gate and back: four groups, two setting out each day
+  [['p150_drover', 'p150_farmer'], ['p150_farmwife'], ['p150_farmgirl', 'p150_picker'], ['p150_farmer']].forEach((who, i) => add({ key: 'combe' + i, home: 'p22_combe', dest: 'clearing', chain: ['p83_hollows', 'p83_wethers', 'p20_downs'], who, id: 'p150_drover', set: 'drove', every: 2, off: i >> 1, dep: [6, 9, 6.5, 9.5][i], stay: 3, at: gateSpot, when: reachTime }));
   // Oakhaven's carters: to Stillwater Landing by the Flume road, and to Greenroot by the Greenroot road
-  [['p150_farmer', 'p150_drover'], ['p150_drover'], ['p150_picker', 'p150_farmer']].forEach((who, i) => add({ key: 'flume' + i, home: 'oakhaven', dest: 'flume_landing', chain: ['flume_road', 'p83_stride', 'p83_poundstair'], who, id: 'p152_timber', set: 'flume', every: 2, off: [0, 1, 0][i], dep: [7, 7.5, 11][i], stay: 2.5 }));
-  [['p150_drover', 'p150_farmwife'], ['p150_picker'], ['p150_farmer', 'p150_drover']].forEach((who, i) => add({ key: 'green' + i, home: 'clearing', dest: 'greenroot', chain: ['p79_road_w', 'p79_greenroad', 'p79_road_e'], who, id: 'p152_carter', set: 'road', every: 2, off: [0, 1, 1][i], dep: [6.5, 6.5, 9][i], stay: 1.5 }));
+  [['p150_farmer', 'p150_drover'], ['p150_drover'], ['p150_picker', 'p150_farmer']].forEach((who, i) => add({ key: 'flume' + i, home: 'oakhaven', dest: 'flume_landing', chain: ['flume_road', 'p83_stride', 'p83_poundstair'], who, id: 'p152_timber', set: 'flume', every: 2, off: [0, 1, 0][i], dep: [7, 7.5, 11][i], stay: 2.5, when: reachTime }));
+  [['p150_drover', 'p150_farmwife'], ['p150_picker'], ['p150_farmer', 'p150_drover']].forEach((who, i) => add({ key: 'green' + i, home: 'clearing', dest: 'greenroot', chain: ['p79_road_w', 'p79_greenroad', 'p79_road_e'], who, id: 'p152_carter', set: 'road', every: 2, off: [0, 1, 1][i], dep: [6.5, 6.5, 9][i], stay: 1.5, when: reachTime }));
   // the Tiers to the White Mile: up the waist at the dead hour, the shelf till four, and down; every night now
   [['p149_u4', 'p149_u2'], ['p149_bolt'], ['p149_u2']].forEach((who, i) => add({ key: 'scav' + i, home: 'p92_tiers', dest: 'p97_mile', chain: [], tiersUp: true, who, id: 'p149_scav', set: 'scav', every: 1, off: 0, dep: [0.25, 0.5, 1][i], stay: 2.5 - i * 0.4 }));
   // the Wall to Redoubt Zero by the mast: the relief waits in the mooring-yard, and is at the Redoubt's mast-yard after
@@ -99,6 +111,7 @@ const LIFE155 = (function () {
   }
   // the day's timeline of one journey: [{ map, t0, t1, pts (oriented the way walked) } | { map, t0, t1, spot }]
   function plan(j, day) {
+    if (j.when && !j.when()) return null;
     if (((day + j.off) % j.every + j.every) % j.every !== 0) return null;
     const segs = []; let t = j.dep;
     if (j.wait) segs.push({ map: j.home, t0: j.dep - 0.75, t1: j.dep, spot: j.wait });
@@ -136,10 +149,12 @@ const LIFE155 = (function () {
 
   // ---------------------------------------------------------------- at work, now and then
   const EV = [];
+  const SEA = new Set(['cantabile_cay', 'cantabile_harbour']);   // the rest of the fishing is in fresh water
   // the Watch at the Rift: a fret-crawler on Redoubt Zero's apron, some days, at an hour of its own
   EV.push({ key: 'fight', maps: ['p114_redoubt'], days: 0.5, len: 0.45, hourOf: (d) => 8 + hash(d, 1, 155) * 9, kind: 'fight' });
   // hunters, small game only: morning and evening, away from the hounds
-  for (const id of ['deepwoods', 'p22_hanger', 'p20_downs', 'p79_road_w', 'p79_road_e', 'p83_stride']) for (const [h0, h1] of [[6.5, 10], [16.5, 19]]) EV.push({ key: 'hunt_' + id + h0, maps: [id], days: 0.6, from: h0, to: h1, kind: 'hunt' });
+  // (not in the Deep Woods: "There was nobody left in the Spectral Woods to stand in a queue", Book One MS 4878)
+  for (const id of ['p22_hanger', 'p20_downs', 'p79_road_w', 'p79_road_e', 'p83_stride']) for (const [h0, h1] of [[6.5, 10], [16.5, 19]]) EV.push({ key: 'hunt_' + id + h0, maps: [id], days: 0.6, from: h0, to: h1, kind: 'hunt' });
   // fishing at the water's edge
   for (const id of ['cantabile_cay', 'cantabile_harbour', 'flume_landing', 'p49_meadow', 'p83_poundstair', 'oakhaven', 'p22_combe', 'p85_crosspool']) for (const [h0, h1] of [[5, 11], [15, 19.5]]) EV.push({ key: 'fish_' + id + h0, maps: [id], days: 0.75, from: h0, to: h1, kind: 'fish' });
   function evWindow(ev, day) {
@@ -244,7 +259,7 @@ const LIFE155 = (function () {
         list.push(person(m, key, 1, 'p150_farmer', 'p155_hunter', 'hunt', bx, by, a + PI));
         list.push(prop(key, 'p155_brace', bx + Math.cos(a + 1) * 0.42, by + Math.sin(a + 1) * 0.42, T.brace || '', { scale: 0.55 }));
       } else if (ev.kind === 'fish') {
-        list.push(person(m, key, 0, (strHash(key) & 1) ? 'p150_farmer' : 'p150_farmwife', 'p155_fisher', 'fish', x, y, a));
+        list.push(person(m, key, 0, (strHash(key) & 1) ? 'p150_farmer' : 'p150_farmwife', 'p155_fisher', SEA.has(m.id) ? 'fish' : 'fishFresh', x, y, a));
         list.push(prop(key, 'p155_rod', x + Math.cos(a) * 0.45, y + Math.sin(a) * 0.45, T.rod || '', { scale: 0.9 }));
         list.push(prop(key, 'p60_basket', x - Math.cos(a) * 0.5 + Math.sin(a) * 0.3, y - Math.sin(a) * 0.5 - Math.cos(a) * 0.3, T.brace ? '' : '', { scale: 0.45 }));
       }
@@ -327,6 +342,6 @@ const LIFE155 = (function () {
     if (typeof update === 'function') { const _u = update; update = function (dt) { const r = _u.apply(this, arguments); try { tick(dt); } catch (e) { warnOnce('tick', e); } return r; }; }
   }
   try { wire(); } catch (e) { warnOnce('wire', e); }
-  return { ROUTES, slain, KILL, reach, J, EV, plan, wanted, sync, tick, live, destSpot, placeFor, evWindow, paint, SPEED, oriented, walkSegs };
+  return { reachTime, SEA, ROUTES, slain, KILL, reach, J, EV, plan, wanted, sync, tick, live, destSpot, placeFor, evWindow, paint, SPEED, oriented, walkSegs };
 })();
 if (typeof window !== 'undefined') window.LIFE155 = LIFE155;
