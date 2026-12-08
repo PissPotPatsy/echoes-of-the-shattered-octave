@@ -7,7 +7,7 @@
 //    THE TARROWS' HOUSE (Phase 13h): "nobody has answered it for two years" (its door); "A tin kettle. There is no fire".
 //      Kept as it was left: dust, the hearth cold, no fire in its picture and no firelight.
 //    THE WICK HOUSE and THE SCRIPTORIUM OF THE SILENT VEIL (Whisper-Grove, Part Three): "A cold hearth"; "The west stove,
-//      cold". Dust; marble under a limewashed vault in the scriptorium; the sloped desks in 3D.
+//      cold". Dust; the sloped desks in 3D. (The scriptorium's ceiling stays as built: Phase 166.)
 //    THE BELLWETHER'S ROOMS UPSTAIRS (Phase 151): "A passage under the thatch, four doors off it. Somebody is snoring." Open
 //      to the thatch; the drovers asleep in the beds at night (the Reach's own time).
 //    THE CHAPEL'S VESTRY AND UNDERCROFT, DEPOT THREE (Phase 16h): a low stone undercroft; the depot's clerks' room.
@@ -43,7 +43,9 @@ const ROOMS165 = (function () {
     cooper_house: { means: 'modest', handy: true, why: 'a two-storey house on Cooper\'s Row, Oakhaven: joists overhead; its keeper makes things' },
     p13h_tarrow: { means: 'poor', why: 'a reed-cutter\'s family, two years gone: "nobody has answered it for two years" (Phase 13h)' },
     wickhouse: { means: 'modest', why: 'a Whisper-Grove house, a floor over; "A cold hearth"' },
-    lib_scriptorium: { means: 'civic', shape: 'vault', plate: 1.5, top: 2.1, finish: 'lime', ribs: 2.0, why: 'the Silent Veil\'s scriptorium, marble under a limewashed vault' },
+    // (Phase 166: the book overrules Phase 165's vault. The Veil-house "stood with no roof on it" (Book One, 5674): the
+    //  scriptorium is kept as Phase 26 built it until the owner rules on opening it to the sky; see the Phase 166 record)
+    lib_scriptorium: { means: 'civic', why: 'the Veil-house\'s scriptorium, as Phase 26 built it: "Fourteen desks. Mine by the second window." (Book One, 5678)' },
     p151_bellrooms: { means: 'modest', shape: 'open', plate: 1.1, top: 1.95, finish: 'thatch', truss: 'collar', why: '"A passage under the thatch, four doors off it" (Phase 151)' },
     p16h_vestry: { means: 'civic', blackout: true, shape: 'vault', plate: 1.2, top: 1.6, finish: 'stone', ribs: 2.4, why: 'the vestry and undercroft under the chapel: a low stone vault, below ground' },
     p16h_depot3: { means: 'work', why: 'the quarry depot\'s clerks\' room, a floor over' },
