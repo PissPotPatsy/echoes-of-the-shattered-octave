@@ -55,6 +55,7 @@ Each room has a house (the `HOUSE` table): what its people could afford and make
 | `p150_orphans` | poor (handy) | open (driftwood) | 1.15 / 1.95 | Driftwood Cay: a stone house against the rock, roofed with what the sea brings |
 | `p16k_kestrel_below` | ship | deck | 1.42 / 1.47 | below the Kestrel's deck: headroom under the beams for a tall man |
 | `p50_hold` | ship | deck | 1.34 / 1.39 | the Kestrel's hold, under her deck |
+
 **Shapes:**
 - **open:** rafters to a ridge, purlins, wall-plates; collars in a cottage, tie-beams and king-posts in a barn, the Greenhall's carved trusses with their posts; poles not quite straight in a poor house.
 - **vault:** a barrel vault on stone ribs.
