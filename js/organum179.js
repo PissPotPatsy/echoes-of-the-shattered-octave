@@ -336,6 +336,16 @@ const ORGANUM179 = (function () {
       S('A Spire singing in violet: Memory. Little faces look out of roundels round it, row on row.'),
       S('A Spire singing in grey and violet: Decay. Leaves fall round it and lie at its foot, painted very finely.'),
     ],
+    vault: [
+      S('Over the first bay, across the whole vault: the Architects, four tall figures in white and gold, lean out of a starry sky over the round green world they have made. The painted scroll at the crown: They made, and they fastened.'),
+      S('The second bay: eight Spires in a row across the vault, each with a ring of song over its crown in its law\'s colour, green, red, amber, blue, white, green, violet and grey. The scroll: The Octave: eight Spires, eight laws.'),
+      S('The third bay: men in grey raise the first pipes on an empty plain, a great white stone laid at their feet, a star over the tallest pipe. The scroll: The Synod at the Organum.'),
+      S('The fourth bay: a judge in black, a priest in white and gold and a clerk in grey stand together before the Spires. The scroll: Stewards of the Spires.'),
+      S('The fifth bay: a Justiciar in black holds up a balance with two white pans, and clerks either side of him carry writs as white as the pans. The scroll: The Law given.'),
+      S('The sixth bay: a pale sun pours crystals down the crown of the vault, and kneeling people in red, green, amber and blue hold up bowls to catch them. The scroll: The surplus of the Light.'),
+      S('The seventh bay: a queen enthroned with a blue glass heart, and eight more crowned figures, one a child, turned toward her from either side of the vault. The scroll: The crown restored.'),
+      S('The eighth bay, nearest the altar: a whole choir in white across the vault, every mouth on one note under one gold line, and in the middle a man in brown whose mouth lets out a red jagged second note. The scroll: One Note. One Law. One Hand.'),
+    ],
     upper: S('High in the vault the glass is pale grisaille, silver-grey with painted leaves, set with small coloured roundels, and at the crown a band of blue with gold stars.'),
     enter: S('The Chapel of the Organum. Old stone, and over it a whole vault of coloured glass. Look up.'),
     door: S('The door of the Chapel of the Organum'),
@@ -345,11 +355,11 @@ const ORGANUM179 = (function () {
   // ---- painting the glass: sixteen lancets, 160 x 540 each, in an atlas of 8 x 2. The scene is drawn flat; then every colour
   // region is cut into irregular pieces (a Voronoi of the panel), each piece its own streaky glass, the leads following both
   // the shapes and the cuts; then the painted detail (grisaille: faces, folds, foliage, the scroll's letters) goes over it.
-  const GW = 160, GH = 540;
+  const GW = 160, GH = 540, FRH = 150, ATH = GH * 2 + 8 * FRH;   // the lancets, and the vault's friezes under them
   let glassCanvas = null;
   function paintGlass() {
     if (glassCanvas || typeof document === 'undefined') return glassCanvas;
-    const W = GW * 8, H = GH * 2;
+    const W = GW * 8, H = ATH;
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const x = cv.getContext('2d', { willReadFrequently: true });
     const pv = document.createElement('canvas'); pv.width = W; pv.height = H;
@@ -459,6 +469,36 @@ const ORGANUM179 = (function () {
       if (i === 7) for (let k = 0; k < 10; k++) { const lx = ox + 26 + hh(k, 3, 30) * 108, ly = m.my - 120 + k * 22; poly(k & 1 ? C.brown : C.amber, [[lx, ly], [lx + 8, ly + 4], [lx, ly + 8], [lx - 8, ly + 4]]); P.paint(0.8, (g) => { g.moveTo(lx - 7, ly + 4); g.lineTo(lx + 7, ly + 4); }); }
       scroll(ox, oy2, [NAMES[i]]);
     }
+    // ---- the vault's eight friezes, one a bay, read from the door to the apse; each runs across the whole vault from the
+    // west eave (x 0) over the crown (x 640) to the east eave (x 1280), heads toward the apse (canvas top) [PROPOSED scenes,
+    // the Church's own telling: Series Bible l. 115, 117-122, 179-180, 244, 248]
+    const FY = GH * 2, FH = FRH;
+    const band = (k, field, title) => { const oy = FY + k * FH; rect(C.ruby, 0, oy, W, FH); rect(field, 0, oy + 12, W, FH - 24); for (let i = 0; i < W; i += 24) { circ(i & 16 ? C.gold : C.green, i + 12, oy + 6, 4); circ(i & 16 ? C.green : C.gold, i + 12, oy + FH - 6, 4); }
+      P.fill(C.pale, (g) => { g.moveTo(560, oy + FH - 34); g.lineTo(720, oy + FH - 34); g.lineTo(712, oy + FH - 16); g.lineTo(568, oy + FH - 16); g.closePath(); });
+      p.fillStyle = 'rgba(40,22,12,0.92)'; p.font = 'italic bold 11px Georgia, serif'; p.textAlign = 'center'; p.textBaseline = 'middle'; p.fillText(title, 640, oy + FH - 25, 150); return oy; };
+    const FR = [
+      (oy) => { circ(C.lblue, 640, oy + 70, 46); poly(C.green, [[612, oy + 60], [646, oy + 44], [668, oy + 72], [630, oy + 96]]);   // I: the making
+        for (const fx of [360, 470, 810, 920]) figure(fx, oy + 18, 106, C.white, { halo: C.gold, mantle: C.gold, raise: true, face: fx < 640 ? 1 : -1 });
+        for (let i = 0; i < 16; i++) circ(C.gold, 60 + i * 76 + (i > 7 ? 60 : 0), oy + 30 + (i % 3) * 24, 3); },
+      (oy) => { for (let i = 0; i < 8; i++) { const fx = 120 + i * 148 + (i > 3 ? 40 : 0); spire(fx, oy + 124, 100, 26); const c = [C.green, C.red, C.amber, C.blue, C.pale, C.green, C.violet, C.dgrey][i]; for (let r = 1; r <= 3; r++) P.paint(2, (g) => g.arc(fx, oy + 26, r * 9, 0, 7), 0.5); circ(c, fx, oy + 26, 7); } },   // II: the Octave
+      (oy) => { rect(C.grey, 600, oy + 18, 30, 108); rect(C.dgrey, 594, oy + 12, 42, 10); rect(C.black, 610, oy + 30, 10, 18); rect(C.grey, 660, oy + 40, 24, 86); rect(C.dgrey, 655, oy + 34, 34, 8);   // III: the founding
+        for (const fx of [300, 380, 460, 820, 900, 980]) figure(fx, oy + 40, 86, C.dgrey, { face: fx < 640 ? 1 : -1, raise: fx === 460 || fx === 820 }); rect(C.white, 520, oy + 112, 240, 14); circ(C.pale, 640, oy + 4 + 6, 5); },
+      (oy) => { for (let i = 0; i < 8; i++) spire(90 + i * 155 + (i > 3 ? 30 : 0), oy + 124, 70, 18);   // IV: the Synod, stewards
+        figure(560, oy + 22, 104, C.black, { face: 1 }); figure(640, oy + 16, 112, C.white, { halo: C.gold, mantle: C.gold }); figure(720, oy + 22, 104, C.dgrey, { face: -1 }); circ(C.white, 560, oy + 70, 6); rect(C.amber, 726, oy + 66, 12, 14); },
+      (oy) => { figure(640, oy + 14, 110, C.black, { face: 0, raise: true }); P.paint(2, (g) => { g.moveTo(610, oy + 34); g.lineTo(670, oy + 34); g.moveTo(640, oy + 20); g.lineTo(640, oy + 34); }); circ(C.white, 612, oy + 44, 8); circ(C.white, 668, oy + 44, 8);   // V: the Law given
+        for (let i = 0; i < 6; i++) { const fx = i < 3 ? 260 + i * 90 : 840 + (i - 3) * 90; figure(fx, oy + 44, 80, C.purple, { face: i < 3 ? 1 : -1 }); rect(C.pale, fx - 12, oy + 84, 24, 16); }
+        for (let i = 0; i < 4; i++) rect(C.pale, 80 + i * 40 + (i > 1 ? 1000 : 0), oy + 40, 26, 40); },
+      (oy) => { circ(C.pale, 640, oy + 30, 18); for (let i = 0; i < 30; i++) { const px = 520 + hh(i, 4, 81) * 240, py = oy + 50 + hh(i, 5, 81) * 50; poly(i & 1 ? C.lblue : C.pale, [[px, py - 5], [px + 3, py], [px, py + 5], [px - 3, py]]); }   // VI: the surplus
+        for (let i = 0; i < 8; i++) { const fx = i < 4 ? 180 + i * 90 : 840 + (i - 4) * 90; figure(fx, oy + 50, 74, [C.ruby, C.green, C.amber, C.blue][i % 4], { raise: true, face: i < 4 ? 1 : -1 }); P.fill(C.grey, (g) => g.ellipse(fx, oy + 56, 13, 5, 0, 0, 7)); } },
+      (oy) => { poly(C.gold, [[600, oy + 50], [680, oy + 50], [686, oy + 128], [594, oy + 128]]); figure(640, oy + 26, 100, C.purple, { crown: true, mantle: C.ruby, hair: C.gold }); circ(C.lblue, 640, oy + 70, 6);   // VII: the Glass Coronation
+        for (let i = 0; i < 8; i++) { const fx = i < 4 ? 140 + i * 100 : 840 + (i - 4) * 100; figure(fx, oy + 50, i === 6 ? 56 : 76, [C.purple, C.blue, C.green, C.ruby][i % 4], { crown: true, face: i < 4 ? 1 : -1 }); circ(C.lblue, fx, oy + 50 + 76 * 0.42, 4); } },
+      (oy) => { rect(C.gold, 40, oy + 30, W - 80, 6);   // VIII: the Pure Note, and the second note cast out
+        for (let i = 0; i < 22; i++) { const fx = 60 + i * 56; if (Math.abs(fx - 640) < 40) continue; figure(fx, oy + 46, 70, C.white, { sing: true, hands: false }); }
+        figure(640, oy + 56, 64, C.brown, { sing: true }); P.fill(C.red, (g) => { g.moveTo(652, oy + 70); g.lineTo(676, oy + 62); g.lineTo(662, oy + 76); g.lineTo(690, oy + 70); g.lineTo(664, oy + 84); g.closePath(); }); },
+    ];
+    const FT = ['They made, and they fastened', 'The Octave: eight Spires, eight laws', 'The Synod at the Organum', 'Stewards of the Spires', 'The Law given', 'The surplus of the Light', 'The crown restored', 'One Note. One Law. One Hand.'];
+    const FC = [C.blue, C.deep, C.teal, C.blue, C.deep, C.teal, C.blue, C.deep];
+    for (let k = 0; k < 8; k++) { const oy = band(k, FC[k], FT[k]); FR[k](oy); }
     // ---- cut the glass: regions by colour, pieces by a jittered Voronoi; leads on both; streaks in every piece
     const img = x.getImageData(0, 0, W, H), d = img.data, out = new Uint8ClampedArray(d.length);
     const CS = 17, gw = Math.ceil(W / CS) + 1, gh = Math.ceil(H / CS) + 1, sx = new Float32Array(gw * gh), sy = new Float32Array(gw * gh);
@@ -513,7 +553,7 @@ const ORGANUM179 = (function () {
     let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0e1a4a'); g.addColorStop(0.3, '#1c2a66'); g.addColorStop(0.36, '#6a5a3a'); g.addColorStop(1, '#8a6a3a'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     for (let i = 0; i < 260; i++) { const sx = hh(i, 1, 71) * W, sy = hh(i, 2, 71) * H * 0.3; x.fillStyle = '#f0d070'; x.beginPath(); x.arc(sx, sy, 1.5 + hh(i, 3, 71) * 2.5, 0, 7); x.fill(); }
     // the radiance, and its rays to every edge
-    g = x.createRadialGradient(cx, cy, 20, cx, cy, 700); g.addColorStop(0, 'rgba(255,236,170,0.95)'); g.addColorStop(0.18, 'rgba(240,196,100,0.8)'); g.addColorStop(0.5, 'rgba(210,150,60,0.55)'); g.addColorStop(1, 'rgba(160,100,40,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    g = x.createRadialGradient(cx, cy, 20, cx, cy, 700); g.addColorStop(0, 'rgba(220,170,80,0.75)'); g.addColorStop(0.18, 'rgba(200,150,70,0.6)'); g.addColorStop(0.5, 'rgba(210,150,60,0.55)'); g.addColorStop(1, 'rgba(160,100,40,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2, w = i & 1 ? 0.012 : 0.022; x.fillStyle = i & 1 ? 'rgba(255,240,180,0.22)' : 'rgba(240,190,90,0.28)'; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a - w) * 1800, cy + Math.sin(a - w) * 1800); x.lineTo(cx + Math.cos(a + w) * 1800, cy + Math.sin(a + w) * 1800); x.closePath(); x.fill(); }
     x.fillStyle = '#f0c050'; x.beginPath(); x.ellipse(cx, zy(8.6), 132, 246, 0, 0, 7); x.fill();
     g = x.createRadialGradient(cx, zy(8.6), 30, cx, zy(8.6), 240); g.addColorStop(0, '#2a4aa8'); g.addColorStop(1, '#0c1650'); x.fillStyle = g; x.beginPath(); x.ellipse(cx, zy(8.6), 120, 232, 0, 0, 7); x.fill();
@@ -545,7 +585,7 @@ const ORGANUM179 = (function () {
     x.strokeStyle = '#f4c840'; x.lineWidth = 5; x.beginPath(); x.moveTo(20, H - 196); x.quadraticCurveTo(cx * 0.6, H - 230, cx - 40, zy(3.6)); x.moveTo(W - 20, H - 196); x.quadraticCurveTo(W - cx * 0.6, H - 230, cx + 40, zy(3.6)); x.stroke();
     // the Synod as steward at either hand of the statue, large
     fig(cx - 250, zy(1.0), 300, '#16161c'); x.fillStyle = '#d8d8e0'; x.fillRect(cx - 300, zy(5.2), 100, 6); fig(cx - 160, zy(1.6), 280, '#8a8c92');
-    fig(cx + 220, zy(1.0), 310, '#f4ecd0', { halo: true }); x.fillStyle = '#e0b040'; x.fillRect(cx + 170, zy(6.2), 100, 14);
+    fig(cx + 220, zy(1.0), 310, '#d8ccaa', { halo: true }); x.fillStyle = '#e0b040'; x.fillRect(cx + 170, zy(6.2), 100, 14);
     // the nine crowned of the Glass Coronation kneeling at the edges, facing the centre
     for (let i = 0; i < 9; i++) { const left = i < 4, k = left ? i : i - 4, fx = left ? 60 + k * 58 : W - 60 - k * 58, fy = zy(3.4) + (k % 2) * 20; fig(fx, fy, i === 6 ? 120 : 160, ['#5a2a7a', '#7a1a24', '#1a3a7a', '#2a5a3a'][i % 4], { crown: true, heart: true }); }
     // fresco grain and a soft age to it
@@ -573,24 +613,19 @@ uniform sampler2D uO179Glass;
 uniform sampler2D uO179Mural;
 vec3 o179Glass(float side, float u, float v, float sl) {
   float bayF = (u - ${VY0.toFixed(2)}) / ${BAYL.toFixed(2)}; float bay = floor(bayF); float fu = fract(bayF);
+  const float LH = ${(GH * 2 / ATH).toFixed(5)}, RH = ${(FRH / ATH).toFixed(5)};
   if (bay >= 0.0 && bay < 8.0 && v > 1.4 && v < 12.4) {
-    vec2 uv = vec2((bay + (side > 0.5 ? fu : 1.0 - fu)) / 8.0, (side > 0.5 ? 0.5 : 0.0) + ((v - 1.4) / 11.0) * 0.5);
+    vec2 uv = vec2((bay + (side > 0.5 ? fu : 1.0 - fu)) / 8.0, 1.0 - LH + LH * ((side > 0.5 ? 0.5 : 0.0) + ((v - 1.4) / 11.0) * 0.5));
     return texture(uO179Glass, uv).rgb;
   }
-  // above the lancets: every bay a jewelled window of its own, in tiers up to the crown: a medallion (a quatrefoil or a
-  // roundel by turns) of ruby and gold on a field of deep blue or green, a border of small coloured quarries; leaded
-  float tierH = 4.6, tv = (v - 13.1) / tierH, tier = floor(tv); vec2 lc = vec2(fract(bayF) - 0.5, fract(tv) - 0.5) * vec2(${BAYL.toFixed(2)}, tierH);
-  float kind = mod(bay + tier + side, 2.0);
-  vec3 field = mod(tier + bay, 3.0) < 1.0 ? vec3(0.06, 0.36, 0.28) : vec3(0.08, 0.15, 0.6);
-  vec2 cut = floor(vec2(u, v) * vec2(2.6, 2.4)); float pk = o179h(cut + side * 9.0 + tier);
-  vec3 c = field * (0.75 + 0.5 * pk);
-  float rr = kind < 0.5 ? length(lc) : min(min(length(lc - vec2(0.45, 0.0)), length(lc + vec2(0.45, 0.0))), min(length(lc - vec2(0.0, 0.6)), length(lc + vec2(0.0, 0.6))));
-  if (rr < 1.05) { c = mix(vec3(0.62, 0.06, 0.1), vec3(0.85, 0.2, 0.12), pk) ; if (rr < 0.55) c = mix(vec3(0.9, 0.7, 0.25), vec3(1.0, 0.86, 0.45), pk); if (rr < 0.22) c = vec3(0.3, 0.55, 0.95); if (abs(rr - 1.05) < 0.07 || abs(rr - 0.55) < 0.05) c = vec3(0.92, 0.88, 0.7); }
-  float edge = min(0.5 * ${BAYL.toFixed(2)} - abs(lc.x), 0.5 * tierH - abs(lc.y));
-  if (edge < 0.32) { vec2 qq = floor(vec2(u, v) * 5.0); c = mix(vec3(0.85, 0.15, 0.12), vec3(0.95, 0.75, 0.2), step(0.5, o179h(qq))); if (o179h(qq + 3.0) > 0.8) c = vec3(0.2, 0.6, 0.3); }
-  if (v > sl - 2.2) { c = vec3(0.1, 0.18, 0.62) * (0.85 + 0.3 * pk); if (o179h(cut + 3.0) > 0.85) c = vec3(0.95, 0.78, 0.3); }
-  if (v < 1.4 || (v > 12.4 && v < 13.1)) c = vec3(0.6, 0.1, 0.12);
-  vec2 f = fract(vec2(u, v) * vec2(2.6, 2.4)); if (f.x < 0.06 || f.y < 0.06 || (edge < 0.34 && edge > 0.28) || (rr < 1.12 && rr > 0.98 && kind > 9.0)) c = vec3(0.03);
+  if (bay >= 0.0 && bay < 8.0 && v > 13.1) {
+    // the frieze of this bay, across the vault from the west eave over the crown to the east eave
+    float xf = side < 0.5 ? 1.0 - (v - 13.1) / (sl - 13.1) * 0.5 : (v - 13.1) / (sl - 13.1) * 0.5;
+    float top = 1.0 - LH - bay * RH;
+    return texture(uO179Glass, vec2(xf, top - RH + fu * RH)).rgb;
+  }
+  vec3 c = vec3(0.6, 0.1, 0.12);
+  vec2 f = fract(vec2(u, v) * vec2(2.6, 2.4)); if (f.x < 0.06 || f.y < 0.06) c = vec3(0.03);
   return c;
 }`;
   // the inside map: the outer walls, the aisles' piers, the apse at the south end, the step up to the choir
@@ -703,15 +738,23 @@ vec3 o179Glass(float side, float u, float v, float sl) {
     { const sx = AP.x, sy = AP.y + R - 0.05, Pm = [0, MAT.marble, 0.2, -1], Pg = [0, MAT.gilt, 0.9, -1];
       boxSolid(M, sx - 1.6, sy - 1.5, sx + 1.6, sy, 2.4, 3.2, Pm, QM);                 // the corbel
       boxSolid(M, sx - 1.0, sy - 1.0, sx + 1.0, sy, 1.2, 2.4, Pm, QM);
-      const ring = (z0, z1, r0, r1, dy, n) => { n = n || 14; for (let i = 0; i < n; i++) { const a0 = Math.PI + i / n * Math.PI, a1 = Math.PI + (i + 1) / n * Math.PI; const P0 = (a, r, z) => [sx + Math.cos(a) * r, sy - 0.2 + Math.sin(a) * r * 0.75 + dy, z]; const nx = Math.cos((a0 + a1) / 2), ny = Math.sin((a0 + a1) / 2); M.quad(P0(a0, r0, z0), P0(a1, r0, z0), P0(a1, r1, z1), P0(a0, r1, z1), nrm3([nx, ny, (r0 - r1) / Math.max(0.1, z1 - z0)]), [[0, z0], [1, z0], [1, z1], [0, z1]], Pm, QM); } };
-      ring(3.2, 4.0, 1.45, 1.35, 0); ring(4.0, 9.4, 1.35, 0.95, 0); ring(9.4, 10.4, 0.95, 0.9, 0); ring(10.4, 11.2, 0.9, 0.42, 0);   // the robe, the shoulders
-      ring(11.2, 12.4, 0.5, 0.48, -0.05); ring(12.4, 13.1, 0.48, 0.05, -0.05);    // the hood, no face under it
-      // the face that is not there: the hood's dark opening
-      M.quad([sx - 0.28, sy - 0.62, 11.35], [sx + 0.28, sy - 0.62, 11.35], [sx + 0.22, sy - 0.62, 12.2], [sx - 0.22, sy - 0.62, 12.2], [0, -1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]], [0, MAT.iron, 0, -1], QM);
-      // the arms reaching forward to the Spire held point-down before the breast
-      boxSolid(M, sx - 0.95, sy - 1.35, sx - 0.35, sy - 0.6, 7.6, 8.2, Pm, QM); boxSolid(M, sx + 0.35, sy - 1.35, sx + 0.95, sy - 0.6, 7.6, 8.2, Pm, QM);
-      const st = (z0, z1, r0, r1) => { for (let i = 0; i < 8; i++) { const a0 = i / 8 * TAU, a1 = (i + 1) / 8 * TAU, cy = sy - 1.7; M.quad([sx + Math.cos(a0) * r0, cy + Math.sin(a0) * r0, z0], [sx + Math.cos(a1) * r0, cy + Math.sin(a1) * r0, z0], [sx + Math.cos(a1) * r1, cy + Math.sin(a1) * r1, z1], [sx + Math.cos(a0) * r1, cy + Math.sin(a0) * r1, z1], [Math.cos((a0 + a1) / 2), Math.sin((a0 + a1) / 2), 0.1], [[0, z0], [1, z0], [1, z1], [0, z1]], Pg, QM); } };
-      st(3.6, 9.2, 0.02, 0.38); st(9.2, 10.0, 0.38, 0.3); st(10.0, 13.8, 0.3, 0.02);
+      // the carved figure: a profile turned on the front half of a lathe, the robe falling in folds from the breast
+      const PROF = [[3.2, 1.5], [3.7, 1.52], [5.2, 1.38], [6.8, 1.2], [8.0, 1.05], [9.0, 1.12], [9.9, 1.3], [10.5, 1.32], [10.9, 0.9], [11.15, 0.82], [11.7, 0.86], [12.5, 0.72], [13.0, 0.42], [13.35, 0.05]];
+      const NA = 22, at = (z, r, a, fold) => { const f = 1 + fold * (0.07 * Math.sin(a * 13) + 0.03 * Math.sin(a * 29)); return [sx + Math.cos(a) * r * f, sy - 0.15 + Math.sin(a) * r * 0.78 * f, z]; };
+      for (let j = 0; j < PROF.length - 1; j++) for (let i = 0; i < NA; i++) {
+        const [z0, r0] = PROF[j], [z1, r1] = PROF[j + 1], a0 = Math.PI + i / NA * Math.PI, a1 = Math.PI + (i + 1) / NA * Math.PI;
+        const f0 = z0 < 9.6 ? (9.6 - z0) / 6 : 0, f1 = z1 < 9.6 ? (9.6 - z1) / 6 : 0, am = (a0 + a1) / 2;
+        const n = nrm3([Math.cos(am) + 0.3 * Math.cos(am * 13) * f0, Math.sin(am) / 0.78, (r0 - r1) / Math.max(0.1, z1 - z0)]);
+        M.quad(at(z0, r0, a0, f0), at(z0, r0, a1, f0), at(z1, r1, a1, f1), at(z1, r1, a0, f1), n, [[a0, z0], [a1, z0], [a1, z1], [a0, z1]], Pm, QM);
+      }
+      // the cowl's hollow where a face would be: a dark recess, rimmed by the hood
+      for (let i = 0; i < 10; i++) { const a0 = i / 10 * TAU, a1 = (i + 1) / 10 * TAU, cz = 11.95, cyF = sy - 0.15 - 0.86 * 0.78 - 0.02; M.tri([sx, cyF + 0.05, cz], [sx + Math.cos(a0) * 0.36, cyF, cz + Math.sin(a0) * 0.5], [sx + Math.cos(a1) * 0.36, cyF, cz + Math.sin(a1) * 0.5], [0, -1, 0], [0, 0], [1, 0], [0, 1], [0, MAT.iron, 0, -1], QM); }
+      // the arms down the sides and the forearms in to the hands at the breast, where they hold the Spire
+      boxSolid(M, sx - 1.32, sy - 0.95, sx - 1.0, sy - 0.4, 8.6, 10.4, Pm, QM); boxSolid(M, sx + 1.0, sy - 0.95, sx + 1.32, sy - 0.4, 8.6, 10.4, Pm, QM);
+      boxSolid(M, sx - 1.25, sy - 1.42, sx - 0.18, sy - 0.98, 8.55, 9.0, Pm, QM); boxSolid(M, sx + 0.18, sy - 1.42, sx + 1.25, sy - 0.98, 8.55, 9.0, Pm, QM);
+      boxSolid(M, sx - 0.3, sy - 1.6, sx - 0.05, sy - 1.3, 8.45, 9.15, Pm, QM); boxSolid(M, sx + 0.05, sy - 1.6, sx + 0.3, sy - 1.3, 8.45, 9.15, Pm, QM);
+      const st = (z0, z1, r0, r1) => { for (let i = 0; i < 8; i++) { const a0 = i / 8 * TAU, a1 = (i + 1) / 8 * TAU, cy = sy - 1.45; M.quad([sx + Math.cos(a0) * r0, cy + Math.sin(a0) * r0, z0], [sx + Math.cos(a1) * r0, cy + Math.sin(a1) * r0, z0], [sx + Math.cos(a1) * r1, cy + Math.sin(a1) * r1, z1], [sx + Math.cos(a0) * r1, cy + Math.sin(a0) * r1, z1], [Math.cos((a0 + a1) / 2), Math.sin((a0 + a1) / 2), 0.1], [[0, z0], [1, z0], [1, z1], [0, z1]], Pg, QM); } };
+      st(3.8, 8.4, 0.02, 0.24); st(8.4, 9.3, 0.24, 0.2); st(9.3, 12.4, 0.2, 0.02);
       // candles and lamps at its foot: a long iron stand of candles across the step
       boxSolid(M, sx - 3.4, sy - 2.4, sx + 3.4, sy - 2.2, 0.6, 1.4, [0, MAT.iron, 0, -1], QM);
       for (let i = 0; i < 15; i++) { const cx = sx - 3.2 + i * 6.4 / 14; boxSolid(M, cx - 0.04, sy - 2.34, cx + 0.04, sy - 2.26, 1.4, 1.62 + (i % 3) * 0.06, [0, MAT.marble, 0.1, -1], QM); boxSolid(M, cx - 0.03, sy - 2.33, cx + 0.03, sy - 2.27, 1.62 + (i % 3) * 0.06, 1.74 + (i % 3) * 0.06, [0, MAT.flame, 0, -1], QM); }
@@ -1006,11 +1049,11 @@ void main() {
     a = texture(uO179Mural, vec2(uv.x, uv.y)).rgb;
     float cand = exp(-max(0.0, vG.z - 1.6) / 3.2) * exp(-pow((uv.x - 0.5) * 6.0, 2.0)) * (0.45 + 0.4 * (1.0 - uO179c.y));
     float glow = exp(-length(vec2((uv.x - 0.5) * 3.0, (uv.y - 0.27) * 2.2)) * 2.4);
-    a = a * (0.42 + 0.26 * uO179c.y + 0.3 * glow) + vec3(1.0, 0.7, 0.36) * cand * 0.32;
+    a = a * (0.4 + 0.2 * uO179c.y + 0.08 * glow) + vec3(1.0, 0.7, 0.36) * cand * 0.22;
     em = 1.0;
   }
-  else if (m == 19) { a = vec3(0.98, 0.78, 0.32) * (0.8 + 0.3 * o179n(uv * 6.0)) * (0.7 + 0.5 * uO179c.y); em = 1.0; }
-  else if (m == 18) { a = vec3(0.86, 0.84, 0.78) * (0.9 + 0.1 * o179n(uv * vec2(3.0, 0.7))); a *= 1.0 + 0.35 * uO179c.y; }
+  else if (m == 19) { a = vec3(0.9, 0.68, 0.26) * (0.8 + 0.3 * o179n(uv * 6.0)); }
+  else if (m == 18) { a = vec3(0.7, 0.68, 0.63) * (0.86 + 0.18 * o179n(uv * vec2(3.0, 0.7))); }
   else if (m == 16) { float st = step(0.5, fract(uv.x / 0.5)); a = mix(vec3(0.62, 0.58, 0.5), vec3(0.55, 0.52, 0.5), st) * (0.9 + 0.1 * o179n(uv * 4.0)); }
   else if (m == 13) { a = vec3(0.42, 0.3, 0.16) * (0.8 + 0.4 * o179n(uv * vec2(8.0, 1.0))); }
   else if (m == 14) { a = vec3(1.0, 0.78, 0.42) * 1.6; em = 1.0; }
@@ -1025,12 +1068,12 @@ void main() {
     // the Chapel's roof of stained glass: from inside it glows with the day behind it; from outside it is dark, leaded,
     // with the sky's sheen on it
     vec3 gl = o179Glass(vP.z, uv.x, uv.y, vQ.w);
-    if (uO179c.x > 0.5) { a = gl * (0.28 + 0.4 * uO179c.y) * mix(vec3(0.82, 0.9, 1.05), vec3(1.0), clamp(uO179c.y * 1.5, 0.0, 1.0)); em = 1.0; }
+    if (uO179c.x > 0.5) { a = gl * gl * (0.42 + 0.5 * uO179c.y) * mix(vec3(0.82, 0.9, 1.05), vec3(1.0), clamp(uO179c.y * 1.5, 0.0, 1.0)); em = 1.0; }
     else { vec3 vd = normalize(vPos - uEye.xyz); float fr = pow(1.0 - abs(dot(vd, normalize(vNrm))), 3.0); a = gl * 0.42 + uO179Sky * (0.12 + 0.5 * fr); em = 0.0; }
   }
   vec3 n = normalize(vNrm);
   vec3 col = (em > 0.5 && (m == 9 || m == 17 || m == 19)) ? a : em > 0.5 ? mix(a, uFogPx.rgb, clamp(1.0 - exp(-max(0.0, length(vPos.xy - uEye.xy) - 12.0) * uO179b.z * 0.004), 0.0, 0.85)) : o179Lit(a, vPos, n, 0.0);
-  oColor = vec4(col, 1.0); oAux = vec4((em > 0.5 ? 8.0 : 4.0) / 255.0, em * (m == 9 ? 0.18 : 1.0), 0.0, 1.0);
+  oColor = vec4(col, 1.0); oAux = vec4((em > 0.5 && m != 17 && m != 19 ? 8.0 : 4.0) / 255.0, em * (m == 9 ? 0.08 : (m == 17 || m == 19) ? 0.0 : 1.0), 0.0, 1.0);
 }`;
 
   // ---- mesh building (JS): quads with the vertex layout above
@@ -1509,7 +1552,8 @@ void main() {
     WALK.length = 0;
     // clerks in twos and threes: round the square, along the main street, through the lanes
     const sq = [[180, 86], [212, 86], [212, 114], [180, 114]], mainSt = [[40, 99], [176, 99], [176, 102], [40, 102]];
-    for (let g = 0; g < 6; g++) for (let i = 0; i < 2 + (g % 2); i++) walker(m, 'sq' + g + '_' + i, i === 1 ? 'p179_clerkw' : 'p179_clerk', sq, 1.1, g * 21 + i * 0.9, i === 1 ? L.clerkW : L.clerk, { _dy: i * 0.7 });
+    const hr = hasG() ? G.tod * 24 : 9, busy = (hr >= 7.5 && hr < 9.5) || (hr >= 12 && hr < 13.5) || (hr >= 17 && hr < 18.5);
+    for (let g = 0; g < (busy ? 12 : 6); g++) for (let i = 0; i < 2 + (g % 2); i++) walker(m, 'sq' + g + '_' + i, i === 1 ? 'p179_clerkw' : 'p179_clerk', sq, 1.1, g * (busy ? 10.5 : 21) + i * 0.9, i === 1 ? L.clerkW : L.clerk, { _dy: i * 0.7 });
     for (let g = 0; g < 7; g++) for (let i = 0; i < 2; i++) walker(m, 'ms' + g + '_' + i, i ? 'p179_clerkw' : 'p179_clerk', mainSt, 1.25, g * 40 + i * 0.8, i ? L.clerkW : L.clerk, { _dy: i * 0.8 });
     walker(m, 'proc0', 'proctor', [[182, 90], [210, 90], [210, 110], [182, 110]], 0.8, 10, L.proctor);
     walker(m, 'proc1', 'proctor', [[60, 100.5], [150, 100.5]], 0.7, 0, L.proctor);
@@ -1727,6 +1771,7 @@ void main() {
     if (hy < VY0 || hy > VY1) return null;
     if (hz < CZT) return null;
     const v = side ? VR * Math.atan2(hz - CZT, hx - (CW - VR)) : VR * (Math.PI - Math.atan2(hz - CZT, hx - VR)), bay = Math.floor((hy - VY0) / BAYL);
+    if (bay >= 0 && bay <= 7 && v > 13.1) return { text: GLASS.vault[bay], bay };
     if (bay < 0 || bay > 7 || v > 12.4 || v < 1.4) return { text: GLASS.upper };
     return { text: (side ? GLASS.east : GLASS.west)[bay], side, bay };
   }
