@@ -37,6 +37,14 @@ const HOMES150 = (function () {
     door: S('A door'),
     hatch: S('Steps down to the cellar, cut into the chalk'),
     up: S('The steps up'),
+    // [PROPOSED] the Hursts' farmhouse furnished (it was a hearth, a table and a lamp in a bare room)
+    hBed: S('The Hursts\' bed, under a quilt patched over and over.'),
+    hBunk: S('A narrow bed, the blanket folded square at its foot.'),
+    hChest: S('A linen chest. Shut.'),
+    hMeal: S('Sacks of meal and a crate of turnips, kept by the hearth to stay dry.'),
+    hChurn: S('A butter churn, the dasher left standing in it.'),
+    hMend: S('A basket of mending.'),
+    hWindow: S('A small window on the yard.'),
     racks: S('Apples racked in rows on slatted shelves, not touching, so one rotten one cannot spoil the rest.'),
     cider: S('Cider in the barrel, last year\'s, and a mark chalked on the stave for how much is left.'),
     chalk: S('The cellar is cut into the chalk itself. It is cold in here all the year round.'),
@@ -80,8 +88,16 @@ const HOMES150 = (function () {
   // the steps down, in the farmhouse's north-east corner, clear of the hearth, the table, the lamp and the note
   function stepsDown(f) {
     if (!f || f._p150) return;
+    const n0 = f.entities.length;
     f.deco('p123_ladderfoot', STEPS[0], STEPS[1], { radius: 0.3, scale: 1, solid: false, label: TX.hatch, use: 'p150_fdown' });
-    if (f.baseCount != null) { const e = f.entities.pop(); f.entities.splice(f.baseCount, 0, e); f.baseCount++; }
+    // the house lived in: beds, meal by the hearth, a churn, mending, a window on the yard
+    for (const [sp, x, y, label, o] of [
+      ['p29_bed', 8.2, 4.4, TX.hBed, { radius: 0.45, scale: 0.8 }], ['p29_bed', 6.8, 6.3, TX.hBunk, { radius: 0.4, scale: 0.7 }],
+      ['chest', 3.6, 1.5, TX.hChest, { radius: 0.35, scale: 0.6 }],
+      ['p_crate', 1.5, 1.6, TX.hMeal, { radius: 0.35, scale: 0.6 }], ['p_crate', 1.5, 2.6, TX.hMeal, { radius: 0.35, scale: 0.55 }],
+      ['p_barrel', 2.2, 6.4, TX.hChurn, { radius: 0.3, scale: 0.5 }], ['p60_basket', 4.0, 6.4, TX.hMend, { radius: 0.25, scale: 0.5 }],
+      ['p31_window', 8.6, 3.2, TX.hWindow, { solid: false, radius: 0.05 }]]) f.deco(sp, x, y, Object.assign({ label }, o));
+    if (f.baseCount != null) { const add = f.entities.splice(n0); f.entities.splice(f.baseCount, 0, ...add); f.baseCount += add.length; }
     f._p150 = true;
   }
   // ---------------------------------------------------------------- Hesper's orphan-house and its rock cellar

@@ -20,6 +20,7 @@ check((html.match(/js\/homes150\.js\?v=\d+/g) || []).length === 1 && tag('homes1
 let ok = true; try { execFileSync(process.execPath, ['--check', path.join(ROOT, 'js/homes150.js')]); } catch (e) { ok = false; }
 check(ok, 'node --check js/homes150.js');
 check(!/Math\.random\(\)/.test(src.replace(/\/\/.*$/gm, '')) && !/\beval\(|new Function|innerHTML/.test(src), 'no Math.random draws, eval, new Function or innerHTML in js/homes150.js');
+check(['hBed', 'hBunk', 'hChest', 'hMeal', 'hChurn', 'hMend', 'hWindow'].every((k) => new RegExp('TX\\.' + k + '\\b').test(src)) && /BEARINGS82B\.placePosts\(maps\)/.test(src) && /MOUNTS84\.placeMiles\(maps\)/.test(src), 'the Hursts\' farmhouse is furnished; the Canopy\'s posts and milestones are placed after its maps');
 const fr = new Map(read('tools/i18n/p148-people.tsv').split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.split('\t')));
 const lines = (f) => [...read(f).matchAll(/S\('((?:[^'\\]|\\.)*)'\)/g)].map((m) => m[1].replace(/\\'/g, "'"));
 const T = lines('js/homes150.js').concat(lines('js/people148.js'));
