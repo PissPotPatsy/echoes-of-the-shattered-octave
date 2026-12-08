@@ -84,6 +84,16 @@ check(!/Math\.random|Date\.now|performance\.now|localStorage|new Date/.test(src)
       { const g = LIFE155.reachTime; LIFE155.reachTime = () => false; const m = go('p22_bellwether', 3); run(2); o.reachOver = { keepers: keepers(m), added: m.entities.filter((e) => e && e._s176).length }; LIFE155.reachTime = g; }
       // 5. nothing new is saved
       { const m = go('tavern', 2); run(2); const before = Object.keys(G.flags).filter((k) => /176|shift/i.test(k)); o.flags = before; o.transient = m.entities.filter((e) => e && e._s176).every((e) => e.transient === true); }
+      // 5b. the hanging house keeps the night-folk's day; sleepers read as people (3D mesh and classic picture)
+      { const U = R.p149_home_a; o.umbral = { hours: U.hours, work: U.work.hours };
+        const a = go('p149_home_a', 8); run(90); o.umbral.sit8 = sat(a).length; const b = go('p149_home_a', 12); run(90); o.umbral.sit12 = sat(b).length; }
+      { const bedSprites = (m) => m.entities.filter((e) => e && e.kind === 'deco' && LIVED160.PIECE.get(e) && LIVED160.PIECE.get(e).t === 'bed').map((e) => e.sprite);
+        const M1 = new LIVED160.Mesh(), M2 = new LIVED160.Mesh(); const bed = { t: 'bed', x: 3, y: 3, ax: 0, side: 1 };
+        LIVED160.DRAW.bed(M1, Object.assign({}, bed)); LIVED160.DRAW.bed(M2, Object.assign({}, bed, { sleeper: true }));
+        o.sleep = { plain: M1.f32().length / 12, asleep: M2.f32().length / 12 };
+        const n = go('p29_farmhouse', 2); run(2); o.sleep.farmNight = bedSprites(n); const d = go('p29_farmhouse', 14); run(2); o.sleep.farmDay = bedSprites(d);
+        G.flags.part3 = 1; const hut = go('p146_hut', 3); run(2); o.sleep.hut = bedSprites(hut); delete G.flags.part3;
+        o.sleep.boarBeam = LIVED160.ROOMS.tavern.beam; }
       // 6. the switch
       o.on = { hetty2: null };
       GFX.shifts176 = false; if (GFX.changed) GFX.changed();
@@ -91,6 +101,7 @@ check(!/Math\.random|Date\.now|performance\.now|localStorage|new Date/.test(src)
       { const m = go('tavern', 2); run(2); o.off.tavern2 = keepers(m); o.off.roleHours = R.tavern.hours; o.off.fillIsNum = typeof Object.getOwnPropertyDescriptor(R.tavern, 'fill').value === 'number'; o.off.hearth = R.tavern.hearth.hours; }
       { const m = go('p22_bellwether', 3); run(2); o.off.bell3 = keepers(m); o.off.bellHours = R.p22_bellwether.hours; }
       { const m = go('p114_taverns', 2); run(2); o.off.tav2 = keepers(m); o.off.bars = m.entities.filter((e) => e && e._s176bar !== undefined).length; }
+      { const n = go('p29_farmhouse', 2); run(2); o.off.farmNight = n.entities.filter((e) => e && e.kind === 'deco' && LIVED160.PIECE.get(e) && LIVED160.PIECE.get(e).t === 'bed').map((e) => e.sprite); o.off.boarBeam = LIVED160.ROOMS.tavern.beam; o.off.smoke = LIVED160.C.smoke.join(); }
       o.off.hours = { household: R.household.hours, orph: R.p150_orphans.hours, home: R.p149_home_a.hours, hut: R.p146_hut.hours, hutMeal: !!R.p146_hut.meal };
       G.flags.part3 = 1;
       { go('p146_hut', 3); const road = go('p146_cordon', 3); run(1); o.off.troopers = road.entities.filter((e) => e && e.use === 'p146_trooper' && !e.hidden).length; }
@@ -133,12 +144,19 @@ check(!/Math\.random|Date\.now|performance\.now|localStorage|new Date/.test(src)
     // 4
     check(r.oakGone.keepers.join() === 'hetty@3.6' && r.oakGone.added === 0, 'Oakhaven\'s night keepers go with Oakhaven (the Boar is as before once the Rite has come)');
     check(r.reachOver.keepers.join() === 'p22_gideon@3.4' && r.reachOver.added === 0, 'the Bellwether\'s night keepers go when the Reach\'s time is over');
+    // 5b
+    check(JSON.stringify(r.umbral.hours) === '[[11,23]]' && JSON.stringify(r.umbral.work) === '[[11,21]]' && r.umbral.sit8 === 0 && r.umbral.sit12 >= 2, 'the hanging house of the Umbral Tiers sits to eat only from eleven to eleven, the night-folk\'s day (none at eight, ' + r.umbral.sit12 + ' at noon)');
+    check(r.sleep.asleep > r.sleep.plain + 30, 'a sleeper is a figure: a head with hair and a face, a body under folds, an arm out (' + r.sleep.plain + ' -> ' + r.sleep.asleep + ' vertices)');
+    check(r.sleep.farmNight.length >= 2 && r.sleep.farmNight.every((x) => /^p176_sl_/.test(x)) && r.sleep.farmDay.every((x) => !/^p176_sl_/.test(x)), 'the classic renderer: the beds of a house at night show a sleeper, and by day do not (' + r.sleep.farmNight.join() + ' / ' + r.sleep.farmDay.join() + ')');
+    check(r.sleep.hut.length === 2 && r.sleep.hut.every((x) => /^p176_sl_/.test(x)), 'the hut\'s two cots show their sleepers in the classic renderer');
+    check(r.sleep.boarBeam === 'smoke', 'the Boar\'s beams are smoked oak (no black wedge overhead)');
     // 5
     check(r.flags.length === 0 && r.transient, 'nothing new is saved: no flags, and every keeper added is transient');
     // 6
     check(r.off.tavern2.join() === 'hetty@3.6' && r.off.bell3.join() === 'p22_gideon@3.4' && r.off.tav2.join() === 'p114z_sutler@1.6' && r.off.bars === 0, 'switch off: Hetty, Gideon and the Tally\'s sutler are back at every hour, and no one else (nor the Lead Cup\'s bar)');
     check(JSON.stringify(r.off.roleHours) === '[[16,23.5]]' && JSON.stringify(r.off.hearth) === '[[11,23.5]]' && r.off.fillIsNum && JSON.stringify(r.off.bellHours) === '[[12,14],[17,23.5]]', 'switch off: the Boar\'s and the Bellwether\'s hours are the old ones');
     check(JSON.stringify(r.off.hours.household) === '[[6.5,7.5],[12,13],[18,19.25]]' && JSON.stringify(r.off.hours.orph) === '[[7,7.75],[12,12.75],[18,19.25]]' && JSON.stringify(r.off.hours.home) === '[[6,22]]' && JSON.stringify(r.off.hours.hut) === '[[7,21]]' && !r.off.hours.hutMeal, 'switch off: every household\'s and the hut\'s hours are the old ones');
+    check(r.off.farmNight.every((x) => !/^p176_sl_/.test(x)) && r.off.boarBeam === 'black' && r.off.smoke === '0.2,0.15,0.11', 'switch off: the painted beds, the Boar\'s black beams and the bakery\'s smoke colour are as they were');
     check(r.off.troopers === 4, 'switch off: the four troopers stand on the road as before');
     check(r.back.join() === 'p176_corwen@1.6', 'switch back on: the night keeper returns');
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));

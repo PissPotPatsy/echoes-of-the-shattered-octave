@@ -51,9 +51,9 @@ Every household that sits to eat now does so inside 06:00 to 22:00. The owner's 
 |---|---|---|
 | Wethercombe's houses, Cobb, Hay and Yeo's cots (`ROLES.household`) | 06:30-07:30, 12-13, 18-19:15 | the same, and a late cup 20:30-21:30 |
 | Hesper's orphan-house (`p150_orphans`) | 07-07:45, 12-12:45, 18-19:15 | the same, and a late cup 20:30-21:15 |
-| The Vells' hanging house (`p149_home_a`) | one cup, sitting 06:00 to 22:00 | unchanged: it already sits 06:00 to 22:00, inside the meal hours |
+| The Vells' hanging house (`p149_home_a`) | the family sits 06:00 to 22:00, one at the frame 06:00 to 21:00 | the family sits to eat 11:00 to 23:00 and the one at the frame works 11:00 to 21:00 (the night-folk's day) |
 
-The hanging house is left as Phase 163 made it (a family at the table 06-22 and one at the frame); the Tiers' sleeping in the morning (Book Two, Part Two, 2911) is for the owner. The households' items read the clock: a bowl at the meals, a cup at the late cup. The Bellwether's food is served 06-09, 12-14 and 17-21.
+The hanging house of the Umbral Tiers keeps the night-folk's day: "The Tiers slept in the morning; they lived at night" (Book Two, Part Two, 2911). Its family therefore sit to eat only from 11:00 to 23:00 (the owner's ruling of 8 Dec, after the first pass), not from six. The other households keep 06:00 to 22:00 with a late cup. The households' items read the clock: a bowl at the meals, a cup at the late cup. The Bellwether's food is served 06-09, 12-14 and 17-21.
 
 ### 3. The Cordon's three watches
 
@@ -65,9 +65,9 @@ The troopers of Phase 146d (four, and Reyes: "Strength: four, and myself") keep 
 
 ## Clashes found, and what was done
 
-1. **The Tiers sleep in the morning (Book Two, 2911)** against meals from six: left as Phase 163 has it (sits from 06:00); the owner may want the hanging house later.
+1. **The Tiers sleep in the morning (Book Two, 2911)** against meals from six: the hanging house's family sit to eat only from 11:00 to 23:00, the night-folk's day (see above).
 2. **22:00 sleepers (Phase 160)** against meals to 23:00: the last cup ends at 22:00 at the latest.
-3. **Hetty "out from behind the bar" (MS 1514)** while the game's Hetty stands in front of the bar at (4.5, 3.6): left as it is; the new keepers stand behind it.
+3. **Hetty "out from behind the bar" (MS 1514)** while the game's Hetty stands in front of the bar at (4.5, 3.6): the map's position is kept, because the book has her out from behind the bar only in that scene, and the scene is not played in the map; if the scene is ever played, she comes out from behind the bar there and goes back. The new keepers stand behind the bar.
 4. **Hale on the brazier (Reyes's report, Phase 146d [PROPOSED])**: "I have put him on the brazier where I can see him" is no longer true as a standing scene; the trooper who has the barrier warms his hands at the brazier when the watch turns. For the owner: should the report be changed?
 5. **The Tally's counter was over every head (Phase 114)**: cut down, above.
 6. `js/lived160.js` (not edited) names `p60_woman_a` and `p60_woman_b` in the Boar's role; the sprites are `p60_wom_a` and `p60_wom_b`, so those looks fall back to the townswoman. For the owner.
@@ -77,15 +77,20 @@ The troopers of Phase 146d (four, and Reyes: "Strength: four, and myself") keep 
 
 Every new line, with its French, is in `tools/i18n/p176-shifts.tsv` (50 lines: nine names, nine greetings, nine topics with their labels, six lines of the late patrons' talk, three Cordon lines, the Options row). The Boar's night talk is the set `p176boarNight`, the Bellwether's `p176bellNight`.
 
+## Sleepers, and the Boar's beam (second pass, 8 Dec)
+
+- **Sleepers read as people.** js/lived160.js drew a bare hump and a head-box. With the switch on, `DRAW.bed` is wrapped: the bed is drawn as before, then a head on the pillow (skull, hair, closed eyes, nose, mouth), a bare shoulder, the cover turned down under the chin, a body under folds with shoulders, waist, hip, knees drawn up and feet, and one arm out over the edge. The cover is not the quilt's own colour, so it reads against the bed. In the classic renderer the bed's picture is swapped for one with the same figure painted in (`p176_sl_bed`, `p176_sl_p29_bed`, `p176_sl_p96v_cot`), by night in every household and all day in the Cordon's hut; the second cot of the hut, which had no picture, now has one (with a label). With the switch off they are as before.
+- Where people sleep with the module on: Wethercombe's houses (`p29_farmhouse`, the three cots) and Hesper's orphan-house (every bed, at night), the bell-rooms (night), the hut (two cots, all day). The Redoubt's bunk halls (`js/housing151.js`, `js/rift100.js`) place their own painted sleepers (`p100_bunkasleep`) and are not drawn by this module; they were left as they are.
+- **The Boar at 02:00, the black wedge.** A beam overhead drew as a black wedge in the lamplight. It is the Boar's summer beam seen from underneath: any player standing under it and looking along it sees it, so it was real, not a picture fault. The beams (Phase 160, "low black beams", MS 1369) are `C.black`, 0.12 0.095 0.075, which under the lamps shades to nothing. With the switch on the Boar's beams are smoked oak (0.30 0.22 0.15): still black beams, dark wood, no longer a hole. The bakery's beams, which already used that colour name, change with it. The Boar is redressed when the switch changes.
+
 ## Pictures (`screenshots/p176/`, Cinematic, 3D on)
 
-## Pictures (screenshots/p176/, Cinematic, 3D on)
-
 - Taverns at 14:00, 02:00, 06:00: boar-tavern-*, bellwether-p22_bellwether-*, tally-p114_taverns-*, leadcup-p114_taverns-*. The keeper differs by hour in each.
-- Night shift at the Boar: boar-night-shift.gif (1.5 MB).
+- The Boar by night: boar-night-wide-02 (the room with its patrons), boar-night-near-02 (a patron at a table with a drink), boar-tavern-2 (Corwen Tolle at the bar, 02:00) and boar-tavern-6 (Maren Hallam at the bar, 06:00), boar-night-shift.gif (1.5 MB).
 - Breakfast: breakfast-p150_orphans-7_3, breakfast2-p29_farmhouse-7_1 (and -near).
-- Cordon hut: hut-p146_hut-2 (table trooper writing at night), hut-p146_hut-10, hutcots-*, hutcots2-* (cots); barrier-p146_cordon-2 and -10 (trooper at the barrier by night and day).
-- Not clearly visible: the sleepers on the cots read as a dark slab at a distance; the classic renderer does not show them.
+- Cordon hut: hut-p146_hut-2 (the table trooper writing at night), hut-p146_hut-10 (and -near), barrier-p146_cordon-2 and -10 (the trooper at the barrier by night and day).
+- Sleepers, 3D: sleeper-hut-3d, sleeper-farm-3d, sleeper-orphans-3d, sleeper-cot-3d; classic: sleeper-hut-classic, sleeper-farm-classic, sleeper-orphans-classic.
+
 
 ## Cost
 
@@ -95,5 +100,5 @@ Per frame: nothing (no draw). Every half second, one pass over the room's places
 
 - The change of watch at a bar and on the road is a swap behind the bar or at the pole, not a walk in front of you (the hut's writer does walk out and the next walk in).
 - Phase 157's standing "townsman" at the Boar's bar (5.5, 3.5) and the other map-placed standing people are not on a rota: they are there at night as before.
-- The classic renderer shows the Cordon hut's cots without their sleepers; the sleepers are 3D only.
+- The Redoubt's own bunk-hall sleepers (`p100_bunkasleep`) are older painted pictures; they were not redrawn.
 - The Listening Hour (MS 408): the Boar at night has hummers; no one is turned out at the hour's start.

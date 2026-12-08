@@ -59,7 +59,10 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
       o.boarSit = sitting().length; o.boarStanding157 = G.ents.filter((e) => e && e.id === 'p157_drinker' && !e._l160p).length;
       o.boarSeated = sitting().every((e) => /_l160[su][01]$/.test(e.sprite));
       L.dynMesh(G.map, G.map._l160); o.boarDyn = G.map._l160.dyn.length / 12;
-      go('tavern', 2.5, { x: 3, y: 5, dir: 0 }); o.boarSmall = L.PEOPLE.list.length;
+      // (Phase 176 keeps the taverns open round the clock: the Boar's old small hours are checked with its switch off, and the new ones with it on)
+      const sw = (v) => { GFX.shifts176 = v; if (GFX.changed) GFX.changed(); };
+      sw(false); go('tavern', 2.5, { x: 3, y: 5, dir: 0 }); o.boarSmall = L.PEOPLE.list.length;
+      sw(true); go('tavern', 2.5, { x: 3, y: 5, dir: 0 }); for (let i = 0; i < 1200; i++) { G.state = 'play'; const t = G.tod, d = G.day; update(0.05); G.tod = t; G.day = d; } o.boarSmallOn = L.PEOPLE.list.filter((e) => e._l160p.state === 'sit').length;
       // 4. coming and going, from four o'clock: they come in at the door, go to the bar, sit, get up and go; none stuck
       go('tavern', 15.95, { x: 3, y: 5, dir: 0 });
       const seen = { coming: 0, bar: 0, sit: 0, left: 0 }; let maxComing = 0, leak = 0;
@@ -124,7 +127,8 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
     check(rooms.every(([, v]) => !v.onWall), 'no piece stands in a wall');
     check(r.boarSit >= 8 && r.boarSeated && r.boarStanding157 === 0, 'the Boar in the evening: ' + r.boarSit + ' sitting (seated pictures), none of Phase 157\'s left standing');
     check(r.boarDyn > 200, 'their tankards and legs are on the table and under it (' + r.boarDyn + ' vertices)');
-    check(r.boarSmall === 0, 'the Boar at half past two in the morning: empty');
+    check(r.boarSmall === 0, 'the Boar at half past two in the morning: empty (Phase 176\'s switch off)');
+    check(r.boarSmallOn >= 1, 'the Boar at half past two in the morning with Phase 176\'s switch on: a few sit up with a drink (' + r.boarSmallOn + ')');
     check(r.flow.coming >= 6 && r.flow.bar >= 4 && r.flow.sit >= 5 && r.flow.left >= 1, 'from four o\'clock they come in, stop at the bar, sit, and go (' + JSON.stringify(r.flow) + ')');
     check((r.flow.carry || 0) >= 4, 'nobody sits to an empty table: they carry their tankard from the bar to their seat (' + (r.flow.carry || 0) + ')');
     check(r.hearths.every(Boolean), 'the hearths are stone and fire, floor to ceiling (the Boar, Lyra\'s, the bakery\'s oven, Orla\'s)');

@@ -99,6 +99,7 @@ const SHIFTS176 = (function () {
     ],
     // the Cordon
     trooperTwo: S('A trooper with a bronze button missing, at the barrier now: she has the pole this watch. When you speak she says, to the road, "Captain\'s by the hut," and nothing else.'),
+    cot176: S('A cot, slept in: a trooper under the blanket, one arm out, off the watch.'),
     trooperThree: S('A trooper at the pole, counting days on his fingers. He gets to nineteen and starts again. He has the barrier till the change.'),
     brazier: S('A brazier, burning, with nobody round it. The one at the barrier warms his hands when the watch turns; the others are asleep on their cots in the hut.'),
     optLabel: S('Shifts round the clock'),
@@ -242,6 +243,8 @@ const SHIFTS176 = (function () {
   function applyRoles() {
     unsetAll();
     if (!on()) return;
+    // smoked oak, not a hole: the Boar's beams (and the bakery's) were so dark that a beam straight overhead in the lamplight drew as a black wedge
+    setProp(L6.C, 'smoke', { value: [0.3, 0.22, 0.15] });
     const B = ROLES.tavern, W = ROLES.p22_bellwether, T = ROLES.p114_taverns, Hh = ROLES.household, O = ROLES.p150_orphans, U = ROLES.p149_home_a, Hut = ROLES.p146_hut;
     // the Boar
     if (B) {
@@ -265,12 +268,16 @@ const SHIFTS176 = (function () {
     }
     // the Tally's counter is a block 1.05 high, over the head of whoever stands behind it: cut down to a bar's height (as the
     // Boar's is, Phase 160) so that the one who keeps it can be seen and talked to
+    // (the Boar's beams are drawn in that smoked oak)
+    if (L6.ROOMS.tavern) setProp(L6.ROOMS.tavern, 'beam', { value: 'smoke' });
     if (L6.ROOMS.p114_taverns) setProp(L6.ROOMS.p114_taverns, 'lower', { value: [[2, 2, 8, 2, 0.5]] });
     // the Redoubt's taverns (already open at every hour: the profile makes the small hours quieter)
     if (T) setProp(T, 'fill', { get: () => fillAt('p114_taverns') });
     // the households: breakfast, the midday meal, supper, a late cup
     if (Hh) { setProp(Hh, 'hours', { value: [[6.5, 7.5], [12, 13], [18, 19.25], [20.5, 21.5]] }); setProp(Hh, 'item', { get: cupLate }); }
     if (O) { setProp(O, 'hours', { value: [[7, 7.75], [12, 12.75], [18, 19.25], [20.5, 21.25]] }); setProp(O, 'item', { get: cupLate }); }
+    // the hanging house of the Umbral Tiers keeps the night-folk's day ("The Tiers slept in the morning; they lived at night", Book Two, Part Two, 2911): its family sit to eat from eleven to eleven
+    if (U) { setProp(U, 'hours', { value: [[11, 23]] }); if (U.work) setProp(U.work, 'hours', { value: [[11, 21]] }); }
     // the Cordon's hut: the one who writes at the table is whoever has it this watch
     if (Hut) {
       setProp(Hut, 'hours', { value: [[0, 8], [8, 16], [16, 24]] }); setProp(Hut, 'meal', { value: true }); setProp(Hut, 'fill', { value: 1 });
@@ -304,7 +311,7 @@ const SHIFTS176 = (function () {
     if (m.id !== HUT || !cordonOn()) return;
     // the two who are off sleep on their cots: the hut's own cot, and a second against the south wall
     const bed = F.pieces.find((p) => p.t === 'bed'); if (bed) bed.sleeper = true;
-    out.push({ t: 'bed', x: 3.15, y: 4.45, ax: 0, side: -1, sleeper: true, cot: true });
+    out.push({ t: 'bed', x: 3.15, y: 4.45, ax: 0, side: -1, sleeper: true, cot: true, cot176: true, label: TX.cot176 });
   });
 
   // the Lead Cup's bar goes in with the room's structure, before it is dressed
@@ -316,6 +323,94 @@ const SHIFTS176 = (function () {
     };
   }
 
+  // ---------------------------------------------------------------- sleepers that read as people
+  // 3D: a head on the pillow, shoulders, a blanket with folds over a body (knees up, feet), an arm out over the edge.
+  // Classic: the bed's picture is swapped for one with the same figure painted in. (js/lived160.js draws a bare hump.)
+  const BLK = [[0.55, 0.22, 0.18], [0.7, 0.63, 0.48], [0.38, 0.42, 0.5], [0.42, 0.48, 0.32], [0.6, 0.45, 0.3]];
+  const mulc = (c, k) => [Math.min(1, c[0] * k), Math.min(1, c[1] * k), Math.min(1, c[2] * k)];
+  function sleeperBed(M, p) {
+    const hl = (p.cot ? 0.36 : 0.56), hw = (p.cot ? 0.2 : 0.29), h = p.cot ? 0.16 : 0.2, s = p.side || 1, k = p.cot ? 0.72 : 1;
+    const C = L6.C, at = (a, b) => (p.ax ? [p.x + b, p.y + a] : [p.x + a, p.y + b]);
+    const col = mulc(BLK[(Math.floor(L6.U.hash(p.x * 10, p.y * 10, 3) * BLK.length) + 1) % BLK.length], 1.1);   // not the quilt's own colour: the cover over him reads against the bed
+    const box = (a, b, z0, ha, hb, z1, c, mat) => { const q = at(s * a, b); M.cbox(q[0], q[1], z0, ha, hb, z1, p.ax, c, mat, 1); };
+    // along the bed from the head-end (e = 0 at the head-board): shoulders, chest, waist, hip, knees (drawn up), shins, feet
+    const E = (t) => hl - 0.03 - t * k;
+    const seg = [[0.22, 0.07, 0.13, 0.155, 1.04], [0.33, 0.06, 0.125, 0.14, 0.94], [0.44, 0.06, 0.105, 0.115, 1.0], [0.54, 0.06, 0.12, 0.14, 1.06], [0.66, 0.06, 0.105, 0.17, 0.96], [0.78, 0.055, 0.1, 0.125, 1.0], [0.87, 0.05, 0.09, 0.09, 0.94], [0.94, 0.04, 0.075, 0.105, 1.05]];
+    for (const [t, ha, hb, top, sh] of seg) box(E(t * 0.9), 0.0, h + 0.005, ha * k + 0.02, Math.min(hw - 0.05, hb * (0.7 + 0.3 * k)), h + top * (0.55 + 0.45 * k), mulc(col, sh), 1);
+    // the blanket turned down under the chin, the bare shoulder showing
+    box(E(0.14), 0, h + 0.03, 0.025, Math.min(hw - 0.05, 0.13), h + 0.09 * (0.6 + 0.4 * k), mulc(C.linen, 0.95), 1);
+    box(E(0.145), 0, h + 0.07, 0.02, Math.min(hw - 0.07, 0.115), h + 0.1, mulc(C.skin, 0.95), 2);
+    // the head on the pillow, turned a little: a skull of skin, hair over the back of it, closed eyes, a nose and a mouth
+    const he = hl - 0.115, up = h + 0.052;
+    box(he, 0.0, up, 0.072, 0.064, up + 0.1, C.skin, 2);
+    box(he + 0.035, 0.0, up + 0.07, 0.05, 0.07, up + 0.125, C.hair, 2);
+    box(he + 0.065, 0.0, up, 0.012, 0.062, up + 0.07, C.hair, 2);
+    box(he - 0.012, -0.03, up + 0.1, 0.012, 0.016, up + 0.103, mulc(C.hair, 0.6), 2);
+    box(he - 0.012, 0.03, up + 0.1, 0.012, 0.016, up + 0.103, mulc(C.hair, 0.6), 2);
+    box(he - 0.03, 0.0, up + 0.1, 0.012, 0.01, up + 0.116, mulc(C.skin, 1.08), 2);
+    box(he - 0.055, 0.0, up + 0.1, 0.004, 0.02, up + 0.103, mulc(C.skin, 0.6), 2);
+    // one arm out of the cover and over the edge, the hand open
+    const sd = L6.U.hash(p.x * 7, p.y * 7, 5) < 0.5 ? 1 : -1;
+    box(E(0.26 * 0.9), sd * (hw - 0.09), h + 0.12, 0.06, 0.035, h + 0.18, mulc(col, 1.15), 1);
+    box(E(0.4 * 0.9), sd * (hw - 0.035), h + 0.07, 0.07, 0.03, h + 0.125, C.skin, 2);
+    box(E(0.5 * 0.9), sd * (hw + 0.012), h + 0.03, 0.035, 0.028, h + 0.1, mulc(C.skin, 1.05), 2);
+  }
+  // (a bed with its sleeper painted in is still a bed when the room is dressed again)
+  if (L6.CONVERT) Object.assign(L6.CONVERT, { p176_sl_bed: 'bed', p176_sl_p29_bed: 'bed', p176_sl_p96v_cot: 'bed' });
+  const SLEEP = {};   // a painted bed -> the same bed with someone asleep in it
+  const packc = (r, g, b) => ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+  function paintSleeper(base) {
+    if (SLEEP[base]) return SLEEP[base];
+    const E = typeof Engine !== 'undefined' ? Engine : null, o = E && E.sprites && E.sprites[base]; if (!o || !o.data) return null;
+    const name = 'p176_sl_' + base, w = o.w, h = o.h, d = new Uint32Array(o.data);
+    const put = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < w && y < h) d[y * w + x] = packc(c[0], c[1], c[2]); };
+    const rect = (x, y, rw, rh, c) => { for (let j = 0; j < rh; j++) for (let i = 0; i < rw; i++) put(x + i, y + j, c); };
+    const SK = [214, 170, 134], SKD = [176, 132, 104], HR = [58, 42, 30], BL = [150, 82, 70], BH = [184, 112, 96], BS = [104, 54, 48], FOLD = [78, 40, 36];
+    if (base === 'p96v_cot') {
+      // a side view: the pillow at the left, the blanket over a body with shoulders, a knee and feet, an arm hanging down
+      const prof = (x) => (x < 26 ? 4.5 - (26 - x) * 0.0 : x < 44 ? 2.5 : x < 58 ? 4.2 : x < 70 ? 3.2 : x < 84 ? 4.8 : 6);
+      for (let x = 22; x < 91; x++) { const t = Math.round(prof(x)); for (let y = t; y < 14; y++) put(x, y, y === t ? BH : y < t + 2 ? BL : BS); }
+      for (const fx of [34, 47, 62, 77]) for (let y = 4; y < 13; y++) put(fx, y, FOLD);
+      rect(8, 2, 14, 4, [236, 232, 216]); rect(10, 1, 9, 1, [236, 232, 216]);           // the pillow, pressed
+      rect(11, 0, 9, 3, SK); rect(10, 0, 4, 3, HR); rect(11, 0, 3, 1, HR); put(18, 2, FOLD); // head and hair
+      rect(46, 12, 3, 8, SK); rect(45, 19, 5, 3, SK); rect(46, 12, 3, 2, BL);           // an arm hanging down
+    } else if (base === 'bed') {
+      // a three-quarter view: the head at the pillow (upper right), the body down toward the lower left
+      const Hx = 101, Hy = 30, Fx = 46, Fy = 57, hump = [11, 11, 9, 8, 9, 11, 10, 8, 7, 6];
+      for (let t = 0; t <= 1.0001; t += 0.008) {
+        const x = Hx + (Fx - Hx) * t, y = Hy + (Fy - Hy) * t, hi = hump[Math.min(hump.length - 1, Math.floor(t * hump.length))] + (t > 0.6 && t < 0.74 ? 2 : 0);
+        for (let j = -hi; j < 4; j++) put(x, y + j, j < -hi + 2 ? BH : j < 1 ? BL : BS);
+      }
+      for (const t of [0.22, 0.34, 0.5, 0.62, 0.74, 0.86]) { const x = Hx + (Fx - Hx) * t, y = Hy + (Fy - Hy) * t; for (let j = -7; j < 2; j++) put(x + j * 0.5, y + j * 0.9, FOLD); }
+      rect(100, 15, 15, 8, [232, 226, 206]);                                            // the pillow, pressed by the head
+      for (let j = 0; j < 9; j++) for (let i = 0; i < 11; i++) if ((i - 5) * (i - 5) / 30 + (j - 4) * (j - 4) / 20 < 1) put(100 + i, 14 + j, j < 3 && i > 3 ? HR : SK);
+      rect(103, 20, 2, 1, SKD);
+      for (let i = 0; i < 12; i++) { put(82 + i, 36 + i * 0.7, SK); put(82 + i, 37 + i * 0.7, SK); } rect(92, 44, 4, 3, SK);   // an arm out over the blanket
+    } else {
+      // a small picture: a head on a pillow and a hump under the cover
+      const cx = w * 0.62, cy = h * 0.5;
+      for (let x = 2; x < w - 3; x++) for (let y = Math.round(cy - 3); y < cy + 2; y++) put(x, y, y === Math.round(cy - 3) ? BH : BL);
+      rect(Math.round(w * 0.68), Math.round(cy - 4), 5, 5, SK); rect(Math.round(w * 0.68), Math.round(cy - 5), 5, 2, HR);
+    }
+    try { E.addSprite(name, { w, h, hs: o.hs, cx: o.cx == null ? 0.5 : o.cx, dy: o.dy || 0, data: d }); } catch (e) { warnOnce('sleeper sprite', e); return null; }
+    return (SLEEP[base] = name);
+  }
+  function syncSleepers(m) {
+    const R = L6.ROOMS[m.id]; if (!R || !m.entities) return;
+    const h = hourNow(), night = h < 6 || h >= 22;
+    const asleep = on() && L6.on() && L6.peopled(m.id) && ((m.id === HUT && cordonOn()) || (R.household && night));
+    for (const e of m.entities) {
+      if (!e || e.kind !== 'deco') continue;
+      const pc = L6.PIECE.get(e), isBed = pc ? pc.t === 'bed' : false; if (!isBed) continue;
+      if (asleep) { if (e._s176spr == null) e._s176spr = e.sprite || ''; if (e._s176sc == null) e._s176sc = e.scale; const np = paintSleeper(e._s176spr || 'p96v_cot'); if (np) { e.sprite = np; if (!e._s176spr || pc.cot176) e.scale = 0.85; } }
+      else if (e._s176spr != null) { e.sprite = e._s176spr || null; e.scale = e._s176sc; delete e._s176spr; delete e._s176sc; }
+    }
+  }
+  if (L6.DRAW && L6.DRAW.bed) {
+    const _bed = L6.DRAW.bed;
+    L6.DRAW.bed = function (M, p) { if (p && p.sleeper && on()) { _bed(M, Object.assign({}, p, { sleeper: false })); try { sleeperBed(M, p); } catch (e) { warnOnce('sleeper', e); } } else _bed(M, p); };
+  }
+
   // ---------------------------------------------------------------- the seams
   let lastKey = '', clock = 0;
   function tick(dt) {
@@ -325,6 +420,7 @@ const SHIFTS176 = (function () {
     try {
       if (POSTS[m.id]) syncKeepers(m);
       if (m.id === ROAD) syncRoad(m);
+      syncSleepers(m);
       const L = m._l160, R = ROLES[m.id];
       if (L && L.places && R && on() && (PROFILE[m.id])) {
         // the hearth's seats are copies of their room's role (js/lived160.js): they follow the clock too
@@ -337,12 +433,14 @@ const SHIFTS176 = (function () {
     } catch (e) { warnOnce('tick', e); }
     lastKey = m.id;
   }
-  // the Tally's counter is cut down (or put back) with the switch
+  // the Tally's counter and the Boar's beams are cut down / lightened (or put back) with the switch
   function restructure() {
     try {
-      const m = G.maps && G.maps.p114_taverns; if (!m) return;
-      L6.restore(m);
-      if (G.map === m) L6.refresh(); else if (L6.on()) L6.structure(m);
+      for (const id of ['p114_taverns', 'tavern', 'p29_bakery']) {
+        const m = G.maps && G.maps[id]; if (!m) continue;
+        L6.restore(m);
+        if (G.map === m) L6.refresh(); else if (L6.on()) L6.structure(m);
+      }
     } catch (e) { warnOnce('restructure', e); }
   }
   function refreshHere() {
@@ -367,7 +465,7 @@ const SHIFTS176 = (function () {
       const _l = loadMap;
       loadMap = function () {
         const r = _l.apply(this, arguments);
-        try { if (hasG() && G.map) { register(); applyRolesOnce(); syncKeepers(G.map); if (G.mapId === ROAD) syncRoad(G.map); clock = 0; } } catch (e) { warnOnce('load', e); }
+        try { if (hasG() && G.map) { register(); applyRolesOnce(); syncKeepers(G.map); if (G.mapId === ROAD) syncRoad(G.map); syncSleepers(G.map); clock = 0; } } catch (e) { warnOnce('load', e); }
         return r;
       };
     }
@@ -412,6 +510,6 @@ const SHIFTS176 = (function () {
   applyRolesOnce();
   try { wire(); } catch (e) { warnOnce('wire', e); }
 
-  return { TX, TEXTS, POSTS, PROFILE, on, applyRoles, syncKeepers, restoreKeepers, syncRoad, watchNo, barrierIdx, tableIdx, watchOf, fillAt, register, tick };
+  return { TX, TEXTS, POSTS, PROFILE, on, paintSleeper, syncSleepers, sleeperBed, applyRoles, syncKeepers, restoreKeepers, syncRoad, watchNo, barrierIdx, tableIdx, watchOf, fillAt, register, tick };
 })();
 if (typeof window !== 'undefined') window.SHIFTS176 = SHIFTS176;
