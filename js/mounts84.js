@@ -181,6 +181,9 @@ const MOUNTS84 = (function () {
   // ---------------------------------------------------------------- milestones
   const posts = (m) => m.entities.filter((e) => e && e._p82bPost);
   function chart(m) { try { return typeof BEARINGS82B !== 'undefined' ? BEARINGS82B.chartName(m) : m.name; } catch (e) { return m.name; } }
+  // (Phase 153) the ground people walk on: roads, tracks, paths, setts, cobbles, flags, causeways
+  const WALK_RE = /road|track|cobble|_path|path\b|sett|flag|lane|causeway|street|pave/i;
+  const onWalk = (m, x, y) => { try { if (!m.floorCells || !m.floorTextures) return false; const t = m.floorTextures[m.floorCells[Math.floor(y) * m.w + Math.floor(x)]] || ''; return WALK_RE.test(t); } catch (e) { return false; } };
   function placeMiles(maps) {
     for (const id in maps) {
       const m = maps[id]; if (!m || !m.outdoor || !m.entities) continue; m._p84miles = true;
@@ -189,7 +192,11 @@ const MOUNTS84 = (function () {
         // Canopy's after its maps are built) gets one when this runs again, and none gets two
         if (m.entities.some((q) => q && q._p84mile === e._p82bPost)) continue;
         let spot = null;
-        for (let k = 0; k < 8 && !spot; k++) { const a = k * PI / 4, x = e.x + Math.cos(a) * 1.1, y = e.y + Math.sin(a) * 1.1; if (!m.isBlocked(Math.floor(x), Math.floor(y)) && !m.entities.some((q) => q !== e && Math.hypot(q.x - x, q.y - y) < 0.5)) spot = [x, y]; }
+        // (Phase 153) the owner: "keep the monoliths and megaliths off of walkways". A milestone stands on the verge beside
+        // its post, not in the road: a spot off the road's own ground first (a step and a half out at most), then any
+        const free = (x, y) => !m.isBlocked(Math.floor(x), Math.floor(y)) && !m.entities.some((q) => q !== e && Math.hypot(q.x - x, q.y - y) < 0.5);
+        for (const r of [1.1, 1.5]) for (let k = 0; k < 8 && !spot; k++) { const a = k * PI / 4, x = e.x + Math.cos(a) * r, y = e.y + Math.sin(a) * r; if (free(x, y) && !onWalk(m, x, y)) spot = [x, y]; }
+        for (let k = 0; k < 8 && !spot; k++) { const a = k * PI / 4, x = e.x + Math.cos(a) * 1.1, y = e.y + Math.sin(a) * 1.1; if (free(x, y)) spot = [x, y]; }
         if (!spot) continue;
         const P = (typeof BEARINGS82B !== 'undefined' ? BEARINGS82B.allPosts() : []).find((q) => q.id === e._p82bPost);
         const toMap = P && maps[(BEARINGS82B.targets(P) || [])[0]];

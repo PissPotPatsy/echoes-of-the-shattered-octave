@@ -102,6 +102,13 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
 | ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
 
+**The stones as real megaliths (Phase 153, 7 December 2026).** The Fold's standing stones, the Weekstones and the Grey Wethers are painted again as weathered sarsen and granite, with lichen, rain-streaks and fissures, holed stones like Men-an-Tol and boulders like the Marlborough Downs' sarsens, and they stand off the walkways now. Using one at night turns the view onto its figure in the sky and closes in on it, the figure's lines drawn over the real stars, before its story opens.
+
+| | |
+|---|---|
+| ![A Weekstone](screenshots/p153/153-week.jpg) | ![A holed needle-stone](screenshots/p153/153-needle.jpg) |
+| ![A notch-stone on the Downs](screenshots/p153/153-notch.jpg) | ![The sighting closing in on the Hound's Step](screenshots/p153/153-gifhound.gif) |
+
 **The long roads peopled (Phase 152, 7 December 2026).** The Reach's roads are travelled now, the way Book One has them: quietly, because the hounds come to a voice. Travellers walk the Greenroot road in twos, carters rest at a cart on the verge beside a small fire, timber wagons go down the Flume road to the Landing, and drovers bring a few ewes up the drove road to Wethercombe. At night the walkers have gone in, and only the halts are left, by a fire kept small, a bedroll each, and nobody talking.
 
 | | |

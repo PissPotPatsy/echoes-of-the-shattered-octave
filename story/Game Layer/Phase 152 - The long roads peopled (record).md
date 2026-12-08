@@ -72,9 +72,9 @@ All the lines have their French. Three new kinds of person (a traveller, a carte
 
 These suites also pass: people148, own124, housing151, village150, road79, road79b, roads86, roads128, roads15, drove83, flume83, fold113, life60, mounts84, owed130, text121, strangers125 and story-i18n.
 
-## 5. For the owner
+## 5. Ruled 7 December 2026
 
-These items are **[PROPOSED]**, waiting for a ruling:
+The owner: "I accept your proposals." These items, all [PROPOSED] when built, are **approved**:
 - who is on each road;
 - the halts and their carts, timber wagons and ewes;
 - every new line.
