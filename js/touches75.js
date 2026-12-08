@@ -136,7 +136,7 @@ const TOUCHES75 = (function () {
     const w = NARROW28.witness(); if (!w) return;
     palmAt = now;
     const nm = npcName(w);
-    say(nm ? fmt(TX.palmNamed, nm) : (w.sprite === 'townswoman' || w.id === 'townswoman' ? TX.palmShe : TX.palmHe), '', 6000);
+    say(nm ? fmt(TX.palmNamed, nm) : ((w.sprite === 'townswoman' || (w._d182 && typeof DRESS182 !== 'undefined' && DRESS182.KIND[w._d182.to] === 'w')) || w.id === 'townswoman' ? TX.palmShe : TX.palmHe), '', 6000);
   }
 
   // ---------------------------------------------------------------- f · the Cantor's clay jar

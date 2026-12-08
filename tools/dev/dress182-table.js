@@ -24,7 +24,7 @@ const regionOf = (id) => { for (const [k, , rx] of REGIONS) if (rx.test(id)) ret
 const NAME = Object.fromEntries(REGIONS.map(([k, n]) => [k, n]));
 
 // a crowd look (worn by anonymous people) or a named person's own picture
-const CROWD = /^(townsman|townswoman|hollow|p60_.*|p62_hollow_.*|p150_.*|p148_.*|p100_tr_.*|p100_watcher|p149_.*|p92_folk_.*|p16f_(dockman|dockwoman)|p17c_child|p17c_hand|p61_clerk|p146c_tr_.*|p96v_cleric_.*|mourner)$/;
+const CROWD = /^(d182_.*|townsman|townswoman|hollow|p60_.*|p62_hollow_.*|p150_.*|p148_.*|p100_tr_.*|p100_watcher|p149_.*|p92_folk_.*|p16f_(dockman|dockwoman)|p17c_child|p17c_hand|p61_clerk|p146c_tr_.*|p96v_cleric_.*|mourner)$/;
 const base = (s) => s.replace(/_l160s\d+$/, '');
 
 const R = {}; // region -> look -> { n, maps:Set, ids:Set, src:Set }

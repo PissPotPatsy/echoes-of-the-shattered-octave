@@ -9,7 +9,8 @@ const args = process.argv.slice(2);
 const OUT = args[0] && args[0].includes('/') ? args.shift() : path.join(__dirname, '..', '..', 'screenshots', 'p182');
 const PRE = args[0] && args[0].startsWith('PREFIX=') ? args.shift().slice(7) : 'before';
 const PROBE = args.filter((a) => a.includes('@'));
-const ONLY = args.filter((a) => /^[a-z0-9]+$/.test(a));
+const ONLY = args.filter((a) => /^[a-z0-9]+$/.test(a) && a !== 'off');
+const OFF = args.includes('off');
 const want = (k) => !ONLY.length || ONLY.includes(k);
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -18,7 +19,7 @@ const want = (k) => !ONLY.length || ONLY.includes(k);
   page.setDefaultTimeout(900000);
   page.on('pageerror', (e) => console.log('[pageerror]', e.message));
   page.on('console', (m) => { if (m.type() === 'error' || (m.type() === 'warning' && /people1|life155|lived160/.test(m.text()))) console.log('[console]', m.text().slice(0, 400)); });
-  await page.addInitScript(() => { window.__r3d21 = { automation: true, force: true }; });
+  await page.addInitScript((off) => { window.__r3d21 = { automation: true, force: true }; window.__d182off = off; }, OFF);
   await page.goto((process.env.PREVIEW_URL || 'http://127.0.0.1:39471') + '/?nosw=1', { timeout: 600000, waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title', null, { timeout: 600000, polling: 500 });
   const hit = (sel) => page.locator(sel).first().dispatchEvent('click');
@@ -29,6 +30,7 @@ const want = (k) => !ONLY.length || ONLY.includes(k);
     window.requestAnimationFrame = () => 0;
     closeModal(); hide('#event'); G.state = 'play';
     PRESETS.apply('cinematic');
+    if (window.__d182off) GFX.dress182 = false;
     R3D.setMode('on', { noSave: true });
     const pin = (fn) => { const rn = Math.random; let sd = 11; Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647; try { return fn(); } finally { Math.random = rn; } };
     window.SH = {
@@ -53,16 +55,16 @@ const want = (k) => !ONLY.length || ONLY.includes(k);
   const shot = async (name) => { const clip = await canvasBox(); const f = path.join(OUT, PRE + '-' + name + '.jpg'); await page.screenshot({ path: f, type: 'jpeg', quality: 85, clip }); console.log('wrote', f); };
 
   // a fixed view: [map, day, hour, x, y, dir, pitch]; `wait` seconds of play first (people walk in)
-  const view = async (name, map, h, x, y, dir, pitch, wait) => {
+  const view = async (name, map, h, x, y, dir, pitch, wait, day) => {
     if (!want(name)) return;
-    const r = await ev(([map, h, x, y, dir, pitch, wait]) => {
-      G.day = 2; SH.at(map, x, y, dir, h / 24); G.day = 2; SH.step(2);
+    const r = await ev(([map, h, x, y, dir, pitch, wait, day]) => {
+      G.day = day || 2; SH.at(map, x, y, dir, h / 24); G.day = day || 2; SH.step(2);
       for (let i = 0; i < Math.round((wait || 0) / 0.05); i++) { const t = G.tod; SH.step(1); G.tod = t; }
       try { closeModal(); hide('#event'); } catch (e) { /* none */ }
       SH.place(x, y, dir, pitch || 0); SH.clearMsgs(); SH.frame();
       const L = G.map._l160;
-      return { people: LIVED160.PEOPLE.list.map((e) => e._l160p.state).join(','), verts: L ? L.stat.length / 12 : 0, ms: +LIVED160.GLS.ms.toFixed(2), r3d: R3D.active ? R3D.active() : null };
-    }, [map, h, x, y, dir, pitch, wait]);
+      return { p30: G.ents.filter((e) => e && e._p30).map((e) => [e._p30, e.sprite, e.hidden, +e.x.toFixed(1), +e.y.toFixed(1)]).join(';'), map: G.mapId, people: LIVED160.PEOPLE.list.map((e) => e._l160p.state).join(','), verts: L ? L.stat.length / 12 : 0, ms: +LIVED160.GLS.ms.toFixed(2), r3d: R3D.active ? R3D.active() : null };
+    }, [map, h, x, y, dir, pitch, wait, day]);
     console.log(name, JSON.stringify(r));
     await settle3d(); await shot(name);
   };
@@ -82,9 +84,9 @@ const want = (k) => !ONLY.length || ONLY.includes(k);
   };
   // probe: map@hour lists every person there (sprite, id, x, y), to aim the views
   for (const pr of PROBE) {
-    const [map, h] = pr.split('@');
-    const r = await ev(([map, h]) => { const m = G.maps[map]; G.day = 2; SH.at(map, m.spawn.x, m.spawn.y, 0, h / 24); G.day = 2; SH.step(8);
-      return G.mapId + ' ' + m.entities.filter((e) => e && e.kind === 'npc' && !e.hidden).map((e) => e.sprite + '/' + e.id + '@' + e.x.toFixed(1) + ',' + e.y.toFixed(1)).join('  '); }, [map, +h]);
+    const [map, h, day] = pr.split('@');
+    const r = await ev(([map, h, day]) => { const m = G.maps[map]; G.day = day || 2; SH.at(map, m.spawn.x, m.spawn.y, 0, h / 24); G.day = day || 2; SH.step(8);
+      return G.mapId + ' ' + m.entities.filter((e) => e && (e.kind === 'npc' || e._p30 || e._p179) && !e.hidden).map((e) => e.sprite + '/' + (e.id || e._p30 || e._p179) + '@' + e.x.toFixed(1) + ',' + e.y.toFixed(1)).join('  '); }, [map, +h, +day || 0]);
     console.log('PROBE', pr, r);
   }
   if (PROBE.length) { await browser.close(); return; }
@@ -94,5 +96,8 @@ const want = (k) => !ONLY.length || ONLY.includes(k);
   await view('oakhaven', 'oakhaven', 11, 33.2, 36.8, -0.42, 0.03);
   await view('combe', 'p22_combe', 11, 39.6, 29.0, 0.0, 0.02);
   await view('boar', 'tavern', 19, 8.4, 9.9, -0.95, 0.12);
+  await view('mole', 'cantabile_harbour', 11, 68.5, 53.6, Math.PI - 0.12, 0.02);
+  await view('willows', 'whispergrove', 11, 24.0, 37.5, -Math.PI / 2, 0.02);
+  await film('quayfilm', 'cantabile_harbour', 11, 72.5, 53.2, Math.PI - 0.06, 0.0, 48, 0.35);
   await browser.close();
 })();
