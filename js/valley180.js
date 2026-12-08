@@ -686,13 +686,13 @@ const VALLEY180 = (function () {
   const DROP_BOX = { x0: 19.5, x1: 29.5, y0: EDGE - 7, y1: EDGE + 16, z0: -3, z1: 7 };
   function buildDrops() {
     const out = [];
-    const st = 0.34;   // a lattice a third of a cell: a drop in about every other node near the edge
+    const st = 0.62;   // a lattice of about two-thirds of a cell: beads hanging with air between them
     for (let z = DROP_BOX.z0; z < DROP_BOX.z1; z += st * 1.4) for (let y = DROP_BOX.y0; y < DROP_BOX.y1; y += st) for (let x = DROP_BOX.x0; x < DROP_BOX.x1; x += st) {
       const ix = Math.round(x / st), iy = Math.round(y / st), iz = Math.round(z / st);
       const px = x + (hh(ix, iy, iz + 301) - 0.5) * st, py = y + (hh(ix, iy, iz + 303) - 0.5) * st, pz = z + (hh(ix, iy, iz + 305) - 0.5) * st * 1.4;
       const e = edgeY(px, pz), into = py - e;
       // the fringe: sparse up to six cells out, then the curtain itself
-      const keep = into >= 0 ? 0.55 : smooth(-6, 0, into) * 0.42;
+      const keep = into >= 0 ? 0.5 : smooth(-7, 0, into) * 0.4;
       if (hh(ix, iy, iz + 307) > keep) continue;
       if (pz < DECK + 0.02 && Math.abs(px - XV) < 1.95) continue;                      // nothing stands inside the deck
       if (px > CAR.x - 0.52 && px < CAR.x + 0.52 && py > CAR.y0 - 0.05 && py < CAR.y1 + 0.05 && pz < 2.5) continue;   // nor inside the car
@@ -792,7 +792,7 @@ const VALLEY180 = (function () {
   function meetDrops(dt) {
     if (!DROPS) buildDrops();
     const c = Engine.cam; if (c.y < DROP_BOX.y0 - 1 || c.x < DROP_BOX.x0 || c.x > DROP_BOX.x1) return;
-    const feet = G.player.feet || 0, r2 = 0.3 * 0.3;
+    const feet = G.player.feet || 0, r2 = 0.42 * 0.42;
     let n = 0;
     for (let i = 0; i < DROPS.length; i += 4) {
       const dx = DROPS[i] - c.x, dy = DROPS[i + 1] - c.y; if (dx * dx + dy * dy > r2) continue;
@@ -1337,9 +1337,11 @@ void main() {
 
   // ================================================================ the 3D view: the standing rain and what moves (order 36)
   // A curtain with edges: a band of still drops astride the viaduct, clear air either side. Far off it is a veil of
-  // silver-grey hung in sheets that stand in the world (so it keeps still as you move); nearer, the sheets carry rows of
-  // beads; near to, each drop is its own short bead (a point drawn as a vertical bead, placed in the vertex shader on a
-  // world-fixed lattice round you: nothing per drop on the CPU). By day silver, at dusk the sunset's colours, faint by night.
+  // silver-grey hung in sheets that stand in the world (so it keeps still as you move), fading out near you so the near
+  // air is clear; near to, each drop is its own glass bead (a point drawn as a bead with a dark rim and a bright highlight,
+  // placed in the vertex shader on a world-fixed lattice round you: nothing per drop on the CPU), large near you, smaller
+  // and fainter with distance, then haze. They hang: no drift ("standing still", Book Three 49). By day silver, at dusk the
+  // sunset's colours, faint by night.
   const RAIN_GLSL = `
 float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float n21(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
@@ -1369,32 +1371,48 @@ void main() {
   if (dens < 0.01) discard;
   vec3 vd = vPos - uEye.xyz; float dist = length(vd); vd /= dist;
   vec3 nrm = vK < 0.5 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0);
-  float facing = abs(dot(vd, nrm)), fade = smoothstep(0.1, 0.5, facing);
+  // a sheet seen edge-on, or standing close beside you, would draw a bright seam: those fade out
+  float facing = abs(dot(vd, nrm)), fade = smoothstep(0.15, 0.55, facing) * smoothstep(4.0, 14.0, abs(dot(vPos - uEye.xyz, nrm)));
   float z = vPos.z / uRight.w;
   vec2 q = vK < 0.5 ? vec2(vPos.y, vPos.z) : vec2(vPos.x, vPos.z);
-  // the veil: even, with faint strings of drops running down it
-  float strings = 0.75 + 0.5 * n21(vec2(q.x * 2.6 + vK * 9.0, q.y * 0.09));
-  float veil = uP180Rain.w * dens * fade * (0.8 + 0.4 * n21(vec2(q.x * 0.05, z * 0.015)));
-  // the beads, in rows: a regular lattice a little jittered; each a short upright bead
-  vec2 g = vec2(q.x / 0.12, q.y / 0.26), gi = floor(g), gf = fract(g);
-  float px = max(fwidth(g.x), fwidth(g.y));
-  float nearK = 1.0 - smoothstep(0.22, 0.5, px);
-  vec2 at = vec2(0.5 + (h21(gi + vK * 7.0) - 0.5) * 0.3, 0.5 + (h21(gi + 3.3 + vK) - 0.5) * 0.3);
-  vec2 dq = (gf - at) / vec2(0.16 + px, 0.4 + px);
-  float bead = h21(gi + 9.1 + vK * 3.0) < 0.42 ? smoothstep(1.0, 0.45, length(dq)) : 0.0;
-  float hl = smoothstep(0.55, 0.0, length(dq - vec2(-0.25, -0.35)));
-  bead *= nearK * dens * smoothstep(0.35, 0.75, facing);
+  // the veil: soft, with broad faint strings of drops running down it; clear in the near air (the beads round you are
+  // drawn one by one), thickening into a silver haze with distance
+  float strings = 0.8 + 0.4 * n21(vec2(q.x * 0.55 + vK * 9.0, q.y * 0.05));
+  float nearClear = smoothstep(6.0, 40.0, dist);
+  // near the band, looking down its length, every far cross-sheet lines up behind the next and they would stack into a
+  // shaft of light: there the cross-sheets thin out deeper into the band, past its face (from the rim road and the Combe
+  // they stay whole)
+  if (vK > 0.5) nearClear *= mix(smoothstep(110.0, 25.0, vPos.y - uP180Edge.x), 1.0, max(smoothstep(uP180Edge.x - 60.0, uP180Edge.x - 120.0, uEye.y), smoothstep(30.0, 60.0, abs(uEye.x - 0.5 * (uP180Edge.z + uP180Edge.w)))));
+  float veil = uP180Rain.w * dens * fade * nearClear * (0.8 + 0.4 * n21(vec2(q.x * 0.05, z * 0.015)));
   vec3 dc = vPos - uP180Car.xyz; dc.y *= 0.45; float warm = uP180Car.w * exp(-dot(dc, dc) / 7.0);
-  float a = veil * strings * (1.0 + warm * 1.2) + bead * 0.5;
-  vec3 col = uP180Rain.rgb * strings + bead * (uP180Rain.rgb * 0.4 + uP180Sun * (0.4 + 0.9 * hl)) + warm * vec3(1.0, 0.72, 0.38) * (0.35 + bead * 0.5);
+  float a = veil * strings * (1.0 + warm * 1.2) * (vK > 0.5 ? 1.5 : 1.0);   // the cross-sheets carry the face as you come down the deck
+  vec3 col = uP180Rain.rgb * (0.95 + 0.2 * smoothstep(30.0, 160.0, dist)) * strings + warm * vec3(1.0, 0.72, 0.38) * 0.35;
   float fg = clamp(dist * uFog.w, 0.0, 1.0); col = mix(col, uFogPx.rgb, fg * fg * 0.7);
   oColor = vec4(col, clamp(a, 0.0, 0.92)); oAux = vec4(0.0);
 }`;
+  // a glass bead on a point sprite: nearly clear in the middle, a dark rim, a bright highlight up and to the left and a
+  // little caustic opposite; small on screen it is only a soft dot
+  const GLASS_GLSL = `
+vec4 p180Glass(vec2 q, vec3 tint, vec3 sun, float px) {
+  float r = length(q * vec2(1.0, 0.9));
+  float body = 1.0 - smoothstep(0.86, 1.0, r);
+  float rim = smoothstep(0.7, 0.92, r) * body;
+  float hl = smoothstep(0.26, 0.0, length(q - vec2(-0.3, -0.38)));
+  float ca = smoothstep(0.4, 0.0, length(q - vec2(0.12, 0.5)));
+  float big = smoothstep(2.5, 7.0, px);
+  // the world turned upside down inside it: the sky's light low in the bead, the ground's dark high
+  float inv = clamp(q.y * 0.5 + 0.5, 0.0, 1.0);
+  vec3 inside = mix(tint * 0.38, tint * 1.25 + sun * 0.18, smoothstep(0.2, 0.85, inv));
+  vec3 c = mix(inside, tint * 0.2, rim * 0.8) + sun * (hl * 1.7 + ca * 0.55);
+  c = mix(tint * 1.05, c, big);
+  float a = mix(0.55 * body, 0.55 * body + 0.25 * rim + 0.9 * hl + 0.25 * ca, big);
+  return vec4(c, clamp(a, 0.0, 1.0));
+}`;
   // the near drops, each its own bead, on a lattice round the camera (no buffer: the vertex id is the drop)
-  const BN = { x: 44, y: 44, z: 16, sx: 0.34, sz: 0.6 };
+  const BN = { x: 40, y: 40, z: 14, sx: 0.9, sz: 0.9 };   // 22,400 lattice nodes over 36 cells, a bead in about two of five
   const VS_B = RAIN_GLSL + `
 uniform vec4 uP180Edge; uniform vec4 uP180Cam; uniform vec4 uP180Box; uniform vec4 uP180Box2; uniform vec4 uP180Car;
-out float vA; out float vS; out float vW;
+out float vA; out float vS; out float vW; out float vF;
 uint p180hu(ivec3 c) { uint h = uint(c.x) * 374761393u + uint(c.y) * 668265263u + uint(c.z) * 1442695041u; h = (h ^ (h >> 13u)) * 1274126177u; h ^= h >> 16u; return h; }
 float p180hf(ivec3 c, int s) { return float(p180hu(c + ivec3(s * 17, s * 31, s * 7)) & 0xffffffu) / 16777216.0; }
 void main() {
@@ -1403,7 +1421,7 @@ void main() {
   ivec3 c = o + ivec3(id % NX, (id / NX) % NY, id / (NX * NY));
   vec3 p = (vec3(c) + vec3(0.5 + (p180hf(c, 1) - 0.5) * 0.3, 0.5 + (p180hf(c, 2) - 0.5) * 0.3, 0.5 + (p180hf(c, 3) - 0.5) * 0.5)) * vec3(${BN.sx}, ${BN.sx}, ${BN.sz});
   vec3 gp = vec3(p.xy, p.z * uRight.w);
-  bool keep = p180hf(c, 4) < 0.6 && p180Band(gp, uP180Edge) > 0.0;
+  bool keep = p180hf(c, 4) < 0.42 && p180Band(gp, uP180Edge) > 0.0;
   if (abs(p.x - 24.5) < 1.95 && p.z < 0.02) keep = false;                                                   // the deck
   if (p.x > uP180Car.x / 1.0 - 0.6 && p.x < uP180Car.x + 0.6 && abs(p.y - uP180Box2.x) < uP180Box2.y && p.z < 2.4) keep = false;   // the car
   if (p.x > uP180Box.x && p.x < uP180Box.y && p.y > uP180Box.z && p.y < uP180Box.w && p.z > uP180Box2.z && p.z < uP180Box2.w) keep = false;   // the fringe: drops of their own
@@ -1411,34 +1429,42 @@ void main() {
   float d = length(gp - uEye.xyz);
   vA = keep ? smoothstep(${(BN.x * BN.sx * 0.5).toFixed(2)}, ${(BN.x * BN.sx * 0.3).toFixed(2)}, length(p.xy - uP180Cam.xy)) : 0.0;
   vW = p180hf(c, 5);
-  float s = 0.05 * 242.42 * uUp.w / max(0.05, cp.w); vS = s;
-  vA *= smoothstep(0.35, 0.9, cp.w);
-  gl_Position = vA > 0.0 ? cp : vec4(2.0, 2.0, 2.0, 1.0);
-  gl_PointSize = clamp(s, 1.5, 7.0 * uUp.w);
+  float s = (0.075 + 0.04 * p180hf(c, 6)) * 242.42 * uUp.w / max(0.05, cp.w); vS = s / uUp.w;
+  vA *= smoothstep(0.5, 1.3, cp.w) * mix(0.35, 1.0, smoothstep(1.5, 5.0, s / uUp.w));
+  vF = clamp(d * uFog.w, 0.0, 1.0);
+  gl_Position = vA > 0.01 ? cp : vec4(2.0, 2.0, 2.0, 1.0);
+  gl_PointSize = clamp(s, 1.0, 16.0 * uUp.w);
 }`;
-  const FS_B = `
-in float vA; in float vS; in float vW;
+  const FS_B = GLASS_GLSL + `
+in float vA; in float vS; in float vW; in float vF;
 uniform vec4 uP180Rain; uniform vec3 uP180Sun;
 layout(location=0) out vec4 oColor; layout(location=1) out vec4 oAux;
 void main() {
-  vec2 q = gl_PointCoord * 2.0 - 1.0; vec2 e = q * vec2(3.2, 1.0); float r = dot(e, e); if (r > 1.0 || vA <= 0.0) discard;
-  float hl = smoothstep(0.5, 0.0, length(q - vec2(-0.08, -0.45)));
-  vec3 c = uP180Rain.rgb * (0.55 + 0.3 * vW) + uP180Sun * (0.25 + 1.2 * hl);
-  oColor = vec4(c, vA * (0.5 + 0.35 * smoothstep(1.0, 0.3, r))); oAux = vec4(0.0);
+  vec2 q = gl_PointCoord * 2.0 - 1.0; if (dot(q, q) > 1.0 || vA <= 0.0) discard;
+  vec4 g = p180Glass(q, uP180Rain.rgb * (0.85 + 0.3 * vW), uP180Sun, vS);
+  g.rgb = mix(g.rgb, uFogPx.rgb, vF * vF * 0.8);
+  oColor = vec4(g.rgb, g.a * vA); oAux = vec4(0.0);
 }`;
-  // what moves, and the fringe drops (uBead: drawn as beads, or as round puffs)
+  // what moves, and the fringe drops (a negative size: drawn as glass beads; else round puffs)
   const VS_P = `
 layout(location=0) in vec4 aP;     // x, y, z (game units), size (GL units)
 layout(location=1) in vec4 aC;     // rgb, alpha
 out vec4 vC; out float vS;
-void main() { vec3 p = vec3(aP.xy, aP.z * uRight.w); vec4 cp = uViewProj * vec4(p, 1.0); gl_Position = cp; float d = max(0.05, cp.w); float s = aP.w * 242.42 * uUp.w / d; vS = s; gl_PointSize = clamp(s, 1.0, (aP.w < 0.06 ? 7.0 : 40.0) * uUp.w); vC = aC; vC.a *= aP.w < 0.06 ? smoothstep(0.6, 1.6, s) * smoothstep(0.35, 0.9, cp.w) * smoothstep(16.0, 8.0, cp.w) : clamp(s, 0.25, 1.0); }`;
-  const FS_P = `
-in vec4 vC; in float vS;
-uniform float uP180Bead; uniform vec3 uP180Sun;
+out float vB;
+void main() {
+  vec3 p = vec3(aP.xy, aP.z * uRight.w); vec4 cp = uViewProj * vec4(p, 1.0); gl_Position = cp; float d = max(0.05, cp.w);
+  bool bead = aP.w < 0.0; float w = abs(aP.w); float s = w * 242.42 * uUp.w / d; vS = bead ? s / uUp.w : s; vB = bead ? 1.0 : 0.0; vC = aC;
+  gl_PointSize = clamp(s, 1.0, (bead ? 16.0 : w < 0.06 ? 7.0 : 40.0) * uUp.w);
+  if (bead) vC.a *= smoothstep(0.5, 1.3, cp.w) * smoothstep(18.0, 10.0, cp.w) * mix(0.35, 1.0, smoothstep(1.5, 5.0, s / uUp.w));
+  else vC.a *= w < 0.06 ? smoothstep(0.6, 1.6, s) * smoothstep(0.35, 0.9, cp.w) : clamp(s, 0.25, 1.0);
+}`;
+  const FS_P = GLASS_GLSL + `
+in vec4 vC; in float vS; in float vB;
+uniform vec3 uP180Sun;
 layout(location=0) out vec4 oColor; layout(location=1) out vec4 oAux;
 void main() {
   vec2 q = gl_PointCoord * 2.0 - 1.0;
-  if (uP180Bead > 0.5) { vec2 e = q * vec2(3.2, 1.0); float r = dot(e, e); if (r > 1.0) discard; float hl = smoothstep(0.5, 0.0, length(q - vec2(-0.08, -0.45))); oColor = vec4(vC.rgb + uP180Sun * hl * 1.2, vC.a); oAux = vec4(0.0); return; }
+  if (vB > 0.5) { if (dot(q, q) > 1.0) discard; vec4 g = p180Glass(q, vC.rgb, uP180Sun, vS); oColor = vec4(g.rgb, g.a * vC.a); oAux = vec4(0.0); return; }
   float r = dot(q, q); if (r > 1.0) discard; float k = vS > 2.5 ? smoothstep(1.0, 0.2, r) : 1.0; oColor = vec4(vC.rgb, vC.a * k); oAux = vec4(0.0);
 }`;
   const GC = { cprog: null, pprog: null, bprog: null, bvao: null, cvao: null, cvbo: null, cn: 0, pvao: null, pvbo: null, dvbo: null, dvao: null, dn: 0, U: {}, lvao: null, lvbo: null, ms: 0 };
@@ -1510,19 +1536,17 @@ void main() {
       }
       // the fringe's drops (they burst when you walk into them): beads too
       R3D.use(GC.pprog); common(GC.pprog);
-      const uBead = uni(gl, GC.pprog, 'uP180Bead');
       if (fxOn()) {
         if (!DROPS) buildDrops();
         const night = 1 - L.day;
         if (dropsDirty || Math.abs((GC.dropNight || 0) - night) > 0.1 || GC.dropT !== L.tint.join()) {
           GC.dropNight = night; GC.dropT = L.tint.join();
           const n = DROPS.length / 4, a = new Float32Array(n * 8); let w = 0;
-          for (let i = 0; i < DROPS.length; i += 4) { if (R.burst.has(i)) continue; const v = 0.55 + DROPS[i + 3] * 0.3, dcx = DROPS[i] - CAR.x, dcy = (DROPS[i + 1] - (CAR.y0 + CAR.y1) / 2) * 0.45, dcz = (DROPS[i + 2] - 1.4) * ZK, wm = carW * Math.exp(-(dcx * dcx + dcy * dcy + dcz * dcz) / 4); a.set([DROPS[i], DROPS[i + 1], DROPS[i + 2], 0.05, L.tint[0] * v + wm * 0.45, L.tint[1] * v + wm * 0.25, L.tint[2] * v, 0.75], w); w += 8; }
+          for (let i = 0; i < DROPS.length; i += 4) { if (R.burst.has(i)) continue; const v = 0.55 + DROPS[i + 3] * 0.3, dcx = DROPS[i] - CAR.x, dcy = (DROPS[i + 1] - (CAR.y0 + CAR.y1) / 2) * 0.45, dcz = (DROPS[i + 2] - 1.4) * ZK, wm = carW * Math.exp(-(dcx * dcx + dcy * dcy + dcz * dcz) / 4); a.set([DROPS[i], DROPS[i + 1], DROPS[i + 2], -(0.075 + 0.04 * DROPS[i + 3]), L.tint[0] * v + wm * 0.45, L.tint[1] * v + wm * 0.25, L.tint[2] * v, 1], w); w += 8; }
           gl.bindBuffer(gl.ARRAY_BUFFER, GC.dvbo); gl.bufferData(gl.ARRAY_BUFFER, a.subarray(0, w), gl.STATIC_DRAW); GC.dn = w / 8; dropsDirty = false;
         }
-        if (Math.abs(c.x - XV) < 40 && Math.abs(c.y - EDGE) < 60 && GC.dn) { gl.uniform1f(uBead, 1); gl.bindVertexArray(GC.dvao); gl.drawArrays(gl.POINTS, 0, GC.dn); }
+        if (Math.abs(c.x - XV) < 40 && Math.abs(c.y - EDGE) < 60 && GC.dn) { gl.bindVertexArray(GC.dvao); gl.drawArrays(gl.POINTS, 0, GC.dn); }
       }
-      gl.uniform1f(uBead, 0);
       // what moves: streaks of burst drops, the stone and its line of white, its dust, holes, the spark on the head-wall
       const P = [], Ls = [];
       const pt = (x, y, z, s, r, g, b, a) => P.push(x, y, z, s, r, g, b, a);

@@ -110,9 +110,10 @@ So the extra is registered with `EXTRAS17` (id `valley`, tag "An extra · Harves
 - The yard's pump, handcart and stacked sleepers.
 
 **Pass `valley180-rain` (order 36).**
-- The curtain: world-fixed sheets in a shader, across and along the band. Each drop is a short vertical bead in rows on a fixed lattice (hashed, so the drops keep still and part as you move), and the sheets fade out at the band's ragged sides. Far off they add up to a veil; near to they read as beads.
+- The curtain: world-fixed sheets in a shader, across and along the band, fading out at its ragged sides. Far off they add up to a veil. Near you they are clear: they thicken from about 6 cells out into a soft silver haze with distance. Down the band's length the cross-sheets thin out past its first 25 to 110 cells, so they do not stack into a shaft of light; from the rim road and the Combe they stay whole.
 - The beads catch the light: silver by day, the sunset's colours at dusk, faint by night (`rainLight`).
-- The nearest drops are point beads drawn by a shader round you (no buffers), fading out close to the eye and with distance. The train shows through them, softened.
+- Inside the band, each drop is a glass bead ("a curtain of glass beads", l.49): round, nearly clear, with the world upside down inside it (dark above, the sky's light below), a dark rim, a bright highlight up and to the left and a small caustic opposite. They are point sprites on a world-fixed lattice round you (0.9 cells apart, a bead at about two nodes in five; nothing per drop on the CPU). Near you they are large, up to 16 px; with distance they get smaller and fainter, then haze. They hang still, with no drift. You see the car, the hills and the sky clearly through them.
+- The fringe beads at the edge, which burst when you walk into them, use the same glass and are as sparse (a lattice of 0.62 cells). You walk among them up to the stop at the curtain's face.
 - The car's lamps light the drops around it, more at night.
 - The nearest drops one by one; burst drops running away; the stone, its line of dust, the white line through the rain, the holes; the spire-root's spark.
 - The painted panorama ridges are off for this map (its own walls are the horizon).
@@ -151,7 +152,8 @@ The canon lines are kept word for word; the arrival is in the book's own second 
 | `180-deck.jpg` | The trackbed toward the car and the rain at dusk. |
 | `180-rain-close.jpg` | At the rain's edge beside the car: passengers in their hats, lamps, beads hanging in rows, lit by them. |
 | `180-train-rain.jpg` | The train through the rain by day, softened by the beads. |
-| `180-train-rain-dusk.jpg` | The same at dusk. |
+| `180-in-band-day.jpg` | Among the beads at the curtain's face, looking along the car, by day. |
+| `180-in-band-dusk.jpg` | The same at dusk. |
 | `180-night.jpg` | The car at night. |
 | `180-river.jpg` | Over the parapet, the still silver river with its ripples. |
 | `180-notice.jpg` | The notice on the gate. |
@@ -169,7 +171,7 @@ The canon lines are kept word for word; the arrival is in the book's own second 
 | 3D mesh at the first frame | 619,150 triangles (623,572 vertices), built in 1,429 ms | 68,110 triangles, built in 509 ms |
 | 3D mesh after the lazy build | (none) | 100,574 triangles (124,210 vertices), built in 356 ms, after the first frame |
 | Starting the extra to the first frame | 3,906 ms, of which the first frame was 2,812 ms | 2,447 ms, of which the first frame was 1,399 ms |
-| Frame from the Combe / on the deck / at the rain's edge | 8.5 / 10.7 / 10.5 ms | 2.9 / 6.3 / 4.1 ms |
+| Frame from the Combe / on the deck / at the rain's edge | 8.5 / 10.7 / 10.5 ms | 2.9 / 6.3 / 4.1 ms; with the glass beads (`?v=3`) 3.5 / 4.7 / 4.0 ms, against 5.8 / 5.8 / 4.5 ms for `?v=2` measured in the same run |
 
   How: the map's relief is kept only near the walk (above); coarser rings and skirts; trees capped at 720 with five-sided crowns; vertices shared; the rain's near beads are shader points, not buffers; the far parts are built after the first frame. The arches were already one merged mesh. The test holds the full mesh at 60,000 to 150,000 triangles.
 - **Per frame:** the game's whole update with the Valley running took 0.76 ms in the test. The module's own work per frame is the walk check, any stones and dust, and the burst drops. The car mesh, the sheets and the near drops are static buffers, so there is nothing per entity per frame.
