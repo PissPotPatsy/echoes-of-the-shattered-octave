@@ -22,7 +22,7 @@ const OUT = process.argv[2], SPEC = JSON.parse(fs.readFileSync(process.argv[3], 
   await page.evaluate(() => {
     window.requestAnimationFrame = () => 0;
     closeModal(); hide('#event'); G.state = 'play';
-    PRESETS.apply('cinematic'); GFX.body21 = false;
+    PRESETS.apply('cinematic'); GFX.body21 = false; if (G.player) { G.player.weapons = ['hands']; G.player.weapon = 0; } if (!window.__hud) { drawHUD = function () {}; }
     R3D.setMode('on', { noSave: true });
     const pin = (fn) => { const rn = Math.random; let sd = 11; Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647; try { return fn(); } finally { Math.random = rn; } };
     window.SH = {
@@ -43,7 +43,7 @@ const OUT = process.argv[2], SPEC = JSON.parse(fs.readFileSync(process.argv[3], 
       step(n) { for (let i = 0; i < n; i++) { const t = G.tod; G.state = 'play'; G.keys = {}; pin(() => update(0.05)); G.tod = t; } },
     };
   });
-  const canvasBox = async () => page.evaluate(() => { const c = [...document.querySelectorAll('canvas')].filter((x) => x.offsetWidth > 300).sort((a, b) => b.offsetWidth * b.offsetHeight - a.offsetWidth * a.offsetHeight)[0]; const r = c.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; });
+  const canvasBox = async () => page.evaluate(() => { const c = [...document.querySelectorAll('canvas')].filter((x) => x.offsetWidth > 300).sort((a, b) => b.offsetWidth * b.offsetHeight - a.offsetWidth * a.offsetHeight)[0]; const r = c.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: Math.round(r.height * (window.__hud ? 1 : 0.75)) }; });
   const ev = (fn, arg) => page.evaluate(fn, arg);
   for (const s of SPEC) {
     const t0 = Date.now();

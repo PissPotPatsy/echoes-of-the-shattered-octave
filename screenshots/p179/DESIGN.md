@@ -19,9 +19,9 @@ Scale: **one unit = six feet** (a person is one unit tall; the engine's eye is a
 
 The city is a circle about **1,800 feet** in radius [PROPOSED: "a great organ the size of a town", B4 P2:3110], centred on the Choir-Hall. North is up (−y).
 
-### 2a. The west road (map `p179_road`, 360 × 64)
+### 2a. The west road (map `p179_road`, 270 × 64)
 - The road comes east over a low crest and runs down across the low land to the gate. At its west end, by the road, **the waymark, two miles out** (B4 P2:3116, 3204). The first sight of the city is from beside it.
-- [PROPOSED, for play] The road is drawn **shortened**: the city stands about three-quarters of a mile beyond the waymark, not two miles, so that the walk takes a minute and a half and not forty. The waymark still says two miles. If the owner prefers it true to scale, the city is the same, only farther (about 14 px tall from the stone instead of 40).
+- [PROPOSED, for play] The road is drawn **shortened**: the city wall stands about a third of a mile beyond the waymark (the Choir-Hall about two-thirds), not two miles, so that the walk takes a minute and a half and not forty. The waymark still says two miles. If the owner prefers it true to scale, the city is the same, only farther (about 14 px tall from the stone instead of 40).
 - Fields of the low land either side, a few thorn trees, carts on the road (stage 2). The wind from the Woods behind you (B3 P2:507).
 - The whole city is drawn from the road at its place, in 3D and in the classic view (§3).
 
@@ -100,3 +100,10 @@ Canon gives only the name: Book One MS 2345, Ignatius: "The High Patriarch would
 - The extra and its art run only inside the extra's own session; Book One never sees them.
 - GFX flag `organum179` (Options, "The Organum's pipes in 3D"): off, the 3D pass and the classic hook draw nothing extra (the cells alone). Original and Low: the classic hook draws flat-shaded pipes without bands, the far city thinner.
 - Nothing saved but the extra's own small flags (stage 2).
+
+## 8. Stage 1 as built (8 Dec 2026)
+
+- `js/organum179.js`: the plan (1,458 pipes in all, 258 of them on the walkable map; 920 buildings), the three maps, the R3D pass (instanced cylinders, facades, roofs, wall ring and gate arch, the Choir-Hall drum, the mast and the cutter, the grey sky on grey days, height haze), the Chapel (inside map, sixteen painted lights, the coloured light pass with pools and shafts, Use under the glass reads the panel), and the classic-view hook (analytic cylinders, about 3 ms for 900 pipes in view at 640 px: over the 1 ms aim, classic only; to be cut in stage 2).
+- The extra is registered (`organum`) and starts on the west road; the road's east end walks into the city, the city's west edge back to the road; the Chapel's door in and out.
+- Pictures: `p179-*.jpg` here (Cinematic, 3D on; `p179-classic-square.jpg` the classic view), `p179-walk-gate-to-square.gif`, `p179-chapel-light-moving.gif` (9h to 16h, clear). Taken with `shoot.js`.
+- Not yet: the people and the clerk's day, the sound, the Options switch row, the French, the test, the record (stage 2).
