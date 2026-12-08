@@ -21,7 +21,7 @@
 
 ## Still open (all red before Phase 162)
 
-- **`deep16`:** "the recorded music is ducked to 0.45 under water only". Red on the code before Phase 162, every run. Not investigated today.
+- ~~**`deep16`**~~ **green since Phase 175:** the ducking worked all along. The test looked for its own wrapper on the music request, and the Canopy's music (Phase 146) wraps that request again on top and passes every call through. The test now asks for music under water and reads the volume that reaches the player (`Audio_.music.wantVolume`, a read-only getter added in `js/audio.js`).
 - **`portraits`:** "pick never mutates G.flags or DLG". Red before Phase 162, and intermittent. `PORTRAITS.pick` and `FACES124.portrait` were read and are pure, nothing writes to the flags during the loop (checked with a proxy), and three later runs found no change. The cause is not found.
 - **`sync19`:** in co-op, the guest receives 396 entities of the host's 404. The host has eight decorations the guest lacks (five reeds, a sign, a milestone `p84_mile`). Red before Phase 162 in a different form.
 
