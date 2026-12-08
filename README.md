@@ -108,6 +108,15 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 |---|---|
 | ![The Malting's clerks at their desks](screenshots/p161/161-malting.jpg) | ![A Wethercombe cottage's stack](screenshots/p161/161-combe.jpg) |
 
+**Ceilings to the house, windows to the day, and Book Two's rooms (Phase 162, 8 December 2026).** Every room now has a house behind it, and the house decides its ceiling. A two-storey house in Oakhaven keeps its flat beams. The Hollow's back-to-back rows and Wethercombe's flint cottages are open to the thatch, with crooked poles in the poorest. The Greenhall rises to its carved trusses, and the tithe barn to its king-posts. The chapel has a ribbed vault, the Governor's house coved plaster with a rose, and the Coast's rooms are cut into the rock. The *Kestrel* has a ship's deck overhead.
+
+Windows sit in the outside walls, as many and as fine as the people could pay for: a shuttered cloth hole, small leads, diamond panes with curtains, round scuttles. The daylight comes in through them by the hour. In Port Cantabile, the Harbour's hands sit at the office's long table, the chandler has his customers and his helm in the window, and Marrin Tace keeps her table laid for one beside her second chair. Hesper's children sit down to supper on Driftwood Cay.
+
+| | |
+|---|---|
+| ![Hesper's children at supper under the driftwood roof](screenshots/p162/162-p150_orphans-18_4.jpg) | ![The Kestrel below-decks](screenshots/p162/162-p16k_kestrel_below-12.jpg) |
+| ![A Wethercombe cottage's window at noon](screenshots/p162/162-p151_cot_cob-12-window.jpg) | ![The Greenhall, open to its carved trusses](screenshots/p162/162-greenhall-11.jpg) |
+
 **The optimisation of 8 December 2026.** Three costs measured and removed, each giving the same answers as before:
 - a look for a body under the crosshair no longer asks about every tuft of grass, which was the largest cost of Wethercombe's world step;
 - the 3D view's sprite chooser is no longer timed with two clock reads per sprite per frame;

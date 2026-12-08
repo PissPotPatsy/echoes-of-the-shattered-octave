@@ -49,6 +49,8 @@ const LIVED160 = (() => {
   const hash = (a, b, c) => { let h = Math.imul((a | 0) + 0x9e37, 374761393) ^ Math.imul((b | 0) + 0x7f4a, 668265263) ^ Math.imul((c | 0) + 0x1b87, 2147483647); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   const hashStr = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
   const hasG = () => typeof G !== 'undefined' && G && G.flags;
+  // Phase 162's seams (js/rooms162.js): ceilings to the house, windows to the day
+  const HOOKS = { hand: null, structure: null, ceiling: null, dress: null, undress: null, tick: null, sky: null };
   const Q = () => (typeof PEOPLE148 !== 'undefined' ? PEOPLE148 : null);
 
   if (typeof GFX !== 'undefined') {
@@ -492,6 +494,7 @@ const LIVED160 = (() => {
       for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { const c = m.get(x, y); if (c && (c.door || c.portal)) m.ceilH[y * m.w + x] = 1.06; }
       if (!m.ceilEdgeTex) { const w = m.get(0, 1) || m.get(1, 0); m.ceilEdgeTex = (w && w.tex) || 't_wood'; }
     }
+    if (HOOKS.structure) try { HOOKS.structure(m, R); } catch (e) { warnOnce('structure hook', e); }
     if (R.floor) m.floor = R.floor;
     for (const [x0, y0, x1, y1, top] of (R.lower || [])) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       const c = m.get(x, y); if (!c || c.door || c.portal) continue;
@@ -551,7 +554,7 @@ const LIVED160 = (() => {
       } else if (t === 'barrel') p = { t: 'barrel', x: e.x, y: e.y };
       else if (t === 'hearth') {
         const oven = /oven/i.test(String(e.label || ''));
-        p = onWall(m, e.x, e.y, 0.17, { t: 'hearth', oven, lit: e.sprite !== 'p31_coldhearth', dusty: e.sprite === 'p31_coldhearth', kettle: (R.kind === 'home' || e.sprite === 'p31_coldhearth') && !oven, mantel: R.kind === 'home' ? ['jar', 'candle', 'cup'] : R.kind === 'inn' ? ['mug', 'jar', 'mug'] : null });
+        p = onWall(m, e.x, e.y, 0.17, { t: 'hearth', oven, lit: e.sprite !== 'p31_coldhearth' || !!R.stoveLit, dusty: e.sprite === 'p31_coldhearth' && !R.stoveLit, kettle: (R.kind === 'home' || e.sprite === 'p31_coldhearth') && !oven, mantel: R.kind === 'home' ? ['jar', 'candle', 'cup'] : R.kind === 'inn' ? ['mug', 'jar', 'mug'] : null });
         p.top = m.ceilAt ? m.ceilAt(p.x | 0, p.y | 0) : 1; p.wall = nearestWall(m, e.x, e.y);
       }
       else if (t === 'lamp') { if (!R.beam) continue; p = { t: 'hush', x: e.x, y: e.y, beam: true }; }
@@ -701,7 +704,7 @@ const LIVED160 = (() => {
       const D = F.pieces.find((q) => q.t === 'desk'); if (D) out.push({ t: 'item', k: 'ledger', x: D.x, y: D.y, z: 0.42, f: Math.PI / 2 });
     } else if (id === 'p146_hut') {
       const T = F.tables[0]; if (T) out.push({ t: 'item', k: 'papers', x: T.x + 0.2, y: T.y, z: 0.42 }, { t: 'item', k: 'cup', x: T.x - 0.25, y: T.y + 0.1, z: 0.42 });
-    } else if (R && R.household) {
+    } else if (R && R.household && !R.own) {
       // a Wethercombe house: the bowls set out, the basin and its knife
       for (const T of F.tables) out.push({ t: 'item', k: 'jar', x: T.x, y: T.y, z: 0.42 });
       const sp = m.spawn; out.push({ t: 'basin', x: sp.x + (freeAt(m, sp.x + 0.9, sp.y) ? 0.7 : -0.7), y: sp.y + (freeAt(m, sp.x, sp.y + 0.9) ? 0.6 : -0.6), label: TX.basinCombe });
@@ -711,11 +714,13 @@ const LIVED160 = (() => {
       const sp = m.spawn; for (let i = 0; i < 2; i++) { const x = 1.5 + (m.w - 3) * (0.25 + 0.5 * i), y = 1.6 + (i ? 0.3 : 0); if (freeAt(m, x, y)) out.push({ t: 'herbs', x, y, beam: true }); }
       void sp;
     }
+    if (HOOKS.hand) try { HOOKS.hand(m, out, F); } catch (e) { warnOnce('hand hook', e); }
     return out;
   }
 
   // ---------------------------------------------------------------- the ceiling: beams, joists, rafters, posts
   function ceilingPieces(m, R, M) {
+    if (R.shape && HOOKS.ceiling) { try { const b = HOOKS.ceiling(m, R, M); if (b) return b; } catch (e) { warnOnce('ceiling hook', e); } }
     if (!R.beam) return;
     const W = m.w, H = m.h, zc = (x, y) => (m.ceilAt ? m.ceilAt(x | 0, y | 0) : (m.ceilZ || 1));
     // the room's open extent
@@ -800,13 +805,15 @@ const LIVED160 = (() => {
     // the felt tables keep their tankards between drinkers; every house table its candle
     for (const T of F.tables) if (R.kind === 'home' && !R.household && m.id !== 'p46_house') putItem(M, 'candle', T.x + 0.3, T.y + 0.1, 0.42, 0, 0);
     // three years of dust: every colour greyed toward the dust's (light, fire and glass left as they are)
-    if (R.kind === 'still') for (let i = 0; i < M.a.length; i += 12) { const mt = M.a[i + 9]; if (mt === 3 || mt === 8) continue; for (let k = 6; k < 9; k++) M.a[i + k] = M.a[i + k] * 0.62 + 0.2; }
+    if (HOOKS.dress) try { HOOKS.dress(m, R, M, all, things); } catch (e) { warnOnce('dress hook', e); }
+    if (R.kind === 'still') for (let i = 0; i < M.a.length; i += 12) { const mt = M.a[i + 9]; if (mt === 3 || mt === 8 || mt >= 9) continue; for (let k = 6; k < 9; k++) M.a[i + k] = M.a[i + k] * 0.62 + 0.2; }
     const L = { stat: M.f32(), seats: sat.seats, pieces: all, things, beams, sleepers: F.pieces.filter((p) => p.t === 'bed'), ver: (dress.ver = (dress.ver || 0) + 1), dynKey: '', dyn: new Float32Array(0) };
     m._l160 = L;
     return L;
   }
   function undress(m) {
     if (!m) return;
+    if (HOOKS.undress) try { HOOKS.undress(m); } catch (e) { warnOnce('undress hook', e); }
     if (m._l160) { for (const e of m._l160.things) { const i = m.entities.indexOf(e); if (i >= 0) m.entities.splice(i, 1); } }
     for (let i = m.entities.length - 1; i >= 0; i--) if (m.entities[i] && m.entities[i]._l160) m.entities.splice(i, 1);
     delete m._l160; if (PEOPLE.map === m) PEOPLE.reset();
@@ -923,7 +930,7 @@ const LIVED160 = (() => {
   // Whisper-Grove's rooms belong to Part Three: the Malting's clerks until the alarm or the press is taken
   const partThree = () => { try { const f = G.flags; return !!f.part3 && !f.part4; } catch (e) { return false; } };
   const maltingGone = () => { try { return typeof PEOPLE156 !== 'undefined' && PEOPLE156.MALTING_GONE(); } catch (e) { return false; } };
-  const peopled = (id) => (ROOMS[id] && ROOMS[id].grove ? partThree() && !(id === 'malting' && maltingGone()) : OAK_ROOMS.has(id) ? !oakGone() : reachTime());
+  const peopled = (id) => (ROOMS[id] && ROOMS[id].own ? true : ROOMS[id] && ROOMS[id].grove ? partThree() && !(id === 'malting' && maltingGone()) : OAK_ROOMS.has(id) ? !oakGone() : reachTime());
 
   const hourNow = () => (hasG() && Number.isFinite(+G.tod) ? +G.tod * 24 : 12);
   const clockNow = () => (hasG() ? (+G.day || 0) * 24 + hourNow() : hourNow());
@@ -934,7 +941,7 @@ const LIVED160 = (() => {
   function placesFor(m, L) {
     const R = ROOMS[m.id], list = [];
     if (!R) return list;
-    const base = R.household ? ROLES.household : ROLES[m.id];
+    const base = ROLES[m.id] || (R.household ? ROLES.household : null);
     if (!base) return list;
     if (base.stand) { base.stand.forEach(([x, y, f], i) => list.push({ i, x, y, f, role: base, stand: true })); return list; }
     if (base.chairs) { L.pieces.filter((p) => p.t === 'chair').forEach((p, i) => { if (i % 3 === 1) list.push({ i, x: p.x, y: p.y, f: p.f, z: 0.25, role: base }); }); return list; }
@@ -1151,6 +1158,7 @@ void main() {
 }`;
   const FS = `
 in vec3 vPos; in vec3 vNrm; in vec3 vCol; flat in float vMat; in vec2 vUV;
+uniform vec3 uL160Sky;
 layout(location=0) out vec4 oColor; layout(location=1) out vec4 oAux;
 float l160h(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float l160n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(l160h(i), l160h(i + vec2(1.0, 0.0)), f.x), mix(l160h(i + vec2(0.0, 1.0)), l160h(i + vec2(1.0, 1.0)), f.x), f.y); }
@@ -1163,6 +1171,12 @@ void main() {
   else if (m == 6) a *= 0.84 + 0.22 * l160n(q * 9.0);
   else if (m == 7) a *= 0.94 + 0.08 * l160h(q * 61.0);
   else if (m == 3) em = 1.0;
+  else if (m >= 9 && m <= 11) {   // Phase 162: window glass, lit by the sky outside (9 square leads, 10 diamond quarrels, 11 horn or oiled cloth)
+    em = 1.0; vec2 g = m == 10 ? vec2(vUV.x + vUV.y, vUV.x - vUV.y) * 7.0 : vUV * vec2(6.0, 5.0);
+    float lead = m == 11 ? 0.0 : step(0.88, max(fract(g.x), fract(g.y)));
+    float mott = m == 11 ? 0.75 + 0.25 * l160n(q * 13.0) : 0.92 + 0.08 * l160h(floor(g));
+    a = mix(vCol * uL160Sky * mott * 1.3, vec3(0.16, 0.15, 0.14), lead);
+  }
   else if (m == 8) { em = 1.0; float fl = 0.72 + 0.3 * sin(uEye.w * 9.0 + vPos.x * 23.0 + vPos.y * 17.0) * sin(uEye.w * 5.3 + vPos.z * 40.0); a *= floor(fl * 6.0) / 6.0 + 0.1; }
   vec3 n = normalize(vNrm);
   R3DSurf s; s.albedo = a; s.pos = vPos; s.nrm = n; s.side = abs(n.x) > 0.5 ? 0.82 : (n.z < -0.5 ? 0.7 : 1.0); s.mat = 4.0; s.emissive = em; s.fi = 1.0; s.ladd = vec3(0.0); s.kind = 0;
@@ -1199,6 +1213,7 @@ void main() {
       gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
       gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
       R3D.use(GLS.prog);
+      { if (GLS.uSky === undefined) GLS.uSky = gl.getUniformLocation(GLS.prog.p, 'uL160Sky'); const k = HOOKS.sky ? HOOKS.sky() : [0.7, 0.75, 0.8]; if (GLS.uSky) gl.uniform3f(GLS.uSky, k[0], k[1], k[2]); }
       for (let k = 0; k < 2; k++) if (GLS.n[k]) { gl.bindVertexArray(GLS.vao[k]); gl.drawArrays(gl.TRIANGLES, 0, GLS.n[k]); }
       gl.bindVertexArray(null);
       GLS.ms = now() - t0;
@@ -1226,7 +1241,8 @@ void main() {
   const SUPERSEDED = { malting: ['p156_clerk'], tavern: ['p157_drinker'], greenhall: ['p159_petitioner'], surgery: ['p159_patient'], p22_bellwether: ['p150_drover'], p29_chandler: ['p159_customer'] };
   function supersede(m) {
     const ids = SUPERSEDED[m.id]; if (!ids || !on()) return;
-    for (let i = m.entities.length - 1; i >= 0; i--) { const e = m.entities[i]; if (e && e.kind === 'npc' && e.transient && e._p148 && !e._l160p && ids.includes(e.id)) m.entities.splice(i, 1); }
+    const hit = (e) => ids.some((k) => (typeof k === 'string' ? k === e.id : k.id === e.id && e.x >= k.area[0] && e.y >= k.area[1] && e.x <= k.area[2] && e.y <= k.area[3]));
+    for (let i = m.entities.length - 1; i >= 0; i--) { const e = m.entities[i]; if (e && e.kind === 'npc' && e.transient && e._p148 && !e._l160p && hit(e)) m.entities.splice(i, 1); }
   }
 
   // ---------------------------------------------------------------- the chimneys outside, over the hearths inside
@@ -1351,7 +1367,7 @@ void main() {
     }
     if (typeof update === 'function') {
       const _u = update;
-      update = function (dt) { const r = _u.apply(this, arguments); try { tick(dt); } catch (e) { warnOnce('tick', e); } return r; };
+      update = function (dt) { const r = _u.apply(this, arguments); try { tick(dt); } catch (e) { warnOnce('tick', e); } try { if (HOOKS.tick) HOOKS.tick(dt); } catch (e) { warnOnce('tick hook', e); } return r; };
     }
     if (typeof R3D !== 'undefined' && R3D.addPass) {
       try { R3D.addPass(pass); } catch (e) { warnOnce('pass', e); }
@@ -1385,6 +1401,7 @@ void main() {
   }
   wire();
 
-  return { chimneySpots, placeChimneys, combeStacks, combeSmoke, TX, TEXTS, ROOMS, ROLES, C, on, structure, restore, dress, undress, refresh, seatedSprite, seatedFrom, pathTo, placesFor, taken, PEOPLE, PIECE, GLS, pass, tick, dynMesh, peopled, Mesh, DRAW };
+  const U = { freeAt, walkFree, hash, hashStr, mul, onWall, nearestWall, run, P2, putItem: (M, k, x, y, z, a, b) => putItem(M, k, x, y, z, a, b), groundAt };
+  return { HOOKS, U, CONVERT, SUPERSEDED, chimneySpots, placeChimneys, combeStacks, combeSmoke, TX, TEXTS, ROOMS, ROLES, C, on, structure, restore, dress, undress, refresh, seatedSprite, seatedFrom, pathTo, placesFor, taken, PEOPLE, PIECE, GLS, pass, tick, dynMesh, peopled, Mesh, DRAW };
 })();
 if (typeof window !== 'undefined') window.LIVED160 = LIVED160;
