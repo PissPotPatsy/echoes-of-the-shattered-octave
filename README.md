@@ -95,6 +95,13 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Battery Six](screenshots/p147/147-battery.jpg) | ![The stair door at Tower Six](screenshots/p147/147-stairface.jpg) |
 | ![One-Sixty-Two's footlocker](screenshots/p147/147-halls.jpg) | ![The Sermon of the Chaplain](screenshots/p147/147-sermon.jpg) |
 
+**The peopled places, part one (Phase 148, 7 December 2026).** The owner's rule: no place looks or feels empty unless the books say so. Null-Watch now has the crowd Book Three gives it, "on every wall-walk and tower and stair", in pairs, in their lead-plated coats, every one of them talking: pairs walking every stretch of the wall-walk, gunners at the manned batteries, people on both stairs, in the main street, the yards and the lanes, and more in the Talking Halls at the mess tables and the issue-hatch. Talk to one and you hear what they are saying to the one beside them; they do not stop for you. Redoubt Zero's yard and its two taverns are full, and one of the drinkers sits with Forty-Four. Options, "Peopled places", turns them off.
+
+| | |
+|---|---|
+| ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
+| ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
+
 **The Willow Walks and the Plaza of the Willows (Phase 146c, 7 December 2026).** East of the Court, a marble causeway half under water runs through the Long Colonnade, past a drowned house where the looters keep a tally (NOT AGAIN, in another hand) and a salvage crew who do not speak; at night a voice from the north says names. It ends in **the Plaza of the Willows**, sunken white marble a foot under water, where the four Hollows of Book Four stand at their places among twenty more, and through the arch the Plaza of the Fountains, not entered. Sable has a new subject: count three loops for her census, standing still and quiet by each.
 
 | | |
