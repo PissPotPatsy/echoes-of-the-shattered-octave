@@ -555,7 +555,7 @@ Gate: the owner signs off.
 - [ ] **Performance check** on a low-end laptop and a phone.
 - [ ] **Saves:** saves from earlier builds still load. **Checked 8 Dec for the lived-in rooms** (Phase 167: `test/saves167.test.js`; the four Phase 123 saves load and every room can be walked into from them; a save made in a room keeps the room's own things at their own places). Saves older than Phase 123 have no fixture yet.
 - [ ] **Store copy written only from verified features,** with screenshots taken from the real build.
-- [ ] **Credits and licences re-checked:** CREDITS.md and ASSETS.md.
+- [ ] **Credits and licences re-checked:** CREDITS.md and ASSETS.md. **Re-checked 8 Dec** (Phase 169; record `story/Game Layer/Phase 169 - Credits and licences re-checked (record).md`; the voices suite green again): every shipped image, icon and capture folder now has a row (`img/bestiary20a`, `img/canopy146`, the rest of `img/painted`, the app icons, `artifacts/`), the counts are brought up to date, and what the repository cannot show is marked unverified. Still the owner's to confirm: the origin of `img/` and `js/assets.js`, and the original ten music cues' licence.
 
 ### R8 — The Library of the Reach
 Gate: books reviewed against canon and against each other; library tests green; screenshots of each library.

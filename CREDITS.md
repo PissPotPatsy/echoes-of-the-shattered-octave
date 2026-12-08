@@ -17,6 +17,8 @@ All four are bundled in `fonts/` (Latin subsets cut with the `@fontsource` packa
 
 Ten cues in `music/`: `coda.mp3`, `combat.mp3`, `dungeon.mp3`, `ending.mp3`, `greening.mp3`, `grove.mp3`, `tavern.mp3`, `title.mp3`, `town.mp3`, `wild.mp3`. The README describes them as an original orchestral score and `js/audio.js` as General MIDI orchestra cues. Composer, rendering tool, soundfont and licence are **unverified**.
 
+`music/canopy.mp3` and `music/undercanopy.mp3` are the Weeping Canopy's two cues (Phase 146): original pieces written as Python scores in `tools/music/pieces/canopy.py` and `undercanopy.py`, rendered by `tools/music/render_cues146.py` with FluidSynth and the FluidR3 GM soundfont.
+
 `music/opening.mp3` is the opening cinematic's score (Phase 24): an original piece written as a Python score in `tools/music/pieces/opening.py`, cut to the sequence's shots and spoken lines, and rendered by `tools/music/render_opening.py` the same way as the Extended score below (FluidSynth, the FluidR3 GM soundfont, pedalboard, pyloudnorm, ffmpeg; 112 kbps). It quotes the main theme's tune.
 
 The **Extended score** (Options > Graphics & access > Score: Extended) adds 22 composed recordings in `music/extended/`: seven area pieces (Oakhaven, Whisper-Grove, Deep Woods, Quarry, Root-vault, Catacombs, Mausoleum of Chords), nine boss themes and six main-theme stages. Phase 8 (MUSIC team) wrote them as Python scores with the helper library in `tools/music/` (melody, harmony, orchestration and dynamics are the repository's own work), rendered them through **FluidSynth** with the **FluidR3 GM** soundfont (Frank Wen; **MIT** licence as packaged for Debian/Ubuntu as `fluid-soundfont-gm`), and finished them with `pedalboard` (reverb by a synthetic hall impulse response, gentle compression), `pyloudnorm` (about -17.5 LUFS, like the ten cues) and `ffmpeg` (MP3, stereo, 96 or 112 kbps). The compositions are original to this project; no sample, loop or melody was taken from elsewhere. The game's `js/score.js` falls back to its procedural stand-in pieces if a recording is missing.
@@ -27,7 +29,11 @@ Every sound effect is generated live with WebAudio in `js/audio.js`; no sample f
 
 ## Art
 
-- `img/`: 39 images (title, ending, four maps, six creation faces, dialogue portraits). How they were made is **unverified**.
+- `img/`: 65 images at the top (title, ending, four maps, six creation faces, dialogue portraits, and the faces of their own of Phases 124c to 124g). How they were made is **unverified**.
+- `img/painted/`: area cards, death and ending screens and logbook sketches (27). Five area cards are Canva AI generations on the owner's account (Oct 2026); the rest were generated locally with DreamShaper 8 LCM by `tools/art/paint.py` (CreativeML OpenRAIL-M).
+- `img/bestiary20a/` (12) and `img/canopy146/` (6): rendered by the game's own tools from its own art (Phases 20 and 146).
+- `assets/icons/` and `desktop/build/` icons: drawn by `tools/pwa/icons.js` from the game's own sigil.
+- `voices/`: about 9,100 recorded lines, neural text-to-speech rendered offline (Kokoro-82M through kokoro-onnx; see ASSETS.md, "Recorded voice lines").
 - `js/assets.js`: embedded wall and floor textures, sprites and first-person weapon art. Origin **unverified**.
 - Procedural stand-ins, drawn by the game's own code with no files: carved frames and brass corners, item icons and paper doll, mood portraits, logbook sketches, area cards, death and ending pictures, directional enemy views, flinches and poses, sky, weather, light, doors, gates, fire and smoke, small creatures. Each awaits painted art. The module list is in `ASSETS.md`.
 - `img/painted20/`: Phase 20b's painted pieces (a barrel, an open barrel, a barrel on its side, a crate, two carts, two broken statues and a fallen stone head, bones, three grass tufts, two reeds, three wall notices, two Synod notices, a moss patch) were generated with Canva's AI image generator on the owner's account (October 2026) on a flat magenta ground and keyed, cut and scaled to the stand-ins' sizes by `tools/art/painted20/key.py`; the sources are in `tools/art/painted20/src/`. Per Canva's terms for AI-generated content. The painted ground, house fronts, stone courses and the re-coloured trees of `js/painted20.js` are the game's own code, painted at load from the embedded tiles' and sprites' own tones.
@@ -47,7 +53,7 @@ Every sound effect is generated live with WebAudio in `js/audio.js`; no sample f
 ## Contributors
 
 - Project owner: the GitHub account in the README's Pages link, `pisspotpatsy`. Design, story and direction are the project's own; the repository cannot verify more than that.
-- Code, from git history at the time of the audit: 93 commits authored as "Claude", 1 as "Codebuff". Commit trailers name Claude Opus 5.5 (74), Claude Sonnet 5.5 (6) and Codebuff (1) as co-authors. The game was built with AI assistance.
+- Code, from git history at the re-check of 8 Dec 2026: 1523 commits, 1058 of them authored as "Claude"; the rest by the owner's own accounts and two bots (Codebuff, freebuff-web). Commit trailers name Claude models (Opus 5, 5.5; Sonnet 5.5; Fable 5, 5.1, 5.2) and Codebuff as co-authors. (The first audit, Phase 7, counted 93 and 1.)
 
 ## Keeping this current
 
