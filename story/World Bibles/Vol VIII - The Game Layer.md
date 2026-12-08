@@ -2533,6 +2533,16 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 178: the scriptorium roofless, and Tobit Dree's house (built, 8 Dec)
+Record: `story/Game Layer/Phase 178 - The scriptorium roofless, and Tobit Dree's house (record).md`.
+- **Canon:** the Veil-house "stood with no roof on it and eleven hundred years of records rotting in its cellars" (Book One MS ~5680); Sable: "Fourteen desks. Mine was by the second window." (MS 4135). Tobit Dree's porch and "Do not ask about the drawer" (Phase 16); Vol II's bribable lockkeeper.
+- **Ruled:** roofless, with fourteen desks; Tobit's house to go into at night.
+- **[PROPOSED]:**
+  - the broken rafters, leaves and wet;
+  - the shelves under canvas;
+  - the cold stoves;
+  - Tobit's hours (in at 18:30), his house, its furniture, the green lantern, and the news he sells inside.
+
 #### Phase 177: the graveyard (built, 8 Dec)
 Record: `story/Game Layer/Phase 177 - The graveyard (record).md`.
 - **Canon:** the salt on the paths, "salt lay in white drifts along the paths" (MS 3418); the paupers' corner (MS 3418); the burnt earth under the eleven (MS 849). The book hints that the churchyard lies to the north (MS 3612).
