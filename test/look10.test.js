@@ -328,7 +328,7 @@ const HELPERS = () => {
       for (; swings < 40 && !kinds().includes('crack'); swings++) { G.attack.t = 0; G.song.t = 0; attack('swing'); render(); }
       Math.random = rr; G.player.weapons = w0; G.player.weapon = wi;
       o.mace = { swings, kinds: kinds() };
-      o.flagsSame = Object.keys(G.flags).filter(k => /look|l10|p10l|mark|shadow/i.test(k)).length === 0;
+      o.flagsSame = Object.keys(G.flags).filter(k => /look|l10|p10l|mark|shadow/i.test(k) && k !== 'p146_mark').length === 0;   // (p146_mark is the Willow Walks' chalk mark, Phase 146c: a story flag, not a fight mark)
       for (const e of [hound, golem, leg, g2, t1, t2, t3, ...ghosts]) { const i = G.ents.indexOf(e); if (i >= 0) G.ents.splice(i, 1); }
       return o;
     });

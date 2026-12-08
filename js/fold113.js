@@ -390,6 +390,8 @@ const FOLD113 = (function () {
     return { d, sx, sy, H, zE };
   }
   const ringOrder = (r) => { const n = Math.max(1, Math.round(TAU * r / 0.5)), out = []; for (let k = 0; k < n; k++) out.push(k * TAU / n); return out; };
+  const OFFWALK_RE = /p22_ram|_path\b|path$|road|track|cobble|sett|flag|lane|causeway/i;
+  const offWalk = (m, x, y) => { try { if (!m.floorCells || !m.floorTextures) return true; const t = m.floorTextures[m.floorCells[Math.floor(y) * m.w + Math.floor(x)]] || ''; return !OFFWALK_RE.test(t); } catch (e) { return true; } };
   function placeSite(maps, s, mine) {
     const m = maps[s.map]; if (!m || !m.entities) return null;
     const A = s.fig ? aimAt(s.fig, 0, 0) : null;
@@ -404,7 +406,9 @@ const FOLD113 = (function () {
     if (s.kind === 'sparrow') {
       const c = typeof STONES47 !== 'undefined' ? STONES47.RING : { x: 18.5, y: 15.0, r: 5.6 };
       let P = null;
-      for (let r = 7.3; r < 12 && !P; r += 0.4) for (const da of [0, -0.12, 0.12, -0.25, 0.25]) { const q = [c.x + r * Math.cos(A.az + da), c.y + r * Math.sin(A.az + da)]; if (openAt(m, q[0], q[1], 0.6, mine)) { P = q; R.moved = r - 7.3; break; } }
+      // (Phase 153) off the way the ring is walked (js/stones47.js wears it two steps outside the stones)
+      const walkR = c.r + 2.2;
+      for (let r = 7.3; r < 12 && !P; r += 0.4) for (const da of [0, -0.12, 0.12, -0.25, 0.25]) { if (Math.abs(r - walkR) < 1.0) continue; const q = [c.x + r * Math.cos(A.az + da), c.y + r * Math.sin(A.az + da)]; if (openAt(m, q[0], q[1], 0.6, mine)) { P = q; R.moved = r - 7.3; break; } }
       if (!P) return null;
       R.sx = P[0]; R.sy = P[1];
       mk('p113f_sparrow', P[0], P[1], { solid: false, radius: 0.3, scale: 1, label: TX.sparrowStone, use: 'p113f_sight', peg: true, _s: R });
@@ -456,6 +460,8 @@ const FOLD113 = (function () {
       if (!openAt(m, P[0], P[1], 0.7, mine) || !openAt(m, g.sx, g.sy, 0.55, mine)) continue;
       if (!s.blind && (trackDist(m, P[0], P[1]) < 3 || trackDist(m, g.sx, g.sy) < 3)) continue;
       if (Math.abs(m.groundAt(P[0], P[1]) - m.groundAt(g.sx, g.sy)) > 0.6) continue;
+      // (Phase 153) never on a figure cut in the turf (the Chalk Ram) nor on a walked way of any texture
+      if (offWalk(m, P[0], P[1]) === false || offWalk(m, g.sx, g.sy) === false) continue;
       Object.assign(R, { x: P[0], y: P[1], sx: g.sx, sy: g.sy, d: g.d, H: g.H, zE: g.zE, moved: Math.hypot(P[0] - P0[0], P[1] - P0[1]) });
       if (!s.blind && !sightClear(m, R).ok) continue;
       const sprite = s.kind === 'notch' ? 'p113f_notch_' + s.fig : s.cant ? 'p113f_cant' : 'p113f_needle_' + s.fig;

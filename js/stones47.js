@@ -142,10 +142,11 @@ const STONES47 = (function () {
     m.border(woods);
     m.hill(RING.x, RING.y, 9.5, 8.5, 0.32);   // the ring stands on a low rise, the way it reads on the skyline
     m.set(0, 15, DOOR({ tex: 't_hedge', portal: { map: CLEARING, x: GAP[0] - 1.6, y: GAP[1] + 0.5, dir: PI }, label: TX.toClearing }));
-    // the track from the gap to the ring, worn to moss
-    for (let x = 1; x < RING.x - RING.r + 1; x++) { m.setFloor(x, 15, 1); if (x % 3 === 0) m.setFloor(x, 14, 1); }
-    // the ring's floor: worn turf inside, moss at the stones
-    for (let y = 8; y < 23; y++) for (let x = 11; x < 27; x++) { const d = Math.hypot(x + 0.5 - RING.x, y + 0.5 - RING.y); if (Math.abs(d - RING.r) < 0.9) m.setFloor(x, y, 1); }
+    // the track from the gap to the ring, worn to moss, and (Phase 153: the owner, "keep the monoliths and megaliths off
+    // of walkways") the way the ring is walked worn round it two steps outside the stones, never under them
+    const WALK_R = RING.r + 2.2;
+    for (let x = 1; x < Math.floor(RING.x - WALK_R) + 1; x++) { m.setFloor(x, 15, 1); if (x % 3 === 0) m.setFloor(x, 14, 1); }
+    for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) { const d = Math.hypot(x + 0.5 - RING.x, y + 0.5 - RING.y); if (Math.abs(d - WALK_R) < 0.62) m.setFloor(x, y, 1); }
     for (let i = 0; i < 8; i++) {
       const p = stoneAt(i);
       if (i === 7) { m.deco('p47_fallen', p.x, p.y, { solid: false, scale: 1.25, radius: 0.6, label: STONE_NAME[i], use: 'p47_stone', stone: i }); continue; }
