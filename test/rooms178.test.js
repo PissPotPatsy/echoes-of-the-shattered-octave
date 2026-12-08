@@ -40,7 +40,7 @@ check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers a
       const R = ROOMS178;
       // --- the scriptorium on
       let m = go(R.SCR, 12); run(0.5);
-      o.on = { outdoor: !!m.outdoor, ceil: m.ceil, desks: desks(m), win: (m._r162w || []).length, l160: !!m._l160, hearths: m._l160 ? m._l160.pieces.filter((p) => p.t === 'hearth').map((p) => p.lit === false ? 'cold' : 'lit') : null, books: m.entities.filter((e) => e && /book|shelf/.test(e.sprite)).length, third: m.entities.some((e) => e && /third desk/.test(e.label || '')), sable: R.SABLE };
+      o.on = { outdoor: !!m.outdoor, ceil: m.ceil, desks: desks(m), win: (m._r162w || []).length, l160: !!m._l160, hearths: m._l160 ? m._l160.pieces.filter((p) => p.t === 'hearth').map((p) => p.lit === false ? 'cold' : 'lit') : null, books: m.entities.filter((e) => e && /book|shelf/.test(e.sprite)).length, third: m.entities.some((e) => e && /third desk/.test(e.label || '')), sable: R.SABLE, ash: (() => { const a = m._l160.stat, hs = m._l160.pieces.filter((p) => p.t === 'hearth'); let ember = 0; for (let i = 0; i < a.length; i += 12) if (a[i + 9] === 3 && a[i + 6] > 0.7 && hs.some((p) => Math.hypot(a[i] - p.x, a[i + 1] - p.y) < 1.2)) ember++; return hs.length === 2 && ember === 0; })() };
       o.on.named = m.entities.some((e) => e && /Sable/.test(e.label || ''));
       // --- the switch off
       GFX.rooms178 = false; m = go('cooper_house', 12); m = go(R.SCR, 12); run(0.3);
@@ -82,8 +82,9 @@ check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers a
     console.log(JSON.stringify(r, null, 1).slice(0, 3500));
     check(r.on.outdoor && r.on.ceil === 'p178_open' && r.on.l160, 'the scriptorium is roofless: outdoor, no ceiling, the 3D pass on');
     check(r.on.desks === 14, 'fourteen desks (' + r.on.desks + ')');
-    check(r.on.win === 3, 'three windows (' + r.on.win + ')');
+    check(r.on.win === 7, 'narrow windows down both sides: three north, four south (' + r.on.win + ')');
     check(r.on.hearths && r.on.hearths.length >= 2 && r.on.hearths.every((h) => h === 'cold'), 'both stoves cold (' + r.on.hearths + ')');
+    check(r.on.ash, 'the east stove has its ash and no embers glow');
     check(r.on.third && !r.on.named, 'Sable\'s desk marked by its place only, never named');
     check(!r.off.outdoor && r.off.ceil !== 'p178_open' && r.off.desks === 8 , 'the switch off gives the old room: roofed, eight desks (' + JSON.stringify(r.off) + ')');
     check(r.off.hearths && r.off.hearths.some((h) => h === 'lit'), 'switch off: the east stove is lit as before');

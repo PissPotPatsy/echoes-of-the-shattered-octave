@@ -15,9 +15,19 @@ Book One, "Book One - The Silenced Province (full manuscript).md":
 
 Game: `js/flume16.js` line 172, Tobit: "I have a drawer of them. Do not ask about the drawer." Phase 163 record, Stillwater: his house had no room; the owner's choice 3 was "Give Tobit Dree a house to go into at night ... His porch stays his by day." Owner ruling for the scriptorium: roofless, with fourteen desks.
 
+## Correction, 8 Dec 2026 (second pass): the roof came down days ago, not years
+
+Book Four, Part One Ch1-4 (`story/Books/Book Four/Part One Ch1-4.md`), which Phases 166 and 178 had not read for the room:
+- 1240-1242: "a long low building of grey stone, roofless now ... its windows narrow"; "The roof was gone. The *Kestrel* had come down through it in Harvestmonth, holed, when they ran from the Office cutter ... The beams had been rotten for years before that."
+- 1252: "The scriptorium was on the first floor, at the east end ... A long room with narrow windows down both sides and desks under them in two rows, sloped, with ink-wells cut into their tops. A stove at each end ... the third desk from the east end on the north side ... the stove at the east end, which was lit by the duty-scribe at the second bell."
+- 1260-1262: "The beams that had come down when the *Kestrel* came through the roof lay across the desks on the south side, black and soft ... The stoves had not been lit in three years. Somebody had burned something in the east stove, once, long ago, and the ash had lain there in the cold."
+- 1514-1628: she reads the Ledger there "in the roofless scriptorium ... in the snow"; later lights "the first fire in that stove in three years" from "the beams that had come down through the roof".
+
+So the "no roof" of Book One 5680 is the Kestrel's doing, a few days before the game reaches the Mausoleum (Part Four, after the cutter chase). The room now looks like fresh breakage, not years of ruin: the old rafters are black and soft; the roof's boards and slates are still on at both ends; a long torn gash between them lets the sky in; the broken ends are pale where they have just split; scraps of canvas and tarred line hang from them (as from a holed airship); three beams lie across the south row of desks with slates on the lids; no moss, no ivy, no leaf mould, only a few fresh autumn leaves and the rain blowing in. Narrow windows down both sides (three north, four south). Ash in the east stove, both stoves out, the strip of embers the stove draws painted out. The book has snow on all this; the game's own weather decides here, so the room shows rain or sun as the day has it [PROPOSED]. Fourteen desks, Sable's, and the shelves under canvas are unchanged. Changed look-lines (desk, east stove, ledger, pulped sheet) and a new gash line are in `tools/i18n/p178-rooms.tsv`. The 178 text below describes the first pass; this section replaces its look.
+
 ## What was built
 
-**The scriptorium (`lib_scriptorium`).** Outdoor sun, sky and weather overhead (rain falls in), no ceiling, walls to 1.5. Broken rafters, a few whole tie-beams, a fallen beam at the east end, slates, plaster, leaf heaps, ragged wet patches, moss and ivy. Fourteen sloped desks, seven in each of two rows (6 added, 8 converted), each with a stool (upright, tucked, askew or tipped), inkhorns and pulped sheets; one swollen ledger. Both stoves cold. Three windows on the north wall. The shelves from Phase 26 keep working and are covered by oiled canvas. Sable's desk is "by the second window" and is marked only by place: the third desk from the east end, north row (the label says only that someone sat there for years). She is never named.
+**The scriptorium (`lib_scriptorium`).** Outdoor sun, sky and weather overhead (rain falls in), no ceiling, walls to 1.5; the roof look is as the correction above gives it. Fourteen sloped desks, seven in each of two rows (6 added, 8 converted), each with a stool (upright, tucked, askew or tipped), inkhorns and pulped sheets; one swollen ledger. Both stoves cold, ash in the east one. Narrow windows on both long walls. The shelves from Phase 26 keep working and are covered by oiled canvas. Sable's desk is "by the second window" and is marked only by place: the third desk from the east end, north row (the label says only that someone sat there for years). She is never named.
 
 **Tobit Dree's house at Stillwater (`p178_tobit`).** A 10 by 8 room behind the door at (24,7) on `flume_landing`. Bed, stove, table with ledger and candle, clerk's desk with the drawer of keys (look only; it cannot be opened), shelf of ledgers, rack of lock gear, a cask of oil. Lived in through lived160.
 
@@ -34,7 +44,7 @@ Gating: `LIFE155.reachTime()` (before the Greening, the escape, Part 3 and Part 
 
 ## Pictures (all looked at)
 
-`scriptorium-day.jpg`, `scriptorium-rain.jpg`, `scriptorium-dusk.jpg`, `tobit-house-night.jpg`, `tobit-goes-in-at-dusk.gif` (3.1 MB).
+`scriptorium-day.jpg`, `scriptorium-rain.jpg`, `scriptorium-dusk.jpg`, `scriptorium-gash-from-below.jpg`, `scriptorium-east-stove-ash.jpg`, `tobit-house-night.jpg`, `tobit-goes-in-at-dusk.gif` (3.1 MB).
 
 ## [PROPOSED] (the books do not give these)
 

@@ -43,11 +43,12 @@ const ROOMS178 = (function () {
 
   // ---------------------------------------------------------------- the words
   const TX = {
-    desk: S('A sloped desk, the lid warped by the rain. The ink has dried in the well.'),
+    desk: S('A sloped desk, an ink-well cut into its top. The rain has been in; the ink has run down the slope.'),
     third: S('The third desk from the east end, on the north side. Someone sat here for years.'),
-    stoveE: S('The east stove, rusted through and full of rainwater and leaves. Nobody has lit it in years.'),
-    ledger: S('A ledger swollen to twice its thickness with damp. The pages have fused into one block of grey felt.'),
-    sheet: S('A sloped desk, a sheet still pinned to it, gone to pulp.'),
+    stoveE: S('The east stove, cold. Old ash lies in it, from something burned here long ago. The stoves have not been lit in three years.'),
+    ledger: S('A ledger left open on its desk, swollen with the rain that has come in through the roof. The pages are sodden and starting to stick.'),
+    sheet: S('A sloped desk with a sheet still pinned to it, soaked to pulp. A slate has come down on the lid beside it.'),
+    gash: S('A long gash in the roof, torn open from edge to edge. The wood at its edges is pale where it has only just split.'),
     tarp: S('Oiled canvas, nailed along the wall over the shelves and lashed at the corners. Somebody meant these books kept dry.'),
     // Tobit Dree's house
     houseName: S('The Lockkeeper\'s House'),
@@ -69,10 +70,11 @@ const ROOMS178 = (function () {
   const DESK_SPRITE = 'p178_desk', PILE_SPRITE = 'p178_pile';
   const DESK_X = [4.5, 6.0, 7.5, 9.0, 10.5, 12.0, 13.5], DESK_Y = [3.3, 5.6];   // fourteen: seven in each of two rows
   const SABLE = { x: 9.0, y: 3.3 };   // by the second window from the east end (window x 10.5 is the second; the desk nearest it, to the west)
-  const WINDOWS_X = [14.5, 10.5, 4.5];
+  const WINDOWS_X = [14.5, 10.5, 4.5], WINDOWS_S = [12.4, 10.2, 5.6, 3.4];   // (the south wall keeps clear of the door at 8 and the stoves at 2.2 and 14.8)
 
   // a window the book gives (js/rooms162.js reads BOOK per room): only while the phase is on
-  Object.defineProperty(R2.BOOK, SCR, { configurable: true, enumerable: true, get: () => (on() ? { at: WINDOWS_X.map((x) => [x]) } : undefined) });
+  let WPASS = 'n';   // 'narrow windows down both sides' (Book Four, 1240-1262): the north wall first, then the south
+  Object.defineProperty(R2.BOOK, SCR, { configurable: true, enumerable: true, get: () => (on() ? { at: (WPASS === 'n' ? WINDOWS_X : WINDOWS_S).map((x) => [x]) } : undefined) });
   // the room's kind and its cold stoves, by the switch (a roofless ruin is damp, not dusty; nobody has lit the stoves)
   { const R = ROOMS[SCR], kind0 = R.kind;
     Object.defineProperty(R, 'kind', { configurable: true, enumerable: true, get: () => (on() ? 'work' : kind0), set: () => { /* fixed */ } });
@@ -117,14 +119,15 @@ const ROOMS178 = (function () {
     }
   }
 
+  let HOOKS_PREV162 = null, this_ = null;
   // the 3D pass is for rooms: this room is open to the sky and still a room
   { const en = L6.pass && L6.pass.enabled;
     if (en) L6.pass.enabled = function (F) { try { if (F && F.map && F.map._r178 && F.map._l160 && L6.on()) return true; } catch (e) { /* as before */ } return en.apply(this, arguments); };
   }
 
   // ---- the pieces
-  const WET = { wood: [0.27, 0.2, 0.14], lid: [0.31, 0.235, 0.16], stain: [0.15, 0.14, 0.11], horn: [0.22, 0.15, 0.09], ink: [0.04, 0.04, 0.05], pulp: [0.62, 0.6, 0.5], moss: [0.16, 0.27, 0.13], mossD: [0.1, 0.18, 0.1], slate: [0.3, 0.32, 0.34], plaster: [0.55, 0.53, 0.47], rafter: [0.36, 0.29, 0.21], bleach: [0.62, 0.54, 0.4], canvas: [0.3, 0.3, 0.22] };
-  const LEAF = [[0.5, 0.36, 0.18], [0.36, 0.26, 0.14], [0.6, 0.48, 0.26], [0.28, 0.3, 0.14]];
+  const WET = { wood: [0.27, 0.2, 0.14], lid: [0.31, 0.235, 0.16], stain: [0.15, 0.14, 0.11], horn: [0.22, 0.15, 0.09], ink: [0.04, 0.04, 0.05], pulp: [0.62, 0.6, 0.5], slate: [0.3, 0.32, 0.35], slateN: [0.2, 0.22, 0.25], boards: [0.27, 0.21, 0.15], plaster: [0.55, 0.53, 0.47], rafter: [0.2, 0.165, 0.13], bleach: [0.82, 0.72, 0.52], canvas: [0.33, 0.3, 0.2], tar: [0.07, 0.06, 0.05], ash: [0.5, 0.49, 0.47] };
+  const LEAF = [[0.72, 0.4, 0.12], [0.6, 0.24, 0.1], [0.78, 0.6, 0.18], [0.5, 0.3, 0.1]];   // (fresh autumn leaves, not mould)
 
   // a scribe's sloped desk: the lid rises away from the writer (the high edge to the north, to the windows)
   DRAW.sdesk = function (M, p) {
@@ -164,87 +167,105 @@ const ROOMS178 = (function () {
     bx(-0.015, 0.015, -0.085, 0.085, 0, 0.17, mul(WET.wood, 1.1));                     // the seat, standing on its edge
     for (const b of [-0.06, 0.06]) for (const z of [0.03, 0.14]) bx(0.015, 0.25, b - 0.014, b + 0.014, z - 0.014, z + 0.014, mul(WET.wood, 0.9));   // the legs, level
   }
-  // broken rafters, a few beams across, a fallen beam on the floor, slates and plaster, leaves, moss, wet
+  // the roof as the Kestrel left it a few days ago (Book Four, 1240-1262: "The roof was gone. The Kestrel had come down through it
+  // in Harvestmonth ... The beams had been rotten for years before that"; "The beams that had come down ... lay across the desks on
+  // the south side, black and soft"): old black rafters and a few boards and slates at either end, a long torn gash between them,
+  // the broken ends pale where they have only just split, scraps of canvas and tarred line caught on them, and beams down on the south row
   function openAbove(m, M, g) {
     const zp = CEILZ, zt = 2.72, a0 = g.a0, a1 = g.a1, b0 = g.b0, b1 = g.b1, bm = g.bm, seed = U.hashStr(m.id);
     const beam = R2.beam3, P = g.pt;
-    const rise = (b) => zp + 0.06 + (zt - zp - 0.06) * Math.min(1, Math.abs(b - (b < bm ? b0 - 0.25 : b1 + 0.25)) / (bm - b0 + 0.25));
-    // the wall-plates along the tops of the long walls, broken here and there
+    const g0 = a0 + 5.2, g1 = a1 - 4.1;   // the gash: from here to here, along the ridge; its edges slant (torn, not sawn)
+    const edge = (b, k) => (b - bm) * 0.9 + 0.4 * (hash(k, 3, seed) - 0.5);
+    const inGash = (a, b, k) => a > g0 + edge(b, k) && a < g1 + edge(b, k + 7);
+    // the wall-plates along the tops of the long walls, whole but for a break or two where the hull went through
     for (const [yy, s] of [[b0 - 0.4, 0], [b1 + 0.4, 1]]) {
       let a = a0 - 0.2; for (let k = 0; a < a1 + 0.1; k++) {
-        const L = 0.8 + 2.2 * hash(k, s, seed), gap = hash(k, 7 + s, seed) < 0.35 ? 0.5 + 0.9 * hash(k, 9 + s, seed) : 0;
-        if (gap === 0 || hash(k, 11, seed) < 0.6) M.box(a, yy - 0.15, zp, Math.min(a1 + 0.2, a + L), yy + 0.15, zp + 0.12, mul(WET.rafter, 0.95), 0);
-        a += L + gap;
+        const L = 1.2 + 2.2 * hash(k, s, seed), hole = a + L > g0 + 1 && a < g1 - 1 && hash(k, 7 + s, seed) < 0.5;
+        if (!hole) M.box(a, yy - 0.15, zp, Math.min(a1 + 0.2, a + L), yy + 0.15, zp + 0.12, mul(WET.rafter, 0.95), 0);
+        a += L + (hole ? 0.7 : 0);
       }
     }
-    // the rafters, pair by pair, each broken at its own length
+    // the roof's own boards and slates, still on at the two ends (a panel per bay and half-slope), torn edge to the gash
+    for (let a = a0 + 0.3, k = 0; a < a1 - 0.1; a += 0.9, k++) for (const s of [0, 1]) for (const band of [0, 1]) {
+      const bf = s ? b1 + 0.25 : b0 - 0.25, bb0 = bf + (bm - bf) * (band * 0.5), bb1 = bf + (bm - bf) * (band * 0.5 + 0.5);
+      const rz = (bb) => zp + 0.05 + (zt - zp - 0.05) * Math.min(1, Math.abs(bb - bf) / Math.abs(bm - bf));
+      if (inGash(a, (bb0 + bb1) / 2, k + band) || hash(k, 90 + s * 2 + band, seed) < 0.12) continue;
+      const w0 = a - 0.42, w1 = a + 0.42, n = s ? [0, 0.6, 0.8] : [0, -0.6, 0.8];
+      M.quad([w0, bb0, rz(bb0) + 0.045], [w1, bb0, rz(bb0) + 0.045], [w1, bb1, rz(bb1) + 0.045], [w0, bb1, rz(bb1) + 0.045], n, band ? WET.slate : mul(WET.slate, 0.9), 6, [[0, 0], [1.6, 0], [1.6, 1], [0, 1]]);
+      M.quad([w0, bb0, rz(bb0) + 0.03], [w1, bb0, rz(bb0) + 0.03], [w1, bb1, rz(bb1) + 0.03], [w0, bb1, rz(bb1) + 0.03], [0, 0, -1], WET.boards, 0, [[0, 0], [1.6, 0], [1.6, 1], [0, 1]]);
+    }
+    // the rafters: whole beside the gash, and broken at their own lengths within it, pale at the break
+    const scraps = [];
     for (let a = a0 + 0.3, k = 0; a < a1 - 0.1; a += 0.9, k++) {
       for (const s of [0, 1]) {
-        const h = hash(k, 20 + s, seed), keep = a > a1 - 3.2 ? 0.55 + 0.45 * h : h < 0.28 ? 0 : h < 0.7 ? 0.12 + 0.35 * hash(k, 30 + s, seed) : 0.5 + 0.5 * hash(k, 40 + s, seed);
+        const bf = s ? b1 + 0.25 : b0 - 0.25, h = hash(k, 20 + s, seed), within = inGash(a, bf + (bm - bf) * 0.4, k);
+        const keep = !within ? 0.9 + 0.1 * h : h < 0.2 ? 0 : 0.12 + 0.5 * hash(k, 30 + s, seed);
         if (keep < 0.08) continue;
-        const bf = s ? b1 + 0.25 : b0 - 0.25, jit = (hash(k, 50 + s, seed) - 0.5) * 0.08, tip = bf + (bm - bf) * Math.min(1, keep);
+        const jit = (hash(k, 50 + s, seed) - 0.5) * 0.06, tip = bf + (bm - bf) * Math.min(1, keep);
         beam(M, P(a + jit, bf, zp + 0.05), P(a + jit, tip, zp + 0.05 + (zt - zp - 0.05) * Math.min(1, keep)), 0.09, 0.1, mul(WET.rafter, 0.85 + 0.3 * hash(k, 3, seed)), 0);
-        if (keep < 0.95) { const z0 = zp + 0.05 + (zt - zp - 0.05) * keep; beam(M, P(a + jit, tip, z0), P(a + jit + 0.03, tip + (bm - bf) * 0.07, z0 + 0.05), 0.045, 0.05, WET.bleach, 0); }   // the splintered end, pale
+        if (keep < 0.95) {
+          const z0 = zp + 0.05 + (zt - zp - 0.05) * keep;
+          beam(M, P(a + jit, tip, z0), P(a + jit + 0.04, tip + (bm - bf) * 0.07, z0 + 0.06), 0.06, 0.065, WET.bleach, 0);   // the fresh splinters
+          beam(M, P(a + jit - 0.02, tip - (bm - bf) * 0.05, z0 - 0.02), P(a + jit - 0.06, tip + (bm - bf) * 0.1, z0 + 0.03), 0.025, 0.03, WET.bleach, 0);
+          if (hash(k, 33 + s, seed) < 0.45) scraps.push([a + jit, tip, z0, s]);
+        }
       }
     }
-    // the ridge, in three pieces
-    for (const [r0, r1] of [[a1 - 3.6, a1 - 0.3], [a0 + 5.8, a0 + 7.4], [a0 + 0.2, a0 + 1.1]]) beam(M, P(r0, bm, zt - 0.02), P(r1, bm, zt - 0.02), 0.11, 0.11, WET.rafter, 0);
-    // the tie-beams across the room: three whole, the rest stubs from one wall or both
+    // the ridge: whole at the ends, torn out of the gash
+    for (const [r0, r1] of [[a0 + 0.2, g0 + 0.5], [g1 - 0.2, a1 - 0.3], [g0 + 2.4, g0 + 3.5]]) beam(M, P(r0, bm, zt - 0.02), P(r1, bm, zt - 0.02), 0.11, 0.11, WET.rafter, 0);
+    beam(M, P(g0 + 0.5, bm, zt - 0.02), P(g0 + 0.9, bm + 0.05, zt - 0.1), 0.08, 0.08, WET.bleach, 0);
+    // the tie-beams: whole at the ends, broken in the gash
     for (let a = a0 + 0.9, k = 0; a < a1 - 0.5; a += 1.8, k++) {
-      const whole = k === 1 || k === 4 || k === 7, h = hash(k, 60, seed);
-      if (whole) { beam(M, P(a, b0 - 0.3, zp - 0.02), P(a, b1 + 0.3, zp - 0.02), 0.14, 0.16, mul(WET.rafter, 1.05), 0); if (k !== 4) beam(M, P(a, bm - 1.1, zp + 0.55), P(a, bm + 1.1, zp + 0.55), 0.07, 0.08, WET.rafter, 0); continue; }
-      if (h < 0.2) continue;
-      const l0 = 0.5 + 1.4 * hash(k, 61, seed), l1 = h > 0.55 ? 0.4 + 1.2 * hash(k, 62, seed) : 0;
+      const whole = !inGash(a, bm, k) || k === 4, h = hash(k, 60, seed);
+      if (whole) { beam(M, P(a, b0 - 0.3, zp - 0.02), P(a, b1 + 0.3, zp - 0.02), 0.14, 0.16, mul(WET.rafter, 1.05), 0); continue; }
+      if (h < 0.3) continue;
+      const l0 = 0.6 + 1.3 * hash(k, 61, seed);
       beam(M, P(a, b0 - 0.3, zp - 0.02), P(a, b0 - 0.3 + l0, zp - 0.02), 0.14, 0.16, mul(WET.rafter, 1.05), 0);
-      beam(M, P(a, b0 - 0.3 + l0, zp - 0.02), P(a, b0 - 0.3 + l0 + 0.1, zp - 0.05), 0.12, 0.13, WET.bleach, 0);
-      if (l1) { beam(M, P(a, b1 + 0.3, zp - 0.02), P(a, b1 + 0.3 - l1, zp - 0.02), 0.14, 0.16, mul(WET.rafter, 1.05), 0); beam(M, P(a, b1 + 0.3 - l1, zp - 0.02), P(a, b1 + 0.3 - l1 - 0.1, zp - 0.05), 0.12, 0.13, WET.bleach, 0); }
+      beam(M, P(a, b0 - 0.3 + l0, zp - 0.02), P(a, b0 - 0.3 + l0 + 0.12, zp - 0.05), 0.11, 0.12, WET.bleach, 0);
     }
-    // a beam that came down, lying along the east end with one end on the cold stove
-    beam(M, P(a1 - 0.62, b0 + 0.5, 0.11), P(a1 - 0.7, b1 - 1.15, 0.12), 0.17, 0.2, mul(WET.rafter, 1.1), 0);
-    beam(M, P(a1 - 0.7, b1 - 1.15, 0.12), P(a1 - 0.74, b1 - 1.0, 0.13), 0.12, 0.14, WET.bleach, 0);
+    // canvas and tarred line from the airship's hull, caught on the broken ends: a torn skirt hanging and a line trailing
+    scraps.slice(0, 7).forEach(([x, y, z, s], i) => {
+      const L = 0.45 + 0.5 * hash(i, 1, seed), w = 0.2 + 0.2 * hash(i, 2, seed), dy = s ? 0.1 : -0.1;
+      M.quad([x - w, y, z], [x + w, y, z], [x + w * 0.6, y + dy, z - L], [x - w * 0.9, y + dy * 1.3, z - L * 0.8], [0, s ? -1 : 1, 0], i % 3 ? WET.canvas : mul(WET.canvas, 0.8), 1, [[0, 0], [2, 0], [2, 2], [0, 2]]);
+      M.quad([x - w, y, z], [x - w * 0.9, y + dy * 1.3, z - L * 0.8], [x + w * 0.6, y + dy, z - L], [x + w, y, z], [0, s ? 1 : -1, 0], mul(WET.canvas, 0.6), 1, [[0, 0], [1, 0], [1, 1], [0, 1]]);
+      if (i % 2 === 0) M.box(x + w * 0.3 - 0.008, y - 0.008, z - L - 0.5, x + w * 0.3 + 0.008, y + 0.008, z, WET.tar, 1);   // a tarred line
+    });
+    // the beams that came down across the south row of desks (y 5.6, lid about 0.6): black and soft, split pale at the ends
+    [[5.7, 0.25], [9.2, -0.3], [12.7, 0.2]].forEach(([x, sk], i) => {
+      beam(M, P(x, b1 + 0.35, 0.14), P(x + sk, b1 - 2.5, 0.78), 0.17, 0.2, mul(WET.rafter, 0.9), 0);
+      beam(M, P(x + sk, b1 - 2.5, 0.78), P(x + sk + 0.02, b1 - 2.7, 0.8), 0.12, 0.15, WET.bleach, 0);
+      beam(M, P(x + 0.4, b1 + 0.3, 0.1), P(x + 0.55 + sk, b1 - 1.5, 0.64), 0.07, 0.09, mul(WET.rafter, 1.1), 0);   // a rafter lying with it
+    });
   }
-  // slates and plaster, leaves, moss, wet
+  // slates, a few fresh leaves, and the wet where the rain comes through the gash
   function litter(m, M, g, wins) {
     const seed = U.hashStr(m.id) + 5, a0 = g.a0, a1 = g.a1, b0 = g.b0, b1 = g.b1;
-    const free = (x, y) => U.freeAt(m, x, y);
-    // the roof came down in pieces: slates and plaster, most of it under where the rafters are gone
-    for (let i = 0; i < 46; i++) {
-      const x = a0 + 0.4 + (a1 - a0 - 0.8) * hash(i, 1, seed), y = b0 + 0.3 + (b1 - b0 - 0.6) * hash(i, 2, seed);
+    const free = (x, y) => U.freeAt(m, x, y), g0 = a0 + 5.2, g1 = a1 - 4.1;
+    // the slates that came down with the beams: on the floor and on the south row's lids, most of them under the gash
+    for (let i = 0; i < 38; i++) {
+      const x = g0 - 0.5 + (g1 - g0 + 1.2) * hash(i, 1, seed), y = b0 + 0.3 + (b1 - b0 - 0.6) * hash(i, 2, seed);
       if (!free(x, y) || Math.hypot(x - 8, y - 6.8) < 0.7) continue;
-      const w = 0.04 + 0.08 * hash(i, 3, seed), d = 0.03 + 0.06 * hash(i, 4, seed), plaster = hash(i, 5, seed) < 0.35;
-      M.box(x - w, y - d, 0, x + w, y + d, 0.012 + 0.014 * hash(i, 6, seed), plaster ? WET.plaster : WET.slate, 6);
+      const w = 0.05 + 0.08 * hash(i, 3, seed), d = 0.04 + 0.06 * hash(i, 4, seed);
+      M.box(x - w, y - d, 0, x + w, y + d, 0.012 + 0.014 * hash(i, 6, seed), hash(i, 5, seed) < 0.3 ? WET.plaster : WET.slate, 6);
     }
-    // leaves drifted into the corners and under the windows, and blown in at the door
-    const heaps = [[1.5, 1.5, 0.9], [15.4, 1.5, 0.8], [1.5, 6.4, 0.9], [15.4, 6.4, 0.7], [5.6, 6.5, 0.6], [11.2, 6.5, 0.7], [8.4, 6.2, 0.8], [14.6, 4.4, 0.5]];
-    for (const w of wins) heaps.push([w.x + w.nx * 0.7, w.y + w.ny * 0.7, 0.55]);
-    heaps.forEach(([hx, hy, r], j) => {
-      for (let i = 0; i < 30; i++) {
-        const a = hash(i, j, seed + 1) * 6.283, rr = r * Math.sqrt(hash(i, j + 20, seed + 2)), x = hx + Math.cos(a) * rr, y = hy + Math.sin(a) * rr * 0.8;
-        if (!free(x, y)) continue;
-        const w = 0.03 + 0.03 * hash(i, j, seed + 3), z = 0.002 + 0.006 * hash(i, j + 40, seed + 4);
-        M.box(x - w, y - w * 0.7, z, x + w, y + w * 0.7, z + 0.004, LEAF[(i + j) % 4], 1, { bottom: false });
-      }
-    });
-    // wet: darker patches of floor where the rain comes in (ragged, not round)
-    const wet = [[5.2, 4.4, 0.9, 0.6], [11.3, 4.5, 1.1, 0.7], [8.8, 2.2, 0.8, 0.45], [13.2, 5.9, 0.7, 0.45], [3.0, 3.8, 0.6, 0.5]];
+    for (const [sx, sy, sk] of [[6.2, 5.55, 1], [9.5, 5.7, 2], [12.5, 5.5, 3], [10.7, 5.75, 4], [4.4, 5.6, 5]]) M.box(sx - 0.1, sy - 0.07, 0.57 + 0.05 * (sk % 2), sx + 0.1, sy + 0.07, 0.585 + 0.05 * (sk % 2), WET.slate, 6);
+    // a few fresh autumn leaves, blown in with the rain
+    for (let i = 0; i < 26; i++) {
+      const x = g0 - 1 + (g1 - g0 + 2) * hash(i, 11, seed + 1), y = b0 + 0.3 + (b1 - b0 - 0.6) * hash(i, 12, seed + 1);
+      if (!free(x, y)) continue;
+      const w = 0.035 + 0.025 * hash(i, 13, seed + 1);
+      M.box(x - w, y - w * 0.7, 0.003, x + w, y + w * 0.7, 0.007, LEAF[i % 4], 1, { bottom: false });
+    }
+    for (const w of wins) for (let i = 0; i < 5; i++) {   // and a little at the foot of each window
+      const x = w.x + w.nx * (0.35 + 0.4 * hash(i, 14, seed)) + (w.ny ? (hash(i, 15, seed) - 0.5) * 0.8 : 0), y = w.y + w.ny * (0.35 + 0.4 * hash(i, 14, seed)) + (w.nx ? (hash(i, 15, seed) - 0.5) * 0.8 : 0);
+      if (free(x, y)) M.box(x - 0.04, y - 0.03, 0.003, x + 0.04, y + 0.03, 0.007, LEAF[(i + 1) % 4], 1, { bottom: false });
+    }
+    // wet: darker floor under the gash (ragged, not round)
+    const wet = [[7.4, 4.4, 1.0, 0.6], [11.0, 4.5, 1.1, 0.7], [9.0, 2.3, 0.8, 0.45], [10.2, 6.1, 0.8, 0.4]];
     wet.forEach(([x, y, rx, ry], i) => {
       const n = 14, pt = (k) => { const a = k / n * 6.283, r = 0.72 + 0.28 * hash(k % n, i, seed + 9); return [x + Math.cos(a) * rx * r, y + Math.sin(a) * ry * r, 0.0035]; };
       for (let k = 0; k < n; k++) M.quad([x, y, 0.0035], pt(k), pt(k + 1), [x, y, 0.0035], [0, 0, 1], [0.15, 0.18, 0.19], 7, [[0, 0], [1, 0], [1, 1], [0, 1]]);
     });
-    // moss and damp along the foot of the walls
-    for (const [fy, ny] of [[b0, 1], [b1, -1]]) for (let a = a0 + 0.1, k = 0; a < a1 - 0.2; a += 0.35 + 0.5 * hash(k++, 70, seed)) {
-      if (hash(k, 71, seed) < 0.45 || Math.abs(a - 8) < 0.6 && ny < 0) continue;
-      const w = 0.12 + 0.3 * hash(k, 72, seed), h = 0.05 + 0.14 * hash(k, 73, seed);
-      M.box(a, fy + (ny > 0 ? 0.0 : -0.035), 0, a + w, fy + (ny > 0 ? 0.035 : 0.0), h, hash(k, 74, seed) < 0.5 ? WET.moss : WET.mossD, 1);
-    }
-    // ivy over the wall-tops
-    for (const [fy, ny] of [[b0, 1], [b1, -1]]) for (let k = 0; k < 11; k++) {
-      const a = a0 + 0.8 + (a1 - a0 - 1.6) * hash(k, 80 + (ny > 0 ? 0 : 1), seed), len = 0.25 + 0.6 * hash(k, 82, seed);
-      if (wins.some((w) => Math.abs(w.ny) > 0 && Math.abs(w.x - a) < 0.5 && Math.sign(w.ny) === ny)) continue;
-      if (ny < 0 && Math.abs(a - 8.5) < 0.9) continue;
-      M.box(a - 0.012, fy + (ny > 0 ? 0 : -0.03), CEILZ - len, a + 0.012, fy + (ny > 0 ? 0.03 : 0), CEILZ, WET.mossD, 1);
-      for (let j = 0; j < 4; j++) { const z = CEILZ - len * (0.2 + 0.25 * j), s = 0.035 + 0.03 * hash(k, j + 90, seed); M.box(a - s, fy + (ny > 0 ? 0 : -0.04), z, a + s, fy + (ny > 0 ? 0.04 : 0), z + s * 1.4, j % 2 ? WET.moss : [0.2, 0.32, 0.14], 1); }
-    }
   }
   // the canvas over a shelf: from the wall-top, sagging to a lashed edge in front of the shelf's top
   function tarp(M, p) {
@@ -259,10 +280,25 @@ const ROOMS178 = (function () {
     const h0 = pt(-hl, bf, zf), h1 = pt(hl, bf, zf); M.box(Math.min(h0[0], h1[0]) - 0.005, Math.min(h0[1], h1[1]) - 0.005, zf - 0.04, Math.max(h0[0], h1[0]) + 0.005, Math.max(h0[1], h1[1]) + 0.005, zf, mul(col, 0.6), 1);
   }
 
+  // the south wall's windows: a second go at the windows with the north wall's cells marked taken (as the mirrors' are), so the
+  // book's "narrow windows down both sides" are cut and lit by the same code; the two lists are joined for the sun
+  function southWindows(m, R, M, all, things) {
+    const first = m._r162w || [], P14 = typeof PROPS14 !== 'undefined' && PROPS14 && PROPS14.MIRRORS;
+    if (!first.length || !P14) return;
+    let drow = -1; for (let i = 0; i < m.cells.length; i++) { const c = m.cells[i]; if (c && c.portal) drow = (i / m.w) | 0; }
+    if (drow < 0) return;
+    const fake = []; for (let y = 0; y < m.h; y++) if (y !== drow) for (let x = 0; x < m.w; x++) fake.push({ map: SCR, cx: x, cy: y });   // (every wall but the south one, where the door is)
+    for (const q of fake) P14.push(q);
+    let second = [];
+    try { WPASS = 's'; const hold = m._r162w; HOOKS_PREV162.call(this_, m, R, M, all, things); second = m._r162w || []; if (hold && hold !== second) void hold; }
+    finally { WPASS = 'n'; for (const q of fake) { const i = P14.indexOf(q); if (i >= 0) P14.splice(i, 1); } }
+    Object.defineProperty(m, '_r162w', { value: first.concat(second.filter((w) => w.ny < 0)), writable: true, configurable: true, enumerable: false });
+  }
+
   function dressScr(m, R, M, all, things) {
     const g = R2.geom(m); if (!g) return;
     // everything this room has so far is wet: darker and a little cool (glass and fire as they were)
-    for (let i = 0; i < M.a.length; i += 12) { const mt = M.a[i + 9]; if (mt === 3 || mt === 8 || mt >= 9) continue; M.a[i + 6] *= 0.74; M.a[i + 7] *= 0.78; M.a[i + 8] *= 0.76; }
+    for (let i = 0; i < M.a.length; i += 12) { const mt = M.a[i + 9]; if (mt === 3 || mt === 8 || mt >= 9) continue; M.a[i + 6] *= 0.86; M.a[i + 7] *= 0.88; M.a[i + 8] *= 0.86; }
     const wins = m._r162w || [];
     // the fourteen desks
     const desks = m.entities.filter((e) => e && e.kind === 'deco' && (e.sprite === DESK_SPRITE)).sort((a, b) => a.y - b.y || a.x - b.x);
@@ -277,6 +313,9 @@ const ROOMS178 = (function () {
       else if (h < 0.55) tipStool(M, sx + 0.1, e.y + 0.72, 1.2 + 3 * h);
       else if (h < 0.75) DRAW.stool(M, { x: sx - 0.28, y: e.y + 0.7 + 0.2 * h, col: WET.wood });
     });
+    // the strip of embers the stove draws is put out: ash colour, no glow, in both stoves
+    for (const p of all) if (p.t === 'hearth') for (let i = 0; i < M.a.length; i += 12) { if (M.a[i + 9] !== 3 || Math.hypot(M.a[i] - p.x, M.a[i + 1] - p.y) > 1.2 || M.a[i + 6] < 0.7) continue; M.a[i + 6] = WET.ash[0] * 0.8; M.a[i + 7] = WET.ash[1] * 0.8; M.a[i + 8] = WET.ash[2] * 0.8; M.a[i + 9] = 1; }
+    for (const p of all) if (p.t === 'hearth' && p.x > 10) { const [ax, ay] = U.P2(p, 0, -(p.side || 1) * 0.1); M.box(ax - 0.17, ay - 0.1, 0.02, ax + 0.17, ay + 0.1, 0.07, WET.ash, 1); M.box(ax - 0.08, ay - 0.05, 0.07, ax + 0.1, ay + 0.06, 0.1, mul(WET.ash, 0.85), 1); }   // the ash in the east stove
     openAbove(m, M, g);
     litter(m, M, g, wins);
     for (const p of all) if (p.t === 'shelf') tarp(M, p);
@@ -496,9 +535,10 @@ const ROOMS178 = (function () {
       return r;
     };
   }
-  { const ph = HOOKS.dress, pu = HOOKS.undress, pt = HOOKS.tick;
+  { const ph = HOOKS.dress, pu = HOOKS.undress, pt = HOOKS.tick; HOOKS_PREV162 = ph; this_ = null;
     HOOKS.dress = function (m, R, M, all, things) {
       if (ph) ph.apply(this, arguments);
+      try { if (m.id === SCR && m._r178) southWindows(m, R, M, all, things); } catch (e) { warnOnce('south ' + m.id, e); }
       try { if (m.id === SCR && m._r178) dressScr(m, R, M, all, things); else if (m.id === TOB) dressTobit(m, R, M, all); } catch (e) { warnOnce('dress ' + m.id, e); }
     };
     HOOKS.undress = function (m) {
