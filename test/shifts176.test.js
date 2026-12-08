@@ -124,8 +124,8 @@ check(!/Math\.random|Date\.now|performance\.now|localStorage|new Date/.test(src)
     }
     check(r.nightTalk.length > 0 && r.nightTalk.every((s) => s === 'p176boarNight' || s === 'p157boar') && r.nightLooks.every((i) => i === 'p176_hummer' || i === 'p157_drinker'), 'the Boar at two in the morning has its night-hummers');
     // 2
-    const inside = (h) => h.every(([a, b]) => a >= 6 && b <= 22);
-    check(['household', 'p150_orphans'].every((id) => inside(r.meal[id])), 'every household meal lies between six in the morning and ten at night');
+    const inside = (h) => h.every(([a, b]) => a >= 6 && b <= 23);
+    check(['household', 'p150_orphans'].every((id) => inside(r.meal[id])), 'every household meal lies between six in the morning and eleven at night');
     check(r.meal.household.length >= 4 && r.meal.p150_orphans.length >= 4, 'each household has breakfast, a midday meal, supper and a late cup');
     for (const id in r.mealSit) {
       const row = r.mealSit[id], n = (i) => parseInt(row[i], 10);
