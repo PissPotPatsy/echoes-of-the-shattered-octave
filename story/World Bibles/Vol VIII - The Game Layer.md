@@ -2533,6 +2533,12 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 179: the Organum, first version (built, 8 Dec; the look still being worked)
+Record: `story/Game Layer/Phase 179 - The Organum (record).md`. An extra in its own session, Harvestmonth 419; the player is a new clerk on his first day (ruled).
+- **Canon:** see the Phase 171 brief §2. Built from it: the pipes (as ruled 8 Dec: house-high at the edge, great ranks to four hundred feet, six-hundred-foot giants round the Choir-Hall); the keyboard streets; the west gate under a short rank of pipes; Registry Square's four sides; the Arbiterium's mast; Ambrose's stall; the Hall of Carriage's Receiving room, no further; the hour chord; Quist's Rootday address; Hester Vell's tea.
+- **Ruled 8 Dec:** the Chapel of the Organum as the Church's great church, under a roof of stained glass on steel and copper, telling the Church's own story.
+- **[PROPOSED]:** the city's plan and the number of pipes; the Chapel's place, its nave, apse and bronze tuning bar, the sixteen windows' scenes; the clerk's day in order; the people's hours.
+
 #### Phase 178: the scriptorium roofless, and Tobit Dree's house (built, 8 Dec)
 Record: `story/Game Layer/Phase 178 - The scriptorium roofless, and Tobit Dree's house (record).md`.
 - **Canon:** the Veil-house "stood with no roof on it and eleven hundred years of records rotting in its cellars" (Book One MS ~5680); Sable: "Fourteen desks. Mine was by the second window." (MS 4135). Tobit Dree's porch and "Do not ask about the drawer" (Phase 16); Vol II's bribable lockkeeper.
