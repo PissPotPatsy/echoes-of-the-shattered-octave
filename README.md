@@ -102,6 +102,12 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
 | ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
 
+**Interiors at work, Oakhaven (Phase 159, 8 December 2026).** The first part of the interiors work. The Greenhall gets the Synod's and the Consortium's banners, two Legionnaires at its door and petitioners waiting. Tull the baker is at his oven beside his wife, two hands work the tannery's pumps, a patient waits at Rooke's surgery, and a customer is at the chandler's. Orla Hale's and Lyra's houses and the Boar get the things the book gives them. All of it is gone after the Greening.
+
+| | |
+|---|---|
+| ![The Greenhall's door and its Legionnaires](screenshots/p159/159-greenhall2.jpg) | ![The tannery](screenshots/p159/159-tannery.jpg) |
+
 **The story in order (Phase 158, 8 December 2026).** A standing rule from the owner: nobody, no quest and no place turns up before its time in the books. Every place the player can reach at each stage of Book One was checked by day, dusk and night, and `test/order158.test.js` now keeps it that way. Wethercombe's drovers wait outside Oakhaven's locked Hedge gate instead of walking in, the Reach's journeys stop with the Greening, nobody hunts in the dead Spectral Woods, and sea fishing belongs to the Coast.
 
 **A second look at the four towns (Phase 157, 8 December 2026).** The Boar & Dulcimer fills to "a third full" in the evening, as Book One has it, and Oakhaven's lamplighters walk the hush-lamps at dusk. Port Cantabile's Long Mole, Lantern Yard and Salt Stair get the people of Book Two: old men on the Mole, the glass-shot seller, a broadsheet crier, the rope-and-tar seller, and people on the wet flights. Stillwater Landing gets dock hands by day and smugglers by night. Whisper-Grove is left to its Hollows.
