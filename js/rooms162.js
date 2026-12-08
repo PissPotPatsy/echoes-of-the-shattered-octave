@@ -544,6 +544,16 @@ const ROOMS162 = (function () {
     m._r162w = null; m._r162g = null;
   };
 
+  // a save records where things stand: the book's things moved to a window go back to their own places for the snapshot
+  // (js/game.js saves x and y of a map's own entities), and return to the window after it
+  if (typeof snapshotGame === 'function') {
+    const _snap = snapshotGame;
+    snapshotGame = function () {
+      const moved = [];
+      try { if (hasG() && G.maps) for (const id in G.maps) for (const e of (G.maps[id].entities || [])) if (e && e._r162home) { moved.push([e, e.x, e.y, e.yOff]); e.x = e._r162home.x; e.y = e._r162home.y; e.yOff = e._r162home.yOff; } } catch (x) { /* as they stand */ }
+      try { return _snap.apply(this, arguments); } finally { for (const [e, x, y, yo] of moved) { e.x = x; e.y = y; e.yOff = yo; } }
+    };
+  }
   talkWire();
   return { house, HANDS, TX, TEXTS, HOUSE, MEANS, BOOK, geom, profile, chooseWindows, skyNow, dayness, SKY, beam3, paintWindow };
 })();
