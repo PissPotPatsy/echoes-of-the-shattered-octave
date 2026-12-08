@@ -230,7 +230,7 @@ const RIFT100 = (function () {
         [S('Gone to listen')]: S('Over. To listen. Near enough a hundred and eighty since the year of the crack, and every one of them went quiet first. So we talk.'),
         [S('What to talk about')]: S('Nothing that matters. Nobody on the Watch does. That\'s what talk is for. That\'s the whole trick of it. Onions. Days of the week. Counting cable-eyes. My dog.'),
         [S('The dog')]: S('Rufus. I had him as a boy in the Peaks. He\'d lift the latch with his nose and walk the gate back, and then he\'d sit down in the gap and look at you, as if you\'d asked him to.'),
-        [S('The wall stair')]: S('Up to the walk between Five and Six. Keep to the manned batteries till you\'ve got the way of it. Eight\'s hooded this week. From Seven to Nine there\'s nobody but you.'),
+        [S('The wall stair')]: S('Up to the walk between Five and Six. Keep to the manned batteries till you\'ve got the way of it. Eight\'s hooded this week. From Seven to Nine there\'s nobody with a bell near enough to fetch you back.'),
       },
     },
     n19: {
@@ -344,6 +344,7 @@ const RIFT100 = (function () {
 
   // ---------------------------------------------------------------- the pictures (code only, fixed patterns)
   const h2 = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
+  let PAINT = null;
   function art() {
     if (typeof Engine === 'undefined' || !Engine.addSprite || typeof document === 'undefined') return;
     const canvas = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); fn(x, w, h); return x; };
@@ -489,6 +490,7 @@ const RIFT100 = (function () {
       if (o.fn) o.fn(x, cx);
     };
     const T = (name, o, hgt) => add(name, 64, hgt || 160, undefined, (x) => trooper(x, o));
+    PAINT = T;   // Phase 148: the same painter, for the Watch's other troopers (js/people148.js)
     T('p100_tr_a', { num: 57, hair: '#5a4630' }); T('p100_tr_b', { num: 132, skin: '#b0907a', hair: '#1e1a18' }); T('p100_tr_c', { num: 208, hair: '#8a7250', coat: '#666a74' }); T('p100_tr_d', { num: 9, skin: '#d2bca8', hair: '#6a6660', crop: true });
     T('p100_94', { num: 94, hair: '#4a3a28', skin: '#d0b8a0' });
     T('p100_211', { num: 211, hair: '#3a3028', coat: '#70747c', fn: (x, cx) => { px(x, '#70747c', cx - 22, 56, 6, 56); px(x, '#70747c', cx + 16, 56, 6, 56); px(x, '#c8b29c', cx - 22, 112, 9, 9); px(x, '#c8b29c', cx + 15, 112, 9, 9); } });   // big, slow, enormous hands (drawn in the usual frame; made big where he stands)
@@ -1114,7 +1116,7 @@ const RIFT100 = (function () {
   wire();
 
   return { TX, SAY, TEXTS, MAP, HALLS, W, H, HW, HH, P, Q, ROUTES, FLOORS, TOWERS, STAIRS, RC, CX, CY, WH, B, STRAY_DEF, ARMOR_DEFS, SPIKE_DEF, MALLET_DEF, pol, rOf, degOf, plan, build, buildHalls, join, decode, tick, useOwn, sync, murmur, talk, standDown, answer,
-    wallAmbient, wallDay, wallLight, LIGHT, addZone, relieveNow: () => { talkT = 0; quiet = B.QUIET_S + 0.01; }, lamps: () => LAMPS, state: () => ({ quiet, relieved, atParapet, talkT, sClock, sStage }), setQuiet: (v) => { quiet = v; }, setStray: (v) => { sClock = v; }, onLip: (x, y) => onLip(x, y), mannedNear };
+    wallAmbient, wallDay, wallLight, LIGHT, addZone, paintTrooper: (name, o, hgt) => { if (!PAINT) art(); if (PAINT) PAINT(name, o, hgt); return !!(typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[name]); }, relieveNow: () => { talkT = 0; quiet = B.QUIET_S + 0.01; }, lamps: () => LAMPS, state: () => ({ quiet, relieved, atParapet, talkT, sClock, sStage }), setQuiet: (v) => { quiet = v; }, setStray: (v) => { sClock = v; }, onLip: (x, y) => onLip(x, y), mannedNear };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = RIFT100;
 if (typeof window !== 'undefined') window.RIFT100 = RIFT100;
