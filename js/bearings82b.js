@@ -61,6 +61,15 @@ const BEARINGS82B = (function () {
     { id: 'yard', map: 'p61_yard', to: ['whispergrove'], text: S('A painted Office board on a stake. TO THE COURT. QUEUE THIS SIDE.') },
     // the three ways out the brief gave no words for, worded in its pattern from what the books and the brief already say
     // (Greenroot two days; Stillwater down the Flume; Wethercombe down the drove) [PROPOSED, for the owner]
+    // the Weeping Canopy's ways (Phase 146), worded in the Court's marble pattern [PROPOSED, Phase 150]
+    { id: 'court_walks', map: 'whispergrove', to: ['p146_walks'], text: S('A way-post in marble. THE WILLOW WALKS. Under it, smaller: THE PLAZA OF THE WILLOWS.'), extra: true },
+    { id: 'court_canopy', map: 'whispergrove', to: ['p146_under'], text: S('A way-post in marble. UNDER THE CANOPY. Somebody has scratched a small tree under the words.'), extra: true },
+    { id: 'court_cordon', map: 'whispergrove', to: ['p146_cordon'], text: S('A way-post in marble. THE ROAD OUT. Under it, in new Office paint: CORDON. PAPERS READY.'), extra: true },
+    { id: 'walks_court', map: 'p146_walks', to: ['whispergrove'], text: S('A way-post in marble. THE COURT.'), extra: true },
+    { id: 'walks_plaza', map: 'p146_walks', to: ['p146_willows'], text: S('A way-post in marble. THE PLAZA OF THE WILLOWS. The weed has been pulled from it, lately.'), extra: true },
+    { id: 'plaza_walks', map: 'p146_willows', to: ['p146_walks'], text: S('A way-post in marble. THE WILLOW WALKS. Under it, smaller: THE COURT.'), extra: true },
+    { id: 'under_court', map: 'p146_under', to: ['whispergrove'], text: S('A way-post in marble, half under the roots. THE COURT.'), extra: true },
+    { id: 'cordon_court', map: 'p146_cordon', to: ['whispergrove'], text: S('A painted Office board on a stake. TO WHISPER-GROVE. HOLD YOUR PAPERS UP.'), extra: true },
     { id: 'oak_north', map: 'oakhaven', to: ['clearing'], text: S('A finger-post. THE NORTH GATE. Under it, smaller: GREENROOT, two days.'), extra: true },
     { id: 'oak_sluice', map: 'oakhaven', to: ['flume_road'], text: S('A finger-post. THE SLUICE-ARCH. Under it, smaller: STILLWATER LANDING.'), extra: true },
     { id: 'clearing_west', map: 'clearing', to: ['p20_downs'], text: S('A finger-post. THE WATCH DOWNS. Under it, smaller: WETHERCOMBE, down the drove.'), extra: true },

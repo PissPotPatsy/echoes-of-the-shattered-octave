@@ -171,10 +171,6 @@ const PEOPLE148 = (function () {
       S('"—a drover\'s thirst is a long road\'s thirst, Gideon, and the road was long—"'),
       S('"—mutton again. Mutton six ways. I\'ve had five of the ways this week—"'),
     ],
-    farm: [
-      S('"—wipe your feet. Tamar\'s at the fold, and Kit with her, and I\'m the one that does the floor—"'),
-      S('"—the churn wants a slow hand. Hurry it and the butter sulks—"'),
-    ],
     // Driftwood Cay: the orphan-house's children and Hesper's people (Book Two: "Hesper's people take in wreck-orphans")
     cay: [
       S('"—that one\'s my bell. No it isn\'t. Yes it is, it rings lower than yours—"'),
@@ -795,13 +791,6 @@ const PEOPLE148 = (function () {
     void k;
     return K.out.length;
   }
-  function dressFarm(m) {
-    const K = kit(m); const F = (extra) => Object.assign({ id: 'p150_combe', set: 'farm' }, extra || {});
-    K.one(3.2, 3.4, PI, 'p150_farmwife', F());   // Ada Farrant, by the fire
-    K.one(11.0, 6.6, 0, 'p150_farmgirl', F());   // the farm girl at the churn
-    K.one(2.4, 6.8, -PI / 2, 'p150_farmkid2', F({ set: 'combe' }));
-    return K.out.length;
-  }
   function dressFarmCellar(m) {
     const K = kit(m);
     K.one(5.2, 3.0, -PI / 2, 'p150_farmkid', { id: 'p150_combe', set: 'combe' });   // sent down for apples
@@ -835,7 +824,7 @@ const PEOPLE148 = (function () {
     return K.out.length;
   }
 
-  const DRESSERS = { p22_combe: dressCombe, p22_bellwether: dressBellwether, p150_farm: dressFarm, p150_farmcellar: dressFarmCellar,
+  const DRESSERS = { p22_combe: dressCombe, p22_bellwether: dressBellwether, p150_farmcellar: dressFarmCellar,
     cantabile_cay: dressCay, p150_orphans: dressOrphans, p150_orphcellar: dressOrphCellar, p149_home_a: dressHome, p149_hold_a: dressHold, p100_wall: dressWall, p100_halls: dressHalls, p114_redoubt: dressRedoubt, p114_taverns: dressTaverns, p114_guard: dressGuard,
     p92_tiers: dressTiers, p94_anchorage: dressAnchorage, p97_mile: dressMile };
   function dress(maps) {
@@ -893,12 +882,12 @@ const PEOPLE148 = (function () {
   // ---------------------------------------------------------------- talk: what they are saying to the one beside them
   const turn = {};
   function lineFor(e) {
-    const p = e._p148, set = ['wall', 'halls', 'redoubt', 'tavern', 'tiers', 'chains', 'scav', 'combe', 'bellwether', 'farm', 'cay', 'carer'].includes(p.set) ? p.set : p.set === 'fortyfour' ? 'fortyfour' : 'say';
+    const p = e._p148, set = ['wall', 'halls', 'redoubt', 'tavern', 'tiers', 'chains', 'scav', 'combe', 'bellwether', 'cay', 'carer'].includes(p.set) ? p.set : p.set === 'fortyfour' ? 'fortyfour' : 'say';
     if (set === 'fortyfour') return TX.fortyFour + ' ' + TX.tail2;
     if (p.set === 'hold') return TX.hold;
     if (p.set === 'home') { const n = turn.home = ((turn.home == null ? p.k : turn.home) + 1) % TX.home.length; return TX.home[n]; }
     // the Tiers do not speak at night; by day they whisper, and the chain-crews and scavengers keep to their own talk
-    if (set === 'tiers' || set === 'chains' || set === 'scav' || set === 'combe' || set === 'bellwether' || set === 'farm' || set === 'cay' || set === 'carer') {
+    if (set === 'tiers' || set === 'chains' || set === 'scav' || set === 'combe' || set === 'bellwether' || set === 'cay' || set === 'carer') {
       const pool = set === 'tiers' && night() ? TX.tiersNight : TX[set];
       const n = turn[set + night()] = ((turn[set + night()] == null ? Math.floor(hash(p.k, 1, 3) * pool.length) : turn[set + night()]) + 1) % pool.length;
       return pool[n] + (set === 'tiers' && night() ? '' : ' ' + [TX.tail0, TX.tail1, TX.tail2][(p.k + n) % 3]);
@@ -950,6 +939,6 @@ const PEOPLE148 = (function () {
   }
   try { wire(); } catch (e) { warnOnce('wire', e); }
 
-  return { TX, TEXTS, on, setOn, level, DRESSERS, LOOKS, CARRY, dress, dressOne, dressWall, dressHalls, dressRedoubt, dressTaverns, dressGuard, dressTiers, dressAnchorage, dressMile, dressHome, dressHold, dressCombe, dressBellwether, dressFarm, dressFarmCellar, dressCay, dressOrphans, dressOrphCellar, paintSol, paintVillage, tick, settle, talkTo, lineFor, paint, hash, along, pathLen, night };
+  return { TX, TEXTS, on, setOn, level, DRESSERS, LOOKS, CARRY, dress, dressOne, dressWall, dressHalls, dressRedoubt, dressTaverns, dressGuard, dressTiers, dressAnchorage, dressMile, dressHome, dressHold, dressCombe, dressBellwether, dressFarmCellar, dressCay, dressOrphans, dressOrphCellar, paintSol, paintVillage, tick, settle, talkTo, lineFor, paint, hash, along, pathLen, night };
 })();
 if (typeof window !== 'undefined') window.PEOPLE148 = PEOPLE148;

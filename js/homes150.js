@@ -4,11 +4,10 @@
 //  sense for that area." Phase 149's hanging house was the first; this makes the pattern a small builder (house()) and
 //  builds two more with it, behind doors that were shut.
 //
-//  THE FARRANTS' FARMHOUSE, Wethercombe (Phase 22, all [PROPOSED] there and here). A flint house on the chalk: a cross-
-//  passage from the door, the kitchen with its hearth and settle, the best room nobody sits in, the dairy, and a cellar
-//  under the kitchen, cut into the chalk, where the orchard's apples are racked for the winter and the cider stands. It is
-//  Harvestmonth: the apples are coming in. Tamar and Kit are at the fold (their note says so); Ada Farrant, Tamar's mother
-//  [PROPOSED], keeps the kitchen; a farm girl churns in the dairy.
+//  THE FARMHOUSE'S CELLAR, Wethercombe (Phase 22 and R4's farmhouse, js/thin29.js, where Mother Hurst keeps the hearth;
+//  all [PROPOSED] there and here). The farmhouse is R4's one room; under it now, down steps from the corner, a cellar cut
+//  into the chalk, where the orchard's apples are racked for the winter and the cider stands. It is Harvestmonth: the
+//  apples are coming in, and a child has been sent down for some.
 //  HESPER'S ORPHAN-HOUSE, Driftwood Cay. CANON: "Hesper's people take in wreck-orphans; they've been doing it since the
 //  Screaming Year" (Book Two, Part One, ch. 1 to 3, 342); in the game (Phase 17) Hesper says "nine children at supper
 //  tonight", and "the town is cut into rock". The house's rooms are [PROPOSED]: a passage, the kitchen with the long table
@@ -16,8 +15,8 @@
 //  the cistern and the salt-fish. The orphan-house's later story (Nell Carder, the nine from Oakhaven, Bettany, Book Two
 //  and the Series Bible) is after the game's season and none of it is here.
 //
-//  Doors: the farmhouse's north door (37, 23) and the orphan-house's north door (11, 16) were shut (locked '__never'); each
-//  now opens into its house. Rebuilt the same every build, Math.random held and given back. The people are
+//  Doors: the orphan-house's north door (11, 16) was shut (locked '__never'); it now opens into the house. The farmhouse's
+//  door is R4's and is left as it is; the cellar's steps are in its room. Rebuilt the same every build, Math.random held and given back. The people are
 //  js/people148.js's dressers (never saved).
 // ============================================================
 'use strict';
@@ -28,22 +27,14 @@ const HOMES150 = (function () {
   const warned = {};
   const warnOnce = (k, e) => { if (warned[k]) return; warned[k] = 1; try { console.warn('homes150: ' + k + ': ' + (e && e.message ? e.message : e)); } catch (x) { /* none */ } };
   const COMBE = 'p22_combe', CAY = 'cantabile_cay';
-  const FARM = 'p150_farm', FCELLAR = 'p150_farmcellar', ORPH = 'p150_orphans', OCELLAR = 'p150_orphcellar';
-  const TX = {
-    farm: S('Wethercombe: the Farrants\' farmhouse'), fcellar: S('Wethercombe: the apple cellar'),
+  const R4FARM = 'p29_farmhouse', STEPS = [8.5, 2.2];   // R4's farmhouse (js/thin29.js) and where its cellar steps go
+  const FARM = R4FARM, FCELLAR = 'p150_farmcellar', ORPH = 'p150_orphans', OCELLAR = 'p150_orphcellar';
+  const TX = { fcellar: S('Wethercombe: the apple cellar'),
     orph: S('Driftwood Cay: Hesper\'s orphan-house'), ocellar: S('Driftwood Cay: the rock cellar'),
-    farmDoor: S('The Farrants\' door, on the latch. A note pinned to it: AT THE FOLD. Somebody has added underneath, in another hand: MOTHER IS IN.'),
-    farmOut: S('Out to the yard'),
     orphDoor: S('Hesper\'s orphan-house. The door is on the latch, and through it, voices, a lot of them, small.'),
     orphOut: S('Out onto the Cay'),
+    passage: S('A passage, with boots by the wall in a row from big to small.'),
     door: S('A door'),
-    passage: S('A cross-passage, flagged, with boots by the wall in a row from big to small.'),
-    hearth: S('The kitchen hearth, the fire banked, a kettle on the crane.'),
-    settle: S('A high-backed settle by the fire, out of the draught.'),
-    table: S('The kitchen table, scrubbed white, a loaf and a knife on a board.'),
-    bestRoom: S('The best room: a clock that has stopped, a good chair nobody sits in, and the window shut against the light.'),
-    churn: S('A churn, and the dasher in it. The dairy smells of cold stone and cream.'),
-    cheese: S('Cheeses on a shelf, turned and dated in chalk.'),
     hatch: S('Steps down to the cellar, cut into the chalk'),
     up: S('The steps up'),
     racks: S('Apples racked in rows on slatted shelves, not touching, so one rotten one cannot spoil the rest.'),
@@ -77,29 +68,7 @@ const HOMES150 = (function () {
   const LAMP = (x, y, label, g) => ['p16f_lamp', x, y, label, { solid: false, radius: 0.05, glow: g || 0.32, lightCol: [170, 120, 70], scale: 0.7 }];
   const LOOK = (x, y, label) => ['sign', x, y, label, { solid: false, radius: 0.3, scale: 0.01 }];
 
-  // ---------------------------------------------------------------- the Farrants' farmhouse and its apple cellar
-  // the door in the south wall opens on a cross-passage (x 6-7); west, the kitchen; north-east, the best room; south-
-  // east, the dairy; in the kitchen, steps down to the cellar
-  const FARM_SPEC = {
-    id: FARM, w: 14, h: 11, wall: 't_p22_flint', door: 't_door', floor: 't_wood', ceil: 't_wood', ambient: 0.32,
-    rooms: { passage: [6, 5, 7, 9], kitchen: [1, 1, 4, 9], best: [6, 1, 12, 3], dairy: [9, 5, 12, 9] },
-    doors: [[6, 10, null, true], [5, 7, null], [7, 4, null], [8, 7, null]],
-    spawn: [6.5, 9.0, -PI / 2],
-  };
-  function buildFarm() {
-    const s = Object.assign({}, FARM_SPEC, { name: TX.farm });
-    s.doors = [[6, 10, TX.farmOut, { map: COMBE, x: 37.5, y: 21.9, dir: -PI / 2 }], [5, 7, TX.door], [7, 4, TX.door], [8, 7, TX.door]];
-    s.decos = [
-      LOOK(6.5, 7.0, TX.passage),
-      ['hearth', 1.5, 1.6, TX.hearth, { radius: 0.4, glow: 0.6, lightCol: [190, 120, 60] }], ['chair', 3.2, 2.4, TX.settle, { radius: 0.3, scale: 0.9 }],
-      ['table', 2.6, 5.4, TX.table, { radius: 0.6, scale: 0.85 }], ['p85_stool', 1.6, 6.6, TX.table, { radius: 0.25 }], ['shelf', 4.4, 8.6, TX.table, { radius: 0.25, scale: 0.9 }],
-      ['p123_ladderfoot', 1.6, 8.6, TX.hatch, { solid: false, radius: 0.3, use: 'p150_fdown' }],
-      ['chair', 11.6, 1.6, TX.bestRoom, { radius: 0.3, scale: 0.9 }], ['chest', 8.0, 1.5, TX.bestRoom, { radius: 0.35 }], ['p31_window', 12.6, 2.4, TX.window, { solid: false, radius: 0.05 }], LAMP(9.5, 1.4, TX.bestRoom, 0.2),
-      ['p_barrel', 12.2, 5.6, TX.churn, { radius: 0.3, scale: 0.55 }], ['shelf', 12.4, 8.4, TX.cheese, { radius: 0.25, scale: 0.9 }], ['p12_basket', 9.6, 8.6, TX.churn, { radius: 0.3 }], LAMP(10.5, 5.4, TX.churn, 0.26),
-      LAMP(4.4, 1.4, TX.table, 0.28),
-    ];
-    return house(s);
-  }
+  // ---------------------------------------------------------------- the farmhouse's apple cellar
   function buildFarmCellar() {
     return house({ id: FCELLAR, name: TX.fcellar, w: 9, h: 7, wall: 't_p20_chalk', door: 't_door', floor: 't_p20_chalk', ceil: 't_p20_chalk', ambient: 0.22, fog: 10,
       rooms: { cellar: [1, 1, 7, 5] }, doors: [], spawn: [1.6, 1.8, 0],
@@ -108,6 +77,13 @@ const HOMES150 = (function () {
         ['p_barrel', 7.4, 3.2, TX.cider, { radius: 0.35, scale: 0.7 }], ['p_barrel', 7.4, 4.3, TX.cider, { radius: 0.35, scale: 0.7 }], LAMP(2.6, 5.4, TX.chalk, 0.24)] });
   }
 
+  // the steps down, in the farmhouse's north-east corner, clear of the hearth, the table, the lamp and the note
+  function stepsDown(f) {
+    if (!f || f._p150) return;
+    f.deco('p123_ladderfoot', STEPS[0], STEPS[1], { radius: 0.3, scale: 1, solid: false, label: TX.hatch, use: 'p150_fdown' });
+    if (f.baseCount != null) { const e = f.entities.pop(); f.entities.splice(f.baseCount, 0, e); f.baseCount++; }
+    f._p150 = true;
+  }
   // ---------------------------------------------------------------- Hesper's orphan-house and its rock cellar
   // the door in the south wall opens on a passage (x 1-2); the kitchen with the long table; the children's room; the
   // carers' room; steps down from the kitchen into the rock
@@ -136,8 +112,6 @@ const HOMES150 = (function () {
 
   // ---------------------------------------------------------------- the doors that were shut
   function openDoors(maps) {
-    const c = maps[COMBE];
-    if (c && !c._p150) { c.set(37, 23, DOOR({ tex: 't_door', label: TX.farmDoor, portal: { map: FARM, x: 6.5, y: 9.0, dir: -PI / 2 } })); c._p150 = true; }
     const k = maps[CAY];
     if (k && !k._p150) { k.set(11, 16, DOOR({ tex: 't_door', label: TX.orphDoor, portal: { map: ORPH, x: 1.5, y: 9.0, dir: -PI / 2 } })); k._p150 = true; }
   }
@@ -146,7 +120,7 @@ const HOMES150 = (function () {
     const go = (to) => { try { if (typeof transfer === 'function') transfer(to); else loadMap(to.map, to); } catch (err) { warnOnce('go', err); } return true; };
     switch (e.use) {
       case 'p150_fdown': return go({ map: FCELLAR, x: 2.4, y: 2.2, dir: 0 });
-      case 'p150_fup': return go({ map: FARM, x: 2.5, y: 8.4, dir: -PI / 2 });
+      case 'p150_fup': return go({ map: R4FARM, x: STEPS[0] - 0.9, y: STEPS[1], dir: PI });
       case 'p150_odown': return go({ map: OCELLAR, x: 2.4, y: 2.2, dir: 0 });
       case 'p150_oup': return go({ map: ORPH, x: 5.5, y: 3.6, dir: 0 });
       default: return false;
@@ -161,9 +135,14 @@ const HOMES150 = (function () {
         try {
           if (maps) {
             Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-            if (maps[COMBE] && !maps[FARM]) { maps[FARM] = buildFarm(); maps[FCELLAR] = buildFarmCellar(); }
+            if (maps[COMBE] && maps[R4FARM] && !maps[FCELLAR]) { maps[FCELLAR] = buildFarmCellar(); stepsDown(maps[R4FARM]); }
             if (maps[CAY] && !maps[ORPH]) { maps[ORPH] = buildOrphans(); maps[OCELLAR] = buildOrphCellar(); }
             openDoors(maps);
+            // the finger-posts for the ways of maps built after js/bearings82b.js placed its own (the Weeping Canopy's,
+            // Phase 146): placed now, by the same rule (it skips a post already standing)
+            if (typeof BEARINGS82B !== 'undefined' && BEARINGS82B.placePosts) BEARINGS82B.placePosts(maps);
+            // and their milestones beside them (js/mounts84.js), which were set before these posts stood
+            if (typeof MOUNTS84 !== 'undefined' && MOUNTS84.placeMiles) MOUNTS84.placeMiles(maps);
           }
         } catch (e) { warnOnce('build', e); } finally { Math.random = rn; }
         return maps;
@@ -176,6 +155,6 @@ const HOMES150 = (function () {
   }
   try { wire(); } catch (e) { warnOnce('wire', e); }
 
-  return { TX, TEXTS, FARM, FCELLAR, ORPH, OCELLAR, COMBE, CAY, FARM_SPEC, house, buildFarm, buildFarmCellar, buildOrphans, buildOrphCellar, openDoors, use };
+  return { TX, TEXTS, FARM, R4FARM, STEPS, FCELLAR, ORPH, OCELLAR, COMBE, CAY, house, buildFarmCellar, buildOrphans, buildOrphCellar, openDoors, use };
 })();
 if (typeof window !== 'undefined') window.HOMES150 = HOMES150;
