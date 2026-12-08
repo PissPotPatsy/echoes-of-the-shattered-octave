@@ -1962,14 +1962,6 @@ const VOICE_LINES = {
 "t": "Tally interrupted. Recounting.",
 "voiceOf": "bosun"
 },
-"bosun.intro.0": {
-"d": 3.12,
-"kind": "intro",
-"speaker": "bosun",
-"src": "voices/bosun/bosun.intro.0.mp3",
-"t": "Consignment Nineteen. Count is correct.",
-"voiceOf": "bosun"
-},
 "captain.alert.0": {
 "d": 2.69,
 "kind": "alert",
