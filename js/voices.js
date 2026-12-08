@@ -95,6 +95,7 @@ const VOICES = (() => {
     p17c_oona: { f0: 176, fs: 1.04, style: 'human' },       // the Harbour-Queen: level, withholding
     p17c_bessa: { f0: 236, fs: 1.12, style: 'breathy' },    // the last Reef-Reader: old, eyes shut, soft
     p17c_teel: { f0: 100, fs: 0.93, style: 'human' },       // a free captain: rum-roughened
+    p146_reyes: { f0: 112, fs: 0.94, style: 'human' },      // Cordon-Captain Reyes (Phase 146d): an officer's even voice, kept low in the woods [added 8 Dec 2026, Phase 169]
     p17c_sloe: { f0: 124, fs: 0.97, style: 'human' },       // the chandler: dry, particular
     p17c_tace: { f0: 206, fs: 1.08, style: 'human' },       // Marrin Tace, the widow: careful, kind
     p17c_dunmore: { f0: 130, fs: 0.98, style: 'human' },    // the Office clerk: pleasant as a shut door
@@ -459,6 +460,7 @@ const VOICES = (() => {
     { title: 'Music (music/)', rows: [
       ['Title, Town, Tavern, Wild, Dungeon, Grove, Coda, Combat, Greening, Ending', 'Score for this game, described in the README and audio.js as original orchestral cues; composer and rendering tool not recorded: unverified', 'Licence: unverified', MUSIC_FILES],
       ['The opening (music/opening.mp3)', 'The opening cinematic\'s score, composed for this game in tools/music/pieces/opening.py and rendered like the Extended score', 'Composition: game source; FluidR3 GM soundfont: MIT', ['opening.mp3']],
+      ['The Weeping Canopy (music/canopy.mp3, music/undercanopy.mp3)', 'The Grove\'s two cues under the Canopy (Phase 146), composed for this game in tools/music/pieces/canopy.py and undercanopy.py and rendered like the Extended score', 'Compositions: game source; FluidR3 GM soundfont: MIT', ['canopy.mp3', 'undercanopy.mp3']],
       ['Extended score (music/extended/, 22 pieces)', 'Composed for this game in tools/music/ and rendered with FluidSynth using the FluidR3 GM soundfont (Frank Wen); reverb with pedalboard', 'Compositions: game source; FluidR3 GM soundfont: MIT', []],
       ['Paintings (img/painted/)', 'Loading cards, death and ending pictures, logbook sketches: generated with Canva AI (five area cards) and locally with DreamShaper 8 LCM (tools/art/paint.py)', 'Canva: per the owner\'s Canva terms; DreamShaper: CreativeML OpenRAIL-M', []],
     ] },

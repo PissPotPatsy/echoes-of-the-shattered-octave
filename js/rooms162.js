@@ -509,7 +509,7 @@ const ROOMS162 = (function () {
     q.EXTRA.r162harbour = (e) => pickLine('h', TX.harbour, e);
     q.EXTRA.r162chand = (e) => pickLine('c', TX.chand, e);
     if (typeof NPCS !== 'undefined') for (const [id, name] of [['p162_harbour', TX.harbourHand], ['p162_buyer', TX.buyer]])
-      if (!NPCS[id]) NPCS[id] = { name, sprite: 'p16f_dockman', portrait: 'townsman', tier: 'low', greet: { polite: name, normal: name, blunt: name }, topics: {} };
+      if (!NPCS[id]) NPCS[id] = { name, sprite: 'townsman', portrait: 'townsman', tier: 'low', greet: { polite: name, normal: name, blunt: name }, topics: {} };
   }
 
   // ---------------------------------------------------------------- dressing: the windows, their light, the book's things moved to them
