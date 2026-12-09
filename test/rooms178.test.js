@@ -76,7 +76,7 @@ check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers a
       try { m = land(23); run(1, 23); o.order = { locked: door(m).locked, hidden: !!pel(m).hidden }; } finally { LIFE155.reachTime = rt; }
       // --- french
       o.texts = R.TEXTS;
-      o.flags = Object.keys(G.flags).filter((k) => /r178|p178/.test(k) && k !== 'r178d' && k !== 'r178c');
+      o.flags = Object.keys(G.flags).filter((k) => /r178|p178/.test(k) && k !== 'r178d' && k !== 'r178h' && k !== 'r178c');
       { const sv = JSON.stringify(typeof snapshotGame === 'function' ? snapshotGame() : {}); const i = sv.search(/_r178|p178_desk|p178_open|p178_pile|r178_read|r178_pile|r178_cubby/); o.saved = i >= 0 ? sv.slice(Math.max(0, i - 60), i + 60) : ''; }
       return o;
     });
@@ -109,7 +109,10 @@ check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers a
       const o = {}, R = ROOMS178;
       const go = (id) => { G.state = 'paused'; loadMap(id); G.state = 'play'; update(0.05); try { closeModal(); hide('#event'); } catch (e) { /* none */ } return G.map; };
       const at = (d) => { G.day = d; G.tod = 0; };
-      delete G.flags.part3; delete G.flags.r178d; delete G.flags.r178c;
+      delete G.flags.part3; delete G.flags.r178d; delete G.flags.r178h; delete G.flags.r178c;
+      // regression: a first visit at 23:00 is age 0; 24 game hours later, age 1; an old save holding only a whole day reads as that day's start
+      { G.day = 20; G.tod = 23 / 24; delete G.flags.r178d; delete G.flags.r178h; R.breachDay(true); const a0 = R.daysSince(); G.day = 21; const a1 = R.daysSince(); const keep = G.flags.r178h;
+        delete G.flags.r178h; G.flags.r178d = 20; G.day = 20; G.tod = 23 / 24; const legacy = R.daysSince(); o.firstVisit = { a0, a1, keep, legacy }; delete G.flags.r178d; delete G.flags.r178h; }
       const open = R.BK.findIndex((b) => R.classOf(b) === 'open'), hole = R.BK.findIndex((b) => R.classOf(b) === 'hole'), cub = R.BK.findIndex((b) => R.classOf(b) === 'cubby'), sp = R.BK.findIndex((b) => R.classOf(b) === 'spill');
       G.flags.r178d = 10;
       const stages = (n) => [10, 11, 12, 14.5, 18, 80].map((d) => { at(d); return R.stageOf(R.ageOf(n)); });
@@ -159,6 +162,7 @@ check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers a
       function go2(id) { G.tod = 12 / 24; G.state = 'paused'; loadMap(id); G.tod = 12 / 24; G.state = 'play'; update(0.05); try { closeModal(); hide('#event'); } catch (e) { /* none */ } }
       go2('cooper_house'); go2(R.SCR);
       const m = G.map; o.parts = JSON.parse(JSON.stringify(m._r178parts || [])); o.frame = o.parts.find((q) => q.kind === 'frame');
+      o.wins = (m._r162w || []).map((w) => ({ x: w.x, y: w.y, b: !!w.broken })); o.tops = [10, 11, 12, 13, 14, 15].map((c) => m.cells[c].top == null ? null : m.cells[c].top); o.shade = m.shadeTop ? Array.from(m.shadeTop).filter((v) => v > 0).length : 0; o.cellsN = m.w * m.h;
       o.desks = m.entities.filter((e) => e && e.sprite === 'p178_desk').map((e) => [e.x, e.y]);
       // the seeds: the same on every day; the covered area never shrinks; lost words under patches
       const days = [0, 1, 3, 7, 10, 14, 20, 30, 40, 60, 90, 120];
@@ -217,6 +221,29 @@ check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers a
       check(looseI >= 0 && mut((c) => { c[looseI].p0[2] += 0.6; c[looseI].p1[2] += 0.6; }) > 0, 'control: a loose piece left floating is found');
       check(legI >= 0 && mut((c) => { const l = c[legI]; c.push({ kind: 'book', loose: true, p0: [l.p0[0] - 0.1, l.p0[1], 0.02], p1: [l.p0[0] + 0.1, l.p0[1], 0.02], w: 0.2, d: 0.04 }); }) > 0, 'control: a book put under a leg is found');
     }
+
+    {   // the crash: a ragged gash along a line, most of the roof left, one wall broken, the windows on the line struck
+      const F = N.frame, C = F.crash, dx = C.x1 - C.x0, dy = C.y1 - C.y0, Ln = Math.hypot(dx, dy), dist = (x, y) => Math.abs((x - C.x0) * dy - (y - C.y0) * dx) / Ln;
+      const covers = N.parts.filter((q) => q.kind === 'cover'), res = 0.1, X0 = Math.min(...covers.map((q) => q.a0)), X1 = Math.max(...covers.map((q) => q.a1)), Y0 = F.bf[0], Y1 = F.bf[1], nx = Math.round((X1 - X0) / res), ny = Math.round((Y1 - Y0) / res);
+      const inQuad = (q, x, y) => { const p = q.quad; let neg = 0, pos = 0; for (let i = 0; i < 4; i++) { const a = p[i], b = p[(i + 1) % 4], c = (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]); if (c < -1e-9) neg++; else if (c > 1e-9) pos++; } return !(neg && pos); };
+      const grid = new Uint8Array(nx * ny); let cov = 0;
+      for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = X0 + (i + 0.5) * res, y = Y0 + (j + 0.5) * res; if (covers.some((q) => inQuad(q, x, y))) { grid[i * ny + j] = 1; cov++; } }
+      const frac = cov / (nx * ny);
+      let run = 0; for (let i = 1; i < nx; i++) { let r = 0; for (let j = 0; j < ny; j++) { const cur = grid[i * ny + j], was = grid[(i - 1) * ny + j]; if (cur !== was) { r++; run = Math.max(run, r); } else r = 0; } }
+      let runH = 0; for (let j = 1; j < ny; j++) { let r = 0; for (let i = 0; i < nx; i++) { const cur = grid[i * ny + j], was = grid[i * ny + j - 1]; if (cur !== was) { r++; runH = Math.max(runH, r); } else r = 0; } }
+      check(frac >= 0.55 && frac <= 0.8, 'the roof keeps most of itself: ' + (frac * 100).toFixed(0) + '% of the plan is covered (55 to 80)');
+      check(run * res <= 3 && runH * res <= 3, 'no straight cut: the longest straight edge of the gash is ' + (Math.max(run, runH) * res).toFixed(1) + ' (at most 3)');
+      const broken = N.wins.filter((w) => w.b), whole = N.wins.filter((w) => !w.b);
+      check(broken.length >= 2 && broken.every((w) => dist(w.x, w.y) <= 1.5), broken.length + ' windows struck, each within 1.5 cells of the crash line (' + broken.map((w) => dist(w.x, w.y).toFixed(2)) + ')');
+      check(whole.length >= 4 && whole.every((w) => dist(w.x, w.y) > 1.5), whole.length + ' windows off the line are whole (nearest ' + Math.min(...whole.map((w) => dist(w.x, w.y))).toFixed(2) + ')');
+      const wb = F.wallbreak, wc = (wb.c0 + wb.c1) / 2;
+      check(dist(wc, 0.5) <= 1.5 && N.tops[2] === 0.95 && N.tops[3] === 0.95 && N.tops[1] == null && N.tops[4] == null, 'the north wall is broken at cells 12 and 13, on the line (' + dist(wc, 0.5).toFixed(2) + ' from it); the wall either side stands');
+      check(N.parts.filter((q) => q.kind === 'wallstone').length >= 6 && N.parts.filter((q) => q.kind === 'stone' && q.p0[1] > 0).length >= 8 && N.parts.filter((q) => q.kind === 'stone' && q.p0[1] < 0).length >= 5, 'its stones: the ragged courses left standing, a spill inside, a scatter outside');
+      check(N.parts.filter((q) => q.kind === 'glass').length >= 30, 'glass on the sills and floors below the struck windows');
+      check(N.shade > 20 && N.shade < N.cellsN * 0.9, 'the roof that is left shades ' + N.shade + ' cells for the sun; the gash is lit');
+      const pl = N.parts.filter((q) => q.kind === 'plate' && q.p0[1] < 1); const gapA = Math.min(...pl.map((q) => Math.max(q.p0[0], q.p1[0]))), gapB = Math.max(...pl.map((q) => Math.min(q.p0[0], q.p1[0])));
+      check(pl.length === 2 && gapA <= wb.c0 + 0.05 && gapB >= wb.c1 - 0.05, 'the wall plate over the broken wall is broken too, ending in stubs at the wall\'s edges');
+    }
     const GX = [4.5, 6, 9, 10.5, 12, 13.5], GY = [3.3, 5.6];
     check(N.desks.length === 14 && N.desks.every((d) => d[1] === 3.3 || d[1] === 5.6) && N.desks.every((d) => d[0] >= 3 && d[0] <= 15), 'fourteen desks, every one in its row cell, none moved (' + N.desks.length + ')');
     check(N.seeds.stable && N.seeds.pages > 40 && N.seeds.count.every((c) => c >= 2 && c <= 5), 'every page has 2 to 5 seeds of decay, the same on every day (' + N.seeds.pages + ' pages)');
@@ -227,6 +254,7 @@ check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers a
     check(N.wear.every((v) => v), 'a book\'s wear is its own and does not change');
     check(N.html.same && N.html.differ, 'a page is the same on the same day and another on another');
     check(N.share[0] < 0.02 && N.share[1] > 0.08 && N.share[1] < 0.4 && N.share[2] > 0.6, 'the loss curve by days: ' + N.share.map((v) => v.toFixed(2)));
+    check(B.firstVisit && Math.abs(B.firstVisit.a0) < 1e-9 && Math.abs(B.firstVisit.a1 - 1) < 1e-6 && B.firstVisit.legacy >= 0 && B.firstVisit.legacy < 1, 'regression: a first visit at 23:00 is age 0, 24 game hours later age 1, an old whole-day flag reads as that day\'s start (' + JSON.stringify(B.firstVisit) + ')');
     check(B.n >= 25 && B.n <= 40, B.n + ' distinct books (25 to 40)');
     check(B.classes.every((c) => c > 0), 'books in every kind of place: ' + B.classes.join('/'));
     check(JSON.stringify(B.stOpen) === '[0,0,1,2,3,4]' || (B.stOpen[0] === 0 && B.stOpen[1] === 0 && B.stOpen[5] === 4 && B.stOpen.every((v, i, a) => i === 0 || v >= a[i - 1])), 'a book under open sky goes whole, damp, mould, loss, pulp as the days pass (' + B.stOpen + ')');

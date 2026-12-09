@@ -594,6 +594,7 @@ vec3 r3dShade(R3DSurf s) {
       if (c && !c.door) z = relief ? (c.top != null ? c.top : Math.max(groundC(cx, cy) + 1, wTopHere)) : (c.top != null ? c.top : 1);
       else if (relief && m.smooth && m.smooth[i] && m.verts) { const W1 = W + 1, v = cy * W1 + cx, V = m.verts; z = Math.min(V[v], V[v + 1], V[v + W1], V[v + W1 + 1]); slope = true; }
       else z = groundC(cx, cy);
+      if (m.shadeTop && m.shadeTop[i] > z && !(c && !c.door)) z = m.shadeTop[i];   // (a roof a room draws for itself: it shades the floor under it)
       d[i] = z * ZK; if (d[i] > maxH) maxH = d[i];
       // a slope cell: its lowest corner, flagged 10000 low (see l21Hgt): a ray or a corner never meets it as a wall
       if (slope) d[i] -= 10000;
@@ -614,6 +615,7 @@ vec3 r3dShade(R3DSurf s) {
   function heightSig(m) {
     let h = m.w * 131 + m.h, n = 0;
     for (let i = 0; i < m.cells.length; i += 1) { const c = m.cells[i]; if (c && !c.door) { h = (h * 31 + i + (c.top != null ? (c.top * 64) | 0 : 7)) | 0; n++; } }
+    if (m.shadeTop) for (let i = 0; i < m.shadeTop.length; i++) if (m.shadeTop[i] > 0) h = (h * 31 + i + 1) | 0;
     return h + ':' + n + ':' + (m.lvls ? m.lvls.length : 0);
   }
 
