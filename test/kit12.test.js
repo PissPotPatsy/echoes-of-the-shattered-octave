@@ -36,6 +36,10 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
         if (typeof Weather !== 'undefined' && Weather.hold) Weather.hold('clear');   // (Phase 183) the sky is the clock's now: hold it, so a replay is not rained on halfway
         for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].kind === 'enemy') G.ents.splice(i, 1);
         G.dead = false; G.player.hp = G.player.hpMax; G.noise = 2; G.attack.t = 0; G.song.t = 0; G.songFx = 0; G.hurtT = 0; G.murmurT = 0; G.whistleT = 0; G.webT = 0; G.stillT = 0; G.throwReady = 0;
+        // (Phase 183) and the glass-lock and root-ward timers, as the game's own reset does (js/game.js:156): a proctor's hand-press
+        // in one replay left G.glassLock > 0, and a hound fears a glassed player only while it is 0 (js/game.js:590), so the next
+        // replay's hound first stepped differently. Weather.apply's per-frame Math.random draw (gone in Phase 183) had masked it.
+        G.glassLock = 0; G.rootWard = 0;
         G.player.fat = G.player.fatMax; G.player.voice = G.player.voiceMax; UPG.blocking = false; UPG.parryCool = 0; UPG.parryWindow = 0;
         G.player.inv = G.player.inv.filter(s => !s.id.startsWith('p12_')); G.flags.p12k_probe = undefined; delete G.flags.p12k_probe;
         G.player.crime = null; if (typeof crimeState === 'function') crimeState().bounty = 0;

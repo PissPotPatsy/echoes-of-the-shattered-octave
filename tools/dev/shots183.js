@@ -12,10 +12,11 @@ const SHOTS = [
   ['p183-rain-wind', 'oakhaven', 22, 14, N, 2, 12.1, 0],
   ['p183-dry-before', 'oakhaven', 22, 14, N, 7, 13.0, 0],
   ['p183-rain-after', 'oakhaven', 22, 14, N, 7, 14.6, 0],
-  ['p183-puddles', 'oakhaven', 22, 14, N, 18, 12.6, 0],
+  ['p183-puddles', 'oakhaven', 22, 14, N, 17, 11.0, 0, { pitch: -34 }],   // an hour and a half after the rain stopped (G.day 17), looking down at the cobbles
   ['p183-seafog', 'cantabile_harbour', null, null, null, 6, 6.6, 0],
   ['p183-westerly', 'oakhaven', 22, 14, -2.28 / Math.PI, 5, 15.6, 0],   // north-west, at the chimneys (test/firesmoke.test.js)
-  ['p183-snow', 'oakhaven', 22, 14, N, 75, 13.2, 0],
+  ['p183-smoke', 'oakhaven', null, null, N, 5, 15.6, 0, { chimney: true, settle: 14 }],   // a westerly: south of a chimney looking north, the smoke streams east (right)
+  ['p183-snow', 'p17p_road', null, null, null, 73, 16.4, 0, { extra: 'prologue', settle: 8 }],   // the book's own snow: Rootday 19 Frostmonth 419 (G.day 73), the Greenroot road at dusk, in the prologue extra
   ['p183-hud', 'oakhaven', 22, 14, N, 2, 12.1, 1],
 ];
 (async () => {
@@ -44,10 +45,18 @@ const SHOTS = [
     };
   });
   const hold = async (x, y, d) => page.evaluate(([x, y, d]) => { const c = G.player; if (x != null) { c.x = x; c.y = y; c.dir = d; Engine.cam.x = x; Engine.cam.y = y; Engine.cam.dir = d; } G.vel.x = G.vel.y = 0; }, [x, y, d]);
-  for (const [name, map, x, y, dir, day, hour, full] of SHOTS) {
+  for (let [name, map, x, y, dir, day, hour, full, opt] of SHOTS) {
+    opt = opt || {};
     if (process.env.ONLY && !process.env.ONLY.split(',').includes(name)) continue;
+    if (opt.chimney) {
+      // the chimney nearest the square, and a spot five cells south of it (x east, y south)
+      const p = await page.evaluate(() => { const m = G.maps.oakhaven, cs = (m._fs && m._fs.chimneys) || []; let best = null; for (const c of cs) { const d = Math.hypot(c.x - 22, c.y - 14); if (!best || d < best.d) best = { x: c.x, y: c.y, d }; } return best; });
+      if (p) { x = +(p.x).toFixed(2); y = +(p.y + 5.5).toFixed(2); }
+    }
+    if (opt.extra) await page.evaluate((id) => { EXTRAS17.start(id); }, opt.extra);
     await page.evaluate(([map, x, y, dir, day, hour]) => GO(map, x, y, dir == null ? null : dir * Math.PI, day, hour), [map, x, y, dir, day, hour]);
-    for (let k = 0; k < 6; k++) { await hold(x, y, dir == null ? null : dir * Math.PI); await page.evaluate(([d, h]) => { G.day = d; G.tod = h / 24; for (let i = 0; i < 6; i++) STEP(1000 / 30); }, [day, hour]); await page.waitForTimeout(450); }
+    if (opt.pitch) await page.evaluate((p) => { Engine.cam.pitch = p; if (G.player) G.player.pitch = p; }, opt.pitch);
+    for (let k = 0; k < (opt.settle || 6); k++) { await hold(x, y, dir == null ? null : dir * Math.PI); await page.evaluate(([d, h]) => { G.day = d; G.tod = h / 24; for (let i = 0; i < 6; i++) STEP(1000 / 30); }, [day, hour]); await page.waitForTimeout(450); }
     const info = await page.evaluate(() => { const w = WEATHER183.here(); return [G.mapId, G.day, (G.tod * 24).toFixed(2), Weather.state, w.wind.toFixed(2), Math.round(w.dir), w.wet.toFixed(2), w.lying.toFixed(2), weatherLine(), R3D.active()].join(' | '); });
     await page.screenshot({ path: path.join(OUT, name + '.png'), clip: { x: 0, y: 0, width: 1280, height: full ? 800 : 600 } });
     console.log('shot', name, info);

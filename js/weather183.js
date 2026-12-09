@@ -448,7 +448,47 @@ const W183_ = (() => {
     } catch (e) { warnOnce('winter', e); }
   }
 
+  // ---------------------------------------------------------------- Options rows (Options -> Difficulty, Visuals & Accessibility)
+  // A choice made here is kept (octave.weather183.v1); choosing a preset afterwards hands weatherFx back to the preset.
+  const KEY = 'octave.weather183.v1';
+  const ROWS = [
+    ['weather183', S('Weather from the world'), S('the weather crosses the world from the west, place by place, as it does in the books. Off: the old random sky'), 'wx183-model'],
+    ['weatherFx', S('Weather by the wind'), S('rain and snow slant with the wind; grass, trees, smoke and cloaks lean downwind; puddles after rain; snow lies when it is cold'), 'wx183-fx'],
+  ];
+  const stored = { weather183: null, weatherFx: null };
+  let mineChanging = false;
+  try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in stored) if (typeof o[k] === 'boolean') stored[k] = o[k]; } catch (e) { /* none saved */ }
+  const saveStored = () => { try { localStorage.setItem(KEY, JSON.stringify(stored)); } catch (e) { /* private mode */ } };
+  if (typeof GFX !== 'undefined') {
+    for (const k in stored) if (stored[k] !== null) GFX[k] = stored[k];
+    if (GFX.onChange) GFX.onChange(() => { if (!mineChanging && stored.weatherFx !== null && GFX.weatherFx !== stored.weatherFx) { stored.weatherFx = null; saveStored(); } });   // a preset took over
+  }
+  function setFlag(k, v) {
+    mineChanging = true;
+    try { GFX[k] = !!v; stored[k] = !!v; saveStored(); if (GFX.changed) GFX.changed(); } finally { mineChanging = false; }
+    try { cache.clear(); histCache.clear(); hereF = { map: null, day: -1, min: -1, held: '', w: null }; } catch (e) { /* none */ }
+  }
+  function appendRows() {
+    if (typeof document === 'undefined') return;
+    const grid = document.querySelector('#modal-panel .ctl-grid');
+    if (!grid || document.getElementById('wx183-model')) return;
+    for (const [flag, label, hint, id] of ROWS) {
+      const sp = document.createElement('span'); sp.className = 'gfx-label'; sp.textContent = label + ' ';
+      const sm = document.createElement('small'); sm.className = 'muted'; sm.textContent = hint; sp.appendChild(sm);
+      const b = document.createElement('button'); b.className = 'dfbtn small'; b.id = id; b.type = 'button'; b.setAttribute('aria-label', label);
+      const sync = () => { const on1 = GFX[flag] !== false && (flag !== 'weatherFx' || GFX[flag] === true); b.textContent = on1 ? 'On' : 'Off'; b.setAttribute('aria-pressed', on1 ? 'true' : 'false'); b.classList.toggle('sel', on1); };
+      b.onclick = () => { setFlag(flag, !(GFX[flag] !== false && (flag !== 'weatherFx' || GFX[flag] === true))); sync(); };
+      sync(); grid.appendChild(sp); grid.appendChild(b);
+    }
+  }
+  if (typeof renderAccessibilityMenu === 'function') {
+    const _acc = renderAccessibilityMenu;
+    // eslint-disable-next-line no-global-assign
+    renderAccessibilityMenu = function () { const r = _acc.apply(this, arguments); try { appendRows(); } catch (e) { warnOnce('options rows', e); } return r; };
+  }
+
   return {
+    ROWS, setFlag, stored,
     REGIONS, REGION_OF, BOOK, TEXTS, SAY, WORDS, on, fx, at, here, forecast, regionOf, windVec, across, register, own, hudLine, hudSky, hudWind,
     left, keep, keepFrac, say, flicker, boltGap, thunderDelay, tickLook, stateOf,
     _model: model, _sky: sky, _clear() { cache.clear(); histCache.clear(); hereF = { map: null, day: -1, min: -1, held: '', w: null }; leftF = { k: '', v: 3 }; },

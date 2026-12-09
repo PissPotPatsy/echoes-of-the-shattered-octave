@@ -463,7 +463,7 @@ vec3 r3dShade(R3DSurf s) {
   if (uL21Wet.x > 0.01 && s.kind == 0 && n.z > 0.7 && !water) {
     vec2 q = s.pos.xy;
     float nz = l21Noise(q * 0.9) * 0.7 + l21Noise(q * 3.1) * 0.3;
-    pud = smoothstep(0.8 - uL21Wet.x * 0.1, 0.84 - uL21Wet.x * 0.1, nz) * uL21Wet.y;
+    pud = smoothstep(0.7 - uL21Wet.x * 0.14, 0.74 - uL21Wet.x * 0.14, nz) * uL21Wet.y;   // about 30% of flat ground fully wet, fewer as it dries
     s.albedo *= mix(1.0, 0.78, uL21Wet.x) * (1.0 - 0.5 * pud);
   }
   vec3 c;
@@ -487,7 +487,7 @@ vec3 r3dShade(R3DSurf s) {
     c = s.albedo * light + pts * 0.22;
     // wet ground after rain: a faint sheen toward the light
     if ((uL21T.z > 0.5 || uL21Wet.x > 0.15) && s.kind == 0 && n.z > 0.7) { vec3 r = reflect(vd, n); c += uL21SunC.rgb * pow(max(0.0, dot(r, uL21Sun.xyz)), 24.0) * (0.35 + 0.9 * pud); }
-    if (pud > 0.0) c = mix(c, uL21AmbS * 1.15, pud * 0.38);   // a puddle holds the sky
+    if (pud > 0.0) c = mix(c, uL21AmbS * 1.3 + uL21SunC.rgb * 0.08, pud * 0.58);   // a puddle holds the sky
     // the raycaster's visibility (view distance, ambient floor), as fog toward the sky behind
     float f = clamp(1.0 - dist * uFog.w, 0.0, 1.0); f = uLit.y + (1.0 - uLit.y) * f;
     fogK = 1.0 - f;
