@@ -1659,6 +1659,8 @@ void main() {
     ID, MAP, DEPOT, TX, TEXTS, CANON, T, natural, pathInfo, inCurtain, edgeY, riverDist, maskAt, walkOk, valleyZone, isViaductCell,
     active, here, on, fxOn, start, leave, applyMode, buildValley, buildDepot, buildMask, buildDrops, throwStone, meshExt, rooms,
     R, GO, GC, passO, passC, LAZY, MESH, keptCell, get DROPS() { return DROPS; },
+    // every texture with words on it, painted at once (test/paint185 checks their French; the game paints them as it needs them)
+    paintAll() { paintTextures(); paintSprites(); return paintAtlas(); },
     K: { XV, DECK, AB_N, C0, PITCH, NARCH, CK, RC, RZ, CROWN, SPRING, CAR, EDGE, STOP_Y, GATE_Y, YARD, DEPOT_B, PATH, SPAWN, RIVER, SPIRE, W, H, CUR, TRACKS },
   };
 })();
