@@ -357,17 +357,25 @@ const ROOMS178 = (function () {
   const stageOf = (a) => (a < STAGES[1] ? 0 : a < STAGES[2] ? 1 : a < STAGES[3] ? 2 : a < STAGES[4] ? 3 : 4);
   const lossOf = (a) => (a < STAGES[3] ? 0 : Math.min(1, Math.pow((a - STAGES[3]) / (STAGES[4] - STAGES[3]), 0.8)));
   // the day of the breach
-  function breachDay(note) {
+  // The breach is stored in hours (G.flags.r178h = game day x 24 + hour), so a first visit at 23:00 is age 0, not 1.92 days. r178d keeps the
+  // whole day (old saves have only that: read as the start of that day, never later than the visit, so never older than 0 at first sight).
+  const nowHours = () => (hasG() ? (+G.day || 0) * 24 + (Number.isFinite(+G.tod) ? +G.tod * 24 : 0) : 0);
+  function breachHours(note) {
     const f = flagsOf(); if (!f) return null;
-    let d = f.r178d;
-    if (!(typeof d === 'number' && Number.isInteger(d) && d >= 0 && d < 100000)) { if (!note) return null; d = G.day | 0; f.r178d = d; }
-    return d;
+    let h = f.r178h;
+    if (!(typeof h === 'number' && Number.isFinite(h) && h >= 0 && h < 2400000)) {
+      const d = f.r178d;
+      if (typeof d === 'number' && Number.isInteger(d) && d >= 0 && d < 100000) { h = d * 24; f.r178h = h; }
+      else { if (!note) return null; h = nowHours(); f.r178h = h; f.r178d = Math.floor(h / 24); }
+    }
+    return h;
   }
+  const breachDay = (note) => { const h = breachHours(note); return h == null ? null : Math.floor(h / 24); };
   function noteBreach() {
-    const f = flagsOf(); if (!f || f.r178d !== undefined) return;
-    if ((Number(f.c68) | 0) >= 1 || f.part4) breachDay(true);
+    const f = flagsOf(); if (!f || (f.r178h !== undefined || f.r178d !== undefined)) return;
+    if ((Number(f.c68) | 0) >= 1 || f.part4) breachHours(true);
   }
-  const daysSince = () => { const d = breachDay(false); if (d == null || !hasG()) return 0; return Math.max(0, (G.day * 24 + G.tod * 24 - d * 24) / 24); };
+  const daysSince = () => { const h = breachHours(false); if (h == null || !hasG()) return 0; return Math.max(0, (nowHours() - h) / 24); };
   const FZ_RE = /^\d{1,2}:\d{1,5}(,\d{1,2}:\d{1,5})*$/;
   function frozenMap() {
     const f = flagsOf(), s = f && f.r178c, o = Object.create(null);
@@ -1235,6 +1243,6 @@ const ROOMS178 = (function () {
       else if (m.id === TOB) { m._l160 && L6.refresh(); }
     } catch (e) { warnOnce('change', e); }
   });
-  return { TX, TEXTS, BK, BKI, SCR, TOB, LAND, H, stageOf, lossOf, ageOf, degrade, pageHtml, seedsOf, depthAt, rOf, lostWords, lostShare, wearOf, paintPage, paintSheet, paper, sheetClip, dressSheet, vlines, daysSince, breachDay, frozenMap, collected, takeBook, showBook, RATE, classOf, WRECKS, DESK_X, DESK_Y, SABLE, WINDOWS_X, on, applyScr, buildTobit, seated, insideNow, landingTick, tobitTick, LT, T178 };
+  return { TX, TEXTS, BK, BKI, SCR, TOB, LAND, H, stageOf, lossOf, ageOf, degrade, pageHtml, seedsOf, depthAt, rOf, lostWords, lostShare, wearOf, paintPage, paintSheet, paper, sheetClip, dressSheet, vlines, CRASH, WALLBREAK, daysSince, breachDay, breachHours, frozenMap, collected, takeBook, showBook, RATE, classOf, WRECKS, DESK_X, DESK_Y, SABLE, WINDOWS_X, on, applyScr, buildTobit, seated, insideNow, landingTick, tobitTick, LT, T178 };
 })();
 if (typeof window !== 'undefined') window.ROOMS178 = ROOMS178;

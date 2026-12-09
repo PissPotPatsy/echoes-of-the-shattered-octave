@@ -76,7 +76,7 @@ check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers a
       try { m = land(23); run(1, 23); o.order = { locked: door(m).locked, hidden: !!pel(m).hidden }; } finally { LIFE155.reachTime = rt; }
       // --- french
       o.texts = R.TEXTS;
-      o.flags = Object.keys(G.flags).filter((k) => /r178|p178/.test(k) && k !== 'r178d' && k !== 'r178c');
+      o.flags = Object.keys(G.flags).filter((k) => /r178|p178/.test(k) && k !== 'r178d' && k !== 'r178h' && k !== 'r178c');
       { const sv = JSON.stringify(typeof snapshotGame === 'function' ? snapshotGame() : {}); const i = sv.search(/_r178|p178_desk|p178_open|p178_pile|r178_read|r178_pile|r178_cubby/); o.saved = i >= 0 ? sv.slice(Math.max(0, i - 60), i + 60) : ''; }
       return o;
     });
@@ -109,7 +109,10 @@ check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers a
       const o = {}, R = ROOMS178;
       const go = (id) => { G.state = 'paused'; loadMap(id); G.state = 'play'; update(0.05); try { closeModal(); hide('#event'); } catch (e) { /* none */ } return G.map; };
       const at = (d) => { G.day = d; G.tod = 0; };
-      delete G.flags.part3; delete G.flags.r178d; delete G.flags.r178c;
+      delete G.flags.part3; delete G.flags.r178d; delete G.flags.r178h; delete G.flags.r178c;
+      // regression: a first visit at 23:00 is age 0; 24 game hours later, age 1; an old save holding only a whole day reads as that day's start
+      { G.day = 20; G.tod = 23 / 24; delete G.flags.r178d; delete G.flags.r178h; R.breachDay(true); const a0 = R.daysSince(); G.day = 21; const a1 = R.daysSince(); const keep = G.flags.r178h;
+        delete G.flags.r178h; G.flags.r178d = 20; G.day = 20; G.tod = 23 / 24; const legacy = R.daysSince(); o.firstVisit = { a0, a1, keep, legacy }; delete G.flags.r178d; delete G.flags.r178h; }
       const open = R.BK.findIndex((b) => R.classOf(b) === 'open'), hole = R.BK.findIndex((b) => R.classOf(b) === 'hole'), cub = R.BK.findIndex((b) => R.classOf(b) === 'cubby'), sp = R.BK.findIndex((b) => R.classOf(b) === 'spill');
       G.flags.r178d = 10;
       const stages = (n) => [10, 11, 12, 14.5, 18, 80].map((d) => { at(d); return R.stageOf(R.ageOf(n)); });
@@ -251,6 +254,7 @@ check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers a
     check(N.wear.every((v) => v), 'a book\'s wear is its own and does not change');
     check(N.html.same && N.html.differ, 'a page is the same on the same day and another on another');
     check(N.share[0] < 0.02 && N.share[1] > 0.08 && N.share[1] < 0.4 && N.share[2] > 0.6, 'the loss curve by days: ' + N.share.map((v) => v.toFixed(2)));
+    check(B.firstVisit && Math.abs(B.firstVisit.a0) < 1e-9 && Math.abs(B.firstVisit.a1 - 1) < 1e-6 && B.firstVisit.legacy >= 0 && B.firstVisit.legacy < 1, 'regression: a first visit at 23:00 is age 0, 24 game hours later age 1, an old whole-day flag reads as that day\'s start (' + JSON.stringify(B.firstVisit) + ')');
     check(B.n >= 25 && B.n <= 40, B.n + ' distinct books (25 to 40)');
     check(B.classes.every((c) => c > 0), 'books in every kind of place: ' + B.classes.join('/'));
     check(JSON.stringify(B.stOpen) === '[0,0,1,2,3,4]' || (B.stOpen[0] === 0 && B.stOpen[1] === 0 && B.stOpen[5] === 4 && B.stOpen.every((v, i, a) => i === 0 || v >= a[i - 1])), 'a book under open sky goes whole, damp, mould, loss, pulp as the days pass (' + B.stOpen + ')');
