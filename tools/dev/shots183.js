@@ -24,6 +24,8 @@ const SHOTS = [
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
   const errs = []; page.on('pageerror', (e) => errs.push(e.message));
   await page.addInitScript(() => { window.__r3d21 = { automation: true }; });
+  // the extras open once Book One is finished: the snow picture plays the prologue extra (19 Frostmonth)
+  if (SHOTS.some((x) => x[8] && x[8].extra) && (!process.env.ONLY || /snow/.test(process.env.ONLY))) await page.addInitScript((k) => { try { localStorage.setItem(k, JSON.stringify({ v: 2, ack: 1, done: 1, w: 1, res: {} })); } catch (e) { /* none */ } }, 'octave.extras17.v1');
   await page.goto((process.env.PREVIEW_URL || 'http://127.0.0.1:4175') + '/index.html?nosw=1');
   await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && !document.querySelector('#loading')?.classList.contains('on'), null, { timeout: 120000 });
   const hit = (sel) => page.locator(sel).first().dispatchEvent('click');
@@ -53,10 +55,15 @@ const SHOTS = [
       const p = await page.evaluate(() => { const m = G.maps.oakhaven, cs = (m._fs && m._fs.chimneys) || []; let best = null; for (const c of cs) { const d = Math.hypot(c.x - 22, c.y - 14); if (!best || d < best.d) best = { x: c.x, y: c.y, d }; } return best; });
       if (p) { x = +(p.x).toFixed(2); y = +(p.y + 5.5).toFixed(2); }
     }
-    if (opt.extra) await page.evaluate((id) => { EXTRAS17.start(id); }, opt.extra);
+    if (opt.extra) {
+      const r = await page.evaluate((id) => { closeModal(); hide('#event'); const ok = EXTRAS17.start(id); return [ok, G.mapId, Object.keys(G.maps).filter((k) => /^p17p_/.test(k)), G.day]; }, opt.extra);
+      console.log('extra', JSON.stringify(r));
+      if (r[1] && /^p17p_/.test(r[1])) map = r[1];
+    }
     await page.evaluate(([map, x, y, dir, day, hour]) => GO(map, x, y, dir == null ? null : dir * Math.PI, day, hour), [map, x, y, dir, day, hour]);
     if (opt.pitch) await page.evaluate((p) => { Engine.cam.pitch = p; if (G.player) G.player.pitch = p; }, opt.pitch);
     for (let k = 0; k < (opt.settle || 6); k++) { await hold(x, y, dir == null ? null : dir * Math.PI); await page.evaluate(([d, h]) => { G.day = d; G.tod = h / 24; for (let i = 0; i < 6; i++) STEP(1000 / 30); }, [day, hour]); await page.waitForTimeout(450); }
+    if (opt.chimney) console.log('smoke', await page.evaluate(() => JSON.stringify({ count: FIRESMOKE.count, stats: FIRESMOKE.stats || null, smoke: GFX.smoke, fs: !!(G.map._fs && G.map._fs.chimneys.length), r3d: R3D.active() })));
     const info = await page.evaluate(() => { const w = WEATHER183.here(); return [G.mapId, G.day, (G.tod * 24).toFixed(2), Weather.state, w.wind.toFixed(2), Math.round(w.dir), w.wet.toFixed(2), w.lying.toFixed(2), weatherLine(), R3D.active()].join(' | '); });
     await page.screenshot({ path: path.join(OUT, name + '.png'), clip: { x: 0, y: 0, width: 1280, height: full ? 800 : 600 } });
     console.log('shot', name, info);

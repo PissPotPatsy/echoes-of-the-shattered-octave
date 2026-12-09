@@ -463,7 +463,7 @@ vec3 r3dShade(R3DSurf s) {
   if (uL21Wet.x > 0.01 && s.kind == 0 && n.z > 0.7 && !water) {
     vec2 q = s.pos.xy;
     float nz = l21Noise(q * 0.9) * 0.7 + l21Noise(q * 3.1) * 0.3;
-    pud = smoothstep(0.7 - uL21Wet.x * 0.14, 0.74 - uL21Wet.x * 0.14, nz) * uL21Wet.y;   // about 30% of flat ground fully wet, fewer as it dries
+    pud = smoothstep(0.7 - uL21Wet.x * 0.14, 0.74 - uL21Wet.x * 0.14, nz) * uL21Wet.y * smoothstep(0.94, 0.985, n.z);   // water lies only on the level (not on a pitched roof)   // about 30% of flat ground fully wet, fewer as it dries
     s.albedo *= mix(1.0, 0.78, uL21Wet.x) * (1.0 - 0.5 * pud);
   }
   vec3 c;

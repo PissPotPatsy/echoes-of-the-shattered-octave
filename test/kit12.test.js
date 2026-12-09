@@ -95,10 +95,12 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
     ok(sw.stored && sw.stored.flask === false && sw.stored.net === false, 'the switches persist (octave.kit12.v1)');
 
     const trace = await page.evaluate(() => {
-      const base = JSON.stringify(G.player);
+      const base = JSON.stringify(G.player), tod0 = G.tod;
       const run = (mode) => {
         for (const k of ['flask', 'jar', 'net']) KIT12.setSwitch(k, mode === 'on');
         Object.assign(G.player, JSON.parse(base)); __seed(4242); __stage(); G.player.hp = G.player.hpMax; G.noise = 2;
+        G.tod = tod0;   // (Phase 183) every replay at the same hour: the clock ran on between replays, and once a replay crossed 18:00 its
+        // ambient sound at four seconds took the rat branch (js/upgrades.js tickAmbient draws Math.random only after dusk), so the stream parted
         if (window.HUNTERS13 && HUNTERS13.resetState) HUNTERS13.resetState();   // Phase 13 scent trails remember where you walked; start each run clean
         if (typeof UPG !== 'undefined') UPG._ambT = 4;   // the birds' and rats' timer (js/upgrades.js tickAmbient): the live game loop runs it down in real time between steps, so start each run with it at its first value (4 Dec 2026)
         const es = [__mk('proctor', 22.5, 19.3, 'chase'), __mk('hound', 23.4, 19.0, 'chase'), __mk('proctor', 21.3, 19.6, 'chase'), __mk('drowned', 24, 18, 'idle')];

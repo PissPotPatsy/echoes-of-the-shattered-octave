@@ -91,17 +91,25 @@ The coordinator answered the design's open questions on the owner's behalf (8 De
 - **Red on main too (checked on a clean `origin/main` worktree served on its own port), not this phase's:**
   - `sync19`: the census, 10 graveyard pieces of Phase 177;
   - `surfaces`: `p114_taverns`' entities change between builds.
-- **Open, this phase's: `kit12`'s "seeded fight" check (1 of 75).**
-  - The check replays a seeded fight three times and expects identical traces.
-  - With `Weather.apply()`'s per-frame `Math.random()` gone (the coordinator's ruling 7), the replays differ from the first hound step. Putting that one draw back (a diagnostic only, not shipped) makes them identical again.
-  - Already ruled out:
-    - the held sky, the clock (with the hour pinned it still differs) and leftover loot;
-    - which replay precedes which;
-    - LIFE155's walkers;
-    - pathing's routes (kept per enemy);
-    - the hound's state at spawn (identical).
-  - **The likeliest reading:** a random-number consumer that persists between replays (particles or animation), which the extra draw happened to keep away from the hound's decision.
-  - **Next:** log every random draw of the first frame by caller in each replay, and reset that consumer in the test's stage. One check of 75; the rest of kit12 is green. The page also crashed once in a busy run (`Target crashed`).
+- **`kit12`'s "seeded fight": found and fixed (the diagnosing-bugs skill, 9 Dec).**
+  - **The loop.** A script (`/tmp/p183/dbg/k12loop*.js`, not committed) boots once and runs the test's three replays in the page.
+    - It went red on the first pass, and green with `Weather.apply()`'s old per-frame `Math.random()` put back (a probe, not shipped).
+    - An eight-replay version snapshotted the game's state before each replay. Replay 0 alone sent the hound the other way.
+  - **Cause 1: `G.glassLock` carried over.** Its value was 0, then 6.917, then 3.967.
+    - A proctor's hand-press in one replay set `G.glassLock = 8`.
+    - A Cacophony foe (the hound) fears a glassed player only while `G.glassLock <= 0` (js/game.js:590).
+    - The test's stage reset every other timer but not this one (the game's own reset, js/game.js:156, does).
+    - Resetting `glassLock` alone made all eight replays identical; resetting the attack fields alone did not (the control).
+  - **Cause 2: the clock carried over.**
+    - After the first fix, the last replay still parted from the first at frame 240 (four seconds in, when the test's `UPG._ambT = 4` plays the ambient sound).
+    - The replays started at 17:58 and `G.tod` ran on. Once a replay crossed 18:00, the ambient took the rat branch, which draws `Math.random()` only after dusk (js/upgrades.js:1545-1546).
+    - Pinning every replay to the first replay's hour made both passes identical, the fresh page's first pass included.
+  - **Why it was hidden before.** The removed per-frame draw shifted the seeded stream, so neither difference reached the trace.
+  - **The fix, at the test's seam** (the game resets both on a new life; the replays are the test's construct):
+    - the stage resets `G.glassLock` and `G.rootWard`;
+    - each replay starts at the same hour;
+    - the stage holds the sky.
+  - No draw put back, no check loosened.
 
 ## The cost (the octave-optimisation-pass skill; `tools/dev/speed.js`, settle 15 s, 4x throttle)
 - **First run:**
@@ -127,9 +135,18 @@ The coordinator answered the design's open questions on the owner's behalf (8 De
   - `index.html`: the tag after `gfx.js`, before `presets.js`; `mast123.js` stays last; `?v=` bumped
   - `README.md`, `ROADMAP.md`, Vol VIII
 
+## Added 9 Dec (the coordinator's four points)
+- **Options rows.** Options, then Difficulty, Visuals & Accessibility, now has two rows, with their French in `tools/i18n/p183-weather.tsv`:
+  - "Weather from the world": the model (`GFX.weather183`);
+  - "Weather by the wind": the look (`GFX.weatherFx`).
+  - A choice is kept (`octave.weather183.v1`). Choosing a preset afterwards hands the look back to the preset (off in Original and Low).
+- **Puddles.** They now cover about 30% of level ground when fully wet, fewer as it dries over the following hours, and hold the sky (light21).
+  - Water lies only on near-level ground (normal z above 0.94), so a pitched roof shows wet slates, not puddles.
+  - The picture is G.day 17 at 11:00, about an hour and a half after the rain stopped, looking down at the cobbles.
+- **Snow.** The snow picture is the prologue extra's own day, Rootday 19 Frostmonth 419 (G.day 73), on its Greenroot road at dusk: the book's snow, in the game.
+  - The earlier picture forced G.day 75 on the Harvestmonth town. By the books, Oakhaven is a wood by then.
+
 ## Not done, and why
-- **No Options row** for the two switches. The presets carry them, Original and Low included; a row is a small follow-up.
 - **Chimney smoke** follows the wind's real direction in code, but no picture shows it: the afternoon scenes had no smoke drawn.
 - **Flags, pennants and bunting** do not sway yet. Trees lean only a little (about 2% skew in a fresh westerly), on purpose.
 - **Book One's undated scenes** are pinned to nominal days, because the game records no day for its Greening or Tam's night.
-- **Frostmonth's Oakhaven picture** shows the town map. By Frostmonth the books' Oakhaven is a wood (the prologue's own maps); the picture shows the weather, not the story's place.

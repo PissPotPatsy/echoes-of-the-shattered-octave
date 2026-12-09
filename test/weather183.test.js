@@ -147,6 +147,22 @@ const URL = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
         check(fewer === 'ok', '9. LIFE155: a storm keeps people in, deterministically (' + on + ' of ' + off + ')');
       } else check(false, '9. found a storm in the Reach to test: ' + fewer);
 
+      // 11. the Options rows: both switches, a choice kept, a preset taking the look back
+      PRESETS.apply('medium'); GFX.weather183 = true;
+      let rows = 'none';
+      try {
+        renderAccessibilityMenu();
+        const m = document.getElementById('wx183-model'), f = document.getElementById('wx183-fx');
+        if (m && f) {
+          const f0 = f.textContent; f.click(); const off = GFX.weatherFx === false && f.textContent === 'Off' && W.stored.weatherFx === false;
+          PRESETS.apply('medium'); const back = GFX.weatherFx === true && W.stored.weatherFx === null;
+          rows = (f0 === 'On' && off && back && m.textContent === 'On') ? 'ok' : JSON.stringify({ f0, off, back, m: m.textContent });
+        }
+        if (typeof closeModal === 'function') closeModal();
+      } catch (e) { rows = 'error ' + e.message; }
+      check(rows === 'ok', '11. Options: "Weather from the world" and "Weather by the wind"; a choice is kept, a preset takes the look back (' + rows + ')');
+      W.setFlag('weather183', true); W.stored.weather183 = null; GFX.weatherFx = true;
+
       // 10. the cost: the model is cached per game minute
       W._clear(); const t0 = performance.now(); for (let i = 0; i < 2000; i++) W.here(); const t1 = performance.now();
       for (let i = 0; i < 300; i++) { Weather.tick(1 / 60); Weather.apply(); } const t2 = performance.now();
