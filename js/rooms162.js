@@ -407,6 +407,22 @@ const ROOMS162 = (function () {
       }
       return;
     }
+    if (w.broken) {   // struck: no glass, the frame twisted, a few shards left in the lead, the mullion bent
+      M.quad(at(-hw, 0.006, z0), at(hw, 0.006, z0), at(hw, 0.006, z1), at(-hw, 0.006, z1), n, [0.78, 0.86, 0.98], 0, [[0, 0], [w.w, 0], [w.w, w.h], [0, w.h]]);   // the opening: the day beyond, where the glass was
+      const sd = (seed * 7 + 3) % 2 ? 1 : -1, B2 = (s0, s1, o0, o1, za, zb, col) => { const p = at(s0, o0, za), q = at(s1, o1, zb); M.box(Math.min(p[0], q[0]), Math.min(p[1], q[1]), za, Math.max(p[0], q[0]), Math.max(p[1], q[1]), zb, col, 0); };
+      const deep2 = 0.045, hh = z1 - z0;
+      B2(sd * hw, sd * (hw + 0.05), 0, deep2, z0 - 0.02, z1 + 0.03, frame);                       // the sound jamb
+      B2(-sd * hw, -sd * (hw + 0.05), 0, deep2, z0 - 0.02, z0 + hh * 0.55, frame);                  // the other, snapped halfway
+      B2(-sd * (hw + 0.02), -sd * (hw - 0.06), 0.02, deep2 + 0.06, z0 + hh * 0.55, z0 + hh * 0.68, mul(frame, 1.15));   // its splintered end, kicked inward
+      B2(-hw - 0.05, sd * hw * 0.2, 0, deep2, z1, z1 + 0.05, frame);                                // the head, torn off at the middle
+      B2(-hw - 0.07, hw + 0.07, 0, deep2 + 0.06, z0 - 0.045, z0 - 0.005, mul(frame, 1.1));         // the sill
+      const mp = at(0, 0.03, z0), mq = at(sd * hw * 0.35, 0.09, z0 + hh * 0.5); M.box(Math.min(mp[0], mq[0]) - 0.0125, Math.min(mp[1], mq[1]) - 0.0125, z0, Math.max(mp[0], mq[0]) + 0.0125, Math.max(mp[1], mq[1]) + 0.0125, z0 + hh * 0.5, frame, 0);   // the mullion, bent
+      for (let k = 0; k < 4; k++) {   // shards still in the lead: little triangles standing at the jamb and the sill
+        const a = (k % 2 ? -1 : 1) * (hw - 0.02 - 0.03 * k), zs = k < 2 ? z0 + 0.01 : z0 + hh * 0.3 * (1 + k % 2), sz = 0.05 + 0.04 * hash(seed, k, 21);
+        M.quad(at(a, 0.007, zs), at(a + sz * (k % 2 ? 1 : -1), 0.007, zs), at(a, 0.007, zs + sz * 1.6), at(a, 0.007, zs), n, w.tint, w.mat, [[0, 0], [1, 0], [0.5, 1], [0, 0]]);
+      }
+      return;
+    }
     if (w.black) M.quad(at(-hw, 0.006, z0), at(hw, 0.006, z0), at(hw, 0.006, z1), at(-hw, 0.006, z1), n, w.lead ? [0.3, 0.31, 0.34] : [0.035, 0.034, 0.04], w.lead ? 4 : 2, [[0, 0], [w.w, 0], [w.w, w.h], [0, w.h]]);   // painted black: nothing comes through
     else M.quad(at(-hw, 0.006, z0), at(hw, 0.006, z0), at(hw, 0.006, z1), at(-hw, 0.006, z1), n, w.tint, w.mat, [[0, 0], [w.w, 0], [w.w, w.h], [0, w.h]]);
     // a box from along s0..s1, out o0..o1 from the wall, z0..z1
@@ -515,6 +531,7 @@ const ROOMS162 = (function () {
   // ---------------------------------------------------------------- dressing: the windows, their light, the book's things moved to them
   HOOKS.dress = function (m, R, M, all, things) {
     const list = chooseWindows(m, R, all), seed = U.hashStr(m.id);
+    try { if (typeof window !== 'undefined' && typeof window.R162_BREAK === 'function') window.R162_BREAK(m, list); } catch (e) { /* a room's own hook: never fatal */ }
     const book = BOOK[m.id];
     list.forEach((w, i) => {
       w.rock = R.shape === 'rock';
