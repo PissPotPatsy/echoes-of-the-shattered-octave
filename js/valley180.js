@@ -63,7 +63,9 @@ const VALLEY180 = (function () {
   // ---------------------------------------------------------------- switches
   if (typeof GFX !== 'undefined') {
     if (GFX.valley180 === undefined) GFX.valley180 = true;
-    if (GFX.p180fx === undefined) GFX.p180fx = true;
+    // an effects switch registered after the startup preset starts as that preset wants it (off in Original), or a
+    // returning player who chose Original would load as "Custom" (test/sharp107; Phase 185)
+    if (GFX.p180fx === undefined) GFX.p180fx = typeof PRESETS !== 'undefined' && PRESETS.startValue ? PRESETS.startValue('p180fx') : true;
     if (!Array.isArray(GFX.ART)) GFX.ART = [];
     if (!GFX.ART.includes('valley180')) GFX.ART.push('valley180');
     if (Array.isArray(GFX.FX) && !GFX.FX.includes('p180fx')) GFX.FX.push('p180fx');
