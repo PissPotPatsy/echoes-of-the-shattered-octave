@@ -100,6 +100,7 @@
     lastTime: 'Last time: ',
     cut: 'Your last visit was interrupted (the page was closed or reloaded). It begins again.',
     failed: 'This extra could not start. Your Book One game is untouched.',
+    resumeFailed: 'Its save could not be opened. The save is kept; your Book One game is untouched.',
     back: 'Back',
     close: 'Close',
     leave: 'Leave the extra',
@@ -271,7 +272,7 @@
     G.state = 'title'; G.keys = {};
     try { show('#title'); } catch (e) { /* ignore */ }
     try { Audio_.setScene('title'); } catch (e) { /* ignore */ }
-    if (!c.x.hidden) { try { renderExtras(failed ? { failed: c.id } : null); } catch (e) { warnOnce('menu', e); } }
+    if (!c.x.hidden) { try { renderExtras(failed ? { failed: c.id, resume: failed === 'resume' } : null); } catch (e) { warnOnce('menu', e); } }
     return true;
   }
   function finish(result) { if (!cur) return false; return leave(result === undefined ? '' : result, false); }
@@ -383,7 +384,7 @@
     c.appendChild(el('h3', null, titleOf(xx)));
     c.appendChild(el('div', { class: 'x17-tag' }, tagOf(xx)));
     const blurb = cleanRes(xx.blurb); if (blurb) c.appendChild(el('p', null, blurb));
-    if (opt.failed === xx.id) c.appendChild(el('p', { class: 'x17-warn' }, TX.failed));
+    if (opt.failed === xx.id) c.appendChild(el('p', { class: 'x17-warn' }, opt.resume ? TX.resumeFailed : TX.failed));
     if (st.cut === xx.id) c.appendChild(el('p', { class: 'x17-warn' }, TX.cut));
     if (st.res[xx.id]) { const r = el('p', { class: 'x17-res' }); r.appendChild(document.createTextNode(TX.lastTime)); r.appendChild(el('span', null, st.res[xx.id])); c.appendChild(r); }
     const row = el('div', { class: 'btns' });
@@ -399,7 +400,9 @@
   function resume(id) {
     const d = xslot[id]; if (!d) return false;
     if (!start(id)) return false;
-    try { restoreGame(JSON.parse(JSON.stringify(d))); banner(true); return true; } catch (e) { console.warn('extras17: resume failed', e); return false; }
+    // a save that will not open says so, in the menu (Phase 187: it left the player in a fresh start of the extra, with only a
+    // console warning, as if the save had been lost)
+    try { restoreGame(JSON.parse(JSON.stringify(d))); banner(true); return true; } catch (e) { console.warn('extras17: resume failed', e); leave(null, 'resume'); return false; }
   }
   // "Finished Book One already?": read a code or file with the game's own decoder; never load it
   function checker(p) {
