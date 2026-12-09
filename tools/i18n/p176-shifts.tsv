@@ -1,13 +1,13 @@
 # Phase 176: taverns round the clock, meal hours, the Cordon's watches (js/shifts176.js)
-Maren Hallam, at the Boar & Dulcimer in the early hours	Maren Hallam, au Boar & Dulcimer aux premières heures
-Corwen Tolle, at the Boar & Dulcimer by night	Corwen Tolle, au Boar & Dulcimer la nuit
+Maren Hallam, at the Boar & Dulcimer in the early hours	Maren Hallam, au Sanglier & Tympanon aux premières heures
+Corwen Tolle, at the Boar & Dulcimer by night	Corwen Tolle, au Sanglier & Tympanon la nuit
 Ludo Ibb, at the Bellwether in the early hours	Ludo Ibb, au Bellwether aux premières heures
 Nance Tewke, at the Bellwether by night	Nance Tewke, au Bellwether la nuit
-Sutler Twenty-Two, early rota, the Tally	Sutler Vingt-Deux, rotation matinale, le Tally
-Sutler Ninety-One, third rota, the Tally	Sutler Quatre-Vingt-Onze, troisième rotation, le Tally
-Sutler Sixty-Three, the Lead Cup	Sutler Soixante-Trois, la Coupe de Plomb
-Sutler Fifty-Nine, early rota, the Lead Cup	Sutler Cinquante-Neuf, rotation matinale, la Coupe de Plomb
-Sutler Thirty-Eight, third rota, the Lead Cup	Sutler Trente-Huit, troisième rotation, la Coupe de Plomb
+Sutler Twenty-Two, early rota, the Tally	Le cantinier Vingt-Deux, rotation matinale, le Décompte
+Sutler Ninety-One, third rota, the Tally	Le cantinier Quatre-Vingt-Onze, troisième rotation, le Décompte
+Sutler Sixty-Three, the Lead Cup	Le cantinier Soixante-Trois, la Coupe de plomb
+Sutler Fifty-Nine, early rota, the Lead Cup	Le cantinier Cinquante-Neuf, rotation matinale, la Coupe de plomb
+Sutler Thirty-Eight, third rota, the Lead Cup	Le cantinier Trente-Huit, troisième rotation, la Coupe de plomb
 "Hetty's abed till ten, and I would thank you not to wake her by being loud. Porridge for the hummers coming off the crossings, small beer for anyone who isn't. We do not sing."	« Hetty dort jusqu'à dix heures, et je vous saurais gré de ne pas la réveiller en faisant du bruit. De la bouillie pour les fredonneurs qui rentrent de leurs carrefours, de la petite bière pour les autres. Ici, on ne chante pas. »
 "They come in off the crossings at first light with their stools under their arms and their knees gone. I don't ask what they heard. They would tell me."	« Ils rentrent des carrefours à la première lueur, le tabouret sous le bras et les genoux en miettes. Je ne leur demande pas ce qu'ils ont entendu. Ils me le diraient. »
 "Beer's a copper. Rooms are a sovereign, and Hetty counts the sovereigns in the morning, so don't think I won't tell her. Keep your voice a hand's width."	« La bière coûte un sou de cuivre. Les chambres, un souverain, et Hetty compte les souverains au matin, alors ne croyez pas que je ne le lui dirai pas. Gardez la voix à une largeur de main. »
@@ -20,8 +20,8 @@ Sutler Thirty-Eight, third rota, the Lead Cup	Sutler Trente-Huit, troisième rot
 "The first men in want nothing said to them. I have a good face for it."	« Les premiers arrivés ne veulent pas qu'on leur parle. J'ai le visage qu'il faut pour ça. »
 "Third rota. Nobody sleeps on it; they come here and do it with their eyes open, which counts. Cup?"	« Troisième rotation. Personne ne dort pendant celle-là ; ils viennent ici et le font les yeux ouverts, ce qui compte. Une tasse ? »
 "Forty-Four's table is Forty-Four's. I wipe round the cup. I don't move it."	« La table de Quarante-Quatre est à Quarante-Quatre. J'essuie autour de la tasse. Je ne la déplace pas. »
-"The Lead Cup. The Tally has the counter and the opinions; we have the quiet."	« La Coupe de Plomb. Le Tally a le comptoir et les opinions ; nous, nous avons le calme. »
-"A man who has had a bad day at the Tally comes here. A man who has had a bad day here goes to the Tally. Neither of us asks."	« Celui qui a passé une mauvaise journée au Tally vient ici. Celui qui a passé une mauvaise journée ici va au Tally. Ni l'un ni l'autre ne demande rien. »
+"The Lead Cup. The Tally has the counter and the opinions; we have the quiet."	« La Coupe de plomb. Le Décompte a le comptoir et les opinions ; nous, nous avons le calme. »
+"A man who has had a bad day at the Tally comes here. A man who has had a bad day here goes to the Tally. Neither of us asks."	« Celui qui a passé une mauvaise journée au Décompte vient ici. Celui qui a passé une mauvaise journée ici va au Décompte. Ni l'un ni l'autre ne demande rien. »
 "First rota coming off, second going on. That is the busy hour, and it is not busy. Sit."	« La première rotation descend, la deuxième monte. C'est l'heure de pointe, et il n'y a personne. Asseyez-vous. »
 "The calendar on the wall is chalked every morning, by me. Somebody ought to know the date."	« Le calendrier au mur, c'est moi qui le chiffre à la craie chaque matin. Il faut bien que quelqu'un sache la date. »
 "Third rota. The lead keeps the cold in and the talk out. Cup?"	« Troisième rotation. Le plomb garde le froid dedans et les paroles dehors. Une tasse ? »
@@ -32,7 +32,7 @@ The drove-road	La route des troupeaux
 The Low Song	La Chanson Basse
 The early rota	La rotation matinale
 Forty-Four's cup	La tasse de Quarante-Quatre
-The Lead Cup	La Coupe de Plomb
+The Lead Cup	La Coupe de plomb
 The calendar	Le calendrier
 A bad day	Une mauvaise journée
 Who sits late	Qui reste tard
