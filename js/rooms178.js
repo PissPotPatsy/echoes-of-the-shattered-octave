@@ -114,12 +114,18 @@ const ROOMS178 = (function () {
   }
 
   // the map as it is while the phase is on, and as it was
+  if (typeof window !== 'undefined') window.R162_BREAK = function (m, list) {   // rooms162's windows in the scriptorium: those the hull's line crosses are struck
+    if (!m || m.id !== SCR || !on()) return;
+    for (const w of list) w.broken = crashDist(w.x, w.y) <= 1.5;
+  };
   function applyScr(m, want) {
     if (!m || m.id !== SCR) return;
     if (want && !m._r178) {
       alias(DESK_SPRITE, 'table'); alias(PILE_SPRITE, 'bookpile');
       const o = { outdoor: m.outdoor, ceil: m.ceil, ceilZ: m.ceilZ, hadZ: Object.prototype.hasOwnProperty.call(m, 'ceilZ'), fogColor: m.fogColor, fogDist: m.fogDist, ents: [], sprites: [], labels: [], added: [] };
       m.outdoor = true; m.ceil = OPEN; m.ceilZ = CEILZ; m.fogColor = [64, 70, 66]; m.fogDist = 20;
+      o.cells = [];   // the wall where the hull went in: its two cells lowered to two-thirds (copies: the wall's cell objects are shared)
+      for (let c = WALLBREAK.c0; c < WALLBREAK.c1; c++) { const i = WALLBREAK.row * m.w + c, orig = m.cells[i]; if (orig) { o.cells.push([i, orig]); m.cells[i] = Object.assign({}, orig, { top: 0.95 }); } }
       // the eight desks the library built stay where they are, drawn by this phase; six more go between them
       o.uses = []; o.nopick = [];
       for (const e of m.entities) {
@@ -140,6 +146,8 @@ const ROOMS178 = (function () {
     } else if (!want && m._r178) {
       const o = m._r178;
       m.outdoor = o.outdoor; m.ceil = o.ceil; m.fogColor = o.fogColor; m.fogDist = o.fogDist;
+      for (const [i, c] of (o.cells || [])) m.cells[i] = c;
+      m.shadeTop = null;
       if (o.hadZ) m.ceilZ = o.ceilZ; else delete m.ceilZ;
       for (const [e, s] of o.sprites) e.sprite = s;
       for (const [e, l] of o.labels) e.label = l;
@@ -349,17 +357,25 @@ const ROOMS178 = (function () {
   const stageOf = (a) => (a < STAGES[1] ? 0 : a < STAGES[2] ? 1 : a < STAGES[3] ? 2 : a < STAGES[4] ? 3 : 4);
   const lossOf = (a) => (a < STAGES[3] ? 0 : Math.min(1, Math.pow((a - STAGES[3]) / (STAGES[4] - STAGES[3]), 0.8)));
   // the day of the breach
-  function breachDay(note) {
+  // The breach is stored in hours (G.flags.r178h = game day x 24 + hour), so a first visit at 23:00 is age 0, not 1.92 days. r178d keeps the
+  // whole day (old saves have only that: read as the start of that day, never later than the visit, so never older than 0 at first sight).
+  const nowHours = () => (hasG() ? (+G.day || 0) * 24 + (Number.isFinite(+G.tod) ? +G.tod * 24 : 0) : 0);
+  function breachHours(note) {
     const f = flagsOf(); if (!f) return null;
-    let d = f.r178d;
-    if (!(typeof d === 'number' && Number.isInteger(d) && d >= 0 && d < 100000)) { if (!note) return null; d = G.day | 0; f.r178d = d; }
-    return d;
+    let h = f.r178h;
+    if (!(typeof h === 'number' && Number.isFinite(h) && h >= 0 && h < 2400000)) {
+      const d = f.r178d;
+      if (typeof d === 'number' && Number.isInteger(d) && d >= 0 && d < 100000) { h = d * 24; f.r178h = h; }
+      else { if (!note) return null; h = nowHours(); f.r178h = h; f.r178d = Math.floor(h / 24); }
+    }
+    return h;
   }
+  const breachDay = (note) => { const h = breachHours(note); return h == null ? null : Math.floor(h / 24); };
   function noteBreach() {
-    const f = flagsOf(); if (!f || f.r178d !== undefined) return;
-    if ((Number(f.c68) | 0) >= 1 || f.part4) breachDay(true);
+    const f = flagsOf(); if (!f || (f.r178h !== undefined || f.r178d !== undefined)) return;
+    if ((Number(f.c68) | 0) >= 1 || f.part4) breachHours(true);
   }
-  const daysSince = () => { const d = breachDay(false); if (d == null || !hasG()) return 0; return Math.max(0, (G.day * 24 + G.tod * 24 - d * 24) / 24); };
+  const daysSince = () => { const h = breachHours(false); if (h == null || !hasG()) return 0; return Math.max(0, (nowHours() - h) / 24); };
   const FZ_RE = /^\d{1,2}:\d{1,5}(,\d{1,2}:\d{1,5})*$/;
   function frozenMap() {
     const f = flagsOf(), s = f && f.r178c, o = Object.create(null);
@@ -669,137 +685,213 @@ const ROOMS178 = (function () {
     }
   };
 
-  // the roof as the Kestrel left it a few days ago (Book Four, 1240-1262: "The roof was gone. The Kestrel had come down through it
-  // in Harvestmonth ... The beams had been rotten for years before that"; "The beams that had come down ... lay across the desks on
-  // the south side, black and soft"): old black rafters and a few boards and slates at either end, a long torn gash between them,
-  // the broken ends pale where they have only just split, scraps of canvas and tarred line caught on them, and beams down on the south row
+  // The Kestrel came down at an angle: in over the north-east eaves, across the roof and into the south side, the hull widest where it struck
+  // the south row. This is the crash line (axis) and how wide the hole is at each depth u (0 at the north eaves, 1 at the south); the building
+  // is whole everywhere else, and the hole's edge is ragged (each rafter's cut is its own).
+  const CRASH = { x0: 13.0, y0: 1.0, x1: 9.4, y1: 7.0 };
+  const crashX = (y) => CRASH.x0 + (CRASH.x1 - CRASH.x0) * Math.max(0, Math.min(1, (y - CRASH.y0) / (CRASH.y1 - CRASH.y0)));
+  const crashHW = (y) => { const u = Math.max(0, Math.min(1, (y - CRASH.y0) / (CRASH.y1 - CRASH.y0))); return 1.05 + 1.75 * Math.exp(-(((u - 0.72) / 0.3) ** 2)); };
+  const crashDist = (x, y) => { const dx = CRASH.x1 - CRASH.x0, dy = CRASH.y1 - CRASH.y0, L = Math.hypot(dx, dy); return Math.abs((x - CRASH.x0) * dy - (y - CRASH.y0) * dx) / L; };   // perpendicular distance to the axis
+  const BANDS = [[0, 0.36, 0.2], [0.36, 0.68, 0.52], [0.68, 1, 0.84]];   // the roof's boards and slates, a panel per bay per band, each resting on the purlin at the band's middle
+  const WALLBREAK = { c0: 12, c1: 14, row: 0 };   // the north wall's cells 12 and 13 (x 12 to 14), where the hull's forward edge went into it
   function openAbove(m, M, g) {
-    // The surviving roof is one joined frame, every member meeting the next with no gap: wall plates on the walls, tie-beams on the plates,
-    // principal and common rafters from the plates up to the ridge, purlins lying ON the rafters, boards and slates on the purlins. Where the
-    // Kestrel went through, a broken member stays fixed at its sound end and ends in a splintered stub; a length that fell hangs from its
-    // joint with its far end on the floor. Nothing is in the air unattached.
+    // The surviving roof is one joined frame (plates, ties, rafters, purlins lying on the rafters, a ridge, boards and slates on the purlins), whole
+    // except along the crash line, where a ragged gash is torn through it. Each broken member stays fixed at its sound end and ends in a splintered
+    // stub; a length that fell hangs from its joint with its far end on the floor. Nothing is in the air unattached.
     const zp = CEILZ, zt = 2.72, a0 = g.a0, a1 = g.a1, b0 = g.b0, b1 = g.b1, bm = g.bm, seed = U.hashStr(m.id), P = g.pt;
-    const bf = [b0 - 0.4, b1 + 0.4], RD = 0.12, zf = zp + 0.10, zr = zt - 0.06, g0 = a0 + 5.2, g1 = a1 - 4.1, PD = 0.10;
+    const bf = [b0 - 0.4, b1 + 0.4], RD = 0.12, zf = zp + 0.10, zr = zt - 0.06, PD = 0.10;
     const col = (k, s) => mul(WET.rafter, 0.9 + 0.25 * hash(k, s, seed));
-    const edge = (b, k) => (b - bm) * 0.9 + 0.4 * (hash(k, 3, seed) - 0.5);
-    const inGash = (a, b, k) => a > g0 + edge(b, k) && a < g1 + edge(b, k + 7);
+    const gashIn = (a, b, k) => {
+      if (b < b0 + 0.9 && a > WALLBREAK.c0 - 0.15 && a < WALLBREAK.c1 + 0.15) return true;   // over the broken wall: no plate, no foot
+      return Math.abs(a - crashX(b)) < crashHW(b) + (hash(k, 100 + Math.floor((b - b0) / (b1 - b0) * 9), seed) - 0.5) * 1.0;
+    };
     const R = (kind, p0, p1, w, d, c, e0, e1, o) => BMR(M, kind, P(p0[0], p0[1], p0[2]), P(p1[0], p1[1], p1[2]), w, d, c, 0, Object.assign({ e0, e1, roof: true }, o));
     const bAt = (s, t) => bf[s] + (bm - bf[s]) * t, zAt = (t) => zf + (zr - zf) * t;
+    const L = Math.hypot(bm - bf[0], zr - zf), slopeDir = (s) => [0, (bm - bf[s]) / L, (zr - zf) / L];
     // a splintered end: pale spikes standing out of the end of a stub, started inside it
-    const splinter = (a, b, z, dir, w) => {
+    const splinter = (a, b, z, dir) => {
       R('splinter', [a - dir[0] * 0.03, b - dir[1] * 0.03, z - dir[2] * 0.03], [a + dir[0] * 0.15 + 0.02, b + dir[1] * 0.15, z + dir[2] * 0.15 + 0.01], 0.06, 0.07, WET.bleach, 'j', 'b');
       R('splinter', [a - dir[0] * 0.03 - 0.03, b - dir[1] * 0.03, z - dir[2] * 0.03 - 0.02], [a + dir[0] * 0.08 - 0.05, b + dir[1] * 0.08, z + dir[2] * 0.08 + 0.02], 0.03, 0.035, WET.bleach, 'j', 'b');
-      void w;
     };
-    // wall plates, on the walls
-    for (const s of [0, 1]) R('plate', [a0 - 0.2, bf[s], zp + 0.06], [a1 + 0.2, bf[s], zp + 0.06], 0.30, 0.12, mul(WET.rafter, 0.95), 'w', 'w');
-    // the rafters, cut where the gash's torn edge crosses them
-    const raf = []; for (let a = a0 + 0.3, k = 0; a < a1 - 0.1; a += 0.9, k++) raf.push({ a, k, keep: [1, 1] });
-    for (const r of raf) for (const s of [0, 1]) {
-      for (let t = 0.02; t <= 1.0001; t += 0.02) if (inGash(r.a, bAt(s, t), r.k)) { r.keep[s] = Math.max(0, t - 0.02 - 0.06 * hash(r.k, 40 + s, seed)); break; }
-    }
-    // only the rafters joined to the ridge's two sound runs reach it; an island of whole rafters inside the gash is cut short
-    const full = (r) => r.keep[0] >= 0.98 && r.keep[1] >= 0.98;
-    let w = -1; while (w + 1 < raf.length && full(raf[w + 1])) w++;
-    let e = raf.length; while (e - 1 >= 0 && full(raf[e - 1])) e--;
-    raf.forEach((r, i) => { if (i > w && i < e) r.keep = r.keep.map((v, s2) => (v >= 0.9 ? 0.5 + 0.35 * hash(r.k, 70 + s2, seed) : v)); });
-    const tips = [];
-    for (const r of raf) for (const s of [0, 1]) {
-      const keep = r.keep[s]; if (keep < 0.1) continue;
-      const wd = r.k % 2 ? 0.09 : 0.11, F = [r.a, bf[s], zf];
-      if (keep >= 0.98) { R('rafter', F, [r.a, bm, zr], wd, RD, col(r.k, s), 'j', 'j'); continue; }
-      const t = [r.a, bAt(s, keep), zAt(keep)], L = Math.hypot(bm - bf[s], zr - zf), dir = [0, (bm - bf[s]) / L, (zr - zf) / L];
-      R('rafter', F, t, wd, RD, col(r.k, s), 'j', 'b'); splinter(t[0], t[1], t[2], dir, wd);
-      if (hash(r.k, 33 + s, seed) < 0.5) tips.push({ t, s, k: r.k });
-    }
-    // tie-beams across, on the plates, at the principal rafters: whole in the sound runs, stumps from each plate in the breach
+    // the rafters: each side of each is a low piece from the plate (to where the gash's torn edge crosses it) and a top piece hanging from the ridge
+    const raf = []; for (let a = a0 + 0.3, k = 0; a < a1 - 0.1; a += 0.9, k++) raf.push({ a, k, tL: [1, 1], tT: [null, null], rg: false });
+    const ridgeBroken = (r) => gashIn(r.a, bm, r.k);
+    let iw = -1; while (iw + 1 < raf.length && !ridgeBroken(raf[iw + 1])) iw++;
+    let ie = raf.length; while (ie - 1 >= 0 && !ridgeBroken(raf[ie - 1])) ie--;
     raf.forEach((r, i) => {
-      if (r.k % 2) return;
-      const zc = zp + 0.20;
-      if (full(r) && (i <= w || i >= e)) { R('tie', [r.a, bf[0], zc], [r.a, bf[1], zc], 0.14, 0.16, mul(WET.rafter, 1.05), 'j', 'j'); return; }
+      r.rg = i > iw && i < ie;   // in the ridge's gap: nothing here reaches the ridge
       for (const s of [0, 1]) {
-        const h = hash(r.k, 60 + s, seed); if (h < 0.3) continue;
-        const l = 0.6 + 1.5 * hash(r.k, 61 + s, seed), sg = s ? -1 : 1;
-        R('tie', [r.a, bf[s], zc], [r.a, bf[s] + sg * l, zc], 0.14, 0.16, mul(WET.rafter, 1.05), 'j', 'b'); splinter(r.a, bf[s] + sg * l, zc, [0, sg, 0], 0.14);
+        let first = -1, last = -1; for (let t = 0; t <= 1.0001; t += 0.02) if (gashIn(r.a, bAt(s, Math.min(1, t)), r.k)) { if (first < 0) first = t; last = t; }
+        const h = hash(r.k, 40 + s, seed);
+        if (first < 0) { r.tL[s] = r.rg ? 0.5 + 0.35 * h : 1; continue; }
+        r.tL[s] = first <= 0.0001 ? 0 : Math.max(0, first - 0.02 - 0.03 * h);
+        if (!r.rg && last < 0.97) { const tt = last + 0.02 + 0.05 * hash(r.k, 44 + s, seed); if (tt < 0.9) r.tT[s] = tt; }
       }
     });
-    // the ridge: two runs, each fixed at a sound rafter and ending in a splintered stub in the breach; the length between hangs from its joint
-    const ridge = (aj, ab, which) => {
-      const sg = ab > aj ? 1 : -1; R('ridge', [aj, bm, zr], [ab, bm, zr], 0.14, 0.14, WET.rafter, 'j', 'b'); splinter(ab, bm, zr, [sg, 0, 0], 0.14);
-      return sg * which;
-    };
-    if (w >= 0 && w + 1 < raf.length) {
-      const ext = 0.45 * (0.5 + 0.5 * hash(1, 80, seed)), ab = raf[w].a + ext; ridge(raf[0].a, ab, 1);
-      // the broken length: pinned at the splintered end, hanging down with its far end on the floor
-      const hang = { p0: [ab + 0.02, bm, zr], p1: [ab + 1.5, bm + 0.25, 0] }, dd = (p) => { const hl = Math.hypot(p.p1[0] - p.p0[0], p.p1[1] - p.p0[1]), L = Math.hypot(hl, p.p0[2] - p.p1[2]); return hl / L; };
+    const lowOk = (r, s) => r.tL[s] >= 0.1, whole = (r, s) => r.tL[s] >= 0.999;
+    const tips = [];
+    // wall plates, on the walls (the north one broken over the broken wall: two lengths, each ending in a stub)
+    const pm = mul(WET.rafter, 0.95), pn = [[a0 - 0.2, WALLBREAK.c0 - 0.02], [WALLBREAK.c1 + 0.02, a1 + 0.2]];
+    R('plate', [a0 - 0.2, bf[1], zp + 0.06], [a1 + 0.2, bf[1], zp + 0.06], 0.30, 0.12, pm, 'w', 'w');
+    R('plate', [pn[0][0], bf[0], zp + 0.06], [pn[0][1], bf[0], zp + 0.06], 0.30, 0.12, pm, 'w', 'b'); splinter(pn[0][1], bf[0], zp + 0.06, [1, 0, 0]);
+    R('plate', [pn[1][1], bf[0], zp + 0.06], [pn[1][0], bf[0], zp + 0.06], 0.30, 0.12, pm, 'w', 'b'); splinter(pn[1][0], bf[0], zp + 0.06, [-1, 0, 0]);
+    for (const r of raf) for (const s of [0, 1]) {
+      const wd = r.k % 2 ? 0.09 : 0.11, F = [r.a, bf[s], zf];
+      if (lowOk(r, s)) {
+        if (whole(r, s)) R('rafter', F, [r.a, bm, zr], wd, RD, col(r.k, s), 'j', 'j');
+        else { const t = [r.a, bAt(s, r.tL[s]), zAt(r.tL[s])]; R('rafter', F, t, wd, RD, col(r.k, s), 'j', 'b'); splinter(t[0], t[1], t[2], slopeDir(s)); if (hash(r.k, 33 + s, seed) < 0.5) tips.push({ t, s, k: r.k }); }
+      }
+      if (r.tT[s] != null) {   // the top piece: still fixed to the ridge, its lower end split off
+        const t = [r.a, bAt(s, r.tT[s]), zAt(r.tT[s])], d = slopeDir(s); R('rafter', t, [r.a, bm, zr], wd, RD, col(r.k, s + 5), 'b', 'j'); splinter(t[0], t[1], t[2], [0, -d[1], -d[2]]);
+        if (hash(r.k, 36 + s, seed) < 0.5) tips.push({ t, s, k: r.k });
+      }
+    }
+    // tie-beams across, on the plates, at the principal rafters: whole where both feet stand, a stump from each plate that is left in the breach
+    raf.forEach((r) => {
+      if (r.k % 2) return;
+      const zc = zp + 0.20;
+      if (whole(r, 0) && whole(r, 1)) { R('tie', [r.a, bf[0], zc], [r.a, bf[1], zc], 0.14, 0.16, mul(WET.rafter, 1.05), 'j', 'j'); return; }
+      for (const s of [0, 1]) {
+        if (!lowOk(r, s)) continue; const h = hash(r.k, 60 + s, seed); if (h < 0.3) continue;
+        const l = 0.6 + 1.5 * hash(r.k, 61 + s, seed), sg = s ? -1 : 1;
+        R('tie', [r.a, bf[s], zc], [r.a, bf[s] + sg * l, zc], 0.14, 0.16, mul(WET.rafter, 1.05), 'j', 'b'); splinter(r.a, bf[s] + sg * l, zc, [0, sg, 0]);
+      }
+    });
+    // the ridge: a west run and an east run, each fixed at a sound rafter and ending in a splintered stub at the gap; the length between hangs from its joint
+    const ridge = (aj, ab, sg) => { R('ridge', [aj, bm, zr], [ab, bm, zr], 0.14, 0.14, WET.rafter, 'j', 'b'); splinter(ab, bm, zr, [sg, 0, 0]); };
+    if (iw >= 0 && iw + 1 < raf.length) {
+      const ext = 0.45 * (0.5 + 0.5 * hash(1, 80, seed)), ab = raf[iw].a + ext; ridge(raf[0].a, ab, 1);
+      const hang = { p0: [ab + 0.02, bm, zr], p1: [ab + 1.5, bm + 0.25, 0] }, dd = (p) => { const hl = Math.hypot(p.p1[0] - p.p0[0], p.p1[1] - p.p0[1]), LL = Math.hypot(hl, p.p0[2] - p.p1[2]); return hl / LL; };
       for (let i = 0; i < 3; i++) hang.p1[2] = 0.055 * dd(hang) + 0.003;
       const q0 = P(hang.p0[0], hang.p0[1], hang.p0[2]), q1 = P(hang.p1[0], hang.p1[1], hang.p1[2]);
       BMR(M, 'drop', q0, q1, 0.11, 0.11, WET.rafter, 0, { loose: true, hung: true, e0: 'j' });
       BMR(M, 'tip', q1, [q1[0] + 0.05, q1[1] + 0.01, q1[2]], 0.1, 0.1, WET.bleach, 0, { attach: true });
     }
-    if (e < raf.length && e > 0) { const ext = 0.45 * (0.5 + 0.5 * hash(2, 80, seed)); ridge(raf[raf.length - 1].a, raf[e].a - ext, -1); }
-    // the purlins, lying on the rafters, their bottom faces on the rafters' top faces; each run is fixed at a sound end and may run on past its last rafter
-    const spans = [[], []];
-    for (const s of [0, 1]) for (const sp of [0.45, 0.75]) {
-      const ok = (r) => r.keep[s] >= sp + 0.03, th = Math.atan2(zr - zf, Math.abs(bm - bf[s])), bp = bAt(s, sp), zc = zAt(sp) + (RD / 2) / Math.cos(th) + PD / 2, run = [];
-      let i = 0; while (i < raf.length && ok(raf[i])) i++; if (i > 0) run.push([0, i - 1, 'w']);
-      if (i < raf.length) { let j = raf.length - 1; while (j >= 0 && ok(raf[j])) j--; if (j < raf.length - 1) run.push([j + 1, raf.length - 1, 'e']); }
-      for (const [i0, i1, side] of run) {
-        let aA = raf[i0].a, aB = raf[i1].a, spanA = aA, spanB = aB;
-        if (side === 'w' && i1 < raf.length - 1) { aB += 0.4; R('purlin', [aA, bp, zc], [aB, bp, zc], PD, PD, mul(WET.rafter, 0.95), 'j', 'b'); splinter(aB, bp, zc, [1, 0, 0], PD); }
-        else if (side === 'e' && i0 > 0) { aA -= 0.4; R('purlin', [aB, bp, zc], [aA, bp, zc], PD, PD, mul(WET.rafter, 0.95), 'j', 'b'); splinter(aA, bp, zc, [-1, 0, 0], PD); }
-        else R('purlin', [aA, bp, zc], [aB, bp, zc], PD, PD, mul(WET.rafter, 0.95), 'j', 'j');
-        spans[s].push({ sp, a0: spanA, a1: spanB });
+    if (ie < raf.length && ie > 0) { const ext = 0.45 * (0.5 + 0.5 * hash(2, 80, seed)); ridge(raf[raf.length - 1].a, raf[ie].a - ext, -1); }
+    // the purlins, lying on the rafters (wherever a rafter piece reaches their height), their bottom faces on the rafters' top faces; a run runs on a little past its last rafter
+    const spans = [[], []], hasAt = (r, s, sp) => (sp + 0.03 <= r.tL[s]) || (r.tT[s] != null && sp - 0.03 >= r.tT[s]);
+    for (const s of [0, 1]) for (const sp of BANDS.map((b) => b[2])) {
+      const th = Math.atan2(zr - zf, Math.abs(bm - bf[s])), bp = bAt(s, sp), zc = zAt(sp) + (RD / 2) / Math.cos(th) + PD / 2;
+      let i = 0;
+      while (i < raf.length) {
+        if (!hasAt(raf[i], s, sp)) { i++; continue; }
+        let j = i; while (j + 1 < raf.length && hasAt(raf[j + 1], s, sp)) j++;
+        let aA = raf[i].a, aB = raf[j].a; const eA = i > 0, eB = j < raf.length - 1, sA = aA, sB = aB;
+        if (eA) aA -= 0.5; if (eB) aB += 0.5;
+        R('purlin', [aA, bp, zc], [aB, bp, zc], PD, PD, mul(WET.rafter, 0.95), eA ? 'b' : 'j', eB ? 'b' : 'j');
+        if (eA) splinter(aA, bp, zc, [-1, 0, 0], PD); if (eB) splinter(aB, bp, zc, [1, 0, 0], PD);
+        spans[s].push({ sp, a0: sA, a1: sB }); i = j + 1;
       }
     }
-    // the roof's own boards and slates, still on where purlins carry them (a panel per bay and half-slope), their undersides on the purlins' tops
-    for (let i = 0; i + 1 < raf.length; i++) for (const s of [0, 1]) for (const band of [0, 1]) {
-      const sp = band ? 0.75 : 0.45, A = raf[i].a, B = raf[i + 1].a;
-      if (!spans[s].some((q) => q.sp === sp && q.a0 <= A + 1e-6 && q.a1 >= B - 1e-6) || hash(i, 90 + s * 2 + band, seed) < 0.1) continue;
-      const t0 = band ? 0.52 : 0.08, t1 = band ? 0.98 : 0.52, th = Math.atan2(zr - zf, Math.abs(bm - bf[s])), off = (RD / 2 + PD) / Math.cos(th), n = s ? [0, 0.6, 0.8] : [0, -0.6, 0.8];
+    // the roof's own boards and slates, still on wherever a purlin carries them and both rafters under them stand (a panel per bay and half-slope)
+    const covered = (r, s, t0, t1) => (t1 <= r.tL[s] - (whole(r, s) ? -1e-6 : 0.005)) || (r.tT[s] != null && t0 >= r.tT[s] + 0.02);
+    const present = [];
+    for (let i = 0; i + 1 < raf.length; i++) for (const s of [0, 1]) for (let band = 0; band < BANDS.length; band++) for (const half of [0, 1]) {
+      const [t0, t1, sp] = BANDS[band], A = raf[i].a, B = raf[i + 1].a, xa = A + (B - A) * half / 2, xb = A + (B - A) * (half + 1) / 2, rs = raf[half ? i + 1 : i], ro = raf[half ? i : i + 1];
+      if (!spans[s].some((q) => q.sp === sp && q.a0 <= xa + 1e-6 && q.a1 >= xb - 1e-6) || !covered(rs, s, t0, t1)) continue;
+      const hh = hash(i * 2 + half, 90 + s * 3 + band, seed);
+      if (hh < 0.07 || (!covered(ro, s, t0, t1) && hh < 0.4)) continue;   // a slate or two gone anywhere; more at the torn rim
+      const th = Math.atan2(zr - zf, Math.abs(bm - bf[s])), off = (RD / 2 + PD) / Math.cos(th), n = s ? [0, 0.6, 0.8] : [0, -0.6, 0.8];
       const q = (a, t, up) => P(a, bAt(s, t), zAt(t) + off + up);
-      M.quad(q(A, t0, 0), q(B, t0, 0), q(B, t1, 0), q(A, t1, 0), [0, 0, -1], WET.boards, 0, [[0, 0], [1.6, 0], [1.6, 1], [0, 1]]);
-      M.quad(q(A, t0, 0.016), q(B, t0, 0.016), q(B, t1, 0.016), q(A, t1, 0.016), n, band ? WET.slate : mul(WET.slate, 0.9), 6, [[0, 0], [1.6, 0], [1.6, 1], [0, 1]]);
-      rec({ kind: 'cover', s, sp, a0: A, a1: B, quad: [q(A, t0, 0), q(B, t0, 0), q(B, t1, 0), q(A, t1, 0)], roof: true });
+      M.quad(q(xa, t0, 0), q(xb, t0, 0), q(xb, t1, 0), q(xa, t1, 0), [0, 0, -1], WET.boards, 0, [[0, 0], [0.8, 0], [0.8, 1], [0, 1]]);
+      M.quad(q(xa, t0, 0.016), q(xb, t0, 0.016), q(xb, t1, 0.016), q(xa, t1, 0.016), n, band === 2 ? WET.slate : mul(WET.slate, 0.9), 6, [[0, 0], [0.8, 0], [0.8, 1], [0, 1]]);
+      rec({ kind: 'cover', s, sp, a0: xa, a1: xb, quad: [q(xa, t0, 0), q(xb, t0, 0), q(xb, t1, 0), q(xa, t1, 0)], roof: true });
     }
     // canvas and tarred line from the airship's hull, caught on the broken rafter ends: a torn skirt hanging and a line trailing
-    tips.slice(0, 7).forEach(({ t, s }, i) => {
-      const [x, y, z] = P(t[0], t[1], t[2]), L = 0.45 + 0.5 * hash(i, 1, seed), wd = 0.2 + 0.2 * hash(i, 2, seed), dy = s ? 0.1 : -0.1;
+    tips.slice(0, 9).forEach(({ t, s }, i) => {
+      const [x, y, z] = P(t[0], t[1], t[2]), Ln = 0.45 + 0.5 * hash(i, 1, seed), wd = 0.2 + 0.2 * hash(i, 2, seed), dy = s ? 0.1 : -0.1;
       rec({ kind: 'hang', top: [x, y, z], roof: true });
-      M.quad([x - wd, y, z], [x + wd, y, z], [x + wd * 0.6, y + dy, z - L], [x - wd * 0.9, y + dy * 1.3, z - L * 0.8], [0, s ? -1 : 1, 0], i % 3 ? WET.canvas : mul(WET.canvas, 0.8), 1, [[0, 0], [2, 0], [2, 2], [0, 2]]);
-      M.quad([x - wd, y, z], [x - wd * 0.9, y + dy * 1.3, z - L * 0.8], [x + wd * 0.6, y + dy, z - L], [x + wd, y, z], [0, s ? 1 : -1, 0], mul(WET.canvas, 0.6), 1, [[0, 0], [1, 0], [1, 1], [0, 1]]);
-      if (i % 2 === 0) M.box(x + wd * 0.3 - 0.008, y + dy * 0.5 - 0.008, z - L - 0.5, x + wd * 0.3 + 0.008, y + dy * 0.5 + 0.008, z - L * 0.6, WET.tar, 1);   // a tarred line, tied to the skirt's hem
+      M.quad([x - wd, y, z], [x + wd, y, z], [x + wd * 0.6, y + dy, z - Ln], [x - wd * 0.9, y + dy * 1.3, z - Ln * 0.8], [0, s ? -1 : 1, 0], i % 3 ? WET.canvas : mul(WET.canvas, 0.8), 1, [[0, 0], [2, 0], [2, 2], [0, 2]]);
+      M.quad([x - wd, y, z], [x - wd * 0.9, y + dy * 1.3, z - Ln * 0.8], [x + wd * 0.6, y + dy, z - Ln], [x + wd, y, z], [0, s ? 1 : -1, 0], mul(WET.canvas, 0.6), 1, [[0, 0], [1, 0], [1, 1], [0, 1]]);
+      if (i % 2 === 0) M.box(x + wd * 0.3 - 0.008, y + dy * 0.5 - 0.008, z - Ln - 0.5, x + wd * 0.3 + 0.008, y + dy * 0.5 + 0.008, z - Ln * 0.6, WET.tar, 1);
     });
-    rec({ kind: 'frame', zp, a0, a1, b0, b1, bm, roof: false });
+    // the shade of the roof that is left, for the sun: a height over each cell it covers (js/light21.js)
+    const sh = new Float32Array(m.w * m.h);
+    for (let cy = 0; cy < m.h; cy++) for (let cx = 0; cx < m.w; cx++) {
+      const x = cx + 0.5, y = cy + 0.5; if (x < a0 || x > a1 || y < b0 || y > b1) continue;
+      const k = Math.max(0, Math.min(raf.length - 2, Math.floor((x - raf[0].a) / 0.9))), s = y < bm ? 0 : 1, t = Math.abs(y - bf[s]) / Math.abs(bm - bf[s]);
+      const ok = (rr) => whole(rr, s) || (t <= rr.tL[s] - 0.04) || (rr.tT[s] != null && t >= rr.tT[s] + 0.04);
+      if (x >= raf[0].a && x <= raf[raf.length - 1].a && ok(raf[k]) && ok(raf[k + 1])) sh[cy * m.w + cx] = zAt(t) + 0.3; else if (x < raf[0].a || x > raf[raf.length - 1].a) sh[cy * m.w + cx] = zp + 0.3;
+    }
+    m.shadeTop = sh;
+    rec({ kind: 'frame', zp, a0, a1, b0, b1, bm, bf, crash: CRASH, wallbreak: WALLBREAK, roof: false });
   }
 
+  const inHole = (x, y) => Math.abs(x - crashX(y)) < crashHW(y);
   function litter(m, M, g, wins) {
-    const seed = U.hashStr(m.id) + 5, a0 = g.a0, a1 = g.a1, b0 = g.b0, b1 = g.b1;
-    const free = (x, y) => U.freeAt(m, x, y), g0 = a0 + 5.2, g1 = a1 - 4.1;
+    const seed = U.hashStr(m.id) + 5, b0 = g.b0, b1 = g.b1;
+    const free = (x, y) => U.freeAt(m, x, y);
     // the slates that came down with the beams: on the floor and on the south row's lids, most of them under the gash
-    for (let i = 0; i < 38; i++) {
-      const x = g0 - 0.5 + (g1 - g0 + 1.2) * hash(i, 1, seed), y = b0 + 0.3 + (b1 - b0 - 0.6) * hash(i, 2, seed);
-      if (!free(x, y) || Math.hypot(x - 8, y - 6.8) < 0.7 || blocked(x, y, 0.2)) continue;
+    for (let i = 0, n = 0; i < 90 && n < 40; i++) {
+      const y = b0 + 0.3 + (b1 - b0 - 0.6) * hash(i, 2, seed), x = crashX(y) + crashHW(y) * 1.1 * (2 * hash(i, 1, seed) - 1);
+      if (!free(x, y) || Math.hypot(x - 8, y - 6.8) < 0.7 || blocked(x, y, 0.2)) continue; n++;
       const w = 0.05 + 0.08 * hash(i, 3, seed), d = 0.04 + 0.06 * hash(i, 4, seed);
       BXR(M, 'slate', x - w, y - d, 0, x + w, y + d, 0.012 + 0.014 * hash(i, 6, seed), hash(i, 5, seed) < 0.3 ? WET.plaster : WET.slate, 6, { loose: true });
     }
     // a few fresh autumn leaves, blown in with the rain
-    for (let i = 0; i < 26; i++) {
-      const x = g0 - 1 + (g1 - g0 + 2) * hash(i, 11, seed + 1), y = b0 + 0.3 + (b1 - b0 - 0.6) * hash(i, 12, seed + 1);
-      if (!free(x, y) || blocked(x, y, 0.08)) continue;
+    for (let i = 0, n = 0; i < 80 && n < 26; i++) {
+      const y = b0 + 0.3 + (b1 - b0 - 0.6) * hash(i, 12, seed + 1), x = crashX(y) + crashHW(y) * 1.3 * (2 * hash(i, 11, seed + 1) - 1);
+      if (!free(x, y) || blocked(x, y, 0.08)) continue; n++;
       const w = 0.035 + 0.025 * hash(i, 13, seed + 1);
       M.box(x - w, y - w * 0.7, 0.003, x + w, y + w * 0.7, 0.007, LEAF[i % 4], 1, { bottom: false });
     }
-    for (const w of wins) for (let i = 0; i < 5; i++) {   // and a little at the foot of each window
+    for (const w of wins) if (!w.broken) for (let i = 0; i < 5; i++) {   // and a little at the foot of each whole window
       const x = w.x + w.nx * (0.35 + 0.4 * hash(i, 14, seed)) + (w.ny ? (hash(i, 15, seed) - 0.5) * 0.8 : 0), y = w.y + w.ny * (0.35 + 0.4 * hash(i, 14, seed)) + (w.nx ? (hash(i, 15, seed) - 0.5) * 0.8 : 0);
       if (free(x, y) && !blocked(x, y, 0.08)) M.box(x - 0.04, y - 0.03, 0.003, x + 0.04, y + 0.03, 0.007, LEAF[(i + 1) % 4], 1, { bottom: false });
     }
-    // wet: darker floor under the gash (ragged, not round)
-    const wet = [[7.4, 4.4, 1.0, 0.6], [11.0, 4.5, 1.1, 0.7], [9.0, 2.3, 0.8, 0.45], [10.2, 6.1, 0.8, 0.4]];
-    wet.forEach(([x, y, rx, ry], i) => {
-      const n = 14, pt = (k) => { const a = k / n * 6.283, r = 0.72 + 0.28 * hash(k % n, i, seed + 9); return [x + Math.cos(a) * rx * r, y + Math.sin(a) * ry * r, 0.0035]; };
+    // wet: darker floor under the gash (ragged, not round), along the line the hull came in on
+    [[2.0, 0.9, 0.5], [3.4, 1.4, 0.6], [4.8, 1.6, 0.7], [6.1, 1.5, 0.45]].forEach(([y, rx, ry], i) => {
+      const x = crashX(y), n = 14, pt = (k) => { const a = k / n * 6.283, r = 0.72 + 0.28 * hash(k % n, i, seed + 9); return [x + Math.cos(a) * rx * r, y + Math.sin(a) * ry * r, 0.0035]; };
       for (let k = 0; k < n; k++) M.quad([x, y, 0.0035], pt(k), pt(k + 1), [x, y, 0.0035], [0, 0, 1], [0.15, 0.18, 0.19], 7, [[0, 0], [1, 0], [1, 1], [0, 1]]);
     });
+  }
+  // the north wall where the hull's forward edge went into it: the top courses knocked out in a ragged V (the two cells are lowered; the stones
+  // still standing make the V's sides), the stones in a spill inside and a scatter outside; the windows the line crosses, struck, their glass on the sills and floor
+  function breakWall(m, M, g, wins) {
+    const seed = U.hashStr(m.id) + 11, X0 = WALLBREAK.c0, X1 = WALLBREAK.c1, base = 0.95, xc = (X0 + X1) / 2;
+    const prof = (x) => base + (CEILZ - base) * Math.pow(Math.min(1, Math.abs(x - xc) / ((X1 - X0) / 2)), 1.25);
+    for (let c = X0; c < X1; c++) rec({ kind: 'wallcap', p0: [c, 0.5, base - 0.1], p1: [c + 1, 0.5, base - 0.1], w: 1, d: 0.2 });   // (the lowered cells' tops, for the stones that rest on them)
+    const ST = [0.5, 0.45, 0.42];
+    for (let x = X0, i = 0; x < X1 - 0.04; i++) {
+      const w = Math.min(X1 - x, 0.2 + 0.2 * hash(i, 1, seed)), mid = x + w / 2, h = prof(mid) - base + (hash(i, 2, seed) - 0.5) * 0.2;
+      if (h > 0.04) BXR(M, 'wallstone', x, 0.04 + 0.16 * hash(i, 3, seed), base, x + w, 0.96 - 0.16 * hash(i, 4, seed), base + h, mul([0.52, 0.5, 0.46], 0.85 + 0.3 * hash(i, 5, seed)), 6, {});
+      x += w;
+    }
+    const stone = (x, y, z0, w, d, h, i, loose) => BXR(M, 'stone', x - w / 2, y - d / 2, z0, x + w / 2, y + d / 2, z0 + h, mul([0.5, 0.48, 0.44], 0.8 + 0.35 * hash(i, 9, seed)), 6, { loose: true });
+    // inside: a spill across the floor from the wall (the wall is at y = 1)
+    let n = 0;
+    for (let i = 0; i < 70 && n < 22; i++) {
+      const x = xc + (hash(i, 11, seed) - 0.5) * (3.2 - 0.9 * hash(i, 12, seed)), y = 1.15 + 2.4 * Math.pow(hash(i, 13, seed), 1.7), w = 0.1 + 0.26 * hash(i, 14, seed), d = 0.1 + 0.2 * hash(i, 15, seed);
+      if (!U.freeAt(m, x, y) || blocked(x, y, 0.22)) continue;
+      let ok = true; for (const q of REC) if (q.kind === 'stone' && Math.hypot(q.p0[0] / 2 + q.p1[0] / 2 - x, (q.p0[1] + q.p1[1]) / 2 - y) < 0.3) { ok = false; break; }
+      if (!ok) continue; n++; stone(x, y, 0, w, d, 0.07 + 0.12 * hash(i, 16, seed), i);
+    }
+    // outside, in the yard: a scatter, and the yard's ground (the room has none of its own beyond the wall)
+    const gy = [0.2, 0.22, 0.18], sn = [0.62, 0.65, 0.66];
+    M.quad([-9, -9, 0], [26, -9, 0], [26, 0, 0], [-9, 0, 0], [0, 0, 1], gy, 1, [[0, 0], [30, 0], [30, 8], [0, 8]]);
+    M.quad([-9, 8, 0], [26, 8, 0], [26, 17, 0], [-9, 17, 0], [0, 0, 1], gy, 1, [[0, 0], [30, 0], [30, 8], [0, 8]]);
+    M.quad([-9, 0, 0], [0, 0, 0], [0, 8, 0], [-9, 8, 0], [0, 0, 1], gy, 1, [[0, 0], [8, 0], [8, 8], [0, 8]]);
+    M.quad([17, 0, 0], [26, 0, 0], [26, 8, 0], [17, 8, 0], [0, 0, 1], gy, 1, [[0, 0], [8, 0], [8, 8], [0, 8]]);
+    void sn;
+    n = 0;
+    for (let i = 100; i < 150 && n < 11; i++) {
+      const x = xc + (hash(i, 11, seed) - 0.5) * 3.0, y = -0.15 - 1.8 * Math.pow(hash(i, 13, seed), 1.5), w = 0.12 + 0.3 * hash(i, 14, seed), d = 0.1 + 0.22 * hash(i, 15, seed);
+      n++; stone(x, y, 0, w, d, 0.08 + 0.2 * hash(i, 16, seed), i);
+    }
+    // the glass: on the floor and sills below each struck window
+    for (const w of wins) if (w.broken) {
+      const sill = w.sill - 0.005, along = (t) => (w.nx ? 0 : t), alongY = (t) => (w.nx ? t : 0), col = [0.74, 0.84, 0.88];
+      rec({ kind: 'sill', p0: [w.x - 0.34 * (w.ny ? 1 : 0) + (w.nx ? w.nx * 0.05 : 0), w.y + (w.ny ? w.ny * 0.05 : 0), sill - 0.02], p1: [w.x + 0.34 * (w.ny ? 1 : 0) + (w.nx ? w.nx * 0.05 : 0), w.y + (w.ny ? w.ny * 0.05 : 0), sill - 0.02], w: 0.1, d: 0.04 });
+      for (let i = 0; i < 9; i++) {   // on the sill
+        const t = (hash(i, 21, seed + w.x) - 0.5) * 0.7, sz = 0.012 + 0.02 * hash(i, 22, seed);
+        BXR(M, 'glass', w.x + t - sz, w.y + w.ny * 0.06 - sz * 0.6, sill, w.x + t + sz, w.y + w.ny * 0.06 + sz * 0.6, sill + 0.004, col, 8, { loose: true });
+      }
+      for (let i = 0; i < 22; i++) {   // on the floor, in a fan from the wall
+        const t = (hash(i, 23, seed + w.y) - 0.5) * (0.7 + 0.5 * hash(i, 24, seed)), r = 0.2 + 1.5 * Math.pow(hash(i, 25, seed), 1.4), sz = 0.01 + 0.025 * hash(i, 26, seed);
+        const x = w.x + (w.nx ? 0 : t) + w.nx * r, y = w.y + (w.nx ? t : 0) + w.ny * r; if (!U.freeAt(m, x, y) || blocked(x, y, sz)) continue;
+        BXR(M, 'glass', x - sz, y - sz * 0.7, 0, x + sz, y + sz * 0.7, 0.004, col, 8, { loose: true });
+      }
+    }
   }
   // the canvas over a shelf: from the wall-top, sagging to a lashed edge in front of the shelf's top
   function tarp(M, p) {
@@ -876,6 +968,7 @@ const ROOMS178 = (function () {
       if (pe) { if (!cnt) m.entities.splice(m.entities.indexOf(pe), 1); else PIECE.set(pe, { t: 'sbook', x: pe.x, y: pe.y }); }
     }
     openAbove(m, M, g);
+    breakWall(m, M, g, wins);
     litter(m, M, g, wins);
     for (const p of all) if (p.t === 'shelf') tarp(M, p);
   }
@@ -1150,6 +1243,6 @@ const ROOMS178 = (function () {
       else if (m.id === TOB) { m._l160 && L6.refresh(); }
     } catch (e) { warnOnce('change', e); }
   });
-  return { TX, TEXTS, BK, BKI, SCR, TOB, LAND, H, stageOf, lossOf, ageOf, degrade, pageHtml, seedsOf, depthAt, rOf, lostWords, lostShare, wearOf, paintPage, paintSheet, paper, sheetClip, dressSheet, vlines, daysSince, breachDay, frozenMap, collected, takeBook, showBook, RATE, classOf, WRECKS, DESK_X, DESK_Y, SABLE, WINDOWS_X, on, applyScr, buildTobit, seated, insideNow, landingTick, tobitTick, LT, T178 };
+  return { TX, TEXTS, BK, BKI, SCR, TOB, LAND, H, stageOf, lossOf, ageOf, degrade, pageHtml, seedsOf, depthAt, rOf, lostWords, lostShare, wearOf, paintPage, paintSheet, paper, sheetClip, dressSheet, vlines, CRASH, WALLBREAK, daysSince, breachDay, breachHours, frozenMap, collected, takeBook, showBook, RATE, classOf, WRECKS, DESK_X, DESK_Y, SABLE, WINDOWS_X, on, applyScr, buildTobit, seated, insideNow, landingTick, tobitTick, LT, T178 };
 })();
 if (typeof window !== 'undefined') window.ROOMS178 = ROOMS178;
