@@ -118,7 +118,7 @@ All palettes not quoted from the books are **[PROPOSED]**, and were accepted on 
 
 **`test/dress182.test.js`: 18 checks, all passing.** It loads every map at 11:00, 19:30 and 23:00 at the three story stages, twice with the switch on and once with it off. It checks that:
 - no lead coat of the Watch is worn outside the Rift (0 found);
-- every one of 894 re-dressed sightings wears its own region's clothes, travellers their home's;
+- every one of 867 re-dressed sightings wears its own region's clothes, travellers their home's;
 - the same person wears the same clothes on two loads;
 - named people keep their pictures;
 - off, every person is put back, and the Lantern Yard's pair is the Watch's again (the game as before);
