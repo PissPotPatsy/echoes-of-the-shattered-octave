@@ -3,14 +3,18 @@
 //  city, no keeper fight; the player a new clerk on his first day). Stage 1: the city's look. Design and canon:
 //  screenshots/p179/DESIGN.md; record: story/Game Layer/Phase 179 - The Organum (record).md.
 //
-//  CANON (quoted in the record with lines): "The towers were pipes. ... Hundreds of them, rising out of the low grey sprawl
-//  of the city in ranks ... Tall and thin and grey, with narrow mouths cut in their sides near the top, and lead caps. ...
-//  in rows, in tiers, in sweeping curved banks across the city from end to end. The streets ran between them in straight
-//  lines, laid out like the ranks of a keyboard." (B3 P2:507). "from the little ones at the edge no higher than a house to
-//  the great ones at the centre over the Choir-Hall, four hundred feet, open at the top" (B4 P2:3110); "the six-hundred-foot
-//  giants round the Choir-Hall" (B3 P2:893). The west gate, "an arch of grey stone under a short rank of grey pipes"
-//  (B4 P2:3206); the waymark "on the west road, two miles out" (B4 P2:3116). Registry Square (B3 P1:1908-1916, P2:553-603).
-//  The owner's pipe heights (8 Dec): house-high at the edge, the great ranks to 400 ft, 600-ft giants round the Choir-Hall.
+//  CANON (quoted in the record with lines; the books as they now read, after the owner's rulings of 8 Dec): "The towers were
+//  pipes. ... Seventeen hundred of them, near enough, rising out of the low grey sprawl of the city in ranks ... Tall and thin
+//  and grey, with narrow mouths cut in their sides near the top, and lead caps. The least of them, at the city's edge, stood
+//  no higher than a house; the great ranks rose to four hundred feet; and round the Choir-Hall stood the giants, six hundred
+//  feet of grey pipe. They stood in rows, in tiers, in sweeping curved banks across the city from end to end. The streets ran
+//  between them in straight lines, laid out like the ranks of a keyboard." (B3 P2:507). "seventeen hundred of them, from the
+//  little ones at the edge no higher than a house, through the great ranks of four hundred feet, to the giants round the
+//  Choir-Hall, six hundred feet, open at the top" (B4 P2:3110); "the six-hundred-foot giants round the Choir-Hall"
+//  (B3 P2:895). "When the Synod spoke, the city played. Every decree, every writ, every verdict of the Arbiterium had a chord"
+//  (B4 P2:3110): the city plays for a law, never the hour (the owner, 8 Dec). The west gate, "an arch of grey stone under a
+//  short rank of grey pipes" (B4 P2:3204); the waymark "on the west road, two miles out" (B4 P2:3116). Registry Square
+//  (B3 P1:1908-1916, P2:553-603).
 //
 //  SCALE: one unit = six feet (a person is one unit tall). A giant is 100 units, a great rank 67, an edge pipe 4 to 6.
 //  MAPS (built only inside the extra's own session): p179_road (the west road, 360 x 64), p179_city (the west half of the
@@ -1731,12 +1735,21 @@ void main() {
     if (s <= 2) {
       card(L.addrH, L.addr, L.addrGo, () => card(L.teaH, L.tea, L.teaGo, () => card(L.ruleH, L.rule, L.ruleGo, () => {
         if (G.tod * 24 < WRIT.h && !fl('p179wr')) G.tod = WRIT.h / 24 - 0.5 / 1440;
-        setf('p179', 3); setTimeout(() => card(L.errandH, L.errand, L.errandGo, () => { setf('p179', 4); }), 6500);
+        setf('p179', 3); errand.at = G.tod * 24;   // the errand card follows by the game's clock (errandTick), never the wall's
       })));
       return true;
     }
     if (s === 5) { setf('p179', 6); G.tod = Math.max(G.tod, 17.6 / 24); card(L.endH, L.end, L.endGo, () => { try { EXTRAS17.finish({ id: ID, text: L.result }); } catch (e) { warnOnce('finish', e); } }); return true; }
     msg(L.officeDoor, '', 5000); return true;
+  }
+  // the errand comes a few minutes of the game's day after the clerk sits down to rule his pages, or after the writ, whichever
+  // is later (Phase 187: this was a 6.5 s wall-clock timer, which opened over whatever session was running by then, and a
+  // save made before it came never had it). Only in this extra, at stage 3, in play; `at` is not saved: after a load, the writ's hour.
+  const errand = { at: -1, after: 0.07 };
+  function errandTick() {
+    if (stage() !== 3 || !active() || G.state !== 'play') return;
+    const h = G.tod * 24, from = Math.max(WRIT.h, errand.at);
+    if (h >= from + errand.after) card(L.errandH, L.errand, L.errandGo, () => { if (stage() === 3) setf('p179', 4); });
   }
   const USE = {
     p179_look: (e) => msg(e.look || e.label || '', '', 9000),
@@ -1792,11 +1805,12 @@ void main() {
   // the night office (Series Bible, Book Four ch. 6), censers on iron stands down the aisles (B4 P2:1110), hymns played on
   // feast-days (B3 P2:511; Harvestmonth has none, Vol VII), Hymn 9 (B3 P2:975), the catechism (Series Bible l. 117-120), a
   // canon of the Church (Canon Placidus Sorell, Book Four). [PROPOSED]: the three offices a day here (dawn at 6.5h, midday at
-  // the noon chord, evening at 19h), the celebrant Canon Ambrel Voss, the readings, homilies and hymns, the numbers.
+  // noon, evening at 19h), the celebrant Canon Ambrel Voss, the readings, homilies and hymns, the numbers.
   const SV = {
     canon: S('Canon Ambrel Voss, in white and gold, at the altar step before the statue'),
     hush: S('Without turning, very low: "Hush. The office."'),
     sit: S('You sit down at the end of the pew, among the clerks. Move to stand up again.'),
+    noSeat: S('There is no free place in the pews near you, and the front rows are kept for the Synod. Look for a gap further back.'),
     hush2: S('A look, and a finger to the lips. Nobody speaks in the Chapel while the note is held.'),
     in: S('The bell for the office: people come in from the lower town and the square and take their places in the pews.'),
     out: S('The office is ended. The people get up and file out in silence.'),
@@ -1805,7 +1819,7 @@ void main() {
   // nine offices, three a day for three days, then round again; each tied to one bay of the vault in turn
   const OFFICES = [
     ['dawn', 0, S('The dawn office. The reading: the Architects made the world and fastened it to the eight Spires.'), [S('"Look up. Over the first bay they are leaning down out of the stars."'), S('"They did not make it and leave it loose. They fastened it. Every nail is a law."'), S('"So we keep the laws, and the laws keep us."')], S('The morning hymn: "Wake, and be one note with the morning."')],
-    ['midday', 1, S('The midday office, at the noon chord. The reading: each Spire sings one law, and the eight make the Octave.'), [S('"Eight Spires, eight laws, and not one of them sings two notes."'), S('"The grain grows by one. The fire burns by one. Your heart keeps time by one."'), S('"When you are tempted to add a voice, remember the second bay."')], S('Hymn 9: "One voice from the eight, and the eight from the One."')],
+    ['midday', 1, S('The midday office. The reading: each Spire sings one law, and the eight make the Octave.'), [S('"Eight Spires, eight laws, and not one of them sings two notes."'), S('"The grain grows by one. The fire burns by one. Your heart keeps time by one."'), S('"When you are tempted to add a voice, remember the second bay."')], S('Hymn 9: "One voice from the eight, and the eight from the One."')],
     ['evening', 2, S('The evening office. The reading: the Synod founded at the Organum, in the year nought.'), [S('"They laid a stone on an empty plain, and the first pipe rose behind it."'), S('"Four hundred and nineteen years, and the stone has not moved."'), S('"Go home quietly. The city is breathing for you."')], S('The evening hymn: "Hold the note through the night, and hand it to the dawn."')],
     ['dawn', 3, S('The dawn office. The reading: the Synod made steward of the Spires.'), [S('"A steward does not own the house. He keeps it."'), S('"The judge, the priest and the clerk: three hands on one rope."'), S('"Your desk is a part of that rope. Rule your pages straight."')], S('The morning hymn, second verse: "Every hand on the rope, every voice on the note."')],
     ['midday', 4, S('The midday office. The reading: the Law given, weighed in the balance and written in the writ.'), [S('"The Law is a balance, and the balance is level."'), S('"No verb with a person at the end of it. The Law does not hate you."'), S('"It only weighs."')], S('Hymn 14: "Level the pans, and the world stands still and true."')],
@@ -1839,6 +1853,24 @@ void main() {
     }
     return out;
   }
+  // the free place in the pews nearest (x, y), within reach: every place of the twelve rows of twelve, outside the rows kept
+  // for the Synod, that no one at this office is coming to or sitting in (Phase 187: the player sat on anyone, even in the
+  // reserved rows). [x, y], or null.
+  const SEAT_REACH = 2.6;
+  function freeSeat(x, y) {
+    const taken = [];
+    for (const e of (G.map && G.map.entities) || []) if (e && e._wor && !e._chor && e._seat) taken.push(e._seat);
+    let best = null, bd = SEAT_REACH;
+    for (let q = RESV; q < NROW; q++) {
+      const r = NROW - 1 - q, sy = 4.42 + r * 1.5;
+      for (const [xa, xb] of [[10.2, 15.6], [17.4, 22.8]]) for (let i = 0; i < PERROW / 2; i++) {
+        const sx = xa + 0.45 + i * (xb - xa - 0.9) / 5, d = Math.hypot(sx - x, sy - y);
+        if (d >= bd || taken.some((s) => Math.abs(s[0] - sx) < 0.05 && Math.abs(s[1] - sy) < 0.05)) continue;
+        best = [sx, sy]; bd = d;
+      }
+    }
+    return best;
+  }
   function stageOffice(m) {
     dropAll(m); WALK.length = 0;
     const hr = G.tod * 24, A = officeAt(hr, G.day | 0);
@@ -1853,6 +1885,15 @@ void main() {
     });
     for (let i = 0; i < 8; i++) put(m, 'ch' + i, { sprite: 'p179_chor', x: i < 4 ? 10.0 : 23.0, y: 23.7 + (i % 4) * 1.0, facing: i < 4 ? 0 : Math.PI, label: L.pray, look: L.pray, use: 'p179_hush', _wor: true, _chor: true });
     put(m, 'canon', { sprite: 'p179_canon', x: AP.x, y: 28.9, facing: -Math.PI / 2, label: SV.canon, look: SV.canon, use: 'p179_hush', solid: true, _canon: true });
+  }
+  // a worshipper's own look: the Organum's clothes (js/dress182.js, behind its switch) for the townsfolk, chosen as dress182
+  // chooses them, by the figure's key. The service sets the picture every tick (seated, standing, walking), so it sets the
+  // dressed one; dress182 marks a figure once and would not dress it again (Phase 187: the clothes lasted one tick).
+  function dressed(e) {
+    const b = e._base;
+    if ((b !== 'townsman' && b !== 'townswoman') || typeof DRESS182 === 'undefined' || !DRESS182.on || !DRESS182.on() || !DRESS182.lookFor) return b;
+    if (e._orgLook === undefined || e._orgLookOf !== b) { e._orgLookOf = b; e._orgLook = DRESS182.lookFor(CHAPEL, b, e._p179, null) || b; }
+    return e._orgLook;
   }
   function tickOffice() {
     if (!hasG() || G.mapId !== CHAPEL || !G.map) return;
@@ -1869,7 +1910,10 @@ void main() {
         const [sx, sy] = e._seat, path = [[AP.x, 0.9], [AP.x, sy], [sx, sy]], L1 = sy - 0.9, L2 = Math.abs(sx - AP.x), d = k * (L1 + L2);
         e.hidden = k <= 0.001 || (outT >= 1);
         if (d <= L1) { e.x = AP.x; e.y = 0.9 + d; e.facing = outT > 0 ? -Math.PI / 2 : Math.PI / 2; } else { e.x = AP.x + Math.sign(sx - AP.x) * (d - L1); e.y = sy; e.facing = Math.sign(sx - AP.x) > 0 ? 0 : Math.PI; }
-        const sitting = k >= 1 && t >= 0 && t <= OLEN && !hymn; e.sprite = sitting ? seat(e._base) : e._base; e.yOff = sitting ? -0.27 : 0; if (sitting) e.facing = undefined;   // on the seat, not the floor; a seated picture has one face void path;
+        const sitting = k >= 1 && t >= 0 && t <= OLEN && !hymn, look = dressed(e), plainS = sitting ? seat(e._base) : e._base, want = sitting ? seat(look) : look;
+        e.sprite = want; e.yOff = sitting ? -0.27 : 0; if (sitting) e.facing = undefined;   // on the seat, not the floor; a seated picture has one face void path;
+        // js/dress182.js's mark kept true to the picture set here, so its switch can put the plain one back (Phase 187)
+        if (want !== plainS) e._d182 = { from: plainS, to: want };
       }
       if (e._canon) { e.hidden = t < -0.05 || t > OLEN + 0.05; const ph = Math.floor(t * 60 / 4) % 3; e.animSprite = ph === 1 && Engine.sprites.deacon_a1 ? null : null; e.facing = ph === 2 ? Math.PI / 2 : -Math.PI / 2; e._gest = ph; e.sprite = ph === 1 ? 'p179_canon_up' : 'p179_canon'; }
     }
@@ -1996,6 +2040,8 @@ void main() {
   }
   function glassLook() { const g = glassAt() || (() => { const t = apseAt(); return t ? { text: t } : null; })(); if (!g) return false; msg(g.text, '', 9000); return true; }
   function start() {
+    // a new visit: no writ shaking, no chord held, no errand pending from a visit before (Phase 187)
+    WRIT.t = -1; hour.t = 0; errand.at = -1;
     paintTextures();
     // the new clerk carries no blade [PROPOSED]
     if (G.player) { G.player.weapons = ['hands']; G.player.weapon = 0; }
@@ -2016,6 +2062,7 @@ void main() {
     if (hour.t > 0) hour.t -= dt || 0.05; else tickWalkers();
     if (WRIT.t >= 0) { WRIT.t += dt || 0.05; if (WRIT.t < 12 && !plain()) Engine.cam.bob = Math.sin(WRIT.t * 37) * 0.6 * Math.min(1, WRIT.t / 2.5) * Math.max(0, 1 - (WRIT.t - 9) / 3); if (WRIT.t > 40) WRIT.t = -1; }
     onArea();
+    try { errandTick(); } catch (e) { warnOnce('errand', e); }
     try { tickOffice(); } catch (e) { warnOnce('office', e); }
     if (seat179.on) { const c = Engine.cam; if (G.mapId !== CHAPEL || Math.hypot(c.x - seat179.x, c.y - seat179.y) > 0.08) seat179.on = false; else c.z = 0.6; }
     const c = Engine.cam;
@@ -2055,6 +2102,16 @@ void main() {
   }
   function wire() {
     landmarks(); optionsRow();
+    // a save made inside the extra names the extra's maps: restoreGame rebuilds the maps with buildAllMaps, so while the extra
+    // runs they are built with the rest (as js/valley180.js does), or the save is refused as pointing nowhere (Phase 187)
+    if (typeof buildAllMaps === 'function') {
+      const _b = buildAllMaps;
+      buildAllMaps = function () {
+        const maps = _b.apply(this, arguments);
+        try { if (maps && active()) { paintTextures(); maps[CITY] = buildCity(); maps[ROAD] = buildRoad(); maps[CHAPEL] = buildChapel(); maps[RECV] = buildRecv(); } } catch (e) { warnOnce('maps', e); }
+        return maps;
+      };
+    }
     if (typeof R3D !== 'undefined' && R3D.addPass) { try { R3D.addPass(pass); R3D.addPass(lightPass); } catch (e) { warnOnce('pass', e); } }
     // in the Chapel, Use while looking up at the glass reads the panel over you
     if (typeof interact === 'function') {
@@ -2064,7 +2121,11 @@ void main() {
           if (hasG() && G.map && (isOurs(G.mapId) || G.mapId === RECV)) {
             if (glassLook()) return;
             if (G.mapId === CHAPEL && !seat179.on) { const c = Engine.cam, A = officeAt(G.tod * 24, G.day | 0), inPew = ((c.x > 10.2 && c.x < 15.6) || (c.x > 17.4 && c.x < 22.8)) && c.y > 4 && c.y < 22.5;
-              if (A && A.t > -0.1 && A.t < OLEN && inPew) { const r = Math.round((c.y - 4.45) / 1.5); seat179.on = true; seat179.x = c.x; seat179.y = 4.45 + r * 1.5; c.y = seat179.y; c.dir = Math.PI / 2; msg(SV.sit, '', 5000); return; } }
+              if (A && A.t > -0.1 && A.t < OLEN && inPew) {
+                const p = freeSeat(c.x, c.y);
+                if (!p) { msg(SV.noSeat, '', 6000); return; }
+                seat179.on = true; seat179.x = p[0]; seat179.y = p[1]; c.x = p[0]; c.y = p[1]; c.dir = Math.PI / 2; msg(SV.sit, '', 5000); return;
+              } }
             const e = Engine.pick(G.ents, typeof USE_RANGE !== 'undefined' ? USE_RANGE : 1.6);
             if (e && e._p179 && USE[e.use]) { USE[e.use](e); return; }
             const w = Engine.pickWall(2.0);
