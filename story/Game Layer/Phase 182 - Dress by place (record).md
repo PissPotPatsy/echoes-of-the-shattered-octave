@@ -145,4 +145,4 @@ All palettes not quoted from the books are **[PROPOSED]**, and were accepted on 
 ## 5. Open
 
 - **[PROPOSED] palettes.** They were accepted on 8 Dec. The owner may still want any region's colours changed, which is a one-line change each.
-- **The Valley** (`js/valley180.js`) is still a stub. When it is built, its Express passengers "had their hats on" (B3 P1:109) and wear the dress of 398, through this module.
+- **The Valley** was built in Phase 180 (merged from main during this phase), with its own pictures of the Express's passengers (`p180_*`). This module leaves the Valley as Phase 180 dressed it.

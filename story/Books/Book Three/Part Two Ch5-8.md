@@ -508,9 +508,9 @@ The towers were pipes. That was the first thing anyone saw. Seventeen hundred of
 
 When the Synod spoke, the city played.
 
-She had heard it play. Every hour, on the hour, the bellows under the Choir-Hall drove air into the ranks. The city sounded the hour in a single chord that went out across the low land for thirty miles, and every clerk in every office in the Organum looked up from his desk and then down again. On feast-days it played hymns. On the day the Edict of Symmetry was proclaimed, the old clerks said, it had played for nine hours without stopping, and three people in the lower city had bled from the ears.
+She had heard it play. The Organum did not sound the hours, and it did not keep the feasts; the bellows under the Choir-Hall drove air into the ranks only when a law was made. Every decree of the Synod, every writ of the Office, every verdict of the Arbiterium had its chord, and when one was passed the city sounded it in a single chord that went out across the low land for thirty miles, and every clerk in every office in the Organum looked up from his desk and then down again. On the day the Edict of Symmetry was proclaimed, the old clerks said, it had played for nine hours without stopping, and three people in the lower city had bled from the ears.
 
-She had walked to work through it every morning for three years. She had stopped hearing it in a week.
+She had walked to work through the breathing of the pipes every morning for three years, and through the chords of a thousand writs. She had stopped hearing them in a week.
 
 She heard it now, from the cutter's rail, from twenty miles out. The low vast breath of the pipes in the wind. And under it, so deep she was not sure she heard it at all, something else. From below. From under the city. A sound like a very large thing breathing slowly in its sleep.
 
@@ -892,7 +892,7 @@ It came up through the floor first, as a shudder in the soles of her boots, thou
 
 Then the sound.
 
-Every pipe in the city at once. Every tower, every rank, from the house-high pipes of the lower city to the six-hundred-foot giants round the Choir-Hall. Not the hour. She knew the hour; she had heard it ten thousand times. This was not the hour. This was a chord she had heard only once in her life, in her first month at the Office, at a drill. It was the deepest the city could sound, and the widest, every note in every rank at full breath at once, so loud that it did not sound like sound. It sounded like the air turning solid. The lamp on its bracket on the wall flickered and nearly went out. Somewhere below her, through two floors of stone, glass broke.
+Every pipe in the city at once. Every tower, every rank, from the house-high pipes of the lower city to the six-hundred-foot giants round the Choir-Hall. Not a writ. She knew the writs; she had heard a thousand of them. This was not a writ. This was a chord she had heard only once in her life, in her first month at the Office, at a drill. It was the deepest the city could sound, and the widest, every note in every rank at full breath at once, so loud that it did not sound like sound. It sounded like the air turning solid. The lamp on its bracket on the wall flickered and nearly went out. Somewhere below her, through two floors of stone, glass broke.
 
 The Lock.
 
