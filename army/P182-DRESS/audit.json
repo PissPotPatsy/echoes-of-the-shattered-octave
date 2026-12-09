@@ -1,0 +1,9189 @@
+{
+ "maps": {
+  "tavern": {
+   "name": "The Boar & Dulcimer",
+   "w": 17,
+   "h": 12,
+   "outdoor": false,
+   "seen": {
+    "hetty": {
+     "n": 8,
+     "ids": [
+      "hetty"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "vane": {
+     "n": 9,
+     "ids": [
+      "vane"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "townsman": {
+     "n": 22,
+     "ids": [
+      "townsman",
+      "p11_dicer"
+     ],
+     "src": [
+      "map",
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "townswoman": {
+     "n": 4,
+     "ids": [
+      "p15_dealer",
+      "townswoman"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p16f_cutter": {
+     "n": 9,
+     "ids": [
+      "moor_bookseller"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_man_a_l160s0": {
+     "n": 5,
+     "ids": [
+      "p157_drinker"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_c_l160s0": {
+     "n": 5,
+     "ids": [
+      "p157_drinker",
+      "p176_hummer"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_drover_l160s0": {
+     "n": 2,
+     "ids": [
+      "p157_drinker"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "townsman_l160s0": {
+     "n": 4,
+     "ids": [
+      "p157_drinker"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmer_l160s0": {
+     "n": 1,
+     "ids": [
+      "p157_drinker"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_a_l160s1": {
+     "n": 4,
+     "ids": [
+      "p157_drinker",
+      "p176_hummer"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "townswoman_l160s0": {
+     "n": 4,
+     "ids": [
+      "p157_drinker"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmwife_l160s0": {
+     "n": 2,
+     "ids": [
+      "p157_drinker"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_b_l160s0": {
+     "n": 2,
+     "ids": [
+      "p157_drinker"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "townsman_l160s1": {
+     "n": 3,
+     "ids": [
+      "p157_drinker",
+      "p176_hummer"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_c": {
+     "n": 1,
+     "ids": [
+      "p176_corwen"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_wom_b_l160s0": {
+     "n": 3,
+     "ids": [
+      "p176_hummer"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "lyra_house": {
+   "name": "Lyra Ashgrove's house",
+   "w": 12,
+   "h": 9,
+   "outdoor": false,
+   "seen": {
+    "lyra": {
+     "n": 9,
+     "ids": [
+      "lyra"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "greenhall": {
+   "name": "The Greenhall",
+   "w": 17,
+   "h": 12,
+   "outdoor": false,
+   "seen": {
+    "aldric": {
+     "n": 9,
+     "ids": [
+      "aldric"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "vosk": {
+     "n": 9,
+     "ids": [
+      "vosk"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "townsman": {
+     "n": 15,
+     "ids": [
+      "townsman",
+      "p16h_mossbrook",
+      "p15l_clerk"
+     ],
+     "src": [
+      "map",
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p60_man_a_l160s0": {
+     "n": 3,
+     "ids": [
+      "p159_petitioner"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmwife_l160s0": {
+     "n": 1,
+     "ids": [
+      "p159_petitioner"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmer_l160s0": {
+     "n": 1,
+     "ids": [
+      "p159_petitioner"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "townsman_l160s0": {
+     "n": 1,
+     "ids": [
+      "p159_petitioner"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "surgery": {
+   "name": "Rooke's surgery",
+   "w": 11,
+   "h": 9,
+   "outdoor": false,
+   "seen": {
+    "rooke": {
+     "n": 9,
+     "ids": [
+      "rooke"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "mill": {
+   "name": "The Carders' mill",
+   "w": 14,
+   "h": 12,
+   "outdoor": false,
+   "seen": {
+    "nell": {
+     "n": 9,
+     "ids": [
+      "nell"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "pim": {
+     "n": 9,
+     "ids": [
+      "pim"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "townsman": {
+     "n": 9,
+     "ids": [
+      "townsman"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "chapel": {
+   "name": "The Chapel of the Carillon",
+   "w": 13,
+   "h": 13,
+   "outdoor": false,
+   "seen": {
+    "townswoman": {
+     "n": 9,
+     "ids": [
+      "townswoman"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "townsman": {
+     "n": 3,
+     "ids": [
+      "p16h_orrin"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "tannery": {
+   "name": "The tannery",
+   "w": 15,
+   "h": 10,
+   "outdoor": false,
+   "seen": {
+    "townsman": {
+     "n": 9,
+     "ids": [
+      "p29_sim"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "townswoman": {
+     "n": 9,
+     "ids": [
+      "p29_moll"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_man_a": {
+     "n": 1,
+     "ids": [
+      "p159_hand"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_c": {
+     "n": 1,
+     "ids": [
+      "p159_hand"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_b_l160s0": {
+     "n": 1,
+     "ids": [
+      "p160_hand"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "orla_house": {
+   "name": "Orla Hale's house",
+   "w": 10,
+   "h": 8,
+   "outdoor": false,
+   "seen": {
+    "orla": {
+     "n": 9,
+     "ids": [
+      "orla"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "underhedge": {
+   "name": "The Under-hedge",
+   "w": 34,
+   "h": 30,
+   "outdoor": false,
+   "seen": {
+    "hollow": {
+     "n": 9,
+     "ids": [
+      "hollow"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "oakhaven": {
+   "name": "Oakhaven",
+   "w": 70,
+   "h": 64,
+   "outdoor": true,
+   "seen": {
+    "harrow": {
+     "n": 9,
+     "ids": [
+      "harrow"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "bettany": {
+     "n": 9,
+     "ids": [
+      "bettany"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "tam": {
+     "n": 9,
+     "ids": [
+      "tam"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "hob": {
+     "n": 9,
+     "ids": [
+      "hob"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "townsman": {
+     "n": 72,
+     "ids": [
+      "townsman",
+      "n28_hummer"
+     ],
+     "src": [
+      "map",
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "townswoman": {
+     "n": 71,
+     "ids": [
+      "townswoman",
+      "p13h_wenna",
+      "p16h_dessa",
+      "p9_ada",
+      "p12_baker",
+      "p60_rowwife",
+      "n28_hummer"
+     ],
+     "src": [
+      "map",
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p17c_child": {
+     "n": 5,
+     "ids": [
+      "p60_tullboy",
+      "p60_kidA",
+      "p60_kidB",
+      "p60_kidC",
+      "p60_wicker"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_wom_a": {
+     "n": 2,
+     "ids": [
+      "p60_dyer",
+      "p60_farmwife"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_wom_c": {
+     "n": 2,
+     "ids": [
+      "p60_washer",
+      "p60_grafterwife"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_wom_b": {
+     "n": 3,
+     "ids": [
+      "p60_chandlerwife",
+      "p60_appleA",
+      "p60_fishgirl"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_c": {
+     "n": 6,
+     "ids": [
+      "p60_carpenter",
+      "p60_woolman",
+      "p60_watchA",
+      "p60_drinkB",
+      "p157_lamp"
+     ],
+     "src": [
+      "transient",
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_b": {
+     "n": 6,
+     "ids": [
+      "p60_thatcher",
+      "p60_hayman",
+      "p60_water",
+      "p60_gossipM",
+      "p60_drinkA",
+      "p157_lamp"
+     ],
+     "src": [
+      "transient",
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_a": {
+     "n": 4,
+     "ids": [
+      "p60_appleB",
+      "p60_fuller",
+      "p60_oldman",
+      "p60_watchB"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "clearing": {
+   "name": "Outside the Hedge",
+   "w": 40,
+   "h": 36,
+   "outdoor": true,
+   "seen": {
+    "kaelen": {
+     "n": 9,
+     "ids": [
+      "kaelen"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "sable": {
+     "n": 9,
+     "ids": [
+      "umber"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "townsman": {
+     "n": 6,
+     "ids": [
+      "p16h_steward",
+      "p9_tomas"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "proctor": {
+     "n": 3,
+     "ids": [
+      "p16h_vause"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_a": {
+     "n": 1,
+     "ids": [
+      "p60_cl_hedge"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmwife": {
+     "n": 2,
+     "ids": [
+      "p150_drover"
+     ],
+     "src": [
+      "life155"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "quarry": {
+   "name": "The Oakhaven Quarry",
+   "w": 44,
+   "h": 44,
+   "outdoor": false,
+   "seen": {
+    "hollow": {
+     "n": 36,
+     "ids": [
+      "hollow"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "tobiah": {
+     "n": 9,
+     "ids": [
+      "tobiah"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p60_man_drab": {
+     "n": 4,
+     "ids": [
+      "p60_q127_dayA",
+      "p60_q127_dayC",
+      "p60_q127_nightB"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_drab2": {
+     "n": 3,
+     "ids": [
+      "p60_q127_dayB",
+      "p60_q127_nightA"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "rootvault": {
+   "name": "The Root-vault",
+   "w": 44,
+   "h": 44,
+   "outdoor": false,
+   "seen": {
+    "hollow": {
+     "n": 9,
+     "ids": [
+      "hollow"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "whispergrove": {
+   "name": "Whisper-Grove — the Sunken Court",
+   "w": 48,
+   "h": 48,
+   "outdoor": true,
+   "seen": {
+    "hollow": {
+     "n": 234,
+     "ids": [
+      "hollow",
+      "lamplighter",
+      "p60_argA",
+      "p60_sweep",
+      "p60_baker",
+      "p60_joiner",
+      "p60_rake"
+     ],
+     "src": [
+      "map",
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "vane": {
+     "n": 9,
+     "ids": [
+      "vane_wg"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "lyra": {
+     "n": 9,
+     "ids": [
+      "lyra_wg"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "kaelen": {
+     "n": 9,
+     "ids": [
+      "kaelen_wg"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "sable": {
+     "n": 9,
+     "ids": [
+      "sable_wg"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "halder": {
+     "n": 9,
+     "ids": [
+      "halder"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "cat": {
+     "n": 9,
+     "ids": [
+      "cat"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p62_hollow_a": {
+     "n": 36,
+     "ids": [
+      "p60_coat",
+      "p60_bucket",
+      "p60_moot",
+      "p60_mother"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p62_hollow_b": {
+     "n": 36,
+     "ids": [
+      "p60_argB",
+      "p60_stall",
+      "p60_clock",
+      "p60_letter"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p62_hollow_c": {
+     "n": 36,
+     "ids": [
+      "p60_plate",
+      "p60_wash",
+      "p60_gather",
+      "p60_shawl"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "townsman": {
+     "n": 6,
+     "ids": [
+      "p15l_veil"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "cloister": {
+   "name": "The Cloister of the Lost Choir",
+   "w": 20,
+   "h": 16,
+   "outdoor": false,
+   "seen": {}
+  },
+  "malting": {
+   "name": "The Malting — Relief Station Nineteen",
+   "w": 30,
+   "h": 22,
+   "outdoor": false,
+   "seen": {
+    "hollow": {
+     "n": 18,
+     "ids": [
+      "hollow",
+      "bettis"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "quist": {
+     "n": 9,
+     "ids": [
+      "quist"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p61_clerk_l160s0": {
+     "n": 5,
+     "ids": [
+      "p156_clerk"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "part3"
+     ],
+     "named": false
+    },
+    "townsman_l160s0": {
+     "n": 3,
+     "ids": [
+      "p156_clerk"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "part3"
+     ],
+     "named": false
+    },
+    "p61_clerk_l160s1": {
+     "n": 2,
+     "ids": [
+      "p156_clerk"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "part3"
+     ],
+     "named": false
+    }
+   }
+  },
+  "catacombs": {
+   "name": "The Whisper Catacombs",
+   "w": 36,
+   "h": 30,
+   "outdoor": false,
+   "seen": {}
+  },
+  "wickhouse": {
+   "name": "The Wick House",
+   "w": 10,
+   "h": 8,
+   "outdoor": false,
+   "seen": {}
+  },
+  "deepwoods": {
+   "name": "The Deep Woods",
+   "w": 56,
+   "h": 56,
+   "outdoor": true,
+   "seen": {
+    "vane": {
+     "n": 9,
+     "ids": [
+      "vane_dw"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "tobiah": {
+     "n": 9,
+     "ids": [
+      "tobiah_dw"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "mags": {
+     "n": 9,
+     "ids": [
+      "mags_dw"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "lyra": {
+     "n": 9,
+     "ids": [
+      "lyra_dw"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "kaelen": {
+     "n": 9,
+     "ids": [
+      "kaelen_dw"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "sexton": {
+     "n": 9,
+     "ids": [
+      "sexton"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "mourner": {
+     "n": 36,
+     "ids": [
+      "mourner"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "wren": {
+     "n": 9,
+     "ids": [
+      "wren"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p17c_child": {
+     "n": 48,
+     "ids": [
+      "p156_child"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "pim": {
+     "n": 6,
+     "ids": [
+      "p156_child"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "hetty": {
+     "n": 9,
+     "ids": [
+      "p156_hetty"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "nell": {
+     "n": 6,
+     "ids": [
+      "p156_nell"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "bettany": {
+     "n": 9,
+     "ids": [
+      "p156_bettany"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "townsman": {
+     "n": 24,
+     "ids": [
+      "p156_refugee"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "townswoman": {
+     "n": 57,
+     "ids": [
+      "p156_refugee",
+      "p156_dye"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p16k_pennick": {
+     "n": 9,
+     "ids": [
+      "p156_pennick"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmwife": {
+     "n": 6,
+     "ids": [
+      "p156_refugee"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmer": {
+     "n": 12,
+     "ids": [
+      "p156_refugee"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_drover": {
+     "n": 6,
+     "ids": [
+      "p156_refugee"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_picker": {
+     "n": 6,
+     "ids": [
+      "p156_refugee"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmgirl": {
+     "n": 6,
+     "ids": [
+      "p156_refugee"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "mausoleum": {
+   "name": "The Mausoleum of Chords",
+   "w": 40,
+   "h": 34,
+   "outdoor": false,
+   "seen": {}
+  },
+  "belfry": {
+   "name": "The Bell-Tower",
+   "w": 14,
+   "h": 10,
+   "outdoor": false,
+   "seen": {}
+  },
+  "cooper_house": {
+   "name": "Your House on Cooper's Row",
+   "w": 12,
+   "h": 9,
+   "outdoor": false,
+   "seen": {}
+  },
+  "arena": {
+   "name": "The Trial of the Narrow (Under-Pit)",
+   "w": 18,
+   "h": 18,
+   "outdoor": false,
+   "seen": {}
+  },
+  "watchhouse": {
+   "name": "Oakhaven Watch-house",
+   "w": 14,
+   "h": 10,
+   "outdoor": false,
+   "seen": {}
+  },
+  "greenroot": {
+   "name": "Greenroot",
+   "w": 36,
+   "h": 28,
+   "outdoor": true,
+   "seen": {
+    "p130_ketty": {
+     "n": 3,
+     "ids": [
+      "p130_ketty"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": true
+    },
+    "p150_drover": {
+     "n": 2,
+     "ids": [
+      "p152_carter"
+     ],
+     "src": [
+      "life155"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmwife": {
+     "n": 2,
+     "ids": [
+      "p152_carter"
+     ],
+     "src": [
+      "life155"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   },
+   "moved": "clearing"
+  },
+  "greenroot_chapel": {
+   "name": "The Chapel of Greenroot",
+   "w": 16,
+   "h": 13,
+   "outdoor": false,
+   "seen": {},
+   "moved": "clearing"
+  },
+  "greenroot_crypt": {
+   "name": "The Greenroot Undercroft",
+   "w": 34,
+   "h": 26,
+   "outdoor": false,
+   "seen": {},
+   "moved": "clearing"
+  },
+  "p13h_tarrow": {
+   "name": "The Tarrows' house",
+   "w": 20,
+   "h": 14,
+   "outdoor": false,
+   "seen": {}
+  },
+  "flume_road": {
+   "name": "The Flume Road",
+   "w": 64,
+   "h": 32,
+   "outdoor": true,
+   "seen": {
+    "townswoman": {
+     "n": 3,
+     "ids": [
+      "p29_ennis"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   },
+   "moved": "oakhaven"
+  },
+  "flume_landing": {
+   "name": "Stillwater Landing",
+   "w": 34,
+   "h": 26,
+   "outdoor": true,
+   "seen": {
+    "p16f_keeper": {
+     "n": 1,
+     "ids": [
+      "p16f_pellam"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": true
+    },
+    "p16f_dockwoman": {
+     "n": 6,
+     "ids": [
+      "p16f_madge",
+      "p29_prue"
+     ],
+     "src": [
+      "map",
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": true
+    },
+    "p16f_cutter": {
+     "n": 3,
+     "ids": [
+      "p16f_orrin"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": true
+    },
+    "p16f_rafter": {
+     "n": 3,
+     "ids": [
+      "p16f_wife"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": true
+    },
+    "p16f_dockman": {
+     "n": 10,
+     "ids": [
+      "p16f_hand",
+      "p29_corvin",
+      "p157_dock"
+     ],
+     "src": [
+      "map",
+      "transient",
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": true
+    },
+    "p60_man_a": {
+     "n": 3,
+     "ids": [
+      "p60_ld_barrel",
+      "p157_dock"
+     ],
+     "src": [
+      "transient",
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_b": {
+     "n": 3,
+     "ids": [
+      "p60_ld_rope",
+      "p157_dock"
+     ],
+     "src": [
+      "transient",
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_wom_b": {
+     "n": 1,
+     "ids": [
+      "p60_ld_eel"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p100_tr_b": {
+     "n": 2,
+     "ids": [
+      "p157_dock"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p148_t1": {
+     "n": 2,
+     "ids": [
+      "p157_dock"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmer": {
+     "n": 4,
+     "ids": [
+      "p152_timber"
+     ],
+     "src": [
+      "life155"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_drover": {
+     "n": 2,
+     "ids": [
+      "p152_timber"
+     ],
+     "src": [
+      "life155"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_picker": {
+     "n": 2,
+     "ids": [
+      "p152_timber"
+     ],
+     "src": [
+      "life155"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p100_tr_d": {
+     "n": 1,
+     "ids": [
+      "p157_smuggler"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p148_t3": {
+     "n": 1,
+     "ids": [
+      "p157_smuggler"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p148_t2": {
+     "n": 1,
+     "ids": [
+      "p157_smuggler"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p148_t5": {
+     "n": 1,
+     "ids": [
+      "p157_smuggler"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   },
+   "moved": "oakhaven"
+  },
+  "flume_lowrings": {
+   "name": "The Low Rings",
+   "w": 38,
+   "h": 30,
+   "outdoor": true,
+   "seen": {
+    "p16f_dockman": {
+     "n": 3,
+     "ids": [
+      "p29_gil"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p16f_dockwoman": {
+     "n": 3,
+     "ids": [
+      "p29_ysolde"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_c": {
+     "n": 1,
+     "ids": [
+      "p60_lr_salvage"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_wom_a": {
+     "n": 1,
+     "ids": [
+      "p60_lr_boards"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   },
+   "moved": "oakhaven"
+  },
+  "p16d_lower": {
+   "name": "The Lower Plazas",
+   "w": 40,
+   "h": 32,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p16h_vestry": {
+   "name": "The vestry and undercroft",
+   "w": 28,
+   "h": 17,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p16h_depot3": {
+   "name": "Depot Three, after hours",
+   "w": 30,
+   "h": 18,
+   "outdoor": false,
+   "seen": {
+    "townswoman": {
+     "n": 3,
+     "ids": [
+      "p16h_ines"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p16k_kestrel_deck": {
+   "name": "The Drift-Kestrel, deck",
+   "w": 60,
+   "h": 40,
+   "outdoor": true,
+   "seen": {
+    "vane": {
+     "n": 6,
+     "ids": [
+      "p16k_vane"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "mags": {
+     "n": 3,
+     "ids": [
+      "p16k_mags"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "part3"
+     ],
+     "named": false
+    }
+   },
+   "moved": "whispergrove"
+  },
+  "p16k_kestrel_below": {
+   "name": "The Drift-Kestrel, below-decks",
+   "w": 30,
+   "h": 14,
+   "outdoor": false,
+   "seen": {
+    "p16k_pennick": {
+     "n": 6,
+     "ids": [
+      "p16k_pennick"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   },
+   "moved": "whispergrove"
+  },
+  "cantabile_harbour": {
+   "name": "Port Cantabile",
+   "w": 96,
+   "h": 68,
+   "outdoor": true,
+   "seen": {
+    "mags": {
+     "n": 9,
+     "ids": [
+      "p17c_mags"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p17c_oona": {
+     "n": 9,
+     "ids": [
+      "p17c_oona"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p17c_bessa": {
+     "n": 9,
+     "ids": [
+      "p17c_bessa"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p17c_quain": {
+     "n": 9,
+     "ids": [
+      "p17c_quain"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p17c_teel": {
+     "n": 9,
+     "ids": [
+      "p17c_teel"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p17c_dunmore": {
+     "n": 9,
+     "ids": [
+      "p17c_dunmore"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p17c_hesper": {
+     "n": 9,
+     "ids": [
+      "p17c_hesper"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p17c_hand": {
+     "n": 15,
+     "ids": [
+      "p17c_hand",
+      "p60_diverB",
+      "p60_nightfish"
+     ],
+     "src": [
+      "map",
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p17c_wife": {
+     "n": 9,
+     "ids": [
+      "p17c_wife"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p60_wom_a": {
+     "n": 9,
+     "ids": [
+      "p60_netA",
+      "p60_sail",
+      "p157_stair"
+     ],
+     "src": [
+      "transient",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p16f_dockwoman": {
+     "n": 3,
+     "ids": [
+      "p60_netB"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_wom_b": {
+     "n": 6,
+     "ids": [
+      "p60_fish",
+      "p157_shot"
+     ],
+     "src": [
+      "transient",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p16f_dockman": {
+     "n": 12,
+     "ids": [
+      "p60_diverA",
+      "p60_capB",
+      "p60_watch"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_man_b": {
+     "n": 15,
+     "ids": [
+      "p60_rope",
+      "p60_caulk",
+      "p157_mole",
+      "p157_sheet",
+      "p157_stair"
+     ],
+     "src": [
+      "transient",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p17c_child": {
+     "n": 15,
+     "ids": [
+      "p60_kidA",
+      "p60_kidB",
+      "p60_kidC",
+      "p60_sluice",
+      "p157_mole"
+     ],
+     "src": [
+      "transient",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_wom_c": {
+     "n": 9,
+     "ids": [
+      "p60_washgirl",
+      "p157_mole"
+     ],
+     "src": [
+      "transient",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_man_c": {
+     "n": 9,
+     "ids": [
+      "p60_pilot",
+      "p157_mole",
+      "p60_lamp"
+     ],
+     "src": [
+      "transient",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_man_a": {
+     "n": 12,
+     "ids": [
+      "p60_capA",
+      "p60_water",
+      "p157_mole"
+     ],
+     "src": [
+      "transient",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t8": {
+     "n": 3,
+     "ids": [
+      "p157_yard"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p100_tr_c": {
+     "n": 9,
+     "ids": [
+      "p157_yard",
+      "p157_stair"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t4": {
+     "n": 6,
+     "ids": [
+      "p157_stair"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t1": {
+     "n": 6,
+     "ids": [
+      "p157_stair"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t6": {
+     "n": 6,
+     "ids": [
+      "p157_stair"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p100_tr_d": {
+     "n": 3,
+     "ids": [
+      "p157_yard"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t3": {
+     "n": 3,
+     "ids": [
+      "p157_yard"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t2": {
+     "n": 3,
+     "ids": [
+      "p157_stair"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t5": {
+     "n": 3,
+     "ids": [
+      "p157_stair"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "cantabile_office": {
+   "name": "The Harbour office",
+   "w": 14,
+   "h": 10,
+   "outdoor": false,
+   "seen": {
+    "p17c_teague": {
+     "n": 9,
+     "ids": [
+      "p17c_teague"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p17c_hand_l160s0": {
+     "n": 3,
+     "ids": [
+      "p162_harbour"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p16f_dockman_l160s1": {
+     "n": 1,
+     "ids": [
+      "p162_harbour"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p16f_dockman_l160s0": {
+     "n": 5,
+     "ids": [
+      "p162_harbour"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "cantabile_chandler": {
+   "name": "The chandler's, third landing",
+   "w": 12,
+   "h": 9,
+   "outdoor": false,
+   "seen": {
+    "p17c_sloe": {
+     "n": 9,
+     "ids": [
+      "p17c_sloe"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p16f_dockman": {
+     "n": 3,
+     "ids": [
+      "p162_buyer"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "cantabile_widow": {
+   "name": "Marrin Tace's room, fourth landing",
+   "w": 10,
+   "h": 8,
+   "outdoor": false,
+   "seen": {
+    "p17c_tace": {
+     "n": 9,
+     "ids": [
+      "p17c_tace"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "cantabile_cay": {
+   "name": "Driftwood Cay",
+   "w": 44,
+   "h": 30,
+   "outdoor": true,
+   "seen": {
+    "p17c_quain": {
+     "n": 9,
+     "ids": [
+      "p17c_quain2"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p17c_child": {
+     "n": 9,
+     "ids": [
+      "p17c_child"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p17c_hesper": {
+     "n": 9,
+     "ids": [
+      "p17c_hesper2"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p150_cay1": {
+     "n": 12,
+     "ids": [
+      "p150_child"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_cay2": {
+     "n": 12,
+     "ids": [
+      "p150_child"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_cay3": {
+     "n": 12,
+     "ids": [
+      "p150_child"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_cay4": {
+     "n": 12,
+     "ids": [
+      "p150_child"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_cay5": {
+     "n": 6,
+     "ids": [
+      "p150_child"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_carer1": {
+     "n": 6,
+     "ids": [
+      "p150_carer"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "ln17_orchard": {
+   "name": "The Conservatory Orchard",
+   "w": 30,
+   "h": 20,
+   "outdoor": true,
+   "seen": {
+    "ln17_marl": {
+     "n": 9,
+     "ids": [
+      "p17n_marl"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "ln17_tansy": {
+     "n": 9,
+     "ids": [
+      "p17n_tansy"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "ln17_jory": {
+     "n": 9,
+     "ids": [
+      "p17n_jory"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "ln17_gallery": {
+   "name": "The Gallery above the Root-vault",
+   "w": 34,
+   "h": 30,
+   "outdoor": false,
+   "seen": {
+    "ln17_marl": {
+     "n": 9,
+     "ids": [
+      "p17n_marl"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "ln17_tansy": {
+     "n": 9,
+     "ids": [
+      "p17n_tansy"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "ln17_jory": {
+     "n": 9,
+     "ids": [
+      "p17n_jory"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "p20_downs": {
+   "name": "The Watch Downs",
+   "w": 44,
+   "h": 38,
+   "outdoor": true,
+   "seen": {
+    "townsman": {
+     "n": 9,
+     "ids": [
+      "p29_abel"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p22_combe": {
+   "name": "Wethercombe",
+   "w": 60,
+   "h": 60,
+   "outdoor": true,
+   "seen": {
+    "p22_tamar": {
+     "n": 9,
+     "ids": [
+      "p22_tamar"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p22_kit": {
+     "n": 9,
+     "ids": [
+      "p22_kit"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p150_picker": {
+     "n": 24,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmwife": {
+     "n": 24,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmgirl": {
+     "n": 18,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmkid": {
+     "n": 12,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmkid2": {
+     "n": 6,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmer": {
+     "n": 15,
+     "ids": [
+      "p150_combe",
+      "p150_drover"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_drover": {
+     "n": 24,
+     "ids": [
+      "p150_drover"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p22_bellwether": {
+   "name": "The Bellwether",
+   "w": 14,
+   "h": 11,
+   "outdoor": false,
+   "seen": {
+    "p22_gideon": {
+     "n": 8,
+     "ids": [
+      "p22_gideon"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p22_absalom": {
+     "n": 9,
+     "ids": [
+      "p22_absalom"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p150_drover_l160s0": {
+     "n": 9,
+     "ids": [
+      "p160_patron",
+      "p176_drover"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_picker_l160s0": {
+     "n": 6,
+     "ids": [
+      "p160_patron",
+      "p176_drover"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_picker_l160s1": {
+     "n": 1,
+     "ids": [
+      "p160_patron"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmer_l160s0": {
+     "n": 3,
+     "ids": [
+      "p160_patron"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmer_l160s1": {
+     "n": 1,
+     "ids": [
+      "p160_patron"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmwife": {
+     "n": 1,
+     "ids": [
+      "p176_nance"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p22_hanger": {
+   "name": "The Hanger",
+   "w": 50,
+   "h": 44,
+   "outdoor": true,
+   "seen": {}
+  },
+  "p22_barrow": {
+   "name": "Ewe Barrow",
+   "w": 41,
+   "h": 13,
+   "outdoor": false,
+   "seen": {}
+  },
+  "lib_conservatory": {
+   "name": "The Conservatory Reading Room",
+   "w": 13,
+   "h": 10,
+   "outdoor": false,
+   "seen": {
+    "townswoman": {
+     "n": 9,
+     "ids": [
+      "lib_ilse"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "townsman_l160s0": {
+     "n": 1,
+     "ids": [
+      "p160_reader"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "townswoman_l160s0": {
+     "n": 1,
+     "ids": [
+      "p160_reader"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "lib_bonded": {
+   "name": "The Bonded Store",
+   "w": 12,
+   "h": 10,
+   "outdoor": false,
+   "seen": {
+    "townswoman": {
+     "n": 9,
+     "ids": [
+      "lib_odile"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p150_farmwife_l160s1": {
+     "n": 1,
+     "ids": [
+      "p160_reader"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "townsman_l160s0": {
+     "n": 1,
+     "ids": [
+      "p160_reader"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "lib_moot": {
+   "name": "The Moot-house",
+   "w": 15,
+   "h": 11,
+   "outdoor": false,
+   "seen": {
+    "hollow": {
+     "n": 18,
+     "ids": [
+      "lib_shelver",
+      "p156_hollow"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "ln17_hollow": {
+     "n": 9,
+     "ids": [
+      "p156_hollow"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "lib_scriptorium": {
+   "name": "The Scriptorium of the Silent Veil",
+   "w": 17,
+   "h": 8,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p29_bakery": {
+   "name": "Tull's, the baker's",
+   "w": 10,
+   "h": 7,
+   "outdoor": false,
+   "seen": {
+    "townswoman": {
+     "n": 9,
+     "ids": [
+      "p29_agnes"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "townsman": {
+     "n": 1,
+     "ids": [
+      "p159_baker"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p29_chandler": {
+   "name": "Vettle's, the chandler's",
+   "w": 8,
+   "h": 8,
+   "outdoor": false,
+   "seen": {
+    "townsman": {
+     "n": 9,
+     "ids": [
+      "p29_ambrose"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p60_man_a": {
+     "n": 1,
+     "ids": [
+      "p160_buyer"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p29_farmhouse": {
+   "name": "The Hursts' farmhouse",
+   "w": 10,
+   "h": 8,
+   "outdoor": false,
+   "seen": {
+    "townswoman": {
+     "n": 9,
+     "ids": [
+      "p29_hurst"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "p29_barn": {
+   "name": "The tithe barn",
+   "w": 12,
+   "h": 8,
+   "outdoor": false,
+   "seen": {
+    "townsman": {
+     "n": 9,
+     "ids": [
+      "p29_jem"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "p29_cottage": {
+   "name": "A shut-up cottage",
+   "w": 8,
+   "h": 6,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p30_hollow": {
+   "name": "The Hollow",
+   "w": 30,
+   "h": 22,
+   "outdoor": true,
+   "seen": {
+    "townswoman": {
+     "n": 9,
+     "ids": [
+      "p30_lissa"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "townsman": {
+     "n": 9,
+     "ids": [
+      "p30_hob"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p60_wom_b": {
+     "n": 1,
+     "ids": [
+      "p60_hw_water"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_wom_c": {
+     "n": 1,
+     "ids": [
+      "p60_hw_air"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_b": {
+     "n": 1,
+     "ids": [
+      "p60_hw_turf"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p17c_child": {
+     "n": 2,
+     "ids": [
+      "p60_hw_kidA",
+      "p60_hw_kidB"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p30_carders": {
+   "name": "The Carders' house",
+   "w": 7,
+   "h": 7,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p30_cellar": {
+   "name": "The Carders' root-cellar",
+   "w": 10,
+   "h": 8,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p31_gallery": {
+   "name": "The Moot-house gallery",
+   "w": 14,
+   "h": 6,
+   "outdoor": false,
+   "seen": {
+    "hollow": {
+     "n": 9,
+     "ids": [
+      "p156_hollow"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p31_cellar": {
+   "name": "The Moot-house cellar",
+   "w": 10,
+   "h": 7,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p31_bellyard": {
+   "name": "The Bell Yard and Ashlane",
+   "w": 34,
+   "h": 22,
+   "outdoor": true,
+   "seen": {
+    "hollow": {
+     "n": 30,
+     "ids": [
+      "p31_sweeper",
+      "p31_jugs",
+      "p31_shutters",
+      "p60_by_knock"
+     ],
+     "src": [
+      "map",
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p31_seated": {
+     "n": 9,
+     "ids": [
+      "p31_twice"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p62_hollow_a": {
+     "n": 6,
+     "ids": [
+      "p60_by_plank",
+      "p60_by_rug"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p62_hollow_b": {
+     "n": 6,
+     "ids": [
+      "p60_by_horse",
+      "p60_by_hoop"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p62_hollow_c": {
+     "n": 6,
+     "ids": [
+      "p60_by_grease",
+      "p60_by_basket"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p31_wick": {
+   "name": "Halder Wick's house",
+   "w": 8,
+   "h": 7,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p31_renn": {
+   "name": "Ivo Renn's house",
+   "w": 8,
+   "h": 7,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p46_house": {
+   "name": "The Governor's house",
+   "w": 16,
+   "h": 11,
+   "outdoor": false,
+   "seen": {
+    "townswoman": {
+     "n": 9,
+     "ids": [
+      "p46_marrit"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "p46_room": {
+   "name": "The aired room",
+   "w": 9,
+   "h": 7,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p47_stones": {
+   "name": "The standing-stones",
+   "w": 34,
+   "h": 30,
+   "outdoor": true,
+   "seen": {
+    "p113f_marrable": {
+     "n": 3,
+     "ids": [
+      "p113f_marrable"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "p49_meadow": {
+   "name": "The water-meadow",
+   "w": 34,
+   "h": 22,
+   "outdoor": true,
+   "seen": {}
+  },
+  "p50_deck": {
+   "name": "The Drift-Kestrel, at night",
+   "w": 44,
+   "h": 24,
+   "outdoor": true,
+   "seen": {}
+  },
+  "p50_hold": {
+   "name": "The Kestrel's hold",
+   "w": 14,
+   "h": 8,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p59_hall": {
+   "name": "The Conservatory: the reed-hall",
+   "w": 22,
+   "h": 12,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p59_orchard": {
+   "name": "The Conservatory: the reed orchard",
+   "w": 26,
+   "h": 20,
+   "outdoor": true,
+   "seen": {}
+  },
+  "p61_yard": {
+   "name": "The Malting: the queue-yard",
+   "w": 30,
+   "h": 18,
+   "outdoor": true,
+   "seen": {
+    "p60_man_a": {
+     "n": 36,
+     "ids": [
+      "p60_q_ansel",
+      "p60_q_old",
+      "p60_q_orchard",
+      "p60_q_x3"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_wom_c": {
+     "n": 18,
+     "ids": [
+      "p60_q_dyer",
+      "p60_q_mother"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_man_b": {
+     "n": 18,
+     "ids": [
+      "p60_q_hay",
+      "p60_q_x2"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "townsman": {
+     "n": 18,
+     "ids": [
+      "p60_q_carter",
+      "p60_q_x7"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "townswoman": {
+     "n": 36,
+     "ids": [
+      "p60_q_washer",
+      "p60_q_row",
+      "p60_q_x1",
+      "p60_q_x4"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_wom_b": {
+     "n": 18,
+     "ids": [
+      "p60_q_vettle",
+      "p60_q_x5"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_man_c": {
+     "n": 27,
+     "ids": [
+      "p60_q_cooper",
+      "p60_q_fuller",
+      "p60_q_x6"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_wom_a": {
+     "n": 9,
+     "ids": [
+      "p60_q_x0"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p61_clerk": {
+     "n": 18,
+     "ids": [
+      "p60_q_clerk",
+      "p60_q_ticket"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "hollow": {
+     "n": 9,
+     "ids": [
+      "p60_q_bettis"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p79_greenroad": {
+   "name": "The Greenroot Road",
+   "w": 235,
+   "h": 134,
+   "outdoor": true,
+   "seen": {
+    "p60_man_b": {
+     "n": 1,
+     "ids": [
+      "p60_rd_mender"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_drover": {
+     "n": 9,
+     "ids": [
+      "p152_carter",
+      "p152_traveller"
+     ],
+     "src": [
+      "p148",
+      "life155"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmer": {
+     "n": 8,
+     "ids": [
+      "p152_carter",
+      "p152_traveller"
+     ],
+     "src": [
+      "p148",
+      "life155"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_picker": {
+     "n": 7,
+     "ids": [
+      "p152_traveller",
+      "p152_carter"
+     ],
+     "src": [
+      "p148",
+      "life155"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmwife": {
+     "n": 1,
+     "ids": [
+      "p152_carter"
+     ],
+     "src": [
+      "life155"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_c": {
+     "n": 1,
+     "ids": [
+      "p60_rd_drover"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   },
+   "moved": "clearing"
+  },
+  "p79_road_w": {
+   "name": "The Greenroot Road: the Long Common",
+   "w": 235,
+   "h": 134,
+   "outdoor": true,
+   "seen": {
+    "townsman": {
+     "n": 3,
+     "ids": [
+      "p130_carter"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": true
+    },
+    "p60_man_b": {
+     "n": 1,
+     "ids": [
+      "p60_rd_cutter"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmer": {
+     "n": 7,
+     "ids": [
+      "p152_carter",
+      "p152_traveller"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_drover": {
+     "n": 7,
+     "ids": [
+      "p152_carter",
+      "p152_traveller"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_picker": {
+     "n": 2,
+     "ids": [
+      "p152_carter"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmwife": {
+     "n": 2,
+     "ids": [
+      "p152_traveller"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmgirl": {
+     "n": 4,
+     "ids": [
+      "p152_traveller"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   },
+   "moved": "clearing"
+  },
+  "p79_road_e": {
+   "name": "The Greenroot Road: Greenroot Wood",
+   "w": 235,
+   "h": 134,
+   "outdoor": true,
+   "seen": {
+    "p60_wom_c": {
+     "n": 3,
+     "ids": [
+      "p60_rd_antiq"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p60_man_a": {
+     "n": 3,
+     "ids": [
+      "p60_rd_digger"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmer": {
+     "n": 7,
+     "ids": [
+      "p152_traveller"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_farmwife": {
+     "n": 3,
+     "ids": [
+      "p152_traveller"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_drover": {
+     "n": 6,
+     "ids": [
+      "p152_carter",
+      "p152_traveller"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p150_picker": {
+     "n": 2,
+     "ids": [
+      "p152_traveller"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   },
+   "moved": "clearing"
+  },
+  "p79_howe": {
+   "name": "Singers' Howe",
+   "w": 46,
+   "h": 36,
+   "outdoor": false,
+   "seen": {},
+   "moved": "clearing"
+  },
+  "p83_stride": {
+   "name": "The Flume Road: the Stride",
+   "w": 120,
+   "h": 180,
+   "outdoor": true,
+   "seen": {
+    "p60_wom_b": {
+     "n": 3,
+     "ids": [
+      "p60_fl_runner"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_man_a": {
+     "n": 3,
+     "ids": [
+      "p60_fl_gauger"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmer": {
+     "n": 22,
+     "ids": [
+      "p152_timber"
+     ],
+     "src": [
+      "p148",
+      "life155"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_drover": {
+     "n": 10,
+     "ids": [
+      "p152_timber"
+     ],
+     "src": [
+      "p148",
+      "life155"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmwife": {
+     "n": 12,
+     "ids": [
+      "p152_traveller"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_picker": {
+     "n": 1,
+     "ids": [
+      "p152_timber"
+     ],
+     "src": [
+      "life155"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p83_poundstair": {
+   "name": "The Flume Road: the Pound Stair",
+   "w": 96,
+   "h": 190,
+   "outdoor": true,
+   "seen": {
+    "p16f_keeper": {
+     "n": 3,
+     "ids": [
+      "p60_fl_length"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_drover": {
+     "n": 22,
+     "ids": [
+      "p152_timber",
+      "p152_traveller"
+     ],
+     "src": [
+      "p148",
+      "life155"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmer": {
+     "n": 22,
+     "ids": [
+      "p152_timber"
+     ],
+     "src": [
+      "p148",
+      "life155"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_picker": {
+     "n": 6,
+     "ids": [
+      "p152_traveller"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p83_wethers": {
+   "name": "The drove road: the Grey Wethers",
+   "w": 120,
+   "h": 160,
+   "outdoor": true,
+   "seen": {
+    "p60_wom_c": {
+     "n": 6,
+     "ids": [
+      "p60_dr_old"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_man_b": {
+     "n": 6,
+     "ids": [
+      "p60_dr_man"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_wom_a": {
+     "n": 6,
+     "ids": [
+      "p60_dr_wom"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_man_c": {
+     "n": 3,
+     "ids": [
+      "p60_dr_boy"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_man_a": {
+     "n": 3,
+     "ids": [
+      "p60_dr_cut"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_drover": {
+     "n": 28,
+     "ids": [
+      "p150_drover"
+     ],
+     "src": [
+      "p148",
+      "life155"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmgirl": {
+     "n": 9,
+     "ids": [
+      "p150_drover"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmer": {
+     "n": 7,
+     "ids": [
+      "p150_drover"
+     ],
+     "src": [
+      "p148",
+      "life155"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p83_hollows": {
+   "name": "The drove road: the Hundred Hollows",
+   "w": 110,
+   "h": 170,
+   "outdoor": true,
+   "seen": {
+    "p150_drover": {
+     "n": 23,
+     "ids": [
+      "p150_drover"
+     ],
+     "src": [
+      "p148",
+      "life155"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmer": {
+     "n": 18,
+     "ids": [
+      "p150_drover"
+     ],
+     "src": [
+      "p148",
+      "life155"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmgirl": {
+     "n": 6,
+     "ids": [
+      "p150_drover"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmwife": {
+     "n": 1,
+     "ids": [
+      "p150_drover"
+     ],
+     "src": [
+      "life155"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p85_sunklanes": {
+   "name": "The Sunk Lanes",
+   "w": 96,
+   "h": 36,
+   "outdoor": true,
+   "seen": {}
+  },
+  "p85_crosspool": {
+   "name": "The Low Rings: Cross Pool",
+   "w": 72,
+   "h": 56,
+   "outdoor": true,
+   "seen": {
+    "p60_man_b": {
+     "n": 12,
+     "ids": [
+      "p60_cp_salv",
+      "p60_cp_salv4"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_man_c": {
+     "n": 6,
+     "ids": [
+      "p60_cp_salv2"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p60_man_a": {
+     "n": 6,
+     "ids": [
+      "p60_cp_salv3"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p85_deepgrove": {
+   "name": "The Deep Grove",
+   "w": 80,
+   "h": 62,
+   "outdoor": true,
+   "seen": {}
+  },
+  "p85_dryflume": {
+   "name": "The Dry Flume",
+   "w": 60,
+   "h": 40,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p85_galleries": {
+   "name": "The Antler Galleries",
+   "w": 52,
+   "h": 40,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p85_antlerdeep": {
+   "name": "The Antler Galleries: the deep",
+   "w": 40,
+   "h": 34,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p92_tiers": {
+   "name": "Sol-Luminary: the Umbral Tiers",
+   "w": 160,
+   "h": 226,
+   "outdoor": true,
+   "seen": {
+    "p92_veiled": {
+     "n": 9,
+     "ids": [
+      "p92_ysolde"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p92_brenna": {
+     "n": 9,
+     "ids": [
+      "p92_brenna"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p92_folk_a": {
+     "n": 95,
+     "ids": [
+      "p92_anselm",
+      "p149_umbral"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p92_folk_b": {
+     "n": 92,
+     "ids": [
+      "p92_canvas",
+      "p149_umbral"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p92_folk_c": {
+     "n": 97,
+     "ids": [
+      "p92_joss",
+      "p149_umbral"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p92_folk_d": {
+     "n": 152,
+     "ids": [
+      "p92_folk",
+      "p149_umbral"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p149_slit1": {
+     "n": 27,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_u6": {
+     "n": 93,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_u3": {
+     "n": 96,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_u5": {
+     "n": 64,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_u1": {
+     "n": 73,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_u2": {
+     "n": 67,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_u4": {
+     "n": 61,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_bolt": {
+     "n": 9,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_jar": {
+     "n": 9,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_father": {
+     "n": 15,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_slit2": {
+     "n": 3,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_child2": {
+     "n": 17,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_child": {
+     "n": 20,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p94_anchorage": {
+   "name": "Sol-Luminary: the Anchorage",
+   "w": 80,
+   "h": 136,
+   "outdoor": true,
+   "seen": {
+    "p94_bardo": {
+     "n": 9,
+     "ids": [
+      "p94_bardo"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p149_crew1": {
+     "n": 36,
+     "ids": [
+      "p149_crew"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_crew2": {
+     "n": 27,
+     "ids": [
+      "p149_crew"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_crew3": {
+     "n": 27,
+     "ids": [
+      "p149_crew"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p95_house": {
+   "name": "Sol-Luminary: the Seventh Anchor-House",
+   "w": 56,
+   "h": 30,
+   "outdoor": false,
+   "seen": {
+    "p95_perpetua": {
+     "n": 9,
+     "ids": [
+      "p95_perpetua"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p95_flambeau": {
+     "n": 18,
+     "ids": [
+      "p95_warden"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "p95_chain": {
+   "name": "Sol-Luminary: the Pilgrim Chain",
+   "w": 64,
+   "h": 266,
+   "outdoor": true,
+   "seen": {}
+  },
+  "p96_vigil": {
+   "name": "Sun-Peak Vigil",
+   "w": 56,
+   "h": 48,
+   "outdoor": true,
+   "seen": {
+    "p96v_cleric_m": {
+     "n": 45,
+     "ids": [
+      "p96v_fabian",
+      "p96v_albinus",
+      "p96v_marcellin",
+      "p96v_quintin",
+      "p96v_galen"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p96v_cleric_f": {
+     "n": 54,
+     "ids": [
+      "p96v_ottavia",
+      "p96v_domitia",
+      "p96v_honoria",
+      "p96v_prisca",
+      "p96v_liviana",
+      "p96v_clemence"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "p96_cell": {
+   "name": "Sun-Peak Vigil: the Abbess's cell",
+   "w": 12,
+   "h": 10,
+   "outdoor": false,
+   "seen": {
+    "p96v_coriel": {
+     "n": 9,
+     "ids": [
+      "p96v_coriel"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "p96_cliffs": {
+   "name": "The Chalk Cliffs",
+   "w": 36,
+   "h": 150,
+   "outdoor": true,
+   "seen": {}
+  },
+  "p96_school": {
+   "name": "Sol-Luminary: the Basilica school",
+   "w": 18,
+   "h": 14,
+   "outdoor": false,
+   "seen": {
+    "p96c_treble": {
+     "n": 3,
+     "ids": [
+      "p96c_treble"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p96c_cantor": {
+     "n": 3,
+     "ids": [
+      "p96c_cantor"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "p96_blacksquare": {
+   "name": "Sol-Luminary: the black square",
+   "w": 26,
+   "h": 24,
+   "outdoor": true,
+   "seen": {}
+  },
+  "p97_gutted": {
+   "name": "Sol-Luminary: a gutted house under the line",
+   "w": 9,
+   "h": 9,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p97_mile": {
+   "name": "Sol-Luminary: the White Mile",
+   "w": 48,
+   "h": 112,
+   "outdoor": true,
+   "seen": {
+    "p97_scav": {
+     "n": 6,
+     "ids": [
+      "p97_scav"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p97_tallyman": {
+     "n": 6,
+     "ids": [
+      "p97_tallyman"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p149_u4": {
+     "n": 3,
+     "ids": [
+      "p149_scav"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_u2": {
+     "n": 3,
+     "ids": [
+      "p149_scav"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_bolt": {
+     "n": 3,
+     "ids": [
+      "p149_scav"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p100_halls": {
+   "name": "Null-Watch: the Talking Halls",
+   "w": 70,
+   "h": 37,
+   "outdoor": false,
+   "seen": {
+    "p100_watcher": {
+     "n": 45,
+     "ids": [
+      "p100_watcher"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_issue": {
+     "n": 9,
+     "ids": [
+      "p100_issue"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_a": {
+     "n": 36,
+     "ids": [
+      "p100_tr_a",
+      "p148_trooper"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_c": {
+     "n": 36,
+     "ids": [
+      "p100_tr_c",
+      "p148_trooper"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_d": {
+     "n": 45,
+     "ids": [
+      "p100_tr_d",
+      "p148_trooper"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_b": {
+     "n": 36,
+     "ids": [
+      "p100_tr_b",
+      "p148_trooper"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_roster": {
+     "n": 9,
+     "ids": [
+      "p100_roster"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_corp": {
+     "n": 9,
+     "ids": [
+      "p100_corp"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_51": {
+     "n": 9,
+     "ids": [
+      "p100_51"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_207": {
+     "n": 9,
+     "ids": [
+      "p100_207"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p148_t5": {
+     "n": 18,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t6": {
+     "n": 27,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t7": {
+     "n": 18,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t8": {
+     "n": 18,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t1": {
+     "n": 27,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t2": {
+     "n": 27,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t3": {
+     "n": 27,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_pail": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t4": {
+     "n": 18,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p100_wall": {
+   "name": "Null-Watch: the Wall",
+   "w": 372,
+   "h": 133,
+   "outdoor": true,
+   "seen": {
+    "p100_ward": {
+     "n": 9,
+     "ids": [
+      "p100_ward"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_94": {
+     "n": 9,
+     "ids": [
+      "p100_94"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_mastcrew": {
+     "n": 27,
+     "ids": [
+      "p100_mastcrew"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_211": {
+     "n": 9,
+     "ids": [
+      "p100_211"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_b": {
+     "n": 147,
+     "ids": [
+      "p100_tr_b",
+      "p113_trooper",
+      "p148_trooper",
+      "p148_sentry"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_c": {
+     "n": 201,
+     "ids": [
+      "p100_tr_c",
+      "p114e_trooper",
+      "p148_trooper"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_88": {
+     "n": 9,
+     "ids": [
+      "p100_88"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_a": {
+     "n": 162,
+     "ids": [
+      "p100_tr_a",
+      "p148_trooper"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_19": {
+     "n": 9,
+     "ids": [
+      "p100_19"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_d": {
+     "n": 144,
+     "ids": [
+      "p100_tr_d",
+      "p148_trooper"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_qm": {
+     "n": 9,
+     "ids": [
+      "p100_qm"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p148_t1": {
+     "n": 123,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t6": {
+     "n": 204,
+     "ids": [
+      "p148_trooper",
+      "p148_gunner"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t2": {
+     "n": 165,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t7": {
+     "n": 123,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t3": {
+     "n": 168,
+     "ids": [
+      "p148_trooper",
+      "p148_gunner"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t8": {
+     "n": 144,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t4": {
+     "n": 96,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t5": {
+     "n": 123,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_rammer": {
+     "n": 36,
+     "ids": [
+      "p148_gunner"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_slate": {
+     "n": 54,
+     "ids": [
+      "p148_gunner",
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_crate": {
+     "n": 18,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_pail": {
+     "n": 24,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_loaf": {
+     "n": 12,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p113_stores": {
+   "name": "The old garrison's store",
+   "w": 18,
+   "h": 9,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p113_sally": {
+   "name": "The sally-way",
+   "w": 32,
+   "h": 13,
+   "outdoor": false,
+   "seen": {}
+  },
+  "p113_tip": {
+   "name": "The stage",
+   "w": 26,
+   "h": 200,
+   "outdoor": true,
+   "seen": {}
+  },
+  "p114_edge": {
+   "name": "Null-Watch: the Edge",
+   "w": 26,
+   "h": 190,
+   "outdoor": true,
+   "seen": {}
+  },
+  "p114_redoubt": {
+   "name": "Redoubt Zero",
+   "w": 60,
+   "h": 72,
+   "outdoor": true,
+   "seen": {
+    "p100_tr_a": {
+     "n": 36,
+     "ids": [
+      "p114z_serg",
+      "p100_tr_a",
+      "p148_trooper"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_b": {
+     "n": 51,
+     "ids": [
+      "p114z_clerk",
+      "p100_tr_b",
+      "p148_trooper"
+     ],
+     "src": [
+      "map",
+      "p148",
+      "life155"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_d": {
+     "n": 42,
+     "ids": [
+      "p100_tr_d",
+      "p148_trooper"
+     ],
+     "src": [
+      "map",
+      "p148",
+      "life155"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_c": {
+     "n": 51,
+     "ids": [
+      "p100_tr_c",
+      "p148_trooper"
+     ],
+     "src": [
+      "map",
+      "p148",
+      "life155"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p148_t1": {
+     "n": 45,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t6": {
+     "n": 45,
+     "ids": [
+      "p148_trooper",
+      "p148_sentry"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t2": {
+     "n": 54,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t7": {
+     "n": 54,
+     "ids": [
+      "p148_trooper",
+      "p148_sentry"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t4": {
+     "n": 45,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t8": {
+     "n": 27,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t3": {
+     "n": 27,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t5": {
+     "n": 27,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p114_taverns": {
+   "name": "Redoubt Zero: the taverns",
+   "w": 24,
+   "h": 11,
+   "outdoor": false,
+   "seen": {
+    "p100_tr_d": {
+     "n": 15,
+     "ids": [
+      "p114z_sutler",
+      "p148_trooper"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_a": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p100_tr_b": {
+     "n": 12,
+     "ids": [
+      "p148_trooper",
+      "p176_s91"
+     ],
+     "src": [
+      "p148",
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p100_tr_c": {
+     "n": 15,
+     "ids": [
+      "p148_trooper",
+      "p176_s63"
+     ],
+     "src": [
+      "p148",
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t1_l160s0": {
+     "n": 12,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t1_l160s1": {
+     "n": 3,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t3_l160s0": {
+     "n": 3,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t8_l160s0": {
+     "n": 5,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p100_tr_d_l160s0": {
+     "n": 8,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p100_tr_b_l160s0": {
+     "n": 4,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3"
+     ],
+     "named": false
+    },
+    "p100_tr_a_l160s1": {
+     "n": 1,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p100_tr_a_l160s0": {
+     "n": 8,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p100_tr_c_l160s0": {
+     "n": 11,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t2_l160s0": {
+     "n": 11,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t6_l160s0": {
+     "n": 6,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t3": {
+     "n": 3,
+     "ids": [
+      "p176_s38"
+     ],
+     "src": [
+      "transient"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t8_l160s1": {
+     "n": 1,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p148_t2_l160s1": {
+     "n": 1,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    },
+    "p100_tr_d_l160s1": {
+     "n": 1,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "part4"
+     ],
+     "named": false
+    },
+    "p100_tr_b_l160s1": {
+     "n": 2,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "part4"
+     ],
+     "named": false
+    },
+    "p100_tr_c_l160s1": {
+     "n": 1,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p114_guard": {
+   "name": "Redoubt Zero: the guard-room",
+   "w": 12,
+   "h": 9,
+   "outdoor": false,
+   "seen": {
+    "p100_tr_c": {
+     "n": 9,
+     "ids": [
+      "p100_tr_c"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_b": {
+     "n": 18,
+     "ids": [
+      "p100_tr_b",
+      "p148_trooper"
+     ],
+     "src": [
+      "map",
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p148_t7": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p146_under": {
+   "name": "Under the Canopy",
+   "w": 40,
+   "h": 30,
+   "outdoor": true,
+   "seen": {
+    "hollow": {
+     "n": 36,
+     "ids": [
+      "hollow"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p146_walks": {
+   "name": "The Willow Walks",
+   "w": 64,
+   "h": 22,
+   "outdoor": true,
+   "seen": {}
+  },
+  "p146_willows": {
+   "name": "The Plaza of the Willows",
+   "w": 40,
+   "h": 34,
+   "outdoor": true,
+   "seen": {
+    "hollow": {
+     "n": 216,
+     "ids": [
+      "hollow"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p146_cordon": {
+   "name": "The Cordon, on the road out",
+   "w": 28,
+   "h": 40,
+   "outdoor": true,
+   "seen": {
+    "p146c_reyes": {
+     "n": 9,
+     "ids": [
+      "p146_reyes"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "hollow": {
+     "n": 9,
+     "ids": [
+      "hollow"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p146_hut": {
+   "name": "The guard-hut",
+   "w": 7,
+   "h": 6,
+   "outdoor": false,
+   "seen": {
+    "p146c_tr_a_l160s0": {
+     "n": 1,
+     "ids": [
+      "p161_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "part3"
+     ],
+     "named": false
+    },
+    "p146c_tr_b_l160s0": {
+     "n": 2,
+     "ids": [
+      "p161_trooper"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "part3"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p147_battery": {
+   "name": "Null-Watch: Battery Six",
+   "w": 11,
+   "h": 11,
+   "outdoor": false,
+   "seen": {
+    "p100_tr_a": {
+     "n": 36,
+     "ids": [
+      "p147_33",
+      "p100_tr_a"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_b": {
+     "n": 27,
+     "ids": [
+      "p147_41",
+      "p100_tr_b"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_d": {
+     "n": 27,
+     "ids": [
+      "p100_tr_d"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p100_tr_c": {
+     "n": 18,
+     "ids": [
+      "p100_tr_c"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    }
+   }
+  },
+  "p149_home_a": {
+   "name": "The Umbral Tiers: a hanging house",
+   "w": 17,
+   "h": 13,
+   "outdoor": false,
+   "seen": {
+    "p149_u2_l160s0": {
+     "n": 2,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3"
+     ],
+     "named": false
+    },
+    "p149_u3_l160s0": {
+     "n": 3,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_u5_l160s0": {
+     "n": 3,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_father": {
+     "n": 3,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_u3": {
+     "n": 3,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_u2_l160s1": {
+     "n": 1,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p149_hold_a": {
+   "name": "The Umbral Tiers: the hold under a hanging house",
+   "w": 10,
+   "h": 8,
+   "outdoor": false,
+   "seen": {
+    "p149_child2": {
+     "n": 9,
+     "ids": [
+      "p149_umbral"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p150_farmcellar": {
+   "name": "Wethercombe: the apple cellar",
+   "w": 9,
+   "h": 7,
+   "outdoor": false,
+   "seen": {
+    "p150_farmkid": {
+     "n": 9,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p150_orphans": {
+   "name": "Driftwood Cay: Hesper's orphan-house",
+   "w": 16,
+   "h": 11,
+   "outdoor": false,
+   "seen": {
+    "p150_cay2": {
+     "n": 9,
+     "ids": [
+      "p150_child"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_cay3": {
+     "n": 9,
+     "ids": [
+      "p150_child"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_carer2": {
+     "n": 9,
+     "ids": [
+      "p150_carer"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_carer1": {
+     "n": 3,
+     "ids": [
+      "p150_carer"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p150_orphcellar": {
+   "name": "Driftwood Cay: the rock cellar",
+   "w": 9,
+   "h": 7,
+   "outdoor": false,
+   "seen": {
+    "p150_carer2": {
+     "n": 6,
+     "ids": [
+      "p150_carer"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p151_halls": {
+   "name": "Null-Watch: the long bunk-halls",
+   "w": 46,
+   "h": 30,
+   "outdoor": false,
+   "seen": {
+    "p100_watcher": {
+     "n": 108,
+     "ids": [
+      "p100_watcher"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p148_t1": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t4": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t2": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t5": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t3": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t6": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p151_rzb_n": {
+   "name": "Redoubt Zero: the north barrack",
+   "w": 11,
+   "h": 14,
+   "outdoor": false,
+   "seen": {
+    "p100_watcher": {
+     "n": 9,
+     "ids": [
+      "p100_watcher"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p148_t5": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t8": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t6": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p151_rzb_s": {
+   "name": "Redoubt Zero: the south barrack",
+   "w": 11,
+   "h": 14,
+   "outdoor": false,
+   "seen": {
+    "p100_watcher": {
+     "n": 9,
+     "ids": [
+      "p100_watcher"
+     ],
+     "src": [
+      "map"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": true
+    },
+    "p148_t5": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t8": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p148_t6": {
+     "n": 9,
+     "ids": [
+      "p148_trooper"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p151_berth": {
+   "name": "Sol-Luminary: the crews' berth",
+   "w": 12,
+   "h": 9,
+   "outdoor": false,
+   "seen": {
+    "p149_crew2": {
+     "n": 9,
+     "ids": [
+      "p149_crew"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p149_crew1": {
+     "n": 3,
+     "ids": [
+      "p149_crew"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p151_cot_hay": {
+   "name": "Wethercombe: the Haywards' cottage",
+   "w": 10,
+   "h": 8,
+   "outdoor": false,
+   "seen": {
+    "p150_farmwife": {
+     "n": 12,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmer": {
+     "n": 3,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmkid": {
+     "n": 3,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p151_cot_cob": {
+   "name": "Wethercombe: the Cobleys' cottage",
+   "w": 11,
+   "h": 9,
+   "outdoor": false,
+   "seen": {
+    "p150_farmer": {
+     "n": 3,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmwife": {
+     "n": 3,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmkid2": {
+     "n": 3,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmgirl": {
+     "n": 3,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p151_cot_yeo": {
+   "name": "Wethercombe: the Yeos' cottage",
+   "w": 9,
+   "h": 8,
+   "outdoor": false,
+   "seen": {
+    "p150_farmwife": {
+     "n": 9,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_picker": {
+     "n": 3,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    },
+    "p150_farmgirl": {
+     "n": 3,
+     "ids": [
+      "p150_combe"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p151_bellrooms": {
+   "name": "The Bellwether: the rooms upstairs",
+   "w": 14,
+   "h": 9,
+   "outdoor": false,
+   "seen": {
+    "p150_drover": {
+     "n": 12,
+     "ids": [
+      "p150_drover"
+     ],
+     "src": [
+      "p148"
+     ],
+     "stages": [
+      "reach",
+      "part3",
+      "part4"
+     ],
+     "named": false
+    }
+   }
+  },
+  "p178_tobit": {
+   "name": "The Lockkeeper's House",
+   "w": 10,
+   "h": 8,
+   "outdoor": false,
+   "seen": {
+    "p16f_keeper_l160s1": {
+     "n": 1,
+     "ids": [
+      "p16f_pellam"
+     ],
+     "src": [
+      "lived160"
+     ],
+     "stages": [
+      "reach"
+     ],
+     "named": false
+    }
+   }
+  }
+ },
+ "graph": {
+  "tavern": [
+   "oakhaven"
+  ],
+  "lyra_house": [
+   "oakhaven"
+  ],
+  "greenhall": [
+   "oakhaven"
+  ],
+  "surgery": [
+   "oakhaven"
+  ],
+  "mill": [
+   "oakhaven"
+  ],
+  "chapel": [
+   "p16h_vestry",
+   "oakhaven"
+  ],
+  "tannery": [
+   "oakhaven",
+   "p30_hollow"
+  ],
+  "orla_house": [
+   "oakhaven"
+  ],
+  "underhedge": [
+   "oakhaven"
+  ],
+  "oakhaven": [
+   "clearing",
+   "watchhouse",
+   "p13h_tarrow",
+   "p29_bakery",
+   "p46_house",
+   "greenhall",
+   "chapel",
+   "mill",
+   "surgery",
+   "tavern",
+   "p29_chandler",
+   "lyra_house",
+   "lib_conservatory",
+   "orla_house",
+   "flume_road",
+   "tannery",
+   "underhedge"
+  ],
+  "clearing": [
+   "quarry",
+   "p20_downs",
+   "p47_stones",
+   "p79_road_w",
+   "oakhaven"
+  ],
+  "quarry": [
+   "p16h_depot3",
+   "rootvault",
+   "clearing"
+  ],
+  "rootvault": [
+   "quarry"
+  ],
+  "whispergrove": [
+   "p146_under",
+   "p61_yard",
+   "cloister",
+   "wickhouse",
+   "catacombs",
+   "p146_walks",
+   "lib_moot",
+   "p31_bellyard",
+   "p146_cordon"
+  ],
+  "cloister": [
+   "whispergrove"
+  ],
+  "malting": [
+   "p61_yard"
+  ],
+  "catacombs": [
+   "whispergrove"
+  ],
+  "wickhouse": [
+   "whispergrove"
+  ],
+  "deepwoods": [
+   "mausoleum"
+  ],
+  "mausoleum": [
+   "lib_scriptorium",
+   "belfry",
+   "deepwoods"
+  ],
+  "belfry": [
+   "mausoleum"
+  ],
+  "cooper_house": [
+   "oakhaven"
+  ],
+  "arena": [
+   "oakhaven"
+  ],
+  "watchhouse": [
+   "oakhaven"
+  ],
+  "greenroot": [
+   "greenroot_chapel",
+   "p79_road_e",
+   "greenroot_crypt"
+  ],
+  "greenroot_chapel": [
+   "greenroot_crypt",
+   "greenroot"
+  ],
+  "greenroot_crypt": [
+   "greenroot",
+   "greenroot_chapel"
+  ],
+  "p13h_tarrow": [
+   "oakhaven"
+  ],
+  "flume_road": [
+   "oakhaven",
+   "p83_stride"
+  ],
+  "flume_landing": [
+   "p83_poundstair",
+   "lib_bonded",
+   "p85_sunklanes"
+  ],
+  "flume_lowrings": [
+   "p85_crosspool",
+   "p85_sunklanes"
+  ],
+  "p16h_vestry": [
+   "chapel"
+  ],
+  "p16h_depot3": [
+   "quarry"
+  ],
+  "cantabile_harbour": [
+   "cantabile_widow",
+   "cantabile_chandler",
+   "cantabile_office"
+  ],
+  "cantabile_office": [
+   "cantabile_harbour"
+  ],
+  "cantabile_chandler": [
+   "cantabile_harbour"
+  ],
+  "cantabile_widow": [
+   "cantabile_harbour"
+  ],
+  "cantabile_cay": [
+   "p150_orphans"
+  ],
+  "ln17_orchard": [
+   "ln17_gallery"
+  ],
+  "ln17_gallery": [
+   "ln17_orchard"
+  ],
+  "p20_downs": [
+   "clearing",
+   "p83_wethers"
+  ],
+  "p22_combe": [
+   "p83_hollows",
+   "p29_cottage",
+   "p29_barn",
+   "p151_cot_cob",
+   "p151_cot_hay",
+   "p22_bellwether",
+   "p29_farmhouse",
+   "p151_cot_yeo",
+   "p22_hanger"
+  ],
+  "p22_bellwether": [
+   "p22_combe"
+  ],
+  "p22_hanger": [
+   "p22_combe"
+  ],
+  "p22_barrow": [
+   "p22_combe"
+  ],
+  "lib_conservatory": [
+   "p59_hall",
+   "oakhaven"
+  ],
+  "lib_bonded": [
+   "flume_landing"
+  ],
+  "lib_moot": [
+   "p31_cellar",
+   "p31_gallery",
+   "whispergrove"
+  ],
+  "lib_scriptorium": [
+   "mausoleum"
+  ],
+  "p29_bakery": [
+   "oakhaven"
+  ],
+  "p29_chandler": [
+   "oakhaven"
+  ],
+  "p29_farmhouse": [
+   "p22_combe"
+  ],
+  "p29_barn": [
+   "p22_combe"
+  ],
+  "p29_cottage": [
+   "p22_combe"
+  ],
+  "p30_hollow": [
+   "tannery",
+   "p30_carders"
+  ],
+  "p30_carders": [
+   "p30_cellar",
+   "p30_hollow"
+  ],
+  "p30_cellar": [
+   "p30_carders"
+  ],
+  "p31_gallery": [
+   "lib_moot"
+  ],
+  "p31_cellar": [
+   "lib_moot"
+  ],
+  "p31_bellyard": [
+   "p31_wick",
+   "whispergrove",
+   "p31_renn"
+  ],
+  "p31_wick": [
+   "p31_bellyard"
+  ],
+  "p31_renn": [
+   "p31_bellyard"
+  ],
+  "p46_house": [
+   "p46_room",
+   "oakhaven"
+  ],
+  "p46_room": [
+   "p46_house"
+  ],
+  "p47_stones": [
+   "clearing"
+  ],
+  "p49_meadow": [
+   "oakhaven"
+  ],
+  "p59_hall": [
+   "lib_conservatory",
+   "p59_orchard"
+  ],
+  "p59_orchard": [
+   "p59_hall"
+  ],
+  "p61_yard": [
+   "malting",
+   "whispergrove"
+  ],
+  "p79_greenroad": [
+   "p79_road_e",
+   "p79_road_w"
+  ],
+  "p79_road_w": [
+   "clearing",
+   "p79_greenroad"
+  ],
+  "p79_road_e": [
+   "p85_deepgrove",
+   "p79_greenroad",
+   "p79_howe",
+   "greenroot"
+  ],
+  "p79_howe": [
+   "p79_road_e"
+  ],
+  "p83_stride": [
+   "flume_road",
+   "p85_dryflume",
+   "p83_poundstair"
+  ],
+  "p83_poundstair": [
+   "p83_stride",
+   "flume_landing"
+  ],
+  "p83_wethers": [
+   "p20_downs",
+   "p83_hollows"
+  ],
+  "p83_hollows": [
+   "p83_wethers",
+   "p22_combe"
+  ],
+  "p85_sunklanes": [
+   "flume_lowrings",
+   "flume_landing"
+  ],
+  "p85_crosspool": [
+   "flume_lowrings"
+  ],
+  "p85_deepgrove": [
+   "p79_road_e"
+  ],
+  "p85_dryflume": [
+   "p83_stride"
+  ],
+  "p85_galleries": [
+   "p83_hollows",
+   "p85_antlerdeep"
+  ],
+  "p85_antlerdeep": [
+   "p85_galleries"
+  ],
+  "p92_tiers": [
+   "p96_blacksquare",
+   "p97_gutted",
+   "p96_school",
+   "p94_anchorage",
+   "p149_home_a"
+  ],
+  "p94_anchorage": [
+   "p92_tiers",
+   "p95_house",
+   "p151_berth"
+  ],
+  "p95_house": [
+   "p94_anchorage",
+   "p95_chain"
+  ],
+  "p95_chain": [
+   "p95_house"
+  ],
+  "p96_vigil": [
+   "p96_cliffs",
+   "p96_cell"
+  ],
+  "p96_cell": [
+   "p96_vigil"
+  ],
+  "p96_cliffs": [
+   "p96_vigil"
+  ],
+  "p96_school": [
+   "p92_tiers"
+  ],
+  "p96_blacksquare": [
+   "p92_tiers"
+  ],
+  "p97_gutted": [
+   "p92_tiers"
+  ],
+  "p100_halls": [
+   "p151_halls",
+   "p100_wall"
+  ],
+  "p100_wall": [
+   "p113_stores",
+   "p113_sally",
+   "p100_halls",
+   "p114_edge"
+  ],
+  "p113_stores": [
+   "p100_wall"
+  ],
+  "p113_sally": [
+   "p100_wall",
+   "p113_tip"
+  ],
+  "p113_tip": [
+   "p113_sally"
+  ],
+  "p114_edge": [
+   "p100_wall"
+  ],
+  "p114_redoubt": [
+   "p114_guard",
+   "p114_taverns",
+   "p151_rzb_n",
+   "p151_rzb_s"
+  ],
+  "p114_taverns": [
+   "p114_redoubt"
+  ],
+  "p114_guard": [
+   "p114_redoubt"
+  ],
+  "p146_under": [
+   "whispergrove"
+  ],
+  "p146_walks": [
+   "whispergrove",
+   "p146_willows"
+  ],
+  "p146_willows": [
+   "p146_walks"
+  ],
+  "p146_cordon": [
+   "whispergrove",
+   "p146_hut"
+  ],
+  "p146_hut": [
+   "p146_cordon"
+  ],
+  "p147_battery": [
+   "p100_wall"
+  ],
+  "p149_home_a": [
+   "p92_tiers"
+  ],
+  "p150_orphans": [
+   "cantabile_cay"
+  ],
+  "p151_halls": [
+   "p100_halls"
+  ],
+  "p151_rzb_n": [
+   "p114_redoubt"
+  ],
+  "p151_rzb_s": [
+   "p114_redoubt"
+  ],
+  "p151_berth": [
+   "p94_anchorage"
+  ],
+  "p151_cot_hay": [
+   "p22_combe"
+  ],
+  "p151_cot_cob": [
+   "p22_combe"
+  ],
+  "p151_cot_yeo": [
+   "p22_combe"
+  ],
+  "p178_tobit": [
+   "flume_landing"
+  ]
+ },
+ "roles": {
+  "tavern": {
+   "looks": [
+    "townsman",
+    "p60_man_a",
+    "p60_man_c",
+    "p150_drover",
+    "p150_farmer",
+    "p60_man_b",
+    "townswoman",
+    "p150_farmwife",
+    "p60_woman_a",
+    "p60_woman_b"
+   ],
+   "id": "p157_drinker"
+  },
+  "tavern.hearth": {
+   "looks": [
+    "p60_man_c",
+    "townsman",
+    "p60_man_a"
+   ],
+   "id": ""
+  },
+  "p22_bellwether": {
+   "looks": [
+    "p150_drover",
+    "p150_farmer",
+    "p150_drover",
+    "p150_picker"
+   ],
+   "id": "p160_patron"
+  },
+  "greenhall": {
+   "looks": [
+    "townsman",
+    "townswoman",
+    "p150_farmer",
+    "p60_man_a",
+    "p150_farmwife"
+   ],
+   "id": "p159_petitioner"
+  },
+  "surgery": {
+   "looks": [
+    "townswoman",
+    "townsman",
+    "p60_woman_a"
+   ],
+   "id": "p159_patient"
+  },
+  "lib_conservatory": {
+   "looks": [
+    "townswoman",
+    "townsman",
+    "p60_man_a",
+    "p60_woman_b"
+   ],
+   "id": "p160_reader"
+  },
+  "lib_bonded": {
+   "looks": [
+    "p150_drover",
+    "townsman",
+    "p150_farmwife"
+   ],
+   "id": "p160_reader"
+  },
+  "tannery.work": {
+   "looks": [
+    "p60_man_b",
+    "townsman"
+   ],
+   "id": "p160_hand"
+  },
+  "household": {
+   "looks": [
+    "p150_farmer",
+    "p150_farmwife",
+    "p150_farmgirl",
+    "p150_drover",
+    "p150_picker",
+    "p150_farmkid",
+    "p150_farmkid2"
+   ],
+   "id": "p160_family"
+  },
+  "malting": {
+   "looks": [
+    "p61_clerk",
+    "townsman"
+   ],
+   "id": "p156_clerk"
+  },
+  "p146_hut": {
+   "looks": [
+    "p146c_tr_d"
+   ],
+   "id": "p161_trooper"
+  },
+  "p29_bakery": {
+   "looks": [
+    "townswoman",
+    "p150_farmwife",
+    "p60_woman_a",
+    "p60_woman_b",
+    "townsman"
+   ],
+   "id": "p160_buyer"
+  },
+  "p29_chandler": {
+   "looks": [
+    "townsman",
+    "townswoman",
+    "p60_man_a"
+   ],
+   "id": "p160_buyer"
+  },
+  "chapel": {
+   "looks": [
+    "townswoman",
+    "p150_farmwife",
+    "p60_woman_a",
+    "p60_woman_b",
+    "townsman",
+    "p60_man_c"
+   ],
+   "id": "p160_worship"
+  },
+  "cantabile_office": {
+   "looks": [
+    "p16f_dockman",
+    "p17c_hand",
+    "p16f_dockwoman"
+   ],
+   "id": "p162_harbour"
+  },
+  "cantabile_chandler": {
+   "looks": [
+    "p16f_dockman",
+    "p16f_dockwoman",
+    "p17c_hand"
+   ],
+   "id": "p162_buyer"
+  },
+  "p150_orphans": {
+   "looks": [
+    "p150_cay1",
+    "p150_cay2",
+    "p150_cay3",
+    "p150_cay4",
+    "p150_cay5"
+   ],
+   "id": "p150_child"
+  },
+  "p149_home_a": {
+   "looks": [
+    "p149_u5",
+    "p149_child",
+    "p149_u3"
+   ],
+   "id": "p149_umbral"
+  },
+  "p149_home_a.work": {
+   "looks": [
+    "p149_u2"
+   ],
+   "id": "p149_umbral"
+  },
+  "p114_taverns": {
+   "looks": [
+    "p100_tr_a",
+    "p100_tr_b",
+    "p100_tr_c",
+    "p100_tr_d",
+    "p148_t1",
+    "p148_t2",
+    "p148_t3",
+    "p148_t4",
+    "p148_t5",
+    "p148_t6",
+    "p148_t8"
+   ],
+   "id": "p148_trooper"
+  },
+  "p151_bellrooms": {
+   "looks": [
+    "p150_drover"
+   ],
+   "id": "p150_drover"
+  },
+  "p178_tobit": {
+   "looks": [
+    "p16f_keeper"
+   ],
+   "id": "p16f_pellam"
+  }
+ },
+ "journeys": [
+  {
+   "key": "combe0",
+   "home": "p22_combe",
+   "dest": "clearing",
+   "who": [
+    "p150_drover",
+    "p150_farmer"
+   ],
+   "id": "p150_drover"
+  },
+  {
+   "key": "combe1",
+   "home": "p22_combe",
+   "dest": "clearing",
+   "who": [
+    "p150_farmwife"
+   ],
+   "id": "p150_drover"
+  },
+  {
+   "key": "combe2",
+   "home": "p22_combe",
+   "dest": "clearing",
+   "who": [
+    "p150_farmgirl",
+    "p150_picker"
+   ],
+   "id": "p150_drover"
+  },
+  {
+   "key": "combe3",
+   "home": "p22_combe",
+   "dest": "clearing",
+   "who": [
+    "p150_farmer"
+   ],
+   "id": "p150_drover"
+  },
+  {
+   "key": "flume0",
+   "home": "oakhaven",
+   "dest": "flume_landing",
+   "who": [
+    "p150_farmer",
+    "p150_drover"
+   ],
+   "id": "p152_timber"
+  },
+  {
+   "key": "flume1",
+   "home": "oakhaven",
+   "dest": "flume_landing",
+   "who": [
+    "p150_drover"
+   ],
+   "id": "p152_timber"
+  },
+  {
+   "key": "flume2",
+   "home": "oakhaven",
+   "dest": "flume_landing",
+   "who": [
+    "p150_picker",
+    "p150_farmer"
+   ],
+   "id": "p152_timber"
+  },
+  {
+   "key": "green0",
+   "home": "clearing",
+   "dest": "greenroot",
+   "who": [
+    "p150_drover",
+    "p150_farmwife"
+   ],
+   "id": "p152_carter"
+  },
+  {
+   "key": "green1",
+   "home": "clearing",
+   "dest": "greenroot",
+   "who": [
+    "p150_picker"
+   ],
+   "id": "p152_carter"
+  },
+  {
+   "key": "green2",
+   "home": "clearing",
+   "dest": "greenroot",
+   "who": [
+    "p150_farmer",
+    "p150_drover"
+   ],
+   "id": "p152_carter"
+  },
+  {
+   "key": "scav0",
+   "home": "p92_tiers",
+   "dest": "p97_mile",
+   "who": [
+    "p149_u4",
+    "p149_u2"
+   ],
+   "id": "p149_scav"
+  },
+  {
+   "key": "scav1",
+   "home": "p92_tiers",
+   "dest": "p97_mile",
+   "who": [
+    "p149_bolt"
+   ],
+   "id": "p149_scav"
+  },
+  {
+   "key": "scav2",
+   "home": "p92_tiers",
+   "dest": "p97_mile",
+   "who": [
+    "p149_u2"
+   ],
+   "id": "p149_scav"
+  },
+  {
+   "key": "relief0",
+   "home": "p100_wall",
+   "dest": "p114_redoubt",
+   "who": [
+    "p100_tr_a",
+    "p100_tr_c"
+   ],
+   "id": "p148_trooper"
+  },
+  {
+   "key": "relief1",
+   "home": "p100_wall",
+   "dest": "p114_redoubt",
+   "who": [
+    "p100_tr_b",
+    "p100_tr_d"
+   ],
+   "id": "p148_trooper"
+  },
+  {
+   "key": "relief2",
+   "home": "p100_wall",
+   "dest": "p114_redoubt",
+   "who": [
+    "p100_tr_c"
+   ],
+   "id": "p148_trooper"
+  }
+ ],
+ "stages": {
+  "reach": 378,
+  "part3": 354,
+  "part4": 354
+ },
+ "sprites": {
+  "hetty": [
+   78,
+   160
+  ],
+  "vane": [
+   65,
+   160
+  ],
+  "townsman": [
+   60,
+   160
+  ],
+  "townswoman": [
+   55,
+   160
+  ],
+  "p16f_cutter": [
+   60,
+   160
+  ],
+  "p60_man_a_l160s0": [
+   60,
+   127
+  ],
+  "p60_man_c_l160s0": [
+   60,
+   127
+  ],
+  "p150_drover_l160s0": [
+   64,
+   132
+  ],
+  "townsman_l160s0": [
+   60,
+   127
+  ],
+  "p150_farmer_l160s0": [
+   64,
+   132
+  ],
+  "p60_man_a_l160s1": [
+   60,
+   127
+  ],
+  "townswoman_l160s0": [
+   55,
+   127
+  ],
+  "p150_farmwife_l160s0": [
+   64,
+   133
+  ],
+  "p60_man_b_l160s0": [
+   60,
+   127
+  ],
+  "townsman_l160s1": [
+   60,
+   127
+  ],
+  "p60_man_c": [
+   60,
+   160
+  ],
+  "p60_wom_b_l160s0": [
+   55,
+   127
+  ],
+  "lyra": [
+   53,
+   160
+  ],
+  "aldric": [
+   56,
+   160
+  ],
+  "vosk": [
+   50,
+   160
+  ],
+  "rooke": [
+   59,
+   160
+  ],
+  "nell": [
+   50,
+   160
+  ],
+  "pim": [
+   39,
+   120
+  ],
+  "p60_man_a": [
+   60,
+   160
+  ],
+  "orla": [
+   77,
+   120
+  ],
+  "hollow": [
+   51,
+   160
+  ],
+  "harrow": [
+   80,
+   160
+  ],
+  "bettany": [
+   58,
+   160
+  ],
+  "tam": [
+   56,
+   160
+  ],
+  "hob": [
+   63,
+   160
+  ],
+  "p17c_child": [
+   55,
+   160
+  ],
+  "p60_wom_a": [
+   55,
+   160
+  ],
+  "p60_wom_c": [
+   55,
+   160
+  ],
+  "p60_wom_b": [
+   55,
+   160
+  ],
+  "p60_man_b": [
+   60,
+   160
+  ],
+  "kaelen": [
+   60,
+   160
+  ],
+  "sable": [
+   78,
+   160
+  ],
+  "proctor": [
+   63,
+   160
+  ],
+  "p150_farmwife": [
+   64,
+   160
+  ],
+  "tobiah": [
+   57,
+   160
+  ],
+  "p60_man_drab": [
+   60,
+   160
+  ],
+  "p60_man_drab2": [
+   60,
+   160
+  ],
+  "halder": [
+   50,
+   160
+  ],
+  "cat": [
+   29,
+   70
+  ],
+  "p62_hollow_a": [
+   51,
+   160
+  ],
+  "p62_hollow_b": [
+   51,
+   160
+  ],
+  "p62_hollow_c": [
+   51,
+   160
+  ],
+  "quist": [
+   51,
+   160
+  ],
+  "p61_clerk_l160s0": [
+   60,
+   127
+  ],
+  "p61_clerk_l160s1": [
+   60,
+   127
+  ],
+  "mags": [
+   70,
+   160
+  ],
+  "sexton": [
+   48,
+   160
+  ],
+  "mourner": [
+   49,
+   160
+  ],
+  "wren": [
+   32,
+   110
+  ],
+  "p16k_pennick": [
+   60,
+   160
+  ],
+  "p150_farmer": [
+   64,
+   160
+  ],
+  "p150_drover": [
+   64,
+   160
+  ],
+  "p150_picker": [
+   64,
+   160
+  ],
+  "p150_farmgirl": [
+   64,
+   160
+  ],
+  "p130_ketty": [
+   40,
+   72
+  ],
+  "p16f_keeper": [
+   63,
+   160
+  ],
+  "p16f_dockwoman": [
+   55,
+   160
+  ],
+  "p16f_rafter": [
+   55,
+   160
+  ],
+  "p16f_dockman": [
+   60,
+   160
+  ],
+  "p100_tr_b": [
+   64,
+   160
+  ],
+  "p148_t1": [
+   64,
+   160
+  ],
+  "p100_tr_d": [
+   64,
+   160
+  ],
+  "p148_t3": [
+   64,
+   160
+  ],
+  "p148_t2": [
+   64,
+   160
+  ],
+  "p148_t5": [
+   64,
+   160
+  ],
+  "p17c_oona": [
+   55,
+   160
+  ],
+  "p17c_bessa": [
+   55,
+   160
+  ],
+  "p17c_quain": [
+   60,
+   160
+  ],
+  "p17c_teel": [
+   60,
+   160
+  ],
+  "p17c_dunmore": [
+   60,
+   160
+  ],
+  "p17c_hesper": [
+   55,
+   160
+  ],
+  "p17c_hand": [
+   60,
+   160
+  ],
+  "p17c_wife": [
+   55,
+   160
+  ],
+  "p148_t8": [
+   64,
+   160
+  ],
+  "p100_tr_c": [
+   64,
+   160
+  ],
+  "p148_t4": [
+   64,
+   160
+  ],
+  "p148_t6": [
+   64,
+   160
+  ],
+  "p17c_teague": [
+   60,
+   160
+  ],
+  "p17c_hand_l160s0": [
+   60,
+   127
+  ],
+  "p16f_dockman_l160s1": [
+   60,
+   127
+  ],
+  "p16f_dockman_l160s0": [
+   60,
+   127
+  ],
+  "p17c_sloe": [
+   63,
+   160
+  ],
+  "p17c_tace": [
+   55,
+   160
+  ],
+  "p150_cay1": [
+   64,
+   160
+  ],
+  "p150_cay2": [
+   64,
+   160
+  ],
+  "p150_cay3": [
+   64,
+   160
+  ],
+  "p150_cay4": [
+   64,
+   160
+  ],
+  "p150_cay5": [
+   64,
+   160
+  ],
+  "p150_carer1": [
+   64,
+   160
+  ],
+  "ln17_marl": [
+   63,
+   160
+  ],
+  "ln17_tansy": [
+   55,
+   160
+  ],
+  "ln17_jory": [
+   60,
+   160
+  ],
+  "p22_tamar": [
+   55,
+   160
+  ],
+  "p22_kit": [
+   60,
+   160
+  ],
+  "p150_farmkid": [
+   64,
+   160
+  ],
+  "p150_farmkid2": [
+   64,
+   160
+  ],
+  "p22_gideon": [
+   60,
+   160
+  ],
+  "p22_absalom": [
+   60,
+   160
+  ],
+  "p150_picker_l160s0": [
+   64,
+   133
+  ],
+  "p150_picker_l160s1": [
+   64,
+   133
+  ],
+  "p150_farmer_l160s1": [
+   64,
+   132
+  ],
+  "p150_farmwife_l160s1": [
+   64,
+   133
+  ],
+  "ln17_hollow": [
+   51,
+   160
+  ],
+  "p31_seated": [
+   24,
+   24
+  ],
+  "p113f_marrable": [
+   52,
+   60
+  ],
+  "p61_clerk": [
+   60,
+   160
+  ],
+  "p92_veiled": [
+   64,
+   160
+  ],
+  "p92_brenna": [
+   64,
+   160
+  ],
+  "p92_folk_a": [
+   64,
+   160
+  ],
+  "p92_folk_b": [
+   64,
+   160
+  ],
+  "p92_folk_c": [
+   64,
+   160
+  ],
+  "p92_folk_d": [
+   64,
+   160
+  ],
+  "p149_slit1": [
+   64,
+   160
+  ],
+  "p149_u6": [
+   64,
+   160
+  ],
+  "p149_u3": [
+   64,
+   160
+  ],
+  "p149_u5": [
+   64,
+   160
+  ],
+  "p149_u1": [
+   64,
+   160
+  ],
+  "p149_u2": [
+   64,
+   160
+  ],
+  "p149_u4": [
+   64,
+   160
+  ],
+  "p149_bolt": [
+   64,
+   160
+  ],
+  "p149_jar": [
+   64,
+   160
+  ],
+  "p149_father": [
+   64,
+   160
+  ],
+  "p149_slit2": [
+   64,
+   160
+  ],
+  "p149_child2": [
+   64,
+   160
+  ],
+  "p149_child": [
+   64,
+   160
+  ],
+  "p94_bardo": [
+   64,
+   160
+  ],
+  "p149_crew1": [
+   64,
+   160
+  ],
+  "p149_crew2": [
+   64,
+   160
+  ],
+  "p149_crew3": [
+   64,
+   160
+  ],
+  "p95_perpetua": [
+   64,
+   160
+  ],
+  "p95_flambeau": [
+   96,
+   176
+  ],
+  "p96v_cleric_m": [
+   64,
+   160
+  ],
+  "p96v_cleric_f": [
+   64,
+   160
+  ],
+  "p96v_coriel": [
+   64,
+   160
+  ],
+  "p96c_treble": [
+   40,
+   100
+  ],
+  "p96c_cantor": [
+   64,
+   108
+  ],
+  "p97_scav": [
+   64,
+   132
+  ],
+  "p97_tallyman": [
+   64,
+   132
+  ],
+  "p100_watcher": [
+   64,
+   160
+  ],
+  "p100_issue": [
+   64,
+   160
+  ],
+  "p100_tr_a": [
+   64,
+   160
+  ],
+  "p100_roster": [
+   64,
+   160
+  ],
+  "p100_corp": [
+   64,
+   160
+  ],
+  "p100_51": [
+   64,
+   160
+  ],
+  "p100_207": [
+   64,
+   160
+  ],
+  "p148_t7": [
+   64,
+   160
+  ],
+  "p148_pail": [
+   64,
+   160
+  ],
+  "p100_ward": [
+   68,
+   150
+  ],
+  "p100_94": [
+   64,
+   160
+  ],
+  "p100_mastcrew": [
+   64,
+   160
+  ],
+  "p100_211": [
+   64,
+   160
+  ],
+  "p100_88": [
+   64,
+   160
+  ],
+  "p100_19": [
+   64,
+   160
+  ],
+  "p100_qm": [
+   72,
+   172
+  ],
+  "p148_rammer": [
+   64,
+   160
+  ],
+  "p148_slate": [
+   64,
+   160
+  ],
+  "p148_crate": [
+   64,
+   160
+  ],
+  "p148_loaf": [
+   64,
+   160
+  ],
+  "p148_t1_l160s0": [
+   64,
+   133
+  ],
+  "p148_t1_l160s1": [
+   64,
+   133
+  ],
+  "p148_t3_l160s0": [
+   64,
+   133
+  ],
+  "p148_t8_l160s0": [
+   64,
+   133
+  ],
+  "p100_tr_d_l160s0": [
+   64,
+   133
+  ],
+  "p100_tr_b_l160s0": [
+   64,
+   133
+  ],
+  "p100_tr_a_l160s1": [
+   64,
+   133
+  ],
+  "p100_tr_a_l160s0": [
+   64,
+   133
+  ],
+  "p100_tr_c_l160s0": [
+   64,
+   133
+  ],
+  "p148_t2_l160s0": [
+   64,
+   133
+  ],
+  "p148_t6_l160s0": [
+   64,
+   133
+  ],
+  "p148_t8_l160s1": [
+   64,
+   133
+  ],
+  "p148_t2_l160s1": [
+   64,
+   133
+  ],
+  "p100_tr_d_l160s1": [
+   64,
+   133
+  ],
+  "p100_tr_b_l160s1": [
+   64,
+   133
+  ],
+  "p100_tr_c_l160s1": [
+   64,
+   133
+  ],
+  "p146c_reyes": [
+   60,
+   160
+  ],
+  "p146c_tr_a_l160s0": [
+   60,
+   127
+  ],
+  "p146c_tr_b_l160s0": [
+   55,
+   127
+  ],
+  "p149_u2_l160s0": [
+   64,
+   133
+  ],
+  "p149_u3_l160s0": [
+   64,
+   133
+  ],
+  "p149_u5_l160s0": [
+   64,
+   133
+  ],
+  "p149_u2_l160s1": [
+   64,
+   133
+  ],
+  "p150_carer2": [
+   64,
+   160
+  ],
+  "p16f_keeper_l160s1": [
+   63,
+   127
+  ],
+  "p60_woman_a": null,
+  "p60_woman_b": null,
+  "p146c_tr_d": [
+   60,
+   160
+  ]
+ }
+}
