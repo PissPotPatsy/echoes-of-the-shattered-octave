@@ -63,6 +63,24 @@ This document tracks the full evolution of **Echoes of the Shattered Octave — 
 - [x] reviewed by an independent agent (16 claims checked against the books, all held; its two lore questions added to the record as questions 10 and 11)
 - [x] the owner's eleven answers (17 Nov: "phase 95 is good I accept all recommendations")
 
+## Phase 183: real weather (8 December 2026)
+
+**Built:**
+- `js/weather183.js`: fronts from the west, regional climates, seasons and 419's cold, and the books' own days;
+- the `Weather` façade;
+- the look by the wind's direction: slant, sway, trees, smoke, the Kestrel, puddles, lying snow, cloud drift, sounds;
+- fewer people out in rain;
+- the HUD naming the real weather.
+
+Record: `story/Game Layer/Phase 183 - Weather (record).md`. Design: `army/P183-WEATHER/`.
+
+**Phase 183 verification:**
+- `test/weather183.test.js` all passed;
+- 48 suites swept;
+- red on main too: `sync19`, `surfaces`;
+- open, this phase's: `kit12`'s seeded-fight check (1 of 75; diagnosis in the record);
+- cost: about 0.05 ms a frame at 1x.
+
 ## Where the work stands (6 December 2026)
 
 *Written by the build agent in Phase 139 (plan ID P0.1), the first phase of the December build plan. It removes five stale "next:" lines that stood under Phases 94, 92, 90, 89 and 88 — their texts are kept in [`story/Game Layer/Phase 139 - Where the work stands (record).md`](story/Game%20Layer/Phase%20139%20-%20Where%20the%20work%20stands%20(record).md) — and it states the count the rest of the plan is scheduled from. No game code, asset or in-game line changed.*

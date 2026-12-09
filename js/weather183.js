@@ -326,11 +326,14 @@ const W183_ = (() => {
     if (cache.size > 600) cache.clear();
     cache.set(key, w); return w;
   }
-  let hereF = { k: '', w: null };
+  // (measured 8 Dec: a string key per call cost about 0.3 ms a frame at 4x on the Combe; plain comparisons instead)
+  let hereF = { map: null, day: -1, min: -1, held: '', w: null };
   function here() {
     if (!hasG()) return at('reach');
-    const k = G.mapId + '|' + G.day + '|' + Math.floor(nowHour() * 60) + '|' + (typeof Weather !== 'undefined' && (Weather.held || Weather.pinned) ? Weather.state : '');
-    if (hereF.k !== k) { hereF = { k, w: at(G.mapId) }; try { if (G.map && G.map.outdoor) lastOutdoor = hereF.w.region; } catch (e) { /* none */ } }
+    const min = Math.floor(nowHour() * 60), held = typeof Weather !== 'undefined' && (Weather.held || Weather.pinned) ? Weather.state : '';
+    if (hereF.w && hereF.map === G.mapId && hereF.day === G.day && hereF.min === min && hereF.held === held) return hereF.w;
+    hereF = { map: G.mapId, day: G.day, min, held, w: at(G.mapId) };
+    try { if (G.map && G.map.outdoor) lastOutdoor = hereF.w.region; } catch (e) { /* none */ }
     return hereF.w;
   }
   // the world vector the wind blows TOWARD, in map coordinates (x east, y south), times its strength
@@ -448,7 +451,7 @@ const W183_ = (() => {
   return {
     REGIONS, REGION_OF, BOOK, TEXTS, SAY, WORDS, on, fx, at, here, forecast, regionOf, windVec, across, register, own, hudLine, hudSky, hudWind,
     left, keep, keepFrac, say, flicker, boltGap, thunderDelay, tickLook, stateOf,
-    _model: model, _sky: sky, _clear() { cache.clear(); histCache.clear(); hereF = { k: '', w: null }; leftF = { k: '', v: 3 }; },
+    _model: model, _sky: sky, _clear() { cache.clear(); histCache.clear(); hereF = { map: null, day: -1, min: -1, held: '', w: null }; leftF = { k: '', v: 3 }; },
   };
 })();
 if (typeof window !== 'undefined') window.WEATHER183 = W183_;

@@ -72,6 +72,46 @@ The coordinator answered the design's open questions on the owner's behalf (8 De
 - **The prologue** (`js/prologue17.js`): its `hold('overcast')` became the book row `b4-19fm` (overcast, snow lying, WINTER17 drawing the fall, exactly the old look).
 - **The hook for other teams:** `WEATHER183.register(mapIdOrPrefix, fn)`, where `fn(w, {mapId, day, hour})` returns the fields to override.
 
+## Tests
+- **`test/weather183.test.js`: all passed** (35 checks).
+  - At() is a pure function of map, day and hour, with no `Math.random` anywhere.
+  - Neighbours agree; fronts order Coast, then Reach, then Woods, then Organum (8 of 8).
+  - Every book row holds; the lore checks pass (no Harvestmonth snow, the Organum grey, the Rift's east wind, the Heights' snow, the Coast's sea-fog, a fair first evening).
+  - The façade: hold, release, set, load, UPG, the switch off.
+  - The HUD, the registered sky, the look's switches by preset, people in a storm, the cost.
+- **The sweep:** 48 suites, the coordinator's required suites and 41 of the 70 sky-pinning ones, then reruns after both merges of main.
+  - **Green:** order158, story-i18n, mast123, folk14, life155, lived160, presets, firesmoke, smalllife, spatial-audio, extras17, road79, road79b, drove83, lanes85, dryflume85, needs, hunters13, rumours, sidequests, skies14, sky, deepsky113, organum179, cinematic24, together19, phase1-integration, townsfolk, companions, gates, telegraphs, enemy-fx, water, fold113, look10, horizon20, post, grade, creature-life, cover105, valley180, prologue17, flume83, roads86, rooms162.
+  - **Taught (every suite touched):**
+    - `test/presets.test.js`: `weatherFx` in cheapOff.
+    - `test/kit12.test.js`: the stage holds the sky at `clear`.
+  - **Also fixed:** `js/weather183.js` became a window property only, so the Organum suite's stub of `WEATHER183` replaces it.
+  - **folk14:** its timing check (a full tavern under 1 ms) failed once under load; it is green rerun quiet.
+  - **skies14:** failed once under load; it is green rerun.
+  - **lived160:** green after the second merge of main.
+- **Red on main too (checked on a clean `origin/main` worktree served on its own port), not this phase's:**
+  - `sync19`: the census, 10 graveyard pieces of Phase 177;
+  - `surfaces`: `p114_taverns`' entities change between builds.
+- **Open, this phase's: `kit12`'s "seeded fight" check (1 of 75).**
+  - The check replays a seeded fight three times and expects identical traces.
+  - With `Weather.apply()`'s per-frame `Math.random()` gone (the coordinator's ruling 7), the replays differ from the first hound step. Putting that one draw back (a diagnostic only, not shipped) makes them identical again.
+  - Already ruled out:
+    - the held sky, the clock (with the hour pinned it still differs) and leftover loot;
+    - which replay precedes which;
+    - LIFE155's walkers;
+    - pathing's routes (kept per enemy);
+    - the hound's state at spawn (identical).
+  - **The likeliest reading:** a random-number consumer that persists between replays (particles or animation), which the extra draw happened to keep away from the hound's decision.
+  - **Next:** log every random draw of the first frame by caller in each replay, and reset that consumer in the test's stage. One check of 75; the rest of kit12 is green. The page also crashed once in a busy run (`Target crashed`).
+
+## The cost (the octave-optimisation-pass skill; `tools/dev/speed.js`, settle 15 s, 4x throttle)
+- **First run:**
+  - `weather183.js`'s self time was 51 ms over about 6 s of profile on the Combe (classic view, 17.8 fps, about 0.48 ms a frame at 4x), and 22 ms at Oakhaven. Nearly all of it was `here()`, which built a string key on every call; many readers call it each frame.
+  - `weather.js` was 21 ms at Oakhaven.
+  - In the 3D view, `weather183.js` was 8 ms (Oakhaven, harbour) and 27 ms (Combe), and `light21.js` 20 to 23 ms.
+- **Changed:** `here()` compares the map, day, minute and hold directly.
+- **Re-measured:** `weather183.js` falls out of the Combe's profile, and is 17.6 ms over about 95 frames at Oakhaven: about 0.19 ms a frame at 4x, about 0.05 ms at 1x.
+- **Unchanged:** the 3D view's puddles, slant and cloud drift are one uniform each and a few shader lines (the graphics chip's work on a phone). Lying snow uses WINTER17, already budgeted by the prologue. In the paper run, a model call costs about 3 to 7 µs uncached and is cached per game minute.
+
 ## Files
 - **New:**
   - `js/weather183.js`
