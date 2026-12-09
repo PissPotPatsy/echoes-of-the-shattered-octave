@@ -348,18 +348,28 @@ const THIN29 = (function () {
   const sawn = {};
   const sawnToday = () => !!sawn[(G && G.day) || 0];
   const drank = {};
+  const HAVE = new Set();
 
   function syncMap(m) {
     if (!m || !Array.isArray(m.entities)) return;
     const list = PLACE[m.id];
+    if (!list && m.id !== 'oakhaven') return;
+    // (9 Dec 2026, the optimisation: this runs every step, and each put and drop walked all of Oakhaven's 394 things,
+    // ten walks a step that nearly always changed nothing. One walk now notes which keys are there; a put of a key that
+    // is there and a drop of one that is not change nothing, so they are skipped; every other put and drop is made as
+    // before, in the same order.)
+    const have = HAVE; have.clear();
+    for (let i = 0, L = m.entities, n = L.length; i < n; i++) { const e = L[i]; if (e && e._p29 !== undefined) have.add(e._p29); }
+    const putK = (k, mk) => { if (have.has(k)) return; put(m, k, mk); have.add(k); };
+    const dropK = (k) => { if (!have.has(k)) return; drop(m, k); have.delete(k); };
     if (list) {
       const oakOk = m.id !== 'oakhaven' || (m.w === 70 && m.h === 64 && !gone());
       const h = hour();
-      for (const [k, when, make] of list) { if (oakOk && (!when || when(h))) put(m, k, () => make(m)); else drop(m, k); }
+      for (const [k, when, make] of list) { if (oakOk && (!when || when(h))) putK(k, () => make(m)); else dropK(k); }
     }
     if (m.id === 'oakhaven') {
       const x = !gone() && m.w === 70 ? tankerPose(hour()) : null;
-      if (x == null) { drop(m, 'wagon'); drop(m, 'legA'); drop(m, 'legB'); }
+      if (x == null) { dropK('wagon'); dropK('legA'); dropK('legB'); }
       else {
         const w = put(m, 'wagon', thing('p9_wagon', x, TANKER.y, { scale: 0.95, radius: 0.5, label: TX.wagon }));
         const a = put(m, 'legA', thing('legionnaire', x - 1.6, TANKER.y + 0.4, { scale: 1.0 }));
@@ -379,8 +389,11 @@ const THIN29 = (function () {
   function routines(force) {
     const m = G.map; if (!m || m.id !== 'oakhaven' || m.w !== 70 || gone()) return;
     const h = hour(), c = Engine.cam;
-    for (const r of ROUTINES) {
-      const e = m.entities.find((o) => o && o.kind === 'npc' && o.id === r.id && !o.transient); if (!e) continue;
+    // (9 Dec 2026: the three found in one walk over the town's things, each the first that answers, as three finds gave)
+    const found = new Array(ROUTINES.length).fill(null); let left = ROUTINES.length;
+    for (let i = 0, L = m.entities, n = L.length; i < n && left; i++) { const o = L[i]; if (!(o && o.kind === 'npc' && !o.transient)) continue; for (let j = 0; j < ROUTINES.length; j++) if (!found[j] && o.id === ROUTINES[j].id) { found[j] = o; left--; } }
+    for (let j = 0; j < ROUTINES.length; j++) {
+      const r = ROUTINES[j], e = found[j]; if (!e) continue;
       const [x, y, f] = placeFor(r, h);
       if (Math.abs(e.homeX - x) < 0.01 && Math.abs(e.homeY - y) < 0.01) continue;
       // not mid-conversation, and not where you would see them vanish
