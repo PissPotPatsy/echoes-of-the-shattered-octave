@@ -427,7 +427,15 @@ const PEOPLE148 = (function () {
   // Every person is appended after the map's baseCount and transient. spec: { id, sprite, x, y, facing, walk?, set? }
   // walk: { pts: [[x, y], ...] (a path walked there and back), off: side-step for a pair, speed, t0 } (not solid)
   function kit(m, opt) {
-    const avoidLamps = !!(opt && opt.avoidLamps), L = (opt && opt.look) || look, okCell = (opt && opt.okCell) || (() => true);
+    const avoidLamps = !!(opt && opt.avoidLamps), L0 = (opt && opt.look) || null, okCell = (opt && opt.okCell) || (() => true);
+    // a figure given no look: the Watch's troopers on the Rift (look), the region's own crowd anywhere else (Phase 182,
+    // js/dress182.js, behind its switch; the old look is kept in _d182 so the switch can put it back)
+    const L = (k, given) => {
+      if (given) return { sprite: given };
+      if (L0) return { sprite: L0(k) };
+      const s = look(k), t = typeof DRESS182 !== 'undefined' && DRESS182.kitLook ? DRESS182.kitLook(m, s, k) : s;
+      return t === s ? { sprite: s } : { sprite: t, _d182: { from: s, to: t } };
+    };
     const out = [];
     const people = () => m.entities.filter((e) => e && e.kind === 'npc');
     const solidNear = (x, y, r) => m.entities.some((e) => e && e.solid && !e.hidden && e.kind !== 'item' && Math.hypot(e.x - x, e.y - y) < r + (e.radius || 0.35));
@@ -438,6 +446,7 @@ const PEOPLE148 = (function () {
     function add(spec) {
       const e = m.add({ kind: 'npc', id: spec.id || 'p148_trooper', name: TX[KINDS[spec.id || 'p148_trooper']], sprite: spec.sprite, scale: 1, x: spec.x, y: spec.y, facing: spec.facing || 0,
         solid: !spec.walk, radius: 0.28, transient: true, _p148: { set: spec.set || 'say', k: out.length, g: spec.g != null ? spec.g : out.length, walk: spec.walk || null, s: 0, night: spec.night || 'stay' } });
+      if (spec._d182) e._d182 = spec._d182;
       e.homeX = e.x; e.homeY = e.y; out.push(e); return e;
     }
     // a standing pair at (x, y), facing each other across `ang` (two people one step apart)
@@ -445,8 +454,8 @@ const PEOPLE148 = (function () {
       opts = opts || {}; const dx = Math.cos(ang) * 0.55, dy = Math.sin(ang) * 0.55;
       if (!clear(x - dx, y - dy) || !clear(x + dx, y + dy)) return 0;
       const g = out.length;
-      add(Object.assign({ sprite: opts.a || L(k), x: x - dx, y: y - dy, facing: ang, g }, opts));
-      add(Object.assign({ sprite: opts.b || L(k + 3), x: x + dx, y: y + dy, facing: ang + PI, g }, opts));
+      add(Object.assign(L(k, opts.a), { x: x - dx, y: y - dy, facing: ang, g }, opts));
+      add(Object.assign(L(k + 3, opts.b), { x: x + dx, y: y + dy, facing: ang + PI, g }, opts));
       return 2;
     }
     // one standing person
@@ -464,7 +473,7 @@ const PEOPLE148 = (function () {
       for (let t = 0; t <= len; t += 0.5) { const [x, y, nx, ny] = along(pts, t); for (const sd of [-off, off]) { const px = x + nx * sd, py = y + ny * sd; if (blocked(px, py) || solidNear(px, py, 0.25)) return 0; } }
       const t0 = hash(k, 7, 148) * len * 2;
       const g = out.length;
-      for (const sd of (opts.single ? [0] : [-off, off])) add(Object.assign({ g, sprite: sd < 0 || opts.single ? (opts.a || L(k)) : (opts.b || L(k + 5)), x: pts[0][0], y: pts[0][1], walk: { pts, off: sd, len, speed: opts.speed || 0.5, t0 } }, opts.extra || {}));
+      for (const sd of (opts.single ? [0] : [-off, off])) add(Object.assign({ g }, sd < 0 || opts.single ? L(k, opts.a) : L(k + 5, opts.b), { x: pts[0][0], y: pts[0][1], walk: { pts, off: sd, len, speed: opts.speed || 0.5, t0 } }, opts.extra || {}));
       return opts.single ? 1 : 2;
     }
     return { add, pair, one, near, walkers, clear, blocked, out };

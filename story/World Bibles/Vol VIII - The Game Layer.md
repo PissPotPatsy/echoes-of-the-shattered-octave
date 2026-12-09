@@ -648,7 +648,7 @@ Every entry from the four compilations, grouped by kind and then by where in the
 - **Lissa Merrow** — Eleven, on the step of the red-shutter house with her own tin cup ("if you drink out of a cup that has been in a house, you get what the house has. That is not true... I still keep my cup."). She warns on Rootday: "Do not look at them. If you look at them they look back, and then they write you down." Status: **canon (book)** (MS ch. 1, l. 384; ch. 3, l. 1079; ch. 9, l. 2938) [her lines are PROPOSED]. Source: p30-hollow.tsv, js/hollow30.js. Bible: already in Series Bible §Antagonists and Key Figures ("eleven, whose hands the Grafters took") and §Part X (an heir). The game's lines ("It is only in my arms, Rooke says, up to here") do not say that her hands are gone; in MS ch. 3 her forearms end in bandages below the elbow.
 - **The Pells and the Ashbys** — The two Hollow households Rooke has pencilled, not chalked: "early, could go back, if kept warm". The Pells are on the north row and the Ashbys on the south. Status: **[PROPOSED]**. Source: p30-hollow.tsv. Bible: new. Near-collisions: Vol VI's Fen, "Fenella Ashby", and Vol II's Alchemist Rowena Pell.
 - **The burl-sick of the Hollow** — A man whose feet have gone into the cobbles to the ankle; a woman whose hands are knuckled root, humming four notes over and over; an old man with green through his collar "like a second beard" who lifts one finger in greeting. Status: **[PROPOSED]** (types drawn from MS ch. 3). Source: p30-hollow.tsv. Bible: new.
-- **The Grafters (on their Rootday round)** — A felt-wheeled wagon with a brazier on its tail and the saws laid out under a sheet. Three Grafters in white felt masks with no mouth and aprons over Office grey go door to door with the book, while a Legionnaire stands off at the end of the lane and every house stops humming. Status: **canon (book)** for the round (MS ch. 3, ll. 939–945) [the masks, aprons and the weekly timing are **[PROPOSED]** and differ from the book]. Source: p30-hollow.tsv, js/hollow30.js. Bible: Grafters are in Series Bible §Antagonists and Key Figures (Rooke's sap-mark). **Contradicted:** the book's wagon has felt-wrapped harness and leather-booted hooves; the Grafters wear white leather aprons over white smocks and leather masks with glass eyepieces and wire over the mouth; the Legionnaire walks at the tailboard. They come "on the second Rootday of every month" (ch. 1, l. 328), but the game sends them every Rootday morning.
+- **The Grafters (on their Rootday round)** — A felt-wheeled wagon with a brazier on its tail and the saws laid out under a sheet. Three Grafters go door to door with the book (Phase 182 corrected their dress to the book's: white leather aprons over white smocks, gloves to the elbow, leather masks with glass eyepieces and wire over the mouth, MS 945; it was white felt masks over Office grey), while a Legionnaire stands off at the end of the lane and every house stops humming. Status: **canon (book)** for the round (MS ch. 3, ll. 939–945) [the masks, aprons and the weekly timing are **[PROPOSED]** and differ from the book]. Source: p30-hollow.tsv, js/hollow30.js. Bible: Grafters are in Series Bible §Antagonists and Key Figures (Rooke's sap-mark). **Contradicted:** the book's wagon has felt-wrapped harness and leather-booted hooves; the Grafters wear white leather aprons over white smocks and leather masks with glass eyepieces and wire over the mouth; the Legionnaire walks at the tailboard. They come "on the second Rootday of every month" (ch. 1, l. 328), but the game sends them every Rootday morning.
 - **Nell Carder** — Pim's mother. Her chest keeps her out of the root-cellar, and once Pim is safe she asks for the house to be made fit: "Rooke said to keep him out of the damp." Her last words on the quest: "Take this. It is not enough. Nothing is ever enough." Status: **canon (book)** (MS ch. 1, ch. 3, l. 913) [the quest is PROPOSED]. Source: p30-hollow.tsv. Bible: already in Series Bible §Antagonists and Key Figures and §Deaths (she inherits the children in Book Two).
 - **Pim Carder** — Seven. Lyra teaches him a whistle "only me and Lyra know", two notes down, on Hearthday afternoon on the Carders' step. On Massday at the Listening Hour the Hedge whistles it from the culvert and he goes, and Lyra brings him back singing aloud, her mouth bleeding after. In one thread he says instead: "I did not go this time. I counted to forty." Status: **canon (book)** (MS ch. 6, l. 2013; the lure ch. 6) [the counting-to-forty thread is PROPOSED]. Source: p36-days.tsv, js/days35.js; commit e25b999. Bible: already in Series Bible §Antagonists and Key Figures and §Part X (an heir).
 - **Davin Hale** — Orla's son. Until Hearthday evening he is alive and sings for coppers at the Boar "when Hetty lets him, which is never", with his mother's harvest song, all four lines. He dies at the Boar & Dulcimer on Hearthday evening (game day 2, from 20:00). Status: **canon (book)** (MS ch. 4; Series Bible: "taken for singing her harvest song") [the coppers detail is PROPOSED]. Source: p36-days.tsv, js/days35.js. Bible: already in Series Bible §Antagonists and Key Figures.
@@ -2565,6 +2565,33 @@ Record: `story/Game Layer/Phase 183 - Weather (record).md`. Design and lore: `ar
   - `js/organum179.js` (text only, behaviour unchanged): the clerk's chord message "The hour: every pipe in the city at once" to "A writ passed: every pipe in the city at once"; "Work on toward the hour" to "Work on toward the writ"; the result line "the tea, the hour," to "the tea, the writ,".
 - **Open:** `js/organum179.js` still fires its chord at every in-game hour change on the clerk's first day; only its words were changed. The behaviour is the owner's to rule on.
 
+#### Phase 182: each place dresses its own (built, 8 Dec)
+Record: `story/Game Layer/Phase 182 - Dress by place (record).md`. Audit, lore and design: `army/P182-DRESS/AUDIT.md`, `LORE.md`, `DESIGN.md`. The owner, 8 Dec: "Not every place of course has the same people and some places that look wildly different from one another should have people that dress different as well." He accepted proposals that keep with the books and left the small decisions to the coordinator (8 Dec).
+- **Canon, gathered for the crowds:**
+  - Reach clothes: "Homespun and sacking and good boots caked to the ankle in dried green; two carters' smocks; a woman in the grey apron of a dye-works" (MS 4882). The night-hummers' "stools and their shawls" (MS 412). Children's cloaks, "wool, mostly brown", with names sewn in (MS 4684, 5306).
+  - Consortium drab with caps; grey smocks at the pumps (MS 1723, 2944, 1777).
+  - Whisper-Grove's Hollows: "a good wool coat", "a Whisper-Grove apron three years filthy" (MS 4093, 5034).
+  - Port Cantabile in "warm weather"; "you do not board in good wool"; dockhands and net-women; the knitted cap tied down (Book Two P1:350, 51, 45; Ch4-7:425).
+  - The Tiers' black cloth "by the bolt", and the Keel Docks' veils (B2 P2:953, 643, 711).
+  - The Watch's lead-plated grey coats and stitched rota-numbers (B3 P1:783, 797). The Office's grey coats, and grey smocks and felt gloves (B3 P2:701, 961).
+  - The Express's passengers "had their hats on" (B3 P1:109).
+- **Built (`js/dress182.js`, switch `GFX.dress182`, "Each place dresses its own", on in every preset but Original):**
+  - every anonymous crowd figure wears its region's clothes; named people keep their pictures (ruled 8 Dec);
+  - 45 new looks, all painted from the game's own townsman and townswoman, zone by zone, with the face and hands kept;
+  - the Watch's lead coats are no longer worn at Port Cantabile or Stillwater Landing (`js/people148.js`'s kit default, behind the switch);
+  - travellers wear their home's clothes on the road; the Malting's queue and the Deep Woods camp keep Oakhaven's;
+  - Null-Watch and Redoubt Zero keep one uniform (ruled 8 Dec: identical to the Watch); the Tiers and the Bleach as built;
+  - the Cordon keeps the Phase 146d troopers' own look (ruled 8 Dec: the book gives no Cordon uniform; the Justiciary's black and silver is another body's).
+- **[PROPOSED] (accepted 8 Dec as keeping with the books):**
+  - Oakhaven: shawls in madder and heather, the dye-works' grey apron, a carter's felt hat, an old man's knitted cap, children in brown, fawn and grey wool;
+  - the Reach outside: paler and woollier: undyed smocks, a sheepskin, red and blue neckerchiefs;
+  - Stillwater: tarred and river-blue: lightermen in tar-black smocks, an eel-woman's waxed yellow apron, a rafter's leather jerkin;
+  - Port Cantabile: striped jerseys, sashes, kerchiefs, coral and brass earrings, a Free Captain's dark sea-coat with brass buttons, barefoot children, in sea-blue, coral, saffron and sun-white;
+  - Whisper-Grove's Hollows: good coats in faded plum, bottle-green, slate and russet, greyed and lilac-cast, with a Hollow's grey face;
+  - the Organum's travellers and chapel: grey wool, and one blue.
+- **Corrected (the book wins, ruled 8 Dec):** the Grafters. Two of hollow30's three Grafters were Rooke's own picture, unmasked; the entry for the Grafters above (Part II, "The Grafters (on their Rootday round)") had them "in white felt masks with no mouth and aprons over Office grey". Now, as Book One has it (MS 945): "long aprons of white leather over white smocks, white gloves to the elbow, and masks: a shell of stiffened leather over the whole face, with round glass eyepieces and, over the mouth, a lattice of fine wire". Rooke keeps his face, because he unbuckles his mask for Lyra (MS 949).
+- **Fixed (a bug, outside the switch, ruled 8 Dec):** `js/lived160.js` named Oakhaven's women `p60_woman_a/b`, looks no painter makes; they are `p60_wom_a/b`, so the Boar, the surgery, the reading room, the baker's and the chapel seat Oakhaven's madder- and ochre-dressed women again.
+
 #### Phase 180: the Valley of Velocity (built, 8 Dec)
 Record: `story/Game Layer/Phase 180 - The Valley of Velocity (record).md`. Design A (ruled 8 Dec): the Valley as it stands, no keeper.
 - **Canon (Book Three, Part One, ch. 1):**
@@ -2612,6 +2639,7 @@ Record: `story/Game Layer/Phase 179 - The Organum (record).md`. An extra in its 
 
 #### Phase 178: the scriptorium roofless, and Tobit Dree's house (built, 8 Dec)
 Record: `story/Game Layer/Phase 178 - The scriptorium roofless, and Tobit Dree's house (record).md`.
+Fourth pass (8 Dec): the roof is one joined frame, the six wrecked desks stay in place, and the books rot from seeded starting points that keep their place and grow; checked by test/rooms178-frame.js.
 - **Canon:** the Veil-house "stood with no roof on it and eleven hundred years of records rotting in its cellars" (Book One MS ~5680); Sable: "Fourteen desks. Mine was by the second window." (MS 4135). Tobit Dree's porch and "Do not ask about the drawer" (Phase 16); Vol II's bribable lockkeeper.
 - **Ruled:** roofless, with fourteen desks; Tobit's house to go into at night.
 - **[PROPOSED]:**
@@ -2619,6 +2647,7 @@ Record: `story/Game Layer/Phase 178 - The scriptorium roofless, and Tobit Dree's
   - the shelves under canvas;
   - the cold stoves;
   - Tobit's hours (in at 18:30), his house, its furniture, the green lantern, and the news he sells inside.
+  - third pass: six wrecked desks on the south row (the book says only "the desks on the south side"), thirty-two readable books with invented text, and the rot rates and curve (Book Four shows snow and dry ink; the owner chose a fresh, rainy ruin).
 
 #### Phase 176: taverns round the clock, meal hours and the Cordon's shifts (built, 8 Dec)
 Record: `story/Game Layer/Phase 176 - Taverns round the clock, meal hours and the Cordon's shifts (record).md`.
