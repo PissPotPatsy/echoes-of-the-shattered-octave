@@ -5639,7 +5639,7 @@ They put her down in the deep woods nine miles north-east, because they had no c
 
 The second shot from the cutter's long gun had not missed. It had gone in through the skirt and clipped the number-three lift-tank, and drift-glass does not explode; it *weeps*, very slowly, a cobalt vapour that takes the lift with it, and by the fourth mile the *Kestrel* was flying nose-high and crabbing and Pennick had stopped arguing, which frightened Vane more than the gun had.
 
-They came down in a clearing of silver willows with the keel in the moss and the envelope sagging over them like a tent, four hundred yards from a long black building that had once had a roof.
+She came in too low and crabbing, and her keel took the ridge of a long black building in the trees and went through its rotten roof at the east end, slates and beams going down under her, before she sank clear of it. They came down in a clearing of silver willows beyond it, with the keel in the moss and the envelope sagging over them like a tent, four hundred yards from the hole she had made.
 
 Sable looked at it for a while in the last of the light.
 
@@ -5677,7 +5677,7 @@ She did it at the foot of the willow where she had put her bedroll, in the dark,
 
 "One. The scriptorium at the Veil-house. Cold stone, tallow, wet wool, vinegar, because we cleaned the desks on the last day of every month. Fourteen desks. Mine by the second window."
 
-Four hundred yards away, through the trees, the Veil-house itself stood with no roof on it and eleven hundred years of records rotting in its cellars, and she had not gone to look, and was not going to.
+Four hundred yards away, through the trees, the Veil-house itself stood with the *Kestrel*'s wound torn through its roof and eleven hundred years of records rotting in its cellars, and she had not gone to look, and was not going to.
 
 "Two. My name is—"
 
