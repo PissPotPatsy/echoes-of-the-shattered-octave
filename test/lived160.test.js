@@ -47,6 +47,8 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
       o.heights = Object.keys(L.ROOMS).filter((id) => L.ROOMS[id].ceil && !L.ROOMS[id].shape).every((id) => { const m = G.maps[id]; if (!m) return true; const sp = m.spawn; return Math.abs(m.ceilAt(sp.x | 0, sp.y | 0) - L.ROOMS[id].ceil) < 1e-6; });
       // 2. every room dressed: a mesh, its pieces, nothing on a wall
       o.rooms = {};
+      // (Phase 180: the Valley's depot is built only when its extra starts; build it here so its room is dressed and tested too)
+      if (!G.maps.p180_depot && typeof VALLEY180 !== 'undefined') G.maps.p180_depot = VALLEY180.buildDepot();
       for (const id of Object.keys(L.ROOMS)) {
         if (!G.maps[id]) { o.rooms[id] = 'missing'; continue; }
         const m = go(id, 12); if (G.mapId !== id) { delete o.rooms[id]; continue; }   // (a ship behind a story flag puts you ashore: Phase 162's suite boards her)
