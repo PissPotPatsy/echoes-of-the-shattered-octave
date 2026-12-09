@@ -153,7 +153,7 @@ Every entry from the four compilations, grouped by kind and then by where in the
 
 - **Registry Square and its coffee stall** — Grey buildings, brass plates, and "a coffee stall that has been there sixty years". The Clerk of Intake's memo says the stall "remains sixty years old and unaffected". Status: **canon (book)**. Source: P6 (§1 x_organum_office; bookshelf o_memo; dream "Registry Square"; map notes). Bible: already in V4 §The city and §Hooks, and V6 §3.6 (Ambrose's stall).
 - **The Hall of Carriage** — It "does not appear on the public plan and should not be asked after at the counter". Sable places WG-41005's record on its third floor: "I know the cabinet." Status: **canon (book)** (the Hall); the cabinet line is minor **[PROPOSED]**. Source: P6 (o_memo); P9 (Sable "The boy in the Cloister"). Bible: already in V3b §Naming and places and V6 §3.3. There is a minor conflict (see Contradictions).
-- **The Organum (the city plays the hour)** — The city plays the hour every hour, audible thirty miles off. On the day the Edict of Symmetry was proclaimed it played for nine hours. Visitors from the west may find their reeds do not answer it, and those whose reeds do answer must report to a window. "A seat, not a realm"; the Keynote lies beneath it. Status: **canon (book)** (V6 §3.1; SB §The Organum). The reed-answering rule is **[PROPOSED]** detail. Source: P6 (rumours x_organum_*; o_notice; Codex "The Organum (hearsay)"). Bible: already in SB §The Organum; V4; V6 §3.1. The reed detail is new.
+- **The Organum (the city plays when a law is made)** — The city plays only when a law, writ or verdict is passed, audible thirty miles off; it does not sound the hours (ruled 8 Dec 2026, Book Three changed to match). On the day the Edict of Symmetry was proclaimed it played for nine hours. Visitors from the west may find their reeds do not answer it, and those whose reeds do answer must report to a window. "A seat, not a realm"; the Keynote lies beneath it. Status: **canon (book)** (V6 §3.1; SB §The Organum). The reed-answering rule is **[PROPOSED]** detail. Source: P6 (rumours x_organum_*; o_notice; Codex "The Organum (hearsay)"). Bible: already in SB §The Organum; V4; V6 §3.1. The reed detail is new.
 - **Broadsheet Row, Port Cantabile** — "Prints four papers, all libellous, and one of them is occasionally correct." Status: **canon (book)**. Source: P6 (§1 x_cantabile). Bible: already in V2 §Settlements (Tempest Archipelago).
 - **Bastion Fortis, the Titan's Spine and the Lodestone Vaults** — A fortress cut into the Titan's Spine above the Lodestone Vaults. Every skyship's lodestone core is Fortis-cut, and the Bastion keeps "the longest unbroken watch-rota in history". Status: **canon (book)**. Source: P6 (Codex "Bastion Fortis (hearsay)"; rumours x_fortis, x_lodestone). Bible: already in SB §The Iron Peaks; V1 §III.4; V2 §Realm IV.
 - **The Spine wall and its bells; the mist that takes buckles** — Brannoch keeps "the third bell on the Spine wall … the cold one". The Spine's mist "pulls my buckle sideways" ("Leave your buckles at the foot. The mist takes metal sideways"). Status: **[PROPOSED]**. Source: P6 (p_letter; map note "peaks"). Bible: new. SB has "lodestone pits under magnetic mist".
@@ -2533,6 +2533,37 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Bosun Teller's greeting dropped (8 Dec, the owner's ruling)
+- **Ruled 8 Dec:** "drop it." Bosun Teller's recorded greeting "Consignment Nineteen. Count is correct." (Phase 172's leftover, from the early idea that the cutter carried a consignment) is removed: `voices/script.json`, `js/voice-lines.js` and `voices/bosun/bosun.intro.0.mp3`. He now opens with his count ("Count stands at four hundred thirty-two.").
+
+#### Phase 184: the Organum plays only for the law (8 Dec, the owner's ruling)
+- **Ruled 8 Dec:** "The organs should be heard but only when a new law is passed ... Yes change that otherwise that may be annoying to the players since the in game hours are not actually hours." The Organum's pipes are played only when a new law, writ, decree or verdict is passed. The city does not sound the hours and plays no hymns on feast-days. The wind's breath in the pipes stays (it is the wind, not the organ played). The Edict of Symmetry's nine hours stays (it was a law).
+- **Books changed (the owner's ruling applied to the manuscript):** Book Three, Part Two Ch5-8, l.511 ("The Organum did not sound the hours, and it did not keep the feasts; the bellows under the Choir-Hall drove air into the ranks only when a law was made. Every decree of the Synod, every writ of the Office, every verdict of the Arbiterium had its chord..."), l.513 ("through the chords of a thousand writs") and l.895 ("Not a writ. She knew the writs; she had heard a thousand of them.").
+- **Game lines changed (English, each with its French in `tools/i18n/p184-hours.tsv`):**
+  - `js/epilogue.js`, the Clerk of Intake's memo: "Re: the hour" to "Re: the writ"; "has played the hour every hour since the Edict" to "has played every writ since the Edict".
+  - `js/epilogue.js`, the Organum notice: "the city plays the hour, and that the hour will be played" to "the city plays the law, and that the law will be played".
+  - `js/epilogue.js`, the pencil note: "you can hear it play the hour" to "you can hear it play a writ".
+  - `js/library26-books.js` (source `tools/library/books/b_lives.json`), "A Shepherd's Ear" (Owen Hatherly): "on the hour the bellows ... and the hour comes down on you" to "when a writ is passed the bellows ... and the writ comes down on you"; "I stopped hearing the hour" to "I stopped hearing the writs"; "walked across Registry Square at the hour" to "as a writ was passed, and the whole city sounded its chord". The library books have no French file.
+  - `js/rumours.js`, `x_organum_nine`: "played the hour for nine hours together" to "played the Edict for nine hours together". `x_organum_office` needed no change.
+  - `js/organum179.js` (text only, behaviour unchanged): the clerk's chord message "The hour: every pipe in the city at once" to "A writ passed: every pipe in the city at once"; "Work on toward the hour" to "Work on toward the writ"; the result line "the tea, the hour," to "the tea, the writ,".
+- **Open:** `js/organum179.js` still fires its chord at every in-game hour change on the clerk's first day; only its words were changed. The behaviour is the owner's to rule on.
+
+#### Phase 180: the Valley of Velocity (built, 8 Dec)
+Record: `story/Game Layer/Phase 180 - The Valley of Velocity (record).md`. Design A (ruled 8 Dec): the Valley as it stands, no keeper.
+- **Canon (Book Three, Part One, ch. 1):**
+  - the Velocity Cordon's notice (l.9–11);
+  - the Combe; the cleft eleven miles long, two across; the Iron Tramway on forty arches of grey stone (l.39);
+  - nothing run since 398, and the single car of the Inland Express with its passengers standing on the viaduct (l.41);
+  - five hours to walk a mile, and Doyle's stone (l.45);
+  - the curtain, "silver-grey under the stars, from the floor to perhaps a thousand feet ... a curtain of glass beads" (l.49).
+- **[PROPOSED]:**
+  - An extra of its own, the eleventh of Harvestmonth 419 at half past three, reached on foot off the Heights' foothills.
+  - The scale: a 148-ft deck, 18-ft piers, double track, a 76-ft car with eleven windows a side.
+  - The lie of the land: the Combe's path, Hob's Cutting, the depot on the rim, bright rails north of the gate.
+  - The curtain as a band about 700 ft thick astride the viaduct, from mid-car to the south wall. Its drops are silver by day, sunset-coloured at dusk and faint by night.
+  - The river's course; the depot's people and their hours; every new line, with French terms la Justiciarie, la racine de flèche and la Selle.
+- **Also fixed:** the game's opening no longer plays when any extra starts (`js/extras17.js`).
+
 #### Phase 181: bed at eleven, and Reyes's line on Hale (8 Dec, the owner's rulings)
 Record: `story/Game Layer/Phase 181 - Bed at eleven, and Reyes's line on Hale (record).md`.
 - **Ruled 8 Dec:** "yes move the bed time" and "yes change the line if needed".
@@ -2550,6 +2581,17 @@ Record: `story/Game Layer/Phase 179 - The Organum (record).md`. An extra in its 
   - **The statue:** a faceless Architect, hooded and robed, on a corbel, holding a gilded Spire point-down at the breast. The bar over the altar was taken away, because with the Spire it read as a cross.
   - **The vault:** every bay is a leaded scene, read from the door to the apse: the Architects' making, the eight Spires, the Synod raising the first pipes, the stewards, the Law given, the surplus of the Light, the crown restored, the Pure Note. Each scene has look-text and French, and the floor's coloured pools come from the scene above.
   - **The approach:** a rise two miles out on the road, from which the walled city shows whole at true scale.
+- **Stages 6 and 7 (8 Dec, evening) [PROPOSED unless marked]:**
+  - **Services (ruled 8 Dec: "when the church is in service the place should be filled with people as well as a man up front holding the service, each service should be different"):**
+    - a dawn office (6:30), a midday office (12:00) and an evening office (19:00);
+    - the celebrant, Canon Ambrel Voss, leads from the altar step only while an office runs;
+    - nine different services over three days, each with its own reading, three-line homily on one bay of the vault, and hymn;
+    - the pews fill from the altar end: Synod officers in the first row, Office heads in the second; midday about 86%, dawn the front third, evening half;
+    - worshippers answer in a hush, and the player may sit in a free pew.
+  - **The pews:** open oak pews with carved end-boards and poppy-heads, kneelers and worn tops.
+  - **The writ's chord (ruled 8 Dec: "yes I want the writs cord heard"):** one writ at 10:30 on the clerk's day (Cloister-road carriage rates). The clerks stop, birds lift, and the ground shakes slightly. There is no hourly chord (ruled 8 Dec, Phase 184).
+  - **The breath:** the pipes' breath follows the wind from the west (`WEATHER183` when present), and the Chapel's coloured light follows the sun.
+  - **The approach:** the painted panorama is off for the road and the city; the low land is one smooth plain of fields, hedges and farms, with a second road toward the Woods.
 
 #### Phase 178: the scriptorium roofless, and Tobit Dree's house (built, 8 Dec)
 Record: `story/Game Layer/Phase 178 - The scriptorium roofless, and Tobit Dree's house (record).md`.
