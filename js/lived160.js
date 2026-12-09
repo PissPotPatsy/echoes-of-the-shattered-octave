@@ -968,8 +968,13 @@ const LIVED160 = (() => {
     const seed = hashStr(m.id), off = r.meal ? hash(p.i, 3, seed) * 0.25 : hash(p.i, 1, seed) * r.stay;
     if (r.meal) { const w = r.hours.find(([a, b]) => h >= a && h < b); if (h < w[0] + off) return null; const n = Math.floor(c / 24) * 10 + r.hours.indexOf(w); return hash(p.i, n, seed + 5) < r.fill ? { n, look: lookOf(r, hash(p.i, 9, seed), m) } : null; }
     // (when the doors open, the places fill over the first part of the evening, not all at the stroke of the hour)
-    const w = r.hours.find(([a, b]) => h >= a && h < b), late = hash(p.i, 13, seed) * Math.min(1.5, (w[1] - w[0]) / 3);
-    if (h < w[0] + late || h >= w[1] - hash(p.i, 17, seed) * Math.min(0.75, (w[1] - w[0]) / 4)) return null;
+    // (a window round the clock, [0, 24], neither opens nor closes: midnight is not a door, and the visits run on through it
+    // on the day's own clock, c. Phase 187: the inns kept "round the clock" emptied between about 23:15 and 01:30.)
+    const w = r.hours.find(([a, b]) => h >= a && h < b), allDay = w[0] <= 0 && w[1] >= 24;
+    if (!allDay) {
+      const late = hash(p.i, 13, seed) * Math.min(1.5, (w[1] - w[0]) / 3);
+      if (h < w[0] + late || h >= w[1] - hash(p.i, 17, seed) * Math.min(0.75, (w[1] - w[0]) / 4)) return null;
+    }
     const n = Math.floor((c + off) / r.stay);
     return hash(p.i, n, seed + 7) < r.fill ? { n, look: lookOf(r, hash(p.i, n, seed + 11), m) } : null;
   }
