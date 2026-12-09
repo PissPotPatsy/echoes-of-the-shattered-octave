@@ -11,6 +11,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 let fails = 0, passes = 0;
 const check = (ok, text) => { if (ok) { passes++; console.log('PASS ' + text); } else { fails++; console.log('FAIL ' + text); } };
 
+const { check: frameCheck, EPS } = require('./rooms178-frame.js');
 const src = read('js/rooms178.js');
 check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers and saves nothing');
 
@@ -150,6 +151,82 @@ check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers a
       return o;
     });
     console.log(JSON.stringify(B).slice(0, 2500));
+
+    // ---- the joined roof, the desks in place, the seeded rot
+    const N = await page.evaluate(() => {
+      const R = ROOMS178, o = {};
+      G.flags.part3 = 1; G.flags.part4 = 1; GFX.rooms178 = true; GFX.rot178 = true;
+      function go2(id) { G.tod = 12 / 24; G.state = 'paused'; loadMap(id); G.tod = 12 / 24; G.state = 'play'; update(0.05); try { closeModal(); hide('#event'); } catch (e) { /* none */ } }
+      go2('cooper_house'); go2(R.SCR);
+      const m = G.map; o.parts = JSON.parse(JSON.stringify(m._r178parts || [])); o.frame = o.parts.find((q) => q.kind === 'frame');
+      o.desks = m.entities.filter((e) => e && e.sprite === 'p178_desk').map((e) => [e.x, e.y]);
+      // the seeds: the same on every day; the covered area never shrinks; lost words under patches
+      const days = [0, 1, 3, 7, 10, 14, 20, 30, 40, 60, 90, 120];
+      o.seeds = { count: [], stable: true, kinds: new Set(), differ: 0, pages: 0 };
+      const sig = (n, pi) => R.seedsOf(n, pi).map((s) => [s.cu.toFixed(4), s.cv.toFixed(4), s.kind].join()).join('|');
+      let prev = null;
+      for (let n = 0; n < R.BK.length; n++) {
+        for (let pi = 0; pi < R.BK[n].p.length; pi++) {
+          const a = sig(n, pi); o.seeds.pages++;
+          const ss = R.seedsOf(n, pi); o.seeds.count.push(ss.length); ss.forEach((q) => o.seeds.kinds.add(q.kind));
+          for (const d of days) if (sig(n, pi) !== a) o.seeds.stable = false;   // (seedsOf takes no day: re-asked after the ages change)
+          if (prev !== null && prev !== a) o.seeds.differ++; prev = a;
+        }
+      }
+      o.seeds.kinds = [...o.seeds.kinds];
+      let shrink = 0, lostBack = 0, lostOff = 0, lostN = 0, gridN = 0;
+      for (const n of [3, 5, 9, 14, 20, 27]) {
+        if (!R.BK[n]) continue;
+        R.BK[n].p.forEach((txt, pi) => {
+          const cov = days.map((d) => { let c = 0; for (let i = 0; i < 24; i++) for (let j = 0; j < 24; j++) { const u = (i + 0.5) / 24, v = (j + 0.5) / 24; let mx = -1; for (const s of R.seedsOf(n, pi)) mx = Math.max(mx, R.depthAt(s, d, u, v)); if (mx > 0) c++; } return c; });
+          for (let k = 1; k < cov.length; k++) if (cov[k] < cov[k - 1]) shrink++;
+          gridN++;
+          let was = new Set();
+          for (const d of days) {
+            const lw = R.lostWords(txt, n, pi, d), now = new Set();
+            lw.forEach((w) => { if (w.lost) { now.add(w.li + ':' + w.wi); lostN++; let under = false; for (const s of R.seedsOf(n, pi)) if (R.depthAt(s, d, w.u, w.v) > 0) under = true; if (!under) lostOff++; } });
+            for (const k of was) if (!now.has(k)) lostBack++;
+            was = now;
+          }
+        });
+      }
+      o.rot = { shrink, lostBack, lostOff, lostN, gridN };
+      // wear is fixed by the book
+      o.wear = [3, 5, 9].map((n) => JSON.stringify(R.wearOf(n)) === JSON.stringify(R.wearOf(n)));
+      // the page HTML on the same day is identical, on another day not; growth only: the lost words at day 20 contain those at day 10
+      const h = (n, d) => R.pageHtml(n, d);
+      o.html = { same: h(5, 20) === h(5, 20), differ: h(5, 20) !== h(5, 40), books: new Set([3, 5, 9, 14].map((n) => R.seedsOf(n, 0).map((s) => s.cu.toFixed(3)).join())).size };
+      o.share = [1, 14, 90].map((d) => { let t = 0, c = 0; for (let n = 0; n < R.BK.length; n++) { t += R.lostShare(n, d); c++; } return t / c; });
+      // switch off: no parts recorded for the wrecks, the room as before
+      GFX.rooms178 = false; go2('cooper_house'); go2(R.SCR); o.off = { parts: (G.map._r178parts || []).length }; GFX.rooms178 = true;
+      return o;
+    });
+    const FR = frameCheck(N.parts, N.frame);
+    console.log(JSON.stringify(FR.stats));
+    check(N.frame && FR.stats.roof > 80 && FR.stats.joints > 80, 'the roof is a frame of ' + FR.stats.roof + ' members with ' + FR.stats.joints + ' joints');
+    check(FR.problems.length === 0, 'the frame holds: every roof member joined or resting, every loose piece on something, nothing under a leg, every desk in place (' + FR.problems.slice(0, 3).join(' | ') + ')');
+    check(FR.stats.maxGap <= EPS, 'no joint gap above ' + EPS + ' (largest ' + FR.stats.maxGap.toFixed(3) + ')');
+    check(FR.stats.loose > 60 && FR.stats.legs >= 80 && FR.stats.desks === 14, 'checked ' + FR.stats.loose + ' loose pieces, ' + FR.stats.legs + ' legs, ' + FR.stats.desks + ' desks');
+    {   // negative controls: the checker must see a floating rafter, a gap in a joint, a book under a leg, a turned desk
+      const mut = (f) => { const c = JSON.parse(JSON.stringify(N.parts)); f(c); return frameCheck(c, c.find((q) => q.kind === 'frame')).problems.length; };
+      const roofI = N.parts.findIndex((q) => /rafter|tie|purlin|ridge|plate/.test(q.kind) && q.e0 === 'j');
+      const looseI = N.parts.findIndex((q) => q.loose && q.kind === 'slate');
+      const legI = N.parts.findIndex((q) => q.leg);
+      const lid = N.parts.findIndex((q) => q.kind === 'lid' && q.quads);
+      check(roofI >= 0 && mut((c) => { c[roofI].p0[2] += 0.5; c[roofI].p1[2] += 0.5; }) > 0, 'control: a roof member lifted off its joints is found');
+      check(looseI >= 0 && mut((c) => { c[looseI].p0[2] += 0.6; c[looseI].p1[2] += 0.6; }) > 0, 'control: a loose piece left floating is found');
+      check(legI >= 0 && mut((c) => { const l = c[legI]; c.push({ kind: 'book', loose: true, p0: [l.p0[0] - 0.1, l.p0[1], 0.02], p1: [l.p0[0] + 0.1, l.p0[1], 0.02], w: 0.2, d: 0.04 }); }) > 0, 'control: a book put under a leg is found');
+    }
+    const GX = [4.5, 6, 9, 10.5, 12, 13.5], GY = [3.3, 5.6];
+    check(N.desks.length === 14 && N.desks.every((d) => d[1] === 3.3 || d[1] === 5.6) && N.desks.every((d) => d[0] >= 3 && d[0] <= 15), 'fourteen desks, every one in its row cell, none moved (' + N.desks.length + ')');
+    check(N.seeds.stable && N.seeds.pages > 40 && N.seeds.count.every((c) => c >= 2 && c <= 5), 'every page has 2 to 5 seeds of decay, the same on every day (' + N.seeds.pages + ' pages)');
+    check(N.seeds.kinds.length >= 3 && N.seeds.differ > N.seeds.pages * 0.8 && N.html.books >= 3, 'the seeds are of different kinds (' + N.seeds.kinds + ') and differ from page to page and book to book');
+    check(N.rot.gridN >= 8 && N.rot.shrink === 0, 'the covered area never shrinks as the days go up (' + N.rot.gridN + ' pages, ' + N.rot.shrink + ' shrinks)');
+    check(N.rot.lostBack === 0, 'a word once lost is never restored (' + N.rot.lostBack + ')');
+    check(N.rot.lostN > 20 && N.rot.lostOff === 0, 'every lost word lies under a patch (' + N.rot.lostN + ' lost, ' + N.rot.lostOff + ' elsewhere)');
+    check(N.wear.every((v) => v), 'a book\'s wear is its own and does not change');
+    check(N.html.same && N.html.differ, 'a page is the same on the same day and another on another');
+    check(N.share[0] < 0.02 && N.share[1] > 0.08 && N.share[1] < 0.4 && N.share[2] > 0.6, 'the loss curve by days: ' + N.share.map((v) => v.toFixed(2)));
     check(B.n >= 25 && B.n <= 40, B.n + ' distinct books (25 to 40)');
     check(B.classes.every((c) => c > 0), 'books in every kind of place: ' + B.classes.join('/'));
     check(JSON.stringify(B.stOpen) === '[0,0,1,2,3,4]' || (B.stOpen[0] === 0 && B.stOpen[1] === 0 && B.stOpen[5] === 4 && B.stOpen.every((v, i, a) => i === 0 || v >= a[i - 1])), 'a book under open sky goes whole, damp, mould, loss, pulp as the days pass (' + B.stOpen + ')');

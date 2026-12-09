@@ -82,3 +82,15 @@ All hours above; the 1.5 wall height and rafter layout; the third-from-the-east 
 ## Suites
 
 rooms178 21/21; rooms165 10/10; rooms162, rooms163, lived160, libraries26, flume16 (93), order158, people156, skin124, r5conservatory59, r5grove31, p13madder, roads15 and surfaces all pass.
+
+## Fourth pass: the roof as one frame, desks in place, rot that starts somewhere (8 Dec, branch p17x-rooms2)
+
+Owner's review: desks looked thrown, a book lay under a leg, supports floated, the roof had gaps between its members, and the rot did not look like rot.
+
+- **The roof is one joined frame** (`openAbove` in `js/rooms178.js`): wall plates on the walls, tie-beams on the plates, rafters from plate to ridge, purlins lying on the rafters, a ridge beam, boards and slate carried by the purlins. Broken members stay fixed at the sound end and end in a splintered stub; a fallen length hangs from its joint with the far end on the floor. Overlap is allowed; gaps are not.
+- **Desks stay where they stood** (rotation 0, never more than 3 degrees). The six wrecks are in place: crushed flat, split in a V, a slate through the lid, a caved-in top with books fallen through, a sagged top with one end on the floor, and all four legs snapped with the top flat on the floor. "Tipped" and "wedged" are gone (labels and French replaced). Floor debris is placed only where no leg stands.
+- **Checked from the built boxes**, not by eye: every piece is recorded as it is built (`m._r178parts`) and `test/rooms178-frame.js` checks joints (largest gap 0.015 against 0.04), plates on walls, covers on purlins, every loose piece resting on the floor or a surface, nothing under or through a leg, every desk within its cell. Negative controls prove it fails when a member floats, a piece hovers, or a book sits under a leg.
+- **Rot starts somewhere.** Each book and page has 2 to 5 seeds of decay chosen by a seeded hash (a corner, the fore-edge or foot, the spine, one or two in the middle). A seed keeps its place for life and grows outward, lobed, with a darker rim and fuzzy edge, tide-lines round the wet; neighbours merge. Words are lost only under a patch (middle patches eat holes, edge patches eat line ends). Wear (dog-ears, grubby fore-edge, crease, thumb-smudge) is fixed per book from day 0. The same seeds draw the 3D cover; a pulped book is a swollen, furred block. Tests: seed positions identical on every day, covered area never shrinks, a lost word is never restored, every lost word lies under a patch.
+- Reader layout: each page is a fixed block (`.r178pg`) with a canvas feathered at its edges.
+- Pictures in `screenshots/p178/`, re-shot in Cinematic: wide from the door, gash from below, wrecks (close, east, from above), desk with books, dusk, rain, page and 3D book at days 0/10/40/120, three books at day 40, and `scriptorium-page-rot-growing.gif` (day 0 to 120).
+- Not changed: in `index.html` on main, mast123.js is not the last script; the order was left as main has it.
