@@ -2533,6 +2533,23 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 183: a real weather system (built, 8 Dec)
+Record: `story/Game Layer/Phase 183 - Weather (record).md`. Design and lore: `army/P183-WEATHER/` (AUDIT, LORE, DESIGN). The owner, 8 Dec: "lets bring the function of the organs to reality. that means this game needs a real weather system built."
+- **Canon (with lines in LORE.md):**
+  - the Organum's pipes sound "when the wind came across the low land from the Woods" (B3 P2 l.507), and the Woods lie west of the Organum, so the prevailing wind is from the west; the "high westerly" (B4 P1 l.626); the Coast's storms from the south-west (B2 P1b l.1273);
+  - the Rift's wind blows from the east, off the edge, with no pitch (B3 P1 l.737; V2 l.405);
+  - Frostmonth was "Mild in the Reach until 419" (V7 l.39), so **it does not snow in the Reach or the Woods in Harvestmonth 419** ("There had never been snow on the Greenroot road in her life", B4 P1 l.1649; "It had snowed in the Woods. She had not known it could", l.1092). The old dice could snow there; they no longer can;
+  - the Woods' lilac mist, always (V1 l.311); the Rift lead-grey, "always about to rain" (V2 l.406); the Heights' snow on the summits and no cloud deck (B2 P2 l.523; cliffs96);
+  - the books' own days hold exactly their weather: the Greening's north-west wind going round to the north-east (B1 l.3628, l.3806), the haze at the next sunrise (l.4022), Book One's misty dawns and Tam's night in the meadow, the Cloister's fog (l.5338); the Rust Coast's rain and south-west storm, 4 to 10 Ashfall (B2); the Shelf's light rain on 6 Frostmonth (B3 P3 l.907); the first snow at Null-Watch on 16 Frostmonth, Fortis's sleet, the Greenroot road's snow from the night of the 17th, and the prologue's day, 19 Frostmonth (B4).
+- **[PROPOSED]:**
+  - fronts born off the west coast about once a day, crossing the continent in about a day and a half (Coast, Reach, Woods, then the Organum); the climates' numbers; 419's cold coming in from 1 Ashfall;
+  - the Coast's morning sea-fog in light onshore wind, burnt off by late morning (the coordinator's ruling, 8 Dec);
+  - the Organum grey about 70% of the hours, with rare clear spells, and one bright break in the afternoon of the clerk's day (Rootday 7 Harvestmonth) so the Chapel's glass can show (the coordinator's ruling);
+  - Book One's undated scenes pinned to nominal days: the misty dawns on G.day 1 to 5, Tam's night on 4 and 5, the Greening on day 10 (the game keeps no record of the day its Greening happens);
+  - in rain fewer people walk the roads (85%, 60% in heavy rain, 35% in a storm, 75% in snow), always the same ones;
+  - every HUD word and the lines when the sky turns, with their French (`tools/i18n/p183-weather.tsv`).
+- **Ruled 8 Dec (the coordinator, on the owner's behalf):** the world model runs in every preset (it decides the state, the HUD and people); the new look (slant by the wind's direction, sway, puddles, lying snow, wet stone, cloud drift, wind sound everywhere) is off in Original and Low; one weather calendar for every save; Book One's misty scenes are book rows.
+
 #### Bosun Teller's greeting dropped (8 Dec, the owner's ruling)
 - **Ruled 8 Dec:** "drop it." Bosun Teller's recorded greeting "Consignment Nineteen. Count is correct." (Phase 172's leftover, from the early idea that the cutter carried a consignment) is removed: `voices/script.json`, `js/voice-lines.js` and `voices/bosun/bosun.intro.0.mp3`. He now opens with his count ("Count stands at four hundred thirty-two.").
 
