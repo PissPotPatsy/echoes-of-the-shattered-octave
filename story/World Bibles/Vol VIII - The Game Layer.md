@@ -2581,6 +2581,17 @@ Record: `story/Game Layer/Phase 179 - The Organum (record).md`. An extra in its 
   - **The statue:** a faceless Architect, hooded and robed, on a corbel, holding a gilded Spire point-down at the breast. The bar over the altar was taken away, because with the Spire it read as a cross.
   - **The vault:** every bay is a leaded scene, read from the door to the apse: the Architects' making, the eight Spires, the Synod raising the first pipes, the stewards, the Law given, the surplus of the Light, the crown restored, the Pure Note. Each scene has look-text and French, and the floor's coloured pools come from the scene above.
   - **The approach:** a rise two miles out on the road, from which the walled city shows whole at true scale.
+- **Stages 6 and 7 (8 Dec, evening) [PROPOSED unless marked]:**
+  - **Services (ruled 8 Dec: "when the church is in service the place should be filled with people as well as a man up front holding the service, each service should be different"):**
+    - a dawn office (6:30), a midday office (12:00) and an evening office (19:00);
+    - the celebrant, Canon Ambrel Voss, leads from the altar step only while an office runs;
+    - nine different services over three days, each with its own reading, three-line homily on one bay of the vault, and hymn;
+    - the pews fill from the altar end: Synod officers in the first row, Office heads in the second; midday about 86%, dawn the front third, evening half;
+    - worshippers answer in a hush, and the player may sit in a free pew.
+  - **The pews:** open oak pews with carved end-boards and poppy-heads, kneelers and worn tops.
+  - **The writ's chord (ruled 8 Dec: "yes I want the writs cord heard"):** one writ at 10:30 on the clerk's day (Cloister-road carriage rates). The clerks stop, birds lift, and the ground shakes slightly. There is no hourly chord (ruled 8 Dec, Phase 184).
+  - **The breath:** the pipes' breath follows the wind from the west (`WEATHER183` when present), and the Chapel's coloured light follows the sun.
+  - **The approach:** the painted panorama is off for the road and the city; the low land is one smooth plain of fields, hedges and farms, with a second road toward the Woods.
 
 #### Phase 178: the scriptorium roofless, and Tobit Dree's house (built, 8 Dec)
 Record: `story/Game Layer/Phase 178 - The scriptorium roofless, and Tobit Dree's house (record).md`.
