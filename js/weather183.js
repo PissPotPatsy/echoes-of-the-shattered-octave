@@ -27,7 +27,8 @@
 // ============================================================
 'use strict';
 
-const WEATHER183 = (() => {
+// published as a window property only (no global const), so a test may stub it (window.WEATHER183 = ...) and delete it
+const W183_ = (() => {
   const TEXTS = [];
   const S = (t) => { TEXTS.push(t); return t; };
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -448,5 +449,5 @@ const WEATHER183 = (() => {
     _model: model, _sky: sky, _clear() { cache.clear(); histCache.clear(); hereF = { k: '', w: null }; leftF = { k: '', v: 3 }; },
   };
 })();
-if (typeof window !== 'undefined') window.WEATHER183 = WEATHER183;
-if (typeof module !== 'undefined' && module.exports) module.exports = WEATHER183;
+if (typeof window !== 'undefined') window.WEATHER183 = W183_;
+if (typeof module !== 'undefined' && module.exports) module.exports = W183_;
