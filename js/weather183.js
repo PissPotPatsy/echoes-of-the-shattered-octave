@@ -416,7 +416,9 @@ const W183_ = (() => {
   function keepFrac(w) { if (!w || w.src === 'own') return 1; const st = w.state; return st === 'storm' ? 0.35 : st === 'snow' ? 0.75 : st === 'rain' ? (w.rain > 0.5 ? 0.6 : 0.85) : 1; }
   function keep(key, mapId, day, h) {
     if (!on()) return true;
-    const w = at(mapId, day, Math.floor(h * 2) / 2), k = keepFrac(w);
+    // a held sky here (a scene, a test) governs who is out here, as it governs everything else
+    let held = false; try { held = hasG() && mapId === G.mapId && typeof Weather !== 'undefined' && (Weather.held || Weather.pinned); } catch (e) { held = false; }
+    const w = held ? at(mapId) : at(mapId, day, Math.floor(h * 2) / 2), k = keepFrac(w);
     return k >= 1 || h32(hashStr(String(key)), (day | 0) * 48 + Math.floor(h * 2)) < k;
   }
 

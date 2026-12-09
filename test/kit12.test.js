@@ -34,6 +34,7 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
         loadMap(map || 'clearing', { x: x == null ? 22.5 : x, y: y == null ? 20.5 : y, dir: dir == null ? -Math.PI / 2 : dir });
         G.state = 'play'; G.fadeT = 0; Engine.setWeather({}); PARTICLES.list.length = 0; G.keys = {}; G.vel.x = G.vel.y = 0;
         if (typeof Weather !== 'undefined' && Weather.hold) Weather.hold('clear');   // (Phase 183) the sky is the clock's now: hold it, so a replay is not rained on halfway
+        if (typeof LIFE155 !== 'undefined' && LIFE155.sync) LIFE155.sync(true);   // (Phase 183) and settle who is out under that sky before the replay, not halfway through it
         for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].kind === 'enemy') G.ents.splice(i, 1);
         G.dead = false; G.player.hp = G.player.hpMax; G.noise = 2; G.attack.t = 0; G.song.t = 0; G.songFx = 0; G.hurtT = 0; G.murmurT = 0; G.whistleT = 0; G.webT = 0; G.stillT = 0; G.throwReady = 0;
         G.player.fat = G.player.fatMax; G.player.voice = G.player.voiceMax; UPG.blocking = false; UPG.parryCool = 0; UPG.parryWindow = 0;
