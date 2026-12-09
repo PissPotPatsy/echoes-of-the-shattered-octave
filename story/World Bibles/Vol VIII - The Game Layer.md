@@ -2622,6 +2622,7 @@ Record: `story/Game Layer/Phase 179 - The Organum (record).md`. An extra in its 
 
 #### Phase 178: the scriptorium roofless, and Tobit Dree's house (built, 8 Dec)
 Record: `story/Game Layer/Phase 178 - The scriptorium roofless, and Tobit Dree's house (record).md`.
+Fourth pass (8 Dec): the roof is one joined frame, the six wrecked desks stay in place, and the books rot from seeded starting points that keep their place and grow; checked by test/rooms178-frame.js.
 - **Canon:** the Veil-house "stood with no roof on it and eleven hundred years of records rotting in its cellars" (Book One MS ~5680); Sable: "Fourteen desks. Mine was by the second window." (MS 4135). Tobit Dree's porch and "Do not ask about the drawer" (Phase 16); Vol II's bribable lockkeeper.
 - **Ruled:** roofless, with fourteen desks; Tobit's house to go into at night.
 - **[PROPOSED]:**
@@ -2629,6 +2630,7 @@ Record: `story/Game Layer/Phase 178 - The scriptorium roofless, and Tobit Dree's
   - the shelves under canvas;
   - the cold stoves;
   - Tobit's hours (in at 18:30), his house, its furniture, the green lantern, and the news he sells inside.
+  - third pass: six wrecked desks on the south row (the book says only "the desks on the south side"), thirty-two readable books with invented text, and the rot rates and curve (Book Four shows snow and dry ink; the owner chose a fresh, rainy ruin).
 
 #### Phase 176: taverns round the clock, meal hours and the Cordon's shifts (built, 8 Dec)
 Record: `story/Game Layer/Phase 176 - Taverns round the clock, meal hours and the Cordon's shifts (record).md`.
