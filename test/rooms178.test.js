@@ -219,6 +219,9 @@ check(!/Math\.random|localStorage/.test(src), 'rooms178 uses no random numbers a
       const lid = N.parts.findIndex((q) => q.kind === 'lid' && q.quads);
       check(roofI >= 0 && mut((c) => { c[roofI].p0[2] += 0.5; c[roofI].p1[2] += 0.5; }) > 0, 'control: a roof member lifted off its joints is found');
       check(looseI >= 0 && mut((c) => { c[looseI].p0[2] += 0.6; c[looseI].p1[2] += 0.6; }) > 0, 'control: a loose piece left floating is found');
+      const shI = N.parts.findIndex((q) => q.kind === 'sheet');
+      check(N.parts.filter((q) => q.kind === 'sheet').length >= 6 && !N.parts.some((q) => q.kind === 'hang'), 'torn canvas hangs only as sheets fixed along a rafter edge (' + N.parts.filter((q) => q.kind === 'sheet').length + ' fingers), none from a point');
+      check(shI >= 0 && mut((c) => { c[shI].edge[0][2] += 0.6; }) > 0 && mut((c) => { c[shI].edge[1][0] += 0.5; }) > 0, 'control: a sheet whose top edge is off its rafter is found');
       check(legI >= 0 && mut((c) => { const l = c[legI]; c.push({ kind: 'book', loose: true, p0: [l.p0[0] - 0.1, l.p0[1], 0.02], p1: [l.p0[0] + 0.1, l.p0[1], 0.02], w: 0.2, d: 0.04 }); }) > 0, 'control: a book put under a leg is found');
     }
 

@@ -63,8 +63,8 @@ function check(parts, F) {
       const bp = q.p0[1], ztop = q.p0[2] + q.d / 2; const z = planeAt(c.quad, (c.quad[0][0] + c.quad[1][0]) / 2, bp, 0.02); return Math.abs(z - ztop) < EPS && Math.abs(bp - q.p0[1]) < 1e-6; });
     if (!ok) problems.push('cover panel without a purlin under it at a ' + c.a0.toFixed(2));
   }
-  // 3. hanging scraps are fixed to a rafter end
-  for (const h of parts.filter((q) => q.kind === 'hang')) if (!roof.some((r, j) => dist(h.top, O[j]) <= EPS)) problems.push('canvas hangs from nothing at ' + h.top.map((v) => v.toFixed(2)));
+  // 3. every sheet piece (torn canvas, lead) is fixed along an edge to a member: both ends of its top edge lie on a roof member
+  for (const h of parts.filter((q) => q.kind === 'sheet')) for (const pt of h.edge) if (!roof.some((r, j) => dist(pt, O[j]) <= EPS)) { const dd = roof.map((r, j) => [dist(pt, O[j]), r.kind, r.p0.map((v) => v.toFixed(2)).join(','), r.p1.map((v) => v.toFixed(2)).join(',')]).sort((a, b) => a[0] - b[0])[0]; problems.push('sheet edge fixed to nothing at ' + pt.map((v) => v.toFixed(2)) + ' nearest ' + dd.join(' ')); }
   // 4. every loose piece rests on the floor, on a desk top, or on another piece; a dropped length is fixed at its joint at one end
   const sup = parts.filter((q) => (q.p0 && !q.roof) || q.kind === 'lid');
   const loose = parts.filter((q) => q.loose);
