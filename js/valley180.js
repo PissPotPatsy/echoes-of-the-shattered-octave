@@ -480,7 +480,7 @@ const VALLEY180 = (function () {
       x.fillStyle = '#121212'; for (const cx of [26, 40, 120, 134]) { x.beginPath(); x.arc(cx, 55, 6, 0, TAU); x.fill(); }
     }, (r, g, b, a) => a > 200 && r > 220 && g > 190);
     add('p180_veil', 64, 160, 10, (x) => { for (let j = 0; j < 160; j++) for (let i = 0; i < 64; i++) { const h = hh(i, j, 171); if (h > 0.86) { x.fillStyle = h > 0.97 ? 'rgba(240,244,250,0.95)' : 'rgba(190,198,210,0.7)'; x.fillRect(i, j, 1, 1); } } });
-    add('p180_noticesp', 96, 48, 0.85, (x) => { x.fillStyle = '#2c3a2c'; x.fillRect(0, 0, 96, 48); x.fillStyle = '#e8e2d0'; x.font = 'bold 9px serif'; x.fillText('VELOCITY CORDON', 6, 12); x.font = '5px serif'; ['In the Valley, what is still stays still,', 'and what is moving goes on getting faster.', 'Do not throw anything. Do not stand in', 'front of anything you have thrown. Do not fire.'].forEach((t, k) => x.fillText(t, 4, 21 + k * 7)); });
+    add('p180_noticesp', 96, 48, 0.85, (x) => { x.fillStyle = '#2c3a2c'; x.fillRect(0, 0, 96, 48); x.fillStyle = '#e8e2d0'; x.font = 'bold 9px serif'; x.fillText('VELOCITY CORDON', 6, 12, 86); x.font = '5px serif'; ['In the Valley, what is still stays still,', 'and what is moving goes on getting faster.', 'Do not throw anything. Do not stand in', 'front of anything you have thrown. Do not fire.'].forEach((t, k) => x.fillText(t, 4, 21 + k * 7, 90)); });   // maxWidth: kept on the sign, in French too (test/paint185)
     for (const [n, b, v] of [['p180_tr_a', 'townsman', 0], ['p180_tr_b', 'townsman', 1]]) paintTrooper(n, b, v);
   }
 
@@ -1104,7 +1104,7 @@ const VALLEY180 = (function () {
       for (let coat = 0; coat < 4; coat++) {
         const dx = [3, -2, 1, 0][coat], dy = [2, -1, -3, 0][coat], col = ['rgba(200,196,170,0.22)', 'rgba(214,206,180,0.26)', 'rgba(226,220,196,0.3)', 'rgba(238,234,214,0.95)'][coat];
         x.fillStyle = col; let yy = ny + 58;
-        for (const [t, f] of lines) { x.font = f; x.fillText(t, nx + nw / 2 + dx, yy + dy); yy += f.indexOf('30px') >= 0 ? 32 : 22; }
+        for (const [t, f] of lines) { x.font = f; x.fillText(t, nx + nw / 2 + dx, yy + dy, nw - 24); yy += f.indexOf('30px') >= 0 ? 32 : 22; }
       }
       // weather in the paint: flakes gone back to the wood
       for (let i = 0; i < 900; i++) { const px = hh(i, 11, 505) * nw, py = 40 + hh(i, 13, 505) * (nh - 70); if (hh(i, 15, 505) > 0.55) { const v = 52 + hh(i, 17, 505) * 18; x.fillStyle = `rgba(${v},${v + 10},${v + 2},0.85)`; x.fillRect(nx + px, ny + py, 2, 1 + (hh(i, 19, 505) > 0.8 ? 1 : 0)); } }
@@ -1116,7 +1116,7 @@ const VALLEY180 = (function () {
       for (let k = 0; k < 8; k++) { const a = k * PI / 4; x.beginPath(); x.moveTo(ox + Math.cos(a) * 6, oy + Math.sin(a) * 6); x.lineTo(ox + Math.cos(a) * 22, oy + Math.sin(a) * 22); x.stroke(); }
       x.fillStyle = '#d4b060'; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(ox + s * 24, oy - 4); x.quadraticCurveTo(ox + s * 44, oy - 26, ox + s * 50, oy - 6); x.quadraticCurveTo(ox + s * 40, oy - 2, ox + s * 24, oy + 6); x.fill(); }
       // the letterboard: INLAND EXPRESS in gilt
-      const [lx, ly, lw, lh] = ATLAS.letter; x.fillStyle = '#132a1a'; x.fillRect(lx, ly, lw, lh); x.fillStyle = '#d8b766'; x.font = 'bold 30px Georgia, serif'; x.textAlign = 'center'; x.fillText('INLAND  EXPRESS', lx + lw / 2, ly + 35);
+      const [lx, ly, lw, lh] = ATLAS.letter; x.fillStyle = '#132a1a'; x.fillRect(lx, ly, lw, lh); x.fillStyle = '#d8b766'; x.font = 'bold 30px Georgia, serif'; x.textAlign = 'center'; x.fillText('INLAND  EXPRESS', lx + lw / 2, ly + 35, lw - 16);
       x.strokeStyle = '#b8954a'; x.lineWidth = 2; x.strokeRect(lx + 4, ly + 4, lw - 8, lh - 8);
       // plain planks (the gate's south face)
       const [px0, py0, pw, ph] = ATLAS.plank; for (let p = 0; p < 8; p++) { const v = 50 + hh(p, 9, 507) * 16; x.fillStyle = `rgb(${v},${v + 8},${v + 2})`; x.fillRect(px0 + p * 32, py0, 32, ph); x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(px0 + p * 32, py0, 1, ph); }
