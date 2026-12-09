@@ -194,7 +194,7 @@ The Organum stands on the **Keynote**: the one place where the eight roots of th
 - The towers are **pipes**. About seventeen hundred of them (ruled 8 Dec 2026), from house-high at the city's edge through great ranks of 400 feet to the 600-foot giants round the Choir-Hall (ruled 8 Dec 2026), grey, narrow, with mouths cut near the top and lead caps, standing in ranks and sweeping banks across the city.
 - The streets run between them in straight lines, **laid out like the ranks of a keyboard**.
 - Wind off the low land sounds them continuously: a low vast breath, a chord with no top and no bottom, felt in the chest and the teeth.
-- Bellows under the Choir-Hall drive the ranks on the hour. The city **sounds the hour** in one chord audible thirty miles out. On feast days it plays hymns. When the Edict of Symmetry was proclaimed in 389 it played for nine hours and three people in the lower town bled from the ears.
+- Bellows under the Choir-Hall drive the ranks **only when a law is made**: every decree, writ and verdict has its chord, audible thirty miles out. The city does not sound the hours or keep the feasts (ruled 8 Dec 2026). When the Edict of Symmetry was proclaimed in 389 it played for nine hours and three people in the lower town bled from the ears.
 - Under all of it, from the undercroft, something very low that the staff have stopped hearing. **Everyone stops hearing all of it within a week. That is the point of the Organum.**
 
 ### 3.2 THE LOCK — new mechanic, major
