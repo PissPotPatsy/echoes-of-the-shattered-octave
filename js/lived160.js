@@ -909,15 +909,15 @@ const LIVED160 = (() => {
   // role: hours [[from, to], ...], stay (game hours a visit lasts), fill (share of the time a seat is taken), looks,
   // set (their talk), id (their name), item (what is in front of them), via (somewhere they go first: 'bar').
   const OAK_MEN = ['townsman', 'p60_man_a', 'p60_man_c', 'p150_drover', 'p150_farmer', 'p60_man_b'];
-  const OAK_WOMEN = ['townswoman', 'p150_farmwife', 'p60_woman_a', 'p60_woman_b'];
+  const OAK_WOMEN = ['townswoman', 'p150_farmwife', 'p60_wom_a', 'p60_wom_b'];   // (Phase 182: were 'p60_woman_a/b', which no painter makes)
   const COMBE = ['p150_farmer', 'p150_farmwife', 'p150_farmgirl', 'p150_drover', 'p150_picker', 'p150_farmkid', 'p150_farmkid2'];
   const ROLES = {
     tavern: { hours: [[16, 23.5]], stay: 2.4, fill: 0.72, looks: OAK_MEN.concat(OAK_WOMEN), set: 'p157boar', id: 'p157_drinker', name: TX.drinker, item: 'mug', via: 'bar', leave: true,
       hearth: { hours: [[11, 23.5]], stay: 3.5, fill: 0.8, looks: ['p60_man_c', 'townsman', 'p60_man_a'] } },
     p22_bellwether: { hours: [[12, 14], [17, 23.5]], stay: 2.0, fill: 0.6, looks: ['p150_drover', 'p150_farmer', 'p150_drover', 'p150_picker'], set: 'bellwether', id: 'p160_patron', name: TX.patron, item: 'mug', via: 'bar', leave: true, food: [[12, 14], [17, 20.5]] },
     greenhall: { hours: [[9, 16]], stay: 1.6, fill: 0.62, looks: ['townsman', 'townswoman', 'p150_farmer', 'p60_man_a', 'p150_farmwife'], set: 'p159petition', id: 'p159_petitioner', name: null, item: null },
-    surgery: { hours: [[8, 17]], stay: 1.5, fill: 0.75, looks: ['townswoman', 'townsman', 'p60_woman_a'], set: 'p159patient', id: 'p159_patient', name: null, item: null },
-    lib_conservatory: { hours: [[9, 17.5]], stay: 2.5, fill: 0.7, looks: ['townswoman', 'townsman', 'p60_man_a', 'p60_woman_b'], set: 'l160read', id: 'p160_reader', name: TX.reader, item: 'book', via: 'shelf' },
+    surgery: { hours: [[8, 17]], stay: 1.5, fill: 0.75, looks: ['townswoman', 'townsman', 'p60_wom_a'], set: 'p159patient', id: 'p159_patient', name: null, item: null },
+    lib_conservatory: { hours: [[9, 17.5]], stay: 2.5, fill: 0.7, looks: ['townswoman', 'townsman', 'p60_man_a', 'p60_wom_b'], set: 'l160read', id: 'p160_reader', name: TX.reader, item: 'book', via: 'shelf' },
     lib_bonded: { hours: [[9, 17.5]], stay: 2.2, fill: 0.6, looks: ['p150_drover', 'townsman', 'p150_farmwife'], set: 'l160read', id: 'p160_reader', name: TX.reader, item: 'book', via: 'shelf' },
     tannery: { work: { hours: [[7, 18]], stay: 3, fill: 0.9, looks: ['p60_man_b', 'townsman'], set: 'l160hide', id: 'p160_hand', name: TX.hand } },
     household: { hours: [[6.5, 7.5], [12, 13], [18, 19.25]], stay: 1.0, fill: 0.92, looks: COMBE, set: 'l160homeCombe', id: 'p160_family', name: TX.family, item: 'bowl', meal: true, via: 'hearth', leave: true },
@@ -942,7 +942,8 @@ const LIVED160 = (() => {
   const hourNow = () => (hasG() && Number.isFinite(+G.tod) ? +G.tod * 24 : 12);
   const clockNow = () => (hasG() ? (+G.day || 0) * 24 + hourNow() : hourNow());
   const inHours = (hrs, h) => hrs.some(([a, b]) => h >= a && h < b);
-  const lookOf = (role, k) => { const L = role.looks.filter((n) => typeof Engine === 'undefined' || !Engine.sprites || Engine.sprites[n]); return (L.length ? L : ['townsman'])[Math.floor(k * (L.length || 1)) % (L.length || 1)]; };
+  // (Phase 182: in a place's own clothes, js/dress182.js, behind its switch: the seated picture is made from that look)
+  const lookOf = (role, k, m) => { const L = role.looks.filter((n) => typeof Engine === 'undefined' || !Engine.sprites || Engine.sprites[n]); const n = (L.length ? L : ['townsman'])[Math.floor(k * (L.length || 1)) % (L.length || 1)]; return m && typeof DRESS182 !== 'undefined' && DRESS182.lookFor ? DRESS182.lookFor(m.id, n, k, role.id || 'p160_family') : n; };
 
   // each place (a seat, or a standing spot) and the role that fills it
   function placesFor(m, L) {
@@ -965,12 +966,12 @@ const LIVED160 = (() => {
     const r = p.role, h = ((c % 24) + 24) % 24;
     if (!inHours(r.hours, h)) return null;
     const seed = hashStr(m.id), off = r.meal ? hash(p.i, 3, seed) * 0.25 : hash(p.i, 1, seed) * r.stay;
-    if (r.meal) { const w = r.hours.find(([a, b]) => h >= a && h < b); if (h < w[0] + off) return null; const n = Math.floor(c / 24) * 10 + r.hours.indexOf(w); return hash(p.i, n, seed + 5) < r.fill ? { n, look: lookOf(r, hash(p.i, 9, seed)) } : null; }
+    if (r.meal) { const w = r.hours.find(([a, b]) => h >= a && h < b); if (h < w[0] + off) return null; const n = Math.floor(c / 24) * 10 + r.hours.indexOf(w); return hash(p.i, n, seed + 5) < r.fill ? { n, look: lookOf(r, hash(p.i, 9, seed), m) } : null; }
     // (when the doors open, the places fill over the first part of the evening, not all at the stroke of the hour)
     const w = r.hours.find(([a, b]) => h >= a && h < b), late = hash(p.i, 13, seed) * Math.min(1.5, (w[1] - w[0]) / 3);
     if (h < w[0] + late || h >= w[1] - hash(p.i, 17, seed) * Math.min(0.75, (w[1] - w[0]) / 4)) return null;
     const n = Math.floor((c + off) / r.stay);
-    return hash(p.i, n, seed + 7) < r.fill ? { n, look: lookOf(r, hash(p.i, n, seed + 11)) } : null;
+    return hash(p.i, n, seed + 7) < r.fill ? { n, look: lookOf(r, hash(p.i, n, seed + 11), m) } : null;
   }
 
   // what a sitter has in front of them: a drink, and food at the hours an inn serves it

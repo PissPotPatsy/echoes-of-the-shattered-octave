@@ -244,7 +244,7 @@ const NARROW28 = (function () {
     }
     law.warned = true; law.warnedAt = h;
     const nm = npcName(w);
-    say(nm ? fmt(TX.wardNamed, nm) : (w.sprite === 'townswoman' || w.id === 'townswoman' ? TX.wardShe : TX.wardHe), 'warn', 6000);
+    say(nm ? fmt(TX.wardNamed, nm) : ((w.sprite === 'townswoman' || (w._d182 && typeof DRESS182 !== 'undefined' && DRESS182.KIND[w._d182.to] === 'w')) || w.id === 'townswoman' ? TX.wardShe : TX.wardHe), 'warn', 6000);
   }
 
   // ================================================================ 3. songs learned from people
