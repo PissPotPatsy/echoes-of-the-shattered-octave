@@ -13,19 +13,20 @@
 //  BUILT [PROPOSED unless quoted above]. The one line is the room's own crash axis (js/rooms178.js, CRASH: in at the north-east of
 //    the roof, out toward the south side) turned about its entry point until it points from the House's east end to the Kestrel's
 //    resting place, and extended:
-//      1. The House, outside (the Deep Woods map, a solid block, x 21-34, y 3-12): along the line its stepped roof is bitten away in a
-//         ragged V, a little lower in each cell (the roof and the broken north wall are seen from inside, in lib_scriptorium).
+//      1. The House, outside (the Deep Woods map, a solid block, x 21-34, y 3-12): a pitched slate roof (crash178m.js) torn along the line by one
+//         ragged edge, the stepped cells under the tear taken down, the north wall broken in a V at the entry with its stones spilled.
 //      2. Airborne, she clips two tree crowns (a fallen crown lies under each) and touches the ground once, south of the court, where
-//         the lamps of the camp are not: a short scar, a skip, then a long gouge that deepens, throwing raw soil up both sides in
-//         banks, flipping sods, snapping saplings and flattening the bracken beside it.
+//         the lamps of the camp are not: a continuous trench, narrowing to nothing where she skipped and widening toward the hollow,
+//         throwing raw soil up both sides in uneven banks and lumpy heaps, turning sods grass-side down, tearing roots, snapping saplings.
 //      3. Where she stopped: a hull-shaped hollow, longer than wide, with a keel trench pressed along its middle, the mud churned
-//         where her stern slewed round to the east, a heap of earth shoved up against her far end.
+//         where her stern slewed round to the east, a lumpy heap of earth shoved up against her far end.
 //      4. Marks of being got off her: four stakes with cut lines, two ballast sacks, a broken spar, a torn length of gasbag cloth,
 //         a board with tar and caulking, boot-prints and barrow ruts in the mud, one scorched place. Modest; days old; nothing green.
 //    The north of the map is only three cells deep, so she could not have run in along the ground: she comes down out of the air
 //    over the House, and the earth is torn only from where she first touched it.
 //  Everything is made on map entry from a seeded generator (mulberry32), the same every time, with no random call. The ground is
-//  the map's own vertex heights and per-cell floor textures; the heaps, stakes and the rest are transient sprites. Nothing is saved.
+//  the map's own vertex heights (what the player walks) with a mesh drawn over them by crash178m.js; the stakes and the rest are transient
+//  sprites, lifted onto the mesh where it stands above the walked ground. Nothing is saved.
 //  Switch: GFX.crash178 (an art flag; Options -> "The torn earth"). Off, or under GFX.plain(), the ground is put back exactly.
 // ============================================================
 'use strict';
@@ -34,8 +35,6 @@ const CRASH178 = (function () {
   const TEXTS = [];
   const S = (t) => { TEXTS.push(t); return t; };
   const TX = {
-    heap: S('Earth thrown up in a heap, with the roots still in it. Raw and brown; no grass has come back on it.'),
-    sod: S('A sod turned over, its roots in the air.'),
     sapling: S('A sapling snapped off at the knee. The break is still white.'),
     crown: S('The crown of a tree, torn off in the air. Its leaves are still on.'),
     stake: S('A stake driven in beside the hull, with a length of cut line still knotted to it.'),
@@ -90,103 +89,8 @@ const CRASH178 = (function () {
     return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
   }
   const wd = (a, b) => ((a - b + 32 + 64 * 8) % 64) - 32;   // shortest signed difference on the 64-pixel tile
-  const lerp3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
-  // a texture from a per-pixel colour function, with a handful of seeded blobs the function can read
-  function tile(seed, fn, nBlobs, rMin, rMax) {
-    const rnd = mulberry32(seed), blobs = [];
-    for (let i = 0; i < nBlobs; i++) blobs.push({ x: rnd() * 64, y: rnd() * 64, r: rMin + rnd() * (rMax - rMin), k: rnd() });
-    const d = new Uint32Array(N * N);
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const c = fn(x, y, blobs, rnd); d[y * N + x] = pk(c[0], c[1], c[2]); }
-    return d;
-  }
-  // thin curved lines on the tile (roots, glints, ruts): a seeded random walk, wrapped
-  function strokes(d, seed, count, len, col, bend, w) {
-    const rnd = mulberry32(seed);
-    for (let i = 0; i < count; i++) {
-      let x = rnd() * 64, y = rnd() * 64, a = rnd() * Math.PI * 2;
-      for (let k = 0; k < len; k++) {
-        a += (rnd() - 0.5) * bend; x += Math.cos(a); y += Math.sin(a);
-        for (let q = 0; q < (w || 1); q++) { const xx = ((Math.round(x) + q) % 64 + 64) % 64, yy = ((Math.round(y)) % 64 + 64) % 64; d[yy * N + xx] = pk(col[0] + (rnd() - 0.5) * 14, col[1] + (rnd() - 0.5) * 14, col[2] + (rnd() - 0.5) * 12); }
-      }
-    }
-  }
-  const TEXNAME = { furrow: 'p178_furrow', throw: 'p178_throw', mud: 'p178_mud', flat: 'p178_flat', scorch: 'p178_scorch', ruts: 'p178_ruts' };
-  function paintTextures() {
-    if (typeof Engine === 'undefined' || !Engine.addTexture || !Engine.textures) return false;
-    const T = Engine.textures, add = (name, data) => { if (!T[name]) { try { Engine.addTexture(name, data); } catch (e) { warnOnce('tex ' + name, e); } } };
-    // raw wet loam, torn: dark soil, pale clods lit from the upper left, white root-fibres, a few stones
-    add(TEXNAME.furrow, (() => {
-      const d = tile(1781, (x, y, bl) => {
-        const n1 = pn(x / 6, y / 6, 11, 11), n2 = pn(x / 2.2, y / 2.2, 12, 29), crack = pn(x / 1.7, y / 4.5, 13, 37);
-        let c = lerp3([20, 14, 11], [58, 41, 30], n1 * 0.7 + n2 * 0.3);
-        if (crack > 0.74) c = sh(c, 0.55);
-        for (const b of bl) { const dx = wd(x, b.x), dy = wd(y, b.y), dd = Math.hypot(dx, dy), warp = 0.7 + 0.6 * pn(x / 2.4 + b.k * 9, y / 2.4, 14, 27); if (dd < b.r * warp) { const lit = 1 + 0.4 * (-(dx + dy) / (b.r * 1.5)) - 0.18 * (dd / b.r); c = [(84 + b.k * 22) * lit, (58 + b.k * 15) * lit, (40 + b.k * 10) * lit]; } }
-        if (hh(x, y, 91) < 0.01) c = [150, 144, 132];
-        return c;
-      }, 30, 1.5, 3.6);
-      strokes(d, 1783, 5, 7, [150, 124, 86], 1.2, 1); return d;
-    })());
-    // thrown-up soil: drier, crumbly, with torn grass and leaf-litter flecks
-    add(TEXNAME.throw, (() => {
-      const d = tile(1785, (x, y, bl) => {
-        const n1 = pn(x / 6, y / 6, 21, 11), n2 = pn(x / 2.2, y / 2.2, 22, 29);
-        let c = lerp3([46, 32, 23], [82, 58, 39], n1 * 0.7 + n2 * 0.4);
-        for (const b of bl) { const dx = wd(x, b.x), dy = wd(y, b.y), dd = Math.hypot(dx, dy); if (dd < b.r) { const lit = 1 + 0.3 * (-(dx + dy) / (b.r * 1.4)) - 0.12 * (dd / b.r); c = [(86 + b.k * 18) * lit, (62 + b.k * 13) * lit, (42 + b.k * 10) * lit]; } }
-        const g = hh(x, y, 93); if (g < 0.02) c = [78, 90, 44]; else if (g > 0.985) c = [156, 78, 30];
-        return c;
-      }, 26, 1.6, 3.6);
-      strokes(d, 1787, 7, 6, [74, 88, 40], 0.9, 1); strokes(d, 1789, 5, 8, [170, 146, 104], 1.1, 1); return d;
-    })());
-    // churned mud: black-brown and sheeny, grooves, puddle glints
-    add(TEXNAME.mud, (() => {
-      const d = tile(1791, (x, y, bl) => {
-        const n1 = pn(x / 9, y / 5, 31, 7), n2 = pn(x / 3, y / 3, 32, 21);
-        let c = lerp3([24, 18, 15], [58, 42, 32], n1 * 0.7 + n2 * 0.3);
-        for (const b of bl) { const dx = wd(x, b.x), dy = wd(y, b.y), dd = Math.hypot(dx * 0.6, dy); if (dd < b.r) { c = [60 + b.k * 30 - dd * 2, 76 + b.k * 26 - dd * 2, 82 + b.k * 24 - dd * 2]; } }
-        return c;
-      }, 5, 3.4, 7.5);
-      strokes(d, 1793, 8, 14, [118, 128, 130], 0.5, 1); strokes(d, 1795, 9, 12, [22, 16, 14], 0.7, 2); return d;
-    })());
-    // flattened bracken: litter with long russet fronds laid one way
-    add(TEXNAME.flat, (() => {
-      const base = T.t_moss;
-      const d = tile(1797, (x, y) => { let c = base ? (() => { const v = base[(y & 63) * N + (x & 63)]; return [(v & 255) * 0.86, ((v >>> 8) & 255) * 0.8, ((v >>> 16) & 255) * 0.78]; })() : [92, 62, 38]; const n = pn(x / 5, y / 5, 41, 13); return [c[0] * (0.85 + n * 0.3), c[1] * (0.85 + n * 0.3), c[2] * (0.85 + n * 0.3)]; });
-      const rnd = mulberry32(1799);
-      for (let i = 0; i < 34; i++) {
-        let x = rnd() * 64, y = rnd() * 64; const a = 0.5 + (rnd() - 0.5) * 0.5, L = 12 + rnd() * 16, col = rnd() < 0.4 ? [118, 72, 36] : rnd() < 0.6 ? [98, 60, 32] : [78, 52, 30];
-        for (let k = 0; k < L; k++) { x += Math.cos(a); y += Math.sin(a); for (let q = 0; q < 2; q++) { const xx = ((Math.round(x) + q) % 64 + 64) % 64, yy = ((Math.round(y) + (q ? 0 : 0)) % 64 + 64) % 64; d[yy * N + xx] = pk(col[0] + (rnd() - 0.5) * 18, col[1] + (rnd() - 0.5) * 14, col[2] + (rnd() - 0.5) * 10); } }
-      }
-      return d;
-    })());
-    // a scorched place: charcoal, burnt earth, ash, chips of char
-    add(TEXNAME.scorch, (() => {
-      const d = tile(1801, (x, y) => {
-        const n1 = pn(x / 6, y / 6, 51, 11), n2 = pn(x / 2.4, y / 2.4, 52, 27), dd = Math.hypot(wd(x, 32), wd(y, 32)) / 32;
-        const burn = clamp(1.1 - dd * 0.75 + (n1 - 0.5) * 0.6, 0, 1);
-        let c = lerp3([88, 62, 42], [20, 18, 18], burn);
-        c = [c[0] * (0.8 + n2 * 0.4), c[1] * (0.8 + n2 * 0.4), c[2] * (0.8 + n2 * 0.4)];
-        const a = hh(x, y, 95); if (a < 0.03) c = [146, 144, 138]; else if (a > 0.975) c = [8, 8, 8];
-        return c;
-      });
-      strokes(d, 1803, 6, 8, [40, 34, 30], 1.0, 1); return d;
-    })());
-    // mud with boot-prints and two barrow ruts running across the cell
-    add(TEXNAME.ruts, (() => {
-      const d = tile(1805, (x, y) => {
-        const n1 = pn(x / 8, y / 6, 61, 8), n2 = pn(x / 3, y / 3, 62, 21);
-        let c = lerp3([40, 30, 25], [80, 58, 42], n1 * 0.7 + n2 * 0.3);
-        for (const ry of [18, 41]) { const dd = Math.abs(wd(y, ry + Math.sin(x * 0.18) * 1.2)); if (dd < 3.4) c = [c[0] * 0.55 + (dd < 1.4 ? 30 : 0), c[1] * 0.55 + (dd < 1.4 ? 36 : 0), c[2] * 0.58 + (dd < 1.4 ? 40 : 0)]; }
-        return c;
-      });
-      const boot = (cx, cy, k) => { for (let y = -8; y <= 8; y++) for (let x = -4; x <= 4; x++) { const sole = (y < 1 && (x * x) / 14 + ((y + 3.5) * (y + 3.5)) / 30 < 1), heel = (y > 2 && (x * x) / 8 + ((y - 5) * (y - 5)) / 9 < 1); if (sole || heel) { const xx = ((cx + x) % 64 + 64) % 64, yy = ((cy + y) % 64 + 64) % 64, v = d[yy * N + xx]; const r = (v & 255) * 0.52, g = ((v >>> 8) & 255) * 0.5, b = ((v >>> 16) & 255) * 0.5; d[yy * N + xx] = pk(r + (hh(x, y, 97 + k) < 0.3 ? 12 : 0), g, b); } } };
-      boot(12, 30, 1); boot(44, 8, 2); boot(52, 52, 3); boot(22, 56, 4);
-      return d;
-    })());
-    return true;
-  }
-
   // ---------------------------------------------------------------- the sprites
-  const SPR = { heapA: 'p178_heapA', heapB: 'p178_heapB', sod: 'p178_sod', sapling: 'p178_sapling', crown: 'p178_crown', stake: 'p178_stake', sackA: 'p178_sackA', sackB: 'p178_sackB', spar: 'p178_spar', cloth: 'p178_cloth', board: 'p178_board' };
+  const SPR = { sapling: 'p178_sapling', crown: 'p178_crown', stake: 'p178_stake', sackA: 'p178_sackA', sackB: 'p178_sackB', spar: 'p178_spar', cloth: 'p178_cloth', board: 'p178_board' };
   function canvas(W, H) {
     const d = new Uint32Array(W * H);
     return { W, H, d, set(x, y, c) { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < W && y < H) d[y * W + x] = pk(c[0], c[1], c[2]); }, has(x, y) { return x >= 0 && y >= 0 && x < W && y < H && d[y * W + x] !== 0; }, get(x, y) { return x >= 0 && y >= 0 && x < W && y < H ? d[y * W + x] : 0; } };
@@ -195,30 +99,6 @@ const CRASH178 = (function () {
   function seg(C, x0, y0, x1, y1, w, col, jit, seed) {
     const L = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0)));
     for (let i = 0; i <= L; i++) { const t = i / L, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t; for (let q = -Math.floor(w / 2); q <= Math.floor(w / 2); q++) { const n = jit ? (hh(i, q, seed || 5) - 0.5) * jit : 0; const horiz = Math.abs(x1 - x0) >= Math.abs(y1 - y0); C.set(x + (horiz ? 0 : q), y + (horiz ? q : 0), sh(col, 1 + n)); } }
-  }
-  function paintHeap(W, H, seed, grass) {
-    const C = canvas(W, H), cx = (W - 1) / 2;
-    const prof = (x) => { const u = (x - cx) / (W / 2); return H * 0.92 * Math.pow(Math.max(0, 1 - u * u), 0.72) * (0.84 + 0.26 * pn(x / 7, 1, seed, 16)); };
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const top = H - prof(x); if (y < top) continue;
-      const depth = (y - top) / Math.max(4, prof(x)), n = pn(x / 3.2, y / 3.2, seed + 1, 40), lit = 1.14 - 0.3 * ((x - 0) / W) - 0.2 * depth + (n - 0.5) * 0.28;
-      let c = [108, 77, 52];
-      if (n > 0.7) c = [134, 100, 68]; else if (n < 0.28) c = [72, 50, 36];
-      C.set(x, y, sh(c, lit));
-    }
-    // flipped sods on the flanks: a pale root-side, a rim of torn green
-    const rnd = mulberry32(seed + 7);
-    for (let i = 0; i < 4; i++) {
-      const sx = 6 + rnd() * (W - 20), sw = 8 + rnd() * 6, sy = H - 4 - rnd() * (H * 0.5);
-      for (let y = 0; y < 5; y++) for (let x = 0; x < sw; x++) { const px = sx + x, py = sy + y - x * 0.18; if (!C.has(px, py)) continue; C.set(px, py, y === 0 && grass ? [86, 100, 46] : y < 2 ? [146, 120, 84] : [92, 66, 44]); if (hh(x, y, seed + i) < 0.12) C.set(px, py + 1, [190, 168, 124]); }
-    }
-    return C;
-  }
-  function paintSod() {
-    const C = canvas(40, 18);
-    for (let y = 0; y < 18; y++) for (let x = 0; x < 40; x++) { const k = 1 - Math.pow((x - 19.5) / 20, 2) * 0.9; const yt = 17 - 14 * k - hh(x, 1, 8) * 2.4; if (y < yt) continue; const n = hh(x, y, 9); C.set(x, y, y < yt + 2.4 ? [92, 66, 44] : n < 0.4 ? [176, 148, 104] : n < 0.7 ? [150, 122, 84] : [112, 84, 56]); }
-    seg(C, 4, 14, 18, 10, 1, [210, 190, 146], 0.2, 3); seg(C, 20, 14, 34, 9, 1, [210, 190, 146], 0.2, 4);
-    return C;
   }
   function paintSapling() {
     const C = canvas(44, 92), rnd = mulberry32(1811);
@@ -288,7 +168,6 @@ const CRASH178 = (function () {
     if (typeof Engine === 'undefined' || !Engine.addSprite) return false;
     try {
       const add = (name, C, hs) => Engine.addSprite(name, { w: C.W, h: C.H, data: C.d, hs, cx: 0.5, dy: 0 });
-      add(SPR.heapA, paintHeap(84, 36, 1821, true), 0.5); add(SPR.heapB, paintHeap(60, 40, 1823, false), 0.56); add(SPR.sod, paintSod(), 0.22);
       add(SPR.sapling, paintSapling(), 1.0); add(SPR.crown, paintCrown(), 0.5); add(SPR.stake, paintStake(), 0.78);
       add(SPR.sackA, paintSack(false), 0.42); add(SPR.sackB, paintSack(true), 0.28); add(SPR.spar, paintSpar(), 0.3); add(SPR.cloth, paintCloth(), 0.36); add(SPR.board, paintBoard(), 0.17);
       spritesDone = true;
@@ -298,136 +177,138 @@ const CRASH178 = (function () {
 
   // ---------------------------------------------------------------- the plan: pure, from the Kestrel's place and the map
   const smooth = (e0, e1, v) => { const k = clamp((v - e0) / (e1 - e0), 0, 1); return k * k * (3 - 2 * k); };
-  // the surface the hull left, as a height change at a point on the ground: banks thrown up, the gouge, the hollow, its keel trench, the heap
+  const sm01 = (f) => f * f * (3 - 2 * f);
+  // value noise: smooth, seeded, no tile, no random call (lattice values from the hash)
+  const vn1 = (x, s) => { const i = Math.floor(x), f = sm01(x - i), a = hh(i, 7, SEED + s), b = hh(i + 1, 7, SEED + s); return a + (b - a) * f; };
+  const vn2 = (x, y, s) => { const xi = Math.floor(x), yi = Math.floor(y), fx = sm01(x - xi), fy = sm01(y - yi), a = hh(xi, yi, SEED + s), b = hh(xi + 1, yi, SEED + s), c = hh(xi, yi + 1, SEED + s), d = hh(xi + 1, yi + 1, SEED + s); return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; };
+  // the trench she dug on the ground: it starts as a point, narrows to almost nothing where she skipped, and widens and deepens toward the hollow,
+  // its two sides unlike, its line wandering. Null off its length.
+  function runOf(L, t) {
+    const t0 = L.tT - 0.6, t1 = L.tc - 2.4;
+    if (t < t0 || t > t1 + 1.8) return null;
+    const k = clamp((t - L.tT) / (t1 - L.tT), 0, 1), skip = Math.exp(-Math.pow((t - (L.tT + 3.5)) / 0.9, 2));
+    const head = smooth(t0, t0 + 1.0, t), tail = smooth(t1 + 1.8, t1 + 0.2, t);
+    const wv = (0.36 + 0.95 * smooth(0, 1, k)) * (0.74 + 0.52 * vn1(t * 0.6, 31)) * (1 - 0.6 * skip);
+    const dep = (0.09 + 0.36 * smooth(0, 1, k)) * (0.72 + 0.56 * vn1(t * 0.75, 34)) * (1 - 0.72 * skip) * head * tail;
+    const mid = (0.26 * Math.sin(0.5 * t + 1.2) + 0.12 * Math.sin(1.3 * t + 0.3)) * smooth(L.tc - 1.5, L.tc - 5.5, t);
+    return { k, skip, wl: wv * (0.8 + 0.4 * vn1(t * 1.1 + 5, 32)), wr: wv * (0.8 + 0.4 * vn1(t * 0.9 + 11, 33)), dep, mid };
+  }
+  // the heaps she threw up along the trench, each its own size and lean (a lumpy mound, never a pyramid)
+  function moundsOf(L) {
+    if (L._mounds) return L._mounds;
+    const out = [], n = 11;
+    for (let i = 0; i < n; i++) {
+      const t = L.tT + 1.4 + (i + 0.5) * ((L.tc - 3.4 - L.tT - 1.4) / n) + (hh(i, 1, SEED + 60) - 0.5) * 0.9, side = i % 2 ? 1 : -1, r = runOf(L, t);
+      if (!r) continue;
+      const sw = side > 0 ? r.wr : r.wl;
+      out.push({ t, s: r.mid + side * (sw * 1.12 + 0.6 + hh(i, 2, SEED + 60) * 0.7), rt: 0.6 + hh(i, 3, SEED + 60) * 0.55, rs: 0.4 + hh(i, 4, SEED + 60) * 0.35, h: (0.14 + 0.3 * hh(i, 5, SEED + 60)) * (0.5 + r.k), a: (hh(i, 6, SEED + 60) - 0.5) * 1.3, i });
+    }
+    return (L._mounds = out);
+  }
+  // the surface the hull left, as a height change at a point on the ground: the trench and its banks, the hollow with its keel trench, the heaps
   function dz(L, x, y) {
-    const t = L.tOf(x, y), s = L.sOf(x, y), as = Math.abs(s), tT = L.tT, tK = L.tK, tc = L.tc;
-    let h = 0;
-    // the run: a short first scar, a skip, then the long gouge, deepening, wider toward the hull
-    const scar = (t0, t1, w0, w1, d0, d1) => {
-      if (t < t0 - 0.6 || t > t1 + 0.6) return 0;
-      const k = clamp((t - t0) / (t1 - t0), 0, 1), w = w0 + (w1 - w0) * k, dep = d0 + (d1 - d0) * k;
-      const ragged = 1 + 0.22 * Math.sin(t * 1.7 + 0.4) + 0.14 * Math.sin(t * 4.3);
-      const wr = w * ragged, edge = smooth(t0 - 0.6, t0 + 0.4, t) * smooth(t1 + 0.6, t1 - 0.4, t);
-      const trench = -dep * (1 - smooth(0, wr, as)) * edge;
-      const bank = 0.85 * dep * Math.exp(-Math.pow((as - wr * 1.25) / (0.5 + wr * 0.35), 2)) * edge;
-      return trench + bank;
-    };
-    h += scar(tT, tT + 2.4, 0.6, 0.85, 0.08, 0.13);
-    h += scar(tT + 4.6, tc - 3.6, 1.0, 1.7, 0.14, 0.32);
-    // the hollow: the hull's own shape, longer than wide, pointed at the bow end (the north)
+    const t = L.tOf(x, y), s0 = L.sOf(x, y), tT = L.tT, tK = L.tK, tc = L.tc;
+    if (t < tT - 1.6 || t > tK + 7.4 || Math.abs(s0) > 7.5) return 0;
+    let neg = 0, pos = 0, add = 0;
+    const r = runOf(L, t);
+    if (r) {
+      const s = s0 - r.mid, as = Math.abs(s), sw = Math.max(0.12, s > 0 ? r.wr : r.wl);
+      const tear = (vn2(x * 2.1, y * 2.1, 41) - 0.5) * (0.3 + 0.35 * sw), a = (as + tear) / sw, wall = 1 - smooth(0.6, 1.0, a);
+      neg = -r.dep * wall + (vn2(x * 3.3, y * 3.3, 42) - 0.5) * 0.23 * r.dep * wall;
+      const c = sw * 1.12 + 0.1, sg = 0.34 + 0.2 * sw;
+      pos = 0.95 * r.dep * (0.6 + 0.7 * vn1(t * 0.85 + (s > 0 ? 7 : 19), 43)) * Math.exp(-Math.pow((as + tear * 0.6 - c) / sg, 2)) * (0.45 + 1.1 * vn2(x * 3.0, y * 3.0, 44));
+    }
+    // the hollow: the hull's own shape, longer than wide, pointed at the bow end (the north), the keel pressed along its middle, its lip pushed up
     const a = (t - tc) / 3.5;
-    if (Math.abs(a) < 1.15) {
-      const hw = 1.5 * Math.sqrt(Math.max(0, 1 - a * a * (a < 0 ? 0.8 : 1))) + 0.0;
-      const bowl = -0.2 * (1 - smooth(0.25, Math.max(0.5, hw), as));
-      const keel = -0.2 * Math.exp(-Math.pow(as / 0.42, 2)) * (1 - Math.pow(clamp(a, -1, 1), 2) * 0.7);
-      h += bowl + keel;
-      // the lip of the hollow, pressed up all round
-      h += 0.07 * Math.exp(-Math.pow((as - hw - 0.35) / 0.4, 2)) * smooth(1.15, 0.6, Math.abs(a));
+    if (Math.abs(a) < 1.2) {
+      const as = Math.abs(s0), end = smooth(1.2, 0.7, Math.abs(a)), hw = 1.5 * Math.sqrt(Math.max(0, 1 - a * a * (a < 0 ? 0.8 : 1))) * (1 + 0.3 * (vn2(x * 1.4, y * 1.4, 45) - 0.5));
+      const bowl = -0.26 * (1 - smooth(0.25, Math.max(0.5, hw), as)) * end, keel = -0.22 * Math.exp(-Math.pow(as / 0.42, 2)) * (1 - Math.pow(clamp(a, -1, 1), 2) * 0.7) * end;
+      neg = Math.min(neg, bowl + keel);
+      pos = Math.max(pos, 0.1 * Math.exp(-Math.pow((as - hw - 0.35) / 0.4, 2)) * end * (0.7 + 0.6 * vn2(x * 2.6, y * 2.6, 46)));
     }
     // the stern slewed round to the east: the ground there torn and shoved aside (s > 0 is the east)
-    {
-      const ts = (t - (tc + 1.3)) / 2.2, ss = (s - 1.6) / 1.6;
-      h += -0.05 * Math.exp(-(ts * ts + ss * ss)) + 0.08 * Math.exp(-Math.pow((ts + 0.5) * 1.0, 2) - Math.pow((ss - 1.2) * 1.4, 2));
+    { const ts = (t - (tc + 1.3)) / 2.2, ss = (s0 - 1.6) / 1.6; add += -0.06 * Math.exp(-(ts * ts + ss * ss)) + 0.09 * Math.exp(-Math.pow(ts + 0.5, 2) - Math.pow((ss - 1.2) * 1.4, 2)) * (0.6 + 0.8 * vn2(x * 2.8, y * 2.8, 47)); }
+    // the earth shoved up against her far end: one lumpy heap with a second riding on it
+    { const ts = (t - (tK + 3.9)) / 1.5, ss = s0 / 1.8; add += 0.4 * Math.exp(-(ts * ts + ss * ss * 0.8)) * (0.6 + 0.85 * vn2(x * 2.7, y * 2.7, 48)); const t2 = (t - (tK + 4.4)) / 0.7, s2 = (s0 - 0.8) / 0.6; add += 0.16 * Math.exp(-(t2 * t2 + s2 * s2)) * (0.5 + vn2(x * 4, y * 4, 49)); }
+    for (const q of moundsOf(L)) {
+      const u = t - q.t, v = s0 - q.s, ca = Math.cos(q.a), sa = Math.sin(q.a), tu = (u * ca + v * sa) / q.rt, sv = (-u * sa + v * ca) / q.rs, g = tu * tu + sv * sv;
+      if (g < 9) add += q.h * Math.exp(-g) * (0.4 + 1.25 * vn2(x * 3.1, y * 3.1, 50 + (q.i % 5)));
     }
-    // the earth shoved up against her far end
-    {
-      const ts = (t - (tK + 3.9)) / 1.45, ss = s / 1.7;
-      h += 0.36 * Math.exp(-(ts * ts + ss * ss * 0.8));
-    }
-    return h;
+    return neg + pos + add;
   }
-  // the floor texture a cell takes, or null: from its centre, its neighbours' noise and its distance from the line
-  function floorOf(L, cx, cy) {
-    const x = cx + 0.5, y = cy + 0.5, t = L.tOf(x, y), s = L.sOf(x, y), as = Math.abs(s), tT = L.tT, tK = L.tK, tc = L.tc, r = hh(cx, cy, SEED + 3);
-    if (t < tT - 0.8 || t > tK + 5.9) return null;
-    // the hollow and its slewed end
-    const a = (t - tc) / 3.5;
-    const hw = Math.abs(a) < 1.15 ? 1.5 * Math.sqrt(Math.max(0, 1 - a * a)) : 0;
-    const ts = t - (tc + 1.3);
-    if (Math.abs(ts) < 2.6 && s > 0.2 && s < 3.2 && r < 0.9 - Math.abs(ts) * 0.12) return 'mud';
-    if (Math.abs(a) < 1.1 && as < hw + 0.5) return as < 0.9 ? 'furrow' : (r < 0.55 ? 'furrow' : 'mud');
-    if (t > tK + 2.4 && t < tK + 5.4 && as < 2.0 + (r - 0.5)) return 'throw';
-    // the run: the scar, the skip (clods only), the gouge
-    const inScar = (t0, t1, w0, w1) => { if (t < t0 - 0.4 || t > t1 + 0.4) return null; const k = clamp((t - t0) / (t1 - t0), 0, 1), w = (w0 + (w1 - w0) * k) * (1 + 0.22 * Math.sin(t * 1.7 + 0.4)); return w; };
-    const w1 = inScar(tT, tT + 2.4, 0.6, 0.85), w2 = inScar(tT + 4.6, tc - 3.6, 1.0, 1.7);
-    const w = w1 != null ? w1 : w2;
-    if (w != null) {
-      if (as < w + 0.35) return 'furrow';
-      if (as < w * 1.25 + 1.5 && r < 0.78) return 'throw';
-      if (as < w * 1.25 + 3.2 && r < 0.38) return 'flat';
-    }
-    if (t >= tT + 2.0 && t <= tT + 5.0 && as < 1.3 && r < 0.4) return 'throw';   // the skip: a few clods thrown where she was off the ground
-    return null;
+  // the House's roof, as she tore it: a band along the line, wide where she was deepest in it and ragged at its edge. holeIn(x, y, m) is true inside the
+  // band shrunk by m (m < 0 grows it). The slates, the boards, the rafters and the cells of the stepped roof below all read this one edge.
+  const ROOF = { x0: 20.65, x1: 35.35, y0: 2.65, y1: 13.35, ym: 8.0 };
+  function holeW(L, x, y) {
+    const t = L.tOf(x, y), s = Math.abs(L.sOf(x, y)), hw = 1.5 + 0.75 * Math.exp(-Math.pow((y - ROOF.ym) / 3.3, 2)) + 0.5 * (vn2(x * 1.5, y * 1.5, 51) - 0.5);
+    return hw * smooth(-1.4, 0.6, t) - s;
   }
-  const HOLLOW_BOX = (L) => ({ t0: L.tc - 4.0, t1: L.tK + 6.0 });
+  const holeIn = (L, x, y, m) => y < ROOF.y1 + 0.2 && holeW(L, x, y) > (m || 0);
+  const VBREACH = [[31, 3, 0.92], [32, 3, 0.62], [33, 3, 0.4], [34, 3, 0.8]];   // the north wall, broken in a V where she came in: cell, height of what is left above the ground
+  const HOUSE = { x0: 21, x1: 34, y0: 3, y1: 12 };
   function plan(m, K) {
-    const L = lineOf(K), P = { L, floors: [], verts: [], tops: [], ents: [] };
-    // 1. floors
+    const L = lineOf(K), P = { L, verts: [], tops: [], ents: [] };
     const bx0 = Math.floor(Math.min(L.at(L.tT - 2, -7).x, L.at(L.tK + 6, -7).x, L.at(L.tT - 2, 7).x, L.at(L.tK + 6, 7).x)), bx1 = Math.ceil(Math.max(L.at(L.tT - 2, -7).x, L.at(L.tK + 6, -7).x, L.at(L.tT - 2, 7).x, L.at(L.tK + 6, 7).x));
     const by0 = Math.floor(Math.min(L.at(L.tT - 2, -7).y, L.at(L.tK + 6, 7).y)), by1 = Math.ceil(Math.max(L.at(L.tT - 2, -7).y, L.at(L.tK + 6.5, 7).y));
     const X0 = clamp(bx0, 1, m.w - 2), X1 = clamp(bx1, 1, m.w - 2), Y0 = clamp(by0, 1, m.h - 2), Y1 = clamp(by1, 1, m.h - 2);
     P.bbox = { x0: X0, y0: Y0, x1: X1, y1: Y1 };
-    const cellFree = (x, y) => { if (m.get(x, y)) return false; const v = m.floorCells[y * m.w + x]; return !(v === 1 || v === 2 || v === 3); };   // open ground: the moss and its two variants, never water or rock
-    for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) { if (!cellFree(x, y)) continue; const f = floorOf(L, x, y); if (f) P.floors.push([x, y, f]); }
-    // the marks of being got off: the barrow ruts and boot-prints, from the camp to the hull's east side, and one scorched place
-    const ruts = [];
-    for (let cx = Math.floor(L.at(L.tc, 2.4).x); cx <= Math.floor(L.at(L.tc, 4.4).x); cx++) { const cy = Math.round(L.at(L.tc - 0.4, 2.8).y); ruts.push([cx, cy]); }
-    const seenF = new Map(P.floors.map((f) => [f[0] + ',' + f[1], f]));
-    const put = (x, y, f) => { if (!cellFree(x, y)) return; const k = x + ',' + y; if (seenF.has(k)) seenF.get(k)[2] = f; else { const e = [x, y, f]; seenF.set(k, e); P.floors.push(e); } };
-    for (const [x, y] of ruts) put(x, y, 'ruts');
-    { const sp = L.at(L.tK + 1.2, -3.6), sx = Math.floor(sp.x), sy = Math.floor(sp.y); put(sx, sy, 'scorch'); put(sx + 1, sy, 'scorch'); P.scorch = { x: sx + 0.5, y: sy + 0.5 }; }
-    P.ruts = ruts;
-    // 2. heights: every vertex whose change is more than a hair
-    for (let vy = Y0; vy <= Y1 + 1; vy++) for (let vx = X0; vx <= X1 + 1; vx++) { if (m.get(vx - 1, vy - 1) && m.get(vx, vy) && m.get(vx - 1, vy) && m.get(vx, vy - 1)) continue; const d = dz(L, vx, vy); if (Math.abs(d) > 0.004) P.verts.push([vx, vy, +d.toFixed(4)]); }
-    // 3. the House's stepped roof, bitten away along the line
-    const rnd = mulberry32(SEED + 11);
-    for (let y = 3; y <= 12; y++) for (let x = 21; x <= 34; x++) {
-      const c = m.get(x, y); if (!c || c.door || typeof c.top !== 'number' || c.tex !== 't_mausoleum') continue;
-      const t = L.tOf(x + 0.5, y + 0.5), s = Math.abs(L.sOf(x + 0.5, y + 0.5)), v = rnd();
-      const hw = 1.45 + 0.8 * Math.exp(-Math.pow((y - 7) / 3.2, 2)) + (v - 0.5) * 0.7;
-      if (t < 0 || s > hw) continue;
-      const cut = 0.55 + v * 0.45 + (1 - s / hw) * 0.55;
-      P.tops.push([x, y, +Math.max(0.4, c.top - cut).toFixed(3)]);
+    // 1. heights. A vertex takes half its own change and half of the deepest change around it, so a trench narrower than a cell still cuts the ground
+    // (the player walks the map's own height; the mesh over it, crash178m.js, holds the finer shape and never lies below it)
+    for (let vy = Y0; vy <= Y1 + 1; vy++) for (let vx = X0; vx <= X1 + 1; vx++) {
+      if (m.get(vx - 1, vy - 1) && m.get(vx, vy) && m.get(vx - 1, vy) && m.get(vx, vy - 1)) continue;
+      const own = dz(L, vx, vy); let lo = own;
+      for (const [ox, oy] of [[-0.6, -0.6], [0, -0.6], [0.6, -0.6], [-0.6, 0], [0.6, 0], [-0.6, 0.6], [0, 0.6], [0.6, 0.6]]) lo = Math.min(lo, dz(L, vx + ox, vy + oy));
+      const d = 0.5 * own + 0.5 * lo; if (Math.abs(d) > 0.004) P.verts.push([vx, vy, +d.toFixed(4)]);
     }
-    // 4. the sprites
+    // 2. the House: the stepped cells under the torn roof are taken down to a floor, and the north wall is broken in a V
+    for (let y = HOUSE.y0; y <= HOUSE.y1; y++) for (let x = HOUSE.x0; x <= HOUSE.x1; x++) {
+      const c = m.get(x, y); if (!c || c.door || c.tex !== 't_mausoleum') continue;
+      const br = VBREACH.find((b) => b[0] === x && b[1] === y);
+      if (br) { P.tops.push([x, y, +(m.groundAt(x + 0.5, y + 0.5) + br[2]).toFixed(3)]); continue; }
+      if (typeof c.top !== 'number') continue;
+      if ([[0, 0], [1, 0], [0, 1], [1, 1]].every(([ox, oy]) => holeIn(L, x + ox, y + oy, 0.25))) P.tops.push([x, y, +(m.groundAt(x + 0.5, y + 0.5) + 0.45).toFixed(3)]);
+    }
+    // 3. the sprites
     placeEnts(m, L, P);
     return P;
   }
+  // the change a plan makes to the ground at a point (the bilinear of its vertices, as the engine reads a slope)
+  function deltaAt(P, W1, x, y) {
+    if (!P._dv) { P._dv = new Map(); for (const [vx, vy, d] of P.verts) P._dv.set(vy * W1 + vx, d); }
+    const cx = Math.floor(x), cy = Math.floor(y), fx = x - cx, fy = y - cy, g = (i, j) => P._dv.get((cy + j) * W1 + cx + i) || 0;
+    return (g(0, 0) * (1 - fx) + g(1, 0) * fx) * (1 - fy) + (g(0, 1) * (1 - fx) + g(1, 1) * fx) * fy;
+  }
+  // how far the mesh stands above the ground the player walks, at a point: what a sprite is lifted by to stand on it
+  const liftAt = (L, P, W1, x, y) => Math.max(0, dz(L, x, y) - deltaAt(P, W1, x, y));
   // the things standing on the ground. A spot is taken only if nothing of the map's own stands within its clearance.
   function placeEnts(m, L, P) {
-    const rnd = mulberry32(SEED + 21), own = m.entities.filter((e) => e && !e.transient && Number.isFinite(e.x));
+    const rnd = mulberry32(SEED + 21), own = m.entities.filter((e) => e && !e.transient && Number.isFinite(e.x)), W1 = m.w + 1;
     const taken = [];
     const free = (x, y, r) => { if (m.get(Math.floor(x), Math.floor(y)) || (m.floorCells && m.floorCells[Math.floor(y) * m.w + Math.floor(x)] === 2)) return false; for (const e of own) { if (e.kind === 'enemy' && Math.hypot(e.x - x, e.y - y) < r + 0.3) return false; if (Math.hypot(e.x - x, e.y - y) < r + (e.radius || 0.25)) return false; } for (const q of taken) if (Math.hypot(q[0] - x, q[1] - y) < r + q[2]) return false; return true; };
     const put = (key, sprite, x, y, o) => {
       o = o || {};
       const r = o.r == null ? 0.3 : o.r;
       if (!free(x, y, r)) return false;
+      const lift = liftAt(L, P, W1, x, y);
       taken.push([x, y, r]);
-      P.ents.push({ key, sprite, x: +x.toFixed(3), y: +y.toFixed(3), scale: o.scale || 1, solid: !!o.solid, radius: o.solid ? (o.rad || 0.14) : 0.05, label: o.label || '' });
+      P.ents.push({ key, sprite, x: +x.toFixed(3), y: +y.toFixed(3), scale: o.scale || 1, solid: !!o.solid, radius: o.solid ? (o.rad || 0.14) : 0.05, label: o.label || '', yOff: lift > 0.015 ? +(-lift).toFixed(3) : 0 });
       return true;
     };
     const tryAt = (key, sprite, t, s, o, tries) => { for (let i = 0; i < (tries || 6); i++) { const p = L.at(t + (rnd() - 0.5) * 1.4 * (i ? 1 : 0), s + (rnd() - 0.5) * 0.9 * (i ? 1 : 0)); if (put(key, sprite, p.x, p.y, o)) return true; } return false; };
-    // the banks of the gouge: heaps and sods, and snapped saplings and flattened places farther out
-    for (let i = 0; i < 12; i++) {
-      const t = L.tT + 5.4 + i * ((L.tc - 3.8 - L.tT - 5.4) / 11) + (rnd() - 0.5) * 0.8, side = i % 2 ? 1 : -1, w = 1.0 + (1.7 - 1.0) * clamp((t - L.tT - 4.6) / (L.tc - 3.6 - L.tT - 4.6), 0, 1);
-      tryAt('heap', rnd() < 0.5 ? SPR.heapA : SPR.heapB, t, side * (w * 1.3 + 0.6 + rnd() * 0.5), { scale: 1.3 + rnd() * 0.7, label: TX.heap, r: 0.55 });
-    }
-    for (let i = 0; i < 6; i++) { const t = L.tT + 5.0 + rnd() * (L.tc - 3.8 - L.tT - 5.0), side = rnd() < 0.5 ? -1 : 1; tryAt('sod', SPR.sod, t, side * (1.0 + rnd() * 1.6), { scale: 1.6 + rnd() * 0.8, label: TX.sod, r: 0.3 }); }
-    for (let i = 0; i < 6; i++) { const t = L.tT + 3.0 + i * 2.4 + rnd() * 1.2, side = i % 2 ? 1 : -1; tryAt('sapling', SPR.sapling, t, side * (2.6 + rnd() * 1.0), { scale: 0.9 + rnd() * 0.3, label: TX.sapling, r: 0.4, solid: true, rad: 0.1 }, 10); }
+    // snapped saplings along the run, a little off it
+    for (let i = 0; i < 6; i++) { const t = L.tT + 3.0 + i * 2.4 + rnd() * 1.2, side = i % 2 ? 1 : -1; tryAt('sapling', SPR.sapling, t, side * (3.2 + rnd() * 1.0), { scale: 0.9 + rnd() * 0.3, label: TX.sapling, r: 0.4, solid: true, rad: 0.1 }, 10); }
     // the two crowns she took off the trees she cleared in the air: under the nearest oak or willow to the line before the first touch
     const trees = own.filter((e) => e.kind === 'deco' && (e.sprite === 'oak' || e.sprite === 'willow') && L.tOf(e.x, e.y) > 8 && L.tOf(e.x, e.y) < L.tT + 4 && Math.abs(L.sOf(e.x, e.y)) < 3.4).sort((a, b) => Math.abs(L.sOf(a.x, a.y)) - Math.abs(L.sOf(b.x, b.y))).slice(0, 2);
     for (const tr of trees) { const sd = L.sOf(tr.x, tr.y), dir = sd > 0 ? -1 : 1; for (let k = 0; k < 8; k++) { const o = L.at(L.tOf(tr.x, tr.y) + 0.6 + k * 0.25, sd + dir * (0.9 + k * 0.2)); if (put('crown', SPR.crown, o.x, o.y, { scale: 2.0, label: TX.crown, r: 0.7 })) break; } }
     // beside the hull: the stakes with their cut lines on the east, in a row along the hollow; ballast sacks on the west and by the stakes
     const row = [-2.2, -0.9, 0.7, 2.0];
-    row.forEach((dt, i) => { tryAt('stake', SPR.stake, L.tc + dt, 2.35 + (i % 2) * 0.35, { scale: 1, label: TX.stake, solid: true, rad: 0.08, r: 0.3 }, 8); });
-    tryAt('sack', SPR.sackA, L.tc - 1.2, -2.3, { scale: 1.4, label: TX.sack, solid: true, rad: 0.25, r: 0.5 }, 8);
-    tryAt('sack', SPR.sackB, L.tc + 0.9, 3.0, { scale: 1.4, label: TX.sack, r: 0.6 }, 8);
-    tryAt('spar', SPR.spar, L.tc + 0.3, -2.5, { scale: 1.5, label: TX.spar, r: 1.1 }, 8);
+    row.forEach((dt, i) => { tryAt('stake', SPR.stake, L.tc + dt, 2.7 + (i % 2) * 0.35, { scale: 1, label: TX.stake, solid: true, rad: 0.08, r: 0.3 }, 8); });
+    tryAt('sack', SPR.sackA, L.tc - 1.2, -2.6, { scale: 1.4, label: TX.sack, solid: true, rad: 0.25, r: 0.5 }, 8);
+    tryAt('sack', SPR.sackB, L.tc + 0.9, 3.4, { scale: 1.4, label: TX.sack, r: 0.6 }, 8);
+    tryAt('spar', SPR.spar, L.tc + 0.3, -2.9, { scale: 1.5, label: TX.spar, r: 1.1 }, 8);
     tryAt('cloth', SPR.cloth, L.tK + 3.9, 0.3, { scale: 1.5, label: TX.cloth, r: 0.8 }, 8);
-    tryAt('cloth', SPR.cloth, L.tc - 2.0, 3.4, { scale: 1.5, label: TX.cloth, r: 0.8 }, 8);
-    tryAt('board', SPR.board, L.tc + 2.7, 2.6, { scale: 1.5, label: TX.board, r: 0.7 }, 8);
-    tryAt('heap', SPR.heapB, L.tK + 3.6, -1.0, { scale: 2.4, label: TX.heap, r: 0.9 }, 6);
-    tryAt('heap', SPR.heapA, L.tK + 4.2, 1.1, { scale: 2.7, label: TX.heap, r: 0.9 }, 6);
+    tryAt('cloth', SPR.cloth, L.tc - 2.0, 3.8, { scale: 1.5, label: TX.cloth, r: 0.8 }, 8);
+    tryAt('board', SPR.board, L.tc + 2.7, 3.0, { scale: 1.5, label: TX.board, r: 0.7 }, 8);
     return P;
   }
 
@@ -439,7 +320,8 @@ const CRASH178 = (function () {
     for (let i = m.entities.length - 1; i >= 0; i--) { const e = m.entities[i]; if (e && e._p178c && e.transient) m.entities.splice(i, 1); }
     return n - m.entities.length;
   }
-  function addEnts(m, P) { for (const e of P.ents) m.entities.push({ kind: 'deco', sprite: e.sprite, x: e.x, y: e.y, scale: e.scale, solid: e.solid, radius: e.radius, label: e.label, transient: true, _decor: true, _p178c: e.key }); }
+  function addEnts(m, P) { for (const e of P.ents) m.entities.push({ kind: 'deco', sprite: e.sprite, x: e.x, y: e.y, scale: e.scale, solid: e.solid, radius: e.radius, label: e.label, yOff: e.yOff || 0, transient: true, _decor: true, _p178c: e.key }); }
+  let planSerial = 0;
   function lay(m, want) {
     if (!m || m.id !== MAPID || !m.cells || !m.floorCells) return false;
     const st = m._p178c || (m._p178c = { laid: false });
@@ -447,32 +329,30 @@ const CRASH178 = (function () {
       const k = kestrelOf(m); if (!k || k.hidden) { if (st.laid) lay(m, false); return false; }
       if (st.laid && st.k && st.k.x === k.x && st.k.y === k.y) { if (!m.entities.some((e) => e && e._p178c)) addEnts(m, st.plan); return true; }   // the engine drops transient things when the map is left: stand them again
       if (st.laid) lay(m, false);
-      if (!paintTextures()) return false;
-      paintSprites();
+      if (!paintSprites()) return false;
       const P = plan(m, { x: k.x, y: k.y });
       const W1 = m.w + 1;
+      // the mesh (crash178m.js) reads the ground as it was, so it is made before the ground is changed
+      try { if (typeof CRASH178M !== 'undefined' && CRASH178M.build) P.mesh = CRASH178M.build(m, P); } catch (e) { warnOnce('mesh', e); }
+      P.serial = ++planSerial;
       // remember what was there, then change it
-      st.floors = new Map(); st.verts = new Map(); st.tops = new Map(); st.cellState = new Map();
-      const idx = {}; for (const key of Object.keys(TEXNAME)) { const name = TEXNAME[key]; let i = m.floorTextures.indexOf(name); if (i < 0) { if (m.floorTextures.length >= 255) { idx[key] = -1; continue; } i = m.floorTextures.push(name) - 1; } idx[key] = i; }
-      for (const [x, y, f] of P.floors) { if (idx[f] < 0) continue; const i = y * m.w + x; st.floors.set(i, m.floorCells[i]); m.setFloor(x, y, idx[f]); }
+      st.verts = new Map(); st.tops = new Map(); st.cellState = new Map();
       if (P.verts.length) {
         const V = m.ensureVerts(), L0 = m.ensureLvls();
         for (let y = P.bbox.y0 - 1; y <= P.bbox.y1 + 1; y++) for (let x = P.bbox.x0 - 1; x <= P.bbox.x1 + 1; x++) { if (x < 0 || y < 0 || x >= m.w || y >= m.h) continue; const i = y * m.w + x; st.cellState.set(i, [m.smooth[i], L0[i]]); }
         for (const [vx, vy, d] of P.verts) { const j = vy * W1 + vx; st.verts.set(j, V[j]); V[j] = V[j] + d; }
         m.syncSlopes(P.bbox.x0 - 1, P.bbox.y0 - 1, P.bbox.x1 + 1, P.bbox.y1 + 1);
       }
-      for (const [x, y, top] of P.tops) { const c = m.get(x, y); if (c) { st.tops.set(y * m.w + x, c.top); c.top = top; } }
+      for (const [x, y, top] of P.tops) { const c = m.get(x, y); if (c) { st.tops.set(y * m.w + x, Object.prototype.hasOwnProperty.call(c, 'top') ? c.top : undefined); c.top = top; } }
       st.laid = true; st.k = { x: k.x, y: k.y }; st.plan = P;
       strip(m); addEnts(m, P);
     } else if (st.laid) {
-      const W1 = m.w + 1;
-      for (const [i, v] of st.floors) m.floorCells[i] = v;
       if (st.verts.size && m.verts) {
         for (const [j, v] of st.verts) m.verts[j] = v;
         for (const [i, [sm, lv]] of st.cellState) { m.smooth[i] = sm; m.lvls[i] = lv; }
       }
-      for (const [i, top] of st.tops) { const c = m.cells[i]; if (c) c.top = top; }
-      st.laid = false; st.floors = st.verts = st.tops = st.cellState = null; st.plan = null; st.k = null;
+      for (const [i, top] of st.tops) { const c = m.cells[i]; if (c) { if (top === undefined) delete c.top; else c.top = top; } }
+      st.laid = false; st.verts = st.tops = st.cellState = null; st.plan = null; st.k = null;
       strip(m);
     }
     return true;
@@ -513,6 +393,6 @@ const CRASH178 = (function () {
     }
   }
   try { wire(); } catch (e) { warnOnce('wire', e); }
-  return { TX, TEXTS, FLAG, MAPID, E, TEXNAME, SPR, on, lineOf, plan, dz, floorOf, lay, sync, strip, paintTextures, paintSprites, kestrelOf };
+  return { TX, TEXTS, FLAG, MAPID, E, SPR, ROOF, HOUSE, VBREACH, on, lineOf, plan, dz, runOf, moundsOf, holeW, holeIn, deltaAt, liftAt, vn1, vn2, smooth, hh, mulberry32, lay, sync, strip, paintSprites, kestrelOf };
 })();
 if (typeof window !== 'undefined') window.CRASH178 = CRASH178;
