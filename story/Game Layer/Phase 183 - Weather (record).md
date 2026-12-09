@@ -146,7 +146,11 @@ The coordinator answered the design's open questions on the owner's behalf (8 De
 - **Snow.** The snow picture is the prologue extra's own day, Rootday 19 Frostmonth 419 (G.day 73), on its Greenroot road at dusk: the book's snow, in the game.
   - The earlier picture forced G.day 75 on the Harvestmonth town. By the books, Oakhaven is a wood by then.
 
+- **Smoke.** The smoke always existed and followed the wind; it did not show because the 3D view coloured chimney smoke a light grey (168, 164, 168), close to an overcast sky.
+  - With the new look on, chimney smoke is wood smoke: darker (104, 100, 106) and a third denser (js/sprites21.js `collectSmoke`). With the look off it is as before.
+  - The picture is a westerly at Oakhaven (G.day 5, 15:36), from south-east of a chimney: the plume streams east.
+
 ## Not done, and why
-- **Chimney smoke** follows the wind's real direction in code, but no picture shows it: the afternoon scenes had no smoke drawn.
+- **Smoke's emit height.** firesmoke's puffs start a little above eaves78's brick stack (`_fsTop`), so a short gap shows between stack and plume. That predates this phase and is left alone.
 - **Flags, pennants and bunting** do not sway yet. Trees lean only a little (about 2% skew in a fresh westerly), on purpose.
 - **Book One's undated scenes** are pinned to nominal days, because the game records no day for its Greening or Tam's night.

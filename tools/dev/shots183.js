@@ -15,7 +15,7 @@ const SHOTS = [
   ['p183-puddles', 'oakhaven', 22, 14, N, 17, 11.0, 0, { pitch: -34 }],   // an hour and a half after the rain stopped (G.day 17), looking down at the cobbles
   ['p183-seafog', 'cantabile_harbour', null, null, null, 6, 6.6, 0],
   ['p183-westerly', 'oakhaven', 22, 14, -2.28 / Math.PI, 5, 15.6, 0],   // north-west, at the chimneys (test/firesmoke.test.js)
-  ['p183-smoke', 'oakhaven', null, null, N, 5, 15.6, 0, { chimney: true, settle: 14 }],   // a westerly: south of a chimney looking north, the smoke streams east (right)
+  ['p183-smoke', 'oakhaven', null, null, N, 5, 15.6, 0, { chimney: true, settle: 14, back: 8, side: 3.5, pitch: 22 }],   // a westerly: south of a chimney looking north, the smoke streams east (right)
   ['p183-snow', 'p17p_road', null, null, null, 73, 16.4, 0, { extra: 'prologue', settle: 8 }],   // the book's own snow: Rootday 19 Frostmonth 419 (G.day 73), the Greenroot road at dusk, in the prologue extra
   ['p183-hud', 'oakhaven', 22, 14, N, 2, 12.1, 1],
 ];
@@ -53,7 +53,7 @@ const SHOTS = [
     if (opt.chimney) {
       // the chimney nearest the square, and a spot five cells south of it (x east, y south)
       const p = await page.evaluate(() => { const m = G.maps.oakhaven, cs = (m._fs && m._fs.chimneys) || []; let best = null; for (const c of cs) { const d = Math.hypot(c.x - 22, c.y - 14); if (!best || d < best.d) best = { x: c.x, y: c.y, d }; } return best; });
-      if (p) { x = +(p.x).toFixed(2); y = +(p.y + 5.5).toFixed(2); }
+      if (p) { x = +(p.x + (opt.side || 0)).toFixed(2); y = +(p.y + (opt.back || 5.5)).toFixed(2); dir = Math.atan2(p.y - y, p.x - x) / Math.PI; }   // face the chimney
     }
     if (opt.extra) {
       const r = await page.evaluate((id) => { closeModal(); hide('#event'); const ok = EXTRAS17.start(id); return [ok, G.mapId, Object.keys(G.maps).filter((k) => /^p17p_/.test(k)), G.day]; }, opt.extra);

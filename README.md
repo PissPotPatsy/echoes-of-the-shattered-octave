@@ -80,7 +80,8 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 | ![Rain on a west wind at Oakhaven, slanting across the view](screenshots/p183/p183-rain-wind.jpg) | ![The HUD names the weather: rain, wind from the west](screenshots/p183/p183-hud.jpg) |
 | ![The street an hour before the rain](screenshots/p183/p183-dry-before.jpg) | ![The same street in the rain](screenshots/p183/p183-rain-after.jpg) |
 | ![Puddles after rain, under a clearing sky](screenshots/p183/p183-puddles.jpg) | ![Sea-fog on Port Cantabile's quays at dawn](screenshots/p183/p183-seafog.jpg) |
-| ![A westerly: the oak and the grass lean downwind](screenshots/p183/p183-westerly.jpg) | ![Snow lying at Oakhaven in Frostmonth](screenshots/p183/p183-snow.jpg) |
+| ![A westerly: the oak and the grass lean downwind](screenshots/p183/p183-westerly.jpg) | ![Chimney smoke streaming east in a westerly](screenshots/p183/p183-smoke.jpg) |
+| ![The prologue's Greenroot road on the nineteenth of Frostmonth, the book's snow](screenshots/p183/p183-snow.jpg) | |
 
 <p align="center"><img src="screenshots/p183/p183-front.gif" alt="A front comes in at Oakhaven: clear, the cloud thickening, rain, the wind rising" width="480"></p>
 
