@@ -747,11 +747,49 @@ const Engine = (() => {
       // piece of surface, exactly as the ground above; nearer than a few units it takes every step, farther fewer.
       const fine = map.fine && map.fine.mask ? map.fine : null;
       const fMask = fine ? fine.mask : null, fZ = fine ? fine.z : null, fTex = fine ? fine.tex : null, FR = fine ? fine.R : 1, FR1 = FR + 1;
-      const fLod0 = 2.5 * S, fLod1 = 5 * S, fLod2 = 10 * S;
+      const fSq = Math.sqrt(S), fLod0 = 2.2 * fSq, fLod1 = 4.4 * fSq, fLod2 = 8.8 * fSq;   // steps of 1/8, 1/4, 1/2, then the whole cell
       const fNrm = fine && fine.nrm ? fine.nrm : null, fL = fine && fine.light ? fine.light : null;
       const fLx = fL ? fL[0] / 127 : 0, fLy = fL ? fL[1] / 127 : 0, fLz = fL ? fL[2] / 127 : 0, fLA = fL ? fL[3] : 1, fLB = fL ? fL[4] : 0;
       const fLInv = fL ? 1 / (fLA + fLB * Math.max(0, fL[2])) : 1;
       const fUnder = fine && fine.under ? fine.under : null;
+      let fLnew = true;   // the first fine piece of a column takes a light sample at its first row; after that every fourth row
+      // a straight piece of a fine cell's surface: surf's perspective and light, the cell's own picture, and its faces lit by fine.light
+      const fsurf = (x, rdx, rdy, t0, z0, t1, z1, tex, clip, nrm, avg) => {
+        if (t0 < 0.03) t0 = 0.03;
+        if (t1 <= t0) return clip;
+        const yA = horizon + h * (CZ - z0) / t0, yB = horizon + h * (CZ - z1) / t1;
+        if (!(yB < yA)) return clip;
+        let ys = Math.ceil(yB); if (ys < clipT) ys = clipT;
+        let ye = yA < h ? Math.floor(yA) : h - 1; if (ye > clip - 1) ye = clip - 1;
+        if (ye < ys) return clip;
+        const dt = t1 - t0, dz = z1 - z0, K = h * (CZ - z0);
+        let o = ys * w + x;
+        for (let y = ys; y <= ye; y++, o += w) {
+          const p = y - horizon, den = p * dt + h * dz;
+          let s = den !== 0 ? (K - p * t0) / den : 0;
+          s = s < 0 ? 0 : s > 1 ? 1 : s;
+          const t = t0 + s * dt;
+          const fx = CX + t * rdx, fy = CY + t * rdy;
+          const tx = ((fx - (fx | 0)) * TEX) & 63, ty = ((fy - (fy | 0)) * TEX) & 63, ti = ty * TEX + tx;
+          let px = tex[ti];
+          if (far) { const fm = farMix(t); if (fm > 0) px = fm >= 1 ? avg : mixPx(px, avg, fm); }   // FAR: the cell's own average (baked)
+          if (nrm) {   // its face to the sun or moon, against flat ground's (flat ground keeps the classic view's light)
+            const q = ti * 3, d = nrm[q] * fLx + nrm[q + 1] * fLy + nrm[q + 2] * fLz;
+            let k = (fLA + fLB * (d > 0 ? d : 0)) * fLInv; k = k < 0.3 ? 0.3 : k > 1.7 ? 1.7 : k;
+            const r = (px & 255) * k, g = ((px >> 8) & 255) * k, b = ((px >> 16) & 255) * k;
+            px = (255 << 24) | ((b > 255 ? 255 : b | 0) << 16) | ((g > 255 ? 255 : g | 0) << 8) | (r > 255 ? 255 : r | 0);
+          }
+          mbuf[o] = MAT_G;
+          let f = light * (1 - t * fogMul); if (f < 0) f = 0;
+          f = ambient + (1 - ambient) * f;
+          if (!outdoor) f *= flick;
+          if (nL && (fLnew || (y & 3) === 0)) { fLnew = false; if (t < 10) { sampleLightV(fx, fy); lcr = LR; lcg = LG; lcb = LB; } else lcr = lcg = lcb = 0; }
+          const fi = Math.round(f * 255) / 255;
+          fb[o] = outdoor ? tint(px, fi, fogR, fogG, fogB, lcr, lcg, lcb) : shade(px, fi, lcr, lcg, lcb);
+          dbuf[o] = t + SURF_BIAS;
+        }
+        return ys < clip ? ys : clip;
+      };
       let fzOut = 0;
       // height of fine cell ci (at cx, cy) at world point (px, py): the bilinear of its grid
       const fzAt = (ci, cx, cy, px, py) => {
@@ -764,7 +802,7 @@ const Engine = (() => {
       };
       // the ray across fine cell ci from tIn to tOut; leaves the height where it leaves the cell in fzOut
       const fmarch = (x, rdx, rdy, tIn, tOut, cx, cy, ci, clip, zIn) => {
-        const tex = fTex[ci], nrm = fNrm && fL ? fNrm[ci] : null;
+        const tex = fTex[ci], nrm = fNrm && fL ? fNrm[ci] : null, avg = far ? (fine.avg ? fine.avg[ci] : avgOf(tex)) : 0;
         const n = tIn < fLod0 ? FR : tIn < fLod1 ? (FR >> 1 || 1) : tIn < fLod2 ? (FR >> 2 || 1) : 1;
         const ox = (CX - cx) * n, oy = (CY - cy) * n, dX = rdx * n, dY = rdy * n;
         let i = Math.floor(ox + dX * tIn), j = Math.floor(oy + dY * tIn);
@@ -778,7 +816,7 @@ const Engine = (() => {
         for (let k = 0; k < 4 * n + 4; k++) {
           let tb = tX < tY ? tX : tY; if (tb > tOut || n === 1) tb = tOut; if (tb < t) tb = t;
           z1 = fzAt(ci, cx, cy, CX + tb * rdx, CY + tb * rdy);
-          if (tb > t) clip = surf(x, rdx, rdy, t, z0, tb, z1, tex, clip, nrm);
+          if (tb > t) clip = fsurf(x, rdx, rdy, t, z0, tb, z1, tex, clip, nrm, avg);
           if (tb >= tOut || clip <= clipT) break;
           if (tX < tY) { tX += ddX; i += si; } else { tY += ddY; j += sj; }
           if (i < 0 || j < 0 || i >= n || j >= n) break;
@@ -790,7 +828,7 @@ const Engine = (() => {
       let lcr = 0, lcg = 0, lcb = 0;
       const nL = ptLights.length;
       // a straight piece of surface along the ray, (t0,z0) to (t1,z1)
-      const surf = (x, rdx, rdy, t0, z0, t1, z1, tex, clip, nrm) => {
+      const surf = (x, rdx, rdy, t0, z0, t1, z1, tex, clip) => {
         if (t0 < 0.03) t0 = 0.03;
         if (t1 <= t0) return clip;
         const yA = horizon + h * (CZ - z0) / t0, yB = horizon + h * (CZ - z1) / t1;
@@ -812,12 +850,6 @@ const Engine = (() => {
           else if (tex === texShal) { px = tex[((ty + sScroll) & 63) * TEX + ((tx + (wave[(ty + 16) & 63] >> 1)) & 63)]; mat = 3; }
           else px = tex[ty * TEX + tx];
           if (far) { const fm = farMix(t); if (fm > 0) px = fm >= 1 ? avgOf(tex) : mixPx(px, avgOf(tex), fm); }   // FAR: distance-average
-          if (nrm) {   // (Phase 190) a fine relief's own light: its face to the sun or moon, against flat ground's (flat ground is unchanged)
-            const q = (ty * TEX + tx) * 3, d = nrm[q] * fLx + nrm[q + 1] * fLy + nrm[q + 2] * fLz;
-            let k = (fLA + fLB * (d > 0 ? d : 0)) * fLInv; k = k < 0.3 ? 0.3 : k > 1.7 ? 1.7 : k;
-            const r = (px & 255) * k, g = ((px >> 8) & 255) * k, b = ((px >> 16) & 255) * k;
-            px = (255 << 24) | ((b > 255 ? 255 : b | 0) << 16) | ((g > 255 ? 255 : g | 0) << 8) | (r > 255 ? 255 : r | 0);
-          }
           mbuf[o] = mat;
           let f = light * (1 - t * fogMul); if (f < 0) f = 0;
           f = ambient + (1 - ambient) * f;
@@ -910,7 +942,7 @@ const Engine = (() => {
         if (rdx < 0) { stepX = -1; sdx = (CX - cx) * ddx; } else { stepX = 1; sdx = (cx + 1 - CX) * ddx; }
         if (rdy < 0) { stepY = -1; sdy = (CY - cy) * ddy; } else { stepY = 1; sdy = (cy + 1 - CY) * ddy; }
         let clip = h, side = 0, tIn = 0, nearest = 1e9;
-        clipT = 0;
+        clipT = 0; fLnew = true;
         let capZ = null, capTex = null;     // set while the ray crosses the top of a block
         let capFine = -1;                   // (Phase 190) ...whose top is a fine relief: its cell
         let fSeam = null;                   // (Phase 190) the height carried into a fine cell across a seam with no face

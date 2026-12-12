@@ -91,7 +91,7 @@ const DEEPWOODS190 = (function () {
         const k = gy * W + gx; let b = bins.get(k); if (!b) { b = []; bins.set(k, b); } b.push(t);
       }
     }
-    const mask = new Uint8Array(W * H), zs = new Array(W * H), texs = new Array(W * H), nrms = new Array(W * H);
+    const mask = new Uint8Array(W * H), zs = new Array(W * H), texs = new Array(W * H), nrms = new Array(W * H), avg = new Uint32Array(W * H);
     const zt = new Float32Array(T * T), rgb = [0, 0, 0];
     let maxZ = -Infinity, cells = 0, texels = 0;
     const keys = Array.from(bins.keys()).sort((a, b) => a - b);
@@ -148,6 +148,9 @@ const DEEPWOODS190 = (function () {
       let moved = false; for (let i = 0; i < z.length; i++) { if (Math.abs(z[i] - z0[i]) > 1e-4) moved = true; if (z[i] > maxZ) maxZ = z[i]; }
       if (!wrote && !moved) continue;
       mask[k] = kind; zs[k] = z; texs[k] = tex; nrms[k] = nrm; cells++; texels += wrote;
+      // its average colour, as the engine's avgOf would find it (the far look's distance-average), worked out once
+      { let r = 0, g = 0, b = 0, n = 0; for (let i = 0; i < tex.length; i++) { const p = tex[i]; if ((p >>> 24) < 128) continue; r += p & 255; g += (p >> 8) & 255; b += (p >> 16) & 255; n++; }
+        avg[k] = n ? ((255 << 24) | (((b / n) | 0) << 16) | (((g / n) | 0) << 8) | ((r / n) | 0)) >>> 0 : 0xff808080; }
     }
     // 2. two fine cells of open ground side by side meet at one height along their edge (the higher of the two: the mesh seen from above)
     const R1 = R + 1;
@@ -165,7 +168,7 @@ const DEEPWOODS190 = (function () {
     // the underside of the roof where it overhangs the long walls (the boards seen from below, crash178m's colour and grain, side shade 0.7)
     const under = new Uint32Array(T * T);
     for (let j = 0; j < T; j++) for (let i = 0; i < T; i++) { albedo([0.25, 0.18, 0.12], 0, 0, -1, 0, 0, 0, (i + 0.5) / T, (j + 0.5) / T, rgb); under[j * T + i] = pk(rgb[0], rgb[1], rgb[2]); }
-    return { R, T, mask, z: zs, tex: texs, nrm: nrms, under, underSide: 1, light: null, maxZ: Number.isFinite(maxZ) ? maxZ : 0, cells, texels, ms: t0 };
+    return { R, T, mask, z: zs, tex: texs, nrm: nrms, avg, under, underSide: 1, light: null, maxZ: Number.isFinite(maxZ) ? maxZ : 0, cells, texels, ms: t0 };
   }
 
   // ---------------------------------------------------------------- when
@@ -196,12 +199,15 @@ const DEEPWOODS190 = (function () {
     return [Math.cos(az) * Math.cos(el), Math.sin(az) * Math.cos(el), Math.sin(el), 0.55, 0.9 * k];
   }
   // the first classic frame after the earth is laid bakes it (sky hooks run before the relief walk, and never for a 3D frame)
+  // hold(true): the hook leaves the map as it is (a measurement sets the fine relief aside and draws without it)
+  let held = false;
+  const hold = (v) => { held = !!v; };
   function hook(F) {
-    const m = F && F.map; if (!m || (m.id !== MAPID && !m.fine)) return;
+    const m = F && F.map; if (held || !m || (m.id !== MAPID && !m.fine)) return;
     if (m.id === MAPID) sync(m);
     if (m.fine) m.fine.light = lightOf(F.tod == null ? 0.5 : F.tod, F.wx);
   }
   try { if (typeof Engine !== 'undefined' && Engine.addSkyHook) Engine.addSkyHook((F) => { try { hook(F); } catch (e) { warnOnce('hook', e); } }, -1000); } catch (e) { warnOnce('wire', e); }
-  return { R, T, HOUSE, bake, sync, planOf, kindOf, lightOf, ownGround, stats, albedo, h2, n2 };
+  return { R, T, HOUSE, bake, sync, hold, planOf, kindOf, lightOf, ownGround, stats, albedo, h2, n2 };
 })();
 if (typeof window !== 'undefined') window.DEEPWOODS190 = DEEPWOODS190;
