@@ -380,12 +380,40 @@ const DRESS182 = (function () {
     } catch (e) { warnOnce('kitLook', e); return s; }
   }
 
+  // ---------------------------------------------------------------- who a person is (Phase 191)
+  // A person's look follows a stable identity: never their place in the map's list (other modules' people shift it),
+  // never where they were spawned (a walker's round is wherever the clock and the crowd let it start), never the clock.
+  //   - a name their module gives them: the Organum's (e._p179), the festivals' crew and trappers (e._p12f);
+  //   - LIFE155's travellers: their journey and their place in its party (the same clothes on every map of the road);
+  //   - people148's kit: their id, their talk set and their creation ordinal in the module's kit;
+  //   - anyone else: their own id, and for a second or third person of the same id in the same place, their ordinal
+  //     among the people of that id, the map's own people (saved with the map) counted apart from the passing ones.
+  const OWN_NAME = ['_p12f'];
+  function ordinal(m, e, own) {
+    const a = m && Array.isArray(m.entities) ? m.entities : null; if (!a) return 0;
+    let n = 0;
+    for (let i = 0; i < a.length; i++) { const o = a[i]; if (o === e) return n; if (o && o.kind === 'npc' && o.id === e.id && !o.transient === own && !named(o)) n++; }
+    return n;
+  }
+  const named = (e) => (typeof e._p179 === 'string') || (e._p155 && e._p148) || (e._p148 && e._p148.k != null) || OWN_NAME.some((t) => e[t] != null && e[t] !== false);
+  function identity(e, m) {
+    if (!e || e.kind !== 'npc') return null;
+    if (e._d191 !== undefined) return e._d191;
+    let k;
+    if (typeof e._p179 === 'string') k = 'p179:' + e._p179;
+    else if (e._p155 && e._p148) k = 'p155:' + String(e._p155).split(':')[0] + ':' + ((e._p148.k | 0) - (e._p148.g | 0)) + ':' + (e.id || '');
+    else if (e._p148 && e._p148.k != null) k = 'kit:' + (e.id || '') + ':' + (e._p148.set || '') + ':' + (e._p148.k | 0);
+    else { const t = OWN_NAME.find((x) => e[x] != null && e[x] !== false); if (t) k = t.slice(1) + ':' + e[t] + ':' + (e.id || ''); }
+    if (k === undefined) { const own = !e.transient, n = ordinal(m, e, own); k = (own ? 'own:' : '') + (e.id || '') + (n || own ? '#' + n : ''); }
+    return (e._d191 = k);
+  }
+  // the number the look is drawn with (a passing person alone of their id keeps the number their id gave before)
+  const keyOf = (e, m) => strHash(identity(e, m));
+
   // ---------------------------------------------------------------- the pass over a place's people
-  // a fixed number for a person: their id, and where they belong (a crowd's home cell and place in its crowd; a map's own
-  // person's place in the map's list). Never where they happen to be standing: people walk.
-  const keyOf = (e, i) => strHash(e.id || '') ^ (e.homeX != null ? Math.imul(Math.round(e.homeX * 16), 7919) ^ Math.imul(Math.round(e.homeY * 16), 104729) : 0) ^ (e._p148 ? Math.imul(e._p148.k | 0, 31) : 0) ^ (!e.transient && i != null ? Math.imul(i + 1, 2654435761) : 0);
   const SEATED = /^(.*)_l160s([01])$/;
-  function dressOne(e, mapId, i) {
+  function dressOne(e, m) {
+    const mapId = m && m.id;
     if (!e || e._d182 !== undefined) return;
     e._d182 = 0;                                        // looked at: nothing to change
     if (e._l160p || e._s176spr != null || !e.sprite) return;
@@ -401,7 +429,7 @@ const DRESS182 = (function () {
     }
     if (e.kind !== 'npc' || !CROWD_ID.test(String(e.id || ''))) return;
     const R = regionFor(mapId, e.id, e); if (!R || RIFT.has(R)) return;
-    const to = choose(R, e.sprite, keyOf(e, i), e.id);
+    const to = choose(R, e.sprite, keyOf(e, m), e.id);
     if (to && to !== e.sprite) e._d182 = { from: e.sprite, to };
   }
   function apply(m, all) {
@@ -409,7 +437,7 @@ const DRESS182 = (function () {
     const v = on(); let n = 0;
     for (let i = 0; i < m.entities.length; i++) {
       const e = m.entities[i]; if (!e) continue;
-      if (e._d182 === undefined) { if (!v) continue; dressOne(e, m.id, i); }
+      if (e._d182 === undefined) { if (!v) continue; dressOne(e, m); }
       else if (!all) continue;
       const d = e._d182; if (!d) continue;
       const want = v ? d.to : d.from;
@@ -437,7 +465,7 @@ const DRESS182 = (function () {
       stats.tail++;
       for (let i = W.n; i < a.length; i++) {       // (as apply: new people, the switch on)
         const e = a[i]; if (!e || e._d182 !== undefined) continue;
-        dressOne(e, m.id, i);
+        dressOne(e, m);
         const d = e._d182; if (!d) continue;
         if (e.sprite === d.from || e.sprite === d.to) { if (e.sprite !== d.to) { e.sprite = d.to; r++; } }
       }
@@ -488,7 +516,7 @@ const DRESS182 = (function () {
       };
     }
   }
-  const API = { TX, TEXTS, FLAG, on, L, POOL, KIND, REGIONS, CROWD_ID, NAME, regionOf, regionFor, lookFor, kitLook, choose, apply, stepPass, stats, NET, sync, ensure, paintAll, paintLook, paintGrafter, was };
+  const API = { TX, TEXTS, FLAG, on, L, POOL, KIND, REGIONS, CROWD_ID, NAME, regionOf, regionFor, lookFor, kitLook, choose, identity, apply, stepPass, stats, NET, sync, ensure, paintAll, paintLook, paintGrafter, was };
   try { wire(); } catch (e) { warnOnce('wire', e); }
   return API;
 })();

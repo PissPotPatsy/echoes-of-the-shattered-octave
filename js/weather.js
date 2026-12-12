@@ -246,7 +246,11 @@ const Weather = (() => {
     // lightning: one bright frame, then the world keeps its breath
     if (bolt > 0.01) { ctx.fillStyle = `rgba(226,232,255,${(0.34 * bolt).toFixed(3)})`; ctx.fillRect(0, 0, w, h); }
   }
-  return { STATES, CLIMATES, tick, advance, set: setPublic, roll, apply, drawOverlay, exposure, travelFactor, riskFactor, mask, label, save, load, climateOf, hold, get state() { return state; }, get left() { const m = M(); return m && !held && !pinned ? m.left() : left; }, get blend() { return blend; }, get wind() { return wind; }, get windDir() { const m = M(); return m && m.fx() && !held && !pinned ? m.windVec().ang : null; }, get pinned() { return pinned; }, get held() { return held; }, release() { pinned = false; held = false; blend = 1; pinUntil = -1; } };
+  // (Phase 191) with the model on, a sky neither held nor pinned is the clock's, as the getter says: the variable follows
+  // it only on the next tick, and a module that reads the sky as a map loads (roads86's rain day) read the last map's
+  // weather or the last day's. Same pattern as left (Phase 185).
+  const liveState = () => { const m = M(); if (!m || held || pinned) return state; try { const d = m.here().draw; return STATES[d] ? d : 'clear'; } catch (e) { return state; } };
+  return { STATES, CLIMATES, tick, advance, set: setPublic, roll, apply, drawOverlay, exposure, travelFactor, riskFactor, mask, label, save, load, climateOf, hold, get state() { return liveState(); }, get left() { const m = M(); return m && !held && !pinned ? m.left() : left; }, get blend() { return blend; }, get wind() { return wind; }, get windDir() { const m = M(); return m && m.fx() && !held && !pinned ? m.windVec().ang : null; }, get pinned() { return pinned; }, get held() { return held; }, release() { pinned = false; held = false; blend = 1; pinUntil = -1; } };
 })();
 window.Weather = Weather;
 function weatherLine() {
