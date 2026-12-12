@@ -160,6 +160,13 @@ Windows sit in the outside walls, as many and as fine as the people could pay fo
 
 The speed tool now measures six more places. Record: `story/Game Layer/Optimisation of 8 Dec 2026.md`.
 
+**The optimisation of 9 December 2026.** The places of 8 December were measured on the slowed machine: the Organum's road, square and Chapel at the midday office (124 seated), the Valley from the Combe and in the rain, the scriptorium, Cantabile's Lantern Yard and Long Mole, the Boar and Oakhaven at supper, and the burying ground. None of the new work is a large cost (the Organum at most 2% of the processor). Compared with Phase 173, the old places are no slower beyond the machine's own swing; the one new cost that shows is the crowds' change of clothes (about 1–3% of the world's step). The Organum's 18.6 ms reading was the clock under load: the same 1,628 pixels each frame, 0.1–0.6 ms at the median.
+- **Changed:** Oakhaven's placements and named routines no longer walk the town's 394 things thirteen times a step to change nothing. Their cost is down by 55–60% (for example 46 to 21 ms per 5 s on the Low preset). The game does exactly what it did before, checked against the old code over a whole day.
+- **Tried and undone:** sharing one walk grid among the lived-in rooms' walkers. It was exact, but it saved under a millisecond a walk.
+- **The speed tool:** each scene's hour now really is set (since 8 Dec a line had slipped into a comment), and it can measure the extras and the arrival itself.
+
+Record: `story/Game Layer/Optimisation of 9 Dec 2026.md`.
+
 **Rooms lived in (Phase 160, 8 December 2026).** Twenty-five rooms of the Reach before the Rite now have their own structure:
 - the ceiling is at the room's own height, held up by beams, joists or rafters (the Boar's "low black beams", the Greenhall's carved tie-beams and posts);
 - the hearths are stone from the floor to the ceiling, with a real fire, and the chimney outside stands on the roof over them;
