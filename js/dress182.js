@@ -422,13 +422,19 @@ const DRESS182 = (function () {
   const keyOf = (e, m) => strHash(identity(e, m));
   // The people with their own name whose clothes were the same at every load before Phase 191: they keep them (the owner,
   // 12 Dec: "keep everyone with a stable id in the clothes they wear now"). Measured against main at 11:00 and 19:45 at
-  // the Reach stage and at 11:00 in the Third Part, every place: these seven were the only ones the new key re-dressed.
-  // A look named here that is the person's own picture means: not re-dressed.
+  // the Reach stage and at 11:00 in the Third Part, every place: of the people with a name of their own, these seven were
+  // the only ones the new key re-dressed; and the festivals' and the Chapel's people, by their scenes. A look named here
+  // that is the person's own picture means: not re-dressed.
   const KEPT = {
     'cantabile_harbour|kit:p157_sheet:p157sheet#0': NAME('cant_boat'),     // the man with the broadsheet on the Lantern Yard
     'p31_bellyard|own:p31_sweeper#0': NAME('wg_coat5'), 'p31_bellyard|own:p31_jugs#0': NAME('wg_coat2'), 'p31_bellyard|own:p31_shutters#0': 'hollow',   // Bell Yard
     'p146_willows|p146:door:hollow': NAME('wg_coat3'), 'p146_willows|p146:basket:hollow': NAME('wg_apron1'),   // the Plaza's doorway, the woman with the basket
     'p146_cordon|p146c:pole:hollow': NAME('wg_apron2'),                      // the Hollow at the Cordon's pole
+    // the Last Sheaf's crew in the north field and the Eel-Run's trappers (js/festivals12.js), the Chapel's congregation
+    // (js/synod15.js): measured on main on two pages with different histories, the same both times
+    'oakhaven|p12f:crew0:townsman': NAME('oak_carter'), 'oakhaven|p12f:crew1:townswoman': 'townswoman', 'oakhaven|p12f:crew2:townsman': 'townsman', 'oakhaven|p12f:crew3:townswoman': NAME('oak_dyer'),
+    'oakhaven|p12f:trapper0:townsman': 'townsman', 'oakhaven|p12f:trapper1:townswoman': 'townswoman', 'oakhaven|p12f:trapper2:townsman': 'townsman',
+    'chapel|p15s:cong0:townsman': 'townsman', 'chapel|p15s:cong1:townswoman': 'townswoman', 'chapel|p15s:cong2:townsman': NAME('oak_old'), 'chapel|p15s:cong3:townswoman': NAME('oak_shawl2'), 'chapel|p15s:cong4:townsman': 'townsman', 'chapel|p15s:cong5:townswoman': 'townswoman',
   };
 
   // ---------------------------------------------------------------- the pass over a place's people

@@ -98,7 +98,15 @@ const compare = (A, B) => {
     const KEEP = { 'cantabile_harbour kit:p157_sheet:p157sheet#0': 'd182_cant_boat', 'p31_bellyard own:p31_sweeper#0': 'd182_wg_coat5', 'p31_bellyard own:p31_jugs#0': 'd182_wg_coat2', 'p31_bellyard own:p31_shutters#0': 'hollow', 'p146_willows p146:door:hollow': 'd182_wg_coat3', 'p146_willows p146:basket:hollow': 'd182_wg_apron1', 'p146_cordon p146c:pole:hollow': 'd182_wg_apron2' };
     const LK = await looks(A.page, [['cantabile_harbour', 2, 11], ['p31_bellyard', 2, 11], ['p146_willows', 2, 11], ['p146_cordon', 2, 11]]);
     const keptBad = Object.entries(KEEP).filter(([k, s]) => { const [map, id] = k.split(' '); const v = LK[map + '@11']; return !v || !v.row || v.row[id] !== s; }).map(([k, s]) => { const [map, id] = k.split(' '); const v = LK[map + '@11']; return k + '=' + (v && v.row ? v.row[id] : v) + ' (want ' + s + ')'; });
-    check(keptBad.length === 0, 'the seven people with their own name keep the clothes they wore before (' + keptBad.join(' | ') + ')');
+    check(keptBad.length === 0, 'the seven people with a name of their own keep the clothes they wore before (' + keptBad.join(' | ') + ')');
+
+    // the festivals' crew and the Chapel's congregation keep theirs too (measured on main, two pages, two histories)
+    const KEEP2 = { 'oakhaven@5 p12f:crew0:townsman': 'd182_oak_carter', 'oakhaven@5 p12f:crew1:townswoman': 'townswoman', 'oakhaven@5 p12f:crew2:townsman': 'townsman', 'oakhaven@5 p12f:crew3:townswoman': 'd182_oak_dyer',
+      'chapel@18 p15s:cong0:townsman': 'townsman', 'chapel@18 p15s:cong1:townswoman': 'townswoman', 'chapel@18 p15s:cong2:townsman': 'd182_oak_old', 'chapel@18 p15s:cong3:townswoman': 'd182_oak_shawl2', 'chapel@18 p15s:cong4:townsman': 'townsman', 'chapel@18 p15s:cong5:townswoman': 'townswoman' };
+    const LK2 = Object.assign(await looks(A.page, [['oakhaven', 5, 5]], "for (const k of Object.keys(G.flags)) if (/^p12f_|^p15s_/.test(k)) delete G.flags[k]; G.flags.p12f_q = 1;"),
+      await looks(A.page, [['chapel', 4, 18]], "for (const k of Object.keys(G.flags)) if (/^p12f_|^p15s_/.test(k)) delete G.flags[k]; G.flags.kaelen_met = true;"));
+    const kept2Bad = Object.entries(KEEP2).filter(([k, s]) => { const [sc, id] = k.split(' '); const v = LK2[sc]; return !v || !v.row || v.row[id] !== s; }).map(([k, s]) => { const [sc, id] = k.split(' '); const v = LK2[sc]; return k + '=' + (v && v.row ? v.row[id] : v) + ' (want ' + s + ')'; });
+    check(kept2Bad.length === 0, 'the Last Sheaf\'s crew and the Chapel\'s congregation keep the clothes they wore before (' + kept2Bad.join(' | ') + ')');
 
     // 1. two pages whose modules load differently, with another history before the scenes
     const B = await boot(browser, { block: ['festivals12', 'synod15'] });

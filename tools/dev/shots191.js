@@ -69,7 +69,7 @@ const want = (k) => !ONLY.length || ONLY.includes(k);
       SH.place(x, y, dir, pitch || 0); SH.clearMsgs(); SH.frame();
       const L = G.map._l160;
       const near = G.ents.filter((e) => e && e.kind === 'npc' && !e.hidden && Math.hypot(e.x - x, e.y - y) < 16).map((e) => (DRESS182.identity ? DRESS182.identity(e, G.map) : e.id) + '=' + e.sprite);
-      return { map: G.mapId, tod: +(G.tod * 24).toFixed(2), dress: GFX.dress182, r3d: R3D.active ? R3D.active() : null, near: near.join(' ') };
+      return { map: G.mapId, tod: +(G.tod * 24).toFixed(2), dress: GFX.dress182, r3d: R3D.active ? R3D.active() : null, near: near.join(' '), lamps: G.ents.filter((e) => e && e.id === 'p157_lamp').map((e) => e.sprite + '@' + e.x.toFixed(1) + ',' + e.y.toFixed(1) + (e.hidden ? 'H' : '')).join(' ') };
     }, [map, h, x, y, dir, pitch, wait, day, flags]);
     console.log(name, JSON.stringify(r));
     await settle3d(); await shot(name);
@@ -96,12 +96,17 @@ const want = (k) => !ONLY.length || ONLY.includes(k);
     console.log('PROBE', pr, r);
   }
   if (PROBE.length) { await browser.close(); return; }
+  // the second fresh load (PREFIX=load2) first goes elsewhere at other hours, so its page has another history behind it
+  if (PRE === 'load2') {
+    await ev(() => { for (const [map, day, h] of [['whispergrove', 1, 7], ['oakhaven', 1, 8], ['cantabile_harbour', 3, 22], ['oakhaven', 2, 21.2], ['chapel', 6, 12], ['p22_combe', 4, 17]]) { const m = G.maps[map]; G.day = day; SH.at(map, m.spawn.x, m.spawn.y, 0, h / 24); G.day = day; SH.step(20); } });
+    console.log('history: six places at other hours first');
+  }
   // the owner's four scenes (12 Dec): the Last Sheaf, the Synod, Oakhaven's lamplighting, Wethercombe
-  await view('sheaf', 'oakhaven', 10.8, 17.2, 25.6, -1.05, 0.03, 0, 2);                       // the Last Sheaf, day 2: bunting, the harvest table
-  await view('crew', 'oakhaven', 5.0, 57.0, 7.6, -0.75, 0.02, 0, 5, { p12f_q: 1 });           // the dead hour, day 5: Dunna's crew in the north field
-  await view('synod', 'chapel', 18, 5.4, 10.4, -Math.PI / 2, 0.04, 0, 4, { kaelen_met: true }); // a sermon in the Chapel, day 4
-  await view('lamps', 'oakhaven', 19.75, 25.0, 40.5, -1.75, 0.03, 0, 2);                     // the lamplighting, day 2
-  await view('square', 'oakhaven', 19.75, 33.2, 36.8, -0.42, 0.03, 0, 2);                     // the square at the lamplighting (Phase 182's view)
+  await view('sheaf', 'oakhaven', 10.8, 23.0, 27.5, -1.65, 0.03, 0, 2);                        // the Last Sheaf, day 2: bunting, the harvest table
+  await view('crew', 'oakhaven', 5.0, 57.2, 3.9, 0.0, 0.02, 0, 5, { p12f_q: 1 });             // the dead hour, day 5: Dunna's crew in the north field
+  await view('synod', 'chapel', 18, 6.5, 3.7, Math.PI / 2, 0.04, 0, 4, { kaelen_met: true });  // a sermon in the Chapel, day 4: the congregation from the front
+  await view('lamps', 'oakhaven', 19.75, 52.6, 52.9, -0.93, 0.03, 0, 2);                      // the lamplighting, day 2: a lamplighter on his round
+  await view('square', 'oakhaven', 19.75, 26.5, 26.5, -1.75, 0.03, 0, 2);                     // the square at the lamplighting
   await view('combe', 'p22_combe', 11, 39.6, 29.0, 0.0, 0.02, 0, 2);                          // Wethercombe (Phase 182's view)
   await browser.close();
 })();
