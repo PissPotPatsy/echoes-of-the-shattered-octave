@@ -975,11 +975,13 @@ const SYNC19 = (function () {
   // presentation modules from the same seeds on both sides)
   // the same thing: a person is who they are (their picture changes as they sit, lean and walk, on each page's own clock:
   // lived160's seated frames), anything else is its picture
-  function sameThing(d, t) {
-    if (d[0] !== 3) return d[1] === t[8];
-    const a = String(d[1]), b = String(t[8]);
+  function sameDesc(d, k, name) {
+    if (d[0] !== k) return false;
+    if (k !== 3) return d[1] === name;
+    const a = String(d[1]), b = String(name);
     return a.slice(0, a.indexOf('|')) === b.slice(0, b.indexOf('|'));
   }
+  const sameThing = (d, t) => sameDesc(d, t[7], t[8]);
   function claimLocal(t) {
     const x = t[1] / 32, y = t[2] / 32;
     let near = null, nd = B.CLAIM_NEAR * B.CLAIM_NEAR;
@@ -1001,13 +1003,17 @@ const SYNC19 = (function () {
   // sways about its own anchor on each page's own clock (the moored Kestrel on her rope is never in quite the same place
   // on two screens), the same thing when there is exactly one of it on each side
   function twinOf(e, d) {
-    let only = null, n = 0;
+    let only = null, n = 0, near = null, nd = B.CLAIM_NEAR * B.CLAIM_NEAR;
     for (const [sid, q] of C.ents) {
       if (!q._mirror19 || q._sid19 !== sid) continue;
-      const dq = descOf(q); if (!dq || dq[0] !== d[0] || dq[1] !== d[1]) continue;
+      const dq = descOf(q); if (!dq || !sameDesc(d, dq[0], dq[1])) continue;
       if (Math.abs(q.x - e.x) < 0.3 && Math.abs(q.y - e.y) < 0.3) return q;
+      // (Phase 192) a person or a moving thing this page put down after the census came: the same one (a person by who
+      // they are, whatever picture of them is up) close by. lived160's sitters sit down on each page's own first tick.
+      if (e.transient) { const d2 = (q.x - e.x) * (q.x - e.x) + (q.y - e.y) * (q.y - e.y); if (d2 < nd) { nd = d2; near = q; } }
       only = q; n++;
     }
+    if (near) return near;
     if (n !== 1 || d[0] !== 2 || !e.transient || e.solid) return null;
     for (const o of G.map.entities) {
       if (o === e || o._mirror19 || (o._sid19 != null && C.ents.get(o._sid19) === o)) continue;
@@ -1031,11 +1037,11 @@ const SYNC19 = (function () {
   }
   function removeEnt(sid) {
     const e = C.ents.get(sid); if (!e) return;
-    // one of this page's own things (built by its own map entry and claimed by the host's census): it is let go, not thrown
-    // away. While the census is still going over, a snapshot cut short can lack it for a moment and the next one has it
-    // again; thrown away, the next could only bring a bare stand-in (Oakhaven's graves lost their words, Phase 192). If
-    // the host really has it no more, the sweep takes it once the census is whole.
-    if (sid >= (G.map.baseCount || 0) && !e._mirror19) { e._sid19 = null; e._sbuf = null; C.ents.delete(sid); C.moving.delete(e); return; }
+    // one of this page's own things (built by its own map entry and claimed by the host's census), while the census is
+    // still going over: it is let go (hidden), not thrown away. A snapshot cut short can lack it for a moment and the next
+    // one has it again; thrown away, the next could only bring a bare stand-in (Oakhaven's graves lost their words, Phase
+    // 192). If the host really has it no more, the sweep takes it once the census is whole; after that a removal is real.
+    if (sid >= (G.map.baseCount || 0) && !e._mirror19 && !C.whole) { e._sid19 = null; e._sbuf = null; e.hidden = true; C.ents.delete(sid); C.moving.delete(e); return; }
     if (sid >= (G.map.baseCount || 0)) { const i = G.map.entities.indexOf(e); if (i >= 0) G.map.entities.splice(i, 1); C.ents.delete(sid); }
     else { e.hidden = true; e.solid = false; }
     C.moving.delete(e);
@@ -1068,7 +1074,12 @@ const SYNC19 = (function () {
     for (const k of Array.from(C.applied.keys())) if (!next.has(k)) { if (k >= 0) removeEnt(k); C.applied.delete(k); }
     try { reclaimLocals(); } catch (e) { console.warn('sync19: reclaim', e); }
     C.lastQ = p.q; C.lastSnapAt = t0;
-    if (p.c === 1) C.whole = true;
+    // the census is whole here with this snapshot: what this page's own modules put down that the host's census did not
+    // claim goes NOW, not on a later frame. The host counts the guest's copy as whole when it sees this snapshot
+    // acknowledged, and a guest that has just built the world draws few frames: swept every twelve frames, its leftovers
+    // (its own chimneys where its own firesmoke put them, a traveller on its own clock) were still there then (Phase 192:
+    // the guest 5 over the host, 410 to 405, one run in four)
+    if (p.c === 1 && !C.whole) { C.whole = true; try { sweep(); } catch (e) { console.warn('sync19: sweep', e); } }
     // the host's figure
     if (Array.isArray(p.h) && p.h.length === 7 && p.h.every(isInt)) sample(C.hostBuf, p.t, { x: p.h[0] / 32, y: p.h[1] / 32, feet: p.h[2] / 32, dir: byteDir(p.h[3]), act: clampN(p.h[4], 0, 9), ap: clampN(p.h[5], 0, 15) / 15, spd: p.h[6] / 10 });
     if (isInt(p.tod) && p.tod >= 0 && p.tod < 10000) G.tod = p.tod / 10000;
@@ -1125,7 +1136,17 @@ const SYNC19 = (function () {
     const wire = [++C.seq, Math.round(clampN(fwd, -1, 1) * 100), Math.round(clampN(str, -1, 1) * 100), (run ? 1 : 0) | (block ? 2 : 0), dirQ, Math.round(clampN(c.pitch, -40, 40)), pose.act, pose.ap];
     return { wire, inp: decodeInput(wire) };
   }
+  // the host's things that this page shows by one of its own (claimed) and that a module of this page has since taken away
+  // (smalllife clears its crows when the look changes, lived160 undresses a room, a sitter gets up and goes): forgotten,
+  // so the next snapshot shows them again by another of this page's own or by a stand-in. Without this the host's thing
+  // was gone from the guest for good: the host sends a row again only when it changes (Phase 192: the guest one crow
+  // short of the host after a change of preset)
+  function recheck() {
+    const here = new Set(G.map.entities);
+    for (const [sid, e] of C.ents) if (!here.has(e)) { C.ents.delete(sid); C.applied.delete(sid); C.moving.delete(e); if (e._sid19 === sid) e._sid19 = null; }
+  }
   function sweep() {
+    recheck();
     const es = G.map.entities;
     for (let i = es.length - 1; i >= 0; i--) {
       const e = es[i]; if (e._sid19 != null || e._fx19) continue;
