@@ -1105,6 +1105,7 @@ const Engine = (() => {
 
   function setFlicker(v) { lightFlicker = v; }
   function setTime(t) { animT = t; }
+  function getTime() { return animT; }   // (Phase 185) the animation clock, for overlays drawn outside the engine (js/weather.js)
 
   // depth of what was drawn at a screen pixel on the last relief frame (1e9 = sky/air)
   // depth and material at a logical (320x150) pixel of the last frame
@@ -1129,7 +1130,7 @@ const Engine = (() => {
   function farInfo() { return { far, kEff: farK, fogDist, baseFog: farBase, haze: farHaze, lodDist: far ? Math.sqrt(farLod2) : null, mixFrom: far ? farA0 : null, mixTo: far ? farA1 : null, lightLimit: far ? farLightLim : null, indoorCap: INDOOR_CAP, farFrom: FAR_FROM, fogK }; }
   // the coloured light the given entities cast on a world point (walls shadow it)
   function lightAt(entities, wx, wy) { if (!map) return [0, 0, 0]; gatherLights(entities, {}); return sampleLight(wx, wy); }
-  return { canvas, ctx, cam, textures, sprites, images, loadAll, render, setMap, scanRelief, setWeather, pick, pickWall, setFlicker, setTime, depthAt, materialAt, rgb, VW, VH, VIEW_H,
+  return { canvas, ctx, cam, textures, sprites, images, loadAll, render, setMap, scanRelief, setWeather, pick, pickWall, setFlicker, setTime, getTime, depthAt, materialAt, rgb, VW, VH, VIEW_H,
     setScale, getScale, farInfo, lightAt, addSkyHook, addPostHook, addTexture, addSprite, setEmissive, setDetail, setLook, MAT,
     setRenderOverride, sampleLight, FOV, SURF_BIAS };
 })();

@@ -173,7 +173,7 @@ const Weather = (() => {
   function drawOverlay() {
     if (!G.map || !G.map.outdoor) return;
     const ctx = Engine.ctx; if (!ctx) return;
-    const w = Engine.VW || 320, h = Engine.VIEW_H || 150, now = performance.now() / 1000, b = blend, f = fx(state);
+    const w = Engine.VW || 320, h = Engine.VIEW_H || 150, now = typeof Engine.getTime === 'function' ? Engine.getTime() : performance.now() / 1000, b = blend, f = fx(state);
     const horizon = (h >> 1) + (Engine.cam.pitch | 0) + (Engine.cam.bob | 0);
     if (state === 'clear' || b <= 0.02) return;
     // haze: a flat wash that thickens toward the horizon, the way air does
