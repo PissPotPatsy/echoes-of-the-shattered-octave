@@ -407,20 +407,39 @@ const ROOMS162 = (function () {
       }
       return;
     }
-    if (w.broken) {   // struck: no glass, the frame twisted, a few shards left in the lead, the mullion bent
-      M.quad(at(-hw, 0.006, z0), at(hw, 0.006, z0), at(hw, 0.006, z1), at(-hw, 0.006, z1), n, [0.78, 0.86, 0.98], 0, [[0, 0], [w.w, 0], [w.w, w.h], [0, w.h]]);   // the opening: the day beyond, where the glass was
-      const sd = (seed * 7 + 3) % 2 ? 1 : -1, B2 = (s0, s1, o0, o1, za, zb, col) => { const p = at(s0, o0, za), q = at(s1, o1, zb); M.box(Math.min(p[0], q[0]), Math.min(p[1], q[1]), za, Math.max(p[0], q[0]), Math.max(p[1], q[1]), zb, col, 0); };
-      const deep2 = 0.045, hh = z1 - z0;
+    if (w.broken) {   // struck: the opening mostly empty (the yard and the sky beyond), the leading torn and bent, big jagged shards left round the frame pointing in,
+      // one mullion snapped and leaning from the sill to the floor, glass on the sill and below (the room's own scatter). Every piece is fixed to the frame or rests.
+      const sd = (seed * 7 + 3) % 2 ? 1 : -1, hh = z1 - z0, deep2 = 0.045, hs = (k) => hash(seed, k, 21);
+      const B2 = (s0, s1, o0, o1, za, zb, col) => { const p = at(s0, o0, za), q = at(s1, o1, zb); M.box(Math.min(p[0], q[0]), Math.min(p[1], q[1]), za, Math.max(p[0], q[0]), Math.max(p[1], q[1]), zb, col, 0); };
+      // what shows through: the sky, and the yard's dark ground along the bottom (no pane, no sheen)
+      const zg = z0 + 0.1;
+      M.quad(at(-hw, 0.004, zg), at(hw, 0.004, zg), at(hw, 0.004, z1), at(-hw, 0.004, z1), n, [0.26, 0.38, 0.56], 0, [[0, 0], [1, 0], [1, 1], [0, 1]]);
+      M.quad(at(-hw, 0.004, z0), at(hw, 0.004, z0), at(hw, 0.004, zg), at(-hw, 0.004, zg), n, [0.16, 0.18, 0.12], 0, [[0, 0], [1, 0], [1, 1], [0, 1]]);
       B2(sd * hw, sd * (hw + 0.05), 0, deep2, z0 - 0.02, z1 + 0.03, frame);                       // the sound jamb
       B2(-sd * hw, -sd * (hw + 0.05), 0, deep2, z0 - 0.02, z0 + hh * 0.55, frame);                  // the other, snapped halfway
-      B2(-sd * (hw + 0.02), -sd * (hw - 0.06), 0.02, deep2 + 0.06, z0 + hh * 0.55, z0 + hh * 0.68, mul(frame, 1.15));   // its splintered end, kicked inward
-      B2(-hw - 0.05, sd * hw * 0.2, 0, deep2, z1, z1 + 0.05, frame);                                // the head, torn off at the middle
+      B2(-hw - 0.05, hw + 0.05, 0, deep2, z1, z1 + 0.05, frame);                                  // the head
       B2(-hw - 0.07, hw + 0.07, 0, deep2 + 0.06, z0 - 0.045, z0 - 0.005, mul(frame, 1.1));         // the sill
-      const mp = at(0, 0.03, z0), mq = at(sd * hw * 0.35, 0.09, z0 + hh * 0.5); M.box(Math.min(mp[0], mq[0]) - 0.0125, Math.min(mp[1], mq[1]) - 0.0125, z0, Math.max(mp[0], mq[0]) + 0.0125, Math.max(mp[1], mq[1]) + 0.0125, z0 + hh * 0.5, frame, 0);   // the mullion, bent
-      for (let k = 0; k < 4; k++) {   // shards still in the lead: little triangles standing at the jamb and the sill
-        const a = (k % 2 ? -1 : 1) * (hw - 0.02 - 0.03 * k), zs = k < 2 ? z0 + 0.01 : z0 + hh * 0.3 * (1 + k % 2), sz = 0.05 + 0.04 * hash(seed, k, 21);
-        M.quad(at(a, 0.007, zs), at(a + sz * (k % 2 ? 1 : -1), 0.007, zs), at(a, 0.007, zs + sz * 1.6), at(a, 0.007, zs), n, w.tint, w.mat, [[0, 0], [1, 0], [0.5, 1], [0, 0]]);
-      }
+      const lead = [0.24, 0.25, 0.27], bam = (p0, p1, th) => beam3(M, p0, p1, th, th, lead, 4);
+      // the leading, torn and bent: a strip hangs from the head and kinks; another stands from the sill and bends over; a loop torn off the sound jamb
+      { const h0 = at(-sd * hw * 0.35, 0.012, z1), h1 = at(-sd * hw * 0.35 + 0.02, 0.03, z1 - hh * 0.3), h2 = at(-sd * hw * 0.35 + sd * 0.16, 0.05, z1 - hh * 0.42); bam(h0, h1, 0.014); bam(h1, h2, 0.012); }
+      { const s0 = at(sd * hw * 0.3, 0.012, z0), s1 = at(sd * hw * 0.3 - sd * 0.02, 0.025, z0 + hh * 0.3), s2 = at(sd * hw * 0.3 - sd * 0.14, 0.05, z0 + hh * 0.36); bam(s0, s1, 0.014); bam(s1, s2, 0.012); }
+      { const j0 = at(sd * (hw - 0.02), 0.012, z0 + hh * 0.6), j1 = at(sd * (hw - 0.12), 0.03, z0 + hh * 0.56), j2 = at(sd * (hw - 0.2), 0.05, z0 + hh * 0.46); bam(j0, j1, 0.012); bam(j1, j2, 0.012); }
+      // the mullion: a stub up from the sill, a short stub down from the head with a splintered end, and the snapped length leaning from the floor to the sill
+      B2(-0.0125, 0.0125, 0, 0.02, z0, z0 + hh * 0.18, frame);
+      B2(-0.0125, 0.0125, 0, 0.02, z1 - hh * 0.12, z1, frame);
+      { const top = at(0.2 * sd, 0.07, z0), foot = at(0.5 * sd, 0.52, 0.012); beam3(M, top, foot, 0.028, 0.028, frame, 0); const sp = at(0.5 * sd + 0.02, 0.55, 0.014); beam3(M, foot, sp, 0.034, 0.034, mul(frame, 1.5), 0); }
+      // big jagged shards of glass left in the lead, pointing in: each a triangle fixed along a stretch of the frame
+      const tri = (a0, z0_, a1, z1_, ta, tz) => M.quad(at(a0, 0.008, z0_), at(a1, 0.008, z1_), at(ta, 0.008, tz), at(a0, 0.008, z0_), n, w.tint, w.mat, [[0, 0], [1, 0], [0.5, 1], [0, 0]]);
+      const hwi = hw - 0.01;
+      // up the sound jamb (side sd): two, from low and from the middle
+      tri(sd * hwi, z0 + 0.03, sd * hwi, z0 + 0.03 + 0.2 + 0.06 * hs(1), sd * (hwi - 0.07 - 0.05 * hs(2)), z0 + 0.12 + 0.08 * hs(3));
+      tri(sd * hwi, z0 + hh * 0.55, sd * hwi, z0 + hh * 0.55 + 0.18 + 0.06 * hs(4), sd * (hwi - 0.06 - 0.06 * hs(5)), z0 + hh * 0.6 + 0.08 * hs(6));
+      // the snapped jamb's lower stretch: one
+      tri(-sd * hwi, z0 + 0.04, -sd * hwi, z0 + 0.04 + 0.16 + 0.06 * hs(7), -sd * (hwi - 0.07 - 0.04 * hs(8)), z0 + 0.1);
+      // hanging from the head: three, of different lengths, tips down and a little aside
+      for (let k = 0; k < 3; k++) { const c = (-0.7 + 0.7 * k + 0.2 * hs(10 + k)) * hwi, bl = 0.05 + 0.05 * hs(13 + k), len = 0.1 + 0.14 * hs(16 + k); tri(c - bl, z1, c + bl, z1, c + (hs(19 + k) - 0.5) * 0.16, z1 - len); }
+      // standing on the sill: two, tips up
+      for (let k = 0; k < 2; k++) { const c = (-0.45 + 0.9 * k + 0.2 * (hs(22 + k) - 0.5)) * hwi, bl = 0.05 + 0.05 * hs(25 + k), len = 0.09 + 0.1 * hs(27 + k); tri(c - bl, z0, c + bl, z0, c + (hs(29 + k) - 0.5) * 0.12, z0 + len); }
       return;
     }
     if (w.black) M.quad(at(-hw, 0.006, z0), at(hw, 0.006, z0), at(hw, 0.006, z1), at(-hw, 0.006, z1), n, w.lead ? [0.3, 0.31, 0.34] : [0.035, 0.034, 0.04], w.lead ? 4 : 2, [[0, 0], [w.w, 0], [w.w, w.h], [0, w.h]]);   // painted black: nothing comes through

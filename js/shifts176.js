@@ -300,13 +300,20 @@ const SHIFTS176 = (function () {
     if (!T.length) return;
     const live = cordonOn(), b = barrierIdx();
     for (const e of T) {
-      if (!e._s176o) e._s176o = { x: e.x, y: e.y, facing: e.facing, hidden: !!e.hidden, solid: e.solid };
+      if (!e._s176o) e._s176o = { x: e.x, y: e.y, facing: e.facing, hidden: !!e.hidden, solid: e.solid, label: e.label };
       const o = e._s176o;
-      if (!live) { e.x = o.x; e.y = o.y; e.facing = o.facing; e.hidden = o.hidden; e.solid = o.solid; continue; }
+      if (!live) { e.x = o.x; e.y = o.y; e.facing = o.facing; e.hidden = o.hidden; e.solid = o.solid; e.label = o.label; continue; }
+      // (the look-labels with the watches: Phase 146d's have one at the brazier and one on a crate; Phase 187)
+      e.label = LABEL[e.trooper] ? LABEL[e.trooper]() : o.label;
       if (e.trooper === b) { e.x = BARRIER[0]; e.y = BARRIER[1]; e.facing = BARRIER[2]; e.hidden = false; e.solid = o.solid; }
       else { e.hidden = true; e.solid = false; }
     }
+    for (const e of m.entities) if (e && e.use === 'p146_brazier') {
+      if (e._s176lab === undefined) e._s176lab = e.label;
+      e.label = live ? TX.brazier : e._s176lab;
+    }
   }
+  const LABEL = { 1: () => TX.trooperTwo, 2: () => TX.trooperThree };
   if (R2 && R2.HANDS) R2.HANDS.push((m, out, F) => {
     if (m.id !== HUT || !cordonOn()) return;
     // the two who are off sleep on their cots: the hut's own cot, and a second against the south wall
@@ -314,12 +321,33 @@ const SHIFTS176 = (function () {
     out.push({ t: 'bed', x: 3.15, y: 4.45, ax: 0, side: -1, sleeper: true, cot: true, cot176: true, label: TX.cot176 });
   });
 
-  // the Lead Cup's bar goes in with the room's structure, before it is dressed
-  if (L6.HOOKS) {
-    const prev = L6.HOOKS.structure;
-    L6.HOOKS.structure = function (m, R) {
-      if (prev) prev.apply(this, arguments);
-      try { if (on() && m && m.id === 'p114_taverns') barOf(m, POSTS.p114_taverns[1]); } catch (e) { warnOnce('structure', e); }
+  // the Lead Cup's bar goes in before the room is dressed, so that js/lived160.js makes its tables 3D with the rest. Its
+  // tables are transient (never saved), and the first map change strips the transient things of every other map
+  // (js/anim.js), so they are put back before each load of the room (the loadMap seam below), not once at its build
+  // (Phase 187: lived160 shapes a room's structure once, and the bar came back only after the room was dressed, flat).
+  const LEADCUP = 'p114_taverns';
+  function barBefore(id) { if (on() && id === LEADCUP && hasG() && G.maps && G.maps[id]) barOf(G.maps[id], POSTS[LEADCUP][1]); }
+
+  // a save keeps the keepers and troopers as they are by day: who is off the rota (hidden here, with its own state kept in
+  // _s176off or _s176o) is saved as it was before this module moved it, as js/rooms178.js does for Tobit. Otherwise the
+  // load has them hidden or at the barrier with no record of it, and nobody ever puts them back (Phase 187).
+  if (typeof snapshotGame === 'function') {
+    const _snap = snapshotGame;
+    snapshotGame = function () {
+      const back = [];
+      try {
+        if (hasG() && G.maps) for (const id in G.maps) {
+          const m = G.maps[id]; if (!m || !(POSTS[id] || id === ROAD)) continue;
+          for (const e of m.entities) {
+            if (!e) continue;
+            const o = e._s176off || e._s176o; if (!o) continue;
+            back.push([e, e.x, e.y, e.hidden, e.solid]);
+            if (e._s176o) { e.x = o.x; e.y = o.y; }
+            e.hidden = o.hidden; e.solid = o.solid;
+          }
+        }
+      } catch (x) { /* as it is */ }
+      try { return _snap.apply(this, arguments); } finally { for (const [e, x, y, hd, sd] of back) { e.x = x; e.y = y; e.hidden = hd; e.solid = sd; } }
     };
   }
 
@@ -463,9 +491,13 @@ const SHIFTS176 = (function () {
     register();
     if (typeof loadMap === 'function') {
       const _l = loadMap;
-      loadMap = function () {
+      loadMap = function (id) {
+        try { barBefore(id); } catch (e) { warnOnce('bar', e); }
         const r = _l.apply(this, arguments);
         try { if (hasG() && G.map) { register(); applyRolesOnce(); syncKeepers(G.map); if (G.mapId === ROAD) syncRoad(G.map); syncSleepers(G.map); clock = 0; } } catch (e) { warnOnce('load', e); }
+        // (loaded again from inside the room, js/anim.js took the bar away with this map's other transient things after it
+        // was put back: the room is dressed again with it)
+        try { if (hasG() && G.mapId === LEADCUP && G.map._l160 && L6.on() && G.map.entities.some((e) => e && e._s176bar !== undefined && !L6.PIECE.get(e))) L6.refresh(); } catch (e) { warnOnce('bar dress', e); }
         return r;
       };
     }

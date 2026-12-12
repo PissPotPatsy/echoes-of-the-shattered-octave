@@ -1,15 +1,20 @@
 // ============================================================
-//  rooms178 — Phase 178: the Scriptorium of the Silent Veil, roofless; and Tobit Dree's house at Stillwater.
+//  rooms178 — Phase 178: the Scriptorium of the Silent Veil, its roof rotten and holed; and Tobit Dree's house at Stillwater.
 //
 //  1. THE SCRIPTORIUM (lib_scriptorium, js/libraries26.js; the Veil-house, the Mausoleum of Chords).
-//     CANON (Book One, full manuscript):
+//     CANON (Book One, as the owner ruled 8 Dec 2026: Book Four over Book One's old "no roof" line):
 //       4135 / 5678  Sable remembers it: "Cold stone, tallow, wet wool, and vinegar ... Fourteen desks. Mine was by the
 //                    second window." (She remembers the House as it was. The player is told none of it by the room.)
-//       5680         "the Veil-house itself stood with no roof on it and eleven hundred years of records rotting in its cellars"
-//       6000         "an eleven-hundred-year-old Veil-house rotting in the trees behind them"
-//     The owner chose (8 Dec 2026): roofless, with fourteen desks. So: the room is open to the sky (the engine's open-map
-//     lighting, sky and weather: the map is made outdoor while this phase is on, its walls kept at 1.5 and no ceiling
-//     drawn); broken rafters, a few beams still across, slates and plaster on the floor, leaves, moss and wet in the corners;
+//       Book One now: the keel "took the ridge of a long black building in the trees and went through its rotten roof at the east
+//                    end, slates and beams going down under her, before she sank clear of it"; she settled in the willows
+//                    "four hundred yards from the hole she had made"; ch. 22: the Veil-house "stood with the Kestrel's wound torn
+//                    through its roof"; 6000: "an eleven-hundred-year-old Veil-house rotting in the trees behind them".
+//       Book Four (winter): "roofless now"; "The roof was gone." (a later state, not drawn here)
+//     So in Harvestmonth 419 the roof STANDS, rotten and sagging, a few slates gone, and is broken through along the crash line
+//     (a ragged gash, the Kestrel's wound); the rest of the roof is the old one over fourteen desks. The room is part open to the
+//     sky through that gash only (the engine's open-map lighting, sky and weather: the map is made outdoor while this phase is on,
+//     its walls kept at 1.5 and no ceiling drawn); broken rafters, a few beams still across, slates and plaster on the floor,
+//     leaves, moss and wet in the corners;
 //     fourteen sloped desks in two rows by the windows (seven a row), damp, with what scribes leave behind (inkhorns, a
 //     ledger swollen with damp, a stool on its side); the books (Phase 26's) kept under oiled canvas nailed over the shelves.
 //     Sable's desk "by the second window" is marked by its place alone: the stool at it is the one still square to the desk.
@@ -165,7 +170,7 @@ const ROOMS178 = (function () {
   }
 
   // ---- the pieces
-  const WET = { wood: [0.27, 0.2, 0.14], lid: [0.31, 0.235, 0.16], stain: [0.15, 0.14, 0.11], horn: [0.22, 0.15, 0.09], ink: [0.04, 0.04, 0.05], pulp: [0.62, 0.6, 0.5], slate: [0.3, 0.32, 0.35], slateN: [0.2, 0.22, 0.25], boards: [0.27, 0.21, 0.15], plaster: [0.55, 0.53, 0.47], rafter: [0.2, 0.165, 0.13], bleach: [0.82, 0.72, 0.52], canvas: [0.33, 0.3, 0.2], tar: [0.07, 0.06, 0.05], ash: [0.5, 0.49, 0.47] };
+  const WET = { wood: [0.27, 0.2, 0.14], lid: [0.31, 0.235, 0.16], stain: [0.15, 0.14, 0.11], horn: [0.22, 0.15, 0.09], ink: [0.04, 0.04, 0.05], pulp: [0.62, 0.6, 0.5], slate: [0.3, 0.32, 0.35], slateN: [0.2, 0.22, 0.25], boards: [0.27, 0.21, 0.15], plaster: [0.55, 0.53, 0.47], rafter: [0.2, 0.165, 0.13], bleach: [0.82, 0.72, 0.52], canvas: [0.5, 0.45, 0.31], tar: [0.07, 0.06, 0.05], ash: [0.5, 0.49, 0.47] };
   const LEAF = [[0.72, 0.4, 0.12], [0.6, 0.24, 0.1], [0.78, 0.6, 0.18], [0.5, 0.3, 0.1]];   // (fresh autumn leaves, not mould)
 
   // a scribe's sloped desk: the lid rises away from the writer (the high edge to the north, to the windows)
@@ -739,11 +744,11 @@ const ROOMS178 = (function () {
       const wd = r.k % 2 ? 0.09 : 0.11, F = [r.a, bf[s], zf];
       if (lowOk(r, s)) {
         if (whole(r, s)) R('rafter', F, [r.a, bm, zr], wd, RD, col(r.k, s), 'j', 'j');
-        else { const t = [r.a, bAt(s, r.tL[s]), zAt(r.tL[s])]; R('rafter', F, t, wd, RD, col(r.k, s), 'j', 'b'); splinter(t[0], t[1], t[2], slopeDir(s)); if (hash(r.k, 33 + s, seed) < 0.5) tips.push({ t, s, k: r.k }); }
+        else { const t = [r.a, bAt(s, r.tL[s]), zAt(r.tL[s])]; R('rafter', F, t, wd, RD, col(r.k, s), 'j', 'b'); splinter(t[0], t[1], t[2], slopeDir(s)); if (hash(r.k, 33 + s, seed) < 0.5) tips.push({ t, s, k: r.k, a: r.a, wd, tt: r.tL[s], low: true }); }
       }
       if (r.tT[s] != null) {   // the top piece: still fixed to the ridge, its lower end split off
         const t = [r.a, bAt(s, r.tT[s]), zAt(r.tT[s])], d = slopeDir(s); R('rafter', t, [r.a, bm, zr], wd, RD, col(r.k, s + 5), 'b', 'j'); splinter(t[0], t[1], t[2], [0, -d[1], -d[2]]);
-        if (hash(r.k, 36 + s, seed) < 0.5) tips.push({ t, s, k: r.k });
+        if (hash(r.k, 36 + s, seed) < 0.5) tips.push({ t, s, k: r.k, a: r.a, wd, tt: r.tT[s], low: false });
       }
     }
     // tie-beams across, on the plates, at the principal rafters: whole where both feet stand, a stump from each plate that is left in the breach
@@ -797,13 +802,22 @@ const ROOMS178 = (function () {
       M.quad(q(xa, t0, 0.016), q(xb, t0, 0.016), q(xb, t1, 0.016), q(xa, t1, 0.016), n, band === 2 ? WET.slate : mul(WET.slate, 0.9), 6, [[0, 0], [0.8, 0], [0.8, 1], [0, 1]]);
       rec({ kind: 'cover', s, sp, a0: xa, a1: xb, quad: [q(xa, t0, 0), q(xb, t0, 0), q(xb, t1, 0), q(xa, t1, 0)], roof: true });
     }
-    // canvas and tarred line from the airship's hull, caught on the broken rafter ends: a torn skirt hanging and a line trailing
-    tips.slice(0, 9).forEach(({ t, s }, i) => {
-      const [x, y, z] = P(t[0], t[1], t[2]), Ln = 0.45 + 0.5 * hash(i, 1, seed), wd = 0.2 + 0.2 * hash(i, 2, seed), dy = s ? 0.1 : -0.1;
-      rec({ kind: 'hang', top: [x, y, z], roof: true });
-      M.quad([x - wd, y, z], [x + wd, y, z], [x + wd * 0.6, y + dy, z - Ln], [x - wd * 0.9, y + dy * 1.3, z - Ln * 0.8], [0, s ? -1 : 1, 0], i % 3 ? WET.canvas : mul(WET.canvas, 0.8), 1, [[0, 0], [2, 0], [2, 2], [0, 2]]);
-      M.quad([x - wd, y, z], [x - wd * 0.9, y + dy * 1.3, z - Ln * 0.8], [x + wd * 0.6, y + dy, z - Ln], [x + wd, y, z], [0, s ? 1 : -1, 0], mul(WET.canvas, 0.6), 1, [[0, 0], [1, 0], [1, 1], [0, 1]]);
-      if (i % 2 === 0) M.box(x + wd * 0.3 - 0.008, y + dy * 0.5 - 0.008, z - Ln - 0.5, x + wd * 0.3 + 0.008, y + dy * 0.5 + 0.008, z - Ln * 0.6, WET.tar, 1);
+    // canvas from the airship's hull, caught on the broken rafters: a torn skirt tacked along the side of the rafter (its top edge lies on the member) and
+    // hanging from it down and a little outward in ragged fingers of different lengths. Nothing hangs from a point: each finger is fixed along an edge.
+    tips.slice(0, 9).forEach(({ a, wd, tt, low, s }, i) => {
+      const side = (i % 2 ? 1 : -1), xe = a + side * (wd / 2 + 0.004), dirT = low ? -1 : 1, nF = 3, avail = low ? tt - 0.03 : 0.97 - tt, seg = Math.min(0.07 + 0.03 * hash(i, 1, seed), (avail - 0.05) / nF);
+      if (seg < 0.02) return;   // a stub too short to hang a skirt from
+      const at = (u) => { const t = tt + dirT * (0.05 + u * seg); return P(xe, bAt(s, t), zAt(t)); };
+      const baseLen = 0.28 + 0.3 * hash(i, 2, seed);
+      for (let f = 0; f < nF; f++) {
+        const A = at(f), B = at(f + 1), len0 = baseLen * (0.55 + 0.8 * hash(i * 3 + f, 3, seed)), len1 = baseLen * (0.55 + 0.8 * hash(i * 3 + f + 1, 3, seed));
+        const out = side * (0.1 + 0.08 * hash(i, f + 4, seed));
+        const A2 = [A[0] + out, A[1], A[2] - len0], B2 = [B[0] + out * 1.2, B[1], B[2] - len1];
+        const c = i % 3 ? WET.canvas : mul(WET.canvas, 0.85), nrm = [side, 0, 0.3];
+        M.quad(A, B, B2, A2, nrm, c, 1, [[0, 0], [1, 0], [1, 2], [0, 2]]);
+        M.quad(A, A2, B2, B, [-side, 0, -0.3], mul(WET.canvas, 0.6), 1, [[0, 0], [0, 1], [1, 1], [1, 0]]);
+        rec({ kind: 'sheet', edge: [A, B], roof: true });
+      }
     });
     // the shade of the roof that is left, for the sun: a height over each cell it covers (js/light21.js)
     const sh = new Float32Array(m.w * m.h);

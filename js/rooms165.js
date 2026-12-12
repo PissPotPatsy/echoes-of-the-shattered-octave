@@ -43,8 +43,14 @@ const ROOMS165 = (function () {
     cooper_house: { means: 'modest', handy: true, why: 'a two-storey house on Cooper\'s Row, Oakhaven: joists overhead; its keeper makes things' },
     p13h_tarrow: { means: 'poor', why: 'a reed-cutter\'s family, two years gone: "nobody has answered it for two years" (Phase 13h)' },
     wickhouse: { means: 'modest', why: 'a Whisper-Grove house, a floor over; "A cold hearth"' },
-    // (Phase 166: the book overrules Phase 165's vault. The Veil-house "stood with no roof on it" (Book One, 5674): the
-    //  scriptorium is kept as Phase 26 built it until the owner rules on opening it to the sky; see the Phase 166 record)
+    // (Phase 166 read Book One's old line, "stood with no roof on it" (5674/5680), as a roofless House. The owner ruled for Book Four
+    //  (8 Dec 2026), and Book One's text now reads: the keel "took the ridge of a long black building in the trees and went through
+    //  its rotten roof at the east end, slates and beams going down under her" before she sank clear of it, settling "four hundred
+    //  yards from the hole she had made"; and the Veil-house "stood with the Kestrel's wound torn through its roof" (ch. 22). So in
+    //  Harvestmonth 419 the House is ROOFED, rotten and sagging, a few slates gone, broken through at the east end along the crash
+    //  line (js/rooms178.js, js/crash178m.js); only by Book Four's winter is the whole roof gone, a later state this phase does not
+    //  draw. Every other room here keeps its ceiling as built: nothing in this file opens a room to the sky, and the order of the
+    //  rooms' story is unchanged.)
     lib_scriptorium: { means: 'civic', why: 'the Veil-house\'s scriptorium, as Phase 26 built it: "Fourteen desks. Mine by the second window." (Book One, 5678)' },
     p151_bellrooms: { means: 'modest', shape: 'open', plate: 1.1, top: 1.95, finish: 'thatch', truss: 'collar', why: '"A passage under the thatch, four doors off it" (Phase 151)' },
     p16h_vestry: { means: 'civic', blackout: true, shape: 'vault', plate: 1.2, top: 1.6, finish: 'stone', ribs: 2.4, why: 'the vestry and undercroft under the chapel: a low stone vault, below ground' },
