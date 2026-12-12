@@ -65,17 +65,35 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
 
     // ---- 2. selection: deterministic, no mutation ----
     const sel = await page.evaluate(() => {
+      // (Phase 193) the snapshot must only LOOK. JSON.stringify calls getters, and Sable's subject "The Plaza of the
+      // Willows" (js/willows146.js, topicText) is a getter that moves her census on when it is read while DLG.npc is
+      // her: it is how the game knows she was asked. Stringifying DLG with DLG.npc = Sable was that asking, so the test
+      // itself set G.flags.p146_census 0 -> 1 and blamed pick(). This copy reads own properties by their descriptors
+      // and writes a getter down as its function, never calling it.
+      const look = (v, depth, seen) => {
+        if (v === null || typeof v !== 'object') return typeof v === 'function' ? '[fn ' + (v.name || '') + ']' : v;
+        if (seen.has(v) || depth > 6) return '[seen]';
+        seen.add(v);
+        const o = Array.isArray(v) ? [] : {};
+        for (const k of Object.keys(v)) {
+          const d = Object.getOwnPropertyDescriptor(v, k);
+          o[k] = d.get || d.set ? '[accessor ' + String(d.get) + ']' : look(d.value, depth + 1, seen);
+        }
+        seen.delete(v);
+        return o;
+      };
+      const still = (v) => JSON.stringify(look(v, 0, new Set()));
       G.flags.lyra_met = true; G.flags.coil_done = true;
-      const flagsBefore = JSON.stringify(G.flags), out = { mutated: false, nondet: false, count: 0 };
+      const flagsBefore = still(G.flags), out = { mutated: false, nondet: false, count: 0, what: [] };
       for (const k of Object.keys(NPCS)) {
         const n = NPCS[k]; if (!PORTRAITS.has(n.portrait)) continue;
         for (const tone of ['polite', 'normal', 'blunt']) {
           DLG.npc = n; DLG.tone = tone; DLG.log = [{ who: 'them', t: n.greet[tone] }];
-          const dBefore = JSON.stringify(DLG);
+          const dBefore = still(DLG);
           const a = PORTRAITS.pick(n), b = PORTRAITS.pick(n), c = PORTRAITS.pick(n, { tone, log: DLG.log, flags: G.flags });
           if (a !== b || a !== c) out.nondet = true;
           if (a !== null && !PORTRAITS.MOODS.includes(a)) out.nondet = true;
-          if (JSON.stringify(G.flags) !== flagsBefore || JSON.stringify(DLG) !== dBefore) out.mutated = true;
+          if (still(G.flags) !== flagsBefore || still(DLG) !== dBefore) { out.mutated = true; out.what.push(k + '/' + tone); }
           out.count++;
         }
       }
@@ -86,9 +104,16 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
       out.no = PORTRAITS.pick(k, { tone: 'blunt', log: [{ who: 'them', t: 'No.' }], flags: {} });
       out.flagSad = PORTRAITS.pick(k, { tone: 'normal', log: [{ who: 'them', t: 'Hearthday.' }], flags: { coil_done: true } });
       out.flagLaterLine = PORTRAITS.pick(k, { tone: 'normal', log: [{ who: 'them', t: 'Hearthday.' }, { who: 'you', t: 'x' }, { who: 'them', t: 'Fine.' }], flags: { coil_done: true } });
+      // the check still catches a pick that writes: wrap pick for one call so that it sets a flag, then restore it
+      const real = PORTRAITS.pick, f0 = still(G.flags);
+      PORTRAITS.pick = function () { G.flags.p193_probe = 1; return real.apply(this, arguments); };
+      try { PORTRAITS.pick(NPCS.vane); } finally { PORTRAITS.pick = real; }
+      out.caught = still(G.flags) !== f0; delete G.flags.p193_probe;
+      out.census = G.flags.p146_census;
       return out;
     });
-    ok(!sel.mutated, `pick never mutates G.flags or DLG (${sel.count} NPC/tone cases)`);
+    ok(!sel.mutated, `pick never mutates G.flags or DLG (${sel.count} NPC/tone cases)` + (sel.what.length ? ' changed: ' + sel.what.slice(0, 6).join(', ') : ''));
+    ok(sel.caught && !sel.census, 'the snapshot only looks: a pick made to write a flag is caught, and looking at Sable did not move her census (p146_census ' + sel.census + ')');
     ok(!sel.nondet, 'pick is deterministic and returns only known moods or null');
     ok(sel.vaneP === 'afraid' && sel.vaneB === 'wry' && sel.hettyP === 'sad' && sel.harrowB === 'angry', `phrase table: vane polite=${sel.vaneP}, vane blunt=${sel.vaneB}, hetty polite=${sel.hettyP}, harrow blunt=${sel.harrowB}`);
     ok(sel.kaelenN === null, 'a calm line keeps the neutral portrait (kaelen normal)');
