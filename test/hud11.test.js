@@ -67,11 +67,14 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
 
     // ---- 2. a seeded fight: identical combat traces with everything on and everything off
     const trace = await page.evaluate(() => {
-      const base = JSON.stringify(G.player);
+      const base = JSON.stringify(G.player), tod0 = G.tod;
       const run = (on) => {
         // the ambient bird/rat timer (js/upgrades.js UPG._ambT) runs on from run to run and from the live loop before the freeze:
         // left alone it fires at a different step in each run (one Math.random call or ~3000 for a rat) and the traces differ by chance
         UPG._ambT = 4;
+        // (Phase 185) every replay at the same hour and with nothing carried over, as test/kit12 does since Phase 183: the clock runs
+        // on between replays and now moves the sky (the owner, 8 Dec: "a real weather system"); a hand-press leaves G.glassLock
+        G.tod = tod0; G.glassLock = 0; G.rootWard = 0;
         Object.assign(G.player, JSON.parse(base)); __seed(4242); __stage(); G.player.hp = G.player.hpMax; G.noise = 2; __flags(on);
         const es = [__mk('proctor', 12.5, 10.3, 'chase'), __mk('hound', 13.4, 10.0, 'chase'), __mk('proctor', 11.3, 10.6, 'chase')];
         G.player.weapon = G.player.weapons.indexOf('sword') >= 0 ? G.player.weapons.indexOf('sword') : G.player.weapon;
