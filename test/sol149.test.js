@@ -74,7 +74,10 @@ check(/Book Two, Part Two, ch\. 9 and 10/.test(src) && /black-painted\s+window/.
       // the Vells' door on the first ladders, the house and the hold
       const door = t._p149door, cell = door && t.get(door.i, door.j);
       o.door = !!cell && !!cell.door && !!cell.portal && cell.portal.map === Hm.HOME && Math.hypot(door.i - 95, door.j - 196) < 15 && kind(door.out[0], door.out[1]) === 1;
-      G.tod = 0.4;
+      // the family is met awake: "The Tiers slept in the morning; they lived at night" (Book Two, Part Two, l.2911), and since
+      // Phase 176 the house keeps those hours (eat from eleven to eleven); the game follows the book (the owner, 28 Oct).
+      // Phase 149 met them at 0.4, in the morning, before the house had the book's hours (Phase 185)
+      G.tod = 0.6;
       loadMap(Hm.HOME, { x: Hm.SPOT.in[0], y: Hm.SPOT.in[1], dir: -Math.PI / 2 }); G.state = 'play'; update(0.016);
       const h = G.map;
       o.rooms = Object.values(Hm.ROOMS).every((rr) => { for (let j = rr[1]; j <= rr[3]; j++) for (let i = rr[0]; i <= rr[2]; i++) if (h.isBlocked(i, j)) return false; return true; });
@@ -105,7 +108,7 @@ check(/Book Two, Part Two, ch\. 9 and 10/.test(src) && /black-painted\s+window/.
     check(r.cracks >= 200 && r.lamps >= 10, 'shutters open a crack (' + r.cracks + ') and hush-lamps on their hooks (' + r.lamps + ')');
     check(r.dayLine && r.nightLine, 'the Tiers whisper by day, and do not speak at night');
     check(r.door && r.rooms && r.doors, 'the Vells\' door by the first ladders, and the house behind it: a hallway, four rooms, a door to each, the way out back to the walkway');
-    check(r.family >= 3 && r.homeLine && r.down && r.up, 'the family at home (' + r.family + ' by day), their lines, and the ladder down to the hold, the boy at the jars, and back up');
+    check(r.family >= 3 && r.homeLine && r.down && r.up, 'the family at home (' + r.family + ' in the afternoon), their lines, and the ladder down to the hold, the boy at the jars, and back up');
     check(r.crew >= 8 && r.crewTop && r.crewLine, 'the Anchorage\'s chain-crews (' + r.crew + ') at the top of the frame and by the landing\'s lamp, with their own talk');
     check(r.mileDay === 0 && r.mileNight === 3, 'the White Mile\'s shelf: scavengers by night only (' + r.mileDay + ' by day, ' + r.mileNight + ' by night)');
     check(r.saved, 'nobody is saved');

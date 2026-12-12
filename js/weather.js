@@ -153,7 +153,9 @@ const Weather = (() => {
   function riskFactor() { return state === 'storm' ? 1.35 : state === 'rain' ? 1.12 : state === 'snow' ? 1.08 : state === 'mist' ? 1.1 : 1; }
   function mask() { return state === 'storm' ? 0.7 : state === 'rain' ? 0.85 : 1; }   // footfalls in the wet
   function label() { const m = M(); if (m && !held && !pinned) return m.hudSky(m.here()); return state + (blend < 1 ? ' coming in' : ''); }
-  function save() { const o = { s: state, left: Math.round(left * 100) / 100 }; if (held && M()) o.h = 1; return o; }
+  // (Phase 185) with the model on, a sky neither held nor pinned has the clock's hours left, as the getter says: the
+  // variable keeps the last hold's until the next tick, and a save made in between wrote that (js/extras17.js's stash too)
+  function save() { const m = M(), L = m && !held && !pinned ? m.left() : left; const o = { s: state, left: Math.round(L * 100) / 100 }; if (held && m) o.h = 1; return o; }
   function load(d) {
     pinned = false; held = false;
     const m = M();
@@ -173,7 +175,7 @@ const Weather = (() => {
   function drawOverlay() {
     if (!G.map || !G.map.outdoor) return;
     const ctx = Engine.ctx; if (!ctx) return;
-    const w = Engine.VW || 320, h = Engine.VIEW_H || 150, now = performance.now() / 1000, b = blend, f = fx(state);
+    const w = Engine.VW || 320, h = Engine.VIEW_H || 150, now = typeof Engine.getTime === 'function' ? Engine.getTime() : performance.now() / 1000, b = blend, f = fx(state);
     const horizon = (h >> 1) + (Engine.cam.pitch | 0) + (Engine.cam.bob | 0);
     if (state === 'clear' || b <= 0.02) return;
     // haze: a flat wash that thickens toward the horizon, the way air does

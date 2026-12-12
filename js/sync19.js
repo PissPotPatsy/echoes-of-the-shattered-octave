@@ -378,7 +378,7 @@ const SYNC19 = (function () {
 
   // ================================================================ HOST
   const H = {
-    gs: null, ep: 0, q: 0, ring: new Map(), sid: new WeakMap(), pose: new WeakMap(), nextSid: 100000, lastSnap: 0, actFns: [], ext: new Map(),
+    gs: null, ep: 0, q: 0, ring: new Map(), done: new Set(), sid: new WeakMap(), pose: new WeakMap(), nextSid: 100000, lastSnap: 0, actFns: [], ext: new Map(),
     spdAttr: 50, frozen: false, flagsSent: new Map(), lastFlags: 0, msgB: { t: 0, n: B.MSG_RATE }, wxSent: '', figBuf: [], figOut: {},
   };
   const hostActive = () => !!H.gs;
@@ -487,7 +487,7 @@ const SYNC19 = (function () {
       run: false, block: false, act: 0, ap: 0, lastSeq: -1, ackEp: -1, ackQ: -1, budget: B.STEP * 3, budgetAt: now(), lastInputAt: now(),
       inputs: 0, rejected: 0, inB: { t: now(), n: B.IN_RATE }, actB: { t: now(), n: B.ACT_RATE }, buf: [], gclock: null,
     };
-    H.ep++; H.ring.clear(); H.lastSnap = 0; H.flagsSent.clear(); H.wxSent = ''; H.figBuf = []; H.lookSent = ''; H.pausedAt = 0; H.mapPending = false;
+    H.ep++; H.ring.clear(); H.done.clear(); H.lastSnap = 0; H.flagsSent.clear(); H.wxSent = ''; H.figBuf = []; H.lookSent = ''; H.pausedAt = 0; H.mapPending = false;
     primeSids(G.map);
     writePartner();
     if (P && !H.storySub && typeof P.onStory === 'function') { H.storySub = true; P.onStory((st) => { if (H.gs && !partnerWired() && st && typeof st === 'object' && jsonLen(st) <= 6000) send('sync.story', st, true); }); }
@@ -504,7 +504,7 @@ const SYNC19 = (function () {
   }
   function hostEnd(why) {
     if (!H.gs) return;
-    const peer = H.gs.peer, was = H.gs; H.gs = null; H.ring.clear();
+    const peer = H.gs.peer, was = H.gs; H.gs = null; H.ring.clear(); H.done.clear();
     H.keep = why === 'dropped' && G.map && isNum(was.x) && isNum(was.y) ? { map: G.mapId, x: was.x, y: was.y, dir: was.dir, at: now() } : null;
     const P = partner();
     if (P) {
@@ -543,8 +543,11 @@ const SYNC19 = (function () {
     const gs = H.gs, m = G.map;
     const base = gs.ackEp === H.ep ? H.ring.get(gs.ackQ) : null;
     const full = !base;
-    if (full) gs.censusDone = false;
-    const wide = full || !gs.censusDone;   // the census of the whole map, in chunks, until it has all gone over
+    // the census of the whole map, in chunks, until a snapshot the guest has ACKNOWLEDGED holds all of it. Completeness
+    // belongs to a lineage of snapshots, not to the host: a slow guest can acknowledge a full census cut short by the
+    // size limit after the rest went over on another base, and a snapshot built on that must send the rest again
+    // (Phase 185: Oakhaven's graveyard, at the far end of the map, was dropped from the guest's copy for good)
+    const wide = full || !H.done.has(gs.ackQ);
     const held = full ? new Map() : new Map(base);
     const q = ++H.q, R2 = B.RANGE * B.RANGE, NEAR2 = B.NEAR * B.NEAR;
     const cand = [], seen = new Set();
@@ -568,7 +571,9 @@ const SYNC19 = (function () {
       if (e.length >= lim || bytes + c[3].length + 3 > B.SNAP_MAX - 2000) break;
       e.push(c[3]); held.set(c[1], c[3]); bytes += c[3].length + 3;
     }
-    if (wide && e.length === cand.length) gs.censusDone = true;
+    if (!wide || e.length === cand.length) H.done.add(q);
+    H.done.delete(q - B.RING);
+    gs.censusDone = H.done.has(q);
     for (const k of held.keys()) if (k >= 0 && !seen.has(k)) { rm.push(k); held.delete(k); }
     if (full) for (let i = 0; i < (m.baseCount || 0); i++) if (!seen.has(i)) rm.push(i);   // map-built things the host's world no longer has
     for (const key in m.doors) {
@@ -719,7 +724,7 @@ const SYNC19 = (function () {
   }
   function hostMapChanged() {
     const gs = H.gs; if (!gs || !G.map) return;
-    H.ep++; H.ring.clear(); gs.ackEp = -1; gs.ackQ = -1; gs.buf = [];
+    H.ep++; H.ring.clear(); H.done.clear(); gs.ackEp = -1; gs.ackQ = -1; gs.buf = [];
     primeSids(G.map);
     const c = Engine.cam, at = placeNear(c.x, c.y, c.dir);
     gs.x = at.x; gs.y = at.y; gs.vx = gs.vy = 0; gs.dir = c.dir; gs.map = G.mapId; gs.feet = (G.map.lvls || G.map.smooth) ? G.map.groundAt(at.x, at.y) : 0;

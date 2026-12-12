@@ -96,6 +96,14 @@ const VOICES = (() => {
     p17c_bessa: { f0: 236, fs: 1.12, style: 'breathy' },    // the last Reef-Reader: old, eyes shut, soft
     p17c_teel: { f0: 100, fs: 0.93, style: 'human' },       // a free captain: rum-roughened
     p146_reyes: { f0: 112, fs: 0.94, style: 'human' },      // Cordon-Captain Reyes (Phase 146d): an officer's even voice, kept low in the woods [added 8 Dec 2026, Phase 169]
+    // Phase 176's keepers for the hours the usual ones are off, and Phase 180's trooper [added 9 Dec 2026, Phase 185; PROPOSED]
+    p176_maren: { f0: 198, fs: 1.06, style: 'human' },      // Maren Hallam, the Boar's early hours: brisk, kept down so Hetty sleeps
+    p176_corwen: { f0: 118, fs: 0.96, style: 'human' },     // Corwen Tolle, the Boar by night: low, unhurried
+    p176_ludo: { f0: 108, fs: 0.94, style: 'human' },       // Ludo Ibb, the Bellwether's early hours: a hill farmer's slow voice
+    p176_nance: { f0: 194, fs: 1.05, style: 'human' },      // Nance Tewke, the Bellwether by night: warm, a little tired
+    p176_s59: { f0: 132, fs: 0.98, style: 'human' },        // Sutler Fifty-Nine, the Lead Cup's early rota: flat, counting
+    p176_s38: { f0: 150, fs: 1.0, style: 'human' },         // Sutler Thirty-Eight, the Lead Cup's third rota: quiet as the lead
+    p180_trooper: { f0: 116, fs: 0.95, style: 'human' },    // a Justiciary trooper at Hob's Cutting: clipped, official
     p17c_sloe: { f0: 124, fs: 0.97, style: 'human' },       // the chandler: dry, particular
     p17c_tace: { f0: 206, fs: 1.08, style: 'human' },       // Marrin Tace, the widow: careful, kind
     p17c_dunmore: { f0: 130, fs: 0.98, style: 'human' },    // the Office clerk: pleasant as a shut door

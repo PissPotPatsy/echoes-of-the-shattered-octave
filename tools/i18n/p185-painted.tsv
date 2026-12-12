@@ -1,0 +1,41 @@
+# Phase 185: words painted into Phase 179's Organum (the vault's scrolls, the law names, the frieze, the apse) and Phase 180's Valley (the Velocity Cordon notice, the Tramway Company's name, the Inland Express's letterboard). js/story-i18n.js translates canvas text, and these had no French; generic patterns turned some into half-English ("The surplus sur Light,"). Wording follows the French of the scenes' own descriptions in p179-organum.tsv and p180-valley.tsv. English<TAB>French.
+They made,	Ils firent,
+and they fastened.	et ils fixèrent.
+Stewards of	Intendants
+the Spires.	des Flèches.
+The surplus of the Light,	Le surplus de la Lumière,
+given freely.	donné librement.
+is sin.	est péché.
+The Synod at the Organum,	Le Synode à l'Organum,
+in the year nought.	en l'an zéro.
+The crown restored,	La couronne rendue,
+about the year 120.	vers l'an 120.
+One Note. One Law.	Une Note. Une Loi.
+One Hand.	Une Main.
+Growth	Croissance
+Heat	Chaleur
+Mass	Masse
+Light	Lumière
+Velocity	Vélocité
+Memory	Mémoire
+Decay	Décomposition
+They made, and they fastened	Ils firent, et ils fixèrent
+The Octave: eight Spires, eight laws	L'Octave : huit Flèches, huit lois
+Stewards of the Spires	Intendants des Flèches
+The Law given	La Loi donnée
+The surplus of the Light	Le surplus de la Lumière
+The crown restored	La couronne rendue
+One Note. One Law. One Hand.	Une Note. Une Loi. Une Main.
+ONE NOTE · ONE LAW · ONE HAND	UNE NOTE · UNE LOI · UNE MAIN
+VELOCITY CORDON	CORDON DE LA VÉLOCITÉ
+VELOCITY CORDON.	CORDON DE LA VÉLOCITÉ.
+In the Valley, what is still stays still,	Dans la Vallée, l'immobile reste immobile,
+and what is moving goes on getting faster.	et ce qui bouge va de plus en plus vite.
+Nobody can tell which a thing is	Nul ne peut dire ce qu'est une chose
+until it is one or the other.	avant qu'elle soit l'une ou l'autre.
+Do not throw anything. Do not stand in front	Ne lancez rien. Ne vous tenez pas devant
+of anything you have thrown. Do not fire.	ce que vous avez lancé. Ne tirez pas.
+Do not throw anything. Do not stand in	Ne lancez rien. Ne vous tenez pas
+front of anything you have thrown. Do not fire.	devant ce que vous avez lancé. Ne tirez pas.
+THE TRAMWAY COMPANY	LA COMPAGNIE DU TRAMWAY
+INLAND EXPRESS	EXPRESS DE L'INTÉRIEUR

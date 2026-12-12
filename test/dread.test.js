@@ -75,6 +75,9 @@ const SHOTS = process.env.DREAD_SHOTS || '';
       // an open, lamp-free night field (outdoor, so the wind is what you cannot hear)
       window.field = (id) => {
         const m = new GameMap(id, 'Dread test field', 40, 40, { outdoor: true, floor: 't_grass', fogDist: 16, fogColor: [50, 55, 50], spawn: { x: 20.5, y: 20.5, dir: 0 } });
+        // every outdoor map has its weather region since Phase 183 (the owner, 8 Dec: "a real weather system"); this made-up
+        // field is in the Reach (Phase 185: without one, js/weather183.js warns, and the suite counts the warning)
+        m.wx183 = { region: 'reach' };
         m.border('t_stone'); G.maps[id] = m; m.baseCount = 0; return m;
       };
       window.addLamp = (x, y) => { const e = { kind: 'deco', sprite: 'lamp', x, y, radius: 0.1, solid: false, glow: 0.8, label: 'test lamp' }; G.map.entities.push(e); G.ents = G.map.entities; DREAD.scan(true); return e; };

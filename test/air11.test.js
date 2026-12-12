@@ -49,6 +49,10 @@ const HELPERS = () => {
   const KEYS = ['sunShafts', 'heatHaze', 'glassGlare', 'seeThrough', 'coldBreath', 'footprints'];
   S.frame = (ents, flags, t) => {
     for (const k of GFX.FX) GFX[k] = false; GFX.viewDist = 1; GFX.particles = 1; Engine.setLook({ fogK: 1 });
+    // the painted folk (js/paintfolk76.js) are drawn rigged or as their still paintings by how many pictures a tick of the
+    // game loop beside the test has allowed, which differs between two pages; since the lazy rigs of 12 Dec it nearly always
+    // does. They are held out of these frames, as the other two-page comparisons hold them out (horizon20; Phase 185)
+    GFX.paintfolk = false;
     for (const k of (flags || [])) GFX[k] = true;
     Engine.setTime(t == null ? 5 : t); Engine.setWeather({ haze: 0, dark: 0, cloud: 0, tint: [196, 200, 214], flash: 0 });
     S.on = true; Engine.render(ents, G.tod); S.on = false;
