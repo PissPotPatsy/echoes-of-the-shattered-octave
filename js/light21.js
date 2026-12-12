@@ -147,7 +147,7 @@ const LIGHT21 = (() => {
     zen: [0, 0, 0], hor: [0, 0, 0], glow: [0, 0, 0], ambS: [0, 0, 0], ambG: [0, 0, 0],
     fog: [1, 0, 0.4, 2], pt: [1.25, 0.6, 0, 1], t: [0, 0, 0, 1], shadowOn: false, maxH: 1, night: 0,
     cl: [0.2, 0, 0, 0], sky2: [0, 0, 0, 1], aur: [[0, 0, 0], [0, 0, 0], [0, 0, 0]], panoAir: [0, 0, 0, 1], panoGlow: 0, panoOn: false,
-    flash: 0, wet: 0, snow: 0, underwater: 0, win: [0, 0, 0], ecl: [0, 1, 0], wvN: 0, wv: new Float32Array(16), wvT: new Float32Array(256),
+    flash: 0, wet: 0, snow: 0, wet183: [0, 0, 0, 0], wd: [0, 0, 0, 0], wdOff: [0, 0], underwater: 0, win: [0, 0, 0], ecl: [0, 1, 0], wvN: 0, wv: new Float32Array(16), wvT: new Float32Array(256),
   };
   const WX = () => { try { return typeof Weather !== 'undefined' && Weather ? Weather.state : 'clear'; } catch (e) { return 'clear'; } };
   function dir3(az, el) { const c = Math.cos(el); return [Math.cos(az) * c, Math.sin(az) * c, Math.sin(el)]; }
@@ -235,6 +235,17 @@ const LIGHT21 = (() => {
     P.panoOn = flag('panoramas') && pano.ok && pano.n > 0;
     P.wet = WX() === 'rain' || WX() === 'storm' ? 1 : 0;
     P.snow = WX() === 'snow' ? 1 : 0;
+    // (Phase 183, GFX.weatherFx) the ground stays wet after rain, with puddles in the hollows; clouds drift with the wind
+    try {
+      const M = typeof WEATHER183 !== 'undefined' && WEATHER183.fx() ? WEATHER183 : null, w = M && F.outdoor ? M.here() : null;
+      if (w && w.src !== 'held') {
+        P.wet183 = [Math.min(1, w.wet * 1.4), 1, 0, 0];
+        const v = M.windVec(), sp = 0.004 + 0.02 * (Weather.wind || 0), dt = Math.max(0, Math.min(0.25, (F.now || 0) - (P.wdT || F.now || 0)));
+        P.wdOff[0] -= (v.k > 0.01 ? v.x / v.k : 1) * sp * dt; P.wdOff[1] -= (v.k > 0.01 ? v.y / v.k : 0) * sp * dt;
+        P.wd = [P.wdOff[0], P.wdOff[1], 1, 0];
+      } else { P.wet183 = [0, 0, 0, 0]; P.wd = [0, 0, 0, 0]; }
+      P.wdT = F.now || 0;
+    } catch (e) { P.wet183 = [0, 0, 0, 0]; P.wd = [0, 0, 0, 0]; }
     // the eclipse (js/synod15.js): its own darkening reaches the engine through the weather light already; the disc is here
     try {
       const Sy = typeof SYNOD15 !== 'undefined' ? SYNOD15 : null, k = Sy && Sy.state ? +Sy.state.k || 0 : 0;
@@ -276,7 +287,7 @@ uniform highp usampler2D uLVis;
 uniform highp sampler2D uL21H;
 uniform vec4 uL21Sun; uniform vec4 uL21SunC; uniform vec4 uL21SunD; uniform vec4 uL21MoonD;
 uniform vec3 uL21Zen; uniform vec3 uL21Hor; uniform vec3 uL21Glow; uniform vec3 uL21AmbS; uniform vec3 uL21AmbG;
-uniform vec4 uL21Fog; uniform vec4 uL21P; uniform vec4 uL21T;
+uniform vec4 uL21Fog; uniform vec4 uL21P; uniform vec4 uL21T; uniform vec4 uL21Wet;
 uniform highp sampler2D uL21SMap; uniform mat4 uL21SVP; uniform float uL21SOn;
 uniform vec4 uL21Win;   // WINTER17 on this map: x snow cover 0..1 (0 = none)
 // js/hunters13.js's grey wave (the Hush's quiet passing through the world): per wave its centre, outer radius squared, and
@@ -447,6 +458,14 @@ vec3 r3dShade(R3DSurf s) {
     float cover = smoothstep(1.0 - uL21Win.x - 0.04, 1.0 - uL21Win.x + 0.04, nz) * smoothstep(0.55, 0.8, n.z);
     s.albedo = mix(s.albedo, vec3(0.86, 0.9, 0.96) * (0.9 + 0.1 * l21Hash(q)), cover);
   }
+  // (Phase 183) after rain: the ground darker with wet, and puddles where a world-space noise dips (js/weather183.js wet)
+  float pud = 0.0;
+  if (uL21Wet.x > 0.01 && s.kind == 0 && n.z > 0.7 && !water) {
+    vec2 q = s.pos.xy;
+    float nz = l21Noise(q * 0.9) * 0.7 + l21Noise(q * 3.1) * 0.3;
+    pud = smoothstep(0.7 - uL21Wet.x * 0.14, 0.74 - uL21Wet.x * 0.14, nz) * uL21Wet.y * smoothstep(0.94, 0.985, n.z);   // water lies only on the level (not on a pitched roof)   // about 30% of flat ground fully wet, fewer as it dries
+    s.albedo *= mix(1.0, 0.78, uL21Wet.x) * (1.0 - 0.5 * pud);
+  }
   vec3 c;
   float fogK;
   if (outdoor) {
@@ -467,7 +486,8 @@ vec3 r3dShade(R3DSurf s) {
     if (s.kind == 1 && abs(s.mat - 6.5) < 0.1) light = max(light, vec3(0.9 * uLit.x));
     c = s.albedo * light + pts * 0.22;
     // wet ground after rain: a faint sheen toward the light
-    if (uL21T.z > 0.5 && s.kind == 0 && n.z > 0.7) { vec3 r = reflect(vd, n); c += uL21SunC.rgb * pow(max(0.0, dot(r, uL21Sun.xyz)), 24.0) * 0.35; }
+    if ((uL21T.z > 0.5 || uL21Wet.x > 0.15) && s.kind == 0 && n.z > 0.7) { vec3 r = reflect(vd, n); c += uL21SunC.rgb * pow(max(0.0, dot(r, uL21Sun.xyz)), 24.0) * (0.35 + 0.9 * pud); }
+    if (pud > 0.0) c = mix(c, uL21AmbS * 1.3 + uL21SunC.rgb * 0.08, pud * 0.58);   // a puddle holds the sky
     // the raycaster's visibility (view distance, ambient floor), as fog toward the sky behind
     float f = clamp(1.0 - dist * uFog.w, 0.0, 1.0); f = uLit.y + (1.0 - uLit.y) * f;
     fogK = 1.0 - f;
@@ -530,6 +550,7 @@ vec3 r3dShade(R3DSurf s) {
     v4(g, u.uL21Fog, P.fog[0], P.fog[1], P.fog[2], P.maxH);
     v4(g, u.uL21P, P.pt[0], P.pt[1], P.pt[2], P.pt[3]);
     v4(g, u.uL21T, P.t[0], P.t[1], P.wet, P.t[3]);
+    v4(g, u.uL21Wet, P.wet183[0], P.wet183[1], 0, 0);
     if (u.uL21SMap) { g.activeTexture(g.TEXTURE14); g.bindTexture(g.TEXTURE_2D, smap.on ? smap.tex : null); g.uniform1i(u.uL21SMap, 14); }
     if (u.uL21SVP) g.uniformMatrix4fv(u.uL21SVP, false, smap.vp);
     if (u.uL21SOn) g.uniform1f(u.uL21SOn, smap.on ? 1 : 0);
@@ -638,7 +659,7 @@ uniform highp usampler2DArray uL21Pano; uniform sampler2D uL21Pal;
 uniform vec4 uL21PanoK[16]; uniform int uL21PanoN; uniform vec4 uL21PanoAir; uniform vec4 uL21PanoG; uniform int uL21PanoAW;
 uniform vec4 uL21Ecl;   // js/synod15.js's eclipse: x cover 0..1, y side (-1/+1), z shimmer clock
 uniform vec4 uL21Ship; uniform sampler2D uL21ShipT; uniform vec2 uL21ShipS;   // the Drift-Kestrel: az, tan(el), alpha, flip; art size
-uniform vec4 uL21Cl; uniform vec4 uL21Sky2; uniform vec3 uL21Aur[3]; uniform vec2 uL21Size; uniform int uL21LmOn;
+uniform vec4 uL21Cl; uniform vec4 uL21Wd; uniform vec4 uL21Sky2; uniform vec3 uL21Aur[3]; uniform vec2 uL21Size; uniform int uL21LmOn;
 uniform vec3 uL21GroundTint;   // (Phase 106) the hue of the map's ground (R3D.groundTint)
 in vec2 vNdc;
 layout(location=0) out vec4 oSky;
@@ -821,7 +842,7 @@ void main() {
   // clouds: a low layer of heaps and a high layer of streaks on a plane overhead, drifting with the wind
   if (uL21Cl.w > 0.5 && dir.z > 0.0) {
     float cov = uL21Cl.x, tt = uL21T.x;
-    vec2 wnd = vec2(cos(0.6), sin(0.6)) * (0.004 + 0.02 * uL21Cl.y) * tt;
+    vec2 wnd = uL21Wd.z > 0.5 ? uL21Wd.xy : vec2(cos(0.6), sin(0.6)) * (0.004 + 0.02 * uL21Cl.y) * tt;   // (Phase 183) drifting downwind
     vec2 p = dir.xy / (dir.z + 0.08);
     // high streaks
     float hi = fbm(vec2(p.x * 0.9, p.y * 2.6) + wnd * 0.6 + 31.0);
@@ -939,6 +960,7 @@ uniform vec4 uC2;   // x cinematic grade on, y contrast, z saturation, w vignett
 uniform vec4 uC3;   // x underwater, y exposure, z bloom on, w shafts on
 uniform vec3 uShaftC;
 uniform vec4 uWx2;   // x rain, y snow, z time, w wind
+uniform vec4 uWx3;   // (Phase 183) x rain slant, y snow drift (signed: the wind across the view), z on
 uniform float uWinG;   // WINTER17's cold grade (0..1)
 uniform vec3 uWxC;   // the colour of falling rain and snow (the air's light)
 uniform highp sampler2D uWxRoof; uniform vec4 uWxMap;   // where the rain stops (js/eaves78.js): heights over the map, x texels per cell, z on
@@ -981,7 +1003,7 @@ float weather(vec2 uv, float zScene) {
     float near = 1.0 / (1.0 + fi);
     if (uWx2.x > 0.01) {
       float cw = 5.0 + fi * 4.0, len = 9.0 * near + 3.0;
-      vec2 p = lp; p.x += p.y * (0.18 + uWx2.w * 0.35);
+      vec2 p = lp; p.x += p.y * (uWx3.z > 0.5 ? uWx3.x : (0.18 + uWx2.w * 0.35));
       float col = floor(p.x / cw), h = wh(col, fi + 1.0);
       if (h < 0.55 * uWx2.x && floor(mod(p.x, cw)) == floor(cw * 0.5)) {
         float y = mod(p.y - uWx2.z * (260.0 * near + 120.0) + h * 997.0, 70.0 + fi * 25.0);
@@ -993,7 +1015,7 @@ float weather(vec2 uv, float zScene) {
       vec2 c = floor(lp / cs), h2 = vec2(wh(c.x, c.y + fi * 7.0), wh(c.y, c.x + fi * 3.0));
       if (h2.x < 0.3 * uWx2.y) {
         float t = uWx2.z * (0.35 * near + 0.15);
-        vec2 f = vec2(fract(h2.x * 7.0 + sin(t * 3.0 + h2.y * 6.0) * 0.12 + t * 0.2 * uWx2.w), fract(h2.y + t));
+        vec2 f = vec2(fract(h2.x * 7.0 + sin(t * 3.0 + h2.y * 6.0) * 0.12 + t * 0.2 * (uWx3.z > 0.5 ? uWx3.y : uWx2.w)), fract(h2.y + t));
         vec2 q = floor(f * cs);
         vec2 me = lp - c * cs;
         float sz = 1.0;
@@ -1246,6 +1268,7 @@ void main() {
         v4(gl, u.uL21PanoAir, P.panoAir[0], P.panoAir[1], P.panoAir[2], P.panoAir[3]);
         v4(gl, u.uL21PanoG, P.panoGlow, P.panoHaze, 0, 0);
         v4(gl, u.uL21Cl, P.cl[0], P.cl[1], P.cl[2], P.cl[3]);
+        v4(gl, u.uL21Wd, P.wd[0], P.wd[1], P.wd[2], 0);
         v4(gl, u.uL21Ecl, P.ecl[0], P.ecl[1], P.ecl[2], 0);
         const shipOn = shipFrame(gl, F);
         v4(gl, u.uL21Ship, ship.az, ship.te, shipOn ? ship.a : 0, ship.flip);
@@ -1417,6 +1440,11 @@ void main() {
       gl.activeTexture(gl.TEXTURE12); gl.bindTexture(gl.TEXTURE_2D, roofT || shelterNone(gl)); if (p.u.uWxRoof) gl.uniform1i(p.u.uWxRoof, 12);
       if (p.u.uWxMap) gl.uniform4f(p.u.uWxMap, roofT ? shel.k : 1, 0, roofT ? 1 : 0, 0);
       if (p.u.uWx2) gl.uniform4f(p.u.uWx2, wxOn && P.wet ? (WX() === 'storm' ? 1 : 0.7) : 0, wxOn ? Math.max(P.snow ? 1 : 0, P.win[2] * 1.4) : 0, F.now % 1000, P.cl[1]);
+      if (p.u.uWx3) {
+        let x3 = 0, y3 = 0, z3 = 0;
+        try { if (typeof WEATHER183 !== 'undefined' && WEATHER183.fx() && !Weather.held && !Weather.pinned) { const cr = Math.max(-1, Math.min(1, WEATHER183.across(F.cam.dir))); x3 = -cr * 0.8; y3 = cr * 1.6; z3 = 1; } } catch (e) { /* the old slant */ }
+        gl.uniform4f(p.u.uWx3, x3, y3, z3, 0);
+      }
       if (p.u.uWinG) gl.uniform1f(p.u.uWinG, P.win[1]);
       if (p.u.uWxC) gl.uniform3f(p.u.uWxC, Math.min(1, P.ambS[0] * 1.5 + 0.12), Math.min(1, P.ambS[1] * 1.5 + 0.13), Math.min(1, P.ambS[2] * 1.5 + 0.16));
       gl.uniform3f(p.u.uShaftC, 1.0 * P.glow[0] + 0.3, 0.92 * P.glow[1] + 0.25, 0.8 * P.glow[2] + 0.2);

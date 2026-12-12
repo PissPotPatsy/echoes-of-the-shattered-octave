@@ -212,6 +212,8 @@ const LIFE155 = (function () {
   function wanted(m, day, h) {
     const out = new Map();
     for (const j of J) {
+      // (Phase 183) fewer out in the rain, fewer still in a storm: the same people every run (js/weather183.js keep)
+      try { if (typeof WEATHER183 !== 'undefined' && WEATHER183.keep && !WEATHER183.keep(j.key, m.id, day, h)) continue; } catch (e) { /* all out */ }
       const all = [];
       for (let back = 0; back <= 3; back++) for (const q of plan(j, day - back) || []) if (q.t1 > back * 24) all.push(back ? Object.assign({}, q, { t0: q.t0 - back * 24, t1: q.t1 - back * 24 }) : q);
       for (const s of all) {

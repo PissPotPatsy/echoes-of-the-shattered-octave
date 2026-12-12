@@ -619,7 +619,10 @@ const SMALLLIFE = (() => {
     const w = wind == null ? wind01() : wind;
     const calm = reduced();
     const A = calm ? 0 : 0.5 + 0.8 * clamp(w, 0, 1);
-    const h = SHIP.h0 + A * (0.62 * Math.sin(0.11 * T + 1.3) + 0.38 * Math.sin(0.047 * T + 0.4));
+    // (Phase 183) she lies downwind of the mast, her nose into the wind (js/weather183.js); the old heading otherwise
+    let h0 = SHIP.h0;
+    try { if (wind == null && (typeof WEATHER183 !== 'undefined' && WEATHER183.fx() && typeof Weather !== 'undefined' && !Weather.held && !Weather.pinned)) { const v = WEATHER183.windVec(); if (v.k > 0.03) h0 = Math.atan2(-v.y, -v.x); } } catch (e) { /* the old heading */ }
+    const h = h0 + A * (0.62 * Math.sin(0.11 * T + 1.3) + 0.38 * Math.sin(0.047 * T + 0.4)) * (h0 !== SHIP.h0 ? 0.5 : 1);
     const bob = calm ? 0 : (0.035 + 0.05 * w) * Math.sin(0.7 * T) + 0.02 * Math.sin(1.9 * T + 1);
     return {
       h, x: MAST.x - Math.cos(h) * SHIP.half, y: MAST.y - Math.sin(h) * SHIP.half, lift: SHIP.lift + bob,

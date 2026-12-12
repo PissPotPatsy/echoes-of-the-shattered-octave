@@ -1,0 +1,53 @@
+# Phase 183: the weather (js/weather183.js). english<TAB>french
+haze	brume sèche
+grey	gris
+still	calme
+sleet	neige fondue
+light rain	pluie fine
+lilac mist	brume lilas
+sea-fog	brouillard de mer
+wind off the edge, without a sound	vent du bord du monde, sans un son
+the standing rain	la pluie immobile
+north-east	nord-est
+south-east	sud-est
+south-west	sud-ouest
+north-west	nord-ouest
+east	est
+south	sud
+a breeze from the north	une brise du nord
+wind from the north	vent du nord
+a gale from the north	un coup de vent du nord
+a breeze from the north-east	une brise du nord-est
+wind from the north-east	vent du nord-est
+a gale from the north-east	un coup de vent du nord-est
+a breeze from the east	une brise de l’est
+wind from the east	vent de l’est
+a gale from the east	un coup de vent de l’est
+a breeze from the south-east	une brise du sud-est
+wind from the south-east	vent du sud-est
+a gale from the south-east	un coup de vent du sud-est
+a breeze from the south	une brise du sud
+wind from the south	vent du sud
+a gale from the south	un coup de vent du sud
+a breeze from the south-west	une brise du sud-ouest
+wind from the south-west	vent du sud-ouest
+a gale from the south-west	un coup de vent du sud-ouest
+a breeze from the west	une brise de l’ouest
+wind from the west	vent de l’ouest
+a gale from the west	un coup de vent de l’ouest
+a breeze from the north-west	une brise du nord-ouest
+wind from the north-west	vent du nord-ouest
+a gale from the north-west	un coup de vent du nord-ouest
+The cloud breaks up and goes east. Sound carries again.	Les nuages se déchirent et filent vers l’est. Le son porte de nouveau.
+Cloud comes up from the west, flat and grey.	Les nuages montent de l’ouest, plats et gris.
+Rain comes in on the west wind. Sound will not carry.	La pluie arrive avec le vent d’ouest. Le son ne portera plus.
+A storm comes up out of the west. The road will be slow, and loud, and lit in pieces.	Un orage monte de l’ouest. La route sera lente, bruyante, éclairée par morceaux.
+A mist comes up off the low ground and sits down in the streets. They will not see you coming.	Une brume monte des bas-fonds et s’installe dans les rues. Ils ne vous verront pas venir.
+Snow comes on the wind. It will crunch, and they will hear it.	La neige vient avec le vent. Elle crissera, et ils l’entendront.
+A sea-fog comes in off the water and sits down on the quays.	Un brouillard de mer arrive du large et s’installe sur les quais.
+The lilac mist thickens between the willows.	La brume lilas s’épaissit entre les saules.
+The wind comes off the edge, and carries nothing.	Le vent vient du bord du monde, et ne porte rien.
+Weather from the world	La météo du monde
+the weather crosses the world from the west, place by place, as it does in the books. Off: the old random sky	le temps traverse le monde depuis l’ouest, d’un lieu à l’autre, comme dans les livres. Désactivé : l’ancien ciel au hasard
+Weather by the wind	Le temps selon le vent
+rain and snow slant with the wind; grass, trees, smoke and cloaks lean downwind; puddles after rain; snow lies when it is cold	la pluie et la neige penchent avec le vent ; l’herbe, les arbres, la fumée et les capes se couchent sous le vent ; des flaques après la pluie ; la neige tient quand il fait froid

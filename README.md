@@ -73,6 +73,18 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 *This is the work of pull request #119 (Phases 75 to 79). The play buttons at the top of this page open the game GitHub publishes from `main`, so they carry all of this from the moment that pull request is merged: **[play in your browser](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/)** · **[play on your phone](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/?touch=1)**.*
 
+**Real weather (Phase 183, 8 December 2026).** Weather now moves across the world from the west, the way it does in the books. A front comes in off the sea at Port Cantabile, crosses the Reach a few hours later, goes over the Woods and reaches the Organum, where the wind from the Woods sounds the pipes. Neighbouring places agree, every day has the same weather in every save, and the books' own days have the books' weather: the north-west wind the day Oakhaven greened, the haze the next sunrise, the snow on the Greenroot road on the nineteenth of Frostmonth. It no longer snows in Oakhaven or the Woods in Harvestmonth ("There had never been snow on the Greenroot road in her life"). Rain and snow slant with the wind, grass, trees, smoke and cloaks lean downwind, puddles lie after rain, snow settles when it is cold enough, the Coast has its morning sea-fog, fewer people walk the roads in a storm, and the HUD names the real weather (in the Valley, "the standing rain"). Record: `story/Game Layer/Phase 183 - Weather (record).md`.
+
+| | |
+|---|---|
+| ![Rain on a west wind at Oakhaven, slanting across the view](screenshots/p183/p183-rain-wind.jpg) | ![The HUD names the weather: rain, wind from the west](screenshots/p183/p183-hud.jpg) |
+| ![The street an hour before the rain](screenshots/p183/p183-dry-before.jpg) | ![The same street in the rain](screenshots/p183/p183-rain-after.jpg) |
+| ![Puddles after rain, under a clearing sky](screenshots/p183/p183-puddles.jpg) | ![Sea-fog on Port Cantabile's quays at dawn](screenshots/p183/p183-seafog.jpg) |
+| ![A westerly: the oak and the grass lean downwind](screenshots/p183/p183-westerly.jpg) | ![Chimney smoke streaming east in a westerly](screenshots/p183/p183-smoke.jpg) |
+| ![The prologue's Greenroot road on the nineteenth of Frostmonth, the book's snow](screenshots/p183/p183-snow.jpg) | |
+
+<p align="center"><img src="screenshots/p183/p183-front.gif" alt="A front comes in at Oakhaven: clear, the cloud thickening, rain, the wind rising" width="480"></p>
+
 **The Weeping Canopy over the Grove, and under it (Phase 146, 7 December 2026).** The Weeping Plaza is now a mile of white marble round the Canopy's foot (the owner's ruling; Book One and the bibles changed to match), and the Sunken Court is its south side. The Canopy (design D: the braided needle under one weeping dome, a kilometre high) is baked from its 3D model into full-sky maps and painted over the Grove's sky in both views, with the hour's light and the mist; its crystals twinkle one by one, slowly, at dusk and at night (Options > Graphics "Canopy crystals twinkle"). Roots come up through the marble at the Court's north edge, and the root path leads to **Under the Canopy**, the trunk's foot: the basin round the roots, P1.2's candles facing in, a seam where you can hear the Chorister saying names (Halder Wick first), a pool that shows a stranger's morning. Two new scores: *The Canopy* on the Court and its streets, *Under the Canopy* at the foot. Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and under it (record).md`. **The pool's memories (146e):** the pool between the roots shows a stranger's moment from any age of the Canopy's ten thousand years of dead, seventy-six of them painted and written by hand, one at random each look and none again until all have been seen; it comes up through the water, holds, and a drop takes it. Record: `story/Game Layer/Phase 146e - The pool's memories (record).md`.
 
 | | |
@@ -147,6 +159,13 @@ Windows sit in the outside walls, as many and as fine as the people could pay fo
 - the painted people are enlarged in two passes, 1.5 times as fast, pixel for pixel the same.
 
 The speed tool now measures six more places. Record: `story/Game Layer/Optimisation of 8 Dec 2026.md`.
+
+**The optimisation of 9 December 2026.** The places of 8 December were measured on the slowed machine: the Organum's road, square and Chapel at the midday office (124 seated), the Valley from the Combe and in the rain, the scriptorium, Cantabile's Lantern Yard and Long Mole, the Boar and Oakhaven at supper, and the burying ground. None of the new work is a large cost (the Organum at most 2% of the processor). Compared with Phase 173, the old places are no slower beyond the machine's own swing; the one new cost that shows is the crowds' change of clothes (about 1–3% of the world's step). The Organum's 18.6 ms reading was the clock under load: the same 1,628 pixels each frame, 0.1–0.6 ms at the median.
+- **Changed:** Oakhaven's placements and named routines no longer walk the town's 394 things thirteen times a step to change nothing. Their cost is down by 55–60% (for example 46 to 21 ms per 5 s on the Low preset). The game does exactly what it did before, checked against the old code over a whole day.
+- **Tried and undone:** sharing one walk grid among the lived-in rooms' walkers. It was exact, but it saved under a millisecond a walk.
+- **The speed tool:** each scene's hour now really is set (since 8 Dec a line had slipped into a comment), and it can measure the extras and the arrival itself.
+
+Record: `story/Game Layer/Optimisation of 9 Dec 2026.md`.
 
 **Rooms lived in (Phase 160, 8 December 2026).** Twenty-five rooms of the Reach before the Rite now have their own structure:
 - the ceiling is at the room's own height, held up by beams, joists or rafters (the Boar's "low black beams", the Greenhall's carved tie-beams and posts);

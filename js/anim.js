@@ -257,6 +257,7 @@ function animDeco(e, dt, T, outdoor) {
   if (ANIM.trees.has(sp) && outdoor) {
     const gust = 0.7 + 0.3 * Math.sin(T * 0.23 + e.x * 0.05);
     e.animSkew = gust * (0.016 * Math.sin(T * 0.9 + e.x * 0.35 + e.y * 0.2) + 0.006 * Math.sin(T * 2.3 + s));
+    if (ANIM.treeLean) e.animSkew += ANIM.treeLean * (0.8 + 0.2 * gust);   // (Phase 183) crowns lean downwind (js/weather.js sets it)
   } else if (ANIM.hanging.has(sp)) {
     e.animSkew = (sp === 'bigbell' ? 0.012 : 0.03) * Math.sin(T * (sp === 'bigbell' ? 0.7 : 1.3) + s);
   } else if (ANIM.fire.has(sp)) {

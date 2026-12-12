@@ -33,8 +33,13 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
         KIT12.endAll(); KIT12.resetCooldowns();
         loadMap(map || 'clearing', { x: x == null ? 22.5 : x, y: y == null ? 20.5 : y, dir: dir == null ? -Math.PI / 2 : dir });
         G.state = 'play'; G.fadeT = 0; Engine.setWeather({}); PARTICLES.list.length = 0; G.keys = {}; G.vel.x = G.vel.y = 0;
+        if (typeof Weather !== 'undefined' && Weather.hold) Weather.hold('clear');   // (Phase 183) the sky is the clock's now: hold it, so a replay is not rained on halfway
         for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].kind === 'enemy') G.ents.splice(i, 1);
         G.dead = false; G.player.hp = G.player.hpMax; G.noise = 2; G.attack.t = 0; G.song.t = 0; G.songFx = 0; G.hurtT = 0; G.murmurT = 0; G.whistleT = 0; G.webT = 0; G.stillT = 0; G.throwReady = 0;
+        // (Phase 183) and the glass-lock and root-ward timers, as the game's own reset does (js/game.js:156): a proctor's hand-press
+        // in one replay left G.glassLock > 0, and a hound fears a glassed player only while it is 0 (js/game.js:590), so the next
+        // replay's hound first stepped differently. Weather.apply's per-frame Math.random draw (gone in Phase 183) had masked it.
+        G.glassLock = 0; G.rootWard = 0;
         G.player.fat = G.player.fatMax; G.player.voice = G.player.voiceMax; UPG.blocking = false; UPG.parryCool = 0; UPG.parryWindow = 0;
         G.player.inv = G.player.inv.filter(s => !s.id.startsWith('p12_')); G.flags.p12k_probe = undefined; delete G.flags.p12k_probe;
         G.player.crime = null; if (typeof crimeState === 'function') crimeState().bounty = 0;
@@ -90,10 +95,12 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
     ok(sw.stored && sw.stored.flask === false && sw.stored.net === false, 'the switches persist (octave.kit12.v1)');
 
     const trace = await page.evaluate(() => {
-      const base = JSON.stringify(G.player);
+      const base = JSON.stringify(G.player), tod0 = G.tod;
       const run = (mode) => {
         for (const k of ['flask', 'jar', 'net']) KIT12.setSwitch(k, mode === 'on');
         Object.assign(G.player, JSON.parse(base)); __seed(4242); __stage(); G.player.hp = G.player.hpMax; G.noise = 2;
+        G.tod = tod0;   // (Phase 183) every replay at the same hour: the clock ran on between replays, and once a replay crossed 18:00 its
+        // ambient sound at four seconds took the rat branch (js/upgrades.js tickAmbient draws Math.random only after dusk), so the stream parted
         if (window.HUNTERS13 && HUNTERS13.resetState) HUNTERS13.resetState();   // Phase 13 scent trails remember where you walked; start each run clean
         if (typeof UPG !== 'undefined') UPG._ambT = 4;   // the birds' and rats' timer (js/upgrades.js tickAmbient): the live game loop runs it down in real time between steps, so start each run with it at its first value (4 Dec 2026)
         const es = [__mk('proctor', 22.5, 19.3, 'chase'), __mk('hound', 23.4, 19.0, 'chase'), __mk('proctor', 21.3, 19.6, 'chase'), __mk('drowned', 24, 18, 'idle')];
