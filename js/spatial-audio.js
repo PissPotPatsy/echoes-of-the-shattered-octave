@@ -199,6 +199,18 @@ const SPATIAL = (() => {
     const outdoor = !!G.map.outdoor;
     out.indoors = !outdoor;
     const st = Weather.state;
+    // (Phase 183, GFX.weatherFx) the rain by its strength and the wind on every outdoor map (js/weather183.js)
+    let W = null; try { if (typeof WEATHER183 !== 'undefined' && WEATHER183.fx() && !Weather.held && !Weather.pinned) W = WEATHER183.here(); } catch (e) { W = null; }
+    if (W) {
+      const r = clamp(W.rain + (W.kind === 'sleet' ? 0.5 * W.snow : 0), 0, 1);
+      if (r > 0.02) {
+        if (outdoor) { out.rain = (0.025 + 0.075 * r) * lvl; out.cut = 5200; }
+        else if (DEEP[G.map.music]) { out.rain = 0.004 * lvl; out.cut = 300; }
+        else { out.rain = (0.016 + 0.05 * r) * lvl; out.cut = 650; }
+      }
+      if (outdoor) out.wind = clamp(W.wind, 0, 1) * (WILLOWS[G.mapId] ? 0.075 : 0.05) * lvl;
+      return out;
+    }
     if (st === 'rain' || st === 'storm') {
       const heavy = st === 'storm' ? 1 : 0;
       if (outdoor) { out.rain = (0.05 + 0.04 * heavy) * lvl; out.cut = 5200; }

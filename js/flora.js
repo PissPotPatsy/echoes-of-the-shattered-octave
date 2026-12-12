@@ -230,6 +230,8 @@ const FLORA = (() => {
       const rx = -Math.sin(cam.dir), ry = Math.cos(cam.dir);              // screen-right in the world
       const ease = dt > 0 ? 1 - Math.exp(-14 * dt) : 0, back = dt > 0 ? 1 - Math.exp(-3.2 * dt) : 0;
       const amp0 = (0.04 + 0.08 * wind) * (GFX.reduceMotion ? 0.25 : 1), S = typeof Engine.getScale === 'function' ? Engine.getScale() : 1;
+      // (Phase 183) a steady lean downwind: the wind's component across the view (js/weather183.js)
+      let lean = 0; try { if (map.outdoor && (typeof WEATHER183 !== 'undefined' && WEATHER183.fx() && typeof Weather !== 'undefined' && !Weather.held && !Weather.pinned)) lean = Math.max(-1, Math.min(1, WEATHER183.across(cam.dir))) * 0.1 * (GFX.reduceMotion ? 0.25 : 1); } catch (e) { lean = 0; }
       for (let i = 0; i < list.length; i++) {
         const e = list[i];
         const dx = e.x - cam.x, dy = e.y - cam.y, d2 = dx * dx + dy * dy;
@@ -249,7 +251,7 @@ const FLORA = (() => {
         e._fb = b + (target - b) * (Math.abs(target) > Math.abs(b) ? ease : back);
         // a lean under a render pixel cannot be seen but would push the sprite onto the engine's slow path,
         // so far tufts stay upright: sprite height in pixels is about 150 * S * scale / distance
-        let skew = sway + e._fb;
+        let skew = sway + lean * reedK * e._fa + e._fb;
         if (Math.abs(skew) * 150 * S * (e.scale || 1) < 0.5 * Math.sqrt(d2)) skew = 0;
         e.animSkew = skew;
         e.animSY = 1 - Math.min(0.2, Math.abs(e._fb) * 0.45);

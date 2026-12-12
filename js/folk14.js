@@ -104,6 +104,7 @@ const FOLK14 = (() => {
     env.snow = st === 'snow';
     env.wet = st === 'rain' || st === 'storm' || st === 'snow';
     env.wind = 0; try { if (env.outdoor && typeof Weather !== 'undefined') env.wind = clamp(+Weather.wind || 0, 0, 1); } catch (e) { /* none */ }
+    env.wside = 0; try { if (env.outdoor && (typeof WEATHER183 !== 'undefined' && WEATHER183.fx() && typeof Weather !== 'undefined' && !Weather.held && !Weather.pinned)) env.wside = clamp(WEATHER183.across(Engine.cam.dir), -1, 1); } catch (e) { /* none */ }   // (Phase 183) capes stream downwind
     env.cold = m ? coldOf(m, G.tod) : 0;
     env.hour = ((((G.tod % 1) + 1) % 1) * 24 + 1e-7) % 24;
     env.fires.length = 0;
@@ -276,6 +277,7 @@ const FOLK14 = (() => {
     let v = 0;
     if (mv > 0.12) v += CFG.sway.walk * mv * Math.sin((e._phase || 0) * 1.0 + s) ;
     if (env.outdoor && env.wind > 0.12) v += CFG.sway.wind * env.wind * (0.6 * Math.sin(T * 2.3 + s) + 0.4 * Math.sin(T * 5.1 + s * 2));
+    if (env.wside) v += CFG.sway.wind * 0.7 * env.wside;
     return clamp(Math.round(v * amp), -CFG.sway.maxPx, CFG.sway.maxPx);
   }
 

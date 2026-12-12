@@ -270,7 +270,9 @@ const FIRESMOKE = (() => {
   let windX = 0, windY = 0, lastSkyDay = 1;
   function setWind(T) {
     const w = (typeof Weather !== 'undefined' && Weather && typeof Weather.wind === 'number') ? Weather.wind : 0.15;
-    const a = 0.55 + 0.3 * Math.sin(T * 0.045), sp = (0.12 + w * 1.5) * (reduced() ? 0.3 : 1);
+    let a = 0.55 + 0.3 * Math.sin(T * 0.045); const sp = (0.12 + w * 1.5) * (reduced() ? 0.3 : 1);
+    // (Phase 183) smoke leans the way the wind blows (js/weather183.js), not a made-up direction
+    try { if ((typeof WEATHER183 !== 'undefined' && WEATHER183.fx() && typeof Weather !== 'undefined' && !Weather.held && !Weather.pinned)) { const v = WEATHER183.windVec(); if (v.k > 0.02) a = v.ang; } } catch (e) { /* the old drift */ }
     windX = Math.cos(a) * sp; windY = Math.sin(a) * sp;
   }
 

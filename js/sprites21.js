@@ -780,7 +780,7 @@ void main() {
   function collectSmoke() {
     if (typeof FIRESMOKE === 'undefined' || !FIRESMOKE.count) return;
     const outdoor = !!V.outdoor, light = V.light == null ? 1 : V.light, amb = V.ambient || 0, fg0 = V.fog || [0, 0, 0], fog = [fg0[0] * 255, fg0[1] * 255, fg0[2] * 255];
-    const fogD = Math.max(4, fogDist), noFlash = !!GFX.noFlash, eye = V.eye;
+    const fogD = Math.max(4, fogDist), noFlash = !!GFX.noFlash, eye = V.eye, wxFx = GFX.weatherFx === true;
     let seed = 0;
     FIRESMOKE.each((p) => {
       seed++;
@@ -803,9 +803,11 @@ void main() {
       else if (p.life >= 2.4) { r0 = 0.05; r1 = 0.31; a0 = 0.41; warm = 1; }
       else { r0 = 0.04; r1 = 0.125; a0 = 0.5; warm = 1; }
       const rw = r0 + (r1 - r0) * Math.sqrt(t);
-      const fadeIn = Math.min(1, t / 0.12), A = a0 * fadeIn * (1 - t);
+      const fadeIn = Math.min(1, t / 0.12), A = a0 * fadeIn * (1 - t) * (p.kind === 0 && !warm && wxFx ? 1.35 : 1);
       if (A < 0.012) return;
-      const br = p.kind === 1 ? 232 : 168, bg = p.kind === 1 ? 236 : 164, bb = p.kind === 1 ? 240 : 168;
+      // (Phase 183, GFX.weatherFx) chimney smoke is wood smoke: darker and a little denser, so it reads against a grey sky as it leans downwind
+      const wood = p.kind === 0 && !warm && wxFx;
+      const br = p.kind === 1 ? 232 : wood ? 104 : 168, bg = p.kind === 1 ? 236 : wood ? 100 : 164, bb = p.kind === 1 ? 240 : wood ? 106 : 168;
       const f = Math.max(0, 1 - d / fogD);
       let cr, cg, cb;
       if (outdoor) { cr = (br * f + fog[0] * (1 - f)) * light; cg = (bg * f + fog[1] * (1 - f)) * light; cb = (bb * f + fog[2] * (1 - f)) * light; }
