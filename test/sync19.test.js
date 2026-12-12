@@ -197,6 +197,9 @@ const TRACE = () => {
     await guest.page.waitForFunction(() => SYNC19.isGuest(), null, { timeout: 8000 });
     await host.page.waitForFunction(() => SYNC19.isHost());
     await guest.page.waitForFunction(() => SYNC19.stats().recon > 3, null, { timeout: 5000 });
+    // the census goes over in chunks and must be acknowledged whole before the guest's copy is complete (Phase 185):
+    // a slow guest takes longer than a few reconciliations
+    await host.page.waitForFunction(() => { const H = SYNC19._internal.H, gs = H.gs; return !!gs && gs.ackEp === H.ep && H.done.has(gs.ackQ); }, null, { timeout: 15000 });
     {
       const h = await host.page.evaluate(() => ({ map: G.mapId, n: G.ents.length, vis: G.ents.filter((e) => !e.hidden && !e.dead).length }));
       const g = await guest.page.evaluate(() => ({ map: G.mapId, n: G.ents.length, vis: G.ents.filter((e) => !e.hidden && !e.dead).length, st: G.state, figs: SYNC19.figures().length, msgs: document.getElementById('msgs').textContent }));
@@ -212,6 +215,29 @@ const TRACE = () => {
           const extra = []; for (const g0 of Gs) { const k = g0.split(' ').slice(0, 2).join(' '); if (hc.get(k) > 0) hc.set(k, hc.get(k) - 1); else extra.push(g0); }
           const missing = []; for (const [k, n] of hc) if (n > 0) missing.push(k + ' x' + n);
           console.log('  guest has, host has not:', JSON.stringify(extra.slice(0, 14))); console.log('  host has, guest has not:', JSON.stringify(missing.slice(0, 14))); }
+      }
+      // Phase 185: a census is complete only in the lineage the guest acknowledges. A slow guest acknowledges a full
+      // census snapshot cut short by the size limit AFTER the host has sent the rest on another base; what the host
+      // builds on that acknowledgement must still carry what it lacks (Oakhaven's graveyard, the far end of the map),
+      // or the guest's copy drops them for good (the census came up 12 short, intermittently)
+      {
+        relay.cut = true;   // the snapshot built here is the test's own: the guest never receives it
+        const r = await host.page.evaluate(() => {
+          const I = SYNC19._internal, H = I.H, gs = H.gs, ring = H.ring.get(gs.ackQ);
+          if (!ring) return { err: 'no acknowledged base' };
+          const sids = G.map.entities.filter((e) => e && H.sid.has(e)).map((e) => [e, H.sid.get(e)]);
+          const far = sids.filter(([e, s]) => ring.has(s) && Math.hypot(e.x - gs.x, e.y - gs.y) > 40).map(([, s]) => s);
+          const cut = new Map(ring); for (const s of far) cut.delete(s);
+          const was = [gs.ackQ, gs.ackEp];
+          const qF = ++H.q; H.ring.set(qF, cut); gs.ackQ = qF; gs.ackEp = H.ep;   // the guest acknowledges a cut-short census
+          H.lastSnap = 0; I.hostTick();
+          const next = H.ring.get(H.q), q = H.q;
+          // and back as it was: the real lineage goes on (the relay held this snapshot back from the guest)
+          for (const k of [qF, q]) { H.ring.delete(k); H.done.delete(k); } [gs.ackQ, gs.ackEp] = was;
+          return { far: far.length, back: far.filter((s) => next && next.has(s)).length, q, qF };
+        });
+        relay.cut = false;
+        ok(!r.err && r.far > 0 && r.back === r.far, 'a snapshot built on a census cut short carries the rest of the map (' + JSON.stringify(r) + ')');
       }
       ok(g.n === h.n && g.vis === h.vis, 'the census gives the guest the host\'s entities (' + g.n + ' / ' + g.vis + ' visible)');
       ok(g.st === 'play' && g.figs === 1 && (await host.page.evaluate(() => SYNC19.figures().length)) === 1, 'each side sees one remote traveller');
@@ -331,10 +357,13 @@ const TRACE = () => {
       await host.page.evaluate(() => { transfer({ map: 'tavern', useSpawn: true }); G.state = 'play'; });
       await guest.page.waitForFunction(() => G.mapId === 'tavern', null, { timeout: 5000 });
       await guest.page.waitForTimeout(400);
+      // the census goes over in chunks and must be acknowledged whole before the guest's copy is complete (Phase 185):
+      // a slow guest takes longer than a few reconciliations
+      await host.page.waitForFunction(() => { const H = SYNC19._internal.H, gs = H.gs; return !!gs && gs.ackEp === H.ep && H.done.has(gs.ackQ); }, null, { timeout: 15000 });
       const hp = await host.page.evaluate(() => [Engine.cam.x, Engine.cam.y]);
       const gp = await guest.page.evaluate(() => [Engine.cam.x, Engine.cam.y, G.ents.length]);
       const hn = await host.page.evaluate(() => G.ents.length);
-      ok(Math.hypot(hp[0] - gp[0], hp[1] - gp[1]) < 2 && gp[2] === hn, 'the guest follows the host into the tavern and lands beside them (' + Math.hypot(hp[0] - gp[0], hp[1] - gp[1]).toFixed(2) + ' tiles)');
+      ok(Math.hypot(hp[0] - gp[0], hp[1] - gp[1]) < 2 && gp[2] === hn, 'the guest follows the host into the tavern and lands beside them (' + Math.hypot(hp[0] - gp[0], hp[1] - gp[1]).toFixed(2) + ' tiles; ' + gp[2] + ' entities for the host\'s ' + hn + ')');
       await host.page.evaluate(() => { loadMap('oakhaven', { x: 23.5, y: 6.5, dir: Math.PI / 2 }); G.state = 'play'; });
       await guest.page.waitForFunction(() => G.mapId === 'oakhaven', null, { timeout: 5000 });
       ok(true, 'and back out into Oakhaven');
