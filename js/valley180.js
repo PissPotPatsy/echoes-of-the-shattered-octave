@@ -793,13 +793,51 @@ const VALLEY180 = (function () {
       o.connect(g).connect(A.sfxBus || A.master); o.start(t); o.stop(t + 0.8);
     } catch (e) { warnOnce('whine', e); }
   }
+  // (the optimisation of 12 Dec 2026) the lattice by whole cell, across, along and up, built once for the DROPS it was
+  // made from. A drop met is within 0.42 of the walker across and along, and from the feet to 1.05 above them, so it lies
+  // in the walker's cell or the next one each way, and in the layers from the feet's to the one above feet + 1.05; one
+  // layer more each way is asked so no rounding can leave a drop out. Every drop asked meets the old test unchanged, in
+  // ascending index order (the order the old walk over all of DROPS met them), so the same drops burst in the same order.
+  const NEAR = { of: null, x0: 0, y0: 0, z0: 0, nx: 0, ny: 0, nz: 0, start: null, idx: null, out: new Int32Array(512), n: 0 };
+  function dropsNear(x, y, feet) {
+    const g = NEAR;
+    if (g.of !== DROPS) {
+      let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+      for (let i = 0; i < DROPS.length; i += 4) { const a = Math.floor(DROPS[i]), b = Math.floor(DROPS[i + 1]), c = Math.floor(DROPS[i + 2]); if (a < x0) x0 = a; if (a > x1) x1 = a; if (b < y0) y0 = b; if (b > y1) y1 = b; if (c < z0) z0 = c; if (c > z1) z1 = c; }
+      if (!(x1 >= x0)) { x0 = y0 = z0 = 0; x1 = y1 = z1 = -1; }
+      const nx = x1 - x0 + 1, ny = y1 - y0 + 1, nz = z1 - z0 + 1, cells = Math.max(0, nx * ny * nz);
+      const cellOf = (i) => ((Math.floor(DROPS[i + 2]) - z0) * ny + (Math.floor(DROPS[i + 1]) - y0)) * nx + (Math.floor(DROPS[i]) - x0);
+      const start = new Int32Array(cells + 1), idx = new Int32Array(DROPS.length / 4);
+      for (let i = 0; i < DROPS.length; i += 4) start[cellOf(i) + 1]++;
+      for (let c = 0; c < cells; c++) start[c + 1] += start[c];
+      const fill = start.slice(0, cells);
+      for (let i = 0; i < DROPS.length; i += 4) idx[fill[cellOf(i)]++] = i;          // ascending within each cell
+      Object.assign(g, { of: DROPS, x0, y0, z0, nx, ny, nz, start, idx });
+    }
+    let out = g.out, n = 0;
+    const ax0 = Math.max(0, Math.floor(x) - 1 - g.x0), ax1 = Math.min(g.nx - 1, Math.floor(x) + 1 - g.x0);
+    const ay0 = Math.max(0, Math.floor(y) - 1 - g.y0), ay1 = Math.min(g.ny - 1, Math.floor(y) + 1 - g.y0);
+    const az0 = Math.max(0, Math.floor(feet) - 1 - g.z0), az1 = Math.min(g.nz - 1, Math.floor(feet + 1.05) + 1 - g.z0);
+    for (let az = az0; az <= az1; az++) for (let ay = ay0; ay <= ay1; ay++) for (let ax = ax0; ax <= ax1; ax++) {
+      const c = (az * g.ny + ay) * g.nx + ax;
+      for (let j = g.start[c], e = g.start[c + 1]; j < e; j++) {
+        if (n === out.length) { const o2 = new Int32Array(out.length * 2); o2.set(out); out = g.out = o2; }
+        // insertion into ascending order (a few dozen at most)
+        const v = g.idx[j]; let k = n++; while (k > 0 && out[k - 1] > v) { out[k] = out[k - 1]; k--; } out[k] = v;
+      }
+    }
+    g.n = n;
+    return out;
+  }
   // the drops the walker meets at the curtain's edge
   function meetDrops(dt) {
     if (!DROPS) buildDrops();
     const c = Engine.cam; if (c.y < DROP_BOX.y0 - 1 || c.x < DROP_BOX.x0 || c.x > DROP_BOX.x1) return;
     const feet = G.player.feet || 0, r2 = 0.42 * 0.42;
     let n = 0;
-    for (let i = 0; i < DROPS.length; i += 4) {
+    const near = dropsNear(c.x, c.y, feet), nn = NEAR.n;
+    for (let q = 0; q < nn; q++) {
+      const i = near[q];
       const dx = DROPS[i] - c.x, dy = DROPS[i + 1] - c.y; if (dx * dx + dy * dy > r2) continue;
       const dz = DROPS[i + 2] - feet; if (dz < 0 || dz > 1.05) continue;
       if (R.burst.has(i)) continue;
