@@ -1220,6 +1220,33 @@ const ROOMS178 = (function () {
 
   // ---- reading, taking, and the clock of the breach
   if (typeof ITEMS !== 'undefined') BK.forEach((b, n) => { if (!ITEMS[BKI + n]) ITEMS[BKI + n] = { name: b.t, sprite: 'lib_book', use: 'r178_book', value: 1, key: true, desc: b.l + ' Read it from your pack; reading does not use it up.' }; });
+  // each book's own pixel icon in the pack (test/folk20: every item has one, and no two items look alike). The shape follows
+  // what the book is (a ledger, a single sheet, a small book, a bound volume); the cover's colour (n mod 8) and its title
+  // bands (n div 8) make each of the 32 its own. Phase 185.
+  if (typeof ICONS !== 'undefined' && ICONS && ICONS.PIX) {
+    const COV = ['#6b3a26', '#3f4f2e', '#2e3f5c', '#5c2e3a', '#7a6234', '#4a3a5a', '#2f5450', '#5a4630'];
+    BK.forEach((b, n) => {
+      const id = BKI + n; if (Object.prototype.hasOwnProperty.call(ICONS.PIX, id)) return;
+      const what = String(b.l || '') + ' ' + String(b.m || '');
+      const shape = /\bsheet\b|ruling|folded/i.test(what) ? 'sheet' : /ledger|register|account|tall/i.test(what) ? 'tall' : /small|little|pocket|tied/i.test(what) ? 'small' : 'book';
+      const cov = COV[n % 8], bands = 1 + (n >> 3);
+      ICONS.PIX[id] = (d) => {
+        if (shape === 'sheet') {
+          d.layer('#e8dcc0').rect(5, 3, 14, 18);
+          const ink = d.layer('#5a4a3a'); for (let k = 0; k < 6; k++) ink.rect(7, 6 + k * 2, 10 - (k & 1) * 3, 1);
+          d.layer(cov).rect(5, 3, 14, 2);
+          for (let k = 0; k < bands; k++) d.mark('#c9b27a', 7 + k * 3, 19);
+          return;
+        }
+        const x = shape === 'small' ? 7 : 5, y = shape === 'tall' ? 2 : shape === 'small' ? 6 : 4, w = shape === 'small' ? 10 : shape === 'tall' ? 12 : 13, h = shape === 'tall' ? 20 : shape === 'small' ? 13 : 17;
+        d.layer('#efe4c8').rect(x + 2, y + 1, w, h - 1);
+        d.layer(cov).rect(x, y, w, h);
+        d.layer('#1e1612').rect(x, y, 2, h);
+        const band = d.layer('#c9b27a'); for (let k = 0; k < bands; k++) band.rect(x + 3, y + 3 + k * 3, w - 5, 1);
+        if (shape === 'small') d.layer('#3a2a1a').rect(x + w, y + Math.floor(h / 2) - 1, 2, 2);   // the lace it is tied with
+      };
+    });
+  }
   if (typeof READING !== 'undefined' && READING && READING.SOURCES) BK.forEach((b) => { READING.SOURCES[b.t] = { style: 'parch', kind: 'Volume' }; });
   if (typeof useDeco === 'function') {
     const _ud = useDeco;
