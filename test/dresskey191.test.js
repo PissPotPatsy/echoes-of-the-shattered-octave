@@ -52,15 +52,15 @@ const looks = (page, scenes, pre) => page.evaluate(([scenes, pre]) => {
     G.state = 'play';
     for (let k = 0; k < 4; k++) { G.state = 'play'; if (G.player) G.player.hp = G.player.hpMax; G.dead = false; update(0.25); }
     try { closeModal(); hide('#event'); } catch (x) { /* none */ }
-    const row = {}, dup = [];
+    const row = {}, dup = [], who = {};
     for (const e of G.map.entities) {
       if (!e || e.kind !== 'npc' || !e.sprite || e._s176spr != null || e._l160p) continue;   // (a sleeper is painted into a bed; a sitter is lived160's)
       const k = D.identity(e, G.map);
       if (k == null) continue;
       if (k in row) dup.push(k);
-      row[k] = base(e.sprite);
+      row[k] = base(e.sprite); who[k] = e.id;
     }
-    out[id + '@' + h] = { row, dup };
+    out[id + '@' + h] = { row, dup, who };
   }
   return out;
 }, [scenes, pre || '']);
@@ -93,6 +93,12 @@ const compare = (A, B) => {
     const LA2 = await looks(A.page, SCENES);
     const same = compare(LA, LA2);
     check(same.diff.length === 0 && same.seen.n > 150, 'the same page, the same scenes twice: the same clothes (' + same.seen.n + ' people; ' + same.diff.slice(0, 4).join(' | ') + ')');
+
+    // the people with their own name keep the clothes they wore before (measured on main, 12 Dec, at 11:00 and 19:45)
+    const KEEP = { 'cantabile_harbour kit:p157_sheet:p157sheet#0': 'd182_cant_boat', 'p31_bellyard own:p31_sweeper#0': 'd182_wg_coat5', 'p31_bellyard own:p31_jugs#0': 'd182_wg_coat2', 'p31_bellyard own:p31_shutters#0': 'hollow', 'p146_willows p146:door:hollow': 'd182_wg_coat3', 'p146_willows p146:basket:hollow': 'd182_wg_apron1', 'p146_cordon p146c:pole:hollow': 'd182_wg_apron2' };
+    const LK = await looks(A.page, [['cantabile_harbour', 2, 11], ['p31_bellyard', 2, 11], ['p146_willows', 2, 11], ['p146_cordon', 2, 11]]);
+    const keptBad = Object.entries(KEEP).filter(([k, s]) => { const [map, id] = k.split(' '); const v = LK[map + '@11']; return !v || !v.row || v.row[id] !== s; }).map(([k, s]) => { const [map, id] = k.split(' '); const v = LK[map + '@11']; return k + '=' + (v && v.row ? v.row[id] : v) + ' (want ' + s + ')'; });
+    check(keptBad.length === 0, 'the seven people with their own name keep the clothes they wore before (' + keptBad.join(' | ') + ')');
 
     // 1. two pages whose modules load differently, with another history before the scenes
     const B = await boot(browser, { block: ['festivals12', 'synod15'] });
@@ -134,6 +140,15 @@ const compare = (A, B) => {
     for (const L of [LA, LH]) for (const [sc, v] of Object.entries(L)) if (v && v.row) for (const [k0, s] of Object.entries(v.row)) { const k = sc.split('@')[0] + ' ' + k0; n++; if (k in all && all[k] !== s) bad.push(k + ' ' + all[k] + '/' + s); all[k] = s; }
     lampRounds = await C.page.evaluate(() => { const r = new Set(); for (const h of [19, 20.25, 21.25]) { G.day = 2; G.tod = h / 24; loadMap('oakhaven'); update(0.25); for (const e of G.map.entities) if (e && e.id === 'p157_lamp' && e._p148 && e._p148.walk) r.add(e._p148.k + ':' + e._p148.walk.pts[0].join(',')); } return [...r]; });
     check(bad.length === 0 && n > 300, 'at every hour the same people wear the same clothes (' + n + ' sightings; ' + bad.slice(0, 4).join(' | ') + ')');
+    // and a person alone of their id in a place is the same person at every hour (Port Cantabile's seller of glass shot
+    // was the kit's sixth at one hour and its seventh at another). (LIFE155's travellers are their journeys: the fisher
+    // out at 05:00 and the one out at 15:00 are two people.)
+    const one = {}, drift = [];
+    for (const L of [LA, LH]) for (const [sc, v] of Object.entries(L)) if (v && v.who) {
+      const c = {}; for (const id of Object.values(v.who)) c[id] = (c[id] || 0) + 1;
+      for (const [k, id] of Object.entries(v.who)) if (c[id] === 1 && !/^p155:/.test(k)) { const kk = sc.split('@')[0] + ' ' + id; if (kk in one && one[kk] !== k) drift.push(kk + ': ' + one[kk] + ' / ' + k); one[kk] = k; }
+    }
+    check(drift.length === 0 && Object.keys(one).length > 20, 'a person alone of their id in a place has the same identity at every hour (' + Object.keys(one).length + '; ' + drift.slice(0, 4).join(' | ') + ')');
     console.log('  (lamplighters\' rounds seen: ' + lampRounds.join(' ') + ')');
 
     // the switch off: nobody in a new look, and on again the same clothes

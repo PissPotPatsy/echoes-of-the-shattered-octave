@@ -28,7 +28,8 @@
 //  the painting (FACES124's mask). So the new people are paintings like the named ones, not drawn blocks, and the moving-
 //  paintings rig finds them (PAINTFOLK auto-rig). Sprites are painted the first time a region needs them; nothing at boot.
 //  WHO: an entity whose id is a crowd id (p60_*, p152_*, p157_*, p160_*, ...) and whose picture is a crowd picture. Its
-//  look is chosen by a fixed hash of its id and home cell, so it wears the same clothes every time. No Math.random.
+//  look is chosen by a fixed hash of who it is (Phase 191: DRESS182.identity, a stable name, never its place in the list,
+//  its spawn cell or the clock), so it wears the same clothes every time, on every page. No Math.random.
 //  WHERE: one pass after every loadMap and over each new person after every update; LIVED160's sitters are dressed in
 //  lookOf (so their seated picture is the region's), LIFE155's travellers wear their HOME region's clothes on the road,
 //  and PEOPLE148's kit asks kitLook for a pair or walkers given no look (the default that put the Watch on the coast).
@@ -383,16 +384,26 @@ const DRESS182 = (function () {
   // ---------------------------------------------------------------- who a person is (Phase 191)
   // A person's look follows a stable identity: never their place in the map's list (other modules' people shift it),
   // never where they were spawned (a walker's round is wherever the clock and the crowd let it start), never the clock.
-  //   - a name their module gives them: the Organum's (e._p179), the festivals' crew and trappers (e._p12f);
+  //   - a name their module gives them: the Organum's (e._p179), the festivals' crew and trappers (e._p12f), the Chapel's
+  //     congregation (e._p15s), the Willow Walks' and the Cordon's Hollows (e.p146, e.p146c);
   //   - LIFE155's travellers: their journey and their place in its party (the same clothes on every map of the road);
-  //   - people148's kit: their id, their talk set and their creation ordinal in the module's kit;
+  //   - people148's kit: their id, their talk set, and their creation ordinal among the module's people of that id and set;
   //   - anyone else: their own id, and for a second or third person of the same id in the same place, their ordinal
   //     among the people of that id, the map's own people (saved with the map) counted apart from the passing ones.
-  const OWN_NAME = ['_p12f'];
+  const OWN_NAME = ['_p12f', '_p15s', 'p146', 'p146c'];
   function ordinal(m, e, own) {
     const a = m && Array.isArray(m.entities) ? m.entities : null; if (!a) return 0;
     let n = 0;
     for (let i = 0; i < a.length; i++) { const o = a[i]; if (o === e) return n; if (o && o.kind === 'npc' && o.id === e.id && !o.transient === own && !named(o)) n++; }
+    return n;
+  }
+  // a kit person's place among the module's people of the same id and talk set (the kit's own count, k, also counts
+  // whoever was made before them in the kit, and a spot that was blocked at one hour shifts it: Port Cantabile's seller
+  // of glass shot is the kit's sixth at one hour and its seventh at another)
+  function kitOrdinal(m, e) {
+    const a = m && Array.isArray(m.entities) ? m.entities : null; if (!a) return 0;
+    const k = e._p148.k | 0, set = e._p148.set; let n = 0;
+    for (let i = 0; i < a.length; i++) { const o = a[i]; if (o && o !== e && o.kind === 'npc' && o.id === e.id && o._p148 && o._p148.set === set && !o._p155 && (o._p148.k | 0) < k) n++; }
     return n;
   }
   const named = (e) => (typeof e._p179 === 'string') || (e._p155 && e._p148) || (e._p148 && e._p148.k != null) || OWN_NAME.some((t) => e[t] != null && e[t] !== false);
@@ -402,13 +413,23 @@ const DRESS182 = (function () {
     let k;
     if (typeof e._p179 === 'string') k = 'p179:' + e._p179;
     else if (e._p155 && e._p148) k = 'p155:' + String(e._p155).split(':')[0] + ':' + ((e._p148.k | 0) - (e._p148.g | 0)) + ':' + (e.id || '');
-    else if (e._p148 && e._p148.k != null) k = 'kit:' + (e.id || '') + ':' + (e._p148.set || '') + ':' + (e._p148.k | 0);
-    else { const t = OWN_NAME.find((x) => e[x] != null && e[x] !== false); if (t) k = t.slice(1) + ':' + e[t] + ':' + (e.id || ''); }
+    else if (e._p148 && e._p148.k != null) k = 'kit:' + (e.id || '') + ':' + (e._p148.set || '') + '#' + kitOrdinal(m, e);
+    else { const t = OWN_NAME.find((x) => e[x] != null && e[x] !== false); if (t) k = t.replace(/^_/, '') + ':' + e[t] + ':' + (e.id || ''); }
     if (k === undefined) { const own = !e.transient, n = ordinal(m, e, own); k = (own ? 'own:' : '') + (e.id || '') + (n || own ? '#' + n : ''); }
     return (e._d191 = k);
   }
   // the number the look is drawn with (a passing person alone of their id keeps the number their id gave before)
   const keyOf = (e, m) => strHash(identity(e, m));
+  // The people with their own name whose clothes were the same at every load before Phase 191: they keep them (the owner,
+  // 12 Dec: "keep everyone with a stable id in the clothes they wear now"). Measured against main at 11:00 and 19:45 at
+  // the Reach stage and at 11:00 in the Third Part, every place: these seven were the only ones the new key re-dressed.
+  // A look named here that is the person's own picture means: not re-dressed.
+  const KEPT = {
+    'cantabile_harbour|kit:p157_sheet:p157sheet#0': NAME('cant_boat'),     // the man with the broadsheet on the Lantern Yard
+    'p31_bellyard|own:p31_sweeper#0': NAME('wg_coat5'), 'p31_bellyard|own:p31_jugs#0': NAME('wg_coat2'), 'p31_bellyard|own:p31_shutters#0': 'hollow',   // Bell Yard
+    'p146_willows|p146:door:hollow': NAME('wg_coat3'), 'p146_willows|p146:basket:hollow': NAME('wg_apron1'),   // the Plaza's doorway, the woman with the basket
+    'p146_cordon|p146c:pole:hollow': NAME('wg_apron2'),                      // the Hollow at the Cordon's pole
+  };
 
   // ---------------------------------------------------------------- the pass over a place's people
   const SEATED = /^(.*)_l160s([01])$/;
@@ -429,6 +450,8 @@ const DRESS182 = (function () {
     }
     if (e.kind !== 'npc' || !CROWD_ID.test(String(e.id || ''))) return;
     const R = regionFor(mapId, e.id, e); if (!R || RIFT.has(R)) return;
+    const kept = KEPT[mapId + '|' + identity(e, m)];
+    if (kept !== undefined) { if (kept !== e.sprite && KIND[kept] && KIND[kept] === KIND[e.sprite] && ensure(kept)) e._d182 = { from: e.sprite, to: kept }; return; }
     const to = choose(R, e.sprite, keyOf(e, m), e.id);
     if (to && to !== e.sprite) e._d182 = { from: e.sprite, to };
   }
@@ -448,11 +471,11 @@ const DRESS182 = (function () {
   // the pass after each step (the optimisation of 12 Dec 2026). apply(m, false) walked every entity every step to find the
   // few never looked at (Wethercombe's 2,269, 40 ms of the step on the slowed machine); nearly every step changes nothing in
   // the list. Now: a step that left the list as it was (the same place, the same list, its length, its last entity and its
-  // baseCount) looks at nothing; one that only added people at the end looks at those, at the indices the old walk gave
-  // them; anything else walks the whole list, as before. A whole walk every NET-th step is the safety net for the one way
+  // baseCount) looks at nothing; one that only added people at the end looks at those, in the old walk's
+  // order; anything else walks the whole list, as before. A whole walk every NET-th step is the safety net for the one way
   // past this: someone put in the middle of the list in the same step as someone else is taken out before its end (no
   // module that makes people does that; 15 steps at most, test/opt12dec). Same answers: the same dressOne, at the same
-  // moment, with the same index.
+  // moment (since Phase 191 a person's look no longer depends on their index at all).
   const NET = 15;
   const W = { m: null, a: null, n: 0, tail: undefined, base: undefined, k: 0 };
   const stats = { quiet: 0, tail: 0, full: 0 };
@@ -516,7 +539,7 @@ const DRESS182 = (function () {
       };
     }
   }
-  const API = { TX, TEXTS, FLAG, on, L, POOL, KIND, REGIONS, CROWD_ID, NAME, regionOf, regionFor, lookFor, kitLook, choose, identity, apply, stepPass, stats, NET, sync, ensure, paintAll, paintLook, paintGrafter, was };
+  const API = { TX, TEXTS, FLAG, on, L, POOL, KIND, REGIONS, CROWD_ID, NAME, regionOf, regionFor, lookFor, kitLook, choose, identity, KEPT, apply, stepPass, stats, NET, sync, ensure, paintAll, paintLook, paintGrafter, was };
   try { wire(); } catch (e) { warnOnce('wire', e); }
   return API;
 })();
