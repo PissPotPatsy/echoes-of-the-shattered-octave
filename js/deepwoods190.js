@@ -25,7 +25,7 @@
 'use strict';
 
 const DEEPWOODS190 = (function () {
-  const R = 8, T = 64, MAPID = 'deepwoods';
+  const R = 8, T = 64, MAPID = 'deepwoods', EDGE = 0.004;
   const HOUSE = { x0: 21, x1: 34, y0: 3, y1: 12 };
   const warned = {};
   const warnOnce = (k, e) => { if (warned[k]) return; warned[k] = 1; try { console.warn('deepwoods190: ' + k + ': ' + (e && e.message ? e.message : e)); } catch (x) { /* none */ } };
@@ -34,7 +34,7 @@ const DEEPWOODS190 = (function () {
   const h2 = (x, y) => { let px = fract(x * 123.34), py = fract(y * 456.21); const d = px * (px + 45.32) + py * (py + 45.32); px += d; py += d; return fract(px * py); };
   const n2 = (x, y) => { const ix = Math.floor(x), iy = Math.floor(y); let fx = x - ix, fy = y - iy; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); const a = h2(ix, iy), b = h2(ix + 1, iy), c = h2(ix, iy + 1), d = h2(ix + 1, iy + 1); return (a + (b - a) * fx) * (1 - fy) + (c + (d - c) * fx) * fy; };
   // the albedo of a point of the mesh as the 3D view's fragment shader makes it, times its side shade (r3dShade's s.side), 0..255
-  function albedo(col, mat, nx, nz, x, y, z, u, v, out) {
+  function albedo(cr, cg, cb, mat, nx, nz, x, y, z, u, v, out) {
     let k = 1;
     const wx = Math.floor(x * 110) / 110, wy = Math.floor(y * 110) / 110;
     if (mat === 12) k = 0.75 + 0.35 * n2(wx * 9, wy * 9) + 0.14 * h2(wx * 53, wy * 53) + 0.12 * n2(wx * 31, wy * 31);
@@ -45,7 +45,7 @@ const DEEPWOODS190 = (function () {
     else if (mat === 6) k = 0.84 + 0.22 * n2(x * 14 + z * 9, y * 14 + z * 9);
     const side = Math.abs(nx) > 0.5 ? 0.82 : (nz < -0.5 ? 0.7 : 1);
     k *= side * 255;
-    out[0] = Math.min(255, col[0] * k); out[1] = Math.min(255, col[1] * k); out[2] = Math.min(255, col[2] * k);
+    out[0] = Math.min(255, cr * k); out[1] = Math.min(255, cg * k); out[2] = Math.min(255, cb * k);
   }
   const pk = (r, g, b) => ((255 << 24) | ((b | 0) << 16) | ((g | 0) << 8) | (r | 0)) >>> 0;
 
@@ -77,7 +77,9 @@ const DEEPWOODS190 = (function () {
   }
   // ---------------------------------------------------------------- the bake
   // mesh: crash178m's Float32Array, 12 floats a vertex (x y z, normal, colour, material, u v), three vertices a triangle
-  function bake(m, mesh) {
+  // lowered: crash178's plan.tops, the House's cells taken down under the tear and in the broken wall ([x, y, top])
+  function bake(m, mesh, lowered) {
+    const low = new Set((lowered || []).map((q) => q[1] * m.w + q[0]));
     const t0 = 0, W = m.w, H = m.h, NV = mesh.length / 12, NT = (NV / 3) | 0;
     // 1. bin the triangles seen from above (not edge-on) by the cells their footprint touches
     const bins = new Map();
@@ -91,7 +93,7 @@ const DEEPWOODS190 = (function () {
         const k = gy * W + gx; let b = bins.get(k); if (!b) { b = []; bins.set(k, b); } b.push(t);
       }
     }
-    const mask = new Uint8Array(W * H), zs = new Array(W * H), texs = new Array(W * H), nrms = new Array(W * H), avg = new Uint32Array(W * H);
+    const mask = new Uint8Array(W * H), lims = new Float32Array(W * H).fill(Infinity), zs = new Array(W * H), texs = new Array(W * H), nrms = new Array(W * H), avg = new Uint32Array(W * H);
     const zt = new Float32Array(T * T), rgb = [0, 0, 0];
     let maxZ = -Infinity, cells = 0, texels = 0;
     const keys = Array.from(bins.keys()).sort((a, b) => a - b);
@@ -101,6 +103,10 @@ const DEEPWOODS190 = (function () {
       const c = m.get(gx, gy);
       const g0 = (x, y) => m.groundAt(x, y);
       const gC = (fx, fy) => ownGround(m, gx, gy, fx, fy);
+      // what a cell takes from the mesh: open ground what lies on the ground (the roof, its eaves and gables belong to the House's
+      // cells); a cell taken down under the tear what lies on its floor (the roof left over its edge would stand on it as a wall
+      // in a height seen from above, where the 3D view looks under it into the hole)
+      const lim = kind === 1 ? g0(gx + 0.5, gy + 0.5) + 0.9 : kind === 2 && low.has(k) ? c.top + 0.6 : Infinity;
       const base = kind === 2 ? (typeof c.top === 'number' ? c.top : g0(gx + 0.5, gy + 0.5) + 1) : kind === 3 ? g0(gx + 0.5, gy + 0.5) + 1 : 0;
       // the cell's own surface first: the walked ground, or the block's top
       const z = new Float32Array((R + 1) * (R + 1));
@@ -114,11 +120,9 @@ const DEEPWOODS190 = (function () {
       for (const t of bins.get(k)) {
         const o = t * 36;
         const ax = mesh[o], ay = mesh[o + 1], az = mesh[o + 2], bx = mesh[o + 12], by = mesh[o + 13], bz = mesh[o + 14], qx = mesh[o + 24], qy = mesh[o + 25], qz = mesh[o + 26];
-        // open ground takes what lies on the ground; the roof, its eaves and gables belong to the House's cells
-        if (kind === 1 && Math.min(az, bz, qz) > g0(gx + 0.5, gy + 0.5) + 0.9) continue;
+        if (Math.min(az, bz, qz) > lim) continue;
         const det = (bx - ax) * (qy - ay) - (by - ay) * (qx - ax), inv = 1 / det;
         const mat = Math.round(mesh[o + 9]);
-        const inTri = (px, py) => { const l1 = ((px - ax) * (qy - ay) - (py - ay) * (qx - ax)) * inv, l2 = ((bx - ax) * (py - ay) - (by - ay) * (px - ax)) * inv; return [1 - l1 - l2, l1, l2]; };
         // texels
         const lx0 = Math.max(0, Math.floor((Math.min(ax, bx, qx) - gx) * T - 0.5)), lx1 = Math.min(T - 1, Math.ceil((Math.max(ax, bx, qx) - gx) * T - 0.5));
         const ly0 = Math.max(0, Math.floor((Math.min(ay, by, qy) - gy) * T - 0.5)), ly1 = Math.min(T - 1, Math.ceil((Math.max(ay, by, qy) - gy) * T - 0.5));
@@ -128,26 +132,30 @@ const DEEPWOODS190 = (function () {
           if (l0 < -1e-6 || l1 < -1e-6 || l2 < -1e-6) continue;
           const pz = az * l0 + bz * l1 + qz * l2, ti = j * T + i;
           if (pz <= zt[ti]) continue;
-          const at = (f) => mesh[o + f] * l0 + mesh[o + 12 + f] * l1 + mesh[o + 24 + f] * l2;
+          const at = (f) => mesh[o + f] * l0 + mesh[o + 12 + f] * l1 + mesh[o + 24 + f] * l2;   // (only for the winner of a texel)
           // the earth's edge is dithered over the moss, as the 3D view discards it
           if (mat === 12) { const cov = at(10); if (cov < 0.999 && h2(Math.floor(px * 110) / 110 * 3.7, Math.floor(py * 110) / 110 * 3.7) > cov) continue; }
           zt[ti] = pz;
           const nx = at(3), ny = at(4), nz = at(5), nl = Math.hypot(nx, ny, nz) || 1;
-          albedo([at(6), at(7), at(8)], mat, nx / nl, nz / nl, px, py, pz, at(10), at(11), rgb);
+          albedo(at(6), at(7), at(8), mat, nx / nl, nz / nl, px, py, pz, at(10), at(11), rgb);
           tex[ti] = pk(rgb[0], rgb[1], rgb[2]); wrote++;
           nrm[ti * 3] = Math.round(nx / nl * 127); nrm[ti * 3 + 1] = Math.round(ny / nl * 127); nrm[ti * 3 + 2] = Math.round(nz / nl * 127);
         }
         // heights, at the grid's vertices
-        for (let j = 0; j <= R; j++) for (let i = 0; i <= R; i++) {
-          const px = gx + i / R, py = gy + j / R, w = inTri(px, py);
-          if (w[0] < -1e-6 || w[1] < -1e-6 || w[2] < -1e-6) continue;
-          const pz = az * w[0] + bz * w[1] + qz * w[2], vi = j * (R + 1) + i;
+        const vx0 = Math.max(0, Math.ceil((Math.min(ax, bx, qx) - gx) * R - 0.05)), vx1 = Math.min(R, Math.floor((Math.max(ax, bx, qx) - gx) * R + 0.05));
+        const vy0 = Math.max(0, Math.ceil((Math.min(ay, by, qy) - gy) * R - 0.05)), vy1 = Math.min(R, Math.floor((Math.max(ay, by, qy) - gy) * R + 0.05));
+        for (let j = vy0; j <= vy1; j++) for (let i = vx0; i <= vx1; i++) {
+          // a vertex on the cell's edge is read just inside it, so a neighbour's own top ending on the edge does not lift this cell's
+          const px = gx + Math.min(1 - EDGE, Math.max(EDGE, i / R)), py = gy + Math.min(1 - EDGE, Math.max(EDGE, j / R));
+          const l1 = ((px - ax) * (qy - ay) - (py - ay) * (qx - ax)) * inv, l2 = ((bx - ax) * (py - ay) - (by - ay) * (px - ax)) * inv, l0 = 1 - l1 - l2;
+          if (l0 < -1e-6 || l1 < -1e-6 || l2 < -1e-6) continue;
+          const pz = az * l0 + bz * l1 + qz * l2, vi = j * (R + 1) + i;
           if (pz > z[vi]) z[vi] = pz;
         }
       }
       let moved = false; for (let i = 0; i < z.length; i++) { if (Math.abs(z[i] - z0[i]) > 1e-4) moved = true; if (z[i] > maxZ) maxZ = z[i]; }
       if (!wrote && !moved) continue;
-      mask[k] = kind; zs[k] = z; texs[k] = tex; nrms[k] = nrm; cells++; texels += wrote;
+      lims[k] = lim; mask[k] = kind; zs[k] = z; texs[k] = tex; nrms[k] = nrm; cells++; texels += wrote;
       // its average colour, as the engine's avgOf would find it (the far look's distance-average), worked out once
       { let r = 0, g = 0, b = 0, n = 0; for (let i = 0; i < tex.length; i++) { const p = tex[i]; if ((p >>> 24) < 128) continue; r += p & 255; g += (p >> 8) & 255; b += (p >> 16) & 255; n++; }
         avg[k] = n ? ((255 << 24) | (((b / n) | 0) << 16) | (((g / n) | 0) << 8) | ((r / n) | 0)) >>> 0 : 0xff808080; }
@@ -165,10 +173,12 @@ const DEEPWOODS190 = (function () {
       if (q.length < 2) continue;
       let v = -Infinity; for (const [kk, o] of q) v = Math.max(v, zs[kk][o]); for (const [kk, o] of q) zs[kk][o] = v;
     }
+    // the House's two gable walls: their faces across x go up to the roof's line in stone, as crash178m builds them
+    const gable = new Uint8Array(W * H); for (let y = HOUSE.y0; y <= HOUSE.y1; y++) for (const x of [HOUSE.x0, HOUSE.x1]) gable[y * W + x] = 1;
     // the underside of the roof where it overhangs the long walls (the boards seen from below, crash178m's colour and grain, side shade 0.7)
     const under = new Uint32Array(T * T);
-    for (let j = 0; j < T; j++) for (let i = 0; i < T; i++) { albedo([0.25, 0.18, 0.12], 0, 0, -1, 0, 0, 0, (i + 0.5) / T, (j + 0.5) / T, rgb); under[j * T + i] = pk(rgb[0], rgb[1], rgb[2]); }
-    return { R, T, mask, z: zs, tex: texs, nrm: nrms, avg, under, underSide: 1, light: null, maxZ: Number.isFinite(maxZ) ? maxZ : 0, cells, texels, ms: t0 };
+    for (let j = 0; j < T; j++) for (let i = 0; i < T; i++) { albedo(0.25, 0.18, 0.12, 0, 0, -1, 0, 0, 0, (i + 0.5) / T, (j + 0.5) / T, rgb); under[j * T + i] = pk(rgb[0], rgb[1], rgb[2]); }
+    return { R, T, mask, lim: lims, z: zs, tex: texs, nrm: nrms, avg, under, gable, light: null, maxZ: Number.isFinite(maxZ) ? maxZ : 0, cells, texels, ms: t0 };
   }
 
   // ---------------------------------------------------------------- when
@@ -181,7 +191,7 @@ const DEEPWOODS190 = (function () {
     if (!P) { if (m.fine) { m.fine = null; try { Engine.scanRelief(m); } catch (e) { warnOnce('scan', e); } } return false; }
     if (m.fine && m.fine.serial === P.serial) return true;
     try {
-      const f = bake(m, P.mesh); f.serial = P.serial; m.fine = f; stats.bakes++; stats.lastCells = f.cells;
+      const f = bake(m, P.mesh, P.tops); f.serial = P.serial; m.fine = f; stats.bakes++; stats.lastCells = f.cells;
       Engine.scanRelief(m);
     } catch (e) { warnOnce('bake', e); m.fine = null; }
     return !!m.fine;

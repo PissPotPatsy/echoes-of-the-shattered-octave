@@ -1011,7 +1011,7 @@ const Engine = (() => {
                 capZ = Math.max(base + 1, wTopF); capTex = dTex; tIn = tD;
                 if (fk === 3) {   // (Phase 190) a door under a fine top (the Veil-house's roof over its door)
                   const fz = fzAt(ci, cx, cy, CX + tD * rdx, CY + tD * rdy);
-                  if (fz > capZ + 0.02) clip = riser(x, rdx, rdy, tD, capZ, fz, frac - openAmt, dSide, fUnder && fine.underSide === dSide ? fUnder : dTex, -1e9, null, clip);
+                  if (fz > capZ + 0.02) clip = riser(x, rdx, rdy, tD, capZ, fz, frac - openAmt, dSide, fUnder || dTex, -1e9, null, clip);
                   if (fz > capZ) capZ = fz; capFine = ci;
                 }
                 continue;
@@ -1029,8 +1029,9 @@ const Engine = (() => {
             if (fk === 2) { const fz = fzAt(ci, cx, cy, CX + tIn * rdx, CY + tIn * rdy); if (fz > top) top = fz; capFine = ci; }   // (Phase 190) up to its fine top
             const wTex = textures[c.tex] || stoneTex;
             if (tIn < nearest && top > zOut + 0.02) nearest = tIn;
-            if (fk === 2 && fUnder && top > own + 0.02 && fine.underSide === side) {
-              // (Phase 190) under the eaves: the wall to its own top, and above it the underside of the roof that overhangs it
+            if (fk === 2 && fUnder && top > own + 0.02 && !(side === 0 && fine.gable && fine.gable[ci])) {
+              // (Phase 190) under the roof: the wall to its own top, and above it the underside of the roof over it (a gable end's stone
+              // goes on up to the roof's line)
               clip = riser(x, rdx, rdy, tIn, zOut, own, wallX, side, wTex, base, sideOf(cx, cy), clip, ci);
               clip = riser(x, rdx, rdy, tIn, own, top, wallX, side, fUnder, -1e9, null, clip);
             } else clip = riser(x, rdx, rdy, tIn, zOut, top, wallX, side, wTex, base, sideOf(cx, cy), clip, ci);

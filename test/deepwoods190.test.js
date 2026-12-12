@@ -140,7 +140,7 @@ const PIN = () => {
       const r = await Q((V) => {
         const m = G.map, P = m._p178c.plan, M = P.mesh, f = m.fine, NT = M.length / 36, DW = DEEPWOODS190;
         // the mesh's upper envelope at a point, the hard way (every triangle), for what a cell of that kind takes
-        const env = (x, y, kind, base) => { let z = -Infinity; const lim = kind === 1 ? m.groundAt(Math.floor(x) + 0.5, Math.floor(y) + 0.5) + 0.9 : Infinity;
+        const env = (x, y, kind, base) => { let z = -Infinity; const lim = f.lim[Math.floor(y) * m.w + Math.floor(x)];
           for (let t = 0; t < NT; t++) { const o = t * 36, ax = M[o], ay = M[o + 1], bx = M[o + 12], by = M[o + 13], qx = M[o + 24], qy = M[o + 25];
             if (x < Math.min(ax, bx, qx) - 1e-6 || x > Math.max(ax, bx, qx) + 1e-6 || y < Math.min(ay, by, qy) - 1e-6 || y > Math.max(ay, by, qy) + 1e-6) continue;
             const az = M[o + 2], bz = M[o + 14], qz = M[o + 26]; if (Math.min(az, bz, qz) > lim) continue;
@@ -182,7 +182,7 @@ const PIN = () => {
         const h1 = hashOf(G.map.fine);
         // the module's own work, alone: a bake, a fresh sync and the hook's light (laying and loading are crash178's and the game's)
         let rolls = 0; const rn = Math.random; Math.random = () => { rolls++; return rn(); };
-        const t0 = performance.now(); const again = DEEPWOODS190.bake(G.map, G.map._p178c.plan.mesh), ms = performance.now() - t0;
+        const t0 = performance.now(); const again = DEEPWOODS190.bake(G.map, G.map._p178c.plan.mesh, G.map._p178c.plan.tops), ms = performance.now() - t0;
         G.map.fine.serial = -1; DEEPWOODS190.sync(G.map); DEEPWOODS190.lightOf(0.3, { cloud: 0.5 });
         Math.random = rn;
         return { h0, h1, h2: hashOf(again), gone, rolls, ms };
