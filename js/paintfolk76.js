@@ -418,16 +418,48 @@ const PAINTFOLK = (() => {
       n++; try { model(id); } catch (err) { /* stays a still painting */ } }
     return n;
   }
+  // (the optimisation of 12 Dec 2026) Arriving at the Lantern Yard rigged every look within the fog in one frame (dress182's
+  // forty-five: 1.9 s of a 3.5 s frame on the slowed machine), though a figure out of view, or far and over the frame's
+  // allowance, is drawn as its still painting all the same. riggable(id) answers what ready(id) answers (a rig can be laid
+  // on this painting) without building the model, for a painting never yet rigged; the model is then built by frame() the
+  // first time a picture of it is painted, which is when the old code first used it. So the same people move, in the same
+  // frames, with the same pictures. A painting already rigged once (rebuilt when its painting changes) or given by hand
+  // goes to ready() as before. The people of a place are queued on arrival, and one model a frame is built ahead of need
+  // (by frames counted, not the clock), so the work is spread rather than moved to the moment you turn round.
+  // PAINTFOLK.lazy = false puts back the old way (test/opt12dec compares the two picture by picture).
+  const failed = new Set();
+  function riggable(id) {
+    if (!API.lazy || models.has(id) || given.has(id) || failed.has(id)) return ready(id);
+    const sp = typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[id]; if (!sp) return false;
+    if (!PF || !(sp.data instanceof Uint32Array)) return false;
+    return !!rigFor(id, sp);
+  }
+  const queue = [];
+  function enqueue(ents) {
+    queue.length = 0; const seenIds = new Set();
+    for (const e of ents || []) { const id = e && e.sprite; if (!id || seenIds.has(id) || e.deathArt || !(e.kind === 'npc' || (e.kind === 'enemy' && id === 'legionnaire') || e.paintfolk)) continue; seenIds.add(id); queue.push(id); }
+    return queue.length;
+  }
+  function ahead() {                                            // one model built ahead of need
+    while (queue.length) {
+      const id = queue.shift(), sp = typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[id]; if (!sp) continue;
+      const M = models.get(id); if (M && M.src === sp.data) continue;
+      try { model(id); } catch (err) { failed.add(id); }
+      return true;
+    }
+    return false;
+  }
   const cache = new Map(), CAP = (typeof navigator !== 'undefined' && navigator.deviceMemory && navigator.deviceMemory <= 4) ? 220 : 420, COUNT = PF ? PF.COUNT : {};
   function frame(id, anim, f, octant) {
     const n = COUNT[anim] || COUNT.idle, k = ((f % n) + n) % n, o = ((octant % 8) + 8) % 8, key = id + '|' + anim + '|' + k + '|' + o;
     let s = cache.get(key);
     if (s) { cache.delete(key); cache.set(key, s); return s; }
-    s = render(id, anim, k / n, o * PI / 4); if (!s) return null;
+    try { s = render(id, anim, k / n, o * PI / 4); } catch (err) { failed.add(id); throw err; } if (!s) return null;   // (12 Dec 2026: a model that will not build is asked of ready() from then on, as before)
     cache.set(key, s); if (cache.size > CAP) cache.delete(cache.keys().next().value);
     return s;
   }
-  return { K, COUNT, enlarge, ids: () => Object.keys(RIGS), has: (id) => !!model(id), ready, warm, rigFor, autorig, source: (id, sp) => { given.set(id, sp); models.delete(id); rigOf.delete(id); }, render, frame, cache, model, canAttack: (id) => PF.canAttack(id), stats: () => ({ models: models.size, frames: cache.size, waiting: 0}) };
+  const API = { K, COUNT, enlarge, ids: () => Object.keys(RIGS), has: (id) => !!model(id), ready, riggable, warm, enqueue, ahead, queue, lazy: true, rigFor, autorig, source: (id, sp) => { given.set(id, sp); models.delete(id); rigOf.delete(id); }, render, frame, cache, model, canAttack: (id) => PF.canAttack(id), stats: () => ({ models: models.size, frames: cache.size, waiting: 0}) };
+  return API;
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PAINTFOLK;
 if (typeof window !== 'undefined') window.PAINTFOLK = PAINTFOLK;
@@ -459,9 +491,9 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
     // keeps on the figure) happens exactly as it did before this module, whether or not a painting is ready to move
     const old = _dir.apply(this, arguments);
     try {
-      if (GFX.paintfolk !== false && e && !e.deathArt && (e.kind === 'npc' || (e.kind === 'enemy' && e.sprite === 'legionnaire') || e.paintfolk) && e.sprite && PAINTFOLK.ready(e.sprite)) {
+      if (GFX.paintfolk !== false && e && !e.deathArt && (e.kind === 'npc' || (e.kind === 'enemy' && e.sprite === 'legionnaire') || e.paintfolk) && e.sprite && PAINTFOLK.riggable(e.sprite)) {   // (12 Dec 2026: riggable, not ready: the model is built when first painted)
         const cam = Engine.cam, q = PIXELFOLK.choose(e, cam), T = typeof ANIM !== 'undefined' ? ANIM.T : 0;
-        if (T !== tick) { tick = T; made = 0; frameNo++; }
+        if (T !== tick) { tick = T; made = 0; frameNo++; if (PAINTFOLK.lazy) PAINTFOLK.ahead(); }
         // (29 Nov 2026) far off (beyond seven cells, a figure some twenty pixels tall) a standing person keeps to one
         // picture and a walker or talker steps through every other one: a street's crowd, every person on their own
         // beat and seen from their own side, otherwise needs more pictures than the store holds
@@ -492,7 +524,8 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
     return old;
   };
   // the people of a place are rigged as you arrive in it; anyone who turns up later is rigged when first drawn
-  if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { const r = _lm.apply(this, arguments); try { if (GFX.paintfolk !== false && typeof G !== 'undefined' && G.ents) PAINTFOLK.warm(G.ents); } catch (err) { /* stays still */ } return r; }; }
+  // (12 Dec 2026: queued on arrival, one a frame built ahead, each at the latest when first painted; see riggable)
+  if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { const r = _lm.apply(this, arguments); try { if (GFX.paintfolk !== false && typeof G !== 'undefined' && G.ents) { if (PAINTFOLK.lazy) PAINTFOLK.enqueue(G.ents); else PAINTFOLK.warm(G.ents); } } catch (err) { /* stays still */ } return r; }; }
   if (typeof renderAccessibilityMenu === 'function' && typeof document !== 'undefined') {
     const _acc = renderAccessibilityMenu;
     renderAccessibilityMenu = function () {

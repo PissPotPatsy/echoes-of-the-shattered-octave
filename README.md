@@ -167,6 +167,15 @@ The speed tool now measures six more places. Record: `story/Game Layer/Optimisat
 
 Record: `story/Game Layer/Optimisation of 9 Dec 2026.md`.
 
+**The optimisation of 12 December 2026.** The four costs the 9 December pass could only propose, now removed. Each gives the same answers as before: checked against the old code, and against main's own game, picture by picture. Figures are medians of three on the machine slowed four times.
+- **The crowds' change of clothes** (js/dress182.js) no longer walks every person of a place every step. It looks only where the list changed, with a whole walk every fifteenth step as a safety net. Wethercombe: 46 ms per 5 s to below the profiler's cut-off; Oakhaven: 18 ms to below it.
+- **The Chapel's office** (js/organum179.js) remembers each worshipper's seated picture and seat: 44 to 25 ms.
+- **The Valley's drops** (js/valley180.js) asks only the cells near the walker: 14 to 8 ms.
+- **Arriving at Port Cantabile** (js/paintfolk76.js): a moving painting is rigged when it is first painted, or one a frame ahead, not every look at once. The worst frame of the arrival: 4.3 s to 2.1 s. The loading of the place: 2.1 s to 0.5 s. 150 frames after arrival are the same, pixel for pixel.
+- **Not changed:** an extra's start (3.5–5 s). It would mean building only the extra's maps, and 91 modules add to Book One's world at the start; the record has a plan.
+
+Record: `story/Game Layer/Optimisation of 12 Dec 2026.md`.
+
 **Rooms lived in (Phase 160, 8 December 2026).** Twenty-five rooms of the Reach before the Rite now have their own structure:
 - the ceiling is at the room's own height, held up by beams, joists or rafters (the Boar's "low black beams", the Greenhall's carved tie-beams and posts);
 - the hearths are stone from the floor to the ceiling, with a real fire, and the chimney outside stands on the roof over them;

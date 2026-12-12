@@ -417,6 +417,34 @@ const DRESS182 = (function () {
     }
     return n;
   }
+  // the pass after each step (the optimisation of 12 Dec 2026). apply(m, false) walked every entity every step to find the
+  // few never looked at (Wethercombe's 2,269, 40 ms of the step on the slowed machine); nearly every step changes nothing in
+  // the list. Now: a step that left the list as it was (the same place, the same list, its length, its last entity and its
+  // baseCount) looks at nothing; one that only added people at the end looks at those, at the indices the old walk gave
+  // them; anything else walks the whole list, as before. A whole walk every NET-th step is the safety net for the one way
+  // past this: someone put in the middle of the list in the same step as someone else is taken out before its end (no
+  // module that makes people does that; 15 steps at most, test/opt12dec). Same answers: the same dressOne, at the same
+  // moment, with the same index.
+  const NET = 15;
+  const W = { m: null, a: null, n: 0, tail: undefined, base: undefined, k: 0 };
+  const stats = { quiet: 0, tail: 0, full: 0 };
+  function stepPass(m) {
+    if (!m || !Array.isArray(m.entities)) { W.m = null; return 0; }
+    const a = m.entities, n = a.length; let r = 0;
+    if (++W.k >= NET || m !== W.m || a !== W.a || m.baseCount !== W.base || n < W.n || (W.n && a[W.n - 1] !== W.tail)) { W.k = 0; stats.full++; r = apply(m, false); }
+    else if (n === W.n) stats.quiet++;
+    else {
+      stats.tail++;
+      for (let i = W.n; i < a.length; i++) {       // (as apply: new people, the switch on)
+        const e = a[i]; if (!e || e._d182 !== undefined) continue;
+        dressOne(e, m.id, i);
+        const d = e._d182; if (!d) continue;
+        if (e.sprite === d.from || e.sprite === d.to) { if (e.sprite !== d.to) { e.sprite = d.to; r++; } }
+      }
+    }
+    W.m = m; W.a = a; W.n = a.length; W.tail = a[a.length - 1]; W.base = m.baseCount;
+    return r;
+  }
   // every place, after the switch changes (the people of other places keep their mark and are set right here)
   function sync() {
     if (!hasG() || !G.maps) return;
@@ -434,7 +462,8 @@ const DRESS182 = (function () {
     }
     if (typeof update === 'function') {
       const _u = update;
-      update = function () { const r = _u.apply(this, arguments); try { if (hasG() && G.map && on()) apply(G.map, false); } catch (e) { warnOnce('update', e); } return r; };
+      // (12 Dec 2026: API.stepPass, not apply(G.map, false) every step; test/opt12dec puts the old pass in its place)
+      update = function () { const r = _u.apply(this, arguments); try { if (hasG() && G.map && on()) API.stepPass(G.map); else W.m = null; } catch (e) { W.m = null; warnOnce('update', e); } return r; };
     }
     if (typeof GFX !== 'undefined' && GFX.onChange) {
       let last = on();
@@ -459,7 +488,8 @@ const DRESS182 = (function () {
       };
     }
   }
+  const API = { TX, TEXTS, FLAG, on, L, POOL, KIND, REGIONS, CROWD_ID, NAME, regionOf, regionFor, lookFor, kitLook, choose, apply, stepPass, stats, NET, sync, ensure, paintAll, paintLook, paintGrafter, was };
   try { wire(); } catch (e) { warnOnce('wire', e); }
-  return { TX, TEXTS, FLAG, on, L, POOL, KIND, REGIONS, CROWD_ID, NAME, regionOf, regionFor, lookFor, kitLook, choose, apply, sync, ensure, paintAll, paintLook, paintGrafter, was };
+  return API;
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = DRESS182;

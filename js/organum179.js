@@ -1895,25 +1895,50 @@ void main() {
     if (e._orgLook === undefined || e._orgLookOf !== b) { e._orgLookOf = b; e._orgLook = DRESS182.lookFor(CHAPEL, b, e._p179, null) || b; }
     return e._orgLook;
   }
+  // (the optimisation of 12 Dec 2026) a seated picture's name, remembered: LIVED160.seatedSprite(n, false) answers
+  // n + '_l160s0' once that picture is painted, and n before. The remembered answer is given only while its picture is
+  // there, so the answer is the same; the first ask, and any ask before the painting, go to LIVED160 as before.
+  const seatedOf = new Map();
+  function seatName(n) {
+    if (typeof LIVED160 === 'undefined' || !LIVED160.seatedSprite) return n;
+    const k = seatedOf.get(n); if (k !== undefined && typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[k]) return k;
+    const r = LIVED160.seatedSprite(n, false); if (r !== n) seatedOf.set(n, r); return r;
+  }
   function tickOffice() {
     if (!hasG() || G.mapId !== CHAPEL || !G.map) return;
     const hr = G.tod * 24, A = officeAt(hr, G.day | 0), key = A ? A.k + ':' + (G.day | 0) : 'none';
     if (key !== svc.key) { svc.key = key; svc.said = {}; stageOffice(G.map); }
     if (!A) return;
-    const seat = (n) => (typeof LIVED160 !== 'undefined' && LIVED160.seatedSprite ? LIVED160.seatedSprite(n, false) : n);
+    const seat = seatName;
     const t = A.t, hymn = t > 0.55 && t < 0.72;
     for (const e of G.map.entities) {
       if (!e || !e._p179) continue;
       if (e._wor && !e._chor) {
         // in through the door, down the middle aisle, along the pew; out again after, the back rows first
         const inT = clamp((t + OPRE - e._delay) / 0.08, 0, 1), outT = clamp((t - OLEN - (0.2 - e._delay * 0.5)) / 0.12, 0, 1), k = outT > 0 ? 1 - outT : inT;
-        const [sx, sy] = e._seat, path = [[AP.x, 0.9], [AP.x, sy], [sx, sy]], L1 = sy - 0.9, L2 = Math.abs(sx - AP.x), d = k * (L1 + L2);
         e.hidden = k <= 0.001 || (outT >= 1);
-        if (d <= L1) { e.x = AP.x; e.y = 0.9 + d; e.facing = outT > 0 ? -Math.PI / 2 : Math.PI / 2; } else { e.x = AP.x + Math.sign(sx - AP.x) * (d - L1); e.y = sy; e.facing = Math.sign(sx - AP.x) > 0 ? 0 : Math.PI; }
-        const sitting = k >= 1 && t >= 0 && t <= OLEN && !hymn, look = dressed(e), plainS = sitting ? seat(e._base) : e._base, want = sitting ? seat(look) : look;
-        e.sprite = want; e.yOff = sitting ? -0.27 : 0; if (sitting) e.facing = undefined;   // on the seat, not the floor; a seated picture has one face void path;
+        // (12 Dec 2026) at the seat (k = 1) the place is the same every tick: worked out once, by the same sums, and kept
+        // with the seat it was worked out for. Every field is still set every tick, as before.
+        let at = e._ofcAt;
+        if (k !== 1 || !at || at.s !== e._seat) {
+          const sx = e._seat[0], sy = e._seat[1], L1 = sy - 0.9, L2 = Math.abs(sx - AP.x), d = k * (L1 + L2);
+          if (d <= L1) at = { x: AP.x, y: 0.9 + d, f: outT > 0 ? -Math.PI / 2 : Math.PI / 2 }; else at = { x: AP.x + Math.sign(sx - AP.x) * (d - L1), y: sy, f: Math.sign(sx - AP.x) > 0 ? 0 : Math.PI };
+          if (k === 1) { at.s = e._seat; e._ofcAt = at; }
+        }
+        e.x = at.x; e.y = at.y; e.facing = at.f;
+        const sitting = k >= 1 && t >= 0 && t <= OLEN && !hymn, look = dressed(e);
+        let plainS = e._base, want = look;
+        if (sitting) {
+          // (12 Dec 2026) the two seated names, remembered on the figure once both pictures are painted (a seated picture
+          // is never taken away: only partner19 deletes pictures, and only its own p19fig_ ones); asked in the old order
+          const c0 = e._ofcSeat, c = c0 && c0.b === e._base && c0.l === look ? c0 : { b: e._base, l: look, sb: seat(e._base), sl: seat(look) };
+          if (c !== c0 && c.sb !== c.b && c.sl !== c.l) e._ofcSeat = c;
+          plainS = c.sb; want = c.sl;
+        }
+        e.sprite = want; e.yOff = sitting ? -0.27 : 0; if (sitting) e.facing = undefined;   // on the seat, not the floor; a seated picture has one face
         // js/dress182.js's mark kept true to the picture set here, so its switch can put the plain one back (Phase 187)
-        if (want !== plainS) e._d182 = { from: plainS, to: want };
+        // (12 Dec 2026: the mark already there is kept when it says the same)
+        if (want !== plainS && !(e._d182 && e._d182.from === plainS && e._d182.to === want)) e._d182 = { from: plainS, to: want };
       }
       if (e._canon) { e.hidden = t < -0.05 || t > OLEN + 0.05; const ph = Math.floor(t * 60 / 4) % 3; e.animSprite = ph === 1 && Engine.sprites.deacon_a1 ? null : null; e.facing = ph === 2 ? Math.PI / 2 : -Math.PI / 2; e._gest = ph; e.sprite = ph === 1 ? 'p179_canon_up' : 'p179_canon'; }
     }
