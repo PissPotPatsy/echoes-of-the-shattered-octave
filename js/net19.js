@@ -734,11 +734,17 @@ const NET19 = (function () {
         return;
       }
       let c = conns.get(rid);
+      // (Phase 193) a guest comes back with the SAME peer id, sometimes while its old pair is still open (its heartbeat
+      // gave up on a host that went quiet). A guest's 'ev' always reaches us before its 'st' (it connects them in that
+      // order), so a new 'ev' for an id that already has one starts a new record: the new 'st' that follows is filed with
+      // it, never with the old link (whose retirement would close it), and the old pair's close no longer drops the new.
+      if (c && conn.label === 'ev' && (c.evConn || c.link)) c = null;
       if (!c) {
         c = {}; conns.set(rid, c);
         setTimeout(() => { if (conns.get(rid) === c && !c.link) { conns.delete(rid); try { if (c.st) c.st.close(); } catch (e) { /* gone */ } } }, 15000);
       }
       if (conn.label === 'ev') {
+        c.evConn = conn;
         conn.on('open', () => {
           if (closed) { try { conn.close(); } catch (e) { /* gone */ } return; }
           c.ev = conn; c.link = peerLink(conn);
