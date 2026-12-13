@@ -1,10 +1,10 @@
 # Phase 195: co-op crows and rats (record)
 
-13 December 2026. Branch `p195-critters`. Changed: `js/smalllife.js`, `js/sync19.js`, `js/hunters13.js`, their `?v=` in `index.html` (`smalllife.js?v=39`, `hunters13.js?v=4`, `sync19.js?v=11`), `sw.js` rebuilt, and `test/sync19.test.js`.
+13 December 2026. Branch `p195-critters`. Changed: `js/smalllife.js`, `js/sync19.js`, `js/hunters13.js`, `js/net19.js`, their `?v=` in `index.html` (`smalllife.js?v=41`, `hunters13.js?v=6`, `net19.js?v=8`, `sync19.js?v=13`), `sw.js` rebuilt; tests `test/sync19.test.js`, `test/net19.test.js`, and the new `test/critters195.test.js` with its reference copies in `test/fixtures/p195/`.
 
 **The owner's ruling (13 Dec, following his ruling of 12 Dec):** "in co op the other player should see exactly what the first player sees." Here that means the host's crows and rats on the guest's screen.
 
-Skills used: **octave-phase-cycle** (the loop and the standing rules), **diagnosing-bugs** (a red loop first, then the fix), **tdd** (the new checks were written against the failing behaviour first), **skeptic-edge-case-enumeration** and **craftsman-testing-strategy** (the test plan below), **tuner-performance-audit** and **octave-optimisation-pass** (the critters' cost on the link and per frame, measured against main).
+Skills used: **octave-phase-cycle** (the loop and the standing rules), **diagnosing-bugs** (a red loop first, then the fix), **tdd** (each new check was run red against the old behaviour before the fix: the version message, reduced motion, the caw, the height in flight), **skeptic-edge-case-enumeration** and **craftsman-testing-strategy** (the edge cases and the test plan below), **tuner-performance-audit** and **octave-optimisation-pass** (the creatures' cost on the link and per frame, measured against main). The coordinator ran **code-review** on the branch; its findings are answered in "After the review" below.
 
 ## What was wrong
 
@@ -42,10 +42,11 @@ So the host stays the only place crows and rats live. The census already carries
 ## What changed
 
 **The guest shows the host's own crows and rats** (`js/sync19.js`, `js/smalllife.js`):
-- A crow or rat row has a tenth field, its look (protocol version 2, so pages of different versions refuse each other at hello). The guest makes it with `SMALLLIFE.mirror` as the host made it: the same size, the words "A crow" or "A rat", never picked out by the crosshair. **The bare stand-in path for creatures is gone**: a creature row without a look is refused.
+- A crow or rat row has a tenth field, its look. This is co-op version 2. A page of the other version is turned away at the door, and both players see "That game is a different version. Both of you reload the page." (`js/net19.js`). The guest makes it with `SMALLLIFE.mirror` as the host made it: the same size, the words "A crow" or "A rat", never picked out by the crosshair. **The bare stand-in path for creatures is gone**: a creature row without a look is refused.
 - Its place, frame, height and whether it is hidden go into one buffer and are drawn 100 ms behind the host, as everything else of the host's is. A crow coming back out of sight somewhere else jumps there; it does not streak across the map.
-- It faces the way it is seen to move, from the guest's own camera (on the host it faces the way it goes from the host's camera).
-- A crow that takes off near the guest caws on the guest's page too.
+- It faces the way it last went in the world, as the host sent it, seen from the guest's own camera. (On the host it faces the way it goes, seen from the host's camera.)
+- A crow that takes off near the guest caws on the guest's page too. A crow already in the air when the guest first hears of it (joining, a new map) does not.
+- The guest's own reduced-motion setting governs what it draws: the pecking and sniffing poses are held (a pose at most every 1.2 s, no sniffing), and the wings beat at the slow rate. The places stay the host's.
 - Crows and rats are sent wherever they are on the map, not only within 28 tiles: they are few, and Cinematic sees further than that.
 - The guest keeps no crows or rats of its own and draws no dice for them. `populate()` and `tick()` do nothing on a guest.
 
@@ -53,32 +54,70 @@ So the host stays the only place crows and rats live. The census already carries
 
 **The carrion crows of `js/hunters13.js`** (they come to bodies) are crows too. They go to the guest the same way, the guest's approach scatters them, and they do not come to a body near the guest.
 
-**Found on the way: the animation clock.** Things drawn from the animation clock `ANIM.T` (a tree's sway, a flame's frame, lamps, bells, the moored Kestrel on her rope) ran on each page's own clock. Measured with `army/P195/kestrel.js`: on main the guest's clock was **8.9 s** off the host's, and the Kestrel hung **0.37 tiles** apart on the two screens. The host now sends its clock with the census and about once a second (`at`, 10 bytes). The guest sets its clock to the host's at the moment it draws. Now: within **0.036 s** of the host's (the 0.1 s the guest draws behind taken off), and the Kestrel within **0.008 tiles**.
+**Found on the way, and kept under the owner's ruling of 12 Dec** ("in co op the other player should see exactly what the first player sees"): the cat's dart above, and **the animation clock**. Things drawn from the animation clock `ANIM.T` (a tree's sway, a flame's frame, lamps, bells, the moored Kestrel on her rope) ran on each page's own clock. Measured with `army/P195/kestrel.js`: on main the guest's clock was **8.9 s** off the host's, and the Kestrel hung **0.37 tiles** apart on the two screens. The host now sends its clock with the census and about once a second (`at`, 10 bytes). The guest sets its clock to the host's at the moment it draws. Now: within **0.036 s** of the host's (the 0.1 s the guest draws behind taken off), and the Kestrel within **0.008 tiles**.
 
 **Nobody joined: nothing changes.** All the new code asks "is somebody joined?" first. With nobody joined, the numbers, the draws and their order are the same.
 
 ## Proof that single player is unchanged
 
-- `army/P195/solo_diff.js`: the host alone, seeded, 1,500 steps in each of Oakhaven (crows), the Underhedge (rats) and Whisper-Grove (the cat), walking and running at the nearest creature. It covers every state: peck, hop, look, fly, gone; idle, scurry, flee, cower, hide; the cat darting. Every hash of every creature's place, state, frame and height every 100 steps, and the count of `Math.random` calls, is **identical on main and on the branch**, run twice on each.
+- **`test/critters195.test.js`** (new, in the repo). There are two pages: one runs today's `smalllife.js` and `hunters13.js`, the other is served the copies from main before this phase (`test/fixtures/p195/*.pre195.js`, from 80a72201). Both step the same seeded scenes by hand with every clock pinned, 1,500 steps each in Oakhaven (crows), the Underhedge (rats) and Whisper-Grove (the cat), walking and running at the nearest creature. A 2,400-step scene on the clearing covers the carrion crows: they arrive at a fallen body (the arrival loop) and are scattered from it (`scatterBody`). The scenes reach every state: peck, hop, look, fly, gone; idle, scurry, flee, cower, hide; the cat darting; carrion crows flying in, pecking and flying off. Every creature's place, state, frame and height at every hundredth step is **identical on the two pages**. Neither ever calls the game's `Math.random` itself. 19 checks.
+- Earlier, `army/P195/solo_diff.js` gave the same answer against a main worktree, run twice on each.
 - `sync19`'s own single-player check (a seeded 600-step fight, the save code and frames against a page without sync19) is green.
 - Cost alone: `SMALLLIFE.tick` 0.015 to 0.021 ms a step on both main and branch (noise). In co-op the host's tick measured 0.126 ms against main's 0.068 ms in one run each. That is the guest's position, read once a step, and each creature's second distance. Well inside the 1 ms a frame budget. On the guest, drawing the host's creatures cost 3.3 ms over 1,442 calls in 8 s (2.3 µs a call). Turning the host's crows into rows cost 0.2 ms over 290 calls.
 
-## Tests (`test/sync19.test.js`, new block after the tavern)
+## Tests (`test/sync19.test.js`, new block after the tavern; 74 checks in all)
 
 In Oakhaven by day, after the census is whole:
 - the guest has the host's crows, the same ones by number, with the host's size and words, never picked out, and `decoLabel` reads "A crow";
 - none is a bare stand-in, and the guest has none of its own;
 - the same places: every crow on the ground within half a tile of the host's, looked at every 60 ms for 4 s (256 looks, the furthest 0.16 tiles);
 - the same frames: the guest shows a frame the host showed in the last 5 looks, in 100% of 240 looks, pecking and hopping;
-- fright from the guest: set down beside a crow 9 tiles from the host, the crow takes off on the host's page, and the guest sees it fly up (height 0.5);
-- fright from the host: the guest sees that one fly up too;
-- the host's rats in the Underhedge, the same ones in the same places, with their words.
+- facing the same way: with the two looking the same way, a crow standing after it has gone somewhere faces as the host's does (133 of 133 looks);
+- fright from the guest: set down beside a crow 9 tiles from the host, the crow takes off on the host's page, and the guest sees it fly up;
+- in the air: the host's page records every crow's place and height every frame, and the guest says which host moment it is drawing. What the guest shows lies between what the host had two snapshots either side of that moment (0.000 tiles and 0.000 height outside that span). The span is two snapshots, not one, because a snapshot can come late: the host's page draws a new view slowly after its camera jumps, and the relay is shared. Against one snapshot either side, the host-walk case was 0.125 tiles and 0.17 height outside;
+- fright from the host: the guest sees that one fly up too, in the same place and height;
+- reduced motion on the guest: no quick peck changes on the guest (0) while the host's peck (12 to 16);
+- the caw: a crow already flying when the guest first hears of it does not caw; one seen to take off does;
+- the host's rats in the Underhedge, the same ones in the same places, with their words; their frames (100% of 184 looks); a rat the guest comes up to bolts on the host's page and runs on the guest's; and a guest with reduced motion never sees them sniff.
+
+`test/net19.test.js`: co-op version 2 with the frame byte still 1. An old guest knocking at the host is turned away as another version, and the host is told ("That game is a different version. Both of you reload the page." on the strip). A guest turned away by a host of another version is told so.
 
 Hostile rows added: a crow as a bare stand-in (refused), a look out of range (refused), a look on a foe (refused).
 
 Before the change the probe was red on every one of these (see "What was wrong"). Probes: `army/P195/cat.js` (the cat darts on the guest 17 times in 25 looks while the host runs at her, `cat_run` drawn 15 times), `army/P195/carrion.js` (two carrion crows at a body, the same on the guest, and the guest's approach scatters them on the host).
 
-Edge cases considered (skeptic-edge-case-enumeration): a crow hidden at night or "gone" (the hidden bit, in the buffer); a crow reappearing far off (a jump, not a slide); crows beyond the interest window (sent anyway); a change of look on the guest (smalllife's `onChange` clears only its own creatures, which the guest no longer has, so the host's stay); a map change mid-flight (new epoch, new census); an older page (protocol 2 refuses protocol 1 at hello); a hostile look value or a look on a non-creature (refused); the cat at her home radius (unchanged rule).
+Edge cases considered (skeptic-edge-case-enumeration):
+- a crow hidden at night or "gone" (the hidden bit, in the buffer);
+- a crow reappearing far off (a jump, not a slide);
+- crows beyond the interest window (sent anyway);
+- a change of look on the guest (smalllife's `onChange` clears only its own creatures, which the guest no longer has, so the host's stay);
+- a map change mid-flight (new epoch, new census, no caw);
+- an older page (turned away at the door with words on both sides);
+- a hostile look value, or a look on a non-creature (refused);
+- a crow that has never moved (no heading yet: it keeps its first facing);
+- a rat with nowhere to go but past the guest (it cowers, as in single player);
+- the guest's reduced motion against the host's;
+- the cat at her home radius (unchanged rule).
+
+## After the review
+
+The coordinator's code review asked for these, and each is done:
+1. **The version mismatch was silent.** NET's door check was still version 1, so an old page just kept knocking. `js/net19.js` now keeps the frame byte at 1 (so the two versions can read each other's refusal) and checks co-op version 2 at the door. The guest gets the panel's existing message. The host is now told as well (`net:refused`, the panel and the message strip). Tested in net19, seen red first.
+2. **Reduced motion on the guest**: as above, tested, seen red first.
+3. **Caw on joining mid-flight**: the first look at a creature never caws. Tested with two crows of the test's own in snapshots ahead of the host's stream.
+4. **Tests in the repo**: `test/critters195.test.js` (with the carrion crows), and in sync19 crows in flight (place and height), rats' frames and their fright from the guest.
+5. **Pictures retaken** with the 3D view drawing (below).
+6. **Smells**:
+   - `SYNC19.guestHere()` replaces smalllife's `partnerHere`/`partnerPace` and hunters13's lookups.
+   - `scareR` is used by `tickCrow`, `tickRat` and `tickCat`.
+   - One `KINDS` table (size and words) serves smalllife's crows and rats, the guest's copies and hunters13's carrion crows.
+   - Honest names: `feared`, `hostDist`, `hostPace`.
+   - `makeMirror` reads plainly and calls `mirror` once.
+   - hunters13 has one scatter-radius helper and one guest lookup per tick.
+
+**Found while retaking the pictures:** a crow faced left on the host and right on the guest. The guest turned a crow only when it saw it move, so one that had not moved since the guest arrived kept the default. Each crow's and rat's world heading (the way it last went) now rides in the row's direction byte (0: not yet), and the guest faces it that way from its own camera. A facing check was added (above).
+
+**Height in flight** was stepped from one snapshot to the next on the first try. The new flight check showed it 0.27 out just after take-off. It is now drawn between snapshots like the place.
 
 ### Suites, each run alone through `/home/claude/one-browser.sh`, port 4195
 
@@ -96,15 +135,14 @@ Edge cases considered (skeptic-edge-case-enumeration): a crow hidden at night or
 | `hunters13` | green |
 | `partner19` | red once, then green 3 times in a row (19). Green on main once. The red was its single-player trace, a page with partner19 against one without, which the 29 Nov optimisation record found sensitive to frame pacing. Both pages run the same smalllife here, with nobody joined. |
 
-## Pictures (Cinematic on both pages; the live preset read and logged before every shot)
+## Pictures (Cinematic and the 3D view on both pages; the live state read and logged before every shot)
 
-`army/P195/shots/presets.json` logs `PRESETS.current()` = `cinematic` on host and guest (scale 2, view 2.5, particles 1.25) for every file. Looked at, each one:
-- `army/P195/shots/sbs-oak-crows-0.jpg`, `-1.jpg`, `-2.jpg`: host left, guest right, in Oakhaven's narrow lane, the guest standing a tile to the host's side. The same crow on both, the same size, pecking. The frame names in the caption were read just before each pair of shots, so a peck can show as a stand.
-- `army/P195/shots/scatter-both.gif` (7 frames, 2.3 s; still: `scatter-frame2.jpg`): the guest runs at a crow. On the host's screen the guest's figure comes up and the crow flies up over him. On the guest's screen the same crow flies up overhead.
+The first pictures were taken without the 3D view: the probe's browser had no WebGL. They were the flat classic view, so they were retaken. The browser now starts as `tools/dev/shots160.js` starts it (ANGLE on swiftshader), and `R3D.setMode('on')` is set on both pages. Before every shot, `army/P195/shots/presets.json` and `presets-gif.json` log for host and guest: `PRESETS.current()` = `cinematic` (scale 2, view 2.5, particles 1.25) and `R3D.active()` = true (mode on, available). This repo has no `R11.tier()`; the 3D view is `R3D`. The pictures now match Phase 192's `army/P192/shots/sbs-*.jpg`: thatch, beams, cobbles, the 3D trees. Looked at, each one:
+
+PICTURES_HERE
 
 ## What is open
 
 - **The interest window (owner's decision).** Everything except the creatures is sent again only within 28 tiles of the guest, but Cinematic draws sprites out to about 34 tiles. Walkers and foes between 28 and 34 tiles away can stand still on the guest's screen. Widening the window costs link bytes.
-- **Reduced motion on the guest.** The guest shows the host's frames, so a guest who asked for reduced motion still sees a host's crows peck if the host did not ask for it.
 - **Still each page's own, by design or as small things:** grass at its distance limit (by design), particles (embers, rain drops, smoke puffs and falling leaves, from each page's own dice), and `FLORA`'s own grass-sway clock.
 - **Other modules loaded before sync19 that act only inside the game's `update`** (about forty wrap it, from `upgrades.js` to `ghost18.js`) do nothing on the guest. Their visible results reach the guest through the census where they are entities. Anything they draw without an entity is not reached. None was seen in Oakhaven, the Underhedge, the clearing or Whisper-Grove.
