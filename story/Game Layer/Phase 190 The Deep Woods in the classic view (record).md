@@ -60,7 +60,7 @@ What the pictures show: the furrow, its banks, the heaps, the hollow and the hea
 | at the wreck | 46.6 ms | 68.6 ms | 22.0 ms |
 | the roof from the south | 33.5 ms | 45.9 ms | 12.4 ms |
 
-Without slowdown the test measures +3.1 to +4.6 ms a Cinematic frame (640 x 300) over the same frame with the fine relief set aside (budget in the test: 6 ms). The bake takes about 0.5 s without slowdown (about 2 s at 4x), once, on the first classic frame after arriving (under the arrival fade); the 3D view never bakes for drawing. A first pass cost twice this: the per-cell pictures defeated the engine's one-entry cache of average colours (15 ms a frame at 4x in `avgOf`), now baked; and the distances of the finer steps were cut to where a step still covers about three rows.
+Without slowdown the test measures +3.1 to +5.4 ms a Cinematic frame (two runs) (640 x 300) over the same frame with the fine relief set aside (budget in the test: 6 ms). The bake takes 0.44 to 0.52 s without slowdown (about 2 s at 4x), once, on the first classic frame after arriving (under the arrival fade). The 3D view never bakes to draw; it bakes the first time the game asks it for a depth in the Deep Woods (picking, through the port above), which is the same half-second once. A first pass cost twice this: the per-cell pictures defeated the engine's one-entry cache of average colours (15 ms a frame at 4x in `avgOf`), now baked; and the distances of the finer steps were cut to where a step still covers about three rows.
 
 ## Tests
 
