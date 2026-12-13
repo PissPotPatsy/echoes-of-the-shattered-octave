@@ -2539,6 +2539,11 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
 - **Still each player's own:** the crows and rats (each page scatters its own; the guest sees the host's in the host's places, without their pecking), and grass at the edge of sight.
 - **Open, for the owner:** co-op is refused while the host is in an extra (the Organum, the Valley), as it has been since Phase 19. Should a guest be able to join you there?
 
+#### Phase 193: two old failures traced (12 Dec; `story/Game Layer/Phase 193 Two old failures traced (record).md`)
+- **What it is:** the causes of two test failures left open since Phase 174 (`portraits` and `net19`), found and fixed. Code and tests only; nothing here adds a place, a person or a custom.
+- **Sable's census, unchanged:** asking Sable about "The Plaza of the Willows" is still what moves her count on (Phase 146c, as approved); the portraits test was asking her by accident when it copied the conversation, and now only looks. Whether the asking should stay tied to *reading* her subject (anything that reads it while she talks counts) is left to the owner.
+- **Playing together:** when the guest's game reconnects after the host went quiet (starting a game holds the page for seconds on a laptop with no graphics card), it now keeps its fast, lossy channel for movement; before, it could come back with only the slow, ordered one.
+
 #### Phase 185: everything checked (9 to 12 Dec; `story/Game Layer/Phase 185 - Everything checked (record).md`)
 - **What it is:** every suite run and every failure triaged, after the owner's "make sure its working perfect" (8 Dec). Mostly code and tests; what touches the world is below. Nothing here adds a place or a custom.
 - **Words on the walls, in French [PROPOSED wording]:** the Organum's painted scrolls, the eight law names (la Croissance, la Chaleur, la Masse, le Temps, la Lumière, la Vélocité, la Mémoire, la Décomposition), the frieze and the apse ("UNE NOTE · UNE LOI · UNE MAIN"); the Valley's notice ("CORDON DE LA VÉLOCITÉ"), "LA COMPAGNIE DU TRAMWAY" and the letterboard "EXPRESS DE L'INTÉRIEUR". Worded as the scenes' own French descriptions.
