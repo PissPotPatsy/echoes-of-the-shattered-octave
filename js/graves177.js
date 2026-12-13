@@ -24,8 +24,9 @@
 //    Every marker is its own: shape (rounded, pointed, square slab, shouldered, sheared, a rough fieldstone, a ledger laid
 //    flat, a double head for the twins, loaves; boards, a post, a little gabled board, a split plank), height, width, lean,
 //    the rock (sarsen, granite, slate, sandstone) and its weathering, lichen and moss, the cut lines of the name and a
-//    small cut sign on some (a bell, an oak leaf, a reed), and on a few a token: pebbles (the second stone), a cup,
-//    a ribbon, dried flowers. No cross: the Reach's dead were sung by the Cantor, not the Church.
+//    small cut sign on some (a bell, an oak leaf, a reed), and on a few a token: a cup, a ribbon, dried flowers. No
+//    pebbles (Phase 194, the owner's "All six", 13 Dec): the famine dead were buried before the Reach's "stone on the
+//    stone" (after 417, Book Four, Part One l. 1681), so no second stone sits on their markers. No cross: the Reach's dead were sung by the Cantor, not the Church.
 //    The variety is drawn from a seeded generator (mulberry32, seed 177): the same every build, never Math.random.
 //    Stones and wood are painted here, lit from the upper left as js/megaliths153.js lights its stones.
 //  Switch: GFX.graves177 (an art flag, on in every preset; Options -> "The burying ground"). Off, or under GFX.plain(),
@@ -38,7 +39,7 @@ const GRAVES177 = (function () {
   const TEXTS = [];
   const S = (t) => { TEXTS.push(t); return t; };
   const TX = {
-    barrow: S('The sexton\'s barrow, half full of grey salt. He salts the paths and every new grave at dawn.'),
+    barrow: S('The sexton\'s barrow, half full of grey salt. He salts the paths at dawn and the new graves by day.'),
     opt: S('The burying ground'),
     optSub: S('the famine graves in a walled ground at the edge of Oakhaven, each stone its own'),
   };
@@ -157,12 +158,12 @@ const GRAVES177 = (function () {
     PLAN.forEach(([x, y, who, kind], i) => {
       const s = { i, x: x + rr(-0.06, 0.06), y: y + rr(-0.1, 0.1), who, kind, seed: 1770 + i * 13, lean: 0, rock: pick(ROCK), rough: rr(0.015, 0.05), foot: rr(0.1, 0.3), weather: rr(0, 1), lines: 2 + ((R() * 2) | 0), sign: null, tok: {} };
       switch (kind) {
-        case 'double': Object.assign(s, { W: 0.64, H: 0.44, rock: 'sarsen', lines: 2, tok: { pebbles: 2 }, lean: 0.5 }); break;
+        case 'double': Object.assign(s, { W: 0.64, H: 0.44, rock: 'sarsen', lines: 2, tok: {}, lean: 0.5 }); break;
         case 'round': Object.assign(s, { W: 0.27, H: 0.5, head: 'round', headH: 0.2, base: 0.46, top: 0.42, rock: 'granite', sign: 'bell', tok: { ribbon: [86, 104, 150] }, lean: -1 }); break;
-        case 'loaf': Object.assign(s, { W: rr(0.2, 0.27), H: rr(0.13, 0.19), shape: 'boulder', base: 0.46, lines: 1, rock: ['sand', 'sarsen', 'granite'][i - 2], tok: [{ pebbles: 1 }, { flowers: 1 }, { cup: 'clay' }][i - 2] }); break;
+        case 'loaf': Object.assign(s, { W: rr(0.2, 0.27), H: rr(0.13, 0.19), shape: 'boulder', base: 0.46, lines: 1, rock: ['sand', 'sarsen', 'granite'][i - 2], tok: [{}, { flowers: 1 }, { cup: 'clay' }][i - 2] }); break;
         case 'point': Object.assign(s, { W: 0.28, H: 0.6, head: 'point', headH: 0.28, base: 0.45, top: 0.4, sign: 'leaf', tok: { flowers: 1 }, lean: rr(1, 2.5) }); break;
         case 'slab': Object.assign(s, { W: 0.36, H: 0.42, head: 'square', headH: 0.08, base: 0.47, top: 0.45, tok: { cup: 'tin' }, lean: rr(-1, 0) }); break;
-        case 'field': Object.assign(s, { W: 0.33, H: 0.38, head: 'round', headH: 0.4, base: 0.46, top: 0.33, rough: 0.12, rock: 'granite', lines: 0, sign: null, tok: { pebbles: 3 }, lean: rr(-2, 2) }); break;
+        case 'field': Object.assign(s, { W: 0.33, H: 0.38, head: 'round', headH: 0.4, base: 0.46, top: 0.33, rough: 0.12, rock: 'granite', lines: 0, sign: null, tok: {}, lean: rr(-2, 2) }); break;
         case 'shoulder': Object.assign(s, { W: 0.32, H: 0.52, head: 'round', headH: 0.16, base: 0.46, top: 0.44, shoulder: true, sign: 'reed', lean: rr(-3, -1.5) }); break;
         case 'ledger': Object.assign(s, { W: 0.56, H: 0.12, shape: 'lying', base: 0.48, lines: 2 }); break;
         case 'slant': Object.assign(s, { W: 0.3, H: 0.34, head: 'slant', headH: 0.34, slant: 0.95, base: 0.46, top: 0.43, rough: 0.07, lines: 1, lean: rr(2, 3.5) }); break;
@@ -339,7 +340,8 @@ const GRAVES177 = (function () {
     return C;
   }
 
-  // what the living have left: pebbles on the head (the second stone), a cup, a ribbon, a few dried flowers
+  // what the living have left: a cup, a ribbon, a few dried flowers (pebbles, the second stone, are drawn if a spec asks;
+  // since Phase 194 none of the famine graves does)
   function tokens(C, s, padX, w) {
     const R = mulberry32(s.seed + 5), t = s.tok || {};
     if (t.pebbles) {
