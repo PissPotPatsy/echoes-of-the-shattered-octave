@@ -10,7 +10,6 @@ const at = (x, y, tx, ty) => [x, y, Math.atan2(ty - y, tx - x)];
 // name, [x, y, dir], day, hour, opts { pitch, green, classic, davin }
 const SHOTS = [
   ['194-wide-day', at(60.2, 56.4, 66.0, 59.2), 1, 11.0, { pitch: -14 }],
-  ['194-wide-gate', at(57.6, 57.5, 64.0, 58.4), 1, 11.0, { pitch: -8 }],
   ['194-recent-close', at(62.2, 56.9, 63.2, 59.3), 3, 14.5, { pitch: -40 }],
   ['194-recent-row', at(60.4, 57.6, 67.5, 58.9), 3, 14.5, { pitch: -18 }],
   ['194-davin-before', at(63.7, 57.0, 63.95, 55.0), 2, 14.0, { pitch: -16 }],
