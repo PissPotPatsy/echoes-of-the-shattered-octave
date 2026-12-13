@@ -67,7 +67,7 @@ const GRAVES194 = (function () {
     tFamine: S('The famine graves'),
     aFamine: S('The winter the orchards went I burned fires on that ground to get the spade in. Nobody bound a jaw that winter, and nobody set a stone on a stone. We did not know to, then.'),
     tDavin: S('Davin Hale'),
-    aDavin: S('Hale\'s stone. I cut it myself, on Massday. There is nothing under it to salt, so I do not salt it. The Cantor sang him; that is all the burying there was.'),
+    aDavin: S('Hale\'s stone. I cut it myself, on Massday. There was nothing to bury, so there is nothing under it to salt.'),
   };
   const FLAG = 'graves194', OAK = 'oakhaven', SEXTON = 'p194_sexton';
   const hasG = () => typeof G !== 'undefined' && G && G.flags;
@@ -84,10 +84,10 @@ const GRAVES194 = (function () {
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const PI = Math.PI;
   const mulberry32 = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
-  const hh = (x, y, s) => { let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1442695041)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
-  function vn(x, y, s) {
+  const hash3 = (x, y, s) => { let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1442695041)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+  function valueNoise(x, y, s) {
     const xi = Math.floor(x), yi = Math.floor(y); let fx = x - xi, fy = y - yi; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
-    const a = hh(xi, yi, s), b = hh(xi + 1, yi, s), c = hh(xi, yi + 1, s), d = hh(xi + 1, yi + 1, s);
+    const a = hash3(xi, yi, s), b = hash3(xi + 1, yi, s), c = hash3(xi, yi + 1, s), d = hash3(xi + 1, yi + 1, s);
     return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
   }
 
@@ -111,20 +111,20 @@ const GRAVES194 = (function () {
   const DAVIN = { x: 64.0, y: 55.2, w: 0.19, h: 0.46, t: 0.045 };
   const PAUPER = 13;   // the eleven's index in GRAVES177.SPECS that the pale thing comes up from (the post, the paupers' corner)
   function plan() {
-    const R = mulberry32(194), rr = (a, b) => a + (b - a) * R();
+    const R = mulberry32(194), between = (a, b) => a + (b - a) * R();
     const ROCK = ['sarsen', 'granite', 'slate', 'sand', 'river'];
     const out = [];
     RECENT_X.forEach((x, i) => {
       const child = i === 2 || i === 5;                                    // "a stride long, some shorter"
       // sizes in cells (a cell is about 2.8 m: a person, 1.0 game unit tall, stands ZK = 0.62 of a cell), heights in game units
-      const L = child ? rr(0.38, 0.44) : rr(0.6, 0.7), W = child ? rr(0.2, 0.23) : rr(0.26, 0.32);
+      const L = child ? between(0.38, 0.44) : between(0.6, 0.7), W = child ? between(0.2, 0.23) : between(0.26, 0.32);
       const g = {
-        i, x: x + rr(-0.05, 0.05), fresh: i === RECENT_X.length - 1, child,
-        L, W, H: (i === RECENT_X.length - 1 ? 0.06 : rr(0.07, 0.13)) * (child ? 0.75 : 1),   // the heave (game units)
-        ang: rr(-0.07, 0.07),                                               // not quite square to the path
-        rock: ROCK[(R() * ROCK.length) | 0], sa: rr(0.06, 0.085) * (child ? 0.8 : 1), sb: rr(0.045, 0.06) * (child ? 0.8 : 1), st: rr(0.035, 0.06), stAng: rr(-0.5, 0.5),
-        peb: rr(0.018, 0.026), pebRock: ROCK[(R() * ROCK.length) | 0], pebOff: [rr(-0.015, 0.015), rr(-0.01, 0.01)],
-        salt: rr(0.25, 0.75), drift: 3 + ((R() * 4) | 0), seed: 1940 + i * 17, lump: rr(0.2, 0.8),
+        i, x: x + between(-0.05, 0.05), fresh: i === RECENT_X.length - 1, child,
+        L, W, H: (i === RECENT_X.length - 1 ? 0.06 : between(0.07, 0.13)) * (child ? 0.75 : 1),   // the heave (game units)
+        ang: between(-0.07, 0.07),                                               // not quite square to the path
+        rock: ROCK[(R() * ROCK.length) | 0], sa: between(0.06, 0.085) * (child ? 0.8 : 1), sb: between(0.045, 0.06) * (child ? 0.8 : 1), st: between(0.035, 0.06), stAng: between(-0.5, 0.5),
+        peb: between(0.018, 0.026), pebRock: ROCK[(R() * ROCK.length) | 0], pebOff: [between(-0.015, 0.015), between(-0.01, 0.01)],
+        salt: between(0.25, 0.75), drift: 3 + ((R() * 4) | 0), seed: 1940 + i * 17, lump: between(0.2, 0.8),
       };
       g.y = HEAD_Y + 0.07 + g.L / 2;                                        // the mound's centre
       g.head = [g.x + Math.sin(g.ang) * (g.L / 2 + 0.02), HEAD_Y];
@@ -133,17 +133,31 @@ const GRAVES194 = (function () {
     return out;
   }
   const RECENT = plan();
+  // The drifts along the salted path (graves177's cells x 60..66, y 57): long and low, lying with the path (along x), the
+  // wind's work and the shovel's, seeded. Kept off the recent graves' heads (y 58.15 and on) and the gate.
+  const PATH_DRIFTS = (() => {
+    const R = mulberry32(1957), between = (a, b) => a + (b - a) * R(), out = [];
+    for (const edge of [57.08, 57.9]) for (let x = 60.3 + between(0, 0.4); x < 66.8;) {
+      // a drift, now and then two or three run together; never a row of even dashes
+      const L = between(0.18, 0.9), y = edge + between(-0.07, 0.07) * (edge < 57.5 ? 1 : 0.6);
+      out.push({ x: x + L / 2, y, L, W: between(0.08, 0.2), H: between(0.004, 0.014), ang: PI / 2 + between(-0.3, 0.3), seed: 5000 + out.length });
+      if (R() < 0.35) out.push({ x: x + L * between(0.2, 0.8), y: y + between(-0.06, 0.06), L: between(0.12, 0.3), W: between(0.08, 0.16), H: between(0.004, 0.01), ang: between(0, PI), seed: 5050 + out.length });
+      x += L + between(0.05, 0.9);
+    }
+    for (let k = 0; k < 6; k++) out.push({ x: between(60.8, 66.4), y: between(57.25, 57.75), L: between(0.2, 0.35), W: between(0.05, 0.08), H: between(0.008, 0.018), ang: PI / 2 + between(-0.5, 0.5), seed: 5100 + k });
+    return out;
+  })();
   // At the Greening every grave's mound has risen: the famine graves' (each running from its stone away from the wall or
   // the Hedge behind it) and the recent ones, higher.
   function risenPlan() {
     const out = [];
     const SP = typeof GRAVES177 !== 'undefined' ? GRAVES177.SPECS : [];
     for (const s of SP) {
-      if (s.who === 'eleven') { const L = s.wood ? 0.56 : 0.62; out.push({ x: s.x, y: s.y - 0.08 - L / 2, L, W: 0.36, H: 0.2 + hh(s.i, 1, 7) * 0.08, seed: 3000 + s.i, i: s.i }); }
-      else if (s.who === 'miller') out.push({ x: s.x, y: s.y + 0.06 + 0.17, L: 0.34, W: 0.2, H: 0.14, seed: 3000 + s.i, i: s.i });
-      else { const L = s.who === 'twins' ? 0.66 : 0.62; out.push({ x: s.x, y: s.y + 0.08 + L / 2, L, W: s.who === 'twins' ? 0.54 : 0.36, H: 0.22 + hh(s.i, 1, 7) * 0.06, seed: 3000 + s.i, i: s.i }); }
+      if (s.who === 'eleven') { const L = s.wood ? 0.62 : 0.68; out.push({ x: s.x, y: s.y - 0.07 - L / 2, L, W: 0.27, H: 0.26 + hash3(s.i, 1, 7) * 0.08, seed: 3000 + s.i, i: s.i }); }
+      else if (s.who === 'miller') out.push({ x: s.x, y: s.y + 0.06 + 0.19, L: 0.38, W: 0.17, H: 0.16, seed: 3000 + s.i, i: s.i });
+      else { const L = s.who === 'twins' ? 0.7 : 0.68; out.push({ x: s.x, y: s.y + 0.07 + L / 2, L, W: s.who === 'twins' ? 0.46 : 0.27, H: 0.27 + hash3(s.i, 1, 7) * 0.06, seed: 3000 + s.i, i: s.i }); }
     }
-    for (const g of RECENT) out.push({ x: g.x, y: g.y, L: g.L, W: g.W * 1.2, H: g.H + 0.13, seed: 3100 + g.i, i: 100 + g.i, recent: g });
+    for (const g of RECENT) out.push({ x: g.x, y: g.y + 0.02, L: g.L * 1.05, W: g.W, H: g.H + 0.17, seed: 3100 + g.i, i: 100 + g.i, recent: g });
     return out;
   }
 
@@ -151,7 +165,7 @@ const GRAVES194 = (function () {
   const N = 64;
   const pack = (r, g, b, a) => ((((a == null ? 255 : a) & 255) << 24) | ((clamp(b, 0, 255) | 0) << 16) | ((clamp(g, 0, 255) | 0) << 8) | (clamp(r, 0, 255) | 0)) >>> 0;
   const ROCKS = { sarsen: [156, 148, 130], granite: [140, 140, 138], slate: [92, 98, 108], sand: [170, 140, 106], river: [118, 116, 108] };
-  const TEX = { mound: 'p194_turf', fresh: 'p194_earth', drift: 'p194_drift', crust: 'p194_crust', grass: 'p194_grass', green: 'p194_gturf', pale: 'p194_pale', davin: 'p194_davin', davinSide: 'p194_dsand' };
+  const TEX = { mound: 'p194_turf', fresh: 'p194_earth', drift: 'p194_drift', crust: 'p194_crust', salt: 'p194_salt', grass: 'p194_grass', green: 'p194_gturf', pale: 'p194_pale', davin: 'p194_davin', davinSide: 'p194_dsand' };
   const rockTex = (k) => 'p194_rock_' + k;
   // the three-by-five letters of a name cut in stone
   const FONT = { D: ['110', '101', '101', '101', '110'], A: ['010', '101', '111', '101', '101'], V: ['101', '101', '101', '101', '010'], I: ['111', '010', '010', '010', '111'], N: ['101', '111', '111', '111', '101'], H: ['101', '101', '111', '101', '101'], L: ['100', '100', '100', '100', '111'], E: ['111', '100', '110', '100', '111'] };
@@ -167,39 +181,44 @@ const GRAVES194 = (function () {
     const add = (name, fn) => { if (Engine.textures[name]) return; const d = new Uint32Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) d[y * N + x] = fn(x, y); try { Engine.addTexture(name, d); } catch (e) { warnOnce('tex ' + name, e); } };
     // turf on a mound: close autumn grass, the blades in short streaks, a little bare earth showing through
     add(TEX.mound, (x, y) => {
-      const n = vn(x / 6, y / 6, 11), blade = (hh(x, y >> 2, 13) - 0.5) * 22, bare = vn(x / 4, y / 4, 14) > 0.74;
-      if (bare) { const e = vn(x / 2, y / 2, 15); return pack(78 + e * 20, 62 + e * 14, 44 + e * 8); }
-      const dry = vn(x / 9 + 4, y / 9, 16);
+      const n = valueNoise(x / 6, y / 6, 11), blade = (hash3(x, y >> 2, 13) - 0.5) * 22, bare = valueNoise(x / 4, y / 4, 14) > 0.74;
+      if (bare) { const e = valueNoise(x / 2, y / 2, 15); return pack(78 + e * 20, 62 + e * 14, 44 + e * 8); }
+      const dry = valueNoise(x / 9 + 4, y / 9, 16);
       return pack(70 + n * 24 + blade + dry * 30, 84 + n * 26 + blade + dry * 10, 42 + n * 10 + blade * 0.4);
     });
     // fresh earth, turned: clods and stones
     add(TEX.fresh, (x, y) => {
-      const n = vn(x / 4, y / 4, 21), clod = hh(x >> 1, y >> 1, 22), sh = vn(x / 3 + 1, y / 3, 23) > 0.6 ? 0.78 : 1;
+      const n = valueNoise(x / 4, y / 4, 21), clod = hash3(x >> 1, y >> 1, 22), sh = valueNoise(x / 3 + 1, y / 3, 23) > 0.6 ? 0.78 : 1;
       let r = (86 + n * 30 + clod * 14) * sh, g = (64 + n * 22 + clod * 10) * sh, b = (44 + n * 14) * sh;
-      if (hh(x, y, 24) > 0.985) { r = 128; g = 122; b = 112; }
+      if (hash3(x, y, 24) > 0.985) { r = 128; g = 122; b = 112; }
       return pack(r, g, b);
     });
     // salt: a crust laid over the crown of a mound, and drifts on the turf (alpha-tested: ragged, with the ground through)
     add(TEX.drift, (x, y) => {
-      const dx = (x - 31.5) / 31.5, dy = (y - 31.5) / 31.5, d = Math.hypot(dx, dy) + (vn(x / 6, y / 6, 31) - 0.5) * 0.6;
-      const hole = vn(x / 4, y / 4, 32) < 0.28 && d > 0.25, grain = hh(x, y, 35) < 0.18 && d < 1.05;
+      const dx = (x - 31.5) / 31.5, dy = (y - 31.5) / 31.5, d = Math.hypot(dx, dy) + (valueNoise(x / 6, y / 6, 31) - 0.5) * 0.6;
+      const hole = valueNoise(x / 4, y / 4, 32) < 0.28 && d > 0.25, grain = hash3(x, y, 35) < 0.18 && d < 1.05;
       if ((d > 0.85 || hole) && !grain) return pack(0, 0, 0, 0);
-      const v = 206 + hh(x, y, 33) * 36 - d * 22 + (vn(x / 3, y / 3, 34) - 0.5) * 20;
+      const v = 206 + hash3(x, y, 33) * 36 - d * 22 + (valueNoise(x / 3, y / 3, 34) - 0.5) * 20;
       return pack(v, v * 0.99, v * 0.95);
     });
+    add(TEX.salt, (x, y) => {
+      const n = valueNoise(x / 5, y / 5, 91), g = hash3(x, y, 92);
+      const v = 200 + n * 34 + (g < 0.06 ? -60 : g > 0.9 ? 14 : 0);
+      return pack(v, v * 0.985, v * 0.95);
+    });
     add(TEX.crust, (x, y) => {
-      const s1 = vn(x / 7, y / 7, 36) * 0.75 + vn(x / 2.5, y / 2.5, 37) * 0.4;
-      if (s1 < 0.6 && hh(x, y, 38) > 0.12) return pack(0, 0, 0, 0);
-      const v = 214 + hh(x, y, 39) * 32 - (0.8 - Math.min(0.8, s1)) * 40;
+      const s1 = valueNoise(x / 7, y / 7, 36) * 0.75 + valueNoise(x / 2.5, y / 2.5, 37) * 0.4;
+      if (s1 < 0.6 && hash3(x, y, 38) > 0.12) return pack(0, 0, 0, 0);
+      const v = 214 + hash3(x, y, 39) * 32 - (0.8 - Math.min(0.8, s1)) * 40;
       return pack(v, v * 0.99, v * 0.95);
     });
     // waist-high grass, dark and glossy: a few tall blades from the foot, each with a bright edge (alpha-tested)
     add(TEX.grass, (x, y) => {
       for (let k = 0; k < 14; k++) {
-        const bx = 3 + hh(k, 0, 41) * 58, top = 2 + hh(k, 1, 41) * 26, lean = (hh(k, 2, 41) - 0.5) * 26, f = 1 - y / 63;
+        const bx = 3 + hash3(k, 0, 41) * 58, top = 2 + hash3(k, 1, 41) * 26, lean = (hash3(k, 2, 41) - 0.5) * 26, f = 1 - y / 63;
         const cx = bx + lean * f * f, wd = 1.3 * (1 - f * 0.75) + 0.35;
         if (y < top || Math.abs(x - cx) > wd) continue;
-        const edge = x - cx < -wd * 0.3, v = hh(k, 3, 42);
+        const edge = x - cx < -wd * 0.3, v = hash3(k, 3, 42);
         const shade = 0.75 + (1 - f) * 0.35;
         return edge ? pack(56 + v * 30, 92 + v * 40, 54 + v * 20) : pack((12 + v * 10) * shade, (34 + v * 20) * shade, (18 + v * 8) * shade);
       }
@@ -207,18 +226,18 @@ const GRAVES194 = (function () {
     });
     // the greened turf on the risen mounds: dark, glossy, close
     add(TEX.green, (x, y) => {
-      const n = vn(x / 4, y / 4, 51), b = (hh(x, y >> 1, 52) - 0.5) * 22;
-      const gloss = hh(x, y, 53) > 0.9 ? 36 : 0;
+      const n = valueNoise(x / 4, y / 4, 51), b = (hash3(x, y >> 1, 52) - 0.5) * 22;
+      const gloss = hash3(x, y, 53) > 0.9 ? 36 : 0;
       return pack(20 + n * 16 + b * 0.5 + gloss * 0.6, 46 + n * 26 + b + gloss, 24 + n * 10 + gloss * 0.5);
     });
     // the pale thing: waxy, faintly veined
     add(TEX.pale, (x, y) => {
-      const n = vn(x / 6, y / 3, 61), vein = Math.abs(Math.sin(x * 0.4 + vn(x / 8, y / 8, 62) * 6)) < 0.08;
+      const n = valueNoise(x / 6, y / 3, 61), vein = Math.abs(Math.sin(x * 0.4 + valueNoise(x / 8, y / 8, 62) * 6)) < 0.08;
       const v = 206 + n * 28;
       return vein ? pack(v * 0.82, v * 0.8, v * 0.86) : pack(v, v * 0.97, v * 0.9);
     });
     // fresh sandstone, for Davin's stone, and its face with his name new-cut
-    const sand = (x, y) => { const n = vn(x / 6, y / 6, 71) * 0.1 + (hh(x, y, 72) - 0.5) * 0.06; return [172 * (1 + n), 160 * (1 + n), 138 * (1 + n)]; };   // pale new sandstone
+    const sand = (x, y) => { const n = valueNoise(x / 6, y / 6, 71) * 0.1 + (hash3(x, y, 72) - 0.5) * 0.06; return [172 * (1 + n), 160 * (1 + n), 138 * (1 + n)]; };   // pale new sandstone
     add(TEX.davinSide, (x, y) => { const [r, g, b] = sand(x, y); return pack(r, g, b); });
     {
       const d = new Uint32Array(N * N);
@@ -238,10 +257,10 @@ const GRAVES194 = (function () {
     for (const k in ROCKS) {
       const [r0, g0, b0] = ROCKS[k];
       add(rockTex(k), (x, y) => {
-        const n = vn(x / 7, y / 7, 80 + r0) * 0.16 - 0.08, gr = (hh(x, y, 81 + g0) - 0.5) * (k === 'slate' ? 0.05 : 0.1);
+        const n = valueNoise(x / 7, y / 7, 80 + r0) * 0.16 - 0.08, gr = (hash3(x, y, 81 + g0) - 0.5) * (k === 'slate' ? 0.05 : 0.1);
         let r = r0 * (1 + n + gr), g = g0 * (1 + n + gr), b = b0 * (1 + n + gr);
-        if (k === 'granite') { const sp = hh(x, y, 83); if (sp < 0.07) { r *= 0.7; g *= 0.7; b *= 0.72; } else if (sp > 0.96) { r *= 1.15; g *= 1.15; b *= 1.12; } }
-        if (vn(x / 5, y / 5, 84 + b0) > 0.8) { r = r * 0.5 + 84; g = g * 0.5 + 88; b = b * 0.5 + 70; }   // a little lichen
+        if (k === 'granite') { const sp = hash3(x, y, 83); if (sp < 0.07) { r *= 0.7; g *= 0.7; b *= 0.72; } else if (sp > 0.96) { r *= 1.15; g *= 1.15; b *= 1.12; } }
+        if (valueNoise(x / 5, y / 5, 84 + b0) > 0.8) { r = r * 0.5 + 84; g = g * 0.5 + 88; b = b * 0.5 + 70; }   // a little lichen
         return pack(r, g, b);
       });
     }
@@ -252,16 +271,23 @@ const GRAVES194 = (function () {
   // ---------------------------------------------------------------- the 3D pieces (R3D.extendMesh)
   // All in map units, heights in game units (B.vert multiplies by ZK). Closed shapes carry outward normals so the world
   // pass's back-face culling keeps the right side; the grass and the salt are alpha-tested (side + 10).
-  function moundMesh(B, MAT, g0, c, L, W, H, ang, layer, uvK, seed, nu, nv, edgeSink, side, round) {
-    nu = nu || 12; nv = nv || 7; side = side || 1; round = round || 0.9;
+  // A mound: o = { g0 ground height, x, y centre, L long, W wide (cells), H high (game units), ang, layer, uvK (texture
+  // repeats per cell, or the whole texture over the mound when side > 5: the alpha-tested salt crust), seed, nu, nv (grid),
+  // sink (how far the rim goes under the turf), side (shade, + 10 alpha-tested), round (the shoulders across: lower is
+  // fuller), bed (the Greening's: a long level back like a body under a blanket, higher at the head) }
+  function moundMesh(B, MAT, o) {
+    const { g0, L, W, H, layer, seed } = o, ang = o.ang || 0, uvK = o.uvK || 2.4, nu = o.nu || 12, nv = o.nv || 7, sink = o.sink || 0.03, side = o.side || 1, round = o.round || 0.9, bed = !!o.bed;
     const ca = Math.cos(ang), sa = Math.sin(ang);
     const P = (u, v) => {   // u along the grave (-1 head .. 1 foot), v across
       const ends = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 6)), 0.5);
       const lx = v * W / 2 * (0.75 + 0.25 * ends), ly = u * L / 2;
-      // a long soft mound: rounded shoulders, a crown that is not quite even (something growing down there)
-      const prof = Math.pow(Math.max(0, 1 - v * v), round) * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 3.5)), 0.8);
-      const lump = (vn(u * 2.2 + 5, v * 1.6, seed) - 0.5) * 0.3 * prof;
-      return [c[0] + lx * ca - ly * sa, c[1] + lx * sa + ly * ca, H * (prof + lump) - (prof < 0.02 ? edgeSink : 0)];
+      // a long soft mound: rounded shoulders, a crown that is not quite even (something growing down there); risen, a long
+      // level back from head to foot, the shoulders full, a swell at the head and a second at the knees
+      const along = bed ? Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 8)), 0.6) * (1 + 0.12 * Math.exp(-((u + 0.55) ** 2) * 12) + 0.06 * Math.exp(-((u - 0.35) ** 2) * 14))
+        : Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 3.5)), 0.8);
+      const prof = Math.pow(Math.max(0, 1 - v * v), round) * along;
+      const lump = (valueNoise(u * 2.2 + 5, v * 1.6, seed) - 0.5) * (bed ? 0.16 : 0.3) * prof;
+      return [o.x + lx * ca - ly * sa, o.y + lx * sa + ly * ca, H * (prof + lump) - (prof < 0.02 ? sink : 0)];
     };
     const idx = [];
     for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
@@ -280,7 +306,7 @@ const GRAVES194 = (function () {
   function slabMesh(B, MAT, g0, x, y, a, b, t, ang, layer, seed) {
     const n = 12, ca = Math.cos(ang), sa = Math.sin(ang), rim = [], top = [], bot = [];
     for (let k = 0; k < n; k++) {
-      const th = k / n * PI * 2, w = 1 + (vn(k * 0.9, 1, seed) - 0.5) * 0.28;
+      const th = k / n * PI * 2, w = 1 + (valueNoise(k * 0.9, 1, seed) - 0.5) * 0.28;
       const lx = Math.cos(th) * a * w, ly = Math.sin(th) * b * w;
       rim.push([x + lx * ca - ly * sa, y + lx * sa + ly * ca, Math.cos(th), Math.sin(th)]);
     }
@@ -304,10 +330,10 @@ const GRAVES194 = (function () {
   function pebbleMesh(B, MAT, x, y, z, r, rz, layer, seed) {
     const LAT = 4, LON = 8, idx = [];
     for (let j = 0; j <= LAT; j++) {
-      const ph = j / LAT * PI / 2;   // the upper half, from the equator to the top
+      const lat = j / LAT * PI / 2;   // the upper half, from the equator to the top
       for (let i = 0; i <= LON; i++) {
-        const th = i / LON * PI * 2, w = 1 + (hh(i % LON, j, seed) - 0.5) * 0.25;
-        const nx = Math.cos(th) * Math.cos(ph), ny = Math.sin(th) * Math.cos(ph), nz = Math.sin(ph);
+        const th = i / LON * PI * 2, w = 1 + (hash3(i % LON, j, seed) - 0.5) * 0.25;
+        const nx = Math.cos(th) * Math.cos(lat), ny = Math.sin(th) * Math.cos(lat), nz = Math.sin(lat);
         idx.push(B.vert(x + nx * r * w, y + ny * r * 0.8 * w, z + nz * rz, i / LON * 2, j / LAT, layer, -1, MAT.wall, 1, nx, ny, nz));
       }
     }
@@ -374,13 +400,13 @@ const GRAVES194 = (function () {
     // returns the vertex positions (x, y, z game units) and normals for every tendril ring, into out (Float32Array)
     let o = 0;
     for (let k = 0; k < PALE.tendrils; k++) {
-      const a0 = k / PALE.tendrils * PI * 2 + 0.4, len = 0.4 + 0.16 * ((k * 37) % 5) / 4, ph = k * 1.7, Kx = 0.62;
+      const a0 = k / PALE.tendrils * PI * 2 + 0.4, len = 0.4 + 0.16 * ((k * 37) % 5) / 4, phase = k * 1.7, Kx = 0.62;
       const bx = base.x + Math.cos(a0) * 0.035, by = base.y + Math.sin(a0) * 0.03;
       let px = bx, py = by, pz = base.z - 0.03, dir = a0;
       for (let s = 0; s <= PALE.seg; s++) {
         const f = s / PALE.seg;
         // slow: a stretch and a curl over about seven seconds, out of step between the shoots
-        const curl = (0.9 + 0.6 * Math.sin(t * 0.85 + ph)) * f * f, sway = 0.25 * Math.sin(t * 0.55 + ph + f * 2);
+        const curl = (0.9 + 0.6 * Math.sin(t * 0.85 + phase)) * f * f, sway = 0.25 * Math.sin(t * 0.55 + phase + f * 2);
         const tilt = 0.35 + curl * 1.4;                                      // from upright toward lying over
         if (s > 0) {
           const step = len / PALE.seg;
@@ -389,7 +415,7 @@ const GRAVES194 = (function () {
         const r = (0.034 * (1 - f * 0.8) + 0.005) * Kx;
         for (let q = 0; q < PALE.sides; q++) {
           const th = q / PALE.sides * PI * 2, nx = Math.cos(th), ny = Math.sin(th);
-          out[o++] = px + nx * r; out[o++] = py + ny * r; out[o++] = pz + (f < 0.05 ? 0 : 0); out[o++] = nx; out[o++] = ny;
+          out[o++] = px + nx * r; out[o++] = py + ny * r; out[o++] = pz; out[o++] = nx; out[o++] = ny;
         }
       }
     }
@@ -406,29 +432,32 @@ const GRAVES194 = (function () {
     if (!m || m.id !== OAK || !on() || !paintTextures()) return 0;
     const { B, tex, MAT } = ctx; let tris = 0;
     const gAt = (x, y) => (typeof m.groundAt === 'function' ? m.groundAt(x, y) : 0);
-    const green = greened(), Lm = tex(TEX.mound), Lf = tex(TEX.fresh), Ld = tex(TEX.drift), Lc = tex(TEX.crust), Lg = tex(TEX.grass), Lgt = tex(TEX.green);
+    const green = greened(), layerTurf = tex(TEX.mound), layerEarth = tex(TEX.fresh), layerDrift = tex(TEX.drift), layerCrust = tex(TEX.crust), layerGrass = tex(TEX.grass), layerGreenTurf = tex(TEX.green);
     // the recent dead (and the Massday grave from its day)
     for (const g of RECENT) {
       if (g.fresh && !massdayDone()) continue;
       const g0 = gAt(g.x, g.y);
       if (!green) {
-        tris += moundMesh(B, MAT, g0, [g.x, g.y], g.L, g.W, g.H, g.ang, g.fresh ? Lf : Lm, 2.4, g.seed, 12, 7, 0.03);
+        tris += moundMesh(B, MAT, { g0, x: g.x, y: g.y, L: g.L, W: g.W, H: g.H, ang: g.ang, layer: g.fresh ? layerEarth : layerTurf, seed: g.seed });
         // the salt: a crust over the crown (the barrow-load), thicker on the newest, laid a hair above the turf
         const k = g.fresh ? 1 : 0.55 + g.salt * 0.35;
-        tris += moundMesh(B, MAT, g0, [g.x, g.y], g.L * (0.6 + k * 0.3), g.W * (0.55 + k * 0.35), g.H + 0.012, g.ang, Lc, 1, g.seed, 10, 6, 0.04, 11);
+        tris += moundMesh(B, MAT, { g0, x: g.x, y: g.y, L: g.L * (0.6 + k * 0.3), W: g.W * (0.55 + k * 0.35), H: g.H + 0.012, ang: g.ang, layer: layerCrust, seed: g.seed, nu: 10, nv: 6, sink: 0.04, side: 11 });
         // and drifted round the mound on the turf
         const R = mulberry32(g.seed + 9);
         for (let j = 0; j < g.drift; j++) {
           const side = R() < 0.5 ? -1 : 1, along = (R() - 0.5) * g.L, x = g.x + side * (g.W / 2 + 0.02 + R() * 0.07), y = g.y + along;
-          tris += patchMesh(B, MAT, gAt(x, y) + 0.012 + j * 0.001, x, y, 0.045 + R() * 0.05, R() * PI, Ld);
+          tris += patchMesh(B, MAT, gAt(x, y) + 0.012 + j * 0.001, x, y, 0.045 + R() * 0.05, R() * PI, layerDrift);
         }
-        tris += patchMesh(B, MAT, g0 + 0.011, g.x + 0.03, g.y - g.L / 2 - 0.07, 0.07, g.ang, Ld);   // and at its head, where the barrow stands
+        tris += patchMesh(B, MAT, g0 + 0.011, g.x + 0.03, g.y - g.L / 2 - 0.07, 0.07, g.ang, layerDrift);   // and at its head, where the barrow stands
       }
       // the marker, the Reach way: a flat stone at the head, flat side up, a smaller stone on it
       const [hx, hy] = g.head, s0 = gAt(hx, hy);
       tris += slabMesh(B, MAT, s0, hx, hy, g.sa, g.sb, g.st, g.stAng, tex(rockTex(g.rock)), g.seed);
       tris += pebbleMesh(B, MAT, hx + g.pebOff[0], hy + g.pebOff[1], s0 + g.st * 1.08, g.peb, g.peb * 1.05, tex(rockTex(g.pebRock)), g.seed + 3);
     }
+    // the sexton's salt "in white drifts along the paths" (MS 3418): low ridges of salt along both edges of the salted path
+    // and a few across it, in every stage (at the Greening "it had not mattered at all")
+    for (const d of PATH_DRIFTS) tris += moundMesh(B, MAT, { g0: gAt(d.x, d.y), x: d.x, y: d.y, L: d.L, W: d.W, H: d.H, ang: d.ang, layer: layerDrift, seed: d.seed, nu: 8, nv: 5, sink: 0.012, round: 0.6, side: 11 });   // ragged-edged (alpha-tested)
     // Davin Hale's stone, from its day: upright, no mound, no stone on it, the turf in front left flat
     if (davinStone()) { const g0 = gAt(DAVIN.x, DAVIN.y); tris += davinMesh(B, MAT, g0 - 0.02, DAVIN.x, DAVIN.y, DAVIN.w, DAVIN.h, DAVIN.t, tex(TEX.davin), tex(TEX.davinSide)); }
     // the Greening: every mound risen, the grass over the graves waist-high, dark and glossy, and the pale thing
@@ -436,14 +465,15 @@ const GRAVES194 = (function () {
       for (const r of risenPlan()) {
         if (r.recent && r.recent.fresh && !massdayDone()) continue;
         const g0 = gAt(r.x, r.y);
-        tris += moundMesh(B, MAT, g0, [r.x, r.y], r.L, r.W, r.H, r.recent ? r.recent.ang : 0, Lgt, 2.2, r.seed, 14, 9, 0.03, 1, 0.5);
+        tris += moundMesh(B, MAT, { g0, x: r.x, y: r.y, L: r.L, W: r.W, H: r.H, ang: r.recent ? r.recent.ang : 0, layer: layerGreenTurf, uvK: 2.2, seed: r.seed, nu: 16, nv: 9, round: 0.75, bed: true });
         // the grass over it, waist-high (half a person) from the ground, a little thinner where the pale thing comes up
-        const R = mulberry32(r.seed + 5), n = Math.round((r.i === PAUPER ? 5 : 9) + r.L * r.W * 40);
+        const R = mulberry32(r.seed + 5), n = Math.round((r.i === PAUPER ? 4 : 6) + r.L * r.W * 26);
         for (let k = 0; k < n; k++) {
-          const u = (R() - 0.5) * r.L * 1.1, v = (R() - 0.5) * r.W * 1.3, x = r.x + v, y = r.y + u;
+          const u = (R() - 0.5) * r.L * 1.1, v = (R() - 0.5) * r.W * 1.4, x = r.x + v, y = r.y + u;
           if (r.i === PAUPER && Math.hypot(v, u) < 0.07) continue;
+          if (Math.abs(2 * v / r.W) < 0.55 && Math.abs(2 * u / r.L) < 0.85 && R() < 0.8) continue;   // the crown mostly clear
           const prof = Math.max(0, 1 - (2 * v / r.W) ** 2) * Math.max(0, 1 - (2 * u / r.L) ** 4), z = g0 + r.H * prof * 0.85;
-          tris += tuftMesh(B, MAT, z, x, y, Math.max(0.18, 0.48 + R() * 0.12 - (z - g0)), 0.1 + R() * 0.07, R() * PI, Lg, (R() * 4) | 0);
+          tris += tuftMesh(B, MAT, z, x, y, Math.max(0.18, 0.48 + R() * 0.12 - (z - g0)), 0.1 + R() * 0.07, R() * PI, layerGrass, (R() * 4) | 0);
         }
       }
       // the pale thing, out of a mound in the paupers' corner: its vertices are kept so they can move
@@ -496,24 +526,24 @@ const GRAVES194 = (function () {
     const W = w + 20, H = Math.max(hM, stoneH) + 6 + grassH, C = canvas(W, H), S0 = (risen ? risen.seed : g.seed);
     const ox = 10, base = H - 1;
     for (let x = 0; x < w; x++) {
-      const u = (x + 0.5) / w * 2 - 1, top = hM * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 2.4)), 0.7) * (1 + (vn(x / 6, 0, S0) - 0.5) * 0.2);
+      const u = (x + 0.5) / w * 2 - 1, top = hM * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 2.4)), 0.7) * (1 + (valueNoise(x / 6, 0, S0) - 0.5) * 0.2);
       for (let y = 0; y <= top; y++) {
         const yy = base - y, lit = 1.12 - (x / w) * 0.3 - (top - y < 2 ? -0.1 : 0);
         let r, gg, b;
-        if (risen) { const n = vn(x / 3, y / 3, S0); r = (22 + n * 18) * lit; gg = (50 + n * 26) * lit; b = (26 + n * 10) * lit; }
-        else if (g.fresh) { const n = vn(x / 3, y / 3, S0); r = (88 + n * 30) * lit; gg = (64 + n * 22) * lit; b = (44 + n * 12) * lit; }
-        else { const n = vn(x / 3, y / 3, S0); r = (62 + n * 24) * lit; gg = (86 + n * 28) * lit; b = (44 + n * 12) * lit; }
-        const salt = !risen && (top - y < 3 + vn(x / 4, 3, S0 + 1) * 4 * (g.fresh ? 2 : 1) * (0.6 + g.salt)) && hh(x, y, S0) > 0.25;
+        if (risen) { const n = valueNoise(x / 3, y / 3, S0); r = (22 + n * 18) * lit; gg = (50 + n * 26) * lit; b = (26 + n * 10) * lit; }
+        else if (g.fresh) { const n = valueNoise(x / 3, y / 3, S0); r = (88 + n * 30) * lit; gg = (64 + n * 22) * lit; b = (44 + n * 12) * lit; }
+        else { const n = valueNoise(x / 3, y / 3, S0); r = (62 + n * 24) * lit; gg = (86 + n * 28) * lit; b = (44 + n * 12) * lit; }
+        const salt = !risen && (top - y < 3 + valueNoise(x / 4, 3, S0 + 1) * 4 * (g.fresh ? 2 : 1) * (0.6 + g.salt)) && hash3(x, y, S0) > 0.25;
         if (salt) { r = 222 * lit; gg = 220 * lit; b = 212 * lit; }
         C.set(ox + x, yy, r, gg, b);
       }
     }
     if (!risen) {
       // drifts at the foot
-      for (let x = -8; x < w + 8; x++) if ((x < 4 || x > w - 4) && vn(x / 3, 9, S0) > 0.45) for (let y = 0; y < 2; y++) C.set(ox + x, base - y, 220, 218, 210);
+      for (let x = -8; x < w + 8; x++) if ((x < 4 || x > w - 4) && valueNoise(x / 3, 9, S0) > 0.45) for (let y = 0; y < 2; y++) C.set(ox + x, base - y, 220, 218, 210);
       // the flat stone at the head and the smaller stone on it
       const [r0, g0, b0] = ROCKS[g.rock], sw = Math.round(g.sa * 2 / ZKC * PX), sh = Math.max(3, Math.round(g.st * PX)), sx = ox - 6;
-      for (let x = 0; x < sw; x++) for (let y = 0; y < sh; y++) { const edge = y === sh - 1 ? 1.2 : x === sw - 1 ? 0.75 : 1; const n = 1 + (hh(x, y, S0) - 0.5) * 0.12; C.set(sx + x, base - y, r0 * edge * n, g0 * edge * n, b0 * edge * n); }
+      for (let x = 0; x < sw; x++) for (let y = 0; y < sh; y++) { const edge = y === sh - 1 ? 1.2 : x === sw - 1 ? 0.75 : 1; const n = 1 + (hash3(x, y, S0) - 0.5) * 0.12; C.set(sx + x, base - y, r0 * edge * n, g0 * edge * n, b0 * edge * n); }
       const [p0, q0, s0] = ROCKS[g.pebRock], pr = Math.max(2, Math.round(g.peb / ZKC * PX)), pc = sx + (sw >> 1);
       for (let x = -pr; x <= pr; x++) for (let y = 0; y < pr * 1.3; y++) if ((x / (pr + 0.5)) ** 2 + (y / (pr * 1.3)) ** 2 < 1) { const l = 1.15 - y / (pr * 2.6) * -0.3 - (x > 0 ? 0.2 : 0); C.set(pc + x, base - sh - y, p0 * l, q0 * l, s0 * l); }
     } else {
@@ -528,12 +558,12 @@ const GRAVES194 = (function () {
   }
   function paintDavin() {
     const w = Math.round(DAVIN.w / ZKC * PX), h = Math.round(DAVIN.h * PX), C = canvas(w + 2, h + 2), ox = 1;
-    const inside = (x, y) => { const cx = w / 2, hd = w * 0.32, top = h - (h - w / 2) - 0; if (y >= hd) return x >= 0 && x < w; const u = (x + 0.5 - cx) / (w / 2); return Math.abs(u) <= 1 && y >= hd * (1 - Math.sqrt(Math.max(0, 1 - u * u))); };
+    const inside = (x, y) => { const cx = w / 2, hd = w * 0.32; if (y >= hd) return x >= 0 && x < w; const u = (x + 0.5 - cx) / (w / 2); return Math.abs(u) <= 1 && y >= hd * (1 - Math.sqrt(Math.max(0, 1 - u * u))); };
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       if (!inside(x, y)) continue;
       const L = !inside(x - 1, y), R = !inside(x + 1, y), T = !inside(x, y - 1);
       let k = 1; if (T) k = 1.2; if (L) k *= 1.12; if (R) k *= 0.74;
-      const n = vn(x / 6, y / 6, 71) * 0.1 + (hh(x, y, 72) - 0.5) * 0.06;
+      const n = valueNoise(x / 6, y / 6, 71) * 0.1 + (hash3(x, y, 72) - 0.5) * 0.06;
       C.set(ox + x, 1 + y, 196 * (1 + n) * k, 170 * (1 + n) * k, 132 * (1 + n) * k);
     }
     // the name, new-cut, read the right way here
@@ -674,7 +704,44 @@ const GRAVES194 = (function () {
     }
     return null;
   }
-  const sextonDue = () => on() && !peopleGone() && hasG() && G.mapId === OAK && !!sextonAt(hour());
+  // ---------------------------------------------------------------- Orrin Pale: one man, one day
+  // Where he is at an hour [PROPOSED], one place at a time:
+  //   'door'   by the chapel's west door (js/heist16.js) at every hour while the Gazette business needs him: learnt of and
+  //            neither closed nor done. The heist wins; the graves, the dawn round and his bed go without him meanwhile.
+  //   'home'   23:00 to 5:30, at home asleep (Phase 181's bed at eleven), like the town's people who go in at night;
+  //   'paths'  5:30 to 8:00, salting the chapel paths (js/thin29.js);
+  //   'graves' 8:30 to 12:00 and 13:00 to 16:30, here;
+  //   'chapel' the rest of the day, in the chapel with his stock (js/chapel27.js, or heist16's figure while it is live);
+  //   'none'   gone with Oakhaven's people.
+  // With this switch off the game is as it was (the chapel at every hour, the paths at dawn).
+  const heistNeeds = () => { try { const H = typeof HEIST16 !== 'undefined' ? HEIST16 : null; return !!(H && H.active() && H.stageL() >= 1 && !H.closed('L') && !H.done('L')); } catch (e) { return false; } };
+  function orrinAt(h) {
+    if (peopleGone()) return 'none';
+    if (heistNeeds()) return 'door';
+    if (h >= 23 || h < 5.5) return 'home';
+    if (h < 8) return 'paths';
+    if (sextonAt(h)) return 'graves';
+    return 'chapel';
+  }
+  const sextonDue = () => on() && hasG() && G.mapId === OAK && orrinAt(hour()) === 'graves';
+  const ORRIN_FIG = 'sexton';   // one figure for him everywhere (FACES124 gives every id of his the one face, own_orrin)
+  const isChapelOrrin = (e) => e && e.kind === 'npc' && (e.id === 'orrin' || e.id === 'p16h_orrin');
+  const isDawnOrrin = (e) => e && e.kind === 'npc' && e.id === 'p29_sexton';
+  const talkingTo = (e) => { try { return G.state === 'dialogue' && typeof DLG !== 'undefined' && DLG && DLG.ent === e; } catch (x) { return false; } };
+  // show or hide the chapel's and the dawn round's Orrin by the hour (only ours to undo: _g194hid)
+  function placeOrrin(m) {
+    if (!m || !Array.isArray(m.entities) || (m.id !== 'chapel' && m.id !== OAK)) return;
+    const where = on() ? orrinAt(hour()) : null;
+    for (const e of m.entities) {
+      const chapel = m.id === 'chapel' && isChapelOrrin(e), dawn = m.id === OAK && isDawnOrrin(e);
+      if (!chapel && !dawn) continue;
+      if (where === null) { if (e._g194hid) { e.hidden = false; e._g194hid = false; } if (e._g194fig) { e.sprite = e._g194fig; e._g194fig = null; } continue; }
+      if (e.sprite !== ORRIN_FIG && !e._g194fig) { e._g194fig = e.sprite; e.sprite = ORRIN_FIG; }
+      const here = chapel ? (where === 'chapel' || where === 'door') : where === 'paths';
+      if (!here && !e.hidden && !talkingTo(e)) { e.hidden = true; e._g194hid = true; }
+      else if (here && e._g194hid) { e.hidden = false; e._g194hid = false; }
+    }
+  }
   function ensureNpc() {
     if (typeof NPCS === 'undefined' || NPCS[SEXTON]) return;
     const base = NPCS.p29_sexton || {};
@@ -684,12 +751,16 @@ const GRAVES194 = (function () {
       topics: {}, quest: () => null,
     };
     const T = NPCS[SEXTON].topics;
-    Object.defineProperty(T, TX.tSalt, { enumerable: true, value: TX.aSalt });
-    Object.defineProperty(T, TX.tHeave, { enumerable: true, value: TX.aHeave });
-    Object.defineProperty(T, TX.tFamine, { enumerable: true, value: TX.aFamine });
-    Object.defineProperty(T, TX.tDavin, { enumerable: true, configurable: true, get: () => (davinStone() ? TX.aDavin : undefined) });
+    T[TX.tSalt] = TX.aSalt; T[TX.tHeave] = TX.aHeave; T[TX.tFamine] = TX.aFamine;
+    davinTopic();
     // his own face (FACES124: Orrin Pale is one man under several ids)
     try { if (typeof FACES124 !== 'undefined' && FACES124.OWN && FACES124.OWN.p29_sexton) FACES124.OWN[SEXTON] = FACES124.OWN.p29_sexton; } catch (e) { /* the plain portrait */ }
+  }
+  // his subject Davin Hale is offered only once the stone stands (topic lists are read with Object.keys)
+  function davinTopic() {
+    const n = typeof NPCS !== 'undefined' && NPCS[SEXTON]; if (!n || !n.topics) return;
+    const want = davinStone(), has = Object.prototype.hasOwnProperty.call(n.topics, TX.tDavin);
+    if (want && !has) n.topics[TX.tDavin] = TX.aDavin; else if (!want && has) delete n.topics[TX.tDavin];
   }
   // The things this module moves each frame, found once when the map is entered or re-laid, not looked for every frame
   // in a list of about four hundred.
@@ -701,42 +772,49 @@ const GRAVES194 = (function () {
     return REF;
   }
   const drop = (m, e) => { if (!e) return; const i = m.entities.indexOf(e); if (i >= 0) m.entities.splice(i, 1); };
+  // Make and take away the sexton, his barrow and the handful of salt (four times a second); moveSexton places them.
   function syncSexton(m) {
     if (!m || m.id !== OAK) return;
-    const F = refs(m), want = sextonDue(), w = want ? sextonAt(hour()) : null;
-    const s = F.sexton, throwE = F.throw, bar = F.barrow, home = F.home;
+    const F = refs(m), w = sextonDue() ? sextonAt(hour()) : null;
+    const home = F.home;
     if (!w) {
-      if (s || throwE || bar) { drop(m, s); drop(m, throwE); drop(m, bar); F.sexton = F.throw = F.barrow = null; }
+      if (F.sexton || F.throw || F.barrow) { drop(m, F.sexton); drop(m, F.throw); drop(m, F.barrow); F.sexton = F.throw = F.barrow = null; }
       if (home && home._g194hid) { home.hidden = false; home._g194hid = false; }
       return;
     }
-    ensureNpc();
-    let e = s;
-    if (!e) {
+    ensureNpc(); davinTopic();
+    if (!F.sexton) {
       // what hydrate() would set, by hand, so the game's random rolls never move (js/chapel27.js's way)
-      e = { kind: 'npc', id: SEXTON, x: w.x, y: w.y, sprite: (NPCS[SEXTON] && NPCS[SEXTON].sprite) || 'sexton', scale: 1, solid: true, radius: 0.3, facing: w.dir, transient: true, _decor: true, _g194: 'sexton' };
+      const e = { kind: 'npc', id: SEXTON, x: w.x, y: w.y, sprite: ORRIN_FIG, scale: 1, solid: true, radius: 0.3, facing: w.dir, transient: true, _decor: true, _g194: 'sexton' };
       e._h = true; e.homeX = e.x; e.homeY = e.y; e.wanderT = 0; e.dir = 0; e._hgt = 1;   // and his own height, not one hashed from where he first stood
       m.entities.push(e); F.sexton = e;
     }
-    e.x = w.x; e.y = w.y; e.homeX = w.x; e.homeY = w.y; e.facing = w.dir;
-    // each shovelful is a swing: the figure's wind-up and lunge (js/anim.js plays it when atkT steps up)
-    e.atkT = w.salting ? Math.floor(w.st / 2.5) * 1.0 + 1 : 0;
     // the barrow goes with him while he works; graves177's own stands back by the gate meanwhile
     if (w.barrow) {
       if (home && !home.hidden) { home.hidden = true; home._g194hid = true; }
-      if (!bar) { F.barrow = { kind: 'deco', sprite: 'p177_barrow', x: w.barrow[0], y: w.barrow[1], scale: 1, solid: false, radius: 0.2, label: TX.barrow, transient: true, _decor: true, _g194: 'barrow' }; m.entities.push(F.barrow); }
-      else { bar.x = w.barrow[0]; bar.y = w.barrow[1]; }
+      if (!F.barrow) { F.barrow = { kind: 'deco', sprite: 'p177_barrow', x: w.barrow[0], y: w.barrow[1], scale: 1, solid: false, radius: 0.2, label: TX.barrow, transient: true, _decor: true, _g194: 'barrow' }; m.entities.push(F.barrow); }
     } else {
-      if (bar) { drop(m, bar); F.barrow = null; }
+      if (F.barrow) { drop(m, F.barrow); F.barrow = null; }
       if (home && home._g194hid) { home.hidden = false; home._g194hid = false; }
     }
     // a shovel of salt thrown on the grave every two and a half seconds of his stop (seconds of his stop: from the clock)
-    const ph = w.salting ? (w.st % 2.5) : 9, fr = ph < 0.75 ? Math.min(2, (ph / 0.25) | 0) : -1;
-    if (fr >= 0) {
-      const tx = w.x + 0.1, ty = w.y + 0.22;
-      if (!throwE) { F.throw = { kind: 'deco', sprite: SPR('throw' + fr), x: tx, y: ty, scale: 1, solid: false, nopick: true, radius: 0.05, yOff: -0.18, transient: true, _decor: true, _g194: 'throw' }; m.entities.push(F.throw); }
-      else { throwE.sprite = SPR('throw' + fr); throwE.x = tx; throwE.y = ty; }
-    } else if (throwE) { drop(m, throwE); F.throw = null; }
+    const throwing = w.salting && (w.st % 2.5) < 0.75;
+    if (throwing && !F.throw) { F.throw = { kind: 'deco', sprite: SPR('throw0'), x: w.x, y: w.y, scale: 1, solid: false, nopick: true, radius: 0.05, yOff: -0.18, transient: true, _decor: true, _g194: 'throw' }; m.entities.push(F.throw); }
+    else if (!throwing && F.throw) { drop(m, F.throw); F.throw = null; }
+    moveSexton(m, w);
+  }
+  // every frame while he is there: where the clock puts him, his barrow and the salt in the air
+  function moveSexton(m, w) {
+    const F = refs(m), e = F.sexton; if (!e) return;
+    w = w || sextonAt(hour()); if (!w) return;
+    e.x = w.x; e.y = w.y; e.homeX = w.x; e.homeY = w.y; e.facing = w.dir;
+    // each shovelful is a swing: the figure's wind-up and lunge (js/anim.js plays it when atkT steps up)
+    e.atkT = w.salting ? Math.floor(w.st / 2.5) + 1 : 0;
+    if (F.barrow && w.barrow) { F.barrow.x = w.barrow[0]; F.barrow.y = w.barrow[1]; }
+    if (F.throw) {
+      const phase = w.salting ? (w.st % 2.5) : 9, throwFrame = Math.min(2, (phase / 0.25) | 0);
+      F.throw.sprite = SPR('throw' + throwFrame); F.throw.x = w.x + 0.1; F.throw.y = w.y + 0.22;
+    }
   }
 
   // ---------------------------------------------------------------- bring a map to the story and the switch
@@ -754,27 +832,34 @@ const GRAVES194 = (function () {
     }
     syncSexton(m);
   }
-  // the classic pale thing's frames, and the 3D view's stage check, from the update
+  // From the update: four times a second the stage, the sexton's coming and going and Orrin's place; every frame only what
+  // moves (the sexton, while he is there; the classic pale thing's frames). Nothing while the game is paused.
   let acc = 0;
   function tick(dt) {
-    if (!hasG() || G.mapId !== OAK || !G.map) return;
+    if (!hasG() || !G.map || G.state !== 'play') return;
     const m = G.map;
     acc += dt || 0;
-    syncSexton(m);
     if (acc >= 0.25) {
       acc = 0;
-      if (m._g194 !== stage()) sync(m);   // a stage that came while you stood here
+      if (m.id === OAK && m._g194 !== stage()) sync(m);   // a stage that came while you stood here
+      else if (m.id === OAK) syncSexton(m);
+      placeOrrin(m);
     }
-    const p = refs(m).pale;
-    if (p) { const t = (typeof Engine !== 'undefined' && Engine.animT) || (G.animT || 0); p.sprite = SPR('pale' + (((((t / 1.9) % 4) + 4) % 4) | 0)); }
+    if (m.id !== OAK) return;
+    const F = refs(m);
+    if (F.sexton) moveSexton(m);
+    if (F.pale) { const t = (typeof Engine !== 'undefined' && Engine.animT) || (G.animT || 0); F.pale.sprite = SPR('pale' + (((((t / 1.9) % 4) + 4) % 4) | 0)); }
   }
 
   // ---------------------------------------------------------------- the mites' old slot (js/maps.js)
   // The swarm that wandered the burying ground now wanders the clearing outside the Hedge. Its slot in Oakhaven's list is
   // kept (saves keep entities by their place) by the same swarm, dead and hidden at (-9, -9); a save from before puts the
   // swarm's place, health and life back on it, so it is put out of play again on every entry.
+  const HONEY = { was: [66.5, 58.5], now: [57.4, 59.6] };
   function pinSlot(m) {
     if (!m || m.id !== OAK || !m.entities) return;
+    // the honey that lay among the new graves (js/maps.js until Phase 194): a save from before keeps its old place
+    for (const e of m.entities) if (e && e.kind === 'item' && e.item === 'honey' && e.x === HONEY.was[0] && e.y === HONEY.was[1]) { e.x = HONEY.now[0]; e.y = HONEY.now[1]; }
     for (const e of m.entities) if (e && e._mitesWas) { e.x = -9; e.y = -9; e.homeX = -9; e.homeY = -9; e.solid = false; e.hidden = true; e.dead = true; e.state = 'idle'; }
   }
 
@@ -807,6 +892,7 @@ const GRAVES194 = (function () {
       loadMap = function () {
         const r = _l.apply(this, arguments);
         try { if (hasG() && G.mapId === OAK) { REF.map = null; pinSlot(G.map); sync(G.map); } } catch (e) { warnOnce('load', e); }
+        try { if (hasG()) { placeOrrin(G.map); davinTopic(); } } catch (e) { warnOnce('orrin', e); }
         try { if (hasG() && G.mapId === MITES.map) mitesOut(G.map); } catch (e) { warnOnce('mites', e); }
         return r;
       };
@@ -816,7 +902,7 @@ const GRAVES194 = (function () {
       update = function (dt) { const r = _u.apply(this, arguments); try { tick(dt); } catch (e) { warnOnce('tick', e); } return r; };
     }
     if (typeof GFX !== 'undefined' && GFX.onChange) GFX.onChange(() => {
-      try { if (hasG() && G.map && G.map.id === OAK) { G.map._g194 = null; sync(G.map); } if (typeof R3D !== 'undefined' && R3D.invalidate) R3D.invalidate(); } catch (e) { warnOnce('change', e); }
+      try { if (hasG() && G.map && G.map.id === OAK) { G.map._g194 = null; sync(G.map); } if (hasG() && G.map) placeOrrin(G.map); if (typeof R3D !== 'undefined' && R3D.invalidate) R3D.invalidate(); } catch (e) { warnOnce('change', e); }
     });
     if (typeof renderAccessibilityMenu === 'function' && typeof document !== 'undefined') {
       const _acc = renderAccessibilityMenu;
@@ -839,6 +925,6 @@ const GRAVES194 = (function () {
     }
   }
   try { wire(); } catch (e) { warnOnce('wire', e); }
-  return { TX, TEXTS, FLAG, on, stage, meshExt, RECENT, DAVIN, WHEN, PAUPER, risenPlan, footprint, sextonAt, MITES, mitesOut, pinSlot, route, SHIFTS, place, strip, sync, paintAll, paintTextures, massdayDone, davinStone, greened, BUILT, PIECE, meshHere, paleAt, SEXTON };
+  return { TX, TEXTS, FLAG, on, stage, meshExt, RECENT, DAVIN, WHEN, PAUPER, risenPlan, footprint, sextonAt, orrinAt, heistNeeds, placeOrrin, davinTopic, PATH_DRIFTS, MITES, HONEY, mitesOut, pinSlot, route, SHIFTS, place, strip, sync, paintAll, paintTextures, massdayDone, davinStone, greened, BUILT, PIECE, meshHere, paleAt, SEXTON };
 })();
 if (typeof window !== 'undefined') window.GRAVES194 = GRAVES194;

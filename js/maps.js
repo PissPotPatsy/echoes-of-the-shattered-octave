@@ -376,7 +376,7 @@ function buildOakhaven(greening) {
     m.npc('hob', 15.5, 55.5, { wander: true });
     m.npc('townsman', 50.5, 32.5, { wander: true }); m.npc('townsman', 58.5, 36.5, { wander: true }); m.npc('townswoman', 49.5, 20.5, { wander: true }); m.npc('townswoman', 56.5, 15.5, { wander: true });
     m.npc('townsman', 30.5, 55.5, { wander: true }); m.npc('townswoman', 8.5, 48.5, { wander: true });
-    m.item('sovereigns', 64.5, 42.5); m.item('honey', 66.5, 58.5); m.item('pellets', 4.5, 61.5);
+    m.item('sovereigns', 64.5, 42.5); m.item('honey', 57.4, 59.6); m.item('pellets', 4.5, 61.5);   // (the honey lay among the new graves at (66.5, 58.5) until Phase 194; now by the burying ground's west wall)
     // Phase 194: the swarm that wandered the burying ground (62.5, 57.5) wanders the clearing outside the Hedge now
     // (js/graves194.js). Its place in the list is kept by the same swarm, dead and hidden off the map (the game's own way of
     // taking a foe out of play), so every later entity keeps its index in saves and a saved health still belongs to a foe.

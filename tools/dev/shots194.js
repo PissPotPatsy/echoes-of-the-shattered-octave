@@ -17,7 +17,9 @@ const SHOTS = [
   ['194-davin-close', at(64.0, 56.35, 64.06, 55.2), 3, 14.0, { pitch: -22 }],
   ['194-sexton-work', at(66.15, 59.45, 66.85, 57.85), 1, 10.25, { pitch: -20 }],
   ['194-greening-wide', at(59.8, 57.4, 66.5, 59.6), 8, 15.0, { pitch: -10, green: true }],
-  ['194-greening-pale', at(65.6, 58.4, 65.8, 59.75), 8, 15.0, { pitch: -32, green: true }],
+  ['194-greening-beds', at(60.15, 59.55, 66.5, 59.75), 8, 15.0, { pitch: -14, green: true }],
+  ['194-path-drifts', at(59.8, 57.5, 66.5, 57.5), 1, 11.0, { pitch: -24 }],
+  ['194-greening-pale', at(64.55, 59.7, 65.85, 60.25), 8, 15.0, { pitch: -22, green: true }],
 ];
 (async () => {
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -76,7 +78,7 @@ const SHOTS = [
     }
     console.log('gif', name, n, 'preset', await page.evaluate(() => PRESETS.current() + ' r3d=' + R3D.active()));
   };
-  await gif('pale', at(65.55, 58.55, 65.8, 59.75), 8, 15.0, 15.0, +(process.env.FRAMES || 36), { green: true, pitch: -30 }, 250);
+  await gif('pale', at(64.55, 59.7, 65.85, 60.25), 8, 15.0, 15.0, +(process.env.FRAMES || 36), { green: true, pitch: -22 }, 250);
   await gif('salting', at(66.15, 59.45, 66.85, 57.85), 1, 10.25, 10.25 + 5.0 / 90, +(process.env.FRAMES || 40), { pitch: -20 }, 125);
   console.log('errors', errs.length);
   await browser.close();

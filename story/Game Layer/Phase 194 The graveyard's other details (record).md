@@ -3,7 +3,8 @@
 13 December 2026. Branch `p194-graveyard`. The owner approved all six of Phase 177's open details ("All six").
 
 - **Code:** `js/graves194.js` (GRAVES194, new). Changed: `js/graves177.js` (no pebbles on the famine stones; the barrow's line), `js/maps.js` (the mites), `index.html`, `sw.js`.
-- **Tests:** `test/graves194.test.js` (24 checks, new). `test/sync19.test.js`: one count corrected (see Tests).
+- **Tests:** `test/graves194.test.js` (31 checks, new). `test/sync19.test.js`: one count corrected (see Tests).
+- **Review of 13 Dec, fixed in the second round:** Orrin in one place at a time; Davin's line and topic; the honey moved off the graves; the Greening's mounds bed-shaped; real drifts of salt along the path; the famine's year; the per-frame path throttled; names and dead code tidied (see "The review's fixes").
 - **French:** `tools/i18n/p194-graves.tsv` (19 lines), and one changed line in `tools/i18n/p177-graves.tsv`.
 - **Pictures:** `screenshots/p194/`, all in the Cinematic preset.
 - **Skills used:** octave-phase-cycle, octave-lived-rooms (the sexton's hours and the story order), tdd, diagnosing-bugs (the two suites that went red), codebase-design (one module with a small interface), skeptic-edge-case-enumeration and craftsman-testing-strategy (the test plan), ux-copy and accessibility-review (the new lines and the Options row), octave-optimisation-pass and tuner-performance-audit (the mounds' cost).
@@ -30,7 +31,7 @@ Book Four, Part One Ch1-4, ll. 1677–1685: "Low mounds of turned earth, a strid
 
 The book never says how they are related, and nothing here says so either.
 - **Davin** is Orla Hale's son (MS 1007, "her son Davin"). His father is mentioned once, as one who "could never hold" the fourth line (MS 3488).
-- **"The Hale girl"** is one of the famine dead of the winter of 417–418 (MS 849), named only so.
+- **"The Hale girl"** is one of the famine dead of "the winter the Spire broke" (MS 849), 412 SR (the prologue's "412 SR", MS 19; "since 412", MS 4345), named only so.
 - Not every Hale in the Reach is family: "Hale, B. (no relation)" stands among the pump-men (MS 6355). Trooper Hale at the Cordon is the game's own (Phase 146d).
 
 Davin's stone stands beside hers because the owner asked for it there [PROPOSED].
@@ -39,11 +40,11 @@ Davin's stone stands beside hers because the owner asked for it there [PROPOSED]
 
 The book never names him. He comes "about a burial on Massday" (MS 1087), salts the graves (MS 308) and the paths (MS 3418), and burned fires on the ground in the famine winter (MS 849).
 
-**Found:** the game named him long ago. He is **Orrin Pale**, from the library's [PROPOSED] chronicle "The Fires on the Ground" (since R2, `js/data.js` NPCS.orrin). He already stands:
+**Found:** the game named him long ago. He is **Orrin Pale**: named by the game (R2, the library's chronicle "The Fires on the Ground", `js/data.js` NPCS.orrin); **confirmed by the owner 13 Dec 2026** ("name him"). Not canon from the books. He already stood:
 - in the chapel, with its stock (`js/chapel27.js`, and `js/heist16.js` while the Gazette business is live);
 - on the chapel paths at dawn, 5:30 to 8 (`js/thin29.js`, NPCS.p29_sexton, in the 'sexton' figure with his own face).
 
-A second, unnamed sexton would have put two in one town. So the man at the graves is this same Orrin Pale: the same name, figure and face, under a new id (`p194_sexton`). **This is for the owner** (see Open).
+A second, unnamed sexton would have put two in one town. So the man at the graves is this same Orrin Pale: the same name, figure and face, under a new id (`p194_sexton`). Since the review he is one man in one place at every hour (see 5).
 
 ## What was built
 
@@ -76,22 +77,28 @@ It stands beside the Hale girl's, at (64.0, 55.2).
 ### 4. The Greening reaches the churchyard
 
 This shows only in the greened town: the town that `buildOakhaven(true)` builds at `G.flags.greening`, which stays through `escaped`. Phase 177 already kept the graves in every stage.
-- **Every grave's mound has risen:** the sixteen famine graves (from each stone, away from the wall or Hedge behind it) and the seven recent ones. They are broad and rounded, "like a bed with somebody stretching in it" (23 risen mounds).
+- **Every grave's mound has risen:** the sixteen famine graves (from each stone, away from the wall or Hedge behind it) and the seven recent ones. They rise higher, not rounder: long and narrow (at least twice as long as wide; the twins' double grave wider), a long level back with a swell at the head and another at the knees, "like a bed with somebody stretching in it" (23 risen mounds). The grass stands on their flanks and ends, so the back shows through it.
 - **Grass waist-high, dark and glossy, over the graves only.** It reaches about half a person from the ground, and each blade has a glossy edge.
-- **The salt is still on the paths.** "It had not mattered at all."
+- **The salt is still in white drifts along the paths.** "It had not mattered at all." (The drifts are real relief, in every stage: see 4b.)
 - **In the paupers' corner, out of the mound of the eleven's wooden post:** something pale. It is five pale, waxy shoots, not grass and not root, that slowly stretch and curl and uncurl, each out of step with the others (about seven seconds a curl).
   - It is a thing to look at, not a foe: the book makes it none.
   - Its movement is a pure function of the renderer's clock. It decides nothing.
 - **Look lines:** the risen mounds ("…like a bed with somebody stretching in it"), and the pale thing ("…It is not grass and not root, and it is still moving.").
 - Davin's stone stays. The sexton is gone with the town's people.
 
+### 4b. The salt in drifts along the paths
+
+MS 3418: "The sexton's salt lay in white drifts along the paths." graves177's salted path was a flat floor texture. Now drifts of salt lie on it in real relief: low, ragged-edged ridges along both edges of the salted path (and a few across it), irregular in length, width and gap (seeded, seed 1957), built once with the world mesh and kept clear of the graves' heads. They are there in every stage.
+
 ### 5. The sexton at work
 
-- **His day [PROPOSED]:**
-  - 5:30–8: the chapel paths (thin29, as before).
-  - 8:30–12: the burying ground.
-  - 12–13: away at his dinner.
-  - 13–16:30: the burying ground again.
+- **One man, one day [PROPOSED hours; the owner's reviewer asked for one place at a time]:**
+  - 23:00–5:30: at home asleep (Phase 181's bed at eleven), like the town's people who go in at night;
+  - 5:30–8: the chapel paths (thin29);
+  - 8:30–12 and 13–16:30: the burying ground;
+  - the rest of the day: the chapel, with his stock (chapel27, or heist16's figure while it is live);
+  - **while the Gazette business needs him** (learnt of, and neither closed nor done), he stays by the chapel's west door at every hour: the heist wins, and the graves, the dawn round and his bed go without him.
+  - Wherever he is not, his other figures are hidden (and shown again when he comes back); one figure everywhere, the 'sexton' painting, and one face (FACES124: own_orrin under all four ids). With this switch off the game is as it was.
 - **In the burying ground:** he comes in at the gate, takes the barrow from inside the gate and pushes it along the salted path. At the head of each new grave he stops for 0.3 h (27 s) and shovels salt onto it. A spray of salt flies every two and a half seconds, and his figure winds up and swings with each shovelful. He goes there and back along the row, then takes the barrow back to the gate and goes out.
 - **Pure clock:** where he is and what he does are a pure function of the hour. graves177's barrow stands back by the gate while he has his own in hand.
 - **Story order:** he is there only while Oakhaven's people are (`LIFE60_OAK.gone()`). He is gone at the Greening.
@@ -108,7 +115,7 @@ This shows only in the greened town: the town that `buildOakhaven(true)` builds 
     - **The salt:** the jaw, the stone on the tongue, the second stone on the marker; MS 308 and Book Four.
     - **The heaving:** MS 308.
     - **The famine graves:** why they have no stone on a stone.
-    - **Davin Hale**, only once his stone stands: "Hale's stone. I cut it myself, on Massday. There is nothing under it to salt, so I do not salt it. The Cantor sang him; that is all the burying there was."
+    - **Davin Hale**, offered only once his stone stands (the subject is added then, not before): "Hale's stone. I cut it myself, on Massday. There was nothing to bury, so there is nothing under it to salt." (The first wording, "The Cantor sang him", claimed what the book only foretells, MS 1951, and is gone.)
 
 ### 6. The mites out
 
@@ -141,19 +148,31 @@ The swarm that wandered the burying ground, from `js/maps.js` at (62.5, 57.5), n
 ### Cost (measured)
 
 - **Nothing runs per frame unless it moves.** The mesh is built only when the world mesh is (on entering the town, or when the stage changes: Massday at eleven and at noon, the Greening, a switch). Measured triangles:
-  - Hearthday: 2,606;
-  - Massday afternoon (with the seventh grave and Davin's stone): 3,108;
-  - the Greening (with the grass and the pale thing): 10,220.
+  - Hearthday: 4,286 (with the path's drifts);
+  - Massday afternoon (with the seventh grave and Davin's stone): 4,788;
+  - the Greening (with the grass and the pale thing): 11,560.
 - **The pale thing** is 175 vertices, rewritten with `R3D.meshUpdate` at most 24 times a second, and only in the Greening, in Oakhaven, within 16 cells of it.
-- **The sexton, his barrow and the throw** are three entities whose places are set each frame. They are found once on entering, not by searching Oakhaven's 400-odd things every frame. His round is worked out once per shift and kept.
+- **The sexton, his barrow and the throw** are three entities whose places are set each frame while he is there; they are made and taken away four times a second, not every frame, and nothing at all runs while the game is paused or outside his shifts. They are found once on entering, not by searching Oakhaven's 400-odd things every frame. His round is worked out once per shift and kept.
 - **Measured on this machine** (2 cores, no graphics card; `army/P194/q4.js`):
   - building the pieces into the mesh takes 1.7 ms on Massday (1,702 vertices) and 3.5 ms at the Greening (10,404 vertices), once per rebuild;
   - the pale thing's shape takes 13 µs to work out each time it moves;
   - the game's whole update, 2,000 frames with the sexton salting, took 0.551 ms a frame with the module on and 0.533 ms with it off. That is 0.02 ms, within the noise; a first warm-up pass read 0.707 ms.
 
+## The review's fixes (13 Dec, second round)
+
+- **Orrin in two places at once:** chapel27 (and heist16) stood him in the chapel at every hour, all night too, while he was also at the graves and on the dawn round. Now one day, one place (section 5), with a test over every half hour of a day.
+- **"The Cantor sang him":** MS 1951 is future tense ("There would be the boots, and the song, and a stone") and the song is never shown. The line now claims nothing the book does not (French too).
+- **The honey** (`js/maps.js`) lay among the new graves; it is now at (57.4, 59.6), by the burying ground's west wall, off the worn path. Its place in the list is unchanged, and an old save's honey at the old spot is moved on entry. The placement test now covers pickups.
+- **The Greening's mounds** looked like round domes; they are now long and bed-shaped, risen higher, and shown from the side.
+- **The salt in drifts along the paths** (MS 3418) is now real relief (4b).
+- **Davin's subject** was listed (by `Object.keys`) before the stone stood, with no answer; it is now added only then.
+- **The famine's year:** the winter the Spire broke, 412, not 417–418.
+- **Tidied:** the sexton's work runs four times a second, not every frame, and nothing while paused or outside his shifts; `moundMesh` takes one options object; the noise and hash helpers, the random draws and the texture layers have honest names (`hash3`, `valueNoise`, `between`, `layerTurf` …); dead code gone.
+- **The draw order (kept, the owner's choice):** moving the swarm to the clearing means Oakhaven's dice are drawn one idle swarm's worth less and the clearing's one more (an idle foe draws every 1–4 s). Entering a place draws nothing new, and the seeded suites pass.
+
 ## Tests
 
-`test/graves194.test.js`, 24 checks, all pass:
+`test/graves194.test.js`, 31 checks, all pass:
 - **Loading:** loaded once, after graves177 and dress182, with mast123 still last; `node --check`; no `Math.random`; every line has its French; graves177 gives no grave a pebble.
 - **Before Massday:** six recent graves, no Massday grave, no Davin stone, nothing of the Greening.
 - **Placement:** no grave, mound or marker on a road, path, door or wall, nor on the oak or a famine grave.
@@ -165,6 +184,10 @@ The swarm that wandered the burying ground, from `js/maps.js` at (62.5, 57.5), n
   - Davin's stone at 12:30, with its line, and later;
   - Davin's stone appears while you stand there at noon.
 - **The famine stones:** no pebbles; every other token kept.
+- **Pickups:** none in a wall or a door, on the burying ground's paths, or on a grave; the honey moved off the graves.
+- **The drifts** lie along the salted path, clear of the graves' heads; **the risen mounds** are long, not round.
+- **Davin's subject** is offered only once the stone stands, and every subject the sexton offers has an answer.
+- **One man:** at every half hour of a day Orrin is in at most one place (chapel, chapel paths, graves) and where his day puts him, in one figure; while the Gazette business needs him he stays by the west door and the graves go without him; one face under every id.
 - **The mites:**
   - none in the burying ground; the slot is a dead, hidden swarm;
   - the swarm is in the clearing once, kept by a save, and dead stays dead;
@@ -220,7 +243,8 @@ Other suites, each run alone through `one-browser.sh` (port 4194, checked as thi
 | The recent graves close | `194-recent-close.jpg`, `194-recent-row.jpg` |
 | Davin's stone before its day (Hearthday afternoon) and after (Massday afternoon) | `194-davin-before.jpg`, `194-davin-after.jpg`, `194-davin-close.jpg` |
 | The sexton at work | `194-sexton-work.jpg` |
-| The Greening's churchyard | `194-greening-wide.jpg`, `194-greening-pale.jpg` |
+| The Greening's churchyard | `194-greening-wide.jpg`, `194-greening-beds.jpg` (the risen backs from the side), `194-greening-pale.jpg` |
+| The salt's drifts along the path | `194-path-drifts.jpg` |
 | GIF: the pale thing moving | `194-pale-thing.gif` |
 | GIF: the sexton salting | `194-sexton-salting.gif` |
 
@@ -241,14 +265,13 @@ The first-person hands are in the pictures: turning them off moves the game off 
   - his hours and round;
   - the swing and the spray;
   - every line he says;
-  - his being the game's Orrin Pale.
+  - his day's other places (home asleep from 23, the chapel otherwise).
+- **His name** is not [PROPOSED]: named by the game (R2, library chronicle); confirmed by the owner 13 Dec 2026.
 - **The swarm's new ground** in the clearing, at (12.5, 25.5).
 - **The new look lines** and the Options row, "The churchyard's other details".
 
 ## Open, for the owner
 
-1. **His name.** The books never name the sexton. The game has called him Orrin Pale since R2 (the library's chronicle), and this phase uses that man rather than adding a second sexton. Keep the name, or should every Orrin become "the sexton"?
-2. **One man in two places.** chapel27 and heist16 stand him in the chapel, with his stock, at every hour. So between 8:30 and 16:30 he can be met in the chapel and at the graves on the same day. Should the chapel stand empty (and the stock wait) while he works?
-3. **The Massday burial's dead.** The book does not say who was buried on Massday (MS 1087). The grave has no name.
-4. **The honey** in the burying ground (a base-map item at (66.5, 58.5)) now lies between two of the new graves. Should it move?
-5. **North or south-east** (Phase 177's question) is still open: MS 3612 puts the churchyard in the north of the town.
+1. **The Massday burial's dead.** The book does not say who was buried on Massday (MS 1087). The grave has no name.
+2. **His stock out of hours.** The chapel's stock goes with him: while he is at the graves or asleep it cannot be bought. Keep, or leave the stock with someone else?
+3. **North or south-east** (Phase 177's question) is still open: MS 3612 puts the churchyard in the north of the town.

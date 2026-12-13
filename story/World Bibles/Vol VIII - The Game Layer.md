@@ -2541,20 +2541,24 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - the sexton came "about a burial on Massday" (MS 1087, Rootday);
   - Davin Hale dies at the Boar on Hearthday evening (ch. 4), and on Massday at the first hour "there would be … a stone in the churchyard with a name on it and nothing underneath" (MS 1947–1951);
   - at the Greening the salt lies in white drifts along the paths, the grass over the graves stands waist-high, dark and glossy, the mounds have risen "like a bed with somebody stretching in it", and in the paupers' corner "something pale" comes up through the turf, "not grass and not root and … still moving" (MS 3418).
-  - The famine dead (MS 849) were buried before the custom, so their stones carry no second stone; the pebbles Phase 177 had put on three of them are gone.
+  - The famine dead (MS 849, "the winter the Spire broke", 412 SR) were buried before the custom, so their stones carry no second stone; the pebbles Phase 177 had put on three of them are gone.
   - The book never says how the Hale girl (MS 849) and Davin Hale, Orla's son, are related, and the game says nothing either.
-- **The sexton's name:** the books never name him. The game has called him Orrin Pale since R2, from the library's [PROPOSED] chronicle "The Fires on the Ground"; the man at the graves is that same man. **[PROPOSED]**, open for the owner.
+- **The sexton's name, Orrin Pale:** named by the game (R2, library chronicle "The Fires on the Ground"); **confirmed by the owner 13 Dec 2026** ("name him"). Not canon from the books, which never name him. The man at the graves is that same man.
 - **[PROPOSED]:**
   - seven recent graves between the salted path and the eleven, two of them children's, each its own; the seventh, the Massday burial, there from Massday at 11:00;
   - salt crusted on the crowns and drifted round the mounds;
   - Davin's stone beside the Hale girl's from Massday noon: upright new sandstone, his name fresh-cut, the turf in front flat, no second stone (nothing was laid on a tongue);
   - at the Greening every grave's mound risen and the grass over them only; the pale thing as five pale shoots that slowly curl, not a foe;
-  - the sexton's day at the graves, 8:30–12 and 13–16:30 (his dawn round of the chapel paths is Phase R4's), the barrow along the salted path, a shovel of salt every few seconds, gone with Oakhaven's people;
-  - his three greetings and four subjects (the salt, the heaving, the famine graves, Davin Hale);
+  - Orrin's one day, one place at a time: home asleep 23:00–5:30, the chapel paths 5:30–8 (Phase R4's round), the graves 8:30–12 and 13–16:30 (the barrow along the salted path, a shovel of salt every few seconds), the chapel with his stock otherwise; by the chapel's west door at every hour while the Gazette business needs him (the heist wins); gone with Oakhaven's people;
+  - his three greetings and four subjects (the salt, the heaving, the famine graves, and Davin Hale once the stone stands: "There was nothing to bury, so there is nothing under it to salt.");
+  - the salt in white drifts along the salted path as low ragged ridges (MS 3418), in every stage;
+  - the Greening's risen mounds long and bed-shaped, the grass on their flanks;
+  - the honey pickup moved off the new graves to (57.4, 59.6), by the burying ground's west wall;
   - the look lines;
   - the swarm of mites in the clearing outside the Hedge, at (12.5, 25.5).
 - **Changed:** graves177's barrow line, "He salts the paths and every new grave at dawn", now reads "He salts the paths at dawn and the new graves by day."
-- **Open, for the owner:** the sexton's name; his standing in the chapel at every hour while he also works the graves; who was buried on Massday; the honey lying among the new graves; north or south-east (Phase 177).
+- **The game's random draws:** the swarm's move changes their order (one idle swarm fewer drawing in Oakhaven, one more in the clearing); the owner's choice ("beyond the Hedge"), kept; the seeded suites pass.
+- **Open, for the owner:** who was buried on Massday; the chapel's stock while Orrin is at the graves or asleep; north or south-east (Phase 177).
 
 #### Phase 196: only asking Sable counts (13 Dec; `story/Game Layer/Phase 196 Only asking Sable counts (record).md`)
 - **What it is:** the owner's ruling of 13 Dec, applied: *"Only asking Sable counts."* **canon (ruled)**. Code and tests only; no new words, no place, person or custom.

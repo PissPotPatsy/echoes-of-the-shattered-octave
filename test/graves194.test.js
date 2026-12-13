@@ -59,12 +59,23 @@ check(!/pebbles: [1-9]/.test(read('js/graves177.js')), 'graves177 gives no famin
       const oak = m.entities.filter((e) => e && e.sprite === 'oak' && e.x > 60 && e.y > 54).some((t) => Q.RECENT.some((g) => Math.abs(g.x - t.x) < g.W / 2 + t.radius && Math.abs(g.y - t.y) < g.L / 2 + t.radius));
       const famine = P.SPECS.some((s) => Q.RECENT.some((g) => Math.abs(g.x - s.x) < g.W / 2 + 0.1 && Math.abs(g.y - s.y) < g.L / 2 + 0.1));
       o.place = { bad, inYard, oak, famine };
+      // the town's pickups: none in a wall or a door, none on the burying ground's paths, none on a grave
+      const graveHit = (x, y) => Q.RECENT.some((g) => Math.abs(x - g.x) < g.W / 2 + 0.12 && y > g.head[1] - 0.15 && y < g.y + g.L / 2 + 0.1) || P.SPECS.some((s) => Math.hypot(x - s.x, y - s.y) < 0.35) || Math.hypot(x - Q.DAVIN.x, y - Q.DAVIN.y) < 0.35;
+      o.items = m.entities.filter((e) => e && e.kind === 'item' && !e.dead).filter((e) => { const c = m.get(e.x | 0, e.y | 0), f = fname(m, e.x | 0, e.y | 0); return !!c || (e.x > 54 && e.y > 52 && /track|salt/.test(f)) || graveHit(e.x, e.y); }).map((e) => e.item + '@' + e.x + ',' + e.y);
+      o.honey = m.entities.filter((e) => e && e.kind === 'item' && e.item === 'honey').map((e) => e.x + ',' + e.y);
+      // the drifts of salt along the salted path: on it or at its edges, clear of the graves' heads and the gate
+      o.drifts = Q.PATH_DRIFTS.length >= 10 && Q.PATH_DRIFTS.every((d) => d.y > 56.95 && d.y < 58.06 && d.x > 60 && d.x < 67.2 && Q.RECENT.every((g) => Math.hypot(d.x - g.head[0], d.y - g.head[1]) > 0.12 || d.y < 58.0));
+      // the Greening's risen mounds are long, not round: a bed with somebody stretching in it (the twins' double grave wider)
+      o.beds = Q.risenPlan().every((r) => r.L >= (r.i === 0 ? 1.4 : 2) * r.W);
       const hash = (sp) => { let h = 2166136261; for (let i = 0; i < sp.data.length; i++) h = Math.imul(h ^ sp.data[i], 16777619); return (h >>> 0) + ':' + sp.w + 'x' + sp.h; };
       o.differ = { pics: new Set(Q.RECENT.map((g) => hash(Engine.sprites['p194_m' + g.i]))).size, looks: new Set(Q.RECENT.map((g) => [g.L.toFixed(3), g.W.toFixed(3), g.H.toFixed(3), g.rock, g.pebRock, g.sa.toFixed(3)].join())).size, n: Q.RECENT.length };
       // ---- the Massday grave and Davin's stone, in story order
       at(2, 21); o.d2 = { fresh: mine('fresh').length, davin: mine('davin').length };
       at(3, 10.5); o.d3a = { fresh: mine('fresh').length, davin: mine('davin').length };
       at(3, 11.5); o.d3b = { fresh: mine('fresh').length, davin: mine('davin').length };
+      at(1, 10); const tk = () => Object.keys((NPCS[Q.SEXTON] || {}).topics || {});
+      o.topicBefore = tk().includes(Q.TX.tDavin); o.topicsDefined = tk().every((k) => typeof NPCS[Q.SEXTON].topics[k] === 'string');
+      at(3, 13.5); o.topicAfter = tk().includes(Q.TX.tDavin) && NPCS[Q.SEXTON].topics[Q.TX.tDavin] === Q.TX.aDavin;
       at(3, 12.5); o.d3c = { fresh: mine('fresh').length, davin: mine('davin').length, label: (mine('davin')[0] || {}).label === Q.TX.davin };
       at(5, 9); o.d5 = { davin: mine('davin').length, recent: mine('recent').length + mine('fresh').length };
       // a stage that comes while you stand there: day 3, 11:59 -> 12:01
@@ -96,6 +107,21 @@ check(!/pebbles: [1-9]/.test(read('js/graves177.js')), 'graves177 gives no famin
       const w1 = Q.sextonAt(9.2), w2 = Q.sextonAt(9.2 + 4 / 3600 * 90 / 90);
       o.sext.route = !!(w1 && w2) && Q.SHIFTS.every(([a, b]) => Q.route(b - a).end <= b - a + 1e-9) && JSON.stringify(Q.sextonAt(10.3)) === JSON.stringify(Q.sextonAt(10.3));
       o.sext.lane = [8.6, 9.5, 10.5, 11.2, 13.4, 15.1].every((h) => { const w = Q.sextonAt(h); if (!w) return true; const c = G.map.get(w.x | 0, w.y | 0); return !c || !c._p177; });
+      // ---- Orrin Pale, one man: at every half hour of a day, in at most one place, and where his day puts him
+      const vis = (m, f) => m.entities.filter((e) => e && f(e) && !e.hidden).length;
+      const isOrrin = (e) => e.kind === 'npc' && ['orrin', 'p16h_orrin', 'p29_sexton', Q.SEXTON].includes(e.id);
+      const day = (d) => { const bad = [], figs = new Set(); for (let h = 0; h < 24; h += 0.5) {
+        G.day = d; G.tod = h / 24; G.state = 'paused'; loadMap('chapel'); G.state = 'play'; update(0.3);
+        const ch = vis(G.map, isOrrin); G.map.entities.filter((e) => e && isOrrin(e) && !e.hidden).forEach((e) => figs.add(e.sprite));
+        G.tod = h / 24; G.state = 'paused'; loadMap('oakhaven'); G.state = 'play'; update(0.3);
+        const oak = vis(G.map, isOrrin); G.map.entities.filter((e) => e && isOrrin(e) && !e.hidden).forEach((e) => figs.add(e.sprite));
+        const w = Q.orrinAt(h), want = w === 'home' || w === 'none' ? 0 : 1;
+        if (ch + oak !== want || (w === 'chapel' || w === 'door') !== (ch === 1) || (w === 'graves' || w === 'paths') !== (oak === 1)) bad.push(h + ':' + w + ':' + ch + '/' + oak);
+      } return { bad, figs: [...figs] }; };
+      o.oneMan = day(1);
+      // while the Gazette business needs him, the heist wins: by the west door at every hour, the graves without him
+      G.flags.p16h_l_q = 1; o.heist = { at: [3, 10, 14, 23.5].map((h) => Q.orrinAt(h)).join(), day: day(1) }; delete G.flags.p16h_l_q;
+      o.faces = typeof FACES124 !== 'undefined' && FACES124.portrait ? ['orrin', 'p16h_orrin', 'p29_sexton', Q.SEXTON].map((id) => FACES124.portrait(id)) : null;
       // ---- the Greening
       at(1, 10); o.preGreen = mine('risen').length + mine('pale').length;
       const keep = G.maps.oakhaven; G.flags.greening = true; G.maps.oakhaven = buildOakhaven(true); at(8, 15);
@@ -129,6 +155,13 @@ check(!/pebbles: [1-9]/.test(read('js/graves177.js')), 'graves177 gives no famin
       return o;
     });
     console.log(JSON.stringify(r));
+    check(r.items.length === 0 && r.honey.includes('57.4,59.6') && !r.honey.includes('66.5,58.5'), 'no pickup in a wall or a door, on the burying ground\'s paths or on a grave; the honey moved off the graves (' + JSON.stringify([r.items, r.honey]) + ')');
+    check(r.drifts, 'the salt\'s drifts lie along the salted path, clear of the graves\' heads');
+    check(r.beds, 'the risen mounds are long, like a bed, not round');
+    check(!r.topicBefore && r.topicAfter && r.topicsDefined, 'the sexton\'s subject "Davin Hale" is offered only once the stone stands, and every subject he offers has an answer');
+    check(r.oneMan.bad.length === 0 && r.oneMan.figs.length === 1 && r.oneMan.figs[0] === 'sexton', 'Orrin Pale is one man: at every half hour in at most one place, where his day puts him, in one figure (' + JSON.stringify(r.oneMan) + ')');
+    check(r.heist.at === 'door,door,door,door' && r.heist.day.bad.length === 0, 'while the Gazette business needs him he stays by the chapel\'s west door, and the graves go without him (' + JSON.stringify(r.heist) + ')');
+    if (r.faces) check(r.faces.every((f) => f === 'own_orrin'), 'one face for him under every id (' + r.faces.join() + ')');
     check(r.d1.recent === 6 && r.d1.fresh === 0 && r.d1.davin === 0 && r.d1.risen === 0 && r.d1.pale === 0, 'before Massday: six recent graves, no Massday grave, no Davin stone, nothing of the Greening (' + JSON.stringify(r.d1) + ')');
     check(r.place.bad.length === 0 && r.place.inYard && !r.place.oak && !r.place.famine, 'no grave, mound or marker on a road, a path, a door or a wall, nor on the oak or a famine grave (' + r.place.bad.join(' ') + ')');
     check(r.differ.pics === r.differ.n && r.differ.looks === r.differ.n, 'every recent grave looks different (' + JSON.stringify(r.differ) + ')');
