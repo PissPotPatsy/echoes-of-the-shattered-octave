@@ -50,11 +50,15 @@
 //     tod  time of day x 10000; day = G.day
 //     h    the host's figure  [x*32, y*32, feet*32, dir 0-255, act, ap 0-15, speed*10]
 //     you  the guest's authoritative state [lastInputSeq, x*256, y*256, vx*256, vy*256, feet*32] (reconciliation)
-//     e    changed entities   ["sid,x*32,y*32,bits,hp%|-1,state,dir 0-255[,kind,name]", ...]   (strings)
+//     e    changed entities   ["sid,x*32,y*32,bits,hp%|-1,state,dir 0-255[,kind,name[,look]]", ...]   (strings)
 //          sid < map.baseCount is the index of a map-built entity (the guest's own copy of the map has the same one);
 //          sid >= 100000 is something spawned since (loot, hounds): it carries kind (0 enemy, 1 item, 2 deco, 3 npc)
 //          and its catalogue name (ENEMIES type / ITEMS id / sprite / NPCS id), which the guest checks before use.
-//          bits: 1 dead, 2 hidden, 4 solid, 8 flash.  state: 0 idle, 1 chase, 2 passive, 3 investigate, 4 other.
+//          bits: 1 dead, 2 hidden, 4 solid, 8 flash (enemies: 16 striking, 32 winding up, 64 hurt; a person: 16 darting
+//          away, the cat of js/smalllife.js).  state: 0 idle, 1 chase, 2 passive, 3 investigate, 4 other.
+//          look: a crow or a rat (js/smalllife.js, js/hunters13.js): its frame and its height in the air, SMALLLIFE.wire
+//          (Phase 195). The guest shows the host's own creatures with it: the same ones, in the same places, doing the
+//          same things; they go to the guest wherever they are on the map (they are few, and Cinematic sees past B.RANGE).
 //     rm   "sid,sid,..." gone from the map;  d  changed doors "cell:target,cell:target" (target 0|1)
 //     c    1 when the guest's copy, with this snapshot, holds the whole census (until then the guest keeps its own things)
 //     lk   the host's look for the ghost painter (when it changed);  pt  { me: PARTNER19.snapshot(), host: hostState() }
@@ -122,7 +126,7 @@
 const SYNC19 = (function () {
   // ---------------------------------------------------------------- the numbers (all of them)
   const B = {
-    V: 1,                 // protocol version (sync.hello / sync.welcome)
+    V: 2,                 // protocol version (sync.hello / sync.welcome); 2 since Phase 195 (the creatures' tenth field)
     STEP: 1 / 30,         // one guest input = one 1/30 s step of movement, on both sides
     SNAP_MS: 1000 / 15,   // a snapshot every 66.7 ms
     RANGE: 28,            // tiles: entities further from the guest than this are not compared (after the census)
@@ -352,7 +356,7 @@ const SYNC19 = (function () {
     const k = clampN((rt - a.t) / (b.t - a.t), 0, 1);
     for (const key in b) {
       if (key === 'dir') out.dir = a.dir + wrapAng(b.dir - a.dir) * k;
-      else if (key === 'act' || key === 'ap') out[key] = k < 0.5 ? a[key] : b[key];
+      else if (key === 'act' || key === 'ap' || key === 'fr' || key === 'hid') out[key] = k < 0.5 ? a[key] : b[key];
       else out[key] = a[key] + (b[key] - a[key]) * k;
     }
     return true;
@@ -379,6 +383,10 @@ const SYNC19 = (function () {
     if (okName(e.sprite) && own(Engine.sprites, e.sprite)) return [2, e.sprite];
     return null;
   }
+
+  // the creatures of js/smalllife.js and js/hunters13.js (Phase 195): the host's own go to the guest with their look
+  const SL = () => (typeof SMALLLIFE === 'object' && SMALLLIFE && typeof SMALLLIFE.wire === 'function' ? SMALLLIFE : null);
+  const isCritter = (e) => !!(e._sl || e._c13);
 
   // ================================================================ HOST
   const H = {
@@ -452,13 +460,14 @@ const SYNC19 = (function () {
   }
   function entTuple(e, sid) {
     if (!isNum(e.x) || !isNum(e.y)) return null;
-    const bits = (e.dead ? 1 : 0) | (e.hidden ? 2 : 0) | (e.solid ? 4 : 0) | (e.flash ? 8 : 0) | poseBits(e);
+    const bits = (e.dead ? 1 : 0) | (e.hidden ? 2 : 0) | (e.solid ? 4 : 0) | (e.flash ? 8 : 0) | poseBits(e) | (e.kind === 'npc' && e._slFlee > 0 ? 16 : 0);
     const hp = e.kind === 'enemy' && e.hpMax > 0 && isNum(e.hp) ? clampN(Math.round(100 * e.hp / e.hpMax), 0, 100) : -1;
     const stc = e.state in STATE_CODE ? STATE_CODE[e.state] : 4;
     const t = [sid, Math.round(e.x * 32), Math.round(e.y * 32), bits, hp, stc, isNum(e.dir) ? dirByte(e.dir) : 0];
     if (sid >= 100000) {   // something added since the map was built: say what it is (the guest checks it against its catalogue)
       const d = descOf(e); if (!d) return null;
       t.push(d[0], d[1]);
+      if (isCritter(e)) { const S = SL(), c = S ? S.wire(e) : -1; if (c < 0) return null; t.push(c); }   // (Phase 195) its look of the moment
     }
     return t;
   }
@@ -567,7 +576,7 @@ const SYNC19 = (function () {
       const e = ents[i]; if (!e || typeof e !== 'object' || e.deathArt) continue;   // a death playing out: the guest plays its own
       const sid = sidOf(e); seen.add(sid);
       const d2 = (e.x - gs.x) * (e.x - gs.x) + (e.y - gs.y) * (e.y - gs.y);
-      if (!wide && !(d2 <= R2)) continue;
+      if (!wide && !(d2 <= R2) && !isCritter(e)) continue;   // (a crow is seen further than B.RANGE in Cinematic: Phase 195)
       if (!wide && d2 > NEAR2 && (q & 1)) continue;   // beyond B.NEAR tiles: every other snapshot (7.5 Hz) is plenty
       const t = entTuple(e, sid); if (!t) continue;
       const k = t.join(',');
@@ -900,7 +909,10 @@ const SYNC19 = (function () {
     if (!p || !isInt(p.ep) || p.ep <= C.ep || typeof p.map !== 'string' || !isNum(p.x) || !isNum(p.y) || !isNum(p.dir)) return reject('map-shape');
     if (follow(p)) say(TX.follow, '', 2500);
   }
-  function makeMirror(kind, name) {
+  function makeMirror(kind, name, look) {
+    // (Phase 195) a crow or a rat of the host's: made as the host made it (js/smalllife.js), never as a bare stand-in
+    const S = SL(), crit = kind === 2 && !!S && !!S.mirror(name);
+    if (look != null || crit) return look != null && crit ? S.mirror(name) : null;
     if (kind === 0 && okName(name) && own(ENEMIES, name)) {
       const d = ENEMIES[name];
       return { kind: 'enemy', type: name, def: d, hp: d.hp, hpMax: d.hp, sprite: d.sprite, scale: d.scale || 1, yOff: d.yOff || 0, state: 'idle', solid: true, radius: 0.35, cool: 0, stun: 0, _h: true, transient: true };
@@ -916,14 +928,16 @@ const SYNC19 = (function () {
   // "sid,x,y,bits,hp,state,dir[,kind,name]" -> the tuple, or null
   function parseTuple(str) {
     if (typeof str !== 'string' || str.length > 120) return null;
-    const a = str.split(','); if (a.length !== 7 && a.length !== 9) return null;
+    const a = str.split(','); if (a.length !== 7 && a.length !== 9 && a.length !== 10) return null;
     const t = a.slice(0, 7).map((x) => (/^-?\d{1,7}$/.test(x) ? +x : NaN));
-    if (a.length === 9) { t.push(/^\d$/.test(a[7]) ? +a[7] : NaN, a[8]); }
+    if (a.length >= 9) { t.push(/^\d$/.test(a[7]) ? +a[7] : NaN, a[8]); }
+    if (a.length === 10) t.push(/^\d{1,4}$/.test(a[9]) ? +a[9] : NaN);
     return validTuple(t) ? t : null;
   }
   function validTuple(t) {
-    if (!Array.isArray(t) || t.length < 7 || t.length > 9) return false;
+    if (!Array.isArray(t) || t.length < 7 || t.length > 10 || t.length === 8) return false;
     for (let i = 0; i < 7; i++) if (!isInt(t[i])) return false;
+    if (t.length === 10 && !(t[7] === 2 && isInt(t[9]) && t[9] >= 0 && t[9] < 2048)) return false;
     return t[0] >= 0 && t[0] < 1e7 && Math.abs(t[1]) < 32 * 2048 && Math.abs(t[2]) < 32 * 2048 && t[3] >= 0 && t[3] < 128 && t[4] >= -1 && t[4] <= 100 && t[5] >= 0 && t[5] <= 4 && t[6] >= 0 && t[6] < 256;
   }
   // the host's picture of something added since the map was built (a sitter's seated frame, a re-dressed crowd figure),
@@ -939,15 +953,16 @@ const SYNC19 = (function () {
     let e = C.ents.get(sid);
     if (!e) {
       if (sid < (G.map.baseCount || 0)) return;   // a map-built thing this copy does not have: nothing to show
-      e = claimLocal(t);
+      e = t.length === 10 ? null : claimLocal(t);   // (the guest keeps no creatures of its own to claim: Phase 195)
       if (!e) {
-        e = makeMirror(t[7], t[8]); if (!e) { reject('ent-kind'); return; }
+        e = makeMirror(t[7], t[8], t.length === 10 ? t[9] : null); if (!e) { reject('ent-kind'); return; }
         e._mirror19 = true; e.x = t[1] / 32; e.y = t[2] / 32; e.homeX = e.x; e.homeY = e.y;
         G.map.entities.push(e);
       }
       e._sid19 = sid; C.ents.set(sid, e); census = true;
     }
     const x = t[1] / 32, y = t[2] / 32;
+    if (e._slm && t.length === 10) { applyCritter(e, t, x, y, ts, census); return; }
     // a thing already where the host has it, to the wire's 1/32 of a tile, keeps its own exact place: rounded onto the
     // wire's grid, the Kestrel moved a hair and crash178 laid the Deep Woods' crash again from there, so the guest's torn
     // earth (and deepwoods190's classic bake of it) came out a little different from the host's (Phase 192)
@@ -974,6 +989,22 @@ const SYNC19 = (function () {
     if (t[4] >= 0 && e.kind === 'enemy') e.hp = (e.hpMax || 1) * t[4] / 100;
     if (e.kind === 'enemy' || e.kind === 'npc') { const sn = STATE_NAME[t[5]]; if (e.state !== sn && !(e.state === 'passive' && t[5] === 2)) e.state = sn; }
     if (e.kind === 'npc' || e.kind === 'deco') e.dir = byteDir(t[6]);
+    if (e.kind === 'npc') e._slFlee = (t[3] & 16) ? 0.5 : 0;   // the cat darting away (js/smalllife.js draws its dart)
+  }
+  // (Phase 195) one of the host's crows or rats: its place, frame, height and whether it is out of sight go into its buffer
+  // together and are drawn B.INTERP_MS behind, as everything else of the host's is, so it flies and lands where the host's
+  // does and vanishes where the host's does. A jump (a crow coming back out of sight somewhere else) is a jump, not a slide.
+  function applyCritter(e, t, x, y, ts, census) {
+    const code = t[9], hid = (t[3] & 2) ? 1 : 0;
+    e.dead = !!(t[3] & 1); e.solid = !!(t[3] & 4); e.flash = !!(t[3] & 8);
+    const buf = e._sbuf, last = buf && buf.length ? buf[buf.length - 1] : null;
+    if (census || !last) {
+      e._sbuf = []; e.x = x; e.y = y; e.hidden = !!hid;
+      const S = SL(); if (S) S.show(e, code, 0, 0, 0);
+    } else if (last.hid !== hid || Math.hypot(last.x - x, last.y - y) > B.SNAP_DIST) {
+      sample(e._sbuf, ts - 1, { x: last.x, y: last.y, fr: last.fr, hid: last.hid });
+    }
+    sample(e._sbuf, ts, { x, y, fr: code, hid }); C.moving.add(e);
   }
   // a local, unclaimed entity that is the same thing in the same place as the host's (props and banners placed by
   // presentation modules from the same seeds on both sides)
@@ -1223,7 +1254,15 @@ const SYNC19 = (function () {
     if ((C.sweep = (C.sweep || 0) + 1) % 12 === 0 && C.whole) sweep();
     // everything else the host sent, drawn INTERP_MS behind
     const rt = now() - (C.offset || 0) - B.INTERP_MS, tmp = {};
-    for (const e of C.moving) { if (!e._sbuf || !e._sbuf.length) { C.moving.delete(e); continue; } if (lerpAt(e._sbuf, rt, tmp)) { e.x = tmp.x; e.y = tmp.y; } if (e._sbuf.length && rt > e._sbuf[e._sbuf.length - 1].t + 500) C.moving.delete(e); }
+    const S = SL();
+    for (const e of C.moving) {
+      if (!e._sbuf || !e._sbuf.length) { C.moving.delete(e); continue; }
+      if (lerpAt(e._sbuf, rt, tmp)) {
+        const ox = e.x, oy = e.y; e.x = tmp.x; e.y = tmp.y;
+        if (e._slm && S && isInt(tmp.fr)) { e.hidden = !!tmp.hid; S.show(e, tmp.fr, e.x - ox, e.y - oy, dt); }   // the host's creature's frame, B.INTERP_MS behind (Phase 195)
+      }
+      if (e._sbuf.length && rt > e._sbuf[e._sbuf.length - 1].t + 500) C.moving.delete(e);
+    }
     try { Engine.setFlicker(G.map.outdoor ? 1 : 0.92 + Math.sin(G.time * 11) * 0.03 + Math.sin(G.time * 23.7) * 0.03); } catch (e) { /* cosmetic */ }
     // what is under the crosshair (the same reading the game gives)
     const h = Engine.pick(G.ents, 3.2); let hint = '';
