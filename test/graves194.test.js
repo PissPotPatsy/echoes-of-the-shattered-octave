@@ -76,7 +76,7 @@ check(!/pebbles: [1-9]/.test(read('js/graves177.js')), 'graves177 gives no famin
       // ---- the mites: none in the burying ground, a swarm in the clearing (once; saved; dead stays dead)
       at(1, 10);
       o.yardMites = G.map.entities.filter((e) => e && e.kind === 'enemy' && e.type === 'mites' && e.x > YD.x0 - 1 && e.y > YD.y0 - 1).length;
-      o.slot = G.map.entities.filter((e) => e && e._mitesWas).map((e) => [e.x, e.solid, e.hidden].join());
+      o.slot = G.map.entities.filter((e) => e && e._mitesWas).map((e) => [e.kind, e.type, e.x, e.solid, e.hidden, e.dead].join());
       go('clearing'); go('oakhaven'); go('clearing');
       const cm = () => G.map.entities.filter((e) => e && e.kind === 'enemy' && e.id === Q.MITES.id);
       o.clear = { n: cm().length, wild: cm().every((e) => G.map.id === 'clearing') };
@@ -85,7 +85,7 @@ check(!/pebbles: [1-9]/.test(read('js/graves177.js')), 'graves177 gives no famin
       // an old save: the slot carries the swarm's place and solidity; on entry it is pinned out of the world again
       const old = snapshotGame(), oi = G.maps.oakhaven.entities.findIndex((e) => e && e._mitesWas);
       old.maps.oakhaven.ents[oi] = { x: 62.5, y: 57.5, hp: 10, dead: false, state: 'idle', solid: true, homeX: 62.5, homeY: 57.5 };
-      restoreGame(old); go('oakhaven'); const sl = G.map.entities[oi]; o.oldSave = [sl._mitesWas, sl.x, sl.solid, sl.hidden].join();
+      restoreGame(old); go('oakhaven'); const sl = G.map.entities[oi]; o.oldSave = [sl._mitesWas, sl.x, sl.solid, sl.hidden, sl.dead].join();
       // ---- the sexton: his hours, by the clock; gone with Oakhaven's people; his identity
       const sx = (h) => { at(1, h); return mine('sexton').length; };
       o.hours = [7, 8.0, 9.0, 11.5, 12.5, 13.5, 16.0, 17.0, 23.5].map((h) => sx(h));
@@ -135,9 +135,9 @@ check(!/pebbles: [1-9]/.test(read('js/graves177.js')), 'graves177 gives no famin
     check(r.d2.fresh === 0 && r.d2.davin === 0 && r.d3a.fresh === 0 && r.d3a.davin === 0 && r.d3b.fresh === 1 && r.d3b.davin === 0 && r.d3c.fresh === 1 && r.d3c.davin === 1 && r.d3c.label && r.d5.davin === 1 && r.d5.recent === 7, 'story order: the Massday grave from Massday at eleven, Davin Hale\'s stone from Massday noon and after (' + JSON.stringify([r.d2, r.d3a, r.d3b, r.d3c, r.d5]) + ')');
     check(r.live[0] === 0 && r.live[1] === 1, 'Davin\'s stone appears while you stand there when noon comes');
     check(r.pebbles === 0 && r.tokens.slice(0, 4).every(Boolean) && r.tokens[4] === ',flowers,cup', 'no pebbles on the famine stones; every other token kept (' + JSON.stringify(r.tokens) + ')');
-    check(r.yardMites === 0 && r.slot.length === 1 && r.slot[0] === '-9,false,true', 'no mites in the burying ground; their slot in Oakhaven\'s list is an inert stand-in (' + JSON.stringify(r.slot) + ')');
+    check(r.yardMites === 0 && r.slot.length === 1 && r.slot[0] === 'enemy,mites,-9,false,true,true', 'no mites in the burying ground; their slot in Oakhaven\'s list keeps a foe, dead and hidden off the map (' + JSON.stringify(r.slot) + ')');
     check(r.clear.n === 1 && r.clear.afterLoad === 1 && r.clear.dead, 'the swarm wanders the clearing outside the Hedge: once, kept by a save, and dead stays dead (' + JSON.stringify(r.clear) + ')');
-    check(r.oldSave === 'true,-9,false,true', 'an old save cannot put the swarm\'s place back on the stand-in (' + r.oldSave + ')');
+    check(r.oldSave === 'true,-9,false,true,true', 'an old save cannot put the swarm\'s place back on the stand-in (' + r.oldSave + ')');
     check(JSON.stringify(r.hours) === JSON.stringify([0, 0, 1, 1, 0, 1, 1, 0, 0]), 'the sexton salts the new graves from 8:30 to 12 and from 13 to 16:30, and is not there at 7, 12:30, 17 or 23:30 (' + r.hours.join('') + ')');
     check(r.sext.sprite === 'sexton' && r.sext.name === 'Orrin Pale, sexton' && r.sext.ident === 'p194_sexton' && r.sext.ident2 === r.sext.ident && r.sext.solid && r.sext.transient && r.sext.topics >= 3, 'the sexton is the game\'s Orrin Pale, in his own figure, with a stable identity and his subjects (' + JSON.stringify(r.sext) + ')');
     check(r.sext.route && r.sext.lane, 'his round is a pure function of the hour, inside each shift, never through a wall');

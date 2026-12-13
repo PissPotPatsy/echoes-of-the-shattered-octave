@@ -557,11 +557,13 @@ const GRAVES194 = (function () {
   }
   // a handful of salt in the air, thrown from the shovel: three frames of the arc
   function paintThrow(f) {
-    const W = 40, H = 30, C = canvas(W, H), R = mulberry32(900 + f);
-    for (let k = 0; k < 26; k++) {
-      const a = R(), sp = 0.7 + R() * 0.6, tt = (f + 1) / 3;
-      const x = 4 + tt * 30 * sp + (R() - 0.5) * 4, y = 8 - tt * 10 * sp + tt * tt * 26 + (R() - 0.5) * 3 + a * 2;
-      C.set(x, y, 232, 230, 222); if (R() < 0.5) C.set(x + 1, y, 210, 208, 200);
+    const W = 56, H = 44, C = canvas(W, H), R = mulberry32(900 + f);
+    for (let k = 0; k < 70; k++) {
+      const a = R(), sp = 0.6 + R() * 0.7, tt = (f + 1) / 3, lag = R() * 0.25;
+      const u = Math.max(0, tt - lag);
+      const x = 4 + u * 44 * sp + (R() - 0.5) * 5, y = 10 - u * 14 * sp + u * u * 38 + (R() - 0.5) * 4 + a * 2;
+      const v = 214 + R() * 40;
+      C.set(x, y, v, v * 0.99, v * 0.95); if (R() < 0.6) C.set(x + 1, y, v * 0.9, v * 0.89, v * 0.86); if (R() < 0.3) C.set(x, y + 1, v * 0.85, v * 0.84, v * 0.8);
     }
     return C;
   }
@@ -627,7 +629,13 @@ const GRAVES194 = (function () {
   const SHIFTS = [[8.5, 12], [13, 16.5]];
   function stops() { return RECENT.filter((g) => !g.fresh || massdayDone()).map((g) => [g.head[0], LANE_Y]); }
   // the route through one shift: legs [[t0, t1, from, to, kind]] (kind: walk | push | salt), times from the shift's start
+  const ROUTES = new Map();
   function route(span) {
+    const key = span + ':' + (massdayDone() ? 1 : 0), hit = ROUTES.get(key);
+    if (hit) return hit;
+    const r = routeOf(span); ROUTES.set(key, r); return r;
+  }
+  function routeOf(span) {
     const legs = []; let t = 0;
     const leg = (a, b, kind, dur) => { const d = dur != null ? dur : Math.hypot(b[0] - a[0], b[1] - a[1]) * WALK * (kind === 'push' ? 1.4 : 1); legs.push([t, t + d, a, b, kind]); t += d; return b; };
     let p = leg(GATE_OUT, GATE_IN, 'walk');
@@ -683,14 +691,22 @@ const GRAVES194 = (function () {
     // his own face (FACES124: Orrin Pale is one man under several ids)
     try { if (typeof FACES124 !== 'undefined' && FACES124.OWN && FACES124.OWN.p29_sexton) FACES124.OWN[SEXTON] = FACES124.OWN.p29_sexton; } catch (e) { /* the plain portrait */ }
   }
-  function sexton(m) { return m && m.entities ? m.entities.find((e) => e && e._g194 === 'sexton') : null; }
+  // The things this module moves each frame, found once when the map is entered or re-laid, not looked for every frame
+  // in a list of about four hundred.
+  const REF = { map: null, sexton: null, barrow: null, throw: null, home: null, pale: null };
+  function refs(m) {
+    if (REF.map === m) return REF;
+    REF.map = m; REF.sexton = REF.barrow = REF.throw = REF.home = REF.pale = null;
+    for (const e of m.entities) if (e) { if (e._g194 === 'sexton') REF.sexton = e; else if (e._g194 === 'barrow') REF.barrow = e; else if (e._g194 === 'throw') REF.throw = e; else if (e._g194 === 'pale') REF.pale = e; else if (e._p177 === 'barrow') REF.home = e; }
+    return REF;
+  }
+  const drop = (m, e) => { if (!e) return; const i = m.entities.indexOf(e); if (i >= 0) m.entities.splice(i, 1); };
   function syncSexton(m) {
     if (!m || m.id !== OAK) return;
-    const want = sextonDue(), s = sexton(m), w = want ? sextonAt(hour()) : null;
-    const throwE = m.entities.find((e) => e && e._g194 === 'throw'), bar = m.entities.find((e) => e && e._g194 === 'barrow');
-    const home = m.entities.find((e) => e && e._p177 === 'barrow');
+    const F = refs(m), want = sextonDue(), w = want ? sextonAt(hour()) : null;
+    const s = F.sexton, throwE = F.throw, bar = F.barrow, home = F.home;
     if (!w) {
-      for (const e of [s, throwE, bar]) if (e) { const i = m.entities.indexOf(e); if (i >= 0) m.entities.splice(i, 1); }
+      if (s || throwE || bar) { drop(m, s); drop(m, throwE); drop(m, bar); F.sexton = F.throw = F.barrow = null; }
       if (home && home._g194hid) { home.hidden = false; home._g194hid = false; }
       return;
     }
@@ -700,25 +716,27 @@ const GRAVES194 = (function () {
       // what hydrate() would set, by hand, so the game's random rolls never move (js/chapel27.js's way)
       e = { kind: 'npc', id: SEXTON, x: w.x, y: w.y, sprite: (NPCS[SEXTON] && NPCS[SEXTON].sprite) || 'sexton', scale: 1, solid: true, radius: 0.3, facing: w.dir, transient: true, _decor: true, _g194: 'sexton' };
       e._h = true; e.homeX = e.x; e.homeY = e.y; e.wanderT = 0; e.dir = 0; e._hgt = 1;   // and his own height, not one hashed from where he first stood
-      m.entities.push(e);
+      m.entities.push(e); F.sexton = e;
     }
     e.x = w.x; e.y = w.y; e.homeX = w.x; e.homeY = w.y; e.facing = w.dir;
+    // each shovelful is a swing: the figure's wind-up and lunge (js/anim.js plays it when atkT steps up)
+    e.atkT = w.salting ? Math.floor(w.st / 2.5) * 1.0 + 1 : 0;
     // the barrow goes with him while he works; graves177's own stands back by the gate meanwhile
     if (w.barrow) {
       if (home && !home.hidden) { home.hidden = true; home._g194hid = true; }
-      if (!bar) m.entities.push({ kind: 'deco', sprite: 'p177_barrow', x: w.barrow[0], y: w.barrow[1], scale: 1, solid: false, radius: 0.2, label: TX.barrow, transient: true, _decor: true, _g194: 'barrow' });
+      if (!bar) { F.barrow = { kind: 'deco', sprite: 'p177_barrow', x: w.barrow[0], y: w.barrow[1], scale: 1, solid: false, radius: 0.2, label: TX.barrow, transient: true, _decor: true, _g194: 'barrow' }; m.entities.push(F.barrow); }
       else { bar.x = w.barrow[0]; bar.y = w.barrow[1]; }
     } else {
-      if (bar) { const i = m.entities.indexOf(bar); if (i >= 0) m.entities.splice(i, 1); }
+      if (bar) { drop(m, bar); F.barrow = null; }
       if (home && home._g194hid) { home.hidden = false; home._g194hid = false; }
     }
     // a shovel of salt thrown on the grave every two and a half seconds of his stop (seconds of his stop: from the clock)
     const ph = w.salting ? (w.st % 2.5) : 9, fr = ph < 0.75 ? Math.min(2, (ph / 0.25) | 0) : -1;
     if (fr >= 0) {
-      const tx = w.x + 0.12, ty = w.y + 0.3;
-      if (!throwE) m.entities.push({ kind: 'deco', sprite: SPR('throw' + fr), x: tx, y: ty, scale: 1, solid: false, nopick: true, radius: 0.05, yOff: -0.32, transient: true, _decor: true, _g194: 'throw' });
+      const tx = w.x + 0.1, ty = w.y + 0.22;
+      if (!throwE) { F.throw = { kind: 'deco', sprite: SPR('throw' + fr), x: tx, y: ty, scale: 1, solid: false, nopick: true, radius: 0.05, yOff: -0.18, transient: true, _decor: true, _g194: 'throw' }; m.entities.push(F.throw); }
       else { throwE.sprite = SPR('throw' + fr); throwE.x = tx; throwE.y = ty; }
-    } else if (throwE) { const i = m.entities.indexOf(throwE); if (i >= 0) m.entities.splice(i, 1); }
+    } else if (throwE) { drop(m, throwE); F.throw = null; }
   }
 
   // ---------------------------------------------------------------- bring a map to the story and the switch
@@ -730,7 +748,7 @@ const GRAVES194 = (function () {
     if (m._g194 !== st || has !== on()) {
       strip(m);
       if (on()) place(m);
-      m._g194 = st;
+      m._g194 = st; REF.map = null;
       // the world mesh carries the 3D pieces of this stage: rebuild it
       try { if (typeof R3D !== 'undefined' && R3D.invalidate) R3D.invalidate(); } catch (e) { /* no 3D view */ }
     }
@@ -747,17 +765,17 @@ const GRAVES194 = (function () {
       acc = 0;
       if (m._g194 !== stage()) sync(m);   // a stage that came while you stood here
     }
-    const p = m.entities.find((e) => e && e._g194 === 'pale');
+    const p = refs(m).pale;
     if (p) { const t = (typeof Engine !== 'undefined' && Engine.animT) || (G.animT || 0); p.sprite = SPR('pale' + (((((t / 1.9) % 4) + 4) % 4) | 0)); }
   }
 
   // ---------------------------------------------------------------- the mites' old slot (js/maps.js)
   // The swarm that wandered the burying ground now wanders the clearing outside the Hedge. Its slot in Oakhaven's list is
-  // kept (saves keep entities by their place) by an inert stand-in; a save from before puts the swarm's place and
-  // solidity back on that stand-in, so it is pinned out of the world again on every entry.
+  // kept (saves keep entities by their place) by the same swarm, dead and hidden at (-9, -9); a save from before puts the
+  // swarm's place, health and life back on it, so it is put out of play again on every entry.
   function pinSlot(m) {
     if (!m || m.id !== OAK || !m.entities) return;
-    for (const e of m.entities) if (e && e._mitesWas) { e.x = -9; e.y = -9; e.solid = false; e.hidden = true; e.dead = false; }
+    for (const e of m.entities) if (e && e._mitesWas) { e.x = -9; e.y = -9; e.homeX = -9; e.homeY = -9; e.solid = false; e.hidden = true; e.dead = true; e.state = 'idle'; }
   }
 
   // The swarm in the clearing: an enemy after the clearing's built list (the clearing's list ends with js/mast123.js's
@@ -788,7 +806,7 @@ const GRAVES194 = (function () {
       const _l = loadMap;
       loadMap = function () {
         const r = _l.apply(this, arguments);
-        try { if (hasG() && G.mapId === OAK) { pinSlot(G.map); sync(G.map); } } catch (e) { warnOnce('load', e); }
+        try { if (hasG() && G.mapId === OAK) { REF.map = null; pinSlot(G.map); sync(G.map); } } catch (e) { warnOnce('load', e); }
         try { if (hasG() && G.mapId === MITES.map) mitesOut(G.map); } catch (e) { warnOnce('mites', e); }
         return r;
       };

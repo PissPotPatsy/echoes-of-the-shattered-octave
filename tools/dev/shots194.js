@@ -16,7 +16,7 @@ const SHOTS = [
   ['194-davin-before', at(63.7, 57.0, 63.95, 55.0), 2, 14.0, { pitch: -16 }],
   ['194-davin-after', at(63.7, 57.0, 63.95, 55.0), 3, 14.0, { pitch: -16 }],
   ['194-davin-close', at(64.0, 56.35, 64.06, 55.2), 3, 14.0, { pitch: -22 }],
-  ['194-sexton-work', at(64.2, 56.4, 66.1, 58.0), 1, 10.25, { pitch: -14 }],
+  ['194-sexton-work', at(66.15, 59.45, 66.85, 57.85), 1, 10.25, { pitch: -20 }],
   ['194-greening-wide', at(59.8, 57.4, 66.5, 59.6), 8, 15.0, { pitch: -10, green: true }],
   ['194-greening-pale', at(65.6, 58.4, 65.8, 59.75), 8, 15.0, { pitch: -32, green: true }],
 ];
@@ -72,12 +72,13 @@ const SHOTS = [
       await hold(cam[0], cam[1], cam[2], opt.pitch);
       await page.evaluate(([d, h, ms]) => { G.day = d; G.tod = h / 24; STEP(ms); }, [day, h, tick]);
       await page.waitForTimeout(250);
+      if (name === 'salting') console.log('f', i, await page.evaluate(() => G.map.entities.filter((e) => e._g194 === 'throw').map((e) => e.sprite).join() + ' atk=' + ((G.map.entities.find((e) => e._g194 === 'sexton') || {}).atkT)));
       await page.screenshot({ path: path.join(gd, String(i).padStart(4, '0') + '.png'), clip: { x: 160, y: 0, width: 960, height: 600 } });
     }
     console.log('gif', name, n, 'preset', await page.evaluate(() => PRESETS.current() + ' r3d=' + R3D.active()));
   };
   await gif('pale', at(65.55, 58.55, 65.8, 59.75), 8, 15.0, 15.0, +(process.env.FRAMES || 36), { green: true, pitch: -30 }, 250);
-  await gif('salting', at(65.0, 56.75, 66.05, 57.9), 1, 10.27, 10.27 + 3.2 / 90, +(process.env.FRAMES || 32), { pitch: -12 }, 100);
+  await gif('salting', at(66.15, 59.45, 66.85, 57.85), 1, 10.25, 10.25 + 5.0 / 90, +(process.env.FRAMES || 40), { pitch: -20 }, 125);
   console.log('errors', errs.length);
   await browser.close();
 })();
