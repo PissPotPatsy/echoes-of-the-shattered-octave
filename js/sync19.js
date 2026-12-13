@@ -948,8 +948,12 @@ const SYNC19 = (function () {
       e._sid19 = sid; C.ents.set(sid, e); census = true;
     }
     const x = t[1] / 32, y = t[2] / 32;
-    if (census || !e._sbuf) { e._sbuf = []; e.x = x; e.y = y; }
-    if (e.x !== x || e.y !== y || e._sbuf.length) { sample(e._sbuf, ts, { x, y }); C.moving.add(e); }
+    // a thing already where the host has it, to the wire's 1/32 of a tile, keeps its own exact place: rounded onto the
+    // wire's grid, the Kestrel moved a hair and crash178 laid the Deep Woods' crash again from there, so the guest's torn
+    // earth (and deepwoods190's classic bake of it) came out a little different from the host's (Phase 192)
+    const here = Math.abs(e.x - x) <= 1 / 64 + 1e-9 && Math.abs(e.y - y) <= 1 / 64 + 1e-9;
+    if (census || !e._sbuf) { e._sbuf = []; if (!here) { e.x = x; e.y = y; } }
+    if ((!here && (e.x !== x || e.y !== y)) || e._sbuf.length) { sample(e._sbuf, ts, { x, y }); C.moving.add(e); }
     if (t.length === 9 && e._sid19 === sid) pictureOf(e, t[7], t[8]);
     const wasAlive = !e.dead && !e.hidden;
     if (!census && wasAlive && e.kind === 'enemy' && (t[3] & 1) && typeof animSpawnDeath === 'function' && G.ents === G.map.entities) {
