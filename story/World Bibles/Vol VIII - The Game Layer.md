@@ -2533,6 +2533,12 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 195: co-op crows and rats (13 Dec; `story/Game Layer/Phase 195 Co-op crows and rats (record).md`)
+- **What it is:** the owner's ruling of 13 Dec (after his ruling of 12 Dec), applied: *"in co op the other player should see exactly what the first player sees."* **canon (ruled)**. Code and tests only; no new words, no place, person or custom.
+- **What a co-op guest now sees:** the host's own crows and rats (and the carrion crows that come to bodies), the same ones in the same places, pecking, hopping and flying as the host's do, at the host's size and with their words ("A crow", "A rat"); the cat darting off as she does on the host's screen; the trees, flames, lamps and the moored Kestrel swaying on the host's clock. They take fright at either traveller.
+- **Still each player's own:** grass at the edge of sight, and the particles (embers, rain, smoke, leaves).
+- **Open, for the owner:** things other than the creatures are sent only within 28 tiles of the guest, though Cinematic sees about 34; and a guest who asks for reduced motion still sees the host's crows peck.
+
 #### Phase 196: only asking Sable counts (13 Dec; `story/Game Layer/Phase 196 Only asking Sable counts (record).md`)
 - **What it is:** the owner's ruling of 13 Dec, applied: *"Only asking Sable counts."* **canon (ruled)**. Code and tests only; no new words, no place, person or custom.
 - **Sable's census (146c):** her count moves on only when the stranger asks her "The Plaza of the Willows" in her dialogue and she answers (not when she refuses a blunt question). Reading her subjects, by a copy, a save, a log or the list of subjects on screen, changes nothing. What she says at each step, the logbook lines and the twenty experience are as before. This settles the question Phase 193 left open.
