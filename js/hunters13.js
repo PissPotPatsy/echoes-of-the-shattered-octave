@@ -497,10 +497,11 @@ const HUNTERS13 = (() => {
     stats.alerted += heard;
     return heard;
   }
-  function scatterBody(body) {
+  // from: who frightened them ({ x, y }; the camera when not given; in co-op it may be the guest: Phase 195)
+  function scatterBody(body, from) {
     const B = BAL.crows, bi = bodyInfo.get(body), mine = crows.filter(c => c._c13 && c._c13.body === body && (c._c13.st === 'peck' || c._c13.st === 'hop'));
     if (!mine.length) return;
-    const c = Engine.cam; let k = 0;
+    const c = from || Engine.cam; let k = 0;
     for (const e of mine) {
       const s = e._c13, away = Math.atan2(e.y - c.y, e.x - c.x) + (prnd() - 0.5) * 1.1, far = 26 + prnd() * 6;
       Object.assign(s, { st: 'out', x0: e.x, y0: e.y, tx: e.x + Math.cos(away) * far, ty: e.y + Math.sin(away) * far, fp: -k * 0.08, fl: 0, dur: far / (B.scatterSpeed * (0.9 + prnd() * 0.2)), alt: 1.8 + prnd() * 0.8 });
@@ -533,6 +534,7 @@ const HUNTERS13 = (() => {
           if (bi.crows >= Math.min(B.perBody, bi.want) || T - bi.settledAt < bi.delay || T < bi.returnAt) continue;
           const pd = Math.hypot(b.x - c.x, b.y - c.y);
           if (pd < B.minPlayer || (bi.lastScatter > 0 && pd < B.returnPlayer)) continue;
+          { const g = typeof SMALLLIFE !== 'undefined' && SMALLLIFE.partnerHere ? SMALLLIFE.partnerHere() : null; if (g && Math.hypot(b.x - g.x, b.y - g.y) < (bi.lastScatter > 0 ? B.returnPlayer : B.minPlayer)) continue; }   // (nor near the guest: Phase 195)
           // a take-off point out in the air, well away from both the body and the player
           let from = null;
           for (let k = 0; k < 12 && !from; k++) {
@@ -553,7 +555,11 @@ const HUNTERS13 = (() => {
     const inst = lastCam && lastCam.map === G.map ? Math.min(8, Math.hypot(c.x - lastCam.x, c.y - lastCam.y) / Math.max(dt, 1e-3)) : 0;
     lastCam = { x: c.x, y: c.y, map: G.map }; camSpeed += (inst - camSpeed) * Math.min(1, dt * 10);
     const v = Math.max(camSpeed, G.vel ? Math.hypot(G.vel.x, G.vel.y) : 0), R = clamp(B.scatterBase + B.scatterPerSpeed * v, B.scatterBase, B.scatterMax);
-    const toScatter = new Set();
+    const toScatter = new Set(), byGuest = new Map();
+    // (Phase 195) in co-op the guest's traveller frightens them too, by its own pace: the host's page moves them, and the
+    // guest sees the host's own crows (js/sync19.js); nobody joined, nothing here changes
+    const gp = typeof SMALLLIFE !== 'undefined' && SMALLLIFE.partnerHere ? SMALLLIFE.partnerHere() : null;
+    const Rg = gp ? clamp(B.scatterBase + B.scatterPerSpeed * Math.hypot(gp.vx || 0, gp.vy || 0), B.scatterBase, B.scatterMax) : 0;
     for (let i = crows.length - 1; i >= 0; i--) {
       const e = crows[i], s = e._c13;
       if (!s || s.map !== G.map) continue;
@@ -578,6 +584,7 @@ const HUNTERS13 = (() => {
         const b = s.body;
         if (!eligibleBody(b) || !daylight() || !crowsOn()) { leave(e, true); continue; }       // dusk, or the body is gone: a quiet departure
         if (dist < R) { toScatter.add(b); continue; }
+        if (gp && Math.hypot(e.x - gp.x, e.y - gp.y) < Rg) { toScatter.add(b); if (!byGuest.has(b)) byGuest.set(b, { x: gp.x, y: gp.y }); continue; }
         s.ph += dt * 5; s.t -= dt;
         if (s.st === 'peck' && s.t <= 0) { s.st = 'hop'; s.t = 0.5 + prnd() * 0.8; const a = prnd() * TAU; s.vx = Math.cos(a); s.vy = Math.sin(a); }
         else if (s.st === 'hop') {
@@ -588,7 +595,7 @@ const HUNTERS13 = (() => {
         s.lift = 0;
       }
     }
-    for (const b of toScatter) scatterBody(b);
+    for (const b of toScatter) scatterBody(b, byGuest.get(b));
   }
   function lookCrow(e) {
     const s = e._c13; if (!s) return;

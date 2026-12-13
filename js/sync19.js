@@ -63,6 +63,8 @@
 //     c    1 when the guest's copy, with this snapshot, holds the whole census (until then the guest keeps its own things)
 //     lk   the host's look for the ghost painter (when it changed);  pt  { me: PARTNER19.snapshot(), host: hostState() }
 //     wx   weather (Weather.save()) when it changed;  x  PARTNER's extension data { key: data } (SYNC19.extend)
+//     at   the host's animation clock (ANIM.T, ms) at t, with a census snapshot and about once a second (Phase 195): the
+//          guest's swaying trees, flames, lamps, bells and the moored Kestrel on her rope move as the host's do
 //   Interest: after the census, only entities within B.RANGE tiles of the guest are compared and sent; at most
 //   B.MAX_ENTS per snapshot, nearest first; the rest wait for the next one. Caps: B.SNAP_MAX bytes per snapshot.
 //
@@ -615,6 +617,7 @@ const SYNC19 = (function () {
       snap.x = x;
     }
     if (H.spdSent !== H.spdAttr) { snap.spd = H.spdAttr; H.spdSent = H.spdAttr; }
+    if (typeof ANIM === 'object' && ANIM && isNum(ANIM.T) && (full || !(q - (H.atAt || 0) < B.PT_REFRESH))) { snap.at = Math.round(ANIM.T * 1000); H.atAt = q; }
     const lk = hostLook(); if (lk) { const ls = JSON.stringify(lk); if (ls !== H.lookSent || full) { snap.lk = lk; H.lookSent = ls; } }
     const P = partner();
     if (P) {
@@ -896,7 +899,7 @@ const SYNC19 = (function () {
     C.ents.clear(); C.moving.clear();
     for (const e of m.entities) { e._sbuf = null; if (BASE.has(e)) { e._sid19 = BASE.get(e); C.ents.set(e._sid19, e); } else e._sid19 = null; }
     if (p.sig && (p.sig.n !== (m.baseCount || 0) || p.sig.w !== m.w || p.sig.h !== m.h)) { ST.mapMismatch++; console.warn('sync19: this copy of ' + p.map + ' differs from the host\'s'); }
-    C.ep = p.ep; C.whole = false; C.ring.clear(); C.applied.clear(); C.lastQ = -1; C.pending = []; C.acc = 0; C.hostBuf = [];
+    C.ep = p.ep; C.whole = false; C.at = null; C.ring.clear(); C.applied.clear(); C.lastQ = -1; C.pending = []; C.acc = 0; C.hostBuf = [];
     const feet = (m.lvls || m.smooth) ? m.groundAt(x, y) : 0;
     C.st = { x, y, vx: 0, vy: 0, feet, dir: wrapAng(p.dir) }; C.prev = { x, y }; C.err = { x: 0, y: 0 };
     if (G.player) { G.player.feet = feet; }
@@ -1121,6 +1124,7 @@ const SYNC19 = (function () {
     if (isInt(p.day) && p.day >= 0 && p.day < 1e6) G.day = p.day;
     if (p.wx && typeof Weather !== 'undefined') Weather.load(p.wx);
     if (isNum(p.spd)) C.spd = clampN(p.spd, 0, 100);
+    if (isInt(p.at) && p.at >= 0 && p.at < 1e12) C.at = { a: p.at, t: p.t };
     if (Array.isArray(p.you) && p.you.length === 6 && p.you.every(isInt)) reconcile(p.you);
     if (p.lk) { const l = hostLookOk(p.lk); if (l) C.hostLook = l; }
     if (p.pt && typeof p.pt === 'object') applyPartner(p.pt);
@@ -1294,7 +1298,7 @@ const SYNC19 = (function () {
     const s = C.stash, c = Engine.cam;
     if (why !== 'lost' && !C.leaving) send('sync.bye', {}, true);
     C.leaving = 0; C.byeSent = false;
-    C.on = false; C.stash = null; C.ents.clear(); C.moving.clear(); C.ring.clear(); C.applied.clear(); C.pending = []; C.hostBuf = [];
+    C.on = false; C.stash = null; C.at = null; C.ents.clear(); C.moving.clear(); C.ring.clear(); C.applied.clear(); C.pending = []; C.hostBuf = [];
     // PARTNER already took the guest home (its handler ran first): its isolated session is gone, nothing to put back
     let gone = false; try { gone = C.entered && typeof EXTRAS17 === 'object' && EXTRAS17.inExtra && EXTRAS17.inExtra() !== 'p19coop'; } catch (e) { gone = false; }
     if (gone) { if (why === 'left') C.quit = true; C.entered = false; C.standIn = false; C.down = false; C.partner = null; C.card = null; emit('leave', { side: 'guest', why }); return; }
@@ -1449,6 +1453,12 @@ const SYNC19 = (function () {
   if (typeof animFrame === 'function' && typeof animHasFrames === 'function') {
     ORIG.animFrame = animFrame;
     animFrame = function () {
+      // (Phase 195) the animation clock is the host's, at the moment the guest draws the host's world (B.INTERP_MS behind):
+      // animFrame adds this frame's step to it, so it is set one step short. Things drawn from it (a tree's sway, a
+      // flame's frame, the moored Kestrel on her rope) are then where the host's are, not on this page's own clock.
+      if (C.on && C.at && typeof ANIM === 'object' && ANIM) {
+        try { const tn = now(), rt = tn - (C.offset || 0) - B.INTERP_MS, step = Math.min(0.1, ANIM.last ? tn / 1000 - ANIM.last : 0.016); ANIM.T = Math.max(0, (C.at.a + (rt - C.at.t)) / 1000 - step); } catch (err) { /* cosmetic */ }
+      }
       const r = ORIG.animFrame.apply(this, arguments);
       if (C.on && G.ents) { try { for (const e of G.ents) if (e._p19wind && e.kind === 'enemy' && !e.dead && !e.hidden && !(e._strike > 0) && animHasFrames(e.sprite)) e.animSprite = e.sprite + '_a1'; } catch (err) { /* cosmetic */ } }
       return r;
