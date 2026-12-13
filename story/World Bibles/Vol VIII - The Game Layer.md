@@ -2533,6 +2533,12 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 197: the Massday grave named (13 Dec; the owner: "give the grave a name")
+
+- **Canon:** MS 1087, the sexton comes to Lyra on Rootday "about a burial on Massday". The book never says whose. No named Oakhaven death falls between Rootday and Massday (Davin Hale's has no body, MS 1951; Hob Wendle, Orla Hale and the others on Kaelen's list die later, MS 4050).
+- **[PROPOSED], ruled by the owner (13 Dec: "give the grave a name"):** the dead is **Bennet Ruddle, thatcher**. The name is new to the books and the game. Nothing is said of how he died. Reach-way markers carry no letters, so the name is in the grave's look line (with French).
+- **Also ruled (13 Dec):** the chapel's stock goes with Orrin Pale ("that is fine with me, I like that").
+
 #### Phase 194: the graveyard's other details (built 13 Dec; `story/Game Layer/Phase 194 The graveyard's other details (record).md`)
 - **Ruled:** the owner's "All six" (13 Dec) on Phase 177's open details: the recent dead, no pebbles on the famine stones, Davin Hale's empty stone, the Greening in the churchyard, the sexton at work, the mites out of the burying ground. **canon (ruled)**.
 - **Canon (book):**

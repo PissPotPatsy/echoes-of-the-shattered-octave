@@ -274,6 +274,6 @@ The first-person hands are in the pictures: turning them off moves the game off 
 
 ## Open, for the owner
 
-1. **The Massday burial's dead.** The book does not say who was buried on Massday (MS 1087). The grave has no name.
-2. **His stock out of hours.** The chapel's stock goes with him: while he is at the graves or asleep it cannot be bought. Keep, or leave the stock with someone else?
-3. **North or south-east** (Phase 177's question) is still open: MS 3612 puts the churchyard in the north of the town.
+1. **The Massday burial's dead.** Ruled 13 Dec ("give the grave a name"): **Bennet Ruddle, thatcher** [PROPOSED name], in its look line. See Phase 197 in Vol VIII.
+2. **His stock out of hours.** Ruled 13 Dec: kept ("that is fine with me, I like that"). The chapel's stock goes with him.
+3. **North or south-east:** settled. The owner ruled the south-east on 8 Dec 2026 ("graveyard south east").
