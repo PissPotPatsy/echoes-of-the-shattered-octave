@@ -320,6 +320,9 @@ const sigEnts = (page) => page.evaluate(() => JSON.stringify(G.map.entities.map(
     const ecDay = async (day, tod, flags) => pg.evaluate(([day, tod, flags]) => { for (const k of Object.keys(G.flags)) delete G.flags[k]; Object.assign(G.flags, flags || {}); G.escapeTimer = 0; G.boreHold = 0; G.day = day; G.tod = tod; G.state = 'play'; if (G.openPanel) closeModal(); loadMap('oakhaven'); G.state = 'play'; Engine.cam.x = 20; Engine.cam.y = 20; Engine.cam.dir = Math.PI / 2; SYNOD15.state.k = 0; SYNOD15.state.said = {}; window.__wx = []; }, [day, tod, flags]);
     const lastDark = () => pg.evaluate(() => { const a = window.__wx.filter(x => x[1]); return a.length ? a[a.length - 1][0] : null; });
     await ecDay(5, 0.3);
+    // (Phase 191) one sky held still through the light checks: since Phase 183 the weather follows the clock, so the rain
+    // of 07:12 and the cloud of noon would differ under the assertion (Weather.hold is the tests' tool for this)
+    await pg.evaluate(() => { Weather.hold('clear'); window.__wx = []; });
     await pg.waitForTimeout(250);
     const d0 = await lastDark();
     await pg.evaluate(() => { G.tod = SYNOD15.eclipseWindow(5).centre; G.day = 5; });
@@ -346,7 +349,7 @@ const sigEnts = (page) => page.evaluate(() => JSON.stringify(G.map.entities.map(
     await pg.waitForTimeout(400);
     const dSoft = await lastDark();
     check(dSoft !== null && Math.abs((dSoft - d0) - 0.4) < 0.02, 'under No flashes the weather light darkens by exactly the soft 0.4 at totality (' + (dSoft - d0).toFixed(3) + ')');
-    await pg.evaluate(() => { GFX.noFlash = false; SYNOD15.state.k = 0; });
+    await pg.evaluate(() => { GFX.noFlash = false; SYNOD15.state.k = 0; Weather.release(); });
     // birds
     const birds = await pg.evaluate(() => { const S = SYNOD15; let called = 0; const o = Audio_.sfx.bird; const raw = o.__p15s ? o : null; S.state.k = 1; const h0 = S.stats.hushed; try { Audio_.sfx.bird(); } catch (e) { return String(e); } const h1 = S.stats.hushed; S.state.k = 0; try { Audio_.sfx.bird(); } catch (e) { /* the audio context may be closed in the test browser */ } const h2 = S.stats.hushed; S.cfg.eclipse = false; S.state.k = 1; Audio_.sfx.bird(); const h3 = S.stats.hushed; S.cfg.eclipse = true; S.state.k = 0; return { wrapped: !!Audio_.sfx.bird.__p15s, quiet: h1 - h0, free: h2 - h1, off: h3 - h2 }; });
     check(birds.wrapped && birds.quiet === 1 && birds.free === 0 && birds.off === 0, 'the birds go quiet at totality (the call is swallowed), and call as normal otherwise and with the switch off: ' + JSON.stringify(birds));
@@ -434,7 +437,9 @@ const sigEnts = (page) => page.evaluate(() => JSON.stringify(G.map.entities.map(
     await shot(ON.page, 'eclipse-mid-oakhaven');
     check(lEc < lOff * 0.92 && liEc < liOff * 0.8, `switch on: the same noon is clearly darker at totality (sky ${Math.round(lEc)} vs ${Math.round(lOff)}, world light ${liEc.toFixed(2)} vs ${liOff.toFixed(2)})`);
     // the quest dialogue of an existing person is the same
-    const nq = async (P) => P.evaluate(() => { for (const k of Object.keys(G.flags)) delete G.flags[k]; G.day = 5; G.tod = 0.5; loadMap('oakhaven'); const a = NPCS.harrow.quest(G); return JSON.stringify([a && a.text, Object.keys(G.flags).sort()]); });
+    // (Phase 191: what his quest sets, not every flag the page's own history left: p83_drained is the hour the last surge
+    // ended, and the two pages have had different weather before this)
+    const nq = async (P) => P.evaluate(() => { for (const k of Object.keys(G.flags)) delete G.flags[k]; G.day = 5; G.tod = 0.5; loadMap('oakhaven'); const was = JSON.parse(JSON.stringify(G.flags)); const a = NPCS.harrow.quest(G); return JSON.stringify([a && a.text, Object.keys(G.flags).filter((k) => JSON.stringify(G.flags[k]) !== JSON.stringify(was[k])).sort().map((k) => [k, G.flags[k]])]); });
     check((await nq(OFF.page)) === (await nq(ON.page)), 'switch off: Harrow says and sets exactly what he did before');
     await OFF.page.close();
     // frame time
