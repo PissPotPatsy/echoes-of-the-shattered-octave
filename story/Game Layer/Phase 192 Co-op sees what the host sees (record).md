@@ -34,6 +34,7 @@ The census couldn't make up the difference. It can only carry things the guest c
 4. **A person is claimed by who they are, not by their picture of the moment.** A sitter's picture flips between two seated frames on each page's own clock, so an exact-picture match missed them. A claimed person or thing now takes the host's picture when the host's changes (region clothes, seated frames).
 5. **Things the guest built are let go, not thrown away, while the census is going over.** The census goes over in chunks cut at a size limit, nearest first, and two consecutive cuts can differ at the edge. The guest applied one with Oakhaven's far graves and then one without them, and threw its own graves away. graves177 lays its graves only when none are there, so the next census could only bring bare stand-ins. A thing the guest built itself is now hidden and released for the next claim, and swept if still unclaimed once the census is whole.
 6. **The weather's look.** The guest held the host's rain but drew a bright, still sky. The look is drawn by `Weather.tick()`, which runs inside the game's own `update` (`js/upgrades.js`), and the guest doesn't run that update. The guest now ticks the weather itself. The state is the host's (a held sky is held), and with the weather model on (every preset) the tick follows the host's clock with no dice.
+7. **A thing already where the host has it keeps its exact place.** The census sends positions in 1/32 of a tile. Overwriting the guest's Kestrel with the rounded place moved her a hair, so crash178 laid the Deep Woods' crash again from there. After main's Phase 190 (merged here), deepwoods190's classic bake of the torn earth then came out slightly different: 1,595,846 texels to the host's 1,596,535, with different relief. Now the two bakes are identical (the same cells, texels and relief, baked once on each page).
 
 ### Verified: host against guest, place by place
 
@@ -56,7 +57,7 @@ The suite now checks the tavern by count (58 for the host's 58; Phase 185 had 54
 
 ### Pictures (Cinematic, the 3D renderer on, the guest placed at the host's camera; host left, guest right)
 
-Looked at, each one: `army/P192/shots/sbs-boar-evening.jpg`, `sbs-scriptorium.jpg`, `sbs-oakhaven-rain.jpg`, `sbs-oakhaven-night.jpg`, `sbs-crash.jpg`, `sbs-tavern-noon.jpg`, `sbs-oakhaven.jpg`, `sbs-chapel.jpg`.
+Looked at, each one: `army/P192/shots/sbs-crash190-classic.jpg` (the classic view, after the merge), `sbs-boar-evening.jpg`, `sbs-scriptorium.jpg`, `sbs-oakhaven-rain.jpg`, `sbs-oakhaven-night.jpg`, `sbs-crash.jpg`, `sbs-tavern-noon.jpg`, `sbs-oakhaven.jpg`, `sbs-chapel.jpg`.
 
 - **The Boar:** the same black beams, hush-lamps, felt tables and drinkers.
 - **The scriptorium:** the same open roof, rafters, desks and books.
@@ -120,7 +121,28 @@ The fresh-page loop on the branch: **0 of 12** rounds differ (the same lags, uns
 
 Each run one at a time, through `/home/claude/one-browser.sh`, on port 4192.
 
-(filled in below as run)
+**Before the merge of main** (branch at `746d94cd`):
+
+| Suite | Result |
+|---|---|
+| `sync19` | green **5 times in a row** (60 checks each) |
+| `together19` | green (32) |
+| `net19` | green; it did not time out this time (it is another team's, and load-sensitive) |
+| `lived160` | green (30) |
+| `rooms178` | green (66) |
+| `graves177` | green (18) |
+| `dress182` | green (18) |
+| `saves167` | green (9) |
+| `order158` | green (12) |
+| `story-i18n` | green |
+| `mast123` | green |
+| the headcount loop | 0 of 12 rounds differ |
+
+**After merging main (Phase 190, `1bf28edf`) and the Kestrel fix:** `sync19` green **3 times in a row** (60 checks each), `together19` green (32), `net19` green, and the Deep Woods' classic bake identical on both pages.
+
+**After merging main again (Phase 193, `1a83fb69`):** `net19` green (54 checks), `sync19` green (60). In all, sync19 was green 9 times running across the three states of the branch.
+
+Merging main conflicted in `sw.js` (rebuilt), in `index.html`'s script versions (the highest of each kept: `net19.js?v=7`, `sync19.js?v=10`), and in Vol VIII (both phases' entries kept, newest first). `merge-pairs` and `precache` were re-run, `mast123.js` is still the last script. No new player-facing text, so no French was needed.
 
 ## What is open
 
@@ -128,4 +150,5 @@ Each run one at a time, through `/home/claude/one-browser.sh`, on port 4192.
 - **Crows and rats (`smalllife.js`) are each page's own.** They are scattered by the page's own dice, seeded by how many maps that page has entered, kept 6 tiles from that page's camera, and scaled by its graphics density. On the guest the host's critters show as plain stand-ins in the host's places, with no pecking frames and no look text. Making them match would mean carrying the host's critter seed and placement.
 - **Grass at its distance limit** (`flora.js`) is hidden by each page's own camera, which is right for each viewer.
 - **Beyond 28 tiles** the host sends new things only when the guest comes near (the interest window, by design). A whole-map count can differ for that reason alone, for example after the host's crows are scattered again on the far side of the map.
+- **I briefly stopped another team's server.** While cleaning up I stopped the server on port 4193, thinking it was my clean-main one. It was serving `worktrees/p193-diag`, and I restarted it there within about a minute.
 - **The guest runs every module's map entry, but not the game's own `update`.** That update is the world's simulation (foes, the law, quests), which is the host's. The weather's look is the one piece of it the guest now draws itself. Anything else drawn only from inside that update would still be missing; none was seen in the eight places checked.
