@@ -102,9 +102,9 @@ const want = (k) => !ONLY.length || ONLY.includes(k);
     console.log('history: six places at other hours first');
   }
   // the owner's four scenes (12 Dec): the Last Sheaf, the Synod, Oakhaven's lamplighting, Wethercombe
-  await view('sheaf', 'oakhaven', 10.8, 23.0, 27.5, -1.65, 0.03, 0, 2);                        // the Last Sheaf, day 2: bunting, the harvest table
+  await view('sheaf', 'oakhaven', 10.8, 16.0, 24.5, -0.63, 0.03, 0, 2);                        // the Last Sheaf, day 2: bunting, the harvest table
   await view('crew', 'oakhaven', 5.0, 57.2, 3.9, 0.0, 0.02, 0, 5, { p12f_q: 1 });             // the dead hour, day 5: Dunna's crew in the north field
-  await view('synod', 'chapel', 18, 6.5, 3.7, Math.PI / 2, 0.04, 0, 4, { kaelen_met: true });  // a sermon in the Chapel, day 4: the congregation from the front
+  await view('synod', 'chapel', 18, 9.4, 3.3, 2.2, 0.04, 0, 4, { kaelen_met: true });            // a sermon in the Chapel, day 4: the congregation from the front
   await view('lamps', 'oakhaven', 19.75, 52.6, 52.9, -0.93, 0.03, 0, 2);                      // the lamplighting, day 2: a lamplighter on his round
   await view('square', 'oakhaven', 19.75, 26.5, 26.5, -1.75, 0.03, 0, 2);                     // the square at the lamplighting
   await view('combe', 'p22_combe', 11, 39.6, 29.0, 0.0, 0.02, 0, 2);                          // Wethercombe (Phase 182's view)
