@@ -354,6 +354,21 @@ const TRACE = () => {
     }
     // ---- map change: the guest comes along
     {
+      // Phase 192, the co-op headcount: the guest's own modules put things down as it enters (the chimneys where its
+      // own firesmoke put them, a traveller on its own clock); what the host's census does not claim was swept every
+      // twelve frames, and a guest drawing few frames after building the world still held them when the census was
+      // acknowledged whole (410 to 405, one run in four). Here a module puts down a barrel the host does not have; at
+      // the moment the guest applies the snapshot that completes the census, nothing the host could name is left
+      // unclaimed. Recorded on the guest's 'snap' event, so the guest's frame rate plays no part.
+      await guest.page.evaluate(() => {
+        window.__whole = null;
+        SYNC19.on('map', (e) => { if (e.map === 'tavern' && !window.__planted) { window.__planted = { kind: 'deco', sprite: 'p_barrel', x: 1.5, y: 10.5, scale: 0.6, transient: true }; G.map.entities.push(window.__planted); } });
+        SYNC19.on('snap', (q) => {
+          if (window.__whole || G.mapId !== 'tavern' || !window.__planted || !SYNC19._internal.C.whole) return;
+          const left = G.map.entities.filter((e) => e && e._sid19 == null && !e._fx19 && typeof e.sprite === 'string' && Engine.sprites[e.sprite]);
+          window.__whole = { q, unclaimed: left.map((e) => e.kind + ' ' + e.sprite + ' ' + e.x.toFixed(1) + ',' + e.y.toFixed(1)), planted: G.map.entities.includes(window.__planted) };
+        });
+      });
       await host.page.evaluate(() => { transfer({ map: 'tavern', useSpawn: true }); G.state = 'play'; });
       await guest.page.waitForFunction(() => G.mapId === 'tavern', null, { timeout: 5000 });
       await guest.page.waitForTimeout(400);
@@ -363,7 +378,29 @@ const TRACE = () => {
       const hp = await host.page.evaluate(() => [Engine.cam.x, Engine.cam.y]);
       const gp = await guest.page.evaluate(() => [Engine.cam.x, Engine.cam.y, G.ents.length]);
       const hn = await host.page.evaluate(() => G.ents.length);
+      const whole = await guest.page.evaluate(() => window.__whole);
+      ok(!!whole && whole.unclaimed.length === 0 && !whole.planted, 'when the census is whole on the guest, nothing the host could name is left unclaimed there (' + JSON.stringify(whole) + ')');
       ok(Math.hypot(hp[0] - gp[0], hp[1] - gp[1]) < 2 && gp[2] === hn, 'the guest follows the host into the tavern and lands beside them (' + Math.hypot(hp[0] - gp[0], hp[1] - gp[1]).toFixed(2) + ' tiles; ' + gp[2] + ' entities for the host\'s ' + hn + ')');
+      // Phase 192, the owner's ruling of 12 Dec ("in co op the other player should see exactly what the first player
+      // sees"): the guest enters through the same map entry as the host, so its rooms are dressed as the host's are
+      {
+        const dressed = (p) => p.evaluate(() => { const L = G.map._l160; return L ? { pieces: L.pieces.length, things: L.things.length, seats: L.seats.length, stat: L.stat.length } : null; });
+        const hl = await dressed(host.page), gl = await dressed(guest.page);
+        ok(!!hl && JSON.stringify(hl) === JSON.stringify(gl), 'the guest\'s tavern is lived in as the host\'s is (host ' + JSON.stringify(hl) + ', guest ' + JSON.stringify(gl) + ')');
+      }
+      // Phase 192: one of the guest's own things that stands for one of the host's, taken away by a module of the guest's
+      // page (smalllife clears its crows when the look changes, lived160 undresses a room): the host's thing is shown again.
+      // The host sends a row again only when it changes, so without this it was gone from the guest for good
+      {
+        const took = await guest.page.evaluate(() => {
+          const e = G.map.entities.find((x) => x._sid19 >= 100000 && !x._mirror19 && x.transient && typeof x.sprite === 'string' && Engine.sprites[x.sprite] && !x.hidden);
+          if (!e) return null; G.map.entities.splice(G.map.entities.indexOf(e), 1); return { sid: e._sid19, what: e.kind + ' ' + (e.id || e.sprite) };
+        });
+        await guest.page.waitForFunction((t) => !t || G.map.entities.some((x) => x._sid19 === t.sid), took, { timeout: 5000 }).catch(() => { });
+        const hostHas = await host.page.evaluate((t) => !!t && G.map.entities.some((x) => SYNC19._internal.H.sid.get(x) === t.sid), took);
+        const back = await guest.page.evaluate((t) => !!t && G.map.entities.some((x) => x._sid19 === t.sid), took);
+        ok(!!took && back === hostHas, 'a thing of the host\'s that the guest showed by one of its own comes back when a module takes that one away (' + JSON.stringify(took) + ', host has it: ' + hostHas + ', shown again: ' + back + ')');
+      }
       await host.page.evaluate(() => { loadMap('oakhaven', { x: 23.5, y: 6.5, dir: Math.PI / 2 }); G.state = 'play'; });
       await guest.page.waitForFunction(() => G.mapId === 'oakhaven', null, { timeout: 5000 });
       ok(true, 'and back out into Oakhaven');
@@ -470,9 +507,11 @@ const TRACE = () => {
         D('sync.in', { k: [0, 0], i: [] });   // a guest-only type from the host: NET drops it
       }, gq);
       await guest.page.waitForTimeout(800);
-      const gh = await guest.page.evaluate((gq) => ({ n0: gq.n0, n1: G.ents.length, imgs: document.querySelectorAll('#msgs img').length, pwned: window.__pwned, proto: ({}).polluted, okFlag: G.flags.ok_flag, objFlag: 'obj' in G.flags, badKey: '<b>' in G.flags, rej: SYNC19.stats().rejected, map: G.mapId, msgs: document.getElementById('msgs').textContent, x: 'x' in G.flags }), gq);
+      const gh = await guest.page.evaluate((gq) => ({ n0: gq.n0, n1: G.ents.length, hostile: G.ents.filter((e) => e._sid19 === 9999500 || e._sid19 === 9999501 || /[<>]/.test(String(e.sprite || ''))).length, imgs: document.querySelectorAll('#msgs img').length, pwned: window.__pwned, proto: ({}).polluted, okFlag: G.flags.ok_flag, objFlag: 'obj' in G.flags, badKey: '<b>' in G.flags, rej: SYNC19.stats().rejected, map: G.mapId, msgs: document.getElementById('msgs').textContent, x: 'x' in G.flags }), gq);
       console.log('  hostile to guest:', JSON.stringify(gh.rej));
-      ok(gh.n1 === gh.n0 && gh.rej['ent-kind'] >= 1 && gh.rej['snap-ent'] >= 1, 'the guest refuses entities it cannot name from its own catalogue');
+      // (Phase 192: the guest's own world lives now, its crows scattered again after the change of look above, so its count
+      // may settle in this time; what matters is that none of the hostile rows became a thing)
+      ok(gh.hostile === 0 && gh.rej['ent-kind'] >= 1 && gh.rej['snap-ent'] >= 1, 'the guest refuses entities it cannot name from its own catalogue (' + gh.n0 + ' entities before, ' + gh.n1 + ' after, none of the hostile ones)');
       ok(gh.imgs === 0 && gh.pwned === undefined && gh.proto === undefined && /Hello/.test(gh.msgs) && !/</.test(gh.msgs), 'markup from the network is shown as plain text, never HTML; no prototype pollution');
       ok(gh.okFlag === true && !gh.objFlag && !gh.badKey, 'only plain world flags with plain names are taken');
       ok(gh.map === hostMap && gh.rej['map-shape'] >= 1 && gh.rej['map-unknown'] >= 1 && gh.rej['snap-shape'] >= 1, 'bogus map changes and snapshots are refused');
@@ -579,3 +618,4 @@ const TRACE = () => {
   } finally { await browser.close(); }
 })();
 const SYNC_B_SNAP_MAX = 16000;
+
