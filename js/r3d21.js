@@ -1848,6 +1848,44 @@ void main() {
       return heightMap ? heightMap[i] : 0;
     };
     let found = -1;
+    // (Phase 190) the fine relief (map.fine, js/engine.js; js/deepwoods190.js bakes the Kestrel's crash into it): the CPU walk draws
+    // its cells as many short pieces, and picking and the screen test follow what the CPU frame would hold. Kept in step with
+    // engine.js (fzAt, fmarch, the seams, the blocks and the door under a fine top); test/r3d21.test.js's relief-depth check guards it.
+    if (typeof DEEPWOODS190 !== 'undefined' && DEEPWOODS190.sync) { try { DEEPWOODS190.sync(m); } catch (e) { /* the coarse walk */ } }
+    const fine = m.fine && m.fine.mask ? m.fine : null, fMask = fine ? fine.mask : null, fZ = fine ? fine.z : null, FR = fine ? fine.R : 1, FR1 = FR + 1;
+    const fSq = Math.sqrt(h / 150), fLod0 = 2.2 * fSq, fLod1 = 4.4 * fSq, fLod2 = 8.8 * fSq;
+    const fzAt = (ci, cx, cy, px, py) => {
+      const z = fZ[ci];
+      let lx = (px - cx) * FR, ly = (py - cy) * FR;
+      lx = lx < 0 ? 0 : lx > FR ? FR : lx; ly = ly < 0 ? 0 : ly > FR ? FR : ly;
+      let i = lx | 0, j = ly | 0; if (i >= FR) i = FR - 1; if (j >= FR) j = FR - 1;
+      const fx = lx - i, fy = ly - j, o = j * FR1 + i;
+      return (z[o] * (1 - fx) + z[o + 1] * fx) * (1 - fy) + (z[o + FR1] * (1 - fx) + z[o + FR1 + 1] * fx) * fy;
+    };
+    let fzOut = 0;
+    const fmarch = (rdx, rdy, tIn, tOut, cx, cy, ci, clip, zIn) => {
+      const n = tIn < fLod0 ? FR : tIn < fLod1 ? (FR >> 1 || 1) : tIn < fLod2 ? (FR >> 2 || 1) : 1;
+      const ox = (CX - cx) * n, oy = (CY - cy) * n, dX = rdx * n, dY = rdy * n;
+      let i = Math.floor(ox + dX * tIn), j = Math.floor(oy + dY * tIn);
+      if (i < 0) i = 0; else if (i >= n) i = n - 1; if (j < 0) j = 0; else if (j >= n) j = n - 1;
+      const si = dX > 0 ? 1 : -1, sj = dY > 0 ? 1 : -1;
+      const ddX = dX !== 0 ? Math.abs(1 / dX) : 1e30, ddY = dY !== 0 ? Math.abs(1 / dY) : 1e30;
+      let tX = dX > 0 ? (i + 1 - ox) / dX : dX < 0 ? (i - ox) / dX : 1e30;
+      let tY = dY > 0 ? (j + 1 - oy) / dY : dY < 0 ? (j - oy) / dY : 1e30;
+      let t = tIn, z0 = zIn != null ? zIn : fzAt(ci, cx, cy, CX + t * rdx, CY + t * rdy), z1 = z0;
+      for (let k = 0; k < 4 * n + 4; k++) {
+        let tb = tX < tY ? tX : tY; if (tb > tOut || n === 1) tb = tOut; if (tb < t) tb = t;
+        z1 = fzAt(ci, cx, cy, CX + tb * rdx, CY + tb * rdy);
+        if (tb > t) clip = surf(t, z0, tb, z1, clip);
+        if (tb >= tOut || clip <= 0 || found >= 0) break;
+        if (tX < tY) { tX += ddX; i += si; } else { tY += ddY; j += sj; }
+        if (i < 0 || j < 0 || i >= n || j >= n) break;
+        t = tb; z0 = z1;
+      }
+      fzOut = tOut > t ? fzAt(ci, cx, cy, CX + tOut * rdx, CY + tOut * rdy) : z1;
+      return clip;
+    };
+    let capFine = -1, fSeam = null;
     const surf = (t0, z0, t1, z1, clip) => {
       if (t0 < 0.03) t0 = 0.03;
       if (t1 <= t0) return clip;
@@ -1885,10 +1923,12 @@ void main() {
     for (let iter = 0; iter < maxIter && found < 0; iter++) {
       const tOut = sdx < sdy ? sdx : sdy;
       let zOut;
-      if (capZ !== null) { zOut = capZ; if (capZ < CZ) clip = surf(tIn, capZ, tOut, capZ, clip); }
+      if (capFine >= 0) { clip = fmarch(rdx, rdy, tIn, tOut, cx, cy, capFine, clip, null); zOut = fzOut; }
+      else if (capZ !== null) { zOut = capZ; if (capZ < CZ) clip = surf(tIn, capZ, tOut, capZ, clip); }
       else {
         const ci = cy * mw + cx;
-        if (smooth && smooth[ci]) {
+        if (fMask && fMask[ci] === 1) { clip = fmarch(rdx, rdy, tIn, tOut, cx, cy, ci, clip, fSeam); zOut = fzOut; }
+        else if (smooth && smooth[ci]) {
           const tm = (tIn + tOut) * 0.5;
           const z0 = gAt(CX + tIn * rdx, CY + tIn * rdy, cx, cy), zm = gAt(CX + tm * rdx, CY + tm * rdy, cx, cy);
           zOut = gAt(CX + tOut * rdx, CY + tOut * rdy, cx, cy);
@@ -1901,8 +1941,9 @@ void main() {
       if (cx < 0 || cy < 0 || cx >= mw || cy >= mh) break;
       tIn = tOut;
       const ci = cy * mw + cx, c = grid[ci];
-      const base = (smooth && smooth[ci]) ? gAt(CX + tIn * rdx, CY + tIn * rdy, cx, cy) : (heightMap ? heightMap[ci] : 0);
-      capZ = null;
+      const fk = fMask ? fMask[ci] : 0;
+      const base = fk === 1 ? fzAt(ci, cx, cy, CX + tIn * rdx, CY + tIn * rdy) : (smooth && smooth[ci]) ? gAt(CX + tIn * rdx, CY + tIn * rdy, cx, cy) : (heightMap ? heightMap[ci] : 0);
+      capZ = null; capFine = -1; fSeam = null;
       if (c && c.door) {
         const d = doors[ci]; const openAmt = d ? d.open : 0;
         if (openAmt < 0.98) {
@@ -1917,6 +1958,7 @@ void main() {
             clip = riser(tD, base, base + 1, clip);
             if (wallTop0v > base + 1) clip = riser(tD, base + 1, wallTop0v, clip);
             capZ = Math.max(base + 1, wallTop0v); tIn = tD;
+            if (fk === 3) { const fz = fzAt(ci, cx, cy, CX + tD * rdx, CY + tD * rdy); if (fz > capZ + 0.02) clip = riser(tD, capZ, fz, clip); if (fz > capZ) capZ = fz; capFine = ci; }
             continue;
           }
         }
@@ -1924,11 +1966,13 @@ void main() {
         continue;
       }
       if (c) {
-        const top = c.top != null ? c.top : Math.max(base + 1, wallTop0v);
+        let top = c.top != null ? c.top : Math.max(base + 1, wallTop0v);
+        if (fk === 2) { const fz = fzAt(ci, cx, cy, CX + tIn * rdx, CY + tIn * rdy); if (fz > top) top = fz; capFine = ci; }
         clip = riser(tIn, zOut, top, clip);
         capZ = top;
         continue;
       }
+      if (fk === 1 && base <= zOut + 0.02 && base >= zOut - 0.02) fSeam = zOut;
       if (base > zOut + 0.02) clip = riser(tIn, zOut, base, clip);
     }
     if (found >= 0) return found;
