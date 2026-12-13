@@ -460,7 +460,8 @@ const HUNTERS13 = (() => {
   function daylight() { try { return typeof SMALLLIFE !== 'undefined' && SMALLLIFE.crowsAwake ? !!SMALLLIFE.crowsAwake() : (G.tod > 0.27 && G.tod < 0.76); } catch (e) { return false; } }
   const crowsHere = () => crows.filter(c => c._c13 && c._c13.map === G.map);
   function makeCrow(x, y, body, fromX, fromY) {
-    const e = { kind: 'deco', sprite: 'crow_stand', x: fromX, y: fromY, scale: 0.36, solid: false, radius: 0.1, nopick: true, transient: true, _decor: true, label: 'A crow',
+    const k = (typeof SMALLLIFE !== 'undefined' && SMALLLIFE.KINDS && SMALLLIFE.KINDS.crow_stand) || { scale: 0.36, label: 'A crow' };   // (a crow, as js/smalllife.js makes one)
+    const e = { kind: 'deco', sprite: 'crow_stand', x: fromX, y: fromY, scale: k.scale, solid: false, radius: 0.1, nopick: true, transient: true, _decor: true, label: k.label,
       animSprite: 'crow_fly1', animFlip: false,
       _c13: { map: G.map, st: 'in', body, x0: fromX, y0: fromY, tx: x, ty: y, fp: 0, fl: 0, dur: 1, alt: 1.4 + prnd() * 0.7, lift: 0, ph: prnd() * 6, t: 1 + prnd() * 2, flip: false, vx: 0, vy: 0 } };
     const s = e._c13, d = Math.hypot(x - fromX, y - fromY); s.dur = Math.max(1.2, d / BAL.crows.speed);
@@ -519,6 +520,10 @@ const HUNTERS13 = (() => {
   function tickCrows(dt) {
     const B = BAL.crows, c = Engine.cam;
     if (!hasG()) return;
+    // (Phase 195) in co-op the guest's traveller counts as well (SYNC19.guestHere: its place and pace on this map): the
+    // crows do not come to a body near it, and its approach scatters them. Nobody joined: null, and nothing here changes.
+    const gp = typeof SYNC19 !== 'undefined' && SYNC19.guestHere ? SYNC19.guestHere() : null;
+    const scatterR = (v) => clamp(B.scatterBase + B.scatterPerSpeed * v, B.scatterBase, B.scatterMax);   // how near, at this speed
     const on = crowsOn() && G.map.outdoor && daylight();
     // arrivals: look at the settled bodies twice a second
     crowCheck -= dt;
@@ -534,7 +539,7 @@ const HUNTERS13 = (() => {
           if (bi.crows >= Math.min(B.perBody, bi.want) || T - bi.settledAt < bi.delay || T < bi.returnAt) continue;
           const pd = Math.hypot(b.x - c.x, b.y - c.y);
           if (pd < B.minPlayer || (bi.lastScatter > 0 && pd < B.returnPlayer)) continue;
-          { const g = typeof SMALLLIFE !== 'undefined' && SMALLLIFE.partnerHere ? SMALLLIFE.partnerHere() : null; if (g && Math.hypot(b.x - g.x, b.y - g.y) < (bi.lastScatter > 0 ? B.returnPlayer : B.minPlayer)) continue; }   // (nor near the guest: Phase 195)
+          if (gp && Math.hypot(b.x - gp.x, b.y - gp.y) < (bi.lastScatter > 0 ? B.returnPlayer : B.minPlayer)) continue;   // (nor near the guest)
           // a take-off point out in the air, well away from both the body and the player
           let from = null;
           for (let k = 0; k < 12 && !from; k++) {
@@ -554,12 +559,9 @@ const HUNTERS13 = (() => {
     // your speed: the eased velocity the game keeps, or what the camera actually covered (whichever says more)
     const inst = lastCam && lastCam.map === G.map ? Math.min(8, Math.hypot(c.x - lastCam.x, c.y - lastCam.y) / Math.max(dt, 1e-3)) : 0;
     lastCam = { x: c.x, y: c.y, map: G.map }; camSpeed += (inst - camSpeed) * Math.min(1, dt * 10);
-    const v = Math.max(camSpeed, G.vel ? Math.hypot(G.vel.x, G.vel.y) : 0), R = clamp(B.scatterBase + B.scatterPerSpeed * v, B.scatterBase, B.scatterMax);
+    const v = Math.max(camSpeed, G.vel ? Math.hypot(G.vel.x, G.vel.y) : 0), R = scatterR(v);
     const toScatter = new Set(), byGuest = new Map();
-    // (Phase 195) in co-op the guest's traveller frightens them too, by its own pace: the host's page moves them, and the
-    // guest sees the host's own crows (js/sync19.js); nobody joined, nothing here changes
-    const gp = typeof SMALLLIFE !== 'undefined' && SMALLLIFE.partnerHere ? SMALLLIFE.partnerHere() : null;
-    const Rg = gp ? clamp(B.scatterBase + B.scatterPerSpeed * Math.hypot(gp.vx || 0, gp.vy || 0), B.scatterBase, B.scatterMax) : 0;
+    const Rg = gp ? scatterR(gp.v) : 0;   // the guest frightens them too, by its own speed (Phase 195)
     for (let i = crows.length - 1; i >= 0; i--) {
       const e = crows[i], s = e._c13;
       if (!s || s.map !== G.map) continue;

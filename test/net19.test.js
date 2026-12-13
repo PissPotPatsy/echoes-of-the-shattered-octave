@@ -304,6 +304,38 @@ const until = (page, fn, arg, ms) => page.waitForFunction(fn, arg, { timeout: ms
       await C.page.close();
     }
 
+    // ================================================================= 3c. (Phase 195) a page of another version says so, on both sides
+    // The creatures' look made sync19's snapshots a new format (protocol 2), so a page of the old version must be turned
+    // away at the door with the panel's own words ("That game is a different version. Both of you reload the page."), not
+    // left knocking. The frame byte stays 1 so that the two versions can still read each other's refusal.
+    {
+      const C = await open(desk); allErrors.push(C.errors);
+      const ver = await C.page.evaluate(async () => {
+        const F = NET19._pure.encodeFrame, D = NET19._pure.decodeFrame, tick = () => new Promise((r) => setTimeout(r, 40));
+        const link = () => { const l = { open: true, sent: [], onmessage: null, onclose: null, send(s) { l.sent.push(s); return true; }, close() { l.open = false; if (l.onclose) l.onclose(); } }; return l; };
+        const o = { proto: NET19.PROTO, frame: F('a.b', 1, null).charCodeAt(0) };
+        // the host: an old guest knocks
+        let onLink = null; const hostT = { name: 'fake', listen(code, fn) { onLink = fn; return Promise.resolve({ code }); }, connect() { return Promise.reject(new Error('host only')); }, close() {} };
+        const refused = []; NET19.on('net:refused', (p) => refused.push(p && p.why));
+        await NET19.host({ transport: hostT, name: 'Host' });
+        const L = link(); onLink(L); await tick();
+        L.onmessage(F('net.hello', 0, { v: 1, name: 'Old guest', token: null }), true); await tick();
+        const back = L.sent.map((x) => D(x)).find((f) => f.type === 'net.full');
+        o.host = { reply: back && back.payload, refused, msgs: document.getElementById('msgs').textContent };
+        NET19.leave(); await tick();
+        // the guest: an old host turns it away
+        const gL = link(); const guestT = { name: 'fake', listen() { return Promise.reject(new Error('guest only')); }, connect() { setTimeout(() => { const h = gL.sent.map((x) => D(x)).find((f) => f.type === 'net.hello'); o.guestHello = h && h.payload.v; gL.onmessage(F('net.full', 0, { why: 'version' }), true); }, 60); return Promise.resolve(gL); }, close() {} };
+        const g = NET19.create();
+        try { await g.join('KRT4MW', { transport: guestT, name: 'Guest' }); o.guest = 'joined'; } catch (e) { o.guest = { code: e.code, msg: e.message }; }
+        return o;
+      });
+      console.log('  versions:', JSON.stringify(ver));
+      ok(ver.proto === 2 && ver.frame === 1, 'the co-op version is 2 (the creatures\' look), the frame byte still 1');
+      ok(ver.host.reply && ver.host.reply.why === 'version' && ver.host.refused.includes('version') && /different version/.test(ver.host.msgs), 'an old guest knocking at the host: turned away as another version, and the host is told so (' + JSON.stringify(ver.host) + ')');
+      ok(ver.guestHello === 2 && ver.guest && ver.guest.code === 'version', 'a guest turned away by a host of another version is told so (' + JSON.stringify(ver.guest) + ')');
+      await C.page.close();
+    }
+
     // ================================================================= 4. PeerJS path: desktop host + phone guest through the local stub
     broker = await startBroker(BPORT);
     const peerLoadedBefore = await A.page.evaluate(() => typeof window.Peer === 'function' || !!document.querySelector('script[src*="peerjs"]'));

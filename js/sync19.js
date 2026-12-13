@@ -128,7 +128,8 @@
 const SYNC19 = (function () {
   // ---------------------------------------------------------------- the numbers (all of them)
   const B = {
-    V: 2,                 // protocol version (sync.hello / sync.welcome); 2 since Phase 195 (the creatures' tenth field)
+    V: 2,                 // protocol version (sync.hello / sync.welcome); 2 since Phase 195 (the creatures' tenth field), with
+                          // NET19.PROTO 2, which turns a page of another version away at the door with words on both sides
     STEP: 1 / 30,         // one guest input = one 1/30 s step of movement, on both sides
     SNAP_MS: 1000 / 15,   // a snapshot every 66.7 ms
     RANGE: 28,            // tiles: entities further from the guest than this are not compared (after the census)
@@ -913,9 +914,11 @@ const SYNC19 = (function () {
     if (follow(p)) say(TX.follow, '', 2500);
   }
   function makeMirror(kind, name, look) {
-    // (Phase 195) a crow or a rat of the host's: made as the host made it (js/smalllife.js), never as a bare stand-in
-    const S = SL(), crit = kind === 2 && !!S && !!S.mirror(name);
-    if (look != null || crit) return look != null && crit ? S.mirror(name) : null;
+    // (Phase 195) a crow or a rat of the host's: made as the host made it (js/smalllife.js), never as a bare stand-in. A
+    // row with a look must be one; a creature's picture without a look is refused.
+    const S = SL(), critter = kind === 2 && S ? S.mirror(name) : null;
+    if (look != null) return critter;
+    if (critter) return null;
     if (kind === 0 && okName(name) && own(ENEMIES, name)) {
       const d = ENEMIES[name];
       return { kind: 'enemy', type: name, def: d, hp: d.hp, hpMax: d.hp, sprite: d.sprite, scale: d.scale || 1, yOff: d.yOff || 0, state: 'idle', solid: true, radius: 0.35, cool: 0, stun: 0, _h: true, transient: true };
@@ -998,16 +1001,17 @@ const SYNC19 = (function () {
   // together and are drawn B.INTERP_MS behind, as everything else of the host's is, so it flies and lands where the host's
   // does and vanishes where the host's does. A jump (a crow coming back out of sight somewhere else) is a jump, not a slide.
   function applyCritter(e, t, x, y, ts, census) {
-    const code = t[9], hid = (t[3] & 2) ? 1 : 0;
+    const S = SL(); if (!S) return;
+    const [fr, lift] = S.unwire(t[9]), hid = (t[3] & 2) ? 1 : 0;   // its frame (a step) and its height (drawn between)
     e.dead = !!(t[3] & 1); e.solid = !!(t[3] & 4); e.flash = !!(t[3] & 8);
     const buf = e._sbuf, last = buf && buf.length ? buf[buf.length - 1] : null;
     if (census || !last) {
       e._sbuf = []; e.x = x; e.y = y; e.hidden = !!hid;
-      const S = SL(); if (S) S.show(e, code, 0, 0, 0);
+      S.show(e, fr, lift, 0, 0, 0);   // (the first look at it: no caw for a crow already in the air)
     } else if (last.hid !== hid || Math.hypot(last.x - x, last.y - y) > B.SNAP_DIST) {
-      sample(e._sbuf, ts - 1, { x: last.x, y: last.y, fr: last.fr, hid: last.hid });
+      sample(e._sbuf, ts - 1, { x: last.x, y: last.y, fr: last.fr, lift: last.lift, hid: last.hid });
     }
-    sample(e._sbuf, ts, { x, y, fr: code, hid }); C.moving.add(e);
+    sample(e._sbuf, ts, { x, y, fr, lift, hid }); C.moving.add(e);
   }
   // a local, unclaimed entity that is the same thing in the same place as the host's (props and banners placed by
   // presentation modules from the same seeds on both sides)
@@ -1263,7 +1267,7 @@ const SYNC19 = (function () {
       if (!e._sbuf || !e._sbuf.length) { C.moving.delete(e); continue; }
       if (lerpAt(e._sbuf, rt, tmp)) {
         const ox = e.x, oy = e.y; e.x = tmp.x; e.y = tmp.y;
-        if (e._slm && S && isInt(tmp.fr)) { e.hidden = !!tmp.hid; S.show(e, tmp.fr, e.x - ox, e.y - oy, dt); }   // the host's creature's frame, B.INTERP_MS behind (Phase 195)
+        if (e._slm && S && isInt(tmp.fr)) { e.hidden = !!tmp.hid; S.show(e, tmp.fr, tmp.lift, e.x - ox, e.y - oy, dt); }   // the host's creature's frame and height, B.INTERP_MS behind (Phase 195)
       }
       if (e._sbuf.length && rt > e._sbuf[e._sbuf.length - 1].t + 500) C.moving.delete(e);
     }
@@ -1605,6 +1609,13 @@ const SYNC19 = (function () {
     B, TX, SWINGS,
     isHost: () => !!H.gs, isGuest: () => C.on, active: () => !!H.gs || C.on,
     guestState: publicGuest,
+    // (Phase 195) the guest's traveller on the host's present map, with its pace, for the creatures that take fright at it
+    // (js/smalllife.js, js/hunters13.js): null with nobody joined, on the guest's own page, or when it is elsewhere
+    guestHere() {
+      const g = H.gs; if (!g || g.map !== G.mapId || !isNum(g.x) || !isNum(g.y)) return null;
+      const v = Math.hypot(g.vx, g.vy);
+      return { x: g.x, y: g.y, vx: g.vx, vy: g.vy, v, moving: v > 0.4, run: !!g.run && v > 0.4 };
+    },
     onGuestAction(fn) { if (typeof fn === 'function') H.actFns.push(fn); },
     setGuestSpeed(v) { if (isNum(v)) H.spdAttr = clampN(v, 0, 100); },
     placeGuest(x, y, dir) {
