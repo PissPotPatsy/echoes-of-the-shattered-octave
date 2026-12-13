@@ -580,8 +580,11 @@ const TRACE = () => {
       ok(hs.snapMax <= SYNC_B_SNAP_MAX && hs.snapEntsMax <= 64, `snapshots bounded (largest ${hs.snapMax} B, at most ${hs.snapEntsMax} entities after the census)`);
       ok(gs.outRate < 8000, `the guest's uplink is small (${gs.outRate} B/s)`);
       ok(hs.msPerSec < 120 && gs.msPerSec < 120, `CPU: host ${hs.msPerSec} ms/s, guest ${gs.msPerSec} ms/s`);
+      // every foe the host has in the scene, chasing or not (since Phase 194 a swarm of mites wanders the clearing, idle
+      // and out of the fight at the scene's edge: the guest must see it too)
       const ge = await guest.page.evaluate(() => G.ents.filter((e) => e.kind === 'enemy' && !e.dead && !e.hidden).length);
-      ok(ge === chasing, 'the guest sees every enemy of the scene (' + ge + ')');
+      const he = await host.page.evaluate(() => G.ents.filter((e) => e.kind === 'enemy' && !e.dead && !e.hidden).length);
+      ok(ge === he && he >= chasing, 'the guest sees every enemy of the scene (' + ge + ' of the host\'s ' + he + ', ' + chasing + ' chasing)');
       await host.page.evaluate(() => { for (const e of G.ents) if (e.kind === 'enemy') { e.dead = true; e.hidden = true; e.solid = false; } });
     }
     // ---- screenshots: host and guest side by side, Medium and Cinematic
