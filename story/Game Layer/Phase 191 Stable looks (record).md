@@ -1,6 +1,6 @@
 # Phase 191: stable looks (record)
 
-12 December 2026. Branch `p191-dresskey`, **held for the owner's look** (not merged).
+12 December 2026. Branch `p191-dresskey`. **Approved by the owner on 13 Dec 2026 ("Ship as shown") and merged.**
 
 **The owner (12 Dec), accepting the proposal:** give each person a stable identity for their look, so a person's clothes never depend on list order, spawn place or clock. "Show me what you have in mind for the festival and synod scenes."
 
@@ -140,10 +140,9 @@ What they show:
 
 The pictures were taken with `tools/dev/shots191.js` (kept: `PREFIX=before|after|load2`; `load2` visits the six places first).
 
-## 5b. What the owner decides
+## 5b. The owner's ruling
 
-- **Whether these looks ship.** The anonymous 98 change clothes; everyone with a name of their own keeps theirs.
-- If any re-dressed person should keep their Phase 182 look, name them and they go into `DRESS182.KEPT`.
+- **13 Dec 2026: "Ship as shown."** The anonymous 98 change clothes; everyone with a name of their own keeps theirs. No one was added to `DRESS182.KEPT`.
 
 ## 6. Open
 
