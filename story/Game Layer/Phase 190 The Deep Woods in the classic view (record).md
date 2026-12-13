@@ -66,7 +66,26 @@ Without slowdown the test measures +3.1 to +5.4 ms a Cinematic frame (two runs) 
 
 New: `test/deepwoods190.test.js` (10 checks): no random numbers, no clock, nothing saved; loaded once in order; the first visit's eye and feet on the torn ground and the first frame equal to every later one; the switch on and off, live and before entering; present (open ground cells, the House's cells and its door, over a million texels, the frame along the furrow places 15%+ of its ground pixels where the coarse heights did not, the roof drawn above the horizon from the south); aligned with the 3D mesh (grid heights equal the mesh's upper envelope computed triangle by triangle, and 93%+ of classic ground pixels on fine cells lie on that envelope within 5 cm + 1%); deterministic (laid again, baked again: the same to the bit; no random number drawn); as before (the engine before this phase, at 1x and 2x: every walk pixel's depth and colour identical with the earth off in the Deep Woods, and with it on elsewhere); the cost within budget.
 
-Run one at a time, each holding the machine's browser lock: RESULTS
+Run one at a time, each holding the machine's browser lock (`/home/claude/one-browser.sh`), on the branch as committed:
+
+| suite | result |
+|---|---|
+| `deepwoods190` | 10 passed, 0 failed |
+| `far14` | 14 passed, 0 failed (red since #80) |
+| `crash178` | 46 passed |
+| `rooms178` | 66 passed |
+| `r3d21` | 24 passed (picking 640 of 640 identical; relief depth 28,168 samples, 0 mismatched) |
+| `relief`, `terrain` | green |
+| `horizon20` | 9 passed |
+| `light21` | 21 passed |
+| `gpu18` | 20 passed |
+| `order158` | 12 passed |
+| `story-i18n` | 17 passed |
+| `mast123` | 66 of 67 on the first run (a hound count at the rim's mast in Oakhaven, after the Greening); 67 of 67 run again on the branch, and 67 of 67 on a clean main: a flake, nothing of this phase's reaches it |
+| `presets` | 7 passed |
+| `sharp107` | 6 passed |
+
+`node tools/pwa/precache.js` was run after the `?v=` bumps (engine.js 43, r3d21.js 16, crash178.js 3, deepwoods190.js 6); `js/mast123.js` is still the last script.
 
 ## What is open
 
