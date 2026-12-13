@@ -154,9 +154,9 @@ The swarm that wandered the burying ground, from `js/maps.js` at (62.5, 57.5), n
 - **The pale thing** is 175 vertices, rewritten with `R3D.meshUpdate` at most 24 times a second, and only in the Greening, in Oakhaven, within 16 cells of it.
 - **The sexton, his barrow and the throw** are three entities whose places are set each frame while he is there; they are made and taken away four times a second, not every frame, and nothing at all runs while the game is paused or outside his shifts. They are found once on entering, not by searching Oakhaven's 400-odd things every frame. His round is worked out once per shift and kept.
 - **Measured on this machine** (2 cores, no graphics card; `army/P194/q4.js`):
-  - building the pieces into the mesh takes 1.7 ms on Massday (1,702 vertices) and 3.5 ms at the Greening (10,404 vertices), once per rebuild;
+  - building the pieces into the mesh takes 2.7 ms on Massday (3,160 vertices, with the path's drifts) and 4.5 ms at the Greening (8,978 vertices), once per rebuild;
   - the pale thing's shape takes 13 µs to work out each time it moves;
-  - the game's whole update, 2,000 frames with the sexton salting, took 0.551 ms a frame with the module on and 0.533 ms with it off. That is 0.02 ms, within the noise; a first warm-up pass read 0.707 ms.
+  - the game's whole update, 2,000 frames with the sexton salting, took 0.588 ms a frame with the module on and 0.609 ms with it off: no cost that can be told from the noise (a first warm-up pass read 0.819 ms).
 
 ## The review's fixes (13 Dec, second round)
 
@@ -223,7 +223,9 @@ Other suites, each run alone through `one-browser.sh` (port 4194, checked as thi
 | lived160 | 30/30 |
 | mast123 | pass (after the fix below) |
 | sync19 | 60 checks pass (after the fix below) |
-| creatures | see the second round below |
+| creatures | pass |
+
+**After the review's fixes, each run again alone:** graves194 31/31, graves177 18/18, famine168 9/9, order158 12/12, r2canon27 (chapel27's suite) pass, heist16 pass, owntopics96 pass, life60 pass, lived160 30/30, saves167 9/9, sync19 60 checks, painted20, surfaces, story-i18n, mast123, r4thin29 and own124 12/12: all pass.
 
 **Two went red; diagnosed and fixed** (the diagnosing-bugs loop: the suite itself, then instrumentation, then the fix):
 
