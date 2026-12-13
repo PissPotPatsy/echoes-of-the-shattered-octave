@@ -71,8 +71,12 @@ Looked at, each one: `army/P192/shots/sbs-boar-evening.jpg`, `sbs-scriptorium.jp
 
 `army/P192/loop_fresh.js`: each round opens fresh host and guest pages in one browser and repeats the suite's setup (the guest in its own tavern, the host in Oakhaven with the foes hidden). Between rounds it varies the delay on the guest's messages, which carry its acknowledgements (0, 40, 90, 160 or 250 ms, with jitter), and whether `Math.random` is seeded. It compares at the moment the census is acknowledged whole, as the suite does, and again 2.5 s later.
 
-- **Leaving and re-entering a map, or parting and rejoining in the same pages** (`loop_headcount.js`): 20 rounds on main, none red. Those aren't the suite's moment.
-- **Fresh pages, the suite's join:** red on main in **2 of 8** rounds, and again in 1 of 8. Each time the guest had 410 (or 409) to the host's 405, 5 (or 4) more and all visible. Exactly Phase 185's symptom.
+- **Leaving and re-entering a map, or parting and rejoining in the same pages** (`loop_headcount.js`): 20 rounds, none red. Those aren't the suite's moment.
+- **Fresh pages, the suite's join:** red in **2 of 8** rounds, and again in 1 of 8. Each time the guest had 410 (or 409) to the host's 405, 5 (or 4) more and all visible. Exactly Phase 185's symptom.
+
+**Which code that was.** Those red runs were served from another team's worktree (`p193-diag`). Port 4193 was already theirs, so my own server on it never started, and I only found out afterwards. Its `sync19.js` was byte-identical to main's (checked by md5). Its only other difference from main is six lines of `net19.js` in the PeerJS link, which the loopback relay never touches.
+
+**On a clean main worktree** (port 41921, checked as mine) the same loop was green: **0 of 12** rounds, then **0 of 8** with the guest's CPU throttled four times. The rate follows how busy the machine is: Phase 185's suite runs met it one in four, and these runs met it 3 in 16 and then 0 in 20. **The deterministic proof of the fault is the regression test below**, red before the fix and green after.
 
 ### What the extras were
 
@@ -110,7 +114,7 @@ The guest briefly kept some of its own things that it hadn't matched up with the
 
 ### Loop afterwards
 
-The fresh-page loop on the branch: see "Suites" for the final run.
+The fresh-page loop on the branch: **0 of 12** rounds differ (the same lags, unseeded).
 
 ## Suites
 
