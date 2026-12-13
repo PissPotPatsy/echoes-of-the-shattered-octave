@@ -263,6 +263,47 @@ const until = (page, fn, arg, ms) => page.waitForFunction(fn, arg, { timeout: ms
     ok(bcRes === 'TabA' && (await A.page.evaluate(() => __bcGot[0] + '|' + __bc.peers()[0].name)) === 'hello from tab B|TabB', 'BroadcastChannel: two tabs connect by code and talk');
     await B.page.evaluate(() => __g.leave()); await A.page.evaluate(() => __bc.leave()); await B.page.close();
 
+    // ================================================================= 3b. (Phase 193) the host's bookkeeping when a guest comes back
+    // A guest whose heartbeat gives up on a host that went quiet (a page held for seconds by starting a game) knocks again
+    // with the same PeerJS id while the old channels are still open. Its new lossy channel ('st') can open before its new
+    // event channel ('ev'). The host used to file that 'st' under the OLD link, and retiring the old link closed it: the
+    // session went on with no lossy channel. A stand-in PeerJS (window.Peer, which loadPeerJS takes if present) lets the
+    // test choose the order of the 'open' events.
+    {
+      const C = await open(desk); allErrors.push(C.errors);
+      const book = await C.page.evaluate(async () => {
+        class Em { constructor() { this.h = {}; } on(t, f) { (this.h[t] = this.h[t] || []).push(f); return this; } once(t, f) { const g = (...a) => { this.off(t, g); f(...a); }; return this.on(t, g); } off(t, f) { this.h[t] = (this.h[t] || []).filter((x) => x !== f); return this; } emit(t, ...a) { for (const f of (this.h[t] || []).slice()) f(...a); } }
+        class Conn extends Em { constructor(peer, label) { super(); this.peer = peer; this.label = label; this.open = false; this.sent = []; this.closed = false; } send(s) { this.sent.push(s); } close() { if (this.closed) return; this.closed = true; this.open = false; this.emit('close'); } up() { this.open = true; this.emit('open'); } }
+        class Peer extends Em { constructor(id) { super(); this.id = id; this.destroyed = false; this.disconnected = false; window.__fakePeer = this; setTimeout(() => this.emit('open', id), 0); } destroy() { this.destroyed = true; } reconnect() {} connect() { throw new Error('host only'); } }
+        window.Peer = Peer;
+        const F = NET19._pure.encodeFrame, gid = 'octave19-gp193book01';
+        const h = NET19.create(); await h.host({ transport: 'peer', name: 'Host' });
+        const P = window.__fakePeer, tick = () => new Promise((r) => setTimeout(r, 30));
+        const knock = async (stFirst, token) => {
+          const ev = new Conn(gid, 'ev'), st = new Conn(gid, 'st');
+          P.emit('connection', ev); P.emit('connection', st);
+          if (stFirst) { st.up(); ev.up(); } else { ev.up(); st.up(); }
+          await tick();
+          ev.emit('data', F('net.hello', 0, { v: NET19.PROTO, name: 'Guest', token }));
+          await tick();
+          return { ev, st };
+        };
+        const first = await knock(false, null);
+        const welcome = first.ev.sent.map((s) => NET19._pure.decodeFrame(s)).find((f) => f.type === 'net.welcome');
+        const o = { first: [h.stats().state, h.stats().unreliable] };
+        // the old channels stay open: the host has not noticed anything; the guest knocks again, its lossy channel first
+        const again = await knock(true, welcome && welcome.payload.token);
+        o.again = [h.stats().state, h.stats().reconnects, h.stats().unreliable, again.st.closed, first.ev.closed, first.st.closed];
+        h.send('test.lossy', { n: 1 }, { reliable: false });
+        o.via = [again.st.sent.length, again.ev.sent.filter((s) => /test\.lossy/.test(s)).length];
+        h.leave(); delete window.Peer;
+        return o;
+      });
+      ok(JSON.stringify(book.first) === '["open",true]', 'stand-in PeerJS: a guest joins, both channels ' + JSON.stringify(book.first));
+      ok(JSON.stringify(book.again) === '["open",1,true,false,true,true]' && book.via[0] === 1 && book.via[1] === 0, 'a guest coming back while its old channels are still open, its new lossy channel opening first: the host keeps the new lossy channel and retires only the old pair ' + JSON.stringify(book));
+      await C.page.close();
+    }
+
     // ================================================================= 4. PeerJS path: desktop host + phone guest through the local stub
     broker = await startBroker(BPORT);
     const peerLoadedBefore = await A.page.evaluate(() => typeof window.Peer === 'function' || !!document.querySelector('script[src*="peerjs"]'));
@@ -319,6 +360,12 @@ const until = (page, fn, arg, ms) => page.waitForFunction(fn, arg, { timeout: ms
     // messages both ways, reliable and lossy, while the host plays
     await H.locator('#n19-continue').click();
     await toGame(H, 'Sleeves');
+    // (Phase 193) starting a game holds the host's page for seconds on this machine (3.7 to 3.8 s measured at half
+    // speed), longer than this test's lostMs (2200): the guest rightly calls the link lost and comes back with its token.
+    // So from here on the test waits for the link to be up before it sends, and counts reconnects from before each drop.
+    await until(H, () => NET19.connected(), null, 20000); await until(GP, () => NET19.connected(), null, 20000);
+    const settled = await H.evaluate(() => NET19.stats().reconnects);
+    if (settled) console.log('  the host\'s start-up made the guest reconnect ' + settled + ' time(s) (lostMs ' + CFG.lostMs + ')');
     for (const pg of [H, GP]) {
       await pg.evaluate(() => {
         window.__got = []; NET19.define('test.ev', { max: 1024, rate: 60, validate: (p) => p && typeof p.s === 'string' && p.s.length < 200 });
@@ -330,7 +377,11 @@ const until = (page, fn, arg, ms) => page.waitForFunction(fn, arg, { timeout: ms
     const f0 = await H.evaluate(() => G.time || 0);
     await H.evaluate(() => { let n = 0; window.__snapT = setInterval(() => { NET19.send('test.snap', { n: n++, pad: 'x'.repeat(300) }, { reliable: false }); window.__snapN = n; if (n >= 40) clearInterval(__snapT); }, 50); NET19.send('test.ev', { s: 'hello guest' }); });
     // the host's game is busy drawing in a headless browser, so its 50 ms timer runs slow: wait for all 40 to be sent
-    await until(H, () => window.__snapN >= 40, null, 30000); await GP.waitForTimeout(800);
+    await until(H, () => window.__snapN >= 40, null, 30000);
+    // wait for what was sent to arrive (the events, and the last snapshot or a quiet second after it), not a fixed sleep
+    await until(H, () => __got.includes('ev:hello host:guest'), null, 10000).catch(() => {});
+    await until(GP, () => __got.includes('ev:hello guest:host'), null, 10000).catch(() => {});
+    await until(GP, () => { const n = __got.filter((x) => /^snap:/.test(x)).length, t = performance.now(); if (n !== window.__snapSeen) { window.__snapSeen = n; window.__snapAt = t; } return n >= 40 || t - window.__snapAt > 1000; }, null, 10000).catch(() => {});
     const msgs = await Promise.all([H.evaluate(() => __got), GP.evaluate(() => [__got, NET19.stats()])]);
     const snaps = msgs[1][0].filter((x) => /^snap:/.test(x));
     ok(msgs[0].includes('ev:hello host:guest') && msgs[1][0].includes('ev:hello guest:host'), 'reliable events both ways over WebRTC');
@@ -355,12 +406,13 @@ const until = (page, fn, arg, ms) => page.waitForFunction(fn, arg, { timeout: ms
       L.send(F('test.snap', 9, { n: 1 }), true); L.send(F('test.ev', 9, { s: '<img src=x onerror="window.__pwned=1">' }), true); L.send(F('net.welcome', 9, { v: 1, token: 'abcdefgh1234' }), true);
       return true;
     });
-    await H.waitForTimeout(400);
+    await until(H, () => { const r = NET19.stats().reasons; return r.version >= 2 && r.invalid >= 1 && r.role >= 2 && __got.some((x) => /onerror/.test(x)); }, null, 10000).catch(() => {});
     const hr = await H.evaluate(() => [NET19.stats().reasons, __got.filter((x) => /onerror/.test(x)).length, !!window.__pwned, document.querySelectorAll('img[src="x"]').length]);
     ok(hostile && hr[0].version >= 2 && hr[0].invalid >= 1 && hr[0].role >= 2 && hr[1] === 1 && !hr[2] && hr[3] === 0, 'hostile frames from the guest: wrong version, invalid payload, host-only types and a forged welcome dropped; markup in a payload stays a string, never markup ' + JSON.stringify(hr[0]));
 
     // drop: kill the guest's WebRTC connection; the host carries on alone; the guest comes back through the broker
     const pos0 = await H.evaluate(() => Engine.cam.x + ',' + Engine.cam.y);
+    const r0 = await Promise.all([H.evaluate(() => NET19.stats().reconnects), GP.evaluate(() => NET19.stats().reconnects)]);
     // close the guest's link without a bye (its WebRTC channels go down); nothing tells the host but the channel and the heartbeat
     await GP.evaluate(() => NET19._state.link.close());
     await until(H, () => NET19.stats().state === 'lost' && /Connection lost/.test(document.getElementById('n19-chip').textContent), null, 8000);
@@ -368,15 +420,17 @@ const until = (page, fn, arg, ms) => page.waitForFunction(fn, arg, { timeout: ms
     await H.keyboard.down('w'); await H.waitForTimeout(400); await H.keyboard.up('w');
     const pos1 = await H.evaluate(() => Engine.cam.x + ',' + Engine.cam.y);
     ok(lostState[0] === 'lost' && lostState[1] === 'play' && pos1 !== pos0, 'drop: the host sees "Connection lost" and plays on alone (state ' + lostState[1] + ')');
-    await until(H, () => NET19.connected() && NET19.stats().reconnects === 1, null, 20000);
-    await until(GP, () => NET19.connected() && NET19.stats().reconnects === 1, null, 5000);
+    await until(H, (r) => NET19.connected() && NET19.stats().reconnects > r, r0[0], 20000);
+    await until(GP, (r) => NET19.connected() && NET19.stats().reconnects > r, r0[1], 5000);
     await GP.evaluate(() => NET19.send('test.ev', { s: 'back again' }));
     await until(H, () => __got.includes('ev:back again:guest'));
     ok(true, 'reconnect: the same guest is welcomed back with its token through the broker; messages flow again');
     // broker connection drop: the host stays findable
     const hostPeerId = 'octave19-' + hostInfo.code.toLowerCase();
-    broker.peers.get(hostPeerId).sock.destroy();
-    await new Promise((r) => setTimeout(r, 3000));
+    const oldReg = broker.peers.get(hostPeerId);
+    oldReg.sock.destroy();
+    // wait for the host's new registration (its own reconnect after reconnectMs), not a fixed three seconds
+    for (const t = Date.now(); Date.now() - t < 15000 && !(broker.peers.get(hostPeerId) && broker.peers.get(hostPeerId) !== oldReg);) await new Promise((r) => setTimeout(r, 50));
     ok(broker.peers.has(hostPeerId) && (await H.evaluate(() => NET19.connected())), 'the broker connection dropped: the host re-registers by itself and the WebRTC link stays up');
     // clean leave from the phone
     await GP.evaluate(() => NET19.ui.open());

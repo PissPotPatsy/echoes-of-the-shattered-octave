@@ -53,6 +53,10 @@ A person's look is drawn from who they are, in this order:
 - The eclipse light checks hold one sky still (`Weather.hold('clear')`, the tool the weather module keeps for tests) and release it after.
 - "Harrow says and sets exactly what he did before" now compares his words and the flags his quest call changes, not every flag the page's history left.
 
+### folk14: a re-dressed townsman still sits at the Boar (`js/folk14.js`)
+
+`test/folk14.test.js` went red on this branch, and was green on main: it found no seated plain townsman in the Boar. `js/folk14.js` seated patrons, and pulled up hoods in the rain, only for the plain townsman and townswoman pictures and the named people. So since Phase 182 a crowd figure in a new look stood all evening in the Boar and stayed bare-headed in the rain. With the stable key the Boar's plain townsman is one of the re-dressed. Now a re-dressed figure counts as the townsman or townswoman it was painted from (`human(e)`). folk14 is green.
+
 ### Not changed
 
 No person, place, line of text or custom. No French needed (no new words). The pools, the looks and the switch are Phase 182's. No `Math.random`; the game's own random draws are untouched.
@@ -104,11 +108,16 @@ The full list (identity: main's look → the new look; `d182_` left off):
   - with a sign, a crate and two people of another kind put at the front of every place's list;
   - at other hours (Oakhaven at 19:00, 20:15 and 21:15, when the lamplighters' rounds start in different places);
   - and that a person alone of their id has the same identity at every hour, the kept people wear their old clothes, and the switch off puts everyone back.
-- **Suites, run one at a time:** SUITES
+- **Suites, run one at a time, on this branch with main's Phase 190 merged in** (each through `/home/claude/one-browser.sh`):
+  - green: dresskey191 (14), people148, people157, life155, lived160 (30), folk14 (after the fix above), festivals12, synod15, dress182 (18), organum179, fixes187 (41), opt12dec (12), order158 (12), story-i18n, mast123.
+  - festivals12 and synod15 were red on main. synod15 had six failures on main and is green here; festivals12 is green here.
+  - folk14 was red on the branch twice before its fix, and green on main.
+  - The first run of people148 and people157 failed because the page server had stopped (`ERR_CONNECTION_REFUSED`). Both passed after the server was restarted.
+- `node tools/pwa/precache.js --check` passes, `js/mast123.js` is the last script, and merge-pairs was re-run after each merge of main (Phase 190, then Phase 193).
 
 ## 5. Pictures (Cinematic preset, 1280 x 800, same camera and same hour)
 
-Before is main, served from a clean main worktree; after is this branch. All in `screenshots/p191/`.
+Before is main (as of Phase 189, served from a clean main worktree); after is this branch before main's Phase 190 and 193 were merged in. Those touch the Deep Woods, the engine's relief and co-op, none of these scenes, and the dress code is the same. All in `screenshots/p191/`.
 
 | Scene | Before and after | Two fresh loads |
 |---|---|---|
