@@ -377,7 +377,9 @@ function buildOakhaven(greening) {
     m.npc('townsman', 50.5, 32.5, { wander: true }); m.npc('townsman', 58.5, 36.5, { wander: true }); m.npc('townswoman', 49.5, 20.5, { wander: true }); m.npc('townswoman', 56.5, 15.5, { wander: true });
     m.npc('townsman', 30.5, 55.5, { wander: true }); m.npc('townswoman', 8.5, 48.5, { wander: true });
     m.item('sovereigns', 64.5, 42.5); m.item('honey', 66.5, 58.5); m.item('pellets', 4.5, 61.5);
-    m.enemy('mites', 62.5, 57.5); m.enemy('mites', 36.5, 59.5);
+    // Phase 194: the swarm that wandered the burying ground (62.5, 57.5) wanders the clearing outside the Hedge now
+    // (js/graves194.js). Its place in the list is kept by an inert stand-in, so every later entity keeps its index in saves.
+    m.add({ kind: 'deco', sprite: 'grate', x: -9, y: -9, solid: false, hidden: true, nopick: true, radius: 0.01, _mitesWas: true }); m.enemy('mites', 36.5, 59.5);
     m.npc('townsman', 19.5, 23.5, { wander: true }); m.npc('townsman', 36.5, 25.5, { wander: true }); m.npc('townsman', 10.5, 30.5, { wander: true });
     m.npc('townswoman', 27.5, 19.5, { wander: true }); m.npc('townswoman', 9.5, 14.5, { wander: true }); m.npc('townswoman', 34.5, 34.5, { wander: true });
     m.item('tonic', 7.5, 36.5); m.item('pellets', 42.5, 12.5); m.item('sovereigns', 42.5, 35.5);
