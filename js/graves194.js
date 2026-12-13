@@ -49,7 +49,7 @@ const GRAVES194 = (function () {
   const S = (t) => { TEXTS.push(t); return t; };
   const TX = {
     recent: S('A new grave, the turf heaved up over it in a long soft mound, as if something were growing down there. Salt lies white on it and round it. At its head a flat stone, flat side up, with a smaller stone on top: stone on the tongue, stone on the stone.'),
-    fresh: S('Fresh earth, salted thick, and a flat stone at its head with a smaller stone on top. A Massday burial.'),
+    fresh: S('Bennet Ruddle, thatcher. Fresh earth, salted thick, and a flat stone at its head with a smaller stone on top. A Massday burial.'),
     davin: S('Davin Hale. The name is fresh-cut, the edges of the letters still sharp. The turf in front of the stone lies flat and level: there is nothing underneath.'),
     risen: S('The grass over the graves stands waist-high, dark and unnaturally glossy, and the mounds beneath it have risen, so that the ground looks like a bed with somebody stretching in it.'),
     pale: S('Something pale has come up through the turf of a pauper\'s grave. It is not grass and not root, and it is still moving.'),
