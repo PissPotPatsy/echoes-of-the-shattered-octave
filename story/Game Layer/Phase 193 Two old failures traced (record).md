@@ -6,8 +6,8 @@ Each suite was run **alone** (one browser on the machine, `one-browser.sh`) on t
 
 | suite | before (alone) | after (alone) |
 |---|---|---|
-| `portraits` | **0 of 10** green (10 of 10 red, all on "pick never mutates") | AFTER_PORTRAITS |
-| `net19` | **8 of 10** green (both reds timed out at the same line, 371) | AFTER_NET19 |
+| `portraits` | **0 of 10** green (10 of 10 red, all on "pick never mutates") | **10 of 10** green |
+| `net19` | **8 of 10** green (both reds timed out at the same line, 371) | **10 of 10** green (138 to 827 s each, most of it waiting for the machine's one browser) |
 | `net19` at half CPU speed (Chrome's own throttle, x2) | **0 of 3** green (all timed out at line 371) | **3 of 3** green |
 
 ## 1. `portraits`: the test was asking Sable, not the picture
@@ -55,10 +55,10 @@ Each suite was run **alone** (one browser on the machine, `one-browser.sh`) on t
 
 ## Suites run
 
-- `portraits` 10 times alone before (original test) and AFTER_PORTRAITS after.
-- `net19` 10 times alone before and AFTER_NET19 after; 3 times at half speed before (all red) and after (all green); instrumented 4 times at full speed.
-- Touching changed code (`js/net19.js`, `sw.js`): RELATED.
-- `order158`: ORDER158.
+- `portraits` 10 times alone before (original test) and 10 times after (fixed test): 10 of 10 green.
+- `net19` 10 times alone before and 10 times after: 10 of 10 green; 3 times at half speed before (all red) and after (all green); instrumented 4 times at full speed.
+- Touching changed code (`js/net19.js`, Sable's getter): `partner19`, `together19`, `willows146` green. `sync19` red on its tavern check only ("54 entities for the host's 58"), the same failure Phase 185 recorded as red on main (the guest's rooms are not dressed); it belongs to the co-op work of Phase 192, not to this change.
+- `order158` green, after merging main (Phase 190, `1bf28edf`); `sw.js` rebuilt and `precache.js --check` current; `mast123.js` still the last script.
 
 ## What changed
 
