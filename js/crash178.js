@@ -357,7 +357,14 @@ const CRASH178 = (function () {
     }
     return true;
   }
-  function sync(m) { if (!m || m.id !== MAPID) return; lay(m, on()); }
+  function sync(m) { if (!m || m.id !== MAPID) return false; const was = !!(m._p178c && m._p178c.laid) && m._p178c.plan; lay(m, on()); const now = !!(m._p178c && m._p178c.laid) && m._p178c.plan; if (was !== now) seat(m); return was !== now; }
+  // (Phase 190) the ground changed under a map: the engine's relief scan is redone, and if it is the map in play the player's feet and eye are
+  // set on the new ground. loadMap settles the feet before this module lays the earth, so on the first visit (and on the first after the switch
+  // changed) the eye stood on the ground as it was: far14's red checks since #80 were that, not the far look.
+  function seat(m) {
+    try { if (typeof Engine !== 'undefined' && Engine.scanRelief) Engine.scanRelief(m); } catch (e) { warnOnce('rescan', e); }
+    try { if (hasG() && G.map === m && G.player && typeof settleFeet === 'function') settleFeet(); } catch (e) { warnOnce('seat', e); }
+  }
 
   // ---------------------------------------------------------------- wiring
   function wire() {
@@ -368,8 +375,8 @@ const CRASH178 = (function () {
     if (typeof GFX !== 'undefined' && GFX.onChange) GFX.onChange(() => {
       try {
         if (!hasG() || !G.maps) return;
-        const m = G.maps[MAPID]; if (m) lay(m, on());
-        if (G.map && G.map.id === MAPID && G.map !== m) lay(G.map, on());
+        const m = G.maps[MAPID]; if (m) sync(m);
+        if (G.map && G.map.id === MAPID && G.map !== m) sync(G.map);
         if (typeof R3D !== 'undefined' && R3D.invalidate) R3D.invalidate();
       } catch (e) { warnOnce('change', e); }
     });
@@ -393,6 +400,6 @@ const CRASH178 = (function () {
     }
   }
   try { wire(); } catch (e) { warnOnce('wire', e); }
-  return { TX, TEXTS, FLAG, MAPID, E, SPR, ROOF, HOUSE, VBREACH, on, lineOf, plan, dz, runOf, moundsOf, holeW, holeIn, deltaAt, liftAt, vn1, vn2, smooth, hh, mulberry32, lay, sync, strip, paintSprites, kestrelOf };
+  return { TX, TEXTS, FLAG, MAPID, E, SPR, ROOF, HOUSE, VBREACH, on, lineOf, plan, dz, runOf, moundsOf, holeW, holeIn, deltaAt, liftAt, vn1, vn2, smooth, hh, mulberry32, lay, sync, seat, strip, paintSprites, kestrelOf };
 })();
 if (typeof window !== 'undefined') window.CRASH178 = CRASH178;

@@ -11,6 +11,8 @@ const SCENES = { oakhaven: ['oakhaven', 23.5, 6.5, Math.PI / 2, 0.5], tavern: ['
   orgoffice: ['p179_city', 196.5, 113, -Math.PI / 2, 12 / 24, 'organum'], orgchapel: ['p179_chapel', null, null, 0, 12.15 / 24, 'organum'],
   valcombe: ['p180_valley', null, null, 0, 12 / 24, 'valley'], valband: ['p180_valley', 24.5, 268, -Math.PI / 2, 12 / 24, 'valley'],
   scriptorium: ['lib_scriptorium', null, null, 0, 11 / 24], yard: ['cantabile_harbour', 33.5, 49.5, -Math.PI / 2, 11 / 24], mole: ['cantabile_harbour', 60.5, 52.5, 0, 11 / 24],
+  // (12 Dec 2026, Phase 190: the Kestrel's crash in the Deep Woods: along the furrow, at the wreck, the torn roof from the south)
+  furrow: ['deepwoods', 28.35, 24.6, 1.80, 0.5], wreck: ['deepwoods', 26.9, 39.0, 2.05, 0.5], roof: ['deepwoods', 29.5, 17.5, -1.9, 0.5],
   boarsup: ['tavern', 8.5, 10.5, -1.57, 18.5 / 24], oaksup: ['oakhaven', 23.5, 6.5, Math.PI / 2, 18.5 / 24], graves: ['oakhaven', 64, 51.5, Math.PI / 2, 14 / 24] };
 const base = (u) => (u || '').split('?')[0].split('/').pop() || '(none)';
 function fold(profile) {
