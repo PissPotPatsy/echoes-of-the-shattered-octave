@@ -410,8 +410,8 @@ const TRACE = () => {
     // full size, no words), the host's crows and the guest's own dice apart; now they are the host's own, made as the host
     // made them, with the host's frame and height of the moment, and they take fright at either traveller.
     {
-      const HOSTC = () => G.ents.filter((e) => e._sl || e._c13).map((e) => ({ sid: SYNC19._internal.H.sid.get(e), x: e.x, y: e.y, fr: e.hidden ? '-' : (e.animSprite || e.sprite), lift: (e._sl || e._c13).lift || 0, st: (e._sl || e._c13).st, label: e.label, scale: e.scale, nopick: !!e.nopick }));
-      const GUESTC = () => G.ents.filter((e) => e._slm || e._sl || /^(crow|rat)_/.test(String(e.sprite))).map((e) => ({ sid: e._sid19, x: e.x, y: e.y, fr: e.hidden ? '-' : (e.animSprite || e.sprite), lift: e._slm ? e._slm.lift : -1, label: e.label, scale: e.scale, nopick: !!e.nopick, mirror: !!e._slm, own: !!e._sl, text: e._slm ? decoLabel(e) : '' }));
+      const HOSTC = () => G.ents.filter((e) => e._sl || e._c13).map((e) => ({ sid: SYNC19._internal.H.sid.get(e), x: e.x, y: e.y, fr: e.hidden ? '-' : (e.animSprite || e.sprite), lift: (e._sl || e._c13).lift || 0, st: (e._sl || e._c13).st, label: e.label, scale: e.scale, nopick: !!e.nopick, flip: !!e.animFlip, went: Number.isFinite((e._sl || e._c13).hd) }));
+      const GUESTC = () => G.ents.filter((e) => e._slm || e._sl || /^(crow|rat)_/.test(String(e.sprite))).map((e) => ({ sid: e._sid19, x: e.x, y: e.y, fr: e.hidden ? '-' : (e.animSprite || e.sprite), lift: e._slm ? e._slm.lift : -1, label: e.label, scale: e.scale, nopick: !!e.nopick, mirror: !!e._slm, own: !!e._sl, text: e._slm ? decoLabel(e) : '', flip: !!e.animFlip }));
       const both = async () => { const [h, g] = await Promise.all([host.page.evaluate(`(${HOSTC})()`), guest.page.evaluate(`(${GUESTC})()`)]); return { h, g, gm: new Map(g.map((x) => [x.sid, x])) }; };
       // the host's page keeps each crow's place and height every frame for the last three seconds, on its own clock
       await host.page.evaluate(() => {
@@ -425,14 +425,18 @@ const TRACE = () => {
       const same = s.h.length > 0 && s.h.every((c) => { const q = s.gm.get(c.sid); return q && q.mirror && q.label === c.label && q.scale === c.scale && q.nopick === c.nopick && q.text === c.label; });
       ok(same && s.g.length === s.h.length, 'the guest has the host\'s crows, the same ones (' + s.h.length + ' on each side), made as the host made them: size, words when looked at ("' + (s.g[0] && s.g[0].text) + '"), never picked out');
       ok(s.g.every((q) => q.mirror && !q.own), 'none of them is a bare stand-in, and the guest keeps no crows of its own (' + JSON.stringify(s.g.filter((q) => !q.mirror || q.own).slice(0, 3)) + ')');
-      // where they are and what they are doing, every 60 ms for four seconds (the guest draws the host's world 100 ms behind)
-      const hseq = [], gseq = []; let far = 0, n = 0, worst = 0;
+      // where they are and what they are doing, every 60 ms for four seconds (the guest draws the host's world 100 ms behind).
+      // The guest looks the way the host looks, so a crow that has gone somewhere faces the same way on both screens
+      await guest.page.evaluate((d) => { Engine.cam.dir = d; G.turnV = 0; }, await host.page.evaluate(() => Engine.cam.dir));
+      const hseq = [], gseq = []; let far = 0, n = 0, worst = 0, fl = 0, flSame = 0;
       for (let i = 0; i < 64; i++) {
         s = await both(); hseq.push(new Map(s.h.map((c) => [c.sid, c.fr]))); gseq.push(new Map(s.g.map((c) => [c.sid, c.fr])));
+        for (const c of s.h) { const q = s.gm.get(c.sid); if (!q || !c.went || c.st === 'hop' || c.st === 'fly' || c.fr === '-') continue; fl++; if (q.flip === c.flip) flSame++; }
         for (const c of s.h) { const q = s.gm.get(c.sid); if (!q || c.fr === '-' || c.st === 'fly') continue; const d = Math.hypot(q.x - c.x, q.y - c.y); n++; worst = Math.max(worst, d); if (d > 0.5) far++; }
         await sleep(60);
       }
       ok(n > 20 && far === 0, 'the same places: every crow on the ground is within half a tile of the host\'s (' + n + ' looks, the furthest ' + worst.toFixed(2) + ' tiles)');
+      ok(fl > 20 && flSame / fl >= 0.95, 'facing the same way: a crow standing after it has gone somewhere faces as the host\'s does, the two looking the same way (' + flSame + ' of ' + fl + ' looks)');
       let match = 0, tot = 0; const seen = new Set();
       for (let i = 4; i < gseq.length; i++) for (const [sid, fr] of gseq[i]) { tot++; seen.add(fr); let hit = false; for (let k = i - 4; k <= i; k++) if (hseq[k].get(sid) === fr) hit = true; if (hit) match++; }
       ok(tot > 0 && match / tot >= 0.9 && seen.has('crow_peck') && (seen.has('crow_w1') || seen.has('crow_w2')), 'the same frames: the guest shows the frame the host showed a moment before in ' + Math.round(100 * match / tot) + '% of ' + tot + ' looks, pecking and hopping (' + [...seen].join(' ') + ')');
@@ -456,14 +460,19 @@ const TRACE = () => {
             guest.page.evaluate((sid) => { const e = G.ents.find((x) => x._sid19 === sid), C = SYNC19._internal.C; return e && !e.hidden && /^crow_fly/.test(e.animSprite || '') && e._slm.lift > 0 ? { lift: e._slm.lift, x: e.x, y: e.y, at: performance.now() - C.offset - SYNC19.B.INTERP_MS } : null; }, t.sid)]);
           if (a != null && h == null) h = a; if (b) { if (!g) g = b; looks.push(b); }
         }
-        // the host's crow at each moment the guest showed (its own record of every frame)
+        // the host's crow around each moment the guest showed (its own record of every frame): the guest draws between
+        // snapshots 1/15 s apart, and one can come late (the host's page draws a new view slowly after its camera jumps;
+        // the relay is shared), so what it shows must lie between what the host had two snapshots either side of that
+        // moment; how far outside that span it is, is the error
         const air = await host.page.evaluate((o) => {
-          const H = (window.__crh || {})[o.sid] || []; let n = 0, worst = 0, lift = 0;
+          const H = (window.__crh || {})[o.sid] || [], W = 2000 / 15; let n = 0, worst = 0, lift = 0;
+          const at = (t) => { const i = H.findIndex((r) => r[0] >= t); if (i <= 0) return null; const a = H[i - 1], b = H[i], k = (t - a[0]) / Math.max(1e-6, b[0] - a[0]); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k]; };
+          const out = (v, lo, hi) => (v < lo ? lo - v : v > hi ? v - hi : 0);
           for (const l of o.looks) {
-            let i = H.findIndex((r) => r[0] >= l.at); if (i <= 0) continue;
-            const a = H[i - 1], b = H[i], k = (l.at - a[0]) / Math.max(1e-6, b[0] - a[0]);
-            const x = a[1] + (b[1] - a[1]) * k, y = a[2] + (b[2] - a[2]) * k, z = a[3] + (b[3] - a[3]) * k;
-            n++; worst = Math.max(worst, Math.hypot(l.x - x, l.y - y)); lift = Math.max(lift, Math.abs(l.lift - z));
+            const a = at(l.at - W), b = at(l.at + W); if (!a || !b) continue;
+            const span = [a, b, ...H.filter((r) => r[0] > l.at - W && r[0] < l.at + W).map((r) => [r[1], r[2], r[3]])];
+            const lo = [0, 1, 2].map((k) => Math.min(...span.map((p) => p[k]))), hi = [0, 1, 2].map((k) => Math.max(...span.map((p) => p[k])));
+            n++; worst = Math.max(worst, Math.hypot(out(l.x, lo[0], hi[0]), out(l.y, lo[1], hi[1]))); lift = Math.max(lift, out(l.lift, lo[2], hi[2]));
           }
           return { n, worst: +worst.toFixed(3), lift: +lift.toFixed(3) };
         }, { sid: t.sid, looks });
@@ -473,10 +482,8 @@ const TRACE = () => {
       ok(!!byGuest && byGuest.host && byGuest.guest, 'the guest walks up to a crow far from the host: it takes off on the host\'s page, and the guest sees it fly up (' + JSON.stringify(byGuest) + ')');
       // in flight, the guest's crow is where the host's was at the moment the guest is drawing (B.INTERP_MS behind, on the
       // host's clock): the host's page keeps every frame's place and height, the guest says which host moment it shows
-      // (the tolerance is two snapshots' flight at the fastest, 5.6 tiles a second: a snapshot the relay holds up leaves the
-      // guest on the last one it has, and the height rises steeply just after take-off, between two snapshots)
-      const AIR = (r) => !!r && r.air.n >= 3 && r.air.worst < 0.75 && r.air.lift < 0.5;
-      ok(AIR(byGuest), 'in the air the same place and height as the host\'s crow at that moment, within two snapshots\' flight (' + JSON.stringify(byGuest && byGuest.air) + ')');
+      const AIR = (r) => !!r && r.air.n >= 3 && r.air.worst < 0.15 && r.air.lift < 0.1;
+      ok(AIR(byGuest), 'in the air the same place and height as the host\'s crow, within what the host had two snapshots either side of that moment (' + JSON.stringify(byGuest && byGuest.air) + ')');
       const back = await host.page.evaluate(() => [Engine.cam.x, Engine.cam.y]);
       const byHost = await scare('host');
       await host.page.evaluate((b) => { Engine.cam.x = b[0]; Engine.cam.y = b[1]; }, back);

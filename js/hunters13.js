@@ -479,6 +479,7 @@ const HUNTERS13 = (() => {
   function faceTo(e, dx, dy) {
     const c = Engine.cam, across = dx * -Math.sin(c.dir) + dy * Math.cos(c.dir);
     if (across < -0.05) e._c13.flip = true; else if (across > 0.05) e._c13.flip = false;
+    if (dx || dy) e._c13.hd = Math.atan2(dy, dx);   // the way it last went, in the world (a co-op guest faces it so: Phase 195)
   }
   function leave(e, quietly) {
     const s = e._c13; Object.assign(s, { st: 'out', x0: e.x, y0: e.y, tx: e.x + 24, ty: e.y - 20, fp: 0, fl: 0, dur: 5, alt: 1.6 }); if (quietly) s.quiet = true;

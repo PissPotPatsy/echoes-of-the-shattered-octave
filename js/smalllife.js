@@ -468,6 +468,7 @@ const SMALLLIFE = (() => {
   function face(e, dx) {                // screen-space facing from a world movement
     const c = Engine.cam, across = dx[0] * -Math.sin(c.dir) + dx[1] * Math.cos(c.dir);
     if (across < -0.05) e._sl.flip = true; else if (across > 0.05) e._sl.flip = false;
+    if (dx[0] || dx[1]) e._sl.hd = Math.atan2(dx[1], dx[0]);   // the way it last went, in the world (a co-op guest faces it so)
   }
   const fare = (e) => e._sl;
 
@@ -827,12 +828,12 @@ const SMALLLIFE = (() => {
     return { kind: 'deco', sprite: name, x: 0, y: 0, scale: k.scale, solid: false, radius: 0.1, nopick: true, transient: true, _decor: true, label: k.label,
       _slm: { kind: k.kind, st: 'still', lift: 0, fl: 0, flip: false, age: 0, lastCaw: -1e9, seen: false, shown: null, shownAt: -1e9 } };
   }
-  // guest: show the host's creature with the host's frame (fr, an index into FRAMES) and height (lift, tiles). dx, dy: how
-  // far it moved since the last time (it faces that way, as the host's faces the way it goes; seen from this camera); dt:
-  // seconds since the last time. The first look at it (a census, a new map) is only a look: a crow already in the air then
+  // guest: show the host's creature with the host's frame (fr, an index into FRAMES) and height (lift, tiles). hd: the way
+  // it last went, in the world (null: it has not gone anywhere yet); it faces that way as seen from this camera, as the
+  // host's faces the way it goes as seen from the host's. dt: seconds since the last time. The first look at it (a census, a new map) is only a look: a crow already in the air then
   // does not caw. This page's own wish for less motion governs what it draws, as on the host's page for its own: the pecking
   // and sniffing poses are held (a pose at most every 1.2 s, no sniff), and the wings beat at the slow rate.
-  function show(e, fr, lift, dx, dy, dt) {
+  function show(e, fr, lift, hd, dt) {
     const s = e._slm; if (!s || !Number.isInteger(fr) || !FRAMES[fr]) return;
     dt = dt || 0; s.age += dt;
     let name = FRAMES[fr];
@@ -852,8 +853,7 @@ const SMALLLIFE = (() => {
     if (name !== s.shown) { s.shown = name; s.shownAt = s.age; }
     s.st = fly ? 'fly' : 'still'; s.lift = Number.isFinite(lift) ? Math.max(0, lift) : 0; s.seen = true;
     e.animSprite = name;
-    const m = Math.hypot(dx || 0, dy || 0);
-    if (m > 1e-4) { const c = Engine.cam, across = (dx * -Math.sin(c.dir) + dy * Math.cos(c.dir)) / m; if (across < -0.05) s.flip = true; else if (across > 0.05) s.flip = false; }
+    if (Number.isFinite(hd)) { const across = Math.sin(hd - Engine.cam.dir); if (across < -0.05) s.flip = true; else if (across > 0.05) s.flip = false; }
     e.animFlip = s.flip;
   }
 

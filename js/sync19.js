@@ -359,7 +359,7 @@ const SYNC19 = (function () {
     const k = clampN((rt - a.t) / (b.t - a.t), 0, 1);
     for (const key in b) {
       if (key === 'dir') out.dir = a.dir + wrapAng(b.dir - a.dir) * k;
-      else if (key === 'act' || key === 'ap' || key === 'fr' || key === 'hid') out[key] = k < 0.5 ? a[key] : b[key];
+      else if (key === 'act' || key === 'ap' || key === 'fr' || key === 'hid' || key === 'hd') out[key] = k < 0.5 ? a[key] : b[key];
       else out[key] = a[key] + (b[key] - a[key]) * k;
     }
     return true;
@@ -466,7 +466,10 @@ const SYNC19 = (function () {
     const bits = (e.dead ? 1 : 0) | (e.hidden ? 2 : 0) | (e.solid ? 4 : 0) | (e.flash ? 8 : 0) | poseBits(e) | (e.kind === 'npc' && e._slFlee > 0 ? 16 : 0);
     const hp = e.kind === 'enemy' && e.hpMax > 0 && isNum(e.hp) ? clampN(Math.round(100 * e.hp / e.hpMax), 0, 100) : -1;
     const stc = e.state in STATE_CODE ? STATE_CODE[e.state] : 4;
-    const t = [sid, Math.round(e.x * 32), Math.round(e.y * 32), bits, hp, stc, isNum(e.dir) ? dirByte(e.dir) : 0];
+    // (a crow or rat: the way it last went, 1-255, 0 for not yet; the guest faces it that way from its own camera)
+    const cs = isCritter(e) ? (e._sl || e._c13) : null;
+    const dir = cs ? (isNum(cs.hd) ? (dirByte(cs.hd) || 1) : 0) : isNum(e.dir) ? dirByte(e.dir) : 0;
+    const t = [sid, Math.round(e.x * 32), Math.round(e.y * 32), bits, hp, stc, dir];
     if (sid >= 100000) {   // something added since the map was built: say what it is (the guest checks it against its catalogue)
       const d = descOf(e); if (!d) return null;
       t.push(d[0], d[1]);
@@ -1003,15 +1006,16 @@ const SYNC19 = (function () {
   function applyCritter(e, t, x, y, ts, census) {
     const S = SL(); if (!S) return;
     const [fr, lift] = S.unwire(t[9]), hid = (t[3] & 2) ? 1 : 0;   // its frame (a step) and its height (drawn between)
+    const hd = t[6] ? byteDir(t[6]) : null;                          // the way it last went (null: not yet)
     e.dead = !!(t[3] & 1); e.solid = !!(t[3] & 4); e.flash = !!(t[3] & 8);
     const buf = e._sbuf, last = buf && buf.length ? buf[buf.length - 1] : null;
     if (census || !last) {
       e._sbuf = []; e.x = x; e.y = y; e.hidden = !!hid;
-      S.show(e, fr, lift, 0, 0, 0);   // (the first look at it: no caw for a crow already in the air)
+      S.show(e, fr, lift, hd, 0);   // (the first look at it: no caw for a crow already in the air)
     } else if (last.hid !== hid || Math.hypot(last.x - x, last.y - y) > B.SNAP_DIST) {
-      sample(e._sbuf, ts - 1, { x: last.x, y: last.y, fr: last.fr, lift: last.lift, hid: last.hid });
+      sample(e._sbuf, ts - 1, { x: last.x, y: last.y, fr: last.fr, lift: last.lift, hid: last.hid, hd: last.hd });
     }
-    sample(e._sbuf, ts, { x, y, fr, lift, hid }); C.moving.add(e);
+    sample(e._sbuf, ts, { x, y, fr, lift, hid, hd }); C.moving.add(e);
   }
   // a local, unclaimed entity that is the same thing in the same place as the host's (props and banners placed by
   // presentation modules from the same seeds on both sides)
@@ -1266,8 +1270,8 @@ const SYNC19 = (function () {
     for (const e of C.moving) {
       if (!e._sbuf || !e._sbuf.length) { C.moving.delete(e); continue; }
       if (lerpAt(e._sbuf, rt, tmp)) {
-        const ox = e.x, oy = e.y; e.x = tmp.x; e.y = tmp.y;
-        if (e._slm && S && isInt(tmp.fr)) { e.hidden = !!tmp.hid; S.show(e, tmp.fr, tmp.lift, e.x - ox, e.y - oy, dt); }   // the host's creature's frame and height, B.INTERP_MS behind (Phase 195)
+        e.x = tmp.x; e.y = tmp.y;
+        if (e._slm && S && isInt(tmp.fr)) { e.hidden = !!tmp.hid; S.show(e, tmp.fr, tmp.lift, tmp.hd, dt); }   // the host's creature's frame and height, B.INTERP_MS behind (Phase 195)
       }
       if (e._sbuf.length && rt > e._sbuf[e._sbuf.length - 1].t + 500) C.moving.delete(e);
     }
