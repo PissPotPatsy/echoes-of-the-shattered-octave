@@ -68,8 +68,11 @@ check(/p146_walks: 'court', p146_willows: 'court'/.test(can) && /p146_walks: 'ca
       G.flags.p146_census = 0; G.flags.p146_counted = 0;
       const j0 = G.journal.length;
       o.peek = sable.topics[W.TX.topic] === W.TX.ask && G.flags.p146_census === 0;
-      DLG.npc = sable; o.ask = sable.topics[W.TX.topic] === W.TX.ask && G.flags.p146_census === 1 && G.journal.length > j0;
-      o.remind = sable.topics[W.TX.topic] === W.TX.remind && G.flags.p146_census === 1;
+      // only asking counts (Phase 196): asked through the dialogue's own askTopic, her answer is the last line of the log
+      const askHer = () => { DLG.npc = sable; DLG.log = []; DLG.tone = 'normal'; askTopic(W.TX.topic); const l = DLG.log[DLG.log.length - 1]; return l && l.who === 'them' ? l.t : null; };
+      DLG.npc = sable; JSON.stringify(DLG); o.peekOpen = G.flags.p146_census === 0 && G.journal.length === j0;
+      o.ask = askHer().startsWith(W.TX.ask) && G.flags.p146_census === 1 && G.journal.length > j0;
+      o.remind = askHer().startsWith(W.TX.remind) && G.flags.p146_census === 1;
       DLG.npc = null;
       const said = []; const _m = window.msg; window.msg = function (t) { said.push(t); try { return _m.apply(this, arguments); } catch (e) { return null; } };
       let clock = 1000; const _now = performance.now.bind(performance); performance.now = () => clock;
@@ -86,9 +89,9 @@ check(/p146_walks: 'court', p146_willows: 'court'/.test(can) && /p146_walks: 'ca
       stand('step', 0, 5); stand('basket', 0, 5);
       o.all = { counted: G.flags.p146_counted, census: G.flags.p146_census, said: said.includes(W.TX.allCounted) && said.includes(W.TX.counted[0]) };
       performance.now = _now;
-      const xp0 = G.player.xp; DLG.npc = sable;
-      o.told = sable.topics[W.TX.topic] === W.TX.told && G.flags.p146_census === 3 && G.player.xp > xp0;
-      o.after = sable.topics[W.TX.topic] === W.TX.after && G.flags.p146_census === 3;
+      const xp0 = G.player.xp, lv0 = G.player.level;
+      o.told = askHer().startsWith(W.TX.told) && G.flags.p146_census === 3 && (G.player.xp > xp0 || G.player.level > lv0);
+      o.after = askHer().startsWith(W.TX.after) && G.flags.p146_census === 3;
       DLG.npc = null;
       // what you read
       G.flags.p146_tally = 0; said.length = 0;
@@ -109,7 +112,7 @@ check(/p146_walks: 'court', p146_willows: 'court'/.test(can) && /p146_walks: 'ca
     check(r.arch && r.walkable, 'the arch to the Plaza of the Fountains stays shut; the causeway is walkable');
     check(JSON.stringify(r.canon) === '["basket","boy","door","step"]' && r.hollows >= 20, 'the four Hollows of the book stand in the Plaza, among ' + r.hollows + ' Hollows');
     check(r.same && r.randBack, 'the maps come out the same every build, and Math.random is given back');
-    check(r.topicThere && r.peek, 'Sable has the subject; reading it outside her dialogue changes nothing');
+    check(r.topicThere && r.peek && r.peekOpen, 'Sable has the subject; reading it, in her dialogue or out of it, changes nothing');
     check(r.ask && r.remind, 'asked: the census begins (with a logbook line), and asking again reminds');
     check(r.loud.counted === 0 && r.loud.said, 'too loud: she stops, and nothing is counted');
     check(r.short === 0 && r.door === 1, 'still and quiet for four seconds: the doorway is counted, not before');

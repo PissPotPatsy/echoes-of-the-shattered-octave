@@ -230,17 +230,22 @@ const WILLOWS146 = (function () {
     stillT = 0; F().p146_counted = (int('p146_counted') | (1 << bit)) & 7; say(TX.counted[bit], '', 7000);
     if ((int('p146_counted') & 7) === 7) { F().p146_census = 2; say(TX.allCounted, '', 7000); try { journal('side', TX.jCounted); } catch (e) { warnOnce('journal', e); } }
   }
-  // Sable's own subject: what she says depends on how far the count has gone (read once per asking)
+  // Sable's own subject: what she says depends on how far the count has gone. Reading it only reads (Phase 196, the
+  // owner's ruling of 13 Dec 2026, "Only asking Sable counts"): a copy, a save, a log or the subject list never moves it.
   function topicText() {
     if (!hasG()) return TX.ask;
-    const s = int('p146_census');
-    // only an asking in her dialogue moves the count on; anything else that reads her subjects only reads
-    const asking = typeof DLG !== 'undefined' && DLG && DLG.npc && typeof NPCS !== 'undefined' && DLG.npc === NPCS.sable_wg;
-    if (!asking) return [TX.ask, TX.remind, TX.told, TX.after][s] || TX.ask;
-    if (s === 0) { F().p146_census = 1; try { journal('side', TX.jAsk); } catch (e) { warnOnce('journal', e); } return TX.ask; }
-    if (s === 1) return TX.remind;
-    if (s === 2) { F().p146_census = 3; try { if (typeof questXp === 'function') questXp(20); journal('side', TX.jTold); } catch (e) { warnOnce('told', e); } return TX.told; }
-    return TX.after;
+    return [TX.ask, TX.remind, TX.told, TX.after][int('p146_census')] || TX.ask;
+  }
+  // The asking itself: after the dialogue's askTopic has answered, if it was Sable asked this subject and she gave its
+  // answer (not a blunt refusal), the census moves on: 0 -> 1 with a logbook line, 2 -> 3 with twenty experience.
+  function asked(t, s, n0) {
+    if (t !== TX.topic || typeof DLG === 'undefined' || !DLG || typeof NPCS === 'undefined' || !NPCS.sable_wg || DLG.npc !== NPCS.sable_wg || !hasG()) return;
+    if (int('p146_census') !== s) return;
+    const L = DLG.log || [], last = L.length > n0 ? L[L.length - 1] : null;
+    const ans = [TX.ask, TX.remind, TX.told, TX.after][s] || TX.ask;
+    if (!last || last.who !== 'them' || typeof last.t !== 'string' || !last.t.startsWith(ans)) return;
+    if (s === 0) { F().p146_census = 1; try { journal('side', TX.jAsk); } catch (e) { warnOnce('journal', e); } }
+    else if (s === 2) { F().p146_census = 3; try { if (typeof questXp === 'function') questXp(20); journal('side', TX.jTold); } catch (e) { warnOnce('told', e); } }
   }
   function addTopic() {
     try {
@@ -289,6 +294,16 @@ const WILLOWS146 = (function () {
     if (typeof useDeco === 'function') {
       const _u = useDeco;
       useDeco = function (e) { try { if (use(e)) return; } catch (err) { warnOnce('use', err); } return _u.apply(this, arguments); };
+    }
+    if (typeof askTopic === 'function') {
+      const _a = askTopic;
+      askTopic = function (t) {
+        let s = 0, n0 = 0;
+        try { s = int('p146_census'); n0 = typeof DLG !== 'undefined' && DLG && DLG.log ? DLG.log.length : 0; } catch (e) { warnOnce('ask', e); }
+        const r = _a.apply(this, arguments);
+        try { asked(t, s, n0); } catch (e) { warnOnce('ask', e); }
+        return r;
+      };
     }
     if (typeof checkTriggers === 'function') {
       const _c = checkTriggers;
