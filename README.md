@@ -73,6 +73,20 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 *This is the work of pull request #119 (Phases 75 to 79). The play buttons at the top of this page open the game GitHub publishes from `main`, so they carry all of this from the moment that pull request is merged: **[play in your browser](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/)** · **[play on your phone](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/?touch=1)**.*
 
+**Every keeper's gear (Phase 201, 14 December 2026).** Every keeper now leaves a weapon and a piece of armour made for the calling you play, as the Rift's two have since Phase 114d: the Flint-Back, the Standing Note, the Lamplighter of the Seventh Chain, the Nineteen, Brother-Captain Sant, the Tallyman and the Stray, and the Reach's four road keepers (the Hiss, the Briar Queen, the Hollow Dog, the Sunk Bell). A pair comes once, at the keeper's own spot, and late to a save that had already dealt with the keeper. The Cantor's weapon from every keeper is something she sings with. There are 112 new pieces, each with one gift and none near the best in the game (no weapon above 16 damage a second, body armour 7 at most). The road keepers' 43 pieces are proposals and wait on the owner. Record: `story/Game Layer/Phase 201 - Every keeper's gear (record).md`.
+
+| | |
+|---|---|
+| ![The new weapons held in first person](screenshots/p201-fp-sheet.jpg) | ![The road keepers' pieces as icons](screenshots/p201-icons-4-roads.jpg) |
+| ![The Heights' keepers' pieces as icons](screenshots/p201-icons-2-heights.jpg) | ![The paper doll in the Stray's Bell-Plate and the Moth-Wing Hood](screenshots/p201-doll-bellplate-mothhood.jpg) |
+
+**The blow lands at the strike (Phase 200, 14 December 2026).** A new fight, behind a switch while it is tried: **Options → Graphics & access → Combat → New**. Your swing draws back and lands when the weapon comes through, a great maul's wind-up more than four times a knife's. Every foe's blow winds up, the first one too, and can be stepped away from. A parry staggers the one who threw the blow; blows shove both ways; the world holds for a moment when a blow lands. And in both settings, a foe that has not noticed you takes three times the blow from behind, four with a knife, and for the first time you can get behind one: it sees only what is in front of it. Record: [`story/Game Layer/Phase 200 - The blow lands at the strike (record).md`](story/Game%20Layer/Phase%20200%20-%20The%20blow%20lands%20at%20the%20strike%20(record).md).
+
+| | |
+|---|---|
+| ![The same seeded fight: the old rules above, the new below](screenshots/polish/p200/p200-strike-legionnaire.gif) | ![A great maul's wind-up, and a hound shoved](screenshots/polish/p200/p200-greatmaul-hound.gif) |
+| ![A parry staggers a Legionnaire](screenshots/polish/p200/p200-parry.gif) | |
+
 **The graveyard's other details (Phase 194, 13 December 2026).** Oakhaven's burying ground now holds the town's newer dead, as Book One describes them: seven graves heaving "in long soft mounds", salted by the barrow-load, each marked the Reach way, with a flat stone and a smaller stone on top. The seventh is the burial the sexton came about on Rootday: **Bennet Ruddle, thatcher** (Phase 197). The famine stones of 412 have lost their pebbles, since the custom came after them. Davin Hale's stone, "a name on it and nothing underneath", stands from Massday noon. When the Greening comes the mounds rise "like a bed with somebody stretching in it", the grass stands waist-high and glossy, and something pale moves in the paupers' corner. The sexton, Orrin Pale, salts the graves by day and keeps one day: home, the chapel paths, the graves, the chapel. The mites have gone out beyond the Hedge. Record: `story/Game Layer/Phase 194 The graveyard's other details (record).md`.
 
 | | |

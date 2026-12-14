@@ -506,6 +506,7 @@ const PARTNER19 = (function () {
     if (w.type === 'bolt') { if (d.quiet) dmg = Math.floor(dmg * 1.4); if (d.cacophony) dmg = Math.floor(dmg * 0.5); }
     if (w.cleave && d.core) dmg = Math.floor(dmg * 1.2);
     if (d.armored && w.blunt) dmg = Math.floor(dmg * 1.5); else if (d.armored && w.type !== 'glass') dmg = Math.max(1, dmg - 3);
+    if (typeof behindMult === 'function') dmg *= behindMult(e, w, S.x, S.y, p);   // (Phase 200) the blow from behind is the partner's too
     if (d.coda && typeof codaShield === 'function') dmg = withRng(() => codaShield(e, dmg));
     e.hp -= dmg; e.flash = true; setTimeout(() => { e.flash = false; }, 90);
     threat(e, 1, dmg);
