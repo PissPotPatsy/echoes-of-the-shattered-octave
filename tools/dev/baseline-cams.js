@@ -55,6 +55,7 @@ const NAMED = [
       closeModal(); hide('#event'); if (!G.maps[c.map]) return null;
       { let s = 20261214; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; }
       restoreGame(JSON.parse(window.__world));
+      { const r = document.querySelector('#p11c-recap'); if (r) r.remove(); }   // restoring opens the "Previously…" card (js/calendar11.js); it must not be in the picture
       loadMap(c.map, { x: c.x, y: c.y, dir: c.dir });
       G.state = 'play'; G.tod = tod; G.fadeT = 0; if (typeof Weather !== 'undefined' && Weather.hold) Weather.hold(sky);
       UPG.tutorial = false; G.player.hp = G.player.hpMax = 999; G.noise = 0; window.__pitch = c.pitch || 0; PITCH();
@@ -69,6 +70,8 @@ const NAMED = [
     try { at = await page.evaluate(([c, tod, sky]) => GO(c, tod, sky), [c, TOD[v], v === 'rain' ? 'rain' : 'clear']); } catch (e) { const l = ['FAIL', c.name, v, String(e.message).slice(0, 160)].join(' '); console.log(l); log.push(l); wrong++; continue; }
     if (!at) { const l = ['SKIP', c.name, v, 'no such map'].join(' '); console.log(l); log.push(l); wrong++; continue; }
     for (let k = 0; k < 3; k++) { await page.evaluate(() => { for (let i = 0; i < 3; i++) { window.advanceTime(1000 / 60); CLEAN(); PITCH(); } }); await page.waitForTimeout(400); }
+    const cover = await page.evaluate(() => [...document.querySelectorAll('[role=dialog], .modal.on, #event.on')].filter((n) => n.offsetParent !== null).map((n) => n.id || n.className).join(','));
+    if (cover) { const l = ['FAIL', c.name, v, 'a panel covers the view: ' + cover].join(' '); console.log(l); log.push(l); wrong++; continue; }
     const live = await page.evaluate(() => ({ preset: PRESETS.current(), r3d: !!(R3D.active && R3D.active()), sky: (typeof Weather !== 'undefined' && Weather.state) || '' }));
     const ok = live.preset === 'cinematic' && live.r3d; if (!ok) wrong++;
     const file = path.join(OUT, (process.env.TAG || '') + c.name + '-' + v + '.jpg');
