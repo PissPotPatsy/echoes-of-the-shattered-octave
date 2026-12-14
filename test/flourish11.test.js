@@ -139,7 +139,9 @@ const SHOTS = process.env.SHOTS || '';
       check(FLOURISH11.trail.materialOf(WEAPONS.glass) === 'glass' && FLOURISH11.trail.materialOf(WEAPONS.mace) === 'bronze' && FLOURISH11.trail.materialOf(WEAPONS.hands) === 'wood', 'material mapping');
       // ranged weapons and idle: none
       { FLOURISH11.setSwitch('flourish', false); swing(4, 0.5); const A = paint(); FLOURISH11.setSwitch('flourish', true); swing(4, 0.5); const B = paint(); check(diff(A, B).n === 0, 'a pistol leaves no trail'); }
-      { G.attack.t = 0; FLOURISH11.setSwitch('flourish', false); p.weapon = 0; const A = paint(); FLOURISH11.setSwitch('flourish', true); const B = paint(); check(diff(A, B).n === 0, 'no swing, no trail'); }
+      // (Phase 200) the idle weapon sways on the wall clock (js/game.js drawHUD, Math.sin(performance.now() / 900)), so two paints
+      // a moment apart could differ by the sway alone and this check failed by turns; the clock is held still across the pair
+      { const pn = performance.now; performance.now = () => 5e5; try { G.attack.t = 0; FLOURISH11.setSwitch('flourish', false); p.weapon = 0; const A = paint(); FLOURISH11.setSwitch('flourish', true); const B = paint(); check(diff(A, B).n === 0, 'no swing, no trail'); } finally { performance.now = pn; } }
       // no flashes = dimmer; Reduce motion = none; Low preset = none
       const full = withOff(0, 0.5).n; const amt = (A, B) => { let s = 0; for (let i = 0; i < A.length; i += 4) s += Math.abs(B[i] - A[i]) + Math.abs(B[i + 1] - A[i + 1]) + Math.abs(B[i + 2] - A[i + 2]); return s; };
       const energy = () => { FLOURISH11.setSwitch('flourish', false); swing(0, 0.5); const A = paint(); FLOURISH11.setSwitch('flourish', true); swing(0, 0.5); const B = paint(); return amt(A, B); };

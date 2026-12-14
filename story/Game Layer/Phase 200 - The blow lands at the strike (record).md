@@ -107,7 +107,15 @@ Twelve foes in chase, 3,000 steps, a swing every half second, three runs each wa
 19. no hold under Reduce motion, with Hit-stop off, or with a partner in the game;
 20. from behind in both settings, with the advantage as creation stores it, and the Wearer left out; and walking up behind an unnoticed foe to a blade's reach (from the front it turns on you at more than three steps).
 
-Suites run on the branch: see the pull request.
+**Suites run on the final code, one after another, the tree left alone meanwhile** (suite and checks passed): strike200 (20) motion10 (7) creature-life (1) arms12 (47) partner19 (19) hud11 (55) guard (2) rules88 (12) height-combat (1) telegraphs (1) enemy-fx (1) look10 (81) gear87 (22) gear114d (31) hunters13 (56) callings126 (96) callings127 (97) phase1-integration (7) law (7) sidequests (29) companions (1) fp-feel (12) slowframes (5) story-i18n (17) text121 (68) pwa18 (89) desktop (73) order158 (12) security (26) together19 (32) r3narrow28 (27) hardcore (2) parish (94) longnight17 (68) ghost18 (17) mounts84 (25) kit12 (75) sync19 (74) heist16 (0) roads86 (19) traversal (2) creatures (8) foundation (1) dread (18) ambient199 (3) presets (7).
+
+Two went red in that run and are not this phase's doing:
+- `flourish11`, "no swing, no trail": the idle weapon sways on the wall clock, so two pictures taken a moment apart could differ by the sway alone. A by-turns failure that was already there. The check now holds the clock still across the pair; three runs green after.
+- `mast123`, the hound count at the mast (the known by-turns failure, `HANDOVER.md` §3 A2): red once, green on two reruns. Its cause is still Stage 1's to write down.
+
+Three suites went red because of this phase and were mended:
+- `creature-life` and `motion10` compare the foes' behaviour with the animations on and off. The first build read `e.facing` to decide who was behind whom, and `e.facing` is written by the animations. A rule must not depend on a picture: foes now have a heading of their own that only the rules write (`e.gaze`).
+- `motion10`'s lantern trace places three idle foes round the traveller; they now face them, so they see them at once as before.
 
 ## Pictures (Cinematic, 3D view; preset and `R3D.active()` read before each film)
 
