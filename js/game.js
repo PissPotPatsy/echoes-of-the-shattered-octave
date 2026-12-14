@@ -175,7 +175,7 @@ function hydrate(e) {
   if (e._h) return e; e._h = true;
   if (e.kind === 'enemy') {
     const d = ENEMIES[e.type]; e.def = d; e.hp = d.hp; e.hpMax = d.hp; e.sprite = d.sprite; e.scale = d.scale || 1; e.yOff = d.yOff || 0; e.state = e.passive ? 'passive' : 'idle'; e.solid = true; e.radius = 0.35;
-    e.homeX = e.x; e.homeY = e.y; e.cool = 0; e.stun = 0; e.fifthN = 0; e.wanderT = 0; e.name = e.name || (d.core ? NAMES_POOL[rndi(0, NAMES_POOL.length - 1)] : null); e.alertT = 0;
+    e.homeX = e.x; e.homeY = e.y; e.cool = 0; e.stun = 0; e.fifthN = 0; e.wanderT = 0; e.name = e.name || (d.core ? NAMES_POOL[rndi(0, NAMES_POOL.length - 1)] : null); e.alertT = 0; if (Number.isFinite(e.facing)) e.gaze = e.facing;
   }
   if (e.kind === 'npc') { e.homeX = e.x; e.homeY = e.y; e.wanderT = rnd(0, 3); e.dir = rnd(0, 6.28); }
   return e;
@@ -367,7 +367,7 @@ function updateInvestigation(e, dt) {
   const dx = target.x - e.x, dy = target.y - e.y, distance = Math.hypot(dx, dy);
   if (target.left <= 0) { delete e.investigation; e.state = 'idle'; return false; }
   if (distance > 0.6) {
-    e.facing = Math.atan2(dy, dx);
+    e.facing = Math.atan2(dy, dx); e.gaze = e.facing;
     moveWithSlide(e, dx / distance * (e.lawGuard ? 1.6 : e.def.speed) * dt, dy / distance * (e.lawGuard ? 1.6 : e.def.speed) * dt, e);
   }
   return true;
@@ -572,13 +572,17 @@ function enemyUpdate(e, dt) {
   }
   const canSee = dist < 7 * (UPG.weatherFx ? UPG.weatherFx.sight : 1) && los(e.x, e.y, c.x, c.y);
   const hearRange = (1.5 + G.noise * (d.noiseLure ? 1.4 : 0.8) + (G.flags.thread_kept && d.cacophony ? 0.8 : 0)) * (UPG.weatherFx ? UPG.weatherFx.hear : 1);
+  // (Phase 200) A foe that has not noticed you sees only what is in front of it, and hears less of what is behind it
+  // (BEHIND_HEAR). Before, it saw all round, so the blow from behind could only ever be a shot from far off.
+  const unaware = e.state === 'idle' || e.state === 'investigate', back = unaware && isBehind(e, c.x, c.y);
+  const sees = canSee && !back, hearR = back ? hearRange * BEHIND_HEAR : hearRange;
   if (e.state === 'investigate') {
-    if ((canSee && dist < 5) || dist < hearRange) { delete e.investigation; e.state = 'idle'; }
+    if ((sees && dist < 5) || dist < hearR) { delete e.investigation; e.state = 'idle'; }
     else if (updateInvestigation(e, dt)) return;
   }
   if (e.state === 'idle') {
-    if ((canSee && dist < 5) || (dist < hearRange && !e.guard) || (e.guard && canSee && dist < 4)) { e.state = 'chase'; if (d.shriek) drownedShriek(e); Audio_.sfx.enemy(d, 'alert'); }
-    else if (!e.guard) { e.wanderT -= dt; if (e.wanderT <= 0) { e.wanderT = rnd(1, 4); e.wdir = rnd(0, 6.28); } if (dist2(e.x, e.y, e.homeX, e.homeY) < 9 && e.wanderT > 1.5) moveWithSlide(e, Math.cos(e.wdir) * d.speed * 0.3 * dt, Math.sin(e.wdir) * d.speed * 0.3 * dt, e); }
+    if ((sees && dist < 5) || (dist < hearR && !e.guard) || (e.guard && sees && dist < 4)) { e.state = 'chase'; if (d.shriek) drownedShriek(e); Audio_.sfx.enemy(d, 'alert'); }
+    else if (!e.guard) { e.wanderT -= dt; if (e.wanderT <= 0) { e.wanderT = rnd(1, 4); e.wdir = rnd(0, 6.28); } if (dist2(e.x, e.y, e.homeX, e.homeY) < 9 && e.wanderT > 1.5) { moveWithSlide(e, Math.cos(e.wdir) * d.speed * 0.3 * dt, Math.sin(e.wdir) * d.speed * 0.3 * dt, e); e.gaze = e.wdir; } }
     return;
   }
   // chase
@@ -714,6 +718,30 @@ function openCache(e) {
   for (let i = 0; i < rolls; i++) got.push(gainItem(pickWeighted(T.table)));
   msg(`You force the strongbox. Inside: ${got.join('; ')}.`, 'good', 6000);
 }
+// A blow from behind on a foe that has not noticed you (Phase 200). The game has promised it since the Combat roadmap
+// ("Backstab unaware (idle) enemies from behind for 3x critical damage (4x with Carder's Knife or throwing knives)") and
+// sold the advantage for it (Shadow of the Culvert: "4x damage instead of 3x"), and nothing ever read either.
+//   unnoticed   idle, or looking into a noise; never one already after you, never a staged (passive) figure, never a
+//               boss or one of the story's own (the same list updateInvestigation leaves alone)
+//   behind      the same third of the circle the pickpocket's "Behind" uses (pocketRisk), from the way it is looking (lookOf)
+// (fx, fy) is where the blow comes from and who strikes: you, or in co-op your partner (js/partner19.js). No random number.
+const BEHIND_HEAR = 0.4;   // [PROPOSED] how much of its hearing reaches behind an idle foe (enemyUpdate)
+// Which way a foe is looking, for the rules (who notices, the blow from behind). It is e.gaze, kept by the rules
+// themselves: set where the foe is placed facing a way, and whenever its own step walks it somewhere. It is NOT e.facing,
+// which the pictures own and write as they animate (js/anim.js, js/creature-life.js): a rule that read it would come out
+// differently with the animations switched off (test/creature-life, test/motion10).
+function lookOf(e) { return Number.isFinite(e.gaze) ? e.gaze : 0; }
+function isBehind(e, fx, fy) {
+  const heading = lookOf(e);
+  return Math.abs(normAng(Math.atan2(fy - e.y, fx - e.x) - heading)) > Math.PI * 2 / 3;
+}
+function behindMult(e, w, fx, fy, who) {
+  if (e.kind !== 'enemy' || (e.state !== 'idle' && e.state !== 'investigate')) return 1;
+  const d = e.def || {}; if (d.boss || d.wildsBoss || d.coda || ['wearer', 'weaver', 'pressman', 'aegis', 'horn'].includes(e.type)) return 1;
+  if (!isBehind(e, fx == null ? Engine.cam.x : fx, fy == null ? Engine.cam.y : fy)) return 1;
+  const p = who || G.player;
+  return (w.behind === 4 || (p.advantages && p.advantages.backstabber) || (p.perks && p.perks.backstabber)) ? 4 : 3;
+}
 function attack(dirLabel) {
   const p = G.player; const w = currentWeapon(); if (G.attack.t > 0 || G.song.t > 0) return;
   if (w.type === 'glass' && G.glassLock > 0) { msg('Your glass arm is locked rigid, ringing flat.', 'bad', 1500); return; }
@@ -754,12 +782,14 @@ function attack(dirLabel) {
   if (w.cleave && d.core) dmg = Math.floor(dmg * 1.2);
   if (d.armored && w.blunt) dmg = Math.floor(dmg * 1.5);
   else if (d.armored && w.type !== 'glass') dmg = Math.max(1, dmg - 3);
+  const behind = behindMult(e, w); if (behind > 1) dmg *= behind;
   if (d.coda) dmg = codaShield(e, dmg);
   e.hp -= dmg; e.flash = true; setTimeout(() => e.flash = false, 90);
   if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(); Audio_.sfx.bell(); } else Audio_.sfx.hit();
   Audio_.sfx.enemy(d, 'hurt');
   if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
   if (dmg > 0) msg(w.type === 'bolt' ? `Your bolt takes ${theName(d.name, false)} for ${dmg}.` : w.type === 'shot' ? `Your shot breaks on ${theName(d.name, false)} for ${dmg}.` : `Your ${dirLabel || 'blow'} lands on ${theName(d.name, false)} for ${dmg}.`, '', 1800);
+  if (behind > 1 && dmg > 0) msg(behind >= 4 ? 'From behind, unseen: four times the blow.' : 'From behind, unseen: three times the blow.', 'good', 2200);
   if (e.hp <= 0) killEnemy(e, w.type === 'glass');
 }
 

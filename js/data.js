@@ -156,7 +156,7 @@ const WEAPONS = {
   pistol: { name: 'Glass-Shot Pistol', img: 'fp_pistol', dmg: [9, 18], reach: 9, noise: 4.5, speed: 0.9, type: 'shot', ranged: true, ammo: 'pellets', value: 45,
     desc: 'Fires Aether-Glass pellets. Breaks hounds at a distance. Loud as a door slammed in church.' },
   hands: { name: 'Bare Hands', img: 'fp_hands', dmg: [1, 3], reach: 1.1, noise: 1.0, speed: 0.4, type: 'iron', innate: true, desc: 'Fists.' },
-  knife: { name: 'Carder\'s Knife', img: 'fp_knife', dmg: [2, 7], reach: 1.1, noise: 0.7, speed: 0.28, type: 'iron', value: 8,
+  knife: { name: 'Carder\'s Knife', img: 'fp_knife', dmg: [2, 7], reach: 1.1, noise: 0.7, speed: 0.28, type: 'iron', value: 8, behind: 4,
     desc: 'A wool-carder\'s blade. Quick and nearly silent. It will not trouble a golem.' },
   longsword: { name: 'Synod Longsword', img: 'fp_longsword', dmg: [6, 13], reach: 1.65, noise: 1.9, speed: 0.55, type: 'iron', value: 48,
     desc: 'Arsenal steel from the Fortis Synod. Long reach, good edge.' },
