@@ -216,7 +216,7 @@ function animCreature(e, dt, T) {
     if (comp) pick = comp;
     else if (e.companion && e.sprite === 'lyra') pick = null;
     else if (e._strike > 0) pick = '_a2';
-    else if (isEnemy && e.state === 'chase' && !e.stun && ((d.reach && dCam < d.reach + 0.35 && e.cool != null && e.cool < 0.38) || (shot != null && shot < 0.6 && shot > 0))) pick = '_a1';
+    else if (isEnemy && e.state === 'chase' && !e.stun && ((d.reach && dCam < d.reach + 0.35 && e.cool != null && e.cool < (typeof STRIKE200 !== 'undefined' ? STRIKE200.windOf(e) : 0.38)) || (shot != null && shot < 0.6 && shot > 0))) pick = '_a1';
     else if (d.horn && horn != null && horn > 0 && horn < 1) pick = '_a1';
     else if (d.horn) pick = [null, '_w1', null, '_w2'][Math.floor(((T * 0.45 + s) % 4 + 4) % 4)];
     else if (hover) pick = [null, '_w1', null, '_w2'][Math.floor(((T * 1.4 + s) % 4 + 4) % 4)];

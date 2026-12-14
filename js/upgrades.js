@@ -225,7 +225,7 @@ function renderSpellmaker() {
 Object.assign(WEAPONS, {
   throwknife: {
     name: 'Throwing Knives', img: 'fp_knife', dmg: [5, 11], reach: 7.5, noise: 0.5, speed: 0.32,
-    type: 'iron', ranged: true, ammo: 'tknives', value: 22,
+    type: 'iron', ranged: true, ammo: 'tknives', value: 22, behind: 4,
     desc: 'Balanced carder\'s blades for silent ranged work. Recuperable and deadly from behind.',
   },
   tobin_blade: {
@@ -240,7 +240,7 @@ Object.assign(WEAPONS, {
   },
   sable_dagger: {
     name: 'Sable\'s Ivory Nib-Knife', img: 'fp_knife', dmg: [6, 13], reach: 1.25, noise: 0.4, speed: 0.25,
-    type: 'glass', value: 125, rare: true,
+    type: 'glass', value: 125, rare: true, behind: 4,
     desc: 'A Veil scribe\'s stylus-knife tipped with lilac glass. Nearly silent; devastating from behind.',
   },
 });

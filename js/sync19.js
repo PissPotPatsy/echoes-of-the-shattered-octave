@@ -443,7 +443,7 @@ const SYNC19 = (function () {
   function windingUp(e) {
     const d = e.def || {};
     if (isNum(e.shotT) && e.shotT > 0 && e.shotT < 0.6) return true;
-    if (!d.reach || !isNum(e.cool) || e.cool >= 0.38) return false;
+    if (!d.reach || !isNum(e.cool) || e.cool >= (typeof STRIKE200 !== 'undefined' ? STRIKE200.windOf(e) : 0.38)) return false;
     const g = H.gs, tx = e.p19t === 'guest' && g ? g.x : Engine.cam.x, ty = e.p19t === 'guest' && g ? g.y : Engine.cam.y;
     return Math.hypot(tx - e.x, ty - e.y) < d.reach + 0.35;
   }

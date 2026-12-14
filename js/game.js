@@ -714,6 +714,17 @@ function openCache(e) {
   for (let i = 0; i < rolls; i++) got.push(gainItem(pickWeighted(T.table)));
   msg(`You force the strongbox. Inside: ${got.join('; ')}.`, 'good', 6000);
 }
+// A blow from behind on a foe that has not noticed you (Phase 200). The game has promised it since the Combat roadmap
+// ("Backstab unaware (idle) enemies from behind for 3x critical damage (4x with Carder's Knife or throwing knives)") and
+// sold the perk for it (Shadow of the Culvert: "4x damage instead of 3x"), and nothing ever read either. Unnoticed: idle
+// or looking into a noise, never one already after you, never a staged (passive) figure. Behind: the same third of the
+// circle the pickpocket's "Behind" uses (pocketRisk), from the heading its picture shows. No random number is drawn.
+function behindMult(e, w) {
+  if (e.kind !== 'enemy' || (e.state !== 'idle' && e.state !== 'investigate')) return 1;
+  const heading = Number.isFinite(e.facing) ? e.facing : (Number.isFinite(e.dir) ? e.dir : 0);
+  if (Math.abs(normAng(Math.atan2(Engine.cam.y - e.y, Engine.cam.x - e.x) - heading)) <= Math.PI * 2 / 3) return 1;
+  return (w.behind === 4 || (G.player.perks && G.player.perks.backstabber)) ? 4 : 3;
+}
 function attack(dirLabel) {
   const p = G.player; const w = currentWeapon(); if (G.attack.t > 0 || G.song.t > 0) return;
   if (w.type === 'glass' && G.glassLock > 0) { msg('Your glass arm is locked rigid, ringing flat.', 'bad', 1500); return; }
@@ -754,12 +765,14 @@ function attack(dirLabel) {
   if (w.cleave && d.core) dmg = Math.floor(dmg * 1.2);
   if (d.armored && w.blunt) dmg = Math.floor(dmg * 1.5);
   else if (d.armored && w.type !== 'glass') dmg = Math.max(1, dmg - 3);
+  const behind = behindMult(e, w); if (behind > 1) dmg *= behind;
   if (d.coda) dmg = codaShield(e, dmg);
   e.hp -= dmg; e.flash = true; setTimeout(() => e.flash = false, 90);
   if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(); Audio_.sfx.bell(); } else Audio_.sfx.hit();
   Audio_.sfx.enemy(d, 'hurt');
   if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
   if (dmg > 0) msg(w.type === 'bolt' ? `Your bolt takes ${theName(d.name, false)} for ${dmg}.` : w.type === 'shot' ? `Your shot breaks on ${theName(d.name, false)} for ${dmg}.` : `Your ${dirLabel || 'blow'} lands on ${theName(d.name, false)} for ${dmg}.`, '', 1800);
+  if (behind > 1 && dmg > 0) msg(behind >= 4 ? 'From behind, unseen: four times the blow.' : 'From behind, unseen: three times the blow.', 'good', 2200);
   if (e.hp <= 0) killEnemy(e, w.type === 'glass');
 }
 
