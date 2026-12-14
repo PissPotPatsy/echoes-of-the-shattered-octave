@@ -572,12 +572,16 @@ function enemyUpdate(e, dt) {
   }
   const canSee = dist < 7 * (UPG.weatherFx ? UPG.weatherFx.sight : 1) && los(e.x, e.y, c.x, c.y);
   const hearRange = (1.5 + G.noise * (d.noiseLure ? 1.4 : 0.8) + (G.flags.thread_kept && d.cacophony ? 0.8 : 0)) * (UPG.weatherFx ? UPG.weatherFx.hear : 1);
+  // (Phase 200) A foe that has not noticed you sees only what is in front of it, and hears less of what is behind it
+  // (BEHIND_HEAR). Before, it saw all round, so the blow from behind could only ever be a shot from far off.
+  const unaware = e.state === 'idle' || e.state === 'investigate', back = unaware && isBehind(e, c.x, c.y);
+  const sees = canSee && !back, hearR = back ? hearRange * BEHIND_HEAR : hearRange;
   if (e.state === 'investigate') {
-    if ((canSee && dist < 5) || dist < hearRange) { delete e.investigation; e.state = 'idle'; }
+    if ((sees && dist < 5) || dist < hearR) { delete e.investigation; e.state = 'idle'; }
     else if (updateInvestigation(e, dt)) return;
   }
   if (e.state === 'idle') {
-    if ((canSee && dist < 5) || (dist < hearRange && !e.guard) || (e.guard && canSee && dist < 4)) { e.state = 'chase'; if (d.shriek) drownedShriek(e); Audio_.sfx.enemy(d, 'alert'); }
+    if ((sees && dist < 5) || (dist < hearR && !e.guard) || (e.guard && sees && dist < 4)) { e.state = 'chase'; if (d.shriek) drownedShriek(e); Audio_.sfx.enemy(d, 'alert'); }
     else if (!e.guard) { e.wanderT -= dt; if (e.wanderT <= 0) { e.wanderT = rnd(1, 4); e.wdir = rnd(0, 6.28); } if (dist2(e.x, e.y, e.homeX, e.homeY) < 9 && e.wanderT > 1.5) moveWithSlide(e, Math.cos(e.wdir) * d.speed * 0.3 * dt, Math.sin(e.wdir) * d.speed * 0.3 * dt, e); }
     return;
   }
@@ -716,14 +720,22 @@ function openCache(e) {
 }
 // A blow from behind on a foe that has not noticed you (Phase 200). The game has promised it since the Combat roadmap
 // ("Backstab unaware (idle) enemies from behind for 3x critical damage (4x with Carder's Knife or throwing knives)") and
-// sold the perk for it (Shadow of the Culvert: "4x damage instead of 3x"), and nothing ever read either. Unnoticed: idle
-// or looking into a noise, never one already after you, never a staged (passive) figure. Behind: the same third of the
-// circle the pickpocket's "Behind" uses (pocketRisk), from the heading its picture shows. No random number is drawn.
-function behindMult(e, w) {
-  if (e.kind !== 'enemy' || (e.state !== 'idle' && e.state !== 'investigate')) return 1;
+// sold the advantage for it (Shadow of the Culvert: "4x damage instead of 3x"), and nothing ever read either.
+//   unnoticed   idle, or looking into a noise; never one already after you, never a staged (passive) figure, never a
+//               boss or one of the story's own (the same list updateInvestigation leaves alone)
+//   behind      the same third of the circle the pickpocket's "Behind" uses (pocketRisk), from the heading its picture shows
+// (fx, fy) is where the blow comes from and who strikes: you, or in co-op your partner (js/partner19.js). No random number.
+const BEHIND_HEAR = 0.4;   // [PROPOSED] how much of its hearing reaches behind an idle foe (enemyUpdate)
+function isBehind(e, fx, fy) {
   const heading = Number.isFinite(e.facing) ? e.facing : (Number.isFinite(e.dir) ? e.dir : 0);
-  if (Math.abs(normAng(Math.atan2(Engine.cam.y - e.y, Engine.cam.x - e.x) - heading)) <= Math.PI * 2 / 3) return 1;
-  return (w.behind === 4 || (G.player.perks && G.player.perks.backstabber)) ? 4 : 3;
+  return Math.abs(normAng(Math.atan2(fy - e.y, fx - e.x) - heading)) > Math.PI * 2 / 3;
+}
+function behindMult(e, w, fx, fy, who) {
+  if (e.kind !== 'enemy' || (e.state !== 'idle' && e.state !== 'investigate')) return 1;
+  const d = e.def || {}; if (d.boss || d.wildsBoss || d.coda || ['wearer', 'weaver', 'pressman', 'aegis', 'horn'].includes(e.type)) return 1;
+  if (!isBehind(e, fx == null ? Engine.cam.x : fx, fy == null ? Engine.cam.y : fy)) return 1;
+  const p = who || G.player;
+  return (w.behind === 4 || (p.advantages && p.advantages.backstabber) || (p.perks && p.perks.backstabber)) ? 4 : 3;
 }
 function attack(dirLabel) {
   const p = G.player; const w = currentWeapon(); if (G.attack.t > 0 || G.song.t > 0) return;

@@ -16,6 +16,7 @@ const fs = require('fs'), path = require('path');
 const out = process.argv[2]; if (!out) { console.error('usage: node tools/dev/fightfilm.js <outdir> [key=value ...]'); process.exit(2); }
 const A = { foe: 'legionnaire', calling: '2', weapon: 'sword', combat: 'old', map: 'clearing', x: '16.5', y: '9.0', dir: '-90', gap: '1.6', steps: '300', every: '3', swing: '40', swingFrom: '30', dirs: 'chop down,slash right', block: '0', back: '0', tod: '0.45', hp: '400', seed: '77' };
 for (const kv of process.argv.slice(3)) { const i = kv.indexOf('='); if (i > 0) A[kv.slice(0, i)] = kv.slice(i + 1); }
+A.every = String(Math.max(1, +A.every | 0)); A.steps = String(Math.max(+A.every, +A.steps | 0));
 (async () => {
   fs.mkdirSync(out, { recursive: true }); for (const f of fs.readdirSync(out)) if (/^f\d+\.png$/.test(f)) fs.unlinkSync(path.join(out, f));
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -61,5 +62,5 @@ for (const kv of process.argv.slice(3)) { const i = kv.indexOf('='); if (i > 0) 
   const trace = await page.evaluate(() => window.__trace);
   fs.writeFileSync(path.join(out, 'trace.json'), JSON.stringify({ args: A, live, cols: ['step', 'x', 'y', 'hp', 'fatigue', 'foeHp', 'foeDead', 'foeState', 'foeX', 'foeY', 'foeCool', 'foeStun', 'swing'], rows: trace }) + '\n');
   const last = trace[trace.length - 1]; console.log('frames', n, 'end: hp', last[3], 'foe', last[5], last[6] ? 'dead' : last[7], errs.length ? 'ERRORS ' + JSON.stringify(errs.slice(0, 3)) : '');
-  await browser.close();
+  await browser.close(); if (errs.length) process.exit(1);
 })().catch((e) => { console.error(e); process.exit(1); });

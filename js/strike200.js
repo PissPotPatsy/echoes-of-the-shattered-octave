@@ -9,9 +9,9 @@
 //
 //    your swing     click, and the weapon draws back (the wind-up); the blow is found, rolled and dealt on the step the
 //                   picture shows it coming through, 40% of the way into the swing (20% for a shot). The swing takes as
-//                   long as it always did, so nothing is slower; a maul's wind-up is twice a knife's because its swing is.
+//                   long as it always did, so nothing is slower; a great maul's wind-up is four times a knife's because its swing is.
 //                   A foe that has stepped away by then is missed. A heavy blow taken mid wind-up breaks the swing.
-//    their swing    a foe in reach draws back first, for a time set by its weight, and is committed: it does not follow
+//    their swing    a foe in reach draws back first, for a time set by its weight (counted in the same ticks), and is committed: it does not follow
 //                   you while it winds, and the blow comes when the wind-up ends. Step out of reach and it finds air and
 //                   is left open a moment longer. Its first blow winds up like every other.
 //    the guard      a parried blow staggers the one who threw it. A blocked blow still shoves you back, half as far.
@@ -25,9 +25,11 @@
 //
 //  Rules kept: nothing here calls Math.random (a swing draws exactly the numbers it drew before, at the strike instead of
 //  the click); every timer is counted in whole ticks of 1/7200 s summed from the step (a sixtieth is 120, a thirtieth
-//  240) and every threshold is a multiple of 240, so a world stepped in thirtieths strikes on the same instant as one
-//  stepped in sixtieths; nothing reads the wall clock; nothing is saved (a swing in the air is not kept by a save).
-//  Reduce motion: no jolt of the view, and the hold is at its shortest.
+//  240); your wind-up is a whole number of thirtieths and a foe's a whole number of sixtieths, so a world stepped in
+//  thirtieths strikes on the same instant as one stepped in sixtieths; nothing reads the wall clock; nothing is saved (a swing in the air is not kept by a save).
+//  Reduce motion: no jolt of the view and no hold. The hold also obeys the Hit-stop switch (js/flourish11.js) and is
+//  left out while a partner is in the game (it would hold the host's sending too).
+//  Not here yet: two blades (dual wield) keep the old timing, because the hand is chosen inside the swing.
 //
 //  Wrapped, never edited: attack, update, enemyUpdate, damagePlayer (this module is the outermost of each but for
 //  js/mast123.js). js/anim.js and js/sync19.js ask windOf() how long a foe's wind-up pose shows.
@@ -40,13 +42,13 @@ const STRIKE200 = (function () {
   const U = 7200, STEP = 240;                              // ticks a second; every threshold is a multiple of STEP
   const B = {
     F_MELEE: 0.4, F_RANGED: 0.2,                           // how far into the swing the blow lands
-    WIND: { light: 0.3, mid: 0.45, heavy: 0.6, golem: 0.75 },   // seconds a foe draws back, by its weight
+    WIND: { light: 9, mid: 14, heavy: 18, golem: 22 },    // thirtieths of a second a foe draws back, by its weight
     OLD_POSE: 0.38,                                        // the wind-up pose's old fixed lead (js/anim.js)
-    WHIFF: 0.35,                                           // extra seconds a foe is open after it finds air
+    WHIFF: 10,                                             // extra thirtieths a foe is open after it finds air
     PARRY_STUN: 0.9,                                       // a parried foe staggers this long
     KNOCK: 0.3, KNOCK_MAX: 0.6, KNOCK_SPEED: 5,            // tiles a landed blow shoves a foe: KNOCK x weapon mass / foe heft
     BREAK_AT: 0.85,                                        // mass / heft at which a blow breaks a foe's wind-up
-    BREAK_STUN: 0.3,
+    BREAK_STUN: 0.3, BREAK_COOL: 20,                       // a broken wind-up: staggered this long, and this many thirtieths before it can wind again
     PUSH: 2.2, PUSH_MIN: 0.08, PUSH_MAX: 0.55, PUSH_SPEED: 3.5,   // tiles a blow shoves you: PUSH x share of health lost
     SWING_BREAK: 0.12,                                     // a blow taking this share of your health breaks your swing
     STOP: 1.5,                                             // hit-stop: round(STOP x mass) steps of a thirtieth
@@ -59,7 +61,7 @@ const STRIKE200 = (function () {
     wide: '{0} swings wide.',
   };
   const st = { pend: null, inStrike: false, stop: 0, striker: null, knocks: [], push: null,
-    winds: 0, strikes: 0, whiffs: 0, enemyWinds: 0, enemyWhiffs: 0, parryStaggers: 0, breaks: 0, swingBreaks: 0, stops: 0, lastNeed: 0 };
+    winds: 0, strikes: 0, enemyWinds: 0, enemyWhiffs: 0, parryStaggers: 0, breaks: 0, swingBreaks: 0, stops: 0, lastNeed: 0 };
   const warned = {}, warnOnce = (k, e) => { if (!warned[k]) { warned[k] = true; try { console.warn('strike200: ' + k, e); } catch (_) { /* no console */ } } };
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const ticks = (dt) => Math.round(dt * U);
@@ -70,7 +72,11 @@ const STRIKE200 = (function () {
   function load() { try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o.on === 'boolean') S.on = o.on; } catch (e) { /* default */ } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
   function setOn(v) { S.on = !!v; save(); if (!S.on) reset(); }
-  function reset() { if (st.pend && typeof G !== 'undefined' && G.attack) G.attack.t = 0; st.pend = null; st.stop = 0; st.knocks.length = 0; st.push = null; st.striker = null; }
+  function reset() {
+    if (st.pend && typeof G !== 'undefined' && G.attack) G.attack.t = 0;
+    st.pend = null; st.stop = 0; st.knocks.length = 0; st.push = null; st.striker = null;
+    try { for (const e of G.ents) if (e.s200) { e.s200 = null; e.s200n = 0; } } catch (e) { /* no world yet */ }
+  }
 
   // ---------------------------------------------------------------- weights
   function weaponMass() {
@@ -78,14 +84,13 @@ const STRIKE200 = (function () {
   }
   function classOf(e) { try { return typeof ARMS12 === 'object' ? ARMS12.classify(e) : 'light'; } catch (err) { return 'light'; } }
   function heftOf(e) { const c = classOf(e); return c === 'boss' ? Infinity : c === 'heavy' ? 2.4 : clamp(((e.def && e.def.hp) || 20) / 30, 0.6, 1.6); }
-  // how long this foe draws back before its blow (also how long its wind-up pose shows)
+  // how long this foe draws back before its blow, in seconds (a whole number of thirtieths)
   function windOf(e) {
     if (!S.on) return B.OLD_POSE;
     const d = (e && e.def) || {};
-    if (d.wind200) return d.wind200;
-    if (e && e.type === 'golem') return B.WIND.golem;
+    if (e && e.type === 'golem') return B.WIND.golem / 30;
     const c = classOf(e);
-    return c === 'boss' || c === 'heavy' ? B.WIND.heavy : d.cacophony ? B.WIND.light : B.WIND.mid;
+    return (c === 'boss' || c === 'heavy' ? B.WIND.heavy : d.cacophony ? B.WIND.light : B.WIND.mid) / 30;
   }
   const baseCool = (e) => (e.type === 'golem' ? 2.2 : (e.def && e.def.cacophony ? 1.1 : 1.5));   // js/game.js enemyUpdate's own numbers
 
@@ -109,7 +114,11 @@ const STRIKE200 = (function () {
         if (w.type === 'glass' && G.glassLock > 0) return _at.apply(this, arguments);
         if (w.ammo && !((p[w.ammo] || 0) > 0)) return _at.apply(this, arguments);
         // guard up with a shield: that click is the shield bash (js/arms12.js), which has its own timing
-        if (typeof UPG !== 'undefined' && UPG.blocking && UPG.parryCool > 0 && typeof ARMS12 === 'object' && ARMS12.S.bash && ARMS12.shieldUsable()) return _at.apply(this, arguments);
+        if (typeof ARMS12 === 'object') {
+          if (ARMS12.st.bashT > 0) return undefined;                          // mid-bash: no swing (as js/arms12.js has it)
+          if (ARMS12.dualActive()) return _at.apply(this, arguments);         // two blades: the old timing, for now
+          if (typeof UPG !== 'undefined' && UPG.blocking && UPG.parryCool > 0 && ARMS12.S.bash && ARMS12.shieldUsable() && ARMS12.bash(false)) return undefined;   // the bash was thrown
+        }
         const sp = w.speed > 0 ? w.speed : 0.4, f = w.ranged ? B.F_RANGED : B.F_MELEE;
         const need = Math.max(STEP, Math.round(f * sp * 30) * STEP);
         st.pend = { dir: dirLabel, n: 0, need, weapon: p.weapon, speed: sp };
@@ -135,13 +144,22 @@ const STRIKE200 = (function () {
       const want = Math.min(B.KNOCK_MAX, B.KNOCK * m / heft);
       if (want >= 0.05 && typeof ARMS12 === 'object') { const k = ARMS12.planKnock(e, want); if (k.dist > 0) st.knocks.push({ e, ux: k.ux, uy: k.uy, left: k.dist }); }
       if (m / heft >= B.BREAK_AT && e.state === 'chase' && e.s200 === 'wind') {           // it was drawing back: the blow breaks it
-        e.s200 = null; e.cool = Math.max(e.cool, baseCool(e) * 0.6); e.stun = Math.max(e.stun || 0, B.BREAK_STUN); st.breaks++;
+        e.s200 = null; e.s200n = 0; e.s200miss = 2; e.cool = Math.max(windOf(e) + B.BREAK_COOL / 30, 0); e.stun = Math.max(e.stun || 0, B.BREAK_STUN); st.breaks++;
       }
     }
     if (landed) {
-      const n = Math.max(1, Math.round(B.STOP * m)); st.stop = (reduced() ? 1 : n) * STEP; st.stops++;
+      if (holdAllowed()) { st.stop = Math.max(1, Math.round(B.STOP * m)) * STEP; st.stops++; }
       try { if (!reduced() && typeof FEEL === 'object' && FEEL.state) FEEL.state.shake = Math.max(FEEL.state.shake || 0, clamp(B.JOLT * m, 0, 0.3)); } catch (e) { /* no view feel */ }
     }
+  }
+
+  // the hold on a landed blow: not under Reduce motion, not with Hit-stop switched off, not with a partner in the game
+  function holdAllowed() {
+    try {
+      if (reduced() || (typeof GFX !== 'undefined' && GFX.hitstop === false)) return false;
+      if (typeof PARTNER19 !== 'undefined' && PARTNER19.S && PARTNER19.S.active) return false;
+    } catch (e) { return false; }
+    return true;
   }
 
   // ---------------------------------------------------------------- shoves (a foe's, and yours)
@@ -153,11 +171,12 @@ const STRIKE200 = (function () {
       e.x = nx; e.y = ny; k.left -= s; if (k.left <= 1e-4) st.knocks.splice(i, 1);
     }
     const p = st.push; if (!p) return;
-    const c = Engine.cam, s = Math.min(p.left, B.PUSH_SPEED * dt), nx = c.x + p.ux * s, ny = c.y + p.uy * s;
-    let ok = !solidAt(nx, ny);
-    try { if (ok && (G.map.lvls || G.map.smooth) && G.map.groundAt(nx, ny) < feetOf(G.player) - 0.5) ok = false; } catch (e) { /* flat */ }   // never off a ledge
+    const c = Engine.cam, s = Math.min(p.left, B.PUSH_SPEED * dt), dx = p.ux * s, dy = p.uy * s;
+    let ok = true;
+    try { if ((G.map.lvls || G.map.smooth) && G.map.groundAt(c.x + dx, c.y + dy) < feetOf(G.player) - 0.5) ok = false; } catch (e) { /* flat */ }   // never off a ledge
     if (!ok) { st.push = null; return; }
-    c.x = nx; c.y = ny; p.left -= s; if (p.left <= 1e-4) st.push = null;
+    const hit = playerMove(c, dx, dy);                                        // the game's own way of moving you: walls stop it
+    p.left -= s; if (p.left <= 1e-4 || (hit.bx && hit.by)) st.push = null;
   }
 
   // ---------------------------------------------------------------- the step
@@ -182,31 +201,40 @@ const STRIKE200 = (function () {
   // ---------------------------------------------------------------- their swing
   function wireEnemies() {
     const _eu = enemyUpdate;
+    const run = (self, args, e) => { const was = st.striker; st.striker = e; try { return _eu.apply(self, args); } finally { st.striker = was; } };
     enemyUpdate = function (e, dt) {
       if (!S.on || !e || e.kind !== 'enemy' || e.dead || e.hidden || !e.def) return _eu.apply(this, arguments);
-      const d = e.def;
-      if (e.state !== 'chase' || e.stun > 0 || !d.reach) { if (e.s200 && (e.state !== 'chase' || e.stun > 0)) e.s200 = null; return run(this, arguments, e); }
-      let tg, dist, inReach;
-      try { tg = targetOf(e); dist = Math.hypot(tg.x - e.x, tg.y - e.y); inReach = dist <= d.reach && Math.abs(feetOf(e) - tg.feet) <= MELEE_RISE; } catch (err) { warnOnce('reach', err); return run(this, arguments, e); }
+      const d = e.def; if (e.s200miss > 0) e.s200miss--;
+      if (e.state !== 'chase' || e.stun > 0 || !d.reach) { if (e.s200) { e.s200 = null; e.s200n = 0; } return run(this, arguments, e); }
+      let tg, inReach;
+      try { tg = targetOf(e); inReach = Math.hypot(tg.x - e.x, tg.y - e.y) <= d.reach && Math.abs(feetOf(e) - tg.feet) <= MELEE_RISE; } catch (err) { warnOnce('reach', err); return run(this, arguments, e); }
       const W = windOf(e);
-      if (e.s200 === 'wind') {
-        if (!inReach) {
-          e.cool -= dt;                                       // committed: the blow comes whether you are there or not
-          if (e.cool <= 0) {
-            e.s200 = null; e.cool = baseCool(e) + B.WHIFF; e._strike = 0.22; st.enemyWhiffs++;
-            try { Audio_.sfx.swing(); } catch (err) { /* no sound */ }
-            if (!tg.guest) say(T(TX.wide, theName(d.name, true)), '', 1400);
-          }
-          return undefined;                                   // and it does not follow you while it winds
+      if (e.s200 !== 'wind') {
+        // not winding yet. A first blow (cooldown at nothing) is given its wind-up; then the game's own step runs, and
+        // only if that step really counted the cooldown down (it does not for a hound afraid of glass, a netted or
+        // routed foe, one under a disguise's eye...) and it has come within the wind-up is the foe committed.
+        if (inReach && e.cool <= 0) { e.cool = W; e.s200miss = 2; }   // (s200miss: not a blow just struck, for the guest's picture, js/sync19.js)
+        const c0 = e.cool, r = run(this, arguments, e);
+        if (inReach && e.state === 'chase' && !(e.stun > 0) && e.cool < c0 && e.cool > 0 && e.cool <= W + 1e-6) {
+          e.s200 = 'wind'; e.s200n = Math.max(1, Math.round(e.cool * 60)) * (STEP / 2); st.enemyWinds++;
         }
-        const r = run(this, arguments, e);
-        if (e.cool > W) e.s200 = null;                        // the blow fell (the game wound its cooldown again)
         return r;
       }
-      if (inReach && e.cool <= W) { if (e.cool <= 0) e.cool = W; e.s200 = 'wind'; st.enemyWinds++; }
-      return run(this, arguments, e);
+      // winding: counted here, in ticks, whether you are still there or not
+      e.s200n -= ticks(dt);
+      if (!inReach) {
+        if (e.s200n <= 0) {
+          e.s200 = null; e.s200n = 0; e.cool = baseCool(e) + B.WHIFF / 30; e._strike = 0.22; st.enemyWhiffs++;
+          try { Audio_.sfx.swing(); } catch (err) { /* no sound */ }
+          if (!tg.guest) say(T(TX.wide, theName(d.name, true)), '', 1400);
+        } else e.cool = e.s200n / U;
+        return undefined;                                     // rooted: it does not follow you while it winds
+      }
+      if (e.s200n > 0) { e.cool = 1; const r = run(this, arguments, e); if (e.s200 === 'wind') e.cool = e.s200n / U; return r; }   // the game's step, with the blow held back
+      e.cool = 0; const r = run(this, arguments, e);          // the wind-up ends on this step: the game deals the blow
+      e.s200 = null; e.s200n = 0; if (e.cool <= 0) e.cool = baseCool(e);   // (it did not, after all: something stayed its hand)
+      return r;
     };
-    function run(self, args, e) { const was = st.striker; st.striker = e; try { return _eu.apply(self, args); } finally { st.striker = was; } }
   }
 
   // ---------------------------------------------------------------- a blow you take, block or turn
@@ -242,6 +270,10 @@ const STRIKE200 = (function () {
     b.onclick = () => { setOn(!S.on); sync(); };
     sync(); grid.appendChild(lab); grid.appendChild(b);
   }
+  function wireLoads() {
+    if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function () { try { reset(); } catch (e) { warnOnce('load', e); } return _l.apply(this, arguments); }; }
+    if (typeof restoreGame === 'function') { const _r = restoreGame; restoreGame = function () { try { reset(); } catch (e) { warnOnce('restore', e); } return _r.apply(this, arguments); }; }
+  }
   function wireOptions() {
     if (typeof renderAccessibilityMenu !== 'function') return;
     const _acc = renderAccessibilityMenu;
@@ -249,7 +281,7 @@ const STRIKE200 = (function () {
   }
 
   load();
-  try { wireAttack(); wireUpdate(); wireEnemies(); wireHurt(); wireOptions(); } catch (e) { warnOnce('wiring', e); }
-  return { S, B, st, TX, U, STEP, setOn, reset, windOf, heftOf, weaponMass, appendRows };
+  try { wireAttack(); wireUpdate(); wireEnemies(); wireHurt(); wireLoads(); wireOptions(); } catch (e) { warnOnce('wiring', e); }
+  return { S, B, st, TX, U, STEP, setOn, reset, windOf, heftOf, weaponMass, holdAllowed, appendRows };
 })();
 if (typeof window !== 'undefined') window.STRIKE200 = STRIKE200;
