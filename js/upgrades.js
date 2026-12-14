@@ -1509,7 +1509,7 @@ function lesson(id, text) {
       }
     }
     UPG.weatherFx = WFX[UPG.weather] || WFX.clear;
-    if (UPG.weather === 'rain') { UPG._rainT = (UPG._rainT || 0) - dt; if (UPG._rainT <= 0) { UPG._rainT = 2.2 + Math.random() * 1.5; Audio_.sfx.rain(); } }
+    if (UPG.weather === 'rain') { UPG._rainT = (UPG._rainT || 0) - dt; if (UPG._rainT <= 0) { UPG._rainT = 2.2 + soundRnd() * 1.5; Audio_.sfx.rain(); } }
   }
 
   function tickSwim(dt) {
@@ -1531,6 +1531,10 @@ function lesson(id, text) {
     }
   }
 
+  // a small stream for sounds that are only sounds (xorshift32; never Math.random, never the wall clock)
+  let _snd = 0x9e3779b9;
+  function soundRnd() { _snd ^= _snd << 13; _snd ^= _snd >>> 17; _snd ^= _snd << 5; return (_snd >>> 0) / 4294967296; }
+
   function tickAmbient(dt) {
     if (!G.map) return;
     for (const e of G.ents) if (e.nightWatch) {
@@ -1541,9 +1545,13 @@ function lesson(id, text) {
     if (!out && G.map.music !== 'dungeon' && G.map.music !== 'root' && G.map.music !== 'mausoleum') return;
     UPG._ambT = (UPG._ambT || 4) - dt;
     if (UPG._ambT > 0) return;
-    UPG._ambT = 5 + Math.random() * 8;
+    // (14 Dec 2026, test/ambient199) These two draws were Math.random. The timer is never saved or reset, so it fired on a
+    // step that depended on how long the page took to boot, and when that step held a swing, the swing's hit roll got the
+    // third and fourth numbers instead of the first two: test/partner19's fight came out differently from page to page.
+    // A bird or a rat is sound only; it draws from its own stream and the fight's stream is left alone.
+    UPG._ambT = 5 + soundRnd() * 8;
     if (out && G.tod > 0.28 && G.tod < 0.75 && UPG.weather !== 'rain') Audio_.sfx.bird();
-    else if (Math.random() < 0.65) Audio_.sfx.rat();
+    else if (soundRnd() < 0.65) Audio_.sfx.rat();
   }
 
   const BOSS_TYPES = ['aegis', 'weaver', 'pressman', 'broodmother', 'bosun', 'horn', 'requiem', 'wearer_coda', 'wearer'];

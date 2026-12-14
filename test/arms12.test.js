@@ -54,7 +54,13 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
     // ---- 1. switches off = the original game: identical seeded fight traces and unchanged equipment behaviour
     const tr = await E(() => {
       const baseP = JSON.stringify(G.player);
+      // (Phase 199) The world moves on between runs: the hour (G.tod) advances and the clearing's people walk, so in one run a
+      // walker stood in the proctor's way (one more draw, the sidestep at game.js:600) and in the next did not. Each run now
+      // starts from the same saved world; only then is "the seeded fight repeats exactly" a statement about the fight.
+      const WORLD = JSON.stringify(snapshotGame());
       const run = (sw) => {
+        __seed(1); restoreGame(JSON.parse(WORLD));
+        for (const e of G.ents) if (e.kind === 'enemy') e.hidden = true;
         // the ambient bird/rat timer (js/upgrades.js UPG._ambT) runs on from run to run and from the live loop before the freeze:
         // left alone it fires at a different step in each run (one Math.random call or ~3000 for a rat) and the traces differ by chance
         UPG._ambT = 4;
@@ -71,16 +77,22 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
       };
       run([false, false, false]); const base = run([false, false, false]), again = run([false, false, false]);
       window.__d = [base, again];
-      const onNoGear = run([true, true, true]);             // switches on, but sword + shield: nothing relevant equipped
+      // switches on, with a short sword and buckler. Two-handers and dual wield have nothing to act on. The shield bash does: a
+      // guard raised and a swing inside its 0.55 s is a bash whenever a foe is in the shield's reach (js/arms12.js:280). The old
+      // fight happened never to have one in reach at step 120; from a restored world it does. So: with the bash switch off the
+      // fight must be identical, and with all three on it may differ only if a bash was thrown. (Phase 199)
+      const onNoGear = run([false, true, true]);
+      const b0 = ARMS12.st.bashes + ARMS12.st.whiffs, onAll = run([true, true, true]), bashed = ARMS12.st.bashes + ARMS12.st.whiffs - b0;
       // equipment: spear + shield with the switch off keeps the old "stowed" behaviour
       __stage(); __sw(false, false, false); __shield(true); __weapon('spear'); update(1 / 60); update(1 / 60);
       const stowed = { shieldStill: !!worn('shield'), blocked: shieldBlocked(), spearDmg: WEAPONS.spear.dmg.join('-'), reach: WEAPONS.spear.reach };
       __weapon('sword'); __sw(true, true, true);
-      return { same: base === again, eq: base === onNoGear, lines: base.split('\n').length, stowed };
+      return { same: base === again, eq: base === onNoGear, eqAll: base === onAll || bashed > 0, bashed, lines: base.split('\n').length, stowed };
     });
     if (!tr.same || !tr.eq) { const d = await E(() => { const [a, b] = window.__d; const A = a.split('\n'), B = b.split('\n'); const i = A.findIndex((l, k) => l !== B[k]); return i < 0 ? 'none' : i + ': ' + A[i] + '  vs  ' + B[i]; }); console.log('INFO first difference ' + d); }
     ok(tr.same && tr.lines >= 20, 'all switches off: the seeded fight repeats exactly (' + tr.lines + ' samples)');
-    ok(tr.eq, 'switches on with a short sword and buckler: damage, fatigue, positions, states and RNG calls identical to switches off');
+    ok(tr.eq, 'two-handers and dual wield on with a short sword and buckler: damage, fatigue, positions, states and RNG calls identical to switches off');
+    ok(tr.eqAll, 'with the bash switch on too, the fight differs only if a shield bash was thrown (' + tr.bashed + ' thrown)');
     ok(tr.stowed.shieldStill && tr.stowed.blocked && tr.stowed.spearDmg === '5-11' && tr.stowed.reach === 2.1, 'switches off: spear + shield behaves as before (shield stays worn, stowed, spear unmodified)');
 
     // ---- 2. shield bash
