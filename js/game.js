@@ -2368,7 +2368,7 @@ function update(dt) {
       p.feet = ground; p.fallV = 0; p.fallFrom = null;
       if (drop > FALL_SAFE) {
         // a sheer drop hits hard; tumbling down a rock face is bruising, not a plunge
-        const dmg = Math.max(1, Math.round((drop - FALL_SAFE) * (tumbled ? 12 : 26)));
+        const dmg = Math.max(1, Math.round((drop - FALL_SAFE) * (tumbled ? 12 : 26) * (typeof GEAR201 === 'object' && GEAR201.fallMul ? GEAR201.fallMul() : 1)));   // (Phase 201: the Iron-Toed Boots)
         p.hp -= dmg; G.hurtT = 0.25; fx('hurt', 200); Audio_.sfx.hurt();
         msg(tumbled ? 'You tumble down the rock face \u2014 ' + dmg + ' damage.' : 'You come down hard off the edge \u2014 ' + dmg + ' damage.', 'bad', 2800);
         if (p.hp <= 0) { die('the fall'); return; }

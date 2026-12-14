@@ -724,7 +724,7 @@ const PILGRIM95 = (function () {
     } else fireCool = Math.min(fireCool, 2);
     for (let i = fires.length - 1; i >= 0; i--) { const q = fires[i]; q.t -= dt; q.ent.scale = 1.0 + 0.2 * Math.sin(clock * 9 + i); if (q.t <= 0) drop(fires, i); }
     let inFire = false; for (const q of fires) if (Math.hypot(q.x - c.x, q.y - c.y) < B.FIRE_BURN) inFire = true;
-    if (inFire) { fireAcc += dt * B.FIRE_HURT; if (fireAcc >= 1) { const n = Math.floor(fireAcc); fireAcc -= n; p.hp -= n; G.hurtT = 0.12; if (p.hp <= 0) { prev = null; die(TX.burn); return; } } } else fireAcc = 0;
+    if (inFire) { fireAcc += dt * B.FIRE_HURT * (typeof GEAR201 === 'object' && GEAR201.fireMul ? GEAR201.fireMul() : 1);   /* Phase 201: the keepers' fire-proof pieces */ if (fireAcc >= 1) { const n = Math.floor(fireAcc); fireAcc -= n; p.hp -= n; G.hurtT = 0.12; if (p.hp <= 0) { prev = null; die(TX.burn); return; } } } else fireAcc = 0;
     // his fire out: the stave and the warrant, once; he kneels by the lowest step
     const kn = G.ents.find((e) => e && e._p95 === 'kneel');
     if (kn) kn.hidden = !(kp && kp.dead);

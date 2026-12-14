@@ -27,8 +27,8 @@ const KEEPERS98 = (function () {
     reed: S('The Standing Note\'s Reed'), reedDesc: S('The reed out of the Standing Note\'s throat, as long as a forearm and the colour of old horn. Held near iron, it hums the one note it ever made.'),
     key: S('Beam-Key'), keyDesc: S('An engine-man\'s key for the great nuts of the beam: iron, as long as a forearm, its jaw worn bright. The Standing Note lay on it for two hundred years. When it strikes, it rings.'),
   };
-  const RIDGE = { name: TX.ridge, img: 'fp_axe', dmg: [5, 12], reach: 1.15, noise: 0.6, speed: 0.48, type: 'iron', value: 60, desc: TX.ridgeDesc };
-  const BEAMKEY = { name: TX.key, img: 'fp_mace', dmg: [6, 12], reach: 1.25, noise: 1.3, speed: 0.56, type: 'iron', blunt: true, value: 58, desc: TX.keyDesc };
+  const RIDGE = { name: TX.ridge, img: 'fp_axe', dmg: [5, 12], reach: 1.15, noise: 0.6, speed: 0.54, type: 'iron', value: 60, desc: TX.ridgeDesc };
+  const BEAMKEY = { name: TX.key, img: 'fp_mace', dmg: [6, 12], reach: 1.25, noise: 1.3, speed: 0.57, type: 'iron', blunt: true, value: 58, desc: TX.keyDesc };
   // where each keeper lies, how it is known, what it leaves
   const PLACES = [
     { id: 'flint', maps: ['p85_galleries', 'p85_antlerdeep'], is: (e) => e._p85a === 'keeper', flag: 'p98_ka', items: ['w_p98_ridge', 'v_p98_shell'], line: TX.flintDown },

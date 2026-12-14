@@ -18,7 +18,7 @@ Written 14 December at the owner's word ("set up another road map and start work
 
 **14 December: built and waiting on the owner's hands, or being built**
 - [~] **Phase 200: the blow lands at the strike** (`js/strike200.js`, `story/Game Layer/Phase 200 - The blow lands at the strike (record).md`). Behind Options → Graphics & access → **Combat: New / As before**, As before until he says. His swing winds up and lands when the picture shows it; a foe's every blow winds up and can be stepped away from; a parry staggers; blows shove; the world holds a moment on a hit. **The blow from behind** (three times, four with a knife or the advantage) is in both settings, and so is the change that makes it reachable: a foe that has not noticed you sees only what is in front of it.
-- [ ] **Phase 201: every keeper's gear** (the design ruled 5 Dec, `Phase 114f`): seven keepers and the Reach's four road keepers. Being built on its own branch.
+- [x] **Phase 201: every keeper's gear** (P201; `js/gear201.js`, `story/Game Layer/Phase 201 - Every keeper's gear (record).md`; the design ruled 5 Dec, `Phase 114f`): seven keepers and the Reach's four road keepers leave a weapon and an armour piece by calling. 112 new pieces; the road keepers' 43 are [PROPOSED] and wait on the owner.
 
 **Next, in this order**
 
