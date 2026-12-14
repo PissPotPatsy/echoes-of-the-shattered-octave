@@ -73,6 +73,42 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 *This is the work of pull request #119 (Phases 75 to 79). The play buttons at the top of this page open the game GitHub publishes from `main`, so they carry all of this from the moment that pull request is merged: **[play in your browser](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/)** · **[play on your phone](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/?touch=1)**.*
 
+**The graveyard's other details (Phase 194, 13 December 2026).** Oakhaven's burying ground now holds the town's newer dead, as Book One describes them: seven graves heaving "in long soft mounds", salted by the barrow-load, each marked the Reach way, with a flat stone and a smaller stone on top. The seventh is the burial the sexton came about on Rootday: **Bennet Ruddle, thatcher** (Phase 197). The famine stones of 412 have lost their pebbles, since the custom came after them. Davin Hale's stone, "a name on it and nothing underneath", stands from Massday noon. When the Greening comes the mounds rise "like a bed with somebody stretching in it", the grass stands waist-high and glossy, and something pale moves in the paupers' corner. The sexton, Orrin Pale, salts the graves by day and keeps one day: home, the chapel paths, the graves, the chapel. The mites have gone out beyond the Hedge. Record: `story/Game Layer/Phase 194 The graveyard's other details (record).md`.
+
+| | |
+|---|---|
+| ![The burying ground by day](screenshots/p194/194-wide-day.jpg) | ![The recent graves, salted, each stone the Reach way](screenshots/p194/194-recent-row.jpg) |
+| ![Davin Hale's stone, flat turf in front](screenshots/p194/194-davin-after.jpg) | ![The Greening: the mounds risen like beds](screenshots/p194/194-greening-beds.jpg) |
+| ![Orrin Pale at work](screenshots/p194/194-sexton-work.jpg) | ![Salt in drifts along the path](screenshots/p194/194-path-drifts.jpg) |
+
+<p align="center"><img src="screenshots/p194/194-pale-thing.gif" alt="Something pale, still moving, in the paupers' corner" width="420"> <img src="screenshots/p194/194-sexton-salting.gif" alt="Orrin Pale salting the new graves" width="420"></p>
+
+**Co-op: the second player sees what the first sees (Phases 192 and 195, 12–13 December 2026).** The owner: "in co op the other player should see exactly what the first player sees." The guest now enters every place through the same steps as the host, with the host's clock, day, weather and story stage applied first. Both players see the same lived-in rooms, furniture, window lights, rain, crash scar, graveyard and clothes. The host's crows and rats are the guest's too: the same birds, pecking, hopping and flying up when either player comes near, with trees, flames and the moored Kestrel moving in step. The count of people the second player sometimes saw wrong (5 extra) was traced to its cause and fixed. A player on an older version is now told so. Records: `story/Game Layer/Phase 192 Co-op sees what the host sees (record).md`, `Phase 195 Co-op crows and rats (record).md`.
+
+| | |
+|---|---|
+| ![Host and guest at the Boar in the evening](screenshots/p192/sbs-boar-evening.jpg) | ![Host and guest in the roofless scriptorium](screenshots/p192/sbs-scriptorium.jpg) |
+| ![Host and guest in Oakhaven's rain](screenshots/p192/sbs-oakhaven-rain.jpg) | ![The same crow on both screens](screenshots/p195/sbs-oak-crows-1.jpg) |
+
+<p align="center"><img src="screenshots/p195/scatter-both.gif" alt="A crow flies up on both screens when the guest runs at it" width="560"></p>
+
+**Stable looks (Phase 191, 13 December 2026).** Everyone's clothes now come from who they are, never from where they happened to start or the order the game listed them. So a person wears the same thing on every visit, at every hour, and after a save. Everyone with a name keeps the clothes they had; 98 unnamed people of 793 changed, drawn from the same clothes of their place. The owner approved it as shown. Record: `story/Game Layer/Phase 191 Stable looks (record).md`.
+
+| | |
+|---|---|
+| ![The Last Sheaf, before and after](screenshots/p191/p191-sheaf-before-after.jpg) | ![The Synod's service, before and after](screenshots/p191/p191-synod-before-after.jpg) |
+
+**The crash in 3D in the classic view (Phase 190, 12 December 2026).** The Kestrel's torn furrow, the upturned earth, the wreck in the willows and the scriptorium's torn roof are now solid shapes in the classic view too, lit by the hour like the 3D view. Record: `story/Game Layer/Phase 190 The Deep Woods in the classic view (record).md`.
+
+| | |
+|---|---|
+| ![The furrow, classic and 3D](screenshots/p190/p190-furrow-classic-vs-3d.jpg) | ![The wreck, classic and 3D](screenshots/p190/p190-wreck-classic-vs-3d.jpg) |
+
+**Also on 12–13 December:**
+- **Two old test failures traced to their causes (Phase 193):** the portraits test was itself asking Sable a question, and net19 was counting reconnects from the wrong moment. A real co-op fault found on the way is fixed.
+- **Only asking Sable counts (Phase 196):** her census moves on only when she is actually asked.
+- **The optimisation of 12 December:** arriving at Port Cantabile is twice as quick in its worst frame, and the Chapel, the Valley's rain and the clothes check are cheaper.
+
 **Real weather (Phase 183, 8 December 2026).** Weather now moves across the world from the west, the way it does in the books. A front comes in off the sea at Port Cantabile, crosses the Reach a few hours later, goes over the Woods and reaches the Organum, where the wind from the Woods sounds the pipes. Neighbouring places agree, every day has the same weather in every save, and the books' own days have the books' weather: the north-west wind the day Oakhaven greened, the haze the next sunrise, the snow on the Greenroot road on the nineteenth of Frostmonth. It no longer snows in Oakhaven or the Woods in Harvestmonth ("There had never been snow on the Greenroot road in her life"). Rain and snow slant with the wind, grass, trees, smoke and cloaks lean downwind, puddles lie after rain, snow settles when it is cold enough, the Coast has its morning sea-fog, fewer people walk the roads in a storm, and the HUD names the real weather (in the Valley, "the standing rain"). Record: `story/Game Layer/Phase 183 - Weather (record).md`.
 
 | | |
