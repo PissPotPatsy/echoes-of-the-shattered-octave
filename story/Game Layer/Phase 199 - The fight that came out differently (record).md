@@ -50,7 +50,7 @@ This keeps the rule's intent (the fight's numbers belong to the fight). It is no
 `arms12` was green in Phase 185 and red on `main` today (2 of 47): "the seeded fight repeats exactly" and "switches on … identical to switches off". The same tool, pointed at two runs on one page:
 
 - **The world moved between runs.** The hour (`G.tod`) advances and the clearing's people walk. In one run a walker stood in the proctor's way (one more draw: the sidestep at `game.js:600`); in the next, nobody did. Each run now starts from one saved world (`restoreGame`), and the two runs are identical.
-- **The second check's premise was wrong.** It said a short sword and buckler was gear the three switches could not touch. But a guard raised and a swing inside its 0.55 s is a shield bash whenever a foe is in the shield's reach (`js/arms12.js:280`). The old fight happened never to have a foe in reach at step 120. The check is now two: with the bash switch off the fight is identical; with all three on it may differ only if a bash was thrown (one is).
+- **The second check's premise was wrong.** It said a short sword and buckler was gear the three switches could not touch. But a guard raised and a swing inside its 0.55 s is a shield bash whenever a foe is in the shield's reach (`js/arms12.js:280`). The old fight happened never to have a foe in reach at step 120. The check is now two: with the bash switch off the fight is identical; with all three on it must be identical up to the bash, and exactly one is thrown.
 
 These are faults in the test. The game's rule is as Phase 12 built it.
 
