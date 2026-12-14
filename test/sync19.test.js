@@ -715,7 +715,18 @@ const TRACE = () => {
       // walk with the touch stick: a thumb down on the left of the view, pushed up
       const box = await pg.page.locator('#view').boundingBox();
       // face away from the host (PARTNER sets the newcomer down just behind them)
-      await pg.page.evaluate(() => { const f = SYNC19.figures()[0]; if (f) Engine.cam.dir = Math.atan2(Engine.cam.y - f.y, Engine.cam.x - f.x); });
+      // (Phase 195: and of the ways away from them, one with 4 tiles clear of walls and of people. A townsperson standing in
+      // the way stopped the phone after 0.66 tiles in 2 of 16 runs: the walkers are where the clock has them by then)
+      await pg.page.evaluate(() => {
+        const f = SYNC19.figures()[0], c = Engine.cam, m = G.map; if (!f) return;
+        const away = Math.atan2(c.y - f.y, c.x - f.x); let best = away, bs = -1;
+        for (let k = 0; k < 16; k++) {
+          const a = away + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 8; if (Math.cos(a - away) < 0.2) continue;
+          let clear = 0; for (let t = 0.3; t <= 4.5; t += 0.2) { const x = c.x + Math.cos(a) * t, y = c.y + Math.sin(a) * t; if (m.isBlocked(x | 0, y | 0) || G.ents.some((e) => e.solid && !e.hidden && !e.dead && Math.hypot(e.x - x, e.y - y) < 0.9)) break; clear = t; }
+          if (clear > bs + 0.01) { bs = clear; best = a; } if (clear >= 4.5) break;
+        }
+        c.dir = best;
+      });
       const start = await pg.page.evaluate(() => [Engine.cam.x, Engine.cam.y]);
       await pg.page.evaluate((b) => {
         const cv = document.getElementById('view'); const ev = (type, x, y) => cv.dispatchEvent(new PointerEvent(type, { pointerType: 'touch', pointerId: 7, clientX: x, clientY: y, bubbles: true, cancelable: true, isPrimary: true }));

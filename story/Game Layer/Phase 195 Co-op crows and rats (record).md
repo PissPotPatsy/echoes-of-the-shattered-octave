@@ -121,25 +121,33 @@ The coordinator's code review asked for these, and each is done:
 
 ### Suites, each run alone through `/home/claude/one-browser.sh`, port 4195
 
+The last runs are on the final code, after merging main (Phases 194 and 197):
+
 | Suite | Result |
 |---|---|
-| `sync19` | **green 5 times in a row** on the final code (67 checks each). One earlier run, before the clock change, failed once on "the phone guest walks with the touch stick" (moved 0.00), in the phone section, which this phase does not touch. It did not come back in the 6 runs since. |
+| `sync19` | **green 3 times in a row** after the last change (74 checks each). Before it, two reds came after the merge, both in older checks that this phase does not change, and neither recurred: (1) "the phone guest walks with the touch stick" (moved 0.66 tiles where green runs move about 4): a townsperson stood in the phone's way. The test now turns the phone down a way 4 tiles clear of walls and people (green since, 3.7 to 4.0 tiles). (2) "the guest's movement shows at once" (0.02 tiles in 120 ms), right after the 3D picture runs had loaded the machine. On main, `sync19` was green 4 of 4 (60 checks). |
+| `critters195` | green (19), 4 runs |
 | `together19` | green (32) |
-| `net19` | green |
+| `net19` | green, with the new version checks |
 | `smalllife` | green |
 | `creature-life` | green |
-| `lived160` | green (30) |
+| `hunters13` | green |
 | `order158` | green (12) |
 | `story-i18n` | green |
 | `mast123` | green |
-| `hunters13` | green |
-| `partner19` | red once, then green 3 times in a row (19). Green on main once. The red was its single-player trace, a page with partner19 against one without, which the 29 Nov optimisation record found sensitive to frame pacing. Both pages run the same smalllife here, with nobody joined. |
+| `partner19` | red on its single-player trace in 4 of its last 5 runs, and red on main as well (below). Its other 18 checks are green. |
+
+**`partner19`'s occasional red is on main too, and it is not about partner19.** Its single-player check compares three pages: A (partner19 loaded) and two reference pages, B and C, both with partner19 blocked. B and C are the same code. A debug copy of the test (`army/P195/p19dbg.js`) prints whether the rows agree. On main, 2 of 5 runs were red, and each time B differed from A and C (B ended with 222 things to the others' 220, and a crow a little elsewhere). On the branch, any of the three pages can be the odd one: the test is red only when it is A or B. The two extra things are the fallen legionnaire's body: on such a page the player kills him, and on the others he lives. The game's own fight rolls come out differently on some pages, independently of partner19, of the creatures (`critters195` shows them identical) and of this branch. The red is the test's, not this phase's. Not fixed here.
 
 ## Pictures (Cinematic and the 3D view on both pages; the live state read and logged before every shot)
 
 The first pictures were taken without the 3D view: the probe's browser had no WebGL. They were the flat classic view, so they were retaken. The browser now starts as `tools/dev/shots160.js` starts it (ANGLE on swiftshader), and `R3D.setMode('on')` is set on both pages. Before every shot, `army/P195/shots/presets.json` and `presets-gif.json` log for host and guest: `PRESETS.current()` = `cinematic` (scale 2, view 2.5, particles 1.25) and `R3D.active()` = true (mode on, available). This repo has no `R11.tier()`; the 3D view is `R3D`. The pictures now match Phase 192's `army/P192/shots/sbs-*.jpg`: thatch, beams, cobbles, the 3D trees. Looked at, each one:
 
-PICTURES_HERE
+- `army/P195/shots/sbs-oak-crows-1.jpg` and `-2.jpg`: host left, guest right, in Oakhaven's lane, the guest standing a tile to the host's side, both screenshots taken at once. On both pages: the same crow, the same size, facing the same way, and the same walker by the barn. Each still waits for the crow to hop with both cameras in place (see below).
+- `army/P195/shots/sbs-oak-crows-0.jpg`: the same crow on both, facing opposite ways. The log shows why. The crow last went almost straight along the guest's line of sight (`sin` of the angle 0.008), which is inside the dead zone both pages share, so the guest kept its earlier facing. Kept as an honest example.
+- `army/P195/shots/scatter-both.gif`: 10 frames over 5.2 s. Host left, guest right, paired by the host moment each page was drawing (at most 0.2 s apart). Each page recorded its own 3D view right after drawing it, because `page.screenshot` takes about 1.5 s a page with the 3D view on. The world view is shown without the panel. The guest walks at a crow; the host sees the guest come into view and the crow fly up and away; the guest sees the same crow fly up over the house. Live state in `army/P195/shots/presets-gif.json`.
+
+**One thing these pictures show that is the host's own behaviour, left as it is:** a crow turns only when it moves, as seen from the camera of the moment. If the host's camera jumps or turns, the host's crows keep their old facing. The guest's crows face the way they last went in the world, as seen from the guest's camera. With the two looking the same way they agree (the facing check, 133 of 133).
 
 ## What is open
 
