@@ -175,7 +175,7 @@ function hydrate(e) {
   if (e._h) return e; e._h = true;
   if (e.kind === 'enemy') {
     const d = ENEMIES[e.type]; e.def = d; e.hp = d.hp; e.hpMax = d.hp; e.sprite = d.sprite; e.scale = d.scale || 1; e.yOff = d.yOff || 0; e.state = e.passive ? 'passive' : 'idle'; e.solid = true; e.radius = 0.35;
-    e.homeX = e.x; e.homeY = e.y; e.cool = 0; e.stun = 0; e.fifthN = 0; e.wanderT = 0; e.name = e.name || (d.core ? NAMES_POOL[rndi(0, NAMES_POOL.length - 1)] : null); e.alertT = 0;
+    e.homeX = e.x; e.homeY = e.y; e.cool = 0; e.stun = 0; e.fifthN = 0; e.wanderT = 0; e.name = e.name || (d.core ? NAMES_POOL[rndi(0, NAMES_POOL.length - 1)] : null); e.alertT = 0; if (Number.isFinite(e.facing)) e.gaze = e.facing;
   }
   if (e.kind === 'npc') { e.homeX = e.x; e.homeY = e.y; e.wanderT = rnd(0, 3); e.dir = rnd(0, 6.28); }
   return e;
@@ -367,7 +367,7 @@ function updateInvestigation(e, dt) {
   const dx = target.x - e.x, dy = target.y - e.y, distance = Math.hypot(dx, dy);
   if (target.left <= 0) { delete e.investigation; e.state = 'idle'; return false; }
   if (distance > 0.6) {
-    e.facing = Math.atan2(dy, dx);
+    e.facing = Math.atan2(dy, dx); e.gaze = e.facing;
     moveWithSlide(e, dx / distance * (e.lawGuard ? 1.6 : e.def.speed) * dt, dy / distance * (e.lawGuard ? 1.6 : e.def.speed) * dt, e);
   }
   return true;
@@ -582,7 +582,7 @@ function enemyUpdate(e, dt) {
   }
   if (e.state === 'idle') {
     if ((sees && dist < 5) || (dist < hearR && !e.guard) || (e.guard && sees && dist < 4)) { e.state = 'chase'; if (d.shriek) drownedShriek(e); Audio_.sfx.enemy(d, 'alert'); }
-    else if (!e.guard) { e.wanderT -= dt; if (e.wanderT <= 0) { e.wanderT = rnd(1, 4); e.wdir = rnd(0, 6.28); } if (dist2(e.x, e.y, e.homeX, e.homeY) < 9 && e.wanderT > 1.5) moveWithSlide(e, Math.cos(e.wdir) * d.speed * 0.3 * dt, Math.sin(e.wdir) * d.speed * 0.3 * dt, e); }
+    else if (!e.guard) { e.wanderT -= dt; if (e.wanderT <= 0) { e.wanderT = rnd(1, 4); e.wdir = rnd(0, 6.28); } if (dist2(e.x, e.y, e.homeX, e.homeY) < 9 && e.wanderT > 1.5) { moveWithSlide(e, Math.cos(e.wdir) * d.speed * 0.3 * dt, Math.sin(e.wdir) * d.speed * 0.3 * dt, e); e.gaze = e.wdir; } }
     return;
   }
   // chase
@@ -723,11 +723,16 @@ function openCache(e) {
 // sold the advantage for it (Shadow of the Culvert: "4x damage instead of 3x"), and nothing ever read either.
 //   unnoticed   idle, or looking into a noise; never one already after you, never a staged (passive) figure, never a
 //               boss or one of the story's own (the same list updateInvestigation leaves alone)
-//   behind      the same third of the circle the pickpocket's "Behind" uses (pocketRisk), from the heading its picture shows
+//   behind      the same third of the circle the pickpocket's "Behind" uses (pocketRisk), from the way it is looking (lookOf)
 // (fx, fy) is where the blow comes from and who strikes: you, or in co-op your partner (js/partner19.js). No random number.
 const BEHIND_HEAR = 0.4;   // [PROPOSED] how much of its hearing reaches behind an idle foe (enemyUpdate)
+// Which way a foe is looking, for the rules (who notices, the blow from behind). It is e.gaze, kept by the rules
+// themselves: set where the foe is placed facing a way, and whenever its own step walks it somewhere. It is NOT e.facing,
+// which the pictures own and write as they animate (js/anim.js, js/creature-life.js): a rule that read it would come out
+// differently with the animations switched off (test/creature-life, test/motion10).
+function lookOf(e) { return Number.isFinite(e.gaze) ? e.gaze : 0; }
 function isBehind(e, fx, fy) {
-  const heading = Number.isFinite(e.facing) ? e.facing : (Number.isFinite(e.dir) ? e.dir : 0);
+  const heading = lookOf(e);
   return Math.abs(normAng(Math.atan2(fy - e.y, fx - e.x) - heading)) > Math.PI * 2 / 3;
 }
 function behindMult(e, w, fx, fy, who) {

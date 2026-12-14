@@ -315,7 +315,9 @@ const SHOTS = process.env.SHOTS || '';
         Math.random = lcg(4242); reset(); loadMap('oakhaven', { x: 24.5, y: 24.5, dir: 0 }); G.fadeT = 0; G.tod = 0.9; G.player.hp = G.player.hpMax = 9999;
         MOTION10.setSwitch('lanterns', on); G.time = 1000; Math.random = lcg(4242); MOTION10.stepBy(null);
         for (const e of G.ents) if (e.kind === 'enemy') e.hidden = true;
-        const mk = (type, x, y) => { const e = hydrate({ kind: 'enemy', type, x, y }); e.state = 'idle'; e._tgSeen = true; G.ents.push(e); return e; };
+        // (Phase 200) each faces the traveller, so it sees them at once, as every foe did before a foe saw only in front of it;
+        // left facing away they idle and wander, and their wander draws show this page's unseeded noise from run to run
+        const mk = (type, x, y) => { const e = hydrate({ kind: 'enemy', type, x, y }); e.state = 'idle'; e._tgSeen = true; e.gaze = Math.atan2(24.5 - y, 24.5 - x); G.ents.push(e); return e; };
         const list = [mk('proctor', 27.5, 22.5), mk('legionnaire', 22.5, 26.5), mk('outrider', 26.5, 27.5)];   // (a hound is left out: its idle step reads something outside the game's seeded state)
         const tr = [];
         for (let i = 0; i < 360; i++) {

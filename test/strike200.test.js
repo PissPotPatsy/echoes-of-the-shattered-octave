@@ -231,8 +231,8 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       await step('from behind, unnoticed (Combat ' + (on ? 'New' : 'As before') + '): three times the blow, four with a knife or Shadow of the Culvert; seen, from the side, or a boss: the plain blow', async () => {
         const r = await Q((on) => {
           const hit = (wid, type, state, facing, adv) => {
-            __stage(wid); STRIKE200.setOn(on); if (adv) G.player.advantages.backstabber = true; const e = __foe(type, 16.5, 8.0, state); e.hpMax = e.hp = 5000; e.facing = facing; e.guard = true;
-            __seed(__hitSeed); attack('thrust'); for (let i = 0; on && i < 30 && e.hp === 5000; i++) { __seed(__hitSeed); e.state = state; e.facing = facing; update(1 / 60); }
+            __stage(wid); STRIKE200.setOn(on); if (adv) G.player.advantages.backstabber = true; const e = __foe(type, 16.5, 8.0, state); e.hpMax = e.hp = 5000; e.facing = e.gaze = facing; e.guard = true;
+            __seed(__hitSeed); attack('thrust'); for (let i = 0; on && i < 30 && e.hp === 5000; i++) { __seed(__hitSeed); e.state = state; e.facing = e.gaze = facing; update(1 / 60); }
             return e.hpMax - e.hp;
           };
           const N = -Math.PI / 2, Sx = Math.PI / 2;                 // the foe stands north of you: facing north, its back is to you
@@ -251,8 +251,8 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
 
     await step('a foe that has not noticed you sees only in front of it: walk up behind it and it stays unaware until you are in a blade\'s reach; walk up in front and it turns on you', async () => {
       const r = await Q(() => {
-        const walk = (facing) => { __stage(); const e = __foe('legionnaire', 16.5, 6.0, 'idle'); e.facing = facing; e.guard = true; Engine.cam.y = 9.6; let noticedAt = -1, d = 0;
-          for (let i = 0; i < 400; i++) { __seed(900); G.keys = { w: true }; update(1 / 60); e.facing = facing; d = Math.hypot(e.x - Engine.cam.x, e.y - Engine.cam.y); if (e.state === 'chase') { noticedAt = d; break; } if (d <= currentWeapon().reach + 0.3) break; }
+        const walk = (facing) => { __stage(); const e = __foe('legionnaire', 16.5, 6.0, 'idle'); e.facing = e.gaze = facing; e.guard = true; Engine.cam.y = 9.6; let noticedAt = -1, d = 0;
+          for (let i = 0; i < 400; i++) { __seed(900); G.keys = { w: true }; update(1 / 60); e.facing = e.gaze = facing; d = Math.hypot(e.x - Engine.cam.x, e.y - Engine.cam.y); if (e.state === 'chase') { noticedAt = d; break; } if (d <= currentWeapon().reach + 0.3) break; }
           G.keys = {}; return { noticedAt: +noticedAt.toFixed(2), d: +d.toFixed(2), state: e.state, reach: currentWeapon().reach }; };
         return { behind: walk(-Math.PI / 2), front: walk(Math.PI / 2) };
       });
