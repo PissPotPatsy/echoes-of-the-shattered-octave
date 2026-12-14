@@ -2536,7 +2536,7 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
 #### Phase 199: the fight that came out differently (14 Dec; `story/Game Layer/Phase 199 - The fight that came out differently (record).md`)
 - **What it is:** code and tests only. No new words, place, person or custom. The polish run's Stage 1, first item.
 - **The rule it keeps (canon (ruled), the owner's standing rule):** the fight is deterministic. A bird or a rat in the hedge is a sound and nothing more: it no longer draws from the same numbers as a blow. Before, an ambient sound that fell on the step of a swing changed where the swing landed.
-- **Nothing in the world changes:** the same birds by day and rats by night, as often as before.
+- **Nothing in the world changes:** the same birds and rats, and Port Cantabile's chimes and gulls, as often as before and by the same rules.
 
 #### Phase 197: the Massday grave named (13 Dec; the owner: "give the grave a name")
 

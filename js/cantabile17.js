@@ -1616,13 +1616,16 @@ const CANTABILE17 = (function () {
     if (!inM || G.state === 'title' || T.count > 0) return;
     T.clockA = (T.clockA || 0) + dt;
     if (G.mapId === HARBOUR) {
-      if (T.clockA > AU.nextChime) { AU.nextChime = T.clockA + 2.4 + Math.random() * 5.5; chime(); }
-      if (T.clockA > AU.nextGull) { AU.nextGull = T.clockA + 9 + Math.random() * 14; gull(); }
+      if (T.clockA > AU.nextChime) { AU.nextChime = T.clockA + 2.4 + sndR() * 5.5; chime(); }
+      if (T.clockA > AU.nextGull) { AU.nextGull = T.clockA + 9 + sndR() * 14; gull(); }
     } else if (G.mapId === CAY) {
-      if (T.clockA > AU.nextGrave) { AU.nextGrave = T.clockA + 1.4 + Math.random() * 3.2; graveChime(1); }
-      if (T.clockA > AU.nextGull) { AU.nextGull = T.clockA + 12 + Math.random() * 16; gull(); }
+      if (T.clockA > AU.nextGrave) { AU.nextGrave = T.clockA + 1.4 + sndR() * 3.2; graveChime(1); }
+      if (T.clockA > AU.nextGull) { AU.nextGull = T.clockA + 12 + sndR() * 16; gull(); }
     }
   }
+  // (Phase 199) The chimes and gulls drew from Math.random inside the step, and only when sound was running: a traveller with
+  // sound on got different numbers for the next blow than one with it off. Sounds draw from their own stream (xorshift32).
+  let _snd = 0x51ed270b; function sndR() { _snd ^= _snd << 13; _snd ^= _snd >>> 17; _snd ^= _snd << 5; return (_snd >>> 0) / 4294967296; }
   function ping(freq, gain, dur, pan, type) {
     const ctx = AU.ctx, t = ctx.currentTime;
     const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type || 'sine'; o.frequency.value = freq;
@@ -1633,13 +1636,13 @@ const CANTABILE17 = (function () {
   }
   function chime() {
     if (!audioOk() || !AU.root) return;
-    const base = B.NOTE_HZ[T.key], mul = [4, 5, 6, 8, 10][(Math.random() * 5) | 0], pan = (Math.random() * 2 - 1) * 0.8;
+    const base = B.NOTE_HZ[T.key], mul = [4, 5, 6, 8, 10][(sndR() * 5) | 0], pan = (sndR() * 2 - 1) * 0.8;
     try { ping(base * mul, 0.02, 1.8, pan); ping(base * mul * 2.76, 0.006, 0.9, pan); } catch (e) { return; }
     capLine(TX.reef.capChime, 20);
   }
   function graveChime(n) {
     if (!audioOk() || !AU.root) return;
-    try { for (let i = 0; i < (n || 1); i++) { const f = 1500 + Math.random() * 1400; ping(f, 0.02, 2.0, (Math.random() * 2 - 1) * 0.9); ping(f * 2.4, 0.005, 1.0, 0); } } catch (e) { return; }
+    try { for (let i = 0; i < (n || 1); i++) { const f = 1500 + sndR() * 1400; ping(f, 0.02, 2.0, (sndR() * 2 - 1) * 0.9); ping(f * 2.4, 0.005, 1.0, 0); } } catch (e) { return; }
     capLine(TX.reef.capGrave, 20);
   }
   function gull() {

@@ -5,9 +5,10 @@
 // calls, and WHERE each call came from (file:line of the two frames above Math.random). It then prints the first step at
 // which two pages part, the first random draw that differs there (its call site on each page), and whatever differs in the
 // rows. One browser, pages one after another. Exit 0 if all pages agree, 1 if not.
+// env NORC=1: compare the fight's state only, not the count of draws (a draw that changes nothing is then not a parting).
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright');
 const URL_ = (process.env.PREVIEW_URL || 'http://127.0.0.1:3900') + '/index.html?nosw=1';
-const N = +(process.argv[2] || 4), BLOCK = process.argv[3] || '1';
+const N = Math.max(2, +(process.argv[2] || 4)), BLOCK = process.argv[3] || '1';
 async function boot(browser, block) {
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 }, hasTouch: true })).newPage();
   if (block) await page.route('**/js/partner19.js*', (r) => r.abort());
@@ -26,9 +27,9 @@ async function boot(browser, block) {
   await page.waitForFunction(() => G.state === 'play'); await page.waitForTimeout(300);
   await page.evaluate(() => {
     window.requestAnimationFrame = () => 0;
-    window.__sites = []; window.__site = true;
+    window.__sites = [];
     window.__seed = (n) => { let s = ((Math.imul(n || 777, 2654435761) >>> 0) % 2147483646) + 1; window.__rc = 0;
-      Math.random = () => { window.__rc++; if (window.__site) { const st = (new Error().stack || '').split('\n').slice(2, 4).map((l) => (l.match(/([\w.-]+\.js)[^:]*:(\d+)/) || []).slice(1).join(':')).join('<'); window.__sites.push(st); } return (s = (s * 16807) % 2147483647) / 2147483647; }; };
+      Math.random = () => { window.__rc++; { const st = (new Error().stack || '').split('\n').slice(2, 4).map((l) => (l.match(/([\w.-]+\.js)[^:]*:(\d+)/) || []).slice(1).join(':')).join('<'); window.__sites.push(st); } return (s = (s * 16807) % 2147483647) / 2147483647; }; };
     window.__stage = (map, x, y, dir) => { GFX.illustratedScreens = false; loadMap(map, { x, y, dir }); G.state = 'play'; G.fadeT = 0; G.keys = {}; G.vel.x = G.vel.y = 0; G.dead = false; G.noise = 2;
       for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].kind === 'enemy') G.ents.splice(i, 1);
       try { closeModal(); hide('#event'); hide('#death'); } catch (e) { /* none */ } G.player.hp = G.player.hpMax; };

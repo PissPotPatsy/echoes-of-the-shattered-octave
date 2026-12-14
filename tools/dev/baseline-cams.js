@@ -5,11 +5,12 @@
 // so a pair always shows the same place from the same spot at the same hour. Pictures: OUTDIR/<TAG><camera>-<view>.jpg.
 // Before EVERY shot the live preset and R3D.active() are read and printed (the owner's rule of 13 Dec: Cinematic only, and
 // Phase 195's first pictures said "cinematic" but drew the flat view). A shot that is not cinematic + 3d is marked WRONG and
-// the run exits 2 at the end. Extras' maps (the Organum, the Valley) are not in G.maps until the extra is started: not shot here yet.
+// the run exits 2 at the end (so does a FAIL or a SKIP). A look angle past the game's own limit is clamped by R3D.camera.setAngle. Extras' maps (the Organum, the Valley) are not in G.maps until the extra is started: not shot here yet.
 const path = require('path'); const fs = require('fs');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright');
 const CAMS = path.join(__dirname, 'cameras.json');
 const mode = process.argv[2] || 'shoot', filter = process.argv[3] || '';
+if (mode !== 'make' && mode !== 'shoot') { console.error('usage: node tools/dev/baseline-cams.js make | shoot [filter]'); process.exit(2); }
 const OUT = process.env.OUTDIR || path.join(__dirname, 'out', 'baseline');
 const TOD = { noon: 0.5, dusk: 0.77, night: 0.95, rain: 0.5 };
 const VIEWS = (process.env.VIEWS || 'noon,dusk,night,rain').split(',').filter((v) => v in TOD);
@@ -27,7 +28,7 @@ const NAMED = [
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
   const errs = []; page.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
-  await page.addInitScript(() => { window.__r3d21 = { automation: true, force: true }; try { localStorage.setItem('octave.r3d21.v1', JSON.stringify({ mode: 'on', cap: 80 })); } catch (e) { /* none */ } });
+  await page.addInitScript(() => { let s = 424242; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; window.__r3d21 = { automation: true, force: true }; try { localStorage.setItem('octave.r3d21.v1', JSON.stringify({ mode: 'on', cap: 80 })); } catch (e) { /* none */ } });
   await page.goto((process.env.PREVIEW_URL || 'http://127.0.0.1:3900') + '/index.html?nosw=1');
   await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && !document.querySelector('#loading')?.classList.contains('on'), null, { timeout: 180000 });
   const hit = (sel) => page.locator(sel).first().dispatchEvent('click');
@@ -47,8 +48,13 @@ const NAMED = [
     window.requestAnimationFrame = () => 0;
     window.PITCH = () => { if (R3D.camera && R3D.camera.setAngle) R3D.camera.setAngle(window.__pitch || 0); };   // pitch is a look ANGLE in radians (+ up, - down), not the engine's rows
     window.CLEAN = () => { const n = document.querySelector('#msgs'); if (n) n.innerHTML = ''; const h = document.querySelector('#hint'); if (h) h.textContent = ''; };
+    // Every camera starts from the same saved world with the same seed, so the same people stand in the same places in the
+    // "before" and the "after", whatever was shot earlier in the run and whichever cameras a filter leaves out.
+    window.__world = JSON.stringify(snapshotGame());
     window.GO = (c, tod, sky) => {
       closeModal(); hide('#event'); if (!G.maps[c.map]) return null;
+      { let s = 20261214; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; }
+      restoreGame(JSON.parse(window.__world));
       loadMap(c.map, { x: c.x, y: c.y, dir: c.dir });
       G.state = 'play'; G.tod = tod; G.fadeT = 0; if (typeof Weather !== 'undefined' && Weather.hold) Weather.hold(sky);
       UPG.tutorial = false; G.player.hp = G.player.hpMax = 999; G.noise = 0; window.__pitch = c.pitch || 0; PITCH();
@@ -60,8 +66,8 @@ const NAMED = [
   let wrong = 0; const log = [];
   for (const c of cams) for (const v of VIEWS) {
     errs.length = 0; let at;
-    try { at = await page.evaluate(([c, tod, sky]) => GO(c, tod, sky), [c, TOD[v], v === 'rain' ? 'rain' : 'clear']); } catch (e) { console.log('FAIL', c.name, v, String(e.message).slice(0, 160)); continue; }
-    if (!at) { console.log('SKIP', c.name, v, 'no such map'); continue; }
+    try { at = await page.evaluate(([c, tod, sky]) => GO(c, tod, sky), [c, TOD[v], v === 'rain' ? 'rain' : 'clear']); } catch (e) { const l = ['FAIL', c.name, v, String(e.message).slice(0, 160)].join(' '); console.log(l); log.push(l); wrong++; continue; }
+    if (!at) { const l = ['SKIP', c.name, v, 'no such map'].join(' '); console.log(l); log.push(l); wrong++; continue; }
     for (let k = 0; k < 3; k++) { await page.evaluate(() => { for (let i = 0; i < 3; i++) { window.advanceTime(1000 / 60); CLEAN(); PITCH(); } }); await page.waitForTimeout(400); }
     const live = await page.evaluate(() => ({ preset: PRESETS.current(), r3d: !!(R3D.active && R3D.active()), sky: (typeof Weather !== 'undefined' && Weather.state) || '' }));
     const ok = live.preset === 'cinematic' && live.r3d; if (!ok) wrong++;
@@ -71,5 +77,5 @@ const NAMED = [
     console.log(line); log.push(line);
   }
   fs.writeFileSync(path.join(OUT, (process.env.TAG || '') + 'shots.log'), log.join('\n') + '\n');
-  await browser.close(); if (wrong) { console.error(wrong + ' shots were not cinematic + 3d'); process.exit(2); }
+  await browser.close(); if (wrong) { console.error(wrong + ' shots failed, were skipped, or were not cinematic + 3d'); process.exit(2); }
 })().catch((e) => { console.error(e); process.exit(1); });
