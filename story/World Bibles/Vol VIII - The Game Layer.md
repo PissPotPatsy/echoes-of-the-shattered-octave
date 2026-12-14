@@ -2539,6 +2539,14 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
 - **[PROPOSED], ruled by the owner (13 Dec: "give the grave a name"):** the dead is **Bennet Ruddle, thatcher**. The name is new to the books and the game. Nothing is said of how he died. Reach-way markers carry no letters, so the name is in the grave's look line (with French).
 - **Also ruled (13 Dec):** the chapel's stock goes with Orrin Pale ("that is fine with me, I like that").
 
+#### Phase 195: co-op crows and rats (13 Dec; `story/Game Layer/Phase 195 Co-op crows and rats (record).md`)
+- **What it is:** the owner's ruling of 13 Dec (after his ruling of 12 Dec), applied: *"in co op the other player should see exactly what the first player sees."* **canon (ruled)**. Code and tests only; no new words, no place, person or custom.
+- **What a co-op guest now sees:** the host's own crows and rats (and the carrion crows that come to bodies), the same ones in the same places, pecking, hopping and flying as the host's do, at the host's size and with their words ("A crow", "A rat"); the cat darting off as she does on the host's screen; the trees, flames, lamps and the moored Kestrel swaying on the host's clock. They take fright at either traveller.
+- **Still each player's own:** grass at the edge of sight, and the particles (embers, rain, smoke, leaves).
+- **The guest's own settings still count:** a guest who asks for reduced motion sees the host's crows and rats hold their poses (no pecking flicker, no sniffing, slow wing beats), in the host's places.
+- **Two versions of the game:** co-op is now version 2 (the creatures' look in each snapshot). A page of the other version is turned away at the door, and both players are told: "That game is a different version. Both of you reload the page."
+- **Open, for the owner:** things other than the creatures are sent only within 28 tiles of the guest, though Cinematic sees about 34.
+
 #### Phase 194: the graveyard's other details (built 13 Dec; `story/Game Layer/Phase 194 The graveyard's other details (record).md`)
 - **Ruled:** the owner's "All six" (13 Dec) on Phase 177's open details: the recent dead, no pebbles on the famine stones, Davin Hale's empty stone, the Greening in the churchyard, the sexton at work, the mites out of the burying ground. **canon (ruled)**.
 - **Canon (book):**

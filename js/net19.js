@@ -43,6 +43,7 @@
 //           'net:lost'   { id }                    no word from them for lostMs; the host carries on alone meanwhile
 //           'net:back'   { id, name }              the same player reconnected after a drop
 //           'net:closed' { reason }                session over: 'left' | 'kicked' | 'gave-up' | 'full' | 'error' | 'local'
+//           'net:refused' { why, id }              (host) a guest was turned away at the door: why 'version' (Phase 195)
 //    NET19.off(type, fn)
 //    NET19.send(type, payload, { reliable = true }?) -> boolean
 //         payload: plain JSON data (no functions, cycles, typed arrays). Returns false when nobody is connected, the type
@@ -77,7 +78,11 @@
 'use strict';
 
 const NET19 = (function () {
-  const PROTO = 1;                                   // the version byte, first character of every frame
+  const FRAME = 1;                                   // the frame byte, first character of every frame
+  // the game's co-op version, checked at the door (net.hello / net.welcome): 2 since Phase 195, when sync19's snapshots
+  // began to carry the creatures' look. A page of another version is turned away with "a different version" on both
+  // sides; the frame byte stays as it was so that the two can still read that refusal.
+  const PROTO = 2;
   const LINK_CAP = 65536;                            // no frame larger than this is even parsed
   const TYPE_CAP = 32768;                            // the largest spec.max a team may ask for
   const TYPE_RE = /^[a-z][a-z0-9_.:-]{0,31}$/;
@@ -147,13 +152,13 @@ const NET19 = (function () {
     for (const k of ks) { if (BAD_KEYS[k] === 1 || k === '__proto__') return false; if (!sane(v[k], depth + 1, budget)) return false; }
     return true;
   }
-  function encodeFrame(type, seq, payload) { return String.fromCharCode(PROTO) + JSON.stringify([type, seq, payload === undefined ? null : payload]); }
+  function encodeFrame(type, seq, payload) { return String.fromCharCode(FRAME) + JSON.stringify([type, seq, payload === undefined ? null : payload]); }
   // -> { type, seq, payload } or { bad: reason }
   function decodeFrame(data) {
     if (typeof data !== 'string') return { bad: 'not-text' };
     if (data.length > LINK_CAP) return { bad: 'too-big' };
     if (data.length < 2) return { bad: 'short' };
-    if (data.charCodeAt(0) !== PROTO) return { bad: 'version' };
+    if (data.charCodeAt(0) !== FRAME) return { bad: 'version' };
     let a;
     try { a = JSON.parse(data.slice(1)); } catch (e) { return { bad: 'json' }; }
     if (!Array.isArray(a) || a.length !== 3) return { bad: 'shape' };
@@ -392,7 +397,7 @@ const NET19 = (function () {
         case 'net.bye': if (link === S.link) dropLink(link, 'left', true); return;
         case 'net.hello': {         // host side
           if (S.role !== 'host' || link !== S.pending) return reject('early');
-          if (!p || p.v !== PROTO) { rawSend(link, 'net.full', { why: 'version' }, true); return setTimeout(() => link.close(), 200); }
+          if (!p || p.v !== PROTO) { rawSend(link, 'net.full', { why: 'version' }, true); emit('net:refused', { why: 'version', id: 'guest' }); return setTimeout(() => link.close(), 200); }
           const name = cleanName(p.name) || 'Traveller';
           // the same guest coming back (its token), even before the host has noticed that the old link died
           const back = !!S.peer && isTok(p.token) && p.token === S.peer.token;
@@ -594,7 +599,7 @@ const NET19 = (function () {
       api.define(type, DEFAULT_SPEC); types.get(type).auto = true;
     }
     const api = {
-      PROTO,
+      PROTO, FRAME,
       host, join, leave,
       role: () => S.role,
       connected: () => S.state === 'open' && !!S.link,
@@ -1350,6 +1355,8 @@ const NET19 = (function () {
     });
     main.on('net:lost', () => { setStatus(main.role() === 'host' ? TX.lostHost : TX.lostGuest, 'n19-warn'); if (panelOpen()) render(); chip(); });
     main.on('net:back', () => { setStatus(TX.back2, 'n19-good'); if (panelOpen()) render(); chip(); });
+    // (Phase 195) a guest of another version knocked and was turned away: the host is told, in the panel and on the strip
+    main.on('net:refused', (p) => { if (!p || p.why !== 'version') return; setStatus(TX.eVersion, 'n19-warn'); try { if (typeof msg === 'function') msg(TX.eVersion, 'warn', 6000); } catch (e) { /* the strip is optional */ } });
     main.on('net:closed', (p) => {
       const why = p && p.reason;
       setStatus(why === 'left' ? TX.left : why === 'full' ? TX.eFull : TX.ended, why === 'local' ? '' : 'n19-warn');
