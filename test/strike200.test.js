@@ -199,6 +199,21 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.equal(r.perk, r.front * 4, 'four with Shadow of the Culvert'); assert.equal(r.knife, r.knifeFront * 4, 'four with the Carder\'s Knife');
     });
 
+    await step('co-op, on: a foe after the guest winds up against the guest (not the host, who is far off), strikes the guest when it ends, and never shoves the host', async () => {
+      const r = await Q(() => {
+        const card = { v: 1, token: 'Tok3nAbcd1234XYZ', name: 'Brother', cls: 'corsair', face: 3, level: 4, xp: 10, attrs: Object.assign({}, CLASSES.find((c) => c.id === 'corsair').attrs), weapons: ['sword', 'pistol'], weapon: 0, armor: { body: 'a_jerkin', feet: 'a_hobnails' }, pellets: 5, bolts: 0, glass: 0 };
+        __stage(); STRIKE200.setOn(true); PARTNER19.join(card, { seed: 6 });
+        const S = PARTNER19.S; S.x = 16.5; S.y = 7.0; S.dir = -Math.PI / 2; S.feet = 0; S.prox.x = S.x; S.prox.y = S.y; S.vx = S.vy = 0;
+        const hp0 = S.pp.hp, e = __foe('legionnaire', 16.5, 6.1); e.p19t = 'guest'; e.p19r = 99; const cy = Engine.cam.y; let at = -1, t = 0;
+        for (let i = 0; i < 120 && at < 0; i++) { __seed(900); update(1 / 60); t += 1 / 60; if (S.pp.hp < hp0) at = t; }
+        const o = { at: +at.toFixed(3), wind: STRIKE200.windOf(e), winds: STRIKE200.st.enemyWinds, whiffs: STRIKE200.st.enemyWhiffs, hostMoved: Math.abs(Engine.cam.y - cy), hostHp: G.player.hp, target: e.p19t };
+        try { PARTNER19.leave(); } catch (err) { /* none */ } STRIKE200.setOn(false); return o;
+      });
+      assert.equal(r.target, 'guest'); assert.equal(r.whiffs, 0, 'it did not swing at the air where the host is not');
+      assert.ok(r.at >= r.wind - 0.05, 'the guest is struck after the wind-up (' + r.at + ' s, wind-up ' + r.wind + '): ' + JSON.stringify(r));
+      assert.equal(r.hostHp, 400); assert.ok(r.hostMoved < 1e-6, 'the host is not shoved');
+    });
+
     await step('the Options row switches the fight and is remembered', async () => {
       const r = await Q(() => { renderAccessibilityMenu(); const b = document.getElementById('s200-combat'); const t0 = b && b.textContent; if (b) b.click(); const t1 = b && b.textContent, on = STRIKE200.S.on, kept = localStorage.getItem('echoes-strike200'); if (b) b.click(); try { closeModal(); } catch (e) { /* none */ } return { t0, t1, on, kept, off: STRIKE200.S.on }; });
       assert.equal(r.t0, 'As before'); assert.equal(r.t1, 'New'); assert.equal(r.on, true); assert.ok(/true/.test(r.kept)); assert.equal(r.off, false);

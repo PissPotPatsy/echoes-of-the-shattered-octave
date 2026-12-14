@@ -2533,6 +2533,12 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 200: the blow lands at the strike (14 Dec; `story/Game Layer/Phase 200 - The blow lands at the strike (record).md`)
+- **Ruled by the owner (14 Dec):** "the 4x damage from behind needs to be added. work on the blow being decided at the tick, there needs to be some windup. every attack, defend and hit should feel like there is weight behind each of them."
+- **The blow from behind. canon (delegated), from the game's own text:** a foe that has not noticed you, struck from behind, takes three times the blow; four with the Carder's Knife, the Throwing Knives or the perk Shadow of the Culvert. **[PROPOSED]:** Sable's Ivory Nib-Knife counts as a four.
+- **The fight, behind a switch (Combat: New / As before). [PROPOSED] in every number:** a swing winds up and lands when the weapon comes through; every foe's blow winds up, is committed, and can be stepped away from ("… swings wide."); a parried foe staggers; blows shove both ways; a landed blow holds the world for a moment by the weapon's weight.
+- **Nothing in the books is touched.** No person, place or custom is added. The books' fights were not consulted for these timings; how each creature fights by the books is the roadmap's C9.
+
 #### Phase 199: the fight that came out differently (14 Dec; `story/Game Layer/Phase 199 - The fight that came out differently (record).md`)
 - **What it is:** code and tests only. No new words, place, person or custom. The polish run's Stage 1, first item.
 - **The rule it keeps (canon (ruled), the owner's standing rule):** the fight is deterministic. A bird or a rat in the hedge is a sound and nothing more: it no longer draws from the same numbers as a blow. Before, an ambient sound that fell on the step of a swing changed where the swing landed.

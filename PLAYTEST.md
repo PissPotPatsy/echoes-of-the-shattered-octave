@@ -18,6 +18,22 @@ This file lists what the automated tests cannot judge: feel, timing, how busy or
 
 ---
 
+## The fight: the blow lands at the strike (built 14 Dec; Phase 200). Five minutes.
+
+Turn it on first: **Options → Graphics & access → Combat → New**. Everything below is the new fight; flip it back to "As before" at any point to compare. On the phone, Strike and Block are by your right thumb as before. Nothing new is on the screen.
+
+1. **Your swing (one minute).** Leave Oakhaven by the west gate to the clearing and find a hound. Swing a short sword. Does the blow land when the blade comes through, or does it feel late? Now a Carder's Knife, then anything two-handed. Is the knife quick enough to like, and the heavy weapon slow enough to respect without being a chore?
+2. **Their swing (one minute).** Let a Legionnaire (the quarry) come to you and watch it draw back. Can you see the blow coming every time, the first one too? Step back as it winds. Does "swings wide" feel earned, and is the opening after it long enough to use?
+3. **The guard (one minute).** Block late: you take half and are shoved. Block early (as it starts forward): the blow is turned and it staggers. Is the stagger long enough for one clean blow in return? On the phone: is holding Block too easy? (It still re-arms by itself; that is next on the list.)
+4. **Weight (one minute).** Hit a hound with something heavy and watch it go back. Take a blow from the Legionnaire with your guard down: are you shoved too far, not enough? Does the short hold on a landed blow read as weight or as a hitch? Try it on the phone especially.
+5. **From behind (one minute).** Come up quietly behind a foe that has not noticed you (the Narrow low, its back to you) and strike: three times the blow, four with the knife. Does the message say enough?
+
+Then, with **Reduce motion** on: the view should not jolt, and the hold should be barely there.
+
+Notes:
+
+---
+
 ## Small canon touches III (built 11 Nov; ROADMAP R9 #25, c, d, e, f)
 
 Four more small things from the book. Each needed a small design decision; the numbers are [PROPOSED] and want a feel check. Play a Cantor for d and f.

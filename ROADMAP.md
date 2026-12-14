@@ -1,12 +1,63 @@
 # Echoes of the Shattered Octave — Master Roadmap
 
-> **What is still to be done, in short, and how the work is done:** [`HANDOVER.md`](HANDOVER.md) (rewritten 13 December 2026 for the polish run). **Read "Where the work stands (13 December 2026)" below first.**
+> **What is still to be done, in short, and how the work is done:** [`HANDOVER.md`](HANDOVER.md) (rewritten 13 December 2026 for the polish run). **Read "The polish run's roadmap (14 December 2026)" below first.**
 
 This document tracks the full evolution of **Echoes of the Shattered Octave — Book One: The Silenced Province**, from the completed hand-painted 26-enemy animation pass and Daggerfall-style regional travel maps through the ten highest-impact upgrades and all nine domain expansions (World & Exploration, Combat, Character & Progression, Items & Economy, Quests & Story, Companions, Audio, Visuals, Interface & QoL, and Technical).
 
 ---
 
-## Where the work stands (13 December 2026), read this first
+## The polish run's roadmap (14 December 2026), read this first
+
+Written 14 December at the owner's word ("set up another road map and start working on whats not finished"). It replaces the "Next, in order" list below for the length of the polish run. The run's prompt is in the Project (`claude/Game - Prompt for the polish and overhaul run (13 Dec 2026).md`); its records are `story/Game Layer/Polish run - …` and the phase records named here. **Model for all of it: Fable 5.2, high effort**, except where a line says otherwise.
+
+**Done**
+- [x] The reading record: what was read, the rules, where the prompt and the repo disagree (#97).
+- [x] **Phase 199:** `partner19`'s fight traced to its cause (a sound drawing from the fight's numbers) and fixed; `arms12` mended (#98).
+- [x] Stage 0, part one: 139 fixed cameras, 556 Cinematic pictures on fourteen sheets (#99). `tools/dev/baseline-cams.js`.
+- [x] The three briefs for the fight (`army/POLISH/`), **checked 14 Dec**: of 982 quoted passages in the two lore briefs, 879 stand word for word at the line cited (`tools/dev/verify-quotes.py`); the other 103 are places the checker could not pair a quote with its line (text between two quotes, or a quote from a phase record), and the eight of those read by hand stood; all 344 file-and-line citations in the code audit exist; the audit's main claims were read in the code (the blow decided at the click, `game.js` `attack`; a foe's first blow with no wind-up, `hydrate` `e.cool = 0`; the drag-direction table `DIR_MODS`, weak points, morale and the blow from behind promised in headers and never read).
+
+**Built 14 December, waiting on the owner's hands**
+- [~] **Phase 200: the blow lands at the strike** (`js/strike200.js`, `story/Game Layer/Phase 200 - The blow lands at the strike (record).md`). Behind Options → Graphics & access → **Combat: New / As before**, As before until he says. His swing winds up and lands when the picture shows it; a foe's every blow winds up and can be stepped away from; a parry staggers; blows shove; the world holds a moment on a hit. **The blow from behind** (three times, four with a knife or the perk) is in both settings.
+- [~] **Phase 201: every keeper's gear** (the design ruled 5 Dec, `Phase 114f`): seven keepers and the Reach's four road keepers.
+
+**Next, in this order**
+
+*Stage 0, the rest of the baseline*
+- [ ] The other 239 suites on `main` (five hours of browser; run in pieces with the resumable runner).
+- [ ] Fight films and traces for each enemy family and each calling (`tools/dev/fightfilm.js`, built with Phase 200).
+- [ ] Speed numbers for the scenes `HANDOVER.md` §3 B names; cameras for the extras' maps.
+
+*Stage 1, the tests to stand on*
+- [ ] `mast123` (the hound count), `sync19` (load timing), `kit12` (memory beside another browser), `critters195` (red on `main`), and the drover who is there on some page loads and not others. Each: its cause written down, ten green runs alone.
+
+*COMBAT (the largest track)*
+- [ ] **C2. What the game promises and never did.** Weak points; the drag's direction (thrust, slash, chop, cut up: `DIR_MODS` is never read); the parry perk's bonuses; morale, fleeing and surrender in a fight; composed Songs' cone and burst (the code compares the wrong field). Each either made true or struck from the text.
+- [ ] **C3. One guard on every input.** Today the keyboard's block depends on a look setting, and holding Block on a controller or phone parries by itself every 0.55 s.
+- [ ] **C4. One place where a blow is dealt.** Eleven places write a foe's health directly and seven modules find out what a blow did by comparing health before and after. One function, behind tests, with the presentation listening to it (the owner leans this way).
+- [ ] **C5. Tells for every species:** anticipation, strike and recovery, read by eye, ear and caption; one small language for light, heavy, unblockable, grab, shot and Song.
+- [ ] **C6. Timbre and Shatter** in the real-time fight (GDD §4.3).
+- [ ] **C7. Songs and the Narrow in a fight.** The books: no Song harms anything; it calls, lets down, lures and warns. Options for the owner, marked [PROPOSED].
+- [ ] **C8. Six callings, six fighters,** from the lore brief (Kaelen breaks and drinks; Lyra never strikes first; Vane's two pistols and the Laugh; Sable's names; the Flambeaux's fire-staves; the Quarry-Hand has no fight in the books, so his is built from the works).
+- [ ] **C9. Foes fight as the books have them** (hounds go to the loudest sound and do not bite; Legionnaires seize and never run; the Wearer circles and talks).
+- [ ] **C10. Motion:** real animation for foes and for the first-person hands, each with its Reduce motion form.
+- [ ] **C11. The look and the sound of a blow** by material; Songs as rings in their note's colour.
+- [ ] **C12. The harness and the numbers:** seeded fights across calling, weapon and foe; targets stated, then tuned. Phase 200 lets a careful player take fewer blows; the numbers will say by how much.
+- [ ] **C13. Roll out and remove the switch** (the owner's gate).
+
+*LOOK, DEPTH, MIRROR* (the prompt's §4 to §6), each begun with its census: the ranked fault list from the fourteen sheets; every card R3D still draws; every surface that should reflect.
+
+*The small things* (the prompt's §8) and *the finish* (§9: README, Vol VIII, `PLAYTEST.md`, skills, the handover rewritten).
+
+**The owner's open decisions** (kept in every report)
+1. Phase 200: play it with the switch on and say what is wrong with the feel; then whether New becomes the only fight.
+2. The preset fold: the plan is owed before building.
+3. Co-op's 28-tile window: a measured recommendation is owed.
+4. How far the fight follows the books where the game and the books part (C7 to C9).
+5. Co-op in the extras: not for now (13 Dec).
+
+---
+
+## Where the work stands (13 December 2026)
 
 **Everything is merged to `main`** (`357f8dd8`, pull request #95, then this pull request). No branch holds unmerged work from 8–13 December. The next session is a polish run, planned on Fable 5.2 at high effort; [`HANDOVER.md`](HANDOVER.md) says how the work is done here and what to do first.
 
