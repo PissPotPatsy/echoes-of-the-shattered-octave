@@ -728,7 +728,7 @@ const HEIGHTS92 = (function () {
     if (b) {
       // glass-fire is fire, not the Bleach (Book Two ch. 14: the white parts round it), so the Umbral set's shade is no help against it
       const fire = b > 1;
-      burnAcc += dt * 4 * b * (!fire && typeof GEAR87 === 'object' && GEAR87.special('shade') ? 0.5 : 1);   // the Umbral set, in full: half
+      burnAcc += dt * 4 * b * (!fire && typeof GEAR87 === 'object' && GEAR87.special('shade') ? 0.5 : 1) * (fire && typeof GEAR201 === 'object' && GEAR201.fireMul ? GEAR201.fireMul() : 1);   // (Phase 201: the keepers' fire-proof pieces)   // the Umbral set, in full: half
       if (burnAcc >= 1) { const n = Math.floor(burnAcc); burnAcc -= n; p.hp -= n; G.hurtT = 0.12; if (p.hp <= 0) { die(fire ? TX.firePatch : TX.bleachPatch); return; } }
       if (!fire) { try { fx('p92-white', 220); } catch (e) { /* no overlay */ } once(0, TX.bleach, 'bad', 5000); }
     } else burnAcc = 0;

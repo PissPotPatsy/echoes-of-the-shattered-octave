@@ -309,6 +309,14 @@ const FP87 = (function () {
         ell(x, 0, by - 38, 10.5, 3.2); x.fillStyle = 'rgb(18,16,20)'; x.fill();                                                             // the mouth
         x.fillStyle = 'rgba(232,236,242,0.8)'; x.fillRect(-14, by - 40.5, 7, 1.2);                                                          // light on the lead
         break; }
+      case 'bowl': { // the Pure-Note Bowl (Phase 201): a shallow white bowl of the Church's, cupped in the palm, its rim worn amber where it is hummed round
+        const by = y - 10, RIM = C.guard || [216, 150, 58];
+        x.beginPath(); x.moveTo(-30, by - 6); x.bezierCurveTo(-28, by + 22, 28, by + 22, 30, by - 6); x.closePath(); fillM(-30, by, 30, by + 20);
+        ell(x, 0, by - 6, 30, 7.5); x.fillStyle = lin(x, -30, 0, 30, 0, [[0, H.lt], [0.5, H.hi], [1, H.base]]); x.fill(); x.lineWidth = 1.6; x.strokeStyle = css(RIM); x.stroke();   // the rim
+        ell(x, 2, by - 5, 22, 4.6); x.fillStyle = css(mul(H.base, 0.62)); x.fill();                                                    // the hollow
+        x.fillStyle = 'rgba(255,255,255,0.5)'; x.fillRect(-20, by + 2, 9, 1.4);                                                         // light on the glaze
+        rrect(x, -9, by + 15, 18, 5, 2); x.fillStyle = css(H.sh); x.fill();                                                             // the foot
+        break; }
       default: break;
     }
     x.save(); x.globalCompositeOperation = 'source-atop'; speckle(x, -60, y - 60, 120, 120, 120, [0, 0, 0], 0.18, seed); x.restore();
