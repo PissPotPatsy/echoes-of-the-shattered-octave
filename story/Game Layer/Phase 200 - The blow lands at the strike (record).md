@@ -26,7 +26,7 @@ A foe that has not noticed you and is struck from behind takes **three times** t
 From the game's own text: the Combat roadmap ("Backstab unaware (`idle`) enemies from behind for 3× critical damage (4× with Carder's Knife or throwing knives)") and the advantage ("Stealth strikes from behind deal 4× damage instead of 3×").
 
 **[PROPOSED], each one mine:**
-- "Behind" is the rear third of the circle, the same as the pickpocket's "Behind", from the heading the foe's picture shows.
+- "Behind" is the rear third of the circle, the same as the pickpocket's "Behind", from the way the foe is looking by the rules' own reckoning (`e.gaze`: where it was placed facing, or where it last walked of its own accord). That is nearly always what its picture shows, but the picture does not decide it.
 - A foe looking into a noise (investigating) counts as unnoticed, as an idle one does.
 - Any weapon counts, a fist or a shot included. The text says "stealth strikes" and "critical"; there are no critical hits in the game and no stealth test on the blow, so neither is asked for. (The advantage "critical hits cause Bleeding" still does nothing: roadmap C2.)
 - Sable's knife counts as a four ("devastating from behind"); the Carder's Knife counts though its own description does not say so (the roadmap does).
@@ -97,8 +97,8 @@ Twelve foes in chase, 3,000 steps, a swing every half second, three runs each wa
 8. a parry staggers the attacker;
 9. a blow shoves you, a blocked one half as far, a heavy one breaks your swing;
 10. a landed blow shoves a hound, moves a Legionnaire less, holds the world, and a great maul holds it longer;
-11. Reduce motion: the shortest hold, no jolt;
-12. from behind: ×3, ×4 with the knife or the perk, ×1 seen or from the side;
+11. (replaced by 19);
+12. (replaced by 20);
 13. co-op: a foe after the guest;
 14. the Options row; 15. no page errors or warnings;
 16. a foe's first and second blows on the same instant at both step sizes;
@@ -107,7 +107,7 @@ Twelve foes in chase, 3,000 steps, a swing every half second, three runs each wa
 19. no hold under Reduce motion, with Hit-stop off, or with a partner in the game;
 20. from behind in both settings, with the advantage as creation stores it, and the Wearer left out; and walking up behind an unnoticed foe to a blade's reach (from the front it turns on you at more than three steps).
 
-**Suites run on the final code, one after another, the tree left alone meanwhile** (suite and checks passed): strike200 (20) motion10 (7) creature-life (1) arms12 (47) partner19 (19) hud11 (55) guard (2) rules88 (12) height-combat (1) telegraphs (1) enemy-fx (1) look10 (81) gear87 (22) gear114d (31) hunters13 (56) callings126 (96) callings127 (97) phase1-integration (7) law (7) sidequests (29) companions (1) fp-feel (12) slowframes (5) story-i18n (17) text121 (68) pwa18 (89) desktop (73) order158 (12) security (26) together19 (32) r3narrow28 (27) hardcore (2) parish (94) longnight17 (68) ghost18 (17) mounts84 (25) kit12 (75) sync19 (74) heist16 (0) roads86 (19) traversal (2) creatures (8) foundation (1) dread (18) ambient199 (3) presets (7).
+**Suites run on the final code, one after another, the tree left alone meanwhile** (suite and checks passed): strike200 (20) motion10 (7) creature-life (1) arms12 (47) partner19 (19) hud11 (55) guard (2) rules88 (12) height-combat (1) telegraphs (1) enemy-fx (1) look10 (81) gear87 (22) gear114d (31) hunters13 (56) callings126 (96) callings127 (97) phase1-integration (7) law (7) sidequests (29) companions (1) fp-feel (12) slowframes (5) story-i18n (17) text121 (68) pwa18 (89) desktop (73) order158 (12) security (26) together19 (32) r3narrow28 (27) hardcore (2) parish (94) longnight17 (68) ghost18 (17) mounts84 (25) kit12 (75) sync19 (74) heist16 (its own output, exit 0) roads86 (19) traversal (2) creatures (8) foundation (1) dread (18) ambient199 (3) presets (7).
 
 Two went red in that run and are not this phase's doing:
 - `flourish11`, "no swing, no trail": the idle weapon sways on the wall clock, so two pictures taken a moment apart could differ by the sway alone. A by-turns failure that was already there. The check now holds the clock still across the pair; three runs green after.
@@ -142,7 +142,7 @@ The Vol VIII entry went in one commit after the first code commit (a slip agains
 - **Sound.** A foe's wind-up has no sound or caption of its own yet; the whiff uses the swing's sound. Roadmap C5 and C11.
 - **The picture of the swing** is the one the game had (four poses per family). The wind-up now means something, but the motion itself is roadmap C10.
 - **Ranged foes, casters and bosses' special blows** keep their own timing (`js/telegraphs.js`, `js/wilds.js`). Only blows in reach wind up here.
-- **The guard on controller and phone** still re-arms while held (roadmap C3), which with a 0.45 s wind-up makes parrying easy on those inputs.
+- **The guard on controller and phone** still re-arms while held (roadmap C3), which with a 0.47 s wind-up makes parrying easy on those inputs.
 - **Tuning.** See the balance table.
 
 ## For the owner

@@ -167,6 +167,16 @@ async function start(r3d) {
     const h0 = G.ents.filter((o) => o.kind === 'enemy' && o.type === 'hound' && !o.dead).length; window.__msgs.length = 0; at();
     // three hounds, as before, up to the game's own five-alive cap (spawnHound): the rim has hounds of its own
     out.voice = !!G.flags.mast_voice && G.ents.filter((o) => o.kind === 'enemy' && o.type === 'hound' && !o.dead).length === Math.min(5, h0 + 3) && h0 + 3 > 3 && window.__msgs.some((m) => /"Grab the line\." It followed your voice here/.test(m)) && window.__ended === 0;
+    // (Phase 202) the same beat under forty different runs of chance: three hounds every time. It used to fail by turns:
+    // the three calls went through the Narrow's own spawner, which the moon (js/calendar11.js) and the Synod's patrols
+    // (js/synod15.js) thin or thicken by a roll, so on a bright night one of the story's three might not come.
+    { const _r = Math.random; out.seeds = [];
+      for (let k = 1; k <= 40; k++) {
+        for (const o of G.ents) if (o.kind === 'enemy' && o.type === 'hound') o.dead = true;
+        delete G.flags.mast_voice; let sd = k * 7919; Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+        at(); const n = G.ents.filter((o) => o.kind === 'enemy' && o.type === 'hound' && !o.dead).length; if (n !== 3) out.seeds.push(k + ':' + n);
+      }
+      Math.random = _r; }
     for (const o of G.ents) if (o.kind === 'enemy' && o.type === 'hound') o.dead = true;
     at(); out.end = window.__ended === 1;
     // while the Greening's scene runs (the town's lanes, the gate, Grab the Line) the mast ends nothing: the book's order
@@ -184,6 +194,7 @@ async function start(r3d) {
   check(r.fortyEight, '"Forty-eight." to the hold at night, from the rim\'s ladder');
   check(r.before, 'the mast\'s trigger before the Greening: the Kestrel on her line, nobody aboard to talk to yet');
   check(r.voice && r.end, 'after the Greening with the Hedge answered: the voice and the hounds at the mast (three, up to the five-alive cap), then the ship once they are dead');
+  check(r.seeds.length === 0, 'the mast\'s three hounds come whatever the roll (forty seeded runs; short: ' + r.seeds.join(' ') + ')');
   check(r.inOrder && r.inOrder2, 'while the Greening and Grab the Line are running, the mast on the rim ends nothing (the ship comes to the North Gate, as the book has it)');
   check(r.p3, 'in Part Three the mast replays nothing');
 

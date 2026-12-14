@@ -16,7 +16,15 @@ Written 14 December at the owner's word ("set up another road map and start work
 - [x] Stage 0, part one: 139 fixed cameras, 556 Cinematic pictures on fourteen sheets (#99). `tools/dev/baseline-cams.js`.
 - [x] The three briefs for the fight (`army/POLISH/`), **checked 14 Dec**: of 982 quoted passages in the two lore briefs, 879 stand word for word at the line cited (`tools/dev/verify-quotes.py`); of the other 103 the checker found 23 elsewhere in the books and 80 nowhere; those it could not pair with a line are mostly text between two quotes or quotes from phase records, which it does not read, and the eight read by hand stood. The rest were not read one by one; all 344 file-and-line citations in the code audit exist; the audit's main claims were read in the code (the blow decided at the click, `game.js` `attack`; a foe's first blow with no wind-up, `hydrate` `e.cool = 0`; the drag-direction table `DIR_MODS`, weak points, morale and the blow from behind promised in headers and never read).
 
-**14 December: built and waiting on the owner's hands, or being built**
+**The owner's ruling of 14 December: everything in 3D** (`story/Game Layer/Rulings of 14 Dec 2026.md`)
+- "I think the only way we are going to reach the level that I am looking for is if we start making everything in 3D."
+- Real 3D figures built in code, inside this game's own 3D view (not another engine, not the separate realistic repository).
+- The look: realistic, like his benchmark pictures; smooth sculpted models lit by the world, as the sculpted hands are.
+- A pilot first (one creature, one person), and the fight's rules go on alongside. The fight's animation (C10) waits for the models.
+
+- [ ] **Phase 203: the 3D figures pilot** (a Carillon Legionnaire and an Oakhaven person as sculpted models, behind Options → Figures: Sculpted / Painted; side-by-side sheets and films; the cost on a phone). Being built on its own branch. **Then his ruling,** and if he keeps it: **the FIGURES track**, every species and person by the pilot's method, region by region in story order, which takes the place of the prompt's "people and creatures" line under LOOK and of most of DEPTH's small props (the same kit builds them).
+
+**14 December: built and waiting on the owner's hands**
 - [~] **Phase 200: the blow lands at the strike** (`js/strike200.js`, `story/Game Layer/Phase 200 - The blow lands at the strike (record).md`). Behind Options → Graphics & access → **Combat: New / As before**, As before until he says. His swing winds up and lands when the picture shows it; a foe's every blow winds up and can be stepped away from; a parry staggers; blows shove; the world holds a moment on a hit. **The blow from behind** (three times, four with a knife or the advantage) is in both settings, and so is the change that makes it reachable: a foe that has not noticed you sees only what is in front of it.
 - [x] **Phase 201: every keeper's gear** (P201; `js/gear201.js`, `story/Game Layer/Phase 201 - Every keeper's gear (record).md`; the design ruled 5 Dec, `Phase 114f`): seven keepers and the Reach's four road keepers leave a weapon and an armour piece by calling. 112 new pieces; the road keepers' 43 are [PROPOSED] and wait on the owner.
 
@@ -39,7 +47,7 @@ Written 14 December at the owner's word ("set up another road map and start work
 - [ ] **C7. Songs and the Narrow in a fight.** The books: no Song harms anything; it calls, lets down, lures and warns. Options for the owner, marked [PROPOSED].
 - [ ] **C8. Six callings, six fighters,** from the lore brief (Kaelen breaks and drinks; Lyra never strikes first; Vane's two pistols and the Laugh; Sable's names; the Flambeaux's fire-staves; the Quarry-Hand has no fight in the books, so his is built from the works).
 - [ ] **C9. Foes fight as the books have them** (hounds go to the loudest sound and do not bite; Legionnaires seize and never run; the Wearer circles and talks).
-- [ ] **C10. Motion:** real animation for foes and for the first-person hands, each with its Reduce motion form.
+- [ ] **C10. Motion:** real animation for foes and for the first-person hands, each with its Reduce motion form. **Waits for the 3D figures** (14 Dec): it is built on the models, not on the flat pictures.
 - [ ] **C11. The look and the sound of a blow** by material; Songs as rings in their note's colour.
 - [ ] **C12. The harness and the numbers:** seeded fights across calling, weapon and foe; targets stated, then tuned. Phase 200 lets a careful player take fewer blows; the numbers will say by how much.
 - [ ] **C13. Roll out and remove the switch** (the owner's gate).
@@ -49,7 +57,9 @@ Written 14 December at the owner's word ("set up another road map and start work
 *The small things* (the prompt's §8) and *the finish* (§9: README, Vol VIII, `PLAYTEST.md`, skills, the handover rewritten).
 
 **The owner's open decisions** (kept in every report)
-1. Phase 200: play it with the switch on and say what is wrong with the feel; then whether New becomes the only fight.
+1. Phase 200: play it with the switch on and say what is wrong with the feel; then whether New becomes the only fight. Three smaller ones in its record: four times from behind for everyone, or three; Sable's knife; who notices what.
+1b. Phase 203's pilot, when its pictures come: keep the sculpted figures, and go on to every species?
+1c. Phase 201: the 43 [PROPOSED] road-keeper pieces, built without prototypes shown first; the Ridge-Flint and Beam-Key slowed (ones already owned too).
 2. The preset fold: the plan is owed before building.
 3. Co-op's 28-tile window: a measured recommendation is owed.
 4. How far the fight follows the books where the game and the books part (C7 to C9).
