@@ -79,7 +79,7 @@ Soft black boots for the hanging square and the walkways of black planks. On the
 On the hanging square, in the dark that has come back over the planks, lie the things of a man who stayed below seven years: {0} and {1}. They are yours now.	Sur la place suspendue, dans le noir revenu sur les planches, gisent les affaires d'un homme resté sept ans en bas : {0} et {1}. C'est à vous, à présent.
 What the Nineteen Left	Ce que les Dix-Neuf ont laissé
 the Winch-Deep, Sol-Luminary	le Fond du Treuil, Sol-Luminary
-The bars of the old capstan are still. Hung on them, where nineteen men hung theirs: {0}. They are yours now.	Les barres du vieux cabestan sont immobiles. Pendu à elles, là où dix-neuf hommes pendaient les leurs : {0}. C'est à vous, à présent.
+The bars of the old capstan are still. Hung on them, where nineteen men hung theirs: {0}. They are yours now.	Les barres du vieux cabestan sont immobiles. Pendus là, où dix-neuf hommes pendaient les leurs : {0}. C'est à vous, à présent.
 Tether-Cutter	Coupe-longe|m
 A heavy blade for cutting a fouled tether before it jerks. It cuts the Remnant's kind: twice the damage against things of voltage and static.	Une lame lourde pour trancher une longe engagée avant l'à-coup. Elle tranche l'espèce du Reste : deux fois les dégâts contre les choses de voltage et de statique.
 The Winch-Room Hailer	Le Porte-voix de la salle du treuil
@@ -98,7 +98,7 @@ Grounding Robe	Robe de mise à la terre|f
 A grey robe wired with copper to the ground, as the yards wire their chains. Static and voltage do half harm.	Une robe grise câblée de cuivre jusqu'au sol, comme les chantiers câblent leurs chaînes. La statique et le voltage font moitié moins de mal.
 Haul-Leathers	Cuirs de haleur|mp
 A hauling-man's leathers, iron at the shoulder where the chain lies. Standing still, nothing can move you: a third less harm.	Les cuirs d'un haleur, du fer à l'épaule, là où repose la chaîne. Immobile, rien ne vous déplace : un tiers de mal en moins.
-The bars of the old capstan are still. Hung on them, where nineteen men hung theirs: {0} and {1}. They are yours now.	Les barres du vieux cabestan sont immobiles. Pendu à elles, là où dix-neuf hommes pendaient les leurs : {0} et {1}. C'est à vous, à présent.
+The bars of the old capstan are still. Hung on them, where nineteen men hung theirs: {0} and {1}. They are yours now.	Les barres du vieux cabestan sont immobiles. Pendus là, où dix-neuf hommes pendaient les leurs : {0} et {1}. C'est à vous, à présent.
 What Sant Laid Down	Ce que Sant a déposé
 the Pilgrim Chain, Sol-Luminary	la Chaîne des Pèlerins, Sol-Luminary
 Brother-Captain Sant does not look up. On the lowest step, beside where the dark stave lay, the chain's own things have been left for whoever came this far: {0}. They are yours now.	Le Frère-Capitaine Sant ne lève pas les yeux. Sur la dernière marche, près de l'endroit où gisait le bâton éteint, les affaires de la chaîne ont été laissées pour qui viendrait jusqu'ici : {0}. C'est à vous, à présent.
@@ -202,6 +202,10 @@ Lamp-Thorn Cuff	Manchette aux épines-lampes|f
 A cuff of briar-leather with three of her pale lamps still lit on it. They show the glass hand its mark: the glass arm hits more often.	Une manchette de cuir de ronce où trois de ses pâles lampes brûlent encore. Elles montrent sa cible à la main de verre : le bras de verre touche plus souvent.
 The Lamp-Stem	La Tige aux lampes
 A stem of the Queen's briar with a cluster of her little lamps at its head. Hum to it and they brighten: while you hold it your lantern is lit, and throws its light half as far again.	Une tige de la ronce de la Reine, une grappe de ses petites lampes à sa tête. Fredonnez pour elles et elles s'avivent : tant que vous la tenez, votre lanterne est allumée et porte sa lumière moitié plus loin.
+Bootlace Coif	Coiffe de lacets|f
+A close cap knotted from bootlaces, every one of them off a raft-hand's boot and found in her bed. Your Songs make a third less noise.	Un bonnet serré, noué de lacets, chacun pris à la botte d'un radeleur et retrouvé dans son gîte. Vos Chants font un tiers de bruit en moins.
+Raft-Pike	Pique de radeleur|f
+The pike a raft-hand fends the bank off with, six days at a time: a spike and a blunt spur on a tarred pole. What it hits staggers.	La pique avec laquelle un radeleur écarte la berge, six jours d'affilée : une pointe et un ergot émoussé sur une perche goudronnée. Ce qu'elle frappe chancelle.
 Raft-Hand's Tarred Jacket	Vareuse goudronnée de radeleur|f
 A raft-hand's short jacket, tarred, six days on the water in it. The Dry Flume's surge does not sweep you off your feet.	La courte vareuse d'un radeleur, goudronnée, six jours sur l'eau dedans. La crue de la Flume Sèche ne vous emporte pas.
 Lengthsman's Rule	Règle d'éclusier|f
@@ -211,9 +215,11 @@ A waistcoat with the Stride's lengths pencilled inside it. When your blow lands,
 Verge-Scythe	Faux des talus|f
 The long scythe that keeps the towpath clear. It hooks a foe back toward you.	La longue faux qui garde le chemin de halage dégagé. Elle ramène un ennemi vers vous.
 Thorn-Proof Leathers	Cuirs à l'épreuve des épines|mp
-Leathers the briar has been at for years and not got through. Standing still, a third less harm.	Des cuirs que la ronce travaille depuis des années sans passer au travers. Immobile, un tiers de mal en moins.
+A raft-hand's leathers sewn over with flattened tin, because briar-sprites strip plain leather in under a minute. Standing still, a third less harm.	Les cuirs d'un radeleur, recouverts de fer-blanc aplati et cousu, parce que les lutins d'épines dépouillent le cuir nu en moins d'une minute. Immobile, un tiers de mal en moins.
 Lock-Gate Beetle	Batte de porte d'écluse|f
 The beetle that drives the wedges of a lock-gate, green to the haft. It staggers even the armoured.	La batte qui enfonce les coins d'une porte d'écluse, verte jusqu'au manche. Elle fait chanceler même les cuirassés.
+Lock-Ladder Boots	Bottes des échelles d'écluse|fp
+A lock-hand's boots, laced with wire since the briar had the laces, cleated for the wet rungs of the lock-ladders. Falls do half harm.	Les bottes d'un homme d'écluse, lacées de fil de fer depuis que la ronce a eu les lacets, cramponnées pour les barreaux mouillés des échelles d'écluse. Les chutes font moitié moins de mal.
 In the verge where the Briar Queen bedded, the briar has let go of what she had off the raft-hands, stripped to the buckles: {0} and {1}. They are yours now.	Dans le talus où gîtait la Reine des ronces, la ronce a lâché ce qu'elle avait pris aux radeleurs, dépouillé jusqu'aux boucles : {0} et {1}. C'est à vous, à présent.
 What the Hollow Dog Denned On	Ce sur quoi gîtait le Chien des Creux
 the Hundred Hollows	les Cent Creux

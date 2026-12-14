@@ -11,20 +11,20 @@
 - Eleven keepers now leave a weapon and an armour piece chosen by the calling being played, as the Rift's two have since Phase 114d:
   - the seven of Phase 114f: the Flint-Back, the Standing Note, the Lamplighter of the Seventh Chain, the Nineteen, Brother-Captain Aurel Sant, the Tallyman, the Stray;
   - the Reach's four road keepers: the Hiss, the Briar Queen, the Hollow Dog, the Sunk Bell.
-- 109 new pieces: 57 weapons and 52 armour pieces. The seven keepers' 69 are the ones on the approved sheets (`tools/dev/gear114e/proto.html`, `screenshots/p114f-*.jpg`). The road keepers' 40 are new and are all **[PROPOSED]**.
+- 112 new pieces: 58 weapons and 54 armour pieces. The seven keepers' 69 are the ones on the approved sheets (`tools/dev/gear114e/proto.html`, `screenshots/p114f-*.jpg`). The road keepers' 43 are new and are all **[PROPOSED]**: they were built without prototypes being shown to the owner first (see "For the owner").
 - The Cantor's weapon from every keeper is something she sings with. The Standing Note's Reed, until now only a trophy, is hers as a weapon. The trophy is still left for everyone.
 - Each keeper's pieces are one set in the inventory, named for the keeper ("What the Flint-Back Left" and so on). The pair together gives nothing more: each piece has its one gift.
-- Module `js/gear201.js` (the script tag just before `js/mast123.js`). Test `test/gear201.test.js`, written first. French `tools/i18n/p201-keepers.tsv` (286 lines). Looks `js/gearlook21.js` (written from the module by `tools/dev/gear201/looks.js`). First-person shapes are registered with `js/fp87.js`; sets with `js/gear87.js`.
-- `js/fp87.js` has one new painting, the Pure-Note Bowl's (head `bowl`). The pictures are taken by `tools/dev/gear201/shots.js`; this record's tables are printed by `tools/dev/gear201/table.js`.
+- Module `js/gear201.js` (the script tag just before `js/mast123.js`). Test `test/gear201.test.js`, written first. French `tools/i18n/p201-keepers.tsv` (292 lines). Looks `js/gearlook21.js` (written from the module by `tools/dev/gear201/looks.js`). First-person shapes are registered with `js/fp87.js`, which has twenty new paintings for them; sets with `js/gear87.js`. The pictures are taken by `tools/dev/gear201/shots.js`; this record's tables are printed by `tools/dev/gear201/table.js`.
 
 ## How a pair is given
 
-- **When:** a few breaths after the keeper is dealt with, while you stand in the keeper's own place. The module reads the flag the keeper's own module already sets (`p98_ka`, `p98_kf`, `p92_kdrop`, `p94_kdrop`, `p95_kdrop`, `p97_tally`, `p100_kdrop`, `p86k_<keeper>`).
+- **When and where:** a few breaths after the keeper is dealt with, while you stand within nine steps of the keeper's own spot: where it lies, kneels or stands, or, for a road keeper, where the road puts it out. Nowhere else on its map. The module reads the flag the keeper's own module already sets (`p98_ka`, `p98_kf`, `p92_kdrop`, `p94_kdrop`, `p95_kdrop`, `p97_tally`, `p100_kdrop`, `p86k_<keeper>`).
 - **The Tallyman** is met, not fought. His pair comes with his gift: once you have taken his bundle (`p97_tally`), he adds the pair on the White Mile.
 - **Once:** each keeper has its own flag, `p201_<keeper>`. A keeper that gets up again after a week leaves nothing a second time.
-- **Old saves:** a save in which a keeper was already dealt with loads as before. The pair is given the next time you stand in that keeper's place. The test saves, loads, checks the pieces arrive once, saves and loads again, and checks nothing more arrives.
+- **Old saves:** a save in which a keeper was already dealt with loads as before. The pair is given the next time you stand at that keeper's spot. The test saves, loads, checks the pieces arrive once, saves and loads again, and checks nothing more arrives.
 - **What a keeper already left** (the Ridge-Flint, the Beam-Key, the Lamplighter's Hood, the Brake-Gloves, the Dark Stave, the Tallyman's Hook, the Magazine Mallet) is that keeper's piece for the calling the sheet marks "already left". It still lies where it always lay, for every calling. See the first question for the owner.
 - **A place's own set piece in a pair** (the Winchman's Cap, the Brake-Lever, the Bearer's Cowl, the Pilgrim's Sandals and Robe) is given with the pair if you have none. The Tallyman already hands over the Scavenger's Blacks himself.
+- **On the roads** the Hollow Dog's pairs hold three of the Drovers' own pieces and the Sunk Bell's two of the Sunk Lanes' own. The Briar Queen's hold none of the Dry Flume's: an earlier build gave out the Lengthsman's Hook, the Tarred Hat and the Sluice-Boots on the Stride, and three pieces of the Stride's own replace them (the Raft-Pike, the Bootlace Coif, the Lock-Ladder Boots).
 
 ## Changed from the sheets, and why
 
@@ -32,6 +32,9 @@
 
 - Swords drawn at 6–12, 6–13 or 7–13 are 5–11 at 0.5 (16 a second): the Floorstone Blade, the Tether-Cutter, the Bearer's Sword, the Black-Wrapped Blade, the Bell-Bronze Shard Blade. The Piston-Rod Sword is 6–12 at 0.6.
 - The Engine Sledge and the Keg-Ram, drawn at 10–19, are 9–19 at 0.9.
+- The limit is kept with the gift counted in. The Tally-Knife (and the Peat-Knife) double every third blow, so they are 2–7, not the sheet's 3–8 (15 a second with the gift). The Censer-Lock's burn and the Lengthsman's Bill's bleed are one a second for two seconds, one at a time on a foe; the Bill is 5–10.
+- "Twice against the armoured" is twice in all. The game already gives a blunt weapon half as much again against armour, so the five mauls add a third of the blow, not the whole of it. The test measures the real blow.
+- No gift rides on the game's blow from behind (Phase 200, three or four times): a gift is worked from the blow as it was before that was counted.
 - The Engine-Man's Gauntlet and the Iron-Toed Boots are armour 2, not 3. The Flambeau's Penance-Robe is 7, not 8. **The Stray's Bell-Plate is 7, not 12.**
 - Two old leavings were over the limit and were slowed a little, with their damage unchanged: the Ridge-Flint (0.48 to 0.54, 17.7 to 15.7 a second) and the Beam-Key (0.56 to 0.57, 16.1 to 15.8).
 
@@ -43,7 +46,8 @@
 - **The Flume-Man's Oilskins** ("water does not slow you"): water slows nobody in the game. The Dry Flume's surge does not sweep you off your feet, the Flume set's own rule.
 - **The Velvet Mirror-Coat** and **the Black-Cloth Pole:** leaving shade, the Bleach waits a few breaths before it begins on you, the Pilgrim Chain's own rule.
 - **The Line-Walker's Blacks** and **the Flambeau's Penance-Robe** use the White Mile's and the Pilgrim Chain's own rules (the Unison a third nearer; the Flambeaux take you for a bearer).
-- **The Umbral Black Coat:** the game has no measure of shade outside the Bleach, so "in shade" is under a roof or by night.
+- **The Umbral Black Coat:** the game has no measure of shade outside the Bleach, so "in shade" is under a roof or by night. There a foe at rest sees you at four steps, not five. It still hears, wanders and recovers as before; so does a Hush-moth under the Moth-Wing Hood, which does not see you at all.
+- **The Powder-Monkey's Coat:** the one blast in the game is the Amalgam's burst at Redoubt Zero, and it now asks the coat (`js/redoubt114.js`). The burst does half its harm.
 - **The Pure-Note Bowl:** for a few breaths after a hum, glass-fire does you no harm. The patches themselves are left alone.
 - **The Counting-Pipe:** for a few breaths foes hear nothing of you, and the Unison hears no noise.
 - **The Copper Magazine Pistol** can be fired in Magazine Four. There its shot is plain copper and does not do glass shot's double harm to the Cacophony.
@@ -90,7 +94,7 @@ Set in the inventory: "What the Lamplighter Left". Given when flag `p92_kdrop` i
 | Glass-Hand | **Chain-Link Flail**: 6–14 at 0.65 (15.4 a second), reach 1.5, noise 1.2. Five links of the Seventh Chain on an iron haft. It comes round a guard: it hits more often. `js/heights92.js:26` | **Soot Wraps**: hands 1, noise -0.2. Black cloth wound over the glass hand and sooted, so that the light does not find it. Glass-fire does not catch on it: fire does half harm. `js/heights92.js:40` |
 | Cantor | **The Felt-Clapper Bell** (sung, 1 Voice): 3–8 at 0.5 (11.0 a second), reach 1.6, noise 0.27. The harbourmaster's kind: a bell with a felt clapper. Her hum through it carries no further than the room: a third of the noise. `js/heights92.js:34` | *Lamplighter's Hood* (`a_p92_lamphood`): already left by the keeper, as it is |
 | Corsair | **Pole-Man's Gaff**: 6–12 at 0.6 (15.0 a second), reach 2, noise 0.9, two hands. The gaff of one of the two pole-men who walk in the harbourmaster's shadow. It hooks a foe back toward you. `js/heights92.js:34` | **Umbral Black Coat**: body 4, noise -0.2. Black cloth, as the Tiers sell it by the bolt, for those who live under the line. Under a roof or by night, a foe at rest must be a yard nearer to see you. `js/heights92.js:36` |
-| Catalogue Clerk | **Wick-Trimmer**: 3–8 at 0.4 (13.8 a second), reach 1.2, noise 0.4. The Lamplighter's scissors-blade for wicks, straightened. Quick, and nearly silent. `js/heights92.js:110` | **Velvet Mirror-Coat**: body 3. Lined with the black velvet the harbourmaster keeps mirrors in. Leaving shade, the Bleach waits a few breaths before it begins on you. `js/heights92.js:110` |
+| Catalogue Clerk | **Wick-Trimmer**: 3–8 at 0.4 (13.8 a second), reach 1.2, noise 0.4. The Lamplighter's scissors-blade for wicks, straightened. Quick, and nearly silent. `js/heights92.js:110` | **Velvet Mirror-Coat**: body 3. Lined with the black velvet the harbourmaster keeps mirrors in. Leaving shade, the Bleach waits a few breaths before it begins on you. `js/heights92.js:22` |
 | Flambeau Penitent | **Censer on a Chain**: 6–13 at 0.62 (15.3 a second), reach 1.6, noise 1.2. A Flambeau's censer on its chain. You walked eleven years behind the fire. Its smoke: what it strikes staggers and loses sight of you. `js/pilgrim95.js:35` | **Grey-Sooted Robe**: body 6. The Lamplighter's white robe, gone grey with soot. Glass-fire does half harm. `js/heights92.js:40` |
 | Quarry-Hand | **Chain-Hammer**: 9–18 at 0.85 (15.9 a second), reach 1.45, noise 2.2, two hands. The hammer that knocks out a goods-cage's pin. Twice the damage against the armoured. `js/heights92.js:28` | **Plank-Walker's Boots**: feet 2, noise -0.3. Soft black boots for the hanging square and the walkways of black planks. On the planks and chains of Sol-Luminary your footsteps make no sound. `js/heights92.js:26` |
 
@@ -129,7 +133,7 @@ Set in the inventory: "What the Tallyman Gave". Given when flag `p97_tally` is s
 | Glass-Hand | **Black-Wrapped Blade**: 5–11 at 0.5 (16.0 a second), reach 1.45, noise 0.5. Wrapped black, as the scavengers wrap everything that might shine. On the White Mile its blows make half their noise: the Unison hears it at half the distance. `js/whitemile97.js:19` | *Scavenger's Gloves* (`a_p97_gloves`): already left by the keeper, as it is |
 | Cantor | **The Counting-Pipe** (sung, 1 Voice): 3–8 at 0.5 (11.0 a second), reach 1.6, noise 0.8. A black pipe. He counts; she sings the count. Sing through it and what hunts by sound is turned aside for a while: it cannot hear you. `js/whitemile97.js:20` | *Scavenger's Wrap* (`a_p97_wrap`): already left by the keeper, as it is |
 | Corsair | *The Tallyman's Hook* (`p97_hook`): already left by the keeper, as it is | *Scavenger's Coat* (`a_p97_coat`): already left by the keeper, as it is |
-| Catalogue Clerk | **Tally-Knife**: 3–8 at 0.4 (13.8 a second), reach 1.2, noise 0.5. Five and a bar: the knife that cut the notches. It notches a foe: the third blow on one foe does double. `js/whitemile97.js:141` | **Counter's Coat**: body 4, noise -0.2. He counts the ones still standing. Wearing it, you know how many foes are near, and where. `js/whitemile97.js:25` |
+| Catalogue Clerk | **Tally-Knife**: 2–7 at 0.4 (11.3 a second), reach 1.2, noise 0.5. Five and a bar: the knife that cut the notches. It notches a foe: the third blow on one foe does double. `js/whitemile97.js:141` | **Counter's Coat**: body 4, noise -0.2. He counts the ones still standing. Wearing it, you know how many foes are near, and where. `js/whitemile97.js:25` |
 | Flambeau Penitent | **Black-Cloth Pole**: 7–13 at 0.65 (15.4 a second), reach 2, noise 0.9, two hands. A scavenger's ash pole with a black cloth on a crossbar at its head, for finding where the Bleach is too strong. While you hold it, leaving shade, the Bleach waits a few breaths before it begins on you. `js/whitemile97.js:19` | **Line-Walker's Blacks**: body 6, noise -0.3. All black, for under the line. The Unison must be a third nearer to hear you. `js/whitemile97.js:20` |
 | Quarry-Hand | **Glassmarket Sledge**: 9–18 at 0.85 (15.9 a second), reach 1.45, noise 2.2, two hands. A sledge gone white, for breaking what the market left standing. Twice the damage against the armoured. `js/whitemile97.js:25` | **Felt-Wrapped Boots**: feet 2, noise -0.4. Black felt over the boots, for the ninth tier's stone. On the White Mile your footsteps make no sound. `js/whitemile97.js:20` |
 
@@ -155,7 +159,7 @@ Set in the inventory: "What the Hiss Lay On". Given when flag `p86k_hiss` is set
 | Glass-Hand | **Turf-Iron**: 5–11 at 0.5 (16.0 a second), reach 1.45, noise 1.2. A turf-cutter's paring iron, long and ground down one edge, green from the Common. Static does not turn it: it cuts the Cacophony as well as it cuts anything. `js/roads86.js:65` | **Collar-Leather Cuff**: hands 2. A dog's collar-leather, buckled over the wrist, from a dog the pack had. The Cacophony's bites do a third less through it. `js/roads86.js:42` |
 | Cantor | **The Common Whistle** (sung, 2 Voice): 0–0 at 1 (0.0 a second), reach 7, noise 3. A bone whistle of the kind the turf-cutters call their dogs with. Sing through it, for two Voice: every hound in front of you stops for three seconds. `js/roads86.js:65` | **Rain-Hood of Oiled Wool**: head 1, noise -0.1. An oiled wool hood for the Common in the wet. Your Songs make a third less noise. `js/roads86.js:36` |
 | Corsair | **Common-Keeper's Pistol**: 9–17 at 1 (13.0 a second), reach 9, noise 4.5. A long-barrelled pistol kept dry in a turf stack. You hear her before you see her, and this is for the hearing: it hits more often. Takes glass shot. `js/roads86.js:36` | **Hound-Hide Boots**: feet 2, noise -0.3. Boots soled with the hide of something that ran on the Common. Running in them makes no more noise than walking. `js/roads86.js:36` |
-| Catalogue Clerk | **Peat-Knife**: 3–8 at 0.4 (13.8 a second), reach 1.2, noise 0.5. A short knife for squaring turves, its handle a knuckle of bog-oak. The third blow on one foe does double. `js/roads86.js:65` | **Turf-Cutter's Sacking Coat**: body 4. A coat of sacking, the colour of the stacks. Wearing it, you know how many foes are near, and where. `js/roads86.js:65` |
+| Catalogue Clerk | **Peat-Knife**: 2–7 at 0.4 (11.3 a second), reach 1.2, noise 0.5. A short knife for squaring turves, its handle a knuckle of bog-oak. The third blow on one foe does double. `js/roads86.js:65` | **Turf-Cutter's Sacking Coat**: body 4. A coat of sacking, the colour of the stacks. Wearing it, you know how many foes are near, and where. `js/roads86.js:65` |
 | Flambeau Penitent | **Turf-Beetle**: 8–15 at 0.8 (14.4 a second), reach 1.45, noise 2.2, two hands. The great wooden beetle that beats cut turf flat. It knocks down what it hits. `js/roads86.js:65` | **Wet-Wool Habit**: body 6. A habit of undyed wool that has never once been dry. Fire does half harm. `js/roads86.js:36` |
 | Quarry-Hand | **Breast-Plough**: 9–17 at 0.85 (15.3 a second), reach 1.45, noise 2.2, two hands. The turf-cutter's breast-plough: a broad iron share on a beam, pushed with the chest. Twice the damage against the armoured. `js/roads86.js:65` | **Bitten Leggings**: feet 2. Leather leggings to the knee, tooth-marked from heel to top and not once through. The Cacophony's bites do a third less. `js/roads86.js:42` |
 
@@ -165,12 +169,12 @@ Set in the inventory: "What the Briar Queen Stripped". Given when flag `p86k_que
 
 | Calling | Weapon | Armour |
 | --- | --- | --- |
-| Glass-Hand | **Lengthsman's Bill**: 5–11 at 0.5 (16.0 a second), reach 1.45, noise 1.2. The lengthsman's slashing-hook for the Stride's verges. What it cuts bleeds for a moment. `js/roads86.js:68` | **Lamp-Thorn Cuff**: hands 1. A cuff of briar-leather with three of her pale lamps still lit on it. They show the glass hand its mark: the glass arm hits more often. `js/roads86.js:37` |
-| Cantor | **The Lamp-Stem** (sung, 1 Voice): 2–6 at 0.5 (8.0 a second), reach 1.6, noise 0.8. A stem of the Queen's briar with a cluster of her little lamps at its head. Hum to it and they brighten: while you hold it your lantern is lit, and throws its light half as far again. `js/roads86.js:37` | *a_p87_flu_cap* (`a_p87_flu_cap`): the place's own set piece, as it is; given with the pair if you have none |
-| Corsair | *p85_hook* (`p85_hook`): the place's own set piece, as it is; given with the pair if you have none | **Raft-Hand's Tarred Jacket**: body 4. A raft-hand's short jacket, tarred, six days on the water in it. The Dry Flume's surge does not sweep you off your feet. `js/roads86.js:57` |
+| Glass-Hand | **Lengthsman's Bill**: 5–10 at 0.5 (15.0 a second), reach 1.45, noise 1.2. The lengthsman's slashing-hook for the Stride's verges. What it cuts bleeds for a moment. `js/roads86.js:68` | **Lamp-Thorn Cuff**: hands 1. A cuff of briar-leather with three of her pale lamps still lit on it. They show the glass hand its mark: the glass arm hits more often. `js/roads86.js:37` |
+| Cantor | **The Lamp-Stem** (sung, 1 Voice): 2–6 at 0.5 (8.0 a second), reach 1.6, noise 0.8. A stem of the Queen's briar with a cluster of her little lamps at its head. Hum to it and they brighten: while you hold it your lantern is lit, and throws its light half as far again. `js/roads86.js:37` | **Bootlace Coif**: head 1, noise -0.1. A close cap knotted from bootlaces, every one of them off a raft-hand's boot and found in her bed. Your Songs make a third less noise. `js/roads86.js:68` |
+| Corsair | **Raft-Pike**: 6–12 at 0.6 (15.0 a second), reach 2, noise 0.9, two hands. The pike a raft-hand fends the bank off with, six days at a time: a spike and a blunt spur on a tarred pole. What it hits staggers. `js/roads86.js:57` | **Raft-Hand's Tarred Jacket**: body 4. A raft-hand's short jacket, tarred, six days on the water in it. The Dry Flume's surge does not sweep you off your feet. `js/roads86.js:57` |
 | Catalogue Clerk | **Lengthsman's Rule**: 3–8 at 0.45 (12.2 a second), reach 1.25, noise 0.9. A brass-shod measuring rod, marked in Compact lengths. What it hits staggers. `js/roads86.js:68` | **Lengthsman's Waistcoat**: body 3. A waistcoat with the Stride's lengths pencilled inside it. When your blow lands, you see how hurt the foe is. `js/roads86.js:68` |
-| Flambeau Penitent | **Verge-Scythe**: 6–12 at 0.6 (15.0 a second), reach 2, noise 0.9, two hands. The long scythe that keeps the towpath clear. It hooks a foe back toward you. `js/roads86.js:68` | **Thorn-Proof Leathers**: body 6. Leathers the briar has been at for years and not got through. Standing still, a third less harm. `story/World Bibles/Vol II - Gazetteer and Bestiary.md:55` |
-| Quarry-Hand | **Lock-Gate Beetle**: 9–18 at 0.85 (15.9 a second), reach 1.45, noise 2.2, two hands. The beetle that drives the wedges of a lock-gate, green to the haft. It staggers even the armoured. `js/roads86.js:68` | *a_p85_boots* (`a_p85_boots`): the place's own set piece, as it is; given with the pair if you have none |
+| Flambeau Penitent | **Verge-Scythe**: 6–12 at 0.6 (15.0 a second), reach 2, noise 0.9, two hands. The long scythe that keeps the towpath clear. It hooks a foe back toward you. `js/roads86.js:68` | **Thorn-Proof Leathers**: body 6. A raft-hand's leathers sewn over with flattened tin, because briar-sprites strip plain leather in under a minute. Standing still, a third less harm. `story/World Bibles/Vol II - Gazetteer and Bestiary.md:55` |
+| Quarry-Hand | **Lock-Gate Beetle**: 9–18 at 0.85 (15.9 a second), reach 1.45, noise 2.2, two hands. The beetle that drives the wedges of a lock-gate, green to the haft. It staggers even the armoured. `js/roads86.js:68` | **Lock-Ladder Boots**: feet 2, noise 0.1. A lock-hand's boots, laced with wire since the briar had the laces, cleated for the wet rungs of the lock-ladders. Falls do half harm. `js/roads86.js:78` |
 
 ### The Hollow Dog (the Hundred Hollows) [PROPOSED]
 
@@ -212,6 +216,7 @@ Each line is quoted from the file and line the tables name.
 - `js/antler85.js:5`: put them down. The wonder [PROPOSED, approved]: in the Reach the picks that were left grew. They took root in the
 - `js/dryflume85.js:15`: the pump-hall iron galleries on iron columns round the engine's beam, the root's great fall lighting it, and
 - `js/heights92.js:110`: keeperDesc: S('A Flambeau who stayed below the line when his chapter went up, and has been correcting the Tiers for seven years. He carries glass-fire into the dark, and burns what the dark has kept.'),
+- `js/heights92.js:22`: mirror and lens into a black velvet bag, "returned when you leave the chains" (canon)
 - `js/heights92.js:26`: 7 the hanging square (the keeper, the Lamplighter of the Seventh Chain; slung on four chains, its edges open)
 - `js/heights92.js:28`: 10 the seventh chain's goods-cage (the shortcut: knock its pin out at the top and it drops to the docks; then it rides)
 - `js/heights92.js:34`: with a felt clapper; named Mother Ysolde Carrow here [PROPOSED, approved 15 Nov]); Brenna Corliss (canon: the Free
@@ -240,6 +245,7 @@ Each line is quoted from the file and line the tables name.
 - `js/roads86.js:68`: lengthOffer: S('"There\'s a queen in the briar on the Stride. Comes up the day after rain. She\'s had the bootlaces off every raft-hand on the Flume. Bring me her lamps."'),
 - `js/roads86.js:71`: retOffer: S('"There\'s a dog in the hollows, in the mist. It sits on the way to our farm. We\'ve the little one. Can you?"'),
 - `js/roads86.js:74`: salvOffer: S('"There\'s a drone sits under the old bell-tower in the deep pool. In a storm it comes up. It\'s on our best roof. Fetch us the clapper and you\'re paid."'),
+- `js/roads86.js:78`: lengthWeek: S('"The briar\'s back on the lock-ladders. Eight of the little ones, this week."'),
 - `js/whitemile97.js:141`: hook: S('The Tallyman\'s Hook'), hookDesc: S('A scavenger\'s hook on a black ash pole, a rag of black cloth knotted under the iron. The pole is notched from end to end, five and a bar, five and a bar.'),
 - `js/whitemile97.js:19`: thing's shadow, lying north of it. The book's kit slows it: black cloth round the face, black gloves.
 - `js/whitemile97.js:20`: THE UNISON ("forty bodies, one mind", Vol III; "hunts by sound", the Series Bible). Forty in four ranks of ten walk
@@ -252,31 +258,35 @@ Each line is quoted from the file and line the tables name.
 The four road keepers had no drawings. Every piece of theirs is invented from the lines above: its form, its name, its numbers and its gift.
 
 - **The Hiss (the Long Common):** Turf-Iron, Collar-Leather Cuff, The Common Whistle, Rain-Hood of Oiled Wool, Common-Keeper's Pistol, Hound-Hide Boots, Peat-Knife, Turf-Cutter's Sacking Coat, Turf-Beetle, Wet-Wool Habit, Breast-Plough, Bitten Leggings.
-- **The Briar Queen (the Stride):** Lengthsman's Bill, Lamp-Thorn Cuff, The Lamp-Stem, Raft-Hand's Tarred Jacket, Lengthsman's Rule, Lengthsman's Waistcoat, Verge-Scythe, Thorn-Proof Leathers, Lock-Gate Beetle.
+- **The Briar Queen (the Stride):** Lengthsman's Bill, Lamp-Thorn Cuff, The Lamp-Stem, Bootlace Coif, Raft-Pike, Raft-Hand's Tarred Jacket, Lengthsman's Rule, Lengthsman's Waistcoat, Verge-Scythe, Thorn-Proof Leathers, Lock-Gate Beetle, Lock-Ladder Boots.
 - **The Hollow Dog (the Hundred Hollows):** Drover's Hanger, Den-Bitten Bracer, The Mist-Horn, Hollow-Walker's Gaiters, Handcart Linchpin, Cart-Cover Coat, Drove-Gate Bar, Fleece-Lined Habit, Den-Digger's Mattock.
 - **The Sunk Bell (the Sunk Lanes):** Roof-Lead Cutter, Lead-Flashing Cuff, The Drowned Handbell, Bell-Rope Coif, Salvager's Cork Jacket, Sounding-Lead, Salvager's Tally-Apron, Belfry Stay, Bell-Ringer's Smock, Lead-Dresser.
 
 ## Pictures
 
-Cinematic, in the 3D view; the tool prints the live preset and `R3D.active()` before every shot (`tools/dev/gear201/shots.js`; 19 shots, all `cinematic` and `true`). Each was looked at.
+Cinematic, in the 3D view; the tool prints the live preset and `R3D.active()` before every shot (`tools/dev/gear201/shots.js`; every shot `cinematic` and `true`). Each was looked at.
 
 - Every new piece's icon, by keeper and calling: `screenshots/p201-icons-1-reach.jpg`, `p201-icons-2-heights.jpg`, `p201-icons-3-rift.jpg`, `p201-icons-4-roads.jpg`. Green names are pieces the game already had.
-- Held in first person, one for each calling: `p201-fp-blade-floorstone-blade.jpg`, `p201-fp-cantor-felt-clapper-bell.jpg`, `p201-fp-corsair-censer-lock-pistol.jpg`, `p201-fp-clerk-notched-link.jpg`, `p201-fp-penitent-bell-clapper-maul.jpg`, `p201-fp-quarry-breast-plough.jpg`; and the Pure-Note Bowl, which has its own painting, `p201-fp-cantor-pure-note-bowl.jpg`. Twelve together: `p201-fp-sheet.jpg`.
+- Every new weapon held in first person: `p201-fp-sheet.jpg` (forty: the horns, the heads that have their own painting, the pistols, swords and knives) and `p201-fp-sheet-2.jpg` (the other eighteen).
+- One for each calling, full size: `p201-fp-blade-floorstone-blade.jpg`, `p201-fp-cantor-felt-clapper-bell.jpg`, `p201-fp-cantor-pure-note-bowl.jpg`, `p201-fp-corsair-censer-lock-pistol.jpg`, `p201-fp-clerk-notched-link.jpg`, `p201-fp-penitent-bell-clapper-maul.jpg`, `p201-fp-quarry-breast-plough.jpg`.
 - The paper doll: `p201-doll-bellplate-mothhood.jpg` (the Stray's Bell-Plate and the Moth-Wing Hood), `p201-doll-penance-pavise.jpg`, `p201-doll-chalkhabit-rainhood.jpg`.
+
+**Each weapon's own shape.** Nineteen weapons have a first-person painting of their own in `js/fp87.js`: the four horns (the Hailer's flared trumpet, the Counting-Pipe, the Common Whistle, the Mist-Horn's ram's horn), the Breast-Plough's share, the Belfry Stay, the Capstan Bar, the Censer on its chain, the Pole-Man's Gaff, the Sluice-Wheel Spanner's ring, the Den-Digger's Mattock, the Turf-Beetle, the Lock-Gate Beetle, the Lead-Dresser, the Keg-Ram, the Drove-Gate Bar, the Chain-Link Flail, the Sounding-Lead and the Pure-Note Bowl. Each of the six pistols has one built feature of its own (a knapped flint and shell frizzen; the engine's gauge and a flange; a bell mouth and lanyard; a pierced ember-cup; copper hoops gone green; a ramrod and cord-bound grip). Each sword and knife has its own blade, guard and pommel.
 
 What the pictures show that is not as good as it should be:
 
-- The horns and the pipe (the Winch-Room Hailer, the Counting-Pipe, the Common Whistle, the Mist-Horn) are painted in the hand with the pistol's shape in their own brass, bone or black, as the Rift's Bell-Mouth is. They have no flared mouth of their own yet.
-- The Breast-Plough is painted as a sledge in its own green iron. The Notched Link and the Handcart Linchpin are painted as a flanged head.
+- **Still one shape in different colours:** the three plain sledges (the Engine Sledge, the Chain-Hammer, the Glassmarket Sledge); the four bells (the Felt-Clapper Bell, the Cradle-Bell, the Drowned Handbell, and the Bell-Clapper Maul's head); the two tines; the Notched Link and the Handcart Linchpin (a flanged head).
+- The Sounding-Lead's line is thin and its lead reads small.
 - Black pieces (the Umbral Black Coat, the Counter's Coat, the Plank-Walker's Boots) are hard to read as icons on the pack's dark ground. They are the sheets' own colours.
 
 ## Tests
 
-All through `tools/dev/one-browser.sh`, against this branch served on port 3902. Passed and failed checks:
+All through `tools/dev/one-browser.sh`, against this branch (with Phase 200 merged in) served on port 3902. Passed and failed checks, the last run, after the review's faults were fixed:
 
 | Suite | Passed | Failed |
 | --- | --- | --- |
-| `gear201` (new; written first, run red before the module existed) | 60 | 0 |
+| `gear201` (written first; 73 checks) | 73 | 0 |
+| `strike200` | 20 | 0 |
 | `gear114d` | 31 | 0 |
 | `creatures` | 8 | 0 |
 | `folk20` | 16 | 0 |
@@ -287,42 +297,43 @@ All through `tools/dev/one-browser.sh`, against this branch served on port 3902.
 | `order158` | 12 | 0 |
 | `story-i18n` | 17 | 0 |
 | `pwa18` | 89 | 0 |
-| `souls91` | 29 | 0 |
+| `redoubt114` | 32 | 0 |
 | `heights92` | 23 | 0 |
-| `anchorage94` | 17 | 0 |
 | `pilgrim95` | 24 | 0 |
 | `whitemile97` | 30 | 0 |
-| `rift100` | 35 | 0 |
-| `rules88` | 12 | 0 |
-| `edge114` | 32 | 0 |
-| `redoubt114` | 32 | 0 |
 | `partner19` (the seeded fight) | 19 | 0 |
-| `deepsky113` | 19 | 0 |
-| `roads128` | 9 | 0 |
-| `flume83` | 27 | 0 |
-| `traversal` (falls) | 2 | 0 |
-| `fp-hands` | 12 | 0 |
 | `desktop` | 73 | 0 |
-| `security` | 26 | 0 |
 
-- **Red on the way, and why.** `body21` (every body armour must differ in first person), `gear87` (every melee picture must differ; the count of sets) and `card21` (every piece must differ on the doll) each went red once. They were right: several new coats had no sleeve of their own, the Pure-Note Bowl was painted as the Listening-Jar, and three pieces were twins of others on the doll. Each new body piece now has its own sleeve and cuff, the Bowl has its own painting (`js/fp87.js`, head `bowl`), and the Tally-Tine, the Chain-Hammer and the Iron-Toed Boots have their own colours. `gear87`'s count of sets was changed from 21 to 32 (eleven new sets).
-- **Not run.** `tools/dev/suites-for.sh` lists about 190 suites for this change, because one line of `js/game.js` changed (the fall's harm asks the Iron-Toed Boots). The 28 above are the ones the brief named and the ones nearest the change. The full run was not done.
-- **Run before the last look changes.** `order158`, `story-i18n`, `souls91`, the five places' suites, `rules88`, `edge114`, `redoubt114`, `partner19`, `deepsky113`, `roads128`, `flume83`, `traversal`, `fp-hands`, `desktop` and `security` were run before the last three colour changes in the look table. The suites that read the look table were all run again after them.
+- **What the review found, and the checks that now hold it.** Each goes through the game's own function, not the module's answer to itself:
+  - twice against the armoured, in all: the same seeded blow on an armoured and an unarmoured foe;
+  - nothing rides on the blow from behind: a maul and the Notched Link's nineteenth blow, from behind;
+  - the Powder-Monkey's Coat: the Amalgam's real burst at Redoubt Zero, with and without it;
+  - the Copper Magazine Pistol: fired in the real Magazine Four, where a pistol is refused;
+  - the Iron-Toed Boots: a real fall; the Ledger Coat: the game's own lock;
+  - the Moth-Wing Hood and the black coats: a foe at rest does not see you, and its step is still taken (its stun runs down);
+  - a pair is given at the keeper's spot and not elsewhere on its map: the Hiss on the real Long Common, the Flint-Back in the real galleries, the Briar Queen on the real Stride;
+  - one burn on a foe at a time; the limit with the gift counted in;
+  - the Powder-Grey Hood, the Magazine Felts, the Knapper's Leathers, the Lamp-Thorn Cuff, the Black-Wrapped Blade, the Censer's smoke, the Turf-Iron: one check each;
+  - Combat: New: a sung weapon spends its Voice at the strike, and a maul's gift is counted once.
+- **Red on the way in the first build, and why.** `body21`, `gear87` and `card21` each went red once, rightly: several coats had no sleeve of their own, the Pure-Note Bowl was painted as the Listening-Jar, and three pieces were twins of others on the doll. All were given their own. `gear87`'s count of sets is 32 (eleven new).
+- **Not run.** `tools/dev/suites-for.sh` lists about 190 suites for this change, because `js/game.js` changed by one line. The full run was not done. In the first build these also passed and were not run again after the fixes: `souls91` 29, `anchorage94` 17, `rift100` 35, `rules88` 12, `edge114` 32, `deepsky113` 19, `roads128` 9, `flume83` 27, `traversal` 2, `fp-hands` 12, `security` 26.
 - Port 3900 no longer serves `main`, so nothing here was compared against `main`. Nothing was red at the end.
 
 ## How it is made
 
-- Every gift is worked by wrapping the game's own functions (`attack`, `castSong`, `addNoise`, `updateNarrow`, `damagePlayer`, `enemyUpdate`, `beginLockpick`, `GEAR87.special`, `GEAR114D.poleLit`). Four places ask the module one question each: `fireMul` (`js/heights92.js`, `js/pilgrim95.js`), `deaf` (`js/whitemile97.js`), `fallMul` (`js/game.js`).
+- Every gift is worked by wrapping the game's own functions (`attack`, `castSong`, `addNoise`, `updateNarrow`, `damagePlayer`, `enemyUpdate`, `beginLockpick`, `GEAR87.special`, `GEAR114D.poleLit`). Five places ask the module one question each: `fireMul` (`js/heights92.js`, `js/pilgrim95.js`), `deaf` (`js/whitemile97.js`), `fallMul` (`js/game.js`), `blastMul` (`js/redoubt114.js`).
+- With Combat: New (Phase 200) a swing is decided at the strike. The gifts are worked inside the same call, so they land at the strike too; a sung weapon spends its Voice then, not at the click. `js/strike200.js` is loaded after this module on purpose.
 - No `Math.random` anywhere in the module. "Hits more often" raises the game's own roll for that one blow; no draw is added or moved. Nothing is timed by the wall clock. No entity is added to any map. `update()` is not wrapped.
 - With none of the pieces held or worn, each wrapper passes straight through.
 
 ## For the owner
 
 1. **Who gets a keeper's old leaving.** The brief for this phase said each keeper's existing leaving "goes to the calling marked 'already left'". I built it so that calling's pair holds the old leaving, and the old leaving still lies by the keeper for every calling, as it has since it was built. I did not take it away from the other five callings, for three reasons: the keepers' own lines name it ("On the nearest bar hang a pair of gloves and a notched link"; "Blacks, and my second hook"; Sant "lays the dark stave down"); old saves of every calling already hold it; and the sheets say "Unchanged". If you want it kept from the other callings, it is one small change.
-2. **The road keepers' forty pieces** are all [PROPOSED]: names, forms, numbers, gifts. They were never drawn or ruled.
-3. **The Stray's Bell-Plate's ring** is [PROPOSED] (above).
-4. **The gifts changed from the sheets** (above) are yours to overrule.
-5. **The sets give no bonus** for wearing a keeper's pair together. The Rift's two give a small one.
+2. **The road keepers' forty-three pieces were built without prototypes.** `Rulings of 5 Dec 2026.md`, 5.3: "The Reach's four road keepers (the Hiss, the Briar Queen, the Hollow Dog, the Sunk Bell) will leave pairs too. Their prototypes come first." No prototypes were shown to you first: the brief for this phase asked for them to be designed and built, each marked [PROPOSED]. Every one is [PROPOSED]: name, form, numbers, gift. They are yours to change or strike.
+3. **Two weapons players already own are slower.** The Ridge-Flint (0.48 to 0.54 a swing) and the Beam-Key (0.56 to 0.57) were over the limit of 16 a second. Their damage is unchanged, but a player who already carries one will find it a little slower after this phase.
+4. **The Stray's Bell-Plate's ring** is [PROPOSED] (above).
+5. **The gifts changed from the sheets** (above) are yours to overrule.
+6. **The sets give no bonus** for wearing a keeper's pair together. The Rift's two give a small one.
 
 ## Skills used
 

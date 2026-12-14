@@ -79,7 +79,7 @@ const GEAR201 = (function () {
     pole: { img: 'fp_mace', speed: 0.65, reach: 2.0, noise: 0.9, type: 'iron', twoHanded: true, kind: 'spear', len: 22 },
     flail: { img: 'fp_mace', speed: 0.65, reach: 1.5, noise: 1.2, type: 'iron', blunt: true, kind: 'mace', len: 8, form: { head: 'flanged', haft: 'iron' } },
     pistol: { img: 'fp_pistol', speed: 1.0, reach: 9, noise: 4.5, type: 'shot', ranged: true, ammo: 'pellets', kind: 'pistol', len: 6 },
-    horn: { img: 'fp_pistol', speed: 0.5, reach: 1.6, noise: 0.8, type: 'song', sung: true, voiceCost: 1, kind: 'pistol', len: 6 },
+    horn: { img: 'fp_mace', speed: 0.5, reach: 1.6, noise: 0.8, type: 'song', sung: true, voiceCost: 1, kind: 'mace', len: 4, form: { head: 'pipe', haft: 'none', len: 0.2 } },
     bell: { img: 'fp_mace', speed: 0.5, reach: 1.6, noise: 0.8, type: 'song', sung: true, voiceCost: 1, kind: 'hammer', len: 3.5, form: { head: 'bell', haft: 'ash', len: 0.3 } },
     reed: { img: 'fp_knife', speed: 0.5, reach: 1.6, noise: 0.8, type: 'song', sung: true, voiceCost: 1, kind: 'knife', len: 5, form: { blade: 'spike', w: 14, guard: 'none', pommel: 'none', wrap: 'cord' } },
     tine: { img: 'fp_mace', speed: 0.42, reach: 1.2, noise: 0.7, type: 'iron', blunt: true, kind: 'mace', len: 5, form: { head: 'antler', haft: 'antler', len: 0.4 } },
@@ -126,7 +126,7 @@ const GEAR201 = (function () {
   const L = {
     p85: 'js/antler85.js:5', flintOwn: 'js/keepers98.js:26', floor: 'js/antler85.js:14', niche: 'js/antler85.js:12', moths: 'js/antler85.js:13',
     note: 'js/dryflume85.js:15', reed: 'js/keepers98.js:27', key: 'js/keepers98.js:28',
-    lamp: 'js/heights92.js:110', bolt: 'js/heights92.js:36', felt: 'js/heights92.js:34', chains: 'js/heights92.js:26', pin: 'js/heights92.js:28', soot: 'js/heights92.js:40',
+    lamp: 'js/heights92.js:110', velvet: 'js/heights92.js:22', ladders: 'js/roads86.js:78', bolt: 'js/heights92.js:36', felt: 'js/heights92.js:34', chains: 'js/heights92.js:26', pin: 'js/heights92.js:28', soot: 'js/heights92.js:40',
     bardo: 'js/anchorage94.js:15', nineteen: 'js/anchorage94.js:33', jerk: 'js/anchorage94.js:35', capstan: 'js/anchorage94.js:26',
     faith: 'js/pilgrim95.js:15', censer: 'js/pilgrim95.js:35', canopy: 'js/pilgrim95.js:26', warrant: 'js/pilgrim95.js:142', stave: 'js/pilgrim95.js:166', robes: 'js/pilgrim95.js:30',
     tally: 'js/whitemile97.js:25', unison: 'js/whitemile97.js:20', kit: 'js/whitemile97.js:19', hook: 'js/whitemile97.js:141',
@@ -138,20 +138,32 @@ const GEAR201 = (function () {
   };
 
   const KEEPERS = {};
+  // a keeper's own spot: where the keeper itself is (or lies, or kneels, or stands) on the map you are on; a road keeper's
+  // is where js/roads86.js puts it out (worked out from its plan once for each road)
+  function entAt(is) { try { for (const e of G.ents) if (e && is(e)) return [e.x, e.y]; } catch (e) { /* not here */ } return null; }
+  const roadSpot = {};
+  function roadAt(k, map) {
+    try {
+      if (roadSpot[k] !== undefined) return roadSpot[k];
+      const m = G.maps && G.maps[map]; if (!m || typeof ROADS86 === 'undefined') return null;
+      const S0 = ROADS86.spotsOf(m, 10, map.length * 7 + map.charCodeAt(map.length - 1)), g = ROADS86.PLAN[map](m, S0).find((q) => q.keeper === k);
+      roadSpot[k] = g && g.at && g.at[0] ? [g.at[0][0], g.at[0][1]] : null; return roadSpot[k];
+    } catch (e) { return null; }
+  }
   // (each line is filed twice, for one piece and for two, so that its French can name each piece: tools/i18n)
-  function keeper(id, o, rows) { KEEPERS[id] = Object.assign({ id, flag: 'p201_' + id, doneValue: 1, own: [], pairs: rows }, o); KEEPERS[id].line2 = S(o.line.replace('{0}', '{0} and {1}')); }
+  function keeper(id, o, rows) { KEEPERS[id] = Object.assign({ id, flag: 'p201_' + id, doneValue: 1, own: [], pairs: rows, near: 9 }, o); KEEPERS[id].line2 = S(o.line.replace('{0}', '{0} and {1}')); }
 
   // ======== the seven of Phase 114f (the approved sheets) ========
   keeperNow = 'flint';
-  keeper('flint', { done: 'p98_ka', maps: ['p85_galleries', 'p85_antlerdeep'], own: ['p98_ridge'],
+  keeper('flint', { done: 'p98_ka', maps: ['p85_galleries', 'p85_antlerdeep'], own: ['p98_ridge'], where: () => entAt((e) => e._p85a === 'keeper'),
     set: S('What the Flint-Back Left'), home: S('the Antler Galleries'), line: S('In the chalk where the Flint-Back lay, things come to hand that it had lain on: {0}. They are yours now.') }, {
-    blade: [W('fblade', 'blade', ['flint', 'flintL', 'shell', 'shellD'], 'Floorstone Blade', 'Knapped from the floorstone, the seam of black flint the galleries were cut to reach. Flint parts iron: armour does not blunt it.', [5, 11], { noise: 0.5, g: 'unblunt', material: 'glass', src: L.floor }),
+    blade: [W('fblade', 'blade', ['flint', 'flintL', 'shell', 'shellD'], 'Floorstone Blade', 'Knapped from the floorstone, the seam of black flint the galleries were cut to reach. Flint parts iron: armour does not blunt it.', [5, 11], { noise: 0.5, g: 'unblunt', material: 'glass', form: { blade: 'flint', w: 30, guard: 'bar', gw: 56, pommel: 'none', wrap: 'hide' }, src: L.floor }),
       A('shellgaunt', 'gauntlet', ['shell', 'white', 'shellD', 'glass'], 'Shell Gauntlet', 'A plate of the Flint-Back\'s white shell, bound over the glass hand. The glass arm\'s blows make half the noise.', 2, { g: 'glassQuiet', material: 'iron', src: L.flintOwn })],
     cantor: [W('tine', 'tine', ['antler', 'shell', 'antlerD', 'chalkD'], 'The Rooting Tine', 'A tine off a pick that took root in the chalk and is still putting out roots. Hum down it and the tending note runs through living antler: each hum mends you a little.', [2, 6], { type: 'song', sung: true, voiceCost: 1, blunt: false, speed: 0.5, reach: 1.6, noise: 0.8, g: 'heal', material: 'wood', src: L.p85 }),
       A('mothhood', 'hood', ['moth', 'chalk', 'mothD', 'sootL'], 'Moth-Wing Hood', 'Grey wings, sewn close. Hush-moths do not come to you while you wear it.', 1, { noise: -0.2, g: 'mothBlind', material: 'hushwool', src: L.moths })],
-    corsair: [W('fpistol', 'pistol', ['iron', 'ironH', 'wood', 'flint'], 'Floorstone-Lock Pistol', 'A flintlock with a knapped floorstone in the lock, the best flint there is. It never fails to strike, and hits more often. Takes glass shot.', [9, 18], { g: 'sure', src: L.floor }),
+    corsair: [W('fpistol', 'pistol', ['iron', 'ironH', 'wood', 'flint'], 'Floorstone-Lock Pistol', 'A flintlock with a knapped floorstone in the lock, the best flint there is. It never fails to strike, and hits more often. Takes glass shot.', [9, 18], { g: 'sure', form: { pistol: 'flintlock' }, src: L.floor }),
       A('shellbuckler', 'shield', ['shell', 'white', 'shellD', 'flint'], 'Shell Buckler', 'A round of the Flint-Back\'s shell, a fret-crawler\'s, grown against the things that sever intervals. The Cacophony\'s bites do a third less through it.', 2, { g: 'cacoThird', material: 'iron', src: L.p85 })],
-    archivist: [W('tallytine', 'tine', ['antler', 'shell', 'antlerD', 'ink'], 'Tally-Tine', 'A short antler tine notched along its length, as a pick-man kept count of his baskets. What it hits staggers.', [3, 8], { g: 'stagger', material: 'wood', len: 4, lc: ['antlerD', 'antler', 'ink', 'ink'], src: L.p85 }),
+    archivist: [W('tallytine', 'tine', ['antler', 'shell', 'antlerD', 'ink'], 'Tally-Tine', 'A short antler tine notched along its length, as a pick-man kept count of his baskets. What it hits staggers.', [3, 8], { g: 'stagger', material: 'wood', len: 4, lc: ['antlerD', 'antler', 'ink', 'ink'], form: { head: 'antler', haft: 'antler', len: 0.3 }, src: L.p85 }),
       A('lampapron', 'apron', ['leather', 'tallow', 'leatherD', 'tallow'], 'Lamp-Keeper\'s Apron', 'A leather apron with pockets of tallow for the niches\' cups. In the galleries your lamp burns twice as long.', 3, { g: 'lampLong', src: L.niche })],
     penitent: [W('crownmaul', 'maul', ['antler', 'shell', 'antlerD', 'chalkD'], 'Antler-Crown Maul', 'The crown of a rooted pick, roots and all, on its own beam. Twice the damage against the armoured.', [8, 15], { g: 'arm2', material: 'wood', form: { head: 'antler', haft: 'antler' }, src: L.p85 }),
       A('chalkhabit', 'robe', ['chalk', 'white', 'chalkD', 'flint'], 'Chalk-Whitened Habit', 'A habit for a man who keeps still, whitened with the galleries\' chalk. Standing still, the Hush leans in half as fast.', 6, { noise: -0.3, g: 'hushHalf', material: 'hushwool', src: L.floor })],
@@ -160,82 +172,82 @@ const GEAR201 = (function () {
   });
 
   keeperNow = 'note';
-  keeper('note', { done: 'p98_kf', maps: ['p85_dryflume'], own: ['p98_beamkey'],
+  keeper('note', { done: 'p98_kf', maps: ['p85_dryflume'], own: ['p98_beamkey'], where: () => entAt((e) => e._p85 === 'keeper'),
     set: S('What the Standing Note Left'), home: S('the Dry Flume'), line: S('Under the beam, where the Standing Note lay two hundred years, the engine-men\'s things are still on their hooks: {0}. They are yours now.') }, {
-    blade: [W('rod', 'blade', ['iron', 'ironH', 'rust', 'brass'], 'Piston-Rod Sword', 'Filed from a rod of the beam engine, its gauge-marks still on it. Long as a rod off the beam: it keeps foes at length.', [6, 12], { speed: 0.6, reach: 1.65, g: 'reach', len: 10.5, src: L.note }),
+    blade: [W('rod', 'blade', ['iron', 'ironH', 'rust', 'brass'], 'Piston-Rod Sword', 'Filed from a rod of the beam engine, its gauge-marks still on it. Long as a rod off the beam: it keeps foes at length.', [6, 12], { speed: 0.6, reach: 1.65, g: 'reach', len: 10.5, form: { blade: 'straight', w: 20, guard: 'disc', gw: 44, pommel: 'ring', wrap: 'wire', notch: true }, src: L.note }),
       A('engauntlet', 'gauntlet', ['iron', 'ironH', 'rust', 'brass'], 'Engine-Man\'s Gauntlet', 'Riveted iron for the beam\'s great nuts. A proctor\'s hand-press finds nothing in it to ring on: it cannot lock the glass arm rigid.', 2, { noise: 0.1, g: 'pressProof', material: 'iron', pattern: 'rivets', src: L.note })],
     cantor: [W('reed', 'reed', ['horn', 'antler', 'hornD', 'brass'], 'The Standing Note\'s Reed', 'The reed out of the Standing Note\'s throat, hers to sing with now. Held near iron it hums the one note it ever made. While she holds it, the Root note\'s ward lasts twice as long.', [3, 8], { g: 'ward', material: 'wood', src: L.reed }),
       A('muffler', 'cap', ['felt', 'feltD', 'feltD', 'brass'], 'Pump-Hall Muffler', 'The engine-men\'s felt, against two hundred years of one note. Your Songs make a third less noise.', 1, { noise: -0.3, g: 'songQuiet', src: L.note })],
-    corsair: [W('gauge', 'pistol', ['iron', 'ironH', 'wood', 'brass'], 'Gauge-Barrel Pistol', 'A pistol rebored from a gauge-pipe off the engine. Armour does not blunt its shot. Takes glass shot.', [10, 18], { reach: 10, g: 'unblunt', src: L.note }),
+    corsair: [W('gauge', 'pistol', ['iron', 'ironH', 'wood', 'brass'], 'Gauge-Barrel Pistol', 'A pistol rebored from a gauge-pipe off the engine. Armour does not blunt its shot. Takes glass shot.', [10, 18], { reach: 10, g: 'unblunt', form: { pistol: 'gauge' }, src: L.note }),
       A('oilskins', 'coat', ['oil', 'oilL', 'black', 'brass'], 'Flume-Man\'s Oilskins', 'Oilskins for the flume and the root\'s great fall. The Dry Flume\'s surge does not sweep you off your feet.', 4, { g: 'water', src: L.note })],
     archivist: ['p98_beamkey',
       A('ledgercoat', 'coat', ['leather', 'paper', 'leatherD', 'ink'], 'Engine-Man\'s Ledger Coat', 'Its pockets are full of drawings of the engine\'s works. A clerk who reads them reads a lock: Lockpicking +15 while you wear it.', 4, { g: 'lock', material: 'leather', src: L.key })],
-    penitent: [W('spanner', 'maul', ['iron', 'ironH', 'rust', 'ironL'], 'Sluice-Wheel Spanner', 'The spanner that wound the sluice, as long as a man\'s leg. It knocks down what it hits.', [8, 15], { g: 'knock', form: { head: 'beamkey', haft: 'iron' }, src: L.note }),
+    penitent: [W('spanner', 'maul', ['iron', 'ironH', 'rust', 'ironL'], 'Sluice-Wheel Spanner', 'The spanner that wound the sluice, as long as a man\'s leg. It knocks down what it hits.', [8, 15], { g: 'knock', form: { head: 'ringspanner', haft: 'iron' }, src: L.note }),
       A('smock', 'robe', ['sootL', 'ironL', 'soot', 'fire'], 'Stoker\'s Smock, Scorched', 'The firemen\'s smock from the engine\'s boiler-hole, scorched black at the hem. Fire does half harm.', 7, { noise: -0.2, g: 'fireHalf', material: 'quilt', src: L.note })],
     quarry: [W('sledge', 'maul', ['iron', 'ironH', 'woodD', 'rust'], 'Engine Sledge', 'The sledge that drove the beam\'s wedges home. It staggers even the armoured.', [9, 19], { speed: 0.9, g: 'stagarm', len: 17, src: L.note }),
       A('irontoes', 'boots', ['leather', 'leatherD', 'leatherD', 'iron'], 'Iron-Toed Boots', 'Boots for the iron galleries on their iron columns, high over the pit. Falls do half harm.', 2, { noise: 0.1, g: 'fallHalf', lc: ['leatherD', 'leather', 'black', 'iron'], src: L.note })],
   });
 
   keeperNow = 'lamp';
-  keeper('lamp', { done: 'p92_kdrop', maps: ['p92_tiers'], own: ['a_p92_lamphood'],
+  keeper('lamp', { done: 'p92_kdrop', maps: ['p92_tiers'], own: ['a_p92_lamphood'], where: () => entAt((e) => e._p92 === 'keeper'),
     set: S('What the Lamplighter Left'), home: S('the Umbral Tiers, Sol-Luminary'), line: S('On the hanging square, in the dark that has come back over the planks, lie the things of a man who stayed below seven years: {0}. They are yours now.') }, {
-    blade: [W('flail', 'flail', ['iron', 'ironH', 'ironL', 'iron'], 'Chain-Link Flail', 'Five links of the Seventh Chain on an iron haft. It comes round a guard: it hits more often.', [6, 14], { g: 'sure', src: L.chains }),
+    blade: [W('flail', 'flail', ['iron', 'ironH', 'ironL', 'iron'], 'Chain-Link Flail', 'Five links of the Seventh Chain on an iron haft. It comes round a guard: it hits more often.', [6, 14], { g: 'sure', form: { head: 'chainflail', haft: 'iron' }, src: L.chains }),
       A('sootwraps', 'gauntlet', ['soot', 'sootL', 'black', 'glass'], 'Soot Wraps', 'Black cloth wound over the glass hand and sooted, so that the light does not find it. Glass-fire does not catch on it: fire does half harm.', 1, { noise: -0.2, g: 'fireHalf', shape: 'gloves', material: 'linen', src: L.soot })],
     cantor: [W('feltbell', 'bell', ['brass', 'brassL', 'brassD', 'felt'], 'The Felt-Clapper Bell', 'The harbourmaster\'s kind: a bell with a felt clapper. Her hum through it carries no further than the room: a third of the noise.', [3, 8], { noise: 0.27, g: 'quiethum', material: 'bellbronze', src: L.felt }),
       'a_p92_lamphood'],
-    corsair: [W('gaff', 'pole', ['iron', 'ironH', 'wood', 'iron'], 'Pole-Man\'s Gaff', 'The gaff of one of the two pole-men who walk in the harbourmaster\'s shadow. It hooks a foe back toward you.', [6, 12], { speed: 0.6, g: 'hook', form: { head: 'boathook', haft: 'ash' }, src: L.felt }),
+    corsair: [W('gaff', 'pole', ['iron', 'ironH', 'wood', 'iron'], 'Pole-Man\'s Gaff', 'The gaff of one of the two pole-men who walk in the harbourmaster\'s shadow. It hooks a foe back toward you.', [6, 12], { speed: 0.6, g: 'hook', form: { head: 'gaff', haft: 'ash' }, src: L.felt }),
       A('blackcoat', 'coat', ['black', 'silkL', 'black', 'velvet'], 'Umbral Black Coat', 'Black cloth, as the Tiers sell it by the bolt, for those who live under the line. Under a roof or by night, a foe at rest must be a yard nearer to see you.', 4, { noise: -0.2, g: 'shadeSight', material: 'linen', src: L.bolt })],
-    archivist: [W('wick', 'knife', ['iron', 'ironH', 'woodD', 'amber'], 'Wick-Trimmer', 'The Lamplighter\'s scissors-blade for wicks, straightened. Quick, and nearly silent.', [3, 8], { noise: 0.4, g: 'quick', src: L.lamp }),
-      A('mirrorcoat', 'coat', ['velvet', 'velvetL', 'black', 'glass'], 'Velvet Mirror-Coat', 'Lined with the black velvet the harbourmaster keeps mirrors in. Leaving shade, the Bleach waits a few breaths before it begins on you.', 3, { g: 'afterglow', material: 'hushwool', src: L.lamp })],
-    penitent: [W('censer', 'flail', ['brass', 'brassL', 'iron', 'iron'], 'Censer on a Chain', 'A Flambeau\'s censer on its chain. You walked eleven years behind the fire. Its smoke: what it strikes staggers and loses sight of you.', [6, 13], { speed: 0.62, reach: 1.6, g: 'smoke', material: 'bellbronze', form: { head: 'firecage', haft: 'iron', len: 0.5 }, src: L.censer }),
+    archivist: [W('wick', 'knife', ['iron', 'ironH', 'woodD', 'amber'], 'Wick-Trimmer', 'The Lamplighter\'s scissors-blade for wicks, straightened. Quick, and nearly silent.', [3, 8], { noise: 0.4, g: 'quick', form: { blade: 'shears', w: 22, guard: 'none', pommel: 'none', wrap: 'bow' }, src: L.lamp }),
+      A('mirrorcoat', 'coat', ['velvet', 'velvetL', 'black', 'glass'], 'Velvet Mirror-Coat', 'Lined with the black velvet the harbourmaster keeps mirrors in. Leaving shade, the Bleach waits a few breaths before it begins on you.', 3, { g: 'afterglow', material: 'hushwool', src: L.velvet })],
+    penitent: [W('censer', 'flail', ['brass', 'brassL', 'iron', 'iron'], 'Censer on a Chain', 'A Flambeau\'s censer on its chain. You walked eleven years behind the fire. Its smoke: what it strikes staggers and loses sight of you.', [6, 13], { speed: 0.62, reach: 1.6, g: 'smoke', material: 'bellbronze', form: { head: 'censer', haft: 'iron', len: 0.5 }, src: L.censer }),
       A('sootrobe', 'robe', ['linen', 'white', 'sootL', 'soot'], 'Grey-Sooted Robe', 'The Lamplighter\'s white robe, gone grey with soot. Glass-fire does half harm.', 6, { g: 'fireHalf', src: L.soot })],
-    quarry: [W('chainhammer', 'maul', ['iron', 'ironH', 'woodD', 'ironL'], 'Chain-Hammer', 'The hammer that knocks out a goods-cage\'s pin. Twice the damage against the armoured.', [9, 18], { speed: 0.85, g: 'arm2', len: 13, lc: ['ironL', 'ironH', 'woodD', 'iron'], src: L.pin }),
+    quarry: [W('chainhammer', 'maul', ['iron', 'ironH', 'woodD', 'ironL'], 'Chain-Hammer', 'The hammer that knocks out a goods-cage\'s pin. Twice the damage against the armoured.', [9, 18], { speed: 0.85, g: 'arm2', len: 13, lc: ['ironL', 'ironH', 'woodD', 'iron'], form: { head: 'sledge', haft: 'iron' }, src: L.pin }),
       A('plankboots', 'boots', ['black', 'silkL', 'black', 'iron'], 'Plank-Walker\'s Boots', 'Soft black boots for the hanging square and the walkways of black planks. On the planks and chains of Sol-Luminary your footsteps make no sound.', 2, { noise: -0.3, g: 'steps', maps: HEIGHTS, shape: 'softboots', src: L.chains })],
   });
 
   keeperNow = 'nineteen';
-  keeper('nineteen', { done: 'p94_kdrop', maps: ['p94_anchorage'], own: ['a_p94_gloves'],
+  keeper('nineteen', { done: 'p94_kdrop', maps: ['p94_anchorage'], own: ['a_p94_gloves'], where: () => entAt((e) => e._p94 === 'keeper'),
     set: S('What the Nineteen Left'), home: S('the Winch-Deep, Sol-Luminary'), line: S('The bars of the old capstan are still. Hung on them, where nineteen men hung theirs: {0}. They are yours now.') }, {
-    blade: [W('cutter', 'blade', ['iron', 'ironH', 'leather', 'glass'], 'Tether-Cutter', 'A heavy blade for cutting a fouled tether before it jerks. It cuts the Remnant\'s kind: twice the damage against things of voltage and static.', [5, 11], { g: 'volt', len: 8, src: L.jerk }),
+    blade: [W('cutter', 'blade', ['iron', 'ironH', 'leather', 'glass'], 'Tether-Cutter', 'A heavy blade for cutting a fouled tether before it jerks. It cuts the Remnant\'s kind: twice the damage against things of voltage and static.', [5, 11], { g: 'volt', len: 8, form: { blade: 'broad', w: 38, guard: 'bar', gw: 70, pommel: 'cap', wrap: 'leather' }, src: L.jerk }),
       'a_p94_gloves'],
-    cantor: [W('hailer', 'horn', ['brass', 'brassL', 'brassD', 'iron'], 'The Winch-Room Hailer', 'Bardo\'s hailing-horn for the Chain-Yards, where the haul goes on a beat. Sing the hauling count through it, for two Voice: every Remnant and every chain-worked thing in front of you stops for three seconds.', [0, 0], { speed: 1.0, reach: 7, noise: 3, voiceCost: 2, g: 'cone', cone: 'volt', material: 'bellbronze', src: L.bardo }),
+    cantor: [W('hailer', 'horn', ['brass', 'brassL', 'brassD', 'iron'], 'The Winch-Room Hailer', 'Bardo\'s hailing-horn for the Chain-Yards, where the haul goes on a beat. Sing the hauling count through it, for two Voice: every Remnant and every chain-worked thing in front of you stops for three seconds.', [0, 0], { speed: 1.0, reach: 7, noise: 3, voiceCost: 2, g: 'cone', cone: 'volt', material: 'bellbronze', form: { head: 'hailer', haft: 'none', len: 0.2 }, src: L.bardo }),
       'a_p94_cap'],
-    corsair: [W('handgun', 'pistol', ['iron', 'ironH', 'woodD', 'copper'], 'Chain-Yard Hand-Gun', 'A yard-guard\'s short gun, made to be fired from a walkway that sways. It hits more often. Takes glass shot.', [10, 19], { g: 'sure', len: 5, src: L.jerk }),
+    corsair: [W('handgun', 'pistol', ['iron', 'ironH', 'woodD', 'copper'], 'Chain-Yard Hand-Gun', 'A yard-guard\'s short gun, made to be fired from a walkway that sways. It hits more often. Takes glass shot.', [10, 19], { g: 'sure', len: 5, form: { pistol: 'short' }, src: L.jerk }),
       A('harnesscoat', 'coat', ['leather', 'leatherD', 'black', 'iron'], 'Tether-Harness Coat', 'A coat with a tether-harness sewn through it. A tether\'s jerk weighs on you half as long.', 5, { noise: 0.1, g: 'weight', material: 'leather', src: L.jerk })],
     archivist: [W('link', 'club', ['iron', 'ironH', 'ink', 'red'], 'The Notched Link', 'A chain-link with nineteen notches, on a haft. Bardo cut a tally of his nineteen into his winch housing. Each blow counts: the nineteenth blow on one foe does double.', [4, 9], { g: 'nth', n: 19, src: L.bardo }),
       A('tallycoat', 'coat', ['grey', 'greyL', 'greyD', 'paper'], 'Bardo\'s Tally-Coat', 'A grey coat with the nineteen names in its lining. When your blow lands, you see how hurt the foe is.', 4, { g: 'hurtSeen', material: 'quilt', src: L.bardo })],
-    penitent: [W('capstan', 'maul', ['iron', 'ironH', 'ironL', 'brass'], 'Capstan Bar', 'A bar out of the old capstan the Nineteen turned. It knocks down what it hits.', [8, 16], { g: 'knock', len: 18, form: { head: 'lever', haft: 'iron' }, src: L.capstan }),
+    penitent: [W('capstan', 'maul', ['iron', 'ironH', 'ironL', 'brass'], 'Capstan Bar', 'A bar out of the old capstan the Nineteen turned. It knocks down what it hits.', [8, 16], { g: 'knock', len: 18, form: { head: 'capstanbar', haft: 'ash' }, src: L.capstan }),
       A('grounding', 'robe', ['grey', 'greyL', 'greyD', 'glass'], 'Grounding Robe', 'A grey robe wired with copper to the ground, as the yards wire their chains. Static and voltage do half harm.', 7, { g: 'voltHalf', material: 'quilt', src: L.nineteen })],
     quarry: ['p94_lever',
       A('haulleathers', 'apron', ['leather', 'leatherD', 'leatherD', 'iron'], 'Haul-Leathers', 'A hauling-man\'s leathers, iron at the shoulder where the chain lies. Standing still, nothing can move you: a third less harm.', 7, { noise: 0.2, g: 'stillThird', pattern: 'plates', src: L.capstan })],
   });
 
   keeperNow = 'sant';
-  keeper('sant', { done: 'p95_kdrop', maps: ['p95_chain'], own: ['p95_stave'],
+  keeper('sant', { done: 'p95_kdrop', maps: ['p95_chain'], own: ['p95_stave'], where: () => entAt((e) => e._p95 === 'keeper' || e._p95 === 'kneel'),
     set: S('What Sant Laid Down'), home: S('the Pilgrim Chain, Sol-Luminary'), line: S('Brother-Captain Sant does not look up. On the lowest step, beside where the dark stave lay, the chain\'s own things have been left for whoever came this far: {0}. They are yours now.') }, {
-    blade: [W('bearersword', 'blade', ['iron', 'ironH', 'linen', 'amber'], 'Bearer\'s Sword', 'The plain sword a bearer carries behind the fire. While you hold it glass-fire does not take hold on the glass arm: fire does half harm.', [5, 11], { g: 'glassfire', len: 9, src: L.faith }),
+    blade: [W('bearersword', 'blade', ['iron', 'ironH', 'linen', 'amber'], 'Bearer\'s Sword', 'The plain sword a bearer carries behind the fire. While you hold it glass-fire does not take hold on the glass arm: fire does half harm.', [5, 11], { g: 'glassfire', len: 9, form: { blade: 'taper', w: 26, fuller: 0.5, guard: 'cross', gw: 90, pommel: 'disc', wrap: 'cord' }, src: L.faith }),
       A('mitts', 'gauntlet', ['linen', 'white', 'linenD', 'amber'], 'Bearer\'s Mitts', 'White linen mitts, for carrying the censers. Carrying fire is safe in them: fire does half harm.', 1, { g: 'fireHalf', shape: 'gloves', material: 'linen', src: L.robes })],
     cantor: [W('bowl', 'bell', ['linen', 'white', 'linenD', 'amber'], 'The Pure-Note Bowl', 'A white bowl of the Church\'s, of the kind the Pure Note is sounded with at the Altar every dawn, sung against itself. Hum round its rim and a Flambeau\'s fire is held down: for a few breaths glass-fire does you no harm.', [3, 8], { g: 'fireoff', material: 'wood', kind: 'mace', len: 3, form: { head: 'bowl', haft: 'none', len: 0.17 }, src: L.canopy }),
       'a_p95_cowl'],
-    corsair: [W('censerlock', 'pistol', ['brass', 'brassL', 'woodD', 'fire'], 'Censer-Lock Pistol', 'A pistol with a censer\'s ember-cup for a pan. Its shot carries a spark: what it hits burns for a moment. Takes glass shot.', [9, 18], { g: 'burn', material: 'bellbronze', src: L.faith }),
+    corsair: [W('censerlock', 'pistol', ['brass', 'brassL', 'woodD', 'fire'], 'Censer-Lock Pistol', 'A pistol with a censer\'s ember-cup for a pan. Its shot carries a spark: what it hits burns for a moment. Takes glass shot.', [9, 18], { g: 'burn', material: 'bellbronze', form: { pistol: 'censer' }, src: L.faith }),
       'a_p95_sandals'],
-    archivist: [W('warrantknife', 'knife', ['iron', 'ironH', 'paper', 'red'], 'Warrant-Knife', 'The folded paper he laid beside the stave is a warrant, and a clerk\'s knife cut it. Quick, and nearly silent.', [3, 8], { noise: 0.4, g: 'quick', len: 4.4, src: L.warrant }),
+    archivist: [W('warrantknife', 'knife', ['iron', 'ironH', 'paper', 'red'], 'Warrant-Knife', 'The folded paper he laid beside the stave is a warrant, and a clerk\'s knife cut it. Quick, and nearly silent.', [3, 8], { noise: 0.4, g: 'quick', len: 4.4, form: { blade: 'taper', w: 20, guard: 'ring', gw: 22, pommel: 'ball', wrap: 'ivory' }, src: L.warrant }),
       'a_p95_robe'],
     penitent: ['p95_stave',
       A('penance', 'robe', ['linen', 'white', 'linenD', 'fire'], 'Flambeau\'s Penance-Robe', 'You carried for the Flambeaux eleven years. Fire does half harm, and the Flambeaux of the Chain take you for one of theirs until you are close.', 7, { g: ['white', 'fireHalf'], src: L.stave })],
-    quarry: [W('altarhammer', 'maul', ['linen', 'white', 'iron', 'amber'], 'Altar-Step Hammer', 'A mason\'s hammer from the Altar\'s steps, white with their stone. It staggers even the armoured.', [9, 18], { speed: 0.85, g: 'stagarm', material: 'wood', len: 14, src: L.canopy }),
+    quarry: [W('altarhammer', 'maul', ['linen', 'white', 'iron', 'amber'], 'Altar-Step Hammer', 'A mason\'s hammer from the Altar\'s steps, white with their stone. It staggers even the armoured.', [9, 18], { speed: 0.85, g: 'stagarm', material: 'wood', len: 14, form: { head: 'nightsledge', haft: 'ash' }, src: L.canopy }),
       A('pavise', 'shield', ['linen', 'white', 'linenD', 'amber'], 'Canopy-Pole Pavise', 'A pavise of the canopies\' poles and black cloth. Stand still behind it and fire does not reach you.', 3, { g: 'fireShield', shape: 'kite', material: 'canvas', src: L.canopy })],
   });
 
   keeperNow = 'tally';
-  keeper('tally', { done: 'p97_tally', maps: ['p97_mile'], own: ['p97_hook', 'a_p97_wrap', 'a_p97_gloves', 'a_p97_coat'],
+  keeper('tally', { done: 'p97_tally', maps: ['p97_mile'], own: ['p97_hook', 'a_p97_wrap', 'a_p97_gloves', 'a_p97_coat'], where: () => entAt((e) => e._p97 === 'tally'),
     set: S('What the Tallyman Gave'), home: S('the White Mile, Sol-Luminary'), line: S('The Tallyman looks at you a while longer, and then at your hands. "And these. I counted you coming." He adds to the bundle: {0}.') }, {
-    blade: [W('wrapblade', 'blade', ['black', 'silkL', 'black', 'glass'], 'Black-Wrapped Blade', 'Wrapped black, as the scavengers wrap everything that might shine. On the White Mile its blows make half their noise: the Unison hears it at half the distance.', [5, 11], { noise: 0.5, g: 'mile', len: 8.2, src: L.kit }),
+    blade: [W('wrapblade', 'blade', ['black', 'silkL', 'black', 'glass'], 'Black-Wrapped Blade', 'Wrapped black, as the scavengers wrap everything that might shine. On the White Mile its blows make half their noise: the Unison hears it at half the distance.', [5, 11], { noise: 0.5, g: 'mile', len: 8.2, form: { blade: 'straight', w: 24, guard: 'none', pommel: 'none', wrap: 'cord' }, src: L.kit }),
       'a_p97_gloves'],
-    cantor: [W('pipe', 'horn', ['silk', 'silkL', 'black', 'glass'], 'The Counting-Pipe', 'A black pipe. He counts; she sings the count. Sing through it and what hunts by sound is turned aside for a while: it cannot hear you.', [3, 8], { g: 'deaf', material: 'wood', len: 5.5, src: L.unison }),
+    cantor: [W('pipe', 'horn', ['silk', 'silkL', 'black', 'glass'], 'The Counting-Pipe', 'A black pipe. He counts; she sings the count. Sing through it and what hunts by sound is turned aside for a while: it cannot hear you.', [3, 8], { g: 'deaf', material: 'wood', len: 5.5, form: { head: 'pipe', haft: 'none', len: 0.2 }, src: L.unison }),
       'a_p97_wrap'],
     corsair: ['p97_hook', 'a_p97_coat'],
-    archivist: [W('tallyknife', 'knife', ['iron', 'ironH', 'black', 'white'], 'Tally-Knife', 'Five and a bar: the knife that cut the notches. It notches a foe: the third blow on one foe does double.', [3, 8], { g: 'nth', n: 3, len: 3.8, src: L.hook }),
+    archivist: [W('tallyknife', 'knife', ['iron', 'ironH', 'black', 'white'], 'Tally-Knife', 'Five and a bar: the knife that cut the notches. It notches a foe: the third blow on one foe does double.', [2, 7], { g: 'nth', n: 3, len: 3.8, form: { blade: 'taper', w: 30, back: true, notch: true, guard: 'none', pommel: 'ring', wrap: 'cord' }, src: L.hook }),
       A('counter', 'coat', ['black', 'silkL', 'black', 'paper'], 'Counter\'s Coat', 'He counts the ones still standing. Wearing it, you know how many foes are near, and where.', 4, { noise: -0.2, g: 'count', material: 'linen', src: L.tally })],
     penitent: [W('clothpole', 'pole', ['ash', 'antler', 'black', 'black'], 'Black-Cloth Pole', 'A scavenger\'s ash pole with a black cloth on a crossbar at its head, for finding where the Bleach is too strong. While you hold it, leaving shade, the Bleach waits a few breaths before it begins on you.', [7, 13], { g: 'bleachpole', material: 'wood', form: { head: 'cloth', haft: 'ash' }, src: L.kit }),
       A('linewalker', 'robe', ['black', 'silkL', 'black', 'whiteG'], 'Line-Walker\'s Blacks', 'All black, for under the line. The Unison must be a third nearer to hear you.', 6, { noise: -0.3, g: 'unheard', src: L.unison })],
@@ -244,89 +256,89 @@ const GEAR201 = (function () {
   });
 
   keeperNow = 'stray';
-  keeper('stray', { done: 'p100_kdrop', maps: ['p100_halls'], own: ['p100_mallet'],
+  keeper('stray', { done: 'p100_kdrop', maps: ['p100_halls'], own: ['p100_mallet'], where: () => entAt((e) => e._p100 === 'stood' || e._p100 === 'stray'),
     set: S('What the Stray Stood Down From'), home: S('Magazine Four, Null-Watch'), line: S('The squad of Magazine Four have been through the racks while you were not looking. On the keg nearest the door: {0}. Nobody says anything about it.') }, {
-    blade: [W('shard', 'blade', ['bronze', 'bronzeL', 'bronzeD', 'glass'], 'Bell-Bronze Shard Blade', 'A shard of a Legionnaire\'s bell-cast plate, ground to an edge. It rings against the Cacophony as a bell does.', [5, 11], { type: 'bronze', g: 'bronze', len: 7.6, src: L.stray }),
+    blade: [W('shard', 'blade', ['bronze', 'bronzeL', 'bronzeD', 'glass'], 'Bell-Bronze Shard Blade', 'A shard of a Legionnaire\'s bell-cast plate, ground to an edge. It rings against the Cacophony as a bell does.', [5, 11], { type: 'bronze', g: 'bronze', len: 7.6, form: { blade: 'flint', w: 36, guard: 'none', pommel: 'cap', wrap: 'bronze' }, src: L.stray }),
       A('magfelts', 'gauntlet', ['felt', 'feltD', 'feltD', 'bronze'], 'Magazine Felts, Hands', 'Cut for the hands from the magazines\' felt overshoes, grey with powder. Your blows strike no spark, and make half the noise.', 1, { noise: -0.3, g: 'quietBlows', shape: 'gloves', material: 'felt', src: L.felts })],
-    cantor: [W('cradle', 'bell', ['bronze', 'bronzeL', 'bronzeD', 'copper'], 'The Cradle-Bell', 'A small bell of the Legion\'s bronze. The Stray stood down to the fourth line of its cradle-song. While she holds it, a Legion core that hears her sing stands down for a breath.', [3, 8], { g: 'corestand', material: 'bellbronze', len: 3.2, src: L.stray }),
+    cantor: [W('cradle', 'bell', ['bronze', 'bronzeL', 'bronzeD', 'copper'], 'The Cradle-Bell', 'A small bell of the Legion\'s bronze. The Stray stood down to the fourth line of its cradle-song. While she holds it, a Legion core that hears her sing stands down for a breath.', [3, 8], { g: 'corestand', material: 'bellbronze', len: 3.2, form: { head: 'bell', haft: 'iron', len: 0.24 }, src: L.stray }),
       A('powderhood', 'hood', ['grey', 'greyL', 'greyD', 'powder'], 'Powder-Grey Hood', 'Grey wool, grey with powder. The Stray\'s song is in it: in the Rift your Songs cost a third less Voice.', 1, { g: 'riftSong', material: 'hushwool', src: L.stray })],
-    corsair: [W('copper', 'pistol', ['copper', 'bronzeL', 'woodD', 'verd'], 'Copper Magazine Pistol', 'Magazine Four\'s copper, no iron anywhere. Copper strikes no spark: it can be fired in a magazine. Takes glass shot.', [9, 17], { g: 'nospark', noSpark: true, material: 'bellbronze', len: 6.4, src: L.mallet }),
+    corsair: [W('copper', 'pistol', ['copper', 'bronzeL', 'woodD', 'verd'], 'Copper Magazine Pistol', 'Magazine Four\'s copper, no iron anywhere. Copper strikes no spark: it can be fired in a magazine. Takes glass shot.', [9, 17], { g: 'nospark', noSpark: true, material: 'bellbronze', len: 6.4, form: { pistol: 'copper' }, src: L.mallet }),
       A('monkeycoat', 'coat', ['grey', 'greyL', 'greyD', 'white'], 'Powder-Monkey\'s Coat', 'A magazine-man\'s thick grey coat. Blasts do half harm.', 5, { g: 'blastHalf', material: 'quilt', src: L.stray })],
     archivist: ['p100_mallet',
       A('bookcoat', 'coat', ['grey', 'paper', 'greyD', 'ink'], 'Magazine-Book Coat', 'The magazine\'s book is in its pocket. A Legion core says its name to you when you come near.', 4, { g: 'coreName', material: 'quilt', src: L.stray })],
     penitent: [W('clapper', 'maul', ['bronze', 'bronzeL', 'woodD', 'bronzeD'], 'Bell-Clapper Maul', 'The clapper out of a Legion bell, on a haft. It rings: the Cacophony it strikes stops for a breath.', [8, 16], { type: 'bronze', g: 'ring', len: 15.2, form: { head: 'bell', haft: 'ash' }, src: L.stray }),
       A('bellplate', 'plate', ['bronze', 'bronzeL', 'bronzeD', 'glass'], 'Stray\'s Bell-Plate', 'The Legionnaire\'s cuirass, bell-cast, and as loud as the Legion\'s. A blow that lands on it rings, and the Cacophony near you loses a breath.', 7, { noise: 1.4, g: 'ring', src: L.stray })],
-    quarry: [W('kegram', 'maul', ['copper', 'bronzeL', 'woodD', 'verd'], 'Keg-Ram', 'A copper-shod ram for driving keg-hoops. It staggers even the armoured, and strikes no spark.', [9, 19], { speed: 0.9, type: 'bronze', g: 'stagarm', len: 14.6, form: { head: 'kegmallet', haft: 'ash' }, src: L.mallet }),
+    quarry: [W('kegram', 'maul', ['copper', 'bronzeL', 'woodD', 'verd'], 'Keg-Ram', 'A copper-shod ram for driving keg-hoops. It staggers even the armoured, and strikes no spark.', [9, 19], { speed: 0.9, type: 'bronze', g: 'stagarm', len: 14.6, form: { head: 'kegram', haft: 'ash' }, src: L.mallet }),
       A('overshoes', 'boots', ['felt', 'feltD', 'feltD', 'powder'], 'Magazine Overshoes, Heavy', 'The heavy pair from the rack of felt overshoes for the magazines. On the Rift\'s stone your footsteps make no sound.', 2, { noise: -0.4, g: 'steps', maps: RIFT, shape: 'softboots', material: 'felt', src: L.felts })],
   });
 
   // ======== the Reach's four road keepers: every piece [PROPOSED] ========
   proposing = true;
   keeperNow = 'hiss';
-  keeper('hiss', { done: 'p86k_hiss', maps: ['p79_road_w'], proposed: true,
+  keeper('hiss', { done: 'p86k_hiss', maps: ['p79_road_w'], proposed: true, where: () => roadAt('hiss', 'p79_road_w'),
     set: S('What the Hiss Lay On'), home: S('the Long Common'), line: S('Where the Hiss lay up on the Common, the turf is worn to the peat, and things lie in it that she took off men in the wet: {0}. They are yours now.') }, {
-    blade: [W('turfiron', 'blade', ['turfD', 'ironH', 'peat', 'turf'], 'Turf-Iron', 'A turf-cutter\'s paring iron, long and ground down one edge, green from the Common. Static does not turn it: it cuts the Cacophony as well as it cuts anything.', [5, 11], { g: 'caco', len: 8.8, src: L.cutter }),
+    blade: [W('turfiron', 'blade', ['turfD', 'ironH', 'peat', 'turf'], 'Turf-Iron', 'A turf-cutter\'s paring iron, long and ground down one edge, green from the Common. Static does not turn it: it cuts the Cacophony as well as it cuts anything.', [5, 11], { g: 'caco', len: 8.8, form: { blade: 'broad', w: 44, guard: 'none', pommel: 'ball', wrap: 'wood' }, src: L.cutter }),
       A('cuff', 'gauntlet', ['hide', 'stat', 'hideD', 'brass'], 'Collar-Leather Cuff', 'A dog\'s collar-leather, buckled over the wrist, from a dog the pack had. The Cacophony\'s bites do a third less through it.', 2, { g: 'cacoThird', src: L.collar })],
-    cantor: [W('whistle', 'horn', ['bone', 'white', 'boneD', 'turf'], 'The Common Whistle', 'A bone whistle of the kind the turf-cutters call their dogs with. Sing through it, for two Voice: every hound in front of you stops for three seconds.', [0, 0], { speed: 1.0, reach: 7, noise: 3, voiceCost: 2, g: 'cone', cone: 'hound', material: 'wood', len: 4.6, src: L.cutter }),
+    cantor: [W('whistle', 'horn', ['bone', 'white', 'boneD', 'turf'], 'The Common Whistle', 'A bone whistle of the kind the turf-cutters call their dogs with. Sing through it, for two Voice: every hound in front of you stops for three seconds.', [0, 0], { speed: 1.0, reach: 7, noise: 3, voiceCost: 2, g: 'cone', cone: 'hound', material: 'wood', len: 4.6, form: { head: 'whistle', haft: 'none', len: 0.2 }, src: L.cutter }),
       A('rainhood', 'hood', ['woolD', 'wool', 'peat', 'mistD'], 'Rain-Hood of Oiled Wool', 'An oiled wool hood for the Common in the wet. Your Songs make a third less noise.', 1, { noise: -0.1, g: 'songQuiet', material: 'hushwool', src: L.hiss })],
-    corsair: [W('compistol', 'pistol', ['peatL', 'ironH', 'peat', 'turf'], 'Common-Keeper\'s Pistol', 'A long-barrelled pistol kept dry in a turf stack. You hear her before you see her, and this is for the hearing: it hits more often. Takes glass shot.', [9, 17], { g: 'sure', len: 7, src: L.hiss }),
+    corsair: [W('compistol', 'pistol', ['peatL', 'ironH', 'peat', 'turf'], 'Common-Keeper\'s Pistol', 'A long-barrelled pistol kept dry in a turf stack. You hear her before you see her, and this is for the hearing: it hits more often. Takes glass shot.', [9, 17], { g: 'sure', len: 7, form: { pistol: 'long' }, src: L.hiss }),
       A('hideboots', 'boots', ['hide', 'hideD', 'peat', 'turf'], 'Hound-Hide Boots', 'Boots soled with the hide of something that ran on the Common. Running in them makes no more noise than walking.', 2, { noise: -0.3, g: 'runQuiet', shape: 'softboots', src: L.hiss })],
-    archivist: [W('peatknife', 'knife', ['peatL', 'ironH', 'peat', 'bone'], 'Peat-Knife', 'A short knife for squaring turves, its handle a knuckle of bog-oak. The third blow on one foe does double.', [3, 8], { g: 'nth', n: 3, len: 4.2, src: L.cutter }),
+    archivist: [W('peatknife', 'knife', ['peatL', 'ironH', 'peat', 'bone'], 'Peat-Knife', 'A short knife for squaring turves, its handle a knuckle of bog-oak. The third blow on one foe does double.', [2, 7], { g: 'nth', n: 3, len: 4.2, form: { blade: 'broad', w: 34, guard: 'none', pommel: 'cap', wrap: 'wood' }, src: L.cutter }),
       A('sackcoat', 'coat', ['rope', 'wool', 'peatL', 'turf'], 'Turf-Cutter\'s Sacking Coat', 'A coat of sacking, the colour of the stacks. Wearing it, you know how many foes are near, and where.', 4, { g: 'count', material: 'canvas', src: L.cutter })],
-    penitent: [W('beetle', 'maul', ['peatL', 'wool', 'peat', 'turf'], 'Turf-Beetle', 'The great wooden beetle that beats cut turf flat. It knocks down what it hits.', [8, 15], { g: 'knock', material: 'wood', len: 13, form: { head: 'kegmallet', haft: 'ash' }, src: L.cutter }),
+    penitent: [W('beetle', 'maul', ['peatL', 'wool', 'peat', 'turf'], 'Turf-Beetle', 'The great wooden beetle that beats cut turf flat. It knocks down what it hits.', [8, 15], { g: 'knock', material: 'wood', len: 13, form: { head: 'turfbeetle', haft: 'ash' }, src: L.cutter }),
       A('wethabit', 'robe', ['woolD', 'wool', 'peat', 'turfD'], 'Wet-Wool Habit', 'A habit of undyed wool that has never once been dry. Fire does half harm.', 6, { g: 'fireHalf', material: 'hushwool', src: L.hiss })],
-    quarry: [W('plough', 'maul', ['turf', 'ironH', 'peat', 'turfD'], 'Breast-Plough', 'The turf-cutter\'s breast-plough: a broad iron share on a beam, pushed with the chest. Twice the damage against the armoured.', [9, 17], { speed: 0.85, g: 'arm2', len: 19, src: L.cutter }),
+    quarry: [W('plough', 'maul', ['turf', 'ironH', 'peat', 'turfD'], 'Breast-Plough', 'The turf-cutter\'s breast-plough: a broad iron share on a beam, pushed with the chest. Twice the damage against the armoured.', [9, 17], { speed: 0.85, g: 'arm2', len: 19, form: { head: 'plough', haft: 'ash' }, src: L.cutter }),
       A('leggings', 'boots', ['hideD', 'hide', 'peat', 'stat'], 'Bitten Leggings', 'Leather leggings to the knee, tooth-marked from heel to top and not once through. The Cacophony\'s bites do a third less.', 2, { g: 'cacoThird', shape: 'greaves', src: L.collar })],
   });
 
   keeperNow = 'queen';
-  keeper('queen', { done: 'p86k_queen', maps: ['p83_stride'], proposed: true,
+  keeper('queen', { done: 'p86k_queen', maps: ['p83_stride'], proposed: true, where: () => roadAt('queen', 'p83_stride'),
     set: S('What the Briar Queen Stripped'), home: S('the Stride, the Flume road'), line: S('In the verge where the Briar Queen bedded, the briar has let go of what she had off the raft-hands, stripped to the buckles: {0}. They are yours now.') }, {
-    blade: [W('bill', 'blade', ['thorn', 'ironH', 'woodD', 'lampP'], 'Lengthsman\'s Bill', 'The lengthsman\'s slashing-hook for the Stride\'s verges. What it cuts bleeds for a moment.', [5, 11], { g: 'burn', len: 7.8, src: L.lengths }),
+    blade: [W('bill', 'blade', ['thorn', 'ironH', 'woodD', 'lampP'], 'Lengthsman\'s Bill', 'The lengthsman\'s slashing-hook for the Stride\'s verges. What it cuts bleeds for a moment.', [5, 10], { g: 'burn', len: 7.8, form: { blade: 'leaf', w: 30, ridge: true, guard: 'none', pommel: 'ring', wrap: 'wood' }, src: L.lengths }),
       A('lampcuff', 'gauntlet', ['thorn', 'lampP', 'turfD', 'lampP'], 'Lamp-Thorn Cuff', 'A cuff of briar-leather with three of her pale lamps still lit on it. They show the glass hand its mark: the glass arm hits more often.', 1, { g: 'glassSure', src: L.queen })],
-    cantor: [W('lampstem', 'reed', ['thorn', 'lampP', 'turfD', 'lampP'], 'The Lamp-Stem', 'A stem of the Queen\'s briar with a cluster of her little lamps at its head. Hum to it and they brighten: while you hold it your lantern is lit, and throws its light half as far again.', [2, 6], { g: 'lantern', material: 'wood', len: 5.6, src: L.queen }),
-      'a_p87_flu_cap'],
-    corsair: ['p85_hook',
+    cantor: [W('lampstem', 'reed', ['thorn', 'lampP', 'turfD', 'lampP'], 'The Lamp-Stem', 'A stem of the Queen\'s briar with a cluster of her little lamps at its head. Hum to it and they brighten: while you hold it your lantern is lit, and throws its light half as far again.', [2, 6], { g: 'lantern', material: 'wood', len: 5.6, form: { blade: 'leaf', w: 16, ridge: true, guard: 'none', pommel: 'none', wrap: 'wood' }, src: L.queen }),
+      A('lacecoif', 'cap', ['rope', 'lampP', 'peatL', 'thorn'], 'Bootlace Coif', 'A close cap knotted from bootlaces, every one of them off a raft-hand\'s boot and found in her bed. Your Songs make a third less noise.', 1, { noise: -0.1, g: 'songQuiet', material: 'linen', src: L.lengths })],
+    corsair: [W('raftpike', 'pole', ['ironL', 'ironH', 'tarL', 'rope'], 'Raft-Pike', 'The pike a raft-hand fends the bank off with, six days at a time: a spike and a blunt spur on a tarred pole. What it hits staggers.', [6, 12], { speed: 0.6, g: 'stagger', form: { head: 'boathook', haft: 'bough' }, len: 23, src: L.rafts }),
       A('tarjacket', 'coat', ['tar', 'tarL', 'black', 'rope'], 'Raft-Hand\'s Tarred Jacket', 'A raft-hand\'s short jacket, tarred, six days on the water in it. The Dry Flume\'s surge does not sweep you off your feet.', 4, { g: 'water', len: 0.5, src: L.rafts })],
     archivist: [W('rule', 'club', ['brassD', 'brassL', 'wood', 'ink'], 'Lengthsman\'s Rule', 'A brass-shod measuring rod, marked in Compact lengths. What it hits staggers.', [3, 8], { g: 'stagger', material: 'bellbronze', len: 7.4, form: { head: 'shoe', haft: 'ash' }, src: L.lengths }),
       A('waistcoat', 'apron', ['oilL', 'paper', 'oil', 'brass'], 'Lengthsman\'s Waistcoat', 'A waistcoat with the Stride\'s lengths pencilled inside it. When your blow lands, you see how hurt the foe is.', 3, { g: 'hurtSeen', material: 'canvas', len: 0.3, src: L.lengths })],
     penitent: [W('scythe', 'pole', ['ironL', 'ironH', 'ash', 'thorn'], 'Verge-Scythe', 'The long scythe that keeps the towpath clear. It hooks a foe back toward you.', [6, 12], { speed: 0.6, g: 'hook', form: { head: 'glaive', haft: 'ash' }, len: 21, src: L.lengths }),
-      A('thornleathers', 'apron', ['hide', 'hideD', 'leatherD', 'thorn'], 'Thorn-Proof Leathers', 'Leathers the briar has been at for years and not got through. Standing still, a third less harm.', 6, { g: 'stillThird', src: L.sprite })],
-    quarry: [W('gatebeetle', 'maul', ['wood', 'ash', 'woodD', 'pool'], 'Lock-Gate Beetle', 'The beetle that drives the wedges of a lock-gate, green to the haft. It staggers even the armoured.', [9, 18], { speed: 0.85, g: 'stagarm', material: 'wood', len: 14.2, form: { head: 'kegmallet', haft: 'ash' }, src: L.lengths }),
-      'a_p85_boots'],
+      A('thornleathers', 'apron', ['hide', 'hideD', 'leatherD', 'thorn'], 'Thorn-Proof Leathers', 'A raft-hand\'s leathers sewn over with flattened tin, because briar-sprites strip plain leather in under a minute. Standing still, a third less harm.', 6, { g: 'stillThird', src: L.sprite })],
+    quarry: [W('gatebeetle', 'maul', ['wood', 'ash', 'woodD', 'pool'], 'Lock-Gate Beetle', 'The beetle that drives the wedges of a lock-gate, green to the haft. It staggers even the armoured.', [9, 18], { speed: 0.85, g: 'stagarm', material: 'wood', len: 14.2, form: { head: 'gatebeetle', haft: 'ash' }, src: L.lengths }),
+      A('ladderboots', 'boots', ['tar', 'tarL', 'black', 'pool'], 'Lock-Ladder Boots', 'A lock-hand\'s boots, laced with wire since the briar had the laces, cleated for the wet rungs of the lock-ladders. Falls do half harm.', 2, { noise: 0.1, g: 'fallHalf', src: L.ladders })],
   });
 
   keeperNow = 'dog';
-  keeper('dog', { done: 'p86k_dog', maps: ['p83_hollows'], proposed: true,
+  keeper('dog', { done: 'p86k_dog', maps: ['p83_hollows'], proposed: true, where: () => roadAt('dog', 'p83_hollows'),
     set: S('What the Hollow Dog Denned On'), home: S('the Hundred Hollows'), line: S('In the deepest den, under the bones, there are things the Hollow Dog carried down out of the mist and lay on: {0}. They are yours now.') }, {
-    blade: [W('hanger', 'blade', ['mistD', 'mist', 'hideD', 'bone'], 'Drover\'s Hanger', 'A drover\'s short sword, its blade greased grey against the mist. Quiet: it makes less than half a sword\'s noise.', [5, 11], { noise: 0.5, g: 'quiet', len: 7.2, src: L.dog }),
+    blade: [W('hanger', 'blade', ['mistD', 'mist', 'hideD', 'bone'], 'Drover\'s Hanger', 'A drover\'s short sword, its blade greased grey against the mist. Quiet: it makes less than half a sword\'s noise.', [5, 11], { noise: 0.5, g: 'quiet', len: 7.2, form: { blade: 'taper', w: 30, back: true, guard: 'basket', gw: 60, pommel: 'ball', wrap: 'leather' }, src: L.dog }),
       A('bracer', 'gauntlet', ['hideD', 'bone', 'peat', 'bone'], 'Den-Bitten Bracer', 'A bracer gnawed white along one edge. The Cacophony\'s bites do a third less through it.', 2, { g: 'cacoThird', src: L.den })],
-    cantor: [W('misthorn', 'horn', ['horn', 'bone', 'hornD', 'mist'], 'The Mist-Horn', 'A drover\'s ram\'s-horn for calling across a hollow in mist. Sing through it, for two Voice: every hound in front of you stops for three seconds.', [0, 0], { speed: 1.0, reach: 7, noise: 3, voiceCost: 2, g: 'cone', cone: 'hound', material: 'wood', len: 6.6, src: L.dog }),
+    cantor: [W('misthorn', 'horn', ['horn', 'bone', 'hornD', 'mist'], 'The Mist-Horn', 'A drover\'s ram\'s-horn for calling across a hollow in mist. Sing through it, for two Voice: every hound in front of you stops for three seconds.', [0, 0], { speed: 1.0, reach: 7, noise: 3, voiceCost: 2, g: 'cone', cone: 'hound', material: 'wood', len: 6.6, form: { head: 'ramhorn', haft: 'none', len: 0.2 }, src: L.dog }),
       'a_p87_dro_hat'],
     corsair: ['p87_sling',
       A('gaiters', 'boots', ['mistD', 'mist', 'hideD', 'bone'], 'Hollow-Walker\'s Gaiters', 'Grey gaiters over the boots, for wet grass. Running in them makes no more noise than walking.', 2, { noise: -0.25, g: 'runQuiet', src: L.dog })],
     archivist: [W('cartpin', 'club', ['iron', 'ironH', 'ash', 'bone'], 'Handcart Linchpin', 'The iron linchpin of a handcart that did not get home, on its lanyard. What it hits staggers.', [3, 8], { g: 'stagger', len: 6.2, src: L.farm }),
       A('cartcoat', 'coat', ['mist', 'white', 'mistD', 'rope'], 'Cart-Cover Coat', 'A coat cut from a handcart\'s canvas cover, the grey of the mist. Under a roof or by night, a foe at rest must be a yard nearer to see you.', 4, { g: 'shadeSight', material: 'canvas', src: L.farm })],
-    penitent: [W('gatebar', 'maul', ['ash', 'bone', 'woodD', 'iron'], 'Drove-Gate Bar', 'The ash bar off a drove-gate, iron-shod at one end. It knocks down what it hits.', [8, 15], { g: 'knock', material: 'wood', len: 17.4, src: L.dog }),
+    penitent: [W('gatebar', 'maul', ['ash', 'bone', 'woodD', 'iron'], 'Drove-Gate Bar', 'The ash bar off a drove-gate, iron-shod at one end. It knocks down what it hits.', [8, 15], { g: 'knock', material: 'wood', len: 17.4, form: { head: 'gatebar', haft: 'ash' }, src: L.dog }),
       A('fleecehabit', 'robe', ['wool', 'white', 'woolD', 'mistD'], 'Fleece-Lined Habit', 'A habit lined with fleece, for standing a long time in a cold hollow. Standing still, the Hush leans in half as fast.', 6, { noise: -0.2, g: 'hushHalf', material: 'hushwool', src: L.dog })],
-    quarry: [W('mattock', 'maul', ['ironL', 'ironH', 'ash', 'peat'], 'Den-Digger\'s Mattock', 'A mattock for digging out a den. Twice the damage against the armoured.', [9, 17], { speed: 0.85, g: 'arm2', len: 15.8, form: { head: 'bearded', haft: 'ash', spike: true }, src: L.den }),
+    quarry: [W('mattock', 'maul', ['ironL', 'ironH', 'ash', 'peat'], 'Den-Digger\'s Mattock', 'A mattock for digging out a den. Twice the damage against the armoured.', [9, 17], { speed: 0.85, g: 'arm2', len: 15.8, form: { head: 'mattock', haft: 'ash' }, src: L.den }),
       'a_p22_droverboots'],
   });
 
   keeperNow = 'bell';
-  keeper('bell', { done: 'p86k_bell', maps: ['p85_sunklanes'], proposed: true,
+  keeper('bell', { done: 'p86k_bell', maps: ['p85_sunklanes'], proposed: true, where: () => roadAt('bell', 'p85_sunklanes'),
     set: S('What the Sunk Bell Lay Under'), home: S('the Sunk Lanes'), line: S('The pool is still. Where the Sunk Bell came up, things have come up with it from under the fallen tower: {0}. They are yours now.') }, {
-    blade: [W('leadknife', 'blade', ['grey', 'greyL', 'tar', 'pool'], 'Roof-Lead Cutter', 'A salvager\'s long knife for cutting lead off the garret roofs. Armour does not blunt it.', [5, 11], { g: 'unblunt', len: 7.4, src: L.salv }),
+    blade: [W('leadknife', 'blade', ['grey', 'greyL', 'tar', 'pool'], 'Roof-Lead Cutter', 'A salvager\'s long knife for cutting lead off the garret roofs. Armour does not blunt it.', [5, 11], { g: 'unblunt', len: 7.4, form: { blade: 'straight', w: 26, back: true, guard: 'bar', gw: 40, pommel: 'none', wrap: 'cord' }, src: L.salv }),
       A('flashcuff', 'gauntlet', ['grey', 'greyL', 'greyD', 'pool'], 'Lead-Flashing Cuff', 'A cuff beaten out of roof-lead, soft and heavy. Over the glass hand: the glass arm\'s blows make half the noise.', 2, { g: 'glassQuiet', material: 'iron', src: L.salv })],
-    cantor: [W('handbell', 'bell', ['pool', 'verd', 'poolD', 'bronze'], 'The Drowned Handbell', 'A hand-bell out of the fallen tower, green with the pool. Hum against it and it answers in the bell\'s note: what the hum hits staggers.', [3, 7], { g: 'stagger', material: 'bellbronze', len: 3.8, src: L.sunk }),
+    cantor: [W('handbell', 'bell', ['pool', 'verd', 'poolD', 'bronze'], 'The Drowned Handbell', 'A hand-bell out of the fallen tower, green with the pool. Hum against it and it answers in the bell\'s note: what the hum hits staggers.', [3, 7], { g: 'stagger', material: 'bellbronze', len: 3.8, form: { head: 'bell', haft: 'pale', len: 0.34 }, src: L.sunk }),
       A('coif', 'cap', ['rope', 'wool', 'peatL', 'pool'], 'Bell-Rope Coif', 'A close cap plaited from the sally of a bell-rope. Your Songs make a third less noise.', 1, { noise: -0.1, g: 'songQuiet', material: 'linen', src: L.sunk })],
     corsair: ['p85_pole',
       A('corkjacket', 'coat', ['cork', 'rope', 'corkD', 'tar'], 'Salvager\'s Cork Jacket', 'A jacket quilted with cork, for working roof to roof over knee-deep green water. The Dry Flume\'s surge does not sweep you off your feet.', 4, { g: 'water', material: 'quilt', len: 0.45, src: L.rings })],
-    archivist: [W('soundlead', 'flail', ['grey', 'greyL', 'rope', 'rope'], 'Sounding-Lead', 'A lead weight on a marked line, for finding where the street still has a bottom. What it hits staggers.', [3, 8], { speed: 0.45, g: 'stagger', len: 6.6, src: L.rings }),
+    archivist: [W('soundlead', 'flail', ['grey', 'greyL', 'rope', 'rope'], 'Sounding-Lead', 'A lead weight on a marked line, for finding where the street still has a bottom. What it hits staggers.', [3, 8], { speed: 0.45, g: 'stagger', len: 6.6, form: { head: 'soundlead', haft: 'none', len: 0.2 }, src: L.rings }),
       A('tallyapron', 'apron', ['tar', 'paper', 'black', 'grey'], 'Salvager\'s Tally-Apron', 'A tarred apron with a slate in its pocket. Salvagers open what the water shut: Lockpicking +15 while you wear it.', 3, { g: 'lock', src: L.salv })],
-    penitent: [W('stay', 'pole', ['ash', 'wool', 'woodD', 'pool'], 'Belfry Stay', 'The ash stay that held a bell at rest, mouth up, until the tower went down. It knocks down what it hits.', [7, 14], { speed: 0.7, g: 'knock', material: 'wood', form: { head: 'shoe', haft: 'pale' }, len: 20, src: L.sunk }),
+    penitent: [W('stay', 'pole', ['ash', 'wool', 'woodD', 'pool'], 'Belfry Stay', 'The ash stay that held a bell at rest, mouth up, until the tower went down. It knocks down what it hits.', [7, 14], { speed: 0.7, g: 'knock', material: 'wood', form: { head: 'stay', haft: 'pale' }, len: 20, src: L.sunk }),
       A('ringersmock', 'robe', ['linenD', 'linen', 'woolD', 'pool'], 'Bell-Ringer\'s Smock', 'A ringer\'s smock, the cuffs green. Standing still, as a ringer stands, a third less harm.', 6, { g: 'stillThird', src: L.sunk })],
-    quarry: [W('dresser', 'maul', ['grey', 'greyL', 'ash', 'tar'], 'Lead-Dresser', 'A plumber\'s great dresser for beating sheet lead flat, its head lead-filled. It staggers even the armoured.', [9, 17], { speed: 0.85, g: 'stagarm', len: 13.4, form: { head: 'kegmallet', haft: 'ash' }, src: L.salv }),
+    quarry: [W('dresser', 'maul', ['grey', 'greyL', 'ash', 'tar'], 'Lead-Dresser', 'A plumber\'s great dresser for beating sheet lead flat, its head lead-filled. It staggers even the armoured.', [9, 17], { speed: 0.85, g: 'stagarm', len: 13.4, form: { head: 'dresser', haft: 'ash' }, src: L.salv }),
       'a_p85_buckler'],
   });
   proposing = false; keeperNow = null;
@@ -451,14 +463,16 @@ const GEAR201 = (function () {
   }
   function hurtLine(e) { const full = Number(e.def && e.def.hp) || 0; if (!(full > 0) || e.dead) return; const k = e.hp / full; msg(k > 0.75 ? TX.hurt0 : k > 0.5 ? TX.hurt1 : k > 0.25 ? TX.hurt2 : TX.hurt3, '', 1800); }
   // after a blow has landed: the piece's own effect on what it hit
-  function afterHit(e, dealt, id, w) {
+  function afterHit(e, dealt, id, w, behind) {
     if (!e || e.dead || !(dealt > 0)) return;
     const d = e.def || {}, g = w && w.g, wg = wornG(); let extra = 0;
+    const base = dealt / (behind > 1 ? behind : 1);
     if (g === 'unblunt' && d.armored && !w.blunt) extra = 3;
-    if (g === 'arm2' && d.armored) extra = dealt;
-    if (g === 'volt' && isVolt(e)) extra = dealt;
-    if (g === 'caco' && d.cacophony) extra = dealt * 0.67;
-    if (g === 'nth') { const k = (st.hits.get(e) || 0) + 1; st.hits.set(e, k); if (k % w.n === 0) extra = dealt; }
+    // twice against the armoured, in all: the game already gives a blunt weapon half as much again (js/game.js attack)
+    if (g === 'arm2' && d.armored) extra = w.blunt ? base / 3 : base;
+    if (g === 'volt' && isVolt(e)) extra = base;
+    if (g === 'caco' && d.cacophony) extra = base * 0.67;
+    if (g === 'nth') { const k = (st.hits.get(e) || 0) + 1; st.hits.set(e, k); if (k % w.n === 0) extra = base; }
     if (extra > 0) { extra = Math.max(1, Math.round(extra)); e.hp -= extra; stats.bonus += extra; }
     if (g === 'stagger') e.stun = Math.max(e.stun || 0, 0.8);
     if (g === 'stagarm') e.stun = Math.max(e.stun || 0, 1.0);
@@ -466,7 +480,7 @@ const GEAR201 = (function () {
     if (g === 'smoke') { e.stun = Math.max(e.stun || 0, 0.8); if (e.state === 'chase') { e.state = 'idle'; e.alertT = 0; } }
     if (g === 'knock') { e.stun = Math.max(e.stun || 0, 1.6); try { const c = Engine.cam, dx = e.x - c.x, dy = e.y - c.y, l = Math.hypot(dx, dy) || 1; if (typeof moveWithSlide === 'function') moveWithSlide(e, dx / l * 0.5, dy / l * 0.5, e); } catch (er) { /* a wall is in the way */ } }
     if (g === 'hook') { try { const c = Engine.cam, dx = c.x - e.x, dy = c.y - e.y, l = Math.hypot(dx, dy) || 1, step = Math.min(1.2, Math.max(0, l - 0.9)); if (step > 0 && typeof moveWithSlide === 'function') { moveWithSlide(e, dx / l * step, dy / l * step, e); msg(TX.hooked, '', 1400); } } catch (er) { /* a wall is in the way */ } e.stun = Math.max(e.stun || 0, 0.4); }
-    if (g === 'burn') st.burning.push({ e, t: 2, acc: 0 });
+    if (g === 'burn') { const b = st.burning.find((q) => q.e === e); if (b) b.t = 2; else st.burning.push({ e, t: 2, acc: 0 }); }   // one burn on a foe at a time
     if (wg.flintStagger && FLINT.includes(id)) e.stun = Math.max(e.stun || 0, 0.8);
     if (e.hp <= 0 && !e.dead) { killEnemy(e, id === 'glass'); return; }
     if (wg.hurtSeen) hurtLine(e);
@@ -497,10 +511,17 @@ const GEAR201 = (function () {
       // copper strikes no spark: in the magazines its shot is not the Watch's forbidden shot (js/rift100.js)
       let typed = null; const live = w && w.noSpark && typeof WEAPONS !== 'undefined' ? WEAPONS[id] : null;
       if (live && /^p100_halls$/.test(String(G.mapId || ''))) { typed = live.type; live.type = 'copper'; }
-      const before = new Map(); for (const e of G.ents) if (e.kind === 'enemy' && !e.dead) before.set(e, e.hp);
+      const before = new Map(); for (const e of G.ents) if (e.kind === 'enemy' && !e.dead) before.set(e, [e.hp, e.state]);
+      const cw = typeof currentWeapon === 'function' ? currentWeapon() : null;
       let r;
       try { r = _a.apply(this, arguments); } finally { st.noiseK = 1; if (sure && p.attrs) p.attrs.Agility = agi; if (typed != null) live.type = typed; }
-      try { for (const [e, h] of before) if (e.hp < h) { afterHit(e, h - e.hp, id, w); break; } } catch (e) { warnOnce('hit', e); }
+      try {
+        for (const [e, was] of before) if (e.hp < was[0]) {
+          // what the game's own blow from behind made of it (Phase 200), read as the foe stood before the blow woke it
+          let bm = 1; if (typeof behindMult === 'function' && cw) { const now = e.state; e.state = was[1]; try { bm = Number(behindMult(e, cw)) || 1; } finally { e.state = now; } }
+          afterHit(e, was[0] - e.hp, id, w, bm); break;
+        }
+      } catch (e) { warnOnce('hit', e); }
       return r;
     }; }
     // Songs: the mufflers, the Reed's ward, the Cradle-Bell, the Powder-Grey Hood
@@ -544,15 +565,17 @@ const GEAR201 = (function () {
     if (typeof enemyUpdate === 'function') { const _e = enemyUpdate; enemyUpdate = function (e, dt) {
       const wg = wornG(), deaf = st.deafT > 0;
       if (!wg.any && !deaf) return _e.apply(this, arguments);
-      try {
-        if (e && !e.dead && e.state === 'idle' && e.def) {
-          if (wg.mothBlind && e.def.moth) return undefined;
-          if (wg.shadeSight && inShade()) { const c = Engine.cam, dd = Math.hypot(c.x - e.x, c.y - e.y); if (dd > 4 && dd > 1.5 + (Number(G.noise) || 0) * 1.4) return undefined; }
-        }
-      } catch (er) { warnOnce('unseen', er); }
+      // how far a foe at rest sees: nothing for a Hush-moth under the Moth-Wing Hood (it still hears); four sevenths (a yard
+      // less of its five) under a roof or by night in the black coats. Asked through the weather's own sight measure, for
+      // this one foe's step, so the foe still wanders, still hears and still runs its stun down.
+      let k = 1;
+      try { if (e && !e.dead && e.def && (e.state === 'idle' || e.state === 'investigate')) { if (wg.mothBlind && e.def.moth) k = 0; else if (wg.shadeSight && inShade()) k = 4 / 7; } } catch (er) { warnOnce('unseen', er); }
+      const fx0 = typeof UPG !== 'undefined' ? UPG.weatherFx : undefined, dimmed = k < 1 && typeof UPG !== 'undefined';
+      if (dimmed) UPG.weatherFx = Object.assign({ sight: 1, hear: 1 }, fx0 || {}, { sight: (fx0 && Number.isFinite(fx0.sight) ? fx0.sight : 1) * k });
       const was = inEnemy, lock0 = G.glassLock, n0 = deaf ? G.noise : null; inEnemy = e; if (deaf) G.noise = 0;
       try { return _e.apply(this, arguments); }
       finally {
+        if (dimmed) UPG.weatherFx = fx0;
         inEnemy = was; if (deaf) G.noise = Math.min(10, n0 + (Number(G.noise) || 0));
         if (wg.pressProof && G.glassLock > (Number(lock0) || 0)) { G.glassLock = Number(lock0) || 0; if (st.pressT <= 0) { st.pressT = 4; try { msg(TX.pressOff, 'good', 2500); } catch (er) { /* */ } } }
       }
@@ -588,6 +611,8 @@ const GEAR201 = (function () {
       return wg.fireHalf || heldG('glassfire') ? 0.5 : 1;
     } catch (e) { return 1; }
   }
+  // how much of a blast reaches you: the Amalgam's burst at Redoubt Zero (js/redoubt114.js), and any blow named for one
+  const blastMul = () => { try { return worn('blastHalf') ? 0.5 : 1; } catch (e) { return 1; } };
   const fallMul = () => { try { return worn('fallHalf') ? 0.5 : 1; } catch (e) { return 1; } };
   const deaf = () => st.deafT > 0;
   const lockBonus = () => { try { return worn('lock') ? 15 : 0; } catch (e) { return 0; } };
@@ -601,7 +626,7 @@ const GEAR201 = (function () {
     if (st.deafT > 0) st.deafT -= dt; if (st.fireOffT > 0) st.fireOffT -= dt; if (st.pressT > 0) st.pressT -= dt; if (st.ringT > 0) st.ringT -= dt;
     // what a spark or a bill's cut goes on doing for a moment
     if (st.burning.length) for (let i = st.burning.length - 1; i >= 0; i--) {
-      const b = st.burning[i]; b.t -= dt; b.acc += dt * 1.5;
+      const b = st.burning[i]; b.t -= dt; b.acc += dt;
       if (!b.e.dead && b.acc >= 1) { const n = Math.floor(b.acc); b.acc -= n; b.e.hp -= n; stats.bonus += n; if (b.e.hp <= 0) killEnemy(b.e, false); }
       if (b.t <= 0 || b.e.dead) st.burning.splice(i, 1);
     }
@@ -628,6 +653,7 @@ const GEAR201 = (function () {
     for (const k in KEEPERS) {
       const K = KEEPERS[k];
       if (fnum(K.flag) >= 1 || !(fnum(K.done) > 0) || !K.maps.includes(G.mapId)) { st.wait[k] = 0; continue; }
+      const at = K.where(); if (!at || Math.hypot(at[0] - c.x, at[1] - c.y) > K.near) { st.wait[k] = 0; continue; }
       st.wait[k] = (st.wait[k] || 0) + 0.5; if (st.wait[k] >= 3) give(k);
     }
   }
@@ -664,7 +690,7 @@ const GEAR201 = (function () {
   }
 
   if (typeof window !== 'undefined') { try { wire(); } catch (e) { warnOnce('wire', e); } }
-  return { TX, TEXTS, P, SHAPE, WEAPON_DEFS, ARMOR_DEFS, ART, LOOK, SRC, PROPOSED, KEEPERS, CALLINGS, OLD, OLD_NAMES, grid, pairFor, stats, st, fireMul, fallMul, deaf, lockBonus, give, tick, defs, wornG };
+  return { TX, TEXTS, P, SHAPE, WEAPON_DEFS, ARMOR_DEFS, ART, LOOK, SRC, PROPOSED, KEEPERS, CALLINGS, OLD, OLD_NAMES, grid, pairFor, stats, st, fireMul, fallMul, blastMul, deaf, lockBonus, give, roadAt, tick, defs, wornG };
 })();
 if (typeof window !== 'undefined') window.GEAR201 = GEAR201;
 if (typeof module !== 'undefined' && module.exports) module.exports = GEAR201;
