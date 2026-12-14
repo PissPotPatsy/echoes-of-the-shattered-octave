@@ -76,6 +76,7 @@ const RUN = () => {
     return log.join(' ');
   };
   stage('oakhaven', { x: 23.5, y: 6.5, dir: Math.PI / 2 }); out.oakhaven = walk(1500);
+  G.tod = 0.8; out.oakhaven += ' dusk ' + walk(400);   // (the day over: they fly off and are gone)
   stage('underhedge'); out.underhedge = walk(1500);
   stage('whispergrove'); out.whispergrove = walk(1500);
   // the carrion crows: a body on the clearing (a fallen proctor, its fall already over), the crows come, then are scattered
