@@ -26,9 +26,9 @@ Turn it on first: **Options → Graphics & access → Combat → New**. Everythi
 2. **Their swing (one minute).** Let a Legionnaire (the quarry) come to you and watch it draw back. Can you see the blow coming every time, the first one too? Step back as it winds. Does "swings wide" feel earned, and is the opening after it long enough to use?
 3. **The guard (one minute).** Block late: you take half and are shoved. Block early (as it starts forward): the blow is turned and it staggers. Is the stagger long enough for one clean blow in return? On the phone: is holding Block too easy? (It still re-arms by itself; that is next on the list.)
 4. **Weight (one minute).** Hit a hound with something heavy and watch it go back. Take a blow from the Legionnaire with your guard down: are you shoved too far, not enough? Does the short hold on a landed blow read as weight or as a hitch? Try it on the phone especially.
-5. **From behind (one minute).** Come up quietly behind a foe that has not noticed you (the Narrow low, its back to you) and strike: three times the blow, four with the knife. Does the message say enough?
+5. **From behind (one minute, either setting).** Walk (do not run) up behind a foe that has not noticed you and strike: three times the blow, four with the knife. Before this build it would have turned on you at five steps whichever way it faced. Is it too easy now? Try a hound: it should still hear you first.
 
-Then, with **Reduce motion** on: the view should not jolt, and the hold should be barely there.
+Then, with **Reduce motion** on: the view should not jolt and nothing should hold.
 
 Notes:
 
