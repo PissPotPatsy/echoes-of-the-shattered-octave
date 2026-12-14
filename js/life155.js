@@ -337,6 +337,9 @@ const LIFE155 = (function () {
         try { if (liveMap) for (const list of live.values()) for (const e of list) { const i = liveMap.entities.indexOf(e); if (i >= 0) liveMap.entities.splice(i, 1); } } catch (e) { warnOnce('leave', e); }
         live.clear(); liveMap = null;
         const r = _l.apply(this, arguments);
+        // (Phase 202) the ten-a-second count starts afresh with the place: it used to run on from whatever the page had
+        // done before, so two pages arriving at the same moment showed a traveller up to a tenth of a second apart
+        acc = 0;
         try { paint(); sync(true); } catch (e) { warnOnce('load', e); }
         return r;
       };
