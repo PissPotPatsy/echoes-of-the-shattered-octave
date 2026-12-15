@@ -9,12 +9,15 @@
 //   swing=40             swing every this many steps (0: never), from step swingFrom=30;  dirs=chop down,slash right
 //   block=0              raise the guard this many steps before each foe's blow is due (0: never)
 //   back=0               step back out of reach at this step (0: never)      tod=0.45  hp=400  seed=77
+//   eval=EXPR            evaluate EXPR in the page after the last frame and print it (for probing a film)
+//   dump=1               print the foe's entities (the foe, its death ghost, its body) every frame
+//   moves=on|off         the Legionnaire's full set of moves (js/moves203.js); kill=N  the foe's health set to 1 at step N
 // Before the first frame the live preset and R3D.active() are read and printed; anything but cinematic + 3d exits 2.
 'use strict';
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright');
 const fs = require('fs'), path = require('path');
 const out = process.argv[2]; if (!out) { console.error('usage: node tools/dev/fightfilm.js <outdir> [key=value ...]'); process.exit(2); }
-const A = { foe: 'legionnaire', calling: '2', weapon: 'sword', combat: 'old', map: 'clearing', x: '16.5', y: '9.0', dir: '-90', gap: '1.6', steps: '300', every: '3', swing: '40', swingFrom: '30', dirs: 'chop down,slash right', block: '0', back: '0', tod: '0.45', hp: '400', seed: '77' };
+const A = { foe: 'legionnaire', calling: '2', weapon: 'sword', combat: 'old', map: 'clearing', x: '16.5', y: '9.0', dir: '-90', gap: '1.6', steps: '300', every: '3', swing: '40', swingFrom: '30', dirs: 'chop down,slash right', block: '0', back: '0', tod: '0.45', hp: '400', seed: '77', moves: 'on', kill: '0', stun: '0' };
 for (const kv of process.argv.slice(3)) { const i = kv.indexOf('='); if (i > 0) A[kv.slice(0, i)] = kv.slice(i + 1); }
 A.every = String(Math.max(1, +A.every | 0)); A.steps = String(Math.max(+A.every, +A.steps | 0));
 (async () => {
@@ -40,25 +43,32 @@ A.every = String(Math.max(1, +A.every | 0)); A.steps = String(Math.max(+A.every,
     const p = G.player; p.hpMax = p.hp = +A.hp; p.fat = p.fatMax;
     if (!p.weapons.includes(A.weapon)) p.weapons.push(A.weapon); p.weapon = p.weapons.indexOf(A.weapon); const w = currentWeapon(); if (w.ammo) p[w.ammo] = 30;
     if (typeof STRIKE200 !== 'undefined') STRIKE200.setOn(A.combat === 'new');
+    if (typeof MOVES203 !== 'undefined') { GFX.moves203 = A.moves !== 'off'; MOVES203.clear(); }
     const e = hydrate({ kind: 'enemy', type: A.foe, x: +A.x + Math.cos(dir) * +A.gap, y: +A.y + Math.sin(dir) * +A.gap }); e.state = 'chase'; e.alertT = 99; e._tgSeen = true; G.ents.push(e); window.__e = e;
     window.__trace = []; window.__i = 0;
     window.__run = (n) => { const dirs = A.dirs.split(','); for (let k = 0; k < n; k++) { const i = window.__i++; __seed(+A.seed * 1000 + i);
         if (+A.swing && i >= +A.swingFrom && (i - +A.swingFrom) % +A.swing === 0) attack(dirs[(((i - +A.swingFrom) / +A.swing) | 0) % dirs.length]);
         if (+A.block && e.state === 'chase' && e.cool > 0 && e.cool <= +A.block / 60 && !UPG.blocking && Math.hypot(e.x - Engine.cam.x, e.y - Engine.cam.y) <= e.def.reach) triggerBlock();
+        if (+A.kill && i === +A.kill) e.hp = 1;
+        if (+A.stun && i === +A.stun) e.stun = 1.6;
         if (+A.back && i === +A.back) { Engine.cam.x -= Math.cos(dir) * 1.6; Engine.cam.y -= Math.sin(dir) * 1.6; }
         update(1 / 60); CLEAN();
         window.__trace.push([i, +Engine.cam.x.toFixed(3), +Engine.cam.y.toFixed(3), p.hp, +(+p.fat).toFixed(2), e.hp, e.dead ? 1 : 0, e.state, +e.x.toFixed(3), +e.y.toFixed(3), +(+e.cool).toFixed(3), +(e.stun || 0).toFixed(3), +(G.attack.t > 0 ? 1 - G.attack.t / G.attack.dur : 0).toFixed(2)]); }
       render(); };
     __run(0);
-    return { preset: PRESETS.current(), r3d: !!(R3D.active && R3D.active()), combat: typeof STRIKE200 !== 'undefined' && STRIKE200.S.on ? 'new' : 'old' };
+    // the switch under test (moves=off) is read as Cinematic's own value for the preset check, and logged beside it
+    const m203 = GFX.moves203; if (typeof MOVES203 !== 'undefined') GFX.moves203 = true; const preset = PRESETS.current(); GFX.moves203 = m203;
+    return { moves: m203 ? 'on' : 'off', preset, r3d: !!(R3D.active && R3D.active()), combat: typeof STRIKE200 !== 'undefined' && STRIKE200.S.on ? 'new' : 'old' };
   }, A);
   console.log('live', JSON.stringify(live), JSON.stringify(A));
   if (live.preset !== 'cinematic' || !live.r3d) { console.error('NOT cinematic + 3d'); await browser.close(); process.exit(2); }
-  let n = 0;
+  let n = 0; const __i0 = (i) => i + +A.every;
   for (let i = 0; i < +A.steps; i += +A.every) {
     await page.evaluate((k) => __run(k), +A.every); await page.waitForTimeout(120);
+    if (+A.dump) console.log('dump', __i0(i), await page.evaluate(() => JSON.stringify(G.ents.filter((g) => g.sprite === __e.sprite).map((g) => [g.kind, g.dead ? 'dead' : '', g.dying ? 'dying' : '', g.corpse ? 'corpse' : '', g.m203die ? 'm' : '', +(g.dieT || 0).toFixed(2), g.dieDur, g.dieStyle, +(g.facing || 0).toFixed(2), g.hidden ? 'hid' : '', g.deathStage]))));
     await page.screenshot({ path: path.join(out, 'f' + String(n++).padStart(4, '0') + '.png'), clip: { x: 0, y: 0, width: 1280, height: 600 } });
   }
+  if (A.eval) console.log('eval', await page.evaluate((x) => { try { return JSON.stringify((0, eval)(x)); } catch (err) { return 'ERR ' + err.message; } }, A.eval));
   const trace = await page.evaluate(() => window.__trace);
   fs.writeFileSync(path.join(out, 'trace.json'), JSON.stringify({ args: A, live, cols: ['step', 'x', 'y', 'hp', 'fatigue', 'foeHp', 'foeDead', 'foeState', 'foeX', 'foeY', 'foeCool', 'foeStun', 'swing'], rows: trace }) + '\n');
   const last = trace[trace.length - 1]; console.log('frames', n, 'end: hp', last[3], 'foe', last[5], last[6] ? 'dead' : last[7], errs.length ? 'ERRORS ' + JSON.stringify(errs.slice(0, 3)) : '');

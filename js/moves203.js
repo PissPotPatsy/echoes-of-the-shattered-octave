@@ -1,0 +1,321 @@
+// ============================================================
+//  moves203 — Phase 203 (the polish run, 15 Dec 2026): a full set of moves for a figure, the Carillon Legionnaire
+//  first.
+//
+//  The owner, 15 Dec: "why don't we keep the 2D sprites just create a full set of animations for each character. a
+//  whole set of animations for each attack pattern", then "yes please replace the 3D figures and lets try this right
+//  now". (It replaces the 3D figures of 14 Dec.)
+//
+//  How. The Phase 20 bestiary (js/bestiary20b.js) already rigs the Legionnaire: its painting cut into a body stack,
+//  two legs, a hanging left arm, a right hand and the halberd, turned to any of the five views. Until now it was only
+//  ever posed five ways (idle, two walk steps, wind-up, strike). Here the same rig is posed by continuous numbers
+//  (where each hand is, which way the halberd points, how far the body leans, sways and sinks, how the bell tilts)
+//  and every move is a short list of key poses between which the numbers are eased. A frame is drawn by the rig the
+//  first time it is needed and kept; at most a few new frames are drawn in any one animation tick, and until a frame
+//  exists the nearest one already drawn stands in. Every frame is the Legionnaire's own painting.
+//
+//  The moves (from Book One, quoted in the record; every choice of pose and timing is [PROPOSED]):
+//    idle       the bell tilted a little to the sky, listening (B1/02:68), the halberd upright
+//    alert      the bell tilting down toward you (B1/05:146)
+//    ready      in a fight and standing: halberd two-handed, slanted at you, the bell down
+//    walk       a slow, heavy walk; it never runs (B1/10:262)
+//    the halberd   wind-up (raised back over the shoulder), the chop, the follow-through, the recovery
+//    the seize     wind-up (the left gauntlet raised slowly, B1/05:158), the reach and grab, the recovery
+//    flinch     away from the blow: back, or to the side it came from
+//    stagger    a slow drunken sway, the bell lolling, the halberd's head dipping
+//    death      it folds at the knees and goes down slowly, "the way a tent comes down when the pole is pulled"
+//               (B1/05:178), then lies
+//  Which blow a Legionnaire throws changes nothing in the rules: every blow is the game's one blow. Every third is
+//  shown as the seize [PROPOSED], the rest as the halberd.
+//
+//  Rules kept: presentation only (nothing here touches health, timing of blows, positions or saves); no Math.random;
+//  pose time follows the animation clock as every picture does. Reduce motion: the idle and the stagger keep still.
+//  The switch is an art flag (GFX.moves203, on in every preset; GFX.plain() turns it off for pixel-exact tests), and
+//  an Options row, "Figures: Full moves / As before".
+// ============================================================
+'use strict';
+
+const MOVES203 = (() => {
+  const FLAG = 'moves203';
+  try {
+    if (GFX[FLAG] === undefined) GFX[FLAG] = true;
+    if (Array.isArray(GFX.FX) && !GFX.FX.includes(FLAG)) GFX.FX.push(FLAG);
+    if (!Array.isArray(GFX.ART)) GFX.ART = [];
+    if (!GFX.ART.includes(FLAG)) GFX.ART.push(FLAG);
+  } catch (e) { /* no GFX yet */ }
+  const warned = {}, warnOnce = (k, e) => { if (!warned[k]) { warned[k] = true; try { console.warn('moves203: ' + k, e); } catch (_) { /* none */ } } };
+  const reduced = () => { try { return !!GFX.reduceMotion; } catch (e) { return false; } };
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const ease = (t) => t * t * (3 - 2 * t);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // ---------------------------------------------------------------- poses
+  // The game's Legionnaire is its painting, cut along a skeleton and moved by it (js/paintfolk76.js on the skeleton of
+  // js/pixelfolk75.js). A pose here is that skeleton's own numbers, in its units (x to the figure's left, y forward,
+  // z up; the hip about 72 above the ground):
+  //   base 'stand' or 'walk' (and bph, its phase)   lean, fwd, sway, twC (chest turn), twP (hip turn), headPitch, headYaw
+  //   legL, legR { a: thigh forward, k: knee bend, f: foot }    armL { to: [x, y, z], pole } (the left hand held out)
+  //   wpn { M: a point on the haft, d: its direction, both: the left hand on it too }   (the right hand holds the haft)
+  const N3 = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+  const W = (M, d, both) => ({ M, d: N3(d), both });
+  const REST = W([-23, 6, 72], [0.02, 0.03, 1], 0);
+  const STANCE = { legL: { a: 0.16, k: 0.18, f: 0 }, legR: { a: -0.12, k: 0.1, f: 0 } };
+  const READY = Object.assign({ wpn: W([-6, 16, 88], [0.12, 0.8, 0.58], 1), twC: 0.22, lean: 0.06, headPitch: 0.14 }, STANCE);
+  const RAISED = { wpn: W([-10, -6, 118], [-0.2, -0.75, 0.66], 1), twC: 0.55, twP: 0.12, lean: -0.12, headPitch: -0.05, legL: { a: 0.2, k: 0.15, f: 0 }, legR: { a: -0.3, k: 0.12, f: 0 } };
+  const CHOP = { wpn: W([2, 28, 82], [0.36, 0.9, -0.25], 1), twC: -0.85, twP: -0.15, lean: 0.34, fwd: 7, headPitch: 0.3, legL: { a: 0.62, k: 0.7, f: 0 }, legR: { a: -0.42, k: 0.12, f: -0.25 } };
+  const THROUGH = { wpn: W([4, 26, 60], [0.32, 0.64, -0.7], 1), twC: -0.72, twP: -0.15, lean: 0.44, fwd: 9, headPitch: 0.4, legL: { a: 0.72, k: 0.9, f: 0 }, legR: { a: -0.46, k: 0.16, f: -0.25 } };
+  const SEIZE_UP = { wpn: W([-24, -4, 76], [0, -0.25, 1], 0), armL: { to: [12, 8, 130], pole: [0.8, -0.2, -0.5] }, twC: -0.25, lean: -0.06, headPitch: 0.12, legL: { a: 0.08, k: 0.12, f: 0 }, legR: { a: -0.2, k: 0.12, f: 0 } };
+  const SEIZE_GO = { wpn: W([-24, 2, 74], [0, -0.1, 1], 0), armL: { to: [6, 46, 104], pole: [0.8, -0.3, -0.4] }, twC: 0.5, lean: 0.32, fwd: 8, headPitch: 0.25, legL: { a: 0.58, k: 0.6, f: 0 }, legR: { a: -0.38, k: 0.1, f: -0.2 } };
+  const SEIZE_HOLD = Object.assign({}, SEIZE_GO, { armL: { to: [6, 40, 100], pole: [0.8, -0.3, -0.4] }, lean: 0.28, fwd: 7 });
+  const HURT_ARMS = { armL: { to: [20, -4, 92], pole: [0.8, -0.4, -0.3] } };
+  const S = (o) => Object.assign({ base: 'stand' }, o);
+  const R = (o) => S(Object.assign({}, READY, o));
+
+  // Each move: frames (how many pictures), loop or not, and keys [t 0..1, pose].
+  const MOVES = {
+    alert: { n: 3, keys: [[0, S({ wpn: REST })], [1, R({})]] },
+    ready: { n: 4, loop: true, keys: [[0, R({ bph: 0 })], [0.5, R({ bph: 0.5, headPitch: 0.18, lean: 0.08 })], [1, R({ bph: 1 })]] },
+    walk: { n: 8, loop: true, keys: [[0, { base: 'walk', bph: 0, wpn: READY.wpn, twC: 0.2, headPitch: 0.1 }], [1, { base: 'walk', bph: 1, wpn: READY.wpn, twC: 0.2, headPitch: 0.1 }]] },
+    windHalberd: { n: 5, keys: [[0, R({})], [0.55, S(Object.assign({}, RAISED, { lean: -0.06, twC: 0.4 }))], [1, S(RAISED)]] },
+    strikeHalberd: { n: 7, keys: [[0, S(RAISED)], [0.18, S(CHOP)], [0.4, S(THROUGH)], [0.62, S(THROUGH)], [1, R({})]] },
+    windSeize: { n: 5, keys: [[0, R({})], [1, S(SEIZE_UP)]] },
+    strikeSeize: { n: 6, keys: [[0, S(SEIZE_UP)], [0.22, S(SEIZE_GO)], [0.55, S(SEIZE_HOLD)], [1, R({})]] },
+    flinchBack: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-24, -2, 74], [0, -0.45, 1], 0), lean: -0.24, fwd: -5, headPitch: -0.4, twC: 0.15, legL: { a: 0.22, k: 0.4, f: 0 }, legR: { a: -0.1, k: 0.3, f: 0 } }, HURT_ARMS))], [1, R({})]] },
+    flinchL: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-24, 4, 74], [-0.3, 0.1, 1], 0), sway: -6, twC: 0.4, lean: -0.1, headYaw: 0.35, headPitch: -0.25, legL: { a: 0.1, k: 0.35, f: 0 }, legR: { a: -0.1, k: 0.12, f: 0 } }, HURT_ARMS))], [1, R({})]] },
+    flinchR: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-24, 4, 74], [0.3, 0.1, 1], 0), sway: 6, twC: -0.4, lean: -0.1, headYaw: -0.35, headPitch: -0.25, legL: { a: 0.1, k: 0.12, f: 0 }, legR: { a: -0.1, k: 0.35, f: 0 } }, HURT_ARMS))], [1, R({})]] },
+    stagger: { n: 8, loop: true, keys: [
+      [0, S({ wpn: W([-20, 14, 52], [0.15, 0.6, 0.8], 0), lean: -0.14, sway: -4, twC: 0.22, headPitch: 0.3, headYaw: 0.25, legL: { a: 0.2, k: 0.4, f: 0 }, legR: { a: -0.05, k: 0.3, f: 0 } })],
+      [0.5, S({ wpn: W([-18, 18, 48], [0.2, 0.7, 0.68], 0), lean: -0.02, sway: 4, twC: -0.2, headPitch: 0.42, headYaw: -0.3, legL: { a: 0.05, k: 0.3, f: 0 }, legR: { a: -0.15, k: 0.45, f: 0 } })],
+      [1, S({ wpn: W([-20, 14, 52], [0.15, 0.6, 0.8], 0), lean: -0.14, sway: -4, twC: 0.22, headPitch: 0.3, headYaw: 0.25, legL: { a: 0.2, k: 0.4, f: 0 }, legR: { a: -0.05, k: 0.3, f: 0 } })]] },
+    death: { n: 8, keys: [
+      [0, S(Object.assign({ wpn: W([-24, -2, 74], [0, -0.45, 1], 0), lean: -0.2, fwd: -4, headPitch: -0.35 }, HURT_ARMS))],
+      [0.3, S({ wpn: W([-22, 14, 52], [0.1, 0.4, 0.9], 0), lean: 0.08, headPitch: 0.3, legL: { a: 0.55, k: 1.05, f: 0 }, legR: { a: 0.45, k: 1.0, f: 0 } })],
+      [0.7, S({ wpn: W([-22, 24, 32], [0.1, 0.35, 0.93], 0), lean: 0.42, fwd: 3, headPitch: 0.55, legL: { a: 0.95, k: 1.75, f: 0 }, legR: { a: 0.85, k: 1.7, f: 0 } })],
+      [1, S({ wpn: W([-26, 30, 16], [0.2, 0.8, 0.56], 0), lean: 0.62, fwd: 5, headPitch: 0.65, legL: { a: 1.1, k: 2.05, f: 0 }, legR: { a: 1.0, k: 2.0, f: 0 } })]] },
+  };
+  const SEIZE_EVERY = 3;   // [PROPOSED] every third blow is shown as the seize
+
+  const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw'];
+  const mixV = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
+  const mixO = (a, b, u) => { const o = {}; for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) o[k] = lerp((a || {})[k] || 0, (b || {})[k] || 0, u); return o; };
+  function poseAt(mv, t) {
+    const k = mv.keys; t = clamp(t, 0, 1);
+    let i = 0; while (i < k.length - 2 && t > k[i + 1][0]) i++;
+    const a = k[i], b = k[i + 1], u = ease(clamp((t - a[0]) / Math.max(1e-6, b[0] - a[0]), 0, 1)), A = a[1], B = b[1];
+    const o = { base: u < 0.5 ? A.base : B.base };
+    for (const key of NUM) o[key] = lerp(A[key] || 0, B[key] || 0, u);
+    for (const key of ['legL', 'legR']) if (A[key] || B[key]) o[key] = mixO(A[key] || { a: 0, k: 0.04, f: 0 }, B[key] || { a: 0, k: 0.04, f: 0 }, u);
+    const wa = A.wpn || REST, wb = B.wpn || REST;
+    o.wpn = { M: mixV(wa.M, wb.M, u), d: N3(mixV(wa.d, wb.d, u)), both: lerp(wa.both, wb.both, u) };
+    if (A.armL && B.armL) o.armL = { to: mixV(A.armL.to, B.armL.to, u), pole: N3(mixV(A.armL.pole, B.armL.pole, u)) };
+    else if (A.armL || B.armL) { const h = A.armL || B.armL, w = A.armL ? 1 - u : u; if (w > 0.35) o.armL = h; }
+    return o;
+  }
+
+  // ---------------------------------------------------------------- the painting, posed by numbers
+  const ID = 'legionnaire';
+  function poseFn(q) {
+    return (animate, phase, opt) => {
+      const P = animate(q.base === 'walk' ? 'walk' : 'idle', q.base === 'walk' ? ((q.bph % 1) + 1) % 1 : 0, opt);
+      if (q.base !== 'walk') { P.breath = 0.8 * Math.sin(2 * Math.PI * (q.bph || 0)); P.sway = 0; P.headYaw = 0; P.shrug = 0; P.blink = false; }
+      for (const key of NUM) if (key !== 'bph' && (q[key] || key in q && q.base !== 'walk')) P[key] = q[key];
+      if (q.base === 'walk') { P.twC = (P.twC || 0) + (q.twC || 0); P.headPitch = q.headPitch || 0; }
+      for (const key of ['legL', 'legR']) if (q[key] && q.base !== 'walk') P[key] = Object.assign({ b: 0.07 }, q[key]);
+      if (q.armL) P.armL = { to: q.armL.to, pole: q.armL.pole };
+      P.wpn = q.wpn;
+      return P;
+    };
+  }
+  const usable = () => { try { return typeof PAINTFOLK !== 'undefined' && typeof PIXELFOLK !== 'undefined' && PIXELFOLK.POSED && GFX.paintfolk !== false && PAINTFOLK.riggable(ID); } catch (e) { return false; } };
+  const on = () => { try { return !!GFX[FLAG] && usable(); } catch (e) { return false; } };
+  // ---------------------------------------------------------------- frames
+  // A frame is painted the first time it is needed and kept (least recently used dropped past the cap). At most a few
+  // new frames are painted in any one animation tick; until one exists, the nearest of the same move already painted
+  // stands in, or the game's own picture.
+  const CAP = 32 * 1024 * 1024;
+  const frames = new Map();   // 'move|i|octant' -> { sprite, used }
+  let bytes = 0, stamp = 0, budget = 0;
+  const stats = { drawn: 0, stoodIn: 0, ms: 0 };
+  const frameKey = (m, i, o) => m + '|' + i + '|' + o;
+  function drawFrame(m, i, o) {
+    const mv = MOVES[m], t = mv.n <= 1 ? 0 : i / (mv.loop ? mv.n : mv.n - 1), name = '~m203.' + m + '.' + i;
+    PIXELFOLK.POSED.set(name, poseFn(poseAt(mv, t)));
+    const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
+    const s = PAINTFOLK.render(ID, name, 0, o * Math.PI / 4);
+    if (t0) stats.ms += performance.now() - t0;
+    stats.drawn++;
+    return s;
+  }
+  // toppling: the death's last frame from this side tipped back about its feet, a third and two thirds of the way down
+  const TIPS = 2;
+  function tipFrame(o, j) {
+    const base = getFrame('death', MOVES.death.n - 1, o, true); if (!base) return null;
+    const w = base.w, h = base.h, src = base.data, a = -(j / (TIPS + 1)) * Math.PI / 2, ca = Math.cos(a), sa = Math.sin(a);
+    const px = (base.cx != null ? base.cx : 0.5) * w, py = h - 1, Wd = 2 * h, data = new Uint32Array(Wd * h), qx = Wd / 2;
+    for (let y = 0; y < h; y++) for (let x = 0; x < Wd; x++) {
+      const dx = x - qx, dy = y - py, sx = Math.round(px + dx * ca + dy * sa), sy = Math.round(py - dx * sa + dy * ca);
+      if (sx >= 0 && sx < w && sy >= 0 && sy < h) { const p = src[sy * w + sx]; if ((p >>> 24) > 100) data[y * Wd + x] = p; }
+    }
+    return { w: Wd, h, data, hs: base.hs, cx: 0.5, dy: base.dy || 0, paintfolk: true };
+  }
+  // a lying body: the death's last frame seen from the side, laid on its back along the ground
+  function lyingFrame() {
+    const base = getFrame('death', MOVES.death.n - 1, 2, true); if (!base) return null;
+    const w = base.w, h = base.h, src = base.data;
+    let x0 = w, x1 = -1, y0 = h, y1 = -1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if ((src[y * w + x] >>> 24) > 100) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) return null;
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1, Wd = Math.max(bh + 16, 80), Hh = Math.max(bw + 8, 40), data = new Uint32Array(Wd * Hh);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const p = src[y * w + x]; if ((p >>> 24) <= 100) continue;
+      const nx = (y - y0) + 8, ny = Hh - 1 - (x - x0) - 4;   // feet to the right, the bell to the left, on its back
+      if (nx >= 0 && nx < Wd && ny >= 0 && ny < Hh) data[ny * Wd + nx] = p;
+    }
+    return { w: Wd, h: Hh, data, hs: Hh / h * (base.hs || 1), cx: 0.5, dy: 0, paintfolk: true };
+  }
+  function getFrame(m, i, o, force) {
+    const key = frameKey(m, i, o), hit = frames.get(key);
+    if (hit) { hit.used = ++stamp; return hit.sprite; }
+    if (!force && budget <= 0) return null;
+    budget--;
+    let s = null;
+    try { s = m === 'lying' ? lyingFrame() : m === 'tip' ? tipFrame(o, i) : drawFrame(m, i, o); } catch (e) { warnOnce('draw ' + m, e); return null; }
+    if (!s) return null;
+    const b = s.data.byteLength;
+    while (bytes + b > CAP && frames.size) { let ok = null, ov = null; for (const [k, en] of frames) if (!ov || en.used < ov.used) { ok = k; ov = en; } bytes -= ov.sprite.data.byteLength; frames.delete(ok); }
+    frames.set(key, { sprite: s, used: ++stamp }); bytes += b;
+    return s;
+  }
+  // the frame asked for, or the nearest already painted of the same move and side, or none
+  function frameOrNear(m, i, o) {
+    const s = getFrame(m, i, o); if (s) return s;
+    const n = MOVES[m] ? MOVES[m].n : 1;
+    for (let d = 1; d < n; d++) for (const j of [i - d, i + d]) { if (j < 0 || j >= n) continue; const h = frames.get(frameKey(m, j, o)); if (h) { stats.stoodIn++; return h.sprite; } }
+    return null;
+  }
+  // the side a figure is seen from, as the painted figures count it (js/pixelfolk75.js PIXELFOLK.choose): 0 its face
+  const octantOf = (e, cam) => {
+    const heading = Number.isFinite(e.facing) ? e.facing : Math.atan2(cam.y - e.y, cam.x - e.x);
+    const rel = Math.atan2(cam.y - e.y, cam.x - e.x) - heading;
+    return ((Math.round(-rel / (Math.PI / 4)) % 8) + 8) % 8;
+  };
+  // far off, a smaller smoothed copy (as js/paintfolk76.js gives its own figures): a sharp picture shrunk by skipping pixels sparkles
+  const half = (s) => {
+    if (s._half) return s._half; const w = s.w >> 1, h = s.h >> 1, d = new Uint32Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      let r = 0, g = 0, b = 0, n = 0;
+      for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { const p = s.data[(y * 2 + j) * s.w + x * 2 + i]; if (p >>> 24) { r += p & 255; g += (p >>> 8) & 255; b += (p >>> 16) & 255; n++; } }
+      if (n >= 2) d[y * w + x] = ((255 << 24) | (((b / n) | 0) << 16) | (((g / n) | 0) << 8) | ((r / n) | 0)) >>> 0;
+    }
+    return (s._half = { w, h, data: d, hs: s.hs, cx: s.cx, dy: s.dy, paintfolk: true });
+  };
+  const sized = (e, s) => { try { const cam = Engine.cam, r3d = typeof R3D !== 'undefined' && R3D.active && R3D.active(); return r3d && Math.hypot(e.x - cam.x, e.y - cam.y) > 3.6 ? half(s) : s; } catch (err) { return s; } };
+
+  // ---------------------------------------------------------------- what a Legionnaire is doing
+  const ours = (e) => on() && e && e.sprite === 'legionnaire' && (e.kind === 'enemy' || (e.kind === 'deco' && e.m203die));
+  function choose(e, dt) {
+    const d = e.def || {}, M = e._m || (e._m = { mv: 'idle', t: 0, blows: 0, var: 'Halberd', hurt0: 0, ph: 0 });
+    M.t += dt;
+    const set = (mv, keepT) => { if (M.mv !== mv) { M.mv = mv; if (!keepT) M.t = 0; } };
+    // a blow fell (js/anim.js saw the cooldown wind again): the strike, its follow-through and recovery
+    if (e._strike > 0.3 && !(M.strikeT > 0)) { M.blows++; M.var = M.blows % SEIZE_EVERY === 0 ? 'Seize' : 'Halberd'; M.strikeT = 0.62; set('strike' + M.var); M.t = 0; }
+    if (M.strikeT > 0) M.strikeT -= dt;
+    // hit: a flinch, away from the side the blow came from
+    if (e._hurt > 0.28 && M.hurt0 <= 0.28) {
+      const c = Engine.cam, rel = Math.atan2(c.y - e.y, c.x - e.x) - (Number.isFinite(e.facing) ? e.facing : 0), s = Math.sin(rel);
+      M.flinch = Math.abs(s) < 0.45 ? 'flinchBack' : s > 0 ? 'flinchR' : 'flinchL'; M.flinchT = 0.32; set(M.flinch); M.t = 0;
+    }
+    M.hurt0 = e._hurt || 0;
+    if (M.flinchT > 0) M.flinchT -= dt;
+    let mv, prog = null;
+    if (e.stun > 0) mv = 'stagger';
+    else if (M.strikeT > 0) { mv = 'strike' + M.var; prog = 1 - M.strikeT / 0.62; }
+    else if (M.flinchT > 0) { mv = M.flinch; prog = 1 - M.flinchT / 0.32; }
+    else if (e.state === 'chase' && (e.s200 === 'wind' || (d.reach && e.cool != null && e.cool < 0.38 && Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) < d.reach + 0.35 && !(typeof STRIKE200 !== 'undefined' && STRIKE200.S.on)))) {
+      const next = (M.blows + 1) % SEIZE_EVERY === 0 ? 'Seize' : 'Halberd', W = typeof STRIKE200 !== 'undefined' ? STRIKE200.windOf(e) : 0.38;
+      mv = 'wind' + next; prog = clamp(1 - (e.cool || 0) / Math.max(0.05, W), 0, 1);
+    } else if ((e._spd || 0) > 0.25) { mv = e.state === 'chase' ? 'walk' : 'walkIdle'; M.ph = (M.ph || 0) + (e._spd || 0) * dt / 1.15; prog = M.ph % 1; }   // a stride cycle every 1.15 cells, as the painted walk
+    else if (e.state === 'chase') mv = M.mv === 'alert' && M.t < 0.4 ? 'alert' : (M.mv === 'idle' || M.mv === 'walkIdle') ? 'alert' : 'ready';
+    else mv = 'idle';
+    if (mv !== M.mv) { M.mv = mv; M.t = 0; }
+    const m = MOVES[mv];
+    if (!m) return null;   // standing about and walking its rounds: the painted figure's own idle and walk
+    if (prog == null) {
+      const period = mv === 'idle' ? 3.2 : mv === 'ready' ? 1.6 : mv === 'stagger' ? 0.9 : mv === 'alert' ? 0.4 : 1;
+      prog = m.loop ? (M.t / period) % 1 : clamp(M.t / period, 0, 1);
+      if (reduced() && (mv === 'idle' || mv === 'ready' || mv === 'stagger')) prog = 0;
+    }
+    const i = m.loop ? Math.floor(prog * m.n) % m.n : Math.round(prog * (m.n - 1));
+    return { mv, i };
+  }
+
+  // ---------------------------------------------------------------- hooks
+  function wire() {
+    const _ac = animCreature;
+    animCreature = function (e, dt) {
+      const face0 = e && e.facing, ax = e && e._ax, ay = e && e._ay;
+      const r = _ac.apply(this, arguments);
+      try {
+        if (ours(e) && e.kind === 'enemy') {
+          // a foe shoved back by a blow keeps its face to the blow: the game turns a sprite to the way it moves, so every
+          // knock-back showed its back for a moment, and a stagger showed it the whole time (the game does not turn a stunned foe)
+          if (Number.isFinite(face0) && ax != null && (e.state === 'chase' || e.stun > 0)) {
+            const mx = e.x - ax, my = e.y - ay, tx = Math.cos(face0), ty = Math.sin(face0);
+            if (mx * tx + my * ty < 0) e.facing = face0;
+          }
+          budget = Math.max(budget, 2);
+          e._m203 = choose(e, dt || 0);
+          // the frames carry the motion: the procedural bounce and squash step back
+          e.animSkew = 0; e.animLift = 0; e.animSX = 1; e.animSY = 1;
+        } else if (e && e._m203) e._m203 = null;
+      } catch (err) { warnOnce('choose', err); e._m203 = null; }
+      return r;
+    };
+    const _dir = animDirectionalSprite;
+    animDirectionalSprite = function (e) {
+      try {
+        if (e && e.m203die && on()) {
+          const k = clamp((e.dieT || 0) / Math.max(0.01, e.dieDur || 1), 0, 1), o = octantOf(e, Engine.cam);
+          // the death plays over seven tenths of the time, then the body topples (two tipped frames) and lies
+          const K = 0.7, s = e.corpse || k >= 1 ? getFrame('lying', 0, 0, true)
+            : k < K ? frameOrNear('death', Math.round(k / K * (MOVES.death.n - 1)), o)
+            : (getFrame('tip', 1 + Math.min(TIPS - 1, Math.floor((k - K) / (1 - K) * TIPS)), o) || frameOrNear('death', MOVES.death.n - 1, o));
+          if (s) return { sprite: sized(e, s), flip: false };
+        } else if (e && e._m203 && ours(e)) {
+          const s = frameOrNear(e._m203.mv, e._m203.i, octantOf(e, Engine.cam));
+          if (s) return { sprite: sized(e, s), flip: false };
+        }
+      } catch (err) { warnOnce('sprite', err); }
+      return _dir.apply(this, arguments);
+    };
+    const _sd = animSpawnDeath;
+    animSpawnDeath = function (src) {
+      const g = _sd.apply(this, arguments);
+      try { if (g && ours(src)) { g.m203die = true; g.facing = src.facing; g.dieDur = 1.3; g.dieStyle = 'fall'; } } catch (err) { warnOnce('death', err); }
+      return g;
+    };
+    // the corpse keeps lying (js/anim.js animDying stops at its last stage)
+    const _ad = animDying;
+    animDying = function (e, dt) { const r = _ad.apply(this, arguments); if (e && e.m203die) { budget = Math.max(budget, 3); e.animSkew = 0; e.animLift = 0; e.animSX = 1; e.animSY = 1; e.animAlpha = 1; } return r; };
+  }
+
+  // ---------------------------------------------------------------- Options
+  const TX = { row: 'Figures', hint: 'Full moves: the Legionnaire fights in its own full set of moves (the first of the bestiary). As before: five poses', on: 'Full moves', off: 'As before' };
+  function appendRows() {
+    const grid = document.querySelector('#modal-panel .ctl-grid');
+    if (!grid || document.getElementById('m203-figures')) return;
+    const lab = document.createElement('span'); lab.className = 'gfx-label'; lab.textContent = TX.row + ' ';
+    const sm = document.createElement('small'); sm.className = 'muted'; sm.textContent = TX.hint; lab.appendChild(sm);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'dfbtn small'; b.id = 'm203-figures'; b.setAttribute('aria-label', TX.row);
+    const sync = () => { b.textContent = GFX[FLAG] ? TX.on : TX.off; b.setAttribute('aria-pressed', GFX[FLAG] ? 'true' : 'false'); b.classList.toggle('sel', !!GFX[FLAG]); };
+    b.onclick = () => { GFX[FLAG] = !GFX[FLAG]; try { GFX.changed(); } catch (e) { /* none */ } sync(); };
+    sync(); grid.appendChild(lab); grid.appendChild(b);
+  }
+  try {
+    if (typeof renderAccessibilityMenu === 'function') { const _acc = renderAccessibilityMenu; renderAccessibilityMenu = function () { const r = _acc.apply(this, arguments); try { appendRows(); } catch (e) { warnOnce('rows', e); } return r; }; }
+  } catch (e) { warnOnce('options', e); }
+
+  try { if (typeof animCreature === 'function' && typeof animDirectionalSprite === 'function') wire(); } catch (e) { warnOnce('wire', e); }
+  return { MOVES, READY, poseAt, poseFn, octantOf, getFrame, frames, stats, choose, TX, FLAG, SEIZE_EVERY, clear() { frames.clear(); bytes = 0; }, bytes: () => bytes };
+})();
+if (typeof window !== 'undefined') window.MOVES203 = MOVES203;

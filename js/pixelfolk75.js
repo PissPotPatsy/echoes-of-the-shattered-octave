@@ -417,16 +417,19 @@ const PIXELFOLK = (() => {
   }
 
   // ---------------------------------------------------------------- render
+  const POSED = new Map();                                     // (Phase 203) anim name -> (animate, phase, o) => P
   // The pose of a figure at one moment: P (angles), J (joints, the figure's own space), wp (its weapon, if it has one).
   // An id with no figure of its own (js/paintfolk76.js rigs every painted person) is posed as a plain standing body.
   const GENERIC = { body: BODY };
   function pose(id, anim, phase, o) {
     const c = C[id] || GENERIC;
-    const B = o && o.stride ? Object.assign({}, c.body, { stride: o.stride }) : c.body, P = animate(c.attack || c.weapon || anim !== 'attack' ? anim : 'idle', phase, { stride: B.stride });
+    const B = o && o.stride ? Object.assign({}, c.body, { stride: o.stride }) : c.body, X = POSED.get(anim);
+    // (Phase 203) a pose given by number (js/moves203.js): built on the stand or the walk, with its own halberd (P.wpn)
+    const P = X ? X(animate, phase, { stride: B.stride }) : animate(c.attack || c.weapon || anim !== 'attack' ? anim : 'idle', phase, { stride: B.stride });
     if (anim === 'attack' && c.attack) c.attack(P);
     let wp = null;
     if (c.weapon) {
-      wp = c.weapon(P, null); const pole = [-0.75, -0.45, -0.5];
+      wp = P.wpn || c.weapon(P, null); const pole = P.wpnPole || [-0.75, -0.45, -0.5];
       P.armR = { to: add(wp.M, mul(wp.d, wp.both ? 18 : -6)), pole };
       if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, -14)), pole: [0.75, -0.3, -0.6] };
     }
@@ -447,7 +450,7 @@ const PIXELFOLK = (() => {
     if (!C[id]) return null; const n = COUNT[anim] || COUNT.idle, k = ((f % n) + n) % n, o = ((octant % 8) + 8) % 8, key = id + '|' + anim + '|' + k + '|' + o;
     let s = cache.get(key); if (!s) { s = render(id, anim, k / n, o * PI / 4); cache.set(key, s); } return s;
   }
-  return { W, H, COUNT, ids: () => Object.keys(C), has: (id) => !!C[id], canAttack: (id) => !!(C[id] && (C[id].attack || C[id].weapon)), render, frame, cache, pose };
+  return { W, H, COUNT, ids: () => Object.keys(C), has: (id) => !!C[id], canAttack: (id) => !!(C[id] && (C[id].attack || C[id].weapon)), render, frame, cache, pose, POSED };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PIXELFOLK;
 
