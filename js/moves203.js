@@ -67,6 +67,19 @@ const MOVES203 = (() => {
   const SEIZE_UP = { wpn: W([-24, -4, 76], [0, -0.25, 1], 0), armL: { to: [12, 8, 130], pole: [0.8, -0.2, -0.5] }, twC: -0.25, lean: -0.06, headPitch: 0.12, legL: { a: 0.08, k: 0.12, f: 0 }, legR: { a: -0.2, k: 0.12, f: 0 } };
   const SEIZE_GO = { wpn: W([-24, 2, 74], [0, -0.1, 1], 0), armL: { to: [6, 46, 104], pole: [0.8, -0.3, -0.4] }, twC: 0.5, lean: 0.32, fwd: 8, headPitch: 0.25, legL: { a: 0.58, k: 0.6, f: 0 }, legR: { a: -0.38, k: 0.1, f: -0.2 } };
   const SEIZE_HOLD = Object.assign({}, SEIZE_GO, { armL: { to: [6, 40, 100], pole: [0.8, -0.3, -0.4] }, lean: 0.28, fwd: 7 });
+  const SWEEP_BACK = { wpn: W([16, -10, 98], [0.82, -0.5, 0.25], 1), twC: 0.75, twP: 0.2, lean: -0.08, headPitch: 0.1, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.32, k: 0.15, f: 0 } };
+  const SWEEP_MID = { wpn: W([12, 22, 96], [0.7, 0.7, 0.05], 1), twC: 0.3, twP: 0.05, lean: 0.12, fwd: 4, headPitch: 0.15, legL: { a: 0.45, k: 0.45, f: 0 }, legR: { a: -0.38, k: 0.12, f: -0.15 } };
+  const SWEEP_HIT = { wpn: W([-2, 30, 94], [-0.05, 1, 0.02], 1), twC: -0.35, twP: -0.1, lean: 0.22, fwd: 7, headPitch: 0.2, legL: { a: 0.6, k: 0.6, f: 0 }, legR: { a: -0.45, k: 0.12, f: -0.25 } };
+  const SWEEP_OUT = { wpn: W([-26, 14, 90], [-0.92, 0.35, -0.05], 1), twC: -0.95, twP: -0.25, lean: 0.2, fwd: 6, headPitch: 0.15, legL: { a: 0.6, k: 0.6, f: 0 }, legR: { a: -0.45, k: 0.12, f: -0.25 } };
+  const CHOP_UP = { wpn: W([10, -8, 124], [0.45, -0.5, 0.74], 1), twC: 0.6, twP: 0.15, lean: -0.14, headPitch: -0.05, legL: { a: 0.22, k: 0.18, f: 0 }, legR: { a: -0.34, k: 0.14, f: 0 } };
+  const CHOP_MID = { wpn: W([8, 18, 112], [0.4, 0.85, 0.35], 1), twC: 0.2, lean: 0.08, fwd: 3, headPitch: 0.1, legL: { a: 0.42, k: 0.4, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.1 } };
+  const CHOP_HIT = { wpn: W([0, 30, 80], [-0.2, 0.9, -0.38], 1), twC: -0.55, twP: -0.15, lean: 0.36, fwd: 8, headPitch: 0.35, legL: { a: 0.66, k: 0.75, f: 0 }, legR: { a: -0.46, k: 0.14, f: -0.25 } };
+  const CHOP_OUT = { wpn: W([-16, 20, 50], [-0.62, 0.5, -0.6], 1), twC: -0.85, twP: -0.2, lean: 0.44, fwd: 9, headPitch: 0.42, legL: { a: 0.72, k: 0.9, f: 0 }, legR: { a: -0.48, k: 0.16, f: -0.25 } };
+  const THRUST_BACK = { wpn: W([-8, -6, 88], [0.08, 0.96, 0.25], 1), twC: 0.35, lean: -0.06, headPitch: 0.15, legL: { a: 0.2, k: 0.25, f: 0 }, legR: { a: -0.25, k: 0.15, f: 0 } };
+  const THRUST_IN = { wpn: W([-4, 30, 90], [0.05, 0.98, 0.15], 1), twC: 0.05, lean: 0.26, fwd: 7, headPitch: 0.2, legL: { a: 0.5, k: 0.5, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.2 } };
+  const LUNGE_BACK = { wpn: W([-18, -12, 96], [0.04, 1, 0.08], 0), armL: { to: [16, 18, 100], pole: [0.8, -0.3, -0.4] }, twC: 0.45, twP: 0.15, lean: -0.1, headPitch: 0.15, legL: { a: 0.15, k: 0.3, f: 0 }, legR: { a: -0.3, k: 0.25, f: 0 } };
+  const LUNGE_IN = { wpn: W([-8, 40, 94], [0.02, 1, 0.02], 0), armL: { to: [20, -18, 92], pole: [0.8, 0.3, -0.4] }, twC: -0.4, twP: -0.2, lean: 0.4, fwd: 12, headPitch: 0.25, legL: { a: 0.85, k: 0.85, f: 0 }, legR: { a: -0.6, k: 0.1, f: -0.3 } };
+  const SPIN_WIDE = { wpn: W([-34, 8, 94], [-0.98, 0.15, 0.08], 0), armL: { to: [26, 4, 98], pole: [0.8, -0.3, -0.4] }, lean: 0.06, headPitch: 0.1, legL: { a: 0.3, k: 0.35, f: 0 }, legR: { a: -0.3, k: 0.3, f: 0 } };
   const HURT_ARMS = { armL: { to: [20, -4, 92], pole: [0.8, -0.4, -0.3] } };
   const S = (o) => Object.assign({ base: 'stand' }, o);
   const R = (o) => S(Object.assign({}, READY, o));
@@ -76,10 +89,21 @@ const MOVES203 = (() => {
     alert: { n: 3, keys: [[0, S({ wpn: REST })], [1, R({})]] },
     ready: { n: 4, loop: true, keys: [[0, R({ bph: 0 })], [0.5, R({ bph: 0.5, headPitch: 0.18, lean: 0.08 })], [1, R({ bph: 1 })]] },
     walk: { n: 8, loop: true, keys: [[0, { base: 'walk', bph: 0, wpn: READY.wpn, twC: 0.2, headPitch: 0.1 }], [1, { base: 'walk', bph: 1, wpn: READY.wpn, twC: 0.2, headPitch: 0.1 }]] },
-    windHalberd: { n: 5, keys: [[0, R({})], [0.55, S(Object.assign({}, RAISED, { lean: -0.06, twC: 0.4 }))], [1, S(RAISED)]] },
-    strikeHalberd: { n: 7, keys: [[0, S(RAISED)], [0.18, S(CHOP)], [0.4, S(THROUGH)], [0.62, S(THROUGH)], [1, R({})]] },
-    windSeize: { n: 5, keys: [[0, R({})], [1, S(SEIZE_UP)]] },
-    strikeSeize: { n: 6, keys: [[0, S(SEIZE_UP)], [0.22, S(SEIZE_GO)], [0.55, S(SEIZE_HOLD)], [1, R({})]] },
+    // the halberd from his left: drawn back across the body, then a wide flat arc right across, with real reach
+    windSweep: { n: 4, keys: [[0, R({})], [1, S(SWEEP_BACK)]] },
+    strikeSweep: { n: 7, keys: [[0, S(SWEEP_BACK)], [0.2, S(SWEEP_MID)], [0.38, S(SWEEP_HIT)], [0.6, S(SWEEP_OUT)], [0.78, S(SWEEP_OUT)], [1, R({})]] },
+    // the chop: the same wide arc, begun overhead over the left shoulder and brought down across to his right
+    windChop: { n: 4, keys: [[0, R({})], [1, S(CHOP_UP)]] },
+    strikeChop: { n: 7, keys: [[0, S(CHOP_UP)], [0.2, S(CHOP_MID)], [0.38, S(CHOP_HIT)], [0.6, S(CHOP_OUT)], [0.78, S(CHOP_OUT)], [1, R({})]] },
+    // close in: the blade pushed straight forward into you
+    windThrust: { n: 3, keys: [[0, R({})], [1, S(THRUST_BACK)]] },
+    strikeThrust: { n: 5, keys: [[0, S(THRUST_BACK)], [0.3, S(THRUST_IN)], [0.6, S(THRUST_IN)], [1, R({})]] },
+    // the lunge: the halberd held long like a spear in the one hand, a deep step, the point driven forward
+    windLunge: { n: 4, keys: [[0, R({})], [1, S(LUNGE_BACK)]] },
+    strikeLunge: { n: 6, keys: [[0, S(LUNGE_BACK)], [0.28, S(LUNGE_IN)], [0.6, S(LUNGE_IN)], [1, R({})]] },
+    // the spin: the halberd held out wide, one full turn of the body (the frames turn him through the eight sides)
+    windSpin: { n: 4, keys: [[0, R({})], [1, S(SPIN_WIDE)]] },
+    strikeSpin: { n: 9, spin: true, keys: [[0, S(SPIN_WIDE)], [0.85, S(SPIN_WIDE)], [1, R({})]] },
     flinchBack: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-24, -2, 74], [0, -0.45, 1], 0), lean: -0.24, fwd: -5, headPitch: -0.4, twC: 0.15, legL: { a: 0.22, k: 0.4, f: 0 }, legR: { a: -0.1, k: 0.3, f: 0 } }, HURT_ARMS))], [1, R({})]] },
     flinchL: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-24, 4, 74], [-0.3, 0.1, 1], 0), sway: -6, twC: 0.4, lean: -0.1, headYaw: 0.35, headPitch: -0.25, legL: { a: 0.1, k: 0.35, f: 0 }, legR: { a: -0.1, k: 0.12, f: 0 } }, HURT_ARMS))], [1, R({})]] },
     flinchR: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-24, 4, 74], [0.3, 0.1, 1], 0), sway: 6, twC: -0.4, lean: -0.1, headYaw: -0.35, headPitch: -0.25, legL: { a: 0.1, k: 0.12, f: 0 }, legR: { a: -0.1, k: 0.35, f: 0 } }, HURT_ARMS))], [1, R({})]] },
@@ -87,13 +111,18 @@ const MOVES203 = (() => {
       [0, S({ wpn: W([-20, 14, 52], [0.15, 0.6, 0.8], 0), lean: -0.14, sway: -4, twC: 0.22, headPitch: 0.3, headYaw: 0.25, legL: { a: 0.2, k: 0.4, f: 0 }, legR: { a: -0.05, k: 0.3, f: 0 } })],
       [0.5, S({ wpn: W([-18, 18, 48], [0.2, 0.7, 0.68], 0), lean: -0.02, sway: 4, twC: -0.2, headPitch: 0.42, headYaw: -0.3, legL: { a: 0.05, k: 0.3, f: 0 }, legR: { a: -0.15, k: 0.45, f: 0 } })],
       [1, S({ wpn: W([-20, 14, 52], [0.15, 0.6, 0.8], 0), lean: -0.14, sway: -4, twC: 0.22, headPitch: 0.3, headYaw: 0.25, legL: { a: 0.2, k: 0.4, f: 0 }, legR: { a: -0.05, k: 0.3, f: 0 } })]] },
-    death: { n: 8, keys: [
+    // the death: the halberd's foot set on the ground, down on one knee, held up by the haft, the head going down; then
+    // over onto his side (the toppling and lying frames below)
+    death: { n: 10, keys: [
       [0, S(Object.assign({ wpn: W([-24, -2, 74], [0, -0.45, 1], 0), lean: -0.2, fwd: -4, headPitch: -0.35 }, HURT_ARMS))],
-      [0.3, S({ wpn: W([-22, 14, 52], [0.1, 0.4, 0.9], 0), lean: 0.08, headPitch: 0.3, legL: { a: 0.55, k: 1.05, f: 0 }, legR: { a: 0.45, k: 1.0, f: 0 } })],
-      [0.7, S({ wpn: W([-22, 24, 32], [0.1, 0.35, 0.93], 0), lean: 0.42, fwd: 3, headPitch: 0.55, legL: { a: 0.95, k: 1.75, f: 0 }, legR: { a: 0.85, k: 1.7, f: 0 } })],
-      [1, S({ wpn: W([-26, 30, 16], [0.2, 0.8, 0.56], 0), lean: 0.62, fwd: 5, headPitch: 0.65, legL: { a: 1.1, k: 2.05, f: 0 }, legR: { a: 1.0, k: 2.0, f: 0 } })]] },
+      [0.22, S({ wpn: W([-21, 14, 80], [0.02, 0.08, 1], 0), lean: 0.05, headPitch: 0.2, legL: { a: 0.45, k: 0.55, f: 0 }, legR: { a: -0.05, k: 0.5, f: 0 } })],
+      [0.45, S({ wpn: W([-20, 14, 70], [0, 0.06, 1], 0), lean: 0.12, headPitch: 0.35, armL: { to: [10, 22, 52], pole: [0.8, -0.3, -0.4] }, legL: { a: 1.2, k: 1.5, f: 0.2 }, legR: { a: 0.05, k: 1.6, f: -0.4 } })],
+      [0.8, S({ wpn: W([-20, 14, 66], [0, 0.04, 1], 0), lean: 0.2, headPitch: 0.6, sway: -2, armL: { to: [10, 20, 48], pole: [0.8, -0.3, -0.4] }, legL: { a: 1.2, k: 1.5, f: 0.2 }, legR: { a: 0.05, k: 1.6, f: -0.4 } })],
+      [1, S({ wpn: W([-22, 16, 60], [-0.15, 0.1, 1], 0), lean: 0.28, headPitch: 0.7, sway: -4, armL: { to: [12, 16, 44], pole: [0.8, -0.3, -0.4] }, legL: { a: 1.2, k: 1.5, f: 0.2 }, legR: { a: 0.05, k: 1.6, f: -0.4 } })]] },
   };
-  const SEIZE_EVERY = 3;   // [PROPOSED] every third blow is shown as the seize
+  // [PROPOSED] the order his blows are shown in (every blow is the game's one blow); close in, the thrust
+  const ORDER = ['Sweep', 'Chop', 'Lunge', 'Sweep', 'Chop', 'Spin'], CLOSE = 0.85;
+  const DUR = { Sweep: 0.42, Chop: 0.42, Thrust: 0.34, Lunge: 0.45, Spin: 0.6 };   // the blow after its wind-up, in seconds
 
   const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw'];
   const mixV = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
@@ -141,7 +170,7 @@ const MOVES203 = (() => {
     const mv = MOVES[m], t = mv.n <= 1 ? 0 : i / (mv.loop ? mv.n : mv.n - 1), name = '~m203.' + m + '.' + i;
     PIXELFOLK.POSED.set(name, poseFn(poseAt(mv, t)));
     const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
-    const s = PAINTFOLK.render(ID, name, 0, o * Math.PI / 4);
+    const s = PAINTFOLK.render(ID, name, 0, o * Math.PI / 4 + (mv.spin ? -t * 2 * Math.PI : 0));
     if (t0) stats.ms += performance.now() - t0;
     stats.drawn++;
     return s;
@@ -218,7 +247,8 @@ const MOVES203 = (() => {
     M.t += dt;
     const set = (mv, keepT) => { if (M.mv !== mv) { M.mv = mv; if (!keepT) M.t = 0; } };
     // a blow fell (js/anim.js saw the cooldown wind again): the strike, its follow-through and recovery
-    if (e._strike > 0.3 && !(M.strikeT > 0)) { M.blows++; M.var = M.blows % SEIZE_EVERY === 0 ? 'Seize' : 'Halberd'; M.strikeT = 0.62; set('strike' + M.var); M.t = 0; }
+    const near = Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) < CLOSE, upNext = () => near ? 'Thrust' : ORDER[M.blows % ORDER.length];
+    if (e._strike > 0.3 && !(M.strikeT > 0)) { M.var = M.next || upNext(); M.next = null; M.blows++; M.dur = DUR[M.var]; M.strikeT = M.dur; set('strike' + M.var); M.t = 0; }
     if (M.strikeT > 0) M.strikeT -= dt;
     // hit: a flinch, away from the side the blow came from
     if (e._hurt > 0.28 && M.hurt0 <= 0.28) {
@@ -229,11 +259,12 @@ const MOVES203 = (() => {
     if (M.flinchT > 0) M.flinchT -= dt;
     let mv, prog = null;
     if (e.stun > 0) mv = 'stagger';
-    else if (M.strikeT > 0) { mv = 'strike' + M.var; prog = 1 - M.strikeT / 0.62; }
+    else if (M.strikeT > 0) { mv = 'strike' + M.var; prog = 1 - M.strikeT / M.dur; }
     else if (M.flinchT > 0) { mv = M.flinch; prog = 1 - M.flinchT / 0.32; }
     else if (e.state === 'chase' && (e.s200 === 'wind' || (d.reach && e.cool != null && e.cool < 0.38 && Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) < d.reach + 0.35 && !(typeof STRIKE200 !== 'undefined' && STRIKE200.S.on)))) {
-      const next = (M.blows + 1) % SEIZE_EVERY === 0 ? 'Seize' : 'Halberd', W = typeof STRIKE200 !== 'undefined' ? STRIKE200.windOf(e) : 0.38;
-      mv = 'wind' + next; prog = clamp(1 - (e.cool || 0) / Math.max(0.05, W), 0, 1);
+      if (!M.next) M.next = upNext();
+      const next = M.next, Wd = typeof STRIKE200 !== 'undefined' ? STRIKE200.windOf(e) : 0.38;
+      mv = 'wind' + next; prog = clamp(1 - (e.cool || 0) / Math.max(0.05, Wd), 0, 1);
     } else if ((e._spd || 0) > 0.25) { mv = e.state === 'chase' ? 'walk' : 'walkIdle'; M.ph = (M.ph || 0) + (e._spd || 0) * dt / 1.15; prog = M.ph % 1; }   // a stride cycle every 1.15 cells, as the painted walk
     else if (e.state === 'chase') mv = M.mv === 'alert' && M.t < 0.4 ? 'alert' : (M.mv === 'idle' || M.mv === 'walkIdle') ? 'alert' : 'ready';
     else mv = 'idle';
@@ -277,7 +308,7 @@ const MOVES203 = (() => {
         if (e && e.m203die && on()) {
           const k = clamp((e.dieT || 0) / Math.max(0.01, e.dieDur || 1), 0, 1), o = octantOf(e, Engine.cam);
           // the death plays over seven tenths of the time, then the body topples (two tipped frames) and lies
-          const K = 0.7, s = e.corpse || k >= 1 ? getFrame('lying', 0, 0, true)
+          const K = 0.8, s = e.corpse || k >= 1 ? getFrame('lying', 0, 0, true)
             : k < K ? frameOrNear('death', Math.round(k / K * (MOVES.death.n - 1)), o)
             : (getFrame('tip', 1 + Math.min(TIPS - 1, Math.floor((k - K) / (1 - K) * TIPS)), o) || frameOrNear('death', MOVES.death.n - 1, o));
           if (s) return { sprite: sized(e, s), flip: false };
@@ -291,12 +322,59 @@ const MOVES203 = (() => {
     const _sd = animSpawnDeath;
     animSpawnDeath = function (src) {
       const g = _sd.apply(this, arguments);
-      try { if (g && ours(src)) { g.m203die = true; g.facing = src.facing; g.dieDur = 1.3; g.dieStyle = 'fall'; } } catch (err) { warnOnce('death', err); }
+      try { if (g && ours(src)) { g.m203die = true; g.facing = src.facing; g.dieDur = 3.2; g.dieStyle = 'fall'; g.loot = src.m203loot || []; for (const it of g.loot) { it.x = src.x; it.y = src.y; } } } catch (err) { warnOnce('death', err); }
       return g;
     };
     // the corpse keeps lying (js/anim.js animDying stops at its last stage)
     const _ad = animDying;
-    animDying = function (e, dt) { const r = _ad.apply(this, arguments); if (e && e.m203die) { budget = Math.max(budget, 3); e.animSkew = 0; e.animLift = 0; e.animSX = 1; e.animSY = 1; e.animAlpha = 1; } return r; };
+    animDying = function (e, dt) { const r = _ad.apply(this, arguments); if (e && e.m203die) { budget = Math.max(budget, 3); if (e.corpse && e.use !== 'm203corpse') { e.use = 'm203corpse'; e.nopick = false; e.label = LT.label; } e.animSkew = 0; e.animLift = 0; e.animSX = 1; e.animSY = 1; e.animAlpha = 1; } return r; };
+  }
+
+  // ---------------------------------------------------------------- the corpse keeps what he carried
+  // The game drops a Legionnaire's loot on the ground as he dies (js/game.js dropLoot: one roll, one item). With the
+  // full moves the same roll is made in the same way (the game's own random numbers, in the same order), but the item
+  // stays with the body: it lies where he falls, and a search opens a window of what he carries. A save is taken with
+  // the item lying out on the ground, as before, so a game loaded later finds it beside where the body was.
+  const LT = { title: 'The fallen Legionnaire', lead: 'You search the body. The plate is still warm, and the bell is silent.', empty: 'He carries nothing you can use.', take: 'Take', all: 'Take all', leave: 'Leave', label: 'A fallen Carillon Legionnaire (search)' };
+  const heldOf = (c) => (c && c.loot ? c.loot.filter((it) => it && !it.dead) : []);
+  function openCorpse(c) {
+    const items = heldOf(c);
+    openModal('<h2 id="m203-h"></h2><p class="muted" id="m203-lead"></p><ul id="m203-list" class="m203-loot"></ul><div class="btns" id="m203-btns"></div>', 'm203corpse');
+    const $$ = (id) => document.getElementById(id);
+    $$('m203-h').textContent = LT.title; $$('m203-lead').textContent = items.length ? LT.lead : LT.empty;
+    const take = (it) => { it.hidden = false; it.m203held = false; it.x = c.x; it.y = c.y; pickUp(it); };
+    for (const it of items) {
+      const li = document.createElement('li'), name = document.createElement('span'), b = document.createElement('button');
+      name.textContent = (ITEMS[it.item] && ITEMS[it.item].name) || it.item; b.className = 'dfbtn small'; b.textContent = LT.take;
+      b.onclick = () => { take(it); if (G.openPanel === 'm203corpse') openCorpse(c); };
+      li.appendChild(name); li.appendChild(document.createTextNode(' ')); li.appendChild(b); $$('m203-list').appendChild(li);
+    }
+    const btn = (t, f, id) => { const b = document.createElement('button'); b.className = 'dfbtn'; b.id = id; b.textContent = t; b.onclick = f; $$('m203-btns').appendChild(b); };
+    if (items.length > 1) btn(LT.all, () => { for (const it of heldOf(c)) take(it); if (G.openPanel === 'm203corpse') openCorpse(c); }, 'm203-all');
+    btn(LT.leave, () => closeModal(), 'm203-leave');
+  }
+  function wireLoot() {
+    if (typeof dropLoot !== 'function') return;
+    const _dl = dropLoot;
+    dropLoot = function (e) {
+      if (!(on() && e && e.kind === 'enemy' && e.sprite === ID && typeof msg === 'function')) return _dl.apply(this, arguments);
+      const n0 = G.ents.length, _msg = msg; let r;
+      msg = function (t) { if (typeof t === 'string' && /^Something falls from/.test(t)) return; return _msg.apply(this, arguments); };
+      try { r = _dl.apply(this, arguments); } finally { msg = _msg; }
+      const held = G.ents.slice(n0).filter((o) => o && o.kind === 'item');
+      for (const it of held) { it.hidden = true; it.m203held = true; }
+      e.m203loot = held;
+      return r;
+    };
+    if (typeof useDeco === 'function') { const _ud = useDeco; useDeco = function (e) { if (e && e.use === 'm203corpse') { try { openCorpse(e); } catch (err) { warnOnce('corpse', err); } return; } return _ud.apply(this, arguments); }; }
+    // a save sees the held items lying on the ground (the body itself is never saved: it passes with the visit)
+    if (typeof snapshotGame === 'function') {
+      const _sg = snapshotGame;
+      snapshotGame = function () {
+        const held = []; try { for (const id in G.maps) for (const o of G.maps[id].entities || []) if (o && o.m203held && !o.dead) { held.push(o); o.hidden = false; } } catch (err) { /* none */ }
+        try { return _sg.apply(this, arguments); } finally { for (const o of held) o.hidden = true; }
+      };
+    }
   }
 
   // ---------------------------------------------------------------- Options
@@ -315,7 +393,7 @@ const MOVES203 = (() => {
     if (typeof renderAccessibilityMenu === 'function') { const _acc = renderAccessibilityMenu; renderAccessibilityMenu = function () { const r = _acc.apply(this, arguments); try { appendRows(); } catch (e) { warnOnce('rows', e); } return r; }; }
   } catch (e) { warnOnce('options', e); }
 
-  try { if (typeof animCreature === 'function' && typeof animDirectionalSprite === 'function') wire(); } catch (e) { warnOnce('wire', e); }
-  return { MOVES, READY, poseAt, poseFn, octantOf, getFrame, frames, stats, choose, TX, FLAG, SEIZE_EVERY, clear() { frames.clear(); bytes = 0; }, bytes: () => bytes };
+  try { if (typeof animCreature === 'function' && typeof animDirectionalSprite === 'function') { wire(); wireLoot(); } } catch (e) { warnOnce('wire', e); }
+  return { MOVES, READY, poseAt, poseFn, octantOf, getFrame, frames, stats, choose, TX, FLAG, ORDER, DUR, LT, openCorpse, clear() { frames.clear(); bytes = 0; }, bytes: () => bytes };
 })();
 if (typeof window !== 'undefined') window.MOVES203 = MOVES203;

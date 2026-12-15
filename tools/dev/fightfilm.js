@@ -10,6 +10,7 @@
 //   block=0              raise the guard this many steps before each foe's blow is due (0: never)
 //   back=0               step back out of reach at this step (0: never)      tod=0.45  hp=400  seed=77
 //   eval=EXPR            evaluate EXPR in the page after the last frame and print it (for probing a film)
+//   shot=FILE            after eval, a screenshot of the whole window (a panel the eval opened, say)
 //   dump=1               print the foe's entities (the foe, its death ghost, its body) every frame
 //   moves=on|off         the Legionnaire's full set of moves (js/moves203.js); kill=N  the foe's health set to 1 at step N
 // Before the first frame the live preset and R3D.active() are read and printed; anything but cinematic + 3d exits 2.
@@ -69,6 +70,7 @@ A.every = String(Math.max(1, +A.every | 0)); A.steps = String(Math.max(+A.every,
     await page.screenshot({ path: path.join(out, 'f' + String(n++).padStart(4, '0') + '.png'), clip: { x: 0, y: 0, width: 1280, height: 600 } });
   }
   if (A.eval) console.log('eval', await page.evaluate((x) => { try { return JSON.stringify((0, eval)(x)); } catch (err) { return 'ERR ' + err.message; } }, A.eval));
+  if (A.shot) { await page.waitForTimeout(300); await page.screenshot({ path: A.shot }); }
   const trace = await page.evaluate(() => window.__trace);
   fs.writeFileSync(path.join(out, 'trace.json'), JSON.stringify({ args: A, live, cols: ['step', 'x', 'y', 'hp', 'fatigue', 'foeHp', 'foeDead', 'foeState', 'foeX', 'foeY', 'foeCool', 'foeStun', 'swing'], rows: trace }) + '\n');
   const last = trace[trace.length - 1]; console.log('frames', n, 'end: hp', last[3], 'foe', last[5], last[6] ? 'dead' : last[7], errs.length ? 'ERRORS ' + JSON.stringify(errs.slice(0, 3)) : '');
