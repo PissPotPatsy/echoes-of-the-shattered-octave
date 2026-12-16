@@ -154,7 +154,7 @@ const PIXELFOLK = (() => {
     for (const [k, side] of [['L', 1], ['R', -1]]) {
       const g = P['arm' + k], sh = add(neck, rotz([side * B.shW * S, 0, -3 * S + (P.shrug || 0)], twC));
       let elbow, hand;
-      if (g.to) { const r = ik(sh, g.to, B.upper * S, B.fore * S, g.pole || [side * 0.7, -0.5, -0.5]); elbow = r.elbow; hand = r.hand; }
+      if (g.to) { const r = ik(sh, g.to, (g.len ? g.len[0] : B.upper) * S, (g.len ? g.len[1] : B.fore) * S, g.pole || [side * 0.7, -0.5, -0.5]); elbow = r.elbow; hand = r.hand; }   // (Phase 203) len: an arm of its own length
       else { elbow = add(sh, mul(limb(g.a, g.b || 0.1, side, twC), B.upper * S)); hand = add(elbow, mul(limb(g.a + g.e, (g.b || 0.1) - (g.in || 0), side, twC), B.fore * S)); }
       J['sh' + k] = sh; J['elbow' + k] = elbow; J['hand' + k] = hand;
     }
@@ -417,23 +417,39 @@ const PIXELFOLK = (() => {
   }
 
   // ---------------------------------------------------------------- render
+  const POSED = new Map();                                     // (Phase 203) anim name -> (animate, phase, o) => P
   // The pose of a figure at one moment: P (angles), J (joints, the figure's own space), wp (its weapon, if it has one).
   // An id with no figure of its own (js/paintfolk76.js rigs every painted person) is posed as a plain standing body.
   const GENERIC = { body: BODY };
   function pose(id, anim, phase, o) {
     const c = C[id] || GENERIC;
-    const B = o && o.stride ? Object.assign({}, c.body, { stride: o.stride }) : c.body, P = animate(c.attack || c.weapon || anim !== 'attack' ? anim : 'idle', phase, { stride: B.stride });
+    const B = o && o.stride ? Object.assign({}, c.body, { stride: o.stride }) : c.body, X = POSED.get(anim);
+    // (Phase 203) a pose given by number (js/moves203.js): built on the stand or the walk, with its own halberd (P.wpn)
+    const P = X ? X(animate, phase, { stride: B.stride }) : animate(c.attack || c.weapon || anim !== 'attack' ? anim : 'idle', phase, { stride: B.stride });
     if (anim === 'attack' && c.attack) c.attack(P);
     let wp = null;
     if (c.weapon) {
-      wp = c.weapon(P, null); const pole = [-0.75, -0.45, -0.5];
-      P.armR = { to: add(wp.M, mul(wp.d, wp.both ? 18 : -6)), pole };
-      if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, -14)), pole: [0.75, -0.3, -0.6] };
+      wp = P.wpn || c.weapon(P, null); const pole = P.wpnPole || [-0.75, -0.45, -0.5];
+      if (wp.grip != null) {                                    // (Phase 203) M is the near hand; the far hand grips `grip` further along the haft
+        P.armR = { to: wp.M, pole, len: wp.lenR };
+        if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, wp.grip)), pole: wp.poleL || [0.75, -0.3, -0.6] };
+      } else {
+        P.armR = { to: add(wp.M, mul(wp.d, wp.both ? 18 : -6)), pole };
+        if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, -14)), pole: [0.75, -0.3, -0.6] };
+      }
     }
     const J0 = skeleton(B, P);
+    // (Phase 203) the far hand goes on the haft where the near hand actually holds it (its reach may fall short of M)
+    if (wp && wp.grip != null && wp.both > 0.02 && P.armL && P.armL.to) P.armL.to = add(J0.handR, mul(wp.d, wp.grip));
     resolveArm(P, J0, 'L'); resolveArm(P, J0, 'R');
     if (c.idleArms && (anim === 'idle' || anim === 'talk')) { const keep = anim === 'talk' ? P.armR : null; c.idleArms(P, J0); if (keep) { P.armR = keep; P.armL = { a: 0.05, b: 0.12, e: 0.35 }; } }
-    return { B, P, J: skeleton(B, P), wp };
+    const J = skeleton(B, P);
+    // (Phase 203) where the far hand could not reach its place on the haft, the haft turns to pass through both hands
+    if (wp && wp.grip != null && wp.both > 0.02) {
+      const v = sub(J.handL, J.handR), l = vlen(v);
+      if (l > 8) { const t = min(1, wp.both), nd = norm(add(mul(wp.d, 1 - t), mul(norm(v), t))); wp = Object.assign({}, wp, { d: nd }); }
+    }
+    return { B, P, J, wp };
   }
   function render(id, anim, phase, yaw) {
     const c = C[id]; if (!c) return null;
@@ -447,7 +463,7 @@ const PIXELFOLK = (() => {
     if (!C[id]) return null; const n = COUNT[anim] || COUNT.idle, k = ((f % n) + n) % n, o = ((octant % 8) + 8) % 8, key = id + '|' + anim + '|' + k + '|' + o;
     let s = cache.get(key); if (!s) { s = render(id, anim, k / n, o * PI / 4); cache.set(key, s); } return s;
   }
-  return { W, H, COUNT, ids: () => Object.keys(C), has: (id) => !!C[id], canAttack: (id) => !!(C[id] && (C[id].attack || C[id].weapon)), render, frame, cache, pose };
+  return { W, H, COUNT, ids: () => Object.keys(C), has: (id) => !!C[id], canAttack: (id) => !!(C[id] && (C[id].attack || C[id].weapon)), render, frame, cache, pose, POSED };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PIXELFOLK;
 

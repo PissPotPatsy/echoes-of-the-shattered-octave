@@ -541,7 +541,7 @@ vec4 r3dLandmarks(float az, float te) {
   const atlas = (() => {
     const PAGE = 1024, LV = 4, AL = 8;   // 4 levels; regions sit on an 8-texel grid with an 8-texel gap, so each level
     // of a sprite is its own block (level L of a region at (x, y) lives at (x >> L, y >> L)) and nothing bleeds
-    const A = { tex: null, pages: 0, shelves: [], map: new WeakMap(), list: [], uploads: 0, full: false };
+    const A = { tex: null, pages: 0, shelves: [], map: new WeakMap(), list: [], uploads: 0, full: false, released: 0 };
     A.reset = function () { A.tex = null; A.pages = 0; A.shelves = []; A.map = new WeakMap(); A.list = []; };
     function grow(n) {
       const max = Math.min(64, gl.getParameter(gl.MAX_ARRAY_TEXTURE_LAYERS) || 64);
@@ -619,6 +619,8 @@ vec4 r3dLandmarks(float az, float te) {
       if (!A.tex) grow(2);
       if (sp.w > PAGE - 2 * AL || sp.h > PAGE - 2 * AL) return null;
       let r = place(sp.w, sp.h);
+      // (Phase 203) full, with room given back (A.release): start the atlas over; sprites in use upload again as they are drawn
+      if (!r && A.pages >= 64 && A.released > 0) { const old = A.tex; A.tex = null; A.pages = 0; A.shelves = []; A.map = new WeakMap(); A.list = []; A.released = 0; A.full = false; grow(2); if (old) gl.deleteTexture(old); r = place(sp.w, sp.h); }
       if (!r) { if (A.pages >= 64) { if (!A.full) { A.full = true; warnOnce('atlas full', new Error('sprite atlas full')); } return null; } grow(A.pages * 2); r = place(sp.w, sp.h); if (!r) return null; }
       e = { sp, p: r.p, x: r.x, y: r.y, w: sp.w, h: sp.h, src: null, emitSrc: null, dirty: false };
       e.u0 = e.x / PAGE; e.v0 = e.y / PAGE; e.u1 = (e.x + e.w) / PAGE; e.v1 = (e.y + e.h) / PAGE;
@@ -626,6 +628,8 @@ vec4 r3dLandmarks(float az, float te) {
       return e;
     };
     A.dirty = function (sp) { const e = A.map.get(sp); if (e) e.dirty = true; };
+    // (Phase 203) a sprite that will not be drawn again: its place is given back when the atlas is next started over
+    A.release = function (sp) { const e = sp && A.map.get(sp); if (e) { A.map.delete(sp); e.sp = null; A.released++; } };
     A.PAGE = PAGE; A.LEVELS = LV;
     return A;
   })();
@@ -2482,7 +2486,7 @@ void main() {
     addPass, removePass, getPass, passes: () => passList.map(p => ({ name: p.name, order: p.order })), program, use, setChunk, chunk, bindScene, bindOutput, resolveScene,
     gl: () => gl, worldTex, textureDirty, invalidate, extendMesh, meshUpdate,
     // sprites
-    sprites: { submit, setProvider, defaultProvider, dirty: (sp) => atlas.dirty(sp), atlas: () => ({ tex: atlas.tex, pages: atlas.pages, page: atlas.PAGE }), entry: (sp) => atlas.get(sp), count: () => spr.n },
+    sprites: { submit, setProvider, defaultProvider, dirty: (sp) => atlas.dirty(sp), release: (sp) => atlas.release(sp), atlas: () => ({ tex: atlas.tex, pages: atlas.pages, page: atlas.PAGE }), entry: (sp) => atlas.get(sp), count: () => spr.n },
     // picking and read-back
     pick, depthAt, materialAt, project, unproject, groundGL, sampleLight: (x, y) => sampleLight(F.env && F.env.ptLights, x, y),
     // hooks

@@ -73,6 +73,13 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 *This is the work of pull request #119 (Phases 75 to 79). The play buttons at the top of this page open the game GitHub publishes from `main`, so they carry all of this from the moment that pull request is merged: **[play in your browser](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/)** · **[play on your phone](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/?touch=1)**.*
 
+**The Legionnaire's full moves (Phase 203, 16 December 2026).** The Carillon Legionnaire now fights in a full set of moves drawn on its own painted figure, from all eight sides: it holds the halberd in both hands low on the haft, gathers its weight into every wind-up, and throws five blows (a wide sweep from the left, an overhead chop in the same arc, a thrust when you are close, a spear lunge from the end of the haft, and a full spin), each carried through and recovered. It flinches away from a blow, staggers, and dies on one knee on its planted halberd before going down; the body stays, and searching it opens a window of what it carried. **Options → Graphics & access → Figures** turns it back to the old look.
+
+| | |
+|---|---|
+| ![Sweep, chop, thrust and lunge in play, true speed](screenshots/polish/p203/moves203_four_blows.gif) | ![The guard: two hands, low on the haft](screenshots/polish/p203/p203-grip-guard.jpg) |
+| ![The four blows frame by frame](screenshots/polish/p203/p203-four-blows-sheet.jpg) | ![Searching the fallen Legionnaire](screenshots/polish/p203/p203-corpse-window.jpg) |
+
 **Every keeper's gear (Phase 201, 14 December 2026).** Every keeper now leaves a weapon and a piece of armour made for the calling you play, as the Rift's two have since Phase 114d: the Flint-Back, the Standing Note, the Lamplighter of the Seventh Chain, the Nineteen, Brother-Captain Sant, the Tallyman and the Stray, and the Reach's four road keepers (the Hiss, the Briar Queen, the Hollow Dog, the Sunk Bell). A pair comes once, at the keeper's own spot, and late to a save that had already dealt with the keeper. The Cantor's weapon from every keeper is something she sings with. There are 112 new pieces, each with one gift and none near the best in the game (no weapon above 16 damage a second, body armour 7 at most). The road keepers' 43 pieces are proposals and wait on the owner. Record: `story/Game Layer/Phase 201 - Every keeper's gear (record).md`.
 
 | | |

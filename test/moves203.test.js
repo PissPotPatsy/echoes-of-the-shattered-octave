@@ -1,0 +1,202 @@
+// test/moves203.test.js — Phase 203: the Carillon Legionnaire's full set of moves (js/moves203.js), drawn on its painted
+// figure (js/paintfolk76.js on the skeleton of js/pixelfolk75.js), and the body that keeps its loot.
+//   PREVIEW_URL=http://127.0.0.1:3901 PLAYWRIGHT_MODULE=/opt/npm-tools/node_modules/playwright node test/moves203.test.js
+// Seams: MOVES203 (its moves, frames and the switch), PIXELFOLK.pose, animCreature / animDirectionalSprite (what the
+// game draws), update() and killEnemy() (the fight), dropLoot, useDeco, snapshotGame, the Options row. Never starts a server.
+const assert = require('assert');
+const URL_ = (process.env.PREVIEW_URL || 'http://127.0.0.1:3901') + '/index.html?nosw=1';
+let passed = 0, failed = 0;
+const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS ' + name); } catch (e) { failed++; console.log('FAIL ' + name + ': ' + String(e.message).slice(0, 500)); } };
+(async () => {
+  const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => { if (/moves203/.test(m.text())) errors.push(m.text()); });
+  const Q = (fn, arg) => page.evaluate(fn, arg);
+  try {
+    await page.addInitScript(() => { try { localStorage.removeItem('echoes-strike200'); } catch (e) { /* none */ } let s = 424242; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; });
+    await page.goto(URL_);
+    await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.legionnaire && G.state === 'title', null, { timeout: 180000 });
+    await Q(() => { GFX.illustratedScreens = false; });
+    await page.locator('#btn-new').click(); await page.locator('#cname').fill('Mover');
+    await page.locator('#c-next').click(); await page.locator('.classlist button').nth(2).click();
+    await page.locator('#c-next').click(); await page.locator('#c-next').click();
+    for (let i = 0; i < 20 && !(await page.locator('#c-go').count()); i++) {
+      const choice = page.locator('#create-panel .list button').first();
+      if (await choice.count()) await choice.click(); else await page.locator('#create-panel button').filter({ hasText: /Continue|Begin|Confirm|Accept/ }).first().click();
+    }
+    await page.locator('#c-go').click(); await page.locator('#btn-intro-skip').click();
+    await page.waitForFunction(() => G.state === 'play'); await page.waitForTimeout(300);
+    await Q(() => {
+      window.requestAnimationFrame = () => 0;
+      window.__vt = 1e6; performance.now = () => window.__vt;          // the animation clock follows the fight's steps
+      window.__seed = (n) => { let s = ((Math.imul(n || 777, 2654435761) >>> 0) % 2147483646) + 1; window.__rc = 0; Math.random = () => { window.__rc++; return (s = (s * 16807) % 2147483647) / 2147483647; }; };
+      window.__world = JSON.stringify(snapshotGame());
+      window.__stage = (on) => {
+        __seed(1); restoreGame(JSON.parse(window.__world)); const r = document.querySelector('#p11c-recap'); if (r) r.remove();
+        loadMap('clearing', { x: 19.5, y: 9.0, dir: -Math.PI / 2 }); G.state = 'play'; G.fadeT = 0; G.keys = {}; G.vel.x = G.vel.y = 0; G.dead = false; G.noise = 2; G.tod = 0.45;
+        for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].kind === 'enemy' || G.ents[i].kind === 'npc') G.ents.splice(i, 1);
+        const p = G.player; p.hpMax = p.hp = 400; p.fat = p.fatMax; UPG._ambT = 99; G.attack.t = 0;
+        STRIKE200.setOn(true); STRIKE200.reset(); PRESETS.apply('cinematic'); GFX.moves203 = on !== false; GFX.reduceMotion = false; MOVES203.force(null);
+      };
+      window.__foe = (x, y) => { const e = hydrate({ kind: 'enemy', type: 'legionnaire', x, y }); e.state = 'chase'; e.alertT = 99; e._tgSeen = true; G.ents.push(e); return e; };
+      // one step of the world and of its pictures, as a frame of play does
+      window.__tick = (i) => { __seed(7000 + i); window.__vt += 1000 / 60; update(1 / 60); animFrame(); for (const e of G.ents) if (e.kind === 'enemy' && !e.dead) animDirectionalSprite(e); };
+      window.__moves = (e, n) => { const seen = []; for (let i = 0; i < n; i++) { __tick(i); const m = e._m203 && e._m203.mv; if (m && seen[seen.length - 1] !== m) seen.push(m); } return seen; };
+    });
+
+    await step('the switch: an art flag (on in every preset, as the painted figures are), off with GFX.plain(), and an Options row', async () => {
+      const r = await Q(() => { PRESETS.apply('cinematic'); const c = GFX.moves203; PRESETS.apply('original'); const o = GFX.moves203; GFX.plain(); const p = GFX.moves203; PRESETS.apply('cinematic'); return { c, o, p, art: GFX.ART.includes('moves203') }; });
+      assert.equal(r.c, true); assert.equal(r.o, true); assert.equal(r.p, false); assert.equal(r.art, true);
+      await Q(() => { renderAccessibilityMenu(); });
+      assert.equal(await page.locator('#m203-figures').count(), 1, 'the Figures row');
+      await Q(() => closeModal());
+    });
+
+    await step('every move is painted from all eight sides: each frame the painting, posed, with the figure in it', async () => {
+      const r = await Q(() => {
+        const bad = []; let n = 0;
+        for (const m of Object.keys(MOVES203.MOVES)) for (let o = 0; o < 8; o++) for (const i of [0, MOVES203.MOVES[m].n - 1]) {
+          const s = MOVES203.getFrame(m, i, o, true); n++;
+          let ink = 0; if (s) for (let k = 0; k < s.data.length; k++) if ((s.data[k] >>> 24) > 100) ink++;
+          if (!s || ink < 1500) bad.push(m + ':' + i + ':' + o + '=' + ink);
+        }
+        return { n, bad };
+      });
+      assert.deepEqual(r.bad, []); assert.ok(r.n >= 280);
+    });
+
+    await step('the frames the owner asked for: 8-10 frame wind-ups, 12-16 frame blows, a 17-frame spin, a 10-frame death', async () => {
+      const r = await Q(() => Object.fromEntries(Object.entries(MOVES203.MOVES).map(([k, v]) => [k, v.n])));
+      for (const k of ['windSweep', 'windChop', 'windLunge', 'windSpin']) assert.ok(r[k] >= 8, k);
+      for (const k of ['strikeSweep', 'strikeChop']) assert.ok(r[k] >= 16, k);
+      assert.equal(r.strikeSpin, 17); assert.equal(r.death, 10);
+    });
+
+    await step('two hands on the haft: the near hand within the painted right arm\'s reach, the far hand on the haft half an arm out', async () => {
+      const r = await Q(() => {
+        const out = [];
+        for (const m of ['ready', 'strikeSweep', 'strikeChop', 'strikeThrust', 'windLunge', 'stagger']) {
+          const mv = MOVES203.MOVES[m], q = MOVES203.poseAt(mv, 0.4), name = '~test.' + m;
+          PIXELFOLK.POSED.set(name, MOVES203.poseFn(q)); const { J, wp } = PIXELFOLK.pose('legionnaire', name, 0);
+          if (!(wp.both > 0.5)) continue;
+          const v = [J.handL[0] - J.handR[0], J.handL[1] - J.handR[1], J.handL[2] - J.handR[2]], along = v[0] * wp.d[0] + v[1] * wp.d[1] + v[2] * wp.d[2];
+          const off = Math.hypot(v[0] - wp.d[0] * along, v[1] - wp.d[1] * along, v[2] - wp.d[2] * along);
+          const reach = Math.hypot(J.handR[0] - J.shR[0], J.handR[1] - J.shR[1], J.handR[2] - J.shR[2]);
+          out.push({ m, off: +off.toFixed(1), along: +along.toFixed(1), reach: +reach.toFixed(1) });
+        }
+        return out;
+      });
+      assert.ok(r.length >= 5, JSON.stringify(r));
+      for (const h of r) { assert.ok(h.off < 4, 'far hand off the haft ' + JSON.stringify(h)); assert.ok(h.along > 12 && h.along < 34, 'far hand along the haft ' + JSON.stringify(h)); assert.ok(h.reach < 27, 'near hand at the body ' + JSON.stringify(h)); }
+    });
+
+    await step('the figures nobody poses are untouched: the skeleton\'s own idle has no grip, no slide, no own arm length', async () => {
+      const r = await Q(() => { const q = PIXELFOLK.pose('legionnaire', 'idle', 0); return { grip: q.wp.grip, slide: q.wp.slide, len: q.P.armR.len }; });
+      assert.equal(r.grip, undefined); assert.equal(r.slide, undefined); assert.equal(r.len, undefined);
+    });
+
+    await step('in a fight (the new fight rules) each wind-up is followed by its blow, in the order sweep, chop, lunge', async () => {
+      const r = await Q(() => { __stage(); const e = __foe(19.5, 7.9); return __moves(e, 420); });
+      const s = r.join(' ');
+      assert.ok(/windSweep strikeSweep/.test(s), s); assert.ok(/windChop strikeChop/.test(s), s); assert.ok(/windLunge strikeLunge/.test(s), s);
+      assert.ok(s.indexOf('strikeSweep') < s.indexOf('strikeChop') && s.indexOf('strikeChop') < s.indexOf('strikeLunge'), s);
+    });
+
+    await step('close in, the thrust', async () => {
+      const r = await Q(() => { __stage(); const e = __foe(19.5, 8.35); return __moves(e, 200); });
+      assert.ok(/windThrust strikeThrust/.test(r.join(' ')), r.join(' '));
+    });
+
+    await step('presentation only: the same seeded fight comes out the same, step for step, with the moves on or off', async () => {
+      const r = await Q(() => {
+        const run = (on) => { __stage(on); const e = __foe(19.5, 7.9); const tr = []; let rc = 0; for (let i = 0; i < 360; i++) { __tick(i); rc += __rc; if (i % 6 === 5) { if (i === 125) attack('chop down'); tr.push([G.player.hp, e.hp, +e.x.toFixed(4), +e.y.toFixed(4), +(+e.cool).toFixed(4)].join(',')); } } return { tr, rc }; };
+        const a = run(true), b = run(false); let diff = -1; for (let i = 0; i < a.tr.length; i++) if (a.tr[i] !== b.tr[i]) { diff = i; break; }
+        return { diff, rca: a.rc, rcb: b.rc, n: a.tr.length, hit: a.tr[a.tr.length - 1] };
+      });
+      assert.equal(r.diff, -1, 'first difference at sample ' + r.diff); assert.equal(r.rca, r.rcb, 'the game drew the same random numbers'); assert.ok(r.n > 50);
+    });
+
+    await step('off, the game draws its Legionnaire as before (none of these frames)', async () => {
+      const r = await Q(() => { __stage(false); const e = __foe(19.5, 7.9); for (let i = 0; i < 60; i++) __tick(i); const s = animDirectionalSprite(e).sprite; let ours = false; for (const [, v] of MOVES203.frames) if (v.sprite === s) ours = true; return { ours, m: e._m203 }; });
+      assert.equal(r.ours, false); assert.ok(!r.m);
+    });
+
+    await step('reduce motion: the guard and the stagger stand still', async () => {
+      const r = await Q(() => { __stage(); GFX.reduceMotion = true; const e = __foe(19.5, 7.9); const is = new Set(); for (let i = 0; i < 100; i++) { __tick(i); if (e._m203 && e._m203.mv === 'ready') is.add(e._m203.i); } GFX.reduceMotion = false; return [...is]; });
+      assert.ok(r.length <= 1, JSON.stringify(r));
+    });
+
+    await step('the death: kneeling on the planted haft, then down; the body stays and can be searched', async () => {
+      const r = await Q(() => {
+        __stage(); LOOT.legionnaire.chance = 1; const e = __foe(19.5, 7.9); for (let i = 0; i < 20; i++) __tick(i);
+        e.hp = 1; killEnemy(e);
+        const held = G.ents.filter((o) => o.kind === 'item' && o.m203held && !o.dead), ghost = G.ents.find((o) => o.m203die);
+        const shown = []; for (let i = 0; i < 280; i++) { window.__vt += 1000 / 60; animFrame(); const s = animDirectionalSprite(ghost); shown.push(s && s.sprite); }
+        LOOT.legionnaire.chance = 0.6;
+        return { held: held.length, hidden: held.every((o) => o.hidden), loot: ghost && ghost.loot.length, use: ghost && ghost.use, label: ghost && ghost.label, corpse: ghost && ghost.corpse, kinds: new Set(shown).size, item: held[0] && held[0].item };
+      });
+      assert.equal(r.held, 1); assert.equal(r.hidden, true); assert.equal(r.loot, 1);
+      assert.equal(r.corpse, true); assert.equal(r.use, 'm203corpse'); assert.ok(/search/.test(r.label));
+      assert.ok(r.kinds >= 8, 'the death plays through its frames: ' + r.kinds);
+    });
+
+    await step('searching the body opens its window; Take puts what he carried in your keeping', async () => {
+      const before = await Q(() => ({ gold: G.player.gold, inv: JSON.stringify(G.player.inv) }));
+      await Q(() => { const c = G.ents.find((o) => o.use === 'm203corpse'); useDeco(c); });
+      assert.equal(await Q(() => G.openPanel), 'm203corpse'); assert.equal(await Q(() => G.state), 'panel', 'the window holds the game');
+      const rows = await page.locator('#m203-list li').count(); assert.equal(rows, 1);
+      await page.locator('#m203-list li button').first().click();
+      const after = await Q(() => ({ gold: G.player.gold, inv: JSON.stringify(G.player.inv), left: G.ents.filter((o) => o.m203held && !o.dead).length, lead: document.getElementById('m203-lead') && document.getElementById('m203-lead').textContent }));
+      assert.ok(after.gold !== before.gold || after.inv !== before.inv, 'something was taken'); assert.equal(after.left, 0);
+      assert.ok(/nothing/.test(after.lead), 'the window then says the body is empty');
+      await page.locator('#m203-leave').click(); assert.equal(await Q(() => G.openPanel), null); assert.equal(await Q(() => G.state), 'play');
+    });
+
+    await step('a save made before the search keeps the loot, lying on the ground where he fell', async () => {
+      const r = await Q(() => {
+        __stage(); LOOT.legionnaire.chance = 1; const e = __foe(19.5, 7.9); for (let i = 0; i < 10; i++) __tick(i); e.hp = 1; killEnemy(e); LOOT.legionnaire.chance = 0.6;
+        const it = G.ents.find((o) => o.m203held && !o.dead); const snap = snapshotGame(), m = snap.maps.clearing, saved = m.extra.find((o) => o.kind === 'item' && o.item === it.item && Math.abs(o.x - it.x) < 1e-6);
+        return { inSave: !!saved, savedHidden: saved ? !!saved.hidden : null, stillHidden: it.hidden };
+      });
+      assert.equal(r.inSave, true); assert.equal(r.savedHidden, false); assert.equal(r.stillHidden, true);
+    });
+
+    await step('leaving the map lets the body\'s loot go: it lies on the ground, not hidden for ever', async () => {
+      const r = await Q(() => {
+        __stage(); LOOT.legionnaire.chance = 1; const e = __foe(19.5, 7.9); for (let i = 0; i < 10; i++) __tick(i); e.hp = 1; killEnemy(e); LOOT.legionnaire.chance = 0.6;
+        const it = G.ents.find((o) => o.m203held && !o.dead), list = G.ents; loadMap('oakhaven'); return { found: !!it, hidden: it && it.hidden, held: it && it.m203held, still: list.includes(it) };
+      });
+      assert.equal(r.found, true); assert.equal(r.hidden, false); assert.equal(r.held, false); assert.equal(r.still, true);
+    });
+
+    await step('the paint allowance is shared: six Legionnaires at once paint at most two new frames a frame (one every third when slow)', async () => {
+      const r = await Q(() => {
+        const run = (dt) => { __stage(); MOVES203.clear(); for (let k = 0; k < 6; k++) __foe(17.5 + k * 0.8, 6.5); let worst = 0, total = 0; for (let i = 0; i < 90; i++) { const d0 = MOVES203.stats.drawn; __seed(9000 + i); window.__vt += dt * 1000; update(Math.min(dt, 1 / 30)); animFrame(); for (const e of G.ents) if (e.kind === 'enemy' && !e.dead) { animDirectionalSprite(e); animDirectionalSprite(e); } const n = MOVES203.stats.drawn - d0; worst = Math.max(worst, n); total += n; } return { worst, total }; };
+        return { fast: run(1 / 60), slow: run(1 / 15) };
+      });
+      assert.ok(r.fast.worst <= 2 && r.fast.total > 10, JSON.stringify(r)); assert.ok(r.slow.worst <= 1, JSON.stringify(r));
+    });
+
+    await step('the spin plays whole at play speed: every one of its frames is shown', async () => {
+      const r = await Q(() => { __stage(); MOVES203.force('Spin'); const e = __foe(19.5, 7.9); const is = new Set(); for (let i = 0; i < 400; i++) { __tick(i); if (e._m203 && e._m203.mv === 'strikeSpin') is.add(e._m203.i); } MOVES203.force(null); return is.size; });
+      assert.ok(r >= 15, 'frames of the spin shown: ' + r);
+    });
+
+    await step('off, the loot falls to the ground as before', async () => {
+      const r = await Q(() => { __stage(false); LOOT.legionnaire.chance = 1; const e = __foe(19.5, 7.9); e.hp = 1; killEnemy(e); LOOT.legionnaire.chance = 0.6; const it = G.ents.filter((o) => o.kind === 'item' && !o.dead && Math.hypot(o.x - e.x, o.y - e.y) < 1); return { n: it.length, hidden: it.some((o) => o.hidden || o.m203held), ghost: !!G.ents.find((o) => o.m203die) }; });
+      assert.equal(r.n, 1); assert.equal(r.hidden, false); assert.equal(r.ghost, false);
+    });
+
+    await step('script order: moves203 after the painted figures, before strike200; mast123 stays last', async () => {
+      const r = await Q(() => [...document.querySelectorAll('script[src]')].map((s) => s.getAttribute('src').split('?')[0]));
+      const i = (f) => r.indexOf(f);
+      assert.ok(i('js/moves203.js') > i('js/paintfolk76.js') && i('js/moves203.js') < i('js/strike200.js')); assert.equal(r[r.length - 1], 'js/mast123.js');
+    });
+
+    await step('no page errors and no moves203 warnings', async () => { assert.deepEqual(errors, []); });
+  } catch (e) { failed++; console.log('FAIL setup: ' + e.message); }
+  await browser.close();
+  console.log(`moves203: ${passed} passed, ${failed} failed`);
+  process.exit(failed ? 1 : 0);
+})();
