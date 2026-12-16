@@ -132,6 +132,7 @@ const MOVES203 = (() => {
   };
   // [PROPOSED] the order his blows are shown in (every blow is the game's one blow); close in, the thrust
   const MOVES203_FORCE = { v: null };   // (tools: one blow every time, for films; never set in play)
+  function MOVES203_clear() { for (const [, v] of frames) release(v.sprite); frames.clear(); bytes = 0; }
   const ORDER = ['Sweep', 'Chop', 'Lunge', 'Sweep', 'Chop', 'Spin'], CLOSE = 0.85;
   const DUR = { Sweep: 0.48, Chop: 0.48, Thrust: 0.36, Lunge: 0.52, Spin: 0.85 };   // the blow after its wind-up, in seconds
 
@@ -172,9 +173,14 @@ const MOVES203 = (() => {
   // A frame is painted the first time it is needed and kept (least recently used dropped past the cap). At most a few
   // new frames are painted in any one animation tick; until one exists, the nearest of the same move already painted
   // stands in, or the game's own picture.
-  const CAP = 32 * 1024 * 1024;
+  const CAP = ((typeof navigator !== 'undefined' && navigator.deviceMemory && navigator.deviceMemory <= 4) ? 16 : 32) * 1024 * 1024;
   const frames = new Map();   // 'move|i|octant' -> { sprite, used }
-  let bytes = 0, stamp = 0, budget = 0;
+  let bytes = 0, stamp = 0, budget = 0, tick = -1, tickNo = 0;
+  // the paint allowance, shared by every Legionnaire in a frame and set as the painted figures set theirs
+  // (js/paintfolk76.js allowance(): two a frame; one every third frame once frames are already slow)
+  const allowance = () => { try { const T = ANIM.T; if (T !== tick) { tick = T; tickNo++; budget = ANIM.dt > 0.05 ? (tickNo % 3 === 0 ? 1 : 0) : 2; } } catch (e) { /* no clock */ } };
+  const release = (sp) => { try { if (typeof R3D !== 'undefined' && R3D.sprites && R3D.sprites.release && sp) { R3D.sprites.release(sp); if (sp._half) R3D.sprites.release(sp._half); } } catch (e) { /* no atlas */ } };
+  const sizeOf = (sp) => sp.data.byteLength + (sp._half ? sp._half.data.byteLength : 0);
   const stats = { drawn: 0, stoodIn: 0, ms: 0 };
   const frameKey = (m, i, o) => m + '|' + i + '|' + o;
   function drawFrame(m, i, o) {
@@ -190,16 +196,21 @@ const MOVES203 = (() => {
     return s;
   }
   // toppling: the death's last frame from this side tipped back about its feet, a third and two thirds of the way down
-  const TIPS = 2;
+  const TIPS = 2, DIE = 3.2;   // the death's pictures, seconds (the game's own fall, js/anim.js, still ends at its own time)
   function tipFrame(o, j) {
-    const base = getFrame('death', MOVES.death.n - 1, o, true); if (!base) return null;
+    const base = frames.has(frameKey('death', MOVES.death.n - 1, o)) ? getFrame('death', MOVES.death.n - 1, o) : null; if (!base) return null;
     const w = base.w, h = base.h, src = base.data, a = -(j / (TIPS + 1)) * Math.PI / 2, ca = Math.cos(a), sa = Math.sin(a);
-    const px = (base.cx != null ? base.cx : 0.5) * w, py = h - 1, Wd = 2 * h, data = new Uint32Array(Wd * h), qx = Wd / 2;
+    const px = (base.cx != null ? base.cx : 0.5) * w, py = h - 1, Wd = 2 * h, full = new Uint32Array(Wd * h), qx = Wd / 2;
+    let x0 = Wd, x1 = -1, y0 = h;
     for (let y = 0; y < h; y++) for (let x = 0; x < Wd; x++) {
       const dx = x - qx, dy = y - py, sx = Math.round(px + dx * ca + dy * sa), sy = Math.round(py - dx * sa + dy * ca);
-      if (sx >= 0 && sx < w && sy >= 0 && sy < h) { const p = src[sy * w + sx]; if ((p >>> 24) > 100) data[y * Wd + x] = p; }
+      if (sx >= 0 && sx < w && sy >= 0 && sy < h) { const p = src[sy * w + sx]; if ((p >>> 24) > 100) { full[y * Wd + x] = p; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; } }
     }
-    return { w: Wd, h, data, hs: base.hs, cx: 0.5, dy: base.dy || 0, paintfolk: true };
+    if (x1 < 0) return null;
+    // cropped to the ink, keeping the feet's point at the same place across (cx) and the ground at the bottom
+    const half = Math.max(qx - x0, x1 - qx) + 1, L = Math.max(0, Math.floor(qx - half)), Wc = Math.min(Wd, Math.ceil(qx + half)) - L, Hc = h - y0, data = new Uint32Array(Wc * Hc);
+    for (let y = 0; y < Hc; y++) data.set(full.subarray((y + y0) * Wd + L, (y + y0) * Wd + L + Wc), y * Wc);
+    return { w: Wc, h: Hc, data, hs: base.hs * Hc / h, cx: (qx - L) / Wc, dy: base.dy || 0, paintfolk: true };
   }
   // a lying body: the death's last frame seen from the side, laid on its back along the ground
   function lyingFrame() {
@@ -218,15 +229,16 @@ const MOVES203 = (() => {
   }
   function getFrame(m, i, o, force) {
     const key = frameKey(m, i, o), hit = frames.get(key);
-    if (hit) { hit.used = ++stamp; return hit.sprite; }
+    if (hit) { frames.delete(key); frames.set(key, hit); return hit.sprite; }
     if (!force && budget <= 0) return null;
     budget--;
     let s = null;
     try { s = m === 'lying' ? lyingFrame() : m === 'tip' ? tipFrame(o, i) : drawFrame(m, i, o); } catch (e) { warnOnce('draw ' + m, e); return null; }
     if (!s) return null;
-    const b = s.data.byteLength;
-    while (bytes + b > CAP && frames.size) { let ok = null, ov = null; for (const [k, en] of frames) if (!ov || en.used < ov.used) { ok = k; ov = en; } bytes -= ov.sprite.data.byteLength; frames.delete(ok); }
-    frames.set(key, { sprite: s, used: ++stamp }); bytes += b;
+    const b = s.data.byteLength * 1.25;   // with room for its far copy
+    // the least recently used go first (the map keeps them in that order: a frame used is moved to its end)
+    while (bytes + b > CAP && frames.size) { const [ok, ov] = frames.entries().next().value; bytes -= ov.b; frames.delete(ok); release(ov.sprite); }
+    frames.set(key, { sprite: s, b }); bytes += b;
     return s;
   }
   // the frame asked for, or the nearest already painted of the same move and side, or none
@@ -263,12 +275,13 @@ const MOVES203 = (() => {
     // a blow fell (js/anim.js saw the cooldown wind again): the strike, its follow-through and recovery
     const near = Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) < CLOSE, upNext = () => MOVES203_FORCE.v || (near ? 'Thrust' : ORDER[M.blows % ORDER.length]);
     // a blow fell: the new fight's wind-up ended (it landed, or swung at air), or the game's cooldown wound up again
-    const fell = (M.s200 === 'wind' && e.s200 !== 'wind' && !(e.stun > 0)) || (M.cool0 != null && (e.cool || 0) > M.cool0 + 0.5 && e.s200 !== 'wind' && M.s200 !== 'wind') || e._strike > 0.3;
-    M.s200 = e.s200; M.cool0 = e.cool || 0;
+    // (rising edges, so a slow frame cannot miss one; on a co-op guest's copy the host's blow arrives as _atk)
+    const atk = e._atk || 0, fell = (M.s200 === 'wind' && e.s200 !== 'wind' && !(e.stun > 0)) || (atk > (M.atk0 || 0) + 0.05) || (M.cool0 != null && (e.cool || 0) > M.cool0 + 0.5 && e.s200 !== 'wind' && M.s200 !== 'wind');
+    M.s200 = e.s200; M.cool0 = e.cool || 0; M.atk0 = atk;
     if (fell && !(M.strikeT > 0)) { M.var = M.next || upNext(); M.next = null; M.blows++; M.dur = DUR[M.var]; M.strikeT = M.dur; set('strike' + M.var); M.t = 0; }
     if (M.strikeT > 0) M.strikeT -= dt;
     // hit: a flinch, away from the side the blow came from
-    if (e._hurt > 0.28 && M.hurt0 <= 0.28) {
+    if ((e._hurt || 0) > (M.hurt0 || 0) + 0.05) {
       const c = Engine.cam, rel = Math.atan2(c.y - e.y, c.x - e.x) - (Number.isFinite(e.facing) ? e.facing : 0), s = Math.sin(rel);
       M.flinch = Math.abs(s) < 0.45 ? 'flinchBack' : s > 0 ? 'flinchR' : 'flinchL'; M.flinchT = 0.32; set(M.flinch); M.t = 0;
     }
@@ -278,6 +291,7 @@ const MOVES203 = (() => {
     if (e.stun > 0) mv = 'stagger';
     else if (M.strikeT > 0) { mv = 'strike' + M.var; prog = 1 - M.strikeT / M.dur; }
     else if (M.flinchT > 0) { mv = M.flinch; prog = 1 - M.flinchT / 0.32; }
+    else if (e._p19wind && !(e._strike > 0)) { if (!M.next) M.next = upNext(); mv = 'wind' + M.next; prog = clamp(M.mv === mv ? M.t / 0.45 : 0, 0, 1); }   // a co-op guest: the host says it is winding up
     else if (e.state === 'chase' && (e.s200 === 'wind' || (d.reach && e.cool != null && e.cool < 0.38 && Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) < d.reach + 0.35 && !(typeof STRIKE200 !== 'undefined' && STRIKE200.S.on)))) {
       if (!M.next) M.next = upNext();
       const next = M.next, Wd = typeof STRIKE200 !== 'undefined' ? STRIKE200.windOf(e) : 0.38;
@@ -304,6 +318,7 @@ const MOVES203 = (() => {
       const face0 = e && e.facing, ax = e && e._ax, ay = e && e._ay;
       const r = _ac.apply(this, arguments);
       try {
+        if (!on() && frames.size && !(GFX[FLAG])) MOVES203_clear();
         if (ours(e) && e.kind === 'enemy') {
           // a foe shoved back by a blow keeps its face to the blow: the game turns a sprite to the way it moves, so every
           // knock-back showed its back for a moment, and a stagger showed it the whole time (the game does not turn a stunned foe)
@@ -311,11 +326,11 @@ const MOVES203 = (() => {
             const mx = e.x - ax, my = e.y - ay, tx = Math.cos(face0), ty = Math.sin(face0);
             if (mx * tx + my * ty < 0) e.facing = face0;
           }
-          budget = Math.max(budget, 2);
+          allowance();
           e._m203 = choose(e, dt || 0);
           // the frames carry the motion: the procedural bounce and squash step back
           e.animSkew = 0; e.animLift = 0; e.animSX = 1; e.animSY = 1;
-        } else if (e && e._m203) e._m203 = null;
+        } else if (e && (e._m203 || e._m)) { e._m203 = null; e._m = null; }
       } catch (err) { warnOnce('choose', err); e._m203 = null; }
       return r;
     };
@@ -323,9 +338,11 @@ const MOVES203 = (() => {
     animDirectionalSprite = function (e) {
       try {
         if (e && e.m203die && on()) {
-          const k = clamp((e.dieT || 0) / Math.max(0.01, e.dieDur || 1), 0, 1), o = octantOf(e, Engine.cam);
+          allowance(); if (e.m203T0 == null) e.m203T0 = ANIM.T;
+          const k = clamp((ANIM.T - e.m203T0) / DIE, 0, 1), o = octantOf(e, Engine.cam);
+          if (k >= 1 && e.corpse && e.loot && e.use !== 'm203corpse') { e.use = 'm203corpse'; e.nopick = false; e.label = LT.label; }
           // the death plays over seven tenths of the time, then the body topples (two tipped frames) and lies
-          const K = 0.8, s = e.corpse || k >= 1 ? getFrame('lying', 0, 0, true)
+          const K = 0.8, s = k >= 1 ? (getFrame('lying', 0, 0) || frameOrNear('death', MOVES.death.n - 1, o))
             : k < K ? frameOrNear('death', Math.round(k / K * (MOVES.death.n - 1)), o)
             : (getFrame('tip', 1 + Math.min(TIPS - 1, Math.floor((k - K) / (1 - K) * TIPS)), o) || frameOrNear('death', MOVES.death.n - 1, o));
           if (s) return { sprite: sized(e, s), flip: false };
@@ -333,7 +350,7 @@ const MOVES203 = (() => {
           const o8 = octantOf(e, Engine.cam), s = frameOrNear(e._m203.mv, e._m203.i, o8);
           // the blow is painted ahead while he winds up (what this tick's allowance leaves), so it plays whole
           if (/^wind/.test(e._m203.mv) && budget > 0) { const sm = 'strike' + e._m203.mv.slice(4), n = MOVES[sm] ? MOVES[sm].n : 0; for (let j = 0; j < n && budget > 0; j++) if (!frames.has(frameKey(sm, j, o8))) getFrame(sm, j, o8); }
-          if (s) return { sprite: sized(e, s), flip: false };
+          if (s) { e._pk = s; return { sprite: sized(e, s), flip: false }; }
         }
       } catch (err) { warnOnce('sprite', err); }
       return _dir.apply(this, arguments);
@@ -341,12 +358,12 @@ const MOVES203 = (() => {
     const _sd = animSpawnDeath;
     animSpawnDeath = function (src) {
       const g = _sd.apply(this, arguments);
-      try { if (g && ours(src)) { g.m203die = true; g.facing = src.facing; g.dieDur = 3.2; g.dieStyle = 'fall'; g.loot = src.m203loot || []; for (const it of g.loot) { it.x = src.x; it.y = src.y; } } } catch (err) { warnOnce('death', err); }
+      try { if (g && ours(src)) { g.m203die = true; g.facing = src.facing; g.dieStyle = 'fall'; g.m203T0 = typeof ANIM !== 'undefined' ? ANIM.T : 0; if (src.m203loot) g.loot = src.m203loot; } } catch (err) { warnOnce('death', err); }
       return g;
     };
     // the corpse keeps lying (js/anim.js animDying stops at its last stage)
     const _ad = animDying;
-    animDying = function (e, dt) { const r = _ad.apply(this, arguments); if (e && e.m203die) { budget = Math.max(budget, 3); if (e.corpse && e.use !== 'm203corpse') { e.use = 'm203corpse'; e.nopick = false; e.label = LT.label; } e.animSkew = 0; e.animLift = 0; e.animSX = 1; e.animSY = 1; e.animAlpha = 1; } return r; };
+    animDying = function (e, dt) { const r = _ad.apply(this, arguments); if (e && e.m203die) { allowance(); e.animSkew = 0; e.animLift = 0; e.animSX = 1; e.animSY = 1; e.animAlpha = 1; } return r; };
   }
 
   // ---------------------------------------------------------------- the corpse keeps what he carried
@@ -355,13 +372,19 @@ const MOVES203 = (() => {
   // stays with the body: it lies where he falls, and a search opens a window of what he carries. A save is taken with
   // the item lying out on the ground, as before, so a game loaded later finds it beside where the body was.
   const LT = { title: 'The fallen Legionnaire', lead: 'You search the body. The plate is still warm, and the bell is silent.', empty: 'He carries nothing you can use.', take: 'Take', all: 'Take all', leave: 'Leave', label: 'A fallen Carillon Legionnaire (search)' };
+  const coop = () => { try { if (typeof PARTNER19 !== 'undefined' && PARTNER19.active && PARTNER19.active()) return true; if (typeof SYNC19 !== 'undefined' && SYNC19._internal && (SYNC19._internal.H.gs || SYNC19._internal.C.on)) return true; } catch (e) { /* none */ } return false; };
+  // what a body still holds is let go (it lies on the ground, as the game would have dropped it) when its map is left
+  const letGo = () => { try { for (const o of G.ents || []) if (o && o.m203held) { o.hidden = !!o.dead; o.m203held = false; } } catch (e) { /* none */ } };
   const heldOf = (c) => (c && c.loot ? c.loot.filter((it) => it && !it.dead) : []);
   function openCorpse(c) {
-    const items = heldOf(c);
+    if (G.state !== 'play' && G.openPanel !== 'm203corpse') return;
+    if (G.dead) return;
+    G.state = 'panel'; G.touch && (G.touch.fx = G.touch.fy = 0);
+    const items = G.ents.includes(c) ? heldOf(c) : [];
     openModal('<h2 id="m203-h"></h2><p class="muted" id="m203-lead"></p><ul id="m203-list" class="m203-loot"></ul><div class="btns" id="m203-btns"></div>', 'm203corpse');
     const $$ = (id) => document.getElementById(id);
     $$('m203-h').textContent = LT.title; $$('m203-lead').textContent = items.length ? LT.lead : LT.empty;
-    const take = (it) => { it.hidden = false; it.m203held = false; it.x = c.x; it.y = c.y; pickUp(it); };
+    const take = (it) => { if (!G.ents.includes(it) || it.dead) return; it.hidden = false; it.m203held = false; pickUp(it); };
     for (const it of items) {
       const li = document.createElement('li'), name = document.createElement('span'), b = document.createElement('button');
       name.textContent = (ITEMS[it.item] && ITEMS[it.item].name) || it.item; b.className = 'dfbtn small'; b.textContent = LT.take;
@@ -370,13 +393,14 @@ const MOVES203 = (() => {
     }
     const btn = (t, f, id) => { const b = document.createElement('button'); b.className = 'dfbtn'; b.id = id; b.textContent = t; b.onclick = f; $$('m203-btns').appendChild(b); };
     if (items.length > 1) btn(LT.all, () => { for (const it of heldOf(c)) take(it); if (G.openPanel === 'm203corpse') openCorpse(c); }, 'm203-all');
-    btn(LT.leave, () => closeModal(), 'm203-leave');
+    btn(LT.leave, () => { closeModal(); G.state = 'play'; G.keys = {}; }, 'm203-leave');
   }
   function wireLoot() {
     if (typeof dropLoot !== 'function') return;
     const _dl = dropLoot;
     dropLoot = function (e) {
-      if (!(on() && e && e.kind === 'enemy' && e.sprite === ID && typeof msg === 'function')) return _dl.apply(this, arguments);
+      // (in co-op the loot falls as before: the guest's copy of the body carries nothing to search)
+      if (!(on() && e && e.kind === 'enemy' && e.sprite === ID && typeof msg === 'function') || coop()) return _dl.apply(this, arguments);
       const n0 = G.ents.length, _msg = msg; let r;
       msg = function (t) { if (typeof t === 'string' && /^Something falls from/.test(t)) return; return _msg.apply(this, arguments); };
       try { r = _dl.apply(this, arguments); } finally { msg = _msg; }
@@ -386,6 +410,7 @@ const MOVES203 = (() => {
       return r;
     };
     if (typeof useDeco === 'function') { const _ud = useDeco; useDeco = function (e) { if (e && e.use === 'm203corpse') { try { openCorpse(e); } catch (err) { warnOnce('corpse', err); } return; } return _ud.apply(this, arguments); }; }
+    if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { letGo(); return _lm.apply(this, arguments); }; }
     // a save sees the held items lying on the ground (the body itself is never saved: it passes with the visit)
     if (typeof snapshotGame === 'function') {
       const _sg = snapshotGame;
@@ -413,6 +438,6 @@ const MOVES203 = (() => {
   } catch (e) { warnOnce('options', e); }
 
   try { if (typeof animCreature === 'function' && typeof animDirectionalSprite === 'function') { wire(); wireLoot(); } } catch (e) { warnOnce('wire', e); }
-  return { MOVES, READY, poseAt, poseFn, octantOf, getFrame, frames, stats, choose, TX, FLAG, ORDER, DUR, LT, force: (v) => { MOVES203_FORCE.v = v || null; }, openCorpse, clear() { frames.clear(); bytes = 0; }, bytes: () => bytes };
+  return { MOVES, READY, poseAt, poseFn, octantOf, getFrame, frames, stats, choose, TX, FLAG, ORDER, DUR, LT, force: (v) => { MOVES203_FORCE.v = v || null; }, openCorpse, clear: () => MOVES203_clear(), bytes: () => bytes };
 })();
 if (typeof window !== 'undefined') window.MOVES203 = MOVES203;

@@ -132,7 +132,7 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
         __stage(); LOOT.legionnaire.chance = 1; const e = __foe(19.5, 7.9); for (let i = 0; i < 20; i++) __tick(i);
         e.hp = 1; killEnemy(e);
         const held = G.ents.filter((o) => o.kind === 'item' && o.m203held && !o.dead), ghost = G.ents.find((o) => o.m203die);
-        const shown = []; for (let i = 0; i < 260; i++) { window.__vt += 1000 / 60; animFrame(); const s = animDirectionalSprite(ghost); shown.push(s && s.sprite); }
+        const shown = []; for (let i = 0; i < 280; i++) { window.__vt += 1000 / 60; animFrame(); const s = animDirectionalSprite(ghost); shown.push(s && s.sprite); }
         LOOT.legionnaire.chance = 0.6;
         return { held: held.length, hidden: held.every((o) => o.hidden), loot: ghost && ghost.loot.length, use: ghost && ghost.use, label: ghost && ghost.label, corpse: ghost && ghost.corpse, kinds: new Set(shown).size, item: held[0] && held[0].item };
       });
@@ -144,13 +144,13 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
     await step('searching the body opens its window; Take puts what he carried in your keeping', async () => {
       const before = await Q(() => ({ gold: G.player.gold, inv: JSON.stringify(G.player.inv) }));
       await Q(() => { const c = G.ents.find((o) => o.use === 'm203corpse'); useDeco(c); });
-      assert.equal(await Q(() => G.openPanel), 'm203corpse');
+      assert.equal(await Q(() => G.openPanel), 'm203corpse'); assert.equal(await Q(() => G.state), 'panel', 'the window holds the game');
       const rows = await page.locator('#m203-list li').count(); assert.equal(rows, 1);
       await page.locator('#m203-list li button').first().click();
       const after = await Q(() => ({ gold: G.player.gold, inv: JSON.stringify(G.player.inv), left: G.ents.filter((o) => o.m203held && !o.dead).length, lead: document.getElementById('m203-lead') && document.getElementById('m203-lead').textContent }));
       assert.ok(after.gold !== before.gold || after.inv !== before.inv, 'something was taken'); assert.equal(after.left, 0);
       assert.ok(/nothing/.test(after.lead), 'the window then says the body is empty');
-      await page.locator('#m203-leave').click(); assert.equal(await Q(() => G.openPanel), null);
+      await page.locator('#m203-leave').click(); assert.equal(await Q(() => G.openPanel), null); assert.equal(await Q(() => G.state), 'play');
     });
 
     await step('a save made before the search keeps the loot, lying on the ground where he fell', async () => {
@@ -160,6 +160,27 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
         return { inSave: !!saved, savedHidden: saved ? !!saved.hidden : null, stillHidden: it.hidden };
       });
       assert.equal(r.inSave, true); assert.equal(r.savedHidden, false); assert.equal(r.stillHidden, true);
+    });
+
+    await step('leaving the map lets the body\'s loot go: it lies on the ground, not hidden for ever', async () => {
+      const r = await Q(() => {
+        __stage(); LOOT.legionnaire.chance = 1; const e = __foe(19.5, 7.9); for (let i = 0; i < 10; i++) __tick(i); e.hp = 1; killEnemy(e); LOOT.legionnaire.chance = 0.6;
+        const it = G.ents.find((o) => o.m203held && !o.dead), list = G.ents; loadMap('oakhaven'); return { found: !!it, hidden: it && it.hidden, held: it && it.m203held, still: list.includes(it) };
+      });
+      assert.equal(r.found, true); assert.equal(r.hidden, false); assert.equal(r.held, false); assert.equal(r.still, true);
+    });
+
+    await step('the paint allowance is shared: six Legionnaires at once paint at most two new frames a frame (one every third when slow)', async () => {
+      const r = await Q(() => {
+        const run = (dt) => { __stage(); MOVES203.clear(); for (let k = 0; k < 6; k++) __foe(17.5 + k * 0.8, 6.5); let worst = 0, total = 0; for (let i = 0; i < 90; i++) { const d0 = MOVES203.stats.drawn; __seed(9000 + i); window.__vt += dt * 1000; update(Math.min(dt, 1 / 30)); animFrame(); for (const e of G.ents) if (e.kind === 'enemy' && !e.dead) { animDirectionalSprite(e); animDirectionalSprite(e); } const n = MOVES203.stats.drawn - d0; worst = Math.max(worst, n); total += n; } return { worst, total }; };
+        return { fast: run(1 / 60), slow: run(1 / 15) };
+      });
+      assert.ok(r.fast.worst <= 2 && r.fast.total > 10, JSON.stringify(r)); assert.ok(r.slow.worst <= 1, JSON.stringify(r));
+    });
+
+    await step('the spin plays whole at play speed: every one of its frames is shown', async () => {
+      const r = await Q(() => { __stage(); MOVES203.force('Spin'); const e = __foe(19.5, 7.9); const is = new Set(); for (let i = 0; i < 400; i++) { __tick(i); if (e._m203 && e._m203.mv === 'strikeSpin') is.add(e._m203.i); } MOVES203.force(null); return is.size; });
+      assert.ok(r >= 15, 'frames of the spin shown: ' + r);
     });
 
     await step('off, the loot falls to the ground as before', async () => {
