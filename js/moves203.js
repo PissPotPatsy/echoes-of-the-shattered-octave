@@ -248,7 +248,10 @@ const MOVES203 = (() => {
     const set = (mv, keepT) => { if (M.mv !== mv) { M.mv = mv; if (!keepT) M.t = 0; } };
     // a blow fell (js/anim.js saw the cooldown wind again): the strike, its follow-through and recovery
     const near = Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) < CLOSE, upNext = () => near ? 'Thrust' : ORDER[M.blows % ORDER.length];
-    if (e._strike > 0.3 && !(M.strikeT > 0)) { M.var = M.next || upNext(); M.next = null; M.blows++; M.dur = DUR[M.var]; M.strikeT = M.dur; set('strike' + M.var); M.t = 0; }
+    // a blow fell: the new fight's wind-up ended (it landed, or swung at air), or the game's cooldown wound up again
+    const fell = (M.s200 === 'wind' && e.s200 !== 'wind' && !(e.stun > 0)) || (M.cool0 != null && (e.cool || 0) > M.cool0 + 0.5 && e.s200 !== 'wind' && M.s200 !== 'wind') || e._strike > 0.3;
+    M.s200 = e.s200; M.cool0 = e.cool || 0;
+    if (fell && !(M.strikeT > 0)) { M.var = M.next || upNext(); M.next = null; M.blows++; M.dur = DUR[M.var]; M.strikeT = M.dur; set('strike' + M.var); M.t = 0; }
     if (M.strikeT > 0) M.strikeT -= dt;
     // hit: a flinch, away from the side the blow came from
     if (e._hurt > 0.28 && M.hurt0 <= 0.28) {
