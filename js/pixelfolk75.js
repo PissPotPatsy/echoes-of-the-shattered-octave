@@ -443,7 +443,13 @@ const PIXELFOLK = (() => {
     if (wp && wp.grip != null && wp.both > 0.02 && P.armL && P.armL.to) P.armL.to = add(J0.handR, mul(wp.d, wp.grip));
     resolveArm(P, J0, 'L'); resolveArm(P, J0, 'R');
     if (c.idleArms && (anim === 'idle' || anim === 'talk')) { const keep = anim === 'talk' ? P.armR : null; c.idleArms(P, J0); if (keep) { P.armR = keep; P.armL = { a: 0.05, b: 0.12, e: 0.35 }; } }
-    return { B, P, J: skeleton(B, P), wp };
+    const J = skeleton(B, P);
+    // (Phase 203) where the far hand could not reach its place on the haft, the haft turns to pass through both hands
+    if (wp && wp.grip != null && wp.both > 0.02) {
+      const v = sub(J.handL, J.handR), l = vlen(v);
+      if (l > 8) { const t = min(1, wp.both), nd = norm(add(mul(wp.d, 1 - t), mul(norm(v), t))); wp = Object.assign({}, wp, { d: nd }); }
+    }
+    return { B, P, J, wp };
   }
   function render(id, anim, phase, yaw) {
     const c = C[id]; if (!c) return null;

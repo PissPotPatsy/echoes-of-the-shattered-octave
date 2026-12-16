@@ -73,8 +73,8 @@ const MOVES203 = (() => {
   const SWEEP_OUT = { wpn: W([-14, 8, 90], [-0.9, 0.42, 0], 1, 28), twC: -0.95, twP: -0.25, lean: 0.2, fwd: 6, headPitch: 0.15, legL: { a: 0.6, k: 0.6, f: 0 }, legR: { a: -0.45, k: 0.12, f: -0.25 } };
   const CHOP_UP = { wpn: W([6, -4, 118], [0.35, -0.45, 0.82], 1, 22), twC: 0.6, twP: 0.15, lean: -0.14, headPitch: -0.05, legL: { a: 0.22, k: 0.18, f: 0 }, legR: { a: -0.34, k: 0.14, f: 0 } };
   const CHOP_MID = { wpn: W([4, 10, 116], [0.3, 0.7, 0.65], 1, 24), twC: 0.2, lean: 0.08, fwd: 3, headPitch: 0.1, legL: { a: 0.42, k: 0.4, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.1 } };
-  const CHOP_HIT = { wpn: W([-2, 18, 96], [-0.15, 0.9, -0.4], 1, 28), twC: -0.55, twP: -0.15, lean: 0.36, fwd: 8, headPitch: 0.35, legL: { a: 0.66, k: 0.75, f: 0 }, legR: { a: -0.46, k: 0.14, f: -0.25 } };
-  const CHOP_OUT = { wpn: W([-10, 12, 80], [-0.55, 0.55, -0.62], 1, 26), twC: -0.85, twP: -0.2, lean: 0.44, fwd: 9, headPitch: 0.42, legL: { a: 0.72, k: 0.9, f: 0 }, legR: { a: -0.48, k: 0.16, f: -0.25 } };
+  const CHOP_HIT = { wpn: W([-2, 18, 96], [-0.15, 0.9, -0.4], 1, 22), twC: -0.55, twP: -0.15, lean: 0.36, fwd: 8, headPitch: 0.35, legL: { a: 0.66, k: 0.75, f: 0 }, legR: { a: -0.46, k: 0.14, f: -0.25 } };
+  const CHOP_OUT = { wpn: W([-10, 12, 80], [-0.55, 0.55, -0.62], 1, 22), twC: -0.85, twP: -0.2, lean: 0.44, fwd: 9, headPitch: 0.42, legL: { a: 0.72, k: 0.9, f: 0 }, legR: { a: -0.48, k: 0.16, f: -0.25 } };
   const THRUST_BACK = { wpn: W([-12, -6, 84], [0.08, 0.97, 0.2], 1, 24), twC: 0.35, lean: -0.06, headPitch: 0.15, legL: { a: 0.2, k: 0.25, f: 0 }, legR: { a: -0.25, k: 0.15, f: 0 } };
   const THRUST_IN = { wpn: W([-8, 22, 88], [0.05, 0.99, 0.1], 1, 30), twC: 0.05, lean: 0.26, fwd: 7, headPitch: 0.2, legL: { a: 0.5, k: 0.5, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.2 } };
   const LUNGE_BACK = { wpn: W([-14, -14, 92], [0.04, 1, 0.08], 1, 20, 80), twC: 0.45, twP: 0.15, lean: -0.1, headPitch: 0.15, legL: { a: 0.15, k: 0.3, f: 0 }, legR: { a: -0.3, k: 0.25, f: 0 } };
