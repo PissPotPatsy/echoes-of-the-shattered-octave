@@ -10,6 +10,7 @@
 //   block=0              raise the guard this many steps before each foe's blow is due (0: never)
 //   back=0               step back out of reach at this step (0: never)      tod=0.45  hp=400  seed=77
 //   eval=EXPR            evaluate EXPR in the page after the last frame and print it (for probing a film)
+//   before=EXPR          evaluate EXPR in the page before the first frame (staging a case: LOOT odds, say)
 //   shot=FILE            after eval, a screenshot of the whole window (a panel the eval opened, say)
 //   dump=1               print the foe's entities (the foe, its death ghost, its body) every frame
 //   moves=on|off         the Legionnaire's full set of moves (js/moves203.js); kill=N  the foe's health set to 1 at step N
@@ -61,6 +62,7 @@ A.every = String(Math.max(1, +A.every | 0)); A.steps = String(Math.max(+A.every,
     const m203 = GFX.moves203; if (typeof MOVES203 !== 'undefined') GFX.moves203 = true; const preset = PRESETS.current(); GFX.moves203 = m203;
     return { moves: m203 ? 'on' : 'off', preset, r3d: !!(R3D.active && R3D.active()), combat: typeof STRIKE200 !== 'undefined' && STRIKE200.S.on ? 'new' : 'old' };
   }, A);
+  if (A.before) await page.evaluate((x) => { (0, eval)(x); }, A.before);
   console.log('live', JSON.stringify(live), JSON.stringify(A));
   if (live.preset !== 'cinematic' || !live.r3d) { console.error('NOT cinematic + 3d'); await browser.close(); process.exit(2); }
   let n = 0; const __i0 = (i) => i + +A.every;
