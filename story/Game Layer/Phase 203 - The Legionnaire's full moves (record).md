@@ -1,6 +1,6 @@
 # Phase 203: the Carillon Legionnaire's full moves (record)
 
-15–16 December 2026. Branch `p203-anim2d`. Module `js/moves203.js`; small hooks in `js/pixelfolk75.js` and `js/paintfolk76.js`; test `test/moves203.test.js` (16 checks).
+15–16 December 2026. Branch `p203-anim2d`. Module `js/moves203.js`; small hooks in `js/pixelfolk75.js` and `js/paintfolk76.js`; test `test/moves203.test.js` (19 checks).
 
 ## What the owner asked
 
@@ -24,7 +24,7 @@
 - A foe shoved back by a blow now keeps facing the blow (it used to show its back for a moment, and through a whole stagger).
 - Reduce motion: the guard and the stagger stand still.
 
-**The body and its loot.** With the moves on, a Legionnaire's death plays over 3.2 s and the body stays. The game's own loot roll is made as before (same numbers, same order); the item stays with the body instead of falling. Using the body opens "The fallen Legionnaire": each item with Take, Take all, Leave. A save made before the search writes the item lying on the ground where he fell, as before, so it is never lost.
+**The body and its loot.** With the moves on, a Legionnaire's death pictures play over 3.2 s on their own clock (the game's own fall, which the rules read, still ends at its own time) and the body stays. The game's own loot roll is made as before (same numbers, same order, same place); the item stays with the body instead of lying out. Using the body opens "The fallen Legionnaire" (the game holds while it is open): each item with Take, Take all, Leave. A save made before the search writes the item lying on the ground where it fell, as before; leaving the map lets it go onto the ground too; in co-op the loot falls as before. Nothing is ever lost.
 
 **The switch.** `GFX.moves203`, an art flag (on in every preset, as the painted figures are; `GFX.plain()` turns it off), and Options → Graphics & access → **Figures: Full moves / As before**. Off, the game is as before, the loot falling to the ground included.
 
@@ -33,10 +33,20 @@
 - Book One (manuscript, line 1851): a Legionnaire "raised its hands — long pewter gauntlets, slowly". Line 1871: "The Legionnaire folded at the knees and went down onto the plank floor, slowly, the way a tent comes down when the pole is pulled, and lay there." Line 1877: the body is dragged out afterwards by its feet: a body that stays is canon.
 - Invented [PROPOSED], ruled by the owner's words above: the halberd's five blows, the grip, the kneeling on the haft, the searchable body. The books' Legionnaires seize rather than cut (roadmap C9); the seize pose from the first draft is out of the rotation and can come back.
 
+## The review (two reviewers, 16 Dec) and what was fixed
+
+- Loot held by a body was hidden for good once the map was left: now let go onto the ground on leaving.
+- The death had lengthened the game's own fall (0.8 s to 3.2 s), which guards, hunters and body-hiding read: the game's fall is back as it was; the pictures run on their own clock.
+- Flinches and blows were missed below 50 frames a second (a falling timer was read instead of its rise): now rising edges. A co-op guest now sees the host's wind-up (`_p19wind`) and blow (`_atk`); the stagger is not sent to guests yet.
+- The search window did not hold the game: it does now, and Take checks the body is still there.
+- The paint allowance is now shared and follows the painted figures' own (two a frame, one every third when frames are slow); the cache is 16 MB on a phone of 4 GB or less, counts its far copies, and gives the 3D view's atlas back the room of pictures it drops (`R3D.sprites.release`, new in `js/r3d21.js`); toppling frames are cropped to their ink; switching off frees everything.
+- Not changed: Reduce motion still plays the spin's turn and the death's fall (they carry the fight's meaning).
+
 ## Checks
 
-- `test/moves203.test.js`, 16 checks, green: every move from all eight sides; the frame counts; both hands on the haft; untouched poses for everyone else; the blows play in order under the new fight; the thrust close in; **the same seeded fight comes out the same step for step with the moves on or off, the same random numbers drawn**; off draws as before; Reduce motion; the death, the body, the window and Take; the save; loot as before when off; script order.
-- Suites green on the branch: moves203, paintfolk76, pixelfolk75, order158, strike200, sprites21, desktop, air11, bestiary20a, bestiary20b, enemy-fx, folk14, horizon20, townsfolk, creatures, folk20, body21, partner19, pwa18, story-i18n, opt8dec, sync19 (green on the rerun; red once on the dress-up crow check, the known load-timing flake on Stage 1's list).
+- `test/moves203.test.js`, 19 checks, green (the three added after the review: the map change, the shared allowance with six Legionnaires at 60 and 15 frames a second, the spin shown whole): every move from all eight sides; the frame counts; both hands on the haft; untouched poses for everyone else; the blows play in order under the new fight; the thrust close in; **the same seeded fight comes out the same step for step with the moves on or off, the same random numbers drawn**; off draws as before; Reduce motion; the death, the body, the window and Take; the save; loot as before when off; script order.
+- After the review's fixes, rerun green: moves203, r3d21, sprites21, paintfolk76, pixelfolk75, strike200, order158, pwa18, desktop, sync19, partner19, creatures, hunters13, body21.
+- Suites green on the branch before the review: moves203, paintfolk76, pixelfolk75, order158, strike200, sprites21, desktop, air11, bestiary20a, bestiary20b, enemy-fx, folk14, horizon20, townsfolk, creatures, folk20, body21, partner19, pwa18, story-i18n, opt8dec, sync19 (green on the rerun; red once on the dress-up crow check, the known load-timing flake on Stage 1's list).
 - `opt12dec` is red on the branch and on `main` alike (dress182, "4 steps with someone left"): not this phase.
 - Films: `tools/dev/fightfilm.js` now keeps the page's clock with the fight (it ran the pictures at double speed before), and takes `moves=`, `kill=`, `stun=`, `back=`, `dump=`, `before=`, `eval=` and `shot=`.
 

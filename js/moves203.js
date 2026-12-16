@@ -198,7 +198,7 @@ const MOVES203 = (() => {
   // toppling: the death's last frame from this side tipped back about its feet, a third and two thirds of the way down
   const TIPS = 2, DIE = 3.2;   // the death's pictures, seconds (the game's own fall, js/anim.js, still ends at its own time)
   function tipFrame(o, j) {
-    const base = frames.has(frameKey('death', MOVES.death.n - 1, o)) ? getFrame('death', MOVES.death.n - 1, o) : null; if (!base) return null;
+    const base = getFrame('death', MOVES.death.n - 1, o, true); if (!base) return null;
     const w = base.w, h = base.h, src = base.data, a = -(j / (TIPS + 1)) * Math.PI / 2, ca = Math.cos(a), sa = Math.sin(a);
     const px = (base.cx != null ? base.cx : 0.5) * w, py = h - 1, Wd = 2 * h, full = new Uint32Array(Wd * h), qx = Wd / 2;
     let x0 = Wd, x1 = -1, y0 = h;
@@ -342,9 +342,10 @@ const MOVES203 = (() => {
           const k = clamp((ANIM.T - e.m203T0) / DIE, 0, 1), o = octantOf(e, Engine.cam);
           if (k >= 1 && e.corpse && e.loot && e.use !== 'm203corpse') { e.use = 'm203corpse'; e.nopick = false; e.label = LT.label; }
           // the death plays over seven tenths of the time, then the body topples (two tipped frames) and lies
-          const K = 0.8, s = k >= 1 ? (getFrame('lying', 0, 0) || frameOrNear('death', MOVES.death.n - 1, o))
-            : k < K ? frameOrNear('death', Math.round(k / K * (MOVES.death.n - 1)), o)
-            : (getFrame('tip', 1 + Math.min(TIPS - 1, Math.floor((k - K) / (1 - K) * TIPS)), o) || frameOrNear('death', MOVES.death.n - 1, o));
+          // (painted whatever the allowance: a death is a few pictures, once, and what shows must not hang on the paint queue)
+          const K = 0.8, s = k >= 1 ? getFrame('lying', 0, 0, true)
+            : k < K ? getFrame('death', Math.round(k / K * (MOVES.death.n - 1)), o, true)
+            : (getFrame('tip', 1 + Math.min(TIPS - 1, Math.floor((k - K) / (1 - K) * TIPS)), o, true) || getFrame('death', MOVES.death.n - 1, o, true));
           if (s) return { sprite: sized(e, s), flip: false };
         } else if (e && e._m203 && ours(e)) {
           const o8 = octantOf(e, Engine.cam), s = frameOrNear(e._m203.mv, e._m203.i, o8);
