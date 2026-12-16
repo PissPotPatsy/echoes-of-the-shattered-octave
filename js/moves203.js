@@ -57,36 +57,35 @@ const MOVES203 = (() => {
   //   legL, legR { a: thigh forward, k: knee bend, f: foot }    armL { to: [x, y, z], pole } (the left hand held out)
   //   wpn { M: a point on the haft, d: its direction, both: the left hand on it too }   (the right hand holds the haft)
   const N3 = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
-  const W = (M, d, both) => ({ M, d: N3(d), both });
-  const REST = W([-23, 6, 72], [0.02, 0.03, 1], 0);
+  // the halberd: M the near hand (the right, held close to the body), d the way the haft runs from it toward the head,
+  // both: the far hand on the haft too, grip of the way along from the near one (about half an arm out), slide: how far
+  // down the haft the near hand holds it (toward the foot; the painting's own grip is 0)
+  // (the painting's right arm is short and bent about the haft, 15.6 and 10.5 of its pixels: the skeleton's right arm is
+  // given that length, so the painted hand lands where the skeleton's does and the haft passes through both hands)
+  const LEN_R = [15.2, 10.2];
+  const W = (M, d, both, grip, slide) => ({ M, d: N3(d), both, grip: grip == null ? 26 : grip, slide: slide == null ? 58 : slide, lenR: LEN_R });
+  const REST = W([-23, 6, 66], [0.02, 0.03, 1], 0, 20, 0);
   const STANCE = { legL: { a: 0.16, k: 0.18, f: 0 }, legR: { a: -0.12, k: 0.1, f: 0 } };
-  const READY = Object.assign({ wpn: W([-6, 16, 88], [0.12, 0.8, 0.58], 1), twC: 0.22, lean: 0.06, headPitch: 0.14 }, STANCE);
-  const RAISED = { wpn: W([-10, -6, 118], [-0.2, -0.75, 0.66], 1), twC: 0.55, twP: 0.12, lean: -0.12, headPitch: -0.05, legL: { a: 0.2, k: 0.15, f: 0 }, legR: { a: -0.3, k: 0.12, f: 0 } };
-  const CHOP = { wpn: W([2, 28, 82], [0.36, 0.9, -0.25], 1), twC: -0.85, twP: -0.15, lean: 0.34, fwd: 7, headPitch: 0.3, legL: { a: 0.62, k: 0.7, f: 0 }, legR: { a: -0.42, k: 0.12, f: -0.25 } };
-  const THROUGH = { wpn: W([4, 26, 60], [0.32, 0.64, -0.7], 1), twC: -0.72, twP: -0.15, lean: 0.44, fwd: 9, headPitch: 0.4, legL: { a: 0.72, k: 0.9, f: 0 }, legR: { a: -0.46, k: 0.16, f: -0.25 } };
-  const SEIZE_UP = { wpn: W([-24, -4, 76], [0, -0.25, 1], 0), armL: { to: [12, 8, 130], pole: [0.8, -0.2, -0.5] }, twC: -0.25, lean: -0.06, headPitch: 0.12, legL: { a: 0.08, k: 0.12, f: 0 }, legR: { a: -0.2, k: 0.12, f: 0 } };
-  const SEIZE_GO = { wpn: W([-24, 2, 74], [0, -0.1, 1], 0), armL: { to: [6, 46, 104], pole: [0.8, -0.3, -0.4] }, twC: 0.5, lean: 0.32, fwd: 8, headPitch: 0.25, legL: { a: 0.58, k: 0.6, f: 0 }, legR: { a: -0.38, k: 0.1, f: -0.2 } };
-  const SEIZE_HOLD = Object.assign({}, SEIZE_GO, { armL: { to: [6, 40, 100], pole: [0.8, -0.3, -0.4] }, lean: 0.28, fwd: 7 });
-  const SWEEP_BACK = { wpn: W([16, -10, 98], [0.82, -0.5, 0.25], 1), twC: 0.75, twP: 0.2, lean: -0.08, headPitch: 0.1, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.32, k: 0.15, f: 0 } };
-  const SWEEP_MID = { wpn: W([12, 22, 96], [0.7, 0.7, 0.05], 1), twC: 0.3, twP: 0.05, lean: 0.12, fwd: 4, headPitch: 0.15, legL: { a: 0.45, k: 0.45, f: 0 }, legR: { a: -0.38, k: 0.12, f: -0.15 } };
-  const SWEEP_HIT = { wpn: W([-2, 30, 94], [-0.05, 1, 0.02], 1), twC: -0.35, twP: -0.1, lean: 0.22, fwd: 7, headPitch: 0.2, legL: { a: 0.6, k: 0.6, f: 0 }, legR: { a: -0.45, k: 0.12, f: -0.25 } };
-  const SWEEP_OUT = { wpn: W([-26, 14, 90], [-0.92, 0.35, -0.05], 1), twC: -0.95, twP: -0.25, lean: 0.2, fwd: 6, headPitch: 0.15, legL: { a: 0.6, k: 0.6, f: 0 }, legR: { a: -0.45, k: 0.12, f: -0.25 } };
-  const CHOP_UP = { wpn: W([10, -8, 124], [0.45, -0.5, 0.74], 1), twC: 0.6, twP: 0.15, lean: -0.14, headPitch: -0.05, legL: { a: 0.22, k: 0.18, f: 0 }, legR: { a: -0.34, k: 0.14, f: 0 } };
-  const CHOP_MID = { wpn: W([8, 18, 112], [0.4, 0.85, 0.35], 1), twC: 0.2, lean: 0.08, fwd: 3, headPitch: 0.1, legL: { a: 0.42, k: 0.4, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.1 } };
-  const CHOP_HIT = { wpn: W([0, 30, 80], [-0.2, 0.9, -0.38], 1), twC: -0.55, twP: -0.15, lean: 0.36, fwd: 8, headPitch: 0.35, legL: { a: 0.66, k: 0.75, f: 0 }, legR: { a: -0.46, k: 0.14, f: -0.25 } };
-  const CHOP_OUT = { wpn: W([-16, 20, 50], [-0.62, 0.5, -0.6], 1), twC: -0.85, twP: -0.2, lean: 0.44, fwd: 9, headPitch: 0.42, legL: { a: 0.72, k: 0.9, f: 0 }, legR: { a: -0.48, k: 0.16, f: -0.25 } };
-  const THRUST_BACK = { wpn: W([-8, -6, 88], [0.08, 0.96, 0.25], 1), twC: 0.35, lean: -0.06, headPitch: 0.15, legL: { a: 0.2, k: 0.25, f: 0 }, legR: { a: -0.25, k: 0.15, f: 0 } };
-  const THRUST_IN = { wpn: W([-4, 30, 90], [0.05, 0.98, 0.15], 1), twC: 0.05, lean: 0.26, fwd: 7, headPitch: 0.2, legL: { a: 0.5, k: 0.5, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.2 } };
-  const LUNGE_BACK = { wpn: W([-18, -12, 96], [0.04, 1, 0.08], 0), armL: { to: [16, 18, 100], pole: [0.8, -0.3, -0.4] }, twC: 0.45, twP: 0.15, lean: -0.1, headPitch: 0.15, legL: { a: 0.15, k: 0.3, f: 0 }, legR: { a: -0.3, k: 0.25, f: 0 } };
-  const LUNGE_IN = { wpn: W([-8, 40, 94], [0.02, 1, 0.02], 0), armL: { to: [20, -18, 92], pole: [0.8, 0.3, -0.4] }, twC: -0.4, twP: -0.2, lean: 0.4, fwd: 12, headPitch: 0.25, legL: { a: 0.85, k: 0.85, f: 0 }, legR: { a: -0.6, k: 0.1, f: -0.3 } };
+  const READY = Object.assign({ wpn: W([-10, 10, 82], [0.12, 0.88, 0.45], 1), twC: 0.22, lean: 0.06, headPitch: 0.14 }, STANCE);
+  const SWEEP_BACK = { wpn: W([8, -2, 90], [0.76, -0.55, 0.34], 1, 24), twC: 0.75, twP: 0.2, lean: -0.08, headPitch: 0.1, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.32, k: 0.15, f: 0 } };
+  const SWEEP_MID = { wpn: W([6, 12, 92], [0.75, 0.65, 0.1], 1), twC: 0.3, twP: 0.05, lean: 0.12, fwd: 4, headPitch: 0.15, legL: { a: 0.45, k: 0.45, f: 0 }, legR: { a: -0.38, k: 0.12, f: -0.15 } };
+  const SWEEP_HIT = { wpn: W([-4, 16, 92], [0, 1, 0.04], 1, 28), twC: -0.35, twP: -0.1, lean: 0.22, fwd: 7, headPitch: 0.2, legL: { a: 0.6, k: 0.6, f: 0 }, legR: { a: -0.45, k: 0.12, f: -0.25 } };
+  const SWEEP_OUT = { wpn: W([-14, 8, 90], [-0.9, 0.42, 0], 1, 28), twC: -0.95, twP: -0.25, lean: 0.2, fwd: 6, headPitch: 0.15, legL: { a: 0.6, k: 0.6, f: 0 }, legR: { a: -0.45, k: 0.12, f: -0.25 } };
+  const CHOP_UP = { wpn: W([6, -4, 118], [0.35, -0.45, 0.82], 1, 22), twC: 0.6, twP: 0.15, lean: -0.14, headPitch: -0.05, legL: { a: 0.22, k: 0.18, f: 0 }, legR: { a: -0.34, k: 0.14, f: 0 } };
+  const CHOP_MID = { wpn: W([4, 10, 116], [0.3, 0.7, 0.65], 1, 24), twC: 0.2, lean: 0.08, fwd: 3, headPitch: 0.1, legL: { a: 0.42, k: 0.4, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.1 } };
+  const CHOP_HIT = { wpn: W([-2, 18, 96], [-0.15, 0.9, -0.4], 1, 28), twC: -0.55, twP: -0.15, lean: 0.36, fwd: 8, headPitch: 0.35, legL: { a: 0.66, k: 0.75, f: 0 }, legR: { a: -0.46, k: 0.14, f: -0.25 } };
+  const CHOP_OUT = { wpn: W([-10, 12, 80], [-0.55, 0.55, -0.62], 1, 26), twC: -0.85, twP: -0.2, lean: 0.44, fwd: 9, headPitch: 0.42, legL: { a: 0.72, k: 0.9, f: 0 }, legR: { a: -0.48, k: 0.16, f: -0.25 } };
+  const THRUST_BACK = { wpn: W([-12, -6, 84], [0.08, 0.97, 0.2], 1, 24), twC: 0.35, lean: -0.06, headPitch: 0.15, legL: { a: 0.2, k: 0.25, f: 0 }, legR: { a: -0.25, k: 0.15, f: 0 } };
+  const THRUST_IN = { wpn: W([-8, 22, 88], [0.05, 0.99, 0.1], 1, 30), twC: 0.05, lean: 0.26, fwd: 7, headPitch: 0.2, legL: { a: 0.5, k: 0.5, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.2 } };
+  const LUNGE_BACK = { wpn: W([-14, -14, 92], [0.04, 1, 0.08], 1, 20, 80), twC: 0.45, twP: 0.15, lean: -0.1, headPitch: 0.15, legL: { a: 0.15, k: 0.3, f: 0 }, legR: { a: -0.3, k: 0.25, f: 0 } };
+  const LUNGE_IN = { wpn: W([-6, 30, 92], [0.02, 1, 0.02], 0, 20, 80), armL: { to: [20, -18, 92], pole: [0.8, 0.3, -0.4] }, twC: -0.4, twP: -0.2, lean: 0.4, fwd: 12, headPitch: 0.25, legL: { a: 0.85, k: 0.85, f: 0 }, legR: { a: -0.6, k: 0.1, f: -0.3 } };
   // the spin: both hands on the haft, the halberd held out flat at full length to his right, the body leaning against it
-  const SPIN_WIDE = { wpn: W([-24, 12, 90], [-0.96, 0.25, -0.08], 1), twC: -0.3, sway: 4, lean: 0.08, headPitch: 0.1, legL: { a: 0.3, k: 0.35, f: 0 }, legR: { a: -0.3, k: 0.3, f: 0 } };
+  const SPIN_WIDE = { wpn: W([-14, 10, 90], [-0.96, 0.25, -0.05], 1, 22, 70), twC: -0.3, sway: 4, lean: 0.08, headPitch: 0.1, legL: { a: 0.3, k: 0.35, f: 0 }, legR: { a: -0.3, k: 0.3, f: 0 } };
   // the spin's wind-up: the whole body coiled to its right, halberd drawn low and back, knees bent, weight on the back foot
-  const SPIN_COIL = { wpn: W([-26, -16, 70], [-0.72, -0.62, 0.3], 1), twC: -1.0, twP: -0.4, lean: 0.16, fwd: -2, headPitch: 0.25, headYaw: 0.3, legL: { a: 0.3, k: 0.65, f: 0 }, legR: { a: -0.3, k: 0.55, f: 0 } };
+  const SPIN_COIL = { wpn: W([-16, -12, 76], [-0.72, -0.62, 0.3], 1, 24), twC: -1.0, twP: -0.4, lean: 0.16, fwd: -2, headPitch: 0.25, headYaw: 0.3, legL: { a: 0.3, k: 0.65, f: 0 }, legR: { a: -0.3, k: 0.55, f: 0 } };
   const COIL = 0.9;   // how far (radians) the whole body turns away from the spin as it winds up
   const SPIN_STEP_A = Object.assign({}, SPIN_WIDE, { lean: 0.12, legL: { a: 0.45, k: 0.5, f: 0 }, legR: { a: -0.25, k: 0.25, f: 0 } });
   const SPIN_STEP_B = Object.assign({}, SPIN_WIDE, { lean: 0.1, legL: { a: -0.2, k: 0.25, f: 0 }, legR: { a: 0.4, k: 0.5, f: 0 } });
-  const HURT_ARMS = { armL: { to: [20, -4, 92], pole: [0.8, -0.4, -0.3] } };
   const S = (o) => Object.assign({ base: 'stand' }, o);
   const R = (o) => S(Object.assign({}, READY, o));
 
@@ -111,21 +110,21 @@ const MOVES203 = (() => {
     windSpin: { n: 8, coil: COIL, keys: [[0, R({})], [0.35, S(Object.assign({}, SPIN_COIL, { twC: -0.6, twP: -0.2, lean: 0.08 }))], [1, S(SPIN_COIL)]] },
     // one full turn and a little over, quickening out of the coil and slowing into the recovery (17 frames)
     strikeSpin: { n: 17, spin: [0.04, 0.84], coil: COIL, keys: [[0, S(SPIN_COIL)], [0.1, S(SPIN_WIDE)], [0.3, S(SPIN_STEP_A)], [0.55, S(SPIN_STEP_B)], [0.78, S(SPIN_STEP_A)], [0.86, S(SPIN_WIDE)], [1, R({})]] },
-    flinchBack: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-24, -2, 74], [0, -0.45, 1], 0), lean: -0.24, fwd: -5, headPitch: -0.4, twC: 0.15, legL: { a: 0.22, k: 0.4, f: 0 }, legR: { a: -0.1, k: 0.3, f: 0 } }, HURT_ARMS))], [1, R({})]] },
-    flinchL: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-24, 4, 74], [-0.3, 0.1, 1], 0), sway: -6, twC: 0.4, lean: -0.1, headYaw: 0.35, headPitch: -0.25, legL: { a: 0.1, k: 0.35, f: 0 }, legR: { a: -0.1, k: 0.12, f: 0 } }, HURT_ARMS))], [1, R({})]] },
-    flinchR: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-24, 4, 74], [0.3, 0.1, 1], 0), sway: 6, twC: -0.4, lean: -0.1, headYaw: -0.35, headPitch: -0.25, legL: { a: 0.1, k: 0.12, f: 0 }, legR: { a: -0.1, k: 0.35, f: 0 } }, HURT_ARMS))], [1, R({})]] },
+    flinchBack: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-12, 2, 86], [0.05, 0.3, 0.95], 1, 22), lean: -0.24, fwd: -5, headPitch: -0.4, twC: 0.15, legL: { a: 0.22, k: 0.4, f: 0 }, legR: { a: -0.1, k: 0.3, f: 0 } }))], [1, R({})]] },
+    flinchL: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-12, 4, 86], [-0.3, 0.35, 0.89], 1, 22), sway: -6, twC: 0.4, lean: -0.1, headYaw: 0.35, headPitch: -0.25, legL: { a: 0.1, k: 0.35, f: 0 }, legR: { a: -0.1, k: 0.12, f: 0 } }))], [1, R({})]] },
+    flinchR: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-12, 4, 86], [0.3, 0.35, 0.89], 1, 22), sway: 6, twC: -0.4, lean: -0.1, headYaw: -0.35, headPitch: -0.25, legL: { a: 0.1, k: 0.12, f: 0 }, legR: { a: -0.1, k: 0.35, f: 0 } }))], [1, R({})]] },
     stagger: { n: 8, loop: true, keys: [
-      [0, S({ wpn: W([-20, 14, 52], [0.15, 0.6, 0.8], 0), lean: -0.14, sway: -4, twC: 0.22, headPitch: 0.3, headYaw: 0.25, legL: { a: 0.2, k: 0.4, f: 0 }, legR: { a: -0.05, k: 0.3, f: 0 } })],
-      [0.5, S({ wpn: W([-18, 18, 48], [0.2, 0.7, 0.68], 0), lean: -0.02, sway: 4, twC: -0.2, headPitch: 0.42, headYaw: -0.3, legL: { a: 0.05, k: 0.3, f: 0 }, legR: { a: -0.15, k: 0.45, f: 0 } })],
-      [1, S({ wpn: W([-20, 14, 52], [0.15, 0.6, 0.8], 0), lean: -0.14, sway: -4, twC: 0.22, headPitch: 0.3, headYaw: 0.25, legL: { a: 0.2, k: 0.4, f: 0 }, legR: { a: -0.05, k: 0.3, f: 0 } })]] },
+      [0, S({ wpn: W([-12, 10, 70], [0.15, 0.7, 0.7], 1, 20), lean: -0.14, sway: -4, twC: 0.22, headPitch: 0.3, headYaw: 0.25, legL: { a: 0.2, k: 0.4, f: 0 }, legR: { a: -0.05, k: 0.3, f: 0 } })],
+      [0.5, S({ wpn: W([-10, 12, 66], [0.2, 0.78, 0.6], 1, 20), lean: -0.02, sway: 4, twC: -0.2, headPitch: 0.42, headYaw: -0.3, legL: { a: 0.05, k: 0.3, f: 0 }, legR: { a: -0.15, k: 0.45, f: 0 } })],
+      [1, S({ wpn: W([-12, 10, 70], [0.15, 0.7, 0.7], 1, 20), lean: -0.14, sway: -4, twC: 0.22, headPitch: 0.3, headYaw: 0.25, legL: { a: 0.2, k: 0.4, f: 0 }, legR: { a: -0.05, k: 0.3, f: 0 } })]] },
     // the death: the halberd's foot set on the ground, down on one knee, held up by the haft, the head going down; then
     // over onto his side (the toppling and lying frames below)
     death: { n: 10, keys: [
-      [0, S(Object.assign({ wpn: W([-24, -2, 74], [0, -0.45, 1], 0), lean: -0.2, fwd: -4, headPitch: -0.35 }, HURT_ARMS))],
-      [0.22, S({ wpn: W([-21, 14, 80], [0.02, 0.08, 1], 0), lean: 0.05, headPitch: 0.2, legL: { a: 0.45, k: 0.55, f: 0 }, legR: { a: -0.05, k: 0.5, f: 0 } })],
-      [0.45, S({ wpn: W([-20, 14, 70], [0, 0.06, 1], 0), lean: 0.12, headPitch: 0.35, armL: { to: [10, 22, 52], pole: [0.8, -0.3, -0.4] }, legL: { a: 1.2, k: 1.5, f: 0.2 }, legR: { a: 0.05, k: 1.6, f: -0.4 } })],
-      [0.8, S({ wpn: W([-20, 14, 66], [0, 0.04, 1], 0), lean: 0.2, headPitch: 0.6, sway: -2, armL: { to: [10, 20, 48], pole: [0.8, -0.3, -0.4] }, legL: { a: 1.2, k: 1.5, f: 0.2 }, legR: { a: 0.05, k: 1.6, f: -0.4 } })],
-      [1, S({ wpn: W([-22, 16, 60], [-0.15, 0.1, 1], 0), lean: 0.28, headPitch: 0.7, sway: -4, armL: { to: [12, 16, 44], pole: [0.8, -0.3, -0.4] }, legL: { a: 1.2, k: 1.5, f: 0.2 }, legR: { a: 0.05, k: 1.6, f: -0.4 } })]] },
+      [0, S({ wpn: W([-12, 2, 86], [0.05, 0.3, 0.95], 1, 22), lean: -0.2, fwd: -4, headPitch: -0.35 })],
+      [0.22, S({ wpn: W([-18, 14, 80], [0.02, 0.08, 1], 1, 12, 6), lean: 0.05, headPitch: 0.2, legL: { a: 0.45, k: 0.55, f: 0 }, legR: { a: -0.05, k: 0.5, f: 0 } })],
+      [0.45, S({ wpn: W([-18, 14, 72], [0, 0.06, 1], 1, 12, 14), lean: 0.12, headPitch: 0.35, legL: { a: 1.2, k: 1.5, f: 0.2 }, legR: { a: 0.05, k: 1.6, f: -0.4 } })],
+      [0.8, S({ wpn: W([-18, 14, 68], [0, 0.04, 1], 1, 10, 18), lean: 0.2, headPitch: 0.6, sway: -2, legL: { a: 1.2, k: 1.5, f: 0.2 }, legR: { a: 0.05, k: 1.6, f: -0.4 } })],
+      [1, S({ wpn: W([-20, 16, 62], [-0.15, 0.1, 1], 1, 10, 24), lean: 0.28, headPitch: 0.7, sway: -4, legL: { a: 1.2, k: 1.5, f: 0.2 }, legR: { a: 0.05, k: 1.6, f: -0.4 } })]] },
   };
   // [PROPOSED] the order his blows are shown in (every blow is the game's one blow); close in, the thrust
   const ORDER = ['Sweep', 'Chop', 'Lunge', 'Sweep', 'Chop', 'Spin'], CLOSE = 0.85;
@@ -142,7 +141,7 @@ const MOVES203 = (() => {
     for (const key of NUM) o[key] = lerp(A[key] || 0, B[key] || 0, u);
     for (const key of ['legL', 'legR']) if (A[key] || B[key]) o[key] = mixO(A[key] || { a: 0, k: 0.04, f: 0 }, B[key] || { a: 0, k: 0.04, f: 0 }, u);
     const wa = A.wpn || REST, wb = B.wpn || REST;
-    o.wpn = { M: mixV(wa.M, wb.M, u), d: N3(mixV(wa.d, wb.d, u)), both: lerp(wa.both, wb.both, u) };
+    o.wpn = { M: mixV(wa.M, wb.M, u), d: N3(mixV(wa.d, wb.d, u)), both: lerp(wa.both, wb.both, u), grip: lerp(wa.grip, wb.grip, u), slide: lerp(wa.slide, wb.slide, u), lenR: LEN_R };
     if (A.armL && B.armL) o.armL = { to: mixV(A.armL.to, B.armL.to, u), pole: N3(mixV(A.armL.pole, B.armL.pole, u)) };
     else if (A.armL || B.armL) { const h = A.armL || B.armL, w = A.armL ? 1 - u : u; if (w > 0.35) o.armL = h; }
     return o;

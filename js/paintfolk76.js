@@ -222,7 +222,8 @@ const PAINTFOLK = (() => {
       const fixed = rig.armsFixed, Ru = fixed ? Rt : turn('sh' + k, 'elbow' + k), Rf = fixed ? Rt : turn('elbow' + k, 'hand' + k);
       const sh = add(at(root, Rt, 'root', 'sh' + k), breath), el = add(sh, mv(Ru, sub(J0['elbow' + k], J0['sh' + k]))), hand = add(el, mv(Rf, sub(J0['hand' + k], J0['elbow' + k])));
       set('armU' + k, Ru, sh, J0['sh' + k]); set('armF' + k, Rf, el, J0['elbow' + k]);
-      if (k === 'R' && cur.wp && ref.wp) set('weapon', fromTo(ref.wp.d, cur.wp.d), hand, J0.handR);
+      // (Phase 203) slide: the hand that far down the haft (the halberd moved along its own length, toward its head)
+      if (k === 'R' && cur.wp && ref.wp) { const sl = (cur.wp.slide || 0) * K, wd = cur.wp.d; set('weapon', fromTo(ref.wp.d, wd), sl ? add(hand, [wd[0] * sl, wd[1] * sl, wd[2] * sl]) : hand, J0.handR); }
       const Rth = turn('hip' + k, 'knee' + k), Rs = turn('knee' + k, 'ankle' + k);
       const hip = at(root, Rp, 'root', 'hip' + k), knee = add(hip, mv(Rth, sub(J0['knee' + k], J0['hip' + k])));
       set('thigh' + k, Rth, hip, J0['hip' + k]); set('shin' + k, Rs, knee, J0['knee' + k]);

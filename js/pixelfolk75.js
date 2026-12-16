@@ -154,7 +154,7 @@ const PIXELFOLK = (() => {
     for (const [k, side] of [['L', 1], ['R', -1]]) {
       const g = P['arm' + k], sh = add(neck, rotz([side * B.shW * S, 0, -3 * S + (P.shrug || 0)], twC));
       let elbow, hand;
-      if (g.to) { const r = ik(sh, g.to, B.upper * S, B.fore * S, g.pole || [side * 0.7, -0.5, -0.5]); elbow = r.elbow; hand = r.hand; }
+      if (g.to) { const r = ik(sh, g.to, (g.len ? g.len[0] : B.upper) * S, (g.len ? g.len[1] : B.fore) * S, g.pole || [side * 0.7, -0.5, -0.5]); elbow = r.elbow; hand = r.hand; }   // (Phase 203) len: an arm of its own length
       else { elbow = add(sh, mul(limb(g.a, g.b || 0.1, side, twC), B.upper * S)); hand = add(elbow, mul(limb(g.a + g.e, (g.b || 0.1) - (g.in || 0), side, twC), B.fore * S)); }
       J['sh' + k] = sh; J['elbow' + k] = elbow; J['hand' + k] = hand;
     }
@@ -430,10 +430,17 @@ const PIXELFOLK = (() => {
     let wp = null;
     if (c.weapon) {
       wp = P.wpn || c.weapon(P, null); const pole = P.wpnPole || [-0.75, -0.45, -0.5];
-      P.armR = { to: add(wp.M, mul(wp.d, wp.both ? 18 : -6)), pole };
-      if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, -14)), pole: [0.75, -0.3, -0.6] };
+      if (wp.grip != null) {                                    // (Phase 203) M is the near hand; the far hand grips `grip` further along the haft
+        P.armR = { to: wp.M, pole, len: wp.lenR };
+        if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, wp.grip)), pole: wp.poleL || [0.75, -0.3, -0.6] };
+      } else {
+        P.armR = { to: add(wp.M, mul(wp.d, wp.both ? 18 : -6)), pole };
+        if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, -14)), pole: [0.75, -0.3, -0.6] };
+      }
     }
     const J0 = skeleton(B, P);
+    // (Phase 203) the far hand goes on the haft where the near hand actually holds it (its reach may fall short of M)
+    if (wp && wp.grip != null && wp.both > 0.02 && P.armL && P.armL.to) P.armL.to = add(J0.handR, mul(wp.d, wp.grip));
     resolveArm(P, J0, 'L'); resolveArm(P, J0, 'R');
     if (c.idleArms && (anim === 'idle' || anim === 'talk')) { const keep = anim === 'talk' ? P.armR : null; c.idleArms(P, J0); if (keep) { P.armR = keep; P.armL = { a: 0.05, b: 0.12, e: 0.35 }; } }
     return { B, P, J: skeleton(B, P), wp };
