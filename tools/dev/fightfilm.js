@@ -48,13 +48,16 @@ A.every = String(Math.max(1, +A.every | 0)); A.steps = String(Math.max(+A.every,
     if (typeof MOVES203 !== 'undefined') { GFX.moves203 = A.moves !== 'off'; MOVES203.clear(); }
     const e = hydrate({ kind: 'enemy', type: A.foe, x: +A.x + Math.cos(dir) * +A.gap, y: +A.y + Math.sin(dir) * +A.gap }); e.state = 'chase'; e.alertT = 99; e._tgSeen = true; G.ents.push(e); window.__e = e;
     window.__trace = []; window.__i = 0;
+    // the page's clock is the fight's: a sixtieth of a second per step, so the pictures move at the speed they do in play
+    // (rendering and taking a frame take real time, and the animation's clock would otherwise run ahead of the fight)
+    window.__vt = performance.now(); const __pn = performance.now.bind(performance); void __pn; performance.now = () => window.__vt;
     window.__run = (n) => { const dirs = A.dirs.split(','); for (let k = 0; k < n; k++) { const i = window.__i++; __seed(+A.seed * 1000 + i);
         if (+A.swing && i >= +A.swingFrom && (i - +A.swingFrom) % +A.swing === 0) attack(dirs[(((i - +A.swingFrom) / +A.swing) | 0) % dirs.length]);
         if (+A.block && e.state === 'chase' && e.cool > 0 && e.cool <= +A.block / 60 && !UPG.blocking && Math.hypot(e.x - Engine.cam.x, e.y - Engine.cam.y) <= e.def.reach) triggerBlock();
         if (+A.kill && i === +A.kill) e.hp = 1;
         if (+A.stun && i === +A.stun) e.stun = 1.6;
         if (+A.back && i === +A.back) { Engine.cam.x -= Math.cos(dir) * 1.6; Engine.cam.y -= Math.sin(dir) * 1.6; }
-        update(1 / 60); CLEAN();
+        window.__vt += 1000 / 60; update(1 / 60); CLEAN();
         window.__trace.push([i, +Engine.cam.x.toFixed(3), +Engine.cam.y.toFixed(3), p.hp, +(+p.fat).toFixed(2), e.hp, e.dead ? 1 : 0, e.state, +e.x.toFixed(3), +e.y.toFixed(3), +(+e.cool).toFixed(3), +(e.stun || 0).toFixed(3), +(G.attack.t > 0 ? 1 - G.attack.t / G.attack.dur : 0).toFixed(2)]); }
       render(); };
     __run(0);

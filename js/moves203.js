@@ -79,7 +79,13 @@ const MOVES203 = (() => {
   const THRUST_IN = { wpn: W([-4, 30, 90], [0.05, 0.98, 0.15], 1), twC: 0.05, lean: 0.26, fwd: 7, headPitch: 0.2, legL: { a: 0.5, k: 0.5, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.2 } };
   const LUNGE_BACK = { wpn: W([-18, -12, 96], [0.04, 1, 0.08], 0), armL: { to: [16, 18, 100], pole: [0.8, -0.3, -0.4] }, twC: 0.45, twP: 0.15, lean: -0.1, headPitch: 0.15, legL: { a: 0.15, k: 0.3, f: 0 }, legR: { a: -0.3, k: 0.25, f: 0 } };
   const LUNGE_IN = { wpn: W([-8, 40, 94], [0.02, 1, 0.02], 0), armL: { to: [20, -18, 92], pole: [0.8, 0.3, -0.4] }, twC: -0.4, twP: -0.2, lean: 0.4, fwd: 12, headPitch: 0.25, legL: { a: 0.85, k: 0.85, f: 0 }, legR: { a: -0.6, k: 0.1, f: -0.3 } };
-  const SPIN_WIDE = { wpn: W([-34, 8, 94], [-0.98, 0.15, 0.08], 0), armL: { to: [26, 4, 98], pole: [0.8, -0.3, -0.4] }, lean: 0.06, headPitch: 0.1, legL: { a: 0.3, k: 0.35, f: 0 }, legR: { a: -0.3, k: 0.3, f: 0 } };
+  // the spin: both hands on the haft, the halberd held out flat at full length to his right, the body leaning against it
+  const SPIN_WIDE = { wpn: W([-24, 12, 90], [-0.96, 0.25, -0.08], 1), twC: -0.3, sway: 4, lean: 0.08, headPitch: 0.1, legL: { a: 0.3, k: 0.35, f: 0 }, legR: { a: -0.3, k: 0.3, f: 0 } };
+  // the spin's wind-up: the whole body coiled to its right, halberd drawn low and back, knees bent, weight on the back foot
+  const SPIN_COIL = { wpn: W([-26, -16, 70], [-0.72, -0.62, 0.3], 1), twC: -1.0, twP: -0.4, lean: 0.16, fwd: -2, headPitch: 0.25, headYaw: 0.3, legL: { a: 0.3, k: 0.65, f: 0 }, legR: { a: -0.3, k: 0.55, f: 0 } };
+  const COIL = 0.9;   // how far (radians) the whole body turns away from the spin as it winds up
+  const SPIN_STEP_A = Object.assign({}, SPIN_WIDE, { lean: 0.12, legL: { a: 0.45, k: 0.5, f: 0 }, legR: { a: -0.25, k: 0.25, f: 0 } });
+  const SPIN_STEP_B = Object.assign({}, SPIN_WIDE, { lean: 0.1, legL: { a: -0.2, k: 0.25, f: 0 }, legR: { a: 0.4, k: 0.5, f: 0 } });
   const HURT_ARMS = { armL: { to: [20, -4, 92], pole: [0.8, -0.4, -0.3] } };
   const S = (o) => Object.assign({ base: 'stand' }, o);
   const R = (o) => S(Object.assign({}, READY, o));
@@ -90,20 +96,21 @@ const MOVES203 = (() => {
     ready: { n: 4, loop: true, keys: [[0, R({ bph: 0 })], [0.5, R({ bph: 0.5, headPitch: 0.18, lean: 0.08 })], [1, R({ bph: 1 })]] },
     walk: { n: 8, loop: true, keys: [[0, { base: 'walk', bph: 0, wpn: READY.wpn, twC: 0.2, headPitch: 0.1 }], [1, { base: 'walk', bph: 1, wpn: READY.wpn, twC: 0.2, headPitch: 0.1 }]] },
     // the halberd from his left: drawn back across the body, then a wide flat arc right across, with real reach
-    windSweep: { n: 4, keys: [[0, R({})], [1, S(SWEEP_BACK)]] },
-    strikeSweep: { n: 7, keys: [[0, S(SWEEP_BACK)], [0.2, S(SWEEP_MID)], [0.38, S(SWEEP_HIT)], [0.6, S(SWEEP_OUT)], [0.78, S(SWEEP_OUT)], [1, R({})]] },
+    windSweep: { n: 8, keys: [[0, R({})], [1, S(SWEEP_BACK)]] },
+    strikeSweep: { n: 12, keys: [[0, S(SWEEP_BACK)], [0.2, S(SWEEP_MID)], [0.38, S(SWEEP_HIT)], [0.6, S(SWEEP_OUT)], [0.78, S(SWEEP_OUT)], [1, R({})]] },
     // the chop: the same wide arc, begun overhead over the left shoulder and brought down across to his right
-    windChop: { n: 4, keys: [[0, R({})], [1, S(CHOP_UP)]] },
-    strikeChop: { n: 7, keys: [[0, S(CHOP_UP)], [0.2, S(CHOP_MID)], [0.38, S(CHOP_HIT)], [0.6, S(CHOP_OUT)], [0.78, S(CHOP_OUT)], [1, R({})]] },
+    windChop: { n: 8, keys: [[0, R({})], [1, S(CHOP_UP)]] },
+    strikeChop: { n: 12, keys: [[0, S(CHOP_UP)], [0.2, S(CHOP_MID)], [0.38, S(CHOP_HIT)], [0.6, S(CHOP_OUT)], [0.78, S(CHOP_OUT)], [1, R({})]] },
     // close in: the blade pushed straight forward into you
-    windThrust: { n: 3, keys: [[0, R({})], [1, S(THRUST_BACK)]] },
-    strikeThrust: { n: 5, keys: [[0, S(THRUST_BACK)], [0.3, S(THRUST_IN)], [0.6, S(THRUST_IN)], [1, R({})]] },
+    windThrust: { n: 6, keys: [[0, R({})], [1, S(THRUST_BACK)]] },
+    strikeThrust: { n: 10, keys: [[0, S(THRUST_BACK)], [0.3, S(THRUST_IN)], [0.6, S(THRUST_IN)], [1, R({})]] },
     // the lunge: the halberd held long like a spear in the one hand, a deep step, the point driven forward
-    windLunge: { n: 4, keys: [[0, R({})], [1, S(LUNGE_BACK)]] },
-    strikeLunge: { n: 6, keys: [[0, S(LUNGE_BACK)], [0.28, S(LUNGE_IN)], [0.6, S(LUNGE_IN)], [1, R({})]] },
+    windLunge: { n: 8, keys: [[0, R({})], [1, S(LUNGE_BACK)]] },
+    strikeLunge: { n: 12, keys: [[0, S(LUNGE_BACK)], [0.28, S(LUNGE_IN)], [0.6, S(LUNGE_IN)], [1, R({})]] },
     // the spin: the halberd held out wide, one full turn of the body (the frames turn him through the eight sides)
-    windSpin: { n: 4, keys: [[0, R({})], [1, S(SPIN_WIDE)]] },
-    strikeSpin: { n: 9, spin: true, keys: [[0, S(SPIN_WIDE)], [0.85, S(SPIN_WIDE)], [1, R({})]] },
+    windSpin: { n: 8, coil: COIL, keys: [[0, R({})], [0.35, S(Object.assign({}, SPIN_COIL, { twC: -0.6, twP: -0.2, lean: 0.08 }))], [1, S(SPIN_COIL)]] },
+    // one full turn and a little over, quickening out of the coil and slowing into the recovery (17 frames)
+    strikeSpin: { n: 17, spin: [0.04, 0.84], coil: COIL, keys: [[0, S(SPIN_COIL)], [0.1, S(SPIN_WIDE)], [0.3, S(SPIN_STEP_A)], [0.55, S(SPIN_STEP_B)], [0.78, S(SPIN_STEP_A)], [0.86, S(SPIN_WIDE)], [1, R({})]] },
     flinchBack: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-24, -2, 74], [0, -0.45, 1], 0), lean: -0.24, fwd: -5, headPitch: -0.4, twC: 0.15, legL: { a: 0.22, k: 0.4, f: 0 }, legR: { a: -0.1, k: 0.3, f: 0 } }, HURT_ARMS))], [1, R({})]] },
     flinchL: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-24, 4, 74], [-0.3, 0.1, 1], 0), sway: -6, twC: 0.4, lean: -0.1, headYaw: 0.35, headPitch: -0.25, legL: { a: 0.1, k: 0.35, f: 0 }, legR: { a: -0.1, k: 0.12, f: 0 } }, HURT_ARMS))], [1, R({})]] },
     flinchR: { n: 4, keys: [[0, R({})], [0.3, S(Object.assign({ wpn: W([-24, 4, 74], [0.3, 0.1, 1], 0), sway: 6, twC: -0.4, lean: -0.1, headYaw: -0.35, headPitch: -0.25, legL: { a: 0.1, k: 0.12, f: 0 }, legR: { a: -0.1, k: 0.35, f: 0 } }, HURT_ARMS))], [1, R({})]] },
@@ -122,7 +129,7 @@ const MOVES203 = (() => {
   };
   // [PROPOSED] the order his blows are shown in (every blow is the game's one blow); close in, the thrust
   const ORDER = ['Sweep', 'Chop', 'Lunge', 'Sweep', 'Chop', 'Spin'], CLOSE = 0.85;
-  const DUR = { Sweep: 0.42, Chop: 0.42, Thrust: 0.34, Lunge: 0.45, Spin: 0.6 };   // the blow after its wind-up, in seconds
+  const DUR = { Sweep: 0.42, Chop: 0.42, Thrust: 0.34, Lunge: 0.45, Spin: 0.85 };   // the blow after its wind-up, in seconds
 
   const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw'];
   const mixV = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
@@ -170,7 +177,10 @@ const MOVES203 = (() => {
     const mv = MOVES[m], t = mv.n <= 1 ? 0 : i / (mv.loop ? mv.n : mv.n - 1), name = '~m203.' + m + '.' + i;
     PIXELFOLK.POSED.set(name, poseFn(poseAt(mv, t)));
     const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
-    const s = PAINTFOLK.render(ID, name, 0, o * Math.PI / 4 + (mv.spin ? -t * 2 * Math.PI : 0));
+    // the turn of the whole body: winding, it turns away by `coil`; spinning, it comes back round through a full turn
+    const sp = mv.spin, u = sp ? ease(clamp((t - sp[0]) / (sp[1] - sp[0]), 0, 1)) : 0;
+    const turn = sp ? (mv.coil || 0) * (1 - u) - u * 2 * Math.PI : (mv.coil || 0) * ease(t);
+    const s = PAINTFOLK.render(ID, name, 0, o * Math.PI / 4 + turn);
     if (t0) stats.ms += performance.now() - t0;
     stats.drawn++;
     return s;
@@ -316,7 +326,9 @@ const MOVES203 = (() => {
             : (getFrame('tip', 1 + Math.min(TIPS - 1, Math.floor((k - K) / (1 - K) * TIPS)), o) || frameOrNear('death', MOVES.death.n - 1, o));
           if (s) return { sprite: sized(e, s), flip: false };
         } else if (e && e._m203 && ours(e)) {
-          const s = frameOrNear(e._m203.mv, e._m203.i, octantOf(e, Engine.cam));
+          const o8 = octantOf(e, Engine.cam), s = frameOrNear(e._m203.mv, e._m203.i, o8);
+          // the blow is painted ahead while he winds up (what this tick's allowance leaves), so it plays whole
+          if (/^wind/.test(e._m203.mv) && budget > 0) { const sm = 'strike' + e._m203.mv.slice(4), n = MOVES[sm] ? MOVES[sm].n : 0; for (let j = 0; j < n && budget > 0; j++) if (!frames.has(frameKey(sm, j, o8))) getFrame(sm, j, o8); }
           if (s) return { sprite: sized(e, s), flip: false };
         }
       } catch (err) { warnOnce('sprite', err); }
