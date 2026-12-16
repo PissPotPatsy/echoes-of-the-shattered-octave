@@ -94,18 +94,22 @@ const MOVES203 = (() => {
     alert: { n: 3, keys: [[0, S({ wpn: REST })], [1, R({})]] },
     ready: { n: 4, loop: true, keys: [[0, R({ bph: 0 })], [0.5, R({ bph: 0.5, headPitch: 0.18, lean: 0.08 })], [1, R({ bph: 1 })]] },
     walk: { n: 8, loop: true, keys: [[0, { base: 'walk', bph: 0, wpn: READY.wpn, twC: 0.2, headPitch: 0.1 }], [1, { base: 'walk', bph: 1, wpn: READY.wpn, twC: 0.2, headPitch: 0.1 }]] },
-    // the halberd from his left: drawn back across the body, then a wide flat arc right across, with real reach
-    windSweep: { n: 8, keys: [[0, R({})], [1, S(SWEEP_BACK)]] },
-    strikeSweep: { n: 12, keys: [[0, S(SWEEP_BACK)], [0.2, S(SWEEP_MID)], [0.38, S(SWEEP_HIT)], [0.6, S(SWEEP_OUT)], [0.78, S(SWEEP_OUT)], [1, R({})]] },
+    // Every blow is built the same way: the wind-up gathers (knees bend, the weight goes back, the whole body turns away
+    // from the blow: `turn`, radians, + to his right), the blow unwinds through the body and carries past, then a slow
+    // recovery to the guard. The wind-up's length is the fight's own (js/strike200.js); the blow's is DUR below.
+    // the sweep from his left: drawn back across the body, then a wide flat arc right across, with real reach
+    windSweep: { n: 10, keys: [[0, R({})], [0.4, S(Object.assign({}, SWEEP_BACK, { turn: -0.25, twC: 0.4, lean: 0, legL: { a: 0.2, k: 0.35, f: 0 }, legR: { a: -0.2, k: 0.3, f: 0 } }))], [1, S(Object.assign({}, SWEEP_BACK, { turn: -0.6 }))]] },
+    strikeSweep: { n: 16, keys: [[0, S(Object.assign({}, SWEEP_BACK, { turn: -0.6 }))], [0.16, S(Object.assign({}, SWEEP_MID, { turn: -0.3 }))], [0.32, S(Object.assign({}, SWEEP_HIT, { turn: 0.1 }))], [0.5, S(Object.assign({}, SWEEP_OUT, { turn: 0.45 }))], [0.7, S(Object.assign({}, SWEEP_OUT, { turn: 0.5, lean: 0.24 }))], [1, R({})]] },
     // the chop: the same wide arc, begun overhead over the left shoulder and brought down across to his right
-    windChop: { n: 8, keys: [[0, R({})], [1, S(CHOP_UP)]] },
-    strikeChop: { n: 12, keys: [[0, S(CHOP_UP)], [0.2, S(CHOP_MID)], [0.38, S(CHOP_HIT)], [0.6, S(CHOP_OUT)], [0.78, S(CHOP_OUT)], [1, R({})]] },
-    // close in: the blade pushed straight forward into you
-    windThrust: { n: 6, keys: [[0, R({})], [1, S(THRUST_BACK)]] },
-    strikeThrust: { n: 10, keys: [[0, S(THRUST_BACK)], [0.3, S(THRUST_IN)], [0.6, S(THRUST_IN)], [1, R({})]] },
-    // the lunge: the halberd held long like a spear in the one hand, a deep step, the point driven forward
-    windLunge: { n: 8, keys: [[0, R({})], [1, S(LUNGE_BACK)]] },
-    strikeLunge: { n: 12, keys: [[0, S(LUNGE_BACK)], [0.28, S(LUNGE_IN)], [0.6, S(LUNGE_IN)], [1, R({})]] },
+    windChop: { n: 10, keys: [[0, R({})], [0.4, S(Object.assign({}, CHOP_MID, { turn: -0.15, lean: -0.04, legL: { a: 0.2, k: 0.3, f: 0 }, legR: { a: -0.25, k: 0.3, f: 0 } }))], [1, S(Object.assign({}, CHOP_UP, { turn: -0.4 }))]] },
+    strikeChop: { n: 16, keys: [[0, S(Object.assign({}, CHOP_UP, { turn: -0.4 }))], [0.16, S(Object.assign({}, CHOP_MID, { turn: -0.2 }))], [0.32, S(Object.assign({}, CHOP_HIT, { turn: 0.15 }))], [0.5, S(Object.assign({}, CHOP_OUT, { turn: 0.35 }))], [0.7, S(Object.assign({}, CHOP_OUT, { turn: 0.38, lean: 0.46 }))], [1, R({})]] },
+    // close in: the halberd drawn back short, then pushed straight forward into you, the body behind it
+    windThrust: { n: 8, keys: [[0, R({})], [1, S(Object.assign({}, THRUST_BACK, { turn: 0.25 }))]] },
+    strikeThrust: { n: 12, keys: [[0, S(Object.assign({}, THRUST_BACK, { turn: 0.25 }))], [0.28, S(Object.assign({}, THRUST_IN, { turn: -0.1 }))], [0.6, S(Object.assign({}, THRUST_IN, { turn: -0.1 }))], [1, R({})]] },
+    // the lunge: gripped at the very end, drawn far back with the weight on the back foot, then one long step and the
+    // point driven out at arm's length like a spear
+    windLunge: { n: 10, keys: [[0, R({})], [0.4, S(Object.assign({}, LUNGE_BACK, { turn: 0.25, lean: -0.04 }))], [1, S(Object.assign({}, LUNGE_BACK, { turn: 0.5 }))]] },
+    strikeLunge: { n: 14, keys: [[0, S(Object.assign({}, LUNGE_BACK, { turn: 0.5 }))], [0.26, S(Object.assign({}, LUNGE_IN, { turn: -0.2 }))], [0.62, S(Object.assign({}, LUNGE_IN, { turn: -0.2 }))], [1, R({})]] },
     // the spin: the halberd held out wide, one full turn of the body (the frames turn him through the eight sides)
     windSpin: { n: 8, coil: COIL, keys: [[0, R({})], [0.35, S(Object.assign({}, SPIN_COIL, { twC: -0.6, twP: -0.2, lean: 0.08 }))], [1, S(SPIN_COIL)]] },
     // one full turn and a little over, quickening out of the coil and slowing into the recovery (17 frames)
@@ -127,10 +131,11 @@ const MOVES203 = (() => {
       [1, S({ wpn: W([-20, 16, 62], [-0.15, 0.1, 1], 1, 10, 24), lean: 0.28, headPitch: 0.7, sway: -4, legL: { a: 1.2, k: 1.5, f: 0.2 }, legR: { a: 0.05, k: 1.6, f: -0.4 } })]] },
   };
   // [PROPOSED] the order his blows are shown in (every blow is the game's one blow); close in, the thrust
+  const MOVES203_FORCE = { v: null };   // (tools: one blow every time, for films; never set in play)
   const ORDER = ['Sweep', 'Chop', 'Lunge', 'Sweep', 'Chop', 'Spin'], CLOSE = 0.85;
-  const DUR = { Sweep: 0.42, Chop: 0.42, Thrust: 0.34, Lunge: 0.45, Spin: 0.85 };   // the blow after its wind-up, in seconds
+  const DUR = { Sweep: 0.48, Chop: 0.48, Thrust: 0.36, Lunge: 0.52, Spin: 0.85 };   // the blow after its wind-up, in seconds
 
-  const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw'];
+  const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn'];
   const mixV = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
   const mixO = (a, b, u) => { const o = {}; for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) o[k] = lerp((a || {})[k] || 0, (b || {})[k] || 0, u); return o; };
   function poseAt(mv, t) {
@@ -174,12 +179,12 @@ const MOVES203 = (() => {
   const frameKey = (m, i, o) => m + '|' + i + '|' + o;
   function drawFrame(m, i, o) {
     const mv = MOVES[m], t = mv.n <= 1 ? 0 : i / (mv.loop ? mv.n : mv.n - 1), name = '~m203.' + m + '.' + i;
-    PIXELFOLK.POSED.set(name, poseFn(poseAt(mv, t)));
+    const q = poseAt(mv, t); PIXELFOLK.POSED.set(name, poseFn(q));
     const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
     // the turn of the whole body: winding, it turns away by `coil`; spinning, it comes back round through a full turn
     const sp = mv.spin, u = sp ? ease(clamp((t - sp[0]) / (sp[1] - sp[0]), 0, 1)) : 0;
     const turn = sp ? (mv.coil || 0) * (1 - u) - u * 2 * Math.PI : (mv.coil || 0) * ease(t);
-    const s = PAINTFOLK.render(ID, name, 0, o * Math.PI / 4 + turn);
+    const s = PAINTFOLK.render(ID, name, 0, o * Math.PI / 4 + turn + (q.turn || 0));
     if (t0) stats.ms += performance.now() - t0;
     stats.drawn++;
     return s;
@@ -256,7 +261,7 @@ const MOVES203 = (() => {
     M.t += dt;
     const set = (mv, keepT) => { if (M.mv !== mv) { M.mv = mv; if (!keepT) M.t = 0; } };
     // a blow fell (js/anim.js saw the cooldown wind again): the strike, its follow-through and recovery
-    const near = Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) < CLOSE, upNext = () => near ? 'Thrust' : ORDER[M.blows % ORDER.length];
+    const near = Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) < CLOSE, upNext = () => MOVES203_FORCE.v || (near ? 'Thrust' : ORDER[M.blows % ORDER.length]);
     // a blow fell: the new fight's wind-up ended (it landed, or swung at air), or the game's cooldown wound up again
     const fell = (M.s200 === 'wind' && e.s200 !== 'wind' && !(e.stun > 0)) || (M.cool0 != null && (e.cool || 0) > M.cool0 + 0.5 && e.s200 !== 'wind' && M.s200 !== 'wind') || e._strike > 0.3;
     M.s200 = e.s200; M.cool0 = e.cool || 0;
@@ -408,6 +413,6 @@ const MOVES203 = (() => {
   } catch (e) { warnOnce('options', e); }
 
   try { if (typeof animCreature === 'function' && typeof animDirectionalSprite === 'function') { wire(); wireLoot(); } } catch (e) { warnOnce('wire', e); }
-  return { MOVES, READY, poseAt, poseFn, octantOf, getFrame, frames, stats, choose, TX, FLAG, ORDER, DUR, LT, openCorpse, clear() { frames.clear(); bytes = 0; }, bytes: () => bytes };
+  return { MOVES, READY, poseAt, poseFn, octantOf, getFrame, frames, stats, choose, TX, FLAG, ORDER, DUR, LT, force: (v) => { MOVES203_FORCE.v = v || null; }, openCorpse, clear() { frames.clear(); bytes = 0; }, bytes: () => bytes };
 })();
 if (typeof window !== 'undefined') window.MOVES203 = MOVES203;
