@@ -18,6 +18,7 @@ Written 14 December at the owner's word ("set up another road map and start work
 
 **14 December: built and waiting on the owner's hands, or being built**
 - [~] **Phase 200: the blow lands at the strike** (`js/strike200.js`, `story/Game Layer/Phase 200 - The blow lands at the strike (record).md`). Behind Options → Graphics & access → **Combat: New / As before**, As before until he says. His swing winds up and lands when the picture shows it; a foe's every blow winds up and can be stepped away from; a parry staggers; blows shove; the world holds a moment on a hit. **The blow from behind** (three times, four with a knife or the advantage) is in both settings, and so is the change that makes it reachable: a foe that has not noticed you sees only what is in front of it.
+- [x] **Phase 204: arms in front, and co-op sees as far as you do** (P204): the Legionnaire's hands kept in front of his body; co-op's interest radius follows what the guest can see (28 to 160 tiles, measured). Rulings of 20 Dec: ×3 from behind; the next figures the Proctor, then Kaelen and Lyra; the grab (C9) next.
 - [x] **Phase 203: the Legionnaire's full moves** (P203; `js/moves203.js`, `story/Game Layer/Phase 203 - The Legionnaire's full moves (record).md`, rulings in `story/Game Layer/Rulings of 15 Dec 2026.md`): the 2D painted figure in a full set of moves (five halberd blows with weighted wind-ups, flinches, stagger, a kneeling death), two hands low on the haft, and a body that stays and is searched. The 3D-figures pilot is set aside. The first of C10; the other figures follow at the owner's word.
 - [x] **Phase 201: every keeper's gear** (P201; `js/gear201.js`, `story/Game Layer/Phase 201 - Every keeper's gear (record).md`; the design ruled 5 Dec, `Phase 114f`): seven keepers and the Reach's four road keepers leave a weapon and an armour piece by calling. 112 new pieces; the road keepers' 43 are [PROPOSED] and wait on the owner.
 
@@ -52,7 +53,7 @@ Written 14 December at the owner's word ("set up another road map and start work
 **The owner's open decisions** (kept in every report)
 1. Phase 200: play it with the switch on and say what is wrong with the feel; then whether New becomes the only fight.
 2. The preset fold: the plan is owed before building.
-3. Co-op's 28-tile window: a measured recommendation is owed.
+3. ~~Co-op's 28-tile window~~: measured and decided 20 Dec (Phase 204).
 4. How far the fight follows the books where the game and the books part (C7 to C9).
 5. Co-op in the extras: not for now (13 Dec).
 

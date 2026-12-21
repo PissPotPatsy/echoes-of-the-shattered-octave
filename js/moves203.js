@@ -67,7 +67,7 @@ const MOVES203 = (() => {
   const REST = W([-23, 6, 66], [0.02, 0.03, 1], 0, 20, 0);
   const STANCE = { legL: { a: 0.16, k: 0.18, f: 0 }, legR: { a: -0.12, k: 0.1, f: 0 } };
   const READY = Object.assign({ wpn: W([-10, 10, 82], [0.12, 0.88, 0.45], 1), twC: 0.22, lean: 0.06, headPitch: 0.14 }, STANCE);
-  const SWEEP_BACK = { wpn: W([8, -2, 90], [0.76, -0.55, 0.34], 1, 24), twC: 0.75, twP: 0.2, lean: -0.08, headPitch: 0.1, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.32, k: 0.15, f: 0 } };
+  const SWEEP_BACK = { wpn: W([10, 18, 88], [0.9, -0.32, 0.3], 1, 24), twC: 0.75, twP: 0.2, lean: -0.08, headPitch: 0.1, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.32, k: 0.15, f: 0 } };
   const SWEEP_MID = { wpn: W([6, 12, 92], [0.75, 0.65, 0.1], 1), twC: 0.3, twP: 0.05, lean: 0.12, fwd: 4, headPitch: 0.15, legL: { a: 0.45, k: 0.45, f: 0 }, legR: { a: -0.38, k: 0.12, f: -0.15 } };
   const SWEEP_HIT = { wpn: W([-4, 16, 92], [0, 1, 0.04], 1, 28), twC: -0.35, twP: -0.1, lean: 0.22, fwd: 7, headPitch: 0.2, legL: { a: 0.6, k: 0.6, f: 0 }, legR: { a: -0.45, k: 0.12, f: -0.25 } };
   const SWEEP_OUT = { wpn: W([-14, 8, 90], [-0.9, 0.42, 0], 1, 28), twC: -0.95, twP: -0.25, lean: 0.2, fwd: 6, headPitch: 0.15, legL: { a: 0.6, k: 0.6, f: 0 }, legR: { a: -0.45, k: 0.12, f: -0.25 } };
