@@ -447,25 +447,36 @@ const PIXELFOLK = (() => {
       const ax = sub(J0.neck, J0.root), al = vlen(ax), an = norm(ax), sd = norm(sub(J0.shL, J0.shR));
       let fw = norm([sd[1] * an[2] - sd[2] * an[1], sd[2] * an[0] - sd[0] * an[2], sd[0] * an[1] - sd[1] * an[0]]);
       if (fw[1] < 0) fw = mul(fw, -1);
-      const FRONT = 17 * (B.s || 1), WIDE = 22 * (B.s || 1);
-      P._front = (t) => {
+      const FRONT = 17 * (B.s || 1), S0 = B.s || 1;
+      const fade = (v, a, b) => v <= a ? 1 : v >= b ? 0 : 1 - ease((v - a) / (b - a));   // 1 inside, easing to 0 outside: no jump at the edge
+      // how far a point must come forward to clear the plate (0 well to the side, above or below the chest)
+      P._push = (t) => {
         const r = sub(t, J0.root), h = r[0] * an[0] + r[1] * an[1] + r[2] * an[2];
-        if (h < -6 || h > al + 8) return t;
         const lat = r[0] * sd[0] + r[1] * sd[1] + r[2] * sd[2], f = r[0] * fw[0] + r[1] * fw[1] + r[2] * fw[2];
-        return Math.abs(lat) < WIDE && f < FRONT ? add(t, mul(fw, FRONT - f)) : t;
+        const w = fade(Math.abs(lat), 16 * S0, 28 * S0) * fade(-h, 2 * S0, 12 * S0) * fade(h - al, 4 * S0, 14 * S0);
+        return f < FRONT && w > 0 ? mul(fw, (FRONT - f) * w) : [0, 0, 0];
       };
-      if (P.armR && P.armR.to) P.armR.to = P._front(P.armR.to);
+      // the near hand comes forward, and the haft with it: the far hand's place moves by the same, so the haft keeps its line
+      if (P.armR && P.armR.to) { P._shift = P._push(P.armR.to); P.armR.to = add(P.armR.to, P._shift); }
+      // which way along the haft the far hand goes: toward the head when the haft points forward, toward the foot when it
+      // points back past him (a wind-up): that hand stays in front of him either way. Eased through sideways, never a jump.
+      const dfw = wp.d[0] * fw[0] + wp.d[1] * fw[1] + wp.d[2] * fw[2];
+      P._gs = dfw >= 0 ? 1 : dfw <= -0.45 ? -1 : 1 - 2 * ease(-dfw / 0.45);
     }
     const J0b = wp && wp.grip != null ? skeleton(B, P) : J0;
     // (Phase 203) the far hand goes on the haft where the near hand actually holds it (its reach may fall short of M)
-    if (wp && wp.grip != null && wp.both > 0.02 && P.armL && P.armL.to) P.armL.to = P._front(add(J0b.handR, mul(wp.d, wp.grip)));
+    if (wp && wp.grip != null && wp.both > 0.02 && P.armL && P.armL.to) P.armL.to = add(J0b.handR, mul(wp.d, wp.grip * (P._gs == null ? 1 : P._gs)));
     resolveArm(P, J0, 'L'); resolveArm(P, J0, 'R');
     if (c.idleArms && (anim === 'idle' || anim === 'talk')) { const keep = anim === 'talk' ? P.armR : null; c.idleArms(P, J0); if (keep) { P.armR = keep; P.armL = { a: 0.05, b: 0.12, e: 0.35 }; } }
     const J = skeleton(B, P);
     // (Phase 203) where the far hand could not reach its place on the haft, the haft turns to pass through both hands
     if (wp && wp.grip != null && wp.both > 0.02) {
-      const v = sub(J.handL, J.handR), l = vlen(v);
-      if (l > 8) { const t = min(1, wp.both), nd = norm(add(mul(wp.d, 1 - t), mul(norm(v), t))); wp = Object.assign({}, wp, { d: nd }); }
+      const g = P._gs == null ? 1 : P._gs, v = mul(sub(J.handL, J.handR), g < 0 ? -1 : 1), l = vlen(v);
+      // (the turn is weighed by how far apart the hands are along the haft, so it fades out as they come together)
+      // (and only toward a line close to the posed one: where the far hand fell well short, as a kneeling body's does, the
+      // haft keeps its pose rather than turn end over end)
+      if (l > 8) { const vn = norm(v), al2 = vn[0] * wp.d[0] + vn[1] * wp.d[1] + vn[2] * wp.d[2], near2 = al2 <= 0.3 ? 0 : al2 >= 0.7 ? 1 : ease((al2 - 0.3) / 0.4);
+        const t = min(1, wp.both) * min(1, Math.abs(g) * 2) * near2, nd = norm(add(mul(wp.d, 1 - t), mul(vn, t))); wp = Object.assign({}, wp, { d: nd }); }
     }
     return { B, P, J, wp };
   }

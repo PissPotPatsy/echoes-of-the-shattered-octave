@@ -174,7 +174,7 @@ const SYNC19 = (function () {
   // the per-snapshot caps (B.MAX_ENTS, B.SNAP_MAX) bound the worst case whatever the radius.
   function interest(m) {
     if (!m) return B.RANGE;
-    const k = m.outdoor ? 2.5 : 1.4, r = (m.fogDist || 12) * k * 1.14;
+    const fog = Number.isFinite(+m.fogDist) && +m.fogDist > 0 ? +m.fogDist : 12, k = m.outdoor ? 2.5 : 1.4, r = fog * k * 1.14;
     return Math.max(B.RANGE, Math.min(B.RANGE_MAX, r));
   }
 

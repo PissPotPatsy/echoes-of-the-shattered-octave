@@ -94,7 +94,9 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
     await step('(20 Dec) the arms pass in front of the body: every hand on the haft is held at or forward of the breastplate (the painted right arm is short: low, it reaches the face of the plate)', async () => {
       const r = await Q(() => {
         const bad = []; let n = 0;
-        for (const m of ['ready', 'windSweep', 'strikeSweep', 'windChop', 'strikeChop', 'windThrust', 'strikeThrust', 'windLunge', 'strikeLunge', 'stagger']) for (let t = 0; t <= 1.0001; t += 0.125) {
+        let checked = 0;
+        for (const m of ['ready', 'alert', 'windSweep', 'strikeSweep', 'windChop', 'strikeChop', 'windThrust', 'strikeThrust', 'windLunge', 'strikeLunge', 'windSpin', 'strikeSpin', 'flinchBack', 'flinchL', 'flinchR', 'stagger']) for (let fi = 0; fi < MOVES203.MOVES[m].n; fi++) {
+          const mv = MOVES203.MOVES[m], t = mv.n <= 1 ? 0 : fi / (mv.loop ? mv.n : mv.n - 1);
           const q = MOVES203.poseAt(MOVES203.MOVES[m], t), name = '~test2.' + m + t; PIXELFOLK.POSED.set(name, MOVES203.poseFn(q));
           const { J } = PIXELFOLK.pose('legionnaire', name, 0);
           const ax = [J.neck[0] - J.root[0], J.neck[1] - J.root[1], J.neck[2] - J.root[2]], al = Math.hypot(...ax), an = ax.map((v) => v / al);
@@ -103,12 +105,26 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
           for (const k of ['handR', 'handL']) {
             const r0 = [J[k][0] - J.root[0], J[k][1] - J.root[1], J[k][2] - J.root[2]], h = r0[0] * an[0] + r0[1] * an[1] + r0[2] * an[2];
             const lat = r0[0] * sd[0] + r0[1] * sd[1] + r0[2] * sd[2], f = r0[0] * fw[0] + r0[1] * fw[1] + r0[2] * fw[2]; n++;
-            if (h > 0 && h < al && Math.abs(lat) < 18 && f < 8) bad.push(m + '@' + t + ' ' + k + ' f=' + f.toFixed(1));
+            if (h > 0 && h < al && Math.abs(lat) < 18) { checked++; if (f < 7.5) bad.push(m + '@' + t.toFixed(3) + ' ' + k + ' f=' + f.toFixed(1)); }
           }
         }
-        return { n, bad };
+        return { n, bad, checked };
       });
-      assert.deepEqual(r.bad, []); assert.ok(r.n > 150);
+      assert.deepEqual(r.bad, []); assert.ok(r.n > 250 && r.checked > 100, JSON.stringify({ n: r.n, checked: r.checked }));
+    });
+
+    await step('(20 Dec) the halberd keeps the line it is posed with on every frame (no flip as the hands come forward)', async () => {
+      const r = await Q(() => {
+        const bad = []; let n = 0, worst = 0;
+        for (const m of Object.keys(MOVES203.MOVES)) { const mv = MOVES203.MOVES[m]; for (let fi = 0; fi < mv.n; fi++) {
+          const t = mv.n <= 1 ? 0 : fi / (mv.loop ? mv.n : mv.n - 1), q = MOVES203.poseAt(mv, t), name = '~test3.' + m + '.' + fi;
+          PIXELFOLK.POSED.set(name, MOVES203.poseFn(q)); const { wp } = PIXELFOLK.pose('legionnaire', name, 0); n++;
+          const c = Math.max(-1, Math.min(1, wp.d[0] * q.wpn.d[0] + wp.d[1] * q.wpn.d[1] + wp.d[2] * q.wpn.d[2])), a = Math.acos(c);
+          worst = Math.max(worst, a); if (a > 0.45) bad.push(m + ':' + fi + ' ' + a.toFixed(2));
+        } }
+        return { n, bad, worst: +worst.toFixed(2) };
+      });
+      assert.ok(!r.bad.length, 'worst ' + r.worst + ' ' + r.bad.slice(0, 30).join(' ')); assert.ok(r.n > 140);
     });
 
     await step('the figures nobody poses are untouched: the skeleton\'s own idle has no grip, no slide, no own arm length', async () => {

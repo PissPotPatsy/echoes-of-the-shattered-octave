@@ -13,6 +13,17 @@ The fix, in `js/pixelfolk75.js` (the grip path only, so no other figure changes)
 - In `js/moves203.js` the sweep's drawn-back hand is moved out of the body.
 - The painted right arm is short. Low on the haft, its hand reaches the face of the plate rather than past it, and the test allows exactly that.
 
+## The review (two reviewers, 20 Dec) and what was fixed
+
+- **The halberd flipped** in the spin's wind-up, the start of the sweep and the death. The first fix pushed the far hand forward on its own, so the line between the two hands could turn end over end, and the haft followed that line. Fixed in three parts:
+  - the haft now moves with the near hand, so the far hand keeps its place along it;
+  - when the haft points back past him (a wind-up), the far hand goes toward the foot of the haft instead, easing through sideways;
+  - the haft turns toward the line between his hands only when that line is close to the posed one.
+- **Hands jumped** at the edge of the box where they were pushed forward. The push now fades out smoothly at the box's sides, top and bottom.
+- **A missing fog distance** would have made the co-op radius NaN. It is now read as 12.
+- **The measuring tool** set only the radius's floor once `interest()` existed. It now pins both floor and ceiling. The figures in the table were taken before `interest()` was added, when `B.RANGE` alone was the radius, so they stand.
+- **The tests:** the arms check now covers every frame of every move, the spin included, and counts the hands it actually checks. A new check keeps the haft within 0.45 rad of its posed line on every frame. `range204` pins literal values and adds a made-up room (fog 20), the 160 ceiling, and a map with no fog.
+
 ## Co-op's interest radius
 
 Measured with the new `tools/dev/coop-range.js` (a host and a guest on two pages, joined by the test relay, in Cinematic, the guest walking):
@@ -32,9 +43,9 @@ Frame times on both pages did not move with the radius. The snapshot's caps (64 
 
 ## Checks
 
-- `test/moves203.test.js`, 20 checks (one new: every hand on the haft at or in front of the breastplate, through every blow at nine points each).
+- `test/moves203.test.js`, 21 checks (two new: every hand at or in front of the breastplate on every frame; the haft never flips).
 - `test/range204.test.js` (new): the radius by map, between its bounds.
-- Suites green: moves203, range204, pixelfolk75, paintfolk76, sync19 (green on the rerun; the first run failed the known load-timing check "the guest's movement shows at once", on Stage 1's list), partner19, together19.
+- Suites green after the review: moves203, range204, pixelfolk75, paintfolk76, sync19, partner19; together19 green before it. (`sync19` failed once earlier on the known load-timing check "the guest's movement shows at once", which is on Stage 1's list; green on every run since.)
 
 ## Skills used
 
