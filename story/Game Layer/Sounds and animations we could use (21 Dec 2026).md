@@ -244,10 +244,43 @@ Expected cost: nothing worth measuring at run time. The curves are a few numbers
    Ivo Vicic's *Church Bells* is a reference only: the bells stay synthesized.
 5. ~~Start Phase 206?~~ **Done:** `Phase 206 - The walk from life (record).md`.
 
-**The owner's uploads (21 Dec):**
-- **VADI Prime Selection Vol. 2** samples: a dawn chorus, a windy autumn forest, a stone house's room tone, an old chair dragged (it fills "a chair scraping on boards"), and a coat dusted. The dry ice on metal has no use here.
-- **HorrorSound.org FREE Taster:** designed stingers, drones and hits. These suit the darker game more than this one; a few hits and the metal scrape could sit under a blow.
+**The owner's uploads (21 Dec).** 39 files in four batches; six arrived twice (the four long VADI files, the anorak and the PDF). Copies are kept in the workspace beside the downloads. None ships until a clip is cut from it in the sound phase, with its source in ASSETS.md.
 
-- **344 Audio *Medieval Weapons Vol. 2*** (from the GDC bundle, so under its licence: royalty-free, no credit needed): a buckler spinning on the floor (a dropped shield), spear and stick on wood (a haft parry, a blow on a shield's boards), and sword slide cuts on metal (blade on blade, the bind).
+| Sent | What | Length | From | Use here |
+|---|---|---|---|---|
+| 10:38 | Universal Animation Library (Standard), zip | | Quaternius, CC0 | animation (a check on the walk; runs, sitting, deaths to come) |
+| 10:38 | T.C. Sword Free Pack, zip | | MoCap Online, standard licence | sword moves; FBX, needs converting |
+| 12:03 | Sonniss GDC 2026 part 9, torrent | 8 GB | Sonniss | the owner to download (BitTorrent) |
+| 12:03 | Prime Selection Vol. 2 sound list, PDF | | VADI | the list of the sampler |
+| 12:03 | Dawn chorus: wren, robin, wood warbler | 5:01 | VADI Prime Selection Vol. 2 | morning birds in the Reach and the Woods |
+| 12:03 | Autumn forest: leaves falling, branches breaking, windy | 2:50 | VADI | the Deep Woods, Whisper-Grove |
+| 12:03 | Room tone: empty top floor of a stone house, distant street | 2:33 | VADI | inside town houses |
+| 12:03 | Old chair rattling and dragging | 1 s | VADI | people who sit (fills "a chair scraping") |
+| 12:03 | Dusting a polyester anorak | 1 s | VADI | cloth: the seize, equipping a coat |
+| 12:03 | Dry ice squeaking on a metal plate | 3 s | VADI | no use here |
+| 12:03 | FREE Taster, zip: 96 stingers, drones, hits | | HorrorSound.org | the darker game; a few hits under blows |
+| 12:17 | Buckler spinning on the floor | 36 s | 344 Audio, Medieval Weapons Vol. 2 (GDC) | a dropped shield |
+| 12:17 | Spear and stick impacts, wooden | 11 s | 344 Audio, Medieval Weapons Vol. 2 (GDC) | haft parry; a blow on a shield's boards |
+| 12:17 | Sword slide cuts, metallic | 12 s | 344 Audio, Medieval Weapons Vol. 2 (GDC) | blade on blade, the bind |
+| 12:54 | Rain storm, first thunder crash | 2:12 | Epic Stock Media, Storms Lakes Parks (GDC) | storms (Phase 183) |
+| 12:54 | Lake dock: gentle ripples and wake, distant | 1:42 | Epic Stock Media (GDC) | the harbour lapping, lakes |
+| 12:54 | Medium rain on concrete, city traffic | 2:37 | The Noisery, City Rain (GDC) | rain on stone streets (the traffic cut out) |
+| 12:54 | Light rain and hail, heard indoors | 1:23 | The Noisery, City Rain (GDC) | rain heard from inside; hail (fills "hail") |
+| 12:54 | Strong wind, metal rattling | 53 s | The Noisery, City Rain (GDC) | Cinderhold, shutters and signs in a gale |
+| 12:54 | Hurricane gusts, vents rattling | 2:42 | The Noisery, City Rain (GDC) | the Heights, storms |
+| 12:54 | Low ringing metal thud | 5 s | The Noisery, Moaning Metal (GDC) | Steam Golem footfalls, a heavy blow on iron |
+| 12:54 | Bowed metal screech, tonal | 20 s | The Noisery, Moaning Metal (GDC) | Cinderhold's works; not a bell (bells stay synthesized) |
+| 12:54 | Low metal scrape | 6 s | The Noisery, Moaning Metal (GDC) | gates, the portcullis, armour dragged |
+| 12:54 | Carabiner screw lock | 3 s | 344 Audio, Climbing Gear Foley (GDC) | buckles, latches, harness |
+| 12:54 | Carabiner flicked on rope | 6 s | 344 Audio, Climbing Gear Foley (GDC) | rigging and rope (`js/rigging12.js`; fills part of "rope") |
+| 12:54 | Ice field cracking and drifting, wide | 1:23 | ice library (Kopeikin's *100 kHz Designed Ice*, GDC, by its names) | frozen water in winter |
+| 12:54 | Heavy block of ice crushed | 2 s | the same | glass and crystal breaking (the greening's glass) |
+| 12:54 | Ice block snapping | 5 s | the same | the Glass Arm, glass cracking |
+| 12:54 | Surface cracking, fast hard fissure | 5 s | the same | crystal spreading (glassSpread) |
+| 12:54 | Energy flow, "astral travel" | 1:01 | magic library (Kopeikin's *Emotion and Magic*, GDC, by its names) | not a Song (Songs stay synthesized); a portal or the Rift's air |
+| 12:54 | Energy flow, "astonishment" | 19 s | the same | the same |
+| 12:54 | Evil presence, "onslaught" | 38 s | the same | the Cacophony's approach, under its synthesized voice |
+| 12:54 | Tension drone, "spellbound" | 1:03 | the same | dread beds in the Quiet's places |
+| 12:54 | Newspaper rummage | 5 s | paper foley (source to confirm) | papers, ledgers, the Catalogue |
 
-The licences of the VADI and HorrorSound files are to be checked before anything of theirs ships.
+The 12:54 batch's names match packs in the GDC bundle: The Noisery's *City Rain* and *Moaning Metal*, Epic Stock Media's *Storms Lakes Parks*, and Alexander Kopeikin's *100 kHz Designed Ice* and *Emotion and Magic* are all in part 9, and 344 Audio's *Climbing Gear Foley* is a GDC pack. If so, they are under the bundle's licence: royalty-free, no credit needed. The newspaper's source is to be confirmed. The licences of the VADI and HorrorSound files are to be checked before anything of theirs ships.
