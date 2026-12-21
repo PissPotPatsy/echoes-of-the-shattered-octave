@@ -108,8 +108,8 @@ const FEEL88 = (function () {
         if (w && !w.ranged && w.img !== 'fp_hands' && typeof direction === 'string') {
           const label = direction;
           if (label === 'cut up') {
-            const f = clamp(progress, 0, 1), times = [0, 0.24, 0.48, 0.74, 1]; let i = 0; while (i < 3 && f > times[i + 1]) i++;
-            const t = clamp((f - times[i]) / (times[i + 1] - times[i]), 0, 1), k = t * t * (3 - 2 * t), a = RISING[i], b = RISING[i + 1], mx = (n) => a[n] + (b[n] - a[n]) * k;
+            const sw = typeof animSwingWarp === 'function' ? animSwingWarp(progress) : { i: 0, k: 0 }, i = sw.i, k = sw.k;   // Phase 205: the reference timing (js/anim.js)
+            const a = RISING[i], b = RISING[i + 1], mx = (n) => a[n] + (b[n] - a[n]) * k;
             return { x: mx(0), y: mx(1), rotation: mx(2), scale: mx(3), family: 'rising' };
           }
           // the label decides the family; the weapon only decides when there is no label (a key or a tap)

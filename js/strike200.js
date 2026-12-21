@@ -38,7 +38,7 @@
 
 const STRIKE200 = (function () {
   const KEY = 'echoes-strike200';
-  const S = { on: false };
+  const S = { on: true };   // the owner, 20 Dec 2026 (C13): the new fight is the default; "As before" stays in Options for now
   const U = 7200, STEP = 240;                              // ticks a second; every threshold is a multiple of STEP
   const B = {
     F_MELEE: 0.4, F_RANGED: 0.2,                           // how far into the swing the blow lands

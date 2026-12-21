@@ -108,6 +108,35 @@ function animFireSprite(source, phase) {
   return frames[stage];
 }
 
+// Phase 205: the cut's timing, by the references (owner, 20 Dec 2026: "add the reference timing"). A measured cut is
+// mostly the blade turning about a pivot: first the body moves and the blade hardly does, then the blade accelerates
+// over a short arc, crosses the target at its full speed, and is braked to a stop (science-and-fiction.org, "Cutting
+// mechanics"); the hips start it and the arm follows (Academie Duello). So of the swing's own clock: the wind-up to
+// 0.26 (eased, slow off the mark), then the cut: a constant acceleration to 0.33, full speed to 0.44 (the blow lands at
+// 0.40, js/strike200.js F_MELEE), braking to the end of the cut at 0.62; then the recovery, eased, by 0.80 and to rest.
+// The swing takes exactly as long as before. Returns the segment (0 rest to wind-up, 1 the cut, 2 the recovery, 3 back
+// to rest) and how far through it the pose is. old: the even timing every segment had (ranged weapons keep it).
+const SWING = { wind: 0.26, acc: 0.07, run: 0.11, brake: 0.18, rec: 0.80 };
+function animSwingWarp(progress, old) {
+  const f = Math.max(0, Math.min(1, progress)), sm = (t) => t * t * (3 - 2 * t);
+  if (old) {
+    const times = [0, 0.24, 0.48, 0.74, 1]; let i = 0; while (i < 3 && f > times[i + 1]) i++;
+    return { i, k: sm(Math.max(0, Math.min(1, (f - times[i]) / (times[i + 1] - times[i])))) };
+  }
+  const S = SWING, cut0 = S.wind, cut1 = S.wind + S.acc + S.run + S.brake;
+  if (f <= cut0) return { i: 0, k: sm(f / cut0) };
+  if (f < cut1) {
+    const t = f - cut0, D = S.acc / 2 + S.run + S.brake / 2;      // the distance in units of full speed x time
+    let d;
+    if (t < S.acc) d = t * t / (2 * S.acc);                         // speeding up at a constant rate
+    else if (t < S.acc + S.run) d = S.acc / 2 + (t - S.acc);        // full speed
+    else { const u = t - S.acc - S.run; d = S.acc / 2 + S.run + u - u * u / (2 * S.brake); }   // braked to a stop
+    return { i: 1, k: d / D };
+  }
+  if (f < S.rec) return { i: 2, k: sm((f - cut1) / (S.rec - cut1)) };
+  return { i: 3, k: sm((f - S.rec) / (1 - S.rec)) };
+}
+
 // Pure visual choreography: attack() remains the sole owner of hit rolls,
 // costs and cooldowns. Wind-up, strike and recovery follow its existing clock.
 function animWeaponPose(w, progress, direction) {
@@ -121,10 +150,7 @@ function animWeaponPose(w, progress, direction) {
     overhead: [[0, 0, 0, 1], [14, -25, 0.5, 0.95], [-38, 12, -0.55, 1.1], [-18, 8, -0.2, 1.03], [0, 0, 0, 1]],
     sweep: [[0, 0, 0, 1], [18, 5, 0.35, 0.98], [-68, -12, -0.85, 1.06], [-30, -4, -0.4, 1.02], [0, 0, 0, 1]],
   };
-  const track = tracks[family], times = [0, 0.24, 0.48, 0.74, 1];
-  let i = 0; while (i < 3 && f > times[i + 1]) i++;
-  const t = Math.max(0, Math.min(1, (f - times[i]) / (times[i + 1] - times[i])));
-  const k = t * t * (3 - 2 * t), a = track[i], b = track[i + 1];
+  const track = tracks[family], sw = family === 'ranged' ? animSwingWarp(f, true) : animSwingWarp(f), i = sw.i, k = sw.k, a = track[i], b = track[i + 1];
   const mix = n => a[n] + (b[n] - a[n]) * k;
   const mirror = family === 'sweep' && direction === 'slash right' ? -1 : 1;
   return { x: mix(0) * mirror, y: mix(1), rotation: mix(2) * mirror, scale: mix(3), family };

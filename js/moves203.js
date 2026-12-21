@@ -108,17 +108,17 @@ const MOVES203 = (() => {
     // recovery to the guard. The wind-up's length is the fight's own (js/strike200.js); the blow's is DUR below.
     // the sweep from his left: drawn back across the body, then a wide flat arc right across, with real reach
     windSweep: { n: 10, keys: [[0, R({})], [0.4, S(Object.assign({}, SWEEP_BACK, { turn: -0.25, twC: 0.4, lean: 0, legL: { a: 0.2, k: 0.35, f: 0 }, legR: { a: -0.2, k: 0.3, f: 0 } }))], [1, S(Object.assign({}, SWEEP_BACK, { turn: -0.6 }))]] },
-    strikeSweep: { n: 16, keys: [[0, S(Object.assign({}, SWEEP_BACK, { turn: -0.6 }))], [0.16, S(Object.assign({}, SWEEP_MID, { turn: -0.3 }))], [0.32, S(Object.assign({}, SWEEP_HIT, { turn: 0.1 }))], [0.5, S(Object.assign({}, SWEEP_OUT, { turn: 0.45 }))], [0.7, S(Object.assign({}, SWEEP_OUT, { turn: 0.5, lean: 0.24 }))], [1, R({})]] },
+    strikeSweep: { cut: [0, 0.5], n: 16, keys: [[0, S(Object.assign({}, SWEEP_BACK, { turn: -0.6 }))], [0.16, S(Object.assign({}, SWEEP_MID, { turn: -0.3 }))], [0.32, S(Object.assign({}, SWEEP_HIT, { turn: 0.1 }))], [0.5, S(Object.assign({}, SWEEP_OUT, { turn: 0.45 }))], [0.7, S(Object.assign({}, SWEEP_OUT, { turn: 0.5, lean: 0.24 }))], [1, R({})]] },
     // the chop: the same wide arc, begun overhead over the left shoulder and brought down across to his right
     windChop: { n: 10, keys: [[0, R({})], [0.4, S(Object.assign({}, CHOP_MID, { turn: -0.15, lean: -0.04, legL: { a: 0.2, k: 0.3, f: 0 }, legR: { a: -0.25, k: 0.3, f: 0 } }))], [1, S(Object.assign({}, CHOP_UP, { turn: -0.4 }))]] },
-    strikeChop: { n: 16, keys: [[0, S(Object.assign({}, CHOP_UP, { turn: -0.4 }))], [0.16, S(Object.assign({}, CHOP_MID, { turn: -0.2 }))], [0.32, S(Object.assign({}, CHOP_HIT, { turn: 0.15 }))], [0.5, S(Object.assign({}, CHOP_OUT, { turn: 0.35 }))], [0.7, S(Object.assign({}, CHOP_OUT, { turn: 0.38, lean: 0.46 }))], [1, R({})]] },
+    strikeChop: { cut: [0, 0.5], n: 16, keys: [[0, S(Object.assign({}, CHOP_UP, { turn: -0.4 }))], [0.16, S(Object.assign({}, CHOP_MID, { turn: -0.2 }))], [0.32, S(Object.assign({}, CHOP_HIT, { turn: 0.15 }))], [0.5, S(Object.assign({}, CHOP_OUT, { turn: 0.35 }))], [0.7, S(Object.assign({}, CHOP_OUT, { turn: 0.38, lean: 0.46 }))], [1, R({})]] },
     // close in: the halberd drawn back short, then pushed straight forward into you, the body behind it
     windThrust: { n: 8, keys: [[0, R({})], [1, S(Object.assign({}, THRUST_BACK, { turn: 0.25 }))]] },
-    strikeThrust: { n: 12, keys: [[0, S(Object.assign({}, THRUST_BACK, { turn: 0.25 }))], [0.28, S(Object.assign({}, THRUST_IN, { turn: -0.1 }))], [0.6, S(Object.assign({}, THRUST_IN, { turn: -0.1 }))], [1, R({})]] },
+    strikeThrust: { cut: [0, 0.28], n: 12, keys: [[0, S(Object.assign({}, THRUST_BACK, { turn: 0.25 }))], [0.28, S(Object.assign({}, THRUST_IN, { turn: -0.1 }))], [0.6, S(Object.assign({}, THRUST_IN, { turn: -0.1 }))], [1, R({})]] },
     // the lunge: gripped at the very end, drawn far back with the weight on the back foot, then one long step and the
     // point driven out at arm's length like a spear
     windLunge: { n: 10, keys: [[0, R({})], [0.4, S(Object.assign({}, LUNGE_BACK, { turn: 0.25, lean: -0.04 }))], [1, S(Object.assign({}, LUNGE_BACK, { turn: 0.5 }))]] },
-    strikeLunge: { n: 14, keys: [[0, S(Object.assign({}, LUNGE_BACK, { turn: 0.5 }))], [0.26, S(Object.assign({}, LUNGE_IN, { turn: -0.2 }))], [0.62, S(Object.assign({}, LUNGE_IN, { turn: -0.2 }))], [1, R({})]] },
+    strikeLunge: { cut: [0, 0.26], n: 14, keys: [[0, S(Object.assign({}, LUNGE_BACK, { turn: 0.5 }))], [0.26, S(Object.assign({}, LUNGE_IN, { turn: -0.2 }))], [0.62, S(Object.assign({}, LUNGE_IN, { turn: -0.2 }))], [1, R({})]] },
     // the seize (an unprovoked Legionnaire, js/seize205.js): the gauntlets rise slowly, it steps in and takes you by the
     // arms; held, it pulls and leans on you
     windSeize: { n: 10, keys: [[0, R({})], [0.5, S(Object.assign({}, SEIZE_RAISE, { armL: { to: [14, 14, 100], pole: [0.8, -0.2, -0.5] }, lean: -0.05 }))], [1, S(SEIZE_RAISE)]] },
@@ -153,10 +153,24 @@ const MOVES203 = (() => {
   const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn'];
   const mixV = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
   const mixO = (a, b, u) => { const o = {}; for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) o[k] = lerp((a || {})[k] || 0, (b || {})[k] || 0, u); return o; };
+  // Phase 205: the reference timing (owner, 20 Dec 2026). Through a cut (mv.cut: its start and end in the move's own
+  // time) the blade does not stop at each key: it speeds up at a constant rate, crosses the hit at full speed and is
+  // braked to a stop at the end of the cut, one motion through all the keys between (science-and-fiction.org, "Cutting
+  // mechanics"; js/anim.js animSwingWarp is the same rule for your own swing). Outside a cut every key is eased as before.
+  const CUT = { acc: 0.2, run: 0.45, brake: 0.35 };
+  function cutWarp(c) {
+    const D = CUT.acc / 2 + CUT.run + CUT.brake / 2; let d;
+    if (c < CUT.acc) d = c * c / (2 * CUT.acc);
+    else if (c < CUT.acc + CUT.run) d = CUT.acc / 2 + (c - CUT.acc);
+    else { const u = Math.min(c, 1) - CUT.acc - CUT.run; d = CUT.acc / 2 + CUT.run + u - u * u / (2 * CUT.brake); }
+    return d / D;
+  }
   function poseAt(mv, t) {
     const k = mv.keys; t = clamp(t, 0, 1);
+    let lin = false;
+    if (mv.cut && t > mv.cut[0] && t < mv.cut[1]) { const c0 = mv.cut[0], c1 = mv.cut[1]; t = c0 + (c1 - c0) * cutWarp((t - c0) / (c1 - c0)); lin = true; }
     let i = 0; while (i < k.length - 2 && t > k[i + 1][0]) i++;
-    const a = k[i], b = k[i + 1], u = ease(clamp((t - a[0]) / Math.max(1e-6, b[0] - a[0]), 0, 1)), A = a[1], B = b[1];
+    const a = k[i], b = k[i + 1], u0 = clamp((t - a[0]) / Math.max(1e-6, b[0] - a[0]), 0, 1), u = lin ? u0 : ease(u0), A = a[1], B = b[1];
     const o = { base: u < 0.5 ? A.base : B.base };
     for (const key of NUM) o[key] = lerp(A[key] || 0, B[key] || 0, u);
     for (const key of ['legL', 'legR']) if (A[key] || B[key]) o[key] = mixO(A[key] || { a: 0, k: 0.04, f: 0 }, B[key] || { a: 0, k: 0.04, f: 0 }, u);
