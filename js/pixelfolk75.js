@@ -486,7 +486,8 @@ const PIXELFOLK = (() => {
             let out = sub(bp, bc); if (vlen(out) < 1e-3) out = [0, 1, 0];
             const sh = mul(norm(out), (CLEAR - best) * 1.15);
             g.to = add(g.to, sh); moved = true;
-            if (k === 'R' && wp.both > 0.02 && P.armL && P.armL.to) P.armL.to = add(P.armL.to, sh);
+            // both hands are on one haft: whichever is moved, the other goes with it, so the haft keeps its line
+            if (wp.both > 0.02) { const o = P['arm' + (k === 'R' ? 'L' : 'R')]; if (o && o.to) o.to = add(o.to, sh); }
           }
         }
         if (!moved) break;
