@@ -66,7 +66,7 @@ Every pack was found with OpenGameArt's search, filtered to sound effects under 
 | Crossbow: crank, load, release, bolt hit | Rust Coast Crossbow, Crossbow Bolts | `bow` | combat/medieval-sound-effects-weapon-textures (crossbow) | |
 | Glass-Shot Pistol: lock click, pan flash, shot, glass shatter | "The pan flashed and the pistol kicked his wrist back" (Book Two l.1365) | `shot` + `shatter` | combat/gunshots, combat/gunshot-sounds (modern; use the body only), foley/small-metal-clasp (lock), glass in combat/75-cc0-breaking | **a real flintlock: not found**; Sonniss GDC, or freesound "flintlock" CC0 |
 | Steam-Maul hiss and thud | Cinderhold Steam-Maul | `golem` steam | world/steam-release-sounds + medieval impacts | |
-| Hurt and death cries, man and woman | player, people, Legionnaires | `hurt` + `voices.js` formant grunts | people/male-gruntyelling-sounds, people/grunts-male-death-and-pain, people/female-hurt-grunts-groans, people/15-vocal-male-strain | keep the synth grunts as the Original choice |
+| Hurt and death cries, man and woman | player, people, Legionnaires | `hurt` + `voices.js` formant grunts | people/male-gruntyelling-sounds, people/grunts-male-death-and-pain, people/female-hurt-grunts-groans, people/15-vocal-male-strain | the recordings replace the synth grunts (no switch, 21 Dec) |
 | Effort breath (heavy swing, struggle) | wind-ups, seize | none | people/breathing-tired, people/15-vocal-male-strain | |
 | Dodge, roll, jump, land | movement in a fight | `step` | steps/jump-landing, steps/jump-landing-sound | |
 | Hit stop, crit, back-strike sting | the 3x blow from behind | synth | none: **keep synthesized** (a game sound, not a world one) | |
@@ -248,4 +248,6 @@ Expected cost: nothing worth measuring at run time. The curves are a few numbers
 - **VADI Prime Selection Vol. 2** samples: a dawn chorus, a windy autumn forest, a stone house's room tone, an old chair dragged (it fills "a chair scraping on boards"), and a coat dusted. The dry ice on metal has no use here.
 - **HorrorSound.org FREE Taster:** designed stingers, drones and hits. These suit the darker game more than this one; a few hits and the metal scrape could sit under a blow.
 
-The licences of both are to be checked before anything ships.
+- **344 Audio *Medieval Weapons Vol. 2*** (from the GDC bundle, so under its licence: royalty-free, no credit needed): a buckler spinning on the floor (a dropped shield), spear and stick on wood (a haft parry, a blow on a shield's boards), and sword slide cuts on metal (blade on blade, the bind).
+
+The licences of the VADI and HorrorSound files are to be checked before anything of theirs ships.
