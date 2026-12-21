@@ -251,7 +251,7 @@ async function step(text, fn) { try { await fn(); passed++; console.log('PASS ' 
       assert.ok(r.build && r.edge >= 8, JSON.stringify(r));
     });
 
-    await step('P111 the arm behind a shield is pixel art: the arm under it, the hooked fingers over its rim; glass on the left; off with the switch', async () => {
+    await step('P111 the arm behind a shield is pixel art (glass on the left; off with the switch); P205 in play the shield's back is drawn, then the fist on its grip', async () => {
       const r = await page.evaluate(() => {
         const p = G.player; p.weapons = ['sword']; p.weapon = 0; closeModal(); G.state = 'play';
         const blocks = (cv) => { const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data, W = cv.width; let n = 0, mixed = 0, top = 1e9, bot = 0, b = 0, r = 0; for (let y = 0; y + 3 <= cv.height; y += 3) for (let x = 0; x + 3 <= W; x += 3) { const q = (y * W + x) * 4; if (d[q + 3] !== 255) continue; n++; top = Math.min(top, y); bot = Math.max(bot, y); r += d[q]; b += d[q + 2]; const q2 = ((y + 2) * W + x + 2) * 4; if (d[q] !== d[q2] || d[q + 1] !== d[q2 + 1] || d[q + 2] !== d[q2 + 2]) mixed++; } return { n, mixed, top, bot, r: r / n, b: b / n }; };
@@ -265,8 +265,10 @@ async function step(text, fn) { try { await fn(); passed++; console.log('PASS ' 
         if (typeof FPHANDS !== 'undefined') { FPHANDS.st.lower = 0; FPHANDS.st.shown = 'sword'; }
         const pn = performance.now; performance.now = () => 5000; const l0 = BODY21.set.light; BODY21.setSwitch('light', false);   // (the body's light makes tinted copies of each picture: off, the pictures themselves are drawn)
         try {
+          // (Phase 205) the shield is seen from behind: its back first, then the climbing fist closed on its grip
+          const bk = BODY21.shieldBackArt(GEARLOOK21.of(p)).canvas, fs = PIXELHANDS110.climbArt(GEARLOOK21.of(p), true).canvas;
           const seen = []; const dI = CanvasRenderingContext2D.prototype.drawImage;
-          CanvasRenderingContext2D.prototype.drawImage = function (img) { if (this === Engine.ctx && img && (img === w.canvas || img === w.fingers)) seen.push(img === w.fingers ? 'f' : 'a'); return dI.apply(this, arguments); };
+          CanvasRenderingContext2D.prototype.drawImage = function (img) { if (this === Engine.ctx && img && (img === bk || img === fs)) seen.push(img === fs ? 'f' : 'b'); return dI.apply(this, arguments); };
           const n0 = BODY21.stats.drawn.shield;
           try { render(); } finally { CanvasRenderingContext2D.prototype.drawImage = dI; }
           out.seen = seen.join(''); out.shield = BODY21.stats.drawn.shield - n0;
@@ -280,7 +282,7 @@ async function step(text, fn) { try { await fn(); passed++; console.log('PASS ' 
       assert.ok(r.glass.n > 1500 && !r.glass.mixed && !r.glassF.mixed && !r.worn.mixed && !r.wornF.mixed && r.same, JSON.stringify(r));
       assert.ok(r.glass.b > r.glass.r + 70 && r.glassF.b > r.glassF.r + 70 && r.worn.r > r.worn.b, 'glass on the left ' + JSON.stringify(r));
       assert.ok(r.glassF.n > 60 && r.glassF.n < r.glass.n * 0.25 && r.glassF.bot < r.h * 0.3 && r.glass.bot > r.h * 0.9, 'fingers at the rim, the arm out of the bottom ' + JSON.stringify(r));
-      assert.ok(r.seen === 'af' && r.shield === 1 && r.offNull && r.differ && r.again, JSON.stringify(r));
+      assert.ok(r.seen === 'bf' && r.shield === 1 && r.offNull && r.differ && r.again, JSON.stringify(r));
     });
 
     await step('P111 a Song lights the pixel hands with a light of their own: in steps, on what faces it, laid over and not added', async () => {

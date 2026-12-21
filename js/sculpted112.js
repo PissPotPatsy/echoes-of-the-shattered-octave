@@ -428,7 +428,7 @@ const SCULPTED112 = (() => {
     // keep the arm frame's own handedness the same as the hand's
     if ((det(af) < 0) !== mirror) af.Z = mul(af.Z, -1);
     const afl = ID(); // its local frame is its own
-    const FL = 44;
+    const FL = h.long ? 74 : 44;   // (Phase 205) a shield arm held up runs on past the elbow out of the view
     // (Phase 122) in a climb the arm is raised over the head and hangs toward you from the rung: a slimmer forearm (the
     // flesh of the forearm runs to the elbow, out of the view), so that with its sleeve it is no wider on the screen than
     // the pixel arm's
@@ -900,9 +900,9 @@ void main(){ vec4 c=texture2D(u_tex, v_uv); if (c.a < 0.5) discard; gl_FragColor
   let built = 0;
   // variant: for an open hand, 0..2 as above. A variant not yet built is built only if nothing else was built this
   // frame; otherwise null comes back and the caller draws the open hand it has (one build a frame, never a stall)
-  function handScene(h, look, flipped, variant, climb) {
+  function handScene(h, look, flipped, variant, climb, long) {
     const v = h.curl === 'open' && variant != null && variant < 2 ? variant : 2;
-    const M = matOf(h, look), key = [h.curl, M.mat, M.sleeve ? 1 : 0, r2(h.Y), r2(h.Z), r2(h.arm), h.left ? 1 : 0, flipped ? 1 : 0, v, climb ? 1 : 0].join('|');
+    const M = matOf(h, look), key = [h.curl, M.mat, M.sleeve ? 1 : 0, r2(h.Y), r2(h.Z), r2(h.arm), h.left ? 1 : 0, flipped ? 1 : 0, v, climb ? 1 : 0, long ? 1 : 0].join('|');
     let E = CACHE.get(key); if (E) return E;
     if (v < 2 && built > 0) return null;
     built++;
@@ -911,7 +911,7 @@ void main(){ vec4 c=texture2D(u_tex, v_uv); if (c.a < 0.5) discard; gl_FragColor
     const f0 = handFrame([0, 0, 0], h.Y, h.Z, h.left), anchor = pose === 'grip' ? GRIP_G : pose === 'pinch' || pose === 'pinchReady' ? PINCH_G : PALM;
     const fr = F(mul(rotv(f0, anchor), -1), f0.X, f0.Y, f0.Z);
     const sc = newScene();
-    buildHand(sc, { frame: fr, pose, wrap: pose === 'grip', mat: M.mat, sleeve: M.sleeve, arm: norm(h.arm), f: fAng, climb: !!climb });
+    buildHand(sc, { frame: fr, pose, wrap: pose === 'grip', mat: M.mat, sleeve: M.sleeve, arm: norm(h.arm), f: fAng, climb: !!climb, long: !!long });
     occlusion(sc);
     // the soft self-shadow is cast once, for the light from the upper left as the hand is seen (a picture drawn mirrored
     // is lit from its own upper right, so that on the screen the light is still from the left)
@@ -1017,7 +1017,7 @@ void main(){ vec4 c=texture2D(u_tex, v_uv); if (c.a < 0.5) discard; gl_FragColor
         gl.drawArrays(gl.TRIANGLES, 0, 6); gl.enable(gl.CULL_FACE); stats.cards++;
       }
       for (const h of it.P.hands) {
-        const E = handScene(h, it.look, flip, it.anim ? it.anim.spread : null, it.kind === 'c') || handScene(h, it.look, flip, null, it.kind === 'c'), m = matrix(it.t, h.x, h.y, h.cm);
+        const E = handScene(h, it.look, flip, it.anim ? it.anim.spread : null, it.kind === 'c', it.kind === 'b') || handScene(h, it.look, flip, null, it.kind === 'c', it.kind === 'b'), m = matrix(it.t, h.x, h.y, h.cm);
         // the wrist as a joint: the forearm turned about it (anim: dev degrees to the thumb's side, flex degrees to the palm's)
         const wrot = wristTurn(E.sc.wrist, it.anim);
         // a picture drawn mirrored turns the faces' winding round (a left hand's own mirroring is already in its mesh)

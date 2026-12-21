@@ -718,8 +718,12 @@ const BODY21 = (() => {
   // you does. The outline is read from the face's own picture, so every shape (kite, pavise, buckler, targe) matches.
   // ang: the forearm's turn from the shield's own down (radians, toward its left); fist: the fist's width over the
   // shield's; loopAt / loopLen / gripLen: in the shield picture's own units [PROPOSED, by eye]
-  const BACK = { kite: { grip: [58, 50], ang: 0.26, fist: 0.2, loopAt: 58, loopLen: 38, gripLen: 36 },
-                 buckler: { grip: [38, 38], ang: 0.5, fist: 0.36, loopAt: 0, loopLen: 0, gripLen: 44 } };
+  // (References, 20 Dec 2026: the Szczecin kite shield's enarmes were mounted low, its weight above them (Dimicator); the
+  // arm is bent at a right angle, the hand held in toward the middle of the body and the shield close (Dos Reis, "Shield
+  // straps ... in the early 13th century"); a buckler is held in the fist by its centre grip, out toward the opponent.)
+  // So on a kite the grip is right of centre at mid-height and the forearm runs across the back, down to the left.
+  const BACK = { kite: { grip: [74, 84], ang: 1.0, fist: 0.2, loopAt: 46, loopLen: 38, gripLen: 36 },
+                 buckler: { grip: [38, 38], ang: 0.6, fist: 0.36, loopAt: 0, loopLen: 0, gripLen: 44 } };
   const backCache = new Map(), rgbS = (c) => 'rgb(' + c.map((v) => Math.round(clamp(v, 0, 255))).join(',') + ')';
   function shieldBackArt(look) {
     const art = shieldArt(look); if (!art || !art.canvas) return null;
@@ -1109,9 +1113,10 @@ const BODY21 = (() => {
   function shieldPose(art) {
     const kite = art.kind === 'kite';
     // Phase 205: a kite shield is big, and near: at rest its point runs off the bottom of the view [by eye]
-    const rest = kite ? [54, 118, 0.7, -0.1] : [44, 126, 0.5, -0.1];
-    const guard = kite ? [120, 105, 0.78, 0.03] : [126, 96, 0.64, 0.02];
-    const bash = kite ? [132, 86, 0.88, 0.06] : [136, 84, 0.78, 0.04];
+    // a buckler on guard is pushed out at arm's length toward the foe: further from the eye, so smaller, near the sword hand
+    const rest = kite ? [54, 112, 0.7, -0.1] : [46, 124, 0.5, -0.1];
+    const guard = kite ? [116, 100, 0.78, 0.04] : [136, 90, 0.46, 0.05];
+    const bash = kite ? [132, 86, 0.88, 0.06] : [146, 80, 0.46, 0.06];
     let gk = WS.gk, bk = 0;
     try { if (typeof ARMS12 === 'object' && ARMS12.st && ARMS12.st.bashT > 0) bk = Math.sin(clamp(1 - ARMS12.st.bashT / ARMS12.BAL.bash.dur, 0, 1) * Math.PI); } catch (e) { bk = 0; }
     if (reduced()) { gk = gk > 0.5 ? 1 : 0; bk = bk > 0.3 ? 1 : 0; }
@@ -1151,7 +1156,7 @@ const BODY21 = (() => {
     // the grip on the screen, and the forearm's turn: the arm is strapped to the shield, so it turns with it
     const gx = p.x + ((back.gripX - art.hx) * Math.cos(p.r) - (back.gripY - art.hy) * Math.sin(p.r)) * sx;
     const gy = p.y + ((back.gripX - art.hx) * Math.sin(p.r) + (back.gripY - art.hy) * Math.cos(p.r)) * sy;
-    const ang = p.r + B.ang, DEG = 180 / Math.PI;
+    const ang = p.r + B.ang - Math.max(p.gk, p.bk) * 0.35, DEG = 180 / Math.PI;   // raised, the elbow comes in under it
     const PH = typeof PIXELHANDS110 === 'object' ? PIXELHANDS110 : null, CL = PH && PH.CL;
     const qh = B.fist * art.w * sx / 34;          // the climbing fist (js/pixelhands110.js climbArt) is about 34 view pixels across
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VWv(), VHv()); ctx.clip();
@@ -1904,7 +1909,7 @@ void main() {
   // (Phase 125b) a map change and a load make every record before them stale
   if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { invalidate(); return _lm.apply(this, arguments); }; }
   if (typeof restoreGame === 'function') { const _rg = restoreGame; restoreGame = function () { invalidate(); return _rg.apply(this, arguments); }; }
-  return { invalidate, staleRecord, early, setExtra, sculptLight, sculptAnim, sculptClimb, sculptRest, sculptPinch, sculptClimbEnd, owned: (c) => OWNED.get(c) || null, set, setSwitch, on, stats, META, K, LT, WS, segment, build, shieldArt, offArmArt, legArt, legsPose, headArt, headPose, shieldPose, armSpec, clearCaches, hemY,
+  return { invalidate, staleRecord, early, setExtra, sculptLight, sculptAnim, sculptClimb, sculptRest, sculptPinch, sculptClimbEnd, owned: (c) => OWNED.get(c) || null, set, setSwitch, on, stats, META, K, LT, WS, segment, build, shieldArt, shieldBackArt, offArmArt, legArt, legsPose, headArt, headPose, shieldPose, armSpec, clearCaches, hemY,
     R3B, FX3, LB, lbBuild, r3dOn, look: () => (GL() && G.player ? GL().of(G.player) : null), visibleWeapons, pix, part, poly, ell, cap, render, rampOf, onRamp, PATTERN };
 })();
 if (typeof window !== 'undefined') window.BODY21 = BODY21;
