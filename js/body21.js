@@ -710,6 +710,90 @@ const BODY21 = (() => {
     shieldCache.set(k, a); if (shieldCache.size > 12) shieldCache.delete(shieldCache.keys().next().value);
     return a;
   }
+  // ---- Phase 205: THE SHIELD'S BACK. The owner, 20 Dec 2026: "holding the shield ... it appears to be backwards and its
+  // held all wrong". Its face (the queen, the boss, the bell's ring) is turned OUT, at whatever you face; toward you is its
+  // back: boards inside the rim, and the leather it is held by. A kite or a pavise rides on its enarmes, a loop the forearm
+  // goes through and a grip the fist closes on, square across the forearm; a round shield on the bar behind its boss, the
+  // fist in its middle. The forearm runs from the grip down and to the left, out of the view, as a left arm held before
+  // you does. The outline is read from the face's own picture, so every shape (kite, pavise, buckler, targe) matches.
+  // ang: the forearm's turn from the shield's own down (radians, toward its left); fist: the fist's width over the
+  // shield's; loopAt / loopLen / gripLen: in the shield picture's own units [PROPOSED, by eye]
+  const BACK = { kite: { grip: [58, 50], ang: 0.26, fist: 0.2, loopAt: 58, loopLen: 38, gripLen: 36 },
+                 buckler: { grip: [38, 38], ang: 0.5, fist: 0.36, loopAt: 0, loopLen: 0, gripLen: 44 } };
+  const backCache = new Map(), rgbS = (c) => 'rgb(' + c.map((v) => Math.round(clamp(v, 0, 255))).join(',') + ')';
+  function shieldBackArt(look) {
+    const art = shieldArt(look); if (!art || !art.canvas) return null;
+    const k = look.shield.id + '|' + look.key; let b = backCache.get(k); if (b) return b;
+    const sh = look.shield, F = sh.face || {}, B = BACK[art.kind === 'kite' ? 'kite' : 'buckler'];
+    const cv = art.canvas, cw = cv.width, ch = cv.height, kx = cw / art.w, ky = ch / art.h, N = cw * ch;
+    let src; try { src = cv.getContext('2d').getImageData(0, 0, cw, ch).data; } catch (e) { return null; }
+    // how far each pixel lies inside the outline (a two-pass chamfer, in picture pixels)
+    const D = new Float32Array(N); for (let i = 0; i < N; i++) D[i] = src[i * 4 + 3] > 128 ? 1e4 : 0;
+    const relax = (i, j, c) => { if (D[j] + c < D[i]) D[i] = D[j] + c; };
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) { const i = y * cw + x; if (!D[i]) continue; if (x === 0 || y === 0) { D[i] = 1; continue; } relax(i, i - 1, 1); relax(i, i - cw, 1); relax(i, i - cw - 1, 1.41); if (x < cw - 1) relax(i, i - cw + 1, 1.41); }
+    for (let y = ch - 1; y >= 0; y--) for (let x = cw - 1; x >= 0; x--) { const i = y * cw + x; if (!D[i]) continue; if (x === cw - 1 || y === ch - 1) { D[i] = Math.min(D[i], 1); continue; } relax(i, i + 1, 1); relax(i, i + cw, 1); relax(i, i + cw + 1, 1.41); if (x > 0) relax(i, i + cw - 1, 1.41); }
+    const metal = sh.form === 'bellshield' || sh.form === 'ribbed';
+    const rimC = art.kind === 'kite' && sh.form !== 'pavise' ? [176, 140, 74] : (F.rim || [120, 124, 130]);
+    const boardC = metal ? mulc(F.field || [150, 110, 60], 0.72) : sh.form === 'targe' ? [128, 92, 58] : [116, 84, 52];
+    const rimW = (art.kind === 'kite' ? 3.4 : 3.0) * kx, plankW = (art.kind === 'kite' ? 15 : 12) * kx;
+    const out = mkCanvas(cw, ch), x = out.getContext('2d'), img = x.createImageData(cw, ch), o = img.data;
+    const battens = art.kind === 'kite' ? [34, 116] : [];
+    for (let y = 0; y < ch; y++) for (let x0 = 0; x0 < cw; x0++) {
+      const i = y * cw + x0, d = D[i]; if (!d) continue;
+      let c, s;
+      if (d < rimW) { c = rimC; s = 0.62 + 0.5 * (1 - d / rimW) * (0.7 + 0.3 * (1 - y / ch)); }   // the rim wrapped round the edge
+      else {
+        const pl = Math.floor(x0 / plankW), u = x0 - pl * plankW, ay = y / ky;
+        const bat = battens.some((b2) => Math.abs(ay - b2) < 3.6);
+        c = boardC;
+        s = metal ? 0.9 + 0.1 * Math.sin(ay * 0.4 + x0 * 0.05) : (0.86 + hash2(pl, 0, 205) * 0.2) * (1 + 0.06 * Math.sin(ay * 0.33 + hash2(pl, 1, 205) * 20 + Math.sin(x0 * 0.7 / kx) * 1.4));
+        if (!metal && u < 1.2 * kx) s *= 0.55;                                                      // the seams between the boards
+        if (bat) { const e = Math.min(Math.abs(ay - battens[0]), Math.abs(ay - (battens[1] || -99))); s = (e > 2.8 ? 0.62 : 1.06) * (0.92 + hash2(pl, 2, 205) * 0.1); }   // the battens across
+        s *= 0.74 + 0.26 * clamp((d - rimW) / (9 * kx), 0, 1);                                       // the rim's shadow on a dished back
+        if (d < rimW + 1.1 * kx) s *= 0.6;
+      }
+      s *= 0.9 + 0.14 * (1 - y / ch);
+      o[i * 4] = clamp(c[0] * s, 0, 255); o[i * 4 + 1] = clamp(c[1] * s, 0, 255); o[i * 4 + 2] = clamp(c[2] * s, 0, 255); o[i * 4 + 3] = 255;
+    }
+    x.putImageData(img, 0, 0);
+    // nail heads: the battens', and round a kite's rim the face's rivets come through
+    const nail = (cx2, cy2, r2, col) => { x.fillStyle = rgbS(mulc(col, 0.45)); x.beginPath(); x.arc(cx2 * kx, cy2 * ky + 0.5 * ky, r2 * kx, 0, 7); x.fill(); x.fillStyle = rgbS(col); x.beginPath(); x.arc(cx2 * kx, cy2 * ky, r2 * 0.8 * kx, 0, 7); x.fill(); x.fillStyle = 'rgba(255,250,230,0.7)'; x.fillRect((cx2 - r2 * 0.4) * kx, (cy2 - r2 * 0.45) * ky, Math.max(1, r2 * 0.4 * kx), Math.max(1, r2 * 0.35 * ky)); };
+    const inside = (ax2, ay2) => { const px2 = Math.round(ax2 * kx), py2 = Math.round(ay2 * ky); return px2 >= 0 && py2 >= 0 && px2 < cw && py2 < ch && D[py2 * cw + px2] > rimW + 2 * kx; };
+    for (const b2 of battens) for (let ax2 = 8; ax2 < art.w - 4; ax2 += 13) if (inside(ax2, b2)) nail(ax2, b2, 1.4, [150, 146, 136]);
+    // a strap: leather across, stitched along both edges, a rivet at each end
+    const strap = (X, sx2, sy2, ang, len, wid, col) => {
+      X.save(); X.translate(sx2 * kx, sy2 * ky); X.rotate(ang); X.scale(kx, ky);
+      X.fillStyle = 'rgba(0,0,0,0.38)'; X.fillRect(-len / 2 + 0.6, -wid / 2 + 1.6, len, wid);
+      const g = X.createLinearGradient(0, -wid / 2, 0, wid / 2);
+      g.addColorStop(0, rgbS(mulc(col, 0.62))); g.addColorStop(0.3, rgbS(mulc(col, 1.12))); g.addColorStop(0.75, rgbS(col)); g.addColorStop(1, rgbS(mulc(col, 0.55)));
+      X.fillStyle = g; X.fillRect(-len / 2, -wid / 2, len, wid);
+      X.fillStyle = 'rgba(226,200,150,0.55)'; for (let t = -len / 2 + 2; t < len / 2 - 2; t += 2.4) { X.fillRect(t, -wid / 2 + 0.9, 1.2, 0.5); X.fillRect(t, wid / 2 - 1.4, 1.2, 0.5); }
+      for (const e of [-1, 1]) { const ex = e * (len / 2 - 2.4); X.fillStyle = 'rgb(70,58,40)'; X.beginPath(); X.arc(ex, 0.5, 1.9, 0, 7); X.fill(); X.fillStyle = rgbS(rimC); X.beginPath(); X.arc(ex, 0, 1.6, 0, 7); X.fill(); X.fillStyle = 'rgba(255,248,220,0.8)'; X.fillRect(ex - 0.8, -0.9, 0.9, 0.7); }
+      X.restore();
+    };
+    const leather = [104, 66, 38], [gxA, gyA] = B.grip, ux = -Math.sin(B.ang), uy = Math.cos(B.ang);
+    let loop = null;
+    if (art.kind === 'kite') {
+      // the arming pad under the forearm: quilted linen between grip and loop
+      x.save(); x.translate((gxA + ux * B.loopAt * 0.5) * kx, (gyA + uy * B.loopAt * 0.5) * ky); x.rotate(B.ang); x.scale(kx, ky);
+      const pw = 24, ph = B.loopAt + 22; x.fillStyle = 'rgba(0,0,0,0.3)'; x.fillRect(-pw / 2 + 1, -ph / 2 + 1.5, pw, ph);
+      x.fillStyle = 'rgb(150,132,104)'; x.fillRect(-pw / 2, -ph / 2, pw, ph);
+      x.strokeStyle = 'rgba(92,78,58,0.7)'; x.lineWidth = 0.6; x.beginPath();
+      for (let t = -ph; t < ph; t += 6) { x.moveTo(-pw / 2, t); x.lineTo(pw / 2, t + pw); x.moveTo(pw / 2, t); x.lineTo(-pw / 2, t + pw); }
+      x.save(); x.beginPath(); x.rect(-pw / 2, -ph / 2, pw, ph); x.clip(); x.beginPath(); for (let t = -ph; t < ph; t += 6) { x.moveTo(-pw / 2, t); x.lineTo(pw / 2, t + pw); x.moveTo(pw / 2, t); x.lineTo(-pw / 2, t + pw); } x.stroke(); x.restore();
+      x.restore();
+      strap(x, gxA, gyA, B.ang, B.gripLen, 6.5, leather);                       // the grip, under the fist
+      loop = mkCanvas(cw, ch); strap(loop.getContext('2d'), gxA + ux * B.loopAt, gyA + uy * B.loopAt, B.ang, B.loopLen, 8, leather);   // over the forearm
+    } else {
+      // behind the boss its hollow, and the grip bar across it, bound in leather
+      x.fillStyle = rgbS(mulc(boardC, 0.42)); x.beginPath(); x.ellipse(gxA * kx, gyA * ky, 12 * kx, 12 * ky, 0, 0, 7); x.fill();
+      x.fillStyle = rgbS(mulc(F.boss || rimC, 0.5)); x.beginPath(); x.ellipse(gxA * kx, gyA * ky, 10 * kx, 10 * ky, 0, 0, 7); x.fill();
+      strap(x, gxA, gyA, B.ang, B.gripLen, 7.5, [120, 82, 50]);
+    }
+    b = { canvas: out, loop, B, w: art.w, h: art.h, hx: art.hx, hy: art.hy, kind: art.kind, gripX: gxA, gripY: gyA };
+    backCache.set(k, b); if (backCache.size > 12) backCache.delete(backCache.keys().next().value);
+    return b;
+  }
   // the off forearm, painted pointing up from the elbow (bottom) to the wrist (top): a tapered sleeve with folds (cloth),
   // rings (mail) or a vambrace (plate), its cuff, the wrist, and the back of the hand; `fingers` is a second picture of
   // four curled fingers and a thumb, drawn OVER the shield's rim or a haft so the hand visibly grips it
@@ -1024,9 +1108,10 @@ const BODY21 = (() => {
   }
   function shieldPose(art) {
     const kite = art.kind === 'kite';
-    const rest = kite ? [48, 124, 0.5, -0.12] : [44, 126, 0.5, -0.1];
-    const guard = kite ? [118, 98, 0.56, 0.02] : [126, 96, 0.64, 0.02];
-    const bash = kite ? [130, 88, 0.68, 0.06] : [136, 84, 0.78, 0.04];
+    // Phase 205: a kite shield is big, and near: at rest its point runs off the bottom of the view [by eye]
+    const rest = kite ? [54, 118, 0.7, -0.1] : [44, 126, 0.5, -0.1];
+    const guard = kite ? [120, 105, 0.78, 0.03] : [126, 96, 0.64, 0.02];
+    const bash = kite ? [132, 86, 0.88, 0.06] : [136, 84, 0.78, 0.04];
     let gk = WS.gk, bk = 0;
     try { if (typeof ARMS12 === 'object' && ARMS12.st && ARMS12.st.bashT > 0) bk = Math.sin(clamp(1 - ARMS12.st.bashT / ARMS12.BAL.bash.dur, 0, 1) * Math.PI); } catch (e) { bk = 0; }
     if (reduced()) { gk = gk > 0.5 ? 1 : 0; bk = bk > 0.3 ? 1 : 0; }
@@ -1057,50 +1142,46 @@ const BODY21 = (() => {
     if (!look.shield || look.shieldStowed || hiddenBody()) return false;
     const art = shieldArt(look); if (!art) return false;
     const p = shieldPose(art), sx = p.s * (art.kind === 'kite' ? 0.86 : 0.92), sy = p.s;
-    let face = art.canvas;
-    if (typeof FEEL88 === 'object') { try { const j = FEEL88.shieldJolt(); p.x += j.x; p.y += j.y; p.r += j.r; face = FEEL88.marked(art, look.shield.id) || art.canvas; } catch (e) { face = art.canvas; } }   // Phase 88: the knocks it takes
-    // where the hand holds it: the strap behind the right edge of the face (on the screen, toward the centre)
-    const gx = p.x + ((art.gripX - art.hx) * Math.cos(p.r) - (art.gripY - art.hy) * Math.sin(p.r)) * sx;
-    const gy = p.y + ((art.gripX - art.hx) * Math.sin(p.r) + (art.gripY - art.hy) * Math.cos(p.r)) * sy;
+    if (typeof FEEL88 === 'object') { try { const j = FEEL88.shieldJolt(); p.x += j.x; p.y += j.y; p.r += j.r; } catch (e) { /* the knocks are a garnish */ } }   // Phase 88: the knocks it takes
+    // Phase 205: you see its back (shieldBackArt above); its face is turned out
+    const back = shieldBackArt(look); if (!back) return false;
+    // the knocks it has taken (FEEL88) come through to the back as dents and splits
+    let pic = back.canvas; if (typeof FEEL88 === 'object') { try { pic = FEEL88.marked(back, look.shield.id) || back.canvas; } catch (e) { pic = back.canvas; } }
+    const B = back.B;
+    // the grip on the screen, and the forearm's turn: the arm is strapped to the shield, so it turns with it
+    const gx = p.x + ((back.gripX - art.hx) * Math.cos(p.r) - (back.gripY - art.hy) * Math.sin(p.r)) * sx;
+    const gy = p.y + ((back.gripX - art.hx) * Math.sin(p.r) + (back.gripY - art.hy) * Math.cos(p.r)) * sy;
+    const ang = p.r + B.ang, DEG = 180 / Math.PI;
+    const PH = typeof PIXELHANDS110 === 'object' ? PIXELHANDS110 : null, CL = PH && PH.CL;
+    const qh = B.fist * art.w * sx / 34;          // the climbing fist (js/pixelhands110.js climbArt) is about 34 view pixels across
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VWv(), VHv()); ctx.clip();
-    // Phase 111: the pixel hands' arm behind the shield (js/pixelhands110.js offArm): the forearm comes up from below the
-    // view behind the shield, through its middle, and the fingers are hooked over the rim where the arm's line meets it
-    // Phase 112: the sculpted hands' arm behind the shield (js/sculpted112.js): the whole arm is given first, then the
-    // shield's face as a card in the same picture, so the forearm is hidden behind it and the hooked fingers come over
-    if (sculptOn() && PIXELHANDS110.OA) {
+    // the sculpted hands (js/sculpted112.js): the back as a card in the pictures' plane, the fist closed on its grip in front
+    // of it with the forearm running down out of the view, and the loop as a second card nearer the eye, over the forearm
+    if (sculptOn() && CL) {
       try {
-        const OA = PIXELHANDS110.OA, ex = p.x - 30, ey = VHv() + 70, ul = Math.hypot(p.x - ex, p.y - ey) || 1, u = [(p.x - ex) / ul, (p.y - ey) / ul];
-        const R = rimAlong(art, u, p.r, sx, sy), hx = p.x + u[0] * R, hy = p.y + u[1] * R, ang = Math.atan2(u[0], -u[1]), q = p.s / 0.5, DEG = 180 / Math.PI;
         const m0 = REC.inv.multiply(ctx.getTransform()), six = (m) => [m.a, m.b, m.c, m.d, m.e, m.f];
-        const ta = m0.translate(hx, hy).rotate(ang * DEG).scale(q, q).translate(-OA.hx, -OA.hy).scale(0.25, 0.25);
-        const tc = m0.translate(p.x, p.y).rotate(p.r * DEG).scale(sx, sy).translate(-art.hx, -art.hy).scale(art.w / face.width, art.h / face.height);
-        if (SCULPTED112.place('o', 'arm', look, six(ta)) && SCULPTED112.card(face, six(tc))) { ctx.restore(); stats.drawn.shield++; return true; }
+        const tc = m0.translate(p.x, p.y).rotate(p.r * DEG).scale(sx, sy).translate(-art.hx, -art.hy).scale(art.w / pic.width, art.h / pic.height);
+        const ta = m0.translate(gx, gy).rotate(ang * DEG).scale(qh, qh).translate(-CL.gx, -CL.gy).scale(0.25, 0.25);
+        if (SCULPTED112.card(pic, six(tc)) && SCULPTED112.place('b', 'L', look, six(ta))) {
+          if (back.loop) SCULPTED112.card(back.loop, six(tc), LOOP_DZ * qh);
+          ctx.restore(); stats.drawn.shield++; return true;
+        }
       } catch (e) { warnOnce('sculpted shield', e); }
     }
-    let px = null; try { px = typeof PIXELHANDS110 === 'object' && PIXELHANDS110.offArm ? PIXELHANDS110.offArm(look) : null; } catch (e) { warnOnce('pixel off arm', e); px = null; }
-    if (px) {
-      const ex = p.x - 30, ey = VHv() + 70, ul = Math.hypot(p.x - ex, p.y - ey) || 1, u = [(p.x - ex) / ul, (p.y - ey) / ul];
-      const R = rimAlong(art, u, p.r, sx, sy), hx = p.x + u[0] * R, hy = p.y + u[1] * R, ang = Math.atan2(u[0], -u[1]), q = p.s / 0.5;
-      const one = (cv, em) => { ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang); ctx.scale(q, q); put2(ctx, lit(cv, em), -px.hx, -px.hy, px.w, px.h, em); ctx.restore(); };
-      one(px.canvas, px.emis);
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(sx, sy);
-      put2(ctx, lit(face), -art.hx, -art.hy, art.w, art.h);
-      ctx.restore();
-      one(px.fingers, px.fingersEm);
-      ctx.restore();
-      stats.drawn.shield++;
-      return true;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(sx, sy); put2(ctx, lit(pic), -art.hx, -art.hy, art.w, art.h); ctx.restore();
+    // the pixel hands' climbing fist (seen from behind, round a level rung: here the grip), or the painted forearm
+    let fist = null; try { fist = PH && PH.on && PH.on() && PH.climbArt ? PH.climbArt(look, true) : null; } catch (e) { warnOnce('pixel shield fist', e); fist = null; }
+    if (fist && CL) { ctx.save(); ctx.translate(gx, gy); ctx.rotate(ang); ctx.scale(qh, qh); put2(ctx, lit(fist.canvas, fist.emis), -CL.gx, -CL.gy, CL.w, CL.h, fist.emis); ctx.restore(); }
+    else {
+      const a = offArmArt(look, false);
+      if (a) { const k = qh * 34 / 30; ctx.save(); ctx.translate(gx, gy); ctx.rotate(ang); ctx.scale(k, k); put2(ctx, lit(a.canvas, a.emis), -a.w / 2, -18, a.w, a.h, a.emis); ctx.restore(); }
     }
-    const arm = drawOffArm(ctx, look, gx + 3, gy + 6, false);
-    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(sx, sy);
-    put2(ctx, lit(face), -art.hx, -art.hy, art.w, art.h);
-    ctx.restore();
-    // the fingers curl over the rim
-    if (arm) { ctx.save(); ctx.translate(gx, gy); ctx.rotate(p.r - 0.15); put2(ctx, lit(arm.fingers, arm.fingersEm), -6, -8, 20, 15, arm.fingersEm); ctx.restore(); }
+    if (back.loop) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(sx, sy); put2(ctx, lit(back.loop), -art.hx, -art.hy, art.w, art.h); ctx.restore(); }
     ctx.restore();
     stats.drawn.shield++;
     return true;
   }
+  const LOOP_DZ = 9;   // cm the forearm's loop stands nearer the eye than the shield's back, at the fist's own size [by eye]
   // the hand that is not striking rests low at its own side of the view, a fist with its forearm running out of the
   // bottom corner: never a loose fist. A glassed traveller with a blade in the right hand: the glass left hand. Bare
   // hands: the left fist (glass, if that arm is). The glass arm raised: the right fist, in whatever it wears.

@@ -46,8 +46,8 @@ const scenes = process.argv.slice(3).map((s) => {
   await hit('#btn-new'); await page.locator('#cname').fill('Wren Ashby'); await hit('#c-next'); await hit('.classlist button'); await hit('#c-next'); await hit('#c-next');
   for (let i = 0; i < 20 && !(await page.locator('#c-go').count()); i++) { const c = page.locator('#create-panel .list button').first(); if (await c.count()) await c.dispatchEvent('click'); else await page.locator('#create-panel button').filter({ hasText: /Continue|Begin|Confirm|Accept/ }).first().dispatchEvent('click'); }
   await hit('#c-go'); await hit('#btn-intro-skip'); await page.waitForFunction(() => G.state === 'play');
-  await page.evaluate((r3) => {
-    GFX.illustratedScreens = false; if (typeof PRESETS !== 'undefined') PRESETS.apply('medium');
+  await page.evaluate(([r3, PRESET]) => {
+    GFX.illustratedScreens = false; if (typeof PRESETS !== 'undefined') PRESETS.apply(PRESET);
     if (typeof R3D !== 'undefined' && R3D.setMode) R3D.setMode(r3 ? 'on' : 'off');
     window.requestAnimationFrame = () => 0;
     window.__flags0 = {};
@@ -69,7 +69,7 @@ const scenes = process.argv.slice(3).map((s) => {
       p.armor = Object.assign({}, p.armor, { hands: o.h === 'bare' ? null : (o.h || 'a_gloves'), shield: o.s || null });
       G.attack.t = 0; if (G.song) G.song.t = 0; G.songFx = 0;
       if (typeof FPHANDS !== 'undefined') { FPHANDS.st.shown = w; FPHANDS.st.lower = 0; FPHANDS.st.cast = 0; FPHANDS.st.climb = 0; }
-      GFX.body21 = true; GFX.fpHands = true;
+      GFX.body21 = true; GFX.fpHands = true; UPG.blocking = o.blk === '1';
       const hold = () => {
         if (o.atk != null) { G.attack.dur = 0.4; G.attack.t = 0.4 * (1 - +o.atk); G.attack.dirLabel = o.dir || 'slash left'; }
         if (o.song) { const hz = +o.song > 1 ? +o.song : 396; G.song.t = 0.35; FPHANDS.st.cast = o.cast != null ? Math.max(0.01, 0.9 * (1 - +o.cast)) : 0.6; FPHANDS.st.castDur = 0.9; FPHANDS.st.castCol = FPHANDS.colourFor(hz); FPHANDS.st.castPower = 0.8; }
@@ -82,7 +82,7 @@ const scenes = process.argv.slice(3).map((s) => {
       CLEAN();
       return { tier: typeof R3D !== 'undefined' && R3D.shown ? R3D.shown() : false, look: (GEARLOOK21.of(p) || {}).key };
     };
-  }, R3);
+  }, [R3, process.env.PRESET || 'medium']);
   for (const sc of scenes) {
     const info = await page.evaluate((o) => SCENE(o), sc);
     await page.waitForTimeout(400);

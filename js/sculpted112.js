@@ -944,9 +944,11 @@ void main(){ vec4 c=texture2D(u_tex, v_uv); if (c.a < 0.5) discard; gl_FragColor
   }
   // card(canvas, t): a painted picture (a shield's face) stood in the pictures' plane, in the order it is given: what was
   // placed before it and lies behind the plane is hidden by it, what comes forward of the plane (hooked fingers) is not
-  function card(canvas, t) {
+  // (Phase 205) dz: how many cm nearer the eye than the plane it stands (a strap over a forearm), drawn where it would
+  // have been drawn in the plane, so only what it hides changes
+  function card(canvas, t, dz) {
     if (!on() || !canvas) return false;
-    items.push({ P: { w: canvas.width, h: canvas.height, weapon: canvas, hands: [] }, look: null, t, kind: 'card', id: '' });
+    items.push({ P: { w: canvas.width, h: canvas.height, weapon: canvas, hands: [] }, look: null, t, kind: 'card', id: '', dz: +dz > 0 ? Math.min(+dz, DV * 0.5) : 0 });
     return true;
   }
   // the matrix that carries a point about (px, py) on the picture, s view-plane units to its own unit, into the view
@@ -1005,6 +1007,7 @@ void main(){ vec4 c=texture2D(u_tex, v_uv); if (c.a < 0.5) discard; gl_FragColor
       // the weapon's card, through the grip
       if (it.P.weapon) {
         const m = matrix(it.t, 0, 0, 1); m[4] = -m[4]; m[5] = -m[5];   // the picture's own y runs down
+        if (it.dz) { const k = (DV - it.dz) / DV; for (const i of [0, 1, 4, 5, 12, 13]) m[i] *= k; m[14] = -(DV - it.dz); }
         gl.useProgram(pic.p); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
         gl.bindBuffer(gl.ARRAY_BUFFER, qbuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 0, 0, 0, it.P.w, 0, 0, 1, 0, it.P.w, it.P.h, 0, 1, 1, 0, 0, 0, 0, 0, it.P.w, it.P.h, 0, 1, 1, 0, it.P.h, 0, 0, 1]), gl.DYNAMIC_DRAW);
         for (let i = 2; i < 6; i++) gl.disableVertexAttribArray(i);
