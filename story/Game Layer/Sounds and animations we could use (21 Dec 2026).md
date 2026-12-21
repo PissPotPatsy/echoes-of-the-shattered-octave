@@ -271,8 +271,8 @@ Expected cost: nothing worth measuring at run time. The curves are a few numbers
 | 12:54 | Low ringing metal thud | 5 s | The Noisery, Moaning Metal (GDC) | Steam Golem footfalls, a heavy blow on iron |
 | 12:54 | Bowed metal screech, tonal | 20 s | The Noisery, Moaning Metal (GDC) | Cinderhold's works; not a bell (bells stay synthesized) |
 | 12:54 | Low metal scrape | 6 s | The Noisery, Moaning Metal (GDC) | gates, the portcullis, armour dragged |
-| 12:54 | Carabiner screw lock | 3 s | 344 Audio, Climbing Gear Foley (licence to confirm) | buckles, latches, harness |
-| 12:54 | Carabiner flicked on rope | 6 s | 344 Audio, Climbing Gear Foley (licence to confirm) | rigging and rope (`js/rigging12.js`; fills part of "rope") |
+| 12:54 | Carabiner screw lock | 3 s | 344 Audio, Climbing Gear Foley Vol. 1 (GDC) | buckles, latches, harness |
+| 12:54 | Carabiner flicked on rope | 6 s | 344 Audio, Climbing Gear Foley Vol. 1 (GDC) | rigging and rope (`js/rigging12.js`; fills part of "rope") |
 | 12:54 | Ice field cracking and drifting, wide | 1:23 | ice library (Kopeikin's *100 kHz Designed Ice*, GDC, by its names) | frozen water in winter |
 | 12:54 | Heavy block of ice crushed | 2 s | the same | glass and crystal breaking (the greening's glass) |
 | 12:54 | Ice block snapping | 5 s | the same | the Glass Arm, glass cracking |
@@ -283,4 +283,4 @@ Expected cost: nothing worth measuring at run time. The curves are a few numbers
 | 12:54 | Tension drone, "spellbound" | 1:03 | the same | dread beds in the Quiet's places |
 | 12:54 | Newspaper rummage | 5 s | paper foley (source to confirm) | papers, ledgers, the Catalogue |
 
-The 12:54 batch's names match packs in the GDC bundle: The Noisery's *City Rain* and *Moaning Metal*, Epic Stock Media's *Storms Lakes Parks*, and Alexander Kopeikin's *100 kHz Designed Ice* and *Emotion and Magic* are all in part 9. If so, they are under the bundle's licence: royalty-free, no credit needed. 344 Audio's *Climbing Gear Foley* is not in part 9 (another part of the bundle, perhaps), and the newspaper's source is unknown: both to be confirmed. The licences of the VADI and HorrorSound files are to be checked before anything of theirs ships.
+The 12:54 batch's names match packs in the GDC bundle: The Noisery's *City Rain* and *Moaning Metal*, Epic Stock Media's *Storms Lakes Parks*, and Alexander Kopeikin's *100 kHz Designed Ice* and *Emotion and Magic* and 344 Audio's *Climbing Gear Foley Vol. 1* are all in part 9. If so, they are under the bundle's licence: royalty-free, no credit needed. The newspaper's source is unknown, to be confirmed. The licences of the VADI and HorrorSound files are to be checked before anything of theirs ships.
