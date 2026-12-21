@@ -88,7 +88,7 @@ const MOVES203 = (() => {
   const SPIN_STEP_B = Object.assign({}, SPIN_WIDE, { lean: 0.1, legL: { a: -0.2, k: 0.25, f: 0 }, legR: { a: 0.4, k: 0.5, f: 0 } });
   // (20 Dec) a haft carried out to his right is held with the left hand nearer its foot, between his body and the right
   // hand, so the left arm reaches forward, not across his chest
-  SWEEP_HIT.wpn.side = 0; SWEEP_OUT.wpn.side = -1; CHOP_OUT.wpn.side = -1; SPIN_WIDE.wpn.side = -1; SPIN_COIL.wpn.side = -1;
+  SWEEP_HIT.wpn.side = 0; SWEEP_OUT.wpn.side = -1; CHOP_OUT.wpn.side = -1; CHOP_OUT.wpn.grip = 15; SPIN_WIDE.wpn.side = -1; SPIN_COIL.wpn.side = -1;   // (the chop's far hand toward the foot, near enough to reach)
   // (Phase 205) the seize, as the books have it: "It raised its hands — long pewter gauntlets, slowly ... and came toward
   // him to take him by the arms". The halberd stays upright in the right fist; both gauntlets come up and forward.
   const SEIZE_RAISE = { wpn: W([-16, 16, 104], [0.02, 0.12, 1], 0, 20, 0), armL: { to: [12, 24, 112], pole: [0.8, -0.2, -0.5] }, lean: -0.03, headPitch: 0.3, twC: -0.1, legL: { a: 0.12, k: 0.15, f: 0 }, legR: { a: -0.12, k: 0.12, f: 0 } };

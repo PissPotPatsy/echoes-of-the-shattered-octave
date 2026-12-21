@@ -119,7 +119,7 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
         const php = S.pp.hp, hhp = p.hp;
         const at = __run(400, () => SEIZE205.G2.by === e);
         const o = { j: !!j, at, guestHeld: SEIZE205.G2.by === e, hostHeld: !!SEIZE205.S.by, php: S.pp.hp === php, hhp: p.hp === hhp, holding: SEIZE205.holding(e) };
-        const h0 = SEIZE205.G2.hold; const res = PARTNER19.input({ t: 'attack', label: 'slash right' }); o.struggle = SEIZE205.G2.hold < h0 && !(S.atkT > 0) && !!(res && res.ok);
+        const h0 = SEIZE205.G2.hold, ehp = e.hp; const res = PARTNER19.input({ t: 'attack', label: 'slash right' }); __run(20); o.struggle = SEIZE205.G2.hold < h0 && e.hp === ehp && !!(res && res.ok);   // (no swing lands: the Legionnaire takes no harm)
         // (the guest may struggle at most 12 times a second of game time: a burst of 9 at once frees nobody)
         const h1 = SEIZE205.G2.hold; for (let i = 0; i < 9; i++) SEIZE205.struggleGuest(); o.burst = SEIZE205.G2.by === e && SEIZE205.G2.hold > h1 - 0.5;
         let n = 0; while (SEIZE205.G2.by && n < 60) { __run(1); SEIZE205.struggleGuest(); n++; } o.free = !SEIZE205.G2.by; o.stun = e.stun; o.frees = SEIZE205.S.st.frees;

@@ -91,7 +91,9 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
         return out;
       });
       assert.ok(r.length >= 5, JSON.stringify(r));
-      for (const h of r) { assert.ok(h.off < 4, 'far hand off the haft ' + JSON.stringify(h)); assert.ok(h.along > 12 && h.along < 34, 'far hand along the haft ' + JSON.stringify(h)); assert.ok(h.reach < 27, 'near hand at the body ' + JSON.stringify(h)); }
+      // (Phase 205) where the pose is turning the far hand from one side of the near hand to the other (|side| < 0.9) it is
+      // passing along the haft, so it may be near the near hand; settled, it is half an arm out
+      for (const h of r) { assert.ok(h.off < (Math.abs(h.side) < 0.9 ? 10 : 4), 'far hand off the haft ' + JSON.stringify(h)); assert.ok((Math.abs(h.side) < 0.9 ? h.along > -34 : h.along > 12) && h.along < 34, 'far hand along the haft ' + JSON.stringify(h)); assert.ok(h.reach < 27, 'near hand at the body ' + JSON.stringify(h)); }
     });
 
     await step('(20 Dec) the arms pass in front of the body: every hand on the haft is held at or forward of the breastplate (the painted right arm is short: low, it reaches the face of the plate)', async () => {

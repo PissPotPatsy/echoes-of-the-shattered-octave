@@ -474,8 +474,8 @@ const PIXELFOLK = (() => {
     // closer, its hand is moved straight out from the core until it clears (the near hand takes the haft and the far hand
     // with it, so the haft keeps its line). Three passes at most; grip poses only.
     if (wp && wp.grip != null) {
-      // (review) one skeleton per pass, one shift for both hands on the haft (the larger needed), straight forward out of
-      // the chest; only the chest's own width counts (an elbow at his side beside the chest is not inside it)
+      // (review) one skeleton per pass, one shift for both hands on the haft (the larger needed), out from the chest's
+      // axis; only the chest's own width counts (an elbow at his side beside the chest is not inside it)
       const CLEAR = 18 * (B.s || 1), WIDE = 14 * (B.s || 1);
       const near = (p, a, b) => { const d = sub(b, a), l2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2] || 1, u = Math.max(0, Math.min(1, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1] + (p[2] - a[2]) * d[2]) / l2)); return add(a, mul(d, u)); };
       for (let pass = 0; pass < 3; pass++) {
@@ -487,12 +487,12 @@ const PIXELFOLK = (() => {
           for (let i = 0; i <= 8; i++) {
             const t = i / 8, p = add(Jc['elbow' + k], mul(sub(Jc['hand' + k], Jc['elbow' + k]), t)), c0 = near(p, Jc.waist, Jc.neck), r = sub(p, c0);
             const lat = r[0] * sd2[0] + r[1] * sd2[1] + r[2] * sd2[2]; if (Math.abs(lat) > WIDE) continue;
-            const f = r[0] * fw2[0] + r[1] * fw2[1] + r[2] * fw2[2]; if (f < CLEAR) need[k] = Math.max(need[k], CLEAR - f);
+            const dd = vlen(r); if (dd < CLEAR && CLEAR - dd > need[k]) { need[k] = CLEAR - dd; need[k + 'v'] = vlen(r) > 1e-3 ? norm(r) : fw2; }
           }
         }
         if (!need.R && !need.L) break;
-        if (wp.both > 0.02) { const m = Math.max(need.R, need.L), sh = mul(fw2, m); for (const k of ['R', 'L']) { const g = P['arm' + k]; if (g && g.to) g.to = add(g.to, sh); } }
-        else for (const k of ['R', 'L']) { const g = P['arm' + k]; if (need[k] && g && g.to) g.to = add(g.to, mul(fw2, need[k])); }
+        if (wp.both > 0.02) { const k0 = need.R >= need.L ? 'R' : 'L', sh = mul(need[k0 + 'v'], need[k0] * 1.05); for (const k of ['R', 'L']) { const g = P['arm' + k]; if (g && g.to) g.to = add(g.to, sh); } }
+        else for (const k of ['R', 'L']) { const g = P['arm' + k]; if (need[k] && g && g.to) g.to = add(g.to, mul(need[k + 'v'], need[k] * 1.05)); }
       }
     }
     const J = skeleton(B, P);
@@ -503,7 +503,10 @@ const PIXELFOLK = (() => {
       // (and only toward a line close to the posed one: where the far hand fell well short, as a kneeling body's does, the
       // haft keeps its pose rather than turn end over end)
       if (l > 8) { const vn = norm(v), al2 = vn[0] * wp.d[0] + vn[1] * wp.d[1] + vn[2] * wp.d[2], near2 = al2 <= 0.3 ? 0 : al2 >= 0.7 ? 1 : ease((al2 - 0.3) / 0.4);
-        const t = min(1, wp.both) * min(1, Math.abs(g) * 2) * near2, nd = norm(add(mul(wp.d, 1 - t), mul(vn, t))); wp = Object.assign({}, wp, { d: nd }); }
+        // (Phase 205) and by how far apart the hands are: close together (the far hand changing sides along the haft) their
+        // line says little about the haft's, so it keeps its pose
+        const apart = l >= 20 ? 1 : ease((l - 8) / 12);
+        const t = min(1, wp.both) * min(1, Math.abs(g) * 2) * near2 * apart, nd = norm(add(mul(wp.d, 1 - t), mul(vn, t))); wp = Object.assign({}, wp, { d: nd }); }
     }
     return { B, P, J, wp };
   }

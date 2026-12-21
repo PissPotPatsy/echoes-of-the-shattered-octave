@@ -157,7 +157,7 @@ const SEIZE205 = (() => {
             else if (G.state === 'play' && dt > 0) {
               ps.held = { f: 0, s: 0, run: false }; ps.vx = ps.vy = 0;
               ps.atkT = Math.max(ps.atkT || 0, 0.05); ps.songT = Math.max(ps.songT || 0, 0.05);   // (review) held: no swing or Song by any road
-              G2.budget = Math.min(3, G2.budget + dt * 12);
+              G2.budget = Math.min(1.5, G2.budget + dt * 12);   // (a burst counts once)
               const reach = ((e.def && e.def.reach) || 1.2) + 0.6;
               if (Math.hypot(ps.x - e.x, ps.y - e.y) > reach) release('gone', G2);              // (review) carried off by anything: let go
               else { G2.hold -= dt; if (G2.hold <= 0) release('alarm', G2); }
