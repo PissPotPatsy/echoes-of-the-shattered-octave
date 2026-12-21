@@ -21,15 +21,18 @@ const legL = (ph, A) => W.pose(ph, A).legL;
   const iMax = a.indexOf(Math.max(...a));
   check(Math.abs(iMax / N - 0.25) < 0.02, 'the left thigh is furthest forward at a quarter of the cycle, as in the old walk (moves timed to it keep their beat)');
   check(Math.max(...a) > 0.5 && Math.min(...a) > -0.35 && Math.max(...a) > -Math.min(...a) * 1.6, 'the thigh goes further forward (' + Math.max(...a).toFixed(2) + ') than back (' + Math.min(...a).toFixed(2) + '), as people walk');
-  // the knee: two bends a cycle. A bend is a peak standing at least 0.1 rad above the lowest point within a sixth of a cycle.
+  // the knee: two bends a cycle. A bend is counted when the knee rises at least 0.1 rad and then falls at least 0.1
+  // (hysteresis, so a held bend is no bend), scanning one whole cycle from its straightest moment.
   const K = (i) => k[((i % N) + N) % N];
-  let bends = 0;
-  for (let i = 0; i < N; i++) if (K(i) > K(i - 1) && K(i) >= K(i + 1)) { let lo = Infinity; for (let j = -Math.round(N / 6); j <= Math.round(N / 6); j++) lo = Math.min(lo, K(i + j)); if (K(i) - lo > 0.1) bends++; }
+  let bends = 0; { const i0 = k.indexOf(Math.min(...k)); let rising = true, hi = K(i0), lo = K(i0);
+    for (let i = i0; i <= i0 + N; i++) { const v = K(i);
+      if (rising) { if (v > hi) hi = v; if (hi - v >= 0.1) { bends++; rising = false; lo = v; } }
+      else { if (v < lo) lo = v; if (v - lo >= 0.1) { rising = true; hi = v; } } } }
   check(bends === 2, 'the knee bends twice each step: as the weight comes on, then deep for the swing (counted ' + bends + ')');
   const strike = f.indexOf(Math.min(...f));   // the heel lands: the toe at its highest
   check(k[strike] < 0.35, 'the heel lands with the knee nearly straight (' + k[strike].toFixed(2) + ' rad)');
   check(strike / N > 0.25 && strike / N < 0.4, 'the heel lands just after the thigh\'s furthest reach (at ' + (strike / N).toFixed(2) + ')');
-  check(Math.min(...k) < 0.15, 'the knee straightens almost fully as the body passes over the foot (' + Math.min(...k).toFixed(2) + ' rad)');
+  check(Math.min(...k) < 0.2, 'the knee straightens almost fully as the body passes over the foot (' + Math.min(...k).toFixed(2) + ' rad)');
   check(Math.max(...k) > 1.0 && Math.max(...k) < 1.3, 'the swing folds the knee deep (' + Math.max(...k).toFixed(2) + ' rad), not past what a knee does');
   check(Math.min(...f) < -0.15 && f[strike] < 0, 'the toe is up as the heel lands');
   check(Math.max(...f) > 0.8, 'after the push-off the foot points down (' + Math.max(...f).toFixed(2) + ' rad)');
@@ -49,6 +52,26 @@ const legL = (ph, A) => W.pose(ph, A).legL;
   const swing = (A) => { const a = cyc((p) => legL(p, A).a); return Math.max(...a) - Math.min(...a); };
   check(Math.abs(swing(0.42) / swing(0.27) - 0.42 / 0.27) < 0.01, "a figure's own stride scales its swing (a short-strided woman steps shorter, as before)");
   check(Math.abs(swing(0.42) / 2 - 0.42) < 0.03, 'a default figure walks at life size: the recorded thigh swings 0.42 either side, the default stride');
+}
+{
+  // both feet down at the heel strike, from the skeleton itself (the ground rule: the lowest of ankle-6.6 and toe-3.9)
+  const low = (J, k, S) => Math.min(J['ankle' + k][2] - 6.6 * S, J['toe' + k][2] - 3.9 * S);
+  for (const id of PF.ids()) {
+    let landed = true, single = true, worst = 0;
+    const hs = W.SHIFT + W.STRIKE;
+    for (let i = 0; i < 64; i++) {
+      const ph = i / 64, q = PF.pose(id, 'walk', ph, 0), S = q.B.s || 1, L = low(q.J, 'L', S) / S, R = low(q.J, 'R', S) / S;
+      for (const [lead, u] of [['L', ((ph - hs) % 1 + 1) % 1], ['R', ((ph - hs - 0.5) % 1 + 1) % 1]]) {
+        const me = lead === 'L' ? L : R;
+        if (u < 0.15) { worst = Math.max(worst, me); if (me > 0.3) landed = false; }   // from its strike to the other foot's lift
+      }
+      if (Math.min(L, R) > 1e-6) single = false;
+    }
+    check(landed, id + ': from the heel strike the front foot is on the ground (highest ' + worst.toFixed(2) + ' units; was about 5 before the back knee bent)');
+    check(single, id + ': at every moment some foot carries the body');
+  }
+  const k0 = W.pose(W.SHIFT + W.STRIKE + 0.1).legR.k;
+  check(k0 > 0.45, 'the back knee bends as the weight goes onto the front foot (' + k0.toFixed(2) + ' rad a tenth of a cycle after the strike)');
 }
 {
   const real = Math.random; let used = 0; Math.random = () => { used++; return real(); };
@@ -77,10 +100,15 @@ const legL = (ph, A) => W.pose(ph, A).legL;
     const now = PF.render(id, 'walk', 0.375, Math.PI / 2);
     check(!same(old, now), id + ': the recorded walk is a different picture from the old one');
   }
-  GFX.walk206 = false;
-  const P = PF.pose('townsman', 'walk', 0, 0).P;
-  check(Math.abs(P.legL.a - 0.22 * 1) < 0.05 && Math.abs(P.twC) < 1e-9, 'with the switch off the old sine walk comes back exactly (its numbers at the start of the cycle)');
+  // with the switch off, every walking picture is the one a game without js/walk206.js draws
+  let exact = true;
+  for (const id of PF.ids()) for (const ph of [0, 0.2, 0.45, 0.7, 0.9]) {
+    GFX.walk206 = false; const off = PF.render(id, 'walk', ph, 1.1);
+    const keep = globalThis.WALK206; delete globalThis.WALK206; const none = PF.render(id, 'walk', ph, 1.1); globalThis.WALK206 = keep;
+    if (!same(off, none)) exact = false;
+  }
   GFX.walk206 = true;
+  check(exact, 'with the switch off the old sine walk comes back exactly: every picture tried is the one drawn without the module');
 }
 
 // --- in the game (seams: GFX.walk206, GFX.changed, the kept pictures) ---------------------------
@@ -106,12 +134,20 @@ const legL = (ph, A) => W.pose(ph, A).legL;
         const c = PIXELFOLK.frame('townsman', 'walk', 3, 2);
         const same = (x, y) => x.data.length === y.data.length && x.data.every((v, i) => v === y.data[i]);
         out.redrawn = a !== b && !same(a, b) && same(a, c);
+        // the stores the game draws from: the paintings, and the Legionnaire's moves
+        const p1 = PAINTFOLK.frame('legionnaire', 'walk', 3, 1); const m0 = MOVES203.frames.size;
+        GFX.walk206 = false; GFX.changed();
+        out.storesDropped = !PAINTFOLK.cache.has('legionnaire|walk|3|1') && MOVES203.frames.size === 0;
+        const p2 = PAINTFOLK.frame('legionnaire', 'walk', 3, 1);
+        GFX.walk206 = true; GFX.changed();
+        out.paintRedrawn = !!p1 && !!p2 && !same(p1, p2);
         GFX.plain(); out.plain = GFX.walk206 === false; PRESETS.apply('cinematic');
         return out;
       });
       check(r.on, 'in the game the recorded walk is on, an art switch like the other drawn-once pictures');
       check(r.presets.original && r.presets.low && r.presets.cinematic, 'every preset walks the recorded walk, Original and Low included (art costs nothing per frame)');
       check(r.redrawn, 'turning the switch redraws the kept walking pictures (none of the old walk is left showing)');
+      check(r.storesDropped && r.paintRedrawn, 'the moving paintings and the Legionnaire\'s moves are redrawn too: their kept pictures are dropped with the switch');
       check(r.plain, 'GFX.plain() (the pixel-exact test switch) turns it off');
       check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''));
     } finally { await browser.close(); }

@@ -9,7 +9,7 @@
 //   arm.e  elbow: forearm angle minus upper-arm angle               twP / twC  hips / shoulders turned, left forward +
 //   sway   the hips' sideways shift, in the skeleton's units (a leg of thigh 33 + shin 30)
 //   lean   the trunk's forward lean                                  bob   the hips' height about its mean (report only)
-// Phase 0 is the left heel strike (the left thigh furthest forward). Left and right are folded into one curve
+// Phase 0 is the left thigh furthest forward (the heel lands a little later, as the toe comes highest). Left and right are folded into one curve
 // (the right side is the left half a cycle later), so the walk is symmetrical.
 'use strict';
 const path = require('path');
@@ -71,7 +71,7 @@ function extract(src) {
     const fl = rows.filter((r) => r['h' + s] <= cut).map((r) => r['f' + s]).sort((a, b) => a - b), flat = fl[Math.floor(fl.length / 2)];
     for (const r of rows) r['f' + s] -= flat;
   }
-  // heel strikes: the left thigh's furthest-forward moments, at least 0.6 s apart
+  // cycle starts: the left thigh's furthest-forward moments, at least 0.6 s apart (the heel lands a little after)
   const sm = rows.map((_, i) => { let s = 0, n = 0; for (let k = -6; k <= 6; k++) { const r = rows[i + k]; if (r) { s += r.aL; n++; } } return s / n; });
   const gap = Math.round(0.6 / src.dt), strikes = [];
   for (let i = 1; i < N - 1; i++) {

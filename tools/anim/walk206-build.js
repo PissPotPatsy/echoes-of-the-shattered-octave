@@ -8,7 +8,8 @@ const files = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const CURVES = ['legA', 'legK', 'legF', 'armA', 'armE', 'twP', 'twC', 'sway'];
 const takes = files.map((f) => extract(source(f)));
 const S = takes[0].S, mean = {};
-// Each CMU skeleton carries its own knee offset (its straightest knee in a walk reads 0.2 to 0.4 rad): set each
+// Three of the four CMU skeletons carry a knee offset of their own (the straightest knee in a walk reads 0.17,
+// 0, 0.30 and 0.25 rad for 02_01, 07_01, 16_15, 35_01): set each
 // take's straightest knee to 0.05 rad, as a person's at mid-stance.
 for (const t of takes) { const lo = Math.min(...t.legK); t.legK = t.legK.map((v) => v - lo + 0.05); }
 // The heel strike is found at the thigh's furthest reach, a broad peak, so takes can sit a sample or two apart:
@@ -23,7 +24,7 @@ for (const c of CURVES) mean[c] = Array.from({ length: S }, (_, p) => takes.redu
 // phase 0 again at the thigh's furthest reach (the average's, by a parabola through its highest sample)
 { const y = mean.legA, i = y.indexOf(Math.max(...y)), a = y[(i - 1 + S) % S], b = y[i], c = y[(i + 1) % S];
   const top = (i + 0.5 * (a - c) / (a - 2 * b + c)) / S;
-  for (const k of CURVES) { const src = mean[k].slice(); mean[k] = src.map((_, p) => { const q = ((p / S + top) % 1) * S, j = Math.floor(q), u = q - j; return src[j % S] * (1 - u) + src[(j + 1) % S] * u; }); } }
+  for (const k of CURVES) { const src = mean[k].slice(); mean[k] = src.map((_, p) => { const q = (((p / S + top) % 1 + 1) % 1) * S, j = Math.floor(q), u = q - j; return src[j % S] * (1 - u) + src[(j + 1) % S] * u; }); } }
 const H = 5;   // harmonics kept: enough for the knee's two bends, smooth at any frame count
 function fit(y) {
   const out = [+(y.reduce((s, v) => s + v, 0) / S).toFixed(3)];
