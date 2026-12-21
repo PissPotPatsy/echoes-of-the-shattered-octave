@@ -169,6 +169,14 @@ Phase 146a/b (js/canopy146.js): the canopy over the Grove and under it, baked in
 |---|---|---|---|
 | court-col, court-glow, court-aux, under-col, under-glow, under-aux (6 PNG) | rendered by the game itself | game source | own render |
 
+## The walk (js/walk206.js)
+
+Phase 206: the gait of the people drawn from a skeleton, a table of eight curves of five Fourier terms each, built by `tools/anim/walk206-build.js` from four recorded walks. No recording ships.
+
+| Files | Source | Licence | Status |
+|---|---|---|---|
+| the `GAIT` table in js/walk206.js | CMU Graphics Lab Motion Capture Database, takes 02_01, 07_01, 16_15, 35_01 ("walk"), mocap.cs.cmu.edu | free to use; the raw data may not be resold; credit "created with funding from NSF EIA-0196217" (in CREDITS.md) | derived data, credited |
+
 ## App icons (assets/icons/, desktop/build/)
 
 | Files | Source | Licence | Status |

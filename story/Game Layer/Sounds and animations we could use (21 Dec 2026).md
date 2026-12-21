@@ -17,12 +17,12 @@ So everything below is a candidate to **replace or layer under** a physical soun
 
 ## How recorded sounds would come in
 
-This is a plan, for the owner to rule on when he takes this up.
+This is the plan, as the owner ruled it on 21 Dec: no switch, everything saved on the device.
 
-- Each recorded sound goes behind the same key the synth uses, so `sfx('hit')` keeps working. A switch in Options, "Recorded sounds", turns them on and off; the Original preset keeps the synth.
+- Each recorded sound goes behind the same key the synth uses, so `sfx('hit')` keeps working. There is no switch: the recordings replace the synthesized physical sounds in every preset.
 - Several takes of each sound, picked with the presentation generator, never the game's stream, so the fight stays deterministic.
 - A shipped sound is cut to its useful part, mono, 32 kHz, Opus or MP3, about 5 to 15 KB. It is listed in ASSETS.md with its source and licence, and CREDITS.md changes.
-- Phone first: measure what it adds to the offline cache. If it's too much, sounds load the first time they are needed rather than at install.
+- Phone first: measure what it adds to the offline cache. Every sound is cached at install (the owner's ruling), so each file is kept small.
 - Combat by material (roadmap C11) is what we gain most from: what struck what decides the sound (blade, haft, fist or shield on flesh, mail, plate, bell-bronze, wood or stone).
 
 ## Where the downloaded files are
@@ -66,7 +66,7 @@ Every pack was found with OpenGameArt's search, filtered to sound effects under 
 | Crossbow: crank, load, release, bolt hit | Rust Coast Crossbow, Crossbow Bolts | `bow` | combat/medieval-sound-effects-weapon-textures (crossbow) | |
 | Glass-Shot Pistol: lock click, pan flash, shot, glass shatter | "The pan flashed and the pistol kicked his wrist back" (Book Two l.1365) | `shot` + `shatter` | combat/gunshots, combat/gunshot-sounds (modern; use the body only), foley/small-metal-clasp (lock), glass in combat/75-cc0-breaking | **a real flintlock: not found**; Sonniss GDC, or freesound "flintlock" CC0 |
 | Steam-Maul hiss and thud | Cinderhold Steam-Maul | `golem` steam | world/steam-release-sounds + medieval impacts | |
-| Hurt and death cries, man and woman | player, people, Legionnaires | `hurt` + `voices.js` formant grunts | people/male-gruntyelling-sounds, people/grunts-male-death-and-pain, people/female-hurt-grunts-groans, people/15-vocal-male-strain | keep the synth grunts as the Original choice |
+| Hurt and death cries, man and woman | player, people, Legionnaires | `hurt` + `voices.js` formant grunts | people/male-gruntyelling-sounds, people/grunts-male-death-and-pain, people/female-hurt-grunts-groans, people/15-vocal-male-strain | the recordings replace the synth grunts (no switch, 21 Dec) |
 | Effort breath (heavy swing, struggle) | wind-ups, seize | none | people/breathing-tired, people/15-vocal-male-strain | |
 | Dodge, roll, jump, land | movement in a fight | `step` | steps/jump-landing, steps/jump-landing-sound | |
 | Hit stop, crit, back-strike sting | the 3x blow from behind | synth | none: **keep synthesized** (a game sound, not a world one) | |
@@ -226,10 +226,67 @@ The game's people are drawn from a skeleton in `js/pixelfolk75.js`, and the walk
 
 Expected cost: nothing worth measuring at run time. The curves are a few numbers per joint, computed the same way as now; Phase 206 will measure it.
 
-## Owner's decisions for when this is taken up
+## Owner's decisions: ruled 21 Dec (`Rulings of 21 Dec 2026.md`)
 
-1. Recorded sounds behind a switch, with the synth kept as the Original preset? [PROPOSED]
-2. Load sounds when first needed (small offline cache), or cache them all at install (works offline from the start)?
-3. Which clips from the listening page: the page's "Copy my picks" gives the list.
-4. Whether to download the Sonniss GDC bundle and send the picks (it is the best source for bows, the flintlock and crowds).
-5. Start Phase 206, the walk from life, now?
+1. ~~Recorded sounds behind a switch?~~ **No switch**: "no sounds should sit behind options." The recordings replace the synthesized physical sounds; the lore sounds stay synthesized.
+2. ~~Load when needed, or cache at install?~~ **Saved on the device** with the rest of the game: "all sounds will be saved to the phone or whatever medium that is being used to play the game."
+3. ~~Which clips?~~ **Claude picks**; any can be swapped later.
+4. **The Sonniss GDC bundle:** the owner sent the torrent for 2026 part 9 (350 files, 8 GB). This workspace cannot reach BitTorrent, so he downloads it himself. The packs worth having (about 2 GB), by what they fill:
+   - **Combat:** 344 Audio *Historical Weapons Vol. 2* and David Dumais *Melee Weapons Pack 2* (bows, the flintlock, heavy weapons).
+   - **Locks and gates:** Epic Stock Media *HD Lock And Mechanism*.
+   - **People:** Sonic Bat *Bars & Restaurants Ambience* (the tavern chatter), Epic Stock Media *Crowds Walla*, Jake Fielding *British Walla and Crowd*, SoundBits *Vox Hominis* (effort voices).
+   - **Creatures:** SoundBits *Vox Bestiae* and Epic Stock Media *Humanoid Creatures Vol 4*.
+   - **Paper and cards:** 344 Audio *Antique Books*, Cinematic Sound Design *Paper Foley*, 344 Audio *Casino Cards* (for the hearth game).
+   - **Fire:** Ivo Vicic *Campfire FX*.
+   - **Weather:** 344 Audio *Extreme Winds*, InMotionAudio *Chimney Wind*, Jake Fielding *Interior Wind Rain and Storms*, Sonic Bat *Stormy Night*, The Noisery *City Rain*.
+   - **Metal and works:** The Noisery *Moaning Metal* and Victor Ermakov *Ship Repair Factory* (for Cinderhold).
+
+   Ivo Vicic's *Church Bells* is a reference only: the bells stay synthesized.
+5. ~~Start Phase 206?~~ **Done:** `Phase 206 - The walk from life (record).md`.
+
+**The owner's uploads (21 Dec).** 45 files in five batches; six arrived twice (the four long VADI files, the anorak and the PDF). Copies are kept in the workspace beside the downloads. None ships until a clip is cut from it in the sound phase, with its source in ASSETS.md.
+
+| Sent | What | Length | From | Use here |
+|---|---|---|---|---|
+| 10:38 | Universal Animation Library (Standard), zip | | Quaternius, CC0 | animation (a check on the walk; runs, sitting, deaths to come) |
+| 10:38 | T.C. Sword Free Pack, zip | | MoCap Online, standard licence | sword moves; FBX, needs converting |
+| 12:03 | Sonniss GDC 2026 part 9, torrent | 8 GB | Sonniss | the owner to download (BitTorrent) |
+| 12:03 | Prime Selection Vol. 2 sound list, PDF | | VADI | the list of the sampler |
+| 12:03 | Dawn chorus: wren, robin, wood warbler | 5:01 | VADI Prime Selection Vol. 2 | morning birds in the Reach and the Woods |
+| 12:03 | Autumn forest: leaves falling, branches breaking, windy | 2:50 | VADI | the Deep Woods, Whisper-Grove |
+| 12:03 | Room tone: empty top floor of a stone house, distant street | 2:33 | VADI | inside town houses |
+| 12:03 | Old chair rattling and dragging | 1 s | VADI | people who sit (fills "a chair scraping") |
+| 12:03 | Dusting a polyester anorak | 1 s | VADI | cloth: the seize, equipping a coat |
+| 12:03 | Dry ice squeaking on a metal plate | 3 s | VADI | no use here |
+| 12:03 | FREE Taster, zip: 96 stingers, drones, hits | | HorrorSound.org | the darker game; a few hits under blows |
+| 12:17 | Buckler spinning on the floor | 36 s | 344 Audio, Medieval Weapons Vol. 2 (GDC) | a dropped shield |
+| 12:17 | Spear and stick impacts, wooden | 11 s | 344 Audio, Medieval Weapons Vol. 2 (GDC) | haft parry; a blow on a shield's boards |
+| 12:17 | Sword slide cuts, metallic | 12 s | 344 Audio, Medieval Weapons Vol. 2 (GDC) | blade on blade, the bind |
+| 12:54 | Rain storm, first thunder crash | 2:12 | Epic Stock Media, Storms Lakes Parks (GDC) | storms (Phase 183) |
+| 12:54 | Lake dock: gentle ripples and wake, distant | 1:42 | Epic Stock Media (GDC) | the harbour lapping, lakes |
+| 12:54 | Medium rain on concrete, city traffic | 2:37 | The Noisery, City Rain (GDC) | rain on stone streets (the traffic cut out) |
+| 12:54 | Light rain and hail, heard indoors | 1:23 | The Noisery, City Rain (GDC) | rain heard from inside; hail (fills "hail") |
+| 12:54 | Strong wind, metal rattling | 53 s | The Noisery, City Rain (GDC) | Cinderhold, shutters and signs in a gale |
+| 12:54 | Hurricane gusts, vents rattling | 2:42 | The Noisery, City Rain (GDC) | the Heights, storms |
+| 12:54 | Low ringing metal thud | 5 s | The Noisery, Moaning Metal (GDC) | Steam Golem footfalls, a heavy blow on iron |
+| 12:54 | Bowed metal screech, tonal | 20 s | The Noisery, Moaning Metal (GDC) | Cinderhold's works; not a bell (bells stay synthesized) |
+| 12:54 | Low metal scrape | 6 s | The Noisery, Moaning Metal (GDC) | gates, the portcullis, armour dragged |
+| 12:54 | Carabiner screw lock | 3 s | 344 Audio, Climbing Gear Foley Vol. 1 (GDC) | buckles, latches, harness |
+| 12:54 | Carabiner flicked on rope | 6 s | 344 Audio, Climbing Gear Foley Vol. 1 (GDC) | rigging and rope (`js/rigging12.js`; fills part of "rope") |
+| 12:54 | Ice field cracking and drifting, wide | 1:23 | ice library (Kopeikin's *100 kHz Designed Ice*, GDC, by its names) | frozen water in winter |
+| 12:54 | Heavy block of ice crushed | 2 s | the same | glass and crystal breaking (the greening's glass) |
+| 12:54 | Ice block snapping | 5 s | the same | the Glass Arm, glass cracking |
+| 12:54 | Surface cracking, fast hard fissure | 5 s | the same | crystal spreading (glassSpread) |
+| 12:54 | Energy flow, "astral travel" | 1:01 | magic library (Kopeikin's *Emotion and Magic*, GDC, by its names) | not a Song (Songs stay synthesized); a portal or the Rift's air |
+| 12:54 | Energy flow, "astonishment" | 19 s | the same | the same |
+| 12:54 | Evil presence, "onslaught" | 38 s | the same | the Cacophony's approach, under its synthesized voice |
+| 12:54 | Tension drone, "spellbound" | 1:03 | the same | dread beds in the Quiet's places |
+| 12:54 | Newspaper rummage | 5 s | paper foley (source to confirm) | papers, ledgers, the Catalogue |
+| 12:56 | Campfire: fresh pine branches dropped in, crackling and sizzling, close | 2:00 | Ivo Vicic, Campfire FX (GDC) | camps, hearths flaring, the Bleach |
+| 12:56 | Campfire: put out with water from a bottle | 30 s | Ivo Vicic, Campfire FX (GDC) | a fire doused; the quench at a forge |
+| 12:56 | Chimney wind | 1:55 | InMotionAudio, Chimney Wind (GDC) | wind heard indoors by a hearth (the lived rooms' chimneys) |
+| 12:56 | Hail on a door and window, indoors | 1:05 | Jake Fielding, Interior Wind Rain and Storms (GDC) | hail heard from inside |
+| 12:56 | Heavy rain on a window, constant | 30 s | Jake Fielding, Interior Wind Rain and Storms (GDC) | rain heard from inside a house or inn |
+| 12:56 | Thunder rumble, heard indoors | 18 s | Jake Fielding, Interior Wind Rain and Storms (GDC) | storms heard from inside |
+
+The 12:54 and 12:56 batches' names match packs in the GDC bundle (Ivo Vicic's *Campfire FX*, InMotionAudio's *Chimney Wind* and Jake Fielding's *Interior Wind Rain and Storms* among them): The Noisery's *City Rain* and *Moaning Metal*, Epic Stock Media's *Storms Lakes Parks*, and Alexander Kopeikin's *100 kHz Designed Ice* and *Emotion and Magic* and 344 Audio's *Climbing Gear Foley Vol. 1* are all in part 9. If so, they are under the bundle's licence: royalty-free, no credit needed. The newspaper's source is unknown, to be confirmed. The licences of the VADI and HorrorSound files are to be checked before anything of theirs ships.

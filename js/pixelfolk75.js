@@ -168,6 +168,9 @@ const PIXELFOLK = (() => {
   function animate(anim, ph, o = {}) {
     const f = 2 * PI * ph, P = { legL: {}, legR: {}, armL: {}, armR: {} };
     const stand = () => { for (const k of ['legL', 'legR']) Object.assign(P[k], { a: 0, b: 0.07, k: 0.04, f: 0 }); for (const k of ['armL', 'armR']) Object.assign(P[k], { a: 0.03, b: 0.11, e: 0.2 }); };
+    // (Phase 206) the walk from life: js/walk206.js gives the recorded walk while its switch is on
+    const W206 = anim === 'walk' && typeof globalThis !== 'undefined' ? globalThis.WALK206 : null;
+    if (W206 && W206.on()) return W206.pose(ph, o.stride || 0.42);
     if (anim === 'walk') {
       const A = o.stride || 0.42;
       for (const [k, off] of [['L', 0], ['R', PI]]) {
