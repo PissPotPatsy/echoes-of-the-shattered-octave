@@ -251,7 +251,7 @@ async function step(text, fn) { try { await fn(); passed++; console.log('PASS ' 
       assert.ok(r.build && r.edge >= 8, JSON.stringify(r));
     });
 
-    await step('P111 the arm behind a shield is pixel art (glass on the left; off with the switch); P205 in play the shield's back is drawn, then the fist on its grip', async () => {
+    await step('P111 the arm behind a shield is pixel art (glass on the left; off with the switch); P205 in play the back of the shield is drawn, then the fist on its grip', async () => {
       const r = await page.evaluate(() => {
         const p = G.player; p.weapons = ['sword']; p.weapon = 0; closeModal(); G.state = 'play';
         const blocks = (cv) => { const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data, W = cv.width; let n = 0, mixed = 0, top = 1e9, bot = 0, b = 0, r = 0; for (let y = 0; y + 3 <= cv.height; y += 3) for (let x = 0; x + 3 <= W; x += 3) { const q = (y * W + x) * 4; if (d[q + 3] !== 255) continue; n++; top = Math.min(top, y); bot = Math.max(bot, y); r += d[q]; b += d[q + 2]; const q2 = ((y + 2) * W + x + 2) * 4; if (d[q] !== d[q2] || d[q + 1] !== d[q2 + 1] || d[q + 2] !== d[q2 + 2]) mixed++; } return { n, mixed, top, bot, r: r / n, b: b / n }; };

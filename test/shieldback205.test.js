@@ -73,7 +73,7 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
         // where the grip should be on the screen, from the pose
         const art = BODY21.shieldArt(look), q = BODY21.shieldPose(art), sx = q.s * 0.86, sy = q.s, k = Engine.canvas.width / VW;
         const gx = q.x + ((b.gripX - art.hx) * Math.cos(q.r) - (b.gripY - art.hy) * Math.sin(q.r)) * sx, gy = q.y + ((b.gripX - art.hx) * Math.sin(q.r) + (b.gripY - art.hy) * Math.cos(q.r)) * sy;
-        return { seen: seen.join(''), shield: BODY21.stats.drawn.shield - n0, fist: at.f, grip: [gx * k, gy * k], k };
+        return { seen: seen.join(''), shield: BODY21.stats.drawn.shield - n0, fist: at.f && at.b && [at.f[0] - at.b[0], at.f[1] - at.b[1]], grip: [(gx - q.x) * k, (gy - q.y) * k], k };   // both from the shield's centre (the view's own offset aside)
       });
       assert.strictEqual(r.seen, 'bfl', JSON.stringify(r));
       assert.strictEqual(r.shield, 1, JSON.stringify(r));

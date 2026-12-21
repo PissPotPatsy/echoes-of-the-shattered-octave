@@ -794,6 +794,8 @@ const BODY21 = (() => {
       x.fillStyle = rgbS(mulc(F.boss || rimC, 0.5)); x.beginPath(); x.ellipse(gxA * kx, gyA * ky, 10 * kx, 10 * ky, 0, 0, 7); x.fill();
       strap(x, gxA, gyA, B.ang, B.gripLen, 7.5, [120, 82, 50]);
     }
+    // the leather and the pad stay inside the outline (the face's own picture as the stencil)
+    for (const c of [out, loop]) { if (!c) continue; const cx2 = c.getContext('2d'); cx2.globalCompositeOperation = 'destination-in'; cx2.drawImage(cv, 0, 0); cx2.globalCompositeOperation = 'source-over'; }
     b = { canvas: out, loop, B, w: art.w, h: art.h, hx: art.hx, hy: art.hy, kind: art.kind, gripX: gxA, gripY: gyA };
     backCache.set(k, b); if (backCache.size > 12) backCache.delete(backCache.keys().next().value);
     return b;
