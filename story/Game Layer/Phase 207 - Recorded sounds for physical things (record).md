@@ -60,7 +60,7 @@
 - fades it out over its last 80 ms (the rain over 0.3 s, the thunder over 3.5 s);
 - encodes it as mono MP3 at 32 kHz and 56 kbps.
 
-`tools/sound207/sources.json` names the source of every take. ASSETS.md lists the 19 packs with author, licence, page and takes, and CREDITS.md thanks them (CC0 owes no credit; they are thanked all the same).
+`tools/sound207/sources.json` names the source of every take. ASSETS.md lists the 20 packs with author, licence, page and takes, and CREDITS.md thanks them (CC0 owes no credit; they are thanked all the same).
 
 Picked by ear-proxy, not by ear, because Claude cannot listen. The owner listened on the listening page and approved them (17:41).
 - Each source was read for its length, loudness envelope and brightness against its group.
@@ -131,7 +131,11 @@ None of these ship. They wait until the repository is private, the game ships on
 
 The suites the change can reach were run with it.
 
-SUITES_LINE
+Run with the change, on this branch: sound207 (29 checks), sounds138, spatial-audio, access, kit12, order158, deep16, dread, flourish11, hunters13, night13, ripples, score, voices, voice-acting, creature-life, motion10, fp-feel, height-combat, strike200, partner19, seize205, telegraphs, gates, house13, nerves13, windbells, companions, air93 and gear114d. All of them are green.
+
+Red, and red on `main` too (run there the same evening):
+- `arms12`: the spear's grip-table check strikes and reads the dummy's health at once, but since the new fight a blow lands later, at the strike. It is one of the suites C13 teaches.
+- `sync19` and `together19`: the co-op suites. They failed on `main` at other checks: a 3 s wait timed out, and a guest's struggle against a seize. On the branch they failed at a crow's place (0.59 tiles against 0.5) and at a second guest joining. Both are on the roadmap's list of load-timing faults (Stage 1).
 
 ## The review (two reviewers, 21 Dec)
 
