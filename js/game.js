@@ -749,7 +749,7 @@ function attack(dirLabel) {
     const k = w.ammo; if (!((p[k] || 0) > 0)) { msg(k === 'bolts' ? 'No bolts. Captain Vane sells them at the Boar & Dulcimer.' : 'No glass shot. A sovereign a pellet, and you have none loaded.', 'bad'); return; }
     p[k]--; if (k === 'bolts') Audio_.sfx.bow(); else Audio_.sfx.shot();
   }
-  else Audio_.sfx.swing();
+  else Audio_.sfx.swing(w);   // (Phase 207) the weapon: a light or a heavy swing
   exposeDisguise('A patrol witnesses your attack.');
   G.attack.t = w.speed; G.attack.dur = w.speed; G.attack.dirLabel = dirLabel; addNoise(w.noise);
   p.fat = Math.max(0, p.fat - 1);
@@ -785,7 +785,7 @@ function attack(dirLabel) {
   const behind = behindMult(e, w); if (behind > 1) dmg *= behind;
   if (d.coda) dmg = codaShield(e, dmg);
   e.hp -= dmg; e.flash = true; setTimeout(() => e.flash = false, 90);
-  if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(); Audio_.sfx.bell(); } else Audio_.sfx.hit();
+  if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(e, w); Audio_.sfx.bell(); } else Audio_.sfx.hit(e, w);   // (Phase 207) what was struck, and with what
   Audio_.sfx.enemy(d, 'hurt');
   if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
   if (dmg > 0) msg(w.type === 'bolt' ? `Your bolt takes ${theName(d.name, false)} for ${dmg}.` : w.type === 'shot' ? `Your shot breaks on ${theName(d.name, false)} for ${dmg}.` : `Your ${dirLabel || 'blow'} lands on ${theName(d.name, false)} for ${dmg}.`, '', 1800);
