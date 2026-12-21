@@ -296,6 +296,30 @@ const TRACE = () => {
       ok(seen.deaths >= 3, 'and their deaths play out on the guest\'s screen as on the host\'s (' + seen.deaths + ')');
     }
 
+    // ================================================================ 3b. (Phase 205) a Legionnaire seizes the guest
+    {
+      await host.evaluate(() => {
+        for (const e of G.ents) if (e.kind === 'enemy') { e.dead = true; e.hidden = true; e.solid = false; }
+        SEIZE205.setOn(true); SEIZE205.reset(); PARTNER19.S.pp.hp = PARTNER19.S.pp.hpMax;
+        Engine.cam.x = 4.5; Engine.cam.y = 18.5; SYNC19.placeGuest(14.0, 14.5, -Math.PI / 2);
+        const e = hydrate({ kind: 'enemy', type: 'legionnaire', x: 14.0, y: 13.4 }); e.state = 'chase'; e.alertT = 99; e.p19t = 'guest'; e.p19r = 99; G.ents.push(e); window.__leg = e;
+      });
+      await until(host, () => !!(SEIZE205.G2.by && SEIZE205.G2.by === window.__leg));
+      await until(guest, () => SEIZE205.S.remote === true && G.ents.some((e) => e.kind === 'enemy' && e._p205hold && !e.dead));
+      const before = await guest.evaluate(() => ({ x: Engine.cam.x, y: Engine.cam.y }));
+      await guest.evaluate(() => { G.keys = { w: true }; }); await guest.waitForTimeout(500); await guest.evaluate(() => { G.keys = {}; });
+      const after = await guest.evaluate(() => ({ x: Engine.cam.x, y: Engine.cam.y }));
+      let n = 0; for (; n < 30; n++) { if (!(await host.evaluate(() => !!SEIZE205.G2.by))) break; await guest.evaluate(() => attack('slash right')); await guest.waitForTimeout(250); }
+      const h = await host.evaluate(() => ({ free: !SEIZE205.G2.by, stun: window.__leg.stun, struggles: SEIZE205.S.st.guestStruggles, guestHp: PARTNER19.S.pp.hp === PARTNER19.S.pp.hpMax }));
+      await until(guest, () => SEIZE205.S.remote === false);
+      const gs = await guest.evaluate(() => { const e = G.ents.find((o) => o.kind === 'enemy' && o.type === 'legionnaire' && !o.dead && !o.hidden); return { stagger: !!(e && e.stun > 0), hold: !!(e && e._p205hold) }; });
+      console.log('  seize:', JSON.stringify({ n, h, gs, moved: Math.hypot(after.x - before.x, after.y - before.y) }));
+      ok(Math.hypot(after.x - before.x, after.y - before.y) < 0.05 && h.guestHp, 'a Legionnaire takes the guest by the arms: no harm, and the guest cannot step');
+      ok(h.free && h.struggles >= 3 && h.stun > 0 && !gs.hold, 'the guest\'s swings are struggles sent to the host, and break the hold (' + h.struggles + ')');
+      ok(gs.stagger, 'the guest sees the Legionnaire reel (its stagger is sent)');
+      await host.evaluate(() => { const e = window.__leg; e.dead = true; e.hidden = true; e.solid = false; });
+    }
+
     // ================================================================ 4. the guest goes down; the host lifts them
     {
       await host.evaluate(() => {
