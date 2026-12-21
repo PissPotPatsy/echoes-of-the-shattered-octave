@@ -474,23 +474,25 @@ const PIXELFOLK = (() => {
     // closer, its hand is moved straight out from the core until it clears (the near hand takes the haft and the far hand
     // with it, so the haft keeps its line). Three passes at most; grip poses only.
     if (wp && wp.grip != null) {
-      const CLEAR = 18 * (B.s || 1);
+      // (review) one skeleton per pass, one shift for both hands on the haft (the larger needed), straight forward out of
+      // the chest; only the chest's own width counts (an elbow at his side beside the chest is not inside it)
+      const CLEAR = 18 * (B.s || 1), WIDE = 14 * (B.s || 1);
       const near = (p, a, b) => { const d = sub(b, a), l2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2] || 1, u = Math.max(0, Math.min(1, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1] + (p[2] - a[2]) * d[2]) / l2)); return add(a, mul(d, u)); };
       for (let pass = 0; pass < 3; pass++) {
-        const Jc = skeleton(B, P); let moved = false;
+        const Jc = skeleton(B, P), ax2 = norm(sub(Jc.neck, Jc.waist)), sd2 = norm(sub(Jc.shL, Jc.shR));
+        let fw2 = norm([sd2[1] * ax2[2] - sd2[2] * ax2[1], sd2[2] * ax2[0] - sd2[0] * ax2[2], sd2[0] * ax2[1] - sd2[1] * ax2[0]]); if (fw2[1] < 0) fw2 = mul(fw2, -1);
+        const need = { R: 0, L: 0 };
         for (const k of ['R', 'L']) {
           const g = P['arm' + k]; if (!g || !g.to) continue;
-          let best = 1e9, bp = null, bc = null;
-          for (let i = 0; i <= 8; i++) { const t = i / 8, p = add(Jc['elbow' + k], mul(sub(Jc['hand' + k], Jc['elbow' + k]), t)), cpt = near(p, Jc.waist, Jc.neck), dd = vlen(sub(p, cpt)); if (dd < best) { best = dd; bp = p; bc = cpt; } }
-          if (best < CLEAR) {
-            let out = sub(bp, bc); if (vlen(out) < 1e-3) out = [0, 1, 0];
-            const sh = mul(norm(out), (CLEAR - best) * 1.15);
-            g.to = add(g.to, sh); moved = true;
-            // both hands are on one haft: whichever is moved, the other goes with it, so the haft keeps its line
-            if (wp.both > 0.02) { const o = P['arm' + (k === 'R' ? 'L' : 'R')]; if (o && o.to) o.to = add(o.to, sh); }
+          for (let i = 0; i <= 8; i++) {
+            const t = i / 8, p = add(Jc['elbow' + k], mul(sub(Jc['hand' + k], Jc['elbow' + k]), t)), c0 = near(p, Jc.waist, Jc.neck), r = sub(p, c0);
+            const lat = r[0] * sd2[0] + r[1] * sd2[1] + r[2] * sd2[2]; if (Math.abs(lat) > WIDE) continue;
+            const f = r[0] * fw2[0] + r[1] * fw2[1] + r[2] * fw2[2]; if (f < CLEAR) need[k] = Math.max(need[k], CLEAR - f);
           }
         }
-        if (!moved) break;
+        if (!need.R && !need.L) break;
+        if (wp.both > 0.02) { const m = Math.max(need.R, need.L), sh = mul(fw2, m); for (const k of ['R', 'L']) { const g = P['arm' + k]; if (g && g.to) g.to = add(g.to, sh); } }
+        else for (const k of ['R', 'L']) { const g = P['arm' + k]; if (need[k] && g && g.to) g.to = add(g.to, mul(fw2, need[k])); }
       }
     }
     const J = skeleton(B, P);

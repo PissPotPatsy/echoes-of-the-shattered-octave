@@ -304,6 +304,7 @@ const TRACE = () => {
         Engine.cam.x = 4.5; Engine.cam.y = 18.5; SYNC19.placeGuest(14.0, 14.5, -Math.PI / 2);
         const e = hydrate({ kind: 'enemy', type: 'legionnaire', x: 14.0, y: 13.4 }); e.state = 'chase'; e.alertT = 99; e.p19t = 'guest'; e.p19r = 99; G.ents.push(e); window.__leg = e;
       });
+      try {
       await until(host, () => !!(SEIZE205.G2.by && SEIZE205.G2.by === window.__leg));
       await until(guest, () => SEIZE205.S.remote === true && G.ents.some((e) => e.kind === 'enemy' && e._p205hold && !e.dead));
       // the guest notes any frame its Legionnaire is shown reeling (the stagger lasts 0.6 s)
@@ -320,7 +321,7 @@ const TRACE = () => {
       ok(Math.hypot(after.x - before.x, after.y - before.y) < 0.05 && h.guestHp, 'a Legionnaire takes the guest by the arms: no harm, and the guest cannot step');
       ok(h.free && h.frees === 1 && h.struggles >= 3 && !gs.hold, 'the guest\'s swings are struggles sent to the host, and break the hold (' + h.struggles + ')');
       ok(gs.stagger, 'the guest sees the Legionnaire reel (its stagger is sent)');
-      await host.evaluate(() => { const e = window.__leg; e.dead = true; e.hidden = true; e.solid = false; SEIZE205.B.HOLD = window.__hold0; });
+      } finally { await host.evaluate(() => { const e = window.__leg; if (e) { e.dead = true; e.hidden = true; e.solid = false; } SEIZE205.B.HOLD = window.__hold0; }); }
     }
 
     // ================================================================ 4. the guest goes down; the host lifts them

@@ -128,7 +128,7 @@
 const SYNC19 = (function () {
   // ---------------------------------------------------------------- the numbers (all of them)
   const B = {
-    V: 2,                 // protocol version (sync.hello / sync.welcome); 2 since Phase 195 (the creatures' tenth field), with
+    V: 3,                 // protocol version (sync.hello / sync.welcome); 3 since Phase 205 (a foe's flags: stagger, hold, provoked); 2 since Phase 195 (the creatures' tenth field), with
                           // NET19.PROTO 2, which turns a page of another version away at the door with words on both sides
     STEP: 1 / 30,         // one guest input = one 1/30 s step of movement, on both sides
     SNAP_MS: 1000 / 15,   // a snapshot every 66.7 ms

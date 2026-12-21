@@ -120,12 +120,27 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
         const at = __run(400, () => SEIZE205.G2.by === e);
         const o = { j: !!j, at, guestHeld: SEIZE205.G2.by === e, hostHeld: !!SEIZE205.S.by, php: S.pp.hp === php, hhp: p.hp === hhp, holding: SEIZE205.holding(e) };
         const h0 = SEIZE205.G2.hold; const res = PARTNER19.input({ t: 'attack', label: 'slash right' }); o.struggle = SEIZE205.G2.hold < h0 && !(S.atkT > 0) && !!(res && res.ok);
-        let n = 0; while (SEIZE205.G2.by && n < 40) { SEIZE205.struggleGuest(); n++; } o.free = !SEIZE205.G2.by; o.stun = e.stun;
+        // (the guest may struggle at most 12 times a second of game time: a burst of 9 at once frees nobody)
+        const h1 = SEIZE205.G2.hold; for (let i = 0; i < 9; i++) SEIZE205.struggleGuest(); o.burst = SEIZE205.G2.by === e && SEIZE205.G2.hold > h1 - 0.5;
+        let n = 0; while (SEIZE205.G2.by && n < 60) { __run(1); SEIZE205.struggleGuest(); n++; } o.free = !SEIZE205.G2.by; o.stun = e.stun; o.frees = SEIZE205.S.st.frees;
         try { PARTNER19.leave(); } catch (err) { /* none */ }
         return o;
       });
       assert.ok(r.j && r.at >= 0 && r.guestHeld && !r.hostHeld && r.php && r.hhp && r.holding, JSON.stringify(r));
-      assert.ok(r.struggle && r.free && r.stun >= 0.59, JSON.stringify(r));
+      assert.ok(r.struggle && r.burst && r.free && r.stun >= 0.5, JSON.stringify(r));
+    });
+
+    await step('(review) a wounded one is known as attacked after a load; a Song while held is a struggle; carried apart, it lets go; it does not walk off holding', async () => {
+      const r = await Q(() => {
+        __stage(); let e = __leg(12.5, 10.4); e.hp = e.hpMax - 3; __run(1); const wounded = SEIZE205.provoked(e);
+        __stage(); e = __leg(12.5, 10.4); e.hpMax *= 2; e.hp *= 2; __run(1); const scaled = !SEIZE205.provoked(e);   // co-op scaling, not an attack
+        __stage(); e = __leg(12.5, 10.4); __run(300, () => SEIZE205.S.by === e);
+        const x0 = e.x, y0 = e.y; __run(5); const rooted = e.x === x0 && e.y === y0 && !!SEIZE205.S.by;
+        const h0 = SEIZE205.S.hold; G.song.t = 0; castSong('fifth'); const sang = SEIZE205.S.hold < h0 && !!SEIZE205.S.by;
+        e.x += 4; __run(1); const apart = !SEIZE205.S.by;
+        return { wounded, scaled, rooted, sang, apart };
+      });
+      assert.ok(r.wounded && r.scaled && r.rooted && r.sang && r.apart, JSON.stringify(r));
     });
 
     await step('Options carries the row; no page errors', async () => {

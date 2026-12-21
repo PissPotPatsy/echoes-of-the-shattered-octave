@@ -112,11 +112,11 @@ function animFireSprite(source, phase) {
 // mostly the blade turning about a pivot: first the body moves and the blade hardly does, then the blade accelerates
 // over a short arc, crosses the target at its full speed, and is braked to a stop (science-and-fiction.org, "Cutting
 // mechanics"); the hips start it and the arm follows (Academie Duello). So of the swing's own clock: the wind-up to
-// 0.26 (eased, slow off the mark), then the cut: a constant acceleration to 0.33, full speed to 0.44 (the blow lands at
+// 0.26 (eased, slow off the mark), then the cut: a constant acceleration to 0.32, full speed to 0.46 (the blow lands at
 // 0.40, js/strike200.js F_MELEE), braking to the end of the cut at 0.62; then the recovery, eased, by 0.80 and to rest.
 // The swing takes exactly as long as before. Returns the segment (0 rest to wind-up, 1 the cut, 2 the recovery, 3 back
 // to rest) and how far through it the pose is. old: the even timing every segment had (ranged weapons keep it).
-const SWING = { wind: 0.26, acc: 0.07, run: 0.11, brake: 0.18, rec: 0.80 };
+const SWING = { wind: 0.26, acc: 0.06, run: 0.14, brake: 0.16, rec: 0.80 };   // full speed 0.32 to 0.46: the strike's rounding to a thirtieth stays inside it (review)
 function animSwingWarp(progress, old) {
   const f = Math.max(0, Math.min(1, progress)), sm = (t) => t * t * (3 - 2 * t);
   if (old) {

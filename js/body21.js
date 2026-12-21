@@ -1130,25 +1130,6 @@ const BODY21 = (() => {
     const f = fph(), drop = f ? (f.lower > 0 ? f.lower * f.lower * (3 - 2 * f.lower) * 110 : 0) : 0;
     return { x: m(0), y: m(1) + bobNow(1.7) * 1.5 + drop, s: m(2), r: m(3), gk, bk };
   }
-  // the forearm from the hand down-left out of the view (drawn under the shield)
-  function drawOffArm(ctx, look, ax, ay, glassHand) {
-    const a = offArmArt(look, glassHand); if (!a) return null;
-    const ex = ax - 40, ey = VHv() + 70, ang = Math.atan2(-(ex - ax), ey - ay);
-    ctx.save(); ctx.translate(ax, ay); ctx.rotate(ang); put2(ctx, lit(a.canvas, a.emis), -14, -9, 28, 95, a.emis); ctx.restore();
-    return a;
-  }
-  // how far from a shield's own centre its edge lies along the direction u on the screen (the shield turned by r and
-  // scaled by sx, sy): read from its picture, so it holds for every shape
-  function rimAlong(art, u, r, sx, sy) {
-    if (!art.alpha) { try { const d = art.canvas.getContext('2d').getImageData(0, 0, art.canvas.width, art.canvas.height).data, a = new Uint8Array(art.canvas.width * art.canvas.height); for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3] > 128 ? 1 : 0; art.alpha = a; art.aw = art.canvas.width; art.ah = art.canvas.height; } catch (e) { art.alpha = new Uint8Array(0); art.aw = art.ah = 0; } }
-    const c = Math.cos(-r), sn = Math.sin(-r), kx = art.aw / art.w, ky = art.ah / art.h; let R = 0;
-    for (let t = 0; t <= 140; t += 0.5) {
-      const vx = u[0] * t, vy = u[1] * t, ax = Math.floor((art.hx + (vx * c - vy * sn) / sx) * kx), ay = Math.floor((art.hy + (vx * sn + vy * c) / sy) * ky);
-      if (ax < 0 || ay < 0 || ax >= art.aw || ay >= art.ah) break;
-      if (art.alpha[ay * art.aw + ax]) R = t;
-    }
-    return Math.max(0, R - 1.5);
-  }
   function drawShield(ctx, look) {
     if (!look.shield || look.shieldStowed || hiddenBody()) return false;
     const art = shieldArt(look); if (!art) return false;
@@ -1173,7 +1154,7 @@ const BODY21 = (() => {
         const m0 = REC.inv.multiply(ctx.getTransform()), six = (m) => [m.a, m.b, m.c, m.d, m.e, m.f];
         const tc = m0.translate(p.x, p.y).rotate(p.r * DEG).scale(sx, sy).translate(-art.hx, -art.hy).scale(art.w / pic.width, art.h / pic.height);
         const ta = m0.translate(gx, gy).rotate(ang * DEG).scale(qh, qh).translate(-CL.gx, -CL.gy).scale(0.25, 0.25);
-        if (SCULPTED112.card(pic, six(tc)) && SCULPTED112.place('b', 'L', look, six(ta))) {
+        if (SCULPTED112.place('b', 'L', look, six(ta)) && SCULPTED112.card(pic, six(tc))) {   // (review) the fist first: if it cannot be posed, nothing is left queued
           if (back.loop) SCULPTED112.card(back.loop, six(tc), LOOP_DZ * qh);
           ctx.restore(); stats.drawn.shield++; return true;
         }
@@ -1911,7 +1892,7 @@ void main() {
     renderAccessibilityMenu = function () { const r = _acc.apply(this, arguments); try { appendRows(); } catch (e) { warnOnce('rows', e); } return r; };
   }
 
-  function clearCaches() { headCache.clear(); buildCache.clear(); shieldCache.clear(); armCache.clear(); legCache.clear(); }
+  function clearCaches() { headCache.clear(); buildCache.clear(); shieldCache.clear(); backCache.clear(); armCache.clear(); legCache.clear(); }
   // (Phase 125b) a map change and a load make every record before them stale
   if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { invalidate(); return _lm.apply(this, arguments); }; }
   if (typeof restoreGame === 'function') { const _rg = restoreGame; restoreGame = function () { invalidate(); return _rg.apply(this, arguments); }; }

@@ -43,7 +43,7 @@ const SEIZE205 = (() => {
     on: 'Seize first', off: 'Strike',
   };
   const S = { on: true, by: null, hold: 0, presses: 0, keys0: '', cur: null, remote: false, st: { seizes: 0, frees: 0, alarms: 0, parried: 0, guestSeizes: 0, guestStruggles: 0 } };
-  const G2 = { by: null, hold: 0, presses: 0, froze: false };   // the co-op partner held (on the host's page)
+  const G2 = { by: null, hold: 0, presses: 0, froze: false, budget: 0 };   // the co-op partner held (on the host's page); budget: struggles the guest may make (12 a second, counted in game time)
   try { const v = localStorage.getItem(KEY); if (v === '0') S.on = false; } catch (e) { /* no storage */ }
   const isLeg = (e) => !!(e && e.kind === 'enemy' && (e.type === 'legionnaire' || e.sprite === 'legionnaire') && !e.dead);
   const provoked = (e) => !!(e && (e.p205prov || !S.on));
@@ -76,9 +76,10 @@ const SEIZE205 = (() => {
     if (S.remote) { S.presses++; try { const sy = SY(); if (sy) sy.sendAction({ a: 'p.s205', v: 1 }); } catch (e) { /* none */ } return; }
     S.hold -= B.STRUGGLE + strengthOf(G.player); S.presses++; if (S.hold <= 0) release('free');
   };
-  const struggleG = () => { if (!G2.by) return; const ps = PS(); G2.hold -= B.STRUGGLE + strengthOf(ps && ps.pp); G2.presses++; S.st.guestStruggles++; if (G2.hold <= 0) release('free', G2); };
+  // (review) a guest's struggles are counted at most 12 a second of the host's game time: a burst of actions frees nobody
+  const struggleG = () => { if (!G2.by || G2.budget < 1) return; G2.budget -= 1; const ps = PS(); G2.hold -= B.STRUGGLE + strengthOf(ps && ps.pp); G2.presses++; S.st.guestStruggles++; if (G2.hold <= 0) release('free', G2); };
   function seizeGuest(e) {
-    G2.by = e; G2.hold = B.HOLD; G2.presses = 0; S.st.seizes++; S.st.guestSeizes++;
+    G2.by = e; G2.hold = B.HOLD; G2.presses = 0; G2.budget = 1; S.st.seizes++; S.st.guestSeizes++;
     say(TX.takeP, 'bad', 2400); tellG(TX.take, 'bad');
     try { const sy = SY(); if (sy && sy.isHost()) { sy.setGuestFrozen(true); G2.froze = true; } } catch (err) { /* none */ }
     try { const ps = PS(); if (ps) { ps.held = { f: 0, s: 0, run: false }; ps.vx = ps.vy = 0; ps.hurtT = 0.12; } } catch (err) { /* none */ }
@@ -90,7 +91,9 @@ const SEIZE205 = (() => {
       const _eu = enemyUpdate;
       enemyUpdate = function (e) {
         const was = S.cur; S.cur = e;
-        try { return _eu.apply(this, arguments); } finally { S.cur = was; }
+        // (review) one that holds someone stays where it is: it does not walk off holding (nor turn to another)
+        const root = !!(e && ((S.by === e && S.hold > 0) || G2.by === e)), x0 = e && e.x, y0 = e && e.y;
+        try { return _eu.apply(this, arguments); } finally { S.cur = was; if (root && e) { e.x = x0; e.y = y0; } }
       };
     }
     if (typeof damagePlayer === 'function') {
@@ -108,6 +111,8 @@ const SEIZE205 = (() => {
           if (typeof UPG !== 'undefined' && UPG.blocking && UPG.parryWindow > 0) { S.st.parried++; return _dp.apply(this, arguments); }
           if (S.by) return;   // already held (by this one, or another whose hands leave no room): no second seize, no blow
           S.by = e; S.hold = B.HOLD; S.presses = 0; S.st.seizes++; say(TX.take, 'bad', 2400);
+          // (review) a swing being wound up is dropped: taken by the arms, it never lands (nor becomes a struggle unpressed)
+          try { if (typeof STRIKE200 === 'object' && STRIKE200.st && STRIKE200.st.pend) { STRIKE200.st.pend = null; G.attack.t = 0; } } catch (err) { /* none */ }
           try { G.hurtT = 0.12; } catch (err) { /* none */ }
           return;
         }
@@ -119,6 +124,11 @@ const SEIZE205 = (() => {
       const _at = attack;
       attack = function () { if (S.by && S.hold > 0) { struggle(); return; } return _at.apply(this, arguments); };
     }
+    // held: no Song either (a Song is a struggle, as a swing is)
+    if (typeof castSong === 'function') {
+      const _cs = castSong;
+      castSong = function () { if (S.by && S.hold > 0) { struggle(); return; } return _cs.apply(this, arguments); };
+    }
     // held: no step (the traveller's own movement only)
     if (typeof playerMove === 'function') {
       const _pm = playerMove;
@@ -128,9 +138,13 @@ const SEIZE205 = (() => {
       const _up = update;
       update = function (dt) {
         // provoked: any Legionnaire that has lost health since the last step
-        try { for (const e of G.ents) if (isLeg(e)) { if (e._p205hp != null && e.hp < e._p205hp - 0.001) e.p205prov = true; e._p205hp = e.hp; } } catch (err) { /* none */ }
+        // (review) read as a share of its health, so co-op scaling its health up or down is not an attack; and one first seen
+        // wounded has been attacked (a save does not keep the flag)
+        try { for (const e of G.ents) if (isLeg(e)) { const f = e.hpMax > 0 ? e.hp / e.hpMax : 1; if (e._p205f == null ? f < 0.999 : f < e._p205f - 1e-4) e.p205prov = true; e._p205f = f; } } catch (err) { /* none */ }
         const r = _up.apply(this, arguments);
         try {
+          // (review) no longer anyone's guest (left, dropped, or this page now hosts): the host's hold no longer binds here
+          if (S.remote) { const sy = SY(); if (!(sy && sy.isGuest())) { S.remote = false; S.by = null; S.hold = 0; } }
           if (S.remote) {
             // the guest's page: the host keeps the hold; a new step pressed is a struggle, sent
             const k = G.keys || {}, now = ['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].filter((x) => k[x]).join(',');
@@ -140,11 +154,20 @@ const SEIZE205 = (() => {
           if (G2.by) {
             const e = G2.by, ps = PS();
             if (!isLeg(e) || e.p205prov || !G.ents.includes(e) || !ps || !ps.active || ps.down) release(e && e.p205prov ? 'attacked' : 'gone', G2);
-            else if (G.state === 'play' && dt > 0) { ps.held = { f: 0, s: 0, run: false }; ps.vx = ps.vy = 0; G2.hold -= dt; if (G2.hold <= 0) release('alarm', G2); }
+            else if (G.state === 'play' && dt > 0) {
+              ps.held = { f: 0, s: 0, run: false }; ps.vx = ps.vy = 0;
+              ps.atkT = Math.max(ps.atkT || 0, 0.05); ps.songT = Math.max(ps.songT || 0, 0.05);   // (review) held: no swing or Song by any road
+              G2.budget = Math.min(3, G2.budget + dt * 12);
+              const reach = ((e.def && e.def.reach) || 1.2) + 0.6;
+              if (Math.hypot(ps.x - e.x, ps.y - e.y) > reach) release('gone', G2);              // (review) carried off by anything: let go
+              else { G2.hold -= dt; if (G2.hold <= 0) release('alarm', G2); }
+            }
           }
           if (S.by) {
             const e = S.by;
+            const reach = ((e && e.def && e.def.reach) || 1.2) + 0.6;
             if (!isLeg(e) || e.p205prov || G.dead || !G.ents.includes(e)) release(e && e.p205prov ? 'attacked' : 'gone');
+            else if (Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) > reach) release('gone');   // (review) pushed or carried apart: let go
             else if (G.state === 'play' && dt > 0) {
               // a new step key pressed is a struggle
               const k = G.keys || {}, now = ['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].filter((x) => k[x]).join(',');
