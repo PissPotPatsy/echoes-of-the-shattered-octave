@@ -244,7 +244,7 @@ Expected cost: nothing worth measuring at run time. The curves are a few numbers
    Ivo Vicic's *Church Bells* is a reference only: the bells stay synthesized.
 5. ~~Start Phase 206?~~ **Done:** `Phase 206 - The walk from life (record).md`.
 
-**The owner's uploads (21 Dec).** 39 files in four batches; six arrived twice (the four long VADI files, the anorak and the PDF). Copies are kept in the workspace beside the downloads. None ships until a clip is cut from it in the sound phase, with its source in ASSETS.md.
+**The owner's uploads (21 Dec).** 45 files in five batches; six arrived twice (the four long VADI files, the anorak and the PDF). Copies are kept in the workspace beside the downloads. None ships until a clip is cut from it in the sound phase, with its source in ASSETS.md.
 
 | Sent | What | Length | From | Use here |
 |---|---|---|---|---|
@@ -282,5 +282,11 @@ Expected cost: nothing worth measuring at run time. The curves are a few numbers
 | 12:54 | Evil presence, "onslaught" | 38 s | the same | the Cacophony's approach, under its synthesized voice |
 | 12:54 | Tension drone, "spellbound" | 1:03 | the same | dread beds in the Quiet's places |
 | 12:54 | Newspaper rummage | 5 s | paper foley (source to confirm) | papers, ledgers, the Catalogue |
+| 12:56 | Campfire: fresh pine branches dropped in, crackling and sizzling, close | 2:00 | Ivo Vicic, Campfire FX (GDC) | camps, hearths flaring, the Bleach |
+| 12:56 | Campfire: put out with water from a bottle | 30 s | Ivo Vicic, Campfire FX (GDC) | a fire doused; the quench at a forge |
+| 12:56 | Chimney wind | 1:55 | InMotionAudio, Chimney Wind (GDC) | wind heard indoors by a hearth (the lived rooms' chimneys) |
+| 12:56 | Hail on a door and window, indoors | 1:05 | Jake Fielding, Interior Wind Rain and Storms (GDC) | hail heard from inside |
+| 12:56 | Heavy rain on a window, constant | 30 s | Jake Fielding, Interior Wind Rain and Storms (GDC) | rain heard from inside a house or inn |
+| 12:56 | Thunder rumble, heard indoors | 18 s | Jake Fielding, Interior Wind Rain and Storms (GDC) | storms heard from inside |
 
-The 12:54 batch's names match packs in the GDC bundle: The Noisery's *City Rain* and *Moaning Metal*, Epic Stock Media's *Storms Lakes Parks*, and Alexander Kopeikin's *100 kHz Designed Ice* and *Emotion and Magic* and 344 Audio's *Climbing Gear Foley Vol. 1* are all in part 9. If so, they are under the bundle's licence: royalty-free, no credit needed. The newspaper's source is unknown, to be confirmed. The licences of the VADI and HorrorSound files are to be checked before anything of theirs ships.
+The 12:54 and 12:56 batches' names match packs in the GDC bundle (Ivo Vicic's *Campfire FX*, InMotionAudio's *Chimney Wind* and Jake Fielding's *Interior Wind Rain and Storms* among them): The Noisery's *City Rain* and *Moaning Metal*, Epic Stock Media's *Storms Lakes Parks*, and Alexander Kopeikin's *100 kHz Designed Ice* and *Emotion and Magic* and 344 Audio's *Climbing Gear Foley Vol. 1* are all in part 9. If so, they are under the bundle's licence: royalty-free, no credit needed. The newspaper's source is unknown, to be confirmed. The licences of the VADI and HorrorSound files are to be checked before anything of theirs ships.
