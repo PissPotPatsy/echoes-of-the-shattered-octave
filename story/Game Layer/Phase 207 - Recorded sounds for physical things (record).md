@@ -48,7 +48,7 @@
   - blunt, on you: a constable's cudgel.
 
   Only the prologue's falling limb still names nothing; it plays a dull blow.
-- `tools/pwa/precache.js` adds `sfx/*.mp3` to the core set. It is installed with the game and works offline, as the owner ruled. `sw.js` is regenerated (629 core files).
+- `tools/pwa/precache.js` adds `sfx/*.mp3` to the core set. It is installed with the game and works offline, as the owner ruled. `sw.js` is regenerated (627 core files).
 
 ## How the takes were made
 
@@ -113,7 +113,7 @@ None of these ship. They wait until the repository is private, the game ships on
 
 ## Tests
 
-`test/sound207.test.js` (25 checks) covers:
+`test/sound207.test.js` (29 checks: 16 in Node, 13 in a page) covers:
 - the files: count, size, mono, in the core cache;
 - that every source is CC0, and ASSETS and CREDITS name it;
 - the callers;
@@ -123,7 +123,7 @@ None of these ship. They wait until the repository is private, the game ships on
 - no draws from the game's random numbers;
 - the mute;
 - the fallback before decoding;
-- the groups each call picks, and the gains;
+- the groups each call picks (in Node too: who rings as metal, and blows that name nothing), and the gains;
 - that no take plays twice running;
 - no page errors.
 
