@@ -2533,6 +2533,12 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 205: the Legionnaire seizes, the shield on your arm, and cuts with weight (20 Dec; `story/Game Layer/Phase 205 - The Legionnaire seizes, the shield on your arm, and cuts with weight (record).md`)
+- **Ruled (the owner, 20 Dec):** Legionnaires seize until they are attacked; the new fight is the default; the shield is seen from behind, its hand strap at the centre; both arms the same size; the reference timing for cuts; co-op seized too (`Rulings of 20 Dec 2026.md`, 8 to 14).
+- **Canon kept:** Book One (manuscript 1851–1855) the Legionnaire raises its gauntlets "slowly" to take him by the arms; its weapon is the bell's alarm (the lore brief, `army/POLISH/LORE_CREATURES_FIGHT.md` §3). A Legionnaire never runs (C9): it seizes, and once struck it fights.
+- **Invented [PROPOSED]:** the hold's length (1.6 s), the struggle (0.18 s, more with Strength), the alarm's noise and reach (6, 14 cells), the reel on breaking free (0.6 s), and its words ("The Legionnaire takes you by the arms." "Its bell gathers itself, and sounds: one enormous note.").
+- **Not of the books, of the world's craft:** a kite shield held on enarmes, a buckler by its centre grip (references in the record).
+
 #### Phase 204: arms in front, and co-op sees as far as you do (20 Dec; `story/Game Layer/Phase 204 - Arms in front, and co-op sees as far as you do (record).md`)
 - **Ruled (the owner, 20 Dec):** the death's 3.2 s kept; the arms no longer pass through the body; the blow from behind is ×3 (the knives and the Shadow of the Culvert keep their promised ×4); the rest left to Claude (`Rulings of 20 Dec 2026.md`).
 - **Invented:** nothing in the world. A co-op partner now sees the host's world as far as Cinematic draws it (28 to 160 tiles by map), not only 28 tiles.

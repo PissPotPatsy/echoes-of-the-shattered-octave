@@ -69,6 +69,21 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
+## New: the Legionnaire seizes, the shield on your arm, and cuts with weight
+
+A Carillon Legionnaire that nobody has struck does what the books have it do: it raises its gauntlets and takes you by the arms. Struggle (swing, or step) to wrench free; held too long, its bell sounds and every foe near comes. Strike it and it fights with its halberd. In co-op it seizes your partner too. Your shield is now seen from behind, on its straps, your fist on its grip; your cuts start slow, cross the target at full speed and are braked, as real cuts are. The new fight (blows land at the strike, after a wind-up) is now the default.
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/p205-seize.jpg" alt="A Carillon Legionnaire has taken the traveller by the arms; the message reads: The Legionnaire takes you by the arms."></td>
+<td width="50%"><img src="screenshots/p205-shield.jpg" alt="A kite shield seen from behind on the traveller's left arm: wooden boards, a leather grip and forearm strap, the fist on the grip; the sword in the right hand"></td>
+</tr>
+<tr>
+<td>Seized: struggle free, or the bell calls the others.</td>
+<td>The shield on your arm, held on its straps.</td>
+</tr>
+</table>
+
 ## New in this build: moving paintings, buildings with real shape, and the long road
 
 *This is the work of pull request #119 (Phases 75 to 79). The play buttons at the top of this page open the game GitHub publishes from `main`, so they carry all of this from the moment that pull request is merged: **[play in your browser](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/)** · **[play on your phone](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/?touch=1)**.*

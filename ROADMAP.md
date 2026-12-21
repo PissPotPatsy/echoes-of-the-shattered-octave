@@ -18,6 +18,7 @@ Written 14 December at the owner's word ("set up another road map and start work
 
 **14 December: built and waiting on the owner's hands, or being built**
 - [~] **Phase 200: the blow lands at the strike** (`js/strike200.js`, `story/Game Layer/Phase 200 - The blow lands at the strike (record).md`). Behind Options → Graphics & access → **Combat: New / As before**, As before until he says. His swing winds up and lands when the picture shows it; a foe's every blow winds up and can be stepped away from; a parry staggers; blows shove; the world holds a moment on a hit. **The blow from behind** (three times, four with a knife or the advantage) is in both settings, and so is the change that makes it reachable: a foe that has not noticed you sees only what is in front of it.
+- [x] **Phase 205: the Legionnaire seizes, the shield on your arm, and cuts with weight** (P205; `js/seize205.js`, `story/Game Layer/Phase 205 - The Legionnaire seizes, the shield on your arm, and cuts with weight (record).md`): an unprovoked Legionnaire takes you by the arms (struggle free, or its bell calls every foe near); in co-op it takes the partner too, and the guest sees staggers and holds; the sweep's arms clear of the body; the shield on your arm seen from behind on its straps, both fists one size; cuts on the reference timing (slow off the mark, full speed through the hit, braked); **Combat: New is the default** (the owner, 20 Dec). The falling leaves no longer draw from the fight's numbers.
 - [x] **Phase 204: arms in front, and co-op sees as far as you do** (P204): the Legionnaire's hands kept in front of his body; co-op's interest radius follows what the guest can see (28 to 160 tiles, measured). Rulings of 20 Dec: ×3 from behind; the next figures the Proctor, then Kaelen and Lyra; the grab (C9) next.
 - [x] **Phase 203: the Legionnaire's full moves** (P203; `js/moves203.js`, `story/Game Layer/Phase 203 - The Legionnaire's full moves (record).md`, rulings in `story/Game Layer/Rulings of 15 Dec 2026.md`): the 2D painted figure in a full set of moves (five halberd blows with weighted wind-ups, flinches, stagger, a kneeling death), two hands low on the haft, and a body that stays and is searched. The 3D-figures pilot is set aside. The first of C10; the other figures follow at the owner's word.
 - [x] **Phase 201: every keeper's gear** (P201; `js/gear201.js`, `story/Game Layer/Phase 201 - Every keeper's gear (record).md`; the design ruled 5 Dec, `Phase 114f`): seven keepers and the Reach's four road keepers leave a weapon and an armour piece by calling. 112 new pieces; the road keepers' 43 are [PROPOSED] and wait on the owner.
@@ -40,18 +41,18 @@ Written 14 December at the owner's word ("set up another road map and start work
 - [ ] **C6. Timbre and Shatter** in the real-time fight (GDD §4.3).
 - [ ] **C7. Songs and the Narrow in a fight.** The books: no Song harms anything; it calls, lets down, lures and warns. Options for the owner, marked [PROPOSED].
 - [ ] **C8. Six callings, six fighters,** from the lore brief (Kaelen breaks and drinks; Lyra never strikes first; Vane's two pistols and the Laugh; Sable's names; the Flambeaux's fire-staves; the Quarry-Hand has no fight in the books, so his is built from the works).
-- [ ] **C9. Foes fight as the books have them** (hounds go to the loudest sound and do not bite; Legionnaires seize and never run; the Wearer circles and talks).
+- [ ] **C9. Foes fight as the books have them** (hounds go to the loudest sound and do not bite; ~~Legionnaires seize and never run~~ done in P205; the Wearer circles and talks).
 - [ ] **C10. Motion:** real animation for foes and for the first-person hands, each with its Reduce motion form.
 - [ ] **C11. The look and the sound of a blow** by material; Songs as rings in their note's colour.
 - [ ] **C12. The harness and the numbers:** seeded fights across calling, weapon and foe; targets stated, then tuned. Phase 200 lets a careful player take fewer blows; the numbers will say by how much.
-- [ ] **C13. Roll out and remove the switch** (the owner's gate).
+- [~] **C13. Roll out and remove the switch** (the owner's gate). Rolled out 20 Dec (P205): New is the default. Left: remove "As before", and teach the suites that keep the old fight (listed in the Phase 205 record) the new timing.
 
 *LOOK, DEPTH, MIRROR* (the prompt's §4 to §6), each begun with its census: the ranked fault list from the fourteen sheets; every card R3D still draws; every surface that should reflect.
 
 *The small things* (the prompt's §8) and *the finish* (§9: README, Vol VIII, `PLAYTEST.md`, skills, the handover rewritten).
 
 **The owner's open decisions** (kept in every report)
-1. Phase 200: play it with the switch on and say what is wrong with the feel; then whether New becomes the only fight.
+1. ~~Phase 200: whether New becomes the default~~: ruled 20 Dec, it is (P205). Still his: what is wrong with its feel, and when "As before" goes.
 2. The preset fold: the plan is owed before building.
 3. ~~Co-op's 28-tile window~~: measured and decided 20 Dec (Phase 204).
 4. How far the fight follows the books where the game and the books part (C7 to C9).
