@@ -38,7 +38,7 @@
 
 const STRIKE200 = (function () {
   const KEY = 'echoes-strike200';
-  const S = { on: false };
+  const S = { on: true };   // the owner, 20 Dec 2026 (C13): the new fight is the default; "As before" stays in Options for now
   const U = 7200, STEP = 240;                              // ticks a second; every threshold is a multiple of STEP
   const B = {
     F_MELEE: 0.4, F_RANGED: 0.2,                           // how far into the swing the blow lands
@@ -119,7 +119,9 @@ const STRIKE200 = (function () {
           if (ARMS12.dualActive()) return _at.apply(this, arguments);         // two blades: the old timing, for now
           if (typeof UPG !== 'undefined' && UPG.blocking && UPG.parryCool > 0 && ARMS12.S.bash && ARMS12.shieldUsable() && ARMS12.bash(false)) return undefined;   // the bash was thrown
         }
-        const sp = w.speed > 0 ? w.speed : 0.4, f = w.ranged ? B.F_RANGED : B.F_MELEE;
+        // (Phase 205) what slows the whole swing slows its wind-up too: under water (js/deep16.js) the weapon comes slow
+        let slow = 1; try { if (typeof DEEP16 === 'object' && DEEP16 && DEEP16.underwater && DEEP16.underwater()) slow = DEEP16.B.WEAPON_SLOW || 1; } catch (e) { slow = 1; }
+        const sp = (w.speed > 0 ? w.speed : 0.4) * slow, f = w.ranged ? B.F_RANGED : B.F_MELEE;
         const need = Math.max(STEP, Math.round(f * sp * 30) * STEP);
         st.pend = { dir: dirLabel, n: 0, need, weapon: p.weapon, speed: sp };
         st.lastNeed = need; st.winds++;

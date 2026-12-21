@@ -86,6 +86,15 @@ const MOVES203 = (() => {
   const COIL = 0.9;   // how far (radians) the whole body turns away from the spin as it winds up
   const SPIN_STEP_A = Object.assign({}, SPIN_WIDE, { lean: 0.12, legL: { a: 0.45, k: 0.5, f: 0 }, legR: { a: -0.25, k: 0.25, f: 0 } });
   const SPIN_STEP_B = Object.assign({}, SPIN_WIDE, { lean: 0.1, legL: { a: -0.2, k: 0.25, f: 0 }, legR: { a: 0.4, k: 0.5, f: 0 } });
+  // (20 Dec) a haft carried out to his right is held with the left hand nearer its foot, between his body and the right
+  // hand, so the left arm reaches forward, not across his chest
+  SWEEP_HIT.wpn.side = 0; SWEEP_OUT.wpn.side = -1; CHOP_OUT.wpn.side = -1; CHOP_OUT.wpn.grip = 15; SPIN_WIDE.wpn.side = -1; SPIN_COIL.wpn.side = -1;   // (the chop's far hand toward the foot, near enough to reach)
+  // (Phase 205) the seize, as the books have it: "It raised its hands — long pewter gauntlets, slowly ... and came toward
+  // him to take him by the arms". The halberd stays upright in the right fist; both gauntlets come up and forward.
+  const SEIZE_RAISE = { wpn: W([-16, 16, 104], [0.02, 0.12, 1], 0, 20, 0), armL: { to: [12, 24, 112], pole: [0.8, -0.2, -0.5] }, lean: -0.03, headPitch: 0.3, twC: -0.1, legL: { a: 0.12, k: 0.15, f: 0 }, legR: { a: -0.12, k: 0.12, f: 0 } };
+  const SEIZE_TAKE = { wpn: W([-12, 30, 98], [0.05, 0.2, 1], 0, 20, 0), armL: { to: [10, 36, 100], pole: [0.8, -0.3, -0.4] }, lean: 0.26, fwd: 8, headPitch: 0.45, twC: 0.15, legL: { a: 0.5, k: 0.5, f: 0 }, legR: { a: -0.35, k: 0.1, f: -0.15 } };
+  const SEIZE_HOLD_A = Object.assign({}, SEIZE_TAKE, { lean: 0.18, fwd: 5, headPitch: 0.5, sway: -1.5 });
+  const SEIZE_HOLD_B = Object.assign({}, SEIZE_TAKE, { lean: 0.12, fwd: 3, headPitch: 0.4, sway: 1.5, armL: { to: [10, 32, 100], pole: [0.8, -0.3, -0.4] } });
   const S = (o) => Object.assign({ base: 'stand' }, o);
   const R = (o) => S(Object.assign({}, READY, o));
 
@@ -99,17 +108,22 @@ const MOVES203 = (() => {
     // recovery to the guard. The wind-up's length is the fight's own (js/strike200.js); the blow's is DUR below.
     // the sweep from his left: drawn back across the body, then a wide flat arc right across, with real reach
     windSweep: { n: 10, keys: [[0, R({})], [0.4, S(Object.assign({}, SWEEP_BACK, { turn: -0.25, twC: 0.4, lean: 0, legL: { a: 0.2, k: 0.35, f: 0 }, legR: { a: -0.2, k: 0.3, f: 0 } }))], [1, S(Object.assign({}, SWEEP_BACK, { turn: -0.6 }))]] },
-    strikeSweep: { n: 16, keys: [[0, S(Object.assign({}, SWEEP_BACK, { turn: -0.6 }))], [0.16, S(Object.assign({}, SWEEP_MID, { turn: -0.3 }))], [0.32, S(Object.assign({}, SWEEP_HIT, { turn: 0.1 }))], [0.5, S(Object.assign({}, SWEEP_OUT, { turn: 0.45 }))], [0.7, S(Object.assign({}, SWEEP_OUT, { turn: 0.5, lean: 0.24 }))], [1, R({})]] },
+    strikeSweep: { cut: [0, 0.5], n: 16, keys: [[0, S(Object.assign({}, SWEEP_BACK, { turn: -0.6 }))], [0.16, S(Object.assign({}, SWEEP_MID, { turn: -0.3 }))], [0.32, S(Object.assign({}, SWEEP_HIT, { turn: 0.1 }))], [0.5, S(Object.assign({}, SWEEP_OUT, { turn: 0.45 }))], [0.7, S(Object.assign({}, SWEEP_OUT, { turn: 0.5, lean: 0.24 }))], [1, R({})]] },
     // the chop: the same wide arc, begun overhead over the left shoulder and brought down across to his right
     windChop: { n: 10, keys: [[0, R({})], [0.4, S(Object.assign({}, CHOP_MID, { turn: -0.15, lean: -0.04, legL: { a: 0.2, k: 0.3, f: 0 }, legR: { a: -0.25, k: 0.3, f: 0 } }))], [1, S(Object.assign({}, CHOP_UP, { turn: -0.4 }))]] },
-    strikeChop: { n: 16, keys: [[0, S(Object.assign({}, CHOP_UP, { turn: -0.4 }))], [0.16, S(Object.assign({}, CHOP_MID, { turn: -0.2 }))], [0.32, S(Object.assign({}, CHOP_HIT, { turn: 0.15 }))], [0.5, S(Object.assign({}, CHOP_OUT, { turn: 0.35 }))], [0.7, S(Object.assign({}, CHOP_OUT, { turn: 0.38, lean: 0.46 }))], [1, R({})]] },
+    strikeChop: { cut: [0, 0.5], n: 16, keys: [[0, S(Object.assign({}, CHOP_UP, { turn: -0.4 }))], [0.16, S(Object.assign({}, CHOP_MID, { turn: -0.2 }))], [0.32, S(Object.assign({}, CHOP_HIT, { turn: 0.15 }))], [0.5, S(Object.assign({}, CHOP_OUT, { turn: 0.35 }))], [0.7, S(Object.assign({}, CHOP_OUT, { turn: 0.38, lean: 0.46 }))], [1, R({})]] },
     // close in: the halberd drawn back short, then pushed straight forward into you, the body behind it
     windThrust: { n: 8, keys: [[0, R({})], [1, S(Object.assign({}, THRUST_BACK, { turn: 0.25 }))]] },
-    strikeThrust: { n: 12, keys: [[0, S(Object.assign({}, THRUST_BACK, { turn: 0.25 }))], [0.28, S(Object.assign({}, THRUST_IN, { turn: -0.1 }))], [0.6, S(Object.assign({}, THRUST_IN, { turn: -0.1 }))], [1, R({})]] },
+    strikeThrust: { cut: [0, 0.28], n: 12, keys: [[0, S(Object.assign({}, THRUST_BACK, { turn: 0.25 }))], [0.28, S(Object.assign({}, THRUST_IN, { turn: -0.1 }))], [0.6, S(Object.assign({}, THRUST_IN, { turn: -0.1 }))], [1, R({})]] },
     // the lunge: gripped at the very end, drawn far back with the weight on the back foot, then one long step and the
     // point driven out at arm's length like a spear
     windLunge: { n: 10, keys: [[0, R({})], [0.4, S(Object.assign({}, LUNGE_BACK, { turn: 0.25, lean: -0.04 }))], [1, S(Object.assign({}, LUNGE_BACK, { turn: 0.5 }))]] },
-    strikeLunge: { n: 14, keys: [[0, S(Object.assign({}, LUNGE_BACK, { turn: 0.5 }))], [0.26, S(Object.assign({}, LUNGE_IN, { turn: -0.2 }))], [0.62, S(Object.assign({}, LUNGE_IN, { turn: -0.2 }))], [1, R({})]] },
+    strikeLunge: { cut: [0, 0.26], n: 14, keys: [[0, S(Object.assign({}, LUNGE_BACK, { turn: 0.5 }))], [0.26, S(Object.assign({}, LUNGE_IN, { turn: -0.2 }))], [0.62, S(Object.assign({}, LUNGE_IN, { turn: -0.2 }))], [1, R({})]] },
+    // the seize (an unprovoked Legionnaire, js/seize205.js): the gauntlets rise slowly, it steps in and takes you by the
+    // arms; held, it pulls and leans on you
+    windSeize: { n: 10, keys: [[0, R({})], [0.5, S(Object.assign({}, SEIZE_RAISE, { armL: { to: [14, 14, 100], pole: [0.8, -0.2, -0.5] }, lean: -0.05 }))], [1, S(SEIZE_RAISE)]] },
+    strikeSeize: { n: 10, keys: [[0, S(SEIZE_RAISE)], [0.35, S(SEIZE_TAKE)], [1, S(SEIZE_TAKE)]] },
+    holdSeize: { n: 8, loop: true, keys: [[0, S(SEIZE_HOLD_A)], [0.5, S(SEIZE_HOLD_B)], [1, S(SEIZE_HOLD_A)]] },
     // the spin: the halberd held out wide, one full turn of the body (the frames turn him through the eight sides)
     windSpin: { n: 8, coil: COIL, keys: [[0, R({})], [0.35, S(Object.assign({}, SPIN_COIL, { twC: -0.6, twP: -0.2, lean: 0.08 }))], [1, S(SPIN_COIL)]] },
     // one full turn and a little over, quickening out of the coil and slowing into the recovery (17 frames)
@@ -134,20 +148,35 @@ const MOVES203 = (() => {
   const MOVES203_FORCE = { v: null };   // (tools: one blow every time, for films; never set in play)
   function MOVES203_clear() { for (const [, v] of frames) release(v.sprite); frames.clear(); bytes = 0; }
   const ORDER = ['Sweep', 'Chop', 'Lunge', 'Sweep', 'Chop', 'Spin'], CLOSE = 0.85;
-  const DUR = { Sweep: 0.48, Chop: 0.48, Thrust: 0.36, Lunge: 0.52, Spin: 0.85 };   // the blow after its wind-up, in seconds
+  const DUR = { Sweep: 0.48, Chop: 0.48, Thrust: 0.36, Lunge: 0.52, Spin: 0.85, Seize: 0.5 };   // the blow after its wind-up, in seconds
 
   const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn'];
   const mixV = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
   const mixO = (a, b, u) => { const o = {}; for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) o[k] = lerp((a || {})[k] || 0, (b || {})[k] || 0, u); return o; };
+  // Phase 205: the reference timing (owner, 20 Dec 2026). Through a cut (mv.cut: its start and end in the move's own
+  // time) the blade does not stop at each key: it speeds up at a constant rate, crosses the hit at full speed and is
+  // braked to a stop at the end of the cut, one motion through all the keys between (science-and-fiction.org, "Cutting
+  // mechanics"; js/anim.js animSwingWarp is the same rule for your own swing). Outside a cut every key is eased as before.
+  const CUT = { acc: 0.2, run: 0.45, brake: 0.35 };
+  function cutWarp(c) {
+    const D = CUT.acc / 2 + CUT.run + CUT.brake / 2; let d;
+    if (c < CUT.acc) d = c * c / (2 * CUT.acc);
+    else if (c < CUT.acc + CUT.run) d = CUT.acc / 2 + (c - CUT.acc);
+    else { const u = Math.min(c, 1) - CUT.acc - CUT.run; d = CUT.acc / 2 + CUT.run + u - u * u / (2 * CUT.brake); }
+    return d / D;
+  }
   function poseAt(mv, t) {
     const k = mv.keys; t = clamp(t, 0, 1);
+    let lin = false;
+    if (mv.cut && t > mv.cut[0] && t < mv.cut[1]) { const c0 = mv.cut[0], c1 = mv.cut[1]; t = c0 + (c1 - c0) * cutWarp((t - c0) / (c1 - c0)); lin = true; }
     let i = 0; while (i < k.length - 2 && t > k[i + 1][0]) i++;
-    const a = k[i], b = k[i + 1], u = ease(clamp((t - a[0]) / Math.max(1e-6, b[0] - a[0]), 0, 1)), A = a[1], B = b[1];
+    const a = k[i], b = k[i + 1], u0 = clamp((t - a[0]) / Math.max(1e-6, b[0] - a[0]), 0, 1), u = lin ? u0 : ease(u0), A = a[1], B = b[1];
     const o = { base: u < 0.5 ? A.base : B.base };
     for (const key of NUM) o[key] = lerp(A[key] || 0, B[key] || 0, u);
     for (const key of ['legL', 'legR']) if (A[key] || B[key]) o[key] = mixO(A[key] || { a: 0, k: 0.04, f: 0 }, B[key] || { a: 0, k: 0.04, f: 0 }, u);
     const wa = A.wpn || REST, wb = B.wpn || REST;
-    o.wpn = { M: mixV(wa.M, wb.M, u), d: N3(mixV(wa.d, wb.d, u)), both: lerp(wa.both, wb.both, u), grip: lerp(wa.grip, wb.grip, u), slide: lerp(wa.slide, wb.slide, u), lenR: LEN_R };
+    o.wpn = { M: mixV(wa.M, wb.M, u), d: N3(mixV(wa.d, wb.d, u)), both: lerp(wa.both, wb.both, u), grip: lerp(wa.grip, wb.grip, u), slide: lerp(wa.slide, wb.slide, u), lenR: LEN_R,
+      side: wa.side == null && wb.side == null ? null : lerp(wa.side == null ? 1 : wa.side, wb.side == null ? 1 : wb.side, u) };
     if (A.armL && B.armL) o.armL = { to: mixV(A.armL.to, B.armL.to, u), pole: N3(mixV(A.armL.pole, B.armL.pole, u)) };
     else if (A.armL || B.armL) { const h = A.armL || B.armL, w = A.armL ? 1 - u : u; if (w > 0.35) o.armL = h; }
     return o;
@@ -273,7 +302,7 @@ const MOVES203 = (() => {
     M.t += dt;
     const set = (mv, keepT) => { if (M.mv !== mv) { M.mv = mv; if (!keepT) M.t = 0; } };
     // a blow fell (js/anim.js saw the cooldown wind again): the strike, its follow-through and recovery
-    const near = Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) < CLOSE, upNext = () => MOVES203_FORCE.v || (near ? 'Thrust' : ORDER[M.blows % ORDER.length]);
+    const near = Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) < CLOSE, unprov = typeof SEIZE205 !== 'undefined' && !SEIZE205.provoked(e), upNext = () => MOVES203_FORCE.v || (unprov ? 'Seize' : near ? 'Thrust' : ORDER[M.blows % ORDER.length]);
     // a blow fell: the new fight's wind-up ended (it landed, or swung at air), or the game's cooldown wound up again
     // (rising edges, so a slow frame cannot miss one; on a co-op guest's copy the host's blow arrives as _atk)
     const atk = e._atk || 0, fell = (M.s200 === 'wind' && e.s200 !== 'wind' && !(e.stun > 0)) || (atk > (M.atk0 || 0) + 0.05) || (M.cool0 != null && (e.cool || 0) > M.cool0 + 0.5 && e.s200 !== 'wind' && M.s200 !== 'wind');
@@ -288,8 +317,11 @@ const MOVES203 = (() => {
     M.hurt0 = e._hurt || 0;
     if (M.flinchT > 0) M.flinchT -= dt;
     let mv, prog = null;
-    if (e.stun > 0) mv = 'stagger';
+    if (M.next === 'Seize' && !unprov) M.next = null;
+    const held = typeof SEIZE205 !== 'undefined' && SEIZE205.holding(e);
+    if (e.stun > 0 && !held) mv = 'stagger';
     else if (M.strikeT > 0) { mv = 'strike' + M.var; prog = 1 - M.strikeT / M.dur; }
+    else if (held) mv = 'holdSeize';
     else if (M.flinchT > 0) { mv = M.flinch; prog = 1 - M.flinchT / 0.32; }
     else if (e._p19wind && !(e._strike > 0)) { if (!M.next) M.next = upNext(); mv = 'wind' + M.next; prog = clamp(M.mv === mv ? M.t / 0.45 : 0, 0, 1); }   // a co-op guest: the host says it is winding up
     else if (e.state === 'chase' && (e.s200 === 'wind' || (d.reach && e.cool != null && e.cool < 0.38 && Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) < d.reach + 0.35 && !(typeof STRIKE200 !== 'undefined' && STRIKE200.S.on)))) {
@@ -303,9 +335,9 @@ const MOVES203 = (() => {
     const m = MOVES[mv];
     if (!m) return null;   // standing about and walking its rounds: the painted figure's own idle and walk
     if (prog == null) {
-      const period = mv === 'idle' ? 3.2 : mv === 'ready' ? 1.6 : mv === 'stagger' ? 0.9 : mv === 'alert' ? 0.4 : 1;
+      const period = mv === 'idle' ? 3.2 : mv === 'ready' ? 1.6 : mv === 'stagger' ? 0.9 : mv === 'alert' ? 0.4 : mv === 'holdSeize' ? 0.8 : 1;
       prog = m.loop ? (M.t / period) % 1 : clamp(M.t / period, 0, 1);
-      if (reduced() && (mv === 'idle' || mv === 'ready' || mv === 'stagger')) prog = 0;
+      if (reduced() && (mv === 'idle' || mv === 'ready' || mv === 'stagger' || mv === 'holdSeize')) prog = 0;
     }
     const i = m.loop ? Math.floor(prog * m.n) % m.n : Math.round(prog * (m.n - 1));
     return { mv, i };

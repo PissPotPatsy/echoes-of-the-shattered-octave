@@ -15,3 +15,13 @@ The owner's words, with what was done or decided. He left the remaining open dec
    - The order of the Legionnaire's blows: kept; the seize comes back as the grab.
    - Other foes' bodies: searchable, each as it gets its full moves.
    - The preset fold: its plan comes with the LOOK track.
+
+## The evening (Phase 205)
+
+8. **The seize.** "the legionnaires should attempt a seize until they are attacked. proceed." Built (`js/seize205.js`): an unprovoked Legionnaire's blow takes you by the arms; struggle free, or its bell sounds the alarm; once attacked it fights with the halberd. Numbers [PROPOSED].
+9. **The sweep's arms.** "the sweep arms out front still clips through the body." Fixed: hands further forward, the far hand toward the haft's foot where the haft is carried across, elbows hanging, a clearance pass that moves both hands together.
+10. **The shield.** "it appears to be backwards and its held all wrong." Fixed: you see its back, held on its straps; references looked up at the owner's request ("look online for reference images and videos"). "the straps for the hand on the shield shoulders definitely be more towards the center": the grip is at the centre. "the shield placement seems alright."
+11. **The left arm.** "is there a valid reason why the left arm looks so much thinner than the right?" None: the shield's size had set the fist's. Both fists are the same size now; the shields are sized from the fist.
+12. **The reference timing.** "add the reference timing." Built: your cuts and the Legionnaire's speed up, cross the hit at full speed and are braked (`js/anim.js` `animSwingWarp`, `js/moves203.js` `cut`).
+13. **Co-op.** "work on the co op." Built: a Legionnaire seizes the partner too; the guest is held, struggles from its own page, and sees the foes' staggers and holds.
+14. **The new fight.** "it becomes the default." Ruled: Combat: New is the default (this replaces 7's first line). "As before" stays in Options until the switch is removed (the rest of C13).

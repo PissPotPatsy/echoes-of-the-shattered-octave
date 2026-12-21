@@ -30,6 +30,7 @@ async function boot(ctx, opts) {
   });
   if (opts.block) await page.route('**/js/partner19.js*', (r) => r.abort());
   await page.addInitScript(() => { let s = 424242; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; });
+  await page.addInitScript(() => { try { if (localStorage.getItem('echoes-strike200') == null) localStorage.setItem('echoes-strike200', JSON.stringify({ on: false })); } catch (e) { /* none */ } });   // (Phase 205) this suite reads a blow the instant it is thrown, so it keeps the old fight; the new one, now the default, is test/strike200's
   await page.goto(URL_);
   await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title');
   await page.evaluate(() => { GFX.illustratedScreens = false; });
@@ -59,7 +60,7 @@ const HELPERS = () => {
     try { closeModal(); hide('#event'); hide('#death'); } catch (e) { /* none */ }
     G.player.hp = G.player.hpMax;
   };
-  window.__spawn = (type, x, y, chase) => { const e = hydrate({ kind: 'enemy', type, x, y }); if (chase) { e.state = 'chase'; e.alertT = 99; } G.ents.push(e); return e; };
+  window.__spawn = (type, x, y, chase) => { const e = hydrate({ kind: 'enemy', type, x, y }); if (chase) { e.state = 'chase'; e.alertT = 99; } if (type === 'legionnaire') e.p205prov = true; G.ents.push(e); return e; };   // (Phase 205) a Legionnaire here has been attacked: it strikes (the seize is test/seize205's and together19's)
   window.__card = (over) => Object.assign({ v: 1, token: 'Tok3nAbcd1234XYZ', name: 'Brother', cls: 'corsair', face: 3, level: 4, xp: 10,
     attrs: Object.assign({}, CLASSES.find((c) => c.id === 'corsair').attrs), weapons: ['sword', 'pistol'], weapon: 0, armor: { body: 'a_jerkin', feet: 'a_hobnails' }, pellets: 5, bolts: 0, glass: 0 }, over || {});
   window.__put = (x, y, dir) => { const S = PARTNER19.S; S.x = x; S.y = y; if (dir != null) S.dir = dir; S.feet = 0; S.prox.x = x; S.prox.y = y; S.vx = S.vy = 0; };

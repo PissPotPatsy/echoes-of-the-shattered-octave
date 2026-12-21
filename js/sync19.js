@@ -128,7 +128,7 @@
 const SYNC19 = (function () {
   // ---------------------------------------------------------------- the numbers (all of them)
   const B = {
-    V: 2,                 // protocol version (sync.hello / sync.welcome); 2 since Phase 195 (the creatures' tenth field), with
+    V: 3,                 // protocol version (sync.hello / sync.welcome); 3 since Phase 205 (a foe's flags: stagger, hold, provoked); 2 since Phase 195 (the creatures' tenth field), with
                           // NET19.PROTO 2, which turns a page of another version away at the door with words on both sides
     STEP: 1 / 30,         // one guest input = one 1/30 s step of movement, on both sides
     SNAP_MS: 1000 / 15,   // a snapshot every 66.7 ms
@@ -473,9 +473,17 @@ const SYNC19 = (function () {
     if (t - P.hurtAt < B.HURT_MS) b |= 64;
     return b;
   }
+  // (Phase 205) a foe's stagger (128), its hold on someone (256: js/seize205.js) and whether it has been attacked (512):
+  // the guest's Legionnaire staggers, holds and fights as the host's does (js/moves203.js reads them)
+  function foeBits(e) {
+    if (e.kind !== 'enemy' || e.dead || e.hidden) return 0;
+    let b = e.stun > 0 ? 128 : 0;
+    try { if (typeof SEIZE205 === 'object' && SEIZE205) { if (SEIZE205.holding(e)) b |= 256; if (e.p205prov) b |= 512; } } catch (err) { /* none */ }
+    return b;
+  }
   function entTuple(e, sid) {
     if (!isNum(e.x) || !isNum(e.y)) return null;
-    const bits = (e.dead ? 1 : 0) | (e.hidden ? 2 : 0) | (e.solid ? 4 : 0) | (e.flash ? 8 : 0) | poseBits(e) | (e.kind === 'npc' && e._slFlee > 0 ? 16 : 0);
+    const bits = (e.dead ? 1 : 0) | (e.hidden ? 2 : 0) | (e.solid ? 4 : 0) | (e.flash ? 8 : 0) | poseBits(e) | (e.kind === 'npc' && e._slFlee > 0 ? 16 : 0) | foeBits(e);
     const hp = e.kind === 'enemy' && e.hpMax > 0 && isNum(e.hp) ? clampN(Math.round(100 * e.hp / e.hpMax), 0, 100) : -1;
     const stc = e.state in STATE_CODE ? STATE_CODE[e.state] : 4;
     // (a crow or rat: the way it last went, 1-255, 0 for not yet; the guest faces it that way from its own camera)
@@ -959,7 +967,7 @@ const SYNC19 = (function () {
     if (!Array.isArray(t) || t.length < 7 || t.length > 10 || t.length === 8) return false;
     for (let i = 0; i < 7; i++) if (!isInt(t[i])) return false;
     if (t.length === 10 && !(t[7] === 2 && isInt(t[9]) && t[9] >= 0 && t[9] < 2048)) return false;
-    return t[0] >= 0 && t[0] < 1e7 && Math.abs(t[1]) < 32 * 2048 && Math.abs(t[2]) < 32 * 2048 && t[3] >= 0 && t[3] < 128 && t[4] >= -1 && t[4] <= 100 && t[5] >= 0 && t[5] <= 4 && t[6] >= 0 && t[6] < 256;
+    return t[0] >= 0 && t[0] < 1e7 && Math.abs(t[1]) < 32 * 2048 && Math.abs(t[2]) < 32 * 2048 && t[3] >= 0 && t[3] < 1024 && t[4] >= -1 && t[4] <= 100 && t[5] >= 0 && t[5] <= 4 && t[6] >= 0 && t[6] < 256;
   }
   // the host's picture of something added since the map was built (a sitter's seated frame, a re-dressed crowd figure),
   // when this page has that picture
@@ -1006,6 +1014,7 @@ const SYNC19 = (function () {
       if ((pb & 16) && !(was & 16)) e._atk = 0.42;
       if ((pb & 64) && !(was & 64)) e._hurt = 0.3;
       e._p19wind = !!(pb & 32); e._p19pb = pb;
+      e.stun = (t[3] & 128) ? Math.max(e.stun || 0, 0.25) : 0; e._p205hold = !!(t[3] & 256); if (t[3] & 512) e.p205prov = true;
     }
     if (t[4] >= 0 && e.kind === 'enemy') e.hp = (e.hpMax || 1) * t[4] / 100;
     if (e.kind === 'enemy' || e.kind === 'npc') { const sn = STATE_NAME[t[5]]; if (e.state !== sn && !(e.state === 'passive' && t[5] === 2)) e.state = sn; }
@@ -1184,7 +1193,9 @@ const SYNC19 = (function () {
   function guestInput() {
     const k = G.keys, c = Engine.cam, play = G.state === 'play';
     let fwd = 0, str = 0, run = false;
-    if (play && !C.down) {
+    // (Phase 205) held by a Legionnaire (the host says so: js/seize205.js), the guest's traveller takes no step
+    const seized = typeof SEIZE205 === 'object' && SEIZE205 && SEIZE205.S && SEIZE205.S.remote;
+    if (play && !C.down && !seized) {
       fwd = G.touch.fy; str = G.touch.fx;
       if (k.w || k.arrowup) fwd += 1; if (k.s || k.arrowdown) fwd -= 1; if (k.d) str += 1; if (k.a) str -= 1;
       run = (G.opts.alwaysRun ? !k.shift : !!k.shift) || G.touch.run;

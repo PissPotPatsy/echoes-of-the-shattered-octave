@@ -39,7 +39,8 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
         const p = G.player; p.hpMax = p.hp = 400; p.fat = p.fatMax; UPG._ambT = 99; G.attack.t = 0;
         STRIKE200.setOn(true); STRIKE200.reset(); PRESETS.apply('cinematic'); GFX.moves203 = on !== false; GFX.reduceMotion = false; MOVES203.force(null);
       };
-      window.__foe = (x, y) => { const e = hydrate({ kind: 'enemy', type: 'legionnaire', x, y }); e.state = 'chase'; e.alertT = 99; e._tgSeen = true; G.ents.push(e); return e; };
+      // (Phase 205) attacked already, so it fights with the halberd (unprovoked it seizes first: js/seize205.js; see below)
+      window.__foe = (x, y, calm) => { const e = hydrate({ kind: 'enemy', type: 'legionnaire', x, y }); e.state = 'chase'; e.alertT = 99; e._tgSeen = true; if (!calm) e.p205prov = true; G.ents.push(e); return e; };
       // one step of the world and of its pictures, as a frame of play does
       window.__tick = (i) => { __seed(7000 + i); window.__vt += 1000 / 60; update(1 / 60); animFrame(); for (const e of G.ents) if (e.kind === 'enemy' && !e.dead) animDirectionalSprite(e); };
       window.__moves = (e, n) => { const seen = []; for (let i = 0; i < n; i++) { __tick(i); const m = e._m203 && e._m203.mv; if (m && seen[seen.length - 1] !== m) seen.push(m); } return seen; };
@@ -83,12 +84,16 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
           const v = [J.handL[0] - J.handR[0], J.handL[1] - J.handR[1], J.handL[2] - J.handR[2]], along = v[0] * wp.d[0] + v[1] * wp.d[1] + v[2] * wp.d[2];
           const off = Math.hypot(v[0] - wp.d[0] * along, v[1] - wp.d[1] * along, v[2] - wp.d[2] * along);
           const reach = Math.hypot(J.handR[0] - J.shR[0], J.handR[1] - J.shR[1], J.handR[2] - J.shR[2]);
-          out.push({ m, off: +off.toFixed(1), along: +along.toFixed(1), reach: +reach.toFixed(1) });
+          // (Phase 205) a pose may say the far hand goes toward the haft's foot (side < 0: the haft carried out to his right)
+          const side = wp.side == null ? 1 : wp.side;
+          out.push({ m, off: +off.toFixed(1), along: +(along * (side < 0 ? -1 : 1)).toFixed(1), reach: +reach.toFixed(1), side });
         }
         return out;
       });
       assert.ok(r.length >= 5, JSON.stringify(r));
-      for (const h of r) { assert.ok(h.off < 4, 'far hand off the haft ' + JSON.stringify(h)); assert.ok(h.along > 12 && h.along < 34, 'far hand along the haft ' + JSON.stringify(h)); assert.ok(h.reach < 27, 'near hand at the body ' + JSON.stringify(h)); }
+      // (Phase 205) where the pose is turning the far hand from one side of the near hand to the other (|side| < 0.9) it is
+      // passing along the haft, so it may be near the near hand; settled, it is half an arm out
+      for (const h of r) { assert.ok(h.off < (Math.abs(h.side) < 0.9 ? 10 : 4), 'far hand off the haft ' + JSON.stringify(h)); assert.ok((Math.abs(h.side) < 0.9 ? h.along > -34 : h.along > 12) && h.along < 34, 'far hand along the haft ' + JSON.stringify(h)); assert.ok(h.reach < 27, 'near hand at the body ' + JSON.stringify(h)); }
     });
 
     await step('(20 Dec) the arms pass in front of the body: every hand on the haft is held at or forward of the breastplate (the painted right arm is short: low, it reaches the face of the plate)', async () => {
@@ -137,6 +142,12 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       const s = r.join(' ');
       assert.ok(/windSweep strikeSweep/.test(s), s); assert.ok(/windChop strikeChop/.test(s), s); assert.ok(/windLunge strikeLunge/.test(s), s);
       assert.ok(s.indexOf('strikeSweep') < s.indexOf('strikeChop') && s.indexOf('strikeChop') < s.indexOf('strikeLunge'), s);
+    });
+
+    await step('(Phase 205) unprovoked, it raises its gauntlets and takes you by the arms: windSeize, strikeSeize, then it holds', async () => {
+      const r = await Q(() => { __stage(); const e = __foe(19.5, 7.9, true); return __moves(e, 420); });
+      const s = r.join(' ');
+      assert.ok(/windSeize strikeSeize/.test(s) && /holdSeize/.test(s) && !/strikeSweep|strikeChop|strikeLunge|strikeThrust/.test(s), s);
     });
 
     await step('close in, the thrust', async () => {

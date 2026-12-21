@@ -37,7 +37,7 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
         for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].kind === 'enemy' || G.ents[i].kind === 'npc') G.ents.splice(i, 1);
         const p = G.player; p.hpMax = p.hp = 400; p.fat = p.fatMax; p.perks = p.perks || {}; p.advantages = p.advantages || {};
         if (!p.weapons.includes(weapon || 'sword')) p.weapons.push(weapon || 'sword'); p.weapon = p.weapons.indexOf(weapon || 'sword');
-        UPG.blocking = false; UPG.parryCool = 0; UPG.parryWindow = 0; G.attack.t = 0; G.song.t = 0; UPG._ambT = 99; STRIKE200.setOn(false); STRIKE200.reset();
+        UPG.blocking = false; UPG.parryCool = 0; UPG.parryWindow = 0; G.attack.t = 0; G.song.t = 0; UPG._ambT = 99; STRIKE200.setOn(false); STRIKE200.reset(); if (typeof SEIZE205 === "object") SEIZE205.setOn(false);   // (Phase 205) the seize has its own test (seize205)
         GFX.reduceMotion = false; GFX.hitstop = true; G.rootWard = 0; delete p.advantages.backstabber; try { if (PARTNER19.S.active) PARTNER19.leave(); } catch (e) { /* none */ }
         for (const k of ['winds', 'strikes', 'enemyWinds', 'enemyWhiffs', 'parryStaggers', 'breaks', 'swingBreaks', 'stops']) STRIKE200.st[k] = 0;
       };

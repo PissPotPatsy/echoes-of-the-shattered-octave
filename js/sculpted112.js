@@ -428,7 +428,7 @@ const SCULPTED112 = (() => {
     // keep the arm frame's own handedness the same as the hand's
     if ((det(af) < 0) !== mirror) af.Z = mul(af.Z, -1);
     const afl = ID(); // its local frame is its own
-    const FL = 44;
+    const FL = h.long ? 74 : 44;   // (Phase 205) a shield arm held up runs on past the elbow out of the view
     // (Phase 122) in a climb the arm is raised over the head and hangs toward you from the rung: a slimmer forearm (the
     // flesh of the forearm runs to the elbow, out of the view), so that with its sleeve it is no wider on the screen than
     // the pixel arm's
@@ -900,9 +900,9 @@ void main(){ vec4 c=texture2D(u_tex, v_uv); if (c.a < 0.5) discard; gl_FragColor
   let built = 0;
   // variant: for an open hand, 0..2 as above. A variant not yet built is built only if nothing else was built this
   // frame; otherwise null comes back and the caller draws the open hand it has (one build a frame, never a stall)
-  function handScene(h, look, flipped, variant, climb) {
+  function handScene(h, look, flipped, variant, climb, long) {
     const v = h.curl === 'open' && variant != null && variant < 2 ? variant : 2;
-    const M = matOf(h, look), key = [h.curl, M.mat, M.sleeve ? 1 : 0, r2(h.Y), r2(h.Z), r2(h.arm), h.left ? 1 : 0, flipped ? 1 : 0, v, climb ? 1 : 0].join('|');
+    const M = matOf(h, look), key = [h.curl, M.mat, M.sleeve ? 1 : 0, r2(h.Y), r2(h.Z), r2(h.arm), h.left ? 1 : 0, flipped ? 1 : 0, v, climb ? 1 : 0, long ? 1 : 0].join('|');
     let E = CACHE.get(key); if (E) return E;
     if (v < 2 && built > 0) return null;
     built++;
@@ -911,7 +911,7 @@ void main(){ vec4 c=texture2D(u_tex, v_uv); if (c.a < 0.5) discard; gl_FragColor
     const f0 = handFrame([0, 0, 0], h.Y, h.Z, h.left), anchor = pose === 'grip' ? GRIP_G : pose === 'pinch' || pose === 'pinchReady' ? PINCH_G : PALM;
     const fr = F(mul(rotv(f0, anchor), -1), f0.X, f0.Y, f0.Z);
     const sc = newScene();
-    buildHand(sc, { frame: fr, pose, wrap: pose === 'grip', mat: M.mat, sleeve: M.sleeve, arm: norm(h.arm), f: fAng, climb: !!climb });
+    buildHand(sc, { frame: fr, pose, wrap: pose === 'grip', mat: M.mat, sleeve: M.sleeve, arm: norm(h.arm), f: fAng, climb: !!climb, long: !!long });
     occlusion(sc);
     // the soft self-shadow is cast once, for the light from the upper left as the hand is seen (a picture drawn mirrored
     // is lit from its own upper right, so that on the screen the light is still from the left)
@@ -944,9 +944,11 @@ void main(){ vec4 c=texture2D(u_tex, v_uv); if (c.a < 0.5) discard; gl_FragColor
   }
   // card(canvas, t): a painted picture (a shield's face) stood in the pictures' plane, in the order it is given: what was
   // placed before it and lies behind the plane is hidden by it, what comes forward of the plane (hooked fingers) is not
-  function card(canvas, t) {
+  // (Phase 205) dz: how many cm nearer the eye than the plane it stands (a strap over a forearm), drawn where it would
+  // have been drawn in the plane, so only what it hides changes
+  function card(canvas, t, dz) {
     if (!on() || !canvas) return false;
-    items.push({ P: { w: canvas.width, h: canvas.height, weapon: canvas, hands: [] }, look: null, t, kind: 'card', id: '' });
+    items.push({ P: { w: canvas.width, h: canvas.height, weapon: canvas, hands: [] }, look: null, t, kind: 'card', id: '', dz: +dz > 0 ? Math.min(+dz, DV * 0.5) : 0 });
     return true;
   }
   // the matrix that carries a point about (px, py) on the picture, s view-plane units to its own unit, into the view
@@ -1005,6 +1007,7 @@ void main(){ vec4 c=texture2D(u_tex, v_uv); if (c.a < 0.5) discard; gl_FragColor
       // the weapon's card, through the grip
       if (it.P.weapon) {
         const m = matrix(it.t, 0, 0, 1); m[4] = -m[4]; m[5] = -m[5];   // the picture's own y runs down
+        if (it.dz) { const k = (DV - it.dz) / DV; for (const i of [0, 1, 4, 5, 12, 13]) m[i] *= k; m[14] = -(DV - it.dz); }
         gl.useProgram(pic.p); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
         gl.bindBuffer(gl.ARRAY_BUFFER, qbuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 0, 0, 0, it.P.w, 0, 0, 1, 0, it.P.w, it.P.h, 0, 1, 1, 0, 0, 0, 0, 0, it.P.w, it.P.h, 0, 1, 1, 0, it.P.h, 0, 0, 1]), gl.DYNAMIC_DRAW);
         for (let i = 2; i < 6; i++) gl.disableVertexAttribArray(i);
@@ -1014,7 +1017,7 @@ void main(){ vec4 c=texture2D(u_tex, v_uv); if (c.a < 0.5) discard; gl_FragColor
         gl.drawArrays(gl.TRIANGLES, 0, 6); gl.enable(gl.CULL_FACE); stats.cards++;
       }
       for (const h of it.P.hands) {
-        const E = handScene(h, it.look, flip, it.anim ? it.anim.spread : null, it.kind === 'c') || handScene(h, it.look, flip, null, it.kind === 'c'), m = matrix(it.t, h.x, h.y, h.cm);
+        const E = handScene(h, it.look, flip, it.anim ? it.anim.spread : null, it.kind === 'c', it.kind === 'b') || handScene(h, it.look, flip, null, it.kind === 'c', it.kind === 'b'), m = matrix(it.t, h.x, h.y, h.cm);
         // the wrist as a joint: the forearm turned about it (anim: dev degrees to the thumb's side, flex degrees to the palm's)
         const wrot = wristTurn(E.sc.wrist, it.anim);
         // a picture drawn mirrored turns the faces' winding round (a left hand's own mirroring is already in its mesh)
