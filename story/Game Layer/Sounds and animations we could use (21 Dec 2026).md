@@ -17,12 +17,12 @@ So everything below is a candidate to **replace or layer under** a physical soun
 
 ## How recorded sounds would come in
 
-This is a plan, for the owner to rule on when he takes this up.
+This is the plan, as the owner ruled it on 21 Dec: no switch, everything saved on the device.
 
-- Each recorded sound goes behind the same key the synth uses, so `sfx('hit')` keeps working. A switch in Options, "Recorded sounds", turns them on and off; the Original preset keeps the synth.
+- Each recorded sound goes behind the same key the synth uses, so `sfx('hit')` keeps working. There is no switch: the recordings replace the synthesized physical sounds in every preset.
 - Several takes of each sound, picked with the presentation generator, never the game's stream, so the fight stays deterministic.
 - A shipped sound is cut to its useful part, mono, 32 kHz, Opus or MP3, about 5 to 15 KB. It is listed in ASSETS.md with its source and licence, and CREDITS.md changes.
-- Phone first: measure what it adds to the offline cache. If it's too much, sounds load the first time they are needed rather than at install.
+- Phone first: measure what it adds to the offline cache. Every sound is cached at install (the owner's ruling), so each file is kept small.
 - Combat by material (roadmap C11) is what we gain most from: what struck what decides the sound (blade, haft, fist or shield on flesh, mail, plate, bell-bronze, wood or stone).
 
 ## Where the downloaded files are
@@ -226,10 +226,26 @@ The game's people are drawn from a skeleton in `js/pixelfolk75.js`, and the walk
 
 Expected cost: nothing worth measuring at run time. The curves are a few numbers per joint, computed the same way as now; Phase 206 will measure it.
 
-## Owner's decisions for when this is taken up
+## Owner's decisions: ruled 21 Dec (`Rulings of 21 Dec 2026.md`)
 
-1. Recorded sounds behind a switch, with the synth kept as the Original preset? [PROPOSED]
-2. Load sounds when first needed (small offline cache), or cache them all at install (works offline from the start)?
-3. Which clips from the listening page: the page's "Copy my picks" gives the list.
-4. Whether to download the Sonniss GDC bundle and send the picks (it is the best source for bows, the flintlock and crowds).
-5. Start Phase 206, the walk from life, now?
+1. ~~Recorded sounds behind a switch?~~ **No switch**: "no sounds should sit behind options." The recordings replace the synthesized physical sounds; the lore sounds stay synthesized.
+2. ~~Load when needed, or cache at install?~~ **Saved on the device** with the rest of the game: "all sounds will be saved to the phone or whatever medium that is being used to play the game."
+3. ~~Which clips?~~ **Claude picks**; any can be swapped later.
+4. **The Sonniss GDC bundle:** the owner sent the torrent for 2026 part 9 (350 files, 8 GB). This workspace cannot reach BitTorrent, so he downloads it himself. The packs worth having (about 2 GB), by what they fill:
+   - **Combat:** 344 Audio *Historical Weapons Vol. 2* and David Dumais *Melee Weapons Pack 2* (bows, the flintlock, heavy weapons).
+   - **Locks and gates:** Epic Stock Media *HD Lock And Mechanism*.
+   - **People:** Sonic Bat *Bars & Restaurants Ambience* (the tavern chatter), Epic Stock Media *Crowds Walla*, Jake Fielding *British Walla and Crowd*, SoundBits *Vox Hominis* (effort voices).
+   - **Creatures:** SoundBits *Vox Bestiae* and Epic Stock Media *Humanoid Creatures Vol 4*.
+   - **Paper and cards:** 344 Audio *Antique Books*, Cinematic Sound Design *Paper Foley*, 344 Audio *Casino Cards* (for the hearth game).
+   - **Fire:** Ivo Vicic *Campfire FX*.
+   - **Weather:** 344 Audio *Extreme Winds*, InMotionAudio *Chimney Wind*, Jake Fielding *Interior Wind Rain and Storms*, Sonic Bat *Stormy Night*, The Noisery *City Rain*.
+   - **Metal and works:** The Noisery *Moaning Metal* and Victor Ermakov *Ship Repair Factory* (for Cinderhold).
+
+   Ivo Vicic's *Church Bells* is a reference only: the bells stay synthesized.
+5. ~~Start Phase 206?~~ **Done:** `Phase 206 - The walk from life (record).md`.
+
+**The owner's uploads (21 Dec):**
+- **VADI Prime Selection Vol. 2** samples: a dawn chorus, a windy autumn forest, a stone house's room tone, an old chair dragged (it fills "a chair scraping on boards"), and a coat dusted. The dry ice on metal has no use here.
+- **HorrorSound.org FREE Taster:** designed stingers, drones and hits. These suit the darker game more than this one; a few hits and the metal scrape could sit under a blow.
+
+The licences of both are to be checked before anything ships.

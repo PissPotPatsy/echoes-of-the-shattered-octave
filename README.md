@@ -69,7 +69,22 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: the Legionnaire seizes, the shield on your arm, and cuts with weight
+## New: the walk from life
+
+The people of the Reach walk as people do. Their walk was taken from four recorded walkers (the Carnegie Mellon motion-capture library) instead of sine waves: the heel lands on a nearly straight leg with the toe up, the knee gives as the weight comes on and straightens as the body passes over, and the back foot rolls off its toe. Every person, Legionnaire and painted figure drawn from a skeleton walks this way, each at their own stride.
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/p206-walk.gif" alt="A Carillon Legionnaire walking toward the viewer, twice: on the left the old even, bent-legged walk, on the right the new walk, heel first with a straight leading leg"></td>
+<td width="50%"><img src="screenshots/p206-walk-cycle.jpg" alt="Eight frames of an orchardman's walk from three-quarters: heel strike, the weight coming on, the passing leg, the push-off"></td>
+</tr>
+<tr>
+<td>A Legionnaire in the game: the old walk, then the new.</td>
+<td>One step of the walk, eight frames.</td>
+</tr>
+</table>
+
+## Also new: the Legionnaire seizes, the shield on your arm, and cuts with weight
 
 A Carillon Legionnaire that nobody has struck does what the books have it do: it raises its gauntlets and takes you by the arms. Struggle (swing, or step) to wrench free; held too long, its bell sounds and every foe near comes. Strike it and it fights with its halberd. In co-op it seizes your partner too. Your shield is now seen from behind, on its straps, your fist on its grip; your cuts start slow, cross the target at full speed and are braked, as real cuts are. The new fight (blows land at the strike, after a wind-up) is now the default.
 

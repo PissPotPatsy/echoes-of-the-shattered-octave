@@ -16,12 +16,15 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const out = { ids: PAINTFOLK.ids(), has: {}, per: {} };
     // (1 Dec 2026) a fingerprint of the four hand-rigged paintings: the model's every pixel, owner and thickness, and 96
     // pictures of each (four animations, three moments, eight sides). Taken before the painter was made cheaper.
+    // (Phase 206) the fingerprint guards the painter, not the pose: it is taken with the old sine walk (GFX.walk206 off)
+    const w206 = GFX.walk206; GFX.walk206 = false;
     { const bits = (a) => (a instanceof Float32Array ? new Uint32Array(a.buffer, a.byteOffset, a.length) : a);
       const h = (a, s) => { a = bits(a); let x = s >>> 0; for (let i = 0; i < a.length; i++) x = Math.imul(x ^ a[i], 16777619) >>> 0; return x; };
       out.pin = {};
       for (const id of ['kaelen', 'townsman', 'legionnaire', 'lyra']) { const M = PAINTFOLK.model(id); if (!M) continue; let s = 2166136261; s = h(M.data, s); s = h(M.owner, s); s = h(M.thick, s);
         for (const an of ['idle', 'walk', 'talk', 'attack']) for (const ph of [0.1, 0.45, 0.8]) for (let o = 0; o < 8; o++) { const f = PAINTFOLK.render(id, an, ph, o * Math.PI / 4); if (f) { s = h(f.data, s); s = Math.imul(s ^ f.w, 16777619) >>> 0; s = Math.imul(s ^ f.h, 16777619) >>> 0; } }
         out.pin[id] = s; } }
+    GFX.walk206 = w206;
     const same = (a, b) => a.w === b.w && a.h === b.h && a.data.every((v, i) => v === b.data[i]);
     for (const id of out.ids) {
       out.has[id] = PAINTFOLK.has(id); const src = Engine.sprites[id], o = {};
