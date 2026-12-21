@@ -32,6 +32,7 @@ Written 14 December at the owner's word ("set up another road map and start work
 
 *Stage 1, the tests to stand on*
 - [ ] `mast123` (the hound count), `sync19` (load timing), `kit12` (memory beside another browser), `critters195` (red on `main`), and the drover who is there on some page loads and not others. Each: its cause written down, ten green runs alone.
+- [ ] Red on `main` (found 21 Dec, Phase 205): `visual` (an unrobed player is not detected by the ordinary patrol), `howe79` (the Old Cantor's Staff is no longer the quietest long weapon), `deepwoods190` (the fine relief's cost gate), `opt12dec` (dress182: someone left unlooked at).
 
 *COMBAT (the largest track)*
 - [ ] **C2. What the game promises and never did.** Weak points; the drag's direction (thrust, slash, chop, cut up: `DIR_MODS` is never read); the parry perk's bonuses; morale, fleeing and surrender in a fight; composed Songs' cone and burst (the code compares the wrong field). Each either made true or struck from the text.
