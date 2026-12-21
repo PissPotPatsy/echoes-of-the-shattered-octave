@@ -34,7 +34,11 @@ for (const k of ['windSigns', 'leaves', 'bellSwing']) {
 const WINDBELLS = (() => {
   // (Phase 205) the falling leaves draw from their own little generator, never the game's Math.random: a picture that
   // took numbers from the game's stream moved every blow after it (found by test/motion10 once the new fight was the default)
-  const rnd = (() => { let s = 0x2545f491; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; }; })();
+  // (It starts again from the map's name whenever the leaves start again on a map, so a place's leaves always start the
+  // same way: test/opt12dec draws one arrival twice and compares every pixel.)
+  let rs = 0x2545f491;
+  const rnd = () => { rs ^= rs << 13; rs ^= rs >>> 17; rs ^= rs << 5; return (rs >>> 0) / 4294967296; };
+  const reseed = (id) => { let h = 2166136261; for (const ch of String(id || '')) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); rs = (h | 0) || 0x2545f491; };
   const TAU = Math.PI * 2;
   const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
   const smooth = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
@@ -266,7 +270,7 @@ const WINDBELLS = (() => {
     const ctx = Engine.ctx; if (!ctx) return false;
     const cam = Engine.cam, horizon = (VIEW_H >> 1) + (cam.pitch | 0) + (cam.bob | 0);
     const calm = reduced();
-    if (poolMap !== G.mapId) { poolMap = G.mapId; for (const p of pool) p.on = false; lastDir = null; }
+    if (poolMap !== G.mapId) { poolMap = G.mapId; reseed('leaves:' + G.mapId); for (const p of pool) p.on = false; lastDir = null; }
     let dd = lastDir == null ? 0 : cam.dir - lastDir; lastDir = cam.dir;
     if (dd > Math.PI) dd -= TAU; if (dd < -Math.PI) dd += TAU;
     const shift = -dd * 255;
@@ -418,7 +422,7 @@ const WINDBELLS = (() => {
         if (drawLeaves(dt)) {
           // keep anim.js's own list in step (presets and tests read it), exactly as it would rebuild it
           const st = PART_STYLE[G.mapId];
-          if (st && PARTICLES.mapId !== G.mapId) { PARTICLES.mapId = G.mapId; PARTICLES.list = []; for (let i = 0; i < st.n; i++) PARTICLES.list.push(partNew(st, true)); }
+          if (st && PARTICLES.mapId !== G.mapId) { PARTICLES.mapId = G.mapId; reseed('parts:' + G.mapId); PARTICLES.list = []; for (let i = 0; i < st.n; i++) PARTICLES.list.push(partNew(st, true)); }
           return;
         }
       } catch (err) { /* fall back to the original */ }

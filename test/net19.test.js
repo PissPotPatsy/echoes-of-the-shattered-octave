@@ -332,7 +332,7 @@ const until = (page, fn, arg, ms) => page.waitForFunction(fn, arg, { timeout: ms
       console.log('  versions:', JSON.stringify(ver));
       ok(ver.proto === 3 && ver.frame === 1, 'the co-op version is 3 (Phase 205: a foe\'s stagger, hold and provoked flags), the frame byte still 1');
       ok(ver.host.reply && ver.host.reply.why === 'version' && ver.host.refused.includes('version') && /different version/.test(ver.host.msgs), 'an old guest knocking at the host: turned away as another version, and the host is told so (' + JSON.stringify(ver.host) + ')');
-      ok(ver.guestHello === 2 && ver.guest && ver.guest.code === 'version', 'a guest turned away by a host of another version is told so (' + JSON.stringify(ver.guest) + ')');
+      ok(ver.guestHello === 3 && ver.guest && ver.guest.code === 'version', 'a guest turned away by a host of another version is told so (' + JSON.stringify(ver.guest) + ')');
       await C.page.close();
     }
 
