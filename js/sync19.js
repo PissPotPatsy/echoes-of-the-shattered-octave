@@ -1193,7 +1193,9 @@ const SYNC19 = (function () {
   function guestInput() {
     const k = G.keys, c = Engine.cam, play = G.state === 'play';
     let fwd = 0, str = 0, run = false;
-    if (play && !C.down) {
+    // (Phase 205) held by a Legionnaire (the host says so: js/seize205.js), the guest's traveller takes no step
+    const seized = typeof SEIZE205 === 'object' && SEIZE205 && SEIZE205.S && SEIZE205.S.remote;
+    if (play && !C.down && !seized) {
       fwd = G.touch.fy; str = G.touch.fx;
       if (k.w || k.arrowup) fwd += 1; if (k.s || k.arrowdown) fwd -= 1; if (k.d) str += 1; if (k.a) str -= 1;
       run = (G.opts.alwaysRun ? !k.shift : !!k.shift) || G.touch.run;
