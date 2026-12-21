@@ -312,16 +312,16 @@ const TRACE = () => {
       const before = await guest.evaluate(() => ({ x: Engine.cam.x, y: Engine.cam.y }));
       await guest.evaluate(() => { G.keys = { w: true }; }); await guest.waitForTimeout(500); await guest.evaluate(() => { G.keys = {}; });
       const after = await guest.evaluate(() => ({ x: Engine.cam.x, y: Engine.cam.y }));
-      await host.evaluate(() => { SEIZE205.G2.hold = 1.4; window.__frees0 = SEIZE205.S.st.frees; });   // most of the hold spent: a few struggles break it
+      await host.evaluate(() => { SEIZE205.G2.hold = 2.2; window.__st0 = SEIZE205.B.STRUGGLE; SEIZE205.B.STRUGGLE = 0.8; window.__frees0 = SEIZE205.S.st.frees; window.__alarms0 = SEIZE205.S.st.alarms; });   // (the pages' round trips are slow: each struggle counts for more here)   // most of the hold spent: a few struggles break it
       let n = 0; for (; n < 30; n++) { if (!(await host.evaluate(() => !!SEIZE205.G2.by))) break; await guest.evaluate(() => attack('slash right')); await guest.waitForTimeout(80); }
-      const h = await host.evaluate(() => ({ free: !SEIZE205.G2.by, stun: window.__leg.stun, frees: SEIZE205.S.st.frees - window.__frees0, struggles: SEIZE205.S.st.guestStruggles, guestHp: PARTNER19.S.pp.hp === PARTNER19.S.pp.hpMax }));
+      const h = await host.evaluate(() => ({ free: !SEIZE205.G2.by, stun: window.__leg.stun, frees: SEIZE205.S.st.frees - window.__frees0, alarms: SEIZE205.S.st.alarms - window.__alarms0, struggles: SEIZE205.S.st.guestStruggles, guestHp: PARTNER19.S.pp.hp === PARTNER19.S.pp.hpMax }));
       await until(guest, () => SEIZE205.S.remote === false);
       const gs = await guest.evaluate(() => { const e = G.ents.find((o) => o.kind === 'enemy' && o.type === 'legionnaire' && !o.dead && !o.hidden); return { stagger: !!(e && (e.stun > 0 || window.__s205stun)), hold: !!(e && e._p205hold) }; });
       console.log('  seize:', JSON.stringify({ n, h, gs, moved: Math.hypot(after.x - before.x, after.y - before.y) }));
       ok(Math.hypot(after.x - before.x, after.y - before.y) < 0.05 && h.guestHp, 'a Legionnaire takes the guest by the arms: no harm, and the guest cannot step');
       ok(h.free && h.frees === 1 && h.struggles >= 3 && !gs.hold, 'the guest\'s swings are struggles sent to the host, and break the hold (' + h.struggles + ')');
       ok(gs.stagger, 'the guest sees the Legionnaire reel (its stagger is sent)');
-      } finally { await host.evaluate(() => { const e = window.__leg; if (e) { e.dead = true; e.hidden = true; e.solid = false; } SEIZE205.B.HOLD = window.__hold0; }); }
+      } finally { await host.evaluate(() => { const e = window.__leg; if (e) { e.dead = true; e.hidden = true; e.solid = false; } SEIZE205.B.HOLD = window.__hold0; if (window.__st0) SEIZE205.B.STRUGGLE = window.__st0; }); }
     }
 
     // ================================================================ 4. the guest goes down; the host lifts them

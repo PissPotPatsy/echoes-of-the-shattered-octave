@@ -89,7 +89,38 @@ Making it the default exposed one real fault. `js/windbells.js`'s falling leaves
 - `test/pixelhands110`, `test/sculpted112`: taught the shield seen from behind.
 - **Taught the new default.** `strike200`'s staging turns the seize off (it has its own test). `gear201`, `motion10`'s parry sparks, `hud11`, `telegraphs`, `partner19`, `look10`, `height-combat`, `kit12`, `ambient199` and `cliffs96` keep the old fight in their setup. Each reads a blow the instant it is thrown and tests something else; the new fight's timing is `test/strike200`'s.
 - **`creature-life`** was red on `main` since Phase 203 (the Legionnaire's sprite fidget). The painted moves breathe in their own frames, so the sprite fidget is now checked with them off.
-- Suites run: see the end of this record.
+- **Also taught.** `howe79`, `law`, `parish`, `props14`, `rift100`, `rigging12`, `sidequests`, `deep16`'s neighbours `flume16` and `gear114d` keep the old fight for their instant checks too. `height-combat` and `partner19` use Legionnaires that have been attacked. `creature-life` checks the sprites' own life with the painted moves off, and compares its raw trace with the later wrappers off. `net19` pins protocol 3.
+- **Under water** the new fight's wind-up was at land speed (`deep16` found it): it now comes slow with the rest of the swing.
+- **The leaves' generator** (`js/windbells.js`) starts again from the map's name whenever the leaves do, so one place's leaves always start the same way (`opt12dec` compares two arrivals pixel for pixel).
+
+## The review (two reviewers, 20–21 Dec) and what was fixed
+
+The seize and co-op:
+- A guest held when the session ended stayed held in its own game: the hold now ends when the page is nobody's guest.
+- A burst of struggle actions freed the partner at once: struggles count at most 12 a second of the host's game time.
+- A held partner could still swing or sing by another road, which provoked and freed it: its swing and Song timers are held while it is held.
+- The partner leaving rescaled every Legionnaire's health, which read as an attack: provoked is now read as a share of health.
+- Being attacked was forgotten on a load: a Legionnaire first seen wounded counts as attacked.
+- The holder could walk off holding: it is rooted while it holds, and lets go if carried apart.
+- The protocol was not bumped for the new flags: co-op is now version 3, so an older page is turned away at the door.
+- A Song while held now counts as a struggle; a swing being wound up when you are seized is dropped.
+
+The shield, timing and arms:
+- The clearance pass now measures from one skeleton per pass, moves both hands by one shared shift, and counts only the chest's own width.
+- The haft turns toward the hands' line only when the hands are well apart, and the chop's far hand sits within reach.
+- The fist is posed before the shield's card, so nothing is left queued if it cannot be posed.
+- The full-speed part of the cut is 0.32 to 0.46, so the strike's rounding to a thirtieth stays inside it.
+- The old shield code (`drawOffArm`, `rimAlong`) is gone; the back picture's cache is cleared with the others.
+
+## Suites
+
+91 suites in all: the 35 that swing, the ones `tools/dev/suites-for.sh` names for this branch, and the fight's own. After the fixes above every one is green except four that are **red on `main` too** (each run there, 21 Dec):
+- `visual`: "same ordinary patrol detects unrobed player".
+- `howe79`: the Old Cantor's Staff is no longer the quietest long weapon (the keepers' gear of Phase 201 added quieter ones).
+- `deepwoods190`: the fine relief's cost gate (20 ms on main, 6 ms here; the budget is 6).
+- `opt12dec`: dress182, "nobody is left unlooked at" (4 steps of 3600).
+
+They go on Stage 1's list.
 
 ## Skills used
 
