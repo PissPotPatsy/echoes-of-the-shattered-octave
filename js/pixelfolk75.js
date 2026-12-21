@@ -431,9 +431,9 @@ const PIXELFOLK = (() => {
     if (c.weapon) {
       wp = P.wpn || c.weapon(P, null); const pole = P.wpnPole || [-0.75, -0.45, -0.5];
       if (wp.grip != null) {                                    // (Phase 203) M is the near hand; the far hand grips `grip` further along the haft
-        // (Phase 204) elbows out and a little forward, so an arm reaching across the body passes in front of it
-        P.armR = { to: wp.M, pole: wp.pole || [-0.8, 0.25, -0.55], len: wp.lenR };
-        if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, wp.grip)), pole: wp.poleL || [0.8, 0.3, -0.55] };
+        // (Phase 204, 205) elbows hang down and a little out and forward: an arm reaching across the body passes in front of it, and a hand at the chest is held from below, not akimbo
+        P.armR = { to: wp.M, pole: wp.pole || [-0.45, 0.3, -0.84], len: wp.lenR };
+        if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, wp.grip)), pole: wp.poleL || [0.45, 0.35, -0.82] };
       } else {
         P.armR = { to: add(wp.M, mul(wp.d, wp.both ? 18 : -6)), pole };
         if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, -14)), pole: [0.75, -0.3, -0.6] };
@@ -447,7 +447,7 @@ const PIXELFOLK = (() => {
       const ax = sub(J0.neck, J0.root), al = vlen(ax), an = norm(ax), sd = norm(sub(J0.shL, J0.shR));
       let fw = norm([sd[1] * an[2] - sd[2] * an[1], sd[2] * an[0] - sd[0] * an[2], sd[0] * an[1] - sd[1] * an[0]]);
       if (fw[1] < 0) fw = mul(fw, -1);
-      const FRONT = 17 * (B.s || 1), S0 = B.s || 1;
+      const FRONT = 24 * (B.s || 1), S0 = B.s || 1;   // the painted breastplate is about 15 deep at the front, an arm about 7 thick
       const fade = (v, a, b) => v <= a ? 1 : v >= b ? 0 : 1 - ease((v - a) / (b - a));   // 1 inside, easing to 0 outside: no jump at the edge
       // how far a point must come forward to clear the plate (0 well to the side, above or below the chest)
       P._push = (t) => {
@@ -462,12 +462,36 @@ const PIXELFOLK = (() => {
       // points back past him (a wind-up): that hand stays in front of him either way. Eased through sideways, never a jump.
       const dfw = wp.d[0] * fw[0] + wp.d[1] * fw[1] + wp.d[2] * fw[2];
       P._gs = dfw >= 0 ? 1 : dfw <= -0.45 ? -1 : 1 - 2 * ease(-dfw / 0.45);
+      if (wp.side != null && Number.isFinite(wp.side)) P._gs = Math.max(-1, Math.min(1, wp.side));   // (Phase 205) the pose says which way
     }
     const J0b = wp && wp.grip != null ? skeleton(B, P) : J0;
     // (Phase 203) the far hand goes on the haft where the near hand actually holds it (its reach may fall short of M)
     if (wp && wp.grip != null && wp.both > 0.02 && P.armL && P.armL.to) P.armL.to = add(J0b.handR, mul(wp.d, wp.grip * (P._gs == null ? 1 : P._gs)));
     resolveArm(P, J0, 'L'); resolveArm(P, J0, 'R');
     if (c.idleArms && (anim === 'idle' || anim === 'talk')) { const keep = anim === 'talk' ? P.armR : null; c.idleArms(P, J0); if (keep) { P.armR = keep; P.armL = { a: 0.05, b: 0.12, e: 0.35 }; } }
+    // (Phase 205) the owner, 20 Dec: "the sweep arms out front still clips through the body". Each forearm is kept CLEAR
+    // of the chest's core (waist to neck): the painted breastplate is about 13 deep and a forearm about 5. Where one comes
+    // closer, its hand is moved straight out from the core until it clears (the near hand takes the haft and the far hand
+    // with it, so the haft keeps its line). Three passes at most; grip poses only.
+    if (wp && wp.grip != null) {
+      const CLEAR = 18 * (B.s || 1);
+      const near = (p, a, b) => { const d = sub(b, a), l2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2] || 1, u = Math.max(0, Math.min(1, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1] + (p[2] - a[2]) * d[2]) / l2)); return add(a, mul(d, u)); };
+      for (let pass = 0; pass < 3; pass++) {
+        const Jc = skeleton(B, P); let moved = false;
+        for (const k of ['R', 'L']) {
+          const g = P['arm' + k]; if (!g || !g.to) continue;
+          let best = 1e9, bp = null, bc = null;
+          for (let i = 0; i <= 8; i++) { const t = i / 8, p = add(Jc['elbow' + k], mul(sub(Jc['hand' + k], Jc['elbow' + k]), t)), cpt = near(p, Jc.waist, Jc.neck), dd = vlen(sub(p, cpt)); if (dd < best) { best = dd; bp = p; bc = cpt; } }
+          if (best < CLEAR) {
+            let out = sub(bp, bc); if (vlen(out) < 1e-3) out = [0, 1, 0];
+            const sh = mul(norm(out), (CLEAR - best) * 1.15);
+            g.to = add(g.to, sh); moved = true;
+            if (k === 'R' && wp.both > 0.02 && P.armL && P.armL.to) P.armL.to = add(P.armL.to, sh);
+          }
+        }
+        if (!moved) break;
+      }
+    }
     const J = skeleton(B, P);
     // (Phase 203) where the far hand could not reach its place on the haft, the haft turns to pass through both hands
     if (wp && wp.grip != null && wp.both > 0.02) {
