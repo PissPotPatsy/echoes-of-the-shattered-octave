@@ -721,8 +721,8 @@ const BODY21 = (() => {
   // (References, 20 Dec 2026: the Szczecin kite shield's enarmes were mounted low, its weight above them (Dimicator); the
   // arm is bent at a right angle, the hand held in toward the middle of the body and the shield close (Dos Reis, "Shield
   // straps ... in the early 13th century"); a buckler is held in the fist by its centre grip, out toward the opponent.)
-  // So on a kite the grip is right of centre at mid-height and the forearm runs across the back, down to the left.
-  const BACK = { kite: { grip: [74, 84], ang: 1.0, fist: 0.2, loopAt: 46, loopLen: 38, gripLen: 36 },
+  // So on a kite the grip is at the middle and the forearm runs across the back, down to the left.
+  const BACK = { kite: { grip: [58, 78], ang: 1.0, fist: 0.2, loopAt: 38, loopLen: 38, gripLen: 36 },   // the owner, 20 Dec: the hand's strap toward the centre
                  buckler: { grip: [38, 38], ang: 0.6, fist: 0.36, loopAt: 0, loopLen: 0, gripLen: 44 } };
   const backCache = new Map(), rgbS = (c) => 'rgb(' + c.map((v) => Math.round(clamp(v, 0, 255))).join(',') + ')';
   function shieldBackArt(look) {
