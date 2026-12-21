@@ -67,8 +67,8 @@ The owner: "add the reference timing".
 - **The references.** A cut is mostly the blade turning about a pivot. First the body moves and the blade barely does. Then the blade speeds up over a short arc, crosses the target at full speed, and is braked to a stop. Explosive cuts take about 250 to 350 ms from first motion to landing (science-and-fiction.org, "Cutting mechanics"). As the hips turn, the shoulders and arm follow and drive the sword forward (Académie Duello).
 - **Your swing.** Of the swing's own clock:
   - the wind-up runs to 0.26, eased, slow off the mark;
-  - the cut speeds up at a constant rate to 0.33;
-  - it holds full speed to 0.44, and the blow lands at 0.40 (`js/strike200.js`);
+  - the cut speeds up at a constant rate to 0.32;
+  - it holds full speed to 0.46, and the blow lands at 0.40 (`js/strike200.js`);
   - it brakes to the end of the cut at 0.62;
   - the recovery runs to rest.
   The swing takes exactly as long as before. Ranged weapons keep the old timing. `animSwingWarp` is shared by every swing, the drag's rising cut included.
@@ -82,7 +82,7 @@ Making it the default exposed one real fault. `js/windbells.js`'s falling leaves
 
 ## Checks
 
-- `test/seize205.test.js` (new, 8): the seize, struggles, the alarm, the provoked fight, the parry, the switch, the same fight twice the same (no `Math.random` of its own), the co-op partner seized and freed, and the Options row.
+- `test/seize205.test.js` (new, 9): the seize, struggles, the alarm, the provoked fight, the parry, the switch, the same fight twice the same (no `Math.random` of its own), the co-op partner seized and freed (a burst of struggles counts once), the review's cases (a wounded one after a load, a Song held, carried apart, rooted), and the Options row.
 - `test/together19.test.js` (+3, two pages): a Legionnaire takes the guest by the arms and the guest cannot step; the guest's swings, sent as struggles, break the hold; the guest sees the Legionnaire reel.
 - `test/shieldback205.test.js` (new, 4): the back has the face's outline and none of its paint; in play the back, then the fist at the grip, then the loop; guard and rest.
 - `test/moves203.test.js`: the far hand's side; a fight test with a Legionnaire that has been attacked; a new step for the seize moves.
