@@ -175,11 +175,16 @@ const SHOTS = process.env.SHOTS || '';
         for (const e of list) G.ents.splice(G.ents.indexOf(e), 1);
         GFX.creatureLife = true; cam.x = 12.5; cam.y = 11.5; return tr.join('|');
       };
+      // (Phase 205) the raw trace is the foe step from before every later module's wrapper: the new fight (now the default)
+      // and the seize are later wrappers, so they are off for this comparison, and put back after it
+      const s200 = typeof STRIKE200 === 'object' ? STRIKE200.S.on : null, s205 = typeof SEIZE205 === 'object' ? SEIZE205.S.on : null;
+      if (s200 != null) STRIKE200.setOn(false); if (s205 != null) SEIZE205.setOn(false);
       trace(false, true); // warm-up: the first run of a map warms pathing's own caches, whatever this module does
       const tRaw = trace(false, true), tOn = trace(true, false), tOff = trace(false, false);
       const fd = (a, b) => { const x = a.split('|'), y = b.split('|'); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return i + ': ' + x[i] + ' / ' + y[i]; return -1; };
       check(tRaw === tOn && tRaw === tOff, fd(tRaw, tOn) + ' ## ' + fd(tRaw, tOff) + ' enemy positions/state/cooldowns/hp identical with and without the module');
       r.aiTraceLen = tRaw.length;
+      if (s200 != null) STRIKE200.setOn(s200); if (s205 != null) SEIZE205.setOn(s205);
       Math.random = (() => { let s = 99; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 
       // ---- 6. frame cost: median over many frames of a 12-enemy scene, isolated
