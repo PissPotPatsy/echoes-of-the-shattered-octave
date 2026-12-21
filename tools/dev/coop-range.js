@@ -1,3 +1,6 @@
+// node tools/dev/coop-range.js   env MAP=oakhaven RANGES=16,28,40 PREVIEW_URL PLAYWRIGHT_MODULE
+// Measures co-op cost (host ms per snapshot, bytes a second each way, frame times on both pages) with the interest radius
+// pinned to each of RANGES (B.RANGE and B.RANGE_MAX both set, so js/sync19.js interest() returns it). Phase 204.
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -92,12 +95,12 @@ async function newGame(page, who) {
   await guest.page.waitForFunction(() => SYNC19.isGuest() && SYNC19.stats().recon > 3, null, { timeout: 20000 });
   await guest.page.waitForTimeout(4000);
   for (const R of (process.env.RANGES || '16,28,40,56,80,120').split(',').map(Number)) {
-    await host.page.evaluate((R) => { SYNC19._internal.B.RANGE = R; SYNC19.resetStats(); window.__ft = []; let l = performance.now(); const f = () => { const t = performance.now(); __ft.push(t - l); l = t; if (__ft.length < 100000) requestAnimationFrame(f); }; requestAnimationFrame(f); }, R);
+    await host.page.evaluate((R) => { SYNC19._internal.B.RANGE = R; SYNC19._internal.B.RANGE_MAX = R; SYNC19.resetStats(); window.__ft = []; let l = performance.now(); const f = () => { const t = performance.now(); __ft.push(t - l); l = t; if (__ft.length < 100000) requestAnimationFrame(f); }; requestAnimationFrame(f); }, R);
     await guest.page.evaluate(() => { SYNC19.resetStats(); window.__ft = []; let l = performance.now(); const f = () => { const t = performance.now(); __ft.push(t - l); l = t; if (__ft.length < 100000) requestAnimationFrame(f); }; requestAnimationFrame(f); });
     // the guest walks about so its interest moves
     await guest.page.evaluate(() => { G.keys = { w: true }; setTimeout(() => { G.keys = { d: true }; }, 3000); setTimeout(() => { G.keys = { s: true }; }, 6000); });
     await host.page.waitForTimeout(9000);
-    const pick = (P) => P.evaluate(() => { const s = SYNC19.stats(); const ft = __ft.slice(10).sort((a, b) => a - b); const med = ft[ft.length >> 1], p95 = ft[Math.floor(ft.length * 0.95)]; const inR = (() => { const g = SYNC19.guestState ? SYNC19.guestState() : null; if (!g) return null; const R2 = SYNC19._internal.B.RANGE ** 2; return G.ents.filter((e) => (e.x - g.x) ** 2 + (e.y - g.y) ** 2 <= R2).length; })(); return { ms: s.msPerSec, perTick: s.msPerTick, peak: s.msPeak, outRate: s.outRate, inRate: s.inRate, snapAvg: s.snapAvg, frameMed: +med.toFixed(1), frameP95: +p95.toFixed(1), inRange: inR }; });
+    const pick = (P) => P.evaluate(() => { const s = SYNC19.stats(); const ft = __ft.slice(10).sort((a, b) => a - b); const med = ft[ft.length >> 1], p95 = ft[Math.floor(ft.length * 0.95)]; const inR = (() => { const g = SYNC19.guestState ? SYNC19.guestState() : null; if (!g) return null; const R2 = SYNC19._internal.interest(G.map) ** 2; return G.ents.filter((e) => (e.x - g.x) ** 2 + (e.y - g.y) ** 2 <= R2).length; })(); return { ms: s.msPerSec, perTick: s.msPerTick, peak: s.msPeak, outRate: s.outRate, inRate: s.inRate, snapAvg: s.snapAvg, frameMed: +med.toFixed(1), frameP95: +p95.toFixed(1), inRange: inR }; });
     const h = await pick(host.page), g = await pick(guest.page);
     console.log('RANGE', R, 'host', JSON.stringify(h), 'guest', JSON.stringify(g));
     await guest.page.evaluate(() => { G.keys = {}; });
