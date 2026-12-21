@@ -28,6 +28,10 @@ const SHOTS = process.env.SHOTS || '';
     const out = await page.evaluate(async (wantShots) => {
       const check = (ok, text) => { if (!ok) throw new Error(text); };
       const r = {}, shots = {};
+      // (Phase 205) this suite is the sprites' own life (stretch, skew, lift). A Legionnaire with its full painted moves
+      // (js/moves203.js, test/moves203) keeps its sprite square and moves in its frames, so here the painted moves are off
+      // (red on main since Phase 203, when they came on)
+      if (typeof GFX !== 'undefined') GFX.moves203 = false;
       for (const id in G.maps) for (const e of G.maps[id].entities) if (e.kind === 'enemy') e.hidden = true;
       loadMap('clearing', { x: 12.5, y: 11.5, dir: -Math.PI / 2 }); G.state = 'play'; G.fadeT = 0;
       Engine.setWeather({}); PARTICLES.list.length = 0;
@@ -56,11 +60,7 @@ const SHOTS = process.env.SHOTS || '';
       };
       const diff = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
       for (const [type, key] of [['hound', 'dsy'], ['weaverling', 'dsy'], ['proctor', 'dsk'], ['legionnaire', 'dsk'], ['quiet', 'dsx'], ['dirge', 'dsx']]) {
-        // (Phase 205) a Legionnaire with its full set of moves (js/moves203.js) breathes in its own painted frames and
-        // keeps its sprite square; the sprite fidget is checked with those moves off (red on main since Phase 203)
-        const m203 = typeof GFX !== 'undefined' ? GFX.moves203 : undefined; if (type === 'legionnaire' && m203 !== undefined) GFX.moves203 = false;
         const a = idleSeries(type, 10.5, 8.5), b = idleSeries(type, 14.5, 7.5);
-        if (type === 'legionnaire' && m203 !== undefined) GFX.moves203 = m203;
         check(CL.family(mk(type, 1, 1)) !== 'keep', type + ' has a fidget family');
         check(range(a[key]) > 0.02, type + ' idle fidget moves ' + key + ' over time (range ' + range(a[key]).toFixed(4) + ')');
         check(diff(a.sy, b.sy) + diff(a.sk, b.sk) + diff(a.sx, b.sx) > 0.02, 'two ' + type + 's are not in unison');

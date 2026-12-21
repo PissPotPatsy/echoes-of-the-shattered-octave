@@ -43,7 +43,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       G.ents.splice(G.ents.indexOf(foe), 1);
       loadMap('belfry', { x: 3.5, y: 7.5, dir: 0 }); G.state = 'play';
       const foe2 = hydrate({ kind: 'enemy', type: 'legionnaire', x: 4.3, y: 7.5 }); G.ents.push(foe2);
-      foe2.state = 'chase'; foe2.alertT = 8; foe2.cool = 0;
+      foe2.state = 'chase'; foe2.alertT = 8; foe2.cool = 0; foe2.p205prov = true;   // (Phase 205) attacked already, so it strikes (unprovoked it would seize: test/seize205)
       G.player.hp = G.player.hpMax; Math.random = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
       for (let i = 0; i < 200; i++) enemyUpdate(foe2, 0.05);
       check(G.player.hp < G.player.hpMax, 'a foe on your own level still hits you');
