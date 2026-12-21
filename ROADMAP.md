@@ -43,8 +43,8 @@ Written 14 December at the owner's word ("set up another road map and start work
 - [ ] **C7. Songs and the Narrow in a fight.** The books: no Song harms anything; it calls, lets down, lures and warns. Options for the owner, marked [PROPOSED].
 - [ ] **C8. Six callings, six fighters,** from the lore brief (Kaelen breaks and drinks; Lyra never strikes first; Vane's two pistols and the Laugh; Sable's names; the Flambeaux's fire-staves; the Quarry-Hand has no fight in the books, so his is built from the works).
 - [ ] **C9. Foes fight as the books have them** (hounds go to the loudest sound and do not bite; ~~Legionnaires seize and never run~~ done in P205; the Wearer circles and talks).
-- [ ] **C10. Motion:** real animation for foes and for the first-person hands, each with its Reduce motion form.
-- [ ] **C11. The look and the sound of a blow** by material; Songs as rings in their note's colour.
+- [ ] **C10. Motion:** real animation for foes and for the first-person hands, each with its Reduce motion form. Sources gathered 21 Dec (Quaternius CC0 library, CMU takes, MoCap Online sword pack); next, Phase 206 "the walk from life" [PROPOSED]. See `story/Game Layer/Sounds and animations we could use (21 Dec 2026).md`.
+- [ ] **C11. The look and the sound of a blow** by material; Songs as rings in their note's colour. The list of every sound we could use, with 158 CC0 packs fetched and what is still to get: `story/Game Layer/Sounds and animations we could use (21 Dec 2026).md` (21 Dec).
 - [ ] **C12. The harness and the numbers:** seeded fights across calling, weapon and foe; targets stated, then tuned. Phase 200 lets a careful player take fewer blows; the numbers will say by how much.
 - [~] **C13. Roll out and remove the switch** (the owner's gate). Rolled out 20 Dec (P205): New is the default. Left: remove "As before", and teach the suites that keep the old fight (listed in the Phase 205 record) the new timing.
 
@@ -58,6 +58,7 @@ Written 14 December at the owner's word ("set up another road map and start work
 3. ~~Co-op's 28-tile window~~: measured and decided 20 Dec (Phase 204).
 4. How far the fight follows the books where the game and the books part (C7 to C9).
 5. Co-op in the extras: not for now (13 Dec).
+6. Recorded sounds (21 Dec list): behind a switch with the synth as Original? Loaded when needed or cached at install? Which clips from the listening page? Whether to fetch the Sonniss GDC bundle? Start Phase 206, the walk from life?
 
 ---
 
