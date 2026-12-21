@@ -560,7 +560,7 @@ function renderCrafting(mode) {
   if (repBtn) repBtn.onclick = () => {
     if (p.gold < repairCost) return;
     p.gold -= repairCost; p.weapCond[wKey] = 100;
-    Audio_.sfx.hit(); gainSkill('Glasswork', 1);
+    Audio_.sfx.hit({ metal: true }, { blunt: true }); gainSkill('Glasswork', 1);   // (Phase 207) the smith's hammer on the blade
     msg(`You temper and hone the ${W.name} back to 100%.`, 'good', 2500);
     renderCrafting(mode);
   };

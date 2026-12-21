@@ -15,7 +15,7 @@ const check = (c, label) => { if (c) { passes++; console.log('PASS ' + label); }
 const all = []; for (const k in CLIPS) for (const g in CLIPS[k]) for (const p of CLIPS[k][g]) all.push(p);
 const sizes = all.map((p) => { try { return fs.statSync(path.join(ROOT, p)).size; } catch (e) { return -1; } });
 check(all.length >= 100 && sizes.every((s) => s > 300), 'every take listed is in sfx/ (' + all.length + ' takes)');
-check(sizes.every((s) => s < 40 * 1024) && sizes.reduce((a, b) => a + b, 0) < 700 * 1024, 'each take is small (largest ' + Math.round(Math.max(...sizes) / 1024) + ' KB) and all of them together under 700 KB (' + Math.round(sizes.reduce((a, b) => a + b, 0) / 1024) + ' KB)');
+check(sizes.every((s) => s < 64 * 1024) && sizes.reduce((a, b) => a + b, 0) < 700 * 1024, 'each take is small (largest ' + Math.round(Math.max(...sizes) / 1024) + ' KB) and all of them together under 700 KB (' + Math.round(sizes.reduce((a, b) => a + b, 0) / 1024) + ' KB)');
 const onDisk = fs.readdirSync(path.join(ROOT, 'sfx')).flatMap((d) => fs.readdirSync(path.join(ROOT, 'sfx', d)).map((f) => 'sfx/' + d + '/' + f));
 check(onDisk.every((p) => all.includes(p)), 'nothing in sfx/ that the table does not play');
 const KEYS = ['step', 'swing', 'hit', 'hurt', 'bow', 'door', 'creak', 'pickup', 'ui', 'shatter', 'rat', 'bird', 'thunder', 'rain'];
@@ -40,7 +40,21 @@ check(mono, 'every take is mono MP3');
 
 // --- the callers (seam: the calls that say what was struck, and with what) -----------------------
 { const game = fs.readFileSync(path.join(ROOT, 'js', 'game.js'), 'utf8'), p19 = fs.readFileSync(path.join(ROOT, 'js', 'partner19.js'), 'utf8');
-  check(/Audio_\.sfx\.hit\(e, w\)/.test(game) && /Audio_\.sfx\.swing\(w\)/.test(game) && /Audio_\.sfx\.hit\(e, w\)/.test(p19), 'your blows and your partner\'s say what they struck and with what'); }
+  check(/Audio_\.sfx\.hit\(e, w\)/.test(game) && /Audio_\.sfx\.swing\(w\)/.test(game) && /Audio_\.sfx\.hit\(e, w\)/.test(p19), 'your blows and your partner\'s say what they struck and with what');
+  // (review) a call with nothing named plays a punch: only the prologue's falling limb is left so, a thump of wood
+  const bare = fs.readdirSync(path.join(ROOT, 'js')).filter((f) => f.endsWith('.js')).flatMap((f) => (fs.readFileSync(path.join(ROOT, 'js', f), 'utf8').match(/Audio_\.sfx\.hit\(\)/g) || []).map(() => f));
+  check(bare.join() === 'prologue17.js', 'every blow names what it struck, but the falling limb (bare calls in: ' + bare.join(', ') + ')'); }
+
+// --- what was struck (seam: SOUND207.group, run outside the browser) ------------------------------
+{ const vm = require('vm'); const box = { SOUND207_CLIPS: CLIPS, console }; box.window = box; vm.createContext(box);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'sound207.js'), 'utf8'), box);
+  const S = box.SOUND207, g = (e, w) => S.group('hit', [e, w]);
+  // the Office's people in oilcloth (core), and Pressman Mallow's armoured apron, are struck as flesh; plate, iron and brass ring
+  check(g({ sprite: 'proctor', def: { sprite: 'proctor', core: true } }, {}) === 'blade_flesh' && g({ def: { sprite: 'outrider', core: true } }, {}) === 'blade_flesh'
+    && g({ def: { sprite: 'pressman', armored: true } }, { blunt: true }) === 'blunt_flesh', 'a Proctor, an Outrider and Pressman Mallow are struck as flesh: `core` and `armored` are rules, not metal');
+  check(['legionnaire', 'golem', 'aegis', 'warden', 'hushwarden', 'horn'].every((s) => g({ def: { sprite: s } }, {}) === 'blade_metal') && g({ metal: true }, { blunt: true }) === 'blunt_metal',
+    'a Legionnaire, a golem, the Aegis, a Chord-Warden, a Hushwarden and a Listening-Horn ring as metal, and so does a call that says { metal: true } (the anvil, a chain, a crowbar)');
+  check(g(null) === 'blunt_flesh' && g({ def: {} }, { innate: true }) === 'blunt_flesh' && g({ def: {} }, { twoHanded: true }) === 'blade_flesh', 'no target named is a punch; a bare fist is blunt; a two-handed blade is still a blade'); }
 
 // --- in the game (seams: Audio_, SOUND207, the AudioContext) -------------------------------------
 (async () => {

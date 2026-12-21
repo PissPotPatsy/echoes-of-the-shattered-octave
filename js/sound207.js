@@ -12,6 +12,9 @@
 //  listed in js/sound207-clips.js. They are in the offline cache's core set (tools/pwa/precache.js), so they are on
 //  the device from the install, as the owner ruled.
 //
+//  The weather's bed (js/spatial-audio.js) keeps its own synthesized rain and the rumble after a flash, and skips a single
+//  rain or thunder call while it plays: the recorded rain and thunder are heard where the weather's sound is quiet.
+//
 //  The lore sounds stay synthesized (the sound audit of 5 Dec 2026, Phase 138): the bells, the Songs, the Cacophony,
 //  the Quiets, the Murmur, glass, the Glass-Shot, the Steam Golem's voice and every foe's cry (Audio_.sfx.enemy).
 //
@@ -31,10 +34,10 @@ const SOUND207 = (() => {
   // the sound audit of 5 Dec 2026 levelled. Measured by tools/sound207/levels.js through the game's own master (the
   // loudest 100 ms, synth against recording, two runs agreeing within half a decibel; the figures are in the record).
   const GAIN = {
-    'step|stone': 0.14, 'step|grass': 0.09, 'step|wood': 0.17, 'step|water': 0.16, 'swing|light': 0.24, 'swing|heavy': 0.20,
-    'hit|blade_metal': 0.58, 'hit|blunt_metal': 0.53, 'hit|blade_flesh': 0.26, 'hit|blunt_flesh': 0.24, 'hurt|body': 0.33,
-    'bow|crossbow': 0.53, 'door|open': 0.36, 'creak|wood': 0.21, 'pickup|pack': 0.54, 'ui|click': 0.50, 'shatter|glass': 0.81,
-    'rat|squeak': 0.04, 'bird|chirp': 0.16, 'thunder|clap': 0.07, 'rain|gust': 2.35,
+    'step|stone': 0.15, 'step|grass': 0.10, 'step|wood': 0.22, 'step|water': 0.20, 'swing|light': 0.28, 'swing|heavy': 0.17,
+    'hit|blade_metal': 0.55, 'hit|blunt_metal': 0.54, 'hit|blade_flesh': 0.24, 'hit|blunt_flesh': 0.25, 'hurt|body': 0.34,
+    'bow|crossbow': 0.53, 'door|open': 0.38, 'creak|wood': 0.21, 'pickup|pack': 0.54, 'ui|click': 0.45, 'shatter|glass': 0.84,
+    'rat|squeak': 0.045, 'bird|chirp': 0.16, 'thunder|clap': 0.07, 'rain|gust': 3.4,
   };
   // how far a take's pitch may wander either way (a fraction), so ten swings are not one swing ten times
   const WANDER = { step: 0.05, swing: 0.06, hit: 0.05, hurt: 0.04, bow: 0.03, door: 0.04, creak: 0.05, pickup: 0.04, ui: 0, shatter: 0.04, rat: 0.06, bird: 0.06, thunder: 0.03, rain: 0.02 };
@@ -44,14 +47,18 @@ const SOUND207 = (() => {
   const rnd = () => { seed ^= seed << 13; seed >>>= 0; seed ^= seed >>> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; };
 
   const bufs = new Map();               // path -> AudioBuffer
-  const last = {};                      // key|group -> the index played last (never twice running)
+  const last = {};                      // key|group -> the take played last (never twice running)
   const S = { loading: false, loaded: 0, failed: 0, played: 0, synth: 0, total: 0 };
   const paths = [];
   for (const k in CLIPS) for (const g in CLIPS[k]) for (const p of CLIPS[k][g]) paths.push(p);
   S.total = paths.length;
 
   // which take group a call asks for
-  const metal = (e) => { const d = e && (e.def || e); return !!(d && (d.armored || d.core)); };
+  // what rings as metal when struck: the plate, iron and brass of the world, by sprite (`armored` is a game rule, worn by
+  // Pressman Mallow's apron as by a golem's iron, and `core` names the Office's people, most of them in oilcloth); a
+  // caller may also say so outright with { metal: true } (the smith's anvil, a chain, a crowbar)
+  const METAL = new Set(['legionnaire', 'golem', 'aegis', 'warden', 'hushwarden', 'horn']);
+  const metal = (e) => { const d = e && (e.def || e); return !!(d && (d.metal || METAL.has(d.sprite) || (e.def && METAL.has(e.sprite)))); };
   const heavy = (w) => !!(w && (w.twoHanded || w.blunt || (w.speed || 0) >= 0.6));
   const blunt = (w) => !!(w && (w.blunt || w.innate));
   function group(key, a) {
@@ -74,9 +81,12 @@ const SOUND207 = (() => {
     } catch (e) { return b; }
   }
   function decode(ctx, ab) { return new Promise((res, rej) => { try { const p = ctx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); } catch (e) { rej(e); } }); }
+  let lastTry = -1e9;
   async function load(ctx) {
-    if (S.loading || !ctx) return; S.loading = true;
-    const next = paths.slice();
+    // once at a time; after a failed take (no network before the offline cache was filled), again 15 s later
+    const now = Date.now(); if (S.loading || !ctx || now - lastTry < 15000) return; S.loading = true; lastTry = now;
+    const next = paths.filter((p) => !bufs.has(p)); S.failed = 0;
+    if (!next.length) return;
     const worker = async () => {
       while (next.length) {
         const p = next.shift();
@@ -85,6 +95,7 @@ const SOUND207 = (() => {
       }
     };
     await Promise.all([worker(), worker(), worker(), worker()]);
+    if (S.failed) S.loading = false;
   }
 
   function ready(key) { const g = CLIPS[key]; if (!g) return false; return Object.values(g).every((list) => list.some((p) => bufs.has(p))); }
@@ -96,8 +107,8 @@ const SOUND207 = (() => {
     if (!list || !list.length) return false;
     const have = list.filter((p) => bufs.has(p)); if (!have.length) { S.synth++; return false; }
     let i = Math.floor(rnd() * have.length); const id = key + '|' + grp;
-    if (have.length > 1 && i === last[id]) i = (i + 1 + Math.floor(rnd() * (have.length - 1))) % have.length;
-    last[id] = i;
+    if (have.length > 1 && have[i] === last[id]) i = (i + 1 + Math.floor(rnd() * (have.length - 1))) % have.length;
+    last[id] = have[i];
     const src = ctx.createBufferSource(); src.buffer = bufs.get(have[i]);
     const w = WANDER[key] || 0; if (w) src.playbackRate.value = 1 + (rnd() * 2 - 1) * w;
     const g = ctx.createGain(); g.gain.value = (GAIN[key + '|' + grp] || 1) * (1 + (rnd() * 2 - 1) * 0.08);
@@ -114,6 +125,6 @@ const SOUND207 = (() => {
     try { if (Audio_.ctx) load(Audio_.ctx); } catch (e) { /* not yet */ }
   }
 
-  return { CLIPS, GAIN, WANDER, group, ready, play, load, stats: () => Object.assign({}, S, { decoded: bufs.size }), reseed: (n) => { seed = (n >>> 0) || 1; } };
+  return { CLIPS, GAIN, WANDER, group, metal, ready, play, load, stats: () => Object.assign({}, S, { decoded: bufs.size }), reseed: (n) => { seed = (n >>> 0) || 1; } };
 })();
 if (typeof window !== 'undefined') window.SOUND207 = SOUND207;

@@ -19,6 +19,9 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const out = {};
     Audio_.init(); if (Audio_.resume) Audio_.resume();
     const ctx = Audio_.ctx, node = Audio_.hushNode;
+    // (Phase 207) the physical sounds are recordings once decoded: wait for them, so every check below measures the
+    // same thing each run (the recordings, not the synth that stands in until then), and reseed their own variation
+    if (typeof SOUND207 !== 'undefined') { for (let i = 0; i < 300 && SOUND207.stats().loaded + SOUND207.stats().failed < SOUND207.stats().total; i++) await new Promise((res) => setTimeout(res, 100)); SOUND207.reseed(1); }
     out.hush = !!node && node !== Audio_.master;
     // record secs of what is sent out while fn plays; returns [rms dB, peak dB, samples]
     async function rec(fn, secs) {
@@ -45,7 +48,8 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const names = ['step', 'enemy', 'bird', 'rat', 'rain', 'thunder', 'swing', 'hit', 'glasshit', 'bow', 'shot', 'hound', 'bell', 'bellDie', 'golem', 'hurt', 'door', 'creak', 'shatter', 'pickup', 'ui', 'song', 'fifth', 'murmur', 'press', 'quiet', 'crack', 'voice'];
     out.missing = names.filter((n) => typeof Audio_.sfx[n] !== 'function');
     out.threw = []; for (const n of names) { try { if (n === 'enemy') Audio_.sfx.enemy({ cacophony: true }, 'death'); else if (n === 'song') Audio_.sfx.song(528, 0.6); else Audio_.sfx[n](); } catch (e) { out.threw.push(n + ': ' + e.message); } }
-    await new Promise((res) => setTimeout(res, 3200));
+    // wait for every one of them to die away: the recorded thunder (Phase 207, sfx/thunder) rolls for 8 s
+    await new Promise((res) => setTimeout(res, 8400));
     // 3. the bell is a bell: its hum (half the prime) and its minor third (1.19 x) both sound, not only octaves
     const bell = await rec(() => Audio_.sfx.bell(), 0.6);
     out.bellHum = at(bell.x, 220) / Math.max(1e-9, at(bell.x, 440)); out.bellThird = at(bell.x, 440 * 1.19) / Math.max(1e-9, at(bell.x, 440));

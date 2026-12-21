@@ -11,6 +11,7 @@
 # story/Game Layer/Phase 207). The raw sources are not in the repository; this file names each one.
 import os, sys, json, subprocess, glob, hashlib
 import numpy as np
+from scipy.signal import butter, sosfilt
 sys.path.insert(0, os.path.dirname(__file__))
 from audio import load, segments, loud, SR
 
@@ -24,15 +25,20 @@ K = 'oga/x/RPGsounds_Kenney/OGG'
 #   takes 0: the whole file is one take (its silent ends trimmed)
 SPEC = {
   'step': {
-    'stone': [(f'{X}/steps/fantozzis-footsteps-grasssand-stone/**/Fantozzi-Stone*.flac', 0, 0.4), (f'{X}/steps/different-steps-on-wood-stone-leaves-gravel-and-mud/stone01.ogg', 0, 0.35)],
-    'grass': [(f'{X}/steps/different-steps-on-wood-stone-leaves-gravel-and-mud/leaves0*.ogg', 0, 0.45), (f'{X}/steps/different-steps-on-wood-stone-leaves-gravel-and-mud/mud02.ogg', 0, 0.3),
+    # (review, 21 Dec) TinyWorlds' stone01 dropped: dull and low beside Fantozzi's stone; mud02 is mud, not grass
+    'stone': [(f'{X}/steps/fantozzis-footsteps-grasssand-stone/**/Fantozzi-Stone*.flac', 0, 0.4)],
+    'grass': [(f'{X}/steps/different-steps-on-wood-stone-leaves-gravel-and-mud/leaves0*.ogg', 0, 0.45),
               (f'{X}/steps/fantozzis-footsteps-grasssand-stone/**/Fantozzi-Sand[LR]1.flac', 0, 0.4)],
     'wood':  [(f'{X}/steps/different-steps-on-wood-stone-leaves-gravel-and-mud/wood0*.ogg', 0, 0.3)],
-    'water': [(f'{X}/steps/water-splash-and-sand-footsteps/splash*_0.wav', 1, 0.6)],
+    # a foot in shallow water: rubberduck's short splashes, cut to a step's length (Peludo's were whole splashes)
+    'water': [(f'{X}/world/40-cc0-water-splash-slime-sfx/splash_{n}.ogg', 0, 0.35) for n in ('03', '06', '12', '14', '15')],
   },
   'swing': {
-    'light': [(f'{X}/combat/medieval-sound-effects-weapon-textures/{n} Swing.wav', 4, 0.35) for n in ('Dagger', 'Katana', 'Seax')],
-    'heavy': [(f'{X}/combat/medieval-sound-effects-weapon-textures/Axe Swing.wav', 4, 0.45), (f'{X}/combat/medieval-sound-effects-weapon-textures/Spear Swing.wav', 3, 0.5)],
+    # (review, 21 Dec) the medieval packs' swings are 92-99 % rumble below 80 Hz: a phone plays almost nothing of them.
+    # A light blade: artisticdude's swishes and qubodup's brightest bamboo swooshes; a heavy one: qubodup's longer, lower.
+    'light': [(f'{X}/combat/swishes-sound-pack/swishes/swish-{n}.wav', 0, 0.3) for n in range(1, 10)]
+             + [(f'{X}/combat/swish-bamboo-stick-weapon-swhoshes/swosh-{n}.flac', 0, 0.4) for n in ('15', '20', '22')],
+    'heavy': [(f'{X}/combat/swish-bamboo-stick-weapon-swhoshes/swosh-{n}.flac', 0, 0.6) for n in ('24', '26', '29', '30', '33', '34', '38', '40')],
   },
   'hit': {
     # blade on armour (a Legionnaire's plate, a golem's iron): steel on steel
@@ -41,7 +47,8 @@ SPEC = {
     'blunt_metal': [(f'{X}/combat/medieval-sound-effects-weapon-impacts/Mace {n} Blade.wav', 2, 0.45) for n in ('Dagger', 'Katana', 'Norse Sword', 'Sabre', 'Seax')]
                    + [(f'{X}/combat/impact/**/qubodupImpactMetal.flac', 0, 0.4)],
     # blade, bolt or shot into a body
-    'blade_flesh': [(f'{X}/combat/8-wet-squish-slurp-impacts/**/impactsplat0*.flac', 1, 0.45), (f'{X}/combat/impact/**/qubodupImpactMeat0*.flac', 0, 0.45)],
+    # (impactsplat05 left out: near the same take as 04)
+    'blade_flesh': [(f'{X}/combat/8-wet-squish-slurp-impacts/**/impactsplat0[1-46-8]*.flac', 1, 0.55), (f'{X}/combat/impact/**/qubodupImpactMeat0*.flac', 0, 0.45)],
     # fist, haft or mace on a body
     'blunt_flesh': [(f'{X}/combat/punch/**/qubodupPunch0*.flac', 0, 0.4), (f'{X}/combat/37-hitspunches/**/hit0[1-9].mp3.flac', 1, 0.45)],
   },
@@ -54,7 +61,8 @@ SPEC = {
   'shatter': {'glass': [(f'{X}/combat/75-cc0-breaking-falling-hit-sfx/**/bfh1_glass_breaking_0[1-6].ogg', 0, 1.2)]},
   'rat':     {'squeak': [(f'{X}/creatures/squeaky-rat/**/qubodupSqueakyRat*.flac', 0, 0.6)]},
   'bird':    {'chirp': [(f'{X}/world/bird-chirping-sounds/birdchirping071414.wav', 6, 0.6), (f'{X}/world/ambient-bird-sounds/birds-isaiah658_0.ogg', 4, 0.7)]},
-  'thunder': {'clap': [(f'{X}/world/rain-long-thunder/rain-thunder.ogg', 'window:4.5', 4.5)]},
+  # the clap and the roll after it, to its fall (from just before the loudest moment, 8 s on)
+  'thunder': {'clap': [(f'{X}/world/rain-long-thunder/rain-thunder.ogg', 'from-peak:8', 8)]},
   'rain':    {'gust': [(f'{X}/world/rain-loopable/1.ogg', 'window:1.6', 1.6), (f'{X}/world/rain-loopable/3.ogg', 'window:1.6', 1.6)]},
 }
 # each key's loudness, the body's RMS in dBFS (the takes of one key are levelled alike; js/sound207.js sets the
@@ -62,8 +70,23 @@ SPEC = {
 LEVEL = {'step': -24, 'swing': -22, 'hit': -18, 'hurt': -19, 'bow': -20, 'door': -22, 'creak': -24, 'pickup': -24,
          'ui': -26, 'shatter': -21, 'rat': -24, 'bird': -26, 'thunder': -17, 'rain': -26}
 
-def takes_of(path, n, maxs):
-    x = load(path)
+# every take is high-passed before it is cut, so the level is set on what a phone's speaker can play, not on rumble
+HIGHPASS = {'thunder': 35, 'rain': 60}          # the rest: 90 Hz
+# fade in, fade out (seconds); the rest: 2 ms in, and out over the last 80 ms or a third of the take
+FADE = {'thunder': (0.04, 3.5), 'rain': (0.25, 0.3)}
+# a take shorter than this is not a sound of its kind (two of the bird recording's six 'chirps' were 70-90 ms knocks)
+MIN_LEN = {'bird': 0.15}
+
+def highpass(x, hz):
+    return sosfilt(butter(2, hz, 'highpass', fs=SR, output='sos'), x).astype(np.float32)
+
+def takes_of(path, n, maxs, key=''):
+    x = highpass(load(path), HIGHPASS.get(key, 90))
+    if isinstance(n, str) and n.startswith('from-peak:'):
+        w = int(float(n.split(':')[1]) * SR); hop = SR // 20
+        e = np.convolve(x ** 2, np.ones(hop) / hop, mode='same')
+        s = max(0, int(np.argmax(e)) - SR // 4)
+        return [x[s:s + w]]
     if isinstance(n, str) and n.startswith('window:'):
         w = int(float(n.split(':')[1]) * SR); hop = SR // 20
         if len(x) <= w: return [x]
@@ -77,9 +100,10 @@ def takes_of(path, n, maxs):
         return [x[s:min(t, s + int(maxs * SR))]]
     return [x[s:min(t, s + int(maxs * SR))] for s, t in segments(x, max_len=maxs)[:n]]
 
-def finish(y, level):
+def finish(y, level, key=''):
     y = y - y.mean()
-    fi, fo = int(0.002 * SR), min(int(0.03 * SR), len(y) // 3)
+    fin, fout = FADE.get(key, (0.002, 0.08))
+    fi, fo = max(1, min(int(fin * SR), len(y) // 3)), max(1, min(int(fout * SR), len(y) // 3))
     y[:fi] *= np.linspace(0, 1, fi); y[-fo:] *= np.linspace(1, 0, fo)
     rms, pk = loud(y)
     g = 10 ** ((level - rms) / 20)
@@ -103,9 +127,9 @@ def main():
                 hits = sorted(p for p in glob.glob(os.path.join(REFS, pat), recursive=True) if not os.path.basename(p).startswith('._'))
                 if not hits: sys.exit('no source for ' + key + '/' + grp + ': ' + pat)
                 for src in hits:
-                    for y in takes_of(src, n, maxs):
-                        if len(y) < int(0.012 * SR): continue
-                        y = finish(y.copy(), LEVEL[key])
+                    for y in takes_of(src, n, maxs, key):
+                        if len(y) < int(MIN_LEN.get(key, 0.012) * SR): continue
+                        y = finish(y.copy(), LEVEL[key], key)
                         name = f'{grp}-{len(files) + 1:02d}.mp3'
                         rel = f'sfx/{key}/{name}'
                         encode(y, os.path.join(ROOT, rel))

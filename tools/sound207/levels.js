@@ -27,7 +27,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/no
       return Math.sqrt(best);
     };
     const KEYS = { step: [['stone'], ['grass'], ['wood'], ['water']], swing: [[{ speed: 0.42 }], [{ twoHanded: true }]],
-      hit: [[{ def: { armored: true } }, { type: 'iron' }], [{ def: { armored: true } }, { blunt: true }], [{ def: {} }, { type: 'iron' }], [{ def: {} }, { blunt: true }]],
+      hit: [[{ def: { sprite: 'legionnaire' } }, { type: 'iron' }], [{ def: { sprite: 'legionnaire' } }, { blunt: true }], [{ def: {} }, { type: 'iron' }], [{ def: {} }, { blunt: true }]],
       hurt: [[]], bow: [[]], door: [[]], creak: [[]], pickup: [[]], ui: [[]], shatter: [[]], rat: [[]], bird: [[]], thunder: [[]], rain: [[]] };
     const out = [];
     for (const k in KEYS) for (const args of KEYS[k]) {

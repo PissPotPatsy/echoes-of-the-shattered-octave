@@ -9,15 +9,13 @@ const SOUND207_CLIPS = {
    "sfx/step/stone-03.mp3",
    "sfx/step/stone-04.mp3",
    "sfx/step/stone-05.mp3",
-   "sfx/step/stone-06.mp3",
-   "sfx/step/stone-07.mp3"
+   "sfx/step/stone-06.mp3"
   ],
   "grass": [
    "sfx/step/grass-01.mp3",
    "sfx/step/grass-02.mp3",
    "sfx/step/grass-03.mp3",
-   "sfx/step/grass-04.mp3",
-   "sfx/step/grass-05.mp3"
+   "sfx/step/grass-04.mp3"
   ],
   "wood": [
    "sfx/step/wood-01.mp3",
@@ -26,7 +24,10 @@ const SOUND207_CLIPS = {
   ],
   "water": [
    "sfx/step/water-01.mp3",
-   "sfx/step/water-02.mp3"
+   "sfx/step/water-02.mp3",
+   "sfx/step/water-03.mp3",
+   "sfx/step/water-04.mp3",
+   "sfx/step/water-05.mp3"
   ]
  },
  "swing": {
@@ -51,7 +52,8 @@ const SOUND207_CLIPS = {
    "sfx/swing/heavy-04.mp3",
    "sfx/swing/heavy-05.mp3",
    "sfx/swing/heavy-06.mp3",
-   "sfx/swing/heavy-07.mp3"
+   "sfx/swing/heavy-07.mp3",
+   "sfx/swing/heavy-08.mp3"
   ]
  },
  "hit": {
@@ -89,8 +91,7 @@ const SOUND207_CLIPS = {
    "sfx/hit/blade_flesh-06.mp3",
    "sfx/hit/blade_flesh-07.mp3",
    "sfx/hit/blade_flesh-08.mp3",
-   "sfx/hit/blade_flesh-09.mp3",
-   "sfx/hit/blade_flesh-10.mp3"
+   "sfx/hit/blade_flesh-09.mp3"
   ],
   "blunt_flesh": [
    "sfx/hit/blunt_flesh-01.mp3",
@@ -165,8 +166,7 @@ const SOUND207_CLIPS = {
   "click": [
    "sfx/ui/click-01.mp3",
    "sfx/ui/click-02.mp3",
-   "sfx/ui/click-03.mp3",
-   "sfx/ui/click-04.mp3"
+   "sfx/ui/click-03.mp3"
   ]
  },
  "shatter": {
@@ -195,9 +195,7 @@ const SOUND207_CLIPS = {
    "sfx/bird/chirp-05.mp3",
    "sfx/bird/chirp-06.mp3",
    "sfx/bird/chirp-07.mp3",
-   "sfx/bird/chirp-08.mp3",
-   "sfx/bird/chirp-09.mp3",
-   "sfx/bird/chirp-10.mp3"
+   "sfx/bird/chirp-08.mp3"
   ]
  },
  "thunder": {

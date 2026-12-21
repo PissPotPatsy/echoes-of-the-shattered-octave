@@ -227,7 +227,7 @@ const STRIKE200 = (function () {
       if (!inReach) {
         if (e.s200n <= 0) {
           e.s200 = null; e.s200n = 0; e.cool = baseCool(e) + B.WHIFF / 30; e._strike = 0.22; st.enemyWhiffs++;
-          try { Audio_.sfx.swing({ twoHanded: !!(d && (d.core || d.armored)) }); } catch (err) { /* no sound */ }   // (Phase 207) a Legionnaire's halberd, a golem's arm: a heavy swing
+          try { Audio_.sfx.swing({ twoHanded: typeof SOUND207 !== 'undefined' && SOUND207.metal(e) }); } catch (err) { /* no sound */ }   // (Phase 207) a Legionnaire's halberd, a golem's arm: a heavy swing
           if (!tg.guest) say(T(TX.wide, theName(d.name, true)), '', 1400);
         } else e.cool = e.s200n / U;
         return undefined;                                     // rooted: it does not follow you while it winds

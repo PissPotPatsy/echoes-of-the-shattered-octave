@@ -90,7 +90,7 @@ The soundfont is FluidR3 GM (Frank Wen), MIT licence per its Debian packaging (`
 
 ## Generated sounds (js/audio.js)
 
-Run-time WebAudio: `Audio_.sfx.*` (footsteps by surface, hit, swing, bow, shot, hound, bell, golem, hurt, door, pickup, ui, song, fifth, murmur, press, quiet, crack, voice, thunder, rain, bird, rat; since Phase 207 fourteen of them, the physical ones, play recordings from sfx/ instead, and the synth stands in only until those are decoded: see "Recorded sounds" above), the drone and wind beds, the hush-lamp whistle and the `Audio_.hum` Root-note hum.
+Run-time WebAudio: `Audio_.sfx.*` (footsteps by surface, hit, swing, bow, shot, hound, bell, golem, hurt, door, pickup, ui, song, fifth, murmur, press, quiet, crack, voice, thunder, rain, bird, rat; since Phase 207 fourteen of them, the physical ones, play recordings from sfx/ instead, and the synth stands in only until those are decoded: see "Recorded sounds" below), the drone and wind beds, the hush-lamp whistle and the `Audio_.hum` Root-note hum.
 
 | Item | Module | Status |
 |---|---|---|
@@ -173,28 +173,31 @@ Phase 146a/b (js/canopy146.js): the canopy over the Grove and under it, baked in
 
 Phase 207 (js/sound207.js): the recorded sound effects for physical things, played instead of the synth with no switch, in the offline cache's core set (on the device from the install). Built by `tools/sound207/build.py`: each source recording cut into single takes, trimmed, faded, levelled, mono MP3 at 32 kHz and 56 kbps. `tools/sound207/sources.json` names the source of every take. Every pack is CC0, so no credit is owed; they are listed here, and thanked in CREDITS.md, all the same.
 
+The weather's own sound (js/spatial-audio.js) keeps its synthesized rain bed and the rumble after a flash. While that bed plays, a single call for rain or thunder is not made, so the recorded rain and thunder are heard mostly where the weather's sound is off or between flashes.
+
 The owner's own files of 21 Dec (from the Sonniss GDC bundle, VADI and HorrorSound.org) are not here: the Sonniss licence bars supplying the sound files themselves without its written permission, and this repository is public; the others' licences are unchecked.
 
 | Pack | Author | Licence | Page | Used for | Takes |
 |---|---|---|---|---|---|
-| *Medieval sound effects - Weapon Textures* (`medieval-sound-effects-weapon-textures`) | Ben Jaszczak & Brian Nelson | CC0 | https://opengameart.org/content/medieval-sound-effects-weapon-textures | bow, swing | 23 |
 | *Medieval sound effects - Weapon impacts* (`medieval-sound-effects-weapon-impacts`) | Ben Jaszczak & Brian Nelson | CC0 | https://opengameart.org/content/medieval-sound-effects-weapon-impacts | hit | 20 |
 | *37 hits/punches* (`37-hitspunches`) | Independent.nu | CC0 | https://opengameart.org/content/37-hitspunches | hit, hurt | 18 |
-| Kenney, *RPG sound effects* ("50 RPG sound effects") | Kenney | CC0 | https://opengameart.org/content/50-rpg-sound-effects | creak, pickup | 11 |
-| *8 wet squish, slurp impacts* (`8-wet-squish-slurp-impacts`) | Independent.nu | CC0 | https://opengameart.org/content/8-wet-squish-slurp-impacts | hit | 8 |
+| *50 RPG sound effects* (`50-rpg-sound-effects`) | Kenney | CC0 | https://opengameart.org/content/50-rpg-sound-effects | creak, pickup | 11 |
+| *Swish - bamboo stick weapon swhoshes* (`swish-bamboo-stick-weapon-swhoshes`) | qubodup | CC0 | https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes | swing | 11 |
+| *Swishes Sound Pack* (`swishes-sound-pack`) | artisticdude | CC0 | https://opengameart.org/content/swishes-sound-pack | swing | 9 |
 | *Door Open, Door Close Set* (`door-open-door-close-set`) | qubodup | CC0 | https://opengameart.org/content/door-open-door-close-set | door | 8 |
 | *Fantozzi's Footsteps (Grass/Sand & Stone)* (`fantozzis-footsteps-grasssand-stone`) | Fantozzi | CC0 | https://opengameart.org/content/fantozzis-footsteps-grasssand-stone | step | 8 |
-| *Different steps on wood, stone, leaves, gravel and mud* (`different-steps-on-wood-stone-leaves-gravel-and-mud`) | TinyWorlds | CC0 | https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud | step | 7 |
+| *8 wet squish, slurp impacts* (`8-wet-squish-slurp-impacts`) | Independent.nu | CC0 | https://opengameart.org/content/8-wet-squish-slurp-impacts | hit | 7 |
 | *75 CC0 breaking / falling / hit sfx* (`75-cc0-breaking-falling-hit-sfx`) | rubberduck | CC0 | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx | shatter | 6 |
-| *Bird chirping sounds * (`bird-chirping-sounds`) | syncopika | CC0 | https://opengameart.org/content/bird-chirping-sounds | bird | 6 |
+| *40 CC0 water / splash / slime SFX* (`40-cc0-water-splash-slime-sfx`) | rubberduck | CC0 | https://opengameart.org/content/40-cc0-water-splash-slime-sfx | step | 5 |
+| *Different steps on wood, stone, leaves, gravel and mud* (`different-steps-on-wood-stone-leaves-gravel-and-mud`) | TinyWorlds | CC0 | https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud | step | 5 |
 | *Punch* (`punch`) | qubodup | CC0 | https://opengameart.org/content/punch | hit | 5 |
 | *Ambient Bird Sounds* (`ambient-bird-sounds`) | isaiah658 | CC0 | https://opengameart.org/content/ambient-bird-sounds | bird | 4 |
+| *Bird chirping sounds* (`bird-chirping-sounds`) | syncopika | CC0 | https://opengameart.org/content/bird-chirping-sounds | bird | 4 |
+| *Medieval sound effects - Weapon Textures* (`medieval-sound-effects-weapon-textures`) | Ben Jaszczak & Brian Nelson | CC0 | https://opengameart.org/content/medieval-sound-effects-weapon-textures | bow | 4 |
 | *51 UI sound effects (buttons, switches and clicks)* (`51-ui-sound-effects-buttons-switches-and-clicks`) | Kenney | CC0 | https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks | ui | 3 |
 | *Impact* (`impact`) | qubodup | CC0 | https://opengameart.org/content/impact | hit | 3 |
 | *Squeaky Rat* (`squeaky-rat`) | qubodup | CC0 | https://opengameart.org/content/squeaky-rat | rat | 3 |
 | *Rain (loopable)* (`rain-loopable`) | Ylmir | CC0 | https://opengameart.org/content/rain-loopable | rain | 2 |
-| *Water Splash and sand footsteps* (`water-splash-and-sand-footsteps`) | Peludo | CC0 | https://opengameart.org/content/water-splash-and-sand-footsteps | step | 2 |
-| *Interface Sounds* (`interface-sounds`) | Kenney | CC0 | https://opengameart.org/content/interface-sounds | ui | 1 |
 | *Rain + Long Thunder* (`rain-long-thunder`) | WuxiaScrub | CC0 | https://opengameart.org/content/rain-long-thunder | thunder | 1 |
 
 ## The walk (js/walk206.js)

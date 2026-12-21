@@ -21,3 +21,15 @@ He also uploaded samples:
 Their licences are to be checked before any ships (see the sound phase).
 
 Recorded in the phase that followed: `Phase 206 - The walk from life (record).md`.
+
+## The owner's later word (21 Dec, 13:57): "I will let you decide on those decisions. proceed with the sound phase"
+
+The decisions that were still his, decided by Claude on his word. Each can be changed back.
+
+6. **The walk (Phase 206) keeps its larger-than-life arms and turns.** The arms swing 1.5 times the recordings and the hips and shoulders turn twice as far, so the walk reads at the figure's size. [PROPOSED], kept.
+7. **The seize's numbers (Phase 205) stay as built.** The hold is 1.6 s, the struggle 0.18 s plus Strength/400, the alarm's noise 6 with a reach of 14 cells, and the reel 0.6 s. [PROPOSED], kept.
+8. **The shield stays where Phase 205 put it:** a kite shield on enarmes, a buckler by its centre grip.
+9. **The new fight stays the default.** "As before" stays in Options until the suites that still use the old fight are taught the new one (roadmap C13); then it goes.
+10. **Only CC0 recordings ship in the public repository.** The Sonniss GDC licence allows free use in a game without credit, but it bars supplying the sound files themselves to others without Sonniss's written permission. Edited or remade sounds are still covered. This repository is public, so anyone can download every file in it, and that counts as supplying them. VADI's and HorrorSound.org's licences are unchecked. Their files wait until one of three things happens: the repository goes private, the game ships only as a packaged build, or written permission is given. Until then the 137 takes of Phase 207 come from 20 CC0 packs.
+
+Recorded in the phase that followed: `Phase 207 - Recorded sounds for physical things (record).md`.

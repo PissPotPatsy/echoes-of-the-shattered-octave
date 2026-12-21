@@ -1063,7 +1063,7 @@ function resistArrest(note, grace = 2, quiet = false) {
 function constableStrike(e) {
   const p = G.player, dmg = rndi(RESIST_DMG[0], RESIST_DMG[1]) + Math.floor(G.player.level / 3);
   e.lawCool = RESIST_COOL; e.atkT = 0.3; e._strike = 0.25;
-  try { Audio_.sfx.swing(); Audio_.sfx.hit(); } catch (err) { /* silent */ }
+  try { Audio_.sfx.swing(); Audio_.sfx.hit(G.player, { blunt: true }); } catch (err) { /* silent */ }   // (Phase 207) a constable's cudgel
   if (p.hp - dmg <= Math.max(1, Math.ceil(p.hpMax * 0.15))) {
     // the watch takes you alive
     p.hp = Math.max(1, Math.ceil(p.hpMax * 0.15)); G.hurtT = 0.4; fx('hurt', 400);

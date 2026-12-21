@@ -233,7 +233,7 @@ const ARMS12 = (() => {
     }
     p.fat = Math.max(0, p.fat - BAL.bash.cost); st.bashCool = BAL.bash.cool; st.bashes++;
     exposeDisguise('A patrol witnesses your attack.'); addNoise(BAL.bash.noise);
-    try { Audio_.sfx.hit(); } catch (er) { /* audio not started */ }
+    try { Audio_.sfx.hit(e, { blunt: true }); } catch (er) { /* audio not started */ }   // (Phase 207) the shield's face: a blunt blow
     const d = e.def, cls = classify(e), nm = theName(d.name, false);
     if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
     if (cls === 'boss') {
