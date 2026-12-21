@@ -722,8 +722,11 @@ const BODY21 = (() => {
   // arm is bent at a right angle, the hand held in toward the middle of the body and the shield close (Dos Reis, "Shield
   // straps ... in the early 13th century"); a buckler is held in the fist by its centre grip, out toward the opponent.)
   // So on a kite the grip is at the middle and the forearm runs across the back, down to the left.
-  const BACK = { kite: { grip: [58, 78], ang: 1.0, fist: 0.2, loopAt: 38, loopLen: 38, gripLen: 36 },   // the owner, 20 Dec: the hand's strap toward the centre
-                 buckler: { grip: [38, 38], ang: 0.6, fist: 0.36, loopAt: 0, loopLen: 0, gripLen: 44 } };
+  // fist: a gloved fist (about 11 cm) over the shield's width (a kite about 45 cm, a buckler about 28 cm). The owner, 20 Dec:
+  // "the left arm looks so much thinner than the right": the fist is drawn at the sword hand's own size, and the shield
+  // is as big on the screen as that fist makes it (shieldPose below), not the other way round
+  const BACK = { kite: { grip: [58, 78], ang: 1.0, fist: 0.25, loopAt: 38, loopLen: 38, gripLen: 36 },   // the owner, 20 Dec: the hand's strap toward the centre
+                 buckler: { grip: [38, 38], ang: 0.6, fist: 0.4, loopAt: 0, loopLen: 0, gripLen: 44 } };
   const backCache = new Map(), rgbS = (c) => 'rgb(' + c.map((v) => Math.round(clamp(v, 0, 255))).join(',') + ')';
   function shieldBackArt(look) {
     const art = shieldArt(look); if (!art || !art.canvas) return null;
@@ -1116,9 +1119,10 @@ const BODY21 = (() => {
     const kite = art.kind === 'kite';
     // Phase 205: a kite shield is big, and near: at rest its point runs off the bottom of the view [by eye]
     // a buckler on guard is pushed out at arm's length toward the foe: further from the eye, so smaller, near the sword hand
-    const rest = kite ? [54, 112, 0.7, -0.1] : [46, 124, 0.5, -0.1];
-    const guard = kite ? [116, 100, 0.78, 0.04] : [136, 90, 0.46, 0.05];
-    const bash = kite ? [132, 86, 0.88, 0.06] : [146, 80, 0.46, 0.06];
+    // (sized so the fist on its grip is the sword hand's size: a kite shield near you fills much of the left of the view)
+    const rest = kite ? [44, 134, 1.2, -0.1] : [52, 122, 0.98, -0.1];
+    const guard = kite ? [118, 112, 1.3, 0.04] : [136, 92, 0.86, 0.05];
+    const bash = kite ? [134, 100, 1.4, 0.06] : [146, 84, 0.92, 0.06];
     let gk = WS.gk, bk = 0;
     try { if (typeof ARMS12 === 'object' && ARMS12.st && ARMS12.st.bashT > 0) bk = Math.sin(clamp(1 - ARMS12.st.bashT / ARMS12.BAL.bash.dur, 0, 1) * Math.PI); } catch (e) { bk = 0; }
     if (reduced()) { gk = gk > 0.5 ? 1 : 0; bk = bk > 0.3 ? 1 : 0; }
