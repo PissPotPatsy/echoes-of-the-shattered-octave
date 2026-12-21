@@ -69,7 +69,13 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: the walk from life
+## New: the sounds of things, recorded
+
+Footsteps, blows, doors, floorboards, breaking glass, the crossbow, rats, birds and the thunder are now recordings, not synthesized tones: 137 takes from 20 CC0 packs (listed in [ASSETS.md](ASSETS.md)), saved on the device with the install. A footstep sounds of the ground underfoot (stone, grass, wood or water); a blow sounds of what struck and what it struck (a blade or a blunt weapon, on flesh or on plate); no take plays twice running. The lore sounds, the bells, the Songs, the Cacophony and the foes' cries, stay made by the game, as before.
+
+<img src="screenshots/p207-sounds.jpg" alt="Waveforms of the 137 recorded takes in 21 groups, from footsteps on stone to the thunderclap" width="100%">
+
+## Also new: the walk from life
 
 The people of the Reach walk as people do. Their walk was taken from four recorded walkers (the Carnegie Mellon motion-capture library) instead of sine waves: the heel lands on a nearly straight leg with the toe up, the knee gives as the weight comes on and straightens as the body passes over, and the back foot rolls off its toe. Every person, Legionnaire and painted figure drawn from a skeleton walks this way, each at their own stride.
 

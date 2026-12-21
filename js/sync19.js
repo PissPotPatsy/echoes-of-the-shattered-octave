@@ -1538,7 +1538,7 @@ const SYNC19 = (function () {
     if (G.attack.t > 0 || G.song.t > 0) return;
     const w = currentWeapon();
     G.attack.t = w.speed; G.attack.dur = w.speed; G.attack.dirLabel = dirLabel;
-    try { if (w.ammo) (w.ammo === 'bolts' ? Audio_.sfx.bow() : Audio_.sfx.shot()); else Audio_.sfx.swing(); } catch (e) { /* no audio yet */ }
+    try { if (w.ammo) (w.ammo === 'bolts' ? Audio_.sfx.bow() : Audio_.sfx.shot()); else Audio_.sfx.swing(w); } catch (e) { /* no audio yet */ }
     sendAction({ a: 'atk', dir: SWINGS.includes(dirLabel) ? dirLabel : 'thrust', w: clampN(G.player.weapon | 0, 0, 15) });
   };
   castSong = function (id) {

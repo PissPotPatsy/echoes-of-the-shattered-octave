@@ -480,7 +480,7 @@ const PARTNER19 = (function () {
     if (S.down || S.atkT > 0 || S.songT > 0) return { ok: false, reason: 'busy' };
     if (w.ammo) { const k = w.ammo; if (!((p[k] || 0) > 0)) { feed(TX.gNoAmmo, 'bad'); return { ok: false, reason: 'ammo' }; } p[k]--; S.earned.spent[k] = (S.earned.spent[k] || 0) + 1; }
     S.atkT = w.speed; setAct(w.ranged ? 6 : (POSE[label] || 1), w.speed);
-    try { if (w.ammo === 'bolts') Audio_.sfx.bow(); else if (w.ammo) Audio_.sfx.shot(); else Audio_.sfx.swing(); } catch (e) { /* sound only */ }
+    try { if (w.ammo === 'bolts') Audio_.sfx.bow(); else if (w.ammo) Audio_.sfx.shot(); else Audio_.sfx.swing(w); } catch (e) { /* sound only */ }
     addNoise(w.noise);
     p.fat = Math.max(0, p.fat - 1);
     let best = null, bd = 1e9;
@@ -510,7 +510,7 @@ const PARTNER19 = (function () {
     if (d.coda && typeof codaShield === 'function') dmg = withRng(() => codaShield(e, dmg));
     e.hp -= dmg; e.flash = true; setTimeout(() => { e.flash = false; }, 90);
     threat(e, 1, dmg);
-    try { Audio_.sfx.hit(); Audio_.sfx.enemy(d, 'hurt'); } catch (x) { /* sound only */ }
+    try { Audio_.sfx.hit(e, w); Audio_.sfx.enemy(d, 'hurt'); } catch (x) { /* sound only */ }   // (Phase 207) what was struck, and with what
     if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; e.p19t = 'guest'; e.p19r = B.AGGRO_RETHINK; }
     if (dmg > 0) feed(fmt(TX.gLand, theName(d.name, false), dmg));
     if (e.hp <= 0) partnerKill(e);

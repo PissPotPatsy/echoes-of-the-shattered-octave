@@ -288,7 +288,7 @@ const GEAR114D = (function () {
     if (typeof beginLockpick === 'function') { const _b = beginLockpick; beginLockpick = function (target, key, difficulty, onOpen) {
       try {
         if (heldId() === 'p114g_bar' && target && !target.trapType && !target.locked && !G.dead && key && !G.flags[key]) {
-          G.flags[key] = true; addNoise(4); try { Audio_.sfx.door(); Audio_.sfx.hit(); } catch (e) { /* */ } msg(TX.lever, 'warn', 2600); stats.levers++;
+          G.flags[key] = true; addNoise(4); try { Audio_.sfx.door(); Audio_.sfx.hit({ metal: true }, { blunt: true }); } catch (e) { /* */ } msg(TX.lever, 'warn', 2600); stats.levers++;
           if (typeof onOpen === 'function') onOpen(); return true;
         }
       } catch (e) { warnOnce('lever', e); }

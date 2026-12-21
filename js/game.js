@@ -749,7 +749,7 @@ function attack(dirLabel) {
     const k = w.ammo; if (!((p[k] || 0) > 0)) { msg(k === 'bolts' ? 'No bolts. Captain Vane sells them at the Boar & Dulcimer.' : 'No glass shot. A sovereign a pellet, and you have none loaded.', 'bad'); return; }
     p[k]--; if (k === 'bolts') Audio_.sfx.bow(); else Audio_.sfx.shot();
   }
-  else Audio_.sfx.swing();
+  else Audio_.sfx.swing(w);   // (Phase 207) the weapon: a light or a heavy swing
   exposeDisguise('A patrol witnesses your attack.');
   G.attack.t = w.speed; G.attack.dur = w.speed; G.attack.dirLabel = dirLabel; addNoise(w.noise);
   p.fat = Math.max(0, p.fat - 1);
@@ -785,7 +785,7 @@ function attack(dirLabel) {
   const behind = behindMult(e, w); if (behind > 1) dmg *= behind;
   if (d.coda) dmg = codaShield(e, dmg);
   e.hp -= dmg; e.flash = true; setTimeout(() => e.flash = false, 90);
-  if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(); Audio_.sfx.bell(); } else Audio_.sfx.hit();
+  if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(e, w); Audio_.sfx.bell(); } else Audio_.sfx.hit(e, w);   // (Phase 207) what was struck, and with what
   Audio_.sfx.enemy(d, 'hurt');
   if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
   if (dmg > 0) msg(w.type === 'bolt' ? `Your bolt takes ${theName(d.name, false)} for ${dmg}.` : w.type === 'shot' ? `Your shot breaks on ${theName(d.name, false)} for ${dmg}.` : `Your ${dirLabel || 'blow'} lands on ${theName(d.name, false)} for ${dmg}.`, '', 1800);
@@ -1063,7 +1063,7 @@ function resistArrest(note, grace = 2, quiet = false) {
 function constableStrike(e) {
   const p = G.player, dmg = rndi(RESIST_DMG[0], RESIST_DMG[1]) + Math.floor(G.player.level / 3);
   e.lawCool = RESIST_COOL; e.atkT = 0.3; e._strike = 0.25;
-  try { Audio_.sfx.swing(); Audio_.sfx.hit(); } catch (err) { /* silent */ }
+  try { Audio_.sfx.swing(); Audio_.sfx.hit(G.player, { blunt: true }); } catch (err) { /* silent */ }   // (Phase 207) a constable's cudgel
   if (p.hp - dmg <= Math.max(1, Math.ceil(p.hpMax * 0.15))) {
     // the watch takes you alive
     p.hp = Math.max(1, Math.ceil(p.hpMax * 0.15)); G.hurtT = 0.4; fx('hurt', 400);

@@ -509,7 +509,7 @@ const AIR93 = (function () {
   function cutChain(e) {
     if (!e || !R.live) return false;
     e._blows = (e._blows | 0) + 1; R.spike = Math.min(1.2, R.spike + 0.6);
-    try { Audio_.sfx.hit(); } catch (err) { /* silent */ }
+    try { Audio_.sfx.hit({ metal: true }, { blunt: true }); } catch (err) { /* silent */ }   // (Phase 207) a blow on the chain
     if (e._blows < B.CHAIN_BLOWS) { say(TX.blow, '', 2000); return true; }
     R.chains = R.chains.filter((c) => c !== e); drop((o) => o === e);
     say(TX.cut, 'good', 3000);

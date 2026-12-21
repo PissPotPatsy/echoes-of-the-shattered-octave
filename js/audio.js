@@ -233,6 +233,22 @@ const Audio_ = (() => {
     crack: () => { noiseBurst(1.2, 0.5, 200, 0.3, 'lowpass'); tone(174, 2.5, 0.3, 'sine', 60); tone(45, 2, 0.3, 'sawtooth'); },
     voice: () => { tone(220, 0.35, 0.08, 'triangle', 180); later(() => tone(196, 0.5, 0.08, 'triangle', 160), 300); },
   };
+  // (Phase 207) Recorded sounds for physical things. Each key below asks the recorder (js/sound207.js) first; when it
+  // plays a recording the synthesized sound is not made, and until the recordings are loaded the synth plays as
+  // before. The wrap is made here, before any other module wraps these keys, so captions, positional routing (the
+  // route, read by out() at the moment of the call) and the mute all apply to a recording as to the synth.
+  // The lore sounds (the bells, the Songs, the Cacophony, the Quiets, the Murmur, glass, the Glass-Shot) are not here:
+  // they stay synthesized (the sound audit of 5 Dec 2026, Phase 138).
+  let recorder = null;
+  const RECORDED = ['step', 'swing', 'hit', 'hurt', 'bow', 'door', 'creak', 'pickup', 'ui', 'shatter', 'rat', 'bird', 'thunder', 'rain'];
+  for (const k of RECORDED) {
+    const synth = sfx[k];
+    sfx[k] = function (...a) {
+      if (recorder && ctx && !muted) { try { if (recorder(k, a, out(), ctx)) return; } catch (e) { /* the synth plays */ } }
+      return synth.apply(this, a);
+    };
+  }
+  function setRecorder(fn) { recorder = typeof fn === 'function' ? fn : null; }
   function toggleMute() { muted = !muted; if (master) master.gain.value = muted ? 0 : 0.55; return muted; }
 
   // ------------------------------------------------------------ the score
@@ -293,5 +309,5 @@ const Audio_ = (() => {
     return { request, preload, tick, debug, seek, get enabled() { return enabled; }, set enabled(v) { enabled = !!v; }, get current() { return want; }, get wantVolume() { return wantVol; }, get unlocked() { return unlocked; } };
   })();
 
-  return { init, resume, setScene, setNote, get note() { return droneHz; }, sfx, toggleMute, music, muffle, get muffled() { return muffleAmt; }, get ctx() { return ctx; }, withRoute, get master() { return master; }, get hushNode() { return hush; }, get sfxBus() { return sfxBus; }, hum, get hums() { const o = {}; for (const k in hums) o[k] = hums[k].level; return o; }, get ready() { return !!ctx; }, get muted() { return muted; } };
+  return { init, resume, setScene, setNote, get note() { return droneHz; }, sfx, toggleMute, setRecorder, RECORDED, music, muffle, get muffled() { return muffleAmt; }, get ctx() { return ctx; }, withRoute, get master() { return master; }, get hushNode() { return hush; }, get sfxBus() { return sfxBus; }, hum, get hums() { const o = {}; for (const k in hums) o[k] = hums[k].level; return o; }, get ready() { return !!ctx; }, get muted() { return muted; } };
 })();
