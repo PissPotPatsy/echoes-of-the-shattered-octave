@@ -110,7 +110,7 @@ Every pack was found with OpenGameArt's search, filtered to sound effects under 
 | Forge: hammer on anvil, quench hiss, bellows, grindstone | smiths, Cinderhold | none | foley/hammer-on-anvil, foley/blacksmiths-hammer, foley/fast-hammer-sfx, foley/68-workshop-sounds, world/steam-release-sounds (quench) | **bellows and grindstone: not found**; freesound |
 | Woodwork: saw, chop, axe in a log, a tree falling | woodcutters, the Combe | none | foley/tree-chop-fall-thud, foley/saw-or-wood-impact, foley/68-workshop-sounds | |
 | Mechanisms: levers, chains, winches, gears, valves | the Brass Governor-Gear, the Relief Valve, mills, Valley cars | synth | foley/chain-winch-sounds, foley/mechanical-sounds, foley/87-clickety-clips, foley/stove-switch | |
-| Bells: hand, door, chapel, tower | Black Square, the droves, the harbour, the Unrung Bell | synth | ui/… only for reference | **keep synthesized** (lore; Phase 138) |
+| Bells: hand, door, chapel, tower | Black Square, the droves, the harbour, the Unrung Bell | synth | none needed | **keep synthesized** (lore; Phase 138) |
 
 ### 4. World, weather and water
 
@@ -224,7 +224,7 @@ The game's people are drawn from a skeleton in `js/pixelfolk75.js`, and the walk
   - `Crouch`, `Push_Loop`, `Swim_Fwd_Loop` (diving, `js/deep16.js`) and `Roll`.
 - `Sword_Attack` and the CMU sword takes become timing references for the Proctor's and Kaelen's moves.
 
-Measured cost: none at run time. The curves are a few numbers per joint, computed the same way as now.
+Expected cost: nothing worth measuring at run time. The curves are a few numbers per joint, computed the same way as now; Phase 206 will measure it.
 
 ## Owner's decisions for when this is taken up
 
