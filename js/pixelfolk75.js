@@ -431,16 +431,34 @@ const PIXELFOLK = (() => {
     if (c.weapon) {
       wp = P.wpn || c.weapon(P, null); const pole = P.wpnPole || [-0.75, -0.45, -0.5];
       if (wp.grip != null) {                                    // (Phase 203) M is the near hand; the far hand grips `grip` further along the haft
-        P.armR = { to: wp.M, pole, len: wp.lenR };
-        if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, wp.grip)), pole: wp.poleL || [0.75, -0.3, -0.6] };
+        // (Phase 204) elbows out and a little forward, so an arm reaching across the body passes in front of it
+        P.armR = { to: wp.M, pole: wp.pole || [-0.8, 0.25, -0.55], len: wp.lenR };
+        if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, wp.grip)), pole: wp.poleL || [0.8, 0.3, -0.55] };
       } else {
         P.armR = { to: add(wp.M, mul(wp.d, wp.both ? 18 : -6)), pole };
         if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, -14)), pole: [0.75, -0.3, -0.6] };
       }
     }
     const J0 = skeleton(B, P);
+    // (Phase 204) a hand held at the body is held in FRONT of it: a target inside the chest's depth (the owner, 20 Dec:
+    // "when the Legionnaire swings the halberd it looks like his arm travels through his body") is moved forward of the
+    // breastplate, in the chest's own frame (it turns and leans with him)
+    if (wp && wp.grip != null) {
+      const ax = sub(J0.neck, J0.root), al = vlen(ax), an = norm(ax), sd = norm(sub(J0.shL, J0.shR));
+      let fw = norm([sd[1] * an[2] - sd[2] * an[1], sd[2] * an[0] - sd[0] * an[2], sd[0] * an[1] - sd[1] * an[0]]);
+      if (fw[1] < 0) fw = mul(fw, -1);
+      const FRONT = 17 * (B.s || 1), WIDE = 22 * (B.s || 1);
+      P._front = (t) => {
+        const r = sub(t, J0.root), h = r[0] * an[0] + r[1] * an[1] + r[2] * an[2];
+        if (h < -6 || h > al + 8) return t;
+        const lat = r[0] * sd[0] + r[1] * sd[1] + r[2] * sd[2], f = r[0] * fw[0] + r[1] * fw[1] + r[2] * fw[2];
+        return Math.abs(lat) < WIDE && f < FRONT ? add(t, mul(fw, FRONT - f)) : t;
+      };
+      if (P.armR && P.armR.to) P.armR.to = P._front(P.armR.to);
+    }
+    const J0b = wp && wp.grip != null ? skeleton(B, P) : J0;
     // (Phase 203) the far hand goes on the haft where the near hand actually holds it (its reach may fall short of M)
-    if (wp && wp.grip != null && wp.both > 0.02 && P.armL && P.armL.to) P.armL.to = add(J0.handR, mul(wp.d, wp.grip));
+    if (wp && wp.grip != null && wp.both > 0.02 && P.armL && P.armL.to) P.armL.to = P._front(add(J0b.handR, mul(wp.d, wp.grip)));
     resolveArm(P, J0, 'L'); resolveArm(P, J0, 'R');
     if (c.idleArms && (anim === 'idle' || anim === 'talk')) { const keep = anim === 'talk' ? P.armR : null; c.idleArms(P, J0); if (keep) { P.armR = keep; P.armL = { a: 0.05, b: 0.12, e: 0.35 }; } }
     const J = skeleton(B, P);

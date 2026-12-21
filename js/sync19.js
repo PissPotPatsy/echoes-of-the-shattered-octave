@@ -132,7 +132,8 @@ const SYNC19 = (function () {
                           // NET19.PROTO 2, which turns a page of another version away at the door with words on both sides
     STEP: 1 / 30,         // one guest input = one 1/30 s step of movement, on both sides
     SNAP_MS: 1000 / 15,   // a snapshot every 66.7 ms
-    RANGE: 28,            // tiles: entities further from the guest than this are not compared (after the census)
+    RANGE: 28,            // tiles: the least interest radius (entities further from the guest are not compared, after the census)
+    RANGE_MAX: 160,       // (16 Dec) tiles: the most. Between the two, the radius is what the guest can see on the map (interest())
     MAX_ENTS: 64,         // changed entities per snapshot, nearest first
     CENSUS_MAX: 3000,     // entities a guest accepts in one snapshot
     CENSUS_CHUNK: 600,    // entities per census snapshot (NET19 caps a frame at 1024 JSON values: each entity is one string)
@@ -166,7 +167,17 @@ const SYNC19 = (function () {
     STRIKE_MS: 420,       // an enemy's blow shows this long on the guest (anim.js's lunge)
     HURT_MS: 300,         // and its flinch
     PT_REFRESH: 15,       // PARTNER's read-out goes when it changes, and at least every this many snapshots
-  };
+  };  // (16 Dec 2026, measured) The interest radius is as far as the guest can see a figure on the host's map in Cinematic:
+  // the map's fog distance, times Cinematic's view (2.5; indoors the engine caps it at 1.4), times 1.14 (sprites are
+  // drawn to fogDist x sqrt(1.3), js/engine.js and js/r3d21.js), between B.RANGE and B.RANGE_MAX. Measured with
+  // tools/dev/coop-range.js: Oakhaven whole (411 things) costs the host about 0.4 ms a snapshot and the guest 8 KB/s;
+  // the per-snapshot caps (B.MAX_ENTS, B.SNAP_MAX) bound the worst case whatever the radius.
+  function interest(m) {
+    if (!m) return B.RANGE;
+    const k = m.outdoor ? 2.5 : 1.4, r = (m.fogDist || 12) * k * 1.14;
+    return Math.max(B.RANGE, Math.min(B.RANGE_MAX, r));
+  }
+
   const SWINGS = ['slash right', 'slash left', 'chop down', 'cut up', 'thrust'];
   const STATE_CODE = { idle: 0, chase: 1, passive: 2, investigate: 3 };
   const STATE_NAME = ['idle', 'chase', 'passive', 'idle', 'idle'];   // the guest never runs investigations: 3 shows as idle
@@ -576,7 +587,7 @@ const SYNC19 = (function () {
     // (Phase 185: Oakhaven's graveyard, at the far end of the map, was dropped from the guest's copy for good)
     const wide = full || !H.done.has(gs.ackQ);
     const held = full ? new Map() : new Map(base);
-    const q = ++H.q, R2 = B.RANGE * B.RANGE, NEAR2 = B.NEAR * B.NEAR;
+    const q = ++H.q, R = interest(m), R2 = R * R, NEAR2 = B.NEAR * B.NEAR;
     const cand = [], seen = new Set();
     const ents = m.entities;
     for (let i = 0; i < ents.length; i++) {
@@ -1657,7 +1668,7 @@ const SYNC19 = (function () {
     resetStats() { for (const k of ['out', 'in', 'outN', 'inN', 'rejected']) ST[k] = {}; Object.assign(ST, { snaps: 0, snapBytes: 0, snapMax: 0, snapEntsMax: 0, census: 0, inputs: 0, acts: 0, recon: 0, reconErr: 0, reconErrMax: 0, peakOut: 0, peakIn: 0, mapMismatch: 0 }); ST.cpu.peak = 0; },
     useTransport(t) { Toverride = t || null; bind(); },
     // for tests
-    _internal: { H, C, stepMover, decodeInput, blockedAt, hostTick: () => { if (H.gs) hostTick(); } },
+    _internal: { H, C, B, interest, stepMover, decodeInput, blockedAt, hostTick: () => { if (H.gs) hostTick(); } },
   };
   return api;
 })();

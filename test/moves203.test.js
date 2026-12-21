@@ -91,6 +91,26 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       for (const h of r) { assert.ok(h.off < 4, 'far hand off the haft ' + JSON.stringify(h)); assert.ok(h.along > 12 && h.along < 34, 'far hand along the haft ' + JSON.stringify(h)); assert.ok(h.reach < 27, 'near hand at the body ' + JSON.stringify(h)); }
     });
 
+    await step('(20 Dec) the arms pass in front of the body: every hand on the haft is held at or forward of the breastplate (the painted right arm is short: low, it reaches the face of the plate)', async () => {
+      const r = await Q(() => {
+        const bad = []; let n = 0;
+        for (const m of ['ready', 'windSweep', 'strikeSweep', 'windChop', 'strikeChop', 'windThrust', 'strikeThrust', 'windLunge', 'strikeLunge', 'stagger']) for (let t = 0; t <= 1.0001; t += 0.125) {
+          const q = MOVES203.poseAt(MOVES203.MOVES[m], t), name = '~test2.' + m + t; PIXELFOLK.POSED.set(name, MOVES203.poseFn(q));
+          const { J } = PIXELFOLK.pose('legionnaire', name, 0);
+          const ax = [J.neck[0] - J.root[0], J.neck[1] - J.root[1], J.neck[2] - J.root[2]], al = Math.hypot(...ax), an = ax.map((v) => v / al);
+          const sd0 = [J.shL[0] - J.shR[0], J.shL[1] - J.shR[1], J.shL[2] - J.shR[2]], sl = Math.hypot(...sd0), sd = sd0.map((v) => v / sl);
+          let fw = [sd[1] * an[2] - sd[2] * an[1], sd[2] * an[0] - sd[0] * an[2], sd[0] * an[1] - sd[1] * an[0]]; if (fw[1] < 0) fw = fw.map((v) => -v);
+          for (const k of ['handR', 'handL']) {
+            const r0 = [J[k][0] - J.root[0], J[k][1] - J.root[1], J[k][2] - J.root[2]], h = r0[0] * an[0] + r0[1] * an[1] + r0[2] * an[2];
+            const lat = r0[0] * sd[0] + r0[1] * sd[1] + r0[2] * sd[2], f = r0[0] * fw[0] + r0[1] * fw[1] + r0[2] * fw[2]; n++;
+            if (h > 0 && h < al && Math.abs(lat) < 18 && f < 8) bad.push(m + '@' + t + ' ' + k + ' f=' + f.toFixed(1));
+          }
+        }
+        return { n, bad };
+      });
+      assert.deepEqual(r.bad, []); assert.ok(r.n > 150);
+    });
+
     await step('the figures nobody poses are untouched: the skeleton\'s own idle has no grip, no slide, no own arm length', async () => {
       const r = await Q(() => { const q = PIXELFOLK.pose('legionnaire', 'idle', 0); return { grip: q.wp.grip, slide: q.wp.slide, len: q.P.armR.len }; });
       assert.equal(r.grip, undefined); assert.equal(r.slide, undefined); assert.equal(r.len, undefined);
