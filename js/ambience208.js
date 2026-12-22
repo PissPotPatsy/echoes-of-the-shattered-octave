@@ -8,7 +8,8 @@
 //  The books decide where (lore brief in `story/Game Layer/Phase 208 - The background sounds (record).md`):
 //   * "Birdsong here is in tune" (Vol II l.18, the Reach, 174 Hz): in the Reach bird calls are retuned onto the realm's
 //     note, a pentatonic on 174 Hz (the owner, 22 Dec: "the pitch sounds fine"). Only some: "only some will call",
-//     so a fixed half of the calls, and of Phase 207's hedge chirps, sing in tune [PROPOSED: half].
+//     so a fixed few of the calls, and of Phase 207's hedge chirps, sing in tune: a half at first, and one in four since
+//     the owner's "fewer bird calls in tune" (22 Dec, Phase 211) [PROPOSED: a quarter].
 //   * The Spectral Woods: "the loops ... Under it, water dripping into reflecting pools. No birds." (Vol II l.349, the
 //     realm's palette). The manuscript, which beats the bibles, sends "every bird in the Spectral Woods going up out of
 //     the willows at once" (Book One, ch. 21): so [PROPOSED] no birdsong in Whisper-Grove's streets, courts and houses,
@@ -283,10 +284,11 @@ const AMBIENCE208 = (() => {
     for (const s of SCALE) { const d = Math.abs(Math.log(s / f)); if (d < bd) { bd = d; best = s; } }
     return clamp(best / hz, 0.6, 1.6);
   }
-  // (the owner, 22 Dec: "the pitch sounds fine. only some will call") half the calls sing in tune: a fixed half, the
-  // even ones in each list, so a given call always sounds the same, retuned or as it was recorded [PROPOSED: half]
-  const TUNED_CALLS = new Set(CL.calls.filter((c, i) => i % 2 === 0).map((c) => c.f));
-  const TUNED_207 = new Set(Object.keys(CL.tuned || {}).sort().filter((p, i) => i % 2 === 0));
+  // (the owner, 22 Dec: "the pitch sounds fine. only some will call") a fixed few of the calls sing in tune, so a given
+  // call always sounds the same, retuned or as it was recorded
+  // (Phase 211) fewer: one in four (the owner, 22 Dec: "fewer bird calls in tune") [PROPOSED: a quarter]
+  const TUNED_CALLS = new Set(CL.calls.filter((c, i) => i % 4 === 0).map((c) => c.f));
+  const TUNED_207 = new Set(Object.keys(CL.tuned || {}).sort().filter((p, i) => i % 4 === 0));
   const inTune = (path) => TUNED_CALLS.has(path) || TUNED_207.has(path);
   function call(L, tune) {
     const ctx = Audio_.ctx, c = CL.calls[Math.floor(rnd() * CL.calls.length)], b = bufs.get(c.f); if (!b) return;

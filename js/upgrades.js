@@ -560,7 +560,9 @@ function renderCrafting(mode) {
   if (repBtn) repBtn.onclick = () => {
     if (p.gold < repairCost) return;
     p.gold -= repairCost; p.weapCond[wKey] = 100;
-    Audio_.sfx.hit({ metal: true }, { blunt: true }); gainSkill('Glasswork', 1);   // (Phase 207) the smith's hammer on the blade
+    // (Phase 211) the anvil and the quench (js/forge211.js); until they are decoded, Phase 207's hammer on the blade
+    if (!(typeof FORGE211 !== 'undefined' && FORGE211.repair())) Audio_.sfx.hit({ metal: true }, { blunt: true });
+    gainSkill('Glasswork', 1);
     msg(`You temper and hone the ${W.name} back to 100%.`, 'good', 2500);
     renderCrafting(mode);
   };
@@ -568,7 +570,7 @@ function renderCrafting(mode) {
   if (whetBtn) whetBtn.onclick = () => {
     if (!G.has('whetstone')) return;
     G.take('whetstone'); p.weapCond[wKey] = Math.min(100, cond + 35);
-    Audio_.sfx.swing();
+    if (!(typeof FORGE211 !== 'undefined' && FORGE211.whet())) Audio_.sfx.swing();   // (Phase 211) stone on the blade
     msg(`You draw the quarry whetstone along the ${W.name}.`, 'good', 2200);
     renderCrafting(mode);
   };
@@ -593,7 +595,8 @@ function renderCrafting(mode) {
     } else {
       msg(`You brew ${ITEMS[r.out].name}.`, 'good', 2500);
     }
-    Audio_.sfx.pickup(); gainSkill('Physician', 2);
+    if (!(typeof FORGE211 !== 'undefined' && FORGE211.brew())) Audio_.sfx.pickup();   // (Phase 211) the pot bubbling, then poured
+    gainSkill('Physician', 2);
     renderCrafting(mode);
   });
 }

@@ -13,16 +13,17 @@ let passes = 0, fails = 0;
 const check = (c, label) => { if (c) { passes++; console.log('PASS ' + label); } else { fails++; console.log('FAIL ' + label); } };
 const all = Object.values(CL).flat(), size = (p) => { try { return fs.statSync(path.join(ROOT, p)).size; } catch (e) { return -1; } };
 
-const GROUPS = ['gull', 'lap', 'chain_snap', 'iron_crash', 'timber_groan', 'timber_fall', 'line', 'thud', 'splash', 'chain_creak', 'timber_tick'];
-check(GROUPS.every((g) => (CL[g] || []).length >= 2), 'eleven groups, each of two takes or more: ' + GROUPS.map((g) => g + ' ' + (CL[g] || []).length).join(', '));
+const GROUPS = ['gull', 'lap', 'chain_snap', 'iron_crash', 'timber_groan', 'timber_fall', 'line', 'thud', 'splash', 'chain_creak', 'timber_tick', 'anvil', 'quench', 'bellows', 'whet', 'brew'];
+check(GROUPS.every((g) => (CL[g] || []).length >= 2) && (CL.pour || []).length >= 1, 'sixteen groups of two takes or more, and the pour: ' + GROUPS.map((g) => g + ' ' + (CL[g] || []).length).join(', '));
 check(all.every((p) => size(p) > 300), 'every take listed is in sfx/foley/ (' + all.length + ')');
 const total = all.reduce((a, p) => a + size(p), 0);
-check(total < 500 * 1024, 'all of them ' + Math.round(total / 1024) + ' KB (under 500 KB)');
+check(total < 700 * 1024, 'all of them ' + Math.round(total / 1024) + ' KB (under 700 KB, with Phase 211\'s forge and rope)');
 check(fs.readdirSync(path.join(ROOT, 'sfx', 'foley')).every((f) => all.includes('sfx/foley/' + f)), 'nothing in sfx/foley/ that the table does not use');
 { const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'); const core = sw.slice(sw.indexOf('const CORE'), sw.indexOf('const MEDIA ='));
   check(all.every((p) => core.includes('"' + p + '"')), 'every take is in the offline cache\'s core set'); }
 { const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'sound209', 'sources.json'), 'utf8'));
-  check(all.every((p) => src[p] && /^sfx\/x\//.test(src[p])), 'every take names its source, one of the CC0 OpenGameArt packs');
+  check(all.every((p) => src[p] && /^sfx\/x\//.test(src[p])), 'every take names its source, one of the CC0 packs (OpenGameArt, and BigSoundBank\'s rope and forge)');
+  check(CL.line.every((p) => /bsb-rope/.test(src[p])), 'the grapnel\'s line is a rope now, creaking under load (the owner asked for a rope recording)');
   check(!Object.values(src).some((s) => /Hit|Death/.test(s) && /seagull/i.test(s)), 'the gulls are their calls, not their cries of pain');
   const assets = fs.readFileSync(path.join(ROOT, 'ASSETS.md'), 'utf8'), credits = fs.readFileSync(path.join(ROOT, 'CREDITS.md'), 'utf8');
   const packs = [...new Set(Object.values(src).map((s) => s.split('/')[3]))];
@@ -47,7 +48,7 @@ check(fs.readdirSync(path.join(ROOT, 'sfx', 'foley')).every((f) => all.includes(
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'ambience208.js'), 'utf8'), box);
   const A = box.AMBIENCE208, calls = AC.calls.map((c) => c.f), chirps = Object.keys(AC.tuned);
   const tc = calls.filter((p) => A.inTune(p)).length, tp = chirps.filter((p) => A.inTune(p)).length;
-  check(tc === Math.ceil(calls.length / 2) && tp === Math.ceil(chirps.length / 2), 'only some calls sing in tune: ' + tc + ' of ' + calls.length + ' calls and ' + tp + ' of ' + chirps.length + ' hedge chirps (the owner, 22 Dec)');
+  check(tc === Math.ceil(calls.length / 4) && tp === Math.ceil(chirps.length / 4), 'only a few calls sing in tune, one in four: ' + tc + ' of ' + calls.length + ' calls and ' + tp + ' of ' + chirps.length + ' hedge chirps (the owner, 22 Dec: "fewer bird calls in tune")');
   check(calls.every((p) => A.inTune(p) === A.inTune(p)), 'and a given call always sounds the same'); }
 
 (async () => {

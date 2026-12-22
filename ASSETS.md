@@ -238,23 +238,29 @@ Each take's source and cut are in `tools/sound210/sources.json`. All three packs
 
 ## Foley (sfx/foley/)
 
-Phase 209 (js/foley209.js) plays single recorded takes with no switch. They are in the offline cache's core set and built by `tools/sound209/build.py` with Phase 207's cutter: high-passed, faded and levelled; mono MP3, 32 kHz, 56 kbps; 59 takes, about 320 KB. What they are for:
+Phases 209 and 211 (js/foley209.js, js/forge211.js) play single recorded takes with no switch. They are in the offline cache's core set and built by `tools/sound209/build.py` with Phase 207's cutter: high-passed, faded and levelled; mono MP3, 32 kHz, 56 kbps; 80 takes, about 606 KB. What they are for:
 - Port Cantabile's gulls (their calls, not their cries of pain), heard from the gulls on the bollards;
 - water against the Mole, the jetties and the Cay's edge;
-- what `js/rigging12.js` brings down or sets moving: a chain parting, an iron chandelier falling, scaffolding timber groaning and falling, the grapnel's line drawn taut, a landing, a foe shoved off the bank, a splash, a chain creaking and timber ticking.
+- what `js/rigging12.js` brings down or sets moving: a chain parting, an iron chandelier falling, scaffolding timber groaning and falling, the grapnel's line drawn taut (a rope creaking under load, since Phase 211), a landing, a foe shoved off the bank, a splash, a chain creaking and timber ticking;
+- (Phase 211) the forge at Jabez's anvil and your hearth: the hammer on the anvil, the quench, the bellows, the whetstone, the brewing pot bubbling and poured.
 
-Each take's source is in `tools/sound209/sources.json`, and each group's level is in the Phase 209 record (measured with `tools/sound209/levels.js`). Every pack is CC0.
+Each take's source is in `tools/sound209/sources.json`, and each group's level is in the Phase 209 record (measured with `tools/sound209/levels.js`). Every pack is CC0. Joseph Sardin's recordings for BigSoundBank are his own, released under CC0 on their pages.
 
 | Pack | Author | Licence | Page | Used for | Takes |
 |---|---|---|---|---|---|
-| *100 CC0 metal and wood SFX* (`100-cc0-metal-and-wood-sfx`) | rubberduck | CC0 | https://opengameart.org/content/100-cc0-metal-and-wood-sfx | chain_snap, line, timber_fall, timber_groan, timber_tick | 13 |
+| *100 CC0 metal and wood SFX* (`100-cc0-metal-and-wood-sfx`) | rubberduck | CC0 | https://opengameart.org/content/100-cc0-metal-and-wood-sfx | chain_snap, timber_fall, timber_groan, timber_tick | 11 |
 | *75 CC0 breaking / falling / hit sfx* (`75-cc0-breaking-falling-hit-sfx`) | rubberduck | CC0 | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx | chain_snap, iron_crash, timber_fall | 10 |
 | *Solo Seagull Sound Effects* (`solo-seagull-sound-effects`) | Rango Mango | CC0 | https://opengameart.org/content/solo-seagull-sound-effects | gull | 10 |
+| *Anvil #1 and #2; Quenching, cooling* (`bsb-forge`) | Joseph Sardin (BigSoundBank) | CC0 | https://bigsoundbank.com/anvil-1-s3589.html, https://bigsoundbank.com/sound-3590-enclume-2.html, https://bigsoundbank.com/quenching-cooling-5-s1698.html (and 1694 to 1696) | anvil, quench | 8 |
 | *12 wet towel hitting/falling/punching floor sounds* (`12-wet-towel-hittingfallingpunching-floor-sounds`) | qubodup | CC0 | https://opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds | thud | 6 |
 | *35 wooden cracks/hits/destructions* (`35-wooden-crackshitsdestructions`) | Independent.nu | CC0 | https://opengameart.org/content/35-wooden-crackshitsdestructions | timber_groan | 6 |
 | *40 CC0 water / splash / slime SFX* (`40-cc0-water-splash-slime-sfx`) | rubberduck | CC0 | https://opengameart.org/content/40-cc0-water-splash-slime-sfx | splash | 6 |
+| *Rope; Rope #1; Rope #2* (`bsb-rope`) | Joseph Sardin (BigSoundBank) | CC0 | https://bigsoundbank.com/rope-s0554.html, https://bigsoundbank.com/sound-3420-corde-1.html, https://bigsoundbank.com/sound-3421-corde-2.html | line | 6 |
 | *Chain winch sounds* (`chain-winch-sounds`) | bart | CC0 | https://opengameart.org/content/chain-winch-sounds | chain_creak | 4 |
+| *Fantasy Sound Effects (Tinysized SFX)* (`fantasy-sound-effects-tinysized-sfx`) | Vehicle | CC0 | https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx | pour, whet | 4 |
 | *Water Waves* (`water-waves`) | transitking | CC0 | https://opengameart.org/content/water-waves | lap | 4 |
+| *Swamp Environment Audio* (`swamp-environment-audio`) | LokiF | CC0 | https://opengameart.org/content/swamp-environment-audio | brew | 3 |
+| *100 CC0 SFX #2* (`100-cc0-sfx-2`) | rubberduck | CC0 | https://opengameart.org/content/100-cc0-sfx-2 | bellows | 2 |
 
 ## The walk (js/walk206.js)
 
