@@ -94,7 +94,7 @@ In a page:
 - no draws from the game's numbers;
 - no page errors.
 
-SUITES_LINE
+After the reviewers' fixes, twelve suites were run in a browser against this branch, all green: foley209 (29), rigging12 (108), cantabile17 (40), spatial-audio (42), sound207 (29), ambience208 (49), sounds138 (12), order158 (12), access (47), kit12 (75), life64 (14), skin124 (13). Before the fixes mutton101, creature-life and ambient199 were also green. `ambience208`'s hearth check had listened 4 s to a fire whose takes are 8 s long, so it passed only when decoding happened to be slow; it now listens until a second take has begun.
 
 ## Skills used
 
