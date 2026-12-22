@@ -225,13 +225,18 @@ const SPATIAL = (() => {
     const t = weatherTargets();
     if (Audio_.muted) { t.rain = 0; t.wind = 0; }
     lay.rain = t.rain; lay.wind = t.wind; lay.rainCut = t.cut; lay.indoors = t.indoors;
-    if (!nodes) { if (t.rain <= 0 && t.wind <= 0) return; build(); }
+    // (Phase 208) the recorded rain and wind (js/ambience208.js) play at these same levels and filters once decoded;
+    // until then, and wherever they cannot, the synthesized layers below carry them
+    let sr = t.rain, sw = t.wind;
+    try { if (typeof AMBIENCE208 !== 'undefined' && AMBIENCE208.drive) { if (AMBIENCE208.drive('rain', t.rain, t.cut)) sr = 0; if (AMBIENCE208.drive('wind', t.wind, 18000)) sw = 0; } } catch (e) { /* the synth carries them */ }
+    lay.recorded = { rain: t.rain > 0 && sr === 0, wind: t.wind > 0 && sw === 0 };
+    if (!nodes) { if (sr <= 0 && sw <= 0) return; build(); }
     const now = Audio_.ctx.currentTime;
-    nodes.rg.gain.setTargetAtTime(Math.max(0.0001, t.rain), now, 0.7);
-    nodes.rld.gain.setTargetAtTime(t.rain * 0.3, now, 0.7);
+    nodes.rg.gain.setTargetAtTime(Math.max(0.0001, sr), now, 0.7);
+    nodes.rld.gain.setTargetAtTime(sr * 0.3, now, 0.7);
     nodes.rl.frequency.setTargetAtTime(t.cut, now, 0.5);
-    nodes.wg.gain.setTargetAtTime(Math.max(0.0001, t.wind), now, 1.2);
-    nodes.gld.gain.setTargetAtTime(t.wind * 0.45, now, 1.2);
+    nodes.wg.gain.setTargetAtTime(Math.max(0.0001, sw), now, 1.2);
+    nodes.gld.gain.setTargetAtTime(sw * 0.45, now, 1.2);
   }
   // thunder: scheduled from the flash, delayed by how far off the bolt fell, quieter and duller the further it is
   let lastFlashAt = -99, prevFlash = 0;
