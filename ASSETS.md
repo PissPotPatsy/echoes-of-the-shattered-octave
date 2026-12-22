@@ -203,23 +203,23 @@ The owner's own files of 21 Dec (from the Sonniss GDC bundle, VADI and HorrorSou
 ## Background sounds (sfx/amb/)
 
 Phase 208 (js/ambience208.js): the sounds that run under a place, recorded, with no switch, in the offline cache's core set. Built by `tools/sound208/build.py`:
-- **Beds** (wind, rain, a river, the surf, a fire, crickets, an autumn wood, a cave's drip, the air under stone): the steadiest stretches of each source recording, two takes of 5 to 10 s each, high-passed, levelled, soft at both ends. The game chains a bed's takes end to end with a 0.6 s crossfade, so no seam is a loop point.
-- **Bird calls:** single calls of 0.12 to 0.9 s with a clear pitch. Each call's pitch is stored, so in the Reach the game can retune it onto the realm's note ("Birdsong here is in tune", Vol II).
-- Mono MP3, 32 kHz, 48 kbps: 42 files, about 1.1 MB.
+- **Beds** (wind, rain, a river, the surf, a fire, crickets, a wood, a cave's drip, the air under stone): the steadiest stretches of each source recording, two takes of 5 to 10 s each (from two recordings where one recording repeats itself), high-passed, levelled, soft at both ends. The dungeon air has its steady designed tones notched out: a drone is a lore sound. The game chains a bed's takes end to end with a 0.6 s crossfade, so no seam is a loop point.
+- **Bird calls:** single calls of 0.12 to 0.9 s with one clear pitch (no second peak within 6 dB), no two alike. Each call's pitch is stored, so in the Reach the game can retune it onto the realm's note ("Birdsong here is in tune", Vol II).
+- Mono MP3, 32 kHz, 48 kbps: 42 files, about 1.0 MB.
 
 Each file's source is in `tools/sound208/sources.json`, and each bed's level is in the Phase 208 record (measured with `tools/sound208/levels.js`). Every pack below is CC0 on its OpenGameArt page, so no credit is owed; they are thanked in CREDITS.md all the same. The owner's GDC, VADI and HorrorSound files are not used, as with Phase 207.
 
 | Pack | Author | Licence | Page | Used for | Files |
 |---|---|---|---|---|---|
-| *Ambient Bird Sounds* (`ambient-bird-sounds`) | isaiah658 | CC0 | https://opengameart.org/content/ambient-bird-sounds | bird calls | 20 |
-| *CC0 Nature, Rain & Water Ambiences (11 Long Field Recordings · 52 min)* (`cc0-nature-rain-water-ambiences-11-long-field-recordings-%C2%B7-52-min`) | yorgen | CC0 | https://opengameart.org/content/cc0-nature-rain-water-ambiences-11-long-field-recordings-%C2%B7-52-min | river, sea, woods | 6 |
-| *Bird chirping sounds* (`bird-chirping-sounds`) | syncopika | CC0 | https://opengameart.org/content/bird-chirping-sounds | bird calls | 4 |
+| *Forest bird sounds* (`forest-bird-sounds`) | pauliuw | CC0 | https://opengameart.org/content/forest-bird-sounds | bird calls, woods | 18 |
+| *Ambient Bird Sounds* (`ambient-bird-sounds`) | isaiah658 | CC0 | https://opengameart.org/content/ambient-bird-sounds | bird calls | 7 |
+| *CC0 Nature, Rain & Water Ambiences (11 Long Field Recordings · 52 min)* (`cc0-nature-rain-water-ambiences-11-long-field-recordings-%C2%B7-52-min`) | yorgen | CC0 | https://opengameart.org/content/cc0-nature-rain-water-ambiences-11-long-field-recordings-%C2%B7-52-min | fire, river, sea | 6 |
 | *Crickets Ambient Noise - loopable* (`crickets-ambient-noise-loopable`) | Wolfgang_ | CC0 | https://opengameart.org/content/crickets-ambient-noise-loopable | crickets | 2 |
 | *Dripping water loop* (`dripping-water-loop`) | Independent.nu | CC0 | https://opengameart.org/content/dripping-water-loop | drip | 2 |
-| *Fireplace Sound loop* (`fireplace-sound-loop`) | PagDev | CC0 | https://opengameart.org/content/fireplace-sound-loop | fire | 2 |
 | *Loopable Dungeon Ambience* (`loopable-dungeon-ambience`) | JaggedStone | CC0 | https://opengameart.org/content/loopable-dungeon-ambience | deep | 2 |
 | *Rain (loopable)* (`rain-loopable`) | Ylmir | CC0 | https://opengameart.org/content/rain-loopable | rain | 2 |
 | *wind1* (`wind1`) | Luke.RUSTLTD | CC0 | https://opengameart.org/content/wind1 | wind | 2 |
+| *Bird chirping sounds* (`bird-chirping-sounds`) | syncopika | CC0 | https://opengameart.org/content/bird-chirping-sounds | bird calls | 1 |
 
 ## The walk (js/walk206.js)
 

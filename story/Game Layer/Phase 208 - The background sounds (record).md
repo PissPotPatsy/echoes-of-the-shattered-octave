@@ -13,7 +13,7 @@
 - the Rust Coast's surf;
 - the thunder after a flash.
 
-As with Phase 207, there is no switch. There are 42 files from 9 CC0 packs, about 1.1 MB, all in the offline cache from the install. The lore's sounds are not touched: the bells, the Songs, the drone, the hush-lamps' whistle and the reef.
+As with Phase 207, there is no switch. There are 42 files from 9 CC0 packs, about 1.0 MB, all in the offline cache from the install. The lore's sounds are not touched: the bells, the Songs, the drone, the hush-lamps' whistle and the reef.
 
 ![What you hear by place and hour](../../screenshots/p208-ambience.jpg)
 
@@ -26,21 +26,23 @@ Every source is quoted with file and line. [PROPOSED] marks what the books do no
   - The scale is a pentatonic on 174 Hz (ratios 1, 9/8, 5/4, 3/2 and 5/3, in five octaves). [PROPOSED]
 - **Oakhaven's square has birds by day.** After the iron-oaks ring, "in the silence after it, every bird in the square stopped too." (`Book One/Chapters/04 The Boar & Dulcimer.md` l.243.)
   - So the towns have birds, a little fewer than the open country.
-  - A bell stills them for 12 s. [PROPOSED: the length]
+  - Any bell stills them for 12 s. [PROPOSED] The book's bells are the iron-oaks; the game's bell sound also rings when bell-bronze is struck in a fight, and that stills them too.
 - **Oakhaven's night belongs to the hush-lamps.** The lamps begin "their thin reed-whistle as it caught, until the whole town was full of a soft high breathing, like a field of crickets that had learned to keep time" (`Book One/Chapters/01 The Tending Note.md` l.181). The charcoal clearing hears the lamps "like crickets in a jar" (`02 Charcoal and Glass.md` l.20).
-  - So the Reach's towns get no crickets of their own: their night is the lamps' whistle, which stays the synth it is.
+  - So the towns get no crickets of their own: their night is the lamps' whistle, which stays the synth it is. [PROPOSED: the other realms' towns the same]
   - The open country has crickets on a Harvestmonth night. [PROPOSED: the crickets; the books do not name them outside the simile]
-- **Birds go still before the hounds.** This is night-hummer lore ("birds go still before them", `Vol VIII - The Game Layer.md` l.1924, canon from the book).
+- **Birds go still before the hounds.** This is night-hummer lore in the game's own books ("birds go still before them", `Vol VIII - The Game Layer.md` l.1924), and that line marks the birds [PROPOSED] itself, so this is [PROPOSED] too.
   - Here, a Cacophony hound within 8 cells, or one hunting (chase or investigate) within 20, silences the birds.
   - The clearing's hounds lie among the stumps ("They came down into the clearing some nights", Book One ch. 2 l.56). Lying still and further off, they do not hush the birds, or the clearing would never have birdsong. [PROPOSED: the distances]
-- **Whisper-Grove.** "**Sound:** the loops. Human voices... Under it, water dripping into reflecting pools. **No birds.**" (`Vol II` l.349.)
-  - So its streets, courts and Walks have no birdsong, and the drip instead.
+- **The Spectral Woods.** "**Sound:** the loops. Human voices... Under it, water dripping into reflecting pools. **No birds.**" (`Vol II` l.349, the palette of the whole realm.)
+  - So Whisper-Grove's streets, courts, houses and Walks have no birdsong, and the drip instead.
   - Its pools are still ("a plaza under a foot of lit water", `Series Bible (canon).md` l.605), so they have no river sound.
 - **The Spectral Woods' forest keeps its birds.** The manuscript, which beats the bibles, sends "every bird in the Spectral Woods going up out of the willows at once" (`Book One/Chapters/21 Ten Heartbeats.md` l.12).
   - So the Deep Woods have an autumn wood with its birds by day.
   - Those birds are not retuned: only the Reach sings in tune.
-  - The bible's "No birds" is read as the city's. [PROPOSED: that reading; the owner may rule otherwise]
-- **The Rift's wind** "carries nothing and makes no sound of its own" (`Vol VI` l.109). Every Rift map in the game is indoors, so no wind plays there now. The rule is written into the module for any outdoor Rift map to come.
+  - The bible's "No birds" is read as the city's. [PROPOSED: that reading; the owner may rule otherwise] The chapter's birds rise over the Malting, whose yard the weather counts as the Reach's, so the yard has the Reach's birds.
+- **The Rift's wind** "carries nothing and makes no sound of its own" (`Vol VI` l.109, Null-Watch's palette). No wind bed plays on a Rift map. Every Rift map in the game is indoors now.
+- **The Dawning Heights.** "Sound dies fast at four thousand meters" (`Vol II` l.77). So no birds and no crickets on the Heights' open maps (the Vigil, the Chalk Cliffs).
+- **Which realm a map is in** comes from the weather's own map of regions (`WEATHER183.regionOf`), as `SOULS91.noteOf` names few maps outside the Reach. The Organum's city and road are treated like a realm of their own: birds by day, not retuned. [PROPOSED]
 - **The Rust Coast.** "Gulls, rope, bell-buoys", and the reefs that sing (`Vol II` l.292). The surf becomes a recording. The reef's drone, the chimes and the gulls are `js/cantabile17.js`'s own and unchanged. The gulls are a recording to come.
 - **Harvestmonth 419** is autumn, so the wood by day is an autumn forest (yorgen's *Autumn Forest Morasko*).
 
@@ -51,10 +53,10 @@ Every source is quoted with file and line. [PROPOSED] marks what the books do no
 | Wind | outdoors, at the weather's wind (Phase 183) | the synth's level (K below) |
 | Rain | outdoors, under a roof (low-pass 650 Hz), under stone (300 Hz) | the synth's level (K below) |
 | Surf | Port Cantabile and the Cay, at the harbour's own level | the synth's level (K below) |
-| River | the nearest running water (`t_water`, 6 or more cells in a 6-cell square) within 20 cells, from where it runs | −42 dB beside it |
+| River | the nearest running water (`t_water` on an open map, 6 or more cells in a 6-cell square) within 20 cells, from where it runs | −42 dB beside it |
 | Fire | the two nearest lit hearths, campfires or braziers within 10 cells, each from where it is | −45 dB beside it (a brazier 3 dB less) |
-| Crickets | outdoors, 19:30 to 05:30 (full from 20:30 to 04:30), not in the Reach's towns, Whisper-Grove, the Coast or the Heights; less in rain | −52 dB |
-| A wood | the Spectral Woods' forest: full by day, a third at night | −50 dB |
+| Crickets | outdoors, 19:30 to 05:30 (full from 20:30 to 04:30), not in towns, Whisper-Grove, the Coast, the Heights or the Rift; less in rain | −52 dB |
+| A wood | the Spectral Woods' forest: its birds by day, a third as loud at night | −50 dB |
 | Drip | under stone; Whisper-Grove's streets | −54 dB |
 | Still air | under stone (dungeons, vaults, crypts) | −52 dB |
 | Bird calls | outdoors, from a spot 5 to 14 cells off, placed and panned. Per second: 1.4 at dawn (05:00 to 07:30), 0.6 in the morning, 0.3 at midday, 0.45 in the evening, none from 20:00 [PROPOSED]. A fifth as many in heavy rain, none in a storm, half in a strong wind, six-tenths in a town | the loudest 100 ms about −46 dB (−48 to −42) |
@@ -74,7 +76,7 @@ A footstep on stone peaks at −44 dB, so the beds sit under your own feet.
 
 Between the measured filters, K is read on a log scale.
 
-**Thunder.** A flash now plays the recorded clap and its roll (Phase 207's take). It gets duller with distance (a low-pass from 2,600 Hz falling 520 Hz a cell, halved indoors) and quieter (from a gain of about 1.6 near to 0.7 at the furthest), and is panned as the synth was. The synth rumble stands in until the take is decoded. The level was worked out, not measured: the synth's near rumble (white noise under a 520 Hz low-pass) sits about 4.6 dB over the recorded key's measured level. The owner's ear may move it.
+**Thunder.** A flash now plays the recorded clap and its roll (Phase 207's take). It gets duller with distance (a low-pass from 2,600 Hz falling 520 Hz for each unit of the bolt's distance, which runs from 0.3 to 4; halved indoors) and quieter (from a gain of about 1.6 near to 0.7 at the furthest), and is panned as the synth was. The synth rumble stands in until the take is decoded. The level was worked out, not measured: the synth's near rumble (white noise under a 520 Hz low-pass) sits about 4.6 dB over the recorded key's measured level. The owner's ear may move it.
 
 ## How it works
 
@@ -94,9 +96,10 @@ Between the measured filters, K is read on a log scale.
 
 ## Cost, phone first
 
-- **Download:** about 1.1 MB once, with the install (42 files).
-- **Memory:** a place needs a few beds at a time, and each bed decodes to about 1.7 MB (two takes of about 9 s, at the device's 48 kHz in float). The 24 bird calls are about 2 MB more.
-  - A wooded valley by a river at dusk (wind, crickets, river, calls) holds about 7 MB.
+- **Download:** about 1.0 MB once, with the install (42 files).
+- **Memory:** the beds and calls are decoded at 24 kHz, not the device's 48 kHz: half the memory, and the recordings hold little above 12 kHz. A place needs a few beds at a time.
+  - Each bed (two takes of 5 to 10 s, in float) decodes to about 1.7 MB; the 24 calls to about 0.9 MB.
+  - A wooded valley by a river at dusk (wind, crickets, river, calls) holds about 5 MB.
   - Beds unwanted for two minutes are let go.
 - **CPU:**
   - a tick plans in microseconds: the test measures it with a hearth, the rain and the wind running, and requires it under 300 µs, four times a second;
@@ -105,7 +108,7 @@ Between the measured filters, K is read on a log scale.
 
 ## Tests
 
-`test/ambience208.test.js` has 31 checks in Node and 15 in a page.
+`test/ambience208.test.js` has 34 checks in Node and 15 in a page.
 
 In Node:
 - the files, sizes, the core cache and the sources;
@@ -119,6 +122,7 @@ In Node:
   - birds stilled by a near or hunting hound, but not by a far one lying still;
   - birds stilled by a bell, and singing again after;
   - under stone, the still air and the drip;
+  - the Heights with no crickets and no Reach birds, the Rift's silent wind, and no river underground;
   - the inn's hearth;
   - no birds in a storm;
   - a river from running water;
@@ -144,9 +148,9 @@ In a page:
 `test/sound207.test.js` was taught that `sfx/amb/` is this phase's folder.
 
 Run with the change, on this branch, all green:
-- this phase's own suite: ambience208 (46 checks, green twice running after one fix to how it reads a bed's chain);
+- this phase's own suite: ambience208 (49 checks; green again after the review's fixes);
 - the sound suites: spatial-audio, sounds138, sound207, ambient199, voices;
-- the places and weather whose sound changed: cantabile17, weather, weather183, deep16, house13, longnight17, night13;
+- the places and weather whose sound changed: cantabile17, weather, weather183, deep16, house13, longnight17, night13 (the ones the review's fixes touch were run again after them, green: spatial-audio, sounds138, sound207, ambient199, cantabile17, weather183, deep16, house13, order158);
 - the story order (every phase): order158;
 - the rest the change can reach: access, kit12, ripples, hunters13, flourish11, creature-life, dread, nerves13, life64, mutton101, phase2, skin124, partner19.
 
@@ -159,6 +163,24 @@ Run with the change, on this branch, all green:
   - the Moot-house (`lib_moot`).
 
   This phase treats them as Whisper-Grove's own (no birds, the drip). The drone's note is a lore sound and a soul's note a game rule, so neither is changed here. Changing `REALM_NOTES` would set both right.
+
+## The review (two reviewers, 21 Dec)
+
+One reviewer read the code, the other the files, the licences and the lore. What they found, and what was done:
+- **The realm of a map.** `SOULS91.noteOf` names few maps outside the Reach, so the Heights' open maps were taken for the Reach: birds in tune by day and crickets by night. The realm now comes from the weather's map of regions, with the Heights' and the Rift's maps named as a fallback.
+- **The Rift's wind** now gives way even when the weather drives it.
+- **Still water.** Water indoors and underground no longer counts as a river.
+- **The dungeon air held designed tones** (about 109, 219, 276, 525 and 588 Hz). A drone is a lore sound, so every steady narrow tone is now notched out of it.
+- **Takes that shared material.** The fireplace recording repeats itself, so its two takes shared a stretch; the fire is now yorgen's. The two rain takes now come from two recordings.
+- **The wood.** yorgen's autumn forest carried a steady low band like distant traffic; the wood is now pauliuw's forest birds.
+- **The bird calls.** A call is kept only if no second peak comes within 6 dB of its pitch, and only if it is not a near-twin of another. Its pitch is measured from the encoded file.
+- **Levels.** The fire's and the drip's takes were pulled down unevenly by the peak cap; both now meet one level, and the gains were measured again.
+- **The lore's marks.** The hounds' line in Vol VIII is itself [PROPOSED], and the book's bells are the iron-oaks, so both rules are marked [PROPOSED]. Vol II's "No birds" is the whole realm's palette, and that is now said.
+- **Memory.** The record's figures were half the truth at 48 kHz. The beds are now decoded at 24 kHz, which halves them, and the figures above are the new ones.
+- **Smaller things:**
+  - a failed fetch now holds back only its own bed;
+  - a thunder that fails to play leaves no nodes behind;
+  - a broken take can never put a curve on nothing.
 
 ## Skills used
 

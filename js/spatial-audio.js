@@ -253,7 +253,8 @@ const SPATIAL = (() => {
         let tail = g; lp.connect(g);
         if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = (audioRnd() - 0.5) * 0.6; g.connect(p); tail = p; }
         tail.connect(Audio_.sfxBus);
-        if (SOUND207.play('thunder', [], lp, ctx)) { stats.recordedThunder = (stats.recordedThunder || 0) + 1; setTimeout(() => { try { tail.disconnect(); } catch (e) { /* gone */ } }, 9500); return; }
+        let played = false; try { played = SOUND207.play('thunder', [], lp, ctx); } catch (e) { played = false; }
+        if (played) { stats.recordedThunder = (stats.recordedThunder || 0) + 1; setTimeout(() => { try { tail.disconnect(); } catch (e) { /* gone */ } }, 9500); return; }
         try { tail.disconnect(); } catch (e) { /* gone */ }
       }
     } catch (e) { /* the synth rumble */ }

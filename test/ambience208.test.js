@@ -74,6 +74,13 @@ const planAt = (id, m, hour, ents, L) => { box.G = { map: m, mapId: id, tod: hou
   check(Object.keys(p.beds).some((k) => k.startsWith('river@')), 'running water nearby: the river, from where it runs');
   const g = planAt('whispergrove', map('whispergrove', { music: 'grove', floorCells: fc }), 12, [], { x: 15, y: 8, dir: 0 });
   check(!Object.keys(g.beds).some((k) => k.startsWith('river@')), 'Whisper-Grove\'s pools lie still: no river there'); }
+{ const v = planAt('p96_vigil', map('p96_vigil', { music: 'inside' }), 23), d = planAt('p96_vigil', map('p96_vigil', { music: 'inside' }), 6);
+  check(!(v.beds.crickets && v.beds.crickets.level > 0) && d.birds === 0, 'the Dawning Heights (Sun-Peak Vigil, out in the snow): no crickets and no Reach birds');
+  box.Audio_.ctx.currentTime = 300; A.drive('wind', 0.05, 18000);
+  const r = planAt('p114_edge', map('p114_edge', { music: 'inside' }), 12), o = planAt('p20_downs', map('p20_downs'), 12);
+  check(!r.beds.wind && o.beds.wind && o.beds.wind.level > 0, 'the Rift\'s wind makes no sound of its own (Vol VI l.109); the Downs\' does');
+  const fc = {}; for (let x = 0; x < 30; x++) fc[300 + x] = 't_water';
+  check(!Object.keys(planAt('p85_dryflume', map('p85_dryflume', { music: 'root', outdoor: false, floorCells: fc }), 12, [], { x: 15, y: 9, dir: 0 }).beds).some((k) => k.startsWith('river@')), 'water underground is still water: no river'); }
 { const t = A.tuneRate(2800, 1), f = 2800 * t;
   check(A.SCALE.some((s) => Math.abs(s - f) < 0.01), 'a call at 2800 Hz is retuned onto the Reach\'s scale (' + f.toFixed(1) + ' Hz, a pentatonic on 174)');
   check(Math.abs(A.K('rain', 5200) - 4.61) < 0.01 && A.K('rain', 650) < A.K('rain', 5200) && A.K('rain', 300) < A.K('rain', 650), 'a recording takes the synth\'s level through the same filter (K by the cut, measured)'); }

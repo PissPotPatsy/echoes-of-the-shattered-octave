@@ -8,14 +8,17 @@
 //  The books decide where (lore brief in `story/Game Layer/Phase 208 - The background sounds (record).md`):
 //   * "Birdsong here is in tune" (Vol II l.18, the Reach, 174 Hz): in the Reach each bird call is retuned onto the
 //     realm's note, a pentatonic on 174 Hz [PROPOSED: the scale]. Phase 207's hedge chirps are retuned the same way.
-//   * Whisper-Grove: "the loops ... Under it, water dripping into reflecting pools. No birds." (Vol II l.349): no
-//     birdsong in its streets and courts, and the drip instead. The Spectral Woods' forest keeps its birds ("every
-//     bird in the Spectral Woods going up out of the willows at once", Book One, ch. 21): the Deep Woods.
-//   * Birds go still before the hounds (night-hummer lore, Vol VIII l.1924): a hound hunting within 20 cells, or any within 8, and after a bell ("in the silence after
-//     it, every bird in the square stopped too", Book One, ch. 4).
+//   * The Spectral Woods: "the loops ... Under it, water dripping into reflecting pools. No birds." (Vol II l.349, the
+//     realm's palette). The manuscript, which beats the bibles, sends "every bird in the Spectral Woods going up out of
+//     the willows at once" (Book One, ch. 21): so [PROPOSED] no birdsong in Whisper-Grove's streets, courts and houses,
+//     the drip instead, and birds in the forest round it (the Deep Woods). The owner's to rule.
+//   * Birds go still before the hounds (Vol VIII l.1924, itself [PROPOSED]): a hound hunting within 20 cells, or any
+//     within 8 [PROPOSED]; and after a bell [PROPOSED: any bell; the book's are the iron-oaks: "in the silence after
+//     it, every bird in the square stopped too", Book One, ch. 4].
 //   * Oakhaven by night is the hush-lamps' "soft high breathing, like a field of crickets" (Book One, ch. 1): the
 //     towns of the Reach get no crickets of their own; the lamps' whistle stays the synth it is (a lore sound).
-//   * The Rift's wind "carries nothing and makes no sound of its own" (Vol VI l.109): no wind bed there.
+//   * The Rift's wind "carries nothing and makes no sound of its own" (Vol VI l.109, Null-Watch's palette): no wind bed.
+//   * The Dawning Heights: "Sound dies fast at four thousand meters" (Vol II l.77): no birds and no crickets there.
 //  Lore sounds stay synthesized (Phase 138): bells, Songs, the drone, the hush-lamps, the reef.
 //
 //  How a bed plays: its takes are chained end to end, each fading into the next over 0.6 s (equal power), so no
@@ -44,7 +47,7 @@ const AMBIENCE208 = (() => {
   }
   // placed beds at their source, RMS at the master: a river beside you -42 dB, a fire -45, crickets -52, a wood -50,
   // the drip -54, the air under stone -52 (a footstep on stone peaks at -44); a bird call's loudest 100 ms about -46
-  const LEVEL = { river: 0.24, fire: 0.167, crickets: 0.091, woods: 0.121, drip: 0.294, deep: 0.099 };
+  const LEVEL = { river: 0.24, fire: 0.498, crickets: 0.091, woods: 0.133, drip: 0.362, deep: 0.099 };
   const CALL_GAIN = 0.106;
   // the Reach's scale: a pentatonic on the realm's note, 174 Hz [PROPOSED]
   const SCALE = (() => { const r = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3], o = []; for (let k = 2; k <= 6; k++) for (const x of r) o.push(174 * x * Math.pow(2, k)); return o; })();
@@ -69,16 +72,26 @@ const AMBIENCE208 = (() => {
 
   // ---- decoding, a bed at a time -----------------------------------------------------------------------------
   function decode(ctx, ab) { return new Promise((res, rej) => { try { const p = ctx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); } catch (e) { rej(e); } }); }
+  // decoded at 24 kHz, not the device's 48: half the memory on a phone, and the recordings hold little above 12 kHz
+  // (their sources are 32 kHz). An offline context resamples properly; the live one is the fallback.
+  let slow = null;
+  function decoder() {
+    if (slow === false) return Audio_.ctx;
+    try { const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!slow) slow = new OAC(1, 1, 24000); return slow; } catch (e) { slow = false; return Audio_.ctx; }
+  }
   async function fetchAll(name, paths) {
     if (busy.has(name)) return; busy.add(name); S.loading++;
-    const ctx = Audio_.ctx;
+    let failed = 0;
     try {
       for (const p of paths) {
         if (bufs.has(p)) continue;
-        try { const r = await fetch(p); if (!r.ok) throw new Error(r.status); bufs.set(p, await decode(ctx, await r.arrayBuffer())); S.decoded++; }
-        catch (e) { S.failed++; }
+        try {
+          const r = await fetch(p); if (!r.ok) throw new Error(r.status); const ab = await r.arrayBuffer();
+          let b; try { b = await decode(decoder(), ab.slice(0)); } catch (e) { slow = false; b = await decode(Audio_.ctx, ab); }
+          bufs.set(p, b); S.decoded++;
+        } catch (e) { failed++; S.failed++; }
       }
-    } finally { S.loading--; setTimeout(() => busy.delete(name), S.failed ? 15000 : 0); }
+    } finally { S.loading--; setTimeout(() => busy.delete(name), failed ? 15000 : 0); }
   }
   const callPaths = () => CL.calls.map((c) => c.f);
   function ready(name) {
@@ -117,6 +130,7 @@ const AMBIENCE208 = (() => {
     if (v.nextAt < t) v.nextAt = t + 0.05;
     while (v.nextAt < t + 1.5) {
       const b = bufs.get(list[v.take++ % list.length]), dur = b.duration;
+      if (!(dur > 0.3)) { v.nextAt = t + 1.5; break; }    // a broken take: never a curve on nothing
       const src = ctx.createBufferSource(), g = ctx.createGain(), at = v.nextAt, xf = Math.min(XF, dur / 3);
       src.buffer = b; g.gain.value = 0;
       // equal power: sin in, cos out
@@ -150,19 +164,25 @@ const AMBIENCE208 = (() => {
   }
 
   // ---- the place: what it holds, worked out once per map -------------------------------------------------------
-  const CITY = /^(whispergrove|p146_|p31_|p61_)/;           // Whisper-Grove's streets, courts and Walks (canopy146's)
+  const CITY = /^(whispergrove|p146_|p31_)/;                // Whisper-Grove's streets, courts, houses and Walks
+  // the realm: the weather's own map of regions (js/weather183.js regionOf), with SOULS91's notes and these names as
+  // a fallback (noteOf names few maps outside the Reach; the review of 21 Dec)
+  const HEIGHTS = /^p9[2-7]_/, RIFT = /^(p100_|p113_|p114_)/;
+  function regionOf(id) { try { if (typeof WEATHER183 !== 'undefined' && WEATHER183.regionOf) return WEATHER183.regionOf(id); } catch (e) { /* none */ } return null; }
   function noteOf(id) { try { if (typeof SOULS91 !== 'undefined' && SOULS91.noteOf) return SOULS91.noteOf(id); } catch (e) { /* the Reach */ } return 174; }
   function place(m, id) {
     if (m._a208 && m._a208.id === id) return m._a208;
-    const music = m.music || '', note = noteOf(id);
-    const woods = note === 741 || CITY.test(id);
+    const music = m.music || '', note = noteOf(id), reg = regionOf(id);
+    const woods = note === 741 || CITY.test(id) || reg === 'woods';
+    const heights = note === 528 || HEIGHTS.test(id) || reg === 'heights', rift = note === 852 || RIFT.test(id) || reg === 'rift';
+    const coast = note === 639 || reg === 'coast', organum = reg === 'organum';
     const p = {
       id, out: !!m.outdoor, music, note,
-      reach: note === 174 && !CITY.test(id),
+      reach: !woods && !heights && !rift && !coast && !organum, organum,
       city: woods && CITY.test(id),                          // no birds; the pools' drip
       woods: woods && !CITY.test(id),                        // the Spectral Woods' forest
       deep: !m.outdoor && (music === 'dungeon' || music === 'root' || music === 'mausoleum'),
-      coast: note === 639, rift: note === 852, heights: note === 528,
+      coast, rift, heights,
       town: music === 'town',
       water: [], fires: [],
     };
@@ -175,7 +195,9 @@ const AMBIENCE208 = (() => {
       const s = sq.get(key) || { x: 0, y: 0, n: 0 }; s.x += x + 0.5; s.y += y + 0.5; s.n++; sq.set(key, s);
     }
     for (const s of sq.values()) if (s.n >= 6) p.water.push({ x: s.x / s.n, y: s.y / s.n, n: s.n });
-    if (p.coast || p.city) p.water = [];   // the sea is the surf's (driven by cantabile17); Whisper-Grove's pools lie still
+    // the sea is the surf's (driven by cantabile17); Whisper-Grove's pools lie still; water indoors and underground
+    // (a cistern, a flooded gallery) is still water, not a river
+    if (p.coast || p.city || !p.out) p.water = [];
     m._a208 = p; return p;
   }
   function fires() {
@@ -248,6 +270,7 @@ const AMBIENCE208 = (() => {
     for (const { e } of fs) t.beds['fire@' + Math.round(e.x * 2) + ',' + Math.round(e.y * 2)] = { name: 'fire', at: { x: e.x, y: e.y }, level: LEVEL.fire * (e.sprite === 'brazier' ? 0.7 : 1) };
     // driven beds (rain, wind, sea): what their owners asked for in the last second
     for (const n in ext) { const o = ext[n]; if (now() - o.at < 1) t.beds[n] = { level: o.level * K(n, o.cut), cut: o.cut, driven: true }; }
+    if (P.rift) delete t.beds.wind;                        // "the voiceless wind, which carries nothing" (Vol VI l.109)
     return t;
   }
 

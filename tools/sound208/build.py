@@ -15,7 +15,7 @@
 #   python3 tools/sound208/build.py          (run from the repo root)
 import json, os, subprocess, sys, glob, hashlib
 import numpy as np
-from scipy.signal import butter, sosfilt
+from scipy.signal import butter, sosfilt, iirnotch, lfilter
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'sound207'))
 from audio import load, segments, SR
 
@@ -27,16 +27,36 @@ OUT = os.path.join(ROOT, 'sfx', 'amb')
 
 # bed: (source, seconds per take, takes, high-pass Hz, level dBFS RMS)
 BEDS = {
-    'wind':    (f'{W}/wind1/wind2.wav', 9, 2, 60, -24),            # a steady breeze, outdoors (follows the weather's wind)
-    'rain':    (f'{W}/rain-loopable/1.ogg', 9, 2, 120, -22),            # rain outdoors; under a roof the same rain through a low-pass
+    'wind':    (f'{W}/wind1/wind2.wav', 9, 2, 60, -24),             # a steady breeze, outdoors (follows the weather's wind)
+    # (review, 21 Dec) the two takes from two recordings: one file's takes shared material
+    'rain':    ([f'{W}/rain-loopable/1.ogg', f'{W}/rain-loopable/3.ogg'], 9, 2, 120, -22),   # rain outdoors; under a roof through a low-pass
     'river':   (f'{YORGEN}/02_River_High_Flow.mp3', 9, 2, 80, -24),     # running water, from the nearest channel
     'sea':     (f'{YORGEN}/05_Ocean_Surf_Chuburna.mp3', 10, 2, 60, -24),  # the Rust Coast's surf
-    'fire':    (f'{W}/fireplace-sound-loop/fire.wav', 8, 2, 120, -24),   # a hearth, a campfire, a brazier
+    # (review) the fireplace loop repeats itself inside its 29 s, so its takes shared a stretch: yorgen's fire instead
+    'fire':    (f'{YORGEN}/07_Fire_After_Rain_Forest.mp3', 8, 2, 120, -33),   # a hearth, a campfire, a brazier
     'crickets': (f'{W}/crickets-ambient-noise-loopable/crickets_1.mp3', 5, 2, 1200, -26),   # a Harvestmonth night outdoors
-    'woods':   (f'{YORGEN}/08_Autumn_Forest_Morasko.mp3', 10, 2, 120, -26),  # an autumn wood by day: leaves and its birds
-    'drip':    (f'{W}/dripping-water-loop/atmosbasement.mp3_.flac', 9, 2, 120, -28),   # water dripping under stone
+    # (review) yorgen's autumn forest carries a steady low band like distant traffic: pauliuw's forest birds instead
+    'woods':   (f'{W}/forest-bird-sounds/Forest Birds/Raw/Forest 4.wav', 10, 2, 150, -26),  # a wood by day: its birds
+    'drip':    (f'{W}/dripping-water-loop/atmosbasement.mp3_.flac', 9, 2, 120, -39),   # water dripping under stone (its drips peak high: levelled lower, so both takes meet the level)
     'deep':    (f'{W}/loopable-dungeon-ambience/dungeon_ambient_1_0.ogg', 10, 2, 40, -26),  # the air of a cave, a crypt, a vault
 }
+# (review) the dungeon ambience carries steady designed tones (about 109, 219, 276, 525 and 588 Hz): a drone is a lore
+# sound (Phase 138), so every steady narrow peak is found and notched out, and only the air is kept
+DETONE = {'deep'}
+
+def detone(x, passes=4, over=6.0):
+    """Notch every steady tone between 60 Hz and 2 kHz that stands over its neighbourhood by more than `over` dB."""
+    from scipy.signal import welch
+    from scipy.ndimage import median_filter
+    for _ in range(passes):
+        f, P = welch(x, SR, nperseg=1 << 15); D = 10 * np.log10(P + 1e-20); ex = D - median_filter(D, size=41)
+        band = (f > 60) & (f < 2000); peaks = [i for i in np.argsort(-(ex * band))[:12] if band[i] and ex[i] > over]
+        if not peaks: break
+        done = []
+        for i in peaks:
+            if any(abs(f[i] - d) < 6 for d in done): continue
+            b, a = iirnotch(f[i], 10, fs=SR); x = lfilter(b, a, x).astype(np.float32); done.append(f[i])
+    return x
 # where the bird calls come from (all CC0)
 CALLS = [
     f'{W}/bird-chirping-sounds/birdchirping071414.wav',
@@ -75,10 +95,14 @@ def level(y, db):
     pk = np.abs(y).max()
     return y * (0.89 / pk) if pk > 0.89 else y
 
-def pitch(y):
-    """The call's pitch: the strongest peak between 1 and 8 kHz, and how clearly it stands out (peak / median)."""
+def pitch(y, second_db=None):
+    """The call's pitch: the strongest peak between 1 and 8 kHz, and how clearly it stands out (peak / median).
+    With second_db, None when another peak (more than 150 Hz away) comes within second_db of it: no single pitch."""
     Y = np.abs(np.fft.rfft(y * np.hanning(len(y)), 1 << 15)); f = np.fft.rfftfreq(1 << 15, 1 / SR)
     band = (f > 1000) & (f < 8000); i = np.argmax(Y * band)
+    if second_db is not None:
+        other = band & (np.abs(f - f[i]) > 150)
+        if 20 * np.log10(Y[i] / (Y[other].max() + 1e-12)) < second_db: return None, 0.0
     return float(f[i]), float(Y[i] / (np.median(Y[band]) + 1e-12))
 
 def enc(y, path, kbps):
@@ -91,28 +115,37 @@ def main():
     for f in glob.glob(OUT + '/*.mp3'): os.remove(f)
     clips, sources = {'beds': {}, 'calls': []}, {}
     for name, (src, secs, n, hz, db) in BEDS.items():
-        x = hp(load(src), hz)
-        for i, y in enumerate(steadiest(x, secs, n)):
+        srcs = src if isinstance(src, list) else [src]
+        takes = []
+        for j, sp in enumerate(srcs):
+            x = hp(load(sp), hz)
+            if name in DETONE: x = detone(x)
+            takes += [(t, sp) for t in steadiest(x, secs, n if len(srcs) == 1 else 1)]
+        for i, (y, src) in enumerate(takes):
             rel = f'sfx/amb/{name}-{i + 1:02d}.mp3'
             enc(level(soften(y), db), os.path.join(ROOT, rel), 48)
             clips['beds'].setdefault(name, []).append(rel); sources[rel] = src.replace('/home/claude/refs/', '')
         print(f'{name:9s} {len(clips["beds"][name])} takes of {secs} s')
-    seen, n = set(), 0
+    kept, n = [], 0
     for src in CALLS:
         x = hp(load(src), 900)
         for s, t in sorted(segments(x, rel_db=-24, gap=0.05, min_len=0.12, tail_db=-40, max_len=0.9)):
             y = x[s:t]
             if len(y) < 0.12 * SR: continue
-            hz, clear = pitch(y)
-            if clear < 25: continue                      # no clear pitch: a rustle or a knock, not a call
-            key = hashlib.md5(np.round(y[:2000] * 300).astype(np.int8).tobytes()).hexdigest()
-            if key in seen: continue
-            seen.add(key); n += 1
+            hz, clear = pitch(y, 6)
+            if hz is None or clear < 25: continue        # no single clear pitch: a rustle, a knock, or two notes at once
+            # no near-twins: a call too like one already kept (normalised cross-correlation over 0.5) is left
+            def twin(a, b):
+                m = min(len(a), len(b)); a, b = a[:m] - a[:m].mean(), b[:m] - b[:m].mean()
+                c = np.correlate(a, b, 'full').max() / (np.sqrt((a * a).sum() * (b * b).sum()) + 1e-12); return c > 0.5
+            if any(twin(y, k) for k in kept): continue
+            kept.append(y); n += 1
             rel = f'sfx/amb/call-{n:02d}.mp3'
             fo = min(int(0.04 * SR), len(y) // 3); y = y.copy(); y[-fo:] *= np.linspace(1, 0, fo)
             y[:64] *= np.linspace(0, 1, 64)
             enc(level(y, CALL_LEVEL), os.path.join(ROOT, rel), 48)
-            clips['calls'].append({'f': rel, 'hz': round(hz, 1), 's': round(len(y) / SR, 3)})
+            hz2, _ = pitch(load(os.path.join(ROOT, rel)))       # the pitch as the game will hear it, from the encoded file
+            clips['calls'].append({'f': rel, 'hz': round(hz2, 1), 's': round(len(y) / SR, 3)})
             sources[rel] = src.replace('/home/claude/refs/', '')
             if n >= 24: break
         if n >= 24: break
