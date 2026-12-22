@@ -75,7 +75,7 @@ A storm's lightning is now a bolt you can see: a jagged, forking channel from th
 
 <img src="screenshots/p210-lightning.gif" alt="A bolt forking down over the clearing at night: the sky flashes with each return stroke, then the channel fades" width="100%">
 
-<img src="screenshots/p210-lightning.jpg" alt="Four bolts: a forked one 1.4 km off, a close strike over the clearing, a far one behind an oak, and the forked one again in the classic view" width="100%">
+<img src="screenshots/p210-lightning.jpg" alt="A forked bolt 1.4 km off and a close strike over the clearing, in the 3D view (above) and the classic view (below)" width="100%">
 
 ## Also new: the harbour and the rigging, recorded
 
