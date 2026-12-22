@@ -69,7 +69,22 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: the sounds of things, recorded
+## New: the background sounds
+
+Each place now has its own sound under it, recorded and following the hour and the weather:
+- the wind and the rain (a roof muffles the rain, and stone almost silences it);
+- a river from the nearest running water;
+- a fire from each hearth, campfire and brazier near you, from where it burns;
+- crickets on a Harvestmonth night;
+- the drip and still air under stone;
+- the surf at Port Cantabile;
+- thunder rolling after the flash, duller the further off it falls.
+
+The birds sing by the hour, with a dawn chorus. In the Reach they sing in tune, retuned onto the realm's note, as the books say they do. They go still when a hound is near or a bell has rung. In Whisper-Grove there are none, only water dripping into the pools. The recordings are 42 CC0 files (listed in [ASSETS.md](ASSETS.md)), saved on the device with the install.
+
+<img src="screenshots/p208-ambience.jpg" alt="What plays by place and hour: birds in tune by day and crickets by night in the Reach, the drip in Whisper-Grove, the still air under stone, the fire by a hearth" width="100%">
+
+## Also new: the sounds of things, recorded
 
 Footsteps, blows, doors, floorboards, breaking glass, the crossbow, rats, birds and the thunder are now recordings, not synthesized tones: 137 takes from 20 CC0 packs (listed in [ASSETS.md](ASSETS.md)), saved on the device with the install. A footstep sounds of the ground underfoot (stone, grass, wood or water); a blow sounds of what struck and what it struck (a blade or a blunt weapon, on flesh or on plate); no take plays twice running. The lore sounds, the bells, the Songs, the Cacophony and the foes' cries, stay made by the game, as before.
 

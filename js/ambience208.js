@@ -107,7 +107,7 @@ const AMBIENCE208 = (() => {
     let tail = lp; const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
     if (pan) { lp.connect(pan); tail = pan; }
     tail.connect(out); out.connect(ensureBus());
-    v = { id, name, out, lp, pan, nextAt: 0, take: Math.floor(rnd() * 8), srcs: [], quietSince: null, level: 0 };
+    v = { id, name, out, lp, pan, nextAt: 0, take: Math.floor(rnd() * 8), srcs: [], starts: [], quietSince: null, level: 0 };
     voices.set(id, v); S.voices++;
     return v;
   }
@@ -126,6 +126,7 @@ const AMBIENCE208 = (() => {
       src.connect(g).connect(v.lp); src.start(at); src.stop(at + dur + 0.02);
       src.onended = () => { try { g.disconnect(); } catch (e) { /* gone */ } };
       v.srcs.push(src); if (v.srcs.length > 4) v.srcs.shift();
+      v.starts.push([at, dur]); if (v.starts.length > 4) v.starts.shift();   // (for the test: where each take began)
       v.nextAt = at + dur - xf;
     }
   }

@@ -2533,6 +2533,25 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 208: the background sounds (21 Dec; `story/Game Layer/Phase 208 - The background sounds (record).md`)
+- **Ruled (the owner, 21 Dec, 20:19):** "proceed with the background sounds", under the day's rulings (no switch, saved on the device, the picks Claude's).
+- **Canon kept:**
+  - "Birdsong here is in tune" (Vol II l.18, the Reach): the Reach's birds, new calls and Phase 207's chirps alike, are retuned onto its note.
+  - "every bird in the square stopped too" after the iron-oaks ring (Book One ch. 4 l.243): a bell stills the birds.
+  - Birds go still before the hounds (night-hummer lore, l.1924 above).
+  - Oakhaven's night is the hush-lamps' "soft high breathing, like a field of crickets" (Book One ch. 1 l.181): no crickets of the town's own.
+  - Whisper-Grove: "water dripping into reflecting pools. **No birds.**" (Vol II l.349): no birdsong there, the drip instead, and its still pools make no river sound.
+  - The Spectral Woods' forest keeps its birds ("every bird in the Spectral Woods going up out of the willows at once", Book One ch. 21 l.12).
+  - The Rift's wind makes no sound (Vol VI l.109).
+- **Invented [PROPOSED]:**
+  - the Reach's scale (a pentatonic on 174 Hz);
+  - the birds' hours and rates;
+  - crickets on a Harvestmonth night in open country;
+  - the distances at which a hound stills the birds, and the 12 s a bell does;
+  - reading "No birds" as Whisper-Grove's city alone;
+  - which recording stands for which bed (`tools/sound208/sources.json`).
+- **Found:** `SOULS91.noteOf` gives the Reach's 174 Hz to Whisper-Grove's Walks, Willows, Bellyard, houses, Moot-house and the Malting's yard. Left for the owner's word.
+
 #### Phase 207: recorded sounds for physical things (21 Dec; `story/Game Layer/Phase 207 - Recorded sounds for physical things (record).md`)
 - **Ruled (the owner, 21 Dec):** no sound sits behind an Options switch; every sound is saved on the device; the picks are Claude's ("Worst case they become a temporary placeholder"); then "proceed with the sound phase", and on hearing them, "The sounds sound great". Claude's decisions on his word are items 6 to 10 of `Rulings of 21 Dec 2026.md`; only CC0 recordings ship while the repository is public.
 - **Not of the books, of the world's matter:** footsteps on stone, grass, wood and water; a blade or a blunt weapon landing on flesh or on plate; doors, floorboards, breaking glass, a crossbow, rats and birds, a thunderclap. Nothing in the books describes how these sound, so nothing of canon changes.

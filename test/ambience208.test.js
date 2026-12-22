@@ -108,11 +108,8 @@ const planAt = (id, m, hour, ents, L) => { box.G = { map: m, mapId: id, tod: hou
           return AMBIENCE208.stats();
         };
         // a hearth: decoded, chained, from where it is
-        let made = []; const bs = ctx.createBufferSource.bind(ctx); ctx.createBufferSource = function () { const s = bs(); const st = s.start.bind(s); s.start = function (when) { made.push({ when, dur: s.buffer && s.buffer.duration, b: s.buffer }); return st(...arguments); }; return s; };
         out.tavern = await run('tavern', 20, { x: 13, y: 7 }, 4, ['fire']);
-        const fireBufs = new Set(); for (const v of AMBIENCE208.voices.values()) if (v.name === 'fire') for (const s of v.srcs) fireBufs.add(s.buffer);
-        const ch = made.filter((m) => fireBufs.has(m.b)).sort((a, b) => a.when - b.when); out.chain = ch.slice(0, 4).map((m) => [m.when, m.dur]);
-        ctx.createBufferSource = bs;
+        { const v = [...AMBIENCE208.voices.values()].find((x) => x.name === 'fire'); out.chain = v ? v.starts.slice() : []; }
         out.dawn = await run('p20_downs', 6, null, 6, ['calls']);
         out.night = await run('clearing', 23, null, 3, ['crickets']);
         Weather.hold('rain');
@@ -121,6 +118,7 @@ const planAt = (id, m, hour, ents, L) => { box.G = { map: m, mapId: id, tod: hou
         out.under = await run('catacombs', 12, null, 3, ['deep', 'drip']);
         out.grove = await run('whispergrove', 7, null, 3);
         out.harbour = await run('cantabile_harbour', 12, null, 4, ['sea']); out.sea = AMBIENCE208.stats().live.includes('sea');
+        { const n0 = SPATIAL.stats.recordedThunder || 0; for (let i = 0; i < 40 && !SOUND207.ready('thunder'); i++) await wait(100); SPATIAL.rumble(1.2, 1); out.thunder = (SPATIAL.stats.recordedThunder || 0) - n0; }
         Audio_.toggleMute(); out.muted = await run('clearing', 23, null, 5); Audio_.toggleMute();
         // the cost of a tick, with a hearth, the rain and the wind running
         loadMap('tavern', { x: 13, y: 7 }); closeModal(); G.state = 'play';
@@ -140,6 +138,7 @@ const planAt = (id, m, hour, ents, L) => { box.G = { map: m, mapId: id, tod: hou
       check(r.rec.rain === true && r.rg !== null && r.rg < 0.002 && r.rainLayer > 0, 'rain: the weather keeps its level and filter, and the recording carries it (the synth rain falls silent)');
       check(r.under.live.includes('deep') && r.under.live.includes('drip'), 'the catacombs: the still air and the drip');
       check(r.grove.last.birds === 0 && r.grove.live.includes('drip'), 'Whisper-Grove at seven in the morning: no birds, the pools\' drip');
+      check(r.thunder === 1, 'thunder after a flash is the recorded clap and roll, duller with distance');
       check(r.sea, 'Port Cantabile: the recorded surf, at the level the harbour sets');
       check(r.muted.live.every((k) => !k) && r.muted.last.beds.length === 0, 'muted, nothing is asked for');
       check(r.tickUs < 300, 'a tick costs ' + r.tickUs.toFixed(0) + ' µs, four times a second');
