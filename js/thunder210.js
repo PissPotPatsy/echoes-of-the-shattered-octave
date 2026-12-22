@@ -20,7 +20,7 @@
 //      painted country at 20) that draws the channel on sky pixels;
 //    - the 3D view: js/light21.js's sky shader reads THUNDER210.skyGL(): the channel's segments as bearings and
 //      elevations, and the light in it.
-//  Switch: GFX.bolts210 ("Lightning bolts", in GFX.FX: off in the Original preset, where the flash and the overlay are as
+//  Switch: GFX.bolts210 (in GFX.FX, with no Options row of its own: off in the Original preset, where the flash and the overlay are as
 //  before). The thunder by distance plays in every preset (Rulings of 21 Dec: no sound sits behind an option), at the
 //  Options "Weather sound" level, muffled indoors; Weather sound Off leaves the thunder to the original, as it does the rain. No flashes (GFX.noFlash): no flash of the sky or the screen, and the
 //  bolt is drawn faint and steady, without its strokes. Reduce motion: the bolt is drawn, its strokes kept.
@@ -259,17 +259,25 @@ const THUNDER210 = (() => {
 
   // ---------------------------------------------------------------- the 3D view (js/light21.js's sky shader)
   const segBuf = new Float32Array(MAXSEG * 4), wBuf = new Float32Array(MAXSEG);
-  // null: nothing to draw. Else { seg: Float32Array (az0, el0, az1, el1) x 32, w: weights, n: segments, a: light }
+  // null: nothing to draw. Else { seg: Float32Array (bearing from the bolt's own, elevation, x2) x 32, w: weights, n: segments,
+  // a: light, wide, az: the bolt's bearing, box: [bearing half-width, lowest and highest elevation] with the halo's margin }
+  const wrap = (v) => ((v + Math.PI) % TAU + TAU) % TAU - Math.PI;
   function skyGL(F) {
     const a = channel();
     if (!cur || a <= 0.01 || (F && F.map && !F.map.outdoor)) return null;
-    const nseg = Math.min(MAXSEG, cur.segs.length);
+    const nseg = Math.min(MAXSEG, cur.segs.length), M = 40 / FX;   // the halo fades out within about 40 pixels
+    let hw = 0, lo = 9, hi = -9;
     for (let i = 0; i < MAXSEG; i++) {
       const s = cur.segs[i];
-      if (i < nseg) { segBuf[i * 4] = s[0]; segBuf[i * 4 + 1] = s[1]; segBuf[i * 4 + 2] = s[2]; segBuf[i * 4 + 3] = s[3]; wBuf[i] = s[4]; } else { segBuf.fill(0, i * 4, i * 4 + 4); wBuf[i] = 0; }
+      if (i < nseg) {
+        const x0 = wrap(s[0] - cur.az), x1 = wrap(s[2] - cur.az);
+        segBuf[i * 4] = x0; segBuf[i * 4 + 1] = s[1]; segBuf[i * 4 + 2] = x1; segBuf[i * 4 + 3] = s[3]; wBuf[i] = s[4];
+        hw = Math.max(hw, Math.abs(x0), Math.abs(x1)); lo = Math.min(lo, s[1], s[3]); hi = Math.max(hi, s[1], s[3]);
+      } else { segBuf.fill(0, i * 4, i * 4 + 4); wBuf[i] = 0; }
     }
+    const ce = Math.max(0.05, Math.cos(Math.min(1.45, hi + M)));
     S.drawn3d++;
-    return { seg: segBuf, w: wBuf, n: nseg, a, wide: cur.wide };
+    return { seg: segBuf, w: wBuf, n: nseg, a, wide: cur.wide, az: cur.az, box: [hw + M / ce, lo - M, hi + M] };
   }
 
   // for tests and pictures: strike now with a given number, at a given age
