@@ -95,6 +95,8 @@ const Weather = (() => {
   // (Phase 210) js/thunder210.js: each stroke is one bolt with one distance; it draws the bolt, sets the flash and sends
   // the thunder at the speed of sound. Without it (or if it declines) the old delayed thunder.
   const T210 = () => (typeof THUNDER210 !== 'undefined' ? THUNDER210 : null);
+  // (Phase 213) a joined guest's flashes are the host's (js/thunder210.js strikes them, and calls boltNow)
+  function guestLed() { try { const t = T210(); return !!(t && t.guesting && t.guesting()); } catch (e) { return false; } }
   function strike(n, oldDelay) {
     let mine = false; try { const t = T210(); mine = !!(t && t.strike(n)); } catch (e) { mine = false; }
     if (!mine) setTimeout(() => { try { Audio_.sfx.thunder(); } catch (e) { } }, oldDelay);
@@ -123,7 +125,7 @@ const Weather = (() => {
         blend = Math.min(1, blend + dt / 12);
         if (fx(state).bolt && blend > 0.4) {
           boltCd -= dt;
-          if (boltCd <= 0) { bolt = 1; const n = ++boltN; boltCd = m.boltGap(n); strike(n, m.thunderDelay(n)); }
+          if (boltCd <= 0) { if (!guestLed()) bolt = 1; const n = ++boltN; boltCd = m.boltGap(n); strike(n, m.thunderDelay(n)); }
         }
       }
       if (bolt > 0) bolt = Math.max(0, bolt - dt / 0.42);
@@ -136,7 +138,7 @@ const Weather = (() => {
       blend = Math.min(1, blend + dt / 12);
       if (f.bolt && blend > 0.4) {
         boltCd -= dt;
-        if (boltCd <= 0) { bolt = 1; boltCd = rnd(7, 17); const od = 500 + Math.random() * 1100; strike(100000 + (++oldBoltN), od); }   // its own count: the model's numbers stay its own
+        if (boltCd <= 0) { if (!guestLed()) bolt = 1; boltCd = rnd(7, 17); const od = 500 + Math.random() * 1100; strike(100000 + (++oldBoltN), od); }   // its own count: the model's numbers stay its own
       }
     }
     if (bolt > 0) bolt = Math.max(0, bolt - dt / 0.42);
@@ -264,7 +266,7 @@ const Weather = (() => {
   // it only on the next tick, and a module that reads the sky as a map loads (roads86's rain day) read the last map's
   // weather or the last day's. Same pattern as left (Phase 185).
   const liveState = () => { const m = M(); if (!m || held || pinned) return state; try { const d = m.here().draw; return STATES[d] ? d : 'clear'; } catch (e) { return state; } };
-  return { STATES, CLIMATES, tick, advance, set: setPublic, roll, apply, drawOverlay, exposure, travelFactor, riskFactor, mask, label, save, load, climateOf, hold, get state() { return liveState(); }, get left() { const m = M(); return m && !held && !pinned ? m.left() : left; }, get blend() { return blend; }, get wind() { return wind; }, get windDir() { const m = M(); return m && m.fx() && !held && !pinned ? m.windVec().ang : null; }, get pinned() { return pinned; }, get held() { return held; }, release() { pinned = false; held = false; blend = 1; pinUntil = -1; } };
+  return { boltNow() { bolt = 1; }, STATES, CLIMATES, tick, advance, set: setPublic, roll, apply, drawOverlay, exposure, travelFactor, riskFactor, mask, label, save, load, climateOf, hold, get state() { return liveState(); }, get left() { const m = M(); return m && !held && !pinned ? m.left() : left; }, get blend() { return blend; }, get wind() { return wind; }, get windDir() { const m = M(); return m && m.fx() && !held && !pinned ? m.windVec().ang : null; }, get pinned() { return pinned; }, get held() { return held; }, release() { pinned = false; held = false; blend = 1; pinUntil = -1; } };
 })();
 window.Weather = Weather;
 function weatherLine() {
