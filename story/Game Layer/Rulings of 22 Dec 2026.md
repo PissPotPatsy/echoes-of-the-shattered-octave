@@ -12,3 +12,22 @@ The owner's word on the open decisions of Phase 208 (`Phase 208 - The background
    - checking the thunder that may sound twice for one flash, and fixing it if it does.
 
 The other decisions of Phase 208 stay open: reading "No birds" as Whisper-Grove's city alone; the birds' hours and the crickets; how near a hound stills the birds; and the drone's note in Whisper-Grove's other maps.
+
+## Later the same day (11:03, his time)
+
+The owner answered the open decisions of Phases 208 to 210. His words, in the order of the two lists he answered:
+
+**Phases 208 and 209:**
+1. **Forge sounds at Jabez's anvil and your hearth:** "yes". Done in Phase 211.
+2. **The bell under the Reach's timber:** "make it louder". Phase 211 makes it twice as loud.
+3. **The gulls, louder than the old synth gulls:** "yes". They stand.
+4. **The grapnel's line, a sprung metal twang:** "see if you can find a rope recording". Phase 211 found Joseph Sardin's CC0 ropes at BigSoundBank, and the line is now a rope creaking under load.
+5. **Half the bird calls in tune:** "fewer bird calls in tune" (he gave it no number; it is read as item 5). Phase 211 makes it one in four [PROPOSED: a quarter].
+6. **Phase 208's open decisions** ("No birds" for Whisper-Grove's city alone; the birds' hours and the crickets; how near a hound stills the birds; the drone's note in Whisper-Grove's other maps): "I approve". They stand as built.
+
+**Phase 210:**
+1. **How often a strike is close, and how far the farthest falls (item 1):** "that's fine. make them look an react as closely to realistic as possible. The closer the thunder is the louder it is.  QAdd bass to the boom." That is Phase 212: the lightning and the thunder made as real as can be, the thunder louder the closer it is, with bass under the boom.
+2. **The forge (item 5):** "yes add the sounds" (as above).
+3. **Not answered (items 2 to 4):** the close strike drawn as a column and its crack, the bolt's colour, and thunder in the Reach not retuned. The cloud base at 750 m was not put to him. These stand as built [PROPOSED] until he says otherwise. Phase 212 may change the first, since he asked for the bolts to look as real as possible.
+
+"proceed": Phase 211, then Phase 212.

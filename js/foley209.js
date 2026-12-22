@@ -20,12 +20,15 @@ const FOLEY209 = (() => {
   // synth sound it replaces against the takes' median, with tools/sound209/levels.js (the record has the table). Two
   // exceptions [PROPOSED]: the synth gull peaked at -53 dB on the effects bus, barely there, so the recorded gulls sit
   // where the Reach's bird calls sit (about -41 dB on the bus); the lap, which had no synth, 6 dB under a gull.
-  const GAIN = { gull: 0.061, lap: 0.047, chain_snap: 0.169, iron_crash: 0.814, timber_groan: 0.19, timber_fall: 0.812, line: 0.287, thud: 0.336, splash: 0.267, chain_creak: 0.161, timber_tick: 0.205 };
-  const WANDER = { gull: 0.08, lap: 0.06, splash: 0.05, thud: 0.05, timber_tick: 0.04, chain_creak: 0.04 };
+  const GAIN = { gull: 0.061, lap: 0.047, chain_snap: 0.169, iron_crash: 0.814, timber_groan: 0.19, timber_fall: 0.812, line: 0.398, thud: 0.336, splash: 0.267, chain_creak: 0.161, timber_tick: 0.205,
+    // (Phase 211) the forge, at arm's length: the anvil's loudest 100 ms at -20 dB on the bus, the quench -24, the whetstone
+    // -26, the pour -28, the bellows and the bubbling -29 [PROPOSED]; the rope (line) at the old twang's -31.7
+    anvil: 0.526, quench: 0.53, bellows: 0.365, whet: 0.577, brew: 0.407, pour: 0.661 };
+  const WANDER = { gull: 0.08, lap: 0.06, splash: 0.05, thud: 0.05, timber_tick: 0.04, chain_creak: 0.04, anvil: 0.02, quench: 0.05, bellows: 0.06, brew: 0.05, pour: 0.04, whet: 0.04 };
   let seed = 0xf01e209 >>> 0;
   const rnd = () => { seed ^= seed << 13; seed >>>= 0; seed ^= seed >>> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; };
   const bufs = new Map(), busy = new Set(), last = {}, tries = new Map();
-  const S = { played: 0, decoded: 0, failed: 0, dropped: 0, rung: 0 };
+  const S = { played: 0, decoded: 0, failed: 0, dropped: 0, rung: 0, lastDur: 0 };
   const TRIES = 3, MAXLIVE = 8; let live = 0;
   const ok = () => typeof Audio_ !== 'undefined' && !!Audio_.ctx && !!Audio_.sfxBus && !Audio_.muted;
   function decode(ctx, ab) { return new Promise((res, rej) => { try { const p = ctx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); } catch (e) { rej(e); } }); }
@@ -59,7 +62,7 @@ const FOLEY209 = (() => {
     const t = ctx.currentTime, mul = [2, 3, 4][Math.floor(rnd() * 3)];
     for (const [f, a, d] of [[174 * mul, 1, 1.6], [174 * mul * 2.76, 0.35, 0.8]]) {
       const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f;
-      const peak = Math.max(0.0002, 0.05 * k * a * gain);
+      const peak = Math.max(0.0002, 0.1 * k * a * gain);   // (Phase 211: twice as loud, the owner's "make it louder")
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
       o.connect(g); let tail = g;
       if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = pan; g.connect(p); tail = p; }
@@ -69,6 +72,7 @@ const FOLEY209 = (() => {
     S.rung++;
   }
   function play(g, o) {
+    S.lastDur = 0;   // (Phase 211) set again only when a take starts
     o = o || {};
     if (!ok() || !CL[g]) return false;
     if (!has(g)) { if (!settled(g)) fetchGroup(g); return false; }
@@ -94,13 +98,13 @@ const FOLEY209 = (() => {
       const out = o.dest || Audio_.sfxBus;
       tail.connect(g1); g1.connect(out);
       live++; src.onended = () => { live = Math.max(0, live - 1); try { g1.disconnect(); } catch (e) { /* gone */ } };
-      src.start(); S.played++;
+      src.start(); S.played++; S.lastDur = src.buffer.duration / src.playbackRate.value;
       if (RINGS[g] && reach()) { try { ring(ctx, RINGS[g], Math.min(1, gain / (GAIN[g] || 1)), pan, out); } catch (e) { /* the recording alone */ } }
       return true;
     } catch (e) { return false; }
   }
   // fetch a place's groups before they are wanted (the harbour's gulls and water as you arrive)
   function warm(groups) { if (!ok()) return; for (const g of groups) if (!settled(g) && !busy.has(g)) fetchGroup(g); }
-  return { CLIPS: CL, GAIN, play, ready, settled, warm, stats: () => Object.assign({}, S, { buffers: bufs.size, live }), reseed: (n) => { seed = (n >>> 0) || 1; } };
+  return { CLIPS: CL, GAIN, play, ready, settled, warm, lastDur: () => S.lastDur, stats: () => Object.assign({}, S, { buffers: bufs.size, live }), reseed: (n) => { seed = (n >>> 0) || 1; } };
 })();
 if (typeof window !== 'undefined') window.FOLEY209 = FOLEY209;

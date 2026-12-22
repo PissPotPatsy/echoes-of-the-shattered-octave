@@ -2533,6 +2533,18 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 211: the forge, the rope, and the owner's word on the sounds (22 Dec; `story/Game Layer/Phase 211 - The forge, the rope, and the owner's word on the sounds (record).md`)
+- **Ruled (the owner, 22 Dec, 11:03; `Rulings of 22 Dec 2026.md`, "Later the same day"):** forge sounds "yes"; the Reach's timber bell "make it louder"; the gulls "yes"; the grapnel's line "see if you can find a rope recording"; "fewer bird calls in tune"; Phase 208's open decisions "I approve".
+- **Canon kept:**
+  - Forges in the Reach: Kaelen "had seen a hundred in the Reach and the Peaks and the Valley" (Book Four, Part Two Ch5-8 l.2396); Nineteen's father "had the forge by the bridge" (Book Three, Part Three Ch9-12 l.745).
+  - "everything rings" (Vol II l.18): the bell under the Reach's timber stays, louder.
+- **The game's:** Jabez's Tempering Brazier & Anvil and the brazier at your hearth are upgrades; no book puts a smithy in Oakhaven.
+- **Invented [PROPOSED]:**
+  - one bird call in four in tune;
+  - the bellows as air drawn low;
+  - the forge's levels at arm's length.
+- **Sources:** the rope, the anvil and the quench are Joseph Sardin's CC0 recordings for BigSoundBank.
+
 #### Phase 210: proper thunder and lightning (22 Dec; `story/Game Layer/Phase 210 - Proper thunder and lightning (record).md`)
 - **Ruled (the owner, 22 Dec, 07:54):** "I want  proper thunder and lightning in the game. add it as its own phase when these are all done." What it covers is Claude's reading [PROPOSED] (`Rulings of 22 Dec 2026.md` item 4).
 - **Not of the books.** The books have storms (Book Two, Part One Ch4-7 l.1197; Vol II l.239) but no thunderstorm: "thunder" and "lightning" appear only as likenesses (Book Three, Part One Ch1-4 l.351; Book One ch. 3 l.250, the day the Spire broke; ch. 21 l.130, l.134, l.144; Series Bible l.346). The thunderstorms are the game's own, and nothing of canon changes.

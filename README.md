@@ -69,7 +69,13 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: proper thunder and lightning
+## New: the forge, and a rope for the grapnel
+
+The forge now sounds like one, at Jabez's anvil in Oakhaven and at the tempering brazier on your own hearth (once you own the house on Cooper's Row). Opening the forge pumps the bellows into the coals. A repair is three to five blows of the hammer on the anvil, then the hiss of the blade going into the water. The whetstone rasps along the blade, and a brew bubbles in the pot and is poured off. The grapnel's line now creaks like a rope under load, not a metal twang. In the Reach, where everything rings, falling timber's bell-tone is louder, and only one bird call in four now sings in tune. These are recordings from BigSoundBank and OpenGameArt, all CC0, listed in [ASSETS.md](ASSETS.md) and saved on the device with the install.
+
+<img src="screenshots/p211-forge.jpg" alt="Waveforms of the 23 new takes: the rope, the hammer on the anvil, the quench, the bellows, the whetstone, the pot bubbling and poured" width="100%">
+
+## Also new: proper thunder and lightning
 
 A storm's lightning is now a bolt you can see: a jagged, forking channel from the cloud to the ground, drawn in the sky behind the trees and ridges in both views, flickering as it strikes again down the same path. Each bolt falls at its own distance and bearing, and that distance decides everything else. A strike close by lights the world, a far one only the cloud. The thunder comes after it at the speed of sound, about three seconds a kilometre, from the direction it fell: a crack and boom close by, a roll a kilometre or two off, a low rumble far away. About one strike in seven is close, and you hear the air tear. With No flashes on, the bolt is drawn faint and steady and nothing flashes. The Original look keeps the old flash with no bolt, and Weather sound Off keeps the old thunder. The thunder is 7 CC0 recordings (listed in [ASSETS.md](ASSETS.md)), saved on the device with the install.
 
