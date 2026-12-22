@@ -2550,7 +2550,7 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - birds going still before hounds (l.1924 above marks it [PROPOSED]) and the distances; any bell, not only the iron-oaks, stilling them for 12 s;
   - reading "No birds" as Whisper-Grove's city alone (no birdsong, the drip instead, its still pools silent), with birds in the forest round it;
   - which recording stands for which bed (`tools/sound208/sources.json`).
-- **Found:** `SOULS91.noteOf` gives the Reach's 174 Hz to Whisper-Grove's Walks, Willows, Bellyard, houses, Moot-house and the Malting's yard. Left for the owner's word.
+- **Found:** `SOULS91.noteOf` gives the Reach's 174 Hz to Whisper-Grove's Walks, Willows, Bellyard, houses and Moot-house. Left for the owner's word.
 
 #### Phase 207: recorded sounds for physical things (21 Dec; `story/Game Layer/Phase 207 - Recorded sounds for physical things (record).md`)
 - **Ruled (the owner, 21 Dec):** no sound sits behind an Options switch; every sound is saved on the device; the picks are Claude's ("Worst case they become a temporary placeholder"); then "proceed with the sound phase", and on hearing them, "The sounds sound great". Claude's decisions on his word are items 6 to 10 of `Rulings of 21 Dec 2026.md`; only CC0 recordings ship while the repository is public.

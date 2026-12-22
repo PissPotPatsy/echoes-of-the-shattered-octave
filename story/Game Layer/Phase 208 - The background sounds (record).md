@@ -159,7 +159,6 @@ Run with the change, on this branch, all green:
 - **The drone and a soul's note in Whisper-Grove are the Reach's.** `SOULS91.noteOf` gives 741 Hz only to `whispergrove`, `deepwoods`, `mausoleum`, `catacombs` and two prefixes. Whisper-Grove's other maps get the Reach's 174:
   - the Walks, the Willows, Under the Canopy and the Cordon (`p146_*`);
   - the Bellyard, the gallery and the houses (`p31_*`);
-  - the Malting's yard (`p61_yard`);
   - the Moot-house (`lib_moot`).
 
   This phase treats them as Whisper-Grove's own (no birds, the drip). The drone's note is a lore sound and a soul's note a game rule, so neither is changed here. Changing `REALM_NOTES` would set both right.

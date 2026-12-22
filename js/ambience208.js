@@ -87,7 +87,8 @@ const AMBIENCE208 = (() => {
         if (bufs.has(p)) continue;
         try {
           const r = await fetch(p); if (!r.ok) throw new Error(r.status); const ab = await r.arrayBuffer();
-          let b; try { b = await decode(decoder(), ab.slice(0)); } catch (e) { slow = false; b = await decode(Audio_.ctx, ab); }
+          let b; try { b = await decode(decoder(), ab.slice(0)); }
+          catch (e) { b = await decode(Audio_.ctx, ab); slow = false; }   // the offline decoder is the broken one only if the live one manages
           bufs.set(p, b); S.decoded++;
         } catch (e) { failed++; S.failed++; }
       }
@@ -336,6 +337,8 @@ const AMBIENCE208 = (() => {
   // synth's own units. It answers true when the recording carries the sound, and the caller then quiets its synth.
   function drive(name, level, cut) {
     if (!CL.beds[name] || !ctxOk()) return false;
+    // the Rift's wind makes no sound: nothing to decode, and the weather's synth stays quiet too
+    try { if (name === 'wind' && typeof G !== 'undefined' && G.map && place(G.map, G.mapId).rift) return true; } catch (e) { /* as usual */ }
     ext[name] = { level: Math.max(0, +level || 0), cut: cut || 18000, at: now() };
     if (!(level > 0)) return ready(name);
     return need(name);
