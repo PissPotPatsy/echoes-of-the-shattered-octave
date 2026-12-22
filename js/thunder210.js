@@ -33,12 +33,13 @@
 //      faint channel crawling along its base and forking; their thunder a long low roll from 2.5 km up.
 //    - A ground strike: a faint stepped leader feels its way down with its branches (a tenth of a second), then the
 //      return stroke lights the channel; the later strokes come down the main channel alone, the branches lit by the
-//      first only; in one in four a continuing current holds the channel lit a fifth of a second longer. 48 segments.
+//      first only; in one in four a continuing current holds the channel lit a fifth of a second longer. Up to 48
+//      segments (the 3D view's cap, up from 32).
 //    - The cloud lit round the bolt's top (the 3D view); a close strike leaves the eye a moment's afterimage (not with
 //      Reduce motion or No flashes) [PROPOSED].
 //    - The closer, the louder: about 4.8 dB quieter each time the distance doubles (loudAt), from 300 m to 5 km some
-//      24 dB; far thunder rolls lower and longer.
-//    - Bass under the boom: a shelf under 120 Hz (+11 dB close, +5 far), a sub-bass rumble under 70 Hz shaped like the
+//      19.5 dB; far thunder rolls lower and longer.
+//    - Bass under the boom: a shelf under 120 Hz (+10.6 dB at 300 m, +5 far), a sub-bass rumble under 70 Hz shaped like the
 //      thunder, and within 2 km a falling thump (58 to 30 Hz), through a gentle saturation so a phone's small speaker hears
 //      its harmonics; all thunder through one limiter and a soft ceiling, so the loudest never clips.
 //    - The world reacts to a strike within 1.5 km: when its thunder arrives the ground shakes a little underfoot (not with
@@ -173,7 +174,7 @@ const THUNDER210 = (() => {
   function tick(dt) {
     clock += Math.max(0, +dt || 0);
     if (cur && clock - cur.t0 > endOf(cur) + 0.6) cur = null;
-    if (after && clock - after.t0 > 1.5) after = null;
+    if (after && clock - after.t0 > endOf(after) + 1.6) after = null;   // (the afterimage fades over 1.5 s after its last stroke)
   }
   // the strokes' light at age a (s): each stroke a fast flash, the channel faintly lit between, a continuing current held
   function strokeLight(b, a) {
@@ -282,8 +283,10 @@ const THUNDER210 = (() => {
     // one limiter for all thunder, so a close strike is loud without clipping
     if (comp && comp.context === ctx) return comp;
     comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -10; comp.knee.value = 6; comp.ratio.value = 6; comp.attack.value = 0.003; comp.release.value = 0.3;
-    // and a soft ceiling after it: untouched below 0.7, rounded to at most 0.97, so the crack's first edge never clips
+    // a limiter more than a compressor: high threshold and ratio, so its automatic make-up gain stays near 1 dB and the
+    // distance's 19.5 dB between near and far come through
+    comp.threshold.value = -2; comp.knee.value = 2; comp.ratio.value = 20; comp.attack.value = 0.002; comp.release.value = 0.25;
+    // and a soft ceiling after it: untouched below 0.7, rounded to at most about 0.92, so the crack's first edge never clips
     const lim = ctx.createWaveShaper(), c = new Float32Array(2048);
     for (let i = 0; i < 2048; i++) { const x = i / 1023.5 - 1, ax = Math.abs(x); c[i] = Math.sign(x) * (ax < 0.7 ? ax : 0.7 + 0.27 * Math.tanh((ax - 0.7) / 0.27)); }
     lim.curve = c; comp.connect(lim); lim.connect(Audio_.sfxBus); return comp;
@@ -305,7 +308,7 @@ const THUNDER210 = (() => {
     const s = ctx.createBufferSource(); s.buffer = subNoise(ctx); s.loop = true; s.playbackRate.value = 0.8 + rnd() * 0.3;
     const lp1 = ctx.createBiquadFilter(), lp2 = ctx.createBiquadFilter(); lp1.type = lp2.type = 'lowpass'; lp1.frequency.value = lp2.frequency.value = 70;
     const g = ctx.createGain(), att = near < 1 ? 0.04 : near < 2.5 ? 0.15 : 0.4, dec = clamp(len, 2, 9);
-    const peak = 0.4 * k * clamp(1.3 - near * 0.12, 0.45, 1.2);
+    const peak = 0.13 * k * clamp(1.3 - near * 0.12, 0.45, 1.2);   // (into the thunder's gain after the shelf, not the shelf again)
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + att); g.gain.exponentialRampToValueAtTime(peak * 0.35, t + att + dec * 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t + att + dec);
     const sh = sat(ctx);
     s.connect(lp1); lp1.connect(lp2); lp2.connect(g); g.connect(sh); sh.connect(out);
@@ -315,7 +318,7 @@ const THUNDER210 = (() => {
       // the thump: a falling 58 to 30 Hz, the closer the harder
       const o = ctx.createOscillator(), og = ctx.createGain(), os = sat(ctx);
       o.frequency.setValueAtTime(58, t); o.frequency.exponentialRampToValueAtTime(30, t + 0.6);
-      const tp = 0.6 * k * clamp(1.4 - b.d * 0.5, 0.3, 1.25);
+      const tp = 0.2 * k * clamp(1.4 - b.d * 0.5, 0.3, 1.25);
       og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(tp, t + 0.008); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
       o.connect(og); og.connect(os); os.connect(out); o.start(t); o.stop(t + 1);
       o.onended = () => { try { os.disconnect(); og.disconnect(); } catch (e) { /* gone */ } };
@@ -348,14 +351,13 @@ const THUNDER210 = (() => {
     const kind = b.kind === 'ic' ? (km < 3 ? 'mid' : 'far') : kindOf(b.d);
     const buf = pick(kind);
     S.thunders++;
-    react(b);
     if (buf) {
       const s = ctx.createBufferSource(); s.buffer = buf;
       // far thunder rolls lower and longer
       s.playbackRate.value = (kind === 'near' ? 0.96 : kind === 'mid' ? 0.92 : 0.86) + rnd() * 0.08;
       s.connect(lp); s.start(); S.recorded++;
       if (b.close) { try { crack(ctx, lp, inside ? 0.4 : 1); } catch (e) { /* the boom alone */ } }   // (lp's gain already has the level)
-      try { bass(ctx, b, ls, inside ? 0.5 : 1, buf.duration / s.playbackRate.value); } catch (e) { warnOnce('bass', e); }
+      try { bass(ctx, b, g, inside ? 0.5 : 1, buf.duration / s.playbackRate.value); } catch (e) { warnOnce('bass', e); }
       s.onended = () => { try { tail.disconnect(); } catch (e) { /* gone */ } };
     } else {
       try { tail.disconnect(); } catch (e) { /* gone */ }
@@ -374,6 +376,9 @@ const THUNDER210 = (() => {
     const delay = b.far / 0.343;      // the speed of sound: about 3 s a kilometre
     S.log.push({ n, kind: b.kind, d: +b.d.toFixed(3), az: +b.az.toFixed(3), delay: +delay.toFixed(2), close: b.close, take: b.kind === 'ic' ? (b.far < 3 ? 'mid' : 'far') : kindOf(b.d), B: +b.B.toFixed(3) });
     if (S.log.length > 24) S.log.shift();
+    // the world reacts when the thunder arrives, heard or not (muted, Weather sound Off): on the same map, not paused
+    const map0 = typeof G !== 'undefined' ? G.mapId : null;
+    if (b.kind === 'cg' && b.d < 1.5) setTimeout(() => { try { if (typeof G !== 'undefined' && G.mapId === map0 && G.state === 'play') react(b); } catch (e) { warnOnce('react', e); } }, delay * 1000);
     // Weather sound Off leaves the thunder to the original, as it leaves the rain (js/spatial-audio.js)
     if (!weatherLevel()) return false;
     if (audioOk() && bufs.size < Object.values(CL).flat().length) fetchAll();
@@ -412,7 +417,6 @@ const THUNDER210 = (() => {
       fb[o] = (255 << 24) | ((B > 255 ? 255 : B | 0) << 16) | ((Gc > 255 ? 255 : Gc | 0) << 8) | (R > 255 ? 255 : R | 0); n++;
     };
     // (the cloud lit round the top is the 3D view's alone: in the classic view's coarse steps of light it showed as a disc)
-    if (!D) { S.drawn = n; return; }
     const { b, L } = D;
     // the afterimage: violet-green, as the eye keeps a bright line [PROPOSED]
     if (D.after) { tr = 0.78; tg = 0.95; tb = 0.82; } else { tr = 0.86; tg = 0.9; tb = 1; }
@@ -438,7 +442,7 @@ const THUNDER210 = (() => {
 
   // ---------------------------------------------------------------- the 3D view (js/light21.js's sky shader)
   const segBuf = new Float32Array(MAXSEG * 4), wBuf = new Float32Array(MAXSEG);
-  // null: nothing to draw. Else { seg: Float32Array (bearing from the bolt's own, tan(elevation), x2) x 32, w: weights,
+  // null: nothing to draw. Else { seg: Float32Array (bearing from the bolt's own, tan(elevation), x2) x 48, w: weights,
   // n: segments, a: light, wide, az: the bolt's bearing, box: [bearing half-width, lowest and highest tan(elevation)] with
   // the halo's margin }. The sky's own mapping, as the classic view draws it: a radian of bearing and a unit of
   // tan(elevation) are each FX pixels.
@@ -466,7 +470,7 @@ const THUNDER210 = (() => {
   function force(n, age) { strike(n); if (age) { cur.t0 = clock - age; if (after === cur) after.t0 = cur.t0; } return cur; }
   function bolt() { return cur; }
   // fetch the thunder before the first storm needs it
-  function warm() { if (audioOk()) fetchAll(); }
+  function warm() { if (audioOk()) { fetchAll(); try { subNoise(Audio_.ctx); } catch (e) { /* made at the first thunder */ } } }
   return { FLAG, on, make, strike, tick, flash, channel, skyGL, live, bolt, force, kindOf, panOf, warm, loudAt, bassDb, segWeight, afterimage, cloudGlow, LEADER, CLIPS: CL, stats: () => Object.assign({}, S, { buffers: bufs.size }), reseed: (k) => { rs = (k >>> 0) || 1; } };
 })();
 if (typeof window !== 'undefined') window.THUNDER210 = THUNDER210;

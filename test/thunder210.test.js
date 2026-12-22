@@ -152,6 +152,19 @@ check(!/Math\.random/.test(src.replace(/\/\/.*$/gm, '')), 'js/thunder210.js has 
         out.early = mid.thunders - s0.thunders; out.came = s1.thunders - s0.thunders; out.recorded = s1.recorded - s0.recorded; out.cracks = s1.cracks - s0.cracks; out.kind = s1.last && s1.last.take; out.booms = s1.booms - s0.booms; out.hush = s1.hushes - s0.hushes; out.shakes = s1.shakes - s0.shakes; out.last = s1.last;
         out.strikes = s1.strikes - st0; out.old = old; out.spatial = SPATIAL.stats.thunders.length - sa0;
         // a storm as it comes: the weather's own strokes strike, and only this module answers
+        // rendered offline (the whole chain: takes, crack, bass, the limiter and the ceiling): never past full scale, and a
+        // close strike much louder than a far one
+        const render1 = async (n) => {
+          const b = THUNDER210.make(n), oc = new OfflineAudioContext(2, 48000 * 6, 48000);
+          const dc = Object.getOwnPropertyDescriptor(Audio_, 'ctx'), dsb = Object.getOwnPropertyDescriptor(Audio_, 'sfxBus');
+          Object.defineProperty(Audio_, 'ctx', { get: () => oc, configurable: true }); Object.defineProperty(Audio_, 'sfxBus', { get: () => oc.destination, configurable: true });
+          try { THUNDER210.strike(n); await wait(b.far / 0.343 * 1000 + 300); } finally { Object.defineProperty(Audio_, 'ctx', dc); Object.defineProperty(Audio_, 'sfxBus', dsb); }
+          const buf = await oc.startRendering(), L = buf.getChannelData(0), R = buf.getChannelData(1);
+          let pk = 0, acc = 0, best = 0; const W = 4800;
+          for (let i = 0; i < L.length; i++) { pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i])); const m = (L[i] + R[i]) / 2; acc += m * m; if (i >= W) { const o = (L[i - W] + R[i - W]) / 2; acc -= o * o; } if (acc > best) best = acc; }
+          return { pk, loud: 10 * Math.log10(best / W + 1e-12) };
+        };
+        await wait(1500); out.near = await render1(60); out.far = await render1(6);   // (no other thunder pending: the weather is held)
         Weather.release(); let h0 = null;
         if (typeof WEATHER183 !== 'undefined' && WEATHER183.on && WEATHER183.on()) { h0 = WEATHER183.here; WEATHER183.here = function () { return Object.assign({}, h0.apply(this, arguments), { draw: 'storm' }); }; }
         else Weather.set('storm', 6);
@@ -176,6 +189,8 @@ check(!/Math\.random/.test(src.replace(/\/\/.*$/gm, '')), 'js/thunder210.js has 
       check(r.hush === 1 && r.shakes === 1, 'the world reacts: the ground shakes a little underfoot, and the birds go quiet');
       check(Math.abs(r.panAhead) < 0.05 && r.panLeft < -0.7, 'it comes from where it fell: ahead in the middle, on your left when it is on your left');
       check(r.stormStrikes >= 1 && r.old2 === 0 && r.spatial2 === 0, 'in a storm (30 s) the weather\'s strokes strike (' + r.stormStrikes + '), and there is one thunder for each: no old thunder, none of js/spatial-audio.js\'s own');
+      check(r.near.pk < 0.97 && r.far.pk < 0.97, 'rendered whole, the loudest close strike stays under full scale (peak ' + r.near.pk.toFixed(2) + ')');
+      check(r.near.loud - r.far.loud > 10, '(the owner) rendered whole, a strike 0.38 km off is ' + (r.near.loud - r.far.loud).toFixed(1) + ' dB louder than one 3.75 km off (loudest 100 ms)');
       check(r.offMine === false, 'Weather sound Off: the thunder is left to the original, as the rain is');
       check(r.origFlash === null, 'the Original preset: no bolt, the old flash');
       check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''));
