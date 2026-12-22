@@ -1618,6 +1618,10 @@ const CANTABILE17 = (function () {
     } catch (e) { return; }
     if (!inM || G.state === 'title' || T.count > 0) return;
     T.clockA = (T.clockA || 0) + dt;
+    try { if (typeof FOLEY209 !== 'undefined') FOLEY209.warm(['gull', 'lap']); } catch (e) { /* the synth */ }
+    // (Phase 209) water against the Mole, the jetties and the Cay's edge, from the nearest open water within eight
+    // cells, every few seconds outdoors
+    if (out && T.clockA > (AU.nextLap || 0)) { AU.nextLap = T.clockA + 2.6 + sndR() * 3.4; lap(); }
     if (G.mapId === HARBOUR) {
       if (T.clockA > AU.nextChime) { AU.nextChime = T.clockA + 2.4 + sndR() * 5.5; chime(); }
       if (T.clockA > AU.nextGull) { AU.nextGull = T.clockA + 9 + sndR() * 14; gull(); }
@@ -1648,8 +1652,34 @@ const CANTABILE17 = (function () {
     try { for (let i = 0; i < (n || 1); i++) { const f = 1500 + sndR() * 1400; ping(f, 0.02, 2.0, (sndR() * 2 - 1) * 0.9); ping(f * 2.4, 0.005, 1.0, 0); } } catch (e) { return; }
     capLine(TX.reef.capGrave, 20);
   }
+  // (Phase 209) the nearest open water to you, within eight cells (null if none)
+  function waterNear() {
+    const m = G.map, ft = m.floorTextures || [], fc = m.floorCells || {}, cx = Engine.cam.x | 0, cy = Engine.cam.y | 0;
+    let best = null, bd = 1e9;
+    for (let y = cy - 8; y <= cy + 8; y++) for (let x = cx - 8; x <= cx + 8; x++) {
+      if (x < 0 || y < 0 || x >= m.w || y >= m.h) continue;
+      const t = fc[y * m.w + x], n = typeof t === 'number' ? ft[t] : t;
+      if (n !== 't_water') continue;
+      const d = (x + 0.5 - Engine.cam.x) ** 2 + (y + 0.5 - Engine.cam.y) ** 2; if (d < bd) { bd = d; best = { x: x + 0.5, y: y + 0.5 }; }
+    }
+    return best;
+  }
+  function lap() {
+    if (!audioOk() || !AU.root || typeof FOLEY209 === 'undefined') return;
+    try { const at = waterNear(); if (at) FOLEY209.play('lap', { at, dest: AU.root }); } catch (e) { /* silent */ }
+  }
   function gull() {
     if (!audioOk() || !AU.root) return;
+    // (Phase 209) a recorded gull: from one of the harbour's own gulls on its bollard if one is near, else from the air
+    // somewhere off; the synth's cry until the calls are decoded
+    try {
+      if (typeof FOLEY209 !== 'undefined') {
+        const L = Engine.cam, birds = (G.ents || []).filter((e) => e && e.sprite === 'p17c_gull' && Math.hypot(e.x - L.x, e.y - L.y) < 16);
+        let at = birds.length ? birds[Math.floor(sndR() * birds.length)] : null;
+        if (!at) { const a = sndR() * Math.PI * 2, r = 6 + sndR() * 10; at = { x: L.x + Math.cos(a) * r, y: L.y + Math.sin(a) * r }; }
+        if (FOLEY209.play('gull', { at: { x: at.x, y: at.y }, dest: AU.root })) return;
+      }
+    } catch (e) { /* the synth */ }
     try {
       const ctx = AU.ctx, t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(), bp = ctx.createBiquadFilter();
       o.type = 'sawtooth'; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(1500, t + 0.14); o.frequency.exponentialRampToValueAtTime(820, t + 0.42);

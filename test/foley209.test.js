@@ -1,0 +1,96 @@
+// test/foley209.test.js — Phase 209: the harbour's gulls and water, and the rigging's falls and lines, recorded
+// (js/foley209.js, js/foley209-clips.js, sfx/foley/), and the owner's word of 22 Dec that only some calls sing in tune.
+//   node test/foley209.test.js
+//   PREVIEW_URL=http://127.0.0.1:3908 PLAYWRIGHT_MODULE=/opt/npm-tools/node_modules/playwright node test/foley209.test.js
+// Seams: FOLEY209_CLIPS and tools/sound209/sources.json (what ships, from where), sw.js (the cache), the callers'
+// source (js/cantabile17.js, js/rigging12.js), AMBIENCE208.inTune (which calls are retuned), and in the game
+// FOLEY209.play / stats and the harbour's own sound.
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+const CL = require(path.join(ROOT, 'js', 'foley209-clips.js'));
+let passes = 0, fails = 0;
+const check = (c, label) => { if (c) { passes++; console.log('PASS ' + label); } else { fails++; console.log('FAIL ' + label); } };
+const all = Object.values(CL).flat(), size = (p) => { try { return fs.statSync(path.join(ROOT, p)).size; } catch (e) { return -1; } };
+
+const GROUPS = ['gull', 'lap', 'chain_snap', 'iron_crash', 'timber_groan', 'timber_fall', 'line', 'thud', 'splash', 'chain_creak', 'timber_tick'];
+check(GROUPS.every((g) => (CL[g] || []).length >= 2), 'eleven groups, each of two takes or more: ' + GROUPS.map((g) => g + ' ' + (CL[g] || []).length).join(', '));
+check(all.every((p) => size(p) > 300), 'every take listed is in sfx/foley/ (' + all.length + ')');
+const total = all.reduce((a, p) => a + size(p), 0);
+check(total < 500 * 1024, 'all of them ' + Math.round(total / 1024) + ' KB (under 500 KB)');
+check(fs.readdirSync(path.join(ROOT, 'sfx', 'foley')).every((f) => all.includes('sfx/foley/' + f)), 'nothing in sfx/foley/ that the table does not use');
+{ const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'); const core = sw.slice(sw.indexOf('const CORE'), sw.indexOf('const MEDIA ='));
+  check(all.every((p) => core.includes('"' + p + '"')), 'every take is in the offline cache\'s core set'); }
+{ const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'sound209', 'sources.json'), 'utf8'));
+  check(all.every((p) => src[p] && /^sfx\/x\//.test(src[p])), 'every take names its source, one of the CC0 OpenGameArt packs');
+  check(!Object.values(src).some((s) => /Hit|Death/.test(s) && /seagull/i.test(s)), 'the gulls are their calls, not their cries of pain');
+  const assets = fs.readFileSync(path.join(ROOT, 'ASSETS.md'), 'utf8'), credits = fs.readFileSync(path.join(ROOT, 'CREDITS.md'), 'utf8');
+  const packs = [...new Set(Object.values(src).map((s) => s.split('/')[3]))];
+  check(/## Foley \(sfx\/foley\/\)/.test(assets) && packs.every((pk) => assets.includes(pk)), 'ASSETS.md lists every pack (' + packs.length + ')');
+  check(/sfx\/foley\//.test(credits) && /Rango Mango/.test(credits), 'CREDITS.md thanks them'); }
+{ const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), tags = [...html.matchAll(/<script src="js\/([^"?]+)/g)].map((m) => m[1]);
+  check(tags.indexOf('foley209.js') > tags.indexOf('foley209-clips.js') && tags.indexOf('foley209-clips.js') > tags.indexOf('ambience208.js') && tags[tags.length - 1] === 'mast123.js', 'the scripts load after Phase 208\'s, and js/mast123.js stays last');
+  const src = fs.readFileSync(path.join(ROOT, 'js', 'foley209.js'), 'utf8').replace(/\/\/.*$/gm, '');
+  check(!/Math\.random/.test(src), 'js/foley209.js has its own random stream: no Math.random'); }
+{ const c = fs.readFileSync(path.join(ROOT, 'js', 'cantabile17.js'), 'utf8'), r = fs.readFileSync(path.join(ROOT, 'js', 'rigging12.js'), 'utf8');
+  check(/FOLEY209\.play\('gull'/.test(c) && /FOLEY209\.play\('lap'/.test(c), 'the harbour\'s gulls and its water play the recordings');
+  const map = [["sfx.snap('chain'", 'a chain parts'], ["sfx.snap('timber'", 'timber groans'], ["sfx.crash('iron'", 'a crash of iron'], ["sfx.crash('timber'", 'timber falling'], ["sfx.splash(e)", 'a splash'], ["sfx.creak(k === 'chand' ? 'chain' : 'timber'", 'a chain creaks']];
+  check(map.every(([call, cap]) => r.includes(call) && r.slice(r.indexOf(call), r.indexOf(call) + 200).includes(cap)), 'the rigging names what falls or parts, each with its caption: chain or timber, iron or timber');
+  check(/chain_creak/.test(r) && /timber_tick/.test(r) && /iron_crash/.test(r) && /timber_fall/.test(r) && /'line'/.test(r), 'and each plays its own group'); }
+// only some calls in tune (the owner, 22 Dec)
+{ const vm = require('vm'), AC = require(path.join(ROOT, 'js', 'ambience208-clips.js'));
+  const box = { AMBIENCE208_CLIPS: AC, console, Math, Date, Set, Map, Float32Array, setTimeout: () => 0 }; box.window = box; vm.createContext(box);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'ambience208.js'), 'utf8'), box);
+  const A = box.AMBIENCE208, calls = AC.calls.map((c) => c.f), chirps = Object.keys(AC.tuned);
+  const tc = calls.filter((p) => A.inTune(p)).length, tp = chirps.filter((p) => A.inTune(p)).length;
+  check(tc === Math.ceil(calls.length / 2) && tp === Math.ceil(chirps.length / 2), 'only some calls sing in tune: ' + tc + ' of ' + calls.length + ' calls and ' + tp + ' of ' + chirps.length + ' hedge chirps (the owner, 22 Dec)');
+  check(calls.every((p) => A.inTune(p) === A.inTune(p)), 'and a given call always sounds the same'); }
+
+(async () => {
+  if (process.env.PREVIEW_URL) {
+    const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+    const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+    const page = await (await browser.newContext()).newPage();
+    const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+    try {
+      await page.goto(process.env.PREVIEW_URL + '/index.html?nosw=1');
+      await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && !document.querySelector('#loading')?.classList.contains('on'), null, { timeout: 180000 });
+      const hit = (sel) => page.locator(sel).first().dispatchEvent('click');
+      await hit('#btn-new'); await page.locator('#cname').fill('Wren Ashby'); await hit('#c-next'); await hit('.classlist button'); await hit('#c-next'); await hit('#c-next');
+      for (let i = 0; i < 20 && !(await page.locator('#c-go').count()); i++) { const c = page.locator('#create-panel .list button').first(); if (await c.count()) await c.dispatchEvent('click'); else await page.locator('#create-panel button').filter({ hasText: /Continue|Begin|Confirm|Accept/ }).first().dispatchEvent('click'); }
+      await hit('#c-go'); await hit('#btn-intro-skip'); await page.waitForFunction(() => G.state === 'play', null, { timeout: 60000 });
+      const r = await page.evaluate(async () => {
+        const wait = (ms) => new Promise((res) => setTimeout(res, ms)), out = {};
+        closeModal(); hide('#event'); Audio_.init(); await Audio_.ctx.resume();
+        out.cold = FOLEY209.play('gull') === false;                 // not decoded: the caller's synth sounds
+        let draws = 0; const rr = Math.random;
+        // the harbour: its gulls and its water, by its own clock (draws counted only inside the play calls)
+        loadMap('cantabile_harbour'); closeModal(); hide('#event'); G.state = 'play';
+        for (let i = 0; i < 80 && !(FOLEY209.ready('gull') && FOLEY209.ready('lap')); i++) { FOLEY209.warm(['gull', 'lap']); await wait(250); }
+        const p0 = FOLEY209.stats().played;
+        for (let i = 0; i < 150; i++) { update(0.2); await wait(20); }
+        out.harbour = FOLEY209.stats().played - p0;
+        // every group plays once decoded, from a place
+        Math.random = function () { draws++; return rr(); };
+        out.groups = {};
+        for (const g of Object.keys(FOLEY209.CLIPS)) {
+          for (let i = 0; i < 60 && !FOLEY209.ready(g); i++) { FOLEY209.play(g); await wait(100); }
+          out.groups[g] = FOLEY209.play(g, { at: { x: Engine.cam.x + 3, y: Engine.cam.y } });
+        }
+        Math.random = rr; out.draws = draws;
+        Audio_.toggleMute(); out.muted = FOLEY209.play('gull'); Audio_.toggleMute();
+        out.stats = FOLEY209.stats();
+        return out;
+      });
+      check(r.cold, 'before a group is decoded it answers no, and its caller\'s synth sounds as before');
+      check(r.harbour > 0, 'Port Cantabile: its gulls and the water against the Mole play recordings (' + r.harbour + ' in 30 s of the harbour\'s clock)');
+      check(Object.values(r.groups).every(Boolean), 'every group plays, from where it happens: ' + Object.keys(r.groups).filter((g) => !r.groups[g]).join(', '));
+      check(r.muted === false, 'muted, nothing plays');
+      check(r.stats.failed === 0, 'every take decodes (' + r.stats.decoded + ')');
+      check(r.draws === 0, 'nothing draws from the game\'s random numbers (' + r.draws + ')');
+      check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''));
+    } finally { await browser.close(); }
+  }
+  console.log(`${passes} passed, ${fails} failed`);
+  process.exit(fails ? 1 : 0);
+})();

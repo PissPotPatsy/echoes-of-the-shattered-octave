@@ -6,8 +6,9 @@
 //  the still air under stone, and the Rust Coast's surf (driven by js/cantabile17.js the same way).
 //
 //  The books decide where (lore brief in `story/Game Layer/Phase 208 - The background sounds (record).md`):
-//   * "Birdsong here is in tune" (Vol II l.18, the Reach, 174 Hz): in the Reach each bird call is retuned onto the
-//     realm's note, a pentatonic on 174 Hz [PROPOSED: the scale]. Phase 207's hedge chirps are retuned the same way.
+//   * "Birdsong here is in tune" (Vol II l.18, the Reach, 174 Hz): in the Reach bird calls are retuned onto the realm's
+//     note, a pentatonic on 174 Hz (the owner, 22 Dec: "the pitch sounds fine"). Only some: "only some will call",
+//     so a fixed half of the calls, and of Phase 207's hedge chirps, sing in tune [PROPOSED: half].
 //   * The Spectral Woods: "the loops ... Under it, water dripping into reflecting pools. No birds." (Vol II l.349, the
 //     realm's palette). The manuscript, which beats the bibles, sends "every bird in the Spectral Woods going up out of
 //     the willows at once" (Book One, ch. 21): so [PROPOSED] no birdsong in Whisper-Grove's streets, courts and houses,
@@ -282,13 +283,18 @@ const AMBIENCE208 = (() => {
     for (const s of SCALE) { const d = Math.abs(Math.log(s / f)); if (d < bd) { bd = d; best = s; } }
     return clamp(best / hz, 0.6, 1.6);
   }
+  // (the owner, 22 Dec: "the pitch sounds fine. only some will call") half the calls sing in tune: a fixed half, the
+  // even ones in each list, so a given call always sounds the same, retuned or as it was recorded [PROPOSED: half]
+  const TUNED_CALLS = new Set(CL.calls.filter((c, i) => i % 2 === 0).map((c) => c.f));
+  const TUNED_207 = new Set(Object.keys(CL.tuned || {}).sort().filter((p, i) => i % 2 === 0));
+  const inTune = (path) => TUNED_CALLS.has(path) || TUNED_207.has(path);
   function call(L, tune) {
     const ctx = Audio_.ctx, c = CL.calls[Math.floor(rnd() * CL.calls.length)], b = bufs.get(c.f); if (!b) return;
     const a = rnd() * Math.PI * 2, r = 5 + rnd() * 9, at = { x: L.x + Math.cos(a) * r, y: L.y + Math.sin(a) * r };
     const mx = (typeof SPATIAL !== 'undefined' && SPATIAL.mix) ? SPATIAL.mix(L, at, 0) : { pan: 0, gain: 0.6, cutoff: 12000 };
     const src = ctx.createBufferSource(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
     src.buffer = b; let rate = 0.94 + rnd() * 0.12;
-    if (tune) { rate = tuneRate(c.hz, rate); S.tuned++; }
+    if (tune && inTune(c.f)) { rate = tuneRate(c.hz, rate); S.tuned++; }
     src.playbackRate.value = rate;
     g.gain.value = CALL_GAIN * mx.gain * (0.6 + rnd() * 0.5); lp.type = 'lowpass'; lp.frequency.value = mx.cutoff;
     let tail = lp; src.connect(lp);
@@ -350,7 +356,7 @@ const AMBIENCE208 = (() => {
     try { if (typeof SOUND207 !== 'undefined' && SOUND207.setTuner) SOUND207.setTuner((key, path, rate) => {
       if (key !== 'bird' || typeof G === 'undefined' || !G.map) return 0;
       const P = place(G.map, G.mapId); if (!P.reach) return 0;
-      const hz = CL.tuned && CL.tuned[path]; if (!hz) return 0;
+      const hz = CL.tuned && CL.tuned[path]; if (!hz || !inTune(path)) return 0;
       S.tuned++; return tuneRate(hz, rate);
     }); } catch (e) { /* as it was */ }
     // a bell stills the birds (and the bell's own sound is untouched)
@@ -369,7 +375,7 @@ const AMBIENCE208 = (() => {
 
   return {
     CLIPS: CL, K, KCUT, LEVEL, CALL_GAIN, SCALE, stats: () => Object.assign({}, S, { voices: voices.size, buffers: bufs.size, live: [...voices.keys()] }),
-    tick, plan, place, drive, ready, need, tuneRate, birdRate, cricketLevel, hushBirds,
+    tick, plan, place, drive, ready, need, tuneRate, inTune, birdRate, cricketLevel, hushBirds,
     reseed: (n) => { seed = (n >>> 0) || 1; }, voices, want, dropStale,
   };
 })();
