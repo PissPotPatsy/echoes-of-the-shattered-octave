@@ -37,14 +37,14 @@ Every source is quoted with file and line. [PROPOSED] marks what the books do no
   - So Whisper-Grove's streets, courts, houses and Walks have no birdsong, and the drip instead.
   - Its pools are still ("a plaza under a foot of lit water", `Series Bible (canon).md` l.605), so they have no river sound.
 - **The Spectral Woods' forest keeps its birds.** The manuscript, which beats the bibles, sends "every bird in the Spectral Woods going up out of the willows at once" (`Book One/Chapters/21 Ten Heartbeats.md` l.12).
-  - So the Deep Woods have an autumn wood with its birds by day.
+  - So the Deep Woods have a wood with its birds by day.
   - Those birds are not retuned: only the Reach sings in tune.
   - The bible's "No birds" is read as the city's. [PROPOSED: that reading; the owner may rule otherwise] The chapter's birds rise over the Malting, whose yard the weather counts as the Reach's, so the yard has the Reach's birds.
 - **The Rift's wind** "carries nothing and makes no sound of its own" (`Vol VI` l.109, Null-Watch's palette). No wind bed plays on a Rift map. Every Rift map in the game is indoors now.
 - **The Dawning Heights.** "Sound dies fast at four thousand meters" (`Vol II` l.77). So no birds and no crickets on the Heights' open maps (the Vigil, the Chalk Cliffs).
 - **Which realm a map is in** comes from the weather's own map of regions (`WEATHER183.regionOf`), as `SOULS91.noteOf` names few maps outside the Reach. The Organum's city and road are treated like a realm of their own: birds by day, not retuned. [PROPOSED]
 - **The Rust Coast.** "Gulls, rope, bell-buoys", and the reefs that sing (`Vol II` l.292). The surf becomes a recording. The reef's drone, the chimes and the gulls are `js/cantabile17.js`'s own and unchanged. The gulls are a recording to come.
-- **Harvestmonth 419** is autumn, so the wood by day is an autumn forest (yorgen's *Autumn Forest Morasko*).
+- **Harvestmonth 419** is autumn. An autumn forest recording (yorgen's *Autumn Forest Morasko*) was the first choice for the wood, but the review heard a steady low band like distant traffic in it, so the wood is pauliuw's forest birds (see the review).
 
 ## What plays, and where
 
