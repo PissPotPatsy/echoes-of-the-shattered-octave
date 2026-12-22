@@ -48,6 +48,9 @@ check(/0\.1 \* k \* a \* gain/.test(fol), 'the Reach\'s timber rings twice as lo
         let draws = 0; const rr = Math.random; Math.random = function () { if (/forge211|foley209/.test(new Error().stack || '')) draws++; return rr(); };
         // open the forge at Jabez's anvil: the bellows
         const anvil = G.ents.find((e) => e.use === 'house_forge');
+        // away from it, the panel opened from the pack (a herb, a shard) does not pump bellows in the open air
+        const oa = FORGE211.stats().opened; renderCrafting(); out.awayOpened = FORGE211.stats().opened - oa; closeModal(); G.state = 'play';
+        Engine.cam.x = anvil.x + 1; Engine.cam.y = anvil.y;
         const f0 = FOLEY209.stats().played, o0 = FORGE211.stats().opened;
         useDeco(anvil); out.panel = G.openPanel; out.opened = FORGE211.stats().opened - o0;
         await wait(1200); out.bellows = FOLEY209.stats().played - f0;
@@ -73,6 +76,7 @@ check(/0\.1 \* k \* a \* gain/.test(fol), 'the Reach\'s timber rings twice as lo
       });
       check(r.hasForge && r.warmed >= 1 && r.ready.length === 0, 'arriving in Oakhaven fetches the forge\'s recordings, and they decode (' + (r.ready.join(', ') || 'all') + ')');
       check(r.panel === 'craft' && r.opened === 1 && r.bellows === 2, 'opening the forge at Jabez\'s anvil: two pulls of the bellows (' + r.bellows + ')');
+      check(r.awayOpened === 0, 'opened away from the coals (from the pack), the forge panel pumps no bellows');
       check(r.reopened === 1, 'the panel re-drawn after an action does not pump the bellows again');
       check(r.repair[0] === 1 && r.repair[1] === 2 && r.old.hit === 0, 'Forge Repair: the hammer on the anvil, then the quench as its ring dies (' + r.repair.join(' then ') + '), not the old hammer');
       check(r.whet === 1 && r.old.swing === 0, 'the whetstone: stone along the blade, not the old swing');

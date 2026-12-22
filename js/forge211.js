@@ -11,7 +11,8 @@
 //  packs, all CC0; ASSETS.md, "Foley"). No switch (Rulings of 21 Dec: no sound sits behind an option). Until a group is
 //  decoded the old sound plays (the hammer on the blade, the swing, the pickup), and the groups are fetched when you
 //  arrive on a map that has a forge, so they are ready by the time you use it.
-//  The forge is the game's: "Jabez's Tempering Brazier & Anvil" (Jabez Barker the tanner's, named in Phase 114) and the
+//  The forge is the game's: "Jabez's Tempering Brazier & Anvil" (Jabez Barker the tanner's, renamed in the Rulings of 23
+//  Nov, Vol VIII l.2457) and the
 //  brazier at your hearth are upgrades, not of the books; the sounds are what a forge sounds like, and no line of the books
 //  is changed. [PROPOSED: the bellows are air drawn low, no leather bellows being on hand]
 // ============================================================
@@ -40,8 +41,7 @@ const FORGE211 = (() => {
   // Forge Repair: the hammer, then the quench as the last blow's ring dies
   function repair() {
     S.repairs++;
-    if (!ready('anvil')) { S.fallback++; warm(); return false; }
-    play('anvil');
+    if (!play('anvil')) { S.fallback++; warm(); return false; }
     const d = lastDur() || 2.8;
     later(Math.max(400, (d - 0.25) * 1000), () => play('quench'));
     return true;
@@ -58,14 +58,21 @@ const FORGE211 = (() => {
   // a map with a forge on it: Oakhaven (Jabez's anvil) and your house on Cooper's Row (the hearth)
   function hasForge(m) { try { return !!(m && m.ents ? m.ents : (typeof G !== 'undefined' && G.ents) || []).some((e) => e && e.use === 'house_forge'); } catch (e) { return false; } }
 
-  // the panel: opened (not re-drawn after a repair or a brew) sounds the bellows
+  // the bellows sound only where there are coals: at Jabez's anvil or your hearth's brazier (not the workbench table),
+  // within reach, when the panel opens (not when it is re-drawn after an action, nor on the way back from the reeds)
+  function atCoals() {
+    try {
+      const p = Engine.cam;
+      return (G.ents || []).some((e) => e && e.use === 'house_forge' && e.sprite !== 'table' && Math.hypot(e.x - p.x, e.y - p.y) < 2.5);
+    } catch (e) { return false; }
+  }
   try {
     if (typeof renderCrafting === 'function') {
       const _rc = renderCrafting;
       renderCrafting = function () {
-        const wasOpen = typeof G !== 'undefined' && G.openPanel === 'craft';
+        const wasOpen = typeof G !== 'undefined' && (G.openPanel === 'craft' || G.openPanel === 'reeds');
         const r = _rc.apply(this, arguments);
-        try { if (!wasOpen && typeof G !== 'undefined' && G.openPanel === 'craft') open(); } catch (e) { warnOnce('open', e); }
+        try { if (!wasOpen && typeof G !== 'undefined' && G.openPanel === 'craft' && atCoals()) open(); } catch (e) { warnOnce('open', e); }
         return r;
       };
     }
@@ -73,10 +80,10 @@ const FORGE211 = (() => {
   try {
     if (typeof loadMap === 'function') {
       const _lm = loadMap;
-      loadMap = function () { const r = _lm.apply(this, arguments); try { if (hasForge({ ents: G.ents })) warm(); } catch (e) { warnOnce('load', e); } return r; };
+      loadMap = function () { timers.forEach(clearTimeout); timers.clear(); const r = _lm.apply(this, arguments); try { if (hasForge({ ents: G.ents })) warm(); } catch (e) { warnOnce('load', e); } return r; };
     }
   } catch (e) { warnOnce('wrapLoad', e); }
 
-  return { GROUPS, open, repair, whet, brew, warm, hasForge, stats: () => Object.assign({}, S, { pending: timers.size }) };
+  return { GROUPS, open, repair, whet, brew, warm, hasForge, atCoals, stats: () => Object.assign({}, S, { pending: timers.size }) };
 })();
 if (typeof window !== 'undefined') window.FORGE211 = FORGE211;

@@ -244,18 +244,18 @@ Phases 209 and 211 (js/foley209.js, js/forge211.js) play single recorded takes w
 - what `js/rigging12.js` brings down or sets moving: a chain parting, an iron chandelier falling, scaffolding timber groaning and falling, the grapnel's line drawn taut (a rope creaking under load, since Phase 211), a landing, a foe shoved off the bank, a splash, a chain creaking and timber ticking;
 - (Phase 211) the forge at Jabez's anvil and your hearth: the hammer on the anvil, the quench, the bellows, the whetstone, the brewing pot bubbling and poured.
 
-Each take's source is in `tools/sound209/sources.json`, and each group's level is in the Phase 209 record (measured with `tools/sound209/levels.js`). Every pack is CC0. Joseph Sardin's recordings for BigSoundBank are his own, released under CC0 on their pages.
+Each take's source is in `tools/sound209/sources.json`, and each group's level is in the Phase 209 and Phase 211 records (measured with `tools/sound209/levels.js` and its rule). Every pack is CC0. Joseph Sardin's recordings for BigSoundBank are his own, released under CC0 on their pages.
 
 | Pack | Author | Licence | Page | Used for | Takes |
 |---|---|---|---|---|---|
 | *100 CC0 metal and wood SFX* (`100-cc0-metal-and-wood-sfx`) | rubberduck | CC0 | https://opengameart.org/content/100-cc0-metal-and-wood-sfx | chain_snap, timber_fall, timber_groan, timber_tick | 11 |
 | *75 CC0 breaking / falling / hit sfx* (`75-cc0-breaking-falling-hit-sfx`) | rubberduck | CC0 | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx | chain_snap, iron_crash, timber_fall | 10 |
 | *Solo Seagull Sound Effects* (`solo-seagull-sound-effects`) | Rango Mango | CC0 | https://opengameart.org/content/solo-seagull-sound-effects | gull | 10 |
-| *Anvil #1 and #2; Quenching, cooling* (`bsb-forge`) | Joseph Sardin (BigSoundBank) | CC0 | https://bigsoundbank.com/anvil-1-s3589.html, https://bigsoundbank.com/sound-3590-enclume-2.html, https://bigsoundbank.com/quenching-cooling-5-s1698.html (and 1694 to 1696) | anvil, quench | 8 |
+| *Anvil #1 and #2; Quenching, cooling* (`bsb-forge`) | Joseph Sardin (BigSoundBank) | CC0 | https://bigsoundbank.com/anvil-1-s3589.html, https://bigsoundbank.com/anvil-2-s3590.html, https://bigsoundbank.com/quenching-cooling-1-s1694.html, -2-s1695, -3-s1696 | anvil, quench | 8 |
 | *12 wet towel hitting/falling/punching floor sounds* (`12-wet-towel-hittingfallingpunching-floor-sounds`) | qubodup | CC0 | https://opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds | thud | 6 |
 | *35 wooden cracks/hits/destructions* (`35-wooden-crackshitsdestructions`) | Independent.nu | CC0 | https://opengameart.org/content/35-wooden-crackshitsdestructions | timber_groan | 6 |
 | *40 CC0 water / splash / slime SFX* (`40-cc0-water-splash-slime-sfx`) | rubberduck | CC0 | https://opengameart.org/content/40-cc0-water-splash-slime-sfx | splash | 6 |
-| *Rope; Rope #1; Rope #2* (`bsb-rope`) | Joseph Sardin (BigSoundBank) | CC0 | https://bigsoundbank.com/rope-s0554.html, https://bigsoundbank.com/sound-3420-corde-1.html, https://bigsoundbank.com/sound-3421-corde-2.html | line | 6 |
+| *Rope; Rope #1; Rope #2* (`bsb-rope`) | Joseph Sardin (BigSoundBank) | CC0 | https://bigsoundbank.com/rope-s0554.html, https://bigsoundbank.com/rope-1-s3420.html, https://bigsoundbank.com/rope-2-s3421.html | line | 6 |
 | *Chain winch sounds* (`chain-winch-sounds`) | bart | CC0 | https://opengameart.org/content/chain-winch-sounds | chain_creak | 4 |
 | *Fantasy Sound Effects (Tinysized SFX)* (`fantasy-sound-effects-tinysized-sfx`) | Vehicle | CC0 | https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx | pour, whet | 4 |
 | *Water Waves* (`water-waves`) | transitking | CC0 | https://opengameart.org/content/water-waves | lap | 4 |
