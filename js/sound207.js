@@ -81,7 +81,7 @@ const SOUND207 = (() => {
     } catch (e) { return b; }
   }
   function decode(ctx, ab) { return new Promise((res, rej) => { try { const p = ctx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); } catch (e) { rej(e); } }); }
-  let lastTry = -1e9;
+  let lastTry = -1e9, tuner = null;
   async function load(ctx) {
     // once at a time; after a failed take (no network before the offline cache was filled), again 15 s later
     const now = Date.now(); if (S.loading || !ctx || now - lastTry < 15000) return; S.loading = true; lastTry = now;
@@ -111,6 +111,8 @@ const SOUND207 = (() => {
     last[id] = have[i];
     const src = ctx.createBufferSource(); src.buffer = bufs.get(have[i]);
     const w = WANDER[key] || 0; if (w) src.playbackRate.value = 1 + (rnd() * 2 - 1) * w;
+    // (Phase 208) a take may be retuned where the world sings in tune: the Reach's birds (js/ambience208.js)
+    if (tuner) { try { const r = tuner(key, have[i], src.playbackRate.value); if (r > 0) src.playbackRate.value = r; } catch (e) { /* as it was */ } }
     const g = ctx.createGain(); g.gain.value = (GAIN[key + '|' + grp] || 1) * (1 + (rnd() * 2 - 1) * 0.08);
     src.connect(g).connect(dest); src.start();
     S.played++;
@@ -125,6 +127,6 @@ const SOUND207 = (() => {
     try { if (Audio_.ctx) load(Audio_.ctx); } catch (e) { /* not yet */ }
   }
 
-  return { CLIPS, GAIN, WANDER, group, metal, ready, play, load, stats: () => Object.assign({}, S, { decoded: bufs.size }), reseed: (n) => { seed = (n >>> 0) || 1; } };
+  return { CLIPS, GAIN, WANDER, group, metal, ready, play, load, setTuner: (fn) => { tuner = typeof fn === 'function' ? fn : null; }, stats: () => Object.assign({}, S, { decoded: bufs.size }), reseed: (n) => { seed = (n >>> 0) || 1; } };
 })();
 if (typeof window !== 'undefined') window.SOUND207 = SOUND207;

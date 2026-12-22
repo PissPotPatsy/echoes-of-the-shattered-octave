@@ -1610,7 +1610,10 @@ const CANTABILE17 = (function () {
       AU.root.gain.setTargetAtTime(inM ? 1 : 0, t, 0.3);
       AU.drone.g.gain.setTargetAtTime(inM ? (out ? 0.05 : 0.016) * hush : 0, t, 0.5);
       for (const [i, k] of [[0, 1], [1, 2.003], [2, 0.5]]) AU.drone.o[i].frequency.setTargetAtTime(B.NOTE_HZ[T.key] * k, t, 0.9);
-      AU.surf.g.gain.setTargetAtTime(inM ? (out ? 0.06 : 0.02) * hush : 0, t, 0.5);
+      // (Phase 208) the recorded surf (js/ambience208.js) carries the same level once decoded; the synth until then
+      const surf = inM ? (out ? 0.06 : 0.02) * hush : 0;
+      let rec = false; try { rec = typeof AMBIENCE208 !== 'undefined' && AMBIENCE208.drive('sea', surf, out ? 2400 : 700); } catch (e) { rec = false; }
+      AU.surf.g.gain.setTargetAtTime(rec ? 0 : surf, t, 0.5);
       AU.surf.lp.frequency.setTargetAtTime(out ? 620 : 240, t, 0.5);
     } catch (e) { return; }
     if (!inM || G.state === 'title' || T.count > 0) return;
