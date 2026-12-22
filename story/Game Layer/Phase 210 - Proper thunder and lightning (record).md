@@ -119,7 +119,7 @@ In a page:
 - the Original preset keeps the old flash;
 - no page errors.
 
-SUITES_LINE
+After the reviewers' fixes, these suites were run in a browser against this branch, all green: thunder210 (36), gpu18 (20), light21 (21), skies14 (51), deepsky113 (19), weather183 (36), weather (2), spatial-audio (42), access (47), presets (7), order158 (12), sound207 (29), canopy146 (31), cinema14 (12), and earlier sky, synod15 and ambience208. Two frame-equality suites, gpu18 and deepsky113, each went red once while another browser shared the machine, and were green run again alone: the first time on the 3D view's Medium and Cinematic frames in the vault, the second time on one 3D frame of a lamp-lit Oakhaven street with the weather held clear. The skill's notes name both as load-sensitive. The long WebGL suite r3d21 was run on its own: 24 passed.
 
 ## Skills used
 
