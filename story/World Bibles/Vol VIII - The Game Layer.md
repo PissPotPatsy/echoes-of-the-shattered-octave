@@ -2533,6 +2533,17 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 210: proper thunder and lightning (22 Dec; `story/Game Layer/Phase 210 - Proper thunder and lightning (record).md`)
+- **Ruled (the owner, 22 Dec, 07:54):** "I want  proper thunder and lightning in the game. add it as its own phase when these are all done." What it covers is Claude's reading [PROPOSED] (`Rulings of 22 Dec 2026.md` item 4).
+- **Not of the books.** The books have storms (Book Two, Part One Ch4-7 l.1197; Vol II l.239) but no thunderstorm: "thunder" and "lightning" appear only as likenesses (Book Three, Part One Ch1-4 l.351; Book One ch. 3 l.250, the day the Spire broke; ch. 21 l.130, l.134, l.144; Series Bible l.346). The thunderstorms are the game's own, and nothing of canon changes.
+- **Invented [PROPOSED]:**
+  - each stroke a bolt with one distance (0.3 to 5 km, about one in seven within 0.7 km), its bearing, a channel from a 750 m cloud base with one to three branches, and one to four return strokes;
+  - the flash by distance; the thunder at the speed of sound, by distance (a crack and boom, a roll, a rumble), panned from the bearing;
+  - a close strike's tearing crack, and its channel drawn as a column;
+  - the bolt blue-white, after Jory Quill's "lightning-strike afterimage" and "blue-white line" (Book One ch. 21 l.134, l.144);
+  - thunder in the Reach not retuned: Vol II l.18's "everything rings" is read as the sounds near at hand.
+- **Found:** the thunder was not doubled; the classic view's 2D wash ignored No flashes (fixed).
+
 #### Phase 209: the harbour's gulls and water, and the rigging's falls (22 Dec; `story/Game Layer/Phase 209 - The harbour's gulls and water, and the rigging's falls (record).md`)
 - **Ruled (the owner, 22 Dec, 07:49):** "the pitch sounds fine. only some will call. ... also you may proceed" (`Rulings of 22 Dec 2026.md`).
 - **Canon kept:**

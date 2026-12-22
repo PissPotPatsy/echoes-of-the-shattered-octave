@@ -38,7 +38,7 @@ const Weather = (() => {
   // dice. Off: every path below is today's, Math.random included. A held or hand-pinned sky is today's in both.
   const M = () => (typeof WEATHER183 !== 'undefined' && WEATHER183.on && WEATHER183.on()) ? WEATHER183 : null;
   const gameHours = () => (typeof G !== 'undefined' && G ? (Number(G.day) || 0) * 24 + (Number(G.tod) || 0) * 24 : 0);
-  let pinUntil = -1, boltN = 0, lastMap = null;
+  let pinUntil = -1, boltN = 0, oldBoltN = 0, lastMap = null, lastFlash = 0;
 
   function climateOf(mapId) { return CLIMATES[CLIMATE_OF[mapId]] || CLIMATES.reach; }
   function fx(s) { return STATES[s] || STATES.clear; }
@@ -92,8 +92,16 @@ const Weather = (() => {
     for (let i = 0; left <= 0 && i < 12; i++) { const over = -left; roll(); left -= over; }
     if (left <= 0) left = 3;
   }
+  // (Phase 210) js/thunder210.js: each stroke is one bolt with one distance; it draws the bolt, sets the flash and sends
+  // the thunder at the speed of sound. Without it (or if it declines) the old delayed thunder.
+  const T210 = () => (typeof THUNDER210 !== 'undefined' ? THUNDER210 : null);
+  function strike(n, oldDelay) {
+    let mine = false; try { const t = T210(); mine = !!(t && t.strike(n)); } catch (e) { mine = false; }
+    if (!mine) setTimeout(() => { try { Audio_.sfx.thunder(); } catch (e) { } }, oldDelay);
+  }
   function tick(dt) {
     if (!G.map) return;
+    try { const t = T210(); if (t) t.tick(dt); } catch (e) { /* the old flash */ }
     // A test or a capture may set UPG.weather by hand; adopt it as an override.
     if (typeof UPG === 'object' && UPG && UPG.weather !== wrote) {
       const want = ALIAS[UPG.weather] || UPG.weather;
@@ -115,7 +123,7 @@ const Weather = (() => {
         blend = Math.min(1, blend + dt / 12);
         if (fx(state).bolt && blend > 0.4) {
           boltCd -= dt;
-          if (boltCd <= 0) { bolt = 1; const n = ++boltN; boltCd = m.boltGap(n); setTimeout(() => { try { Audio_.sfx.thunder(); } catch (e) { } }, m.thunderDelay(n)); }
+          if (boltCd <= 0) { bolt = 1; const n = ++boltN; boltCd = m.boltGap(n); strike(n, m.thunderDelay(n)); }
         }
       }
       if (bolt > 0) bolt = Math.max(0, bolt - dt / 0.42);
@@ -128,7 +136,7 @@ const Weather = (() => {
       blend = Math.min(1, blend + dt / 12);
       if (f.bolt && blend > 0.4) {
         boltCd -= dt;
-        if (boltCd <= 0) { bolt = 1; boltCd = rnd(7, 17); setTimeout(() => { try { Audio_.sfx.thunder(); } catch (e) { } }, 500 + Math.random() * 1100); }
+        if (boltCd <= 0) { bolt = 1; boltCd = rnd(7, 17); const od = 500 + Math.random() * 1100; strike(100000 + (++oldBoltN), od); }   // its own count: the model's numbers stay its own
       }
     }
     if (bolt > 0) bolt = Math.max(0, bolt - dt / 0.42);
@@ -139,7 +147,10 @@ const Weather = (() => {
     const tint = state === 'mist' ? [196, 200, 214] : state === 'snow' ? [188, 200, 220] : state === 'storm' ? [40, 44, 60] : state === 'rain' ? [74, 82, 100] : state === 'overcast' ? [96, 98, 110] : [0, 0, 0];
     const m = M(), live = !!m && !held && !pinned, w = live ? m.here() : null;
     if (typeof Engine !== 'undefined' && Engine.setWeather) {
-      const flash = bolt * (0.55 + 0.45 * (m ? m.flicker() : Math.random()));
+      let flash = bolt * (0.55 + 0.45 * (m ? m.flicker() : Math.random()));
+      // (Phase 210) the bolt's own strokes and distance set the flash
+      try { const t = T210(), tf = t ? t.flash() : null; if (tf != null) flash = tf; } catch (e) { /* the old flash */ }
+      lastFlash = flash;
       if (live && m.fx()) {
         // Phase 183 (the new look): the place's own cloud and fog, on the state's tint and darkness
         Engine.setWeather({ haze: Math.max(f.haze * b, w.fog * 0.32 + (w.rain + w.snow) * 0.06), dark: f.dark * b, cloud: (0.5 * f.cloud + 0.5 * w.cloud) * (0.55 + 0.45 * b), tint, flash });
@@ -244,7 +255,10 @@ const Weather = (() => {
     if (state === 'overcast') ctx.fillStyle = `rgba(70,74,88,${(0.10 * b).toFixed(3)})`, ctx.fillRect(0, 0, w, h);
     if (state === 'storm') ctx.fillStyle = `rgba(24,26,36,${(0.16 * b).toFixed(3)})`, ctx.fillRect(0, 0, w, h);
     // lightning: one bright frame, then the world keeps its breath
-    if (bolt > 0.01) { ctx.fillStyle = `rgba(226,232,255,${(0.34 * bolt).toFixed(3)})`; ctx.fillRect(0, 0, w, h); }
+    // (Phase 210) the bolt's own light when js/thunder210.js draws it; never with No flashes (the renderer drops its flash
+    // then, and this overlay did not)
+    const fl = (() => { try { const t = T210(); return t && t.on() ? lastFlash : bolt; } catch (e) { return bolt; } })();
+    if (fl > 0.01 && !(typeof GFX !== 'undefined' && GFX.noFlash)) { ctx.fillStyle = `rgba(226,232,255,${(0.34 * fl).toFixed(3)})`; ctx.fillRect(0, 0, w, h); }
   }
   // (Phase 191) with the model on, a sky neither held nor pinned is the clock's, as the getter says: the variable follows
   // it only on the next tick, and a module that reads the sky as a map loads (roads86's rain day) read the last map's

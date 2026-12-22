@@ -69,7 +69,15 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: the harbour and the rigging, recorded
+## New: proper thunder and lightning
+
+A storm's lightning is now a bolt you can see: a jagged, forking channel from the cloud to the ground, drawn in the sky behind the trees and ridges in both views, flickering as it strikes again down the same path. Each bolt falls at its own distance and bearing, and that distance decides everything else. A strike close by lights the world, a far one only the cloud. The thunder comes after it at the speed of sound, about three seconds a kilometre, from the direction it fell: a crack and boom close by, a roll a kilometre or two off, a low rumble far away. About one strike in seven is close, and you hear the air tear. With No flashes on, the bolt is drawn faint and steady and nothing flashes. The Original look keeps the old flash with no bolt, and Weather sound Off keeps the old thunder. The thunder is 7 CC0 recordings (listed in [ASSETS.md](ASSETS.md)), saved on the device with the install.
+
+<img src="screenshots/p210-lightning.gif" alt="A bolt forking down over the clearing at night: the sky flashes with each return stroke, then the channel fades" width="100%">
+
+<img src="screenshots/p210-lightning.jpg" alt="A forked bolt 1.4 km off and a close strike over the clearing, in the 3D view (above) and the classic view (below)" width="100%">
+
+## Also new: the harbour and the rigging, recorded
 
 The gulls of Port Cantabile and Driftwood Cay are now recordings of gulls calling, heard from the gulls on the bollards or from the air over the water, and the water laps against the Mole, the jetties and the Cay's edge from wherever it is nearest to you. When Oona Salt rings the Mole-bell, they hold still with the rest of the harbour.
 

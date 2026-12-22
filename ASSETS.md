@@ -221,6 +221,21 @@ Each file's source is in `tools/sound208/sources.json`, and each bed's level is 
 | *wind1* (`wind1`) | Luke.RUSTLTD | CC0 | https://opengameart.org/content/wind1 | wind | 2 |
 | *Bird chirping sounds* (`bird-chirping-sounds`) | syncopika | CC0 | https://opengameart.org/content/bird-chirping-sounds | bird calls | 1 |
 
+## Thunder (sfx/storm/)
+
+Phase 210 (js/thunder210.js) plays thunder by how far off the bolt fell, with no switch. The takes are in the offline cache's core set, built by `tools/sound210/build.py` with Phase 207's cutter (high-passed at 35 Hz, faded, levelled to -18 dBFS RMS; mono MP3, 32 kHz, 56 kbps). There are 7 takes, about 345 KB:
+- **near** (within 0.9 km): the close clap and its roll, 13 s;
+- **mid** (0.9 to 2.2 km): two rolls without the crack (the second the clap's tail, low-passed at 1.8 kHz);
+- **far** (beyond 2.2 km): four low rumbles, low-passed at 700 Hz to take off the rain they were recorded under. None of them is from the siren at the end of that recording.
+
+Each take's source and cut are in `tools/sound210/sources.json`. All three packs are CC0.
+
+| Pack | Author | Licence | Page | Used for | Takes |
+|---|---|---|---|---|---|
+| *Rain + Long Thunder* (`rain-long-thunder`) | WuxiaScrub | CC0 | https://opengameart.org/content/rain-long-thunder | near, mid | 2 |
+| *100 CC0 SFX #2* (`100-cc0-sfx-2`) | rubberduck | CC0 | https://opengameart.org/content/100-cc0-sfx-2 | mid | 1 |
+| *Storm & Siren* (`storm-siren`) | TinyWorlds | CC0 | https://opengameart.org/content/storm-siren | far | 4 |
+
 ## Foley (sfx/foley/)
 
 Phase 209 (js/foley209.js) plays single recorded takes with no switch. They are in the offline cache's core set and built by `tools/sound209/build.py` with Phase 207's cutter: high-passed, faded and levelled; mono MP3, 32 kHz, 56 kbps; 59 takes, about 320 KB. What they are for:

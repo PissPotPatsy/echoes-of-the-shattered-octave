@@ -59,8 +59,8 @@ Two exceptions are marked [PROPOSED]:
   - It has its own random stream: no `Math.random`.
   - A group plays once one take is decoded, from the takes that are. A take that cannot be fetched or decoded is tried three times in all, then left, and its group's synth stands. Positional sound: Off places nothing. At most eight takes sound at once; past that a sound is held back (neither the take nor the synth).
   - A map with rigging fetches the rigging's groups when you arrive, so the first fall is already recorded; the harbour fetches its gulls and water once.
-- `js/cantabile17.js` (v10): the gull and the lap.
-- `js/rigging12.js` (v5): each sound names what it is (chain or timber, iron or timber) and where it happens.
+- `js/cantabile17.js` (v11): the gull and the lap.
+- `js/rigging12.js` (v6): each sound names what it is (chain or timber, iron or timber) and where it happens.
 - `js/ambience208.js` (v2): `inTune` picks the fixed half that is retuned: every other call in the table's order. A rebuild that adds a take moves which calls those are.
 - `tools/sound209/build.py` cuts the takes with Phase 207's cutter. `tools/sound209/sources.json` names each take's source. ASSETS.md ("Foley") and CREDITS.md list the packs.
 

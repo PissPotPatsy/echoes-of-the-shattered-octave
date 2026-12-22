@@ -16,8 +16,8 @@ const all = []; for (const k in CLIPS) for (const g in CLIPS[k]) for (const p of
 const sizes = all.map((p) => { try { return fs.statSync(path.join(ROOT, p)).size; } catch (e) { return -1; } });
 check(all.length >= 100 && sizes.every((s) => s > 300), 'every take listed is in sfx/ (' + all.length + ' takes)');
 check(sizes.every((s) => s < 64 * 1024) && sizes.reduce((a, b) => a + b, 0) < 700 * 1024, 'each take is small (largest ' + Math.round(Math.max(...sizes) / 1024) + ' KB) and all of them together under 700 KB (' + Math.round(sizes.reduce((a, b) => a + b, 0) / 1024) + ' KB)');
-const onDisk = fs.readdirSync(path.join(ROOT, 'sfx')).filter((d) => d !== 'amb' && d !== 'foley').flatMap((d) => fs.readdirSync(path.join(ROOT, 'sfx', d)).map((f) => 'sfx/' + d + '/' + f));
-check(onDisk.every((p) => all.includes(p)), 'nothing in sfx/ that the table does not play (sfx/amb/ is Phase 208\'s, sfx/foley/ Phase 209\'s)');
+const onDisk = fs.readdirSync(path.join(ROOT, 'sfx')).filter((d) => d !== 'amb' && d !== 'foley' && d !== 'storm').flatMap((d) => fs.readdirSync(path.join(ROOT, 'sfx', d)).map((f) => 'sfx/' + d + '/' + f));
+check(onDisk.every((p) => all.includes(p)), 'nothing in sfx/ that the table does not play (sfx/amb/ is Phase 208\'s, sfx/foley/ Phase 209\'s, sfx/storm/ Phase 210\'s)');
 const KEYS = ['step', 'swing', 'hit', 'hurt', 'bow', 'door', 'creak', 'pickup', 'ui', 'shatter', 'rat', 'bird', 'thunder', 'rain'];
 check(KEYS.every((k) => CLIPS[k] && Object.values(CLIPS[k]).every((l) => l.length >= 1)) && Object.keys(CLIPS).every((k) => KEYS.includes(k)), 'the fourteen physical keys, each with takes, and no other');
 check(['bell', 'bellDie', 'song', 'fifth', 'hound', 'murmur', 'quiet', 'crack', 'press', 'glasshit', 'shot', 'golem', 'voice', 'enemy'].every((k) => !CLIPS[k]), 'no recording for a lore sound (the bells, Songs, the Cacophony, the Quiets, glass, the Glass-Shot, the golem, foes\' cries)');
