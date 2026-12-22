@@ -697,8 +697,9 @@ vec3 l21Bolt(vec3 dir) {
       float a = prl > 1e-6 ? atan(dot(cross(p0, pr / prl), pn), dot(p0, pr / prl)) : -1.0;
       dd = (a >= 0.0 && a <= seg) ? asin(clamp(abs(dot(dir, pn)), 0.0, 1.0)) : min(acos(clamp(dot(dir, p0), -1.0, 1.0)), acos(clamp(dot(dir, p1), -1.0, 1.0)));
     }
-    float px = dd * ${FX.toFixed(3)} / max(1.0, uL21BoltK.z);   // in logical pixels, a close channel wider
-    float v = uL21BoltW[i / 4][i % 4] * (smoothstep(1.0, 0.3, px) + 0.14 * exp(-px / 1.4) + 0.035 * exp(-px / 8.0));   // a thin core, a narrow halo
+    float px = dd * ${FX.toFixed(3)};   // in logical pixels
+    float pc = px / max(1.0, uL21BoltK.z);   // the core: a close channel wider
+    float v = uL21BoltW[i / 4][i % 4] * (smoothstep(1.0, 0.3, pc) + 0.14 * exp(-px / 1.4) + 0.035 * exp(-px / 8.0));   // a thin core, a narrow halo
     if (v > wt) wt = v;
   }
   return vec3(0.86, 0.9, 1.0) * wt * uL21BoltK.x * 1.6;

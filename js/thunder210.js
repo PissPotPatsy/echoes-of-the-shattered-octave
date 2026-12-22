@@ -75,7 +75,14 @@ const THUNDER210 = (() => {
       fine.push([(a0[0] + a1[0]) / 2 + (u(300 + i) - 0.5) * 0.7 * step, (a0[1] + a1[1]) / 2 + (u(320 + i) - 0.5) * 0.25 * step]);
       fine.push(a1);
     }
-    const ang = (p) => [az + p[0] / d, Math.atan2(Math.max(0, p[1]), d)];
+    // across and up, seen from here: a close channel's sideways wander is drawn narrower, so it stands up over you as a
+    // column rather than lying across the sky [PROPOSED]
+    // (its lean, the straight line from top to foot, is narrowed; its zigzags much less)
+    const lat = clamp(d / 1.2, 0.3, 1), jl = clamp(d / 0.8, 0.75, 1), xTop = fine[0][0], xFoot = fine[fine.length - 1][0];
+    const ang = (p) => {
+      const tr = xTop + (xFoot - xTop) * (1 - p[1] / CLOUD), xx = tr * lat + (p[0] - tr) * jl;
+      return [az + Math.atan2(xx, d), Math.atan2(Math.max(0, p[1]), Math.hypot(d, xx))];
+    };
     const segs = [];
     // the top two legs come out of the cloud: dimmer
     for (let i = 0; i < fine.length - 1; i++) { const p0 = ang(fine[i]), p1 = ang(fine[i + 1]); segs.push([p0[0], p0[1], p1[0], p1[1], i < 2 ? 0.45 + 0.25 * i : 1]); }
@@ -95,7 +102,7 @@ const THUNDER210 = (() => {
     // the flash: a close strike lights the world; a far one only the cloud
     const B = clamp(1.15 - d * 0.17, 0.32, 1);
     // a close channel is drawn wider (it is: a few metres of glowing air a few hundred metres off)
-    const wide = clamp(1.4 / d, 1, 3);
+    const wide = clamp(0.9 / d, 1, 2.2);   // (1 beyond 900 m)
     return { n, d, az, close: d < CLOSE, strokes, segs, main, B, wide, t0: 0 };
   }
 
@@ -219,8 +226,9 @@ const THUNDER210 = (() => {
   // ---------------------------------------------------------------- the classic view
   const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   function drawClassic(F) {
+    if (F) S.wx = F.wx ? F.wx.flash : null;   // what the renderer was given (for tests)
     const a = channel();
-    if (!F || !F.outdoor || a <= 0.01 || !cur) return;
+    if (!F || !F.outdoor || a <= 0.01 || !cur) { S.drawn = 0; return; }
     const { fb, mbuf, w, h, S: P, horizon } = F;
     const yEnd = Math.min(horizon, h); if (yEnd <= 0) return;
     const pl = Math.hypot(F.planeX, F.planeY);

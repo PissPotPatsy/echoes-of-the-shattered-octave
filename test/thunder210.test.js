@@ -29,7 +29,7 @@ const T = box.THUNDER210;
   check(all.every((x) => x.segs[x.main - 1][3] < 1e-6 && x.segs[0][1] > 0), 'it comes down from the cloud and reaches the ground');
   const sorted = all.slice().sort((p, q) => p.d - q.d);
   check(sorted.every((x, i) => i === 0 || x.B <= sorted[i - 1].B + 1e-9) && sorted[0].B > 0.95 && sorted[sorted.length - 1].B < 0.45, 'the nearer the bolt, the brighter the flash (' + sorted[0].B.toFixed(2) + ' near, ' + sorted[sorted.length - 1].B.toFixed(2) + ' far)');
-  check(all.every((x) => x.wide >= 1 && (x.d > 1.4 || x.wide > 1)), 'a close channel is drawn wider');
+  check(all.every((x) => x.wide >= 1 && (x.d >= 0.9 || x.wide > 1) && (x.d < 0.9 || x.wide === 1)), 'a channel within 900 m is drawn wider');
   check(T.kindOf(0.5) === 'near' && T.kindOf(1.5) === 'mid' && T.kindOf(3) === 'far', 'the thunder is chosen by the distance: near, mid, far');
 }
 {
@@ -97,15 +97,16 @@ check(!/Math\.random/.test(src.replace(/\/\/.*$/gm, '')), 'js/thunder210.js has 
         const sa0 = SPATIAL.stats.thunders.length;
         // the classic view: the bolt on sky pixels, the flash in the renderer
         at('off', 10);
-        let draws = 0; const rr = Math.random; Math.random = function () { draws++; return rr(); };
+        // a draw counts if js/thunder210.js is anywhere on the stack (the frame itself draws for its rain, as it always has)
+        let draws = 0; const rr = Math.random; Math.random = function () { if (/thunder210/.test(new Error().stack || '')) draws++; return rr(); };
         const st0 = THUNDER210.stats().strikes;
         THUNDER210.force(10, 0.01); Weather.apply(); render();
         Math.random = rr; out.draws = draws;
-        out.classicPx = THUNDER210.stats().drawn; out.wxFlash = Engine.wx.flash; out.flash = THUNDER210.flash();
+        out.classicPx = THUNDER210.stats().drawn; out.wxFlash = THUNDER210.stats().wx; out.flash = THUNDER210.flash();
         // looking away, nothing is drawn
         Engine.cam.dir += Math.PI; render(); out.awayPx = THUNDER210.stats().drawn; Engine.cam.dir -= Math.PI;
         // No flashes: the renderer gets no flash, the bolt is faint
-        GFX.noFlash = true; THUNDER210.force(10, 0.01); Weather.apply(); render(); out.nfWx = Engine.wx.flash; out.nfCh = THUNDER210.channel(); GFX.noFlash = false;
+        GFX.noFlash = true; THUNDER210.force(10, 0.01); Weather.apply(); render(); out.nfWx = THUNDER210.stats().wx; out.nfCh = THUNDER210.channel(); GFX.noFlash = false;
         // the 3D view: the sky shader takes the bolt
         at('on', 10); const d3 = THUNDER210.stats().drawn3d; THUNDER210.force(10, 0.01); Weather.apply(); render(); render();
         out.r3d = R3D.active ? R3D.active() : null; out.drawn3d = THUNDER210.stats().drawn3d - d3;
