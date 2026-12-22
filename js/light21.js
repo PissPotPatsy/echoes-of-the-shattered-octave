@@ -689,7 +689,7 @@ vec3 l21Bolt(float az, float te) {
   float x = mod(az - uL21BoltK.w + 3.14159265, 6.2831853) - 3.14159265;
   // (Phase 212) the cloud lit round the bolt's top, a soft patch, before the box (it is wider than the channel)
   vec3 cl = vec3(0.0);
-  if (uL21BoltB.w > 0.0) { float gx = x / 0.35, gy = (te - uL21BoltB.z) / 0.21, r2 = gx * gx + gy * gy; if (r2 < 1.0) cl = vec3(0.8, 0.84, 1.0) * (0.235 * uL21BoltB.w * (1.0 - r2) * (1.0 - r2)); }
+  if (uL21BoltB.w > 0.0) { float gx = x / 0.6, gy = (te - uL21BoltB.z) / 0.36, r2 = gx * gx + gy * gy; if (r2 < 1.0) cl = vec3(0.8, 0.84, 1.0) * (0.235 * uL21BoltB.w * (1.0 - r2) * (1.0 - r2)); }
   if (uL21BoltK.y < 0.5 || abs(x) > uL21BoltB.x || te < uL21BoltB.y || te > uL21BoltB.z) return cl;
   float wt = 0.0;
   vec2 q = vec2(x, te);

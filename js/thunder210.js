@@ -26,6 +26,23 @@
 //  bolt is drawn faint and steady, without its strokes. Reduce motion: the bolt is drawn, its strokes kept.
 //
 //  The light here is the game's: the books have storms but describe no thunderstorm, and no line of them is changed.
+//
+//  PHASE 212: AS REAL AS CAN BE (the owner, 22 Dec 11:03: "make them look an react as closely to realistic as possible.
+//  The closer the thunder is the louder it is.  QAdd bass to the boom.")
+//    - Most flashes stay in the cloud (55 in 100 [PROPOSED]): the cloud lit from inside in a ripple of pulses, sometimes a
+//      faint channel crawling along its base and forking; their thunder a long low roll from 2.5 km up.
+//    - A ground strike: a faint stepped leader feels its way down with its branches (a tenth of a second), then the
+//      return stroke lights the channel; the later strokes come down the main channel alone, the branches lit by the
+//      first only; in one in four a continuing current holds the channel lit a fifth of a second longer. 48 segments.
+//    - The cloud lit round the bolt's top (the 3D view); a close strike leaves the eye a moment's afterimage (not with
+//      Reduce motion or No flashes) [PROPOSED].
+//    - The closer, the louder: about 4.8 dB quieter each time the distance doubles (loudAt), from 300 m to 5 km some
+//      24 dB; far thunder rolls lower and longer.
+//    - Bass under the boom: a shelf under 120 Hz (+11 dB close, +5 far), a sub-bass rumble under 70 Hz shaped like the
+//      thunder, and within 2 km a falling thump (58 to 30 Hz), through a gentle saturation so a phone's small speaker hears
+//      its harmonics; all thunder through one limiter and a soft ceiling, so the loudest never clips.
+//    - The world reacts to a strike within 1.5 km: when its thunder arrives the ground shakes a little underfoot (not with
+//      Reduce motion, not indoors) and the birds go quiet for a while.
 // ============================================================
 'use strict';
 
@@ -120,11 +137,22 @@ const THUNDER210 = (() => {
         }
       }
     } else if (u(6) < 0.4) {
-      // a cloud flash that shows: a faint channel crawling along the cloud base [PROPOSED: two in five]
-      let q = [0, CLOUD * 1.05], side = u(7) < 0.5 ? -1 : 1;
-      for (let j = 0; j < 10; j++) {
-        const nq = [q[0] + side * (0.6 + 0.6 * u(400 + j)) * step * 2.2, q[1] + (u(420 + j) - 0.5) * 0.15 * step];
-        const p0 = ang(q), p1 = ang(nq); segs.push([p0[0], p0[1], p1[0], p1[1], 0.45, j / 10, 1]); q = nq;
+      // a cloud flash that shows: a faint channel crawling along the cloud base, wandering up and down a little and
+      // forking as it goes [PROPOSED: two in five]
+      // (drawn straight from bearing and height, not through the ground strike's narrowing)
+      const at = (x, hh) => [az + Math.atan2(x, d), Math.atan2(hh, Math.hypot(d, x))];
+      let x = 0, hh = CLOUD * 1.05; const side = u(7) < 0.5 ? -1 : 1, st = 0.09;
+      for (let j = 0; j < 14; j++) {
+        const nx = x + side * (0.3 + 1.1 * u(400 + j)) * st, nh = clamp(hh + (u(420 + j) - 0.5) * (u(430 + j) < 0.3 ? 0.2 : 0.07), CLOUD * 0.9, CLOUD * 1.3);
+        const p0 = at(x, hh), p1 = at(nx, nh); segs.push([p0[0], p0[1], p1[0], p1[1], 0.5, j / 14, 1]);
+        if (u(440 + j) < 0.22 && segs.length < MAXSEG - 2) {   // a fork, out and down, two legs
+          let fx = x, fh = hh, f0 = p0;
+          for (let k = 0; k < 2; k++) {
+            fx += side * (0.4 + 0.6 * u(460 + j * 3 + k)) * st * (u(470 + j) < 0.5 ? 1 : -0.6); fh -= 0.03 + 0.05 * u(480 + j * 3 + k);
+            const q1 = at(fx, fh); segs.push([f0[0], f0[1], q1[0], q1[1], 0.3 - k * 0.1, j / 14, 0]); f0 = q1;
+          }
+        }
+        x = nx; hh = nh;
       }
     }
     const main = segs.filter((sg) => sg[6]).length;
@@ -149,7 +177,7 @@ const THUNDER210 = (() => {
   }
   // the strokes' light at age a (s): each stroke a fast flash, the channel faintly lit between, a continuing current held
   function strokeLight(b, a) {
-    if (a < 0) return 0;
+    if (a < b.strokes[0][0]) return 0;   // (before the first stroke: only the leader, drawn on its own)
     let v = 0;
     for (const [t, k] of b.strokes) if (a >= t) v = Math.max(v, k * Math.exp(-(a - t) / (b.kind === 'ic' ? 0.07 : 0.045)));
     const end = b.strokes[b.strokes.length - 1][0];
@@ -255,7 +283,10 @@ const THUNDER210 = (() => {
     if (comp && comp.context === ctx) return comp;
     comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -10; comp.knee.value = 6; comp.ratio.value = 6; comp.attack.value = 0.003; comp.release.value = 0.3;
-    comp.connect(Audio_.sfxBus); return comp;
+    // and a soft ceiling after it: untouched below 0.7, rounded to at most 0.97, so the crack's first edge never clips
+    const lim = ctx.createWaveShaper(), c = new Float32Array(2048);
+    for (let i = 0; i < 2048; i++) { const x = i / 1023.5 - 1, ax = Math.abs(x); c[i] = Math.sign(x) * (ax < 0.7 ? ax : 0.7 + 0.27 * Math.tanh((ax - 0.7) / 0.27)); }
+    lim.curve = c; comp.connect(lim); lim.connect(Audio_.sfxBus); return comp;
   }
   function sat(ctx) {
     if (!curve) { curve = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; curve[i] = Math.tanh(2.2 * x) / Math.tanh(2.2); } }
@@ -274,7 +305,7 @@ const THUNDER210 = (() => {
     const s = ctx.createBufferSource(); s.buffer = subNoise(ctx); s.loop = true; s.playbackRate.value = 0.8 + rnd() * 0.3;
     const lp1 = ctx.createBiquadFilter(), lp2 = ctx.createBiquadFilter(); lp1.type = lp2.type = 'lowpass'; lp1.frequency.value = lp2.frequency.value = 70;
     const g = ctx.createGain(), att = near < 1 ? 0.04 : near < 2.5 ? 0.15 : 0.4, dec = clamp(len, 2, 9);
-    const peak = 0.55 * k * clamp(1.3 - near * 0.12, 0.45, 1.2);
+    const peak = 0.4 * k * clamp(1.3 - near * 0.12, 0.45, 1.2);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + att); g.gain.exponentialRampToValueAtTime(peak * 0.35, t + att + dec * 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t + att + dec);
     const sh = sat(ctx);
     s.connect(lp1); lp1.connect(lp2); lp2.connect(g); g.connect(sh); sh.connect(out);
@@ -284,7 +315,7 @@ const THUNDER210 = (() => {
       // the thump: a falling 58 to 30 Hz, the closer the harder
       const o = ctx.createOscillator(), og = ctx.createGain(), os = sat(ctx);
       o.frequency.setValueAtTime(58, t); o.frequency.exponentialRampToValueAtTime(30, t + 0.6);
-      const tp = 0.9 * k * clamp(1.4 - b.d * 0.5, 0.3, 1.25);
+      const tp = 0.6 * k * clamp(1.4 - b.d * 0.5, 0.3, 1.25);
       og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(tp, t + 0.008); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
       o.connect(og); og.connect(os); os.connect(out); o.start(t); o.stop(t + 1);
       o.onended = () => { try { os.disconnect(); og.disconnect(); } catch (e) { /* gone */ } };
@@ -366,8 +397,8 @@ const THUNDER210 = (() => {
   function cloudGlow() { if (!cur || !on() || noFlash()) return 0; return clamp(flash() * (cur.kind === 'ic' ? 1.1 : 0.7), 0, 1); }
   function drawClassic(F) {
     if (F) S.wx = F.wx ? F.wx.flash : null;   // what the renderer was given (for tests)
-    const D = drawn(), cg = cloudGlow();
-    if (!F || !F.outdoor || (!D && cg <= 0.01)) { S.drawn = 0; return; }
+    const D = drawn();
+    if (!F || !F.outdoor || !D) { S.drawn = 0; return; }
     const { fb, mbuf, w, h, S: P, horizon } = F;
     const yEnd = Math.min(horizon, h); if (yEnd <= 0) return;
     const pl = Math.hypot(F.planeX, F.planeY);
@@ -380,19 +411,7 @@ const THUNDER210 = (() => {
       const px = fb[o], R = (px & 255) + q * tr, Gc = ((px >> 8) & 255) + q * tg, B = ((px >> 16) & 255) + q * tb;
       fb[o] = (255 << 24) | ((B > 255 ? 255 : B | 0) << 16) | ((Gc > 255 ? 255 : Gc | 0) << 8) | (R > 255 ? 255 : R | 0); n++;
     };
-    // the cloud round the top: a soft patch, a block of logical pixels at a time
-    if (cg > 0.01) {
-      const c = proj(cur.az, cur.top);
-      if (c) {
-        const R = 0.35 * FX * P, x0 = Math.max(0, Math.floor((c[0] - R) / P) * P), x1 = Math.min(w, c[0] + R), y0 = Math.max(0, Math.floor((c[1] - R * 0.6) / P) * P), y1 = Math.min(yEnd, c[1] + R * 0.6);
-        tr = 0.8; tg = 0.84; tb = 1;
-        for (let yy = y0; yy < y1; yy += P) for (let xx = x0; xx < x1; xx += P) {
-          const dx = (xx - c[0]) / R, dy = (yy - c[1]) / (R * 0.6), r2 = dx * dx + dy * dy; if (r2 >= 1) continue;
-          const v = 60 * cg * (1 - r2) * (1 - r2);
-          for (let a = 0; a < P; a++) for (let b2 = 0; b2 < P; b2++) put(xx + b2, yy + a, v);
-        }
-      }
-    }
+    // (the cloud lit round the top is the 3D view's alone: in the classic view's coarse steps of light it showed as a disc)
     if (!D) { S.drawn = n; return; }
     const { b, L } = D;
     // the afterimage: violet-green, as the eye keeps a bright line [PROPOSED]
