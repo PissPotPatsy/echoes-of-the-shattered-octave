@@ -684,13 +684,16 @@ uniform sampler2D uL21CanT; uniform vec4 uL21Can; uniform vec4 uL21CanL; uniform
 // half-width, lowest and highest tan(elevation)), so only the sky round it pays for the loop. Distances are taken on the
 // sky's own mapping, as the classic view draws it (a radian of bearing and a unit of tan(elevation) are FX pixels each),
 // so the bolt is as thick in both views.
-uniform vec4 uL21Bolt[32]; uniform vec4 uL21BoltW[8]; uniform vec4 uL21BoltK; uniform vec4 uL21BoltB;
+uniform vec4 uL21Bolt[48]; uniform vec4 uL21BoltW[12]; uniform vec4 uL21BoltK; uniform vec4 uL21BoltB;   // (Phase 212: 48 segments; B.w the cloud lit round the top)
 vec3 l21Bolt(float az, float te) {
   float x = mod(az - uL21BoltK.w + 3.14159265, 6.2831853) - 3.14159265;
-  if (abs(x) > uL21BoltB.x || te < uL21BoltB.y || te > uL21BoltB.z) return vec3(0.0);
+  // (Phase 212) the cloud lit round the bolt's top, a soft patch, before the box (it is wider than the channel)
+  vec3 cl = vec3(0.0);
+  if (uL21BoltB.w > 0.0) { float gx = x / 0.6, gy = (te - (uL21BoltB.z - ${(40 / FX).toFixed(4)})) / 0.36, r2 = gx * gx + gy * gy; if (r2 < 1.0) cl = vec3(0.8, 0.84, 1.0) * (0.235 * uL21BoltB.w * (1.0 - r2) * (1.0 - r2)); }
+  if (uL21BoltK.y < 0.5 || abs(x) > uL21BoltB.x || te < uL21BoltB.y || te > uL21BoltB.z) return cl;
   float wt = 0.0;
   vec2 q = vec2(x, te);
-  for (int i = 0; i < 32; i++) {
+  for (int i = 0; i < 48; i++) {
     if (float(i) >= uL21BoltK.y) break;
     vec4 sg = uL21Bolt[i];
     vec2 a = sg.xy, b = sg.zw, ab = b - a;
@@ -700,7 +703,7 @@ vec3 l21Bolt(float az, float te) {
     float v = uL21BoltW[i / 4][i % 4] * (smoothstep(1.0, 0.3, pc) + 0.14 * exp(-px / 1.4) + 0.035 * exp(-px / 8.0));   // a thin core, a narrow halo
     if (v > wt) wt = v;
   }
-  return vec3(0.86, 0.9, 1.0) * wt * uL21BoltK.x * 1.6;
+  return cl + vec3(0.86, 0.9, 1.0) * wt * uL21BoltK.x * 1.6;
 }
 vec3 l21Canopy(vec3 dir, float az, vec3 c, inout float gf) {
   float el = asin(clamp(dir.z, 0.0, 1.0));
@@ -890,7 +893,7 @@ void main() {
     glowFlag *= occl;
   }
   // (Phase 210) the bolt, in front of the cloud and behind the painted country
-  if (uL21BoltK.x > 0.0 && dir.z > -0.02) { vec3 bl = l21Bolt(az, te); c += bl; if (dot(bl, vec3(0.33)) > 0.6) glowFlag = 1.0; }
+  if ((uL21BoltK.x > 0.0 || uL21BoltB.w > 0.0) && dir.z > -0.02) { vec3 bl = l21Bolt(az, te); c += bl; if (dot(bl, vec3(0.33)) > 0.6) glowFlag = 1.0; }
   // the painted country (js/sky.js) in front of the sky; farthest layer first, each mixed into the air
   if (uL21PanoN > 0 && te >= 0.0) {
     int row = int(floor(te * ${FX.toFixed(3)}));
@@ -1254,8 +1257,8 @@ void main() {
   function boltBind(gl, u, F) {
     let r = null;
     try { if (typeof THUNDER210 !== 'undefined' && THUNDER210.skyGL) r = THUNDER210.skyGL(F); } catch (e) { warnOnce('bolt', e); r = null; }
-    if (r) { if (u.uL21Bolt) gl.uniform4fv(u.uL21Bolt, r.seg); if (u.uL21BoltW) gl.uniform4fv(u.uL21BoltW, r.w); v4(gl, u.uL21BoltK, r.a, r.n, r.wide || 1, r.az); v4(gl, u.uL21BoltB, r.box[0], r.box[1], r.box[2], 0); }
-    else v4(gl, u.uL21BoltK, 0, 0, 0, 0);
+    if (r) { if (u.uL21Bolt) gl.uniform4fv(u.uL21Bolt, r.seg); if (u.uL21BoltW) gl.uniform4fv(u.uL21BoltW, r.w); v4(gl, u.uL21BoltK, r.a, r.n, r.wide || 1, r.az); v4(gl, u.uL21BoltB, r.box[0], r.box[1], r.box[2], r.glow || 0); }
+    else { v4(gl, u.uL21BoltK, 0, 0, 0, 0); v4(gl, u.uL21BoltB, 0, 0, 0, 0); }
   }
 
   // (Phase 146) js/canopy146.js's Canopy on unit 13; a 1 x 1 empty map and zeros when it has nothing to draw

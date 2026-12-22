@@ -69,7 +69,15 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: the forge, and a rope for the grapnel
+## New: lightning and thunder as real as can be
+
+Most lightning now stays in the cloud, as in a real storm: the cloud lights up from inside in a ripple of flashes, sometimes with a faint fork crawling along its base, and a long low roll follows from high up. When a bolt does come to ground, a faint leader feels its way down first, branching, then the stroke lights the whole channel at once, and the flickers that follow run down the main bolt only. A close strike leaves a faint line in your eye for a moment. The closer the thunder, the louder it is, and every boom now has bass under it: a deep rumble and, close by, a thump you hear, and on headphones or good speakers feel. On a phone's small speaker it comes through as the harmonics of that bass. When a strike falls near, the ground shakes a little underfoot and the birds go quiet. Reduce motion turns off the shake and the afterimage, and No flashes the afterimage.
+
+<img src="screenshots/p212-storm.gif" alt="A ground strike over the clearing at night: the faint branching leader, the stroke lighting the sky, the later strokes down the main channel alone" width="100%">
+
+<img src="screenshots/p212-storm.jpg" alt="Six moments: the leader, the first stroke with its branches, a later stroke down the main channel, a close strike, its afterimage, and a flash crawling along the cloud base" width="100%">
+
+## Also new: the forge, and a rope for the grapnel
 
 The forge now sounds like one, at Jabez's anvil in Oakhaven and at the tempering brazier on your own hearth (once you own the house on Cooper's Row). Opening the forge pumps the bellows into the coals. A repair is three to five blows of the hammer on the anvil, then the hiss of the blade going into the water. The whetstone rasps along the blade, and a brew bubbles in the pot and is poured off. The grapnel's line now creaks like a rope under load, not a metal twang. In the Reach, where everything rings, falling timber's bell-tone is louder, and only one bird call in four now sings in tune. These are recordings from BigSoundBank and OpenGameArt, all CC0, listed in [ASSETS.md](ASSETS.md) and saved on the device with the install.
 
