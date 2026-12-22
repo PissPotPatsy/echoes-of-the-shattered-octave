@@ -415,7 +415,7 @@ const RIGGING = (function () {
         e._p12r.fall = false;
         refreshLook(e);
         const cx = e.x + f.dx * CFG.scaffReach, cy = e.y + f.dy * CFG.scaffReach;
-        sfx.crash('timber', e); caption('timber falling');
+        sfx.crash('timber', { x: cx, y: cy }); caption('timber falling');
         const r = crush(cx, cy, CFG.scaffR, CFG.scaffDmg, CFG.scaffStun, CFG.scaffSelf, 'The scaffold', CFG.scaffNoise);
         say(r.foes ? 'It comes down on them in a long splintering rush.' : 'It comes down with a long splintering rush. Anything near has heard.', 'good', 3200);
         if (r.self) say('A falling timber clips you for {0}.'.replace('{0}', String(r.self)), 'bad', 2500);
@@ -527,7 +527,7 @@ const RIGGING = (function () {
     cdUntil = G.time + CFG.hookCool;
     p.fat = Math.max(0, p.fat - CFG.hookFat);
     addNoise(CFG.hookNoise);
-    sfx.twang(a); caption('a line sings');
+    sfx.twang(); caption('a line sings');   // your own line: heard where you stand
     say('The grapnel bites. The line sings, and you go.', 'good', 2200);
     stats.hooks++;
     return true;
@@ -676,8 +676,12 @@ const RIGGING = (function () {
 
   // ---------------------------------------------------------------- per-frame work
   let creakAt = 0;
+  const warmed = new Set();
+  const WARM = ['chain_creak', 'timber_tick', 'chain_snap', 'iron_crash', 'timber_groan', 'timber_fall', 'line', 'thud', 'splash'];
   function tick(dt) {
     const m = G.map; if (!m) return;
+    // (Phase 209) on a map with rigging, fetch its recordings before the first fall, not at it
+    if (m._p12r && m._p12r.length && !warmed.has(G.mapId)) { try { if (typeof FOLEY209 !== 'undefined' && Audio_.ctx) { FOLEY209.warm(WARM); warmed.add(G.mapId); } } catch (e) { /* the synth */ } }
     const p = G.player;
     if (p) { if (prevHp != null && p.hp < prevHp - 0.01) lastHurt = G.time; prevHp = p.hp; }
     // glints and creaks

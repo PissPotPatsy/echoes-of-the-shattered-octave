@@ -223,10 +223,10 @@ Each file's source is in `tools/sound208/sources.json`, and each bed's level is 
 
 ## Foley (sfx/foley/)
 
-Phase 209 (js/foley209.js) plays single recorded takes with no switch. They are in the offline cache's core set and built by `tools/sound209/build.py` with Phase 207's cutter: high-passed, faded and levelled; mono MP3, 32 kHz, 56 kbps; 59 takes, about 420 KB. What they are for:
+Phase 209 (js/foley209.js) plays single recorded takes with no switch. They are in the offline cache's core set and built by `tools/sound209/build.py` with Phase 207's cutter: high-passed, faded and levelled; mono MP3, 32 kHz, 56 kbps; 59 takes, about 320 KB. What they are for:
 - Port Cantabile's gulls (their calls, not their cries of pain), heard from the gulls on the bollards;
 - water against the Mole, the jetties and the Cay's edge;
-- what `js/rigging12.js` brings down or sets moving: a chain parting, an iron chandelier falling, scaffolding timber groaning and falling, the grapnel's line drawn taut, a landing, a shove, a splash, a chain creaking and timber ticking.
+- what `js/rigging12.js` brings down or sets moving: a chain parting, an iron chandelier falling, scaffolding timber groaning and falling, the grapnel's line drawn taut, a landing, a foe shoved off the bank, a splash, a chain creaking and timber ticking.
 
 Each take's source is in `tools/sound209/sources.json`, and each group's level is in the Phase 209 record (measured with `tools/sound209/levels.js`). Every pack is CC0.
 

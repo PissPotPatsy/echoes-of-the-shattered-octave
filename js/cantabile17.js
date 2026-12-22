@@ -1618,7 +1618,7 @@ const CANTABILE17 = (function () {
     } catch (e) { return; }
     if (!inM || G.state === 'title' || T.count > 0) return;
     T.clockA = (T.clockA || 0) + dt;
-    try { if (typeof FOLEY209 !== 'undefined') FOLEY209.warm(['gull', 'lap']); } catch (e) { /* the synth */ }
+    if (!AU.warmed) { try { if (typeof FOLEY209 !== 'undefined' && Audio_.ctx) { FOLEY209.warm(WARM209); AU.warmed = true; } } catch (e) { /* the synth */ } }
     // (Phase 209) water against the Mole, the jetties and the Cay's edge, from the nearest open water within eight
     // cells, every few seconds outdoors
     if (out && T.clockA > (AU.nextLap || 0)) { AU.nextLap = T.clockA + 2.6 + sndR() * 3.4; lap(); }
@@ -1653,6 +1653,7 @@ const CANTABILE17 = (function () {
     capLine(TX.reef.capGrave, 20);
   }
   // (Phase 209) the nearest open water to you, within eight cells (null if none)
+  const WARM209 = ['gull', 'lap'];
   function waterNear() {
     const m = G.map, ft = m.floorTextures || [], fc = m.floorCells || {}, cx = Engine.cam.x | 0, cy = Engine.cam.y | 0;
     let best = null, bd = 1e9;

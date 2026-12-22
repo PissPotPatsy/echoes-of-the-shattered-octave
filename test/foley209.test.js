@@ -36,6 +36,10 @@ check(fs.readdirSync(path.join(ROOT, 'sfx', 'foley')).every((f) => all.includes(
   check(/FOLEY209\.play\('gull'/.test(c) && /FOLEY209\.play\('lap'/.test(c), 'the harbour\'s gulls and its water play the recordings');
   const map = [["sfx.snap('chain'", 'a chain parts'], ["sfx.snap('timber'", 'timber groans'], ["sfx.crash('iron'", 'a crash of iron'], ["sfx.crash('timber'", 'timber falling'], ["sfx.splash(e)", 'a splash'], ["sfx.creak(k === 'chand' ? 'chain' : 'timber'", 'a chain creaks']];
   check(map.every(([call, cap]) => r.includes(call) && r.slice(r.indexOf(call), r.indexOf(call) + 200).includes(cap)), 'the rigging names what falls or parts, each with its caption: chain or timber, iron or timber');
+  check(/sfx\.crash\('timber', \{ x: cx, y: cy \}\)/.test(r) && /sfx\.twang\(\);/.test(r), 'a scaffold is heard where it lands, and your own line where you stand');
+  check(/FOLEY209\.warm\(WARM\)/.test(r), 'a map with rigging fetches its recordings before the first fall');
+  const f = fs.readFileSync(path.join(ROOT, 'js', 'foley209.js'), 'utf8');
+  check(/SPATIAL\.settings\.positional === false/.test(f), 'Positional sound: Off places nothing');
   check(/chain_creak/.test(r) && /timber_tick/.test(r) && /iron_crash/.test(r) && /timber_fall/.test(r) && /'line'/.test(r), 'and each plays its own group'); }
 // only some calls in tune (the owner, 22 Dec)
 { const vm = require('vm'), AC = require(path.join(ROOT, 'js', 'ambience208-clips.js'));
@@ -71,13 +75,29 @@ check(fs.readdirSync(path.join(ROOT, 'sfx', 'foley')).every((f) => all.includes(
         for (let i = 0; i < 150; i++) { update(0.2); await wait(20); }
         out.harbour = FOLEY209.stats().played - p0;
         // every group plays once decoded, from a place
-        Math.random = function () { draws++; return rr(); };
+        let inP = false; const P0 = FOLEY209.play;
+        Math.random = function () { if (inP) draws++; return rr(); };
+        FOLEY209.play = function () { inP = true; try { return P0.apply(this, arguments); } finally { inP = false; } };
         out.groups = {};
         for (const g of Object.keys(FOLEY209.CLIPS)) {
           for (let i = 0; i < 60 && !FOLEY209.ready(g); i++) { FOLEY209.play(g); await wait(100); }
           out.groups[g] = FOLEY209.play(g, { at: { x: Engine.cam.x + 3, y: Engine.cam.y } });
         }
-        Math.random = rr; out.draws = draws;
+        // in the Reach timber rings (Vol II l.18); at the harbour it does not
+        for (let i = 0; i < 80 && FOLEY209.stats().live > 0; i++) await wait(100);   // the groups above have ended
+        const r0 = FOLEY209.stats().rung; FOLEY209.play('timber_fall'); out.harbourRung = FOLEY209.stats().rung - r0;
+        loadMap('quarry'); closeModal(); hide('#event'); G.state = 'play';
+        const r1 = FOLEY209.stats().rung; FOLEY209.play('timber_fall'); FOLEY209.play('chain_snap'); out.quarryRung = FOLEY209.stats().rung - r1; out.quarryRegion = WEATHER183.regionOf(G.mapId);
+        // at most eight at once
+        const d0 = FOLEY209.stats().dropped; for (let i = 0; i < 14; i++) FOLEY209.play('lap');
+        out.live = FOLEY209.stats().live; out.dropped = FOLEY209.stats().dropped - d0;
+        // a take that cannot be had is tried three times, then left: the synth stands, nothing is fetched again
+        FOLEY209.CLIPS.nope = ['sfx/foley/no-such-take.mp3']; let fetches = 0; const of = window.fetch;
+        window.fetch = function (u) { if (String(u).includes('no-such-take')) fetches++; return of.apply(this, arguments); };
+        for (let i = 0; i < 200 && !FOLEY209.settled('nope'); i++) { FOLEY209.play('nope'); FOLEY209.warm(['nope']); await wait(100); if (i % 20 === 19) await wait(15500); }
+        for (let i = 0; i < 20; i++) { FOLEY209.play('nope'); FOLEY209.warm(['nope']); }
+        await wait(300); window.fetch = of; out.nopeFetches = fetches; out.nopePlays = FOLEY209.play('nope'); delete FOLEY209.CLIPS.nope;
+        Math.random = rr; FOLEY209.play = P0; out.draws = draws;
         Audio_.toggleMute(); out.muted = FOLEY209.play('gull'); Audio_.toggleMute();
         out.stats = FOLEY209.stats();
         return out;
@@ -85,8 +105,11 @@ check(fs.readdirSync(path.join(ROOT, 'sfx', 'foley')).every((f) => all.includes(
       check(r.cold, 'before a group is decoded it answers no, and its caller\'s synth sounds as before');
       check(r.harbour > 0, 'Port Cantabile: its gulls and the water against the Mole play recordings (' + r.harbour + ' in 30 s of the harbour\'s clock)');
       check(Object.values(r.groups).every(Boolean), 'every group plays, from where it happens: ' + Object.keys(r.groups).filter((g) => !r.groups[g]).join(', '));
+      check(r.quarryRung === 1 && r.harbourRung === 0, 'in the Reach (the quarry, ' + r.quarryRegion + ') falling timber rings, iron does not; at the harbour timber does not ring (' + r.quarryRung + ', ' + r.harbourRung + ')');
+      check(r.live <= 8 && r.dropped > 0, 'at most eight takes at once (' + r.live + ' live, ' + r.dropped + ' held back)');
+      check(r.nopeFetches === 3 && r.nopePlays === false, 'a take that cannot be had is fetched three times, then left to the synth (' + r.nopeFetches + ')');
       check(r.muted === false, 'muted, nothing plays');
-      check(r.stats.failed === 0, 'every take decodes (' + r.stats.decoded + ')');
+      check(r.stats.failed === 3, 'every real take decodes (' + r.stats.decoded + '; the three failures are the missing one)');
       check(r.draws === 0, 'nothing draws from the game\'s random numbers (' + r.draws + ')');
       check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''));
     } finally { await browser.close(); }

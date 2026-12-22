@@ -71,9 +71,9 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 ## New: the harbour and the rigging, recorded
 
-Port Cantabile's gulls are now recordings of gulls calling, heard from the gulls on the bollards or from the air over the water, and the water laps against the Mole, the jetties and the Cay's edge from wherever it is nearest to you. When Oona Salt rings the Mole-bell, they hold still with the rest of the harbour.
+The gulls of Port Cantabile and Driftwood Cay are now recordings of gulls calling, heard from the gulls on the bollards or from the air over the water, and the water laps against the Mole, the jetties and the Cay's edge from wherever it is nearest to you. When Oona Salt rings the Mole-bell, they hold still with the rest of the harbour.
 
-What the Office's rigging brings down sounds of what it is, from where it falls: a chain parting and an iron chandelier crashing, scaffolding timber groaning and then falling, the grapnel's line drawn taut, a landing, a barrel shoved, a foe going into the water, a chain creaking and old timber ticking. They are 59 takes from 8 CC0 packs (listed in [ASSETS.md](ASSETS.md)), saved on the device with the install.
+The chandeliers and scaffolding you can bring down in the Reach, and the grapnel's line, now sound of what they are, from where they fall: a chain parting and an iron chandelier crashing, scaffolding timber groaning and then falling, the line drawn taut, a landing, a foe shoved off the bank and into the water, a chain creaking and old timber ticking. In the Reach, where everything rings, falling timber carries a faint bell-tone. They are 59 takes from 8 CC0 packs (listed in [ASSETS.md](ASSETS.md)), saved on the device with the install.
 
 In the Reach only some birds now sing in tune: half the calls are retuned onto the realm's note, and the rest sing as they were recorded.
 
@@ -90,7 +90,7 @@ Each place now has its own sound under it, recorded and following the hour and t
 - the surf at Port Cantabile;
 - thunder rolling after the flash, duller the further off it falls.
 
-The birds sing by the hour, with a dawn chorus. In the Reach some sing in tune, retuned onto the realm's note, as the books say they do. They go still when a hound is near or a bell has rung. In Whisper-Grove there are none, only water dripping into the pools. The recordings are 42 CC0 files (listed in [ASSETS.md](ASSETS.md)), saved on the device with the install.
+The birds sing by the hour, with a dawn chorus. In the Reach some sing in tune, retuned onto the realm's note. They go still when a hound is near or a bell has rung. In Whisper-Grove there are none, only water dripping into the pools. The recordings are 42 CC0 files (listed in [ASSETS.md](ASSETS.md)), saved on the device with the install.
 
 <img src="screenshots/p208-ambience.jpg" alt="What plays by place and hour: birds in tune by day and crickets by night in the Reach, the drip in Whisper-Grove, the still air under stone, the fire by a hearth" width="100%">
 
