@@ -21,9 +21,9 @@ const FOLEY209 = (() => {
   // exceptions [PROPOSED]: the synth gull peaked at -53 dB on the effects bus, barely there, so the recorded gulls sit
   // where the Reach's bird calls sit (about -41 dB on the bus); the lap, which had no synth, 6 dB under a gull.
   const GAIN = { gull: 0.061, lap: 0.047, chain_snap: 0.169, iron_crash: 0.814, timber_groan: 0.19, timber_fall: 0.812, line: 0.398, thud: 0.336, splash: 0.267, chain_creak: 0.161, timber_tick: 0.205,
-    // (Phase 211) the forge, at arm's length: the anvil's loudest 100 ms at -20 dB on the bus, the quench -25, the whetstone
+    // (Phase 211) the forge, at arm's length: the anvil's loudest 100 ms at -20 dB on the bus, the quench -24, the whetstone
     // -26, the pour -28, the bellows and the bubbling -29 [PROPOSED]; the rope (line) at the old twang's -31.7
-    anvil: 0.526, quench: 0.58, bellows: 0.435, whet: 0.577, brew: 0.407, pour: 0.661 };
+    anvil: 0.526, quench: 0.53, bellows: 0.365, whet: 0.577, brew: 0.407, pour: 0.661 };
   const WANDER = { gull: 0.08, lap: 0.06, splash: 0.05, thud: 0.05, timber_tick: 0.04, chain_creak: 0.04, anvil: 0.02, quench: 0.05, bellows: 0.06, brew: 0.05, pour: 0.04, whet: 0.04 };
   let seed = 0xf01e209 >>> 0;
   const rnd = () => { seed ^= seed << 13; seed >>>= 0; seed ^= seed >>> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; };
@@ -72,6 +72,7 @@ const FOLEY209 = (() => {
     S.rung++;
   }
   function play(g, o) {
+    S.lastDur = 0;   // (Phase 211) set again only when a take starts
     o = o || {};
     if (!ok() || !CL[g]) return false;
     if (!has(g)) { if (!settled(g)) fetchGroup(g); return false; }

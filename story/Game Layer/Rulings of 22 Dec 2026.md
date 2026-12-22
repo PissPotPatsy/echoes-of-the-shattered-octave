@@ -22,12 +22,12 @@ The owner answered the open decisions of Phases 208 to 210. His words, in the or
 2. **The bell under the Reach's timber:** "make it louder". Phase 211 makes it twice as loud.
 3. **The gulls, louder than the old synth gulls:** "yes". They stand.
 4. **The grapnel's line, a sprung metal twang:** "see if you can find a rope recording". Phase 211 found Joseph Sardin's CC0 ropes at BigSoundBank, and the line is now a rope creaking under load.
-5. **Half the bird calls in tune:** "fewer bird calls in tune". Phase 211 makes it one in four [PROPOSED: a quarter].
+5. **Half the bird calls in tune:** "fewer bird calls in tune" (he gave it no number; it is read as item 5). Phase 211 makes it one in four [PROPOSED: a quarter].
 6. **Phase 208's open decisions** ("No birds" for Whisper-Grove's city alone; the birds' hours and the crickets; how near a hound stills the birds; the drone's note in Whisper-Grove's other maps): "I approve". They stand as built.
 
 **Phase 210:**
-1. **How often a strike is close, and how far the farthest falls:** "that's fine. make them look an react as closely to realistic as possible. The closer the thunder is the louder it is. QAdd bass to the boom." That is Phase 212: the lightning and the thunder made as real as can be, the thunder louder the closer it is, with bass under the boom.
-2. **The forge:** "yes add the sounds" (as above).
-3. **Not answered:** the close strike drawn as a column and its crack, the bolt's colour, the cloud base and thunder in the Reach. They stand as built [PROPOSED] until he says otherwise. Phase 212 may change the first, since he asked for the bolts to look as real as possible.
+1. **How often a strike is close, and how far the farthest falls (item 1):** "that's fine. make them look an react as closely to realistic as possible. The closer the thunder is the louder it is.  QAdd bass to the boom." That is Phase 212: the lightning and the thunder made as real as can be, the thunder louder the closer it is, with bass under the boom.
+2. **The forge (item 5):** "yes add the sounds" (as above).
+3. **Not answered (items 2 to 4):** the close strike drawn as a column and its crack, the bolt's colour, and thunder in the Reach not retuned. The cloud base at 750 m was not put to him. These stand as built [PROPOSED] until he says otherwise. Phase 212 may change the first, since he asked for the bolts to look as real as possible.
 
 "proceed": Phase 211, then Phase 212.
