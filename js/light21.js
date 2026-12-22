@@ -678,6 +678,31 @@ uniform highp usampler2D uL21DeepT; uniform vec4 uL21Deep; uniform vec4 uL21Met;
 // distance byte (0: sky); columns 1536-3071 rgb the glow, a the crystal's phase byte (0: none);
 // uL21Can x on, y glow, z twinkle, w the turn to the trunk; uL21CanL x the light, y fog a metre, z haze, w the twinkle's round
 uniform sampler2D uL21CanT; uniform vec4 uL21Can; uniform vec4 uL21CanL; uniform vec4 uL21CanL2;
+// (Phase 210) js/thunder210.js's bolt: up to 32 segments of its channel (az0, el0, az1, el1) and each one's weight;
+// uL21BoltK x the light in it (0: none, the branch is never taken), y the number of segments, z how much wider (a close one)
+uniform vec4 uL21Bolt[32]; uniform vec4 uL21BoltW[8]; uniform vec4 uL21BoltK;   // weights four to a vec4 (fewer uniform slots)
+vec3 l21Bolt(vec3 dir) {
+  float best = 1e3, wt = 0.0;
+  for (int i = 0; i < 32; i++) {
+    if (float(i) >= uL21BoltK.y) break;
+    vec4 sg = uL21Bolt[i];
+    vec3 p0 = vec3(cos(sg.x) * cos(sg.y), sin(sg.x) * cos(sg.y), sin(sg.y));
+    vec3 p1 = vec3(cos(sg.z) * cos(sg.w), sin(sg.z) * cos(sg.w), sin(sg.w));
+    vec3 pn = cross(p0, p1); float pl = length(pn);
+    float dd;
+    if (pl < 1e-6) dd = acos(clamp(dot(dir, p0), -1.0, 1.0));
+    else {
+      pn /= pl; float seg = atan(pl, dot(p0, p1));
+      vec3 pr = dir - pn * dot(dir, pn); float prl = length(pr);
+      float a = prl > 1e-6 ? atan(dot(cross(p0, pr / prl), pn), dot(p0, pr / prl)) : -1.0;
+      dd = (a >= 0.0 && a <= seg) ? asin(clamp(abs(dot(dir, pn)), 0.0, 1.0)) : min(acos(clamp(dot(dir, p0), -1.0, 1.0)), acos(clamp(dot(dir, p1), -1.0, 1.0)));
+    }
+    float px = dd * ${FX.toFixed(3)} / max(1.0, uL21BoltK.z);   // in logical pixels, a close channel wider
+    float v = uL21BoltW[i / 4][i % 4] * (smoothstep(1.0, 0.3, px) + 0.14 * exp(-px / 1.4) + 0.035 * exp(-px / 8.0));   // a thin core, a narrow halo
+    if (v > wt) wt = v;
+  }
+  return vec3(0.86, 0.9, 1.0) * wt * uL21BoltK.x * 1.6;
+}
 vec3 l21Canopy(vec3 dir, float az, vec3 c, inout float gf) {
   float el = asin(clamp(dir.z, 0.0, 1.0));
   int col = int(floor(((az + uL21Can.w) / 6.2831853 + 0.5) * 1536.0)); col = ((col % 1536) + 1536) % 1536;
@@ -865,6 +890,8 @@ void main() {
     occl = 1.0 - al;
     glowFlag *= occl;
   }
+  // (Phase 210) the bolt, in front of the cloud and behind the painted country
+  if (uL21BoltK.x > 0.0 && dir.z > -0.02) { vec3 bl = l21Bolt(dir); c += bl; if (dot(bl, vec3(0.33)) > 0.6) glowFlag = 1.0; }
   // the painted country (js/sky.js) in front of the sky; farthest layer first, each mixed into the air
   if (uL21PanoN > 0 && te >= 0.0) {
     int row = int(floor(te * ${FX.toFixed(3)}));
@@ -1224,6 +1251,14 @@ void main() {
     else { v4(gl, u.uL21Deep, 0, 0, -100, 1); v4(gl, u.uL21Met, 0, -1, 0, -1); }
   }
 
+  // (Phase 210) js/thunder210.js's bolt: its segments and light, or zeros (the shader's branch is never taken)
+  function boltBind(gl, u, F) {
+    let r = null;
+    try { if (typeof THUNDER210 !== 'undefined' && THUNDER210.skyGL) r = THUNDER210.skyGL(F); } catch (e) { warnOnce('bolt', e); r = null; }
+    if (r) { if (u.uL21Bolt) gl.uniform4fv(u.uL21Bolt, r.seg); if (u.uL21BoltW) gl.uniform4fv(u.uL21BoltW, r.w); v4(gl, u.uL21BoltK, r.a, r.n, r.wide || 1, 0); }
+    else v4(gl, u.uL21BoltK, 0, 0, 0, 0);
+  }
+
   // (Phase 146) js/canopy146.js's Canopy on unit 13; a 1 x 1 empty map and zeros when it has nothing to draw
   const can = { gl: null, dummy: null };
   function canopyBind(gl, u, F) {
@@ -1277,6 +1312,7 @@ void main() {
         v4(gl, u.uL21Sky2, P.sky2[0], P.sky2[1], P.sky2[2], P.sky2[3]);
         deepBind(gl, u, F);
         canopyBind(gl, u, F);
+        boltBind(gl, u, F);
         if (u.uL21Aur) gl.uniform3fv(u.uL21Aur, new Float32Array([].concat(P.aur[0], P.aur[1], P.aur[2])));
         if (u.uL21Size) gl.uniform2f(u.uL21Size, sw, sh);
         if (u.uL21LmOn) gl.uniform1i(u.uL21LmOn, !P.panoOn ? 1 : 0);

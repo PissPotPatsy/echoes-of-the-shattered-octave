@@ -1,0 +1,9 @@
+{
+ "sfx/storm/near-01.mp3": "sfx/x/world/rain-long-thunder/rain-thunder.ogg @ 21.25 s + 13.0 s",
+ "sfx/storm/mid-01.mp3": "sfx/x/foley/100-cc0-sfx-2/sfx100v2_thunder_01.ogg @ 0.45 s + 4.2 s",
+ "sfx/storm/mid-02.mp3": "sfx/x/world/rain-long-thunder/rain-thunder.ogg @ 25.60 s + 8.0 s, low-passed 1800 Hz",
+ "sfx/storm/far-01.mp3": "sfx/x/world/storm-siren/storm_3_siren.ogg @ 14.60 s + 6.5 s, low-passed 700 Hz",
+ "sfx/storm/far-02.mp3": "sfx/x/world/storm-siren/storm_3_siren.ogg @ 53.60 s + 6.5 s, low-passed 700 Hz",
+ "sfx/storm/far-03.mp3": "sfx/x/world/storm-siren/storm_3_siren.ogg @ 7.00 s + 6.0 s, low-passed 700 Hz",
+ "sfx/storm/far-04.mp3": "sfx/x/world/storm-siren/storm_3_siren.ogg @ 24.20 s + 5.5 s, low-passed 700 Hz"
+}

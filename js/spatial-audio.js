@@ -274,6 +274,8 @@ const SPATIAL = (() => {
     s.start(t0); sub.start(t0); s.stop(t0 + dur + 0.1); sub.stop(t0 + dur + 0.1);
   }
   function onFlash() {
+    // (Phase 210) a bolt of js/thunder210.js brings its own thunder, from its own distance
+    try { if (typeof THUNDER210 !== 'undefined' && THUNDER210.live()) return; } catch (e) { /* this thunder */ }
     const now = performance.now() / 1000;
     if (now - lastFlashAt < 1.5) return;
     lastFlashAt = now;
