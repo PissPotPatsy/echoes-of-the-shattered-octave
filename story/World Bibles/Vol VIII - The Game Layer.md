@@ -2533,6 +2533,22 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 209: the harbour's gulls and water, and the rigging's falls (22 Dec; `story/Game Layer/Phase 209 - The harbour's gulls and water, and the rigging's falls (record).md`)
+- **Ruled (the owner, 22 Dec, 07:49):** "the pitch sounds fine. only some will call. ... also you may proceed" (`Rulings of 22 Dec 2026.md`).
+- **Canon kept:**
+  - "Gulls, rope, bell-buoys" among the Rust Coast's sounds (Vol II l.292): Port Cantabile's gulls are recorded gulls. The reef's drone and the chimes are its lore sound and stay made.
+  - The Mole-bell rings "so that the whole harbour would stop what it was doing and count" (Book Four, Part One Ch1-4 l.632; in the game, Phase 17's `js/cantabile17.js` l.291): no recorded gull or lap of water starts while the harbour counts.
+  - "everything rings. Axes on timber produce bell-tones" (Vol II l.18): in the Reach falling, groaning and ticking timber carries a faint bell-tone on the Reach's note; iron does not.
+  - "Birdsong here is in tune" (Vol II l.18) is narrowed by the owner's word to some of the Reach's birds.
+- **Invented [PROPOSED]:**
+  - only half the Reach's calls and hedge chirps retuned (the owner's "only some will call"; the half is Claude's), the same calls always;
+  - the gulls' level, near the Reach's birds and well over the old synth gull;
+  - the grapnel's line as a sprung metal twang (no rope recording on hand);
+  - how the Reach's timber rings (174 Hz at two, three or four times, a partial at 2.76 times), and that falling timber counts as struck;
+  - gulls at Driftwood Cay (Phase 17's; no book places or rules them out);
+  - which take stands for which sound (`tools/sound209/sources.json`).
+- **Found:** no smithy stands in any map. Two tempering braziers are upgrades: Jabez's Tempering Brazier & Anvil in Oakhaven (`js/upgrades.js` l.1250) and the one at your hearth (l.748). Forge sounds there are left for the owner.
+
 #### Phase 208: the background sounds (21 Dec; `story/Game Layer/Phase 208 - The background sounds (record).md`)
 - **Ruled (the owner, 21 Dec, 20:19):** "proceed with the background sounds", under the day's rulings (no switch, saved on the device, the picks Claude's).
 - **Canon kept:**

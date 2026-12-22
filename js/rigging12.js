@@ -297,13 +297,16 @@ const RIGGING = (function () {
       src.connect(f); f.connect(g); g.connect(Audio_.sfxBus); src.start(t); src.stop(t + dur + 0.05);
     } catch (e) { /* ignore */ }
   }
+  // (Phase 209) each of these plays a recording (js/foley209.js) by what it is, from where it happens when that is
+  // known; the synth tone below stands in until the recordings are decoded
+  const rec = (g, at) => { try { return typeof FOLEY209 !== 'undefined' && FOLEY209.play(g, at ? { at: { x: at.x, y: at.y } } : null); } catch (e) { return false; } };
   const sfx = {
-    creak() { tone(150, 96, 0.45, 0.035, 'sawtooth'); },
-    snap() { tone(900, 300, 0.12, 0.08, 'square'); },
-    crash() { burst(0.9, 0.5, 2600); tone(110, 40, 0.5, 0.2, 'triangle'); },
-    twang() { tone(620, 190, 0.28, 0.1, 'sawtooth'); burst(0.22, 0.12, 4000); },
-    thud() { tone(130, 55, 0.3, 0.16, 'triangle'); burst(0.2, 0.1, 900); },
-    splash() { burst(0.55, 0.22, 1400); },
+    creak(what, at) { if (rec(what === 'chain' ? 'chain_creak' : 'timber_tick', at)) return; tone(150, 96, 0.45, 0.035, 'sawtooth'); },
+    snap(what, at) { if (rec(what === 'timber' ? 'timber_groan' : 'chain_snap', at)) return; tone(900, 300, 0.12, 0.08, 'square'); },
+    crash(what, at) { if (rec(what === 'timber' ? 'timber_fall' : 'iron_crash', at)) return; burst(0.9, 0.5, 2600); tone(110, 40, 0.5, 0.2, 'triangle'); },
+    twang(at) { if (rec('line', at)) return; tone(620, 190, 0.28, 0.1, 'sawtooth'); burst(0.22, 0.12, 4000); },
+    thud(at) { if (rec('thud', at)) return; tone(130, 55, 0.3, 0.16, 'triangle'); burst(0.2, 0.1, 900); },
+    splash(at) { if (rec('splash', at)) return; burst(0.55, 0.22, 1400); },
   };
   // a written note for Sound captions (access.js has no entry for these, so say it ourselves)
   function caption(text) {
@@ -371,7 +374,7 @@ const RIGGING = (function () {
     if (e._p12r.fall || hasBit('p12r_ch', i, 8)) return false;
     e._p12r.fall = true;
     falls.push({ e, kind: 'chand', i, t0: G.time + 0.3, dur: 0.4, drop: e._p12r.drop });
-    sfx.snap(); caption('a chain parts');
+    sfx.snap('chain', e); caption('a chain parts');
     say('The chain parts. For a breath the chandelier hangs in the air.', 'warn', 2500);
     return true;
   }
@@ -381,7 +384,7 @@ const RIGGING = (function () {
     e._p12r.fall = true;
     let dx = e.x - fromX, dy = e.y - fromY; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
     falls.push({ e, kind: 'scaff', i, t0: G.time + 0.1, dur: 0.45, dx, dy });
-    sfx.snap(); caption('timber groans');
+    sfx.snap('timber', e); caption('timber groans');
     say('You put your weight to it. The lashings go, and the whole frame comes down.', 'warn', 2500);
     return true;
   }
@@ -398,7 +401,7 @@ const RIGGING = (function () {
         setBit('p12r_ch', f.i, 8);
         e._p12r.fall = false;
         refreshLook(e);
-        sfx.crash(); caption('a crash of iron');
+        sfx.crash('iron', e); caption('a crash of iron');
         const r = crush(e.x, e.y, CFG.chandR, CFG.chandDmg, CFG.chandStun, CFG.chandSelf, 'The chandelier', CFG.chandNoise);
         say(r.foes ? 'It comes down on them like a dropped bell.' : 'It hits the flags like a dropped bell. Every ear in the place has heard it.', 'good', 3200);
         if (r.self) say('The falling iron clips you for {0}.'.replace('{0}', String(r.self)), 'bad', 2500);
@@ -412,7 +415,7 @@ const RIGGING = (function () {
         e._p12r.fall = false;
         refreshLook(e);
         const cx = e.x + f.dx * CFG.scaffReach, cy = e.y + f.dy * CFG.scaffReach;
-        sfx.crash(); caption('timber falling');
+        sfx.crash('timber', { x: cx, y: cy }); caption('timber falling');
         const r = crush(cx, cy, CFG.scaffR, CFG.scaffDmg, CFG.scaffStun, CFG.scaffSelf, 'The scaffold', CFG.scaffNoise);
         say(r.foes ? 'It comes down on them in a long splintering rush.' : 'It comes down with a long splintering rush. Anything near has heard.', 'good', 3200);
         if (r.self) say('A falling timber clips you for {0}.'.replace('{0}', String(r.self)), 'bad', 2500);
@@ -524,7 +527,7 @@ const RIGGING = (function () {
     cdUntil = G.time + CFG.hookCool;
     p.fat = Math.max(0, p.fat - CFG.hookFat);
     addNoise(CFG.hookNoise);
-    sfx.twang(); caption('a line sings');
+    sfx.twang(); caption('a line sings');   // your own line: heard where you stand
     say('The grapnel bites. The line sings, and you go.', 'good', 2200);
     stats.hooks++;
     return true;
@@ -541,7 +544,7 @@ const RIGGING = (function () {
     G.vel.x = 0; G.vel.y = 0; p.fallV = 0; p.fallFrom = null; p.tumble = false;
     if (t >= 1) {
       c.x = q.ex; c.y = q.ey; p.feet = q.ez; c.z = q.ez + 0.5;
-      pull = null; addNoise(CFG.landNoise); sfx.thud();
+      pull = null; addNoise(CFG.landNoise); sfx.thud();   // (under you: no place)
       say('You land with your ears ringing from the line.', '', 1800);
     }
   }
@@ -557,7 +560,7 @@ const RIGGING = (function () {
     const m = G.map, n0 = G.ents.length;
     e.def = Object.assign({}, e.def, { xp: Math.floor((e.def.xp || 0) * CFG.drownXp) });   // half the XP, and no loot, so a bank is not a farm
     try { WATER.ripple(e.x, e.y, 1.5); WATER.ripple(e.x + 0.3, e.y + 0.2, 1); } catch (err) { /* ripples are cosmetic */ }
-    sfx.splash(); caption('a splash');
+    sfx.splash(e); caption('a splash');
     killEnemy(e, false);
     dropsInWater(n0);
     say(why || 'The water closes over it, and the ripples settle.', 'good', 3000);
@@ -602,7 +605,7 @@ const RIGGING = (function () {
     e.stun = Math.max(e.stun || 0, CFG.shoveStun);
     if (e.state !== 'chase') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
     slides.push({ e, dx: t.dx, dy: t.dy, left: t.water.s + 0.3 });
-    sfx.thud(); stats.shoves++;
+    sfx.thud(e); stats.shoves++;
     say('You put your shoulder into ' + theName(e.def.name, false) + ' and drive it off the bank.', '', 2200);
     return true;
   }
@@ -673,8 +676,12 @@ const RIGGING = (function () {
 
   // ---------------------------------------------------------------- per-frame work
   let creakAt = 0;
+  const warmed = new Set();
+  const WARM = ['chain_creak', 'timber_tick', 'chain_snap', 'iron_crash', 'timber_groan', 'timber_fall', 'line', 'thud', 'splash'];
   function tick(dt) {
     const m = G.map; if (!m) return;
+    // (Phase 209) on a map with rigging, fetch its recordings before the first fall, not at it
+    if (m._p12r && m._p12r.length && !warmed.has(G.mapId)) { try { if (typeof FOLEY209 !== 'undefined' && Audio_.ctx) { FOLEY209.warm(WARM); warmed.add(G.mapId); } } catch (e) { /* the synth */ } }
     const p = G.player;
     if (p) { if (prevHp != null && p.hp < prevHp - 0.01) lastHurt = G.time; prevHp = p.hp; }
     // glints and creaks
@@ -692,7 +699,7 @@ const RIGGING = (function () {
         if (k === 'chand' && !e._p12r.fall) e.glow = reduce() ? 0 : 0.18 * Math.pow(Math.max(0, Math.sin(G.time * 1.1 + e._p12r.i * 1.7)), 10);   // a faint glint on the chain
         if (!e._p12r.fall && G.time > creakAt && Math.hypot(e.x - c.x, e.y - c.y) < 7) {
           creakAt = G.time + 6 + hash(e._p12r.i * 17 + (k === 'chand' ? 1 : 2) + (G.time | 0)) * 7;
-          sfx.creak(); caption(k === 'chand' ? 'a chain creaks' : 'timber ticks');
+          sfx.creak(k === 'chand' ? 'chain' : 'timber', e); caption(k === 'chand' ? 'a chain creaks' : 'timber ticks');
         }
       }
     }

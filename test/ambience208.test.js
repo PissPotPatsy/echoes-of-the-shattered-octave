@@ -116,7 +116,10 @@ const planAt = (id, m, hour, ents, L) => { box.G = { map: m, mapId: id, tod: hou
         };
         // a hearth: decoded, chained, from where it is
         out.tavern = await run('tavern', 20, { x: 13, y: 7 }, 4, ['fire']);
-        { const v = [...AMBIENCE208.voices.values()].find((x) => x.name === 'fire'); out.chain = v ? v.starts.slice() : []; }
+        // a fire take is 8 s: listen until the second has begun (up to 20 s), not for a fixed time that may hold only one
+        { const fire = () => [...AMBIENCE208.voices.values()].find((x) => x.name === 'fire');
+          for (let i = 0; i < 80 && !(fire() && fire().starts.length >= 3); i++) { tick(); await wait(250); }
+          const v = fire(); out.chain = v ? v.starts.slice() : []; }
         out.dawn = await run('p20_downs', 6, null, 6, ['calls']);
         out.night = await run('clearing', 23, null, 3, ['crickets']);
         Weather.hold('rain');
