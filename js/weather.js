@@ -38,7 +38,7 @@ const Weather = (() => {
   // dice. Off: every path below is today's, Math.random included. A held or hand-pinned sky is today's in both.
   const M = () => (typeof WEATHER183 !== 'undefined' && WEATHER183.on && WEATHER183.on()) ? WEATHER183 : null;
   const gameHours = () => (typeof G !== 'undefined' && G ? (Number(G.day) || 0) * 24 + (Number(G.tod) || 0) * 24 : 0);
-  let pinUntil = -1, boltN = 0, lastMap = null, lastFlash = 0;
+  let pinUntil = -1, boltN = 0, oldBoltN = 0, lastMap = null, lastFlash = 0;
 
   function climateOf(mapId) { return CLIMATES[CLIMATE_OF[mapId]] || CLIMATES.reach; }
   function fx(s) { return STATES[s] || STATES.clear; }
@@ -136,7 +136,7 @@ const Weather = (() => {
       blend = Math.min(1, blend + dt / 12);
       if (f.bolt && blend > 0.4) {
         boltCd -= dt;
-        if (boltCd <= 0) { bolt = 1; boltCd = rnd(7, 17); const od = 500 + Math.random() * 1100; strike(++boltN, od); }
+        if (boltCd <= 0) { bolt = 1; boltCd = rnd(7, 17); const od = 500 + Math.random() * 1100; strike(100000 + (++oldBoltN), od); }   // its own count: the model's numbers stay its own
       }
     }
     if (bolt > 0) bolt = Math.max(0, bolt - dt / 0.42);

@@ -2535,9 +2535,9 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
 
 #### Phase 210: proper thunder and lightning (22 Dec; `story/Game Layer/Phase 210 - Proper thunder and lightning (record).md`)
 - **Ruled (the owner, 22 Dec, 07:54):** "I want  proper thunder and lightning in the game. add it as its own phase when these are all done." What it covers is Claude's reading [PROPOSED] (`Rulings of 22 Dec 2026.md` item 4).
-- **Not of the books.** No line describes a thunderstorm; "thunder" and "lightning" appear only as likenesses (Book Three, Part One Ch1-4 l.351; Book One ch. 3 l.250; ch. 21 l.134, l.144). The storms are the game's own, and nothing of canon changes.
+- **Not of the books.** The books have storms (Book Two, Part One Ch4-7 l.1197; Vol II l.239) but no thunderstorm: "thunder" and "lightning" appear only as likenesses (Book Three, Part One Ch1-4 l.351; Book One ch. 3 l.250, the day the Spire broke; ch. 21 l.130, l.134, l.144; Series Bible l.346). The thunderstorms are the game's own, and nothing of canon changes.
 - **Invented [PROPOSED]:**
-  - each stroke a bolt with one distance (0.3 to 5 km, about one in eight within 0.7 km), its bearing, a channel from a 750 m cloud base with one to three branches, and one to four return strokes;
+  - each stroke a bolt with one distance (0.3 to 5 km, about one in seven within 0.7 km), its bearing, a channel from a 750 m cloud base with one to three branches, and one to four return strokes;
   - the flash by distance; the thunder at the speed of sound, by distance (a crack and boom, a roll, a rumble), panned from the bearing;
   - a close strike's tearing crack, and its channel drawn as a column;
   - the bolt blue-white, after Jory Quill's "lightning-strike afterimage" and "blue-white line" (Book One ch. 21 l.134, l.144);

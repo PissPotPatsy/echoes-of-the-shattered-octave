@@ -19,7 +19,7 @@
 ## What changed
 
 - **One bolt, one distance.** Each stroke is one bolt (`js/thunder210.js`). From the stroke's number alone it gets:
-  - a distance, 0.3 to 5 km (most far, about one in eight a close strike within 0.7 km);
+  - a distance, 0.3 to 5 km (most far, about one in seven a close strike within 0.7 km);
   - a bearing;
   - a jagged channel from a 750 m cloud base to the ground, with one to three branches;
   - one to four return strokes in half a second, the first the brightest, with the channel glowing faintly between.
@@ -29,7 +29,7 @@
   - in the classic view by a sky hook on sky pixels;
   - in the 3D view by `js/light21.js`'s sky shader, which is given the channel's 32 segments as bearings and elevations.
 
-  A bolt within 900 m is drawn wider. A close channel's sideways lean is drawn narrower, so it stands over you as a column rather than lying across the sky [PROPOSED].
+  A bolt within 900 m is drawn wider, in both views. A close channel's sideways lean is drawn narrower, so it stands over you as a column rather than lying across the sky [PROPOSED].
 - **The flash follows the bolt.** Its brightness comes from the distance: a strike close by lights the world, a far one only the cloud. Its flicker comes from the return strokes.
 - **The thunder comes at the speed of sound**, about 3 s a kilometre: 0.9 s for the closest, 15 s for the farthest.
   - Which thunder is played depends on the distance: a crack and boom within 0.9 km, a roll to 2.2 km, a low rumble beyond.
@@ -44,15 +44,18 @@
 
 ## What the books say
 
-- **No thunderstorm in the books.** "Thunder" and "lightning" appear in them only as likenesses: a marching column's "long rolling thunder" (`Book Three/Part One Ch1-4.md` l.351), the day the Relay broke, which "didn't sound like thunder" (`Book One/Chapters/03 Burl.md` l.250), and Jory Quill (below). The storms are the game's own (the dynamic weather pass, and Phase 183), so nothing of canon changes.
+- **Storms, but no thunderstorm, in the books.**
+  - The books have storms: Port Cantabile's south-westerly, when "the whole cliff was booming with the storm" (`Book Two/Part One Ch4-7.md` l.1197, also l.1215 and l.1273), and the Erg's storms, "a scream in a key" (`Vol II - Gazetteer and Bestiary.md` l.239).
+  - None of them has thunder or lightning. "Thunder" and "lightning" appear only as likenesses: a marching column's "long rolling thunder" (`Book Three/Part One Ch1-4.md` l.351); the day the Spire broke, which "didn't sound like thunder" (`Book One/Chapters/03 Burl.md` l.250, l.286); and Jory Quill (below), with his "smell of hot metal and summer storms" (`21 Ten Heartbeats.md` l.130) and "a boy made of lightning" (`Series Bible (canon).md` l.346).
+  - The thunderstorms are the game's own (the dynamic weather pass, and Phase 183), so nothing of canon changes.
 - **Blue-white.** The one bolt-like thing in the books is Jory Quill: "made of light the colour of a lightning-strike afterimage", "a blue-white line" that "left a crack of thunder behind it" (`Book One/Chapters/21 Ten Heartbeats.md` l.134 and l.144). The game's bolt is blue-white, in keeping with that. [PROPOSED: the colour]
 - **Thunder in the Reach.** "everything rings" (Vol II l.18) is not applied to thunder. The line is about the Reach's sounds near at hand ("Axes on timber produce bell-tones"), not the sky's. [PROPOSED: thunder is not retuned]
 
 ## The levels
 
-- **Near.** The thunder is set as loud as Phase 208's recorded thunder was at its nearest (the Weather sound level × 1.7). It falls to a fifth of that by 5 km, through a low-pass of 9000 / (1 + 1.2 × km) Hz: 6.6 kHz at 300 m, 1.4 kHz at 5 km.
+- **Near.** The thunder is set as loud as Phase 208's recorded thunder was at its nearest (the Weather sound level × 1.7, with the same levels: Low 0.5, Normal 1, High 1.5). It falls to about a quarter of that by 5 km, through a low-pass of 9000 / (1 + 1.2 × km) Hz: 6.6 kHz at 300 m, 1.3 kHz at 5 km.
 - **The takes.** All are levelled to −18 dBFS RMS, as Phase 207's thunder was (−17).
-- **The crack.** It is a burst of noise above 1.4 kHz with two sharp ticks, about a third the boom's level.
+- **The crack.** It is a burst of noise above 1.4 kHz with two sharp ticks, about a third the boom's level at every Weather sound level.
 
 ## How it works
 
@@ -70,7 +73,7 @@
 ## Cost
 
 - **Download:** about 345 KB once, with the install.
-- **Memory:** the seven takes (50 s of sound) decode at 24 kHz on the first stroke, about 4.6 MB.
+- **Memory:** the seven takes (50 s of sound) decode at 24 kHz on the first stroke, about 4.6 MiB. A fetch that never answers is given up after 20 s, and a take is tried three times in all.
 - **CPU:** nothing between bolts. While a bolt shows (under a second, every 7 to 17 s in a storm):
   - the classic view puts a few thousand sky pixels;
   - the 3D view runs a loop of up to 32 segments for each sky pixel of the sky pass.
@@ -79,9 +82,9 @@
 
 Measured on this machine (`tools/dev` style, 40 frames each, alternating with and without a bolt; the 3D view on SwiftShader, a software GPU on two cores, so its figures are far slower than a phone's GPU but show the share):
 - **The classic view:** 18.6 ms a frame without a bolt and 18.8 ms with one. No measurable change.
-- **The 3D view:** 249 ms a frame without and 265 to 290 ms with a mid-distance bolt across much of the view, 7 to 17 per cent more for under a second.
+- **The 3D view:** 249 ms a frame without and 265 to 290 ms with a mid-distance bolt across much of the view, 6 to 16 per cent more for under a second.
   - The first version of the shader took every sky pixel through the loop, measuring distances on the sphere: 330 to 356 ms, about 40 per cent more.
-  - It now checks the bolt's box first and measures on the sky's own surface.
+  - It now checks the bolt's box first, and measures in the sky's own mapping, as the classic view draws it, so the bolt is as thick in both views.
 
 ## Tests
 
@@ -89,7 +92,7 @@ Measured on this machine (`tools/dev` style, 40 frames each, alternating with an
 
 In Node:
 - the same bolt for the same number;
-- the distances, and about one in eight close;
+- the distances, and about one in seven close;
 - the channel unbroken from cloud to ground;
 - the flash brighter the nearer;
 - close channels wider;
@@ -123,12 +126,13 @@ SUITES_LINE
 - `octave-phase-cycle`: the phase loop, the books read for storms.
 - `tdd`: the seams `THUNDER210.make`, `strike`, `flash`, `channel`, `skyGL` and `stats`, Weather's flash, the classic frame and the 3D sky.
 - `diagnosing-bugs`: whether the thunder was doubled, traced through both paths before changing them.
+- The two reviewers' findings are fixed: the bolt as thick in both views, the crack's level, the Weather sound levels, the old dice path's own bolt count, a fetch that never answers, and the figures and citations here.
 - `motion-design`: the strokes' timing (a fast flash per stroke, the channel's afterglow, a faint steady bolt for No flashes).
 - `code-review`: two reviewers.
 
 ## The owner's to judge
 
-- How often a strike is close (about one in eight), and how far the farthest falls (5 km, 15 s of waiting).
+- How often a strike is close (about one in seven), and how far the farthest falls (5 km, 15 s of waiting).
 - The close strike drawn as a column standing over you, and its tearing crack.
 - The bolt's colour, blue-white.
 - The cloud base at 750 m, which keeps bolts in a view that looks 17° above the horizon.

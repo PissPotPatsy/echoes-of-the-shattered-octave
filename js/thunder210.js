@@ -4,7 +4,7 @@
 //
 //  ONE BOLT, ONE DISTANCE. js/weather.js calls THUNDER210.strike(n) for each lightning stroke of a storm (n its count).
 //  From n alone (a hash; never Math.random, nothing from the game's numbers) the bolt gets:
-//    - a distance, 0.3 to 5 km, most of them far, about one in eight within 0.7 km (a close strike);
+//    - a distance, 0.3 to 5 km, most of them far, about one in seven within 0.7 km (a close strike);
 //    - a bearing, where it falls round you;
 //    - a shape: a jagged channel from the cloud base (750 m up) to the ground, and one to three branches;
 //    - its strokes: one to four return strokes in half a second, the first brightest, the channel glowing between.
@@ -25,7 +25,7 @@
 //  Options "Weather sound" level, muffled indoors; Weather sound Off leaves the thunder to the original, as it does the rain. No flashes (GFX.noFlash): no flash of the sky or the screen, and the
 //  bolt is drawn faint and steady, without its strokes. Reduce motion: the bolt is drawn, its strokes kept.
 //
-//  The light here is the game's: weather in the books is not described, and no line of them is changed.
+//  The light here is the game's: the books have storms but describe no thunderstorm, and no line of them is changed.
 // ============================================================
 'use strict';
 
@@ -149,7 +149,10 @@ const THUNDER210 = (() => {
       if (bufs.has(p) || (tries.get(p) || 0) >= 3) continue;
       tries.set(p, (tries.get(p) || 0) + 1);
       try {
-        const r = await fetch(p); if (!r.ok) throw new Error(r.status); const ab = await r.arrayBuffer();
+        // a fetch that never answers is given up after 20 s, so the rest are still tried
+        const ac = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), 20000) : 0;
+        let r; try { r = await fetch(p, ac ? { signal: ac.signal } : undefined); } finally { if (tm) clearTimeout(tm); }
+        if (!r.ok) throw new Error(r.status); const ab = await r.arrayBuffer();
         let b; try { b = await decode(decoder(), ab.slice(0)); } catch (e) { b = await decode(Audio_.ctx, ab); if (slow) slow = false; }
         bufs.set(p, b);
       } catch (e) { /* tried again next storm, three times in all */ }
@@ -158,7 +161,7 @@ const THUNDER210 = (() => {
   }
   const audioOk = () => typeof Audio_ !== 'undefined' && !!Audio_.ctx && !!Audio_.sfxBus && !Audio_.muted;
   // the Options "Weather sound" level (js/spatial-audio.js): Off, Low, Normal, High
-  const WG = [0, 0.55, 1, 1.4];
+  const WG = [0, 0.5, 1, 1.5];   // js/spatial-audio.js's WEATHER_GAIN
   function weatherLevel() { try { const s = SPATIAL.settings; return s && s.weather != null ? WG[s.weather] : 1; } catch (e) { return 1; } }
   const kindOf = (d) => (d < 0.9 ? 'near' : d < 2.2 ? 'mid' : 'far');
   function pick(kind) {
@@ -196,7 +199,7 @@ const THUNDER210 = (() => {
     if (buf) {
       const s = ctx.createBufferSource(); s.buffer = buf; s.playbackRate.value = 0.94 + rnd() * 0.1;
       s.connect(lp); s.start(); S.recorded++;
-      if (b.close) { try { crack(ctx, lp, lvl * (inside ? 0.4 : 1)); } catch (e) { /* the boom alone */ } }
+      if (b.close) { try { crack(ctx, lp, inside ? 0.4 : 1); } catch (e) { /* the boom alone */ } }   // (lp's gain already has the level)
       s.onended = () => { try { tail.disconnect(); } catch (e) { /* gone */ } };
     } else {
       try { tail.disconnect(); } catch (e) { /* gone */ }
@@ -225,6 +228,7 @@ const THUNDER210 = (() => {
 
   // ---------------------------------------------------------------- the classic view
   const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const SIDE = [[-1, 0], [1, 0]], HALO = [[-1, 0], [1, 0]], HALO_W = [[-2, 0], [2, 0], [0, -1], [0, 1]];
   function drawClassic(F) {
     if (F) S.wx = F.wx ? F.wx.flash : null;   // what the renderer was given (for tests)
     const a = channel();
@@ -241,6 +245,9 @@ const THUNDER210 = (() => {
       const px = fb[o], R = (px & 255) + q * 0.86, Gc = ((px >> 8) & 255) + q * 0.9, B = ((px >> 16) & 255) + q;
       fb[o] = (255 << 24) | ((B > 255 ? 255 : B | 0) << 16) | ((Gc > 255 ? 255 : Gc | 0) << 8) | (R > 255 ? 255 : R | 0); n++;
     };
+    // a channel within 900 m (wide > 1) has its core a pixel wider each side, the closer the brighter; its halo two out
+    const wideK = cur.wide > 1 ? Math.min(0.85, 0.4 + 0.45 * (cur.wide - 1) / 1.2) : 0;
+    const halo = (cur.wide > 1 ? HALO_W : HALO).map(([ox, oy]) => [ox * P, oy * P]);
     for (const [a0, e0, a1, e1, wgt] of cur.segs) {
       const p0 = proj(a0, e0), p1 = proj(a1, e1); if (!p0 || !p1) continue;
       const steps = Math.max(2, Math.ceil(Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / P * 1.5));
@@ -248,8 +255,7 @@ const THUNDER210 = (() => {
       for (let k = 0; k <= steps; k++) {
         const f = k / steps, x0 = Math.floor((p0[0] + (p1[0] - p0[0]) * f) / P) * P, y0 = Math.floor((p0[1] + (p1[1] - p0[1]) * f) / P) * P;
         for (let dy = 0; dy < P; dy++) for (let dx = 0; dx < P; dx++) put(x0 + dx, y0 + dy, core);
-        const halo = cur.wide >= 2 ? [[-P, 0], [P, 0], [-2 * P, 0], [2 * P, 0], [0, -P], [0, P]] : [[-P, 0], [P, 0]];
-        if (cur.wide >= 2) for (const [ox, oy] of [[-P, 0], [P, 0]]) for (let dy = 0; dy < P; dy++) for (let dx = 0; dx < P; dx++) put(x0 + ox + dx, y0 + oy + dy, core * 0.8);
+        if (wideK > 0) for (const [ox, oy] of SIDE) for (let dy = 0; dy < P; dy++) for (let dx = 0; dx < P; dx++) put(x0 + ox * P + dx, y0 + oy * P + dy, core * wideK);
         if (wgt > 0.5) for (const [ox, oy] of halo) for (let dy = 0; dy < P; dy++) for (let dx = 0; dx < P; dx++) put(x0 + ox + dx, y0 + oy + dy, glow);
       }
     }
@@ -259,25 +265,26 @@ const THUNDER210 = (() => {
 
   // ---------------------------------------------------------------- the 3D view (js/light21.js's sky shader)
   const segBuf = new Float32Array(MAXSEG * 4), wBuf = new Float32Array(MAXSEG);
-  // null: nothing to draw. Else { seg: Float32Array (bearing from the bolt's own, elevation, x2) x 32, w: weights, n: segments,
-  // a: light, wide, az: the bolt's bearing, box: [bearing half-width, lowest and highest elevation] with the halo's margin }
+  // null: nothing to draw. Else { seg: Float32Array (bearing from the bolt's own, tan(elevation), x2) x 32, w: weights,
+  // n: segments, a: light, wide, az: the bolt's bearing, box: [bearing half-width, lowest and highest tan(elevation)] with
+  // the halo's margin }. The sky's own mapping, as the classic view draws it: a radian of bearing and a unit of
+  // tan(elevation) are each FX pixels.
   const wrap = (v) => ((v + Math.PI) % TAU + TAU) % TAU - Math.PI;
   function skyGL(F) {
     const a = channel();
     if (!cur || a <= 0.01 || (F && F.map && !F.map.outdoor)) return null;
     const nseg = Math.min(MAXSEG, cur.segs.length), M = 40 / FX;   // the halo fades out within about 40 pixels
-    let hw = 0, lo = 9, hi = -9;
+    let hw = 0, lo = 99, hi = -99;
     for (let i = 0; i < MAXSEG; i++) {
       const s = cur.segs[i];
       if (i < nseg) {
-        const x0 = wrap(s[0] - cur.az), x1 = wrap(s[2] - cur.az);
-        segBuf[i * 4] = x0; segBuf[i * 4 + 1] = s[1]; segBuf[i * 4 + 2] = x1; segBuf[i * 4 + 3] = s[3]; wBuf[i] = s[4];
-        hw = Math.max(hw, Math.abs(x0), Math.abs(x1)); lo = Math.min(lo, s[1], s[3]); hi = Math.max(hi, s[1], s[3]);
+        const x0 = wrap(s[0] - cur.az), x1 = wrap(s[2] - cur.az), y0 = Math.tan(s[1]), y1 = Math.tan(s[3]);
+        segBuf[i * 4] = x0; segBuf[i * 4 + 1] = y0; segBuf[i * 4 + 2] = x1; segBuf[i * 4 + 3] = y1; wBuf[i] = s[4];
+        hw = Math.max(hw, Math.abs(x0), Math.abs(x1)); lo = Math.min(lo, y0, y1); hi = Math.max(hi, y0, y1);
       } else { segBuf.fill(0, i * 4, i * 4 + 4); wBuf[i] = 0; }
     }
-    const ce = Math.max(0.05, Math.cos(Math.min(1.45, hi + M)));
     S.drawn3d++;
-    return { seg: segBuf, w: wBuf, n: nseg, a, wide: cur.wide, az: cur.az, box: [hw + M / ce, lo - M, hi + M] };
+    return { seg: segBuf, w: wBuf, n: nseg, a, wide: cur.wide, az: cur.az, box: [hw + M, lo - M, hi + M] };
   }
 
   // for tests and pictures: strike now with a given number, at a given age

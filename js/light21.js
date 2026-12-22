@@ -678,21 +678,22 @@ uniform highp usampler2D uL21DeepT; uniform vec4 uL21Deep; uniform vec4 uL21Met;
 // distance byte (0: sky); columns 1536-3071 rgb the glow, a the crystal's phase byte (0: none);
 // uL21Can x on, y glow, z twinkle, w the turn to the trunk; uL21CanL x the light, y fog a metre, z haze, w the twinkle's round
 uniform sampler2D uL21CanT; uniform vec4 uL21Can; uniform vec4 uL21CanL; uniform vec4 uL21CanL2;
-// (Phase 210) js/thunder210.js's bolt: up to 32 segments of its channel (bearing from the bolt's own, elevation: x0, y0,
-// x1, y1, radians) and each one's weight, four to a vec4; uL21BoltK x the light in it (0: none, the branch is never taken),
+// (Phase 210) js/thunder210.js's bolt: up to 32 segments of its channel (bearing from the bolt's own, tan(elevation):
+// x0, y0, x1, y1) and each one's weight, four to a vec4; uL21BoltK x the light in it (0: none, the branch is never taken),
 // y the number of segments, z how much wider the core (a close one), w the bolt's bearing; uL21BoltB its box (bearing
-// half-width, lowest and highest elevation, the margin), so only the sky round it pays for the loop. Distances are taken
-// on the sky's own surface, a bearing counting cos(elevation) of an elevation, which is exact enough at a few pixels.
+// half-width, lowest and highest tan(elevation)), so only the sky round it pays for the loop. Distances are taken on the
+// sky's own mapping, as the classic view draws it (a radian of bearing and a unit of tan(elevation) are FX pixels each),
+// so the bolt is as thick in both views.
 uniform vec4 uL21Bolt[32]; uniform vec4 uL21BoltW[8]; uniform vec4 uL21BoltK; uniform vec4 uL21BoltB;
-vec3 l21Bolt(float az, float el) {
+vec3 l21Bolt(float az, float te) {
   float x = mod(az - uL21BoltK.w + 3.14159265, 6.2831853) - 3.14159265;
-  if (abs(x) > uL21BoltB.x || el < uL21BoltB.y || el > uL21BoltB.z) return vec3(0.0);
-  float ce = cos(el), wt = 0.0;
-  vec2 q = vec2(x * ce, el);
+  if (abs(x) > uL21BoltB.x || te < uL21BoltB.y || te > uL21BoltB.z) return vec3(0.0);
+  float wt = 0.0;
+  vec2 q = vec2(x, te);
   for (int i = 0; i < 32; i++) {
     if (float(i) >= uL21BoltK.y) break;
     vec4 sg = uL21Bolt[i];
-    vec2 a = vec2(sg.x * ce, sg.y), b = vec2(sg.z * ce, sg.w), ab = b - a;
+    vec2 a = sg.xy, b = sg.zw, ab = b - a;
     float t = clamp(dot(q - a, ab) / max(1e-9, dot(ab, ab)), 0.0, 1.0);
     float px = length(q - a - ab * t) * ${FX.toFixed(3)};   // in logical pixels
     float pc = px / max(1.0, uL21BoltK.z);   // the core: a close channel wider
@@ -889,7 +890,7 @@ void main() {
     glowFlag *= occl;
   }
   // (Phase 210) the bolt, in front of the cloud and behind the painted country
-  if (uL21BoltK.x > 0.0 && dir.z > -0.02) { vec3 bl = l21Bolt(az, asin(clamp(dir.z, -1.0, 1.0))); c += bl; if (dot(bl, vec3(0.33)) > 0.6) glowFlag = 1.0; }
+  if (uL21BoltK.x > 0.0 && dir.z > -0.02) { vec3 bl = l21Bolt(az, te); c += bl; if (dot(bl, vec3(0.33)) > 0.6) glowFlag = 1.0; }
   // the painted country (js/sky.js) in front of the sky; farthest layer first, each mixed into the air
   if (uL21PanoN > 0 && te >= 0.0) {
     int row = int(floor(te * ${FX.toFixed(3)}));

@@ -45,7 +45,7 @@ const T = box.THUNDER210;
 check(!/Math\.random/.test(src.replace(/\/\/.*$/gm, '')), 'js/thunder210.js has its own numbers: no Math.random');
 {
   const w = fs.readFileSync(path.join(ROOT, 'js', 'weather.js'), 'utf8'), sa = fs.readFileSync(path.join(ROOT, 'js', 'spatial-audio.js'), 'utf8'), l = fs.readFileSync(path.join(ROOT, 'js', 'light21.js'), 'utf8');
-  check((w.match(/strike\(n, m\.thunderDelay\(n\)\)|strike\(\+\+boltN, od\)/g) || []).length === 2, 'both of the storm\'s lightning paths strike through js/thunder210.js');
+  check((w.match(/strike\(n, m\.thunderDelay\(n\)\)|strike\(100000 \+ \(\+\+oldBoltN\), od\)/g) || []).length === 2, 'both of the storm\'s lightning paths strike through js/thunder210.js');
   check(/THUNDER210\.live\(\)\) return;/.test(sa), 'js/spatial-audio.js leaves a bolt\'s thunder to it');
   check(/!\(typeof GFX !== 'undefined' && GFX\.noFlash\)\) \{ ctx\.fillStyle = `rgba\(226,232,255/.test(w), 'the 2D overlay\'s flash obeys No flashes (it did not before)');
   check(/uniform vec4 uL21Bolt\[32\]/.test(l) && /boltBind\(gl, u, F\)/.test(l), 'the 3D view\'s sky shader draws the bolt');
