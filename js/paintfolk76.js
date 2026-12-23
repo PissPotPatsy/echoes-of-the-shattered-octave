@@ -202,6 +202,15 @@ const PAINTFOLK = (() => {
         const ca = data[y * W + a], cb = data[y * W + b], u = (x - a) / (b - a), near = x - a <= b - x ? a : b, mixc = (sh) => Math.round(((ca >>> sh) & 255) * (1 - u) + ((cb >>> sh) & 255) * u);
         data[i] = (255 << 24 | mixc(16) << 16 | mixc(8) << 8 | mixc(0)) >>> 0; owner[i] = owner[y * W + near]; thick[i] = thick[y * W + near];
       }
+      // what is left standing alone on the first page (a lifted thing's dark edge) goes too: islands of a few pixels
+      const seen = new Uint8Array(W0 * H), stack = [];
+      for (let y0 = 0; y0 < H; y0++) for (let x0 = 0; x0 < W0; x0++) {
+        if (!al[y0 * W + x0] || seen[y0 * W0 + x0]) continue;
+        const isle = []; stack.push(y0 * W0 + x0); seen[y0 * W0 + x0] = 1;
+        while (stack.length) { const q = stack.pop(), qx = q % W0, qy = (q - qx) / W0; isle.push(qy * W + qx);
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = qx + dx, ny = qy + dy; if (nx < 0 || ny < 0 || nx >= W0 || ny >= H || seen[ny * W0 + nx] || !al[ny * W + nx]) continue; seen[ny * W0 + nx] = 1; stack.push(ny * W0 + nx); } }
+        if (isle.length <= 60) for (const i of isle) { al[i] = 0; owner[i] = -1; data[i] = 0; }
+      }
     }
     parts.forEach((P, p) => {
       let x0 = W, x1 = -1, y0 = H, y1 = -1; P.id = p; P.rowL = new Int16Array(H).fill(-1); P.rowR = new Int16Array(H).fill(-1);

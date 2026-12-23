@@ -454,7 +454,7 @@ const PIXELFOLK = (() => {
       const ax = sub(J0.neck, J0.root), al = vlen(ax), an = norm(ax), sd = norm(sub(J0.shL, J0.shR));
       let fw = norm([sd[1] * an[2] - sd[2] * an[1], sd[2] * an[0] - sd[0] * an[2], sd[0] * an[1] - sd[1] * an[0]]);
       if (fw[1] < 0) fw = mul(fw, -1);
-      const FRONT = 24 * (B.s || 1), S0 = B.s || 1;   // the painted breastplate is about 15 deep at the front, an arm about 7 thick
+      const FRONT = (c.front != null ? c.front : 24) * (B.s || 1), S0 = B.s || 1;   // the painted breastplate is about 15 deep at the front, an arm about 7 thick (Phase 214: a body may say its own)
       const fade = (v, a, b) => v <= a ? 1 : v >= b ? 0 : 1 - ease((v - a) / (b - a));   // 1 inside, easing to 0 outside: no jump at the edge
       // how far a point must come forward to clear the plate (0 well to the side, above or below the chest)
       P._push = (t) => {
