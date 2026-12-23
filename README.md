@@ -77,6 +77,10 @@ The Catalogue Proctor now fights in a full set of moves of his own, drawn from h
 
 <img src="screenshots/p214-proctor-fight.gif" alt="A fight with a Catalogue Proctor in the 3D view: his blows, the press on a glass arm, and his death" width="100%">
 
+## Also new: the Legionnaire grabs first, and fights if you resist
+
+A Carillon Legionnaire that has not been attacked still tries first to take you by the arms, as in the books. Wrench free of its gauntlets, or turn its grab aside with a well-timed parry, and it has been resisted: from then on it fights you with its halberd. Let the hold run out and its bell sounds the alarm, and it will try to take you again.
+
 ## Also new: co-op shares the storm
 
 Playing together, the guest now sees and hears the host's storm, flash for flash: the same bolt in the same part of the sky at nearly the same moment, and its thunder rolling in at the speed of sound from it, panned the way the guest is facing. Before, each side's sky made its own lightning, so the two of you saw different flashes. The guest's own weather still draws the cloud and the rain; only the flashes now come from the host.
