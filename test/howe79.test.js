@@ -9,7 +9,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   const URL0 = (process.env.PREVIEW_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   const page = await browser.newPage(); const errors = []; page.on('pageerror', (e) => errors.push(e.message));
-  await page.addInitScript(() => { try { if (localStorage.getItem('echoes-strike200') == null) localStorage.setItem('echoes-strike200', JSON.stringify({ on: false })); } catch (e) { /* none */ } });   // (Phase 205) this suite reads a blow the instant it is thrown, so it keeps the old fight; the new one, now the default, is test/strike200's
+  await page.addInitScript(() => { try { if (localStorage.getItem('echoes-strike200-test') == null) localStorage.setItem('echoes-strike200-test', JSON.stringify({ on: false })); } catch (e) { /* none */ } });   // (Phase 205) this suite reads a blow the instant it is thrown, so it keeps the old fight; the new one, now the default, is test/strike200's
   await page.goto(URL0 + '/index.html?nosw=1');
   await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && !document.querySelector('#loading')?.classList.contains('on'), null, { timeout: 90000 });
   const hit = (sel) => page.locator(sel).first().dispatchEvent('click');

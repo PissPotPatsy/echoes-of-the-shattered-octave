@@ -17,7 +17,7 @@ async function boot(browser, opts) {
   page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push('console: ' + m.text()); });
   if (opts.block) await page.route('**/js/props14.js*', (r) => r.fulfill({ body: '/* blocked by the test */', contentType: 'application/javascript' }));
   await page.addInitScript(() => { let s = 14014; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; });
-  await page.addInitScript(() => { try { if (localStorage.getItem('echoes-strike200') == null) localStorage.setItem('echoes-strike200', JSON.stringify({ on: false })); } catch (e) { /* none */ } });   // (Phase 205) this suite reads a blow the instant it is thrown, so it keeps the old fight; the new one, now the default, is test/strike200's
+  await page.addInitScript(() => { try { if (localStorage.getItem('echoes-strike200-test') == null) localStorage.setItem('echoes-strike200-test', JSON.stringify({ on: false })); } catch (e) { /* none */ } });   // (Phase 205) this suite reads a blow the instant it is thrown, so it keeps the old fight; the new one, now the default, is test/strike200's
   await page.goto(URL);
   await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title');
   await page.locator('#btn-new').click(); await page.locator('#cname').fill('Props Tester');

@@ -82,7 +82,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   page.on('console', (m) => { if (m.type() === 'warning' && /gear201/.test(m.text())) errors.push(m.text().slice(0, 200)); });
   // (Phase 205) the new fight is the default: a blow lands at the strike, after the wind-up. These checks read a blow's
   // result the moment it is thrown, and test the gear, not the timing (test/strike200.test.js does), so they keep the old fight
-  await page.addInitScript(() => { try { localStorage.setItem('echoes-strike200', JSON.stringify({ on: false })); } catch (e) { /* none */ } });
+  await page.addInitScript(() => { try { localStorage.setItem('echoes-strike200-test', JSON.stringify({ on: false })); } catch (e) { /* none */ } });
   await page.goto(URL0 + '/?nosw=1');
   await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && !document.querySelector('#loading')?.classList.contains('on'), null, { timeout: 120000 });
   await page.locator('#btn-new').click(); await page.locator('#cname').fill('Gear Tester'); await page.locator('#c-next').click(); await page.locator('.classlist button').first().click(); await page.locator('#c-next').click(); await page.locator('#c-next').click();

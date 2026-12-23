@@ -21,7 +21,7 @@ async function boot(browser) {
     window.__acn = 0;
     try { window.AudioContext = new Proxy(window.AudioContext, { construct(t, a) { window.__acn++; return Reflect.construct(t, a); } }); } catch (e) { /* no audio */ }
   });
-  await page.addInitScript(() => { try { if (localStorage.getItem('echoes-strike200') == null) localStorage.setItem('echoes-strike200', JSON.stringify({ on: false })); } catch (e) { /* none */ } });   // (Phase 205) this suite reads a blow the instant it is thrown, so it keeps the old fight; the new one, now the default, is test/strike200's
+  await page.addInitScript(() => { try { if (localStorage.getItem('echoes-strike200-test') == null) localStorage.setItem('echoes-strike200-test', JSON.stringify({ on: false })); } catch (e) { /* none */ } });   // (Phase 205) this suite reads a blow the instant it is thrown, so it keeps the old fight; the new one, now the default, is test/strike200's
   await page.goto(URL);
   await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title' && typeof FLUME16 !== 'undefined');
   await page.locator('#btn-new').click(); await page.locator('#cname').fill('Flume Tester');

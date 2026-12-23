@@ -69,7 +69,11 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: the Legionnaire grabs first, and fights if you resist
+## New: one way to fight
+
+The old way of fighting is gone. There used to be a switch in Options, "Combat: New / As before"; now every ordinary swing of yours, and every foe's close-range blow, winds up and lands when the picture shows it, with weight behind it, for everyone. (Two blades, the shield bash and Songs keep their own timing.) If you had chosen "As before", the game now uses the new fight.
+
+## Also new: the Legionnaire grabs first, and fights if you resist
 
 A Carillon Legionnaire that has not been attacked still tries first to take you by the arms, as in the books. Wrench free of its gauntlets, or turn its grab aside with a well-timed parry, and it has been resisted: from then on it fights you with its halberd. Let the hold run out and its bell sounds the alarm, and it will try to take you again.
 
@@ -180,7 +184,7 @@ A Carillon Legionnaire that nobody has struck does what the books have it do: it
 | ![The new weapons held in first person](screenshots/p201-fp-sheet.jpg) | ![The road keepers' pieces as icons](screenshots/p201-icons-4-roads.jpg) |
 | ![The Heights' keepers' pieces as icons](screenshots/p201-icons-2-heights.jpg) | ![The paper doll in the Stray's Bell-Plate and the Moth-Wing Hood](screenshots/p201-doll-bellplate-mothhood.jpg) |
 
-**The blow lands at the strike (Phase 200, 14 December 2026).** A new fight, behind a switch while it is tried: **Options → Graphics & access → Combat → New**. Your swing draws back and lands when the weapon comes through, a great maul's wind-up more than four times a knife's. Every foe's blow winds up, the first one too, and can be stepped away from. A parry staggers the one who threw the blow; blows shove both ways; the world holds for a moment when a blow lands. And in both settings, a foe that has not noticed you takes three times the blow from behind, four with a knife, and for the first time you can get behind one: it sees only what is in front of it. Record: [`story/Game Layer/Phase 200 - The blow lands at the strike (record).md`](story/Game%20Layer/Phase%20200%20-%20The%20blow%20lands%20at%20the%20strike%20(record).md).
+**The blow lands at the strike (Phase 200, 14 December 2026).** A new fight, now the only one (Phase 216). Your swing draws back and lands when the weapon comes through, a great maul's wind-up more than four times a knife's. Every foe's blow winds up, the first one too, and can be stepped away from. A parry staggers the one who threw the blow; blows shove both ways; the world holds for a moment when a blow lands. And a foe that has not noticed you takes three times the blow from behind, four with a knife, and for the first time you can get behind one: it sees only what is in front of it. Record: [`story/Game Layer/Phase 200 - The blow lands at the strike (record).md`](story/Game%20Layer/Phase%20200%20-%20The%20blow%20lands%20at%20the%20strike%20(record).md).
 
 | | |
 |---|---|
