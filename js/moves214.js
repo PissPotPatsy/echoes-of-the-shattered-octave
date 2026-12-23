@@ -13,16 +13,19 @@
 //
 //  The books (Book One, quoted in the record; file and line there):
 //    STILL       he stands "without once shifting his weight" (14 Entry l.82): the idle and the guard do not breathe
-//    SILENT      "moving through knee-deep water without splashing" (15 l.102): a smooth walk [PROPOSED reading]
+//    SILENT      "moving through knee-deep water without splashing" (15 l.102, l.150): a smooth walk [PROPOSED reading]
 //    THE ROD     felted, lead-cored, in one hand; "the proctor reached for it with his free hand" (15 l.104, 108)
 //    THE BLOWS   "took Sable across the shoulder-blades" (l.106); "went through the space where her head had been, and
 //                the proctor's own momentum took him a stride past her" (l.154)
 //    THE PRESS   brass, "a squat two-tined fork with a glass ampoule"; "The proctor struck it against the pillar" (l.116-122)
 //    HURT        "came up on one knee ... and he still did not make a sound" (l.112); "went down at last ... and rolled,
-//                and got up" (l.156)
+//                and got up" (l.160)
 //    THE NAME    "The proctor stopped ... an absolute hitch in a machine ... perhaps a second and a half" (l.186-188)
-//    DEATH       "the man dropped into the plaza" (l.132): he drops where he stands
-//  Every pose, timing and blow order below is [PROPOSED] (the books give the moments, not the frames).
+//    DEATH       "the man dropped into" the water (l.136): he drops where he stands
+//  Every pose and timing below is [PROPOSED] (the books give the moments, not the frames); the owner, 22 Dec: "the poses
+//  work for now", to be revamped before the game is done. Ruled 22 Dec: the death 3.6 s ("the death should be 3.6"); the
+//  blow order and the glass-arm press left by the owner to the director, who ruled: the shoulder blow and the head-height
+//  swing in turn, the shoulder first; the press only after a blow that lands on a glass arm.
 //  The painting has the press in his left hand already; Book One's 419 proctor carries it on his belt until he needs it
 //  ("went for his belt", l.112; "his press already in his hand", l.168). The painting wins for what is drawn: the press
 //  stays in his left hand, held low at the belt in the guard [PROPOSED; open for the owner].
@@ -131,11 +134,11 @@ const MOVES214 = (() => {
     flinchR: { n: 4, keys: [[0, R({})], [0.3, R({ wpn: R0D([-13, 8, 96], [0.12, 0.85, -0.5], 40), armL: L0([20, 6, 94]), sway: 5, twC: -0.25, lean: -0.06, headYaw: -0.3, headPitch: -0.1 })], [1, R({})]] },
     // hurt hard: down on one knee, and up again, without a sound (B1/15:112)
     kneel: { n: 10, keys: [[0, R({})], [0.3, S(KNEEL)], [0.65, X(KNEEL, { headPitch: 0.3, lean: 0.12 })], [1, R({})]] },
-    // stunned: down, rocked over onto his side, and up (B1/15:156) [PROPOSED: the roll is a rock to his left and back]
+    // stunned: down, rocked over onto his side, and up (B1/15:160) [PROPOSED: the roll is a rock to his left and back]
     stagger: { n: 8, loop: true, keys: [[0, S(KNEEL)], [0.5, X(KNEEL, { sway: -8, twC: 0.3, lean: 0.18, headPitch: 0.5, headYaw: 0.3 })], [1, S(KNEEL)]] },
     // stopped by his own name: a full stop, the head turning toward the voice (B1/15:186-188)
     stop: { n: 6, keys: [[0, R({})], [0.3, R({ headYaw: 0.5, headPitch: -0.05, twC: 0.05 })], [1, R({ headYaw: 0.55, headPitch: 0 })]] },
-    // the death: he drops where he stands, folding straight down (B1/15:132), then over (the toppling frames)
+    // the death: he drops where he stands, folding straight down (B1/15:136), then over (the toppling frames)
     death: { n: 10, keys: [
       [0, R({ headPitch: -0.1 })],
       [0.3, S({ wpn: R0D([-20, 10, 100], [-0.2, 0.2, 0.96], 16), armL: L0([14, 8, 98]), lean: 0.06, headPitch: 0.35, legL: { a: 0.3, k: 1.0, f: 0.1 }, legR: { a: 0.25, k: 1.0, f: 0 } })],

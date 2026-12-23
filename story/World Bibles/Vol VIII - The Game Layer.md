@@ -2533,6 +2533,26 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 214: the Catalogue Proctor's full moves (22 Dec; `story/Game Layer/Phase 214 - The Proctor's full moves (record).md`)
+- **Asked (the owner, 20 Dec, item 4):** the Proctor is the next figure after the Legionnaire, and "each gets its searchable body as it gets its moves".
+- **Ruled (the owner, 22 Dec, 19:29):** "the hand position is ok for now and the death should be 3.6. I'll let you decide the order of the proctoras blows. I will let you decide the glass arm blow thing. the poses work for now. before the game is done, done I will go back and revamp them."
+  - The death pictures are 3.6 s for both figures; the game's own fall is unchanged.
+  - The order, decided by the director: the blow across the shoulders and the blow at the head, in turn, the shoulders first.
+  - The press, decided by the director: only after a blow that lands on a glass arm (where `js/game.js` sets `G.glassLock`), never against a player without one.
+  - The poses: **approved for now**, to be revamped before the game is done.
+- **Canon (Book One, ch. 15):** one hand on a felted, lead-cored rod (l.104, l.108); the blow across the shoulder-blades (l.106); the miss that carries him a stride past (l.154); the press struck against the pillar (l.116 to 122); down on one knee without a sound (l.112, l.128); the full stop of a second and a half at his name (l.186 to 188); he drops where he stands (l.136); still as only field staff stand (ch. 14 l.82).
+- **The books win over Phase 25:** the Proctor's attack drawing (the table above, "staff raised overhead in both hands") is not the books'. His blows here are one-handed.
+- **Invented [PROPOSED]:**
+  - every pose and timing, and the guard (rod low, knob toward you);
+  - the carry's length, the kneel at 6 points lost, the stagger's roll as a rock to the side;
+  - the press kept in his hand (as the painting has it) where Book One's 419 proctor carries it on his belt.
+- **Built:**
+  - his own painting rigged by hand and posed by number, the rod and the press lifted off the robe;
+  - 1,256 pictures from eight sides;
+  - the moves engine of Phase 203 shared (one store, one allowance);
+  - his body stays and is searched ("The fallen Proctor").
+  - The Legionnaire's frames are unchanged pixel for pixel.
+
 #### Phase 213: co-op sees the host's storm (22 Dec; `story/Game Layer/Phase 213 - Co-op sees the host's storm (record).md`)
 - **Ruled (the owner, 22 Dec, 18:28):** "yeah if its a close strike it can be a column. I approve of everything else and yes that's fine. Bring co op up to speed then poceed". The close strike stays a column. The items put to him, listed in `Rulings of 22 Dec 2026.md` ("In the evening"), are **approved**; the close strike's crack was not named and stays [PROPOSED].
 - **Not of the books.** Co-op and the storms are the game's own.

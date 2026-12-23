@@ -69,7 +69,15 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: co-op shares the storm
+## New: the Proctor's full moves
+
+The Catalogue Proctor now fights in a full set of moves of his own, drawn from his own painting the way the Carillon Legionnaire is. He stands utterly still, and walks without a sound. His felted rod is in one hand, and it comes down across your shoulders or sweeps at your head, in turn. A sweep that takes nothing carries him a stride past you. If his blow lands on a glass arm, he strikes his brass press on the rod and holds it out to you, ringing. Hurt hard, he goes down on one knee and gets up again without a sound. Read his name to him and he stops dead for a second and a half. When he dies he drops where he stands, and his body stays for you to search. The Options row **Figures: Full moves / As before** turns both figures on and off together.
+
+<img src="screenshots/p214-proctor-moves.jpg" alt="Contact sheet of the Catalogue Proctor's moves from the front, the side and the back" width="100%">
+
+<img src="screenshots/p214-proctor-fight.gif" alt="A fight with a Catalogue Proctor in the 3D view: his blows, the press on a glass arm, and his death" width="100%">
+
+## Also new: co-op shares the storm
 
 Playing together, the guest now sees and hears the host's storm, flash for flash: the same bolt in the same part of the sky at nearly the same moment, and its thunder rolling in at the speed of sound from it, panned the way the guest is facing. Before, each side's sky made its own lightning, so the two of you saw different flashes. The guest's own weather still draws the cloud and the rain; only the flashes now come from the host.
 

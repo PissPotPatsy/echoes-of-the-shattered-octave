@@ -31,7 +31,8 @@ const SHOTS = process.env.SHOTS || '';
       // (Phase 205) this suite is the sprites' own life (stretch, skew, lift). A Legionnaire with its full painted moves
       // (js/moves203.js, test/moves203) keeps its sprite square and moves in its frames, so here the painted moves are off
       // (red on main since Phase 203, when they came on)
-      if (typeof GFX !== 'undefined') GFX.moves203 = false;
+      // (Phase 214) the Catalogue Proctor too (js/moves214.js), the figure this suite measures most
+      if (typeof GFX !== 'undefined') { GFX.moves203 = false; GFX.moves214 = false; }
       for (const id in G.maps) for (const e of G.maps[id].entities) if (e.kind === 'enemy') e.hidden = true;
       loadMap('clearing', { x: 12.5, y: 11.5, dir: -Math.PI / 2 }); G.state = 'play'; G.fadeT = 0;
       Engine.setWeather({}); PARTICLES.list.length = 0;
