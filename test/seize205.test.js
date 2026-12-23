@@ -75,6 +75,42 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.ok(r.alarms === 1 && r.free && r.other === 'chase' && r.noise >= 3, JSON.stringify(r));
     });
 
+    await step('(Phase 215) resisted, it fights: wrenched free, its next blow is the halberd; a parry provokes it too', async () => {
+      const r = await Q(() => {
+        __stage(); let e = __leg(12.5, 10.4); const p = G.player; __run(300, () => SEIZE205.S.by === e);
+        let n = 0; while (SEIZE205.S.by && n < 40) { attack('slash right'); n++; }
+        const freed = !SEIZE205.S.by, prov = SEIZE205.provoked(e), s0 = SEIZE205.S.st.seizes, hp0 = p.hp;
+        __run(600, () => p.hp < hp0 || SEIZE205.S.st.seizes > s0);
+        const after = { hurt: p.hp < hp0, seizedAgain: SEIZE205.S.st.seizes > s0 };
+        __stage(); e = __leg(12.5, 10.4); const pr0 = SEIZE205.S.st.parried, hpP = p.hp;
+        __run(400, () => { if (SEIZE205.S.st.parried > pr0) return true; if (UPG.parryCool <= 0) triggerBlock(); });
+        const parried = SEIZE205.S.st.parried > pr0, provP = SEIZE205.provoked(e), heldP = !!SEIZE205.S.by;
+        // held, a parry frees no one: it is no resistance, and the hold runs on (review)
+        __stage(); e = __leg(12.5, 10.4); __run(300, () => SEIZE205.S.by === e); const prH = SEIZE205.S.st.parried;
+        __run(40, () => { if (!SEIZE205.S.by) return true; if (UPG.parryCool <= 0) triggerBlock(); });
+        const parryHeld = { still: !!SEIZE205.S.by || SEIZE205.S.st.alarms > 0, prov: SEIZE205.provoked(e), counted: SEIZE205.S.st.parried > prH };
+        UPG.blocking = false; UPG.parryWindow = 0; UPG.parryCool = 0;
+        // a save keeps it: resisted but unhurt, it is still resisted after a load
+        __stage(); e = __leg(12.5, 10.4); e.p205prov = true; const d = snapshotGame(); restoreGame(d);
+        const back = G.ents.find((o) => o.kind === 'enemy' && o.type === 'legionnaire' && !o.dead && !o.hidden);
+        return { freed, prov, after, parried, provP, heldP, hpP: p.hp === hpP, parryHeld, saved: !!(back && SEIZE205.provoked(back) && back.hp === back.hpMax) };
+      });
+      assert.ok(r.freed && r.prov && r.after.hurt && !r.after.seizedAgain && r.parried && r.provP && !r.heldP, JSON.stringify(r));
+      assert.ok(!r.parryHeld.prov && !r.parryHeld.counted, 'a parry while held frees no one and provokes nothing ' + JSON.stringify(r.parryHeld));
+      assert.ok(r.saved, 'a save keeps a resisted Legionnaire resisted ' + JSON.stringify(r));
+    });
+
+    await step('(Phase 215) not resisted (the hold runs out and the bell sounds), it seizes again', async () => {
+      const r = await Q(() => {
+        __stage(); const e = __leg(12.5, 10.4); __run(300, () => SEIZE205.S.by === e);
+        const a0 = SEIZE205.S.st.alarms; __run(90, () => !SEIZE205.S.by);
+        const alarmed = SEIZE205.S.st.alarms > a0, prov = SEIZE205.provoked(e), s0 = SEIZE205.S.st.seizes;
+        __run(600, () => SEIZE205.S.st.seizes > s0);
+        return { alarmed, prov, again: SEIZE205.S.st.seizes > s0 };
+      });
+      assert.ok(r.alarmed && !r.prov && r.again, JSON.stringify(r));
+    });
+
     await step('attacked, it lets go and fights with the halberd: its blows hurt from then on', async () => {
       const r = await Q(() => {
         __stage(); const e = __leg(12.5, 10.4), p = G.player; __run(300, () => SEIZE205.S.by === e);
@@ -122,12 +158,12 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
         const h0 = SEIZE205.G2.hold, ehp = e.hp; const res = PARTNER19.input({ t: 'attack', label: 'slash right' }); __run(20); o.struggle = SEIZE205.G2.hold < h0 && e.hp === ehp && !!(res && res.ok);   // (no swing lands: the Legionnaire takes no harm)
         // (the guest may struggle at most 12 times a second of game time: a burst of 9 at once frees nobody)
         const h1 = SEIZE205.G2.hold; for (let i = 0; i < 9; i++) SEIZE205.struggleGuest(); o.burst = SEIZE205.G2.by === e && SEIZE205.G2.hold > h1 - 0.5;
-        let n = 0; while (SEIZE205.G2.by && n < 60) { __run(1); SEIZE205.struggleGuest(); n++; } o.free = !SEIZE205.G2.by; o.stun = e.stun; o.frees = SEIZE205.S.st.frees;
+        let n = 0; while (SEIZE205.G2.by && n < 60) { __run(1); SEIZE205.struggleGuest(); n++; } o.free = !SEIZE205.G2.by; o.stun = e.stun; o.frees = SEIZE205.S.st.frees; o.prov = SEIZE205.provoked(e);   // (Phase 215) resisted
         try { PARTNER19.leave(); } catch (err) { /* none */ }
         return o;
       });
       assert.ok(r.j && r.at >= 0 && r.guestHeld && !r.hostHeld && r.php && r.hhp && r.holding, JSON.stringify(r));
-      assert.ok(r.struggle && r.burst && r.free && r.stun >= 0.5, JSON.stringify(r));
+      assert.ok(r.struggle && r.burst && r.free && r.stun >= 0.5 && r.prov, JSON.stringify(r));
     });
 
     await step('(review) a wounded one is known as attacked after a load; a Song while held is a struggle; carried apart, it lets go; it does not walk off holding', async () => {

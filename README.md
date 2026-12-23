@@ -69,7 +69,11 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: co-op shares the storm
+## New: the Legionnaire grabs first, and fights if you resist
+
+A Carillon Legionnaire that has not been attacked still tries first to take you by the arms, as in the books. Wrench free of its gauntlets, or turn its grab aside with a well-timed parry, and it has been resisted: from then on it fights you with its halberd. Let the hold run out and its bell sounds the alarm, and it will try to take you again.
+
+## Also new: co-op shares the storm
 
 Playing together, the guest now sees and hears the host's storm, flash for flash: the same bolt in the same part of the sky at nearly the same moment, and its thunder rolling in at the speed of sound from it, panned the way the guest is facing. Before, each side's sky made its own lightning, so the two of you saw different flashes. The guest's own weather still draws the cloud and the rain; only the flashes now come from the host.
 

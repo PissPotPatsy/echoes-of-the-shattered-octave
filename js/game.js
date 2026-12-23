@@ -2630,7 +2630,7 @@ function renderHardcoreLoad(fromTitle) {
   const btn = $('#hc-load');
   if (btn) btn.onclick = () => { try { restoreGame(JSON.parse(JSON.stringify(HARDCORE.save))); } catch (e) { $('#ld-err').textContent = 'That did not read as a hardcore save. ' + (e && e.message ? e.message : ''); } };
 }
-const ENT_FIELDS = ['x', 'y', 'hp', 'dead', 'hidden', 'state', 'name', 'solid', 'homeX', 'homeY', 'passive'];
+const ENT_FIELDS = ['x', 'y', 'hp', 'dead', 'hidden', 'state', 'name', 'solid', 'homeX', 'homeY', 'passive', 'p205prov'];   // (Phase 215) a Legionnaire resisted remembers it
 function b64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
 function unb64(str) { const b = atob(str); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
 function rleEncode(u8) { const out = []; let i = 0; while (i < u8.length) { const v = u8[i]; let n = 1; while (i + n < u8.length && u8[i + n] === v && n < 255) n++; out.push(v, n); i += n; } return b64(new Uint8Array(out)); }
@@ -2746,7 +2746,7 @@ async function decodeSave(code) {
 }
 // player-typed or save-derived text is stripped of markup characters before it can reach innerHTML
 function cleanName(s) { return String(s == null ? '' : s).replace(/[<>&"`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24) || 'Nameless'; }
-function pickEnt(o) { const r = {}; for (const k of ENT_FIELDS) if (o[k] !== undefined) r[k] = o[k]; if (r.state === 'investigate') r.state = 'idle'; if (r.name != null) r.name = cleanText(r.name, 60); for (const k of ['x', 'y', 'hp', 'homeX', 'homeY']) if (r[k] != null && !isFinite(r[k])) delete r[k]; return r; }
+function pickEnt(o) { const r = {}; for (const k of ENT_FIELDS) if (o[k] !== undefined) r[k] = o[k]; if (r.state === 'investigate') r.state = 'idle'; if (r.p205prov !== undefined) { if (r.p205prov === true) r.p205prov = true; else delete r.p205prov; } if (r.name != null) r.name = cleanText(r.name, 60); for (const k of ['x', 'y', 'hp', 'homeX', 'homeY']) if (r[k] != null && !isFinite(r[k])) delete r[k]; return r; }
 function cleanText(s, n) { return String(s == null ? '' : s).replace(/[<>]/g, '').slice(0, n || 2000); }
 function slotSummary(d) { const p = d.player; return `${cleanName(p.name)}, ${CLASSES.find(c => c.id === p.cls)?.name || ''} · Lv ${p.level} · ${DAYS[(d.day | 0) % DAYS.length]} · ${cleanText(d.mapName || d.mapId, 60)}`; }
 function renderMenu() {
