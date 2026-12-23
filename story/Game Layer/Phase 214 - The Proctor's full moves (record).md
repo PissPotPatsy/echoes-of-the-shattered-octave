@@ -5,13 +5,13 @@
 ## What the owner asked
 
 - 20 Dec (`Rulings of 20 Dec 2026.md`, item 4): "I will let you decide which characters are up next." Decided then: the Proctor next, then Kaelen and Lyra, then the other humanoid foes. "Each gets its searchable body as it gets its moves."
-- 22 Dec, 19:29, relayed by the director while this phase was being built: "the hand position is ok for now and the death should be 3.6. I'll let you decide the order of the proctoras blows. I will let you decide the glass arm blow thing. the poses work for now. before the game is done, done I will go back and revamp them. proceed".
+- 22 Dec, 19:29, relayed by Claude while this phase was being built: "the hand position is ok for now and the death should be 3.6. I'll let you decide the order of the proctoras blows. I will let you decide the glass arm blow thing. the poses work for now. before the game is done, done I will go back and revamp them. proceed".
 
 ## Ruled (22 Dec)
 
-- **The death is 3.6 s** ("the death should be 3.6"), for the Legionnaire too (it was 3.2 s). The game's own fall, which the rules read, is unchanged.
-- **The blow order** (left to the director, who ruled): the blow across the shoulders and the blow at the head, in turn, the shoulders first.
-- **The press** (left to the director, who ruled): a blow that lands on a player with a glass arm (where `js/game.js` sets `G.glassLock`) is shown as that blow and then the press. Against a player with no glass arm he never uses it, since in the books it only locks glass. The "every third blow" idea of the brief is dropped.
+- **The death is 3.6 s** ("the death should be 3.6"), the Legionnaire's (it was 3.2 s); the Proctor's too, which is Claude's reading. The game's own fall, which the rules read, is unchanged.
+- **The blow order** (left to Claude: *decided by Claude*): the blow across the shoulders and the blow at the head, in turn, the shoulders first.
+- **The press** (left to Claude: *decided by Claude*): a blow that lands on a player with a glass arm (where `js/game.js` sets `G.glassLock`) is shown as that blow and then the press. Against a player with no glass arm he never uses it, since in the books it only locks glass. The "every third blow" idea of the brief is dropped.
 - **The poses** "work for now"; the owner will revamp them before the game is done.
 
 ## What was built
@@ -35,7 +35,7 @@
 | `windSweep`, `strikeSweep` | 9, 14 | Drawn back level to his right, swept flat at head height across to his left. |
 | `strikeCarry` | 16 | The sweep that takes nothing: his momentum carries him a stride on (in the picture only). |
 | `strikePressS`, `strikePressW` | 18 each | The shoulder blow or the sweep lands, then the press. The rod comes upright, the press is struck on it, then held out toward you, ringing. |
-| `flinchBack`, `flinchL`, `flinchR` | 4 each | Small, and silent. |
+| `flinchBack`, `flinchL`, `flinchR` | 4 each | Small, and no motion of the voice. |
 | `kneel` | 12 | Hurt hard (6 points or more), down on one knee over 1 s: the whole figure drops a third of his height, the robe gathering on the ground, leaning in, head down, the left hand on his knee, the rod low with its foot on the ground; held 0.4 s, then up. |
 | `stagger` | 8 | Stunned: down, rocking over to his left and back. |
 | `stop` | 6 | Stopped by his own name: a full stop, his head turning toward the voice. |
@@ -75,16 +75,16 @@ Book One, *The Silenced Province* (`story/Books/Book One - The Silenced Province
 - **The rod.** "The rods were lead-cored and wrapped in felt. They were made to break a person quietly." (l.104). It is held in one hand; the free hand reaches for the Ledger (l.108).
 - **The blows.** "The first blow took Sable across the shoulder-blades" (l.106): the shoulder blow. "The rod went through the space where her head had been, and the proctor's own momentum took him a stride past her" (l.154): the head-height sweep and the carry.
 - **The press.** "shaped like a squat two-tined fork with a glass ampoule seated between the tines" (l.116); "The proctor struck it against the pillar." (l.120); "a clean bright seven hundred and forty-one" (l.122).
-- **Hurt.** Down on one knee and silent (l.112, l.128). "He went down at last with a sound ... and rolled, and got up" (l.160): the stagger [PROPOSED: the roll is a rock to the side].
+- **Hurt.** Down on one knee and silent (l.112). "He went down at last with a sound ... and rolled, and got up" (l.160): the stagger [PROPOSED: the roll is a rock to the side].
 - **The name.** "The proctor stopped." (l.186); "a full stop, an absolute hitch in a machine, and it lasted perhaps a second and a half" (l.188).
 - **Death.** "the man dropped into" the water (l.136): he drops where he stands.
 
 Where the game parts from the books:
 
 - **Phase 25's drawing loses.** Its Proctor (Vol VIII, the attack table) raises "staff raised overhead in both hands". The books give one hand on the rod, and the books win: every blow here is one-handed.
-- **The painting wins for what is drawn.** It shows the press in his left hand. Book One's 419 proctor carries it on his belt ("went for his belt", l.112) until it is in his hand (l.168). He keeps it in hand, held low at the belt in the guard [PROPOSED; open].
-- **[PROPOSED]:** every pose and timing, the guard (rod along his right side), the carry's length, the kneel's threshold (6 points), the stop's 1.5 s, and the rod held a third of the way up from its foot in the blows (slide 45).
-- **Not changed.** His hurt sound is the core family's bell tone (`js/audio.js`, `Audio_.sfx.enemy` 'hurt'), not a voice. The books say he makes none. Changing it is sound, not motion, so it is left for the owner.
+- **The painting wins for what is drawn.** It shows the press in his left hand. Book One's 419 proctor carries it on his belt ("went for his belt", l.112) (another proctor has his already in hand, l.168). He keeps it in hand, held low at the belt in the guard [PROPOSED; open].
+- **[PROPOSED]:** every pose and timing, the guard (rod along his right side), the carry's length, the kneel's threshold (6 points), the stop's 1.5 s, and the rod held near its foot in the blows (slide 75), the press struck on the rod (the book: on a pillar, l.120).
+- **Not changed.** His hurt sound is the core family's bell tone (`js/audio.js`, `Audio_.sfx.enemy` 'hurt'), not a voice. Book One gives one grunt, at a knee hit (l.160). Changing it is sound, not motion, so it is left for the owner.
 
 ## How it works
 
@@ -113,7 +113,7 @@ Where the game parts from the books:
 | Picture size (average) | 217 KB | 243 KB |
 | Pictures from all sides, every move | 1,256 | 1,552 |
 
-- **The paint allowance is 203's, shared:** at most two new pictures a frame for both figures together (about 19 ms at worst here), one every third frame once frames are slow; checked with three of each at once.
+- **The paint allowance is 203's, shared:** at most two new pictures a frame for both figures together (about 19 ms on average here; the worst single picture 48 ms), one every third frame once frames are slow; checked with three of each at once.
 - **The cache is 203's** (32 MB, 16 MB on a phone of 4 GB or less, least recently used dropped).
   - One fight's worth of his moves from one side is about 59 pictures, 15.6 MB, with the far copies.
   - On a phone the store holds about one side's fight and repaints when he is circled, as the Legionnaire's does (his is 20 MB for the same).
