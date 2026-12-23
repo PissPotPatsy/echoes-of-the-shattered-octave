@@ -237,7 +237,8 @@ const MOVES203 = (() => {
     return s;
   }
   // toppling: the death's last frame from this side tipped back about its feet, a third and two thirds of the way down
-  const TIPS = 2, DIE = 3.2;   // the death's pictures, seconds (the game's own fall, js/anim.js, still ends at its own time)
+  // (Phase 214: 3.6 s, the owner, 22 Dec: "the death should be 3.6"; it was 3.2)
+  const TIPS = 2, DIE = 3.6;   // the death's pictures, seconds (the game's own fall, js/anim.js, still ends at its own time)
   function tipFrame(F, o, j) {
     const base = getFrame(F, 'death', F.MOVES.death.n - 1, o, true); if (!base) return null;
     const w = base.w, h = base.h, src = base.data, a = -(j / (TIPS + 1)) * Math.PI / 2, ca = Math.cos(a), sa = Math.sin(a);
@@ -398,11 +399,14 @@ const MOVES203 = (() => {
           if (pre && el < pre.dur && F.MOVES[pre.mv]) { const n = F.MOVES[pre.mv].n, s = getFrame(F, pre.mv, Math.min(n - 1, Math.floor(el / pre.dur * n)), o, true); if (s) return { sprite: sized(e, s), flip: false }; }
           const k = clamp((el - (pre ? pre.dur : 0)) / (F.DIE || DIE), 0, 1);
           if (k >= 1 && e.corpse && e.loot && e.use !== 'm203corpse') { e.use = 'm203corpse'; e.nopick = false; e.label = F.LT.label; }
-          // the death plays over seven tenths of the time, then the body topples (two tipped frames) and lies
+          // the death plays over eight tenths of the time, then the body topples (two tipped frames) and lies
           // (painted whatever the allowance: a death is a few pictures, once, and what shows must not hang on the paint queue)
-          const K = 0.8, s = k >= 1 ? getFrame(F, 'lying', 0, 0, true)
+          // (Phase 214) a figure may say its own shares: [the death's frames end, the toppling starts] (the Proctor drops
+          // quickly and settles; the Legionnaire's are [0.8, 0.8], as before)
+          const K = F.dieAt ? F.dieAt[0] : 0.8, K2 = F.dieAt ? F.dieAt[1] : K, s = k >= 1 ? getFrame(F, 'lying', 0, 0, true)
             : k < K ? getFrame(F, 'death', Math.round(k / K * (F.MOVES.death.n - 1)), o, true)
-            : (getFrame(F, 'tip', 1 + Math.min(TIPS - 1, Math.floor((k - K) / (1 - K) * TIPS)), o, true) || getFrame(F, 'death', F.MOVES.death.n - 1, o, true));
+            : k < K2 ? getFrame(F, 'death', F.MOVES.death.n - 1, o, true)
+            : (getFrame(F, 'tip', 1 + Math.min(TIPS - 1, Math.floor((k - K2) / (1 - K2) * TIPS)), o, true) || getFrame(F, 'death', F.MOVES.death.n - 1, o, true));
           if (s) return { sprite: sized(e, s), flip: false };
         } else if (F && e._m203 && onF(F) && e.kind === 'enemy') {
           const o8 = octantOf(e, Engine.cam), s = frameOrNear(F, e._m203.mv, e._m203.i, o8);

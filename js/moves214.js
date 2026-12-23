@@ -89,23 +89,23 @@ const MOVES214 = (() => {
   const STILL = { wpn: REST, armL: REST_L };
   const STANCE = { legL: { a: 0.12, k: 0.12, f: 0 }, legR: { a: -0.1, k: 0.08, f: 0 } };
   // the guard: the rod low in the right hand, its knob toward you; the left hand with the press at his belt
-  const READY = Object.assign({ wpn: R0D([-17, 12, 92], [0.12, 0.85, -0.5], 40), armL: L0([12, 12, 86]), twC: 0.12, lean: 0.05, headPitch: 0.12 }, STANCE);
+  const READY = Object.assign({ wpn: R0D([-17, 12, 96], [0.12, 0.85, -0.5], 40), armL: L0([13, 12, 94]), twC: 0.12, lean: 0.05, headPitch: 0.12 }, STANCE);
   // across the shoulder-blades: raised high over his right shoulder, brought down across his body to his left
   const SH_UP = { wpn: R0D([-16, -4, 130], [-0.25, -0.55, 0.8], 45), armL: L0([14, 14, 92]), twC: 0.45, twP: 0.12, lean: -0.08, headPitch: 0.05, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.3, k: 0.15, f: 0 } };
   const SH_MID = { wpn: R0D([-10, 14, 122], [0.1, 0.75, 0.62], 45), armL: L0([14, 12, 90]), twC: 0.15, lean: 0.08, fwd: 3, headPitch: 0.1, legL: { a: 0.4, k: 0.4, f: 0 }, legR: { a: -0.35, k: 0.12, f: -0.1 } };
-  const SH_HIT = { wpn: R0D([-4, 20, 104], [0.45, 0.8, -0.35], 45), armL: L0([16, 8, 88]), twC: -0.35, twP: -0.1, lean: 0.144, fwd: 7, headPitch: 0.25, legL: { a: 0.55, k: 0.6, f: 0 }, legR: { a: -0.42, k: 0.12, f: -0.2 } };
-  const SH_OUT = { wpn: R0D([4, 14, 92], [0.75, 0.35, -0.55], 45), armL: L0([18, 4, 88]), twC: -0.6, twP: -0.18, lean: 0.18, fwd: 8, headPitch: 0.3, legL: { a: 0.6, k: 0.65, f: 0 }, legR: { a: -0.45, k: 0.12, f: -0.25 } };
+  const SH_HIT = { wpn: R0D([-4, 26, 102], [0.45, 0.8, -0.35], 45), armL: L0([16, 8, 88]), twC: -0.35, twP: -0.1, lean: 0.144, fwd: 7, headPitch: 0.25, legL: { a: 0.55, k: 0.6, f: 0 }, legR: { a: -0.42, k: 0.12, f: -0.2 } };
+  const SH_OUT = { wpn: R0D([3, 31, 101], [0.75, 0.35, -0.55], 45), armL: L0([18, 4, 88]), twC: -0.6, twP: -0.18, lean: 0.18, fwd: 8, headPitch: 0.3, legL: { a: 0.6, k: 0.65, f: 0 }, legR: { a: -0.45, k: 0.12, f: -0.25 } };
   // at head height: drawn back level to his right, swept flat across to his left
   const SW_BACK = { wpn: R0D([-22, -4, 114], [-0.85, -0.5, 0.15], 45), armL: L0([12, 14, 92]), twC: 0.6, twP: 0.18, lean: -0.05, headPitch: 0.05, legL: { a: 0.25, k: 0.25, f: 0 }, legR: { a: -0.3, k: 0.2, f: 0 } };
   const SW_MID = { wpn: R0D([-14, 16, 116], [-0.25, 0.97, 0.05], 45), armL: L0([14, 10, 90]), twC: 0.2, lean: 0.1, fwd: 4, headPitch: 0.08, legL: { a: 0.42, k: 0.42, f: 0 }, legR: { a: -0.36, k: 0.12, f: -0.12 } };
-  const SW_HIT = { wpn: R0D([-4, 22, 116], [0.55, 0.84, 0.02], 45), armL: L0([16, 6, 88]), twC: -0.3, twP: -0.1, lean: 0.096, fwd: 7, headPitch: 0.1, legL: { a: 0.55, k: 0.55, f: 0 }, legR: { a: -0.42, k: 0.12, f: -0.22 } };
-  const SW_OUT = { wpn: R0D([6, 14, 114], [0.97, 0.2, 0.02], 45), armL: L0([18, 2, 88]), twC: -0.7, twP: -0.22, lean: 0.096, fwd: 7, headPitch: 0.1, legL: { a: 0.55, k: 0.55, f: 0 }, legR: { a: -0.42, k: 0.12, f: -0.22 } };
+  const SW_HIT = { wpn: R0D([-2, 28, 114], [0.55, 0.84, 0.02], 45), armL: L0([16, 6, 88]), twC: -0.3, twP: -0.1, lean: 0.096, fwd: 7, headPitch: 0.1, legL: { a: 0.55, k: 0.55, f: 0 }, legR: { a: -0.42, k: 0.12, f: -0.22 } };
+  const SW_OUT = { wpn: R0D([10, 24, 112], [0.97, 0.2, 0.02], 45), armL: L0([18, 2, 88]), twC: -0.7, twP: -0.22, lean: 0.096, fwd: 7, headPitch: 0.1, legL: { a: 0.55, k: 0.55, f: 0 }, legR: { a: -0.42, k: 0.12, f: -0.22 } };
   // missed: his momentum takes him a stride on (in the picture only; where he stands is the game's)
-  const SW_CARRY = Object.assign({}, SW_OUT, { fwd: 20, lean: 0.144, twC: -0.8, legL: { a: -0.35, k: 0.3, f: 0 }, legR: { a: 0.65, k: 0.6, f: 0 } });
-  // the press: the rod brought upright before him, the press drawn back in the left hand, struck on the rod, then held
-  // out to you, ringing
-  const PR_DRAW = { wpn: R0D([-10, 16, 100], [0.08, 0.12, 0.99], 30), armL: L0([18, 6, 112], [0.9, -0.3, -0.3]), twC: 0.25, lean: -0.02, headPitch: 0.08, legL: { a: 0.2, k: 0.15, f: 0 }, legR: { a: -0.15, k: 0.1, f: 0 } };
-  const PR_STRIKE = { wpn: R0D([-10, 18, 100], [0.08, 0.12, 0.99], 30), armL: L0([-6, 22, 110], [0.8, -0.2, -0.5]), twC: -0.1, lean: 0.06, fwd: 2, headPitch: 0.15, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.2, k: 0.1, f: 0 } };
+  const SW_CARRY = Object.assign({}, SW_OUT, { wpn: R0D([10, 40, 110], [0.97, 0.2, 0.02], 45), fwd: 20, lean: 0.144, twC: -0.8, legL: { a: -0.35, k: 0.3, f: 0 }, legR: { a: 0.65, k: 0.6, f: 0 } });
+  // the press (only when his blow has landed on a glass arm): the blow lands, the rod is brought upright before him, the
+  // press drawn back in the left hand and struck on the rod, then held out to you, ringing
+  const PR_DRAW = { wpn: R0D([-6, 18, 104], [0.08, 0.12, 0.99], 30), armL: L0([18, 6, 112], [0.9, -0.3, -0.3]), twC: 0.25, lean: -0.02, headPitch: 0.08, legL: { a: 0.2, k: 0.15, f: 0 }, legR: { a: -0.15, k: 0.1, f: 0 } };
+  const PR_STRIKE = { wpn: R0D([-6, 20, 104], [0.08, 0.12, 0.99], 30), armL: L0([-1, 24, 108], [0.8, -0.2, -0.5]), twC: -0.1, lean: 0.06, fwd: 2, headPitch: 0.15, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.2, k: 0.1, f: 0 } };
   const PR_HOLD = { wpn: R0D([-14, 10, 94], [0.05, 0.3, 0.95], 30), armL: L0([6, 30, 112], [0.9, -0.2, -0.4]), twC: 0.05, lean: 0.12, fwd: 4, headPitch: 0.2, legL: { a: 0.4, k: 0.35, f: 0 }, legR: { a: -0.3, k: 0.1, f: -0.1 } };
   // down on one knee (hurt hard), the rod's foot on the ground, the press hand at his belt
   // (the hands' places are in the standing body's frame: the skeleton folds the legs and then sets him down on the ground)
@@ -122,12 +122,13 @@ const MOVES214 = (() => {
     strikeShoulder: { cut: [0, 0.5], n: 14, keys: [[0, X(SH_UP, { turn: -0.35 })], [0.16, X(SH_MID, { turn: -0.15 })], [0.32, X(SH_HIT, { turn: 0.12 })], [0.5, X(SH_OUT, { turn: 0.3 })], [0.72, X(SH_OUT, { turn: 0.32, lean: 0.192 })], [1, R({})]] },
     windSweep: { n: 9, keys: [[0, R({})], [0.45, X(SW_BACK, { turn: -0.2, twC: 0.35 })], [1, X(SW_BACK, { turn: -0.5 })]] },
     strikeSweep: { cut: [0, 0.5], n: 14, keys: [[0, X(SW_BACK, { turn: -0.5 })], [0.16, X(SW_MID, { turn: -0.25 })], [0.32, X(SW_HIT, { turn: 0.1 })], [0.5, X(SW_OUT, { turn: 0.4 })], [0.72, X(SW_OUT, { turn: 0.42 })], [1, R({})]] },
-    strikeCarry: { cut: [0, 0.4], n: 16, keys: [[0, X(SW_BACK, { turn: -0.5 })], [0.13, X(SW_MID, { turn: -0.25 })], [0.26, X(SW_HIT, { turn: 0.1 })], [0.4, X(SW_OUT, { turn: 0.45, fwd: 10 })], [0.62, X(SW_CARRY, { turn: 0.55 })], [0.8, X(SW_CARRY, { turn: 0.5, fwd: 18 })], [1, R({ fwd: 6 })]] },
-    windPress: { n: 9, keys: [[0, R({})], [0.5, X(PR_DRAW, { armL: L0([16, 10, 100], [0.9, -0.3, -0.3]) })], [1, S(PR_DRAW)]] },
-    strikePress: { n: 14, keys: [[0, S(PR_DRAW)], [0.14, S(PR_STRIKE)], [0.34, S(PR_HOLD)], [0.8, X(PR_HOLD, { headPitch: 0.24 })], [1, R({})]] },
-    flinchBack: { n: 4, keys: [[0, R({})], [0.3, R({ lean: -0.096, fwd: -4, headPitch: -0.2, legL: { a: 0.2, k: 0.3, f: 0 }, legR: { a: -0.1, k: 0.25, f: 0 } })], [1, R({})]] },
-    flinchL: { n: 4, keys: [[0, R({})], [0.3, R({ sway: -5, twC: 0.35, lean: -0.06, headYaw: 0.3, headPitch: -0.1 })], [1, R({})]] },
-    flinchR: { n: 4, keys: [[0, R({})], [0.3, R({ sway: 5, twC: -0.25, lean: -0.06, headYaw: -0.3, headPitch: -0.1 })], [1, R({})]] },
+    strikeCarry: { cut: [0, 0.4], n: 16, keys: [[0, X(SW_BACK, { turn: -0.5 })], [0.13, X(SW_MID, { turn: -0.25 })], [0.26, X(SW_HIT, { turn: 0.1 })], [0.4, X(SW_OUT, { wpn: R0D([10, 30, 111], [0.97, 0.2, 0.02], 45), turn: 0.45, fwd: 10 })], [0.62, X(SW_CARRY, { turn: 0.55 })], [0.8, X(SW_CARRY, { turn: 0.5, fwd: 18 })], [1, R({ fwd: 6 })]] },
+    // the press after the blow across the shoulders, and after the blow at the head (whichever he wound up for)
+    strikePressS: { cut: [0, 0.22], n: 18, keys: [[0, X(SH_UP, { turn: -0.35 })], [0.08, X(SH_MID, { turn: -0.15 })], [0.16, X(SH_HIT, { turn: 0.12 })], [0.3, S(PR_DRAW)], [0.42, S(PR_STRIKE)], [0.58, S(PR_HOLD)], [0.86, X(PR_HOLD, { headPitch: 0.24 })], [1, R({})]] },
+    strikePressW: { cut: [0, 0.22], n: 18, keys: [[0, X(SW_BACK, { turn: -0.5 })], [0.08, X(SW_MID, { turn: -0.25 })], [0.16, X(SW_HIT, { turn: 0.1 })], [0.3, S(PR_DRAW)], [0.42, S(PR_STRIKE)], [0.58, S(PR_HOLD)], [0.86, X(PR_HOLD, { headPitch: 0.24 })], [1, R({})]] },
+    flinchBack: { n: 4, keys: [[0, R({})], [0.3, R({ wpn: R0D([-17, 4, 98], [0.12, 0.85, -0.5], 40), armL: L0([13, 4, 94]), lean: -0.096, fwd: -4, headPitch: -0.2, legL: { a: 0.2, k: 0.3, f: 0 }, legR: { a: -0.1, k: 0.25, f: 0 } })], [1, R({})]] },
+    flinchL: { n: 4, keys: [[0, R({})], [0.3, R({ wpn: R0D([-19, 4, 98], [0.12, 0.85, -0.5], 40), armL: L0([10, 8, 94]), sway: -5, twC: 0.35, lean: -0.06, headYaw: 0.3, headPitch: -0.1 })], [1, R({})]] },
+    flinchR: { n: 4, keys: [[0, R({})], [0.3, R({ wpn: R0D([-13, 8, 96], [0.12, 0.85, -0.5], 40), armL: L0([20, 6, 94]), sway: 5, twC: -0.25, lean: -0.06, headYaw: -0.3, headPitch: -0.1 })], [1, R({})]] },
     // hurt hard: down on one knee, and up again, without a sound (B1/15:112)
     kneel: { n: 10, keys: [[0, R({})], [0.3, S(KNEEL)], [0.65, X(KNEEL, { headPitch: 0.3, lean: 0.12 })], [1, R({})]] },
     // stunned: down, rocked over onto his side, and up (B1/15:156) [PROPOSED: the roll is a rock to his left and back]
@@ -141,10 +142,12 @@ const MOVES214 = (() => {
       [0.6, S({ wpn: R0D([-22, 8, 98], [-0.45, 0.2, 0.87], 16), armL: L0([16, 8, 96]), lean: 0.12, headPitch: 0.6, legL: { a: 0.45, k: 1.9, f: 0.3 }, legR: { a: 0.4, k: 1.9, f: 0.3 } })],
       [1, S({ wpn: R0D([-24, 6, 96], [-0.7, 0.2, 0.68], 16), armL: L0([18, 6, 95]), lean: 0.2, headPitch: 0.8, sway: -3, legL: { a: 0.45, k: 2.1, f: 0.3 }, legR: { a: 0.42, k: 2.1, f: 0.3 } })]] },
   };
-  const DUR = { Shoulder: 0.42, Sweep: 0.46, Carry: 0.72, Press: 0.9 };   // the blow after its wind-up, in seconds
-  // [PROPOSED] the order: across the shoulders, at the head, then the press (every third); the press too whenever his
-  // blow locks your glass arm (js/game.js sets G.glassLock); a sweep that strikes nothing carries him a stride on
-  const ORDER = ['Shoulder', 'Sweep', 'Press'];
+  const DUR = { Shoulder: 0.42, Sweep: 0.46, Carry: 0.72, PressS: 1.15, PressW: 1.15 };   // the blow after its wind-up, in seconds
+  // The order, ruled 22 Dec (the owner left it to the director, who ruled): the blow across the shoulders and the blow at
+  // the head, in turn, the shoulders first. The press (ruled the same day): a blow that lands on a glass arm (js/game.js
+  // sets G.glassLock) is shown as that blow and then the press; against a player with no glass arm he never uses it
+  // (in the books it only locks glass). A sweep that strikes nothing carries him a stride on [PROPOSED, B1/15:154].
+  const ORDER = ['Shoulder', 'Sweep'];
   const HEAVY = 6;   // [PROPOSED] a blow of this many points or more puts him down on one knee
   const FORCE = { v: null };   // (tools: one blow every time, for films; never set in play)
 
@@ -164,7 +167,9 @@ const MOVES214 = (() => {
       return P;
     };
   }
-  const F = E.register({ key: 'proctor', sprite: 'proctor', id: ID, flag: FLAG, MOVES, REST, NUM, poseFn, choose, DIE: 2.6,
+  // the death: 3.6 s (the owner, 22 Dec: "the death should be 3.6"), as the Legionnaire's; he drops where he stands, so
+  // the fold is quick (a fifth of it) and the rest is him settling, slumped, then over and lying (dieAt)
+  const F = E.register({ key: 'proctor', sprite: 'proctor', id: ID, flag: FLAG, MOVES, REST, NUM, poseFn, choose, DIE: 3.6, dieAt: [0.2, 0.55],
     LT: { title: 'The fallen Proctor', lead: 'You search the body. The oilcloth is cold and wet, and the mesh hides nothing now.', empty: 'He carries nothing you can use.', take: 'Take', all: 'Take all', leave: 'Leave', label: 'A fallen Catalogue Proctor (search)' },
     onDeath(g) { if (reading && G.flags && G.flags.wg_sable_read) g.m203pre = { mv: 'stop', dur: 1.5 }; } });
 
@@ -176,13 +181,14 @@ const MOVES214 = (() => {
     const p = typeof G !== 'undefined' && G.player, php = p ? p.hp : 0, lock = typeof G !== 'undefined' ? (G.glassLock || 0) : 0;
     const guest = E.coop() && typeof SYNC19 !== 'undefined' && SYNC19._internal && SYNC19._internal.C && SYNC19._internal.C.on;
     const upNext = () => FORCE.v || ORDER[M.blows % ORDER.length];
+    const windOf = (v) => (v === 'PressW' || v === 'Carry' ? 'Sweep' : v === 'PressS' ? 'Shoulder' : v);   // the wind-up a blow begins from
     // a blow fell: the new fight's wind-up ended (it landed, or swung at air), or the game's cooldown wound up again
     // (rising edges, so a slow frame cannot miss one; on a co-op guest's copy the host's blow arrives as _atk)
     const atk = e._atk || 0, fell = (M.s200 === 'wind' && e.s200 !== 'wind' && !(e.stun > 0)) || (atk > (M.atk0 || 0) + 0.05) || (M.cool0 != null && (e.cool || 0) > M.cool0 + 0.5 && e.s200 !== 'wind' && M.s200 !== 'wind');
     if (fell && !(M.strikeT > 0)) {
       let v = M.next || upNext();
       // the game's own rule struck home: his blow on a glassed arm sets the lock (js/game.js) and the press is what is shown
-      if (lock > (M.lock0 || 0) + 0.5 && !FORCE.v) v = 'Press';
+      if (lock > (M.lock0 || 0) + 0.5 && !/^Press/.test(FORCE.v || '')) v = v === 'Sweep' ? 'PressW' : 'PressS';
       // a sweep that took nothing (your health as it was) carries him a stride on (not on a co-op guest: it cannot tell)
       else if (v === 'Sweep' && !guest && M.php != null && php >= M.php && !FORCE.v) v = 'Carry';
       M.var = v; M.next = null; M.blows++; M.dur = DUR[v]; M.strikeT = M.dur; M.mv = 'strike' + v; M.t = 0;
@@ -202,11 +208,11 @@ const MOVES214 = (() => {
     if (e.stun > 0) mv = 'stagger';
     else if (M.strikeT > 0) { mv = 'strike' + M.var; prog = 1 - M.strikeT / M.dur; }
     else if (M.flinchT > 0) { mv = M.flinch; prog = 1 - M.flinchT / M.flinchDur; }
-    else if (e._p19wind && !(e._strike > 0)) { if (!M.next) M.next = upNext(); mv = 'wind' + M.next; prog = clamp(M.mv === mv ? M.t / 0.45 : 0, 0, 1); }   // a co-op guest: the host says he is winding up
+    else if (e._p19wind && !(e._strike > 0)) { if (!M.next) M.next = upNext(); mv = 'wind' + windOf(M.next); prog = clamp(M.mv === mv ? M.t / 0.45 : 0, 0, 1); }   // a co-op guest: the host says he is winding up
     else if (e.state === 'chase' && (e.s200 === 'wind' || (d.reach && e.cool != null && e.cool < 0.38 && Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) < d.reach + 0.35 && !(typeof STRIKE200 !== 'undefined' && STRIKE200.S.on)))) {
       if (!M.next) M.next = upNext();
       const Wd = typeof STRIKE200 !== 'undefined' ? STRIKE200.windOf(e) : 0.38;
-      mv = 'wind' + M.next; prog = clamp(1 - (e.cool || 0) / Math.max(0.05, Wd), 0, 1);
+      mv = 'wind' + windOf(M.next); prog = clamp(1 - (e.cool || 0) / Math.max(0.05, Wd), 0, 1);
     } else if ((e._spd || 0) > 0.25) { mv = 'walk'; M.ph = (M.ph || 0) + (e._spd || 0) * dt / 1.15; prog = M.ph % 1; }   // a stride cycle every 1.15 cells, as the painted walk
     else if (e.state === 'chase') mv = M.mv === 'alert' && M.t < 0.4 ? 'alert' : (M.mv === 'idle' || M.mv === 'walk') && M.mv !== 'ready' ? 'alert' : 'ready';
     else mv = 'idle';

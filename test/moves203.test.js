@@ -174,18 +174,20 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.ok(r.length <= 1, JSON.stringify(r));
     });
 
-    await step('the death: kneeling on the planted haft, then down; the body stays and can be searched', async () => {
+    await step('the death: kneeling on the planted haft, then down over 3.6 s; the body stays and can be searched', async () => {
       const r = await Q(() => {
         __stage(); LOOT.legionnaire.chance = 1; const e = __foe(19.5, 7.9); for (let i = 0; i < 20; i++) __tick(i);
         e.hp = 1; killEnemy(e);
         const held = G.ents.filter((o) => o.kind === 'item' && o.m203held && !o.dead), ghost = G.ents.find((o) => o.m203die);
-        const shown = []; for (let i = 0; i < 280; i++) { window.__vt += 1000 / 60; animFrame(); const s = animDirectionalSprite(ghost); shown.push(s && s.sprite); }
+        const shown = []; let at = null; for (let i = 0; i < 280; i++) { window.__vt += 1000 / 60; animFrame(); const s = animDirectionalSprite(ghost); shown.push(s && s.sprite); if (at == null && ghost.use === 'm203corpse') at = i + 1; }
         LOOT.legionnaire.chance = 0.6;
-        return { held: held.length, hidden: held.every((o) => o.hidden), loot: ghost && ghost.loot.length, use: ghost && ghost.use, label: ghost && ghost.label, corpse: ghost && ghost.corpse, kinds: new Set(shown).size, item: held[0] && held[0].item };
+        return { held: held.length, hidden: held.every((o) => o.hidden), loot: ghost && ghost.loot.length, use: ghost && ghost.use, label: ghost && ghost.label, corpse: ghost && ghost.corpse, kinds: new Set(shown).size, item: held[0] && held[0].item, at };
       });
       assert.equal(r.held, 1); assert.equal(r.hidden, true); assert.equal(r.loot, 1);
       assert.equal(r.corpse, true); assert.equal(r.use, 'm203corpse'); assert.ok(/search/.test(r.label));
       assert.ok(r.kinds >= 8, 'the death plays through its frames: ' + r.kinds);
+      // (Phase 214) the owner, 22 Dec: "the death should be 3.6": the body lies, searchable, 3.6 s after the blow
+      assert.ok(r.at >= 214 && r.at <= 218, 'searchable after ' + r.at + ' frames');
     });
 
     await step('searching the body opens its window; Take puts what he carried in your keeping', async () => {
