@@ -75,6 +75,7 @@ About 1,250 pictures in all from eight sides, each painted the first time it is 
 - **His rig let go.** Switching him off frees his rig with his pictures (`PAINTFOLK.forget`, about 3 MB).
 - **No pop after a walk.** Stopping after a walk in a chase goes to the guard. Only standing still goes through the alert, whose first frame is his rest.
 - `test/moves214.test.js` gains five checks for these (28 in all).
+- Run again after these fixes, green: moves214 (28), moves203 (22), sync19 (74, alone and again), together19 (35), partner19 (19), paintfolk76 (40), strike200 (20), order158 (12), pwa18 (89). sync19's red run (the phone guest's 8 s join) did not come back: green twice alone on this branch.
 
 ## Canon and invention
 
