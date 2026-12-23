@@ -3,7 +3,7 @@
 // writes the fight's trace beside them (trace.json: every step's state). The polish run's fight baseline and every
 // before-and-after film of the combat overhaul are made with it, so two films differ only in what was changed.
 //   foe=legionnaire      the species (ENEMIES id)         calling=2      class button index (0 blade ... 5 quarry)
-//   weapon=sword         the weapon held                  combat=old|new the Options switch (js/strike200.js)
+//   weapon=sword         the weapon held                  combat=old|new the fight (js/strike200.js; old is test-only since P216)
 //   map=clearing x=16.5 y=9.0 dir=-90 (degrees)           gap=1.6        how far off the foe starts
 //   steps=300            sixtieths to run                 every=3        a frame every this many steps
 //   swing=40             swing every this many steps (0: never), from step swingFrom=30;  dirs=chop down,slash right
