@@ -69,4 +69,4 @@ Still open then: removing the "As before" fight (Options → Combat), which was 
 "yeah I suppose that beaking free and parying count as resisting. remove the as before option"
 
 1. **Resisting:** wrenching free and parrying both count. Phase 215's reading stands, **ruled**.
-2. **The "As before" fight:** "remove the as before option". The Options row "Combat: New / As before" goes, and the new fight (Phase 200) is the only one. That is Phase 216; the suites that kept the old fight are taught the new timing (roadmap C13).
+2. **The "As before" fight:** "remove the as before option". The Options row "Combat: New / As before" goes, and the new fight (Phase 200) is the only one. That is Phase 216. An old choice of As before is dropped. The suites that test other things with instant blows keep a test-only switch; teaching them the new timing stays on the roadmap (C13).

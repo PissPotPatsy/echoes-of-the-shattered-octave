@@ -13,7 +13,7 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
   const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => { if (m.type() === 'warning' && /strike200/.test(m.text())) errors.push(m.text()); });
   const Q = (fn, arg) => page.evaluate(fn, arg);
   try {
-    await page.addInitScript(() => { try { localStorage.removeItem('echoes-strike200'); } catch (e) { /* none */ } let s = 424242; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; });
+    await page.addInitScript(() => { try { localStorage.removeItem('echoes-strike200-test'); } catch (e) { /* none */ } let s = 424242; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; });
     await page.goto(URL_);
     await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title', null, { timeout: 180000 });
     await Q(() => { GFX.illustratedScreens = false; });
@@ -275,9 +275,16 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.equal(r.hostHp, 400); assert.ok(r.hostMoved < 1e-6, 'the host is not shoved');
     });
 
-    await step('the Options row switches the fight and is remembered', async () => {
-      const r = await Q(() => { renderAccessibilityMenu(); const b = document.getElementById('s200-combat'); const t0 = b && b.textContent; if (b) b.click(); const t1 = b && b.textContent, on = STRIKE200.S.on, kept = localStorage.getItem('echoes-strike200'); if (b) b.click(); try { closeModal(); } catch (e) { /* none */ } return { t0, t1, on, kept, off: STRIKE200.S.on }; });
-      assert.equal(r.t0, 'As before'); assert.equal(r.t1, 'New'); assert.equal(r.on, true); assert.ok(/true/.test(r.kept)); assert.equal(r.off, false);
+    await step('(Phase 216) no "As before": Options has no Combat row (other rows keep their own As before), and an old choice of As before is dropped', async () => {
+      const r = await Q(() => { renderAccessibilityMenu(); const row = !!document.getElementById('s200-combat'); const txt = (document.querySelector('#modal-panel') || {}).textContent || ''; try { closeModal(); } catch (e) { /* none */ } return { row, combatRow: /blows land at the strike|decided at the click/.test(txt) }; });
+      assert.ok(!r.row && !r.combatRow, JSON.stringify(r));
+      // a player who chose As before in an earlier version: the new fight all the same, and the old choice forgotten
+      const ctx2 = await browser.newContext({ viewport: { width: 800, height: 600 } }); const p2 = await ctx2.newPage();
+      await p2.addInitScript(() => { try { if (!sessionStorage.getItem('s216')) { sessionStorage.setItem('s216', '1'); localStorage.removeItem('echoes-strike200-test'); localStorage.setItem('echoes-strike200', JSON.stringify({ on: false })); } } catch (e) { /* none */ } });
+      await p2.goto(URL_); await p2.waitForFunction(() => typeof STRIKE200 !== 'undefined', null, { timeout: 180000 });
+      const o = await p2.evaluate(() => ({ on: STRIKE200.S.on, old: localStorage.getItem('echoes-strike200') }));
+      await ctx2.close();
+      assert.ok(o.on === true && o.old === null, JSON.stringify(o));
     });
 
     await step('no page errors and no warnings from the module', async () => { assert.deepEqual(errors, []); });

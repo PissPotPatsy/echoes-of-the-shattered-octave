@@ -17,7 +17,7 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
   try {
     await page.addInitScript(() => { let s = 424242; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; });
-    await page.addInitScript(() => { try { if (localStorage.getItem('echoes-strike200') == null) localStorage.setItem('echoes-strike200', JSON.stringify({ on: false })); } catch (e) { /* none */ } });   // (Phase 205) this suite reads a blow the instant it is thrown, so it keeps the old fight; the new one, now the default, is test/strike200's
+    await page.addInitScript(() => { try { if (localStorage.getItem('echoes-strike200-test') == null) localStorage.setItem('echoes-strike200-test', JSON.stringify({ on: false })); } catch (e) { /* none */ } });   // (Phase 205) this suite reads a blow the instant it is thrown, so it keeps the old fight; the new one, now the default, is test/strike200's
     await page.goto(URL_);
     await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title', null, { timeout: 180000 });
     await page.evaluate(() => { GFX.illustratedScreens = false; });

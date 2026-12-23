@@ -14,7 +14,7 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
   const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => { if (/moves203/.test(m.text())) errors.push(m.text()); });
   const Q = (fn, arg) => page.evaluate(fn, arg);
   try {
-    await page.addInitScript(() => { try { localStorage.removeItem('echoes-strike200'); } catch (e) { /* none */ } let s = 424242; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; });
+    await page.addInitScript(() => { try { localStorage.removeItem('echoes-strike200-test'); } catch (e) { /* none */ } let s = 424242; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; });
     await page.goto(URL_);
     await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.legionnaire && G.state === 'title', null, { timeout: 180000 });
     await Q(() => { GFX.illustratedScreens = false; });

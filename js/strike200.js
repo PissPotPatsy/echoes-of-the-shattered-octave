@@ -19,9 +19,10 @@
 //                   boss not at all. A blow you take shoves you. The world holds still for a moment on a landed blow, the
 //                   longer the heavier the weapon (hit-stop), and the view jolts.
 //
-//  The switch is Options, Graphics & access: "Combat: New / As before" (localStorage 'echoes-strike200'), As before
-//  until the owner says otherwise (his gate: the rollout waits for his word). Off, this module does nothing at all and
-//  the game is exactly as it was.
+//  (Phase 216, the owner, 22 Dec 2026 19:40: "remove the as before option") The new fight is the only one. There is no
+//  Options row; a player's old choice of "As before" (localStorage 'echoes-strike200') is dropped and forgotten. Off is
+//  kept for tests alone: suites that check something else with blows decided at the click turn it off through
+//  STRIKE200.setOn(false) or the test key 'echoes-strike200-test'. Off, this module does nothing at all.
 //
 //  Rules kept: nothing here calls Math.random (a swing draws exactly the numbers it drew before, at the strike instead of
 //  the click); every timer is counted in whole ticks of 1/7200 s summed from the step (a sixtieth is 120, a thirtieth
@@ -37,8 +38,8 @@
 'use strict';
 
 const STRIKE200 = (function () {
-  const KEY = 'echoes-strike200';
-  const S = { on: true };   // the owner, 20 Dec 2026 (C13): the new fight is the default; "As before" stays in Options for now
+  const KEY = 'echoes-strike200-test', OLD = 'echoes-strike200';   // (Phase 216) the test switch; the old Options key, dropped
+  const S = { on: true };   // the owner, 20 Dec 2026 (C13): the new fight is the default; 22 Dec: the only one (Phase 216)
   const U = 7200, STEP = 240;                              // ticks a second; every threshold is a multiple of STEP
   const B = {
     F_MELEE: 0.4, F_RANGED: 0.2,                           // how far into the swing the blow lands
@@ -55,8 +56,6 @@ const STRIKE200 = (function () {
     JOLT: 0.11,                                            // view jolt per unit of weapon mass on a landed blow
   };
   const TX = {
-    row: 'Combat', rowHint: 'New: blows land at the strike, after a wind-up, with weight. As before: decided at the click',
-    optNew: 'New', optOld: 'As before',
     broke: 'The blow breaks your swing.',
     wide: '{0} swings wide.',
   };
@@ -69,7 +68,7 @@ const STRIKE200 = (function () {
   const T = (s, a) => (a == null ? s : s.replace('{0}', a));   // msg() and the page's own translator put the French in (tools/i18n/p200-strike.tsv)
   const say = (s, cls, ms) => { try { msg(s, cls || '', ms || 1600); } catch (e) { /* no HUD */ } };
 
-  function load() { try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o.on === 'boolean') S.on = o.on; } catch (e) { /* default */ } }
+  function load() { try { localStorage.removeItem(OLD); } catch (e) { /* no storage */ } try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o.on === 'boolean') S.on = o.on; } catch (e) { /* default */ } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
   function setOn(v) { S.on = !!v; save(); if (!S.on) reset(); }
   function reset() {
@@ -261,29 +260,15 @@ const STRIKE200 = (function () {
     };
   }
 
-  // ---------------------------------------------------------------- the Options row
-  function appendRows() {
-    const grid = document.querySelector('#modal-panel .ctl-grid');
-    if (!grid || document.getElementById('s200-combat')) return;
-    const lab = document.createElement('span'); lab.className = 'gfx-label'; lab.textContent = T(TX.row) + ' ';
-    const sm = document.createElement('small'); sm.className = 'muted'; sm.textContent = T(TX.rowHint); lab.appendChild(sm);
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'dfbtn small'; b.id = 's200-combat'; b.setAttribute('aria-label', T(TX.row));
-    const sync = () => { b.textContent = T(S.on ? TX.optNew : TX.optOld); b.setAttribute('aria-pressed', S.on ? 'true' : 'false'); b.classList.toggle('sel', S.on); };
-    b.onclick = () => { setOn(!S.on); sync(); };
-    sync(); grid.appendChild(lab); grid.appendChild(b);
-  }
+  // (Phase 216) the Options row "Combat: New / As before" is gone: the new fight is the only one
   function wireLoads() {
     if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function () { try { reset(); } catch (e) { warnOnce('load', e); } return _l.apply(this, arguments); }; }
     if (typeof restoreGame === 'function') { const _r = restoreGame; restoreGame = function () { try { reset(); } catch (e) { warnOnce('restore', e); } return _r.apply(this, arguments); }; }
   }
-  function wireOptions() {
-    if (typeof renderAccessibilityMenu !== 'function') return;
-    const _acc = renderAccessibilityMenu;
-    renderAccessibilityMenu = function () { const r = _acc.apply(this, arguments); try { appendRows(); } catch (e) { warnOnce('rows', e); } return r; };
-  }
+
 
   load();
-  try { wireAttack(); wireUpdate(); wireEnemies(); wireHurt(); wireLoads(); wireOptions(); } catch (e) { warnOnce('wiring', e); }
-  return { S, B, st, TX, U, STEP, setOn, reset, windOf, heftOf, weaponMass, holdAllowed, appendRows };
+  try { wireAttack(); wireUpdate(); wireEnemies(); wireHurt(); wireLoads(); } catch (e) { warnOnce('wiring', e); }
+  return { S, B, st, TX, U, STEP, setOn, reset, windOf, heftOf, weaponMass, holdAllowed };
 })();
 if (typeof window !== 'undefined') window.STRIKE200 = STRIKE200;
