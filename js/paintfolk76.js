@@ -265,7 +265,9 @@ const PAINTFOLK = (() => {
       const a0 = J0['ankle' + k], heel = add(knee, mv(Rs, sub([a0[0], 0, 0], J0['knee' + k]))), toe = add(knee, mv(Rs, sub([a0[0], 7 * K, 0], J0['knee' + k])));
       low.push(heel[2], toe[2]);
     }
-    const dz = -min(...low);                                    // the lower foot stands on the ground
+    // the lower foot stands on the ground; (Phase 214) a pose may sink the whole figure below it (P.sink, painting pixels):
+    // a robed figure going down on its knees, the robe gathering on the ground where the picture is cut at the ground line
+    const dz = -min(...low) - (P.sink || 0) * K;
     for (const k in T) T[k].c = [T[k].c[0], T[k].c[1], T[k].c[2] + dz];
     return T;
   }

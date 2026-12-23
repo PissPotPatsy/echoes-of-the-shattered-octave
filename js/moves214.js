@@ -64,7 +64,7 @@ const MOVES214 = (() => {
       ['weapon', [[6.5, 16, 6.5, 18, 3.6], [8.3, 20, 10.3, 47, 2.3], [10.5, 47, 10.2, 72, 1.6], [10.2, 72, 22.5, 157, 1.8]]],
       ['armFL', [[53, 31, 50.2, 49, 1.5], [57, 32, 54.2, 49, 1.5], [52, 50, 50.2, 57.5, 1.6]]],
     ],
-    pose: ID, gen: { stride: 0.26 },
+    pose: ID, gen: { stride: 0.18 },
   };
   // his measures, in the skeleton's units (about a painting pixel): the robe makes him tall in the body, the painted arms
   // are short (seen from the front, the forearms come toward you) and the skeleton's arms are given their painted length
@@ -72,7 +72,7 @@ const MOVES214 = (() => {
   const ROD_D = E.N3([-0.083, 0, 0.997]);              // the painted rod, from his fist toward its knob
   const HAND_R0 = [-21, 0, 98], HAND_L0 = [20, 0, 97];  // the painted fists, from the painted shoulders (14 out, at 119)
   const POLE_R0 = [-1, 0, 0], POLE_L0 = [1, 0, 0];
-  const BODY = { hipZ: 72, hipW: 7, thigh: 33, shin: 32, foot: 9.5, torso: 50, neck: 14, shW: 14, upper: LEN_R[0], fore: LEN_R[1], s: 1, stride: 0.26 };
+  const BODY = { hipZ: 72, hipW: 7, thigh: 33, shin: 32, foot: 9.5, torso: 50, neck: 14, shW: 14, upper: LEN_R[0], fore: LEN_R[1], s: 1, stride: 0.18 };
   // the rod: M the right fist's place, d from the fist toward the knob, slide how far down the rod he holds it (toward
   // its foot, so the knob end is the longer), one hand only (both 0)
   const R0D = (M, d, slide, pole) => ({ M, d: E.N3(d), both: 0, grip: 0, slide: slide || 0, lenR: LEN_R, pole: pole || null });
@@ -90,29 +90,36 @@ const MOVES214 = (() => {
   // ---------------------------------------------------------------- the moves (poses in the skeleton's numbers; see js/moves203.js)
   const REST = R0D(HAND_R0, ROD_D, 0, POLE_R0), REST_L = L0(HAND_L0, POLE_L0);
   const STILL = { wpn: REST, armL: REST_L };
+  // (the Commander's review, 22 Dec) the rod is in his right hand, so it starts at the hand and never comes out of his
+  // back: at rest it hangs along his right side as painted; in a blow he holds it near its foot (the foot end about a
+  // hand's width behind the fist, SLIDE) and swings the long knob end
+  const SLIDE = 75, SIDE = (M) => R0D(M, [-0.06, -0.1, 0.99], 0, POLE_R0);   // (its foot a little forward of the fist, never behind him)
   const STANCE = { legL: { a: 0.12, k: 0.12, f: 0 }, legR: { a: -0.1, k: 0.08, f: 0 } };
-  // the guard: the rod low in the right hand, its knob toward you; the left hand with the press at his belt
-  const READY = Object.assign({ wpn: R0D([-17, 12, 96], [0.12, 0.85, -0.5], 40), armL: L0([13, 12, 94]), twC: 0.12, lean: 0.05, headPitch: 0.12 }, STANCE);
+  // the guard: the rod held down along his right side, a little forward; the left hand with the press at his belt
+  const READY = Object.assign({ wpn: SIDE([-19, 8, 98]), armL: L0([13, 12, 94]), twC: 0.12, lean: 0.05, headPitch: 0.12 }, STANCE);
   // across the shoulder-blades: raised high over his right shoulder, brought down across his body to his left
-  const SH_UP = { wpn: R0D([-16, -4, 130], [-0.25, -0.55, 0.8], 45), armL: L0([14, 14, 92]), twC: 0.45, twP: 0.12, lean: -0.08, headPitch: 0.05, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.3, k: 0.15, f: 0 } };
-  const SH_MID = { wpn: R0D([-10, 14, 122], [0.1, 0.75, 0.62], 45), armL: L0([14, 12, 90]), twC: 0.15, lean: 0.08, fwd: 3, headPitch: 0.1, legL: { a: 0.4, k: 0.4, f: 0 }, legR: { a: -0.35, k: 0.12, f: -0.1 } };
-  const SH_HIT = { wpn: R0D([-4, 26, 102], [0.45, 0.8, -0.35], 45), armL: L0([16, 8, 88]), twC: -0.35, twP: -0.1, lean: 0.144, fwd: 7, headPitch: 0.25, legL: { a: 0.55, k: 0.6, f: 0 }, legR: { a: -0.42, k: 0.12, f: -0.2 } };
-  const SH_OUT = { wpn: R0D([3, 31, 101], [0.75, 0.35, -0.55], 45), armL: L0([18, 4, 88]), twC: -0.6, twP: -0.18, lean: 0.18, fwd: 8, headPitch: 0.3, legL: { a: 0.6, k: 0.65, f: 0 }, legR: { a: -0.45, k: 0.12, f: -0.25 } };
+  const SH_UP = { wpn: R0D([-16, -4, 130], [-0.25, -0.55, 0.8], SLIDE), armL: L0([14, 14, 92]), twC: 0.45, twP: 0.12, lean: -0.08, headPitch: 0.05, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.3, k: 0.15, f: 0 } };
+  const SH_MID = { wpn: R0D([-10, 14, 122], [0.1, 0.75, 0.62], SLIDE), armL: L0([14, 12, 90]), twC: 0.15, lean: 0.08, fwd: 3, headPitch: 0.1, legL: { a: 0.4, k: 0.4, f: 0 }, legR: { a: -0.35, k: 0.12, f: -0.1 } };
+  const SH_HIT = { wpn: R0D([-4, 26, 102], [0.45, 0.8, -0.35], SLIDE), armL: L0([16, 8, 88]), twC: -0.35, twP: -0.1, lean: 0.144, fwd: 7, headPitch: 0.25, legL: { a: 0.55, k: 0.6, f: 0 }, legR: { a: -0.42, k: 0.12, f: -0.2 } };
+  const SH_OUT = { wpn: R0D([3, 31, 101], [0.75, 0.35, -0.55], SLIDE), armL: L0([18, 4, 88]), twC: -0.6, twP: -0.18, lean: 0.18, fwd: 8, headPitch: 0.3, legL: { a: 0.6, k: 0.65, f: 0 }, legR: { a: -0.45, k: 0.12, f: -0.25 } };
   // at head height: drawn back level to his right, swept flat across to his left
-  const SW_BACK = { wpn: R0D([-22, -4, 114], [-0.85, -0.5, 0.15], 45), armL: L0([12, 14, 92]), twC: 0.6, twP: 0.18, lean: -0.05, headPitch: 0.05, legL: { a: 0.25, k: 0.25, f: 0 }, legR: { a: -0.3, k: 0.2, f: 0 } };
-  const SW_MID = { wpn: R0D([-14, 16, 116], [-0.25, 0.97, 0.05], 45), armL: L0([14, 10, 90]), twC: 0.2, lean: 0.1, fwd: 4, headPitch: 0.08, legL: { a: 0.42, k: 0.42, f: 0 }, legR: { a: -0.36, k: 0.12, f: -0.12 } };
-  const SW_HIT = { wpn: R0D([-2, 28, 114], [0.55, 0.84, 0.02], 45), armL: L0([16, 6, 88]), twC: -0.3, twP: -0.1, lean: 0.096, fwd: 7, headPitch: 0.1, legL: { a: 0.55, k: 0.55, f: 0 }, legR: { a: -0.42, k: 0.12, f: -0.22 } };
-  const SW_OUT = { wpn: R0D([10, 24, 112], [0.97, 0.2, 0.02], 45), armL: L0([18, 2, 88]), twC: -0.7, twP: -0.22, lean: 0.096, fwd: 7, headPitch: 0.1, legL: { a: 0.55, k: 0.55, f: 0 }, legR: { a: -0.42, k: 0.12, f: -0.22 } };
+  const SW_BACK = { wpn: R0D([-22, -4, 114], [-0.85, -0.5, 0.15], SLIDE), armL: L0([12, 14, 92]), twC: 0.6, twP: 0.18, lean: -0.05, headPitch: 0.05, legL: { a: 0.25, k: 0.25, f: 0 }, legR: { a: -0.3, k: 0.2, f: 0 } };
+  const SW_MID = { wpn: R0D([-14, 16, 116], [-0.25, 0.97, 0.05], SLIDE), armL: L0([14, 10, 90]), twC: 0.2, lean: 0.1, fwd: 4, headPitch: 0.08, legL: { a: 0.42, k: 0.42, f: 0 }, legR: { a: -0.36, k: 0.12, f: -0.12 } };
+  const SW_HIT = { wpn: R0D([-2, 28, 114], [0.55, 0.84, 0.02], SLIDE), armL: L0([16, 6, 88]), twC: -0.3, twP: -0.1, lean: 0.096, fwd: 7, headPitch: 0.1, legL: { a: 0.55, k: 0.55, f: 0 }, legR: { a: -0.42, k: 0.12, f: -0.22 } };
+  const SW_OUT = { wpn: R0D([10, 24, 112], [0.97, 0.2, 0.02], SLIDE), armL: L0([18, 2, 88]), twC: -0.7, twP: -0.22, lean: 0.096, fwd: 7, headPitch: 0.1, legL: { a: 0.55, k: 0.55, f: 0 }, legR: { a: -0.42, k: 0.12, f: -0.22 } };
   // missed: his momentum takes him a stride on (in the picture only; where he stands is the game's)
-  const SW_CARRY = Object.assign({}, SW_OUT, { wpn: R0D([10, 40, 110], [0.97, 0.2, 0.02], 45), fwd: 20, lean: 0.144, twC: -0.8, legL: { a: -0.35, k: 0.3, f: 0 }, legR: { a: 0.65, k: 0.6, f: 0 } });
+  const SW_CARRY = Object.assign({}, SW_OUT, { wpn: R0D([10, 40, 110], [0.97, 0.2, 0.02], SLIDE), fwd: 20, lean: 0.144, twC: -0.8, legL: { a: -0.35, k: 0.3, f: 0 }, legR: { a: 0.65, k: 0.6, f: 0 } });
   // the press (only when his blow has landed on a glass arm): the blow lands, the rod is brought upright before him, the
   // press drawn back in the left hand and struck on the rod, then held out to you, ringing
   const PR_DRAW = { wpn: R0D([-6, 18, 104], [0.08, 0.12, 0.99], 30), armL: L0([18, 6, 112], [0.9, -0.3, -0.3]), twC: 0.25, lean: -0.02, headPitch: 0.08, legL: { a: 0.2, k: 0.15, f: 0 }, legR: { a: -0.15, k: 0.1, f: 0 } };
   const PR_STRIKE = { wpn: R0D([-6, 20, 104], [0.08, 0.12, 0.99], 30), armL: L0([-1, 24, 108], [0.8, -0.2, -0.5]), twC: -0.1, lean: 0.06, fwd: 2, headPitch: 0.15, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.2, k: 0.1, f: 0 } };
   const PR_HOLD = { wpn: R0D([-14, 10, 94], [0.05, 0.3, 0.95], 30), armL: L0([6, 30, 112], [0.9, -0.2, -0.4]), twC: 0.05, lean: 0.12, fwd: 4, headPitch: 0.2, legL: { a: 0.4, k: 0.35, f: 0 }, legR: { a: -0.3, k: 0.1, f: -0.1 } };
   // down on one knee (hurt hard), the rod's foot on the ground, the press hand at his belt
-  // (the hands' places are in the standing body's frame: the skeleton folds the legs and then sets him down on the ground)
-  const KNEEL = { wpn: R0D([-20, 12, 98], [-0.08, 0.12, 0.99], 22), armL: L0([12, 10, 96]), lean: 0.12, headPitch: 0.35, legL: { a: 0.45, k: 1.75, f: 0.3 }, legR: { a: 0.3, k: 1.85, f: 0.3 } };
+  // down on one knee (hurt hard, B1/15:112): the whole figure drops about a third of his height (sink: the legs are under
+  // the robe, so the robe gathers on the ground rather than a knee being drawn), leaning in, head down, the left hand on
+  // his raised knee, the rod held low with its foot on the ground. (Hands are placed in the standing body's frame.)
+  const LEGS_DOWN = { legL: { a: 0.35, k: 0.7, f: 0.1 }, legR: { a: 0.15, k: 0.6, f: 0 } };
+  const KNEEL = Object.assign({ wpn: SIDE([-20, 14, 96]), armL: L0([10, 22, 94], [0.9, -0.1, -0.4]), lean: 0.2, headPitch: 0.55, sink: 46 }, LEGS_DOWN);
   const S = (o) => Object.assign({ base: 'stand' }, o);
   const R = (o) => S(Object.assign({}, READY, o));
   const X = (a, o) => S(Object.assign({}, a, o));
@@ -120,20 +127,21 @@ const MOVES214 = (() => {
     idle: { n: 1, keys: [[0, S(STILL)], [1, S(STILL)]] },
     alert: { n: 3, keys: [[0, S(STILL)], [1, R({})]] },
     ready: { n: 1, keys: [[0, R({})], [1, R({})]] },
-    walk: { n: 8, loop: true, keys: [[0, { base: 'walk', bph: 0, wpn: R0D([-18, 6, 96], [-0.05, 0.25, 0.97], 0, POLE_R0), armL: L0([14, 8, 88]), headPitch: 0.06, quiet: 1 }], [1, { base: 'walk', bph: 1, wpn: R0D([-18, 6, 96], [-0.05, 0.25, 0.97], 0, POLE_R0), armL: L0([14, 8, 88]), headPitch: 0.06, quiet: 1 }]] },
+    walk: { n: 8, loop: true, keys: [[0, { base: 'walk', bph: 0, wpn: SIDE([-19, 6, 98]), armL: L0([14, 8, 88]), headPitch: 0.06, quiet: 1 }], [1, { base: 'walk', bph: 1, wpn: SIDE([-19, 6, 98]), armL: L0([14, 8, 88]), headPitch: 0.06, quiet: 1 }]] },
     windShoulder: { n: 9, keys: [[0, R({})], [0.45, X(SH_MID, { turn: -0.1, lean: 0.0 })], [1, X(SH_UP, { turn: -0.35 })]] },
     strikeShoulder: { cut: [0, 0.5], n: 14, keys: [[0, X(SH_UP, { turn: -0.35 })], [0.16, X(SH_MID, { turn: -0.15 })], [0.32, X(SH_HIT, { turn: 0.12 })], [0.5, X(SH_OUT, { turn: 0.3 })], [0.72, X(SH_OUT, { turn: 0.32, lean: 0.192 })], [1, R({})]] },
     windSweep: { n: 9, keys: [[0, R({})], [0.45, X(SW_BACK, { turn: -0.2, twC: 0.35 })], [1, X(SW_BACK, { turn: -0.5 })]] },
-    strikeSweep: { cut: [0, 0.5], n: 14, keys: [[0, X(SW_BACK, { turn: -0.5 })], [0.16, X(SW_MID, { turn: -0.25 })], [0.32, X(SW_HIT, { turn: 0.1 })], [0.5, X(SW_OUT, { turn: 0.4 })], [0.72, X(SW_OUT, { turn: 0.42 })], [1, R({})]] },
-    strikeCarry: { cut: [0, 0.4], n: 16, keys: [[0, X(SW_BACK, { turn: -0.5 })], [0.13, X(SW_MID, { turn: -0.25 })], [0.26, X(SW_HIT, { turn: 0.1 })], [0.4, X(SW_OUT, { wpn: R0D([10, 30, 111], [0.97, 0.2, 0.02], 45), turn: 0.45, fwd: 10 })], [0.62, X(SW_CARRY, { turn: 0.55 })], [0.8, X(SW_CARRY, { turn: 0.5, fwd: 18 })], [1, R({ fwd: 6 })]] },
+    strikeSweep: { cut: [0, 0.5], n: 14, keys: [[0, X(SW_BACK, { turn: -0.5 })], [0.16, X(SW_MID, { turn: -0.25 })], [0.32, X(SW_HIT, { turn: 0.1 })], [0.5, X(SW_OUT, { turn: 0.4 })], [0.72, X(SW_OUT, { turn: 0.42 })], [0.86, R({ wpn: SIDE([-10, 18, 106]), turn: 0.15 })], [1, R({})]] },
+    strikeCarry: { cut: [0, 0.4], n: 16, keys: [[0, X(SW_BACK, { turn: -0.5 })], [0.13, X(SW_MID, { turn: -0.25 })], [0.26, X(SW_HIT, { turn: 0.1 })], [0.4, X(SW_OUT, { wpn: R0D([10, 30, 111], [0.97, 0.2, 0.02], SLIDE), turn: 0.45, fwd: 10 })], [0.62, X(SW_CARRY, { turn: 0.55 })], [0.8, X(SW_CARRY, { turn: 0.5, fwd: 18 })], [1, R({ fwd: 6 })]] },
     // the press after the blow across the shoulders, and after the blow at the head (whichever he wound up for)
     strikePressS: { cut: [0, 0.22], n: 18, keys: [[0, X(SH_UP, { turn: -0.35 })], [0.08, X(SH_MID, { turn: -0.15 })], [0.16, X(SH_HIT, { turn: 0.12 })], [0.3, S(PR_DRAW)], [0.42, S(PR_STRIKE)], [0.58, S(PR_HOLD)], [0.86, X(PR_HOLD, { headPitch: 0.24 })], [1, R({})]] },
     strikePressW: { cut: [0, 0.22], n: 18, keys: [[0, X(SW_BACK, { turn: -0.5 })], [0.08, X(SW_MID, { turn: -0.25 })], [0.16, X(SW_HIT, { turn: 0.1 })], [0.3, S(PR_DRAW)], [0.42, S(PR_STRIKE)], [0.58, S(PR_HOLD)], [0.86, X(PR_HOLD, { headPitch: 0.24 })], [1, R({})]] },
-    flinchBack: { n: 4, keys: [[0, R({})], [0.3, R({ wpn: R0D([-17, 4, 98], [0.12, 0.85, -0.5], 40), armL: L0([13, 4, 94]), lean: -0.096, fwd: -4, headPitch: -0.2, legL: { a: 0.2, k: 0.3, f: 0 }, legR: { a: -0.1, k: 0.25, f: 0 } })], [1, R({})]] },
-    flinchL: { n: 4, keys: [[0, R({})], [0.3, R({ wpn: R0D([-19, 4, 98], [0.12, 0.85, -0.5], 40), armL: L0([10, 8, 94]), sway: -5, twC: 0.35, lean: -0.06, headYaw: 0.3, headPitch: -0.1 })], [1, R({})]] },
-    flinchR: { n: 4, keys: [[0, R({})], [0.3, R({ wpn: R0D([-13, 8, 96], [0.12, 0.85, -0.5], 40), armL: L0([20, 6, 94]), sway: 5, twC: -0.25, lean: -0.06, headYaw: -0.3, headPitch: -0.1 })], [1, R({})]] },
+    flinchBack: { n: 4, keys: [[0, R({})], [0.3, R({ wpn: SIDE([-18, 2, 100]), armL: L0([13, 4, 94]), lean: -0.096, fwd: -4, headPitch: -0.2, legL: { a: 0.2, k: 0.3, f: 0 }, legR: { a: -0.1, k: 0.25, f: 0 } })], [1, R({})]] },
+    flinchL: { n: 4, keys: [[0, R({})], [0.3, R({ wpn: SIDE([-21, 2, 100]), armL: L0([10, 8, 94]), sway: -5, twC: 0.35, lean: -0.06, headYaw: 0.3, headPitch: -0.1 })], [1, R({})]] },
+    flinchR: { n: 4, keys: [[0, R({})], [0.3, R({ wpn: SIDE([-15, 6, 98]), armL: L0([20, 6, 94]), sway: 5, twC: -0.25, lean: -0.06, headYaw: -0.3, headPitch: -0.1 })], [1, R({})]] },
     // hurt hard: down on one knee, and up again, without a sound (B1/15:112)
-    kneel: { n: 10, keys: [[0, R({})], [0.3, S(KNEEL)], [0.65, X(KNEEL, { headPitch: 0.3, lean: 0.12 })], [1, R({})]] },
+    // (1 s: down in a quarter, held 0.4 s, up again)
+    kneel: { n: 12, keys: [[0, R({})], [0.25, S(KNEEL)], [0.65, X(KNEEL, { headPitch: 0.5, lean: 0.18 })], [1, R({})]] },
     // stunned: down, rocked over onto his side, and up (B1/15:160) [PROPOSED: the roll is a rock to his left and back]
     stagger: { n: 8, loop: true, keys: [[0, S(KNEEL)], [0.5, X(KNEEL, { sway: -8, twC: 0.3, lean: 0.18, headPitch: 0.5, headYaw: 0.3 })], [1, S(KNEEL)]] },
     // stopped by his own name: a full stop, the head turning toward the voice (B1/15:186-188)
@@ -141,9 +149,9 @@ const MOVES214 = (() => {
     // the death: he drops where he stands, folding straight down (B1/15:136), then over (the toppling frames)
     death: { n: 10, keys: [
       [0, R({ headPitch: -0.1 })],
-      [0.3, S({ wpn: R0D([-20, 10, 100], [-0.2, 0.2, 0.96], 16), armL: L0([14, 8, 98]), lean: 0.06, headPitch: 0.35, legL: { a: 0.3, k: 1.0, f: 0.1 }, legR: { a: 0.25, k: 1.0, f: 0 } })],
-      [0.6, S({ wpn: R0D([-22, 8, 98], [-0.45, 0.2, 0.87], 16), armL: L0([16, 8, 96]), lean: 0.12, headPitch: 0.6, legL: { a: 0.45, k: 1.9, f: 0.3 }, legR: { a: 0.4, k: 1.9, f: 0.3 } })],
-      [1, S({ wpn: R0D([-24, 6, 96], [-0.7, 0.2, 0.68], 16), armL: L0([18, 6, 95]), lean: 0.2, headPitch: 0.8, sway: -3, legL: { a: 0.45, k: 2.1, f: 0.3 }, legR: { a: 0.42, k: 2.1, f: 0.3 } })]] },
+      [0.3, S(Object.assign({ wpn: R0D([-20, 10, 100], [-0.2, 0.2, 0.96], 0), armL: L0([14, 8, 98]), lean: 0.08, headPitch: 0.35, sink: 22 }, LEGS_DOWN))],
+      [0.6, S(Object.assign({ wpn: R0D([-22, 8, 98], [-0.45, 0.2, 0.87], 0), armL: L0([16, 10, 96]), lean: 0.16, headPitch: 0.6, sink: 48 }, LEGS_DOWN))],
+      [1, S(Object.assign({ wpn: R0D([-24, 6, 96], [-0.7, 0.2, 0.68], 0), armL: L0([18, 10, 95]), lean: 0.26, headPitch: 0.8, sway: -3, sink: 56 }, LEGS_DOWN))]] },
   };
   const DUR = { Shoulder: 0.42, Sweep: 0.46, Carry: 0.72, PressS: 1.15, PressW: 1.15 };   // the blow after its wind-up, in seconds
   // The order, ruled 22 Dec (the owner left it to the director, who ruled): the blow across the shoulders and the blow at
@@ -155,7 +163,7 @@ const MOVES214 = (() => {
   const FORCE = { v: null };   // (tools: one blow every time, for films; never set in play)
 
   // the skeleton's own numbers for a pose (as js/moves203.js poseFn, with the left arm's own length and no breath)
-  const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn'];
+  const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn', 'sink'];
   function poseFn(q) {
     return (animate, phase, opt) => {
       const walk = q.base === 'walk', P = animate(walk ? 'walk' : 'idle', walk ? ((q.bph % 1) + 1) % 1 : 0, opt);
@@ -164,6 +172,8 @@ const MOVES214 = (() => {
       else { P.sway = (P.sway || 0) * 0.3; P.headYaw = 0; P.lean = 0.03; }   // a smooth walk: no roll, no nod (B1/15:102) [PROPOSED]
       for (const key of NUM) if (key !== 'bph' && (q[key] || key in q && !walk)) P[key] = q[key];
       if (walk) { P.twC = (P.twC || 0) * 0.4 + (q.twC || 0); P.twP = (P.twP || 0) * 0.5; P.headPitch = q.headPitch || 0; }
+      // (the Commander's review, 22 Dec) short steps under the robe: the boots never come out behind its hem
+      if (walk) for (const k of ['legL', 'legR']) if (P[k]) P[k] = Object.assign({}, P[k], { a: (P[k].a || 0) * 0.5, k: (P[k].k || 0) * 0.6 });
       for (const key of ['legL', 'legR']) if (q[key] && !walk) P[key] = Object.assign({ b: 0.07 }, q[key]);
       if (q.armL) P.armL = { to: q.armL.to, pole: q.armL.pole, len: LEN_L };
       P.wpn = q.wpn;
@@ -201,7 +211,7 @@ const MOVES214 = (() => {
     // hit: a flinch away from the blow, or (a heavy one) down on one knee and up; never a sound of his own
     if ((e._hurt || 0) > (M.hurt0 || 0) + 0.05) {
       const lost = (M.hp0 != null ? M.hp0 : e.hp) - e.hp;
-      if (lost >= HEAVY && !(M.strikeT > 0)) { M.flinch = 'kneel'; M.flinchT = 0.9; }
+      if (lost >= HEAVY && !(M.strikeT > 0)) { M.flinch = 'kneel'; M.flinchT = 1.0; }
       else { const c = Engine.cam, rel = Math.atan2(c.y - e.y, c.x - e.x) - (Number.isFinite(e.facing) ? e.facing : 0), s = Math.sin(rel); M.flinch = Math.abs(s) < 0.45 ? 'flinchBack' : s > 0 ? 'flinchR' : 'flinchL'; M.flinchT = 0.32; }
       M.flinchDur = M.flinchT; M.mv = M.flinch; M.t = 0;
     }

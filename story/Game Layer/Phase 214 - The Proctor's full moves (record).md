@@ -29,14 +29,14 @@
 |---|---|---|
 | `idle` | 1 | Utterly still, his painting. |
 | `alert` | 3 | From still to the guard. |
-| `ready` (guard) | 1 | Rod low in the right hand, knob toward you; press at his belt; still. |
-| `walk` | 8 | Smooth, no roll and no nod; a short stride. |
+| `ready` (guard) | 1 | Rod down along his right side, a little forward; press at his belt; still. |
+| `walk` | 8 | Smooth, no roll and no nod; short steps that keep his boots under the robe. |
 | `windShoulder`, `strikeShoulder` | 9, 14 | Rod raised high over his right shoulder, brought down across to his left. |
 | `windSweep`, `strikeSweep` | 9, 14 | Drawn back level to his right, swept flat at head height across to his left. |
 | `strikeCarry` | 16 | The sweep that takes nothing: his momentum carries him a stride on (in the picture only). |
 | `strikePressS`, `strikePressW` | 18 each | The shoulder blow or the sweep lands, then the press. The rod comes upright, the press is struck on it, then held out toward you, ringing. |
 | `flinchBack`, `flinchL`, `flinchR` | 4 each | Small, and silent. |
-| `kneel` | 10 | Hurt hard (6 points or more), down on one knee and up. |
+| `kneel` | 12 | Hurt hard (6 points or more), down on one knee over 1 s: the whole figure drops a third of his height, the robe gathering on the ground, leaning in, head down, the left hand on his knee, the rod low with its foot on the ground; held 0.4 s, then up. |
 | `stagger` | 8 | Stunned: down, rocking over to his left and back. |
 | `stop` | 6 | Stopped by his own name: a full stop, his head turning toward the voice. |
 | `death` | 10 | He drops where he stands, folding straight down, then settles, topples and lies. |
@@ -52,10 +52,19 @@ About 1,250 pictures in all from eight sides, each painted the first time it is 
   - he stays slumped until 0.55 of it (`dieAt: [0.2, 0.55]`);
   - then he topples and lies.
 
-  His loot roll is the game's own, the same numbers in the same order. The item stays with the body. Using the body opens "The fallen Proctor" with Take, Take all and Leave. A save shows the item lying on the ground; leaving the map lets it go; in co-op it falls as before.
+  The lying body stays where he fell, in place of the old instant vanish, as the Legionnaire's does. His loot roll is the game's own, the same numbers in the same order. The item stays with the body. Using the body opens "The fallen Proctor" with Take, Take all and Leave. A save shows the item lying on the ground; leaving the map lets it go; in co-op it falls as before.
 - **Co-op.** A guest's copy shows the host's wind-up (`_p19wind`), blow (`_atk`), flinch (`_hurt`) and stagger (`stun`), as the Legionnaire's does. The guest cannot tell a miss or a glass lock on the host's side, so it shows the plain blows (open below).
 - **The switch.** `GFX.moves214` is an art flag in `GFX.ART`: on in every preset, off with `GFX.plain()`. It shares the Options row **Figures: Full moves / As before**, which now turns both figures on and off together. Off, the game draws and drops his loot exactly as before.
 - **Reduce motion.** The idle and the guard are one still frame each; the stagger stands still.
+
+## The Commander's review (22 Dec) and what was fixed
+
+- **Stray pieces under his feet.** They were the next row's rods overflowing up into the row above on the contact sheet, and his back boot stepping out behind the robe's hem when he walked side-on. The sheet's cells are now clipped and taller. His steps are halved, so the boots stay under the robe.
+- **The rod through his body, side-on.** The guard held the rod low with its foot end running back through him. The blows held it two-thirds of the way down, so the foot end passed through the chest. Now:
+  - At rest (idle, guard, stop, flinches, walk), the rod hangs along his right side as painted, its foot a little forward of the fist.
+  - In a blow he holds it near its foot (`SLIDE` 75), so the foot end is a hand's width behind the fist and he swings the long knob end.
+- **The kneel was not a kneel.** He drops now: a `sink` of 46 (of 160), new in `js/paintfolk76.js`, lowers the whole figure below the ground line. The legs are under the robe, so it reads by the drop and the robe gathering at the ground. The death drops the same way (to 56).
+- Before: `/home/claude/p206/army/P214/before/`. After: `/home/claude/p206/army/P214/p214-contact-all.png` and `p214-proctor-moves.jpg`.
 
 ## Canon and invention
 
@@ -74,7 +83,7 @@ Where the game parts from the books:
 
 - **Phase 25's drawing loses.** Its Proctor (Vol VIII, the attack table) raises "staff raised overhead in both hands". The books give one hand on the rod, and the books win: every blow here is one-handed.
 - **The painting wins for what is drawn.** It shows the press in his left hand. Book One's 419 proctor carries it on his belt ("went for his belt", l.112) until it is in his hand (l.168). He keeps it in hand, held low at the belt in the guard [PROPOSED; open].
-- **[PROPOSED]:** every pose and timing, the guard (rod low, knob toward you), the carry's length, the kneel's threshold (6 points), the stop's 1.5 s, and the rod held a third of the way up from its foot in the blows (slide 45).
+- **[PROPOSED]:** every pose and timing, the guard (rod along his right side), the carry's length, the kneel's threshold (6 points), the stop's 1.5 s, and the rod held a third of the way up from its foot in the blows (slide 45).
 - **Not changed.** His hurt sound is the core family's bell tone (`js/audio.js`, `Audio_.sfx.enemy` 'hurt'), not a voice. The books say he makes none. Changing it is sound, not motion, so it is left for the owner.
 
 ## How it works
@@ -167,4 +176,4 @@ Pictures (Cinematic, the 3D view, swiftshader): the fight film `tools/dev/fightf
 - The stagger's roll, shown as a rock to his side.
 - On a co-op guest, the carry and the press after a glass lock show as plain blows (the guest cannot tell). Sending one more bit would fix it.
 - His cost on a real phone (two new pictures in one frame may take about 40 ms there).
-- The guard: rod low with the knob toward you [PROPOSED]; Book Three's "rod up and his fork low" is a later book's.
+- The guard: the rod down along his right side [PROPOSED]; Book Three's "rod up and his fork low" is a later book's.

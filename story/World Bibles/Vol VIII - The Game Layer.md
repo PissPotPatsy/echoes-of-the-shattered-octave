@@ -2543,7 +2543,7 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
 - **Canon (Book One, ch. 15):** one hand on a felted, lead-cored rod (l.104, l.108); the blow across the shoulder-blades (l.106); the miss that carries him a stride past (l.154); the press struck against the pillar (l.116 to 122); down on one knee without a sound (l.112, l.128); the full stop of a second and a half at his name (l.186 to 188); he drops where he stands (l.136); still as only field staff stand (ch. 14 l.82).
 - **The books win over Phase 25:** the Proctor's attack drawing (the table above, "staff raised overhead in both hands") is not the books'. His blows here are one-handed.
 - **Invented [PROPOSED]:**
-  - every pose and timing, and the guard (rod low, knob toward you);
+  - every pose and timing, and the guard (the rod down along his right side; in a blow held near its foot, never through his body: the Commander's review, 22 Dec);
   - the carry's length, the kneel at 6 points lost, the stagger's roll as a rock to the side;
   - the press kept in his hand (as the painting has it) where Book One's 419 proctor carries it on his belt.
 - **Built:**
