@@ -69,7 +69,11 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: the Legionnaire grabs first, and fights if you resist
+## New: one way to fight
+
+The old way of fighting is gone. There used to be a switch in Options, "Combat: New / As before"; now every blow, yours and theirs, winds up and lands when the picture shows it, with weight behind it, for everyone. If you had chosen "As before", the game now uses the new fight.
+
+## Also new: the Legionnaire grabs first, and fights if you resist
 
 A Carillon Legionnaire that has not been attacked still tries first to take you by the arms, as in the books. Wrench free of its gauntlets, or turn its grab aside with a well-timed parry, and it has been resisted: from then on it fights you with its halberd. Let the hold run out and its bell sounds the alarm, and it will try to take you again.
 
