@@ -140,7 +140,19 @@ Where the game parts from the books:
 
 `test/moves203.test.js` gains the 3.6 s check (22 checks, green). `test/creature-life.test.js` measures the sprites' own stretch and skew on Proctors, so it now turns `GFX.moves214` off beside `GFX.moves203` (as Phase 203 did).
 
-Suites run on the branch: see the report at the end of this phase's work (listed in the Vol VIII entry).
+Suites run in a browser against this branch, all green:
+
+- moves214 (23), moves203 (22), paintfolk76 (40), pixelfolk75 (38);
+- sprites21 (9), strike200 (20), order158 (12), creatures (8), folk20 (16), body21 (11);
+- sync19 (74), partner19 (19), pwa18 (89, after the last precache), desktop (73), air11 (64);
+- bestiary20a (4), bestiary20b (4), creature-life (1), enemy-fx (1), folk14 (25), horizon20 (9);
+- opt8dec (5), townsfolk (4), walk206 (40), r3d21 (24).
+
+`opt12dec` is red on the branch and on `main` alike (dress182, "4 steps with someone left"), as Phase 203's record found: not this phase.
+
+The Legionnaire's 1,552 frames, and a sample of the painted people's, were hashed on `main` and on the branch: identical.
+
+Pictures (Cinematic, the 3D view, swiftshader): the fight film `tools/dev/fightfilm.js foe=proctor combat=new`, a glassed player, the press shown, and the death; the contact sheets from `MOVES214.getFrame`. Kept under `/home/claude/p206/army/P214/`; the README has `screenshots/p214-proctor-moves.jpg` and `screenshots/p214-proctor-fight.gif`.
 
 ## Skills used
 
