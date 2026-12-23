@@ -393,7 +393,7 @@ const THUNDER210 = (() => {
     // Weather sound Off leaves the thunder to the original, as it leaves the rain (js/spatial-audio.js); a guest's
     // original thunder is sent from here, since its weather made no stroke
     if (!weatherLevel()) {
-      if (fromHost) setTimeout(() => { try { if (audioOk()) Audio_.sfx.thunder(); } catch (e) { /* none */ } }, 500 + 1100 * h(n, 77));
+      if (fromHost) setTimeout(() => { try { if (audioOk()) Audio_.sfx.thunder(); } catch (e) { /* none */ } }, Math.max(0, 500 + 1100 * h(n, 77) - ago * 1000));
       return false;
     }
     if (audioOk() && bufs.size < Object.values(CL).flat().length) fetchAll();
@@ -482,15 +482,17 @@ const THUNDER210 = (() => {
   }
 
   // for tests and pictures: strike now with a given number, at a given age
-  function force(n, age) { strike(n); if (age) { cur.t0 = clock - age; if (after === cur) after.t0 = cur.t0; } return cur; }
+  function force(n, age) { strike(n, guesting() ? { host: true } : undefined); if (age) { cur.t0 = clock - age; if (after === cur) after.t0 = cur.t0; } return cur; }
   function bolt() { return cur; }
   // the snapshot's share (js/sync19.js SYNC19.extend): the host's flashes of the last 2.5 s, [number, ms ago]; the
-  // guest strikes each it has not seen. Snapshots come 15 a second, so a flash reaches the guest within about a tenth
-  // of a second, its age carried so its strokes and its thunder keep the host's time.
+  // guest strikes each it has not seen. Snapshots come 15 a second; the age carried makes up the wait for the next
+  // one, so the guest's strokes and thunder trail the host's only by the network's delay.
   try {
     if (typeof SYNC19 !== 'undefined' && SYNC19.extend) {
       // a new session starts its count afresh (the host's numbers restart when it reloads)
       if (SYNC19.on) SYNC19.on('join', () => { seen.clear(); sent.length = 0; });
+      // the host's flashes stay on the map they fell on: a new map shares none of the last one's
+      if (SYNC19.on) SYNC19.on('map', (e) => { if (e && e.side === 'host') sent.length = 0; });
       SYNC19.extend('storm', {
         host: () => { const l = sent.filter((x) => clock - x[1] < 2.5).map((x) => [x[0], Math.round((clock - x[1]) * 1000)]); if (l.length) S.sentHost++; return l.length ? l : undefined; },
         guest: (d) => {

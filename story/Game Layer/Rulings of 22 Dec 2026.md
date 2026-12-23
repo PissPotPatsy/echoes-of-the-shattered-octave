@@ -34,10 +34,10 @@ The owner answered the open decisions of Phases 208 to 210. His words, in the or
 
 ## In the evening (18:28, his time)
 
-The owner answered the open decisions of Phases 211 and 212: "yeah if its a close strike it can be a column. I approve of everything else and yes that's fine. Bring co op up to speed then poceed".
+The owner answered the open decisions put to him in the report of Phase 212 (in the chat): those of Phases 211 and 212, and the ones of Phase 210 still open (the close strike's shape, the bolt's colour, the Reach's thunder, and the cloud base, put to him there for the first time). His words: "yeah if its a close strike it can be a column. I approve of everything else and yes that's fine. Bring co op up to speed then poceed".
 
-1. **The close strike drawn as a column:** "if its a close strike it can be a column". It stands: a strike within 900 m is drawn wide, as a column of light.
-2. **Everything else:** "I approve of everything else and yes that's fine". These stand as built:
+1. **The close strike drawn as a column:** "if its a close strike it can be a column". It stands: a strike within 1.2 km is drawn as a column of light, and within 900 m wider still. Its tearing crack was not named and stands as built [PROPOSED].
+2. **Everything else:** "I approve of everything else and yes that's fine". These, the items put to him, stand as built:
    - 55 in 100 flashes in the cloud;
    - the stepped leader slowed to a tenth of a second;
    - the afterimage, the bass and the thump, the shake;

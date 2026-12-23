@@ -71,7 +71,7 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 ## New: co-op shares the storm
 
-Playing together, the guest now sees and hears the host's storm, flash for flash: the same bolt in the same part of the sky at the same moment, and its thunder rolling in at the speed of sound from it, panned the way the guest is facing. Before, each side's sky made its own lightning, so the two of you saw different flashes. The guest's own weather still draws the cloud and the rain; only the flashes now come from the host.
+Playing together, the guest now sees and hears the host's storm, flash for flash: the same bolt in the same part of the sky at nearly the same moment, and its thunder rolling in at the speed of sound from it, panned the way the guest is facing. Before, each side's sky made its own lightning, so the two of you saw different flashes. The guest's own weather still draws the cloud and the rain; only the flashes now come from the host.
 
 <img src="screenshots/p213-coop-storm.jpg" alt="Host and guest side by side in a night storm over the clearing, the same ground strike in both views" width="100%">
 

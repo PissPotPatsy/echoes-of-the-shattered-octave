@@ -14,8 +14,9 @@ const ok = (cond, text) => { assert.ok(cond, text); passed++; console.log('PASS 
 { const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'thunder210.js'), 'utf8');
   ok(/SYNC19\.extend\('storm'/.test(src) && /if \(guesting\(\) && !fromHost\) \{ S\.held\+\+; return true; \}/.test(src), 'the host\'s flashes ride the snapshots, and a guest makes none of its own');
   ok(/SYNC19\.on\('join', \(\) => \{ seen\.clear\(\); sent\.length = 0; \}\)/.test(src), 'a new session clears the flashes seen and sent');
+  ok(/SYNC19\.on\('map', \(e\) => \{ if \(e && e\.side === 'host'\) sent\.length = 0; \}\)/.test(src), 'a host\'s new map shares none of the last map\'s flashes');
   const w = fs.readFileSync(path.join(__dirname, '..', 'js', 'weather.js'), 'utf8');
-  ok((w.match(/if \(!guestLed\(\)\) bolt = 1;/g) || []).length === 2 && /boltNow\(\) \{ bolt = 1; \}/.test(w), 'a guest\'s own weather lights no flash; the host\'s light it (boltNow)'); }
+  ok((w.match(/if \(!guestLed\(\)\) bolt = 1;/g) || []).length === 2 && /boltNow\(\) \{ if \(!held && !pinned\) bolt = 1; \}/.test(w), 'a guest\'s own weather lights no flash; the host\'s light it (boltNow), not while a scene holds the sky'); }
 
 // The REAL NET19 (team NET) carries the session; only its link is this test's: an injected transport whose frames this
 // script relays between the two browser contexts (NET19's injected-transport hook: { name, listen, connect, close }).
@@ -81,19 +82,6 @@ async function newGame(page, who) {
   await page.waitForFunction(() => G.state === 'play' && G.map);
   await page.waitForTimeout(300);
 }
-async function newGame(page, who) {
-  await page.locator('#btn-new').click(); await page.locator('#cname').fill(who);
-  await page.locator('#c-next').click(); await page.locator('.classlist button').first().click();
-  await page.locator('#c-next').click(); await page.locator('#c-next').click();
-  for (let i = 0; i < 20 && !(await page.locator('#c-go').count()); i++) {
-    const choice = page.locator('#create-panel .list button').first();
-    if (await choice.count()) await choice.click();
-    else await page.locator('#create-panel button').filter({ hasText: /Continue|Begin|Confirm|Accept/ }).first().click();
-  }
-  await page.locator('#c-go').click(); await page.locator('#btn-intro-skip').click();
-  await page.waitForFunction(() => G.state === 'play' && G.map);
-  await page.waitForTimeout(300);
-}
 
 (async () => {
   if (!process.env.PREVIEW_URL) { console.log(`${passed} passed, 0 failed (no PREVIEW_URL: the page checks were not run)`); return; }
@@ -122,6 +110,9 @@ async function newGame(page, who) {
     await guest.page.waitForFunction((n) => THUNDER210.stats().fromHost > n, g0.fromHost, { timeout: 3000 });
     const g1 = await guest.page.evaluate(() => { const b = THUNDER210.bolt(); return { n: b && b.n, d: b && b.d, az: b && b.az, kind: b && b.kind, fromHost: THUNDER210.stats().fromHost, flash: THUNDER210.flash() }; });
     const h1 = await host.page.evaluate(() => { const b = THUNDER210.bolt(); return { n: b.n, d: b.d, az: b.az, kind: b.kind }; });
+    const lag = await guest.page.evaluate(() => { const b = THUNDER210.bolt(), l = THUNDER210.stats().log.filter((x) => x.n === 60).pop(); return b.far / 0.343 - l.delay; });
+    ok(g1.flash > 0, 'the guest\'s sky flashes with the host\'s strike (' + g1.flash.toFixed(2) + ')');
+    ok(lag > 0 && lag < 1, 'the wait for the snapshot is made up: the guest\'s thunder is due ' + Math.round(lag * 1000) + ' ms sooner, so it keeps the host\'s time');
     ok(g1.n === 60 && g1.d === h1.d && g1.az === h1.az && g1.kind === h1.kind, 'the guest sees the host\'s bolt: the same flash (' + g1.kind + ', ' + g1.d.toFixed(2) + ' km, the same bearing)');
     // its thunder comes once, at the speed of sound from the host's strike
     await guest.page.waitForTimeout(2600);
