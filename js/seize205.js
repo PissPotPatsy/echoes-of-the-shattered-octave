@@ -42,7 +42,7 @@ const SEIZE205 = (() => {
     free: 'You wrench free of its gauntlets.',
     alarm: 'Its bell gathers itself, and sounds: one enormous note.',
     struggle: 'You strain against the gauntlets.',
-    optLabel: 'Legionnaires', optHint: 'Seize first: a Legionnaire tries to take you by the arms until it is attacked (the books). Strike: it fights with its halberd from the first',
+    optLabel: 'Legionnaires', optHint: 'Seize first: a Legionnaire tries to take you by the arms until it is attacked or resisted (the books). Strike: it fights with its halberd from the first',
     on: 'Seize first', off: 'Strike',
   };
   const S = { on: true, by: null, hold: 0, presses: 0, keys0: '', cur: null, remote: false, st: { seizes: 0, frees: 0, alarms: 0, parried: 0, guestSeizes: 0, guestStruggles: 0 } };
@@ -106,14 +106,15 @@ const SEIZE205 = (() => {
         const e = S.cur;
         if (S.on && isLeg(e) && !e.p205prov && G.state === 'play' && guestTurn()) {
           // the partner: its guard turns the seize aside as it turns a blow; held already, no second seize and no blow
-          const ps = PS(); if (ps && ps.blockT > 0) { S.st.parried++; e.p205prov = true; return _dp.apply(this, arguments); }
+          // (review) held already: no second seize and no blow; a guard raised while held turns nothing aside (no escape by guarding)
           if (G2.by) return;
+          const ps = PS(); if (ps && ps.blockT > 0) { S.st.parried++; e.p205prov = true; return _dp.apply(this, arguments); }
           seizeGuest(e); return;
         }
         if (S.on && isLeg(e) && !e.p205prov && G.state === 'play' && !G.dead) {
           // a parry turns the seize aside, as it turns a blow (the parry's own code answers)
+          if (S.by) return;   // already held (by this one, or another whose hands leave no room): no second seize, no blow; (review) and a parry while held frees no one
           if (typeof UPG !== 'undefined' && UPG.blocking && UPG.parryWindow > 0) { S.st.parried++; e.p205prov = true; return _dp.apply(this, arguments); }
-          if (S.by) return;   // already held (by this one, or another whose hands leave no room): no second seize, no blow
           S.by = e; S.hold = B.HOLD; S.presses = 0; S.st.seizes++; say(TX.take, 'bad', 2400);
           // (review) a swing being wound up is dropped: taken by the arms, it never lands (nor becomes a struggle unpressed)
           try { if (typeof STRIKE200 === 'object' && STRIKE200.st && STRIKE200.st.pend) { STRIKE200.st.pend = null; G.attack.t = 0; } } catch (err) { /* none */ }
