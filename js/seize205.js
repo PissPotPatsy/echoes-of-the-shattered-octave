@@ -13,6 +13,9 @@
 //     hold (more with Strength). A well-timed parry still turns it aside, as it turns a blow.
 //   - if the hold runs out, the bell sounds its alarm: a great noise that brings every foe in earshot. Then it lets go.
 //   - if you wrench free, it reels a moment.
+//   - (Phase 215, the owner, 22 Dec 19:29: "grab a should be his first move but if the player resists then yeah he can
+//     attack") resisted, it is a soldier from then on: wrenching free of its hold, or turning its seize aside with a
+//     parry, provokes it as a blow does. Left to run out (the alarm), the hold provokes nothing: it seizes again.
 //   - attacked (it loses health to anyone: a blow, a bolt, a partner's swing), it is a soldier from then on: it lets go
 //     and fights with its halberd (js/moves203.js draws both).
 //  Presentation-free rules (no Math.random; counted in steps); the pictures are js/moves203.js's. Options →
@@ -57,7 +60,8 @@ const SEIZE205 = (() => {
   function release(why, R) {
     R = R || S; const guest = R === G2, e = R.by; R.by = null; R.hold = 0; R.presses = 0;
     if (guest && G2.froze) { G2.froze = false; try { const sy = SY(); if (sy) sy.setGuestFrozen(false); } catch (err) { /* none */ } }
-    if (e && why === 'free') { e.stun = Math.max(e.stun || 0, B.BREAK_STUN); S.st.frees++; if (guest) tellG(TX.free, 'good'); else say(TX.free, 'good', 1800); }
+    // (Phase 215) wrenched free, it has been resisted: from now on it fights (the owner, 22 Dec 19:29)
+    if (e && why === 'free') { e.stun = Math.max(e.stun || 0, B.BREAK_STUN); e.p205prov = true; S.st.frees++; if (guest) tellG(TX.free, 'good'); else say(TX.free, 'good', 1800); }
     if (e && why === 'alarm') {
       S.st.alarms++; say(TX.alarm, 'bad', 3200); if (guest) tellG(TX.alarm, 'bad');
       try { addNoise(B.ALARM_NOISE); } catch (err) { /* no noise */ }
@@ -102,13 +106,13 @@ const SEIZE205 = (() => {
         const e = S.cur;
         if (S.on && isLeg(e) && !e.p205prov && G.state === 'play' && guestTurn()) {
           // the partner: its guard turns the seize aside as it turns a blow; held already, no second seize and no blow
-          const ps = PS(); if (ps && ps.blockT > 0) { S.st.parried++; return _dp.apply(this, arguments); }
+          const ps = PS(); if (ps && ps.blockT > 0) { S.st.parried++; e.p205prov = true; return _dp.apply(this, arguments); }
           if (G2.by) return;
           seizeGuest(e); return;
         }
         if (S.on && isLeg(e) && !e.p205prov && G.state === 'play' && !G.dead) {
           // a parry turns the seize aside, as it turns a blow (the parry's own code answers)
-          if (typeof UPG !== 'undefined' && UPG.blocking && UPG.parryWindow > 0) { S.st.parried++; return _dp.apply(this, arguments); }
+          if (typeof UPG !== 'undefined' && UPG.blocking && UPG.parryWindow > 0) { S.st.parried++; e.p205prov = true; return _dp.apply(this, arguments); }
           if (S.by) return;   // already held (by this one, or another whose hands leave no room): no second seize, no blow
           S.by = e; S.hold = B.HOLD; S.presses = 0; S.st.seizes++; say(TX.take, 'bad', 2400);
           // (review) a swing being wound up is dropped: taken by the arms, it never lands (nor becomes a struggle unpressed)

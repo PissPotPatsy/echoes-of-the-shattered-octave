@@ -48,3 +48,18 @@ The owner answered the open decisions put to him in the report of Phase 212 (in 
    - the cloud base at 750 m.
 3. **Co-op:** "Bring co op up to speed". That is Phase 213: a joined guest sees and hears the host's storm, flash for flash.
 4. **"then poceed":** after Phase 213, the next item of the roadmap. That is the Proctor's full moves, the next figure Claude chose on 20 Dec (`Rulings of 20 Dec 2026.md`, item 4).
+
+## Later in the evening (19:29, his time)
+
+The owner answered the open decisions of the report on Phase 213: "keep the close strikes crack. yes grab a should be his first move but if the player resists then yeah he can attack. the hand position is ok for now and the death should be 3.6. I'll let you decide the order of the proctoras blows. I will let you decide the glass arm blow thing. the poses work for now. before the game is done, done I will go back and revamp them. proceed"
+
+1. **The close strike's crack:** "keep the close strikes crack". It stands.
+2. **The Legionnaire's grab:** "grab a should be his first move but if the player resists then yeah he can attack". Phase 215: an unprovoked Legionnaire still seizes first. Resisted, it fights with its halberd from then on, as it does once attacked. Resisting is read as wrenching free of its hold, or turning its seize aside with a parry [PROPOSED: the reading]. Left to run out, the hold provokes nothing: the bell sounds and it seizes again.
+3. **The Legionnaire's hands:** "the hand position is ok for now". They stand.
+4. **The death:** "the death should be 3.6". The Legionnaire's death pictures run 3.6 s (were 3.2 s). The Proctor's run 3.6 s too (Claude's reading). Phase 214 does both. The game's own fall, which the rules read, keeps its own time.
+5. **The order of the Proctor's blows:** "I'll let you decide". *Decided by Claude:* the shoulder blow and the head-height swing in turn, the shoulder blow first.
+6. **The glass-arm blow:** "I will let you decide". *Decided by Claude:* a Proctor's blow that lands on a glass arm is shown as the hand-press struck to 741, which is when the game locks the arm. Against a player with no glass arm he never uses it, since in the books the press only locks glass (Book One, ch. 15 l.116 to 126).
+7. **The poses:** "the poses work for now. before the game is done, done I will go back and revamp them". They stand until he revamps them.
+8. **"proceed":** Phase 214 (the Proctor's full moves) and Phase 215 (the grab first).
+
+Still open: removing the "As before" fight (Options → Combat), which was not answered.

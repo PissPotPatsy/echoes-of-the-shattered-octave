@@ -75,6 +75,32 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.ok(r.alarms === 1 && r.free && r.other === 'chase' && r.noise >= 3, JSON.stringify(r));
     });
 
+    await step('(Phase 215) resisted, it fights: wrenched free, its next blow is the halberd; a parry provokes it too', async () => {
+      const r = await Q(() => {
+        __stage(); let e = __leg(12.5, 10.4); const p = G.player; __run(300, () => SEIZE205.S.by === e);
+        let n = 0; while (SEIZE205.S.by && n < 40) { attack('slash right'); n++; }
+        const freed = !SEIZE205.S.by, prov = SEIZE205.provoked(e), s0 = SEIZE205.S.st.seizes, hp0 = p.hp;
+        __run(600, () => p.hp < hp0 || SEIZE205.S.st.seizes > s0);
+        const after = { hurt: p.hp < hp0, seizedAgain: SEIZE205.S.st.seizes > s0 };
+        __stage(); e = __leg(12.5, 10.4); const pr0 = SEIZE205.S.st.parried;
+        __run(400, () => { UPG.blocking = true; UPG.parryWindow = 0.2; return SEIZE205.S.st.parried > pr0; });
+        UPG.blocking = false; UPG.parryWindow = 0;
+        return { freed, prov, after, parried: SEIZE205.S.st.parried > pr0, provP: SEIZE205.provoked(e) };
+      });
+      assert.ok(r.freed && r.prov && r.after.hurt && !r.after.seizedAgain && r.parried && r.provP, JSON.stringify(r));
+    });
+
+    await step('(Phase 215) not resisted (the hold runs out and the bell sounds), it seizes again', async () => {
+      const r = await Q(() => {
+        __stage(); const e = __leg(12.5, 10.4); __run(300, () => SEIZE205.S.by === e);
+        const a0 = SEIZE205.S.st.alarms; __run(90, () => !SEIZE205.S.by);
+        const alarmed = SEIZE205.S.st.alarms > a0, prov = SEIZE205.provoked(e), s0 = SEIZE205.S.st.seizes;
+        __run(600, () => SEIZE205.S.st.seizes > s0);
+        return { alarmed, prov, again: SEIZE205.S.st.seizes > s0 };
+      });
+      assert.ok(r.alarmed && !r.prov && r.again, JSON.stringify(r));
+    });
+
     await step('attacked, it lets go and fights with the halberd: its blows hurt from then on', async () => {
       const r = await Q(() => {
         __stage(); const e = __leg(12.5, 10.4), p = G.player; __run(300, () => SEIZE205.S.by === e);

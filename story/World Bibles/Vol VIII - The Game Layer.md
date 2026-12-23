@@ -2533,6 +2533,11 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 215: the Legionnaire grabs first, and fights when resisted (22 Dec; `story/Game Layer/Phase 215 - The Legionnaire grabs first, and fights when resisted (record).md`)
+- **Ruled (the owner, 22 Dec, 19:29):** "yes grab a should be his first move but if the player resists then yeah he can attack". Also ruled then (`Rulings of 22 Dec 2026.md`, "Later in the evening"): the close strike's crack kept; the Legionnaire's hands kept "for now"; the death 3.6 s; the Proctor's blow order and the glass-arm blow left to Claude; the poses kept until he revamps them.
+- **Canon:** a Legionnaire takes a man by the arms first (Book One, manuscript l.1851 to 1855).
+- **Invented [PROPOSED]:** resisting read as wrenching free of the hold or parrying the seize. Resisted, it fights with its halberd. A hold left to run out (the alarm) provokes nothing.
+
 #### Phase 213: co-op sees the host's storm (22 Dec; `story/Game Layer/Phase 213 - Co-op sees the host's storm (record).md`)
 - **Ruled (the owner, 22 Dec, 18:28):** "yeah if its a close strike it can be a column. I approve of everything else and yes that's fine. Bring co op up to speed then poceed". The close strike stays a column. The items put to him, listed in `Rulings of 22 Dec 2026.md` ("In the evening"), are **approved**; the close strike's crack was not named and stays [PROPOSED].
 - **Not of the books.** Co-op and the storms are the game's own.
