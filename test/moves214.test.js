@@ -258,6 +258,53 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.ok(r.before >= 2 && r.after === 0 && r.leg >= 1, JSON.stringify(r));
     });
 
+    await step('(review) only the proctor whose own step locked the glass shows the press; another\'s blow falling that frame shows its own blow', async () => {
+      const r = await Q(() => {
+        __stage(); const p = G.player; p.glassed = true; const a = __foe(19.5, 7.9), b = __foe(23.5, 3.5);
+        for (let i = 0; i < 10; i++) __tick(i);
+        // b's blow falls on a frame the shared lock rises by someone else's hand: it is not b's
+        const M = b._m; M.s200 = 'wind'; b.s200 = null; b._p214step = true; b._p214lock = false; M.lock0 = G.glassLock; G.glassLock = 8; M.strikeT = 0;
+        MOVES214.choose(b, 1 / 60); const other = b._m.mv;
+        // and when its own step raised it, the press
+        const M2 = a._m; M2.s200 = 'wind'; a.s200 = null; a._p214step = true; a._p214lock = true; M2.strikeT = 0; M2.next = 'Sweep';
+        MOVES214.choose(a, 1 / 60); const own = a._m.mv;
+        p.glassed = false; G.glassLock = 0; return { other, own };
+      });
+      assert.ok(!/Press/.test(r.other), JSON.stringify(r)); assert.equal(r.own, 'strikePressW');
+    });
+
+    await step('(review) in co-op a sweep that takes nothing from you shows the sweep, not the carry (it may have struck the partner)', async () => {
+      const r = await Q(() => { __stage(); G.player.attrs.Agility = 999; const was = PARTNER19.active; PARTNER19.active = () => true; const e = __foe(19.5, 7.9); let s; try { s = __moves(e, 600).join(' '); } finally { PARTNER19.active = was; } return s; });
+      assert.ok(/windSweep strikeSweep/.test(r) && !/strikeCarry/.test(r), r);
+    });
+
+    await step('(review) while he winds up, the first frame of every blow that can follow is painted; he never falls back to the old picture', async () => {
+      const r = await Q(() => {
+        __stage(); MOVES203.clear(); const p = G.player; p.glassed = true; const e = __foe(19.5, 7.9); let windAt = null, ahead = null, old = 0, shown = 0, first = false;
+        for (let i = 0; i < 400; i++) { const slow = i >= 200; __seed(7000 + i); window.__vt += 1000 / (slow ? 15 : 60); update(slow ? 1 / 30 : 1 / 60); animFrame(); const sp = animDirectionalSprite(e).sprite; const mv = e._m203 && e._m203.mv;
+          if (mv) { shown++; let ours = false; for (const [, v] of MOVES203.frames) if (v.sprite === sp || (v.sprite._half && v.sprite._half === sp)) { ours = true; break; } if (ours) first = true; else if (first) old++; }
+          if (mv === 'windShoulder' && windAt == null) windAt = i;
+          if (windAt != null && ahead == null && mv && /^strike/.test(mv)) { const o = MOVES203.engine.octantOf(e, Engine.cam); ahead = ['strikeShoulder', 'strikePressS'].every((m) => MOVES203.frames.has('proctor:' + m + '|0|' + o)); } }
+        p.glassed = false; return { ahead, old, shown };
+      });
+      assert.equal(r.ahead, true, JSON.stringify(r)); assert.ok(r.shown > 100 && r.old === 0, JSON.stringify(r));
+    });
+
+    await step('(review) stopping after a walk in a chase goes to the guard, not the alert (the rod does not jump back to his rest)', async () => {
+      const r = await Q(() => { __stage(); const e = __foe(19.5, 6.4); const y0 = e.y; const s = __moves(e, 300).join(' '); return s + ' / moved ' + (e.y - y0).toFixed(2) + ' spd ' + (e._spd || 0).toFixed(2) + ' ' + e.state; });
+      assert.ok(/walk/.test(r) && !/walk alert/.test(r), r);
+    });
+
+    await step('(review) his rig is queued on arrival while his moves are on, and switching him off lets the model go', async () => {
+      const r = await Q(() => {
+        __stage(); __foe(19.5, 7.9); PAINTFOLK.forget('proctor214'); const on = PAINTFOLK.enqueue(G.ents) > 0 && PAINTFOLK.queue.includes('proctor214');
+        GFX.moves214 = false; PAINTFOLK.enqueue(G.ents); const off = PAINTFOLK.queue.includes('proctor214'); GFX.moves214 = true;
+        MOVES214.getFrame('idle', 0, 0, true); const m0 = PAINTFOLK.stats().models; GFX.moves214 = false; const e = G.ents.find((o) => o.sprite === 'proctor'); animCreature(e, 0.016); const m1 = PAINTFOLK.stats().models; GFX.moves214 = true;
+        return { on, off, m0, m1 };
+      });
+      assert.equal(r.on, true); assert.equal(r.off, false); assert.equal(r.m1, r.m0 - 1, JSON.stringify(r));
+    });
+
     await step('script order: moves214 after moves203; mast123 stays last', async () => {
       const r = await Q(() => [...document.querySelectorAll('script[src]')].map((s) => s.getAttribute('src').split('?')[0]));
       const i = (f) => r.indexOf(f);

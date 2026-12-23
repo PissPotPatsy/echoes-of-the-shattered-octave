@@ -482,11 +482,14 @@ const PAINTFOLK = (() => {
   function enqueue(ents) {
     queue.length = 0; const seenIds = new Set();
     for (const e of ents || []) { const id = e && e.sprite; if (!id || seenIds.has(id) || e.deathArt || !(e.kind === 'npc' || (e.kind === 'enemy' && id === 'legionnaire') || e.paintfolk)) continue; seenIds.add(id); queue.push(id); }
+    // (Phase 214) a rig under a name of its own (the Proctor's) is built ahead too, after the people, when a foe with its
+    // painting stands here and its owner wants it (its `when`)
+    for (const [aid, A] of ALIAS) { if (models.has(aid) || (A.when && !A.when())) continue; if ((ents || []).some((e) => e && e.kind === 'enemy' && e.sprite === A.src && !e.dead)) queue.push(aid); }
     return queue.length;
   }
   function ahead() {                                            // one model built ahead of need
     while (queue.length) {
-      const id = queue.shift(), sp = typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[id]; if (!sp) continue;
+      const id = queue.shift(), sp = typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[srcOf(id)]; if (!sp) continue;
       const M = models.get(id); if (M && M.src === sp.data) continue;
       try { model(id); } catch (err) { failed.add(id); }
       return true;
@@ -502,7 +505,7 @@ const PAINTFOLK = (() => {
     cache.set(key, s); if (cache.size > CAP) cache.delete(cache.keys().next().value);
     return s;
   }
-  const API = { K, COUNT, enlarge, ids: () => Object.keys(RIGS), has: (id) => !!model(id), ready, riggable, warm, enqueue, ahead, queue, lazy: true, rigFor, autorig, source: (id, sp) => { given.set(id, sp); models.delete(id); rigOf.delete(id); }, alias: (id, src, rig) => { ALIAS.set(id, { src, rig }); models.delete(id); rigOf.delete(id); refs.delete(id); }, render, frame, cache, model, canAttack: (id) => PF.canAttack(id), stats: () => ({ models: models.size, frames: cache.size, waiting: 0}) };
+  const API = { K, COUNT, enlarge, ids: () => Object.keys(RIGS), has: (id) => !!model(id), ready, riggable, warm, enqueue, ahead, queue, lazy: true, rigFor, autorig, source: (id, sp) => { given.set(id, sp); models.delete(id); rigOf.delete(id); }, alias: (id, src, rig, when) => { ALIAS.set(id, { src, rig, when }); models.delete(id); rigOf.delete(id); refs.delete(id); }, forget: (id) => { models.delete(id); refs.delete(id); for (const k of Array.from(cache.keys())) if (k.startsWith(id + '|')) cache.delete(k); }, render, frame, cache, model, canAttack: (id) => PF.canAttack(id), stats: () => ({ models: models.size, frames: cache.size, waiting: 0}) };
   return API;
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PAINTFOLK;

@@ -223,7 +223,9 @@ const MOVES203 = (() => {
   const sizeOf = (sp) => sp.data.byteLength + (sp._half ? sp._half.data.byteLength : 0);
   const stats = { drawn: 0, stoodIn: 0, ms: 0 };
   const frameKey = (F, m, i, o) => F.pre + m + '|' + i + '|' + o;
-  function clearF(F) { for (const [k, v] of Array.from(frames)) if (!F || v.F === F) { release(v.sprite); bytes -= v.b; frames.delete(k); } if (!F || !frames.size) bytes = 0; for (const G2 of FIGS) if (!F || G2 === F) G2.has = false; }
+  function clearF(F) { for (const [k, v] of Array.from(frames)) if (!F || v.F === F) { release(v.sprite); bytes -= v.b; frames.delete(k); } if (!F || !frames.size) bytes = 0; for (const G2 of FIGS) if (!F || G2 === F) G2.has = false;
+    // (Phase 214) switched off, a figure with a painting rig of its own (the Proctor's) lets that go too (about 3 MB)
+    if (F && F.dropModel) try { if (typeof PAINTFOLK !== 'undefined' && PAINTFOLK.forget) PAINTFOLK.forget(F.id); } catch (e) { /* none */ } }
   function drawFrame(F, m, i, o) {
     const mv = F.MOVES[m], t = mv.n <= 1 ? 0 : i / (mv.loop ? mv.n : mv.n - 1), name = '~m203.' + F.pre + m + '.' + i;
     const q = poseAt(mv, t, F); PIXELFOLK.POSED.set(name, F.poseFn(q));
@@ -409,10 +411,18 @@ const MOVES203 = (() => {
             : (getFrame(F, 'tip', 1 + Math.min(TIPS - 1, Math.floor((k - K2) / (1 - K2) * TIPS)), o, true) || getFrame(F, 'death', F.MOVES.death.n - 1, o, true));
           if (s) return { sprite: sized(e, s), flip: false };
         } else if (F && e._m203 && onF(F) && e.kind === 'enemy') {
-          const o8 = octantOf(e, Engine.cam), s = frameOrNear(F, e._m203.mv, e._m203.i, o8);
+          const o8 = octantOf(e, Engine.cam); let s = frameOrNear(F, e._m203.mv, e._m203.i, o8);
           // the blow is painted ahead while he winds up (what this tick's allowance leaves), so it plays whole
-          if (/^wind/.test(e._m203.mv) && budget > 0) { const sm = 'strike' + e._m203.mv.slice(4), n = F.MOVES[sm] ? F.MOVES[sm].n : 0; for (let j = 0; j < n && budget > 0; j++) if (!frames.has(frameKey(F, sm, j, o8))) getFrame(F, sm, j, o8); }
-          if (s) { e._pk = s; return { sprite: sized(e, s), flip: false }; }
+          // (Phase 214) a figure may name every blow that can follow the wind-up (F.follows): the first frame of each is
+          // painted first, then the rest of the first-named
+          if (/^wind/.test(e._m203.mv) && budget > 0) {
+            const list = (F.follows && F.follows(e._m203.mv)) || ['strike' + e._m203.mv.slice(4)];
+            for (const sm of list) if (budget > 0 && F.MOVES[sm] && !frames.has(frameKey(F, sm, 0, o8))) getFrame(F, sm, 0, o8);
+            const sm = list[0], n = F.MOVES[sm] ? F.MOVES[sm].n : 0; for (let j = 0; j < n && budget > 0; j++) if (!frames.has(frameKey(F, sm, j, o8))) getFrame(F, sm, j, o8);
+          }
+          // (Phase 214) a figure with no picture of its own to fall back on keeps its last frame until the new one is painted
+          if (!s && F.keepLast && e._pk203) s = e._pk203;
+          if (s) { e._pk = s; if (F.keepLast) e._pk203 = s; return { sprite: sized(e, s), flip: false }; }
         }
       } catch (err) { warnOnce('sprite', err); }
       return _dir.apply(this, arguments);
