@@ -168,7 +168,7 @@ const THUNDER210 = (() => {
 
   // ---------------------------------------------------------------- the clock and the light
   let clock = 0, cur = null, last = null, after = null;
-  const S = { strikes: 0, ground: 0, cloud: 0, thunders: 0, recorded: 0, synth: 0, cracks: 0, booms: 0, drawn: 0, drawn3d: 0, shakes: 0, hushes: 0, last: null, log: [] };
+  const S = { strikes: 0, held: 0, fromHost: 0, sentHost: 0, ground: 0, cloud: 0, thunders: 0, recorded: 0, synth: 0, cracks: 0, booms: 0, drawn: 0, drawn3d: 0, shakes: 0, hushes: 0, last: null, log: [] };
   const LEADER = 0.1;       // s, the stepped leader's way down
   const endOf = (b) => b.strokes[b.strokes.length - 1][0] + (b.cc ? 0.25 : 0);
   function tick(dt) {
@@ -368,19 +368,34 @@ const THUNDER210 = (() => {
   }
 
   // a stroke of the storm: answers true when the thunder is this module's (js/weather.js schedules none of its own then)
-  function strike(n) {
+  // (Phase 213) co-op: the host's flashes are the guest's. A joined guest makes none of its own (its weather's strokes
+  // are held), and strikes each flash the host sends, by its number, so the same bolt falls at the same moment, as far
+  // off and in the same direction, with the same thunder (panned as the guest faces).
+  function hosting() { try { return typeof SYNC19 !== 'undefined' && SYNC19.isHost() && SYNC19.active(); } catch (e) { return false; } }
+  function guesting() { try { return typeof SYNC19 !== 'undefined' && SYNC19.isGuest() && SYNC19.active(); } catch (e) { return false; } }
+  const sent = [], seen = new Set();
+  function strike(n, opt) {
+    const fromHost = !!(opt && opt.host);
+    if (guesting() && !fromHost) { S.held++; return true; }   // the host's flash will come; none of the weather's own
     let b;
     try { b = make(n); } catch (e) { warnOnce('make', e); return false; }
-    b.t0 = clock; cur = b; last = b; S.strikes++; if (b.kind === 'cg') S.ground++; else S.cloud++;
+    const ago = fromHost ? clamp(+opt.ago || 0, 0, 2.5) : 0;
+    b.t0 = clock - ago; cur = b; last = b; S.strikes++; if (b.kind === 'cg') S.ground++; else S.cloud++;
+    if (fromHost) { S.fromHost++; try { if (typeof Weather !== 'undefined' && Weather.boltNow) Weather.boltNow(); } catch (e) { /* the bolt alone */ } }
+    if (hosting()) { sent.push([n, clock]); while (sent.length > 8) sent.shift(); }
     if (b.kind === 'cg' && b.d < 1.2) after = b;
-    const delay = b.far / 0.343;      // the speed of sound: about 3 s a kilometre
+    const delay = Math.max(0, b.far / 0.343 - ago);      // the speed of sound: about 3 s a kilometre
     S.log.push({ n, kind: b.kind, d: +b.d.toFixed(3), az: +b.az.toFixed(3), delay: +delay.toFixed(2), close: b.close, take: b.kind === 'ic' ? (b.far < 3 ? 'mid' : 'far') : kindOf(b.d), B: +b.B.toFixed(3) });
     if (S.log.length > 24) S.log.shift();
     // the world reacts when the thunder arrives, heard or not (muted, Weather sound Off): on the same map, not paused
     const map0 = typeof G !== 'undefined' ? G.mapId : null;
     if (b.kind === 'cg' && b.d < 1.5) setTimeout(() => { try { if (typeof G !== 'undefined' && G.mapId === map0 && G.state === 'play') react(b); } catch (e) { warnOnce('react', e); } }, delay * 1000);
-    // Weather sound Off leaves the thunder to the original, as it leaves the rain (js/spatial-audio.js)
-    if (!weatherLevel()) return false;
+    // Weather sound Off leaves the thunder to the original, as it leaves the rain (js/spatial-audio.js); a guest's
+    // original thunder is sent from here, since its weather made no stroke
+    if (!weatherLevel()) {
+      if (fromHost) setTimeout(() => { try { if (audioOk()) Audio_.sfx.thunder(); } catch (e) { /* none */ } }, Math.max(0, 500 + 1100 * h(n, 77) - ago * 1000));
+      return false;
+    }
     if (audioOk() && bufs.size < Object.values(CL).flat().length) fetchAll();
     setTimeout(() => { try { thunder(b); } catch (e) { warnOnce('thunder', e); } }, delay * 1000);
     return true;
@@ -467,10 +482,33 @@ const THUNDER210 = (() => {
   }
 
   // for tests and pictures: strike now with a given number, at a given age
-  function force(n, age) { strike(n); if (age) { cur.t0 = clock - age; if (after === cur) after.t0 = cur.t0; } return cur; }
+  function force(n, age) { strike(n, guesting() ? { host: true } : undefined); if (age) { cur.t0 = clock - age; if (after === cur) after.t0 = cur.t0; } return cur; }
   function bolt() { return cur; }
+  // the snapshot's share (js/sync19.js SYNC19.extend): the host's flashes of the last 2.5 s, [number, ms ago]; the
+  // guest strikes each it has not seen. Snapshots come 15 a second; the age carried makes up the wait for the next
+  // one, so the guest's strokes and thunder trail the host's only by the network's delay.
+  try {
+    if (typeof SYNC19 !== 'undefined' && SYNC19.extend) {
+      // a new session starts its count afresh (the host's numbers restart when it reloads)
+      if (SYNC19.on) SYNC19.on('join', () => { seen.clear(); sent.length = 0; });
+      // the host's flashes stay on the map they fell on: a new map shares none of the last one's
+      if (SYNC19.on) SYNC19.on('map', (e) => { if (e && e.side === 'host') sent.length = 0; });
+      SYNC19.extend('storm', {
+        host: () => { const l = sent.filter((x) => clock - x[1] < 2.5).map((x) => [x[0], Math.round((clock - x[1]) * 1000)]); if (l.length) S.sentHost++; return l.length ? l : undefined; },
+        guest: (d) => {
+          if (!Array.isArray(d)) return;
+          for (const x of d.slice(0, 8)) {
+            if (!Array.isArray(x) || !Number.isFinite(x[0]) || !Number.isFinite(x[1])) continue;
+            const n = x[0] | 0; if (seen.has(n)) continue;
+            seen.add(n); if (seen.size > 64) seen.delete(seen.values().next().value);
+            strike(n, { host: true, ago: x[1] / 1000 });
+          }
+        },
+      });
+    }
+  } catch (e) { warnOnce('sync', e); }
   // fetch the thunder before the first storm needs it
   function warm() { if (audioOk()) { fetchAll(); try { subNoise(Audio_.ctx); } catch (e) { /* made at the first thunder */ } } }
-  return { FLAG, on, make, strike, tick, flash, channel, skyGL, live, bolt, force, kindOf, panOf, warm, loudAt, bassDb, segWeight, afterimage, cloudGlow, LEADER, CLIPS: CL, stats: () => Object.assign({}, S, { buffers: bufs.size }), reseed: (k) => { rs = (k >>> 0) || 1; } };
+  return { FLAG, on, make, strike, tick, hosting, guesting, flash, channel, skyGL, live, bolt, force, kindOf, panOf, warm, loudAt, bassDb, segWeight, afterimage, cloudGlow, LEADER, CLIPS: CL, stats: () => Object.assign({}, S, { buffers: bufs.size }), reseed: (k) => { rs = (k >>> 0) || 1; } };
 })();
 if (typeof window !== 'undefined') window.THUNDER210 = THUNDER210;

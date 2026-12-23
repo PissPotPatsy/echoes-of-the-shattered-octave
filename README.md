@@ -69,7 +69,13 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: lightning and thunder as real as can be
+## New: co-op shares the storm
+
+Playing together, the guest now sees and hears the host's storm, flash for flash: the same bolt in the same part of the sky at nearly the same moment, and its thunder rolling in at the speed of sound from it, panned the way the guest is facing. Before, each side's sky made its own lightning, so the two of you saw different flashes. The guest's own weather still draws the cloud and the rain; only the flashes now come from the host.
+
+<img src="screenshots/p213-coop-storm.jpg" alt="Host and guest side by side in a night storm over the clearing, the same ground strike in both views" width="100%">
+
+## Also new: lightning and thunder as real as can be
 
 Most lightning now stays in the cloud, as in a real storm: the cloud lights up from inside in a ripple of flashes, sometimes with a faint fork crawling along its base, and a long low roll follows from high up. When a bolt does come to ground, a faint leader feels its way down first, branching, then the stroke lights the whole channel at once, and the flickers that follow run down the main bolt only. A close strike leaves a faint line in your eye for a moment. The closer the thunder, the louder it is, and every boom now has bass under it: a deep rumble and, close by, a thump you hear, and on headphones or good speakers feel. On a phone's small speaker it comes through as the harmonics of that bass. When a strike falls near, the ground shakes a little underfoot and the birds go quiet. Reduce motion turns off the shake and the afterimage, and No flashes the afterimage.
 

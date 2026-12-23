@@ -2533,6 +2533,11 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 213: co-op sees the host's storm (22 Dec; `story/Game Layer/Phase 213 - Co-op sees the host's storm (record).md`)
+- **Ruled (the owner, 22 Dec, 18:28):** "yeah if its a close strike it can be a column. I approve of everything else and yes that's fine. Bring co op up to speed then poceed". The close strike stays a column. The items put to him, listed in `Rulings of 22 Dec 2026.md` ("In the evening"), are **approved**; the close strike's crack was not named and stays [PROPOSED].
+- **Not of the books.** Co-op and the storms are the game's own.
+- **Built:** a joined guest makes no flashes of its own and sees each of the host's, the same bolt at nearly the same moment, with its thunder at the speed of sound from it.
+
 #### Phase 212: lightning and thunder as real as can be (22 Dec; `story/Game Layer/Phase 212 - Lightning and thunder as real as can be (record).md`)
 - **Ruled (the owner, 22 Dec, 11:03):** "that's fine. make them look an react as closely to realistic as possible. The closer the thunder is the louder it is.  QAdd bass to the boom."
 - **Not of the books.** The thunderstorms are the game's own (Phase 210). The afterimage is in keeping with Book One ch. 21 l.134's "light the colour of a lightning-strike afterimage".
@@ -2543,6 +2548,7 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - the cloud lit round the bolt's top; the eye's afterimage of a close strike;
   - thunder 4.8 dB quieter each time the distance doubles; bass under it (a shelf, a sub rumble, a thump within 2 km);
   - within 1.5 km the ground shakes a little and the birds go quiet.
+- **Status:** the items of this list put to him (55 in 100 in the cloud, the leader, the afterimage, the bass and the thump, the shake) **approved** (the owner, 22 Dec, 18:28: "I approve of everything else"), with the close strike drawn as a column ("if its a close strike it can be a column"). The rest stay [PROPOSED].
 
 #### Phase 211: the forge, the rope, and the owner's word on the sounds (22 Dec; `story/Game Layer/Phase 211 - The forge, the rope, and the owner's word on the sounds (record).md`)
 - **Ruled (the owner, 22 Dec, 11:03; `Rulings of 22 Dec 2026.md`, "Later the same day"):** forge sounds "yes"; the Reach's timber bell "make it louder"; the gulls "yes"; the grapnel's line "see if you can find a rope recording"; "fewer bird calls in tune"; Phase 208's open decisions "I approve".

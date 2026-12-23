@@ -31,3 +31,20 @@ The owner answered the open decisions of Phases 208 to 210. His words, in the or
 3. **Not answered (items 2 to 4):** the close strike drawn as a column and its crack, the bolt's colour, and thunder in the Reach not retuned. The cloud base at 750 m was not put to him. These stand as built [PROPOSED] until he says otherwise. Phase 212 may change the first, since he asked for the bolts to look as real as possible.
 
 "proceed": Phase 211, then Phase 212.
+
+## In the evening (18:28, his time)
+
+The owner answered the open decisions put to him in the report of Phase 212 (in the chat): those of Phases 211 and 212, and the ones of Phase 210 still open (the close strike's shape, the bolt's colour, the Reach's thunder, and the cloud base, put to him there for the first time). His words: "yeah if its a close strike it can be a column. I approve of everything else and yes that's fine. Bring co op up to speed then poceed".
+
+1. **The close strike drawn as a column:** "if its a close strike it can be a column". It stands: a strike within 1.2 km is drawn as a column of light, and within 900 m wider still. Its tearing crack was not named and stands as built [PROPOSED].
+2. **Everything else:** "I approve of everything else and yes that's fine". These, the items put to him, stand as built:
+   - 55 in 100 flashes in the cloud;
+   - the stepped leader slowed to a tenth of a second;
+   - the afterimage, the bass and the thump, the shake;
+   - one bird call in four in tune;
+   - the bellows, and how loud the forge is;
+   - the bolt's blue-white colour;
+   - the Reach's thunder not retuned;
+   - the cloud base at 750 m.
+3. **Co-op:** "Bring co op up to speed". That is Phase 213: a joined guest sees and hears the host's storm, flash for flash.
+4. **"then poceed":** after Phase 213, the next item of the roadmap. That is the Proctor's full moves, the next figure Claude chose on 20 Dec (`Rulings of 20 Dec 2026.md`, item 4).
