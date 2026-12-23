@@ -77,6 +77,10 @@ About 1,250 pictures in all from eight sides, each painted the first time it is 
 - `test/moves214.test.js` gains five checks for these (28 in all).
 - Run again after these fixes, green: moves214 (28), moves203 (22), sync19 (74, alone and again), together19 (35), partner19 (19), paintfolk76 (40), strike200 (20), order158 (12), pwa18 (89). sync19's red run (the phone guest's 8 s join) did not come back: green twice alone on this branch.
 
+## The last run (22 Dec, after a restart of the work machine)
+
+Claude ran these again on the final code, all green: moves214 (28), moves203 (22), paintfolk76 (40), pixelfolk75 (38), together19 (36), partner19 (20), strike200 (20), seize205 (11), order158 (12), creatures (8), body21 (12), pwa18 (89), desktop (73). sync19 went red once in that run, on its co-op crow check (a crow's height on the guest), and was green (74) run alone right after, as it was twice for the builder: the load-timing trouble Stage 1 lists. `js/moves214.js` wraps `enemyUpdate` outside `js/strike200.js` now (it only reads the glass lock around each proctor's step), so strike200's note that it is the outermost wrapper but for mast123 no longer holds for that one function.
+
 ## Canon and invention
 
 Book One, *The Silenced Province* (`story/Books/Book One - The Silenced Province/Chapters/`):

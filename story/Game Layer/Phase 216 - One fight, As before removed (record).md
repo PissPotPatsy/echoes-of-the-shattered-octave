@@ -25,7 +25,7 @@ Nothing; the fight's timing is the game's own (Phase 200).
 
 ## Tests
 
-`test/strike200.test.js`: the check that the Options row switched the fight is replaced by one that checks there is no Combat row and no "As before" in Options. A page whose storage holds an old "As before" choice starts with the new fight, and the old choice is gone.
+`test/strike200.test.js`: the check that the Options row switched the fight is replaced by one that checks there is no Combat row in Options (other rows, such as Figures, keep their own "As before"). A page whose storage holds an old "As before" choice starts with the new fight, and the old choice is gone.
 
 These suites were run in a browser against this branch: strike200 (20), the 20 others whose setup changed (ambient199, cliffs96, flume16, gear114d, gear201, height-combat, hud11, kit12, law, look10, moves203, parish, partner19, props14, rift100, rigging12, seize205, sidequests, telegraphs and howe79) and order158, all green but howe79. howe79 is red, as it is on main (Stage 1's list: the Old Cantor's Staff is no longer the quietest long weapon), not this phase's. strike200's new check first failed because other Options rows (Figures) keep their own "As before"; it was narrowed to the Combat row and is green.
 
