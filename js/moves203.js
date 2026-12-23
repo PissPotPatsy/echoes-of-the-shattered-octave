@@ -146,11 +146,13 @@ const MOVES203 = (() => {
   };
   // [PROPOSED] the order his blows are shown in (every blow is the game's one blow); close in, the thrust
   const MOVES203_FORCE = { v: null };   // (tools: one blow every time, for films; never set in play)
-  function MOVES203_clear() { for (const [, v] of frames) release(v.sprite); frames.clear(); bytes = 0; }
+  function MOVES203_clear() { clearF(null); }
   const ORDER = ['Sweep', 'Chop', 'Lunge', 'Sweep', 'Chop', 'Spin'], CLOSE = 0.85;
   const DUR = { Sweep: 0.48, Chop: 0.48, Thrust: 0.36, Lunge: 0.52, Spin: 0.85, Seize: 0.5 };   // the blow after its wind-up, in seconds
 
   const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn'];
+  // (Phase 214) the moves are drawn for more than one figure (the Catalogue Proctor, js/moves214.js): a figure is its
+  // painting's rig name, its moves and its pose function; the frames, the paint allowance and the cache are shared
   const mixV = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
   const mixO = (a, b, u) => { const o = {}; for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) o[k] = lerp((a || {})[k] || 0, (b || {})[k] || 0, u); return o; };
   // Phase 205: the reference timing (owner, 20 Dec 2026). Through a cut (mv.cut: its start and end in the move's own
@@ -165,19 +167,19 @@ const MOVES203 = (() => {
     else { const u = Math.min(c, 1) - CUT.acc - CUT.run; d = CUT.acc / 2 + CUT.run + u - u * u / (2 * CUT.brake); }
     return d / D;
   }
-  function poseAt(mv, t) {
-    const k = mv.keys; t = clamp(t, 0, 1);
+  function poseAt(mv, t, F) {
+    const k = mv.keys, NUMS = (F && F.NUM) || NUM, REST0 = (F && F.REST) || REST; t = clamp(t, 0, 1);
     let lin = false;
     if (mv.cut && t > mv.cut[0] && t < mv.cut[1]) { const c0 = mv.cut[0], c1 = mv.cut[1]; t = c0 + (c1 - c0) * cutWarp((t - c0) / (c1 - c0)); lin = true; }
     let i = 0; while (i < k.length - 2 && t > k[i + 1][0]) i++;
     const a = k[i], b = k[i + 1], u0 = clamp((t - a[0]) / Math.max(1e-6, b[0] - a[0]), 0, 1), u = lin ? u0 : ease(u0), A = a[1], B = b[1];
     const o = { base: u < 0.5 ? A.base : B.base };
-    for (const key of NUM) o[key] = lerp(A[key] || 0, B[key] || 0, u);
+    for (const key of NUMS) o[key] = lerp(A[key] || 0, B[key] || 0, u);
     for (const key of ['legL', 'legR']) if (A[key] || B[key]) o[key] = mixO(A[key] || { a: 0, k: 0.04, f: 0 }, B[key] || { a: 0, k: 0.04, f: 0 }, u);
-    const wa = A.wpn || REST, wb = B.wpn || REST;
-    o.wpn = { M: mixV(wa.M, wb.M, u), d: N3(mixV(wa.d, wb.d, u)), both: lerp(wa.both, wb.both, u), grip: lerp(wa.grip, wb.grip, u), slide: lerp(wa.slide, wb.slide, u), lenR: LEN_R,
+    const wa = A.wpn || REST0, wb = B.wpn || REST0;
+    o.wpn = { M: mixV(wa.M, wb.M, u), d: N3(mixV(wa.d, wb.d, u)), both: lerp(wa.both, wb.both, u), grip: lerp(wa.grip, wb.grip, u), slide: lerp(wa.slide, wb.slide, u), lenR: wa.lenR || LEN_R,
       side: wa.side == null && wb.side == null ? null : lerp(wa.side == null ? 1 : wa.side, wb.side == null ? 1 : wb.side, u) };
-    if (A.armL && B.armL) o.armL = { to: mixV(A.armL.to, B.armL.to, u), pole: N3(mixV(A.armL.pole, B.armL.pole, u)) };
+    if (A.armL && B.armL) { o.armL = { to: mixV(A.armL.to, B.armL.to, u), pole: N3(mixV(A.armL.pole, B.armL.pole, u)) }; if (A.armL.len) o.armL.len = A.armL.len; }
     else if (A.armL || B.armL) { const h = A.armL || B.armL, w = A.armL ? 1 - u : u; if (w > 0.35) o.armL = h; }
     return o;
   }
@@ -196,38 +198,48 @@ const MOVES203 = (() => {
       return P;
     };
   }
-  const usable = () => { try { return typeof PAINTFOLK !== 'undefined' && typeof PIXELFOLK !== 'undefined' && PIXELFOLK.POSED && GFX.paintfolk !== false && PAINTFOLK.riggable(ID); } catch (e) { return false; } };
-  const on = () => { try { return !!GFX[FLAG] && usable(); } catch (e) { return false; } };
+  // ---------------------------------------------------------------- the figures
+  // A figure: key (also the death ghost's mark), sprite (the game's), id (its painting's rig for js/paintfolk76.js), flag
+  // (its art switch), MOVES, poseFn, choose(e, dt) -> { mv, i } or null, DIE (its death's seconds), LT (its body's window).
+  // The Carillon Legionnaire is the first; js/moves214.js adds the Catalogue Proctor (register()).
+  const FIGS = [];
+  const usableF = (F) => { try { return typeof PAINTFOLK !== 'undefined' && typeof PIXELFOLK !== 'undefined' && PIXELFOLK.POSED && GFX.paintfolk !== false && PAINTFOLK.riggable(F.id); } catch (e) { return false; } };
+  const onF = (F) => { try { return !!GFX[F.flag] && usableF(F); } catch (e) { return false; } };
+  const usable = () => usableF(LEG);
+  const on = () => onF(LEG);
+  const figOf = (e) => { if (!e) return null; for (const F of FIGS) if (e.sprite === F.sprite && (e.kind === 'enemy' || (e.kind === 'deco' && e.m203die && (e.m203fig || ID) === F.key))) return F; return null; };
+  const byKey = (k) => { for (const F of FIGS) if (F.key === (k || ID)) return F; return null; };
   // ---------------------------------------------------------------- frames
   // A frame is painted the first time it is needed and kept (least recently used dropped past the cap). At most a few
   // new frames are painted in any one animation tick; until one exists, the nearest of the same move already painted
-  // stands in, or the game's own picture.
+  // stands in, or the game's own picture. (Phase 214: one store and one allowance for every figure.)
   const CAP = ((typeof navigator !== 'undefined' && navigator.deviceMemory && navigator.deviceMemory <= 4) ? 16 : 32) * 1024 * 1024;
-  const frames = new Map();   // 'move|i|octant' -> { sprite, used }
+  const frames = new Map();   // 'move|i|octant' (a figure after the first: its key and ':' first) -> { sprite, used, F }
   let bytes = 0, stamp = 0, budget = 0, tick = -1, tickNo = 0;
-  // the paint allowance, shared by every Legionnaire in a frame and set as the painted figures set theirs
+  // the paint allowance, shared by every figure in a frame and set as the painted figures set theirs
   // (js/paintfolk76.js allowance(): two a frame; one every third frame once frames are already slow)
   const allowance = () => { try { const T = ANIM.T; if (T !== tick) { tick = T; tickNo++; budget = ANIM.dt > 0.05 ? (tickNo % 3 === 0 ? 1 : 0) : 2; } } catch (e) { /* no clock */ } };
   const release = (sp) => { try { if (typeof R3D !== 'undefined' && R3D.sprites && R3D.sprites.release && sp) { R3D.sprites.release(sp); if (sp._half) R3D.sprites.release(sp._half); } } catch (e) { /* no atlas */ } };
   const sizeOf = (sp) => sp.data.byteLength + (sp._half ? sp._half.data.byteLength : 0);
   const stats = { drawn: 0, stoodIn: 0, ms: 0 };
-  const frameKey = (m, i, o) => m + '|' + i + '|' + o;
-  function drawFrame(m, i, o) {
-    const mv = MOVES[m], t = mv.n <= 1 ? 0 : i / (mv.loop ? mv.n : mv.n - 1), name = '~m203.' + m + '.' + i;
-    const q = poseAt(mv, t); PIXELFOLK.POSED.set(name, poseFn(q));
+  const frameKey = (F, m, i, o) => F.pre + m + '|' + i + '|' + o;
+  function clearF(F) { for (const [k, v] of Array.from(frames)) if (!F || v.F === F) { release(v.sprite); bytes -= v.b; frames.delete(k); } if (!F || !frames.size) bytes = 0; for (const G2 of FIGS) if (!F || G2 === F) G2.has = false; }
+  function drawFrame(F, m, i, o) {
+    const mv = F.MOVES[m], t = mv.n <= 1 ? 0 : i / (mv.loop ? mv.n : mv.n - 1), name = '~m203.' + F.pre + m + '.' + i;
+    const q = poseAt(mv, t, F); PIXELFOLK.POSED.set(name, F.poseFn(q));
     const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
     // the turn of the whole body: winding, it turns away by `coil`; spinning, it comes back round through a full turn
     const sp = mv.spin, u = sp ? ease(clamp((t - sp[0]) / (sp[1] - sp[0]), 0, 1)) : 0;
     const turn = sp ? (mv.coil || 0) * (1 - u) - u * 2 * Math.PI : (mv.coil || 0) * ease(t);
-    const s = PAINTFOLK.render(ID, name, 0, o * Math.PI / 4 + turn + (q.turn || 0));
+    const s = PAINTFOLK.render(F.id, name, 0, o * Math.PI / 4 + turn + (q.turn || 0));
     if (t0) stats.ms += performance.now() - t0;
     stats.drawn++;
     return s;
   }
   // toppling: the death's last frame from this side tipped back about its feet, a third and two thirds of the way down
   const TIPS = 2, DIE = 3.2;   // the death's pictures, seconds (the game's own fall, js/anim.js, still ends at its own time)
-  function tipFrame(o, j) {
-    const base = getFrame('death', MOVES.death.n - 1, o, true); if (!base) return null;
+  function tipFrame(F, o, j) {
+    const base = getFrame(F, 'death', F.MOVES.death.n - 1, o, true); if (!base) return null;
     const w = base.w, h = base.h, src = base.data, a = -(j / (TIPS + 1)) * Math.PI / 2, ca = Math.cos(a), sa = Math.sin(a);
     const px = (base.cx != null ? base.cx : 0.5) * w, py = h - 1, Wd = 2 * h, full = new Uint32Array(Wd * h), qx = Wd / 2;
     let x0 = Wd, x1 = -1, y0 = h;
@@ -242,8 +254,8 @@ const MOVES203 = (() => {
     return { w: Wc, h: Hc, data, hs: base.hs * Hc / h, cx: (qx - L) / Wc, dy: base.dy || 0, paintfolk: true };
   }
   // a lying body: the death's last frame seen from the side, laid on its back along the ground
-  function lyingFrame() {
-    const base = getFrame('death', MOVES.death.n - 1, 2, true); if (!base) return null;
+  function lyingFrame(F) {
+    const base = getFrame(F, 'death', F.MOVES.death.n - 1, 2, true); if (!base) return null;
     const w = base.w, h = base.h, src = base.data;
     let x0 = w, x1 = -1, y0 = h, y1 = -1;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if ((src[y * w + x] >>> 24) > 100) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
@@ -256,25 +268,25 @@ const MOVES203 = (() => {
     }
     return { w: Wd, h: Hh, data, hs: Hh / h * (base.hs || 1), cx: 0.5, dy: 0, paintfolk: true };
   }
-  function getFrame(m, i, o, force) {
-    const key = frameKey(m, i, o), hit = frames.get(key);
+  function getFrame(F, m, i, o, force) {
+    const key = frameKey(F, m, i, o), hit = frames.get(key);
     if (hit) { frames.delete(key); frames.set(key, hit); return hit.sprite; }
     if (!force && budget <= 0) return null;
     budget--;
     let s = null;
-    try { s = m === 'lying' ? lyingFrame() : m === 'tip' ? tipFrame(o, i) : drawFrame(m, i, o); } catch (e) { warnOnce('draw ' + m, e); return null; }
+    try { s = m === 'lying' ? lyingFrame(F) : m === 'tip' ? tipFrame(F, o, i) : drawFrame(F, m, i, o); } catch (e) { warnOnce('draw ' + F.pre + m, e); return null; }
     if (!s) return null;
     const b = s.data.byteLength * 1.25;   // with room for its far copy
     // the least recently used go first (the map keeps them in that order: a frame used is moved to its end)
     while (bytes + b > CAP && frames.size) { const [ok, ov] = frames.entries().next().value; bytes -= ov.b; frames.delete(ok); release(ov.sprite); }
-    frames.set(key, { sprite: s, b }); bytes += b;
+    frames.set(key, { sprite: s, b, F }); bytes += b; F.has = true;
     return s;
   }
   // the frame asked for, or the nearest already painted of the same move and side, or none
-  function frameOrNear(m, i, o) {
-    const s = getFrame(m, i, o); if (s) return s;
-    const n = MOVES[m] ? MOVES[m].n : 1;
-    for (let d = 1; d < n; d++) for (const j of [i - d, i + d]) { if (j < 0 || j >= n) continue; const h = frames.get(frameKey(m, j, o)); if (h) { stats.stoodIn++; return h.sprite; } }
+  function frameOrNear(F, m, i, o) {
+    const s = getFrame(F, m, i, o); if (s) return s;
+    const n = F.MOVES[m] ? F.MOVES[m].n : 1;
+    for (let d = 1; d < n; d++) for (const j of [i - d, i + d]) { if (j < 0 || j >= n) continue; const h = frames.get(frameKey(F, m, j, o)); if (h) { stats.stoodIn++; return h.sprite; } }
     return null;
   }
   // the side a figure is seen from, as the painted figures count it (js/pixelfolk75.js PIXELFOLK.choose): 0 its face
@@ -342,6 +354,14 @@ const MOVES203 = (() => {
     const i = m.loop ? Math.floor(prog * m.n) % m.n : Math.round(prog * (m.n - 1));
     return { mv, i };
   }
+  const LT = { title: 'The fallen Legionnaire', lead: 'You search the body. The plate is still warm, and the bell is silent.', empty: 'He carries nothing you can use.', take: 'Take', all: 'Take all', leave: 'Leave', label: 'A fallen Carillon Legionnaire (search)' };
+  const LEG = { key: ID, sprite: 'legionnaire', id: ID, flag: FLAG, pre: '', MOVES, REST, poseFn, choose, DIE, LT };
+  FIGS.push(LEG);
+  function register(F) {
+    F = Object.assign({ DIE, pre: F.key + ':' }, F);
+    try { if (GFX[F.flag] === undefined) GFX[F.flag] = true; if (Array.isArray(GFX.FX) && !GFX.FX.includes(F.flag)) GFX.FX.push(F.flag); if (!Array.isArray(GFX.ART)) GFX.ART = []; if (!GFX.ART.includes(F.flag)) GFX.ART.push(F.flag); } catch (e) { /* no GFX yet */ }
+    FIGS.push(F); return F;
+  }
 
   // ---------------------------------------------------------------- hooks
   function wire() {
@@ -350,8 +370,9 @@ const MOVES203 = (() => {
       const face0 = e && e.facing, ax = e && e._ax, ay = e && e._ay;
       const r = _ac.apply(this, arguments);
       try {
-        if (!on() && frames.size && !(GFX[FLAG])) MOVES203_clear();
-        if (ours(e) && e.kind === 'enemy') {
+        for (const F of FIGS) if (F.has && !GFX[F.flag]) clearF(F);   // switched off: its pictures go
+        const F = figOf(e);
+        if (F && onF(F) && e.kind === 'enemy') {
           // a foe shoved back by a blow keeps its face to the blow: the game turns a sprite to the way it moves, so every
           // knock-back showed its back for a moment, and a stagger showed it the whole time (the game does not turn a stunned foe)
           if (Number.isFinite(face0) && ax != null && (e.state === 'chase' || e.stun > 0)) {
@@ -359,7 +380,7 @@ const MOVES203 = (() => {
             if (mx * tx + my * ty < 0) e.facing = face0;
           }
           allowance();
-          e._m203 = choose(e, dt || 0);
+          e._m203 = F.choose(e, dt || 0);
           // the frames carry the motion: the procedural bounce and squash step back
           e.animSkew = 0; e.animLift = 0; e.animSX = 1; e.animSY = 1;
         } else if (e && (e._m203 || e._m)) { e._m203 = null; e._m = null; }
@@ -369,20 +390,24 @@ const MOVES203 = (() => {
     const _dir = animDirectionalSprite;
     animDirectionalSprite = function (e) {
       try {
-        if (e && e.m203die && on()) {
+        const F = e && (e._m203 || e.m203die) ? figOf(e) : null;
+        if (F && e.m203die && onF(F)) {
           allowance(); if (e.m203T0 == null) e.m203T0 = ANIM.T;
-          const k = clamp((ANIM.T - e.m203T0) / DIE, 0, 1), o = octantOf(e, Engine.cam);
-          if (k >= 1 && e.corpse && e.loot && e.use !== 'm203corpse') { e.use = 'm203corpse'; e.nopick = false; e.label = LT.label; }
+          const o = octantOf(e, Engine.cam), pre = e.m203pre, el = ANIM.T - e.m203T0;
+          // (Phase 214) a figure may stand a moment before it falls (the Proctor stopped by his own name): that move first
+          if (pre && el < pre.dur && F.MOVES[pre.mv]) { const n = F.MOVES[pre.mv].n, s = getFrame(F, pre.mv, Math.min(n - 1, Math.floor(el / pre.dur * n)), o, true); if (s) return { sprite: sized(e, s), flip: false }; }
+          const k = clamp((el - (pre ? pre.dur : 0)) / (F.DIE || DIE), 0, 1);
+          if (k >= 1 && e.corpse && e.loot && e.use !== 'm203corpse') { e.use = 'm203corpse'; e.nopick = false; e.label = F.LT.label; }
           // the death plays over seven tenths of the time, then the body topples (two tipped frames) and lies
           // (painted whatever the allowance: a death is a few pictures, once, and what shows must not hang on the paint queue)
-          const K = 0.8, s = k >= 1 ? getFrame('lying', 0, 0, true)
-            : k < K ? getFrame('death', Math.round(k / K * (MOVES.death.n - 1)), o, true)
-            : (getFrame('tip', 1 + Math.min(TIPS - 1, Math.floor((k - K) / (1 - K) * TIPS)), o, true) || getFrame('death', MOVES.death.n - 1, o, true));
+          const K = 0.8, s = k >= 1 ? getFrame(F, 'lying', 0, 0, true)
+            : k < K ? getFrame(F, 'death', Math.round(k / K * (F.MOVES.death.n - 1)), o, true)
+            : (getFrame(F, 'tip', 1 + Math.min(TIPS - 1, Math.floor((k - K) / (1 - K) * TIPS)), o, true) || getFrame(F, 'death', F.MOVES.death.n - 1, o, true));
           if (s) return { sprite: sized(e, s), flip: false };
-        } else if (e && e._m203 && ours(e)) {
-          const o8 = octantOf(e, Engine.cam), s = frameOrNear(e._m203.mv, e._m203.i, o8);
+        } else if (F && e._m203 && onF(F) && e.kind === 'enemy') {
+          const o8 = octantOf(e, Engine.cam), s = frameOrNear(F, e._m203.mv, e._m203.i, o8);
           // the blow is painted ahead while he winds up (what this tick's allowance leaves), so it plays whole
-          if (/^wind/.test(e._m203.mv) && budget > 0) { const sm = 'strike' + e._m203.mv.slice(4), n = MOVES[sm] ? MOVES[sm].n : 0; for (let j = 0; j < n && budget > 0; j++) if (!frames.has(frameKey(sm, j, o8))) getFrame(sm, j, o8); }
+          if (/^wind/.test(e._m203.mv) && budget > 0) { const sm = 'strike' + e._m203.mv.slice(4), n = F.MOVES[sm] ? F.MOVES[sm].n : 0; for (let j = 0; j < n && budget > 0; j++) if (!frames.has(frameKey(F, sm, j, o8))) getFrame(F, sm, j, o8); }
           if (s) { e._pk = s; return { sprite: sized(e, s), flip: false }; }
         }
       } catch (err) { warnOnce('sprite', err); }
@@ -391,7 +416,7 @@ const MOVES203 = (() => {
     const _sd = animSpawnDeath;
     animSpawnDeath = function (src) {
       const g = _sd.apply(this, arguments);
-      try { if (g && ours(src)) { g.m203die = true; g.facing = src.facing; g.dieStyle = 'fall'; g.m203T0 = typeof ANIM !== 'undefined' ? ANIM.T : 0; if (src.m203loot) g.loot = src.m203loot; } } catch (err) { warnOnce('death', err); }
+      try { const F = g && src && src.kind === 'enemy' ? figOf(src) : null; if (F && onF(F)) { g.m203die = true; g.m203fig = F.key; g.facing = src.facing; g.dieStyle = 'fall'; g.m203T0 = typeof ANIM !== 'undefined' ? ANIM.T : 0; if (src.m203loot) g.loot = src.m203loot; if (F.onDeath) F.onDeath(g, src); } } catch (err) { warnOnce('death', err); }
       return g;
     };
     // the corpse keeps lying (js/anim.js animDying stops at its last stage)
@@ -404,7 +429,7 @@ const MOVES203 = (() => {
   // full moves the same roll is made in the same way (the game's own random numbers, in the same order), but the item
   // stays with the body: it lies where he falls, and a search opens a window of what he carries. A save is taken with
   // the item lying out on the ground, as before, so a game loaded later finds it beside where the body was.
-  const LT = { title: 'The fallen Legionnaire', lead: 'You search the body. The plate is still warm, and the bell is silent.', empty: 'He carries nothing you can use.', take: 'Take', all: 'Take all', leave: 'Leave', label: 'A fallen Carillon Legionnaire (search)' };
+  // (Phase 214: every figure with full moves; the window is the same, its words the figure's own.)
   const coop = () => { try { if (typeof PARTNER19 !== 'undefined' && PARTNER19.active && PARTNER19.active()) return true; if (typeof SYNC19 !== 'undefined' && SYNC19._internal && (SYNC19._internal.H.gs || SYNC19._internal.C.on)) return true; } catch (e) { /* none */ } return false; };
   // what a body still holds is let go (it lies on the ground, as the game would have dropped it) when its map is left
   const letGo = () => { try { for (const o of G.ents || []) if (o && o.m203held) { o.hidden = !!o.dead; o.m203held = false; } } catch (e) { /* none */ } };
@@ -412,28 +437,30 @@ const MOVES203 = (() => {
   function openCorpse(c) {
     if (G.state !== 'play' && G.openPanel !== 'm203corpse') return;
     if (G.dead) return;
+    const T = (byKey(c && c.m203fig) || LEG).LT;
     G.state = 'panel'; G.touch && (G.touch.fx = G.touch.fy = 0);
     const items = G.ents.includes(c) ? heldOf(c) : [];
     openModal('<h2 id="m203-h"></h2><p class="muted" id="m203-lead"></p><ul id="m203-list" class="m203-loot"></ul><div class="btns" id="m203-btns"></div>', 'm203corpse');
     const $$ = (id) => document.getElementById(id);
-    $$('m203-h').textContent = LT.title; $$('m203-lead').textContent = items.length ? LT.lead : LT.empty;
+    $$('m203-h').textContent = T.title; $$('m203-lead').textContent = items.length ? T.lead : T.empty;
     const take = (it) => { if (!G.ents.includes(it) || it.dead) return; it.hidden = false; it.m203held = false; pickUp(it); };
     for (const it of items) {
       const li = document.createElement('li'), name = document.createElement('span'), b = document.createElement('button');
-      name.textContent = (ITEMS[it.item] && ITEMS[it.item].name) || it.item; b.className = 'dfbtn small'; b.textContent = LT.take;
+      name.textContent = (ITEMS[it.item] && ITEMS[it.item].name) || it.item; b.className = 'dfbtn small'; b.textContent = T.take;
       b.onclick = () => { take(it); if (G.openPanel === 'm203corpse') openCorpse(c); };
       li.appendChild(name); li.appendChild(document.createTextNode(' ')); li.appendChild(b); $$('m203-list').appendChild(li);
     }
     const btn = (t, f, id) => { const b = document.createElement('button'); b.className = 'dfbtn'; b.id = id; b.textContent = t; b.onclick = f; $$('m203-btns').appendChild(b); };
-    if (items.length > 1) btn(LT.all, () => { for (const it of heldOf(c)) take(it); if (G.openPanel === 'm203corpse') openCorpse(c); }, 'm203-all');
-    btn(LT.leave, () => { closeModal(); G.state = 'play'; G.keys = {}; }, 'm203-leave');
+    if (items.length > 1) btn(T.all, () => { for (const it of heldOf(c)) take(it); if (G.openPanel === 'm203corpse') openCorpse(c); }, 'm203-all');
+    btn(T.leave, () => { closeModal(); G.state = 'play'; G.keys = {}; }, 'm203-leave');
   }
   function wireLoot() {
     if (typeof dropLoot !== 'function') return;
     const _dl = dropLoot;
     dropLoot = function (e) {
       // (in co-op the loot falls as before: the guest's copy of the body carries nothing to search)
-      if (!(on() && e && e.kind === 'enemy' && e.sprite === ID && typeof msg === 'function') || coop()) return _dl.apply(this, arguments);
+      const F = e && e.kind === 'enemy' ? figOf(e) : null;
+      if (!(F && onF(F) && typeof msg === 'function') || coop()) return _dl.apply(this, arguments);
       const n0 = G.ents.length, _msg = msg; let r;
       msg = function (t) { if (typeof t === 'string' && /^Something falls from/.test(t)) return; return _msg.apply(this, arguments); };
       try { r = _dl.apply(this, arguments); } finally { msg = _msg; }
@@ -453,9 +480,8 @@ const MOVES203 = (() => {
       };
     }
   }
-
   // ---------------------------------------------------------------- Options
-  const TX = { row: 'Figures', hint: 'Full moves: the Legionnaire fights in its own full set of moves (the first of the bestiary). As before: five poses', on: 'Full moves', off: 'As before' };
+  const TX = { row: 'Figures', hint: 'Full moves: the Legionnaire and the Catalogue Proctor fight in their own full sets of moves (the first of the bestiary). As before: their few poses', on: 'Full moves', off: 'As before' };
   function appendRows() {
     const grid = document.querySelector('#modal-panel .ctl-grid');
     if (!grid || document.getElementById('m203-figures')) return;
@@ -463,7 +489,8 @@ const MOVES203 = (() => {
     const sm = document.createElement('small'); sm.className = 'muted'; sm.textContent = TX.hint; lab.appendChild(sm);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'dfbtn small'; b.id = 'm203-figures'; b.setAttribute('aria-label', TX.row);
     const sync = () => { b.textContent = GFX[FLAG] ? TX.on : TX.off; b.setAttribute('aria-pressed', GFX[FLAG] ? 'true' : 'false'); b.classList.toggle('sel', !!GFX[FLAG]); };
-    b.onclick = () => { GFX[FLAG] = !GFX[FLAG]; try { GFX.changed(); } catch (e) { /* none */ } sync(); };
+    // (Phase 214) one row for every figure with full moves: it turns them all on or off together
+    b.onclick = () => { const v = !GFX[FLAG]; for (const F of FIGS) GFX[F.flag] = v; try { GFX.changed(); } catch (e) { /* none */ } sync(); };
     sync(); grid.appendChild(lab); grid.appendChild(b);
   }
   try {
@@ -471,6 +498,9 @@ const MOVES203 = (() => {
   } catch (e) { warnOnce('options', e); }
 
   try { if (typeof animCreature === 'function' && typeof animDirectionalSprite === 'function') { wire(); wireLoot(); } } catch (e) { warnOnce('wire', e); }
-  return { MOVES, READY, poseAt, poseFn, octantOf, getFrame, frames, stats, choose, TX, FLAG, ORDER, DUR, LT, force: (v) => { MOVES203_FORCE.v = v || null; }, openCorpse, clear: () => MOVES203_clear(), bytes: () => bytes };
+  // (Phase 214) the engine, for the figures that follow the Legionnaire (js/moves214.js): register a figure, then its
+  // frames, its poses and the shared allowance through these
+  const engine = { register, FIGS, onF, figOf, poseAt, cutWarp, getFrame, frameOrNear, frameKey, clearF, allowance, budget: () => budget, octantOf, CAP, W, N3, ease, lerp, clamp, reduced, coop, TIPS };
+  return { MOVES, READY, poseAt, poseFn, octantOf, getFrame: (m, i, o, f) => getFrame(LEG, m, i, o, f), frames, stats, choose, TX, FLAG, ORDER, DUR, LT, force: (v) => { MOVES203_FORCE.v = v || null; }, openCorpse, clear: () => MOVES203_clear(), bytes: () => bytes, engine, LEG };
 })();
 if (typeof window !== 'undefined') window.MOVES203 = MOVES203;

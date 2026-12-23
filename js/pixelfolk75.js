@@ -424,8 +424,12 @@ const PIXELFOLK = (() => {
   // The pose of a figure at one moment: P (angles), J (joints, the figure's own space), wp (its weapon, if it has one).
   // An id with no figure of its own (js/paintfolk76.js rigs every painted person) is posed as a plain standing body.
   const GENERIC = { body: BODY };
+  // (Phase 214) a body that is only ever posed, never drawn here: js/moves214.js gives the Catalogue Proctor's measures
+  // and his rod (BODIES.proctor214), and js/paintfolk76.js poses his painting on it. has(), frame() and render() do not
+  // see these, so the pixel-folk pilot and everyone else are as they were.
+  const BODIES = {};
   function pose(id, anim, phase, o) {
-    const c = C[id] || GENERIC;
+    const c = C[id] || BODIES[id] || GENERIC;
     const B = o && o.stride ? Object.assign({}, c.body, { stride: o.stride }) : c.body, X = POSED.get(anim);
     // (Phase 203) a pose given by number (js/moves203.js): built on the stand or the walk, with its own halberd (P.wpn)
     const P = X ? X(animate, phase, { stride: B.stride }) : animate(c.attack || c.weapon || anim !== 'attack' ? anim : 'idle', phase, { stride: B.stride });
@@ -525,7 +529,7 @@ const PIXELFOLK = (() => {
     if (!C[id]) return null; const n = COUNT[anim] || COUNT.idle, k = ((f % n) + n) % n, o = ((octant % 8) + 8) % 8, key = id + '|' + anim + '|' + k + '|' + o;
     let s = cache.get(key); if (!s) { s = render(id, anim, k / n, o * PI / 4); cache.set(key, s); } return s;
   }
-  return { W, H, COUNT, ids: () => Object.keys(C), has: (id) => !!C[id], canAttack: (id) => !!(C[id] && (C[id].attack || C[id].weapon)), render, frame, cache, pose, POSED };
+  return { W, H, COUNT, ids: () => Object.keys(C), has: (id) => !!C[id], canAttack: (id) => !!(C[id] && (C[id].attack || C[id].weapon)), render, frame, cache, pose, POSED, BODIES };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PIXELFOLK;
 
