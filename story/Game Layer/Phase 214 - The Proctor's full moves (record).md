@@ -1,6 +1,6 @@
 # Phase 214: the Catalogue Proctor's full moves (record)
 
-**Date:** 22 Dec 2026. **Branch:** `p214-proctor`. Module `js/moves214.js`; the moves engine shared out of `js/moves203.js`; small hooks in `js/paintfolk76.js` and `js/pixelfolk75.js`; test `test/moves214.test.js` (23 checks).
+**Date:** 22 Dec 2026. **Branch:** `p214-proctor`. Module `js/moves214.js`; the moves engine shared out of `js/moves203.js`; small hooks in `js/paintfolk76.js` and `js/pixelfolk75.js`; test `test/moves214.test.js` (28 checks).
 
 ## What the owner asked
 
@@ -66,6 +66,16 @@ About 1,250 pictures in all from eight sides, each painted the first time it is 
 - **The kneel was not a kneel.** He drops now: a `sink` of 46 (of 160), new in `js/paintfolk76.js`, lowers the whole figure below the ground line. The legs are under the robe, so it reads by the drop and the robe gathering at the ground. The death drops the same way (to 56).
 - Before: `/home/claude/p206/army/P214/before/`. After: `/home/claude/p206/army/P214/p214-contact-all.png` and `p214-proctor-moves.jpg`.
 
+## The code review (22 Dec) and what was fixed
+
+- **The blow painted ahead.** While he winds up, `js/moves203.js` painted only `strike` plus the wind-up's name. His real blow is often the carry or the blow with the press. A figure now names the blows that can follow its wind-up (`F.follows`), and the first frame of each is painted ahead. A figure with no picture of its own to fall back on (`F.keepLast`, the Proctor) keeps its last frame until the new one is painted. Before, it showed the old drawing of the proctor for a frame.
+- **The press, per foe.** `G.glassLock` is shared. `enemyUpdate` is now wrapped, and it only reads: a proctor whose own step raised the lock is marked, and only he shows the press. On a co-op guest, which runs no such step, its own lock rising is read as before.
+- **No carry in co-op.** On a host his sweep may have struck the partner, so in co-op (host or guest) the sweep is shown, never the carry.
+- **His rig built ahead.** `js/paintfolk76.js` now queues his rig on arrival in a place where a proctor stands, while his moves are on. Its `ahead()` reads the painting through the rig's own name (`srcOf`), and his `choose()` builds the rig when it heads the queue.
+- **His rig let go.** Switching him off frees his rig with his pictures (`PAINTFOLK.forget`, about 3 MB).
+- **No pop after a walk.** Stopping after a walk in a chase goes to the guard. Only standing still goes through the alert, whose first frame is his rest.
+- `test/moves214.test.js` gains five checks for these (28 in all).
+
 ## Canon and invention
 
 Book One, *The Silenced Province* (`story/Books/Book One - The Silenced Province/Chapters/`):
@@ -121,7 +131,7 @@ Where the game parts from the books:
 
 ## Tests and the suites run
 
-`test/moves214.test.js`, 23 checks, green:
+`test/moves214.test.js`, 28 checks after the code review (23 before it), green:
 
 - the switch, and the shared row turning both figures;
 - every move from all eight sides;
