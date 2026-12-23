@@ -6,7 +6,7 @@
 
 ## What changed
 
-- **One fight.** The Options row "Combat: New / As before" is gone. Blows land at the strike after a wind-up, with weight (Phase 200), for everyone.
+- **One fight.** The Options row "Combat: New / As before" is gone. Blows land at the strike after a wind-up, with weight (Phase 200), for everyone. Two blades, the shield bash and Songs keep their own timing, as they did under New.
 - **An old choice is dropped.** A player who chose As before in an earlier version gets the new fight all the same. The old setting (`echoes-strike200` in the browser's storage) is removed when the game starts.
 - **For tests only.** Some suites check something else (a light, a trap, a law, a shop) with a blow decided the instant it is thrown, and the new fight's timing is checked in `test/strike200.test.js`. These suites still turn the new fight off, now through a key only tests set (`echoes-strike200-test`) or through `STRIKE200.setOn(false)`. No player can reach either.
 
@@ -21,13 +21,13 @@ Nothing; the fight's timing is the game's own (Phase 200).
 - The Options row (`appendRows`) and its wiring are gone, with the row's strings.
 - Everything else is unchanged.
 
-20 suites' setup scripts and strike200's now set the test key in place of the old one. They are listed with the results below.
+21 suites' setup scripts now use the test key in place of the old one: 18 set it to turn the new fight off, and strike200, moves203 and seize205 clear it. They are listed with the results below.
 
 ## Tests
 
 `test/strike200.test.js`: the check that the Options row switched the fight is replaced by one that checks there is no Combat row and no "As before" in Options. A page whose storage holds an old "As before" choice starts with the new fight, and the old choice is gone.
 
-These suites were run in a browser against this branch: strike200 (20) and the 21 whose setup changed, ambient199, cliffs96, flume16, gear114d, gear201, height-combat, hud11, kit12, law, look10, moves203, parish, partner19, props14, rift100, rigging12, seize205, sidequests, telegraphs and order158, all green but one. howe79 is red, as it is on main (Stage 1's list: the Old Cantor's Staff is no longer the quietest long weapon), not this phase's. strike200's new check first failed because other Options rows (Figures) keep their own "As before"; it was narrowed to the Combat row and is green.
+These suites were run in a browser against this branch: strike200 (20), the 20 others whose setup changed (ambient199, cliffs96, flume16, gear114d, gear201, height-combat, hud11, kit12, law, look10, moves203, parish, partner19, props14, rift100, rigging12, seize205, sidequests, telegraphs and howe79) and order158, all green but howe79. howe79 is red, as it is on main (Stage 1's list: the Old Cantor's Staff is no longer the quietest long weapon), not this phase's. strike200's new check first failed because other Options rows (Figures) keep their own "As before"; it was narrowed to the Combat row and is green.
 
 ## What is left of C13
 
