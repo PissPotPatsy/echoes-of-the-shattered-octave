@@ -136,7 +136,7 @@ const PAINTFOLK = (() => {
   // ---------------------------------------------------------------- 2. cut it into parts with depth
   function distSeg(px, py, s) { const dx = s[2] - s[0], dy = s[3] - s[1], l2 = dx * dx + dy * dy; let t = l2 ? ((px - s[0]) * dx + (py - s[1]) * dy) / l2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; const ex = px - s[0] - dx * t, ey = py - s[1] - dy * t; return Math.sqrt(ex * ex + ey * ey); }
   function build(id, sp, rig) {
-    const img = enlarge(sp), W0 = img.w, H = img.h, ghosts = rig.ghosts || [], W = W0 * (1 + ghosts.length), N = W * H;
+    const img = enlarge(sp), W0 = img.w, H = img.h, ghosts = rig.ghosts || [], overs = rig.over || [], W = W0 * (1 + ghosts.length + overs.length), N = W * H;
     // one wide sheet: the painting on the first page, each hidden part (a "ghost") on a page of its own to the right
     const data = new Uint32Array(N), al = new Uint8Array(N);
     for (let y = 0; y < H; y++) { data.set(img.data.subarray(y * W0, (y + 1) * W0), y * W); al.set(img.al.subarray(y * W0, (y + 1) * W0), y * W); }
@@ -177,6 +177,41 @@ const PAINTFOLK = (() => {
         const i = y * W + x + off; al[i] = 1; data[i] = data[y * W + x]; owner[i] = p; thick[i] = max(0.9, Math.sqrt(r * r - d * d) * K * 0.82);
       }
     });
+    // (Phase 214) a thing painted over the body (the Proctor's rod across his robe, the press over his cape): lifted onto a
+    // page of its own and moved by its own bone; on the first page the cloth behind it is painted back in from either side
+    // of it (or, where it stood clear of the body, left empty). Only a rig that asks (rig.over) has these pages.
+    if (overs.length) {
+      const inAny = (px, py) => { for (const [, segs] of overs) for (const sg of segs) if (distSeg(px, py, sg) <= sg[4]) return true; return false; };
+      overs.forEach(([bone, segs], g) => {
+        const p = parts.length, off = W0 * (ghosts.length + g + 1), r = Math.max(...segs.map((q) => q[4]));
+        parts.push({ name: 'over-' + bone + g, bone, segs, o: { back: 'mirror', ghost: true }, off, cap: r * K * 0.82 });
+        for (let y = 0; y < H; y++) for (let x = 0; x < W0; x++) {
+          if (!al[y * W + x]) continue; const px = (x + 0.5) / K, py = (y + 0.5) / K; let d = 1e9, rr = 1;
+          for (const sg of segs) { const q = distSeg(px, py, sg); if (q / sg[4] < d / rr) { d = q; rr = sg[4]; } }
+          if (d > rr) continue;
+          const i = y * W + x + off; al[i] = 1; data[i] = data[y * W + x]; owner[i] = p; thick[i] = max(0.9, Math.sqrt(max(0, rr * rr - d * d)) * K * 0.82);
+        }
+      });
+      const reach = 5 * K;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W0; x++) {
+        const i = y * W + x; if (!al[i] || !inAny((x + 0.5) / K, (y + 0.5) / K)) continue;
+        let a = -1, b = -1;
+        for (let k = 1; k <= reach && a < 0; k++) { const xx = x - k; if (xx < 0) break; if (!al[y * W + xx]) break; if (!inAny((xx + 0.5) / K, (y + 0.5) / K)) a = xx; }
+        for (let k = 1; k <= reach && b < 0; k++) { const xx = x + k; if (xx >= W0) break; if (!al[y * W + xx]) break; if (!inAny((xx + 0.5) / K, (y + 0.5) / K)) b = xx; }
+        if (a < 0 || b < 0) { al[i] = 0; owner[i] = -1; data[i] = 0; continue; }
+        const ca = data[y * W + a], cb = data[y * W + b], u = (x - a) / (b - a), near = x - a <= b - x ? a : b, mixc = (sh) => Math.round(((ca >>> sh) & 255) * (1 - u) + ((cb >>> sh) & 255) * u);
+        data[i] = (255 << 24 | mixc(16) << 16 | mixc(8) << 8 | mixc(0)) >>> 0; owner[i] = owner[y * W + near]; thick[i] = thick[y * W + near];
+      }
+      // what is left standing alone on the first page (a lifted thing's dark edge) goes too: islands of a few pixels
+      const seen = new Uint8Array(W0 * H), stack = [];
+      for (let y0 = 0; y0 < H; y0++) for (let x0 = 0; x0 < W0; x0++) {
+        if (!al[y0 * W + x0] || seen[y0 * W0 + x0]) continue;
+        const isle = []; stack.push(y0 * W0 + x0); seen[y0 * W0 + x0] = 1;
+        while (stack.length) { const q = stack.pop(), qx = q % W0, qy = (q - qx) / W0; isle.push(qy * W + qx);
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = qx + dx, ny = qy + dy; if (nx < 0 || ny < 0 || nx >= W0 || ny >= H || seen[ny * W0 + nx] || !al[ny * W + nx]) continue; seen[ny * W0 + nx] = 1; stack.push(ny * W0 + nx); } }
+        if (isle.length <= 60) for (const i of isle) { al[i] = 0; owner[i] = -1; data[i] = 0; }
+      }
+    }
     parts.forEach((P, p) => {
       let x0 = W, x1 = -1, y0 = H, y1 = -1; P.id = p; P.rowL = new Int16Array(H).fill(-1); P.rowR = new Int16Array(H).fill(-1);
       for (let y = 0; y < H; y++) for (let x = P.off; x < P.off + W0; x++) if (owner[y * W + x] === p) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (P.rowL[y] < 0) P.rowL[y] = x; P.rowR[y] = x; }
@@ -230,7 +265,9 @@ const PAINTFOLK = (() => {
       const a0 = J0['ankle' + k], heel = add(knee, mv(Rs, sub([a0[0], 0, 0], J0['knee' + k]))), toe = add(knee, mv(Rs, sub([a0[0], 7 * K, 0], J0['knee' + k])));
       low.push(heel[2], toe[2]);
     }
-    const dz = -min(...low);                                    // the lower foot stands on the ground
+    // the lower foot stands on the ground; (Phase 214) a pose may sink the whole figure below it (P.sink, painting pixels):
+    // a robed figure going down on its knees, the robe gathering on the ground where the picture is cut at the ground line
+    const dz = -min(...low) - (P.sink || 0) * K;
     for (const k in T) T[k].c = [T[k].c[0], T[k].c[1], T[k].c[2] + dz];
     return T;
   }
@@ -376,10 +413,16 @@ const PAINTFOLK = (() => {
   // hung on their own arms, and he now keeps that one: the painting from the front, the hand-built sides and back.
   const NEVER = new Set(['orla', 'cat', 'p31_seated', 'p17p_solenne', 'harrow', 'lyra_seated']);     // seated in her chair, an animal, a map marker, a winged figure (her wings would be cut as limbs), Harrow (above)
   const models = new Map(), given = new Map(), rigOf = new Map();
+  // (Phase 214) a rig laid by hand on another figure's painting, under a name of its own: js/moves214.js gives the
+  // Catalogue Proctor's painting a rig with arms and his rod as 'proctor214'. The game's own 'proctor' (the robed
+  // townsfolk-style rig made by eye, for the proctors that stand about as people) is untouched.
+  const ALIAS = new Map();
+  const srcOf = (id) => (ALIAS.has(id) ? ALIAS.get(id).src : id);
   function rigFor(id, sp) {
     if (rigOf.has(id) && rigOf.get(id).src === sp.data) return rigOf.get(id).rig;
     let rig = null;
-    if (!NEVER.has(id) && sp.data instanceof Uint32Array && sp.data.length === sp.w * sp.h) {
+    if (ALIAS.has(id)) { const A = ALIAS.get(id); rig = sp.data instanceof Uint32Array && sp.w === A.rig.w && sp.h === SH ? A.rig : null; }
+    else if (!NEVER.has(id) && sp.data instanceof Uint32Array && sp.data.length === sp.w * sp.h) {
       if (RIGS[id] && sp.w === RIGS[id].w && sp.h === SH) rig = RIGS[id];
       else {
         const sprites = typeof Engine !== 'undefined' && Engine.sprites ? Engine.sprites : {};
@@ -391,7 +434,7 @@ const PAINTFOLK = (() => {
   }
   function model(id) {
     if (!PF) return null;
-    const sp = given.get(id) || (typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[id]);
+    const sp = given.get(id) || (typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[srcOf(id)]);
     if (!sp || !(sp.data instanceof Uint32Array)) return null;
     let M = models.get(id); if (M && M.src === sp.data) return M;
     const rig = rigFor(id, sp); if (!rig) return null;
@@ -405,7 +448,7 @@ const PAINTFOLK = (() => {
   // (It used to be done on a wall-clock timer "in a quiet moment"; that made four test suites depend on how busy the
   // machine was. One rig is about ten milliseconds, once for each kind of person in a session.)
   function ready(id) {
-    const sp = typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[id]; if (!sp) return false;
+    const sp = typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[srcOf(id)]; if (!sp) return false;
     const M = models.get(id); if (M && M.src === sp.data) return true;
     if (rigOf.has(id) && rigOf.get(id).src === sp.data && !rigOf.get(id).rig) return false;
     try { const N = model(id); return !!(N && N.src === sp.data); } catch (e) { return false; }
@@ -431,7 +474,7 @@ const PAINTFOLK = (() => {
   const failed = new Set();
   function riggable(id) {
     if (!API.lazy || models.has(id) || given.has(id) || failed.has(id)) return ready(id);
-    const sp = typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[id]; if (!sp) return false;
+    const sp = typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[srcOf(id)]; if (!sp) return false;
     if (!PF || !(sp.data instanceof Uint32Array)) return false;
     return !!rigFor(id, sp);
   }
@@ -439,11 +482,14 @@ const PAINTFOLK = (() => {
   function enqueue(ents) {
     queue.length = 0; const seenIds = new Set();
     for (const e of ents || []) { const id = e && e.sprite; if (!id || seenIds.has(id) || e.deathArt || !(e.kind === 'npc' || (e.kind === 'enemy' && id === 'legionnaire') || e.paintfolk)) continue; seenIds.add(id); queue.push(id); }
+    // (Phase 214) a rig under a name of its own (the Proctor's) is built ahead too, after the people, when a foe with its
+    // painting stands here and its owner wants it (its `when`)
+    for (const [aid, A] of ALIAS) { if (models.has(aid) || (A.when && !A.when())) continue; if ((ents || []).some((e) => e && e.kind === 'enemy' && e.sprite === A.src && !e.dead)) queue.push(aid); }
     return queue.length;
   }
   function ahead() {                                            // one model built ahead of need
     while (queue.length) {
-      const id = queue.shift(), sp = typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[id]; if (!sp) continue;
+      const id = queue.shift(), sp = typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[srcOf(id)]; if (!sp) continue;
       const M = models.get(id); if (M && M.src === sp.data) continue;
       try { model(id); } catch (err) { failed.add(id); }
       return true;
@@ -459,7 +505,7 @@ const PAINTFOLK = (() => {
     cache.set(key, s); if (cache.size > CAP) cache.delete(cache.keys().next().value);
     return s;
   }
-  const API = { K, COUNT, enlarge, ids: () => Object.keys(RIGS), has: (id) => !!model(id), ready, riggable, warm, enqueue, ahead, queue, lazy: true, rigFor, autorig, source: (id, sp) => { given.set(id, sp); models.delete(id); rigOf.delete(id); }, render, frame, cache, model, canAttack: (id) => PF.canAttack(id), stats: () => ({ models: models.size, frames: cache.size, waiting: 0}) };
+  const API = { K, COUNT, enlarge, ids: () => Object.keys(RIGS), has: (id) => !!model(id), ready, riggable, warm, enqueue, ahead, queue, lazy: true, rigFor, autorig, source: (id, sp) => { given.set(id, sp); models.delete(id); rigOf.delete(id); }, alias: (id, src, rig, when) => { ALIAS.set(id, { src, rig, when }); models.delete(id); rigOf.delete(id); refs.delete(id); }, forget: (id) => { models.delete(id); refs.delete(id); for (const k of Array.from(cache.keys())) if (k.startsWith(id + '|')) cache.delete(k); }, render, frame, cache, model, canAttack: (id) => PF.canAttack(id), stats: () => ({ models: models.size, frames: cache.size, waiting: 0}) };
   return API;
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PAINTFOLK;

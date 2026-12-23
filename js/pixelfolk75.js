@@ -424,8 +424,12 @@ const PIXELFOLK = (() => {
   // The pose of a figure at one moment: P (angles), J (joints, the figure's own space), wp (its weapon, if it has one).
   // An id with no figure of its own (js/paintfolk76.js rigs every painted person) is posed as a plain standing body.
   const GENERIC = { body: BODY };
+  // (Phase 214) a body that is only ever posed, never drawn here: js/moves214.js gives the Catalogue Proctor's measures
+  // and his rod (BODIES.proctor214), and js/paintfolk76.js poses his painting on it. has(), frame() and render() do not
+  // see these, so the pixel-folk pilot and everyone else are as they were.
+  const BODIES = {};
   function pose(id, anim, phase, o) {
-    const c = C[id] || GENERIC;
+    const c = C[id] || BODIES[id] || GENERIC;
     const B = o && o.stride ? Object.assign({}, c.body, { stride: o.stride }) : c.body, X = POSED.get(anim);
     // (Phase 203) a pose given by number (js/moves203.js): built on the stand or the walk, with its own halberd (P.wpn)
     const P = X ? X(animate, phase, { stride: B.stride }) : animate(c.attack || c.weapon || anim !== 'attack' ? anim : 'idle', phase, { stride: B.stride });
@@ -450,7 +454,7 @@ const PIXELFOLK = (() => {
       const ax = sub(J0.neck, J0.root), al = vlen(ax), an = norm(ax), sd = norm(sub(J0.shL, J0.shR));
       let fw = norm([sd[1] * an[2] - sd[2] * an[1], sd[2] * an[0] - sd[0] * an[2], sd[0] * an[1] - sd[1] * an[0]]);
       if (fw[1] < 0) fw = mul(fw, -1);
-      const FRONT = 24 * (B.s || 1), S0 = B.s || 1;   // the painted breastplate is about 15 deep at the front, an arm about 7 thick
+      const FRONT = (c.front != null ? c.front : 24) * (B.s || 1), S0 = B.s || 1;   // the painted breastplate is about 15 deep at the front, an arm about 7 thick (Phase 214: a body may say its own)
       const fade = (v, a, b) => v <= a ? 1 : v >= b ? 0 : 1 - ease((v - a) / (b - a));   // 1 inside, easing to 0 outside: no jump at the edge
       // how far a point must come forward to clear the plate (0 well to the side, above or below the chest)
       P._push = (t) => {
@@ -525,7 +529,7 @@ const PIXELFOLK = (() => {
     if (!C[id]) return null; const n = COUNT[anim] || COUNT.idle, k = ((f % n) + n) % n, o = ((octant % 8) + 8) % 8, key = id + '|' + anim + '|' + k + '|' + o;
     let s = cache.get(key); if (!s) { s = render(id, anim, k / n, o * PI / 4); cache.set(key, s); } return s;
   }
-  return { W, H, COUNT, ids: () => Object.keys(C), has: (id) => !!C[id], canAttack: (id) => !!(C[id] && (C[id].attack || C[id].weapon)), render, frame, cache, pose, POSED };
+  return { W, H, COUNT, ids: () => Object.keys(C), has: (id) => !!C[id], canAttack: (id) => !!(C[id] && (C[id].attack || C[id].weapon)), render, frame, cache, pose, POSED, BODIES };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PIXELFOLK;
 

@@ -69,7 +69,15 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: one way to fight
+## New: the Proctor's full moves
+
+The Catalogue Proctor now fights in a full set of moves of his own, drawn from his own painting the way the Carillon Legionnaire is. He stands utterly still, and walks without a sound. His felted rod is in one hand, and it comes down across your shoulders or sweeps at your head, in turn. A sweep that takes nothing carries him a stride past you. If his blow lands on a glass arm, he strikes his brass press on the rod and holds it out to you, ringing. Hurt hard, he goes down on one knee and gets up again. In the Sunken Court, have Sable read one Proctor his name and he stops dead for a second and a half. When he dies he drops where he stands, and his body stays for you to search. The Options row **Figures: Full moves / As before** turns both figures on and off together.
+
+<img src="screenshots/p214-proctor-moves.jpg" alt="Contact sheet of the Catalogue Proctor's moves from the front, the side and the back" width="100%">
+
+<img src="screenshots/p214-proctor-fight.gif" alt="A fight with a Catalogue Proctor in the 3D view: his blows, the press on a glass arm, and his death" width="100%">
+
+## Also new: one way to fight
 
 The old way of fighting is gone. There used to be a switch in Options, "Combat: New / As before"; now every ordinary swing of yours, and every foe's close-range blow, winds up and lands when the picture shows it, with weight behind it, for everyone. (Two blades, the shield bash and Songs keep their own timing.) If you had chosen "As before", the game now uses the new fight.
 

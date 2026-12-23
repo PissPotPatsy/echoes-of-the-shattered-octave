@@ -24,7 +24,7 @@
 - A foe shoved back by a blow now keeps facing the blow (it used to show its back for a moment, and through a whole stagger).
 - Reduce motion: the guard and the stagger stand still.
 
-**The body and its loot.** With the moves on, a Legionnaire's death pictures play over 3.2 s on their own clock (the game's own fall, which the rules read, still ends at its own time) and the body stays. The game's own loot roll is made as before (same numbers, same order, same place); the item stays with the body instead of lying out. Using the body opens "The fallen Legionnaire" (the game holds while it is open): each item with Take, Take all, Leave. A save made before the search writes the item lying on the ground where it fell, as before; leaving the map lets it go onto the ground too; in co-op the loot falls as before. Nothing is ever lost.
+**The body and its loot.** With the moves on, a Legionnaire's death pictures play over 3.2 s on their own clock (3.6 s from Phase 214: the owner, 22 Dec, "the death should be 3.6") (the game's own fall, which the rules read, still ends at its own time) and the body stays. The game's own loot roll is made as before (same numbers, same order, same place); the item stays with the body instead of lying out. Using the body opens "The fallen Legionnaire" (the game holds while it is open): each item with Take, Take all, Leave. A save made before the search writes the item lying on the ground where it fell, as before; leaving the map lets it go onto the ground too; in co-op the loot falls as before. Nothing is ever lost.
 
 **The switch.** `GFX.moves203`, an art flag (on in every preset, as the painted figures are; `GFX.plain()` turns it off), and Options → Graphics & access → **Figures: Full moves / As before**. Off, the game is as before, the loot falling to the ground included.
 
@@ -57,6 +57,6 @@ octave-phase-cycle, artisan-motion-design (the wind-up, blow and recovery langua
 ## Open for the owner
 
 - The blow order, and whether the seize returns.
-- The death's length (3.2 s), and whether other foes' bodies should be searchable.
+- The death's length (3.2 s; ruled 3.6 s on 22 Dec, Phase 214), and whether other foes' bodies should be searchable.
 - Whether the far hand reaches further or the near hand sits lower.
 - The next figures for full moves.
