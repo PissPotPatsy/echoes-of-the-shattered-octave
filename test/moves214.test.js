@@ -37,7 +37,7 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
         loadMap('clearing', { x: 19.5, y: 9.0, dir: -Math.PI / 2 }); G.state = 'play'; G.fadeT = 0; G.keys = {}; G.vel.x = G.vel.y = 0; G.dead = false; G.noise = 2; G.tod = 0.45;
         for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].kind === 'enemy' || G.ents[i].kind === 'npc') G.ents.splice(i, 1);
         const p = G.player; p.hpMax = p.hp = 400; p.fat = p.fatMax; UPG._ambT = 99; G.attack.t = 0; G.glassLock = 0;
-        STRIKE200.setOn(true); STRIKE200.reset(); PRESETS.apply('cinematic'); GFX.moves214 = on !== false; GFX.moves203 = true; GFX.reduceMotion = false; MOVES214.force(null);
+        STRIKE200.setOn(true); STRIKE200.reset(); PRESETS.apply('cinematic'); MOVES203.setOn(true); MOVES203.setOn(on !== false, 'proctor'); GFX.reduceMotion = false; MOVES214.force(null);
       };
       window.__foe = (x, y, type) => { const e = hydrate({ kind: 'enemy', type: type || 'proctor', x, y }); e.state = 'chase'; e.alertT = 99; e._tgSeen = true; e.p205prov = true; G.ents.push(e); return e; };
       // one step of the world and of its pictures, as a frame of play does
@@ -45,15 +45,18 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       window.__moves = (e, n) => { const seen = []; for (let i = 0; i < n; i++) { __tick(i); const m = e._m203 && e._m203.mv; if (m && seen[seen.length - 1] !== m) seen.push(m); } return seen; };
     });
 
-    await step('the switch: an art flag (on in every preset), off with GFX.plain(); the shared Figures row turns both figures on and off', async () => {
-      const r = await Q(() => { PRESETS.apply('cinematic'); const c = GFX.moves214; PRESETS.apply('original'); const o = GFX.moves214; GFX.plain(); const p = GFX.moves214; PRESETS.apply('cinematic'); return { c, o, p, art: GFX.ART.includes('moves214') }; });
-      assert.equal(r.c, true); assert.equal(r.o, true); assert.equal(r.p, false); assert.equal(r.art, true);
-      await Q(() => { renderAccessibilityMenu(); });
-      assert.equal(await page.locator('#m203-figures').count(), 1, 'one Figures row');
-      await page.locator('#m203-figures').click();
-      assert.deepEqual(await Q(() => [GFX.moves203, GFX.moves214]), [false, false]);
-      await page.locator('#m203-figures').click();
-      assert.deepEqual(await Q(() => [GFX.moves203, GFX.moves214]), [true, true]);
+    await step('(Phase 217, the owner: "I do not want the moves turned off for any reason") no switch: no preset, no plain look, no "Moving paintings: Off", no old saved flag stops them; Options has no Figures row', async () => {
+      const r = await Q(() => {
+        const out = {}, see = () => { __stage(); return null; };
+        const shows = (set) => { __stage(); set(); const e = __foe(19.5, 7.9, 'proctor'); for (let i = 0; i < 6; i++) __tick(i); return !!(e._m203 && e._m203.mv); };
+        for (const p of ['original', 'low', 'medium', 'high', 'ultra', 'cinematic']) out[p] = shows(() => PRESETS.apply(p));
+        out.plain = shows(() => GFX.plain()); out.paintfolk = shows(() => { GFX.paintfolk = false; }); GFX.paintfolk = true;
+        out.oldFlag = shows(() => { GFX.moves203 = false; GFX.moves214 = false; }); delete GFX.moves203; delete GFX.moves214;
+        out.reduce = shows(() => { GFX.reduceMotion = true; }); GFX.reduceMotion = false;
+        out.flags = (GFX.ART.concat(GFX.FX)).filter((f) => /^moves2/.test(f)); PRESETS.apply('cinematic'); renderAccessibilityMenu(); return out;
+      });
+      for (const k of ['original', 'low', 'medium', 'high', 'ultra', 'cinematic', 'plain', 'paintfolk', 'oldFlag', 'reduce']) assert.equal(r[k], true, k + ' ' + JSON.stringify(r));
+      assert.deepEqual(r.flags, []); assert.equal(await page.locator('#m203-figures').count(), 0, 'no Figures row');
       await Q(() => closeModal());
     });
 
@@ -70,21 +73,49 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.deepEqual(r.bad, []); assert.ok(r.n >= 250, String(r.n));
     });
 
-    await step('seen from the front and standing still, he is his painting: the idle frame matches the painting pixel for pixel in shape', async () => {
+    await step('(Phase 217) seen from the front and standing still he is his painting, but for the press: on his belt, not in his hand; the rod whole, before the robe', async () => {
       const r = await Q(() => {
-        const s = MOVES214.getFrame('idle', 0, 0, true), sp = Engine.sprites.proctor, up = PAINTFOLK.enlarge(sp);
+        MOVES214.hangPress(); const s = MOVES214.getFrame('idle', 0, 0, true), up = PAINTFOLK.enlarge(MOVES214.asPainted()), now = Engine.sprites.proctor, was = MOVES214.asPainted();
         let ink = 0, inkP = 0; for (let k = 0; k < s.data.length; k++) if ((s.data[k] >>> 24) > 100) ink++; for (let k = 0; k < up.al.length; k++) if (up.al[k]) inkP++;
-        return { ink, inkP, h: s.h, hP: up.h };
+        // brass: warm (red well over blue). Counted beside the left shoulder (where the tines were) and below the belt
+        const warm = (p) => (p >>> 24) > 100 && (p & 255) - ((p >>> 16) & 255) > 24, count = (d, w, k, x0, x1, y0, y1) => { let n = 0; for (let y = y0 * k; y < y1 * k; y++) for (let x = x0 * k; x < x1 * k; x++) if (warm(d[y * w + x])) n++; return n; };
+        const off = Math.round((s.cx != null ? s.cx : 0.5) * s.w - 31.5 * 2);
+        const F = new Uint32Array(126 * 320); for (let y = 0; y < Math.min(320, s.h); y++) for (let x = 0; x < 126; x++) { const X = x + off; if (X >= 0 && X < s.w) F[(320 - s.h + y) * 126 + x] = s.data[y * s.w + X]; }
+        // the rod: its light wood on a run of rows from under the fist to the hem
+        let rows = 0; for (let y = 140; y < 290; y++) { let seen = false; for (let x = 16; x < 56; x++) if (warm(F[y * 126 + x])) seen = true; if (seen) rows++; }
+        return { ink, inkP, h: s.h, hP: up.h, shoulder: count(F, 126, 2, 49, 63, 30, 48), belt: count(F, 126, 2, 32, 46, 74, 100), paintShoulder: count(now.data, 63, 1, 49, 63, 30, 48), wasShoulder: count(was.data, 63, 1, 49, 63, 30, 48), paintBelt: count(now.data, 63, 1, 32, 46, 74, 100), wasBelt: count(was.data, 63, 1, 32, 46, 74, 100), rows };
       });
-      // the same figure: the same height, and the same amount of him less only what the rod's lifted edge took
-      assert.ok(Math.abs(r.h - r.hP) <= 4, JSON.stringify(r)); assert.ok(r.ink > r.inkP * 0.93 && r.ink < r.inkP * 1.03, JSON.stringify(r));
+      assert.ok(Math.abs(r.h - r.hP) <= 4, JSON.stringify(r)); assert.ok(r.ink > r.inkP * 0.9 && r.ink < r.inkP * 1.06, JSON.stringify(r));
+      assert.ok(r.wasShoulder > 20 && r.shoulder <= 6 && r.paintShoulder <= 3, 'no press at the shoulder ' + JSON.stringify(r));
+      assert.ok(r.belt > 40 && r.paintBelt > r.wasBelt + 15, 'the press hangs at the belt ' + JSON.stringify(r)); assert.ok(r.rows > 90, 'the rod is seen down to the hem ' + JSON.stringify(r));
     });
 
-    await step('the frames: wind-ups of 9, blows of 14 (16 with the stride past, 18 with the press after), a 10-frame death, the idle and the guard one still frame', async () => {
+    await step('(Phase 217) the press is in his hand only in the blow with the press, after the blow has landed; in every other move it is on his belt', async () => {
+      const r = await Q(() => {
+        const bad = [], hand = {};
+        for (const m of Object.keys(MOVES214.MOVES)) { const mv = MOVES214.MOVES[m]; for (let i = 0; i < mv.n; i++) { const t = mv.n <= 1 ? 0 : i / (mv.loop ? mv.n : mv.n - 1), q = MOVES203.engine.poseAt(mv, t, MOVES214.F); if (q.press >= 0.5) (hand[m] = hand[m] || []).push(i); } }
+        for (const m in hand) if (!/^strikePress/.test(m)) bad.push(m);
+        return { bad, hand, n: MOVES214.MOVES.strikePressS.n, cut: MOVES214.MOVES.strikePressS.cut[1] };
+      });
+      assert.deepEqual(r.bad, []); assert.ok(r.hand.strikePressS && r.hand.strikePressW, JSON.stringify(r));
+      for (const k of ['strikePressS', 'strikePressW']) { const f = r.hand[k]; assert.ok(f[0] / (r.n - 1) > r.cut, 'after the cut ' + JSON.stringify(r)); assert.ok(f[f.length - 1] < r.n - 1, 'hung back by the end'); }
+    });
+
+    await step('(Phase 217, the owner: "keep his hurt sound silent") hurt, he makes no sound of his own; the blow is still heard, and another foe still cries out', async () => {
+      const r = await Q(() => {
+        __stage(); Audio_.init(); const ctx = Audio_.ctx; let made = 0; const o0 = ctx.createOscillator, b0 = ctx.createBufferSource; ctx.createOscillator = function () { made++; return o0.apply(ctx, arguments); }; ctx.createBufferSource = function () { made++; return b0.apply(ctx, arguments); };
+        const n = (f) => { made = 0; f(); return made; };
+        const out = { proctor: n(() => Audio_.sfx.enemy(ENEMIES.proctor, 'hurt')), named: n(() => Audio_.sfx.enemy(Object.assign({}, ENEMIES.proctor, { name: 'X' }), 'hurt')), leg: n(() => Audio_.sfx.enemy(ENEMIES.legionnaire, 'hurt')), alert: n(() => Audio_.sfx.enemy(ENEMIES.proctor, 'alert')), hit: n(() => Audio_.sfx.hit(__foe(23.5, 3.5), WEAPONS.sword)) };
+        delete ctx.createOscillator; delete ctx.createBufferSource; return out;
+      });
+      assert.equal(r.proctor, 0, JSON.stringify(r)); assert.equal(r.named, 0, JSON.stringify(r)); assert.ok(r.leg > 0 && r.alert > 0 && r.hit > 0, JSON.stringify(r));
+    });
+
+    await step('the frames: wind-ups of 9, blows of 14 (16 with the stride past, 22 with the press after), a 10-frame death, the idle and the guard one still frame', async () => {
       const r = await Q(() => Object.fromEntries(Object.entries(MOVES214.MOVES).map(([k, v]) => [k, v.n])));
       for (const k of ['windShoulder', 'windSweep']) assert.ok(r[k] >= 8, k);
       for (const k of ['strikeShoulder', 'strikeSweep']) assert.ok(r[k] >= 12, k);
-      assert.equal(r.strikePressS, 18); assert.equal(r.strikePressW, 18); assert.ok(!r.windPress && !r.strikePress, 'no press of its own: only after a blow that lands on glass');
+      assert.equal(r.strikePressS, 22); assert.equal(r.strikePressW, 22); assert.ok(!r.windPress && !r.strikePress, 'no press of its own: only after a blow that lands on glass');
       assert.equal(r.strikeCarry, 16); assert.equal(r.death, 10); assert.equal(r.idle, 1); assert.equal(r.ready, 1);
     });
 
@@ -252,30 +283,39 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       const r = await Q(() => {
         __stage(); for (const m of ['idle', 'ready']) MOVES214.getFrame(m, 0, 0, true); MOVES203.getFrame('ready', 0, 0, true);
         const count = (k) => { let n = 0; for (const [, v] of MOVES203.frames) if (v.F.key === k) n++; return n; };
-        const before = count('proctor'); GFX.moves214 = false; const e = __foe(19.5, 7.9); animCreature(e, 0.016); const after = count('proctor'), leg = count('legionnaire'); GFX.moves214 = true;
+        const before = count('proctor'); MOVES203.setOn(false, 'proctor'); const after = count('proctor'), leg = count('legionnaire'); MOVES203.setOn(true, 'proctor');
         return { before, after, leg };
       });
       assert.ok(r.before >= 2 && r.after === 0 && r.leg >= 1, JSON.stringify(r));
     });
 
-    await step('(review) only the proctor whose own step locked the glass shows the press; another\'s blow falling that frame shows its own blow', async () => {
+    await step('(review) only the proctor whose own blow locked the glass shows the press; another\'s blow falling that frame shows its own', async () => {
       const r = await Q(() => {
-        __stage(); const p = G.player; p.glassed = true; const a = __foe(19.5, 7.9), b = __foe(23.5, 3.5);
+        __stage(); const p = G.player; p.attrs.Agility = 0; const a = __foe(19.5, 7.9), b = __foe(23.5, 3.5); p.glassed = true;
         for (let i = 0; i < 10; i++) __tick(i);
-        // b's blow falls on a frame the shared lock rises by someone else's hand: it is not b's
-        const M = b._m; M.s200 = 'wind'; b.s200 = null; b._p214step = true; b._p214lock = false; M.lock0 = G.glassLock; G.glassLock = 8; M.strikeT = 0;
-        MOVES214.choose(b, 1 / 60); const other = b._m.mv;
-        // and when its own step raised it, the press
-        const M2 = a._m; M2.s200 = 'wind'; a.s200 = null; a._p214step = true; a._p214lock = true; M2.strikeT = 0; M2.next = 'Sweep';
-        MOVES214.choose(a, 1 / 60); const own = a._m.mv;
-        p.glassed = false; G.glassLock = 0; return { other, own };
+        // b swings at air on the very step a's blow lands on the glass arm
+        let own = null, other = null;
+        for (let i = 0; i < 500 && own == null; i++) { __tick(i); if (b.s200 !== 'wind') { b.s200 = 'wind'; b.s200n = a.s200n; b.cool = a.cool; } else b.s200n = a.s200 === 'wind' ? a.s200n : b.s200n; if (G.glassLock > 7.9) { own = a._m203.mv; other = b._p214tell; } }
+        p.glassed = false; G.glassLock = 0; return { own, other };
       });
-      assert.ok(!/Press/.test(r.other), JSON.stringify(r)); assert.equal(r.own, 'strikePressW');
+      assert.ok(/^strikePress/.test(r.own), JSON.stringify(r)); assert.notEqual(r.other, 'press', JSON.stringify(r));
     });
 
-    await step('(review) in co-op a sweep that takes nothing from you shows the sweep, not the carry (it may have struck the partner)', async () => {
-      const r = await Q(() => { __stage(); G.player.attrs.Agility = 999; const was = PARTNER19.active; PARTNER19.active = () => true; const e = __foe(19.5, 7.9); let s; try { s = __moves(e, 600).join(' '); } finally { PARTNER19.active = was; } return s; });
-      assert.ok(/windSweep strikeSweep/.test(r) && !/strikeCarry/.test(r), r);
+    await step('(Phase 217) a sweep turned aside by a parry is a sweep that met something: it does not carry him past', async () => {
+      const r = await Q(() => { __stage(); G.player.attrs.Agility = 0; const e = __foe(19.5, 7.9); const seen = [], dids = []; for (let i = 0; i < 700; i++) { if (e.s200 === 'wind') { UPG.blocking = true; UPG.parryWindow = 0.2; UPG.parryCool = 0; } const hits0 = e._p214n || 0; __tick(i); const m = e._m203 && e._m203.mv; if ((e._p214n || 0) > hits0) dids.push(e._p214tell); if (m && seen[seen.length - 1] !== m) seen.push(m); } UPG.blocking = false; UPG.parryWindow = 0; return { seen: seen.join(' '), dids, carries: seen.filter((m) => m === 'strikeCarry').length, misses: dids.filter((d, k) => d === 'miss' && k % 2 === 1).length }; });
+      assert.ok(r.dids.includes('hit') && /strikeSweep/.test(r.seen), JSON.stringify(r)); assert.equal(r.carries, r.misses, 'he is carried past only by a sweep you slipped, never by one you met ' + JSON.stringify(r));
+    });
+
+    await step('(Phase 217) co-op, what the host sends: the press, the miss and which blow, only while he winds up or strikes; the guest\'s copy shows the same', async () => {
+      const r = await Q(() => {
+        const W = MOVES214.wire, e = { sprite: 'proctor', _p214n: 0 }, out = {};
+        out.idle = W(e, false, false); out.wind0 = W(e, false, true); e._p214n = 1; e._p214tell = 'press'; out.press = W(e, true, false); out.wind1 = W(e, false, true); e._p214n = 2; e._p214tell = 'miss'; out.miss = W(e, true, false); out.other = W({ sprite: 'legionnaire' }, true, false);
+        // a guest's copy: told of a sweep that struck a glass arm, and of one that took nothing
+        const show = (sw, did) => { __stage(); STRIKE200.setOn(false); const g = __foe(23.5, 3.5); g.cool = 1; g._p19pb = 0; const seen = []; const f = () => { window.__vt += 1000 / 60; animFrame(); const m = g._m203 && g._m203.mv; if (m && seen[seen.length - 1] !== m) seen.push(m); }; for (let i = 0; i < 5; i++) f(); g._p214sw = sw; g._p19wind = true; g._p19pb = 32; for (let i = 0; i < 20; i++) f(); g._p19wind = false; g._p19pb = 16; g._p214did = did; g._atk = 0.42; for (let i = 0; i < 30; i++) f(); STRIKE200.setOn(true); return seen.join(' '); };
+        out.gPress = show(true, 'press'); out.gMiss = show(true, 'miss'); out.gHit = show(false, 'hit'); return out;
+      });
+      assert.equal(r.idle, 0); assert.equal(r.wind0, 0); assert.equal(r.press, 1024); assert.equal(r.wind1, 4096); assert.equal(r.miss, 2048 | 4096); assert.equal(r.other, 0);
+      assert.ok(/windSweep strikePressW/.test(r.gPress), r.gPress); assert.ok(/windSweep strikeCarry/.test(r.gMiss), r.gMiss); assert.ok(/windShoulder strikeShoulder/.test(r.gHit), r.gHit);
     });
 
     await step('(review) while he winds up, the first frame of every blow that can follow is painted; he never falls back to the old picture', async () => {
@@ -295,14 +335,19 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.ok(/walk/.test(r) && !/walk alert/.test(r), r);
     });
 
-    await step('(review) his rig is queued on arrival while his moves are on, and switching him off lets the model go', async () => {
+    await step('(review) his rig is queued on arrival, and a test that switches him off lets the model go', async () => {
       const r = await Q(() => {
         __stage(); __foe(19.5, 7.9); PAINTFOLK.forget('proctor214'); const on = PAINTFOLK.enqueue(G.ents) > 0 && PAINTFOLK.queue.includes('proctor214');
-        GFX.moves214 = false; PAINTFOLK.enqueue(G.ents); const off = PAINTFOLK.queue.includes('proctor214'); GFX.moves214 = true;
-        MOVES214.getFrame('idle', 0, 0, true); const m0 = PAINTFOLK.stats().models; GFX.moves214 = false; const e = G.ents.find((o) => o.sprite === 'proctor'); animCreature(e, 0.016); const m1 = PAINTFOLK.stats().models; GFX.moves214 = true;
+        MOVES203.setOn(false, 'proctor'); PAINTFOLK.enqueue(G.ents); const off = PAINTFOLK.queue.includes('proctor214'); MOVES203.setOn(true, 'proctor');
+        MOVES214.getFrame('idle', 0, 0, true); const m0 = PAINTFOLK.stats().models; MOVES203.setOn(false, 'proctor'); const m1 = PAINTFOLK.stats().models; MOVES203.setOn(true, 'proctor');
         return { on, off, m0, m1 };
       });
       assert.equal(r.on, true); assert.equal(r.off, false); assert.equal(r.m1, r.m0 - 1, JSON.stringify(r));
+    });
+
+    await step('(Phase 217) the first time he is seen he is painted there and then, even on a slow frame with no allowance: the old picture is never shown', async () => {
+      const r = await Q(() => { __stage(); MOVES203.clear(); const e = __foe(19.5, 6.9); let old = 0, n = 0; for (let i = 0; i < 30; i++) { __seed(7000 + i); window.__vt += 1000 / 12; update(1 / 30); animFrame(); const sp = animDirectionalSprite(e).sprite; n++; let ours = false; for (const [, v] of MOVES203.frames) if (v.sprite === sp || v.sprite._half === sp) ours = true; if (!ours && sp !== e._pk203 && !(e._pk203 && e._pk203._half === sp)) old++; } return { old, n }; });
+      assert.equal(r.old, 0, JSON.stringify(r));
     });
 
     await step('script order: moves214 after moves203; mast123 stays last', async () => {

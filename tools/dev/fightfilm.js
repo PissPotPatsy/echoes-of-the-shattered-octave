@@ -45,7 +45,7 @@ A.every = String(Math.max(1, +A.every | 0)); A.steps = String(Math.max(+A.every,
     const p = G.player; p.hpMax = p.hp = +A.hp; p.fat = p.fatMax;
     if (!p.weapons.includes(A.weapon)) p.weapons.push(A.weapon); p.weapon = p.weapons.indexOf(A.weapon); const w = currentWeapon(); if (w.ammo) p[w.ammo] = 30;
     if (typeof STRIKE200 !== 'undefined') STRIKE200.setOn(A.combat === 'new');
-    if (typeof MOVES203 !== 'undefined') { GFX.moves203 = A.moves !== 'off'; MOVES203.clear(); }
+    if (typeof MOVES203 !== 'undefined') { MOVES203.setOn(A.moves !== 'off'); MOVES203.clear(); }
     const e = hydrate({ kind: 'enemy', type: A.foe, x: +A.x + Math.cos(dir) * +A.gap, y: +A.y + Math.sin(dir) * +A.gap }); e.state = 'chase'; e.alertT = 99; e._tgSeen = true; G.ents.push(e); window.__e = e;
     window.__trace = []; window.__i = 0;
     // the page's clock is the fight's: a sixtieth of a second per step, so the pictures move at the speed they do in play
@@ -62,7 +62,7 @@ A.every = String(Math.max(1, +A.every | 0)); A.steps = String(Math.max(+A.every,
       render(); };
     __run(0);
     // the switch under test (moves=off) is read as Cinematic's own value for the preset check, and logged beside it
-    const m203 = GFX.moves203; if (typeof MOVES203 !== 'undefined') GFX.moves203 = true; const preset = PRESETS.current(); GFX.moves203 = m203;
+    const m203 = typeof MOVES203 !== 'undefined' && MOVES203.LEG.on, preset = PRESETS.current();
     return { moves: m203 ? 'on' : 'off', preset, r3d: !!(R3D.active && R3D.active()), combat: typeof STRIKE200 !== 'undefined' && STRIKE200.S.on ? 'new' : 'old' };
   }, A);
   if (A.before) await page.evaluate((x) => { (0, eval)(x); }, A.before);
