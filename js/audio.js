@@ -182,6 +182,9 @@ const Audio_ = (() => {
         noiseBurst(0.2, 0.2, 500, 0.6, 'bandpass'); tone(110, 0.16, 0.1, 'triangle', 70); return;
       }
       if (ev === 'hurt') {
+        // (Phase 217, the owner, 24 Dec 2026: "keep his hurt sound silent") a Catalogue Proctor: "he still did not make a
+        // sound" (Book One, ch. 15 l.112). The blow itself is still heard (sfx.hit).
+        if (def && def.sprite === 'proctor') return;
         if (fam === 'core') { tone(880, 0.18, 0.12, 'sine', 620); noiseBurst(0.08, 0.14, 2400, 1); return; }
         if (fam === 'quiet') { duck(0.6, 0.08, 0.05, 0.4); return; }
         if (fam === 'golem') { noiseBurst(0.14, 0.24, 300, 0.9, 'lowpass'); tone(150, 0.12, 0.05, 'square', 110); if (steamy(def)) noiseBurst(0.2, 0.05, 4000, 0.7, 'highpass'); return; }

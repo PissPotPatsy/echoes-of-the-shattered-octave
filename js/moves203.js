@@ -30,19 +30,13 @@
 //
 //  Rules kept: presentation only (nothing here touches health, timing of blows, positions or saves); no Math.random;
 //  pose time follows the animation clock as every picture does. Reduce motion: the idle and the stagger keep still.
-//  The switch is an art flag (GFX.moves203, on in every preset; GFX.plain() turns it off for pixel-exact tests), and
-//  an Options row, "Figures: Full moves / As before".
+//  (Phase 217, the owner, 24 Dec 2026: "I do not want the moves turned off for any reason") There is no switch: no
+//  Options row, no art flag, and no preset, plain look or "Moving paintings: Off" stops them. For tests alone, which
+//  compare other things with the game's older pictures, MOVES203.setOn(false) (kept nowhere: a new page starts on).
 // ============================================================
 'use strict';
 
 const MOVES203 = (() => {
-  const FLAG = 'moves203';
-  try {
-    if (GFX[FLAG] === undefined) GFX[FLAG] = true;
-    if (Array.isArray(GFX.FX) && !GFX.FX.includes(FLAG)) GFX.FX.push(FLAG);
-    if (!Array.isArray(GFX.ART)) GFX.ART = [];
-    if (!GFX.ART.includes(FLAG)) GFX.ART.push(FLAG);
-  } catch (e) { /* no GFX yet */ }
   const warned = {}, warnOnce = (k, e) => { if (!warned[k]) { warned[k] = true; try { console.warn('moves203: ' + k, e); } catch (_) { /* none */ } } };
   const reduced = () => { try { return !!GFX.reduceMotion; } catch (e) { return false; } };
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -199,12 +193,14 @@ const MOVES203 = (() => {
     };
   }
   // ---------------------------------------------------------------- the figures
-  // A figure: key (also the death ghost's mark), sprite (the game's), id (its painting's rig for js/paintfolk76.js), flag
-  // (its art switch), MOVES, poseFn, choose(e, dt) -> { mv, i } or null, DIE (its death's seconds), LT (its body's window).
+  // A figure: key (also the death ghost's mark), sprite (the game's), id (its painting's rig for js/paintfolk76.js), on
+  // (always; tests alone set it, setOn below), MOVES, poseFn, choose(e, dt) -> { mv, i } or null, DIE (its death's seconds), LT (its body's window).
   // The Carillon Legionnaire is the first; js/moves214.js adds the Catalogue Proctor (register()).
   const FIGS = [];
-  const usableF = (F) => { try { return typeof PAINTFOLK !== 'undefined' && typeof PIXELFOLK !== 'undefined' && PIXELFOLK.POSED && GFX.paintfolk !== false && PAINTFOLK.riggable(F.id); } catch (e) { return false; } };
-  const onF = (F) => { try { return !!GFX[F.flag] && usableF(F); } catch (e) { return false; } };
+  const usableF = (F) => { try { return typeof PAINTFOLK !== 'undefined' && typeof PIXELFOLK !== 'undefined' && PIXELFOLK.POSED && PAINTFOLK.riggable(F.id); } catch (e) { return false; } };
+  const onF = (F) => { try { return F.on !== false && usableF(F); } catch (e) { return false; } };
+  // tests only (Phase 217): every figure, or the one of that key
+  function setOn(v, key) { for (const F of FIGS) if (!key || F.key === key) { F.on = !!v; if (!v) clearF(F); } }
   const usable = () => usableF(LEG);
   const on = () => onF(LEG);
   const figOf = (e) => { if (!e) return null; for (const F of FIGS) if (e.sprite === F.sprite && (e.kind === 'enemy' || (e.kind === 'deco' && e.m203die && (e.m203fig || ID) === F.key))) return F; return null; };
@@ -224,7 +220,7 @@ const MOVES203 = (() => {
   const stats = { drawn: 0, stoodIn: 0, ms: 0 };
   const frameKey = (F, m, i, o) => F.pre + m + '|' + i + '|' + o;
   function clearF(F) { for (const [k, v] of Array.from(frames)) if (!F || v.F === F) { release(v.sprite); bytes -= v.b; frames.delete(k); } if (!F || !frames.size) bytes = 0; for (const G2 of FIGS) if (!F || G2 === F) G2.has = false;
-    // (Phase 214) switched off, a figure with a painting rig of its own (the Proctor's) lets that go too (about 3 MB)
+    // (Phase 214) switched off (by a test), a figure with a painting rig of its own (the Proctor's) lets that go too (about 3 MB)
     if (F && F.dropModel) try { if (typeof PAINTFOLK !== 'undefined' && PAINTFOLK.forget) PAINTFOLK.forget(F.id); } catch (e) { /* none */ } }
   function drawFrame(F, m, i, o) {
     const mv = F.MOVES[m], t = mv.n <= 1 ? 0 : i / (mv.loop ? mv.n : mv.n - 1), name = '~m203.' + F.pre + m + '.' + i;
@@ -358,11 +354,10 @@ const MOVES203 = (() => {
     return { mv, i };
   }
   const LT = { title: 'The fallen Legionnaire', lead: 'You search the body. The plate is still warm, and the bell is silent.', empty: 'He carries nothing you can use.', take: 'Take', all: 'Take all', leave: 'Leave', label: 'A fallen Carillon Legionnaire (search)' };
-  const LEG = { key: ID, sprite: 'legionnaire', id: ID, flag: FLAG, pre: '', MOVES, REST, poseFn, choose, DIE, LT };
+  const LEG = { key: ID, sprite: 'legionnaire', id: ID, on: true, pre: '', MOVES, REST, poseFn, choose, DIE, LT };
   FIGS.push(LEG);
   function register(F) {
-    F = Object.assign({ DIE, pre: F.key + ':' }, F);
-    try { if (GFX[F.flag] === undefined) GFX[F.flag] = true; if (Array.isArray(GFX.FX) && !GFX.FX.includes(F.flag)) GFX.FX.push(F.flag); if (!Array.isArray(GFX.ART)) GFX.ART = []; if (!GFX.ART.includes(F.flag)) GFX.ART.push(F.flag); } catch (e) { /* no GFX yet */ }
+    F = Object.assign({ DIE, on: true, pre: F.key + ':' }, F);
     FIGS.push(F); return F;
   }
 
@@ -373,7 +368,6 @@ const MOVES203 = (() => {
       const face0 = e && e.facing, ax = e && e._ax, ay = e && e._ay;
       const r = _ac.apply(this, arguments);
       try {
-        for (const F of FIGS) if (F.has && !GFX[F.flag]) clearF(F);   // switched off: its pictures go
         const F = figOf(e);
         if (F && onF(F) && e.kind === 'enemy') {
           // a foe shoved back by a blow keeps its face to the blow: the game turns a sprite to the way it moves, so every
@@ -421,7 +415,9 @@ const MOVES203 = (() => {
             const sm = list[0], n = F.MOVES[sm] ? F.MOVES[sm].n : 0; for (let j = 0; j < n && budget > 0; j++) if (!frames.has(frameKey(F, sm, j, o8))) getFrame(F, sm, j, o8);
           }
           // (Phase 214) a figure with no picture of its own to fall back on keeps its last frame until the new one is painted
-          if (!s && F.keepLast && e._pk203) s = e._pk203;
+          // (Phase 217) and the first time he is seen he is painted there and then, whatever the allowance: the game's old
+          // picture of him is never shown, not even for a frame
+          if (!s && F.keepLast) s = e._pk203 || getFrame(F, e._m203.mv, e._m203.i, o8, true);
           if (s) { e._pk = s; if (F.keepLast) e._pk203 = s; return { sprite: sized(e, s), flip: false }; }
         }
       } catch (err) { warnOnce('sprite', err); }
@@ -494,27 +490,10 @@ const MOVES203 = (() => {
       };
     }
   }
-  // ---------------------------------------------------------------- Options
-  const TX = { row: 'Figures', hint: 'Full moves: the Legionnaire and the Catalogue Proctor fight in their own full sets of moves (the first of the bestiary). As before: their few poses', on: 'Full moves', off: 'As before' };
-  function appendRows() {
-    const grid = document.querySelector('#modal-panel .ctl-grid');
-    if (!grid || document.getElementById('m203-figures')) return;
-    const lab = document.createElement('span'); lab.className = 'gfx-label'; lab.textContent = TX.row + ' ';
-    const sm = document.createElement('small'); sm.className = 'muted'; sm.textContent = TX.hint; lab.appendChild(sm);
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'dfbtn small'; b.id = 'm203-figures'; b.setAttribute('aria-label', TX.row);
-    const sync = () => { b.textContent = GFX[FLAG] ? TX.on : TX.off; b.setAttribute('aria-pressed', GFX[FLAG] ? 'true' : 'false'); b.classList.toggle('sel', !!GFX[FLAG]); };
-    // (Phase 214) one row for every figure with full moves: it turns them all on or off together
-    b.onclick = () => { const v = !GFX[FLAG]; for (const F of FIGS) GFX[F.flag] = v; try { GFX.changed(); } catch (e) { /* none */ } sync(); };
-    sync(); grid.appendChild(lab); grid.appendChild(b);
-  }
-  try {
-    if (typeof renderAccessibilityMenu === 'function') { const _acc = renderAccessibilityMenu; renderAccessibilityMenu = function () { const r = _acc.apply(this, arguments); try { appendRows(); } catch (e) { warnOnce('rows', e); } return r; }; }
-  } catch (e) { warnOnce('options', e); }
-
   try { if (typeof animCreature === 'function' && typeof animDirectionalSprite === 'function') { wire(); wireLoot(); } } catch (e) { warnOnce('wire', e); }
   // (Phase 214) the engine, for the figures that follow the Legionnaire (js/moves214.js): register a figure, then its
   // frames, its poses and the shared allowance through these
   const engine = { register, FIGS, onF, figOf, poseAt, cutWarp, getFrame, frameOrNear, frameKey, clearF, allowance, budget: () => budget, octantOf, CAP, W, N3, ease, lerp, clamp, reduced, coop, TIPS };
-  return { MOVES, READY, poseAt, poseFn, octantOf, getFrame: (m, i, o, f) => getFrame(LEG, m, i, o, f), frames, stats, choose, TX, FLAG, ORDER, DUR, LT, force: (v) => { MOVES203_FORCE.v = v || null; }, openCorpse, clear: () => MOVES203_clear(), bytes: () => bytes, engine, LEG };
+  return { MOVES, READY, poseAt, poseFn, octantOf, getFrame: (m, i, o, f) => getFrame(LEG, m, i, o, f), frames, stats, choose, ORDER, DUR, LT, force: (v) => { MOVES203_FORCE.v = v || null; }, openCorpse, setOn, clear: () => MOVES203_clear(), bytes: () => bytes, engine, LEG };
 })();
 if (typeof window !== 'undefined') window.MOVES203 = MOVES203;
