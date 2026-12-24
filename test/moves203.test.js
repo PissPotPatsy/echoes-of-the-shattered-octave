@@ -46,6 +46,14 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       window.__moves = (e, n) => { const seen = []; for (let i = 0; i < n; i++) { __tick(i); const m = e._m203 && e._m203.mv; if (m && seen[seen.length - 1] !== m) seen.push(m); } return seen; };
     });
 
+    await step('(Phase 217, the review) nor does he stand or walk his rounds as the old still picture: his idle and his walk are painted with "Moving paintings: Off", the plain look and "Pixel folk: On" too', async () => {
+      const r = await Q(() => {
+        const see = (set) => { __stage(); set(); const e = __foe(19.5, 7.9); e.state = 'idle'; const fr = () => { window.__vt += 1000 / 60; animFrame(); return animDirectionalSprite(e).sprite; }; let s; for (let i = 0; i < 8; i++) s = fr(); const idle = !!s.paintfolk; for (let i = 0; i < 30; i++) { e.x += 0.02; s = fr(); } return idle + '/' + !!s.paintfolk; };
+        const out = { asIs: see(() => {}), plain: see(() => GFX.plain()), off: see(() => { GFX.paintfolk = false; }), kept: GFX.paintfolk === false, pixel: see(() => { GFX.paintfolk = true; GFX.pixelfolk = true; }) }; GFX.pixelfolk = false; GFX.paintfolk = true; PRESETS.apply('cinematic'); return out;
+      });
+      assert.deepEqual(r, { asIs: 'true/true', plain: 'true/true', off: 'true/true', kept: true, pixel: 'true/true' });
+    });
+
     await step('(Phase 217, the owner: "I do not want the moves turned off for any reason") no switch: no preset, no plain look, no "Moving paintings: Off", no old saved flag stops them; Options has no Figures row', async () => {
       const r = await Q(() => {
         const out = {}, see = () => { __stage(); return null; };

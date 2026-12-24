@@ -2535,7 +2535,8 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
 
 #### Phase 217: the moves are never off, and the press on his belt (24 Dec; `story/Game Layer/Phase 217 - The moves are never off, and the press on his belt (record).md`)
 - **Ruled (the owner, 24 Dec, 18:03):** "I do not want the moves turned off for any reason. the proctors press should be on his belt until a blow lands. keep his hurt sound silent. the rock is fine for now. yes make the change for co op. that is fine".
-- **Ruled (18:14 and 18:21), not yet built:** as few enemies as possible share the same moves; each human-shaped foe is to have its own moves and its own way of fighting. Which foe gets which is open.
+- **Claude's reading:** the blow meant is one on a glass arm, since the press does nothing to a player with no glass.
+- **Ruled (18:14 and 18:21), not yet built:** as few enemies as possible with the same attack patterns and moves ("if I can help it"), in looks and fight rules both ("I want both"). Which foe gets which is open.
 - **Canon (Book One, ch. 15):** the 419 proctor "went for his belt" (l.112), and what came off it was "A hand-press." (l.118). He makes no sound with his jaw broken (l.112). Two lines differ: another proctor has his press already in his hand (l.168), and one grunt is given at a knee hit (l.160). For the game the ruling settles both.
 - **Invented [PROPOSED]:** the belt's look (plain dark leather), where on it the press hangs, and his hanging it back after use.
 - **Replaces** Phase 214's "the press kept in his hand (as the painting has it)".

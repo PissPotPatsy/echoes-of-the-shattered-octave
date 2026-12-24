@@ -434,7 +434,8 @@ const PAINTFOLK = (() => {
   const models = new Map(), given = new Map(), rigOf = new Map();
   // (Phase 214) a rig laid by hand on another figure's painting, under a name of its own: js/moves214.js gives the
   // Catalogue Proctor's painting a rig with arms and his rod as 'proctor214'. The game's own 'proctor' (the robed
-  // townsfolk-style rig made by eye, for the proctors that stand about as people) is untouched.
+  // townsfolk-style rig made by eye, for the proctors that stand about as people) keeps its rig; since Phase 217 the
+  // painting under it shows the press at his belt (MOVES214.hangPress).
   const ALIAS = new Map();
   // (Phase 217) paintingOf: the painting itself. An alias may keep one of its own (A.own: the Proctor's as first painted,
   // the press in his hand, from which his rig lifts it), while the game's sprite of that name shows it at his belt.

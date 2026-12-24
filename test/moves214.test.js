@@ -301,9 +301,32 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.ok(/^strikePress/.test(r.own), JSON.stringify(r)); assert.notEqual(r.other, 'press', JSON.stringify(r));
     });
 
-    await step('(Phase 217) a sweep turned aside by a parry is a sweep that met something: it does not carry him past', async () => {
-      const r = await Q(() => { __stage(); G.player.attrs.Agility = 0; const e = __foe(19.5, 7.9); const seen = [], dids = []; for (let i = 0; i < 700; i++) { if (e.s200 === 'wind') { UPG.blocking = true; UPG.parryWindow = 0.2; UPG.parryCool = 0; } const hits0 = e._p214n || 0; __tick(i); const m = e._m203 && e._m203.mv; if ((e._p214n || 0) > hits0) dids.push(e._p214tell); if (m && seen[seen.length - 1] !== m) seen.push(m); } UPG.blocking = false; UPG.parryWindow = 0; return { seen: seen.join(' '), dids, carries: seen.filter((m) => m === 'strikeCarry').length, misses: dids.filter((d, k) => d === 'miss' && k % 2 === 1).length }; });
-      assert.ok(r.dids.includes('hit') && /strikeSweep/.test(r.seen), JSON.stringify(r)); assert.equal(r.carries, r.misses, 'he is carried past only by a sweep you slipped, never by one you met ' + JSON.stringify(r));
+    await step('(Phase 217) a parried blow met something: no sweep carries him past it, and his next blow is still the other one, as the host tells a guest', async () => {
+      const r = await Q(() => { __stage(); G.player.attrs.Agility = 0; const e = __foe(19.5, 7.9); const seen = [], dids = [], bad = []; const parried0 = GUARD.state.parried; let turned = 0;
+        for (let i = 0; i < 1100; i++) { const n0 = e._p214n || 0, parry = e.s200 === 'wind' && n0 % 3 === 0; if (parry) { UPG.blocking = true; UPG.parryWindow = 0.2; UPG.parryCool = 0.2; } else { UPG.blocking = false; UPG.parryWindow = 0; UPG.parryCool = 0; } if (parry && !(e.stun > 0) && e.s200n === 0) turned++;
+          __tick(i); const m = e._m203 && e._m203.mv; if ((e._p214n || 0) > n0) dids.push(e._p214tell);
+          if (/^wind/.test(m || '') && e.s200 === 'wind') { const told = MOVES214.wire(e, false, true) & 4096 ? 'windSweep' : 'windShoulder'; if (told !== m) bad.push(i + ' shows ' + m + ', tells ' + told); }
+          if (m && seen[seen.length - 1] !== m) seen.push(m); }
+        UPG.blocking = false; UPG.parryWindow = 0; UPG.parryCool = 0; return { parried: GUARD.state.parried - parried0, seen: seen.join(' '), dids, bad: bad.slice(0, 3), carries: seen.filter((m) => m === 'strikeCarry').length, misses: dids.filter((d, k) => d === 'miss' && k % 2 === 1).length }; });
+      assert.ok(r.parried >= 2, 'blows were parried ' + JSON.stringify(r)); assert.deepEqual(r.bad, [], JSON.stringify(r));
+      assert.equal(r.carries, r.misses, 'he is carried past only by a sweep you slipped, never by one you met ' + JSON.stringify(r));
+    });
+
+    await step('(Phase 217, the review) a blow on a glass arm another Proctor locked in the same step shows the press too', async () => {
+      const r = await Q(() => { __stage(); const p = G.player; p.attrs.Agility = 0; p.hp = p.hpMax = 9999; const e = __foe(19.5, 7.9), out = { hits: 0, press: 0 };
+        for (let i = 0; i < 1500 && out.hits < 3; i++) { __seed(7000 + i); p.glassed = true; G.glassLock = 8; const n = e._p214n || 0; enemyUpdate(e, 1 / 60); if ((e._p214n || 0) > n && e._p214did !== 'miss') { out.hits++; if (e._p214did === 'press') out.press++; } }
+        p.glassed = false; G.glassLock = 0; return out; });
+      assert.ok(r.hits === 3 && r.press === 3, JSON.stringify(r));
+    });
+
+    await step('(Phase 217, the review) a wind-up broken before it falls is not told to a guest as the blow before it', async () => {
+      const r = await Q(() => { __stage(); const e = __foe(19.5, 7.9); e._p214tell = 'press'; e._p214n = 1; let i = 0; for (; i < 400 && e.s200 !== 'wind'; i++) __tick(i); const wound = e.s200 === 'wind'; __tick(i); const n = e._p214n, sweep = MOVES214.wire(e, false, true) & 4096; e.stun = 1; __tick(i + 1); return { wound, same: e._p214n === n, told: MOVES214.wire(e, true, false), sweep }; });
+      assert.ok(r.wound && r.same, JSON.stringify(r)); assert.equal(r.told & 3072, 0, 'no press, no miss ' + JSON.stringify(r)); assert.equal(r.told & 4096, r.sweep, 'the same blow as its wind-up ' + JSON.stringify(r));
+    });
+
+    await step('(Phase 217, the review) the pictures the processions step through carry the press at the belt too, never raised in the hand', async () => {
+      const r = await Q(() => { MOVES214.hangPress(); const out = {}; for (const k of ['proctor', 'proctor_w1', 'proctor_w2']) { const s = Engine.sprites[k], top = s.h - 160; let hand = 0, belt = 0; for (let y = 28; y < 118; y++) for (let x = 30; x < s.w; x++) { const c = s.data[(y + top) * s.w + x]; if ((c >>> 24) < 100) continue; if ((c & 255) - (c >>> 16 & 255) > 22) { if (y < 56 && x >= 46) hand++; else if (y > 74) belt++; } } out[k] = { hand, belt, img: !!s.img }; } return out; });
+      for (const k in r) { assert.equal(r[k].hand, 0, k + ' ' + JSON.stringify(r)); assert.ok(r[k].belt > 25, k + ' ' + JSON.stringify(r)); }
     });
 
     await step('(Phase 217) co-op, what the host sends: the press, the miss and which blow, only while he winds up or strikes; the guest\'s copy shows the same', async () => {

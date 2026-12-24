@@ -186,7 +186,7 @@ Pictures (Cinematic, the 3D view, swiftshader): the fight film `tools/dev/fightf
 
 ## Open for the owner
 
-*(Answered 24 Dec, built in Phase 217: the press on his belt until a blow lands; his hurt sound silent; the stagger stands; the co-op change made; the phone's cost accepted.)*
+*(Answered 24 Dec, built in Phase 217: the press on his belt until a blow lands; his hurt sound silent; the stagger stands; the co-op change made; "that is fine", read by Claude as the phone's cost. The lines above on the press in his hand, its 18 pictures, his bell tone, what a guest cannot tell and the carry left out of co-op describe Phase 214 as it was merged, and are replaced by Phase 217.)*
 
 - The press in his hand from the start (the painting), or on his belt until a blow lands (Book One, 419).
 - His hurt sound: the core family's bell tone is played when he is hit, though the books keep him silent.

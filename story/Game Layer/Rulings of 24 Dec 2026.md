@@ -23,7 +23,7 @@ Answered: Blender runs in the workspace, without a graphics card. A tool that tu
 
 "Are there any other free packs online for animations? I have many npcs in this game and I do not, if I can help it, as few enemies as possible to have the same attack patterns and moves."
 
-7. **The aim, ruled:** as few enemies as possible share the same attack patterns and moves.
+7. **The aim, ruled:** as few enemies as possible share the same attack patterns and moves ("if I can help it").
 
 Claude asked whether he wanted different looks only, or different fight rules as well (double cuts, slow heavy swings, feints, grabs).
 
@@ -31,4 +31,5 @@ Claude asked whether he wanted different looks only, or different fight rules as
 
 "I want both, should I switch to fable 5.2 or is opus 5.6 good enough?"
 
-8. **Looks and rules both, ruled:** each human-shaped foe is to have its own moves **and** its own way of fighting. Which foe gets which is not yet decided, and will be put to him.
+8. **Looks and rules both, ruled:** "I want both". *Claude's reading, with item 7:* as far as can be, each human-shaped foe gets its own moves **and** its own way of fighting. Which foe gets which is not decided, and will be put to him.
+9. **The model:** Claude advised staying on Opus 5.6 at high effort, and Fable 5.2 if the first batch looks wrong after two tries, or for designing the fighting styles. The choice is his.

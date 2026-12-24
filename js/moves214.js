@@ -162,17 +162,46 @@ const MOVES214 = (() => {
     for (let y = B.at[1] - 10; y < B.at[1] + 36; y++) for (let x = B.at[0] - 12; x < B.at[0] + 12; x++) {
       const dx = x + 0.5 - B.at[0], dy = y + 0.5 - B.at[1], qx = B.from[0] + dx * c + dy * s, qy = B.from[1] - dx * s + dy * c, ix = Math.floor(qx), iy = Math.floor(qy);
       let p = 0; const g = distTo(qx, qy, GRIP); if (g <= GRIP[4]) p = brass(g); else if (ix >= 0 && iy >= 0 && ix < w && iy < h && on(ix, iy)) p = src[iy * w + ix];
-      if ((p >>> 24) > 100 && (d[y * w + x] >>> 24) > 100) d[y * w + x] = p;
+      if ((p >>> 24) > 100 && (d[y * w + x] >>> 24) > 100) { d[y * w + x] = p; HUNG.push([x, y, p]); }
     }
     return d;
   }
+  // (the review, 24 Dec) the two pictures of him in mid-step, which the processions go through (js/church55.js,
+  // js/rite43.js, js/cinematic24.js): there the press stands up from his fist, clear of everything else that is brass, so
+  // it is lifted by its colour; the belt and the hung press are the standing picture's, two pixels lower and one across
+  let HUNG = [];
+  const STEPS = ['proctor_w1', 'proctor_w2'], stepped = new Map(), STEP_AT = [1, 2];
+  function stepPicture(sp) {
+    const w = sp.w, h = sp.h, src = sp.data, d = new Uint32Array(src), [ax, ay] = STEP_AT;
+    const solid = (i) => (src[i] >>> 24) > 100, brassy = (x, y) => x >= 46 && x < w && y >= 28 && y < 74 && solid(y * w + x) && (src[y * w + x] & 255) - ((src[y * w + x] >>> 16) & 255) > 13;
+    for (let y = 28; y < 74; y++) for (let x = 46; x < w; x++) {
+      if (!brassy(x, y)) continue; let a = -1, b = -1;
+      for (let k = 1; k <= 9 && a < 0; k++) if (!brassy(x - k, y)) a = solid(y * w + x - k) ? x - k : -2;
+      for (let k = 1; k <= 9 && b < 0; k++) if (x + k >= w) b = -2; else if (!brassy(x + k, y)) b = solid(y * w + x + k) ? x + k : -2;
+      if (a < 0 || b < 0) { d[y * w + x] = 0; continue; }
+      const ca = src[y * w + a], cb = src[y * w + b], u = (x - a) / (b - a), m = (sh) => Math.round(((ca >>> sh) & 255) * (1 - u) + ((cb >>> sh) & 255) * u);
+      d[y * w + x] = (255 << 24 | m(16) << 16 | m(8) << 8 | m(0)) >>> 0;
+    }
+    for (let y = Math.floor(BELT.y0 + 0.5); y < BELT.y1; y++) for (let x = Math.ceil(BELT.x0) + ax; x < BELT.x1 + ax; x++) { const i = (y + ay) * w + x; if ((d[i] >>> 24) > 100) d[i] = leather(d[i], y + 1 >= BELT.y1); }
+    for (const [x, y, p] of HUNG) { const i = (y + ay) * w + x + ax; if (x + ax < w && y + ay < h && (d[i] >>> 24) > 100) d[i] = p; }
+    return d;
+  }
+  function withData(sp, data) {
+    const out = Object.assign({}, sp, { data });
+    try { const cv = document.createElement('canvas'); cv.width = sp.w; cv.height = sp.h; cv.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(data.buffer.slice(0)), sp.w, sp.h), 0, 0); out.img = cv; } catch (e) { /* no canvas */ }
+    return out;
+  }
   function hangPress() {
     try {
-      const S = typeof Engine !== 'undefined' && Engine.sprites; if (!S || !S.proctor || S.proctor === atBelt) return;
-      const sp = S.proctor; if (!(sp.data instanceof Uint32Array) || sp.w !== RIG.w || sp.h !== 160) return;
-      const data = beltPicture(sp), out = Object.assign({}, sp, { data });
-      try { const cv = document.createElement('canvas'); cv.width = sp.w; cv.height = sp.h; cv.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(data.buffer.slice(0)), sp.w, sp.h), 0, 0); out.img = cv; } catch (e) { /* no canvas */ }
-      AS_PAINTED = sp; atBelt = out; S.proctor = out;
+      const S = typeof Engine !== 'undefined' && Engine.sprites; if (!S || !S.proctor) return;
+      if (S.proctor !== atBelt) {
+        const sp = S.proctor; if (!(sp.data instanceof Uint32Array) || sp.w !== RIG.w || sp.h !== 160) return;
+        HUNG = []; const out = withData(sp, beltPicture(sp)); AS_PAINTED = sp; atBelt = out; S.proctor = out;
+      }
+      for (const k of STEPS) {
+        const sp = S[k]; if (!sp || sp === stepped.get(k) || !(sp.data instanceof Uint32Array) || sp.h !== 162) continue;
+        const out = withData(sp, stepPicture(sp)); stepped.set(k, out); S[k] = out;
+      }
     } catch (e) { warnOnce('belt', e); }
   }
   if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { hangPress(); return _lm.apply(this, arguments); }; }
@@ -309,7 +338,7 @@ const MOVES214 = (() => {
       const did = e._p214did; e._p214did = null;
       if (did === 'press' && !/^Press/.test(FORCE.v || '')) v = v === 'Sweep' ? 'PressW' : 'PressS';
       else if (did === 'miss' && v === 'Sweep' && !FORCE.v) v = 'Carry';
-      M.var = v; M.next = null; M.blows++; M.dur = DUR[v]; M.strikeT = M.dur; M.mv = 'strike' + v; M.t = 0;
+      M.var = v; M.next = null; M.blows++; M.dur = DUR[v]; M.strikeT = e.stun > 0 && did == null ? 0 : M.dur; M.mv = 'strike' + v; M.t = 0;   // (a wind-up broken before it fell: no blow to show after the stagger)
     }
     M.s200 = e.s200; M.cool0 = e.cool || 0; M.atk0 = atk;
     if (M.strikeT > 0) M.strikeT -= dt;
@@ -357,15 +386,18 @@ const MOVES214 = (() => {
   // his press locks it (js/game.js, the same test); the blow falling with no call means it took nothing. Reads only; changes nothing. (Phase 217: this
   // replaces reading your health and the one shared lock, which said nothing of the partner.)
   let cur = null;
+  const pressProof = () => { try { return typeof GEAR201 !== 'undefined' && !!GEAR201.wornG().pressProof; } catch (e) { return false; } };
   try {
     if (typeof enemyUpdate === 'function') { const _eu = enemyUpdate; enemyUpdate = function (e) {
       if (!e || e.sprite !== 'proctor' || e.kind !== 'enemy' || e.dead) return _eu.apply(this, arguments);
-      const was = cur, wind = e.s200 === 'wind', cool = e.cool || 0; cur = { e, hit: false, lock: false, guest: false, lock0: (typeof G !== 'undefined' && G.glassLock) || 0 };
+      const was = cur, wind = e.s200 === 'wind', cool = e.cool || 0; cur = { e, hit: false, lock: false, guest: false };
       try { return _eu.apply(this, arguments); } finally {
         const c = cur; cur = was;
         const fell = c.hit || (wind && e.s200 !== 'wind' && !(e.stun > 0) && !e.dead) || (!wind && e.s200 !== 'wind' && !(e.s200miss > 0) && (e.cool || 0) > cool + 0.5);
-        // (a glove that lets the press off, js/gear201.js, puts your lock back in this same step: then it was only a blow)
-        if (fell) { e._p214n = (e._p214n || 0) + 1; e._p214did = c.hit ? (c.lock && (c.guest || (G.glassLock || 0) > c.lock0) ? 'press' : 'hit') : 'miss'; e._p214tell = e._p214did; }
+        // (a glove that lets the press off, js/gear201.js: then it was only a blow)
+        // (the review) a new wind-up: what the last blow did is no longer told, so one broken before it falls says nothing
+        if (e.s200 === 'wind' && !wind) e._p214tell = null;
+        if (fell) { e._p214n = (e._p214n || 0) + 1; e._p214did = c.hit ? (c.lock && (c.guest || (G.glassLock > 0 && !pressProof())) ? 'press' : 'hit') : 'miss'; e._p214tell = e._p214did; }
       }
     }; }
     if (typeof damagePlayer === 'function') { const _dp = damagePlayer; damagePlayer = function () {
@@ -377,7 +409,7 @@ const MOVES214 = (() => {
   // it took nothing, 4096 it is the sweep (said while he winds up too, so the guest sees the wind-up the host sees)
   function wire(e, striking, winding) {
     if (!e || e.sprite !== 'proctor' || !(striking || winding)) return 0;
-    const n = e._p214n || 0, k = striking ? Math.max(0, n - 1) : n;
+    const n = e._p214n || 0, k = striking && e._p214tell ? Math.max(0, n - 1) : n;   // (no word of what it did: the wind-up was broken, and the blow is still to come)
     return (striking && e._p214tell === 'press' ? 1024 : 0) | (striking && e._p214tell === 'miss' ? 2048 : 0) | (ORDER[k % ORDER.length] === 'Sweep' ? 4096 : 0);
   }
   try {

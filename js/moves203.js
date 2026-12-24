@@ -421,7 +421,13 @@ const MOVES203 = (() => {
           if (s) { e._pk = s; if (F.keepLast) e._pk203 = s; return { sprite: sized(e, s), flip: false }; }
         }
       } catch (err) { warnOnce('sprite', err); }
-      return _dir.apply(this, arguments);
+      // (Phase 217, the review) standing about and walking its rounds, the Legionnaire is the moving painting of
+      // js/paintfolk76.js. That too is one of its moves: for a figure here it is drawn whatever "Moving paintings" and
+      // "Pixel folk" say (they are for the townsfolk), so the old still picture never comes back.
+      let F1 = null; try { F1 = e && e.kind === 'enemy' && !e.deathArt ? figOf(e) : null; if (F1 && !onF(F1)) F1 = null; } catch (err) { F1 = null; }
+      if (!F1 || (GFX.paintfolk !== false && GFX.pixelfolk === false)) return _dir.apply(this, arguments);
+      const pf = GFX.paintfolk, px = GFX.pixelfolk; GFX.paintfolk = true; GFX.pixelfolk = false;
+      try { return _dir.apply(this, arguments); } finally { GFX.paintfolk = pf; GFX.pixelfolk = px; }
     };
     const _sd = animSpawnDeath;
     animSpawnDeath = function (src) {
