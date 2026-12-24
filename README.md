@@ -69,13 +69,17 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: the Proctor's full moves
+## New: the Proctor's press stays on his belt
 
-The Catalogue Proctor now fights in a full set of moves of his own, drawn from his own painting the way the Carillon Legionnaire is. He stands utterly still, and walks without a sound. His felted rod is in one hand, and it comes down across your shoulders or sweeps at your head, in turn. A sweep that takes nothing carries him a stride past you. If his blow lands on a glass arm, he strikes his brass press on the rod and holds it out to you, ringing. Hurt hard, he goes down on one knee and gets up again. In the Sunken Court, have Sable read one Proctor his name and he stops dead for a second and a half. When he dies he drops where he stands, and his body stays for you to search. The Options row **Figures: Full moves / As before** turns both figures on and off together.
+The Catalogue Proctor now carries his brass hand-press on his belt. It comes into his hand only after one of his blows lands on a glass arm: he takes it, strikes it on his rod, holds it out to you ringing, and hangs it back. He makes no sound when he is hurt. In co-op both players now see the same blow at the same time: the press, the hit, or the miss that carries him past. The full moves of the Proctor and the Carillon Legionnaire can no longer be switched off.
 
-<img src="screenshots/p214-proctor-moves.jpg" alt="Contact sheet of the Catalogue Proctor's moves from the front, the side and the back" width="100%">
+## Also new: the Proctor's full moves
 
-<img src="screenshots/p214-proctor-fight.gif" alt="A fight with a Catalogue Proctor in the 3D view: his blows, the press on a glass arm, and his death" width="100%">
+The Catalogue Proctor now fights in a full set of moves of his own, drawn from his own painting the way the Carillon Legionnaire is. He stands utterly still, and walks without a sound. His felted rod is in one hand, and it comes down across your shoulders or sweeps at your head, in turn. A sweep that takes nothing carries him a stride past you. If his blow lands on a glass arm, he strikes his brass press on the rod and holds it out to you, ringing. Hurt hard, he goes down on one knee and gets up again. In the Sunken Court, have Sable read one Proctor his name and he stops dead for a second and a half. When he dies he drops where he stands, and his body stays for you to search.
+
+<img src="screenshots/p217-proctor-moves.jpg" alt="Contact sheet of the Catalogue Proctor's moves from the front, the side and the back" width="100%">
+
+<img src="screenshots/p217-proctor-fight.gif" alt="A fight with a Catalogue Proctor in the 3D view: his blows, the press on a glass arm, and his death" width="100%">
 
 ## Also new: one way to fight
 
@@ -178,7 +182,7 @@ A Carillon Legionnaire that nobody has struck does what the books have it do: it
 
 *This is the work of pull request #119 (Phases 75 to 79). The play buttons at the top of this page open the game GitHub publishes from `main`, so they carry all of this from the moment that pull request is merged: **[play in your browser](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/)** · **[play on your phone](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/?touch=1)**.*
 
-**The Legionnaire's full moves (Phase 203, 16 December 2026).** The Carillon Legionnaire now fights in a full set of moves drawn on its own painted figure, from all eight sides: it holds the halberd in both hands low on the haft, gathers its weight into every wind-up, and throws five blows (a wide sweep from the left, an overhead chop in the same arc, a thrust when you are close, a spear lunge from the end of the haft, and a full spin), each carried through and recovered. It flinches away from a blow, staggers, and dies on one knee on its planted halberd before going down; the body stays, and searching it opens a window of what it carried. **Options → Graphics & access → Figures** turns it back to the old look.
+**The Legionnaire's full moves (Phase 203, 16 December 2026).** The Carillon Legionnaire now fights in a full set of moves drawn on its own painted figure, from all eight sides: it holds the halberd in both hands low on the haft, gathers its weight into every wind-up, and throws five blows (a wide sweep from the left, an overhead chop in the same arc, a thrust when you are close, a spear lunge from the end of the haft, and a full spin), each carried through and recovered. It flinches away from a blow, staggers, and dies on one knee on its planted halberd before going down; the body stays, and searching it opens a window of what it carried.
 
 | | |
 |---|---|

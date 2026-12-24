@@ -26,7 +26,7 @@
 
 **The body and its loot.** With the moves on, a Legionnaire's death pictures play over 3.2 s on their own clock (3.6 s from Phase 214: the owner, 22 Dec, "the death should be 3.6") (the game's own fall, which the rules read, still ends at its own time) and the body stays. The game's own loot roll is made as before (same numbers, same order, same place); the item stays with the body instead of lying out. Using the body opens "The fallen Legionnaire" (the game holds while it is open): each item with Take, Take all, Leave. A save made before the search writes the item lying on the ground where it fell, as before; leaving the map lets it go onto the ground too; in co-op the loot falls as before. Nothing is ever lost.
 
-**The switch.** `GFX.moves203`, an art flag (on in every preset, as the painted figures are; `GFX.plain()` turns it off), and Options → Graphics & access → **Figures: Full moves / As before**. Off, the game is as before, the loot falling to the ground included.
+**The switch** (removed in Phase 217, 24 Dec 2026: the moves are never off)**.** `GFX.moves203`, an art flag (on in every preset, as the painted figures are; `GFX.plain()` turns it off), and Options → Graphics & access → **Figures: Full moves / As before**. Off, the game is as before, the loot falling to the ground included.
 
 ## Canon and invention
 
