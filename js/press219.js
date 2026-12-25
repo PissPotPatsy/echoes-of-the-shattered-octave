@@ -11,8 +11,9 @@
 //   - against a glass arm, the arm is locked first and then "at the back of Kaelen's neck" (l.1617 to 1621);
 //   - the eight seconds: at first surprise, the second and third "a kind of straining", at four, five, six the person
 //     "began to look relieved", "at seven he stopped looking like anybody" (Book One ch. 18 l.148 to 150);
-//   - what stops it: a blow on him from anyone (the marble finial, B1/15:132 to 136; Nineteen's carbine-butt, B3/P2:1353), and
-//     a man still strong enough to throw him off (B1/15:194).
+//   - what interrupts one: a blow from anyone (the marble finial as he bent over Kaelen, B1/15:132 to 136; Nineteen's
+//     carbine-butt, too late, B3/P2:1353), and a man on the ground throwing him off (B1/15:194). That a player may tear
+//     loose of the hold itself is the owner's ruling, not the books' ("you can't move, because the fork's got you", B3/P1:1427).
 //
 //  The rule, for a Proctor (any foe drawn as one):
 //   - his rod blows are as they were. When one lands (it takes health from you), he draws the press: his next blow is the
@@ -35,7 +36,7 @@
 'use strict';
 
 const PRESS219 = (() => {
-  const B = { TAKE: 8, NEED: 14, FULL: 3, HALF: 6, K_HALF: 0.5, K_LAST: 0.25, SELF: 3, BUDGET: 12, FREE_STUN: 0.9, EASY: 0.6, NEAR: 0.66, STEP_IN: 2.6 };
+  const B = { TAKE: 8, NEED: 14, FULL: 3, HALF: 6, K_HALF: 0.5, K_LAST: 0.25, SELF: 3, BUDGET: 12, FREE_STUN: 0.9, EASY: 0.6, NEAR: 0.66, STEP_IN: 2.6, GRACE: 2.5 };
   const TX = {
     draw: 'The proctor\'s hand goes to his belt. Brass, two tines, and a little glass between them.',
     take: 'He has the press to the back of your neck. Break free!',
@@ -45,11 +46,12 @@ const PRESS219 = (() => {
     gone: 'The note stops.',
     hint: 'Strike, or pull away, again and again',
     title: 'Nobody.',
-    dead: 'Eight seconds, and it did not hurt. He lifts the press from the back of your neck, and in the little glass between its tines something small and lilac is saying a name, over and over. You listen to it politely. You do not know whose it is.',
+    dead: 'Eight seconds. He lifts the press from the back of your neck, and in the little glass between its tines something small and lilac is saying a name, over and over. You listen to it politely. You do not know whose it is.',
+    deadP: 'Eight seconds. You could not say whose name that was.',
     src: 'The press',
   };
-  const S = { on: true, by: null, t: 0, grip: 0, keys0: '', cur: null, remote: false, self: 0, st: { draws: 0, holds: 0, frees: 0, struck: 0, taken: 0, fails: 0, guestHolds: 0, guestStruggles: 0 } };
-  const G2 = { by: null, t: 0, grip: 0, froze: false, budget: 0 };
+  const S = { on: true, by: null, t: 0, grip: 0, keys0: '', cur: null, remote: false, self: 0, grace: 0, st: { draws: 0, holds: 0, frees: 0, struck: 0, taken: 0, fails: 0, guestHolds: 0, guestStruggles: 0 } };
+  const G2 = { by: null, t: 0, grip: 0, froze: false, budget: 0, grace: 0 };
   const isPro = (e) => !!(e && e.kind === 'enemy' && e.sprite === 'proctor' && e.def && e.def.press && !e.dead);
   const drawn = (e) => !!(e && e.p219d);
   const holding = (e) => !!(e && ((S.by && S.by === e) || (G2.by && G2.by === e) || (e.sprite === 'proctor' && e._p205hold)));
@@ -58,6 +60,7 @@ const PRESS219 = (() => {
   const PS = () => { try { return typeof PARTNER19 === 'object' && PARTNER19 && PARTNER19.S ? PARTNER19.S : null; } catch (e) { return null; } };
   const guestTurn = () => { const ps = PS(); return !!(ps && ps.pp && G.player === ps.pp); };
   const seized = (guest) => { try { return typeof SEIZE205 === 'object' && SEIZE205 && !!(guest ? SEIZE205.G2.by : SEIZE205.S.by); } catch (e) { return false; } };
+  const hostDown = () => { const ps = PS(); return !!(ps && ps.active && ps.hostDown); };
   const say = (t, k, ms) => { try { if (typeof msg === 'function') msg(t, k || '', ms || 2200); } catch (e) { /* no HUD */ } };
   const tellG = (t, k) => { try { const sy = SY(); if (sy && sy.isHost()) sy.tellGuest(t, k); } catch (e) { /* none */ } };
   const need = () => B.NEED * (typeof UPG !== 'undefined' && UPG.difficulty === 'narrative' ? B.EASY : 1);
@@ -65,11 +68,11 @@ const PRESS219 = (() => {
 
   // ---------------------------------------------------------------- the note: seven hundred and forty-one, held and swelling
   let note = null;
-  function sound(on) {
+  function sound(on, from) {
     try {
       if (!on) { if (note) { const n = note, t = n.ctx.currentTime; note = null; n.g.gain.cancelScheduledValues(t); n.g.gain.setTargetAtTime(0.0001, t, 0.04); n.o.forEach((o) => o.stop(t + 0.4)); } return; }
       if (note || typeof Audio_ === 'undefined' || !Audio_.ctx || Audio_.muted) return;
-      const ctx = Audio_.ctx, t = ctx.currentTime, g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.05); g.gain.linearRampToValueAtTime(0.14, t + B.TAKE);
+      const ctx = Audio_.ctx, t = ctx.currentTime, g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); const u = Math.max(0, Math.min(B.TAKE - 0.2, from || 0)); g.gain.exponentialRampToValueAtTime(0.05 + 0.09 * u / B.TAKE, t + 0.05); g.gain.linearRampToValueAtTime(0.14, t + B.TAKE - u);
       const o = [[741, 1], [741 * 2.003, 0.18], [741 * 0.5, 0.12]].map(([f, v]) => { const q = ctx.createOscillator(), a = ctx.createGain(); q.type = 'sine'; q.frequency.value = f; a.gain.value = v; q.connect(a).connect(g); q.start(t); q.stop(t + B.TAKE + 1); return q; });
       g.connect(Audio_.sfxBus || Audio_.master); note = { ctx, g, o };
     } catch (e) { note = null; }
@@ -97,7 +100,7 @@ const PRESS219 = (() => {
 
   // ---------------------------------------------------------------- the hold, and the ways out of it
   function release(why, R) {
-    const guest = R === G2, e = R.by; R.by = null; R.t = 0; R.grip = 0;
+    const guest = R === G2, e = R.by; R.by = null; R.t = 0; R.grip = 0; R.grace = B.GRACE;   // (the review: torn loose, you have a moment before another may take you)
     if (guest) { if (G2.froze) { G2.froze = false; try { const sy = SY(); if (sy) sy.setGuestFrozen(false); } catch (err) { /* none */ } } } else { sound(false); show(null); S.keys0 = ''; S.self = 0; }
     if (!e || e.remote) return;
     e.p219d = false; e.s200 = null; e.cool = Math.max(e.cool || 0, 1.2);
@@ -106,7 +109,7 @@ const PRESS219 = (() => {
   }
   function taken(guest) {
     S.st.taken++; const e = guest ? G2.by : S.by; release('taken', guest ? G2 : S); if (e) e.p219name = true;
-    if (guest) { const ps = PS(); if (ps && ps.pp) ps.pp.hp = 0; tellG(TX.dead.split('. ')[0] + '.', 'bad'); return; }   // (js/partner19.js puts the partner down on his next step, below)
+    if (guest) { try { PARTNER19.fell(TX.src); } catch (err) { /* no partner */ } tellG(TX.deadP, 'bad'); return; }
     G.player.hp = 0; die('press219');
   }
   function reset() { if (S.by) release('gone', S); if (G2.by) release('gone', G2); S.by = null; S.remote = false; S.cur = null; sound(false); show(null); }
@@ -141,6 +144,8 @@ const PRESS219 = (() => {
     const dx = x - e.x, dy = y - e.y, d = Math.hypot(dx, dy); if (d <= B.NEAR) return;
     const k = Math.min(d - B.NEAR, B.STEP_IN * dt) / d, nx = e.x + dx * k, ny = e.y + dy * k; try { if (!solidAt(nx, ny, e)) { e.x = nx; e.y = ny; } } catch (err) { /* he stays */ }
   }
+  // not in play: the note and the name wait (a pause, a panel, a card); on the title or dead, he has let go
+  function away() { sound(false); show(null); if (S.by && (G.state === 'title' || G.state === 'dead' || G.dead)) release('gone', S); if (G2.by && (G.state === 'title' || G.state === 'dead')) release('gone', G2); }
   const reachOf = (e) => ((e.def && e.def.reach) || 1.1) + 0.6;
 
   function wire() {
@@ -168,8 +173,8 @@ const PRESS219 = (() => {
       if (e.p219d) {
         const ps = PS(), parry = guest ? !!(ps && ps.blockT > 0) : typeof UPG !== 'undefined' && UPG.blocking && UPG.parryWindow > 0;
         if (parry) { e.p219d = false; S.st.fails++; e.p219miss = true; return _dp.apply(this, arguments); }    // turned aside, as any blow is
-        if (!R.by && !seized(guest) && !G.dead) { take(e, guest); return undefined; }
-        return _dp.apply(this, arguments);                                                 // someone else has you already: the rod again
+        if (!R.by && !(R.grace > 0) && !seized(guest) && !G.dead && !(guest ? false : hostDown())) { take(e, guest); return undefined; }
+        return _dp.apply(this, arguments);                                                 // someone else has you already, or you have only just torn loose: the rod again
       }
       const p = G.player, hp0 = p.hp, r = _dp.apply(this, arguments);
       if (p.hp < hp0 && p.hp > 0 && !G.dead) { e.p219d = true; S.st.draws++; if (!guest && !S.told) { S.told = true; say(TX.draw, 'warn', 3600); } }
@@ -177,6 +182,7 @@ const PRESS219 = (() => {
     };
     // held: no swing, no Song, no step; a swing or a Song is a struggle
     const _at = attack; attack = function () { if (S.by) { struggle(); return undefined; } return _at.apply(this, arguments); };
+    if (typeof interact === 'function') { const _in = interact; interact = function () { if (S.by) { struggle(); return undefined; } return _in.apply(this, arguments); }; }   // (the review: no door opened, nobody spoken to, while he has you)
     if (typeof castSong === 'function') { const _cs = castSong; castSong = function () { if (S.by) { struggle(); return undefined; } return _cs.apply(this, arguments); }; }
     const _pm = playerMove; playerMove = function (o, dx, dy) { if (S.by && typeof Engine !== 'undefined' && o === Engine.cam) return _pm.call(this, o, 0, 0); return _pm.apply(this, arguments); };
     const _up = update;
@@ -184,12 +190,15 @@ const PRESS219 = (() => {
       const r = _up.apply(this, arguments);
       try {
         if (S.remote) { const sy = SY(); if (!(sy && sy.isGuest())) { S.remote = false; release('gone', S); } }
-        if (!(dt > 0) || G.state !== 'play') { if (S.by && G.state === 'dead') release('gone', S); return r; }
+        if (G.state !== 'play') { away(); return r; }
+        if (!(dt > 0)) return r;
+        if (S.grace > 0) S.grace -= dt; if (G2.grace > 0) G2.grace -= dt;
+        if (S.by && !note) sound(true, S.t);                                             // (back from a pause)
         if (S.by) {
           if (S.remote) { S.t = Math.min(B.TAKE, S.t + dt); show(S.t); pull(dt); return r; }
           const e = S.by, f = e.hpMax > 0 ? e.hp / e.hpMax : 1;
           if (S.f == null || S.f0 !== e) { S.f = f; S.f0 = e; }
-          if (!isPro(e) || !G.ents.includes(e) || G.dead) release(e.dead ? 'struck' : 'gone', S);
+          if (!isPro(e) || !G.ents.includes(e) || G.dead || hostDown()) release(e.dead ? 'struck' : 'gone', S);
           else if (f < S.f - 1e-4 || e.stun > 0) release('struck', S);                     // hurt, or put down: his hand comes away
           else if (Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) > reachOf(e)) release('gone', S);
           else { closeIn(e, Engine.cam.x, Engine.cam.y, dt); pull(dt); if (S.by) { S.t += dt; show(S.t); if (S.t >= B.TAKE) taken(false); } }
@@ -197,7 +206,7 @@ const PRESS219 = (() => {
         if (!S.by) { S.f = null; S.f0 = null; }
         if (G2.by) {
           const e = G2.by, ps = PS(), f = e.hpMax > 0 ? e.hp / e.hpMax : 1; if (G2.f == null || G2.f0 !== e) { G2.f = f; G2.f0 = e; }
-          if (!isPro(e) || !G.ents.includes(e) || !ps || !ps.active || ps.down) release(e.dead ? 'struck' : 'gone', G2);
+          if (!isPro(e) || !G.ents.includes(e) || !ps || !ps.active || ps.down || ps.paused) release(e.dead ? 'struck' : 'gone', G2);
           else if (f < G2.f - 1e-4 || e.stun > 0) release('struck', G2);
           else if (Math.hypot(ps.x - e.x, ps.y - e.y) > reachOf(e)) release('gone', G2);
           else {

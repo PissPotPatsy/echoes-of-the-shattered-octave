@@ -110,6 +110,20 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.deepEqual(r, { ctx: true, on: true, off: true });
     });
 
+    await step('(the review) a pause or a panel stops the note, the name and the count, and they go on after it; the title, or death, ends the hold', async () => {
+      const r = await Q(() => { Audio_.init(); const out = {}; __stage(); const e = __held(); __run(40); const t0 = PRESS219.S.t; G.state = 'panel'; for (let i = 0; i < 300; i++) update(1 / 30); out.paused = { by: PRESS219.S.by === e, same: Math.abs(PRESS219.S.t - t0) < 0.05, name: __txt(), note: PRESS219.sounding }; G.state = 'play'; __run(2); out.back = { name: !!__txt(), note: PRESS219.sounding }; G.state = 'title'; update(1 / 30); out.title = { by: !!PRESS219.S.by, name: __txt(), note: PRESS219.sounding }; G.state = 'play'; __stage(); __held(); die('unwrite'); update(1 / 30); out.dead = { by: !!PRESS219.S.by, name: __txt(), note: PRESS219.sounding, title: document.querySelector('#death-title').textContent }; document.querySelector('#btn-wake').click(); return out; });
+      assert.deepEqual(r.paused, { by: true, same: true, name: null, note: false }); assert.deepEqual(r.back, { name: true, note: true }); assert.deepEqual(r.title, { by: false, name: null, note: false }); assert.deepEqual(r.dead, { by: false, name: null, note: false, title: 'Too still.' });
+    });
+
+    await step('(the review) held, you open no door and speak to nobody: that too is a struggle; and torn loose, you have a moment before another may take you', async () => {
+      const r = await Q(() => { __stage(); const e = __held(); const g0 = PRESS219.S.grip; interact(); const out = { struggle: PRESS219.S.grip < g0, play: G.state === 'play' }; while (PRESS219.S.by) attack('slash right'); e.hidden = true; const q = __pro(); q.p219d = true; q.cool = 0; let at = -1, hp = G.player.hp; for (let i = 0; i < 70 && at < 0; i++) { q.p219d = true; q.cool = Math.min(q.cool, 0.05); update(1 / 30); if (PRESS219.S.by) at = i; } out.at = at; out.rod = G.player.hp < hp; for (let i = 0; i < 200 && at < 0; i++) { q.p219d = true; update(1 / 30); if (PRESS219.S.by) at = 70 + i; } out.later = at; return out; });
+      assert.ok(r.struggle && r.play && r.at === -1 && r.rod && r.later > 70, JSON.stringify(r));
+    });
+
+    await step('(the review) a whole hold, from the reach to the eighth second, draws not one random number of its own', async () => {
+      const r = await Q(() => { __stage(); const e = __held(); let n = 0; const _r = Math.random; const src = []; Math.random = function () { const s = new Error().stack; if (/press219\.js/.test(s.split('\n')[2] || '')) n++; return _r.call(Math); }; __run(200); Math.random = _r; return n; }); assert.equal(r, 0);
+    });
+
     await step('no page errors, and no Options row: it is how he fights', async () => {
       const r = await Q(() => { renderAccessibilityMenu(); const t = document.querySelector('#modal-panel').textContent; closeModal(); return /press/i.test(t.match(/Proctor[^.]*/i) || ''); });
       assert.equal(r, false); assert.deepStrictEqual(errors, []);

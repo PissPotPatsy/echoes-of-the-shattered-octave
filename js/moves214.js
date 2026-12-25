@@ -26,11 +26,11 @@
 //  Every pose and timing below is [PROPOSED] (the books give the moments, not the frames); the owner, 22 Dec: "the poses
 //  work for now", to be revamped before the game is done. Ruled 22 Dec: the death 3.6 s ("the death should be 3.6"); the
 //  blow order and the glass-arm press left by the owner to Claude, who decided (Rulings of 22 Dec): the shoulder blow and the head-height
-//  swing in turn, the shoulder first; the press only after a blow that lands on a glass arm.
+//  swing in turn, the shoulder first. Since Phase 219 (the owner, 24 Dec 19:48) any blow that lands draws the press.
 //  THE PRESS ON HIS BELT (Phase 217; the owner, 24 Dec 2026: "the proctors press should be on his belt until a blow
 //  lands"; Book One's 419 proctor "went for his belt", l.112). The painting has it in his left hand: it is lifted off,
 //  hung at a belt painted on his robe [a plain dark leather belt, approved 24 Dec; PROPOSED: the tines down], and comes into his hand only
-//  in the blow with the press, after which he hangs it back [PROPOSED]. The game's own picture of a proctor
+//  when a blow lands; tried for the neck and failed, it goes back [PROPOSED] (js/press219.js). The game's own picture of a proctor
 //  (Engine.sprites.proctor, which the proctors standing about as people are drawn from) shows it at the belt too.
 //
 //  Rules kept: presentation only (nothing here touches health, blow timing, positions, loot rolls or saves); no
@@ -381,6 +381,7 @@ const MOVES214 = (() => {
       const did = e._p214did; e._p214did = null;
       if (did === 'hold') v = 'Neck'; else if (did === 'neck') v = 'NeckMiss';
       else if (did === 'press' && !/^Press/.test(FORCE.v || '')) v = v === 'Sweep' ? 'PressW' : 'PressS';
+      else if (did === 'hit' && v === 'Neck') v = 'DrawS';   // (someone else has them already: his rod again, the press kept)
       else if (did === 'hit' && has && !FORCE.v && (v === 'Sweep' || v === 'Shoulder')) v = v === 'Sweep' ? 'DrawW' : 'DrawS';
       else if (did === 'miss' && v === 'Sweep' && !FORCE.v) v = 'Carry';
       M.var = v; M.next = null; M.blows++; M.dur = DUR[v]; M.strikeT = e.stun > 0 && did == null ? 0 : M.dur; M.mv = 'strike' + v; M.t = 0;   // (a wind-up broken before it fell: no blow to show after the stagger)

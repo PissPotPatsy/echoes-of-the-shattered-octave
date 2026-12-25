@@ -77,7 +77,7 @@ The Catalogue Proctor now fights as he does in the books. His rod breaks you, an
 
 ## Also new: the Proctor's press stays on his belt
 
-The Catalogue Proctor now carries his brass hand-press on his belt. It comes into his hand only after one of his blows lands on a glass arm: he takes it, strikes it on his rod, holds it up beside his hood, ringing, and hangs it back. He makes no sound when he is hurt. In co-op both players now see the same blow: the press, the hit, or the miss that carries him past. The full moves of the Proctor and the Carillon Legionnaire can no longer be switched off, and neither can the townsfolk's movement: the "Moving paintings" option is gone.
+The Catalogue Proctor carries his brass hand-press on his belt until one of his blows lands. On a glass arm he strikes it on his rod first, and the arm locks. He makes no sound when he is hurt. In co-op both players see the same blow: the press, the hit, or the miss that carries him past. The full moves of the Proctor and the Carillon Legionnaire can no longer be switched off, and neither can the townsfolk's movement: the "Moving paintings" option is gone.
 
 ## Also new: the Proctor's full moves
 

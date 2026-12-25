@@ -17,11 +17,15 @@ Every line below was read before anything was built (his standing rule).
 | Against Kaelen: the glass arm first, then "At the back of Kaelen's neck" | l.1617 to 1621 |
 | The eight seconds: surprise; "a kind of straining"; at four, five, six he "began to look *relieved*"; "At seven he stopped looking like anybody" | Book One ch. 18 l.148 to 150 |
 | "you can't move, because the fork's got you, and you can't speak", and "it doesn't hurt" | Book Three, Part One l.1425 to 1427 |
-| What stops him: Lyra's marble finial, Nineteen's carbine-butt, Kaelen throwing him off | ch. 15 l.132 to 136; Part Two l.1353; ch. 15 l.194 |
+| What interrupts one: Lyra's marble finial as he bent over Kaelen; Nineteen's carbine-butt (too late); Kaelen throwing off a man who had lost his press | ch. 15 l.132 to 136; Part Two l.1353 to 1357; ch. 15 l.176, l.194 |
+| His own surrendered name stops him dead, for perhaps a second and a half | ch. 15 l.184 to 188 (in the game since Phase 214) |
+| Lyra's whistle, a hair flat, breaks the lock on the arm | Part Two l.1623 to 1637 (after the game's time; not used) |
 
-Two things the books give differently, and what was done:
+What the books give differently, and what was done:
 - **Its size.** "about the size of a hand" (Book One ch. 15 l.116), "long as a forearm" (Book Three, Part Two l.1313). The painting's stands.
-- **When it is drawn.** In Book Three they come with it already in hand. The owner's ruling of 18:03 stands for the game: "on his belt until a blow lands".
+- **Tearing loose.** In the books nobody breaks the hold itself: "you can't move". The owner's ruling lets a player struggle.
+- **What is left.** In the books the pressed go on breathing, as Hollows, and Book Three finds a way back for some. Here it is death, as ruled.
+- **When it is drawn.** In Book Three they come with it already in hand, as one does in Book One (ch. 15 l.168). The owner's ruling of 18:03 stands for the game: "on his belt until a blow lands".
 
 ## How he fights now
 
@@ -29,7 +33,7 @@ Two things the books give differently, and what was done:
 2. **A blow lands,** on anyone: he draws the press. Against a glass arm he strikes it first, and the arm locks.
 3. **His next blow is the press at your neck,** with the same wind-up as any other: rod up, press low. Slip it, parry it or walk out of it, and it goes back on his belt.
 4. **If it lands,** it does no harm of its own. He closes on you and holds you. You cannot walk, swing or sing. The note sounds, 741, held and swelling. Your name stands on the screen and goes letter by letter, from the first second to the seventh.
-5. **Break free:** every swing or new step is a struggle, and Strength counts. Holding a direction, or the phone's stick, struggles by itself about three times a second. A struggle counts in full for three seconds, half until six, a quarter after that: you begin not to mind.
+5. **Break free:** every swing, Song, use or new step is a struggle, and Strength counts. Holding a direction, or the phone's stick, struggles by itself about three times a second. A struggle counts in full for three seconds, half until six, a quarter after that: you begin not to mind.
 6. **Or be saved:** anything that hurts him, stuns him or parts you breaks the hold: a partner's blow, a companion's.
 7. **At eight seconds you are nobody.** The death screen has its own words. In co-op you go down, as from any blow.
 
@@ -52,15 +56,29 @@ New moves in `js/moves214.js`: the blow and the draw (two), standing and walking
 - **The words** (`PRESS219.TX`), the death screen's among them.
 - **The name on the screen losing its letters,** and the lilac at the edges of the view.
 - **The guard, the reach and the hold** as posed.
+- **The rules round the hold:** a press that fails goes back on his belt; a companion's blow, a stun or distance breaks the hold; torn loose, 2.5 s before another may take you; in co-op the eight seconds put you down, as any blow does, where he approved "dead".
 
 ## Seen on the way, for later
 
 When a Proctor dies the game still says "The bell goes still", the Legionnaire's line. He is no bell. Not changed here.
 
+## The review (24 Dec) and what was fixed
+
+Two reviewers, one for the code and one for the lore and the documents.
+- **The partner might not go down at eight seconds** if the Proctor had turned to the host meanwhile. Now it is done there and then.
+- **A guest who dropped out while held** was counted out and came back with no health. He now lets go.
+- **The name, the lilac and the note stayed on** over a pause, a panel and the title screen. They now wait, and go on after it; the title or death ends the hold.
+- **A host put down by another foe** was still held. He now lets go.
+- **A door could be opened while held.** Now that is a struggle, like a swing.
+- **No moment's grace** after tearing loose, with a second Proctor near. 2.5 s now.
+- **A second Proctor's rod blow** was drawn as the press on the host's page. Fixed.
+- **The death text said it did not hurt,** which Book Three keeps for Tessa Wray to tell ("the thing nobody tells you"). Cut.
+- **Left:** a host put down by the press, and not lifted in time, reads the game's older death words.
+
 ## The checks
 
-- `test/press219.test.js`, new (13 checks): the draw, the hold, the letters, eight seconds to the tenth, four ways of struggling, the fading, what breaks the hold, the slip and the parry, the glass arm, one hold at a time, the moves drawn, no random numbers, the note.
-- `test/coopproctor217.test.js` (16, was 9): the hold on both screens, the guest's name, no step, the partner down at eight seconds, the guest tearing loose.
+- `test/press219.test.js`, new (16 checks): the draw, the hold, the letters, eight seconds (to within 0.15 s), four ways of struggling, the fading, what breaks the hold, the slip and the parry, the glass arm, one hold at a time, the moves drawn, no random numbers, the note.
+- `test/coopproctor217.test.js` (17, was 9): the hold on both screens, the guest's name, no step, the partner down at eight seconds, the guest tearing loose.
 - SUITES_HERE
 
 ## Skills used
