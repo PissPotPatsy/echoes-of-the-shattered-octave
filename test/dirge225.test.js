@@ -52,6 +52,29 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       window.__acts = (s, e) => { const L = []; for (let i = 0; i < Math.round(s * 60); i++) { update(1 / 60); const k = __k(e); if (L.length && L[L.length - 1][0] === k) L[L.length - 1][1]++; else L.push([k, 1]); } return L.map(([k, n]) => [k, +(n / 60).toFixed(2)]); };
       window.__swing = (w) => { if (w) __hold(w); __R = 0; G.attack.t = 0; attack('chop down'); };
       window.__sing = (id) => { G.song.t = 0; G.attack.t = 0; castSong(id); };
+      // ---- the bench: a fight fought by a stand-in for a player, a sword in his hand, who turns no faster than a thumb does (4 radians a second)
+      //   careless  walks up to it, and swings until it is down
+      //   careful   the same, but steps back from a blow he sees coming; murmurs into the gap; stands while the note goes out, and steps in under a fork that is nearly up
+      //   idle      does nothing for half a minute
+      // gives [seconds, 1 if it is down, health lost, voice lost]
+      window.__bout = (type, kind, n) => {
+        const R0 = Math.random; let sd = 7919 * n + 13; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 5; i++) rnd();
+        const own = typeof FIGHTS225 !== 'undefined' && FIGHTS225.of({ def: ENEMIES[type] }), F = __field(); __stage(F); const e = __foe(type, 4 + rnd() * 2, rnd() * 2 - 1, { hp: ENEMIES[type].hp }), c = Engine.cam, p = G.player; let lost = 0, voice = 0, t = 0; Math.random = rnd;
+        for (; t < 60 * (kind === 'idle' ? 30 : 120) && !e.dead; t++) {
+          G.keys = {}; p.hp = p.hpMax = 4000; p.voice = 50; G.noise = 0; const d = __d(e), a = Math.atan2(e.y - c.y, e.x - c.x), da = normAng(a - c.dir), s = own ? FIGHTS225.show(e) : null, k = s && s.mv;
+          if (kind !== 'idle') {
+            c.dir += clamp(da, -0.067, 0.067); let go = d > 1.15 && Math.abs(da) < 0.6 ? 'w' : null, hit = d < 1.6 && Math.abs(da) < 0.45;
+            if (kind === 'careful') {
+              if (e.s200 === 'wind') { go = 's'; hit = false; } if (k === 'gap' && e.m225.t > 0.35 && G.song.t <= 0 && G.attack.t <= 0) castSong('murmur');
+              if (k === 'drive' || (k === 'lift' && s.u > 0.72)) { hit = false; go = d > 0.76 ? 'w' : null; } if (k === 'ring') go = null;
+            }
+            if (go) G.keys = { [go]: true }; if (hit && G.attack.t <= 0) attack('slash right');
+          }
+          update(1 / 60); G.state = 'play'; if (p.hp < p.hpMax) lost += p.hpMax - p.hp; if (p.voice < 50) voice += 50 - p.voice; for (const q of G.ents) if (q.kind === 'enemy' && q !== e) q.dead = q.hidden = true;   // (nothing the noise has called)
+        }
+        G.keys = {}; Math.random = R0; return [Math.round(t / 60), e.dead ? 1 : 0, Math.round(lost), Math.round(voice)];
+      };
+      window.__table = (type, seeds) => { const o = {}; for (const k of ['careless', 'careful', 'idle']) { const L = []; for (let n = 1; n <= seeds; n++) L.push(__bout(type, k, n)); const m = (i) => +(L.reduce((a, q) => a + q[i], 0) / L.length).toFixed(1); o[k] = { s: m(0), down: m(1), hp: m(2), voice: m(3), each: L.map((q) => q[2]).join() }; } return o; };
       window.__walls = (cells, fn) => { const m = G.maps.clearing, was = cells.map(([x, y]) => [x, y, m.get(x, y)]); for (const [x, y] of cells) m.set(x, y, WALL('t_stone')); try { return fn(); } finally { for (const [x, y, c] of was) m.set(x, y, c); } };
     });
     const said = (r, re) => r.said.some((t) => re.test(t));

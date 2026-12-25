@@ -223,6 +223,9 @@ const DIRGE225 = (() => {
     const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.state === 'play' && G.map && G.player) tick(dt); } catch (e) { warnOnce('tick', e); } return r; };
     const _at = attack; attack = function () { return doubled(false, () => _at.apply(this, arguments)); };
     const _ph = typeof partyHit === 'function' ? partyHit : null; if (_ph) partyHit = function () { return doubled(false, () => _ph.apply(this, arguments)); };
+    // co-op: the guest's own swing at one that is open; and whose name it is
+    if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const _in = PARTNER19.input; PARTNER19.input = function (cmd) { return cmd && cmd.t === 'attack' ? doubled(true, () => _in.apply(this, arguments)) : _in.apply(this, arguments); }; }
+    const sy = SY(); if (sy && sy.extend) sy.extend('s225b', { host: () => { for (const e of G.ents) if (alive(e) && e.state === 'chase' && e.m225 && e.m225.k === 'naming') return e.m225.who === 'guest' ? 2 : 1; return 0; }, guest: (v) => { far = v === 1 || v === 2 ? v : 0; } });
     const _dh = drawHUD; drawHUD = function () { const r = _dh.apply(this, arguments); try { draw(); } catch (e) { warnOnce('draw', e); } return r; };
     const _lm = loadMap; loadMap = function () { reset(); return _lm.apply(this, arguments); };
     const _rg = restoreGame; restoreGame = function () { reset(); return _rg.apply(this, arguments); };
