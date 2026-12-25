@@ -115,11 +115,19 @@ The host decides and the guest sees it. Either player's eyes stop a brother, and
   | She offers to teach you the signs (`js/data.js` l.1173) | "I learned it when I stopped hearing." | "I was born deaf. I had it before I had my letters." |
   | You answer the Deacon (`js/wilds.js` l.159) | A WOMAN WHO STOPPED HEARING. | A WOMAN WHO HAS NEVER HEARD A SOUND. (Or: A WOMAN WHO WAS BORN QUIET.) |
 
-- **The Wearer's new painting** has been shown to him and is not in the game. It took the last 16 SpriteCook credits.
+- **The Wearer's new painting** has been shown to him and is not in the game. It took the last 16 SpriteCook credits. It is kept in `tools/art/wearer/`. His waistcoat and rolled sleeves are invented.
 - **The vigil at the Grey Wethers** (Phase 86) is met before the Greening. Phase 13's note would have no Tongueless named that early. The vigil stays, as he ruled on 14 November: by our reading the note is about who rings the bell past the Hedge, and nobody comes back to the Reach after the Greening.
 
 ## Checked
 
-CHECKED_HERE
+- Four new suites: `test/quiet224` (41), `test/coopquiet224` (23, two pages playing together), `test/aegiscloak224` (9), `test/words224` (9).
+- 80 other suites were run, not the whole set. Four are red, and the same four are red on `main`: `arms12` (two spear checks), `opt12dec` (one), `visual` (one), `look10` (one). Three more were red once and then green: `sounds138`, `deepwoods190`, `coopproctor217`.
+- Two reviewers read it, one the code and one the books and the words. What they found was put right. The chief faults were these:
+  - A brother came at your face, against the approved list.
+  - A guest never limped, though the game said so.
+  - Neither kind could find a way round a wall.
+  - A partner whose line had dropped still held the brothers still with his eyes.
+  - Rings on the ground still showed the silent men's steps.
+- Cost: 0.1 to 0.2 ms a step at the most, for four brothers and the Deacon.
 
 Skills used: `octave-foe-fight`, `octave-phase-cycle`, `superpowers:dispatching-parallel-agents`, `mattpocock-skills:codebase-design`, `mattpocock-skills:tdd`, `mattpocock-skills:code-review`, `agentic-council:artisan-motion-design`, `agentic-council:skeptic-edge-case-enumeration`, `spritecook:spritecook-generate-sprites`, `spritecook:spritecook-workflow-essentials`, `superpowers:verification-before-completion`.
