@@ -170,6 +170,11 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.ok(r.marine.said.some((s) => /lets go of the line/.test(s)) && r.marine.cls === 'voice' && !r.marine.kept.length); assert.ok(r.outrider.said.some((s) => /sits down in the road/.test(s))); assert.ok(r.hushwarden.said.some((s) => /comes down on its side in the moss/.test(s)));
       assert.ok(r.bosun.said.some((s) => /count unfinished/.test(s)) && r.bosun.kept.includes('Bosun Teller'), JSON.stringify(r.bosun)); assert.ok(r.captain.said.some((s) => /lantern goes out/.test(s)) && r.captain.kept.includes('Hal Brennick'), JSON.stringify(r.captain));
     });
+    await step('(review) Mallow is not "destroyed", he is a man; and a mod\'s copy of one of them fights as he does under its own name', async () => {
+      const r = await Q(() => { const o = {}; let e = __put('pressman', 2); killEnemy(e, false); o.mallow = __said.slice(); if (G.state !== 'play') { try { closeModal(); } catch (x) { /* none */ } G.state = 'play'; }
+        ENEMIES['mod:t:cap'] = Object.assign({}, ENEMIES.captain, { name: 'Ser Test', modded: true, wildsBoss: false }); try { e = __put('mod:t:cap', 1.4); o.open = __until(() => __k() === 'open', 6); const n = G.ledger.length; killEnemy(e, false); o.kept = G.ledger.slice(n).map((l) => l.name); } finally { delete ENEMIES['mod:t:cap']; } return o; });
+      assert.ok(!r.mallow.some((t) => /destroyed/.test(t)), JSON.stringify(r.mallow)); assert.ok(r.open > 1, JSON.stringify(r)); assert.ok(!r.kept.includes('Hal Brennick'), JSON.stringify(r));
+    });
     await step('looked at close, nobody murmurs in a bell they do not have', async () => {
       const r = await Q(() => { const o = {}; for (const t of ['marine', 'outrider', 'hushwarden']) { const e = __put(t, 1), _p = Engine.pick; e.state = 'idle'; Engine.pick = () => e; try { interact(); } finally { Engine.pick = _p; } o[t] = [__said.slice(), e.def.desc]; } return o; });
       for (const t in r) assert.ok(r[t][0].includes(r[t][1]) && !r[t][0].some((s) => /murmuring/.test(s)), JSON.stringify(r[t]));

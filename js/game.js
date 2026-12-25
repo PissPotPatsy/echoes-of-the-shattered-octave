@@ -175,7 +175,7 @@ function hydrate(e) {
   if (e._h) return e; e._h = true;
   if (e.kind === 'enemy') {
     const d = ENEMIES[e.type]; e.def = d; e.hp = d.hp; e.hpMax = d.hp; e.sprite = d.sprite; e.scale = d.scale || 1; e.yOff = d.yOff || 0; e.state = e.passive ? 'passive' : 'idle'; e.solid = true; e.radius = 0.35;
-    e.homeX = e.x; e.homeY = e.y; e.cool = 0; e.stun = 0; e.fifthN = 0; e.wanderT = 0; e.name = e.name || (d.core ? NAMES_POOL[rndi(0, NAMES_POOL.length - 1)] : null); e.alertT = 0; if (Number.isFinite(e.facing)) e.gaze = e.facing;
+    e.homeX = e.x; e.homeY = e.y; e.cool = 0; e.stun = 0; e.fifthN = 0; e.wanderT = 0; e.name = e.name || (!d.modded && d.office && OFFICE_DOWN[d.office].known) || (d.core ? NAMES_POOL[rndi(0, NAMES_POOL.length - 1)] : null); e.alertT = 0; if (Number.isFinite(e.facing)) e.gaze = e.facing;
   }
   if (e.kind === 'npc') { e.homeX = e.x; e.homeY = e.y; e.wanderT = rnd(0, 3); e.dir = rnd(0, 6.28); }
   return e;
@@ -638,12 +638,19 @@ function damagePlayer(dmg, src) {
 // no sound (ch. 21 l.5568). So nothing speaks a name for him and none goes in the ledger, unless it was read to him first
 // (Sable in the Sunken Court; the Song "Read the Name"): then it is known, and is kept.
 // (Phase 221, the owner, 25 Dec 2026 01:57: "approve all") So are the Office's other men: none of them has a bell in him. Each
-// has his own line (ENEMIES[..].down); Bosun Teller and Captain Brennick have theirs already (js/coda.js, js/wilds.js) and are
+// has his own line (OFFICE_DOWN); Bosun Teller and Captain Brennick have theirs already (js/coda.js, js/wilds.js) and are
 // known by name, so the name is kept.
+const OFFICE_DOWN = {
+  marine: { line: 'He lets go of the line and goes down without a word. They train them for that too.' },
+  outrider: { line: 'He sits down in the road with the bow still strung across his knees.' },
+  hushwarden: { line: 'The felted bell comes down on its side in the moss. It makes no sound, and neither does he.' },
+  bosun: { known: 'Bosun Teller' }, captain: { known: 'Hal Brennick' }, pressman: { known: 'Pressman Mallow' },
+};
 function officeDown(e) {
-  const known = e.def.known || (e.nameRead && e.name);
+  const o = OFFICE_DOWN[e.def.office] || {}, known = (!e.def.modded && o.known) || (e.nameRead && e.name);   // (a mod's man is not Teller or Brennick)
   if (known) { G.ledger.push({ name: known, where: G.map.name, day: G.day }); return; }
-  if (e.def.down) { msg(e.def.down, 'voice', 7000); return; }
+  if (o.line) { msg(o.line, 'voice', 7000); return; }
+  if (o.known) return;
   msg('The proctor goes down without a sound. He was trained not to make one. No name comes: he gave it up to the Office when he took the coat.', 'voice', 7000);   // 'voice', as the bell's line was: that is what a co-op guest is sent (js/sync19.js)
 }
 function killEnemy(e, byGlass) {
