@@ -308,6 +308,8 @@ const PAINTFOLK = (() => {
     // a robed figure going down on its knees, the robe gathering on the ground where the picture is cut at the ground line
     const dz = -min(...low) - (P.sink || 0) * K;
     for (const k in T) T[k].c = [T[k].c[0], T[k].c[1], T[k].c[2] + dz];
+    // (Phase 225) a figure that is not built as a man is (the Dirge's cloth, faces and threads; a statue that comes down in pieces: js/figs225b.js) sets bones of its own here
+    if (rig.bones) rig.bones(T, P, { J: cur.J, wp: cur.wp, J0, K, add, sub, mv, mm, rz, rx, fromTo, nrm });
     return T;
   }
 
@@ -329,6 +331,7 @@ const PAINTFOLK = (() => {
     }
     return shade(data[iy * W + ix], 0.78);
   }
+  const grain = (x, y) => { let h = Math.imul(x >> 1, 73856093) ^ Math.imul((y + (x >> 1) * 5) >> 4, 19349663); h = Math.imul(h ^ (h >>> 13), 0x5bd1e995); return ((h ^ (h >>> 15)) >>> 0) / 4294967296; };
   function render(id, anim, phase, yaw) {
     const M = model(id); if (!M) return null;
     const T = transforms(M, anim, phase), W = M.W, H = M.H, own = M.owner, thick = M.thick, data = M.data, cxk = M.rig.cx * K;
@@ -337,7 +340,12 @@ const PAINTFOLK = (() => {
     let bx0 = SW, bx1 = -1, by0 = SHH;
     for (const P of M.parts) {
       const t = T[P.bone]; if (!t) continue;
+<<<<<<< HEAD
       const R = P.o.eye ? rz(-yaw) : t.R, cap = P.cap, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1] - (P.o.y || 0) * K, j0z = t.j0[2], c = t.c;   // (Phase 221) o.y: a part painted flat with the rest that lies so far before him (or, below nought, behind: the press on Mallow's back)
+=======
+      const fray = t.fray || 0;   // (Phase 225) a bone may come apart: that share of its cloth is gone, in threads, always the same ones
+      const R = t.R, cap = P.cap, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1] - (P.o.y || 0) * K, j0z = t.j0[2], c = t.c;   // (Phase 221) o.y: a part painted flat with the rest that lies so far before him (or, below nought, behind: the press on Mallow's back)
+>>>>>>> p225-figb
       // rest-space ray for picture pixel (u, v): origin = base + u * a + v * b, direction D (R transposed times the view)
       const Dx = R[0] * ed[0] + R[3] * ed[1], Dy = R[1] * ed[0] + R[4] * ed[1], Dz = R[2] * ed[0] + R[5] * ed[1];
       const ax = R[0] * erx + R[3] * ery, ay = R[1] * erx + R[4] * ery, az = R[2] * erx + R[5] * ery, bxx = R[6], bxy = R[7], bxz = R[8];
@@ -366,6 +374,7 @@ const PAINTFOLK = (() => {
           if (flat) { ix = Math.floor(ox + tt * Dx + cxk); if (ix < fL || ix > fR) continue; iy = fiy; i = fbase + ix; }
           else { ix = Math.floor(ox + tt * Dx + cxk); iy = Math.floor(H - (oz + tt * Dz)); if (ix < 0 || iy < 0 || ix >= W || iy >= H) continue; i = iy * W + ix; }
           if (own[i] !== pid) continue;
+          if (fray && grain(ix, iy) < fray) continue;
           const y = oy + tt * Dy, th = thick[i]; if (y > th || y < -th) continue;
           let col;
           if (side && P.rowL[iy] >= 0) {                        // seen edge-on: the painting's own cloth carried round the flank
