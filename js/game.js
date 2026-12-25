@@ -600,7 +600,7 @@ function enemyUpdate(e, dt) {
     const outOfLevel = Math.abs(feetOf(e) - feetOf(p)) > MELEE_RISE;
     if (dist > d.reach || outOfLevel) {
       // telegraph for golem
-      let sp = d.speed; if (e.type === 'golem' && e.cool > 0) sp *= 0.3; if (e.slowed) sp *= 0.6;
+      let sp = d.speed; if (e.type === 'golem' && e.cool > 0 && !d.machine) sp *= 0.3; if (e.slowed) sp *= 0.6;
       const nx = dx / dist, ny = dy / dist;
       if (!moveWithSlide(e, nx * sp * dt, ny * sp * dt, e) || (!canSee && e.alertT < 7)) {
         // try sidestep
@@ -663,7 +663,7 @@ function killEnemy(e, byGlass) {
     msg(`The bell goes still. Inside it, a voice says: "${e.name}." Three times. Then nothing.`, 'voice', 7000);
     if (!G.has('core') && e.name === 'Tamsin Reed') { G.give('core'); msg('You take the cracked lilac core.', 'good'); }
   } else if (e.def.cacophony) { msg(`${theName(e.def.name, true)} bursts, and everything it ever ate comes out at once.`, 'good', 4000); }
-  else if (e.def.machine === 'golem' && typeof MACHINES222 !== 'undefined' && MACHINES222) msg(MACHINES222.TX.sits, 'good', 4000);   // (Phase 222) "the whole machine sat down in a screaming cloud of white vapor and did not get up" (Book One, l.3256)
+  else if (e.def.machine === 'golem' && typeof MACHINES222 !== 'undefined' && MACHINES222) msg(MACHINES222.lastWords(e), 'good', 4000);   // (Phase 222) "the whole machine sat down in a screaming cloud of white vapor and did not get up" (Book One, l.3256)
   else msg(`${theName(e.def.name, true)} is destroyed.`, 'good', 3000);
   if (byGlass && e.def.cacophony) { const p = G.player; p.hp = Math.min(p.hpMax, p.hp + 4); p.glass = Math.min(100, p.glass + 3); fx('glass', 400); msg('The glass drinks what it broke. The ring is fuller. The tideline climbs.', 'warn'); if (p.glass >= 100) die('heartglass'); }
   dropLoot(e);
@@ -797,7 +797,6 @@ function attack(dirLabel) {
   // hit chance
   const hitChance = 0.55 + p.attrs.Agility / 250 + p.attrs.Luck / 600 + (w.ranged ? 0.15 : 0);
   if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.struck(e, w, c.x, c.y)) return;   // (Phase 221) Brennick turns a blow from the front
-  if (d.machine && typeof MACHINES222 !== 'undefined' && MACHINES222) MACHINES222.struck(e, w, c.x, c.y);   // (Phase 222) at its knee, or not
   if (Math.random() > hitChance) { msg(`You miss ${theName(d.name, false)}.`, '', 1500); return; }
   let dmg = rndi(w.dmg[0], w.dmg[1]) + Math.floor(p.attrs.Strength / 25);
   if (w.type === 'shot') { if (d.cacophony) dmg *= 2; if (d.quiet || d.hushkin) { dmg = 0; msg('The pellet cannot ring inside the quiet. It drops like a dropped coat.', 'warn'); } }
@@ -812,6 +811,7 @@ function attack(dirLabel) {
   const behind = behindMult(e, w); if (behind > 1) dmg *= behind;
   if (d.coda) dmg = codaShield(e, dmg);
   e.hp -= dmg; e.flash = true; setTimeout(() => e.flash = false, 90);
+  if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, c.x, c.y, false)) e.hp = Math.min(e.hp, 0);   // (Phase 222) at its knee
   if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(e, w); Audio_.sfx.bell(); } else Audio_.sfx.hit(e, w);   // (Phase 207) what was struck, and with what
   Audio_.sfx.enemy(d, 'hurt');
   if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }

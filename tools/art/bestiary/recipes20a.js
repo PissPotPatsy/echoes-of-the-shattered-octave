@@ -1378,3 +1378,20 @@ BEAST20A.SPECIES.fretcrawler = (() => {
   recipe.front0 = true;
   return recipe;
 })();
+
+// ---------------------------------------------------------------- the Steam Golem, repainted (Phase 222, the owner, 25 Dec 2026)
+// Its painting is new (tools/art/foes221), so the recipe above no longer draws it: its four other views are the moving figure's own
+// (js/figs222.js), cut to the frame each stands in for. Run tools/art/foes221/bake.js poses first, then bake20a.js golem.
+(() => {
+  const P = { '': ['idle', 0], _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['wind', 1], _a2: ['swing', 0.6] }, _view = BEAST20A.view, had = new Map();
+  BEAST20A.view = function (name, v, pose) {
+    if (name !== 'golem' || !(v >= 1 && v <= 4) || typeof MOVES221 === 'undefined') return _view.apply(this, arguments);
+    const p = P[pose || ''] ? pose || '' : '', key = v + p; if (had.has(key)) return had.get(key);
+    const F = MOVES221.FIGS.golem, [mv, u] = P[p], s = MOVES221.getFrame('golem', mv, Math.round(u * (F.MOVES[mv].n - 1)), 8 - v, true), src = Engine.sprites['golem' + p];
+    const k = s.hs * 160 / s.h, w = Math.round(s.w * k), h = Math.round(s.h * k), c = document.createElement('canvas'); c.width = s.w; c.height = s.h;
+    c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(s.data.buffer.slice(s.data.byteOffset, s.data.byteOffset + s.data.byteLength)), s.w, s.h), 0, 0);
+    const d = document.createElement('canvas'); d.width = w; d.height = src.h; const g = d.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, src.h - h, w, h);
+    const data = new Uint32Array(g.getImageData(0, 0, w, src.h).data.buffer); for (let i = 0; i < data.length; i++) { const a = data[i] >>> 24; if (a < 110) data[i] = 0; else { const q = v >= 3 ? 0.86 : 1; data[i] = (0xff000000 | (((data[i] >>> 16) & 255) * q) << 16 | (((data[i] >>> 8) & 255) * q) << 8 | ((data[i] & 255) * q)) >>> 0; } }
+    const o = { w, h: src.h, data, hs: src.hs || 1, cx: s.cx == null ? 0.5 : s.cx, dy: src.dy || 0 }; had.set(key, o); return o;
+  };
+})();

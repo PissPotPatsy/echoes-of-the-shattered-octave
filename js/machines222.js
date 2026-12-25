@@ -8,12 +8,12 @@
 //                  It never hurries, and it turns slowly: it can only walk and strike the way it faces. One huge sideways
 //                  swing; if it catches you, you are thrown across the room (l.3258, "threw him eight feet"). Stood close in front of, it closes
 //                  its grapples on you, lifts you, and throws you. Its weak place is the knee, "where the steam-line crosses the
-//                  joint" (l.3256): two good blows from the side or behind, or one of a glass fist from anywhere, as Kaelen's,
+//                  joint" (l.3256): two good blows from the side or behind (no knife's, no bare fist's), or one of a glass fist from anywhere, as Kaelen's,
 //                  and it sits down in a cloud of steam and does not get up.
 //    The Aegis     "It did not swing at her. It stepped" (l.4718): one quick step, and the arm across, flat and fast, with no
 //                  other warning. The plates of its chest lift "like the ribs of a fan" (l.4730), slowly, and then the chord:
 //                  whoever can hear it, before it, is on the floor. Behind it you are not. Then it makes for the risers, not for
-//                  whoever struck it (l.4740), and whoever stands on the risers it goes for first, and does not rest between
+//                  whoever struck it (l.4742), and whoever stands on the risers it goes for first, and does not rest between
 //                  blows. A good blow at the back of the knee (l.5572) lames it, once. Hymn 9 ends the fight (js/grove.js), and
 //                  it kneels.
 //
@@ -23,7 +23,7 @@
 //  Pictures: js/figs222.js. Co-op: what it is doing goes with the foe in the same five bits (js/sync19.js), the way it faces in the
 //  foe's own direction byte, and a guest put on the floor by the extension 's222'.
 //
-//  MACHINES222.step(e, dt, dist, canSee) · struck(e, w, x, y) · show(e) · code(e) · heard(e, n) · kneel(e, then) · floored() · S
+//  MACHINES222.step(e, dt, dist, canSee) · landed(e, w, x, y, guest) · lastWords(e) · show(e) · code(e) · heard(e, n) · kneel(e, then) · floored() · S
 //  · G2 · B · TX · reset()
 // ============================================================
 'use strict';
@@ -38,12 +38,14 @@ const MACHINES222 = (() => {
     AEGIS: { turn: 1.5, ahead: 0.7, rise: 2.4, near: 2.5, front: 0.45, stepIn: 0.3, stride: 1.15, arm: 0.42, at: 0.3, reach: 1.75, arc: 0.95, throwTo: 3, budge: 0.8, settle: 0.95, keen: 0.3,
       first: 3.5, every: 8, louvres: 1.4, chord: 0.5, chordAt: 0.25, shut: 1.3, hear: 6, before: 1.75, to: 1.6, behind: 1.9, buckle: 1.4, lame: 0.5, keener: 1.45, kneel: 3.4 },
     FLOOR: { down: 0.3, up: 0.6, t: 1.9, dip: 0.56 },
+    GOOD: 9,                                                      // the most a blade's blow can do, for it to count as a good one
     LOCK: 4,                                                      // the glass arm caught by the chord, as before (js/grove.js chordBlast)
   };
   const TX = {
     wind: 'The Steam Golem lets off steam and draws one arm back.', thrown: 'The grapple catches you across the chest and throws you.', budge: 'You turn it, and it moves you all the same.',
     open: 'The grapples open.', held: 'The grapples close on you, and your feet leave the ground.', heldP: 'A Steam Golem has your partner in its grapples.', hurled: 'It throws you, as it would a length of chain.', grapples: 'The grapples',
     knee: 'You hit the knee, where the steam-line crosses it, and it starts to scream. Once more and it will sit down.', glass: 'Your glass goes through the brass at its knee, and the line lets go.',
+    stops: 'The Golem lets off all its steam at once, sits down where it stands, and does not get up.',
     sits: 'The steam-line lets go. The Golem sits down in a screaming cloud of steam, and does not get up.',
     step: 'It takes one step, a piston lets go in its shoulder, and you are off your feet.', louvres: 'The plates of its chest begin to lift, one after another. Get behind it.',
     chord: 'Its chest opens, and a bronze chord puts you on the floor.', chordGlass: 'Its chest opens, and a bronze chord puts you on the floor. Your glass arm catches it and locks rigid, ringing.', past: 'The chord goes out in front of it. Behind it, it is only loud.',
@@ -57,22 +59,22 @@ const MACHINES222 = (() => {
   const GO = B.GOLEM, AE = B.AEGIS;
 
   // ---------------------------------------------------------------- what it is doing
-  const LISTS = { golem: ['wind', 'swing', 'back', 'open', 'grab', 'hold', 'hurl', 'buckle'], aegis: ['rise', 'stepIn', 'arm', 'settle', 'louvres', 'chord', 'shut', 'buckle', 'kneel', 'toRisers'] };
+  const LISTS = { golem: ['wind', 'swing', 'back', 'open', 'grab', 'hold', 'hurl', 'buckle'], aegis: ['rise', 'stepIn', 'arm', 'settle', 'louvres', 'chord', 'shut', 'buckle', 'toRisers'] };
   const DUR = { golem: { wind: GO.wind, swing: GO.swing, back: GO.back, open: GO.open, grab: GO.grab, hold: GO.hold, hurl: GO.hurl, buckle: GO.buckle },
-    aegis: { rise: AE.rise, stepIn: AE.stepIn, arm: AE.arm, settle: AE.settle, louvres: AE.louvres, chord: AE.chord, shut: AE.shut, buckle: AE.buckle, kneel: AE.kneel, toRisers: AE.to } };
+    aegis: { rise: AE.rise, stepIn: AE.stepIn, arm: AE.arm, settle: AE.settle, louvres: AE.louvres, chord: AE.chord, shut: AE.shut, buckle: AE.buckle, toRisers: AE.to } };
   const kindOf = (e) => (e && e.kind === 'enemy' && e.def && LISTS[e.def.machine] ? e.def.machine : null);
   const act = (e, k, o) => { e.m222 = Object.assign({ k, t: 0, dur: DUR[kindOf(e)][k] }, o || {}); return true; };
   const rest = (e, s) => { e.m222 = null; e.m222w = s || 0; };
   function show(e) {
     const kind = kindOf(e); if (!kind) return null;
     let k, u; const f = e._m222g;
-    if (isGuest() && f) { k = f.k; u = (ANIM.T - f.T0) / DUR[kind][k]; } else { const o = e.m222; if (!o) return null; k = o.k; u = o.t / o.dur; }
+    if (isGuest() && f) { k = f.k; u = (ANIM.T - f.T0) / DUR[kind][k]; } else { const o = e.m222; if (!o || e.state !== 'chase') return null; k = o.k; u = o.t / o.dur; }
     return k === 'toRisers' ? null : { mv: k, u: clamp(u, 0, 1) };   // (making for the risers it walks: the walk is its picture)
   }
-  const code = (e) => { const L = LISTS[kindOf(e)], o = e.m222; return L && o ? L.indexOf(o.k) + 1 : 0; };
+  const code = (e) => { const L = LISTS[kindOf(e)], o = e.m222; return L && o && e.state === 'chase' ? L.indexOf(o.k) + 1 : 0; };
   function heard(e, n) {
     const L = LISTS[kindOf(e)]; if (!L) return; const k = L[n - 1] || null, f = e._m222g;
-    if (!k) e._m222g = null; else if (!f || f.k !== k) { e._m222g = { k, T0: ANIM.T }; if (k === 'buckle') steam(e, 16); if (k === 'chord') wave(e); }
+    if (!k) e._m222g = null; else if (!f || f.k !== k) { e._m222g = { k, T0: ANIM.T }; if (k === 'buckle') steam(e, 16); if (k === 'wind') vent(e); if (k === 'chord') wave(e); }
   }
 
   // ---------------------------------------------------------------- seen and heard: steam, and the chord going out
@@ -80,10 +82,12 @@ const MACHINES222 = (() => {
   const floorAt = (x, y) => { try { return G.map.lvls || G.map.smooth ? G.map.groundAt(x, y) : 0; } catch (e) { return 0; } };
   function steam(e, n) {   // from the knee, out and up: thick enough to hide its legs, never so thick that you lose the room
     try {
-      if (!GFX.smoke) return; const c = Engine.cam, sc = e.scale || 1.5, a = Math.atan2(c.y - e.y, c.x - e.x), z = floorAt(e.x, e.y), k = GFX.reduceMotion ? 0.5 : 1;
+      if (!GFX.smoke) return; const c = Engine.cam, sc = e.scale || 2, a = Math.atan2(c.y - e.y, c.x - e.x), z = floorAt(e.x, e.y), k = GFX.reduceMotion ? 0.5 : 1;
       for (let i = 0; i < n * k; i++) { const b = i * 2.39996, r = 0.1 + 0.3 * ((i * 7) % 11) / 11, v = 0.12 + 0.3 * ((i * 5) % 7) / 7; FIRESMOKE.spawn(1, e.x + Math.cos(a) * 0.12 + Math.cos(b) * r, e.y + Math.sin(a) * 0.12 + Math.sin(b) * r, z + (0.12 + 0.2 * ((i * 3) % 5) / 5) * sc, Math.cos(b) * v, Math.sin(b) * v, 0.35 + v, 0.9 + 0.9 * ((i * 11) % 13) / 13, 0.05, 0.2 + 0.12 * ((i * 3) % 4) / 4, 0.5, 0, z + 1.7 * sc); }
     } catch (err) { warnOnce('steam', err); }
   }
+  // it lets off steam from its chimney before it swings: "It vents when it is about to swing" (js/data.js)
+  function vent(e) { try { if (!GFX.smoke) return; const sc = e.scale || 2, f = Number.isFinite(e.m222f) ? e.m222f : 0, z = floorAt(e.x, e.y) + 0.87 * sc, x = e.x - Math.sin(f) * 0.163 * sc, y = e.y + Math.cos(f) * 0.163 * sc; for (let i = 0; i < (GFX.reduceMotion ? 5 : 11); i++) { const b = i * 2.39996; FIRESMOKE.spawn(1, x, y, z, Math.cos(b) * 0.1, Math.sin(b) * 0.1, 1 + 0.08 * i, 0.7 + 0.05 * i, 0.04, 0.16, 0.6, 0, z + 1.4); } } catch (err) { warnOnce('vent', err); } }
   const wave = (e) => { try { HUNTERS13.startWave(e.x, e.y); } catch (err) { /* no wave */ } };
 
   // "a row of louvres in the barrel of its torso lifting like the ribs of a fan" (l.4730): drawn over the view, on its chest, while
@@ -132,7 +136,7 @@ const MACHINES222 = (() => {
           if (r === 'hit' && !G.dead) { S.st.thrown++; shove(e, GO.throwTo, heading(e) - 0.75); say(TX.thrown, 'bad', 2600); } else if (r === 'turned') { e.stun = 0; shove(e, GO.budge, heading(e) - 0.75); say(TX.budge, 'warn', 2000); }
           return true;
         };
-        if (!sweep()) say('The Steam Golem swings wide.', '', 1400); also(e, sweep);
+        if (!sweep() && !PS()) say('The Steam Golem swings wide.', '', 1400); also(e, sweep);
       }
       if (e.m222 === o && o.t >= o.dur) act(e, 'back');
     },
@@ -164,7 +168,7 @@ const MACHINES222 = (() => {
     if (!see) return false;                                       // it has lost sight of you: the game's own search
     const a = turn(e, heading(e), GO.turn, dt);
     if (level(e) && dist < GO.close && a < GO.front && (e.m222n = e.m222n || 0) % 2 === 1) { e.m222n++; say(TX.open, 'warn', 1600); return act(e, 'open'); }
-    if (level(e) && dist < GO.near && a < GO.arc) { e.m222n = (e.m222n || 0) + 1; sfx('golem', e.def); say(TX.wind, 'warn', 1800); return act(e, 'wind'); }
+    if (level(e) && dist < GO.near && a < GO.arc) { e.m222n = (e.m222n || 0) + 1; sfx('golem', e.def); say(TX.wind, 'warn', 1800); vent(e); return act(e, 'wind'); }
     return dist < 0.9 || comeOn(e, 1, dt, GO.ahead);
   }
 
@@ -199,7 +203,7 @@ const MACHINES222 = (() => {
         o.hit = true; S.st.chords++; sfx('press'); try { Audio_.sfx.bell(); } catch (err) { /* silent */ } addNoise(1.5); wave(e);
         const hear = () => {
           const c = cam(), d = away(e); if (d > AE.hear || G.dead || !los(e.x, e.y, c.x, c.y)) return false;
-          if (OFFICE221.hushed(c.x, c.y)) return false;            // inside a Hushwarden's ring nobody hears anything: "Mags Tennant, who had heard none of it, walked through the middle of the chord" (l.4742)
+          if (OFFICE221.hushed(c.x, c.y)) return false;            // inside a Hushwarden's ring nobody hears anything: "Mags Tennant, who had heard none of it, walked through the middle of the chord" (l.4744)
           if (Math.abs(off(e, heading(e))) > AE.before) { S.st.past++; say(TX.past, 'good', 2400); return false; }
           fall(guestTurn()); return true;
         };
@@ -211,7 +215,6 @@ const MACHINES222 = (() => {
     // "it did not go for Kaelen, who had struck it. It went for the risers" (l.4742)
     toRisers(e, o, dt) { const R = risersOf(G.map); if (!R || o.t >= o.dur || Math.hypot(R.x - e.x, R.y - e.y) < 1.5) { rest(e, 0); return; } const a = Math.atan2(R.y - e.y, R.x - e.x); if (turn(e, a, AE.turn * 1.4, dt) < 0.8) { const s = e.def.speed * (e.m222l ? AE.lame : 1) * dt; moveWithSlide(e, Math.cos(e.m222f) * s, Math.sin(e.m222f) * s, e); } },
     buckle(e, o) { if (o.t >= o.dur) rest(e, 0.1); },
-    kneel(e, o) { if (o.t >= o.dur) o.t = o.dur; },
   };
   // in co-op, whoever stands on the risers is the one it goes for
   function pickRisers(e) {
@@ -225,7 +228,7 @@ const MACHINES222 = (() => {
     if (on && see) once('risers', () => { S.st.risers++; say(TX.risers, 'bad', 3600); });
     if (e.m222c == null) e.m222c = AE.first;
     if (!see) return false;
-    if (e.m222c <= 0 && !on && dist < AE.hear - 1.5 && a < 0.9) { say(TX.louvres, 'warn', 2600); sfx('hit', { metal: true }); return act(e, 'louvres'); }
+    if (e.m222c <= 0 && dist < AE.hear - 1.5 && a < 0.9) { say(TX.louvres, 'warn', 2600); sfx('hit', { metal: true }); return act(e, 'louvres'); }
     if (dist < AE.near && a < AE.front && level(e)) return act(e, 'stepIn');
     return dist < 0.95 || comeOn(e, (e.m222l ? AE.lame : 1) * (on ? AE.keener : 1), dt, AE.ahead);
   }
@@ -238,55 +241,62 @@ const MACHINES222 = (() => {
       try { SY().setGuestFrozen(true); const ps = PS(); ps.held = { f: 0, s: 0, run: false }; ps.vx = ps.vy = 0; } catch (err) { /* none */ }
       return;
     }
+    try { FEEL.deafen(2.4, true); } catch (err) { /* cue only */ }   // the after-ring (l.4734), as the old chord's (js/fp-feel.js)
     G.hurtT = 0.5; if (G.player.glassed) { G.glassLock = Math.max(G.glassLock || 0, B.LOCK); say(TX.chordGlass, 'bad', 4000); } else say(TX.chord, 'bad', 3200);
     try { if (STRIKE200.st.pend) { STRIKE200.st.pend = null; G.attack.t = 0; } } catch (err) { /* none */ }
   }
-  function upAgain(guest) { const R = guest ? G2 : S; if (!R.floor) return; R.floor = null; if (guest) { try { SY().setGuestFrozen(false); } catch (err) { /* none */ } } }
+  function upAgain(guest) { const R = guest ? G2 : S; if (!R.floor) return; R.floor = null; if (guest) { try { if (!(SEIZE205.G2.by || PRESS219.G2.by)) SY().setGuestFrozen(false); } catch (err) { /* none */ } } }   // (someone else may have hold of the partner still)
   const floored = () => !!S.floor;
   // how far down your eyes are, 0 to 1
   function low() { const f = S.floor; if (!f) return 0; const F = B.FLOOR; return f.t < F.down ? f.t / F.down : f.t > F.t - F.up ? clamp((F.t - f.t) / F.up, 0, 1) : 1; }
 
   // ---------------------------------------------------------------- struck: the knee
-  // a blow about to be thrown at it (js/game.js attack, js/partner19.js): where from, and with what. What it does is settled in
-  // knee(), once it has landed; the blow that lets the Golem's line go is the one that ends it, so it is counted, and paid for, as any kill
-  let mark = null;
-  function struck(e, w, x, y) {
-    const kind = kindOf(e); if (!kind || e.dead || !w || w.ranged || e.state !== 'chase') return false;
-    const f = Number.isFinite(e.m222f) ? e.m222f : Number.isFinite(e.facing) ? e.facing : 0, a = Math.abs(normAng(Math.atan2(y - e.y, x - e.x) - f)), glass = w.type === 'glass';
-    mark = { e, hp: e.hp, n: kind === 'golem' ? (glass ? GO.knees : a > GO.side ? 1 : 0) : (a > AE.behind ? 1 : 0), glass, guest: guestAt(x, y) };
-    if (kind === 'golem' && mark.n && (e.m222k || 0) + mark.n >= GO.knees) { mark.last = true; e.hp = Math.min(e.hp, 0.5); }
+  // a blow that has landed on it, and taken health (js/game.js attack, js/partner19.js partnerAttack, past every roll): where from,
+  // and with what. True: that was the blow that lets the Golem's line go, and whoever struck it ends it, as with any kill
+  const good = (w) => !!w && !w.ranged && (w === WEAPONS.glass || !!w.blunt || (w.dmg && w.dmg[1] >= B.GOOD));   // (a knife or a fist "will not trouble a golem", js/data.js)
+  function landed(e, w, x, y, guest) {
+    const kind = kindOf(e); if (!kind || e.dead || e.state === 'passive' || !good(w)) return false;
+    const a = Math.abs(normAng(Math.atan2(y - e.y, x - e.x) - (Number.isFinite(e.m222f) ? e.m222f : lookOf(e))));
+    if (kind === 'golem') {
+      const glass = w === WEAPONS.glass, n = glass ? GO.knees : a > GO.side ? 1 : 0; if (!n) return false;
+      e.m222k = (e.m222k || 0) + n; S.st.knees++;
+      if (e.m222k >= GO.knees) { S.st.sat++; e.m222down = true; if (glass) tell(guest, TX.glass, 'good'); return true; }
+      tell(guest, TX.knee, 'good', 3600); sfx('golem', e.def); act(e, 'buckle'); steam(e, 16); return false;
+    }
+    if (a > AE.behind && !e.m222l) { e.m222l = true; S.st.lamed++; tell(guest, TX.lame, 'good', 4000); sfx('hit', { metal: true }, { blunt: true }); act(e, 'buckle'); }
     return false;
   }
-  const guestAt = (x, y) => { const ps = PS(); return !!(ps && ps.x === x && ps.y === y); };
   const tell = (guest, t, k, ms) => { if (guest) tellG(t, k); else { try { msg(t, k, ms || 3000); } catch (e) { /* no HUD */ } } };
-  function knee() {   // after the blow: did it land?
-    const m = mark; mark = null; if (!m) return; const e = m.e;
-    if (m.last) { if (e.dead) { S.st.knees += m.n; S.st.sat++; if (m.glass) tell(m.guest, TX.glass, 'good'); } else e.hp = m.hp; return; }
-    if (e.dead || !m.n || e.hp >= m.hp) return;
-    if (e.def.machine === 'golem') { e.m222k = (e.m222k || 0) + m.n; S.st.knees++; tell(m.guest, TX.knee, 'good', 3600); sfx('golem', e.def); act(e, 'buckle'); steam(e, 16); return; }
-    if (!e.m222l && (!e.m222 || e.m222.k !== 'kneel')) { e.m222l = true; S.st.lamed++; tell(m.guest, TX.lame, 'good', 4000); sfx('hit', { metal: true }, { blunt: true }); act(e, 'buckle'); }
-  }
+  const lastWords = (e) => (e.m222down ? TX.sits : TX.stops);      // (js/game.js killEnemy)
 
   // ---------------------------------------------------------------- Hymn 9: it kneels where it stands, and then it is by the risers (js/grove.js aegisCalm)
-  const kneeling = [];
-  function kneel(e, then) { S.st.kneels++; e.state = 'passive'; e.solid = false; e.nopick = true; e.hidden = false; act(e, 'kneel'); kneeling.push({ e, then, map: G.mapId, t: 0 }); upAgain(false); upAgain(true); }
-  function doneKneeling(q) { q.e.hidden = true; q.e.m222 = null; try { q.then(); } catch (err) { warnOnce('kneel', err); } }
+  // The foe itself is gone at once, as before: what kneels is only its picture, so nothing can strike it. In co-op the guest's
+  // page is told where, and makes its own.
+  let kneeling = null;
+  function ghost(x, y, f, scale) { const g = { kind: 'deco', sprite: 'aegis', x, y, scale, facing: f, transient: true, nopick: true, solid: false, m203die: true, m203fig: 'aegis', m203as: 'kneel', m203T0: ANIM.T, _fx19: true, glow: 0.5, lightCol: [120, 96, 160] }; G.ents.push(g); return g; }
+  const unghost = () => { if (!kneeling) return; const i = G.ents.indexOf(kneeling.g); if (i >= 0) G.ents.splice(i, 1); };
+  function kneel(e, then) {
+    S.st.kneels++; e.hidden = true; e.state = 'passive'; e.solid = false; const f = Number.isFinite(e.m222f) ? e.m222f : lookOf(e); e.m222 = null; upAgain(false); upAgain(true);
+    unghost(); kneeling = { g: ghost(e.x, e.y, f, e.scale || 1.35), then, t: 0 };
+  }
 
   // ---------------------------------------------------------------- its step
   const KINDS = { golem: [golem, HAUL], aegis: [aegis, CHOIR] };
   function step(e, dt, dist, see) {
     const KD = KINDS[kindOf(e)]; if (!KD) return false;
-    e.cool = 1; if (!Number.isFinite(e.m222f)) e.m222f = Number.isFinite(e.facing) ? e.facing : heading(e);
+    e.cool = 1; if (!Number.isFinite(e.m222f)) e.m222f = Number.isFinite(e.gaze) ? e.gaze : heading(e);
+    e.gaze = e.m222f;
     if (e.m222c > 0) e.m222c -= dt;                                // (the chord's own time runs on while it does other things)
     if (e.m222) { const o = e.m222; o.t += dt; KD[1][o.k](e, o, dt, dist, see); return true; }
     if (e.m222w > 0) { e.m222w -= dt; turn(e, heading(e), (e.def.machine === 'golem' ? GO.turn : AE.turn) * 0.5, dt); return true; }
     if (!KD[0](e, dt, dist, see)) { if (!see) e.m222f = null; return false; }
     return true;
   }
-  function reset() { while (kneeling.length) { const q = kneeling.shift(); if (q.map === G.mapId || !G.mapId) q.e.hidden = true; } upAgain(false); upAgain(true); S.remote = false; S.told = {}; mark = null; try { for (const e of G.ents) if (kindOf(e)) { e.m222 = null; e.m222w = 0; e._m222g = null; e.m222f = null; } } catch (err) { /* no world */ } }
+  function reset() { unghost(); kneeling = null; upAgain(false); upAgain(true); S.remote = false; S.told = {}; try { for (const e of G.ents) if (kindOf(e)) { e.m222 = null; e.m222w = 0; e._m222g = null; e.m222f = null; } } catch (err) { /* no world */ } }
   function tick(dt) {
     S.hostOn = onRisers(cam().x, cam().y);
-    for (let i = kneeling.length - 1; i >= 0; i--) { const q = kneeling[i]; q.t += dt; if (q.e.m222) q.e.m222.t = Math.min(q.t, q.e.m222.dur); if (q.t >= AE.kneel) { kneeling.splice(i, 1); doneKneeling(q); } }
+    if (kneeling && (kneeling.t += dt) >= AE.kneel) { const q = kneeling; unghost(); kneeling = null; try { if (q.then) q.then(); } catch (err) { warnOnce('kneel', err); } }
+    if (S.remote && !isGuest()) { S.remote = false; S.floor = null; }
     for (const R of [S, G2]) if (R.floor) { R.floor.t += dt; if (R.floor.t >= B.FLOOR.t && !(R === S && S.remote)) upAgain(R === G2); }
     if (G2.floor) { const ps = PS(); if (!ps || ps.down) upAgain(true); else { ps.held = { f: 0, s: 0, run: false }; ps.vx = ps.vy = 0; ps.atkT = Math.max(ps.atkT || 0, 0.05); ps.songT = Math.max(ps.songT || 0, 0.05); } }
     if (S.floor && G.dead) upAgain(false);
@@ -295,17 +305,25 @@ const MACHINES222 = (() => {
   function wire() {
     const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.map && G.player && G.state === 'play') { tick(dt); const u = low(); if (u > 0 && !GFX.reduceMotion) Engine.cam.z -= B.FLOOR.dip * u * (2 - u); } } catch (e) { warnOnce('tick', e); } return r; };
     const _dh = drawHUD; drawHUD = function () { const r = _dh.apply(this, arguments); try { draw(); } catch (e) { warnOnce('draw', e); } return r; };
-    const _at = attack; attack = function () { if (S.floor) return undefined; try { return _at.apply(this, arguments); } finally { try { knee(); } catch (e) { warnOnce('knee', e); } } };
+    const _at = attack; attack = function () { return S.floor ? undefined : _at.apply(this, arguments); };
+    const _tb = triggerBlock; triggerBlock = function () { return S.floor ? undefined : _tb.apply(this, arguments); };
     const _cs = castSong; castSong = function () { return S.floor ? undefined : _cs.apply(this, arguments); };
     if (typeof interact === 'function') { const _in = interact; interact = function () { return S.floor ? undefined : _in.apply(this, arguments); }; }
     const _pm = playerMove; playerMove = function (o, dx, dy) { return S.floor && o === Engine.cam ? _pm.call(this, o, 0, 0) : _pm.apply(this, arguments); };
     for (const k of ['loadMap', 'restoreGame']) { if (k === 'loadMap') { const _f = loadMap; loadMap = function () { reset(); return _f.apply(this, arguments); }; } else { const _f = restoreGame; restoreGame = function () { reset(); return _f.apply(this, arguments); }; } }
     try {
-      const sy = SY(); if (sy && sy.extend) sy.extend('s222', { host: () => (G2.floor ? 1 : 0), guest: (v) => { if (v === 1 && !S.floor) { S.remote = true; S.floor = { t: 0 }; } else if (v !== 1 && S.remote) { S.remote = false; S.floor = null; } } });
-      if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const _in = PARTNER19.input; PARTNER19.input = function (cmd) { if (G2.floor && cmd && (cmd.t === 'attack' || cmd.t === 'song')) return { ok: false, reason: 'floor' }; try { return _in.apply(this, arguments); } finally { try { knee(); } catch (e) { warnOnce('knee', e); } } }; }
+      const sy = SY(); if (sy && sy.extend) sy.extend('s222', {
+        host: () => (G2.floor || kneeling ? [G2.floor ? 1 : 0].concat(kneeling ? [kneeling.g.x, kneeling.g.y, kneeling.g.facing, kneeling.g.scale].map((q) => Math.round(q * 100) / 100) : []) : 0),
+        guest: (v) => {
+          const a = Array.isArray(v) && v.every((q) => typeof q === 'number' && Number.isFinite(q)) ? v : [0];
+          if (a[0] === 1 && !S.floor) { S.remote = true; S.floor = { t: 0 }; try { FEEL.deafen(2.4, true); } catch (e) { /* cue only */ } } else if (a[0] !== 1 && S.remote) { S.remote = false; S.floor = null; }
+          if (a.length === 5 && !kneeling) kneeling = { g: ghost(a[1], a[2], a[3], clamp(a[4], 0.5, 3)), t: 0 }; else if (a.length !== 5 && kneeling) { unghost(); kneeling = null; }
+        },
+      });
+      if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const _in = PARTNER19.input; PARTNER19.input = function (cmd) { if (G2.floor && cmd && (cmd.t === 'attack' || cmd.t === 'song')) return { ok: false, reason: 'floor' }; return _in.apply(this, arguments); }; }
     } catch (e) { warnOnce('co-op', e); }
   }
-  const api = { step, struck, show, code, heard, kneel, floored, low, steam, risersOf, onRisers, reset, S, G2, B, TX, LISTS, DUR, kindOf };
+  const api = { step, landed, lastWords, show, code, heard, kneel, floored, low, steam, risersOf, onRisers, reset, S, G2, B, TX, LISTS, DUR, kindOf };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return api;
 })();

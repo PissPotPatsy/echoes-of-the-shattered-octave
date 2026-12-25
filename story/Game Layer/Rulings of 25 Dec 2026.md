@@ -21,3 +21,17 @@ This answers the five questions at the end of `Phase 220 - The foes, a look and 
 6. **C. Five new paintings:** the Flambeau, the Lamplighter, Aurel Sant, the Nineteen and Bosun Teller, **shown to him before they go in**.
 7. **D. The Steam Golem** redrawn with grapples for hands and one glass eye. Shown to him first as well.
 8. **E. The Office's other men** lose the Legionnaire's death line and the voice in the bell, and die in their own words (Phase 221).
+
+## At 04:24
+
+"yes the paintings look good. Yes the hushwarden should hurt the player or players. I will have to play later I do not have it updated on my phone yet."
+
+9. **The five paintings** (Bosun Teller, a Flambeau of the Chain, the Lamplighter, Aurel Sant, the Steam Golem) go in (Phase 222).
+10. **The Hushwarden hurts you:** whoever stands where his bell comes down, one player or both (Phase 222). This replaces "on the ground, not on you" in the approved list.
+11. **The numbers** still wait until he has played.
+
+## At 04:35
+
+"use all available skills all the time from here on out. look for new and more useful skills and build up on the ones I have as well as create new ones if its beneficial"
+
+12. **Skills:** every skill that fits is used in every phase, new ones are looked for, his own are improved, and new ones are written where they help. Each record names what was used.

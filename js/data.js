@@ -218,7 +218,7 @@ const ENEMIES = {
     desc: 'Static with appetite. Up close you can hear screaming inside it.' },
   legionnaire: { name: 'Carillon Legionnaire', sprite: 'legionnaire', hp: 34, dmg: [4, 9], speed: 1.1, reach: 1.2, core: true, scale: 1.0, xp: 25,
     desc: 'A bell-shaped helm. Stand close and you can hear someone murmuring inside.' },
-  golem: { name: 'Steam Golem', sprite: 'golem', hp: 52, dmg: [8, 16], speed: 0.9, reach: 1.4, scale: 1.5, xp: 60, armored: true, machine: 'golem',
+  golem: { name: 'Steam Golem', sprite: 'golem', hp: 52, dmg: [8, 16], speed: 0.9, reach: 1.4, scale: 2, xp: 60, armored: true, machine: 'golem',
     desc: 'A boiler on legs. It vents when it is about to swing.' },
   proctor: { name: 'Catalogue Proctor', sprite: 'proctor', hp: 22, dmg: [3, 6], speed: 1.5, reach: 1.1, press: true, core: true, nobell: true, scale: 1.0, xp: 20,
     desc: 'Grey oilcloth, silver mesh, a hand-press tuned to 741.' },

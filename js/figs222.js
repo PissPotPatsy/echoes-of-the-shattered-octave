@@ -86,7 +86,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
         const RANG = Object.assign({}, OPEN, { lean: 0.07, fwd: 3, headPitch: 0.1, wpn: R(-28, -22, -40), armL: L(28, -22, -40) });
         const SAG = { wpn: R(-10, 16, -46), armL: L(16, 10, -44), lean: 0.24, sway: 7, sink: 4, headPitch: 0.35, headYaw: -0.3, legL: { a: 0.55, k: 1.25, f: 0 }, legR: { a: 0.2, k: 0.35, f: 0 } };
         return {
-          // "the thing stood up out of its alcove in three separate motions" (l.4710)
+          // "the thing stood up out of its alcove in three separate motions" (l.4708)
           rise: F.pose(20, [[0, S(FOLD)], [0.1, S(FOLD)], [0.26, S(HALF)], [0.4, S(HALF)], [0.56, S(MOST)], [0.72, S(MOST)], [0.9, G({})], [1, G({})]]),
           stepIn: F.pose(6, [[0, G({})], [1, S(DRAWN)]]), arm: F.pose(9, [[0, S(DRAWN)], [0.3, S(FLAT)], [0.62, S(ACROSS)], [1, S(ACROSS)]], { cut: [0.05, 0.6] }),
           settle: F.pose(10, [[0, S(ACROSS)], [0.3, S(ACROSS)], [1, G({})]]),

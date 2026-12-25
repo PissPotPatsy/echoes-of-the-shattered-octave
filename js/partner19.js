@@ -497,7 +497,6 @@ const PARTNER19 = (function () {
     if (!best) { if (!w.ranged) feed(TX.gAir); return { ok: true, hit: false }; }
     const e = best, d = e.def, rng = S.rng;
     if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.struck(e, w, S.x, S.y)) return { ok: true, hit: false };   // (Phase 221) turned aside
-    if (d.machine && typeof MACHINES222 !== 'undefined' && MACHINES222) MACHINES222.struck(e, w, S.x, S.y);   // (Phase 222)
     const hitChance = 0.55 + p.attrs.Agility / 250 + p.attrs.Luck / 600 + (w.ranged ? 0.15 : 0);
     if (rng() > hitChance) { feed(fmt(TX.gMiss, theName(d.name, false))); return { ok: true, hit: false }; }
     let dmg = Math.floor(w.dmg[0] + rng() * (w.dmg[1] - w.dmg[0] + 1)) + Math.floor(p.attrs.Strength / 25);
@@ -512,6 +511,7 @@ const PARTNER19 = (function () {
     if (typeof behindMult === 'function') dmg *= behindMult(e, w, S.x, S.y, p);   // (Phase 200) the blow from behind is the partner's too
     if (d.coda && typeof codaShield === 'function') dmg = withRng(() => codaShield(e, dmg));
     e.hp -= dmg; e.flash = true; setTimeout(() => { e.flash = false; }, 90);
+    if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, S.x, S.y, true)) e.hp = Math.min(e.hp, 0);   // (Phase 222) at its knee
     threat(e, 1, dmg);
     try { Audio_.sfx.hit(e, w); Audio_.sfx.enemy(d, 'hurt'); } catch (x) { /* sound only */ }   // (Phase 207) what was struck, and with what
     if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; e.p19t = 'guest'; e.p19r = B.AGGRO_RETHINK; }
