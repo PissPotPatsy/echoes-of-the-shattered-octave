@@ -9,13 +9,13 @@
 - Checked, none of these turns them off: any preset, `GFX.plain()`, the row "Moving paintings: Off", a saved choice from an older version, Reduce motion.
 - Reduce motion still holds the idle, the guard and the stagger to one still picture, as before.
 - The Proctor used to show the old painting for the frame or two before his first picture was ready. That first picture is now painted on the spot.
-- The Legionnaire's standing and walking come from the painted figures (`js/paintfolk76.js`), which "Moving paintings: Off" stops. For him that row, and "Pixel folk", are now ignored. Both rows still work for townsfolk.
+- The Legionnaire's standing and walking come from the painted figures (`js/paintfolk76.js`), which "Moving paintings: Off" stops. For him that row, and "Pixel folk", are now ignored. Both rows still work for townsfolk. (Phase 218 removed "Moving paintings" altogether.)
 - `MOVES203.setOn(v, key)` remains for the test suites only. Nothing in the game calls it.
 
 **2. "the proctors press should be on his belt until a blow lands"**
 - The press is lifted off the painting's left hand and hung at a belt painted on his robe.
 - After a blow lands on a glass arm he takes it from the belt, strikes it on the rod, holds it up, and hangs it back (22 pictures, was 18).
-- A blow on a player without a glass arm leaves it on the belt. *Claude's reading:* he said "until a blow lands"; the press does nothing to a player with no glass. A blow on someone wearing the press-proof gauntlet (`js/gear201.js`) leaves it there too.
+- A blow on a player without a glass arm leaves it on the belt. *Claude's reading:* he said "until a blow lands"; the press does nothing to a player with no glass. A blow on someone wearing the press-proof gauntlet (`js/gear201.js`) leaves it there too. **(Corrected 24 Dec, Phase 218: the books do not say this. The press takes any person's name in eight seconds at the neck; see `Rulings of 24 Dec 2026.md`, 19:42.)**
 - The proctors who stand about as people show it at the belt too: the game's own picture of him is changed (`MOVES214.hangPress`), and so are the two pictures of him in mid-step that the processions go through (`proctor_w1`, `proctor_w2`). The painting as first made is kept for the rig.
 
 **3. "keep his hurt sound silent"**

@@ -58,7 +58,7 @@ The owner answered the open decisions of the report on Phase 213: "keep the clos
 3. **The Legionnaire's hands (Claude's reading: the Legionnaire's):** "the hand position is ok for now". They stand.
 4. **The death (Claude's reading: the Legionnaire's):** "the death should be 3.6". The Legionnaire's death pictures are to run 3.6 s (were 3.2 s), and the Proctor's too (Claude's reading). Phase 214 is to do both. The game's own fall, which the rules read, keeps its own time.
 5. **The order of the Proctor's blows:** "I'll let you decide". *Decided by Claude:* the shoulder blow and the head-height swing in turn, the shoulder blow first.
-6. **The glass-arm blow:** "I will let you decide". *Decided by Claude:* a Proctor's blow that lands on a glass arm is shown as the Proctor striking his hand-press (741 Hz), which is when the game locks the arm. The Proctor never does this to a player without a glass arm, since in the books the press only locks glass (Book One, ch. 15 l.116 to 126).
+6. **The glass-arm blow:** "I will let you decide". *Decided by Claude:* a Proctor's blow that lands on a glass arm is shown as the Proctor striking his hand-press (741 Hz), which is when the game locks the arm. The Proctor never does this to a player without a glass arm, since in the books the press only locks glass (Book One, ch. 15 l.116 to 126). **(Corrected 24 Dec, Phase 218: the books do not say this. The press takes any person's name in eight seconds at the neck; see `Rulings of 24 Dec 2026.md`, 19:42.)**
 7. **The poses:** "the poses work for now. before the game is done, done I will go back and revamp them". They stand until he revamps them.
 8. **"proceed":** Claude's reading: go on with Phase 214 (the Proctor's full moves) and Phase 215 (the grab first).
 

@@ -94,6 +94,9 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       ANIM.dt = 0.1; for (let k = 0; k < 9; k++) { ANIM.T += 0.0001; for (const p of crowd) animDirectionalSprite(p); } out.slowNine = PAINTFOLK.cache.size;
       ANIM.dt = 0.016; PAINTFOLK.cache.clear(); for (let k = 0; k < 9; k++) { ANIM.T += 0.0001; for (const p of crowd) animDirectionalSprite(p); } out.quickNine = PAINTFOLK.cache.size; ANIM.dt = dt0; }
     out.switches = GFX.ART.includes('paintfolk') && GFX.pixelfolk === false;
+    // (Phase 218; the owner, 24 Dec 2026: "yes just remove the option for moving paintings") no row, and every preset has them on
+    renderAccessibilityMenu(); out.row = document.querySelectorAll('#gfx-paintfolk').length + (document.querySelector('#modal-panel').textContent.includes('Moving paintings') ? 1 : 0); closeModal();
+    out.presets = ['original', 'low', 'medium', 'high', 'ultra', 'cinematic'].filter((p) => { PRESETS.apply(p); return GFX.paintfolk === false; });
     return out;
   });
   check(['kaelen', 'townsman', 'legionnaire', 'lyra'].every((id) => r.has[id]), 'the four hand-rigged paintings are loaded');
@@ -127,7 +130,8 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   check(r.burst <= 2 && r.caughtUp, 'far off, never more than two new pictures in a frame, however many people have none yet; over the next frames everyone gets theirs (' + r.burst + ' in the first frame)');
   check(r.farIdle === 1 && r.nearIdle >= 4, 'far off, a standing person keeps to one picture; near, they breathe through them all (' + r.farIdle + ' far, ' + r.nearIdle + ' near)');
   check(r.slowNine === 3 && r.quickNine >= 8, 'when frames are slow, far-off people get one new picture every third frame; when they are quick, two a frame (' + r.slowNine + ' and ' + r.quickNine + ' in nine frames)');
-  check(r.switches, 'Moving paintings is an art switch, on by default; the drawn pixel figures are off by default');
+  check(r.switches, 'the moving paintings are on by default (the flag is the tests\' own); the drawn pixel figures are off by default');
+  check(r.row === 0 && r.presets.length === 0, 'Options has no "Moving paintings" row, and no preset stops them (' + r.row + ', ' + r.presets.join(' ') + ')');
   check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));
   await browser.close();
   console.log(fails ? fails + ' FAILED' : 'all passed'); process.exit(fails ? 1 : 0);
