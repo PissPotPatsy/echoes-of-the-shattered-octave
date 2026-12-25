@@ -185,7 +185,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     let seed = 11; Math.random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     const c = Engine.cam; c.dir = 0; p.attrs.Agility = 400; p.attrs.Luck = 0; p.hp = 1e6; p.hpMax = 1e6; p.voiceMax = 99;
     const room = () => { for (const e of G.ents) if (e.kind === 'enemy') e.dead = e.hidden = true; G.attack.t = 0; G.song.t = 0; D.st.deafT = 0; D.st.fireOffT = 0; };
-    const foe = (type, dx, dy) => { const e = hydrate({ kind: 'enemy', type, x: c.x + dx, y: c.y + (dy || 0) }); e.state = 'chase'; e.hp = 5000; G.ents.push(e); return e; };
+    const foe = (type, dx, dy) => { const e = hydrate({ kind: 'enemy', type, x: c.x + dx, y: c.y + (dy || 0) }); e.state = 'chase'; e.hp = 5000; if (e.def.machine) e.def = Object.assign({}, e.def, { machine: null }); G.ents.push(e); return e; };   // (Phase 222: the Golem is a thing to hit here, over and over; its knee is test/machines222's)
     const hold = (id) => { if (!p.weapons.includes(id)) p.weapons.push(id); p.weapon = p.weapons.indexOf(id); G.attack.t = 0; G.song.t = 0; };
     const wear = (id) => { if (!G.has(id)) G.give(id); p.armor[ARMOR[id].slot] = id; };
     const strip = () => { for (const k in p.armor) delete p.armor[k]; };

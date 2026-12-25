@@ -70,10 +70,11 @@ The host decides and the guest sees it: what each machine is doing, which way it
 - All the numbers are guesses until he has played.
 - The Aegis fights with the red cloak in its hand, because it is in the painting. In the book the cloak is on its peg until afterwards (l.4684).
 - The list asked for the Golem's steam-line to show at the knee. The approved painting has a pipe under the belly.
-- Not measured on his phone.
 
 ## Checked
 
-CHECKED_HERE
+86 suites run on this branch after the reviews' fixes, `order158` among them. New: `test/machines222.test.js` (20) and `test/coopmachines222.test.js` (13, two pages joined). `office221` has a new check for the bell; `net19`, `gear201` (it used a Golem as a thing to hit over and over) and `air11` (the taller Golem's heat reaches what stands behind it) were taught, and `locales/en.json` and `en-XA.json` follow the Golem's new caption. `together19` and `pwa18` each failed once in the long run and passed when run again. Red, and red on `main` before this phase: `arms12`'s two spear checks and `deepwoods190`'s cost check. The full run was not made. Two reviewers read the change.
+
+What it costs, here and not on his phone: a new picture of the Golem takes 22 ms to paint once, the others 11 to 16 ms, inside the allowance all the moving figures share. Nothing extra is drawn when none of them is about.
 
 Skills used: `octave-phase-cycle`, `game-ship-loop`, `mattpocock-skills:tdd`, `agentic-council:artisan-motion-design`, `superpowers:verification-before-completion`, `mattpocock-skills:writing-for-agents`. Written from this phase and offered to the owner: a new skill, `octave-foe-fight`, and additions to `octave-phase-cycle`. The contact-sheet tool the last three phases used by hand is in the repo now (`tools/dev/figsheet.js`).
