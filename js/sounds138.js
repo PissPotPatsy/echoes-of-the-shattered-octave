@@ -1,6 +1,7 @@
 // Phase 138 — the sounds, as they should be (the sound audit of 5 Dec 2026).
 // The engine's own sounds were corrected in js/audio.js (bells with a bell's partials, the Glass-Shot Pistol as a
-// flintlock, the Cacophony as wrong notes, the Quiets as the world's sound going away, the Steam Golem's steam, the
+// flintlock, the Cacophony as wrong notes, the Quiets as the world's sound going away, the Steam Golem's steam, (Phase 225)
+// the Chord-Wardens as stone, with only their forks to ring, the
 // floorboard's creak and breaking glass that had been asked for and never made, footsteps levelled, no clicks).
 // This file does the one thing js/audio.js cannot do alone: it hears where you are. The low drone under the world
 // takes the note of the realm you stand in, as SOULS91.noteOf names it (the Reach 174, the Heights 528, the Woods 741,

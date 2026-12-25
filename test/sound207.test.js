@@ -52,8 +52,11 @@ check(mono, 'every take is mono MP3');
   // the Office's people in oilcloth (core), and Pressman Mallow's armoured apron, are struck as flesh; plate, iron and brass ring
   check(g({ sprite: 'proctor', def: { sprite: 'proctor', core: true } }, {}) === 'blade_flesh' && g({ def: { sprite: 'outrider', core: true } }, {}) === 'blade_flesh'
     && g({ def: { sprite: 'pressman', armored: true } }, { blunt: true }) === 'blunt_flesh', 'a Proctor, an Outrider and Pressman Mallow are struck as flesh: `core` and `armored` are rules, not metal');
-  check(['legionnaire', 'golem', 'aegis', 'warden', 'hushwarden', 'horn'].every((s) => g({ def: { sprite: s } }, {}) === 'blade_metal') && g({ metal: true }, { blunt: true }) === 'blunt_metal',
-    'a Legionnaire, a golem, the Aegis, a Chord-Warden, a Hushwarden and a Listening-Horn ring as metal, and so does a call that says { metal: true } (the anvil, a chain, a crowbar)');
+  check(['legionnaire', 'golem', 'aegis', 'hushwarden', 'horn'].every((s) => g({ def: { sprite: s } }, {}) === 'blade_metal') && g({ metal: true }, { blunt: true }) === 'blunt_metal',
+    'a Legionnaire, a golem, the Aegis, a Hushwarden and a Listening-Horn ring as metal, and so does a call that says { metal: true } (the anvil, a chain, a crowbar)');
+  // (Phase 225, the owner, 25 Dec 2026) a Chord-Warden is marble: a blade skids on stone, a maul knocks on it, and only its fork is metal
+  check(g({ def: { sprite: 'warden', armored: true, own: 'warden' } }, {}) === 'blade_stone' && g({ def: { sprite: 'warden' } }, { blunt: true }) === 'blunt_stone' && !S.metal({ def: { sprite: 'warden' } }) && g({ metal: true }, { blunt: true }) === 'blunt_metal', 'a Chord-Warden is struck as stone, and its fork, driven into the floor, as metal');
+  check(['hit|blade_stone', 'hit|blunt_stone'].every((k) => S.GAIN[k] > 0) && CLIPS.step.stone.length > 2, 'a blow on stone has takes to play and a place in the mix');
   check(g(null) === 'blunt_flesh' && g({ def: {} }, { innate: true }) === 'blunt_flesh' && g({ def: {} }, { twoHanded: true }) === 'blade_flesh', 'no target named is a punch; a bare fist is blunt; a two-handed blade is still a blade'); }
 
 // --- in the game (seams: Audio_, SOUND207, the AudioContext) -------------------------------------
@@ -83,6 +86,7 @@ check(mono, 'every take is mono MP3');
           else Audio_.sfx[k](...(ARGS[k] || []));
           out.keys[k] = { rec: SOUND207.stats().played - p0, osc: osc - o0 };
         }
+        { const p0 = SOUND207.stats().played, o0 = osc; Audio_.sfx.hit({ def: ENEMIES.warden }, { blunt: true }); out.stone = { rec: SOUND207.stats().played - p0, osc: osc - o0 }; }
         out.lore = {};
         for (const k of ['bell', 'song', 'hound', 'fifth', 'glasshit', 'press']) { const p0 = SOUND207.stats().played, o0 = osc; if (k === 'song') Audio_.sfx.song(174, 0.3); else Audio_.sfx[k](); out.lore[k] = { rec: SOUND207.stats().played - p0, osc: osc - o0 }; }
         { const p0 = SOUND207.stats().played, o0 = osc; Audio_.sfx.enemy(ENEMIES.legionnaire, 'hurt'); out.lore.enemy = { rec: SOUND207.stats().played - p0, osc: osc - o0 }; }
@@ -112,6 +116,7 @@ check(mono, 'every take is mono MP3');
       check(r.stats.loaded === r.stats.total && r.stats.failed === 0, 'every take decodes in the browser (' + r.stats.loaded + ' of ' + r.stats.total + ')');
       check(KEYS.every((k) => r.keys[k].rec === 1 && r.keys[k].osc === 0), 'each of the fourteen keys plays one recording and no synth' + (KEYS.every((k) => r.keys[k].rec === 1 && r.keys[k].osc === 0) ? '' : ': ' + JSON.stringify(r.keys)));
       check(Object.values(r.lore).every((v) => v.rec === 0 && v.osc > 0), 'the lore sounds and the foes\' cries stay synthesized' + (Object.values(r.lore).every((v) => v.rec === 0 && v.osc > 0) ? '' : ': ' + JSON.stringify(r.lore)));
+      check(r.stone.rec === 1 && r.stone.osc === 0, 'a maul on a Chord-Warden plays a recorded knock of stone ' + JSON.stringify(r.stone));
       check(r.draws === 0, 'playing sounds draws nothing from the game\'s random numbers (' + r.draws + ' draws in 60 calls)');
       check(r.mutedPlayed === 0, 'muted, nothing plays');
       check(r.fallback > 0, 'when a recording cannot play, the synth plays as before');

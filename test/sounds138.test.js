@@ -68,10 +68,12 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     Audio_.setNote(852); out.rift = Audio_.note; Audio_.setNote(741); out.woods = Audio_.note; Audio_.setNote(174); out.reach = Audio_.note;
     out.souls = typeof SOULS91 !== 'undefined' && typeof SOUNDS138 !== 'undefined';
     if (out.souls) { out.noteHere = [SOUNDS138.noteHere('oakhaven'), SOUNDS138.noteHere('whispergrove'), SOUNDS138.noteHere('cantabile_quay')]; }
-    // 8. only the Steam Golem lets off steam; a Chord-Warden is iron
+    // 8. only the Steam Golem lets off steam; a Chord-Warden is stone (Phase 225): nothing in it, struck, walking, waking or falling, has a note
     const steam = await rec(() => Audio_.sfx.golem({ sprite: 'golem', name: 'Steam Golem' }), 0.5); await new Promise((res) => setTimeout(res, 400));
-    const iron = await rec(() => Audio_.sfx.golem({ sprite: 'warden', name: 'Chord-Warden' }), 0.5);
-    out.steamHi = bright(steam.x); out.ironHi = bright(iron.x);
+    const stone8 = await rec(() => Audio_.sfx.golem({ sprite: 'warden', name: 'Chord-Warden' }), 0.5);
+    out.steamHi = bright(steam.x); out.stoneHi = bright(stone8.x);
+    { const ctx = Audio_.ctx, mk = ctx.createOscillator; let osc = 0; ctx.createOscillator = function () { osc++; return mk.apply(ctx, arguments); }; const say = {}; let own = 0; const ev = ['alert', 'turn', 'step', 'attack', 'hurt', 'death'];
+      for (const k of ev) { const a = await rec(() => { const o0 = osc; Audio_.sfx.enemy(ENEMIES.warden, k); own += osc - o0; }, 0.5); say[k] = +a.peak.toFixed(1); await new Promise((res) => setTimeout(res, k === 'death' ? 1300 : 500)); } out.stoneOsc = own; out.stone8 = say; osc = 0; Audio_.sfx.enemy(ENEMIES.aegis, 'hurt'); out.ironOsc = osc; ctx.createOscillator = mk; }
     return out;
   });
 
@@ -85,7 +87,8 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   check(r.hushDown < 0.5 && r.hushBack > 0.95 && r.masterKept, 'a Quiet takes the world\'s sound away and gives it back, on the hush, never the master (down ' + r.hushDown.toFixed(2) + ', back ' + r.hushBack.toFixed(2) + ')');
   check(Math.abs(r.rift - 213) < 0.01 && Math.abs(r.woods - 185.25) < 0.01 && r.reach === 174, 'the drone folds each realm\'s note into its own octave (Rift ' + r.rift + ', Woods ' + r.woods + ', Reach ' + r.reach + ')');
   check(r.souls && r.noteHere.join() === '174,741,639', 'and hears it where you stand, as SOULS91 names it (' + (r.noteHere || []).join(', ') + ')');
-  check(r.steamHi > r.ironHi * 2, 'only the Steam Golem lets off steam; a Chord-Warden is iron (brightness ' + r.steamHi.toFixed(3) + ' against ' + r.ironHi.toFixed(3) + ')');
+  check(r.steamHi > r.stoneHi * 2, 'only the Steam Golem lets off steam; a Chord-Warden does not (brightness ' + r.steamHi.toFixed(3) + ' against ' + r.stoneHi.toFixed(3) + ')');
+  check(r.stoneOsc === 0 && r.ironOsc > 0 && Object.values(r.stone8).every((v) => v > -45), 'a Chord-Warden\'s body is stone: it knocks and grinds and has no note in it, as the Aegis\'s iron has (peaks ' + JSON.stringify(r.stone8) + ', ' + r.stoneOsc + ' oscillators) dB');
   check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''));
   await browser.close();
   console.log(fails ? fails + ' FAILED' : 'ALL PASS');
