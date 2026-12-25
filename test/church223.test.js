@@ -112,8 +112,35 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
     });
     await step('on the Pilgrim Chain: the white takes you a step outside his shade; as he fails it reaches you where you stood; where the stave came down the white stands off', async () => {
       const r = await Q(() => { const o = {}; const A = PILGRIM95; loadMap(A.MAP, { x: 33, y: 210, dir: Math.PI / 2 }); G.state = 'play'; G.fadeT = 0; const kp = G.ents.find((q) => q._p95 === 'keeper'); o.kp = !!kp && kp.def.church === 'sant'; kp.x = 33; kp.y = 212; o.in = A.shadeAt(33, 209.6); o.out = A.shadeAt(33, 209.0); kp.hp = kp.hpMax * 0.15; o.low = A.shadeAt(33, 209.6); CHURCH223.lay(33, 208, { k: 1, t: 5 }); o.mark = A.shadeAt(33, 209.0); o.church = G.ents.filter((q) => q._p95 === 'sentry').every((q) => q.def.church === 'flambeau');
-        kp.state = 'chase'; __said.length = 0; G.player.hp = 400; killEnemy(kp); __run(0.1); o.said = __said.slice(); o.fires = (__run(0.6), CHURCH223.fires.length); const kn = G.ents.find((q) => q._p95 === 'kneel'); o.kn = [kn.hidden]; __run(0.1); return o; });
-      assert.ok(r.kp && r.church && r.in === 'fire' && r.out === '' && r.low === '' && r.mark === 'fire', JSON.stringify(r)); assert.ok(said(r, /goes out/) && !r.said.some((t) => /is destroyed/.test(t)) && r.fires === 0, JSON.stringify(r));
+        kp.state = 'chase'; __said.length = 0; G.player.hp = 400; killEnemy(kp); __run(0.1); o.said = __said.slice(); o.fires = (__run(0.6), CHURCH223.fires.length); const kn = G.ents.find((q) => q._p95 === 'kneel'); o.kn = [kn.hidden]; void kn; loadMap('clearing'); loadMap(A.MAP, { x: 33, y: 210, dir: Math.PI / 2 }); G.state = 'play'; G.fadeT = 0; __run(0.2); o.kn.push(G.ents.find((q) => q._p95 === 'kneel').hidden); return o; });
+      assert.ok(r.kp && r.church && r.in === 'fire' && r.out === '' && r.low === '' && r.mark === 'fire', JSON.stringify(r)); assert.ok(said(r, /goes out/) && !r.said.some((t) => /is destroyed/.test(t)) && r.fires === 0 && r.kn[1] === false, JSON.stringify(r));
+    });
+
+    await step('he will not be broken off his feet: a blow moves him not at all, and a long hold holds him to its end', async () => {
+      const r = await Q(() => { const o = {}; let e = __put('p95_flambeau', 1.4); e.def = Object.assign({}, e.def, { speed: 0 }); const y = e.y; __swing(); __run(0.8); o.hurt = 1000 - e.hp; o.y = Math.abs(e.y - y); o.bash = ARMS12.planKnock(e, 1).dist; e = __put('p95_flambeau', 2.2); e.stun = 3; o.held = __until(() => __k() !== 'stun', 5); return o; });
+      assert.ok(r.hurt > 0 && r.y < 0.01 && r.bash === 0 && r.held > 2.8, JSON.stringify(r));
+    });
+    await step('staggered at any part of his drawing, the Lamplighter does not begin again at once', async () => {
+      const r = await Q(() => ['plant', 'draw', 'lift', 'flare', 'spent'].map((k) => { const e = __put('p92_lamplighter', 3); e.m223c = 0; __until(() => __k() === k, 12); G.player.hp = 400; const at = __k(); e.stun = 0.5; __run(0.1); const c = e.m223c; return [at === k, c > 5]; }));
+      assert.deepEqual(r, r.map(() => [true, true]));
+    });
+    await step('he draws only where there is floor for him all the way round: wherever you stand on the Tiers, no part of him is ever over the gulf or in a wall', async () => {
+      const r = await Q(() => { const o = { rings: 0, no: 0, bad: [], broke: 0 }; loadMap('p92_tiers', { x: 80.5, y: 33.5, dir: -Math.PI / 2 }); const pts = []; for (let y = 22; y < 44; y += 1.9) for (let x = 72; x < 92; x += 1.9) pts.push([x, y]);
+        const kp = G.ents.find((q) => q.type === 'p92_lamplighter'); o.kp = [kp.x, kp.y]; o.z0 = G.map.groundAt(kp.x, kp.y); const floor = (x, y) => !G.map.isBlocked(x | 0, y | 0) && Math.abs(G.map.groundAt(x, y) - o.z) < 1.2;
+        for (const [x, y] of pts) { loadMap('p92_tiers', { x, y, dir: 0 }); G.state = 'play'; G.fadeT = 0; G.player.hp = G.player.hpMax = 400; o.z = G.map.groundAt(x, y); const e = G.ents.find((q) => q.type === 'p92_lamplighter'); if (!floor(x, y) || Math.abs(o.z - o.z0) > 1) continue; let at = null; for (let a = 0; a < 6.28 && !at; a += 0.4) { const ex = x + Math.cos(a) * 3, ey = y + Math.sin(a) * 3; if ([[0, 0], [0.25, 0], [-0.25, 0], [0, 0.25], [0, -0.25]].every(([p, q]) => floor(ex + p, ey + q)) && los(ex, ey, x, y)) at = [ex, ey]; } if (!at) continue;
+          for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].kind === 'enemy' && G.ents[i] !== e) G.ents.splice(i, 1); e.x = at[0]; e.y = at[1]; e.hidden = false; e.passive = false; e.state = 'chase'; e.alertT = 99; e._tgSeen = true; e.hp = e.hpMax = 999; e.m223c = 0; let drew = false, closed = false;
+          for (let i = 0; i < 420; i++) { Engine.cam.x = x; Engine.cam.y = y; G.player.hp = 400; update(1 / 60); const k = e.m223 && e.m223.k; if (k === 'draw') { drew = true; if (![[0, 0], [0.2, 0], [-0.2, 0], [0, 0.2], [0, -0.2]].every(([p, q]) => floor(e.x + p, e.y + q))) { o.bad.push([x, y, e.x.toFixed(2), e.y.toFixed(2)].join(',')); break; } } if (k === 'lift') { closed = true; break; } if (drew && k === 'spent') break; if (!drew && i > 60) break; }
+          (o.map = o.map || []).push([x, y, closed ? 'O' : drew ? 'x' : '.']); if (closed) o.rings++; else if (drew) { o.broke++; o.at = [x, y]; } else o.no++; }
+        const ys = [...new Set(o.map.map((q) => q[1]))]; o.map = ys.map((y) => { let l = y.toFixed(1) + ' '; for (let x = 72; x < 92; x += 1.9) { const q = o.map.find((v) => v[1] === y && Math.abs(v[0] - x) < 0.01); l += q ? q[2] : ' '; } return l; }); return o; });
+      console.log('     ' + JSON.stringify(r)); assert.deepEqual(r.bad, []); assert.ok(r.rings > 5 && r.no > 0 && r.broke === 0, JSON.stringify(r));
+    });
+    await step('turned aside, the Brother-Captain goes on to the next part of his service; and the low one goes under a guard', async () => {
+      const r = await Q(() => { const o = {}; let e = __put('p95_sant', 1.6); __until(() => __k() === 'bring', 4); __until(() => e.m223 && e.m223.hit, 2); e.stun = 0.9; o.next = (__until(() => e.m223 && e.m223.k !== 'bring', 6), __k()); e = __put('p95_sant', 1.6); e.m223n = 1; __until(() => __k() === 'pass', 4); UPG.blocking = true; UPG.parryCool = 1; UPG.parryWindow = 1; const h = G.player.hp; __until(() => __k() !== 'pass', 2); o.lost = h - G.player.hp; UPG.blocking = false; o.said = __said.slice(); return o; });
+      assert.ok(r.next === 'lower' && r.lost >= 5 && said(r, /under your guard/), JSON.stringify(r));
+    });
+    await step('to one who is proof against fire it is nothing: no harm, no burning coat, and no word of either', async () => {
+      const r = await Q(() => { const o = {}, f0 = GEAR201.fireMul; GEAR201.fireMul = () => 0; try { const e = __put('p95_sant', 1.9); e.m223n = 2; __until(() => __k() === 'bow', 6); CHURCH223.lay(12.5, 20.5, { t: 5 }); const h = G.player.hp; __run(1); o.lost = h - G.player.hp; o.coat = CHURCH223.S.coat; o.said = __said.slice(); } finally { GEAR201.fireMul = f0; } return o; });
+      assert.ok(r.lost === 0 && r.coat === 0 && !said(r, /coat has caught|standing in it/), JSON.stringify(r));
     });
 
     // ---- all three, and the pictures
@@ -126,8 +153,8 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.deepEqual(r, []);
     });
     await step('leaving the place puts out every fire, and your coat; none of it is saved', async () => {
-      const r = await Q(() => { const e = __put('p92_lamplighter', 3); e.m223c = 0; __until(() => __k() === 'draw', 3); __run(1.5); CHURCH223.S.coat = 3; const n = CHURCH223.fires.length; loadMap('whispergrove'); return { n, f: CHURCH223.fires.length, c: CHURCH223.S.coat, ents: G.ents.filter((q) => q.m223).length, act: e.m223 }; });
-      assert.ok(r.n > 5 && r.f === 0 && r.c === 0 && r.ents === 0 && !r.act, JSON.stringify(r));
+      const r = await Q(() => { const e = __put('p92_lamplighter', 3); e.m223c = 0; __until(() => __k() === 'draw', 3); __run(1.5); CHURCH223.S.coat = 3; const n = CHURCH223.fires.length, snap = JSON.stringify(snapshotGame()); loadMap('whispergrove'); return { n, f: CHURCH223.fires.length, c: CHURCH223.S.coat, ents: G.ents.filter((q) => q.m223).length, act: e.m223, saved: /m223|p223_flame/.test(snap) }; });
+      assert.ok(!r.saved && r.n > 5 && r.f === 0 && r.c === 0 && r.ents === 0 && !r.act, JSON.stringify(r));
     });
     await step('the same fight twice is the same fight', async () => {
       const r = await Q(() => { const run = (t) => { __put(t, 2.4); let s = 7; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; const o = []; for (let i = 0; i < 700; i++) { update(1 / 60); if (i % 50 === 0) o.push(__k() + G.player.hp + ':' + __e.x.toFixed(4) + ',' + __e.y.toFixed(4)); } Math.random = () => __R; return o.join('|'); }; return ['p95_flambeau', 'p92_lamplighter', 'p95_sant'].filter((t) => run(t) !== run(t)); });

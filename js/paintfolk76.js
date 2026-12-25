@@ -275,7 +275,7 @@ const PAINTFOLK = (() => {
       if (k === 'R' && cur.wp && ref.wp) { const sl = (cur.wp.slide || 0) * K, wd = cur.wp.d; set('weapon', fromTo(ref.wp.d, wd), sl ? add(hand, [wd[0] * sl, wd[1] * sl, wd[2] * sl]) : hand, J0.handR);
         // (Phase 223) what stands at the head of a stave (a flame: bone 'flame') goes with it, and is left out when it has sunk
         // (P.low); and a thing let out to the length of its chain is drawn by whoever swings it, not here (P.gone)
-        if ((P.low || 0) < 0.5) T.flame = T.weapon; if ((P.gone || 0) >= 0.5) { delete T.weapon; delete T.flame; } }
+        if ((P.low || 0) < 0.5) T.flame = Object.assign({}, T.weapon); if ((P.gone || 0) >= 0.5) { delete T.weapon; delete T.flame; } }
       const Rth = turn('hip' + k, 'knee' + k), Rs = turn('knee' + k, 'ankle' + k);
       const hip = at(root, Rp, 'root', 'hip' + k), knee = add(hip, mv(Rth, sub(J0['knee' + k], J0['hip' + k])));
       set('thigh' + k, Rth, hip, J0['hip' + k]); set('shin' + k, Rs, knee, J0['knee' + k]);

@@ -218,9 +218,9 @@ const MOVES221 = (() => {
     else if (e.stun > 0) mv = 'stagger';
     else if (M.flinchT > 0) { mv = M.flinch; prog = 1 - M.flinchT / 0.32; }
     else if ((e._spd || 0) > 0.25) { mv = O && O.walk && MV[O.walk] ? O.walk : 'walk'; M.ph = (M.ph || 0) + (O && O.back ? -1 : 1) * (e._spd || 0) * dt / 1.15; prog = ((M.ph % 1) + 1) % 1; }
-    else if (e.state === 'chase') mv = M.mv === 'alert' && M.t < 0.4 ? 'alert' : M.mv === 'idle' ? 'alert' : O && O.stand && MV[O.stand] ? O.stand : 'ready';
+    else if (e.state === 'chase') mv = (M.mv0 || M.mv) === 'alert' && M.t < 0.4 ? 'alert' : (M.mv0 || M.mv) === 'idle' ? 'alert' : O && O.stand && MV[O.stand] ? O.stand : 'ready';
     else mv = 'idle';
-    if (F.sheet.state) { const sfx = F.sheet.state(e); if (sfx && MV[mv + sfx]) { base = mv; mv += sfx; } }
+    if (F.sheet.state) { const sfx = F.sheet.state(e); if (sfx && MV[mv + sfx]) { base = mv; mv += sfx; } M.mv0 = base || mv; }
     if (mv !== M.mv) { M.mv = mv; M.t = 0; }
     const m = MV[mv]; if (!m) return null;
     if (prog == null) { const b = base || mv, period = m.period || (b === 'stagger' ? 1.1 : b === 'ready' ? 1.8 : b === 'alert' ? 0.4 : 1); prog = m.loop ? (M.t / period) % 1 : clamp(M.t / period, 0, 1); if (E.reduced() && m.loop && !/walk/i.test(mv) && !O) prog = 0; }

@@ -128,7 +128,7 @@ const OFFICE221 = (() => {
   const also = (e, fn) => { if (PS()) others.push([guestTurn() ? 'host' : 'guest', e, fn]); };
   function doOthers() { while (others.length) { const [who, e, fn] = others.shift(); let g = null, was = false; try { g = GUARD.state; was = g.inMelee; g.inMelee = true; } catch (err) { g = null; } try { PARTNER19.alsoOn(who, e, fn); } catch (err) { warnOnce('also', err); } finally { if (g) g.inMelee = was; } } }
   const heading = (e) => Math.atan2(Engine.cam.y - e.y, Engine.cam.x - e.x);
-  const walk = (e, a, k, dt) => moveWithSlide(e, Math.cos(a) * e.def.speed * k * dt, Math.sin(a) * e.def.speed * k * dt, e);
+  const walk = (e, a, k, dt) => moveWithSlide(e, Math.cos(a) * e.def.speed * (e.slowed ? 0.6 : 1) * k * dt, Math.sin(a) * e.def.speed * (e.slowed ? 0.6 : 1) * k * dt, e);
   // whoever he is after is moved by him (hauled in, shoved off), as far as walls let them
   function drag(a, s) {
     const c = Engine.cam, dx = Math.cos(a) * s, dy = Math.sin(a) * s;

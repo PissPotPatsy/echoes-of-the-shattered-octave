@@ -7,11 +7,11 @@
 | What he does | Where it comes from |
 |---|---|
 | Marches at you, and runs if you run | "coming at a run" (Book Two, Part Two, l.3047) |
-| Never flinches, gives ground or stops for a wound. A Song that holds a man for longer still holds him | the approved list |
+| Never flinches, gives ground or stops for a wound. A parry stops his blow but does not stagger him. A Song that holds a man for longer still holds him | the approved list |
 | Lets out chain (0.85 s), and the censer goes round him three times. It finds you at the end of the chain | "their censers swinging" (l.3029) |
 | Close against him the chain is too long to touch you | the approved list |
 | Stay there and he winds the chain round his fist (1 s) and strikes with what is left: step out | Crane "with the chain wrapped around his fist" (Book One, l.181). Added |
-| Every third time he lifts it over his head and brings it down in a line before him: step aside | the approved list |
+| Every third time he lifts it over his head and brings it down in a line before him: step aside | the approved list. The small fire it leaves is added |
 | Put down, he sits with his censer in his lap | Book Four, Part One, l.758 |
 
 The chain round the fist was added because without it the safe place inside the swing would have ended the fight.
@@ -21,19 +21,20 @@ The chain round the fist was added because without it the safe place inside the 
 | What he does | Where it comes from |
 |---|---|
 | Sets the lit end of the stave on the boards, and runs a ring of fire round you (about 4 s) | the approved list |
-| Closes it, lifts the stave, brings it down, and everything inside burns | the Flambeaux "raised" a stave and its fire "flared" (Book One, l.2271) |
-| Cross the line first, and he has drawn it round nobody: he leans on his stave for 1.5 s | the approved list |
+| Closes it, lifts the stave, brings it down, and everything inside burns | added, from the Flambeaux who "raised" a stave and its fire "flared" (Book One, l.2271) |
+| Cross the line first, and he has drawn it round nobody: he leans on his stave for 1.5 s | crossing it is in the approved list; the leaning is added |
 | Will not cross his own fire. Over it he pushes you with the shaft | the approved list |
-| Near him, sweeps the stave round before him and leaves fire along it | the approved list |
+| Near him, sweeps the stave round before him and leaves fire along it | the sweep is in the approved list; the fire along it is added |
 
 - He used to drop fire where you stood every five and a half seconds. That is gone: he only burns what he draws.
-- He never draws over the edge of the hanging square.
+- He begins a ring only where there is floor for him all the way round. Near an edge or a wall he fights you with the stave alone.
 
 ## Brother-Captain Aurel Sant
 
 | What he does | Where it comes from |
 |---|---|
-| Always the same order: the stave high and down in a line; the stave low and round; both hands wide, and the fire climbs; then he bows | "almost a service" (the approved list) |
+| Always the same order: the stave high and down in a line; the stave low and round; both hands wide, and the fire climbs; then he bows | "almost a service" (the approved list). The bow is added |
+| The low one goes under a guard: only a step back saves you | added, so that it is not the Lamplighter's sweep over again |
 | When his hands open, stand close to him or stand off: the light falls in the ring between, and the ring is drawn on the ground | added, from the list's "both hands wide" |
 | His fire is his life. As he fails it sinks into its cage, his reach shortens, and the shade that holds the white off you both draws in | Crane's fire, as high as a forearm, then guttering (Book Two, Part Two, l.1581 to 1595); "burning as long as faith did" (Book Four, Part One, l.790) |
 | Where his stave comes down it burns, and the white stands off it for a while | as before (Phase 95), but where he strikes |
@@ -45,6 +46,7 @@ A thin line on the ground shows how far his shade goes.
 
 - Fire on the ground burns whoever stands in it (5 a second). Fire that has hit you takes in your coat for three seconds more ("Her coat was on fire", Book Four, Part One, l.762).
 - What is fire-proof (Phase 201) counts against both.
+- In the book glass-fire burns until its bearer's faith goes (Book Four, Part One, l.796 and 810). Here it burns out in seconds, so that it can be fought. [PROPOSED]
 
 ## The Nineteen
 
@@ -65,7 +67,8 @@ The host decides and the guest sees it: what each is doing, the censer going rou
 ## Left, and for the owner
 
 - All the numbers are guesses until he has played.
-- Three things here are Claude's and not in the approved list: the chain round the fist, the burning coat, and standing close or far when Sant opens his hands.
+- These are Claude's and not in the approved list: the chain round the fist; the small fire where the censer comes down; the flare when the ring is closed; the Lamplighter leaning on his stave after it; the fire his sweep leaves; the burning coat; standing close or far when Sant opens his hands; the low stroke that goes under a guard; and Sant's bow.
+- Two of the moves are alike in one way: the Flambeau's censer brought down and Sant's high stroke are both a line you step out of.
 
 ## Checked
 

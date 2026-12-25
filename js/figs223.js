@@ -35,8 +35,8 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
         const COCK = { wpn: R(-14, -8, 14, [-0.2, -0.3, 0.9], -24), armL: F.LEFT(F.SL(-6, 24, -20)), twC: 0.6, turn: -0.15, lean: -0.08, ...legs(0.25, 0.2, -0.3) };
         const PUNCH = { wpn: R(12, 32, -12, [0.25, 0.85, -0.45], -24), armL, twC: -0.55, turn: 0.2, lean: 0.24, fwd: 7, headPitch: 0.2, ...legs(0.6, 0.55, -0.45) };
         const BACK = { wpn: R(-4, -8, 34, [-0.1, -0.85, 0.5]), armL: F.LEFT(F.SL(-4, 26, -16)), twC: 0.35, turn: -0.1, lean: -0.16, headPitch: 0, ...legs(0.32, 0.2, -0.32) };
-        const TOP = { wpn: R(4, 14, 34, [0, 0.35, 0.95]), armL, twC: 0, lean: 0.02, ...legs(0.4, 0.35, -0.35) };
-        const DOWN = { wpn: R(12, 32, -20, [0.05, 0.85, -0.55], 26), armL, twC: -0.35, lean: 0.36, fwd: 9, headPitch: 0.3, ...legs(0.68, 0.7, -0.48) };
+        const TOP = { gone: 1, wpn: R(4, 14, 34, [0, 0.35, 0.95]), armL, twC: 0, lean: 0.02, ...legs(0.4, 0.35, -0.35) };
+        const DOWN = { gone: 1, wpn: R(12, 32, -20, [0.05, 0.85, -0.55], 26), armL, twC: -0.35, lean: 0.36, fwd: 9, headPitch: 0.3, ...legs(0.68, 0.7, -0.48) };
         // "He sat down in the yard ... with his censer in his lap still burning" (Book Four, Part One, l.758)
         const SAT = { wpn: R(16, 20, -36, [0.1, 0.25, -0.96], -28), armL: F.LEFT(F.SL(-20, 20, -36)), lean: -0.02, sink: 50, headPitch: 0.45, legL: { a: 0.5, k: 0.8, f: 0 }, legR: { a: 0.4, k: 0.7, f: 0 } };
         return {
@@ -47,7 +47,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
           wrap: F.pose(12, [[0, G({})], [0.2, S(Object.assign(wind(0), { wpn: R(-4, 26, -6, [0.1, 0.3, -0.95], -8) }))], [0.4, S(wind(1.6))], [0.55, S(wind(3.1))], [0.7, S(wind(4.7))], [1, S(COCK)]]),
           short: F.pose(8, [[0, S(COCK)], [0.4, S(PUNCH)], [0.65, S(PUNCH)], [1, G({})]], { cut: [0, 0.4] }),
           lift: F.pose(10, [[0, G({})], [0.6, S(BACK)], [1, S(Object.assign({}, BACK, { lean: -0.2 }))]]),
-          down: F.pose(10, [[0, S(BACK)], [0.22, S(TOP)], [0.45, S(DOWN)], [0.7, S(DOWN)], [1, G({})]], { cut: [0, 0.45] }),
+          down: F.pose(10, [[0, S(BACK)], [0.09, S(Object.assign({}, BACK, { gone: 1 }))], [0.22, S(TOP)], [0.45, S(DOWN)], [0.7, S(DOWN)], [1, G({})]], { cut: [0, 0.45] }),
           death: F.pose(12, [[0, G({ headPitch: -0.05 })], [0.3, S(Object.assign({}, SAT, { sink: 22, headPitch: 0.15 }))], [0.62, S(SAT)], [0.8, S(Object.assign({}, SAT, { headPitch: 0.3 }))], [1, S(Object.assign({}, SAT, { headPitch: 0.6, lean: 0.05 }))]]),
         };
       },

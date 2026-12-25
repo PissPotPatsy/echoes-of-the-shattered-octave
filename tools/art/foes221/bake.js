@@ -12,7 +12,7 @@ const HERE = __dirname, ROOT = path.join(HERE, '..', '..', '..'), FILE = path.jo
 const LIST = {
   golem: ['golem', 'golem', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['wind', 1], _a2: ['swing', 0.6] }],
   teller: ['bosun', 'teller', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['fourUp', 1], _a2: ['fourHit', 0.5] }],
-  flambeau: ['p95_flambeau', 'flambeau', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['lift', 1], _a2: ['down', 0.55] }],
+  flambeau: ['p95_flambeau', 'flambeau', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['lift', 1], _a2: ['short', 0.5] }],
   lamplighter: ['p92_lamplighter', 'lamplighter', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['back', 1], _a2: ['sweep', 0.5] }],
   sant: ['p95_sant', 'sant', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['raise', 1], _a2: ['bring', 0.55], _kneel: ['death', 1] }],
   nineteen: ['p94_nineteen', 'nineteen', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['wind', 1], _a2: ['strike', 0.55] }],

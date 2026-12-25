@@ -13,7 +13,7 @@
 //                    ("a Flambeau ... raised his stave, and the white-gold fire in its cage flared", Book One, l.2271). Cross the
 //                    line before he closes it (or through it, and your coat burns): he stands spent. Fire on the boards is a wall
 //                    to him too; over it he can only push you with the shaft. Near him he sweeps the stave round before him.
-//    Aurel Sant      almost a service, always in the same order: the stave high, and down in a line; the stave low, and round; both
+//    Aurel Sant      almost a service, always in the same order: the stave high, and down in a line; the stave low, and round, under a guard; both
 //                    hands wide, and the fire climbs: stand close to him, or stand off. Then he bows. "Burning as long as faith
 //                    did" (Book Four, Part One, l.790): his fire is his life. As he fails it sinks: his reach shortens, and so
 //                    does the shade that keeps the white off you both. He is not killed: it goes out, and he kneels.
@@ -42,7 +42,7 @@ const CHURCH223 = (() => {
       letOut: 0.85, turn: 0.8, turns: 3, inner: 1.2, outer: 2.65, R: 2.15, ringDmg: [3, 7], gather: 0.6,
       wrap: 1.05, short: 0.5, shortAt: 0.4, shortR: 1.4, shortArc: 1.0,
       lift: 0.9, lock: 0.28, down: 0.6, downAt: 0.42, downR: 2.5, wide: 0.42, downDmg: [6, 12] },
-    LAMP: { first: 2.0, every: 7.5, near: 4.6, plant: 0.8, R: 2.0, v: 3.5, gap: 0.3, most: 7.5, out: 0.35, line: 0.3, burns: 6.5,
+    LAMP: { first: 2.0, every: 7.5, again: 0.8, near: 4.6, plant: 0.8, R: 2.0, v: 3.5, gap: 0.3, most: 7.5, out: 0.35, line: 0.3, burns: 6.5,
       lift: 0.9, flare: 0.5, flareAt: 0.4, flareDmg: [9, 15], spent: 1.5, wall: 0.55,
       reach: 1.95, back: 0.85, sweep: 0.55, sweepAt: 0.42, arc: 1.15, after: 0.5, close: 1.15, set: 0.4, push: 0.45, pushAt: 0.35, pushR: 2.1, pushArc: 0.6, pushTo: 1.6, pushDmg: [2, 4] },
     SANT: { pace: 0.75, rest: 0.6, raise: 1.15, lock: 0.3, bring: 0.6, bringAt: 0.44, L: [1.35, 1.15], wide: 0.45, mark: [3, 6], markR: 0.6,
@@ -56,7 +56,7 @@ const CHURCH223 = (() => {
     plant: 'The Lamplighter sets the lit end of his stave on the ground, and the ground takes fire.', draws: 'He is drawing a ring round you. Cross the line before he closes it.', closed: 'The ring is closed. He lifts his stave, and the fire in it climbs.', flare: 'He brings the stave down, and everything inside the ring burns.',
     crossed: 'You are over the line, and he has drawn it round nobody. He leans on his stave.', wall: 'He will not cross his own fire.', sweep: 'He sweeps the stave round, and fire runs along the ground after it.', push: 'He shoves you back with the shaft of the stave.',
     raise: 'The Brother-Captain lifts his stave high.', lower: 'The Brother-Captain lowers his stave.', open: 'He opens both his hands, and the fire climbs. Stand close to him, or stand off.', bless: 'The light comes down all round him, and you are standing in it.', close: 'It falls all round him, and not on you.',
-    gutter: 'The fire in his stave gutters, and sinks into its cage. The shade round you both draws in.', bow: 'He bows his head over the stave.',
+    gutter: 'The fire in his stave gutters, and sinks into its cage. The shade round you both draws in.', bow: 'He bows his head over the stave.', under: 'The stave goes low, under your guard.',
     coat: 'Your coat has caught.', src: 'Glass-fire',
   };
   const S = { coat: 0, acc: 0, cx: null, told: {}, st: { rings: 0, ringHits: 0, inside: 0, wraps: 0, shorts: 0, downs: 0, downHits: 0, draws: 0, closed: 0, flares: 0, crossed: 0, sweeps: 0, pushes: 0, walls: 0, raises: 0, brought: 0, passes: 0, blessed: 0, bows: 0, laid: 0, coats: 0 } };
@@ -99,17 +99,19 @@ const CHURCH223 = (() => {
   const onFire = (x, y) => { for (const f of fires) if (f.r > 0 && f.map === G.mapId && Math.hypot(f.x - x, f.y - y) < f.r) return true; return false; };
   // on the Pilgrim Chain the white stands off it (js/pilgrim95.js shadeAt)
   const shades = (x, y) => { for (const f of seen()) if (f.k === 1 && Math.hypot(f.x - x, f.y - y) < 1.9) return true; return false; };
-  function catchCoat() { const R = guestTurn() ? G2 : S; if (R.coat <= 0) { S.st.coats++; say(TX.coat, 'bad', 2200); } R.coat = B.FIRE.coat; }
+  // what fire does to whoever is being struck: nothing at all, to one who is proof against it (js/gear201.js)
+  const fireK = () => { try { return GEAR201.fireMul(); } catch (e) { return 1; } };
+  function catchCoat() { if (!(fireK() > 0)) return; const R = guestTurn() ? G2 : S; if (R.coat <= 0) { S.st.coats++; say(TX.coat, 'bad', 2200); } R.coat = B.FIRE.coat; }
   // hurt by fire, not by a blow: no guard turns it, and what is fire-proof counts (js/gear201.js). Run as whoever is burning
   function scorch(n) { const p = G.player; p.hp -= n; if (!guestTurn()) G.hurtT = 0.12; if (p.hp <= 0 && !guestTurn()) die(TX.src); }
   function burnTick(R, x, y, dt) {
     const on = onFire(x, y); if (!on && !(R.coat > 0)) { R.acc = 0; return; }
     if (R.coat > 0) R.coat = Math.max(0, R.coat - dt);
-    let k = 1; try { k = GEAR201.fireMul(); } catch (e) { /* none */ } R.acc += dt * (on ? B.FIRE.hurt : B.FIRE.coatHurt) * k;
+    R.acc += dt * (on ? B.FIRE.hurt : B.FIRE.coatHurt) * fireK();
     if (R.acc >= 1) { const n = Math.floor(R.acc); R.acc -= n; scorch(n); }
   }
   const burning = () => (isGuest() ? !!(far && far.b) : S.coat > 0 || onFire(cam().x, cam().y));
-  // "White-gold. High and bright and untroubled ... without smoke, without sound" (Book Four, Part One, l.790): four pictures of a
+  // "High and bright and untroubled" (Book Four, Part One, l.790): four pictures of a
   // low flame of a few tongues, drawn once, by sums and never by chance
   const FLAMES = 4;
   function flames() {
@@ -206,7 +208,13 @@ const CHURCH223 = (() => {
 
   // ---------------------------------------------------------------- the Lamplighter of the Seventh Chain
   // where the ring round (cx, cy) lies in direction a: drawn in where the floor ends or a wall stands
-  function onRing(o, a, e) { for (let r = LA.R; r > 0.9; r -= 0.2) { const x = o.cx + Math.cos(a) * r, y = o.cy + Math.sin(a) * r; if (open(x, y) && !postAt(x, y, e)) return [x, y]; } return null; }
+  const room = (x, y, e) => open(x, y) && open(x + 0.22, y) && open(x - 0.22, y) && open(x, y + 0.22) && open(x, y - 0.22) && !postAt(x, y, e);   // (he is as wide as that)
+  function onRing(o, a, e) { for (let r = LA.R; r > 0.9; r -= 0.2) { const x = o.cx + Math.cos(a) * r, y = o.cy + Math.sin(a) * r; if (room(x, y, e)) return [x, y]; } return null; }
+  // is there floor for a whole ring round (cx, cy), and for him to walk to it and all the way round? If not he does not begin one
+  function fits(e, cx, cy) {
+    const o = { cx, cy }, a0 = Math.atan2(e.y - cy, e.x - cx), way = (p, q) => { const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 0.12); for (let i = 1; i <= n; i++) if (!room(p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n, e)) return false; return true; };
+    let p = [e.x, e.y]; for (let i = 0; i <= 50; i++) { const q = onRing(o, a0 + i / 50 * PI2, e); if (!q || !way(p, q)) return false; p = q; } return true;
+  }
   // whoever he has begun a ring round is the one he finishes it on (js/partner19.js would have him think again)
   const keep = (e, o) => { if (PS()) { o.who = o.who || (guestTurn() ? 'guest' : 'host'); e.p19t = o.who; e.p19r = 1; } };
   const face = (e, a) => { e.m222f = normAng(a); e.gaze = e.m222f; };
@@ -217,9 +225,10 @@ const CHURCH223 = (() => {
       const c = cam(); o.out = Math.hypot(c.x - o.cx, c.y - o.cy) > LA.R + LA.out ? o.out + dt : 0;
       if (o.out > 0.12) { S.st.crossed++; say(TX.crossed, 'good', 2800); act(e, 'spent'); return; }
       if (o.t >= o.dur) { act(e, 'spent'); return; }
-      for (let left = LA.v * dt; left > 1e-6;) {
+      for (let left = LA.v * (e.slowed ? 0.6 : 1) * dt; left > 1e-6;) {
         const s = Math.min(0.06, left), p = onRing(o, o.a, e), dx = p ? p[0] - e.x : 0, dy = p ? p[1] - e.y : 0, d = Math.hypot(dx, dy);
-        if (d < 0.03) { if (p) o.on = true; else left -= s; o.a += o.way * 0.05 / LA.R; if (o.on) o.went += 0.05 / LA.R; }   // (no floor that way: he passes it by)
+        if (!p || (d >= 0.03 && !room(e.x + dx / d * Math.min(s, d), e.y + dy / d * Math.min(s, d), e))) { act(e, 'spent'); return; }   // (no floor that way: he leaves it)
+        if (d < 0.03) { o.on = true; o.a += o.way * 0.05 / LA.R; o.went += 0.05 / LA.R; }
         else { const m = Math.min(s, d); left -= m; e.x += dx / d * m; e.y += dy / d * m; face(e, Math.atan2(dy, dx)); }
         if (o.on && (!o.last || Math.hypot(e.x - o.last[0], e.y - o.last[1]) >= LA.gap)) { if (o.last) lay(o.last[0], o.last[1], { t: LA.burns }); o.last = [e.x, e.y]; }
         if (o.went >= PI2) { if (o.last) lay(o.last[0], o.last[1], { t: LA.burns }); S.st.closed++; say(TX.closed, 'bad', 2200); act(e, 'lift', { cx: o.cx, cy: o.cy }); return; }
@@ -231,7 +240,7 @@ const CHURCH223 = (() => {
         o.hit = true; S.st.flares++; sfx('hit', { metal: true }, { blunt: true });
         for (const f of fires) f.t = Math.min(f.t, 1.2);
         for (let i = 0; i < 12; i++) { const a = i * 2.39996, r = LA.R * 0.85 * Math.sqrt((i + 0.5) / 12); lay(o.cx + Math.cos(a) * r, o.cy + Math.sin(a) * r, { r: 0.0001, t: 0.8, k: 2 }); }
-        each(e, () => { if (Math.hypot(cam().x - o.cx, cam().y - o.cy) > LA.R - 0.1) return; unguarded(() => damagePlayer(rndi(LA.flareDmg[0], LA.flareDmg[1]), TX.src)); if (!G.dead) { catchCoat(); say(TX.flare, 'bad', 2600); } });
+        each(e, () => { if (Math.hypot(cam().x - o.cx, cam().y - o.cy) > LA.R - 0.1) return; unguarded(() => damagePlayer(rndi(LA.flareDmg[0], LA.flareDmg[1]), TX.src)); if (!G.dead && fireK() > 0) { catchCoat(); say(TX.flare, 'bad', 2600); } });
       }
       if (o.t >= o.dur) act(e, 'spent');
     },
@@ -258,6 +267,7 @@ const CHURCH223 = (() => {
     const wall = walled(e, a, 0.25);
     if (level(e)) {
       if (wall && dist < LA.pushR - 0.1) return act(e, 'set');
+      if (!wall && e.m223c <= 0 && dist < LA.near && !fits(e, cam().x, cam().y)) e.m223c = LA.again;
       if (!wall && e.m223c <= 0 && dist < LA.near) { say(TX.plant, 'warn', 2600); return act(e, 'plant'); }
       if (dist < LA.close && (e.m223n = (e.m223n || 0) + 1) % 2) return act(e, 'set');
       if (dist < LA.reach - 0.1) return act(e, 'back');
@@ -275,25 +285,25 @@ const CHURCH223 = (() => {
     raise(e, o) { if (o.t < o.dur - SA.lock) o.a = heading(e); if (o.t >= o.dur) act(e, 'bring', { a: o.a == null ? heading(e) : o.a }); },
     bring(e, o) {
       if (!o.hit && o.t >= o.dur * SA.bringAt) {
-        o.hit = true; const L = reachOf(e, SA.L), d = clamp(away(e), 0.9, L); sfx('hit', { metal: true }, { blunt: true });
+        o.hit = true; next(e); const L = reachOf(e, SA.L), d = clamp(away(e), 0.9, L); sfx('hit', { metal: true }, { blunt: true });
         each(e, () => { if (inLine(e, o.a, L, SA.wide) && hit(e, e.def.dmg, { heavy: true }) === 'hit') S.st.brought++; });
         lay(e.x + Math.cos(o.a) * d, e.y + Math.sin(o.a) * d, { r: SA.markR, t: SA.mark[0] + SA.mark[1] * fire(e), k: 1 });
       }
-      if (o.t >= o.dur) { next(e); rest(e, SA.rest); }
+      if (o.t >= o.dur) rest(e, SA.rest);
     },
     lower(e, o) { if (o.t < o.dur - SA.lock) o.a = heading(e); if (o.t >= o.dur) act(e, 'pass', { a: o.a == null ? heading(e) : o.a }); },
     pass(e, o) {
-      if (!o.hit && o.t >= o.dur * SA.passAt) { o.hit = true; sfx('swing', { twoHanded: true }); each(e, () => { if (away(e) <= reachOf(e, SA.P) && sight(e) && off(e, o.a) <= SA.arc && hit(e, SA.passDmg) === 'hit') S.st.passes++; }); }
-      if (o.t >= o.dur) { next(e); rest(e, SA.rest); }
+      if (!o.hit && o.t >= o.dur * SA.passAt) { o.hit = true; next(e); sfx('swing', { twoHanded: true }); each(e, () => { if (away(e) > reachOf(e, SA.P) || !sight(e) || off(e, o.a) > SA.arc) return; const up = UPG.blocking; if (unguarded(() => hit(e, SA.passDmg)) === 'hit') { S.st.passes++; if (up && !guestTurn()) say(TX.under, 'bad', 2200); } }); }   // low: under a guard. Step back
+      if (o.t >= o.dur) rest(e, SA.rest);
     },
     open(e, o) { if (o.t >= o.dur) act(e, 'bless'); },
     // the light falls in a ring: not on whoever stands close, nor on whoever stands off
     bless(e, o) {
       if (!o.hit && o.t >= o.dur * SA.blessAt) {
-        o.hit = true; try { Audio_.sfx.bell(); } catch (err) { /* silent */ }
-        each(e, () => { const d = away(e); if (d > shade(e) + SA.past || !sight(e)) return; if (d < SA.inner) { say(TX.close, 'good', 2200); return; } unguarded(() => damagePlayer(rndi(SA.blessDmg[0], SA.blessDmg[1]), TX.src)); if (!G.dead) { S.st.blessed++; catchCoat(); say(TX.bless, 'bad', 2600); } });
+        o.hit = true; next(e); try { Audio_.sfx.bell(); } catch (err) { /* silent */ }
+        each(e, () => { const d = away(e); if (d > shade(e) + SA.past || !sight(e)) return; if (d < SA.inner) { say(TX.close, 'good', 2200); return; } unguarded(() => damagePlayer(rndi(SA.blessDmg[0], SA.blessDmg[1]), TX.src)); if (!G.dead && fireK() > 0) { S.st.blessed++; catchCoat(); say(TX.bless, 'bad', 2600); } });
       }
-      if (o.t >= o.dur) { next(e); S.st.bows++; say(TX.bow, 'good', 2000); act(e, 'bow'); }
+      if (o.t >= o.dur) { S.st.bows++; say(TX.bow, 'good', 2000); act(e, 'bow'); }
     },
     bow(e, o) { if (o.t >= o.dur) rest(e, 0.2); },
   };
@@ -318,8 +328,9 @@ const CHURCH223 = (() => {
   // before his step: a Flambeau does not flinch (a Song or a hammer that holds a man longer still holds him); staggered, the others
   // lose what they were doing; and nobody goes on with it who has stopped fighting
   function before(e) {
-    if (kindOf(e) === 'flambeau' && e.stun > 0 && e.stun <= FL.stay) e.stun = 0;
-    if (e.m223 && (e.stun > 0 || e.state !== 'chase')) { const k = e.m223.k; e.m223 = null; e.m223w = 0; if (kindOf(e) === 'lamplighter' && /^(draw|lift)$/.test(k)) e.m223c = LA.every; }
+    // (a new one is judged as it is given him, not as it runs out)
+    if (kindOf(e) === 'flambeau') { const was = e.m223s > 0 ? e.m223s : 0; if (e.stun > was + 1e-6 && e.stun <= FL.stay) e.stun = was; e.m223s = e.stun > 0 ? e.stun : 0; }
+    if (e.m223 && (e.stun > 0 || e.state !== 'chase' || e._p12netEnt)) { const k = e.m223.k; e.m223 = null; e.m223w = 0; if (kindOf(e) === 'lamplighter' && k !== 'back' && k !== 'sweep' && k !== 'set' && k !== 'push') e.m223c = LA.every; }
   }
 
   // ---------------------------------------------------------------- drawn over the view: the censer on its chain, the edge of the shade
@@ -368,7 +379,7 @@ const CHURCH223 = (() => {
   // ---------------------------------------------------------------- every frame
   function reset() {
     fires.length = 0; dirty = 1; far = null; for (const e of ents.values()) { const j = G.ents ? G.ents.indexOf(e) : -1; if (j >= 0) G.ents.splice(j, 1); } ents.clear();
-    S.coat = G2.coat = S.acc = G2.acc = 0; S.told = {}; try { for (const e of G.ents) if (kindOf(e)) { e.m223 = null; e.m223w = 0; e.m223c = null; e.m223n = 0; e._m223g = null; e.m222f = null; } } catch (err) { /* no world */ }
+    S.coat = G2.coat = S.acc = G2.acc = 0; S.told = {}; try { for (const e of G.ents) if (kindOf(e)) { e.m223 = null; e.m223w = 0; e.m223c = null; e.m223n = 0; e.m223s = 0; e._m223g = null; e.m222f = null; } } catch (err) { /* no world */ }
   }
   function tick(dt) {
     if (!isGuest()) {
@@ -376,7 +387,7 @@ const CHURCH223 = (() => {
       for (let i = fires.length - 1; i >= 0; i--) { const f = fires[i]; f.t -= dt; if (f.t <= 0 || f.map !== G.mapId) { fires.splice(i, 1); dirty = 1; } }
       if (fires.length || S.coat > 0) { if (!(ps && ps.hostDown) && !G.dead) burnTick(S, cam().x, cam().y, dt); }
       if (ps && !ps.down && (fires.length || G2.coat > 0)) PARTNER19.alsoOn('guest', null, () => burnTick(G2, cam().x, cam().y, dt)); else if (!ps) G2.coat = 0;
-      if (G.dead) S.coat = 0;
+      if (G.dead || (ps && ps.hostDown)) S.coat = 0; if (ps && ps.down) G2.coat = 0;   // (down: it is out)
     }
     picture();
     if (burning() && !G.dead) { try { if (/^(p223-burn)?$/.test(document.getElementById('fx').className)) fx('p223-burn', 160); } catch (e) { /* no overlay */ } }
@@ -385,7 +396,7 @@ const CHURCH223 = (() => {
     const _eu = enemyUpdate; enemyUpdate = function (e) { if (!e.dead && kindOf(e)) { try { before(e); } catch (err) { warnOnce('before', err); } } return _eu.apply(this, arguments); };
     const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.map && G.player && G.state === 'play') tick(dt); } catch (e) { warnOnce('tick', e); } return r; };
     const _dh = drawHUD; drawHUD = function () { try { draw(); } catch (e) { warnOnce('draw', e); } return _dh.apply(this, arguments); };   // before the hands are drawn: the ground and the chain are behind them
-    const _lm = loadMap; loadMap = function () { reset(); return _lm.apply(this, arguments); };
+    const _lm = loadMap; loadMap = function () { reset(); const r = _lm.apply(this, arguments); try { if (G.ents.some(kindOf)) flames(); } catch (e) { warnOnce('flames', e); } return r; };
     const _rg = restoreGame; restoreGame = function () { reset(); return _rg.apply(this, arguments); };
     if (typeof document !== 'undefined' && document.head) { const st = document.createElement('style'); st.id = 'p223-style'; st.textContent = '#fx.p223-burn{background:radial-gradient(ellipse at 50% 120%,rgba(255,196,96,.34),rgba(255,170,60,0) 62%)}'; document.head.appendChild(st); }
     const sy = SY(); if (sy && sy.extend) sy.extend('s223', {

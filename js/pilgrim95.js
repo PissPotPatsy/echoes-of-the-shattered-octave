@@ -137,7 +137,7 @@ const PILGRIM95 = (function () {
     keeperName: S('Brother-Captain Aurel Sant'),
     keeperDesc: S('Brother-Captain of the Flambeaux of the Chain. He holds the steps with glass-fire, and his faith is in good repair: the fire stands as high as his forearm.'),
     keeperSees: S('"No bearer walks alone," says the Brother-Captain. "And no pilgrim has walked at all in seven years. Stand in the Light, and be corrected."'),
-    castFire: S('He swings the stave, and glass-fire falls where you stood. It burns. And round it, for a few steps, the white stands off.'),
+    castFire: S('He brings the stave down, and the stone burns where it lands. And round the fire, for a few steps, the white stands off.'),
     keeperDown: S('The fire in his stave sinks, climbs once with an effort you can almost see, and goes out. Brother-Captain Aurel Sant lays the dark stave down on the stone, and a folded paper beside it. Then he kneels, and does not look up.'),
     kneel: S('Brother-Captain Aurel Sant, kneeling by the lowest step with his hands open. His fire is out. He is waiting for it.'),
     // the Altar
@@ -633,7 +633,7 @@ const PILGRIM95 = (function () {
   }
   const drop = (list, i) => { const q = list[i]; const j = G.ents.indexOf(q.ent); if (j >= 0) G.ents.splice(j, 1); list.splice(i, 1); };
   function leaveCenser(x, y) {
-    const ent = { kind: 'deco', sprite: 'p95_censer', x, y, scale: 1, solid: false, radius: 0.1, transient: true, label: TX.censer };
+    const ent = { kind: 'deco', sprite: 'p95_censer', x, y, scale: 1, solid: false, radius: 0.1, transient: true, label: TX.censer, hidden: true };   // (Phase 223: it is in his lap, and drawn there: js/figs223.js)
     G.ents.push(ent); censers.push({ x, y, t: B.CENSER_S, ent });
   }
 
