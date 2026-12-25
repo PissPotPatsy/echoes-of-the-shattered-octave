@@ -537,6 +537,7 @@ const PARTNER19 = (function () {
       if (OFFICE221.hushed(S.x, S.y)) { feed(TX.gQuiet, 'bad'); return { ok: false, reason: 'quiet' }; }
       if (OFFICE221.refuses(id, true)) { feed(OFFICE221.TX.gone, 'bad'); return { ok: false, reason: 'struck' }; }
     }
+    if (typeof QUIET224 !== 'undefined' && QUIET224 && QUIET224.hushed(S.x, S.y, true)) { feed(TX.gQuiet, 'bad'); return { ok: false, reason: 'quiet' }; }   // (Phase 224) near the Deacon's bell while it is up, or under it
     if (p.voice < s.cost) { feed(TX.gVoice, 'bad'); return { ok: false, reason: 'voice' }; }
     p.voice -= s.cost; addNoise(s.noise); S.songT = 0.7; setAct(7, 0.7);
     if (id === 'tending') { p.hp = Math.min(p.hpMax, p.hp + 14); feed(TX.gTend, 'good'); try { Audio_.sfx.song(174, 1.4); } catch (e) { /* sound only */ } }

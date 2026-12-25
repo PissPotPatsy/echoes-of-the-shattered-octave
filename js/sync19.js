@@ -498,7 +498,7 @@ const SYNC19 = (function () {
     const stc = e.state in STATE_CODE ? STATE_CODE[e.state] : 4;
     // (a crow or rat: the way it last went, 1-255, 0 for not yet; the guest faces it that way from its own camera)
     const cs = isCritter(e) ? (e._sl || e._c13) : null;
-    const dir = cs ? (isNum(cs.hd) ? (dirByte(cs.hd) || 1) : 0) : e.def && (e.def.machine || e.def.church) && isNum(e.m222f) ? (dirByte(e.m222f) || 1) : isNum(e.dir) ? dirByte(e.dir) : 0;   // (Phase 222: a machine's is the way it has turned, 1 to 255, 0 for not said; Phase 223: so is the Lamplighter's, and a Flambeau's is where his censer is in its round)
+    const dir = cs ? (isNum(cs.hd) ? (dirByte(cs.hd) || 1) : 0) : e.def && (e.def.machine || e.def.church || e.def.faith) && isNum(e.m222f) ? (dirByte(e.m222f) || 1) : isNum(e.dir) ? dirByte(e.dir) : 0;   // (Phase 222: a machine's is the way it has turned, 1 to 255, 0 for not said; Phase 223: so is the Lamplighter's, and a Flambeau's is where his censer is in its round; Phase 224: and the way one of the Quiet Faith runs)
     const t = [sid, Math.round(e.x * 32), Math.round(e.y * 32), bits, hp, stc, dir];
     if (sid >= 100000) {   // something added since the map was built: say what it is (the guest checks it against its catalogue)
       const d = descOf(e); if (!d) return null;
