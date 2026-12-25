@@ -71,15 +71,15 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 ## New: the Proctor's press stays on his belt
 
-The Catalogue Proctor now carries his brass hand-press on his belt. It comes into his hand only after one of his blows lands on a glass arm: he takes it, strikes it on his rod, holds it up ringing, and hangs it back. He makes no sound when he is hurt. In co-op both players now see the same blow: the press, the hit, or the miss that carries him past. The full moves of the Proctor and the Carillon Legionnaire can no longer be switched off.
+The Catalogue Proctor now carries his brass hand-press on his belt. It comes into his hand only after one of his blows lands on a glass arm: he takes it, strikes it on his rod, holds it up beside his hood, ringing, and hangs it back. He makes no sound when he is hurt. In co-op both players now see the same blow: the press, the hit, or the miss that carries him past. The full moves of the Proctor and the Carillon Legionnaire can no longer be switched off, and neither can the townsfolk's movement: the "Moving paintings" option is gone.
 
 ## Also new: the Proctor's full moves
 
 The Catalogue Proctor now fights in a full set of moves of his own, drawn from his own painting the way the Carillon Legionnaire is. He stands utterly still, and walks without a sound. His felted rod is in one hand, and it comes down across your shoulders or sweeps at your head, in turn. A sweep that takes nothing carries him a stride past you. If his blow lands on a glass arm, he takes his brass press from his belt, strikes it on the rod and holds it up, ringing. Hurt hard, he goes down on one knee and gets up again. In the Sunken Court, have Sable read one Proctor his name and he stops dead for a second and a half. When he dies he drops where he stands, and his body stays for you to search.
 
-<img src="screenshots/p217-proctor-moves.jpg" alt="Contact sheet of the Catalogue Proctor's moves from the front, the side and the back" width="100%">
+<img src="screenshots/p218-proctor-moves.jpg" alt="Contact sheet of the Catalogue Proctor's moves from the front, the side and the back" width="100%">
 
-<img src="screenshots/p217-proctor-fight.gif" alt="A fight with a Catalogue Proctor in the 3D view: his blows, the press on a glass arm, and his death" width="100%">
+<img src="screenshots/p218-proctor-press.gif" alt="A Catalogue Proctor in the 3D view: a blow lands on a glass arm, he draws the press from his belt, strikes it on his rod, holds it up and hangs it back" width="100%">
 
 ## Also new: one way to fight
 

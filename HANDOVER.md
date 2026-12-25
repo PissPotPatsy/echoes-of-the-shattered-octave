@@ -17,7 +17,10 @@ Written at the end of the 8–13 December session for the next one. The owner pl
 - Read the books for a place before designing it, and quote file and line.
 - Anything invented is marked **[PROPOSED]** and listed for his ruling.
 - The game shows Harvestmonth 419. What the books do later is never done or pre-empted by the player.
+- **How anyone moves or fights comes from the books (24 Dec):** "From now on before a decision is made about the animations or fighting style consult the lore and build off of that." Before choosing a move, a weapon's use or a fight rule, read every line on that person or creature in all four books and the bibles, quote them in the phase's record, and build on them. (Phases 214 and 217 said the hand-press only locks glass, from one chapter; Book Three has it take any person's name.)
 - **The story in order (Phase 158):** no person, quest or place before or after its time. Run `test/order158.test.js` every phase.
+
+**The order of work (24 Dec):** the NPCs' motion now, then the entire game designed and built, then the engine upgrades kept in `ROADMAP.md` ("After the game is built").
 
 **One detail level (12 Dec):**
 - "The overall goal is to only have one detail level and this is going to be as high as I can get it." Make everything right at the highest level first.
@@ -30,7 +33,7 @@ Written at the end of the 8–13 December session for the next one. The owner pl
 **How to work:**
 - **Use every skill that applies (13 Dec),** name them in each record, and run a code review before every merge (see §5).
 - **Every update goes into Vol VIII,** newest first, in the same commit as the code it describes. A record goes in `story/Game Layer/`, and the README and ROADMAP are updated too.
-- **Every line has its French:** `tools/i18n/p<N>-<name>.tsv` (english TAB french), then `node tools/i18n/merge-pairs.js tools/i18n/p*-*.tsv`.
+- **No French for now (16 Dec):** "don't worry about doing anything in French anymore, I'll get back to it at some point". Write no `tools/i18n` pairs until he raises it.
 - **Merge pull requests after CI succeeds,** and tell him.
 - **Keep his decisions list,** and end every report with the model and effort the next step needs.
 

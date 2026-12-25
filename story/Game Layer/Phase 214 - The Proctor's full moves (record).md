@@ -11,7 +11,7 @@
 
 - **The death is 3.6 s** ("the death should be 3.6"), the Legionnaire's (it was 3.2 s); the Proctor's too, which is Claude's reading. The game's own fall, which the rules read, is unchanged.
 - **The blow order** (left to Claude: *decided by Claude*): the blow across the shoulders and the blow at the head, in turn, the shoulders first.
-- **The press** (left to Claude: *decided by Claude*): a blow that lands on a player with a glass arm (where `js/game.js` sets `G.glassLock`) is shown as that blow and then the press. Against a player with no glass arm he never uses it, since in the books it only locks glass. The "every third blow" idea of the brief is dropped.
+- **The press** (left to Claude: *decided by Claude*): a blow that lands on a player with a glass arm (where `js/game.js` sets `G.glassLock`) is shown as that blow and then the press. Against a player with no glass arm he never uses it, since in the books it only locks glass. The "every third blow" idea of the brief is dropped. **(Corrected 24 Dec, Phase 218: the books do not say this. The press takes any person's name in eight seconds at the neck; see `Rulings of 24 Dec 2026.md`, 19:42.)**
 - **The poses** "work for now"; the owner will revamp them before the game is done.
 
 ## What was built
@@ -176,7 +176,7 @@ Suites run in a browser against this branch, all green:
 
 The Legionnaire's 1,552 frames, and a sample of the painted people's, were hashed on `main` and on the branch: identical.
 
-Pictures (Cinematic, the 3D view, swiftshader): the fight film `tools/dev/fightfilm.js foe=proctor combat=new`, a glassed player, the press shown, and the death; the contact sheets from `MOVES214.getFrame`. Kept under `/home/claude/p206/army/P214/`; the README's pictures were replaced in Phase 217 (`screenshots/p217-proctor-moves.jpg`, `p217-proctor-fight.gif`).
+Pictures (Cinematic, the 3D view, swiftshader): the fight film `tools/dev/fightfilm.js foe=proctor combat=new`, a glassed player, the press shown, and the death; the contact sheets from `MOVES214.getFrame`. Kept under `/home/claude/p206/army/P214/`; the README's pictures were replaced in Phase 217 and again in Phase 218 (`screenshots/p218-proctor-moves.jpg`, `p218-proctor-press.gif`).
 
 ## Skills used
 
