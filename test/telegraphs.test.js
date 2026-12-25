@@ -59,7 +59,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       { stage(); GFX.telegraphs = true; const guard = hydrate({ kind: 'enemy', type: 'tongueless', x: 7.5, y: 7.5 }); guard.giftGuard = true; guard.state = 'idle'; guard._tgSeen = true; guard.stun = 0; G.ents.push(guard); mine.push(guard);
         const e = mk('deacon', 5.0, 7.5), hp0 = G.player.hp = G.player.hpMax = 500; let cast = false, lift = 0, t = 0; for (; t < 200 && !(e.m224 && e.m224.k === 'up'); t++) { enemyUpdate(e, 0.05); if (e._cast) cast = true; if (e.m224 && e.m224.k === 'lift') lift++; }
         check(!cast && Object.keys(TELEGRAPHS.CASTERS).length === 0, 'the Deacon raises no glow of this module\'s'); check(lift * 0.05 >= LEAD && t < 100, 'and gives more than the old warning before the bell is up: ' + (lift * 0.05).toFixed(2) + ' s');
-        check(guard.state === 'chase' && count(/lifts the clapperless bell/) === 1 && count(/^The Deacon lifts the bell\.$/) === 1 && G.player.hp === hp0, 'the brother who guards the gift is called out, once, in the old words'); r.lift = lift; e.dead = e.hidden = true; }
+        check(guard.state === 'chase' && count(/the Tongueless come out of the willows without a sound/) === 1 && count(/^The Deacon lifts the bell\.$/) === 1 && G.player.hp === hp0, 'the brother who guards the gift is called out, once, in the old words'); r.lift = lift; e.dead = e.hidden = true; }
 
       // ---------- a caster (none is left in the game: one stands in, to hold the tell's own rules) ----------
       TELEGRAPHS.CASTERS.hound = { cue: 'The hound draws breath.', col: [150, 120, 190], ready(e, dt, dist) { return e.state === 'chase' && dist < 6 && (e.breathT || 0) - dt <= 0; }, release(e) { e.breathT = 10; e.fired = (e.fired || 0) + 1; } };

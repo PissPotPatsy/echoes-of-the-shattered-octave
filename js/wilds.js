@@ -75,9 +75,10 @@ function wildsBossDown(e) {
   if (e.type === 'deacon') {
     f.deacon_dead = true; G.give('unrungbell'); questXp(60);
     if (typeof QUIET224 !== 'undefined' && QUIET224) QUIET224.still();   // (Phase 224) no bell left on anyone, and every sound back
-    for (const o of G.ents) if (o.giftGuard && !o.dead) { o.state = 'passive'; o.hidden = true; o.dead = true; }
-    msg('The Deacon of the Unrung Bell goes down without a sound, which is what he wanted. The Tongueless drop their sickles and walk away into the willows. You pick up the clapperless bell.', 'good', 7000);
-    journal('side', 'The Hush-Gift: I killed the Deacon of the Unrung Bell. His brothers dropped their sickles and walked away into the willows. The child is still singing. Talk to her.');
+    let left = 0;   // (Phase 224) the brothers who are alive to walk away
+    for (const o of G.ents) if (o.giftGuard && !o.dead) { if (o !== e) left++; o.state = 'passive'; o.hidden = true; o.dead = true; }
+    msg('The Deacon of the Unrung Bell goes down without a sound, which is what he wanted. ' + (left ? 'The Tongueless drop their sickles and walk away into the willows. ' : '') + 'You pick up the clapperless bell.', 'good', 7000);
+    journal('side', 'The Hush-Gift: I killed the Deacon of the Unrung Bell. ' + (left ? 'His brothers dropped their sickles and walked away into the willows. ' : '') + 'The child is still singing. Talk to her.');
   }
   if (e.type === 'captain') {
     f.captain_dead = true; f.party_fought = true; G.give('dispatch'); questXp(80);
@@ -146,9 +147,10 @@ function wildsLampOut() {
 function wildsDeacon() {
   const f = G.flags;
   const peace = f.mags_cant;
-  showEvent('The Deacon of the Unrung Bell', 'The tall one comes out of the willows, slow, with the clapperless bell held up in front of him like a lantern. His brothers come with him. His mouth is bound with linen, and his hands begin to move.<br><br>' + (peace
+  const mid = G.ents.some(o => o.giftGuard && !o.dead && !o.hidden && o.state === 'chase');   // (Phase 224) asked in the middle of the fight: he is out of the willows already
+  showEvent('The Deacon of the Unrung Bell', (mid ? 'The Deacon stops, and his hands begin to move.' : 'The tall one comes out of the willows, slow, with the clapperless bell held up in front of him like a lantern. His brothers come with him. His mouth is bound with linen, and his hands begin to move.') + '<br><br>' + (peace
     ? 'You can read it now, the way Mags taught you. <i>SHE IS GIVEN. THE QUIET IS MERCIFUL. GO.</i>'
-    : 'He signs something slow and formal, and waits. You do not know hand-cant. Mags would.') + partyLine({ kaelen: 'Kaelen, very quietly, at your shoulder: "Five of them. I can hear the sickles. Say the word."', lyra: 'Lyra, behind you, very quietly: "He thinks he is being kind. That is the worst of it."' }), [
+    : 'He signs something slow and formal, and waits. You do not know hand-cant. Mags would.') + partyLine({ kaelen: mid ? '' : 'Kaelen, very quietly, at your shoulder: "Five of them. I can hear the sickles. Say the word."', lyra: 'Lyra, behind you, very quietly: "He thinks he is being kind. That is the worst of it."' }), [
     peace ? { t: 'Sign back: "The Hush is quiet. It is not merciful."', f: () => wildsPeace() } : null,
     { t: 'Draw your weapon.', f: () => { for (const o of G.ents) if (o.giftGuard && !o.dead) { o.state = 'chase'; o.alertT = 10; } } },
     { t: 'Back away from him, for now.', f: null },
@@ -156,11 +158,12 @@ function wildsDeacon() {
 }
 function wildsPeace() {
   const f = G.flags;
-  showEvent('The Deacon of the Unrung Bell', 'He watches your hands all the way through, the way Mags watches a mouth. Then he looks at the child, for a long time, the way a man looks at a thing he was very sure about.<br><br>He signs: <i>WHO TAUGHT YOU.</i><br>You sign: <i>A WOMAN WHO STOPPED HEARING.</i><br><br>He takes the bell with no clapper from around his neck and puts it into your hands. <i>THEN SHE IS YOURS TO KEEP LOUD,</i> he signs, and walks back into the willows, and his brothers go with him, and none of them makes a sound.', [{ t: 'Go to the child.', f: () => {
+  const men = G.ents.filter(o => o.giftGuard && o.type === 'tongueless'), left = men.some(o => !o.dead), died = men.some(o => o.dead);   // (Phase 224) this can be said in the middle of the fight, over some of them
+  showEvent('The Deacon of the Unrung Bell', 'He watches your hands all the way through, the way Mags watches a mouth. Then he looks at the child, for a long time, the way a man looks at a thing he was very sure about.<br><br>He signs: <i>WHO TAUGHT YOU.</i><br>You sign: <i>A WOMAN WHO STOPPED HEARING.</i><br><br>He takes the bell with no clapper in both hands and puts it into yours. <i>THEN SHE IS YOURS TO KEEP LOUD,</i> he signs, and walks back into the willows, ' + (left ? 'and his brothers go with him, and none of them makes a sound.' : 'alone, and does not make a sound.'), [{ t: 'Go to the child.', f: () => {
     f.gift_peace = true; G.give('unrungbell'); questXp(100);
     if (typeof QUIET224 !== 'undefined' && QUIET224) QUIET224.still();   // (Phase 224: this may end the fight in the middle of it)
     for (const o of G.ents) if (o.giftGuard && !o.dead) { o.state = 'passive'; o.passive = true; o.hidden = true; o.dead = true; }
-    journal('side', 'The Hush-Gift: I answered the Deacon of the Unrung Bell in hand-cant, and he gave me his clapperless bell and walked away with his brothers. Nobody had to die. The child is still singing.');
+    journal('side', 'The Hush-Gift: I answered the Deacon of the Unrung Bell in hand-cant, and he gave me his clapperless bell and walked away' + (left ? ' with his brothers' : '') + '.' + (died ? '' : ' Nobody had to die.') + ' The child is still singing.');
   } }]);
 }
 function wildsTalk(e) {

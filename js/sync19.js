@@ -326,6 +326,8 @@ const SYNC19 = (function () {
     if (o) { const dn = (x - o.x) * (x - o.x) + (y - o.y) * (y - o.y); if (dn < 0.4 && dn < (st.x - o.x) * (st.x - o.x) + (st.y - o.y) * (st.y - o.y)) return true; }
     return false;
   }
+  // (Phase 224) cut behind the knee by a Tongueless, the guest goes at half its pace, on the host's page and on its own (js/quiet224.js)
+  const limpOf = (host) => { try { return typeof QUIET224 !== 'undefined' && QUIET224 ? QUIET224.pace(host) : 1; } catch (e) { return 1; } };
   function stepMover(st, inp, base, ctx) {
     const dt = B.STEP;
     st.dir = inp.dir;
@@ -679,7 +681,7 @@ const SYNC19 = (function () {
     const ins = [];
     for (const a of p.i) { const d = decodeInput(a); if (!d) { gs.rejected++; reject('in-value'); continue; } ins.push(d); }
     ins.sort((a, b) => a.seq - b.seq);
-    const ctx = hostCtx(), base = speedOf(H.spdAttr);
+    const ctx = hostCtx(), base = speedOf(H.spdAttr) * limpOf(true);
     adoptPartner();
     const held = partnerBlocked();
     let blockEdge = false;
@@ -1199,7 +1201,7 @@ const SYNC19 = (function () {
     const st = C.st, ox = st.x, oy = st.y;
     C.pending = C.pending.filter((i) => i.seq > ack);
     st.x = xq / 256; st.y = yq / 256; st.vx = vxq / 256; st.vy = vyq / 256; st.feet = fq / 32;
-    const ctx = guestCtx(), base = speedOf(C.spd);
+    const ctx = guestCtx(), base = speedOf(C.spd) * limpOf(false);
     for (const inp of C.pending) stepMover(st, inp, base, ctx);
     const dx = st.x - ox, dy = st.y - oy, e = Math.hypot(dx, dy);
     ST.recon++; ST.reconErr = e; ST.reconErrMax = Math.max(ST.reconErrMax, e);
@@ -1278,7 +1280,7 @@ const SYNC19 = (function () {
     if (G.songFx > 0) G.songFx -= dt;
     // inputs: one per 1/30 s, predicted here at once and sent with the newest unacknowledged few
     C.acc += dt;
-    const base = speedOf(C.spd);
+    const base = speedOf(C.spd) * limpOf(false);
     let moved = false;
     while (C.acc >= B.STEP) {
       C.acc -= B.STEP;
