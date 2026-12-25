@@ -35,3 +35,16 @@ This answers the five questions at the end of `Phase 220 - The foes, a look and 
 "use all available skills all the time from here on out. look for new and more useful skills and build up on the ones I have as well as create new ones if its beneficial"
 
 12. **Skills:** every skill that fits is used in every phase, new ones are looked for, his own are improved, and new ones are written where they help. Each record names what was used.
+
+## At 05:25 and 05:55
+
+"try spritecook when you get a chance"; "spritecook is now connected"
+
+13. **SpriteCook** is tried for the Nineteen's painting (two pictures, 24 of 40 credits; 16 are left, and he is asked before they are used).
+
+## At 07:09
+
+"I approve and you can proceed"
+
+14. **The Nineteen's painting** goes in (Phase 223).
+15. **The Church's three fights** are built (Phase 223).

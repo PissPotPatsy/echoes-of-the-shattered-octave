@@ -26,7 +26,7 @@
 //    7 the hanging square (the keeper, the Lamplighter of the Seventh Chain; slung on four chains, its edges open)
 //    8 the bell-gallery stair (a lamp, under the black wall)     9 the iron door (seen, not entered: the Rite is Book Two's)
 //   10 the seventh chain's goods-cage (the shortcut: knock its pin out at the top and it drops to the docks; then it rides)
-//  THE DANGER: light. Patches of the Bleach below the line eat at you, and the Lamplighter's glass-fire burns you, while you stand in
+//  THE DANGER: light. Patches of the Bleach below the line eat at you, and the Lamplighter's glass-fire burns you (js/church223.js), while you stand in
 //  them; the safe way is the way through shadow. The chain-walks jerk on the chains' beat (a creak first): walk on through
 //  one and it throws you; stand still and you hold on. Fall into the gulf and you die, and your Piece is left at the last
 //  place you stood. What walks there: bleach-hounds (Phase 89 [PROPOSED]), Cacophony hounds, swarms.
