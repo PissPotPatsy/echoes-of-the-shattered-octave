@@ -31,7 +31,14 @@ Four rules were added so that the fight never stands still:
 
 None of them ever comes at your face, and with your back to something they have no way in, as the approved list has it. The Deacon still walks to you there, with his bell.
 
-BALANCE_HERE
+How hard it is, by a bench of simple players, eight fights each: the health lost, as a mean and a range. "Before" is the game as it was.
+
+| The player | Four brothers, before | Four brothers, now | With the Deacon, now |
+|---|---|---|---|
+| looks at one and swings | 29 (10 to 42) | 27 (17 to 41) | 69 (42 to 110) |
+| looks behind him every second or so | 88 | 4 (0 to 22) | 37 (21 to 52) |
+| keeps his back to a tree | not measured | 0, but with a sword he puts nobody down from there | 0 |
+| does nothing for 30 s | 393 | 321 | 324 |
 
 ## The Deacon of the Unrung Bell
 
