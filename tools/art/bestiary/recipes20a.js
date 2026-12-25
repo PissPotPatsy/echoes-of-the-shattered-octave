@@ -996,13 +996,11 @@ BEAST20A.SPECIES.golem = (() => {
 
 // ---------------------------------------------------------------- the Aegis Sentinel
 // Bronze-and-iron plate built round a violet light-core in the chest, an
-// eye-slit helm, a red rag of cloth hanging from its right hand. From
-// behind: the core's back-plate, the helm's crest, the rag swinging at its
-// side. Source: aegis (83x160).
+// eye-slit helm. From behind: the core's back-plate and the helm's crest.
+// (Phase 224: the red cloth in its right hand is painted out.) Source: aegis (83x160).
 BEAST20A.SPECIES.aegis = (() => {
   const B = BEAST20A, N = 'aegis';
   const PLATE = [N, 36, 62, 12, 16];
-  const rag = (x0, y0, x1, y1) => [[x0, y0], [x1, y0 + 2], [x1 - 3, y1], [x0 + 4, y1 + 2], [x0 - 2, y1 - 15]];
   return B.rigged(N, {
     angles: [0, Math.PI / 4, Math.PI * 0.42, Math.PI * 0.75, Math.PI],
     limbK: 1.0, limbB: 9,
@@ -1011,22 +1009,17 @@ BEAST20A.SPECIES.aegis = (() => {
         A: 42, core: [[35, 28], [58, 28], [58, 58], [35, 58]], visor: [[35, 4], [50, 4], [50, 24], [35, 24]],
         depth: [[26, 11], [62, 20], [100, 17], [999, 10]],
         body: [[26, [32, 52]], [96, [24, 62]], [999, null]],
-        erase: [rag(2, 88, 26, 136)], props: [{ r: [0, 86, 27, 54], mask: rag(2, 88, 26, 136), X: 14, Z: 4, minK: 0.8, flipBack: true }],
       },
       _w1: { A: 42, core: [[35, 28], [58, 28], [58, 58], [35, 58]], visor: [[35, 4], [50, 4], [50, 24], [35, 24]], legY: 115, stride: 6,
-        body: [[26, [32, 52]], [96, [24, 62]], [999, null]],
-        erase: [rag(4, 88, 28, 128)], props: [{ r: [0, 86, 29, 46], mask: rag(4, 88, 28, 128), X: 16, Z: 4, minK: 0.8, flipBack: true }] },
+        body: [[26, [32, 52]], [96, [24, 62]], [999, null]] },
       _w2: { A: 41, core: [[34, 28], [57, 28], [57, 58], [34, 58]], visor: [[34, 4], [49, 4], [49, 24], [34, 24]], legY: 115, stride: -6,
-        body: [[26, [31, 51]], [96, [23, 61]], [999, null]],
-        erase: [rag(3, 84, 26, 128)], props: [{ r: [0, 82, 27, 50], mask: rag(3, 84, 26, 128), X: 14, Z: 4, minK: 0.8, flipBack: true }] },
+        body: [[26, [31, 51]], [96, [23, 61]], [999, null]] },
       _a1: { A: 45, core: [[36, 26], [62, 26], [62, 58], [36, 58]], visor: [[38, 2], [53, 2], [53, 22], [38, 22]],
-        body: [[24, [35, 55]], [70, [24, 70]], [999, null]],
-        erase: [rag(3, 72, 24, 118)], props: [{ r: [0, 70, 25, 52], mask: rag(3, 72, 24, 118), X: 13, Z: 6, minK: 0.8, flipBack: true }] },
+        body: [[24, [35, 55]], [70, [24, 70]], [999, null]] },
       _a2: { A: 42, core: [[32, 28], [56, 28], [56, 58], [32, 58]], visor: [[35, 2], [50, 2], [50, 22], [35, 22]],
         body: [[24, [33, 52]], [999, null]],
-        erase: [rag(2, 70, 22, 112), [[2, 18], [30, 14], [36, 36], [30, 62], [4, 62]]],
-        props: [{ r: [0, 68, 24, 48], mask: rag(2, 70, 22, 112), X: 12, Z: 6, minK: 0.8, flipBack: true },
-          { r: [0, 12, 37, 52], mask: [[2, 18], [30, 14], [36, 36], [30, 62], [4, 62]], bone: [[30, 40], [14, 36]], boneZ: [0, 26] }] },
+        erase: [[[2, 18], [30, 14], [36, 36], [30, 62], [4, 62]]],
+        props: [{ r: [0, 12, 37, 52], mask: [[2, 18], [30, 14], [36, 36], [30, 62], [4, 62]], bone: [[30, 40], [14, 36]], boneZ: [0, 26] }] },
     },
     back(P, S) {
       // the core is set in the breast: from behind there is only its back-plate, riveted
