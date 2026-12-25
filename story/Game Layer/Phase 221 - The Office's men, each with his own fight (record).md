@@ -71,6 +71,7 @@ Five of the six are painted and sent to the owner **before anything goes in**: B
 - A mod's copy of one of these men had lost his way of fighting.
 - Mallow did not wipe his die.
 - Parrying one of them struck no sparks.
+- Mallow, a man, was "destroyed" when he died. He only has his own line now, and his name is kept.
 
 ## Left, and for the owner
 
@@ -83,6 +84,6 @@ Five of the six are painted and sent to the owner **before anything goes in**: B
 
 ## Checked
 
-CHECKED_HERE
+64 suites run on this branch, `order158` among them; those the last changes touched were run again. New: `test/office221.test.js` (25) and `test/coopoffice221.test.js` (11, two pages joined). `telegraphs`, `hud11`, `hunters13` and `net19` were taught the new fights. Red, and red the same way on `main` when run beside it today: `sync19`'s phone guest joining within eight seconds (everything before it passes, and the whole suite passed earlier the same night), `deepwoods190`'s cost check, and `arms12`'s two spear checks (known). The full run was not made. Two reviewers read the change before it was merged.
 
 Skills used: `octave-phase-cycle`, `mattpocock-skills:tdd`, `agentic-council:artisan-motion-design`.
