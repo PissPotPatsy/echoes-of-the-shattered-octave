@@ -577,23 +577,7 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
   };
 })();
 
-// the Options row (Options -> Graphics & access)
-if (typeof renderAccessibilityMenu === 'function' && typeof document !== 'undefined') (() => {
-  const _acc = renderAccessibilityMenu;
-  renderAccessibilityMenu = function () {
-    const r = _acc.apply(this, arguments);
-    try {
-      const grid = document.querySelector('#modal-panel .ctl-grid');
-      if (grid && !document.getElementById('gfx-pixelfolk')) {
-        const label = document.createElement('span'); label.className = 'gfx-label'; label.appendChild(document.createTextNode('Pixel folk (pilot) '));
-        const sm = document.createElement('small'); sm.className = 'muted'; sm.textContent = 'Kaelen, Lyra, the orchardmen and the Legionnaires drawn as pixel art with moving limbs, from eight sides'; label.appendChild(sm);
-        const b = document.createElement('button'); b.className = 'dfbtn small'; b.id = 'gfx-pixelfolk'; b.type = 'button'; b.setAttribute('aria-label', 'Pixel folk');
-        const sync = () => { b.textContent = GFX.pixelfolk !== false ? 'On' : 'Off'; b.setAttribute('aria-pressed', GFX.pixelfolk !== false ? 'true' : 'false'); };
-        b.onclick = () => { GFX.pixelfolk = GFX.pixelfolk === false; if (typeof GFX.changed === 'function') GFX.changed(); sync(); };
-        sync(); grid.appendChild(label); grid.appendChild(b);
-      }
-    } catch (e) { /* the menu still opens without the row */ }
-    return r;
-  };
-})();
+// (Phase 220) The Options row "Pixel folk (pilot)" is gone: the owner chose the paintings on 11 Nov 2026, and with them always
+// moving (Phase 218) it changed nobody in the game. GFX.pixelfolk stays off; the skeletons and poses above are what the
+// paintings move on.
 if (typeof window !== 'undefined') window.PIXELFOLK = PIXELFOLK;

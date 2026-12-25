@@ -631,9 +631,18 @@ function damagePlayer(dmg, src) {
   msg(`${src} hits you for ${dmg}.`, 'bad', 2200);
   if (p.hp <= 0) die(src);
 }
+// (Phase 220, the owner, 25 Dec 2026: "you can write him his own") A Catalogue Proctor is a man, not a bell. His terms of
+// service "require the surrender of the name and the family" (Book One ch. 15 l.4411) and he dies as he was trained to, with
+// no sound (ch. 21 l.5568). So nothing speaks a name for him and none goes in the ledger, unless it was read to him first
+// (Sable in the Sunken Court; the Song "Read the Name"): then it is known, and is kept.
+function proctorDown(e) {
+  if (e.nameRead && e.name) { G.ledger.push({ name: e.name, where: G.map.name, day: G.day }); return; }
+  msg('The proctor goes down without a sound. He was trained not to make one. No name comes: he gave it up to the Office when he took the coat.', 'voice', 7000);   // 'voice', as the bell's line was: that is what a co-op guest is sent (js/sync19.js)
+}
 function killEnemy(e, byGlass) {
   e.dead = true; e.solid = false; e.hidden = true; G.player.kills++; G.player.xp += e.def.xp;
-  if (e.def.core && e.name) {
+  if (e.def.nobell) proctorDown(e);
+  else if (e.def.core && e.name) {
     Audio_.sfx.bellDie();
     G.ledger.push({ name: e.name, where: G.map.name, day: G.day });
     msg(`The bell goes still. Inside it, a voice says: "${e.name}." Three times. Then nothing.`, 'voice', 7000);
@@ -818,7 +827,7 @@ function castSong(id) {
     if (!best) { msg('There is no one here whose name you hold.', 'warn'); p.voice += s.cost; return; }
     p.fragments--; Audio_.sfx.song(741, 1.2);
     msg(`You read it its own surrendered name. "${best.name}." It stops. You have forgotten something small to pay for it; you cannot tell what.`, 'voice', 7000);
-    killEnemy(best, false);
+    best.nameRead = true; killEnemy(best, false);
   }
   else if (s.custom && typeof executeCustomSong === 'function') executeCustomSong(s);   // composed Songs (Spellmaker) were paid for but never sung
 }
@@ -1481,7 +1490,7 @@ function interact() {
     if (e.kind === 'npc') { talk(e); return; }
     if (e.kind === 'item') { pickUp(e); return; }
     if (e.kind === 'deco' && e.use) { useDeco(e); return; }
-    if (e.kind === 'enemy') { if (e.def.core) msg(`Stand close, and you can hear someone murmuring inside the bell: "${coreMurmur(e)}"`, 'voice'); else msg(e.def.desc, ''); return; }
+    if (e.kind === 'enemy') { if (e.def.core && !e.def.nobell) msg(`Stand close, and you can hear someone murmuring inside the bell: "${coreMurmur(e)}"`, 'voice'); else msg(e.def.desc, ''); return; }
     if (e.kind === 'deco') { msg(decoLabel(e), '', 2500); return; }
   }
   // proximity fallback: items and usable things just in front of you

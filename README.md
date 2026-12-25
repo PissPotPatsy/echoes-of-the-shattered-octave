@@ -71,7 +71,7 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 ## New: eight seconds
 
-The Catalogue Proctor now fights as he does in the books. His rod breaks you, and his press finishes it. Once one of his blows lands, he draws the brass hand-press, and his next blow goes for the back of your neck. If he gets it there you cannot walk, swing or sing. The note sounds, and your name stands on the screen and goes letter by letter. You have eight seconds to tear loose: strike, or pull away, again and again. The longer you wait, the less you mind. A partner or a companion can save you by hitting him. After eight seconds you are nobody.
+The Catalogue Proctor now fights as he does in the books. His rod breaks you, and his press finishes it. Once one of his blows lands, he draws the brass hand-press, and his next blow goes for the back of your neck. If he gets it there you cannot walk, swing or sing. The note sounds, and your name stands on the screen and goes letter by letter. You have eight seconds to tear loose: strike, or pull away, again and again. The longer you wait, the less you mind. A partner or a companion can save you by hitting him. After eight seconds you are nobody. When he falls he falls in silence: he gave up his name to the Office when he took the coat.
 
 <img src="screenshots/p219-the-press.gif" alt="A Catalogue Proctor lands a blow, draws his press, and holds it to the back of the player's neck while the player's name loses its letters; then the player tears loose" width="100%">
 

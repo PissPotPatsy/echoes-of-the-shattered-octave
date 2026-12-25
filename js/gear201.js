@@ -644,7 +644,7 @@ const GEAR201 = (function () {
       if (wg.count) { st.countT -= dt; if (st.countT <= 0) { st.countT = 2; countNear(c); } }
       // the Magazine-Book Coat: a Legion core says its name
       if (wg.coreName) for (const e of G.ents) {
-        if (e.kind !== 'enemy' || e.dead || e.hidden || !e.def || !e.def.core || !e.name || st.cores.has(e)) continue;
+        if (e.kind !== 'enemy' || e.dead || e.hidden || !e.def || !e.def.core || e.def.nobell || !e.name || st.cores.has(e)) continue;
         if (dist2(e.x, e.y, c.x, c.y) < 16) { st.cores.add(e); msg(TX.coreName.replace('{0}', e.name), 'voice', 4500); }
       }
     } else { st.stillT = null; st.oil = null; }

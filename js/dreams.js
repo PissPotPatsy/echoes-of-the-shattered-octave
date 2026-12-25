@@ -175,7 +175,8 @@ const DREAMS = (function () {
       lines: ['An old voice, to the lamp, as to a dog: "There you are. There you are."', 'A knife trimming a wick. A cough.', '"Somebody will come by. Somebody always does. I keep it for them." And later, to no one: "All right. I\'ll leave it burning."'] },
     { id: 'co_qr', trig: 'core', maps: ['quarry'], title: 'The name it was made from', place: 'The Oakhaven Quarry',
       lines: ['Inside the bell, a voice, patient as a clerk: "{name}."', '"{first}. I mend pumps. The good spanner is on the shelf by the door."', '"If anyone asks, I am not late. I am on my way."'] },
-    { id: 'co_mal', trig: 'core', maps: ['malting'], title: 'Assigned', place: 'The Malting',
+    // (Phase 220) heard at the hand-press, once a proctor's: they were the only foes here, and a proctor has no core. The name is one of js/data.js's NAMES_POOL
+    { id: 'co_mal', trig: 'lamp', use: 'press', name: 'Sefa Lund', maps: ['malting'], title: 'Assigned', place: 'The Malting',
       lines: ['"{name}," says the glass, as though reading it off a label. "Assigned. Graded. Reconciled."', 'Then, in a smaller register, a good deal younger: "{first}. Please. It is {first}."'] },
     { id: 'co_any', trig: 'core', maps: null, title: 'That one is mine', place: 'Wherever a bell still rings',
       lines: ['A voice in the glass, trying a word the way you try a stair in the dark.', '"{first}. {first}. Is that&mdash; yes. That is the one. That\'s mine."', 'It sounds so relieved that you find you are apologising.'] },
@@ -436,7 +437,7 @@ const DREAMS = (function () {
     if (typeof useDeco === 'function') {
       const _ud = useDeco;
       useDeco = function (e) {
-        try { if (on() && e && typeof e.use === 'string') { const ec = echoFor('lamp', e.use); if (ec) queueEcho(ec.id); } } catch (er) { console.warn('dreams lamp hook failed', er); }
+        try { if (on() && e && typeof e.use === 'string') { const ec = echoFor('lamp', e.use); if (ec) queueEcho(ec.id, ec.name); } } catch (er) { console.warn('dreams lamp hook failed', er); }
         return _ud.apply(this, arguments);
       };
     }
@@ -447,7 +448,7 @@ const DREAMS = (function () {
         try {
           if (on() && G.state === 'play') {
             const t = Engine.pick(G.ents, USE_RANGE);
-            if (t && !t.dead && t.kind === 'enemy' && t.def && t.def.core && t.state !== 'chase') {
+            if (t && !t.dead && t.kind === 'enemy' && t.def && t.def.core && !t.def.nobell && t.state !== 'chase') {
               const ec = coreEcho(); if (ec) queueEcho(ec.id, t.name);
             }
           }

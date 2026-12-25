@@ -2533,6 +2533,13 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 220: the Proctor's own death (25 Dec; `story/Game Layer/Phase 220 - The Proctor's own death, and Pixel folk removed (record).md`)
+- **Ruled (the owner, 25 Dec, 00:29):** "you can write him his own" (a death line, in place of the Legionnaire's).
+- **Canon it is built on:** a proctor surrenders "the name and the family" on entry (Book One, l.4411); he is trained to make no sound, even dying (l.5568, l.4331). He is a man and has no bell and no core.
+- **In the game:** he goes down in silence and no name is spoken or kept, unless it was read to him first.
+- **Invented [PROPOSED]:** the words of the line.
+- **For ruling, not in the game:** a look and a way of fighting for 23 human-shaped foes (`story/Game Layer/Phase 220 - The foes, a look and a way of fighting for each (for ruling).md`).
+
 #### Phase 219: eight seconds, the press at the neck (24 Dec; `story/Game Layer/Phase 219 - Eight seconds, the press at the neck (record).md`)
 - **Ruled (the owner, 24 Dec, 19:48):** "yes change the way the proctor fights I like that idea. From now on before a decision is made about the animations or fighting style consult the lore and build off of that".
 - **Canon it is built on:** the rod to break a person quietly (Book One, ch. 15 l.104); eight seconds of contact "and being nobody" (l.128); rod up and fork low (Book Three, Part Two l.1317); the back of the neck, under the skull (l.1327, l.1343); a glass arm locked first (l.1617 to 1621); the eight seconds, second by second (Book One, ch. 18 l.148 to 150); a blow from anyone interrupts him (ch. 15 l.132 to 136; Part Two l.1353). That a player may tear loose of the hold itself is the owner's ruling; in the books nobody does.
