@@ -53,15 +53,7 @@ function wildsExtra(e, dt, dist, canSee) {
       if (n) msg('Brennick lifts the hush-lantern and swings it twice. Every hooded light on the track turns your way.', 'bad', 3500);
     }
   }
-  if (d.deaconAura && dist < 6) {
-    G.mutedT = Math.max(G.mutedT || 0, 0.4);
-    e.auraT = (e.auraT || 0) - dt;
-    if (e.auraT <= 0) {
-      e.auraT = 10;
-      for (const o of G.ents) if (o.giftGuard && o !== e && !o.dead && !o.hidden) { o.state = 'chase'; o.alertT = 10; }
-      msg('The Deacon lifts the clapperless bell. Nothing rings. Your next song dies in your throat, and the Tongueless come out of the willows without a sound.', 'bad', 4500);
-    }
-  }
+  // (the Deacon's bell, and the brothers it calls out: js/quiet224.js, since Phase 224)
 }
 function wildsHitFx(e, d) {
   const p = G.player;
@@ -82,6 +74,7 @@ function wildsBossDown(e) {
   const f = G.flags;
   if (e.type === 'deacon') {
     f.deacon_dead = true; G.give('unrungbell'); questXp(60);
+    if (typeof QUIET224 !== 'undefined' && QUIET224) QUIET224.still();   // (Phase 224) no bell left on anyone, and every sound back
     for (const o of G.ents) if (o.giftGuard && !o.dead) { o.state = 'passive'; o.hidden = true; o.dead = true; }
     msg('The Deacon of the Unrung Bell goes down without a sound, which is what he wanted. The Tongueless drop their sickles and walk away into the willows. You pick up the clapperless bell.', 'good', 7000);
     journal('side', 'The Hush-Gift: I killed the Deacon of the Unrung Bell. His brothers dropped their sickles and walked away into the willows. The child is still singing. Talk to her.');
@@ -165,6 +158,7 @@ function wildsPeace() {
   const f = G.flags;
   showEvent('The Deacon of the Unrung Bell', 'He watches your hands all the way through, the way Mags watches a mouth. Then he looks at the child, for a long time, the way a man looks at a thing he was very sure about.<br><br>He signs: <i>WHO TAUGHT YOU.</i><br>You sign: <i>A WOMAN WHO STOPPED HEARING.</i><br><br>He takes the bell with no clapper from around his neck and puts it into your hands. <i>THEN SHE IS YOURS TO KEEP LOUD,</i> he signs, and walks back into the willows, and his brothers go with him, and none of them makes a sound.', [{ t: 'Go to the child.', f: () => {
     f.gift_peace = true; G.give('unrungbell'); questXp(100);
+    if (typeof QUIET224 !== 'undefined' && QUIET224) QUIET224.still();   // (Phase 224: this may end the fight in the middle of it)
     for (const o of G.ents) if (o.giftGuard && !o.dead) { o.state = 'passive'; o.passive = true; o.hidden = true; o.dead = true; }
     journal('side', 'The Hush-Gift: I answered the Deacon of the Unrung Bell in hand-cant, and he gave me his clapperless bell and walked away with his brothers. Nobody had to die. The child is still singing.');
   } }]);
