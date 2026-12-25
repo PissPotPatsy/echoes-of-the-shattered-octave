@@ -120,7 +120,9 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
   {
     const J = { root: [33, 86], neck: [33, 38], shR: [16, 43], shL: [50, 43], elbowR: [7, 61], elbowL: [57, 69], handR: [11, 23], handL: [54, 100], hipR: [26, 92], hipL: [41, 92], kneeR: [23, 124], kneeL: [44, 124], ankleR: [21, 159], ankleL: [46, 159] };
     const BIG = 2.1, AXIS = 8;   // the bell held out over you is nearer you than he is, and has to go over a head [PROPOSED]
-    const F0 = make({ key: 'deacon', sprite: 'deacon', w: 62, h: 170, cx: 33, J, hipZ: 78, hair: 5, sits: true, die: 4.4, faces: true, step: 0.62, stride: 0.16, stoop: 0.05, grip: [11.5, 23, 11.5, 2],
+    const F0 = make({ key: 'deacon', sprite: 'deacon', w: 62, h: 170, cx: 33, J, hipZ: 78, hair: 5, sits: true, die: 4.4, faces: true,
+      // while his bell lies on the ground he has none in his hand, whatever he is doing (the moves whose names end in Off)
+      state: (e) => { try { return !e.dead && QUIET224 && QUIET224.fallen().length ? 'Off' : ''; } catch (err) { return ''; } }, step: 0.62, stride: 0.16, stoop: 0.05, grip: [11.5, 23, 11.5, 2],
       // his rags part as he steps: each half of the skirt goes with its own leg below the hip, so from the side he is not one stiff post
       parts: MOVES221.robe(J, { cx: 33, head: [[33, 20, 33, 30, 12], [25, 36, 42, 36, 7]], headPri: 0.6, headMax: 41, hem: 153, hemMax: 112, bodyR: 17, skirtR: 24, sleeve: 7, foreR: [[10, 42, 11, 24, 5.5], [11, 20, 11, 26, 5]], foreL: [[57, 68, 56, 92, 7.5], [54, 96, 54, 104, 6]] }).filter((P) => !/^shin/.test(P[0])).map((P) => (P[0] === 'torso' ? [P[0], P[1], P[2], Object.assign({}, P[3], { back: 'from', from: [28, 104, 36, 122], ymin: 40 })] : P[0] === 'armFR' ? [P[0], P[1], P[2], Object.assign({}, P[3], { ymax: 44 })] : P))
         .concat([['R', 24, 23, 21], ['L', 43, 45, 47]].flatMap(([k, a, b, c]) => [['thigh' + k, 'thigh' + k, [[a, 108, b, 126, 12]], { ymin: 104, ymax: 128, cap: 13, back: 'cloth', pri: 0.8 }], ['shin' + k, 'shin' + k, [[b, 130, c, 146, 13], [c, 158, c, 166, 8]], { ymin: 124, cap: 13, back: 'cloth', pri: 0.8 }]])),
@@ -156,7 +158,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
         const SET = (o) => P(Object.assign({ sink: 50, lean: 0.42, sway: -4, headPitch: 0.35, headYaw: -0.2, ...legs(0.5, 0.9, 0.4, 0.8) }, o), [-9, 8, -50], [0, 0.05, -1], [6, 26, -40], OUT, OUTR);
         const LAP = P({ gone: 1, sign: 1, sink: 44, lean: 0.14, headPitch: 0.6, ...legs(0.5, 0.9, 0.4, 0.8) }, [10, 26, -40], [0, 0.35, 0.94], [-10, 26, -40], OUT, OUTR);
         const rain = (yaw, sway) => F.pose(4, [[0, G({})], [0.4, G({ headPitch: 0.2, headYaw: yaw, sway, lean: 0.05 })], [1, G({})]]);
-        return {
+        const M = {
           walkUp: { n: 8, loop: true, keys: [0, 1].map((k) => [k, Object.assign({ base: 'walk', bph: k, quiet: 1 }, HIGH, { legL: undefined, legR: undefined, headPitch: -0.08 })]) },
           up: F.pose(4, [[0, S(HIGH)], [0.5, S(Object.assign({}, HIGH, { lean: -0.035, headPitch: -0.15 }))], [1, S(HIGH)]], { loop: true, period: 3.4 }),
           lift: F.pose(12, [[0, G({})], [0.35, S(TAKE)], [0.75, S(BOTH)], [1, S(HIGH)]]),
@@ -171,6 +173,9 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
           // he sits, the bell in his lap; then he sets it down beside him, and has nothing in his hands (it is you who pick it up, js/wilds.js)
           death: F.pose(20, [[0, G({})], [0.22, S(P({ sink: 16, lean: 0.12, headPitch: 0.25, ...legs(0.4, 0.6, 0.25, 0.6) }, [4, 20, -40], [0, 0.8, 0.2], [-8, 22, -42], OUT, OUTR))], [0.45, S(SAT())], [0.6, S(SAT({ headPitch: 0.45 }))], [0.76, S(SET())], [0.82, S(SET())], [0.83, S(SET({ gone: 1, sign: 1 }))], [1, S(LAP)]]),
         };
+        for (const [k, m] of [['walk', M.walkBare], ['ready', M.bare], ['alert', M.bare]]) M[k + 'Off'] = m;
+        for (const k of ['flinchBack', 'flinchL', 'flinchR', 'stagger']) M[k + 'Off'] = Object.assign({}, M[k], { keys: M[k].keys.map(([u, q]) => [u, Object.assign({}, OPEN(), { sway: q.sway || 0, headPitch: q.headPitch, headYaw: q.headYaw || 0 })]) });
+        return M;
       },
       LT: { title: 'The Deacon of the Unrung Bell', lead: 'He is sitting quite upright. You search him.', label: 'The Deacon of the Unrung Bell (search)' } });
     // the larger bell shows only where a pose asks for it (`big`): it stands on the bone that `low` leaves out
