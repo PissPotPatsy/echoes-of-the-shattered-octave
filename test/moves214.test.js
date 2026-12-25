@@ -32,7 +32,8 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       window.__vt = 1e6; performance.now = () => window.__vt;          // the animation clock follows the fight's steps
       window.__seed = (n) => { let s = ((Math.imul(n || 777, 2654435761) >>> 0) % 2147483646) + 1; window.__rc = 0; Math.random = () => { window.__rc++; return (s = (s * 16807) % 2147483647) / 2147483647; }; };
       window.__world = JSON.stringify(snapshotGame());
-      window.__stage = (on) => {
+      window.__stage = (on) => { if (typeof PRESS219 !== 'undefined') PRESS219.setOn(false);   // (Phase 219: his rod alone here; the press at the neck is test/press219.test.js)
+
         __seed(1); restoreGame(JSON.parse(window.__world)); const r = document.querySelector('#p11c-recap'); if (r) r.remove();
         loadMap('clearing', { x: 19.5, y: 9.0, dir: -Math.PI / 2 }); G.state = 'play'; G.fadeT = 0; G.keys = {}; G.vel.x = G.vel.y = 0; G.dead = false; G.noise = 2; G.tod = 0.45;
         for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].kind === 'enemy' || G.ents[i].kind === 'npc') G.ents.splice(i, 1);
@@ -90,15 +91,15 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.ok(r.belt > 40 && r.paintBelt > r.wasBelt + 15, 'the press hangs at the belt ' + JSON.stringify(r)); assert.ok(r.rows > 90, 'the rod is seen down to the hem ' + JSON.stringify(r));
     });
 
-    await step('(Phase 217) the press is in his hand only in the blow with the press, after the blow has landed; in every other move it is on his belt', async () => {
+    await step('(Phase 217) the press is in his hand only in the blow with the press, after the blow has landed, and in the moves with it drawn; in every other move it is on his belt', async () => {
       const r = await Q(() => {
         const bad = [], hand = {};
         for (const m of Object.keys(MOVES214.MOVES)) { const mv = MOVES214.MOVES[m]; for (let i = 0; i < mv.n; i++) { const t = mv.n <= 1 ? 0 : i / (mv.loop ? mv.n : mv.n - 1), q = MOVES203.engine.poseAt(mv, t, MOVES214.F); if (q.press >= 0.5) (hand[m] = hand[m] || []).push(i); } }
-        for (const m in hand) if (!/^strikePress/.test(m)) bad.push(m);
+        for (const m in hand) if (!/^(strikePress|strikeDraw)[SW]$|^(readyP|walkP|windNeck|strikeNeck|holdNeck|strikeNeckMiss|flinch\w+P|kneelP|staggerP)$/.test(m)) bad.push(m);   // (Phase 219: drawn, it stays in his hand until it has been tried)
         return { bad, hand, n: MOVES214.MOVES.strikePressS.n, cut: MOVES214.MOVES.strikePressS.cut[1] };
       });
       assert.deepEqual(r.bad, []); assert.ok(r.hand.strikePressS && r.hand.strikePressW, JSON.stringify(r));
-      for (const k of ['strikePressS', 'strikePressW']) { const f = r.hand[k]; assert.ok(f[0] / (r.n - 1) > r.cut, 'after the cut ' + JSON.stringify(r)); assert.ok(f[f.length - 1] < r.n - 1, 'hung back by the end'); }
+      for (const k of ['strikePressS', 'strikePressW']) { const f = r.hand[k]; assert.ok(f[0] / (r.n - 1) > r.cut, 'after the cut ' + JSON.stringify(r)); assert.equal(f[f.length - 1], r.n - 1, 'and kept in his hand at the end, for the neck (Phase 219)'); }
     });
 
     await step('(Phase 217, the owner: "keep his hurt sound silent") hurt, he makes no sound of his own; the blow is still heard, and another foe still cries out', async () => {

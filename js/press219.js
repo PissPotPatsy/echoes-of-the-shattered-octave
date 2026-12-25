@@ -230,6 +230,6 @@ const PRESS219 = (() => {
     } catch (e) { /* co-op without the hold */ }
   }
   try { wire(); } catch (e) { try { console.warn('press219: ' + e.message); } catch (x) { /* none */ } }
-  return { S, G2, B, TX, drawn, holding, held, isPro, reset, lost, worth, take, setOn(v) { S.on = !!v; if (!S.on) reset(); } };
+  return { S, G2, B, TX, drawn, holding, held, isPro, reset, lost, worth, take, get sounding() { return !!note; }, setOn(v) { S.on = !!v; if (!S.on) reset(); } };
 })();
 if (typeof window !== 'undefined') window.PRESS219 = PRESS219;

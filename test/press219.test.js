@@ -105,6 +105,11 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.ok(r.off.held === 0 && r.off.end < 4000 - 20, JSON.stringify(r)); assert.equal(r.draws, 0);
     });
 
+    await step('the note sounds for as long as he holds you, and stops when he lets go', async () => {
+      const r = await Q(() => { Audio_.init(); __stage(); const e = __held(); const on = PRESS219.sounding, ctx = !!Audio_.ctx; e.hp -= 2; __run(2); return { ctx, on, off: !PRESS219.sounding }; });
+      assert.deepEqual(r, { ctx: true, on: true, off: true });
+    });
+
     await step('no page errors, and no Options row: it is how he fights', async () => {
       const r = await Q(() => { renderAccessibilityMenu(); const t = document.querySelector('#modal-panel').textContent; closeModal(); return /press/i.test(t.match(/Proctor[^.]*/i) || ''); });
       assert.equal(r, false); assert.deepStrictEqual(errors, []);

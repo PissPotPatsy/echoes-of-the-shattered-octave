@@ -1017,7 +1017,7 @@ const SYNC19 = (function () {
       // the host's pose of it (see poseBits): anim.js's own lunge and strike frame, its flinch, its wind-up frame
       const was = e._p19pb || 0, pb = t[3] & 112;
       e.cool = 1;                                            // the guest's camera is not its target: no local wind-up guess
-      if (e.sprite === 'proctor' && (pb & 48)) { e._p214sw = !!(t[3] & 4096); if ((pb & 16) && !(was & 16)) e._p214did = (t[3] & 8192) ? 'neck' : (t[3] & 1024) ? 'press' : (t[3] & 2048) ? 'miss' : 'hit'; }   // (Phase 217)
+      if (e.sprite === 'proctor' && (pb & 48)) { e._p214sw = !!(t[3] & 4096); if ((pb & 16) && !(was & 16)) e._p214did = (t[3] & 8192) ? ((t[3] & 256) ? 'hold' : 'neck') : (t[3] & 1024) ? 'press' : (t[3] & 2048) ? 'miss' : 'hit'; }   // (Phase 217)
       if (e.sprite === 'proctor') e.p219d = !!(t[3] & 16384);   // (Phase 219) the press is in his hand
       if ((pb & 16) && !(was & 16)) e._atk = 0.42;
       if ((pb & 64) && !(was & 64)) e._hurt = 0.3;

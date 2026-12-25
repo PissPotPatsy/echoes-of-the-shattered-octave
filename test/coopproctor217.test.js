@@ -88,7 +88,8 @@ async function newGame(page, who) {
     await guest.page.waitForFunction(() => SYNC19.isGuest() && G.mapId === 'clearing', null, { timeout: 30000 });
     await host.page.waitForFunction(() => SYNC19.isHost() && SYNC19.active(), null, { timeout: 15000 });
     // each page keeps a list of the blows its own pictures of him show
-    for (const pp of [host.page, guest.page]) await pp.evaluate(() => { window.__blows = []; const _c = animCreature; let last = null; animCreature = function (e) { const r = _c.apply(this, arguments); if (e.kind === 'enemy' && e.sprite === 'proctor' && !e.hidden && e._m) { if (/^strike/.test(e._m.mv) && e._m.blows !== last) { last = e._m.blows; window.__blows.push(e._m.mv); } } return r; }; });
+    for (const pp of [host.page, guest.page]) await pp.evaluate(() => { window.__blows = []; const _c = animCreature; let last = null, who = null; animCreature = function (e) { const r = _c.apply(this, arguments); if (e.kind === 'enemy' && e.sprite === 'proctor' && !e.hidden && e._m) { if (/^strike/.test(e._m.mv) && (e !== who || e._m.blows !== last)) { who = e; last = e._m.blows; window.__blows.push(e._m.mv); } if (e._m.mv !== window.__lm) { window.__lm = e._m.mv; (window.__log = window.__log || []).push(Math.round(performance.now() / 10) / 100 + ' ' + e._m.mv + (e.p219d ? ' D' : '') + ' b' + e._m.blows); } } return r; }; });
+    await host.page.evaluate(() => PRESS219.setOn(false));   // (Phase 219) the rod's blows first; the press at the neck below
     const round = async (name, who, glass, agility, want) => {
       await host.page.evaluate(({ who, glass, agility }) => {
         for (const e of G.ents) if (e.kind === 'enemy') e.hidden = true;
@@ -110,6 +111,28 @@ async function newGame(page, who) {
     await round('the host slips every blow: the sweep carries him past', 'host', false, 9999, (h) => h.includes('strikeCarry') && h.includes('strikeShoulder') && !h.includes('strikeSweep'));
     await round('he strikes the guest, who has no glass arm: his two blows in turn, no press', 'guest', false, 0, (h) => h.includes('strikeShoulder') && (h.includes('strikeSweep') || h.includes('strikeCarry')) && !h.some((m) => /Press/.test(m)));
     await round('he strikes the guest\'s glass arm: the press, on both screens', 'guest', true, 0, (h) => h.some((m) => /^strikePress/.test(m)));
+    // (Phase 219) the press at the neck: held, both see it; the guest cannot step, its own name goes, its struggles count on the
+    // host; let run, the eight seconds put the partner down
+    const neck = async (free) => {
+      await host.page.evaluate(() => { PRESS219.setOn(true); PRESS219.reset(); for (const e of G.ents) if (e.kind === 'enemy') e.hidden = true; const P = PARTNER19.S.pp, c = Engine.cam; P.glassed = G.player.glassed = false; P.hp = P.hpMax = 99999; P.attrs.Agility = 0; P.attrs.Strength = 30;
+        const d = Math.hypot(PARTNER19.S.x - c.x, PARTNER19.S.y - c.y) || 1, e = hydrate({ kind: 'enemy', type: 'proctor', x: PARTNER19.S.x + (PARTNER19.S.x - c.x) / d * 0.95, y: PARTNER19.S.y + (PARTNER19.S.y - c.y) / d * 0.95 }); e.hp = e.hpMax = 99999; e.state = 'chase'; e.alertT = 9999; e._tgSeen = true; G.ents.push(e); window.__e = e; window.__keep && clearInterval(window.__keep); window.__keep = setInterval(() => { e.p19t = 'guest'; e.p19r = 9999; e.p19th = [0, 60]; e.alertT = 9999; }, 50); });
+      for (const pp of [host.page, guest.page]) await pp.evaluate(() => { window.__blows.length = 0; });
+      await host.page.waitForFunction(() => !!PRESS219.G2.by, null, { timeout: 40000 }); await guest.page.waitForFunction(() => PRESS219.S.remote, null, { timeout: 5000 });
+      const at = await guest.page.evaluate(() => ({ x: Engine.cam.x, y: Engine.cam.y, name: document.getElementById('p219-name').firstChild.textContent }));
+      if (!free) await guest.page.waitForTimeout(2600);
+      const see = async (p) => p.evaluate(() => { const e = G.ents.find((q) => q.kind === 'enemy' && q.sprite === 'proctor' && !q.hidden); return { mv: e && e._m203 && e._m203.mv, drawn: !!(e && e.p219d) }; });
+      const h = await see(host.page), g = await see(guest.page), blows = [await host.page.evaluate(() => window.__blows.slice()), await guest.page.evaluate(() => window.__blows.slice())];
+      if (free) await guest.page.evaluate(() => { window.__fr = setInterval(() => { attack('slash right'); }, 90); }); else await guest.page.evaluate(() => { G.keys.w = false; });
+      return { at, h, g, blows, log: await host.page.evaluate(() => __log.slice(-12).join(' | ')) };
+    };
+    { const r = await neck(false); ok(/^(strikeNeck|holdNeck)$/.test(r.h.mv) && r.g.mv === r.h.mv, 'held by the neck, the host and the guest see the same: ' + r.h.mv + ', ' + r.g.mv);
+      ok(JSON.stringify(r.blows[0]) === JSON.stringify(r.blows[1]) && /strikeDraw[SW],strikeNeck$/.test(r.blows[0].join()), 'the blow, the press drawn, the press at the neck, on both screens: ' + r.blows[1].join(' ') + ' (host: ' + r.blows[0].join(' ') + (r.log ? ' ' + r.log : '') + ')');
+      ok(r.at.name === 'Guest Tester', 'the guest sees its own name on the screen: ' + r.at.name); const n = await guest.page.evaluate(() => document.getElementById('p219-name').firstChild.textContent); ok(n !== 'Guest Tester' && n.length === 12, 'and it goes, letter by letter: ' + n);
+      const still = await guest.page.evaluate(async () => { const x = Engine.cam.x, y = Engine.cam.y; playerMove(Engine.cam, 0.4, 0.2); return Engine.cam.x === x && Engine.cam.y === y; }); ok(still, 'the guest cannot step');
+      await host.page.waitForFunction(() => PARTNER19.S.down, null, { timeout: 20000 }); ok(true, 'eight seconds: the partner goes down'); await guest.page.waitForFunction(() => !PRESS219.S.by, null, { timeout: 5000 });
+      await host.page.evaluate(() => { clearInterval(window.__keep); window.__e.hidden = true; PARTNER19.S.down = false; PARTNER19.S.pp.hp = 99999; }); await guest.page.waitForTimeout(600); }
+    { await neck(true); await host.page.waitForFunction(() => !PRESS219.G2.by, null, { timeout: 12000 }); const o = await host.page.evaluate(() => ({ down: PARTNER19.S.down, frees: PRESS219.S.st.frees, belt: !window.__e.p219d })); await guest.page.evaluate(() => clearInterval(window.__fr)); await guest.page.waitForFunction(() => !PRESS219.S.by, null, { timeout: 5000 });
+      ok(!o.down && o.frees === 1 && o.belt, 'the guest\'s own struggles tear it loose, and he reels ' + JSON.stringify(o)); await host.page.evaluate(() => { clearInterval(window.__keep); window.__e.hidden = true; }); }
     const errs = [...host.errors, ...guest.errors]; ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
     console.log(`${passed} passed, 0 failed`);
   } catch (e) { console.error('FAIL', e && e.stack || e); process.exitCode = 1; } finally { await browser.close(); }

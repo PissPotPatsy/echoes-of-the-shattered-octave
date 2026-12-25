@@ -266,9 +266,9 @@ const MOVES214 = (() => {
   // drawn back low by his hip as he steps; then up and past the side of your head to the back of your neck, he close over
   // you (from in front, as you see him, his sleeve goes by your face; js/press219.js brings him near)
   const NK_WIND = Object.assign(T(0.1, 0.72, 0.68), { wpn: R0D([-15, 8, 112], [-0.2, 0.05, 0.98], 45, POLE_R0), armL: L0([22, 6, 98], [0.9, -0.5, -0.3]), twC: 0.4, twP: 0.12, lean: 0.04, headPitch: 0.1, legL: { a: 0.15, k: 0.2, f: 0 }, legR: { a: -0.25, k: 0.15, f: 0 } });
-  const NK_TAKE = Object.assign(T(0.16, 0.95, 0.27), { wpn: R0D([-20, 10, 98], [-0.15, 0.1, 0.98], 20, POLE_R0), armL: L0([25, 21, 123], [0.9, -0.2, -0.5]), twC: -0.3, twP: -0.08, lean: 0.2, fwd: 11, headPitch: 0.34, legL: { a: 0.5, k: 0.5, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.2 } });
-  const NK_HOLD_A = Object.assign({}, NK_TAKE, { lean: 0.22, fwd: 12, headPitch: 0.42, headYaw: 0.08, sway: -0.8 });
-  const NK_HOLD_B = Object.assign({}, NK_TAKE, { lean: 0.2, fwd: 11, headPitch: 0.38, headYaw: 0.02, sway: 0.8 });
+  const NK_TAKE = Object.assign(T(0.16, 0.95, 0.27), { wpn: R0D([-19, 23, 97], [-0.15, 0.1, 0.98], 20, POLE_R0), armL: L0([25, 21, 123], [0.9, -0.2, -0.5]), twC: -0.3, twP: -0.08, lean: 0.07, fwd: 11, headPitch: 0.16, legL: { a: 0.5, k: 0.5, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.2 } });
+  const NK_HOLD_A = Object.assign({}, NK_TAKE, { lean: 0.08, fwd: 12, headPitch: 0.2, headYaw: 0.08, sway: -0.8 });
+  const NK_HOLD_B = Object.assign({}, NK_TAKE, { lean: 0.06, fwd: 11, headPitch: 0.16, headYaw: 0.02, sway: 0.8 });
   // down on one knee (hurt hard), the rod's foot on the ground, the press hand at his belt
   // down on one knee (hurt hard, B1/15:112): the whole figure drops about a third of his height (sink: the legs are under
   // the robe, so the robe gathers on the ground rather than a knee being drawn), leaning in, head down, the left hand on
