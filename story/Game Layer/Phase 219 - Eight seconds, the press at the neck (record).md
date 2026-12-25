@@ -1,0 +1,68 @@
+# Phase 219: eight seconds, the press at the neck
+
+24 December 2026. Branch `p219-the-eight-seconds`. The owner, 19:48: "yes change the way the proctor fights I like that idea. From now on before a decision is made about the animations or fighting style consult the lore and build off of that".
+
+## The books first
+
+Every line below was read before anything was built (his standing rule).
+
+| What the books say | Where |
+|---|---|
+| The rods "were made to break a person quietly" | Book One ch. 15 l.104 |
+| Hurt, "he went for his belt"; he struck the press against a pillar and the glass arm locked | ch. 15 l.112, l.120 to 126 |
+| "eight seconds of contact between him and being nobody" | ch. 15 l.128 |
+| "with his rod up and his fork low, the way they were trained" | Book Three, Part Two l.1317 |
+| "if one fork touched her neck for eight seconds she would be a core on a felt pad" | l.1327 |
+| "his hand-fork pressed to the back of the boy's neck, under the skull" | l.1343 |
+| Against Kaelen: the glass arm first, then "At the back of Kaelen's neck" | l.1617 to 1621 |
+| The eight seconds: surprise; "a kind of straining"; at four, five, six he "began to look *relieved*"; "At seven he stopped looking like anybody" | Book One ch. 18 l.148 to 150 |
+| "you can't move, because the fork's got you, and you can't speak", and "it doesn't hurt" | Book Three, Part One l.1425 to 1427 |
+| What stops him: Lyra's marble finial, Nineteen's carbine-butt, Kaelen throwing him off | ch. 15 l.132 to 136; Part Two l.1353; ch. 15 l.194 |
+
+Two things the books give differently, and what was done:
+- **Its size.** "about the size of a hand" (Book One ch. 15 l.116), "long as a forearm" (Book Three, Part Two l.1313). The painting's stands.
+- **When it is drawn.** In Book Three they come with it already in hand. The owner's ruling of 18:03 stands for the game: "on his belt until a blow lands".
+
+## How he fights now
+
+1. **The rod,** as before: the blow across the shoulders and the blow at the head, in turn.
+2. **A blow lands,** on anyone: he draws the press. Against a glass arm he strikes it first, and the arm locks.
+3. **His next blow is the press at your neck,** with the same wind-up as any other: rod up, press low. Slip it, parry it or walk out of it, and it goes back on his belt.
+4. **If it lands,** it does no harm of its own. He closes on you and holds you. You cannot walk, swing or sing. The note sounds, 741, held and swelling. Your name stands on the screen and goes letter by letter, from the first second to the seventh.
+5. **Break free:** every swing or new step is a struggle, and Strength counts. Holding a direction, or the phone's stick, struggles by itself about three times a second. A struggle counts in full for three seconds, half until six, a quarter after that: you begin not to mind.
+6. **Or be saved:** anything that hurts him, stuns him or parts you breaks the hold: a partner's blow, a companion's.
+7. **At eight seconds you are nobody.** The death screen has its own words. In co-op you go down, as from any blow.
+
+Freed by your own struggles, he reels for 0.9 s and hangs the press back.
+
+**One foe holds you at a time:** a Legionnaire does not take the arms of someone a Proctor has by the neck, and the other way about.
+
+## Co-op
+
+- The host's Proctor can hold the guest. The guest's own page shows its name going and takes its struggles; the host counts them (at most twelve a second).
+- Both see the same moves. The foe's packed state carries two more bits (8192 the press at the neck, 16384 the press drawn), and the network version goes from 4 to 5.
+
+## The pictures
+
+New moves in `js/moves214.js`: the blow and the draw (two), standing and walking with the press drawn, the wind-up, the reach, the hold, the miss, and the flinches, kneel and stagger with the press in his hand. Each is painted only when first needed.
+
+## Invented [PROPOSED]
+
+- **The numbers** (`PRESS219.B`): a hold takes 14 struggles' worth to break (0.6 of that on the Narrative difficulty); a struggle is worth 1 plus Strength over 100; the three-second and six-second steps; 0.9 s of reeling.
+- **The words** (`PRESS219.TX`), the death screen's among them.
+- **The name on the screen losing its letters,** and the lilac at the edges of the view.
+- **The guard, the reach and the hold** as posed.
+
+## Seen on the way, for later
+
+When a Proctor dies the game still says "The bell goes still", the Legionnaire's line. He is no bell. Not changed here.
+
+## The checks
+
+- `test/press219.test.js`, new (13 checks): the draw, the hold, the letters, eight seconds to the tenth, four ways of struggling, the fading, what breaks the hold, the slip and the parry, the glass arm, one hold at a time, the moves drawn, no random numbers, the note.
+- `test/coopproctor217.test.js` (16, was 9): the hold on both screens, the guest's name, no step, the partner down at eight seconds, the guest tearing loose.
+- SUITES_HERE
+
+## Skills used
+
+`octave-phase-cycle`; `tdd`; `motion-design` for the draw, the guard and the hold; `diagnosing-bugs` for the guest that skipped the reach and the fist that slipped off the rod; `requesting-code-review`.

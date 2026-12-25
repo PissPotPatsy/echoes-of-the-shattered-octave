@@ -324,7 +324,7 @@ const MOVES214 = (() => {
   // The order of the rod (the owner left it to Claude, 22 Dec): the blow across the shoulders and the blow at the head, in
   // turn, the shoulders first. A sweep that strikes nothing carries him a stride on [PROPOSED, B1/15:154]. A blow that lands
   // (Phase 219, js/press219.js, the owner 24 Dec 19:48) draws the press, and the next is the press at the neck: struck on
-  // the rod first when the arm is glass, for that locks it (B1/15:120 to 128, B3/P2:1617 to 1623).
+  // the rod first when the arm is glass, for that locks it (B1/15:120 to 128, B3/P2:1617 to 1621).
   const ORDER = ['Shoulder', 'Sweep'];
   const HEAVY = 6;   // [PROPOSED] a blow of this many points or more puts him down on one knee
   const FORCE = { v: null };   // (tools: one blow every time, for films; never set in play)

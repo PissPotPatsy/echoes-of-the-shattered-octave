@@ -48,7 +48,7 @@ Answered with five upgrades to the game's own engine (listed in `ROADMAP.md`, "A
     - "eight seconds of contact between him and being nobody" (Book One, ch. 15 l.128);
     - a proctor holds "his hand-fork pressed to the back of the boy's neck" (Eighty-Eight, a boy with no glass) until he is nobody (Book Three, Part Two l.1343 to 1351);
     - they come "with his rod up and his fork low, the way they were trained" (l.1317);
-    - against a glass arm they lock the arm first and then go for the neck (l.1617 to 1623).
+    - against a glass arm they lock the arm first and then go for the neck (l.1617 to 1621).
 
     So the answer is yes, he would. *Proposed to the owner (ruled at 19:48, below):* once a blow lands on anyone, he draws the press and tries for the back of the neck; held there, the player has eight seconds to break free or be saved by a partner, and otherwise dies.
 11. **"Moving paintings":** "yes just remove the option". Removed (Phase 218). The people always move.

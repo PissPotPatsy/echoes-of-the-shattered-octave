@@ -8,11 +8,11 @@
 //   - then the press: "eight seconds of contact between him and being nobody" (l.128); "his hand-fork pressed to the back
 //     of the boy's neck, under the skull" (Book Three, Part Two l.1343);
 //   - "with his rod up and his fork low, the way they were trained" (l.1317);
-//   - against a glass arm, the arm is locked first and then "at the back of Kaelen's neck" (l.1617 to 1623);
+//   - against a glass arm, the arm is locked first and then "at the back of Kaelen's neck" (l.1617 to 1621);
 //   - the eight seconds: at first surprise, the second and third "a kind of straining", at four, five, six the person
 //     "began to look relieved", "at seven he stopped looking like anybody" (Book One ch. 18 l.148 to 150);
-//   - what stops it: a blow on him from anyone (the marble finial, B1/15:134; Nineteen's carbine-butt, B3/P2:1353), and
-//     a man still strong enough to throw him off (B1/15:190).
+//   - what stops it: a blow on him from anyone (the marble finial, B1/15:132 to 136; Nineteen's carbine-butt, B3/P2:1353), and
+//     a man still strong enough to throw him off (B1/15:194).
 //
 //  The rule, for a Proctor (any foe drawn as one):
 //   - his rod blows are as they were. When one lands (it takes health from you), he draws the press: his next blow is the
