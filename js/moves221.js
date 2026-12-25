@@ -106,7 +106,7 @@ const MOVES221 = (() => {
 
   // ---------------------------------------------------------------- a figure from its sheet
   const FIGS = {};
-  const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn', 'sink', 'press', 'hf', 'hl', 'rest', 'low', 'gone'];
+  const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn', 'sink', 'press', 'pdz', 'sign', 'hf', 'hl', 'rest', 'low', 'gone'];
   const ELBOW = [-0.45, 0.3, -0.84];
   function make(sh) {
     const J = sh.J, id = sh.key + '221', cx = sh.cx, ground = sh.h || 160;

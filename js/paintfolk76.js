@@ -276,6 +276,10 @@ const PAINTFOLK = (() => {
         // (Phase 223) what stands at the head of a stave (a flame: bone 'flame') goes with it, and is left out when it has sunk
         // (P.low); and a thing let out to the length of its chain is drawn by whoever swings it, not here (P.gone)
         if ((P.low || 0) < 0.5) T.flame = Object.assign({}, T.weapon); if ((P.gone || 0) >= 0.5) { delete T.weapon; delete T.flame; } }
+      // (Phase 224) a rig may have more than one hand to an arm (rig.hands: [bone, side, number, upright, short]): the pose's `sign` says
+      // which is shown, and only that one is drawn. `upright`: it keeps the chest's way up, whatever the forearm does (a hand that
+      // signs), set that share of the forearm short of the painted hand, at the wrist
+      if (rig.hands) for (const [b, side, n, upright, short] of rig.hands) if (side === k && Math.round(P.sign || 0) === n) { if (upright) { const f = 1 - (short || 0), v = sub(hand, el); set(b, Rt, add(el, [v[0] * f, v[1] * f, v[2] * f]), J0['hand' + k]); } else set(b, Rf, el, J0['elbow' + k]); }
       const Rth = turn('hip' + k, 'knee' + k), Rs = turn('knee' + k, 'ankle' + k);
       const hip = at(root, Rp, 'root', 'hip' + k), knee = add(hip, mv(Rth, sub(J0['knee' + k], J0['hip' + k])));
       set('thigh' + k, Rth, hip, J0['hip' + k]); set('shin' + k, Rs, knee, J0['knee' + k]);
