@@ -165,6 +165,7 @@ const Audio_ = (() => {
       noiseBurst(0.07, 0.3, 700 + rnd() * 250, 0.9, 'bandpass'); tone(160 + rnd() * 30, 0.03, 0.03, 'triangle');
     },
     enemy: (def, ev) => {
+      if (def && def.faith) return;   // (Phase 224) the Quiet Faith make no sound at all, noticing you, struck or dying (js/data.js); the blows themselves are still heard
       const fam = famOf(def);
       if (ev === 'alert') {
         if (fam === 'core') { sfx.bell(); return; }

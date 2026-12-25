@@ -57,7 +57,7 @@ const SOUND207 = (() => {
   // what rings as metal when struck: the plate, iron and brass of the world, by sprite (`armored` is a game rule, worn by
   // Pressman Mallow's apron as by a golem's iron, and `core` names the Office's people, most of them in oilcloth); a
   // caller may also say so outright with { metal: true } (the smith's anvil, a chain, a crowbar)
-  const METAL = new Set(['legionnaire', 'golem', 'aegis', 'warden', 'hushwarden', 'horn']);
+  const METAL = new Set(['legionnaire', 'golem', 'aegis', 'aegis_cloak', 'warden', 'hushwarden', 'horn']);
   const metal = (e) => { const d = e && (e.def || e); return !!(d && (d.metal || METAL.has(d.sprite) || (e.def && METAL.has(e.sprite)))); };
   const heavy = (w) => !!(w && (w.twoHanded || w.blunt || (w.speed || 0) >= 0.6));
   const blunt = (w) => !!(w && (w.blunt || w.innate));

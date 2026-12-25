@@ -65,7 +65,7 @@ const ls = (d, re) => fs.readdirSync(path.join(ROOT, d)).filter((f) => re.test(f
       const keep = { a: f.lyra_wg_met, b: f.lyra_dw_met, c: f.lyra_voice };
       out.hollow = VOICES.resolveNpc('hollow').style; out.drowned = VOICES.resolveEnemy('drowned').style;
       out.legion = VOICES.resolveEnemy('legionnaire').style; out.kaelen = VOICES.resolveNpc('kaelen').style;
-      out.quiet = VOICES.resolveEnemy('quiet').silent; out.moth = VOICES.resolveEnemy('hushmoth').silent; out.tongueless = VOICES.resolveEnemy('tongueless').silent;
+      out.quiet = VOICES.resolveEnemy('quiet').silent; out.moth = VOICES.resolveEnemy('hushmoth').silent; out.tongueless = VOICES.resolveEnemy('tongueless').silent; out.deacon = VOICES.resolveEnemy('deacon').silent;   // (Phase 224) his mouth is bound, and he cut out his own tongue
       out.mute = VOICES.resolveEnemy('x_mute', { core: true, mute: true }).silent;
       f.lyra_wg_met = false; f.lyra_dw_met = false; f.lyra_voice = false;
       out.lyra1 = VOICES.resolveNpc('lyra').silent; out.lyraWg = VOICES.resolveNpc('lyra_wg').silent; out.lyraDw = VOICES.resolveNpc('lyra_dw').silent;
@@ -78,7 +78,7 @@ const ls = (d, re) => fs.readdirSync(path.join(ROOT, d)).filter((f) => re.test(f
     });
     assert.equal(rules.hollow, 'breathy'); assert.equal(rules.drowned, 'breathy');
     assert.equal(rules.legion, 'brass'); assert.equal(rules.kaelen, 'gravel');
-    assert.ok(rules.quiet && rules.moth && rules.tongueless && rules.mute, 'the Quiet, the moths, the Tongueless and mute enemies are silent');
+    assert.ok(rules.quiet && rules.moth && rules.tongueless && rules.deacon && rules.mute, 'the Quiet, the moths, the Tongueless, their Deacon and mute enemies are silent');
     assert.equal(rules.lyra1, false, 'Lyra speaks in Part One');
     assert.ok(rules.lyraWg && rules.lyraDw && rules.lyraAfterGrove, 'Lyra is voiceless once the slate flags say so');
     assert.deepEqual(rules.lyraRuined, { silent: false, style: 'gravel' }, 'with lyra_voice she speaks, ruined');
@@ -112,9 +112,9 @@ const ls = (d, re) => fs.readdirSync(path.join(ROOT, d)).filter((f) => re.test(f
 
     // silent profiles make no nodes
     await ev(() => { VOICES.setMode('grunts'); VOICES.resetLimits(); window.__made = 0; });
-    const silentRes = await ev(() => ({ q: VOICES.play('enemy', 'quiet', 'alert'), t: VOICES.play('enemy', 'tongueless', 'death'), l: VOICES.play('npc', 'lyra_wg', 'greet') }));
-    assert.deepEqual(silentRes, { q: 0, t: 0, l: 0 }); assert.equal(await made(), 0, 'silent voices create no nodes');
-    console.log('PASS silence: Quiet, Tongueless and slate-Lyra create no nodes');
+    const silentRes = await ev(() => ({ q: VOICES.play('enemy', 'quiet', 'alert'), t: VOICES.play('enemy', 'tongueless', 'death'), d: ['alert', 'hurt', 'death'].reduce((n, ev) => n + VOICES.play('enemy', 'deacon', ev), 0), l: VOICES.play('npc', 'lyra_wg', 'greet') }));
+    assert.deepEqual(silentRes, { q: 0, t: 0, d: 0, l: 0 }); assert.equal(await made(), 0, 'silent voices create no nodes');
+    console.log('PASS silence: Quiet, Tongueless, the Deacon and slate-Lyra create no nodes');
 
     // ---- every voiced profile makes sound for each event, with finite output
     const events = await ev(() => {

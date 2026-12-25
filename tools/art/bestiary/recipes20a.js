@@ -291,11 +291,15 @@ const BEAST20A = (() => {
           runs = out2;
         }
       }
+      // (Phase 224) hand-drawn line between two legs: a run that crosses it is two legs, and neither is the body column (a
+      // leg whose inner edge lies on the axis was body in one row and leg in the next, and came out in strips)
+      const cut = rig.split ? rig.split(y) : null;
+      if (cut != null) runs = runs.flatMap(([xl, xr]) => (cut - xl > 3 && xr - cut >= 3 ? [[xl, cut - 1], [cut, xr]] : [[xl, xr]]));
       // the run the axis passes through turns about the axis itself, so the
       // body stays one coherent column whatever an arm or a hem does to its edges
       rows.push(runs.map(([xl, xr]) => {
-        const main = xl <= A && xr >= A;
-        return { xl, xr, main, a: main ? Math.max(A - xl, xr + 1 - A) : (xr - xl + 1) / 2, c: main ? A : (xl + xr + 1) / 2 };
+        const main = cut == null && xl <= A && xr >= A;
+        return { xl, xr, main, side: cut == null ? 0 : xl + xr < 2 * cut ? -1 : 1, a: main ? Math.max(A - xl, xr + 1 - A) : (xr - xl + 1) / 2, c: main ? A : (xl + xr + 1) / 2 };
       }));
     }
     // pass 2: an arm or a leg is a ragged column; steady its centre and girth
@@ -305,7 +309,7 @@ const BEAST20A = (() => {
       let sc = 0, sa = 0, n = 0;
       for (let k = -3; k <= 3; k++) {
         const row = rows[y + k]; if (!row) continue;
-        for (const q of row) if (!q.main && q.xr >= r.xl - 1 && q.xl <= r.xr + 1) { const wgt = 4 - Math.abs(k); sc += (q.c0 == null ? q.c : q.c0) * wgt; sa += (q.a0 == null ? q.a : q.a0) * wgt; n += wgt; }
+        for (const q of row) if (!q.main && q.side * r.side >= 0 && q.xr >= r.xl - 1 && q.xl <= r.xr + 1) { const wgt = 4 - Math.abs(k); sc += (q.c0 == null ? q.c : q.c0) * wgt; sa += (q.a0 == null ? q.a : q.a0) * wgt; n += wgt; }
       }
       r.c0 = r.c; r.a0 = r.a; r.cs = sc / n; r.as = sa / n;
     }
@@ -455,7 +459,9 @@ const BEAST20A = (() => {
   //   A axis x; depth [[yMax, d]]; body [[yMax, xl, xr]] (xl null = no bound);
   //   erase [poly] lifted off the frame; patch [[frame, sx, sy, sw, sh, poly, mul]];
   //   props [{ r: [sx, sy, sw, sh], mask, X (anchor x in the frame), Z, ax, minK, flipBack, backMul }];
-  //   stride: how far the screen-left leg steps forward (below legY).
+  //   stride: how far the screen-left leg steps forward (below legY);
+  //   ramp: over how many rows it gets there (none: all at once, under a skirt);
+  //   split [[yMax, x]]: the line between the legs, null above them.
   // cfg.back(P, spec, pose) paints the back by hand; cfg.fin(P, ox, theta, v, pose, spec) finishes a view.
   function rigged(N, cfg) {
     // a pose inherits only the idle frame's proportions; geometry (axis, bounds,
@@ -477,10 +483,11 @@ const BEAST20A = (() => {
         return Object.assign({}, q, { canvas: c, rx: r[0], y: r[1], ax: q.ax == null ? q.X - r[0] : q.ax, X: q.X - S.A });
       });
       // a stepping leg sits forward or back; reaching arms (limbs above reachY) sit forward
-      const zOf = (S.stride || S.reach) ? (c, y, a, main) => (S.stride && y >= S.legY ? (c < S.A ? S.stride : -S.stride) : S.reach && !main && y < S.reachY ? S.reach : 0) : null;
+      const zOf = (S.stride || S.reach) ? (c, y, a, main) => (S.stride && y >= S.legY ? (c < S.A ? S.stride : -S.stride) * (S.ramp ? Math.min(1, (y - S.legY) / S.ramp) : 1) : S.reach && !main && y < S.reachY ? S.reach : 0) : null;
       return {
         front: front.c, back: back.c, axis: S.A, props, zOf, relight: S.relight, join: S.join == null ? cfg.join : S.join, limbK: cfg.limbK, limbB: cfg.limbB, wrap: cfg.wrap,
         depth: y => { const d = band(S.depth, y); return typeof d === 'function' ? d(y) : d; },
+        split: S.split ? y => band(S.split, y) : null,
         body: S.body ? y => { const b = band(S.body, y); return b && b[0] != null ? b : null; } : null,
       };
     }
@@ -996,13 +1003,11 @@ BEAST20A.SPECIES.golem = (() => {
 
 // ---------------------------------------------------------------- the Aegis Sentinel
 // Bronze-and-iron plate built round a violet light-core in the chest, an
-// eye-slit helm, a red rag of cloth hanging from its right hand. From
-// behind: the core's back-plate, the helm's crest, the rag swinging at its
-// side. Source: aegis (83x160).
+// eye-slit helm. From behind: the core's back-plate and the helm's crest.
+// (Phase 224: the red cloth in its right hand is painted out.) Source: aegis (83x160).
 BEAST20A.SPECIES.aegis = (() => {
   const B = BEAST20A, N = 'aegis';
   const PLATE = [N, 36, 62, 12, 16];
-  const rag = (x0, y0, x1, y1) => [[x0, y0], [x1, y0 + 2], [x1 - 3, y1], [x0 + 4, y1 + 2], [x0 - 2, y1 - 15]];
   return B.rigged(N, {
     angles: [0, Math.PI / 4, Math.PI * 0.42, Math.PI * 0.75, Math.PI],
     limbK: 1.0, limbB: 9,
@@ -1011,22 +1016,20 @@ BEAST20A.SPECIES.aegis = (() => {
         A: 42, core: [[35, 28], [58, 28], [58, 58], [35, 58]], visor: [[35, 4], [50, 4], [50, 24], [35, 24]],
         depth: [[26, 11], [62, 20], [100, 17], [999, 10]],
         body: [[26, [32, 52]], [96, [24, 62]], [999, null]],
-        erase: [rag(2, 88, 26, 136)], props: [{ r: [0, 86, 27, 54], mask: rag(2, 88, 26, 136), X: 14, Z: 4, minK: 0.8, flipBack: true }],
       },
-      _w1: { A: 42, core: [[35, 28], [58, 28], [58, 58], [35, 58]], visor: [[35, 4], [50, 4], [50, 24], [35, 24]], legY: 115, stride: 6,
-        body: [[26, [32, 52]], [96, [24, 62]], [999, null]],
-        erase: [rag(4, 88, 28, 128)], props: [{ r: [0, 86, 29, 46], mask: rag(4, 88, 28, 128), X: 16, Z: 4, minK: 0.8, flipBack: true }] },
-      _w2: { A: 41, core: [[34, 28], [57, 28], [57, 58], [34, 58]], visor: [[34, 4], [49, 4], [49, 24], [34, 24]], legY: 115, stride: -6,
-        body: [[26, [31, 51]], [96, [23, 61]], [999, null]],
-        erase: [rag(3, 84, 26, 128)], props: [{ r: [0, 82, 27, 50], mask: rag(3, 84, 26, 128), X: 14, Z: 4, minK: 0.8, flipBack: true }] },
+      _w1: { A: 42, core: [[35, 28], [58, 28], [58, 58], [35, 58]], visor: [[35, 4], [50, 4], [50, 24], [35, 24]], legY: 92, ramp: 50, stride: 6,
+        split: [[96, null], [112, 42], [999, 40]],
+        body: [[26, [32, 52]], [96, [24, 62]], [999, null]] },
+      _w2: { A: 41, core: [[34, 28], [57, 28], [57, 58], [34, 58]], visor: [[34, 4], [49, 4], [49, 24], [34, 24]], legY: 92, ramp: 50, stride: -6,
+        split: [[96, null], [124, 40], [150, 39], [999, 38]],
+        body: [[26, [31, 51]], [96, [23, 61]], [999, null]] },
       _a1: { A: 45, core: [[36, 26], [62, 26], [62, 58], [36, 58]], visor: [[38, 2], [53, 2], [53, 22], [38, 22]],
-        body: [[24, [35, 55]], [70, [24, 70]], [999, null]],
-        erase: [rag(3, 72, 24, 118)], props: [{ r: [0, 70, 25, 52], mask: rag(3, 72, 24, 118), X: 13, Z: 6, minK: 0.8, flipBack: true }] },
+        body: [[24, [35, 55]], [70, [24, 70]], [999, null]] },
       _a2: { A: 42, core: [[32, 28], [56, 28], [56, 58], [32, 58]], visor: [[35, 2], [50, 2], [50, 22], [35, 22]],
+        split: [[91, null], [999, 36]],
         body: [[24, [33, 52]], [999, null]],
-        erase: [rag(2, 70, 22, 112), [[2, 18], [30, 14], [36, 36], [30, 62], [4, 62]]],
-        props: [{ r: [0, 68, 24, 48], mask: rag(2, 70, 22, 112), X: 12, Z: 6, minK: 0.8, flipBack: true },
-          { r: [0, 12, 37, 52], mask: [[2, 18], [30, 14], [36, 36], [30, 62], [4, 62]], bone: [[30, 40], [14, 36]], boneZ: [0, 26] }] },
+        erase: [[[2, 18], [30, 14], [36, 36], [30, 62], [4, 62]]],
+        props: [{ r: [0, 12, 37, 52], mask: [[2, 18], [30, 14], [36, 36], [30, 62], [4, 62]], bone: [[30, 40], [14, 36]], boneZ: [0, 26] }] },
     },
     back(P, S) {
       // the core is set in the breast: from behind there is only its back-plate, riveted

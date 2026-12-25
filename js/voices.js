@@ -209,7 +209,7 @@ const VOICES = (() => {
     bosun:       { f0: 98,  fs: 0.9,  style: 'brass' },
     dirge:       { f0: 132, fs: 1.0,  style: 'multi' },
     warden:      { f0: 74,  fs: 0.8,  style: 'golem' },
-    deacon:      { f0: 88,  fs: 0.9,  style: 'breathy' },   // the Quiet Faith keep their voices low
+    deacon:      { style: 'silent' },                      // (Phase 224) his mouth is bound, and he cut out his own tongue
     outrider:    { f0: 126, fs: 0.94, style: 'brass' },
     captain:     { f0: 110, fs: 0.92, style: 'brass' },
   }, BEASTS);

@@ -17,6 +17,8 @@ for i, f in enumerate(fs):
     fr.append(im)
 if not os.environ.get('ONEWAY'): fr = fr + fr[-2:0:-1]                       # there and back
 pal = fr[len(fr) // 3].quantize(cols, method=Image.MEDIANCUT)
+if os.environ.get('PAL') == 'all':                                    # colours from five pictures through the film (one that goes from day to dark)
+    s5 = Image.new('RGB', (fr[0].width, fr[0].height * 5)); [s5.paste(fr[round(k * (len(fr) - 1) / 4)], (0, fr[0].height * k)) for k in range(5)]; pal = s5.quantize(cols, method=Image.MAXCOVERAGE if os.environ.get('COVER') else Image.MEDIANCUT)
 q = [f.quantize(palette=pal, dither=Image.FLOYDSTEINBERG) for f in fr]
 q[0].save(out, save_all=True, append_images=q[1:], duration=ms, loop=0, optimize=True)
 print(out, len(q), 'frames', round(os.path.getsize(out) / 1e6, 2), 'MB')

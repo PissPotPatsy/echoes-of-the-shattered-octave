@@ -1,8 +1,8 @@
 // ============================================================
 //  telegraphs — Phase 3: casting tells and spawn entrances
 //
-//  1. The Deacon's clapperless bell (and, until Phase 221, Pressman Mallow's
-//     hand-press) used to land with no warning. Now the caster raises its arms (stretch + lift, the
+//  1. The Deacon's clapperless bell (until Phase 224) and Pressman Mallow's
+//     hand-press (until Phase 221) used to land with no warning. Now the caster raises its arms (stretch + lift, the
 //     existing _a1 frame where there is one), a coloured glow builds for a fixed
 //     lead time and ONLY THEN does the original effect run. Damage, chances and
 //     cooldown lengths are untouched: the original enemyUpdate still makes every
@@ -38,12 +38,7 @@ const TELEGRAPHS = (() => {
   // ready(): would the original code fire the effect on this very tick?
   const CASTERS = {
     // (Phase 221) Pressman Mallow's blow has its own wind-up now (js/office221.js), so he is no longer one of these
-    deacon: {
-      cue: 'The Deacon lifts the bell —',
-      col: [150, 120, 190],   // grey-violet hush
-      ready(e, dt, dist) { return e.state === 'chase' && !!e.def.deaconAura && dist < 6 && (e.auraT || 0) - dt <= 0; },
-      release(e) { e.auraT = 0; },
-    },
+    // (Phase 224) and so has the Deacon's bell (js/quiet224.js): nobody in the game is one now; the table is kept for the next that needs a tell and has no fight of its own
   };
   function cancelCast(e) { e._cast = null; }
 

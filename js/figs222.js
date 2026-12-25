@@ -2,7 +2,8 @@
 //  figs222 — Phase 222: the five new paintings and the Aegis, as sheets for js/moves221.js. Painting pixels: x right, y down.
 //
 //  The owner, 25 Dec 2026 (04:24): "yes the paintings look good" (Bosun Teller, a Flambeau of the Chain, the Lamplighter, Aurel
-//  Sant, the Steam Golem: tools/art/foes221). The Aegis keeps the painting it had. What each does is js/machines222.js (the Golem and
+//  Sant, the Steam Golem: tools/art/foes221). The Aegis keeps the painting it had, less the red cloth in its right
+//  hand (Phase 224: tools/art/foes221/aegis-cloak.py). What each does is js/machines222.js (the Golem and
 //  the Aegis) and js/office221.js (Teller); the three of the Church are in js/figs223.js. Every pose and timing is [PROPOSED].
 // ============================================================
 'use strict';
@@ -55,19 +56,19 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
       LT: { title: 'The Golem, sitting', lead: 'It ticks as it cools. There is room for a hand behind the grate.', empty: 'Nothing in it that will come loose.', label: 'A Steam Golem, sitting (search)' } });
   }
 
-  // ---------------------------------------------------------------- the Aegis Sentinel (its old painting; the cloak is in its other hand, so it strikes with this one)
+  // ---------------------------------------------------------------- the Aegis Sentinel (its old painting, both hands empty; it strikes with the left)
   {
     const J = { root: [43, 72], neck: [43, 25], shR: [21, 30], shL: [65, 30], elbowR: [14, 55], elbowL: [73, 55], handR: [11, 85], handL: [74, 88], hipR: [33, 78], hipL: [54, 78], kneeR: [30, 107], kneeL: [57, 107], ankleR: [28, 144], ankleL: [58, 144] };
-    make({ key: 'aegis', sprite: 'aegis', w: 83, cx: 43, J, hipZ: 82, grip: [11, 86, 14, 128], hair: 0, faces: true, sits: true, barrel: { head: 0.95, torso: 0.78, skirt: 0.8 }, step: 0.8, stride: 0.26,
+    make({ key: 'aegis', sprite: 'aegis', w: 83, cx: 43, J, hipZ: 82, grip: [11, 85, 11, 106], hair: 0, faces: true, sits: true, barrel: { head: 0.95, torso: 0.78, skirt: 0.8 }, step: 0.8, stride: 0.26,
       parts: [
         ['head', 'head', [[43, 6, 43, 16, 11]], { ymax: 21, cap: 10, back: 'cloth' }],
         ['torso', 'torso', [[43, 32, 43, 50, 16]], { ymin: 20, ymax: 58, cap: 15, back: 'from', from: [11, 33, 23, 42] }],
         ['skirt', 'pelvis', [[43, 62, 43, 88, 9], [33, 64, 54, 64, 8]], { ymin: 57, ymax: 91, cap: 12, back: 'mirror', pri: 0.95 }],
-        ['armUR', 'armUR', [[20, 30, 20, 38, 12], [14, 42, 14, 56, 7]], limbs({ cap: 9 })], ['armFR', 'armFR', [[13, 58, 11, 84, 8]], limbs({ cap: 6 })],
+        ['armUR', 'armUR', [[20, 30, 20, 38, 12], [14, 42, 14, 56, 7]], limbs({ cap: 9 })], ['armFR', 'armFR', [[13, 58, 11, 84, 8], [11, 84, 11, 90, 7]], limbs({ cap: 6 })],
         ['armUL', 'armUL', [[66, 30, 66, 38, 12], [72, 42, 73, 56, 7]], limbs({ cap: 9 })], ['armFL', 'armFL', [[73, 58, 75, 84, 8], [73, 88, 72, 97, 6]], limbs({ cap: 6 })],
         ['thighR', 'thighR', [[31, 76, 30, 100, 9]], limbs({ cap: 7, pri: 0.85 })], ['thighL', 'thighL', [[55, 76, 57, 100, 9]], limbs({ cap: 7, pri: 0.85 })],
         ['shinR', 'shinR', [[30, 106, 28, 152, 10]], limbs({ ymin: 98, cap: 8 })], ['shinL', 'shinL', [[57, 106, 59, 152, 10]], limbs({ ymin: 98, cap: 8 })],
-      ], ghosts: [], over: [['weapon', [[14, 94, 13, 122, 10.5], [16, 88, 18, 94, 3]]]],
+      ], ghosts: [],
       rig: { emit: (r, g, b) => b > 150 && r > 130 && b > g + 12 },
       guard: (F) => ({ wpn: F.HOLD(F.SR(-9, 9, -52), DOWN, 0, [-0.8, -0.3, -0.4]), armL: F.LEFT(F.SL(9, 14, -48), [0.8, -0.3, -0.4]), lean: 0.05, headPitch: 0.12 }),
       walk: (F) => ({ wpn: F.HOLD(F.SR(-9, 4, -53), DOWN, 0, [-0.8, -0.3, -0.4]), armL: F.LEFT(F.SL(9, 6, -53), [0.8, -0.3, -0.4]) }),

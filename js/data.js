@@ -789,9 +789,9 @@ Object.assign(NPCS, {
       if (!f.aegis_spoke) { f.aegis_spoke = true; return { text: 'It kneels by the empty risers with its great bronze hand over the eleventh peg, where the red cloak hangs. When you come close its torso-plates part a finger\'s width and something inside chimes, very softly, the alto line of Hymn 9. Then: "DEFEND. THE. SINGERS." It looks at you. It is waiting for you to tell it where they are.' + (f.sable_joined ? ' Behind you Sable has gone very still. "WG-forty-one thousand and five," she says, reading its core. "I made his surname illegible. My hand shook." She says nothing else.' : '') }; }
       if (!f.aegis_follow) return { text: 'It is still waiting to be told where the singers are.', choices: [
         { t: '"The singers are on the ship. Come and defend them."', f: (g) => { f.aegis_follow = true; questXp(30); journal('side', 'The Aegis Sentinel of the Cloister will follow us to the Kestrel, carrying the red cloak. It thinks the singers are aboard. In a way, they are.'); return 'It stands. It takes the red cloak off the eleventh peg, gently, the way you would lift a sleeping child, and it chimes once, and it waits for you to lead.'; } },
-        { t: 'Leave it with its risers.', f: () => 'It kneels again, its hand over the empty peg. Behind you, as you go, it chimes the alto line to nobody.' },
+        { t: 'Leave it with its risers.', f: () => 'It kneels again, its hand over the eleventh peg. Behind you, as you go, it chimes the alto line to nobody.' },
       ] };
-      return { text: 'It holds the red cloak against its chest-plate and chimes, softly, the alto line.' };
+      return { text: f.cloak_given ? 'Its hands are empty. It chimes, softly, the alto line.' : 'It holds the red cloak over the fingers of its left hand and chimes, softly, the alto line.' };
     },
   },
   cat: { name: 'A cat', sprite: 'cat', portrait: 'townsman', tier: 'low', scale: 0.38, greet: { polite: 'The cat does not care.', normal: 'The cat does not care.', blunt: 'The cat does not care.' }, topics: {}, quest: () => null },
@@ -1031,8 +1031,8 @@ const CAMP = {
       if (f.cloak_given) return { text: 'It stands at the edge of the firelight between the camp and the dark, facing out. DEFEND THE SINGERS. It is.' };
       // Without Sable at the fire nobody can tell it what the cloak was; the thread still ends (R1: it used to dead-end)
       if (!f.sable_with) {
-        if (f.cloak_kept) return { text: 'It stands at the edge of the firelight with the red cloak against its chest, facing out. DEFEND THE SINGERS.' };
-        return { text: 'It holds the red cloak against its chest and faces the dark, between the fire and the trees. Whoever could have told it what the cloak was is not at this fire.', choices: [
+        if (f.cloak_kept) return { text: 'It stands at the edge of the firelight with the red cloak over the fingers of its left hand, facing out. DEFEND THE SINGERS.' };
+        return { text: 'It holds the red cloak over the fingers of its left hand and faces the dark, between the fire and the trees. Whoever could have told it what the cloak was is not at this fire.', choices: [
           { t: 'Sit with it a while.', f: (g) => { f.cloak_kept = true; questXp(30); journal('side', 'The Red Cloak: there is nobody at the fire who can tell the Aegis whose cloak it holds. I sat with it a while, and it chimed the alto line, and went on facing the dark. That will have to do.'); return 'You sit at its feet a while. After a long time it chimes the alto line, very softly, and goes on facing the dark.'; } },
           { t: 'Leave it to the dark.', f: () => 'It faces the dark.' },
         ] };
@@ -1123,9 +1123,9 @@ PLACES_DW['The bell-tower (in the Mausoleum)'] = [27.5, 10.5];
 
 // ---------------------------------------------------------------- Part Four, third pass: the Quiet Faith, the search party
 Object.assign(ENEMIES, {
-  tongueless: { name: 'Tongueless of the Quiet Faith', sprite: 'tongueless', hp: 30, dmg: [4, 9], speed: 1.5, reach: 1.1, scale: 1.0, xp: 26,
+  tongueless: { name: 'Tongueless of the Quiet Faith', sprite: 'tongueless', faith: 'tongueless', hp: 30, dmg: [4, 9], speed: 1.5, reach: 1.1, scale: 1.0, xp: 26,
     desc: 'A brother of the Quiet Faith. He cut out his own tongue to be already quiet. He makes no sound at all when he runs.' },
-  deacon: { name: 'The Deacon of the Unrung Bell', sprite: 'deacon', hp: 110, dmg: [6, 12], speed: 1.2, reach: 1.2, scale: 1.15, xp: 140, wilds: true, deaconAura: true, wildsBoss: true,
+  deacon: { name: 'The Deacon of the Unrung Bell', sprite: 'deacon', faith: 'deacon', hp: 110, dmg: [6, 12], speed: 1.2, reach: 1.2, scale: 1.15, xp: 140, wilds: true, deaconAura: true, wildsBoss: true,
     desc: 'He carries a bell with no clapper. When he lifts it, nothing rings, and nothing near him can.' },
   outrider: { name: 'Office Outrider', sprite: 'outrider', hp: 30, dmg: [3, 7], speed: 1.4, reach: 1.1, core: true, nobell: true, office: 'outrider', scale: 1.0, xp: 30,
     desc: 'A crossbowman of the Arbiter\'s column, in a grey oilskin. He would rather shoot you from forty feet than meet you at four.' },
@@ -1137,7 +1137,7 @@ Object.assign(ENEMIES, {
     desc: 'The officer the Arbiter\'s column sent to find out why OC-742 stopped reporting. He carries a lit hush-lantern and a sabre, and he is not in a hurry.' },
 });
 Object.assign(LOOT, {
-  tongueless: { chance: 0.4, table: [['whistle', 40], ['honey', 30], ['sovereigns', 30]] },
+  tongueless: { chance: 0.24, table: [['honey', 30], ['sovereigns', 30]] },   // (Phase 224) no Hush-Whistle: it "keeps the Hush off", and he prays to the Hush; his brothers stop a lamp's whistle with wax (js/wilds.js, the hush-gift). 0.4 less its 40 in 100, so the rest come as often as before
   outrider: { chance: 0.6, table: [['bolts', 40], ['sovereigns', 30], ['tonic', 15], ['a_hood', 8], ['w_crossbow', 7]] },
   hushwarden: { chance: 0.6, table: [['a_hushcoat', 25], ['sovereigns', 35], ['a_kettle', 15], ['w_mace', 10], ['tonic', 15]] },
   hushmoth: { chance: 0.15, table: [['v_fork', 60], ['honey', 40]] },

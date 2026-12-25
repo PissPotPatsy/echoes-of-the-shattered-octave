@@ -69,7 +69,15 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: the Church's men, and fire on the ground
+## New: the Quiet Faith
+
+The Tongueless of the Deep Woods will not fight you to your face. Look at one and he stops dead. Look away and he runs, low, without a sound, round to your back. The one in front of you signs past you with one hand, and the one behind you goes for your legs. You will not hear him: watch the ground for his shadow. Turn round, or strike the one who signs, or put your back to a tree. And the Deacon of the Unrung Bell never strikes anyone. He lifts his bell and every sound stops, your Songs too, and he walks up to you and holds it out over your head, slowly, as if it were a kindness. Step away. If it comes down, swing, and it goes. You can still end it without blood, if Mags has taught you the signs.
+
+The Aegis Sentinel no longer holds the red cloak while it fights. It picks it up when it follows you, and carries it in its left hand until it gives it to Sable, as in the book.
+
+<img src="screenshots/p224-the-quiet-faith.gif" alt="The Quiet Faith in the Deep Woods: a Tongueless signing with one hand while another comes round behind, his shadow on the ground past the player's feet, and the Deacon lifting his bell and lowering it over the player's head" width="100%">
+
+## Also new: the Church's men, and fire on the ground
 
 A Flambeau of the Chain never flinches and never stops, and if you run, he runs. He lets out chain and the censer goes round him: get inside the swing, where the chain is too long to touch you, and out again when he winds it round his fist. The Lamplighter draws a ring of fire round you with the lit end of his stave. Cross the line before he closes it. And Brother-Captain Aurel Sant fights as if it were a service: the stave high, the stave low, both hands open, and then he bows. His fire is his life. As you wear him down it sinks, and the shade that keeps the white off you both shrinks with it.
 
@@ -77,7 +85,7 @@ The Nineteen, down in the Winch-Deep, have a painting of their own at last.
 
 <img src="screenshots/p223-the-church.gif" alt="Four scenes: a Flambeau swinging his censer round on its chain on the Pilgrim Chain, the Lamplighter drawing a ring of fire round the player on the hanging square, Aurel Sant with both hands open and a ring of light falling round him, and the Nineteen in blue-white light" width="100%">
 
-## Also new: the machines, and five new paintings
+## The machines, and five new paintings
 
 The Steam Golem never hurries. It turns slowly, and its one huge swing throws you across the room; stand close before it and it picks you up. Walk round it: two good blows at the knee, where the steam-line crosses the joint, and it sits down in a cloud of steam for good. The Aegis Sentinel stands up in three motions, steps, and the arm is already across. When the plates of its chest lift, get behind it, or the chord puts you on the floor. Keep off the risers. And Hymn 9 still brings it to its knee.
 

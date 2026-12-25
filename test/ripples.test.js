@@ -150,6 +150,27 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
     ok(src.foot && src.quietSilent && src.footLimited, 'a foe\'s footfalls ripple (rate-limited); the Hush makes none');
     ok(src.companion, 'a companion\'s spoken line ripples in the people colour');
 
+    // (Phase 224) the Quiet Faith make no sound: no ripple and no caption when one who was idle notices you, runs, is struck,
+    // strikes or dies; a hound in the same place shows both
+    const faith = await page.evaluate(async () => {
+      const r = {}; ACCESS.setCaptions(true);
+      const caps = () => [...document.querySelectorAll('#ac-captions div')].map((d) => d.textContent);
+      for (const type of ['hound', 'tongueless', 'deacon']) {
+        const c = Engine.cam, o = r[type] = {}, box = document.getElementById('ac-captions'); if (box) box.textContent = ''; RIPPLES.clear();
+        await new Promise((q) => setTimeout(q, 950));                                    // the caption's own rest between two of one kind
+        const e = __mk(type, c.x, c.y - 2.5); e.facing = Math.PI / 2; G.player.hp = G.player.hpMax; G.noise = 6;
+        const seen = new Set(), look = () => { for (const x of RIPPLES.list) if (x.tint === 'enemy') seen.add(x.snd); };
+        for (let i = 0; i < 120 && e.state !== 'chase'; i++) { G.noise = 6; update(1 / 60); look(); }
+        o.noticed = e.state === 'chase'; o.alert = [...seen]; o.capAlert = caps(); RIPPLES.clear(); seen.clear();
+        e.x = c.x; e.y = c.y + 3; RIPPLES.tick(); e.y -= 1.2; await new Promise((q) => setTimeout(q, 560)); RIPPLES.tick(); look(); o.run = [...seen];   // behind you
+        for (const ev of ['hurt', 'attack', 'death']) { RIPPLES.clear(); await new Promise((q) => setTimeout(q, 340)); Audio_.sfx.enemy(e.def, ev); look(); }
+        o.all = [...seen]; o.caps = caps(); __rm(e);
+      }
+      ACCESS.setCaptions(false); RIPPLES.clear(); return r;
+    });
+    ok(faith.hound.noticed && faith.hound.alert.includes('alert') && faith.hound.run.includes('foot') && faith.hound.all.includes('hurt') && faith.hound.capAlert.length > 0, 'a hound that notices you and runs up ripples and is captioned: ' + JSON.stringify(faith.hound));
+    for (const k of ['tongueless', 'deacon']) ok(faith[k].noticed && !faith[k].alert.length && !faith[k].all.length && !faith[k].caps.length, 'the ' + k + ' notices you, runs, strikes, is struck and dies with no ripple and no caption: ' + JSON.stringify(faith[k]));
+
     // ---- 7. captions: text only when Sound captions is on
     const caps = await page.evaluate(() => {
       const e = __mk('hound', 16.5, 11.5), o = ACCESS.settings.cap;
