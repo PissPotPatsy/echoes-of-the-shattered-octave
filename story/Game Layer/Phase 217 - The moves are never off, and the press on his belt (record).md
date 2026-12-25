@@ -61,7 +61,12 @@ Two reviewers read the phase before it was merged, one the code and one the docu
 
 - `test/moves214.test.js` (35 checks), `test/moves203.test.js` (23).
 - `test/coopproctor217.test.js` (9 checks), new: two joined games, the host's Proctor fighting in four cases (the host with a glass arm, the host slipping every blow, the guest without a glass arm, the guest with one). In each, the guest sees the same five blows in the same order.
-- SUITES_HERE
+- The Legionnaire's 1,552 pictures are the same as main's, pixel for pixel. The Proctor has 1,336 (was 1,272).
+- **Cost on the work machine:** a new picture of the Proctor takes 9.0 ms on average (was 8.0 in the same run); one of the Legionnaire 4.8 (was 4.9). The shared allowance of two new pictures a frame stands. Not measured on a phone, which the owner has accepted.
+- **Suites, all green:** moves214 (35), moves203 (23), coopproctor217 (9), net19 (58), sync19 (75), together19 (36), partner19 (20), coopstorm213 (17), paintfolk76 (40), pixelfolk75 (38), presets (7), strike200 (20), seize205 (11), order158 (12), creatures (8), body21 (12), sprites21 (9), r3d21 (24), voices (14), voice-acting (4), spatial-audio (42), bestiary20a (4), bestiary20b (5), enemy-fx (1), creature-life (1), bell69 (35), church55 (13), rite43 (34), cinematic24 (6), heist16 (115), organum179 (30), townsfolk (4), people148 (28), dress182 (18), walk206 (40), gpu18 (20), light21 (21), callings126 (96), saves167 (9), own124 (12), longnight17 (69), cutter68 (23), folk14 (25), horizon20 (9), air11 (64), pwa18 (89), desktop (73), access (47).
+- `body21` was run before the review's fixes, the rest after them. `sync19` timed out once waiting for a page and passed when run again alone.
+- `arms12` is red in two spear checks, on main alike: not this phase.
+- **Tests taught:** `bestiary20b`, `enemy-fx`, `folk14`, `horizon20` and `air11` check older art or compare two pages with "Moving paintings" off. They now also put the figures aside with the tests' own switch. `net19` expects co-op version 4.
 
 ## Skills used
 
