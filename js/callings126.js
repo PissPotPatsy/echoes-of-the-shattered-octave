@@ -391,9 +391,8 @@ const CALLINGS126 = (function () {
     } catch (err) { return false; }
   }
   function bladeRun(e) {
-    // (Phase 127) js/dreams.js's coreEcho fires for any core enemy not chasing, and proctors are core (js/data.js): a
-    // proctor's first E in a place with its echo unheard plays the echo too, before the press comes off his belt
-    if ((isBell(e) || isPress(e)) && echoWaits(e)) return false;
+    // (Phase 127) js/dreams.js's coreEcho plays the first time a bell is listened to; (Phase 220) a proctor has no bell
+    if (isBell(e) && echoWaits(e)) return false;
     if (G.glassLock > 0) { say(TX.locked, 'bad', 1800); return true; }
     if (isBell(e) && e.name === 'Tamsin Reed') {   // Depot Three keeps js/tamsin52.js's own card
       try { if (typeof TAMSIN52 === 'object' && TAMSIN52.stage() === 0) { TAMSIN52.meet(e); return true; } } catch (err) { warnOnce('tamsin', err); }

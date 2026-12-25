@@ -38,7 +38,7 @@ function wgTick(dt) {
   // Sable stops a proctor dead by reading him his own surrendered name
   if (!f.wg_sable_read && f.wg_ambush_t < 31) {
     const t = amb.find(e => !e.dead && !e.hidden);
-    if (t) { f.wg_sable_read = true; t.name = 'Emory Wain'; killEnemy(t, false); msg('Sable is on her hands and knees in the water with blood coming out of her nose, and the Ledger hangs open above her, and she reads: "Emory Wain. Twenty-six. Of Cooper\'s Rise in the Iron Peaks. Your mother was Hanne. You had a sister called Ivy." The proctor stops, an absolute hitch in a machine, like a man who has walked into a door.', 'voice', 9000); }
+    if (t) { f.wg_sable_read = true; t.name = 'Emory Wain'; t.nameRead = true; killEnemy(t, false); msg('Sable is on her hands and knees in the water with blood coming out of her nose, and the Ledger hangs open above her, and she reads: "Emory Wain. Twenty-six. Of Cooper\'s Rise in the Iron Peaks. Your mother was Hanne. You had a sister called Ivy." The proctor stops, an absolute hitch in a machine, like a man who has walked into a door.', 'voice', 9000); }
   }
   // Halder Wick walks his loop straight through the middle of it
   if (!f.halder_dead && f.wg_ambush_t <= 0) {

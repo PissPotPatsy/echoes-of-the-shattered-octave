@@ -555,7 +555,7 @@ const VOICES = (() => {
       const _enemy = Audio_.sfx.enemy; rawEnemy = _enemy;
       Audio_.sfx.enemy = function (def, ev) {
         const r = _enemy.apply(this, arguments);
-        try { if ((ev === 'alert' || ev === 'hurt' || ev === 'death') && !(ev === 'hurt' && def && def.sprite === 'proctor')) { /* (Phase 217) a Proctor is silent when hurt */ const id = enemyIdOf(def); if (id) play('enemy', id, ev, def); } } catch (e) { console.warn('voices enemy failed', e); }
+        try { if ((ev === 'alert' || ev === 'hurt' || ev === 'death') && !(ev !== 'alert' && def && def.sprite === 'proctor')) { /* (Phase 217) a Proctor is silent when hurt, (Phase 220) and when he dies */ const id = enemyIdOf(def); if (id) play('enemy', id, ev, def); } } catch (e) { console.warn('voices enemy failed', e); }
         return r;
       };
     }

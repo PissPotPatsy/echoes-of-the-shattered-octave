@@ -220,7 +220,7 @@ const ENEMIES = {
     desc: 'A bell-shaped helm. Stand close and you can hear someone murmuring inside.' },
   golem: { name: 'Steam Golem', sprite: 'golem', hp: 52, dmg: [8, 16], speed: 0.9, reach: 1.4, scale: 1.15, xp: 60, armored: true,
     desc: 'A boiler on legs. It vents when it is about to swing.' },
-  proctor: { name: 'Catalogue Proctor', sprite: 'proctor', hp: 22, dmg: [3, 6], speed: 1.5, reach: 1.1, press: true, core: true, scale: 1.0, xp: 20,
+  proctor: { name: 'Catalogue Proctor', sprite: 'proctor', hp: 22, dmg: [3, 6], speed: 1.5, reach: 1.1, press: true, core: true, nobell: true, scale: 1.0, xp: 20,
     desc: 'Grey oilcloth, silver mesh, a hand-press tuned to 741.' },
   mites: { name: 'Cacophony Swarm', sprite: 'mites', hp: 10, dmg: [1, 3], speed: 1.8, reach: 0.9, cacophony: true, scale: 0.55, yOff: -0.2, xp: 8,
     desc: 'Mites and leeches. They strip a room of sound.' },

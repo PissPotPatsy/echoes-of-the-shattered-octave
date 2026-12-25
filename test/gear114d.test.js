@@ -111,7 +111,9 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     // 13. the Ear-Cups: a Drowned Hollow's scream does not carry
     G.noise = 0; drownedShriek({}); const scream = G.noise; wear('a_p114g_cups'); G.noise = 0; drownedShriek({}); out.cups = scream >= 2.9 && G.noise === 0; strip();
     // 14. the Store-Keeper's Coat: whose voice is in a bell
-    room(); wear('a_p114g_qmcoat'); const bell = foe('proctor', 2); bell.name = 'Edda Marrow'; msgs.length = 0; D.tick(0.1); out.qm = !bell.def.core || msgs.some((m) => m.includes('Edda Marrow')); strip();
+    room(); wear('a_p114g_qmcoat'); const bell = foe('legionnaire', 2); bell.name = 'Edda Marrow'; msgs.length = 0; D.tick(0.1); out.qm = msgs.some((m) => m.includes('Edda Marrow')); strip();
+    // (Phase 220) a proctor has no bell, and so no voice for it to name
+    room(); wear('a_p114g_qmcoat'); const man = foe('proctor', 2); man.name = 'Edda Marrow'; msgs.length = 0; D.tick(0.1); out.qm = out.qm && !msgs.some((m) => m.includes('Edda Marrow')); strip();
     // 15. with none of it held or worn, the game is as before
     room(); hold('sword'); const before = WEAPONS.sword.dmg.join(); G.noise = 0; addNoise(1); out.plainNoise = G.noise === 1 && before === '4,10';
     Math.random = _rand;
