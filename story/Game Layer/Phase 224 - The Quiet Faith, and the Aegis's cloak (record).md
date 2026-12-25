@@ -2,7 +2,7 @@
 
 25 December 2026. Branch `p224-the-quiet-faith`. The owner, 09:55: "I like what you have done and i approve of your proposals. proceed". The two fights are entries 9 and 10 of the list he approved at 01:57 (`Phase 220 - The foes, a look and a way of fighting for each (for ruling).md`).
 
-It was built by nine subagents under one hand, by the owner's word of 25 December, 09:56: "use skills and subagents for each step from here on out".
+It was built by twelve subagents under one hand, by the owner's word of 25 December, 09:56: "use skills and subagents for each step from here on out".
 
 **No book has the Quiet Faith in it.** All that is canon about them is one paragraph of the Series Bible (l.264): they worship the Hush "as the Merciful Quiet", and they "cut out their own tongues" so as to be "already quiet". So the fights stand on what the books say of silence, and of people who talk with their hands. The approved list calls the Unrung Bell "the books'". It is the Series Bible's, and that it has no clapper is the game's.
 
