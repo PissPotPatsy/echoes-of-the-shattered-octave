@@ -325,7 +325,7 @@ async function boot(browser, opts) {
     const scene = async (pg, mode) => pg.evaluate((mode) => {
       // Phase 76 (js/paintfolk76.js) rigs a painting in a quiet moment, on a timer: when a person's picture changes from still to
       // moving is not the same on two pages, so the moving paintings are held out of this comparison of the folk14 switches.
-      if (typeof GFX !== 'undefined') GFX.paintfolk = false;
+      if (typeof GFX !== 'undefined') GFX.paintfolk = false; if (typeof MOVES203 !== 'undefined') MOVES203.setOn(false);   // (and, since Phase 217, the figures no row turns off, for the same reason)
       // and Phase 160's lived-in rooms, whose people come and go by the game's clock (this compares the folk14 switches only)
       if (typeof GFX !== 'undefined') GFX.lived160 = false;
       const trace = [], pos = [];

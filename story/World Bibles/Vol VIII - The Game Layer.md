@@ -2533,6 +2533,14 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 217: the moves are never off, and the press on his belt (24 Dec; `story/Game Layer/Phase 217 - The moves are never off, and the press on his belt (record).md`)
+- **Ruled (the owner, 24 Dec, 18:03):** "I do not want the moves turned off for any reason. the proctors press should be on his belt until a blow lands. keep his hurt sound silent. the rock is fine for now. yes make the change for co op. that is fine".
+- **Claude's reading:** the blow meant is one on a glass arm, since the press does nothing to a player with no glass.
+- **Ruled (18:14 and 18:21), not yet built:** as few enemies as possible with the same attack patterns and moves ("if I can help it"), in looks and fight rules both ("I want both"). Which foe gets which is open.
+- **Canon (Book One, ch. 15):** the 419 proctor "went for his belt" (l.112), and what came off it was "A hand-press." (l.118). He makes no sound with his jaw broken (l.112). Two lines differ: another proctor has his press already in his hand (l.168), and one grunt is given at a knee hit (l.160). For the game the ruling settles both.
+- **Invented [PROPOSED]:** the belt's look (plain dark leather), where on it the press hangs, and his hanging it back after use.
+- **Replaces** Phase 214's "the press kept in his hand (as the painting has it)".
+
 #### Phase 216: one fight, "As before" removed (22 Dec; `story/Game Layer/Phase 216 - One fight, As before removed (record).md`)
 - **Ruled (the owner, 22 Dec, 19:40):** "remove the as before option". The new fight (Phase 200) is the only one; the Options row is gone and an old choice of As before is dropped.
 - **Not of the books.** The fight's timing is the game's own.
@@ -2553,7 +2561,7 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
 - **Invented [PROPOSED]:**
   - every pose and timing, and the guard (the rod down along his right side; in a blow held near its foot, never through his body: the Commander's review, 22 Dec);
   - the carry's length, the kneel at 6 points lost, the stagger's roll as a rock to the side;
-  - the press kept in his hand (as the painting has it) where Book One's 419 proctor carries it on his belt;
+  - ~~the press kept in his hand (as the painting has it) where Book One's 419 proctor carries it on his belt~~ (on his belt since Phase 217);
   - the press struck on the rod (the book: on a pillar, l.120).
 - **Built:**
   - his own painting rigged by hand and posed by number, the rod and the press lifted off the robe;

@@ -54,7 +54,7 @@ About 1,250 pictures in all from eight sides, each painted the first time it is 
 
   The lying body stays where he fell, in place of the old instant vanish, as the Legionnaire's does. His loot roll is the game's own, the same numbers in the same order. The item stays with the body. Using the body opens "The fallen Proctor" with Take, Take all and Leave. A save shows the item lying on the ground; leaving the map lets it go; in co-op it falls as before.
 - **Co-op.** A guest's copy shows the host's wind-up (`_p19wind`), blow (`_atk`), flinch (`_hurt`) and stagger (`stun`), as the Legionnaire's does. The guest cannot tell a miss or a glass lock on the host's side, so it shows the plain blows (open below).
-- **The switch.** `GFX.moves214` is an art flag in `GFX.ART`: on in every preset, off with `GFX.plain()`. It shares the Options row **Figures: Full moves / As before**, which now turns both figures on and off together. Off, the game draws and drops his loot exactly as before.
+- **The switch** (removed in Phase 217, 24 Dec: the moves are never off)**.** `GFX.moves214` is an art flag in `GFX.ART`: on in every preset, off with `GFX.plain()`. It shares the Options row **Figures: Full moves / As before**, which now turns both figures on and off together. Off, the game draws and drops his loot exactly as before.
 - **Reduce motion.** The idle and the guard are one still frame each; the stagger stands still.
 
 ## The Commander's review (22 Dec) and what was fixed
@@ -176,7 +176,7 @@ Suites run in a browser against this branch, all green:
 
 The Legionnaire's 1,552 frames, and a sample of the painted people's, were hashed on `main` and on the branch: identical.
 
-Pictures (Cinematic, the 3D view, swiftshader): the fight film `tools/dev/fightfilm.js foe=proctor combat=new`, a glassed player, the press shown, and the death; the contact sheets from `MOVES214.getFrame`. Kept under `/home/claude/p206/army/P214/`; the README has `screenshots/p214-proctor-moves.jpg` and `screenshots/p214-proctor-fight.gif`.
+Pictures (Cinematic, the 3D view, swiftshader): the fight film `tools/dev/fightfilm.js foe=proctor combat=new`, a glassed player, the press shown, and the death; the contact sheets from `MOVES214.getFrame`. Kept under `/home/claude/p206/army/P214/`; the README's pictures were replaced in Phase 217 (`screenshots/p217-proctor-moves.jpg`, `p217-proctor-fight.gif`).
 
 ## Skills used
 
@@ -185,6 +185,8 @@ Pictures (Cinematic, the 3D view, swiftshader): the fight film `tools/dev/fightf
 - `tdd`: the test written at the seams the player sees. The fight's numbers and random draws on and off, the frames, the body, the window.
 
 ## Open for the owner
+
+*(Answered 24 Dec, built in Phase 217: the press on his belt until a blow lands; his hurt sound silent; the stagger stands; the co-op change made; "that is fine", read by Claude as the phone's cost. The lines above on the press in his hand, its 18 pictures, his bell tone, what a guest cannot tell and the carry left out of co-op describe Phase 214 as it was merged, and are replaced by Phase 217.)*
 
 - The press in his hand from the start (the painting), or on his belt until a blow lands (Book One, 419).
 - His hurt sound: the core family's bell tone is played when he is hit, though the books keep him silent.

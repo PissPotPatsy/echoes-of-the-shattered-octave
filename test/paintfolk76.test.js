@@ -97,7 +97,9 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     return out;
   });
   check(['kaelen', 'townsman', 'legionnaire', 'lyra'].every((id) => r.has[id]), 'the four hand-rigged paintings are loaded');
-  { const PIN = { kaelen: 2890919680, townsman: 3583858562, legionnaire: 2293500408, lyra: 3095618000 }, off = Object.keys(PIN).filter((id) => r.pin[id] !== PIN[id]);
+  // (24 Dec 2026, Phase 217: kaelen and townsman taken again. A few pure-black holes in the back of the hair now take the hair's
+  // own colour; of 131 figures compared standing, six changed, by 2 to 14 pixels, every one of them black before and none after.)
+  { const PIN = { kaelen: 4077349690, townsman: 2186720470, legionnaire: 2293500408, lyra: 3095618000 }, off = Object.keys(PIN).filter((id) => r.pin[id] !== PIN[id]);
     check(!off.length, 'the pictures are, to the last pixel, what they were before the painter was made cheaper on 1 Dec 2026 (if one of these four paintings was itself repainted, take the fingerprint again)' + (off.length ? ' (changed: ' + off.map((id) => id + ' ' + r.pin[id]).join(', ') + ')' : '')); }
   for (const id of r.ids) {
     const o = r.per[id];

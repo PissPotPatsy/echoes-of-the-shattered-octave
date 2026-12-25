@@ -37,7 +37,7 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
         loadMap('clearing', { x: 19.5, y: 9.0, dir: -Math.PI / 2 }); G.state = 'play'; G.fadeT = 0; G.keys = {}; G.vel.x = G.vel.y = 0; G.dead = false; G.noise = 2; G.tod = 0.45;
         for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].kind === 'enemy' || G.ents[i].kind === 'npc') G.ents.splice(i, 1);
         const p = G.player; p.hpMax = p.hp = 400; p.fat = p.fatMax; UPG._ambT = 99; G.attack.t = 0;
-        STRIKE200.setOn(true); STRIKE200.reset(); PRESETS.apply('cinematic'); GFX.moves203 = on !== false; GFX.reduceMotion = false; MOVES203.force(null);
+        STRIKE200.setOn(true); STRIKE200.reset(); PRESETS.apply('cinematic'); MOVES203.setOn(on !== false); GFX.reduceMotion = false; MOVES203.force(null);
       };
       // (Phase 205) attacked already, so it fights with the halberd (unprovoked it seizes first: js/seize205.js; see below)
       window.__foe = (x, y, calm) => { const e = hydrate({ kind: 'enemy', type: 'legionnaire', x, y }); e.state = 'chase'; e.alertT = 99; e._tgSeen = true; if (!calm) e.p205prov = true; G.ents.push(e); return e; };
@@ -46,11 +46,26 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       window.__moves = (e, n) => { const seen = []; for (let i = 0; i < n; i++) { __tick(i); const m = e._m203 && e._m203.mv; if (m && seen[seen.length - 1] !== m) seen.push(m); } return seen; };
     });
 
-    await step('the switch: an art flag (on in every preset, as the painted figures are), off with GFX.plain(), and an Options row', async () => {
-      const r = await Q(() => { PRESETS.apply('cinematic'); const c = GFX.moves203; PRESETS.apply('original'); const o = GFX.moves203; GFX.plain(); const p = GFX.moves203; PRESETS.apply('cinematic'); return { c, o, p, art: GFX.ART.includes('moves203') }; });
-      assert.equal(r.c, true); assert.equal(r.o, true); assert.equal(r.p, false); assert.equal(r.art, true);
-      await Q(() => { renderAccessibilityMenu(); });
-      assert.equal(await page.locator('#m203-figures').count(), 1, 'the Figures row');
+    await step('(Phase 217, the review) nor does he stand or walk his rounds as the old still picture: his idle and his walk are painted with "Moving paintings: Off", the plain look and "Pixel folk: On" too', async () => {
+      const r = await Q(() => {
+        const see = (set) => { __stage(); set(); const e = __foe(19.5, 7.9); e.state = 'idle'; const fr = () => { window.__vt += 1000 / 60; animFrame(); return animDirectionalSprite(e).sprite; }; let s; for (let i = 0; i < 8; i++) s = fr(); const idle = !!s.paintfolk; for (let i = 0; i < 30; i++) { e.x += 0.02; s = fr(); } return idle + '/' + !!s.paintfolk; };
+        const out = { asIs: see(() => {}), plain: see(() => GFX.plain()), off: see(() => { GFX.paintfolk = false; }), kept: GFX.paintfolk === false, pixel: see(() => { GFX.paintfolk = true; GFX.pixelfolk = true; }) }; GFX.pixelfolk = false; GFX.paintfolk = true; PRESETS.apply('cinematic'); return out;
+      });
+      assert.deepEqual(r, { asIs: 'true/true', plain: 'true/true', off: 'true/true', kept: true, pixel: 'true/true' });
+    });
+
+    await step('(Phase 217, the owner: "I do not want the moves turned off for any reason") no switch: no preset, no plain look, no "Moving paintings: Off", no old saved flag stops them; Options has no Figures row', async () => {
+      const r = await Q(() => {
+        const out = {}, see = () => { __stage(); return null; };
+        const shows = (set) => { __stage(); set(); const e = __foe(19.5, 7.9, 'legionnaire'); for (let i = 0; i < 6; i++) __tick(i); return !!(e._m203 && e._m203.mv); };
+        for (const p of ['original', 'low', 'medium', 'high', 'ultra', 'cinematic']) out[p] = shows(() => PRESETS.apply(p));
+        out.plain = shows(() => GFX.plain()); out.paintfolk = shows(() => { GFX.paintfolk = false; }); GFX.paintfolk = true;
+        out.oldFlag = shows(() => { GFX.moves203 = false; GFX.moves214 = false; }); delete GFX.moves203; delete GFX.moves214;
+        out.reduce = shows(() => { GFX.reduceMotion = true; }); GFX.reduceMotion = false;
+        out.flags = (GFX.ART.concat(GFX.FX)).filter((f) => /^moves2/.test(f)); PRESETS.apply('cinematic'); renderAccessibilityMenu(); return out;
+      });
+      for (const k of ['original', 'low', 'medium', 'high', 'ultra', 'cinematic', 'plain', 'paintfolk', 'oldFlag', 'reduce']) assert.equal(r[k], true, k + ' ' + JSON.stringify(r));
+      assert.deepEqual(r.flags, []); assert.equal(await page.locator('#m203-figures').count(), 0, 'no Figures row');
       await Q(() => closeModal());
     });
 
