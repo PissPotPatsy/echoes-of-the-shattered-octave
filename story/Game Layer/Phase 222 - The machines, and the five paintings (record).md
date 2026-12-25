@@ -76,4 +76,4 @@ The host decides and the guest sees it: what each machine is doing, which way it
 
 CHECKED_HERE
 
-Skills used: `octave-phase-cycle`, `game-ship-loop`, `mattpocock-skills:tdd`, `agentic-council:artisan-motion-design`, `superpowers:verification-before-completion`.
+Skills used: `octave-phase-cycle`, `game-ship-loop`, `mattpocock-skills:tdd`, `agentic-council:artisan-motion-design`, `superpowers:verification-before-completion`, `mattpocock-skills:writing-for-agents`. Written from this phase and offered to the owner: a new skill, `octave-foe-fight`, and additions to `octave-phase-cycle`. The contact-sheet tool the last three phases used by hand is in the repo now (`tools/dev/figsheet.js`).
