@@ -36,9 +36,10 @@ const ROOT = path.join(__dirname, '..');
     else assert.ok(parent && parent.names && parent.names.includes(L[id].t), id + ' is one name of a templated line');
   }
   for (const l of script.lines) if (l.text && !l.signed && !['player', 'player_kin'].includes(l.voiceOf) && !(/\{/.test(l.text) && !(l.segments || []).length) && !l.names) assert.ok(L[l.id], 'every speakable script line is recorded: ' + l.id);
-  const SILENT = ['quiet', 'hushmoth', 'tongueless', 'hushwarden', 'cat'];
+  const SILENT = ['quiet', 'hushmoth', 'tongueless', 'deacon', 'hushwarden', 'cat'];
   for (const l of script.lines) {
-    assert.ok(!SILENT.includes(l.speaker), 'a silent character has no line: ' + l.id);
+    // (Phase 224) the Deacon signs three lines in hand-cant: they are in the script as signed, and none may be recorded
+    assert.ok(!SILENT.includes(l.speaker) || (l.speaker === 'deacon' && l.signed && !L[l.id]), 'a silent character has no spoken line: ' + l.id);
     assert.ok(l.source === 'PROPOSED' || /\.js\b/.test(l.source) || (l.auto && /^NPCS\.\w+\.(greet|topics)\./.test(l.source)) || (l.kind === 'shared' && l.source === 'shared answers (Phase 103)'), l.id + ' names its source');
   }
   // (Phase 102) the automatic casting gives a woman's portrait a woman's voice and a man's a man's
@@ -125,7 +126,7 @@ const ROOT = path.join(__dirname, '..');
         VOICES.resetLimits(); played.length = 0;
         VOICES.play('enemy', 'proctor', 'alert', ENEMIES.proctor);
         check(played.length === 1 && VOICE_ACT.LINES[played[0]].speaker === 'proctor', 'a Proctor barks a recorded line (' + played[0] + ')');
-        for (const q of ['quiet', 'tongueless', 'hushwarden', 'hushmoth', 'hound', 'golem']) {
+        for (const q of ['quiet', 'tongueless', 'deacon', 'hushwarden', 'hushmoth', 'hound', 'golem']) {
           VOICES.resetLimits(); played.length = 0; VOICES.play('enemy', q, 'alert', ENEMIES[q]);
           check(played.length === 0, q + ' plays no recording');
         }

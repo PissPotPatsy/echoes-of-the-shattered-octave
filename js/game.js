@@ -656,6 +656,10 @@ function officeDown(e) {
   if (o.known) return;
   msg('The proctor goes down without a sound. He was trained not to make one. No name comes: he gave it up to the Office when he took the coat.', 'voice', 7000);   // 'voice', as the bell's line was: that is what a co-op guest is sent (js/sync19.js)
 }
+// (Phase 224) Nor are the Quiet Faith "destroyed": they are men. A brother has one line, and no name to give. The Deacon has only
+// the words js/wilds.js says for him (wildsBossDown); a mod's man made from him goes down as a brother does. [PROPOSED: the line]
+const FAITH_DOWN = 'He lays his sickle down flat in front of him and folds over it, and there is no sound in any of it.';
+function faithDown(e) { if (e.type !== 'deacon') msg(FAITH_DOWN, 'voice', 7000); }   // 'voice': a co-op guest is sent it, as the proctor's line
 function killEnemy(e, byGlass) {
   e.dead = true; e.solid = false; e.hidden = true; G.player.kills++; G.player.xp += e.def.xp;
   if (e.def.nobell) officeDown(e);
@@ -666,6 +670,7 @@ function killEnemy(e, byGlass) {
     if (!G.has('core') && e.name === 'Tamsin Reed') { G.give('core'); msg('You take the cracked lilac core.', 'good'); }
   } else if (e.def.cacophony) { msg(`${theName(e.def.name, true)} bursts, and everything it ever ate comes out at once.`, 'good', 4000); }
   else if (e.def.machine === 'golem' && typeof MACHINES222 !== 'undefined' && MACHINES222) msg(MACHINES222.lastWords(e), 'good', 4000);   // (Phase 222) "the whole machine sat down in a screaming cloud of white vapor and did not get up" (Book One, l.3256)
+  else if (e.def.faith) faithDown(e);
   else msg(`${theName(e.def.name, true)} is destroyed.`, 'good', 3000);
   if (byGlass && e.def.cacophony) { const p = G.player; p.hp = Math.min(p.hpMax, p.hp + 4); p.glass = Math.min(100, p.glass + 3); fx('glass', 400); msg('The glass drinks what it broke. The ring is fuller. The tideline climbs.', 'warn'); if (p.glass >= 100) die('heartglass'); }
   dropLoot(e);

@@ -190,6 +190,7 @@ const ROADS86 = (function () {
       { type: 'miredrone', at: [S[2], S[5]], when: (c) => c.night || c.storm },
     ],
     p83_wethers: (m, S) => [
+      // (Phase 224) met before the Greening on purpose: the owner ruled the rosters and camps "as tabled" on 14 Nov 2026 (Phase 86 design), and nobody comes back to the Reach after it
       { camp: 'vigil', type: ['tongueless', 'tongueless', 'tongueless'], at: campAt(m, typeof DROVE83 !== 'undefined' ? [DROVE83.MARKED[0][0] - 3, DROVE83.MARKED[0][1] + 2] : S[3]), when: (c) => c.night },
       { type: 'p22_woolwight', at: [S[2], S[5]], when: (c) => c.snow },
       { fire: 'pines', at: typeof DROVE83 !== 'undefined' ? [DROVE83.HALT[0] + 1.2, DROVE83.HALT[1] - 1.4] : S[7] },

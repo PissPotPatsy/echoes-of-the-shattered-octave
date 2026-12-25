@@ -1137,7 +1137,7 @@ Object.assign(ENEMIES, {
     desc: 'The officer the Arbiter\'s column sent to find out why OC-742 stopped reporting. He carries a lit hush-lantern and a sabre, and he is not in a hurry.' },
 });
 Object.assign(LOOT, {
-  tongueless: { chance: 0.4, table: [['whistle', 40], ['honey', 30], ['sovereigns', 30]] },
+  tongueless: { chance: 0.24, table: [['honey', 30], ['sovereigns', 30]] },   // (Phase 224) no Hush-Whistle: it "keeps the Hush off", and he prays to the Hush; his brothers stop a lamp's whistle with wax (js/wilds.js, the hush-gift). 0.4 less its 40 in 100, so the rest come as often as before
   outrider: { chance: 0.6, table: [['bolts', 40], ['sovereigns', 30], ['tonic', 15], ['a_hood', 8], ['w_crossbow', 7]] },
   hushwarden: { chance: 0.6, table: [['a_hushcoat', 25], ['sovereigns', 35], ['a_kettle', 15], ['w_mace', 10], ['tonic', 15]] },
   hushmoth: { chance: 0.15, table: [['v_fork', 60], ['honey', 40]] },
