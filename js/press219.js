@@ -112,7 +112,7 @@ const PRESS219 = (() => {
     if (guest) { try { PARTNER19.fell(TX.src); } catch (err) { /* no partner */ } tellG(TX.deadP, 'bad'); return; }
     G.player.hp = 0; die('press219');
   }
-  function reset() { if (S.by) release('gone', S); if (G2.by) release('gone', G2); S.by = null; S.remote = false; S.cur = null; sound(false); show(null); }
+  function reset() { if (S.by) release('gone', S); if (G2.by) release('gone', G2); S.by = null; S.remote = false; S.cur = null; S.grace = 0; G2.grace = 0; S.self = 0; S.keys0 = ''; S.f = S.f0 = G2.f = G2.f0 = null; sound(false); show(null); }
   function struggle() {
     if (S.remote) { try { const sy = SY(); if (sy) sy.sendAction({ a: 'p.s219', v: 1 }); } catch (e) { /* none */ } return; }
     S.grip -= worth(S.t, G.player); if (S.grip <= 0) release('free', S);

@@ -124,6 +124,11 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       const r = await Q(() => { __stage(); const e = __held(); let n = 0; const _r = Math.random; const src = []; Math.random = function () { const s = new Error().stack; if (/press219\.js/.test(s.split('\n')[2] || '')) n++; return _r.call(Math); }; __run(200); Math.random = _r; return n; }); assert.equal(r, 0);
     });
 
+    await step('a loaded game starts clean: the same fight from the same save comes out the same, whatever was going on before it', async () => {
+      const r = await Q(() => { const play = () => { const e = __pro(), log = []; __seed(41); G.player.hp = G.player.hpMax = 4000; for (let i = 0; i < 420; i++) { update(1 / 30); log.push([+(+e.cool).toFixed(3), G.player.hp, PRESS219.S.by ? 1 : 0].join()); } return log.join(' '); }; __stage(); const a = play(); __stage(); __held(); while (PRESS219.S.by) attack('slash right'); __stage(); const b = play(); return { same: a === b, held: / \S+,1( |$)/.test(a) }; });
+      assert.deepEqual(r, { same: true, held: true });
+    });
+
     await step('no page errors, and no Options row: it is how he fights', async () => {
       const r = await Q(() => { renderAccessibilityMenu(); const t = document.querySelector('#modal-panel').textContent; closeModal(); return /press/i.test(t.match(/Proctor[^.]*/i) || ''); });
       assert.equal(r, false); assert.deepStrictEqual(errors, []);

@@ -82,9 +82,13 @@ Two reviewers, one for the code and one for the lore and the documents.
 
 ## The checks
 
-- `test/press219.test.js`, new (16 checks): the draw, the hold, the letters, eight seconds (to within 0.15 s), four ways of struggling, the fading, what breaks the hold, the slip and the parry, the glass arm, one hold at a time, the moves drawn, no random numbers, the note.
+- `test/press219.test.js`, new (17 checks): the draw, the hold, the letters, eight seconds (to within 0.15 s), four ways of struggling, the fading, what breaks the hold, the slip and the parry, the glass arm, one hold at a time, the moves drawn, no random numbers, the note.
 - `test/coopproctor217.test.js` (18, was 9): the hold on both screens, the guest's name, no step, the partner down at eight seconds, the guest tearing loose.
-- SUITES_HERE
+- **Suites, all green:** press219 (17), coopproctor217 (18), moves214 (37), moves203 (23), net19 (58), order158 (12), seize205 (11), strike200 (20), partner19 (20), sync19 (75), coopstorm213 (17), callings127 (97), callings127b (55), malting61 (24), heist16 (115), cutter68 (23), air93 (19), own124 (12), gear201 (73), gear114d (31), creatures (8), body21 (12), folk20 (16), telegraphs (1), guard (2), fp-feel (12), hunters13 (56), hardcore (2), souls91 (29), daily18 (53), extras17 (65), longnight17 (69), flume16 (93), deep16 (59), slowframes (5), height-combat (1), far14 (14), enemy-fx (1), saves167 (9), paintfolk76 (41), access (47), pwa18 (89), desktop (73), voices (14), spatial-audio (42), air11 (64), bestiary20a (4), dread (18), flourish11 (13), folk14 (25), gear87 (22), ghost18 (17), greening14 (49), hud11 (55), kit12 (75), look10 (81), motion10 (7), night13 (13), props14 (72), rigging12 (108), ripples (31), rules88 (12), security (27), sound207 (29), sprites21 (9), tavern11 (21), together19 (36), callings126 (96), r5grove31 (17), skies14 (51), creature-life (1).
+- `together19`, `callings126` and `skies14` failed one check each in the long run and passed in full when run again alone. `callings126`, which has a proctor in it, was run twice more, green both times.
+- `arms12` is red in two spear checks, on main alike: not this phase.
+- **Tests taught:** `moves214` looks at the rod alone, and `creature-life` compares the raw step of a foe from before every later rule, so both put the press aside with the tests' own switch. `net19` expects co-op version 5.
+- **One fault the long run found:** the moment's grace after tearing loose was kept across a reload. It is cleared now, with a test.
 
 ## Skills used
 
