@@ -789,9 +789,9 @@ Object.assign(NPCS, {
       if (!f.aegis_spoke) { f.aegis_spoke = true; return { text: 'It kneels by the empty risers with its great bronze hand over the eleventh peg, where the red cloak hangs. When you come close its torso-plates part a finger\'s width and something inside chimes, very softly, the alto line of Hymn 9. Then: "DEFEND. THE. SINGERS." It looks at you. It is waiting for you to tell it where they are.' + (f.sable_joined ? ' Behind you Sable has gone very still. "WG-forty-one thousand and five," she says, reading its core. "I made his surname illegible. My hand shook." She says nothing else.' : '') }; }
       if (!f.aegis_follow) return { text: 'It is still waiting to be told where the singers are.', choices: [
         { t: '"The singers are on the ship. Come and defend them."', f: (g) => { f.aegis_follow = true; questXp(30); journal('side', 'The Aegis Sentinel of the Cloister will follow us to the Kestrel, carrying the red cloak. It thinks the singers are aboard. In a way, they are.'); return 'It stands. It takes the red cloak off the eleventh peg, gently, the way you would lift a sleeping child, and it chimes once, and it waits for you to lead.'; } },
-        { t: 'Leave it with its risers.', f: () => 'It kneels again, its hand over the empty peg. Behind you, as you go, it chimes the alto line to nobody.' },
+        { t: 'Leave it with its risers.', f: () => 'It kneels again, its hand over the eleventh peg. Behind you, as you go, it chimes the alto line to nobody.' },
       ] };
-      return { text: f.cloak_given ? 'Its hands are empty. It chimes, softly, the alto line.' : 'It holds the red cloak against its chest-plate and chimes, softly, the alto line.' };
+      return { text: f.cloak_given ? 'Its hands are empty. It chimes, softly, the alto line.' : 'It holds the red cloak over the fingers of its left hand and chimes, softly, the alto line.' };
     },
   },
   cat: { name: 'A cat', sprite: 'cat', portrait: 'townsman', tier: 'low', scale: 0.38, greet: { polite: 'The cat does not care.', normal: 'The cat does not care.', blunt: 'The cat does not care.' }, topics: {}, quest: () => null },
@@ -1031,8 +1031,8 @@ const CAMP = {
       if (f.cloak_given) return { text: 'It stands at the edge of the firelight between the camp and the dark, facing out. DEFEND THE SINGERS. It is.' };
       // Without Sable at the fire nobody can tell it what the cloak was; the thread still ends (R1: it used to dead-end)
       if (!f.sable_with) {
-        if (f.cloak_kept) return { text: 'It stands at the edge of the firelight with the red cloak against its chest, facing out. DEFEND THE SINGERS.' };
-        return { text: 'It holds the red cloak against its chest and faces the dark, between the fire and the trees. Whoever could have told it what the cloak was is not at this fire.', choices: [
+        if (f.cloak_kept) return { text: 'It stands at the edge of the firelight with the red cloak over the fingers of its left hand, facing out. DEFEND THE SINGERS.' };
+        return { text: 'It holds the red cloak over the fingers of its left hand and faces the dark, between the fire and the trees. Whoever could have told it what the cloak was is not at this fire.', choices: [
           { t: 'Sit with it a while.', f: (g) => { f.cloak_kept = true; questXp(30); journal('side', 'The Red Cloak: there is nobody at the fire who can tell the Aegis whose cloak it holds. I sat with it a while, and it chimed the alto line, and went on facing the dark. That will have to do.'); return 'You sit at its feet a while. After a long time it chimes the alto line, very softly, and goes on facing the dark.'; } },
           { t: 'Leave it to the dark.', f: () => 'It faces the dark.' },
         ] };

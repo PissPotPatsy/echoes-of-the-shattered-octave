@@ -540,7 +540,7 @@ html.ac-hc #ac-captions div { background: #000; color: #fff; border-color: #fff;
       for (const k of Object.keys(Audio_.sfx)) {
         const f = Audio_.sfx[k]; if (typeof f !== 'function') continue;
         if (CAP_KEYS.has(k)) Audio_.sfx[k] = function () { try { caption(k); } catch (e) { /* cosmetic */ } return f.apply(this, arguments); };
-        else if (k === 'enemy') Audio_.sfx[k] = function (def, ev) { try { if (ev === 'alert' || ev === 'attack' || ev === 'death') caption(ev); } catch (e) { /* cosmetic */ } return f.apply(this, arguments); };
+        else if (k === 'enemy') Audio_.sfx[k] = function (def, ev) { try { if ((ev === 'alert' || ev === 'attack' || ev === 'death') && !(def && def.faith)) caption(ev);   /* (Phase 224) the Quiet Faith make no sound to caption */ } catch (e) { /* cosmetic */ } return f.apply(this, arguments); };
       }
     }
     // the Options screens
