@@ -812,7 +812,7 @@ Object.assign(ENEMIES, {
   weaverling: { name: 'Weaverling', sprite: 'weaverling', hp: 14, dmg: [2, 5], speed: 2.1, reach: 0.9, cacophony: true, noiseLure: true, web: true, scale: 0.55, yOff: 0.18, xp: 12,
     desc: 'A spider of static and lilac thread with a cluster of little mouths. Its threads stick, and slow you.' },
   drowned: { name: 'Drowned Hollow', sprite: 'drowned', own: 'drowned', hp: 26, dmg: [3, 8], speed: 1.4, reach: 1.0, cacophony: true, shriek: true, scale: 1.0, yOff: 0.12, xp: 22,
-    desc: 'A Hollow with a Cacophony in it. When it sees you it screams in seventy voices, and everything in the mist hears.' },
+    desc: 'A Hollow with a Cacophony in it. When it hears you it screams in seventy voices, and everything in the mist hears.' },
   pressman: { name: 'Pressman Mallow', sprite: 'pressman', hp: 80, dmg: [6, 12], speed: 1.2, reach: 1.25, press: true, office: 'pressman', nobell: true, forget: true, armored: true, scale: 1.2, xp: 90,
     desc: 'Office of the Catalogue, Second Pressings. A hand-press on his back and a round-book on a chain. He does the ones who wander off the register.' },
   weaver: { name: 'The Phantom Weaver', sprite: 'weaver', hp: 150, dmg: [7, 14], speed: 1.3, reach: 1.5, cacophony: true, fearless: true, mimic: true, summon: 'weaverling', web: true, scale: 1.45, xp: 220,

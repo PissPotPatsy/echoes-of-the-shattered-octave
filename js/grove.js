@@ -327,7 +327,7 @@ function bookOneEnd1() {
 // ============================================================
 function drownedShriek(e) {
   addNoise(3); Audio_.sfx.hound();
-  if (!G.shriekMsgT || performance.now() - G.shriekMsgT > 8000) { G.shriekMsgT = performance.now(); msg('The Drowned Hollow sees you and screams in seventy voices at once. Everything in the mist hears it.', 'bad', 4500); }
+  if (!G.shriekMsgT || performance.now() - G.shriekMsgT > 8000) { G.shriekMsgT = performance.now(); msg('What is in the Drowned Hollow screams in seventy voices at once. Everything in the mist hears it.', 'bad', 4500); }
 }
 function enemyHitFx(e, d) {
   if (d.web && Math.random() < (e.type === 'weaver' ? 0.6 : 0.4)) { const fresh = !(G.webT > 0); G.webT = 2.6; if (fresh) msg('Threads of lilac light catch at your legs. Every step comes slow.', 'warn', 2500); }

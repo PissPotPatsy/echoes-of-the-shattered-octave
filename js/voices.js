@@ -196,7 +196,7 @@ const VOICES = (() => {
     requiem:     { f0: 98,  fs: 0.9,  style: 'multi' },
     quiet:       { style: 'silent' },
     hushmoth:    { style: 'silent' },
-    p17n_hollow: { f0: 138, fs: 1.0, style: 'breathy' },   // Phase 17 LONGNIGHT: a Hollow walking toward a held voice
+    p17n_hollow: { style: 'silent' },                        // Phase 17 LONGNIGHT: a Hollow walking toward a held voice; silent since Phase 225 (Book Four, l.1190: "silent, and moved")
     p17n_hound:  { f0: 150, fs: 0.9, style: 'beast' },
     p17n_moth:   { style: 'silent' },
     tongueless:  { style: 'silent' },                      // no tongue, no sound
