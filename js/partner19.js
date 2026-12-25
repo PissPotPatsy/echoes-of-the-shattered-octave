@@ -483,6 +483,7 @@ const PARTNER19 = (function () {
     try { if (w.ammo === 'bolts') Audio_.sfx.bow(); else if (w.ammo) Audio_.sfx.shot(); else Audio_.sfx.swing(w); } catch (e) { /* sound only */ }
     addNoise(w.noise);
     p.fat = Math.max(0, p.fat - 1);
+    if (typeof OFFICE221 !== 'undefined') OFFICE221.swung(w, true);   // (Phase 221) hauled in by a Cutter-Man, a blade cuts the line
     let best = null, bd = 1e9;
     for (const e of G.ents) {
       if (e.kind !== 'enemy' || e.dead || e.hidden) continue;   // never townsfolk: the law is the host's world
@@ -495,6 +496,7 @@ const PARTNER19 = (function () {
     }
     if (!best) { if (!w.ranged) feed(TX.gAir); return { ok: true, hit: false }; }
     const e = best, d = e.def, rng = S.rng;
+    if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.struck(e, w, S.x, S.y)) return { ok: true, hit: false };   // (Phase 221) turned aside
     const hitChance = 0.55 + p.attrs.Agility / 250 + p.attrs.Luck / 600 + (w.ranged ? 0.15 : 0);
     if (rng() > hitChance) { feed(fmt(TX.gMiss, theName(d.name, false))); return { ok: true, hit: false }; }
     let dmg = Math.floor(w.dmg[0] + rng() * (w.dmg[1] - w.dmg[0] + 1)) + Math.floor(p.attrs.Strength / 25);
@@ -530,6 +532,10 @@ const PARTNER19 = (function () {
     if (S.down || S.songT > 0 || S.atkT > 0) return { ok: false, reason: 'busy' };
     if (!s || !p.songs.includes(id) || (id !== 'tending' && id !== 'fifth')) return { ok: false, reason: 'song' };
     for (const e of G.ents) if (e.kind === 'enemy' && !e.dead && !e.hidden && e.def.quiet && dist2(e.x, e.y, S.x, S.y) < 16) { feed(TX.gQuiet, 'bad'); return { ok: false, reason: 'quiet' }; }
+    if (typeof OFFICE221 !== 'undefined') {   // (Phase 221) inside a Hushwarden's ring, or struck out by Mallow
+      if (OFFICE221.hushed(S.x, S.y)) { feed(TX.gQuiet, 'bad'); return { ok: false, reason: 'quiet' }; }
+      if (OFFICE221.refuses(id, true)) { feed(OFFICE221.TX.gone, 'bad'); return { ok: false, reason: 'struck' }; }
+    }
     if (p.voice < s.cost) { feed(TX.gVoice, 'bad'); return { ok: false, reason: 'voice' }; }
     p.voice -= s.cost; addNoise(s.noise); S.songT = 0.7; setAct(7, 0.7);
     if (id === 'tending') { p.hp = Math.min(p.hpMax, p.hp + 14); feed(TX.gTend, 'good'); try { Audio_.sfx.song(174, 1.4); } catch (e) { /* sound only */ } }

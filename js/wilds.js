@@ -44,15 +44,6 @@ function wildsWrenTaken() {
 // ---------------------------------------------------------------- enemy behaviour
 function wildsExtra(e, dt, dist, canSee) {
   const d = e.def, p = G.player;
-  if (d.crossbow && canSee && dist > 2.2 && dist < 8.5) {
-    e.shotT = (e.shotT == null ? rnd(1.2, 2.6) : e.shotT) - dt;
-    if (e.shotT <= 0) {
-      e.shotT = rnd(3.0, 4.2); Audio_.sfx.bow();
-      const dodge = p.attrs.Agility / 300 + armorRating() * 0.01;
-      if (Math.random() > dodge + Math.min(0.25, dist * 0.02)) { damagePlayer(rndi(4, 8), 'An outrider\'s bolt'); G.hurtT = 0.3; msg('A crossbow bolt comes out of the mist and takes you.', 'bad', 2200); }
-      else msg('A crossbow bolt hums past your ear and into a willow.', '', 1800);
-    }
-  }
   if (d.rally) {
     e.rallyT = (e.rallyT == null ? 0.4 : e.rallyT) - dt;
     if (e.rallyT <= 0) {

@@ -37,15 +37,7 @@ const TELEGRAPHS = (() => {
   // ------------------------------------------------------------ casters
   // ready(): would the original code fire the effect on this very tick?
   const CASTERS = {
-    pressman: {
-      cue: 'Mallow raises the press —',
-      col: [150, 200, 255],   // cold brass, 741 Hz: blue-white
-      ready(e, dt, dist) {
-        const d = e.def, p = G.player;
-        return e.state === 'chase' && dist <= d.reach && (e.cool || 0) - dt <= 0 && Math.abs(feetOf(e) - feetOf(p)) <= MELEE_RISE;
-      },
-      release(e) { e.cool = 0; },
-    },
+    // (Phase 221) Pressman Mallow's blow has its own wind-up now (js/office221.js), so he is no longer one of these
     deacon: {
       cue: 'The Deacon lifts the bell —',
       col: [150, 120, 190],   // grey-violet hush

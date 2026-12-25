@@ -480,6 +480,8 @@ const SYNC19 = (function () {
     let b = e.stun > 0 ? 128 : 0;
     try { if (typeof SEIZE205 === 'object' && SEIZE205) { if (SEIZE205.holding(e)) b |= 256; if (e.p205prov) b |= 512; } } catch (err) { /* none */ }
     // (Phase 219) a Proctor: his hold on someone's neck (256 again: one foe, one hold) and the press drawn (16384)
+    // (Phase 221) one of the Office's six: what he is doing, 0 to 31, in the five bits a Proctor alone used (1024 to 16384)
+    try { if (e.def && e.def.office && typeof OFFICE221 !== 'undefined') return (b & ~256) | (OFFICE221.code(e) << 10); } catch (err) { /* none */ }
     try { if (e.sprite === 'proctor' && typeof PRESS219 === 'object' && PRESS219) { if (PRESS219.holding(e)) b |= 256; if (e.p219d) b |= 16384; } } catch (err) { /* none */ }
     return b;
   }
@@ -1019,6 +1021,7 @@ const SYNC19 = (function () {
       e.cool = 1;                                            // the guest's camera is not its target: no local wind-up guess
       if (e.sprite === 'proctor' && (pb & 48)) { e._p214sw = !!(t[3] & 4096); if ((pb & 16) && !(was & 16)) e._p214did = (t[3] & 8192) ? ((t[3] & 256) ? 'hold' : 'neck') : (t[3] & 1024) ? 'press' : (t[3] & 2048) ? 'miss' : 'hit'; }   // (Phase 217)
       if (e.sprite === 'proctor') e.p219d = !!(t[3] & 16384);   // (Phase 219) the press is in his hand
+      if (e.def && e.def.office && typeof OFFICE221 !== 'undefined') OFFICE221.heard(e, (t[3] >> 10) & 31);   // (Phase 221)
       if ((pb & 16) && !(was & 16)) e._atk = 0.42;
       if ((pb & 64) && !(was & 64)) e._hurt = 0.3;
       e._p19wind = !!(pb & 32); e._p19pb = pb;
