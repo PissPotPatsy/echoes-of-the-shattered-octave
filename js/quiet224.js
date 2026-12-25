@@ -341,7 +341,7 @@ const QUIET224 = (() => {
   function aside() { silence(false); if (G.state === 'title' || G.state === 'dead' || G.dead) { S.bell = G2.bell = null; S.limp = G2.limp = 0; lying.clear(); } }
 
   const inStrike = () => { try { return !!STRIKE200.st.inStrike; } catch (e) { return false; } };
-  // ---------------------------------------------------------------- drawn over the view, before the hands: the shadow, and the bell on the ground
+  // ---------------------------------------------------------------- drawn over the view, before the hands: the shadow. And the bell on the ground
   const hid = (q, by) => { try { return q.x >= 0 && q.x < VW && q.y >= 0 && q.y < VIEW_H && Engine.depthAt(q.x, q.y) < q.depth - by; } catch (err) { return false; } };
   // half as wide as the shadow is, `l` of the way from his feet (0) to the point of his hood (1): the skirt, the shoulders, the neck, the hood
   const WIDE = [[0, 0.26], [0.45, 0.2], [0.62, 0.23], [0.68, 0.27], [0.72, 0.25], [0.755, 0.17], [0.78, 0.125], [0.81, 0.15], [0.86, 0.18], [0.91, 0.16], [0.96, 0.09], [1, 0.015]];
@@ -363,16 +363,25 @@ const QUIET224 = (() => {
       ctx.fill('nonzero');
     }
   }
-  function drawFallen(ctx, L) {
-    const z = ground(L.x, L.y), A = toView(L.x, L.y, z), T = toView(L.x, L.y, z + 0.34); if (!A || !T || A.depth < 0.3 || hid(A, 0.4)) return; const h = Math.abs(A.y - T.y); if (h < 1.5) return;
-    ctx.save(); ctx.translate(A.x, A.y - h * 0.3); ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(0, h * 0.3, h * 0.75, h * 0.14, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.rotate(-1.35); const g = ctx.createLinearGradient(-h * 0.42, 0, h * 0.42, 0); g.addColorStop(0, '#1a100b'); g.addColorStop(0.45, '#54382a'); g.addColorStop(0.62, '#76523e'); g.addColorStop(1, '#241610'); ctx.fillStyle = g; ctx.strokeStyle = '#140d07'; ctx.lineWidth = Math.max(0.5, h * 0.035);
-    ctx.beginPath(); ctx.moveTo(-h * 0.4, h * 0.42); ctx.quadraticCurveTo(-h * 0.25, h * 0.2, -h * 0.24, -h * 0.12); ctx.quadraticCurveTo(-h * 0.2, -h * 0.38, 0, -h * 0.4); ctx.quadraticCurveTo(h * 0.2, -h * 0.38, h * 0.24, -h * 0.12); ctx.quadraticCurveTo(h * 0.25, h * 0.2, h * 0.4, h * 0.42); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#0d0805'; ctx.beginPath(); ctx.ellipse(0, h * 0.42, h * 0.38, h * 0.1, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#4a3224'; ctx.lineWidth = Math.max(0.7, h * 0.07); ctx.beginPath(); ctx.moveTo(0, -h * 0.4); ctx.lineTo(0, -h * 0.72); ctx.stroke(); ctx.restore();
+  // the bell on the ground is a thing in the world, so that the place's own light falls on it (a sprite made once, by sums). Each page
+  // makes its own from the list
+  const beds = new Map();
+  function bellSprite() {
+    if (Engine.sprites.p224_bell || typeof document === 'undefined') return; const W = 44, H = 30, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    x.translate(20, 17); x.rotate(-1.35); const h = 30, g = x.createLinearGradient(-h * 0.42, 0, h * 0.42, 0); g.addColorStop(0, '#24160f'); g.addColorStop(0.45, '#6a4636'); g.addColorStop(0.62, '#8c6350'); g.addColorStop(1, '#301d15'); x.fillStyle = g;
+    x.beginPath(); x.moveTo(-h * 0.4, h * 0.42); x.quadraticCurveTo(-h * 0.25, h * 0.2, -h * 0.24, -h * 0.12); x.quadraticCurveTo(-h * 0.2, -h * 0.38, 0, -h * 0.4); x.quadraticCurveTo(h * 0.2, -h * 0.38, h * 0.24, -h * 0.12); x.quadraticCurveTo(h * 0.25, h * 0.2, h * 0.4, h * 0.42); x.closePath(); x.fill();
+    x.fillStyle = '#0d0805'; x.beginPath(); x.ellipse(0, h * 0.42, h * 0.38, h * 0.1, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = '#4a3224'; x.fillRect(-1.2, -h * 0.66, 2.4, h * 0.28);
+    const d = new Uint32Array(x.getImageData(0, 0, W, H).data.buffer.slice(0)); for (let q = 0; q < d.length; q++) d[q] = (d[q] >>> 24) > 110 ? (d[q] | 0xff000000) >>> 0 : 0;
+    let low = H - 1; while (low > 0 && !d.subarray(low * W, (low + 1) * W).some((v) => v)) low--; Engine.addSprite('p224_bell', { w: W, h: low + 1, hs: 0.3, cx: 0.5, dy: 0, data: d.slice(0, (low + 1) * W) });
+  }
+  function bed(L) {
+    if (!L.length && !beds.size) return; bellSprite(); const now = new Set();
+    for (const q of L) { const key = Math.round(q.x * 8) + ',' + Math.round(q.y * 8); now.add(key); const e = beds.get(key); if (e && G.ents.indexOf(e) >= 0) continue; const n = { kind: 'deco', sprite: 'p224_bell', x: q.x, y: q.y, scale: 1, solid: false, radius: 0.05, transient: true, _decor: true, _fx19: true, nopick: true }; G.ents.push(n); beds.set(key, n); }
+    for (const [key, e] of beds) if (!now.has(key)) { const k = G.ents.indexOf(e); if (k >= 0) G.ents.splice(k, 1); beds.delete(key); }
   }
   const over = (fn) => { const ctx = Engine.ctx; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); try { fn(ctx); } finally { ctx.restore(); } };
   const shown = () => typeof Engine !== 'undefined' && Engine.ctx && G.map && G.state !== 'title' && !G.dead;
-  function draw() { if (!shown() || belled()) return; const s = shadows(), f = fallen(); if (s.length || f.length) over((ctx) => { for (const q of f) drawFallen(ctx, q); for (const q of s) drawShadow(ctx, q); }); }
+  function draw() { if (!shown()) return; bed(fallen()); if (belled()) return; const s = shadows(); if (s.length) over((ctx) => { for (const q of s) drawShadow(ctx, q); }); }
   // ---- over the hands: the inside of the bell. Dark bronze, and a rim of light at the bottom edge
   let since = 0;
   function drawInside() {
