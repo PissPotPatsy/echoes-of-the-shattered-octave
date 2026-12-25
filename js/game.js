@@ -594,6 +594,7 @@ function enemyUpdate(e, dt) {
     if (d.machine && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.step(e, dt, dist, canSee)) return;   // (Phase 222) so do the Steam Golem and the Aegis (js/machines222.js)
     if (d.church && typeof CHURCH223 !== 'undefined' && CHURCH223 && CHURCH223.step(e, dt, dist, canSee)) return;   // (Phase 223) and the Church's three (js/church223.js)
     if (d.faith && typeof QUIET224 !== 'undefined' && QUIET224 && QUIET224.step(e, dt, dist, canSee)) return;   // (Phase 224) and the Quiet Faith (js/quiet224.js)
+    if (d.own && typeof FIGHTS225 !== 'undefined' && FIGHTS225.step(e, dt, dist, canSee)) return;   // (Phase 225) and every fight after them signs itself in (js/fights225.js)
     // hounds will not touch the glassed; Root Note wards them
     if (!d.office && (d.mimic || d.summon || d.horn || d.dirge || d.wilds)) enemyExtra(e, dt, dist, canSee);
     const glassFear = d.cacophony && !d.fearless && ((p.glassed && G.glassLock <= 0) || G.rootWard > 0);

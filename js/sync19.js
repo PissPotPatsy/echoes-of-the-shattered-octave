@@ -486,6 +486,7 @@ const SYNC19 = (function () {
     try { if (e.def && e.def.machine && typeof MACHINES222 !== 'undefined' && MACHINES222) return (b & ~256) | (MACHINES222.code(e) << 10); } catch (err) { /* none */ }   // (Phase 222)
     try { if (e.def && e.def.church && typeof CHURCH223 !== 'undefined' && CHURCH223) return (b & ~256) | (CHURCH223.code(e) << 10); } catch (err) { /* none */ }   // (Phase 223)
     try { if (e.def && e.def.faith && typeof QUIET224 !== 'undefined' && QUIET224) return (b & ~256) | (QUIET224.code(e) << 10); } catch (err) { /* none */ }   // (Phase 224)
+    try { if (e.def && e.def.own && typeof FIGHTS225 !== 'undefined' && FIGHTS225.of(e)) return (b & ~256) | (FIGHTS225.code(e) << 10); } catch (err) { /* none */ }   // (Phase 225)
     try { if (e.sprite === 'proctor' && typeof PRESS219 === 'object' && PRESS219) { if (PRESS219.holding(e)) b |= 256; if (e.p219d) b |= 16384; } } catch (err) { /* none */ }
     return b;
   }
@@ -500,7 +501,7 @@ const SYNC19 = (function () {
     const stc = e.state in STATE_CODE ? STATE_CODE[e.state] : 4;
     // (a crow or rat: the way it last went, 1-255, 0 for not yet; the guest faces it that way from its own camera)
     const cs = isCritter(e) ? (e._sl || e._c13) : null;
-    const dir = cs ? (isNum(cs.hd) ? (dirByte(cs.hd) || 1) : 0) : e.def && (e.def.machine || e.def.church || e.def.faith) && isNum(e.m222f) ? (dirByte(e.m222f) || 1) : isNum(e.dir) ? dirByte(e.dir) : 0;   // (Phase 222: a machine's is the way it has turned, 1 to 255, 0 for not said; Phase 223: so is the Lamplighter's, and a Flambeau's is where his censer is in its round; Phase 224: and the way one of the Quiet Faith runs)
+    const dir = cs ? (isNum(cs.hd) ? (dirByte(cs.hd) || 1) : 0) : e.def && (e.def.machine || e.def.church || e.def.faith || e.def.own) && isNum(e.m222f) ? (dirByte(e.m222f) || 1) : isNum(e.dir) ? dirByte(e.dir) : 0;   // (Phase 222: a machine's is the way it has turned, 1 to 255, 0 for not said; Phase 223: so is the Lamplighter's, and a Flambeau's is where his censer is in its round; Phase 224: and the way one of the Quiet Faith runs)
     const t = [sid, Math.round(e.x * 32), Math.round(e.y * 32), bits, hp, stc, dir];
     if (sid >= 100000) {   // something added since the map was built: say what it is (the guest checks it against its catalogue)
       const d = descOf(e); if (!d) return null;
@@ -1029,6 +1030,7 @@ const SYNC19 = (function () {
       if (e.def && e.def.machine && typeof MACHINES222 !== 'undefined' && MACHINES222) { MACHINES222.heard(e, (t[3] >> 10) & 31); e.m222f = t[6] ? byteDir(t[6]) : null; }   // (Phase 222)
       if (e.def && e.def.church && typeof CHURCH223 !== 'undefined' && CHURCH223) { CHURCH223.heard(e, (t[3] >> 10) & 31); e.m222f = t[6] ? byteDir(t[6]) : null; }   // (Phase 223)
       if (e.def && e.def.faith && typeof QUIET224 !== 'undefined' && QUIET224) { QUIET224.heard(e, (t[3] >> 10) & 31); e.m222f = t[6] ? byteDir(t[6]) : null; }   // (Phase 224)
+      if (e.def && e.def.own && typeof FIGHTS225 !== 'undefined' && FIGHTS225.of(e)) { FIGHTS225.heard(e, (t[3] >> 10) & 31); e.m222f = t[6] ? byteDir(t[6]) : null; }   // (Phase 225)
       if ((pb & 16) && !(was & 16)) e._atk = 0.42;
       if ((pb & 64) && !(was & 64)) e._hurt = 0.3;
       e._p19wind = !!(pb & 32); e._p19pb = pb;
