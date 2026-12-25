@@ -28,7 +28,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
     make({ key: 'marine', sprite: 'marine', mirror: true, w: 75, cx: 43, J, grip: [14, 74, 5.5, 28],
       parts: robe(J, { cx: 43, head: [[43, 10, 43, 32, 13]], headMax: 45, hem: 147, hemMax: 148, foreR: [[17, 56, 14, 76, 6.5], [18, 70, 17, 86, 5]], foreL: [[69, 58, 64, 72, 6.5], [70, 66, 70, 82, 5]] }), ghosts: ghosts(J, 147),
       over: [['weapon', [[4.8, 25, 4.4, 30, 4.6], [6, 32, 13, 66, 3.4], [16.5, 80, 20, 92, 2.4]]], ['hang', [[59, 74, 59, 92, 8.6], [63.5, 66, 63, 74, 4], [61, 92, 61, 108, 4.6], [61, 108, 61, 142, 3.2], [71.5, 125, 70.5, 135, 3], [70.5, 135, 66, 141, 3], [51.8, 125, 52.6, 134, 3], [52.6, 134, 57, 140, 3.2], [55, 131, 67, 131, 2.6], [56, 138, 67, 138, 3.4]]]],
-      rig: { hang: true }, grips: [['weapon', 13.2, 67, 16.6, 81, 2.8, 6], ['hang', 61, 66, 60.6, 76, 4, 5]],
+      rig: { hang: true }, hem: { y0: 94, w0: 15.5, y1: 155, w1: 28.5, boxes: [[50, 84, 75, 148]] }, grips: [['weapon', 13.2, 67, 16.6, 81, 2.8, 6], ['hang', 61, 66, 60.6, 76, 4, 5]],
       guard: (F) => ({ wpn: F.HOLD(F.R(4, 14, 4), [-0.28, 0.45, 0.85], 0), armL: F.LEFT(F.L(-2, 9, 2)), twC: 0.18 }),
       walk: (F) => ({ wpn: F.HOLD(F.R(2, 10, 1), [-0.2, 0.3, 0.93], 0), armL: F.LEFT(F.L(-1, 8, 1)) }),
       moves(F) {
@@ -91,7 +91,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
   // ---------------------------------------------------------------- 7: the Office Hushwarden (turned about)
   {
     const J = { root: [40, 88], neck: [40, 42], shR: [22, 44], shL: [58, 44], elbowR: [8, 60], elbowL: [68, 66], handR: [13, 68], handL: [58, 82], hipR: [33, 94], hipL: [47, 94], kneeR: [28, 124], kneeL: [51, 124], ankleR: [23, 155], ankleL: [56, 155] };
-    make({ key: 'hushwarden', sprite: 'hushwarden', mirror: true, w: 74, h: 165, cx: 40, J, grip: [13, 68, 11, 15], grips: [['weapon', 12.4, 61, 14, 76, 2.6, 6]],
+    make({ key: 'hushwarden', sprite: 'hushwarden', mirror: true, w: 74, h: 165, cx: 40, J, grip: [13, 68, 11, 15], hem: { y0: 88, w0: 20, y1: 146, w1: 32, boxes: [[0, 104, 26, 151]] }, grips: [['weapon', 12.4, 61, 14, 76, 2.6, 6]],
       parts: robe(J, { cx: 40, head: [[40, 12, 40, 34, 13]], headMax: 44, hem: 150, hemMax: 151, foreR: [[9, 60, 13, 70, 6.5], [9, 66, 10, 84, 5.4]], foreL: [[68, 64, 60, 82, 7], [68, 76, 65, 94, 5]] }), ghosts: ghosts(J, 150),
       over: [['weapon', [[10.6, 2, 10.6, 8, 6], [10.5, 10, 10.5, 20, 9], [10.5, 23, 10.5, 24, 11], [10.6, 26, 12.4, 62, 3.4], [14, 74, 19.6, 156, 2.4]]]],
       guard: (F) => ({ wpn: F.HOLD(F.R(4, 13, 0), [-0.04, 0.1, 0.99], 0), armL: F.LEFT(F.L(-4, 10, 4)) }),
@@ -116,7 +116,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
   // ---------------------------------------------------------------- 8: Outrider-Captain Hal Brennick
   {
     const J = { root: [39, 82], neck: [39, 28], shR: [22, 34], shL: [57, 34], elbowR: [12, 58], elbowL: [72, 47], handR: [8, 84], handL: [69, 27], hipR: [31, 88], hipL: [47, 88], kneeR: [27, 118], kneeL: [51, 118], ankleR: [23, 154], ankleL: [56, 154] };
-    make({ key: 'captain', sprite: 'captain', w: 79, h: 165, cx: 39, hair: 8, J, grip: [10, 90, 34, 150], step: 0.8, stride: 0.26,
+    make({ key: 'captain', sprite: 'captain', w: 79, h: 165, cx: 39, hair: 8, J, hem: { y0: 74, w0: 20, y1: 149, w1: 32, boxes: [[0, 108, 36, 144]] }, grip: [10, 90, 34, 150], step: 0.8, stride: 0.26,
       parts: robe(J, { cx: 39, head: [[38, 5, 38, 16, 10]], headMax: 24, hem: 143, hemMax: 144, bodyR: 16, sleeve: 7, foreR: [[12, 58, 8, 88, 6.5]], foreL: [[73, 46, 71, 26, 6]] }), ghosts: ghosts(J, 143),
       over: [['weapon', [[11, 92, 13.5, 98, 2.4], [13.5, 98, 17.6, 110, 2.6], [17.6, 110, 26, 131, 3.4], [26, 131, 31, 143, 2.8], [31, 143, 34, 150, 2.2]]], ['hang', [[68, 33, 68, 40, 5], [67.5, 43, 67.5, 58, 7], [67.5, 60, 67.5, 63, 5]]]],
       rig: { hang: true, emit: (r, g, b) => r > 205 && g > 160 && b < 170 },
@@ -148,7 +148,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
   // ---------------------------------------------------------------- 3: Pressman Mallow
   {
     const J = { root: [39, 94], neck: [39, 54], shR: [19, 55], shL: [61, 55], elbowR: [6, 74], elbowL: [72, 76], handR: [12, 80], handL: [71, 101], hipR: [31, 100], hipL: [47, 100], kneeR: [27, 130], kneeL: [51, 130], ankleR: [22, 162], ankleL: [56, 162] };
-    make({ key: 'pressman', sprite: 'pressman', w: 80, h: 170, cx: 39, J, grip: [12, 80, 4, 28], grips: [['weapon', 10.4, 71, 12.8, 88, 1.8, 6]],
+    make({ key: 'pressman', sprite: 'pressman', w: 80, h: 170, cx: 39, J, grip: [12, 80, 4, 28], hem: { y0: 89, w0: 20.5, y1: 158, w1: 33.5, boxes: [[40, 88, 75, 128, 128, 156], [3, 104, 31, 156]] }, grips: [['weapon', 10.4, 71, 12.8, 88, 1.8, 6]],
       parts: robe(J, { cx: 39, head: [[38.5, 22, 38.5, 26, 5], [38.5, 30, 38.5, 36, 9.5], [38.5, 40, 38.5, 52, 13]], headMax: 59, headPri: 0.8, hem: 158, hemMax: 160, bodyR: 16, foreR: [[6, 74, 12, 82, 6.5], [6, 80, 8, 98, 5]], foreL: [[72, 76, 71, 104, 7.5]],
         more: [['frame', 'torso', [[20, 9, 20, 42, 7], [57, 9, 57, 42, 7], [18, 15, 60, 15, 4.5], [38.5, 1, 38.5, 12, 9], [30, 26, 47, 26, 4]], { ymax: 47, cap: 6, back: 'mirror', pri: 0.9, y: -13 }]] }), ghosts: ghosts(J, 158),
       over: [['weapon', [[4.4, 27, 4.2, 30, 4.2], [5.4, 32, 10.4, 72, 2.4], [12.6, 87, 18.6, 168, 2]]], ['press', [[50, 90, 62, 90, 3], [52, 92, 62, 104, 7], [55, 104, 64, 114, 6]]]],

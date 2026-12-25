@@ -391,7 +391,7 @@ const OFFICE221 = (() => {
     return out;
   }
   function drawRope(ctx, L) {
-    const me = isGuest() ? 2 : 1, a = Math.atan2(L[3] - L[1], L[2] - L[0]), hx = L[0] + Math.cos(a) * 0.22 - Math.sin(a) * 0.12, hy = L[1] + Math.sin(a) * 0.22 + Math.cos(a) * 0.12;
+    const me = isGuest() ? 2 : 1, a = Math.atan2(L[3] - L[1], L[2] - L[0]), hx = L[0] + Math.cos(a) * 0.25, hy = L[1] + Math.sin(a) * 0.25;
     const A = toView(hx, hy, ground(L[0], L[1]) + 0.62); if (!A) return;
     let Z; if (L[4] === me) Z = { x: VW / 2 + 12, y: VIEW_H + 4, depth: 0.4 }; else { const z = ground(L[2], L[3]) + (L[4] ? 0.55 : 0.5); Z = toView(L[2], L[3], z); if (!Z) return; }
     if (!L[4] || L[4] !== me) { try { if (Engine.depthAt(clamp(A.x, 0, VW - 1), clamp(A.y, 0, VIEW_H - 1)) < A.depth - 0.5) return; } catch (e) { /* no depth: drawn */ } }

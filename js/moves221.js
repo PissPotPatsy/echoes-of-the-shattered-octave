@@ -59,6 +59,41 @@ const MOVES221 = (() => {
     }
   }
 
+  // the skirt behind what hung in front of it (a blade, a coil and hook, a book on its chain): lifted away, those leave cuts
+  // and their own colours on the cloth. H: the skirt's two half widths about cx (at y0 and y1), and the boxes to mend. In a
+  // box the cloth is taken from the other side of the skirt at the same height, or from lower down his own side (ya to yb)
+  // along the pleats, and nothing is left outside the skirt's own line. Then every loose scrap is dropped.
+  function mendHem(m, sh) {
+    const H = sh.hem, s = m.parts.findIndex((P) => P.name === 'skirt'), cx = sh.cx, wide = (y) => H.w0 + (H.w1 - H.w0) * (y - H.y0) / (H.y1 - H.y0), copy = () => ({ d: m.data.slice(), o: m.owner.slice(), t: m.thick.slice() });
+    for (const [x0, y0, x1, y1, ya, yb] of H.boxes) { const src = copy(); for (let Y = Math.floor(y0 * m.K); Y < y1 * m.K; Y++) for (let X = Math.max(0, Math.floor(x0 * m.K)); X < Math.min(m.W0, x1 * m.K); X++) {
+      const i = Y * m.W + X; if (m.owner[i] >= 0 && m.owner[i] !== s) continue;
+      const py = (Y + 0.5) / m.K, u = ((X + 0.5) / m.K - cx) / wide(py); let j = -1;
+      if (Math.abs(u) <= 1) {
+        const q = ya == null ? py : ya + (yb - ya) * (((v) => (v > 1 ? 2 - v : v))((((py - y0) / (yb - ya)) % 2))), side = ya == null ? -1 : 1;
+        for (let k = 0; k < 7 && j < 0; k++) { const v = u * side * (1 - k * 0.03), z = Math.floor(q * m.K) * m.W + Math.floor((cx + v * wide(q)) * m.K); if (src.o[z] === s) j = z; }
+      }
+      if (j < 0) { if (m.owner[i] === s) { m.owner[i] = -1; m.al[i] = 0; } continue; }
+      m.owner[i] = s; m.al[i] = 1; m.data[i] = src.d[j]; m.thick[i] = src.t[j];
+    } }
+  }
+  // the hidden leg under a long skirt is a copy of the cloth over it: copied again once that cloth is mended
+  function freshLegs(m) {
+    m.parts.forEach((P, p) => { if (!/^ghost-/.test(P.name)) return; for (let Y = 0; Y < m.H; Y++) for (let X = 0; X < m.W0; X++) { const i = Y * m.W + X, g = i + P.off; if (m.owner[g] !== p) continue; if (m.owner[i] < 0) { m.owner[g] = -1; m.al[g] = 0; } else if (m.parts[m.owner[i]].name === 'skirt') m.data[g] = m.data[i]; } });
+  }
+  // loose scraps: of the body, and of each arm by itself (a scrap of the body can hang on by a sleeve that then moves away)
+  function dropScraps(m) {
+    const grp = m.parts.map((P) => (/^arm.R/.test(P.name) ? 1 : /^arm.L/.test(P.name) ? 2 : 0));
+    for (const [g, share] of [[0, 0.02], [1, 0.12], [2, 0.12]]) {
+      const seen = new Uint8Array(m.W * m.H), all = [], ok = (i) => m.owner[i] >= 0 && m.al[i] && grp[m.owner[i]] === g; let big = 0;
+      for (let Y = 0; Y < m.H; Y++) for (let X = 0; X < m.W0; X++) {
+        const i0 = Y * m.W + X; if (seen[i0] || !ok(i0)) continue; const L = [i0]; seen[i0] = 1;
+        for (let n = 0; n < L.length; n++) { const i = L[n], x = i % m.W, y = (i - x) / m.W; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const p = x + a, q = y + b, j = q * m.W + p; if (p < 0 || p >= m.W0 || q < 0 || q >= m.H || seen[j] || !ok(j)) continue; seen[j] = 1; L.push(j); } }
+        all.push(L); big = Math.max(big, L.length);
+      }
+      for (const L of all) if (L.length < big * share) for (const i of L) { m.owner[i] = -1; m.al[i] = 0; }
+    }
+  }
+
   // ---------------------------------------------------------------- a figure from its sheet
   const FIGS = {};
   const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn', 'sink', 'press', 'hf', 'hl', 'rest'];
@@ -78,7 +113,7 @@ const MOVES221 = (() => {
     const LEFT = (to, pole) => ({ to, pole: N3(pole || [0.8, -0.2, -0.5]), len: LL });
     // both hands on it: the left placed along the thing itself, `g` past the right (never turning the thing to suit the hand)
     const TWO = (M, d, slide, g, pole, poleR) => { const v = N3(d); return { wpn: HOLD(M, v, slide, poleR), armL: LEFT([M[0] + v[0] * g, M[1] + v[1] * g, M[2] + v[2] * g], pole || [0.45, 0.35, -0.82]) }; };
-    const rig = Object.assign({ w: sh.w, h: sh.h || 160, cx, hair: sh.hair || 10, J, parts: sh.parts, ghosts: sh.ghosts, over: sh.over, round: 1, mend: 1.2, isle: 420, pose: id, gen: { stride: B.stride }, touch: (m) => { shape(m, sh); for (const g of sh.grips || []) fillGrip(m, g); if (sh.touch) sh.touch(m); } }, sh.rig || {});
+    const rig = Object.assign({ w: sh.w, h: sh.h || 160, cx, hair: sh.hair || 10, J, parts: sh.parts, ghosts: sh.ghosts, over: sh.over, round: 1, mend: 1.2, isle: 420, pose: id, gen: { stride: B.stride }, touch: (m) => { if (sh.hem) mendHem(m, sh); dropScraps(m); freshLegs(m); shape(m, sh); for (const g of sh.grips || []) fillGrip(m, g); if (sh.touch) sh.touch(m); } }, sh.rig || {});
     if (typeof PIXELFOLK !== 'undefined' && PIXELFOLK.BODIES) PIXELFOLK.BODIES[id] = { body: B, front: 0, weapon() { return HOLD(R0, D0, 0, PR); },
       idleArms(P) { P.armR = { to: R0, pole: PR, len: LR }; P.armL = { to: L0, pole: PL, len: LL }; P.headYaw = 0; P.sway = 0; P.shrug = 0; P.breath = 0; } };
     const F = { sheet: sh, B, rig, R0, L0, D0, PR, PL, LR, LL, HOLD, LEFT, TWO, id };
