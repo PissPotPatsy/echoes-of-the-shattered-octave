@@ -342,16 +342,8 @@ const PAINTFOLK = (() => {
     let bx0 = SW, bx1 = -1, by0 = SHH;
     for (const P of M.parts) {
       const t = T[P.bone]; if (!t) continue;
-<<<<<<< HEAD
-<<<<<<< HEAD
-      const R = P.o.eye ? rz(-yaw) : t.R, cap = P.cap, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1] - (P.o.y || 0) * K, j0z = t.j0[2], c = t.c;   // (Phase 221) o.y: a part painted flat with the rest that lies so far before him (or, below nought, behind: the press on Mallow's back)
-=======
       const fray = t.fray || 0;   // (Phase 225) a bone may come apart: that share of its cloth is gone, in threads, always the same ones
-      const R = t.R, cap = P.cap, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1] - (P.o.y || 0) * K, j0z = t.j0[2], c = t.c;   // (Phase 221) o.y: a part painted flat with the rest that lies so far before him (or, below nought, behind: the press on Mallow's back)
->>>>>>> p225-figb
-=======
-      const R = t.R, cap = P.cap + (P.reach || 0), bend = P.bend, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1] - (P.o.y || 0) * K, j0z = t.j0[2], c = t.c;   // (Phase 221) o.y: a part painted flat with the rest that lies so far before him (or, below nought, behind: the press on Mallow's back)
->>>>>>> p225-wearer
+      const R = P.o.eye ? rz(-yaw) : t.R, cap = P.cap + (P.reach || 0), bend = P.bend, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1] - (P.o.y || 0) * K, j0z = t.j0[2], c = t.c;   // (Phase 221) o.y: a part painted flat with the rest that lies so far before him (or, below nought, behind: the press on Mallow's back)
       // rest-space ray for picture pixel (u, v): origin = base + u * a + v * b, direction D (R transposed times the view)
       const Dx = R[0] * ed[0] + R[3] * ed[1], Dy = R[1] * ed[0] + R[4] * ed[1], Dz = R[2] * ed[0] + R[5] * ed[1];
       const ax = R[0] * erx + R[3] * ery, ay = R[1] * erx + R[4] * ery, az = R[2] * erx + R[5] * ery, bxx = R[6], bxy = R[7], bxz = R[8];
@@ -380,12 +372,8 @@ const PAINTFOLK = (() => {
           if (flat) { ix = Math.floor(ox + tt * Dx + cxk); if (ix < fL || ix > fR) continue; iy = fiy; i = fbase + ix; }
           else { ix = Math.floor(ox + tt * Dx + cxk); iy = Math.floor(H - (oz + tt * Dz)); if (ix < 0 || iy < 0 || ix >= W || iy >= H) continue; i = iy * W + ix; }
           if (own[i] !== pid) continue;
-<<<<<<< HEAD
           if (fray && grain(ix, iy) < fray) continue;
-          const y = oy + tt * Dy, th = thick[i]; if (y > th || y < -th) continue;
-=======
           const y = oy + tt * Dy - (bend ? bend[iy] : 0), th = thick[i]; if (y > th || y < -th) continue;
->>>>>>> p225-wearer
           let col;
           if (side && P.rowL[iy] >= 0) {                        // seen edge-on: the painting's own cloth carried round the flank
             const L = P.rowL[iy], Rr = P.rowR[iy], half = (Rr - L) / 2, yn = min(1, abs(y) / cap), xt = min(Rr, max(L, Math.round(nearR ? Rr - 1 - yn * half * 0.8 : L + 1 + yn * half * 0.8)));
