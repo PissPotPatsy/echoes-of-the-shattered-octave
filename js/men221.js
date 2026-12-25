@@ -7,7 +7,7 @@
 'use strict';
 
 if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
-  const { make, limbs } = MOVES221;
+  const { make, limbs } = MOVES221;   // (robe and ghosts below are lent to js/figs222.js)
   const E = MOVES203.engine, D = E.N3;
   const robe = (J, o) => {   // a long robe's parts: hood, body, skirt, sleeves, boots
     const cap = o.cap || 17, sl = o.sleeve || 6.5, fl = o.fore || sl;
@@ -21,6 +21,8 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
     ].concat(o.more || []);
   };
   const ghosts = (J, hem) => [['thighR', ...J.hipR, ...J.kneeR, 8.5], ['thighL', ...J.hipL, ...J.kneeL, 8.5], ['shinR', ...J.kneeR, J.ankleR[0], hem - 2, 8], ['shinL', ...J.kneeL, J.ankleL[0], hem - 2, 8]];
+
+  MOVES221.robe = robe; MOVES221.ghosts = ghosts;
 
   // ---------------------------------------------------------------- 4 and 5: the Cutter-Man and Bosun Teller (turned about: the cudgel is in his right hand, the rope and hook in his left)
   {

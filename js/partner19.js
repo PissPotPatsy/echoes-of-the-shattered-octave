@@ -497,6 +497,7 @@ const PARTNER19 = (function () {
     if (!best) { if (!w.ranged) feed(TX.gAir); return { ok: true, hit: false }; }
     const e = best, d = e.def, rng = S.rng;
     if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.struck(e, w, S.x, S.y)) return { ok: true, hit: false };   // (Phase 221) turned aside
+    if (d.machine && typeof MACHINES222 !== 'undefined' && MACHINES222) MACHINES222.struck(e, w, S.x, S.y);   // (Phase 222)
     const hitChance = 0.55 + p.attrs.Agility / 250 + p.attrs.Luck / 600 + (w.ranged ? 0.15 : 0);
     if (rng() > hitChance) { feed(fmt(TX.gMiss, theName(d.name, false))); return { ok: true, hit: false }; }
     let dmg = Math.floor(w.dmg[0] + rng() * (w.dmg[1] - w.dmg[0] + 1)) + Math.floor(p.attrs.Strength / 25);
@@ -1386,6 +1387,13 @@ const PARTNER19 = (function () {
     stats: S.stats, wireNet: net.wire,
     // (Phase 219) the partner put down by something that is not a blow (js/press219.js: the eight seconds)
     fell(src) { if (S.active && S.pp && !S.down) { S.pp.hp = 0; partnerDown(src); } },
+    // (Phase 222) something of a foe's that falls on both travellers at once (a bell, a chord, a grapple's sweep), done to the
+    // one it was not aimed at: fn runs as the foe's own blow on them would. e: whose it is
+    alsoOn(who, e, fn) {
+      if (!S.active || S.paused || !S.pp || S.map !== G.mapId || (who === 'guest' ? S.down : S.hostDown)) return;
+      const was = CTX.cur; CTX.cur = e || null;
+      try { if (who === 'guest') { asPartner(fn); if (S.pp.hp <= 0 && !S.down) partnerDown(e && e.def ? e.def.name : ''); } else fn(); } finally { CTX.cur = was; }
+    },
   };
   Object.defineProperties(api, { S: { get: () => S, enumerable: false }, earned: { get: () => S.earned, enumerable: true } });
   return api;

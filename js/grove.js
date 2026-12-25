@@ -142,10 +142,11 @@ function chordBlast(e) {
 }
 function aegisCalm(how) {
   const f = G.flags; f.aegis_calmed = true; f.aegis_done = true; f.aegis_how = how;
-  for (const e of G.ents) {
-    if (e.kind === 'enemy' && e.type === 'aegis') { e.hidden = true; e.state = 'passive'; e.solid = false; }
-    if (e.id === 'aegis_wg') e.hidden = false;
-  }
+  // (Phase 222) it goes down on one knee where it stands (Book One, l.4794); a few breaths later it is by the risers, kneeling
+  const there = () => { for (const e of G.ents) if (e.id === 'aegis_wg') e.hidden = false; };
+  let knelt = false;
+  for (const e of G.ents) if (e.kind === 'enemy' && e.type === 'aegis') { if (!knelt && !e.dead && !e.hidden && typeof MACHINES222 !== 'undefined' && MACHINES222) { knelt = true; MACHINES222.kneel(e, there); } else { e.hidden = true; e.state = 'passive'; e.solid = false; } }
+  if (!knelt) there();
   [587, 659, 698, 784, 698, 659, 587].forEach((hz, i) => setTimeout(() => Audio_.sfx.song(hz, 0.5), i * 420));
   questXp(100);
   const how_t = how === 'sable' ? 'You point at the board. Sable, who stood in that doorway counting children while they sang it, has to sing Hymn 9, and she does, in a thin dry voice that has not sung in three years.' : 'You sing Hymn 9 off the board, badly, all four lines, in a voice that carries.';

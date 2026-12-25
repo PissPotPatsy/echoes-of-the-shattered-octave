@@ -360,8 +360,8 @@ const FIRESMOKE = (() => {
           emitSteam(e.x, e.y, ground(map, e.x, e.y) + 0.62, 14 * mult * k, dt, em, 'acc', 1);
         }
       }
-      // Steam Golems vent from both shoulders while they live
-      const ents = G.ents, rx = Engine.cam ? Math.cos(cam.dir + Math.PI / 2) : 0, ry = Engine.cam ? Math.sin(cam.dir + Math.PI / 2) : 0;
+      // Steam Golems vent while they live
+      const ents = G.ents;
       if (ents) for (let i = 0, nn = Math.min(ents.length, 512); i < nn; i++) {
         const e = ents[i];
         if (e.kind !== 'enemy' || e.sprite !== 'golem' || e.dead || e.hidden) continue;
@@ -369,10 +369,11 @@ const FIRESMOKE = (() => {
         if (dx * dx + dy * dy > r2) continue;
         if (e._fsSeed == null) e._fsSeed = rnd() * 6.28;
         const P = 3.4, ph = ((T + e._fsSeed) % P) / P, burst = ph < 0.2 ? 1 : 0, angry = e.state === 'chase' || e.state === 'attack' ? 1.6 : 1;
-        const sc = e.scale || 1.15, z = ground(map, e.x, e.y) + 0.82 * sc;
+        const sc = e.scale || 1.15, z = ground(map, e.x, e.y) + 0.87 * sc;
         const k = (burst ? 16 : 2.2) * angry * mult;
-        emitSteam(e.x + rx * 0.2 * sc, e.y + ry * 0.2 * sc, z, k, dt, e, '_fsA', burst ? 1.2 : 0.7);
-        emitSteam(e.x - rx * 0.2 * sc, e.y - ry * 0.2 * sc, z, k, dt, e, '_fsB', burst ? 1.2 : 0.7);
+        // (Phase 222) from the one short chimney behind its right shoulder, whichever way it has turned (the painting of 25 Dec)
+        const f = Number.isFinite(e.facing) ? e.facing : 0;
+        emitSteam(e.x - Math.sin(f) * 0.163 * sc, e.y + Math.cos(f) * 0.163 * sc, z, k * 1.4, dt, e, '_fsA', burst ? 1.2 : 0.7);
       }
     }
     if (GFX.splashes) splashPass(dt, T, map, cam);
