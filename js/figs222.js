@@ -3,8 +3,7 @@
 //
 //  The owner, 25 Dec 2026 (04:24): "yes the paintings look good" (Bosun Teller, a Flambeau of the Chain, the Lamplighter, Aurel
 //  Sant, the Steam Golem: tools/art/foes221). The Aegis keeps the painting it had. What each does is js/machines222.js (the Golem and
-//  the Aegis) and js/office221.js (Teller); the three of the Church still fight the game's plain blow (js/strike200.js) here, with
-//  their own way of throwing it: their own fights are the next phase. Every pose and timing is [PROPOSED].
+//  the Aegis) and js/office221.js (Teller); the three of the Church are in js/figs223.js. Every pose and timing is [PROPOSED].
 // ============================================================
 'use strict';
 
@@ -122,44 +121,5 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
         };
       },
       LT: { title: 'Bosun Teller', lead: 'You search the body. The tally-board has four hundred and thirty-two strokes on it.', label: 'Bosun Teller, fallen (search)' } });
-  }
-
-  // ---------------------------------------------------------------- the Church's three. A stave held upright in the right hand (the Lamplighter, Aurel Sant)
-  const STAVE = (F) => {
-    const { S, G, TWO } = F, T = (M, d, s, g) => TWO(M, d, s || 0, g || 20);
-    const BACK = { ...T(F.SR(2, 12, 4), [-0.75, -0.35, 0.55]), twC: 0.55, turn: -0.2, lean: -0.08, legL: { a: 0.3, k: 0.2, f: 0 }, legR: { a: -0.3, k: 0.2, f: 0 } };
-    const OVER = { ...T(F.SR(20, 24, -14), [0.62, 0.75, 0.1]), twC: -0.5, turn: 0.2, lean: 0.16, fwd: 6, headPitch: 0.15, legL: { a: 0.55, k: 0.5, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.2 } };
-    return { wind: F.pose(10, [[0, G({})], [0.7, S(BACK)], [1, S(BACK)]]), strike: F.pose(10, [[0, S(BACK)], [0.3, S(Object.assign({}, OVER, { ...T(F.SR(8, 24, 4), [-0.1, 0.9, 0.42]), twC: 0 }))], [0.5, S(OVER)], [0.65, S(OVER)], [1, G({})]], { cut: [0, 0.5] }) };
-  };
-  const stave = (key, sprite, o) => make(Object.assign({ key, sprite, windT: 0.45, guard: (F) => ({ wpn: F.HOLD(F.SR(-6, 18, -14), [-0.04, 0.1, 0.99], 0), armL: F.LEFT(F.SL(-2, 14, -44)) }), walk: (F) => ({ wpn: F.HOLD(F.SR(-8, 14, -14), [-0.04, 0.05, 0.99], 0), armL: F.LEFT(F.SL(4, 6, -48)) }), moves: STAVE }, o));
-  {
-    const J = { root: [43, 84], neck: [43, 37], shR: [26, 42], shL: [62, 42], elbowR: [18, 64], elbowL: [69, 65], handR: [10, 57], handL: [65, 90], hipR: [36, 90], hipL: [51, 90], kneeR: [33, 118], kneeL: [55, 118], ankleR: [29, 150], ankleL: [59, 150] };
-    stave('lamplighter', 'p92_lamplighter', { w: 75, cx: 43, J, hipZ: 74, lathe: ['over-weapon0', 0, 37], grip: [10, 57, 9, 20],
-      parts: robe(J, { cx: 43, head: [[43, 14, 43, 26, 13]], headMax: 36, hem: 139, hemMax: 141, foreR: [[18, 64, 12, 60, 7], [10, 57, 10, 56, 5]], foreL: [[69, 65, 69, 84, 7], [66, 88, 64, 95, 5]] }), ghosts: ghosts(J, 139),
-      over: [['weapon', [[9, 2, 9, 5, 4], [9, 10, 9, 28, 9], [9, 32, 9, 40, 3.5], [9.3, 40, 11, 156, 2]]]], grips: [['weapon', 9.6, 50, 9.9, 64, 1.6, 8]], rig: { emit: (r, g, b) => r > 200 && g > 120 && b < 170 },
-      LT: { title: 'The Lamplighter', lead: 'You search him. Everything he has on is scorched at the hem.', label: 'The Lamplighter, fallen (search)' } });
-  }
-  {
-    const J = { root: [38, 84], neck: [38, 35], shR: [21, 41], shL: [56, 41], elbowR: [13, 64], elbowL: [63, 65], handR: [6, 56], handL: [58, 90], hipR: [31, 90], hipL: [46, 90], kneeR: [29, 118], kneeL: [50, 118], ankleR: [27, 151], ankleL: [54, 151] };
-    stave('sant', 'p95_sant', { w: 69, cx: 38, J, hipZ: 74, hair: 4, lathe: ['over-weapon0', 0, 33], grip: [6, 56, 5, 20],
-      parts: robe(J, { cx: 38, head: [[38, 13, 38, 22, 9]], headMax: 27, plainBack: true, hem: 142, hemMax: 144, foreR: [[13, 64, 8, 60, 7], [6, 56, 6, 55, 5]], foreL: [[63, 65, 63, 84, 7], [59, 88, 57, 95, 5]] }), ghosts: ghosts(J, 142),
-      over: [['weapon', [[5.5, 0, 5.5, 18, 6], [5.5, 20, 5.5, 30, 6.5], [5.5, 33, 6, 40, 3], [6, 40, 8, 158, 2]]]], grips: [['weapon', 5.8, 49, 6.2, 63, 1.6, 8]], rig: { emit: (r, g, b) => r > 215 && g > 140 && b < 170 },
-      LT: { title: 'Brother-Captain Aurel Sant', lead: 'His hands are open.', label: 'Aurel Sant (search)' } });
-  }
-  // ---------------------------------------------------------------- a Flambeau of the Chain: "censers swinging" (Book Two, Part Two, l.3047)
-  {
-    const J = { root: [43, 84], neck: [43, 36], shR: [27, 41], shL: [61, 41], elbowR: [17, 66], elbowL: [69, 66], handR: [8, 60], handL: [61, 90], hipR: [36, 90], hipL: [51, 90], kneeR: [33, 118], kneeL: [54, 118], ankleR: [27, 152], ankleL: [56, 152] };
-    make({ key: 'flambeau', sprite: 'p95_flambeau', w: 75, cx: 43, J, hipZ: 74, windT: 0.45, lathe: ['over-weapon0', 98, 118], grip: [8, 62, 7, 106],
-      parts: robe(J, { cx: 43, head: [[43, 12, 43, 26, 13]], headMax: 36, hem: 145, hemMax: 147, foreR: [[17, 68, 13, 64, 8], [8, 60, 5, 60, 4.5]], foreL: [[69, 66, 67, 82, 7], [62, 88, 60, 95, 5]] }), ghosts: ghosts(J, 145),
-      over: [['weapon', [[8, 66, 7, 98, 1.8], [7, 106, 7, 110, 8]]]], rig: { emit: (r, g, b) => r > 170 && g > 60 && b < 70 },
-      guard: (F) => ({ wpn: F.HOLD(F.SR(-12, 24, -16), [0, 0.12, -1], 0), armL: F.LEFT(F.SL(-2, 14, -44)) }), walk: (F) => ({ wpn: F.HOLD(F.SR(-14, 18, -18), [0, 0.12, -1], 0), armL: F.LEFT(F.SL(2, 6, -48)) }),
-      moves(F) {
-        const { S, G, HOLD } = F, armL = F.LEFT(F.SL(6, -4, -46));
-        const OUT = { wpn: HOLD(F.SR(-26, 2, 2), [-0.95, -0.25, 0.05], 0), armL, twC: 0.6, turn: -0.15, lean: -0.05, legL: { a: 0.3, k: 0.2, f: 0 }, legR: { a: -0.3, k: 0.2, f: 0 } };
-        const ACROSS = { wpn: HOLD(F.SR(22, 22, -8), [0.85, 0.5, -0.05], 0), armL, twC: -0.65, turn: 0.2, lean: 0.12, fwd: 5, headPitch: 0.1, legL: { a: 0.5, k: 0.45, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.2 } };
-        return { wind: F.pose(10, [[0, G({})], [0.45, G({ wpn: HOLD(F.SR(-18, 20, -10), [-0.4, 0.5, -0.75], 0) })], [0.8, S(OUT)], [1, S(OUT)]]),
-          strike: F.pose(10, [[0, S(OUT)], [0.25, S(Object.assign({}, ACROSS, { wpn: HOLD(F.SR(-2, 30, -4), [-0.1, 0.99, 0], 0), twC: 0 }))], [0.5, S(ACROSS)], [0.65, S(ACROSS)], [1, G({})]], { cut: [0, 0.5] }) };
-      },
-      LT: { title: 'A Flambeau of the Chain', lead: 'You search him. His face is only a man\'s.', label: 'A fallen Flambeau (search)' } });
   }
 })();

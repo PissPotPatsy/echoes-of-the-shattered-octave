@@ -312,7 +312,7 @@ const TRACE = () => {
       const before = await guest.evaluate(() => ({ x: Engine.cam.x, y: Engine.cam.y }));
       await guest.evaluate(() => { G.keys = { w: true }; }); await guest.waitForTimeout(500); await guest.evaluate(() => { G.keys = {}; });
       const after = await guest.evaluate(() => ({ x: Engine.cam.x, y: Engine.cam.y }));
-      await host.evaluate(() => { SEIZE205.G2.hold = 2.2; window.__st0 = SEIZE205.B.STRUGGLE; SEIZE205.B.STRUGGLE = 0.8; window.__frees0 = SEIZE205.S.st.frees; window.__alarms0 = SEIZE205.S.st.alarms; });   // (the pages' round trips are slow: each struggle counts for more here)   // most of the hold spent: a few struggles break it
+      await host.evaluate(() => { SEIZE205.G2.hold = 30; window.__st0 = SEIZE205.B.STRUGGLE; SEIZE205.B.STRUGGLE = 8; window.__frees0 = SEIZE205.S.st.frees; window.__alarms0 = SEIZE205.S.st.alarms; });   // (the pages' round trips are slow: each struggle counts for more here)   // a few struggles break it, with six seconds to spare (Phase 223: at 2.2 and 0.8 the hold ran out by the clock as often as not)
       let n = 0; for (; n < 30; n++) { if (!(await host.evaluate(() => !!SEIZE205.G2.by))) break; await guest.evaluate(() => attack('slash right')); await guest.waitForTimeout(80); }
       const h = await host.evaluate(() => ({ free: !SEIZE205.G2.by, stun: window.__leg.stun, frees: SEIZE205.S.st.frees - window.__frees0, alarms: SEIZE205.S.st.alarms - window.__alarms0, struggles: SEIZE205.S.st.guestStruggles, guestHp: PARTNER19.S.pp.hp === PARTNER19.S.pp.hpMax }));
       await until(guest, () => SEIZE205.S.remote === false);

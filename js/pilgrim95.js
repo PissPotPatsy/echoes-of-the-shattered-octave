@@ -137,8 +137,7 @@ const PILGRIM95 = (function () {
     keeperName: S('Brother-Captain Aurel Sant'),
     keeperDesc: S('Brother-Captain of the Flambeaux of the Chain. He holds the steps with glass-fire, and his faith is in good repair: the fire stands as high as his forearm.'),
     keeperSees: S('"No bearer walks alone," says the Brother-Captain. "And no pilgrim has walked at all in seven years. Stand in the Light, and be corrected."'),
-    castFire: S('He swings the stave, and glass-fire falls where you stood. It burns. And round it, for a few steps, the white stands off.'),
-    burn: S('glass-fire'),
+    castFire: 'He brings the stave down, and the stone burns where it lands. And round the fire, for a few steps, the white stands off.',
     keeperDown: S('The fire in his stave sinks, climbs once with an effort you can almost see, and goes out. Brother-Captain Aurel Sant lays the dark stave down on the stone, and a folded paper beside it. Then he kneels, and does not look up.'),
     kneel: S('Brother-Captain Aurel Sant, kneeling by the lowest step with his hands open. His fire is out. He is waiting for it.'),
     // the Altar
@@ -391,8 +390,8 @@ const PILGRIM95 = (function () {
   }
 
   // ================================================================ the defs: the foes, the gear, the people
-  const KEEPER_DEF = { name: TX.keeperName, sprite: 'p95_sant', hp: 200, dmg: [7, 13], speed: 1.3, reach: 1.7, scale: 1, xp: 300, desc: TX.keeperDesc };
-  const FLAMBEAU_DEF = { name: TX.flambeau, sprite: 'p95_flambeau', hp: 46, dmg: [4, 9], speed: 1.5, reach: 1.3, scale: 1, xp: 42, desc: TX.flambeauDesc };
+  const KEEPER_DEF = { name: TX.keeperName, sprite: 'p95_sant', hp: 200, dmg: [7, 13], speed: 1.3, reach: 1.7, scale: 1, xp: 300, church: 'sant', desc: TX.keeperDesc };
+  const FLAMBEAU_DEF = { name: TX.flambeau, sprite: 'p95_flambeau', hp: 46, dmg: [4, 9], speed: 1.5, reach: 1.3, scale: 1, xp: 42, church: 'flambeau', desc: TX.flambeauDesc };
   const ARMOR_DEFS = {
     a_p95_robe: { name: TX.robe, slot: 'body', ar: 1, noise: 0, value: 30, desc: TX.robeDesc },
     a_p95_cowl: { name: TX.cowl, slot: 'head', ar: 1, noise: 0, value: 26, desc: TX.cowlDesc },
@@ -604,7 +603,7 @@ const PILGRIM95 = (function () {
   const onChain = () => typeof G !== 'undefined' && G.map && G.mapId === MAP && G.map.id === MAP;
   const inHouse = () => typeof G !== 'undefined' && G.map && G.mapId === HOUSE && G.map.id === HOUSE;
   const special = (n) => { try { return typeof GEAR87 === 'object' && GEAR87.special && GEAR87.special(n); } catch (e) { return false; } };
-  const B = { DAY: 3.0, NIGHT: 1.5, DEAD: 0.6, GRACE: 3, FLAMBEAU_SHADE: 2.2, CENSER_SHADE: 2.0, CENSER_S: 45, SANT_SHADE: 2.8, FIRE_SHADE: 1.9, FIRE_BURN: 0.8, FIRE_HURT: 5, FIRE_S: 9, FIRE_EVERY: 5.5, FIRE_MAX: 4,
+  const B = { DAY: 3.0, NIGHT: 1.5, DEAD: 0.6, GRACE: 3, FLAMBEAU_SHADE: 2.2, CENSER_SHADE: 2.0, CENSER_S: 45, SANT_SHADE: 2.8,
     PATROL: 0.85, WHITE_NEAR: 1.6, QUIET: 2.6 };
   // the hour: by day two lights; by night the sourceless white; thinnest in the dead hour (Vol VII: "The dead hour is the hour
   // before dawn"). The dawn office is the hour after it (Book Three: the Pure Note is "sounded at the Altar every dawn").
@@ -613,31 +612,28 @@ const PILGRIM95 = (function () {
   const hour = () => { const t = tod01(); return (t >= DAWN - HOUR && t < DAWN) ? 'dead' : (t < DAWN || t >= 0.8) ? 'night' : 'day'; };
   const dawnOffice = () => { const t = tod01(); return t >= DAWN && t < DAWN + HOUR; };
   const rateOf = (h) => (h === 'dead' ? B.DEAD : h === 'night' ? B.NIGHT : B.DAY) * (special('shade') ? 0.5 : 1);
-  const fires = [];      // the Brother-Captain's glass-fire on the stone: { x, y, t, ent }
   const censers = [];    // censers left burning on the deck: { x, y, t, ent }
   const alive = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
-  let burnAcc = 0, fireAcc = 0, outT = 0, lastShade = true, fireCool = 0, turned = false, prev = null, lastHour = '', noteLevel = 0;
+  let burnAcc = 0, outT = 0, lastShade = true, turned = false, prev = null, lastHour = '', noteLevel = 0;
+  // (Phase 223) he kneels where his fire went out, until you leave; and by the lowest step whenever you come back
+  const kneels = () => G.ents.some((e) => e && e.m203fig === 'sant');
+  // (Phase 223) the Brother-Captain's fire is his life, and the shade it holds shrinks as it sinks
+  const santShade = (e) => { try { return CHURCH223.shade(e); } catch (err) { return B.SANT_SHADE; } };
   function shadeAt(x, y) {
     const d = G.map._p95, k = at(x | 0, y | 0); if (d && k >= 0 && d.shade[k]) return 'roof';
     for (const e of G.ents) {
       if (!e || e.hidden) continue;
       if (e._p95 === 'party') { if (Math.abs(e.x - x) < PARTY_SHADE && Math.abs(e.y - y) < PARTY_SHADE) return 'canopy'; }
       else if (e._p95 === 'sentry') { if (!e.dead && Math.hypot(e.x - x, e.y - y) < B.FLAMBEAU_SHADE) return 'fire'; }
-      else if (e._p95 === 'keeper') { if (!e.dead && Math.hypot(e.x - x, e.y - y) < B.SANT_SHADE) return 'fire'; }
+      else if (e._p95 === 'keeper') { if (!e.dead && Math.hypot(e.x - x, e.y - y) < santShade(e)) return 'fire'; }
     }
     for (const q of censers) if (Math.hypot(q.x - x, q.y - y) < B.CENSER_SHADE) return 'fire';
-    for (const q of fires) if (Math.hypot(q.x - x, q.y - y) < B.FIRE_SHADE) return 'fire';
+    if (typeof CHURCH223 !== 'undefined' && CHURCH223 && CHURCH223.shades(x, y)) return 'fire';   // where his stave has come down
     return '';
   }
   const drop = (list, i) => { const q = list[i]; const j = G.ents.indexOf(q.ent); if (j >= 0) G.ents.splice(j, 1); list.splice(i, 1); };
-  function clearFires() { while (fires.length) drop(fires, 0); while (censers.length) drop(censers, 0); }
-  function addFire(x, y) {
-    if (fires.length >= B.FIRE_MAX) drop(fires, 0);
-    const ent = { kind: 'deco', sprite: 'p92_glassfire', x, y, scale: 1.2, solid: false, radius: 0.05, transient: true, _decor: true, nopick: true };
-    G.ents.push(ent); fires.push({ x, y, t: B.FIRE_S, ent });
-  }
   function leaveCenser(x, y) {
-    const ent = { kind: 'deco', sprite: 'p95_censer', x, y, scale: 1, solid: false, radius: 0.1, transient: true, label: TX.censer };
+    const ent = { kind: 'deco', sprite: 'p95_censer', x, y, scale: 1, solid: false, radius: 0.1, transient: true, label: TX.censer, hidden: true };   // (Phase 223: it is in his lap, and drawn there: js/figs223.js)
     G.ents.push(ent); censers.push({ x, y, t: B.CENSER_S, ent });
   }
 
@@ -714,22 +710,18 @@ const PILGRIM95 = (function () {
     if (c.y > P.span2[0] + 1 && c.y < SHELF) once(7, TX.second, '', 10000);
     // censers left on the deck burn a while, and go out
     for (let i = censers.length - 1; i >= 0; i--) { const q = censers[i]; q.t -= dt; if (q.t <= 0) { const near = Math.hypot(q.x - c.x, q.y - c.y) < 6; drop(censers, i); if (near) say(TX.censerOut, 'warn', 5000); } }
-    // the Brother-Captain: glass-fire at where you stand; it burns, and the white stands off it
+    // the Brother-Captain (his fight: js/church223.js). Where his stave comes down it burns, and the white stands off it
     const onShelf = c.y >= SHELF - 2 && c.y < RIM;
     if (onShelf) once(10, TX.farEnd, '', 10000);
     if (kp && !kp.dead && kp.state === 'chase' && Math.hypot(kp.x - c.x, kp.y - c.y) < 12) {
       once(11, TX.keeperSees, 'bad', 9000);
-      fireCool -= dt;
-      if (fireCool <= 0) { fireCool = B.FIRE_EVERY; addFire(c.x, c.y); once(12, TX.castFire, 'bad', 8000); try { Audio_.sfx.swing(); } catch (e) { /* audio is optional */ } }
-    } else fireCool = Math.min(fireCool, 2);
-    for (let i = fires.length - 1; i >= 0; i--) { const q = fires[i]; q.t -= dt; q.ent.scale = 1.0 + 0.2 * Math.sin(clock * 9 + i); if (q.t <= 0) drop(fires, i); }
-    let inFire = false; for (const q of fires) if (Math.hypot(q.x - c.x, q.y - c.y) < B.FIRE_BURN) inFire = true;
-    if (inFire) { fireAcc += dt * B.FIRE_HURT * (typeof GEAR201 === 'object' && GEAR201.fireMul ? GEAR201.fireMul() : 1);   /* Phase 201: the keepers' fire-proof pieces */ if (fireAcc >= 1) { const n = Math.floor(fireAcc); fireAcc -= n; p.hp -= n; G.hurtT = 0.12; if (p.hp <= 0) { prev = null; die(TX.burn); return; } } } else fireAcc = 0;
+      try { if (CHURCH223.fires.some((q) => q.k === 1)) once(12, TX.castFire, 'bad', 8000); } catch (e) { /* no fire */ }
+    }
     // his fire out: the stave and the warrant, once; he kneels by the lowest step
     const kn = G.ents.find((e) => e && e._p95 === 'kneel');
-    if (kn) kn.hidden = !(kp && kp.dead);
+    if (kn) kn.hidden = !(kp && kp.dead) || kneels();
     if (kp && kp.dead && !fint('p95_kdrop', 1)) {
-      f().p95_kdrop = 1; while (fires.length) drop(fires, 0);
+      f().p95_kdrop = 1; try { CHURCH223.snuff(); } catch (e) { /* no fire */ }
       for (const [id, dx] of [['w_p95_stave', -0.5], ['v_p95_warrant', 0.5]]) { const it = ITEMS[id]; G.ents.push(hydrate({ kind: 'item', item: id, sprite: it.sprite || 'gear', x: kp.x + dx, y: kp.y, scale: 0.35, yOff: 0, solid: false })); }
       say(TX.keeperDown, 'good', 11000); sync();
     }
@@ -798,7 +790,7 @@ const PILGRIM95 = (function () {
       if (e._p95 === 'grip') e.label = open ? TX.cageGripOpen : TX.cageGrip;
       else if (e._p95 === 'winchL') e.label = (open || (kp && kp.dead)) ? TX.winchLOpen : TX.winchL;
       else if (e._p95 === 'gg') e.sprite = turned ? 'p94_glassgrown_turn' : 'p94_glassgrown';
-      else if (e._p95 === 'kneel') e.hidden = !(kp && kp.dead); }
+      else if (e._p95 === 'kneel') e.hidden = !(kp && kp.dead) || kneels(); }
   }
 
   // ================================================================ wiring
@@ -806,7 +798,7 @@ const PILGRIM95 = (function () {
     defs(); (typeof LATEART !== 'undefined' ? LATEART.later('pilgrim95', art) : art());
     if (typeof buildAllMaps === 'function') { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); try { join(maps); } catch (e) { warnOnce('build', e); } return maps; }; }
     if (typeof useDeco === 'function') { const _ud = useDeco; useDeco = function (e) { try { if (useOwn(e)) return undefined; } catch (err) { warnOnce('use', err); } return _ud.apply(this, arguments); }; }
-    if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function () { const r = _l.apply(this, arguments); try { fires.length = 0; censers.length = 0; prev = null; outT = 0; burnAcc = 0; fireAcc = 0; lastShade = true; turned = false; lastHour = ''; fireCool = 2; sync(); if (onChain() && fint('p95_robe', 1) === 1) once(21, TX.mouthPass, '', 7000); } catch (e) { warnOnce('load', e); } return r; }; }
+    if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function () { const r = _l.apply(this, arguments); try { censers.length = 0; prev = null; outT = 0; burnAcc = 0; lastShade = true; turned = false; lastHour = ''; sync(); if (onChain() && fint('p95_robe', 1) === 1) once(21, TX.mouthPass, '', 7000); } catch (e) { warnOnce('load', e); } return r; }; }
     if (typeof update === 'function') { const _u = update; update = function (dt) { const r = _u.apply(this, arguments); try { tick(Number(dt) || 0); } catch (e) { warnOnce('tick', e); } return r; }; }
     if (typeof drawHUD === 'function') { const _d = drawHUD; drawHUD = function () { const r = _d.apply(this, arguments); try { drawCard(); } catch (e) { warnOnce('hud', e); } return r; }; }
     if (typeof castSong === 'function') { const _cs = castSong; castSong = function () { const r = _cs.apply(this, arguments); try { sung(); } catch (e) { warnOnce('song', e); } return r; }; }
@@ -820,7 +812,7 @@ const PILGRIM95 = (function () {
   wire();
 
   return { TX, SAY, TEXTS, MAP, HOUSE, W, H, P, B, SENTRIES, GG, SLOPE, PARTIES, PARTY_SPEED, PARTY_SHADE, KEEPER_DEF, FLAMBEAU_DEF, ARMOR_DEFS, STAVE_DEF, hv, lvlAt, slopeH, plan, build, buildHouse, join, tick, useOwn, sync, sung, turn, drawCard,
-    partyAt, shadeAt, hour, dawnOffice, rateOf, addFire, leaveCenser, clearFires, lamps: () => LAMPS, fires: () => fires, censers: () => censers, clock: () => clock, setClock: (v) => { clock = v; }, turned: () => turned };
+    partyAt, shadeAt, hour, dawnOffice, rateOf, leaveCenser, lamps: () => LAMPS, censers: () => censers, clock: () => clock, setClock: (v) => { clock = v; }, turned: () => turned };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PILGRIM95;
 if (typeof window !== 'undefined') window.PILGRIM95 = PILGRIM95;

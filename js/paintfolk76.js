@@ -272,7 +272,10 @@ const PAINTFOLK = (() => {
       const sh = add(at(root, Rt, 'root', 'sh' + k), breath), el = add(sh, mv(Ru, sub(J0['elbow' + k], J0['sh' + k]))), hand = add(el, mv(Rf, sub(J0['hand' + k], J0['elbow' + k])));
       set('armU' + k, Ru, sh, J0['sh' + k]); set('armF' + k, Rf, el, J0['elbow' + k]);
       // (Phase 203) slide: the hand that far down the haft (the halberd moved along its own length, toward its head)
-      if (k === 'R' && cur.wp && ref.wp) { const sl = (cur.wp.slide || 0) * K, wd = cur.wp.d; set('weapon', fromTo(ref.wp.d, wd), sl ? add(hand, [wd[0] * sl, wd[1] * sl, wd[2] * sl]) : hand, J0.handR); }
+      if (k === 'R' && cur.wp && ref.wp) { const sl = (cur.wp.slide || 0) * K, wd = cur.wp.d; set('weapon', fromTo(ref.wp.d, wd), sl ? add(hand, [wd[0] * sl, wd[1] * sl, wd[2] * sl]) : hand, J0.handR);
+        // (Phase 223) what stands at the head of a stave (a flame: bone 'flame') goes with it, and is left out when it has sunk
+        // (P.low); and a thing let out to the length of its chain is drawn by whoever swings it, not here (P.gone)
+        if ((P.low || 0) < 0.5) T.flame = Object.assign({}, T.weapon); if ((P.gone || 0) >= 0.5) { delete T.weapon; delete T.flame; } }
       const Rth = turn('hip' + k, 'knee' + k), Rs = turn('knee' + k, 'ankle' + k);
       const hip = at(root, Rp, 'root', 'hip' + k), knee = add(hip, mv(Rth, sub(J0['knee' + k], J0['hip' + k])));
       set('thigh' + k, Rth, hip, J0['hip' + k]); set('shin' + k, Rs, knee, J0['knee' + k]);

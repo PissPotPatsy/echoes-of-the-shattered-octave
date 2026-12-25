@@ -592,6 +592,7 @@ function enemyUpdate(e, dt) {
     // (Phase 221) six of the Office's men fight in ways of their own (js/office221.js): what one is doing takes the place of the step below
     if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.step(e, dt, dist, canSee)) return;
     if (d.machine && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.step(e, dt, dist, canSee)) return;   // (Phase 222) so do the Steam Golem and the Aegis (js/machines222.js)
+    if (d.church && typeof CHURCH223 !== 'undefined' && CHURCH223 && CHURCH223.step(e, dt, dist, canSee)) return;   // (Phase 223) and the Church's three (js/church223.js)
     // hounds will not touch the glassed; Root Note wards them
     if (!d.office && (d.mimic || d.summon || d.horn || d.dirge || d.wilds)) enemyExtra(e, dt, dist, canSee);
     const glassFear = d.cacophony && !d.fearless && ((p.glassed && G.glassLock <= 0) || G.rootWard > 0);

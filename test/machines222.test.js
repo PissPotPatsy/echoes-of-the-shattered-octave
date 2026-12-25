@@ -132,10 +132,6 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       const r = await Q(() => { const o = {}; for (const [k, id, fig] of [['golem', 'golem', 'golem'], ['bosun', 'bosun', 'teller'], ['p92_lamplighter', 'p92_lamplighter', 'lamplighter'], ['p95_flambeau', 'p95_flambeau', 'flambeau'], ['p95_sant', 'p95_sant', 'sant']]) { const d = ENEMIES[k]; o[k] = { sprite: d && d.sprite === id, poses: ['', '_w1', '_w2', '_a1', '_a2'].filter((p) => { const s = Engine.sprites[id + p]; return s && s.h > 90 && s.data.some((v) => (v >>> 24) > 200); }).length, src: !!ASSETS.spr[id], fig: MOVES221.FIGS[fig] && MOVES221.FIGS[fig].sheet.sprite === id }; } return o; });
       for (const k in r) assert.deepEqual(r[k], { sprite: true, poses: 5, src: true, fig: true }, k);
     });
-    await step('the Church\'s three draw back and strike with what they hold (their own fights come next)', async () => {
-      const r = await Q(() => { const o = {}; for (const k of ['p95_flambeau', 'p92_lamplighter', 'p95_sant']) { const e = __put(k, 1.1); const seen = new Set(); for (let i = 0; i < 240; i++) { update(1 / 60); ANIM.T += 1 / 60; G.player.hp = 400; animCreature(e, 1 / 60); if (e._m203) seen.add(e._m203.mv); } o[k] = [...seen]; } return o; });
-      for (const k in r) assert.ok(r[k].includes('wind') && r[k].includes('strike'), k + ' ' + r[k]);
-    });
     await step('what it is doing, and the way it faces, go to a guest\'s page and come out the same', async () => {
       const r = await Q(() => { const o = []; for (const k of ['golem', 'aegis']) MACHINES222.LISTS[k].forEach((a, i) => { const e = __put(k, 3); e.m222 = { k: a, t: 0, dur: 1 }; const n = MACHINES222.code(e); const g = { kind: 'enemy', def: e.def }; MACHINES222.heard(g, n); if (n !== i + 1 || n > 31 || g._m222g.k !== a) o.push(k + a); }); return o; });
       assert.deepEqual(r, []);

@@ -282,6 +282,12 @@ Phase 222: five foes painted new. The paintings (`tools/art/foes221/src/`) were 
 |---|---|---|---|
 | `golem`, `bosun`, `p92_lamplighter`, `p95_flambeau`, `p95_sant` (and `_w1`, `_w2`, `_a1`, `_a2` of each) in js/assets.js; `img/bestiary20a/golem.png` | made with a picture-making tool by the owner's ruling of 25 Dec | outputs' licence unverified, as with the faces of Phase 124d | in use |
 
+Phase 223: the Nineteen painted. Two tries made on the owner's SpriteCook account (Nano Banana 3, 25 Dec 2026, 12 credits each), put together by `tools/art/foes221/nineteen-mix.py`; approved by him at 07:09. The flames on the ground are drawn by the code (`js/church223.js`).
+
+| Files | Source | Licence | Status |
+|---|---|---|---|
+| `p94_nineteen` (and `_w1`, `_w2`, `_a1`, `_a2`), `p95_sant_kneel` in js/assets.js | the Nineteen: SpriteCook; Aurel Sant kneeling: posed from his Phase 222 painting | outputs' licence unverified | in use |
+
 ## App icons (assets/icons/, desktop/build/)
 
 | Files | Source | Licence | Status |

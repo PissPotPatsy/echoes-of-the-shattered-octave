@@ -82,7 +82,7 @@ const NET19 = (function () {
   // the game's co-op version, checked at the door (net.hello / net.welcome): 2 since Phase 195, when sync19's snapshots
   // began to carry the creatures' look. A page of another version is turned away with "a different version" on both
   // sides; the frame byte stays as it was so that the two can still read that refusal.
-  const PROTO = 7;   // 7 since Phase 222: a machine's direction byte is the way it has turned, and 's222' puts a guest on the floor; 6 since Phase 221: those flags carry what each of the Office's six is doing; 5 since Phase 219: a foe's flags reach 32767 (a Proctor's press drawn, and at the neck); 3 since Phase 205: a foe's flags reach 1023 (stagger, hold, provoked; js/sync19.js); 4 since Phase 217: 8191 (a Proctor's blow)
+  const PROTO = 8;   // 8 since Phase 223: the Church's three send what they are doing in those flags too, and 's223' carries the fire on the ground; 7 since Phase 222: a machine's direction byte is the way it has turned, and 's222' puts a guest on the floor; 6 since Phase 221: those flags carry what each of the Office's six is doing; 5 since Phase 219: a foe's flags reach 32767 (a Proctor's press drawn, and at the neck); 3 since Phase 205: a foe's flags reach 1023 (stagger, hold, provoked; js/sync19.js); 4 since Phase 217: 8191 (a Proctor's blow)
   const LINK_CAP = 65536;                            // no frame larger than this is even parsed
   const TYPE_CAP = 32768;                            // the largest spec.max a team may ask for
   const TYPE_RE = /^[a-z][a-z0-9_.:-]{0,31}$/;

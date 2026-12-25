@@ -71,15 +71,15 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     out.note = S.noteOf(H.MAP) === 528 && S.noteOf('p85_galleries') === 174;
     out.wake = G.mapId === H.MAP && Math.hypot(Engine.cam.x - L[0].wx, Engine.cam.y - L[0].wy) < 0.3;
     p.p91piece = null;
-    // the keeper: glass-fire where you stand
+    // the keeper draws with fire (Phase 223, js/church223.js; its own tests are test/church223.test.js)
     const kp = G.ents.find((e) => e._p92 === 'keeper');
     Engine.cam.x = kp.x; Engine.cam.y = kp.y + 3; p.feet = m.groundAt(Engine.cam.x, Engine.cam.y); p.fallFrom = null; p.hp = p.hpMax;
-    kp.state = 'chase'; H.tick(0.01); kp.state = 'chase'; H.tick(0.01);
-    out.fire = H.patches().length >= 1 && said(/white-gold fire splashes/) && H.inBleach(Engine.cam.x, Engine.cam.y) > 0;
+    kp.state = 'chase'; kp.alertT = 99; kp.m223c = 0; for (let i = 0; i < 60 * 6 && CHURCH223.fires.length < 20; i++) { p.hp = p.hpMax; update(1 / 60); }
+    out.fire = CHURCH223.fires.length >= 20 && said(/drawing a ring round you/) && CHURCH223.fires.every((q) => m.smooth[(q.y | 0) * m.w + (q.x | 0)] === 1) && H.inBleach(Engine.cam.x, Engine.cam.y) === 0;
     // put down: his hood and his amber, once; the Souls week begins
-    killEnemy(kp); update(0.016); update(0.016);
+    killEnemy(kp); update(0.016); update(0.016); const lit = CHURCH223.fires.every((q) => q.t <= 0.4);
     const drops = G.ents.filter((e) => e.kind === 'item' && (e.item === 'a_p92_lamphood' || e.item === 'v_p92_amber'));
-    out.drops = drops.length === 2 && G.flags.p92_kdrop === 1 && H.patches().length === 0 && said(/Lamplighter goes down/) && (G.flags.p92k | 0) > 0;
+    out.drops = drops.length === 2 && G.flags.p92_kdrop === 1 && lit && said(/Lamplighter goes down/) && (G.flags.p92k | 0) > 0;
     update(0.016); out.dropsOnce = G.ents.filter((e) => e.kind === 'item' && e.item === 'a_p92_lamphood').length === 1;
     // the goods-cage: out of reach from below; knocked loose from the top, then it rides
     const cb = G.ents.find((e) => e._p92 === 'cageBottom'), ct = G.ents.find((e) => e._p92 === 'cageTop');
@@ -97,7 +97,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     out.gear = ['a_p92_lamphood', 'a_p92_chainboots', 'a_p92_shadecloak'].every((id) => ARMOR[id] && ITEMS[id] && GEARLOOK21.ARMOR[id] && ICONS.PIX[id]) && ITEMS.v_p92_amber.valuable && ARMOR.a_p92_shadecloak.slot === 'cape' && WEAPONS.p92_clothpole && GEARLOOK21.WEAPONS.p92_clothpole && GEAR87.SET_OF.p92_clothpole === 'umbral' && GEAR87.SET_OF.a_p92_lamphood === 'umbral';
     out.foes = ENEMIES.p92_lamplighter && ENEMIES.p92_bleachhound && Engine.sprites.p92_bleachhound && Engine.sprites.p92_lamplighter && m.entities.filter((e) => e.kind === 'enemy' && e.type === 'p92_bleachhound').length >= 4;
     // the people and the foes stand on walkways, never over the drop
-    out.standing = m.entities.filter((e) => e.kind === 'npc' || e.kind === 'enemy').every((e) => m.smooth[(e.y | 0) * m.w + (e.x | 0)] === 1);
+    out.off = m.entities.filter((e) => (e.kind === 'npc' || e.kind === 'enemy') && m.smooth[(e.y | 0) * m.w + (e.x | 0)] !== 1).map((e) => [e.id || e.type, e.x, e.y, !!e.dead, e.state]); out.standing = out.off.length === 0;
     // Book Two ch. 9: eleven cradles, the Kestrel in the fourth from the end, a Church packet and two freighters; the veiled
     // harbourmaster with her two pole-men, who takes your mirror and gives it back when you leave the chains; Brenna Corliss
     const ents = m.entities, cr = ents.filter((e) => e.sprite === 'p92_cradle').sort((a, b) => a.x - b.x), ks = ents.find((e) => e._p92 === 'kestrel');
@@ -127,7 +127,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   check(r.fell, 'off the chain-walk\'s side is the gulf, and the fall kills');
   check(r.piece && r.wake, 'your Piece waits at the last place you stood, and you wake by the dock lamp');
   check(r.note, 'a Piece in the Heights rings the Heights\' note, 528 Hz (the Reach\'s stays 174)');
-  check(r.fire, 'the Lamplighter splashes glass-fire where you stand, and the light comes in after it');
+  check(r.fire, 'the Lamplighter draws his ring of glass-fire round you on the hanging square, on the boards and never over the edge');
   check(r.drops && r.dropsOnce, 'put down, he leaves his hood and his amber glass, once, and the keeper\'s week begins');
   check(r.cageShut && r.cageDrop && r.cageUp, 'the goods-cage: out of reach from below, knocked loose from the top, then it rides both ways');
   check(r.people && r.shops, 'the Umbral folk: the harbour-master, the cobbler, the woman under the canvas, the chain-crewman; two of them sell');
@@ -135,7 +135,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   check(r.cradles, 'the Keel Docks: eleven iron cradles on chains, the Kestrel in the fourth from the end, a Church packet and two freighters (Book Two ch. 9)');
   check(r.veil && r.bag, 'the harbourmaster comes veiled with two pole-men, takes your mirror into the velvet bag and gives it back when you leave the chains');
   check(r.brenna, 'Brenna Corliss keeps her chandlery under the ROPE sign and sells black cloth by the bolt');
-  check(r.foes && r.standing, 'bleach-hounds and the Lamplighter are painted; everyone stands on a walkway');
+  check(r.foes && r.standing, 'bleach-hounds and the Lamplighter are painted; everyone stands on a walkway ' + JSON.stringify(r.off));
   // every new line has its French (tools/i18n/p91-souls.tsv, merged into locales/story/fr.json)
   const texts = await page.evaluate(() => HEIGHTS92.TEXTS);
   let fr = null; try { const { hash, norm } = require('../tools/i18n/lib'); const d = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'locales', 'story', 'fr.json'), 'utf8')); fr = texts.filter((t) => !/\{\d/.test(t) && d.s[hash(norm(t))] == null); } catch (e) { fr = ['(could not read fr.json: ' + e.message + ')']; }

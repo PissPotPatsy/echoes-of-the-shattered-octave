@@ -128,7 +128,7 @@ const OFFICE221 = (() => {
   const also = (e, fn) => { if (PS()) others.push([guestTurn() ? 'host' : 'guest', e, fn]); };
   function doOthers() { while (others.length) { const [who, e, fn] = others.shift(); let g = null, was = false; try { g = GUARD.state; was = g.inMelee; g.inMelee = true; } catch (err) { g = null; } try { PARTNER19.alsoOn(who, e, fn); } catch (err) { warnOnce('also', err); } finally { if (g) g.inMelee = was; } } }
   const heading = (e) => Math.atan2(Engine.cam.y - e.y, Engine.cam.x - e.x);
-  const walk = (e, a, k, dt) => moveWithSlide(e, Math.cos(a) * e.def.speed * k * dt, Math.sin(a) * e.def.speed * k * dt, e);
+  const walk = (e, a, k, dt) => moveWithSlide(e, Math.cos(a) * e.def.speed * (e.slowed ? 0.6 : 1) * k * dt, Math.sin(a) * e.def.speed * (e.slowed ? 0.6 : 1) * k * dt, e);
   // whoever he is after is moved by him (hauled in, shoved off), as far as walls let them
   function drag(a, s) {
     const c = Engine.cam, dx = Math.cos(a) * s, dy = Math.sin(a) * s;
@@ -419,16 +419,18 @@ const OFFICE221 = (() => {
     const s = clamp(9 / Math.max(0.6, Z.depth), 1.6, 9), b = Math.atan2(Z.y - my, Z.x - mx);   // the hook: a shank and three flukes
     ctx.save(); ctx.translate(Z.x, Z.y); ctx.rotate(b); for (const [col, k] of [['#15110d', 1], ['#6d6256', 0.5]]) { ctx.strokeStyle = col; ctx.lineWidth = Math.max(0.6, s * 0.34 * k); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(s, 0); for (const q of [-1, 0, 1]) { ctx.moveTo(s, 0); ctx.quadraticCurveTo(s * 1.25, q * s * 0.55, s * 0.55, q * s * 0.75); } ctx.stroke(); } ctx.restore();
   }
-  function drawRing(ctx, r) {
-    const R = ringR(r); if (R < 0.05) return; const fade = clamp((B.BELL.last - r.t) / 0.8, 0, 1), P = [], z = ground(r.x, r.y) + 0.01;
-    for (let i = 0; i <= 48; i++) { const a = i / 48 * Math.PI * 2, p = toView(r.x + Math.cos(a) * R, r.y + Math.sin(a) * R, z); let ok = !!p; if (ok) { try { if (p.x >= 0 && p.x < VW && p.y >= 0 && p.y < VIEW_H && Engine.depthAt(p.x, p.y) < p.depth - 0.45) ok = false; } catch (e) { /* no depth */ } } P.push(ok ? [p.x, p.y, p.depth] : null); }
-    for (const [col, w, al] of [['#d8d6de', 3.4, 0.2], ['#c9c7d2', 1, 0.7]]) {
+  // a ring on the ground: cols is [[colour, width, strength], ...]
+  function groundRing(ctx, x, y, R, fade, cols) {
+    const P = [], z = ground(x, y) + 0.01;
+    for (let i = 0; i <= 48; i++) { const a = i / 48 * Math.PI * 2, p = toView(x + Math.cos(a) * R, y + Math.sin(a) * R, z); let ok = !!p; if (ok) { try { if (p.x >= 0 && p.x < VW && p.y >= 0 && p.y < VIEW_H && Engine.depthAt(p.x, p.y) < p.depth - 0.45) ok = false; } catch (e) { /* no depth */ } } P.push(ok ? [p.x, p.y, p.depth] : null); }
+    for (const [col, w, al] of cols) {
       ctx.strokeStyle = col; ctx.globalAlpha = al * fade; ctx.lineWidth = w; ctx.beginPath(); let on = false;
       for (let i = 0; i < P.length; i++) { const q = P[i], p = i ? P[i - 1] : null; if (!q || (p && Math.abs(p[0] - q[0]) > 120)) { on = false; if (!q) continue; } if (on) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); on = true; }
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
   }
+  function drawRing(ctx, r) { const R = ringR(r); if (R >= 0.05) groundRing(ctx, r.x, r.y, R, clamp((B.BELL.last - r.t) / 0.8, 0, 1), [['#d8d6de', 3.4, 0.2], ['#c9c7d2', 1, 0.7]]); }
   const rulesOver = (ctx, x, y, w, u) => { ctx.strokeStyle = '#0c0907'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x, y + 0.6); ctx.lineTo(x + w * u, y - 0.6); ctx.stroke(); ctx.strokeStyle = '#7f86a8'; ctx.lineWidth = 0.7; ctx.stroke(); };
   function draw() {
     if (typeof Engine === 'undefined' || !Engine.ctx || !G.map || G.state === 'title') return;
@@ -466,8 +468,8 @@ const OFFICE221 = (() => {
       },
     });
   }
-  // (Phase 222) the parts of a foe's own fight, for the other foes that have one (js/machines222.js)
-  const kit = { blow, heading, walk, drag, shove, level, parries, guestTurn, isGuest, say, say2, both, tellG, also, unguarded, toView, ground, PS, SY, sfx, clamp };
+  // (Phase 222) the parts of a foe's own fight, for the other foes that have one (js/machines222.js, js/church223.js)
+  const kit = { blow, heading, walk, drag, shove, level, parries, guestTurn, isGuest, say, say2, both, tellG, also, unguarded, toView, ground, groundRing, postAt, PS, SY, sfx, clamp };
   const api = { kit, step, struck, swung, show, code, heard, hushed, refuses, nameOf, reset, S, G2, rings, B, TX, LISTS, DUR, lines };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return api;

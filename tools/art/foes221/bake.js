@@ -12,12 +12,13 @@ const HERE = __dirname, ROOT = path.join(HERE, '..', '..', '..'), FILE = path.jo
 const LIST = {
   golem: ['golem', 'golem', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['wind', 1], _a2: ['swing', 0.6] }],
   teller: ['bosun', 'teller', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['fourUp', 1], _a2: ['fourHit', 0.5] }],
-  flambeau: ['p95_flambeau', 'flambeau', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['wind', 1], _a2: ['strike', 0.55] }],
-  lamplighter: ['p92_lamplighter', 'lamplighter', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['wind', 1], _a2: ['strike', 0.55] }],
-  sant: ['p95_sant', 'sant', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['wind', 1], _a2: ['strike', 0.55] }],
+  flambeau: ['p95_flambeau', 'flambeau', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['lift', 1], _a2: ['short', 0.5] }],
+  lamplighter: ['p92_lamplighter', 'lamplighter', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['back', 1], _a2: ['sweep', 0.5] }],
+  sant: ['p95_sant', 'sant', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['raise', 1], _a2: ['bring', 0.55], _kneel: ['death', 1] }],
+  nineteen: ['p94_nineteen', 'nineteen', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['wind', 1], _a2: ['strike', 0.55] }],
 };
 // where each stands across its painting (a raised lamp or a hung censer puts a man off the middle of it)
-const CX = { golem: 53 / 104, teller: 42 / 78, flambeau: 43 / 75, lamplighter: 43 / 75, sant: 38 / 69 };
+const CX = { golem: 53 / 104, teller: 42 / 78, flambeau: 43 / 75, lamplighter: 43 / 75, sant: 38 / 69, nineteen: 42 / 84 };
 const squash = (buf) => { const t = path.join(require('os').tmpdir(), 'bake222.png'); fs.writeFileSync(t, buf); return 'data:image/png;base64,' + execFileSync('python3', ['-c', 'import sys,io;from PIL import Image;m=Image.open(sys.argv[1]).convert("RGBA");a=m.split()[3].point(lambda v:255 if v>100 else 0);q=m.convert("RGB").quantize(255,dither=0);p=q.getpalette()[:765];d=bytearray(q.tobytes());A=a.tobytes();d=bytes(255 if A[i]==0 else v for i,v in enumerate(d));o=Image.frombytes("P",m.size,d);o.putpalette(p+[0]*(768-len(p)));b=io.BytesIO();o.save(b,"PNG",transparency=255);sys.stdout.buffer.write(b.getvalue())', t]).toString('base64'); };
 function edit(fn) {
   const s = fs.readFileSync(FILE, 'utf8'), A = new Function(s + ';return ASSETS')(); fn(A);

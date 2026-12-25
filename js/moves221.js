@@ -106,7 +106,7 @@ const MOVES221 = (() => {
 
   // ---------------------------------------------------------------- a figure from its sheet
   const FIGS = {};
-  const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn', 'sink', 'press', 'hf', 'hl', 'rest'];
+  const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn', 'sink', 'press', 'hf', 'hl', 'rest', 'low', 'gone'];
   const ELBOW = [-0.45, 0.3, -0.84];
   function make(sh) {
     const J = sh.J, id = sh.key + '221', cx = sh.cx, ground = sh.h || 160;
@@ -123,7 +123,7 @@ const MOVES221 = (() => {
     const LEFT = (to, pole) => ({ to, pole: N3(pole || [0.8, -0.2, -0.5]), len: LL });
     // both hands on it: the left placed along the thing itself, `g` past the right (never turning the thing to suit the hand)
     const TWO = (M, d, slide, g, pole, poleR) => { const v = N3(d); return { wpn: HOLD(M, v, slide, poleR), armL: LEFT([M[0] + v[0] * g, M[1] + v[1] * g, M[2] + v[2] * g], pole || [0.45, 0.35, -0.82]) }; };
-    const rig = Object.assign({ w: sh.w, h: sh.h || 160, cx, hair: sh.hair || 10, J, parts: sh.parts, ghosts: sh.ghosts, over: sh.over, round: 1, mend: 1.2, isle: 420, pose: id, gen: { stride: B.stride }, touch: (m) => { if (sh.hem) mendHem(m, sh); dropScraps(m); freshLegs(m); if (sh.barrel) barrel(m, sh.barrel); else shape(m, sh); if (sh.lathe) barrel(m, { [sh.lathe[0]]: 1 }, sh.lathe[1], sh.lathe[2]); for (const g of sh.grips || []) fillGrip(m, g); if (sh.touch) sh.touch(m); } }, sh.rig || {});
+    const rig = Object.assign({ w: sh.w, h: sh.h || 160, cx, hair: sh.hair || 10, J, parts: sh.parts, ghosts: sh.ghosts, over: sh.over, round: 1, mend: 1.2, isle: 420, pose: id, gen: { stride: B.stride }, touch: (m) => { if (sh.hem) mendHem(m, sh); dropScraps(m); freshLegs(m); if (sh.barrel) barrel(m, sh.barrel); else shape(m, sh); for (const L of sh.lathe ? (Array.isArray(sh.lathe[0]) ? sh.lathe : [sh.lathe]) : []) barrel(m, { [L[0]]: 1 }, L[1], L[2]); for (const g of sh.grips || []) fillGrip(m, g); if (sh.touch) sh.touch(m); } }, sh.rig || {});
     if (typeof PIXELFOLK !== 'undefined' && PIXELFOLK.BODIES) PIXELFOLK.BODIES[id] = { body: B, front: 0, weapon() { return HOLD(R0, D0, 0, PR); },
       idleArms(P) { P.armR = { to: R0, pole: PR, len: LR }; P.armL = { to: L0, pole: PL, len: LL }; P.headYaw = 0; P.sway = 0; P.shrug = 0; P.breath = 0; } };
     const F = { sheet: sh, B, rig, R0, L0, D0, PR, PL, LR, LL, HOLD, LEFT, TWO, id };
@@ -176,6 +176,9 @@ const MOVES221 = (() => {
       stagger: { n: 8, loop: true, keys: [[0, G0({ lean: -0.12, sway: -4, headPitch: 0.35, headYaw: 0.25, twC: 0.2 })], [0.5, G0({ lean: 0.08, sway: 4, headPitch: 0.45, headYaw: -0.25, twC: -0.15 })], [1, G0({ lean: -0.12, sway: -4, headPitch: 0.35, headYaw: 0.25, twC: 0.2 })]] },
       death: { n: 10, keys: [[0, G0({ headPitch: -0.1 })], [0.3, S(Object.assign({}, KN, { sink: 24, headPitch: 0.25 }))], [0.6, S(KN)], [1, S(Object.assign({}, KN, { lean: 0.34, sway: -5, headPitch: 0.75, sink: 50 }))]] },
     }, sh.moves(F));
+    // (Phase 223) every move again in another state of him (sh.states: a letter's worth of name, and what it changes in each pose):
+    // sh.state(e) says which he is in. Painted only when he is
+    for (const sfx in sh.states || {}) for (const k of Object.keys(F.MOVES)) if (!k.endsWith(sfx)) F.MOVES[k + sfx] = Object.assign({}, F.MOVES[k], { keys: F.MOVES[k].keys.map(([u, q]) => [u, Object.assign({}, q, sh.states[sfx])]) });
     F.poseFn = (q) => (animate, phase, opt) => {
       const walk = q.base === 'walk', P = animate(walk ? 'walk' : 'idle', walk ? ((q.bph % 1) + 1) % 1 : 0, opt);
       P.breath = 0; P.shrug = 0; P.blink = false;
@@ -209,17 +212,18 @@ const MOVES221 = (() => {
     if ((e._hurt || 0) > (M.hurt0 || 0) + 0.05) { const c = Engine.cam, rel = Math.atan2(c.y - e.y, c.x - e.x) - (Number.isFinite(e.facing) ? e.facing : 0), s = Math.sin(rel); M.flinch = Math.abs(s) < 0.45 ? 'flinchBack' : s > 0 ? 'flinchR' : 'flinchL'; M.flinchT = 0.32; }
     M.hurt0 = e._hurt || 0; if (M.flinchT > 0) M.flinchT -= dt;
     if (F.sheet.faces && Number.isFinite(e.m222f) && !e.dead) e.facing = e.m222f;   // (Phase 222) a machine is seen the way it has turned (js/machines222.js), not toward whoever it is after
-    const O = (typeof OFFICE221 !== 'undefined' && OFFICE221 ? OFFICE221.show(e) : null) || (typeof MACHINES222 !== 'undefined' && MACHINES222 ? MACHINES222.show(e) : null) || plain(F, e, M);   // { mv, u }: the act he is in, and how far through it
-    let mv, prog = null;
+    const O = (typeof OFFICE221 !== 'undefined' && OFFICE221 ? OFFICE221.show(e) : null) || (typeof MACHINES222 !== 'undefined' && MACHINES222 ? MACHINES222.show(e) : null) || (typeof CHURCH223 !== 'undefined' && CHURCH223 ? CHURCH223.show(e) : null) || plain(F, e, M);   // { mv, u }: the act he is in, and how far through it
+    let mv, prog = null, base = null;
     if (O && MV[O.mv]) { mv = O.mv; prog = MV[mv].loop ? null : clamp(O.u, 0, 1); }
     else if (e.stun > 0) mv = 'stagger';
     else if (M.flinchT > 0) { mv = M.flinch; prog = 1 - M.flinchT / 0.32; }
     else if ((e._spd || 0) > 0.25) { mv = O && O.walk && MV[O.walk] ? O.walk : 'walk'; M.ph = (M.ph || 0) + (O && O.back ? -1 : 1) * (e._spd || 0) * dt / 1.15; prog = ((M.ph % 1) + 1) % 1; }
-    else if (e.state === 'chase') mv = M.mv === 'alert' && M.t < 0.4 ? 'alert' : M.mv === 'idle' ? 'alert' : O && O.stand && MV[O.stand] ? O.stand : 'ready';
+    else if (e.state === 'chase') mv = (M.mv0 || M.mv) === 'alert' && M.t < 0.4 ? 'alert' : (M.mv0 || M.mv) === 'idle' ? 'alert' : O && O.stand && MV[O.stand] ? O.stand : 'ready';
     else mv = 'idle';
+    if (F.sheet.state) { const sfx = F.sheet.state(e); if (sfx && MV[mv + sfx]) { base = mv; mv += sfx; } M.mv0 = base || mv; }
     if (mv !== M.mv) { M.mv = mv; M.t = 0; }
     const m = MV[mv]; if (!m) return null;
-    if (prog == null) { const period = m.period || (mv === 'stagger' ? 1.1 : mv === 'ready' ? 1.8 : mv === 'alert' ? 0.4 : 1); prog = m.loop ? (M.t / period) % 1 : clamp(M.t / period, 0, 1); if (E.reduced() && m.loop && !/walk/i.test(mv) && !O) prog = 0; }
+    if (prog == null) { const b = base || mv, period = m.period || (b === 'stagger' ? 1.1 : b === 'ready' ? 1.8 : b === 'alert' ? 0.4 : 1); prog = m.loop ? (M.t / period) % 1 : clamp(M.t / period, 0, 1); if (E.reduced() && m.loop && !/walk/i.test(mv) && !O) prog = 0; }
     return { mv, i: m.loop ? Math.floor(prog * m.n) % m.n : Math.round(prog * (m.n - 1)) };
   }
 

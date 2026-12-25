@@ -69,7 +69,15 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: the machines, and five new paintings
+## New: the Church's men, and fire on the ground
+
+A Flambeau of the Chain never flinches and never stops, and if you run, he runs. He lets out chain and the censer goes round him: get inside the swing, where the chain is too long to touch you, and out again when he winds it round his fist. The Lamplighter draws a ring of fire round you with the lit end of his stave. Cross the line before he closes it. And Brother-Captain Aurel Sant fights as if it were a service: the stave high, the stave low, both hands open, and then he bows. His fire is his life. As you wear him down it sinks, and the shade that keeps the white off you both shrinks with it.
+
+The Nineteen, down in the Winch-Deep, have a painting of their own at last.
+
+<img src="screenshots/p223-the-church.gif" alt="Four scenes: a Flambeau swinging his censer round on its chain on the Pilgrim Chain, the Lamplighter drawing a ring of fire round the player on the hanging square, Aurel Sant with both hands open and a ring of light falling round him, and the Nineteen in blue-white light" width="100%">
+
+## Also new: the machines, and five new paintings
 
 The Steam Golem never hurries. It turns slowly, and its one huge swing throws you across the room; stand close before it and it picks you up. Walk round it: two good blows at the knee, where the steam-line crosses the joint, and it sits down in a cloud of steam for good. The Aegis Sentinel stands up in three motions, steps, and the arm is already across. When the plates of its chest lift, get behind it, or the chord puts you on the floor. Keep off the risers. And Hymn 9 still brings it to its knee.
 
@@ -77,7 +85,7 @@ The Golem, Bosun Teller, the Flambeau of the Chain, the Lamplighter and Aurel Sa
 
 <img src="screenshots/p222-the-machines.gif" alt="Four fights: a Steam Golem's swing throwing the player, the Golem sitting down in steam after two blows at its knee, the Aegis Sentinel opening its chest and putting the player on the floor, and the Hushwarden's bell coming down" width="100%">
 
-## Also new: the Office's men, each with his own fight
+## The Office's men, each with his own fight
 
 No two of them fight alike any more. The Cutter-Man whirls his hook, throws it, and hauls you in hand over hand: cut the line, or put a post between you. Bosun Teller fights to a count, and the fourth is the one that hurts. The Outrider keeps his distance, kneels to aim, and then needs three seconds to load. The Hushwarden brings his felted bell down: it hurts whoever stands under it, and nobody can sing inside the grey ring it leaves. Captain Brennick turns every blow and answers it, until he loses patience. And Pressman Mallow writes you up: a line through your compass, then a Song, then your own name. Every one of them can be read, and beaten. Both players see it all in co-op.
 

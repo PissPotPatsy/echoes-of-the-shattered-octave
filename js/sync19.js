@@ -482,6 +482,7 @@ const SYNC19 = (function () {
     // (Phase 221) one of the Office's six: what he is doing, 0 to 31, in the five bits a Proctor alone used (1024 to 16384)
     try { if (e.def && e.def.office && typeof OFFICE221 !== 'undefined') return (b & ~256) | (OFFICE221.code(e) << 10); } catch (err) { /* none */ }
     try { if (e.def && e.def.machine && typeof MACHINES222 !== 'undefined' && MACHINES222) return (b & ~256) | (MACHINES222.code(e) << 10); } catch (err) { /* none */ }   // (Phase 222)
+    try { if (e.def && e.def.church && typeof CHURCH223 !== 'undefined' && CHURCH223) return (b & ~256) | (CHURCH223.code(e) << 10); } catch (err) { /* none */ }   // (Phase 223)
     try { if (e.sprite === 'proctor' && typeof PRESS219 === 'object' && PRESS219) { if (PRESS219.holding(e)) b |= 256; if (e.p219d) b |= 16384; } } catch (err) { /* none */ }
     return b;
   }
@@ -496,7 +497,7 @@ const SYNC19 = (function () {
     const stc = e.state in STATE_CODE ? STATE_CODE[e.state] : 4;
     // (a crow or rat: the way it last went, 1-255, 0 for not yet; the guest faces it that way from its own camera)
     const cs = isCritter(e) ? (e._sl || e._c13) : null;
-    const dir = cs ? (isNum(cs.hd) ? (dirByte(cs.hd) || 1) : 0) : e.def && e.def.machine && isNum(e.m222f) ? (dirByte(e.m222f) || 1) : isNum(e.dir) ? dirByte(e.dir) : 0;   // (Phase 222: a machine's is the way it has turned, 1 to 255, 0 for not said)
+    const dir = cs ? (isNum(cs.hd) ? (dirByte(cs.hd) || 1) : 0) : e.def && (e.def.machine || e.def.church) && isNum(e.m222f) ? (dirByte(e.m222f) || 1) : isNum(e.dir) ? dirByte(e.dir) : 0;   // (Phase 222: a machine's is the way it has turned, 1 to 255, 0 for not said; Phase 223: so is the Lamplighter's, and a Flambeau's is where his censer is in its round)
     const t = [sid, Math.round(e.x * 32), Math.round(e.y * 32), bits, hp, stc, dir];
     if (sid >= 100000) {   // something added since the map was built: say what it is (the guest checks it against its catalogue)
       const d = descOf(e); if (!d) return null;
@@ -1023,6 +1024,7 @@ const SYNC19 = (function () {
       if (e.sprite === 'proctor') e.p219d = !!(t[3] & 16384);   // (Phase 219) the press is in his hand
       if (e.def && e.def.office && typeof OFFICE221 !== 'undefined') OFFICE221.heard(e, (t[3] >> 10) & 31);   // (Phase 221)
       if (e.def && e.def.machine && typeof MACHINES222 !== 'undefined' && MACHINES222) { MACHINES222.heard(e, (t[3] >> 10) & 31); e.m222f = t[6] ? byteDir(t[6]) : null; }   // (Phase 222)
+      if (e.def && e.def.church && typeof CHURCH223 !== 'undefined' && CHURCH223) { CHURCH223.heard(e, (t[3] >> 10) & 31); e.m222f = t[6] ? byteDir(t[6]) : null; }   // (Phase 223)
       if ((pb & 16) && !(was & 16)) e._atk = 0.42;
       if ((pb & 64) && !(was & 64)) e._hurt = 0.3;
       e._p19wind = !!(pb & 32); e._p19pb = pb;
