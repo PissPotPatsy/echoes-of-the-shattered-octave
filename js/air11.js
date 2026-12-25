@@ -476,7 +476,7 @@ const AIR11 = (() => {
     return c;
   }
   // living things that breathe out visible air: people and beasts, never constructs, ghosts or swarms
-  const NO_BREATH = new Set(['golem', 'aegis', 'horn', 'warden', 'requiem', 'legionnaire_x', 'quiet', 'dirge', 'drowned', 'mourner', 'mites', 'hushmoth', 'weaverling', 'weaver', 'broodmother', 'fretcrawler', 'miredrone', 'kestrel', 'crow_stand', 'rat_idle', 'bore', 'coil', 'gear']);
+  const NO_BREATH = new Set(['golem', 'aegis', 'aegis_cloak', 'horn', 'warden', 'requiem', 'legionnaire_x', 'quiet', 'dirge', 'drowned', 'mourner', 'mites', 'hushmoth', 'weaverling', 'weaver', 'broodmother', 'fretcrawler', 'miredrone', 'kestrel', 'crow_stand', 'rat_idle', 'bore', 'coil', 'gear']);
   function breathes(e) {
     if (!e || e.hidden || e.dead || e.corpse) return false;
     if (e.kind !== 'npc' && e.kind !== 'enemy') return false;
