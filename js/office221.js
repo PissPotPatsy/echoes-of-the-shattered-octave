@@ -125,7 +125,8 @@ const OFFICE221 = (() => {
   function drag(a, s) {
     const c = Engine.cam, dx = Math.cos(a) * s, dy = Math.sin(a) * s;
     if (!guestTurn()) { playerMove(c, dx, dy); return; }
-    const ps = PS(), free = (x, y) => !solidAt(x, y) && !solidAt(x + 0.2, y) && !solidAt(x - 0.2, y) && !solidAt(x, y + 0.2) && !solidAt(x, y - 0.2);
+    // (not solidAt: to it the partner, and the camera standing in for it, are themselves in the way)
+    const ps = PS(), m = G.map, r = 0.24, h0 = ground(ps.x, ps.y), free = (x, y) => !m.isBlocked((x - r) | 0, (y - r) | 0) && !m.isBlocked((x + r) | 0, (y - r) | 0) && !m.isBlocked((x - r) | 0, (y + r) | 0) && !m.isBlocked((x + r) | 0, (y + r) | 0) && ground(x, y) - h0 <= STEP_UP && !postAt(x, y, null);
     let x = ps.x, y = ps.y; if (free(x + dx, y)) x += dx; if (free(x, y + dy)) y += dy;
     if (x === ps.x && y === ps.y) return; ps.x = c.x = x; ps.y = c.y = y; try { SY().placeGuest(x, y); } catch (e) { /* none */ }
   }
@@ -163,6 +164,7 @@ const OFFICE221 = (() => {
     },
     drawIn(e, o, dt) { const k = clamp(1 - dt / Math.max(dt, o.dur - o.t + dt), 0, 1); o.x = e.x + (o.x - e.x) * k; o.y = e.y + (o.y - e.y) * k; if (o.t >= o.dur) { letGo(e); rest(e, 0.2); } },
     haul(e, o, dt, dist) {
+      if ((o.who === 'guest') !== guestTurn()) { letGo(e); act(e, 'lost'); return; }   // the one he had is gone (dropped out, or put down by someone else)
       e.p19t = o.who; e.p19r = 1;                               // he keeps hold of the one he has (js/partner19.js)
       const c = Engine.cam, H = B.HOOK;
       if (!los(e.x, e.y, c.x, c.y) || postBetween(e, c)) { S.st.snags++; say(TX.snag, 'good', 2200); letGo(e); act(e, 'lost'); return; }

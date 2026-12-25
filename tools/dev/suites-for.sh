@@ -22,7 +22,7 @@ for f in $FILES; do
       [ -f "$f" ] || continue
       base="$(basename "$f")"
       # its globals: window.X = / const X = (function / var X =
-      globs="$(grep -oE '^(window\.|const |var |let )?[A-Z][A-Z0-9_]{3,} ?= ' "$f" | sed -E 's/^(window\.|const |var |let )//; s/ ?= $//' | sort -u | head -8)"
+      globs="$(grep -oE '^(window\.|const |var |let )?[A-Z][A-Z0-9_]{3,} ?= ' "$f" | sed -E 's/^(window\.|const |var |let )//; s/ ?= $//' | sort -u | head -8 || true)"
       pat="${base%.js}\\b"; for g in $globs; do pat="$pat|\\b$g\\b"; done
       for t in $(grep -lE "$pat" test/*.test.js 2>/dev/null); do n="${t#test/}"; add "${n%.test.js}"; done
       # map ids it names in ROOMS-style tables or loadMap calls
