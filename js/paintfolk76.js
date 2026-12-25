@@ -235,7 +235,8 @@ const PAINTFOLK = (() => {
     const v3 = (p) => [(p[0] - rig.cx) * K, 0, (sp.h - p[1]) * K], J0 = {};
     for (const k in rig.J) J0[k] = v3(rig.J[k]);
     const belt = rig.belt ? { at: v3(rig.belt.at), from: v3(rig.belt.from), depth: rig.belt.depth * K, turn: rig.belt.turn, tines: rig.belt.tines || null } : null;
-    return { id, rig, poseId: rig.pose || id, spH: sp.h, hs0: sp.hs || 1, dy0: sp.dy || 0, data, W, W0, H, owner, thick, parts: parts.filter((P) => !P.empty), J0, belt, emit, hairRow: (rig.hair || 0) * K };
+    const faces = rig.faces ? rig.faces.map(([b, ns, a, from]) => [b, ns, a && [(a[0] - rig.cx) * K, a[2] * K, (sp.h - a[1]) * K], from && v3(from)]) : null;
+    return { id, rig, poseId: rig.pose || id, spH: sp.h, hs0: sp.hs || 1, dy0: sp.dy || 0, data, W, W0, H, owner, thick, parts: parts.filter((P) => !P.empty), J0, belt, faces, emit, hairRow: (rig.hair || 0) * K };
   }
 
   // ---------------------------------------------------------------- 3. pose and draw
@@ -279,13 +280,17 @@ const PAINTFOLK = (() => {
       // (Phase 224) a rig may have more than one hand to an arm (rig.hands: [bone, side, number, upright, short]): the pose's `sign` says
       // which is shown, and only that one is drawn. `upright`: it keeps the chest's way up, whatever the forearm does (a hand that
       // signs), set that share of the forearm short of the painted hand, at the wrist
-      if (rig.hands) for (const [b, side, n, upright, short] of rig.hands) if (side === k && Math.round(P.sign || 0) === n) { if (upright) { const f = 1 - (short || 0), v = sub(hand, el); set(b, Rt, add(el, [v[0] * f, v[1] * f, v[2] * f]), J0['hand' + k]); } else set(b, Rf, el, J0['elbow' + k]); }
+      if (rig.hands) for (const [b, side, n, upright, short] of rig.hands) if (side === k && Math.round((P['sign' + k] == null ? P.sign : P['sign' + k]) || 0) === n) { if (upright) { const f = 1 - (short || 0), v = sub(hand, el); set(b, Rt, add(el, [v[0] * f, v[1] * f, v[2] * f]), J0['hand' + k]); } else set(b, Rf, el, J0['elbow' + k]); }
       const Rth = turn('hip' + k, 'knee' + k), Rs = turn('knee' + k, 'ankle' + k);
       const hip = at(root, Rp, 'root', 'hip' + k), knee = add(hip, mv(Rth, sub(J0['knee' + k], J0['hip' + k])));
       set('thigh' + k, Rth, hip, J0['hip' + k]); set('shin' + k, Rs, knee, J0['knee' + k]);
       const a0 = J0['ankle' + k], heel = add(knee, mv(Rs, sub([a0[0], 0, 0], J0['knee' + k]))), toe = add(knee, mv(Rs, sub([a0[0], 7 * K, 0], J0['knee' + k])));
       low.push(heel[2], toe[2]);
     }
+    // (Phase 225) a rig may have more than one face (rig.faces: [bone, numbers, at, from]): the pose's `face` says which is shown, and
+    // it goes with the head. With `at` [x, y, how far before him]: what comes out there (a breath), its painted point `from` set
+    // at that point of the head and standing plumb. A part with `o.eye` (smoke) is always seen from its painted side. (And `signR`, `signL`: a hand each, where the two differ.)
+    if (M.faces) for (const [b, ns, a, from] of M.faces) if (ns.includes(Math.round(P.face || 0))) { const h = T.head; T[b] = a ? { R: I3, c: add(h.c, mv(h.R, sub(a, h.j0))), j0: from } : Object.assign({}, h); }
     // (Phase 217) a thing hung at the belt (the Proctor's hand-press): on the hips, a little before the robe, until the
     // pose takes it in the left hand (P.press, 0 the belt, 1 the hand)
     if (M.belt) {
@@ -332,7 +337,7 @@ const PAINTFOLK = (() => {
     let bx0 = SW, bx1 = -1, by0 = SHH;
     for (const P of M.parts) {
       const t = T[P.bone]; if (!t) continue;
-      const R = t.R, cap = P.cap, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1] - (P.o.y || 0) * K, j0z = t.j0[2], c = t.c;   // (Phase 221) o.y: a part painted flat with the rest that lies so far before him (or, below nought, behind: the press on Mallow's back)
+      const R = P.o.eye ? rz(-yaw) : t.R, cap = P.cap, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1] - (P.o.y || 0) * K, j0z = t.j0[2], c = t.c;   // (Phase 221) o.y: a part painted flat with the rest that lies so far before him (or, below nought, behind: the press on Mallow's back)
       // rest-space ray for picture pixel (u, v): origin = base + u * a + v * b, direction D (R transposed times the view)
       const Dx = R[0] * ed[0] + R[3] * ed[1], Dy = R[1] * ed[0] + R[4] * ed[1], Dz = R[2] * ed[0] + R[5] * ed[1];
       const ax = R[0] * erx + R[3] * ery, ay = R[1] * erx + R[4] * ery, az = R[2] * erx + R[5] * ery, bxx = R[6], bxy = R[7], bxz = R[8];
