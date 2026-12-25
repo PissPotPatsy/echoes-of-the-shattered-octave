@@ -194,7 +194,7 @@ const HELPERS = () => {
       // the Steam Golem, outdoors in front of the far country
       S.stage('oakhaven', 23.5, 20.5, -1.57, 0.5); const gol = S.mk('golem', 23.5, 17.0);
       const ga = S.frame([gol], [], 5), gb = S.frame([gol], ['heatHaze'], 5); o.golem = S.diff(ga, gb).length;
-      const sol = S.diff(ga, gb).filter(i => ga.mbuf[i] === 6).length; o.golemBody = sol;
+      const sol = S.diff(ga, gb).filter(i => ga.mbuf[i] === 6 && ga.dbuf[i] <= gol._screen.z + 0.02).length; o.golemBody = sol;   // (Phase 222: twice a man's height, its haze reaches things standing far behind it, which may shimmer)
       // a hound is no source
       const h = S.mk('hound', 23.5, 17.0), ha = S.frame([h], [], 5), hb = S.frame([h], ['heatHaze'], 5); o.hound = S.diff(ha, hb).length;
       return o;

@@ -73,7 +73,7 @@ Line numbers are those of the files in `story/`. Book One is the full manuscript
 - **Met:** the roads, with the search party.
 - **The books:** Ours: a felted bell on a staff, already in the game.
 - **Look:** As painted.
-- **Moves:** Lifts the bell with both hands, holds it, and brings it down on the ground, not on you.
+- **Moves:** Lifts the bell with both hands, holds it, and brings it down on the ground, not on you. *(Changed by the owner, 25 Dec 04:24: it hurts whoever stands under it. Phase 222.)*
 - **How it fights:** Where the bell lands, a grey ring of silence spreads three paces across the ground. Caught in it, you cannot sing, and you cannot hear the others draw back.
 - **How you beat it:** Step out of the ring, or strike him while the bell is up: it is heavy, and he drops it behind him.
 - **Invented [PROPOSED]:** all of it.

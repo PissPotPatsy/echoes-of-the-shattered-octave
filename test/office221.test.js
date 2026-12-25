@@ -108,6 +108,11 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
     });
 
     // ---- the Hushwarden
+    await step('the owner, 25 Dec: the Hushwarden hurts you: stand where the bell comes down and it lands on you; step back out from under it and it does not; parried, it does nothing', async () => {
+      const r = await Q(() => { const o = {}; const go = (fn) => { __put('hushwarden', 1.3); __until(() => __k() === 'fall', 5); if (fn) fn(); const h = G.player.hp; __until(() => OFFICE221.rings.length > 0, 2); __run(0.1); return h - G.player.hp; };
+        o.under = go(); o.said = __said.slice(); o.back = go(() => { Engine.cam.y += 1.2; }); o.aside = go(() => { Engine.cam.x += 1.2; }); o.parry = go(() => { __run(0.12); triggerBlock(); }); return o; });
+      assert.ok(r.under >= 4 && r.under <= 11, 'under it: ' + JSON.stringify(r)); assert.ok(said(r, /comes down on you/), JSON.stringify(r.said)); assert.equal(r.back, 0); assert.equal(r.aside, 0); assert.ok(r.parry <= 0, 'parried: ' + r.parry);
+    });
     await step('the Hushwarden\'s bell comes down on the ground: inside the grey ring you cannot sing, a step out of it you can', async () => {
       const r = await Q(() => { const o = {}; const p = G.player; const e = __put('hushwarden', 1.8); if (!p.songs.includes('tending')) p.songs.push('tending'); p.voice = p.voiceMax = 60; o.lift = __until(() => __k() === 'lift'); o.fall = __until(() => OFFICE221.rings.length > 0, 3); Engine.cam.y = 20.5; __run(0.6);
         o.in = OFFICE221.hushed(Engine.cam.x, Engine.cam.y); __e.x = 40; castSong('tending'); o.v1 = p.voice; Engine.cam.y = 24.5; __run(0.5); o.out = OFFICE221.hushed(Engine.cam.x, Engine.cam.y); G.song.t = 0; castSong('tending'); o.v2 = p.voice; __run(5); o.left = OFFICE221.rings.length; o.said = __said.slice(); return o; });

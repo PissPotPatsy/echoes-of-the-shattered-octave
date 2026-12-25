@@ -511,6 +511,7 @@ const PARTNER19 = (function () {
     if (typeof behindMult === 'function') dmg *= behindMult(e, w, S.x, S.y, p);   // (Phase 200) the blow from behind is the partner's too
     if (d.coda && typeof codaShield === 'function') dmg = withRng(() => codaShield(e, dmg));
     e.hp -= dmg; e.flash = true; setTimeout(() => { e.flash = false; }, 90);
+    if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, S.x, S.y, true)) e.hp = Math.min(e.hp, 0);   // (Phase 222) at its knee
     threat(e, 1, dmg);
     try { Audio_.sfx.hit(e, w); Audio_.sfx.enemy(d, 'hurt'); } catch (x) { /* sound only */ }   // (Phase 207) what was struck, and with what
     if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; e.p19t = 'guest'; e.p19r = B.AGGRO_RETHINK; }
@@ -1386,6 +1387,13 @@ const PARTNER19 = (function () {
     stats: S.stats, wireNet: net.wire,
     // (Phase 219) the partner put down by something that is not a blow (js/press219.js: the eight seconds)
     fell(src) { if (S.active && S.pp && !S.down) { S.pp.hp = 0; partnerDown(src); } },
+    // (Phase 222) something of a foe's that falls on both travellers at once (a bell, a chord, a grapple's sweep), done to the
+    // one it was not aimed at: fn runs as the foe's own blow on them would. e: whose it is
+    alsoOn(who, e, fn) {
+      if (!S.active || S.paused || !S.pp || S.map !== G.mapId || (who === 'guest' ? S.down : S.hostDown)) return;
+      const was = CTX.cur; CTX.cur = e || null;
+      try { if (who === 'guest') { asPartner(fn); if (S.pp.hp <= 0 && !S.down) partnerDown(e && e.def ? e.def.name : ''); } else fn(); } finally { CTX.cur = was; }
+    },
   };
   Object.defineProperties(api, { S: { get: () => S, enumerable: false }, earned: { get: () => S.earned, enumerable: true } });
   return api;

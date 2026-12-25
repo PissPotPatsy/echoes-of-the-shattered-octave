@@ -305,11 +305,15 @@ const PAINTFOLK = (() => {
   function backColour(M, P, ix, iy) {
     const W = M.W, data = M.data, own = M.owner, mode = P.o.back;
     if (mode === 'hair' && M.hairRow) { let y = Math.round(P.box[2] + 2 + (iy - P.box[2]) * (M.hairRow - 4) / max(1, P.box[3] - P.box[2])); for (let n = 0; n < 6 && own[y * W + ix] !== P.id && y > P.box[2]; n++) y--; if (own[y * W + ix] === P.id) return shade(data[y * W + ix], 0.84); let x = ix; const mid = (P.box[0] + P.box[1]) >> 1; for (let n = 0; n < 12 && own[y * W + x] !== P.id; n++) x += x < mid ? 1 : -1; for (let n = 0; n < 60 && !(data[y * W + x] >>> 24); n++) x += x < mid ? 1 : -1; return shade(data[y * W + x], 0.84); }   // (Phase 217) never the bare sheet: it showed as black holes in a pointed hood
-    if (mode === 'edge' && P.rowL[iy] >= 0) {                   // cloth carried round the back: the strip at each side, folded back and forth across
+    // (Phase 222) 'from': the back is plain plate, taken from a clean patch of the painting (o.from: [x0, y0, x1, y1]), folded over and over
+    if (mode === 'from') { const f = P.o.from, fold = (v, a, b) => { const n = (b - a) * K, t = ((v % (2 * n)) + 2 * n) % (2 * n); return a * K + (t < n ? t : 2 * n - 1 - t); }, j = fold(iy, f[1], f[3]) * W + fold(ix, f[0], f[2]); if (data[j] >>> 24) return shade(data[j], 0.8); }
+    if ((mode === 'edge' || mode === 'cloth') && P.rowL[iy] >= 0) {                   // cloth carried round the back: the strip at each side, folded back and forth across
       const L = P.rowL[iy], Rr = P.rowR[iy], mid = (L + Rr) / 2, half = (Rr - L) / 2, band = max(3, min(half, 7 * K)), left = ix < mid;
       let t = (left ? ix - L : Rr - ix) % (2 * band); if (t > band) t = 2 * band - t;
       const xx = min(Rr, max(L, Math.round(left ? L + 1 + t : Rr - 1 - t)));
       if (own[iy * W + xx] === P.id) return shade(data[iy * W + xx], 0.8);
+      // (Phase 222) 'cloth': where an arm lay over that strip, the nearest of his own cloth toward the middle, and never what hangs in front of him
+      if (mode === 'cloth') { for (let n = 1; n < half; n++) { const x1 = left ? L + n : Rr - n; if (own[iy * W + x1] === P.id) return shade(data[iy * W + x1], 0.8); } }
     }
     return shade(data[iy * W + ix], 0.78);
   }

@@ -13,7 +13,8 @@
 //    Outrider      keeps his distance, kneels to aim (the line is fixed a moment before he looses), and then needs three
 //                  seconds with his foot in the stirrup. Come on and he gives ground; cornered, he shoves you off with the stock.
 //    Hushwarden    lifts his bell and brings it down on the ground: a grey ring three paces across, in which you cannot sing or
-//                  hear the others. Struck while it is up, he drops it behind him. The bell never touches you.
+//                  hear the others. Struck while it is up, he drops it behind him. Whoever stands where it comes down is hurt by it
+//                  (Phase 222, the owner, 25 Dec 04:24: "the hushwarden should hurt the player or players"), and can parry it.
 //    Brennick      hardly ever swings first. He turns a blow from the front and answers it. Left alone he grows impatient, and
 //                  his own first blow is the only time his guard is open: hold off, sword down, and make him come to you. He turns
 //                  with the one he is after, so only a partner gets behind him. Shot, bolt and Song go by his guard.
@@ -41,7 +42,7 @@ const OFFICE221 = (() => {
     CHOP: { dur: 0.75, at: 0.62, back: 0.35, rest: 0.75, quick: 0.5, lost: 1.1 },
     BEAT: 0.72, RAP: [2, 4], FOUR: [10, 16], RECOUNT: 2.4, COUNT_REST: 1.0,
     BOW: { near: 2.4, far: 8.5, aim: 1.1, lock: 0.25, shoot: 0.5, load: 3.0, wide: 0.36, dmg: [5, 9], shoveUp: 0.4, shove: 0.5, push: 1.3, pdmg: [1, 3] },
-    BELL: { near: 1.9, lift: 1.0, fall: 0.6, at: 0.3, out: 1.2, r: 3, spread: 0.5, last: 4.5, rise: 0.7, rest: 0.7, spill: 1.7 },
+    BELL: { near: 1.9, lift: 1.0, fall: 0.6, at: 0.3, out: 1.2, r: 3, spread: 0.5, last: 4.5, rise: 0.7, rest: 0.7, spill: 1.7, under: 0.8, dmg: [6, 11] },
     CAP: { hold: 1.6, wait: 2.6, turn: 0.25, answer: 0.42, at: 0.35, cut: [4, 8], open: 0.7, press: 0.42, blow: [8, 14], spent: 1.2, signal: 1.0, front: 1.4, reach: 1.75, lunge: 0.7 },
     MAL: { wind: 0.9, stamp: 0.5, at: 0.45, rest: 0.9, write: 1.4, pick: 2.0 },
     BREAK: 0.2, BREAK_STUN: 0.3,   // a blow taking this share of a Cutter-Man's or an Outrider's health breaks what he was winding up
@@ -54,14 +55,14 @@ const OFFICE221 = (() => {
     grapnel: 'grapnel',
     count: 'Bosun Teller taps it off on his fingers: three light, and then the fourth.', lost: 'He stops, lips moving. He has lost his count.',
     aim: 'The Outrider kneels, and the bow comes up.', bolt: 'An outrider\'s bolt', hit: 'A crossbow bolt takes you.', by: 'The bolt goes by you.', load: 'He puts his foot in the stirrup and bends to the string.', stock: 'He shoves you off with the stock.',
-    bell: 'The Hushwarden lifts the felted bell in both hands.', ring: 'The bell comes down on the ground, and a grey silence spreads from it. Inside it you cannot sing.', spill: 'The weight goes over behind him, and the bell with it.', hush: 'You open your mouth inside the grey ring and nothing comes out.',
+    bell: 'The Hushwarden lifts the felted bell in both hands.', under: 'The felted bell comes down on you, and makes no sound at all.', ring: 'The bell comes down on the ground, and a grey silence spreads from it. Inside it you cannot sing.', spill: 'The weight goes over behind him, and the bell with it.', hush: 'You open your mouth inside the grey ring and nothing comes out.',
     aside: 'Brennick turns your blade aside.', tired: 'Brennick has waited long enough. His guard comes open.',
     write: 'Mallow opens his round-book and wets the pencil.', book: 'The round-book goes out of his hand.', ruled: ['He rules a line through your compass.', 'He rules a line through a Song.', 'He rules a line through your name.'],
     gone: 'You reach for the Song, and there is a ruled line where it was.', back: 'What he had struck out comes back to you.',
     compass: 'Your compass', name: '\u2014\u2014\u2014\u2014\u2014\u2014',
     wide: '{0} swings wide.', slip: 'You slip {0}\'s blow.', skid: '{0}\'s blow skids off your armour.',
   };
-  const S = { haul: null, out: null, by: null, banner: null, st: { throws: 0, caught: 0, misses: 0, cuts: 0, snags: 0, counts: 0, recounts: 0, shots: 0, shotHits: 0, rings: 0, spills: 0, turned: 0, opened: 0, ruled: 0, knocked: 0 } };
+  const S = { haul: null, out: null, by: null, banner: null, st: { throws: 0, caught: 0, misses: 0, cuts: 0, snags: 0, counts: 0, recounts: 0, shots: 0, shotHits: 0, rings: 0, spills: 0, under: 0, turned: 0, opened: 0, ruled: 0, knocked: 0 } };
   const G2 = { haul: null, out: null, by: null };             // the co-op partner's, on the host's page
   const rings = [];                                            // { x, y, t, map }: the bell's silence on the ground
   let deaf = false, inFoe = 0;                                 // this page's traveller stands in a ring; a foe is taking its step
@@ -122,6 +123,10 @@ const OFFICE221 = (() => {
     if (parries() > q || (ps && ps.blockT > 0)) { if (o.light) e.stun = s0; if (!ps) { try { MOTION10.parry.fire({ x: e.x, y: e.y, kind: 'parry' }); } catch (err) { /* no sparks */ } } return 'turned'; }
     return 'hit';
   }
+  // the other traveller too, when something of his falls on both: done after his step (js/partner19.js alsoOn), as a blow is
+  const others = [];
+  const also = (e, fn) => { if (PS()) others.push([guestTurn() ? 'host' : 'guest', e, fn]); };
+  function doOthers() { while (others.length) { const [who, e, fn] = others.shift(); let g = null, was = false; try { g = GUARD.state; was = g.inMelee; g.inMelee = true; } catch (err) { g = null; } try { PARTNER19.alsoOn(who, e, fn); } catch (err) { warnOnce('also', err); } finally { if (g) g.inMelee = was; } } }
   const heading = (e) => Math.atan2(Engine.cam.y - e.y, Engine.cam.x - e.x);
   const walk = (e, a, k, dt) => moveWithSlide(e, Math.cos(a) * e.def.speed * k * dt, Math.sin(a) * e.def.speed * k * dt, e);
   // whoever he is after is moved by him (hauled in, shoved off), as far as walls let them
@@ -133,8 +138,8 @@ const OFFICE221 = (() => {
     let x = ps.x, y = ps.y; if (free(x + dx, y)) x += dx; if (free(x, y + dy)) y += dy;
     if (x === ps.x && y === ps.y) return; ps.x = c.x = x; ps.y = c.y = y; try { SY().placeGuest(x, y); } catch (e) { /* none */ }
   }
-  function shove(e, tiles) {
-    const a = heading(e);
+  function shove(e, tiles, way) {
+    const a = way == null ? heading(e) : way;
     if (guestTurn()) { for (let i = 0; i < 6; i++) drag(a, tiles / 6); return; }
     try { STRIKE200.st.push = { ux: Math.cos(a), uy: Math.sin(a), left: tiles }; } catch (err) { drag(a, tiles / 2); }
   }
@@ -268,8 +273,10 @@ const OFFICE221 = (() => {
     fall(e, o) {
       const W = B.BELL;
       if (!o.hit && o.t >= o.dur * W.at) {
-        o.hit = true; const x = e.x + Math.cos(o.a) * W.out, y = e.y + Math.sin(o.a) * W.out;   // (on the ground, not on you: the list the owner approved)
+        o.hit = true; const x = e.x + Math.cos(o.a) * W.out, y = e.y + Math.sin(o.a) * W.out;   // (out in front of him, along the way he faced as he let it go)
         rings.push({ x, y, t: 0, map: G.mapId }); if (rings.length > 4) rings.shift(); S.st.rings++;
+        const under = () => { if (Math.hypot(Engine.cam.x - x, Engine.cam.y - y) > W.under || !level(e)) return; if (blow(e, 9, W.dmg[0], W.dmg[1], { heavy: true, mute: true }) === 'hit') { S.st.under++; say(TX.under, 'bad', 2600); } };
+        under(); also(e, under);                                  // whoever stands where it lands, both of you if both do
         sfx('quiet'); say(TX.ring, 'bad', 3200); try { HUNTERS13.startWave(x, y); } catch (err) { /* no wave */ }
       }
       if (e.o221 === o && o.t >= o.dur) act(e, 'rise');
@@ -369,11 +376,11 @@ const OFFICE221 = (() => {
   }
   function reset() {
     try { for (const e of G.ents) if (kindOf(e)) { e.o221 = null; e.o221w = 0; e.o221p = 0; e._o221f = null; } } catch (err) { /* no world */ }
-    S.haul = G2.haul = null; roped.clear(); waiting.clear(); later.length = 0; deaf = false; giveBack(S, true); giveBack(G2, true); rings.length = 0; far = null;
+    S.haul = G2.haul = null; roped.clear(); waiting.clear(); later.length = others.length = 0; deaf = false; giveBack(S, true); giveBack(G2, true); rings.length = 0; far = null;
   }
   const gone = (e) => !e || e.dead || e.hidden || G.ents.indexOf(e) < 0;
   function tick(dt) {
-    while (later.length) say2(...later.shift());
+    doOthers(); while (later.length) say2(...later.shift());
     if (isGuest()) { if (far) for (const r of far.r) r.t += dt; } else {
       far = null;
       for (let i = rings.length - 1; i >= 0; i--) { rings[i].t += dt; if (rings[i].t > B.BELL.last || rings[i].map !== G.mapId) rings.splice(i, 1); }
@@ -459,7 +466,9 @@ const OFFICE221 = (() => {
       },
     });
   }
-  const api = { step, struck, swung, show, code, heard, hushed, refuses, nameOf, reset, S, G2, rings, B, TX, LISTS, DUR, lines };
+  // (Phase 222) the parts of a foe's own fight, for the other foes that have one (js/machines222.js)
+  const kit = { blow, heading, walk, drag, shove, level, parries, guestTurn, isGuest, say, say2, both, tellG, also, unguarded, toView, ground, PS, SY, sfx, clamp };
+  const api = { kit, step, struck, swung, show, code, heard, hushed, refuses, nameOf, reset, S, G2, rings, B, TX, LISTS, DUR, lines };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return api;
 })();

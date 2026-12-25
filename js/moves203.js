@@ -399,7 +399,8 @@ const MOVES203 = (() => {
           // (painted whatever the allowance: a death is a few pictures, once, and what shows must not hang on the paint queue)
           // (Phase 214) a figure may say its own shares: [the death's frames end, the toppling starts] (the Proctor drops
           // quickly and settles; the Legionnaire's are [0.8, 0.8], as before)
-          const K = F.dieAt ? F.dieAt[0] : 0.8, K2 = F.dieAt ? F.dieAt[1] : K, s = k >= 1 ? getFrame(F, 'lying', 0, 0, true)
+          // (Phase 222) a figure that sits (F.sits: the Steam Golem) does not topple: it stays as its death leaves it
+          const K = F.sits ? 0.7 : F.dieAt ? F.dieAt[0] : 0.8, K2 = F.dieAt ? F.dieAt[1] : K, as = e.m203as && F.MOVES[e.m203as] ? e.m203as : 'death', s = F.sits ? getFrame(F, as, Math.round(Math.min(1, k / K) * (F.MOVES[as].n - 1)), o, true) : k >= 1 ? getFrame(F, 'lying', 0, 0, true)
             : k < K ? getFrame(F, 'death', Math.round(k / K * (F.MOVES.death.n - 1)), o, true)
             : k < K2 ? getFrame(F, 'death', F.MOVES.death.n - 1, o, true)
             : (getFrame(F, 'tip', 1 + Math.min(TIPS - 1, Math.floor((k - K2) / (1 - K2) * TIPS)), o, true) || getFrame(F, 'death', F.MOVES.death.n - 1, o, true));

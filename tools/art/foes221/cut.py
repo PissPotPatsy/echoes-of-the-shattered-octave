@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Phase 222: the five approved paintings cut out of their plain grounds, at the size the game draws its foes.
+
+  python3 tools/art/foes221/cut.py [out-folder]      # src/<name>.jpg -> <out>/<name>.png (RGBA, hard edge) and <out>/sheet.png
+
+The ground is told from the figure by its colour, row by row (the light falls off down each painting), and by GrabCut. What
+a machine cannot tell is drawn by hand below, in the painting's own pixels (467 x 830): the feet and their shadows, the
+shafts, and what is pale like the ground (Aurel Sant's white band). tools/art/foes221/bake.js puts the results in the game.
+"""
+import os, sys
+import cv2, numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+# name: h = the height in game pixels; feet = [row, polygons]: below that row only the polygons are the figure
+#       red = from this row down to the feet only what is red is the figure (a shadow lies behind the hem)
+#       fg / bg = polygons that are / are not the figure; lines = [x0, y0, x1, y1, width]: shafts and chains
+P = {
+  'teller': dict(h=160, feet=[668, [[(158, 660), (224, 660), (219, 720), (214, 770), (190, 782), (160, 799), (122, 802), (115, 790), (122, 778), (150, 765), (163, 742), (160, 715)],
+                                     [(286, 660), (352, 660), (350, 725), (358, 755), (380, 790), (374, 808), (345, 815), (325, 808), (315, 787), (302, 786), (302, 755), (295, 728)]]],
+                 fg=[[(253, 263), (330, 263), (330, 350), (200, 350), (200, 263)]]),
+  'golem': dict(h=160, feet=[690, [[(120, 680), (180, 680), (184, 705), (178, 735), (177, 750), (106, 750), (104, 740), (112, 715), (119, 700)],
+                                    [(305, 680), (363, 680), (366, 705), (372, 725), (384, 742), (380, 749), (314, 749), (298, 733), (297, 722), (311, 715), (303, 700)]]],
+                 bg=[[(364, 600), (467, 560), (467, 720), (372, 722), (360, 690)], [(186, 610), (212, 632), (214, 655), (276, 655), (282, 690), (182, 690)]]),
+  'flambeau': dict(h=160, red=660, feet=[738, [[(158, 730), (228, 730), (226, 772), (190, 780), (172, 790), (145, 790), (143, 778), (163, 762)],
+                                       [(292, 730), (340, 730), (345, 765), (353, 790), (345, 806), (315, 806), (303, 790), (298, 760)]]],
+                   lines=[(94, 352, 92, 508, 9)]),
+  'lamplighter': dict(h=160, feet=[712, [[(180, 700), (234, 700), (232, 765), (212, 776), (180, 788), (148, 786), (146, 772), (170, 758), (186, 735)],
+                                          [(290, 700), (344, 700), (340, 735), (360, 768), (364, 790), (352, 802), (322, 802), (306, 780), (298, 760), (298, 730)],
+                                          [(99, 700), (113, 700), (114, 770), (118, 775), (110, 789), (102, 789), (97, 776), (101, 770)]]],
+                      lines=[(98, 210, 107, 785, 12)], fg=[[(62, 88), (130, 88), (130, 190), (62, 190)]], bg=[[(353, 684), (395, 670), (395, 712), (345, 712)]]),
+  'sant': dict(h=160, red=650, feet=[728, [[(170, 720), (217, 720), (214, 770), (195, 785), (172, 802), (150, 800), (148, 788), (166, 768), (176, 745)],
+                                   [(290, 720), (330, 720), (334, 750), (352, 780), (348, 806), (320, 806), (302, 790), (294, 770)],
+                                   [(102, 720), (114, 720), (115, 778), (120, 783), (113, 798), (107, 797), (104, 783), (106, 778)]]],
+               lines=[(101, 200, 109, 790, 10)], fg=[[(226, 230), (262, 230), (262, 720), (232, 720)]], flame=[(82, 10, 125, 146)]),
+}
+
+
+def cut(name, o):
+    im = cv2.imread(os.path.join(HERE, 'src', name + '.jpg')); h, w = im.shape[:2]
+    lab = cv2.cvtColor(cv2.GaussianBlur(im, (3, 3), 0), cv2.COLOR_BGR2LAB).astype(float)
+    e = np.concatenate([lab[:, 4:26], lab[:, w - 26:w - 4]], 1); bg = cv2.GaussianBlur(np.median(e, 1).reshape(h, 1, 3), (1, 41), 0)
+    d = np.sqrt((((lab - bg) * [0.55, 1.5, 1.5]) ** 2).sum(2))
+    m = np.full((h, w), cv2.GC_PR_BGD, np.uint8); m[d > 22] = cv2.GC_PR_FGD; m[d > 45] = cv2.GC_FGD; m[d < 6] = cv2.GC_BGD; m[:, :3] = m[:, -3:] = 0; m[h - 10:] = 0
+    fill = lambda pts, v: cv2.fillPoly(m, [np.array(pts, np.int32)], v)
+    for q in o.get('bg', []): fill(q, 0)
+    for x0, y0, x1, y1, t in o.get('lines', []): cv2.line(m, (x0, y0), (x1, y1), cv2.GC_PR_FGD, t); cv2.line(m, (x0, y0), (x1, y1), 1, max(2, t - 5))
+    for x0, y0, x1, y1 in o.get('flame', []):   # the flame itself, and not the glow round it
+        q = im[y0:y1, x0:x1].astype(int); hot = (q[..., 2] - q[..., 0] > 95) & (q[..., 2] > 200); m[y0:y1, x0 - 30:x1 + 30] = 0; m[y0:y1, x0:x1] = np.where(hot, 1, 0)
+    cv2.grabCut(im, m, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK)
+    a = ((m == 1) | (m == 3)).astype(np.uint8)
+    for q in o.get('fg', []): cv2.fillPoly(a, [np.array(q, np.int32)], 1)
+    line = np.zeros_like(a); hand = np.zeros_like(a)
+    for x0, y0, x1, y1, t in o.get('lines', []): cv2.line(line, (x0, y0), (x1, y1), 1, t)
+    for q in o.get('fg', []): cv2.fillPoly(hand, [np.array(q, np.int32)], 1)
+    row, polys = o['feet']; f = np.zeros_like(a); cv2.fillPoly(f, [np.array(q, np.int32) for q in polys], 1); a[row:] = f[row:]
+    if 'red' in o: q = im[o['red']:row].astype(int); a[o['red']:row] &= ((q[..., 2] - q[..., 1] > 18) | (f[o['red']:row] > 0) | (line[o['red']:row] > 0) | (hand[o['red']:row] > 0)).astype(np.uint8)   # above the feet: the shadow behind a red hem is grey
+    for q in o.get('bg', []): cv2.fillPoly(a, [np.array(q, np.int32)], 0)
+    c, l, st, _ = cv2.connectedComponentsWithStats(a, connectivity=8); big = st[1:, 4].max(); a = np.isin(l, [i for i in range(1, c) if st[i, 4] > big * 0.004]).astype(np.uint8)
+    ys, xs = np.where(a); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1; H = o['h']; k = H / (y1 - y0); W = round((x1 - x0) * k)
+    A = a[y0:y1, x0:x1].astype(np.float32); al = cv2.resize(A, (W, H), interpolation=cv2.INTER_AREA)
+    # the colours come from a little inside the edge (the pale ground bleeds into the last pixel or two of the paint)
+    I = cv2.erode(a, np.ones((3, 3), np.uint8), iterations=2)[y0:y1, x0:x1].astype(np.float32) + A * 0.02; wi = cv2.resize(I, (W, H), interpolation=cv2.INTER_AREA)
+    rgb = cv2.resize(im[y0:y1, x0:x1].astype(np.float32) * I[..., None], (W, H), interpolation=cv2.INTER_AREA) / np.maximum(wi, 1e-4)[..., None]
+    rgb = np.clip(rgb + 0.6 * (rgb - cv2.GaussianBlur(rgb, (0, 0), 0.9)), 0, 255); keep = al > o.get('edge', 0.42)
+    rim = keep & ~(np.roll(keep, 1, 0) & np.roll(keep, -1, 0) & np.roll(keep, 1, 1) & np.roll(keep, -1, 1)); hot = (rgb[..., 2] - rgb[..., 0] > 110) & (rgb[..., 2] > 180); rgb = np.where((rim & ~hot)[..., None], rgb * 0.72, rgb)   # the darkened rim the game's other cut-outs have
+    print(name, W, H, 'scale', round(k, 4), 'from', (x0, y0))
+    return np.dstack([rgb, keep * 255.0]).astype(np.uint8)
+
+
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'cut'); os.makedirs(out, exist_ok=True); ims = []
+    for n, o in P.items(): s = cut(n, o); cv2.imwrite(os.path.join(out, n + '.png'), s); ims.append(s)
+    z = 4; sheet = np.full((160 * z + 40, sum(i.shape[1] * z + 20 for i in ims), 3), (70, 64, 58), np.uint8); x = 10
+    for s in ims:
+        b = cv2.resize(s, None, fx=z, fy=z, interpolation=cv2.INTER_NEAREST); r = sheet[20:20 + b.shape[0], x:x + b.shape[1]]; k = b[..., 3:] > 0; r[:] = np.where(k, b[..., :3], r); x += b.shape[1] + 20
+    cv2.imwrite(os.path.join(out, 'sheet.png'), sheet)
+
+
+if __name__ == '__main__': main()

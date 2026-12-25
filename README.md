@@ -69,9 +69,17 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: the Office's men, each with his own fight
+## New: the machines, and five new paintings
 
-No two of them fight alike any more. The Cutter-Man whirls his hook, throws it, and hauls you in hand over hand: cut the line, or put a post between you. Bosun Teller fights to a count, and the fourth is the one that hurts. The Outrider keeps his distance, kneels to aim, and then needs three seconds to load. The Hushwarden brings his felted bell down on the ground, and nobody can sing inside the grey ring it leaves. Captain Brennick turns every blow and answers it, until he loses patience. And Pressman Mallow writes you up: a line through your compass, then a Song, then your own name. Every one of them can be read, and beaten. Both players see it all in co-op.
+The Steam Golem never hurries. It turns slowly, and its one huge swing throws you across the room; stand close before it and it picks you up. Walk round it: two good blows at the knee, where the steam-line crosses the joint, and it sits down in a cloud of steam for good. The Aegis Sentinel stands up in three motions, steps, and the arm is already across. When the plates of its chest lift, get behind it, or the chord puts you on the floor. Keep off the risers. And Hymn 9 still brings it to its knee.
+
+The Golem, Bosun Teller, the Flambeau of the Chain, the Lamplighter and Aurel Sant have new paintings, and move in them.
+
+<img src="screenshots/p222-the-machines.gif" alt="Four fights: a Steam Golem's swing throwing the player, the Golem sitting down in steam after two blows at its knee, the Aegis Sentinel opening its chest and putting the player on the floor, and the Hushwarden's bell coming down" width="100%">
+
+## Also new: the Office's men, each with his own fight
+
+No two of them fight alike any more. The Cutter-Man whirls his hook, throws it, and hauls you in hand over hand: cut the line, or put a post between you. Bosun Teller fights to a count, and the fourth is the one that hurts. The Outrider keeps his distance, kneels to aim, and then needs three seconds to load. The Hushwarden brings his felted bell down: it hurts whoever stands under it, and nobody can sing inside the grey ring it leaves. Captain Brennick turns every blow and answers it, until he loses patience. And Pressman Mallow writes you up: a line through your compass, then a Song, then your own name. Every one of them can be read, and beaten. Both players see it all in co-op.
 
 <img src="screenshots/p221-the-office-men.gif" alt="Six of the Office's men, each fighting his own way: a Cutter-Man hauling on his rope, Bosun Teller rapping with his cudgel, an Outrider aiming his crossbow, a Hushwarden bringing down his bell in a grey ring, Captain Brennick turning a sword aside, and Pressman Mallow writing in his round-book" width="100%">
 

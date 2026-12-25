@@ -591,6 +591,7 @@ function enemyUpdate(e, dt) {
     if (e.alertT <= 0 && dist > 9) { e.state = 'idle'; return; }
     // (Phase 221) six of the Office's men fight in ways of their own (js/office221.js): what one is doing takes the place of the step below
     if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.step(e, dt, dist, canSee)) return;
+    if (d.machine && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.step(e, dt, dist, canSee)) return;   // (Phase 222) so do the Steam Golem and the Aegis (js/machines222.js)
     // hounds will not touch the glassed; Root Note wards them
     if (!d.office && (d.mimic || d.summon || d.horn || d.dirge || d.wilds)) enemyExtra(e, dt, dist, canSee);
     const glassFear = d.cacophony && !d.fearless && ((p.glassed && G.glassLock <= 0) || G.rootWard > 0);
@@ -599,7 +600,7 @@ function enemyUpdate(e, dt) {
     const outOfLevel = Math.abs(feetOf(e) - feetOf(p)) > MELEE_RISE;
     if (dist > d.reach || outOfLevel) {
       // telegraph for golem
-      let sp = d.speed; if (e.type === 'golem' && e.cool > 0) sp *= 0.3; if (e.slowed) sp *= 0.6;
+      let sp = d.speed; if (e.type === 'golem' && e.cool > 0 && !d.machine) sp *= 0.3; if (e.slowed) sp *= 0.6;
       const nx = dx / dist, ny = dy / dist;
       if (!moveWithSlide(e, nx * sp * dt, ny * sp * dt, e) || (!canSee && e.alertT < 7)) {
         // try sidestep
@@ -662,6 +663,7 @@ function killEnemy(e, byGlass) {
     msg(`The bell goes still. Inside it, a voice says: "${e.name}." Three times. Then nothing.`, 'voice', 7000);
     if (!G.has('core') && e.name === 'Tamsin Reed') { G.give('core'); msg('You take the cracked lilac core.', 'good'); }
   } else if (e.def.cacophony) { msg(`${theName(e.def.name, true)} bursts, and everything it ever ate comes out at once.`, 'good', 4000); }
+  else if (e.def.machine === 'golem' && typeof MACHINES222 !== 'undefined' && MACHINES222) msg(MACHINES222.lastWords(e), 'good', 4000);   // (Phase 222) "the whole machine sat down in a screaming cloud of white vapor and did not get up" (Book One, l.3256)
   else msg(`${theName(e.def.name, true)} is destroyed.`, 'good', 3000);
   if (byGlass && e.def.cacophony) { const p = G.player; p.hp = Math.min(p.hpMax, p.hp + 4); p.glass = Math.min(100, p.glass + 3); fx('glass', 400); msg('The glass drinks what it broke. The ring is fuller. The tideline climbs.', 'warn'); if (p.glass >= 100) die('heartglass'); }
   dropLoot(e);
@@ -809,6 +811,7 @@ function attack(dirLabel) {
   const behind = behindMult(e, w); if (behind > 1) dmg *= behind;
   if (d.coda) dmg = codaShield(e, dmg);
   e.hp -= dmg; e.flash = true; setTimeout(() => e.flash = false, 90);
+  if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, c.x, c.y, false)) e.hp = Math.min(e.hp, 0);   // (Phase 222) at its knee
   if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(e, w); Audio_.sfx.bell(); } else Audio_.sfx.hit(e, w);   // (Phase 207) what was struck, and with what
   Audio_.sfx.enemy(d, 'hurt');
   if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }

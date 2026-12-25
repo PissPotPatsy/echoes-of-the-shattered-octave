@@ -276,6 +276,12 @@ Phase 221: moves for the painted figures, as short rows of whole numbers (`js/cl
 |---|---|---|---|
 | the `CLIPS221` table in js/clips221.js (26 clips) | *Universal Animation Library* and *Universal Animation Library 2*, Standard editions, by Quaternius, https://quaternius.com | CC0 1.0 (the packs' License.txt) | derived data |
 
+Phase 222: five foes painted new. The paintings (`tools/art/foes221/src/`) were made on the owner's Hugging Face (the Z-Image-Turbo Space) and approved by him on 25 Dec 2026; the seeds are in the Phase 221 record. Cut out by `tools/art/foes221/cut.py`, put in by `bake.js`.
+
+| Files | Source | Licence | Status |
+|---|---|---|---|
+| `golem`, `bosun`, `p92_lamplighter`, `p95_flambeau`, `p95_sant` (and `_w1`, `_w2`, `_a1`, `_a2` of each) in js/assets.js; `img/bestiary20a/golem.png` | made with a picture-making tool by the owner's ruling of 25 Dec | outputs' licence unverified, as with the faces of Phase 124d | in use |
+
 ## App icons (assets/icons/, desktop/build/)
 
 | Files | Source | Licence | Status |

@@ -29,6 +29,7 @@ The sounds of physical things (footsteps, swings, blows, doors, creaks, cloth, c
 
 ## Art
 
+- Five foes painted new (Phase 222: the Steam Golem, Bosun Teller, a Flambeau, the Lamplighter, Aurel Sant): made on the owner's Hugging Face with the Z-Image-Turbo Space, approved by him 25 Dec 2026; the outputs' licence is **unverified** (`ASSETS.md`).
 - `img/`: 65 images at the top (title, ending, four maps, six creation faces, dialogue portraits, and the faces of their own of Phases 124c to 124g). How they were made is **unverified**.
 - `img/painted/`: area cards, death and ending screens and logbook sketches (27). Five area cards are Canva AI generations on the owner's account (Oct 2026); the rest were generated locally with DreamShaper 8 LCM by `tools/art/paint.py` (CreativeML OpenRAIL-M).
 - `img/bestiary20a/` (12) and `img/canopy146/` (6): rendered by the game's own tools from its own art (Phases 20 and 146).

@@ -218,7 +218,7 @@ const ENEMIES = {
     desc: 'Static with appetite. Up close you can hear screaming inside it.' },
   legionnaire: { name: 'Carillon Legionnaire', sprite: 'legionnaire', hp: 34, dmg: [4, 9], speed: 1.1, reach: 1.2, core: true, scale: 1.0, xp: 25,
     desc: 'A bell-shaped helm. Stand close and you can hear someone murmuring inside.' },
-  golem: { name: 'Steam Golem', sprite: 'golem', hp: 52, dmg: [8, 16], speed: 0.9, reach: 1.4, scale: 1.15, xp: 60, armored: true,
+  golem: { name: 'Steam Golem', sprite: 'golem', hp: 52, dmg: [8, 16], speed: 0.9, reach: 1.4, scale: 2, xp: 60, armored: true, machine: 'golem',
     desc: 'A boiler on legs. It vents when it is about to swing.' },
   proctor: { name: 'Catalogue Proctor', sprite: 'proctor', hp: 22, dmg: [3, 6], speed: 1.5, reach: 1.1, press: true, core: true, nobell: true, scale: 1.0, xp: 20,
     desc: 'Grey oilcloth, silver mesh, a hand-press tuned to 741.' },
@@ -631,7 +631,7 @@ Object.assign(ITEMS, {
   redcloak: { name: 'The Red Cloak', sprite: 'loot', desc: 'A child\'s choir cloak, red, from the eleventh peg. There is no name-tape in the collar.', key: true },
 });
 
-ENEMIES.aegis = { name: 'The Aegis Sentinel', sprite: 'aegis', hp: 120, dmg: [6, 12], speed: 1.0, reach: 1.45, armored: true, chord: true, scale: 1.35, xp: 120,
+ENEMIES.aegis = { name: 'The Aegis Sentinel', sprite: 'aegis', hp: 120, dmg: [6, 12], speed: 1.0, reach: 1.45, armored: true, chord: true, machine: 'aegis', scale: 1.35, xp: 120,
   desc: 'Nine feet of Catalogue bronze, DEFEND THE SINGERS stencilled across the chest. It stands between you and the risers. The hymn board is behind it.' };
 
 TOPICS['Whisper-Grove'] = {
@@ -886,7 +886,7 @@ Object.assign(ENEMIES, {
     desc: 'A brass ear-trumpet on an iron tripod, with a dial in Hertz. It hunts by sound, and when it hears you it tells everybody.' },
   marine: { name: 'Cutter-Man', sprite: 'marine', hp: 30, dmg: [3, 7], speed: 1.5, reach: 1.1, core: true, nobell: true, scale: 1.0, office: 'marine', xp: 26,
     desc: 'Office boarding crew, grey oilcloth and a grapnel line. They do not chase you. They reel you in.' },
-  bosun: { name: 'Bosun Teller', sprite: 'marine', hp: 64, dmg: [5, 10], speed: 1.4, reach: 1.2, core: true, nobell: true, armored: true, scale: 1.18, office: 'bosun', xp: 70,
+  bosun: { name: 'Bosun Teller', sprite: 'bosun', hp: 64, dmg: [5, 10], speed: 1.4, reach: 1.2, core: true, nobell: true, armored: true, scale: 1.18, office: 'bosun', xp: 70,
     desc: 'The cutter\'s bosun. He has the hold key on a lanyard round his neck, and he keeps the count.' },
   dirge: { name: 'Dirge', sprite: 'dirge', hp: 24, dmg: [2, 6], speed: 1.0, reach: 1.0, cacophony: true, dirge: true, scale: 0.95, yOff: -0.22, xp: 24,
     desc: 'A Cacophony made of three hundred years of eaten funeral songs. Near it your own voice runs out of you, into the mourning.' },

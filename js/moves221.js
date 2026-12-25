@@ -49,6 +49,15 @@ const MOVES221 = (() => {
     }
   }
 
+  // (Phase 222) a machine's body is turned on a lathe: each named part is as deep as it is wide, row by row (times its own share)
+  // (y0 to y1: only those rows of it, as the cage of a lamp at the head of a stave)
+  function barrel(m, names, y0, y1) {
+    const a0 = y0 == null ? 0 : Math.floor(y0 * m.K), a1 = y1 == null ? m.H : Math.floor(y1 * m.K);
+    for (const n in names) { const p = m.parts.findIndex((P) => P.name === n); if (p < 0) continue; const off = m.parts[p].off || 0;
+      for (let y = a0; y < a1; y++) { let a = -1, b = -1; for (let x = 0; x < m.W0; x++) if (m.owner[y * m.W + x + off] === p) { if (a < 0) a = x; b = x; } if (a < 0) continue; const mid = (a + b) / 2, half = Math.max(1, (b - a) / 2 + 1);
+        for (let x = a; x <= b; x++) { const i = y * m.W + x + off; if (m.owner[i] === p) { const u = (x - mid) / half; m.thick[i] = Math.max(0.9, half * names[n] * Math.sqrt(Math.max(0.02, 1 - u * u))); } } } }
+  }
+
   // what his fist hides of the thing he holds: carried on in its own colours from just above, so it is whole when it slides in
   // his hand. g: the part's bone, from [x, y] to [x, y], its half width, and how far above the colours are taken from
   function fillGrip(m, g) {
@@ -103,7 +112,7 @@ const MOVES221 = (() => {
     const J = sh.J, id = sh.key + '221', cx = sh.cx, ground = sh.h || 160;
     const LR = [dist2(J.shR, J.elbowR), dist2(J.elbowR, J.handR)], LL = [dist2(J.shL, J.elbowL), dist2(J.elbowL, J.handL)];
     // his measures, in the skeleton's units (a painting pixel): the legs and body as painted, each arm the length it is painted
-    const hipZ = Math.max(60, ground - J.root[1] - 6), legs = hipZ - 6.6, B = { hipZ, hipW: Math.abs(J.hipL[0] - J.hipR[0]) / 2, thigh: legs * 0.51, shin: legs * 0.5, foot: 9.5, torso: J.root[1] - J.neck[1], neck: 14, shW: Math.abs(J.shL[0] - J.shR[0]) / 2, upper: LR[0], fore: LR[1], s: 1, stride: sh.stride || 0.18 };
+    const hipZ = sh.hipZ || Math.max(60, ground - J.root[1] - 6), legs = hipZ - 6.6, B = { hipZ, hipW: Math.abs(J.hipL[0] - J.hipR[0]) / 2, thigh: legs * 0.51, shin: legs * 0.5, foot: 9.5, torso: J.root[1] - J.neck[1], neck: 14, shW: Math.abs(J.shL[0] - J.shR[0]) / 2, upper: LR[0], fore: LR[1], s: 1, stride: sh.stride || 0.18 };
     const shZ = hipZ + B.torso - 3, R0 = [J.handR[0] - cx, 0, shZ - (J.handR[1] - J.shR[1])], L0 = [J.handL[0] - cx, 0, shZ - (J.handL[1] - J.shL[1])];
     const poleOf = (s, e, h) => { const m = [(s[0] + h[0]) / 2, (s[1] + h[1]) / 2], v = [e[0] - m[0], 0, m[1] - e[1]]; return Math.hypot(v[0], v[2]) > 1 ? N3(v) : [s[0] < cx ? -1 : 1, 0, 0]; };
     const PR = poleOf(J.shR, J.elbowR, J.handR), PL = poleOf(J.shL, J.elbowL, J.handL);
@@ -114,12 +123,14 @@ const MOVES221 = (() => {
     const LEFT = (to, pole) => ({ to, pole: N3(pole || [0.8, -0.2, -0.5]), len: LL });
     // both hands on it: the left placed along the thing itself, `g` past the right (never turning the thing to suit the hand)
     const TWO = (M, d, slide, g, pole, poleR) => { const v = N3(d); return { wpn: HOLD(M, v, slide, poleR), armL: LEFT([M[0] + v[0] * g, M[1] + v[1] * g, M[2] + v[2] * g], pole || [0.45, 0.35, -0.82]) }; };
-    const rig = Object.assign({ w: sh.w, h: sh.h || 160, cx, hair: sh.hair || 10, J, parts: sh.parts, ghosts: sh.ghosts, over: sh.over, round: 1, mend: 1.2, isle: 420, pose: id, gen: { stride: B.stride }, touch: (m) => { if (sh.hem) mendHem(m, sh); dropScraps(m); freshLegs(m); shape(m, sh); for (const g of sh.grips || []) fillGrip(m, g); if (sh.touch) sh.touch(m); } }, sh.rig || {});
+    const rig = Object.assign({ w: sh.w, h: sh.h || 160, cx, hair: sh.hair || 10, J, parts: sh.parts, ghosts: sh.ghosts, over: sh.over, round: 1, mend: 1.2, isle: 420, pose: id, gen: { stride: B.stride }, touch: (m) => { if (sh.hem) mendHem(m, sh); dropScraps(m); freshLegs(m); if (sh.barrel) barrel(m, sh.barrel); else shape(m, sh); if (sh.lathe) barrel(m, { [sh.lathe[0]]: 1 }, sh.lathe[1], sh.lathe[2]); for (const g of sh.grips || []) fillGrip(m, g); if (sh.touch) sh.touch(m); } }, sh.rig || {});
     if (typeof PIXELFOLK !== 'undefined' && PIXELFOLK.BODIES) PIXELFOLK.BODIES[id] = { body: B, front: 0, weapon() { return HOLD(R0, D0, 0, PR); },
       idleArms(P) { P.armR = { to: R0, pole: PR, len: LR }; P.armL = { to: L0, pole: PL, len: LL }; P.headYaw = 0; P.sway = 0; P.shrug = 0; P.breath = 0; } };
     const F = { sheet: sh, B, rig, R0, L0, D0, PR, PL, LR, LL, HOLD, LEFT, TWO, id };
     // the still man of the painting, and his guard (sh.guard: how he stands to fight)
     F.REST = HOLD(R0, D0, 0, PR); F.STILL = { wpn: Object.assign({}, F.REST, { d: N3([D0[0], (sh.fore || 0) * 1, D0[2]]), M: [R0[0], sh.out || 0, R0[2]] }), armL: LEFT(L0, PL), rest: 1 };
+    // (Phase 222) places counted from a shoulder, for a painting whose hands are not at rest: the same words for every figure
+    F.SR = (dx, f, u) => [J.shR[0] - cx + dx, f, shZ + u]; F.SL = (dx, f, u) => [J.shL[0] - cx + dx, f, shZ + u];
     // `at` places a hand from the painted one: right hand R(dx to his left, forward, up), left hand L(...)
     F.R = (dx, f, u) => [R0[0] + dx, f, R0[2] + u]; F.L = (dx, f, u) => [L0[0] + dx, f, L0[2] + u];
     const STANCE = { legL: { a: 0.12, k: 0.12, f: 0 }, legR: { a: -0.1, k: 0.08, f: 0 } };
@@ -179,18 +190,26 @@ const MOVES221 = (() => {
     };
     try { if (typeof PAINTFOLK !== 'undefined' && PAINTFOLK.alias) PAINTFOLK.alias(id, sh.sprite, rig, () => F.fig && F.fig.on !== false, () => (sh.mirror ? mirrored(sh.sprite) : null)); } catch (e) { warnOnce('rig ' + sh.key, e); }
     F.fig = E.register({ key: sh.key, sprite: sh.sprite, id, MOVES: F.MOVES, REST: F.REST, NUM, poseFn: F.poseFn, choose: (e, dt) => choose(F, e, dt), DIE: sh.die || 3.2, dieAt: sh.dieAt || [0.34, 0.6],
-      LT: Object.assign({ empty: 'He carries nothing you can use.', take: 'Take', all: 'Take all', leave: 'Leave' }, sh.LT), keepLast: true, dropModel: true, follows: (mv) => (sh.follows && sh.follows[mv]) || null });
+      sits: !!sh.sits, onDeath: sh.onDeath, LT: Object.assign({ empty: 'He carries nothing you can use.', take: 'Take', all: 'Take all', leave: 'Leave' }, sh.LT), keepLast: true, dropModel: true, follows: (mv) => (sh.follows && sh.follows[mv]) || null });
     FIGS[sh.key] = F; return F;
   }
 
   // ---------------------------------------------------------------- what he is doing
+  // (Phase 222) a foe with the game's own plain blow (js/strike200.js): it draws back, and it strikes. On a co-op guest's page the
+  // host's own wind-up and blow, as js/moves203.js reads them
+  function plain(F, e, M) {
+    if (!F.MOVES.wind || !F.MOVES.strike || e.stun > 0) return null;
+    if (e.s200 === 'wind' || e._p19wind) { if (!M.wT) M.wT = ANIM.T; return { mv: 'wind', u: clamp((ANIM.T - M.wT) / (F.sheet.windT || 0.45), 0, 1) }; }
+    M.wT = 0; if (e._atk > 0) return { mv: 'strike', u: clamp(1 - e._atk / 0.42, 0, 1) }; return null;
+  }
   let aheadT = -1;
   function choose(F, e, dt) {
     try { if (PAINTFOLK.queue && PAINTFOLK.queue[0] === F.id && ANIM.T !== aheadT) { aheadT = ANIM.T; PAINTFOLK.ahead(); } } catch (err) { /* built when first painted */ }
     const M = e._m || (e._m = { mv: 'idle', t: 0, hurt0: 0, ph: 0 }), MV = F.MOVES; M.t += dt;
     if ((e._hurt || 0) > (M.hurt0 || 0) + 0.05) { const c = Engine.cam, rel = Math.atan2(c.y - e.y, c.x - e.x) - (Number.isFinite(e.facing) ? e.facing : 0), s = Math.sin(rel); M.flinch = Math.abs(s) < 0.45 ? 'flinchBack' : s > 0 ? 'flinchR' : 'flinchL'; M.flinchT = 0.32; }
     M.hurt0 = e._hurt || 0; if (M.flinchT > 0) M.flinchT -= dt;
-    const O = typeof OFFICE221 !== 'undefined' && OFFICE221 ? OFFICE221.show(e) : null;   // { mv, u }: the act he is in, and how far through it
+    if (F.sheet.faces && Number.isFinite(e.m222f) && !e.dead) e.facing = e.m222f;   // (Phase 222) a machine is seen the way it has turned (js/machines222.js), not toward whoever it is after
+    const O = (typeof OFFICE221 !== 'undefined' && OFFICE221 ? OFFICE221.show(e) : null) || (typeof MACHINES222 !== 'undefined' && MACHINES222 ? MACHINES222.show(e) : null) || plain(F, e, M);   // { mv, u }: the act he is in, and how far through it
     let mv, prog = null;
     if (O && MV[O.mv]) { mv = O.mv; prog = MV[mv].loop ? null : clamp(O.u, 0, 1); }
     else if (e.stun > 0) mv = 'stagger';
@@ -206,6 +225,6 @@ const MOVES221 = (() => {
 
   // ---------------------------------------------------------------- the sheets
   const SHEETS = {};
-  return { make, FIGS, SHEETS, mirrored, limbs, getFrame: (k, m, i, o, f) => E.getFrame(FIGS[k].fig, m, i, o, f) };
+  return { make, robe: null, ghosts: null, FIGS, SHEETS, mirrored, limbs, getFrame: (k, m, i, o, f) => E.getFrame(FIGS[k].fig, m, i, o, f) };
 })();
 if (typeof window !== 'undefined') window.MOVES221 = MOVES221;
