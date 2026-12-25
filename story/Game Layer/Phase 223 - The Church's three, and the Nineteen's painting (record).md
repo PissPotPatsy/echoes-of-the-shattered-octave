@@ -72,6 +72,16 @@ The host decides and the guest sees it: what each is doing, the censer going rou
 
 ## Checked
 
-CHECKED_HERE
+- Two new suites: `test/church223` (25) and `test/coopchurch223` (14, two pages playing together).
+- Two reviewers read it, one the code and one the books and the words. What they found was put right. The chief faults were these:
+  - The Lamplighter could walk out over the gulf as he drew.
+  - Staggered while spent, he began again at once.
+  - A parry made Sant say the same part of his service twice.
+  - A blow could push a Flambeau back.
+  - A burning coat outlasted being put down.
+- `paintfolk76` found another: the new flame part had every weapon moved twice when a figure was stood on the ground, the Legionnaire's halberd too.
+- 61 other suites were run, not the whole set of about 300. Three are red, and the same three are red on `main`: `arms12` (two spear checks), `opt12dec` (one), `visual` (one).
+- `sync19` and `together19` failed at first on timing. `sync19` then passed twice here and twice on `main`. `together19` failed twice here at the guest's struggle against the Legionnaire's hold, and one time in two on `main` at the same place, so it is a weak test and wants mending.
+- Cost: a ring of 36 flames adds nothing that can be measured to a step of the game (0.42 ms without, 0.40 with). A new picture of the Nineteen takes about 49 ms on this machine, where the Church's three take 15 to 26. They are painted a few at a time and kept.
 
 Skills used: `octave-foe-fight`, `octave-phase-cycle`, `game-ship-loop`, `spritecook-generate-sprites`, `spritecook-workflow-essentials`, `gamegene:game-design-consult` (its guide only: its search tools are not connected in this chat), `mattpocock-skills:tdd`, `agentic-council:artisan-motion-design`, `superpowers:verification-before-completion`.
