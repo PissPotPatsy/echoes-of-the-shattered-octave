@@ -31,10 +31,20 @@ P = {
                                    [(290, 720), (330, 720), (334, 750), (352, 780), (348, 806), (320, 806), (302, 790), (294, 770)],
                                    [(102, 720), (114, 720), (115, 778), (120, 783), (113, 798), (107, 797), (104, 783), (106, 778)]]],
                lines=[(101, 200, 109, 790, 10)], fg=[[(226, 230), (262, 230), (262, 720), (232, 720)]], flame=[(82, 10, 125, 146)]),
+  'nineteen': dict(h=160, alpha=True),   # Phase 223: it comes with its own ground cut away (nineteen-mix.py)
 }
 
 
+def cut_alpha(name, o):   # a painting that is cut out already: its haze is kept where it is more than half there, and its edge darkened as the others' are
+    im = cv2.imread(os.path.join(HERE, 'src', name + '.png'), -1).astype(np.float32); al = im[..., 3] / 255; ys, xs = np.where(al > 0.5); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    H = o['h']; W = round((x1 - x0) * H / (y1 - y0)); A = al[y0:y1, x0:x1]; a = cv2.resize(A, (W, H), interpolation=cv2.INTER_AREA)
+    rgb = cv2.resize(im[y0:y1, x0:x1, :3] * A[..., None], (W, H), interpolation=cv2.INTER_AREA) / np.maximum(a, 1e-4)[..., None]; rgb = np.clip(rgb + 0.6 * (rgb - cv2.GaussianBlur(rgb, (0, 0), 0.9)), 0, 255)
+    keep = (a > o.get('edge', 0.55)).astype(np.uint8); c, l, st, _ = cv2.connectedComponentsWithStats(keep, connectivity=4); keep = l == 1 + st[1:, 4].argmax()
+    print(name, W, H, 'scale', round(H / (y1 - y0), 4), 'from', (x0, y0)); return np.dstack([rgb, keep * 255.0]).astype(np.uint8)
+
+
 def cut(name, o):
+    if o.get('alpha'): return cut_alpha(name, o)
     im = cv2.imread(os.path.join(HERE, 'src', name + '.jpg')); h, w = im.shape[:2]
     lab = cv2.cvtColor(cv2.GaussianBlur(im, (3, 3), 0), cv2.COLOR_BGR2LAB).astype(float)
     e = np.concatenate([lab[:, 4:26], lab[:, w - 26:w - 4]], 1); bg = cv2.GaussianBlur(np.median(e, 1).reshape(h, 1, 3), (1, 41), 0)

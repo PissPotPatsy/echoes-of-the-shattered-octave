@@ -273,6 +273,8 @@ const ANCHORAGE94 = (function () {
       px(x, '#9cc8ff', 20 + dl, 50, 126, 5); px(x, '#f4fbff', 20 + dl, 51, 126, 2);   // the bar
       if (pose === '_a2') for (let k = 0; k < 14; k++) px(x, '#ffffff', 24 + k * 9, 46 + ((h2(k, 3) * 12) | 0), 2, 6);   // the haul: the bar crackles along its length
     };
+    // (Phase 223) its painting (js/assets.js, tools/art/foes221) is lit by itself where the light runs over it, and only there: all of it lit drowned the faces
+    if (Engine.setEmissive) for (const pose of ['', '_w1', '_w2', '_a1', '_a2']) { const s = Engine.sprites['p94_nineteen' + pose]; if (s && s.data) { const m = new Uint8Array(s.w * s.h); for (let i = 0; i < m.length; i++) { const v = s.data[i], b = v >>> 16 & 255; m[i] = (v >>> 24) && b > 214 && b > (v & 255) + 34 ? 1 : 0; } Engine.setEmissive('p94_nineteen' + pose, m); } }
     for (const pose of ['', '_w1', '_w2', '_a1', '_a2']) add('p94_nineteen' + pose, 150, 170, undefined, nineteen(pose), (r, gg, b, a) => a > 0 && b > 200);   // self-lit, with no light of their own on top of them (that washes them warm): the cold light stands by the capstan
     add('p94_capstan', 110, 120, 1.5, (x) => {
       for (let j = 30; j < 112; j++) { const k = Math.abs((j - 70) / 42), w = 22 + (k > 0.7 ? 8 : 0); px(x, g((58 - k * 26) | 0), 55 - w, j, w * 2, 1); }
@@ -512,6 +514,7 @@ const ANCHORAGE94 = (function () {
     if (inDeep) once(7, TX.deep, '', 8000);
     const kl = G.ents.find((e) => e && e._p94 === 'klight'); if (kl && kp) { kl.hidden = !!(kp.dead || kp.hidden); kl.glow = kl.hidden ? 0 : 0.3; }
     if (kp && !kp.dead && !kp.hidden) {
+      kp.glow = 0.3; kp.lightCol = [32, 58, 98];                                             // (Phase 223) seen in the dark by its own light, however far it is from the capstan's
       const d = Math.hypot(kp.x - P.capstan[0], kp.y - P.capstan[1]);
       if (d > LEASH) { kp.x = P.capstan[0] + (kp.x - P.capstan[0]) * LEASH / d; kp.y = P.capstan[1] + (kp.y - P.capstan[1]) * LEASH / d; }
       if (inDeep) {
