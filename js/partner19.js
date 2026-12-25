@@ -1378,6 +1378,8 @@ const PARTNER19 = (function () {
     // not in the contract: the tests and the report read these
     B, TX, LIST, validateCard, chooseTarget, drawHook, frameOf, downFrame, toneColour, coopFigures, FIG, story,
     stats: S.stats, wireNet: net.wire,
+    // (Phase 219) the partner put down by something that is not a blow (js/press219.js: the eight seconds)
+    fell(src) { if (S.active && S.pp && !S.down) { S.pp.hp = 0; partnerDown(src); } },
   };
   Object.defineProperties(api, { S: { get: () => S, enumerable: false }, earned: { get: () => S.earned, enumerable: true } });
   return api;

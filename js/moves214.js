@@ -26,11 +26,11 @@
 //  Every pose and timing below is [PROPOSED] (the books give the moments, not the frames); the owner, 22 Dec: "the poses
 //  work for now", to be revamped before the game is done. Ruled 22 Dec: the death 3.6 s ("the death should be 3.6"); the
 //  blow order and the glass-arm press left by the owner to Claude, who decided (Rulings of 22 Dec): the shoulder blow and the head-height
-//  swing in turn, the shoulder first; the press only after a blow that lands on a glass arm.
+//  swing in turn, the shoulder first. Since Phase 219 (the owner, 24 Dec 19:48) any blow that lands draws the press.
 //  THE PRESS ON HIS BELT (Phase 217; the owner, 24 Dec 2026: "the proctors press should be on his belt until a blow
 //  lands"; Book One's 419 proctor "went for his belt", l.112). The painting has it in his left hand: it is lifted off,
-//  hung at a belt painted on his robe [PROPOSED: a plain dark leather belt, the tines down], and comes into his hand only
-//  in the blow with the press, after which he hangs it back [PROPOSED]. The game's own picture of a proctor
+//  hung at a belt painted on his robe [a plain dark leather belt, approved 24 Dec; PROPOSED: the tines down], and comes into his hand only
+//  when a blow lands; tried for the neck and failed, it goes back [PROPOSED] (js/press219.js). The game's own picture of a proctor
 //  (Engine.sprites.proctor, which the proctors standing about as people are drawn from) shows it at the belt too.
 //
 //  Rules kept: presentation only (nothing here touches health, blow timing, positions, loot rolls or saves); no
@@ -260,6 +260,15 @@ const MOVES214 = (() => {
   const PR_DRAW = Object.assign(T(0.35, 0.25, 0.9), { wpn: R0D([-8, 18, 104], [0.06, 0.12, 0.99], 30), armL: L0([25, 12, 106], [0.9, -0.3, -0.4]), twC: 0.2, lean: -0.02, headPitch: 0.08, legL: { a: 0.2, k: 0.15, f: 0 }, legR: { a: -0.15, k: 0.1, f: 0 } });
   const PR_STRIKE = Object.assign(T(-0.62, 0.05, 0.78), { wpn: R0D([-10, 20, 104], [0.02, 0.1, 0.99], 30), armL: L0([12, 23, 110], [0.9, -0.2, -0.4]), twC: -0.1, lean: 0.06, fwd: 2, headPitch: 0.15, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.2, k: 0.1, f: 0 } });
   const PR_HOLD = Object.assign(T(0.12, 0.4, 0.91), { wpn: R0D([-17, 10, 96], [-0.02, 0.2, 0.97], 30), armL: L0([24, 21, 114], [0.9, -0.2, -0.4]), twC: -0.05, lean: 0.1, fwd: 4, headPitch: 0.18, legL: { a: 0.4, k: 0.35, f: 0 }, legR: { a: -0.3, k: 0.1, f: -0.1 } });
+  // (Phase 219) the press drawn: "with his rod up and his fork low, the way they were trained" (B3/P2:1317). The rod upright
+  // before his right shoulder, the press low in the left hand, its tines toward you
+  const READY_P = Object.assign(T(0.05, 0.72, 0.69), { wpn: R0D([-15, 12, 108], [-0.1, 0.12, 0.98], 45, POLE_R0), armL: L0([17, 17, 96], [0.9, -0.3, -0.4]), twC: -0.12, lean: 0.07, headPitch: 0.12 }, STANCE);
+  // drawn back low by his hip as he steps; then up and past the side of your head to the back of your neck, he close over
+  // you (from in front, as you see him, his sleeve goes by your face; js/press219.js brings him near)
+  const NK_WIND = Object.assign(T(0.1, 0.72, 0.68), { wpn: R0D([-15, 8, 112], [-0.2, 0.05, 0.98], 45, POLE_R0), armL: L0([22, 6, 98], [0.9, -0.5, -0.3]), twC: 0.4, twP: 0.12, lean: 0.04, headPitch: 0.1, legL: { a: 0.15, k: 0.2, f: 0 }, legR: { a: -0.25, k: 0.15, f: 0 } });
+  const NK_TAKE = Object.assign(T(0.16, 0.95, 0.27), { wpn: R0D([-19, 23, 97], [-0.15, 0.1, 0.98], 20, POLE_R0), armL: L0([25, 21, 123], [0.9, -0.2, -0.5]), twC: -0.3, twP: -0.08, lean: 0.07, fwd: 11, headPitch: 0.16, legL: { a: 0.5, k: 0.5, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.2 } });
+  const NK_HOLD_A = Object.assign({}, NK_TAKE, { lean: 0.08, fwd: 12, headPitch: 0.2, headYaw: 0.08, sway: -0.8 });
+  const NK_HOLD_B = Object.assign({}, NK_TAKE, { lean: 0.06, fwd: 11, headPitch: 0.16, headYaw: 0.02, sway: 0.8 });
   // down on one knee (hurt hard), the rod's foot on the ground, the press hand at his belt
   // down on one knee (hurt hard, B1/15:112): the whole figure drops about a third of his height (sink: the legs are under
   // the robe, so the robe gathers on the ground rather than a knee being drawn), leaning in, head down, the left hand on
@@ -280,8 +289,18 @@ const MOVES214 = (() => {
     strikeSweep: { cut: [0, 0.5], n: 14, keys: [[0, X(SW_BACK, { turn: -0.5 })], [0.16, X(SW_MID, { turn: -0.25 })], [0.32, X(SW_HIT, { turn: 0.1 })], [0.5, X(SW_OUT, { turn: 0.4 })], [0.72, X(SW_OUT, { turn: 0.42 })], [0.86, R({ wpn: SIDE([-10, 18, 106]), turn: 0.15 })], [1, R({})]] },
     strikeCarry: { cut: [0, 0.4], n: 16, keys: [[0, X(SW_BACK, { turn: -0.5 })], [0.13, X(SW_MID, { turn: -0.25 })], [0.26, X(SW_HIT, { turn: 0.1 })], [0.4, X(SW_OUT, { wpn: R0D([10, 30, 111], [0.97, 0.2, 0.02], SLIDE), turn: 0.45, fwd: 10 })], [0.62, X(SW_CARRY, { turn: 0.55 })], [0.8, X(SW_CARRY, { turn: 0.5, fwd: 18 })], [1, R({ fwd: 6 })]] },
     // the press after the blow across the shoulders, and after the blow at the head (whichever he wound up for)
-    strikePressS: { cut: [0, 0.22], n: 22, keys: [[0, X(SH_UP, { turn: -0.35 })], [0.08, X(SH_MID, { turn: -0.15 })], [0.16, X(SH_HIT, { turn: 0.12 })], [0.27, S(PR_REACH)], [0.29, S(PR_TAKE)], [0.38, S(PR_DRAW)], [0.47, S(PR_STRIKE)], [0.6, S(PR_HOLD)], [0.82, X(PR_HOLD, { headPitch: 0.24 })], [0.92, S(PR_TAKE)], [0.94, S(PR_REACH)], [1, R({})]] },
-    strikePressW: { cut: [0, 0.22], n: 22, keys: [[0, X(SW_BACK, { turn: -0.5 })], [0.08, X(SW_MID, { turn: -0.25 })], [0.16, X(SW_HIT, { turn: 0.1 })], [0.27, S(PR_REACH)], [0.29, S(PR_TAKE)], [0.38, S(PR_DRAW)], [0.47, S(PR_STRIKE)], [0.6, S(PR_HOLD)], [0.82, X(PR_HOLD, { headPitch: 0.24 })], [0.92, S(PR_TAKE)], [0.94, S(PR_REACH)], [1, R({})]] },
+    strikePressS: { cut: [0, 0.22], n: 22, keys: [[0, X(SH_UP, { turn: -0.35 })], [0.08, X(SH_MID, { turn: -0.15 })], [0.16, X(SH_HIT, { turn: 0.12 })], [0.27, S(PR_REACH)], [0.29, S(PR_TAKE)], [0.38, S(PR_DRAW)], [0.47, S(PR_STRIKE)], [0.6, S(PR_HOLD)], [0.82, X(PR_HOLD, { headPitch: 0.24 })], [1, S(READY_P)]] },
+    strikePressW: { cut: [0, 0.22], n: 22, keys: [[0, X(SW_BACK, { turn: -0.5 })], [0.08, X(SW_MID, { turn: -0.25 })], [0.16, X(SW_HIT, { turn: 0.1 })], [0.27, S(PR_REACH)], [0.29, S(PR_TAKE)], [0.38, S(PR_DRAW)], [0.47, S(PR_STRIKE)], [0.6, S(PR_HOLD)], [0.82, X(PR_HOLD, { headPitch: 0.24 })], [1, S(READY_P)]] },
+    // (Phase 219) the blow lands on someone with no glass arm: he draws the press and holds it low, for the neck
+    strikeDrawS: { cut: [0, 0.27], n: 18, keys: [[0, X(SH_UP, { turn: -0.35 })], [0.1, X(SH_MID, { turn: -0.15 })], [0.2, X(SH_HIT, { turn: 0.12 })], [0.34, X(SH_OUT, { turn: 0.25 })], [0.56, S(PR_REACH)], [0.6, S(PR_TAKE)], [0.8, S(PR_DRAW)], [1, S(READY_P)]] },
+    strikeDrawW: { cut: [0, 0.27], n: 18, keys: [[0, X(SW_BACK, { turn: -0.5 })], [0.1, X(SW_MID, { turn: -0.25 })], [0.2, X(SW_HIT, { turn: 0.1 })], [0.34, X(SW_OUT, { turn: 0.35 })], [0.56, S(PR_REACH)], [0.6, S(PR_TAKE)], [0.8, S(PR_DRAW)], [1, S(READY_P)]] },
+    readyP: { n: 1, keys: [[0, S(READY_P)], [1, S(READY_P)]] },
+    walkP: { n: 8, loop: true, keys: [0, 1].map((k) => [k, Object.assign({}, READY_P, { base: 'walk', bph: k, legL: undefined, legR: undefined, quiet: 1 })]) },
+    windNeck: { n: 9, keys: [[0, S(READY_P)], [0.5, X(NK_WIND, { turn: -0.05, twC: 0.2 })], [1, X(NK_WIND, { turn: -0.2 })]] },
+    strikeNeck: { cut: [0, 0.8], n: 7, keys: [[0, X(NK_WIND, { turn: -0.2 })], [0.4, X(NK_TAKE, { fwd: 6, armL: L0([24, 20, 110], [0.9, -0.3, -0.4]) })], [1, S(NK_TAKE)]] },
+    holdNeck: { n: 8, loop: true, keys: [[0, S(NK_HOLD_A)], [0.5, S(NK_HOLD_B)], [1, S(NK_HOLD_A)]] },
+    // it closes on nothing: his hand comes back, and the press goes to his belt again
+    strikeNeckMiss: { cut: [0, 0.35], n: 14, keys: [[0, X(NK_WIND, { turn: -0.2 })], [0.16, X(NK_TAKE, { fwd: 6, armL: L0([24, 20, 110], [0.9, -0.3, -0.4]) })], [0.34, X(NK_TAKE, Object.assign(T(-0.6, 0.7, 0.35), { twC: -0.5, turn: 0.15, armL: L0([8, 25, 118], [0.9, -0.1, -0.3]) }))], [0.6, S(PR_DRAW)], [0.82, S(PR_TAKE)], [0.86, S(PR_REACH)], [1, R({})]] },
     flinchBack: { n: 4, keys: [[0, R({})], [0.3, R({ wpn: SIDE([-18, 7, 100]), armL: L0([13, 4, 94]), lean: -0.096, fwd: -4, headPitch: -0.2, legL: { a: 0.2, k: 0.3, f: 0 }, legR: { a: -0.1, k: 0.25, f: 0 } })], [1, R({})]] },
     flinchL: { n: 4, keys: [[0, R({})], [0.3, R({ wpn: SIDE([-21, 7, 100]), armL: L0([10, 8, 94]), sway: -5, twC: 0.35, lean: -0.06, headYaw: 0.3, headPitch: -0.1 })], [1, R({})]] },
     flinchR: { n: 4, keys: [[0, R({})], [0.3, R({ wpn: SIDE([-15, 11, 98]), armL: L0([20, 6, 94]), sway: 5, twC: -0.25, lean: -0.06, headYaw: -0.3, headPitch: -0.1 })], [1, R({})]] },
@@ -299,12 +318,13 @@ const MOVES214 = (() => {
       [0.6, S(Object.assign({ wpn: R0D([-22, 8, 98], [-0.45, 0.2, 0.87], 0), armL: L0([16, 10, 96]), lean: 0.16, headPitch: 0.6, sink: 48 }, LEGS_DOWN))],
       [1, S(Object.assign({ wpn: R0D([-24, 6, 96], [-0.7, 0.2, 0.68], 0), armL: L0([18, 10, 95]), lean: 0.26, headPitch: 0.8, sway: -3, sink: 56 }, LEGS_DOWN))]] },
   };
-  const DUR = { Shoulder: 0.42, Sweep: 0.46, Carry: 0.72, PressS: 1.15, PressW: 1.15 };   // the blow after its wind-up, in seconds
-  // The order (the owner left it to Claude, who decided; Rulings of 22 Dec): the blow across the shoulders and the blow at
-  // the head, in turn, the shoulders first. The press (ruled the same day): a blow that lands on a glass arm (js/game.js
-  // sets G.glassLock) is shown as that blow and then the press; against a player with no glass arm he does not
-  // use it yet. (That is the game's gap, not the books': there it takes any person's name in eight seconds at the neck, Book
-  // One ch. 15 l.128, Book Three Part Two l.1313 to 1351. Put to the owner on 24 Dec, Phase 218.) A sweep that strikes nothing carries him a stride on [PROPOSED, B1/15:154].
+  // (Phase 219) hurt or down with the press drawn, he keeps it: the same moves, the left hand low with the press in it
+  for (const k of ['flinchBack', 'flinchL', 'flinchR', 'kneel', 'stagger']) MOVES[k + 'P'] = Object.assign({}, MOVES[k], { keys: MOVES[k].keys.map(([t, q]) => [t, Object.assign({}, q, T(0.05, 0.72, 0.69))]) });
+  const DUR = { Shoulder: 0.42, Sweep: 0.46, Carry: 0.72, PressS: 1.15, PressW: 1.15, DrawS: 0.95, DrawW: 0.95, Neck: 0.26, NeckMiss: 0.85 };   // the blow after its wind-up, in seconds
+  // The order of the rod (the owner left it to Claude, 22 Dec): the blow across the shoulders and the blow at the head, in
+  // turn, the shoulders first. A sweep that strikes nothing carries him a stride on [PROPOSED, B1/15:154]. A blow that lands
+  // (Phase 219, js/press219.js, the owner 24 Dec 19:48) draws the press, and the next is the press at the neck: struck on
+  // the rod first when the arm is glass, for that locks it (B1/15:120 to 128, B3/P2:1617 to 1621).
   const ORDER = ['Shoulder', 'Sweep'];
   const HEAVY = 6;   // [PROPOSED] a blow of this many points or more puts him down on one knee
   const FORCE = { v: null };   // (tools: one blow every time, for films; never set in play)
@@ -333,7 +353,7 @@ const MOVES214 = (() => {
   const F = E.register({ key: 'proctor', sprite: 'proctor', id: ID, MOVES, REST, NUM, poseFn, choose, DIE: 3.6, dieAt: [0.2, 0.55],
     LT: { title: 'The fallen Proctor', lead: 'You search the body. The oilcloth is cold and wet, and the mesh hides nothing now.', empty: 'He carries nothing you can use.', take: 'Take', all: 'Take all', leave: 'Leave', label: 'A fallen Catalogue Proctor (search)' },
     // the blows that can follow each wind-up (js/moves203.js paints their first frames ahead while he winds up)
-    follows: (mv) => (mv === 'windShoulder' ? ['strikeShoulder', 'strikePressS'] : mv === 'windSweep' ? ['strikeSweep', 'strikeCarry', 'strikePressW'] : null),
+    follows: (mv) => (mv === 'windShoulder' ? ['strikeShoulder', 'strikePressS'] : mv === 'windSweep' ? ['strikeSweep', 'strikeCarry', 'strikePressW'] : mv === 'windNeck' ? ['strikeNeck', 'strikeNeckMiss'] : null),
     keepLast: true, dropModel: true,
     onDeath(g) { if (reading && G.flags && G.flags.wg_sable_read) g.m203pre = { mv: 'stop', dur: 1.5 }; } });
 
@@ -347,21 +367,28 @@ const MOVES214 = (() => {
     const d = e.def || {}, M = e._m || (e._m = { mv: 'idle', t: 0, blows: 0, var: 'Shoulder', hurt0: 0, ph: 0 });
     M.t += dt;
     // which blow is next: counted with his own steps (e._p214n, below), or on a co-op guest as the host says (e._p214sw)
-    const upNext = () => FORCE.v || (e._p214sw != null ? (e._p214sw ? 'Sweep' : 'Shoulder') : ORDER[(e._p214n == null ? M.blows : Math.max(0, e._p214n - (fell ? 1 : 0))) % ORDER.length]);
-    const windOf = (v) => (v === 'PressW' || v === 'Carry' ? 'Sweep' : v === 'PressS' ? 'Shoulder' : v);   // the wind-up a blow begins from
+    const PR = typeof PRESS219 !== 'undefined' && PRESS219 ? PRESS219 : null, has = !!e.p219d, upNext = () => FORCE.v || (has ? 'Neck' : null) || (e._p214sw != null ? (e._p214sw ? 'Sweep' : 'Shoulder') : ORDER[(e._p214n == null ? M.blows : Math.max(0, e._p214n - (fell ? 1 : 0))) % ORDER.length]);
+    const windOf = (v) => (v === 'PressW' || v === 'Carry' ? 'Sweep' : v === 'PressS' ? 'Shoulder' : v === 'NeckMiss' ? 'Neck' : v);   // the wind-up a blow begins from
     // a blow fell: the new fight's wind-up ended (it landed, or swung at air), or the game's cooldown wound up again
     // (rising edges, so a slow frame cannot miss one; on a co-op guest's copy the host's blow arrives as _atk)
     const atk = e._atk || 0, fell = (M.s200 === 'wind' && e.s200 !== 'wind' && !(e.stun > 0)) || (atk > (M.atk0 || 0) + 0.05) || (M.cool0 != null && (e.cool || 0) > M.cool0 + 0.5 && e.s200 !== 'wind' && M.s200 !== 'wind');
-    if (fell && !(M.strikeT > 0)) {
+    // (Phase 219) one blow can say so on two or three frames running; but a new one, well after the last began, is shown even
+    // if the last one's picture has not run out (a slow page: a co-op guest lost a blow so)
+    if (fell && (!(M.strikeT > 0) || M.t > 0.6)) {
       let v = M.next || upNext();
+      if (v === 'Neck' && !e._p214did) v = ORDER[M.blows % ORDER.length];   // (drawn by this very blow, or put away since)
       // what the blow did (Phase 217: told by his own step, or by the host in co-op): it locked a glass arm, and the press
       // is what follows; or it took nothing, and a sweep carries him a stride on; or it struck (or was turned aside)
       if (e._p19pb != null && e._p214sw != null && !FORCE.v) v = e._p214sw ? 'Sweep' : 'Shoulder';
       const did = e._p214did; e._p214did = null;
-      if (did === 'press' && !/^Press/.test(FORCE.v || '')) v = v === 'Sweep' ? 'PressW' : 'PressS';
+      if (did === 'hold') v = 'Neck'; else if (did === 'neck') v = 'NeckMiss';
+      else if (did === 'press' && !/^Press/.test(FORCE.v || '')) v = v === 'Sweep' ? 'PressW' : 'PressS';
+      else if (did === 'hit' && v === 'Neck') v = 'DrawS';   // (someone else has them already: his rod again, the press kept)
+      else if (did === 'hit' && has && !FORCE.v && (v === 'Sweep' || v === 'Shoulder')) v = v === 'Sweep' ? 'DrawW' : 'DrawS';
       else if (did === 'miss' && v === 'Sweep' && !FORCE.v) v = 'Carry';
       M.var = v; M.next = null; M.blows++; M.dur = DUR[v]; M.strikeT = e.stun > 0 && did == null ? 0 : M.dur; M.mv = 'strike' + v; M.t = 0;   // (a wind-up broken before it fell: no blow to show after the stagger)
     }
+    if (M.next === 'Neck' && !has) M.next = null;   // (Phase 219: put away before it fell)
     M.s200 = e.s200; M.cool0 = e.cool || 0; M.atk0 = atk;
     if (M.strikeT > 0) M.strikeT -= dt;
     // hit: a flinch away from the blow, or (a heavy one) down on one knee and up; never a sound of his own
@@ -373,25 +400,28 @@ const MOVES214 = (() => {
     }
     M.hurt0 = e._hurt || 0; M.hp0 = e.hp;
     if (M.flinchT > 0) M.flinchT -= dt;
-    let mv, prog = null;
-    if (e.stun > 0) mv = 'stagger';
+    let mv, prog = null; const held = !!(PR && PR.holding(e));
+    if (held) { if (!(M.strikeT > 0 && M.var === 'Neck')) M.strikeT = 0; M.flinchT = 0; M.next = null; }
+    if (e.stun > 0) mv = has ? 'staggerP' : 'stagger';
     else if (M.strikeT > 0) { mv = 'strike' + M.var; prog = 1 - M.strikeT / M.dur; }
-    else if (M.flinchT > 0) { mv = M.flinch; prog = 1 - M.flinchT / M.flinchDur; }
+    else if (held) mv = 'holdNeck';
+    else if (M.flinchT > 0) { mv = M.flinch + (has ? 'P' : ''); prog = 1 - M.flinchT / M.flinchDur; }
     else if (e._p19wind && !(e._strike > 0)) { if (!M.next) M.next = upNext(); mv = 'wind' + windOf(M.next); prog = clamp(M.mv === mv ? M.t / 0.45 : 0, 0, 1); }   // a co-op guest: the host says he is winding up
     else if (e.state === 'chase' && (e.s200 === 'wind' || (d.reach && e.cool != null && e.cool < 0.38 && Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y) < d.reach + 0.35 && !(typeof STRIKE200 !== 'undefined' && STRIKE200.S.on)))) {
       if (!M.next) M.next = upNext();
       const Wd = typeof STRIKE200 !== 'undefined' ? STRIKE200.windOf(e) : 0.38;
       mv = 'wind' + windOf(M.next); prog = clamp(1 - (e.cool || 0) / Math.max(0.05, Wd), 0, 1);
-    } else if ((e._spd || 0) > 0.25) { mv = 'walk'; M.ph = (M.ph || 0) + (e._spd || 0) * dt / 1.15; prog = M.ph % 1; }   // a stride cycle every 1.15 cells, as the painted walk
+    } else if ((e._spd || 0) > 0.25) { mv = has ? 'walkP' : 'walk'; M.ph = (M.ph || 0) + (e._spd || 0) * dt / 1.15; prog = M.ph % 1; }   // a stride cycle every 1.15 cells, as the painted walk
+    else if (has) mv = 'readyP';
     else if (e.state === 'chase') mv = M.mv === 'alert' && M.t < 0.4 ? 'alert' : M.mv === 'idle' ? 'alert' : 'ready';   // (only from standing still: after a walk the rod is already down at his side)
     else mv = 'idle';
     if (mv !== M.mv) { M.mv = mv; M.t = 0; }
     const m = MOVES[mv];
     if (!m) return null;
     if (prog == null) {
-      const period = mv === 'stagger' ? 1.4 : mv === 'alert' ? 0.4 : 1;
+      const period = mv === 'stagger' || mv === 'staggerP' ? 1.4 : mv === 'holdNeck' ? 2 : mv === 'alert' ? 0.4 : 1;
       prog = m.loop ? (M.t / period) % 1 : clamp(M.t / period, 0, 1);
-      if (reduced() && (mv === 'idle' || mv === 'ready' || mv === 'stagger')) prog = 0;
+      if (reduced() && (mv === 'idle' || mv === 'ready' || mv === 'stagger' || mv === 'staggerP' || mv === 'holdNeck')) prog = 0;
     }
     const i = m.loop ? Math.floor(prog * m.n) % m.n : Math.round(prog * (m.n - 1));
     return { mv, i };
@@ -412,9 +442,12 @@ const MOVES214 = (() => {
   try {
     if (typeof enemyUpdate === 'function') { const _eu = enemyUpdate; enemyUpdate = function (e) {
       if (!e || e.sprite !== 'proctor' || e.kind !== 'enemy' || e.dead) return _eu.apply(this, arguments);
-      const was = cur, wind = e.s200 === 'wind', cool = e.cool || 0; cur = { e, hit: false, lock: false, guest: false };
+      const was = cur, wind = e.s200 === 'wind', cool = e.cool || 0, neck = !!e.p219d, PR = typeof PRESS219 !== 'undefined' && PRESS219 ? PRESS219 : null, had = !!(PR && PR.holding(e)); cur = { e, hit: false, lock: false, guest: false };
       try { return _eu.apply(this, arguments); } finally {
         const c = cur; cur = was;
+        // (Phase 219) the press at the neck: it took hold, or it closed on nothing; and while he holds there is no blow
+        if (had) return; const miss = e.p219miss; e.p219miss = false;
+        if (neck && (miss || (PR && PR.holding(e)))) { e._p214did = miss ? 'neck' : 'hold'; e._p214tell = 'neck'; return; }
         const fell = c.hit || (wind && e.s200 !== 'wind' && !(e.stun > 0) && !e.dead) || (!wind && e.s200 !== 'wind' && !(e.s200miss > 0) && (e.cool || 0) > cool + 0.5);
         // (a glove that lets the press off, js/gear201.js: then it was only a blow)
         // (the review) a new wind-up: what the last blow did is no longer told, so one broken before it falls says nothing
@@ -432,7 +465,7 @@ const MOVES214 = (() => {
   function wire(e, striking, winding) {
     if (!e || e.sprite !== 'proctor' || !(striking || winding)) return 0;
     const n = e._p214n || 0, k = striking && e._p214tell ? Math.max(0, n - 1) : n;   // (no word of what it did: the wind-up was broken, and the blow is still to come)
-    return (striking && e._p214tell === 'press' ? 1024 : 0) | (striking && e._p214tell === 'miss' ? 2048 : 0) | (ORDER[k % ORDER.length] === 'Sweep' ? 4096 : 0);
+    return (striking && e._p214tell === 'press' ? 1024 : 0) | (striking && e._p214tell === 'miss' ? 2048 : 0) | (striking && e._p214tell === 'neck' ? 8192 : ORDER[k % ORDER.length] === 'Sweep' ? 4096 : 0);
   }
   try {
     if (typeof wgTick === 'function') { const _wg = wgTick; wgTick = function () { reading = !!(G.flags && !G.flags.wg_sable_read); try { return _wg.apply(this, arguments); } finally { reading = false; } }; }

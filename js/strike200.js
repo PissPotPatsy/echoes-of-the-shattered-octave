@@ -214,7 +214,9 @@ const STRIKE200 = (function () {
         // not winding yet. A first blow (cooldown at nothing) is given its wind-up; then the game's own step runs, and
         // only if that step really counted the cooldown down (it does not for a hound afraid of glass, a netted or
         // routed foe, one under a disguise's eye...) and it has come within the wind-up is the foe committed.
-        if (inReach && e.cool <= 0) { e.cool = W; e.s200miss = 2; }   // (s200miss: not a blow just struck, for the guest's picture, js/sync19.js)
+        // (Phase 219) in co-op also when it is not in reach of the one it was after: it may turn to the other of you in this
+        // very step (js/partner19.js chooseTarget), and used to strike them then with no wind-up at all
+        if (e.cool <= 0 && (inReach || (typeof PARTNER19 !== 'undefined' && PARTNER19.S && PARTNER19.S.active))) { e.cool = W; e.s200miss = 2; }   // (s200miss: not a blow just struck, for the guest's picture, js/sync19.js)
         const c0 = e.cool, r = run(this, arguments, e);
         if (inReach && e.state === 'chase' && !(e.stun > 0) && e.cool < c0 && e.cool > 0 && e.cool <= W + 1e-6) {
           e.s200 = 'wind'; e.s200n = Math.max(1, Math.round(e.cool * 60)) * (STEP / 2); st.enemyWinds++;

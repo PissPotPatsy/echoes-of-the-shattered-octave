@@ -602,5 +602,5 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
   // (12 Dec 2026: queued on arrival, one a frame built ahead, each at the latest when first painted; see riggable)
   if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { const r = _lm.apply(this, arguments); try { if (GFX.paintfolk !== false && typeof G !== 'undefined' && G.ents) { if (PAINTFOLK.lazy) PAINTFOLK.enqueue(G.ents); else PAINTFOLK.warm(G.ents); } } catch (err) { /* stays still */ } return r; }; }
   // (Phase 218; the owner, 24 Dec 2026: "yes just remove the option for moving paintings") there is no Options row: the
-  // people always move. GFX.paintfolk stays for the tests that look at the still art underneath; nothing in the game sets it.
+  // people always move. GFX.paintfolk stays for the tests that look at the still art underneath; nothing in the game leaves it off.
 })();

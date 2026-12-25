@@ -69,9 +69,15 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: the Proctor's press stays on his belt
+## New: eight seconds
 
-The Catalogue Proctor now carries his brass hand-press on his belt. It comes into his hand only after one of his blows lands on a glass arm: he takes it, strikes it on his rod, holds it up beside his hood, ringing, and hangs it back. He makes no sound when he is hurt. In co-op both players now see the same blow: the press, the hit, or the miss that carries him past. The full moves of the Proctor and the Carillon Legionnaire can no longer be switched off, and neither can the townsfolk's movement: the "Moving paintings" option is gone.
+The Catalogue Proctor now fights as he does in the books. His rod breaks you, and his press finishes it. Once one of his blows lands, he draws the brass hand-press, and his next blow goes for the back of your neck. If he gets it there you cannot walk, swing or sing. The note sounds, and your name stands on the screen and goes letter by letter. You have eight seconds to tear loose: strike, or pull away, again and again. The longer you wait, the less you mind. A partner or a companion can save you by hitting him. After eight seconds you are nobody.
+
+<img src="screenshots/p219-the-press.gif" alt="A Catalogue Proctor lands a blow, draws his press, and holds it to the back of the player's neck while the player's name loses its letters; then the player tears loose" width="100%">
+
+## Also new: the Proctor's press stays on his belt
+
+The Catalogue Proctor carries his brass hand-press on his belt until one of his blows lands. On a glass arm he strikes it on his rod first, and the arm locks. He makes no sound when he is hurt. In co-op both players see the same blow: the press, the hit, or the miss that carries him past. The full moves of the Proctor and the Carillon Legionnaire can no longer be switched off, and neither can the townsfolk's movement: the "Moving paintings" option is gone.
 
 ## Also new: the Proctor's full moves
 
