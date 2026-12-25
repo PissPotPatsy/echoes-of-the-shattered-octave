@@ -62,6 +62,11 @@ New moves in `js/moves214.js`: the blow and the draw (two), standing and walking
 
 When a Proctor dies the game still says "The bell goes still", the Legionnaire's line. He is no bell. Not changed here.
 
+## Two older co-op faults found on the way, and fixed
+
+- **A blow with no wind-up** (`js/strike200.js`, since Phase 200). On the step in which a foe turned from one traveller to the other it could strike at once: the wind-up was reckoned for the one it had been after, and the blow went to the one it turned to. It winds up first now, whoever it turns to. Only in co-op; alone, nothing changes.
+- **A blow the guest did not see.** On a slow page the picture of the blow with the press ran on into the next blow, which was then not shown. It is shown now.
+
 ## The review (24 Dec) and what was fixed
 
 Two reviewers, one for the code and one for the lore and the documents.
@@ -78,7 +83,7 @@ Two reviewers, one for the code and one for the lore and the documents.
 ## The checks
 
 - `test/press219.test.js`, new (16 checks): the draw, the hold, the letters, eight seconds (to within 0.15 s), four ways of struggling, the fading, what breaks the hold, the slip and the parry, the glass arm, one hold at a time, the moves drawn, no random numbers, the note.
-- `test/coopproctor217.test.js` (17, was 9): the hold on both screens, the guest's name, no step, the partner down at eight seconds, the guest tearing loose.
+- `test/coopproctor217.test.js` (18, was 9): the hold on both screens, the guest's name, no step, the partner down at eight seconds, the guest tearing loose.
 - SUITES_HERE
 
 ## Skills used

@@ -372,7 +372,9 @@ const MOVES214 = (() => {
     // a blow fell: the new fight's wind-up ended (it landed, or swung at air), or the game's cooldown wound up again
     // (rising edges, so a slow frame cannot miss one; on a co-op guest's copy the host's blow arrives as _atk)
     const atk = e._atk || 0, fell = (M.s200 === 'wind' && e.s200 !== 'wind' && !(e.stun > 0)) || (atk > (M.atk0 || 0) + 0.05) || (M.cool0 != null && (e.cool || 0) > M.cool0 + 0.5 && e.s200 !== 'wind' && M.s200 !== 'wind');
-    if (fell && !(M.strikeT > 0)) {
+    // (Phase 219) one blow can say so on two or three frames running; but a new one, well after the last began, is shown even
+    // if the last one's picture has not run out (a slow page: a co-op guest lost a blow so)
+    if (fell && (!(M.strikeT > 0) || M.t > 0.6)) {
       let v = M.next || upNext();
       if (v === 'Neck' && !e._p214did) v = ORDER[M.blows % ORDER.length];   // (drawn by this very blow, or put away since)
       // what the blow did (Phase 217: told by his own step, or by the host in co-op): it locked a glass arm, and the press
