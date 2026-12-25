@@ -23,7 +23,8 @@ Phases 214 and 217 said that in the books the press only locks glass. That is wr
 ## The checks
 
 - `test/moves214.test.js` (37 checks; two new, both red on the old code), `test/paintfolk76.test.js` (41; one new).
-- SUITES_HERE
+- **Suites, all green:** moves214 (37), moves203 (23), paintfolk76 (41), coopproctor217 (9), order158 (12), pixelfolk75 (38), presets (7), access (47), strike200 (20), seize205 (11), creature-life (1), walk206 (40), bell69 (35), church55 (13), rite43 (34), cinematic24 (6), organum179 (30), townsfolk (4), people148 (28), folk14 (25), horizon20 (9), air11 (64), bestiary20a (4), bestiary20b (5), enemy-fx (1), sprites21 (9), r3d21 (24), creatures (8), gpu18 (20), light21 (21), partner19 (20), sync19 (75), pwa18 (89), desktop (73).
+- **The review:** two reviewers. The code: nothing serious; two test names now say what they measure. The documents: the roadmap's order of work moved out of the middle of C10 to C13, three line references corrected, and the older French rule struck. Noted for the owner: the row "Pixel folk (pilot)" in Options now changes almost nothing.
 
 ## Skills used
 
