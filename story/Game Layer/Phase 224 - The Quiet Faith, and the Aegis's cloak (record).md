@@ -12,10 +12,10 @@ It was built by nine subagents under one hand, by the owner's word of 25 Decembe
 |---|---|
 | Looked at, he stops dead. Come near him and he backs off, facing you. Either player's eyes will do it | the approved list. The numbers, and that he stands still as a post, are added |
 | Not looked at, he runs, low and without a sound, wide round you to a place behind your back | the approved list; "He makes no sound at all when he runs" (the game's own words for him, `js/data.js` l.1127) |
-| The one you are looking at signs past you, one-handed (1.2 s), and that is the cue of the one behind you | one signs while another goes round: the approved list. One-handed: "she signed, one-handed, sharp" (Book Two, Part Two, l.979). The cue is added |
+| The one you are looking at signs past you, one-handed (1 s), and that is the cue of the one behind you | one signs while another goes round: the approved list. One-handed: "she signed, one-handed, sharp" (Book Two, Part Two, l.979). The cue is added |
 | The three signs are QUIET, GO and GIVE | the three Mags teaches (`js/wilds.js` l.183 to 185). That he uses them here is added |
 | Strike the one who signs, or have a post or a wall between the two, and there is no cue | added, from "You cannot say *behind you*" and "what was left was hands and eyes" (Book Two, Part One Ch1-3, l.137) |
-| Behind you he crouches (0.7 s) and reaps at your legs. You go at half speed for 2.2 s | the reaping stroke is in the approved list; the limp is added. No book has such a stroke |
+| Behind you he crouches (0.6 s) and reaps at your legs (8 to 14). A guard does not stop it. You go at half speed for 2.2 s | the reaping stroke is in the approved list; the limp is added. No book has such a stroke |
 | While he crouches, his shadow lies on the ground past your feet. You are never warned by a noise | added, from "in a quiet a shadow was the only thing that still told the truth" (Book Two, Part One Ch4-7, l.1387) |
 | Turn round and he breaks off | the approved list |
 | Put your back to a tree, a stone, a wall or your partner, and nobody comes in behind you | a tree is in the approved list; the rest is added |
@@ -24,12 +24,14 @@ It was built by nine subagents under one hand, by the owner's word of 25 Decembe
 
 Four rules were added so that the fight never stands still:
 
+- Three or more spread round you at once when it begins.
 - When all of them are in your eye, one breaks after 2.5 s and runs for your back. He is bold for 4 s, and being looked at does not stop him.
-- When none of them has got to you for 6 s, or for 4 s with your back to something, the nearest comes in from the front and cuts.
-- One who has waited 3.5 s behind you comes without his cue.
+- One who has waited 3 s behind you comes without his cue.
 - One who is alone needs no cue.
 
-So two things in the approved list are not quite so any more. "They will not come at your face": now and then one does. "Put your back to a tree and they have no way in": they have none from behind.
+None of them ever comes at your face, and with your back to something they have no way in, as the approved list has it. The Deacon still walks to you there, with his bell.
+
+BALANCE_HERE
 
 ## The Deacon of the Unrung Bell
 
@@ -44,7 +46,7 @@ So two things in the approved list are not quite so any more. "They will not com
 | Brings it down over your head | the approved list; "the quiet came down over him like a lid" (Book Two, Part Two, l.1151) |
 | Under it: dark bronze, a thin rim of light at the bottom, and your own heart. You can walk. You cannot sing, and your voice runs out of you (3 a second) | the approved list has you "see and hear nothing". The heart is "by bone, not by ear" (l.1153). The rim of light and the lost voice are added |
 | Any swing knocks it off, once it has been on for half a second. It does not ring | "strike it from inside and it flies off" is the approved list's. That it does not ring keeps the game's words true: "It has never made a sound" (`js/data.js`) |
-| He goes to where it lies and stoops for it (1.4 s). There is no bell for 6 s | added |
+| He goes to where it lies and stoops for it (1.4 s). There is no bell for 6 s. A blow that staggers him brings it down too | added |
 | Leave it on, and after 6 s he takes it back himself, or, if you have walked off from him, it slips off you | added |
 | Put down, he sits on his heels with the bell in his lap | added |
 
@@ -74,6 +76,8 @@ The painting had a red cloth in its right hand, in the fight too. In the book th
 - **No sounds.** None of them makes any: not noticing you, not struck, not dying. The blows themselves are still heard.
 - **The Felted Clapper** (the trophy) said the bell had a clapper. Now it was "taken out so that the bell would never ring, and kept, wrapped in grey felt". [PROPOSED]
 - **No whistle.** A Tongueless could drop a Hush-Whistle, which keeps off the Hush he prays to. He carries none. Honey and coin come as often as before.
+- **The cloak in its left hand.** The words had it against its chest, or on an empty peg. They say what the book and the picture show now.
+- **No ripples.** The rings on the ground and the captions that show sounds no longer show any of them.
 - **Empty hands in the Cloister.** Go back there after the cloak is given, and the Aegis's words said it still held it. Now: "Its hands are empty. It chimes, softly, the alto line."
 
 ## How it is made
@@ -92,9 +96,11 @@ The host decides and the guest sees it. Either player's eyes stop a brother, and
 
 - All the numbers are guesses until he has played.
 - These are Claude's and not in the approved list:
-  - The Tongueless: the cue, and losing it; which three signs they are; the shadow; the limp; a stone, a wall or your partner in place of a tree; the short cut; the bold one; the one who comes in from the front; the one who tires of waiting; that one alone needs no cue; his death and its line.
+  - The Tongueless: the cue, and losing it; which three signs they are; the shadow; the limp; a stone, a wall or your partner in place of a tree; that no guard stops the reap; the short cut; the spreading out; the bold one; the one who tires of waiting; that one alone needs no cue; his death and its line.
   - The Deacon: that he never strikes; the bell held out first, and stepping away from it; the rim of light, the heart and the lost voice; that no Song can be sung; that it comes off without ringing; his stooping for it; his taking it back after 6 s; his death.
-  - Looted, a Tongueless's own little bell "has no clapper either". It is only as true as the painting, which shows none.
+- Some of what this is built on belongs to Vesper in Book Two: the shadow is Vane's, fighting her (l.1387), and "like a lid" and "by bone" are her quiet closing on Kaelen (l.1151 to 1153). Only the manner is borrowed. Nothing here has her frost, her sickle-daggers or a silence that walks with her.
+- Three things are a little like Phase 221's: a man who backs off and strikes when he cannot (the Outrider), no Song near a bell (the Hushwarden), and stooping for a dropped thing (Mallow).
+- Two of the ending pictures still show the cloak at the Aegis's chest (`js/screens.js` l.463 and 464). They want redrawing.
 - **Mags's hearing: two lines for him to rule on.** The book: "she had been deaf since the day she was born" (Book One, l.1327). Two lines of the game say she once heard. Neither is recorded, and both have French. Nothing has been changed.
 
   | Where | Now | Proposed |
