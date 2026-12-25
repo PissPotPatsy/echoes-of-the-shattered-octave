@@ -63,6 +63,24 @@ const MOVES214 = (() => {
       m.owner[i] = S; let k = 1; const d = o === R ? 1 : -1; while (k < 20 && m.owner[i + d * k] === o) k++; if (m.owner[i + d * k] === S) m.thick[i] = Math.min(m.thick[i], m.thick[i + d * k]);
     }
   }
+  // (Phase 218; the owner, 24 Dec: "just fix it now") the waist. The robe below the belt took in the cloth painted between
+  // his body and his sleeves, so it began ten pixels wider than the waist above it, and as deep as at the hem: a box's lid at
+  // every twist. That cloth now goes with the sleeve it lies against, the robe widens from the waist down (WAIST: its left
+  // and right edge at the first row and at the last), and it is shallower at the waist than at the shoulders and the hem.
+  const WAIST = { y0: 64, y1: 88, l0: 16.6, l1: 10.6, r0: 44.4, r1: 51.4 };
+  const depthAt = (y) => { const e = (a, b) => { const t = Math.max(0, Math.min(1, (y - a) / (b - a))); return t * t * (3 - 2 * t); }; return 1 - 0.3 * e(40, 64) + 0.3 * e(72, 140); };
+  function shapeWaist(m) {
+    const at = (n) => m.parts.findIndex((P) => P.name === n), R = at('armFR'), L = at('armFL'), S = at('skirt'), T = at('torso');
+    for (let y = Math.floor(WAIST.y0 * m.K); y < WAIST.y1 * m.K; y++) {
+      const py = (y + 0.5) / m.K, u = (py - WAIST.y0) / (WAIST.y1 - WAIST.y0), l = WAIST.l0 + (WAIST.l1 - WAIST.l0) * u, r = WAIST.r0 + (WAIST.r1 - WAIST.r0) * u;
+      for (const [arm, d] of [[R, 1], [L, -1]]) {
+        const own = []; for (let x = 0; x < m.W0; x++) { const i = y * m.W + x, px = (x + 0.5) / m.K; if ((m.owner[i] === S || m.owner[i] === T) && (d > 0 ? px < l : px > r)) own.push(i); }
+        if (!own.length) continue; const edge = d > 0 ? Math.min(...own) - 1 : Math.max(...own) + 1, held = m.owner[edge] === arm;
+        for (const i of own) if (held) { m.owner[i] = arm; m.thick[i] = Math.min(m.thick[i], m.thick[edge]); } else { m.owner[i] = -1; m.al[i] = 0; m.data[i] = 0; }
+      }
+    }
+    for (let y = 0; y < m.H; y++) { const k = depthAt((y + 0.5) / m.K); if (k < 1) for (let x = 0; x < m.W0; x++) { const i = y * m.W + x; if (m.owner[i] === S || m.owner[i] === T) m.thick[i] = Math.max(0.9, m.thick[i] * k); } }
+  }
   function paintBelt(m) {
     const cloth = new Set(m.parts.map((P, i) => (P.name === 'torso' || P.name === 'skirt' ? i : -1)).filter((i) => i >= 0));
     for (let y = Math.floor(BELT.y0 * m.K); y < BELT.y1 * m.K; y++) for (let x = Math.floor(BELT.x0 * m.K); x < BELT.x1 * m.K; x++) {
@@ -111,8 +129,8 @@ const MOVES214 = (() => {
     ],
     // (Phase 217) the press at his belt: the point of its grip that the belt holds (from), where on him that is (at), how
     // far before the middle of him (depth) and its turn there (tines down, a little aslant)
-    belt: { at: [42, 71], from: [49.9, 62], depth: 16.5, turn: Math.PI + 0.1 },
-    touch(m) { trimSleeves(m); paintBelt(m); fillGrip(m); },
+    belt: { at: [42, 71], from: [49.9, 62], depth: 12.6, turn: Math.PI + 0.1, tines: [0.18, 0, 0.98] },
+    touch(m) { trimSleeves(m); shapeWaist(m); paintBelt(m); fillGrip(m); },
     round: 1, fillOne: (x, y) => y > 65 && x < 30,   // (below his right fist the robe runs on under the rod to the sleeve's gap)
     mend: 1.3,   // how far past a lifted thing's edge the robe is painted back in (its dark outline goes with it)
     pose: ID, gen: { stride: 0.18 },
@@ -235,10 +253,13 @@ const MOVES214 = (() => {
   // (Phase 217) from the belt: his left hand goes to the grip (PR_REACH), takes it (PR_TAKE: the same pose, the press now in
   // the hand), and at the end hangs it back
   const PR_REACH = { wpn: R0D([-10, 18, 102], [0.1, 0.2, 0.97], 40), armL: L0([12, 17, 96], [0.9, -0.2, -0.4]), twC: 0.1, lean: 0.06, fwd: 3, headPitch: 0.2, legL: { a: 0.35, k: 0.3, f: 0 }, legR: { a: -0.25, k: 0.1, f: 0 } };
-  const PR_TAKE = Object.assign({}, PR_REACH, { press: 1 });
-  const PR_DRAW = { press: 1, wpn: R0D([-6, 18, 104], [0.08, 0.12, 0.99], 30), armL: L0([18, 6, 112], [0.9, -0.3, -0.3]), twC: 0.25, lean: -0.02, headPitch: 0.08, legL: { a: 0.2, k: 0.15, f: 0 }, legR: { a: -0.15, k: 0.1, f: 0 } };
-  const PR_STRIKE = { press: 1, wpn: R0D([-6, 20, 104], [0.08, 0.12, 0.99], 30), armL: L0([-1, 24, 108], [0.8, -0.2, -0.5]), twC: -0.1, lean: 0.06, fwd: 2, headPitch: 0.15, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.2, k: 0.1, f: 0 } };
-  const PR_HOLD = { press: 1, wpn: R0D([-14, 10, 94], [0.05, 0.3, 0.95], 30), armL: L0([6, 30, 112], [0.9, -0.2, -0.4]), twC: 0.05, lean: 0.12, fwd: 4, headPitch: 0.2, legL: { a: 0.4, k: 0.35, f: 0 }, legR: { a: -0.3, k: 0.1, f: -0.1 } };
+  // (Phase 218) he draws it clear of his body, tines up, strikes it on the rod across his chest, and holds it up beside his
+  // hood and before him, where it shows against the air and not against the robe (T: which way the tines point)
+  const T = (x, y, z) => ({ press: 1, pdx: x, pdy: y, pdz: z });
+  const PR_TAKE = Object.assign({}, PR_REACH, T(0.1, 0.35, -0.93));
+  const PR_DRAW = Object.assign(T(0.35, 0.25, 0.9), { wpn: R0D([-8, 18, 104], [0.06, 0.12, 0.99], 30), armL: L0([25, 12, 106], [0.9, -0.3, -0.4]), twC: 0.2, lean: -0.02, headPitch: 0.08, legL: { a: 0.2, k: 0.15, f: 0 }, legR: { a: -0.15, k: 0.1, f: 0 } });
+  const PR_STRIKE = Object.assign(T(-0.62, 0.05, 0.78), { wpn: R0D([-10, 20, 104], [0.02, 0.1, 0.99], 30), armL: L0([12, 23, 110], [0.9, -0.2, -0.4]), twC: -0.1, lean: 0.06, fwd: 2, headPitch: 0.15, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.2, k: 0.1, f: 0 } });
+  const PR_HOLD = Object.assign(T(0.12, 0.4, 0.91), { wpn: R0D([-17, 10, 96], [-0.02, 0.2, 0.97], 30), armL: L0([24, 21, 114], [0.9, -0.2, -0.4]), twC: -0.05, lean: 0.1, fwd: 4, headPitch: 0.18, legL: { a: 0.4, k: 0.35, f: 0 }, legR: { a: -0.3, k: 0.1, f: -0.1 } });
   // down on one knee (hurt hard), the rod's foot on the ground, the press hand at his belt
   // down on one knee (hurt hard, B1/15:112): the whole figure drops about a third of his height (sink: the legs are under
   // the robe, so the robe gathers on the ground rather than a knee being drawn), leaning in, head down, the left hand on
@@ -281,14 +302,15 @@ const MOVES214 = (() => {
   const DUR = { Shoulder: 0.42, Sweep: 0.46, Carry: 0.72, PressS: 1.15, PressW: 1.15 };   // the blow after its wind-up, in seconds
   // The order (the owner left it to Claude, who decided; Rulings of 22 Dec): the blow across the shoulders and the blow at
   // the head, in turn, the shoulders first. The press (ruled the same day): a blow that lands on a glass arm (js/game.js
-  // sets G.glassLock) is shown as that blow and then the press; against a player with no glass arm he never uses it
-  // (in the books it only locks glass). A sweep that strikes nothing carries him a stride on [PROPOSED, B1/15:154].
+  // sets G.glassLock) is shown as that blow and then the press; against a player with no glass arm he does not
+  // use it yet. (That is the game's gap, not the books': there it takes any person's name in eight seconds at the neck, Book
+  // One ch. 15 l.128, Book Three Part Two l.1313 to 1351. Put to the owner on 24 Dec, Phase 218.) A sweep that strikes nothing carries him a stride on [PROPOSED, B1/15:154].
   const ORDER = ['Shoulder', 'Sweep'];
   const HEAVY = 6;   // [PROPOSED] a blow of this many points or more puts him down on one knee
   const FORCE = { v: null };   // (tools: one blow every time, for films; never set in play)
 
   // the skeleton's own numbers for a pose (as js/moves203.js poseFn, with the left arm's own length and no breath)
-  const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn', 'sink', 'press', 'rest'];
+  const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn', 'sink', 'press', 'pdx', 'pdy', 'pdz', 'rest'];
   const ELBOW = [-0.45, 0.3, -0.84];   // where js/pixelfolk75.js sends the elbow of a hand on a haft
   function poseFn(q) {
     return (animate, phase, opt) => {

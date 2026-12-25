@@ -20,7 +20,8 @@
 //  PAINTFOLK.frame(id, anim, f, octant)    -> an engine sprite { w, h, data, hs, cx, emit } (cached, least-recent dropped)
 //  PAINTFOLK.render(id, anim, phase, yaw)  uncached
 //  PAINTFOLK.source(id, sprite)            give a painting by hand (tests, tools); in the game Engine.sprites is read
-//  Art switch GFX.paintfolk (Options -> Graphics & access, "Moving paintings"). Nothing is saved; no game random numbers.
+//  Always on: the Options row "Moving paintings" went in Phase 218. (GFX.paintfolk is the tests' switch.) Nothing is saved; no
+//  game random numbers.
 // ============================================================
 'use strict';
 
@@ -233,7 +234,7 @@ const PAINTFOLK = (() => {
     if (rig.emit) { emit = new Uint8Array(N); for (let i = 0; i < N; i++) if (al[i]) { const c = data[i]; if (rig.emit(R_(c), G_(c), B_(c))) emit[i] = 1; } }
     const v3 = (p) => [(p[0] - rig.cx) * K, 0, (sp.h - p[1]) * K], J0 = {};
     for (const k in rig.J) J0[k] = v3(rig.J[k]);
-    const belt = rig.belt ? { at: v3(rig.belt.at), from: v3(rig.belt.from), depth: rig.belt.depth * K, turn: rig.belt.turn } : null;
+    const belt = rig.belt ? { at: v3(rig.belt.at), from: v3(rig.belt.from), depth: rig.belt.depth * K, turn: rig.belt.turn, tines: rig.belt.tines || null } : null;
     return { id, rig, poseId: rig.pose || id, spH: sp.h, hs0: sp.hs || 1, dy0: sp.dy || 0, data, W, W0, H, owner, thick, parts: parts.filter((P) => !P.empty), J0, belt, emit, hairRow: (rig.hair || 0) * K };
   }
 
@@ -281,7 +282,11 @@ const PAINTFOLK = (() => {
     // (Phase 217) a thing hung at the belt (the Proctor's hand-press): on the hips, a little before the robe, until the
     // pose takes it in the left hand (P.press, 0 the belt, 1 the hand)
     if (M.belt) {
-      const b = M.belt; if ((P.press || 0) >= 0.5) { const f = T.armFL; set('press', f.R, f.c, f.j0); }
+      const b = M.belt; if ((P.press || 0) >= 0.5) {
+        // (Phase 218) in the hand it keeps the way the pose points its tines (P.pdx, pdy, pdz), whatever the forearm does
+        const f = T.armFL, D = [P.pdx || 0, P.pdy || 0, P.pdz || 0];
+        if (b.tines && (D[0] || D[1] || D[2])) set('press', fromTo(b.tines, D), add(f.c, mv(f.R, sub(b.from, f.j0))), b.from); else set('press', f.R, f.c, f.j0);
+      }
       else set('press', mm(Rp, [cos(b.turn), 0, sin(b.turn), 0, 1, 0, -sin(b.turn), 0, cos(b.turn)]), add(root, mv(Rp, [b.at[0] - J0.root[0], b.depth, b.at[2] - J0.root[2]])), b.from);
     }
     // the lower foot stands on the ground; (Phase 214) a pose may sink the whole figure below it (P.sink, painting pixels):
@@ -528,7 +533,7 @@ const PAINTFOLK = (() => {
     cache.set(key, s); if (cache.size > CAP) cache.delete(cache.keys().next().value);
     return s;
   }
-  const API = { K, COUNT, enlarge, ids: () => Object.keys(RIGS), has: (id) => !!model(id), ready, riggable, warm, enqueue, ahead, queue, lazy: true, rigFor, autorig, source: (id, sp) => { given.set(id, sp); models.delete(id); rigOf.delete(id); }, alias: (id, src, rig, when, own) => { ALIAS.set(id, { src, rig, when, own }); models.delete(id); rigOf.delete(id); refs.delete(id); }, forget: (id) => { models.delete(id); refs.delete(id); for (const k of Array.from(cache.keys())) if (k.startsWith(id + '|')) cache.delete(k); }, render, frame, cache, model, canAttack: (id) => PF.canAttack(id), stats: () => ({ models: models.size, frames: cache.size, waiting: 0}) };
+  const API = { K, COUNT, modelOf: (id) => model(id), enlarge, ids: () => Object.keys(RIGS), has: (id) => !!model(id), ready, riggable, warm, enqueue, ahead, queue, lazy: true, rigFor, autorig, source: (id, sp) => { given.set(id, sp); models.delete(id); rigOf.delete(id); }, alias: (id, src, rig, when, own) => { ALIAS.set(id, { src, rig, when, own }); models.delete(id); rigOf.delete(id); refs.delete(id); }, forget: (id) => { models.delete(id); refs.delete(id); for (const k of Array.from(cache.keys())) if (k.startsWith(id + '|')) cache.delete(k); }, render, frame, cache, model, canAttack: (id) => PF.canAttack(id), stats: () => ({ models: models.size, frames: cache.size, waiting: 0}) };
   return API;
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PAINTFOLK;
@@ -596,22 +601,6 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
   // the people of a place are rigged as you arrive in it; anyone who turns up later is rigged when first drawn
   // (12 Dec 2026: queued on arrival, one a frame built ahead, each at the latest when first painted; see riggable)
   if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { const r = _lm.apply(this, arguments); try { if (GFX.paintfolk !== false && typeof G !== 'undefined' && G.ents) { if (PAINTFOLK.lazy) PAINTFOLK.enqueue(G.ents); else PAINTFOLK.warm(G.ents); } } catch (err) { /* stays still */ } return r; }; }
-  if (typeof renderAccessibilityMenu === 'function' && typeof document !== 'undefined') {
-    const _acc = renderAccessibilityMenu;
-    renderAccessibilityMenu = function () {
-      const r = _acc.apply(this, arguments);
-      try {
-        const grid = document.querySelector('#modal-panel .ctl-grid');
-        if (grid && !document.getElementById('gfx-paintfolk')) {
-          const label = document.createElement('span'); label.className = 'gfx-label'; label.appendChild(document.createTextNode('Moving paintings '));
-          const sm = document.createElement('small'); sm.className = 'muted'; sm.textContent = 'everyone keeps their painting, sharpened, and walks, talks and strikes with real limbs'; label.appendChild(sm);
-          const b = document.createElement('button'); b.className = 'dfbtn small'; b.id = 'gfx-paintfolk'; b.type = 'button'; b.setAttribute('aria-label', 'Moving paintings');
-          const sync = () => { b.textContent = GFX.paintfolk !== false ? 'On' : 'Off'; b.setAttribute('aria-pressed', GFX.paintfolk !== false ? 'true' : 'false'); };
-          b.onclick = () => { GFX.paintfolk = GFX.paintfolk === false; if (typeof GFX.changed === 'function') GFX.changed(); sync(); };
-          sync(); grid.appendChild(label); grid.appendChild(b);
-        }
-      } catch (e) { /* the menu still opens without the row */ }
-      return r;
-    };
-  }
+  // (Phase 218; the owner, 24 Dec 2026: "yes just remove the option for moving paintings") there is no Options row: the
+  // people always move. GFX.paintfolk stays for the tests that look at the still art underneath; nothing in the game sets it.
 })();

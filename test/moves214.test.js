@@ -329,6 +329,18 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       for (const k in r) { assert.equal(r[k].hand, 0, k + ' ' + JSON.stringify(r)); assert.ok(r[k].belt > 25, k + ' ' + JSON.stringify(r)); }
     });
 
+    await step('(Phase 218, the owner: "just fix it now") the waist: from every side, in every blow, the robe below the belt begins no wider than the waist above it', async () => {
+      const r = await Q(() => { const M = PAINTFOLK.modelOf('proctor214'), K = PAINTFOLK.K, at = (n) => M.parts.find((P) => P.name === n), S = at('skirt'), T = at('torso');
+        const span = (P, y) => { let a = 1e9, b = -1, t = 0; for (let x = 0; x < M.W0; x++) { const i = y * K * M.W + x; if (M.owner[i] === P.id) { a = Math.min(a, x); b = Math.max(b, x); t = Math.max(t, M.thick[i]); } } return { w: (b - a) / K, t: t / K }; };
+        const waist = span(T, 62), rows = []; let last = waist.w, jump = 0; for (let y = 67; y < 100; y++) { const q = span(S, y); rows.push(q.w); jump = Math.max(jump, q.w - last); last = q.w; } return { waist: waist.w, top: rows[0], jump, dWaist: span(S, 72).t, dHem: span(S, 138).t }; });
+      assert.ok(r.top - r.waist < 3, 'the robe starts at the waist\'s width ' + JSON.stringify(r)); assert.ok(r.jump < 3.1, 'and widens a little at a time ' + JSON.stringify(r)); assert.ok(r.dHem - r.dWaist > 3, 'and is deeper at the hem ' + JSON.stringify(r));
+    });
+
+    await step('(Phase 218) the press held up shows from the front and both sides: brass against the air, clear of his robe', async () => {
+      const r = await Q(() => { const out = {}; for (const o of [0, 1, 2, 6, 7]) for (const m of ['strikePressS', 'strikePressW']) { const s = MOVES214.getFrame(m, 14, o, true); let brass = 0, clear = 0; for (let y = 6; y < s.h * 0.45 | 0; y++) for (let x = 2; x < s.w - 2; x++) { const c = s.data[y * s.w + x], R = c & 255, B = c >>> 16 & 255; if ((c >>> 24) < 100 || R - B < 34) continue; brass++; let air = 0; for (const d of [-7, 7]) { const q = s.data[y * s.w + x + d]; if (x + d < 0 || x + d >= s.w || (q >>> 24) < 100) air++; } if (air) clear++; } out[m + o] = [brass, clear]; } return out; });
+      for (const k in r) assert.ok(r[k][0] > 60, k + ' the press is seen ' + JSON.stringify(r)); for (const k of ['strikePressS0', 'strikePressS7', 'strikePressS2']) assert.ok(r[k][1] > 50, k + ' and stands clear ' + JSON.stringify(r));
+    });
+
     await step('(Phase 217) co-op, what the host sends: the press, the miss and which blow, only while he winds up or strikes; the guest\'s copy shows the same', async () => {
       const r = await Q(() => {
         const W = MOVES214.wire, e = { sprite: 'proctor', _p214n: 0 }, out = {};
