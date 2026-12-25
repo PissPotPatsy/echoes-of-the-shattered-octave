@@ -124,7 +124,7 @@ const RIPPLES = (() => {
     if (!set.on || typeof G === 'undefined' || !G.map) return;
     if (name === 'thunder') { sky(); return; }
     if (name === 'enemy') {
-      const ev = args[1]; if (!FOE_EVENTS[ev]) return;
+      const ev = args[1]; if (!FOE_EVENTS[ev] || (args[0] && args[0].faith)) return;   // (Phase 224) js/audio.js makes no sound for the Quiet Faith: nothing to show
       const src = sourceOf('enemy', args); if (!src) return;
       spawn(ev, 'enemy', src.x, src.y, src);
       return;
@@ -134,7 +134,7 @@ const RIPPLES = (() => {
   }
 
   // ---- things seen by watching rather than hearing: foes' footfalls, doors that move -----------------
-  function quietFoe(e) { const d = e.def || {}; return !!(d.quiet || d.hushkin); }   // the Hush makes no sound, so it makes no ripple
+  function quietFoe(e) { const d = e.def || {}; return !!(d.quiet || d.hushkin || d.faith); }   // the Hush makes no sound, so it makes no ripple; (Phase 224) nor do the Quiet Faith
   function tick() {
     if (!set.on || typeof G === 'undefined' || !G.map || !G.ents || G.state !== 'play') return;
     const L = listener(); if (!L) return;

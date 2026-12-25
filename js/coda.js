@@ -20,7 +20,7 @@ function startPart4() {
   hide('#event'); hide('#death'); closeModal();
   part4State();
   const L = [];
-  L.push(`Eleven hundred pounds overloaded: a press, an archivist${f.sable_with ? '' : ' the Reach will not name'}, twenty-one survivors${f.aegis_follow ? ', and a nine-foot automaton coming up the mast-ladder with a red cloak held to its chest' : ''}. The Kestrel lifts off the water of Whisper-Grove like a cart going uphill.`);
+  L.push(`Eleven hundred pounds overloaded: a press, an archivist${f.sable_with ? '' : ' the Reach will not name'}, twenty-one survivors${f.aegis_follow ? ', and a nine-foot automaton coming up the mast-ladder with a red cloak folded in its left fist' : ''}. The Kestrel lifts off the water of Whisper-Grove like a cart going uphill.`);
   L.push('An hour out, an Office cutter comes out of the mist behind you, hunting by sound: a brass listening-horn on the bow, grey canopy, OC-742 on the hull. A courier-cutter: four hard little tanks and no envelope, too light to carry anything but paper and proctors. She does not need to see you. The Kestrel\'s own hold has four hundred and thirty-two people murmuring in it. Hetty packs blankets round every crate, and Vane flies the canopy at forty feet. The cutter puts a grapnel into the Kestrel\'s rail, and the line goes taut, and Vane\'s hand goes to the boarding axe.');
   L.push('<i>In 414 a tonal trench opened under the Wave-Cutter\'s tow, and he held the axe for ten heartbeats, looking at his first mate through the spray, before he cut the hawser. Forty-eight men.</i>');
   showEvent('Part Four — Coda: Ten Heartbeats', L.join('<br><br>'), [

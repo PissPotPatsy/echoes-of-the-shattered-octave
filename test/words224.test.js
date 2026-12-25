@@ -55,6 +55,24 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       const d = await page.evaluate(() => [ITEMS.p15_t_deacon.name, ITEMS.p15_t_deacon.desc, ITEMS.unrungbell.desc]);
       assert.equal(d[0], 'The Felted Clapper'); assert.ok(/taken out/.test(d[1]) && /kept/.test(d[1]) && /grey felt/.test(d[1]), d[1]); assert.ok(/no clapper/.test(d[2]));
     });
+    await step('(the Aegis) before it has taken the cloak its hand is over the eleventh peg; after, the cloak is over the fingers of its left hand (Book One l.4846), and none is held to its chest', async () => {
+      const r = await page.evaluate(() => {
+        const keep = G.flags, o = {}, wg = (f) => { G.flags = Object.assign({ aegis_calmed: true, aegis_spoke: true }, f); return NPCS.aegis_wg.quest(G); }, dw = (f) => { G.flags = Object.assign({ aegis_calmed: true, aegis_follow: true, part4: true }, f); return NPCS.aegis_dw.quest(G); };
+        try { o.left = wg({}).choices[1].f(G); o.follow = wg({ aegis_follow: true }).text; o.fire = dw({}).text; o.kept = dw({ cloak_kept: true }).text; o.given = [wg({ aegis_follow: true, cloak_given: true }).text, dw({ cloak_given: true }).text]; } finally { G.flags = keep; }
+        return o;
+      });
+      assert.ok(/eleventh peg/.test(r.left) && !/empty peg/.test(r.left), r.left);
+      for (const k of ['follow', 'fire', 'kept']) assert.ok(/over the fingers of its left hand/.test(r[k]) && !/chest/.test(r[k]), k + ': ' + r[k]);
+      assert.ok(r.given.every((t) => !/red cloak/.test(t)), JSON.stringify(r.given));
+    });
+    await step('(the Aegis) the end of Part Three and the start of Part Four say the same: folded in its left fist on the ladder (l.5502), and the cloak still on its peg if it was left', async () => {
+      const r = await page.evaluate(() => {
+        const o = {}, page_ = () => document.body.textContent.replace(/\s+/g, ' '), keep = Object.assign({}, G.flags), end = (f) => { Object.assign(G.flags, { aegis_calmed: false, aegis_follow: false, aegis_destroyed: false }, f); G.state = 'play'; bookOneEnd1(); return page_(); };
+        o.follow = end({ aegis_calmed: true, aegis_follow: true }); o.left = end({ aegis_calmed: true }); G.flags = keep; return o;
+      });
+      assert.ok(/coming up the mast-ladder with a red cloak folded in its left fist/.test(r.follow) && !/held to its chest/.test(r.follow));
+      assert.ok(/kneels by the eleventh peg, where the red cloak hangs/.test(r.left) && !/eleven empty pegs/.test(r.left));
+    });
     await step('no page errors', async () => { assert.deepEqual(errors, []); });
   } catch (e) { failed++; console.log('FAIL ' + (e && e.stack || e)); }
   await browser.close();
