@@ -253,7 +253,7 @@ const TRACE = () => {
       await guest.evaluate(() => {
         window.__seen = { strike: 0, a2: 0, wind: 0, a1: 0, hurt: 0, deaths: 0 };
         const _af = animFrame;
-        animFrame = function () { const r = _af.apply(this, arguments); for (const e of G.ents) { if (e.kind === 'enemy' && !e.dead) { if (e._p19pb & 16) __seen.strike++; if (e._p19pb & 32) __seen.wind++; if (e._p19pb & 64) __seen.hurt++; if (e.animSprite === e.sprite + '_a2') __seen.a2++; if (e.animSprite === e.sprite + '_a1') __seen.a1++; } if (e._fx19 && e.deathArt && !e._counted) { e._counted = true; __seen.deaths++; } } return r; };
+        animFrame = function () { const r = _af.apply(this, arguments); for (const e of G.ents) { if (e.kind === 'enemy' && !e.dead) { if (e._p19pb & 16) __seen.strike++; if (e._p19pb & 32) __seen.wind++; if (e._p19pb & 64) __seen.hurt++; const mv = typeof QUIET224 !== 'undefined' && QUIET224 && (QUIET224.show(e) || {}).mv, fig = !!e._m203 || (typeof MOVES221 !== 'undefined' && MOVES221 && Object.values(MOVES221.FIGS).some((F) => F.sheet.sprite === e.sprite)); if (e.animSprite === e.sprite + '_a2' || (fig && (mv === 'reap' || mv === 'cut'))) __seen.a2++; if (e.animSprite === e.sprite + '_a1' || (fig && (mv === 'crouch' || mv === 'cut'))) __seen.a1++; /* (Phase 224: a Tongueless is a moving figure now, and has no such frames: what he is seen to do is asked of js/quiet224.js) */ } if (e._fx19 && e.deathArt && !e._counted) { e._counted = true; __seen.deaths++; } } return r; };
       });
       const n = await host.evaluate(() => {
         // seeded: the same three Tongueless, in the same places, on the host's own (seeded) stream
@@ -266,19 +266,21 @@ const TRACE = () => {
       await until(guest, (n) => G.ents.filter((e) => e.kind === 'enemy' && !e.dead && !e.hidden).length === n, n);
       const xp0 = await host.evaluate(() => PARTNER19.earned.xp);
       // the guest presses its attack (the touch button) and the host swings, each at the nearest one
-      const face = () => { const c = Engine.cam; let best = null, bd = 1e9; for (const e of G.ents) if (e.kind === 'enemy' && !e.dead && !e.hidden) { const d = Math.hypot(e.x - c.x, e.y - c.y); if (d < bd) { bd = d; best = e; } } if (best) Engine.cam.dir = Math.atan2(best.y - c.y, best.x - c.x); return best ? bd : -1; };
+      // (Phase 224: a Tongueless runs round behind whoever is not looking at him, so each of the two goes to one and stays with him until he is down, as a player does)
+      const face = () => { const c = Engine.cam; let best = null, bd = 1e9; const was = window.__mine; if (was && !was.dead && !was.hidden && G.ents.includes(was)) { best = was; bd = Math.hypot(was.x - c.x, was.y - c.y); } else for (const e of G.ents) if (e.kind === 'enemy' && e.type === 'tongueless' && !e.dead && !e.hidden) { const d = Math.hypot(e.x - c.x, e.y - c.y); if (d < bd) { bd = d; best = e; } } if (best) Engine.cam.dir = Math.atan2(best.y - c.y, best.x - c.x); window.__mine = best; return best ? bd : -1; };
       let rounds = 0;
       for (; rounds < 140; rounds++) {
         const left = await host.evaluate(() => __group.filter((e) => !e.dead).length);
         if (!left) break;
         const dg = await guest.evaluate(`(${face})()`);
+        await guest.evaluate((w) => { G.keys = w ? { w: true } : {}; }, dg > 1.4);
         if (dg > 0) await guest.evaluate(() => attack(['slash right', 'slash left', 'chop down'][(Date.now() >> 9) % 3]));
         const dh = await host.evaluate(`(${face})()`);
         if (dh > 0 && dh < 1.6) await host.evaluate(() => attack('slash right'));
         else if (dh > 0) await host.evaluate(() => { const c = Engine.cam; c.x += Math.cos(c.dir) * 0.3; c.y += Math.sin(c.dir) * 0.3; });
         await host.waitForTimeout(350);
       }
-      await host.evaluate(() => __unseed());
+      await guest.evaluate(() => { G.keys = {}; }); await host.evaluate(() => __unseed());
       const res = await host.evaluate(() => ({ alive: G.ents.filter((e) => e.kind === 'enemy' && !e.dead && !e.hidden).length, dead: __group.filter((e) => e.dead).length, earned: PARTNER19.earned, xp: PARTNER19.snapshot().xpEarned, hostHits: PARTNER19.stats.hostHits, partnerHits: PARTNER19.stats.partnerHits }));
       await guest.waitForTimeout(800);
       let seen = null;

@@ -13,9 +13,8 @@
 //                    crouches. Turn round and he breaks off. Strike the one who signs, or have a post between the two, and there
 //                    is no cue. Put your back to a tree, a stone, a wall or your partner and nobody comes behind it. He is not
 //                    helpless in front: cornered, or pressed close, he makes one short frightened cut, which can be parried.
-//                    So that the fight never stands still: when you have all of them in your eye, one at a time breaks and runs for it;
-//                    when none has got to you for a while, or your back is kept, one at a time comes in from the front and cuts;
-//                    and one who has waited long behind you for a cue comes without it.
+//                    None of them comes at your face. When you have all of them in your eye, one at a time breaks and runs for
+//                    your back; and one who has waited there long for a cue comes without it. Three or more open by spreading round you at once.
 //    The Deacon      never strikes, never runs and never harms. He lifts the bell with no clapper: all sound stops near him, no Song
 //                    can be sung, and his brothers, who never needed a word, come faster. He walks to you with it and holds it over
 //                    your head, slowly, like a kindness: step away. Or it comes down: "the quiet came down over him like a lid"
@@ -30,55 +29,59 @@
 //  foe's five bits (js/sync19.js), his heading in the direction byte, and the bell on a guest's head, the guest's limp, a shadow at the
 //  guest's feet and the bells on the ground in the extension 's224'. The guest's own swing knocks its own bell off.
 //
-//  QUIET224.step(e, dt, dist, canSee) · show(e) · code(e) · heard(e, n) · hushed(x, y, guest) · belled() · limping() · shadows()
+//  QUIET224.step(e, dt, dist, canSee) · show(e) · code(e) · heard(e, n) · hushed(x, y, guest) · belled() · limping() · pace(guest) · shadows()
 //  · still() · S · G2 · B · TX · LISTS · DUR · reset()
 // ============================================================
 'use strict';
 
 const QUIET224 = (() => {
   if (typeof OFFICE221 === 'undefined' || !OFFICE221 || !OFFICE221.kit) return null;
-  const K = OFFICE221.kit, { blow, heading, level, guestTurn, isGuest, say, tellG, unguarded, toView, ground, PS, SY, sfx, clamp } = K;
+  const K = OFFICE221.kit, { blow, heading, level, guestTurn, isGuest, say, tellG, unguarded, toView, ground, SY, sfx, clamp } = K;
   const B = {
-    TL: { look: 8, arc: 0.5, group: 9, near: 2.2, backs: 0.55, run: 1.5, wide: 2.5, inner: 1.8, spot: 1.0, place: 1.2, sign: 1.2, again: 2.2, sure: 1.3, cue: 6, tired: 3.5, creep: 1,
-      crouch: 0.7, reap: 0.45, at: 0.4, behind: 1.75, slack: 0.15, limp: 2.2, slow: 0.5, away: 1.1, post: 0.9,
-      stare: 2.5, long: 6, bold: 4, lull: 6, kept: 4, dare: 5, press: 1.1, pressT: 1.2, stuck: 0.25, cut: 0.85, cutAt: 0.5, cutDmg: [3, 6], stand: 1, shadow: 2.2 },
+    TL: { look: 8, arc: 0.5, group: 9, near: 2.2, backs: 0.4, run: 2.3, wide: 2.5, inner: 1.8, many: 2, spot: 1.0, next: 1.4, place: 1.2, sign: 1, again: 1, sure: 1.3, cue: 6, tired: 3, creep: 1.6,
+      crouch: 0.6, reap: 0.45, at: 0.4, behind: 1.75, slack: 0.3, limp: 2.2, slow: 0.5, away: 0.7, post: 0.9,
+      stare: 2.5, long: 6, bold: 4, press: 1.1, pressT: 1.2, stuck: 0.25, cut: 0.85, cutAt: 0.5, cutDmg: [3, 6], reapDmg: [8, 14], spread: 3, word: 8, stand: 1, shadow: 2.2 },
     DE: { pace: 0.7, first: 0.6, reach: 6, lift: 0.9, up: 6, lower: 0.7, every: 5, offer: 1.2, near: 1.15, over: 1.25, cover: 0.4, bare: 6, keep: 0.5, drain: 3, stoop: 1.4, gone: 6, quick: 1.35, fade: 0.3, lost: 8 },
   };
   const TX = {
-    stops: 'You look at him, and he stops dead. He does not make a sound.', sign: 'He signs, one-handed, to somebody behind you.', lost: 'He has nobody left to sign to. The one behind you gets no word.',
-    reap: 'A sickle goes across the back of your knee. You can hardly walk.', kept: 'With your back to something, none of them will come in behind you.', cut: 'He makes one short, frightened cut at you.',
-    lift: 'The Deacon lifts the bell.', first: 'The Deacon lifts the clapperless bell. Nothing rings. Your next song dies in your throat, and the Tongueless come out of the willows without a sound.',
+    stops: 'You look at him, and he stops dead. He does not make a sound.', sign: 'He signs, one-handed, to somebody behind you.', lost: 'Nobody could read his hands. The one behind you gets no word.',
+    reap: 'A sickle goes across the back of your knee. You can hardly walk.', kept: 'With your back to something, none of them can come in behind you.', cut: 'He makes one short, frightened cut at you.',
+    lift: 'The Deacon lifts the bell.', first: 'Nothing rings. Your next song dies in your throat, and the Tongueless come out of the willows without a sound.',
     up: 'Nothing rings. Every sound there was has stopped.', offer: 'He holds the bell out over your head in both hands, slowly, like a kindness. Step away.', away: 'He lets you go, and holds the bell where you were.',
     on: 'The bell comes down over your head, and the quiet comes down with it. Swing, and it will go.', onP: 'The Deacon has put his bell over your partner\'s head.', sing: 'You open your mouth, and nothing comes out of it. Not here.',
     off: 'It goes off your head and away into the moss, and does not ring. Then everything comes back at once.', takes: 'He takes the bell up off your head again. Everything comes back at once.',
   };
-  const S = { bell: null, limp: 0, lull: 0, near: false, beat: 0, told: {}, st: { signs: 0, cues: 0, lost: 0, crouches: 0, reaps: 0, reapHits: 0, broke: 0, bolds: 0, dares: 0, cuts: 0, cutHits: 0, lifts: 0, offers: 0, spared: 0, covers: 0, knocked: 0, taken: 0 } };
-  const G2 = { bell: null, limp: 0, lull: 0, near: false };                             // the co-op partner's, on the host's page
+  const S = { bell: null, limp: 0, beat: 0, told: {}, st: { signs: 0, cues: 0, lost: 0, crouches: 0, reaps: 0, reapHits: 0, broke: 0, bolds: 0, cuts: 0, cutHits: 0, lifts: 0, offers: 0, spared: 0, covers: 0, knocked: 0, taken: 0 } };
+  const G2 = { bell: null, limp: 0 };                             // the co-op partner's, on the host's page
   const lying = new Map();                                       // the bells on the ground, on the host's page: whose -> { x, y, t }
   const HV = { x: 0, y: 0, dir: 0 };                              // the host's own eyes (inside the partner's turn the camera is the partner's)
   let far = null;                                                // on a guest's page: what the host sent { b, l, s, g }
   const warned = {}, warnOnce = (k, e) => { if (!warned[k]) { warned[k] = true; try { console.warn('quiet224: ' + k, e); } catch (_) { /* no console */ } } };
   const once = (k, fn) => { if (!S.told[k]) { S.told[k] = 1; fn(); } };
+  // the partner, if he is here: one whose link has dropped (up to a minute) or who is on another map has no eyes, no back and no bell
+  const PS = () => { const ps = K.PS(); return ps && !ps.paused && ps.map === G.mapId ? ps : null; };
   const TL = B.TL, DE = B.DE, cam = () => Engine.cam;
 
   // ---------------------------------------------------------------- what he is doing
   // (limp is yours and not his: it keeps its place in the list, and is never an act)
   const LISTS = { tongueless: ['stand', 'sign', 'crouch', 'reap', 'cut', 'limp'], deacon: ['lift', 'up', 'lower', 'offer', 'cover', 'bare', 'stoop'] };
   const DUR = { tongueless: { stand: TL.stand, sign: TL.sign, crouch: TL.crouch, reap: TL.reap, cut: TL.cut, limp: TL.limp }, deacon: { lift: DE.lift, up: DE.up, lower: DE.lower, offer: DE.offer, cover: DE.cover, bare: DE.bare, stoop: DE.stoop } };
-  const GAITS = { 30: 'run', 31: 'back' };                        // sent in place of an act
+  const GAITS = { 29: 'walkBare', 30: 'run', 31: 'back' };                        // sent in place of an act
   const RAISED = /^(up|offer|cover)$/;
   const kindOf = (e) => (e && e.kind === 'enemy' && e.def && LISTS[e.def.faith] ? e.def.faith : null);
   const act = (e, k, o) => { e.m224v = null; e.m224 = Object.assign({ k, t: 0, dur: DUR[kindOf(e)][k] }, o || {}); return true; };
   const rest = (e, s) => { e.m224 = null; e.m224w = s || 0; };
-  const mind = (e) => e.m224m || (e.m224m = { q: 0, c: 0, s: 0, b: 0, a: 0, p: 0, j: 0, w: 0, x: 0, d: 0, side: 0 });   // seconds until he may sign again, his cue lasts, he has stood looked at, he is bold, he keeps away, he has been pressed, blocked, waited, stuck, he dares the front; the way round
+  const mind = (e) => e.m224m || (e.m224m = { q: 0, c: 0, s: 0, b: 0, a: 0, p: 0, j: 0, w: 0, x: 0, ht: 0, hq: 0, o: 0, side: 0 });   // seconds until he may sign again, his cue lasts, he has stood looked at, he is bold, he keeps away, he has been pressed, blocked, waited, stuck; how long he keeps to a side, and which; whether he has begun; the way round
   const doing = (e) => { const f = e._m224g; if (isGuest()) return f && !f.v ? { k: f.k, t: ANIM.T - f.T0, dur: DUR[kindOf(e)][f.k] } : null; const o = e.m224; return o && e.state === 'chase' && !(e.stun > 0) ? o : null; };
   const gait = (e) => (isGuest() ? (e._m224g && e._m224g.v) || null : e.state === 'chase' && !(e.stun > 0) && !e.m224 ? e.m224v || null : null);
+  // walking with no bell in his hand: a sheet without that walk has him stand empty-handed, and never walk with a bell he has not got
+  const bareWalk = () => { try { return Object.values(MOVES221.FIGS).some((F) => F.sheet.sprite === 'deacon' && F.MOVES.walkBare); } catch (e) { return false; } };
   function show(e) {
     if (!kindOf(e)) return null; const o = doing(e);
-    if (o) { const u = clamp(o.t / o.dur, 0, 1); return o.k === 'up' ? { stand: 'up', walk: 'walkUp', u } : o.k === 'bare' && (e._spd || 0) > 0.25 ? { stand: 'bare', walk: 'walkBare', u } : { mv: o.k, u }; }
-    const v = gait(e); return v ? { walk: v } : null;
+    if (o) { const u = clamp(o.t / o.dur, 0, 1); return o.k === 'up' ? { stand: 'up', walk: 'walkUp', u } : { mv: o.k, u }; }
+    const v = gait(e); return v === 'walkBare' ? (bareWalk() ? { walk: v, stand: 'bare' } : { mv: 'bare', u: 0 }) : v ? { walk: v } : null;
   }
-  const code = (e) => { const L = LISTS[kindOf(e)]; if (!L || e.state !== 'chase' || e.stun > 0) return 0; return e.m224 ? L.indexOf(e.m224.k) + 1 : e.m224v === 'run' ? 30 : e.m224v === 'back' ? 31 : 0; };
+  const code = (e) => { const L = LISTS[kindOf(e)]; if (!L || e.state !== 'chase' || e.stun > 0) return 0; if (e.m224) return L.indexOf(e.m224.k) + 1; for (const n in GAITS) if (GAITS[n] === e.m224v) return +n; return 0; };
   function heard(e, n) { const L = LISTS[kindOf(e)]; if (!L) return; const v = GAITS[n] || null, k = v || L[n - 1] || null, f = e._m224g; if (!k) e._m224g = null; else if (!f || f.k !== k) e._m224g = { k, v, T0: ANIM.T }; }
 
   // ---------------------------------------------------------------- who is looking, and what stands where
@@ -111,19 +114,21 @@ const QUIET224 = (() => {
   // floor he can stand on, at his own width, and no drop
   const floor = (e, x, y) => !solidAt(x, y, e) && ground(x, y) >= ground(e.x, e.y) - 0.6;
   // a step toward a, or as near to it as there is floor for: false if there is none
+  // (turned a long way aside by something, he keeps to that side of it for a moment, or he would step out and back for ever)
   function go(e, a, k, dt, wide) {
-    const s = e.def.speed * k * (e.slowed ? 0.6 : 1) * dt, g = mind(e).side || 1;
-    for (const q of wide ? [0, 0.5 * g, -0.5 * g, 1.1 * g, -1.1 * g, 1.6 * g] : [0, 0.6 * g, -0.6 * g]) { const x = e.x + Math.cos(a + q) * s, y = e.y + Math.sin(a + q) * s; if (floor(e, x, y)) { e.x = x; e.y = y; return a + q; } }
+    const s = e.def.speed * k * (e.slowed ? 0.6 : 1) * dt, m = mind(e), g = m.side || 1, L = wide ? [0, 0.5 * g, -0.5 * g, 1.1 * g, -1.1 * g, 1.7 * g, -1.7 * g, 2.3 * g, -2.3 * g] : [0, 0.6 * g, -0.6 * g];
+    if (wide && m.ht > 0) { m.ht -= dt; L.unshift(m.hq * 0.7, m.hq, m.hq * 1.3); }
+    for (const q of L) { const x = e.x + Math.cos(a + q) * s, y = e.y + Math.sin(a + q) * s; if (floor(e, x, y)) { e.x = x; e.y = y; if (wide && !(m.ht > 0) && Math.abs(q) > 1) { m.hq = q; m.ht = 0.5; } return a + q; } }
     return null;
   }
   const facing = (e, a) => { e.m222f = a == null ? null : normAng(a); if (a != null) e.gaze = e.m222f; };
+  const faces = (e) => facing(e, heading(e));                    // toward the one he is after
   function runs(e, a, dt) { const r = go(e, a, TL.run * quick(), dt, true); if (r != null) { e.m224 = null; e.m224v = 'run'; facing(e, r); } return r != null; }
-  function stops(e) { facing(e, null); e.m224v = null; if (!e.m224 || e.m224.k !== 'stand') act(e, 'stand'); return true; }
-  const waits = (e) => { facing(e, null); e.m224v = null; e.m224 = null; return true; };
+  function stops(e) { faces(e); e.m224v = null; if (!e.m224 || e.m224.k !== 'stand') act(e, 'stand'); return true; }
+  const waits = (e) => { faces(e); e.m224v = null; e.m224 = null; return true; };
 
   // ---------------------------------------------------------------- a Tongueless of the Quiet Faith
-  // nothing of his is heard
-  function silently(fn) { const A = Audio_.sfx, a = A.swing, b = A.enemy; A.swing = A.enemy = () => { }; try { return fn(); } finally { A.swing = a; A.enemy = b; } }
+  // the blade is heard as it goes ("I can hear the sickles", js/wilds.js), and never the man: js/audio.js gives him no sound
   const limp = () => { (guestTurn() ? G2 : S).limp = TL.limp; };
   const breaks = (e) => { const m = mind(e); m.c = m.w = 0; m.a = TL.away; rest(e, 0); };
   const HANDS = {
@@ -140,56 +145,59 @@ const QUIET224 = (() => {
       if (off(e) <= TL.behind || (e.m224l && !o.bold)) { S.st.broke++; breaks(e); return; }
       if (kept() || dist > e.def.reach + 0.6) { rest(e, 0); return; }
       if (dist > TL.spot) go(e, heading(e), TL.creep * quick(), dt, false);   // (after you, bent low, if you move off slowly: at a walk you leave him)
-      if (o.t >= o.dur) { S.st.reaps++; (guestTurn() ? G2 : S).lull = 0; act(e, 'reap', { bold: o.bold }); }
+      if (o.t >= o.dur) { S.st.reaps++; act(e, 'reap', { bold: o.bold }); }
     },
     // from behind only: no guard is there to turn it
     reap(e, o, dt, dist) {
+      if (!o.hit && dist > TL.spot) go(e, heading(e), TL.creep * quick(), dt, false);
       if (!o.hit && o.t >= o.dur * TL.at) {
-        o.hit = true; if (dist <= e.def.reach + TL.slack && off(e) > TL.behind && level(e) && los(e.x, e.y, cam().x, cam().y) && silently(() => unguarded(() => blow(e, 9, e.def.dmg[0], e.def.dmg[1], {}))) === 'hit' && !G.dead) { S.st.reapHits++; limp(); say(TX.reap, 'bad', 2600); }
+        o.hit = true; if (!(dist <= e.def.reach + TL.slack && off(e) > TL.behind && level(e) && los(e.x, e.y, cam().x, cam().y))) sfx('swing', {}); else if (unguarded(() => blow(e, 9, TL.reapDmg[0], TL.reapDmg[1], {})) === 'hit' && !G.dead) { S.st.reapHits++; limp(); say(TX.reap, 'bad', 2600); }
       }
       if (e.m224 === o && o.t >= o.dur) breaks(e);
     },
     cut(e, o, dt, dist) {
-      if (!o.hit && o.t >= TL.cutAt) { o.hit = true; S.st.cuts++; if (dist <= e.def.reach + TL.slack && level(e) && silently(() => blow(e, 9, TL.cutDmg[0], TL.cutDmg[1], {})) === 'hit') S.st.cutHits++; }
+      if (!o.hit && o.t >= TL.cutAt) { o.hit = true; S.st.cuts++; if (!(dist <= e.def.reach + TL.slack && level(e))) sfx('swing', {}); else if (blow(e, 9, TL.cutDmg[0], TL.cutDmg[1], {}) === 'hit') S.st.cutHits++; }
       if (e.m224 === o && o.t >= o.dur) breaks(e);
     },
   };
-  function cuts(e) { const m = mind(e); (guestTurn() ? G2 : S).lull = 0; m.p = m.j = m.d = 0; facing(e, null); once('cut', () => say(TX.cut, 'warn', 2000)); return act(e, 'cut'); }
+  function cuts(e) { const m = mind(e); m.p = m.j = 0; faces(e); once('cut', () => say(TX.cut, 'warn', 2000)); return act(e, 'cut'); }
+  // the way to go to circle whoever he is after, wide, until the angle `phi` (from where he wants to be) is nothing
+  function round(e, at, phi, dist) {
+    const m = mind(e); if (!m.side || (Math.abs(phi) < 2.4 && !(m.x < 0))) m.side = phi > 0 ? -1 : 1;
+    const k = clamp((dist - TL.wide) / 0.7, -1.2, 1.2); return Math.atan2(m.side * Math.cos(at) - k * Math.sin(at), -m.side * Math.sin(at) - k * Math.cos(at));
+  }
   function tongueless(e, dt, dist) {
-    const c = cam(), m = mind(e), seen = !!e.m224l; if (dist > TL.look || !los(e.x, e.y, c.x, c.y)) { waits(e); return false; }   // he has lost you: the game's own step
-    const L = brothers(e), wall = kept(), some = L.some((q) => q.m224l), busy = L.some((q) => q.m224 && /^(crouch|reap)$/.test(q.m224.k)), A = off(e);
+    const c = cam(), m = mind(e), seen = !!e.m224l; if (dist > TL.look || !level(e) || !los(e.x, e.y, c.x, c.y)) { waits(e); facing(e, null); return false; }   // he has lost you, or is not on your floor: the game's own step finds the way (js/pathing.js)
+    const L = brothers(e), wall = kept(), some = L.some((q) => q.m224l), busy = L.filter((q) => q.m224 && /^(crouch|reap)$/.test(q.m224.k)).length >= TL.many, A = off(e), at = Math.atan2(e.y - c.y, e.x - c.x);
     if (seen) once('stops', () => say(TX.stops, '', 2600));
     m.p = dist < TL.press && A < TL.behind ? m.p + dt : Math.max(0, m.p - dt);
     if (m.p >= TL.pressT && dist <= e.def.reach && level(e)) return cuts(e);
-    // six seconds and not one of them has got to you (four, if your back is to something): the nearest you can see comes in from the front
-    const R = guestTurn() ? G2 : S; R.near = true;
-    if (R.lull >= (wall ? TL.kept : TL.lull) && (seen || wall) && !(m.b > 0) && !busy && !L.some((q) => mind(q).d > 0 || mind(q).b > 0 || ((q.m224l || wall) && away(q) < dist))) { R.lull = 0; m.d = TL.dare; S.st.dares++; }
-    if (m.d > 0) { m.d -= dt; e.m224 = null; e.m224v = null; facing(e, null); if (dist <= e.def.reach * 0.9 && level(e)) return cuts(e); go(e, heading(e), 1, dt, true); return true; }
+    // three or more of them open by spreading round you at once, and have had the word already; all but the one straight before you
+    if (!m.o) { m.o = 1; if (L.length + 1 >= TL.spread) { m.c = TL.word; if (L.some((q) => off(q) < A)) m.b = TL.bold; } }
     // all of them in your eye: one at a time, the furthest from the middle of it, runs for it
     m.s = seen && !(m.b > 0) ? m.s + dt : 0;
     if (!wall && ((m.s >= TL.stare && L.every((q) => q.m224l && !(mind(q).b > 0) && off(q) <= A)) || m.s >= TL.long)) { for (const q of L) mind(q).s = 0; m.s = 0; m.b = TL.bold; S.st.bolds++; return true; }
     if (seen && !(m.b > 0)) {
-      if (!(m.q > 0) && dist > TL.sure && !(m.a > 0) && !wall && !busy && L.some((q) => !q.m224l && !(q.stun > 0)) && !L.some((q) => mind(q).c > 0 || (q.m224 && q.m224.k === 'sign'))) { S.st.signs++; facing(e, null); once('sign', () => say(TX.sign, 'warn', 2600)); return act(e, 'sign'); }
+      if (!(m.q > 0) && dist > TL.sure && !(m.a > 0) && !wall && !busy && L.some((q) => !q.m224l && !(q.stun > 0)) && !L.some((q) => mind(q).c > 0 || (q.m224 && q.m224.k === 'sign'))) { S.st.signs++; faces(e); once('sign', () => say(TX.sign, 'warn', 2600)); return act(e, 'sign'); }
       if (dist < (m.a > 0 ? TL.near + 0.4 : TL.near)) {
-        const r = go(e, heading(e) + Math.PI, TL.backs, dt, false); if (r != null) { m.j = 0; e.m224 = null; e.m224v = 'back'; facing(e, null); return true; }
+        const r = go(e, heading(e) + Math.PI, TL.backs, dt, false); if (r != null) { m.j = 0; e.m224 = null; e.m224v = 'back'; faces(e); return true; }
         m.j += dt; if (m.j >= TL.stuck && dist <= e.def.reach && level(e)) return cuts(e); return stops(e);
       }
       m.j = 0;
       return stops(e);
     }
     // ---- not looked at (or bold): round behind you
-    const back = viewDir() + Math.PI, at = Math.atan2(e.y - c.y, e.x - c.x), phi = normAng(at - back);
+    const back = viewDir() + Math.PI, phi = normAng(at - back);
     if (m.a > 0 && dist < TL.wide) { if (!runs(e, at, dt)) waits(e); return true; }
     if (wall) { once('kept', () => say(TX.kept, 'good', 3200)); if (dist < TL.inner) { if (!runs(e, at, dt)) waits(e); return true; } if (dist < TL.wide + 0.6) return waits(e); if (!runs(e, at + Math.PI, dt)) waits(e); return true; }
-    const taken = L.some((q) => { const d = away(q); return d < 1.5 && off(q) > TL.behind && (d < dist - 0.05 || (q.m224 && /^(crouch|reap)$/.test(q.m224.k))); });
-    if (!taken && Math.abs(phi) < 0.6 && dist <= TL.place && level(e)) {
-      if (!some || m.c > 0 || m.w >= TL.tired) { S.st.crouches++; facing(e, null); return act(e, 'crouch', { bold: m.b > 0 }); }
+    const taken = busy;   // two at a time, a little to either side: the next waits close by
+    if (!taken && Math.abs(phi) < 0.75 && dist <= TL.place && level(e)) {
+      if (!some || m.c > 0 || m.w >= TL.tired) { S.st.crouches++; faces(e); return act(e, 'crouch', { bold: m.b > 0 }); }
       m.w += dt; return waits(e);
     }
     let a;
-    if (Math.abs(phi) < 0.7) { const R = taken ? TL.inner : TL.spot, dx = c.x + Math.cos(back) * R - e.x, dy = c.y + Math.sin(back) * R - e.y; if (Math.hypot(dx, dy) < 0.12) return waits(e); a = Math.atan2(dy, dx); } else {
-      if (!m.side || (Math.abs(phi) < 2.4 && !(m.x < 0))) m.side = phi > 0 ? -1 : 1;
-      const k = clamp((dist - TL.wide) / 0.7, -1.2, 1.2); a = Math.atan2(m.side * Math.cos(at) - k * Math.sin(at), -m.side * Math.sin(at) - k * Math.cos(at));
+    if (Math.abs(phi) < 0.8) { const R = taken ? TL.next : TL.spot, w = back + (taken || L.some((q) => away(q) < 1.3 && off(q) > TL.behind) ? (phi < 0 ? -0.45 : 0.45) : 0), dx = c.x + Math.cos(w) * R - e.x, dy = c.y + Math.sin(w) * R - e.y; if (Math.hypot(dx, dy) < 0.12) return waits(e); a = Math.atan2(dy, dx); } else {
+      a = round(e, at, phi, dist);
     }
     const x = e.x, y = e.y, went = runs(e, a, dt) && Math.cos(Math.atan2(e.y - y, e.x - x) - a) > 0.3;
     if (m.x < 0) m.x += dt; else if (went) m.x = 0; else if ((m.x += dt) > 0.6) { m.side = -(m.side || 1); m.x = -2.5; }   // something in the way: round the other side
@@ -200,10 +208,16 @@ const QUIET224 = (() => {
   const wearer = (e) => (S.bell && S.bell.e === e ? S : G2.bell && G2.bell.e === e ? G2 : null);
   const mine = () => (guestTurn() ? G2 : S);
   // he walks, and does not run; false: no way there
-  const paces = (e, a, dt) => { facing(e, null); return go(e, a, DE.pace, dt, true) != null; };
-  const comes = (e, dt, dist) => { if (dist > 0.95) paces(e, heading(e), dt); return true; };
+  const paces = (e, a, dt) => { faces(e); return go(e, a, DE.pace, dt, true) != null; };
+  // toward you by the game's own mover, which js/pathing.js turns along a way it has found; something small in the way he steps round
+  function comes(e, dt, dist) {
+    faces(e); if (dist <= 0.95 && level(e)) return true; const s = e.def.speed * DE.pace * (e.slowed ? 0.6 : 1) * dt, a = heading(e), x = e.x, y = e.y; moveWithSlide(e, Math.cos(a) * s, Math.sin(a) * s, e);
+    let way = null; try { way = PATHING.routes.get(e); } catch (err) { /* no way found */ } if (!(way && way.pts) && Math.hypot(e.x - x, e.y - y) < s * 0.3) go(e, a, DE.pace, dt, true); return true;
+  }
   // the one he is holding it over is the one he puts it on (js/partner19.js would have him think again)
-  const keep = (e, o) => { if (PS()) { o.who = o.who || after(e); e.p19t = o.who; e.p19r = 1; } };
+  const whose = () => (guestTurn() ? 'guest' : 'host');
+  const turned = (e, o) => { if (!o.who || o.who === whose()) return false; act(e, 'up', { t: Math.min(DE.up, o.up + o.t), no: 0.8 }); return true; };   // (the one he held it over is down, or gone: it is not put on the other)
+  const keep = (e, o) => { o.who = whose(); if (PS()) { e.p19t = o.who; e.p19r = 1; } };
   function put(e) {
     const R = mine(); R.bell = { e, t: 0 }; S.st.covers++; say(TX.on, 'bad', 4200); if (guestTurn()) both0(TX.onP); else S.beat = 0.3; act(e, 'bare');
   }
@@ -225,10 +239,10 @@ const QUIET224 = (() => {
       if (dist <= DE.near && level(e) && !(o.no > 0) && !mine().bell) { S.st.offers++; say(TX.offer, 'warn', 2600); act(e, 'offer', { up: o.t }); return; }
       comes(e, dt, dist);
     },
-    offer(e, o, dt, dist) { keep(e, o); if (o.t < o.dur) return; if (dist <= DE.over && level(e)) act(e, 'cover', { up: o.up, who: o.who }); else { S.st.spared++; once('away', () => say(TX.away, 'good', 2400)); act(e, 'up', { t: o.up + o.dur, no: 0.8 }); } },
-    cover(e, o, dt, dist) { keep(e, o); if (o.t < o.dur) return; if (dist <= DE.over + 0.1 && level(e) && !mine().bell && !(PS() && o.who !== after(e))) put(e); else { S.st.spared++; act(e, 'up', { t: o.up + DE.offer + o.dur, no: 0.8 }); } },
+    offer(e, o, dt, dist) { if (turned(e, o)) return; keep(e, o); if (o.t < o.dur) return; if (dist <= DE.over && level(e)) act(e, 'cover', { up: o.up, who: o.who }); else { S.st.spared++; once('away', () => say(TX.away, 'good', 2400)); act(e, 'up', { t: o.up + o.dur, no: 0.8 }); } },
+    cover(e, o, dt, dist) { if (turned(e, o)) return; keep(e, o); if (o.t < o.dur) return; if (dist <= DE.over + 0.1 && level(e) && !mine().bell) put(e); else { S.st.spared++; act(e, 'up', { t: o.up + DE.offer + o.dur, no: 0.8 }); } },
     lower(e, o) { if (o.t >= o.dur) { e.m224c = DE.every; rest(e, 0); } },
-    bare(e, o) { if (!wearer(e)) { rest(e, 0); return; } facing(e, null); },
+    bare(e, o) { if (!wearer(e)) { rest(e, 0); return; } faces(e); },
     stoop(e, o) { if (o.t >= o.dur) { lying.delete(e); rest(e, 0.2); } },
   };
   // the first time, the brothers who guard the gift come out of the willows (js/wilds.js had this until Phase 224, and these are its words)
@@ -237,13 +251,13 @@ const QUIET224 = (() => {
     if (n) say(TX.first, 'bad', 4500); else once('up', () => say(TX.up, 'bad', 3000));
   }
   function deacon(e, dt, dist) {
-    const L = lying.get(e); if (wearer(e)) return act(e, 'bare');
+    const L = lying.get(e); e.m224v = null; if (wearer(e)) return act(e, 'bare');
     if (L) {   // his bell is on the ground: he goes to it, and stoops
       const d = Math.hypot(L.x - e.x, L.y - e.y); L.t += dt; if (d <= 0.9 || L.t > DE.lost) { facing(e, d > 0.05 ? Math.atan2(L.y - e.y, L.x - e.x) : null); return act(e, 'stoop'); }
-      const a = Math.atan2(L.y - e.y, L.x - e.x); paces(e, a, dt); facing(e, a); return true;
+      const a = Math.atan2(L.y - e.y, L.x - e.x); paces(e, a, dt); facing(e, a); e.m224v = 'walkBare'; return true;
     }
-    if (e.m224c == null) e.m224c = DE.first;
-    if (e.m224c <= 0 && dist < DE.reach) { facing(e, null); say(TX.lift, 'warn', 2400); return act(e, 'lift'); }
+    if (e.m224c == null) e.m224c = DE.first; if (!level(e) || !los(e.x, e.y, cam().x, cam().y)) { waits(e); facing(e, null); return false; }
+    if (e.m224c <= 0 && dist < DE.reach) { faces(e); say(TX.lift, 'warn', 2400); return act(e, 'lift'); }
     return comes(e, dt, dist);
   }
 
@@ -254,7 +268,7 @@ const QUIET224 = (() => {
     const KD = KINDS[kindOf(e)]; if (!KD) return false; const m = mind(e); if (e.m224c > 0) e.m224c -= dt; for (const k of ALWAYS) if (m[k] > 0) m[k] -= dt;
     // (his cooldown is not used: it stands at 1, and only dips while a blow is on its way, so that js/sync19.js sees one fall)
     const o = e.m224; e.cool = o && !o.hit && (o.k === 'reap' || o.k === 'cut') ? 0.6 : o && o.hit ? 1 : Math.min(1, (e.cool || 0) + dt * 2);
-    if (o && KD[1][o.k]) { o.t += dt; KD[1][o.k](e, o, dt, dist, see); if (o.hit) e.cool = 1; return true; }
+    if (o && KD[1][o.k]) { o.t += dt; if (o.k !== 'stoop') faces(e); KD[1][o.k](e, o, dt, dist, see); if (o.hit) e.cool = 1; return true; }
     if (o) o.t += dt;
     if (e.m224w > 0) { e.m224w -= dt; return true; }
     return !!KD[0](e, dt, dist, see);
@@ -272,6 +286,7 @@ const QUIET224 = (() => {
 
   // ---------------------------------------------------------------- what it does to you
   const limping = () => (isGuest() ? !!(far && far.l) : S.limp > 0);
+  const pace = (guest) => ((guest ? G2.limp > 0 : limping()) ? TL.slow : 1);   // (js/sync19.js moves the guest, on both pages)
   const belled = () => (isGuest() ? !!(far && far.b) : !!S.bell);
   // the shadow of whoever crouches at your back, on your own page only: [{ x, y, a, u, reap }]
   function shadows() {
@@ -282,15 +297,17 @@ const QUIET224 = (() => {
   // is there a silence here? Within six of a bell that is up, or under one. guest: the partner's own head is asked about, and not yours
   function hushed(x, y, guest) {
     if (guest ? G2.bell : belled()) return true;
-    for (const e of G.ents) { if (kindOf(e) !== 'deacon' || e.dead || e.hidden) continue; const o = doing(e); if (o && RAISED.test(o.k) && Math.hypot(e.x - x, e.y - y) <= DE.reach) return true; }
+    for (const e of G.ents) { if (kindOf(e) !== 'deacon' || e.dead || e.hidden) continue; const o = doing(e); if (o && RAISED.test(o.k) && Math.hypot(e.x - x, e.y - y) <= DE.reach && (Math.hypot(e.x - x, e.y - y) < 0.1 || los(e.x, e.y, x, y))) return true; }
     return false;
   }
   // the world's own sound, faded out and brought back by the gain js/audio.js keeps for it (a Quiet's dips use the same one, so it is looked at again)
-  let quiet = false, sure = 0;
+  // (where its own ramp has got to is reckoned, not read back: Firefox gives a gain's value as it was last set)
+  let quiet = false, again = 0; const ramp = { a: 1, b: 1, t0: 0, t1: 0 };
+  const now = (t) => (t >= ramp.t1 ? ramp.b : ramp.a + (ramp.b - ramp.a) * clamp((t - ramp.t0) / (ramp.t1 - ramp.t0), 0, 1));
   function silence(on) {
-    if (on === quiet && !on) return; const c = Audio_.ctx, h = Audio_.hushNode; if (!c || !h) { quiet = on; return; }
-    const t = c.currentTime, g = h.gain, to = on ? 0 : 1; if (on && quiet && (t < sure || g.value < 0.001)) return;
-    g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(to, t + (on ? DE.fade : 0.05)); sure = t + DE.fade + 0.05; quiet = on;
+    if (on === quiet && !on) return; const c = Audio_.ctx, h = Audio_.hushNode; if (!c || !h) { quiet = false; return; }
+    const t = c.currentTime, g = h.gain; if (on && quiet) { if (t < again) return; again = t + 0.5; g.cancelScheduledValues(t); g.setValueAtTime(0, t); return; }
+    const from = now(t); ramp.a = from; ramp.b = on ? 0 : 1; ramp.t0 = t; ramp.t1 = t + (on ? DE.fade : 0.05); g.cancelScheduledValues(t); g.setValueAtTime(from, t); g.linearRampToValueAtTime(ramp.b, ramp.t1); again = ramp.t1 + 0.2; quiet = on;
   }
   // "he could hear his own heart, by bone, not by ear" (Book Two, Part Two, l.1153): two low beats, past the silence
   function heart() {
@@ -301,14 +318,14 @@ const QUIET224 = (() => {
   // the scene that ends it (js/wilds.js): no bell on anyone, none on the ground, none up
   function still() { S.bell = G2.bell = null; lying.clear(); silence(false); try { for (const e of G.ents) if (kindOf(e)) { e.m224 = null; e.m224v = null; e.m224w = 0; } } catch (err) { /* no world */ } }
   function reset() {
-    still(); S.limp = G2.limp = S.lull = G2.lull = 0; S.told = {}; far = null;
+    still(); S.limp = G2.limp = 0; S.told = {}; far = null;
     try { for (const e of G.ents) if (kindOf(e)) { e.m224m = e.m224c = e._m224g = e.m222f = null; e._m224call = false; } } catch (err) { /* no world */ }
   }
   const gone = (e) => !e || e.dead || e.hidden || e.state === 'passive' || G.ents.indexOf(e) < 0;
   function tick(dt) {
     const ps = PS();
     if (!isGuest()) {
-      far = null; for (const R of [S, G2]) { if (R.limp > 0) R.limp -= dt; R.lull = R.near ? R.lull + dt : 0; R.near = false; }
+      far = null; for (const R of [S, G2]) if (R.limp > 0) R.limp -= dt;
       for (const e of lying.keys()) if (gone(e)) lying.delete(e);
       if (G.dead || (ps && ps.hostDown)) { S.limp = 0; S.bell = null; } if (!ps || ps.down) { G2.limp = 0; G2.bell = null; }
       for (const R of [S, G2]) {
@@ -379,7 +396,7 @@ const QUIET224 = (() => {
       if (mine && !e.dead && e.m224 && (e.m224.k === 'crouch' || (e.m224.k === 'cut' && !e.m224.hit)) && !e.s200) { e.s200 = 'wind'; e._m224s = true; }
       return r;
     };
-    const _pm = playerMove; playerMove = function (o, dx, dy) { return o === Engine.cam && !guestTurn() && limping() ? _pm.call(this, o, dx * TL.slow, dy * TL.slow) : _pm.apply(this, arguments); };
+    const _pm = playerMove; playerMove = function (o, dx, dy) { return o === Engine.cam && !guestTurn() && !isGuest() && S.limp > 0 ? _pm.call(this, o, dx * TL.slow, dy * TL.slow) : _pm.apply(this, arguments); };
     const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (G.state !== 'play') aside(); else if (dt > 0 && G.map && G.player) tick(dt); } catch (e) { warnOnce('tick', e); } return r; };
     const _dh = drawHUD; drawHUD = function () { try { draw(); } catch (e) { warnOnce('draw', e); } const r = _dh.apply(this, arguments); try { drawInside(); } catch (e) { warnOnce('inside', e); } return r; };
     const _at = attack; attack = function () { try { if (S.bell && !isGuest() && S.bell.t >= DE.keep && !G.dead && G.state === 'play' && (inStrike() || !(G.attack.t > 0 || G.song.t > 0))) comesOff(S); } catch (e) { warnOnce('swing', e); } return _at.apply(this, arguments); };
@@ -400,7 +417,7 @@ const QUIET224 = (() => {
       if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const _in = PARTNER19.input; PARTNER19.input = function (cmd) { try { const ps = PS(); if (G2.bell && cmd && cmd.t === 'attack' && G2.bell.t >= DE.keep && ps && !ps.down && !(ps.atkT > 0 || ps.songT > 0)) comesOff(G2); } catch (e) { warnOnce('input', e); } return _in.apply(this, arguments); }; }
     } catch (e) { warnOnce('co-op', e); }
   }
-  const api = { step, show, code, heard, hushed, still, fallen, belled, limping, shadows, lookedAt, kept, reset, S, G2, B, TX, LISTS, DUR, kindOf };
+  const api = { step, show, code, heard, hushed, still, fallen, belled, limping, pace, shadows, lookedAt, kept, reset, S, G2, B, TX, LISTS, DUR, kindOf };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return api;
 })();
