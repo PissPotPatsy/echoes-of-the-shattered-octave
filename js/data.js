@@ -791,7 +791,7 @@ Object.assign(NPCS, {
         { t: '"The singers are on the ship. Come and defend them."', f: (g) => { f.aegis_follow = true; questXp(30); journal('side', 'The Aegis Sentinel of the Cloister will follow us to the Kestrel, carrying the red cloak. It thinks the singers are aboard. In a way, they are.'); return 'It stands. It takes the red cloak off the eleventh peg, gently, the way you would lift a sleeping child, and it chimes once, and it waits for you to lead.'; } },
         { t: 'Leave it with its risers.', f: () => 'It kneels again, its hand over the empty peg. Behind you, as you go, it chimes the alto line to nobody.' },
       ] };
-      return { text: 'It holds the red cloak against its chest-plate and chimes, softly, the alto line.' };
+      return { text: f.cloak_given ? 'Its hands are empty. It chimes, softly, the alto line.' : 'It holds the red cloak against its chest-plate and chimes, softly, the alto line.' };
     },
   },
   cat: { name: 'A cat', sprite: 'cat', portrait: 'townsman', tier: 'low', scale: 0.38, greet: { polite: 'The cat does not care.', normal: 'The cat does not care.', blunt: 'The cat does not care.' }, topics: {}, quest: () => null },
