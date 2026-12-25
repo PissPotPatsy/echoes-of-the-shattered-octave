@@ -453,7 +453,6 @@ const SYNC19 = (function () {
   // 64 hurt (it lost health in the last B.HURT_MS). Read from the enemy, never written to it.
   function windingUp(e) {
     const d = e.def || {};
-    if (isNum(e.shotT) && e.shotT > 0 && e.shotT < 0.6) return true;
     if (typeof STRIKE200 !== 'undefined' && STRIKE200.S.on) return e.s200 === 'wind';   // (Phase 200) the host's own wind-up, wherever its target has got to
     if (!d.reach || !isNum(e.cool) || e.cool >= 0.38) return false;
     const g = H.gs, tx = e.p19t === 'guest' && g ? g.x : Engine.cam.x, ty = e.p19t === 'guest' && g ? g.y : Engine.cam.y;
@@ -463,10 +462,10 @@ const SYNC19 = (function () {
     if (e.kind !== 'enemy' || e.dead || e.hidden) return 0;
     const t = now();
     let P = H.pose.get(e);
-    if (!P) { P = { cool: e.cool, shot: e.shotT, horn: e.hornT, hp: e.hp, strikeAt: -1e9, hurtAt: -1e9 }; H.pose.set(e, P); }
-    if ((isNum(e.cool) && isNum(P.cool) && e.cool > P.cool + 0.3 && !e.s200 && !(e.s200miss > 0)) || (isNum(e.shotT) && isNum(P.shot) && e.shotT > P.shot + 0.5) || (isNum(e.hornT) && isNum(P.horn) && e.hornT > P.horn + 0.5)) P.strikeAt = t;
+    if (!P) { P = { cool: e.cool, horn: e.hornT, hp: e.hp, strikeAt: -1e9, hurtAt: -1e9 }; H.pose.set(e, P); }
+    if ((isNum(e.cool) && isNum(P.cool) && e.cool > P.cool + 0.3 && !e.s200 && !(e.s200miss > 0)) || (isNum(e.hornT) && isNum(P.horn) && e.hornT > P.horn + 0.5)) P.strikeAt = t;
     if (isNum(e.hp) && isNum(P.hp) && e.hp < P.hp - 0.01) P.hurtAt = t;
-    P.cool = e.cool; P.shot = e.shotT; P.horn = e.hornT; P.hp = e.hp;
+    P.cool = e.cool; P.horn = e.hornT; P.hp = e.hp;
     let b = 0;
     if (t - P.strikeAt < B.STRIKE_MS) b |= 16;
     else if (e.state === 'chase' && !(e.stun > 0) && windingUp(e)) b |= 32;

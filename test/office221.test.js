@@ -12,7 +12,7 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
   const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
-  const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => { if (/office221:|moves221:|men221/.test(m.text())) errors.push(m.text()); });
   const Q = (fn, arg) => page.evaluate(fn, arg);
   try {
     await page.goto(URL_);
@@ -68,6 +68,13 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.ok(r.cut === 'lost' && r.free && r.wait > 8 && said(r, /You cut the line/), JSON.stringify(r)); assert.equal(r.mace, 'haul'); assert.ok(r.hit === 'lost' && r.free2, JSON.stringify(r));
     });
 
+    await step('(review) with a crate between you he does not stand and wait to throw: he comes on; netted, he drops the line; two blades cut it too', async () => {
+      const r = await Q(() => { const o = {}; let e = __put('marine', 5); G.ents.push({ kind: 'deco', sprite: 'crate', x: 12.5, y: 18.0, solid: true, radius: 0.3 }); const d = () => Math.hypot(e.x - Engine.cam.x, e.y - Engine.cam.y), d0 = d(); __run(2.5); o.came = d0 - d(); o.threw = OFFICE221.S.st.throws;
+        e = __put('marine', 6.5); __until(() => __k() === 'haul'); e._p12net = 1; __run(0.1); o.net = __k(); o.held = !!OFFICE221.S.haul; o.lines = OFFICE221.lines().length; e._p12net = 0;
+        e = __put('marine', 6.5); __until(() => __k() === 'haul'); const _d = ARMS12.dualActive; ARMS12.dualActive = () => true; try { __R = 0; attack('chop down'); } finally { ARMS12.dualActive = _d; } o.dual = __k(); return o; });
+      assert.ok(r.came > 1, 'he came on: ' + JSON.stringify(r)); assert.ok(r.net !== 'haul' && !r.held && r.lines === 0, JSON.stringify(r)); assert.equal(r.dual, 'lost');
+    });
+
     // ---- Bosun Teller
     await step('Teller fights to a count: three light and a heavy fourth, evenly spaced', async () => {
       const r = await Q(() => { __put('bosun', 1); const at = [], dmg = []; let hp = G.player.hp; for (let i = 0; i < 60 * 5 && at.length < 4; i++) { Engine.cam.x = 12.5; Engine.cam.y = __e.y + 1; update(1 / 60); if (G.player.hp < hp) { at.push(i / 60); dmg.push(hp - G.player.hp); hp = G.player.hp; } } return { at, dmg }; });
@@ -86,12 +93,18 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
         __put('outrider', 6); __until(() => __k() === 'aim'); __run(0.95); Engine.cam.x += 0.8; __until(() => __k() === 'shoot'); o.side = 400 - G.player.hp; return o; });
       assert.ok(r.aim >= 0 && r.shot > 0.9 && r.lost >= 4, JSON.stringify(r)); assert.ok(Math.abs(r.load - 3) < 0.1, JSON.stringify(r)); assert.equal(r.side, 0, 'a step aside after the line is fixed'); assert.ok(said(r, /stirrup/));
     });
-    await step('he gives ground when you come on, never trades blows, and cornered he shoves you off; the shove can be parried, the bolt cannot', async () => {
-      const r = await Q(() => { const o = {}; const e = __put('outrider', 2); const y0 = e.y; __run(0.6); o.back = y0 - e.y; o.k = __k();
-        __put('outrider', 1); __until(() => __k() === 'shove', 3); const h = G.player.hp, y = Engine.cam.y; __run(0.7); o.hurt = h - G.player.hp; o.pushed = Engine.cam.y - y;
-        __put('outrider', 1); __until(() => __k() === 'shoveUp', 3); __until(() => __k() === 'shove', 3); triggerBlock(); __run(0.3); o.parried = G.player.hp;
+    await step('he gives ground when you come on; cornered he shoves you off, and the shove can be parried; the bolt cannot', async () => {
+      const r = await Q(() => { const o = {}; const wall = () => { for (const x of [11.7, 12.1, 12.5, 12.9, 13.3]) G.ents.push({ kind: 'deco', sprite: 'crate', x, y: __e.y - 0.75, solid: true, radius: 0.3 }); };
+        const e = __put('outrider', 2); const y0 = e.y; __run(0.6); o.back = y0 - e.y; o.k = __k();
+        __put('outrider', 1); __run(0.4); o.open = __k();
+        __put('outrider', 1); wall(); __until(() => __k() === 'shove', 3); const h = G.player.hp, y = Engine.cam.y; __run(0.7); o.hurt = h - G.player.hp; o.pushed = Engine.cam.y - y;
+        __put('outrider', 1); wall(); __until(() => __k() === 'shove', 3); triggerBlock(); __run(0.3); o.parried = G.player.hp;
         __put('outrider', 6); __until(() => __k() === 'aim'); __until(() => __e.o221.t > 1.0); triggerBlock(); __until(() => __k() === 'load', 2); o.bolt = 400 - G.player.hp; return o; });
-      assert.ok(r.back > 0.4, JSON.stringify(r)); assert.ok(r.hurt >= 1 && r.pushed > 0.7, JSON.stringify(r)); assert.equal(r.parried, 400, JSON.stringify(r)); assert.ok(r.bolt >= 4, JSON.stringify(r));
+      assert.ok(r.back > 0.4 && r.open === '-', 'with room behind him he only backs away: ' + JSON.stringify(r)); assert.ok(r.hurt >= 1 && r.pushed > 0.7, JSON.stringify(r)); assert.equal(r.parried, 400, JSON.stringify(r)); assert.ok(r.bolt >= 4, JSON.stringify(r));
+    });
+    await step('(review) shot from far off while he loads he goes on loading; struck from close by he leaves the string', async () => {
+      const r = await Q(() => { const o = {}; __put('outrider', 6); __until(() => __k() === 'load'); __run(1); __e.hp -= 5; __run(0.1); o.far = __k(); o.t = __e.o221 && __e.o221.t; __e.y = 20.5 - 1.5; __e.hp -= 5; update(1 / 60); update(1 / 60); o.near = __k(); return o; });
+      assert.ok(r.far === 'load' && r.t > 1, JSON.stringify(r)); assert.notEqual(r.near, 'load');
     });
 
     // ---- the Hushwarden
@@ -116,6 +129,16 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.ok(r.open > 2 && r.open < 3.5, JSON.stringify(r)); assert.ok(r.dealt >= 8, JSON.stringify(r)); assert.ok(r.lost > 0, 'spent, he can be hit: ' + JSON.stringify(r));
     });
 
+    await step('(review) coming at you from afar he does not strike first, and every swing of yours, even at the air, keeps him waiting', async () => {
+      const r = await Q(() => { const o = {}; const e = __put('captain', 5); o.arrive = __until(() => Math.hypot(e.x - Engine.cam.x, e.y - Engine.cam.y) <= 1.6, 8); o.open = __until(() => __k() === 'open', 6);
+        __put('captain', 1.4); let opened = false; for (let i = 0; i < 6 * 60; i++) { if (i % 90 === 0) { __R = 0; Engine.cam.dir = Math.PI / 2; attack('chop down'); } update(1 / 60); if (__k() === 'open') opened = true; } Engine.cam.dir = -Math.PI / 2; o.opened = opened; return o; });
+      assert.ok(r.arrive > 1 && r.open > 2.2, JSON.stringify(r)); assert.equal(r.opened, false);
+    });
+    await step('(review) his lantern is swung to his men every seven seconds, not oftener', async () => {
+      const r = await Q(() => { const e = __put('captain', 6); let n = 0, last = null; for (let i = 0; i < 60 * 16; i++) { e.x = 12.5; e.y = 14.5; update(1 / 60); if (last != null && e.rallyT > last + 1) n++; last = e.rallyT; } return n; });
+      assert.ok(r >= 2 && r <= 3, 'in sixteen seconds: ' + r);
+    });
+
     // ---- Mallow
     await step('Mallow rules a line through your compass, then a Song, then your name, and it all comes back when he falls', async () => {
       const r = await Q(() => { const o = { outs: [] }; const p = G.player; const e = __put('pressman', 1); p.songs = ['murmur', 'root', 'tending']; p.voice = p.voiceMax = 60; const hold = () => { p.hp = 400; Engine.cam.x = 12.5; Engine.cam.y = __e.y + 1.0; };
@@ -128,6 +151,14 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.ok(r.k === 'pick' && !r.out && r.still === 'pick' && r.ruled && r.left === null, JSON.stringify(r));
     });
 
+    await step('the rope, the ring and the ruled line are really drawn over the view, and nothing is when none of them is there', async () => {
+      const r = await Q(() => { const o = {}, px = () => { const c = Engine.ctx.canvas, d = Engine.ctx.getImageData(0, 0, c.width, c.height).data; let h = 0; for (let i = 0; i < d.length; i += 4) h = (h * 31 + d[i] + d[i + 1] * 3 + d[i + 2] * 7) | 0; return h; }, draws = () => OFFICE221.S.st.draws || 0;
+        const both = () => { const f = drawHUD, a = draws(); render(); const with_ = draws() - a; return with_; };
+        __put('outrider', 6); o.none = both(); __put('marine', 6); __until(() => __k() === 'haul'); o.rope = both(); const h1 = px(); const keep = __e.o221; __e.o221 = null; render(); o.ropeSeen = h1 !== px(); __e.o221 = keep;
+        __put('hushwarden', 1.8); __until(() => OFFICE221.rings.length > 0, 3); __run(0.5); o.ring = both(); OFFICE221.rings.length = 0; __put('pressman', 1); __until(() => { G.player.hp = 400; return !!OFFICE221.S.out; }, 12); o.line = both(); return o; });
+      assert.equal(r.none, 0, JSON.stringify(r)); assert.ok(r.rope > 0 && r.ropeSeen && r.ring > 0 && r.line > 0, JSON.stringify(r));
+    });
+
     // ---- their pictures, their deaths, co-op
     await step('every act has its picture in the man\'s sheet', async () => {
       const r = await Q(() => { const bad = []; for (const k in OFFICE221.LISTS) { const F = MOVES221.FIGS[k === 'bosun' ? 'marine' : k]; for (const a of OFFICE221.LISTS[k]) { const mv = a === 'drawIn' ? 'haul' : a; if (!F || !F.MOVES[mv]) bad.push(k + ':' + a); if (!(OFFICE221.DUR[a] > 0)) bad.push('dur ' + a); } if (OFFICE221.LISTS[k].length > 31) bad.push(k); } return bad; });
@@ -137,7 +168,7 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       const r = await Q(() => { const o = {}; for (const t of ['marine', 'outrider', 'hushwarden', 'bosun', 'captain']) { const e = __put(t, 2), n = G.ledger.length; e.name = t === 'bosun' ? 'Bosun Teller' : 'Tam Pell'; killEnemy(e, false); if (G.state !== 'play') { try { closeModal(); } catch (x) { /* none */ } G.state = 'play'; } o[t] = { said: __said.slice(), bells: __bells, kept: G.ledger.slice(n).map((l) => l.name), cls: __cls[0] }; } return o; });
       for (const t in r) { assert.equal(r[t].bells, 0, t); assert.ok(!r[t].said.some((s) => /bell goes still|Three times|Tam Pell/.test(s)), t + JSON.stringify(r[t])); }
       assert.ok(r.marine.said.some((s) => /lets go of the line/.test(s)) && r.marine.cls === 'voice' && !r.marine.kept.length); assert.ok(r.outrider.said.some((s) => /sits down in the road/.test(s))); assert.ok(r.hushwarden.said.some((s) => /comes down on its side in the moss/.test(s)));
-      assert.ok(r.bosun.said.some((s) => /count unfinished/.test(s)) && r.bosun.kept.includes('Teller'), JSON.stringify(r.bosun)); assert.ok(r.captain.said.some((s) => /lantern goes out/.test(s)) && r.captain.kept.includes('Hal Brennick'), JSON.stringify(r.captain));
+      assert.ok(r.bosun.said.some((s) => /count unfinished/.test(s)) && r.bosun.kept.includes('Bosun Teller'), JSON.stringify(r.bosun)); assert.ok(r.captain.said.some((s) => /lantern goes out/.test(s)) && r.captain.kept.includes('Hal Brennick'), JSON.stringify(r.captain));
     });
     await step('looked at close, nobody murmurs in a bell they do not have', async () => {
       const r = await Q(() => { const o = {}; for (const t of ['marine', 'outrider', 'hushwarden']) { const e = __put(t, 1), _p = Engine.pick; e.state = 'idle'; Engine.pick = () => e; try { interact(); } finally { Engine.pick = _p; } o[t] = [__said.slice(), e.def.desc]; } return o; });

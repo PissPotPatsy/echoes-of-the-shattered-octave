@@ -5,9 +5,10 @@
 //  to have the same attack patterns and moves"; 25 Dec 01:57: "approve all" (the list of foes, Phase 220).
 //
 //  How. The Legionnaire (js/moves203.js) and the Proctor (js/moves214.js) were each posed by hand. Here a figure is a short
-//  sheet (SHEETS): where its joints are on its own painting, what it holds, and its moves by name. Most moves come from
-//  recorded clips (js/clips221.js, made by tools/anim/clips221.js), given to the figure's own measures: a share of a clip,
-//  how much of its lean and turn he shows, and how he holds what is in his hand. The rest are a few poses, as before. The
+//  sheet (SHEETS): where its joints are on its own painting, what it holds, and its moves by name. A move is a few
+//  poses in the kit's own words, or comes from a ready-made clip (js/clips221.js, made by tools/anim/clips221.js) given to
+//  the figure's own measures: a share of a clip, how much of its lean and turn he shows, and how he holds what is in his
+//  hand. (Of the Office's men only the Cutter-Man's chop is a clip: nobody has recorded what the rest do.) The
 //  frames, the paint allowance, the store and the body to search are js/moves203.js's.
 //
 //  The pictures follow the fight: js/office221.js says what each man is doing (e.o221: which act, how far through it), here

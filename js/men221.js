@@ -59,7 +59,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
           recount: F.pose(10, [[0, G({ lean: -0.1 })], [0.25, G({ armL: arm(-18, 22, 28, [0.9, -0.2, -0.5]), headPitch: 0.5, headYaw: 0.25, twC: 0 })], [0.8, G({ armL: arm(-18, 22, 25, [0.9, -0.2, -0.5]), headPitch: 0.55, headYaw: 0.25, twC: 0 })], [1, G({})]]),
         };
       },
-      LT: { title: 'The fallen man', lead: 'You search the body. The oilcloth is wet through, and the rope is still wound round his wrist.', label: 'A fallen man of the Office cutter (search)' } });
+      LT: { title: 'The fallen man', lead: 'You search the body. The oilcloth is wet through.', label: 'A fallen man of the Office cutter (search)' } });
   }
 
   // ---------------------------------------------------------------- 6: the Office Outrider
@@ -158,12 +158,14 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
       moves(F) {
         const { S, G, HOLD, LEFT, TWO } = F, H = (M, d, s, g) => TWO(M, d, s == null ? 40 : s, g || 12);
         const PLANT = { ...H([-8, 24, 104], [0.02, 0.15, 0.98], 30), lean: 0.04, headPitch: 0.15, legL: { a: 0.2, k: 0.2, f: 0 }, legR: { a: -0.2, k: 0.15, f: 0 } };
+        // he tips the staff's felted head down to his left hand and wipes the die, as a man does between one job and the next
+        const WIPE = (x) => ({ wpn: HOLD([-14, 16, 92], [0.72, 0.42, 0.55], 30), armL: LEFT([20 + x, 26, 112], [0.9, -0.2, -0.4]), lean: 0.06, headPitch: 0.3, headYaw: -0.2, legL: { a: 0.12, k: 0.1, f: 0 }, legR: { a: -0.1, k: 0.08, f: 0 } });
         const UP = { ...H([-8, 14, 122], [-0.12, -0.35, 0.93]), twC: 0.35, lean: -0.1, headPitch: -0.05, legL: { a: 0.25, k: 0.15, f: 0 }, legR: { a: -0.25, k: 0.12, f: 0 } };
         const STAMP = { ...H([-4, 28, 92], [0.05, 0.9, -0.42]), twC: -0.15, lean: 0.34, fwd: 7, headPitch: 0.3, legL: { a: 0.6, k: 0.65, f: 0 }, legR: { a: -0.4, k: 0.15, f: -0.2 } };
         // the staff in the crook of his arm, the round-book up in his left hand, and his head down to it
         const W = (x, hp) => S({ wpn: HOLD([-14 + x, 22, 92 + (x > 0 ? 1 : 0)], [-0.14, 0.05, 0.99], 0), armL: LEFT([10, 24, 86], [0.9, -0.2, -0.4]), press: 1, lean: 0.12, headPitch: hp, headYaw: -0.12, legL: { a: 0.08, k: 0.08, f: 0 }, legR: { a: -0.08, k: 0.08, f: 0 } });
         return {
-          windStamp: F.pose(12, [[0, G({})], [0.4, S(PLANT)], [1, S(UP)]]), stamp: F.pose(12, [[0, S(UP)], [0.25, S(Object.assign({}, STAMP, { ...H([-6, 27, 112], [0, 0.95, 0.3]), lean: 0.12, fwd: 4 }))], [0.45, S(STAMP)], [0.65, S(STAMP)], [1, G({})]], { cut: [0, 0.45] }),
+          windStamp: F.pose(14, [[0, G({})], [0.15, S(WIPE(0))], [0.3, S(WIPE(5))], [0.45, S(WIPE(-1))], [0.62, S(PLANT)], [1, S(UP)]]), stamp: F.pose(12, [[0, S(UP)], [0.25, S(Object.assign({}, STAMP, { ...H([-6, 27, 112], [0, 0.95, 0.3]), lean: 0.12, fwd: 4 }))], [0.45, S(STAMP)], [0.65, S(STAMP)], [1, G({})]], { cut: [0, 0.45] }),
           write: F.pose(18, [[0, G({})], [0.15, W(0, 0.5)], [0.35, W(5, 0.55)], [0.5, W(0, 0.55)], [0.65, W(6, 0.55)], [0.82, W(1, 0.55)], [1, G({})]]),
           pick: F.pose(16, [[0, G({ lean: -0.1 })], [0.25, S(Object.assign({}, F.KNEEL, { sink: 34 }))], [0.7, S(Object.assign({}, F.KNEEL, { sink: 38, armL: LEFT(F.L(-14, 24, -14)) }))], [1, G({ press: 1 })]]),
         };

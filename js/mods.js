@@ -495,6 +495,7 @@ const MODS = (() => {
       const base = ENEMIES[e.base]; if (!base) continue;
       const k = fullId(mod.id, e.id);
       const def = Object.assign({}, base, { name: e.name, hp: e.hp, dmg: e.dmg.slice(), speed: e.speed, modded: true, boss: false });
+      delete def.known;   // (Phase 221) a mod's man is not Teller or Brennick
       if (e.reach !== undefined) def.reach = e.reach;
       if (e.scale !== undefined) def.scale = r2((base.scale || 1) * e.scale);
       if (e.xp !== undefined) def.xp = e.xp;

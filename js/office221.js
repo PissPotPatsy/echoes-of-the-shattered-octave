@@ -11,11 +11,12 @@
 //    Bosun Teller  fights to a count, on the beat: three light raps, and a full-arm fourth. Parry the fourth and he loses his
 //                  count, stands with his lips moving, and has to start again.
 //    Outrider      keeps his distance, kneels to aim (the line is fixed a moment before he looses), and then needs three
-//                  seconds with his foot in the stirrup. Cornered, he shoves you off with the stock.
+//                  seconds with his foot in the stirrup. Come on and he gives ground; cornered, he shoves you off with the stock.
 //    Hushwarden    lifts his bell and brings it down on the ground: a grey ring three paces across, in which you cannot sing or
-//                  hear the others. Struck while it is up, he drops it behind him.
+//                  hear the others. Struck while it is up, he drops it behind him. The bell never touches you.
 //    Brennick      hardly ever swings first. He turns a blow from the front and answers it. Left alone he grows impatient, and
-//                  his own first blow is the only time his guard is open. Behind him, at range, or by a Song, he is a man.
+//                  his own first blow is the only time his guard is open: hold off, sword down, and make him come to you. He turns
+//                  with the one he is after, so only a partner gets behind him. Shot, bolt and Song go by his guard.
 //    Mallow        a blow he lands is written up: a line ruled through your compass, then a Song, then your own name. Struck
 //                  while he writes, he drops the round-book and must pick it up. It all comes back when he falls or you leave.
 //
@@ -39,10 +40,10 @@ const OFFICE221 = (() => {
     HOOK: { near: 2.6, far: 7.5, wait: 1.2, stand: 1.5, again: 5, whirl: 0.9, speed: 13, reach: 8, catch: 0.42, haul: 2.2, take: 6, dmg: 2, stretch: 0.9, draw: 1.2, max: 5, tie: 12 },
     CHOP: { dur: 0.75, at: 0.62, back: 0.35, rest: 0.75, quick: 0.5, lost: 1.1 },
     BEAT: 0.72, RAP: [2, 4], FOUR: [10, 16], RECOUNT: 2.4, COUNT_REST: 1.0,
-    BOW: { near: 2.4, give: 4.2, far: 8.5, aim: 1.1, lock: 0.25, shoot: 0.5, load: 3.0, wide: 0.36, dmg: [5, 9], shoveUp: 0.4, shove: 0.5, push: 1.3, pdmg: [1, 3] },
-    BELL: { near: 1.9, lift: 1.0, fall: 0.6, at: 0.3, out: 1.2, under: 0.8, r: 3, spread: 0.5, last: 4.5, rise: 0.7, rest: 0.7, spill: 1.7 },
+    BOW: { near: 2.4, far: 8.5, aim: 1.1, lock: 0.25, shoot: 0.5, load: 3.0, wide: 0.36, dmg: [5, 9], shoveUp: 0.4, shove: 0.5, push: 1.3, pdmg: [1, 3] },
+    BELL: { near: 1.9, lift: 1.0, fall: 0.6, at: 0.3, out: 1.2, r: 3, spread: 0.5, last: 4.5, rise: 0.7, rest: 0.7, spill: 1.7 },
     CAP: { hold: 1.6, wait: 2.6, turn: 0.25, answer: 0.42, at: 0.35, cut: [4, 8], open: 0.7, press: 0.42, blow: [8, 14], spent: 1.2, signal: 1.0, front: 1.4, reach: 1.75, lunge: 0.7 },
-    MAL: { wind: 0.6, stamp: 0.5, at: 0.45, rest: 0.9, write: 1.4, pick: 2.0 },
+    MAL: { wind: 0.9, stamp: 0.5, at: 0.45, rest: 0.9, write: 1.4, pick: 2.0 },
     BREAK: 0.2, BREAK_STUN: 0.3,   // a blow taking this share of a Cutter-Man's or an Outrider's health breaks what he was winding up
   };
   const TX = {
@@ -63,6 +64,7 @@ const OFFICE221 = (() => {
   const S = { haul: null, out: null, by: null, banner: null, st: { throws: 0, caught: 0, misses: 0, cuts: 0, snags: 0, counts: 0, recounts: 0, shots: 0, shotHits: 0, rings: 0, spills: 0, turned: 0, opened: 0, ruled: 0, knocked: 0 } };
   const G2 = { haul: null, out: null, by: null };             // the co-op partner's, on the host's page
   const rings = [];                                            // { x, y, t, map }: the bell's silence on the ground
+  let deaf = false, inFoe = 0;                                 // this page's traveller stands in a ring; a foe is taking its step
   let far = null;                                              // on a guest's page: what the host sent { r, l, s }
   const warned = {}, warnOnce = (k, e) => { if (!warned[k]) { warned[k] = true; try { console.warn('office221: ' + k, e); } catch (_) { /* no console */ } } };
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -90,9 +92,10 @@ const OFFICE221 = (() => {
     aim: B.BOW.aim, shoot: B.BOW.shoot, load: B.BOW.load, shoveUp: B.BOW.shoveUp, shove: B.BOW.shove, lift: B.BELL.lift, fall: B.BELL.fall, rise: B.BELL.rise, spill: B.BELL.spill,
     turnAside: B.CAP.turn, answer: B.CAP.answer, open: B.CAP.open, press: B.CAP.press, spent: B.CAP.spent, signal: B.CAP.signal, windStamp: B.MAL.wind, stamp: B.MAL.stamp, write: B.MAL.write, pick: B.MAL.pick };
   const MOVE = { drawIn: 'haul' };                             // an act shown by another's picture
-  const act = (e, k, o) => { e.o221 = Object.assign({ k, t: 0, dur: DUR[k] }, o || {}); return true; };
+  const roped = new Set();                                     // the Cutter-Men with a line out
+  const act = (e, k, o) => { if (k === 'throwHook') roped.add(e); e.o221 = Object.assign({ k, t: 0, dur: DUR[k] }, o || {}); return true; };
   const rest = (e, s) => { e.o221 = null; e.o221w = s; };       // nothing for a moment: he stands to his guard
-  const kindOf = (e) => (e && e.kind === 'enemy' && LISTS[e.type] ? e.type : null);
+  const kindOf = (e) => (e && e.kind === 'enemy' && e.def && LISTS[e.def.office] ? e.def.office : null);   // (a mod's copy of one fights as he does)
   function show(e) {
     if (!kindOf(e)) return null;
     let k, u; const f = e._o221f;
@@ -116,7 +119,7 @@ const OFFICE221 = (() => {
     if (d.press && p.glassed && !guestTurn()) { G.glassLock = 8; say('The proctor strikes your glass with a hand-press tuned to 741. Your arm locks rigid, ringing flat.'.replace('The proctor', nm), 'bad'); sfx('press'); }
     const q = parries(), s0 = e.stun || 0, ps = guestTurn() ? PS() : null; sfx('enemy', d, 'attack');
     damagePlayer(dmg, d.name);
-    if (parries() > q || (ps && ps.blockT > 0)) { if (o.light) e.stun = s0; return 'turned'; }
+    if (parries() > q || (ps && ps.blockT > 0)) { if (o.light) e.stun = s0; if (!ps) { try { MOTION10.parry.fire({ x: e.x, y: e.y, kind: 'parry' }); } catch (err) { /* no sparks */ } } return 'turned'; }
     return 'hit';
   }
   const heading = (e) => Math.atan2(Engine.cam.y - e.y, Engine.cam.x - e.x);
@@ -124,9 +127,9 @@ const OFFICE221 = (() => {
   // whoever he is after is moved by him (hauled in, shoved off), as far as walls let them
   function drag(a, s) {
     const c = Engine.cam, dx = Math.cos(a) * s, dy = Math.sin(a) * s;
-    if (!guestTurn()) { playerMove(c, dx, dy); return; }
+    if (!guestTurn()) { if (ground(c.x, c.y) - ground(c.x + dx, c.y + dy) <= 0.5) playerMove(c, dx, dy); return; }   // (never off a ledge)
     // (not solidAt: to it the partner, and the camera standing in for it, are themselves in the way)
-    const ps = PS(), m = G.map, r = 0.24, h0 = ground(ps.x, ps.y), free = (x, y) => !m.isBlocked((x - r) | 0, (y - r) | 0) && !m.isBlocked((x + r) | 0, (y - r) | 0) && !m.isBlocked((x - r) | 0, (y + r) | 0) && !m.isBlocked((x + r) | 0, (y + r) | 0) && ground(x, y) - h0 <= STEP_UP && !postAt(x, y, null);
+    const ps = PS(), m = G.map, r = 0.24, h0 = ground(ps.x, ps.y), free = (x, y) => !m.isBlocked((x - r) | 0, (y - r) | 0) && !m.isBlocked((x + r) | 0, (y - r) | 0) && !m.isBlocked((x - r) | 0, (y + r) | 0) && !m.isBlocked((x + r) | 0, (y + r) | 0) && Math.abs(ground(x, y) - h0) <= STEP_UP && !postAt(x, y, null);
     let x = ps.x, y = ps.y; if (free(x + dx, y)) x += dx; if (free(x, y + dy)) y += dy;
     if (x === ps.x && y === ps.y) return; ps.x = c.x = x; ps.y = c.y = y; try { SY().placeGuest(x, y); } catch (e) { /* none */ }
   }
@@ -186,7 +189,9 @@ const OFFICE221 = (() => {
     for (const q of G.ents) { if (!stands(q, e)) continue; const u = ((q.x - e.x) * dx + (q.y - e.y) * dy) / (L * L); if (u * L < 0.4 || u * L > L - 0.3) continue; if (Math.hypot(e.x + dx * u - q.x, e.y + dy * u - q.y) < Math.min(0.3, q.radius || 0.3)) return true; }
     return false;
   }
-  const say2 = (t, k) => { try { msg(t, k || '', 2600); } catch (e) { /* no HUD */ } };   // to the host, whoever's turn it is
+  // to the host, whoever's turn it is (inside the partner's, js/partner19.js sends msg() to the guest: those wait for tick)
+  const later = [];
+  const say2 = (t, k) => { try { if (guestTurn()) later.push([t, k]); else msg(t, k || '', 2600); } catch (e) { /* no HUD */ } };
   const both = (t, k) => { say2(t, k); tellG(t, k); };
   function marine(e, dt, dist, see) {
     if (!e._o221in) { e._o221in = true; if (dist > 1.6) return act(e, 'drop'); }
@@ -194,7 +199,7 @@ const OFFICE221 = (() => {
     if (e.hookT <= 0 && see && dist > B.HOOK.near && dist < B.HOOK.far && !mine().haul && level(e) && !postBetween(e, Engine.cam)) { say(TX.whirl, 'warn', 1800); return act(e, 'whirl'); }
     if (dist <= e.def.reach && level(e)) return act(e, 'chop');
     // "They do not chase you. They reel you in" (js/data.js): with the line nearly gathered he stands where he is and waits for it
-    return see && e.hookT <= B.HOOK.stand && dist > B.HOOK.near && dist < 6 && !mine().haul;
+    return see && e.hookT <= B.HOOK.stand && dist > B.HOOK.near && dist < 6 && !mine().haul && level(e) && !postBetween(e, Engine.cam);
   }
 
   // ---------------------------------------------------------------- Bosun Teller
@@ -233,28 +238,26 @@ const OFFICE221 = (() => {
     load(e, o) { if (o.t >= o.dur) { e.o221un = false; rest(e, 0.5); } },
     shoveUp(e, o) { if (o.t >= o.dur) act(e, 'shove'); },
     shove(e, o) {
-      if (!o.hit && o.t >= o.dur * 0.3) { o.hit = true; melee(true, () => { if (blow(e, e.def.reach + 0.35, B.BOW.pdmg[0], B.BOW.pdmg[1]) === 'hit') { shove(e, B.BOW.push); say(TX.stock, 'bad', 1800); } }); }
-      if (e.o221 === o && o.t >= o.dur) { e.o221g = 1.6; rest(e, 0); }
+      if (!o.hit && o.t >= o.dur * 0.3) { o.hit = true; if (blow(e, e.def.reach + 0.35, B.BOW.pdmg[0], B.BOW.pdmg[1]) === 'hit') { shove(e, B.BOW.push); say(TX.stock, 'bad', 1800); } }
+      if (e.o221 === o && o.t >= o.dur) rest(e, 0.2);
     },
   };
-  // js/guard.js takes everything an Outrider does for a bolt, which no guard stops: his stock can be parried like any blow
-  function melee(on, fn) { let g = null, was = false; try { g = GUARD.state; was = g.inMelee; g.inMelee = on; } catch (e) { g = null; } try { return fn(); } finally { if (g) g.inMelee = was; } }
+  // no guard stops a bolt (js/guard.js)
+  function unguarded(fn) { let g = null, was = false; try { g = GUARD.state; was = g.inMelee; g.inMelee = false; } catch (e) { g = null; } try { return fn(); } finally { if (g) g.inMelee = was; } }
   function loose(e, a) {
     const c = Engine.cam, p = G.player, dx = c.x - e.x, dy = c.y - e.y, along = dx * Math.cos(a) + dy * Math.sin(a), off = Math.abs(dx * Math.sin(a) - dy * Math.cos(a));
     e.o221un = true; S.st.shots++; sfx('bow');
     const turned = Math.random() < p.attrs.Agility / 400 + armorRating() * 0.01;
-    if (along > 0 && off < B.BOW.wide && los(e.x, e.y, c.x, c.y) && !postBetween(e, c) && !turned) { S.st.shotHits++; melee(false, () => damagePlayer(rndi(B.BOW.dmg[0], B.BOW.dmg[1]), TX.bolt)); if (!guestTurn()) G.hurtT = 0.3; say(TX.hit, 'bad', 2200); } else say(TX.by, '', 1800);
+    if (along > 0 && off < B.BOW.wide && los(e.x, e.y, c.x, c.y) && !postBetween(e, c) && !turned) { S.st.shotHits++; unguarded(() => damagePlayer(rndi(B.BOW.dmg[0], B.BOW.dmg[1]), TX.bolt)); if (!guestTurn()) G.hurtT = 0.3; say(TX.hit, 'bad', 2200); } else say(TX.by, '', 1800);
   }
   function outrider(e, dt, dist, see) {
     const W = B.BOW, a = heading(e) + Math.PI;
     if (!see || dist > W.far || (dist > W.near && postBetween(e, Engine.cam))) return false;   // he comes on until he has a clear shot
-    if (e.o221g > 0) e.o221g -= dt;
-    if (dist < W.give && (dist > 1.25 || e.o221g > 0)) {        // he gives ground when you come on
+    if (dist < W.near) {                                        // he gives ground when you come on; cornered, he uses the stock
       const x = e.x, y = e.y; walk(e, a, 0.95, dt); e._o221b = true;
-      if (Math.hypot(e.x - x, e.y - y) > e.def.speed * dt * 0.35 && dist < W.near) return true;
-      e.x = dist < W.near ? e.x : x; e.y = dist < W.near ? e.y : y;
+      if (Math.hypot(e.x - x, e.y - y) > e.def.speed * dt * 0.35) return true;
+      return dist <= e.def.reach + 0.25 ? act(e, 'shoveUp') : true;
     }
-    if (dist <= e.def.reach + 0.25) return act(e, 'shoveUp');
     if (e.o221un) { say(TX.load, 'good', 1800); return act(e, 'load'); }
     say(TX.aim, 'warn', 1500); return act(e, 'aim');
   }
@@ -265,8 +268,7 @@ const OFFICE221 = (() => {
     fall(e, o) {
       const W = B.BELL;
       if (!o.hit && o.t >= o.dur * W.at) {
-        o.hit = true; const x = e.x + Math.cos(o.a) * W.out, y = e.y + Math.sin(o.a) * W.out, c = Engine.cam;
-        if (Math.hypot(c.x - x, c.y - y) < W.under) blow(e, 9, e.def.dmg[0], e.def.dmg[1], { heavy: true });   // under the bell itself
+        o.hit = true; const x = e.x + Math.cos(o.a) * W.out, y = e.y + Math.sin(o.a) * W.out;   // (on the ground, not on you: the list the owner approved)
         rings.push({ x, y, t: 0, map: G.mapId }); if (rings.length > 4) rings.shift(); S.st.rings++;
         sfx('quiet'); say(TX.ring, 'bad', 3200); try { HUNTERS13.startWave(x, y); } catch (err) { /* no wave */ }
       }
@@ -290,19 +292,21 @@ const OFFICE221 = (() => {
     signal(e, o) { if (o.t >= o.dur) rest(e, 0); },
   };
   function captain(e, dt, dist, see) {
-    const W = B.CAP, r0 = e.rallyT; wildsExtra(e, dt, dist, see);   // the lantern swung twice: his men turn your way (js/wilds.js)
+    const W = B.CAP, r0 = e.rallyT; try { if (e.def.rally) wildsExtra(e, dt, dist, see); } catch (err) { warnOnce('rally', err); }   // the lantern swung twice: his men turn your way (js/wilds.js)
     if (r0 != null && e.rallyT > r0 && dist > 3 && partyNear(e)) return act(e, 'signal');
-    if (see && dist < 5) e.o221p = (e.o221p || 0) + dt; else e.o221p = 0;
-    if (dist > W.hold || !level(e)) return false;
+    if (dist > W.hold || !level(e)) { if (dist > W.hold + 1) e.o221p = 0; return false; }
+    waiting.add(e); e.o221p = (e.o221p || 0) + dt;                              // sword down: every swing of yours, at him or at nothing, starts it again (swung)
     if (e.o221p >= W.wait) { e.o221p = 0; S.st.opened++; say(TX.tired, 'warn', 2200); return act(e, 'open'); }
     return true;                                                // he stands to his guard, and waits
   }
+  const waiting = new Set();                                    // the captains standing to their guard
+  const nearest = (e) => { const ps = PS(), d = Math.hypot(Engine.cam.x - e.x, Engine.cam.y - e.y); return ps ? Math.min(d, Math.hypot(ps.x - e.x, ps.y - e.y)) : d; };   // to either traveller
   const partyNear = (e) => G.ents.some((o) => o.party && o !== e && !o.dead && !o.hidden);
-  // a blow about to land on him (js/game.js attack, js/partner19.js partnerAttack, js/arms12.js bash): true if he turns it
+  // a blow about to land on him (js/game.js attack, js/partner19.js partnerAttack): true if he turns it
   function struck(e, w, x, y) {
-    if (!e || e.type !== 'captain' || e.dead || e.state !== 'chase' || e.stun > 0 || (w && w.ranged)) return false;
+    if (kindOf(e) !== 'captain' || e.dead || e.state !== 'chase' || e.stun > 0 || (w && w.ranged)) return false;
     const k = e.o221 && e.o221.k; if (k === 'open' || k === 'press' || k === 'spent' || k === 'signal') return false;
-    if (Math.abs(normAng(Math.atan2(y - e.y, x - e.x) - (e.o221f == null ? lookOf(e) : e.o221f))) > B.CAP.front) return false;   // from behind
+    if (Math.abs(normAng(Math.atan2(y - e.y, x - e.x) - (e.o221f == null ? lookOf(e) : e.o221f))) > B.CAP.front) return false;   // not the one he is after, and not in front of him: a partner's blow at his back
     S.st.turned++; e.o221p = 0; sfx('hit', { metal: true }, w && w.blunt ? { blunt: true } : {});
     try { if (guestTurn0(x, y)) tellG(TX.aside, 'warn'); else msg(TX.aside, 'warn', 1600); } catch (err) { /* no HUD */ }
     if (k !== 'turnAside' && k !== 'answer') act(e, 'turnAside');
@@ -337,10 +341,10 @@ const OFFICE221 = (() => {
   // ---------------------------------------------------------------- his step, and what breaks it
   const KINDS = { marine: [marine, HOOK], bosun: [bosun, COUNT], outrider: [outrider, BOW], hushwarden: [hushwarden, BELL], captain: [captain, SABRE], pressman: [pressman, TRADE] };
   function step(e, dt, dist, see) {
-    const K = KINDS[e.type]; if (!K) return false;
+    const kind = kindOf(e), K = KINDS[kind]; if (!K) return false;
     e.cool = 1; e.o221f = heading(e); e._o221b = false;          // (the game's own cooldown never runs: every blow of his is one of these)
-    if (e.o221) { const o = e.o221; if (e.type === 'captain') e.o221p = o.k === 'answer' || o.k === 'turnAside' ? 0 : e.o221p; o.t += dt; K[1][o.k](e, o, dt, dist, see); return true; }
-    if (e.o221w > 0) { e.o221w -= dt; if (dist <= e.def.reach + 0.6 || e.type === 'outrider') return true; }
+    if (e.o221) { const o = e.o221; o.t += dt; K[1][o.k](e, o, dt, dist, see); return true; }
+    if (e.o221w > 0) { e.o221w -= dt; if (dist <= e.def.reach + 0.6 || kind === 'outrider') return true; }
     return !!K[0](e, dt, dist, see);
   }
   // before his step: has he been hurt, staggered or lost you since the last?
@@ -348,25 +352,28 @@ const OFFICE221 = (() => {
     const f = e.hpMax > 0 ? e.hp / e.hpMax : 1, lost = e._o221hp == null ? 0 : e._o221hp - f; e._o221hp = f;
     const o = e.o221; if (!o) return;
     if (lost > 1e-4) {
-      if (e.type === 'hushwarden' && o.k === 'lift') { S.st.spills++; e.stun = 0; both(TX.spill, 'good'); act(e, 'spill'); return; }
-      if (e.type === 'pressman' && o.k === 'write') { S.st.knocked++; e.stun = 0; both(TX.book, 'good'); act(e, 'pick'); return; }
-      if (e.type === 'marine' && /^(whirl|throwHook|haul|drawIn)$/.test(o.k)) { both(TX.dropped, 'good'); letGo(e); act(e, 'lost'); return; }
-      if (e.type === 'outrider' && o.k === 'load') { act(e, 'shoveUp'); return; }
-      if ((e.type === 'marine' || e.type === 'outrider') && !o.hit && /^(chop|aim|shoveUp)$/.test(o.k) && lost >= B.BREAK) { e.o221 = null; e.stun = Math.max(e.stun || 0, B.BREAK_STUN); return; }
+      const kind = kindOf(e);
+      if (kind === 'hushwarden' && o.k === 'lift') { S.st.spills++; e.stun = 0; both(TX.spill, 'good'); act(e, 'spill'); return; }
+      if (kind === 'pressman' && o.k === 'write') { S.st.knocked++; e.stun = 0; both(TX.book, 'good'); act(e, 'pick'); return; }
+      if (kind === 'marine' && /^(whirl|throwHook|haul|drawIn)$/.test(o.k)) { both(TX.dropped, 'good'); letGo(e); act(e, 'lost'); return; }
+      if (kind === 'outrider' && o.k === 'load' && nearest(e) < B.BOW.near) { rest(e, 0); return; }   // struck by someone beside him: he leaves the string and gives ground
+      if ((kind === 'marine' || kind === 'outrider') && !o.hit && /^(chop|aim|shoveUp)$/.test(o.k) && lost >= B.BREAK) { e.o221 = null; e.stun = Math.max(e.stun || 0, B.BREAK_STUN); return; }
     }
-    if (e.stun > 0 || e.state !== 'chase') { if (o.k === 'haul' || o.k === 'throwHook') letGo(e); e.o221 = null; }
+    if (e.stun > 0 || e.state !== 'chase' || e._p12net > 0) { if (o.k === 'haul' || o.k === 'throwHook') letGo(e); e.o221 = null; }
   }
   // a swing thrown (whether or not it finds anyone): hauled, a blade cuts the line
   function swung(w, guest) {
-    const R = guest ? G2 : S; if (!hauling(R) || !w || w.ranged || w.blunt || w.type === 'glass' || w === WEAPONS.hands) return false;
+    if (w && !w.ranged) for (const e of waiting) { if (gone(e) || e.state !== 'chase') waiting.delete(e); else e.o221p = 0; }
+    const R = guest ? G2 : S; if (!hauling(R) || !w || w.ranged || w.blunt || w.innate) return false;
     const e = R.haul; S.st.cuts++; letGo(e, 'cut'); act(e, 'lost'); sfx('swing', {}); if (guest) tellG(TX.cut, 'good'); else say2(TX.cut, 'good'); return true;
   }
   function reset() {
     try { for (const e of G.ents) if (kindOf(e)) { e.o221 = null; e.o221w = 0; e.o221p = 0; e._o221f = null; } } catch (err) { /* no world */ }
-    S.haul = G2.haul = null; giveBack(S, true); giveBack(G2, true); rings.length = 0; far = null;
+    S.haul = G2.haul = null; roped.clear(); waiting.clear(); later.length = 0; deaf = false; giveBack(S, true); giveBack(G2, true); rings.length = 0; far = null;
   }
   const gone = (e) => !e || e.dead || e.hidden || G.ents.indexOf(e) < 0;
   function tick(dt) {
+    while (later.length) say2(...later.shift());
     if (isGuest()) { if (far) for (const r of far.r) r.t += dt; } else {
       far = null;
       for (let i = rings.length - 1; i >= 0; i--) { rings[i].t += dt; if (rings[i].t > B.BELL.last || rings[i].map !== G.mapId) rings.splice(i, 1); }
@@ -374,7 +381,8 @@ const OFFICE221 = (() => {
       if (!PS()) { G2.haul = null; G2.out = G2.by = null; }
     }
     if (S.banner && (S.banner.t += dt) > 3) S.banner = null;
-    if (hushed(Engine.cam.x, Engine.cam.y)) { if (!(G.mutedT > 0)) sfx('quiet'); G.mutedT = Math.max(G.mutedT || 0, 0.25); }
+    deaf = allRings().length > 0 && hushed(Engine.cam.x, Engine.cam.y);
+    if (deaf) { if (!(G.mutedT > 0)) sfx('quiet'); G.mutedT = Math.max(G.mutedT || 0, 0.25); }
   }
 
   // ---------------------------------------------------------------- drawn over the view: the rope, the ring, the ruled line
@@ -389,7 +397,7 @@ const OFFICE221 = (() => {
   // the lines that are out: [his hand x, y, the hook x, y, who it is in: 0 nobody, 1 the host, 2 the guest]
   function lines() {
     if (isGuest()) return far ? far.l : []; const out = [];
-    for (const e of G.ents) { const o = e.kind === 'enemy' && e.type === 'marine' && !e.dead && !e.hidden && !(e.stun > 0) ? e.o221 : null; if (!o) continue; if (o.k === 'throwHook' || o.k === 'drawIn') out.push([e.x, e.y, o.x, o.y, 0]); else if (o.k === 'haul') { const g = o.who === 'guest', ps = PS(); out.push([e.x, e.y, g && ps ? ps.x : Engine.cam.x, g && ps ? ps.y : Engine.cam.y, g ? 2 : 1]); } }
+    for (const e of roped) { const o = !gone(e) ? e.o221 : null; if (!o || !/^(throwHook|haul|drawIn)$/.test(o.k)) { roped.delete(e); continue; } if (o.k === 'throwHook' || o.k === 'drawIn') out.push([e.x, e.y, o.x, o.y, 0]); else if (o.k === 'haul') { const g = o.who === 'guest', ps = PS(); out.push([e.x, e.y, g && ps ? ps.x : Engine.cam.x, g && ps ? ps.y : Engine.cam.y, g ? 2 : 1]); } }
     return out;
   }
   function drawRope(ctx, L) {
@@ -407,14 +415,18 @@ const OFFICE221 = (() => {
   function drawRing(ctx, r) {
     const R = ringR(r); if (R < 0.05) return; const fade = clamp((B.BELL.last - r.t) / 0.8, 0, 1), P = [], z = ground(r.x, r.y) + 0.01;
     for (let i = 0; i <= 48; i++) { const a = i / 48 * Math.PI * 2, p = toView(r.x + Math.cos(a) * R, r.y + Math.sin(a) * R, z); let ok = !!p; if (ok) { try { if (p.x >= 0 && p.x < VW && p.y >= 0 && p.y < VIEW_H && Engine.depthAt(p.x, p.y) < p.depth - 0.45) ok = false; } catch (e) { /* no depth */ } } P.push(ok ? [p.x, p.y, p.depth] : null); }
-    for (const [col, k, al] of [['#d8d6de', 3.2, 0.22], ['#c9c7d2', 1.1, 0.7]]) { ctx.strokeStyle = col; ctx.globalAlpha = al * fade; for (let i = 1; i < P.length; i++) { const p = P[i - 1], q = P[i]; if (!p || !q || Math.abs(p[0] - q[0]) > 120) continue; ctx.lineWidth = clamp(k * 2.4 / q[2], 0.4, k * 1.6); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); } }
+    for (const [col, w, al] of [['#d8d6de', 3.4, 0.2], ['#c9c7d2', 1, 0.7]]) {
+      ctx.strokeStyle = col; ctx.globalAlpha = al * fade; ctx.lineWidth = w; ctx.beginPath(); let on = false;
+      for (let i = 0; i < P.length; i++) { const q = P[i], p = i ? P[i - 1] : null; if (!q || (p && Math.abs(p[0] - q[0]) > 120)) { on = false; if (!q) continue; } if (on) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); on = true; }
+      ctx.stroke();
+    }
     ctx.globalAlpha = 1;
   }
   const rulesOver = (ctx, x, y, w, u) => { ctx.strokeStyle = '#0c0907'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x, y + 0.6); ctx.lineTo(x + w * u, y - 0.6); ctx.stroke(); ctx.strokeStyle = '#7f86a8'; ctx.lineWidth = 0.7; ctx.stroke(); };
   function draw() {
     if (typeof Engine === 'undefined' || !Engine.ctx || !G.map || G.state === 'title') return;
     const ctx = Engine.ctx, L = lines(), RR = allRings(), o = outNow(); if (!L.length && !RR.length && !o && !S.banner) return;
-    ctx.save(); ctx.lineCap = 'round';
+    S.st.draws = (S.st.draws || 0) + 1; ctx.save(); ctx.lineCap = 'round';
     if (L.length || RR.length) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); for (const r of RR) drawRing(ctx, r); for (const l of L) drawRope(ctx, l); ctx.restore(); }
     if (o) {   // the compass: nothing on it, and a line through it
       const ph = typeof PHONE131 === 'object' && PHONE131 && PHONE131.full() ? PHONE131.vis() : null, x = ph ? 112 : 228, y = ph ? ph.y0 + 3 : VIEW_H + 5, w = ph ? 96 : 86, h = ph ? 9 : 14;
@@ -426,14 +438,14 @@ const OFFICE221 = (() => {
 
   // ---------------------------------------------------------------- wired
   function wire() {
-    const _eu = enemyUpdate; enemyUpdate = function (e) { if (kindOf(e) && !e.dead) { try { before(e); } catch (err) { warnOnce('before', err); } } return _eu.apply(this, arguments); };
+    const _eu = enemyUpdate; enemyUpdate = function (e) { if (!e.dead && kindOf(e)) { try { before(e); } catch (err) { warnOnce('before', err); } } inFoe++; try { return _eu.apply(this, arguments); } finally { inFoe--; } };
     const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.map && G.player && G.state === 'play') tick(dt); } catch (e) { warnOnce('tick', e); } return r; };
-    const _at = attack; attack = function () { try { if (S.haul && typeof STRIKE200 === 'object' && (STRIKE200.st.inStrike || !STRIKE200.S.on)) swung(currentWeapon(), false); } catch (e) { warnOnce('swung', e); } return _at.apply(this, arguments); };
+    const _at = attack; attack = function () { try { if ((S.haul || waiting.size) && !G.dead && G.state === 'play' && (typeof STRIKE200 !== 'object' || STRIKE200.st.inStrike || !STRIKE200.S.on || (typeof ARMS12 === 'object' && ARMS12.dualActive() && G.attack.t <= 0 && G.song.t <= 0))) swung(currentWeapon(), false); } catch (e) { warnOnce('swung', e); } return _at.apply(this, arguments); };
     const _cs = castSong; castSong = function (id) { if (refuses(id, false)) { say2(TX.gone, 'bad'); return undefined; } return _cs.apply(this, arguments); };
     const _dh = drawHUD; drawHUD = function () { const r = _dh.apply(this, arguments); try { draw(); } catch (e) { warnOnce('draw', e); } return r; };
     for (const k of ['loadMap', 'restoreGame']) { if (k === 'loadMap') { const _f = loadMap; loadMap = function () { reset(); return _f.apply(this, arguments); }; } else { const _f = restoreGame; restoreGame = function () { reset(); return _f.apply(this, arguments); }; } }
-    // (a foe's alarm, its groan, its blow: inside the ring you hear none of them)
-    if (typeof Audio_ !== 'undefined' && Audio_.sfx && Audio_.sfx.enemy) { const _en = Audio_.sfx.enemy; Audio_.sfx.enemy = function () { try { if (allRings().length && hushed(Engine.cam.x, Engine.cam.y)) return undefined; } catch (e) { /* heard */ } return _en.apply(this, arguments); }; }
+    // (a foe's alarm, its groan, its step, its weapon drawn back: inside the ring you hear none of them)
+    if (typeof Audio_ !== 'undefined' && Audio_.sfx) for (const k of ['enemy', 'swing', 'step', 'bow']) { const _s = Audio_.sfx[k]; if (typeof _s === 'function') Audio_.sfx[k] = function () { return deaf && (k === 'enemy' || inFoe) ? undefined : _s.apply(this, arguments); }; }
     if (typeof COMPASS97 === 'object' && COMPASS97) for (const k of ['seen', 'spoken']) { const _f = COMPASS97[k]; COMPASS97[k] = function () { const o = outNow(); return o ? (k === 'seen' ? [] : '') : _f.apply(this, arguments); }; }
     if (typeof OBJ131 === 'object' && OBJ131) for (const k of ['drawOn', 'spoken']) { const _f = OBJ131[k]; if (typeof _f === 'function') OBJ131[k] = function () { return outNow() ? (k === 'spoken' ? '' : null) : _f.apply(this, arguments); }; }
     if (typeof Engine !== 'undefined' && Engine.addPostHook) Engine.addPostHook((F) => { try { const c = F.cam; FI.x = c.x; FI.y = c.y; FI.z = c.z == null ? 0.5 : c.z; FI.w = F.w; FI.h = F.h; FI.S = F.S || 1; FI.hz = F.horizon; FI.dx = F.dirX; FI.dy = F.dirY; FI.px = F.planeX; FI.py = F.planeY; FI.ok = true; } catch (e) { FI.ok = false; } }, 991);

@@ -1231,7 +1231,7 @@ function extendDeepWoods3(m) {
   [[4.2, 2.2], [44.4, 42.2], [47.8, 48.4], [42.4, 45.6]].forEach(([x, y]) => m.enemy('hushmoth', ...spot(x, y)));
   // the Arbiter's search party, on the north-east cart-track
   m.deco('sign', ...spot(47.4, 2.4), { radius: 0.2, scale: 0.8, label: 'A Synod way-post: TRAMWAY 9 DAYS. The paint is fresh.' });
-  m.enemy('captain', ...spot(48.4, 7.8), { requires: 'party_come', party: true });
+  m.enemy('captain', ...spot(48.4, 7.8), { requires: 'party_come', party: true, name: 'Hal Brennick' });
   [[45.0, 6.0], [51.0, 10.4], [46.4, 12.2]].forEach(([x, y]) => m.enemy('outrider', ...spot(x, y), { requires: 'party_come', party: true }));
   [[49.6, 5.0], [43.6, 9.6]].forEach(([x, y]) => m.enemy('hushwarden', ...spot(x, y), { requires: 'party_come', party: true }));
   [[48.6, 7.0], [45.6, 7.2], [50.6, 9.2]].forEach(([x, y]) => m.deco('lamp', ...spot(x, y), { radius: 0.12, scale: 0.55, glow: 0.5, solid: false, requires: 'party_come', until: 'party_webbed', label: 'An Office hush-lantern, hooded, set down in the moss' }));

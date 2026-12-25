@@ -1,8 +1,8 @@
 // ============================================================
 //  telegraphs — Phase 3: casting tells and spawn entrances
 //
-//  1. Pressman Mallow's hand-press and the Deacon's clapperless bell used to
-//     land with no warning. Now the caster raises its arms (stretch + lift, the
+//  1. The Deacon's clapperless bell (and, until Phase 221, Pressman Mallow's
+//     hand-press) used to land with no warning. Now the caster raises its arms (stretch + lift, the
 //     existing _a1 frame where there is one), a coloured glow builds for a fixed
 //     lead time and ONLY THEN does the original effect run. Damage, chances and
 //     cooldown lengths are untouched: the original enemyUpdate still makes every

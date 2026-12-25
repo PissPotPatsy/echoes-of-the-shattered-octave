@@ -270,6 +270,12 @@ Phase 206: the gait of the people drawn from a skeleton, a table of eight curves
 |---|---|---|---|
 | the `GAIT` table in js/walk206.js | CMU Graphics Lab Motion Capture Database, takes 02_01, 07_01, 16_15, 35_01 ("walk"), mocap.cs.cmu.edu | free to use; the raw data may not be resold; credit "created with funding from NSF EIA-0196217" (in CREDITS.md) | derived data, credited |
 
+Phase 221: moves for the painted figures, as short rows of whole numbers (`js/clips221.js`), sampled by `tools/anim/clips221.js` from two packs of ready-made animations. No model, texture or animation file ships.
+
+| Files | Source | Licence | Status |
+|---|---|---|---|
+| the `CLIPS221` table in js/clips221.js (26 clips) | *Universal Animation Library* and *Universal Animation Library 2*, Standard editions, by Quaternius, https://quaternius.com | CC0 1.0 (the packs' License.txt) | derived data |
+
 ## App icons (assets/icons/, desktop/build/)
 
 | Files | Source | Licence | Status |

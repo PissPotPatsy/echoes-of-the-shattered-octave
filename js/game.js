@@ -592,7 +592,7 @@ function enemyUpdate(e, dt) {
     // (Phase 221) six of the Office's men fight in ways of their own (js/office221.js): what one is doing takes the place of the step below
     if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.step(e, dt, dist, canSee)) return;
     // hounds will not touch the glassed; Root Note wards them
-    if (d.mimic || d.summon || d.horn || d.dirge || d.wilds) enemyExtra(e, dt, dist, canSee);
+    if (!d.office && (d.mimic || d.summon || d.horn || d.dirge || d.wilds)) enemyExtra(e, dt, dist, canSee);
     const glassFear = d.cacophony && !d.fearless && ((p.glassed && G.glassLock <= 0) || G.rootWard > 0);
     if (glassFear) { if (dist < 3.5) { moveWithSlide(e, -dx / dist * d.speed * dt, -dy / dist * d.speed * dt, e); } return; }
     // a foe on a gallery above or a pit below cannot be struck: close in (pathing finds the stair) instead
@@ -641,8 +641,8 @@ function damagePlayer(dmg, src) {
 // has his own line (ENEMIES[..].down); Bosun Teller and Captain Brennick have theirs already (js/coda.js, js/wilds.js) and are
 // known by name, so the name is kept.
 function officeDown(e) {
-  if (e.nameRead && e.name) { G.ledger.push({ name: e.name, where: G.map.name, day: G.day }); return; }
-  if (e.def.known) { G.ledger.push({ name: e.def.known, where: G.map.name, day: G.day }); return; }
+  const known = e.def.known || (e.nameRead && e.name);
+  if (known) { G.ledger.push({ name: known, where: G.map.name, day: G.day }); return; }
   if (e.def.down) { msg(e.def.down, 'voice', 7000); return; }
   msg('The proctor goes down without a sound. He was trained not to make one. No name comes: he gave it up to the Office when he took the coat.', 'voice', 7000);   // 'voice', as the bell's line was: that is what a co-op guest is sent (js/sync19.js)
 }
