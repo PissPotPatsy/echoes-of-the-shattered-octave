@@ -554,6 +554,7 @@ const REEDS = (function () {
     let calmed = 0;
     try {
       const c = Engine.cam;
+      if (typeof DROWNED225 !== 'undefined' && DROWNED225) DROWNED225.note(c.x, c.y);   // (Phase 225) within four, what is in a Drowned Hollow comes out of it
       for (const e of G.ents) {
         if (e.kind !== 'enemy' || e.dead || e.hidden || !e.def || e.def.boss || e.def.wildsBoss) continue;
         if (!(e.def.name || '').includes('Hollow')) continue;
