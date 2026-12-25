@@ -479,10 +479,13 @@ const SYNC19 = (function () {
     if (e.kind !== 'enemy' || e.dead || e.hidden) return 0;
     let b = e.stun > 0 ? 128 : 0;
     try { if (typeof SEIZE205 === 'object' && SEIZE205) { if (SEIZE205.holding(e)) b |= 256; if (e.p205prov) b |= 512; } } catch (err) { /* none */ }
+    // (Phase 219) a Proctor: his hold on someone's neck (256 again: one foe, one hold) and the press drawn (16384)
+    try { if (e.sprite === 'proctor' && typeof PRESS219 === 'object' && PRESS219) { if (PRESS219.holding(e)) b |= 256; if (e.p219d) b |= 16384; } } catch (err) { /* none */ }
     return b;
   }
   // (Phase 217, the owner: "yes make the change for co op") what a Proctor's blow is and did (js/moves214.js wire): 1024 he
-  // strikes his press (it landed on a glass arm), 2048 it took nothing, 4096 it is the sweep at the head
+  // strikes his press (it landed on a glass arm), 2048 it took nothing, 4096 it is the sweep at the head, (Phase 219) 8192 it
+  // was the press at the neck
   function blowBits(e, pose) { try { return (pose & 48) && typeof MOVES214 === 'object' && MOVES214 ? MOVES214.wire(e, !!(pose & 16), !!(pose & 32)) : 0; } catch (err) { return 0; } }
   function entTuple(e, sid) {
     if (!isNum(e.x) || !isNum(e.y)) return null;
@@ -970,7 +973,7 @@ const SYNC19 = (function () {
     if (!Array.isArray(t) || t.length < 7 || t.length > 10 || t.length === 8) return false;
     for (let i = 0; i < 7; i++) if (!isInt(t[i])) return false;
     if (t.length === 10 && !(t[7] === 2 && isInt(t[9]) && t[9] >= 0 && t[9] < 2048)) return false;
-    return t[0] >= 0 && t[0] < 1e7 && Math.abs(t[1]) < 32 * 2048 && Math.abs(t[2]) < 32 * 2048 && t[3] >= 0 && t[3] < 8192 && t[4] >= -1 && t[4] <= 100 && t[5] >= 0 && t[5] <= 4 && t[6] >= 0 && t[6] < 256;
+    return t[0] >= 0 && t[0] < 1e7 && Math.abs(t[1]) < 32 * 2048 && Math.abs(t[2]) < 32 * 2048 && t[3] >= 0 && t[3] < 32768 && t[4] >= -1 && t[4] <= 100 && t[5] >= 0 && t[5] <= 4 && t[6] >= 0 && t[6] < 256;
   }
   // the host's picture of something added since the map was built (a sitter's seated frame, a re-dressed crowd figure),
   // when this page has that picture
@@ -1014,7 +1017,8 @@ const SYNC19 = (function () {
       // the host's pose of it (see poseBits): anim.js's own lunge and strike frame, its flinch, its wind-up frame
       const was = e._p19pb || 0, pb = t[3] & 112;
       e.cool = 1;                                            // the guest's camera is not its target: no local wind-up guess
-      if (e.sprite === 'proctor' && (pb & 48)) { e._p214sw = !!(t[3] & 4096); if ((pb & 16) && !(was & 16)) e._p214did = (t[3] & 1024) ? 'press' : (t[3] & 2048) ? 'miss' : 'hit'; }   // (Phase 217)
+      if (e.sprite === 'proctor' && (pb & 48)) { e._p214sw = !!(t[3] & 4096); if ((pb & 16) && !(was & 16)) e._p214did = (t[3] & 8192) ? 'neck' : (t[3] & 1024) ? 'press' : (t[3] & 2048) ? 'miss' : 'hit'; }   // (Phase 217)
+      if (e.sprite === 'proctor') e.p219d = !!(t[3] & 16384);   // (Phase 219) the press is in his hand
       if ((pb & 16) && !(was & 16)) e._atk = 0.42;
       if ((pb & 64) && !(was & 64)) e._hurt = 0.3;
       e._p19wind = !!(pb & 32); e._p19pb = pb;

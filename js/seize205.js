@@ -104,6 +104,8 @@ const SEIZE205 = (() => {
       const _dp = damagePlayer;
       damagePlayer = function (dmg, src) {
         const e = S.cur;
+        // (Phase 219) one a Proctor holds by the neck is not taken by the arms as well
+        try { if (S.on && isLeg(e) && !e.p205prov && typeof PRESS219 === 'object' && PRESS219 && (guestTurn() ? PRESS219.G2.by : PRESS219.S.by)) return; } catch (err) { /* no press */ }
         if (S.on && isLeg(e) && !e.p205prov && G.state === 'play' && guestTurn()) {
           // the partner: its guard turns the seize aside as it turns a blow; held already, no second seize and no blow
           // (review) held already: no second seize and no blow; a guard raised while held turns nothing aside (no escape by guarding)

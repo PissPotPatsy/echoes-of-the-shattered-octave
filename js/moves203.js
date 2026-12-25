@@ -31,7 +31,7 @@
 //  Rules kept: presentation only (nothing here touches health, timing of blows, positions or saves); no Math.random;
 //  pose time follows the animation clock as every picture does. Reduce motion: the idle and the stagger keep still.
 //  (Phase 217, the owner, 24 Dec 2026: "I do not want the moves turned off for any reason") There is no switch: no
-//  Options row, no art flag, and no preset, plain look or "Moving paintings: Off" stops them. For tests alone, which
+//  Options row, no art flag, and no preset or plain look stops them. For tests alone, which
 //  compare other things with the game's older pictures, MOVES203.setOn(false) (kept nowhere: a new page starts on).
 // ============================================================
 'use strict';
@@ -422,8 +422,8 @@ const MOVES203 = (() => {
         }
       } catch (err) { warnOnce('sprite', err); }
       // (Phase 217, the review) standing about and walking its rounds, the Legionnaire is the moving painting of
-      // js/paintfolk76.js. That too is one of its moves: for a figure here it is drawn whatever "Moving paintings" and
-      // "Pixel folk" say (they are for the townsfolk), so the old still picture never comes back.
+      // js/paintfolk76.js. That too is one of its moves: for a figure here it is drawn whatever GFX.paintfolk
+      // (since Phase 218 the tests' switch alone) and "Pixel folk" say, so the old still picture never comes back.
       let F1 = null; try { F1 = e && e.kind === 'enemy' && !e.deathArt ? figOf(e) : null; if (F1 && !onF(F1)) F1 = null; } catch (err) { F1 = null; }
       if (!F1 || (GFX.paintfolk !== false && GFX.pixelfolk === false)) return _dir.apply(this, arguments);
       const pf = GFX.paintfolk, px = GFX.pixelfolk; GFX.paintfolk = true; GFX.pixelfolk = false;
