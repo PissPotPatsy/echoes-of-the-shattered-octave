@@ -2535,8 +2535,8 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
 
 #### Phase 218: the Proctor's waist, the press in his hand, and "Moving paintings" removed (24 Dec; `story/Game Layer/Phase 218 - The waist, the press in his hand, and Moving paintings removed (record).md`)
 - **Ruled (the owner, 24 Dec, 19:42):** "yes just remove the option for moving paintings. just fix it now so its one less thing down the road. yes that's fine" (the last, by Claude's reading, the plain dark leather belt).
-- **Canon, corrected: what a hand-press does.** It takes any person's name, by eight seconds of contact at the back of the neck, under the skull (Book One, ch. 15 l.128; Book Three, Part Two l.1313, l.1343 to 1351; Vol VI l.245). On a glass arm it locks the arm first (Book One, ch. 15 l.120 to 128; Book Three, Part Two l.1617 to 1623). Phases 214 and 217 said it only locks glass: that was wrong.
-- **The game's gap:** the Proctor still draws it only after a blow on a glass arm. **Ruled (19:48), to be built next:** "yes change the way the proctor fights I like that idea": he tries for the neck of anyone he can reach, eight seconds.
+- **Canon, corrected: what a hand-press does.** It takes any person's name, by eight seconds of contact (Book One, ch. 15 l.128; Book Three, Part Two l.1313). In a fight it goes to the back of the neck, under the skull (Book Three, Part Two l.1327, l.1343; Vol VI l.245). The bolted press at the Malting rests either side of the breastbone (Book One, ch. 18 l.136). On a glass arm it locks the arm first (Book One, ch. 15 l.120 to 128; Book Three, Part Two l.1617 to 1623). Phases 214 and 217 said it only locks glass: that was wrong.
+- **The game's gap:** the Proctor still draws it only after a blow on a glass arm. **Ruled (19:48), to be built next:** "yes change the way the proctor fights I like that idea": once a blow lands, on anyone, he draws the press and tries for the back of the neck; eight seconds held there, and otherwise death.
 - **Standing rule (19:48):** "From now on before a decision is made about the animations or fighting style consult the lore and build off of that".
 - **Invented [PROPOSED]:** how he holds it up beside his hood.
 
@@ -2545,7 +2545,7 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
 - **Claude's reading:** the blow meant is one on a glass arm. (The reason first given, that the press does nothing to a player with no glass, is true of the game only: see Phase 218.)
 - **Ruled (18:14 and 18:21), not yet built:** as few enemies as possible with the same attack patterns and moves ("if I can help it"), in looks and fight rules both ("I want both"). Which foe gets which is open.
 - **Canon (Book One, ch. 15):** the 419 proctor "went for his belt" (l.112), and what came off it was "A hand-press." (l.118). He makes no sound with his jaw broken (l.112). Two lines differ: another proctor has his press already in his hand (l.168), and one grunt is given at a knee hit (l.160). For the game the ruling settles both.
-- **Invented:** the belt's look, plain dark leather (**approved**, 24 Dec 19:42); [PROPOSED] where on it the press hangs, and his hanging it back after use.
+- **Invented:** the belt's look, plain dark leather (**approved**, 24 Dec 19:42, by Claude's reading of "yes that's fine"); [PROPOSED] where on it the press hangs, and his hanging it back after use.
 - **Replaces** Phase 214's "the press kept in his hand (as the painting has it)".
 
 #### Phase 216: one fight, "As before" removed (22 Dec; `story/Game Layer/Phase 216 - One fight, As before removed (record).md`)

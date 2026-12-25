@@ -9,7 +9,7 @@
 - Checked, none of these turns them off: any preset, `GFX.plain()`, the row "Moving paintings: Off", a saved choice from an older version, Reduce motion.
 - Reduce motion still holds the idle, the guard and the stagger to one still picture, as before.
 - The Proctor used to show the old painting for the frame or two before his first picture was ready. That first picture is now painted on the spot.
-- The Legionnaire's standing and walking come from the painted figures (`js/paintfolk76.js`), which "Moving paintings: Off" stops. For him that row, and "Pixel folk", are now ignored. Both rows still work for townsfolk.
+- The Legionnaire's standing and walking come from the painted figures (`js/paintfolk76.js`), which "Moving paintings: Off" stops. For him that row, and "Pixel folk", are now ignored. Both rows still work for townsfolk. (Phase 218 removed "Moving paintings" altogether.)
 - `MOVES203.setOn(v, key)` remains for the test suites only. Nothing in the game calls it.
 
 **2. "the proctors press should be on his belt until a blow lands"**

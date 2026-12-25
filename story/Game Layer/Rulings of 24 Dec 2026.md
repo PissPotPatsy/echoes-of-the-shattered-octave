@@ -66,5 +66,5 @@ Answered with five upgrades to the game's own engine (listed in `ROADMAP.md`, "A
 
 "yes change the way the proctor fights I like that idea. From now on before a decision is made about the animations or fighting style consult the lore and build off of that"
 
-16. **The eight-second press, ruled:** the Proctor is to fight as the books have him. Once a blow lands, he draws the press and tries for the back of the neck; held there, the player has eight seconds to break free or be saved by a partner. The next phase.
+16. **The eight-second press, ruled:** the Proctor is to fight as the books have him. Once a blow lands, he draws the press and tries for the back of the neck; held there, the player has eight seconds to break free or be saved by a partner, and otherwise dies. The next phase.
 17. **Standing rule:** before any decision about an animation or a fighting style, the lore is consulted and the decision is built on it. Kept in `HANDOVER.md` too.
