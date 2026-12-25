@@ -59,7 +59,9 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
   // ---------------------------------------------------------------- the Aegis Sentinel (its old painting, both hands empty; it strikes with the left)
   {
     const J = { root: [43, 72], neck: [43, 25], shR: [21, 30], shL: [65, 30], elbowR: [14, 55], elbowL: [73, 55], handR: [11, 85], handL: [74, 88], hipR: [33, 78], hipL: [54, 78], kneeR: [30, 107], kneeL: [57, 107], ankleR: [28, 144], ankleL: [58, 144] };
-    make({ key: 'aegis', sprite: 'aegis', w: 83, cx: 43, J, hipZ: 82, grip: [11, 85, 11, 106], hair: 0, faces: true, sits: true, barrel: { head: 0.95, torso: 0.78, skirt: 0.8 }, step: 0.8, stride: 0.26,
+    make({ key: 'aegis', sprite: 'aegis', w: 83, cx: 43, J, hipZ: 82, grip: [11, 85, 11, 106], hair: 0, faces: true, sits: true,
+      still: (e) => (e.id === 'aegis_wg' && !(G.flags && G.flags.aegis_follow) ? 'kneel' : null),   // (Phase 225) "It kneels by the empty risers" (js/data.js), until it is told to come
+      barrel: { head: 0.95, torso: 0.78, skirt: 0.8 }, step: 0.8, stride: 0.26,
       parts: [
         ['head', 'head', [[43, 6, 43, 16, 11]], { ymax: 21, cap: 10, back: 'cloth' }],
         ['torso', 'torso', [[43, 32, 43, 50, 16]], { ymin: 20, ymax: 58, cap: 15, back: 'from', from: [11, 33, 23, 42] }],

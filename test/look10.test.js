@@ -183,6 +183,9 @@ const HELPERS = () => {
       // height check: every shadow pixel lies on ground, close to the creature
       let worstZ = 0, worstD = 0;
       for (const i of idx) { const [wx, wy, t] = S.world(b, i), y = (i / b.w) | 0; const zp = b.cam.z - (y - b.horizon) * t / b.h; worstZ = Math.max(worstZ, Math.abs(zp - gAt(wx, wy, wx | 0, wy | 0))); worstD = Math.max(worstD, Math.hypot(wx - golem.x, wy - golem.y)); }
+      // the edge of the shadow js/look10.js draws for a golem of this size: its radius, and three tenths more on dim ground.
+      // (Phase 225: this was a flat 1.0, for the golem of scale 1.5, whose edge is 0.96; Phase 222 made it 2)
+      { const sp = Engine.sprites.golem, C = LOOK10.config.shadow, k = golem.scale * (sp.hs || 1); o.golem.edge = Math.min(C.maxR, Math.max(C.minR, 0.5 * k * sp.w / sp.h * 1.2 + 0.1 * k)) * 1.3; }
       o.golem.worstZ = +worstZ.toFixed(3); o.golem.worstD = +worstD.toFixed(2);
       o.golem.slopeHere = +(Math.abs(gAt(golem.x + 0.4, golem.y, (golem.x + 0.4) | 0, golem.y | 0) - gAt(golem.x - 0.4, golem.y, (golem.x - 0.4) | 0, golem.y | 0))).toFixed(2);
       // the hound behind the crest: the slope in front of the camera hides its feet, one tile further back so the standing eye cannot see over
@@ -195,7 +198,7 @@ const HELPERS = () => {
       return o;
     });
     ok(rel.best && rel.golem.relief && rel.golem.n > 40, `relief: a golem on the Deep Woods slope gets a shadow (${rel.golem.n} px, local slope ${rel.golem.slopeHere})`);
-    ok(rel.golem.nonGround === 0 && rel.golem.worstD < 1.0 && rel.golem.worstZ < 0.13, `relief: it hugs the ground (worst height error ${rel.golem.worstZ}, worst reach ${rel.golem.worstD})`);
+    ok(rel.golem.nonGround === 0 && rel.golem.worstD < rel.golem.edge && rel.golem.worstZ < 0.13, `relief: it hugs the ground (worst height error ${rel.golem.worstZ}, worst reach ${rel.golem.worstD}, its own edge ${rel.golem.edge.toFixed(2)})`);
     ok(rel.crest.shadow === 0 && rel.crest.shadow < rel.open, `relief: the slope hides the feet of a creature behind the crest, so no shadow floats in the air (${rel.crest.sprite} sprite px still show, ${rel.crest.shadow} shadow px)`);
     ok(rel.open > 20, `relief: a hound on open ground in view casts one (${rel.open} px)`);
 

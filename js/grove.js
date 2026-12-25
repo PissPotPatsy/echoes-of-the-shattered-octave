@@ -130,7 +130,7 @@ function aegisWake() {
   }
   Audio_.sfx.press();
   msg('The Aegis stands up out of its alcove. Nine feet. DEFEND THE SINGERS, stencilled. Behind the grille where a face would be, one point of lilac light comes round to you.', 'bad', 8000);
-  setTimeout(() => msg(f.sable_joined ? 'From the doorway, very quietly, Sable says: "The board. Look at the board."' : f.hymn_read ? 'HYMN 9. You read it on the board by the risers on your way in, and you have not forgotten it.' : 'Behind it, on the board by the risers, someone chalked HYMN 9 three years ago and nobody ever rubbed it out.', 'voice', 7000), 3200);
+  setTimeout(() => { if (f.aegis_done) return; msg(f.sable_joined ? 'From the doorway, very quietly, Sable says: "The board. Look at the board."' : f.hymn_read ? 'HYMN 9. You read it on the board by the risers on your way in, and you have not forgotten it.' : 'Behind it, on the board by the risers, someone chalked HYMN 9 three years ago and nobody ever rubbed it out.', 'voice', 7000); }, 3200);   // (Phase 225) not once it has been sung
   if (!f.aegis_journal) { f.aegis_journal = true; journal('main', 'The Aegis Sentinel of the Cloister stood up out of its alcove: DEFEND THE SINGERS. It is iron and bell-bronze; blades do little. The hymn board behind the risers still reads HYMN 9.'); }
 }
 function chordBlast(e) {

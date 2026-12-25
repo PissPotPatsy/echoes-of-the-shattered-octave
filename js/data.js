@@ -1170,7 +1170,7 @@ PLACES_DW['The north-east cart-track'] = [47.0, 8.0];
   NPCS.mags_dw.quest = (g) => {
     const f = g.flags;
     if (f.gift_heard && !f.mags_cant && f.mags_met) {
-      return { text: '"The singing in the north-west." She has been watching your mouth. "That\'s the Quiet Faith. Tongueless. They don\'t talk, they sign. Hand-cant. Same as the dock-crews of the Free Captains, near enough. I learned it when I stopped hearing." She puts the splice down. "Want it? Three signs and one sentence. Might keep you from having to kill a man with no tongue, which is a bad business all round."', choices: [
+      return { text: '"The singing in the north-west." She has been watching your mouth. "That\'s the Quiet Faith. Tongueless. They don\'t talk, they sign. Hand-cant. Same as the dock-crews of the Free Captains, near enough. I was born deaf. I had it before I had my letters." She puts the splice down. "Want it? Three signs and one sentence. Might keep you from having to kill a man with no tongue, which is a bad business all round."', choices: [
         { t: '"Teach me."', f: () => { setTimeout(() => { closeModal(); wildsCantQuiz(0); }, 0); return 'She holds up her good hand.'; } },
         { t: '"Later."', f: () => '"Later\'s fine. They\'re not going anywhere. That\'s rather their point."' },
       ] };
