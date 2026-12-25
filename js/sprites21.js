@@ -600,7 +600,8 @@ void main() {
       const z0 = floor - ((e.yOff || 0) - (e.animLift || 0)) - (sp.dy || 0) * unit * hs;
       if (offscreen(e.x, e.y, z0, z0 + wH, wW + Math.abs(e.animSkew || 0) * wH)) { st.culled++; continue; }
       // (Phase 107) close to the eye, the picture's sharp enlargement (js/sharp107.js): same size, four times the pixels
-      const en = entryFor(typeof SHARP107 !== 'undefined' ? SHARP107.pick(sp, d2) : sp); if (!en) continue;
+      const air = !!sp.air;   // (Phase 225) a figure made of air (the Wearer) keeps its own painted alpha, as the ghost does, and is blended over what is behind it
+      const en = entryFor(air ? sp : typeof SHARP107 !== 'undefined' ? SHARP107.pick(sp, d2) : sp, air); if (!en) continue;
       const d = Math.sqrt(d2);
       let f = lightF(d);
       if (e.glow) f = Math.max(f, e.glow);
@@ -620,7 +621,11 @@ void main() {
       let flags = (e.flash ? 1 : 0) | (glowEnt ? 8 : 0) | (e.farSee ? 128 : 0);   // 128: seen at any distance (js/mast123.js)
       if (spectral(e)) flags += 32 + (GFX.reduceMotion ? 64 : 0) + Math.min(0.999, (((animT * 0.32 + (e.x + e.y) * 0.37) % 1) + 1) % 1);
       const pull = Math.min(0.3, wW * 0.5);
-      pushBillboard(en, e.x, e.y, z0, wW, wH, anchor, (e.animSkew || 0) * aspectK, pull, f, e.animHurt || 0, alpha >= 1 ? 1 : alpha, flags, lr / 255, lg / 255, lb / 255, Math.max(f, 0.95));
+      if (air) {   // lit and fogged like anyone else, but in the blended pass: it writes no depth, and casts nothing in LIGHT's shadow maps (its faint shadow is the disc under it)
+        const u0 = flip ? en.u1 : en.u0, u1 = flip ? en.u0 : en.u1, inst = new Float32Array(BB_FLOATS);
+        inst.set([e.x, e.y, z0, wW, wH, Math.abs(anchor), (e.animSkew || 0) * aspectK, pull, u0, en.v0, u1, en.v1, f, e.animHurt || 0, alpha >= 1 ? 1 : alpha, (flags & ~8) | 18, lr / 255, lg / 255, lb / 255, Math.max(f, 0.95)]);
+        figures.push({ en, inst, d2, raw: true }); st.figures++;
+      } else pushBillboard(en, e.x, e.y, z0, wW, wH, anchor, (e.animSkew || 0) * aspectK, pull, f, e.animHurt || 0, alpha >= 1 ? 1 : alpha, flags, lr / 255, lg / 255, lb / 255, Math.max(f, 0.95));
       // the screen rect every overlay reads (logical 320x150), as the raycaster left it
       const lat0 = -(flip ? 1 - cx0 : cx0) * wW, lat1 = lat0 + wW;
       let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, okc = 0;
@@ -1255,6 +1260,7 @@ void main() {
         const pr = bbProgram(); bindBB(pr, view);
         gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.bindVertexArray(B.bb.vao); gl.activeTexture(gl.TEXTURE0 + U_ATLAS);
+        if (figures.length > 1) figures.sort((a, b) => b.d2 - a.d2);   // the far one first
         for (const f of figures) {
           upload1(B.bb, f.inst, BB_FLOATS);
           gl.bindTexture(gl.TEXTURE_2D, f.en.pg.tex);

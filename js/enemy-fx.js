@@ -286,7 +286,7 @@ const ENEMY_FX = (() => {
       if (ph === 2) sp = stageOf(sp, e.type, 4);
       else if (ph === 1) { e._fxBase = sp; e._fxFlip = !!r.flip; sp = stageOf(sp, e.type, Math.min(3, Math.floor(e._fxT / BOSSES[e.type].dur * 4))); }
     }
-    if (e._hurt > 0 && e.hp > 0) sp = flinchOf(sp, SYMMETRIC.has(e.sprite));
+    if (e._hurt > 0 && e.hp > 0 && !sp.air) sp = flinchOf(sp, SYMMETRIC.has(e.sprite));
     return sp === r.sprite ? r : { sprite: sp, flip: r.flip };
   }
 
