@@ -64,3 +64,14 @@ He was also asked whether the Flambeau's censer brought down and Sant's high str
 "use all skills and sub agents"; "use skills and subagents for each step from here on out"
 
 19. **From now on every step** is worked with skills and with subagents.
+
+## At 17:39
+
+"yes the wearers new painting may go in. yes change the two lines. yes the player can who are the hollows of the longest night? yes change the dirge so it ends on the plates name. who is the chord warden?"
+
+20. **The Wearer's new painting** goes in (Phase 225).
+21. **Mags** has been deaf since the day she was born, as Book One has it (l.1327). Her two lines are changed.
+22. **A Drowned Hollow can be saved** as well as killed.
+23. **The Dirge ends on the player's name**, and not on a last note.
+
+He asked who the Hollows of the Longest Night and the Chord-Warden are, and was told. With the answer he was told how both would be built unless he says otherwise: the Hollows of that night do no harm to his health, and the Chord-Warden's body knocks like stone while only its fork rings like metal.
