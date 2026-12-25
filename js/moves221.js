@@ -212,7 +212,7 @@ const MOVES221 = (() => {
     if ((e._hurt || 0) > (M.hurt0 || 0) + 0.05) { const c = Engine.cam, rel = Math.atan2(c.y - e.y, c.x - e.x) - (Number.isFinite(e.facing) ? e.facing : 0), s = Math.sin(rel); M.flinch = Math.abs(s) < 0.45 ? 'flinchBack' : s > 0 ? 'flinchR' : 'flinchL'; M.flinchT = 0.32; }
     M.hurt0 = e._hurt || 0; if (M.flinchT > 0) M.flinchT -= dt;
     if (F.sheet.faces && Number.isFinite(e.m222f) && !e.dead) e.facing = e.m222f;   // (Phase 222) a machine is seen the way it has turned (js/machines222.js), not toward whoever it is after
-    const O = (typeof OFFICE221 !== 'undefined' && OFFICE221 ? OFFICE221.show(e) : null) || (typeof MACHINES222 !== 'undefined' && MACHINES222 ? MACHINES222.show(e) : null) || (typeof CHURCH223 !== 'undefined' && CHURCH223 ? CHURCH223.show(e) : null) || plain(F, e, M);   // { mv, u }: the act he is in, and how far through it
+    const O = (typeof OFFICE221 !== 'undefined' && OFFICE221 ? OFFICE221.show(e) : null) || (typeof MACHINES222 !== 'undefined' && MACHINES222 ? MACHINES222.show(e) : null) || (typeof CHURCH223 !== 'undefined' && CHURCH223 ? CHURCH223.show(e) : null) || (typeof QUIET224 !== 'undefined' && QUIET224 ? QUIET224.show(e) : null) || plain(F, e, M);   // { mv, u }: the act he is in, and how far through it
     let mv, prog = null, base = null;
     if (O && MV[O.mv]) { mv = O.mv; prog = MV[mv].loop ? null : clamp(O.u, 0, 1); }
     else if (e.stun > 0) mv = 'stagger';

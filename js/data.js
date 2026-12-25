@@ -1123,9 +1123,9 @@ PLACES_DW['The bell-tower (in the Mausoleum)'] = [27.5, 10.5];
 
 // ---------------------------------------------------------------- Part Four, third pass: the Quiet Faith, the search party
 Object.assign(ENEMIES, {
-  tongueless: { name: 'Tongueless of the Quiet Faith', sprite: 'tongueless', hp: 30, dmg: [4, 9], speed: 1.5, reach: 1.1, scale: 1.0, xp: 26,
+  tongueless: { name: 'Tongueless of the Quiet Faith', sprite: 'tongueless', faith: 'tongueless', hp: 30, dmg: [4, 9], speed: 1.5, reach: 1.1, scale: 1.0, xp: 26,
     desc: 'A brother of the Quiet Faith. He cut out his own tongue to be already quiet. He makes no sound at all when he runs.' },
-  deacon: { name: 'The Deacon of the Unrung Bell', sprite: 'deacon', hp: 110, dmg: [6, 12], speed: 1.2, reach: 1.2, scale: 1.15, xp: 140, wilds: true, deaconAura: true, wildsBoss: true,
+  deacon: { name: 'The Deacon of the Unrung Bell', sprite: 'deacon', faith: 'deacon', hp: 110, dmg: [6, 12], speed: 1.2, reach: 1.2, scale: 1.15, xp: 140, wilds: true, deaconAura: true, wildsBoss: true,
     desc: 'He carries a bell with no clapper. When he lifts it, nothing rings, and nothing near him can.' },
   outrider: { name: 'Office Outrider', sprite: 'outrider', hp: 30, dmg: [3, 7], speed: 1.4, reach: 1.1, core: true, nobell: true, office: 'outrider', scale: 1.0, xp: 30,
     desc: 'A crossbowman of the Arbiter\'s column, in a grey oilskin. He would rather shoot you from forty feet than meet you at four.' },

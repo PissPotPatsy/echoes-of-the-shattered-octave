@@ -483,6 +483,7 @@ const SYNC19 = (function () {
     try { if (e.def && e.def.office && typeof OFFICE221 !== 'undefined') return (b & ~256) | (OFFICE221.code(e) << 10); } catch (err) { /* none */ }
     try { if (e.def && e.def.machine && typeof MACHINES222 !== 'undefined' && MACHINES222) return (b & ~256) | (MACHINES222.code(e) << 10); } catch (err) { /* none */ }   // (Phase 222)
     try { if (e.def && e.def.church && typeof CHURCH223 !== 'undefined' && CHURCH223) return (b & ~256) | (CHURCH223.code(e) << 10); } catch (err) { /* none */ }   // (Phase 223)
+    try { if (e.def && e.def.faith && typeof QUIET224 !== 'undefined' && QUIET224) return (b & ~256) | (QUIET224.code(e) << 10); } catch (err) { /* none */ }   // (Phase 224)
     try { if (e.sprite === 'proctor' && typeof PRESS219 === 'object' && PRESS219) { if (PRESS219.holding(e)) b |= 256; if (e.p219d) b |= 16384; } } catch (err) { /* none */ }
     return b;
   }
@@ -1025,6 +1026,7 @@ const SYNC19 = (function () {
       if (e.def && e.def.office && typeof OFFICE221 !== 'undefined') OFFICE221.heard(e, (t[3] >> 10) & 31);   // (Phase 221)
       if (e.def && e.def.machine && typeof MACHINES222 !== 'undefined' && MACHINES222) { MACHINES222.heard(e, (t[3] >> 10) & 31); e.m222f = t[6] ? byteDir(t[6]) : null; }   // (Phase 222)
       if (e.def && e.def.church && typeof CHURCH223 !== 'undefined' && CHURCH223) { CHURCH223.heard(e, (t[3] >> 10) & 31); e.m222f = t[6] ? byteDir(t[6]) : null; }   // (Phase 223)
+      if (e.def && e.def.faith && typeof QUIET224 !== 'undefined' && QUIET224) { QUIET224.heard(e, (t[3] >> 10) & 31); e.m222f = t[6] ? byteDir(t[6]) : null; }   // (Phase 224)
       if ((pb & 16) && !(was & 16)) e._atk = 0.42;
       if ((pb & 64) && !(was & 64)) e._hurt = 0.3;
       e._p19wind = !!(pb & 32); e._p19pb = pb;
