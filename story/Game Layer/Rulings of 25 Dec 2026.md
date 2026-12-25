@@ -48,3 +48,19 @@ This answers the five questions at the end of `Phase 220 - The foes, a look and 
 
 14. **The Nineteen's painting** goes in (Phase 223).
 15. **The Church's three fights** are built (Phase 223).
+
+## At 09:55
+
+"I like what you have done and i approve of your proposals. proceed"
+
+16. **What Phase 223 added to the Church's three** stands: the chain round the fist; the small fire where the censer comes down; the flare when the ring is closed; the Lamplighter leaning on his stave after it; the fire his sweep leaves; the burning coat; standing close or far when Sant opens his hands; the low stroke that goes under a guard; and Sant's bow.
+17. **The Aegis's red cloak** is painted out of the fight (Phase 224).
+18. **The last SpriteCook credits** may go on the next paintings. The 16 that were left were spent on the Wearer, and there are none now. It is shown to him before it goes in.
+
+He was also asked whether the Flambeau's censer brought down and Sant's high stroke are too alike. He did not answer that in words. Both stay as he liked them.
+
+## At 09:56
+
+"use all skills and sub agents"; "use skills and subagents for each step from here on out"
+
+19. **From now on every step** is worked with skills and with subagents.
