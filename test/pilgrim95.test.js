@@ -104,7 +104,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     // (his fight: js/church223.js, test/church223.test.js) his stave comes down where you stood
     kp.y = 208.2; kp.alertT = 99; kp.m223n = 0; for (let i = 0; i < 60 * 8 && !CHURCH223.fires.length; i++) { kp.state = 'chase'; p.hp = 400; update(1 / 60); } A.tick(0.01);
     const f0 = CHURCH223.fires[0] && { x: CHURCH223.fires[0].x, y: CHURCH223.fires[0].y };
-    const fire = !!f0 && said(/glass-fire falls where you stood/) && A.shadeAt(f0.x + 1.5, f0.y) === 'fire' && A.shadeAt(kp.x + 2, kp.y) === 'fire';
+    const fire = !!f0 && said(/the stone burns where it lands/) && A.shadeAt(f0.x + 1.5, f0.y) === 'fire' && A.shadeAt(kp.x + 2, kp.y) === 'fire';
     kp.x = 40; kp.y = 202; kp.m223 = null; kp.hidden = true; CHURCH223.S.coat = 0; CHURCH223.S.acc = 0; p.hp = 400; put(f0.x, f0.y); const hb = p.hp; for (let i = 0; i < 60; i++) { Engine.cam.x = f0.x; Engine.cam.y = f0.y; update(1 / 60); } kp.hidden = false;
     out.fire = fire && hb - p.hp >= 3 && hb - p.hp <= 6 && winchShut && gripShut;
     // his fire goes out: the stave and the warrant, once; he kneels; nobody is "destroyed"

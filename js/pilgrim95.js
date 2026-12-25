@@ -137,7 +137,7 @@ const PILGRIM95 = (function () {
     keeperName: S('Brother-Captain Aurel Sant'),
     keeperDesc: S('Brother-Captain of the Flambeaux of the Chain. He holds the steps with glass-fire, and his faith is in good repair: the fire stands as high as his forearm.'),
     keeperSees: S('"No bearer walks alone," says the Brother-Captain. "And no pilgrim has walked at all in seven years. Stand in the Light, and be corrected."'),
-    castFire: S('He brings the stave down, and the stone burns where it lands. And round the fire, for a few steps, the white stands off.'),
+    castFire: 'He brings the stave down, and the stone burns where it lands. And round the fire, for a few steps, the white stands off.',
     keeperDown: S('The fire in his stave sinks, climbs once with an effort you can almost see, and goes out. Brother-Captain Aurel Sant lays the dark stave down on the stone, and a folded paper beside it. Then he kneels, and does not look up.'),
     kneel: S('Brother-Captain Aurel Sant, kneeling by the lowest step with his hands open. His fire is out. He is waiting for it.'),
     // the Altar
