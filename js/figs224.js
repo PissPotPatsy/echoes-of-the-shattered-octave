@@ -102,7 +102,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
           run: { n: 8, loop: true, lin: true, keys: run },
           back: { n: 8, loop: true, keys: [0, 1].map((k) => [k, Object.assign({ base: 'walk', bph: 1 - k, quiet: 1 }, P({ ...HELD, headPitch: 0.1 }, [-8, 12, -42], [0.1, 0.5, -0.86], [6, 10, -42]))]) },
           stand: F.pose(4, [[0, S(Object.assign({}, POST, { lean: 0.05 }))], [1, S(POST)]]),
-          // the game's own three signs (js/wilds.js l.188 to 192): QUIET, the flat hand drawn down over the mouth like closing a door;
+          // the game's own three signs (js/wilds.js l.183 to 185): QUIET, the flat hand drawn down over the mouth like closing a door;
           // GO, two fingers walking away off the edge; GIVE, a fist at the breastbone that opens outward, palm up
           sign: { n: 24, lin: true, keys: [[0, G({})], [0.07, sg([4, 8, -34])], [0.071, sg([3, 10, -30], { sign: 1 })], [0.16, sg([-10, 24, 26], { sign: 1 })], [0.22, sg([-10, 24, 25], { sign: 1 })], [0.36, sg([-10, 24, 4], { sign: 1 })], [0.4, sg([-10, 24, 1], { sign: 1 })],
             [0.401, sg([-12, 26, 0], { sign: 2 })], [0.46, sg([-6, 28, 4], { sign: 3 })], [0.52, sg([0, 29, 0], { sign: 2 })], [0.58, sg([6, 29, 4], { sign: 3 })], [0.64, sg([12, 28, 0], { sign: 2 })], [0.7, sg([18, 26, 4], { sign: 3 })], [0.701, sg([12, 25, 0])],
@@ -110,11 +110,10 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
           crouch: F.pose(10, [[0, G({ press: 0 })], [0.45, S(Object.assign({}, DRAWN, { twC: 0.25, turn: 0.1 }))], [0.8, S(DRAWN)], [1, S(Object.assign({}, DRAWN, { twC: 0.48, turn: 0.26 }))]]),
           reap: F.pose(12, [[0, S(DRAWN)], [0.36, S(MID)], [0.58, S(PAST)], [0.75, S(PAST)], [1, S(Object.assign({}, LOW, P(Object.assign({}, LOW, { lean: 0.4 }), [-6, 12, -36], [0, 0.4, -0.9], [2, 20, -34], LEFT_OUT)))]], { cut: [0, 0.58] }),
           cut: F.pose(12, [[0, G({ press: 0 })], [0.4, S(SHY)], [0.56, S(SHY)], [0.7, S(NICK)], [0.8, S(NICK)], [1, G({ press: 0 })]], { cut: [0.56, 0.7] }),
-          death: F.pose(14, [[0, G({})], [0.25, S(P({ ...KNEES, lean: 0.1, headPitch: 0.3 }, [-8, 14, -38], [0.1, 0.4, -0.9], [4, 14, -36]))], [0.5, S(P({ ...KNEES, lean: 0.6, headPitch: 0.4 }, [4, 18, -45], [0.8, 0.6, -0.04], [2, 20, -36]))], [0.68, S(P({ ...KNEES, lean: 0.72, headPitch: 0.45 }, [4, 20, -43], [0.8, 0.6, 0], [2, 20, -38]))], [0.92, S(P({ ...KNEES, sink: 50, lean: 1.45, headPitch: 0.3 }, [6, 30, -14], [0.8, 0.6, 0], [-4, 28, -12]))], [1, S(P({ ...KNEES, sink: 50, lean: 1.48, headPitch: 0.36 }, [6, 30, -14], [0.8, 0.6, 0], [-4, 28, -12]))]]),
+          death: F.pose(14, [[0, G({})], [0.25, S(P({ ...KNEES, lean: 0.1, headPitch: 0.3 }, [-8, 14, -38], [0.1, 0.4, -0.9], [4, 14, -36]))], [0.48, S(P({ ...KNEES, sink: 58, lean: 0.95, headPitch: 0.25 }, [-12, 14, -45], [-0.8, 0.6, 0], [2, 16, -40]))], [0.62, S(P({ ...KNEES, sink: 58, lean: 0.96, headPitch: 0.3 }, [-12, 14, -45], [-0.8, 0.6, 0], [2, 16, -40]))], [0.9, S(P({ ...KNEES, sink: 65, lean: 1.42, headPitch: 0.15 }, [-14, 12, -23], [-0.8, 0.6, 0], [10, 14, -23]))], [1, S(P({ ...KNEES, sink: 65, lean: 1.46, headPitch: 0.2 }, [-14, 12, -21], [-0.8, 0.6, 0], [10, 14, -21]))]]),
         };
       },
-      // [PROPOSED] that his bell, too, has no clapper: it is only as true as the painting, which shows none
-      LT: { title: 'A Tongueless of the Quiet Faith', lead: 'You search him. The little bell at his side has no clapper either.', label: 'A fallen Tongueless (search)' } });
+      LT: { title: 'A Tongueless of the Quiet Faith', lead: 'You search him. The sickle lies where he laid it.', label: 'A fallen Tongueless (search)' } });
   }
 
   // ---------------------------------------------------------------- the Deacon of the Unrung Bell: slow, gentle, and never anything else
@@ -154,6 +153,8 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
         const OPEN = (o) => P(Object.assign({ gone: 1, sign: 1, headPitch: 0.16, lean: 0.04, ...ST }, o), [5, 31, -27], [0, 0.6, 0.8], [-5, 31, -27], [0.55, -0.55, -0.6], [-0.55, -0.55, -0.6]);
         const DOWN = { sink: 36, lean: 0.95, headPitch: 0.05, ...legs(0.4, 0.7, 0.25, 0.7) };
         const SAT = (o) => P(Object.assign({ sink: 44, lean: 0.06, headPitch: 0.35, ...legs(0.5, 0.9, 0.4, 0.8) }, o), [12, 26, -40], [0, 0.35, 0.94], [-14, 26, -40], OUT, OUTR);
+        const SET = (o) => P(Object.assign({ sink: 50, lean: 0.42, sway: -4, headPitch: 0.35, headYaw: -0.2, ...legs(0.5, 0.9, 0.4, 0.8) }, o), [-9, 8, -50], [0, 0.05, -1], [6, 26, -40], OUT, OUTR);
+        const LAP = P({ gone: 1, sign: 1, sink: 44, lean: 0.14, headPitch: 0.6, ...legs(0.5, 0.9, 0.4, 0.8) }, [10, 26, -40], [0, 0.35, 0.94], [-10, 26, -40], OUT, OUTR);
         const rain = (yaw, sway) => F.pose(4, [[0, G({})], [0.4, G({ headPitch: 0.2, headYaw: yaw, sway, lean: 0.05 })], [1, G({})]]);
         return {
           walkUp: { n: 8, loop: true, keys: [0, 1].map((k) => [k, Object.assign({ base: 'walk', bph: k, quiet: 1 }, HIGH, { legL: undefined, legR: undefined, headPitch: -0.08 })]) },
@@ -167,7 +168,8 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
           stoop: F.pose(14, [[0, S(OPEN())], [0.4, S(P(Object.assign({ gone: 1, sign: 1 }, DOWN), [4, 16, -52], [0.3, 0.8, -0.2], [2, 14, -34], OUT, OUTR))], [0.6, S(P(Object.assign({ gone: 1, sign: 1 }, DOWN), [4, 16, -53], [0.3, 0.8, -0.2], [2, 14, -34], OUT, OUTR))], [0.66, S(P(DOWN, [4, 16, -50], [0.2, 0.7, -0.6], [2, 14, -34], OUT, OUTR))], [1, G({})]]),
           flinchBack: rain(0, 0), flinchL: rain(0.1, -1), flinchR: rain(-0.1, 1),
           stagger: { n: 8, loop: true, period: 2.2, keys: [[0, G({ headPitch: 0.32, sway: -1.5 })], [0.5, G({ headPitch: 0.36, sway: 1.5 })], [1, G({ headPitch: 0.32, sway: -1.5 })]] },
-          death: F.pose(16, [[0, G({})], [0.3, S(P({ sink: 16, lean: 0.12, headPitch: 0.25, ...legs(0.4, 0.6, 0.25, 0.6) }, [4, 20, -40], [0, 0.8, 0.2], [-8, 22, -42], OUT, OUTR))], [0.65, S(SAT())], [0.8, S(SAT())], [1, S(SAT({ headPitch: 0.6, lean: 0.12 }))]]),
+          // he sits, the bell in his lap; then he sets it down beside him, and has nothing in his hands (it is you who pick it up, js/wilds.js)
+          death: F.pose(20, [[0, G({})], [0.22, S(P({ sink: 16, lean: 0.12, headPitch: 0.25, ...legs(0.4, 0.6, 0.25, 0.6) }, [4, 20, -40], [0, 0.8, 0.2], [-8, 22, -42], OUT, OUTR))], [0.45, S(SAT())], [0.6, S(SAT({ headPitch: 0.45 }))], [0.76, S(SET())], [0.82, S(SET())], [0.83, S(SET({ gone: 1, sign: 1 }))], [1, S(LAP)]]),
         };
       },
       LT: { title: 'The Deacon of the Unrung Bell', lead: 'He is sitting quite upright. You search him.', label: 'The Deacon of the Unrung Bell (search)' } });
