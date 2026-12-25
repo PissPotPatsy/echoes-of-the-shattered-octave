@@ -81,7 +81,7 @@ The host decides and the guest sees it: what each is doing, the censer going rou
   - A burning coat outlasted being put down.
 - `paintfolk76` found another: the new flame part had every weapon moved twice when a figure was stood on the ground, the Legionnaire's halberd too.
 - 65 other suites were run, not the whole set of 317. Three are red, and the same three are red on `main`: `arms12` (two spear checks), `opt12dec` (one), `visual` (one).
-- `sync19` and `together19` failed at first on timing. `sync19` then passed twice here and twice on `main`. `together19` failed twice here at the guest's struggle against the Legionnaire's hold, and one time in two on `main` at the same place, so it is a weak test and wants mending.
+- `sync19` failed at first on timing, then passed twice here and twice on `main`. `together19` was a race in the test itself, on `main` too (the hold ran out by the clock before the guest's fourth struggle arrived). The test is mended: the struggles alone decide it.
 - Cost: a ring of 36 flames adds nothing that can be measured to a step of the game (0.42 ms without, 0.40 with). A new picture of the Nineteen takes about 49 ms on this machine, where the Church's three take 15 to 26. They are painted a few at a time and kept.
 
 Skills used: `octave-foe-fight`, `octave-phase-cycle`, `game-ship-loop`, `spritecook-generate-sprites`, `spritecook-workflow-essentials`, `gamegene:game-design-consult` (its guide only: its search tools are not connected in this chat), `mattpocock-skills:tdd`, `agentic-council:artisan-motion-design`, `superpowers:verification-before-completion`.
