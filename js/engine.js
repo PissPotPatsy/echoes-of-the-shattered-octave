@@ -151,7 +151,7 @@ const Engine = (() => {
       if (onProgress) onProgress(n / keys.length);
     }
     await scriptsIn();
-    for (const [k, im, u32] of got) { sprites[k] = { w: im.width, h: im.height, data: u32, img: im }; const md = ASSETS.meta && ASSETS.meta[k]; if (md) { sprites[k].hs = md.hs || 1; sprites[k].cx = md.cx == null ? 0.5 : md.cx; sprites[k].dy = md.dy || 0; } }
+    for (const [k, im, u32] of got) { sprites[k] = { w: im.width, h: im.height, data: u32, img: im }; const md = ASSETS.meta && ASSETS.meta[k]; if (md) { sprites[k].hs = md.hs || 1; sprites[k].cx = md.cx == null ? 0.5 : md.cx; sprites[k].dy = md.dy || 0; if (md.air) sprites[k].air = true; } }
   }
 
   // ---- colour helpers -------------------------------------------------
@@ -1117,7 +1117,7 @@ const Engine = (() => {
       const ecr = e.elite ? scr + 28 : scr, ecg = e.elite ? scg + 20 : scg, ecb = scb;
       const emit = sp.emit || null, fiE = Math.max(fi, 0.95);
       const glowEnt = e.glow > 0.3 || e.animGlow > 0.3 || !!e.glassLamp || e.item === 'shard' || e.item === 'core', matS = glowEnt ? 8 : 6;
-      const plain = !skew && !flip && alpha >= 1 && !hurt && !emit;
+      const plain = !skew && !flip && alpha >= 1 && !hurt && !emit && !sp.air;
       if (farSpr && plain) {
         let L = 0; while (L < 3 && (tw >> (L + 1)) >= sprW && (th >> (L + 1)) >= sprH) L++;
         if (L) { const m = spriteMip(sp, L); tw = m.w; th = m.h; sdat = m.data; }
@@ -1147,6 +1147,15 @@ const Engine = (() => {
           if (flip) tx = tw - 1 - tx;
           const ty = (((y - dsY) * th) / sprH) | 0;
           let px = sdat[ty * tw + tx];
+          if (sp.air) {   // (Phase 225) a figure made of air (the Wearer): laid over what is behind it by its own painted alpha. Where it is thin the pixel keeps the depth and the matter of what is seen through it
+            const a = px >>> 24; if (a > 4 && (!relief || dbuf[o] > trY)) {
+              if (hurt) { const r = px & 255, g = (px >>> 8) & 255, b = (px >>> 16) & 255, k = hurt * 0.45; px = ((px & 0xff000000) | ((b * (1 - k)) << 16) | ((g * (1 - k)) << 8) | (r + (255 - r) * k)) >>> 0; }
+              const q = e.flash ? rgb(255, 230, 200) : (outdoor ? tint(px, fi, fogR, fogG, fogB, ecr, ecg, ecb) : shade(px, fi, ecr, ecg, ecb)), u = fb[o], k = a / 255;
+              fb[o] = rgb((u & 255) + ((q & 255) - (u & 255)) * k | 0, ((u >>> 8) & 255) + (((q >>> 8) & 255) - ((u >>> 8) & 255)) * k | 0, ((u >>> 16) & 255) + (((q >>> 16) & 255) - ((u >>> 16) & 255)) * k | 0);
+              if (a > 140) { dbuf[o] = trY; mbuf[o] = matS; }
+            }
+            o += w; continue;
+          }
           if ((px >>> 24) > 100 && (!relief || dbuf[o] > trY)) {
             const lit = emit && emit[ty * tw + tx], fiP = lit ? fiE : fi;
             dbuf[o] = trY; mbuf[o] = lit ? 8 : matS;

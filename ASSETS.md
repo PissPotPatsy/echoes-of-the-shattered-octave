@@ -294,6 +294,12 @@ Phase 224: the Aegis without the red cloth in its hand, and `aegis_cloak`, the s
 |---|---|---|---|
 | `aegis` (and `_w1`, `_w2`, `_a1`, `_a2`), `aegis_cloak` in js/assets.js; `img/bestiary20a/aegis.png` | repainted by our own tool from the game's own painting, kept in `tools/art/foes221/src/aegis*-before.png` | as that painting's (js/assets.js: unverified) | in use |
 
+Phase 225: the Wearer painted new, as the book has it: made of air, stooped, with no face (Book One l.2101 to 2105, 6072). One picture made on the owner's SpriteCook account (Gemini 3 Pro image, asset 1846738d-ca8f-4939-828c-b4d061f1ffda), reworked by hand with `tools/art/wearer/` (`cut.py`, `paint.py`, `air.py`); approved by him on 25 Dec 2026. Put in by `tools/art/wearer/bake.js`. The thinning to air, the bending edge and the water of the face are drawn by the code (`js/figs222.js`).
+
+| Pictures | How made | Licence | Status |
+|---|---|---|---|
+| `wearer` (and `_w1`, `_w2`, `_a1`, `_a2`), `wearer_solid` in js/assets.js | SpriteCook, reworked by our own tools; the source is `tools/art/wearer/wearer-raw.png` | outputs' licence unverified | in use |
+
 ## App icons (assets/icons/, desktop/build/)
 
 | Files | Source | Licence | Status |

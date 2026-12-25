@@ -137,7 +137,7 @@ const PAINTFOLK = (() => {
   // ---------------------------------------------------------------- 2. cut it into parts with depth
   function distSeg(px, py, s) { const dx = s[2] - s[0], dy = s[3] - s[1], l2 = dx * dx + dy * dy; let t = l2 ? ((px - s[0]) * dx + (py - s[1]) * dy) / l2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; const ex = px - s[0] - dx * t, ey = py - s[1] - dy * t; return Math.sqrt(ex * ex + ey * ey); }
   function build(id, sp, rig) {
-    const img = enlarge(sp), W0 = img.w, H = img.h, ghosts = rig.ghosts || [], overs = rig.over || [], W = W0 * (1 + ghosts.length + overs.length), N = W * H;
+    const img = rig.big ? rig.big(sp) : enlarge(sp), W0 = img.w, H = img.h, ghosts = rig.ghosts || [], overs = rig.over || [], W = W0 * (1 + ghosts.length + overs.length), N = W * H;
     // one wide sheet: the painting on the first page, each hidden part (a "ghost") on a page of its own to the right
     const data = new Uint32Array(N), al = new Uint8Array(N);
     for (let y = 0; y < H; y++) { data.set(img.data.subarray(y * W0, (y + 1) * W0), y * W); al.set(img.al.subarray(y * W0, (y + 1) * W0), y * W); }
@@ -229,9 +229,11 @@ const PAINTFOLK = (() => {
       let x0 = W, x1 = -1, y0 = H, y1 = -1; P.id = p; P.rowL = new Int16Array(H).fill(-1); P.rowR = new Int16Array(H).fill(-1);
       for (let y = 0; y < H; y++) for (let x = P.off; x < P.off + W0; x++) if (owner[y * W + x] === p) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (P.rowL[y] < 0) P.rowL[y] = x; P.rowR[y] = x; }
       P.box = [x0, x1, y0, y1]; P.empty = x1 < 0;
+      // (Phase 225) rig.bend: a part painted flat that curves toward the front or the back as it goes up (a long stooped back): how far forward each row lies. From the front it is the painting still
+      const bend = rig.bend && rig.bend[P.name]; if (bend) { P.bend = new Float32Array(H); P.reach = 0; for (let y = 0; y < H; y++) { P.bend[y] = bend((y + 0.5) / K) * K; P.reach = max(P.reach, abs(P.bend[y])); } }
     });
     let emit = null;
-    if (rig.emit) { emit = new Uint8Array(N); for (let i = 0; i < N; i++) if (al[i]) { const c = data[i]; if (rig.emit(R_(c), G_(c), B_(c))) emit[i] = 1; } }
+    if (rig.emit) { emit = new Uint8Array(N); for (let i = 0; i < N; i++) if (al[i]) { const c = data[i]; if (rig.emit(R_(c), G_(c), B_(c), i % W, (i / W) | 0)) emit[i] = 1; } }
     const v3 = (p) => [(p[0] - rig.cx) * K, 0, (sp.h - p[1]) * K], J0 = {};
     for (const k in rig.J) J0[k] = v3(rig.J[k]);
     const belt = rig.belt ? { at: v3(rig.belt.at), from: v3(rig.belt.from), depth: rig.belt.depth * K, turn: rig.belt.turn, tines: rig.belt.tines || null } : null;
@@ -332,7 +334,7 @@ const PAINTFOLK = (() => {
     let bx0 = SW, bx1 = -1, by0 = SHH;
     for (const P of M.parts) {
       const t = T[P.bone]; if (!t) continue;
-      const R = t.R, cap = P.cap, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1] - (P.o.y || 0) * K, j0z = t.j0[2], c = t.c;   // (Phase 221) o.y: a part painted flat with the rest that lies so far before him (or, below nought, behind: the press on Mallow's back)
+      const R = t.R, cap = P.cap + (P.reach || 0), bend = P.bend, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1] - (P.o.y || 0) * K, j0z = t.j0[2], c = t.c;   // (Phase 221) o.y: a part painted flat with the rest that lies so far before him (or, below nought, behind: the press on Mallow's back)
       // rest-space ray for picture pixel (u, v): origin = base + u * a + v * b, direction D (R transposed times the view)
       const Dx = R[0] * ed[0] + R[3] * ed[1], Dy = R[1] * ed[0] + R[4] * ed[1], Dz = R[2] * ed[0] + R[5] * ed[1];
       const ax = R[0] * erx + R[3] * ery, ay = R[1] * erx + R[4] * ery, az = R[2] * erx + R[5] * ery, bxx = R[6], bxy = R[7], bxz = R[8];
@@ -361,7 +363,7 @@ const PAINTFOLK = (() => {
           if (flat) { ix = Math.floor(ox + tt * Dx + cxk); if (ix < fL || ix > fR) continue; iy = fiy; i = fbase + ix; }
           else { ix = Math.floor(ox + tt * Dx + cxk); iy = Math.floor(H - (oz + tt * Dz)); if (ix < 0 || iy < 0 || ix >= W || iy >= H) continue; i = iy * W + ix; }
           if (own[i] !== pid) continue;
-          const y = oy + tt * Dy, th = thick[i]; if (y > th || y < -th) continue;
+          const y = oy + tt * Dy - (bend ? bend[iy] : 0), th = thick[i]; if (y > th || y < -th) continue;
           let col;
           if (side && P.rowL[iy] >= 0) {                        // seen edge-on: the painting's own cloth carried round the flank
             const L = P.rowL[iy], Rr = P.rowR[iy], half = (Rr - L) / 2, yn = min(1, abs(y) / cap), xt = min(Rr, max(L, Math.round(nearR ? Rr - 1 - yn * half * 0.8 : L + 1 + yn * half * 0.8)));

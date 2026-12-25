@@ -314,7 +314,7 @@ function animDeathSprite(e) {
   // Repose the existing pixels into discrete silhouettes. Bespoke painted
   // collapse sheets can replace this pilot without changing the lifecycle.
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const px = source.data[y * w + x]; if ((px >>> 24) < 100) continue;
+    const px = source.data[y * w + x]; if ((px >>> 24) < (source.air ? 5 : 100)) continue;
     let dx = x, dy = y;
     if (e.dieStyle === 'fall') {
       const k = [0.28, 0.64, 1][Math.min(stage, 2)];
@@ -332,7 +332,7 @@ function animDeathSprite(e) {
     dx = Math.round(dx); dy = Math.round(dy);
     if (dx >= 0 && dy >= 0 && dx < w && dy < h) data[dy * w + dx] = px;
   }
-  const frame = { w, h, data, hs: source.hs, cx: source.cx, dy: source.dy };
+  const frame = { w, h, data, hs: source.hs, cx: source.cx, dy: source.dy, air: source.air };
   poses.set(key, frame); return frame;
 }
 function animDying(e, dt) {
