@@ -2,12 +2,16 @@
 """tools/art/foes221/aegis-cloak.py - Phase 224: the red cloth out of the Aegis's right hand, in its five sprites.
 
   python3 tools/art/foes221/aegis-cloak.py          src/aegis*-before.png -> cut/aegis*.png, and into js/assets.js
+                                                    (and cut/aegis_cloak.png: the same cloth over its LEFT hand)
   python3 tools/art/foes221/aegis-cloak.py --dry    the pictures only
 then PLAYWRIGHT_MODULE=... node tools/art/bestiary/bake20a.js aegis      its side and back views (img/bestiary20a/aegis.png)
 
 The cloth hung from the fist, beside the leg. Where it only hung in the air it becomes see-through. Where it lay over the fist
 the fingers are carried on across from the fingers beside them; where it lay over the calf the other calf's edge is mirrored on.
 Size, feet and palette stay as they were, and no colour is added. The same sources give the same bytes.
+
+aegis_cloak is the Aegis once it has taken the cloak from its peg: "the red cloak ... hanging over the fingers of its left hand"
+(Book One, l.4846). The cloth is the old painting's, turned about, laid over the clean painting. js/machines222.js says when.
 """
 import base64, io, os, re, sys
 from PIL import Image
@@ -37,7 +41,11 @@ def red(p):
     return p[3] and p[0] >= 24 and p[0] > 1.9 * max(p[1], p[2], 1)
 
 
-def clean(im, o):
+WIDE = 88             # aegis_cloak's width: the cloth hangs a little past the old edge. The feet stay where they were (cx)
+HANG = (87, 1)        # a cloth pixel at (x, y) goes to (87 - x, y + 1)
+
+
+def clean(im, o, cloth=None):
     src = im.convert('RGBA'); px = src.load(); w, h = src.size
     out = src.copy(); q = out.load()
     cap = lambda y: next(c for last, c in o['cap'] if y <= last)
@@ -53,6 +61,8 @@ def clean(im, o):
         gone.update((x, y) for x in range(a, c + 1) for y in range(b, d + 1) if px[x, y][3])
     for x, y in gone:
         q[x, y] = (0, 0, 0, 0)
+    if cloth is not None:
+        cloth.update({(x, y): px[x, y] for x, y in gone})
     # red left lying on the metal: the nearest metal that is not red, the darker one if two are as near
     for a, b, c, d in o['tint']:
         for y in range(b, d + 1):
@@ -77,6 +87,17 @@ def clean(im, o):
     for x, y in sorted({(x + i, y + j) for x, y in gone for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))}):
         if solid(x, y) and sum(solid(x + i, y + j) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))) <= 1:
             q[x, y] = (0, 0, 0, 0)
+    return out
+
+
+def held(im):
+    cloth = {}
+    body = clean(im, POSES[''], cloth); w, h = body.size
+    out = Image.new('RGBA', (WIDE, h), (0, 0, 0, 0)); out.paste(body, (0, 0)); q = out.load()
+    for (x, y), p in sorted(cloth.items()):
+        if red(p) or y >= 92:                     # the black under the old fist is the fist's, not the cloth's
+            k = 0.78 if y < 88 else 0.9 if y < 91 else 1      # the hand's own shade on it, just under the knuckles
+            q[HANG[0] - x, y + HANG[1]] = tuple(int(v * k) for v in p[:3]) + (255,)
     return out
 
 
@@ -109,7 +130,15 @@ def main():
             text, n = re.subn(r'("aegis%s":")data:image/png;base64,[^"]+' % pose, lambda m: m.group(1) + 'data:image/png;base64,' + base64.b64encode(data).decode(), text)
             assert n == 1, 'aegis%s is in js/assets.js %d times' % (pose, n)
         print('aegis' + pose, like.size, len(data))
+    like = Image.open(os.path.join(HERE, 'src', 'aegis-before.png')); data = packed(held(like), like)
+    with open(os.path.join(HERE, 'cut', 'aegis_cloak.png'), 'wb') as f:
+        f.write(data)
+    print('aegis_cloak', (WIDE, 160), len(data))
     if text is not None:
+        text = re.sub(r'"aegis_cloak":(?:"[^"]*"|\{[^}]*\}),', '', text)      # a second run puts it in anew
+        text, n = re.subn(r'("aegis":"[^"]+",)', lambda m: m.group(1) + '"aegis_cloak":"data:image/png;base64,' + base64.b64encode(data).decode() + '",', text)
+        text, k = re.subn(r'("meta":\{)', lambda m: m.group(1) + '"aegis_cloak":{"hs":1,"cx":%.4f},' % (41.5 / WIDE), text)
+        assert n == 1 and k == 1, 'aegis_cloak could not be put into js/assets.js (%d, %d)' % (n, k)
         with open(ASSETS, 'w', encoding='utf8', newline='') as f:
             f.write(text)
 

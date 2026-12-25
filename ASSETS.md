@@ -284,6 +284,8 @@ Phase 222: five foes painted new. The paintings (`tools/art/foes221/src/`) were 
 
 Phase 223: the Nineteen painted. Two tries made on the owner's SpriteCook account (Nano Banana 3, 25 Dec 2026, 12 credits each), put together by `tools/art/foes221/nineteen-mix.py`; approved by him at 07:09. The flames on the ground are drawn by the code (`js/church223.js`).
 
+Phase 224: the Aegis without the red cloth in its hand, and `aegis_cloak`, the same painting with that cloth over its left hand. Both are made from the painting the game had by `tools/art/foes221/aegis-cloak.py`; nothing new was brought in.
+
 | Files | Source | Licence | Status |
 |---|---|---|---|
 | `p94_nineteen` (and `_w1`, `_w2`, `_a1`, `_a2`), `p95_sant_kneel` in js/assets.js | the Nineteen: SpriteCook; Aurel Sant kneeling: posed from his Phase 222 painting | outputs' licence unverified | in use |

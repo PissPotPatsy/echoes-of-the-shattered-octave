@@ -302,15 +302,31 @@ const MACHINES222 = (() => {
     if (S.floor && G.dead) upAgain(false);
   }
 
+  // ================================================================ the red cloak (Phase 224)
+  // "It had the red cloak from the floor of the choir-room hanging over the fingers of its left hand" (Book One, l.4846): from
+  // when it follows you until it gives the cloak to Sable (l.5878). Not in the fight, and not while the cloak hangs on its peg.
+  // Everyone who stands for it is shown by the two flags the words go by; nothing is kept on it, so nothing is saved.
+  const HELD = 'aegis_cloak', PLACES = new Set(['cloister', 'deepwoods', 'p16k_kestrel_deck']), LAST = { m: null, n: -1, want: null, k: 0 };
+  const carries = () => { const f = (G && G.flags) || {}; return !!(f.aegis_follow && !f.cloak_given && Engine.sprites[HELD]); };
+  const isIt = (e) => !!e && (e.id === 'aegis_wg' || e.id === 'aegis_dw' || e._h66 === 'aegis' || e._c68 === 'aegis');   // the two people; the camp's ring (js/herald66.js); the Kestrel's bow (js/cutter68.js)
+  function cloak(now) {
+    const m = G.map; if (!m || !PLACES.has(m.id) || !Array.isArray(m.entities)) { LAST.m = null; return; }
+    const want = carries() ? HELD : 'aegis', a = m.entities;
+    if (!now && m === LAST.m && a.length === LAST.n && want === LAST.want && ++LAST.k < 15) return;   // (every 15th step whoever changed)
+    for (const e of a) if (isIt(e) && e.sprite !== want && (e.sprite === 'aegis' || e.sprite === HELD)) e.sprite = want;
+    LAST.m = m; LAST.n = a.length; LAST.want = want; LAST.k = 0;
+  }
+
   function wire() {
-    const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.map && G.player && G.state === 'play') { tick(dt); const u = low(); if (u > 0 && !GFX.reduceMotion) Engine.cam.z -= B.FLOOR.dip * u * (2 - u); } } catch (e) { warnOnce('tick', e); } return r; };
+    const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (G.map) cloak(); } catch (e) { warnOnce('cloak', e); } try { if (dt > 0 && G.map && G.player && G.state === 'play') { tick(dt); const u = low(); if (u > 0 && !GFX.reduceMotion) Engine.cam.z -= B.FLOOR.dip * u * (2 - u); } } catch (e) { warnOnce('tick', e); } return r; };
     const _dh = drawHUD; drawHUD = function () { const r = _dh.apply(this, arguments); try { draw(); } catch (e) { warnOnce('draw', e); } return r; };
     const _at = attack; attack = function () { return S.floor ? undefined : _at.apply(this, arguments); };
     const _tb = triggerBlock; triggerBlock = function () { return S.floor ? undefined : _tb.apply(this, arguments); };
     const _cs = castSong; castSong = function () { return S.floor ? undefined : _cs.apply(this, arguments); };
     if (typeof interact === 'function') { const _in = interact; interact = function () { return S.floor ? undefined : _in.apply(this, arguments); }; }
     const _pm = playerMove; playerMove = function (o, dx, dy) { return S.floor && o === Engine.cam ? _pm.call(this, o, 0, 0) : _pm.apply(this, arguments); };
-    for (const k of ['loadMap', 'restoreGame']) { if (k === 'loadMap') { const _f = loadMap; loadMap = function () { reset(); return _f.apply(this, arguments); }; } else { const _f = restoreGame; restoreGame = function () { reset(); return _f.apply(this, arguments); }; } }
+    const dressed = (r) => { try { cloak(true); } catch (e) { warnOnce('cloak', e); } return r; };
+    for (const k of ['loadMap', 'restoreGame']) { if (k === 'loadMap') { const _f = loadMap; loadMap = function () { reset(); return dressed(_f.apply(this, arguments)); }; } else { const _f = restoreGame; restoreGame = function () { reset(); return dressed(_f.apply(this, arguments)); }; } }
     try {
       const sy = SY(); if (sy && sy.extend) sy.extend('s222', {
         host: () => (G2.floor || kneeling ? [G2.floor ? 1 : 0].concat(kneeling ? [kneeling.g.x, kneeling.g.y, kneeling.g.facing, kneeling.g.scale].map((q) => Math.round(q * 100) / 100) : []) : 0),
@@ -323,7 +339,7 @@ const MACHINES222 = (() => {
       if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const _in = PARTNER19.input; PARTNER19.input = function (cmd) { if (G2.floor && cmd && (cmd.t === 'attack' || cmd.t === 'song')) return { ok: false, reason: 'floor' }; return _in.apply(this, arguments); }; }
     } catch (e) { warnOnce('co-op', e); }
   }
-  const api = { step, landed, lastWords, show, code, heard, kneel, floored, low, steam, risersOf, onRisers, reset, S, G2, B, TX, LISTS, DUR, kindOf };
+  const api = { step, landed, lastWords, show, code, heard, kneel, floored, low, steam, risersOf, onRisers, reset, carries, cloak, S, G2, B, TX, LISTS, DUR, kindOf };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return api;
 })();
