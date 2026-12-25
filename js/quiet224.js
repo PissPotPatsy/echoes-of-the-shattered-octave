@@ -243,7 +243,7 @@ const QUIET224 = (() => {
     cover(e, o, dt, dist) { if (turned(e, o)) return; keep(e, o); if (o.t < o.dur) return; if (dist <= DE.over + 0.1 && level(e) && !mine().bell) put(e); else { S.st.spared++; act(e, 'up', { t: o.up + DE.offer + o.dur, no: 0.8 }); } },
     lower(e, o) { if (o.t >= o.dur) { e.m224c = DE.every; rest(e, 0); } },
     bare(e, o) { if (!wearer(e)) { rest(e, 0); return; } faces(e); },
-    stoop(e, o) { if (o.t >= o.dur) { lying.delete(e); rest(e, 0.2); } },
+    stoop(e, o) { if (o.t >= o.dur * 0.66) lying.delete(e); if (o.t >= o.dur) rest(e, 0.2); },   // (it is in his hand from there on: js/figs224.js)
   };
   // the first time, the brothers who guard the gift come out of the willows (js/wilds.js had this until Phase 224, and these are its words)
   function calls(e) {
@@ -366,9 +366,9 @@ const QUIET224 = (() => {
   function drawFallen(ctx, L) {
     const z = ground(L.x, L.y), A = toView(L.x, L.y, z), T = toView(L.x, L.y, z + 0.34); if (!A || !T || A.depth < 0.3 || hid(A, 0.4)) return; const h = Math.abs(A.y - T.y); if (h < 1.5) return;
     ctx.save(); ctx.translate(A.x, A.y - h * 0.3); ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(0, h * 0.3, h * 0.75, h * 0.14, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.rotate(-1.35); const g = ctx.createLinearGradient(-h * 0.42, 0, h * 0.42, 0); g.addColorStop(0, '#2a1c0e'); g.addColorStop(0.45, '#8a6a3a'); g.addColorStop(0.62, '#b08a50'); g.addColorStop(1, '#3a2814'); ctx.fillStyle = g; ctx.strokeStyle = '#140d07'; ctx.lineWidth = Math.max(0.5, h * 0.035);
+    ctx.rotate(-1.35); const g = ctx.createLinearGradient(-h * 0.42, 0, h * 0.42, 0); g.addColorStop(0, '#1a100b'); g.addColorStop(0.45, '#54382a'); g.addColorStop(0.62, '#76523e'); g.addColorStop(1, '#241610'); ctx.fillStyle = g; ctx.strokeStyle = '#140d07'; ctx.lineWidth = Math.max(0.5, h * 0.035);
     ctx.beginPath(); ctx.moveTo(-h * 0.4, h * 0.42); ctx.quadraticCurveTo(-h * 0.25, h * 0.2, -h * 0.24, -h * 0.12); ctx.quadraticCurveTo(-h * 0.2, -h * 0.38, 0, -h * 0.4); ctx.quadraticCurveTo(h * 0.2, -h * 0.38, h * 0.24, -h * 0.12); ctx.quadraticCurveTo(h * 0.25, h * 0.2, h * 0.4, h * 0.42); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#0d0805'; ctx.beginPath(); ctx.ellipse(0, h * 0.42, h * 0.38, h * 0.1, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#5a4226'; ctx.lineWidth = Math.max(0.7, h * 0.07); ctx.beginPath(); ctx.moveTo(0, -h * 0.4); ctx.lineTo(0, -h * 0.72); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = '#0d0805'; ctx.beginPath(); ctx.ellipse(0, h * 0.42, h * 0.38, h * 0.1, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#4a3224'; ctx.lineWidth = Math.max(0.7, h * 0.07); ctx.beginPath(); ctx.moveTo(0, -h * 0.4); ctx.lineTo(0, -h * 0.72); ctx.stroke(); ctx.restore();
   }
   const over = (fn) => { const ctx = Engine.ctx; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); try { fn(ctx); } finally { ctx.restore(); } };
   const shown = () => typeof Engine !== 'undefined' && Engine.ctx && G.map && G.state !== 'title' && !G.dead;
