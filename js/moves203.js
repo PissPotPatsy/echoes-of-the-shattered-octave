@@ -163,8 +163,8 @@ const MOVES203 = (() => {
   }
   function poseAt(mv, t, F) {
     const k = mv.keys, NUMS = (F && F.NUM) || NUM, REST0 = (F && F.REST) || REST; t = clamp(t, 0, 1);
-    let lin = false;
-    if (mv.cut && t > mv.cut[0] && t < mv.cut[1]) { const c0 = mv.cut[0], c1 = mv.cut[1]; t = c0 + (c1 - c0) * cutWarp((t - c0) / (c1 - c0)); lin = true; }
+    let lin = !!mv.lin;   // (Phase 221) a move sampled from a clip at even moments: straight between them, or it would halt at each
+    if (mv.cut && !mv.lin && t > mv.cut[0] && t < mv.cut[1]) { const c0 = mv.cut[0], c1 = mv.cut[1]; t = c0 + (c1 - c0) * cutWarp((t - c0) / (c1 - c0)); lin = true; }
     let i = 0; while (i < k.length - 2 && t > k[i + 1][0]) i++;
     const a = k[i], b = k[i + 1], u0 = clamp((t - a[0]) / Math.max(1e-6, b[0] - a[0]), 0, 1), u = lin ? u0 : ease(u0), A = a[1], B = b[1];
     const o = { base: u < 0.5 ? A.base : B.base };

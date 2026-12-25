@@ -2533,12 +2533,19 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
 
+#### Phase 221: the Office's men, each with his own fight (25 Dec; `story/Game Layer/Phase 221 - The Office's men, each with his own fight (record).md`)
+- **Ruled (the owner, 25 Dec, 01:57):** "approve all": the list of 23 foes, their looks, moves and ways of fighting, and its five questions (`story/Game Layer/Rulings of 25 Dec 2026.md`).
+- **Canon it is built on:** the Office's boarders come down the grapnel-line with no shouting, the first landing "in a crouch, perfectly balanced" (Book One, l.5562, l.5564); the four hundred and thirty-two voices of the *Kestrel*'s hold (l.4285); a swordsman of the books "very good, and very fast" (Book Three, Part Two, l.229); the press that takes a name (Series Bible, l.382); a proctor trained to make no sound, even dying (Book One, l.5568).
+- **The game's own men, and their fights (approved):** the Cutter-Man (hook, line and haul), Bosun Teller (the count, and the fourth), the Office Outrider (aim, shoot, three seconds to load), the Office Hushwarden (the bell on the ground and its ring of silence), Outrider-Captain Hal Brennick (turns and answers; his first blow is his only opening), Pressman Mallow (rules out your compass, a Song, your name).
+- **Their deaths (approved):** no bell in any of them. The Cutter-Man, the Outrider and the Hushwarden have their own lines; Teller and Brennick keep theirs.
+- **Invented [PROPOSED]:** every number and timing, and the words that appear as they fight.
+
 #### Phase 220: the Proctor's own death (25 Dec; `story/Game Layer/Phase 220 - The Proctor's own death, and Pixel folk removed (record).md`)
 - **Ruled (the owner, 25 Dec, 00:29):** "you can write him his own" (a death line, in place of the Legionnaire's).
 - **Canon it is built on:** a proctor surrenders "the name and the family" on entry (Book One, l.4411); he is trained to make no sound, even dying (l.5568, l.4331). He is a man and has no bell and no core.
 - **In the game:** he goes down in silence and no name is spoken or kept, unless it was read to him first.
 - **Invented [PROPOSED]:** the words of the line.
-- **For ruling, not in the game:** a look and a way of fighting for 23 human-shaped foes (`story/Game Layer/Phase 220 - The foes, a look and a way of fighting for each (for ruling).md`).
+- **The list of 23 foes, ruled 25 Dec 01:57 ("approve all"), built in groups from Phase 221:** a look and a way of fighting for 23 human-shaped foes (`story/Game Layer/Phase 220 - The foes, a look and a way of fighting for each (for ruling).md`).
 
 #### Phase 219: eight seconds, the press at the neck (24 Dec; `story/Game Layer/Phase 219 - Eight seconds, the press at the neck (record).md`)
 - **Ruled (the owner, 24 Dec, 19:48):** "yes change the way the proctor fights I like that idea. From now on before a decision is made about the animations or fighting style consult the lore and build off of that".

@@ -453,7 +453,6 @@ const SYNC19 = (function () {
   // 64 hurt (it lost health in the last B.HURT_MS). Read from the enemy, never written to it.
   function windingUp(e) {
     const d = e.def || {};
-    if (isNum(e.shotT) && e.shotT > 0 && e.shotT < 0.6) return true;
     if (typeof STRIKE200 !== 'undefined' && STRIKE200.S.on) return e.s200 === 'wind';   // (Phase 200) the host's own wind-up, wherever its target has got to
     if (!d.reach || !isNum(e.cool) || e.cool >= 0.38) return false;
     const g = H.gs, tx = e.p19t === 'guest' && g ? g.x : Engine.cam.x, ty = e.p19t === 'guest' && g ? g.y : Engine.cam.y;
@@ -463,10 +462,10 @@ const SYNC19 = (function () {
     if (e.kind !== 'enemy' || e.dead || e.hidden) return 0;
     const t = now();
     let P = H.pose.get(e);
-    if (!P) { P = { cool: e.cool, shot: e.shotT, horn: e.hornT, hp: e.hp, strikeAt: -1e9, hurtAt: -1e9 }; H.pose.set(e, P); }
-    if ((isNum(e.cool) && isNum(P.cool) && e.cool > P.cool + 0.3 && !e.s200 && !(e.s200miss > 0)) || (isNum(e.shotT) && isNum(P.shot) && e.shotT > P.shot + 0.5) || (isNum(e.hornT) && isNum(P.horn) && e.hornT > P.horn + 0.5)) P.strikeAt = t;
+    if (!P) { P = { cool: e.cool, horn: e.hornT, hp: e.hp, strikeAt: -1e9, hurtAt: -1e9 }; H.pose.set(e, P); }
+    if ((isNum(e.cool) && isNum(P.cool) && e.cool > P.cool + 0.3 && !e.s200 && !(e.s200miss > 0)) || (isNum(e.hornT) && isNum(P.horn) && e.hornT > P.horn + 0.5)) P.strikeAt = t;
     if (isNum(e.hp) && isNum(P.hp) && e.hp < P.hp - 0.01) P.hurtAt = t;
-    P.cool = e.cool; P.shot = e.shotT; P.horn = e.hornT; P.hp = e.hp;
+    P.cool = e.cool; P.horn = e.hornT; P.hp = e.hp;
     let b = 0;
     if (t - P.strikeAt < B.STRIKE_MS) b |= 16;
     else if (e.state === 'chase' && !(e.stun > 0) && windingUp(e)) b |= 32;
@@ -480,6 +479,8 @@ const SYNC19 = (function () {
     let b = e.stun > 0 ? 128 : 0;
     try { if (typeof SEIZE205 === 'object' && SEIZE205) { if (SEIZE205.holding(e)) b |= 256; if (e.p205prov) b |= 512; } } catch (err) { /* none */ }
     // (Phase 219) a Proctor: his hold on someone's neck (256 again: one foe, one hold) and the press drawn (16384)
+    // (Phase 221) one of the Office's six: what he is doing, 0 to 31, in the five bits a Proctor alone used (1024 to 16384)
+    try { if (e.def && e.def.office && typeof OFFICE221 !== 'undefined') return (b & ~256) | (OFFICE221.code(e) << 10); } catch (err) { /* none */ }
     try { if (e.sprite === 'proctor' && typeof PRESS219 === 'object' && PRESS219) { if (PRESS219.holding(e)) b |= 256; if (e.p219d) b |= 16384; } } catch (err) { /* none */ }
     return b;
   }
@@ -1019,6 +1020,7 @@ const SYNC19 = (function () {
       e.cool = 1;                                            // the guest's camera is not its target: no local wind-up guess
       if (e.sprite === 'proctor' && (pb & 48)) { e._p214sw = !!(t[3] & 4096); if ((pb & 16) && !(was & 16)) e._p214did = (t[3] & 8192) ? ((t[3] & 256) ? 'hold' : 'neck') : (t[3] & 1024) ? 'press' : (t[3] & 2048) ? 'miss' : 'hit'; }   // (Phase 217)
       if (e.sprite === 'proctor') e.p219d = !!(t[3] & 16384);   // (Phase 219) the press is in his hand
+      if (e.def && e.def.office && typeof OFFICE221 !== 'undefined') OFFICE221.heard(e, (t[3] >> 10) & 31);   // (Phase 221)
       if ((pb & 16) && !(was & 16)) e._atk = 0.42;
       if ((pb & 64) && !(was & 64)) e._hurt = 0.3;
       e._p19wind = !!(pb & 32); e._p19pb = pb;

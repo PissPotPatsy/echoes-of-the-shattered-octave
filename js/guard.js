@@ -18,7 +18,7 @@ const GUARD = (() => {
     if (typeof enemyUpdate === 'function') {
       const _eu = enemyUpdate;
       enemyUpdate = function (e) {
-        const melee = !!(e && e.kind === 'enemy' && e.def && !e.def.crossbow);
+        const melee = !!(e && e.kind === 'enemy' && e.def);
         const was = st.inMelee; st.inMelee = melee;
         try { return _eu.apply(this, arguments); } finally { st.inMelee = was; }
       };

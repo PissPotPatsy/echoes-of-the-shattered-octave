@@ -26,14 +26,14 @@
 //     Off = the original AI call for call (the seeded traces in test/hunters13.test.js are identical).
 //
 //  2. THE HUSHWARDEN'S GREY WAVE (switch "Grey wave", GFX.hushWave, default On, Original preset off). What a
-//     Hushwarden's muffle does already (js/wilds.js wildsHitFx): the felted bell comes down, and half the time
-//     G.mutedT = 5 and you cannot sing for five seconds. This module adds ONLY the picture and the sound of it: a
+//     Hushwarden's bell does (since Phase 221, js/office221.js: it comes down on the ground, and inside its ring you
+//     cannot sing; before, js/wilds.js wildsHitFx). This module adds ONLY the picture and the sound of it: a
 //     grey ring that expands from the warden across floor, walls and things (depth-aware: it reads the frame's depth
 //     buffer like js/look10.js and js/air11.js, so what is in front hides it), colour draining as it passes and coming
 //     back slowly, and every sound dipping while it passes you (the sound bus is ducked, then restored; js/kit12.js's
 //     damper-jar silence has priority). No flashes (GFX.noFlash) = a softer ring and wake. Reduce motion = no ring: a
 //     static grey tint that fades. Jump scares off (NERVES13.scaresAllowed() false) = the same wave, gentler.
-//     Nothing about the mechanic changes: same roll, same five seconds.
+//     Nothing about the mechanic changes.
 //
 //  3. CROWS AT BODIES (switch "Carrion crows", GFX.carrionCrows, default On). After a fight, crows fly in to settled
 //     corpses (the "fall" corpses js/anim.js leaves; swarms and the Hush's dissolving things leave none), land, and

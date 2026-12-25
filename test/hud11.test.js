@@ -145,9 +145,10 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
       HUD11.marks.length = 0;
       // fall damage and other sourceless harm make no marker
       damagePlayer(2, 'Something'); o.noSrc = HUD11.marks.length;
-      // a crossbow bolt (from enemyUpdate -> wildsExtra) has a source
-      __seed(9); const e = __mk('outrider', 12.5 + 5, 11.5, 'chase'); e.cool = 5; e.shotT = 0; e.alertT = 8;
-      Math.random = () => 0.99; G.player.hp = G.player.hpMax; enemyUpdate(e, 0.5); o.bolt = HUD11.marks.length; G.ents.splice(G.ents.indexOf(e), 1);
+      // a crossbow bolt (from enemyUpdate -> js/office221.js, Phase 221: he kneels and aims first) has a source
+      __seed(9); for (const q of G.ents) if (q.sprite === 'oak' && Math.abs(q.y - 11.5) < 1 && q.x > 12.5 && q.x < 18) q.solid = false;   // (he does not shoot through a tree)
+      const e = __mk('outrider', 12.5 + 5, 11.5, 'chase'); e.cool = 5; e.shotT = 0; e.alertT = 8;
+      Math.random = () => 0.99; G.player.hp = G.player.hpMax; for (let i = 0; i < 240 && !HUD11.marks.length; i++) enemyUpdate(e, 0.05); o.bolt = HUD11.marks.length; G.ents.splice(G.ents.indexOf(e), 1);
       return o;
     });
     ok(mm.turn[0] > 1.4 && mm.turn[0] < 1.7 && Math.abs(mm.turn[1]) < 0.1, 'the arc follows the camera: turning to face the source moves it from the right to ahead');

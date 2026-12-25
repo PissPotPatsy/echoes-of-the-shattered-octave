@@ -92,16 +92,6 @@ function codaExtra(e, dt, dist, canSee) {
       msg(n ? 'The listening-horn swings round to face you, and a dial on its tripod jumps. Every grey coat on the cutter turns your way.' : 'The listening-horn swings to follow you, ticking.', 'bad', 3500);
     }
   }
-  if (d.grapnel && canSee && dist > 2.6 && dist < 7.5) {
-    e.hookT = (e.hookT == null ? rnd(1.5, 4) : e.hookT) - dt;
-    if (e.hookT <= 0) {
-      e.hookT = rnd(6, 9);
-      const a = Math.atan2(e.y - c.y, e.x - c.x);
-      for (const k of [1.6, 1.1, 0.6]) { const nx = c.x + Math.cos(a) * k, ny = c.y + Math.sin(a) * k; if (!solidAt(nx, ny) && !solidAt(nx + 0.2, ny) && !solidAt(nx, ny + 0.2)) { c.x = nx; c.y = ny; break; } }
-      damagePlayer(2, `${theName(d.name, true)}'s grapnel`); G.hurtT = 0.35;
-      msg(`A grapnel line hisses out of the mist and bites into your coat. ${theName(d.name, true)} reels you in.`, 'bad', 3000);
-    }
-  }
   if (d.dirge && dist < 3.2 && !G.dead) {
     p.voice = Math.max(0, p.voice - dt * 2.4);
     e.dirgeT = (e.dirgeT || 0) - dt;

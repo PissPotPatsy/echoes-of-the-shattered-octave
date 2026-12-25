@@ -175,7 +175,7 @@ function hydrate(e) {
   if (e._h) return e; e._h = true;
   if (e.kind === 'enemy') {
     const d = ENEMIES[e.type]; e.def = d; e.hp = d.hp; e.hpMax = d.hp; e.sprite = d.sprite; e.scale = d.scale || 1; e.yOff = d.yOff || 0; e.state = e.passive ? 'passive' : 'idle'; e.solid = true; e.radius = 0.35;
-    e.homeX = e.x; e.homeY = e.y; e.cool = 0; e.stun = 0; e.fifthN = 0; e.wanderT = 0; e.name = e.name || (d.core ? NAMES_POOL[rndi(0, NAMES_POOL.length - 1)] : null); e.alertT = 0; if (Number.isFinite(e.facing)) e.gaze = e.facing;
+    e.homeX = e.x; e.homeY = e.y; e.cool = 0; e.stun = 0; e.fifthN = 0; e.wanderT = 0; e.name = e.name || (!d.modded && d.office && OFFICE_DOWN[d.office].known) || (d.core ? NAMES_POOL[rndi(0, NAMES_POOL.length - 1)] : null); e.alertT = 0; if (Number.isFinite(e.facing)) e.gaze = e.facing;
   }
   if (e.kind === 'npc') { e.homeX = e.x; e.homeY = e.y; e.wanderT = rnd(0, 3); e.dir = rnd(0, 6.28); }
   return e;
@@ -589,8 +589,10 @@ function enemyUpdate(e, dt) {
   if (e.state === 'chase') {
     e.alertT = canSee ? 8 : e.alertT - dt;
     if (e.alertT <= 0 && dist > 9) { e.state = 'idle'; return; }
+    // (Phase 221) six of the Office's men fight in ways of their own (js/office221.js): what one is doing takes the place of the step below
+    if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.step(e, dt, dist, canSee)) return;
     // hounds will not touch the glassed; Root Note wards them
-    if (d.mimic || d.summon || d.horn || d.grapnel || d.dirge || d.wilds) enemyExtra(e, dt, dist, canSee);
+    if (!d.office && (d.mimic || d.summon || d.horn || d.dirge || d.wilds)) enemyExtra(e, dt, dist, canSee);
     const glassFear = d.cacophony && !d.fearless && ((p.glassed && G.glassLock <= 0) || G.rootWard > 0);
     if (glassFear) { if (dist < 3.5) { moveWithSlide(e, -dx / dist * d.speed * dt, -dy / dist * d.speed * dt, e); } return; }
     // a foe on a gallery above or a pit below cannot be struck: close in (pathing finds the stair) instead
@@ -635,13 +637,25 @@ function damagePlayer(dmg, src) {
 // service "require the surrender of the name and the family" (Book One ch. 15 l.4411) and he dies as he was trained to, with
 // no sound (ch. 21 l.5568). So nothing speaks a name for him and none goes in the ledger, unless it was read to him first
 // (Sable in the Sunken Court; the Song "Read the Name"): then it is known, and is kept.
-function proctorDown(e) {
-  if (e.nameRead && e.name) { G.ledger.push({ name: e.name, where: G.map.name, day: G.day }); return; }
+// (Phase 221, the owner, 25 Dec 2026 01:57: "approve all") So are the Office's other men: none of them has a bell in him. Each
+// has his own line (OFFICE_DOWN); Bosun Teller and Captain Brennick have theirs already (js/coda.js, js/wilds.js) and are
+// known by name, so the name is kept.
+const OFFICE_DOWN = {
+  marine: { line: 'He lets go of the line and goes down without a word. They train them for that too.' },
+  outrider: { line: 'He sits down in the road with the bow still strung across his knees.' },
+  hushwarden: { line: 'The felted bell comes down on its side in the moss. It makes no sound, and neither does he.' },
+  bosun: { known: 'Bosun Teller' }, captain: { known: 'Hal Brennick' }, pressman: { known: 'Pressman Mallow' },
+};
+function officeDown(e) {
+  const o = OFFICE_DOWN[e.def.office] || {}, known = (!e.def.modded && o.known) || (e.nameRead && e.name);   // (a mod's man is not Teller or Brennick)
+  if (known) { G.ledger.push({ name: known, where: G.map.name, day: G.day }); return; }
+  if (o.line) { msg(o.line, 'voice', 7000); return; }
+  if (o.known) return;
   msg('The proctor goes down without a sound. He was trained not to make one. No name comes: he gave it up to the Office when he took the coat.', 'voice', 7000);   // 'voice', as the bell's line was: that is what a co-op guest is sent (js/sync19.js)
 }
 function killEnemy(e, byGlass) {
   e.dead = true; e.solid = false; e.hidden = true; G.player.kills++; G.player.xp += e.def.xp;
-  if (e.def.nobell) proctorDown(e);
+  if (e.def.nobell) officeDown(e);
   else if (e.def.core && e.name) {
     Audio_.sfx.bellDie();
     G.ledger.push({ name: e.name, where: G.map.name, day: G.day });
@@ -780,6 +794,7 @@ function attack(dirLabel) {
   if (e.kind === 'npc') { assaultCivilian(e); return; }
   // hit chance
   const hitChance = 0.55 + p.attrs.Agility / 250 + p.attrs.Luck / 600 + (w.ranged ? 0.15 : 0);
+  if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.struck(e, w, c.x, c.y)) return;   // (Phase 221) Brennick turns a blow from the front
   if (Math.random() > hitChance) { msg(`You miss ${theName(d.name, false)}.`, '', 1500); return; }
   let dmg = rndi(w.dmg[0], w.dmg[1]) + Math.floor(p.attrs.Strength / 25);
   if (w.type === 'shot') { if (d.cacophony) dmg *= 2; if (d.quiet || d.hushkin) { dmg = 0; msg('The pellet cannot ring inside the quiet. It drops like a dropped coat.', 'warn'); } }
@@ -2523,7 +2538,7 @@ function drawHUD() {
   ctx.textAlign = 'right'; ctx.fillStyle = '#b8a883'; ctx.font = '7px "Alegreya", serif'; ctx.fillText(G.map.name + (G.map.outdoor && typeof Weather !== 'undefined' ? ' · ' + weatherLine() : ''), 314, y0 + 27, 86);   // maxWidth: long place names squeeze instead of running into the clock panel
   // in a hero's boots (js/boots125.js) the line says whose boots: the traveller's name, level and purse are not the hero's
   const bootsName = (typeof BOOTS125 === 'object' && BOOTS125 && BOOTS125.hudName) ? BOOTS125.hudName() : null;
-  ctx.fillText(bootsName || `${p.name} · Lv ${p.level} · ${p.gold} sov.`, 314, y0 + 37, 86);
+  ctx.fillText(bootsName || `${typeof OFFICE221 !== 'undefined' ? OFFICE221.nameOf(p) : p.name} · Lv ${p.level} · ${p.gold} sov.`, 314, y0 + 37, 86);
   if (p.fragments) ctx.fillText(`fragments ${p.fragments}`, 314, y0 + 46, 86);
   ctx.textAlign = 'left';
   // fade-in on map load

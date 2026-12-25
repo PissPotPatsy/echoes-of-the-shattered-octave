@@ -347,7 +347,7 @@ const WEAVER_VOICES = [
 ];
 function enemyExtra(e, dt, dist, canSee) {
   const d = e.def;
-  if (d.horn || d.grapnel || d.dirge) codaExtra(e, dt, dist, canSee);
+  if (d.horn || d.dirge) codaExtra(e, dt, dist, canSee);
   if (d.wilds) wildsExtra(e, dt, dist, canSee);
   if (d.mimic) { e.mimicT = (e.mimicT == null ? 2 : e.mimicT) - dt; if (e.mimicT <= 0 && dist < 10) { e.mimicT = rnd(7, 11); const V = d.coda ? codaVoices(e) : WEAVER_VOICES; msg((d.coda ? d.name + ' sings. ' : 'The Weaver speaks. ') + V[rndi(0, V.length - 1)](G.player), 'voice', 6000); Audio_.sfx.voice(); } }
   if (d.summon && canSee) {

@@ -202,7 +202,7 @@ const PAINTFOLK = (() => {
           const i = y * W + x + off; al[i] = 1; data[i] = data[y * W + x]; owner[i] = p; thick[i] = max(0.9, Math.sqrt(max(0, rr * rr - d * d)) * K * 0.82);
         }
       });
-      const reach = (mend ? 9 : 5) * K, d0 = mend ? data.slice() : data;   // (a mended edge is read from the painting, never from what was just painted in)
+      const reach = (rig.reach || (mend ? 9 : 5)) * K, d0 = mend ? data.slice() : data;   // (a mended edge is read from the painting, never from what was just painted in)
       for (let y = 0; y < H; y++) for (let x = 0; x < W0; x++) {
         const i = y * W + x; if (!al[i] || !inAny((x + 0.5) / K, (y + 0.5) / K)) continue;
         let a = -1, b = -1;
@@ -220,7 +220,7 @@ const PAINTFOLK = (() => {
         const isle = []; stack.push(y0 * W0 + x0); seen[y0 * W0 + x0] = 1;
         while (stack.length) { const q = stack.pop(), qx = q % W0, qy = (q - qx) / W0; isle.push(qy * W + qx);
           for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = qx + dx, ny = qy + dy; if (nx < 0 || ny < 0 || nx >= W0 || ny >= H || seen[ny * W0 + nx] || !al[ny * W + nx]) continue; seen[ny * W0 + nx] = 1; stack.push(ny * W0 + nx); } }
-        if (isle.length <= 60) for (const i of isle) { al[i] = 0; owner[i] = -1; data[i] = 0; }
+        if (isle.length <= (rig.isle || 60)) for (const i of isle) { al[i] = 0; owner[i] = -1; data[i] = 0; }
       }
     }
     // (Phase 217) a rig may touch up its own sheet here (the Proctor's belt, and the grip of his press behind his fingers)
@@ -289,6 +289,9 @@ const PAINTFOLK = (() => {
       }
       else set('press', mm(Rp, [cos(b.turn), 0, sin(b.turn), 0, 1, 0, -sin(b.turn), 0, cos(b.turn)]), add(root, mv(Rp, [b.at[0] - J0.root[0], b.depth, b.at[2] - J0.root[2]])), b.from);
     }
+    // (Phase 221) a thing hanging from the left hand (a lantern, a coil of rope): it goes where the hand goes and hangs straight
+    // down, whatever the forearm does; `P.hang` [forward, to his left] swings it (radians)
+    if (rig.hang) { const f = T.armFL, h = P.hang || [0, 0]; set('hang', mm(rx(h[0] || 0), [cos(h[1] || 0), 0, sin(h[1] || 0), 0, 1, 0, -sin(h[1] || 0), 0, cos(h[1] || 0)]), add(f.c, mv(f.R, sub(J0.handL, f.j0))), J0.handL); }
     // the lower foot stands on the ground; (Phase 214) a pose may sink the whole figure below it (P.sink, painting pixels):
     // a robed figure going down on its knees, the robe gathering on the ground where the picture is cut at the ground line
     const dz = -min(...low) - (P.sink || 0) * K;
@@ -318,7 +321,7 @@ const PAINTFOLK = (() => {
     let bx0 = SW, bx1 = -1, by0 = SHH;
     for (const P of M.parts) {
       const t = T[P.bone]; if (!t) continue;
-      const R = t.R, cap = P.cap, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1], j0z = t.j0[2], c = t.c;
+      const R = t.R, cap = P.cap, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1] - (P.o.y || 0) * K, j0z = t.j0[2], c = t.c;   // (Phase 221) o.y: a part painted flat with the rest that lies so far before him (or, below nought, behind: the press on Mallow's back)
       // rest-space ray for picture pixel (u, v): origin = base + u * a + v * b, direction D (R transposed times the view)
       const Dx = R[0] * ed[0] + R[3] * ed[1], Dy = R[1] * ed[0] + R[4] * ed[1], Dz = R[2] * ed[0] + R[5] * ed[1];
       const ax = R[0] * erx + R[3] * ery, ay = R[1] * erx + R[4] * ery, az = R[2] * erx + R[5] * ery, bxx = R[6], bxy = R[7], bxz = R[8];
@@ -449,7 +452,7 @@ const PAINTFOLK = (() => {
   function rigFor(id, sp) {
     if (rigOf.has(id) && rigOf.get(id).src === sp.data) return rigOf.get(id).rig;
     let rig = null;
-    if (ALIAS.has(id)) { const A = ALIAS.get(id); rig = sp.data instanceof Uint32Array && sp.w === A.rig.w && sp.h === SH ? A.rig : null; }
+    if (ALIAS.has(id)) { const A = ALIAS.get(id); rig = sp.data instanceof Uint32Array && sp.w === A.rig.w && sp.h === (A.rig.h || SH) ? A.rig : null; }
     else if (!NEVER.has(id) && sp.data instanceof Uint32Array && sp.data.length === sp.w * sp.h) {
       if (RIGS[id] && sp.w === RIGS[id].w && sp.h === SH) rig = RIGS[id];
       else {
