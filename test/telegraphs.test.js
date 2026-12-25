@@ -1,5 +1,5 @@
 // PLAYWRIGHT_MODULE=/path/to/playwright PREVIEW_URL=http://127.0.0.1:PORT node test/telegraphs.test.js
-// Pins js/telegraphs.js: the Pressman/Deacon casting tell delays (never changes) their effect, and
+// Pins js/telegraphs.js: the Deacon's casting tell delays (never changes) their effect, and
 // mid-play spawns get a collision-safe entrance. Optional: TELEGRAPH_SHOTS=<dir> writes screenshots.
 'use strict';
 const assert = require('node:assert/strict');
@@ -51,57 +51,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       GFX.telegraphs = true;
       check(GFX.telegraphs === true && !GFX.FX.includes('telegraphs'), 'GFX.telegraphs defaults on and is not a GFX.FX effect');
 
-      // ---------- Pressman: the press lands exactly LEAD after the tell starts ----------
-      function pressRun(dt, flag, seed) {
-        stage(); GFX.telegraphs = flag; Math.random = seeded(seed);
-        const p = G.player; p.glassed = true; G.glassLock = 0;
-        const e = mk('pressman', 4.3, 7.5);
-        const hp0 = p.hp; let n = 0, landed = -1, startedAt = -1;
-        for (; n < 200; n++) {
-          enemyUpdate(e, dt);
-          if (e._cast && startedAt < 0) startedAt = n;
-          if (p.hp < hp0) { landed = n; break; }
-        }
-        return { n: landed, startedAt, dmg: hp0 - p.hp, lock: G.glassLock, cool: e.cool, castLeft: !!e._cast, e };
-      }
-      const off = pressRun(0.05, false, 11);
-      check(off.n === 0 && off.dmg > 0, 'flag off: the press lands on the first tick, as before (' + off.n + ')');
-      check(off.lock === 8, 'flag off: the proctor-style lock still applies');
-      for (const dt of [0.05, 0.016, 0.1]) {
-        const on = pressRun(dt, true, 11);
-        const expect = Math.ceil(LEAD / dt - 1e-9);   // ticks of tell, then the landing tick
-        check(on.startedAt === 0, 'the tell starts on the first tick (dt ' + dt + ')');
-        check(on.n === expect, 'dt ' + dt + ': press lands on tick ' + expect + ' (tell time ' + (expect * dt).toFixed(3) + 's), got ' + on.n);
-        check((on.n) * dt >= LEAD - 1e-9 && (on.n - 1) * dt < LEAD, 'dt ' + dt + ': never lands before the lead time, and within one tick of it');
-        check(on.dmg === off.dmg && on.lock === 8 && on.cool === 1.5, 'damage ' + on.dmg + '/' + off.dmg + ', glass lock and the 1.5 s cooldown are unchanged');
-        r['press_dt' + dt] = on.n;
-      }
-      // the written cue appears once per cast
-      stage(); GFX.telegraphs = true; Math.random = seeded(3);
-      { const e = mk('pressman', 4.3, 7.5); for (let i = 0; i < 40; i++) enemyUpdate(e, 0.05);
-        check(count(/Mallow raises the press/) >= 1, 'the cast writes its cue');
-        // 40 ticks = 2 s: one 0.6 s tell, a 1.5 s cooldown, so exactly one cast so far
-        check(count(/Mallow raises the press/) === 1, 'one cue per cast, not per tick'); }
-      stage(); Math.random = seeded(3);
-      { const e = mk('pressman', 4.3, 7.5); for (let i = 0; i < 12; i++) enemyUpdate(e, 0.05);   // exactly one tell
-        check(count(/Mallow raises the press/) === 1, 'exactly one cue during one tell (' + count(/Mallow raises the press/) + ')'); }
-
-      // ---------- cancelled by stun or death ----------
-      function cancelRun(kind) {
-        stage(); GFX.telegraphs = true; Math.random = seeded(5);
-        const e = mk('pressman', 4.3, 7.5); const hp0 = G.player.hp;
-        for (let i = 0; i < 6; i++) enemyUpdate(e, 0.05);
-        check(!!e._cast, 'mid-tell');
-        if (kind === 'stun') e.stun = 1.0; else { e.dead = true; e.hidden = true; }
-        for (let i = 0; i < 18; i++) enemyUpdate(e, 0.05);   // 0.9 s: far beyond the lead
-        const landedEarly = G.player.hp < hp0;
-        return { e, landedEarly, cast: !!e._cast };
-      }
-      let c = cancelRun('stun'); check(!c.landedEarly && !c.cast, 'a stun during the tell cancels the press');
-      for (let i = 0; i < 40; i++) enemyUpdate(c.e, 0.05);
-      check(G.player.hp < G.player.hpMax, 'after the stun he casts again (and lands) normally');
-      c = cancelRun('dead'); check(!c.landedEarly && !c.cast, 'a caster who dies during the tell never lands it');
-      r.cancel = 'ok';
+      // ---------- Pressman Mallow: (Phase 221) his blow has a wind-up of its own (js/office221.js), so he is no caster here ----------
+      { stage(); GFX.telegraphs = true; Math.random = () => 0.99; const e = mk('pressman', 4.3, 7.5), hp0 = G.player.hp = G.player.hpMax = 500; let cast = false, t = 0; while (G.player.hp === hp0 && t < 100) { enemyUpdate(e, 0.05); if (e._cast) cast = true; t++; }
+        check(!cast, 'Mallow raises no glow of this module\'s'); check(t * 0.05 >= LEAD - 1e-9 && t < 40, 'and still gives at least the old warning before he lands: ' + (t * 0.05).toFixed(2) + ' s'); r.press = t; }
 
       // ---------- Deacon: the bell ----------
       function deaconRun(dt, flag, seed) {
@@ -139,7 +91,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
       // ---------- the pose and the glow ----------
       stage(); GFX.telegraphs = true;
-      { const e = mk('pressman', 4.3, 7.5); const t = (n) => { for (let i = 0; i < n; i++) enemyUpdate(e, 0.05); animCreature(e, 0.05, ANIM.T += 0.05); };
+      { const e = mk('deacon', 4.6, 7.5); const t = (n) => { for (let i = 0; i < n; i++) enemyUpdate(e, 0.05); animCreature(e, 0.05, ANIM.T += 0.05); };
         animCreature(e, 0.05, 1); const sy0 = e.animSY, lift0 = e.animLift;
         t(1); const a = e.animSY; t(8); const b = e.animSY;
         check(!!e._cast && b > a && e.animSY > 1.05, 'arms raise: stretch grows through the tell (' + a.toFixed(3) + ' -> ' + b.toFixed(3) + ')');
@@ -243,7 +195,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       const med = (a) => a.slice().sort((x, y) => x - y)[a.length >> 1];
       const timeHook = (n) => { const ts = []; for (let i = 0; i < n; i++) { const t0 = performance.now(); TELEGRAPHS.hook(FI); ts.push(performance.now() - t0); } return med(ts); };
       const frame = () => { const ts = []; for (let i = 0; i < 60; i++) { const t0 = performance.now(); Engine.render(G.ents, G.tod); ts.push(performance.now() - t0); } return med(ts); };
-      const pm = mk('pressman', 4.4, 7.5), dc = mk('deacon', 5.2, 7.2);
+      const pm = mk('deacon', 4.4, 7.5), dc = mk('deacon', 5.2, 7.2);
       Engine.render(G.ents, G.tod);
       const cost = {};
       cost.hookIdle_ms = +timeHook(200).toFixed(4);
@@ -281,7 +233,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         window.__frame = (n) => { for (let i = 0; i < n; i++) { ANIM.last = performance.now() / 1000 - 0.016; animFrame(); } Engine.render(G.ents, G.tod); const s = 3, V = Engine.canvas.height * 150 / 200 ; const c = document.createElement('canvas'); c.width = 320 * s; c.height = 150 * s; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; const sc = Engine.getScale(); x.drawImage(Engine.canvas, 0, 0, 320 * sc, 150 * sc, 0, 0, c.width, c.height); return c.toDataURL('image/png').split(',')[1]; };
         window.__scene = (map, pos, type, d) => { for (const id in G.maps) for (const e of G.maps[id].entities) if (e.kind === 'enemy') e.hidden = true; loadMap(map, pos); G.state = 'play'; G.fadeT = 0; Engine.setWeather({}); if (typeof PARTICLES !== 'undefined') PARTICLES.list.length = 0; GFX.telegraphs = true; const c = Engine.cam; const e = hydrate({ kind: 'enemy', type, x: c.x + Math.cos(c.dir) * d, y: c.y + Math.sin(c.dir) * d }); G.ents.push(e); return e; };`;
       await page.evaluate(prep);
-      const casts = [['pressman', 4.2], ['deacon', 4.2]];
+      const casts = [['deacon', 4.2]];
       for (const [type] of casts) for (const k of [0.1, 0.5, 1.0]) {
         await shot(`cast-${type}-${Math.round(k * 100)}`, `(() => { const e = __scene('belfry', { x: 3.5, y: 7.5, dir: 0 }, '${type}', 1.9); e._tgSeen = true; e.state = 'chase'; e.alertT = 8; e.cool = 0; e._cast = { t: ${k} * TELEGRAPHS.CFG.lead }; e.facing = Math.PI; const g = G.ents.filter(o => o.kind === 'enemy' && o !== e); return __frame(3); })()`);
       }

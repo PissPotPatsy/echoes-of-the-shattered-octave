@@ -247,7 +247,7 @@ const OFFICE221 = (() => {
   }
   function outrider(e, dt, dist, see) {
     const W = B.BOW, a = heading(e) + Math.PI;
-    if (!see || dist > W.far) return false;                     // he comes on until he can see you
+    if (!see || dist > W.far || (dist > W.near && postBetween(e, Engine.cam))) return false;   // he comes on until he has a clear shot
     if (e.o221g > 0) e.o221g -= dt;
     if (dist < W.give && (dist > 1.25 || e.o221g > 0)) {        // he gives ground when you come on
       const x = e.x, y = e.y; walk(e, a, 0.95, dt); e._o221b = true;
