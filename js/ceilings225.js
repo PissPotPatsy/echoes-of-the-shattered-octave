@@ -68,6 +68,7 @@ const CEIL225 = (() => {
   function fit(m) {
     if (!m || !m.ceil || m.outdoor || !m.cells || typeof m.ceilAt !== 'function' || m.ceil === 'p178_open') return false;
     const sig = (m.entities ? m.entities.filter((e) => e && e.kind === 'enemy').map((e) => e.type).sort().join() : '') + '|' + (m.ceilZ || 1); if (m._c225 && m._c225.out === m.ceilH && m._c225.sig === sig) return false;
+    const base = { h: m.ceilH || null, z: m.ceilZ, edge: m.ceilEdgeTex };
     const W = m.w, H = m.h, { R, n } = regions(m), { at, any } = who(m), need = new Float32Array(n).fill(Math.max(MAN, any ? any + SPARE : 0)), g = (x, y) => (m.groundAt && (m.lvls || m.smooth) ? m.groundAt(x + 0.5, y + 0.5) : 0);
     for (const [x, y, t] of at) { const X = Math.floor(x), Y = Math.floor(y); for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) { const r = X + a >= 0 && Y + b >= 0 && X + a < W && Y + b < H ? R[(Y + b) * W + X + a] : -1; if (r >= 0) { need[r] = Math.max(need[r], t + SPARE); break; } } }
     const deep = m.danger > 0 || /^(dungeon|root|mausoleum)$/.test(m.music || ''), flat = !m.ceilH, more = deep && flat ? halls(m) : null, P = PLACES[m.id];
@@ -80,10 +81,12 @@ const CEIL225 = (() => {
       if (!m.ceilEdgeTex) { const c = m.cells[W] || m.cells[1]; m.ceilEdgeTex = (c && c.tex) || 't_stone'; }
       m.ceilH = out;
     }
-    m._c225 = { out: m.ceilH, sig }; return !!out;
+    m._c225 = { out: m.ceilH, sig, base }; return !!out;
   }
+  // the place as it was before this: a room that is about to be given its own height again (js/lived160.js, its switch turned) must find it so
+  function undo(m) { const c = m && m._c225; if (!c || !c.base) return; if (m.ceilH === c.out) { m.ceilH = c.base.h; if (c.base.z == null) delete m.ceilZ; else m.ceilZ = c.base.z; if (c.base.edge == null) delete m.ceilEdgeTex; } delete m._c225; }
   if (typeof Engine !== 'undefined' && Engine.setMap) { const _set = Engine.setMap; Engine.setMap = function (m) { try { fit(m); } catch (e) { /* as built */ } return _set.apply(this, arguments); }; }
   if (typeof buildAllMaps === 'function') { const _all = buildAllMaps; buildAllMaps = function () { const maps = _all.apply(this, arguments); for (const id in maps) try { fit(maps[id]); } catch (e) { /* as built */ } return maps; }; }
-  return { TOP, LATER, PLACES, SPARE, MAN, fit };
+  return { TOP, LATER, PLACES, SPARE, MAN, fit, undo };
 })();
 if (typeof window !== 'undefined') window.CEIL225 = CEIL225;
