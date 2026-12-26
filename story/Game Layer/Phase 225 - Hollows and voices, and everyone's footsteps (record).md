@@ -236,7 +236,7 @@ The four that were red on `main` in Phase 224, and `touches71`, are mended:
 
 ## Checked
 
-137 suites were run on the joined branch, each with one browser at a time. The last code of the phase was run again through all the phase's own suites, and through every suite that names a ceiling. All are green but one:
+137 suites were run on the joined branch, each with one browser at a time. The phase's own suites, and every suite that names a ceiling, were run again near the end. After the very last change (which rooms have a mirror) only `ceilings225`, `props14` and `coopoffice221` were. All are green but one:
 
 - `gpu18` compares two pages' pictures of the vault to the last dot, and fails now and then, on `main` too (once in two tries tonight).
 
