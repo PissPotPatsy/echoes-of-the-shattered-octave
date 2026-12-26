@@ -1152,6 +1152,14 @@ function buildMausoleum() {
   m.npc('lyra_dw', 14.6, 11.0, { facing: -Math.PI / 2, requires: 'coda_go' });
   m.item('tonic', 2.6, 23.6); m.item('pellets', 37.2, 25.6); m.item('honey', 26.6, 2.6); m.item('w_mace', 12.8, 2.8);
   m.trigger(19.5, 12.4, 1.6, 'coda_choir');
+  // (Phase 225) rooms high enough for what stands in them: a Chord-Warden is 1.4 high with its fork up, a Dirge 1.6 with its ring of faces
+  // open, and under one storey (1.0) both lost their heads in the ceiling. Every height is [PROPOSED]. The books give the House no measure
+  // but the outside, "a long low building of grey stone" (Book Four, Part One, l.1240), with a scriptorium "on the first floor" over it
+  // (l.1248), and they have no hall of tombs and no choir: those are the game's. So the hall of the stone choirmasters, the choir and the
+  // foot of the bell-tower are tall; the porch, the arches and the vestry (the scriptorium is above it) are as low as they can be; a door
+  // keeps a doorway's height. Built into the place, as the bell-tower's own 3.3 is: no option takes it away.
+  for (const [x0, y0, x1, y1, z] of [[17, 28, 22, 32, 1.6], [19, 27, 20, 27, 1.6], [12, 18, 27, 26, 2.5], [10, 21, 11, 22, 1.6], [2, 18, 9, 24, 1.6], [28, 21, 29, 22, 1.6], [30, 18, 37, 26, 2.8], [19, 13, 19, 14, 1.6], [19, 16, 19, 17, 1.6], [12, 2, 27, 12, 2.5]]) m.setCeil(x0, y0, x1, y1, z);
+  m.ceilEdgeTex = 't_mausoleum';
   return m;
 }
 
