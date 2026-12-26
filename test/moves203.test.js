@@ -247,6 +247,14 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       assert.ok(r >= 15, 'frames of the spin shown: ' + r);
     });
 
+    await step('(Phase 225) a picture that has to make room is folded away, not painted again: unfolded it is the same picture to the pixel, and costs none of the paint allowance; what it is folded from and what is forgotten goes', async () => {
+      const r = await Q(() => { MOVES203.clear(); const st = MOVES203.stats, F = MOVES203.MOVES, first = MOVES203.getFrame('ready', 0, 0, true), was = first.data.slice(), names = Object.keys(F), o = { cap: MOVES203.folded().cap };
+        for (let n = 0; n < 2000 && !MOVES203.folded().n; n++) MOVES203.getFrame(names[n % names.length], (n / names.length | 0) % F[names[n % names.length]].n, 1 + (n * 7 + (n / 97 | 0)) % 7, true);
+        const d0 = st.drawn, b0 = st.back, s = MOVES203.getFrame('ready', 0, 0, false); o.painted = st.drawn - d0; o.back = st.back - b0; o.same = !!s && s !== first && s.w === first.w && s.hs === first.hs && s.cx === first.cx && s.data.length === was.length && s.data.every((p, i) => p === was[i]);
+        o.held = MOVES203.folded().bytes; MOVES203.clear(); o.left = MOVES203.folded(); return o; });
+      assert.ok(r.painted === 0 && r.back === 1 && r.same, JSON.stringify(r)); assert.ok(r.held > 0 && r.held <= r.cap && r.left.n === 0 && r.left.bytes === 0, JSON.stringify(r));
+    });
+
     await step('off, the loot falls to the ground as before', async () => {
       const r = await Q(() => { __stage(false); LOOT.legionnaire.chance = 1; const e = __foe(19.5, 7.9); e.hp = 1; killEnemy(e); LOOT.legionnaire.chance = 0.6; const it = G.ents.filter((o) => o.kind === 'item' && !o.dead && Math.hypot(o.x - e.x, o.y - e.y) < 1); return { n: it.length, hidden: it.some((o) => o.hidden || o.m203held), ghost: !!G.ents.find((o) => o.m203die) }; });
       assert.equal(r.n, 1); assert.equal(r.hidden, false); assert.equal(r.ghost, false);
