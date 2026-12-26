@@ -73,8 +73,8 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       assert.ok(r.N >= 5 && new Set(r.a.slice(0, r.N)).size === r.N && r.a[r.N] === r.a[0], JSON.stringify(r));
     });
     await step('now and then it says three or four words, to nobody', async () => {
-      const r = await Q(() => { __stage(); __foe('drowned', 2, 0); __run(26); const L = __said.filter((t) => DROWNED225.TX.words.some((w) => t.includes(w))); return { n: L.length, L: DROWNED225.TX.words.map((w) => w.replace(/[^\w' ]/g, '').trim().split(/\s+/).length) }; });
-      assert.ok(r.n >= 2 && r.n <= 4 && r.L.length === 16 && r.L.every((n) => n >= 3 && n <= 4), JSON.stringify(r));
+      const r = await Q(() => { __stage(); __foe('drowned', 2, 0); __run(26); const L = __said.filter((t) => DROWNED225.TX.words.some((w) => t.includes(w))); return { n: L.length, loops: FIGS225A.loops, left: DROWNED225.TX.left.length, L: DROWNED225.TX.words.map((w) => w.replace(/[^\w' ]/g, '').trim().split(/\s+/).length) }; });
+      assert.ok(r.n >= 2 && r.n <= 4 && r.L.length === r.loops && r.left === r.loops && r.L.every((n) => n >= 3 && n <= 4), JSON.stringify(r));
     });
     await step('walking past at arm\'s length wakes nothing; running past does', async () => {
       const r = await Q(() => { const go = (run) => { __stage({ y: 24.5 }); const e = __foe('drowned', 3.5, 0.75); const L = new Set(); G.keys = { w: true, shift: !!run }; for (let i = 0; i < 60 * (run ? 1.1 : 2); i++) { update(1 / 60); L.add(__k()); } G.keys = {}; return [[...L], 24.5 - Engine.cam.y, e.state]; }; return { walk: go(false), run: go(true) }; });
