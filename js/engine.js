@@ -1150,7 +1150,7 @@ const Engine = (() => {
           if (sp.air) {   // (Phase 225) a figure made of air (the Wearer): laid over what is behind it by its own painted alpha. Where it is thin the pixel keeps the depth and the matter of what is seen through it
             const a = px >>> 24; if (a > 4 && (!relief || dbuf[o] > trY)) {
               if (hurt) { const r = px & 255, g = (px >>> 8) & 255, b = (px >>> 16) & 255, k = hurt * 0.45; px = ((px & 0xff000000) | ((b * (1 - k)) << 16) | ((g * (1 - k)) << 8) | (r + (255 - r) * k)) >>> 0; }
-              const q = e.flash ? rgb(255, 230, 200) : (outdoor ? tint(px, fi, fogR, fogG, fogB, ecr, ecg, ecb) : shade(px, fi, ecr, ecg, ecb)), u = fb[o], k = a / 255;
+              const q = e.flash ? rgb(255, 230, 200) : (outdoor ? tint(px, fi, fogR, fogG, fogB, ecr * 0.55, ecg * 0.55, ecb * 0.55) : shade(px, fi, ecr * 0.55, ecg * 0.55, ecb * 0.55)), u = fb[o], k = a / 255;
               fb[o] = rgb((u & 255) + ((q & 255) - (u & 255)) * k | 0, ((u >>> 8) & 255) + (((q >>> 8) & 255) - ((u >>> 8) & 255)) * k | 0, ((u >>> 16) & 255) + (((q >>> 16) & 255) - ((u >>> 16) & 255)) * k | 0);
               if (a > 140) { dbuf[o] = trY; mbuf[o] = matS; }
             }
