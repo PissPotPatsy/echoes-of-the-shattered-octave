@@ -44,7 +44,7 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
       // 1. structure (Phase 162's shaped ceilings are tested in test/rooms162.test.js)
       const tav = go('tavern', 12);
       o.tavCeil = tav.ceilAt(8, 6); o.tavDoor = tav.ceilAt(8, 11); o.tavFloor = tav.floor; o.tavBar = tav.get(3, 2) && tav.get(3, 2).top;
-      o.heights = Object.keys(L.ROOMS).filter((id) => L.ROOMS[id].ceil && !L.ROOMS[id].shape).every((id) => { const m = G.maps[id]; if (!m) return true; const sp = m.spawn; return Math.abs(m.ceilAt(sp.x | 0, sp.y | 0) - L.ROOMS[id].ceil) < 1e-6; });
+      o.heights = Object.keys(L.ROOMS).filter((id) => L.ROOMS[id].ceil && !L.ROOMS[id].shape).every((id) => { const m = G.maps[id]; if (!m) return true; const sp = m.spawn; const z = m.ceilAt(sp.x | 0, sp.y | 0), C = L.ROOMS[id].ceil; return Math.abs(z - C) < 1e-6 || (z > C && z <= 1.71); });   // (Phase 225: higher where somebody would go through it, js/ceilings225.js)
       // 2. every room dressed: a mesh, its pieces, nothing on a wall
       o.rooms = {};
       // (Phase 180: the Valley's depot is built only when its extra starts; build it here so its room is dressed and tested too)
@@ -142,7 +142,7 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
     check(r.sleepers, 'their beds have sleepers in them at night');
     check(r.goneOak === 0 && r.goneCombe === 0, 'the story in order: nobody in the Boar after the Greening, nor in Wethercombe once the Reach\'s time is over');
     check(r.crowdsOff === 0, 'the crowds\' switch takes them all');
-    check(r.offCeil == null && r.offBar == null && r.offFloor !== 't_flag' && r.offThings === 0 && !r.offDressed && r.backOn, 'switched off, the Boar is as built (ceiling, bar, floor, nothing added); on again, as lived in');
+    check((r.offCeil == null || Array.from(Object.values(r.offCeil)).every((v) => v < 1.21)) && r.offBar == null && r.offFloor !== 't_flag' && r.offThings === 0 && !r.offDressed && r.backOn, 'switched off, the Boar is as built (ceiling, bar, floor, nothing added); on again, as lived in');
     check(r.pics[1] < r.pics[0] * 0.85, 'a seated picture is a sitter\'s height (' + JSON.stringify(r.pics) + ')');
     check(r.readTalk === true, 'a reader talks like one');
     check(r.wick.plates === 3 && r.wick.cups === 4 && r.wick.loaf && r.wick.cold && r.wick.people === 0, 'Halder Wick\'s table laid for four under dust, one plate gone, the loaf gone to stone, the hearth cold, nobody at it (Phase 31; MS 4157) (' + JSON.stringify(r.wick) + ')');

@@ -3,7 +3,8 @@
 // Holds:
 //   1. the map's per-cell ceiling (GameMap.ceilAt / setCeil; 0 = the map's own ceilZ) and that it makes a map relief;
 //   2. the Classic view draws each room's ceiling at its own height: in the Cloister's choir-room the ceiling at the
-//      top of the view is at the depth a 2.3 ceiling gives, and in the vestry at the depth a 1.2 ceiling gives;
+//      top of the view is at the depth a 2.3 ceiling gives, and in the vestry at the depth a 1.55 ceiling gives (1.2 until
+//      Phase 225: the Aegis can walk in, and stands 1.36, js/ceilings225.js);
 //   3. a wall reaches the ceiling of the room it is seen from, and a step down shows its face (no row of the view is
 //      left unfilled between the ceilings and the ground);
 //   4. the 3D view's mesh has ceilings at each room's height and the faces of the steps;
@@ -71,13 +72,13 @@ const check = (ok, text) => { if (ok) { passes++; console.log('PASS ' + text); }
       for (let yy = 2; yy < horizon - 4; yy++) { const o = yy * w + col; if (mbuf[o] === 7) { best = { y: yy, t: +dbuf[o].toFixed(3), want: +(h * (z - camZ) / (horizon - yy)).toFixed(3) }; break; } }
       return { best, unfilled };
     };
-    const choir = look(9.5, 8.5, -Math.PI / 2, 2.3), vestry = look(2.5, 13.5, -Math.PI / 2, 1.2), across = look(8.5, 12.5, Math.PI, 2.3);
+    const choir = look(9.5, 8.5, -Math.PI / 2, 2.3), vestry = look(2.5, 13.5, -Math.PI / 2, 1.55), across = look(8.5, 12.5, Math.PI, 2.3);
     return { m: { relief: !!G.map.relief, ceilH: !!G.map.ceilH, choir: G.map.ceilAt(9, 8), vestry: G.map.ceilAt(2, 12) }, choir, vestry, across };
   });
-  check(c.m.relief && c.m.ceilH && Math.abs(c.m.choir - 2.3) < 1e-6 && Math.abs(c.m.vestry - 1.2) < 1e-6, 'the Cloister: the choir-room under a 2.3 ceiling, the vestry under 1.2, drawn by the relief walk ' + JSON.stringify(c.m));
+  check(c.m.relief && c.m.ceilH && Math.abs(c.m.choir - 2.3) < 1e-6 && Math.abs(c.m.vestry - 1.55) < 1e-6, 'the Cloister: the choir-room under a 2.3 ceiling, the vestry under 1.55, drawn by the relief walk ' + JSON.stringify(c.m));
   const near = (b) => b && Math.abs(b.t - b.want) / b.want < 0.03;
   check(near(c.choir.best), 'the choir-room\'s ceiling is drawn at 2.3 (depth at the top of the view ' + JSON.stringify(c.choir.best) + ')');
-  check(near(c.vestry.best), 'the vestry\'s ceiling is drawn at 1.2 (' + JSON.stringify(c.vestry.best) + ')');
+  check(near(c.vestry.best), 'the vestry\'s ceiling is drawn at 1.55 (' + JSON.stringify(c.vestry.best) + ')');
   check(c.choir.unfilled === 0 && c.vestry.unfilled === 0 && c.across.unfilled === 0, 'no row above the horizon is left unfilled, looking along the choir-room, in the vestry, and across into the vestry from the choir-room (' + [c.choir.unfilled, c.vestry.unfilled, c.across.unfilled] + ')');
 
   // 5. the switch (the Cloister's sun-shaft motes drift with the frames since a place was first lit, so they are off here:
@@ -110,7 +111,7 @@ const check = (ok, text) => { if (ok) { passes++; console.log('PASS ' + text); }
     return window.__m137;
   });
   console.log('  3D mesh heights: ' + JSON.stringify(r).slice(0, 300));
-  if (r && !r.err) check((r['2.3'] || 0) > 100 && (r['1.2'] || 0) > 10, 'the 3D mesh: ceilings (and walls) at 2.3 over the choir-room and at 1.2 over the vestry, with the step between (' + (r['2.3'] || 0) + ' and ' + (r['1.2'] || 0) + ' vertices)');
+  if (r && !r.err) check((r['2.3'] || 0) > 100 && (r['1.55'] || 0) > 10, 'the 3D mesh: ceilings (and walls) at 2.3 over the choir-room and at 1.55 over the vestry, with the step between (' + (r['2.3'] || 0) + ' and ' + (r['1.55'] || 0) + ' vertices)');
   else check(false, 'the 3D mesh was built (' + JSON.stringify(r) + ')');
 
   // 6. the chandeliers
