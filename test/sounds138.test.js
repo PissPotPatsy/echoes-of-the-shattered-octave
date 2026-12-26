@@ -73,7 +73,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const stone8 = await rec(() => Audio_.sfx.golem({ sprite: 'warden', name: 'Chord-Warden' }), 0.5);
     out.steamHi = bright(steam.x); out.stoneHi = bright(stone8.x);
     { const ctx = Audio_.ctx, mk = ctx.createOscillator; let osc = 0; ctx.createOscillator = function () { osc++; return mk.apply(ctx, arguments); }; const say = {}; let own = 0; const ev = ['alert', 'turn', 'step', 'attack', 'hurt', 'death'];
-      for (const k of ev) { const a = await rec(() => { const o0 = osc; Audio_.sfx.enemy(ENEMIES.warden, k); own += osc - o0; }, 0.5); say[k] = +a.peak.toFixed(1); await new Promise((res) => setTimeout(res, k === 'death' ? 1300 : 500)); } out.stoneOsc = own; out.stone8 = say; osc = 0; Audio_.sfx.enemy(ENEMIES.aegis, 'hurt'); out.ironOsc = osc; ctx.createOscillator = mk; }
+      for (const k of ev) { const a = await rec(() => { const o0 = osc; (typeof VOICES !== 'undefined' && VOICES.rawEnemy ? VOICES.rawEnemy : Audio_.sfx.enemy)(ENEMIES.warden, k); own += osc - o0; }, 0.5); say[k] = +a.peak.toFixed(1); await new Promise((res) => setTimeout(res, k === 'death' ? 1300 : 500)); } out.stoneOsc = own; out.stone8 = say; osc = 0; Audio_.sfx.enemy(ENEMIES.aegis, 'hurt'); out.ironOsc = osc; ctx.createOscillator = mk; }
     return out;
   });
 

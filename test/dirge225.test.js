@@ -44,7 +44,7 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
         e.state = (o && o.state) || 'chase'; e.alertT = 99; e._tgSeen = true; e.hp = e.hpMax = (o && o.hp) || 1000; G.ents.push(e); __all.push(e); window.__e = __e || e; return e;
       };
       window.__d = (e) => Math.hypot((e || __e).x - Engine.cam.x, (e || __e).y - Engine.cam.y);
-      window.__k = (e) => { e = e || __e; const s = FIGHTS225.show(e); return e.stun > 0 ? 'stun' : !s ? '-' : s.mv || s.walk || s.stand; };
+      window.__k = (e) => { e = e || __e; const s = FIGHTS225.show(e); return e.stun > 0 ? 'stun' : !s ? '-' : __ALIKE[s.mv] || s.mv || s.walk || s.stand; }; window.__ALIKE = { line2: 'line', stepL: 'step', rise: 'ring', breaks: 'still' };   // (pictures of the same act: js/figs225b.js)
       // step until fn() is true (or `max` seconds); returns the seconds, or -1
       window.__until = (fn, max) => { for (let i = 0; i < (max || 8) * 60; i++) { if (fn()) return i / 60; update(1 / 60); } return -1; };
       window.__run = (s) => { for (let i = 0; i < Math.round(s * 60); i++) update(1 / 60); };
@@ -66,7 +66,7 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
             c.dir += clamp(da, -0.067, 0.067); let go = d > 1.15 && Math.abs(da) < 0.6 ? 'w' : null, hit = d < 1.6 && Math.abs(da) < 0.45;
             if (kind === 'careful') {
               if (e.s200 === 'wind') { go = 's'; hit = false; } if (k === 'gap' && e.m225.t > 0.35 && G.song.t <= 0 && G.attack.t <= 0) castSong('murmur');
-              if (k === 'drive' || (k === 'lift' && s.u > 0.72)) { hit = false; go = d > 0.76 ? 'w' : null; } if (k === 'ring') go = null;
+              if (k === 'drive' || (k === 'lift' && s.u > 0.6)) { hit = hit && d < 0.78; go = d >= 0.76 ? 'w' : null; } if (k === 'ring') go = null;
             }
             if (go) G.keys = { [go]: true }; if (hit && G.attack.t <= 0) attack('slash right');
           }
@@ -223,7 +223,15 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
         o.on = go(); const pos = SPATIAL.settings.positional; SPATIAL.settings.positional = false; o.flat = go().length; SPATIAL.settings.positional = pos; Audio_.toggleMute(); o.muted = go().length; const marks = () => { let n = 0; const x = Engine.ctx, f = x.strokeRect; x.strokeRect = function () { n++; return f.apply(this, arguments); }; try { drawHUD(); } finally { x.strokeRect = f; } return n; }; __stage(); __still(2.5); render(); o.none = marks(); __until(() => __k() === 'gap', 9); render(); o.marks = marks() - o.none; Audio_.toggleMute(); const rm = GFX.reduceMotion; GFX.reduceMotion = true; G.player.name = 'Held'; __named(); __run(1); o.rm = __written().filter((q) => q[2] < 130 && q[0] === 'Held').length; GFX.reduceMotion = rm; Audio_.sfx.song = s0; return o; });
       assert.ok(r.on.length >= 5 && r.on.every(([k]) => k === 'line') && r.on.every(([, hz]) => hz >= 90 && hz <= 240), JSON.stringify(r)); assert.ok(r.flat === r.on.length && r.muted === r.on.length && r.marks > 0 && r.rm >= 2, JSON.stringify(r));
     });
-//MORE
+    // ---- the shape of it, and what it costs
+    await step('somebody who only swings has lost no more health than he used to, and as much voice; somebody who does nothing is named, and not much worse', async () => {
+      const r = await Q(() => __table('dirge', 4)); console.log('  ' + JSON.stringify(r));
+      assert.ok(r.careless.down === 1 && r.careless.hp <= 4 && r.careless.voice >= 3, JSON.stringify(r)); assert.ok(r.careful.down === 1 && r.careful.hp <= 2, JSON.stringify(r)); assert.ok(r.idle.hp >= 8 && r.idle.hp <= 30 && r.idle.voice > 30, JSON.stringify(r));
+    });
+    await step('a step of it costs next to nothing, in the field and in its own hall', async () => {
+      const r = await Q(() => { const t = (n) => { const a = []; for (let i = 0; i < n; i++) { G.keys = i % 80 < 40 ? { a: true } : { d: true }; const s = performance.now(); update(1 / 60); a.push(performance.now() - s); } G.keys = {}; a.sort((x, y) => x - y); return +a[n >> 1].toFixed(3); }; const o = {}; __stage(); o.none = t(400); __stage(); for (const [f, s] of [[2, 0], [3, 2], [4, -2]]) __foe('dirge', f, s); o.three = t(400); __stage({ map: 'mausoleum', x: 19.5, y: 24.5, keep: true }); for (const e of G.ents) if (e.kind === 'enemy') { e.dead = e.hidden = e.type !== 'dirge'; } o.hall = t(400); return o; });
+      console.log('  ms a step:', JSON.stringify(r)); assert.ok(r.three - r.none < 0.5 && r.hall < 2, JSON.stringify(r));
+    });
 
     assert.equal(errors.length, 0, errors.slice(0, 3).join(' | ')); console.log('PASS no page errors');
   } catch (e) { failed++; console.log('FAIL ' + (e.stack || e)); } finally { await browser.close(); }
