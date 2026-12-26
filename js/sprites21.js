@@ -237,19 +237,21 @@ void main() {
 }`;
   const SHADE_FALLBACK = `
 uniform vec3 u_fog; uniform float u_light; uniform float u_outdoor;
-float s21Far = 0.0;
+float s21Far = 0.0, s21Air = 0.0;
 vec3 s21Shade(vec3 c, vec3 wpos, vec3 n, float emis, float f, vec3 pl) {
   // the raycaster's tint() outdoors (blend to the fog colour, then the daylight) and shade() indoors;
   // a texel that gives its own light is not dimmed by the hour (the raycaster's bloom made up for that)
+  if (s21Air > 0.5) pl *= 0.55;
   float day = emis > 0.5 ? max(u_light, f) : u_light;
   vec3 o = u_outdoor > 0.5 ? (c * f + u_fog * (1.0 - f)) * day + pl : c * f + pl;
   return min(o, vec3(1.0));
 }`;
   const SHADE_R3D = `
 uniform float u_zk;
+float s21Air = 0.0;   // (Phase 225) made of air: material 6.25, and a lamp goes half through it
 float s21Far = 0.0;   // (Phase 123) a farSee sprite: material 6.5, so the lighting keeps the raycaster's visibility floor for it
 vec3 s21Shade(vec3 c, vec3 wpos, vec3 n, float emis, float f, vec3 pl) {
-  R3DSurf s; s.albedo = c; s.pos = vec3(wpos.xy, wpos.z * u_zk); s.nrm = n; s.side = 1.0; s.mat = s21Far > 0.5 ? 6.5 : 6.0;
+  R3DSurf s; s.albedo = c; s.pos = vec3(wpos.xy, wpos.z * u_zk); s.nrm = n; s.side = 1.0; s.mat = s21Far > 0.5 ? 6.5 : s21Air > 0.5 ? 6.25 : 6.0;
   s.emissive = emis; s.fi = f; s.ladd = pl; s.kind = 1;
   return r3dShade(s);
 }`;
@@ -275,6 +277,7 @@ void main() {
   float f = emis > 0.5 ? max(v_k.x, v_l.w) : v_k.x;
   vec3 n = vec3(normalize(u_eye.xy - v_w.xy + vec2(1e-5)), 0.0);
   s21Far = (flags & 128) != 0 ? 1.0 : 0.0;
+  s21Air = raw ? 1.0 : 0.0;
   vec3 col = (flags & 4) != 0 ? c : s21Shade(c, v_w, n, emis, f, v_l.rgb);
   // air11's see-through kinds: a faint cool wash over the body and a brighter ribbon travelling up it
   if ((flags & 32) != 0) { bool onBand = (flags & 64) == 0 && abs(v_h - band) < 0.012; col = mix(col, vec3(150.0, 190.0, 235.0) / 255.0, onBand ? 0.34 : 0.1); }
