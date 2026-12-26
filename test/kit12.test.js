@@ -100,6 +100,7 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
       const run = (mode) => {
         for (const k of ['flask', 'jar', 'net']) KIT12.setSwitch(k, mode === 'on');
         Object.assign(G.player, JSON.parse(base)); __seed(4242); __stage(); G.player.hp = G.player.hpMax; G.noise = 2;
+        G.time = 100;   // (Phase 225) and on the same count of seconds: js/pathing.js trusts a way for 0.6 s of G.time, and the sum rounds otherwise as it grows
         G.tod = tod0;   // (Phase 183) every replay at the same hour: the clock ran on between replays, and once a replay crossed 18:00 its
         // ambient sound at four seconds took the rat branch (js/upgrades.js tickAmbient draws Math.random only after dusk), so the stream parted
         if (window.HUNTERS13 && HUNTERS13.resetState) HUNTERS13.resetState();   // Phase 13 scent trails remember where you walked; start each run clean
