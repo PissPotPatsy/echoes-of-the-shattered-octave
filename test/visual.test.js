@@ -149,7 +149,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       const hollow = animSpawnDeath(hydrate({ kind: 'enemy', type: 'drowned', x: 3, y: 3 }));
       check(hollow.dieStyle === 'sink', 'water Hollow sinks');
       animDying(hollow, 0.7);
-      check(hollow.deathStage > 0 && hollow.animAlpha < 1, 'sinking advances clipping and fade');
+      check(hollow.deathStage > 0 && (hollow.m203as === 'sunk' || hollow.animAlpha < 1), 'sinking advances clipping and fade (a moving figure goes under by its own picture, solid to the end: js/figs225a.js)');
       animDying(hollow, 2); check(hollow.dead && hollow.hidden && !hollow.corpse, 'sunken Hollow disappears');
       G.map = map;
       const dry = animSpawnDeath(hydrate({ kind: 'enemy', type: 'drowned', x: 23, y: 4 }));
@@ -763,7 +763,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       const reset = () => {
         delete G.flags[disguiseKey()]; G.coverSuspicion = 0; G.noise = 1; G.dragBody = null;
         patrol.hidden = false; patrol.dead = false; patrol.stun = 0; patrol.passive = false; patrol.state = 'idle'; delete patrol.investigation;
-        patrol.x = 9.5; patrol.y = 10.5; G.player.armor = { body: 'a_synodrobe' }; G.attack.t = G.song.t = 0;
+        patrol.x = 9.5; patrol.y = 10.5; patrol.facing = patrol.gaze = Math.PI; G.player.armor = { body: 'a_synodrobe' }; G.attack.t = G.song.t = 0;
         Object.assign(Engine.cam, { x: 5.5, y: 10.5, dir: 0 }); G.state = 'panel';
       };
       reset(); enemyUpdate(patrol, 0.1); check(patrol.state === 'idle' && disguiseProtects(patrol), 'covered player can pass distant patrol');

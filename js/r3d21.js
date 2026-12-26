@@ -574,10 +574,10 @@ vec4 r3dLandmarks(float az, float te) {
     }
     // level 0 in RGBA bytes: alpha 0 transparent (CPU alpha <= 100), 255 opaque, 128 opaque and emissive
     function level0(sp) {
-      const n = sp.w * sp.h * 4, out = new Uint8Array(n), d = sp.data, emit = sp.emit;
+      const n = sp.w * sp.h * 4, out = new Uint8Array(n), d = sp.data, emit = sp.emit, cut = sp.air ? 60 : 100;
       for (let i = 0, o = 0; i < d.length; i++, o += 4) {
         const px = d[i], a = px >>> 24;
-        if (a <= 100) continue;
+        if (a <= cut) continue;
         out[o] = px & 255; out[o + 1] = (px >>> 8) & 255; out[o + 2] = (px >>> 16) & 255; out[o + 3] = emit && emit[i] ? 128 : 255;
       }
       return out;
@@ -869,12 +869,15 @@ vec4 r3dLandmarks(float az, float te) {
       if (dirI === 0) { ua = 0; ub = 1; } else if (dirI === 1) { ua = 1; ub = 0; } else if (dirI === 3) { ua = 0; ub = 1; } else { ua = 1; ub = 0; }
       const side = (dirI >= 2) ? 0.8 : 1;
       const L = tex(name);
-      const a0 = B.vert(xa, ya, z0a, ua, vTopA - z0a, L, dec, MAT.wall, side, nx, ny, 0);
-      const b0 = B.vert(xb, yb, z0b, ub, vTopB - z0b, L, dec, MAT.wall, side, nx, ny, 0);
-      const b1 = B.vert(xb, yb, z1b, ub, vTopB - z1b, L, dec, MAT.wall, side, nx, ny, 0);
-      const a1 = B.vert(xa, ya, z1a, ua, vTopA - z1a, L, dec, MAT.wall, side, nx, ny, 0);
+      const a0 = B.vert(xa, ya, z0a, ua + uOff, vTopA - z0a, L, dec, MAT.wall, side, nx, ny, 0);
+      const b0 = B.vert(xb, yb, z0b, ub + uOff, vTopB - z0b, L, dec, MAT.wall, side, nx, ny, 0);
+      const b1 = B.vert(xb, yb, z1b, ub + uOff, vTopB - z1b, L, dec, MAT.wall, side, nx, ny, 0);
+      const a1 = B.vert(xa, ya, z1a, ua + uOff, vTopA - z1a, L, dec, MAT.wall, side, nx, ny, 0);
       B.quad(a0, b0, b1, a1); tris += 2;
     };
+    // (Phase 225) a wall under a roof that stands more than a storey is laid from the floor up, a storey at a time: what is painted on it
+    // (moss, a crack, a lamp's soot) is there once, on the lowest, and the stone above is moved along, so its courses do not stand in stacks
+    let uOff = 0; const storeys = !m.outdoor && !!m.ceil, SHIFT = [0, 0.5, 0.25, 0.75], STONE = /stone|marble|catacomb|mausoleum|rock|brick|cobble|flag|ashlar|slate|chalk|obsidian/;
     const EPS = 0.02;
     // a face piece between bottom (n) and top (s) lines along the edge, both linear in the edge parameter; clipped to
     // where s > n (+EPS), split at the crossing; v measured down from vTop (linear too)
@@ -900,10 +903,10 @@ vec4 r3dLandmarks(float az, float te) {
       const X0 = xa + (xb - xa) * t0, Y0 = ya + (yb - ya) * t0, X1 = xa + (xb - xa) * t1, Y1 = ya + (yb - ya) * t1;
       const U0 = ua + (ub - ua) * t0, U1 = ua + (ub - ua) * t1;
       const side = (dirI >= 2) ? 0.8 : 1, L = tex(name);
-      const a0 = B.vert(X0, Y0, z0a, U0, vTa - z0a, L, dec, MAT.wall, side, nx, ny, 0);
-      const b0 = B.vert(X1, Y1, z0b, U1, vTb - z0b, L, dec, MAT.wall, side, nx, ny, 0);
-      const b1 = B.vert(X1, Y1, z1b, U1, vTb - z1b, L, dec, MAT.wall, side, nx, ny, 0);
-      const a1 = B.vert(X0, Y0, z1a, U0, vTa - z1a, L, dec, MAT.wall, side, nx, ny, 0);
+      const a0 = B.vert(X0, Y0, z0a, U0 + uOff, vTa - z0a, L, dec, MAT.wall, side, nx, ny, 0);
+      const b0 = B.vert(X1, Y1, z0b, U1 + uOff, vTb - z0b, L, dec, MAT.wall, side, nx, ny, 0);
+      const b1 = B.vert(X1, Y1, z1b, U1 + uOff, vTb - z1b, L, dec, MAT.wall, side, nx, ny, 0);
+      const a1 = B.vert(X0, Y0, z1a, U0 + uOff, vTa - z1a, L, dec, MAT.wall, side, nx, ny, 0);
       B.quad(a0, b0, b1, a1); tris += 2;
     };
     // the fractional coordinates of an edge's two endpoints inside cell A (for its own height function)
@@ -928,7 +931,11 @@ vec4 r3dLandmarks(float az, float te) {
           if (!relief) { facePiece(cx, cy, k, na, nb, sa, sb, name, dec, sa, sb); continue; }
           // wall part above the block's own base, side part below it
           const ba = cellGround(m, cx, cy, ef[0], ef[1]), bb = cellGround(m, cx, cy, ef[2], ef[3]);
-          facePiece(cx, cy, k, Math.max(na, ba), Math.max(nb, bb), sa, sb, name, dec, sa, sb);
+          if (storeys && (sa - ba > 1.02 || sb - bb > 1.02)) {
+            const moved = STONE.test(name);
+            for (let s = 0; ba + s < sa - EPS || bb + s < sb - EPS; s++) { uOff = moved ? SHIFT[s & 3] : 0; facePiece(cx, cy, k, Math.max(na, ba + s), Math.max(nb, bb + s), Math.min(sa, ba + s + 1), Math.min(sb, bb + s + 1), name, s ? -1 : dec, ba + s + 1, bb + s + 1); }
+            uOff = 0;
+          } else facePiece(cx, cy, k, Math.max(na, ba), Math.max(nb, bb), sa, sb, name, dec, sa, sb);
           facePiece(cx, cy, k, na, nb, Math.min(ba, sa), Math.min(bb, sb), sideOf(cx, cy), -1, ba, bb);
         } else {
           // open ground (or a door cell): a rise toward the neighbour is a riser in this cell's side texture
@@ -1721,7 +1728,7 @@ void main() {
       const lr = (e.elite ? L[0] + 28 : L[0]) / 255, lg = (e.elite ? L[1] + 20 : L[1]) / 255, lb = L[2] / 255;
       const glowEnt = e.glow > 0.3 || e.animGlow > 0.3 || !!e.glassLamp || e.item === 'shard' || e.item === 'core';
       instTmp.sprite = sp; instTmp.x = e.x; instTmp.y = e.y; instTmp.z = bottom * ZK; instTmp.w = wGL; instTmp.h = hGame * ZK;
-      instTmp.cx = sp.cx == null ? 0.5 : sp.cx; instTmp.flip = !!dirl.flip; instTmp.skew = e.animSkew || 0; instTmp.alpha = alpha; instTmp.mode = 'upright';
+      instTmp.cx = sp.cx == null ? 0.5 : sp.cx; instTmp.flip = !!dirl.flip; instTmp.skew = e.animSkew || 0; instTmp.alpha = sp.air ? alpha * 0.6 : alpha; instTmp.mode = 'upright';   // (Phase 225: a figure made of air, thinned by the dither here; js/sprites21.js blends it)
       instTmp.fi = fi; instTmp.light = [lr, lg, lb]; instTmp.hurt = e.animHurt || 0; instTmp.flash = !!e.flash; instTmp.mat = glowEnt ? MAT.glow : MAT.sprite;
       instTmp.glowEnt = glowEnt; instTmp.ent = e;
       sub(instTmp);
@@ -1852,6 +1859,14 @@ void main() {
       return heightMap ? heightMap[i] : 0;
     };
     let found = -1;
+    // (Phase 225) rooms with ceilings of their own (Phase 137's walk, js/engine.js: ceilCol, csurf, clipT), which this port had not:
+    // it took every roof for one storey, and a head above that could not be pointed at
+    const CH = m.ceilH, ceilCol = !!(m.relief && !m.outdoor && m.ceil && Engine.textures[m.ceil] && CH), cAt = (ci) => { const v = CH ? CH[ci] : 0; return v > 0 ? v : ceilZ; }; let clipT = 0;
+    const csurf = (t0, t1, z, clip) => {
+      if (t0 < 0.03) t0 = 0.03; if (t1 <= t0 || z <= CZ + 1e-4) return;
+      let ys = Math.ceil(horizon + h * (CZ - z) / t0); if (ys < clipT) ys = clipT; let ye = Math.floor(horizon + h * (CZ - z) / t1); if (ye > clip - 1) ye = clip - 1; if (ye > horizon) ye = horizon; if (ye < ys) return;
+      if (found < 0 && ry >= ys && ry <= ye && horizon - ry > 0) found = h * (z - CZ) / (horizon - ry); if (ys <= clipT) clipT = ye + 1;
+    };
     // (Phase 190) the fine relief (map.fine, js/engine.js; js/deepwoods190.js bakes the Kestrel's crash into it): the CPU walk draws
     // its cells as many short pieces, and picking and the screen test follow what the CPU frame would hold. Kept in step with
     // engine.js (fzAt, fmarch, the seams, the blocks and the door under a fine top); test/r3d21.test.js's relief-depth check guards it.
@@ -1895,7 +1910,7 @@ void main() {
       if (t1 <= t0) return clip;
       const yA = horizon + h * (CZ - z0) / t0, yB = horizon + h * (CZ - z1) / t1;
       if (!(yB < yA)) return clip;
-      let ys = Math.ceil(yB); if (ys < 0) ys = 0;
+      let ys = Math.ceil(yB); if (ys < clipT) ys = clipT;
       let ye = yA < h ? Math.floor(yA) : h - 1; if (ye > clip - 1) ye = clip - 1;
       if (ye < ys) return clip;
       if (found < 0 && ry >= ys && ry <= ye) {
@@ -1908,10 +1923,11 @@ void main() {
     const riser = (t, zLo, zHi, clip) => {
       if (zHi - zLo < 0.02) return clip;
       const yT = horizon + h * (CZ - zHi) / t, yBt = horizon + h * (CZ - zLo) / t;
-      let ys = yT | 0; if (ys < 0) ys = 0;
+      let ys = yT | 0; if (ys < clipT) ys = clipT;
       let ye = yBt < h ? yBt | 0 : h - 1; if (ye > clip - 1) ye = clip - 1;
       if (ye < ys) return clip;
       if (found < 0 && ry >= ys && ry <= ye) found = t;
+      if (ceilCol && ys <= clipT) { clipT = ye + 1; return ye >= clip - 1 ? ys : clip; }
       return ys < clip ? ys : clip;
     };
     const camX = 2 * px / w - 1;
@@ -1926,7 +1942,8 @@ void main() {
     const maxIter = far ? Math.max(160, mw + mh + 2) : 160;
     for (let iter = 0; iter < maxIter && found < 0; iter++) {
       const tOut = sdx < sdy ? sdx : sdy;
-      let zOut;
+      let zOut; const pci = cy * mw + cx;
+      if (ceilCol) { csurf(tIn, tOut, cAt(pci), clip); if (found >= 0) break; }
       if (capFine >= 0) { clip = fmarch(rdx, rdy, tIn, tOut, cx, cy, capFine, clip, null); zOut = fzOut; }
       else if (capZ !== null) { zOut = capZ; if (capZ < CZ) clip = surf(tIn, capZ, tOut, capZ, clip); }
       else {
@@ -1939,8 +1956,8 @@ void main() {
           clip = surf(tIn, z0, tm, zm, clip); clip = surf(tm, zm, tOut, zOut, clip);
         } else { zOut = heightMap ? heightMap[ci] : 0; clip = surf(tIn, zOut, tOut, zOut, clip); }
       }
-      if (found >= 0 || clip <= 0) break;
-      if (tOut > 0.05 && (maxTop >= CZ ? horizon + h * (CZ - maxTop) / tOut : horizon) >= clip) break;
+      if (found >= 0 || clip <= clipT) break;
+      if (!ceilCol && tOut > 0.05 && (maxTop >= CZ ? horizon + h * (CZ - maxTop) / tOut : horizon) >= clip) break;
       if (sdx < sdy) { sdx += ddx; cx += stepX; side = 0; } else { sdy += ddy; cy += stepY; side = 1; }
       if (cx < 0 || cy < 0 || cx >= mw || cy >= mh) break;
       tIn = tOut;
@@ -1948,7 +1965,9 @@ void main() {
       const fk = fMask ? fMask[ci] : 0;
       const base = fk === 1 ? fzAt(ci, cx, cy, CX + tIn * rdx, CY + tIn * rdy) : (smooth && smooth[ci]) ? gAt(CX + tIn * rdx, CY + tIn * rdy, cx, cy) : (heightMap ? heightMap[ci] : 0);
       capZ = null; capFine = -1; fSeam = null;
+      const stepDown = () => { const cF = cAt(pci), cN = cAt(ci); if (cN < cF - 0.02) clip = riser(tIn, cN, cF, clip); };   // the face of a ceiling that steps down
       if (c && c.door) {
+        if (ceilCol) stepDown();
         const d = doors[ci]; const openAmt = d ? d.open : 0;
         if (openAmt < 0.98) {
           let tD, frac, hit = true;
@@ -1958,30 +1977,30 @@ void main() {
           else { tD = tIn + ddy * 0.5; const hx = CX + tD * rdx; if ((hx | 0) !== cx) hit = false; frac = hx - cx; }
           if (hit && frac >= openAmt) {
             clip = riser(tIn, zOut, base, clip);
-            clip = surf(tIn, base, tD, base, clip);
+            clip = surf(tIn, base, tD, base, clip); if (ceilCol) csurf(tIn, tD, cAt(ci), clip);
             clip = riser(tD, base, base + 1, clip);
-            if (wallTop0v > base + 1) clip = riser(tD, base + 1, wallTop0v, clip);
-            capZ = Math.max(base + 1, wallTop0v); tIn = tD;
+            const wTopF = ceilCol ? cAt(ci) : wallTop0v; if (wTopF > base + 1) clip = riser(tD, base + 1, wTopF, clip);
+            capZ = Math.max(base + 1, wTopF); tIn = tD;
             if (fk === 3) { const fz = fzAt(ci, cx, cy, CX + tD * rdx, CY + tD * rdy); if (fz > capZ + 0.02) clip = riser(tD, capZ, fz, clip); if (fz > capZ) capZ = fz; capFine = ci; }
             continue;
           }
         }
-        if (base > zOut) clip = riser(tIn, zOut, base, clip);
+        if (base > zOut) clip = riser(tIn, zOut, base, clip); if (ceilCol) stepDown();
         continue;
       }
       if (c) {
-        let top = c.top != null ? c.top : Math.max(base + 1, wallTop0v);
+        let top = c.top != null ? c.top : Math.max(base + 1, ceilCol ? cAt(pci) : wallTop0v);
         if (fk === 2) { const fz = fzAt(ci, cx, cy, CX + tIn * rdx, CY + tIn * rdy); if (fz > top) top = fz; capFine = ci; }
         clip = riser(tIn, zOut, top, clip);
         capZ = top;
         continue;
       }
       if (fk === 1 && base <= zOut + 0.02 && base >= zOut - 0.02) fSeam = zOut;
-      if (base > zOut + 0.02) clip = riser(tIn, zOut, base, clip);
+      if (base > zOut + 0.02) clip = riser(tIn, zOut, base, clip); if (ceilCol) stepDown();
     }
     if (found >= 0) return found;
     // never filled by the walk: haze below the horizon (1e9), sky or ceiling above it
-    if (ry <= horizon && m.ceil && Engine.textures[m.ceil]) { const p = horizon - ry; if (p > 0) return (ceilZ - CZ) * h / p; }
+    if (!ceilCol && ry <= horizon && m.ceil && Engine.textures[m.ceil]) { const p = horizon - ry; if (p > 0) return (ceilZ - CZ) * h / p; }
     return 1e9;
   }
   const SURF = (typeof Engine !== 'undefined' && Engine.SURF_BIAS) || 0.45;

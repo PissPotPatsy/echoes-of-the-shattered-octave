@@ -152,7 +152,7 @@ const QUARRY_ENTITIES = [
       const bf = G.maps.belfry;
       check(same(sig(bf).slice(0, 11), window.__golden.belfry), 'no belfry entity moved, left or changed index');
       check(bf.entities.length >= 11 && (bf.baseCount == null || bf.baseCount === 11), 'no belfry entity was added or removed (' + bf.entities.length + ')');
-      check(bf.ceilZ >= 3.0 && bf.ceilZ <= 3.4 && bf.relief !== false, 'the bell-tower is a tall room (ceilZ ' + bf.ceilZ + ')');
+      check(bf.ceilZ >= 3.0 && bf.ceilZ <= 3.7 && bf.relief !== false, 'the bell-tower is a tall room (ceilZ ' + bf.ceilZ + ')');   // (Phase 225: 3.6, over a Dirge on the gallery)
       go('belfry', 2.5, 5.5, 0);
       check(G.map.relief === true && G.map.maxTop >= bf.ceilZ, 'the tower is a relief map whose tallest point is its ceiling (' + G.map.maxTop + ')');
       check(G.player.feet === 0 && Math.abs(Engine.cam.x - 2.5) < 1e-6, 'you arrive on the floor');

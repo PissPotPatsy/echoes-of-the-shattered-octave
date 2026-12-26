@@ -199,16 +199,24 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
       // damage / speed table applied to a real swing
       __shield(false); __weapon('spear'); __seed(77);
       const dummy = __mk('proctor', 13.2, 11.5, 'passive'); dummy.hp = 99999; dummy.state = 'passive'; dummy.radius = 0.4;
+      // (Phase 225) read the instant it is thrown, so with the old timing: since Phase 200 a click only draws back, and the blow comes at the strike
+      const s200 = STRIKE200.S.on; STRIKE200.setOn(false);
       const hits = []; let dur = 0, fat = 0;
       for (let i = 0; i < 60; i++) { G.attack.t = 0; const h0 = dummy.hp, f0 = p.fat; p.fat = p.fatMax; __seed(100 + i); attack('thrust'); if (dummy.hp < h0) hits.push(h0 - dummy.hp); dur = G.attack.dur; fat = p.fatMax - p.fat; dummy.state = 'passive'; }
       const bonus = Math.floor(p.attrs.Strength / 25);
       o.spear = { min: Math.min(...hits) - bonus, max: Math.max(...hits) - bonus, n: hits.length, dur: +dur.toFixed(3), fat, restored: WEAPONS.spear.dmg.join('-') + '/' + WEAPONS.spear.reach + '/' + WEAPONS.spear.speed };
+      // and as it is played: the grip's numbers are still there when the drawn-back blow lands
+      STRIKE200.setOn(true); const late = []; let lateDur = 0;
+      for (let i = 0; i < 60; i++) { STRIKE200.reset(); G.attack.t = 0; p.fat = p.fatMax; dummy.x = 13.2; dummy.y = 11.5; dummy.state = 'passive'; const h0 = dummy.hp, n0 = STRIKE200.st.strikes; __seed(100 + i); attack('thrust'); for (let k = 0; k < 60 && STRIKE200.st.strikes === n0; k++) update(1 / 60); if (dummy.hp < h0) late.push(h0 - dummy.hp); lateDur = G.attack.dur; }
+      STRIKE200.reset(); STRIKE200.setOn(s200); G.attack.t = 0;
+      o.late = { min: Math.min(...late) - bonus, max: Math.max(...late) - bonus, n: late.length, dur: +lateDur.toFixed(3) };
       o.table = {}; for (const id of ['spear', 'maul', 'p12_greatmaul', 'p12_glassblade', 'p12_bellglaive']) { __weapon(id); const e = ARMS12.effective(id); const W = WEAPONS[id]; o.table[id] = { base: W.dmg.join('-') + ' r' + W.reach + ' s' + W.speed, eff: e.dmg.join('-') + ' r' + e.reach.toFixed(2) + ' s' + e.speed.toFixed(2) }; }
       __rm(dummy); __weapon('sword'); __shield(false);
       return o;
     });
     ok(th.shieldBefore && th.shieldAfterSpear && th.blockedAfterSpear && th.shieldInInv, 'taking up a two-hander stows the shield (still worn, blocked, as the base game does)');
     ok(th.spear.n >= 20 && th.spear.min >= 6 && th.spear.max <= 12 && th.spear.max >= 11, 'spear swings use the grip table: 5-11 becomes 6-12 (saw ' + th.spear.min + '-' + th.spear.max + ' over ' + th.spear.n + ' hits)');
+    ok(th.late.n >= 20 && th.late.min >= 6 && th.late.max <= 12 && th.late.max >= 11 && Math.abs(th.late.dur - 0.66) < 0.002, 'and so does a spear blow that lands at the strike, as it is played ' + JSON.stringify(th.late));
     ok(Math.abs(th.spear.dur - 0.66) < 0.002 && th.spear.fat === 2 && th.spear.restored === '5-11/2.1/0.6', 'spear swing time 0.6 -> 0.66 s, fatigue 2 per swing, catalogue restored afterwards');
     console.log('INFO two-hand table ' + JSON.stringify(th.table));
 

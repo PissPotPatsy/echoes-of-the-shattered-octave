@@ -40,7 +40,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     // the words, and the gear
     const words = G.ents.find((e) => e._p79h === 'words'); useDeco(words); out.words = G.flags.p79_words === 1 && /WE SANG THEM DOWN/.test(words.label);
     const melee = Object.keys(WEAPONS).filter((k) => !WEAPONS[k].ranged), st = WEAPONS.p79_staff, gl = ITEMS.a_p79_gloves;
-    out.staff = !!st && st.type === 'iron' && st.blunt === true && st.reach >= WEAPONS.longsword.reach && melee.filter((k) => k !== 'p79_staff' && WEAPONS[k].reach >= 1.6).every((k) => WEAPONS[k].noise > st.noise) && ITEMS.w_p79_staff.weapon === 'p79_staff' && !!Engine.images[st.img];
+    out.staff = !!st && st.type === 'iron' && st.blunt === true && st.reach >= WEAPONS.longsword.reach && melee.filter((k) => k !== 'p79_staff' && WEAPONS[k].type !== 'song' && WEAPONS[k].reach >= 1.6).every((k) => WEAPONS[k].noise > st.noise) && ITEMS.w_p79_staff.weapon === 'p79_staff' && !!Engine.images[st.img];   // (not the felt-tongued bell of Phase 201: felt makes no sound, and it is a thing for Songs)
     out.gloves = !!gl && gl.slot === 'hands' && gl.ar >= ITEMS.a_gauntlets.ar && gl.noise < 0;
     const has = (id) => (G.player.inv || []).some((s) => s && s.id === id) || (G.player.weapons || []).includes(String(id).replace(/^w_/, ''));
     for (const e of G.ents.filter((x) => x.item === 'w_p79_staff' || x.item === 'a_p79_gloves')) pickUp(e);

@@ -196,7 +196,7 @@ const VOICES = (() => {
     requiem:     { f0: 98,  fs: 0.9,  style: 'multi' },
     quiet:       { style: 'silent' },
     hushmoth:    { style: 'silent' },
-    p17n_hollow: { f0: 138, fs: 1.0, style: 'breathy' },   // Phase 17 LONGNIGHT: a Hollow walking toward a held voice
+    p17n_hollow: { style: 'silent' },                        // Phase 17 LONGNIGHT: a Hollow walking toward a held voice; silent since Phase 225 (Book Four, l.1190: "silent, and moved")
     p17n_hound:  { f0: 150, fs: 0.9, style: 'beast' },
     p17n_moth:   { style: 'silent' },
     tongueless:  { style: 'silent' },                      // no tongue, no sound
@@ -208,7 +208,7 @@ const VOICES = (() => {
     marine:      { f0: 118, fs: 0.93, style: 'brass' },
     bosun:       { f0: 98,  fs: 0.9,  style: 'brass' },
     dirge:       { f0: 132, fs: 1.0,  style: 'multi' },
-    warden:      { f0: 74,  fs: 0.8,  style: 'golem' },
+    warden:      { style: 'silent' },                      // (Phase 225, the owner, 25 Dec 2026) marble: it knocks and grinds (js/audio.js), and only its fork rings
     deacon:      { style: 'silent' },                      // (Phase 224) his mouth is bound, and he cut out his own tongue
     outrider:    { f0: 126, fs: 0.94, style: 'brass' },
     captain:     { f0: 110, fs: 0.92, style: 'brass' },

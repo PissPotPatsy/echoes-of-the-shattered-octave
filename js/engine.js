@@ -151,7 +151,7 @@ const Engine = (() => {
       if (onProgress) onProgress(n / keys.length);
     }
     await scriptsIn();
-    for (const [k, im, u32] of got) { sprites[k] = { w: im.width, h: im.height, data: u32, img: im }; const md = ASSETS.meta && ASSETS.meta[k]; if (md) { sprites[k].hs = md.hs || 1; sprites[k].cx = md.cx == null ? 0.5 : md.cx; sprites[k].dy = md.dy || 0; } }
+    for (const [k, im, u32] of got) { sprites[k] = { w: im.width, h: im.height, data: u32, img: im }; const md = ASSETS.meta && ASSETS.meta[k]; if (md) { sprites[k].hs = md.hs || 1; sprites[k].cx = md.cx == null ? 0.5 : md.cx; sprites[k].dy = md.dy || 0; if (md.air) sprites[k].air = true; } }
   }
 
   // ---- colour helpers -------------------------------------------------
@@ -303,6 +303,7 @@ const Engine = (() => {
     return any;
   }
   let ambientBase = 0;
+  const STONEWALL = /stone|marble|catacomb|mausoleum|rock|brick|cobble|flag|ashlar|slate|chalk|obsidian/, WALLSHIFT = [0, 32, 16, 48];
   function setMap(m) { scanRelief(m); map = m; cam.z = 0.88; ambientBase = ambient = m.ambient || 0; const fc = m.fogColor || [0, 0, 0]; baseR = fc[0]; baseG = fc[1]; baseB = fc[2]; baseFog = m.fogDist || 12; fogDist = baseFog; fogR = baseR; fogG = baseG; fogB = baseB; }
 
   // ---- sky -----------------------------------------------------------
@@ -880,6 +881,8 @@ const Engine = (() => {
         if (nL) { sampleLightV(CX + (t - 0.02) * rdx, CY + (t - 0.02) * rdy); cr = LR; cg = LG; cb = LB; }
         const dec = decals && ci != null && decals[ci] ? textures[decals[ci]] : null;
         const det = detail && t < detailDist ? 1 - t / detailDist : 0;
+        // (Phase 225) a tall wall under a roof: laid from the floor up, its marks once, the stone above moved along (as js/r3d21.js lays it)
+        const tall = !outdoor && !!ceilTex && ci != null && zHi - zSplit > 1.02, moved = tall && STONEWALL.test((map.cells[ci] || {}).tex || ''), tx0 = tx;
         const k = t / h;
         const fm = far ? farMix(t) : 0, avgHi = fm > 0 ? avgOf(texHi) : 0, avgLo = fm > 0 && texLo ? avgOf(texLo) : 0;   // FAR: distance-average
         let o = ys * w + x;
@@ -887,9 +890,10 @@ const Engine = (() => {
           const z = CZ - (y + 0.5 - horizon) * k;
           const hi = z >= zSplit - 1e-4;
           const tex = hi ? texHi : texLo;
-          const ty = (((hi ? zHi : zSplit) - z) * TEX | 0) & 63;
+          const up = tall && hi ? Math.floor(z - zSplit + 1e-4) : 0; if (moved) tx = (tx0 + WALLSHIFT[up & 3]) & 63;
+          const ty = (((hi ? (tall ? zSplit + up + 1 : zHi) : zSplit) - z) * TEX | 0) & 63;
           let px = tex[ty * TEX + tx];
-          if (hi && dec) { const d = dec[ty * TEX + tx]; if ((d >>> 24) > 100) px = d; }
+          if (hi && dec && !up) { const d = dec[ty * TEX + tx]; if ((d >>> 24) > 100) px = d; }
           if (fm > 0) px = fm >= 1 ? (hi ? avgHi : avgLo) : mixPx(px, hi ? avgHi : avgLo, fm);
           if (det) px = detailPx(px, ty, tx, det);
           const df = ditherOn ? (BAYER[((y & 3) << 2) | (x & 3)] - 7.5) * 0.0045 : 0;
@@ -1117,12 +1121,13 @@ const Engine = (() => {
       const ecr = e.elite ? scr + 28 : scr, ecg = e.elite ? scg + 20 : scg, ecb = scb;
       const emit = sp.emit || null, fiE = Math.max(fi, 0.95);
       const glowEnt = e.glow > 0.3 || e.animGlow > 0.3 || !!e.glassLamp || e.item === 'shard' || e.item === 'core', matS = glowEnt ? 8 : 6;
-      const plain = !skew && !flip && alpha >= 1 && !hurt && !emit;
+      const plain = !skew && !flip && alpha >= 1 && !hurt && !emit && !sp.air;
       if (farSpr && plain) {
         let L = 0; while (L < 3 && (tw >> (L + 1)) >= sprW && (th >> (L + 1)) >= sprH) L++;
         if (L) { const m = spriteMip(sp, L); tw = m.w; th = m.h; sdat = m.data; }
       }
-      const aT = alpha * 16;
+      const soft = alpha < 1 && !!e.animSoft;   // (Phase 225) the see-through kinds (js/air11.js) are laid over what is behind them; only a thing fading away is stippled
+      const aT = soft ? 16 : alpha * 16;
       for (let x = xs; x <= xe; x++) {
         // a wall in front hides only the pixels below its top edge, so a body
         // behind a low wall still shows its head and shoulders
@@ -1147,11 +1152,21 @@ const Engine = (() => {
           if (flip) tx = tw - 1 - tx;
           const ty = (((y - dsY) * th) / sprH) | 0;
           let px = sdat[ty * tw + tx];
+          if (sp.air) {   // (Phase 225) a figure made of air (the Wearer): laid over what is behind it by its own painted alpha. Where it is thin the pixel keeps the depth and the matter of what is seen through it
+            const a = px >>> 24; if (a > 4 && (!relief || dbuf[o] > trY)) {
+              if (hurt) { const r = px & 255, g = (px >>> 8) & 255, b = (px >>> 16) & 255, k = hurt * 0.45; px = ((px & 0xff000000) | ((b * (1 - k)) << 16) | ((g * (1 - k)) << 8) | (r + (255 - r) * k)) >>> 0; }
+              const q = e.flash ? rgb(255, 230, 200) : (outdoor ? tint(px, fi, fogR, fogG, fogB, ecr * 0.55, ecg * 0.55, ecb * 0.55) : shade(px, fi, ecr * 0.55, ecg * 0.55, ecb * 0.55)), u = fb[o], k = a / 255;
+              fb[o] = rgb((u & 255) + ((q & 255) - (u & 255)) * k | 0, ((u >>> 8) & 255) + (((q >>> 8) & 255) - ((u >>> 8) & 255)) * k | 0, ((u >>> 16) & 255) + (((q >>> 16) & 255) - ((u >>> 16) & 255)) * k | 0);
+              if (a > 140) { dbuf[o] = trY; mbuf[o] = matS; }
+            }
+            o += w; continue;
+          }
           if ((px >>> 24) > 100 && (!relief || dbuf[o] > trY)) {
             const lit = emit && emit[ty * tw + tx], fiP = lit ? fiE : fi;
             dbuf[o] = trY; mbuf[o] = lit ? 8 : matS;
             if (hurt) { const r = px & 255, g = (px >>> 8) & 255, b = (px >>> 16) & 255, k = hurt * 0.45; px = ((px & 0xff000000) | ((b * (1 - k)) << 16) | ((g * (1 - k)) << 8) | (r + (255 - r) * k)) >>> 0; }
-            fb[o] = e.flash ? rgb(255, 230, 200) : (outdoor ? tint(px, fiP, fogR, fogG, fogB, ecr, ecg, ecb) : shade(px, fiP, ecr, ecg, ecb));
+            const u = fb[o], q = fb[o] = e.flash ? rgb(255, 230, 200) : (outdoor ? tint(px, fiP, fogR, fogG, fogB, ecr, ecg, ecb) : shade(px, fiP, ecr, ecg, ecb));
+            if (soft) fb[o] = rgb((u & 255) + ((q & 255) - (u & 255)) * alpha | 0, ((u >>> 8) & 255) + (((q >>> 8) & 255) - ((u >>> 8) & 255)) * alpha | 0, ((u >>> 16) & 255) + (((q >>> 16) & 255) - ((u >>> 16) & 255)) * alpha | 0);
           }
           o += w;
         }

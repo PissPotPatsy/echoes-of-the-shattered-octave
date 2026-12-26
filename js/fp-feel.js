@@ -248,7 +248,7 @@ const FEEL = (() => {
       const _ch = codaHitFx;
       codaHitFx = function () {
         const before = G.hurtT || 0, r = _ch.apply(this, arguments);
-        try { if ((G.hurtT || 0) >= 0.44 && before < 0.44) deafen(1.9, true); } catch (e) { /* cue only */ }
+        try { if ((G.hurtT || 0) >= 0.44 && before < 0.44) deafen(1.9, false); } catch (e) { /* cue only */ }   // (Phase 225: the line it comes with says that your ears ring)
         return r;
       };
     }

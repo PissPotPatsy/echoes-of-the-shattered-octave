@@ -237,19 +237,21 @@ void main() {
 }`;
   const SHADE_FALLBACK = `
 uniform vec3 u_fog; uniform float u_light; uniform float u_outdoor;
-float s21Far = 0.0;
+float s21Far = 0.0, s21Air = 0.0;
 vec3 s21Shade(vec3 c, vec3 wpos, vec3 n, float emis, float f, vec3 pl) {
   // the raycaster's tint() outdoors (blend to the fog colour, then the daylight) and shade() indoors;
   // a texel that gives its own light is not dimmed by the hour (the raycaster's bloom made up for that)
+  if (s21Air > 0.5) pl *= 0.55;
   float day = emis > 0.5 ? max(u_light, f) : u_light;
   vec3 o = u_outdoor > 0.5 ? (c * f + u_fog * (1.0 - f)) * day + pl : c * f + pl;
   return min(o, vec3(1.0));
 }`;
   const SHADE_R3D = `
 uniform float u_zk;
+float s21Air = 0.0;   // (Phase 225) made of air: material 6.25, and a lamp goes half through it
 float s21Far = 0.0;   // (Phase 123) a farSee sprite: material 6.5, so the lighting keeps the raycaster's visibility floor for it
 vec3 s21Shade(vec3 c, vec3 wpos, vec3 n, float emis, float f, vec3 pl) {
-  R3DSurf s; s.albedo = c; s.pos = vec3(wpos.xy, wpos.z * u_zk); s.nrm = n; s.side = 1.0; s.mat = s21Far > 0.5 ? 6.5 : 6.0;
+  R3DSurf s; s.albedo = c; s.pos = vec3(wpos.xy, wpos.z * u_zk); s.nrm = n; s.side = 1.0; s.mat = s21Far > 0.5 ? 6.5 : s21Air > 0.5 ? 6.25 : 6.0;
   s.emissive = emis; s.fi = f; s.ladd = pl; s.kind = 1;
   return r3dShade(s);
 }`;
@@ -275,11 +277,12 @@ void main() {
   float f = emis > 0.5 ? max(v_k.x, v_l.w) : v_k.x;
   vec3 n = vec3(normalize(u_eye.xy - v_w.xy + vec2(1e-5)), 0.0);
   s21Far = (flags & 128) != 0 ? 1.0 : 0.0;
+  s21Air = raw && (flags & 4) == 0 ? 1.0 : 0.0;
   vec3 col = (flags & 4) != 0 ? c : s21Shade(c, v_w, n, emis, f, v_l.rgb);
   // air11's see-through kinds: a faint cool wash over the body and a brighter ribbon travelling up it
   if ((flags & 32) != 0) { bool onBand = (flags & 64) == 0 && abs(v_h - band) < 0.012; col = mix(col, vec3(150.0, 190.0, 235.0) / 255.0, onBand ? 0.34 : 0.1); }
   if ((flags & 1) != 0) col = vec3(1.0, 230.0 / 255.0, 200.0 / 255.0);
-  if (trans) { oColor = vec4(col * al, al); oAux = vec4(0.0); return; }
+  if (trans) { oColor = vec4(col * al, al); oAux = vec4(0.0, max(emis, (flags & 8) != 0 ? 1.0 : 0.0) * al, 0.0, 0.0); return; }   // (what it lights itself still finds the bloom; the ground's own matter stays)
   oColor = vec4(col, 1.0);
   oAux = vec4(((emis > 0.5 || (flags & 8) != 0) ? 8.0 : 6.0) / 255.0, emis, 0.0, 1.0);
 }`;
@@ -545,8 +548,8 @@ void main() {
   // air11's see-through spectral kinds (the Quiet, Dirges, the Drowned, the Hollow mourners): their alpha comes through the
   // entity (air11 wraps Engine.render); the wash and ribbon its post hook painted are drawn here
   function spectral(e) {
-    if (!GFX.seeThrough || typeof AIR11 === 'undefined' || !AIR11.ghost || !AIR11.ghost.kinds || (e.kind !== 'enemy' && e.kind !== 'npc')) return false;
-    return !!AIR11.ghost.kinds[e.sprite];
+    if (!GFX.seeThrough || typeof AIR11 === 'undefined' || !AIR11.ghost || !AIR11.ghost.is) return false;
+    return AIR11.ghost.is(e);
   }
   function pushBillboard(en, x, y, z0, wW, wH, cx, skew, pull, f, hurt, alpha, flags, lr, lg, lb, glowFloor) {
     if ((nBB + 1) * BB_FLOATS > BB.length) growBB();
@@ -600,7 +603,8 @@ void main() {
       const z0 = floor - ((e.yOff || 0) - (e.animLift || 0)) - (sp.dy || 0) * unit * hs;
       if (offscreen(e.x, e.y, z0, z0 + wH, wW + Math.abs(e.animSkew || 0) * wH)) { st.culled++; continue; }
       // (Phase 107) close to the eye, the picture's sharp enlargement (js/sharp107.js): same size, four times the pixels
-      const en = entryFor(typeof SHARP107 !== 'undefined' ? SHARP107.pick(sp, d2) : sp); if (!en) continue;
+      const air = !!sp.air;   // (Phase 225) a figure made of air (the Wearer) keeps its own painted alpha, as the ghost does, and is blended over what is behind it
+      const en = entryFor(air ? sp : typeof SHARP107 !== 'undefined' ? SHARP107.pick(sp, d2) : sp, air); if (!en) continue;
       const d = Math.sqrt(d2);
       let f = lightF(d);
       if (e.glow) f = Math.max(f, e.glow);
@@ -620,7 +624,11 @@ void main() {
       let flags = (e.flash ? 1 : 0) | (glowEnt ? 8 : 0) | (e.farSee ? 128 : 0);   // 128: seen at any distance (js/mast123.js)
       if (spectral(e)) flags += 32 + (GFX.reduceMotion ? 64 : 0) + Math.min(0.999, (((animT * 0.32 + (e.x + e.y) * 0.37) % 1) + 1) % 1);
       const pull = Math.min(0.3, wW * 0.5);
-      pushBillboard(en, e.x, e.y, z0, wW, wH, anchor, (e.animSkew || 0) * aspectK, pull, f, e.animHurt || 0, alpha >= 1 ? 1 : alpha, flags, lr / 255, lg / 255, lb / 255, Math.max(f, 0.95));
+      if (air || (e.animSoft && alpha < 1)) {   // lit and fogged like anyone else, but in the blended pass: it writes no depth, and casts nothing in LIGHT's shadow maps (its faint shadow is the disc under it). (js/air11.js's see-through kinds too, at the alpha it gives them)
+        const u0 = flip ? en.u1 : en.u0, u1 = flip ? en.u0 : en.u1, inst = new Float32Array(BB_FLOATS);
+        inst.set([e.x, e.y, z0, wW, wH, Math.abs(anchor), (e.animSkew || 0) * aspectK, pull, u0, en.v0, u1, en.v1, f, e.animHurt || 0, alpha >= 1 ? 1 : alpha, air ? (flags & ~8) | 18 : flags + 2, lr / 255, lg / 255, lb / 255, Math.max(f, 0.95)]);
+        figures.push({ en, inst, d2, raw: true }); st.figures++;
+      } else pushBillboard(en, e.x, e.y, z0, wW, wH, anchor, (e.animSkew || 0) * aspectK, pull, f, e.animHurt || 0, alpha >= 1 ? 1 : alpha, flags, lr / 255, lg / 255, lb / 255, Math.max(f, 0.95));
       // the screen rect every overlay reads (logical 320x150), as the raycaster left it
       const lat0 = -(flip ? 1 - cx0 : cx0) * wW, lat1 = lat0 + wW;
       let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, okc = 0;
@@ -904,7 +912,7 @@ void main() {
       for (let k = 0; k < 2; k++) {
         const tau = life / 1.15 - k * 0.2; if (tau <= 0) continue;
         const fwd = 0.12 * scale + 0.25 * tau * (still ? 0 : 1);
-        const pz = groundAt(e.x, e.y) + head * scale * hs + 0.13 * tau * (still ? 0 : 1) + (e.yOff || 0);
+        const pz = groundAt(e.x, e.y) + head * scale * hs + 0.13 * tau * (still ? 0 : 1) - (e.yOff || 0);
         const r = (0.04 + 0.085 * tau) * 1.15;
         const a = (k ? 0.7 : 1) * 0.5 * cold * (1 - tau) * (1 - tau) * Math.min(1, tau * 7 + 0.3) * clamp(1 - d / (range + 1), 0.25, 1);
         if (a > 0.01) pushParticle(false, e.x + fx * fwd, e.y + fy * fwd, pz, 0.12, r, r, 3, 0, 226 / 255, 234 / 255, 246 / 255, a, 0, false);
@@ -1255,6 +1263,7 @@ void main() {
         const pr = bbProgram(); bindBB(pr, view);
         gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.bindVertexArray(B.bb.vao); gl.activeTexture(gl.TEXTURE0 + U_ATLAS);
+        if (figures.length > 1) figures.sort((a, b) => b.d2 - a.d2);   // the far one first
         for (const f of figures) {
           upload1(B.bb, f.inst, BB_FLOATS);
           gl.bindTexture(gl.TEXTURE_2D, f.en.pg.tex);

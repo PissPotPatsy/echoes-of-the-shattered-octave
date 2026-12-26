@@ -64,3 +64,28 @@ He was also asked whether the Flambeau's censer brought down and Sant's high str
 "use all skills and sub agents"; "use skills and subagents for each step from here on out"
 
 19. **From now on every step** is worked with skills and with subagents.
+
+## At 17:39
+
+"yes the wearers new painting may go in. yes change the two lines. yes the player can who are the hollows of the longest night? yes change the dirge so it ends on the plates name. who is the chord warden?"
+
+20. **The Wearer's new painting** goes in (Phase 225).
+21. **Mags** has been deaf since the day she was born, as Book One has it (l.1327). Her two lines are changed.
+22. **A Drowned Hollow can be saved** as well as killed.
+23. **The Dirge ends on the player's name**, and not on a last note.
+
+He asked who the Hollows of the Longest Night and the Chord-Warden are, and was told. With the answer he was told how both would be built unless he says otherwise: the Hollows of that night do no harm to his health, and the Chord-Warden's body knocks like stone while only its fork rings like metal.
+
+## At 17:52
+
+"yes make them harmless and make as many as you can be doing something different such as in life. I approve of the chord warden. npcs should all make noise while they walk on different surfaces just like the character as well as based off of the material they consist of it should sound heavier. like those giant golems they should have a loud footstep"
+
+24. **The Hollows of the Longest Night** are harmless, and as many of them as can be are each doing a different everyday thing.
+25. **The Chord-Warden** is approved as told to him: he moves only while you move; his body knocks like stone and only his fork rings like metal.
+26. **Everyone's footsteps are heard**, by the ground they walk on, and heavier by what they are made of. The great golems are loud (Phase 225).
+
+## At 21:00
+
+"when you are done there raise the ceilings in the underground areas I notice how the chord warden and dirge are floating through the ceiling"
+
+27. **The ceilings underground are raised** so that nobody who stands or walks there goes through them: the Chord-Warden and the Dirge first, and everyone else by the same measure (Phase 225).

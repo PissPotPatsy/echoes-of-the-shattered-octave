@@ -44,7 +44,7 @@
 //  CARD  { v:1, token:[A-Za-z0-9]{8,32}, name, cls, face:1-6, level, xp, attrs:{8 ATTRS}, weapons:[ids], weapon:int,
 //          armor:{slot:id}, pellets, bolts, glass }
 //  INPUT { t:'move', f:-1..1, s:-1..1, run:bool } | { t:'look', dir:rad } | { t:'turn', d:rad } | { t:'attack', label? }
-//        | { t:'block' } | { t:'song', id:'tending'|'fifth' } | { t:'weapon', i:int } | { t:'use' } | { t:'revive' }
+//        | { t:'block' } | { t:'song', id:'tending'|'fifth'|'murmur' } | { t:'weapon', i:int } | { t:'use' } | { t:'revive' }
 //        refused: 'choose', 'talk', 'flag', 'quest', 'interact', 'save' (the story and the world's choices are the host's)
 //  STORY { kind:'event'|'dialogue'|'close'|'death'|'ending', title, text, choices:[text], host }   plain text, never markup
 //  WB    { v:1, token, xp, kills, gold, items:[{id,n}], spent:{pellets,bolts} }
@@ -146,6 +146,7 @@ const PARTNER19 = (function () {
     gKill: T('You destroy {0}.'),
     gLevel: T('You reach level {0}.'),
     gTend: T('You sing the tending note, low. Something knits.'),
+    gMurmur: 'You murmur, low, inside the Narrow.',   // (js/game.js castSong's own words)
     gFifth: T('You sing the falling fifth. {0} of them stop for a breath.'),
     gQuiet: T('You open your mouth and nothing comes out. The air here cannot carry it.'),
     gVoice: T('Your voice is torn. There is nothing left in it.'),
@@ -526,18 +527,21 @@ const PARTNER19 = (function () {
     CTX.killer = 'guest';
     try { withRng(() => killEnemy(e, false)); } finally { CTX.killer = null; }
     G.player.kills = k0;
-    feed(fmt(TX.gKill, theName(e.def.name, false)), 'good');
+    if (e.def.own === 'drowned' && typeof DROWNED225 !== 'undefined' && DROWNED225) feed(DROWNED225.lastWords(e), 'good'); else if (e.def.own !== 'ln17_hollow') feed(fmt(TX.gKill, theName(e.def.name, false)), 'good');   // (Phase 225) nobody destroys a Hollow
   }
   function partnerSong(id) {
     const p = S.pp, s = SONGS[id];
     if (S.down || S.songT > 0 || S.atkT > 0) return { ok: false, reason: 'busy' };
-    if (!s || !p.songs.includes(id) || (id !== 'tending' && id !== 'fifth')) return { ok: false, reason: 'song' };
+    if (!s || !p.songs.includes(id) || (id !== 'tending' && id !== 'fifth' && id !== 'murmur')) return { ok: false, reason: 'song' };
     for (const e of G.ents) if (e.kind === 'enemy' && !e.dead && !e.hidden && e.def.quiet && dist2(e.x, e.y, S.x, S.y) < 16) { feed(TX.gQuiet, 'bad'); return { ok: false, reason: 'quiet' }; }
     if (typeof OFFICE221 !== 'undefined') {   // (Phase 221) inside a Hushwarden's ring, or struck out by Mallow
       if (OFFICE221.hushed(S.x, S.y)) { feed(TX.gQuiet, 'bad'); return { ok: false, reason: 'quiet' }; }
       if (OFFICE221.refuses(id, true)) { feed(OFFICE221.TX.gone, 'bad'); return { ok: false, reason: 'struck' }; }
     }
     if (typeof QUIET224 !== 'undefined' && QUIET224 && QUIET224.hushed(S.x, S.y, true)) { feed(TX.gQuiet, 'bad'); return { ok: false, reason: 'quiet' }; }   // (Phase 224) near the Deacon's bell while it is up, or under it
+    // (Phase 225) a Dirge hears what the partner sings to it, as it hears the host; and the partner may murmur, which is enough for it (js/dirge225.js)
+    const heard = () => { if (typeof DIRGE225 !== 'undefined' && DIRGE225) DIRGE225.sung(id, S.x, S.y, true); };
+    if (id === 'murmur') { addNoise(s.noise); S.songT = 0.7; feed(TX.gMurmur); try { Audio_.sfx.murmur(); } catch (e) { /* sound only */ } heard(); return { ok: true }; }
     if (p.voice < s.cost) { feed(TX.gVoice, 'bad'); return { ok: false, reason: 'voice' }; }
     p.voice -= s.cost; addNoise(s.noise); S.songT = 0.7; setAct(7, 0.7);
     if (id === 'tending') { p.hp = Math.min(p.hpMax, p.hp + 14); feed(TX.gTend, 'good'); try { Audio_.sfx.song(174, 1.4); } catch (e) { /* sound only */ } }
@@ -550,6 +554,7 @@ const PARTNER19 = (function () {
       }
       feed(fmt(TX.gFifth, n), n ? 'good' : 'warn'); try { Audio_.sfx.fifth(); } catch (e) { /* sound only */ }
     }
+    heard();
     return { ok: true };
   }
   function partnerCheckLevel() {

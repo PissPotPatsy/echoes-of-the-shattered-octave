@@ -43,7 +43,7 @@ const SHARP107 = (() => {
     if (had !== undefined && (had === null || had.src === sp.data)) return had;
     let out = null;
     try {
-      if (sp.paintfolk || sp.sharp107 || !(sp.data instanceof Uint32Array) || sp.data.length !== sp.w * sp.h || sp.w * sp.h > MAXPX || sp.w < 4 || sp.h < 4) out = null;
+      if (sp.paintfolk || sp.sharp107 || sp.air || !(sp.data instanceof Uint32Array) || sp.data.length !== sp.w * sp.h || sp.w * sp.h > MAXPX || sp.w < 4 || sp.h < 4) out = null;
       else if (typeof PAINTFOLK === 'undefined' || !PAINTFOLK.enlarge) out = null;
       else {
         const big = PAINTFOLK.enlarge(sp), K = big.w / sp.w;

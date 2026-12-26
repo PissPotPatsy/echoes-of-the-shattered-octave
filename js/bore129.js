@@ -140,6 +140,8 @@ const BORE129 = (() => {
     const bore = (m.entities || []).find((e) => e && e.use === 'bore');
     const want = sw() && paint();
     let changed = false;
+    // (Phase 225) the roof js/ceilings225.js put over it is taken off first and measured again after, or it would hide the chamber's own
+    const C = typeof window !== 'undefined' && window.CEIL225; if (C && (want ? m.ceilZ !== CEIL : m._p129 || m.ceilZ === CEIL)) C.undo(m);
     if (want) {
       if (m.ceilZ !== CEIL) {
         if (!m._p129) m._p129 = { ceilZ: m.ceilZ, c0: m.cells[0] };
@@ -154,6 +156,7 @@ const BORE129 = (() => {
       else if (m.ceilZ === CEIL) { delete m.ceilZ; if (m.cells[0] && m.cells[0].top === CEIL) { const c = Object.assign({}, m.cells[0]); delete c.top; m.cells[0] = c; } changed = true; }
       if (bore && bore.sprite === NAME) { bore.sprite = OLD.sprite; bore.scale = OLD.scale; bore.glow = OLD.glow; changed = true; }
     }
+    if (changed && C) { try { C.fit(m); } catch (e) { warnOnce('ceilings', e); } }
     if (changed) { try { if (hasG() && G.map === m && Engine.scanRelief) Engine.scanRelief(m); } catch (e) { warnOnce('scan', e); } }
   }
 

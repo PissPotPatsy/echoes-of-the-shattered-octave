@@ -44,7 +44,8 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
       // 1. structure (Phase 162's shaped ceilings are tested in test/rooms162.test.js)
       const tav = go('tavern', 12);
       o.tavCeil = tav.ceilAt(8, 6); o.tavDoor = tav.ceilAt(8, 11); o.tavFloor = tav.floor; o.tavBar = tav.get(3, 2) && tav.get(3, 2).top;
-      o.heights = Object.keys(L.ROOMS).filter((id) => L.ROOMS[id].ceil && !L.ROOMS[id].shape).every((id) => { const m = G.maps[id]; if (!m) return true; const sp = m.spawn; return Math.abs(m.ceilAt(sp.x | 0, sp.y | 0) - L.ROOMS[id].ceil) < 1e-6; });
+      // (Phase 225: a room is higher than its own only where somebody would go through it, js/ceilings225.js; those are named, with their height)
+      o.heights = {}; for (const id of Object.keys(L.ROOMS)) { const R = L.ROOMS[id], m = G.maps[id]; if (!R.ceil || R.shape || !m) continue; const z = m.ceilAt(m.spawn.x | 0, m.spawn.y | 0); if (Math.abs(z - R.ceil) > 1e-6) o.heights[id] = [R.ceil, +z.toFixed(2)]; }
       // 2. every room dressed: a mesh, its pieces, nothing on a wall
       o.rooms = {};
       // (Phase 180: the Valley's depot is built only when its extra starts; build it here so its room is dressed and tested too)
@@ -122,7 +123,7 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
     });
     console.log(JSON.stringify(r));
     check(Math.abs(r.tavCeil - 1.22) < 1e-6 && Math.abs(r.tavDoor - 1.06) < 1e-6 && r.tavFloor === 't_flag' && r.tavBar === 0.5, 'the Boar: low black beams at 1.22, the door a doorway, the flags, the bar cut down to a counter (MS 1369, 1510)');
-    check(r.heights, 'every room has its own ceiling height');
+    check(JSON.stringify(r.heights) === '{"lyra_house":[1.3,1.5]}', 'every room has its own ceiling height, but Lyra\'s, raised for the two Legionnaires\' halberds: ' + JSON.stringify(r.heights));
     const rooms = Object.entries(r.rooms);
     check(rooms.every(([k, v]) => v !== 'none' && v !== 'missing' && v.verts > (k === 'p97_gutted' ? 200 : 600)),   // (Phase 163: the gutted house has nothing in it but its black beams)
      'every room dressed: a mesh of its own (' + rooms.map(([k, v]) => k + ' ' + (v.verts || v)).join(', ') + ')');
@@ -142,7 +143,8 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
     check(r.sleepers, 'their beds have sleepers in them at night');
     check(r.goneOak === 0 && r.goneCombe === 0, 'the story in order: nobody in the Boar after the Greening, nor in Wethercombe once the Reach\'s time is over');
     check(r.crowdsOff === 0, 'the crowds\' switch takes them all');
-    check(r.offCeil == null && r.offBar == null && r.offFloor !== 't_flag' && r.offThings === 0 && !r.offDressed && r.backOn, 'switched off, the Boar is as built (ceiling, bar, floor, nothing added); on again, as lived in');
+    // (its people are 1.08 high: with this off, js/ceilings225.js alone keeps the roof off their heads, at 1.2)
+    check(r.offCeil && Object.values(r.offCeil).every((v) => v < 1.21) && r.offBar == null && r.offFloor !== 't_flag' && r.offThings === 0 && !r.offDressed && r.backOn, 'switched off, the Boar is as built (ceiling, bar, floor, nothing added); on again, as lived in');
     check(r.pics[1] < r.pics[0] * 0.85, 'a seated picture is a sitter\'s height (' + JSON.stringify(r.pics) + ')');
     check(r.readTalk === true, 'a reader talks like one');
     check(r.wick.plates === 3 && r.wick.cups === 4 && r.wick.loaf && r.wick.cold && r.wick.people === 0, 'Halder Wick\'s table laid for four under dust, one plate gone, the loaf gone to stone, the hearth cold, nobody at it (Phase 31; MS 4157) (' + JSON.stringify(r.wick) + ')');

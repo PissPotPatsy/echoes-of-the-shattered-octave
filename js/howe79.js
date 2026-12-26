@@ -115,13 +115,17 @@ const HOWE79 = (function () {
     m.enemy('dirge', 17.4, 14.6); m.enemy('dirge', 27.6, 15.4);
     m.enemy('hushmoth', 5.0, 12.0); m.enemy('hushmoth', 6.4, 11.2);
     m.enemy('mites', 38.5, 18.5); m.enemy('mites', 42.5, 13.5); m.enemy('mites', 39.5, 12.5);
-    m.enemy('quiet', 22.5, 3.0, { _p79h: 'keeper' });   // the Howe's keeper: a Quiet, but the oldest and the largest (see sync)
+    m.enemy('quiet', 22.5, 3.0, { _p79h: 'keeper', _tall: 1.45 });   // the Howe's keeper: a Quiet, but the oldest and the largest (see sync)
     // loot: the offering room, and the singers' shelf
     m.add({ kind: 'item', item: 'cache', tier: 2, x: 3.4, y: 16.5, sprite: 'chest', scale: 0.5, yOff: 0, solid: false, label: 'A strongbox' });
     m.deco('sign', 20.4, 1.6, { radius: 0.2, scale: 0.6, label: TX.shelf });
     m.add({ kind: 'item', item: 'w_p79_staff', x: 21.6, y: 1.6, sprite: 'gear', scale: 0.5, yOff: 0, solid: false, label: TX.staff });
     m.add({ kind: 'item', item: 'a_p79_gloves', x: 23.4, y: 1.6, sprite: 'gear', scale: 0.4, yOff: 0, solid: false, label: TX.gloves });
     m.add({ kind: 'item', item: 'cache', tier: 3, x: 25.4, y: 1.7, sprite: 'chest', scale: 0.5, yOff: 0, solid: false, label: 'A strongbox' });
+    // (Phase 225) the two Dirges in the choir lost their rings of faces in a ceiling one storey high, and they drift after a voice: the choir
+    // is raised, and the ways and rooms a Dirge can come to are just high enough for it [PROPOSED]. (js/ceilings225.js sees to the rest.)
+    for (const [x0, y0, x1, y1, z] of [[15, 10, 30, 19, 2.0], [20, 30, 25, 34, 1.6], [22, 20, 23, 29, 1.6], [9, 14, 14, 15, 1.6], [2, 10, 8, 19, 1.6], [31, 14, 36, 15, 1.6], [37, 9, 43, 20, 1.6]]) m.setCeil(x0, y0, x1, y1, z);
+    m.ceilEdgeTex = 't_stone';
     m.baseCount = m.entities.length;
     return m;
   }
@@ -133,7 +137,7 @@ const HOWE79 = (function () {
     for (const e of G.ents) { if (!e || !e._p79h) continue;
       if (e._p79h === 'grave') { const done = !!(set & (1 << e._i)); e.label = done ? TX.graveDone : TX.grave; e.use = done ? undefined : 'p79_grave'; }
       // the keeper is a Quiet in kind (iron bites it, it drops what a Quiet drops) with its own name and its own strength
-      else if (e._p79h === 'keeper' && e.def && e.def.name !== TX.keeper) { const fresh = e.hp === e.def.hp; e.def = Object.assign({}, e.def, { name: TX.keeper, dmg: [7, 13], xp: 160 }); e.hpMax = 110; if (fresh) e.hp = 110; e.scale = 1.45; e.name = TX.keeper; } }
+      else if (e._p79h === 'keeper' && e.def && e.def.name !== TX.keeper) { const fresh = e.hp === e.def.hp; e.def = Object.assign({}, e.def, { name: TX.keeper, dmg: [7, 13], xp: 160 }); e.hpMax = 110; if (fresh) e.hp = 110; e.scale = e._tall = 1.45; e.name = TX.keeper; } }
     // the first time you stand in its chamber
     if (!f.p79_rest_seen && typeof Engine !== 'undefined' && Engine.cam && Engine.cam.y < 5.8 && Engine.cam.x > 15.5 && Engine.cam.x < 30.5) { f.p79_rest_seen = 1; if (typeof msg === 'function') msg(TX.keeperSeen, 'bad', 9000); }
   }

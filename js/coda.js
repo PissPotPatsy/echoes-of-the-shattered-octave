@@ -92,19 +92,18 @@ function codaExtra(e, dt, dist, canSee) {
       msg(n ? 'The listening-horn swings round to face you, and a dial on its tripod jumps. Every grey coat on the cutter turns your way.' : 'The listening-horn swings to follow you, ticking.', 'bad', 3500);
     }
   }
-  if (d.dirge && dist < 3.2 && !G.dead) {
-    p.voice = Math.max(0, p.voice - dt * 2.4);
-    e.dirgeT = (e.dirgeT || 0) - dt;
-    if (e.dirgeT <= 0) { e.dirgeT = 9; msg('The Dirge sings a funeral office over you, and your voice runs out of you into the mourning.', 'warn', 3500); }
-  }
+  // (Phase 225) a Dirge's drain is a part of its song now, and only in its lines (js/dirge225.js)
 }
-function codaHitFx(e, d) {
-  if (d.toll && Math.random() < 0.4) {
+// (Phase 225) only the fork rings (the owner, 25 Dec 2026 17:39); the marble makes no note (his list, 17: "The ringing fork knocks you back
+// a stride, as now"). A Chord-Warden sends for it when its note reaches someone moving (sure: js/warden225.js); a foe made by a mod with
+// only its `toll`, four blows in ten
+function codaHitFx(e, d, sure) {
+  if (d.toll && (sure || Math.random() < 0.4)) {
     const c = Engine.cam, a = Math.atan2(c.y - e.y, c.x - e.x);
     for (const k of [1.2, 0.8, 0.4]) { const nx = c.x + Math.cos(a) * k, ny = c.y + Math.sin(a) * k; if (!solidAt(nx, ny) && !solidAt(nx + 0.2, ny) && !solidAt(nx, ny + 0.2)) { c.x = nx; c.y = ny; break; } }
     G.hurtT = 0.45; addNoise(1.5); Audio_.sfx.bell();
-    if (G.player.glassed) { G.glassLock = 3; msg('The Chord-Warden\'s marble mouth opens on a funeral bell. Your glass arm catches the note and locks rigid.', 'bad', 3500); }
-    else msg('The Chord-Warden\'s marble mouth opens on a funeral bell, and it knocks you back a stride.', 'bad', 3000);
+    if (G.player.glassed) { G.glassLock = 3; msg('The fork\'s note catches you moving, and knocks you back a stride. Your glass arm takes it up and locks rigid.', 'bad', 3500); }
+    else msg('The fork\'s note catches you moving, and knocks you back a stride. Your ears ring.', 'bad', 3000);
   }
 }
 // damage taken by a coda boss: nothing until the coda is sung
@@ -218,7 +217,9 @@ function spawnQuietsAtHold() {
 function codaTomb(e) {
   const f = G.flags, [who, hz] = TOMB_NOTES[e.tomb];
   if (f.tombs_rung) { Audio_.sfx.song(hz, 0.8); msg(`${who}'s tomb rings ${hz}, softly. The choir door stands open.`, '', 3000); return; }
-  if (G.ents.some(o => o.kind === 'enemy' && !o.dead && !o.hidden && o.state === 'chase' && dist2(o.x, o.y, Engine.cam.x, Engine.cam.y) < 36)) { msg('Not with a Warden at your back.', 'warn', 2500); return; }
+  // (Phase 225) a Chord-Warden that has stopped is a statue among the others: only its fork, up, coming down or ringing, keeps you from a tomb
+  const own = (o) => !!(o.def && o.def.own === 'warden') && typeof WARDEN225 !== 'undefined' && !!WARDEN225, at = G.ents.find(o => o.kind === 'enemy' && !o.dead && !o.hidden && o.state === 'chase' && dist2(o.x, o.y, Engine.cam.x, Engine.cam.y) < 36 && (!own(o) || WARDEN225.busy(o)));
+  if (at) { msg(own(at) ? 'Not with a Warden\'s fork over you.' : 'Not with that at your back.', 'warn', 2500); return; }
   const order = TOMB_NOTES.map((t, i) => i).sort((a, b) => TOMB_NOTES[b][1] - TOMB_NOTES[a][1]);
   f.tomb_seq = f.tomb_seq || [];
   Audio_.sfx.song(hz, 1.0);

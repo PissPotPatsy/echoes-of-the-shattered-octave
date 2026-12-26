@@ -137,7 +137,7 @@ const PAINTFOLK = (() => {
   // ---------------------------------------------------------------- 2. cut it into parts with depth
   function distSeg(px, py, s) { const dx = s[2] - s[0], dy = s[3] - s[1], l2 = dx * dx + dy * dy; let t = l2 ? ((px - s[0]) * dx + (py - s[1]) * dy) / l2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; const ex = px - s[0] - dx * t, ey = py - s[1] - dy * t; return Math.sqrt(ex * ex + ey * ey); }
   function build(id, sp, rig) {
-    const img = enlarge(sp), W0 = img.w, H = img.h, ghosts = rig.ghosts || [], overs = rig.over || [], W = W0 * (1 + ghosts.length + overs.length), N = W * H;
+    const img = rig.big ? rig.big(sp) : enlarge(sp), W0 = img.w, H = img.h, ghosts = rig.ghosts || [], overs = rig.over || [], W = W0 * (1 + ghosts.length + overs.length), N = W * H;
     // one wide sheet: the painting on the first page, each hidden part (a "ghost") on a page of its own to the right
     const data = new Uint32Array(N), al = new Uint8Array(N);
     for (let y = 0; y < H; y++) { data.set(img.data.subarray(y * W0, (y + 1) * W0), y * W); al.set(img.al.subarray(y * W0, (y + 1) * W0), y * W); }
@@ -229,13 +229,16 @@ const PAINTFOLK = (() => {
       let x0 = W, x1 = -1, y0 = H, y1 = -1; P.id = p; P.rowL = new Int16Array(H).fill(-1); P.rowR = new Int16Array(H).fill(-1);
       for (let y = 0; y < H; y++) for (let x = P.off; x < P.off + W0; x++) if (owner[y * W + x] === p) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (P.rowL[y] < 0) P.rowL[y] = x; P.rowR[y] = x; }
       P.box = [x0, x1, y0, y1]; P.empty = x1 < 0;
+      // (Phase 225) rig.bend: a part painted flat that curves toward the front or the back as it goes up (a long stooped back): how far forward each row lies. From the front it is the painting still
+      const bend = rig.bend && rig.bend[P.name]; if (bend) { P.bend = new Float32Array(H); P.reach = 0; for (let y = 0; y < H; y++) { P.bend[y] = bend((y + 0.5) / K) * K; P.reach = max(P.reach, abs(P.bend[y])); } }
     });
     let emit = null;
-    if (rig.emit) { emit = new Uint8Array(N); for (let i = 0; i < N; i++) if (al[i]) { const c = data[i]; if (rig.emit(R_(c), G_(c), B_(c))) emit[i] = 1; } }
+    if (rig.emit) { emit = new Uint8Array(N); for (let i = 0; i < N; i++) if (al[i]) { const c = data[i]; if (rig.emit(R_(c), G_(c), B_(c), i % W, (i / W) | 0)) emit[i] = 1; } }
     const v3 = (p) => [(p[0] - rig.cx) * K, 0, (sp.h - p[1]) * K], J0 = {};
     for (const k in rig.J) J0[k] = v3(rig.J[k]);
     const belt = rig.belt ? { at: v3(rig.belt.at), from: v3(rig.belt.from), depth: rig.belt.depth * K, turn: rig.belt.turn, tines: rig.belt.tines || null } : null;
-    return { id, rig, poseId: rig.pose || id, spH: sp.h, hs0: sp.hs || 1, dy0: sp.dy || 0, data, W, W0, H, owner, thick, parts: parts.filter((P) => !P.empty), J0, belt, emit, hairRow: (rig.hair || 0) * K };
+    const faces = rig.faces ? rig.faces.map(([b, ns, a, from]) => [b, ns, a && [(a[0] - rig.cx) * K, a[2] * K, (sp.h - a[1]) * K], from && v3(from)]) : null;
+    return { id, rig, poseId: rig.pose || id, spH: sp.h, hs0: sp.hs || 1, dy0: sp.dy || 0, data, W, W0, H, owner, thick, parts: parts.filter((P) => !P.empty), J0, belt, faces, emit, hairRow: (rig.hair || 0) * K };
   }
 
   // ---------------------------------------------------------------- 3. pose and draw
@@ -279,13 +282,17 @@ const PAINTFOLK = (() => {
       // (Phase 224) a rig may have more than one hand to an arm (rig.hands: [bone, side, number, upright, short]): the pose's `sign` says
       // which is shown, and only that one is drawn. `upright`: it keeps the chest's way up, whatever the forearm does (a hand that
       // signs), set that share of the forearm short of the painted hand, at the wrist
-      if (rig.hands) for (const [b, side, n, upright, short] of rig.hands) if (side === k && Math.round(P.sign || 0) === n) { if (upright) { const f = 1 - (short || 0), v = sub(hand, el); set(b, Rt, add(el, [v[0] * f, v[1] * f, v[2] * f]), J0['hand' + k]); } else set(b, Rf, el, J0['elbow' + k]); }
+      if (rig.hands) for (const [b, side, n, upright, short] of rig.hands) if (side === k && Math.round((P['sign' + k] == null ? P.sign : P['sign' + k]) || 0) === n) { if (upright) { const f = 1 - (short || 0), v = sub(hand, el); set(b, Rt, add(el, [v[0] * f, v[1] * f, v[2] * f]), J0['hand' + k]); } else set(b, Rf, el, J0['elbow' + k]); }
       const Rth = turn('hip' + k, 'knee' + k), Rs = turn('knee' + k, 'ankle' + k);
       const hip = at(root, Rp, 'root', 'hip' + k), knee = add(hip, mv(Rth, sub(J0['knee' + k], J0['hip' + k])));
       set('thigh' + k, Rth, hip, J0['hip' + k]); set('shin' + k, Rs, knee, J0['knee' + k]);
       const a0 = J0['ankle' + k], heel = add(knee, mv(Rs, sub([a0[0], 0, 0], J0['knee' + k]))), toe = add(knee, mv(Rs, sub([a0[0], 7 * K, 0], J0['knee' + k])));
       low.push(heel[2], toe[2]);
     }
+    // (Phase 225) a rig may have more than one face (rig.faces: [bone, numbers, at, from]): the pose's `face` says which is shown, and
+    // it goes with the head. With `at` [x, y, how far before him]: what comes out there (a breath), its painted point `from` set
+    // at that point of the head and standing plumb. A part with `o.eye` (smoke) is always seen from its painted side. (And `signR`, `signL`: a hand each, where the two differ.)
+    if (M.faces) for (const [b, ns, a, from] of M.faces) if (ns.includes(Math.round(P.face || 0))) { const h = T.head; T[b] = a ? { R: I3, c: add(h.c, mv(h.R, sub(a, h.j0))), j0: from } : Object.assign({}, h); }
     // (Phase 217) a thing hung at the belt (the Proctor's hand-press): on the hips, a little before the robe, until the
     // pose takes it in the left hand (P.press, 0 the belt, 1 the hand)
     if (M.belt) {
@@ -303,6 +310,8 @@ const PAINTFOLK = (() => {
     // a robed figure going down on its knees, the robe gathering on the ground where the picture is cut at the ground line
     const dz = -min(...low) - (P.sink || 0) * K;
     for (const k in T) T[k].c = [T[k].c[0], T[k].c[1], T[k].c[2] + dz];
+    // (Phase 225) a figure that is not built as a man is (the Dirge's cloth, faces and threads; a statue that comes down in pieces: js/figs225b.js) sets bones of its own here
+    if (rig.bones) rig.bones(T, P, { J: cur.J, wp: cur.wp, J0, K, add, sub, mv, mm, rz, rx, fromTo, nrm });
     return T;
   }
 
@@ -324,6 +333,7 @@ const PAINTFOLK = (() => {
     }
     return shade(data[iy * W + ix], 0.78);
   }
+  const grain = (x, y) => { let h = Math.imul(x >> 1, 73856093) ^ Math.imul((y + (x >> 1) * 5) >> 4, 19349663); h = Math.imul(h ^ (h >>> 13), 0x5bd1e995); return ((h ^ (h >>> 15)) >>> 0) / 4294967296; };
   function render(id, anim, phase, yaw) {
     const M = model(id); if (!M) return null;
     const T = transforms(M, anim, phase), W = M.W, H = M.H, own = M.owner, thick = M.thick, data = M.data, cxk = M.rig.cx * K;
@@ -332,7 +342,8 @@ const PAINTFOLK = (() => {
     let bx0 = SW, bx1 = -1, by0 = SHH;
     for (const P of M.parts) {
       const t = T[P.bone]; if (!t) continue;
-      const R = t.R, cap = P.cap, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1] - (P.o.y || 0) * K, j0z = t.j0[2], c = t.c;   // (Phase 221) o.y: a part painted flat with the rest that lies so far before him (or, below nought, behind: the press on Mallow's back)
+      const fray = t.fray || 0;   // (Phase 225) a bone may come apart: that share of its cloth is gone, in threads, always the same ones
+      const R = P.o.eye ? rz(-yaw) : t.R, cap = P.cap + (P.reach || 0), bend = P.bend, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1] - (P.o.y || 0) * K, j0z = t.j0[2], c = t.c;   // (Phase 221) o.y: a part painted flat with the rest that lies so far before him (or, below nought, behind: the press on Mallow's back)
       // rest-space ray for picture pixel (u, v): origin = base + u * a + v * b, direction D (R transposed times the view)
       const Dx = R[0] * ed[0] + R[3] * ed[1], Dy = R[1] * ed[0] + R[4] * ed[1], Dz = R[2] * ed[0] + R[5] * ed[1];
       const ax = R[0] * erx + R[3] * ery, ay = R[1] * erx + R[4] * ery, az = R[2] * erx + R[5] * ery, bxx = R[6], bxy = R[7], bxz = R[8];
@@ -361,7 +372,8 @@ const PAINTFOLK = (() => {
           if (flat) { ix = Math.floor(ox + tt * Dx + cxk); if (ix < fL || ix > fR) continue; iy = fiy; i = fbase + ix; }
           else { ix = Math.floor(ox + tt * Dx + cxk); iy = Math.floor(H - (oz + tt * Dz)); if (ix < 0 || iy < 0 || ix >= W || iy >= H) continue; i = iy * W + ix; }
           if (own[i] !== pid) continue;
-          const y = oy + tt * Dy, th = thick[i]; if (y > th || y < -th) continue;
+          if (fray && grain(ix, iy) < fray) continue;
+          const y = oy + tt * Dy - (bend ? bend[iy] : 0), th = thick[i]; if (y > th || y < -th) continue;
           let col;
           if (side && P.rowL[iy] >= 0) {                        // seen edge-on: the painting's own cloth carried round the flank
             const L = P.rowL[iy], Rr = P.rowR[iy], half = (Rr - L) / 2, yn = min(1, abs(y) / cap), xt = min(Rr, max(L, Math.round(nearR ? Rr - 1 - yn * half * 0.8 : L + 1 + yn * half * 0.8)));

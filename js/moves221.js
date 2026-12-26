@@ -110,6 +110,7 @@ const MOVES221 = (() => {
   const ELBOW = [-0.45, 0.3, -0.84];
   function make(sh) {
     const J = sh.J, id = sh.key + '221', cx = sh.cx, ground = sh.h || 160;
+    const KEYS = sh.num ? NUM.concat(sh.num) : NUM;   // (Phase 225) numbers of its own, for a rig with bones of its own (rig.bones)
     const LR = [dist2(J.shR, J.elbowR), dist2(J.elbowR, J.handR)], LL = [dist2(J.shL, J.elbowL), dist2(J.elbowL, J.handL)];
     // his measures, in the skeleton's units (a painting pixel): the legs and body as painted, each arm the length it is painted
     const hipZ = sh.hipZ || Math.max(60, ground - J.root[1] - 6), legs = hipZ - 6.6, B = { hipZ, hipW: Math.abs(J.hipL[0] - J.hipR[0]) / 2, thigh: legs * 0.51, shin: legs * 0.5, foot: 9.5, torso: J.root[1] - J.neck[1], neck: 14, shW: Math.abs(J.shL[0] - J.shR[0]) / 2, upper: LR[0], fore: LR[1], s: 1, stride: sh.stride || 0.18 };
@@ -183,7 +184,7 @@ const MOVES221 = (() => {
       const walk = q.base === 'walk', P = animate(walk ? 'walk' : 'idle', walk ? ((q.bph % 1) + 1) % 1 : 0, opt);
       P.breath = 0; P.shrug = 0; P.blink = false;
       if (!walk) { P.sway = 0; P.headYaw = 0; } else { P.sway = (P.sway || 0) * 0.4; P.headYaw = 0; P.lean = 0.03 + (sh.stoop || 0); }
-      for (const key of NUM) if (key !== 'bph' && (q[key] || (key in q && !walk))) P[key] = q[key];
+      for (const key of KEYS) if (key !== 'bph' && (q[key] || (key in q && !walk))) P[key] = q[key];
       if (walk) { P.twC = (P.twC || 0) * 0.5 + (q.twC || 0); P.twP = (P.twP || 0) * 0.5; P.headPitch = q.headPitch || 0; for (const k of ['legL', 'legR']) if (P[k]) P[k] = Object.assign({}, P[k], { a: (P[k].a || 0) * (sh.step || 0.55), k: (P[k].k || 0) * (sh.step || 0.6) }); }
       for (const key of ['legL', 'legR']) if (q[key] && !walk) P[key] = Object.assign({ b: 0.07 }, q[key]);
       if (q.armL) P.armL = { to: q.armL.to, pole: q.armL.pole, len: LL };
@@ -192,7 +193,7 @@ const MOVES221 = (() => {
       return P;
     };
     try { if (typeof PAINTFOLK !== 'undefined' && PAINTFOLK.alias) PAINTFOLK.alias(id, sh.sprite, rig, () => F.fig && F.fig.on !== false, () => (sh.mirror ? mirrored(sh.sprite) : null)); } catch (e) { warnOnce('rig ' + sh.key, e); }
-    F.fig = E.register({ key: sh.key, sprite: sh.sprite, id, MOVES: F.MOVES, REST: F.REST, NUM, poseFn: F.poseFn, choose: (e, dt) => choose(F, e, dt), DIE: sh.die || 3.2, dieAt: sh.dieAt || [0.34, 0.6],
+    F.fig = E.register({ key: sh.key, sprite: sh.sprite, id, still: sh.still, MOVES: F.MOVES, REST: F.REST, NUM: KEYS, poseFn: F.poseFn, choose: (e, dt) => choose(F, e, dt), DIE: sh.die || 3.2, dieAt: sh.dieAt || [0.34, 0.6],
       sits: !!sh.sits, onDeath: sh.onDeath, LT: Object.assign({ empty: 'He carries nothing you can use.', take: 'Take', all: 'Take all', leave: 'Leave' }, sh.LT), keepLast: true, dropModel: true, follows: (mv) => (sh.follows && sh.follows[mv]) || null });
     FIGS[sh.key] = F; return F;
   }
@@ -212,7 +213,7 @@ const MOVES221 = (() => {
     if ((e._hurt || 0) > (M.hurt0 || 0) + 0.05) { const c = Engine.cam, rel = Math.atan2(c.y - e.y, c.x - e.x) - (Number.isFinite(e.facing) ? e.facing : 0), s = Math.sin(rel); M.flinch = Math.abs(s) < 0.45 ? 'flinchBack' : s > 0 ? 'flinchR' : 'flinchL'; M.flinchT = 0.32; }
     M.hurt0 = e._hurt || 0; if (M.flinchT > 0) M.flinchT -= dt;
     if (F.sheet.faces && Number.isFinite(e.m222f) && !e.dead) e.facing = e.m222f;   // (Phase 222) a machine is seen the way it has turned (js/machines222.js), not toward whoever it is after
-    const O = (typeof OFFICE221 !== 'undefined' && OFFICE221 ? OFFICE221.show(e) : null) || (typeof MACHINES222 !== 'undefined' && MACHINES222 ? MACHINES222.show(e) : null) || (typeof CHURCH223 !== 'undefined' && CHURCH223 ? CHURCH223.show(e) : null) || (typeof QUIET224 !== 'undefined' && QUIET224 ? QUIET224.show(e) : null) || plain(F, e, M);   // { mv, u }: the act he is in, and how far through it
+    const O = (typeof OFFICE221 !== 'undefined' && OFFICE221 ? OFFICE221.show(e) : null) || (typeof MACHINES222 !== 'undefined' && MACHINES222 ? MACHINES222.show(e) : null) || (typeof CHURCH223 !== 'undefined' && CHURCH223 ? CHURCH223.show(e) : null) || (typeof QUIET224 !== 'undefined' && QUIET224 ? QUIET224.show(e) : null) || (typeof FIGHTS225 !== 'undefined' ? FIGHTS225.show(e) : null) || plain(F, e, M);   // { mv, u }: the act he is in, and how far through it
     let mv, prog = null, base = null;
     if (O && MV[O.mv]) { mv = O.mv; prog = MV[mv].loop ? null : clamp(O.u, 0, 1); }
     else if (e.stun > 0) mv = 'stagger';

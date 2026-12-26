@@ -103,7 +103,7 @@ const DIRECTIONS = (() => {
         out[y * nw + ox] = ((am << 24) | ((b > 255 ? 255 : b) << 16) | ((g > 255 ? 255 : g) << 8) | (r > 255 ? 255 : r)) >>> 0;
       }
     }
-    return { w: nw, h, data: out, hs: src.hs, cx: src.cx, dy: src.dy };
+    return { w: nw, h, data: out, hs: src.hs, cx: src.cx, dy: src.dy, air: src.air };
   }
 
   function evict(need) {

@@ -480,6 +480,7 @@ vec3 r3dShade(R3DSurf s) {
     }
     vec3 pts = l21Points(lp + n * 0.02, n, s.kind == 0 ? 0.15 : 0.6) * uL21P.x;
     if (spr) pts = max(pts, s.ladd);
+    if (spr && abs(s.mat - 6.25) < 0.1) pts *= 0.55;   // (Phase 225) made of air (the Wearer): a lamp goes half through it
     vec3 light = amb + direct + pts;
     // (Phase 123) the mast and the ship (farSee, material 6.5) stand in open air above everything: lit by the day from
     // whatever side you see them, never backlit or sunk to black
@@ -504,6 +505,7 @@ vec3 r3dShade(R3DSurf s) {
     if (s.kind != 1) { f = uLit.y + (1.0 - uLit.y) * f; f *= s.side; f *= uLit.z; f *= l21AO(lp, n); }
     vec3 pts = l21Points(lp + n * 0.02, n, s.kind == 0 ? 0.2 : 0.6) * uL21P.x;
     if (spr) pts = max(pts, s.ladd);
+    if (spr && abs(s.mat - 6.25) < 0.1) pts *= 0.55;
     c = s.albedo * (f * (bright ? 1.04 : 0.86) + pts * 1.15) + pts * 0.06;
     if (uL21P.z > 1.5 && s.emissive < 0.5) c *= l21Dark(lp);
     fogK = 0.0;

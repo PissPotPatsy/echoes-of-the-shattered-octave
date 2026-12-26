@@ -54,9 +54,12 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       const out = {};
       T.reset(); G.flags.aegis_awake = true; aegisCalm('sable');
       out.sable = T.heard(/^Sable sings it: "Hold us in the little light — hold us in the little light until the morning comes—"/) && T.heard(/flat and cracked and far too low, in the wrong key/);
-      out.kept = T.heard(/The Aegis stops\. It kneels\./) && G.flags.aegis_calmed === true;
+      out.kept = T.heard(/The Aegis stops\. The plates of its chest close, one at a time\. It kneels, and out of the shut chest, very quietly, comes the alto line\./) && G.flags.aegis_calmed === true;
       out.order = T.idx('Sable sings it') >= 0 && T.idx('Sable sings it') < T.idx('The Aegis stops');
       out.vo = window.__vo.includes('sable.hymn9.sung');
+      // (Phase 225) sung before Sable has said where to look (3.2 s after it stands up): then she does not say it
+      const _st = window.setTimeout, late = []; window.setTimeout = (f, ms) => { if (ms === 3200) { late.push(f); return 0; } return _st(f, ms); };
+      try { T.reset(); G.flags.sable_joined = true; aegisWake(); late.splice(0).forEach((f) => f()); out.says = T.heard(/"The board\. Look at the board\."/); T.reset(); G.flags.sable_joined = true; aegisWake(); aegisCalm('sable'); out.n = late.length; late.splice(0).forEach((f) => f()); out.quiet = !T.heard(/Look at the board/); } finally { window.setTimeout = _st; }
       T.reset(); G.flags.aegis_awake = true; aegisCalm('you');
       out.you = T.heard(/^You sing it off the board: "Hold us in the little light — hold us in the little light until the morning comes—"/) && !window.__vo.includes('sable.hymn9.sung');
       out.lure = /Hold us in the little light/.test(String(porchVoice)) && /until the morning comes/.test(String(porchVoice));
@@ -64,6 +67,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     });
     check(r.sable && r.kept && r.order, 'a. Hymn 9: Sable sings the book\'s words, flat and cracked and far too low, and the Aegis still kneels');
     check(r.vo, 'a. Sable\'s Hymn 9 is voiced');
+    check(r.says && r.n >= 1 && r.quiet, 'a. "Look at the board" is said while it is up, and not after the hymn has been sung');
     check(r.you, 'a. sung yourself off the board, the same words, and not in Sable\'s voice');
     check(r.lure, 'a. the Wearer\'s lure at the Cloister porch already sings the words (js/grove.js porchVoice)');
 

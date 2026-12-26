@@ -325,14 +325,35 @@ const BOT = () => {
       W.fresh({}); let R = L.R; W.step(2); G.player.hp = 99; G.player.hpMax = 99; for (const l of R.lamps) { l.oil = 100; }
       W.to(17, 9, 0); for (const k of R.keepers) { k.state = 'kept'; }       // nobody for the Hollow to go to but you
       let e = L.spawnFoe('h', 'W', 0); e.x = 18.3; e.y = 9; e._ln.cool = 0; e.def.reach = 0.95;
-      let wound = false, hit = 0;
-      for (let i = 0; i < 80; i++) { G.state = 'play'; update(0.05); if (e._ln.st === 'wind' && !wound) { wound = true; W.to(Engine.cam.x - 3.5, Engine.cam.y); } hit = 99 - G.player.hp; }
+      let wound = false, hit = 0; const v0 = G.player.voice = G.player.voiceMax;
+      for (let i = 0; i < 80; i++) { G.state = 'play'; update(0.05); if (e._ln.st === 'wind' && !wound) { wound = true; W.to(Engine.cam.x - 3.5, Engine.cam.y); } if (wound && i < 40) hit = Math.max(hit, v0 - G.player.voice); }
       o.windup = wound; o.walkedOut = hit === 0;
       // and it does land if you stand there (the wind-up is not a decoration)
       W.fresh({}); R = L.R; W.step(2); G.player.hp = 99; G.player.hpMax = 99; for (const k of R.keepers) k.state = 'kept'; for (const l of R.lamps) { L.lampSet(l, false); }
       W.to(17, 9, 0); e = L.spawnFoe('h', 'W', 0); e.x = 18.2; e.y = 9; e._ln.cool = 0;
       for (let i = 0; i < 80; i++) { G.state = 'play'; update(0.05); }
-      o.lands = 99 - G.player.hp > 0;
+      // (Phase 225: it takes three of your voice, as it did, and breaks the verse, and never touches your health)
+      o.lands = G.player.voiceMax - G.player.voice; o.health = G.player.hp === 99; o.leanShown = null;
+      W.fresh({}); R = L.R; W.step(2); G.player.hp = 99; G.player.hpMax = 99; for (const k of R.keepers) k.state = 'kept'; for (const l of R.lamps) L.lampSet(l, false); G.player.voice = G.player.voiceMax;
+      W.to(17, 19.6, 0); o.sang = L.startSing(); W.step(30); e = L.spawnFoe('h', 'W', 0); e.x = 18.1; e.y = 19.6; e._ln.cool = 0; const said = []; const _m = msg; msg = function (t) { said.push(String(t)); return _m.apply(this, arguments); };
+      for (let i = 0; i < 40 && R.sing; i++) { G.state = 'play'; update(0.05); const s = FIGHTS225.show(e); if (s && /^lean/.test(s.mv)) o.leanShown = s.u; } msg = _m; o.verse = !R.sing && said.includes(L.OWN.lean) && !said.some((t) => /strikes you/.test(t)); o.health2 = G.player.hp === 99;
+      // a hand on the wrist (E) and it sits down; the same as a blow
+      W.fresh({}); R = L.R; W.step(2); for (const k of R.keepers) k.state = 'kept'; for (const l of R.lamps) L.lampSet(l, false); W.to(17, 9, 0); e = L.spawnFoe('h', 'W', 0); e.x = 18.0; e.y = 9; e._ln.cool = 9; const kl = G.player.kills, st = R.hollowStilled; o.prompt = L.prompt(); o.far = (() => { e.x = 19; const p = L.prompt(); e.x = 18; return p; })(); interact(); o.aside = e.dead && R.hollowStilled === st + 1 && G.player.kills === kl + 1 && L.prompt() === '';
+      // struck and not stilled, it is no fiercer for it: whatever the blow did to it, and whatever you wear (a soaked blow of nothing was one)
+      W.fresh({}); R = L.R; W.step(2); G.player.hp = 99; G.player.hpMax = 99; for (const k of R.keepers) k.state = 'kept'; for (const l of R.lamps) L.lampSet(l, false); W.to(17, 9, 0); e = L.spawnFoe('h', 'W', 1); e.x = 18.0; e.y = 9; e.hp = e.hpMax = 900; const worn0 = G.player.armor; G.give('a_chain'); G.player.armor = { body: 'a_chain' }; const rr = Math.random; Math.random = () => 0; attack('chop down'); W.step(12); Math.random = () => 0.99; o.cut = e.hp < 900; G.hurtT = 0; let flash = 0; for (let i = 0; i < 160; i++) { G.state = 'play'; update(0.05); if (G.hurtT > 0) flash++; } Math.random = rr; G.player.armor = worn0; o.after = [G.player.hp, flash, e.state]; e.dead = e.hidden = true;
+      // dawn, and the turn of an hour, leave nobody standing in the way in for a night that is over
+      W.fresh({}); R = L.R; W.step(2); R.queue = [{ at: 30, from: 'W', kinds: 'hh' }]; while (R.hourT < 24) W.step(1); const n0 = G.map.entities.filter((q) => q._ln && !q.dead).length; R.hourSung = true; R.hourMin = R.hourT + 0.1; W.step(6); o.orphans = [n0, G.map.entities.filter((q) => q._ln && q._ln.hold && !q.dead).length]; R.queue = [{ at: R.hourT + 5, from: 'E', kinds: 'hh' }]; W.step(4); const n1 = G.map.entities.filter((q) => q._ln && q._ln.hold && !q.dead).length; L.beginDawn(); o.dawnLeft = [n1, G.map.entities.filter((q) => q._ln && !q.dead).length]; try { closeModal(); } catch (er) { /* none */ } { const ev = document.querySelector('#event'); if (ev) ev.classList.remove('on'); } G.state = 'play';
+      W.fresh({}); R = L.R; W.step(2); for (const k of R.keepers) k.state = 'kept'; for (const l of R.lamps) L.lampSet(l, false); W.to(17, 9, 0);
+      const hd = L.spawnFoe('d', 'W', 0); hd.x = 18; hd.y = 9; o.hound = L.prompt(); hd.dead = hd.hidden = true;
+      // stopped (a keeper's side, the light) each does its own gesture, one of five, and it makes no sound
+      W.fresh({}); R = L.R; W.step(2); W.to(8, 26, 0); o.gest = []; for (let i = 0; i < 5; i++) { const q = L.spawnFoe('h', 'W', i); const k = R.keepers[i % 3].e; q.x = k.x + 0.9; q.y = k.y + (i > 2 ? 0.5 : 0); W.step(4); const s = FIGHTS225.show(q); o.gest.push(s && s.mv); q.dead = q.hidden = true; }
+      // the owner, 25 Dec 2026: as many as can be, doing something different. No two on the floor have the same gesture while there is another
+      const G9 = typeof FIGS225A !== 'undefined' && FIGS225A ? FIGS225A.gestures : 5, NG = Array.isArray(G9) ? G9.length : G9; W.fresh({}); R = L.R; W.step(2); const all = []; for (let i = 0; i < Math.min(NG, 10); i++) all.push(L.spawnFoe('h', 'WES'[i % 3], i)._ln); o.deal = [new Set(all.map((q) => q.n)).size, new Set(all.map((q) => q.ph.toFixed(3))).size, all.length]; const third = L.foes()[2]; third.dead = true; o.freed = L.spawnFoe('h', 'W', 0)._ln.n === third._ln.n; for (const f of L.foes()) f.dead = f.hidden = true;
+      // those of the first group stand in the way in from the warning on, at their gestures, and come when it is their time
+      W.fresh({}); R = L.R; W.step(2); R.queue = [{ at: 16, from: 'W', kinds: 'hh' }]; while (R.hourT < 10) W.step(1); const mouth = G.map.entities.filter((q) => q._ln && q._ln.hold && !q.dead); const at0 = mouth[1] && [mouth[1].x, mouth[1].y]; o.early = [mouth.length, L.foes().length, mouth.every((q) => /^gesture/.test((FIGHTS225.show(q) || {}).mv))]; while (R.hourT < 15.9) W.step(1); o.waits = mouth[1] && Math.hypot(mouth[1].x - at0[0], mouth[1].y - at0[1]) < 0.01; W.step(20); o.comes = [L.foes().length, L.foes()[1] === mouth[1], FIGHTS225.show(mouth[1]) === null].join();
+      // at the edge of a lamp's light it stops at its gesture a moment, and is no later for it
+      const edge = (off) => { W.fresh({}); R = L.R; W.step(2); for (const l of R.lamps) { l.oil = 100; l.lit = l.i === 2; } W.to(24, 9, 0); const q = L.spawnFoe('h', 'W', 0), l = R.lamps[2]; q.x = l.x - 4.4; q.y = 15; let st = 0, went = 0, t = 0; const h = L.HAND.edge; if (off) L.HAND.edge = 0; for (; t < 60 * 20; t++) { l.oil = 100; for (const z of R.keepers) z.hollowT = 0; update(1 / 60); G.state = 'play'; const s = FIGHTS225.show(q); if (s && L.litNear(q.x, q.y, L.B.LAMP.light)) st += 1 / 60; if (q._ln.st === 'at' || Math.hypot(q.x - l.x, q.y - l.y) > 3.3 && q.x > l.x) break; } L.HAND.edge = h; q.dead = q.hidden = true; return [t / 60, st]; }; o.edge = [edge(false), edge(true)];
+      const wk = L.spawnFoe('h', 'W', 1); W.step(2); o.walk = FIGHTS225.show(wk); o.voice = VOICES.resolveEnemy('p17n_hollow').style;
       // (b) lamp-light disarms: hollows and hounds beside a lit lamp never land a blow
       W.fresh({}); R = L.R; W.step(2); G.player.hp = 99; G.player.hpMax = 99; for (const k of R.keepers) k.state = 'kept';
       R.lamps.forEach((l) => { l.oil = 100; l.lit = true; });
@@ -357,7 +378,15 @@ const BOT = () => {
       return o;
     });
     check(dm.windup && dm.walkedOut, 'a blow can be walked out of: every attack has a wind-up and only lands if you are still in reach when it ends');
-    check(dm.lands, 'and the wind-up is real: standing still in the dark beside a Hollow is hurt');
+    check(dm.lands > 2.5 && dm.lands < 9 && dm.health, 'and the wind-up is real: stand still in the dark beside a Hollow and your note slips, three of your voice each time; your health is not touched (' + dm.lands.toFixed(1) + ')');
+    check(dm.sang && dm.verse && dm.health2 && dm.leanShown > 0, 'singing, it breaks the verse, and says so in words of its own (it leans; it does not strike)');
+    check(dm.cut && dm.after.join() === '99,0,passive', 'struck and not stilled, it does no harm either, armour or none: no health lost, no hurt shown (' + dm.after.join() + ')');
+    check(dm.orphans.join() === '2,0' && dm.dawnLeft.join() === '2,0', 'the turn of the hour, and dawn, leave nobody standing in the way in (' + dm.orphans.join() + ' ' + dm.dawnLeft.join() + ')');
+    check(dm.prompt === 'E: turn it aside' && dm.far === '' && dm.aside && dm.hound === '', 'E beside a Hollow turns it aside: it sits, as at a blow, for the same reward; not out of reach, and not a hound');
+    check(dm.deal[0] === dm.deal[2] && dm.deal[1] === dm.deal[2] && dm.deal[2] >= 5 && dm.freed, 'no two of them on the floor have the same gesture, or the same moment of it, while there is another (' + dm.deal[2] + '); one that is freed goes to the next');
+    check(dm.early.join() === '2,0,true' && dm.waits && dm.comes === '2,true,true', 'from the warning on, those to come stand in the way in at their gestures, and have not heard the note; then they come ' + JSON.stringify([dm.early, dm.waits, dm.comes]));
+    check(dm.edge[0][1] >= 1.4 && Math.abs(dm.edge[0][0] - dm.edge[1][0]) < 0.6, 'at the edge of the light one stops at its gesture before it comes on, and gets there no later (' + JSON.stringify(dm.edge.map((q) => q.map((v) => +v.toFixed(1)))) + ')');
+    check(dm.gest.every((k) => /^gesture\d+$/.test(k)) && dm.walk === null && dm.voice === 'silent', 'stopped, each does its own gesture, and none of them makes a sound (' + dm.gest.join() + ')');
     check(dm.lampSafe, 'inside a lit lamp\'s light nothing lands a blow (400 ticks with a Hollow and two hounds beside the lamp)');
     check(dm.nook && dm.nookFoes > 0, 'the Stone\'s nook is safe while a flank lamp burns (500 ticks, ' + dm.nookFoes + ' foes round it, no damage)');
     check(dm.noDeath, 'hp 0 is a fall, never a death: carried to the Stone, hp kept above 0, G.dead never set');
