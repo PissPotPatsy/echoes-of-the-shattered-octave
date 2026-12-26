@@ -837,7 +837,9 @@ const LONGNIGHT17 = (function () {
   function spawnFoe(kind, from, k, hold) {
     const m = G.map; if (!m) return null;
     const type = kind === 'h' ? 'p17n_hollow' : kind === 'd' ? 'p17n_hound' : 'p17n_moth';
-    const o = MOUTH[from], off = ((k % 3) - 1) * 0.8;
+    // side by side across the way in. It is three cells wide (14 to 17, or 16 to 19) and MOUTH is half a cell off its middle, so the first
+    // has 0.7 and not 0.8: at 0.8 it stood in the wall, and until Phase 226 the first of every group never came (the owner, 26 Dec 2026)
+    const o = MOUTH[from], off = [-0.7, 0, 0.8][k % 3];
     const x = o[0] + (from === 'S' ? off : 0), y = o[1] + (from === 'S' ? 0 : off);
     const e = { kind: 'enemy', type, x, y, transient: true, passive: true, _ln: { kind, wind: 0, cool: 1.2, st: 'walk', sit: 0, perch: -1, tx: 0, ty: 0, born: R.t, drift: hold ? 0 : R.rng() * 6.28, from, hold: !!hold, n: kind === 'h' ? deal() : 0, ph: (R.spawned * 0.618) % 1 } };
     m.entities.push(e); hydrate(e);

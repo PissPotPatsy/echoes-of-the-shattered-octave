@@ -135,13 +135,89 @@ const BOT = () => {
   };
 };
 
+// the careful player (Phase 226): does what the night teaches, by the game's own keys: walks and runs (G.keys), sings each hour's verse
+// in the Stone's nook with a voice that holds some seven tenths of it, trims the lamps that shelter the keepers, turns Hollows aside with
+// E, strikes hounds and moths with the sword (hits, misses and wind-ups are the game's own), and thinks about three times a second
+// (at sixty steps a second, as the game is played: at the bots' twenty, a hound that was in the wall could be shaken loose)
+const CAREFUL = () => {
+  const L = LONGNIGHT17;
+  window.CARE = function (cfg) {
+    cfg = Object.assign({ cents: 58, think: 0.35, seed: 4004, hollows: true, hounds: true, lamps: true }, cfg);
+    const seedRnd = mulberry32(cfg.seed * 7 + 1); Math.random = seedRnd;
+    G.dead = false; G.state = 'play'; G.keys = {}; for (const k of Object.keys(G.flags)) if (k.startsWith('p17n_')) delete G.flags[k];
+    L.start({ skipIntro: true, seed: cfg.seed }); const R = L.R, p = G.player, cam = Engine.cam, dt = 1 / 60, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+    const o = { calls: 0, blows: 0, hpMax: p.hpMax, minTune: 100 };
+    let think = 0, plan = null, noise = cfg.seed % 6, stuck = 0, last = [0, 0], side = 1, hpLast = p.hp;
+    const go = (x, y, run) => {      // walk there by the game's own movement, round the Root by the flow field
+      const d = Math.hypot(x - cam.x, y - cam.y); let tx = x, ty = y;
+      if (d > 1.2 && !los(cam.x, cam.y, x, y)) { const f = L.flowTo(x, y), m = G.map, cx = cam.x | 0, cy = cam.y | 0; let bd = f[cx + cy * m.w] < 0 ? 1e9 : f[cx + cy * m.w];
+        for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { if (!i && !j) continue; const v = f[cx + i + (cy + j) * m.w]; if (v == null || v < 0 || v >= bd) continue; if (i && j && (f[cx + i + cy * m.w] < 0 || f[cx + (cy + j) * m.w] < 0)) continue; bd = v; tx = cx + i + 0.5; ty = cy + j + 0.5; } }
+      if (Math.hypot(cam.x - last[0], cam.y - last[1]) < 0.02) stuck += dt; else stuck = Math.max(0, stuck - dt / 2); last = [cam.x, cam.y];
+      if (stuck > 1.2) { stuck = 0; side = -side; }
+      cam.dir = Math.atan2(ty - cam.y, tx - cam.x) + (stuck > 0.2 ? side * 1.1 : 0);
+      G.keys = { w: true, shift: !!run && !cfg.walks && p.fat > 4 };
+      return d;
+    };
+    const face = (e) => { G.keys = {}; cam.dir = Math.atan2(e.y - cam.y, e.x - cam.x); };
+    const lampFor = (k) => R.lamps.reduce((a, l) => (dist(l, k.e) < dist(a, k.e) ? l : a));
+    const choose = () => {
+      const F = L.foes(), hounds = F.filter((e) => e._ln.kind === 'd'), hol = F.filter((e) => e._ln.kind === 'h'), moths = F.filter((e) => e._ln.kind === 'm');
+      const nookOk = R.lamps[4].lit || R.lamps[5].lit;
+      const near = (a) => a.reduce((b, e) => (!b || dist(e, cam) < dist(b, cam) ? e : b), null);
+      const hd = near(hounds);
+      if (cfg.hounds && hd && dist(hd, cam) < 3.2) return { k: 'hit', e: hd };                       // claws are here: turn and strike
+      if (!R.hourSung) { if (!nookOk && R.oil >= 1) return { k: 'lamp', l: R.lamps[4] }; return { k: 'sing' }; }
+      const sit = R.lamps.filter((l) => l.moth && !l.moth.dead); if (sit.length) return { k: 'hit', e: near(sit.map((l) => l.moth)) };
+      const atK = hol.filter((e) => e._ln.st === 'at' && R.keepers.some((k) => k.hollowT > 0 && dist(k.e, e) < 1.6)); if (cfg.hollows && atK.length) return { k: 'aside', e: near(atK) };
+      const kept = R.keepers.find((k) => k.state === 'kept'); if (kept) return { k: 'call', q: kept };
+      const left = R.hourMin - R.hourT;
+      if (cfg.lamps) {
+        const shelter = new Set(R.keepers.map((k) => lampFor(k).i).concat([4, 5])), need = R.lamps.filter((l) => !l.lit || l.oil < (shelter.has(l.i) ? 45 : 32)).sort((a, b) => (shelter.has(b.i) - shelter.has(a.i)) || a.oil - b.oil)[0];
+        if (need && R.oil >= 1) return { k: 'lamp', l: need };
+        if (R.oil < (need ? 1 : 3) && R.shelf >= 1) return { k: 'oil' };
+      }
+      if (moths.length) return { k: 'hit', e: near(moths) };
+      if (cfg.hollows && hol.length) return { k: 'aside', e: near(hol) };
+      if (cfg.hounds && hd) return { k: 'wait', e: hd };                                                 // meet it from the nook
+      if (R.tune < 40 && left > 8) return { k: 'sing' };
+      return { k: 'home' };
+    };
+    const NOOK = { x: 17, y: 20.2 };
+    const act = () => {
+      const q = plan; if (!q) return;
+      if ((q.e && q.e.dead)) { plan = null; return; }
+      if (q.k === 'hit') { const d = dist(q.e, cam); if (d > 1.35) go(q.e.x, q.e.y, d > 3); else { face(q.e); if (G.attack.t <= 0) attack('cut'); } return; }
+      if (q.k === 'aside') { const d = dist(q.e, cam); if (d > 1.15) go(q.e.x, q.e.y, d > 3); else { face(q.e); if (L.prompt()) interact(); if (!q.e.dead && d > 0.8) { cam.dir = Math.atan2(q.e.y - cam.y, q.e.x - cam.x); G.keys = { w: true }; } } return; }
+      if (q.k === 'sing' || q.k === 'home' || q.k === 'wait') { const d = dist(NOOK, cam); if (d > 0.35) { go(NOOK.x, NOOK.y, d > 3 || q.k === 'sing'); return; } G.keys = {}; cam.dir = -Math.PI / 2; if (q.k === 'sing' && R.rest <= 0) { L.startSing(); plan = null; } return; }
+      if (q.k === 'lamp') { const d = dist(q.l, cam); if (d > 1.1) go(q.l.x, q.l.y, d > 3); else { G.keys = {}; L.tendLamp(q.l); plan = null; } return; }
+      if (q.k === 'oil') { const t = { x: L.OIL_AT[0], y: L.OIL_AT[1] }, d = dist(t, cam); if (d > 1.2) go(t.x, t.y, d > 3); else { G.keys = {}; L.takeOil(); if (R.oil >= 3 || R.shelf < 1) plan = null; } return; }
+      if (q.k === 'call') { const d = dist(q.q.e, cam); if (q.q.state !== 'kept') { plan = null; return; } if (d > 1.6) go(q.q.e.x, q.q.e.y, d > 3); else { G.keys = {}; if (R.callIdx < 0) { L.callStart(q.q.i); o.calls++; } } }
+    };
+    while (!R.over && R.t < 1700) {
+      if (R.phase === 'dawn') { o.hp = p.hp; o.voice = p.voice; o.keepers = R.keepers.filter((k) => k.state !== 'kept').length; o.lamps = R.lamps.filter((l) => l.lit).length; o.tune = R.tune; L.climbToOrchard(); G.state = 'play'; continue; }
+      G.state = 'play';
+      if (R.phase === 'night') {
+        if (R.sing) { noise += dt; const s = R.sing; s.setPitch = L.centsAt(Math.max(0, s.t)) + Math.sin(noise * 3.1) * cfg.cents; G.keys = {}; plan = null; }
+        else if (R.rest > 0) { G.keys = {}; plan = null; }
+        else { think -= dt; if (think <= 0 || !plan) { if (think <= 0) { const n = choose(); if (!plan || n.k !== plan.k || n.e !== plan.e || n.l !== plan.l) { plan = n; } think = cfg.think; } } act(); }
+        if (p.hp < hpLast) o.blows++; hpLast = p.hp; o.minTune = Math.min(o.minTune, R.tune); o.lastHp = p.hp; o.lastV = p.voice; o.lastT = R.tune;
+      } else G.keys = {};
+      update(dt);
+    }
+    const won = !!(R.result && R.result.won), res = R.result || {}; G.keys = {};
+    Object.assign(o, { won, how: res.how, hour: R.hour, time: Math.round(R.t), falls: R.falls, score: res.score, asides: R.hollowStilled, houndsKilled: R.houndKills, moths: R.mothKills, verse: R.scores.length ? R.scores.reduce((a, b) => a + b, 0) / R.scores.length : 0 });
+    if (o.hp == null) { o.hp = o.lastHp; o.voice = o.lastV; o.tune = o.lastT; o.keepers = R.keepers.filter((k) => k.state !== 'kept').length; o.lamps = R.lamps.filter((l) => l.lit).length; }
+    const ev = document.querySelector('#event'); L.end(R.result); if (ev) ev.classList.remove('on'); G.state = 'play';
+    return o;
+  };
+};
 (async () => {
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
   const { page, errors } = await boot(browser);
   const E = (fn, arg) => page.evaluate(fn, arg);
   let n = 0; const check = (c, m) => { n++; assert.ok(c, m); console.log('PASS ' + m); };
   try {
-    await E(HELPERS); await E(BOT);
+    await E(HELPERS); await E(BOT); await E(CAREFUL);
     if (process.env.B_OVERRIDE) await E((o) => { const B = LONGNIGHT17.B; for (const k of Object.keys(o)) { if (o[k] && typeof o[k] === 'object') Object.assign(B[k], o[k]); else B[k] = o[k]; } }, JSON.parse(process.env.B_OVERRIDE));
 
     // ---------------------------------------------------------------- 1. registration
@@ -400,6 +476,44 @@ const BOT = () => {
     });
     check(wv.groups && wv.c[0] === 1 && wv.c[9] >= 8 && wv.w[9] > wv.w[0] * 4, 'waves escalate: ' + wv.c.join(',') + ' foes per hour (weight ' + wv.w.join(',') + ')');
     check(wv.w[3] > wv.w[0] && wv.w[6] > wv.w[3] && wv.w[9] > wv.w[6] - 0.001, 'each stretch of the night is heavier than the last');
+
+    // ---------------------------------------------------------------- 9b. everything that comes, comes (Phase 226)
+    // Until Phase 226 the first of every group from the west, the east and the south stood in the wall of its way in (0.8 off the
+    // middle of a way three cells wide whose middle is half a cell further on) and never came. The real nights, several of them:
+    // every foe that a wave places must be on open floor, and must walk out of its way in into the hall. (This suite's traveller is a
+    // Glass-Hand, whom hounds will not come near; the night's own singer is a Cantor, so here the hand is not of glass.)
+    const come = await E(() => {
+      const L = LONGNIGHT17, o = { placed: 0, stuck: [], walled: [], by: {} }, clear = (e) => { const r = 0.24, m = G.map; return ![[-r, -r], [r, -r], [-r, r], [r, r]].some(([a, b]) => m.isBlocked((e.x + a) | 0, (e.y + b) | 0)); };
+      const inHall = (e) => ((e.x - L.C.x) / 12.6) ** 2 + ((e.y - L.C.y - 0.5) / 10.6) ** 2 < 0.9, glass = G.player.glassed; G.player.glassed = false;
+      for (const seed of [4004, 11, 23, 37]) for (let h = 1; h <= 10; h++) {
+        W.fresh({ seed }); const R = L.R; R.hour = h; W.to(17, 20.2, -Math.PI / 2); const seen = new Map(), want = L.WAVES[h].reduce((a, g) => a + g.kinds.length, 0);
+        for (let i = 0; i < 75 * 20 && R.hour === h; i++) {
+          G.state = 'play'; R.tune = 100; R.warm = 100; G.player.hp = G.player.hpMax; for (const l of R.lamps) { l.oil = 100; l.lit = true; } for (const k of R.keepers) k.hollowT = 0;
+          update(0.05);
+          for (const e of G.map.entities) {
+            if (!e._ln || e.dead) continue;
+            if (!seen.has(e)) { seen.set(e, { from: e._ln.from, kind: e._ln.kind, in: false }); if (e._ln.kind !== 'm' && !clear(e)) o.walled.push([seed, h, e._ln.kind, e._ln.from, +e.x.toFixed(1), +e.y.toFixed(1)].join(' ')); }
+            if (inHall(e)) { seen.get(e).in = true; e.dead = e.hidden = true; e.solid = false; for (const l of R.lamps) if (l.moth === e) l.moth = null; }   // (it came: out of the way of the next)
+          }
+          if (seen.size === want && [...seen.values()].every((q) => q.in)) break;
+        }
+        for (const q of seen.values()) { o.placed++; const k = q.kind + q.from; o.by[k] = (o.by[k] || 0) + 1; if (!q.in) o.stuck.push([seed, h, q.kind, q.from].join(' ')); }
+        if (seen.size !== want) o.stuck.push([seed, h, 'placed', seen.size, 'of', want].join(' '));
+      }
+      G.player.glassed = glass; return o;
+    });
+    check(come.walled.length === 0, 'every Hollow and hound of every wave is placed on open floor (' + come.placed + ' foes over 4 nights, ' + come.walled.length + ' in a wall' + (come.walled.length ? ': ' + come.walled.slice(0, 6).join('; ') : '') + ')');
+    check(come.stuck.length === 0 && ['hW', 'hE', 'dS', 'mE'].every((k) => come.by[k] > 0), 'and every one of them comes out of its way in into the hall (' + JSON.stringify(come.by) + ', ' + come.stuck.length + ' never came' + (come.stuck.length ? ': ' + come.stuck.slice(0, 6).join('; ') : '') + ')');
+
+    // ---------------------------------------------------------------- 9c. and the night can still be kept (Phase 226)
+    // The owner, 26 Dec 2026: "no leave it harder". In the extra's own session (a Cantor, whom the hounds do come for) a careful player wins.
+    const care = await E(() => {
+      EXTRAS17.state.done = 1; const f0 = EXTRAS17.finish, r0 = Math.random; EXTRAS17.start('longnight17'); EXTRAS17.finish = () => { };
+      const rs = [4004, 11, 23, 37].map((seed) => CARE({ seed })); EXTRAS17.finish = f0; Math.random = r0; EXTRAS17.finish({ text: '' }); G.state = 'play'; return rs;
+    });
+    console.log('careful player: ' + care.map((r) => [r.won ? 'WIN' : 'LOSS hour ' + r.hour, 'health ' + r.hp + '/' + r.hpMax, 'voice ' + Math.round(r.voice), 'tune ' + Math.round(r.tune), 'verse ' + r.verse.toFixed(2)].join(' ')).join(' | '));
+    check(care.every((r) => r.won && r.keepers === 3 && r.falls === 0 && r.hp > 0), 'a careful player (E for the Hollows, the lamps, the nook, the sword for hounds) still keeps the night, with every keeper and no fall (' + care.map((r) => r.time + ' s').join(', ') + ')');
+    check(care.every((r) => r.asides >= 5 && r.houndsKilled >= 3), 'and has to work for it: ' + care.map((r) => r.asides + ' Hollows turned aside, ' + r.houndsKilled + ' hounds, struck ' + r.blows).join('; '));
 
     // ---------------------------------------------------------------- 10. win and loss both reachable; the balance table
     const bots = [
