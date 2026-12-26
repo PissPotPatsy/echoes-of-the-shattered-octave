@@ -94,7 +94,7 @@ function codaExtra(e, dt, dist, canSee) {
   }
   // (Phase 225) a Dirge's drain is a part of its song now, and only in its lines (js/dirge225.js)
 }
-// (Phase 225) the fork is what rings, and it wakes the bell in the marble mouth (the owner's list, 17: "The ringing fork knocks you back
+// (Phase 225) only the fork rings (the owner, 25 Dec 2026 17:39); the marble makes no note (his list, 17: "The ringing fork knocks you back
 // a stride, as now"). A Chord-Warden sends for it when its note reaches someone moving (sure: js/warden225.js); a foe made by a mod with
 // only its `toll`, four blows in ten
 function codaHitFx(e, d, sure) {
@@ -102,8 +102,8 @@ function codaHitFx(e, d, sure) {
     const c = Engine.cam, a = Math.atan2(c.y - e.y, c.x - e.x);
     for (const k of [1.2, 0.8, 0.4]) { const nx = c.x + Math.cos(a) * k, ny = c.y + Math.sin(a) * k; if (!solidAt(nx, ny) && !solidAt(nx + 0.2, ny) && !solidAt(nx, ny + 0.2)) { c.x = nx; c.y = ny; break; } }
     G.hurtT = 0.45; addNoise(1.5); Audio_.sfx.bell();
-    if (G.player.glassed) { G.glassLock = 3; msg('The fork rings, and the marble mouth over it answers like a funeral bell. Your glass arm catches the note and locks rigid.', 'bad', 3500); }
-    else msg('The fork rings, and the marble mouth over it answers like a funeral bell. It knocks you back a stride.', 'bad', 3000);
+    if (G.player.glassed) { G.glassLock = 3; msg('The fork\'s note catches you moving, and knocks you back a stride. Your glass arm takes it up and locks rigid.', 'bad', 3500); }
+    else msg('The fork\'s note catches you moving, and knocks you back a stride. Your ears ring.', 'bad', 3000);
   }
 }
 // damage taken by a coda boss: nothing until the coda is sung

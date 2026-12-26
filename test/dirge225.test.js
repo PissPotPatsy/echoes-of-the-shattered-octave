@@ -118,9 +118,9 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       const r = await Q(() => { __stage(); const e = __still(); const x = G.player.xp + 0, lv = G.player.level, k0 = G.player.kills; const L = []; for (let i = 0; i < 3; i++) { __at('gap', 0, 0.3); __sing('murmur'); L.push(__k()); if (i < 2) __until(() => __k() !== 'broke', 4); } const hp = e.hp, t = __until(() => e.dead, 5); return { L, hp, t, xp: G.player.level === lv ? G.player.xp - x : 24, kills: G.player.kills - k0, said: __said.slice() }; });
       assert.deepEqual(r.L, ['broke', 'broke', 'answered']); assert.ok(r.hp === 1000 && Math.abs(r.t - 1.6) < 0.1 && r.xp === 24 && r.kills === 1, JSON.stringify(r)); assert.ok(said(r, /has its answer/) && !said(r, /bursts/), JSON.stringify(r.said));
     });
-    await step('the Falling Fifth holds it as it did, and afterwards it takes up the same line; sung into the gap it is an answer', async () => {
-      const r = await Q(() => { __stage(); const e = __still(); __at('line', 2, 1); const t0 = e.m225.t; __sing('fifth'); const o = { stun: e.stun, k: __k() }; o.t = __until(() => !(e.stun > 0), 6); update(1 / 60); o.n = e.m225 && e.m225.n; o.back = e.m225 && e.m225.t - t0; o.v = G.player.voice; __at('gap', 0, 0.3); __sing('fifth'); o.gap = e.m225.k; o.st2 = e.stun; o.open = 1000; e.hp = 1000; __swing('sword'); return o; });
-      assert.ok(Math.abs(r.stun - 4.5) < 0.05 && r.k === 'stun' && Math.abs(r.t - 4.5) < 0.1 && r.n === 2 && r.back < 0.1, JSON.stringify(r)); assert.ok(r.gap === 'broke' && r.st2 > 0, JSON.stringify(r));
+    await step('the Falling Fifth holds it as it did, and it begins again from the first line, as after any Song; sung into the gap it is an answer', async () => {
+      const r = await Q(() => { __stage(); const e = __still(); __at('line', 2, 1); const t0 = e.m225.t; __sing('fifth'); const o = { stun: e.stun, k: __k() }; o.t = __until(() => !(e.stun > 0), 6); update(1 / 60); o.idle = !e.m225; o.wait = __at('line'); o.n = e.m225.n; o.t0 = t0; o.v = G.player.voice; __at('gap', 0, 0.3); __sing('fifth'); o.gap = e.m225.k; o.st2 = e.stun; o.open = 1000; e.hp = 1000; __swing('sword'); return o; });
+      assert.ok(Math.abs(r.stun - 4.5) < 0.05 && r.k === 'stun' && Math.abs(r.t - 4.5) < 0.1 && r.idle && r.wait < 1 && r.n === 1, JSON.stringify(r)); assert.ok(r.gap === 'broke' && r.st2 > 0, JSON.stringify(r));
     });
     // ---- the naming
     await Q(() => {

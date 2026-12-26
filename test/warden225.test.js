@@ -133,8 +133,20 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       assert.ok(r.seq[0] === 'chip' && r.seq[1] === 'chip' && r.b && r.hp === 0, JSON.stringify(r)); assert.ok(r.K.includes('step') && !r.K.some((k) => /lift|drive|ring/.test(k)) && r.lost === 0, JSON.stringify(r)); assert.ok(r.said.filter((t) => /cracks/.test(t)).length >= 1 && r.said.some((t) => /arm comes down/.test(t)), JSON.stringify(r.said));
     });
     await step('a blade skids and cracks nothing, and neither does a heavy blow struck while you are moving, or while the fork is coming down', async () => {
-      const r = await Q(() => { const n = () => (__e.m225m && __e.m225m.chips) || 0; const o = {}; __lifted(0.02, 1.4); for (let i = 0; i < 2; i++) { const h = __e.hp; __swing('sword'); __run(0.6); o.sword = h - __e.hp; } o.blade = n(); __lifted(0.02, 1.4); __hold('maul'); __R = 0; G.attack.t = 0; G.keys = { a: true }; __run(0.2); attack('chop down'); __run(0.45); G.keys = {}; o.moving = n(); const e = __rings(1.5); __swing('maul'); __run(0.45); o.ring = n(); __lifted(0.02, 1.4); const h = __e.hp; __swing('maul'); __run(0.45); o.maul = h - __e.hp; o.crack = n(); o.said = __said.slice(); return o; });
+      const r = await Q(() => { const n = () => __e.m225c || 0; const o = {}; __lifted(0.02, 1.4); for (let i = 0; i < 2; i++) { const h = __e.hp; __swing('sword'); __run(0.6); o.sword = h - __e.hp; } o.blade = n(); __lifted(0.02, 1.4); __hold('maul'); __R = 0; G.attack.t = 0; G.keys = { a: true }; __run(0.2); attack('chop down'); __run(0.45); G.keys = {}; o.moving = n(); const e = __rings(1.5); __swing('maul'); __run(0.45); o.ring = n(); __lifted(0.02, 1.4); const h = __e.hp; __swing('maul'); __run(0.45); o.maul = h - __e.hp; o.crack = n(); o.said = __said.slice(); return o; });
       assert.ok(r.blade === 0 && r.sword >= 1 && r.sword <= 4 && r.moving === 0 && r.ring === 0 && r.crack === 1 && r.maul >= 18, JSON.stringify(r));
+    });
+    await step('the picture shows it: whole, then cracked at the elbow from the first blow, then with the arm gone', async () => {
+      const r = await Q(() => { const o = {}; const e = __lifted(0.02, 1.4), pic = () => { for (let i = 0; i < 3; i++) { ANIM.T += 1 / 60; animCreature(e, 1 / 60); } return e._m && e._m.mv; }; o.p0 = pic(); for (let i = 1; i <= 3; i++) { __swing('maul'); __run(1.7); o['p' + i] = pic(); } o.sheet = MOVES221.FIGS.warden.sheet.state(e); o.m = Object.keys(MOVES221.FIGS.warden.MOVES).filter((k) => /^(lift|still)/.test(k)); loadMap('tavern'); o.after = e.m225c; return o; });
+      assert.ok(/^(lift|still)$/.test(r.p0) && /Cr$/.test(r.p1) && /Cr$/.test(r.p2) && /Br$/.test(r.p3) && r.sheet === 'Br' && !r.after, JSON.stringify(r));
+    });
+    await step('the fork is what rings: one line for one blow, and no mouth in it', async () => {
+      const r = await Q(() => { const go = (glass) => { __stage(); G.time += 60; G.player.glassed = glass; __said.length = 0; codaHitFx({ x: Engine.cam.x, y: Engine.cam.y - 2, def: {} }, { toll: true }, true); __run(0.2); G.player.glassed = false; return __said.slice(); }; return [go(false), go(true)]; });
+      assert.deepEqual(r, [['The fork\'s note catches you moving, and knocks you back a stride. Your ears ring.'], ['The fork\'s note catches you moving, and knocks you back a stride. Your glass arm takes it up and locks rigid.']]);
+    });
+    await step('every picture it asks for is there', async () => {
+      const r = await Q(() => { const no = [], M = (k) => MOVES221.FIGS[k].MOVES; for (const k of WARDEN225.LISTS.concat('stepL', 'rise', 'breaks')) for (const s of ['', 'Cr', 'Br']) if (!M('warden')[k + s] && !(s === 'Br' && /lift|drive|ring|rise|chip/.test(k))) no.push(k + s); for (const k of DIRGE225.LISTS.concat('line2')) if (!M('dirge')[k]) no.push(k); return no; });
+      assert.deepEqual(r, []);
     });
     await step('it dies in its own words, broken or whole, and is never "destroyed"', async () => {
       const r = await Q(() => { const go = (b) => { __stage(); const e = __foe('warden', 2, 0); e.m225b = b; const x = G.player.kills; killEnemy(e, false); return __said.slice(); }; return [go(false), go(true)]; });
