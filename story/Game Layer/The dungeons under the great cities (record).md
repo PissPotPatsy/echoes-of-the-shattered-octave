@@ -23,11 +23,13 @@ Four optional packs: two catacomb dungeons and one in the deeps under each of **
 |---|---|
 | **All eight** | There may be something "under eight cities", with a stair to each, and "the stairs were sealed": Lyra wonders at it, no more (Book Four, Part One, l.2081). The packs do not show it or name it |
 | **Cinderhold** | Eleven tiers going down into a volcano (Book Four, Part Two Ch5-8, l.2314), with the Deep Guilds' gallery cut below them (l.2468) |
-| **Null-Watch** | "Something is growing in the dark below the wall" (Series Bible, l.229). The packs do not show it |
+| **Null-Watch** | "Something is growing in the dark below the wall" (Series Bible, l.229). The packs do not show it <br>**Missed on the 25th, found on the 26th:** "The Watch does not bury and does not mourn aloud." (Vol VI, l.136) |
 | **Oakhaven** | The town buries in its churchyard (Book One, l.308 and l.1951). No book speaks of catacombs there, and none rules them out. The Root vault lies "four hundred feet under Oakhaven" (Book One, l.3122); the packs do not come near it or show it |
-| **Sandglass Bazaar** | Nothing for or against. Burial in the Erg at dusk is the game's own [PROPOSED] (Vol VIII, the library's ghazals) |
+| **Sandglass Bazaar** | **Put right on the 26th.** The Chrono-Dial, the god of Time, is "set in the bedrock under the Dial Floor" (Book Four, Part Two, l.2776), down a stair of its own (l.2798). The packs do not show it. Burial in the Erg at dusk is the game's own [PROPOSED] (Vol VIII, the library's ghazals) |
 
 That the catacombs exist, and their names ("Oakhaven: catacomb stair 1"), are invented. He kept the four; the names stay **[PROPOSED]**.
+
+The four were read again in full on 26 December: `What the books put under the four cities (for ruling).md`.
 
 ## What was put right
 
