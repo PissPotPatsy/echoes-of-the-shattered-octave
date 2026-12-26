@@ -143,7 +143,8 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
     check(r.sleepers, 'their beds have sleepers in them at night');
     check(r.goneOak === 0 && r.goneCombe === 0, 'the story in order: nobody in the Boar after the Greening, nor in Wethercombe once the Reach\'s time is over');
     check(r.crowdsOff === 0, 'the crowds\' switch takes them all');
-    check(r.offCeil == null && r.offBar == null && r.offFloor !== 't_flag' && r.offThings === 0 && !r.offDressed && r.backOn, 'switched off, the Boar is as built (ceiling, bar, floor, nothing added); on again, as lived in');
+    // (its people are 1.08 high: with this off, js/ceilings225.js alone keeps the roof off their heads, at 1.2)
+    check(r.offCeil && Object.values(r.offCeil).every((v) => v < 1.21) && r.offBar == null && r.offFloor !== 't_flag' && r.offThings === 0 && !r.offDressed && r.backOn, 'switched off, the Boar is as built (ceiling, bar, floor, nothing added); on again, as lived in');
     check(r.pics[1] < r.pics[0] * 0.85, 'a seated picture is a sitter\'s height (' + JSON.stringify(r.pics) + ')');
     check(r.readTalk === true, 'a reader talks like one');
     check(r.wick.plates === 3 && r.wick.cups === 4 && r.wick.loaf && r.wick.cold && r.wick.people === 0, 'Halder Wick\'s table laid for four under dust, one plate gone, the loaf gone to stone, the hearth cold, nobody at it (Phase 31; MS 4157) (' + JSON.stringify(r.wick) + ')');
