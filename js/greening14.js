@@ -762,11 +762,11 @@ const GREENING14 = (() => {
   const mthrAt = (a, mw, mh, x, y) => (x < 0 || y < 0 || x >= mw || y >= mh ? 255 : a[y * mw + x]);   // noise cut-offs per growth level; how many of the flowers show
   const colScratch = { w: 0, k: null };
   // The walls' own glow: decals are lit like the wall they sit on, so in a dark vault a crystal or a vein would vanish. This pass
-  // re-reads the decal of each glowing wall cell and adds it back as light. Non-relief maps only (the Root-vault, the quarry,
+  // re-reads the decal of each glowing wall cell and adds it back as light. Maps with a flat floor only (the Root-vault, the quarry,
   // the Malting, the Grove); one cheap ray per column finds the wall cell, nothing else is touched.
   function wallGlow(F) {
     const m = F.map, mw = m.w, mh = m.h, cells = m.cells, em = S.wemit, merged = S.merged;
-    const w = F.w, h = F.h, fb = F.fb, dbuf = F.dbuf, mbuf = F.mbuf, cam = F.cam, horizon = F.horizon, fogD = Math.max(4, F.fogDist);
+    const w = F.w, h = F.h, fb = F.fb, dbuf = F.dbuf, mbuf = F.mbuf, cam = F.cam, horizon = F.horizon, fogD = Math.max(4, F.fogDist), eye = F.relief ? cam.z : 0.5;
     let drawn = 0;
     for (let x = 0; x < w; x++) {
       const camX = 2 * x / w - 1, rdx = F.dirX + F.planeX * camX, rdy = F.dirY + F.planeY * camX;
@@ -786,7 +786,7 @@ const GREENING14 = (() => {
       const data = made.get(merged[hit]); if (!data) continue;
       const dist = side === 0 ? sdx - ddx : sdy - ddy;
       const lineH = (h / dist) | 0; if (lineH <= 0) continue;
-      const ds = -lineH / 2 + horizon, step = 64 / lineH;
+      const ds = horizon - lineH * (1 - eye), step = 64 / lineH;
       let wx = side === 0 ? cam.y + dist * rdy : cam.x + dist * rdx; wx -= Math.floor(wx);
       let tx = (wx * 64) | 0; if ((side === 0 && rdx > 0) || (side === 1 && rdy < 0)) tx = 63 - tx;
       const k = e * (1 - clamp(dist / fogD, 0, 1) * 0.8);
@@ -807,7 +807,7 @@ const GREENING14 = (() => {
     if (F.map !== S.map || !F.dbuf || !F.mbuf) return;
     const t0 = profile ? now() : 0;
     let wallDrawn = 0;
-    if (!F.relief && S.wemit && S.hasEmit && S.merged) wallDrawn = wallGlow(F);
+    if ((!F.relief || !(F.map.lvls || F.map.verts || F.map.smooth)) && S.wemit && S.hasEmit && S.merged) wallDrawn = wallGlow(F);   // (Phase 225: a raised ceiling makes a map a relief map; its floor is flat still)
     const gid = S.gid; if (!gid || !S.hasGround) { stats.wallPixels = wallDrawn; if (profile) { stats.ms = now() - t0; stats.calls++; } return; }
     const w = F.w, h = F.h, fb = F.fb, dbuf = F.dbuf, mbuf = F.mbuf, bias = F.surfBias == null ? 0.45 : F.surfBias;
     const cam = F.cam, camx = cam.x, camy = cam.y, dirX = F.dirX, dirY = F.dirY, planeX = F.planeX, planeY = F.planeY, relief = F.relief;
