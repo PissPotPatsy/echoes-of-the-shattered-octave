@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "name": "Under Bastion Fortis",
   "author": "Cymatic City Engine",
-  "description": "The catacombs and deeps under Bastion Fortis, laid out by its note (396 Hz). Engine 1.7.9.",
+  "description": "The catacombs and deeps under Bastion Fortis, laid out by its note (396 Hz). Engine 1.8.1.",
   "maps": [
     {
       "id": "c1",

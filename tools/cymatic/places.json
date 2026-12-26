@@ -1,6 +1,6 @@
 {
   "about": "Each realm's great city, laid out by the realm's note with the Cymatic City Engine (Phase 89: fundamental 48 Hz, seed 1, the city preset). Only a realm's largest city is laid out by its note (owner, 4 Dec 2026). The Organum has no note of its own and is not here. tools/cymatic/regen.mjs makes every file below from this table.",
-  "engine": "1.7.9",
+  "engine": "1.8.1",
   "underworld": { "ley": true, "underworld": { "catacombs": true, "deeps": true } },
   "places": [
     { "realm": "reach",   "realmName": "the Resonant Reach",  "city": "Oakhaven",          "frequency": 174, "mod": "under_oakhaven" },

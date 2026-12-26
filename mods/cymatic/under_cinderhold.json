@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "name": "Under Cinderhold",
   "author": "Cymatic City Engine",
-  "description": "The catacombs and deeps under Cinderhold, laid out by its note (285 Hz). Engine 1.7.9.",
+  "description": "The catacombs and deeps under Cinderhold, laid out by its note (285 Hz). Engine 1.8.1.",
   "maps": [
     {
       "id": "c5",
@@ -66,49 +66,19 @@
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 17.5,
-          "y": 16.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 16.5,
-          "y": 23.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 13.5,
-          "y": 26.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 9.5,
+          "x": 12.5,
           "y": 28.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 4.5,
-          "y": 27.5
+          "x": 8.5,
+          "y": 2.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 33.5,
-          "y": 7.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 9.5,
-          "y": 4.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 29.5,
+          "x": 30.5,
           "y": 37.5
         },
         {
@@ -140,24 +110,6 @@
           "sprite": "bones",
           "x": 1.5,
           "y": 9.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 25.5,
-          "y": 14.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 5.5,
-          "y": 5.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 24.5,
-          "y": 34.5
         }
       ]
     },
@@ -221,61 +173,37 @@
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 16.5,
-          "y": 23.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 13.5,
+          "x": 12.5,
           "y": 26.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 28.5,
-          "y": 9.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
           "x": 10.5,
-          "y": 29.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 16.5,
           "y": 30.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 31.5,
-          "y": 6.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
           "x": 7.5,
-          "y": 32.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 20.5,
-          "y": 32.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 2.5,
           "y": 33.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 30.5,
+          "x": 32.5,
+          "y": 5.5
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 2.5,
+          "y": 34.5
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 31.5,
           "y": 37.5
         },
         {
@@ -307,18 +235,6 @@
           "sprite": "bones",
           "x": 34.5,
           "y": 38.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 24.5,
-          "y": 13.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 24.5,
-          "y": 34.5
         }
       ]
     },

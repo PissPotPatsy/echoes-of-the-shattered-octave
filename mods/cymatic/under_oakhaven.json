@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "name": "Under Oakhaven",
   "author": "Cymatic City Engine",
-  "description": "The catacombs and deeps under Oakhaven, laid out by its note (174 Hz). Engine 1.7.9.",
+  "description": "The catacombs and deeps under Oakhaven, laid out by its note (174 Hz). Engine 1.8.1.",
   "maps": [
     {
       "id": "c1",
@@ -66,20 +66,14 @@
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 20.5,
-          "y": 14.5
+          "x": 19.5,
+          "y": 15.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
           "x": 19.5,
           "y": 25.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 26.5,
-          "y": 22.5
         },
         {
           "kind": "prop",
@@ -90,20 +84,8 @@
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 20.5,
-          "y": 8.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
           "x": 19.5,
           "y": 35.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 33.5,
-          "y": 25.5
         },
         {
           "kind": "prop",
@@ -128,18 +110,6 @@
           "sprite": "tomb",
           "x": 1.5,
           "y": 38.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 14.5,
-          "y": 25.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 6.5,
-          "y": 16.5
         }
       ]
     },
@@ -221,38 +191,20 @@
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 28.5,
-          "y": 24.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 19.5,
+          "x": 14.5,
           "y": 8.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 14.5,
-          "y": 9.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 34.5,
-          "y": 27.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 5.5,
+          "x": 35.5,
           "y": 27.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
           "x": 9.5,
-          "y": 10.5
+          "y": 9.5
         },
         {
           "kind": "prop",
@@ -271,12 +223,6 @@
           "sprite": "grave",
           "x": 1.5,
           "y": 29.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 12.5,
-          "y": 23.5
         }
       ]
     },

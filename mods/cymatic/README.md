@@ -20,6 +20,8 @@ and one shaft into the deeps (`t_stone`, `c_rock`). You go in at the stair and o
 far end of the passage. There are lamps where three ways meet, tombs and bones at the dead ends, and no enemies (the
 game's balance is the owner's to set).
 
+Every way out can be walked to: `test/cymatic.test.js` walks all 24 dungeons in the running game.
+
 **Play one:** Options (Esc) → Mod dungeons → Import a mod → choose the file → Enter.
 
 **Remake them:** `CYMATIC=/path/to/cymatic-city-engine node tools/cymatic/regen.mjs` (add `--check` to change nothing

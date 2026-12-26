@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "name": "Under Sol-Luminary",
   "author": "Cymatic City Engine",
-  "description": "The catacombs and deeps under Sol-Luminary, laid out by its note (528 Hz). Engine 1.7.9.",
+  "description": "The catacombs and deeps under Sol-Luminary, laid out by its note (528 Hz). Engine 1.8.1.",
   "maps": [
     {
       "id": "c41",
@@ -72,38 +72,14 @@
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 29.5,
+          "x": 30.5,
           "y": 17.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 31.5,
-          "y": 22.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 34.5,
-          "y": 16.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 28.5,
-          "y": 11.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
           "x": 27.5,
           "y": 6.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 35.5,
-          "y": 27.5
         },
         {
           "kind": "prop",
@@ -121,31 +97,31 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 37.5,
-          "y": 31.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 21.5,
-          "y": 11.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 37.5,
           "y": 6.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 33.5,
-          "y": 34.5
+          "x": 14.5,
+          "y": 1.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 15.5,
-          "y": 1.5
+          "x": 13.5,
+          "y": 20.5
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 7.5,
+          "y": 20.5
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 2.5,
+          "y": 21.5
         },
         {
           "kind": "prop",
@@ -170,12 +146,6 @@
           "sprite": "tomb",
           "x": 1.5,
           "y": 35.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 19.5,
-          "y": 38.5
         }
       ]
     },
@@ -246,79 +216,61 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 15.5,
-          "y": 16.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 24.5,
-          "y": 25.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 17.5,
-          "y": 29.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 11.5,
-          "y": 14.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 27.5,
-          "y": 28.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 21.5,
           "y": 15.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
+          "x": 24.5,
+          "y": 26.5
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 11.5,
+          "y": 13.5
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 27.5,
+          "y": 29.5
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
           "x": 22.5,
-          "y": 33.5
+          "y": 15.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 15.5,
-          "y": 34.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 8.5,
-          "y": 11.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 5.5,
+          "x": 6.5,
           "y": 14.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 26.5,
-          "y": 16.5
+          "x": 22.5,
+          "y": 34.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 14.5,
-          "y": 9.5
+          "x": 27.5,
+          "y": 16.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
           "x": 30.5,
           "y": 35.5
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 34.5,
+          "y": 37.5
         },
         {
           "kind": "prop",
@@ -355,18 +307,6 @@
           "sprite": "grave",
           "x": 38.5,
           "y": 14.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 15.5,
-          "y": 22.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 20.5,
-          "y": 4.5
         }
       ]
     },
