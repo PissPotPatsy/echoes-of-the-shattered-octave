@@ -13,7 +13,7 @@
 //  Moves.  dirge: walk (its drift), line (the first), line2 (the second), gap, broke, naming, answered, death.
 //          warden: still, step, stepL, turn, turnR, lift, drive, ring, rise (out of the ring, upright again), chip, breaks (the arm
 //          comes down with the fork), death. Each again in two states of its right arm: Cr cracked, Br gone at the elbow.
-//  Which state, from js/warden225.js: e.m225b the arm is gone; e.m225c how many times its elbow has been cracked (1 or 2).
+//  Which state, from js/warden225.js: e.m225b the arm is gone; e.m225c how many times its elbow has been cracked.
 //  A Dirge that was answered (e.m225d, js/dirge225.js) has come apart already when it dies: `gone`, three threads in the grass.
 // ============================================================
 'use strict';
@@ -72,18 +72,19 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
       // (from the side: narrow at the neck, a hollow at the waist, full below, and worn away to nothing at the hem)
       const DEEP = [[24, 0.5], [40, 1], [57, 0.8], [92, 1.05], [102, 1], [124, 0.3]], thin = (y) => { let i = 0; while (i < DEEP.length - 2 && y > DEEP[i + 1][0]) i++; const [a, u] = DEEP[i], [b, v] = DEEP[i + 1]; return (u + (v - u) * clamp((y - a) / (b - a), 0, 1)) * (y > 98 ? 0.78 + 0.44 * noise(7, Math.floor(y / 2.5)) : 1); };
       const half = (y) => (y < 60 ? 17 : 17 + (y - 60) * 0.075), round = (x, y, k) => half(y) * k * thin(y) * Math.sqrt(Math.max(0.03, 1 - ((x - CX) / (half(y) + 1.5)) ** 2));
-      deep(/^torso$/, (x, y) => round(x, y, 0.72)); for (const P of m.parts) if (P.name === 'torso') P.o = { back: 'cloth' }; else if (/^arm/.test(P.name)) P.o = { back: 'mirror' };
+      deep(/^torso$/, (x, y) => round(x, y, 0.9)); for (const P of m.parts) if (P.name === 'torso') P.o = { back: 'cloth' }; else if (/^arm/.test(P.name)) P.o = { back: 'mirror' };
       // the coat below the waist: a flap at each side and the dark inside between them, each in two tiers that overlap
-      const cloth = { back: 'from', from: [18, 57, 27, 116] }, flap = (n, x0, y0, x1, y1, px, py, ok) => cut(n, x1 - x0, y1 - y0, [px - x0, py - y0], (x, y) => { x += x0; y += y0; return ok(x, y) ? [at(x, y), round(x, y, 0.76)] : null; }, cloth, true);
+      const cloth = { back: 'from', from: [18, 57, 27, 116] }, flap = (n, x0, y0, x1, y1, px, py, ok) => cut(n, x1 - x0, y1 - y0, [px - x0, py - y0], (x, y) => { x += x0; y += y0; return ok(x, y) ? [at(x, y), round(x, y, 1.02)] : null; }, cloth, true);
       flap('flapRA', 12, 50, 28, 90, 24, 56, (x, y) => x > 16.6 || y > 79); flap('flapLA', 39, 50, 56, 90, 43, 56, (x, y) => x < 50 || y > 79);
       flap('flapRB', 11, 82, 28, 124, 22, 86, () => true); flap('flapLB', 39, 82, 59, 124, 45, 86, () => true);
       // (the inside goes on behind the flaps, darker, so nothing shows through when they swing out)
-      const inside = (n, y0, y1, py) => cut(n, 30, y1 - y0, [15, py - y0], (x, y) => { x += 18; y += y0; const f = x < 28.5 ? 57 - x : x > 38.5 ? 77 - x : x, u = Math.abs(x - 33) / 15, c = at(clamp(f, 28.5, 38.5), y); return c && y < 110 + 7 * noise(Math.floor(x / 1.5), 3) ? [f === x ? c : dim(c, 0.6), round(x, y, 0.62) * Math.sqrt(1.05 - u * u)] : null; }, cloth);
+      const inside = (n, y0, y1, py) => cut(n, 30, y1 - y0, [15, py - y0], (x, y) => { x += 18; y += y0; const f = x < 28.5 ? 57 - x : x > 38.5 ? 77 - x : x, u = Math.abs(x - 33) / 15, c = at(clamp(f, 28.5, 38.5), y); return c && y < 110 + 7 * noise(Math.floor(x / 1.5), 3) ? [f === x ? c : dim(c, 0.6), round(x, y, 0.84) * Math.sqrt(1.05 - u * u)] : null; }, cloth);
       inside('coreA', 50, 90, 56); inside('coreB', 82, 117, 86);
       cut('tail', 24, 38, [11, 2], (x, y) => { x += 24; y += 110; return (y > 119 || (x > 28 && x < 45)) && at(x, y) ? [at(x, y), y < 122 ? 6 : 2.4] : null; });
       // the ring, as painted: eight small faces, and the hole behind them
       const wedge = (k, r) => [HC[0] + r * cos(ang(k)), HC[1] - r * sin(ang(k))];
-      for (const k of N8) { const [px, py] = wedge(k, 8); cut('face' + k, 14, 14, [7, 7], (x, y) => { x += px - 7; y += py - 7; const dx = x - HC[0], dy = HC[1] - y, r = Math.hypot(dx, dy); if (r < 3.2 || !inRing(x, y)) return null; let a = Math.atan2(dy, dx) - ang(k); a = Math.atan2(sin(a), cos(a)); return Math.abs(a) <= PI / 8 + 0.03 ? [at(x, y), 8.5 * Math.sqrt(Math.max(0.05, 1 - (r / 14) ** 2))] : null; }, { back: 'from', from: [29, 30, 37, 56] }); }
+      for (const k of N8) { const [px, py] = wedge(k, 8); cut('face' + k, 14, 14, [7, 7], (x, y) => { x += px - 7; y += py - 7; const dx = x - HC[0], dy = HC[1] - y, r = Math.hypot(dx, dy); if (r < 3.2 || !inRing(x, y)) return null; let a = Math.atan2(dy, dx) - ang(k); a = Math.atan2(sin(a), cos(a)); return Math.abs(a) <= PI / 8 + 0.03 ? [at(x, y), 11.5 * Math.sqrt(Math.max(0.05, 1 - (r / 14) ** 2))] : null; }, { back: 'from', from: [29, 30, 37, 56] }); }
+      // (open, the faces at its sides stand forward of those above and below, so the ring has a depth from the side)
       const hole = (n, R, o) => cut(n, 2 * R, 2 * R, [R, R], (x, y) => { const r = Math.hypot(x - R, y - R) / R; return r > 1 ? null : [rgb(7 + 20 * r ** 6, 5 + 14 * r ** 6, 8 + 18 * r ** 6), 1.2]; }, o); hole('hole', 10, { y: -1 }); hole('maw', 18, { y: -2.5 });
       // and opened: the same faces near to, each with its mouth wide [PROPOSED: the painting has them a few pixels across]
       N8.forEach((k) => cut('wide' + k, 14, 18, [7, 9], (x, y, X, Y) => {
@@ -106,7 +107,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
       const [cb, cR] = ends.core, tR = mm(cR, mm(rx(-0.35 * trail + 0.12 * sin(w - 2.2) - 0.1 * fold), ry(0.09 * sin(w - 2.6)))), tc = add(cb, mv(cR, [2 * K, 0, -26 * K])), t3 = went(0.02); put('tail', tR, up(tc, t3, 3), Math.max(t3, torn));
       // the ring: shut as painted; past the half it is the open one
       const Hc = placed(c, hd, V(...HC)), open = ring >= 0.5, Ho = open ? add(Hc, mv(hd.R, [0, 7 * ring * K, 7 * ring * K])) : Hc, gone = went(0.62, 0.3); if (!(burst > 0.35)) put(open ? 'maw' : 'hole', hd.R, up(Ho, gone, 1), gone);
-      for (const k of N8) { const a = ang(k), r = (open ? 6 + 13.5 * ring : 8 + 8 * ring + (P.quiv || 0) * (1 + sin(w * 2 + k * 2.4))) + burst * 32, t = went(0.34 + 0.05 * ((k * 3) % 8), 0.26), at = add(Ho, mv(hd.R, [r * cos(a) * K, (open ? -3 * ring : 0) * K, r * sin(a) * K]));
+      for (const k of N8) { const a = ang(k), r = (open ? 6 + 13.5 * ring : 8 + 8 * ring + (P.quiv || 0) * (1 + sin(w * 2 + k * 2.4))) + burst * 32, t = went(0.34 + 0.05 * ((k * 3) % 8), 0.26), at = add(Ho, mv(hd.R, [r * cos(a) * K, (open ? ring * (15 * Math.abs(cos(a)) - 3) : 0) * K, r * sin(a) * K]));
         put((open ? 'wide' : 'face') + k, open ? mm(hd.R, mm(rx(0.3 * sin(a)), mm(rz(-0.6 * cos(a)), ry(-cos(a) * (0.16 + burst * 2))))) : hd.R, up([at[0], at[1], at[2] - burst * burst * 34 * K], t, k), Math.max(t, clamp(burst * 1.6 - 0.6, 0, 1))); }
       // the threads
       const D = [0, 0, -1], N = TIED.length; TIED.forEach((th, i) => {
