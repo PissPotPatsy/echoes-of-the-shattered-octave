@@ -193,7 +193,7 @@ const MOVES221 = (() => {
       return P;
     };
     try { if (typeof PAINTFOLK !== 'undefined' && PAINTFOLK.alias) PAINTFOLK.alias(id, sh.sprite, rig, () => F.fig && F.fig.on !== false, () => (sh.mirror ? mirrored(sh.sprite) : null)); } catch (e) { warnOnce('rig ' + sh.key, e); }
-    F.fig = E.register({ key: sh.key, sprite: sh.sprite, id, MOVES: F.MOVES, REST: F.REST, NUM: KEYS, poseFn: F.poseFn, choose: (e, dt) => choose(F, e, dt), DIE: sh.die || 3.2, dieAt: sh.dieAt || [0.34, 0.6],
+    F.fig = E.register({ key: sh.key, sprite: sh.sprite, id, still: sh.still, MOVES: F.MOVES, REST: F.REST, NUM: KEYS, poseFn: F.poseFn, choose: (e, dt) => choose(F, e, dt), DIE: sh.die || 3.2, dieAt: sh.dieAt || [0.34, 0.6],
       sits: !!sh.sits, onDeath: sh.onDeath, LT: Object.assign({ empty: 'He carries nothing you can use.', take: 'Take', all: 'Take all', leave: 'Leave' }, sh.LT), keepLast: true, dropModel: true, follows: (mv) => (sh.follows && sh.follows[mv]) || null });
     FIGS[sh.key] = F; return F;
   }

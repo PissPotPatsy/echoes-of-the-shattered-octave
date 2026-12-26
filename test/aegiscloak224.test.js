@@ -47,9 +47,16 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       const r = await Q(() => { Object.assign(G.flags, { aegis_calmed: true, aegis_done: true, aegis_how: 'you' }); __go('cloister', 9.5, 6); __step(2); return __of('aegis_wg'); });
       assert.strictEqual(r, 'aegis'); await shoot('aegis_wg', 'Calmed: the cloak is on its peg');
     });
+    // (Phase 225) js/data.js says "It kneels by the empty risers", and until it is told to come it does: it used to be drawn standing
+    const tall = () => Q(() => animDirectionalSprite(G.ents.find((q) => q.id === 'aegis_wg')).sprite.hs);   // its height as drawn, a standing one's being 1
+    let knelt = 0;
+    await step('calmed, by its risers, it is on its knee, as the words say', async () => {
+      knelt = await tall(); assert.ok(knelt < 0.85, 'its height, a standing one being 1: ' + knelt);
+    });
     await step('told to come, it takes the cloak, and has it at the next step', async () => {
       const r = await Q(() => { const said = __pick('aegis_wg', /singers are on the ship/); const before = __of('aegis_wg'); __step(1); return { said: /takes the red cloak off the eleventh peg/.test(said), before, after: __of('aegis_wg') }; });
       assert.deepStrictEqual(r, { said: true, before: 'aegis', after: 'aegis_cloak' });
+      const up = await tall(); assert.ok(up > 0.98, 'and it stands: ' + up);
     });
     await step('on the Kestrel, in the camp and in the Herald\'s ring it carries it', async () => {
       const r = await Q(() => { const o = {}, f = G.flags;

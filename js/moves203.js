@@ -396,6 +396,11 @@ const MOVES203 = (() => {
     const _dir = animDirectionalSprite;
     animDirectionalSprite = function (e) {
       try {
+        // (Phase 225) someone who is no foe, held in the last frame of one of the figure's moves (F.still: the Aegis, on its knee by the risers)
+        if (e && e.kind === 'npc') for (const F of FIGS) if (F.still && e.sprite === F.sprite && onF(F)) {
+          const mv = F.still(e); if (!mv || !F.MOVES[mv]) break;
+          allowance(); const s = getFrame(F, mv, F.MOVES[mv].n - 1, octantOf(e, Engine.cam), true); if (s) return { sprite: sized(e, s), flip: false };
+        }
         const F = e && (e._m203 || e.m203die) ? figOf(e) : null;
         if (F && e.m203die && onF(F)) {
           allowance(); if (e.m203T0 == null) e.m203T0 = ANIM.T;

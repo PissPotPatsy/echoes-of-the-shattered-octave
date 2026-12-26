@@ -840,10 +840,12 @@ const GRAVES194 = (function () {
     const m = G.map;
     acc += dt || 0;
     if (acc >= 0.25) {
-      acc = 0;
+      acc = 0; const n0 = m.entities.length, t0 = m.entities[n0 - 1];
       if (m.id === OAK && m._g194 !== stage()) sync(m);   // a stage that came while you stood here
       else if (m.id === OAK) syncSexton(m);
       placeOrrin(m);
+      // (Phase 225) this runs after js/dress182.js has looked over the step's new people: show it the ones put here, not a step late
+      if ((m.entities.length !== n0 || m.entities[m.entities.length - 1] !== t0) && typeof DRESS182 !== 'undefined' && DRESS182.on()) DRESS182.stepPass(m);
     }
     if (m.id !== OAK) return;
     const F = refs(m);

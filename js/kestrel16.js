@@ -34,7 +34,7 @@
 //  Materials are never out of reach: the chandler's locker in the hold sells Scrap 12, Mesh 18, Gear 30, Shard 55.
 //
 //  THE CREW [PROPOSED for Book One; the game's own text wins]. Mags Tennant (bosun) and Tobiah Marsh (second engineer) are
-//  already in the game (js/data.js mags_dw: she stopped hearing, reads lips, speaks aloud and knows hand-cant). The engineer
+//  already in the game (js/data.js mags_dw: deaf from birth, reads lips, speaks aloud and knows hand-cant). The engineer
 //  is Pennick, as the book names him (ch. 8, 12, 21, 24; the owner, 10 Nov, superseding the 20 Oct ruling that kept him
 //  unnamed; the internal id 'pennick' is unchanged for saves): the FIRST engineer Tobiah is second to, who has been below the whole time. Nobody is
 //  recruited by force: each has a short beat in dialogue, a place aboard, a daily line and one small effect.

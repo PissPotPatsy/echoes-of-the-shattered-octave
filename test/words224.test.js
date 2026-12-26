@@ -55,6 +55,14 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
       const d = await page.evaluate(() => [ITEMS.p15_t_deacon.name, ITEMS.p15_t_deacon.desc, ITEMS.unrungbell.desc]);
       assert.equal(d[0], 'The Felted Clapper'); assert.ok(/taken out/.test(d[1]) && /kept/.test(d[1]) && /grey felt/.test(d[1]), d[1]); assert.ok(/no clapper/.test(d[2]));
     });
+    await step('(Phase 225) Mags was born deaf (Book One l.1327): neither she nor you, to the Deacon, say that she stopped hearing', async () => {
+      const r = await page.evaluate(() => {
+        const keep = G.flags, _s = showEvent; let sign = ''; G.flags = Object.assign({}, G.flags, { gift_heard: true, mags_met: true, mags_cant: false });
+        try { const teach = NPCS.mags_dw.quest(G).text; showEvent = (t, b) => { sign = b; }; wildsPeace(); return { teach, sign }; } finally { showEvent = _s; G.flags = keep; }
+      });
+      assert.ok(/near enough\. I was born deaf\. I had it before I had my letters\."/.test(r.teach), r.teach); assert.ok(/You sign: <i>A WOMAN WHO HAS NEVER HEARD A SOUND\.<\/i>/.test(r.sign), r.sign);
+      assert.ok(!/stopped hearing/i.test(r.teach + r.sign));
+    });
     await step('(the Aegis) before it has taken the cloak its hand is over the eleventh peg; after, the cloak is over the fingers of its left hand (Book One l.4846), and none is held to its chest', async () => {
       const r = await page.evaluate(() => {
         const keep = G.flags, o = {}, wg = (f) => { G.flags = Object.assign({ aegis_calmed: true, aegis_spoke: true }, f); return NPCS.aegis_wg.quest(G); }, dw = (f) => { G.flags = Object.assign({ aegis_calmed: true, aegis_follow: true, part4: true }, f); return NPCS.aegis_dw.quest(G); };
