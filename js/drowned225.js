@@ -88,7 +88,7 @@ const DROWNED225 = (() => {
   function sleep(e) { e.state = 'idle'; e.alertT = 0; e.m225e = e.m225r = null; e.m225q = e.m225u = e.m225w = 0; e.m225s = false; act(e, 'loop'); face(e, e.m225f); }
   function listen(e) { S.st.stops++; act(e, 'stop'); if (hyp(e.x - host().x, e.y - host().y) < 8) every('stop', 5, () => say(TX.stop, 'warn', 2400)); }
   // it is awake: it screams, if it has not already in this waking
-  function wake(e, k) { e.state = 'chase'; e.alertT = 8; e.m225q = e.m225u = e.m225w = 0; if (k === 'scream' && !e.m225s) { e.m225s = true; act(e, 'scream'); try { sfx('enemy', e.def, 'alert'); } catch (err) { /* no sound */ } } else act(e, 'cast'); }
+  function wake(e, k) { e.state = 'chase'; e.alertT = 8; e.m225q = e.m225u = e.m225w = 0; if (k === 'scream' && !e.m225s) { e.m225s = true; act(e, 'scream'); unrolled(() => sfx('enemy', e.def, 'alert')); } else act(e, 'cast'); }
   const face = (e, a) => { e.m222f = a == null ? null : normAng(a); if (a != null) e.gaze = e.m222f; };
 
   // ---------------------------------------------------------------- what it hears
@@ -158,10 +158,13 @@ const DROWNED225 = (() => {
     },
   };
   const both = (t, k, ms) => { say(t, k, ms); if (!guestTurn()) tellG(t, k); };
+  // a sound or a word of its own that may or may not come, by the clock on the wall (js/grove.js says the scream once in eight
+  // seconds), must not use up the fight's dice: they are given back as they were
+  let die = 7919; function unrolled(fn) { const R = Math.random; Math.random = () => (die = (die * 16807) % 2147483647) / 2147483647; try { fn(); } catch (err) { warnOnce('sound', err); } finally { Math.random = R; } }
   // the scream itself: js/grove.js has the noise and the words, js/deep16.js the silver, js/gear114d.js the Ear-Cups
   function voice(e) {
     S.st.screams++; let wet = false, cups = false; try { wet = DEEP16.swimming(); } catch (err) { /* dry */ } try { cups = isWorn('a_p114g_cups'); } catch (err) { /* none */ }
-    drownedShriek(e); if (wet) return; if (!guestTurn()) tellG(TX.scream, 'bad'); if (cups) return;
+    unrolled(() => drownedShriek(e)); if (wet) return; if (!guestTurn()) tellG(TX.scream, 'bad'); if (cups) return;
     for (const q of G.ents) if (q !== e && alive(q) && q.state === 'idle' && q.m225 && q.m225.k === 'loop' && hyp(q.x - e.x, q.y - e.y) <= B.hear && !still(q)) listen(q);
   }
   function slips(e, o) {
