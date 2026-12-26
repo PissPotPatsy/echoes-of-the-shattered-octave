@@ -336,9 +336,9 @@ const STEPS225 = (() => {
   // did a foot come down since last time? d: how far it went
   function landed(e, K, st, d) {
     st.since += d;
-    if (e.def && e.def.own === 'warden' && typeof FIGHTS225 !== 'undefined') {   // the Chord-Warden goes by jerks: a stride is one move, `step`, all at once and then dead still
+    if (e.def && e.def.own === 'warden' && typeof FIGHTS225 !== 'undefined') {   // the Chord-Warden goes by jerks: a stride is one move, `step` (the other foot's is `stepL`, js/figs225b.js), all at once and then dead still
       let w = null; try { w = FIGHTS225.show(e); } catch (err) { w = null; }
-      if (w && w.mv) { const on = w.mv === 'step' || w.mv === 'stepL', u = on ? w.u || 0 : 1; if (on && (!st.on || u < st.u)) st.set = false; st.on = on; st.u = on ? u : 0; if (!st.set && st.since > 0.05 && (!on || u >= 0.55)) { st.set = true; st.since = 0; return true; } return false; }
+      if (w && w.mv) { const on = /^step/.test(w.mv), u = on ? w.u || 0 : 1; if (on && (st.on !== w.mv || u < st.u)) st.set = false; st.on = on ? w.mv : null; st.u = on ? u : 0; if (!st.set && st.since > 0.05 && (!on || u >= 0.55)) { st.set = true; st.since = 0; return true; } return false; }
     }
     if (e.p19fig) {                                                 // the partner's figure changes legs each 0.42 of a cell; every third is the traveller's own pace, and the feet still take turns
       if (st.since < B.coop * 3) return false; st.since %= B.coop * 3; return true;

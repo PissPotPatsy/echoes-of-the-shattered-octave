@@ -118,6 +118,18 @@ const loud = (x, rate) => { const w = Math.round(rate / 10); let best = 0; for (
           try { __walk([e], 0, 1); const s0 = __log.length; for (let k = 0; k < 5; k++) { mv = 'step'; for (let i = 0; i < 21; i++) { u = i / 21; __walk([e], u < 0.6 ? 1.3 : 0, 1 / 30, { dir: 0 }); } mv = 'still'; __walk([e], 0, 0.5); } return { own, s0, n: __log.length, kinds: [...new Set(__log.map((q) => q.kind))] }; } finally { FIGHTS225.show = show; } });
         assert.deepStrictEqual(r, { own: 'warden', s0: 0, n: 5, kinds: ['marble'] });
       });
+      await step('the Phase 225 figures: a Drowned Hollow after a sound, a Longest Night Hollow on its way, each heard as its foot comes down', async () => {
+        const r = await Q(() => { const out = {}, cases = { cast: () => { const e = __foe('drowned', 4, -2); e.m225 = { k: 'cast', t: 0, dur: 1e6 }; return e; }, night: () => { const e = __foe('p17n_hollow', 4, -2); e.passive = true; e._ln = { kind: 'hollow', n: 1, go: true, st: 'walk', ph: 0.2, wind: 0 }; return e; } };
+          for (const k in cases) { __stage(); const e = cases[k](), at = [], mv = new Set(); __walk([e], 0, 1); const s0 = __log.length; __walk([e], 1.0, 6, { dir: 0, turn: 3, each: () => { if (__log.length > s0 + at.length) { at.push(+(((e._m.ph % 0.5) + 0.5) % 0.5).toFixed(3)); mv.add(e._m.mv); } } }); out[k] = { s0, at: at.slice(1), mv: [...mv], kinds: [...new Set(__log.map((q) => q.kind))] }; } return out; });
+        for (const k in r) { const q = r[k]; assert.strictEqual(q.s0, 0); assert(q.at.length >= 7 && q.at.every((p) => p >= 0.374 && p < 0.42), k + ': ' + JSON.stringify(q)); }
+        assert.deepStrictEqual([r.cast.mv, r.night.mv, r.cast.kinds, r.night.kinds], [['cast'], ['walk'], ['drowned'], ['hollow']]);
+      });
+      await step('the Chord-Warden by its own clock: every stride is heard, the left foot as the right, as the stone stops; and when you stop, nothing', async () => {
+        const r = await Q(() => { __stage(); __flat('t_marble'); const e = __foe('warden', 8, 0), at = [], n0 = WARDEN225.st.strides, go = (moving, t) => { for (let i = 0; i < t * 30; i++) { G.vel.x = moving ? 2.4 : 0; G.vel.y = 0; e.state = 'chase'; e.stun = 0; const n = __log.length; FIGHTS225.step(e, 1 / 30, Math.hypot(e.x - Engine.cam.x, e.y - Engine.cam.y), true); __walk([e], 0, 1 / 30); if (__log.length > n) { const s = FIGHTS225.show(e); at.push([s.mv, +s.u.toFixed(2)]); } } };
+          go(false, 1); const still = __log.length; go(true, 5.65); const n = __log.length, strides = WARDEN225.st.strides - n0; go(false, 2); const after = __log.length - n; G.vel.x = 0; return { still, n, strides, after, at }; });
+        assert.strictEqual(r.still, 0); assert(r.strides >= 7 && Math.abs(r.n - r.strides) <= 1, JSON.stringify(r)); assert.strictEqual(r.after, 0, JSON.stringify(r));
+        assert.deepStrictEqual([...new Set(r.at.map((q) => q[0]))].sort(), ['step', 'stepL'], JSON.stringify(r)); assert(r.at.every((q) => q[1] >= 0.5 && q[1] <= 0.7), 'it lands as it stops, six tenths through: ' + JSON.stringify(r.at));
+      });
       await step('it comes from where they are: left, right, behind (duller), through a wall (duller still), and dies away', async () => {
         const r = await Q(() => { const L = { x: 10, y: 10, dir: 0 }, K = STEPS225.KINDS, p = (x, y, w, k) => STEPS225.place(L, { x, y }, w || 0, K[k || 'folk']);
           const out = { right: p(10, 14), left: p(10, 6), ahead: p(14, 10), behind: p(6, 10), wall: p(14, 10, 1), manFar: p(26, 10).gain, golemFar: p(26, 10, 0, 'golem').gain };
