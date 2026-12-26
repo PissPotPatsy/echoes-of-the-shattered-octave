@@ -256,9 +256,11 @@ const HELPERS = () => {
       o.diff = S.diff(a, b).length;
       const sprOff = a.mbuf.filter(v => v === 6).length, sprOn = b.mbuf.filter(v => v === 6).length;
       o.coverage = sprOn / sprOff;
-      // each kind alone: ghosts lose pixels (dither) but keep a readable share; the hound is untouched
+      // (Phase 225) each kind alone: a ghost has no holes in it, and a share of what is behind it comes through; the hound and the
+      // Drowned Hollow (a living person) are untouched
+      const empty = S.frame([], [], 5), ch = (v, s) => (v >>> s) & 255;
       o.each = {};
-      for (const k in kinds) { const e = kinds[k], x = S.frame([e], [], 5), y = S.frame([e], ['seeThrough'], 5); const n0 = x.mbuf.filter(v => v === 6).length, n1 = y.mbuf.filter(v => v === 6).length; o.each[k] = { ratio: n1 / n0, same: S.hash(x.fb) === S.hash(y.fb) }; }
+      for (const k in kinds) { const e = kinds[k], x = S.frame([e], [], 5), y = S.frame([e], ['seeThrough'], 5); const n0 = x.mbuf.filter(v => v === 6).length, n1 = y.mbuf.filter(v => v === 6).length; let a = 0, b = 0; for (let i = 0; i < x.fb.length; i++) if (x.mbuf[i] === 6) for (const s of [0, 8, 16]) { const u = ch(empty.fb[i], s) - ch(x.fb[i], s); if (Math.abs(u) > 20) { a += (ch(y.fb[i], s) - ch(x.fb[i], s)) * u; b += u * u; } } o.each[k] = { ratio: n1 / n0, through: a / b, same: S.hash(x.fb) === S.hash(y.fb) }; }
       // alpha bounds over time, with and without motion, near and far
       let lo = 9, hi = -1;
       for (const rm of [false, true]) { GFX.reduceMotion = rm; for (const k of Object.keys(AIR11.ghost.kinds)) for (let t = 0; t < 60; t += 0.37) for (const x of [0, 3, 9]) { const v = AIR11.ghost.alpha({ sprite: k, kind: 'enemy', x, y: 2 * x }, t); lo = Math.min(lo, v); hi = Math.max(hi, v); } }
@@ -280,8 +282,8 @@ const HELPERS = () => {
       return o;
     });
     ok(gh.diff > 500, `ghosts: spectral kinds change (${gh.diff} px)`);
-    ok(['quiet', 'dirge', 'drowned', 'mourner'].every(k => gh.each[k].ratio < 0.85 && gh.each[k].ratio > 0.3), `ghosts: each spectral kind is half-drawn but readable (kept ${['quiet', 'dirge', 'drowned', 'mourner'].map(k => gh.each[k].ratio.toFixed(2)).join(', ')} of its pixels)`);
-    ok(gh.each.hound.same, 'ghosts: an ordinary hound is untouched');
+    ok(['quiet', 'dirge', 'mourner'].every(k => gh.each[k].ratio > 0.98 && gh.each[k].through > 0.15 && gh.each[k].through < 0.72), `ghosts: each spectral kind is whole, with what is behind it seen through it (${['quiet', 'dirge', 'mourner'].map(k => gh.each[k].through.toFixed(2)).join(', ')} of it)`);
+    ok(gh.each.hound.same && gh.each.drowned.same, 'ghosts: an ordinary hound is untouched, and so is a Drowned Hollow, who is a person');
     ok(gh.alpha.lo >= gh.alpha.min - 1e-9 && gh.alpha.hi <= 0.8 + 1e-9 && gh.alpha.nonGhost === 1, `ghosts: alpha stays within [${gh.alpha.min}, 0.8] (seen ${gh.alpha.lo.toFixed(3)} to ${gh.alpha.hi.toFixed(3)}); non-ghosts 1`);
     ok(gh.restored1 && gh.restored2 && gh.restored3, 'ghosts: entity animAlpha is restored exactly after every frame');
     ok(gh.hollow === 0, 'ghosts: the Hollows of the Grove (people) are left alone');
@@ -296,7 +298,7 @@ const HELPERS = () => {
       const B = AIR11.breath; o.cold = {};
       const maps = ['oakhaven', 'whispergrove', 'deepwoods', 'clearing', 'greenroot', 'tavern', 'lyra_house', 'mill', 'chapel', 'malting', 'catacombs', 'mausoleum', 'cloister', 'belfry', 'rootvault', 'quarry', 'greenroot_crypt', 'underhedge'];
       for (const id of maps) if (G.maps[id]) { o.cold[id] = [+B.coldness(G.maps[id], 0.5).toFixed(2), +B.coldness(G.maps[id], 0.95).toFixed(2)]; }
-      o.breathes = ['townsman', 'hound', 'proctor', 'golem', 'quiet', 'dirge', 'aegis', 'mites', 'hollow'].map(s => [s, B.breathes({ kind: s === 'hound' || s === 'proctor' || s === 'golem' || s === 'quiet' || s === 'dirge' || s === 'aegis' || s === 'mites' ? 'enemy' : 'npc', sprite: s, type: s })]);
+      o.breathes = ['townsman', 'hound', 'proctor', 'golem', 'quiet', 'dirge', 'aegis', 'mites', 'hollow', 'drowned'].map(s => [s, B.breathes({ kind: s === 'hound' || s === 'proctor' || s === 'golem' || s === 'quiet' || s === 'dirge' || s === 'aegis' || s === 'mites' || s === 'drowned' ? 'enemy' : 'npc', sprite: s, type: s })]);
       const sweep = (map, x, y, tod, extra) => {
         S.stage(map, x, y, -1.57, tod); const cam = Engine.cam, ents = [];
         const mk = (e, a, d) => { e.x = cam.x + Math.cos(cam.dir + a) * d; e.y = cam.y + Math.sin(cam.dir + a) * d; e.facing = cam.dir + Math.PI + a * 0.3; ents.push(e); return e; };
@@ -330,7 +332,7 @@ const HELPERS = () => {
     ok(cb.day.total === 0 && cb.tavern.total === 0, `breath: nothing by day outdoors (${cb.day.total}) or in the warm tavern (${cb.tavern.total})`);
     ok(cb.dusk.total > 0 && cb.duskCold > 0.15 && cb.duskCold < 0.95 && cb.dawnCold > 0.15, `breath: dusk and dawn are part-way cold (${cb.duskCold.toFixed(2)}, ${cb.dawnCold.toFixed(2)})`);
     ok(cb.crypt.total > 0 && cb.snowCold >= 0.9, `breath: cold at noon in the catacombs (${cb.crypt.total} px) and in snow (${cb.snowCold})`);
-    ok(JSON.stringify(cb.breathes) === JSON.stringify([['townsman', true], ['hound', true], ['proctor', true], ['golem', false], ['quiet', false], ['dirge', false], ['aegis', false], ['mites', false], ['hollow', true]]), 'breath: people and beasts breathe; the Golem, Aegis, ghosts and swarms do not');
+    ok(JSON.stringify(cb.breathes) === JSON.stringify([['townsman', true], ['hound', true], ['proctor', true], ['golem', false], ['quiet', false], ['dirge', false], ['aegis', false], ['mites', false], ['hollow', true], ['drowned', true]]), 'breath: people and beasts breathe; the Golem, Aegis, ghosts and swarms do not');
     ok(cb.own.night > 0 && cb.own.nightRm === 0 && cb.own.day === 0 && cb.own.tavern === 0, `breath: your own puffs rise from the bottom of the view at night (${cb.own.night} px); none with Reduce motion, by day or indoors by a fire`);
 
     // ------------------------------------------------------------------

@@ -149,7 +149,24 @@ He asked for it at 17:52. Until now the only feet you heard were your own. Now e
 
 Eight fights each, played by the test's own hand: seconds, and health lost. The numbers in the left column are the game's before this phase.
 
-BALTABLE
+| Who, and how he plays | Before | Now |
+|---|---|---|
+| Two Drowned Hollows, careless | 13.1 health | 15.1 |
+| Two Drowned Hollows, careful | 1.9 | 3.6 |
+| Two Drowned Hollows, standing still under their arms for 20 s | 123 | 82 |
+| One Drowned Hollow, saved by the wrist | could not be | nothing, in about 2 s |
+| The Dirge, with a sword | 3.3 s, 1.1 health | 13.4 s, nothing (it is dead before it has got to the naming) |
+| The Dirge, with a sword and one Murmur | could not be | 10.7 s, nothing |
+| The Dirge, answered three times and never struck | could not be | 24.1 s, nothing |
+| The Dirge, ignored for 30 s | 79 health | 11 |
+| The Chord-Warden, with a sword | 6.8 s, 27.9 health | 7.4 s, 15.1 |
+| The Chord-Warden, with a maul | 3.3 s, 14.1 health | 3.4 s, 0.8 |
+| The Chord-Warden, struck and then stood still for | could not be | 6.9 s, nothing |
+| The Chord-Warden, standing still for 30 s | 112 health | nothing |
+
+- **The Dirge's health went from 24 to 115.** At 24 a sword killed it before its first silence, and nobody would have heard what it is. What it is worth stays as it was.
+- The Longest Night comes out as it did before.
+- On this machine the four cost a tenth of a millisecond a frame, or less, for their rules. Eight Hollows in view draw their pictures once and keep them: 153 in forty seconds where the first build drew 415.
 
 ## How it is made
 
@@ -185,6 +202,8 @@ The four that were red on `main` in Phase 224, and `touches71`, are mended:
 - The Dirge can be met before Lyra sings her father's office. So a player may hear a naming before the book's own.
 - Phase 207 had a struck Chord-Warden ring as metal. It does not any more.
 - The books' House is grey stone, with no statues and no choir. The Chord-Wardens and their marble are the game's.
+
+- **An old fault, found and left.** On the Longest Night the first Hollow or hound of each group stands in the wall at its entrance and never comes. It has always been so. Letting them out makes the night a good deal harder, so the night's numbers would have to be done over: his to say.
 
 ## Checked
 

@@ -869,12 +869,15 @@ vec4 r3dLandmarks(float az, float te) {
       if (dirI === 0) { ua = 0; ub = 1; } else if (dirI === 1) { ua = 1; ub = 0; } else if (dirI === 3) { ua = 0; ub = 1; } else { ua = 1; ub = 0; }
       const side = (dirI >= 2) ? 0.8 : 1;
       const L = tex(name);
-      const a0 = B.vert(xa, ya, z0a, ua, vTopA - z0a, L, dec, MAT.wall, side, nx, ny, 0);
-      const b0 = B.vert(xb, yb, z0b, ub, vTopB - z0b, L, dec, MAT.wall, side, nx, ny, 0);
-      const b1 = B.vert(xb, yb, z1b, ub, vTopB - z1b, L, dec, MAT.wall, side, nx, ny, 0);
-      const a1 = B.vert(xa, ya, z1a, ua, vTopA - z1a, L, dec, MAT.wall, side, nx, ny, 0);
+      const a0 = B.vert(xa, ya, z0a, ua + uOff, vTopA - z0a, L, dec, MAT.wall, side, nx, ny, 0);
+      const b0 = B.vert(xb, yb, z0b, ub + uOff, vTopB - z0b, L, dec, MAT.wall, side, nx, ny, 0);
+      const b1 = B.vert(xb, yb, z1b, ub + uOff, vTopB - z1b, L, dec, MAT.wall, side, nx, ny, 0);
+      const a1 = B.vert(xa, ya, z1a, ua + uOff, vTopA - z1a, L, dec, MAT.wall, side, nx, ny, 0);
       B.quad(a0, b0, b1, a1); tris += 2;
     };
+    // (Phase 225) a wall under a roof that stands more than a storey is laid from the floor up, a storey at a time: what is painted on it
+    // (moss, a crack, a lamp's soot) is there once, on the lowest, and the stone above is moved along, so its courses do not stand in stacks
+    let uOff = 0; const storeys = !m.outdoor && !!m.ceil, SHIFT = [0, 0.5, 0.25, 0.75], STONE = /stone|marble|catacomb|mausoleum|rock|brick|cobble|flag|ashlar|slate|chalk|obsidian/;
     const EPS = 0.02;
     // a face piece between bottom (n) and top (s) lines along the edge, both linear in the edge parameter; clipped to
     // where s > n (+EPS), split at the crossing; v measured down from vTop (linear too)
@@ -900,10 +903,10 @@ vec4 r3dLandmarks(float az, float te) {
       const X0 = xa + (xb - xa) * t0, Y0 = ya + (yb - ya) * t0, X1 = xa + (xb - xa) * t1, Y1 = ya + (yb - ya) * t1;
       const U0 = ua + (ub - ua) * t0, U1 = ua + (ub - ua) * t1;
       const side = (dirI >= 2) ? 0.8 : 1, L = tex(name);
-      const a0 = B.vert(X0, Y0, z0a, U0, vTa - z0a, L, dec, MAT.wall, side, nx, ny, 0);
-      const b0 = B.vert(X1, Y1, z0b, U1, vTb - z0b, L, dec, MAT.wall, side, nx, ny, 0);
-      const b1 = B.vert(X1, Y1, z1b, U1, vTb - z1b, L, dec, MAT.wall, side, nx, ny, 0);
-      const a1 = B.vert(X0, Y0, z1a, U0, vTa - z1a, L, dec, MAT.wall, side, nx, ny, 0);
+      const a0 = B.vert(X0, Y0, z0a, U0 + uOff, vTa - z0a, L, dec, MAT.wall, side, nx, ny, 0);
+      const b0 = B.vert(X1, Y1, z0b, U1 + uOff, vTb - z0b, L, dec, MAT.wall, side, nx, ny, 0);
+      const b1 = B.vert(X1, Y1, z1b, U1 + uOff, vTb - z1b, L, dec, MAT.wall, side, nx, ny, 0);
+      const a1 = B.vert(X0, Y0, z1a, U0 + uOff, vTa - z1a, L, dec, MAT.wall, side, nx, ny, 0);
       B.quad(a0, b0, b1, a1); tris += 2;
     };
     // the fractional coordinates of an edge's two endpoints inside cell A (for its own height function)
@@ -928,7 +931,11 @@ vec4 r3dLandmarks(float az, float te) {
           if (!relief) { facePiece(cx, cy, k, na, nb, sa, sb, name, dec, sa, sb); continue; }
           // wall part above the block's own base, side part below it
           const ba = cellGround(m, cx, cy, ef[0], ef[1]), bb = cellGround(m, cx, cy, ef[2], ef[3]);
-          facePiece(cx, cy, k, Math.max(na, ba), Math.max(nb, bb), sa, sb, name, dec, sa, sb);
+          if (storeys && (sa - ba > 1.02 || sb - bb > 1.02)) {
+            const moved = STONE.test(name);
+            for (let s = 0; ba + s < sa - EPS || bb + s < sb - EPS; s++) { uOff = moved ? SHIFT[s & 3] : 0; facePiece(cx, cy, k, Math.max(na, ba + s), Math.max(nb, bb + s), Math.min(sa, ba + s + 1), Math.min(sb, bb + s + 1), name, s ? -1 : dec, ba + s + 1, bb + s + 1); }
+            uOff = 0;
+          } else facePiece(cx, cy, k, Math.max(na, ba), Math.max(nb, bb), sa, sb, name, dec, sa, sb);
           facePiece(cx, cy, k, na, nb, Math.min(ba, sa), Math.min(bb, sb), sideOf(cx, cy), -1, ba, bb);
         } else {
           // open ground (or a door cell): a rise toward the neighbour is a riser in this cell's side texture

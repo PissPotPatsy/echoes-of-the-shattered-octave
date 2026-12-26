@@ -153,6 +153,28 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       assert.ok(r.hush === undefined && r.voice === 60, JSON.stringify(r)); assert.ok(r.t > 22, JSON.stringify(r));
     });
 
+    await step('the mark of the verse never covers its head, near or far, and the names stand below it, clear of the lines at the top', async () => {
+      const r = await Q(() => { const out = [];
+        for (const d of [1.2, 1.7, 2.3, 3.2, 4.4]) for (const k of ['line', 'gap', 'naming']) {
+          __stage({ map: 'arena' in G.maps ? 'arena' : (G.maps.arena = buildArenaMap(), 'arena'), x: 9, y: 13 }); const e = __still(d); update(1 / 60); e.m225 = { k, t: k === 'gap' ? 0.7 : k === 'line' ? 1 : 3, dur: DIRGE225.DUR[k], n: 2, who: 'host', hit: true }; for (let i = 0; i < 3; i++) { ANIM.T += 1 / 60; animFrame(1 / 60); } render();
+          const s = e._screen, R = [], x = Engine.ctx, f = x.strokeRect, g = x.fillRect; x.strokeRect = function (a, b, c, h) { R.push([a, b, a + c, b + h]); return f.apply(this, arguments); }; x.fillRect = function (a, b, c, h) { if (x.fillStyle.startsWith('rgba(6, 5, 12')) R.push([a, b, a + c, b + h]); return g.apply(this, arguments); }; G.player.name = 'Wren Ashby'; const T = __written().filter((q) => q[2] < 130 && q[0] === 'Wren Ashby').filter((q, i) => i % 2).map((q) => q[2]); x.strokeRect = f; x.fillRect = g;
+          out.push({ d, k, s: s && [s.x0, s.y0, s.x1, s.y1].map((v) => +v.toFixed(1)), R: R.filter((q) => q[2] - q[0] < 40).map((q) => q.map((v) => +v.toFixed(1))), T: [...new Set(T)] }); }
+        return { out, H: VIEW_H, W: VW }; });
+      for (const q of r.out) {
+        assert.ok(q.s, 'drawn ' + JSON.stringify(q)); const [x0, y0, x1, y1] = q.s, head = y0 + (y1 - y0) * 0.3;
+        if (q.k === 'naming') { assert.ok(q.T.length === 4 && q.T.every((y) => y - 8 >= Math.min(head, 90) && y >= 80 && y <= r.H - 20), JSON.stringify(q)); continue; }
+        assert.ok(q.R.length >= 2, 'a mark ' + JSON.stringify(q)); for (const [a, b, c, h] of q.R) { assert.ok(a >= 0 && b >= 0 && c <= r.W && h <= r.H && c - a >= 8, JSON.stringify(q)); assert.ok(h <= y0 || a >= x1 || c <= x0, 'over it ' + JSON.stringify(q)); }
+      }
+    });
+    await step('what the fourth naming did is said when the naming is over, and not across the name', async () => {
+      const r = await Q(() => { __named(); const said = () => __said.some((t) => /Four times, which is/.test(t)); __until(() => G.player.hp < 400, 4); const o = { hit: said() }; __run(0.5); o.during = [said(), __k()]; __until(() => __k() !== 'naming', 2); __run(0.05); o.after = said(); __named(); __until(() => G.player.hp < 400, 4); __sing('tending'); o.cut = said(); return o; });
+      assert.ok(!r.hit && !r.during[0] && r.during[1] === 'naming' && r.after, JSON.stringify(r));
+    });
+    await step('a sword and nothing else needs until about its second silence, so everybody hears it; to answer it is quicker', async () => {
+      const r = await Q(() => { const go = (sing) => { const L = []; for (let n = 1; n <= 5; n++) { const R0 = Math.random; let sd = 7919 * n + 13; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 5; i++) rnd(); __stage(); const e = __foe('dirge', 4 + rnd() * 2, rnd() * 2 - 1, { hp: ENEMIES.dirge.hp }), c = Engine.cam; Math.random = rnd; let t = 0, gaps = 0, was = false; for (; t < 60 * 60 && !e.dead; t++) { G.keys = {}; G.player.hp = 400; G.player.voice = 50; G.noise = 0; const d = __d(e), k = __k(e), da = normAng(Math.atan2(e.y - c.y, e.x - c.x) - c.dir); if (k === 'gap' && !was) gaps++; was = k === 'gap'; c.dir += clamp(da, -0.067, 0.067); if (d > 1.15) G.keys = { w: true }; if (sing && k === 'gap' && e.m225.t > 0.35 && G.song.t <= 0) { G.attack.t = 0; castSong('murmur'); } if (d < 1.6 && Math.abs(da) < 0.45 && G.attack.t <= 0) attack('slash right'); update(1 / 60); G.state = 'play'; for (const q of G.ents) if (q.kind === 'enemy' && q !== e) q.dead = q.hidden = true; } G.keys = {}; Math.random = R0; L.push([+(t / 60).toFixed(1), gaps]); } return L; }; return { sword: go(false), sung: go(true), xp: ENEMIES.dirge.xp }; });
+      console.log('  ' + JSON.stringify(r)); const m = (L, i) => L.reduce((a, q) => a + q[i], 0) / L.length; assert.equal(r.xp, 24); assert.ok(r.sword.every((q) => q[1] >= 1) && m(r.sword, 1) >= 1.5 && m(r.sword, 1) <= 2.5, JSON.stringify(r)); assert.ok(m(r.sung, 0) < m(r.sword, 0) - 1.5, JSON.stringify(r));
+    });
+
     // ---- with nothing to sing with
     await step('with no voice left, in a Hushwarden\'s ring or under the Deacon\'s bell, a blow in the gap counts twice', async () => {
       const r = await Q(() => {
@@ -161,8 +183,8 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       const one = r.voice[0]; assert.ok(one > 0, JSON.stringify(r)); for (const k of ['none', 'ring', 'bell']) assert.equal(r[k][0], one * 2, k + ' ' + JSON.stringify(r));
     });
     await step('voiceless, with a sword and nothing else, it can still be beaten before it names you more than once', async () => {
-      const r = await Q(() => { __stage(); const e = __foe('dirge', 3, 0, { hp: 24 }); G.player.voice = 0; let sd = 77; const R0 = Math.random; Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647; let t = 0; for (; t < 60 * 60 && !e.dead; t++) { G.player.voice = 0; if (__k() === 'gap' && __d() < 1.6 && G.attack.t <= 0) attack('slash right'); update(1 / 60); } Math.random = R0; return { t: t / 60, lost: 400 - G.player.hp, dead: e.dead }; });
-      assert.ok(r.dead && r.lost <= 28, JSON.stringify(r));
+      const r = await Q(() => { __stage(); const e = __foe('dirge', 3, 0, { hp: ENEMIES.dirge.hp }); G.player.voice = 0; let sd = 77; const R0 = Math.random; Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647; let t = 0; for (; t < 60 * 60 && !e.dead; t++) { G.player.voice = 0; G.keys = __d() > 1.15 ? { w: true } : {}; if (__d() < 1.6 && G.attack.t <= 0) attack('slash right'); update(1 / 60); } G.keys = {}; Math.random = R0; return { t: t / 60, lost: 400 - G.player.hp, dead: e.dead }; });
+      assert.ok(r.dead && r.lost <= 14, JSON.stringify(r));
     });
     await step('two at once are not made impossible: the one Song serves for both, they do not name you together, and the Murmur is enough for each', async () => {
       const r = await Q(() => {
