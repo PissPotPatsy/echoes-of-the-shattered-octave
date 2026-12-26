@@ -2536,8 +2536,8 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
 #### The dungeons under the great cities (25 Dec; `story/Game Layer/The dungeons under the great cities (record).md`)
 - **Ruled (the owner, 4 Dec):** only a region's largest city is laid out by its note.
 - **Ruled (the owner, 25 Dec, 23:48):** "drop the 4 and keep the rest". No dungeons under **Sol-Luminary** (it hangs over a gulf: Book Two, Part Two Ch8-14, l.545), **Port Cantabile** (the dead go to the water: Book Two, Part One Ch4-7, l.124), **Bastion Fortis** (the Peaks bury their dead standing: Series Bible, l.213) or **Whisper-Grove** (the Whisper Catacombs are there already: Series Bible, l.225).
-- **Kept:** optional packs (Options, Mod dungeons), outside the story, under **Oakhaven, Cinderhold, Sandglass Bazaar and Null-Watch**. No book rules them out; none has catacombs there either. What Book Four has "under eight cities" (Part One, l.2081) is not shown.
-- **Invented [PROPOSED]:** the names of their stairs ("Oakhaven: catacomb stair 1").
+- **Kept:** optional packs (Options, Mod dungeons), outside the story, under **Oakhaven, Cinderhold, Sandglass Bazaar and Null-Watch**. No book rules them out; none has catacombs there either. What Lyra wonders at "under eight cities" (Book Four, Part One, l.2081) is not shown.
+- **Invented [PROPOSED]:** that catacombs and deeps lie under these four, and the names of their stairs ("Oakhaven: catacomb stair 1"). He kept the packs as optional extras; that does not make them canon.
 - **Put right:** every way out can be reached (13 of the first 24 could not); a catacomb wall in a mod dungeon no longer speaks of the lilac thread, which is the Whisper Catacombs' own.
 
 #### Phase 224: the Quiet Faith, and the Aegis's cloak (25 Dec; `story/Game Layer/Phase 224 - The Quiet Faith, and the Aegis's cloak (record).md`)

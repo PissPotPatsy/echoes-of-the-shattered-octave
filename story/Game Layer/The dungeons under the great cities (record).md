@@ -21,10 +21,10 @@ Four optional packs: two catacomb dungeons and one in the deeps under each of **
 
 | City | What was found |
 |---|---|
-| **All eight** | There is something "under eight cities", with a stair to each, and "the stairs were sealed" (Book Four, Part One, l.2081). The packs do not show it or name it |
+| **All eight** | There may be something "under eight cities", with a stair to each, and "the stairs were sealed": Lyra wonders at it, no more (Book Four, Part One, l.2081). The packs do not show it or name it |
 | **Cinderhold** | Eleven tiers going down into a volcano (Book Four, Part Two Ch5-8, l.2314), with the Deep Guilds' gallery cut below them (l.2468) |
 | **Null-Watch** | "Something is growing in the dark below the wall" (Series Bible, l.229). The packs do not show it |
-| **Oakhaven** | The town buries in its churchyard (Book One, l.308 and l.1951). No book speaks of catacombs there, and none rules them out |
+| **Oakhaven** | The town buries in its churchyard (Book One, l.308 and l.1951). No book speaks of catacombs there, and none rules them out. The Root vault lies "four hundred feet under Oakhaven" (Book One, l.3122); the packs do not come near it or show it |
 | **Sandglass Bazaar** | Nothing for or against. Burial in the Erg at dusk is the game's own [PROPOSED] (Vol VIII, the library's ghazals) |
 
 That the catacombs exist, and their names ("Oakhaven: catacomb stair 1"), are invented. He kept the four; the names stay **[PROPOSED]**.
