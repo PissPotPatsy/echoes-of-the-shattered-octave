@@ -66,7 +66,9 @@ const DIRGE225 = (() => {
   const rest = (e, s) => { e.m225 = null; mind(e).w = s; };
   const held = (e) => e.stun > 0 || !!e._p12netEnt;
   const doing = (e) => { if (e.dead) return null; if (isGuest()) { const f = e._m225g; return f && !held(e) ? { k: f.k, t: ANIM.T - f.T0 } : null; } return e.m225 && e.state === 'chase' && !held(e) ? e.m225 : null; };
-  function show(e) { if (!kindOf(e)) return null; const o = doing(e); if (!o) return null; const d = DUR[o.k]; return { mv: o.k, u: o.k === 'line' ? (o.t % d) / d : clamp(o.t / d, 0, 1) }; }
+  const second = (o) => o.k === 'line' && (isGuest() ? o.t >= B.line : o.n > 1);
+  const two = () => { try { return Object.values(MOVES221.FIGS).some((F) => F.sheet.sprite === 'dirge' && F.MOVES.line2); } catch (e) { return false; } };   // (js/figs225b.js may have the second line as a picture of its own)
+  function show(e) { if (!kindOf(e)) return null; const o = doing(e); if (!o) return null; const d = DUR[o.k]; return { mv: second(o) && two() ? 'line2' : o.k, u: o.k === 'line' ? (o.t % d) / d : clamp(o.t / d, 0, 1) }; }
   const code = (e) => (e.m225 && e.state === 'chase' ? LISTS.indexOf(e.m225.k) + 1 : 0);
   function heard(e, n) { const k = LISTS[n - 1] || null, f = e._m225g; if (!k) e._m225g = null; else if (!f || f.k !== k) e._m225g = { k, T0: ANIM.T }; }
 
@@ -166,7 +168,7 @@ const DIRGE225 = (() => {
     if (o.k !== 'line' && o.k !== 'gap') return; const c = cam(), d = Math.hypot(e.x - c.x, e.y - c.y); if (d > B.ear) return;
     const P = toView(e.x, e.y, ground(e.x, e.y) + (e.scale || 1) * 1.06 + 0.12); if (!P || P.x < -20 || P.x > VW + 20 || P.y > VIEW_H) return;
     try { if (P.x >= 0 && P.x < VW && P.y >= 0 && P.y < VIEW_H && Engine.depthAt(P.x, P.y) < P.depth - 0.5) return; } catch (err) { /* no depth: drawn */ }
-    const n = o.k === 'gap' ? 3 : isGuest() ? (o.t >= B.line ? 2 : 1) : o.n || 1, u = o.k === 'gap' ? 1 : clamp((o.t % B.line) / B.line, 0, 1), w = clamp(26 / Math.max(1, P.depth), 7, 15), h = Math.max(1.2, w * 0.13), x = P.x - w / 2, y = Math.max(8, P.y) - h * 6;
+    const n = o.k === 'gap' ? 3 : second(o) ? 2 : 1, u = o.k === 'gap' ? 1 : clamp((o.t % B.line) / B.line, 0, 1), w = clamp(26 / Math.max(1, P.depth), 7, 15), h = Math.max(1.2, w * 0.13), x = P.x - w / 2, y = Math.max(8, P.y) - h * 6;
     ctx.fillStyle = 'rgba(6,5,12,.5)'; ctx.fillRect(x - 1.5, y - 1.5, w + 3, h * 7 + 3);
     for (let i = 1; i <= 3; i++) {
       const Y = y + (i - 1) * h * 3; if (i < 3) { ctx.fillStyle = 'rgba(190,184,210,.3)'; ctx.fillRect(x, Y, w, h); const k = i < n ? 1 : i === n ? u : 0; if (k > 0) { ctx.fillStyle = '#c9c2dc'; ctx.fillRect(x, Y, w * k, h); } continue; }
@@ -189,7 +191,7 @@ const DIRGE225 = (() => {
   function hum() {
     for (const e of G.ents) {
       if (!kindOf(e)) continue; const o = alive(e) ? doing(e) : null; if (!o) { if (!alive(e) || !held(e)) e._m225s = null; continue; }
-      const two = o.k === 'line' && (isGuest() ? o.t >= B.line : o.n > 1), key = o.k === 'line' ? (two ? 'line2' : 'line1') : o.k, N = NOTES[key]; if (!e._m225s || e._m225s.key !== key) e._m225s = { key, i: 0 };
+      const key = o.k === 'line' ? (second(o) ? 'line2' : 'line1') : o.k, N = NOTES[key]; if (!e._m225s || e._m225s.key !== key) e._m225s = { key, i: 0 };
       if (!N) continue; const q = e._m225s, t = o.k === 'line' ? o.t % B.line : o.t;
       while (q.i < N.length && t >= N[q.i][0]) { const [, hz, d] = N[q.i++]; if (away(e) <= B.ear) sound(e, hz, d); }
     }

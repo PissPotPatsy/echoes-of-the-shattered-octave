@@ -63,16 +63,24 @@ const WARDEN225 = (() => {
   // on a guest's page: what the host sent. The fork and the stride stand where they are, so that is sent; the rest runs by the clock
   const near01 = (f) => f.p + (f.u - f.p) * clamp((ANIM.T - f.T0) / 0.12, 0, 1);
   const doing = (e) => { if (e.dead) return null; if (!isGuest()) return e.m225 && awake(e) ? e.m225 : null; const f = e._m225g; if (!f || e.stun > 0) return null; const d = DUR[f.k]; return { k: f.k, dur: d, t: f.u == null ? ANIM.T - f.T0 : near01(f) * d }; };
-  function show(e) { if (!kindOf(e) || e.dead || e.stun > 0) return null; const o = doing(e); return o ? { mv: o.k, u: clamp(o.t / o.dur, 0, 1) } : { mv: 'still', u: 0 }; }
+  // the pictures js/figs225b.js may have besides (every other stride with the other foot; coming up out of the floor; the arm coming down)
+  const has = (k) => { try { return Object.values(MOVES221.FIGS).some((F) => F.sheet.sprite === 'warden' && F.MOVES[k]); } catch (e) { return false; } };
+  const BR = 0.9, UP = 0.3;                                        // seconds the arm takes to come down, and of the ring's end it takes to stand up again, in the picture
+  function show(e) {
+    if (!kindOf(e) || e.dead || e.stun > 0) return null; const o = doing(e);
+    if (e._m225br > 0 && has('breaks')) return { mv: 'breaks', u: 1 - e._m225br / BR }; if (!o) return { mv: 'still', u: 0 }; const u = clamp(o.t / o.dur, 0, 1);
+    if (o.k === 'step' && e._m225l && has('stepL')) return { mv: 'stepL', u }; if (o.k === 'ring' && o.t > o.dur - UP && has('rise')) return { mv: 'rise', u: clamp((o.t - o.dur + UP) / UP, 0, 1) };
+    return { mv: o.k, u };
+  }
   // the five bits: 1 to 6 as in LISTS; 7 to 18 the fork, that far up; 19 to 24 that far into a stride; 25 still, and 26 to 31 a stride, with the arm gone
   function code(e) {
     const o = doing(e), b = broken(e); if (!o) return b ? 25 : 1; const u = clamp(o.t / o.dur, 0, 1);
     return o.k === 'lift' ? 7 + Math.round(u * 11) : o.k === 'step' ? (b ? 26 : 19) + Math.min(5, Math.floor(u * 6)) : LISTS.indexOf(o.k) + 1;
   }
   function heard(e, n) {
-    e.m225b = n >= 25; const f = e._m225g; let k = null, u = null;
+    const b = n >= 25; if (b && !e.m225b && n > 0) e._m225br = BR; e.m225b = b; const f = e._m225g; let k = null, u = null;
     if (n >= 26) { k = 'step'; u = (n - 26 + 0.5) / 6; } else if (n >= 19 && n <= 24) { k = 'step'; u = (n - 19 + 0.5) / 6; } else if (n >= 7 && n <= 18) { k = 'lift'; u = (n - 7) / 11; } else if (n > 1 && n <= LISTS.length) k = LISTS[n - 1];
-    if (!k) e._m225g = null; else if (!f || f.k !== k || (u != null && u < f.u)) e._m225g = { k, u, p: u, T0: ANIM.T }; else if (u !== f.u) { f.p = near01(f); f.u = u; f.T0 = ANIM.T; }
+    if (!k) e._m225g = null; else if (!f || f.k !== k || (u != null && u < f.u)) { e._m225g = { k, u, p: u, T0: ANIM.T }; if (k === 'step') e._m225l = !e._m225l; if (k === 'chip') mind(e).chips = Math.min(B.chips - 1, mind(e).chips + 1); } else if (u !== f.u) { f.p = near01(f); f.u = u; f.T0 = ANIM.T; }
   }
   // is its fork over someone, coming down, or ringing? (js/coda.js: nobody knocks on a tomb under that)
   const busy = (e) => { if (!alive(e)) return false; const o = doing(e); return !!o && /^(lift|drive|ring)$/.test(o.k); };
@@ -134,7 +142,7 @@ const WARDEN225 = (() => {
   const heavy = (w) => !!w && ((!!w.blunt && !w.innate && !w.ranged) || w.type === 'glass');
   function struck(e) {
     const m = mind(e), o = e.m225; if (broken(e) || m.c > 0 || (o && /^(drive|ring|chip)$/.test(o.k))) return;
-    m.chips++; st.chips++; if (m.chips >= B.chips) { e.m225b = true; e.m225 = null; m.bank = 0; st.arms++; both(TX.arm, 'good'); sfx('hit', { metal: true }, { blunt: true }); return; }
+    m.chips++; st.chips++; if (m.chips >= B.chips) { e.m225b = true; e._m225br = BR; e.m225 = null; m.bank = 0; st.arms++; both(TX.arm, 'good'); sfx('hit', { metal: true }, { blunt: true }); return; }
     both(m.chips === B.chips - 1 ? TX.chip2 : TX.chip, 'good'); act(e, 'chip', { back: o && o.k !== 'chip' ? o : null });   // (the fork stays as far up as it was)
   }
   // fn deals a blow: whichever of them it lands on, with something heavy, is cracked
@@ -154,7 +162,7 @@ const WARDEN225 = (() => {
     facing(e, heading(e));
     if (o && o.k === 'lift' && (dist > B.lets || !see || !level(e))) o = e.m225 = null;
     if (!o && !broken(e) && see && dist <= B.near && level(e)) { st.lifts++; act(e, 'lift'); o = e.m225; say(TX.lift, 'warn', 1800); }
-    if (!o && strides(e, dist)) { act(e, 'step'); o = e.m225; m.went = true; }
+    if (!o && strides(e, dist)) { act(e, 'step'); o = e.m225; m.went = true; e._m225l = !e._m225l; }
     if (!o) return true; if (o.k === 'step') { stride(e, o, c); return true; }
     o.t += c; if (o.t >= o.dur) { const a = heading(e), d = Math.min(dist, B.reach); act(e, 'drive', { x: e.x + Math.cos(a) * d, y: e.y + Math.sin(a) * d }); }
     return true;
@@ -174,9 +182,9 @@ const WARDEN225 = (() => {
   // ---------------------------------------------------------------- to the ear and the eye, on each page by what it is doing
   // the body is stone (js/audio.js, js/sound207.js); only the fork rings
   function from(e, fn) { let was = null, on = false; try { was = SPATIAL.current; SPATIAL.current = e; on = true; } catch (err) { /* not placed */ } try { fn(); } finally { if (on) SPATIAL.current = was; } }
-  function hear() {
+  function hear(dt) {
     for (const e of G.ents) {
-      if (!kindOf(e)) continue; const o = alive(e) ? doing(e) : null, k = o ? o.k : null, was = e._m225s || { k: null, n: 0 }; if (!o && !was.k) continue; const n = !o ? 0 : k === 'step' ? (o.t / o.dur >= B.at ? 1 : 0) : k === 'ring' ? (o.t >= B.hum ? 1 : 0) : 0;
+      if (!kindOf(e)) continue; if (e._m225br > 0) e._m225br -= dt; const o = alive(e) ? doing(e) : null, k = o ? o.k : null, was = e._m225s || { k: null, n: 0 }; if (!o && !was.k) continue; const n = !o ? 0 : k === 'step' ? (o.t / o.dur >= B.at ? 1 : 0) : k === 'ring' ? (o.t >= B.hum ? 1 : 0) : 0;
       if (k === was.k && n === was.n) continue; e._m225s = { k, n }; if (Math.hypot(e.x - cam().x, e.y - cam().y) > 12) continue;
       from(e, () => {
         if (k === 'step' && n) sfx('enemy', e.def, 'step'); else if (k === 'lift' && was.k !== 'lift' && was.k !== 'chip') sfx('enemy', e.def, 'turn');
@@ -194,13 +202,13 @@ const WARDEN225 = (() => {
     ctx.restore();
   }
 
-  function reset() { for (const k in told) delete told[k]; far = null; try { for (const e of G.ents) if (kindOf(e)) { e.m225 = e.m225m = e._m225g = e._m225s = e.m222f = null; e.m225b = false; } } catch (err) { /* no world */ } }
+  function reset() { for (const k in told) delete told[k]; far = null; try { for (const e of G.ents) if (kindOf(e)) { e.m225 = e.m225m = e._m225g = e._m225s = e._m225br = e.m222f = null; e.m225b = false; } } catch (err) { /* no world */ } }
   function wire() {
     const _eu = enemyUpdate; enemyUpdate = function (e) {
       if (alive(e)) { try { before(e); if ((e.state === 'idle' || e.state === 'investigate') && !(e.stun > 0)) { e.flash = false; wakes(e); return undefined; } } catch (err) { warnOnce('before', err); } }
       return _eu.apply(this, arguments);
     };
-    const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.state === 'play' && G.map && G.player) hear(); } catch (e) { warnOnce('hear', e); } return r; };
+    const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.state === 'play' && G.map && G.player) hear(dt); } catch (e) { warnOnce('hear', e); } return r; };
     const _dh = drawHUD; drawHUD = function () { try { draw(); } catch (e) { warnOnce('draw', e); } return _dh.apply(this, arguments); };
     // your swing: its clock from the moment it is thrown; what it lands on, at the strike (js/strike200.js calls this twice)
     const inStrike = () => { try { return !!STRIKE200.st.inStrike; } catch (e) { return false; } };
@@ -218,7 +226,7 @@ const WARDEN225 = (() => {
     if (sy && sy.extend) sy.extend('s225c', {
       host: () => { const L = spots(); return deafN || L.length ? [deafN].concat(...L.slice(0, 4).map((q) => q.map(q2))) : 0; },
       guest: (v) => {
-        if (!Array.isArray(v) || v.length > 9 || v.length % 2 !== 1 || !v.every((q) => typeof q === 'number' && Number.isFinite(q))) { far = far && { n: 0, s: [] }; return; } const was = far; far = { n: v[0], s: [] }; for (let i = 1; i < v.length; i += 2) far.s.push([v[i], v[i + 1]]);
+        if (!Array.isArray(v) || v.length > 9 || v.length % 2 !== 1 || !v.every((q) => typeof q === 'number' && Number.isFinite(q))) { far = { n: far ? far.n : 0, s: [] }; return; } const was = far; far = { n: v[0], s: [] }; for (let i = 1; i < v.length; i += 2) far.s.push([v[i], v[i + 1]]);
         if (was && far.n && far.n !== was.n) { G.hurtT = 0.45; try { FEEL.deafen(1.9, true); } catch (e) { /* cue only */ } }
       },
     });
