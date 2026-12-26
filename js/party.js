@@ -99,6 +99,8 @@ function partyChat() {
 G.party = null;
 function partyMax(id) { return COMPANIONS[id].hp + 4 * Math.max(0, ((G.player && G.player.level) || 1) - 1); }
 
+// (Phase 225) a noise a companion makes is made where the companion stands: what goes by sound goes there (js/drowned225.js)
+function partyNoise(n) { const e = partyEnt(); if (e && typeof DROWNED225 !== 'undefined' && DROWNED225) DROWNED225.from(e.x, e.y, () => addNoise(n)); else addNoise(n); }
 function partyEnt() { for (const id in G.maps) { const e = G.maps[id].entities.find(o => o.companion); if (e) return e; } return null; }
 function partyRemoveEnt() { for (const id in G.maps) { const L = G.maps[id].entities; for (let i = L.length - 1; i >= 0; i--) if (L[i].companion) L.splice(i, 1); } }
 function partyCampNpcs() {
@@ -175,7 +177,7 @@ function partyAbility() {
     let best = null, bd = 49;
     for (const o of G.ents) if (o.kind === 'enemy' && !o.dead && !o.hidden && o.state !== 'passive') { const d = dist2(o.x, o.y, e.x, e.y); if (d < bd) { bd = d; best = o; } }
     if (!best) { msg('Kaelen looks round for something to break and finds nothing.', '', 2000); return; }
-    P.cd = COMPANIONS.kaelen.ability.cd; addNoise(3); Audio_.sfx.crack();
+    P.cd = COMPANIONS.kaelen.ability.cd; partyNoise(3); Audio_.sfx.crack();
     e.x = best.x - (best.x - e.x) * 0.25; e.y = best.y - (best.y - e.y) * 0.25;
     partyHit(best, best.def.cacophony ? 40 : 26, true);
     for (const o of G.ents) if (o !== best && o.kind === 'enemy' && !o.dead && !o.hidden && dist2(o.x, o.y, best.x, best.y) < 9) o.stun = Math.max(o.stun || 0, 1.5);
@@ -183,7 +185,7 @@ function partyAbility() {
   } else {
     if (G.mutedT > 0 || G.ents.some(o => o.kind === 'enemy' && !o.dead && !o.hidden && o.def.quiet && dist2(o.x, o.y, e.x, e.y) < 16)) { msg('Lyra opens her mouth and nothing comes out. Not here.', 'bad', 2000); return; }
     const sung = !!G.flags.lyra_voice;
-    P.cd = COMPANIONS.lyra.ability.cd; addNoise(sung ? 3.6 : 3.0); Audio_.sfx.fifth();
+    P.cd = COMPANIONS.lyra.ability.cd; partyNoise(sung ? 3.6 : 3.0); Audio_.sfx.fifth();
     let n = 0; const stopped = [];
     // before her voice returns she whistles it, and a whistle can be aimed: the one you are looking at stops longest (R3)
     let aim = null;
@@ -239,7 +241,7 @@ function partyTick(dt) {
   if (P.id === 'kaelen' && foe) {
     const d = Math.sqrt(fd);
     if (d > 1.0) { tx = foe.x; ty = foe.y; sp = 2.4; }
-    else { e.atkT = (e.atkT || 0) - dt; if (e.atkT <= 0) { e.atkT = 1.3; partyHit(foe, rndi(5, 11) + Math.floor((G.player.level || 1) / 2), false); addNoise(0.8); } }
+    else { e.atkT = (e.atkT || 0) - dt; if (e.atkT <= 0) { e.atkT = 1.3; partyHit(foe, rndi(5, 11) + Math.floor((G.player.level || 1) / 2), false); partyNoise(0.8); } }
   } else if (P.id === 'lyra' && foe && Math.sqrt(fd) < 2.2) {
     // Lyra is a teacher, not a fighter: she backs away from anything that gets close, towards you
     const ax = e.x - foe.x + (c.x - e.x) * 0.5, ay = e.y - foe.y + (c.y - e.y) * 0.5, al = Math.hypot(ax, ay) || 1;

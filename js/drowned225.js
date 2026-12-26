@@ -50,8 +50,14 @@ const DROWNED225 = (() => {
     miss: 'Its arms come down where you were.', take: 'You take its wrist. Keep still, and make no sound.', slip: 'You lose the wrist, and what is in it wakes.', listen: 'It is listening. Wait until its hands move again.',
     out: 'Something comes up out of its mouth, and comes apart in the air.', free: 'It is still a Hollow. It is only that nobody else is in it now.', prompt: 'E: take its wrist',
     burst: 'What is in {0} bursts, and everything it ever ate comes out at once. The Hollow goes down with it.', to: 'It says, to nobody: "{0}"',
-    words: ['One more plate.', 'Four of us tonight.', 'Dark so early now.', 'I won\'t be long.', 'Your turn, then mine.', 'And the small one.', 'That is not so.', 'Are you at home?', 'It never stays clean.', 'A little more flour.', 'Hush now, little one.', 'Mind how you go.', 'Enough for the night.', 'Before the rain comes.', 'It wants more salt.', 'Nearly done now, love.'],   // by number: js/figs225a.js says what each is
-    left: ['A Hollow, washing a plate that has no dirt on it.', 'A Hollow, laying a table.', 'A Hollow, lighting a lamp that has no oil.', 'A Hollow, putting a coat over its arm.', 'A Hollow, at a pump that is not there.', 'A Hollow, taking loaves out of a basket.', 'A Hollow, making a point in an old argument.', 'A Hollow, knocking at a door, and waiting.', 'A Hollow, sweeping a floor.', 'A Hollow, kneading bread.', 'A Hollow, rocking a child.', 'A Hollow, waving somebody off from a gate.', 'A Hollow, chopping wood.', 'A Hollow, sowing.', 'A Hollow, stirring a pot.', 'A Hollow, brushing out the hair.'], leftAny: 'A Hollow, busy with something that is not there.',
+    // by the gesture's name (js/figs225a.js FIGS225A.names): what it says, three or four words, and what is seen of it when it is alone in there
+    words: { plate: 'One more plate.', table: 'Four of us tonight.', lamp: 'One more to light.', coat: 'I won\'t be long.', pump: 'Your turn, then mine.', basket: 'And the small one.', argue: 'That is not so.', knock: 'Are you at home?', sweep: 'It never stays clean.', knead: 'A little more flour.', child: 'There now, little one.', wave: 'Mind how you go.', chop: 'Enough for the night.', sow: 'Before the rain comes.', stir: 'It wants more salt.', brush: 'Nearly done now, love.', card: 'Best of the fleece.' },
+    left: {
+      plate: 'A Hollow, washing a plate that is not there.', table: 'A Hollow, laying a table that is not there.', lamp: 'A Hollow, lighting a lamp that is not there.', coat: 'A Hollow, putting a coat that is not there over its arm.', pump: 'A Hollow, at a pump that is not there.', basket: 'A Hollow, giving loaves out of a basket that is not there.',
+      argue: 'A Hollow, making its point to somebody who is not there.', knock: 'A Hollow, knocking at a door that is not there.', sweep: 'A Hollow, sweeping with a broom that is not there.', knead: 'A Hollow, kneading bread that is not there.', child: 'A Hollow, rocking a child that is not there.', wave: 'A Hollow, waving off somebody who is not there.',
+      chop: 'A Hollow, chopping wood that is not there.', sow: 'A Hollow, sowing seed that is not there.', stir: 'A Hollow, stirring a pot that is not there.', brush: 'A Hollow, brushing its hair with a brush that is not there.', card: 'A Hollow, carding wool that is not there.',
+    },
+    leftAny: 'A Hollow, busy with something that is not there.',
   };
   const LISTS = { drowned: ['loop', 'stop', 'scream', 'thrown', 'cast', 'wrist', 'out'] }, L = LISTS.drowned;
   const DUR = { drowned: { loop: B.loop, stop: B.stop, scream: B.scream, thrown: B.thrown, cast: 1.6, wrist: B.wrist, out: B.out } }, D = DUR.drowned;
@@ -70,12 +76,15 @@ const DROWNED225 = (() => {
   // ---------------------------------------------------------------- what it is doing
   const act = (e, k, o) => { e.m225 = Object.assign({ k, t: 0, dur: D[k] }, o || {}); return e.m225; };
   const asleep = (e) => !e.m225 || e.m225.k === 'loop' || e.m225.k === 'stop' || !!e.m225.bed;
-  // each keeps one of the five, by its place among its own kind on this map
+  // each keeps one gesture, by its place among its own kind on this map, counted from the map's own number: they do not begin again in
+  // every place, or most of them would never be seen. (In the Grove Halder lays his table and another lights the lamps already: numbers 1 and 2)
+  const FROM = { whispergrove: 3, catacombs: 6, p16d_lower: 9, deepwoods: 12, procdungeon: 14 };
   // (the owner, 25 Dec 2026, 17:52: "make as many as you can be doing something different such as in life"): no two on a map have the
   // same while there are others left, and no two are at the same moment of it
   let loops = 0; const total = () => { if (loops) return loops; let n = 5; try { const g = FIGS225A.loops; n = Array.isArray(g) ? g.length : g | 0; } catch (err) { /* no figures */ } return (loops = clamp(n || 5, 1, 31 - LOOP0)); };
+  const PLAIN = ['plate', 'table', 'lamp', 'coat', 'pump'], nameOf = (n) => { try { return FIGS225A.names[n]; } catch (err) { return PLAIN[n]; } };
   function place(e) { if (e.m225i == null) { let i = 0; for (const q of G.ents) if (kindOf(q)) { if (q.m225i == null) q.m225i = i; i++; } if (e.m225i == null) e.m225i = 0; } return e.m225i; }
-  const numberOf = (e) => (e.m225n != null ? e.m225n : (e.m225n = place(e) % total())), phase = (e) => (place(e) * 0.618) % 1;
+  const numberOf = (e) => (e.m225n != null ? e.m225n : (e.m225n = ((FROM[G.mapId] || 0) + place(e)) % total())), phase = (e) => (place(e) * 0.618) % 1;
   function sleep(e) { e.state = 'idle'; e.alertT = 0; e.m225e = e.m225r = null; e.m225q = e.m225u = e.m225w = 0; e.m225s = false; act(e, 'loop'); face(e, e.m225f); }
   function listen(e) { S.st.stops++; act(e, 'stop'); if (hyp(e.x - host().x, e.y - host().y) < 8) every('stop', 5, () => say(TX.stop, 'warn', 2400)); }
   // it is awake: it screams, if it has not already in this waking
@@ -85,11 +94,11 @@ const DROWNED225 = (() => {
   // ---------------------------------------------------------------- what it hears
   // keep: this long it goes on after it, over and above the three seconds (a thrown stone, as long as it holds others)
   function hear(e, x, y, who, keep) {
-    e.m225e = { x, y, who, fresh: true }; e.m225q = -(keep || 0); if (who !== 'stone') e.m225u = 0; const o = e.m225;
+    e.m225e = { x, y, who, fresh: true }; e.m225q = -(keep || 0); if (who === 'host' || who === 'guest') e.m225u = 0; const o = e.m225;
     if (!o || (e.state !== 'chase' && o.k === 'loop')) { if (e.state !== 'chase') listen(e); } else if (o.k === 'stop') { if (o.t >= B.grace) o.heard = true; } else if (o.k === 'wrist') slips(e, o);
   }
   const still = (e) => { try { return (KIT12.inSilence && KIT12.inSilence(e.x, e.y)) || NARROW28.inPatch(e.x, e.y); } catch (err) { return false; } };   // inside a quiet of your own making nothing hears (js/kit12.js, js/narrow28.js)
-  // a sound at (x, y). who: 'host', 'guest', or 'stone' (something thrown); far: heard this far, whatever its loudness
+  // a sound at (x, y). who: 'host', 'guest', 'friend' (whoever is with you), or 'stone' (something thrown); far: heard this far, whatever its loudness
   function sound(x, y, loud, who, far) {
     if (isGuest() || (!far && !(loud > 0))) return; let r = far;
     if (!far) { try { if (who === 'host' && GEAR87.special('hush')) loud = Math.max(0, (loud - 1.9) * 0.5); } catch (err) { /* no such gear */ } r = (B.ears[0] + loud * B.ears[1] + (G.flags.thread_kept ? 0.8 : 0)) * (typeof UPG !== 'undefined' && UPG.weatherFx ? UPG.weatherFx.hear : 1); }
@@ -170,7 +179,8 @@ const DROWNED225 = (() => {
   // before the game's step: struck, staggered, netted, sent at somebody, or called off
   function before(e) {
     host(); if (e._m225w) { e._m225w = false; if (e.s200 === 'wind') e.s200 = null; }
-    const f = e.hpMax > 0 ? e.hp / e.hpMax : 1, lost = e._m225h != null && f < e._m225h - 1e-4; e._m225h = f; let o = e.m225;
+    const f = e.hpMax > 0 ? e.hp / e.hpMax : 1; if (e._m225m !== e.hpMax) { if (e._m225m != null && e._m225h !== 2) e._m225h = null; e._m225m = e.hpMax; }   // (a partner come or gone: js/partner19.js counts its health another way, and that is not a wound)
+    const lost = e._m225h != null && f < e._m225h - 1e-4; e._m225h = f; let o = e.m225;
     if (e.state === 'investigate') { const v = e.investigation; delete e.investigation; e.state = 'idle'; if (v && Number.isFinite(v.x) && Number.isFinite(v.y)) hear(e, v.x, v.y, 'stone'); o = e.m225; }   // a stone, as it draws others
     if (!o) o = act(e, 'loop');
     if (e.state === 'chase' && asleep(e) && !lost) {                 // sent at you: it starts awake, and knows where you are
@@ -185,7 +195,7 @@ const DROWNED225 = (() => {
     const o = e.m225; if (e.stun > 0 || pinned(e) || e._tg) return; o.t += dt; (ACTS[o.k] || ACTS.loop)(e, o, dt); if (e.m225 !== o || o.k !== 'loop') return;
     const h = host(), d = hyp(h.x - e.x, h.y - e.y); if (d > B.near) { const g = at('guest'); if (!g || G.flags.p225_seen || hyp(g.x - e.x, g.y - e.y) > B.near) return; }
     if (!G.flags.p225_seen) { G.flags.p225_seen = true; both(TX.seen, 'warn', 5200); e.m225t = B.says[0]; return; }
-    if ((e.m225t = (e.m225t == null ? B.says[0] * 0.5 + place(e) % 5 : e.m225t) - dt) <= 0) { e.m225t = B.says[1] + place(e) % 5; if (TX.words[numberOf(e)] && (los(e.x, e.y, h.x, h.y) || d > B.near)) every('says', 3, () => say(TX.to.replace('{0}', TX.words[numberOf(e)]), 'voice', 3200)); }
+    if ((e.m225t = (e.m225t == null ? B.says[0] * 0.5 + place(e) % 5 : e.m225t) - dt) <= 0) { e.m225t = B.says[1] + place(e) % 5; const w = TX.words[nameOf(numberOf(e))]; if (w && (los(e.x, e.y, h.x, h.y) || d > B.near)) every('says', 3, () => say(TX.to.replace('{0}', w), 'voice', 3200)); }
   }
 
   // ---------------------------------------------------------------- the hand, and the note
@@ -198,7 +208,7 @@ const DROWNED225 = (() => {
   const doing = (e) => { if (isGuest()) { const f = e._m225g; return f ? { k: f.k, g: f.g, f: f.f, t: ANIM.T - f.T0, dur: D[f.k] } : null; } return e.m225 || (e.state === 'idle' ? { k: 'loop', t: 0, dur: 1 } : null); };
   const takeable = (e) => { const o = doing(e); return !!o && (o.k === 'loop' || (o.k === 'cast' && (isGuest() || (e.m225u || 0) >= B.unheard))) && e.state !== 'passive'; };
   function take(who) {
-    const h = inHand(at(who)); if (!h) return false; const e = h[0], w = at(who); if (!h[1]) { if (e.m225 && e.m225.k === 'stop') { if (who === 'guest') tellG(TX.listen, 'warn'); else say(TX.listen, 'warn', 2200); return true; } return false; }
+    const h = inHand(at(who)); if (who === 'guest' && !(h && h[1])) { if (at(who)) tellG(TX.listen, 'warn'); return false; } if (!h) return false; const e = h[0], w = at(who); if (!h[1]) { if (e.m225 && e.m225.k === 'stop') { say(TX.listen, 'warn', 2200); return true; } return false; }
     S.st.wrists++; act(e, 'wrist', { who, hx: w.x, hy: w.y, hp: w.hp, bed: e.state !== 'chase' }); if (who === 'guest') tellG(TX.take, 'warn'); else say(TX.take, 'warn', 2400); return true;
   }
   const self = () => { const c = cam(); return { x: c.x, y: c.y, dir: c.dir, feet: feetOf(G.player) }; };
@@ -222,7 +232,7 @@ const DROWNED225 = (() => {
   // m225p: { mv, dur, T0, then, next, ph }: a move kept up for `dur` from T0, then the one after it (which takes `next`); ph: how far into a loop it begins
   function person(x, y, f, n, out, def) {
     const room = [-1, 0, 1].every((i) => [-1, 0, 1].every((j) => !G.map.isBlocked((x + i) | 0, (y + j) | 0)));   // (solid only where there is a way round)
-    const g = { kind: 'deco', sprite: def ? def.sprite : 'drowned', x, y, scale: def && def.scale || 1, yOff: def && def.yOff || 0, facing: f, gaze: f, solid: room, radius: 0.28, transient: true, _fx19: true, _decor: true, label: TX.left[n] || TX.leftAny, m225p: out ? { mv: 'out', dur: B.out, T0: S.clock, then: 'loop' + n, ph: (n * 0.618) % 1 } : { mv: 'loop' + n, dur: B.loop, T0: 0, then: null, ph: (n * 0.618) % 1 } }; G.ents.push(g); return g;
+    const g = { kind: 'deco', sprite: def ? def.sprite : 'drowned', x, y, scale: def && def.scale || 1, yOff: def && def.yOff || 0, facing: f, gaze: f, solid: room, radius: 0.28, transient: true, _fx19: true, _decor: true, label: TX.left[nameOf(n)] || TX.leftAny, m225p: out ? { mv: 'out', dur: B.out, T0: S.clock, then: 'loop' + n, ph: (n * 0.618) % 1 } : { mv: 'loop' + n, dur: B.loop, T0: 0, then: null, ph: (n * 0.618) % 1 } }; G.ents.push(g); return g;
   }
   const stood = new Map();                                            // the saved foe (or, on a guest's page, its place) -> the person
   function stand(e, out) { const g = stood.get(e); if (g && G.ents.indexOf(g) >= 0) return; stood.set(e, person(e.x, e.y, e.m225f != null ? e.m225f : normAng(numberOf(e) * 2.4 + 0.6), numberOf(e), out, e.def)); }
@@ -277,7 +287,7 @@ const DROWNED225 = (() => {
   const tidy = () => { const f = G.flags; if (!f) return; if (f.p225_saved !== undefined && !(Number.isInteger(f.p225_saved) && f.p225_saved >= 0 && f.p225_saved <= 999)) delete f.p225_saved; if (f.p225_seen !== undefined && f.p225_seen !== true) delete f.p225_seen; };
 
   function wire() {
-    let inFoe = 0, from = 'host';
+    let inFoe = 0, from = 'host', spot = null;
     const _eu = enemyUpdate; enemyUpdate = function (e, dt) {
       const mine = alive(e) && e.state !== 'passive'; inFoe++;
       try {
@@ -291,7 +301,8 @@ const DROWNED225 = (() => {
         return r;
       } finally { inFoe--; }
     };
-    const _an = addNoise; addNoise = function (n) { const r = _an.apply(this, arguments); try { if (!inFoe && Number(n) >= B.min && G.noise > 0) { const w = at(from); if (w) sound(w.x, w.y, G.noise, from); } } catch (e) { warnOnce('noise', e); } return r; };
+    const _an = addNoise; addNoise = function (n) { const r = _an.apply(this, arguments); try { if (!inFoe && Number(n) >= B.min && G.noise > 0) { const w = spot || at(from); if (w) sound(w.x, w.y, G.noise, spot ? 'friend' : from); } } catch (e) { warnOnce('noise', e); } return r; };
+    api.from = (x, y, fn) => { const was = spot; spot = { x, y }; try { return fn(); } finally { spot = was; } };   // what is done in fn sounds from there
     const _un = updateNarrow; updateNarrow = function (dt, moving, running) { const r = _un.apply(this, arguments); try { if (moving && G.noise > 0 && G.state === 'play') footfalls(G.player, 'host', true, running, isWorn('a_p114g_boots')); } catch (e) { warnOnce('steps', e); } return r; };
     // a blow that lands: it is after the place it came from, however far that was
     const struck = (who, fn) => { const was = []; for (const e of G.ents) if (alive(e) && e.state !== 'passive') was.push([e, e.hp, asleep(e) ? e.state : null]); const r = fn(); for (const [e, hp, st] of was) if (alive(e) && e.hp < hp) { const w = at(who); if (st) e.state = st; if (w) e.m225e = { x: w.x, y: w.y, who, fresh: true }; e.m225q = e.m225u = 0; e._m225h = 2; } return r; };
@@ -314,7 +325,7 @@ const DROWNED225 = (() => {
       if (sy && sy.onGuestAction) sy.onGuestAction((a) => { if (a && a.a === 'p.s225' && G.state === 'play') take('guest'); });
       if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const _pi = PARTNER19.input; PARTNER19.input = function () { const a = arguments, was = from; from = 'guest'; try { return struck('guest', () => _pi.apply(this, a)); } finally { from = was; } }; }
     } catch (e) { warnOnce('co-op', e); }
-    FIGHTS225.add('drowned', { step, code, heard, show, LISTS });
+    FIGHTS225.add('drowned', { step, code, heard, show, last: lastWords, LISTS });
   }
   const api = { step, show, code, heard, sound, prompt, take, inTime, free, note, lastWords, person, hasMove, reset, S, B, TX, LISTS, DUR, kindOf, get clock() { return S.clock; } };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
