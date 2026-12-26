@@ -149,7 +149,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       const hollow = animSpawnDeath(hydrate({ kind: 'enemy', type: 'drowned', x: 3, y: 3 }));
       check(hollow.dieStyle === 'sink', 'water Hollow sinks');
       animDying(hollow, 0.7);
-      check(hollow.deathStage > 0 && hollow.animAlpha < 1, 'sinking advances clipping and fade');
+      check(hollow.deathStage > 0 && (hollow.m203as === 'sunk' || hollow.animAlpha < 1), 'sinking advances clipping and fade (a moving figure goes under by its own picture, solid to the end: js/figs225a.js)');
       animDying(hollow, 2); check(hollow.dead && hollow.hidden && !hollow.corpse, 'sunken Hollow disappears');
       G.map = map;
       const dry = animSpawnDeath(hydrate({ kind: 'enemy', type: 'drowned', x: 23, y: 4 }));
