@@ -30,7 +30,8 @@
 //    * KEEPERS. Marl, Tansy and Jory hum the ground under your lead. A Hollow that reaches a keeper outside lamp-light stands beside
 //      them and, in five seconds, the keeper falls quiet: kept. A kept keeper is warm, not hurt, and can be called back (hold E beside
 //      them: you find their note and give it back). Everything kept is returned at first light: a gift and a catastrophe at once.
-//    * FOES. Hollows (slow, come toward a held voice, 8 hp, they sit down when stilled), cacophony hounds (fast, come for the singer),
+//    * FOES. Hollows (slow, come toward a held voice, 8 hp, they sit down when stilled; since Phase 225 they are silent, they do no
+//      harm to health, and a hand on the wrist sits one down: see `lean` and `aside`), cacophony hounds (fast, come for the singer),
 //      pale moths (come for the lamps). ALL their attacks are telegraphed (a wind-up) and can be walked out of; lamp-light disarms them;
 //      nothing attacks inside the Stone's nook while a flank lamp burns. There is NO unavoidable damage and no death: a fall (hp 0)
 //      carries you to the Stone, winded (a third fall ends the night).
@@ -83,7 +84,7 @@ const LONGNIGHT17 = (function () {
     TELE: 7,                                       // seconds of warning before a group comes in
     CAP: 10,                                       // foes alive at once
     FOE: {
-      hollow: { hp: 8, dmg: [1, 2], speed: 0.95, reach: 0.95, wind: 0.9, cool: 2.4, xp: 5, lightSlow: 0.4, voice: 3 },
+      hollow: { hp: 8, dmg: [0, 0], speed: 0.95, reach: 0.95, wind: 0.9, cool: 2.4, xp: 5, lightSlow: 0.4, voice: 3 },
       hound: { hp: 14, dmg: [2, 5], speed: 2.15, reach: 1.0, wind: 0.5, cool: 1.5, xp: 9, lightSlow: 0.35 },
       moth: { hp: 10, speed: 1.7, xp: 4 },
     },
@@ -575,11 +576,11 @@ const LONGNIGHT17 = (function () {
 
   // ---------------------------------------------------------------- the catalogue: foes, people
   const ENEMY_DEFS = {
-    p17n_hollow: { name: TX.enemy.hollow.name, sprite: 'ln17_hollow', hp: B.FOE.hollow.hp, dmg: B.FOE.hollow.dmg.slice(), speed: B.FOE.hollow.speed, reach: B.FOE.hollow.reach, scale: 1, xp: B.FOE.hollow.xp, p17n: 'hollow', desc: TX.enemy.hollow.desc },
+    p17n_hollow: { name: TX.enemy.hollow.name, sprite: 'ln17_hollow', hp: B.FOE.hollow.hp, dmg: B.FOE.hollow.dmg.slice(), speed: B.FOE.hollow.speed, reach: B.FOE.hollow.reach, scale: 1, xp: B.FOE.hollow.xp, p17n: 'hollow', own: 'ln17_hollow', desc: TX.enemy.hollow.desc },
     p17n_hound: { name: TX.enemy.hound.name, sprite: 'hound', hp: B.FOE.hound.hp, dmg: B.FOE.hound.dmg.slice(), speed: B.FOE.hound.speed, reach: B.FOE.hound.reach, cacophony: true, noiseLure: true, scale: 0.8, xp: B.FOE.hound.xp, p17n: 'hound', desc: TX.enemy.hound.desc },
     p17n_moth: { name: TX.enemy.moth.name, sprite: 'hushmoth', hp: B.FOE.moth.hp, dmg: [0, 0], speed: B.FOE.moth.speed, reach: 0.6, hushkin: true, moth: true, scale: 0.8, yOff: -0.15, xp: B.FOE.moth.xp, p17n: 'moth', desc: TX.enemy.moth.desc },
   };
-  const VOICE_DEFS = { p17n_hollow: { style: 'breathy', f0: 138, fs: 1.0 }, p17n_hound: { style: 'beast', f0: 150, fs: 0.9 }, p17n_moth: { style: 'silent' } };
+  const VOICE_DEFS = { p17n_hollow: { style: 'silent' }, p17n_hound: { style: 'beast', f0: 150, fs: 0.9 }, p17n_moth: { style: 'silent' } };
   const KEEPERS = [
     { id: 'p17n_marl', key: 'marl', first: 'Marl', sprite: 'ln17_marl', portrait: 'townsman' },
     { id: 'p17n_tansy', key: 'tansy', first: 'Tansy', sprite: 'ln17_tansy', portrait: 'townswoman' },
@@ -613,7 +614,7 @@ const LONGNIGHT17 = (function () {
       tune: B.TUNE0, warm: 100, oil: B.OIL.start, shelf: B.OIL.shelf, shelfT: 0, cold: false,
       lamps: LAMPS.map((p, i) => ({ i, x: p[0], y: p[1], oil: 100, glow: 0.9, lit: true, moth: null, low: false, e: null })),
       keepers: KEEPERS.map((K, i) => ({ i, K, state: 'held', e: null, hollowT: 0, callT: 0, home: KEEPER_AT[i] })),
-      falls: 0, verses: 0, versePts: 0, scores: [], mothKills: 0, hollowStilled: 0, houndKills: 0,
+      falls: 0, verses: 0, versePts: 0, scores: [], mothKills: 0, hollowStilled: 0, sat: [], houndKills: 0,
       sung: false, sing: null, callIdx: -1, rest: 0, restFade: 0,
       queue: [], tele: null, told: {}, missing: { drip: false, breath: false, wind: false, steps: false }, lastTold: -1e9,
       rank: -1, newBest: false, dawnT: 0, bell: 0, spawned: 0, cap: [],
@@ -789,26 +790,72 @@ const LONGNIGHT17 = (function () {
   }
   const keeperEnt = (i) => (G.maps && G.maps[GAL] ? G.maps[GAL].entities.find((e) => e._keeper === i) : null);
 
+  // ---------------------------------------------------------------- the Hollows of that night (Phase 225)
+  // The owner's approved entry (Phase 220, 15): they "should never fight like it". "Not hostile. Not dangerous." (Vol I, l.506) One
+  // stands too close, a hand out for its gesture, for the 0.9 s its blow took: your note slips, three of your voice as before, and
+  // the verse breaks. Your health is never touched [PROPOSED]. By that night most are "silent, and moved" (Book Four, l.1190), so they
+  // have no voice. "each of them stopping when she touched him" (Book One, l.3314): a hand on the wrist, and it sits, as at a blow.
+  const OWN = { lean: 'A Hollow stands too close, one hand out for something that is not there, and your note slips.', prompt: 'E: turn it aside' };   // (plain strings: no French is made for them)
+  const HAND = { reach: 1.35, aim: 0.6, sat: 6, on: 1.6, sitT: 1.4, edge: 1.6, make: 1.6 };   // on: it keeps on with its gesture this long before it sits; edge: and this long at the edge of a lamp's light, which it makes up afterwards, so much faster
+  // The owner, 25 Dec 2026 (17:52): "make as many as you can be doing something different such as in life". Each has a gesture by a
+  // number, the lowest that nobody on the floor has; when all are taken, the one that fewest have. And each its own time for it.
+  const gestures = () => { try { const g = FIGS225A.gestures, n = Array.isArray(g) ? g.length : g; return n > 0 ? Math.min(64, n | 0) : 5; } catch (er) { return 5; } };
+  function deal() {
+    const N = gestures(), c = new Array(N).fill(0); for (const e of G.map.entities) if (isHollow(e)) c[e._ln.n % N]++; for (const g of R.sat) if (g.m225p.then) c[g._n % N]++;
+    let b = 0; for (let i = 1; i < N; i++) if (c[i] < c[b]) b = i; return b;
+  }
+  const isHollow = (e) => !!(e && e._ln && e._ln.kind === 'h' && !e.dead && !e.hidden);
+  function lean(e, d0) {
+    const p = player(); if (p) p.voice = Math.max(0, p.voice - (d0.voice || 0));
+    const v = R.sing ? endSing('lean') : null; if (!v || v.played < 1.5) say(OWN.lean, 'warn', 2600);
+  }
+  // the Hollow you could lay a hand on: near, before you, on nothing's far side
+  function inHand() {
+    if (!live() || R.rest > 0) return null; const c = cam(); let best = null, bd = HAND.reach;
+    for (const e of G.map.entities) { if (!isHollow(e)) continue; const d = hyp(e.x - c.x, e.y - c.y); if (d < bd && Math.abs(normAng(Math.atan2(e.y - c.y, e.x - c.x) - c.dir)) <= HAND.aim && los(c.x, c.y, e.x, e.y)) { bd = d; best = e; } }
+    return best;
+  }
+  function aside() {
+    const e = inHand(); if (!e) return false; let q = null; try { q = Engine.pick(G.ents, USE_RANGE); } catch (er) { q = null; }
+    if (q && q !== e && (q.kind === 'npc' || (q.kind === 'deco' && q.use))) return false;   // (you are looking at a lamp, or a keeper: that comes first)
+    killEnemy(e, false); return true;
+  }
+  const prompt = () => (inHand() ? OWN.prompt : '');
+  // it stays where it sat, a thing of this page and no foe, when there is a figure of it that sits (js/figs225a.js)
+  function sits(e) {
+    if (typeof DROWNED225 === 'undefined' || !DROWNED225 || !DROWNED225.hasMove(e.sprite, 'sit')) return;
+    const g = { kind: 'deco', sprite: e.sprite, x: e.x, y: e.y, scale: e.def.scale || 1, facing: Number.isFinite(e.facing) ? e.facing : 0, solid: false, radius: 0.28, transient: true, _decor: true, _fx19: true, label: TX.enemy.hollow.name, _n: e._ln.n, m225p: { mv: 'gesture' + e._ln.n, ph: e._ln.ph, dur: HAND.on, T0: DROWNED225.clock, then: 'sit', next: HAND.sitT } };
+    G.map.entities.push(g); R.sat.push(g); if (R.sat.length > HAND.sat) { const o = R.sat.shift(), i = G.map.entities.indexOf(o); if (i >= 0) G.map.entities.splice(i, 1); }
+  }
+  // what one is doing, for its picture (js/fights225.js): it leans; or it stands, and does its gesture, one of five by its number
+  function show(e) {
+    const L = e._ln; if (!L || e.stun > 0) return null; if (L.st === 'wind') { const k = 'lean' + L.n; return { mv: typeof DROWNED225 !== 'undefined' && DROWNED225 && DROWNED225.hasMove(e.sprite, k) ? k : 'lean', u: clamp(1 - L.wind / B.FOE.hollow.wind, 0, 1) }; }
+    if (L.go) return null; const mv = 'gesture' + L.n; if (typeof DROWNED225 !== 'undefined' && DROWNED225) DROWNED225.inTime(e, mv, L.ph); return { mv, u: 0 };
+  }
+
   // ---------------------------------------------------------------- spawning and the foes
-  function spawnFoe(kind, from, k) {
+  function spawnFoe(kind, from, k, hold) {
     const m = G.map; if (!m) return null;
     const type = kind === 'h' ? 'p17n_hollow' : kind === 'd' ? 'p17n_hound' : 'p17n_moth';
     const o = MOUTH[from], off = ((k % 3) - 1) * 0.8;
     const x = o[0] + (from === 'S' ? off : 0), y = o[1] + (from === 'S' ? 0 : off);
-    const e = { kind: 'enemy', type, x, y, transient: true, passive: true, _ln: { kind, wind: 0, cool: 1.2, st: 'walk', sit: 0, perch: -1, tx: 0, ty: 0, born: R.t, drift: R.rng() * 6.28, from } };
+    const e = { kind: 'enemy', type, x, y, transient: true, passive: true, _ln: { kind, wind: 0, cool: 1.2, st: 'walk', sit: 0, perch: -1, tx: 0, ty: 0, born: R.t, drift: hold ? 0 : R.rng() * 6.28, from, hold: !!hold, n: kind === 'h' ? deal() : 0, ph: (R.spawned * 0.618) % 1 } };
     m.entities.push(e); hydrate(e);
     if (kind === 'h' && !ensureHollowFrames()) e.sprite = 'hollow';   // the art has not decoded yet: the plain drawing
     e.state = 'passive'; e.alertT = 0; R.spawned++;
     return e;
   }
-  const foes = () => G.map.entities.filter((e) => e._ln && !e.dead && !e.hidden);
-  function wake(kinds, from, index) {
-    for (let i = 0; i < kinds.length; i++) spawnFoe(kinds[i], from, i + (index || 0));
+  const foes = () => G.map.entities.filter((e) => e._ln && !e.dead && !e.hidden && !e._ln.hold);
+  // `here`: the Hollows of this group who are already standing in the way in, at their gestures, and have not heard the note yet
+  // (Phase 225: from the warning on; nothing in the night counts them until it is their time, and one turned aside there does not come)
+  function wake(kinds, from, index, here) {
+    for (let i = 0; i < kinds.length; i++) { const e = here && here[i]; if (!e) spawnFoe(kinds[i], from, i + (index || 0)); else { e._ln.drift = R.rng() * 6.28; if (!e.dead) { e._ln.hold = false; e._ln.born = R.t; } } }
   }
+  const early = (kinds, from) => { const L = []; for (let i = 0; i < kinds.length; i++) if (kinds[i] === 'h') L[i] = spawnFoe('h', from, i, true); return L; };
   function foeAlive() { return foes().length; }
 
   function foeTick(e, dt) {
-    const L = e._ln, p = player(), c = cam(), d0 = B.FOE[L.kind === 'h' ? 'hollow' : L.kind === 'd' ? 'hound' : 'moth'];
+    e._ln.go = false; if (e._ln.hold) return; const L = e._ln, p = player(), c = cam(), d0 = B.FOE[L.kind === 'h' ? 'hollow' : L.kind === 'd' ? 'hound' : 'moth'];
     if (e.stun > 0) return;
     const dxp = c.x - e.x, dyp = c.y - e.y, dp = hyp(dxp, dyp);
     const lamp = litNear(e.x, e.y, B.LAMP.light);
@@ -833,7 +880,7 @@ const LONGNIGHT17 = (function () {
       L.wind -= dt;
       if (L.wind <= 0) {
         L.st = 'walk'; L.cool = d0.cool;
-        if (dp <= d0.reach + 0.45 && !sheltered(c.x, c.y) && !R.rest) strike(e, d0);
+        if (dp <= d0.reach + 0.45 && !sheltered(c.x, c.y) && !R.rest) { if (L.kind === 'h') lean(e, d0); else strike(e, d0); }
         else if (dp <= d0.reach + 0.45 && sheltered(c.x, c.y)) say(TX.hint.shelter, '', 1600);
       }
       return;
@@ -851,8 +898,10 @@ const LONGNIGHT17 = (function () {
     // (a foe is stopped by the player's own body a little outside its reach, so the swing starts a hand's breadth beyond it)
     if (tk < 0 && dp <= d0.reach + 0.2 && L.cool <= 0 && !lamp && !sheltered(c.x, c.y)) { L.st = 'wind'; L.wind = d0.wind; return; }
     if (tk < 0 && dp <= d0.reach + 0.2) return;
+    // at the edge of a lamp's light it stops, at its gesture, before it comes on
+    if (L.kind === 'h') { if (lamp && L.edge !== lamp.i) { L.edge = lamp.i; L.pause = HAND.edge; L.debt = (L.debt || 0) + HAND.edge * spd; } if (L.pause > 0) { L.pause -= dt; return; } if (L.debt > 0) { L.debt -= spd * (HAND.make - 1) * dt; spd *= HAND.make; } }
     const [sx, sy] = steer(e, tx, ty);
-    moveWithSlide(e, sx * spd * dt, sy * spd * dt, e);
+    const x0 = e.x, y0 = e.y; moveWithSlide(e, sx * spd * dt, sy * spd * dt, e); L.go = hyp(e.x - x0, e.y - y0) > spd * dt * 0.2;
   }
   function mothTick(e, L, dt, d0) {
     // drawn to the nearest lit lamp; settles on it and drinks
@@ -872,11 +921,9 @@ const LONGNIGHT17 = (function () {
     }
   }
   function strike(e, d0) {
-    const p = player(), L = e._ln;
     const dmg = d0.dmg[0] + Math.floor(R.rng() * (d0.dmg[1] - d0.dmg[0] + 1));
     try { Audio_.sfx.enemy(e.def, 'attack'); } catch (er) { /* silent */ }
     damagePlayer(dmg, e.def.name);
-    if (L.kind === 'h' && p) p.voice = Math.max(0, p.voice - (d0.voice || 0));
   }
 
   // ---------------------------------------------------------------- keepers, lamps, oil, warmth
@@ -960,7 +1007,7 @@ const LONGNIGHT17 = (function () {
     const V = B.VERSE, gain = V.gain * Math.pow(score, V.curve) * (R.hourSung ? V.again : 1);
     R.tune = Math.min(100, R.tune + gain); R.versePts += score;
     if (score >= V.pass) { if (!R.hourSung) R.hourSung = true; say(TX.hint.versePass, 'good', 2800); }
-    else say(why === 'hurt' ? TX.hint.verseHurt : why === 'stop' ? TX.hint.verseStop : TX.hint.verseLost, 'warn', 3200);
+    else say(why === 'lean' ? OWN.lean : why === 'hurt' ? TX.hint.verseHurt : why === 'stop' ? TX.hint.verseStop : TX.hint.verseLost, 'warn', 3200);
     R.lastVerse = res;
     return res;
   }
@@ -1166,11 +1213,11 @@ const LONGNIGHT17 = (function () {
         g.told = true;
         const k = g.kinds[0], name = TX.hud[g.from.toLowerCase()];
         say(F(k === 'h' ? TX.hint.teleH : k === 'd' ? TX.hint.teleD : TX.hint.teleM, name), 'warn', 4800); capLine(TX.cap.tele);
-        R.tele = { from: g.from, at: g.at, hour: R.hour };
+        R.tele = { from: g.from, at: g.at, hour: R.hour }; g.here = early(g.kinds, g.from);
       }
       if (R.hourT >= g.at) {
         if (foeAlive() + g.kinds.length > B.CAP + 2) continue;
-        g.done = true; wake(g.kinds, g.from, 0); R.tele = null;
+        g.done = true; wake(g.kinds, g.from, 0, g.here); R.tele = null;
       }
     }
     if (R.tele && R.hourT > R.tele.at + 1) R.tele = null;
@@ -1570,6 +1617,7 @@ const LONGNIGHT17 = (function () {
     loadMap(GAL, { x: 17.5, y: 6.8, dir: Math.PI / 2 });
     G.state = 'play';
     R.lamps.forEach((l) => { l.e = null; }); R.keepers.forEach((k) => { k.e = null; });
+    if (typeof FIGHTS225 !== 'undefined') FIGHTS225.add('ln17_hollow', { show });   // (it is loaded after this file)
     syncVisuals();
   }
   function end(result) {
@@ -1598,6 +1646,10 @@ const LONGNIGHT17 = (function () {
 
   // ---------------------------------------------------------------- wrappers
   function wrap() {
+    if (typeof interact === 'function') {
+      const _f = interact;
+      interact = function () { try { if (G.state === 'play' && !G.dead && aside()) return undefined; } catch (er) { console.warn('longnight17 hand failed', er); } return _f.apply(this, arguments); };
+    }
     if (typeof useDeco === 'function') {
       const _f = useDeco;
       useDeco = function (e) {
@@ -1655,7 +1707,7 @@ const LONGNIGHT17 = (function () {
           if (e && e._ln) {
             if (e.type === 'p17n_hollow') {
               e.dead = true; e.solid = false; e.hidden = true; G.player.kills++; G.player.xp += e.def.xp; R.hollowStilled++;
-              say(TX.hint.hollowSit, '', 3200); checkLevel(); return;
+              sits(e); say(TX.hint.hollowSit, '', 3200); checkLevel(); return;
             }
             if (e.type === 'p17n_moth') { R.mothKills++; const l = R.lamps.find((x) => x.moth === e); if (l) { l.moth = null; say(TX.hint.mothKill, 'good', 2400); } }
             if (e.type === 'p17n_hound') R.houndKills++;
@@ -1734,6 +1786,7 @@ const LONGNIGHT17 = (function () {
     start, begin, end, finishRun, beginDawn, climbToOrchard, tick, morningTick, fall, startSing, endSing, singStep, tendLamp, takeOil, callStart, callStep, wake, spawnFoe, foes, setKept, lampSet,
     buildGallery, buildOrchard, buildAllHere: freshMaps, showTally, tableHtml, recordWin, resetTally, loadTally, saveTally, centsAt, flowTo, steer, litNear, sheltered, inNook, onUse, keeperQuest,
     drawHUD17, registerExtra, snapshot, restore, freshRun, installCatalog, ensureCoats, hourStart, layersTick, syncVisuals, F, bandNow,
+    prompt, aside, show, OWN, HAND,
     setRun(r) { R = r; },
   };
 })();

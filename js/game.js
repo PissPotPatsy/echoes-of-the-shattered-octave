@@ -663,13 +663,16 @@ const FAITH_DOWN = 'He lays his sickle down flat in front of him and folds over 
 function faithDown(e) { if (e.type !== 'deacon') msg(FAITH_DOWN, 'voice', 7000); }   // 'voice': a co-op guest is sent it, as the proctor's line
 function killEnemy(e, byGlass) {
   e.dead = true; e.solid = false; e.hidden = true; G.player.kills++; G.player.xp += e.def.xp;
-  if (e.def.nobell) officeDown(e);
+  const own = e.def.own && typeof FIGHTS225 !== 'undefined' && FIGHTS225.of(e), last = own && own.last && own.last(e);   // (Phase 225) a foe with a fight of its own may have its own dying line (js/fights225.js)
+  if (last) msg(last, 'good', 5000);
+  else if (e.def.nobell) officeDown(e);
   else if (e.def.core && e.name) {
     Audio_.sfx.bellDie();
     G.ledger.push({ name: e.name, where: G.map.name, day: G.day });
     msg(`The bell goes still. Inside it, a voice says: "${e.name}." Three times. Then nothing.`, 'voice', 7000);
     if (!G.has('core') && e.name === 'Tamsin Reed') { G.give('core'); msg('You take the cracked lilac core.', 'good'); }
-  } else if (e.def.cacophony) { msg(`${theName(e.def.name, true)} bursts, and everything it ever ate comes out at once.`, 'good', 4000); }
+  } else if (e.def.own === 'drowned' && typeof DROWNED225 !== 'undefined' && DROWNED225) msg(DROWNED225.lastWords(e), 'good', 4000);   // (Phase 225) it is what is in it that bursts
+  else if (e.def.cacophony) { msg(`${theName(e.def.name, true)} bursts, and everything it ever ate comes out at once.`, 'good', 4000); }
   else if (e.def.machine === 'golem' && typeof MACHINES222 !== 'undefined' && MACHINES222) msg(MACHINES222.lastWords(e), 'good', 4000);   // (Phase 222) "the whole machine sat down in a screaming cloud of white vapor and did not get up" (Book One, l.3256)
   else if (e.def.faith) faithDown(e);
   else msg(`${theName(e.def.name, true)} is destroyed.`, 'good', 3000);
@@ -834,7 +837,9 @@ function castSong(id) {
   // a quiet eats the air
   for (const e of G.ents) if (e.kind === 'enemy' && !e.dead && !e.hidden && e.def.quiet && dist2(e.x, e.y, Engine.cam.x, Engine.cam.y) < 16) { msg('You open your mouth and nothing comes out. The air here cannot carry it.', 'bad'); return; }
   if (wildsSilenced()) return;
-  if (id === 'murmur') { G.murmurT = 4; addNoise(s.noise); Audio_.sfx.murmur(); msg('You murmur, low, inside the Narrow.', '', 1500); return; }
+  // (Phase 225) a Dirge hears what is sung to it, the Murmur too: over a line, or into the gap where a line is missing (js/dirge225.js)
+  const heard = () => { if (typeof DIRGE225 !== 'undefined' && DIRGE225) DIRGE225.sung(id, Engine.cam.x, Engine.cam.y, false); };
+  if (id === 'murmur') { G.murmurT = 4; addNoise(s.noise); Audio_.sfx.murmur(); msg('You murmur, low, inside the Narrow.', '', 1500); heard(); return; }
   if (p.voice < s.cost) { msg('Your voice is torn. There is nothing left in it.', 'bad'); return; }
   if (s.noise >= 2.5 || id === 'name') exposeDisguise('A patrol hears your forbidden Song.');
   p.voice -= s.cost; addNoise(s.noise); G.song.t = 0.7; fx('song', 600); G.songFx = 0.6;
@@ -856,6 +861,7 @@ function castSong(id) {
     best.nameRead = true; killEnemy(best, false);
   }
   else if (s.custom && typeof executeCustomSong === 'function') executeCustomSong(s);   // composed Songs (Spellmaker) were paid for but never sung
+  heard();
 }
 
 // ---------------------------------------------------------------- Oakhaven law (player data is included in existing saves)
@@ -2474,6 +2480,8 @@ function update(dt) {
   if (pocket) hint += `${hint ? ' · ' : ''}P: inspect purse · controller Y`;
   const body = bodyTarget();
   if (body) hint += `${hint ? ' · ' : ''}G: ${body.stashedIn ? 'recover body' : G.dragBody ? 'drop / conceal body' : 'drag body'} · controller left stick`;
+  const hand = (typeof DROWNED225 !== 'undefined' && DROWNED225 && DROWNED225.prompt()) || (typeof LONGNIGHT17 !== 'undefined' && LONGNIGHT17.prompt && LONGNIGHT17.prompt()) || '';   // (Phase 225) a Hollow's wrist, within reach
+  if (hand) hint += `${hint ? ' · ' : ''}${hand}`;
   const coverText = wearingDisguise() ? disguiseStatus() + ' · Y / Cover / controller Back' : '';
   if ($('#cover-status').textContent !== coverText) $('#cover-status').textContent = coverText;
   { const cs = $('#cover-status'), v = !coverText; if (cs.hidden !== v) cs.hidden = v; }

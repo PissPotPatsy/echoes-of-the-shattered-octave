@@ -1383,7 +1383,7 @@
    "source": "wilds.js wildsPeace",
    "voiceOf": "deacon",
    "delivery": "SIGNED in hand-cant in the game (his mouth is bound with linen). If voiced at all: a low murmur through linen. Safe to omit.",
-   "when": "after the player signs \"A woman who stopped hearing.\" (wildsPeace)"
+   "when": "after the player signs \"A woman who has never heard a sound.\" (wildsPeace)"
   },
   {
    "id": "kaelen.companion.join",
@@ -73716,7 +73716,7 @@
   },
   "mags": {
    "name": "Mags Tennant, first mate",
-   "who": "First mate of the Kestrel; lost her hearing, reads lips, signs hand-cant; blunt, dry; arm in a sling in the Deep Woods."
+   "who": "First mate of the Kestrel; deaf from birth, reads lips, signs hand-cant; blunt, dry; arm in a sling in the Deep Woods."
   },
   "sexton": {
    "name": "Amos Fell, the Hollow sexton",

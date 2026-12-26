@@ -130,7 +130,7 @@ function aegisWake() {
   }
   Audio_.sfx.press();
   msg('The Aegis stands up out of its alcove. Nine feet. DEFEND THE SINGERS, stencilled. Behind the grille where a face would be, one point of lilac light comes round to you.', 'bad', 8000);
-  setTimeout(() => msg(f.sable_joined ? 'From the doorway, very quietly, Sable says: "The board. Look at the board."' : f.hymn_read ? 'HYMN 9. You read it on the board by the risers on your way in, and you have not forgotten it.' : 'Behind it, on the board by the risers, someone chalked HYMN 9 three years ago and nobody ever rubbed it out.', 'voice', 7000), 3200);
+  setTimeout(() => { if (f.aegis_done) return; msg(f.sable_joined ? 'From the doorway, very quietly, Sable says: "The board. Look at the board."' : f.hymn_read ? 'HYMN 9. You read it on the board by the risers on your way in, and you have not forgotten it.' : 'Behind it, on the board by the risers, someone chalked HYMN 9 three years ago and nobody ever rubbed it out.', 'voice', 7000); }, 3200);   // (Phase 225) not once it has been sung
   if (!f.aegis_journal) { f.aegis_journal = true; journal('main', 'The Aegis Sentinel of the Cloister stood up out of its alcove: DEFEND THE SINGERS. It is iron and bell-bronze; blades do little. The hymn board behind the risers still reads HYMN 9.'); }
 }
 function chordBlast(e) {
@@ -327,7 +327,7 @@ function bookOneEnd1() {
 // ============================================================
 function drownedShriek(e) {
   addNoise(3); Audio_.sfx.hound();
-  if (!G.shriekMsgT || performance.now() - G.shriekMsgT > 8000) { G.shriekMsgT = performance.now(); msg('The Drowned Hollow sees you and screams in seventy voices at once. Everything in the mist hears it.', 'bad', 4500); }
+  if (!G.shriekMsgT || performance.now() - G.shriekMsgT > 8000) { G.shriekMsgT = performance.now(); msg('What is in the Drowned Hollow screams in seventy voices at once. Everything in the mist hears it.', 'bad', 4500); }
 }
 function enemyHitFx(e, d) {
   if (d.web && Math.random() < (e.type === 'weaver' ? 0.6 : 0.4)) { const fresh = !(G.webT > 0); G.webT = 2.6; if (fresh) msg('Threads of lilac light catch at your legs. Every step comes slow.', 'warn', 2500); }

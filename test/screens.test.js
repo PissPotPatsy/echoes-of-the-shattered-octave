@@ -151,12 +151,19 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
         return out;
       }, { key, flags });
       endSeen[key] = r.src;
+      // (Phase 225) the cloak is over the fingers of its left hand once it follows you, on the eleventh peg till then; never at its chest
+      if (key === 'b1_follow') ok(/over the fingers of its left hand/.test(r.alt) && !/chest/.test(r.alt), 'ending b1_follow: the cloak is over the fingers of its left hand');
+      if (key === 'b1_calmed') ok(/hand over the last, where a red choir cloak hangs/.test(r.alt) && !/empty pegs/.test(r.alt), 'ending b1_calmed: the cloak is on the eleventh peg, under its hand');
       ok(r.shown && r.key === key && r.src.startsWith('data:image') && r.alt.length > 40 && r.btns, 'ending variant ' + key + ' painted, alt: ' + r.alt.slice(0, 40) + '…');
       await ev(({ key, flags }) => { for (const k of Object.keys(flags)) G.flags[k] = true; G.state = 'play'; if (key.startsWith('p2')) ending(); else bookOneEnd1(); }, { key, flags });
       await page.waitForTimeout(200);
       await page.screenshot({ path: path.join(SHOTS, 'ending-' + key + '.png') });
       await ev(({ flags }) => { hide('#ending'); G.state = 'play'; for (const k of Object.keys(flags)) delete G.flags[k]; }, { flags });
     }
+    const red = await ev(async () => { const o = {}; for (const [k, f] of [['follow', { aegis_calmed: true, aegis_follow: true }], ['calmed', { aegis_calmed: true }]]) { const im = new Image(); im.src = SCREENS.endingURL('b1', f, false).url; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data; let n = 0, sx = 0, sy = 0, mx = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 90 && d[i] > 2.6 * Math.max(d[i + 1], d[i + 2])) { const px = (i / 4) % c.width, py = (i / 4 / c.width) | 0; if (px < c.width / 2) continue; n++; sx += px; sy += py; mx = Math.max(mx, px); } o[k] = { n, x: Math.round(sx / n), y: Math.round(sy / n), mx }; } return o; });
+    // in the picture's 640 by 360: its body is 484 to 524 across, its hands at 300 down; a window of 8 to 5 shows 32 to 608
+    ok(red.follow.n > 120 && red.follow.x > 512 && red.follow.y > 296, 'the red is at its left hand, below the chest ' + JSON.stringify(red.follow));
+    ok(red.calmed.n > 120 && red.calmed.mx < 606 && red.calmed.y < 300, 'the red is on the last peg, and inside the window ' + JSON.stringify(red.calmed));
     ok(new Set(Object.values(endSeen)).size >= 1, 'ending images swapped in');
     ok(await ev(() => { const a = SCREENS.endingURL('p2', { hedge_answered: true }, false).url, b = SCREENS.endingURL('p2', { hedge_silent: true }, false).url, c = SCREENS.endingURL('b1', {}, false).url; return a !== b && b !== c && a === SCREENS.endingURL('p2', { hedge_answered: true }, false).url; }), 'variants differ and are cached');
     ok(await ev(() => SCREENS.endingURL('b1', {}, true).url !== SCREENS.endingURL('b1', {}, false).url), 'glassed overlay changes the painting');
