@@ -248,7 +248,7 @@ const LOOK10 = (() => {
     const d = e.def || {};
     if (d.quiet || d.hushkin || d.moth || NO_SHADOW_SPRITES.has(e.sprite) || NO_SHADOW_SPRITES.has(e.type)) return 0;
     if ((e.yOff || 0) < 0 || (d.yOff || 0) < 0) return 0;          // flying things do not touch the ground
-    if ((e.sprite === 'hollow' || (e._d182 && e._d182.from === 'hollow')) || e.sprite === 'ln17_hollow' || e.sprite === 'wearer' || e.type === 'drowned') return 0.35;  // ghost-like: a faint one
+    if ((e.sprite === 'hollow' || (e._d182 && e._d182.from === 'hollow')) || e.sprite === 'ln17_hollow' || e.sprite === 'wearer') return 0.35;  // ghost-like: a faint one (Phase 225: a Drowned Hollow is a person, with a person's shadow)
     return 1;
   }
 

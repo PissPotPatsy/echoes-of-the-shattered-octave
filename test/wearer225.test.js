@@ -43,6 +43,9 @@ const assert = require('node:assert'), { chromium } = require(process.env.PLAYWR
     assert.ok(r.shadow[0] === 0.35 && r.shadow[1] === 1, 'a faint shadow: ' + r.shadow);
     console.log('PASS the air: four pictures differ, the same again when made again, held still under Reduce motion; the end of it is nothing; a third of a shadow');
 
+    // the see-through kinds beside it (js/air11.js)
+    const kinds = await page.evaluate(() => { const g = (sprite, kind, o) => AIR11.ghost.base(Object.assign({ sprite, kind }, o)) > 0; return [g('dirge', 'enemy'), g('quiet', 'enemy'), g('mourner', 'npc'), g('dirge', 'deco', { m203die: true }), g('drowned', 'enemy'), g('dirge', 'deco')]; });
+    assert.deepEqual(kinds, [true, true, true, true, false, false], 'who is seen through: the Dirge (and as it goes), the Quiet, the mourner; not a Drowned Hollow');
     // in the game: the same place without it, with it, and with it made solid. How much of what is behind comes through the body:
     // the share of the way from the solid picture back to the empty one (0 a painted man, 1 nobody there)
     const hit = (q) => page.locator(q).first().dispatchEvent('click');

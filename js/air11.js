@@ -14,7 +14,7 @@
 //               Steam Golem; only the pixels behind the source are moved. Reduce motion = off.
 //   glassGlare  a cool halo, four soft streaks and a rippling of the air around Light-glass: shards,
 //               glass lamps and the glass "coil" growths. Reduce motion keeps a still halo.
-//   seeThrough  spectral kinds (the Quiet, Dirges, the Drowned, the Hollow mourners) are drawn
+//   seeThrough  spectral kinds (the Quiet, Dirges, the Hollow mourners) are drawn
 //               half-transparent (the engine's own dither) with a faint travelling shimmer; never
 //               below MIN_ALPHA, and with a light outline in High contrast.
 //   coldBreath  small puffs at the mouths of people and beasts, and from the bottom of your own view,
@@ -372,12 +372,15 @@ const AIR11 = (() => {
   // The spectral kinds, by sprite: the Quiet (Hush-kin), the Dirges (floating mourning-shades of the
   // Mausoleum), the Drowned Hollows and the Hollow mourners walking the Mausoleum yard. NOT the Hollows
   // of Whisper-Grove (living people the Silencing emptied) and not the Phantom Weaver or other bosses.
-  const GHOST = { quiet: 0.6, dirge: 0.55, drowned: 0.66, mourner: 0.6 };
+  // (Phase 225) NOT a Drowned Hollow either: "a person with the top layer lifted off" (Book One l.4157). It is solid, it
+  // breathes, and it leaves prints. And nothing here is a net of holes any more: both painters lay these over what is behind them.
+  const GHOST = { quiet: 0.6, dirge: 0.55, mourner: 0.6 };
   const MIN_ALPHA = config.ghost.minAlpha;
   function ghostBase(e) {
-    if (!e || (e.kind !== 'enemy' && e.kind !== 'npc')) return 0;
-    return GHOST[e.sprite] || 0;
+    return e && isGhost(e) ? GHOST[e.sprite] : 0;
   }
+  // (Phase 225) and as it goes, too: it used to turn solid the moment it was struck down
+  function isGhost(e) { return !!GHOST[e.sprite] && (e.kind === 'enemy' || e.kind === 'npc' || (e.kind === 'deco' && !!(e.dying || e.m203die))); }
   // the alpha a ghost is drawn with this moment; bounded below by MIN_ALPHA and above by 0.8
   function ghostAlpha(e, t) {
     const b = ghostBase(e); if (!b) return 1;
@@ -392,17 +395,16 @@ const AIR11 = (() => {
       if (GFX.seeThrough && ents) {
         for (let i = 0; i < ents.length; i++) {
           const e = ents[i];
-          if (!e || !GHOST[e.sprite] || e.hidden) continue;
-          if (e.kind !== 'enemy' && e.kind !== 'npc') continue;
+          if (!e || e.hidden || !isGhost(e)) continue;
           const had = Object.prototype.hasOwnProperty.call(e, 'animAlpha'), prev = e.animAlpha;
           (saved || (saved = [])).push(e, had, prev);
           const ga = ghostAlpha(e, lastT), cur = prev == null ? 1 : prev;
-          e.animAlpha = cur < ga ? cur : ga;
+          e.animAlpha = cur < ga ? cur : ga; e.animSoft = true;   // blended, not stippled (js/engine.js, js/sprites21.js)
         }
       }
       try { return _render.apply(this, arguments); }
       finally {
-        if (saved) for (let i = 0; i < saved.length; i += 3) { const e = saved[i]; if (saved[i + 1]) e.animAlpha = saved[i + 2]; else delete e.animAlpha; }
+        if (saved) for (let i = 0; i < saved.length; i += 3) { const e = saved[i]; delete e.animSoft; if (saved[i + 1]) e.animAlpha = saved[i + 2]; else delete e.animAlpha; }
       }
     };
     Engine.render.__air11 = true;
@@ -420,8 +422,7 @@ const AIR11 = (() => {
     const list = F.sprList, w = F.w, h = F.h, S = F.S || 1, fb = F.fb, dbuf = F.dbuf, mbuf = F.mbuf, T = F.animT, still = !!GFX.reduceMotion;
     let hc = false; try { hc = document.documentElement.classList.contains('ac-hc'); } catch (e) { /* no DOM */ }
     for (let i = 0; i < list.length; i++) {
-      const e = list[i]; if (!GHOST[e.sprite] || e.hidden || !e._screen) continue;
-      if (e.kind !== 'enemy' && e.kind !== 'npc') continue;
+      const e = list[i]; if (e.hidden || !e._screen || !isGhost(e)) continue;
       const sc = e._screen, z = sc.z; if (!(z > 0.1)) continue;
       const x0 = Math.max(0, Math.floor(sc.x0 * S)), x1 = Math.min(w - 1, Math.ceil(sc.x1 * S)), y0 = Math.max(0, Math.floor(sc.y0 * S)), y1 = Math.min(h - 1, Math.ceil(sc.y1 * S));
       if (x1 <= x0 || y1 <= y0) continue;
@@ -476,7 +477,7 @@ const AIR11 = (() => {
     return c;
   }
   // living things that breathe out visible air: people and beasts, never constructs, ghosts or swarms
-  const NO_BREATH = new Set(['golem', 'aegis', 'aegis_cloak', 'horn', 'warden', 'requiem', 'legionnaire_x', 'quiet', 'dirge', 'drowned', 'mourner', 'mites', 'hushmoth', 'weaverling', 'weaver', 'broodmother', 'fretcrawler', 'miredrone', 'kestrel', 'crow_stand', 'rat_idle', 'bore', 'coil', 'gear']);
+  const NO_BREATH = new Set(['golem', 'aegis', 'aegis_cloak', 'horn', 'warden', 'requiem', 'legionnaire_x', 'quiet', 'dirge', 'mourner', 'mites', 'hushmoth', 'weaverling', 'weaver', 'broodmother', 'fretcrawler', 'miredrone', 'kestrel', 'crow_stand', 'rat_idle', 'bore', 'coil', 'gear']);
   function breathes(e) {
     if (!e || e.hidden || e.dead || e.corpse) return false;
     if (e.kind !== 'npc' && e.kind !== 'enemy') return false;
@@ -518,7 +519,7 @@ const AIR11 = (() => {
       const fx = Math.cos(heading), fy = Math.sin(heading), fwd = 0.12 * scale + 0.25 * tau * (still ? 0 : 1);
       const px = e.x + fx * fwd, py = e.y + fy * fwd;
       const gz = F.relief ? F.gAt(e.x, e.y, clamp(e.x | 0, 0, m.w - 1), clamp(e.y | 0, 0, m.h - 1)) : 0;
-      const pz = gz + (head * scale * hs) + 0.13 * tau * (still ? 0 : 1) + (e.yOff || 0);
+      const pz = gz + (head * scale * hs) + 0.13 * tau * (still ? 0 : 1) - (e.yOff || 0);   // (yOff counts downward: a wading body is lower)
       const t = proj(F, px, py); if (t < 0.3) continue;
       const sxp = (w / 2) * (1 + pTrX / t), syp = F.horizon + (ez - pz) * h / t;
       const rad = (0.04 + 0.085 * tau) * (h / t) * 1.15 + 0.9 * S;
@@ -793,7 +794,7 @@ const AIR11 = (() => {
     sun: { amount: sunAmount, shafts: () => SH.list, build: buildShafts, dayness },
     heat: { of: heatOf },
     glass: { of: glassOf },
-    ghost: { base: ghostBase, alpha: ghostAlpha, kinds: GHOST, MIN_ALPHA },
+    ghost: { base: ghostBase, is: isGhost, alpha: ghostAlpha, kinds: GHOST, MIN_ALPHA },
     breath: { coldness, breathes, COLD_MAPS },
     prints: { list: prints, count: printCount, clear: clearPrints, add: addPrint, surfaceAt, masks: MASKS, get cap() { return config.footprints.cap; }, set cap(v) { config.footprints.cap = Math.max(1, Math.min(CAP_MAX, v | 0)); trimPrints(); }, get now() { return clockT; } },
     drawPrints, drawShafts, drawHaze, drawGlare, drawGhosts, drawBreath,

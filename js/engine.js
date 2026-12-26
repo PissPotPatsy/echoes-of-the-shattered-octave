@@ -1122,7 +1122,8 @@ const Engine = (() => {
         let L = 0; while (L < 3 && (tw >> (L + 1)) >= sprW && (th >> (L + 1)) >= sprH) L++;
         if (L) { const m = spriteMip(sp, L); tw = m.w; th = m.h; sdat = m.data; }
       }
-      const aT = alpha * 16;
+      const soft = alpha < 1 && !!e.animSoft;   // (Phase 225) the see-through kinds (js/air11.js) are laid over what is behind them; only a thing fading away is stippled
+      const aT = soft ? 16 : alpha * 16;
       for (let x = xs; x <= xe; x++) {
         // a wall in front hides only the pixels below its top edge, so a body
         // behind a low wall still shows its head and shoulders
@@ -1160,7 +1161,8 @@ const Engine = (() => {
             const lit = emit && emit[ty * tw + tx], fiP = lit ? fiE : fi;
             dbuf[o] = trY; mbuf[o] = lit ? 8 : matS;
             if (hurt) { const r = px & 255, g = (px >>> 8) & 255, b = (px >>> 16) & 255, k = hurt * 0.45; px = ((px & 0xff000000) | ((b * (1 - k)) << 16) | ((g * (1 - k)) << 8) | (r + (255 - r) * k)) >>> 0; }
-            fb[o] = e.flash ? rgb(255, 230, 200) : (outdoor ? tint(px, fiP, fogR, fogG, fogB, ecr, ecg, ecb) : shade(px, fiP, ecr, ecg, ecb));
+            const u = fb[o], q = fb[o] = e.flash ? rgb(255, 230, 200) : (outdoor ? tint(px, fiP, fogR, fogG, fogB, ecr, ecg, ecb) : shade(px, fiP, ecr, ecg, ecb));
+            if (soft) fb[o] = rgb((u & 255) + ((q & 255) - (u & 255)) * alpha | 0, ((u >>> 8) & 255) + (((q >>> 8) & 255) - ((u >>> 8) & 255)) * alpha | 0, ((u >>> 16) & 255) + (((q >>> 16) & 255) - ((u >>> 16) & 255)) * alpha | 0);
           }
           o += w;
         }
