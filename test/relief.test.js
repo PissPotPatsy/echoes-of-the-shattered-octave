@@ -27,7 +27,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     const result = await page.evaluate(() => {
       function check(ok, text) { if (!ok) throw new Error(text); }
       const quiet = () => { for (const id in G.maps) for (const e of G.maps[id].entities) if (e.kind === 'enemy') e.hidden = true; };
-      const go = (id, x, y, dir) => { loadMap(id, { x, y, dir }); G.state = 'play'; G.fadeT = 0; G.player.hp = G.player.hpMax; };
+      const go = (id, x, y, dir) => { loadMap(id, { x, y, dir }); if (id === 'tavern' && !GFX.lived160 && typeof CEIL225 !== 'undefined') { CEIL225.undo(G.map); Engine.scanRelief(G.map); }   /* the flat renderer's fixture is the tavern as built (Phase 225 raises its ceiling a little) */ G.state = 'play'; G.fadeT = 0; G.player.hp = G.player.hpMax; };
       const walk = (n, keys) => { for (let i = 0; i < n; i++) { G.keys = keys || { w: true }; update(0.033); } G.keys = {}; };
       const col = 160, depthCol = (x) => { const a = []; for (let y = 0; y < 150; y++) a.push(Engine.depthAt(x, y)); return a; };
       G.tod = 0.45; quiet();

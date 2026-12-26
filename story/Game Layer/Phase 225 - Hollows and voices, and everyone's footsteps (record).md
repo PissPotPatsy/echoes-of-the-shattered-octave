@@ -163,7 +163,7 @@ He asked for it at 17:52. Until now the only feet you heard were your own. Now e
 | What you hear | How |
 |---|---|
 | The ground they are on: stone, boards, grass, earth, gravel, snow, mud, water, metal, glass | the step your own foot makes there (Phase 207's recordings), retuned |
-| What they are made of | thirty kinds: a child, soft shoes, a townsman, boots; a robe's cloth; a Hollow's shuffle, and a wet one for the Drowned; the Null-Watch in lead coats; struck metal under a man in plate; a hound's pads, hooves, claws, shell and fleece; the Nineteen's chain |
+| What they are made of | twenty-eight kinds: a child, soft shoes, a townsman, boots; a robe's cloth; a Hollow's shuffle, and a wet one for the Drowned; the Null-Watch in lead coats; struck metal under a man in plate; a hound's pads, hooves, claws, shell and fleece; the Nineteen's chain |
 | How heavy they are | the more they weigh, the lower, longer and louder, and the farther off they are heard. The Steam Golem: iron, a hiss of steam and a deep thump, from thirty-two cells away. The Aegis is heavier still. The Chord-Warden is a block of stone being set down |
 | Where they are | left or right, how far, through a wall, and duller behind you |
 | When | as the foot lands in the picture. Whoever stands still is silent |
@@ -236,12 +236,14 @@ The four that were red on `main` in Phase 224, and `touches71`, are mended:
 
 ## Checked
 
-About 140 suites were run on the joined branch, each with one browser at a time. The phase's own suites, and every suite that names a ceiling, were run again near the end. After the very last changes (which rooms have a mirror; the crystals' glow; joining the dungeons under the great cities, which came into `main` that night) only `ceilings225`, `props14`, `coopoffice221`, `greening14`, `order158` and `cymatic` were. All are green but two:
+305 of the 329 suites were run on the joined branch, one browser at a time, the last thirty-eight of them on `main` after it was merged. After the last changes (which rooms have a mirror; the crystals' glow; joining the dungeons under the great cities, which came into `main` that night) only the suites near them were run again. Four are red, and none of them by this phase:
 
-- `gpu18` compares two pages' pictures of the vault to the last dot, and fails now and then, on `main` too (once in two tries tonight).
-- `house13` is red on `main` in the same six places: its test can no longer listen to the footstep in the Tarrow house. Whether the house itself still plays its tricks with your steps has not been looked into.
+- `gpu18` compares two pages' pictures of the vault to the last dot, and fails now and then, on `main` before this phase too.
+- `house13`: its test can no longer listen to the footstep in the Tarrow house. Red before this phase in the same six places. Whether the house itself still plays its tricks with your steps has not been looked into.
+- `sharp107`: a returning player who chose Original is shown as "custom". Red before.
+- `callings126`: a Glass-Hand's E on a Proctor should lock the arm, and does not. Red before.
 
-Suites that were taught, and why: `coopoffice221` waited for the bell's ring on one page only; `props14` caught the rooms with a mirror being a different height with the mirrors taken out, which was a real fault and is mended; `greening14` caught the glowing crystals in the Root-vault's walls going dark in the classic view under a raised roof, mended as well; `visual` expected a sinking Hollow to fade, and it goes under whole now; `foundation` wants a tavern as low as it was built; `howe79` had not learned that the felt bell is a song weapon (red on `main` too); `story-i18n` lets one new English line wait for its French, on his word of 16 December. The rest of the 329 suites were not run.
+Suites that were taught, and why: `coopoffice221` waited for the bell's ring on one page only; `props14` caught the rooms with a mirror being a different height with the mirrors taken out, which was a real fault and is mended; `greening14` caught the glowing crystals in the Root-vault's walls going dark in the classic view under a raised roof, mended as well; `visual` expected a sinking Hollow to fade, and it goes under whole now; `foundation` and `relief` want a tavern as low as it was built; `howe79` had not learned that the felt bell is a song weapon (red on `main` too); `story-i18n` lets one new English line wait for its French, on his word of 16 December.
 
 **Reviews.** Two reviewers read the joined branch, one the code and one the books and the words, and a third read the ceilings and what came late. What they found is mended: a struck Hollow of the Longest Night could still do harm; the Warden's cracked elbow never showed; a partner gone from the game could wake him; a companion's fighting drew the Hollows to you; a stone plate hung over fallen blocks; two misquoted lines. Filming it found the rest: heads in the ceiling, a name over a face, a fork that hid his, Hollows seated on air.
 
