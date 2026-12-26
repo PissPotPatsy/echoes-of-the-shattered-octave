@@ -200,6 +200,8 @@ The owner's own files of 21 Dec (from the Sonniss GDC bundle, VADI and HorrorSou
 | *Rain (loopable)* (`rain-loopable`) | Ylmir | CC0 | https://opengameart.org/content/rain-loopable | rain | 2 |
 | *Rain + Long Thunder* (`rain-long-thunder`) | WuxiaScrub | CC0 | https://opengameart.org/content/rain-long-thunder | thunder | 1 |
 
+Phase 225 (js/steps225.js) plays no new file: everyone else's footsteps are mixed in the browser from the takes above, `sfx/step/*` (stone and grass: *Fantozzi's Footsteps*; wood and some grass: *Different steps on wood, stone, leaves, gravel and mud*; water: *40 CC0 water / splash / slime SFX*) and `sfx/hit/blunt_metal-01` to `-05` (*Medieval sound effects, weapon impacts*), all CC0, retuned and filtered, with low layers made by the module.
+
 ## Background sounds (sfx/amb/)
 
 Phase 208 (js/ambience208.js): the sounds that run under a place, recorded, with no switch, in the offline cache's core set. Built by `tools/sound208/build.py`:
