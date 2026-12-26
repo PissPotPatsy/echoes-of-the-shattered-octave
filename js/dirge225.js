@@ -14,6 +14,7 @@
 //    ground takes rain", l.5890). Three silences that nobody fills, and it goes on to the third part: "The naming. She lifted her
 //    chin and sang her father's name into the dark four times, which is what the naming is" (l.6080). It is your name. At the fourth
 //    it takes hold of you. A Song across it, a wall, or enough ground between you, and it does not.
+//    It has health enough (115, js/data.js; 24 before) that a sword alone needs until about the second silence, so that it is heard.
 //    With nothing to sing with (no voice, a Hushwarden's ring, the Deacon's bell) a blow in the silence counts twice, so there is
 //    always an answer. The Falling Fifth is a Song like the rest, and holds it besides: held, and then from the first line again. The tower bell ends it (js/coda.js).
 //
@@ -29,7 +30,7 @@
 
 const DIRGE225 = (() => {
   if (typeof OFFICE221 === 'undefined' || !OFFICE221 || !OFFICE221.kit || typeof FIGHTS225 === 'undefined') return null;
-  const K = OFFICE221.kit, { heading, level, guestTurn, isGuest, say, tellG, unguarded, toView, ground, SY, sfx, clamp } = K;
+  const K = OFFICE221.kit, { heading, level, guestTurn, isGuest, say, tellG, unguarded, SY, sfx, clamp } = K;
   const B = {
     line: 2.4, lines: 2, gap: 1.2, broke: 2.5, answers: 3, gaps: 3, say: 0.8, sayings: 4, answered: 1.6,
     near: 3.2, drain: 2.4,                                         // how near a line drinks your voice, and how fast
@@ -109,10 +110,10 @@ const DIRGE225 = (() => {
       if (o.who !== whose()) { rest(e, B.breath); return; } if (K.PS()) { e.p19t = o.who; e.p19r = 1; }   // (it does not begin with one name and end with another)
       if (!o.hit && o.t >= B.say * (B.sayings - 1)) {
         o.hit = true; if (!hears(e, B.names)) { st.unheard++; say(TX.unheard, 'good', 2800); } else {
-          st.named++; const p = G.player; p.voice *= 1 - B.half; unguarded(() => damagePlayer(rndi(B.dmg[0], B.dmg[1]), TX.src)); if (!G.dead) say(TX.named, 'bad', 3600);   // (no shield keeps a name out)
+          st.named++; const p = G.player; p.voice *= 1 - B.half; o.took = true; unguarded(() => damagePlayer(rndi(B.dmg[0], B.dmg[1]), TX.src));   // (no shield keeps a name out)
         }
       }
-      if (e.m225 === o && o.t >= o.dur) rest(e, B.after);
+      if (e.m225 === o && o.t >= o.dur) { rest(e, B.after); if (o.took && !G.dead) say(TX.named, 'bad', 3600); }   // (said when the name has gone from the screen, and not across it)
     },
     broke(e, o) { if (o.t >= o.dur) rest(e, B.breath); },
     answered(e, o) { if (o.t >= o.dur && !e.m225d) { e.m225d = true; done.push(e); } },
@@ -155,21 +156,32 @@ const DIRGE225 = (() => {
     return L;
   }
   const still = () => typeof GFX !== 'undefined' && !!GFX.reduceMotion;
+  // the part of the view that can be seen (a phone shows less of it than its height: js/phone131.js)
+  const seen = () => { let v = null; try { v = PHONE131.full() ? PHONE131.vis() : null; } catch (e) { v = null; } return { phone: !!v, x0: Math.max(0, v ? v.x0 : 0) + 2, x1: Math.min(VW, v ? v.x1 : VW) - 2, y0: Math.max(0, v ? v.y0 : 0) + 2, y1: Math.min(VIEW_H, v ? v.y1 : VIEW_H) }; };
+  const HEAD = 0.3;                                                // how much of it, from the top, is the ring of faces: the ring is the sign, and nothing is written over it
+  // the names stand on its breast, under the ring, the last of them the plainest and the others sinking away below it: clear of the lines
+  // of words at the top of the view, and of its own name at the foot
   function drawName(ctx, q) {
-    if (!q.name || q.over) return; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; let px = q.mine ? 17 : 11; const font = () => { ctx.font = px + 'px "Alegreya SC", serif'; }; font();
-    const w = ctx.measureText(q.name).width, most = VW - 16; if (w > most) { px = Math.max(5, px * most / w); font(); }
-    for (let i = q.n; i >= 1; i--) {   // each saying stands over the last, and the last the plainest
-      const back = q.n - i, in_ = back || still() ? 1 : clamp(q.u / 0.25, 0, 1), y = 62 - back * (px * 0.86) - (back && !still() ? 0 : (1 - in_) * -4), al = (back ? 0.5 / back : in_) * (q.mine ? 1 : 0.7);
+    if (!q.name || q.over) return; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; let px = q.mine ? 15 : 10; const font = () => { ctx.font = px + 'px "Alegreya SC", serif'; }; font();
+    const v = seen(), s = q.e._screen, w = ctx.measureText(q.name).width, most = v.x1 - v.x0 - 12, row = px * 0.8, low = v.phone ? 106 : 86, y0 = clamp(s ? s.y0 + (s.y1 - s.y0) * HEAD + px * 0.6 : 0, low, Math.max(low, VIEW_H - 24 - row * 3));   // (on a phone, a foe's own name is under the middle of the view, js/phone131.js)
+    if (w > most) { px = Math.max(5, px * most / w); font(); }
+    for (let i = 1; i <= q.n; i++) {
+      const back = q.n - i, in_ = back || still() ? 1 : clamp(q.u / 0.25, 0, 1), y = y0 + back * row - (back && !still() ? 0 : (1 - in_) * 4), al = (back ? 0.6 / back : in_) * (q.mine ? 1 : 0.7);
       ctx.globalAlpha = al * 0.85; ctx.fillStyle = '#05040a'; ctx.fillText(q.name, VW / 2 + 0.8, y + 0.9); ctx.globalAlpha = al; ctx.fillStyle = back ? '#b9b3c9' : i === B.sayings ? '#f3d9a4' : '#e9e4f2'; ctx.fillText(q.name, VW / 2, y);
     }
+    ctx.globalAlpha = 1;
   }
-  // three strokes over its head, as the lines of a verse: two that fill as they are sung, and one that stays open. The song can be read with the sound off
+  // where the mark of the verse goes: over it, clear of all that is painted; too near for that, at its shoulder, on whichever side there is room
+  function seat(s, w, h, v) {
+    const x = clamp((s.x0 + s.x1) / 2 - w / 2, v.x0, v.x1 - w); if (s.y0 - 3 - h >= v.y0) return [x, s.y0 - 3 - h];
+    const y = clamp(s.y0 + (s.y1 - s.y0) * 0.12, v.y0, v.y1 - h), r = s.x1 + 3; return r + w <= v.x1 ? [r, y] : [Math.max(v.x0, s.x0 - 3 - w), y];
+  }
+  // three strokes by its head, as the lines of a verse: two that fill as they are sung, and one that stays open. The song can be read with the sound off
   function drawVerse(ctx, e, o) {
-    if (o.k !== 'line' && o.k !== 'gap') return; const c = cam(), d = Math.hypot(e.x - c.x, e.y - c.y); if (d > B.ear) return;
-    const P = toView(e.x, e.y, ground(e.x, e.y) + (e.scale || 1) * 1.06 + 0.12); if (!P || P.x < -20 || P.x > VW + 20 || P.y > VIEW_H) return;
-    try { if (P.x >= 0 && P.x < VW && P.y >= 0 && P.y < VIEW_H && Engine.depthAt(P.x, P.y) < P.depth - 0.5) return; } catch (err) { /* no depth: drawn */ }
-    const n = o.k === 'gap' ? 3 : second(o) ? 2 : 1, u = o.k === 'gap' ? 1 : clamp((o.t % B.line) / B.line, 0, 1), w = clamp(26 / Math.max(1, P.depth), 7, 15), h = Math.max(1.2, w * 0.13), x = P.x - w / 2, y = Math.max(8, P.y) - h * 6;
-    ctx.fillStyle = 'rgba(6,5,12,.5)'; ctx.fillRect(x - 1.5, y - 1.5, w + 3, h * 7 + 3);
+    const s = e._screen; if ((o.k !== 'line' && o.k !== 'gap') || !s) return; const c = cam(), d = Math.hypot(e.x - c.x, e.y - c.y), v = seen(); if (d > B.ear || s.x1 < v.x0 || s.x0 > v.x1 || s.y0 > v.y1) return;
+    try { const X = clamp((s.x0 + s.x1) / 2, 0, VW - 1), Y = clamp(s.y0 + (s.y1 - s.y0) * 0.2, 0, VIEW_H - 1); if (Engine.depthAt(X, Y) < d * 0.7 - 0.5) return; } catch (err) { /* no depth: drawn */ }   // (something stands before it)
+    const n = o.k === 'gap' ? 3 : second(o) ? 2 : 1, u = o.k === 'gap' ? 1 : clamp((o.t % B.line) / B.line, 0, 1), w = clamp(30 / Math.max(1, d), 10, 16), h = Math.max(1.6, w * 0.13), [X, Y0] = seat(s, w + 3, h * 7 + 3, v), x = X + 1.5, y = Y0 + 1.5;
+    ctx.fillStyle = 'rgba(6,5,12,.5)'; ctx.fillRect(X, Y0, w + 3, h * 7 + 3);
     for (let i = 1; i <= 3; i++) {
       const Y = y + (i - 1) * h * 3; if (i < 3) { ctx.fillStyle = 'rgba(190,184,210,.3)'; ctx.fillRect(x, Y, w, h); const k = i < n ? 1 : i === n ? u : 0; if (k > 0) { ctx.fillStyle = '#c9c2dc'; ctx.fillRect(x, Y, w * k, h); } continue; }
       ctx.strokeStyle = n === 3 ? '#f3d9a4' : 'rgba(190,184,210,.4)'; ctx.lineWidth = n === 3 ? 1.1 : 0.6; ctx.strokeRect(x, Y, w, h);

@@ -64,7 +64,7 @@ const ls = (d, re) => fs.readdirSync(path.join(ROOT, d)).filter((f) => re.test(f
       const f = G.flags, out = {};
       const keep = { a: f.lyra_wg_met, b: f.lyra_dw_met, c: f.lyra_voice };
       out.hollow = VOICES.resolveNpc('hollow').style; out.drowned = VOICES.resolveEnemy('drowned').style;
-      out.legion = VOICES.resolveEnemy('legionnaire').style; out.kaelen = VOICES.resolveNpc('kaelen').style;
+      out.warden = VOICES.resolveEnemy('warden').silent; out.legion = VOICES.resolveEnemy('legionnaire').style; out.kaelen = VOICES.resolveNpc('kaelen').style;
       out.quiet = VOICES.resolveEnemy('quiet').silent; out.moth = VOICES.resolveEnemy('hushmoth').silent; out.tongueless = VOICES.resolveEnemy('tongueless').silent; out.deacon = VOICES.resolveEnemy('deacon').silent;   // (Phase 224) his mouth is bound, and he cut out his own tongue
       out.mute = VOICES.resolveEnemy('x_mute', { core: true, mute: true }).silent;
       f.lyra_wg_met = false; f.lyra_dw_met = false; f.lyra_voice = false;
@@ -77,6 +77,7 @@ const ls = (d, re) => fs.readdirSync(path.join(ROOT, d)).filter((f) => re.test(f
       return out;
     });
     assert.equal(rules.hollow, 'breathy'); assert.equal(rules.drowned, 'breathy');
+    assert.equal(rules.warden, true, 'a Chord-Warden is marble and has no voice: only its fork rings (Phase 225)');
     assert.equal(rules.legion, 'brass'); assert.equal(rules.kaelen, 'gravel');
     assert.ok(rules.quiet && rules.moth && rules.tongueless && rules.deacon && rules.mute, 'the Quiet, the moths, the Tongueless, their Deacon and mute enemies are silent');
     assert.equal(rules.lyra1, false, 'Lyra speaks in Part One');
