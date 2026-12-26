@@ -15,7 +15,7 @@
 //    chin and sang her father's name into the dark four times, which is what the naming is" (l.6080). It is your name. At the fourth
 //    it takes hold of you. A Song across it, a wall, or enough ground between you, and it does not.
 //    With nothing to sing with (no voice, a Hushwarden's ring, the Deacon's bell) a blow in the silence counts twice, so there is
-//    always an answer. The Falling Fifth holds it, and afterwards it takes up the same line. The tower bell ends it (js/coda.js).
+//    always an answer. The Falling Fifth is a Song like the rest, and holds it besides: held, and then from the first line again. The tower bell ends it (js/coda.js).
 //
 //  How it runs: as js/quiet224.js, with the same borrowed parts (OFFICE221.kit), signed in to js/fights225.js. What it is doing is
 //  e.m225 = { k, t, dur, n }, what it has in mind e.m225m; neither is saved. Its state is its own and nothing hangs on you, so nothing
@@ -127,7 +127,7 @@ const DIRGE225 = (() => {
       if (Math.hypot(e.x - x, e.y - y) > B.hears) continue; const o = e.m225, m = mind(e); if (!o) continue;
       if (o.k === 'gap') { st.answers++; m.ans++; m.miss = 0; act(e, m.ans >= B.answers ? 'answered' : 'broke'); to(m.ans >= B.answers ? TX.answered : TX.broke); }
       else if (o.k === 'naming' && !low && !o.hit) { rest(e, B.breath); to(TX.off); }
-      else if (o.k === 'line' && !low && id !== 'fifth') { st.over++; rest(e, B.breath); to(TX.over); }   // (the Murmur is too low; the Falling Fifth only holds it)
+      else if (o.k === 'line' && !low) { st.over++; rest(e, B.breath); to(TX.over); }   // (any Song, the Falling Fifth too: "any Song of yours sung over it stops it and it must begin again from the first line", Phase 220, 16. The Murmur is no Song: it costs nothing, and is too low to stop a line; in the silence it is heard)
     }
   }
 
@@ -212,7 +212,7 @@ const DIRGE225 = (() => {
     if (!(m.w > 0) && see && dist <= B.begins && !(fear && dist < B.off)) act(e, 'line', { n: 1 });
     return true;
   }
-  // before its step. Held (the Fifth, a net, any stagger), it keeps its place in the song; but it does not stay open for that
+  // before its step. Held (a net, any stagger), it keeps its place in the song; but it does not stay open for that
   function before(e, dt) { const o = e.m225; if (!o) return; if (e.state !== 'chase') { e.m225 = null; return; } if (held(e) && (o.k === 'broke' || o.k === 'answered')) { o.t += dt; SONG[o.k](e, o); } }
   function tick(dt) {
     if (V && (V.t -= dt) <= 0) V = null; hum();

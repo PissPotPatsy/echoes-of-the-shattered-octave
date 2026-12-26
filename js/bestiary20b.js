@@ -883,6 +883,14 @@ const BEASTB = (() => {
     return { w: s.w, h, data, hs, cx: s.cx, dy: 0, air: true };
   } };
 
+  // A painted arm swung as one piece from its shoulder toward a body-frame direction (it foreshortens
+  // when it points at the viewer). Used by the long-armed horrors.
+  function swingArm(x, cut, sh, dir, o) {
+    o = o || {};
+    drawAlong(x.C, cut, x.th, x.axT, sh, dir, { dz: (o.dz == null ? x.front : o.dz) + 1, id: o.id || 30, shade: x.back && !o.keep ? 0.82 : 1, ky: o.ky });
+  }
+  const down = (sw, out) => ({ f: sw || 0, l: out || 0, up: -1 });
+
   // ---------------------------------------------------------------- A Hollow (the Long Night's foe)
   // The Book One Hollow drawing walked as a foe (js/longnight17.js): a gaunt, pale, barefoot figure in
   // a grey smock, arms hanging. It drags a foot (walk) and leans in (a1) to reach for you (a2).

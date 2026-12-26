@@ -16,7 +16,7 @@
 //    the elbow; three, and the arm comes down with the fork. After that it only walks, and does no harm. Blades skid.
 //
 //  How it runs: as js/quiet224.js, with the same borrowed parts (OFFICE221.kit), signed in to js/fights225.js. What it is doing is
-//  e.m225 = { k, t, dur, ... }, what it has in mind e.m225m, the broken arm e.m225b; none is saved. Asleep it is a statue too: it wakes
+//  e.m225 = { k, t, dur, ... }, what it has in mind e.m225m, how often its elbow has been cracked e.m225c, the broken arm e.m225b (js/figs225b.js shows both); none is saved. Asleep it is a statue too: it wakes
 //  if someone moves before it, near, if it is struck, or if a tomb is rung wrong. Nothing is drawn by chance but its blow.
 //  The entry's "fork swept low" is left out: its painting drives straight down, and Aurel Sant has the low stroke (js/church223.js).
 //  Co-op: the host decides. It goes by the movement of whoever it is after; a swing at it by either of you is its clock, and either of
@@ -53,11 +53,13 @@ const WARDEN225 = (() => {
   const warned = {}, warnOnce = (k, e) => { if (!warned[k]) { warned[k] = true; try { console.warn('warden225: ' + k, e); } catch (_) { /* no console */ } } };
   const cam = () => Engine.cam;
   const kindOf = (e) => !!(e && e.kind === 'enemy' && e.def && e.def.own === 'warden');
+  // the partner, if he is here: one whose link has dropped (up to a minute), or who is on another map, wakes nothing and is nobody's clock
+  const PS = () => { const ps = K.PS(); return ps && !ps.paused && ps.map === G.mapId ? ps : null; };
   const alive = (e) => kindOf(e) && !e.dead && !e.hidden;
 
   // ---------------------------------------------------------------- what it is doing
   const act = (e, k, o) => { e.m225 = Object.assign({ k, t: 0, dur: DUR[k] }, o || {}); return true; };
-  const mind = (e) => e.m225m || (e.m225m = { c: 0, bank: 0, chips: 0 });   // how fast its clock ran for their movement in the last step; what their swings have still to give it; cracks in the elbow
+  const mind = (e) => e.m225m || (e.m225m = { c: 0, bank: 0 });              // how fast its clock ran for their movement in the last step; what their swings have still to give it
   const broken = (e) => !!e.m225b;
   const awake = (e) => e.state === 'chase' && !(e.stun > 0);
   // on a guest's page: what the host sent. The fork and the stride stand where they are, so that is sent; the rest runs by the clock
@@ -72,25 +74,25 @@ const WARDEN225 = (() => {
     if (o.k === 'step' && e._m225l && has('stepL')) return { mv: 'stepL', u }; if (o.k === 'ring' && o.t > o.dur - UP && has('rise')) return { mv: 'rise', u: clamp((o.t - o.dur + UP) / UP, 0, 1) };
     return { mv: o.k, u };
   }
-  // the five bits: 1 to 6 as in LISTS; 7 to 18 the fork, that far up; 19 to 24 that far into a stride; 25 still, and 26 to 31 a stride, with the arm gone
+  // the five bits: 0 still, with a crack in the elbow; 1 to 6 as in LISTS; 7 to 18 the fork, that far up; 19 to 24 that far into a stride; 25 still, and 26 to 31 a stride, with the arm gone
   function code(e) {
-    const o = doing(e), b = broken(e); if (!o) return b ? 25 : 1; const u = clamp(o.t / o.dur, 0, 1);
+    const o = doing(e), b = broken(e); if (!o) return b ? 25 : alive(e) && e.m225c ? 0 : 1; const u = clamp(o.t / o.dur, 0, 1);
     return o.k === 'lift' ? 7 + Math.round(u * 11) : o.k === 'step' ? (b ? 26 : 19) + Math.min(5, Math.floor(u * 6)) : LISTS.indexOf(o.k) + 1;
   }
   function heard(e, n) {
-    const b = n >= 25; if (b && !e.m225b && n > 0) e._m225br = BR; e.m225b = b; const f = e._m225g; let k = null, u = null;
+    if (n >= 25) e.m225c = B.chips; else if ((n === 0 || n === 6) && !e.m225c) e.m225c = 1; const b = n >= 25; if (b && !e.m225b && n > 0) e._m225br = BR; e.m225b = b; const f = e._m225g; let k = null, u = null;
     if (n >= 26) { k = 'step'; u = (n - 26 + 0.5) / 6; } else if (n >= 19 && n <= 24) { k = 'step'; u = (n - 19 + 0.5) / 6; } else if (n >= 7 && n <= 18) { k = 'lift'; u = (n - 7) / 11; } else if (n > 1 && n <= LISTS.length) k = LISTS[n - 1];
-    if (!k) e._m225g = null; else if (!f || f.k !== k || (u != null && u < f.u)) { e._m225g = { k, u, p: u, T0: ANIM.T }; if (k === 'step') e._m225l = !e._m225l; if (k === 'chip') mind(e).chips = Math.min(B.chips - 1, mind(e).chips + 1); } else if (u !== f.u) { f.p = near01(f); f.u = u; f.T0 = ANIM.T; }
+    if (!k) e._m225g = null; else if (!f || f.k !== k || (u != null && u < f.u)) { e._m225g = { k, u, p: u, T0: ANIM.T }; if (k === 'step') e._m225l = !e._m225l; } else if (u !== f.u) { f.p = near01(f); f.u = u; f.T0 = ANIM.T; }
   }
   // is its fork over someone, coming down, or ringing? (js/coda.js: nobody knocks on a tomb under that)
   const busy = (e) => { if (!alive(e)) return false; const o = doing(e); return !!o && /^(lift|drive|ring)$/.test(o.k); };
 
   // ---------------------------------------------------------------- its clock
   // how fast someone is going by their own legs (not shoved, not hauled): cells a second
-  const pace = (guest) => { if (guest) { const ps = K.PS(); return ps && !ps.down ? ps.spd || 0 : 0; } return G.vel ? Math.hypot(G.vel.x, G.vel.y) : 0; };
+  const pace = (guest) => { if (guest) { const ps = PS(); return ps && !ps.down ? ps.spd || 0 : 0; } return G.vel ? Math.hypot(G.vel.x, G.vel.y) : 0; };
   // nothing, a stride for a stride, or two for someone running
   function rate(guest) {
-    const v = pace(guest); if (v <= B.moves) return 0; const ps = guest ? K.PS() : null, p = guest ? ps.pp : G.player;
+    const v = pace(guest); if (v <= B.moves) return 0; const ps = guest ? PS() : null, p = guest ? ps.pp : G.player;
     return v > (2.6 + ((p.attrs && p.attrs.Speed) || 0) / 60) * B.runs ? 2 : 1;
   }
 
@@ -142,8 +144,8 @@ const WARDEN225 = (() => {
   const heavy = (w) => !!w && ((!!w.blunt && !w.innate && !w.ranged) || w.type === 'glass');
   function struck(e) {
     const m = mind(e), o = e.m225; if (broken(e) || m.c > 0 || (o && /^(drive|ring|chip)$/.test(o.k))) return;
-    m.chips++; st.chips++; if (m.chips >= B.chips) { e.m225b = true; e._m225br = BR; e.m225 = null; m.bank = 0; st.arms++; both(TX.arm, 'good'); sfx('hit', { metal: true }, { blunt: true }); return; }
-    both(m.chips === B.chips - 1 ? TX.chip2 : TX.chip, 'good'); act(e, 'chip', { back: o && o.k !== 'chip' ? o : null });   // (the fork stays as far up as it was)
+    e.m225c = (e.m225c || 0) + 1; st.chips++; if (e.m225c >= B.chips) { e.m225b = true; e._m225br = BR; e.m225 = null; m.bank = 0; st.arms++; both(TX.arm, 'good'); sfx('hit', { metal: true }, { blunt: true }); return; }
+    both(e.m225c === B.chips - 1 ? TX.chip2 : TX.chip, 'good'); act(e, 'chip', { back: o && o.k !== 'chip' ? o : null });   // (the fork stays as far up as it was)
   }
   // fn deals a blow: whichever of them it lands on, with something heavy, is cracked
   function dealt(w, fn) {
@@ -173,9 +175,9 @@ const WARDEN225 = (() => {
   // ---------------------------------------------------------------- asleep: a statue among the statues
   // it does not wander, and does not look into noises. Whoever moves before it, near, wakes it (a blow and a sour tomb do too: js/game.js, js/coda.js)
   function wakes(e) {
-    if (e.investigation) delete e.investigation; e.state = 'idle'; const r = e.guard ? B.guard : B.sees, ps = K.PS();
+    if (e.investigation) delete e.investigation; e.state = 'idle'; const r = e.guard ? B.guard : B.sees, ps = PS(), down = (K.PS() || {}).hostDown;
     const seen = (x, y, g) => pace(g) > B.moves && Math.hypot(x - e.x, y - e.y) < r && los(e.x, e.y, x, y) && !isBehind(e, x, y);
-    const h = !(ps && ps.hostDown) && !disguiseProtects(e) && seen(cam().x, cam().y, false), g = !h && !!ps && !ps.down && seen(ps.x, ps.y, true); if (!h && !g) return;
+    const h = !down && !disguiseProtects(e) && seen(cam().x, cam().y, false), g = !h && !!ps && !ps.down && seen(ps.x, ps.y, true); if (!h && !g) return;
     e.state = 'chase'; e.alertT = 8; if (g) { e.p19t = 'guest'; e.p19r = 1; } sfx('enemy', e.def, 'alert');
   }
 
@@ -187,7 +189,8 @@ const WARDEN225 = (() => {
       if (!kindOf(e)) continue; if (e._m225br > 0) e._m225br -= dt; const o = alive(e) ? doing(e) : null, k = o ? o.k : null, was = e._m225s || { k: null, n: 0 }; if (!o && !was.k) continue; const n = !o ? 0 : k === 'step' ? (o.t / o.dur >= B.at ? 1 : 0) : k === 'ring' ? (o.t >= B.hum ? 1 : 0) : 0;
       if (k === was.k && n === was.n) continue; e._m225s = { k, n }; if (Math.hypot(e.x - cam().x, e.y - cam().y) > 12) continue;
       from(e, () => {
-        if (k === 'step' && n) sfx('enemy', e.def, 'step'); else if (k === 'lift' && was.k !== 'lift' && was.k !== 'chip') sfx('enemy', e.def, 'turn');
+        if (k === 'step') { if (n && typeof STEPS225 === 'undefined') sfx('enemy', e.def, 'step'); }   // (js/steps225.js sounds every foot that comes down)
+        else if (k === 'lift' && was.k !== 'lift' && was.k !== 'chip') sfx('enemy', e.def, 'turn');
         else if (k === 'drive') sfx('swing', { twoHanded: true }); else if (k === 'ring' && !n) { sfx('enemy', e.def, 'step'); sfx('hit', { metal: true }, { blunt: true }); sfx('song', 110, 0.9); } else if (k === 'ring') sfx('bell');
       });
     }
@@ -202,7 +205,7 @@ const WARDEN225 = (() => {
     ctx.restore();
   }
 
-  function reset() { for (const k in told) delete told[k]; far = null; try { for (const e of G.ents) if (kindOf(e)) { e.m225 = e.m225m = e._m225g = e._m225s = e._m225br = e.m222f = null; e.m225b = false; } } catch (err) { /* no world */ } }
+  function reset() { for (const k in told) delete told[k]; far = null; try { for (const e of G.ents) if (kindOf(e)) { e.m225 = e.m225m = e._m225g = e._m225s = e._m225br = e.m222f = null; e.m225b = false; e.m225c = 0; } } catch (err) { /* no world */ } }
   function wire() {
     const _eu = enemyUpdate; enemyUpdate = function (e) {
       if (alive(e)) { try { before(e); if ((e.state === 'idle' || e.state === 'investigate') && !(e.stun > 0)) { e.flash = false; wakes(e); return undefined; } } catch (err) { warnOnce('before', err); } }
@@ -227,7 +230,7 @@ const WARDEN225 = (() => {
       host: () => { const L = spots(); return deafN || L.length ? [deafN].concat(...L.slice(0, 4).map((q) => q.map(q2))) : 0; },
       guest: (v) => {
         if (!Array.isArray(v) || v.length > 9 || v.length % 2 !== 1 || !v.every((q) => typeof q === 'number' && Number.isFinite(q))) { far = { n: far ? far.n : 0, s: [] }; return; } const was = far; far = { n: v[0], s: [] }; for (let i = 1; i < v.length; i += 2) far.s.push([v[i], v[i + 1]]);
-        if (was && far.n && far.n !== was.n) { G.hurtT = 0.45; try { FEEL.deafen(1.9, true); } catch (e) { /* cue only */ } }
+        if (was && far.n && far.n !== was.n) { G.hurtT = 0.45; try { FEEL.deafen(1.9, false); } catch (e) { /* no view feel */ } }
       },
     });
     const _lm = loadMap; loadMap = function () { reset(); return _lm.apply(this, arguments); };

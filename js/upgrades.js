@@ -985,7 +985,7 @@ function renderCodexModal(tab) {
   if (tab === 'bestiary') {
     const allKeys = Object.keys(ENEMIES);
     const seenKeys = allKeys.filter(k => UPG.bestiary[k]);
-    body = `<p class="muted">Encountered ${seenKeys.length} of ${allKeys.length} creature types. All 26 enemy types feature hand-drawn animated frames (walk, wind-up, and strike).</p>
+    body = `<p class="muted">Encountered ${seenKeys.length} of ${allKeys.length} creature types. All 26 enemy types feature hand-drawn animated frames (at rest, walking, and at their work).</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6cqw;max-height:56cqh;overflow-y:auto">
       ${allKeys.map(k => {
         const d = ENEMIES[k], rec = UPG.bestiary[k];

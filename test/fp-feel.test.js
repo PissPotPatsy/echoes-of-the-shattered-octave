@@ -216,7 +216,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
       setup(); const rnd = Math.random; Math.random = () => 0.1; const c = Engine.cam;
       codaHitFx({ x: c.x - 2, y: c.y, def: {} }, { toll: true }); Math.random = rnd;
       check(FEEL.state.deafT > 1, 'the funeral bell\'s knock-back deafens too');
-      check(msgs().includes('Your ears ring.'), 'and carries the written cue');
+      check(msgs().filter((t) => /Your ears ring\./.test(t)).length === 1, 'and carries the written cue, once');
       setup(); Math.random = () => 0.9; codaHitFx({ x: c.x - 2, y: c.y, def: {} }, { toll: true }); Math.random = rnd;
       check(FEEL.state.deafT === 0, 'a missed toll does not deafen');
       return true;

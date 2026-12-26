@@ -217,9 +217,30 @@ const MOVES203 = (() => {
   const allowance = () => { try { const T = ANIM.T; if (T !== tick) { tick = T; tickNo++; budget = ANIM.dt > 0.05 ? (tickNo % 3 === 0 ? 1 : 0) : 2; } } catch (e) { /* no clock */ } };
   const release = (sp) => { try { if (typeof R3D !== 'undefined' && R3D.sprites && R3D.sprites.release && sp) { R3D.sprites.release(sp); if (sp._half) R3D.sprites.release(sp._half); } } catch (e) { /* no atlas */ } };
   const sizeOf = (sp) => sp.data.byteLength + (sp._half ? sp._half.data.byteLength : 0);
-  const stats = { drawn: 0, stoodIn: 0, ms: 0 };
+  const stats = { drawn: 0, stoodIn: 0, ms: 0, back: 0 };
+  // (Phase 225) A picture that has to make room is not thrown away: painting it again costs a hundred times what it costs to keep.
+  // With eight Hollows in sight, each at a gesture of its own, and you walking about among them, seven in ten of the pictures painted
+  // had been painted before. It is folded away without its empty ground (about a third is ink), every pixel as it was, and unfolded
+  // when it is asked for again; that takes nothing from the paint allowance. `runs`: so many clear, so many painted, in turn.
+  const folded = new Map(), FOLDS = CAP * 0.75; let foldBytes = 0;
+  function fold(key, sp, F) {
+    const had = folded.get(key); if (had) { folded.delete(key); folded.set(key, had); return; }
+    const d = sp.data, n = d.length; if (n > 65535 * 16) return; let ink = 0, i = 0; const runs = [];
+    while (i < n) { const a = i; while (i < n && !d[i] && i - a < 65535) i++; const c = i; while (i < n && d[i] && i - c < 65535) i++; runs.push(c - a, i - c); ink += i - c; }
+    let full = true; for (let k = 0, at = 0; k < runs.length && full; k += 2) { at += runs[k]; for (const e = at + runs[k + 1]; at < e; at++) if (d[at] >>> 24 !== 255) { full = false; break; } }   // (all of it solid, as nearly everybody's is: three bytes a pixel)
+    const px = full ? new Uint8Array(ink * 3) : new Uint32Array(ink);
+    for (let k = 0, at = 0, o = 0; k < runs.length; k += 2) { at += runs[k]; const e = at + runs[k + 1]; if (!full) { px.set(d.subarray(at, e), o); o += e - at; at = e; } else for (; at < e; at++) { const c = d[at]; px[o++] = c; px[o++] = c >>> 8; px[o++] = c >>> 16; } }
+    const rest = Object.assign({}, sp); delete rest.data; delete rest._half; const b = px.byteLength + runs.length * 2 + (sp.emit ? sp.emit.byteLength : 0);
+    while (foldBytes + b > FOLDS && folded.size) { const [ok, ov] = folded.entries().next().value; folded.delete(ok); foldBytes -= ov.b; }
+    folded.set(key, { rest, n, px, full, runs: Uint16Array.from(runs), b, F }); foldBytes += b;
+  }
+  function unfold(key) {
+    const f = folded.get(key); if (!f) return null; const d = new Uint32Array(f.n); const q = f.px;
+    for (let k = 0, at = 0, o = 0; k < f.runs.length; k += 2) { at += f.runs[k]; const e = at + f.runs[k + 1]; if (!f.full) { d.set(q.subarray(o, o + e - at), at); o += e - at; at = e; } else for (; at < e; at++, o += 3) d[at] = (255 << 24 | q[o + 2] << 16 | q[o + 1] << 8 | q[o]) >>> 0; }
+    stats.back++; return Object.assign({}, f.rest, { data: d });
+  }
   const frameKey = (F, m, i, o) => F.pre + m + '|' + i + '|' + o;
-  function clearF(F) { for (const [k, v] of Array.from(frames)) if (!F || v.F === F) { release(v.sprite); bytes -= v.b; frames.delete(k); } if (!F || !frames.size) bytes = 0; for (const G2 of FIGS) if (!F || G2 === F) G2.has = false;
+  function clearF(F) { for (const [k, v] of Array.from(frames)) if (!F || v.F === F) { release(v.sprite); bytes -= v.b; frames.delete(k); } if (!F || !frames.size) bytes = 0; for (const [k, v] of Array.from(folded)) if (!F || v.F === F) { foldBytes -= v.b; folded.delete(k); } for (const G2 of FIGS) if (!F || G2 === F) G2.has = false;
     // (Phase 214) switched off (by a test), a figure with a painting rig of its own (the Proctor's) lets that go too (about 3 MB)
     if (F && F.dropModel) try { if (typeof PAINTFOLK !== 'undefined' && PAINTFOLK.forget) PAINTFOLK.forget(F.id); } catch (e) { /* none */ } }
   function drawFrame(F, m, i, o) {
@@ -269,16 +290,17 @@ const MOVES203 = (() => {
     return { w: Wd, h: Hh, data, hs: Hh / h * (base.hs || 1), cx: 0.5, dy: 0, paintfolk: true };
   }
   function getFrame(F, m, i, o, force) {
+    const mv = F.MOVES[m]; if (mv && mv.same && mv.same[i] != null) i = mv.same[i];   // (Phase 225) a move that stands still a while says which of its pictures are one and the same
     const key = frameKey(F, m, i, o), hit = frames.get(key);
     if (hit) { frames.delete(key); frames.set(key, hit); return hit.sprite; }
-    if (!force && budget <= 0) return null;
-    budget--;
-    let s = null;
-    try { s = m === 'lying' ? lyingFrame(F) : m === 'tip' ? tipFrame(F, o, i) : drawFrame(F, m, i, o); } catch (e) { warnOnce('draw ' + F.pre + m, e); return null; }
+    let s = unfold(key);
+    if (!s && !force && budget <= 0) return null;
+    if (!s) budget--;
+    if (!s) try { s = m === 'lying' ? lyingFrame(F) : m === 'tip' ? tipFrame(F, o, i) : drawFrame(F, m, i, o); } catch (e) { warnOnce('draw ' + F.pre + m, e); return null; }
     if (!s) return null;
     const b = s.data.byteLength * 1.25;   // with room for its far copy
     // the least recently used go first (the map keeps them in that order: a frame used is moved to its end)
-    while (bytes + b > CAP && frames.size) { const [ok, ov] = frames.entries().next().value; bytes -= ov.b; frames.delete(ok); release(ov.sprite); }
+    while (bytes + b > CAP && frames.size) { const [ok, ov] = frames.entries().next().value; bytes -= ov.b; frames.delete(ok); release(ov.sprite); fold(ok, ov.sprite, ov.F); }
     frames.set(key, { sprite: s, b, F }); bytes += b; F.has = true;
     return s;
   }
@@ -515,6 +537,6 @@ const MOVES203 = (() => {
   // (Phase 214) the engine, for the figures that follow the Legionnaire (js/moves214.js): register a figure, then its
   // frames, its poses and the shared allowance through these
   const engine = { register, FIGS, onF, figOf, poseAt, cutWarp, getFrame, frameOrNear, frameKey, clearF, allowance, budget: () => budget, octantOf, sized, CAP, W, N3, ease, lerp, clamp, reduced, coop, TIPS };
-  return { MOVES, READY, poseAt, poseFn, octantOf, getFrame: (m, i, o, f) => getFrame(LEG, m, i, o, f), frames, stats, choose, ORDER, DUR, LT, force: (v) => { MOVES203_FORCE.v = v || null; }, openCorpse, setOn, clear: () => MOVES203_clear(), bytes: () => bytes, engine, LEG };
+  return { MOVES, READY, poseAt, poseFn, octantOf, getFrame: (m, i, o, f) => getFrame(LEG, m, i, o, f), frames, stats, choose, ORDER, DUR, LT, force: (v) => { MOVES203_FORCE.v = v || null; }, openCorpse, setOn, clear: () => MOVES203_clear(), bytes: () => bytes, folded: () => ({ n: folded.size, bytes: foldBytes, cap: FOLDS }), engine, LEG };
 })();
 if (typeof window !== 'undefined') window.MOVES203 = MOVES203;
