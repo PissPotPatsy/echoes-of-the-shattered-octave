@@ -888,7 +888,7 @@ Object.assign(ENEMIES, {
     desc: 'Office boarding crew, grey oilcloth and a grapnel line. They do not chase you. They reel you in.' },
   bosun: { name: 'Bosun Teller', sprite: 'bosun', hp: 64, dmg: [5, 10], speed: 1.4, reach: 1.2, core: true, nobell: true, armored: true, scale: 1.18, office: 'bosun', xp: 70,
     desc: 'The cutter\'s bosun. He has the hold key on a lanyard round his neck, and he keeps the count.' },
-  dirge: { name: 'Dirge', sprite: 'dirge', own: 'dirge', hp: 24, dmg: [2, 6], speed: 1.0, reach: 1.0, cacophony: true, dirge: true, scale: 0.95, yOff: -0.22, xp: 24,
+  dirge: { name: 'Dirge', sprite: 'dirge', own: 'dirge', hp: 115, dmg: [2, 6], speed: 1.0, reach: 1.0, cacophony: true, dirge: true, scale: 0.95, yOff: -0.22, xp: 24,
     desc: 'A Cacophony made of three hundred years of eaten funeral songs. Near it your own voice runs out of you, into the mourning.' },
   warden: { name: 'Chord-Warden', sprite: 'warden', own: 'warden', hp: 62, dmg: [6, 12], speed: 0.8, reach: 1.3, armored: true, toll: true, scale: 1.25, xp: 60,
     desc: 'A marble choirmaster who has stood at the Mausoleum\'s graves so long it has started to keep them. Its mouth is open, and something in there sings.' },

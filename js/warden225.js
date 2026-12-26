@@ -40,7 +40,7 @@ const WARDEN225 = (() => {
     sees: 5, guard: 4,                                             // asleep: how near someone must move before it
   };
   const TX = {
-    moves: 'The statue has moved. You stop, and it stops.', lift: 'The Chord-Warden\'s fork begins to rise.', hangs: 'The fork stops when you stop. It hangs over you.',
+    moves: 'The statue has moved. Stop, and it stops.', lift: 'The Chord-Warden\'s fork begins to rise.', hangs: 'The fork stops when you stop. It hangs over you.',
     under: 'The tines come down on you.', hum: 'The fork hums in the floor. Stand still.', past: 'The note goes through you and past. You were standing still, and it had nothing to push.',
     knockP: 'The fork\'s note catches you moving, and knocks you back a stride. Your ears ring.',
     chip: 'The marble cracks at the elbow.', chip2: 'The marble cracks at the elbow. Once more, and the arm will not hold.', arm: 'The arm comes down, and the fork with it. The Chord-Warden goes on without them.',
@@ -159,12 +159,12 @@ const WARDEN225 = (() => {
     const r = rate(guestTurn()); m.c = r; if (o && FORK[o.k]) { m.bank = 0; o.t += dt; FORK[o.k](e, o); return true; }
     const s = Math.min(m.bank, dt), c = r * dt + s; m.bank -= s;
     if (c <= 0) {                                                  // they have stopped, and so has it
-      if (o && o.k === 'lift' && o.t > 0.2) once('hangs', () => say(TX.hangs, 'warn', 3200)); else if (m.went && dist < 6) once('moves', () => say(TX.moves, 'warn', 3200)); return true;
+      if (o && o.k === 'lift' && o.t > 0.2) once('hangs', () => say(TX.hangs, 'warn', 3200)); return true;
     }
     facing(e, heading(e));
     if (o && o.k === 'lift' && (dist > B.lets || !see || !level(e))) o = e.m225 = null;
     if (!o && !broken(e) && see && dist <= B.near && level(e)) { st.lifts++; act(e, 'lift'); o = e.m225; say(TX.lift, 'warn', 1800); }
-    if (!o && strides(e, dist)) { act(e, 'step'); o = e.m225; m.went = true; e._m225l = !e._m225l; }
+    if (!o && strides(e, dist)) { act(e, 'step'); o = e.m225; e._m225l = !e._m225l; once('moves', () => say(TX.moves, 'warn', 3600)); }   // (said as it moves for the first time: it is the whole of the fight)
     if (!o) return true; if (o.k === 'step') { stride(e, o, c); return true; }
     o.t += c; if (o.t >= o.dur) { const a = heading(e), d = Math.min(dist, B.reach); act(e, 'drive', { x: e.x + Math.cos(a) * d, y: e.y + Math.sin(a) * d }); }
     return true;

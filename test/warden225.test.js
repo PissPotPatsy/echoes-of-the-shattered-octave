@@ -98,6 +98,10 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       const r = await Q(() => { const go = (keys) => { __stage(); const e = __foe('warden', 5.5, 0); __run(0.2); const x = e.x, y = e.y; __go(keys, 1.4); const d = Math.hypot(e.x - x, e.y - y), k = __k(); __calm(); const x2 = e.x, y2 = e.y; __run(2); return [d, Math.hypot(e.x - x2, e.y - y2)]; }; return { walk: go({ a: true }), run: go({ a: true, shift: true }), turn: go({ arrowright: true }) }; });
       assert.ok(r.walk[0] > 0.8 && r.walk[0] < 1.3 && r.walk[1] < 0.01, JSON.stringify(r)); assert.ok(r.run[0] / r.walk[0] > 1.7 && r.run[0] / r.walk[0] < 2.3 && r.run[1] < 0.01, JSON.stringify(r)); assert.equal(r.turn[0], 0, 'looking about is not moving ' + JSON.stringify(r));
     });
+    await step('what it is is said at its first stride, before any fork', async () => {
+      const r = await Q(() => { __stage(); __foe('warden', 5, 0); __run(1); const own = () => __said.filter((t) => /statue|fork|Warden/.test(t)), o = { before: own().length }; G.keys = { a: true }; o.t = __until(() => __k() === 'step', 3); update(1 / 60); G.keys = {}; o.said = own(); __go({ a: true }, 1.5); __calm(); o.n = __said.filter((t) => /statue has moved/.test(t)).length; return o; });
+      assert.ok(r.before === 0 && r.t >= 0 && r.said.length === 1 && /The statue has moved/.test(r.said[0]) && r.n === 1, JSON.stringify(r));
+    });
     await step('it turns with you at once, so going round it is no answer', async () => {
       const r = await Q(() => { __stage(); const e = __foe('warden', 2.6, 0); let worst = 0; for (let i = 0; i < 180; i++) { Engine.cam.dir = Math.atan2(e.y - Engine.cam.y, e.x - Engine.cam.x); G.keys = { d: true }; update(1 / 60); if (i > 10) worst = Math.max(worst, Math.abs(normAng(e.m222f - Math.atan2(Engine.cam.y - e.y, Engine.cam.x - e.x)))); if (e.m225 && !/step/.test(e.m225.k)) e.m225 = null; } G.keys = {}; return worst; });
       assert.ok(r < 0.2, r);
