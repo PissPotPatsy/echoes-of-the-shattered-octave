@@ -213,8 +213,8 @@ fs.mkdirSync(SHOTS, { recursive: true });
 
     // the funeral-bell trigger (random 40%): force the roll
     const bell = await page.evaluate(() => {
-      setup(); const rnd = Math.random; Math.random = () => 0.1; const c = Engine.cam;
-      codaHitFx({ x: c.x - 2, y: c.y, def: {} }, { toll: true }); Math.random = rnd;
+      setup(); const rnd = Math.random; Math.random = () => 0.1; const c = Engine.cam, glass = G.player.glassed; G.player.glassed = false;   // (the glass arm has a line of its own)
+      codaHitFx({ x: c.x - 2, y: c.y, def: {} }, { toll: true }); Math.random = rnd; G.player.glassed = glass;
       check(FEEL.state.deafT > 1, 'the funeral bell\'s knock-back deafens too');
       check(msgs().filter((t) => /Your ears ring\./.test(t)).length === 1, 'and carries the written cue, once');
       setup(); Math.random = () => 0.9; codaHitFx({ x: c.x - 2, y: c.y, def: {} }, { toll: true }); Math.random = rnd;

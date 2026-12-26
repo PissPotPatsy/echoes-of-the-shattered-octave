@@ -69,7 +69,17 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: the Quiet Faith
+## New: Hollows and voices, and everyone's footsteps
+
+There is a person in a Drowned Hollow. It stands in the water washing a plate that is not there, or laying a table, or knocking at a door, and it does not see you at all. What is in it goes by what it hears. Run past, or strike something, and its hands stop, and it listens, and it screams, and its arms come down where your last sound was. Go quietly, and you can walk by. Or come close, take its wrist, and stand still and silent: the thing comes up out of its mouth and comes apart, and the person goes back to the plate.
+
+The Dirge has no claw any more. It sings: a line, and a line, and then a silence where the third should be. Sing into the silence, and it has what it lacks. Leave it unanswered three times and it goes on to the naming, four times over, and the name is yours. The Chord-Warden is a statue, and moves only while you do. Stand still and it is stone, even with the fork over your head. And the Hollows of the Longest Night do nobody any harm now: each is busy with something it used to do at home.
+
+You can hear who is coming. Everyone who walks has a step of their own, on stone, boards, grass, mud, snow or water, and by what they are made of: a child, a man in plate, a hound at your back, a Steam Golem a long way off and getting nearer.
+
+<img src="screenshots/p225-hollows-and-voices.jpg" alt="Five pictures from the game: a Drowned Hollow with the dark thing coming apart above its open mouth; the Hollows of the Longest Night by lamplight, each at a different household task; the Dirge with the name Wren Ashby on the screen; the marble Chord-Warden with its fork raised; and the Wearer, made of air, with the fields showing through it" width="100%">
+
+## Also new: the Quiet Faith
 
 The Tongueless of the Deep Woods will not fight you to your face. Look at one and he stops dead. Look away and he runs, low, without a sound, round to your back. The one in front of you signs past you with one hand, and the one behind you goes for your legs. You will not hear him: watch the ground for his shadow. Turn round, or strike the one who signs, or put your back to a tree. And the Deacon of the Unrung Bell never strikes anyone. He lifts his bell and every sound stops, your Songs too, and he walks up to you and holds it out over your head, slowly, as if it were a kindness. Step away. If it comes down, swing, and it goes. You can still end it without blood, if Mags has taught you the signs.
 

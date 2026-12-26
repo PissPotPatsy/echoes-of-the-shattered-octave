@@ -187,8 +187,8 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
       for (const P of m.parts) if (!P.off) P.o = /^face$/.test(P.name) ? { back: 'from', from: [35, 106, 43, 140] } : { back: 'mirror' };
       // the staff is one bar of metal, whole behind the fist
       const st = m.parts.findIndex((P) => P.name === 'over-weapon0'), so = m.parts[st].off; for (let Y = Math.floor(72 * m.K); Y < 89 * m.K; Y++) for (let X = 7 * m.K; X < 12.4 * m.K; X++) { const i = Y * m.W + X + so, j = Math.floor((61 + ((Y / m.K) % 10)) * m.K) * m.W + X + so; if (m.owner[j] === st) { m.owner[i] = st; m.al[i] = 1; m.data[i] = m.data[j]; m.thick[i] = m.thick[j]; } }
-      // the robe goes on, in shadow, behind the two halves that go with its legs
-      cut('robeIn', 40, 74, [20, 0], (x, y) => { x += 18; y += 100; let f = x; while (f < 34.5 || f > 43.5) f = f < 34.5 ? 69 - f : 87 - f; const c = at(f, y); return c ? [dim(c, 0.74), oval(x, y, 0.56)] : null; });
+      // the robe itself, whole, under the two halves that go with its legs: what is left standing when one of them strides out
+      cut('robeIn', 40, 74, [20, 0], (x, y) => { x += 18; y += 100; const c = near(x, y, 38); return c ? [c, oval(x, y, 0.66)] : null; });
       // fists shut about the staff, right as painted, left its likeness; the sleeves that hang from them; and forearms, which the painting has pointing at you
       const fist = (x, y) => { const X = x + 3, Y = y + 73, c = at(X, Y); return c && (x > 0.8 || y > 3) ? [c, 2.2 + 3.4 * Math.sqrt(Math.max(0, 1 - ((x - 5.5) / 6) ** 2))] : null; }; cut('fistR', 11, 14.5, [5.5, 8], fist); cut('fistL', 11, 14.5, [5.5, 8], (x, y) => fist(11 - x, y));
       cut('drapeR', 18, 36, [6, 5], (x, y) => { x += 2.5; y += 76; const c = at(x, y); return c && x < 20.6 && (y > 88 || x > 13.6 || (y > 82 && x > 9)) ? [c, 3.4 * Math.sqrt(Math.max(0.08, 1 - ((x - 11.5) / 10) ** 2))] : null; });
@@ -205,9 +205,11 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
     // where each piece comes to rest: its middle on the painting; [to its left, forward, up] on the floor; how far it has turned (tipped forward, rolled to its left, spun); and when it falls
     const FALLS = [['staff', [8.5, 95], [-44, 32, 4], [0, -1.53, 0.2], 0.06, 0.34], ['armR', [12, 88], [-36, 30, 6], [1.2, -1.2, 0], 0.06, 0.3], ['head', [38, 35], [25, 42, 11], [1.9, 0.7, 0.4], 0.24, 0.55], ['armL', [62, 82], [44, 12, 7], [-0.9, 1.35, 0.3], 0.34, 0.62], ['torso', [38, 68], [-14, 24, 13], [1.35, -0.55, 0.2], 0.4, 0.7], ['torsoB', [38, 90], [16, 12, 15], [0.5, 1.1, 0.3], 0.52, 0.76], ['legR', [25, 126], [-31, 4, 10], [-0.25, -1.3, 0], 0.6, 0.86], ['legL', [53, 126], [36, -6, 11], [0.3, 1.25, 0], 0.64, 0.9], ['robe', [38, 135], [1, -10, 12], [-1.15, 0.1, 0.2], 0.68, 0.94], ['legR2', [24, 168], [-19, 5, 20], [0, -0.12, 0.1], 0.6, 0.7], ['legL2', [54, 168], [20, 2, 20], [0.05, 0.16, -0.1], 0.64, 0.74]];
     function bones(T, P, c) {
-      const { K, add, sub, mv, mm, rx, rz, fromTo, nrm, J: Q } = c, V = B.V, put = (n, R, at, j0) => { const q = B.CUT[n]; if (q || j0) T[n] = { R, c: at, j0: j0 || q.j0 }; }, tor = T.torso, broken = (P.br || 0) >= 0.5, near1 = (a, b, u) => mix(a, b, u), arm = {};
+      const { K, add, sub, mv, mm, rx, rz, fromTo, nrm, J: Q } = c, V = B.V, put = (n, R, at, j0) => { const q = B.CUT[n]; if (q || j0) T[n] = { R, c: at, j0: j0 || q.j0 }; }, tor = T.torso, broken = (P.br || 0) >= 0.5, near1 = (a, b, u) => mix(a, b, u), arm = {}, len = { R: [29 * K, 28 * K], L: [30 * K, 28 * K] };
+      // the elbow of an arm from here to there (wide: how far it is put out to the side, so that no sleeve hangs before its face)
+      const bent = (a, b, [p, q], pole) => { const d = sub(b, a), l = Math.hypot(...d) || 1, n = d.map((v) => v / l), m = clamp(l, 1, (p + q) * 0.999), x = (p * p - q * q + m * m) / (2 * m), h = Math.sqrt(Math.max(0, p * p - x * x)), t = pole[0] * n[0] + pole[1] * n[1] + pole[2] * n[2], o = nrm(pole.map((v, i) => v - n[i] * t)); return a.map((v, i) => v + n[i] * x + o[i] * h); };
       const D = [0, 0, -1], fall = P.fall || 0, off = P.off || 0;
-      for (const k of ['R', 'L']) { const sh = placed(c, tor, V(...J['sh' + k])), v = (a, b) => sub(Q[b + k], Q[a + k]).map((q) => q * K), el = add(sh, v('sh', 'elbow')), hd = add(el, v('elbow', 'hand')), rest = sub(V(...J['elbow' + k]), V(...J['sh' + k])), up = clamp((hd[2] - sh[2]) / (22 * K), 0, 1); arm[k] = { sh, el, hd };
+      for (const k of ['R', 'L']) { const sh = placed(c, tor, V(...J['sh' + k])), v = (a, b) => sub(Q[b + k], Q[a + k]).map((q) => q * K), e0 = add(sh, v('sh', 'elbow')), hd = add(e0, v('elbow', 'hand')), el = (P.wide || 0) > 0 ? bent(sh, hd, len[k], nrm(mix([k === 'R' ? -0.45 : 0.45, 0.3, -0.84], [k === 'R' ? -1 : 1, -0.25, 0.1], P.wide))) : e0, rest = sub(V(...J['elbow' + k]), V(...J['sh' + k])), up = clamp((hd[2] - sh[2]) / (22 * K), 0, 1); arm[k] = { sh, el, hd };
         put('armU' + k, fromTo(rest, sub(el, sh)), sh, V(...J['sh' + k])); if (k === 'R' && broken) continue; const RF = fromTo(D, sub(hd, el)); put('fore' + k, RF, el); put('drape' + k, tor.R, add(near1(hd, near1(el, hd, 0.12), up), mv(tor.R, [0, -9 * up * K, 0]))); }
       const W = T.weapon; if (W && c.wp) { const s = (c.wp.slide || 0) * K, d = c.wp.d, flat = [0, d[1], d[2]]; if (Math.hypot(d[1], d[2]) > 0.2) W.R = mm(fromTo(flat, d), fromTo([0, 0, 1], flat));   // (the tines keep their flat to whoever it faces, up or down)
         W.c = add(arm.R.hd, [d[0] * s, d[1] * s, d[2] * s]); const shiver = (P.shv || 0); if (shiver) W.R = mm(W.R, ry(shiver)); }
@@ -224,7 +226,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
       if (fall > 0) { for (const [n, mid, to, turn, a, b] of FALLS) drop(NAMES[n] || [n], mid, to, turn, clamp((fall - a) / (b - a), 0, 1)); if (fall > 0.38) { delete T.sideL; delete T.sideR; } if (fall > 0.55) delete T.robeIn; }
     }
     const worn = (e) => (e.m225b || e.m225c >= 3 ? 'Br' : e.m225c > 0 ? 'Cr' : '');
-    const F0 = make({ key: 'warden', sprite: 'warden', w: W0, h: H0, cx: CX, J, hipZ: 82, grip: [...STAFF, 8.5, 20], sits: true, die: 3, faces: true, step: 0, stride: 0.2, num: ['fall', 'off', 'mouth', 'shv', 'crk', 'br'], barrel: {},
+    const F0 = make({ key: 'warden', sprite: 'warden', w: W0, h: H0, cx: CX, J, hipZ: 82, grip: [...STAFF, 8.5, 20], sits: true, die: 3, faces: true, step: 0, stride: 0.2, num: ['fall', 'off', 'mouth', 'shv', 'crk', 'br', 'wide'], barrel: {},
       parts: [['torso', 'torso', [[38, 10, 38, 180, 20]], { cap: 14 }], ['armUR', 'armUR', [[18, 65, 12, 100, 8]], { cap: 8 }], ['armUL', 'armUL', [[58, 65, 72, 110, 8]], { cap: 8 }]], ghosts: [],
       over: [['weapon', [[2.7, 3, 2.8, 30, 2.9], [12.4, 3, 12.8, 30, 3.1], [3.4, 31, 8, 35, 2.8], [12.6, 31, 8, 35, 2.8], [8, 36, 8.4, 43, 3], [8.8, 47, 8.8, 47, 5.2], [9, 52, 9, 57, 3.4], [9.2, 58, 9.6, 73, 2.6], [10, 88, 10.3, 170, 2.7], [10.2, 128, 10.2, 128, 3.4], [10.4, 172, 10.4, 184, 4]]]].concat(PAGES(1)), touch,
       rig: { bones }, states: { Cr: { crk: 1 }, Br: { br: 1, gone: 1 } }, state: (e) => (e.dead ? '' : worn(e)),
@@ -239,8 +241,9 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
         const Q = G({}), stride = (s) => { const f = (a, b, o) => G(Object.assign(s > 0 ? legs(a, b) : legs(b, a), o)); return [Q, f(0.22, 0, { sway: -2.5 * s, twC: 0.05 * s }), f(0.27, 0, { fwd: 5, lean: 0.05, sway: 1.5 * s }), f(0.27, 0, { fwd: 5, lean: 0.05, sway: 1.5 * s }), f(0.1, 0, { fwd: 2, sway: 1 * s }), Q]; };
         // the fork goes up: from its side, across, over its head, and then the tines come forward over yours
         const T2 = (M, d, s, g) => Object.assign({ sign: 1 }, TWO(M, d, s, g, OUTL, OUTR)), UP0 = G({ wpn: F.HOLD(F.SR(-9, 20, 4), [0.05, 0.05, 1], -8, OUTR), armL: F.LEFT(F.SL(2, 20, -30), OUTL) });
-        const UP1 = G({ ...T2(F.SR(6, 24, 14), [0.28, 0.02, 0.96], -18, 13), lean: -0.03, headPitch: -0.02 }), UP2 = G({ ...T2(F.SR(13, 14, 43), [0.66, 0, 0.74], -36, 12), lean: -0.05, headPitch: -0.06 }), UP3 = G({ ...T2(F.SR(16, 12, 46), [0.48, 0.5, 0.7], -38, 12), lean: -0.07, headPitch: 0.04 }), TOP = G({ ...T2(F.SR(17, 14, 48), [0.24, 0.72, 0.64], -34, 12), lean: -0.09, headPitch: 0.1 });
-        const OVER = G({ ...T2(F.SR(12, 38, 22), [0, 0.98, -0.2], -14, 13), lean: 0.08, fwd: 3, headPitch: 0.12, ...legs(0.12, 0) }), DOWN = G({ ...T2(F.SR(9, 30, -36), [0, 0.1, -0.99], 5, 13), lean: 0.24, fwd: 6, headPitch: 0.22, ...legs(0.16, 0) });
+        const UP1 = G({ ...T2(F.SR(-3, 24, 18), [0.28, 0.02, 0.96], -22, 13), lean: -0.03, headPitch: -0.02, wide: 0.6 }), UP2 = G({ ...T2(F.SR(13, 14, 43), [0.66, 0, 0.74], -36, 12), lean: -0.05, headPitch: -0.06, wide: 1 }), UP3 = G({ ...T2(F.SR(16, 12, 46), [0.48, 0.5, 0.7], -38, 12), lean: -0.07, headPitch: 0.04, wide: 1 }), TOP = G({ ...T2(F.SR(17, 14, 48), [0.24, 0.72, 0.64], -34, 12), lean: -0.09, headPitch: 0.1, wide: 1 });
+        // straight down, at its right side: the shaft stands clear of its head, and the tines on the floor clear of its robe
+        const OVER = G({ ...T2(F.SR(2, 36, 18), [-0.04, 0.98, -0.2], -10, -13), twC: 0.25, lean: 0.08, fwd: 3, headPitch: 0.1, wide: 0.7, ...legs(0.1, 0) }), DOWN = G({ ...T2(F.SR(-13, 27, -38), [-0.07, 0.1, -0.99], 10, -15), twC: 0.55, sway: -6, lean: 0.24, fwd: 6, headPitch: 0.12, headYaw: -0.3, wide: 0.45, ...legs(0.16, 0) });
         const hum = (k) => Object.assign({}, DOWN, { mouth: 1, shv: k }), jolt = (o) => G(o), HIT = jolt({ twC: -0.07, sway: 1.4 });
         const RING = []; for (let i = 0; i < 15; i++) RING.push(hum((i % 2 ? -1 : 1) * (i < 9 ? 0.016 + 0.0045 * i : Math.max(0, 0.052 - 0.012 * (i - 8)))));   // it hums louder until the note goes out (0.8 s of 1.4), and dies away
         const w1 = stride(1), w2 = stride(-1), WALK = []; w1.slice(1, 5).concat(w2.slice(1, 5)).forEach((q, i) => WALK.push([i / 8, q])); WALK.push([1, w1[1]]);
@@ -251,7 +254,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
           lift: hard(9, [[0, Q], [0.18, UP0], [0.4, UP1], [0.66, UP2], [0.84, UP3], [1, TOP]]),
           drive: hard(6, [[0, TOP], [0.3, OVER], [0.6, DOWN], [1, DOWN]]),
           ring: held(...RING),
-          rise: hard(7, [[0, DOWN], [0.4, G({ ...T2(F.SR(10, 28, -12), [-0.1, 0.9, 0.35], -8, 13), lean: 0.08 })], [0.75, UP1], [1, Q]]),
+          rise: hard(7, [[0, DOWN], [0.4, G({ ...T2(F.SR(10, 28, -12), [-0.1, 0.9, 0.35], -8, -13), twC: 0.2, lean: 0.08, wide: 0.5 })], [0.75, UP1], [1, Q]]),
           chip: held(Q, HIT, HIT, Q), breaks: hard(9, [[0, HIT], [0.12, Q], [0.75, G({ off: 1 })], [1, G({ off: 1 })]]),
           death: hard(24, [[0, HIT], [0.05, G({ fall: 0.05 })], [1, G({ fall: 1 })]]),
         };

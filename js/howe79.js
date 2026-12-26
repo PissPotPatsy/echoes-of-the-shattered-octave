@@ -122,6 +122,10 @@ const HOWE79 = (function () {
     m.add({ kind: 'item', item: 'w_p79_staff', x: 21.6, y: 1.6, sprite: 'gear', scale: 0.5, yOff: 0, solid: false, label: TX.staff });
     m.add({ kind: 'item', item: 'a_p79_gloves', x: 23.4, y: 1.6, sprite: 'gear', scale: 0.4, yOff: 0, solid: false, label: TX.gloves });
     m.add({ kind: 'item', item: 'cache', tier: 3, x: 25.4, y: 1.7, sprite: 'chest', scale: 0.5, yOff: 0, solid: false, label: 'A strongbox' });
+    // (Phase 225) the two Dirges in the choir lost their rings of faces in a ceiling one storey high, and they drift after a voice: the choir
+    // is raised, and the ways and rooms a Dirge can come to are just high enough for it [PROPOSED]. Behind the inner door it is as low as it was.
+    for (const [x0, y0, x1, y1, z] of [[15, 10, 30, 19, 2.0], [20, 30, 25, 34, 1.6], [22, 20, 23, 29, 1.6], [9, 14, 14, 15, 1.6], [2, 10, 8, 19, 1.6], [31, 14, 36, 15, 1.6], [37, 9, 43, 20, 1.6]]) m.setCeil(x0, y0, x1, y1, z);
+    m.ceilEdgeTex = 't_stone';
     m.baseCount = m.entities.length;
     return m;
   }
