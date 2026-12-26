@@ -83,3 +83,9 @@ He asked who the Hollows of the Longest Night and the Chord-Warden are, and was 
 24. **The Hollows of the Longest Night** are harmless, and as many of them as can be are each doing a different everyday thing.
 25. **The Chord-Warden** is approved as told to him: he moves only while you move; his body knocks like stone and only his fork rings like metal.
 26. **Everyone's footsteps are heard**, by the ground they walk on, and heavier by what they are made of. The great golems are loud (Phase 225).
+
+## At 21:00
+
+"when you are done there raise the ceilings in the underground areas I notice how the chord warden and dirge are floating through the ceiling"
+
+27. **The ceilings underground are raised** so that nobody who stands or walks there goes through them: the Chord-Warden and the Dirge first, and everyone else by the same measure (Phase 225).

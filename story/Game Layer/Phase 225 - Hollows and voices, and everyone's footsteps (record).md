@@ -129,11 +129,27 @@ Neither was recorded. No French was made for the new words.
 
 ## Everyone's footsteps
 
-STEPS_HERE
+He asked for it at 17:52. Until now the only feet you heard were your own. Now everybody who walks is heard, foe or neighbour, and in co-op your partner.
+
+| What you hear | How |
+|---|---|
+| The ground they are on: stone, boards, grass, earth, gravel, snow, mud, water, metal, glass | the step your own foot makes there (Phase 207's recordings), retuned |
+| What they are made of | thirty kinds: a child, soft shoes, a townsman, boots; a robe's cloth; a Hollow's shuffle, and a wet one for the Drowned; the Null-Watch in lead coats; struck metal under a man in plate; a hound's pads, hooves, claws, shell and fleece; the Nineteen's chain |
+| How heavy they are | the more they weigh, the lower, longer and louder, and the farther off they are heard. The Steam Golem: iron, a hiss of steam and a deep thump, from thirty-two cells away. The Aegis is heavier still. The Chord-Warden is a block of stone being set down |
+| Where they are | left or right, how far, through a wall, and duller behind you |
+| When | as the foot lands in the picture. Whoever stands still is silent |
+
+- **Silent, and why:** a Tongueless ("makes no sound at all when he runs"), the Deacon, a Quiet, moths and mites, the Dirge and the Shadow Remnant (they float), a Listening-Horn (it never walks), and the Wearer ("It was made of the air", Book One, l.2103).
+- A crowd thins to a murmur: eight steps at once at the most, five of them townsfolk's.
+- For those who cannot hear: the ring on the ground is drawn for feet that are heard, the heavy ones from as far as they are heard; and a caption for heavy feet, or a foe's close behind.
+- It changes no foe's hearing and no fight. Every loudness and distance is a guess until he has listened.
+- It is in `js/steps225.js`, and uses no new recording.
 
 ## How hard they are
 
-BALANCE_HERE
+Eight fights each, played by the test's own hand: seconds, and health lost. The numbers in the left column are the game's before this phase.
+
+BALTABLE
 
 ## How it is made
 

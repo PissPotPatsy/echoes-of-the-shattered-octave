@@ -15,13 +15,13 @@
 //    4 pump    "with a rhythm so perfect it looked like clockwork" (Book One, l.1777)
 //    5 basket  a hand into a basket and out, "Taking two loaves and the small one" (Book Four, Part One, l.1166)
 //    6 argue   a hand lifted "to make a point in an argument", then the wait, "politely" (Book One, l.4093)
-//   18 count   sitting: four on a knee, "And stopping. And beginning again." (Book Four, Part One, l.1176)
+//   18 count   sitting, the legs out: four on a knee, "And stopping. And beginning again." (Book Four, Part One, l.1176)
 //   19 hands   "twisting her hands in her lap" (Book Three, Part One, l.1573); the kneeling is ours
 //   20 rock    sitting on the ground, "very slightly, forward and back" (Book Three, Part Three, l.369)
 //  The owner's approved list (Phase 220, 15: "pumping, carding, setting down a cup and picking it up"): 16 card, two hand cards drawn
 //  across each other; 17 cup, set down, let go, and picked up again. And what anybody in the Reach does of a day, all [PROPOSED]:
 //  7 knock (at a door, and waits), 8 sweep, 9 knead, 10 child (rocked, turning slowly from side to side), 11 wave (someone off, from
-//  a gate), 12 chop, 13 sow (from the hip), 14 stir, 15 brush (the hair), 21 sew (sitting). No two take the same time or rest at the
+//  a gate), 12 chop, 13 sow (from the hip), 14 stir, 15 brush (the hair), 21 sew (sitting, one knee up). No two take the same time or rest at the
 //  same place, so a room of them never moves together.
 //  The Drowned Hollow has something else in it. When that wakes the mouth is open, the eyes are lit and the arms are thrown
 //  about by a thing that does not know how arms work; when it does not, the mouth is shut and the arms are a person's.
@@ -92,6 +92,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe && typeof PAINT
 
   // ---------------------------------------------------------------- the household: the same for both, `slow` times as long
   const NAMES = ['plate', 'table', 'lamp', 'coat', 'pump', 'basket', 'argue', 'knock', 'sweep', 'knead', 'child', 'wave', 'chop', 'sow', 'stir', 'brush', 'card', 'cup', 'count', 'hands', 'rock', 'sew'], STANDING = 18;
+  const HUDDLE = legs(2.4, 2.6, 2.32, 2.54);   // on the ground, the knees drawn up
   function household(F, P, name, slow, count) {
     const out = {}, put = (i, n, period, keys, x) => { if (i < count) out[name + i] = Object.assign({ n, loop: true, period: period * slow, keys }, x); }, loop = (keys) => keys.concat([[1, keys[0][1]]]), turn = (n, f) => Array.from({ length: n + 1 }, (_, i) => [i / n, f(i / n * 2 * Math.PI)]);
     const REST = (o) => P(Object.assign({ headPitch: 0.08 }, o), ['hang', -6, 4, -49.4], ['hang', 6, 3, -49.4]);
@@ -148,16 +149,16 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe && typeof PAINT
     // the cup at the lips; down on the board, and let go; the hand comes away, and goes back for it
     const SIP = P({ headPitch: -0.12, lean: -0.02, twC: 0.06 }, ['fist', 13, 19, 13], ['hang', 6, 4, -49]), CUP = (h, f, u) => P({ lean: 0.36, headPitch: 0.1, twC: 0.12, fwd: 2 }, [h, 0, f, u], ['hang', 5, 8, -48]), LEFT = REST({ headPitch: 0.3, headYaw: 0.1 });
     put(17, 12, 6.7, loop([[0, SIP], [0.16, SIP], [0.33, CUP('fist', 42, -31)], [0.42, CUP('flat', 36, -24)], [0.54, LEFT], [0.72, LEFT], [0.84, CUP('fist', 42, -31)]]));
-    // sitting: on nothing, at the height of a stool
-    const SIT = (o) => Object.assign({ lean: 0.16, headPitch: 0.4, ...legs(1.48, 1.5, 1.42, 1.44) }, o), KNEE = ['flat', -4, 36, -29], TAP = (u) => P(SIT({ headPitch: 0.44 - u * 0.012 }), ['flat', 2, 36, -29 + u], KNEE), tap = [];
+    // sitting on the ground (there is no bench where they are): the legs out before them, for the one who counts
+    const SIT = (o) => Object.assign({ lean: 0.16, headPitch: 0.4, ...legs(1.8, 0.66, 1.76, 0.58) }, o), KNEE = ['flat', -4, 38, -23], TAP = (u) => P(SIT({ headPitch: 0.44 - u * 0.012 }), ['flat', 2, 38, -23 + u], KNEE), tap = [];
     for (let i = 0; i < 4; i++) tap.push([i / 7, TAP(0)], [(i + 0.5) / 7, TAP(9)]);
     put(18, 14, 4.4, loop(tap.concat([[4 / 7, TAP(0)], [0.93, TAP(0)]])), { lin: true });
     // kneeling
     put(19, 8, 2.1, turn(4, (a) => P({ lean: 0.24, headPitch: 0.42, sway: 0.8 * Math.sin(a), ...legs(0.12, 1.66, 0.06, 1.62) }, ['fist', 14 + 3 * Math.sin(a), 21 + 3 * Math.cos(a), -30 + 4 * Math.cos(a)], ['fist', -12 + 3 * Math.sin(a), 21 - 3 * Math.cos(a), -30 - 4 * Math.cos(a)])));
     // on the ground, the arms round the knees
-    put(20, 8, 3.7, turn(2, (a) => P({ lean: 0.2 - 0.17 * Math.cos(a), headPitch: 0.3, ...legs(2.05, 2.5, 1.95, 2.45) }, ['hang', 7, 32 - 4 * Math.sin(0.2 - 0.17 * Math.cos(a)), -25], ['hang', -5, 32, -27])));
-    // sitting: the needle in, through, and out to the length of the thread
-    const CLOTH = ['cup', -13, 24, -20], DRAWN = P(SIT({ headPitch: 0.26, headYaw: 0.12, twC: -0.2 }), ['pinch', -24, 24, 14], CLOTH), PRICK = P(SIT({ headPitch: 0.46, twC: 0.04 }), ['pinch', 9, 26, -14], CLOTH);
+    put(20, 8, 3.7, turn(2, (a) => P({ lean: 0.2 - 0.17 * Math.cos(a), headPitch: 0.3, ...HUDDLE }, ['hang', 7, 34 - 26 * Math.sin(0.2 - 0.17 * Math.cos(a)), -19], ['hang', -5, 33 - 26 * Math.sin(0.2 - 0.17 * Math.cos(a)), -21])));
+    // sitting, one knee up and the other leg out: the needle in, through, and out to the length of the thread
+    const CLOTH = ['cup', -13, 24, -20], SEWS = (o) => SIT(Object.assign(legs(2.4, 2.6, 1.42, 0.15), o)), DRAWN = P(SEWS({ headPitch: 0.26, headYaw: 0.12, twC: -0.2 }), ['pinch', -24, 24, 14], CLOTH), PRICK = P(SEWS({ headPitch: 0.46, twC: 0.04 }), ['pinch', 9, 26, -14], CLOTH);
     put(21, 10, 3.9, loop([[0, PRICK], [0.2, PRICK], [0.5, DRAWN], [0.62, DRAWN]]));
     return out;
   }
@@ -281,9 +282,9 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe && typeof PAINT
   {
     const Q = { root: [25.5, 62], neck: [25.5, 26], shR: [11.5, 33], shL: [39.5, 33], elbowR: [8, 57], elbowL: [43.5, 57], handR: [6, 80], handL: [45.5, 80], hipR: [19.5, 68], hipL: [31.5, 68], kneeR: [20, 111], kneeL: [33, 111], ankleR: [20, 150], ankleL: [33.5, 150] }, HK = ['hang', 'flat', 'fist', 'pinch', 'cup'];
     const F = make({ key: 'ln17_hollow', sprite: 'ln17_hollow', w: 51, cx: 25.5, J: Q, hipZ: 92, hair: 5, sits: true, die: 3, step: 0.6, stride: 0.17, grip: [6, 80, 6, 100], deep: 0.8, hemAt: 96,
-      parts: [['head', 'head', [[25.5, 9, 25.5, 17, 11]], { ymax: 25, cap: 9, back: 'hair' }], ['torso', 'torso', [[25.5, 28, 25.5, 52, 13]], { ymin: 22, ymax: 62, cap: 10, back: 'cloth' }], ['skirt', 'pelvis', [[25.5, 63, 25.5, 78, 16]], { ymin: 57, ymax: 83, cap: 11, back: 'cloth' }],
-        ['armUR', 'armUR', [[10.5, 33, 8.5, 62, 6]], { ymax: 68, pri: 0.9, cap: 5.5, back: 'mirror' }], ['armFR', 'armFR', [[7, 68, 6, 95, 4]], { ymin: 62, pri: 0.9, cap: 4, back: 'mirror' }], ['armUL', 'armUL', [[40.5, 33, 43, 62, 6]], { ymax: 68, pri: 0.9, cap: 5.5, back: 'mirror' }], ['armFL', 'armFL', [[44.5, 68, 45.5, 95, 4]], { ymin: 62, pri: 0.9, cap: 4, back: 'mirror' }]].concat(legCut(80, 114, [19, 20, 20], [33, 33, 33.5])),
-      ghosts: [['thighR', 19.5, 70, 20, 104, 8.5], ['thighL', 31.5, 70, 33, 104, 8.5], ['shinR', 20, 107, 20, 120, 7.5], ['shinL', 33, 107, 33, 120, 7.5], ['pelvis', 25.5, 66, 25.5, 74, 10]],
+      parts: [['head', 'head', [[25.5, 9, 25.5, 17, 11]], { ymax: 25, cap: 9, back: 'hair' }], ['torso', 'torso', [[25.5, 28, 25.5, 52, 13]], { ymin: 22, ymax: 62, cap: 10, back: 'cloth' }], ['skirt', 'pelvis', [[25.5, 63, 25.5, 78, 16]], { ymin: 57, ymax: 88, cap: 11, back: 'cloth' }],
+        ['armUR', 'armUR', [[10.5, 33, 8.5, 62, 6]], { ymax: 68, pri: 0.9, cap: 5.5, back: 'mirror' }], ['armFR', 'armFR', [[7, 68, 6, 95, 4]], { ymin: 62, pri: 0.9, cap: 4, back: 'mirror' }], ['armUL', 'armUL', [[40.5, 33, 43, 62, 6]], { ymax: 68, pri: 0.9, cap: 5.5, back: 'mirror' }], ['armFL', 'armFL', [[44.5, 68, 45.5, 95, 4]], { ymin: 62, pri: 0.9, cap: 4, back: 'mirror' }]].concat(legCut(84, 114, [19, 20, 20], [33, 33, 33.5])),
+      ghosts: [['thighR', 19.5, 70, 20, 104, 8.5], ['thighL', 31.5, 70, 33, 104, 8.5], ['shinR', 20, 107, 20, 120, 7.5], ['shinL', 33, 107, 33, 120, 7.5], ['pelvis', 25.5, 66, 25.5, 78, 11]],
       over: [['hangR', [[6, 80, 6, 81, 1]]], ['hangL', [[45.5, 80, 45.5, 81, 1]]]], rig: { mend: 0, hands: handRig(HK) },
       touch(m) {
         const K = m.K, W = m.W, id = (n) => m.parts.findIndex((P) => P.name === n); keep(m, Engine.sprites.hollow);
@@ -304,7 +305,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe && typeof PAINT
         // it only comes too close, and one hand is out for what it was doing at home. It is not looking at you
         const IN = { lean: 0.2, fwd: 5, headPitch: 0.02, headYaw: -0.12, ...legs(0.3, 0.24, -0.24, 0.1) }, OUT = [['flat', 2, 42, -5], ['flat', 6, 43, -20], ['pinch', 0, 38, 8], ['fist', 0, 42, -3], ['fist', 8, 41, -14], ['flat', -8, 42, -8], ['pinch', -4, 36, 10], ['fist', 3, 40, 8], ['fist', 8, 40, -10], ['flat', 6, 42, -20], ['flat', 14, 38, -12], ['flat', -10, 30, 30], ['fist', 10, 38, 14], ['flat', -20, 38, -4], ['fist', 8, 41, -18], ['fist', 2, 34, 14], ['fist', -4, 40, -12], ['fist', 2, 41, -16], ['flat', 2, 42, -22], ['fist', 10, 40, -18], ['hang', 2, 42, -20], ['pinch', -6, 38, 2]];
         const lean = (h) => pose(10, [[0, CALM()], [0.3, P({ lean: 0.08, headPitch: 0.06, ...legs(0.15, 0.14, -0.1) }, [h[0], -1, 22, -30], ['hang', 4, 4, -46])], [0.8, P(IN, h, ['hang', 5, 4, -46])], [1, P(Object.assign({}, IN, { lean: 0.22 }), h, ['hang', 5, 4, -46])]]);
-        const SEAT = (o) => P(Object.assign({ lean: 0.22, headPitch: 0.3, ...legs(2.05, 2.5, 1.95, 2.45) }, o), ['hang', 6, 33, -26], ['hang', -4, 33, -28]);
+        const SEAT = (o) => P(Object.assign({ lean: 0.22, headPitch: 0.3, ...HUDDLE }, o), ['hang', 6, 29, -20], ['hang', -4, 29, -22]);
         const sit = pose(16, [[0, CALM()], [0.16, CALM({ headPitch: 0.24, lean: 0.06, ...legs(0.3, 0.6, 0.2, 0.6) })], [0.42, P({ lean: 0.42, headPitch: 0.1, ...legs(1.2, 1.9, 1.05, 1.9) }, ['hang', -3, 20, -40], ['hang', 3, 20, -40])], [0.68, SEAT({ lean: 0.34 })], [0.84, SEAT({ headPitch: 0.42 })], [1, SEAT({ headPitch: 0.38 })]]);
         const out = Object.assign({
           idle: { n: 1, keys: [[0, CALM()], [1, CALM()]] }, alert: { n: 1, keys: [[0, CALM()], [1, CALM()]] }, ready: { n: 1, keys: [[0, CALM()], [1, CALM()]] },

@@ -689,6 +689,8 @@ function generateProceduralDungeon(depth) {
       m.item(it, rm.rx + rm.rw - 0.5, rm.ry + rm.rh - 0.5);
     }
   }
+  // (Phase 225) from the third depth a Chord-Warden or a Dirge may be in any of these rooms: high enough for them throughout, a door a door's height [PROPOSED]
+  if (depth >= 3) { m.setCeil(0, 0, W - 1, H - 1, 1.7); m.ceilEdgeTex = wallTex; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const c = m.get(x, y); if (c && (c.door || c.portal)) m.setCeil(x, y, x, y, 1.06); } }
   m.baseCount = m.entities.length;
   G.maps.procdungeon = m;
   loadMap('procdungeon', m.spawn);
@@ -772,6 +774,7 @@ function buildArenaMap() {
   const retMap = G.flags.part4 ? 'deepwoods' : G.flags.part3 ? 'whispergrove' : 'oakhaven';
   m.set(9, 17, DOOR({ portal: { map: retMap, useSpawn: true }, label: 'Back to the surface' }));
   m.deco('bigbell', 9.0, 2.2, { radius: 0.5, scale: 1.1, use: 'arena_bell', label: 'The Challenger\'s Bell — strike to summon the next Trial wave' });
+  m.setCeil(1, 1, W - 2, H - 2, 1.9); m.ceilEdgeTex = 't_stone';   // (Phase 225) a Chord-Warden with its fork up stands 1.4 high [PROPOSED]
   m.baseCount = m.entities.length;
   return m;
 }
