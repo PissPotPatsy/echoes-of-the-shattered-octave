@@ -527,7 +527,7 @@ const PARTNER19 = (function () {
     CTX.killer = 'guest';
     try { withRng(() => killEnemy(e, false)); } finally { CTX.killer = null; }
     G.player.kills = k0;
-    feed(fmt(TX.gKill, theName(e.def.name, false)), 'good');
+    if (e.def.own === 'drowned' && typeof DROWNED225 !== 'undefined' && DROWNED225) feed(DROWNED225.lastWords(e), 'good'); else if (e.def.own !== 'ln17_hollow') feed(fmt(TX.gKill, theName(e.def.name, false)), 'good');   // (Phase 225) nobody destroys a Hollow
   }
   function partnerSong(id) {
     const p = S.pp, s = SONGS[id];

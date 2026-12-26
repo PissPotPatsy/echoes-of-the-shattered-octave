@@ -827,7 +827,7 @@ const LONGNIGHT17 = (function () {
     const g = { kind: 'deco', sprite: e.sprite, x: e.x, y: e.y, scale: e.def.scale || 1, facing: Number.isFinite(e.facing) ? e.facing : 0, solid: false, radius: 0.28, transient: true, _decor: true, _fx19: true, label: TX.enemy.hollow.name, _n: e._ln.n, m225p: { mv: 'gesture' + e._ln.n, ph: e._ln.ph, dur: HAND.on, T0: DROWNED225.clock, then: 'sit', next: HAND.sitT } };
     G.map.entities.push(g); R.sat.push(g); if (R.sat.length > HAND.sat) { const o = R.sat.shift(), i = G.map.entities.indexOf(o); if (i >= 0) G.map.entities.splice(i, 1); }
   }
-  // what one is doing, for its picture (js/fights225.js): it leans; or it stands, and does its gesture, one of five by its number
+  // what one is doing, for its picture (js/fights225.js): it leans; or it stands, and does its gesture, by its number
   function show(e) {
     const L = e._ln; if (!L || e.stun > 0) return null; if (L.st === 'wind') { const k = 'lean' + L.n; return { mv: typeof DROWNED225 !== 'undefined' && DROWNED225 && DROWNED225.hasMove(e.sprite, k) ? k : 'lean', u: clamp(1 - L.wind / B.FOE.hollow.wind, 0, 1) }; }
     if (L.go) return null; const mv = 'gesture' + L.n; if (typeof DROWNED225 !== 'undefined' && DROWNED225) DROWNED225.inTime(e, mv, L.ph); return { mv, u: 0 };
@@ -855,7 +855,7 @@ const LONGNIGHT17 = (function () {
   function foeAlive() { return foes().length; }
 
   function foeTick(e, dt) {
-    e._ln.go = false; if (e._ln.hold) return; const L = e._ln, p = player(), c = cam(), d0 = B.FOE[L.kind === 'h' ? 'hollow' : L.kind === 'd' ? 'hound' : 'moth'];
+    e._ln.go = false; if (e._ln.kind === 'h') e.state = 'passive'; if (e._ln.hold) return; const L = e._ln, p = player(), c = cam(), d0 = B.FOE[L.kind === 'h' ? 'hollow' : L.kind === 'd' ? 'hound' : 'moth'];
     if (e.stun > 0) return;
     const dxp = c.x - e.x, dyp = c.y - e.y, dp = hyp(dxp, dyp);
     const lamp = litNear(e.x, e.y, B.LAMP.light);
@@ -1262,6 +1262,7 @@ const LONGNIGHT17 = (function () {
       else {
         if (!R.hourSung) { R.tune = Math.max(0, R.tune - B.UNSUNG); say(TX.hint.unsung, 'warn', 3600); }
         if (R.hour >= B.HOURS) { beginDawn(); return; }
+        for (const g of R.queue) if (!g.done && g.here) for (const e of g.here) if (e && !e.dead && e._ln.hold) { sits(e); e.dead = true; e.hidden = true; e.solid = false; }   // (a group the hour left no room for does not come: they sit down where they are)
         R.hour++; R.hourStarted = false; R.queue = [];
       }
     }
@@ -1320,7 +1321,8 @@ const LONGNIGHT17 = (function () {
   function beginDawn() {
     R.phase = 'dawn'; R.dawnT = 0;
     flags()[FP + 'up'] = 1;
-    for (const e of foes()) { e.dead = true; e.hidden = true; e.solid = false; }
+    for (const e of G.map.entities) if (e._ln) { e.dead = true; e.hidden = true; e.solid = false; }   // (those still in the way in as well)
+    R.queue = [];
     say(TX.hint.dawnWait, 'warn', 5000);
     // the lamps pale; the Root is whole
     R.tune = Math.max(R.tune, 70);
@@ -1617,7 +1619,7 @@ const LONGNIGHT17 = (function () {
     loadMap(GAL, { x: 17.5, y: 6.8, dir: Math.PI / 2 });
     G.state = 'play';
     R.lamps.forEach((l) => { l.e = null; }); R.keepers.forEach((k) => { k.e = null; });
-    if (typeof FIGHTS225 !== 'undefined') FIGHTS225.add('ln17_hollow', { show });   // (it is loaded after this file)
+    if (typeof FIGHTS225 !== 'undefined') FIGHTS225.add('ln17_hollow', { show, step: () => true });   // (it is loaded after this file. step: struck and not stilled it is 'chase' to the game, whose own walk and blow must not run beside foeTick)
     syncVisuals();
   }
   function end(result) {
