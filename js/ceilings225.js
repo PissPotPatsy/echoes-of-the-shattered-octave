@@ -24,7 +24,7 @@
 'use strict';
 
 const CEIL225 = (() => {
-  const SPARE = 0.15, MAN = 1.08, HAT = 0.1;                      // over a foe's highest picture; how high a person of the people stands (times his scale), and what is left over one who went through
+  const SPARE = 0.15, MAN = 1.01, HAT = 0.1;                      // over a foe's highest picture; how high a person of the people stands (times his scale), and what is left over one who went through
   // the top of the tallest picture of each foe (tools/dev/ceilings.js prints this line)
   const TOP = { hound: 1.1, legionnaire: 1.32, golem: 2.01, proctor: 1.32, mites: 0.85, wearer: 1.17, quiet: 1.23, aegis: 1.36, weaverling: 0.54, drowned: 1.18, pressman: 1.49, weaver: 1.55, horn: 1.11, marine: 1.3, bosun: 1.3, dirge: 1.55, warden: 1.36, requiem: 1.61, wearer_coda: 1.28, broodmother: 1.29, tongueless: 1.05, deacon: 1.3, outrider: 1.01, hushwarden: 1.4, hushmoth: 1.05, captain: 1.26, miredrone: 0.84, fretcrawler: 0.5, briarsprite: 0.51, p17n_hollow: 1.15, p17n_hound: 1.1, p17n_moth: 1.05, p22_woolwight: 1.37, p22_lambkin: 0.59, p22_oldfleece: 1.93, p92_lamplighter: 1.33, p92_bleachhound: 1.1, p94_nineteen: 1.36, p95_sant: 1.14, p95_flambeau: 1.15, p96c_remnant: 0.41, p100_stray: 1.17 };
   // who comes to a place later, by a scene, a wave or an alarm, and is not in it when it is built
