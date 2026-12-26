@@ -2535,8 +2535,10 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
 
 #### The dungeons under the great cities (25 Dec; `story/Game Layer/The dungeons under the great cities (record).md`)
 - **Ruled (the owner, 4 Dec):** only a region's largest city is laid out by its note.
-- **Invented [PROPOSED]:** that catacombs and deeps lie under the eight great cities, and the names of their stairs. They are optional packs (Options, Mod dungeons), not part of the story. **Waiting for his ruling:** Sol-Luminary hangs over a gulf (Book Two, Part Two Ch8-14, l.545) and can have nothing under it; Port Cantabile gives its dead to the water (Book Two, Part One Ch4-7, l.124); the Peaks bury theirs standing (Series Bible, l.213); Whisper-Grove has the Whisper Catacombs already (Series Bible, l.225).
-- **Put right:** 13 of the 24 dungeons could not be finished, because a lamp or a tomb shut a gallery one cell wide. All 24 can now. They had never been on `main`.
+- **Ruled (the owner, 25 Dec, 23:48):** "drop the 4 and keep the rest". No dungeons under **Sol-Luminary** (it hangs over a gulf: Book Two, Part Two Ch8-14, l.545), **Port Cantabile** (the dead go to the water: Book Two, Part One Ch4-7, l.124), **Bastion Fortis** (the Peaks bury their dead standing: Series Bible, l.213) or **Whisper-Grove** (the Whisper Catacombs are there already: Series Bible, l.225).
+- **Kept:** optional packs (Options, Mod dungeons), outside the story, under **Oakhaven, Cinderhold, Sandglass Bazaar and Null-Watch**. No book rules them out; none has catacombs there either. What Book Four has "under eight cities" (Part One, l.2081) is not shown.
+- **Invented [PROPOSED]:** the names of their stairs ("Oakhaven: catacomb stair 1").
+- **Put right:** every way out can be reached (13 of the first 24 could not); a catacomb wall in a mod dungeon no longer speaks of the lilac thread, which is the Whisper Catacombs' own.
 
 #### Phase 224: the Quiet Faith, and the Aegis's cloak (25 Dec; `story/Game Layer/Phase 224 - The Quiet Faith, and the Aegis's cloak (record).md`)
 - **Ruled (the owner, 25 Dec, 09:55):** "I like what you have done and i approve of your proposals. proceed". By it the red cloak is painted out of the Aegis's fight. The two fights are the ones approved at 01:57 ("approve all").

@@ -1,6 +1,6 @@
 // Makes the files the game takes from the Cymatic City Engine, from tools/cymatic/places.json.
 //   CYMATIC=/path/to/cymatic-city-engine node tools/cymatic/regen.mjs [--check] [realm ...]
-// Writes mods/cymatic/<mod>.json (the catacombs and deeps under each great city, a data-only mod the player imports
+// Writes mods/cymatic/<mod>.json (the catacombs and deeps under each great city that has a `mod`, data only, imported
 // from Options → Mod dungeons) and checks each validates with js/mods.js. The two cut places (the Umbral Tiers and
 // Null-Watch) are frozen: their grids are compared, never rewritten. --check writes nothing and fails on any change.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -23,15 +23,17 @@ for (const p of table.places) {
   if (only.length && !only.includes(p.realm)) continue;
   const profile = { frequency: p.frequency, fundamentalHz: 48, seed: 1, preset: 'city', plate: p.plate ?? 'circle' };
   const t0 = Date.now();
-  const city = cityOf({ ...profile, magic: table.underworld });
-  const { mod, stats } = toOctaveMod(city, { id: p.mod, cityName: p.city });
-  const text = JSON.stringify(mod, null, 2) + '\n', file = join(ROOT, 'mods', 'cymatic', `${p.mod}.json`);
-  const v = MODS.validate(text);
-  if (!v.ok || v.warnings.length) { bad++; console.log(`FAIL ${p.city}: the game refuses the mod: ${[...v.errors, ...v.warnings].join('; ')}`); }
-  const same = existsSync(file) && readFileSync(file, 'utf8') === text;
-  if (check) { if (!same) { bad++; console.log(`FAIL ${p.city}: mods/cymatic/${p.mod}.json differs from what its profile makes`); } }
-  else { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, text); }
-  console.log(`${p.city} (${p.frequency} Hz): ${mod.maps.map((m, k) => `${m.id} ${stats[k].open} cells`).join(', ')}${same ? ', unchanged' : check ? '' : ', written'} · ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  if (p.mod) {
+    const city = cityOf({ ...profile, magic: table.underworld });
+    const { mod, stats } = toOctaveMod(city, { id: p.mod, cityName: p.city });
+    const text = JSON.stringify(mod, null, 2) + '\n', file = join(ROOT, 'mods', 'cymatic', `${p.mod}.json`);
+    const v = MODS.validate(text);
+    if (!v.ok || v.warnings.length) { bad++; console.log(`FAIL ${p.city}: the game refuses the mod: ${[...v.errors, ...v.warnings].join('; ')}`); }
+    const same = existsSync(file) && readFileSync(file, 'utf8') === text;
+    if (check) { if (!same) { bad++; console.log(`FAIL ${p.city}: mods/cymatic/${p.mod}.json differs from what its profile makes`); } }
+    else { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, text); }
+    console.log(`${p.city} (${p.frequency} Hz): ${mod.maps.map((m, k) => `${m.id} ${stats[k].open} cells`).join(', ')}${same ? ', unchanged' : check ? '' : ', written'} · ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  } else console.log(`${p.city} (${p.frequency} Hz): no dungeons, ${p.noDungeons}`);
   if (p.grid) {
     const g = toOctaveGrid(generateCity(profile), { preset: p.grid.preset });
     const shipped = require(join(ROOT, p.grid.file)), rows = shipped.rows.map(unrle);

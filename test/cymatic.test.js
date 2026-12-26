@@ -12,7 +12,7 @@ const DIR = process.env.CYMATIC_MODS || path.join(__dirname, '..', 'mods', 'cyma
 const packs = fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort();
 
 (async () => {
-  assert.equal(packs.length, 8, 'a pack for each of the eight great cities');
+  assert.deepEqual(packs, ['under_cinderhold.json', 'under_null_watch.json', 'under_oakhaven.json', 'under_sandglass_bazaar.json'], 'a pack for each city he kept (25 Dec 2026), and no other');
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
@@ -54,20 +54,22 @@ const packs = fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort();
           }
           G.map = keep.map; G.ents = keep.ents;
           out.push({ id: md.id, way, steps, props: m.entities.filter(o => o.solid).length });
+          if (wallLabel({ tex: 't_catacomb' }).includes('lilac')) out.push({ id: md.id, why: 'its walls speak of the Whisper Catacombs\' lilac thread' });
           MODS.leave();
         }
         MODS.remove(r.mod.id);
+        if (!wallLabel({ tex: 't_catacomb' }).includes('lilac thread')) out.push({ id: 'outside', why: 'the Whisper Catacombs lost their own words' });
         return { maps: out };
       }, text);
       assert.ok(!res.bad, `${f} installs with no error or warning: ${(res.bad || []).join('; ')}`);
       for (const m of res.maps) {
         maps++;
-        assert.ok(!m.why, `${f} ${m.id} can be entered: ${m.why}`);
+        assert.ok(!m.why, `${f} ${m.id}: ${m.why}`);
         if (!m.way) blocked++;
         console.log(`${m.way ? 'PASS' : 'FAIL'} ${f} ${m.id}: the way out ${m.way ? 'is reached' : 'CANNOT be reached'} (${m.props} solid things)`);
       }
     }
-    assert.equal(maps, 24, 'three dungeons under each city');
+    assert.equal(maps, 12, 'three dungeons under each city');
     assert.equal(blocked, 0, `${blocked} of ${maps} dungeons have a way out no one can reach`);
     assert.deepEqual(errors, [], 'no page errors');
     console.log(`PASS cymatic: ${maps} dungeons, every way out reached`);
