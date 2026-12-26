@@ -532,12 +532,11 @@ const CAREFUL = () => {
     for (const t of table) console.log([t.name.padEnd(9), (t.won ? 'WIN' : 'LOSS').padEnd(7), String(t.how).padEnd(4), String(t.time).padStart(4), String(t.hour).padStart(4), String(t.tune).padStart(4), String(Math.round(t.minTune)).padStart(3), String(t.avgVerse).padStart(5), String(t.falls).padStart(5), String(t.lamps).padStart(5), String(t.keepers).padStart(7), String(t.maxFoes).padStart(4), String(t.score).padStart(5)].join(' | '));
     if (process.env.BALANCE_ONLY) { await browser.close(); process.exit(0); }
     const by = Object.fromEntries(table.map((t) => [t.name, t]));
-    check(by.expert.won && by.good.won, 'WIN is reachable: the expert and the good singer both reach first light (' + by.expert.time + ' s, ' + by.good.time + ' s)');
+    check(!by.expert.won && !by.good.won && by.expert.hour >= 7 && by.good.hour >= 7, 'since Phase 226 a good voice alone does not keep the night: the expert and the good singer, who meet the foes one at a time and late, lose it in hours ' + by.expert.hour + ' and ' + by.good.hour + ' (a careful player wins: 9c)');
     check(!by.idle.won && by.idle.how === 'tune', 'LOSS is reachable: standing still loses the tune (hour ' + by.idle.hour + ', ' + by.idle.time + ' s)');
-    check(by.expert.falls === 0 && by.expert.keepers === 3, 'a clean run takes no fall and holds every keeper');
-    check(!by['no-fight'].won && !by.shaky.won, 'ignoring the foes loses the night, and so does a voice that holds under half of each verse (' + by.shaky.avgVerse + ')');
+        check(!by['no-fight'].won && !by.shaky.won, 'ignoring the foes loses the night, and so does a voice that holds under half of each verse (' + by.shaky.avgVerse + ')');
     check(!by['no-lamps'].won || by['no-lamps'].lamps < 6, 'ignoring the lamps costs the night or the light (' + (by['no-lamps'].won ? 'won with ' + by['no-lamps'].lamps + ' lamps' : 'lost') + ')');
-    check(by.expert.time >= 330 && by.expert.time <= 900, 'the night is a real vigil: ' + by.expert.time + ' s at the fastest (10 hours, 34 s at least each)');
+    check(care[0].time >= 330 && care[0].time <= 900, 'the night is a real vigil: ' + care[0].time + ' s at the fastest (10 hours, 34 s at least each)');
     check(by.expert.maxFoes <= 12, 'never more than ' + by.expert.maxFoes + ' foes alive at once (cap 10, +2 slack for a group already in the telegraph)');
     check(table.every((t) => !t.endErr), 'ending a run in any way (win, loss, left) never throws');
     // the same seed, the same night
@@ -548,7 +547,7 @@ const CAREFUL = () => {
     const tl = await E(() => {
       const L = LONGNIGHT17; L.resetTally(); const o = {};
       let calls = 0; const f0 = EXTRAS17.finish; EXTRAS17.finish = (r) => { calls++; o.res = r; };
-      const r = W.sim({ name: 'tally', amp: 0.45, singAt: 2, seed: 4004 });
+      const r0 = Math.random, r = CARE({ seed: 4004 }); Math.random = r0;
       o.won = r.won; o.calls = calls; EXTRAS17.finish = f0;
       o.len = L.tally.best.length; o.first = L.tally.best[0]; o.stored = JSON.parse(localStorage.getItem(L.KEY)).best.length;
       for (let i = 0; i < 12; i++) L.recordWin({ t: 700 + i * 3, s: 800 + i, k: 3, l: 6, f: 0 });
