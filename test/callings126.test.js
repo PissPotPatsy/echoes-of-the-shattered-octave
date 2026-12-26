@@ -434,9 +434,8 @@ const msText = (lines) => norm(lines.map((n) => MS[n - 1] || '').join(' '));
       check(r.walkA1 === true && r.price === 0.15, '10. the next morning walk\'s card reads it back (A1), and her prices are one step higher (+' + r.price + ')');
     }
 
-    // ---------------------------------------------------------------- 7b (Phase 127, the design's check 29). js/dreams.js's coreEcho fires for
-    // any core enemy not chasing, and proctors are core: a Glass-Hand's first E at a proctor, with the place's echo unheard,
-    // must queue the echo and not lock the arm; the next E brings the press off his belt
+    // ---------------------------------------------------------------- 7b (Phase 127; Phase 220). A proctor has no bell (js/data.js nobell),
+    // so listening at one plays no bell's echo (js/dreams.js) and spends none: a Glass-Hand's first E brings the press off his belt
     {
       const r = await sect('7b', () => {
         const out = {}, TX = CALLINGS126.TX;
@@ -446,18 +445,13 @@ const msText = (lines) => norm(lines.map((n) => MS[n - 1] || '').join(' '));
         pr.stun = 0; T.face(pr); T.put(pr, 1.0); T.frames(2);
         const seenAny = G.flags.p6d_e_co_any; delete G.flags.p6d_e_co_any; G.glassLock = 0;
         const ev0 = T.evs(); interact();
-        out.aside = T.evs() === ev0 && !(G.glassLock > 0);
-        out.queued = DREAMS.pending().length > 0 || DREAMS.openId() === 'co_any';
-        for (let i = 0; i < 3; i++) { try { DREAMS.pollEchoes(); if (DREAMS.isOpen()) DREAMS.closeCard(); } catch (e) { /* none */ } }
-        G.flags.p6d_e_co_any = true; closeModal(); hide('#event'); G.state = 'play';
-        pr.stun = 0; T.face(pr); T.put(pr, 1.0); T.frames(2);
-        const ev1 = T.evs(); interact();
-        out.locked = T.evs() === ev1 + 1 && T.last().b.includes(TX.pressed) && G.glassLock === 8;
-        T.press(0); G.glassLock = 0; if (seenAny == null) G.flags.p6d_e_co_any = true;
+        out.locked = T.evs() === ev0 + 1 && T.last().b.includes(TX.pressed) && G.glassLock === 8;
+        out.none = DREAMS.pending().length === 0 && !DREAMS.isOpen() && !DREAMS.echoSeen('co_any');
+        T.press(0); G.glassLock = 0; closeModal(); hide('#event'); G.state = 'play'; G.flags.p6d_e_co_any = seenAny == null ? true : seenAny;
         return out;
       });
-      check(r.aside === true && r.queued === true, '7b. a Glass-Hand\'s first E at a proctor, with the place\'s echo unheard, queues the echo and does not lock the arm');
-      check(r.locked === true, '7b. the second E locks it (the hand-press)');
+      check(r.locked === true, '7b. a Glass-Hand\'s first E at a proctor locks the arm (the hand-press), whether or not the place\'s echo has been heard');
+      check(r.none === true, '7b. and no bell\'s echo is queued or spent by it: he has no bell');
     }
 
     // ---------------------------------------------------------------- 11. who is humming, and how true

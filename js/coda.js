@@ -20,7 +20,7 @@ function startPart4() {
   hide('#event'); hide('#death'); closeModal();
   part4State();
   const L = [];
-  L.push(`Eleven hundred pounds overloaded: a press, an archivist${f.sable_with ? '' : ' the Reach will not name'}, twenty-one survivors${f.aegis_follow ? ', and a nine-foot automaton coming up the mast-ladder with a red cloak held to its chest' : ''}. The Kestrel lifts off the water of Whisper-Grove like a cart going uphill.`);
+  L.push(`Eleven hundred pounds overloaded: a press, an archivist${f.sable_with ? '' : ' the Reach will not name'}, twenty-one survivors${f.aegis_follow ? ', and a nine-foot automaton coming up the mast-ladder with a red cloak folded in its left fist' : ''}. The Kestrel lifts off the water of Whisper-Grove like a cart going uphill.`);
   L.push('An hour out, an Office cutter comes out of the mist behind you, hunting by sound: a brass listening-horn on the bow, grey canopy, OC-742 on the hull. A courier-cutter: four hard little tanks and no envelope, too light to carry anything but paper and proctors. She does not need to see you. The Kestrel\'s own hold has four hundred and thirty-two people murmuring in it. Hetty packs blankets round every crate, and Vane flies the canopy at forty feet. The cutter puts a grapnel into the Kestrel\'s rail, and the line goes taut, and Vane\'s hand goes to the boarding axe.');
   L.push('<i>In 414 a tonal trench opened under the Wave-Cutter\'s tow, and he held the axe for ten heartbeats, looking at his first mate through the spray, before he cut the hawser. Forty-eight men.</i>');
   showEvent('Part Four — Coda: Ten Heartbeats', L.join('<br><br>'), [
@@ -90,16 +90,6 @@ function codaExtra(e, dt, dist, canSee) {
       for (const o of G.ents) if (o.kind === 'enemy' && !o.dead && !o.hidden && o !== e && !o.def.cacophony && dist2(o.x, o.y, e.x, e.y) < 260) { if (o.state !== 'chase') n++; o.state = 'chase'; o.alertT = 10; o.guard = false; }
       Audio_.sfx.press(); addNoise(1);
       msg(n ? 'The listening-horn swings round to face you, and a dial on its tripod jumps. Every grey coat on the cutter turns your way.' : 'The listening-horn swings to follow you, ticking.', 'bad', 3500);
-    }
-  }
-  if (d.grapnel && canSee && dist > 2.6 && dist < 7.5) {
-    e.hookT = (e.hookT == null ? rnd(1.5, 4) : e.hookT) - dt;
-    if (e.hookT <= 0) {
-      e.hookT = rnd(6, 9);
-      const a = Math.atan2(e.y - c.y, e.x - c.x);
-      for (const k of [1.6, 1.1, 0.6]) { const nx = c.x + Math.cos(a) * k, ny = c.y + Math.sin(a) * k; if (!solidAt(nx, ny) && !solidAt(nx + 0.2, ny) && !solidAt(nx, ny + 0.2)) { c.x = nx; c.y = ny; break; } }
-      damagePlayer(2, `${theName(d.name, true)}'s grapnel`); G.hurtT = 0.35;
-      msg(`A grapnel line hisses out of the mist and bites into your coat. ${theName(d.name, true)} reels you in.`, 'bad', 3000);
     }
   }
   if (d.dirge && dist < 3.2 && !G.dead) {

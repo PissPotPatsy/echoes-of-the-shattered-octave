@@ -9,7 +9,7 @@
 // CORE  = everything needed to start and play offline: index.html and every file it references (scripts and styles
 //         keep their ?v= tags, so the cached URL is the URL the page asks for), the manifest and icons, every file
 //         the stylesheets name (fonts), and the runtime folders img/, fonts/, locales/ (portraits, paintings,
-//         translations). Installed with the service worker; the install fails (and the old version keeps running)
+//         translations) and sfx/ (the recorded sound effects, Phase 207). Installed with the service worker; the install fails (and the old version keeps running)
 //         if any of it cannot be fetched.
 // MEDIA = music/, voices/ and video/ (the MP3s, and the title's flight since Phase 132). Not fetched at install: cached the first time the game plays
 //         them, or all at once from Options > "Download the audio for offline play".
@@ -26,7 +26,7 @@ const BEGIN = '// <precache:begin>', END = '// <precache:end>';
 
 // What counts as a runtime file in each folder. Anything else (READMEs, licence texts, build scripts, scripts' json,
 // .keep) is development material and is not served from the offline cache.
-const CORE_DIRS = { img: /\.(jpg|jpeg|png|webp|svg)$/i, fonts: /\.(woff2?|ttf|otf)$/i, locales: /\.json$/i, css: /\.css$/i, js: /\.js$/i, 'assets/icons': /\.(png|svg)$/i };
+const CORE_DIRS = { img: /\.(jpg|jpeg|png|webp|svg)$/i, fonts: /\.(woff2?|ttf|otf)$/i, locales: /\.json$/i, css: /\.css$/i, js: /\.js$/i, 'assets/icons': /\.(png|svg)$/i, sfx: /\.mp3$/i };   // (Phase 207) sfx/: the recorded sound effects, on the device from the install (the owner's ruling of 21 Dec 2026)
 const MEDIA_DIRS = { music: /\.(mp3|ogg|m4a|wav)$/i, voices: /\.(mp3|ogg|m4a|wav)$/i, video: /\.(webm|mp4)$/i };
 const ROOT_FILES = ['manifest.webmanifest'];
 const STAGE_EXTRA = [/^fonts\/OFL-.*\.txt$/, /^\.nojekyll$/];

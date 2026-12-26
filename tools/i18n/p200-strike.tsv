@@ -1,0 +1,9 @@
+# Phase 200: the blow lands at the strike (js/strike200.js) and the blow from behind (js/game.js). {0} is the foe's name.
+Combat	Combat
+New: blows land at the strike, after a wind-up, with weight. As before: decided at the click	Nouveau : les coups portent à la frappe, après un élan, avec du poids. Comme avant : décidés au clic
+New	Nouveau
+As before	Comme avant
+The blow breaks your swing.	Le coup brise votre élan.
+{0} swings wide.	{0} frappe dans le vide.
+From behind, unseen: three times the blow.	Par-derrière, à son insu : le coup compte triple.
+From behind, unseen: four times the blow.	Par-derrière, à son insu : le coup compte quadruple.

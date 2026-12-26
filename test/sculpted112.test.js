@@ -6,7 +6,7 @@
 //   - the hands are placed where the pixel hands are: each hand's middle on the sculpted canvas is near where the pixel
 //     hands' pose puts it
 //   - every weapon kind is held (a card for the weapon, a hand or two closed on it), the fists, the glass arm, a Song
-//   - behind a shield the arm is sculpted and the shield's face is a card before it; a climb's two fists are sculpted
+//   - behind a shield the arm is sculpted and the back of the shield is a card behind the fist (Phase 205); a climb's two fists are sculpted
 //   - moving joints: the wrist turns through a swing and a Song; an open hand's fingers open as a Song gathers
 //   - the game's light: by night the canvas is darker than by day; a Song's colour lights the open hands
 //   - the same state draws the same pixels; nothing uses Math.random
@@ -117,12 +117,14 @@ async function step(text, fn) { try { await fn(); passed++; console.log('PASS ' 
       assert.ok(r.song.hands >= 2 && r.song.pix === 0 && r.song.live === 1 && r.song.hash !== r.plain.hash, 'the open hands under a Song ' + JSON.stringify(r.song));
       assert.ok(r.locked.blue[0] > r.glass.blue[0] + 12 && r.after.hash === r.glass.hash, 'the locked glass arm is washed pale, and only while it is locked ' + JSON.stringify([r.glass.blue, r.locked.blue]));
     });
-    await step('behind a shield the arm is sculpted too, the shield\'s face a card before it; a climb\'s two fists are sculpted, laid on the HUD over the ladder', async () => {
+    await step('behind a shield the arm is sculpted too, the back of the shield a card behind the fist; a climb\'s two fists are sculpted, laid on the HUD over the ladder', async () => {
       const r = await page.evaluate(() => ({ off: SHOT({ on: false, s: 'a_kite' }), on: SHOT({ on: true, s: 'a_kite' }), bare: SHOT({ on: true, s: 'a_buckler', g: 0, h: null }),
         cOff: SHOT({ on: false, climb: 0.5 }), cOn: SHOT({ on: true, climb: 0.5 }) }));
       console.log('  shield ' + JSON.stringify([r.off.pix, r.on.pix, r.on.hands, r.on.cards, r.on.left.toFixed(2), r.bare.hands, r.bare.cards]) + ' climb ' + JSON.stringify([r.cOff.pixClimb, r.cOn.pixClimb, r.cOn.hands, r.cOn.live, r.cOn.hudA]));
-      assert.ok(r.off.pix >= 3, 'the pixel arm and its fingers, with the pixel hands ' + JSON.stringify(r.off));
-      for (const k of ['on', 'bare']) assert.ok(r[k].pix === 0 && r[k].live === 1 && r[k].frames >= 1 && r[k].hands === 2 * r[k].frames && r[k].cards === 2 * r[k].frames && r[k].left > 0.15 && r[k].glErr === 0, k + ' ' + JSON.stringify(r[k]));
+      assert.ok(r.off.pix >= 2, 'the pixel fist on the grip, with the pixel hands (Phase 205) ' + JSON.stringify(r.off));
+      // (Phase 205) the shield is seen from behind: its back a card, the fist on its grip, and on a kite the forearm's
+      // loop a second card nearer the eye; with the sword's own card, three cards a frame with a kite, two with a buckler
+      for (const k of ['on', 'bare']) assert.ok(r[k].pix === 0 && r[k].live === 1 && r[k].frames >= 1 && r[k].hands === 2 * r[k].frames && r[k].cards === (k === 'on' ? 3 : 2) * r[k].frames && r[k].left > 0.15 && r[k].glErr === 0, k + ' ' + JSON.stringify(r[k]));
       assert.ok(r.on.blueN > 300, 'the glass arm behind the shield ' + r.on.blueN);
       assert.ok(r.cOff.pixClimb === 2 && r.cOn.pixClimb === 0 && r.cOn.hands >= 2 && r.cOn.live === 0 && r.cOn.hudA > 200 && r.cOn.glErr === 0, JSON.stringify([r.cOff, r.cOn]));
     });

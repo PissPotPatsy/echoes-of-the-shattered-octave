@@ -17,6 +17,7 @@ async function boot(browser) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'warning' && /parish/i.test(m.text())) errors.push('console: ' + m.text()); });
+  await page.addInitScript(() => { try { if (localStorage.getItem('echoes-strike200-test') == null) localStorage.setItem('echoes-strike200-test', JSON.stringify({ on: false })); } catch (e) { /* none */ } });   // (Phase 205) this suite reads a blow the instant it is thrown, so it keeps the old fight; the new one, now the default, is test/strike200's
   await page.goto(URL);
   await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title' && typeof PARISH !== 'undefined');
   await page.locator('#btn-new').click(); await page.locator('#cname').fill('Parish Tester');

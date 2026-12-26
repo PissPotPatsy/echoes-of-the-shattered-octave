@@ -225,7 +225,7 @@ function renderSpellmaker() {
 Object.assign(WEAPONS, {
   throwknife: {
     name: 'Throwing Knives', img: 'fp_knife', dmg: [5, 11], reach: 7.5, noise: 0.5, speed: 0.32,
-    type: 'iron', ranged: true, ammo: 'tknives', value: 22,
+    type: 'iron', ranged: true, ammo: 'tknives', value: 22, behind: 4,
     desc: 'Balanced carder\'s blades for silent ranged work. Recuperable and deadly from behind.',
   },
   tobin_blade: {
@@ -240,7 +240,7 @@ Object.assign(WEAPONS, {
   },
   sable_dagger: {
     name: 'Sable\'s Ivory Nib-Knife', img: 'fp_knife', dmg: [6, 13], reach: 1.25, noise: 0.4, speed: 0.25,
-    type: 'glass', value: 125, rare: true,
+    type: 'glass', value: 125, rare: true, behind: 4,
     desc: 'A Veil scribe\'s stylus-knife tipped with lilac glass. Nearly silent; devastating from behind.',
   },
 });
@@ -560,7 +560,9 @@ function renderCrafting(mode) {
   if (repBtn) repBtn.onclick = () => {
     if (p.gold < repairCost) return;
     p.gold -= repairCost; p.weapCond[wKey] = 100;
-    Audio_.sfx.hit(); gainSkill('Glasswork', 1);
+    // (Phase 211) the anvil and the quench (js/forge211.js); until they are decoded, Phase 207's hammer on the blade
+    if (!(typeof FORGE211 !== 'undefined' && FORGE211.repair())) Audio_.sfx.hit({ metal: true }, { blunt: true });
+    gainSkill('Glasswork', 1);
     msg(`You temper and hone the ${W.name} back to 100%.`, 'good', 2500);
     renderCrafting(mode);
   };
@@ -568,7 +570,7 @@ function renderCrafting(mode) {
   if (whetBtn) whetBtn.onclick = () => {
     if (!G.has('whetstone')) return;
     G.take('whetstone'); p.weapCond[wKey] = Math.min(100, cond + 35);
-    Audio_.sfx.swing();
+    if (!(typeof FORGE211 !== 'undefined' && FORGE211.whet())) Audio_.sfx.swing();   // (Phase 211) stone on the blade
     msg(`You draw the quarry whetstone along the ${W.name}.`, 'good', 2200);
     renderCrafting(mode);
   };
@@ -593,7 +595,8 @@ function renderCrafting(mode) {
     } else {
       msg(`You brew ${ITEMS[r.out].name}.`, 'good', 2500);
     }
-    Audio_.sfx.pickup(); gainSkill('Physician', 2);
+    if (!(typeof FORGE211 !== 'undefined' && FORGE211.brew())) Audio_.sfx.pickup();   // (Phase 211) the pot bubbling, then poured
+    gainSkill('Physician', 2);
     renderCrafting(mode);
   });
 }
@@ -1509,7 +1512,7 @@ function lesson(id, text) {
       }
     }
     UPG.weatherFx = WFX[UPG.weather] || WFX.clear;
-    if (UPG.weather === 'rain') { UPG._rainT = (UPG._rainT || 0) - dt; if (UPG._rainT <= 0) { UPG._rainT = 2.2 + Math.random() * 1.5; Audio_.sfx.rain(); } }
+    if (UPG.weather === 'rain') { UPG._rainT = (UPG._rainT || 0) - dt; if (UPG._rainT <= 0) { UPG._rainT = 2.2 + soundRnd() * 1.5; Audio_.sfx.rain(); } }
   }
 
   function tickSwim(dt) {
@@ -1531,6 +1534,10 @@ function lesson(id, text) {
     }
   }
 
+  // a small stream for sounds that are only sounds (xorshift32; never Math.random, never the wall clock)
+  let _snd = 0x9e3779b9;
+  function soundRnd() { _snd ^= _snd << 13; _snd ^= _snd >>> 17; _snd ^= _snd << 5; return (_snd >>> 0) / 4294967296; }
+
   function tickAmbient(dt) {
     if (!G.map) return;
     for (const e of G.ents) if (e.nightWatch) {
@@ -1541,9 +1548,13 @@ function lesson(id, text) {
     if (!out && G.map.music !== 'dungeon' && G.map.music !== 'root' && G.map.music !== 'mausoleum') return;
     UPG._ambT = (UPG._ambT || 4) - dt;
     if (UPG._ambT > 0) return;
-    UPG._ambT = 5 + Math.random() * 8;
+    // (14 Dec 2026, test/ambient199) These two draws were Math.random. The timer is never saved or reset, so it fired on a
+    // step that depended on how long the page took to boot, and when that step held a swing, the swing's hit roll got the
+    // third and fourth numbers instead of the first two: test/partner19's fight came out differently from page to page.
+    // A bird or a rat is sound only; it draws from its own stream and the fight's stream is left alone.
+    UPG._ambT = 5 + soundRnd() * 8;
     if (out && G.tod > 0.28 && G.tod < 0.75 && UPG.weather !== 'rain') Audio_.sfx.bird();
-    else if (Math.random() < 0.65) Audio_.sfx.rat();
+    else if (soundRnd() < 0.65) Audio_.sfx.rat();
   }
 
   const BOSS_TYPES = ['aegis', 'weaver', 'pressman', 'broodmother', 'bosun', 'horn', 'requiem', 'wearer_coda', 'wearer'];

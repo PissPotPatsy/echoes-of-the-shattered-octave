@@ -91,8 +91,8 @@ const EAVES78 = (() => {
     // text). So: lime-washed fronts and ashlar under slate, no thatch and no timber; houses stand gable-end to the water,
     // the gable walls raised above the slates and capped in stone against the wind, the eaves clipped short.
     cantabile_harbour: { builds: 'lime-washed plaster and ashlar under slate', shutters: 'sea-blue; iron on the counting-house', only: ['gables turned to the water, raised and stone-capped', 'a loft door and a hoist beam hung with chimes in each quay gable', "the Harbour Office's bell-cote"], plan: (m) => planHarbour(m) },
-    // Whisper-Grove "lay sunk in its marble plazas": "a square of white marble the size of four fields, with a colonnade on
-    // three sides and the Moot-house on the fourth", under "a foot of still water" from which "the colonnade rose ... like a
+    // Whisper-Grove "lay sunk in its marble plazas": "a square of white marble a mile on a side, laid round the foot of the Weeping
+    // Canopy, with a colonnade on three sides and the Moot-house on the fourth" (the size ruled 7 Dec 2026), under "a foot of still water" from which "the colonnade rose ... like a
     // row of teeth"; a proctor is killed there "with a marble finial"; the skyline has "the broken colonnade and marble
     // spires" (ruled canon). After the Unnaming nobody in the city lights a lamp: "at dusk the water lit itself". So: marble
     // under lead; the upper storey of every building is an open colonnade under a low pediment, with marble finials on the
@@ -910,7 +910,12 @@ const EAVES78 = (() => {
             box(a[0] - r, a[1] - r, a[0] + r, c2[1] + r, a[2] - 0.05, a[2] + 0.05, Li, Li, 1); box(c2[0] - r, a[1] - r, c2[0] + r, c2[1] + r, a[2] - 0.05, a[2] + 0.05, Li, Li, 1); }
           for (const sy of [-1, 1]) { beam(at(0, -1, sy), at(0.36, 1, sy)); beam(at(0.36, 1, sy), at(0.7, -1, sy)); }
           const Lsh = L_('e78_sheave'), wr = 0.5, wz = z1 + wr * 0.72;
-          for (const ny_ of [-1, 1]) quad([[e.x - wr, e.y + ny_ * 0.02, wz - wr], [e.x + wr, e.y + ny_ * 0.02, wz - wr], [e.x + wr, e.y + ny_ * 0.02, wz + wr], [e.x - wr, e.y + ny_ * 0.02, wz + wr]], [[0, 1], [1, 1], [1, 0], [0, 0]], Lsh, MAT.wall, 0.9 + 10, [0, ny_, 0]);
+          // (Phase 140) the wheel turns at the shift change: with GFX.wheel140 on, js/wheel140.js appends these two
+          // quads to this same mesh itself and keeps their eight vertices, so it can turn them in place. Off, the old
+          // path below is untouched and the mesh is main's by construction.
+          const wheel = { x: e.x, y: e.y, wz, wr, layer: Lsh };
+          if (typeof WHEEL140 !== 'undefined' && WHEEL140.append(B, m, wheel, MAT)) tris += 4;
+          else for (const ny_ of [-1, 1]) quad([[e.x - wr, e.y + ny_ * 0.02, wz - wr], [e.x + wr, e.y + ny_ * 0.02, wz - wr], [e.x + wr, e.y + ny_ * 0.02, wz + wr], [e.x - wr, e.y + ny_ * 0.02, wz + wr]], [[0, 1], [1, 1], [1, 0], [0, 0]], Lsh, MAT.wall, 0.9 + 10, [0, ny_, 0]);
           const sx0 = b.x0 + 0.5, sy0 = b.y0 + 0.5;               // "the night-shift office was a plank shed against the foot of the headframe"
           box(sx0, sy0, sx0 + 2.0, sy0 + 1.5, z0, z0 + 0.62, Lw, Lw, 0.95);
           const r0 = [sx0 - 0.1, sy0 - 0.1, z0 + 0.6], r1 = [sx0 + 2.1, sy0 - 0.1, z0 + 0.6], r2 = [sx0 + 2.1, sy0 + 1.6, z0 + 0.92], r3 = [sx0 - 0.1, sy0 + 1.6, z0 + 0.92];

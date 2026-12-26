@@ -13,6 +13,7 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
     const errors = [];
     page.on('pageerror', e => errors.push('pageerror: ' + e.message));
     page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+    await page.addInitScript(() => { try { if (localStorage.getItem('echoes-strike200-test') == null) localStorage.setItem('echoes-strike200-test', JSON.stringify({ on: false })); } catch (e) { /* none */ } });   // (Phase 205) this suite reads a blow the instant it is thrown, so it keeps the old fight; the new one, now the default, is test/strike200's
     await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3851');
     await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title' && typeof HUD11 === 'object');
     await page.locator('#btn-new').click(); await page.locator('#cname').fill('Hud Tester');
@@ -67,11 +68,14 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
 
     // ---- 2. a seeded fight: identical combat traces with everything on and everything off
     const trace = await page.evaluate(() => {
-      const base = JSON.stringify(G.player);
+      const base = JSON.stringify(G.player), tod0 = G.tod;
       const run = (on) => {
         // the ambient bird/rat timer (js/upgrades.js UPG._ambT) runs on from run to run and from the live loop before the freeze:
         // left alone it fires at a different step in each run (one Math.random call or ~3000 for a rat) and the traces differ by chance
         UPG._ambT = 4;
+        // (Phase 185) every replay at the same hour and with nothing carried over, as test/kit12 does since Phase 183: the clock runs
+        // on between replays and now moves the sky (the owner, 8 Dec: "a real weather system"); a hand-press leaves G.glassLock
+        G.tod = tod0; G.glassLock = 0; G.rootWard = 0;
         Object.assign(G.player, JSON.parse(base)); __seed(4242); __stage(); G.player.hp = G.player.hpMax; G.noise = 2; __flags(on);
         const es = [__mk('proctor', 12.5, 10.3, 'chase'), __mk('hound', 13.4, 10.0, 'chase'), __mk('proctor', 11.3, 10.6, 'chase')];
         G.player.weapon = G.player.weapons.indexOf('sword') >= 0 ? G.player.weapons.indexOf('sword') : G.player.weapon;
@@ -141,9 +145,10 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
       HUD11.marks.length = 0;
       // fall damage and other sourceless harm make no marker
       damagePlayer(2, 'Something'); o.noSrc = HUD11.marks.length;
-      // a crossbow bolt (from enemyUpdate -> wildsExtra) has a source
-      __seed(9); const e = __mk('outrider', 12.5 + 5, 11.5, 'chase'); e.cool = 5; e.shotT = 0; e.alertT = 8;
-      Math.random = () => 0.99; G.player.hp = G.player.hpMax; enemyUpdate(e, 0.5); o.bolt = HUD11.marks.length; G.ents.splice(G.ents.indexOf(e), 1);
+      // a crossbow bolt (from enemyUpdate -> js/office221.js, Phase 221: he kneels and aims first) has a source
+      __seed(9); for (const q of G.ents) if (q.sprite === 'oak' && Math.abs(q.y - 11.5) < 1 && q.x > 12.5 && q.x < 18) q.solid = false;   // (he does not shoot through a tree)
+      const e = __mk('outrider', 12.5 + 5, 11.5, 'chase'); e.cool = 5; e.shotT = 0; e.alertT = 8;
+      Math.random = () => 0.99; G.player.hp = G.player.hpMax; for (let i = 0; i < 240 && !HUD11.marks.length; i++) enemyUpdate(e, 0.05); o.bolt = HUD11.marks.length; G.ents.splice(G.ents.indexOf(e), 1);
       return o;
     });
     ok(mm.turn[0] > 1.4 && mm.turn[0] < 1.7 && Math.abs(mm.turn[1]) < 0.1, 'the arc follows the camera: turning to face the source moves it from the right to ahead');

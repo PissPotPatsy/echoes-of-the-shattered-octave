@@ -101,7 +101,7 @@ const ROAD79 = (function () {
   // where a line of points passes: a visit every `step` along it
   const along = (pts, step, fn) => { for (let i = 0; i + 1 < pts.length; i++) { const [ax, ay] = pts[i], [bx, by] = pts[i + 1], n = Math.ceil(Math.hypot(bx - ax, by - ay) / step); for (let k = 0; k <= n; k++) fn(ax + (bx - ax) * k / n, ay + (by - ay) * k / n); } };
   const ROADLINE = []; along(ROADPTS, 0.5, (px, py) => ROADLINE.push(px, py));
-  const roadNear = (x, y) => { let best = 1e9; for (let i = 0; i < ROADLINE.length; i += 2) { const d = Math.hypot(ROADLINE[i] - x, ROADLINE[i + 1] - y); if (d < best) best = d; } return best; };
+  const roadNear = nearestOf(ROADLINE);   // (the same answer as a scan of every point; js/maps.js)
   let FORDC = [], BANKS = [0, 0]; const RIM = [];
 
   // The Leap's spray, where the white water meets the pool (three frames to run through, and three more, bigger and

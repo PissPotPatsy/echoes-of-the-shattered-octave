@@ -20,7 +20,8 @@
 //  PAINTFOLK.frame(id, anim, f, octant)    -> an engine sprite { w, h, data, hs, cx, emit } (cached, least-recent dropped)
 //  PAINTFOLK.render(id, anim, phase, yaw)  uncached
 //  PAINTFOLK.source(id, sprite)            give a painting by hand (tests, tools); in the game Engine.sprites is read
-//  Art switch GFX.paintfolk (Options -> Graphics & access, "Moving paintings"). Nothing is saved; no game random numbers.
+//  Always on: the Options row "Moving paintings" went in Phase 218. (GFX.paintfolk is the tests' switch.) Nothing is saved; no
+//  game random numbers.
 // ============================================================
 'use strict';
 
@@ -100,14 +101,23 @@ const PAINTFOLK = (() => {
     for (let X = 0; X < W; X++) { const fx = (X + 0.5) / K - 0.5, x0 = Math.floor(fx); colX0[X] = x0; colW[X] = cr(fx - x0); }
     const solid = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) solid[i] = pm[i * 4 + 3] ? 1 : 0;
     const rowAny = new Uint8Array(w);                              // for this row of the enlargement: is any of its four source rows solid at x
+    // (8 Dec 2026, the optimisation: the sixteen-tap sum done as two passes, four across each source row once, then
+    // four down: eight multiplies a pixel where there were thirty-two, the same weights. Enlarging is what a place's
+    // arrival waits on while its people are rigged.)
+    const hz = new Float64Array(h * W * 4);
+    for (let yy = 0; yy < h; yy++) for (let X = 0; X < W; X++) {
+      const x0 = colX0[X], wx = colW[X]; let r = 0, g = 0, b = 0, a = 0;
+      for (let i = 0; i < 4; i++) { const k = (yy * w + min(w - 1, max(0, x0 - 1 + i))) * 4, wt = wx[i]; if (!pm[k + 3]) continue; r += pm[k] * wt; g += pm[k + 1] * wt; b += pm[k + 2] * wt; a += wt; }
+      const o = (yy * W + X) * 4; hz[o] = r; hz[o + 1] = g; hz[o + 2] = b; hz[o + 3] = a;
+    }
     for (let Y = 0; Y < H; Y++) {
       const fy = (Y + 0.5) / K - 0.5, y0 = Math.floor(fy), wy = cr(fy - y0);
       rowAny.fill(0); for (let j = 0; j < 4; j++) { const yy = min(h - 1, max(0, y0 - 1 + j)) * w; for (let x = 0; x < w; x++) if (solid[yy + x]) rowAny[x] = 1; }
       for (let X = 0; X < W; X++) {
-        const x0 = colX0[X], wx = colW[X];
+        const x0 = colX0[X];
         if (!(rowAny[min(w - 1, max(0, x0 - 1))] | rowAny[min(w - 1, max(0, x0))] | rowAny[min(w - 1, max(0, x0 + 1))] | rowAny[min(w - 1, max(0, x0 + 2))])) continue;
         let r = 0, g = 0, b = 0, a = 0;
-        for (let j = 0; j < 4; j++) { const yy = min(h - 1, max(0, y0 - 1 + j)); for (let i = 0; i < 4; i++) { const xx = min(w - 1, max(0, x0 - 1 + i)), k = (yy * w + xx) * 4, wt = wy[j] * wx[i]; r += pm[k] * wt; g += pm[k + 1] * wt; b += pm[k + 2] * wt; a += pm[k + 3] * wt; } }
+        for (let j = 0; j < 4; j++) { const k = (min(h - 1, max(0, y0 - 1 + j)) * W + X) * 4, wt = wy[j]; r += hz[k] * wt; g += hz[k + 1] * wt; b += hz[k + 2] * wt; a += hz[k + 3] * wt; }
         const o = Y * W + X, near = src[min(h - 1, (Y / K) | 0) * w + min(w - 1, (X / K) | 0)];
         if (a >= 0.5) { al[o] = 1; if (a > 0.9) { up[o * 3] = r / a; up[o * 3 + 1] = g / a; up[o * 3 + 2] = b / a; } else if (A_(near) >= 128) { up[o * 3] = R_(near); up[o * 3 + 1] = G_(near); up[o * 3 + 2] = B_(near); } else { up[o * 3] = r / a; up[o * 3 + 1] = g / a; up[o * 3 + 2] = b / a; } }
       }
@@ -127,7 +137,7 @@ const PAINTFOLK = (() => {
   // ---------------------------------------------------------------- 2. cut it into parts with depth
   function distSeg(px, py, s) { const dx = s[2] - s[0], dy = s[3] - s[1], l2 = dx * dx + dy * dy; let t = l2 ? ((px - s[0]) * dx + (py - s[1]) * dy) / l2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; const ex = px - s[0] - dx * t, ey = py - s[1] - dy * t; return Math.sqrt(ex * ex + ey * ey); }
   function build(id, sp, rig) {
-    const img = enlarge(sp), W0 = img.w, H = img.h, ghosts = rig.ghosts || [], W = W0 * (1 + ghosts.length), N = W * H;
+    const img = enlarge(sp), W0 = img.w, H = img.h, ghosts = rig.ghosts || [], overs = rig.over || [], W = W0 * (1 + ghosts.length + overs.length), N = W * H;
     // one wide sheet: the painting on the first page, each hidden part (a "ghost") on a page of its own to the right
     const data = new Uint32Array(N), al = new Uint8Array(N);
     for (let y = 0; y < H; y++) { data.set(img.data.subarray(y * W0, (y + 1) * W0), y * W); al.set(img.al.subarray(y * W0, (y + 1) * W0), y * W); }
@@ -157,6 +167,15 @@ const PAINTFOLK = (() => {
       }
       owner[i] = bi < 0 ? ai : bi;
     }
+    // (Phase 217) a rig may ask (rig.round) that its body be rounded to its own edge, not to the outline of the whole
+    // figure: under wide sleeves the waist otherwise comes out as a box as deep at its sides as in the middle
+    if (rig.round) {
+      const arm = parts.map((P) => /^arm/.test(P.name)), bd = new Float32Array(N), isB = (i) => owner[i] >= 0 && !arm[owner[i]];
+      for (let y = 0; y < H; y++) for (let x = 0; x < W0; x++) { const i = y * W + x; bd[i] = isB(i) ? 1e6 : 0; }
+      const run = (x0, x1, dx, y0, y1, dy) => { for (let y = y0; y !== y1; y += dy) for (let x = x0; x !== x1; x += dx) { const i = y * W + x; if (!bd[i]) continue; const xa = x - dx, xb = x + dx, ya = y - dy, v = (xx, yy) => (xx < 0 || xx >= W0 || yy < 0 || yy >= H ? 0 : bd[yy * W + xx]); bd[i] = min(bd[i], v(xa, y) + 1, v(x, ya) + 1, v(xa, ya) + 1.414, v(xb, ya) + 1.414); } };
+      run(0, W0, 1, 0, H, 1); run(W0 - 1, -1, -1, H - 1, -1, -1);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W0; x++) { const i = y * W + x; if (isB(i)) dist[i] = bd[i]; }
+    }
     const thick = new Float32Array(N);
     parts.forEach((P, p) => { const cap = (P.o.cap || 6) * K; P.cap = cap; for (let y = 0; y < H; y++) for (let x = 0; x < W0; x++) { const i = y * W + x; if (owner[i] !== p) continue; const d = min(cap, dist[i]); thick[i] = max(0.9, Math.sqrt(max(0, 2 * cap * d - d * d))); } });
     // ghosts: a copy of the cloth where the hidden limb lies, shaped as a round limb
@@ -168,6 +187,44 @@ const PAINTFOLK = (() => {
         const i = y * W + x + off; al[i] = 1; data[i] = data[y * W + x]; owner[i] = p; thick[i] = max(0.9, Math.sqrt(r * r - d * d) * K * 0.82);
       }
     });
+    // (Phase 214) a thing painted over the body (the Proctor's rod across his robe, the press over his cape): lifted onto a
+    // page of its own and moved by its own bone; on the first page the cloth behind it is painted back in from either side
+    // of it (or, where it stood clear of the body, left empty). Only a rig that asks (rig.over) has these pages.
+    if (overs.length) {
+      const inAny = (px, py) => { for (const [, segs] of overs) for (const sg of segs) if (distSeg(px, py, sg) <= sg[4] + mend) return true; return false; }, mend = rig.mend || 0, lifted = (px, py) => { for (const [, segs] of overs) for (const sg of segs) if (distSeg(px, py, sg) <= sg[4]) return true; return false; };
+      overs.forEach(([bone, segs], g) => {
+        const p = parts.length, off = W0 * (ghosts.length + g + 1), r = Math.max(...segs.map((q) => q[4]));
+        parts.push({ name: 'over-' + bone + g, bone, segs, o: { back: 'mirror', ghost: true }, off, cap: r * K * 0.82 });
+        for (let y = 0; y < H; y++) for (let x = 0; x < W0; x++) {
+          if (!al[y * W + x]) continue; const px = (x + 0.5) / K, py = (y + 0.5) / K; let d = 1e9, rr = 1;
+          for (const sg of segs) { const q = distSeg(px, py, sg); if (q / sg[4] < d / rr) { d = q; rr = sg[4]; } }
+          if (d > rr) continue;
+          const i = y * W + x + off; al[i] = 1; data[i] = data[y * W + x]; owner[i] = p; thick[i] = max(0.9, Math.sqrt(max(0, rr * rr - d * d)) * K * 0.82);
+        }
+      });
+      const reach = (rig.reach || (mend ? 9 : 5)) * K, d0 = mend ? data.slice() : data;   // (a mended edge is read from the painting, never from what was just painted in)
+      for (let y = 0; y < H; y++) for (let x = 0; x < W0; x++) {
+        const i = y * W + x; if (!al[i] || !inAny((x + 0.5) / K, (y + 0.5) / K)) continue;
+        let a = -1, b = -1;
+        for (let k = 1; k <= reach && a < 0; k++) { const xx = x - k; if (xx < 0) break; if (!al[y * W + xx]) break; if (!inAny((xx + 0.5) / K, (y + 0.5) / K)) a = xx; }
+        for (let k = 1; k <= reach && b < 0; k++) { const xx = x + k; if (xx >= W0) break; if (!al[y * W + xx]) break; if (!inAny((xx + 0.5) / K, (y + 0.5) / K)) b = xx; }
+        if (rig.fillOne && (a < 0) !== (b < 0) && rig.fillOne((x + 0.5) / K, (y + 0.5) / K)) { if (a < 0) a = b; else b = a; }   // cloth on one side only: that side's
+        if (a < 0 || b < 0) { if (mend && !lifted((x + 0.5) / K, (y + 0.5) / K)) continue; al[i] = 0; owner[i] = -1; data[i] = 0; continue; }
+        const ca = d0[y * W + a], cb = d0[y * W + b], u = b > a ? (x - a) / (b - a) : 0, near = Math.abs(x - a) <= Math.abs(b - x) ? a : b, mixc = (sh) => Math.round(((ca >>> sh) & 255) * (1 - u) + ((cb >>> sh) & 255) * u);
+        data[i] = (255 << 24 | mixc(16) << 16 | mixc(8) << 8 | mixc(0)) >>> 0; owner[i] = owner[y * W + near]; thick[i] = thick[y * W + near];
+      }
+      // what is left standing alone on the first page (a lifted thing's dark edge) goes too: islands of a few pixels
+      const seen = new Uint8Array(W0 * H), stack = [];
+      for (let y0 = 0; y0 < H; y0++) for (let x0 = 0; x0 < W0; x0++) {
+        if (!al[y0 * W + x0] || seen[y0 * W0 + x0]) continue;
+        const isle = []; stack.push(y0 * W0 + x0); seen[y0 * W0 + x0] = 1;
+        while (stack.length) { const q = stack.pop(), qx = q % W0, qy = (q - qx) / W0; isle.push(qy * W + qx);
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = qx + dx, ny = qy + dy; if (nx < 0 || ny < 0 || nx >= W0 || ny >= H || seen[ny * W0 + nx] || !al[ny * W + nx]) continue; seen[ny * W0 + nx] = 1; stack.push(ny * W0 + nx); } }
+        if (isle.length <= (rig.isle || 60)) for (const i of isle) { al[i] = 0; owner[i] = -1; data[i] = 0; }
+      }
+    }
+    // (Phase 217) a rig may touch up its own sheet here (the Proctor's belt, and the grip of his press behind his fingers)
+    if (rig.touch) rig.touch({ data, al, owner, thick, parts, W, W0, H, K });
     parts.forEach((P, p) => {
       let x0 = W, x1 = -1, y0 = H, y1 = -1; P.id = p; P.rowL = new Int16Array(H).fill(-1); P.rowR = new Int16Array(H).fill(-1);
       for (let y = 0; y < H; y++) for (let x = P.off; x < P.off + W0; x++) if (owner[y * W + x] === p) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (P.rowL[y] < 0) P.rowL[y] = x; P.rowR[y] = x; }
@@ -177,7 +234,8 @@ const PAINTFOLK = (() => {
     if (rig.emit) { emit = new Uint8Array(N); for (let i = 0; i < N; i++) if (al[i]) { const c = data[i]; if (rig.emit(R_(c), G_(c), B_(c))) emit[i] = 1; } }
     const v3 = (p) => [(p[0] - rig.cx) * K, 0, (sp.h - p[1]) * K], J0 = {};
     for (const k in rig.J) J0[k] = v3(rig.J[k]);
-    return { id, rig, poseId: rig.pose || id, spH: sp.h, hs0: sp.hs || 1, dy0: sp.dy || 0, data, W, W0, H, owner, thick, parts: parts.filter((P) => !P.empty), J0, emit, hairRow: (rig.hair || 0) * K };
+    const belt = rig.belt ? { at: v3(rig.belt.at), from: v3(rig.belt.from), depth: rig.belt.depth * K, turn: rig.belt.turn, tines: rig.belt.tines || null } : null;
+    return { id, rig, poseId: rig.pose || id, spH: sp.h, hs0: sp.hs || 1, dy0: sp.dy || 0, data, W, W0, H, owner, thick, parts: parts.filter((P) => !P.empty), J0, belt, emit, hairRow: (rig.hair || 0) * K };
   }
 
   // ---------------------------------------------------------------- 3. pose and draw
@@ -213,14 +271,37 @@ const PAINTFOLK = (() => {
       const fixed = rig.armsFixed, Ru = fixed ? Rt : turn('sh' + k, 'elbow' + k), Rf = fixed ? Rt : turn('elbow' + k, 'hand' + k);
       const sh = add(at(root, Rt, 'root', 'sh' + k), breath), el = add(sh, mv(Ru, sub(J0['elbow' + k], J0['sh' + k]))), hand = add(el, mv(Rf, sub(J0['hand' + k], J0['elbow' + k])));
       set('armU' + k, Ru, sh, J0['sh' + k]); set('armF' + k, Rf, el, J0['elbow' + k]);
-      if (k === 'R' && cur.wp && ref.wp) set('weapon', fromTo(ref.wp.d, cur.wp.d), hand, J0.handR);
+      // (Phase 203) slide: the hand that far down the haft (the halberd moved along its own length, toward its head)
+      if (k === 'R' && cur.wp && ref.wp) { const sl = (cur.wp.slide || 0) * K, wd = cur.wp.d; set('weapon', fromTo(ref.wp.d, wd), sl ? add(hand, [wd[0] * sl, wd[1] * sl, wd[2] * sl]) : hand, J0.handR);
+        // (Phase 223) what stands at the head of a stave (a flame: bone 'flame') goes with it, and is left out when it has sunk
+        // (P.low); and a thing let out to the length of its chain is drawn by whoever swings it, not here (P.gone)
+        if ((P.low || 0) < 0.5) T.flame = Object.assign({}, T.weapon); if ((P.gone || 0) >= 0.5) { delete T.weapon; delete T.flame; } }
+      // (Phase 224) a rig may have more than one hand to an arm (rig.hands: [bone, side, number, upright, short]): the pose's `sign` says
+      // which is shown, and only that one is drawn. `upright`: it keeps the chest's way up, whatever the forearm does (a hand that
+      // signs), set that share of the forearm short of the painted hand, at the wrist
+      if (rig.hands) for (const [b, side, n, upright, short] of rig.hands) if (side === k && Math.round(P.sign || 0) === n) { if (upright) { const f = 1 - (short || 0), v = sub(hand, el); set(b, Rt, add(el, [v[0] * f, v[1] * f, v[2] * f]), J0['hand' + k]); } else set(b, Rf, el, J0['elbow' + k]); }
       const Rth = turn('hip' + k, 'knee' + k), Rs = turn('knee' + k, 'ankle' + k);
       const hip = at(root, Rp, 'root', 'hip' + k), knee = add(hip, mv(Rth, sub(J0['knee' + k], J0['hip' + k])));
       set('thigh' + k, Rth, hip, J0['hip' + k]); set('shin' + k, Rs, knee, J0['knee' + k]);
       const a0 = J0['ankle' + k], heel = add(knee, mv(Rs, sub([a0[0], 0, 0], J0['knee' + k]))), toe = add(knee, mv(Rs, sub([a0[0], 7 * K, 0], J0['knee' + k])));
       low.push(heel[2], toe[2]);
     }
-    const dz = -min(...low);                                    // the lower foot stands on the ground
+    // (Phase 217) a thing hung at the belt (the Proctor's hand-press): on the hips, a little before the robe, until the
+    // pose takes it in the left hand (P.press, 0 the belt, 1 the hand)
+    if (M.belt) {
+      const b = M.belt; if ((P.press || 0) >= 0.5) {
+        // (Phase 218) in the hand it keeps the way the pose points its tines (P.pdx, pdy, pdz), whatever the forearm does
+        const f = T.armFL, D = [P.pdx || 0, P.pdy || 0, P.pdz || 0];
+        if (b.tines && (D[0] || D[1] || D[2])) set('press', fromTo(b.tines, D), add(f.c, mv(f.R, sub(b.from, f.j0))), b.from); else set('press', f.R, f.c, f.j0);
+      }
+      else set('press', mm(Rp, [cos(b.turn), 0, sin(b.turn), 0, 1, 0, -sin(b.turn), 0, cos(b.turn)]), add(root, mv(Rp, [b.at[0] - J0.root[0], b.depth, b.at[2] - J0.root[2]])), b.from);
+    }
+    // (Phase 221) a thing hanging from the left hand (a lantern, a coil of rope): it goes where the hand goes and hangs straight
+    // down, whatever the forearm does; `P.hang` [forward, to his left] swings it (radians)
+    if (rig.hang) { const f = T.armFL, h = P.hang || [0, 0]; set('hang', mm(rx(h[0] || 0), [cos(h[1] || 0), 0, sin(h[1] || 0), 0, 1, 0, -sin(h[1] || 0), 0, cos(h[1] || 0)]), add(f.c, mv(f.R, sub(J0.handL, f.j0))), J0.handL); }
+    // the lower foot stands on the ground; (Phase 214) a pose may sink the whole figure below it (P.sink, painting pixels):
+    // a robed figure going down on its knees, the robe gathering on the ground where the picture is cut at the ground line
+    const dz = -min(...low) - (P.sink || 0) * K;
     for (const k in T) T[k].c = [T[k].c[0], T[k].c[1], T[k].c[2] + dz];
     return T;
   }
@@ -230,12 +311,16 @@ const PAINTFOLK = (() => {
   function shade(c, k) { return (255 << 24 | ((B_(c) * k) | 0) << 16 | ((G_(c) * k) | 0) << 8 | ((R_(c) * k) | 0)) >>> 0; }
   function backColour(M, P, ix, iy) {
     const W = M.W, data = M.data, own = M.owner, mode = P.o.back;
-    if (mode === 'hair' && M.hairRow) { let y = Math.round(P.box[2] + 2 + (iy - P.box[2]) * (M.hairRow - 4) / max(1, P.box[3] - P.box[2])); for (let n = 0; n < 6 && own[y * W + ix] !== P.id && y > P.box[2]; n++) y--; if (own[y * W + ix] === P.id) return shade(data[y * W + ix], 0.84); let x = ix; const mid = (P.box[0] + P.box[1]) >> 1; for (let n = 0; n < 12 && own[y * W + x] !== P.id; n++) x += x < mid ? 1 : -1; return shade(data[y * W + x], 0.84); }
-    if (mode === 'edge' && P.rowL[iy] >= 0) {                   // cloth carried round the back: the strip at each side, folded back and forth across
+    if (mode === 'hair' && M.hairRow) { let y = Math.round(P.box[2] + 2 + (iy - P.box[2]) * (M.hairRow - 4) / max(1, P.box[3] - P.box[2])); for (let n = 0; n < 6 && own[y * W + ix] !== P.id && y > P.box[2]; n++) y--; if (own[y * W + ix] === P.id) return shade(data[y * W + ix], 0.84); let x = ix; const mid = (P.box[0] + P.box[1]) >> 1; for (let n = 0; n < 12 && own[y * W + x] !== P.id; n++) x += x < mid ? 1 : -1; for (let n = 0; n < 60 && !(data[y * W + x] >>> 24); n++) x += x < mid ? 1 : -1; return shade(data[y * W + x], 0.84); }   // (Phase 217) never the bare sheet: it showed as black holes in a pointed hood
+    // (Phase 222) 'from': the back is plain plate, taken from a clean patch of the painting (o.from: [x0, y0, x1, y1]), folded over and over
+    if (mode === 'from') { const f = P.o.from, fold = (v, a, b) => { const n = (b - a) * K, t = ((v % (2 * n)) + 2 * n) % (2 * n); return a * K + (t < n ? t : 2 * n - 1 - t); }, j = fold(iy, f[1], f[3]) * W + fold(ix, f[0], f[2]); if (data[j] >>> 24) return shade(data[j], 0.8); }
+    if ((mode === 'edge' || mode === 'cloth') && P.rowL[iy] >= 0) {                   // cloth carried round the back: the strip at each side, folded back and forth across
       const L = P.rowL[iy], Rr = P.rowR[iy], mid = (L + Rr) / 2, half = (Rr - L) / 2, band = max(3, min(half, 7 * K)), left = ix < mid;
       let t = (left ? ix - L : Rr - ix) % (2 * band); if (t > band) t = 2 * band - t;
       const xx = min(Rr, max(L, Math.round(left ? L + 1 + t : Rr - 1 - t)));
       if (own[iy * W + xx] === P.id) return shade(data[iy * W + xx], 0.8);
+      // (Phase 222) 'cloth': where an arm lay over that strip, the nearest of his own cloth toward the middle, and never what hangs in front of him
+      if (mode === 'cloth') { for (let n = 1; n < half; n++) { const x1 = left ? L + n : Rr - n; if (own[iy * W + x1] === P.id) return shade(data[iy * W + x1], 0.8); } }
     }
     return shade(data[iy * W + ix], 0.78);
   }
@@ -247,7 +332,7 @@ const PAINTFOLK = (() => {
     let bx0 = SW, bx1 = -1, by0 = SHH;
     for (const P of M.parts) {
       const t = T[P.bone]; if (!t) continue;
-      const R = t.R, cap = P.cap, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1], j0z = t.j0[2], c = t.c;
+      const R = t.R, cap = P.cap, pid = P.id, j0x = t.j0[0] + P.off, j0y = t.j0[1] - (P.o.y || 0) * K, j0z = t.j0[2], c = t.c;   // (Phase 221) o.y: a part painted flat with the rest that lies so far before him (or, below nought, behind: the press on Mallow's back)
       // rest-space ray for picture pixel (u, v): origin = base + u * a + v * b, direction D (R transposed times the view)
       const Dx = R[0] * ed[0] + R[3] * ed[1], Dy = R[1] * ed[0] + R[4] * ed[1], Dz = R[2] * ed[0] + R[5] * ed[1];
       const ax = R[0] * erx + R[3] * ery, ay = R[1] * erx + R[4] * ery, az = R[2] * erx + R[5] * ery, bxx = R[6], bxy = R[7], bxz = R[8];
@@ -366,10 +451,20 @@ const PAINTFOLK = (() => {
   // hung on their own arms, and he now keeps that one: the painting from the front, the hand-built sides and back.
   const NEVER = new Set(['orla', 'cat', 'p31_seated', 'p17p_solenne', 'harrow', 'lyra_seated']);     // seated in her chair, an animal, a map marker, a winged figure (her wings would be cut as limbs), Harrow (above)
   const models = new Map(), given = new Map(), rigOf = new Map();
+  // (Phase 214) a rig laid by hand on another figure's painting, under a name of its own: js/moves214.js gives the
+  // Catalogue Proctor's painting a rig with arms and his rod as 'proctor214'. The game's own 'proctor' (the robed
+  // townsfolk-style rig made by eye, for the proctors that stand about as people) keeps its rig; since Phase 217 the
+  // painting under it shows the press at his belt (MOVES214.hangPress).
+  const ALIAS = new Map();
+  // (Phase 217) paintingOf: the painting itself. An alias may keep one of its own (A.own: the Proctor's as first painted,
+  // the press in his hand, from which his rig lifts it), while the game's sprite of that name shows it at his belt.
+  const srcOf = (id) => (ALIAS.has(id) ? ALIAS.get(id).src : id);
+  const paintingOf = (id) => { const A = ALIAS.get(id); if (A && A.own) { const p = A.own(); if (p) return p; } return typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[srcOf(id)]; };
   function rigFor(id, sp) {
     if (rigOf.has(id) && rigOf.get(id).src === sp.data) return rigOf.get(id).rig;
     let rig = null;
-    if (!NEVER.has(id) && sp.data instanceof Uint32Array && sp.data.length === sp.w * sp.h) {
+    if (ALIAS.has(id)) { const A = ALIAS.get(id); rig = sp.data instanceof Uint32Array && sp.w === A.rig.w && sp.h === (A.rig.h || SH) ? A.rig : null; }
+    else if (!NEVER.has(id) && sp.data instanceof Uint32Array && sp.data.length === sp.w * sp.h) {
       if (RIGS[id] && sp.w === RIGS[id].w && sp.h === SH) rig = RIGS[id];
       else {
         const sprites = typeof Engine !== 'undefined' && Engine.sprites ? Engine.sprites : {};
@@ -381,7 +476,7 @@ const PAINTFOLK = (() => {
   }
   function model(id) {
     if (!PF) return null;
-    const sp = given.get(id) || (typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[id]);
+    const sp = given.get(id) || paintingOf(id);
     if (!sp || !(sp.data instanceof Uint32Array)) return null;
     let M = models.get(id); if (M && M.src === sp.data) return M;
     const rig = rigFor(id, sp); if (!rig) return null;
@@ -395,7 +490,7 @@ const PAINTFOLK = (() => {
   // (It used to be done on a wall-clock timer "in a quiet moment"; that made four test suites depend on how busy the
   // machine was. One rig is about ten milliseconds, once for each kind of person in a session.)
   function ready(id) {
-    const sp = typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[id]; if (!sp) return false;
+    const sp = paintingOf(id); if (!sp) return false;
     const M = models.get(id); if (M && M.src === sp.data) return true;
     if (rigOf.has(id) && rigOf.get(id).src === sp.data && !rigOf.get(id).rig) return false;
     try { const N = model(id); return !!(N && N.src === sp.data); } catch (e) { return false; }
@@ -409,16 +504,51 @@ const PAINTFOLK = (() => {
       n++; try { model(id); } catch (err) { /* stays a still painting */ } }
     return n;
   }
+  // (the optimisation of 12 Dec 2026) Arriving at the Lantern Yard rigged every look within the fog in one frame (dress182's
+  // forty-five: 1.9 s of a 3.5 s frame on the slowed machine), though a figure out of view, or far and over the frame's
+  // allowance, is drawn as its still painting all the same. riggable(id) answers what ready(id) answers (a rig can be laid
+  // on this painting) without building the model, for a painting never yet rigged; the model is then built by frame() the
+  // first time a picture of it is painted, which is when the old code first used it. So the same people move, in the same
+  // frames, with the same pictures. A painting already rigged once (rebuilt when its painting changes) or given by hand
+  // goes to ready() as before. The people of a place are queued on arrival, and one model a frame is built ahead of need
+  // (by frames counted, not the clock), so the work is spread rather than moved to the moment you turn round.
+  // PAINTFOLK.lazy = false puts back the old way (test/opt12dec compares the two picture by picture).
+  const failed = new Set();
+  function riggable(id) {
+    if (!API.lazy || models.has(id) || given.has(id) || failed.has(id)) return ready(id);
+    const sp = paintingOf(id); if (!sp) return false;
+    if (!PF || !(sp.data instanceof Uint32Array)) return false;
+    return !!rigFor(id, sp);
+  }
+  const queue = [];
+  function enqueue(ents) {
+    queue.length = 0; const seenIds = new Set();
+    for (const e of ents || []) { const id = e && e.sprite; if (!id || seenIds.has(id) || e.deathArt || !(e.kind === 'npc' || (e.kind === 'enemy' && id === 'legionnaire') || e.paintfolk)) continue; seenIds.add(id); queue.push(id); }
+    // (Phase 214) a rig under a name of its own (the Proctor's) is built ahead too, after the people, when a foe with its
+    // painting stands here and its owner wants it (its `when`)
+    for (const [aid, A] of ALIAS) { if (models.has(aid) || (A.when && !A.when())) continue; if ((ents || []).some((e) => e && e.kind === 'enemy' && e.sprite === A.src && !e.dead)) queue.push(aid); }
+    return queue.length;
+  }
+  function ahead() {                                            // one model built ahead of need
+    while (queue.length) {
+      const id = queue.shift(), sp = paintingOf(id); if (!sp) continue;
+      const M = models.get(id); if (M && M.src === sp.data) continue;
+      try { model(id); } catch (err) { failed.add(id); }
+      return true;
+    }
+    return false;
+  }
   const cache = new Map(), CAP = (typeof navigator !== 'undefined' && navigator.deviceMemory && navigator.deviceMemory <= 4) ? 220 : 420, COUNT = PF ? PF.COUNT : {};
   function frame(id, anim, f, octant) {
     const n = COUNT[anim] || COUNT.idle, k = ((f % n) + n) % n, o = ((octant % 8) + 8) % 8, key = id + '|' + anim + '|' + k + '|' + o;
     let s = cache.get(key);
     if (s) { cache.delete(key); cache.set(key, s); return s; }
-    s = render(id, anim, k / n, o * PI / 4); if (!s) return null;
+    try { s = render(id, anim, k / n, o * PI / 4); } catch (err) { failed.add(id); throw err; } if (!s) return null;   // (12 Dec 2026: a model that will not build is asked of ready() from then on, as before)
     cache.set(key, s); if (cache.size > CAP) cache.delete(cache.keys().next().value);
     return s;
   }
-  return { K, COUNT, enlarge, ids: () => Object.keys(RIGS), has: (id) => !!model(id), ready, warm, rigFor, autorig, source: (id, sp) => { given.set(id, sp); models.delete(id); rigOf.delete(id); }, render, frame, cache, model, canAttack: (id) => PF.canAttack(id), stats: () => ({ models: models.size, frames: cache.size, waiting: 0}) };
+  const API = { K, COUNT, modelOf: (id) => model(id), enlarge, ids: () => Object.keys(RIGS), has: (id) => !!model(id), ready, riggable, warm, enqueue, ahead, queue, lazy: true, rigFor, autorig, source: (id, sp) => { given.set(id, sp); models.delete(id); rigOf.delete(id); }, alias: (id, src, rig, when, own) => { ALIAS.set(id, { src, rig, when, own }); models.delete(id); rigOf.delete(id); refs.delete(id); }, forget: (id) => { models.delete(id); refs.delete(id); for (const k of Array.from(cache.keys())) if (k.startsWith(id + '|')) cache.delete(k); }, render, frame, cache, model, canAttack: (id) => PF.canAttack(id), stats: () => ({ models: models.size, frames: cache.size, waiting: 0}) };
+  return API;
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PAINTFOLK;
 if (typeof window !== 'undefined') window.PAINTFOLK = PAINTFOLK;
@@ -450,9 +580,9 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
     // keeps on the figure) happens exactly as it did before this module, whether or not a painting is ready to move
     const old = _dir.apply(this, arguments);
     try {
-      if (GFX.paintfolk !== false && e && !e.deathArt && (e.kind === 'npc' || (e.kind === 'enemy' && e.sprite === 'legionnaire') || e.paintfolk) && e.sprite && PAINTFOLK.ready(e.sprite)) {
+      if (GFX.paintfolk !== false && e && !e.deathArt && (e.kind === 'npc' || (e.kind === 'enemy' && e.sprite === 'legionnaire') || e.paintfolk) && e.sprite && PAINTFOLK.riggable(e.sprite)) {   // (12 Dec 2026: riggable, not ready: the model is built when first painted)
         const cam = Engine.cam, q = PIXELFOLK.choose(e, cam), T = typeof ANIM !== 'undefined' ? ANIM.T : 0;
-        if (T !== tick) { tick = T; made = 0; frameNo++; }
+        if (T !== tick) { tick = T; made = 0; frameNo++; if (PAINTFOLK.lazy) PAINTFOLK.ahead(); }
         // (29 Nov 2026) far off (beyond seven cells, a figure some twenty pixels tall) a standing person keeps to one
         // picture and a walker or talker steps through every other one: a street's crowd, every person on their own
         // beat and seen from their own side, otherwise needs more pictures than the store holds
@@ -483,23 +613,8 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
     return old;
   };
   // the people of a place are rigged as you arrive in it; anyone who turns up later is rigged when first drawn
-  if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { const r = _lm.apply(this, arguments); try { if (GFX.paintfolk !== false && typeof G !== 'undefined' && G.ents) PAINTFOLK.warm(G.ents); } catch (err) { /* stays still */ } return r; }; }
-  if (typeof renderAccessibilityMenu === 'function' && typeof document !== 'undefined') {
-    const _acc = renderAccessibilityMenu;
-    renderAccessibilityMenu = function () {
-      const r = _acc.apply(this, arguments);
-      try {
-        const grid = document.querySelector('#modal-panel .ctl-grid');
-        if (grid && !document.getElementById('gfx-paintfolk')) {
-          const label = document.createElement('span'); label.className = 'gfx-label'; label.appendChild(document.createTextNode('Moving paintings '));
-          const sm = document.createElement('small'); sm.className = 'muted'; sm.textContent = 'everyone keeps their painting, sharpened, and walks, talks and strikes with real limbs'; label.appendChild(sm);
-          const b = document.createElement('button'); b.className = 'dfbtn small'; b.id = 'gfx-paintfolk'; b.type = 'button'; b.setAttribute('aria-label', 'Moving paintings');
-          const sync = () => { b.textContent = GFX.paintfolk !== false ? 'On' : 'Off'; b.setAttribute('aria-pressed', GFX.paintfolk !== false ? 'true' : 'false'); };
-          b.onclick = () => { GFX.paintfolk = GFX.paintfolk === false; if (typeof GFX.changed === 'function') GFX.changed(); sync(); };
-          sync(); grid.appendChild(label); grid.appendChild(b);
-        }
-      } catch (e) { /* the menu still opens without the row */ }
-      return r;
-    };
-  }
+  // (12 Dec 2026: queued on arrival, one a frame built ahead, each at the latest when first painted; see riggable)
+  if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { const r = _lm.apply(this, arguments); try { if (GFX.paintfolk !== false && typeof G !== 'undefined' && G.ents) { if (PAINTFOLK.lazy) PAINTFOLK.enqueue(G.ents); else PAINTFOLK.warm(G.ents); } } catch (err) { /* stays still */ } return r; }; }
+  // (Phase 218; the owner, 24 Dec 2026: "yes just remove the option for moving paintings") there is no Options row: the
+  // people always move. GFX.paintfolk stays for the tests that look at the still art underneath; nothing in the game leaves it off.
 })();

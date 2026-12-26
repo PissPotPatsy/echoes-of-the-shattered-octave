@@ -76,3 +76,21 @@ From the front Old Harrow is his painting. From behind he was drawn by the "movi
 ## Checks run
 
 `phone131` (all its checks, on the Moto G's size, a tablet and a computer), and the suites that touch the touch controls, the bar, the compass, the moving paintings and the panels (results in the pull request).
+
+
+## Added 5 Dec 2026: the Lantern and the Pony in the tray
+
+The owner: "yes add the buttons to the phones tray". A check of every keyboard key against the touch controls found two things a phone could not do:
+- light the lantern (the U key);
+- get up on the pony or down off her (the X key). Tapping her gets you up, but nothing got you down.
+
+The "+" tray now holds Run, Throw, Weapon, Songs, **Lantern** and **Pony**, each closing the tray after use (`screenshots/p131-tray-lantern-pony.jpg`). The test is `test/phone131.test.js`. Every other key either has a button already or belongs to a panel or minigame with its own on-screen buttons.
+
+## Changed 5 Dec 2026: "+" at the bottom, the arc brought down
+
+The owner: "put the + button at the bottom and bring the buttons on the right down close to the bottom but in the same format".
+- **The right-hand arc:** Strike, Block, Use and Sing keep their arc but stand 116 pixels lower (on a phone 412 tall); Strike is a thumb's width (30 px) off the bottom edge. The buttons that come and go round the arc moved down with it.
+- **"+":** it now sits at the bottom, just right of the stick's home, and its tray opens along the bottom: Run, Throw, Weapon, Songs, Lantern, Pony.
+- **The Menu** stays at the top left.
+
+Picture: `screenshots/p131-low.jpg`.

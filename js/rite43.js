@@ -536,7 +536,9 @@ const RITE43 = (function () {
     if (e.hidden || !e._name) return true;
     if (e._said) { say(fmt(TX.unhookName, e._name), '', 4000); return true; }
     if (R.unhook && R.unhook.e === e) return true;
-    R.unhook = { e, t: UNHOOK_SECS }; say(TX.unhookStart, '', 3000); return true;
+    R.unhook = { e, t: UNHOOK_SECS * (typeof CALLINGS127B === 'object' ? CALLINGS127B.pumpMul() : 1) };
+    try { if (typeof CALLINGS127B === 'object' && CALLINGS127B.pumpStarted) CALLINGS127B.pumpStarted(); } catch (e2) { /* the arm's line */ }
+    say(TX.unhookStart, '', 3000); return true;
   }
   function pour() {
     const f = F(); if (stage() !== 6) return;
@@ -582,6 +584,8 @@ const RITE43 = (function () {
     const s = typeof SONGS !== 'undefined' ? SONGS[id] : null;
     if (id === 'murmur') { if (dist(px(), py(), ly.x, ly.y) < 7 && !f.r43_you_hum) { f.r43_you_hum = true; say(TX.youHum, '', 6000); } return; }
     if (s && s.noise >= 1.5) {
+      // Phase 141: a Penitent answers the first stave instead (the design's §3.3, P7; once a game)
+      try { if (typeof CALLINGS127B === 'object' && CALLINGS127B.answerStave()) return; } catch (e) { /* the scene stands */ }
       f.r43_strikes = (f.r43_strikes | 0) + 1; say(TX.staveTurns, 'bad', 5000);
       if (f.r43_strikes >= 2 && !f.r43_marched) { f.r43_marched = true; say(TX.marched, 'bad', 7000); }
     }

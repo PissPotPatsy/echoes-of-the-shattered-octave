@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>sound lab</title>
+<script src="../../../js/audio.js"></script>
+<script>
+// Records exactly what Audio_ sends out: a tap after the master gain and the hush (a Quiet's duck).
+window.LAB = {
+  async record(fn, secs) {
+    Audio_.init(); Audio_.resume(); const ctx = Audio_.ctx; await ctx.resume();
+    const sp = ctx.createScriptProcessor(4096, 1, 1), chunks = []; let on = true;
+    sp.onaudioprocess = (e) => { if (on) chunks.push(new Float32Array(e.inputBuffer.getChannelData(0))); };
+    (Audio_.hushNode || Audio_.master).connect(sp); sp.connect(ctx.destination);
+    await new Promise((r) => setTimeout(r, 120));
+    fn();
+    await new Promise((r) => setTimeout(r, secs * 1000));
+    on = false; try { (Audio_.hushNode || Audio_.master).disconnect(sp); sp.disconnect(); } catch (e) {}
+    const n = chunks.reduce((a, c) => a + c.length, 0), out = new Float32Array(n); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
+    let s = ''; const b = new Uint8Array(out.buffer); for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192));
+    return { rate: ctx.sampleRate, b64: btoa(s) };
+  },
+};
+</script>

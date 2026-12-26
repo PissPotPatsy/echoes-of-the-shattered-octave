@@ -129,6 +129,16 @@ const TREES83 = (function () {
     for (const m of ms) if (m._t83) for (const t of m._t83.list) { const k = t.e.sprite + '|' + JSON.stringify(t.key); if (!want.has(k)) want.set(k, t); }
     for (const k of Array.from(want.keys()).sort()) { const t = want.get(k); for (const n of [t.e.sprite].concat(RECOLOURS[t.e.sprite] || [])) if (Engine.sprites[n]) variant(Engine.sprites[n], t.key); }
   }
+  // One place's trees, grown (once) and set to the switch, and their shapes drawn: what entering a place needs.
+  // (Phase 136, 4 Dec 2026: the trees were grown for every place while the world was built, about a tenth of the
+  // build on a slow machine; now each place's are grown the first time it is entered, just before it is shown. A
+  // tree's size depends only on the walls round it, so the sizes are those the build gave, except where a later part
+  // of the build put a wall up beside a tree after it had grown: there the tree now keeps clear of it, as it should.)
+  function ensure(m) {
+    if (!m || !m.outdoor || !m.entities) return;
+    const fresh = !m._t83; prepare(m); apply(m, on());
+    if (fresh && on()) try { drawAll([m]); } catch (e) { warnOnce('draw', e); }
+  }
   function sync(maps) {
     const want = on(), seen = new Set(), list = [];
     const each = (ms) => { if (!ms) return; for (const id in ms) { const m = ms[id]; if (!m || seen.has(m)) continue; seen.add(m); prepare(m); apply(m, want); list.push(m); } };
@@ -138,13 +148,15 @@ const TREES83 = (function () {
 
   // ---------------------------------------------------------------- hooks
   function wire() {
-    if (typeof buildAllMaps === 'function') {
-      const _b = buildAllMaps;
-      buildAllMaps = function () { const maps = _b.apply(this, arguments); try { sync(maps); } catch (e) { warnOnce('build', e); } return maps; };
-    }
+    // (no work while the world is built: see ensure)
     if (typeof loadMap === 'function') {
       const _l = loadMap;
-      loadMap = function () { const r = _l.apply(this, arguments); try { sync(); } catch (e) { warnOnce('load', e); } return r; };
+      loadMap = function (id) {
+        try { if (typeof G !== 'undefined' && G && G.maps && G.maps[id]) ensure(G.maps[id]); } catch (e) { warnOnce('load', e); }   // before it is shown
+        const r = _l.apply(this, arguments);
+        try { if (typeof G !== 'undefined' && G && G.map) ensure(G.map); } catch (e) { warnOnce('load', e); }                     // a place sent elsewhere, or rebuilt
+        return r;
+      };
     }
     if (typeof animDirectionalSprite === 'function') {
       const _a = animDirectionalSprite;
@@ -157,7 +169,7 @@ const TREES83 = (function () {
   }
   wire();
 
-  return { SPECIES, stats, variant, prepare, apply, sync, roomFor, on, h2 };
+  return { SPECIES, stats, variant, prepare, apply, sync, ensure, roomFor, on, h2 };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = TREES83;
 if (typeof window !== 'undefined') window.TREES83 = TREES83;

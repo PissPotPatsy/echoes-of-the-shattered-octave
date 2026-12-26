@@ -253,7 +253,7 @@ const TRACE = () => {
       await guest.evaluate(() => {
         window.__seen = { strike: 0, a2: 0, wind: 0, a1: 0, hurt: 0, deaths: 0 };
         const _af = animFrame;
-        animFrame = function () { const r = _af.apply(this, arguments); for (const e of G.ents) { if (e.kind === 'enemy' && !e.dead) { if (e._p19pb & 16) __seen.strike++; if (e._p19pb & 32) __seen.wind++; if (e._p19pb & 64) __seen.hurt++; if (e.animSprite === e.sprite + '_a2') __seen.a2++; if (e.animSprite === e.sprite + '_a1') __seen.a1++; } if (e._fx19 && e.deathArt && !e._counted) { e._counted = true; __seen.deaths++; } } return r; };
+        animFrame = function () { const r = _af.apply(this, arguments); for (const e of G.ents) { if (e.kind === 'enemy' && !e.dead) { if (e._p19pb & 16) __seen.strike++; if (e._p19pb & 32) __seen.wind++; if (e._p19pb & 64) __seen.hurt++; const mv = typeof QUIET224 !== 'undefined' && QUIET224 && (QUIET224.show(e) || {}).mv, fig = !!e._m203 || (typeof MOVES221 !== 'undefined' && MOVES221 && Object.values(MOVES221.FIGS).some((F) => F.sheet.sprite === e.sprite)); if (e.animSprite === e.sprite + '_a2' || (fig && (mv === 'reap' || mv === 'cut'))) __seen.a2++; if (e.animSprite === e.sprite + '_a1' || (fig && (mv === 'crouch' || mv === 'cut'))) __seen.a1++; /* (Phase 224: a Tongueless is a moving figure now, and has no such frames: what he is seen to do is asked of js/quiet224.js) */ } if (e._fx19 && e.deathArt && !e._counted) { e._counted = true; __seen.deaths++; } } return r; };
       });
       const n = await host.evaluate(() => {
         // seeded: the same three Tongueless, in the same places, on the host's own (seeded) stream
@@ -266,19 +266,21 @@ const TRACE = () => {
       await until(guest, (n) => G.ents.filter((e) => e.kind === 'enemy' && !e.dead && !e.hidden).length === n, n);
       const xp0 = await host.evaluate(() => PARTNER19.earned.xp);
       // the guest presses its attack (the touch button) and the host swings, each at the nearest one
-      const face = () => { const c = Engine.cam; let best = null, bd = 1e9; for (const e of G.ents) if (e.kind === 'enemy' && !e.dead && !e.hidden) { const d = Math.hypot(e.x - c.x, e.y - c.y); if (d < bd) { bd = d; best = e; } } if (best) Engine.cam.dir = Math.atan2(best.y - c.y, best.x - c.x); return best ? bd : -1; };
+      // (Phase 224: a Tongueless runs round behind whoever is not looking at him, so each of the two goes to one and stays with him until he is down, as a player does)
+      const face = () => { const c = Engine.cam; let best = null, bd = 1e9; const was = window.__mine; if (was && !was.dead && !was.hidden && G.ents.includes(was)) { best = was; bd = Math.hypot(was.x - c.x, was.y - c.y); } else for (const e of G.ents) if (e.kind === 'enemy' && e.type === 'tongueless' && !e.dead && !e.hidden) { const d = Math.hypot(e.x - c.x, e.y - c.y); if (d < bd) { bd = d; best = e; } } if (best) Engine.cam.dir = Math.atan2(best.y - c.y, best.x - c.x); window.__mine = best; return best ? bd : -1; };
       let rounds = 0;
       for (; rounds < 140; rounds++) {
         const left = await host.evaluate(() => __group.filter((e) => !e.dead).length);
         if (!left) break;
         const dg = await guest.evaluate(`(${face})()`);
+        await guest.evaluate((w) => { G.keys = w ? { w: true } : {}; }, dg > 1.4);
         if (dg > 0) await guest.evaluate(() => attack(['slash right', 'slash left', 'chop down'][(Date.now() >> 9) % 3]));
         const dh = await host.evaluate(`(${face})()`);
         if (dh > 0 && dh < 1.6) await host.evaluate(() => attack('slash right'));
         else if (dh > 0) await host.evaluate(() => { const c = Engine.cam; c.x += Math.cos(c.dir) * 0.3; c.y += Math.sin(c.dir) * 0.3; });
         await host.waitForTimeout(350);
       }
-      await host.evaluate(() => __unseed());
+      await guest.evaluate(() => { G.keys = {}; }); await host.evaluate(() => __unseed());
       const res = await host.evaluate(() => ({ alive: G.ents.filter((e) => e.kind === 'enemy' && !e.dead && !e.hidden).length, dead: __group.filter((e) => e.dead).length, earned: PARTNER19.earned, xp: PARTNER19.snapshot().xpEarned, hostHits: PARTNER19.stats.hostHits, partnerHits: PARTNER19.stats.partnerHits }));
       await guest.waitForTimeout(800);
       let seen = null;
@@ -294,6 +296,34 @@ const TRACE = () => {
       ok(seen.strike > 0 && seen.a2 > 0 && seen.hurt > 0, 'the guest sees them strike (the strike frame) and flinch when hurt (' + JSON.stringify(seen) + ')');
       ok(seen.wind > 0 && seen.a1 > 0, 'and wind up before the blow (the wind-up frame)');
       ok(seen.deaths >= 3, 'and their deaths play out on the guest\'s screen as on the host\'s (' + seen.deaths + ')');
+    }
+
+    // ================================================================ 3b. (Phase 205) a Legionnaire seizes the guest
+    {
+      await host.evaluate(() => {
+        for (const e of G.ents) if (e.kind === 'enemy') { e.dead = true; e.hidden = true; e.solid = false; }
+        SEIZE205.setOn(true); SEIZE205.reset(); PARTNER19.S.pp.hp = PARTNER19.S.pp.hpMax; window.__hold0 = SEIZE205.B.HOLD; SEIZE205.B.HOLD = 30;   // (long enough for the pages' round trips)
+        Engine.cam.x = 4.5; Engine.cam.y = 18.5; SYNC19.placeGuest(14.0, 14.5, -Math.PI / 2);
+        const e = hydrate({ kind: 'enemy', type: 'legionnaire', x: 14.0, y: 13.4 }); e.state = 'chase'; e.alertT = 99; e.p19t = 'guest'; e.p19r = 99; G.ents.push(e); window.__leg = e;
+      });
+      try {
+      await until(host, () => !!(SEIZE205.G2.by && SEIZE205.G2.by === window.__leg));
+      await until(guest, () => SEIZE205.S.remote === true && G.ents.some((e) => e.kind === 'enemy' && e._p205hold && !e.dead));
+      // the guest notes any frame its Legionnaire is shown reeling (the stagger lasts 0.6 s)
+      await guest.evaluate(() => { window.__s205stun = false; const _af = animFrame; animFrame = function () { const r = _af.apply(this, arguments); for (const e of G.ents) if (e.kind === 'enemy' && e.type === 'legionnaire' && e.stun > 0) window.__s205stun = true; return r; }; });
+      const before = await guest.evaluate(() => ({ x: Engine.cam.x, y: Engine.cam.y }));
+      await guest.evaluate(() => { G.keys = { w: true }; }); await guest.waitForTimeout(500); await guest.evaluate(() => { G.keys = {}; });
+      const after = await guest.evaluate(() => ({ x: Engine.cam.x, y: Engine.cam.y }));
+      await host.evaluate(() => { SEIZE205.G2.hold = 30; window.__st0 = SEIZE205.B.STRUGGLE; SEIZE205.B.STRUGGLE = 8; window.__frees0 = SEIZE205.S.st.frees; window.__alarms0 = SEIZE205.S.st.alarms; });   // (the pages' round trips are slow: each struggle counts for more here)   // a few struggles break it, with six seconds to spare (Phase 223: at 2.2 and 0.8 the hold ran out by the clock as often as not)
+      let n = 0; for (; n < 30; n++) { if (!(await host.evaluate(() => !!SEIZE205.G2.by))) break; await guest.evaluate(() => attack('slash right')); await guest.waitForTimeout(80); }
+      const h = await host.evaluate(() => ({ free: !SEIZE205.G2.by, stun: window.__leg.stun, frees: SEIZE205.S.st.frees - window.__frees0, alarms: SEIZE205.S.st.alarms - window.__alarms0, struggles: SEIZE205.S.st.guestStruggles, guestHp: PARTNER19.S.pp.hp === PARTNER19.S.pp.hpMax }));
+      await until(guest, () => SEIZE205.S.remote === false);
+      const gs = await guest.evaluate(() => { const e = G.ents.find((o) => o.kind === 'enemy' && o.type === 'legionnaire' && !o.dead && !o.hidden); return { stagger: !!(e && (e.stun > 0 || window.__s205stun)), hold: !!(e && e._p205hold) }; });
+      console.log('  seize:', JSON.stringify({ n, h, gs, moved: Math.hypot(after.x - before.x, after.y - before.y) }));
+      ok(Math.hypot(after.x - before.x, after.y - before.y) < 0.05 && h.guestHp, 'a Legionnaire takes the guest by the arms: no harm, and the guest cannot step');
+      ok(h.free && h.frees === 1 && h.struggles >= 3 && !gs.hold, 'the guest\'s swings are struggles sent to the host, and break the hold (' + h.struggles + ')');
+      ok(gs.stagger, 'the guest sees the Legionnaire reel (its stagger is sent)');
+      } finally { await host.evaluate(() => { const e = window.__leg; if (e) { e.dead = true; e.hidden = true; e.solid = false; } SEIZE205.B.HOLD = window.__hold0; if (window.__st0) SEIZE205.B.STRUGGLE = window.__st0; }); }
     }
 
     // ================================================================ 4. the guest goes down; the host lifts them

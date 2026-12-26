@@ -69,9 +69,445 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
+## New: the Quiet Faith
+
+The Tongueless of the Deep Woods will not fight you to your face. Look at one and he stops dead. Look away and he runs, low, without a sound, round to your back. The one in front of you signs past you with one hand, and the one behind you goes for your legs. You will not hear him: watch the ground for his shadow. Turn round, or strike the one who signs, or put your back to a tree. And the Deacon of the Unrung Bell never strikes anyone. He lifts his bell and every sound stops, your Songs too, and he walks up to you and holds it out over your head, slowly, as if it were a kindness. Step away. If it comes down, swing, and it goes. You can still end it without blood, if Mags has taught you the signs.
+
+The Aegis Sentinel no longer holds the red cloak while it fights. It picks it up when it follows you, and carries it in its left hand until it gives it to Sable, as in the book.
+
+<img src="screenshots/p224-the-quiet-faith.gif" alt="The Quiet Faith in the Deep Woods: a Tongueless signing with one hand while another comes round behind, his shadow on the ground past the player's feet, and the Deacon lifting his bell and lowering it over the player's head" width="100%">
+
+## Also new: the Church's men, and fire on the ground
+
+A Flambeau of the Chain never flinches and never stops, and if you run, he runs. He lets out chain and the censer goes round him: get inside the swing, where the chain is too long to touch you, and out again when he winds it round his fist. The Lamplighter draws a ring of fire round you with the lit end of his stave. Cross the line before he closes it. And Brother-Captain Aurel Sant fights as if it were a service: the stave high, the stave low, both hands open, and then he bows. His fire is his life. As you wear him down it sinks, and the shade that keeps the white off you both shrinks with it.
+
+The Nineteen, down in the Winch-Deep, have a painting of their own at last.
+
+<img src="screenshots/p223-the-church.gif" alt="Four scenes: a Flambeau swinging his censer round on its chain on the Pilgrim Chain, the Lamplighter drawing a ring of fire round the player on the hanging square, Aurel Sant with both hands open and a ring of light falling round him, and the Nineteen in blue-white light" width="100%">
+
+## The machines, and five new paintings
+
+The Steam Golem never hurries. It turns slowly, and its one huge swing throws you across the room; stand close before it and it picks you up. Walk round it: two good blows at the knee, where the steam-line crosses the joint, and it sits down in a cloud of steam for good. The Aegis Sentinel stands up in three motions, steps, and the arm is already across. When the plates of its chest lift, get behind it, or the chord puts you on the floor. Keep off the risers. And Hymn 9 still brings it to its knee.
+
+The Golem, Bosun Teller, the Flambeau of the Chain, the Lamplighter and Aurel Sant have new paintings, and move in them.
+
+<img src="screenshots/p222-the-machines.gif" alt="Four fights: a Steam Golem's swing throwing the player, the Golem sitting down in steam after two blows at its knee, the Aegis Sentinel opening its chest and putting the player on the floor, and the Hushwarden's bell coming down" width="100%">
+
+## The Office's men, each with his own fight
+
+No two of them fight alike any more. The Cutter-Man whirls his hook, throws it, and hauls you in hand over hand: cut the line, or put a post between you. Bosun Teller fights to a count, and the fourth is the one that hurts. The Outrider keeps his distance, kneels to aim, and then needs three seconds to load. The Hushwarden brings his felted bell down: it hurts whoever stands under it, and nobody can sing inside the grey ring it leaves. Captain Brennick turns every blow and answers it, until he loses patience. And Pressman Mallow writes you up: a line through your compass, then a Song, then your own name. Every one of them can be read, and beaten. Both players see it all in co-op.
+
+<img src="screenshots/p221-the-office-men.gif" alt="Six of the Office's men, each fighting his own way: a Cutter-Man hauling on his rope, Bosun Teller rapping with his cudgel, an Outrider aiming his crossbow, a Hushwarden bringing down his bell in a grey ring, Captain Brennick turning a sword aside, and Pressman Mallow writing in his round-book" width="100%">
+
+## Also new: eight seconds
+
+The Catalogue Proctor now fights as he does in the books. His rod breaks you, and his press finishes it. Once one of his blows lands, he draws the brass hand-press, and his next blow goes for the back of your neck. If he gets it there you cannot walk, swing or sing. The note sounds, and your name stands on the screen and goes letter by letter. You have eight seconds to tear loose: strike, or pull away, again and again. The longer you wait, the less you mind. A partner or a companion can save you by hitting him. After eight seconds you are nobody. When he falls he falls in silence: he gave up his name to the Office when he took the coat.
+
+<img src="screenshots/p219-the-press.gif" alt="A Catalogue Proctor lands a blow, draws his press, and holds it to the back of the player's neck while the player's name loses its letters; then the player tears loose" width="100%">
+
+## Also new: the Proctor's press stays on his belt
+
+The Catalogue Proctor carries his brass hand-press on his belt until one of his blows lands. On a glass arm he strikes it on his rod first, and the arm locks. He makes no sound when he is hurt. In co-op both players see the same blow: the press, the hit, or the miss that carries him past. The full moves of the Proctor and the Carillon Legionnaire can no longer be switched off, and neither can the townsfolk's movement: the "Moving paintings" option is gone.
+
+## Also new: the Proctor's full moves
+
+The Catalogue Proctor now fights in a full set of moves of his own, drawn from his own painting the way the Carillon Legionnaire is. He stands utterly still, and walks without a sound. His felted rod is in one hand, and it comes down across your shoulders or sweeps at your head, in turn. A sweep that takes nothing carries him a stride past you. If his blow lands on a glass arm, he takes his brass press from his belt, strikes it on the rod and holds it up, ringing. Hurt hard, he goes down on one knee and gets up again. In the Sunken Court, have Sable read one Proctor his name and he stops dead for a second and a half. When he dies he drops where he stands, and his body stays for you to search.
+
+<img src="screenshots/p218-proctor-moves.jpg" alt="Contact sheet of the Catalogue Proctor's moves from the front, the side and the back" width="100%">
+
+<img src="screenshots/p218-proctor-press.gif" alt="A Catalogue Proctor in the 3D view: a blow lands on a glass arm, he draws the press from his belt, strikes it on his rod, holds it up and hangs it back" width="100%">
+
+## Also new: one way to fight
+
+The old way of fighting is gone. There used to be a switch in Options, "Combat: New / As before"; now every ordinary swing of yours, and every foe's close-range blow, winds up and lands when the picture shows it, with weight behind it, for everyone. (Two blades, the shield bash and Songs keep their own timing.) If you had chosen "As before", the game now uses the new fight.
+
+## Also new: the Legionnaire grabs first, and fights if you resist
+
+A Carillon Legionnaire that has not been attacked still tries first to take you by the arms, as in the books. Wrench free of its gauntlets, or turn its grab aside with a well-timed parry, and it has been resisted: from then on it fights you with its halberd. Let the hold run out and its bell sounds the alarm, and it will try to take you again.
+
+## Also new: co-op shares the storm
+
+Playing together, the guest now sees and hears the host's storm, flash for flash: the same bolt in the same part of the sky at nearly the same moment, and its thunder rolling in at the speed of sound from it, panned the way the guest is facing. Before, each side's sky made its own lightning, so the two of you saw different flashes. The guest's own weather still draws the cloud and the rain; only the flashes now come from the host.
+
+<img src="screenshots/p213-coop-storm.jpg" alt="Host and guest side by side in a night storm over the clearing, the same ground strike in both views" width="100%">
+
+## Also new: lightning and thunder as real as can be
+
+Most lightning now stays in the cloud, as in a real storm: the cloud lights up from inside in a ripple of flashes, sometimes with a faint fork crawling along its base, and a long low roll follows from high up. When a bolt does come to ground, a faint leader feels its way down first, branching, then the stroke lights the whole channel at once, and the flickers that follow run down the main bolt only. A close strike leaves a faint line in your eye for a moment. The closer the thunder, the louder it is, and every boom now has bass under it: a deep rumble and, close by, a thump you hear, and on headphones or good speakers feel. On a phone's small speaker it comes through as the harmonics of that bass. When a strike falls near, the ground shakes a little underfoot and the birds go quiet. Reduce motion turns off the shake and the afterimage, and No flashes the afterimage.
+
+<img src="screenshots/p212-storm.gif" alt="A ground strike over the clearing at night: the faint branching leader, the stroke lighting the sky, the later strokes down the main channel alone" width="100%">
+
+<img src="screenshots/p212-storm.jpg" alt="Six moments: the leader, the first stroke with its branches, a later stroke down the main channel, a close strike, its afterimage, and a flash crawling along the cloud base" width="100%">
+
+## Also new: the forge, and a rope for the grapnel
+
+The forge now sounds like one, at Jabez's anvil in Oakhaven and at the tempering brazier on your own hearth (once you own the house on Cooper's Row). Opening the forge pumps the bellows into the coals. A repair is three to five blows of the hammer on the anvil, then the hiss of the blade going into the water. The whetstone rasps along the blade, and a brew bubbles in the pot and is poured off. The grapnel's line now creaks like a rope under load, not a metal twang. In the Reach, where everything rings, falling timber's bell-tone is louder, and only one bird call in four now sings in tune. These are recordings from BigSoundBank and OpenGameArt, all CC0, listed in [ASSETS.md](ASSETS.md) and saved on the device with the install.
+
+<img src="screenshots/p211-forge.jpg" alt="Waveforms of the 23 new takes: the rope, the hammer on the anvil, the quench, the bellows, the whetstone, the pot bubbling and poured" width="100%">
+
+## Also new: proper thunder and lightning
+
+A storm's lightning is now a bolt you can see: a jagged, forking channel from the cloud to the ground, drawn in the sky behind the trees and ridges in both views, flickering as it strikes again down the same path. Each bolt falls at its own distance and bearing, and that distance decides everything else. A strike close by lights the world, a far one only the cloud. The thunder comes after it at the speed of sound, about three seconds a kilometre, from the direction it fell: a crack and boom close by, a roll a kilometre or two off, a low rumble far away. About one strike in seven is close, and you hear the air tear. With No flashes on, the bolt is drawn faint and steady and nothing flashes. The Original look keeps the old flash with no bolt, and Weather sound Off keeps the old thunder. The thunder is 7 CC0 recordings (listed in [ASSETS.md](ASSETS.md)), saved on the device with the install.
+
+<img src="screenshots/p210-lightning.gif" alt="A bolt forking down over the clearing at night: the sky flashes with each return stroke, then the channel fades" width="100%">
+
+<img src="screenshots/p210-lightning.jpg" alt="A forked bolt 1.4 km off and a close strike over the clearing, in the 3D view (above) and the classic view (below)" width="100%">
+
+## Also new: the harbour and the rigging, recorded
+
+The gulls of Port Cantabile and Driftwood Cay are now recordings of gulls calling, heard from the gulls on the bollards or from the air over the water, and the water laps against the Mole, the jetties and the Cay's edge from wherever it is nearest to you. When Oona Salt rings the Mole-bell, they hold still with the rest of the harbour.
+
+The chandeliers and scaffolding you can bring down in the Reach, and the grapnel's line, now sound of what they are, from where they fall: a chain parting and an iron chandelier crashing, scaffolding timber groaning and then falling, the line drawn taut, a landing, a foe shoved off the bank and into the water, a chain creaking and old timber ticking. In the Reach, where everything rings, falling timber carries a faint bell-tone. They are 59 takes from 8 CC0 packs (listed in [ASSETS.md](ASSETS.md)), saved on the device with the install.
+
+In the Reach only some birds now sing in tune: half the calls are retuned onto the realm's note, and the rest sing as they were recorded.
+
+<img src="screenshots/p209-foley.jpg" alt="Waveforms of the 59 recorded takes in eleven groups, from the gulls to old timber ticking" width="100%">
+
+## Also new: the background sounds
+
+Each place now has its own sound under it, recorded and following the hour and the weather:
+- the wind and the rain (a roof muffles the rain, and stone almost silences it);
+- a river from the nearest running water;
+- a fire from each hearth, campfire and brazier near you, from where it burns;
+- crickets on a Harvestmonth night;
+- the drip and still air under stone;
+- the surf at Port Cantabile;
+- thunder rolling after the flash, duller the further off it falls.
+
+The birds sing by the hour, with a dawn chorus. In the Reach some sing in tune, retuned onto the realm's note. They go still when a hound is near or a bell has rung. In Whisper-Grove there are none, only water dripping into the pools. The recordings are 42 CC0 files (listed in [ASSETS.md](ASSETS.md)), saved on the device with the install.
+
+<img src="screenshots/p208-ambience.jpg" alt="What plays by place and hour: birds in tune by day and crickets by night in the Reach, the drip in Whisper-Grove, the still air under stone, the fire by a hearth" width="100%">
+
+## Also new: the sounds of things, recorded
+
+Footsteps, blows, doors, floorboards, breaking glass, the crossbow, rats, birds and the thunder are now recordings, not synthesized tones: 137 takes from 20 CC0 packs (listed in [ASSETS.md](ASSETS.md)), saved on the device with the install. A footstep sounds of the ground underfoot (stone, grass, wood or water); a blow sounds of what struck and what it struck (a blade or a blunt weapon, on flesh or on plate); no take plays twice running. The lore sounds, the bells, the Songs, the Cacophony and the foes' cries, stay made by the game, as before.
+
+<img src="screenshots/p207-sounds.jpg" alt="Waveforms of the 137 recorded takes in 21 groups, from footsteps on stone to the thunderclap" width="100%">
+
+## Also new: the walk from life
+
+The people of the Reach walk as people do. Their walk was taken from four recorded walkers (the Carnegie Mellon motion-capture library) instead of sine waves: the heel lands on a nearly straight leg with the toe up, the knee gives as the weight comes on and straightens as the body passes over, and the back foot rolls off its toe. Every person, Legionnaire and painted figure drawn from a skeleton walks this way, each at their own stride.
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/p206-walk.gif" alt="A Carillon Legionnaire walking toward the viewer, twice: on the left the old even, bent-legged walk, on the right the new walk, heel first with a straight leading leg"></td>
+<td width="50%"><img src="screenshots/p206-walk-cycle.jpg" alt="Eight frames of an orchardman's walk from three-quarters: heel strike, the weight coming on, the passing leg, the push-off"></td>
+</tr>
+<tr>
+<td>A Legionnaire in the game: the old walk, then the new.</td>
+<td>One step of the walk, eight frames.</td>
+</tr>
+</table>
+
+## Also new: the Legionnaire seizes, the shield on your arm, and cuts with weight
+
+A Carillon Legionnaire that nobody has struck does what the books have it do: it raises its gauntlets and takes you by the arms. Struggle (swing, or step) to wrench free; held too long, its bell sounds and every foe near comes. Strike it and it fights with its halberd. In co-op it seizes your partner too. Your shield is now seen from behind, on its straps, your fist on its grip; your cuts start slow, cross the target at full speed and are braked, as real cuts are. The new fight (blows land at the strike, after a wind-up) is now the default.
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/p205-seize.jpg" alt="A Carillon Legionnaire has taken the traveller by the arms; the message reads: The Legionnaire takes you by the arms."></td>
+<td width="50%"><img src="screenshots/p205-shield.jpg" alt="A kite shield seen from behind on the traveller's left arm: wooden boards, a leather grip and forearm strap, the fist on the grip; the sword in the right hand"></td>
+</tr>
+<tr>
+<td>Seized: struggle free, or the bell calls the others.</td>
+<td>The shield on your arm, held on its straps.</td>
+</tr>
+</table>
+
 ## New in this build: moving paintings, buildings with real shape, and the long road
 
 *This is the work of pull request #119 (Phases 75 to 79). The play buttons at the top of this page open the game GitHub publishes from `main`, so they carry all of this from the moment that pull request is merged: **[play in your browser](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/)** · **[play on your phone](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/?touch=1)**.*
+
+**The Legionnaire's full moves (Phase 203, 16 December 2026).** The Carillon Legionnaire now fights in a full set of moves drawn on its own painted figure, from all eight sides: it holds the halberd in both hands low on the haft, gathers its weight into every wind-up, and throws five blows (a wide sweep from the left, an overhead chop in the same arc, a thrust when you are close, a spear lunge from the end of the haft, and a full spin), each carried through and recovered. It flinches away from a blow, staggers, and dies on one knee on its planted halberd before going down; the body stays, and searching it opens a window of what it carried.
+
+| | |
+|---|---|
+| ![Sweep, chop, thrust and lunge in play, true speed](screenshots/polish/p203/moves203_four_blows.gif) | ![The guard: two hands, low on the haft](screenshots/polish/p203/p203-grip-guard.jpg) |
+| ![The four blows frame by frame](screenshots/polish/p203/p203-four-blows-sheet.jpg) | ![Searching the fallen Legionnaire](screenshots/polish/p203/p203-corpse-window.jpg) |
+
+**Every keeper's gear (Phase 201, 14 December 2026).** Every keeper now leaves a weapon and a piece of armour made for the calling you play, as the Rift's two have since Phase 114d: the Flint-Back, the Standing Note, the Lamplighter of the Seventh Chain, the Nineteen, Brother-Captain Sant, the Tallyman and the Stray, and the Reach's four road keepers (the Hiss, the Briar Queen, the Hollow Dog, the Sunk Bell). A pair comes once, at the keeper's own spot, and late to a save that had already dealt with the keeper. The Cantor's weapon from every keeper is something she sings with. There are 112 new pieces, each with one gift and none near the best in the game (no weapon above 16 damage a second, body armour 7 at most). The road keepers' 43 pieces are proposals and wait on the owner. Record: `story/Game Layer/Phase 201 - Every keeper's gear (record).md`.
+
+| | |
+|---|---|
+| ![The new weapons held in first person](screenshots/p201-fp-sheet.jpg) | ![The road keepers' pieces as icons](screenshots/p201-icons-4-roads.jpg) |
+| ![The Heights' keepers' pieces as icons](screenshots/p201-icons-2-heights.jpg) | ![The paper doll in the Stray's Bell-Plate and the Moth-Wing Hood](screenshots/p201-doll-bellplate-mothhood.jpg) |
+
+**The blow lands at the strike (Phase 200, 14 December 2026).** A new fight, now the only one (Phase 216). Your swing draws back and lands when the weapon comes through, a great maul's wind-up more than four times a knife's. Every foe's blow winds up, the first one too, and can be stepped away from. A parry staggers the one who threw the blow; blows shove both ways; the world holds for a moment when a blow lands. And a foe that has not noticed you takes three times the blow from behind, four with a knife, and for the first time you can get behind one: it sees only what is in front of it. Record: [`story/Game Layer/Phase 200 - The blow lands at the strike (record).md`](story/Game%20Layer/Phase%20200%20-%20The%20blow%20lands%20at%20the%20strike%20(record).md).
+
+| | |
+|---|---|
+| ![The same seeded fight: the old rules above, the new below](screenshots/polish/p200/p200-strike-legionnaire.gif) | ![A great maul's wind-up, and a hound shoved](screenshots/polish/p200/p200-greatmaul-hound.gif) |
+| ![A parry staggers a Legionnaire](screenshots/polish/p200/p200-parry.gif) | |
+
+**The graveyard's other details (Phase 194, 13 December 2026).** Oakhaven's burying ground now holds the town's newer dead, as Book One describes them: seven graves heaving "in long soft mounds", salted by the barrow-load, each marked the Reach way, with a flat stone and a smaller stone on top. The seventh is the burial the sexton came about on Rootday: **Bennet Ruddle, thatcher** (Phase 197). The famine stones of 412 have lost their pebbles, since the custom came after them. Davin Hale's stone, "a name on it and nothing underneath", stands from Massday noon. When the Greening comes the mounds rise "like a bed with somebody stretching in it", the grass stands waist-high and glossy, and something pale moves in the paupers' corner. The sexton, Orrin Pale, salts the graves by day and keeps one day: home, the chapel paths, the graves, the chapel. The mites have gone out beyond the Hedge. Record: `story/Game Layer/Phase 194 The graveyard's other details (record).md`.
+
+| | |
+|---|---|
+| ![The burying ground by day](screenshots/p194/194-wide-day.jpg) | ![The recent graves, salted, each stone the Reach way](screenshots/p194/194-recent-row.jpg) |
+| ![Davin Hale's stone, flat turf in front](screenshots/p194/194-davin-after.jpg) | ![The Greening: the mounds risen like beds](screenshots/p194/194-greening-beds.jpg) |
+| ![Orrin Pale at work](screenshots/p194/194-sexton-work.jpg) | ![Salt in drifts along the path](screenshots/p194/194-path-drifts.jpg) |
+
+<p align="center"><img src="screenshots/p194/194-pale-thing.gif" alt="Something pale, still moving, in the paupers' corner" width="420"> <img src="screenshots/p194/194-sexton-salting.gif" alt="Orrin Pale salting the new graves" width="420"></p>
+
+**Co-op: the second player sees what the first sees (Phases 192 and 195, 12–13 December 2026).** The owner: "in co op the other player should see exactly what the first player sees." The guest now enters every place through the same steps as the host, with the host's clock, day, weather and story stage applied first. Both players see the same lived-in rooms, furniture, window lights, rain, crash scar, graveyard and clothes. The host's crows and rats are the guest's too: the same birds, pecking, hopping and flying up when either player comes near, with trees, flames and the moored Kestrel moving in step. The count of people the second player sometimes saw wrong (5 extra) was traced to its cause and fixed. A player on an older version is now told so. Records: `story/Game Layer/Phase 192 Co-op sees what the host sees (record).md`, `Phase 195 Co-op crows and rats (record).md`.
+
+| | |
+|---|---|
+| ![Host and guest at the Boar in the evening](screenshots/p192/sbs-boar-evening.jpg) | ![Host and guest in the roofless scriptorium](screenshots/p192/sbs-scriptorium.jpg) |
+| ![Host and guest in Oakhaven's rain](screenshots/p192/sbs-oakhaven-rain.jpg) | ![The same crow on both screens](screenshots/p195/sbs-oak-crows-1.jpg) |
+
+<p align="center"><img src="screenshots/p195/scatter-both.gif" alt="A crow flies up on both screens when the guest runs at it" width="560"></p>
+
+**Stable looks (Phase 191, 13 December 2026).** Everyone's clothes now come from who they are, never from where they happened to start or the order the game listed them. So a person wears the same thing on every visit, at every hour, and after a save. Everyone with a name keeps the clothes they had; 98 unnamed people of 793 changed, drawn from the same clothes of their place. The owner approved it as shown. Record: `story/Game Layer/Phase 191 Stable looks (record).md`.
+
+| | |
+|---|---|
+| ![The Last Sheaf, before and after](screenshots/p191/p191-sheaf-before-after.jpg) | ![The Synod's service, before and after](screenshots/p191/p191-synod-before-after.jpg) |
+
+**The crash in 3D in the classic view (Phase 190, 12 December 2026).** The Kestrel's torn furrow, the upturned earth, the wreck in the willows and the scriptorium's torn roof are now solid shapes in the classic view too, lit by the hour like the 3D view. Record: `story/Game Layer/Phase 190 The Deep Woods in the classic view (record).md`.
+
+| | |
+|---|---|
+| ![The furrow, classic and 3D](screenshots/p190/p190-furrow-classic-vs-3d.jpg) | ![The wreck, classic and 3D](screenshots/p190/p190-wreck-classic-vs-3d.jpg) |
+
+**Also on 12–13 December:**
+- **Two old test failures traced to their causes (Phase 193):** the portraits test was itself asking Sable a question, and net19 was counting reconnects from the wrong moment. A real co-op fault found on the way is fixed.
+- **Only asking Sable counts (Phase 196):** her census moves on only when she is actually asked.
+- **The optimisation of 12 December:** arriving at Port Cantabile is twice as quick in its worst frame, and the Chapel, the Valley's rain and the clothes check are cheaper.
+
+**Real weather (Phase 183, 8 December 2026).** Weather now moves across the world from the west, the way it does in the books. A front comes in off the sea at Port Cantabile, crosses the Reach a few hours later, goes over the Woods and reaches the Organum, where the wind from the Woods sounds the pipes. Neighbouring places agree, every day has the same weather in every save, and the books' own days have the books' weather: the north-west wind the day Oakhaven greened, the haze the next sunrise, the snow on the Greenroot road on the nineteenth of Frostmonth. It no longer snows in Oakhaven or the Woods in Harvestmonth ("There had never been snow on the Greenroot road in her life"). Rain and snow slant with the wind, grass, trees, smoke and cloaks lean downwind, puddles lie after rain, snow settles when it is cold enough, the Coast has its morning sea-fog, fewer people walk the roads in a storm, and the HUD names the real weather (in the Valley, "the standing rain"). Record: `story/Game Layer/Phase 183 - Weather (record).md`.
+
+| | |
+|---|---|
+| ![Rain on a west wind at Oakhaven, slanting across the view](screenshots/p183/p183-rain-wind.jpg) | ![The HUD names the weather: rain, wind from the west](screenshots/p183/p183-hud.jpg) |
+| ![The street an hour before the rain](screenshots/p183/p183-dry-before.jpg) | ![The same street in the rain](screenshots/p183/p183-rain-after.jpg) |
+| ![Puddles after rain, under a clearing sky](screenshots/p183/p183-puddles.jpg) | ![Sea-fog on Port Cantabile's quays at dawn](screenshots/p183/p183-seafog.jpg) |
+| ![A westerly: the oak and the grass lean downwind](screenshots/p183/p183-westerly.jpg) | ![Chimney smoke streaming east in a westerly](screenshots/p183/p183-smoke.jpg) |
+| ![The prologue's Greenroot road on the nineteenth of Frostmonth, the book's snow](screenshots/p183/p183-snow.jpg) | |
+
+<p align="center"><img src="screenshots/p183/p183-front.gif" alt="A front comes in at Oakhaven: clear, the cloud thickening, rain, the wind rising" width="480"></p>
+
+**The Weeping Canopy over the Grove, and under it (Phase 146, 7 December 2026).** The Weeping Plaza is now a mile of white marble round the Canopy's foot (the owner's ruling; Book One and the bibles changed to match), and the Sunken Court is its south side. The Canopy (design D: the braided needle under one weeping dome, a kilometre high) is baked from its 3D model into full-sky maps and painted over the Grove's sky in both views, with the hour's light and the mist; its crystals twinkle one by one, slowly, at dusk and at night (Options > Graphics "Canopy crystals twinkle"). Roots come up through the marble at the Court's north edge, and the root path leads to **Under the Canopy**, the trunk's foot: the basin round the roots, P1.2's candles facing in, a seam where you can hear the Chorister saying names (Halder Wick first), a pool that shows a stranger's morning. Two new scores: *The Canopy* on the Court and its streets, *Under the Canopy* at the foot. Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and under it (record).md`. **The pool's memories (146e):** the pool between the roots shows a stranger's moment from any age of the Canopy's ten thousand years of dead, seventy-six of them painted and written by hand, one at random each look and none again until all have been seen; it comes up through the water, holds, and a drop takes it. Record: `story/Game Layer/Phase 146e - The pool's memories (record).md`.
+
+| | |
+|---|---|
+| ![The Canopy between the Cloister and the Malting at dusk](screenshots/p146/146-courtlevel.jpg) | ![From the Bell Yard](screenshots/p146/146-yard.jpg) |
+| ![Looking up from the Court at night](screenshots/p146/146-courtnight.jpg) | ![At the trunk's foot](screenshots/p146/146-under.jpg) |
+| ![A stranger's memory in the pool](screenshots/p146/146e-pool-ingame.jpg) | ![The memories, as painted](screenshots/p146/146e-memories-1.jpg) |
+
+**The deep memories (Phase 146f, 7 December 2026).** The Canopy has been catching the dead for ten thousand years, so the pool now also shows memories from ages nobody remembers, in buildings that stand nowhere any more. They come from three depths. The time of the crowns has a crowned hall, the masons laying the Weeping Plaza for their supper, a city of canals, a water-bridge of arches, and a city of white domes and bells. The long middle of the Octave has a city cut into a red cliff, stone giants at a valley gate, a stepped mountain of brick, a roofless hall of pillars, fields stepping down into the clouds, and a town in the trees. The oldest have houses on stilts over a lake, a ring of earth bank, a wall of stones bigger than houses, a painted cave, a dugout boat, and a whole people asleep on a hill with nothing yet to watch for. There are forty-eight of them, none named. The deeper a memory, the slower it rises, the fainter and more gold it is, and the more silt drifts past it.
+
+| | |
+|---|---|
+| ![The deep memories, as painted](screenshots/p146/146f-deep-1.jpg) | ![More of them](screenshots/p146/146f-deep-2.jpg) |
+| ![Three depths in the water](screenshots/p146/146f-water.jpg) | Films: `screenshots/p146/146f-deep-98.mp4`, `146f-deep-110.mp4` |
+
+**The Rift's smaller places (Phase 147, 7 December 2026).** Of the plan's seven smaller places of the Rift, the books leave two to build, and both are now in the game. A stair door on the wall-walk at Tower Six goes up into **Battery Six**, as Book Three has it: a round room of obsidian open to the east under its lead hood, with the nine-foot brass mouth on its rail, the cylinder, the bellows the size of a cart, the wheel chalked at four and a quarter, the dials and their lead ear-cups, and a crew of twelve, all of them talking. At the Refusal it is the crews', and a stranger is walked down. In the Talking Halls, a man who went to listen left his footlocker, and in it **the Sermon of the Chaplain**, which is in every footlocker on the Watch. It is good, and that is the problem.
+
+| | |
+|---|---|
+| ![Battery Six](screenshots/p147/147-battery.jpg) | ![The stair door at Tower Six](screenshots/p147/147-stairface.jpg) |
+| ![One-Sixty-Two's footlocker](screenshots/p147/147-halls.jpg) | ![The Sermon of the Chaplain](screenshots/p147/147-sermon.jpg) |
+
+**The peopled places, part one (Phase 148, 7 December 2026).** The owner's rule: no place looks or feels empty unless the books say so. Null-Watch now has the crowd Book Three gives it, "on every wall-walk and tower and stair", in pairs, in their lead-plated coats, every one of them talking: pairs walking every stretch of the wall-walk, gunners at the manned batteries, people on both stairs, in the main street, the yards and the lanes, and more in the Talking Halls at the mess tables and the issue-hatch. Talk to one and you hear what they are saying to the one beside them; they do not stop for you. Redoubt Zero's yard and its two taverns are full, and one of the drinkers sits with Forty-Four. Options, "Peopled places", turns them off.
+
+| | |
+|---|---|
+| ![Before and after: the main street, the square, the wall-walk, the Talking Halls](screenshots/p148/148-before-after.jpg) | ![Redoubt Zero's yard](screenshots/p148/148-redoubt.jpg) |
+| ![The Tally](screenshots/p148/148-tally.jpg) | ![The Lead Cup](screenshots/p148/148-leadcup.jpg) |
+
+**Whisper-Grove's rooms, and Wethercombe's chimneys (Phase 161, 8 December 2026).** Whisper-Grove's people are Hollows, who set their tables and never sit down to them. So their houses stand as the night left them, under three years of dust: Halder Wick's table laid for four with a loaf gone to stone, Ivo Renn's two bowls, the hearths cold. The Cloister has its risers in three tiers with chalk crosses and one small shoe. The Malting's clerks sit at their desks, and a Cordon trooper writes his weekly return. Wethercombe's thatched cottages now have their stone stacks over the hearths, smoking.
+
+| | |
+|---|---|
+| ![The Malting's clerks at their desks](screenshots/p161/161-malting.jpg) | ![A Wethercombe cottage's stack](screenshots/p161/161-combe.jpg) |
+
+**The famine graves, and the Pure Note through the walls (Phase 168, 8 December 2026).** Beside the chapel now stand the stones of the winter the orchards went, as Aldric counts them: the Wetherby twins in one grave, the Hale girl, the miller's three no bigger than loaves, and eleven more in a row, the earth black where the sexton burned fires to dig. And from the Church's coming until the Rite, the Pure Note is heard through the walls of every house in Oakhaven, and in full inside the chapel, where the choir is singing it.
+
+| |
+|---|
+| ![The famine graves beside the chapel](screenshots/p168/168-graves.jpg) |
+
+**The rooms that slipped through (Phase 165, 8 December 2026).** Ten rooms the earlier passes missed are now lived in, or left as their story leaves them. Your own house on Cooper's Row has joists and two small leaded windows. The Tarrows' house and the Wick House are dusty, with their hearths cold, no fire in the picture and no firelight. The Silent Veil's scriptorium has a limewashed vault, its west stove cold and its east one lit. The Bellwether's drovers sleep upstairs under the thatch, and the cellars are hewn and dark.
+
+| | |
+|---|---|
+| ![Your house on Cooper's Row](screenshots/p165/165-cooper_house-12.jpg) | ![The scriptorium of the Silent Veil](screenshots/p165/165-lib_scriptorium-12.jpg) |
+
+**Book Three's rooms: Redoubt Zero and Null-Watch (Phase 164, 8 December 2026).** In the taverns of Redoubt Zero, "where the dead don't rot", the off-duty troopers now sit to the tables with a tankard each, round the clock. Forty-Four keeps his table, a cup in front of him. The guard-room under the Redoubt, the old store in the Wall and Battery Six are vaults of obsidian banded in lead. Every window at the Redoubt and in the Wall is shuttered in lead against the Maw, except Battery Six's, which is open to the east.
+
+| | |
+|---|---|
+| ![The taverns of Redoubt Zero](screenshots/p164/164-p114_taverns-20.jpg) | ![The guard-room under the Redoubt](screenshots/p164/164-p114_guard-12.jpg) |
+
+**Sol-Luminary's rooms (Phase 163, 8 December 2026).** Under Sol-Luminary, in the Umbral Tiers, every window is painted black and no daylight gets in. In a hanging house the family sit to their scrubbed table with a cup each, speaking in the Narrow, and one of them works at the frame for black cloth. The anchor-house, the Basilica school and the Vigil have stone and limewashed vaults on ribs. The school's lancets are black glass; the Abbess's one small window shows the white peaks. Stillwater Landing turned out to have no rooms to build: its lockkeeper keeps his door shut by design. Three choices for it are in the record.
+
+| | |
+|---|---|
+| ![A hanging house: the family at table, in the dark](screenshots/p163/163-p149_home_a-12.jpg) | ![The Abbess's cell at the Vigil](screenshots/p163/163-p96_cell-11.jpg) |
+
+**Ceilings to the house, windows to the day, and Book Two's rooms (Phase 162, 8 December 2026).** Every room now has a house behind it, and the house decides its ceiling. A two-storey house in Oakhaven keeps its flat beams. The Hollow's back-to-back rows and Wethercombe's flint cottages are open to the thatch, with crooked poles in the poorest. The Greenhall rises to its carved trusses, and the tithe barn to its king-posts. The chapel has a ribbed vault, the Governor's house coved plaster with a rose, and the Coast's rooms are cut into the rock. The *Kestrel* has a ship's deck overhead.
+
+Windows sit in the outside walls, as many and as fine as the people could pay for: a shuttered cloth hole, small leads, diamond panes with curtains, round scuttles. The daylight comes in through them by the hour. In Port Cantabile, the Harbour's hands sit at the office's long table, the chandler has his customers and his helm in the window, and Marrin Tace keeps her table laid for one beside her second chair. Hesper's children sit down to supper on Driftwood Cay.
+
+| | |
+|---|---|
+| ![Hesper's children at supper under the driftwood roof](screenshots/p162/162-p150_orphans-18_4.jpg) | ![The Kestrel below-decks](screenshots/p162/162-p16k_kestrel_below-12.jpg) |
+| ![A Wethercombe cottage's window at noon](screenshots/p162/162-p151_cot_cob-12-window.jpg) | ![The Greenhall, open to its carved trusses](screenshots/p162/162-greenhall-11.jpg) |
+
+**The optimisation of 8 December 2026.** Three costs measured and removed, each giving the same answers as before:
+- a look for a body under the crosshair no longer asks about every tuft of grass, which was the largest cost of Wethercombe's world step;
+- the 3D view's sprite chooser is no longer timed with two clock reads per sprite per frame;
+- the painted people are enlarged in two passes, 1.5 times as fast, pixel for pixel the same.
+
+The speed tool now measures six more places. Record: `story/Game Layer/Optimisation of 8 Dec 2026.md`.
+
+**The optimisation of 9 December 2026.** The places of 8 December were measured on the slowed machine: the Organum's road, square and Chapel at the midday office (124 seated), the Valley from the Combe and in the rain, the scriptorium, Cantabile's Lantern Yard and Long Mole, the Boar and Oakhaven at supper, and the burying ground. None of the new work is a large cost (the Organum at most 2% of the processor). Compared with Phase 173, the old places are no slower beyond the machine's own swing; the one new cost that shows is the crowds' change of clothes (about 1–3% of the world's step). The Organum's 18.6 ms reading was the clock under load: the same 1,628 pixels each frame, 0.1–0.6 ms at the median.
+- **Changed:** Oakhaven's placements and named routines no longer walk the town's 394 things thirteen times a step to change nothing. Their cost is down by 55–60% (for example 46 to 21 ms per 5 s on the Low preset). The game does exactly what it did before, checked against the old code over a whole day.
+- **Tried and undone:** sharing one walk grid among the lived-in rooms' walkers. It was exact, but it saved under a millisecond a walk.
+- **The speed tool:** each scene's hour now really is set (since 8 Dec a line had slipped into a comment), and it can measure the extras and the arrival itself.
+
+Record: `story/Game Layer/Optimisation of 9 Dec 2026.md`.
+
+**The optimisation of 12 December 2026.** The four costs the 9 December pass could only propose, now removed. Each gives the same answers as before: checked against the old code, and against main's own game, picture by picture. Figures are medians of three on the machine slowed four times.
+- **The crowds' change of clothes** (js/dress182.js) no longer walks every person of a place every step. It looks only where the list changed, with a whole walk every fifteenth step as a safety net. Wethercombe: 46 ms per 5 s to below the profiler's cut-off; Oakhaven: 18 ms to below it.
+- **The Chapel's office** (js/organum179.js) remembers each worshipper's seated picture and seat: 44 to 25 ms.
+- **The Valley's drops** (js/valley180.js) asks only the cells near the walker: 14 to 8 ms.
+- **Arriving at Port Cantabile** (js/paintfolk76.js): a moving painting is rigged when it is first painted, or one a frame ahead, not every look at once. The worst frame of the arrival: 4.3 s to 2.1 s. The loading of the place: 2.1 s to 0.5 s. 150 frames after arrival are the same, pixel for pixel.
+- **Not changed:** an extra's start (3.5–5 s). It would mean building only the extra's maps, and 91 modules add to Book One's world at the start; the record has a plan.
+
+Record: `story/Game Layer/Optimisation of 12 Dec 2026.md`.
+
+**Rooms lived in (Phase 160, 8 December 2026).** Twenty-five rooms of the Reach before the Rite now have their own structure:
+- the ceiling is at the room's own height, held up by beams, joists or rafters (the Boar's "low black beams", the Greenhall's carved tie-beams and posts);
+- the hearths are stone from the floor to the ceiling, with a real fire, and the chimney outside stands on the roof over them;
+- the furniture is in 3D: tables (felt at the Boar), benches, settles, stools, chairs, beds and shelves full of books, jars and loaves.
+
+People sit at them with legs of their own, and come and go through the day. At the Boar they fetch their tankard at the bar and carry it to a seat; at a Wethercombe supper they take their bowl from the pot; in the reading rooms they take a book from the shelf. Their empties stay after them. Wethercombe's beds have sleepers at night.
+
+| | |
+|---|---|
+| ![The Boar in the evening](screenshots/p160/160-tavern3.jpg) | ![The Boar's hearth](screenshots/p160/160-hearth.jpg) |
+| ![Sitting on the Greenhall's bench](screenshots/p160/160-bench2.jpg) | ![The Cobleys at supper](screenshots/p160/160-cottage.jpg) |
+
+**Interiors at work, Oakhaven (Phase 159, 8 December 2026).** The first part of the interiors work. The Greenhall gets the Synod's and the Consortium's banners, two Legionnaires at its door and petitioners waiting. Tull the baker is at his oven beside his wife, two hands work the tannery's pumps, a patient waits at Rooke's surgery, and a customer is at the chandler's. Orla Hale's and Lyra's houses and the Boar get the things the book gives them. All of it is gone after the Greening.
+
+| | |
+|---|---|
+| ![The Greenhall's door and its Legionnaires](screenshots/p159/159-greenhall2.jpg) | ![The tannery](screenshots/p159/159-tannery.jpg) |
+
+**The story in order (Phase 158, 8 December 2026).** A standing rule from the owner: nobody, no quest and no place turns up before its time in the books. Every place the player can reach at each stage of Book One was checked by day, dusk and night, and `test/order158.test.js` now keeps it that way. Wethercombe's drovers wait outside Oakhaven's locked Hedge gate instead of walking in, the Reach's journeys stop with the Greening, nobody hunts in the dead Spectral Woods, and sea fishing belongs to the Coast.
+
+**A second look at the four towns (Phase 157, 8 December 2026).** The Boar & Dulcimer fills to "a third full" in the evening, as Book One has it, and Oakhaven's lamplighters walk the hush-lamps at dusk. Port Cantabile's Long Mole, Lantern Yard and Salt Stair get the people of Book Two: old men on the Mole, the glass-shot seller, a broadsheet crier, the rope-and-tar seller, and people on the wet flights. Stillwater Landing gets dock hands by day and smugglers by night. Whisper-Grove is left to its Hollows.
+
+| | |
+|---|---|
+| ![The Boar in the evening](screenshots/p157/157-boar.jpg) | ![The Long Mole](screenshots/p157/157-mole.jpg) |
+| ![The Lantern Yard's broadsheet](screenshots/p157/157-yard.jpg) | ![Stillwater Landing's quay](screenshots/p157/157-landing.jpg) |
+
+**The peopled places, part five (Phase 156, 8 December 2026).** The Deep Woods camp now has the *Kestrel*'s twenty-one refugees and nine children, as Book One counts them: Hetty Bram counting the nine in a nest of canvas, Bettany's sick-place, Pennick with his bound leg, and a second small fire. Nine clerks of the Catalogue keep the Malting's clerks' hall by day, as the book has it. Whisper-Grove's Hollows keep their loops in the Moot-house, two more salvagers work Cross Pool, and Phase 155's travellers are seen crossing the Watch Downs. The Cloister is left empty, as the book leaves it.
+
+| | |
+|---|---|
+| ![The Deep Woods camp by day](screenshots/p156/156-camp2.jpg) | ![The Malting's clerks' hall](screenshots/p156/156-hall.jpg) |
+| ![The camp by night](screenshots/p156/156-campnight.jpg) | ![Hollows in the Moot-house](screenshots/p156/156-moot.jpg) |
+
+**A living world (Phase 155, 7 December 2026).** People now have lives beyond their own place, a few at a time. Wethercombe's drovers walk the drove road to Oakhaven's gate and back. Oakhaven's carters take the Flume road to Stillwater Landing and the Greenroot road to Greenroot. The Tiers' scavengers climb to the White Mile at the dead hour. The Watch's relief waits at the Wall's mast and stands in Redoubt Zero's yard. Travellers caught by nightfall camp by a small fire. Now and then a fret-crawler comes up on Redoubt Zero's apron, and you can fight it beside the Watch or leave it to them. Hunters work snares for hares in six woods and commons. People fish in seven places, from Driftwood Cay to Oakhaven's water-meadow.
+
+| | |
+|---|---|
+| ![The Watch and a fret-crawler on Redoubt Zero's apron](screenshots/p155/155-fight2.jpg) | ![Hunters at a snare in the Deep Woods](screenshots/p155/155-hunt.jpg) |
+| ![Fishing on the Narrow, Driftwood Cay](screenshots/p155/155-fish.jpg) | ![Drovers camped on the drove road at night](screenshots/p155/155-camp.jpg) |
+
+**Fireplaces still, nothing floating (Phase 154, 7 December 2026).** A game-wide check: hearths, campfires, braziers and torches no longer stretch up and down, only their flames move; 1,496 trees, stones, tufts and props on hillsides are set down into the slope instead of hanging over it; and seventeen pictures that stood on air (fallen logs, pews, the safe, the map-table, the winch) stand on their foot.
+
+| | |
+|---|---|
+| ![The hearth, before and after](screenshots/p154/154-hearth-before-after.gif) | ![A fallen log, before and after](screenshots/p154/154-before-after.jpg) |
+
+**The stones as real megaliths (Phase 153, 7 December 2026).** The Fold's standing stones, the Weekstones and the Grey Wethers are painted again as weathered sarsen and granite, with lichen, rain-streaks and fissures, holed stones like Men-an-Tol and boulders like the Marlborough Downs' sarsens, and they stand off the walkways now. Using one at night turns the view onto its figure in the sky and closes in on it, the figure's lines drawn over the real stars, before its story opens.
+
+| | |
+|---|---|
+| ![A Weekstone](screenshots/p153/153-week.jpg) | ![A holed needle-stone](screenshots/p153/153-needle.jpg) |
+| ![A notch-stone on the Downs](screenshots/p153/153-notch.jpg) | ![The sighting closing in on the Hound's Step](screenshots/p153/153-gifhound.gif) |
+
+**The long roads peopled (Phase 152, 7 December 2026).** The Reach's roads are travelled now, the way Book One has them: quietly, because the hounds come to a voice. Travellers walk the Greenroot road in twos, carters rest at a cart on the verge beside a small fire, timber wagons go down the Flume road to the Landing, and drovers bring a few ewes up the drove road to Wethercombe. At night the walkers have gone in, and only the halts are left, by a fire kept small, a bedroll each, and nobody talking.
+
+| | |
+|---|---|
+| ![A carters' halt on the Long Common](screenshots/p152/152-common.jpg) | ![The same halt at night](screenshots/p152/152-commonnight.jpg) |
+| ![Drovers and their fire on the Grey Wethers](screenshots/p152/152-wethers.jpg) | ![A timber wagon on the Stride](screenshots/p152/152-stride.jpg) |
+
+**Room for everyone (Phase 151, 7 December 2026).** Every peopled place now has beds for its people. Behind the Talking Halls four more bunk-halls run off a corridor, the Watch sleeping in them by turns while somebody talks by the sleepers. Redoubt Zero's barrack blocks open on rows of bunks under a slate of ninety-day strokes, and the Anchorage's chain-crews have a berth by the winch. In Wethercombe the pickers go home at night to three new thatched cottages, the drovers climb to the rooms over the Bellwether, and behind the bales in the tithe barn the Last Sheaf waits, plaited and hidden, until the Church has gone.
+
+| | |
+|---|---|
+| ![The long bunk-halls](screenshots/p151/151-halls.jpg) | ![A barrack at Redoubt Zero](screenshots/p151/151-barrack.jpg) |
+| ![The Haywards' cottage at night](screenshots/p151/151-hay.jpg) | ![The Cobleys' kitchen](screenshots/p151/151-cob.jpg) |
+| ![The Yeos' cottage](screenshots/p151/151-yeo.jpg) | ![The Last Sheaf, hidden in the barn](screenshots/p151/151-sheaf.jpg) |
+
+**The peopled places, part three: Wethercombe and Driftwood Cay (Phase 150, 7 December 2026).** It is apple harvest in Wethercombe: pickers at the trees, a ladder carried between the rows, children after the windfalls, stooks going up by the barn, drovers in the Bellwether's yard and at its tables. The Hursts' farmhouse has its beds, its churn and its mending now, and steps cut in the chalk go down to an apple cellar. Out on Driftwood Cay, Hesper's orphans play round the house and the wash-line by day, and at night the door opens on a passage of boots from big to small, a kitchen with the long table, nine cots, the carers' room and a rock cellar for the salt-fish. The Low Rings stay empty, as the books leave them.
+
+| | |
+|---|---|
+| ![The orchard at harvest](screenshots/p150/150-orchard.jpg) | ![The Bellwether's yard](screenshots/p150/150-yard.jpg) |
+| ![The Hursts' farmhouse](screenshots/p150/150-farm2.jpg) | ![The apple cellar](screenshots/p150/150-fcellar.jpg) |
+| ![Driftwood Cay by day](screenshots/p150/150-cay.jpg) | ![The orphan-house kitchen at night](screenshots/p150/150-orph2.jpg) |
+
+**The peopled places, part two: Sol-Luminary (Phase 149, 7 December 2026).** The Umbral Tiers live as Book Two has them: black-clad people on the walkways in the dark, some with a lantern shuttered to a slit, fathers with a child on the chest, whole families asleep by day in hammocks slung under the walkways "in rows like bats", every shutter open a crack with a lamp turned down behind it and sometimes an eye. By day they whisper; by night they do not speak at all, and that is when they are out. Up the first ladders a door with VELL burned beside it opens on a hanging house of five rooms off a black-walled hallway, with a hold slung under it over the drop. The Anchorage's chain-crews work the winch with Bardo, and scavengers sit on the White Mile's shelf at the dead hour.
+
+| | |
+|---|---|
+| ![The Tiers by night](screenshots/p149/149-way2night.jpg) | ![The black market by night](screenshots/p149/149-marketnight.jpg) |
+| ![The Vells' front room](screenshots/p149/149-home2.jpg) | ![The hold under the house](screenshots/p149/149-hold.jpg) |
+
+**The Willow Walks and the Plaza of the Willows (Phase 146c, 7 December 2026).** East of the Court, a marble causeway half under water runs through the Long Colonnade, past a drowned house where the looters keep a tally (NOT AGAIN, in another hand) and a salvage crew who do not speak; at night a voice from the north says names. It ends in **the Plaza of the Willows**, sunken white marble a foot under water, where the four Hollows of Book Four stand at their places among twenty more, and through the arch the Plaza of the Fountains, not entered. Sable has a new subject: count three loops for her census, standing still and quiet by each.
+
+| | |
+|---|---|
+| ![The Willow Walks at dusk](screenshots/p146/146c-walks.jpg) | ![The Walks at night](screenshots/p146/146c-walksnight.jpg) |
+| ![The Plaza of the Willows](screenshots/p146/146c-plaza.jpg) | ![The woman in the doorway](screenshots/p146/146c-doorway.jpg) |
+
+**A Cordon checkpoint, and Cordon-Captain Reyes (Phase 146d, 7 December 2026).** South from the Court, the road out of the Grove runs through the woods to the Synod's Cordon: a striped barrier down and chained, four troopers in iron-grey who keep the field manual and will not look at you, a Hollow standing at the pole till evening, a board of rotations three weeks long, four bowls of porridge nobody has eaten. Cordon-Captain Reyes is by his hut: he rotates his men every three weeks, because longer and they stop eating, and writes an honest report every week that nobody reads. This week's is on the table in the hut. Read it to the end. Nobody here is hostile, and nothing can be lost.
+
+| | |
+|---|---|
+| ![The road out, and the Cordon](screenshots/p146/146d-cordon.jpg) | ![The barrier at dusk](screenshots/p146/146d-barrier.jpg) |
+| ![Cordon-Captain Reyes](screenshots/p146/146d-reyes.jpg) | ![Talking to Reyes](screenshots/p146/146d-reyestalk.jpg) |
+
+**The six calling consequences (P1.2, 6 December 2026).** The people who matter notice what you were: Ignatius Crane sees a Flambeau Penitent's bearer's habit and asks which chapter; Vane sees a Corsair count the room and names his pistols, Last Rites and Second Opinion; Bettany hears a Cantor's breath and remembers whether you were at the Madder birth; Tobiah sees a Quarry-Hand's hands. The ledger and the logbook print real dates, and the logbook counts the nine days down to Hearthday. The Weeping Canopy now stands in Whisper-Grove's Sunken Court as the books describe it, the Memory Anchor, fused wood and crystal a kilometre high, and on Canopy night you can set a candle at its foot for each name in your ledger. If you answered the voice in the Hedge, the first fire in the Deep Woods brings a grey Echo card; a Glass-Hand can lay the glass on the stone and Listen. Four lines of dialect and feast talk, and a Hollow mourner at the Mausoleum door still waiting for the bell, answered by tone. A new test (45 checks). Record: [`story/Game Layer/P1.2 - The six calling consequences (record).md`](story/Game%20Layer/P1.2%20-%20The%20six%20calling%20consequences%20(record).md).
+
+| | |
+|---|---|
+| ![The Weeping Canopy from the Sunken Court (P1.2's column, replaced in Phase 146)](screenshots/p12c/p12-canopy-day.jpg) | ![Candles at the Canopy](screenshots/p12c/p12-canopy-night.jpg) |
+
+**The Madder birth, and Ilse Brennan teaching (P1.3, 6–7 December 2026).** On the first evening, Nullday, the Madders' door stands ajar with felt hung across it: stand in the doorway and listen, and you hear the birth as Book One tells it, Bettany's murmured charm, "Here she comes", the silence, Lyra's hum, and on the third breath a cry no louder than a kettle beginning to think about boiling; then Lyra goes out past you, shaking. Or let the day go by and hear in the lane that the girl was born and lived. Ilse Brennan, voiceless since the throat-fever of 408, now teaches the tending breath herself once her lost books are home, by slate, hands and breath through Hold the Pitch, free; Bettany's paid lesson stays. Her account of losing her voice now matches Book Four. The bees' birth skep waits for the birth. French throughout; a new test (37 checks). Record: [`story/Game Layer/P1.3 - The Madder birth and the voiceless song-teacher (record).md`](story/Game%20Layer/P1.3%20-%20The%20Madder%20birth%20and%20the%20voiceless%20song-teacher%20(record).md).
+
+| | |
+|---|---|
+| ![The Madders' door on Nullday](screenshots/p143/143-door-card.jpg) | ![In the doorway](screenshots/p143/143-doorway.jpg) |
+
+**The Flambeau Penitent (Phase 141, 6 December 2026).** The callings, part three (127b), in full. A new calling registers as the Catalogue Clerk and the Quarry-Hand do: the sight (radius 10) reads the Church's column — the Inquisitor's red-gold pip and the censer's arc, the herald's sunburst seal, the choir's gorget, the sisters' collar, the Flambeaux's flame with an iron line down when the column is stopped. The acts: "Fall in behind the fire" as a third card at the gate, the first stave answered instead of counted (once a game), rest under the lid spared, and a Quarry-Hand's shorter pump stroke. The Penitent's hooks sit in `church55` (gate, square, tail), `rite43` (the stave, the pumps) and `touches75` (the rest), each guarded so the scene stands for anyone else; the Clerk's second landings add the guarded reads in `callings127`, `malting61`, `grove31` and `audit54`; French (sixteen pairs); a Node test (51 checks). **The second landings, on the Catalogue Clerk where 127b's §3.4 puts them:** the relief on the Malting line (C1; ninety seconds, then C2 if four or more were told — he believes the transit warrant and the yard is not noticed for that visit), the Bell Yard's household boards with the book's entries (40,101, 39,802, 40,991) and C3 appended, the Cloister's nine name-tapes and the collar with holes; and the column's tail place read by the scene, so a Penitent who fell in walks a pace behind the last stave, unchallenged within 1.6 and losing the place beyond 2.5. P8 is said only in town with the note holding. Run in the browser (a staged console run: the gate card and the Clerk's card and choice were clicked on screen, the camera was placed at the tail, and the act lines were called at their points in play): the Penitent's third card, the sight on the column, the stave answered, the rest spared, the square's landing; the Clerk's card, relief, return and C2, the board's 40,101 and the tapes. Picture: Oakhaven on Nullday (the last duty of the week — one person sits at the quiet end of the town and keeps it). Record: [`story/Game Layer/Phase 141 - The Flambeau Penitent (record).md`](story/Game%20Layer/Phase%20141%20-%20The%20Flambeau%20Penitent%20(record).md). ![The gate card, with the Penitent's third choice](screenshots/p141/141-gate-card.jpg)
+
+![The column walking, the sight on](screenshots/p141/141-sight.jpg)
+
+![The Clerk's relief on the Malting line](screenshots/p141/141-clerk-card.jpg)
+
+![The Bell Yard board with 40,101](screenshots/p141/141-board.jpg)
+
+![Oakhaven on Nullday](screenshots/p141/141-oakhaven.jpg)
+
+**The wheel at the shift change (Phase 140, 6 December 2026).** The quarry headframe's sheave now turns at each shift change: three slow turns over thirty seconds, easing up from rest and down to it (the owner's ruling of 6 December 2026; it was one turn in 1.6 s, too quick to see), down at six and up at the Listening Hour (the book's, `[PROPOSED]`), 3D only, behind the switch `GFX.wheel140` (on in every preset but Original, and kept across launches). The wheel keeps its exact place in the map's merged mesh — its eight vertices are the ones eaves78 has always drawn, moved in place at the change — so every rest frame is main's byte for byte, and the turn is a real rotation in the world pass. A fight in the workings, or the quarry at work off, stands it down; a fight that starts mid-turn holds the wheel where it is until the turn's 1.6 s is out, then returns it to rest (`[PROPOSED]`). The wheel's own quads hash `1c2f0825` (0°), `ba9da905` (90°), `c2bbf395` (180°) and `cdd89c7d` (270°); half a second in the angle is 112.5° and the 3D frame differs, while at six −10 s, six +2 s and noon it is the switch-off frame; the classic view never moves. Design: [`story/Game Layer/Phase 140 - The wheel at the shift change (design, for the builder).md`](story/Game%20Layer/Phase%20140%20-%20The%20wheel%20at%20the%20shift%20change%20(design%2C%20for%20the%20builder).md); record: [`story/Game Layer/Phase 140 - The wheel at the shift change (record).md`](story/Game%20Layer/Phase%20140%20-%20The%20wheel%20at%20the%20shift%20change%20(record).md).
+<p align="center">
+  <img src="screenshots/p140/140-six-before.png" alt="The quarry headframe at six minus ten seconds: the wheel still at the top of the frame" width="420">
+  <img src="screenshots/p140/140-six-turn.png" alt="Half a second after six: the headframe wheel turned just past a quarter turn" width="420">
+</p>
+<p align="center">
+  <img src="screenshots/p140/140-noon.png" alt="The quarry headframe at noon, the wheel at rest in daylight" width="840">
+</p>
+
+**The roadmap recounted (Phase 139, 6 December 2026).** Docs only: no game code, asset or in-game line changed. The open count was wrong — 42 boxes, not 54 — and five "next:" lines were stale: four pointed at work finished in November, and the fifth at pack weight and wear, which the plan's P4.6 owns. Seven boxes that were already built are now ticked, each with the phase that built it; every remaining box is placed with the stage that closes it, or named as not claimed. [`ROADMAP.md`](ROADMAP.md) is the count's source; [`HANDOVER.md`](HANDOVER.md) mirrors it; record: [`story/Game Layer/Phase 139 - Where the work stands (record).md`](story/Game%20Layer/Phase%20139%20-%20Where%20the%20work%20stands%20(record).md).
 
 **Everyone moves.** Every person and creature keeps their painting and now walks, talks and strikes with real limbs.
 
@@ -572,6 +1008,38 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 **The optimisation (29 Nov).** The game was measured on a slowed machine and the largest costs taken out: the walking painted people had been repainting two pictures every frame for everyone within fog distance, seen or not. About twice the frames a second in a street, the woods and the quarry, and a fifth off the load. Nothing looks different. The measurement is `tools/dev/speed.js`; the record is `story/Game Layer/Optimisation of 29 Nov 2026.md`.
 
 **The optimisation, part two: the graphics chip (29 Nov).** The True 3D view draws with the graphics chip; the Classic view paints every pixel on one processor core. A safety net was sending phones and laptops to Classic for good after four slow seconds at the start of play. Now the warm-up is let pass, a slow stretch first makes the 3D picture smaller (Options has a new row, "3D drawing size"), a phone begins at a small picture as phone games do, and a machine parked in Classic is tried once more. The Performance overlay says which view is drawing, at what size, and what the world's step costs. The world builds a fifth quicker. (Stepping far-off people less often was built too, measured at nothing, and taken out.) The record is `story/Game Layer/Optimisation of 29 Nov 2026, part two - the graphics chip.md`.
+
+**The Rift keepers' gear (5 Dec, Phase 114d).** The Rift's two keepers now leave a weapon and a piece of armour made for the calling you play, from the land they hold. The Edge leaves lead and silence: a Lead Brother's hood, a lead-bound sword, a relief's well-aged carbine. Redoubt Zero leaves what the Amalgam swallowed: black tile, cannon brass, numbered lead coats. Both pairs can be had. The Cantor's two weapons are things she sings with: the Listening-Jar, held to the throat the way Cantors have tested themselves for three hundred years, and the Bell-Mouth, a swallowed cannon's brass that turns her song into the Watch's white noise. Record: `story/Game Layer/Phase 114d - The Rift keepers' gear (record).md`.
+
+| The Edge's pairs | Redoubt Zero's pairs |
+| --- | --- |
+| ![The Edge's gear](screenshots/p114d-gear-edge.jpg) | ![Redoubt Zero's gear](screenshots/p114d-gear-redoubt.jpg) |
+
+![The Listening-Jar, held](screenshots/p114d-jar.jpg)
+
+**The sounds, as they should be (5 Dec, Phase 138).** Every sound was recorded from the game, measured, and set against the books. The Glass-Shot Pistol is a flintlock now, pan-flash and report, where it used to be a whistle. The bells ring with a bell's partials. The Cacophony are bowed wrong notes, and a hound dies like a violin tuned by someone furious (Vol II). A Quiet takes the world's sound away instead of hissing. The Steam Golem lets off steam. The drone under the world takes the note of the realm you stand in. The lamp's whistle and the harbour's reef no longer leak into silence. The floorboard's creak and breaking glass, never made before, are made. Sergeant Vause has a woman's voice, as the bible has her. Record: `story/Game Layer/Phase 138 - The sounds, as they should be (record).md`.
+
+**Redoubt Zero, the Edge and the dawn Refusal (4 to 5 Dec, Phase 114).** The Rift's third part, read from the books first. **The dawn Refusal:** at the sixth hour Null-Watch fires forty batteries of white noise out over the edge of the world; you hear the chant, "Fire.", and the roar from the Talking Halls or the streets, and feel something very far down turn over and settle. The wall is the crews' at that hour, so nobody stands on it with glass, as the book needs. **The Edge:** out through Tower Six's postern onto thirty yards of grey rock, the Lead Brothers along the lip, and three invisible gravewells drifting among them; the midges show you where not to step, and Two-Oh-Eight's pegs mark them for the Brothers' reliefs. **Redoubt Zero:** by Kestrel to the closest built thing to the Maw: its yard and rotation board, its two taverns (Forty-Four still at his table), and its apron of black tiles. Look at the Maw from the top and you forget you were looking, and the Maw's immune response comes up over the lip: no fight, only seventy-five seconds to live through behind lead while the floor stops agreeing to be there. Options, "The dawn Refusal". Record: `story/Game Layer/Phase 114 - Redoubt Zero, the Edge and the dawn Refusal (record).md`.
+
+| The Null-Amalgam on Redoubt Zero's apron (3D view, Cinematic) | The same at night: its halo and its brass give their own light |
+|---|---|
+| ![The keeper on the apron](screenshots/p114-redoubt-keeper.jpg) | ![At night](screenshots/p114-redoubt-keeper-night.jpg) |
+| From the Redoubt's top: the gap the look made, and what came | |
+| ![From the top](screenshots/p114-redoubt-top.jpg) | |
+| A Lead Brother on the Edge | Tower Six's postern, and the masks on their nails |
+| ![A Lead Brother](screenshots/p114-edge-brother.jpg) | ![Tower Six's postern](screenshots/p114-edge-postern.jpg) |
+| Redoubt Zero's yard, from the mooring-mast | The Tally: Forty-Four at his table |
+| ![The yard](screenshots/p114-redoubt-yard.jpg) | ![The Tally](screenshots/p114-redoubt-tally.jpg) |
+
+**Rooms of their own height (4 Dec, Phase 137).** A place no longer has one ceiling for every room. In the Cloister of the Lost Choir the choir-room rises under its painted barrel vault ("high and narrow", as Book One has it) and the nine-foot Aegis stands under it at last, while the vestry stays a small low room; in the Malting the old malt-store where the presses stand is the tallest room and the archive is still "a long low room under the kiln". Both views draw it; every other place is unchanged, frame for frame and vertex for vertex. Options, "Rooms of their own height". Record: `story/Game Layer/Phase 137 - Rooms of their own height.md`.
+
+| The Cloister's choir-room under its vault (3D view, Cinematic) | The low vestry, seen from the choir-room |
+|---|---|
+| ![The Cloister's choir-room](screenshots/p137-cloister-choir-3d.jpg) | ![The vestry doorway](screenshots/p137-cloister-vestry-3d.jpg) |
+| From the Malting's raised clerks' hall, the low door to the archive (Classic) | Pressing Room I, the old malt-store |
+| ![The Malting archive door](screenshots/p137-malting-archive.jpg) | ![The Malting pressing room](screenshots/p137-malting-press-3d.jpg) |
+
+**The world built faster (4 Dec, Phase 135).** Starting or loading a game builds all 104 places first. That build is now a third faster, and starting a game on the slowed machine takes 13.5 seconds where it took 15.2 (two seconds of play included). The places come out the same to the last bit: every map is fingerprinted before and after (`tools/dev/mapprint.js`), and `test/build135` keeps it so. Record: `story/Game Layer/Phase 135 - The world built faster.md`.
 
 **The title sooner (2 Dec).** Twenty of the newer places painted their pictures before the title could appear; they now do it while you are at the title and the character screens. On the slowed machine the title comes 2.2 seconds sooner (9.1 and 8.6 s before, 6.8 and 6.5 s after), with the very same pictures. Record: `story/Game Layer/Optimisation of 2 Dec 2026 - the title sooner.md`.
 

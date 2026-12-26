@@ -243,13 +243,16 @@ const MALTING61 = (function () {
     });
     R.push({ key: 'q_clerk', name: TX.clerkName, sprite: 'p61_clerk', home: [12.6, 9.45], exit: [26.3, 9.5],
       day: [{ from: 0, to: 24, job: 'carry', at: [12.6, 9.45], to2: [25.6, 9.45] }], greet: TX.clerkGreet, barks: TX.clerkBarks,
-      away: () => !!F().p61_noticed });
+      quest: () => reliefQuest(TX.clerkGreet),
+      away: () => !!F().p61_noticed || Number(F().p127_relief) === 1 });
     R.push({ key: 'q_bettis', name: TX.bettisName, sprite: 'hollow', home: [21.4, 13.9], exit: [26.3, 14.5],
       day: [{ from: 0, to: 24, job: 'carry', at: [21.4, 13.9], to2: [25.4, 15.6] }], greet: TX.bettisYard, barks: [],
       away: () => bettisIn() });
     R.push({ key: 'q_ticket', name: TX.ticketName, sprite: 'p61_clerk', home: [25.6, 12.1], day: [{ from: 0, to: 24, job: 'sell', at: [25.6, 12.1], face: -PI / 2 }], greet: TX.ticketGreet, barks: [TX.ticketBark] });
     return R;
   }
+  // Phase 141: the Penitent's relief on the line (the design's second landings)
+  function reliefQuest(talk) { try { return typeof CALLINGS127B === 'object' ? CALLINGS127B.reliefQuest(talk) : null; } catch (e) { warnOnce('relief127b', e); return null; } }
   function questFor(i, q) {
     if (isTold(i) || queueGone()) return null;
     return { text: q.greet, choices: [
@@ -277,7 +280,9 @@ const MALTING61 = (function () {
   }
   function tickYard(dt) {
     if (!hasG() || G.mapId !== YARD || G.state !== 'play' || guest()) return;
-    const f = F(); if (f.p61_noticed || f.press_taken) return;
+    const f = F(), relief = Number(f.p127_relief);
+    if (f.p61_noticed || f.press_taken) return;
+    if (relief === 1 || relief === 3) { pendingHeard = false; return; }   // while he is out, nothing is noticed
     if (pendingHeard) { pendingHeard = false; notice(true); return; }
     if (toldCount() >= NOTICE) { emptyT += Math.min(0.1, Math.max(0, Number(dt) || 0.033)); if (emptyT >= NOTICE_DELAY) notice(false); } else emptyT = 0;
   }

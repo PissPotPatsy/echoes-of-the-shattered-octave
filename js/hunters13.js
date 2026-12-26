@@ -26,14 +26,14 @@
 //     Off = the original AI call for call (the seeded traces in test/hunters13.test.js are identical).
 //
 //  2. THE HUSHWARDEN'S GREY WAVE (switch "Grey wave", GFX.hushWave, default On, Original preset off). What a
-//     Hushwarden's muffle does already (js/wilds.js wildsHitFx): the felted bell comes down, and half the time
-//     G.mutedT = 5 and you cannot sing for five seconds. This module adds ONLY the picture and the sound of it: a
+//     Hushwarden's bell does (since Phase 221, js/office221.js: it comes down on the ground, and inside its ring you
+//     cannot sing; before, js/wilds.js wildsHitFx). This module adds ONLY the picture and the sound of it: a
 //     grey ring that expands from the warden across floor, walls and things (depth-aware: it reads the frame's depth
 //     buffer like js/look10.js and js/air11.js, so what is in front hides it), colour draining as it passes and coming
 //     back slowly, and every sound dipping while it passes you (the sound bus is ducked, then restored; js/kit12.js's
 //     damper-jar silence has priority). No flashes (GFX.noFlash) = a softer ring and wake. Reduce motion = no ring: a
 //     static grey tint that fades. Jump scares off (NERVES13.scaresAllowed() false) = the same wave, gentler.
-//     Nothing about the mechanic changes: same roll, same five seconds.
+//     Nothing about the mechanic changes.
 //
 //  3. CROWS AT BODIES (switch "Carrion crows", GFX.carrionCrows, default On). After a fight, crows fly in to settled
 //     corpses (the "fall" corpses js/anim.js leaves; swarms and the Hush's dissolving things leave none), land, and
@@ -460,7 +460,8 @@ const HUNTERS13 = (() => {
   function daylight() { try { return typeof SMALLLIFE !== 'undefined' && SMALLLIFE.crowsAwake ? !!SMALLLIFE.crowsAwake() : (G.tod > 0.27 && G.tod < 0.76); } catch (e) { return false; } }
   const crowsHere = () => crows.filter(c => c._c13 && c._c13.map === G.map);
   function makeCrow(x, y, body, fromX, fromY) {
-    const e = { kind: 'deco', sprite: 'crow_stand', x: fromX, y: fromY, scale: 0.36, solid: false, radius: 0.1, nopick: true, transient: true, _decor: true, label: 'A crow',
+    const k = (typeof SMALLLIFE !== 'undefined' && SMALLLIFE.KINDS && SMALLLIFE.KINDS.crow_stand) || { scale: 0.36, label: 'A crow' };   // (a crow, as js/smalllife.js makes one)
+    const e = { kind: 'deco', sprite: 'crow_stand', x: fromX, y: fromY, scale: k.scale, solid: false, radius: 0.1, nopick: true, transient: true, _decor: true, label: k.label,
       animSprite: 'crow_fly1', animFlip: false,
       _c13: { map: G.map, st: 'in', body, x0: fromX, y0: fromY, tx: x, ty: y, fp: 0, fl: 0, dur: 1, alt: 1.4 + prnd() * 0.7, lift: 0, ph: prnd() * 6, t: 1 + prnd() * 2, flip: false, vx: 0, vy: 0 } };
     const s = e._c13, d = Math.hypot(x - fromX, y - fromY); s.dur = Math.max(1.2, d / BAL.crows.speed);
@@ -478,6 +479,7 @@ const HUNTERS13 = (() => {
   function faceTo(e, dx, dy) {
     const c = Engine.cam, across = dx * -Math.sin(c.dir) + dy * Math.cos(c.dir);
     if (across < -0.05) e._c13.flip = true; else if (across > 0.05) e._c13.flip = false;
+    if (dx || dy) e._c13.hd = Math.atan2(dy, dx);   // the way it last went, in the world (a co-op guest faces it so: Phase 195)
   }
   function leave(e, quietly) {
     const s = e._c13; Object.assign(s, { st: 'out', x0: e.x, y0: e.y, tx: e.x + 24, ty: e.y - 20, fp: 0, fl: 0, dur: 5, alt: 1.6 }); if (quietly) s.quiet = true;
@@ -497,10 +499,11 @@ const HUNTERS13 = (() => {
     stats.alerted += heard;
     return heard;
   }
-  function scatterBody(body) {
+  // from: who frightened them ({ x, y }; the camera when not given; in co-op it may be the guest: Phase 195)
+  function scatterBody(body, from) {
     const B = BAL.crows, bi = bodyInfo.get(body), mine = crows.filter(c => c._c13 && c._c13.body === body && (c._c13.st === 'peck' || c._c13.st === 'hop'));
     if (!mine.length) return;
-    const c = Engine.cam; let k = 0;
+    const c = from || Engine.cam; let k = 0;
     for (const e of mine) {
       const s = e._c13, away = Math.atan2(e.y - c.y, e.x - c.x) + (prnd() - 0.5) * 1.1, far = 26 + prnd() * 6;
       Object.assign(s, { st: 'out', x0: e.x, y0: e.y, tx: e.x + Math.cos(away) * far, ty: e.y + Math.sin(away) * far, fp: -k * 0.08, fl: 0, dur: far / (B.scatterSpeed * (0.9 + prnd() * 0.2)), alt: 1.8 + prnd() * 0.8 });
@@ -518,6 +521,10 @@ const HUNTERS13 = (() => {
   function tickCrows(dt) {
     const B = BAL.crows, c = Engine.cam;
     if (!hasG()) return;
+    // (Phase 195) in co-op the guest's traveller counts as well (SYNC19.guestHere: its place and pace on this map): the
+    // crows do not come to a body near it, and its approach scatters them. Nobody joined: null, and nothing here changes.
+    const gp = typeof SYNC19 !== 'undefined' && SYNC19.guestHere ? SYNC19.guestHere() : null;
+    const scatterR = (v) => clamp(B.scatterBase + B.scatterPerSpeed * v, B.scatterBase, B.scatterMax);   // how near, at this speed
     const on = crowsOn() && G.map.outdoor && daylight();
     // arrivals: look at the settled bodies twice a second
     crowCheck -= dt;
@@ -533,6 +540,7 @@ const HUNTERS13 = (() => {
           if (bi.crows >= Math.min(B.perBody, bi.want) || T - bi.settledAt < bi.delay || T < bi.returnAt) continue;
           const pd = Math.hypot(b.x - c.x, b.y - c.y);
           if (pd < B.minPlayer || (bi.lastScatter > 0 && pd < B.returnPlayer)) continue;
+          if (gp && Math.hypot(b.x - gp.x, b.y - gp.y) < (bi.lastScatter > 0 ? B.returnPlayer : B.minPlayer)) continue;   // (nor near the guest)
           // a take-off point out in the air, well away from both the body and the player
           let from = null;
           for (let k = 0; k < 12 && !from; k++) {
@@ -552,8 +560,9 @@ const HUNTERS13 = (() => {
     // your speed: the eased velocity the game keeps, or what the camera actually covered (whichever says more)
     const inst = lastCam && lastCam.map === G.map ? Math.min(8, Math.hypot(c.x - lastCam.x, c.y - lastCam.y) / Math.max(dt, 1e-3)) : 0;
     lastCam = { x: c.x, y: c.y, map: G.map }; camSpeed += (inst - camSpeed) * Math.min(1, dt * 10);
-    const v = Math.max(camSpeed, G.vel ? Math.hypot(G.vel.x, G.vel.y) : 0), R = clamp(B.scatterBase + B.scatterPerSpeed * v, B.scatterBase, B.scatterMax);
-    const toScatter = new Set();
+    const v = Math.max(camSpeed, G.vel ? Math.hypot(G.vel.x, G.vel.y) : 0), R = scatterR(v);
+    const toScatter = new Set(), byGuest = new Map();
+    const Rg = gp ? scatterR(gp.v) : 0;   // the guest frightens them too, by its own speed (Phase 195)
     for (let i = crows.length - 1; i >= 0; i--) {
       const e = crows[i], s = e._c13;
       if (!s || s.map !== G.map) continue;
@@ -578,6 +587,7 @@ const HUNTERS13 = (() => {
         const b = s.body;
         if (!eligibleBody(b) || !daylight() || !crowsOn()) { leave(e, true); continue; }       // dusk, or the body is gone: a quiet departure
         if (dist < R) { toScatter.add(b); continue; }
+        if (gp && Math.hypot(e.x - gp.x, e.y - gp.y) < Rg) { toScatter.add(b); if (!byGuest.has(b)) byGuest.set(b, { x: gp.x, y: gp.y }); continue; }
         s.ph += dt * 5; s.t -= dt;
         if (s.st === 'peck' && s.t <= 0) { s.st = 'hop'; s.t = 0.5 + prnd() * 0.8; const a = prnd() * TAU; s.vx = Math.cos(a); s.vy = Math.sin(a); }
         else if (s.st === 'hop') {
@@ -588,7 +598,7 @@ const HUNTERS13 = (() => {
         s.lift = 0;
       }
     }
-    for (const b of toScatter) scatterBody(b);
+    for (const b of toScatter) scatterBody(b, byGuest.get(b));
   }
   function lookCrow(e) {
     const s = e._c13; if (!s) return;

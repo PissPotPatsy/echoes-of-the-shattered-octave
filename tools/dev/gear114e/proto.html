@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Every keeper's gear: prototypes</title>
+<style>
+  body { margin: 0; background: #16161b; color: #ddd8cc; font: 15px/1.4 Georgia, serif; }
+  .sheet { width: 1500px; padding: 26px 30px 30px; box-sizing: border-box; }
+  h1 { font-size: 30px; margin: 0 0 4px; color: #efe9da; }
+  .sub { color: #a29c8e; margin: 0 0 18px; font-size: 15px; }
+  table { border-collapse: collapse; width: 100%; }
+  td { vertical-align: top; padding: 9px 12px; border-top: 1px solid #34343c; }
+  td.cl { width: 140px; font-size: 17px; color: #efe9da; }
+  td.cl small { display: block; color: #8d887c; font-size: 13px; margin-top: 3px; }
+  .item { display: flex; gap: 14px; }
+  canvas { image-rendering: pixelated; background: radial-gradient(#2b2b33, #1d1d23); border: 1px solid #3a3a44; border-radius: 4px; flex: none; }
+  .nm { font-size: 17px; color: #f2e7c9; } .nm i { color: #9fc08a; font-style: normal; font-size: 13px; }
+  .st { font: 12.5px/1.45 ui-monospace, Menlo, monospace; color: #b9c2c9; margin: 2px 0 4px; }
+  .fx { color: #d9c690; font-size: 14px; }
+  .lo { color: #9a958a; font-size: 13px; margin-top: 3px; font-style: italic; }
+  th { text-align: left; color: #8d887c; font-weight: normal; font-size: 13px; padding: 0 12px 6px; text-transform: uppercase; letter-spacing: 1px; }
+</style></head>
+<body>
+<div class="sheet" id="sheet"></div>
+<script>
+// Phase 114e prototypes: every built keeper's pair, by calling (the owner, 5 Dec: "yes the other keeps should do the same").
+// The pictures are drawn from a few shapes (blade, club, maul, pole, pistol, horn; gauntlet, hood, boots, coat, robe, shield,
+// apron) in each piece's own colours and one detail of its own. Nothing here is in the game yet.
+const P = {
+  chalk: '#e8e4d8', chalkD: '#b9b3a2', flint: '#1c1b20', flintL: '#4a4856', shell: '#efe9da', shellD: '#c7bfaa', antler: '#c9b48c', antlerD: '#8f7b58',
+  tallow: '#e9d9a2', moth: '#9a958c', mothD: '#6c675f', iron: '#4a4c52', ironL: '#7a7d84', ironH: '#a9acb3', rust: '#7c4a2c', rustL: '#a4673f',
+  oil: '#3a3a2c', oilL: '#5c5a44', horn: '#a8875a', hornD: '#6e5534', felt: '#7a756c', feltD: '#57534c', soot: '#2a2828', sootL: '#4c4848',
+  black: '#0d0d10', velvet: '#22142a', velvetL: '#3e2a48', amber: '#d8963a', amberL: '#f6d58c', white: '#f3f1ea', whiteG: '#c8c4bb', brass: '#b28a3a', brassL: '#e0bd6a', brassD: '#7d5e22',
+  bronze: '#b4873e', bronzeL: '#e3b86a', bronzeD: '#7a5524', copper: '#b06a3e', verd: '#5fa88a', wood: '#6e5136', woodD: '#4c3825', ash: '#a5875f', leather: '#5b3f2b', leatherD: '#3f2b1d',
+  linen: '#e6e0cf', linenD: '#bdb5a0', silk: '#16141a', silkL: '#3a3642', red: '#8c2f2a', paper: '#d9cfb4', ink: '#2a2620', glass: '#9fd8e6', glassD: '#5aa6bc', powder: '#4a4a4e', fire: '#f0a040', fireL: '#ffe090',
+  grey: '#7d8189', greyD: '#5a5e66', greyL: '#a7abb3',
+};
+function pic(draw) {
+  const c = document.createElement('canvas'); c.width = 40; c.height = 40; const g = c.getContext('2d');
+  const d = { r: (x, y, w, h, col) => { g.fillStyle = P[col] || col; g.fillRect(x, y, w, h); return d; }, p: (x, y, col) => d.r(x, y, 1, 1, col),
+    l: (x0, y0, x1, y1, col, w) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1); for (let i = 0; i <= n; i++) { const x = Math.round(x0 + (x1 - x0) * i / n), y = Math.round(y0 + (y1 - y0) * i / n); d.r(x - ((w || 1) >> 1), y - ((w || 1) >> 1), w || 1, w || 1, col); } return d; },
+    e: (cx, cy, rx, ry, col) => { for (let y = -ry; y <= ry; y++) for (let x = -rx; x <= rx; x++) if ((x * x) / (rx * rx) + (y * y) / (ry * ry) <= 1) d.p(cx + x, cy + y, col); return d; } };
+  draw(d);
+  const im = g.getImageData(0, 0, 40, 40), a = im.data, o = new Uint8ClampedArray(a);
+  for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) { const i = (y * 40 + x) * 4; if (a[i + 3]) continue; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X > 39 || Y > 39) continue; if (a[(Y * 40 + X) * 4 + 3]) { o[i] = 10; o[i + 1] = 10; o[i + 2] = 14; o[i + 3] = 255; break; } } }
+  g.putImageData(new ImageData(o, 40, 40), 0, 0);
+  const big = document.createElement('canvas'); big.width = 160; big.height = 160; const bg = big.getContext('2d'); bg.imageSmoothingEnabled = false; bg.drawImage(c, 0, 0, 160, 160); return big;
+}
+// ---- the shapes: [shape, main, light, dark, accent, detail]
+const SHAPE = {
+  blade: (d, m, l, k, a) => { d.l(8, 31, 29, 10, m, 3); d.l(9, 31, 29, 11, l); d.l(29, 10, 31, 8, l, 2); d.l(5, 28, 11, 34, k, 3); d.r(3, 33, 5, 5, a); },
+  knife: (d, m, l, k, a) => { d.l(12, 27, 27, 12, m, 3); d.l(13, 27, 27, 13, l); d.l(6, 33, 12, 27, k, 3); d.r(10, 26, 5, 2, a); },
+  club: (d, m, l, k, a) => { d.l(10, 35, 24, 15, k, 3); d.e(27, 11, 7, 7, m); d.e(26, 10, 3, 3, l); d.r(8, 33, 4, 4, a); },
+  maul: (d, m, l, k, a) => { d.l(8, 36, 22, 13, k, 4); d.r(14, 3, 22, 12, m); d.r(15, 4, 20, 3, l); d.r(14, 3, 3, 12, l); d.r(16, 13, 18, 2, a); },
+  pole: (d, m, l, k, a) => { d.l(8, 38, 28, 6, k, 3); d.l(28, 6, 32, 2, m, 3); d.l(28, 6, 34, 8, m, 2); d.p(31, 3, l); d.r(6, 36, 4, 3, a); },
+  flail: (d, m, l, k, a) => { d.l(6, 36, 16, 22, k, 3); for (let i = 0; i < 5; i++) d.e(18 + i * 3, 19 - i * 2, 2, 2, a); d.e(32, 9, 6, 6, m); d.e(31, 8, 2, 2, l); },
+  pistol: (d, m, l, k, a) => { d.l(4, 31, 13, 25, k, 4); d.l(13, 24, 34, 14, m, 3); d.l(14, 23, 34, 13, l); d.r(14, 24, 5, 4, m); d.l(18, 27, 20, 31, m); d.p(16, 23, a); d.p(17, 22, a); },
+  horn: (d, m, l, k, a) => { d.r(4, 28, 6, 5, k); d.l(9, 30, 22, 19, m, 4); d.l(10, 29, 22, 18, l); d.e(28, 14, 7, 8, m); d.e(29, 13, 5, 6, k); d.e(30, 12, 3, 4, 'black'); d.p(25, 8, a); },
+  bell: (d, m, l, k, a) => { d.r(18, 4, 4, 5, k); d.e(20, 18, 11, 12, m); d.r(9, 18, 23, 12, m); d.e(16, 15, 3, 6, l); d.r(8, 29, 25, 3, k); d.e(20, 33, 3, 3, a); },
+  reed: (d, m, l, k, a) => { d.l(8, 34, 30, 8, m, 4); d.l(9, 33, 30, 9, l); for (let i = 0; i < 4; i++) d.p(13 + i * 4, 28 - i * 4, k); d.e(31, 7, 3, 3, a); },
+  tine: (d, m, l, k, a) => { d.l(10, 36, 22, 10, m, 4); d.l(17, 22, 27, 17, m, 3); d.l(22, 10, 26, 3, m, 3); d.l(11, 35, 22, 11, l); d.l(9, 37, 4, 39, a, 2); d.l(12, 37, 14, 39, a); },
+  gauntlet: (d, m, l, k, a) => { d.e(20, 20, 10, 11, m); d.r(10, 24, 20, 11, m); d.e(10, 19, 3, 6, m); d.e(20, 17, 7, 6, l); d.r(10, 32, 20, 4, k); d.r(13, 33, 14, 2, a); },
+  hood: (d, m, l, k, a) => { d.e(20, 18, 12, 14, m); d.r(8, 22, 24, 15, m); d.e(20, 15, 10, 11, k); d.e(20, 20, 7, 9, a); d.l(8, 36, 13, 24, k); d.l(32, 36, 27, 24, k); },
+  cap: (d, m, l, k, a) => { d.e(20, 18, 12, 10, m); d.r(8, 18, 24, 6, m); d.e(18, 14, 5, 4, l); d.r(6, 23, 28, 3, k); d.r(18, 9, 4, 3, a); },
+  boots: (d, m, l, k, a) => { for (const ox of [3, 20]) { d.r(ox + 4, 6, 9, 22, m); d.r(ox + 4, 26, 15, 6, m); d.r(ox + 4, 6, 9, 3, k); d.r(ox + 5, 8, 2, 16, l); d.r(ox + 3, 32, 17, 3, a); } },
+  coat: (d, m, l, k, a) => { d.r(10, 7, 20, 30, m); d.r(5, 9, 6, 20, m); d.r(29, 9, 6, 20, m); d.r(15, 5, 10, 3, k); d.l(20, 8, 20, 36, k); d.r(11, 9, 3, 26, l); d.r(22, 14, 6, 6, a); },
+  robe: (d, m, l, k, a) => { d.e(20, 9, 7, 7, m); d.r(10, 14, 20, 24, m); d.r(6, 15, 5, 17, m); d.r(29, 15, 5, 17, m); d.r(12, 15, 3, 22, l); d.l(20, 15, 20, 37, k); d.r(10, 26, 20, 2, a); },
+  apron: (d, m, l, k, a) => { d.r(10, 6, 20, 31, m); d.r(12, 8, 16, 26, l); d.r(13, 9, 14, 24, m); d.l(10, 6, 14, 2, k); d.l(30, 6, 26, 2, k); d.r(13, 22, 14, 4, a); },
+  shield: (d, m, l, k, a) => { d.e(20, 20, 14, 15, m); d.e(18, 17, 9, 9, l); d.e(20, 20, 4, 4, a); d.e(20, 20, 14, 15, m) && 0; d.l(6, 20, 34, 20, k); },
+  plate: (d, m, l, k, a) => { d.e(20, 20, 13, 15, m); d.r(7, 6, 26, 4, k); d.e(20, 18, 10, 12, l); d.r(19, 7, 2, 28, k); d.r(7, 31, 26, 3, k); d.e(20, 16, 3, 3, a); },
+};
+// ---- the keepers. Each row: calling: [[weapon], [armour]], an entry: [shape, colours[4], name, stats, gift, lore, detail(d)?]
+const CALL = [['blade', 'Glass-Hand', 'sword, glass arm'], ['cantor', 'Cantor', 'sings: no blade'], ['corsair', 'Corsair', 'sword, pistol'], ['archivist', 'Catalogue Clerk', 'hands, pistol'], ['penitent', 'Flambeau Penitent', 'sword, hands'], ['quarry', 'Quarry-Hand', 'sword, strong back']];
+const KEEPERS = [
+  { title: 'The Flint-Back: the Antler Galleries (the Reach)', sub: 'Chalk, the black floorstone at the seam\'s foot, and antler picks left where they were put down that took root into a white forest. In the deepest gallery, a fret-crawler grown white with flint along its shell. (Phase 85, after Grime\'s Graves; Vol II: fret-crawlers "sever intervals, not flesh".)',
+    rows: {
+      blade: [['blade', ['flint', 'flintL', 'shell', 'shellD'], 'Floorstone Blade', 'sword · 6–12 · noise 0.5', 'Flint parts iron: armour does not blunt it.', 'Knapped from the floorstone, the seam of black flint the galleries were cut to reach. Its knapping is [PROPOSED].'],
+        ['gauntlet', ['shell', 'white', 'shellD', 'glass'], 'Shell Gauntlet', 'hands · armour 2', 'Over the glass hand: the glass arm\'s blows make half the noise.', 'A plate of the Flint-Back\'s white shell, bound over the glass. (The keeper\'s own trophy is such a plate.)']],
+      cantor: [['tine', ['antler', 'shell', 'antlerD', 'chalkD'], 'The Rooting Tine', 'sung · one Voice a hum · 2–6', 'Each hum mends you a little: the tending note runs down living antler.', 'A tine off a pick that took root in the chalk and is still putting out roots (Phase 85). Ilse Brennan\'s saying: trees hear breath before voice.'],
+        ['hood', ['moth', 'chalk', 'mothD', 'sootL'], 'Moth-Wing Hood', 'head · armour 1 · noise −0.2', 'Hush-moths do not come to your light.', 'Hush-moths come for the light in the galleries (Phase 85). Grey wings, sewn close.']],
+      corsair: [['pistol', ['iron', 'ironH', 'wood', 'flint'], 'Floorstone-Lock Pistol', 'shot · 9–18 · reach 9', 'A knapped floorstone in the lock: it never fails to strike, and hits more often.', 'A flintlock: "the pan flashed" (Book Two). The galleries\' flint is the best there is.'],
+        ['shield', ['shell', 'white', 'shellD', 'flint'], 'Shell Buckler', 'shield · armour 2', 'The Cacophony\'s bites do a third less through it.', 'A round of the Flint-Back\'s shell, a fret-crawler\'s: built against the things that sever intervals.']],
+      archivist: [['tine', ['antler', 'shell', 'antlerD', 'ink'], 'Tally-Tine', 'tine · 3–8 · blunt', 'Staggers what it hits.', 'A short antler tine notched along its length, as a pick-man kept count of his baskets [PROPOSED].'],
+        ['apron', ['leather', 'tallow', 'leatherD', 'tallow'], 'Lamp-Keeper\'s Apron', 'body · armour 3', 'In the galleries your lamp burns twice as long.', 'Pockets of tallow, for the niches\' cups (Phase 85: "your lamp burns down, and every niche has a tallow-cup").']],
+      penitent: [['maul', ['antler', 'shell', 'antlerD', 'chalkD'], 'Antler-Crown Maul', 'maul · 8–15 · two hands', 'Twice against the armoured.', 'The crown of a rooted pick, roots and all, on its own beam. The Antler Pick "breaks armour" (Phase 85).'],
+        ['robe', ['chalk', 'white', 'chalkD', 'flint'], 'Chalk-Whitened Habit', 'body · armour 6 · noise −0.3', 'Standing still, the Hush leans in half as fast.', 'The galleries are still, "and stillness is the Hush\'s" (Phase 85). A habit for a man who keeps still.']],
+      quarry: [['club', ['flint', 'flintL', 'shell', 'shellD'], 'Ridge-Flint', 'flint · 5–12 (as it is now)', 'Unchanged: the Flint-Back\'s own leaving, now the Quarry-Hand\'s.', 'A ridge of black flint off its back, set in a fist of white shell. "Nobody knapped it. It grew its edge." (Phase 98)'],
+        ['gauntlet', ['leather', 'chalk', 'leatherD', 'flint'], 'Knapper\'s Leathers', 'hands · armour 2', 'Blows with flint stagger.', 'A stonecutter\'s gloves, white with chalk, a flint-scar across each palm.']],
+    } },
+  { title: 'The Standing Note: the Dry Flume (the Reach)', sub: 'An engine-house two hundred years dry: iron galleries on iron columns round the engine\'s beam, the root\'s great fall lighting it, and under the beam a mire-drone whose one note is the note the engine made when it ran. (Phase 85.)',
+    rows: {
+      blade: [['blade', ['iron', 'ironH', 'rust', 'brass'], 'Piston-Rod Sword', 'sword · 6–13 · reach 1.65', 'Long as a rod off the beam: it keeps foes at length.', 'Filed from a rod of the beam engine, its gauge-marks still on it [PROPOSED].'],
+        ['gauntlet', ['iron', 'ironH', 'rust', 'brass'], 'Engine-Man\'s Gauntlet', 'hands · armour 3', 'A proctor\'s hand-press cannot lock the glass arm rigid.', 'Riveted iron for the beam\'s nuts; the press "tuned to 741" (the game\'s Office) finds nothing to ring on.']],
+      cantor: [['reed', ['horn', 'antler', 'hornD', 'brass'], 'The Standing Note\'s Reed', 'sung · one Voice a hum · 3–8', 'While she holds it, the Root note\'s ward lasts twice as long.', 'Now hers to sing with: "the reed out of the Standing Note\'s throat ... Held near iron, it hums the one note it ever made." (Phase 98; it was a trophy.)'],
+        ['cap', ['felt', 'feltD', 'feltD', 'brass'], 'Pump-Hall Muffler', 'head · armour 1 · noise −0.3', 'Songs make a third less noise.', 'The engine-men\'s felt, against two hundred years of one note.']],
+      corsair: [['pistol', ['iron', 'ironH', 'wood', 'brass'], 'Gauge-Barrel Pistol', 'shot · 10–18 · reach 10', 'Armour does not blunt its shot.', 'A pistol rebored from a gauge-pipe off the engine [PROPOSED].'],
+        ['coat', ['oil', 'oilL', 'black', 'brass'], 'Flume-Man\'s Oilskins', 'body · armour 4', 'Water does not slow you.', 'For the flume and the root\'s great fall. (The place\'s Sluice-Boots are silent in water; these are swift.)']],
+      archivist: [['club', ['iron', 'ironH', 'rust', 'ironL'], 'Beam-Key', 'key · as it is now', 'Unchanged: the Standing Note\'s own leaving, now the Clerk\'s.', '"An engine-man\'s key for the great nuts of the beam ... When it strikes, it rings." (Phase 98)'],
+        ['coat', ['leather', 'paper', 'leatherD', 'ink'], 'Engine-Man\'s Ledger Coat', 'body · armour 4', 'Locks are easier to pick (Lockpicking +15).', 'Pockets of drawings of the engine\'s works: a clerk who reads them reads a lock.']],
+      penitent: [['maul', ['iron', 'ironH', 'rust', 'ironL'], 'Sluice-Wheel Spanner', 'spanner · 8–15 · two hands', 'Knocks down what it hits.', 'The spanner that wound the sluice. Phase 85: the sluice that "came down once".'],
+        ['robe', ['sootL', 'ironL', 'soot', 'fire'], 'Stoker\'s Smock, Scorched', 'body · armour 7 · noise −0.2', 'Fire does half harm.', 'The firemen\'s smock from the engine\'s boiler-hole, scorched black at the hem.']],
+      quarry: [['maul', ['iron', 'ironH', 'woodD', 'rust'], 'Engine Sledge', 'sledge · 10–19 · two hands', 'Staggers even the armoured.', 'The sledge that drove the beam\'s wedges home.'],
+        ['boots', ['leather', 'leatherD', 'leatherD', 'iron'], 'Iron-Toed Boots', 'feet · armour 3', 'Falls do half harm.', 'For the iron galleries on their iron columns, high over the pit.']],
+    } },
+  { title: 'The Lamplighter of the Seventh Chain: the Tiers (the Heights)', sub: 'Below the line, in the shade: the Umbral folk\'s black cloth, mirrors kept in black velvet bags, the hanging square on its four chains. And a Flambeau who stayed below when his chapter went up, "and burns what the dark has kept". (Phase 92; Book Two ch. 9.)',
+    rows: {
+      blade: [['flail', ['iron', 'ironH', 'ironL', 'iron'], 'Chain-Link Flail', 'flail · 6–14 · reach 1.5', 'It comes round a guard: it hits more often.', 'Five links of the Seventh Chain on an iron haft [PROPOSED]. The square hangs "on four chains".'],
+        ['gauntlet', ['soot', 'sootL', 'black', 'glass'], 'Soot Wraps', 'hands · armour 1 · noise −0.2', 'Glass-fire does not catch on the glass arm: fire does half harm.', 'Black cloth, wound over the glass and sooted, so that the light does not find it.']],
+      cantor: [['bell', ['brass', 'brassL', 'brassD', 'felt'], 'The Felt-Clapper Bell', 'sung · one Voice a hum · 3–8 · noise ⅓', 'Her hum through it carries no further than the room: a third of the noise.', 'The harbourmaster\'s kind: "a bell with a felt clapper" (Book Two, canon). The Tiers are a place of no sound.'],
+        ['hood', ['red', 'rustL', 'soot', 'amber'], 'The Lamplighter\'s Hood', 'head · as it is now', 'Unchanged: the Lamplighter\'s own leaving, now the Cantor\'s.', 'A Flambeau\'s hood, "the red of banked coals" (Book One ch. 7), gone rust-black in seven years below the line (Phase 92).']],
+      corsair: [['pole', ['iron', 'ironH', 'wood', 'iron'], 'Pole-Man\'s Gaff', 'gaff · 6–12 · reach 2.0', 'Hooks a foe back two yards.', 'The harbourmaster walks with "two pole-men in her shadow" (Book Two, canon).'],
+        ['coat', ['black', 'silkL', 'black', 'velvet'], 'Umbral Black Coat', 'body · armour 4 · noise −0.2', 'In shade, foes see you a yard less far.', 'The Tiers "sell it by the bolt" (Book Two): black cloth for those who live under the line.']],
+      archivist: [['knife', ['iron', 'ironH', 'woodD', 'amber'], 'Wick-Trimmer', 'knife · 3–8 · noise 0.4 · quick', 'Quick and nearly silent.', 'The Lamplighter\'s scissors-blade for wicks, straightened [PROPOSED].'],
+        ['coat', ['velvet', 'velvetL', 'black', 'glass'], 'Velvet Mirror-Coat', 'body · armour 3', 'The Bleach takes you a breath later outside the shade.', 'Lined with the black velvet the harbourmaster keeps mirrors in, "returned when you leave the chains" (Book Two, canon).']],
+      penitent: [['flail', ['brass', 'brassL', 'iron', 'iron'], 'Censer on a Chain', 'censer · 6–13 · reach 1.6', 'Its smoke: what it strikes staggers and loses sight of you.', 'A Flambeau\'s censer: on the chain the Flambeaux walk "each in the light of his own censer" (Phase 95). You walked eleven years behind the fire.'],
+        ['robe', ['linen', 'white', 'sootL', 'soot'], 'Grey-Sooted Robe', 'body · armour 6', 'Glass-fire does half harm.', 'The Lamplighter\'s white robe, "gone grey with soot" (Phase 89).']],
+      quarry: [['maul', ['iron', 'ironH', 'woodD', 'ironL'], 'Chain-Hammer', 'hammer · 9–18 · two hands', 'Twice against the armoured.', 'The hammer that knocks out a goods-cage\'s pin (Phase 92) [PROPOSED as a weapon].'],
+        ['boots', ['black', 'silkL', 'black', 'iron'], 'Plank-Walker\'s Boots', 'feet · armour 2 · noise −0.3', 'Footsteps on planks and chains make no sound.', 'For the hanging square and the walkways of black planks.']],
+    } },
+  { title: 'The Nineteen: the Winch-Deep (the Heights)', sub: 'Nineteen men lost to jerking tethers, cohered into one working shape of voltage, hauling on a chain already made fast. Vol II\'s Static Remnant, "human-shaped voltage"; Winchmaster Bardo "runs the tether-chains. Swears beautifully." (Phase 94.)',
+    rows: {
+      blade: [['blade', ['iron', 'ironH', 'leather', 'glass'], 'Tether-Cutter', 'sword · 7–13', 'Cuts the Remnant\'s kind: twice against things of voltage and static.', 'A heavy blade for cutting a fouled tether before it jerks [PROPOSED].'],
+        ['gauntlet', ['leather', 'leatherD', 'leatherD', 'iron'], 'Brake-Gloves', 'hands · as they are now', 'Unchanged: the Nineteen\'s own leaving, now the Glass-Hand\'s.', 'Black leather, the palms faced with iron scale for the brake-wheel (Phase 94).']],
+      cantor: [['horn', ['brass', 'brassL', 'brassD', 'iron'], 'The Winch-Room Hailer', 'sung · two Voice · a cone, 7', 'Sung through it, the hauling count: every Remnant and every chain-worked foe in front stops for three seconds.', 'Bardo\'s hailing-horn for the Chain-Yards; the haul goes "on a beat" (Phase 94).'],
+        ['cap', ['leather', 'leatherD', 'leatherD', 'iron'], 'Winchman\'s Cap', 'head · as it is now', 'Unchanged: from the Chain-Crew set, now hers.', 'Padded leather with an iron plate riveted over the crown (Phase 94).']],
+      corsair: [['pistol', ['iron', 'ironH', 'woodD', 'copper'], 'Chain-Yard Hand-Gun', 'shot · 10–19', 'On a walkway, it never knocks you off your feet.', 'A yard-guard\'s short gun [PROPOSED].'],
+        ['coat', ['leather', 'leatherD', 'black', 'iron'], 'Tether-Harness Coat', 'body · armour 5', 'A tether\'s jerk does not throw you: you keep your feet.', 'Vol II\'s tether jerk: "Everything on the walkway weighs four ..." (Phase 94).']],
+      archivist: [['club', ['iron', 'ironH', 'ink', 'red'], 'The Notched Link', 'link · 4–9 · blunt', 'Each blow counts: the nineteenth blow on one foe does double.', 'Bardo cut a tally of his nineteen into his winch housing (Vol II, canon). The link was the keeper\'s trophy.'],
+        ['coat', ['grey', 'greyL', 'greyD', 'paper'], 'Bardo\'s Tally-Coat', 'body · armour 4', 'You see how hurt a foe is.', 'A coat with the nineteen names in its lining [PROPOSED].']],
+      penitent: [['maul', ['iron', 'ironH', 'ironL', 'brass'], 'Capstan Bar', 'bar · 8–16 · two hands', 'Knocks down.', 'A bar out of the old capstan the Nineteen turn (Phase 94).'],
+        ['robe', ['grey', 'greyL', 'greyD', 'glass'], 'Grounding Robe', 'body · armour 7', 'Static and voltage do half harm.', 'Wired with copper to the ground, as the yards wire their chains [PROPOSED].']],
+      quarry: [['maul', ['iron', 'ironH', 'woodD', 'iron'], 'Brake-Lever', 'lever · as it is now', 'Unchanged: from the Chain-Crew set, now the Quarry-Hand\'s.', 'The spare lever of an old winch: black iron as long as an oar (Phase 94).'],
+        ['apron', ['leather', 'leatherD', 'leatherD', 'iron'], 'Haul-Leathers', 'body · armour 7', 'Standing still, nothing can move you: a third less harm.', 'A hauling-man\'s leathers, iron at the shoulder where the chain lies.']],
+    } },
+  { title: 'Brother-Captain Aurel Sant: the Pilgrim Chain (the Heights)', sub: 'The far end of the chain, the steps, glass-fire: "his faith is in good repair: the fire stands as high as his forearm". He is not killed. His fire goes out. (Phase 95; Book Two ch. 13 and 14.)',
+    rows: {
+      blade: [['blade', ['iron', 'ironH', 'linen', 'amber'], 'Bearer\'s Sword', 'sword · 6–13', 'Glass-fire does not burn the glass arm.', 'The plain sword a bearer carries behind the fire [PROPOSED].'],
+        ['gauntlet', ['linen', 'white', 'linenD', 'amber'], 'Bearer\'s Mitts', 'hands · armour 1', 'Carrying fire is safe: fire does half harm.', 'White linen, for carrying the censers.']],
+      cantor: [['bell', ['linen', 'white', 'linenD', 'amber'], 'The Pure-Note Bowl', 'sung · one Voice a hum · 3–8', 'Hummed round its rim, it holds a Flambeau\'s fire down: glass-fire patches near you go out.', 'The Pure Note is "sounded at the Altar every dawn by the Church\'s choirs" (Book Three). A bowl of the Church\'s, sung against itself.'],
+        ['hood', ['silk', 'silkL', 'black', 'amber'], 'Bearer\'s Cowl', 'head · as it is now', 'Unchanged: from the Pilgrim Chain set, now hers.', 'Black silk cut from the same bolt as the canopies (Phase 95).']],
+      corsair: [['pistol', ['brass', 'brassL', 'woodD', 'fire'], 'Censer-Lock Pistol', 'shot · 9–18', 'Its shot carries a spark: what it hits burns for a moment.', 'A pistol with a censer\'s ember-cup for a pan [PROPOSED].'],
+        ['boots', ['linen', 'white', 'linenD', 'amber'], 'Pilgrim\'s Sandals', 'feet · as they are now', 'Unchanged: from the Pilgrim Chain set, now the Corsair\'s.', 'Rope soles and linen straps bleached white (Phase 95).']],
+      archivist: [['knife', ['iron', 'ironH', 'paper', 'red'], 'Warrant-Knife', 'knife · 3–8', 'Quick and nearly silent.', 'The folded paper he lays beside the stave is a warrant (Phase 95); a clerk\'s knife cut it.'],
+        ['coat', ['linen', 'white', 'linenD', 'red'], 'Pilgrim\'s Robe', 'body · as it is now', 'Unchanged: from the Pilgrim Chain set, now the Clerk\'s.', 'Plain white linen to the ankle, a number at the neck (Phase 95).']],
+      penitent: [['maul', ['soot', 'sootL', 'iron', 'amber'], 'The Dark Stave', 'stave · as it is now', 'Unchanged: Sant\'s own leaving, now the Penitent\'s, and his alone.', '"Glass-fire burns on its bearer\'s faith. This one is waiting for somebody\'s." (Phase 95)'],
+        ['robe', ['linen', 'white', 'linenD', 'fire'], 'Flambeau\'s Penance-Robe', 'body · armour 8', 'Fire does half harm, and the Flambeaux take you for one of theirs until you are close.', 'You carried for the Flambeaux eleven years.']],
+      quarry: [['maul', ['linen', 'white', 'iron', 'amber'], 'Altar-Step Hammer', 'hammer · 9–18 · two hands', 'Staggers even the armoured.', 'A mason\'s hammer from the Altar\'s steps [PROPOSED].'],
+        ['shield', ['linen', 'white', 'linenD', 'amber'], 'Canopy-Pole Pavise', 'shield · armour 3', 'Fire does not reach behind it.', 'A pavise of the canopies\' poles and cloth: "under one ring of canopies" (Phase 95).']],
+    } },
+  { title: 'The Tallyman: the White Mile (the Heights)', sub: 'Across the widest gap in the old Glassmarket, by night, a scavenger of the line who counts the market\'s people. Nine, where there were fourteen. He is met, not fought: what he gives, he gives. (Phase 97; Book Two, Part Two, ch. 9 to 12.)',
+    rows: {
+      blade: [['blade', ['black', 'silkL', 'black', 'glass'], 'Black-Wrapped Blade', 'sword · 6–12 · noise 0.5', 'The Unison hears it at half the distance.', 'Wrapped black, as the scavengers wrap everything that might shine [PROPOSED].'],
+        ['gauntlet', ['silk', 'silkL', 'black', 'white'], 'Scavenger\'s Gloves', 'hands · as they are now', 'Unchanged: from the Scavenger\'s Blacks, now the Glass-Hand\'s.', 'Black gloves darned in black, one finger once darned in white (Phase 97).']],
+      cantor: [['horn', ['silk', 'silkL', 'black', 'glass'], 'The Counting-Pipe', 'sung · one Voice · 3–8', 'Her count through it: what hunts by sound is turned aside for a while.', 'The Unison "hunts by sound" (Series Bible). He counts; she sings the count [PROPOSED].'],
+        ['hood', ['silk', 'silkL', 'black', 'white'], 'Scavenger\'s Wrap', 'head · as it is now', 'Unchanged: from the Scavenger\'s Blacks, now hers.', 'Black cloth wound round head and face until only the eyes show (Phase 97).']],
+      corsair: [['pole', ['iron', 'ironH', 'silk', 'black'], 'The Tallyman\'s Hook', 'hook · as it is now', 'Unchanged: his second hook, now the Corsair\'s.', '"The pole is notched from end to end, five and a bar, five and a bar." (Phase 97)'],
+        ['coat', ['silk', 'whiteG', 'black', 'white'], 'Scavenger\'s Coat', 'body · as it is now', 'Unchanged: from the Scavenger\'s Blacks.', 'A long black coat, one whole side gone the colour of bone (Phase 97).']],
+      archivist: [['knife', ['iron', 'ironH', 'black', 'white'], 'Tally-Knife', 'knife · 3–8 · quick', 'Notches a foe: the third blow on one foe does double.', 'Five and a bar: the knife that cut the notches [PROPOSED].'],
+        ['coat', ['black', 'silkL', 'black', 'paper'], 'Counter\'s Coat', 'body · armour 4 · noise −0.2', 'You see how many foes are near, and where.', 'He counts the ones still standing (Phase 97).']],
+      penitent: [['pole', ['ash', 'antler', 'black', 'black'], 'Black-Cloth Pole', 'pole · 7–13 · two hands', 'Finds where the line is: the Bleach shows a breath before it takes you.', 'A scavenger\'s ash pole with a black cloth on a crossbar at its head, "for finding where the Bleach is too strong" (Phase 92).'],
+        ['robe', ['black', 'silkL', 'black', 'whiteG'], 'Line-Walker\'s Blacks', 'body · armour 6 · noise −0.3', 'The Unison hears you at half the distance.', 'All black, for under the line [PROPOSED].']],
+      quarry: [['maul', ['whiteG', 'white', 'iron', 'black'], 'Glassmarket Sledge', 'sledge · 9–18 · two hands', 'Twice against the armoured.', 'For breaking what the market left standing [PROPOSED].'],
+        ['boots', ['black', 'silkL', 'black', 'black'], 'Felt-Wrapped Boots', 'feet · armour 2 · noise −0.4', 'Footsteps near the Unison make no sound.', 'Black felt over the boots for the ninth tier\'s stone [PROPOSED].']],
+    } },
+  { title: 'The Stray: Magazine Four, Null-Watch (the Rift)', sub: 'A Carillon Legionnaire left with the Watch to guard the powder, whose core has begun remembering (Vol II: the Legion-Stray). It says a cradle-song, three lines of four, over and over; say the fourth and it stands down. In the magazine, a shot fired is the end of it. (Phase 100.)',
+    rows: {
+      blade: [['blade', ['bronze', 'bronzeL', 'bronzeD', 'glass'], 'Bell-Bronze Shard Blade', 'sword · 7–13 · bronze', 'Rings against the Cacophony as a bell does.', 'A shard of the Legionnaire\'s bell-cast plate, ground to an edge [PROPOSED].'],
+        ['gauntlet', ['felt', 'feltD', 'feltD', 'bronze'], 'Magazine Felts, Hands', 'hands · armour 1 · noise −0.3', 'Your blows strike no spark.', 'From the rack of felt overshoes "grey with powder" (Phase 100), cut for the hands.']],
+      cantor: [['bell', ['bronze', 'bronzeL', 'bronzeD', 'copper'], 'The Cradle-Bell', 'sung · one Voice · 3–8', 'While she holds it, a Legion core that hears her sing stands down for a breath.', 'A small bell of the Legion\'s bronze. The Stray stands down to the fourth line of its cradle-song (Phase 100).'],
+        ['hood', ['grey', 'greyL', 'greyD', 'powder'], 'Powder-Grey Hood', 'head · armour 1', 'The Stray\'s song: your Songs cost a third less Voice in the Rift.', 'Grey wool, grey with powder [PROPOSED].']],
+      corsair: [['pistol', ['copper', 'bronzeL', 'woodD', 'verd'], 'Copper Magazine Pistol', 'shot · 9–17', 'Copper strikes no spark: it can be fired in a magazine.', 'Magazine Four\'s copper, "no iron anywhere" (Phase 100, the keg-mallet).'],
+        ['coat', ['grey', 'greyL', 'greyD', 'white'], 'Powder-Monkey\'s Coat', 'body · armour 5', 'Blasts do half harm.', 'A magazine-man\'s coat [PROPOSED].']],
+      archivist: [['club', ['copper', 'bronzeL', 'ash', 'verd'], 'Magazine Mallet', 'mallet · as it is now', 'Unchanged: the Stray\'s own leaving, now the Clerk\'s.', 'A keg-mallet of copper gone green at the ends (Phase 100).'],
+        ['coat', ['grey', 'paper', 'greyD', 'ink'], 'Magazine-Book Coat', 'body · armour 4', 'A Legion core says its name to you when you are near.', 'The magazine\'s book in its pocket; "you can read a Legionnaire\'s name off its bell" (the Clerk\'s calling).']],
+      penitent: [['maul', ['bronze', 'bronzeL', 'woodD', 'bronzeD'], 'Bell-Clapper Maul', 'maul · 8–16 · two hands · bronze', 'Rings: the Cacophony it strikes stops for a breath.', 'The clapper out of a Legion bell, on a haft [PROPOSED].'],
+        ['plate', ['bronze', 'bronzeL', 'bronzeD', 'glass'], 'Stray\'s Bell-Plate', 'body · armour 12 · noise 1.4', 'The best armour of the Rift, and as loud as the Legion\'s.', 'The Legionnaire\'s cuirass, bell-cast ("the best protection in the Reach, and the loudest", the game\'s Carillon Bell-Plate).']],
+      quarry: [['maul', ['copper', 'bronzeL', 'woodD', 'verd'], 'Keg-Ram', 'ram · 10–19 · two hands', 'Staggers even the armoured, and strikes no spark.', 'A copper-shod ram for driving keg-hoops [PROPOSED].'],
+        ['boots', ['felt', 'feltD', 'feltD', 'powder'], 'Magazine Overshoes, Heavy', 'feet · armour 2 · noise −0.4', 'Silent on stone.', '"A rack of felt overshoes for the magazines" (Phase 100). The heavy pair.']],
+    } },
+];
+const which = new URLSearchParams(location.search).get('set') | 0, K = KEEPERS[which], root = document.getElementById('sheet');
+root.innerHTML = '<h1>' + K.title + '</h1><p class="sub">' + K.sub + ' Prototypes, for your ruling: nothing is in the game yet. <span style="color:#9fc08a">Green</span> marks a piece the keeper already leaves, now given to one calling.</p>';
+const tb = document.createElement('table'); tb.innerHTML = '<tr><th>Calling</th><th>Weapon</th><th>Armour</th></tr>'; root.appendChild(tb);
+for (const [id, name, note] of CALL) {
+  const tr = document.createElement('tr'), c0 = document.createElement('td'); c0.className = 'cl'; c0.innerHTML = name + '<small>' + note + '</small>'; tr.appendChild(c0);
+  for (const it of K.rows[id]) {
+    const td = document.createElement('td'), box = document.createElement('div'); box.className = 'item';
+    const [shape, cols] = it; box.appendChild(pic((d) => SHAPE[shape](d, ...cols)));
+    const kept = /^Unchanged/.test(it[4]);
+    const tx = document.createElement('div'); tx.innerHTML = '<div class="nm">' + it[2] + (kept ? ' <i>(already left)</i>' : '') + '</div><div class="st">' + it[3] + '</div><div class="fx">' + it[4] + '</div><div class="lo">' + it[5] + '</div>'; box.appendChild(tx); td.appendChild(box); tr.appendChild(td);
+  }
+  tb.appendChild(tr);
+}
+</script>
+</body></html>

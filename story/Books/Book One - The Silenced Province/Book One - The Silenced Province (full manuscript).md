@@ -4084,7 +4084,7 @@ At dusk, the archivist called Sable went down into the Weeping Plaza to read to 
 
 They were not dead. She was careful about that, in the Ledger and in her head, because the distinction had cost seventy-four thousand people everything they had and the least she could do was keep it. *Dead* was a thing with an entry and an end date. These had neither. The Office's word for them was *residual*; the word in the villages was *Hollow*; the word Sable used in the Ledger, because it was the only honest one, was *unnamed*.
 
-The plaza had been the civic heart of Whisper-Grove: a square of white marble the size of four fields, with a colonnade on three sides and the Moot-house on the fourth, and a shallow ornamental basin down the middle of it in which the city had once floated lamps on festival nights. When the Anchor of Memory was drilled in 416, the water table had come up. Now the plaza stood under a foot of still water from end to end, the colonnade rose out of it like a row of teeth, and at dusk the water lit itself: a cold lilac phosphorescence, no brighter than a candle but everywhere at once, so that the whole square glowed from underneath and the mist over it glowed too, and everything that moved in it cast its shadow upward onto the fog.
+The plaza had been the civic heart of Whisper-Grove: a square of white marble a mile on a side, laid round the foot of the Weeping Canopy, with a colonnade on three sides and the Moot-house on the fourth, and a shallow ornamental basin running round the roots in which the city had once floated lamps on festival nights. When the Anchor of Memory was drilled in 416, the water table had come up. Now the plaza stood under a foot of still water from end to end, the colonnade rose out of it like a row of teeth, and at dusk the water lit itself: a cold lilac phosphorescence, no brighter than a candle but everywhere at once, so that the whole square glowed from underneath and the mist over it glowed too, and everything that moved in it cast its shadow upward onto the fog.
 
 Sable came down the Moot-house steps into the water with her skirts already sodden from three years of it, and the Bound Ledger came with her, floating at her left elbow at the height of a writing-desk, open, its pages turning themselves.
 
@@ -5639,7 +5639,7 @@ They put her down in the deep woods nine miles north-east, because they had no c
 
 The second shot from the cutter's long gun had not missed. It had gone in through the skirt and clipped the number-three lift-tank, and drift-glass does not explode; it *weeps*, very slowly, a cobalt vapour that takes the lift with it, and by the fourth mile the *Kestrel* was flying nose-high and crabbing and Pennick had stopped arguing, which frightened Vane more than the gun had.
 
-They came down in a clearing of silver willows with the keel in the moss and the envelope sagging over them like a tent, four hundred yards from a long black building that had once had a roof.
+She came in too low and crabbing, and her keel took the ridge of a long black building in the trees and went through its rotten roof at the east end, slates and beams going down under her, before she sank clear of it. They came down in a clearing of silver willows beyond it, with the keel in the moss and the envelope sagging over them like a tent, four hundred yards from the hole she had made.
 
 Sable looked at it for a while in the last of the light.
 
@@ -5677,7 +5677,7 @@ She did it at the foot of the willow where she had put her bedroll, in the dark,
 
 "One. The scriptorium at the Veil-house. Cold stone, tallow, wet wool, vinegar, because we cleaned the desks on the last day of every month. Fourteen desks. Mine by the second window."
 
-Four hundred yards away, through the trees, the Veil-house itself stood with no roof on it and eleven hundred years of records rotting in its cellars, and she had not gone to look, and was not going to.
+Four hundred yards away, through the trees, the Veil-house itself stood with the *Kestrel*'s wound torn through its roof and eleven hundred years of records rotting in its cellars, and she had not gone to look, and was not going to.
 
 "Two. My name is—"
 

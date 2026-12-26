@@ -576,7 +576,7 @@ const MOTION10 = (() => {
         if (pre) {
           try {
             // the foe's swing came up this tick (its cooldown was reset), it was close enough to be a blow, and nothing landed
-            if (pre.cool - dt <= 0 && e.cool > 0.4 && SPK.hurt === pre.hurt && !G.dead && e.def && !e.def.crossbow && Math.hypot(e.x - Engine.cam.x, e.y - Engine.cam.y) <= (e.def.reach || 1.2) + 0.6) {
+            if (pre.cool - dt <= 0 && e.cool > 0.4 && SPK.hurt === pre.hurt && !G.dead && e.def && Math.hypot(e.x - Engine.cam.x, e.y - Engine.cam.y) <= (e.def.reach || 1.2) + 0.6) {
               fireParry({ x: e.x, y: e.y, kind: pre.win ? 'parry' : 'block' });
             }
           } catch (err) { console.warn('motion10 parry check failed', err); }

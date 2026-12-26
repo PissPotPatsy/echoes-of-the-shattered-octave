@@ -372,6 +372,30 @@ const SMALLLIFE = (() => {
     const density = () => clamp(typeof GFX.particles === 'number' ? GFX.particles : 1, 0, 1.5);
   const crowsAwake = () => G.tod > 0.27 && G.tod < 0.76;
   const enabled = () => !!GFX.critters && !!G.map && G.state !== 'title';
+  // ---------------------------------------------------------------- co-op (Phase 195)
+  // The owner, 12 and 13 Dec 2026: "in co op the other player should see exactly what the first player sees." The host's
+  // page alone keeps crows, rats and the cat (its own dice, its own map entries, its graphics density), and they take
+  // fright at either traveller. The guest keeps none of its own: js/sync19.js brings it the host's, each with its frame of
+  // the moment and its height in the air (wire / mirror / show below). Nobody joined: everything here is as before, the
+  // same numbers and the same draws.
+  const SY = () => (typeof SYNC19 === 'object' && SYNC19 ? SYNC19 : null);
+  const isGuest = () => { const s = SY(); try { return !!(s && s.isGuest()); } catch (err) { return false; } };
+  // the guest's traveller on this map with its pace ({ x, y, v, moving, run }, from SYNC19.guestHere); null with nobody joined
+  function partnerHere() { const s = SY(); try { return s && s.guestHere ? s.guestHere() : null; } catch (err) { return null; } }
+  // how near a traveller at this pace may come before the creature takes fright (crow, rat, the cat)
+  const scareR = (kind, pace) => kind === 'crow' ? (pace.run ? 7 : pace.moving ? 3.4 : 2.1) : kind === 'rat' ? (pace.run ? 5 : pace.moving ? 2.7 : 1.5) : (pace.run ? 5.2 : pace.moving ? 1.15 : 0);
+  // the traveller this creature fears ({ x, y, pace, dist }): the host (the camera), or in co-op the guest when the guest
+  // is the nearer fright of the two, by each one's own fright radius
+  function startler(kind, e, cam, hostPace, g) {
+    const dist = Math.hypot(e.x - cam.x, e.y - cam.y);
+    const feared = { x: cam.x, y: cam.y, pace: hostPace, dist };
+    if (!g) return feared;
+    const gd = Math.hypot(e.x - g.x, e.y - g.y);
+    const rh = scareR(kind, hostPace), rg = scareR(kind, g);
+    if (rg > 0 && (rh <= 0 || gd / rg < dist / rh)) { feared.x = g.x; feared.y = g.y; feared.pace = g; feared.dist = gd; }
+    return feared;
+  }
+  const nearPartner = (g, x, y, r) => !!g && Math.hypot(x - g.x, y - g.y) < r;
 
   function openAt(x, y) {
     const m = G.map; if (!m || x < 1 || y < 1 || x >= m.w - 1 || y >= m.h - 1) return false;
@@ -391,11 +415,16 @@ const SMALLLIFE = (() => {
     return d;                                   // distance to the nearest light: bigger = darker
   }
 
+  // what a crow and a rat are, by their standing picture: shared with the guest's copies (mirror below) and js/hunters13.js
+  const KINDS = {
+    crow_stand: { kind: 'crow', scale: 0.36, label: 'A crow' },
+    rat_idle: { kind: 'rat', scale: 0.2, label: 'A rat' },
+  };
   function makeCritter(kind, x, y) {
-    const crow = kind === 'crow';
+    const crow = kind === 'crow', sprite = crow ? 'crow_stand' : 'rat_idle', k = KINDS[sprite];
     const e = {
-      kind: 'deco', sprite: crow ? 'crow_stand' : 'rat_idle', x, y, scale: crow ? 0.36 : 0.2, solid: false, radius: 0.1,
-      nopick: true, transient: true, _decor: true, label: crow ? 'A crow' : 'A rat',
+      kind: 'deco', sprite, x, y, scale: k.scale, solid: false, radius: 0.1,
+      nopick: true, transient: true, _decor: true, label: k.label,
       _sl: { kind, st: crow ? 'peck' : 'idle', t: 1 + L.rng() * 3, ph: L.rng() * 6, tx: x, ty: y, lift: 0, flip: false, face: 1, vx: 0, vy: 0, fp: 0, stuck: 0, home: [x, y] },
     };
     return e;
@@ -406,7 +435,8 @@ const SMALLLIFE = (() => {
   }
   function populate() {
     clearCritters(); L.mapId = G.map ? G.mapId : null; L.lamps = null;
-    if (!enabled()) return;
+    if (!enabled() || isGuest()) return;   // (a co-op guest shows the host's own, from js/sync19.js: no dice drawn here)
+    const g = partnerHere();
     upgradeArt();
     const id = G.mapId, m = G.map, d = density();
     const kind = m.outdoor && CROWS[id] ? 'crow' : RATS[id] ? 'rat' : null;
@@ -420,6 +450,7 @@ const SMALLLIFE = (() => {
         const x = 1.5 + L.rng() * (m.w - 3), y = 1.5 + L.rng() * (m.h - 3);
         if (!openAt(x, y)) continue;
         if (Math.hypot(x - c.x, y - c.y) < (kind === 'crow' ? 6 : 5)) continue;
+        if (nearPartner(g, x, y, kind === 'crow' ? 6 : 5)) continue;   // (co-op: not at the guest's feet either)
         if (kind === 'rat' && wallsAround(x, y) === 0) continue;
         const e = makeCritter(kind, x, y);
         if (kind === 'crow' && !crowsAwake()) { e.hidden = true; e._sl.st = 'gone'; e._sl.t = 5 + L.rng() * 10; }
@@ -437,35 +468,38 @@ const SMALLLIFE = (() => {
   function face(e, dx) {                // screen-space facing from a world movement
     const c = Engine.cam, across = dx[0] * -Math.sin(c.dir) + dx[1] * Math.cos(c.dir);
     if (across < -0.05) e._sl.flip = true; else if (across > 0.05) e._sl.flip = false;
+    if (dx[0] || dx[1]) e._sl.hd = Math.atan2(dx[1], dx[0]);   // the way it last went, in the world (a co-op guest faces it so)
   }
   const fare = (e) => e._sl;
 
   // crow landing spot: open ground away from the player, in sight of the take-off point
   function landingSpot(e, away) {
-    const r = L.rng, c = Engine.cam;
+    const r = L.rng, c = Engine.cam, g = partnerHere();
     for (let k = 0; k < 10; k++) {
       const a = away + (r() - 0.5) * 2.4, d = 7 + r() * 7, x = e.x + Math.cos(a) * d, y = e.y + Math.sin(a) * d;
-      if (!openAt(x, y) || Math.hypot(x - c.x, y - c.y) < 5) continue;
+      if (!openAt(x, y) || Math.hypot(x - c.x, y - c.y) < 5 || nearPartner(g, x, y, 5)) continue;
       return [x, y];
     }
     return null;
   }
   function spotOutOfSight() {
-    const r = L.rng, c = Engine.cam;
+    const r = L.rng, c = Engine.cam, g = partnerHere();
     for (let k = 0; k < 30; k++) {
       const x = 1.5 + r() * (G.map.w - 3), y = 1.5 + r() * (G.map.h - 3), d = Math.hypot(x - c.x, y - c.y);
       if (d < 7 || !openAt(x, y)) continue;
       if (d < 14 && los(c.x, c.y, x, y)) continue;
+      if (g) { const dg = Math.hypot(x - g.x, y - g.y); if (dg < 7 || (dg < 14 && los(g.x, g.y, x, y))) continue; }   // (out of the guest's sight too)
       return [x, y];
     }
     return null;
   }
 
-  function tickCrow(e, dt, pace, dist) {
-    const s = fare(e), c = Engine.cam;
+  // feared: the traveller it fears ({ x, y, pace, dist }, see startler); hostDist: the host's own distance (for its ears)
+  function tickCrow(e, dt, feared, hostDist) {
+    const s = fare(e), pace = feared.pace, dist = feared.dist;
     s.t -= dt;
     const awake = crowsAwake();
-    const R = pace.run ? 7 : pace.moving ? 3.4 : 2.1;
+    const R = scareR('crow', pace);
     if (s.st === 'fly') {
       s.fp += dt / s.dur; s.fl += dt;
       const u = clamp(s.fp, 0, 1);
@@ -489,12 +523,12 @@ const SMALLLIFE = (() => {
     }
     // startled, or the day is over: take off
     if (dist < R || !awake) {
-      const away = Math.atan2(e.y - c.y, e.x - c.x), r = L.rng;
+      const away = Math.atan2(e.y - feared.y, e.x - feared.x), r = L.rng;
       let tgt = awake ? landingSpot(e, away) : null, far = false;
       if (!tgt) { far = true; const a = away + (r() - 0.5) * 1.2; tgt = [e.x + Math.cos(a) * 26, e.y + Math.sin(a) * 26]; }
       const d = Math.hypot(tgt[0] - e.x, tgt[1] - e.y), sp = pace.run ? 5.6 : 4.2;
       Object.assign(s, { st: 'fly', x0: e.x, y0: e.y, tx: tgt[0], ty: tgt[1], dur: d / sp, fp: 0, fl: 0, alt: 1.5 + r() * 0.7, far });
-      if (dist < 9 && Audio_ && Audio_.sfx && Audio_.sfx.bird && !s.mute && L.t > (s.lastCaw || 0) + 4) { s.lastCaw = L.t; try { Audio_.sfx.bird(); } catch (err) { /* sound is optional */ } }
+      if (hostDist < 9 && Audio_ && Audio_.sfx && Audio_.sfx.bird && !s.mute && L.t > (s.lastCaw || 0) + 4) { s.lastCaw = L.t; try { Audio_.sfx.bird(); } catch (err) { /* sound is optional */ } }
       return;
     }
     if (s.st === 'peck') {
@@ -523,13 +557,13 @@ const SMALLLIFE = (() => {
     }
     return best;
   }
-  function tickRat(e, dt, pace, dist) {
-    const s = fare(e), c = Engine.cam;
+  function tickRat(e, dt, feared, hostDist) {
+    const s = fare(e), pace = feared.pace, dist = feared.dist;
     s.t -= dt;
-    const R = pace.run ? 5 : pace.moving ? 2.7 : 1.5;
+    const R = scareR('rat', pace);
     if (dist < R && s.st !== 'flee' && s.st !== 'cower') {
-      const t = pickCorner(e, c);
-      if (t) { s.st = 'flee'; s.tx = t[0]; s.ty = t[1]; s.run = pace.run; s.stuck = 0; s.t = 4; if (dist < 6 && L.t > (s.lastSq || 0) + 5) { s.lastSq = L.t; try { Audio_.sfx.rat(); } catch (err) { /* optional */ } } }
+      const t = pickCorner(e, feared);
+      if (t) { s.st = 'flee'; s.tx = t[0]; s.ty = t[1]; s.run = pace.run; s.stuck = 0; s.t = 4; if (hostDist < 6 && L.t > (s.lastSq || 0) + 5) { s.lastSq = L.t; try { Audio_.sfx.rat(); } catch (err) { /* optional */ } } }
       else { s.st = 'cower'; s.t = 1.2; }                       // nowhere to go but at you: stay put
     }
     if (s.st === 'flee') {
@@ -558,12 +592,13 @@ const SMALLLIFE = (() => {
 
   // ---------------------------------------------------------------- the cat
   function theCat() { if (!G.ents) return null; for (let i = 0; i < G.ents.length; i++) { const e = G.ents[i]; if (e.kind === 'npc' && e.id === 'cat' && !e.dead) return e; } return null; }
-  function tickCat(e, dt, pace) {
+  function tickCat(e, dt, hostPace) {
     ensureCat();
     if (e._slCalm > 0) e._slCalm -= dt;
-    const c = Engine.cam, dx = e.x - c.x, dy = e.y - c.y, d = Math.hypot(dx, dy);
+    const feared = startler('cat', e, Engine.cam, hostPace, partnerHere()), pace = feared.pace;
+    const dx = e.x - feared.x, dy = e.y - feared.y, d = Math.hypot(dx, dy);
     // a runner puts it to flight at a distance; a walker only if he bears straight down on it, so petting still works
-    const R = pace.run ? 5.2 : pace.moving ? 1.15 : 0;
+    const R = scareR('cat', pace);
     const home = Math.hypot(e.x - e.homeX, e.y - e.homeY);
     if (!(e._slCalm > 0) && d < R && home < 6.5 && G.state === 'play') {
       const base = Math.atan2(dy, dx), sp = pace.run ? 3.4 : 2.0;
@@ -577,17 +612,20 @@ const SMALLLIFE = (() => {
 
   // ---------------------------------------------------------------- tick and animation wrappers
   function tick(dt) {
+    // (a co-op guest: the host's page moves the host's creatures, the guest's own approach included, and js/sync19.js
+    // shows them here; this page keeps none and moves none)
+    if (isGuest()) { if (L.list.length) clearCritters(); L.mapId = null; return; }
     L.t += dt;
     const pace = playerPace();
     const cat = theCat(); if (cat && GFX.critters) tickCat(cat, dt, pace);
     if (!enabled()) { if (L.list.length) clearCritters(); return; }
     if (L.mapId !== G.mapId && G.maps[G.mapId] === G.map) populate();
-    const c = Engine.cam;
+    const cam = Engine.cam, g = partnerHere();
     for (let i = 0; i < L.list.length; i++) {
       const e = L.list[i];
       if (G.ents.indexOf(e) < 0) { G.ents.push(e); }       // another module swept transients: put it back
-      const dist = Math.hypot(e.x - c.x, e.y - c.y);
-      if (e._sl.kind === 'crow') tickCrow(e, dt, pace, dist); else tickRat(e, dt, pace, dist);
+      const feared = startler(e._sl.kind, e, cam, pace, g), hostDist = Math.hypot(e.x - cam.x, e.y - cam.y);
+      if (e._sl.kind === 'crow') tickCrow(e, dt, feared, hostDist); else tickRat(e, dt, feared, hostDist);
       look(e);
     }
   }
@@ -619,7 +657,10 @@ const SMALLLIFE = (() => {
     const w = wind == null ? wind01() : wind;
     const calm = reduced();
     const A = calm ? 0 : 0.5 + 0.8 * clamp(w, 0, 1);
-    const h = SHIP.h0 + A * (0.62 * Math.sin(0.11 * T + 1.3) + 0.38 * Math.sin(0.047 * T + 0.4));
+    // (Phase 183) she lies downwind of the mast, her nose into the wind (js/weather183.js); the old heading otherwise
+    let h0 = SHIP.h0;
+    try { if (wind == null && (typeof WEATHER183 !== 'undefined' && WEATHER183.fx() && typeof Weather !== 'undefined' && !Weather.held && !Weather.pinned)) { const v = WEATHER183.windVec(); if (v.k > 0.03) h0 = Math.atan2(-v.y, -v.x); } } catch (e) { /* the old heading */ }
+    const h = h0 + A * (0.62 * Math.sin(0.11 * T + 1.3) + 0.38 * Math.sin(0.047 * T + 0.4)) * (h0 !== SHIP.h0 ? 0.5 : 1);
     const bob = calm ? 0 : (0.035 + 0.05 * w) * Math.sin(0.7 * T) + 0.02 * Math.sin(1.9 * T + 1);
     return {
       h, x: MAST.x - Math.cos(h) * SHIP.half, y: MAST.y - Math.sin(h) * SHIP.half, lift: SHIP.lift + bob,
@@ -680,7 +721,7 @@ const SMALLLIFE = (() => {
     _animDeco(e, dt, T, outdoor);
     try {
       if (e._slShip) animShip(e, T);
-      else if (e._sl) { e.animLift = e._sl.lift; if (e._sl.st === 'fly') e.animSkew = (e._sl.fl % 0.3 < 0.15 ? 1 : -1) * 0.02; }
+      else if (e._sl || e._slm) { const s = e._sl || e._slm; e.animLift = s.lift; if (s.st === 'fly') e.animSkew = (s.fl % 0.3 < 0.15 ? 1 : -1) * 0.02; }
     } catch (err) { /* never break a frame */ }
   };
   // the cat: walk frames from its own movement; flee posture
@@ -766,10 +807,60 @@ const SMALLLIFE = (() => {
       }
     }
   }
+  // ---------------------------------------------------------------- co-op wire (Phase 195), used by js/sync19.js
+  // A creature's look of the moment as one small number: its frame (low four bits, an index into FRAMES) and its height
+  // in the air (in 1/32 of a tile, above them). The host's crows and rats (these, and js/hunters13.js's carrion crows) go
+  // to the guest as the host has them; the guest draws each with that frame, faced by the way it is seen to move.
+  const FRAMES = ['crow_stand', 'crow_peck', 'crow_w1', 'crow_w2', 'crow_fly1', 'crow_fly2', 'crow_fly3', 'rat_idle', 'rat_sniff', 'rat_w1', 'rat_w2', 'rat_run'];
+  const WINGS = ['crow_fly1', 'crow_fly2', 'crow_fly3', 'crow_fly2'];
+  // host: the number for a creature (-1 for anything else)
+  function wire(e) {
+    const s = e && (e._sl || e._c13); if (!s || !KINDS[e.sprite]) return -1;
+    let f = FRAMES.indexOf(e.animSprite || e.sprite); if (f < 0) f = FRAMES.indexOf(e.sprite);
+    const lift = clamp(Math.round((Number.isFinite(s.lift) ? s.lift : 0) * 32), 0, 127);
+    return f + 16 * lift;
+  }
+  // guest: the number back into [frame index, height in tiles]
+  const unwire = (code) => [code & 15, (code >> 4) / 32];
+  // guest: the host's creature as the host made it (picture, size, words, never picked out by the crosshair)
+  function mirror(name) {
+    const k = KINDS[name]; if (!k) return null;
+    return { kind: 'deco', sprite: name, x: 0, y: 0, scale: k.scale, solid: false, radius: 0.1, nopick: true, transient: true, _decor: true, label: k.label,
+      _slm: { kind: k.kind, st: 'still', lift: 0, fl: 0, flip: false, age: 0, lastCaw: -1e9, seen: false, shown: null, shownAt: -1e9 } };
+  }
+  // guest: show the host's creature with the host's frame (fr, an index into FRAMES) and height (lift, tiles). hd: the way
+  // it last went, in the world (null: it has not gone anywhere yet); it faces that way as seen from this camera, as the
+  // host's faces the way it goes as seen from the host's. dt: seconds since the last time. The first look at it (a census, a new map) is only a look: a crow already in the air then
+  // does not caw. This page's own wish for less motion governs what it draws, as on the host's page for its own: the pecking
+  // and sniffing poses are held (a pose at most every 1.2 s, no sniff), and the wings beat at the slow rate.
+  function show(e, fr, lift, hd, dt) {
+    const s = e._slm; if (!s || !Number.isInteger(fr) || !FRAMES[fr]) return;
+    dt = dt || 0; s.age += dt;
+    let name = FRAMES[fr];
+    const fly = name.startsWith('crow_fly');
+    if (fly && s.st !== 'fly') {
+      s.fl = 0;
+      // the host's crow took off: a caw for the traveller who is near (this page's own ears; the host hears its own)
+      const c = Engine.cam;
+      if (s.seen && Math.hypot(e.x - c.x, e.y - c.y) < 9 && s.age > s.lastCaw + 4 && !e.hidden) { s.lastCaw = s.age; try { Audio_.sfx.bird(); } catch (err) { /* sound is optional */ } }
+    }
+    if (fly) s.fl += dt;
+    if (reduced()) {
+      if (fly) name = WINGS[((s.fl * 4) | 0) & 3];
+      else if (name === 'rat_sniff') name = 'rat_idle';
+      else if ((name === 'crow_peck' || name === 'crow_stand') && (s.shown === 'crow_peck' || s.shown === 'crow_stand') && name !== s.shown && s.age - s.shownAt < 1.2) name = s.shown;
+    }
+    if (name !== s.shown) { s.shown = name; s.shownAt = s.age; }
+    s.st = fly ? 'fly' : 'still'; s.lift = Number.isFinite(lift) ? Math.max(0, lift) : 0; s.seen = true;
+    e.animSprite = name;
+    if (Number.isFinite(hd)) { const across = Math.sin(hd - Engine.cam.dir); if (across < -0.05) s.flip = true; else if (across > 0.05) s.flip = false; }
+    e.animFlip = s.flip;
+  }
+
   const warned = { v: false };
   if (typeof Engine !== 'undefined' && Engine.addPostHook) Engine.addPostHook(F => { try { rope(F); glimmer(F); } catch (err) { if (!warned.v) { warned.v = true; console.warn('smalllife render failed', err); } } }, 27);
 
-  return { stats, timing: false, CROWS, RATS, L, SPR, tick, populate, upgradeArt, pxCat, ensure() { syncShip(); if (L.mapId !== G.mapId) populate(); }, theCat, tickCat, shipPose, shipView, isMoored, syncShip, ship, cutNow, playerPace, glimmer, rope, rngFor, hashStr, crowsAwake, MAST, SHIP,
+  return { stats, timing: false, CROWS, RATS, L, SPR, tick, FRAMES, KINDS, wire, unwire, mirror, show, startler, partnerHere, scareR, populate, upgradeArt, pxCat, ensure() { syncShip(); if (L.mapId !== G.mapId) populate(); }, theCat, tickCat, shipPose, shipView, isMoored, syncShip, ship, cutNow, playerPace, glimmer, rope, rngFor, hashStr, crowsAwake, MAST, SHIP,
     get critters() { return L.list; } };
 })();
 if (typeof window !== 'undefined') window.SMALLLIFE = SMALLLIFE;

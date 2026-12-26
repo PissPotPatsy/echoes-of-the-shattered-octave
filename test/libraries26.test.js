@@ -44,7 +44,7 @@ const ok = (m) => console.log('PASS ' + m);
     }
     ok('four libraries: host doors in, doors back out onto open ground, every shelved book on a shelf, keepers in place');
 
-    const walk = await page.evaluate(() => {
+    const walk = await page.evaluate(async () => {
       const res = {};
       loadMap('lib_conservatory');
       const sh = G.map.entities.find(e => e.use === 'lib_shelf' && e.shelfKey !== 'returns');
@@ -56,7 +56,14 @@ const ok = (m) => console.log('PASS ' + m);
       const qb = LIBRARY.BOOKS.filter(b => b.how === 'quest' && b.quest === 'ilse');
       for (const b of qb) G.give(b.id);
       G.player.songs = G.player.songs.filter(s => s !== 'tending');
-      const r1 = q(G); res.done = !!G.flags.libq_ilse_done; res.tending = G.player.songs.includes('tending');
+      const r1 = q(G); res.done = !!G.flags.libq_ilse_done; res.noGrant = !G.player.songs.includes('tending');
+      // P1.3: the last book hands over to her lesson (js/narrow28.js LESSONS.lib_ilse), taken through Hold the Pitch
+      res.handover = !!(r1 && /SIT\. BREATHE/.test(r1.text)) && !!NARROW28.lessonFor('lib_ilse');
+      REEDS.forceManual = true;
+      const pr = NARROW28.startLesson('lib_ilse');
+      { const s = REEDS.session; let n = 0; while (s && !s.done && n++ < 20000) { s.pitch = s.centsAt(Math.max(0, s.t)); s.step(1 / 30); } }
+      const lr = await pr; REEDS.forceManual = false;
+      res.tending = !!(lr && lr.ok) && G.player.songs.includes('tending') && G.flags.n28_learn_lib_ilse === true;
       res.gift = LIBRARY.BOOKS.filter(b => b.how === 'gift' && b.quest === 'ilse').every(b => G.has(b.id));
       res.returned = qb.every(b => !G.has(b.id) && G.flags['libret:' + b.id]);
       // shops
@@ -85,7 +92,7 @@ const ok = (m) => console.log('PASS ' + m);
       return res;
     });
     assert(walk.menu >= 2 && walk.read === 1, 'shelf menu and reading');
-    assert(walk.started && walk.done && walk.tending && walk.gift && walk.returned, JSON.stringify(walk));
+    assert(walk.started && walk.done && walk.noGrant && walk.handover && walk.tending && walk.gift && walk.returned, JSON.stringify(walk));
     assert.equal(walk.odileShop + walk.corvoShop + walk.vaneShop, walk.wantShop, 'every shop book is on sale');
     assert(walk.foundPlaced && walk.picked && walk.notRespawned, 'found book');
     assert(walk.shelverOpen && walk.shelverDone && walk.shelverGift, 'the Moot-house quest: ' + JSON.stringify(walk));

@@ -175,7 +175,7 @@ function hydrate(e) {
   if (e._h) return e; e._h = true;
   if (e.kind === 'enemy') {
     const d = ENEMIES[e.type]; e.def = d; e.hp = d.hp; e.hpMax = d.hp; e.sprite = d.sprite; e.scale = d.scale || 1; e.yOff = d.yOff || 0; e.state = e.passive ? 'passive' : 'idle'; e.solid = true; e.radius = 0.35;
-    e.homeX = e.x; e.homeY = e.y; e.cool = 0; e.stun = 0; e.fifthN = 0; e.wanderT = 0; e.name = e.name || (d.core ? NAMES_POOL[rndi(0, NAMES_POOL.length - 1)] : null); e.alertT = 0;
+    e.homeX = e.x; e.homeY = e.y; e.cool = 0; e.stun = 0; e.fifthN = 0; e.wanderT = 0; e.name = e.name || (!d.modded && d.office && OFFICE_DOWN[d.office].known) || (d.core ? NAMES_POOL[rndi(0, NAMES_POOL.length - 1)] : null); e.alertT = 0; if (Number.isFinite(e.facing)) e.gaze = e.facing;
   }
   if (e.kind === 'npc') { e.homeX = e.x; e.homeY = e.y; e.wanderT = rnd(0, 3); e.dir = rnd(0, 6.28); }
   return e;
@@ -367,7 +367,7 @@ function updateInvestigation(e, dt) {
   const dx = target.x - e.x, dy = target.y - e.y, distance = Math.hypot(dx, dy);
   if (target.left <= 0) { delete e.investigation; e.state = 'idle'; return false; }
   if (distance > 0.6) {
-    e.facing = Math.atan2(dy, dx);
+    e.facing = Math.atan2(dy, dx); e.gaze = e.facing;
     moveWithSlide(e, dx / distance * (e.lawGuard ? 1.6 : e.def.speed) * dt, dy / distance * (e.lawGuard ? 1.6 : e.def.speed) * dt, e);
   }
   return true;
@@ -427,6 +427,7 @@ function bodyTarget() {
   const c = Engine.cam;
   let best = null, distance = Infinity;
   for (const body of G.ents) {
+    if (!body.corpse) continue;   // (8 Dec 2026: only a body can be a body; Wethercombe's grass alone is 1,900 entities)
     const d = dist2(c.x, c.y, body.x, body.y);
     if (d < distance && bodyReachable(body) && Math.abs(normAng(Math.atan2(body.y - c.y, body.x - c.x) - c.dir)) < 0.85) { best = body; distance = d; }
   }
@@ -571,28 +572,37 @@ function enemyUpdate(e, dt) {
   }
   const canSee = dist < 7 * (UPG.weatherFx ? UPG.weatherFx.sight : 1) && los(e.x, e.y, c.x, c.y);
   const hearRange = (1.5 + G.noise * (d.noiseLure ? 1.4 : 0.8) + (G.flags.thread_kept && d.cacophony ? 0.8 : 0)) * (UPG.weatherFx ? UPG.weatherFx.hear : 1);
+  // (Phase 200) A foe that has not noticed you sees only what is in front of it, and hears less of what is behind it
+  // (BEHIND_HEAR). Before, it saw all round, so the blow from behind could only ever be a shot from far off.
+  const unaware = e.state === 'idle' || e.state === 'investigate', back = unaware && isBehind(e, c.x, c.y);
+  const sees = canSee && !back, hearR = back ? hearRange * BEHIND_HEAR : hearRange;
   if (e.state === 'investigate') {
-    if ((canSee && dist < 5) || dist < hearRange) { delete e.investigation; e.state = 'idle'; }
+    if ((sees && dist < 5) || dist < hearR) { delete e.investigation; e.state = 'idle'; }
     else if (updateInvestigation(e, dt)) return;
   }
   if (e.state === 'idle') {
-    if ((canSee && dist < 5) || (dist < hearRange && !e.guard) || (e.guard && canSee && dist < 4)) { e.state = 'chase'; if (d.shriek) drownedShriek(e); Audio_.sfx.enemy(d, 'alert'); }
-    else if (!e.guard) { e.wanderT -= dt; if (e.wanderT <= 0) { e.wanderT = rnd(1, 4); e.wdir = rnd(0, 6.28); } if (dist2(e.x, e.y, e.homeX, e.homeY) < 9 && e.wanderT > 1.5) moveWithSlide(e, Math.cos(e.wdir) * d.speed * 0.3 * dt, Math.sin(e.wdir) * d.speed * 0.3 * dt, e); }
+    if ((sees && dist < 5) || (dist < hearR && !e.guard) || (e.guard && sees && dist < 4)) { e.state = 'chase'; if (d.shriek) drownedShriek(e); Audio_.sfx.enemy(d, 'alert'); }
+    else if (!e.guard) { e.wanderT -= dt; if (e.wanderT <= 0) { e.wanderT = rnd(1, 4); e.wdir = rnd(0, 6.28); } if (dist2(e.x, e.y, e.homeX, e.homeY) < 9 && e.wanderT > 1.5) { moveWithSlide(e, Math.cos(e.wdir) * d.speed * 0.3 * dt, Math.sin(e.wdir) * d.speed * 0.3 * dt, e); e.gaze = e.wdir; } }
     return;
   }
   // chase
   if (e.state === 'chase') {
     e.alertT = canSee ? 8 : e.alertT - dt;
     if (e.alertT <= 0 && dist > 9) { e.state = 'idle'; return; }
+    // (Phase 221) six of the Office's men fight in ways of their own (js/office221.js): what one is doing takes the place of the step below
+    if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.step(e, dt, dist, canSee)) return;
+    if (d.machine && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.step(e, dt, dist, canSee)) return;   // (Phase 222) so do the Steam Golem and the Aegis (js/machines222.js)
+    if (d.church && typeof CHURCH223 !== 'undefined' && CHURCH223 && CHURCH223.step(e, dt, dist, canSee)) return;   // (Phase 223) and the Church's three (js/church223.js)
+    if (d.faith && typeof QUIET224 !== 'undefined' && QUIET224 && QUIET224.step(e, dt, dist, canSee)) return;   // (Phase 224) and the Quiet Faith (js/quiet224.js)
     // hounds will not touch the glassed; Root Note wards them
-    if (d.mimic || d.summon || d.horn || d.grapnel || d.dirge || d.wilds) enemyExtra(e, dt, dist, canSee);
+    if (!d.office && (d.mimic || d.summon || d.horn || d.dirge || d.wilds)) enemyExtra(e, dt, dist, canSee);
     const glassFear = d.cacophony && !d.fearless && ((p.glassed && G.glassLock <= 0) || G.rootWard > 0);
     if (glassFear) { if (dist < 3.5) { moveWithSlide(e, -dx / dist * d.speed * dt, -dy / dist * d.speed * dt, e); } return; }
     // a foe on a gallery above or a pit below cannot be struck: close in (pathing finds the stair) instead
     const outOfLevel = Math.abs(feetOf(e) - feetOf(p)) > MELEE_RISE;
     if (dist > d.reach || outOfLevel) {
       // telegraph for golem
-      let sp = d.speed; if (e.type === 'golem' && e.cool > 0) sp *= 0.3; if (e.slowed) sp *= 0.6;
+      let sp = d.speed; if (e.type === 'golem' && e.cool > 0 && !d.machine) sp *= 0.3; if (e.slowed) sp *= 0.6;
       const nx = dx / dist, ny = dy / dist;
       if (!moveWithSlide(e, nx * sp * dt, ny * sp * dt, e) || (!canSee && e.alertT < 7)) {
         // try sidestep
@@ -626,14 +636,41 @@ function damagePlayer(dmg, src) {
   msg(`${src} hits you for ${dmg}.`, 'bad', 2200);
   if (p.hp <= 0) die(src);
 }
+// (Phase 220, the owner, 25 Dec 2026: "you can write him his own") A Catalogue Proctor is a man, not a bell. His terms of
+// service "require the surrender of the name and the family" (Book One ch. 15 l.4411) and he dies as he was trained to, with
+// no sound (ch. 21 l.5568). So nothing speaks a name for him and none goes in the ledger, unless it was read to him first
+// (Sable in the Sunken Court; the Song "Read the Name"): then it is known, and is kept.
+// (Phase 221, the owner, 25 Dec 2026 01:57: "approve all") So are the Office's other men: none of them has a bell in him. Each
+// has his own line (OFFICE_DOWN); Bosun Teller and Captain Brennick have theirs already (js/coda.js, js/wilds.js) and are
+// known by name, so the name is kept.
+const OFFICE_DOWN = {
+  marine: { line: 'He lets go of the line and goes down without a word. They train them for that too.' },
+  outrider: { line: 'He sits down in the road with the bow still strung across his knees.' },
+  hushwarden: { line: 'The felted bell comes down on its side in the moss. It makes no sound, and neither does he.' },
+  bosun: { known: 'Bosun Teller' }, captain: { known: 'Hal Brennick' }, pressman: { known: 'Pressman Mallow' },
+};
+function officeDown(e) {
+  const o = OFFICE_DOWN[e.def.office] || {}, known = (!e.def.modded && o.known) || (e.nameRead && e.name);   // (a mod's man is not Teller or Brennick)
+  if (known) { G.ledger.push({ name: known, where: G.map.name, day: G.day }); return; }
+  if (o.line) { msg(o.line, 'voice', 7000); return; }
+  if (o.known) return;
+  msg('The proctor goes down without a sound. He was trained not to make one. No name comes: he gave it up to the Office when he took the coat.', 'voice', 7000);   // 'voice', as the bell's line was: that is what a co-op guest is sent (js/sync19.js)
+}
+// (Phase 224) Nor are the Quiet Faith "destroyed": they are men. A brother has one line, and no name to give. The Deacon has only
+// the words js/wilds.js says for him (wildsBossDown); a mod's man made from him goes down as a brother does. [PROPOSED: the line]
+const FAITH_DOWN = 'He lays his sickle down flat in front of him and folds over it, and there is no sound in any of it.';
+function faithDown(e) { if (e.type !== 'deacon') msg(FAITH_DOWN, 'voice', 7000); }   // 'voice': a co-op guest is sent it, as the proctor's line
 function killEnemy(e, byGlass) {
   e.dead = true; e.solid = false; e.hidden = true; G.player.kills++; G.player.xp += e.def.xp;
-  if (e.def.core && e.name) {
+  if (e.def.nobell) officeDown(e);
+  else if (e.def.core && e.name) {
     Audio_.sfx.bellDie();
     G.ledger.push({ name: e.name, where: G.map.name, day: G.day });
     msg(`The bell goes still. Inside it, a voice says: "${e.name}." Three times. Then nothing.`, 'voice', 7000);
     if (!G.has('core') && e.name === 'Tamsin Reed') { G.give('core'); msg('You take the cracked lilac core.', 'good'); }
   } else if (e.def.cacophony) { msg(`${theName(e.def.name, true)} bursts, and everything it ever ate comes out at once.`, 'good', 4000); }
+  else if (e.def.machine === 'golem' && typeof MACHINES222 !== 'undefined' && MACHINES222) msg(MACHINES222.lastWords(e), 'good', 4000);   // (Phase 222) "the whole machine sat down in a screaming cloud of white vapor and did not get up" (Book One, l.3256)
+  else if (e.def.faith) faithDown(e);
   else msg(`${theName(e.def.name, true)} is destroyed.`, 'good', 3000);
   if (byGlass && e.def.cacophony) { const p = G.player; p.hp = Math.min(p.hpMax, p.hp + 4); p.glass = Math.min(100, p.glass + 3); fx('glass', 400); msg('The glass drinks what it broke. The ring is fuller. The tideline climbs.', 'warn'); if (p.glass >= 100) die('heartglass'); }
   dropLoot(e);
@@ -713,6 +750,30 @@ function openCache(e) {
   for (let i = 0; i < rolls; i++) got.push(gainItem(pickWeighted(T.table)));
   msg(`You force the strongbox. Inside: ${got.join('; ')}.`, 'good', 6000);
 }
+// A blow from behind on a foe that has not noticed you (Phase 200). The game has promised it since the Combat roadmap
+// ("Backstab unaware (idle) enemies from behind for 3x critical damage (4x with Carder's Knife or throwing knives)") and
+// sold the advantage for it (Shadow of the Culvert: "4x damage instead of 3x"), and nothing ever read either.
+//   unnoticed   idle, or looking into a noise; never one already after you, never a staged (passive) figure, never a
+//               boss or one of the story's own (the same list updateInvestigation leaves alone)
+//   behind      the same third of the circle the pickpocket's "Behind" uses (pocketRisk), from the way it is looking (lookOf)
+// (fx, fy) is where the blow comes from and who strikes: you, or in co-op your partner (js/partner19.js). No random number.
+const BEHIND_HEAR = 0.4;   // [PROPOSED] how much of its hearing reaches behind an idle foe (enemyUpdate)
+// Which way a foe is looking, for the rules (who notices, the blow from behind). It is e.gaze, kept by the rules
+// themselves: set where the foe is placed facing a way, and whenever its own step walks it somewhere. It is NOT e.facing,
+// which the pictures own and write as they animate (js/anim.js, js/creature-life.js): a rule that read it would come out
+// differently with the animations switched off (test/creature-life, test/motion10).
+function lookOf(e) { return Number.isFinite(e.gaze) ? e.gaze : 0; }
+function isBehind(e, fx, fy) {
+  const heading = lookOf(e);
+  return Math.abs(normAng(Math.atan2(fy - e.y, fx - e.x) - heading)) > Math.PI * 2 / 3;
+}
+function behindMult(e, w, fx, fy, who) {
+  if (e.kind !== 'enemy' || (e.state !== 'idle' && e.state !== 'investigate')) return 1;
+  const d = e.def || {}; if (d.boss || d.wildsBoss || d.coda || ['wearer', 'weaver', 'pressman', 'aegis', 'horn'].includes(e.type)) return 1;
+  if (!isBehind(e, fx == null ? Engine.cam.x : fx, fy == null ? Engine.cam.y : fy)) return 1;
+  const p = who || G.player;
+  return (w.behind === 4 || (p.advantages && p.advantages.backstabber) || (p.perks && p.perks.backstabber)) ? 4 : 3;
+}
 function attack(dirLabel) {
   const p = G.player; const w = currentWeapon(); if (G.attack.t > 0 || G.song.t > 0) return;
   if (w.type === 'glass' && G.glassLock > 0) { msg('Your glass arm is locked rigid, ringing flat.', 'bad', 1500); return; }
@@ -720,7 +781,7 @@ function attack(dirLabel) {
     const k = w.ammo; if (!((p[k] || 0) > 0)) { msg(k === 'bolts' ? 'No bolts. Captain Vane sells them at the Boar & Dulcimer.' : 'No glass shot. A sovereign a pellet, and you have none loaded.', 'bad'); return; }
     p[k]--; if (k === 'bolts') Audio_.sfx.bow(); else Audio_.sfx.shot();
   }
-  else Audio_.sfx.swing();
+  else Audio_.sfx.swing(w);   // (Phase 207) the weapon: a light or a heavy swing
   exposeDisguise('A patrol witnesses your attack.');
   G.attack.t = w.speed; G.attack.dur = w.speed; G.attack.dirLabel = dirLabel; addNoise(w.noise);
   p.fat = Math.max(0, p.fat - 1);
@@ -742,6 +803,7 @@ function attack(dirLabel) {
   if (e.kind === 'npc') { assaultCivilian(e); return; }
   // hit chance
   const hitChance = 0.55 + p.attrs.Agility / 250 + p.attrs.Luck / 600 + (w.ranged ? 0.15 : 0);
+  if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.struck(e, w, c.x, c.y)) return;   // (Phase 221) Brennick turns a blow from the front
   if (Math.random() > hitChance) { msg(`You miss ${theName(d.name, false)}.`, '', 1500); return; }
   let dmg = rndi(w.dmg[0], w.dmg[1]) + Math.floor(p.attrs.Strength / 25);
   if (w.type === 'shot') { if (d.cacophony) dmg *= 2; if (d.quiet || d.hushkin) { dmg = 0; msg('The pellet cannot ring inside the quiet. It drops like a dropped coat.', 'warn'); } }
@@ -753,12 +815,15 @@ function attack(dirLabel) {
   if (w.cleave && d.core) dmg = Math.floor(dmg * 1.2);
   if (d.armored && w.blunt) dmg = Math.floor(dmg * 1.5);
   else if (d.armored && w.type !== 'glass') dmg = Math.max(1, dmg - 3);
+  const behind = behindMult(e, w); if (behind > 1) dmg *= behind;
   if (d.coda) dmg = codaShield(e, dmg);
   e.hp -= dmg; e.flash = true; setTimeout(() => e.flash = false, 90);
-  if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(); Audio_.sfx.bell(); } else Audio_.sfx.hit();
+  if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, c.x, c.y, false)) e.hp = Math.min(e.hp, 0);   // (Phase 222) at its knee
+  if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(e, w); Audio_.sfx.bell(); } else Audio_.sfx.hit(e, w);   // (Phase 207) what was struck, and with what
   Audio_.sfx.enemy(d, 'hurt');
   if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
   if (dmg > 0) msg(w.type === 'bolt' ? `Your bolt takes ${theName(d.name, false)} for ${dmg}.` : w.type === 'shot' ? `Your shot breaks on ${theName(d.name, false)} for ${dmg}.` : `Your ${dirLabel || 'blow'} lands on ${theName(d.name, false)} for ${dmg}.`, '', 1800);
+  if (behind > 1 && dmg > 0) msg(behind >= 4 ? 'From behind, unseen: four times the blow.' : 'From behind, unseen: three times the blow.', 'good', 2200);
   if (e.hp <= 0) killEnemy(e, w.type === 'glass');
 }
 
@@ -787,7 +852,7 @@ function castSong(id) {
     if (!best) { msg('There is no one here whose name you hold.', 'warn'); p.voice += s.cost; return; }
     p.fragments--; Audio_.sfx.song(741, 1.2);
     msg(`You read it its own surrendered name. "${best.name}." It stops. You have forgotten something small to pay for it; you cannot tell what.`, 'voice', 7000);
-    killEnemy(best, false);
+    best.nameRead = true; killEnemy(best, false);
   }
   else if (s.custom && typeof executeCustomSong === 'function') executeCustomSong(s);   // composed Songs (Spellmaker) were paid for but never sung
 }
@@ -1032,7 +1097,7 @@ function resistArrest(note, grace = 2, quiet = false) {
 function constableStrike(e) {
   const p = G.player, dmg = rndi(RESIST_DMG[0], RESIST_DMG[1]) + Math.floor(G.player.level / 3);
   e.lawCool = RESIST_COOL; e.atkT = 0.3; e._strike = 0.25;
-  try { Audio_.sfx.swing(); Audio_.sfx.hit(); } catch (err) { /* silent */ }
+  try { Audio_.sfx.swing(); Audio_.sfx.hit(G.player, { blunt: true }); } catch (err) { /* silent */ }   // (Phase 207) a constable's cudgel
   if (p.hp - dmg <= Math.max(1, Math.ceil(p.hpMax * 0.15))) {
     // the watch takes you alive
     p.hp = Math.max(1, Math.ceil(p.hpMax * 0.15)); G.hurtT = 0.4; fx('hurt', 400);
@@ -1450,7 +1515,7 @@ function interact() {
     if (e.kind === 'npc') { talk(e); return; }
     if (e.kind === 'item') { pickUp(e); return; }
     if (e.kind === 'deco' && e.use) { useDeco(e); return; }
-    if (e.kind === 'enemy') { if (e.def.core) msg(`Stand close, and you can hear someone murmuring inside the bell: "${coreMurmur(e)}"`, 'voice'); else msg(e.def.desc, ''); return; }
+    if (e.kind === 'enemy') { if (e.def.core && !e.def.nobell) msg(`Stand close, and you can hear someone murmuring inside the bell: "${coreMurmur(e)}"`, 'voice'); else msg(e.def.desc, ''); return; }
     if (e.kind === 'deco') { msg(decoLabel(e), '', 2500); return; }
   }
   // proximity fallback: items and usable things just in front of you
@@ -1474,7 +1539,7 @@ function interact() {
   if (w) msg(wallLabel(w.cell), '', 1800);
 }
 function decoLabel(e) { return e.label || ({ oak: 'An iron-bark oak. When the wind moves it, it rings like bronze.', lamp: 'A hush-lamp. Its reed-whistle never lets the street go silent.', crates: 'Crates, iron-banded.', bones: 'Bones, and a torn cloth. A hound\'s bed: no sound carries here.', pump: 'A steam pump. Hollows work these.', bed: 'A straw bed.', table: 'A table.', shelf: 'Shelves of ledgers and jars.', hearth: 'A hearth, kept low.', chair: 'A chair with a sap-mark chalked on it.', sign: 'A signpost. The boards have been scraped blank.', grate: 'The tannery culvert. Beyond it, the Hedge. At the dead hour, it speaks.', lever: 'A sluice lever. It is chained.', bore: 'The bore.', cores: 'Crates of glass cores.', burlsick: 'One of the burl-sick. Roots in the skin. They do not see you.' })[e.sprite] || 'Something.'; }
-function wallLabel(cell) { return ({ t_hedge: 'The Hedge. Three men deep of thorn and packed wool.', t_glassrock: 'Rock veined with green-gold glass. It is faintly warm, and it hums.', t_marble: 'Old marble.', t_greymarble: 'Drowned marble, grey-white, furred with lilac lichen to the waterline.', t_catacomb: 'Burial niches, five deep. Somebody has strung lilac thread across the skulls.', t_mausoleum: 'Violet marble, carved with staves of music from floor to vault. Put your ear to it and it hums.', t_deepwood: 'Silver willow, trunk against trunk, too thick to pass. The fronds move when nothing else does.', t_brass: 'Riveted brass. Verdigris.', t_house: 'Plaster and oak timber.', t_wood: 'Old planks.', t_stone: 'Cold stone.', t_door: 'A door.' })[cell.tex] || 'A wall.'; }
+function wallLabel(cell) { return ({ t_hedge: 'The Hedge. Three men deep of thorn and packed wool.', t_glassrock: 'Rock veined with green-gold glass. It is faintly warm, and it hums.', t_marble: 'Old marble.', t_greymarble: 'Drowned marble, grey-white, furred with lilac lichen to the waterline.', t_catacomb: 'Burial niches, five deep. Somebody has strung lilac thread across the skulls.', t_mausoleum: 'Violet marble, carved with staves of music from floor to vault. Put your ear to it and it hums.', t_deepwood: 'Silver willow, trunk against trunk, too thick to pass. The fronds move when nothing else does.', t_brass: 'Riveted brass. Verdigris.', t_house: 'Plaster and oak timber.', t_wood: 'Old planks.', t_stone: 'Cold stone.', t_door: 'A door.', p12_canopy_tex: 'The Weeping Canopy. Fused wood and crystal, grown into the forest and not built on it, a kilometre high. The grain goes up out of the light; the top is a point in it, too small to see.' })[cell.tex] || 'A wall.'; }
 function pickUp(e, theftConfirmed = false) {
   if (e.dead || e.hidden) return;
   if (e.owner && lawActive() && !ITEMS[e.item].key && !theftConfirmed) { confirmTheft(e); return; }
@@ -1895,16 +1960,23 @@ function renderCharacter() {
   <p class="muted">Kills ${p.kills} · Names kept ${G.ledger.length} · ${p.gold} sovereigns<br>Oakhaven bounty ${crimeState().bounty} · Assaults ${crimeState().assaults} · Escapes ${crimeState().escapes}<br>Jail served ${crimeState().jailHours} hours${crimeState().custody ? ' · In custody' : ''}${crimeState().evidence ? ' · Gear held in watch-house evidence' : ''}</p></div></div>`, 'char');
   $('#x').onclick = () => { closeModal(); G.state = 'play'; };
 }
+function p12Date(d) {   // P1.2: a real date for the ledger and the logbook; the weekday if js/p12conseq.js is off or absent
+  d = d | 0; const old = DAYS[((d % 8) + 8) % 8] || DAYS[0];
+  try { if (typeof P12CONSEQ !== 'undefined') return P12CONSEQ.date(d) || old; } catch (e) { /* the weekday */ }
+  return old;
+}
 function renderLog() {
   const main = G.journal.filter(j => j.cat === 'main'), side = G.journal.filter(j => j.cat === 'side');
   // journal text is plain prose: strip angle brackets here too, not only when a save is loaded
-  const fmt = (j) => `<p><span class="muted">${DAYS[(j.day | 0) % 8] || DAYS[0]} —</span> ${String(j.text == null ? '' : j.text).replace(/[<>]/g, '')}</p>`;
-  openModal(`<h2>Logbook</h2><button class="dfbtn small close" id="x">Close</button><p class="muted">${DAYS[G.day % 8]}, autumn, 419 SR · ${timeName()}</p><h3>The Rite</h3>${main.map(fmt).join('')}<h3>Other matters</h3>${side.map(fmt).join('') || '<p class="muted">Nothing yet.</p>'}`, 'log');
+  // P1.2: real dates (js/p12conseq.js; with it off or absent, the weekday as before) and the count to Hearthday
+  const fmt = (j) => `<p><span class="muted">${p12Date(j.day | 0)} —</span> ${String(j.text == null ? '' : j.text).replace(/[<>]/g, '')}</p>`;
+  const p12On = typeof P12CONSEQ !== 'undefined' && !P12CONSEQ.off(), count = p12On ? P12CONSEQ.daysLine() : '';
+  openModal(`<h2>Logbook</h2><button class="dfbtn small close" id="x">Close</button><p class="muted">${p12Date(G.day)}${p12On ? '' : ', autumn'}, 419 SR · ${timeName()}${count ? ` · <span>${count}</span>` : ''}</p><h3>The Rite</h3>${main.map(fmt).join('')}<h3>Other matters</h3>${side.map(fmt).join('') || '<p class="muted">Nothing yet.</p>'}`, 'log');
   $('#x').onclick = () => { closeModal(); G.state = 'play'; };
 }
 function renderLedger() {
   openModal(`<h2>The Ledger</h2><button class="dfbtn small close" id="x">Close</button><p class="muted">Every Carillon Legionnaire dies saying a name. Whoever keeps the list, keeps them.</p>
-  <table>${G.ledger.map((l, i) => `<tr><td class="n">Entry ${i + 1}</td><td>${l.name}</td><td class="muted">${l.where}, ${DAYS[l.day % 8]}</td></tr>`).join('') || '<tr><td class="muted">No entries. You have not yet been close enough to a bell when it stopped.</td></tr>'}</table>`, 'ledger');
+  <table>${G.ledger.map((l, i) => `<tr><td class="n">Entry ${i + 1}</td><td>${l.name}</td><td class="muted">${l.where}, ${p12Date(l.day | 0)}</td></tr>`).join('') || '<tr><td class="muted">No entries. You have not yet been close enough to a bell when it stopped.</td></tr>'}</table>`, 'ledger');
   $('#x').onclick = () => { closeModal(); G.state = 'play'; };
 }
 function renderSongs() {
@@ -2330,7 +2402,7 @@ function update(dt) {
       p.feet = ground; p.fallV = 0; p.fallFrom = null;
       if (drop > FALL_SAFE) {
         // a sheer drop hits hard; tumbling down a rock face is bruising, not a plunge
-        const dmg = Math.max(1, Math.round((drop - FALL_SAFE) * (tumbled ? 12 : 26)));
+        const dmg = Math.max(1, Math.round((drop - FALL_SAFE) * (tumbled ? 12 : 26) * (typeof GEAR201 === 'object' && GEAR201.fallMul ? GEAR201.fallMul() : 1)));   // (Phase 201: the Iron-Toed Boots)
         p.hp -= dmg; G.hurtT = 0.25; fx('hurt', 200); Audio_.sfx.hurt();
         msg(tumbled ? 'You tumble down the rock face \u2014 ' + dmg + ' damage.' : 'You come down hard off the edge \u2014 ' + dmg + ' damage.', 'bad', 2800);
         if (p.hp <= 0) { die('the fall'); return; }
@@ -2476,7 +2548,7 @@ function drawHUD() {
   ctx.textAlign = 'right'; ctx.fillStyle = '#b8a883'; ctx.font = '7px "Alegreya", serif'; ctx.fillText(G.map.name + (G.map.outdoor && typeof Weather !== 'undefined' ? ' · ' + weatherLine() : ''), 314, y0 + 27, 86);   // maxWidth: long place names squeeze instead of running into the clock panel
   // in a hero's boots (js/boots125.js) the line says whose boots: the traveller's name, level and purse are not the hero's
   const bootsName = (typeof BOOTS125 === 'object' && BOOTS125 && BOOTS125.hudName) ? BOOTS125.hudName() : null;
-  ctx.fillText(bootsName || `${p.name} · Lv ${p.level} · ${p.gold} sov.`, 314, y0 + 37, 86);
+  ctx.fillText(bootsName || `${typeof OFFICE221 !== 'undefined' ? OFFICE221.nameOf(p) : p.name} · Lv ${p.level} · ${p.gold} sov.`, 314, y0 + 37, 86);
   if (p.fragments) ctx.fillText(`fragments ${p.fragments}`, 314, y0 + 46, 86);
   ctx.textAlign = 'left';
   // fade-in on map load
@@ -2592,7 +2664,7 @@ function renderHardcoreLoad(fromTitle) {
   const btn = $('#hc-load');
   if (btn) btn.onclick = () => { try { restoreGame(JSON.parse(JSON.stringify(HARDCORE.save))); } catch (e) { $('#ld-err').textContent = 'That did not read as a hardcore save. ' + (e && e.message ? e.message : ''); } };
 }
-const ENT_FIELDS = ['x', 'y', 'hp', 'dead', 'hidden', 'state', 'name', 'solid', 'homeX', 'homeY', 'passive'];
+const ENT_FIELDS = ['x', 'y', 'hp', 'dead', 'hidden', 'state', 'name', 'solid', 'homeX', 'homeY', 'passive', 'p205prov'];   // (Phase 215) a Legionnaire resisted remembers it
 function b64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
 function unb64(str) { const b = atob(str); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
 function rleEncode(u8) { const out = []; let i = 0; while (i < u8.length) { const v = u8[i]; let n = 1; while (i + n < u8.length && u8[i + n] === v && n < 255) n++; out.push(v, n); i += n; } return b64(new Uint8Array(out)); }
@@ -2708,7 +2780,7 @@ async function decodeSave(code) {
 }
 // player-typed or save-derived text is stripped of markup characters before it can reach innerHTML
 function cleanName(s) { return String(s == null ? '' : s).replace(/[<>&"`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24) || 'Nameless'; }
-function pickEnt(o) { const r = {}; for (const k of ENT_FIELDS) if (o[k] !== undefined) r[k] = o[k]; if (r.state === 'investigate') r.state = 'idle'; if (r.name != null) r.name = cleanText(r.name, 60); for (const k of ['x', 'y', 'hp', 'homeX', 'homeY']) if (r[k] != null && !isFinite(r[k])) delete r[k]; return r; }
+function pickEnt(o) { const r = {}; for (const k of ENT_FIELDS) if (o[k] !== undefined) r[k] = o[k]; if (r.state === 'investigate') r.state = 'idle'; if (r.p205prov !== undefined) { if (r.p205prov === true) r.p205prov = true; else delete r.p205prov; } if (r.name != null) r.name = cleanText(r.name, 60); for (const k of ['x', 'y', 'hp', 'homeX', 'homeY']) if (r[k] != null && !isFinite(r[k])) delete r[k]; return r; }
 function cleanText(s, n) { return String(s == null ? '' : s).replace(/[<>]/g, '').slice(0, n || 2000); }
 function slotSummary(d) { const p = d.player; return `${cleanName(p.name)}, ${CLASSES.find(c => c.id === p.cls)?.name || ''} · Lv ${p.level} · ${DAYS[(d.day | 0) % DAYS.length]} · ${cleanText(d.mapName || d.mapId, 60)}`; }
 function renderMenu() {

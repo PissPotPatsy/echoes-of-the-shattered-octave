@@ -95,6 +95,15 @@ const VOICES = (() => {
     p17c_oona: { f0: 176, fs: 1.04, style: 'human' },       // the Harbour-Queen: level, withholding
     p17c_bessa: { f0: 236, fs: 1.12, style: 'breathy' },    // the last Reef-Reader: old, eyes shut, soft
     p17c_teel: { f0: 100, fs: 0.93, style: 'human' },       // a free captain: rum-roughened
+    p146_reyes: { f0: 112, fs: 0.94, style: 'human' },      // Cordon-Captain Reyes (Phase 146d): an officer's even voice, kept low in the woods [added 8 Dec 2026, Phase 169]
+    // Phase 176's keepers for the hours the usual ones are off, and Phase 180's trooper [added 9 Dec 2026, Phase 185; PROPOSED]
+    p176_maren: { f0: 198, fs: 1.06, style: 'human' },      // Maren Hallam, the Boar's early hours: brisk, kept down so Hetty sleeps
+    p176_corwen: { f0: 118, fs: 0.96, style: 'human' },     // Corwen Tolle, the Boar by night: low, unhurried
+    p176_ludo: { f0: 108, fs: 0.94, style: 'human' },       // Ludo Ibb, the Bellwether's early hours: a hill farmer's slow voice
+    p176_nance: { f0: 194, fs: 1.05, style: 'human' },      // Nance Tewke, the Bellwether by night: warm, a little tired
+    p176_s59: { f0: 132, fs: 0.98, style: 'human' },        // Sutler Fifty-Nine, the Lead Cup's early rota: flat, counting
+    p176_s38: { f0: 150, fs: 1.0, style: 'human' },         // Sutler Thirty-Eight, the Lead Cup's third rota: quiet as the lead
+    p180_trooper: { f0: 116, fs: 0.95, style: 'human' },    // a Justiciary trooper at Hob's Cutting: clipped, official
     p17c_sloe: { f0: 124, fs: 0.97, style: 'human' },       // the chandler: dry, particular
     p17c_tace: { f0: 206, fs: 1.08, style: 'human' },       // Marrin Tace, the widow: careful, kind
     p17c_dunmore: { f0: 130, fs: 0.98, style: 'human' },    // the Office clerk: pleasant as a shut door
@@ -200,7 +209,7 @@ const VOICES = (() => {
     bosun:       { f0: 98,  fs: 0.9,  style: 'brass' },
     dirge:       { f0: 132, fs: 1.0,  style: 'multi' },
     warden:      { f0: 74,  fs: 0.8,  style: 'golem' },
-    deacon:      { f0: 88,  fs: 0.9,  style: 'breathy' },   // the Quiet Faith keep their voices low
+    deacon:      { style: 'silent' },                      // (Phase 224) his mouth is bound, and he cut out his own tongue
     outrider:    { f0: 126, fs: 0.94, style: 'brass' },
     captain:     { f0: 110, fs: 0.92, style: 'brass' },
   }, BEASTS);
@@ -459,6 +468,7 @@ const VOICES = (() => {
     { title: 'Music (music/)', rows: [
       ['Title, Town, Tavern, Wild, Dungeon, Grove, Coda, Combat, Greening, Ending', 'Score for this game, described in the README and audio.js as original orchestral cues; composer and rendering tool not recorded: unverified', 'Licence: unverified', MUSIC_FILES],
       ['The opening (music/opening.mp3)', 'The opening cinematic\'s score, composed for this game in tools/music/pieces/opening.py and rendered like the Extended score', 'Composition: game source; FluidR3 GM soundfont: MIT', ['opening.mp3']],
+      ['The Weeping Canopy (music/canopy.mp3, music/undercanopy.mp3)', 'The Grove\'s two cues under the Canopy (Phase 146), composed for this game in tools/music/pieces/canopy.py and undercanopy.py and rendered like the Extended score', 'Compositions: game source; FluidR3 GM soundfont: MIT', ['canopy.mp3', 'undercanopy.mp3']],
       ['Extended score (music/extended/, 22 pieces)', 'Composed for this game in tools/music/ and rendered with FluidSynth using the FluidR3 GM soundfont (Frank Wen); reverb with pedalboard', 'Compositions: game source; FluidR3 GM soundfont: MIT', []],
       ['Paintings (img/painted/)', 'Loading cards, death and ending pictures, logbook sketches: generated with Canva AI (five area cards) and locally with DreamShaper 8 LCM (tools/art/paint.py)', 'Canva: per the owner\'s Canva terms; DreamShaper: CreativeML OpenRAIL-M', []],
     ] },
@@ -545,7 +555,7 @@ const VOICES = (() => {
       const _enemy = Audio_.sfx.enemy; rawEnemy = _enemy;
       Audio_.sfx.enemy = function (def, ev) {
         const r = _enemy.apply(this, arguments);
-        try { if (ev === 'alert' || ev === 'hurt' || ev === 'death') { const id = enemyIdOf(def); if (id) play('enemy', id, ev, def); } } catch (e) { console.warn('voices enemy failed', e); }
+        try { if ((ev === 'alert' || ev === 'hurt' || ev === 'death') && !(ev !== 'alert' && def && def.sprite === 'proctor')) { /* (Phase 217) a Proctor is silent when hurt, (Phase 220) and when he dies */ const id = enemyIdOf(def); if (id) play('enemy', id, ev, def); } } catch (e) { console.warn('voices enemy failed', e); }
         return r;
       };
     }

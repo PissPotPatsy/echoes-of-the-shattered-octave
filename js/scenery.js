@@ -316,7 +316,12 @@ const SCENERY = (() => {
     const ctx = { map, gw, gh, N, pass, gz, gr, relief, entries: entries, queue: new Int32Array(N), seen: new Uint8Array(N), groups: null, need: null, stamped: [] };
     for (const e of map.entities) if (blocksWalker(e)) stamp(ctx, e.x, e.y, (e.radius || 0.3) + 0.22, null);
     ctx.groups = targetsOf(map);
-    ctx.need = ctx.groups.filter(g => groupHit(ctx, flood(ctx), g));
+    // One flood serves every group: nothing changes between them (it was run once a group, to the same result).
+    if (ctx.groups.length) { const seen = flood(ctx); ctx.need = ctx.groups.filter(g => groupHit(ctx, seen, g)); } else ctx.need = [];
+    // What the walker reaches with every prop accepted so far standing (the flood just run). A prop whose stamp
+    // takes away no node in it cannot change what the flood reaches (every flood starts on a node it marks), so
+    // placeMap need not flood again for it: same answer, far fewer floods.
+    ctx.okSeen = ctx.seen.slice();
     return ctx;
   }
   // Mark the nodes inside a disc as blocked; `undo` collects the nodes it changed.
@@ -456,7 +461,11 @@ const SCENERY = (() => {
           const e = makeProp(item.kind, kind, rng, +pt.x.toFixed(2), +pt.y.toFixed(2));
           if (e.solid) {
             const undo = []; stamp(ctx, e.x, e.y, stampRadius(e.radius), undo);
-            if (missing(ctx).length) { for (const o of undo) ctx.pass[o] = 1; continue; }
+            let touches = false; for (const o of undo) if (ctx.okSeen[o]) { touches = true; break; }
+            if (touches) {
+              if (missing(ctx).length) { for (const o of undo) ctx.pass[o] = 1; continue; }
+              ctx.okSeen.set(ctx.seen);
+            }
           }
           addProp(map, e); specs.push(Object.assign({}, e));
           break;

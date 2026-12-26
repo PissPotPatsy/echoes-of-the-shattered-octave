@@ -19,8 +19,9 @@
 //    sings the last song again, the Murmur at first; a long press opens the Song-book) sit in an arc at the bottom right. Buttons
 //    that come and go (Body, Purse, Cover, Hook, Bash, Mode, the fork) appear beside the arc only when they apply. The
 //    right thumb turns the view anywhere on the right that is not a button.
-//  - Top left: the Menu (a sheet of large buttons for Character, Inventory, Song-book, Logbook, Map, Rest, Names, How to
-//    play, Murmur, Save and options) and "+", a small tray that opens with Run, Throw, Weapon and the Song-book.
+//  - Top left: the Menu; at the bottom, right of the stick's home, "+" (5 Dec). The Menu is a sheet of large buttons for Character, Inventory, Song-book, Logbook, Map, Rest, Names, How to
+//    play, Murmur, Save and options) and "+", a small tray that opens with Run, Throw, Weapon, the Song-book, and (5 Dec, the
+//    owner: "yes add the buttons to the phones tray") the Lantern and the Pony, which had only keys (U and X).
 //  - The right thumb turns the view anywhere on the right of the screen; a tap there uses or strikes, as before.
 //  ON A TABLET (no room for a full picture without cutting off its sides): the buttons stay over the picture as before,
 //  the bar's eleven buttons give way to Menu and Weapon at the top right, and a touch on the bar steers or looks.
@@ -33,7 +34,9 @@
     weaponAria: 'Change to the next weapon',
     blockAria: 'Hold to keep your guard up',
     singAria: 'Tap to sing the last song again; hold to open the Song-book',
-    moreAria: 'More: run, throw, weapon and the Song-book',
+    moreAria: 'More: run, throw, weapon, the Song-book, the lantern and the pony',
+    lantern: 'Lantern', lanternAria: 'Light or douse your lantern', pony: 'Pony', ponyAria: 'Get up on your pony, or down off her',
+    lit: 'You light the lantern.', doused: 'You douse the lantern.',
     opt: 'Phone layout', optHint: 'the picture fills the screen, the buttons under the left thumb, and one Menu button in place of the buttons on the bar',
     on: 'On', off: 'Off',
     labels: { CHAR: 'Character', INV: 'Inventory', SONG: 'Song-book', LOG: 'Logbook', MAP: 'Map', REST: 'Rest', NAMES: 'Names', HELP: 'How to play', MURMUR: 'Murmur', SAVE: 'Save and options' },
@@ -98,11 +101,15 @@
     hud.appendChild(el('button', { id: 'p131-sing', class: 'tb', 'aria-label': TX.singAria }, `${TX.sing}<small id="p131-sing-n"></small>`));
     const tray = el('div', { id: 'p131-tray' });
     tray.appendChild(el('button', { id: 'p131-wep2', class: 'tb', 'aria-label': TX.weaponAria }, TX.weapon));
+    tray.appendChild(el('button', { id: 'p131-lamp', class: 'tb', 'aria-label': TX.lanternAria }, TX.lantern));
+    tray.appendChild(el('button', { id: 'p131-pony', class: 'tb', 'aria-label': TX.ponyAria }, TX.pony));
     hud.appendChild(tray);
     game.insertBefore(left, ui); game.insertBefore(hud, ui);
     tbtn('#p131-menu', null, openSheet); tbtn('#p131-menu2', null, openSheet);
     tbtn('#p131-wep', null, swapWeapon); tbtn('#p131-wep2', null, () => { swapWeapon(); closeTray(); });
     tbtn('#p131-more', null, () => { st.tray = !st.tray; st.trayT = 0; hud.classList.toggle('tray', st.tray); });
+    tbtn('#p131-lamp', null, () => { lantern(); closeTray(); });
+    tbtn('#p131-pony', null, () => { pony(); closeTray(); });
     // Block: held, the guard stays up (js/guard.js turns aside a blow in the first instant and halves it after)
     tbtn('#p131-block', () => { st.blockHeld = true; guard(); }, null);
     const bl = $('#p131-block'), off = () => { st.blockHeld = false; };
@@ -116,6 +123,9 @@
     return true;
   }
   function swapWeapon() { if (typeof cycleWeapon === 'function') cycleWeapon(1); }
+  // the lantern, as the U key does (js/lighting.js); the pony, as the X key does (js/mounts84.js: up when she is by you, down when you ride)
+  function lantern() { try { if (typeof UPG === 'undefined' || G.state !== 'play') return; UPG.lantern = !UPG.lantern; if (typeof msg === 'function') msg(tr(UPG.lantern ? TX.lit : TX.doused), 'info', 1400); } catch (e) { /* no lantern */ } }
+  function pony() { try { if (typeof MOUNTS84 !== 'undefined' && G.state === 'play' && MOUNTS84.pony()) MOUNTS84.getUp(); } catch (e) { /* no pony */ } }
   function guard() { try { if (typeof triggerBlock === 'function' && G.state === 'play') triggerBlock(); } catch (e) { /* no guard */ } }
   function closeTray() { st.tray = false; const h = $('#p131-hud'); if (h) h.classList.remove('tray'); }
   function songNow() {
@@ -155,9 +165,12 @@
       vis: { x0: -left / cw * 320, x1: (W - left) / cw * 320, y0: -top / ch * 200, y1: (H - top) / ch * 200 } };
   }
   // the left thumb's places, in screen pixels from the bottom-left corner, for a phone 412 pixels tall: [x, y up, radius]
-  const SPOT = { ring: [84, 86, 62], block: [62, 196, 30], strike: [158, 190, 44], use: [126, 286, 30], sing: [48, 270, 30],
-    menu: [30, 381, 22], more: [30, 327, 22] };
-  const CTX = [[236, 132], [244, 214], [222, 292], [176, 352], [112, 356], [262, 56], [312, 140]];
+  // (5 Dec 2026, the owner: "put the + button at the bottom and bring the buttons on the right down close to the bottom but
+  // in the same format") the arc on the right, and the buttons that come and go round it, stand 116 lower than on 3 Dec, Strike
+  // a thumb's width off the bottom; "+" sits at the bottom just right of the stick's home, and its tray opens along the bottom
+  const SPOT = { ring: [84, 86, 62], block: [62, 80, 30], strike: [158, 74, 44], use: [126, 170, 30], sing: [48, 154, 30],
+    menu: [30, 381, 22], more: [176, 30, 22] };
+  const CTX = [[236, 40], [244, 116], [222, 192], [176, 252], [112, 256], [300, 40], [312, 116]];
   // (3 Dec 2026, 7:14 pm, the owner: "move the buttons from the left to the right side please") Strike, Block, Use, Sing
   // and the buttons that come and go stand on the right, mirrored (R); the stick's home, Menu and "+" stay on the left
   function place(id, spot, u, H, R) { const e = document.getElementById(id); if (!e) return; const [x, y, r] = spot; e.style.left = Math.round(R ? st.geo.W - x * u : x * u) + 'px'; e.style.top = Math.round(H - y * u) + 'px'; if (r) { e.style.width = e.style.height = Math.round(2 * r * u) + 'px'; e.style.fontSize = Math.round(r * u * (r > 40 ? 0.42 : 0.5)) + 'px'; } }
@@ -180,7 +193,7 @@
     const u = Math.max(0.8, Math.min(1.5, g.H / 412)); st.u = u;
     place('p131-ring', SPOT.ring, u, g.H); place('t-atk', SPOT.strike, u, g.H, true); place('p131-block', SPOT.block, u, g.H, true);
     place('t-use', SPOT.use, u, g.H, true); place('p131-sing', SPOT.sing, u, g.H, true); place('p131-menu2', SPOT.menu, u, g.H); place('p131-more', SPOT.more, u, g.H);
-    ['t-run', 't-throw', 'p131-wep2', 't-song'].forEach((id, i) => place(id, [86 + i * 54, 327, 22], u, g.H));
+    ['t-run', 't-throw', 'p131-wep2', 't-song', 'p131-lamp', 'p131-pony'].forEach((id, i) => place(id, [230 + i * 54, 30, 22], u, g.H));
     st.ctxIds = '-'; arrangeCtx();
   }
   function arrangeCtx() {

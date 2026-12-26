@@ -101,15 +101,16 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     msgs.length = 0; put(A.P.winchRide[0], A.P.winchRide[1]); A.useOwn(wl); const winchShut = said(/will not let you near the drum/) && !G.flags.p95_cage;
     put(A.P.cageRide[0], A.P.cageRide[1]); A.useOwn(grip); const gripShut = said(/will not come off the cable/) && Engine.cam.y < 120;
     G.tod = 0.9; p.hp = p.hpMax = 400; kp.state = 'chase'; kp.x = 33; kp.y = 214; put(33, 206); msgs.length = 0;
-    for (let i = 0; i < 30 && !A.fires().length; i++) { kp.state = 'chase'; A.tick(0.1); }
-    const f0 = A.fires()[0];
-    const fire = !!f0 && said(/glass-fire falls where you stood/) && A.shadeAt(f0.x + 1.5, f0.y) === 'fire' && A.shadeAt(kp.x + 2, kp.y) === 'fire';
-    kp.x = 40; kp.y = 202; put(f0.x, f0.y); const hb = p.hp; for (let i = 0; i < 10; i++) { kp.state = 'idle'; Engine.cam.x = f0.x; Engine.cam.y = f0.y; A.tick(0.1); }
+    // (his fight: js/church223.js, test/church223.test.js) his stave comes down where you stood
+    kp.y = 208.2; kp.alertT = 99; kp.m223n = 0; for (let i = 0; i < 60 * 8 && !CHURCH223.fires.length; i++) { kp.state = 'chase'; p.hp = 400; update(1 / 60); } A.tick(0.01);
+    const f0 = CHURCH223.fires[0] && { x: CHURCH223.fires[0].x, y: CHURCH223.fires[0].y };
+    const fire = !!f0 && said(/the stone burns where it lands/) && A.shadeAt(f0.x + 1.5, f0.y) === 'fire' && A.shadeAt(kp.x + 2, kp.y) === 'fire';
+    kp.x = 40; kp.y = 202; kp.m223 = null; kp.hidden = true; CHURCH223.S.coat = 0; CHURCH223.S.acc = 0; p.hp = 400; put(f0.x, f0.y); const hb = p.hp; for (let i = 0; i < 60; i++) { Engine.cam.x = f0.x; Engine.cam.y = f0.y; update(1 / 60); } kp.hidden = false;
     out.fire = fire && hb - p.hp >= 3 && hb - p.hp <= 6 && winchShut && gripShut;
     // his fire goes out: the stave and the warrant, once; he kneels; nobody is "destroyed"
     msgs.length = 0; killEnemy(kp); update(0.016); update(0.016);
-    const kn = G.ents.find((e) => e._p95 === 'kneel');
-    out.down = G.ents.filter((e) => e.kind === 'item' && (e.item === 'w_p95_stave' || e.item === 'v_p95_warrant')).length === 2 && G.flags.p95_kdrop === 1 && said(/goes out/) && said(/kneels/) && !said(/is destroyed/) && (G.flags.p95k | 0) > 0 && kn && kn.hidden === false && A.fires().length === 0;
+    const kn = G.ents.find((e) => e._p95 === 'kneel'); const bowed = G.ents.some((e) => e.m203fig === 'sant') && kn.hidden; for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].m203fig === 'sant') G.ents.splice(i, 1); A.tick(0.01);   // he kneels where he is; and by the lowest step when you come back
+    out.down = G.ents.filter((e) => e.kind === 'item' && (e.item === 'w_p95_stave' || e.item === 'v_p95_warrant')).length === 2 && G.flags.p95_kdrop === 1 && said(/goes out/) && said(/kneels/) && !said(/is destroyed/) && (G.flags.p95k | 0) > 0 && kn && bowed && kn.hidden === false && CHURCH223.fires.every((q) => q.t <= 0.4);
     update(0.016); out.downOnce = G.ents.filter((e) => e.kind === 'item' && e.item === 'w_p95_stave').length === 1;
     // the shortcut: the Lumina brake freed, the cage rides both ways
     msgs.length = 0; put(A.P.winchRide[0], A.P.winchRide[1]); A.useOwn(wl); const freed = G.flags.p95_cage === 1 && said(/take the brake off the Lumina drum/);
@@ -161,7 +162,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   check(r.sentry, 'the Flambeaux of the Chain walk their lengths in the shade of their own fire; in the whites they take you for a bearer until you are close');
   check(r.censer, 'put down, a Flambeau leaves his censer burning: shade for a while, then it goes out; nobody is "destroyed"');
   check(r.slope, 'the Glass-Grown\'s slope: down the ladder into the chain\'s shadow; eleven of them, not foes; walk and they stand, run and they turn; the sandals');
-  check(r.fire, 'the Brother-Captain throws glass-fire: it burns where it lies and shades round it; his winch and the cage are shut while his fire stands');
+  check(r.fire, 'the Brother-Captain\'s stave comes down in glass-fire: it burns where it lies and shades round it; his winch and the cage are shut while his fire stands');
   check(r.down && r.downOnce, 'his fire goes out: he kneels, and leaves the dark stave and the warrant, once; the keeper\'s week begins');
   check(r.cageRide, 'the shortcut: the Lumina brake freed, the cage rides between the half-way mark and the winch, both ways');
   check(r.rim, 'the Altar\'s rim: shade under the canopies, the third lamp, a line of Flambeaux across every gap; the Altar, the Vessel\'s stone and the Eye are seen');

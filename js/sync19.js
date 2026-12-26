@@ -28,9 +28,11 @@
 //                    'sync.act'    { a, ... } (see ACTIONS)                 reliable
 //                    'sync.bye'    {}                                      reliable
 //     host -> guest  'sync.welcome' { v, ep, map, x, y, dir, spd, flags, wx, tod, day, sig }      reliable
-//                    'sync.map'    { ep, map, x, y, dir, sig }             reliable   the guest comes along
+//                    'sync.map'    { ep, map, x, y, dir, sig, gr, tod, day, wx }   reliable   the guest comes along (after the
+//                                  flags that changed: the guest enters with the host's flags, clock and weather in place)
 //                    'sync.snap'   SNAPSHOT (below)                        unreliable, 15 Hz
-//                    'sync.flags'  { f: { key: value } }                   reliable   changed world flags (1 Hz check)
+//                    'sync.flags'  { f: { key: value }, pre? }             reliable   changed world flags (1 Hz check); pre 1|2:
+//                                  the whole set, sent AHEAD of a welcome (the guest holds it for the welcome)
 //                    'sync.msg'    { t, c }                                reliable   a world line to show (textContent)
 //                    'sync.full'   {}                                      reliable   a second guest is refused
 //                    'sync.refused' { reason }                             reliable   PARTNER refused the card
@@ -48,14 +50,21 @@
 //     tod  time of day x 10000; day = G.day
 //     h    the host's figure  [x*32, y*32, feet*32, dir 0-255, act, ap 0-15, speed*10]
 //     you  the guest's authoritative state [lastInputSeq, x*256, y*256, vx*256, vy*256, feet*32] (reconciliation)
-//     e    changed entities   ["sid,x*32,y*32,bits,hp%|-1,state,dir 0-255[,kind,name]", ...]   (strings)
+//     e    changed entities   ["sid,x*32,y*32,bits,hp%|-1,state,dir 0-255[,kind,name[,look]]", ...]   (strings)
 //          sid < map.baseCount is the index of a map-built entity (the guest's own copy of the map has the same one);
 //          sid >= 100000 is something spawned since (loot, hounds): it carries kind (0 enemy, 1 item, 2 deco, 3 npc)
 //          and its catalogue name (ENEMIES type / ITEMS id / sprite / NPCS id), which the guest checks before use.
-//          bits: 1 dead, 2 hidden, 4 solid, 8 flash.  state: 0 idle, 1 chase, 2 passive, 3 investigate, 4 other.
+//          bits: 1 dead, 2 hidden, 4 solid, 8 flash (enemies: 16 striking, 32 winding up, 64 hurt; a person: 16 darting
+//          away, the cat of js/smalllife.js).  state: 0 idle, 1 chase, 2 passive, 3 investigate, 4 other.
+//          look: a crow or a rat (js/smalllife.js, js/hunters13.js): its frame and its height in the air, SMALLLIFE.wire
+//          (Phase 195). The guest shows the host's own creatures with it: the same ones, in the same places, doing the
+//          same things; they go to the guest wherever they are on the map (they are few, and Cinematic sees past B.RANGE).
 //     rm   "sid,sid,..." gone from the map;  d  changed doors "cell:target,cell:target" (target 0|1)
+//     c    1 when the guest's copy, with this snapshot, holds the whole census (until then the guest keeps its own things)
 //     lk   the host's look for the ghost painter (when it changed);  pt  { me: PARTNER19.snapshot(), host: hostState() }
 //     wx   weather (Weather.save()) when it changed;  x  PARTNER's extension data { key: data } (SYNC19.extend)
+//     at   the host's animation clock (ANIM.T, ms) at t, with a census snapshot and about once a second (Phase 195): the
+//          guest's swaying trees, flames, lamps, bells and the moored Kestrel on her rope move as the host's do
 //   Interest: after the census, only entities within B.RANGE tiles of the guest are compared and sent; at most
 //   B.MAX_ENTS per snapshot, nearest first; the rest wait for the next one. Caps: B.SNAP_MAX bytes per snapshot.
 //
@@ -119,10 +128,12 @@
 const SYNC19 = (function () {
   // ---------------------------------------------------------------- the numbers (all of them)
   const B = {
-    V: 1,                 // protocol version (sync.hello / sync.welcome)
+    V: 3,                 // protocol version (sync.hello / sync.welcome); 3 since Phase 205 (a foe's flags: stagger, hold, provoked); 2 since Phase 195 (the creatures' tenth field), with
+                          // NET19.PROTO 2, which turns a page of another version away at the door with words on both sides
     STEP: 1 / 30,         // one guest input = one 1/30 s step of movement, on both sides
     SNAP_MS: 1000 / 15,   // a snapshot every 66.7 ms
-    RANGE: 28,            // tiles: entities further from the guest than this are not compared (after the census)
+    RANGE: 28,            // tiles: the least interest radius (entities further from the guest are not compared, after the census)
+    RANGE_MAX: 160,       // (16 Dec) tiles: the most. Between the two, the radius is what the guest can see on the map (interest())
     MAX_ENTS: 64,         // changed entities per snapshot, nearest first
     CENSUS_MAX: 3000,     // entities a guest accepts in one snapshot
     CENSUS_CHUNK: 600,    // entities per census snapshot (NET19 caps a frame at 1024 JSON values: each entity is one string)
@@ -152,10 +163,21 @@ const SYNC19 = (function () {
     WB_WAIT: 15000,       // ms a leaving guest waits for the host's write-back
     PAUSE_MAX: 60000,     // ms the host keeps a dropped partner paused before sending it home
     NEAR: 14,             // tiles: entities further from the guest than this are compared every other snapshot
+    CLAIM_NEAR: 1.5,      // tiles: the guest's own moving thing (a crow, a walker) is the host's one this close (Phase 192)
     STRIKE_MS: 420,       // an enemy's blow shows this long on the guest (anim.js's lunge)
     HURT_MS: 300,         // and its flinch
     PT_REFRESH: 15,       // PARTNER's read-out goes when it changes, and at least every this many snapshots
-  };
+  };  // (16 Dec 2026, measured) The interest radius is as far as the guest can see a figure on the host's map in Cinematic:
+  // the map's fog distance, times Cinematic's view (2.5; indoors the engine caps it at 1.4), times 1.14 (sprites are
+  // drawn to fogDist x sqrt(1.3), js/engine.js and js/r3d21.js), between B.RANGE and B.RANGE_MAX. Measured with
+  // tools/dev/coop-range.js: Oakhaven whole (411 things) costs the host about 0.4 ms a snapshot and the guest 8 KB/s;
+  // the per-snapshot caps (B.MAX_ENTS, B.SNAP_MAX) bound the worst case whatever the radius.
+  function interest(m) {
+    if (!m) return B.RANGE;
+    const fog = Number.isFinite(+m.fogDist) && +m.fogDist > 0 ? +m.fogDist : 12, k = m.outdoor ? 2.5 : 1.4, r = fog * k * 1.14;
+    return Math.max(B.RANGE, Math.min(B.RANGE_MAX, r));
+  }
+
   const SWINGS = ['slash right', 'slash left', 'chop down', 'cut up', 'thrust'];
   const STATE_CODE = { idle: 0, chase: 1, passive: 2, investigate: 3 };
   const STATE_NAME = ['idle', 'chase', 'passive', 'idle', 'idle'];   // the guest never runs investigations: 3 shows as idle
@@ -238,7 +260,7 @@ const SYNC19 = (function () {
     'sync.act': { from: 'guest', max: 1024, rate: 15, burst: 20, validate: obj },
     'sync.bye': { from: 'guest', max: 128, rate: 1, burst: 2, validate: obj },
     'sync.welcome': { from: 'host', max: 4096, rate: 2, burst: 4, validate: obj },
-    'sync.map': { from: 'host', max: 512, rate: 4, burst: 8, validate: obj },
+    'sync.map': { from: 'host', max: 4096, rate: 4, burst: 8, validate: obj },
     'sync.snap': { from: 'host', max: 20480, rate: 20, burst: 40, validate: obj },
     'sync.flags': { from: 'host', max: 24576, rate: 10, burst: 40, validate: (p) => obj(p) && obj(p.f) },
     'sync.msg': { from: 'host', max: 640, rate: 20, burst: 40, validate: (p) => obj(p) && typeof p.t === 'string' },
@@ -304,6 +326,8 @@ const SYNC19 = (function () {
     if (o) { const dn = (x - o.x) * (x - o.x) + (y - o.y) * (y - o.y); if (dn < 0.4 && dn < (st.x - o.x) * (st.x - o.x) + (st.y - o.y) * (st.y - o.y)) return true; }
     return false;
   }
+  // (Phase 224) cut behind the knee by a Tongueless, the guest goes at half its pace, on the host's page and on its own (js/quiet224.js)
+  const limpOf = (host) => { try { return typeof QUIET224 !== 'undefined' && QUIET224 ? QUIET224.pace(host) : 1; } catch (e) { return 1; } };
   function stepMover(st, inp, base, ctx) {
     const dt = B.STEP;
     st.dir = inp.dir;
@@ -348,7 +372,7 @@ const SYNC19 = (function () {
     const k = clampN((rt - a.t) / (b.t - a.t), 0, 1);
     for (const key in b) {
       if (key === 'dir') out.dir = a.dir + wrapAng(b.dir - a.dir) * k;
-      else if (key === 'act' || key === 'ap') out[key] = k < 0.5 ? a[key] : b[key];
+      else if (key === 'act' || key === 'ap' || key === 'fr' || key === 'hid' || key === 'hd') out[key] = k < 0.5 ? a[key] : b[key];
       else out[key] = a[key] + (b[key] - a[key]) * k;
     }
     return true;
@@ -376,9 +400,13 @@ const SYNC19 = (function () {
     return null;
   }
 
+  // the creatures of js/smalllife.js and js/hunters13.js (Phase 195): the host's own go to the guest with their look
+  const SL = () => (typeof SMALLLIFE === 'object' && SMALLLIFE && typeof SMALLLIFE.wire === 'function' ? SMALLLIFE : null);
+  const isCritter = (e) => !!(e._sl || e._c13);
+
   // ================================================================ HOST
   const H = {
-    gs: null, ep: 0, q: 0, ring: new Map(), sid: new WeakMap(), pose: new WeakMap(), nextSid: 100000, lastSnap: 0, actFns: [], ext: new Map(),
+    gs: null, ep: 0, q: 0, ring: new Map(), done: new Set(), sid: new WeakMap(), pose: new WeakMap(), nextSid: 100000, lastSnap: 0, actFns: [], ext: new Map(),
     spdAttr: 50, frozen: false, flagsSent: new Map(), lastFlags: 0, msgB: { t: 0, n: B.MSG_RATE }, wxSent: '', figBuf: [], figOut: {},
   };
   const hostActive = () => !!H.gs;
@@ -427,7 +455,7 @@ const SYNC19 = (function () {
   // 64 hurt (it lost health in the last B.HURT_MS). Read from the enemy, never written to it.
   function windingUp(e) {
     const d = e.def || {};
-    if (isNum(e.shotT) && e.shotT > 0 && e.shotT < 0.6) return true;
+    if (typeof STRIKE200 !== 'undefined' && STRIKE200.S.on) return e.s200 === 'wind';   // (Phase 200) the host's own wind-up, wherever its target has got to
     if (!d.reach || !isNum(e.cool) || e.cool >= 0.38) return false;
     const g = H.gs, tx = e.p19t === 'guest' && g ? g.x : Engine.cam.x, ty = e.p19t === 'guest' && g ? g.y : Engine.cam.y;
     return Math.hypot(tx - e.x, ty - e.y) < d.reach + 0.35;
@@ -436,25 +464,48 @@ const SYNC19 = (function () {
     if (e.kind !== 'enemy' || e.dead || e.hidden) return 0;
     const t = now();
     let P = H.pose.get(e);
-    if (!P) { P = { cool: e.cool, shot: e.shotT, horn: e.hornT, hp: e.hp, strikeAt: -1e9, hurtAt: -1e9 }; H.pose.set(e, P); }
-    if ((isNum(e.cool) && isNum(P.cool) && e.cool > P.cool + 0.3) || (isNum(e.shotT) && isNum(P.shot) && e.shotT > P.shot + 0.5) || (isNum(e.hornT) && isNum(P.horn) && e.hornT > P.horn + 0.5)) P.strikeAt = t;
+    if (!P) { P = { cool: e.cool, horn: e.hornT, hp: e.hp, strikeAt: -1e9, hurtAt: -1e9 }; H.pose.set(e, P); }
+    if ((isNum(e.cool) && isNum(P.cool) && e.cool > P.cool + 0.3 && !e.s200 && !(e.s200miss > 0)) || (isNum(e.hornT) && isNum(P.horn) && e.hornT > P.horn + 0.5)) P.strikeAt = t;
     if (isNum(e.hp) && isNum(P.hp) && e.hp < P.hp - 0.01) P.hurtAt = t;
-    P.cool = e.cool; P.shot = e.shotT; P.horn = e.hornT; P.hp = e.hp;
+    P.cool = e.cool; P.horn = e.hornT; P.hp = e.hp;
     let b = 0;
     if (t - P.strikeAt < B.STRIKE_MS) b |= 16;
     else if (e.state === 'chase' && !(e.stun > 0) && windingUp(e)) b |= 32;
     if (t - P.hurtAt < B.HURT_MS) b |= 64;
     return b;
   }
+  // (Phase 205) a foe's stagger (128), its hold on someone (256: js/seize205.js) and whether it has been attacked (512):
+  // the guest's Legionnaire staggers, holds and fights as the host's does (js/moves203.js reads them)
+  function foeBits(e) {
+    if (e.kind !== 'enemy' || e.dead || e.hidden) return 0;
+    let b = e.stun > 0 ? 128 : 0;
+    try { if (typeof SEIZE205 === 'object' && SEIZE205) { if (SEIZE205.holding(e)) b |= 256; if (e.p205prov) b |= 512; } } catch (err) { /* none */ }
+    // (Phase 219) a Proctor: his hold on someone's neck (256 again: one foe, one hold) and the press drawn (16384)
+    // (Phase 221) one of the Office's six: what he is doing, 0 to 31, in the five bits a Proctor alone used (1024 to 16384)
+    try { if (e.def && e.def.office && typeof OFFICE221 !== 'undefined') return (b & ~256) | (OFFICE221.code(e) << 10); } catch (err) { /* none */ }
+    try { if (e.def && e.def.machine && typeof MACHINES222 !== 'undefined' && MACHINES222) return (b & ~256) | (MACHINES222.code(e) << 10); } catch (err) { /* none */ }   // (Phase 222)
+    try { if (e.def && e.def.church && typeof CHURCH223 !== 'undefined' && CHURCH223) return (b & ~256) | (CHURCH223.code(e) << 10); } catch (err) { /* none */ }   // (Phase 223)
+    try { if (e.def && e.def.faith && typeof QUIET224 !== 'undefined' && QUIET224) return (b & ~256) | (QUIET224.code(e) << 10); } catch (err) { /* none */ }   // (Phase 224)
+    try { if (e.sprite === 'proctor' && typeof PRESS219 === 'object' && PRESS219) { if (PRESS219.holding(e)) b |= 256; if (e.p219d) b |= 16384; } } catch (err) { /* none */ }
+    return b;
+  }
+  // (Phase 217, the owner: "yes make the change for co op") what a Proctor's blow is and did (js/moves214.js wire): 1024 he
+  // strikes his press (it landed on a glass arm), 2048 it took nothing, 4096 it is the sweep at the head, (Phase 219) 8192 it
+  // was the press at the neck
+  function blowBits(e, pose) { try { return (pose & 48) && typeof MOVES214 === 'object' && MOVES214 ? MOVES214.wire(e, !!(pose & 16), !!(pose & 32)) : 0; } catch (err) { return 0; } }
   function entTuple(e, sid) {
     if (!isNum(e.x) || !isNum(e.y)) return null;
-    const bits = (e.dead ? 1 : 0) | (e.hidden ? 2 : 0) | (e.solid ? 4 : 0) | (e.flash ? 8 : 0) | poseBits(e);
+    const pose = poseBits(e), bits = (e.dead ? 1 : 0) | (e.hidden ? 2 : 0) | (e.solid ? 4 : 0) | (e.flash ? 8 : 0) | pose | blowBits(e, pose) | (e.kind === 'npc' && e._slFlee > 0 ? 16 : 0) | foeBits(e);
     const hp = e.kind === 'enemy' && e.hpMax > 0 && isNum(e.hp) ? clampN(Math.round(100 * e.hp / e.hpMax), 0, 100) : -1;
     const stc = e.state in STATE_CODE ? STATE_CODE[e.state] : 4;
-    const t = [sid, Math.round(e.x * 32), Math.round(e.y * 32), bits, hp, stc, isNum(e.dir) ? dirByte(e.dir) : 0];
+    // (a crow or rat: the way it last went, 1-255, 0 for not yet; the guest faces it that way from its own camera)
+    const cs = isCritter(e) ? (e._sl || e._c13) : null;
+    const dir = cs ? (isNum(cs.hd) ? (dirByte(cs.hd) || 1) : 0) : e.def && (e.def.machine || e.def.church || e.def.faith) && isNum(e.m222f) ? (dirByte(e.m222f) || 1) : isNum(e.dir) ? dirByte(e.dir) : 0;   // (Phase 222: a machine's is the way it has turned, 1 to 255, 0 for not said; Phase 223: so is the Lamplighter's, and a Flambeau's is where his censer is in its round; Phase 224: and the way one of the Quiet Faith runs)
+    const t = [sid, Math.round(e.x * 32), Math.round(e.y * 32), bits, hp, stc, dir];
     if (sid >= 100000) {   // something added since the map was built: say what it is (the guest checks it against its catalogue)
       const d = descOf(e); if (!d) return null;
       t.push(d[0], d[1]);
+      if (isCritter(e)) { const S = SL(), c = S ? S.wire(e) : -1; if (c < 0) return null; t.push(c); }   // (Phase 195) its look of the moment
     }
     return t;
   }
@@ -487,24 +538,25 @@ const SYNC19 = (function () {
       run: false, block: false, act: 0, ap: 0, lastSeq: -1, ackEp: -1, ackQ: -1, budget: B.STEP * 3, budgetAt: now(), lastInputAt: now(),
       inputs: 0, rejected: 0, inB: { t: now(), n: B.IN_RATE }, actB: { t: now(), n: B.ACT_RATE }, buf: [], gclock: null,
     };
-    H.ep++; H.ring.clear(); H.lastSnap = 0; H.flagsSent.clear(); H.wxSent = ''; H.figBuf = []; H.lookSent = ''; H.pausedAt = 0; H.mapPending = false;
+    H.ep++; H.ring.clear(); H.done.clear(); H.lastSnap = 0; H.flagsSent.clear(); H.wxSent = ''; H.figBuf = []; H.lookSent = ''; H.pausedAt = 0; H.mapPending = false;
     primeSids(G.map);
     writePartner();
     if (P && !H.storySub && typeof P.onStory === 'function') { H.storySub = true; P.onStory((st) => { if (H.gs && !partnerWired() && st && typeof st === 'object' && jsonLen(st) <= 6000) send('sync.story', st, true); }); }
-    const flags = flagsDiff(true), fk = Object.keys(flags);
+    // the host's world flags go first, in chunks (NET caps a frame at 1024 JSON values), so the guest enters the map with
+    // them already in place: the guest runs the same map entry as the host (every module's loadMap wrapper), and what those
+    // dress a place with follows the story stage the flags say (Phase 192). Reliable frames arrive in order.
+    sendFlags(flagsDiff(true), true);
     send('sync.welcome', {
       v: B.V, ep: H.ep, map: G.mapId, x: H.gs.x, y: H.gs.y, dir: dir0, spd: H.spdAttr, flags: {}, gr: !!G.flags.greening,
       wx: typeof Weather !== 'undefined' ? Weather.save() : null, tod: Math.round(G.tod * 10000), day: G.day | 0, sig: mapSig(G.map), name: p ? plainStr(p.name, 24) : '', look: hostLook(),
     }, true);
     if (!kept) hold(B.BUILD_MS);   // a newcomer now builds this whole world and says nothing meanwhile
-    // the host's world flags follow in chunks (NET caps a frame at 1024 JSON values)
-    for (let i = 0; i < fk.length; i += 400) { const f = {}; for (const k of fk.slice(i, i + 400)) f[k] = flags[k]; send('sync.flags', { f }, true); }
     H.lastFlags = now();
     emit('join', { side: 'host', peer });
   }
   function hostEnd(why) {
     if (!H.gs) return;
-    const peer = H.gs.peer, was = H.gs; H.gs = null; H.ring.clear();
+    const peer = H.gs.peer, was = H.gs; H.gs = null; H.ring.clear(); H.done.clear();
     H.keep = why === 'dropped' && G.map && isNum(was.x) && isNum(was.y) ? { map: G.mapId, x: was.x, y: was.y, dir: was.dir, at: now() } : null;
     const P = partner();
     if (P) {
@@ -535,6 +587,12 @@ const SYNC19 = (function () {
     if (!full) for (const k of H.flagsSent.keys()) if (!(k in f)) { H.flagsSent.delete(k); out[k] = null; }
     return out;
   }
+  // flags in chunks of 400; pre: 1 starts a set the guest holds for its next welcome, pre: 2 goes on with it
+  function sendFlags(f, pre) {
+    const fk = Object.keys(f);
+    if (!fk.length) { if (pre) send('sync.flags', { f: {}, pre: 1 }, true); return; }
+    for (let i = 0; i < fk.length; i += 400) { const c = {}; for (const k of fk.slice(i, i + 400)) c[k] = f[k]; send('sync.flags', pre ? { f: c, pre: i ? 2 : 1 } : { f: c }, true); }
+  }
   function hostFigure() {
     const c = Engine.cam, p = G.player, pose = myPose();
     return [Math.round(c.x * 32), Math.round(c.y * 32), Math.round(((p && isNum(p.feet)) ? p.feet : 0) * 32), dirByte(c.dir), pose.act, pose.ap, Math.round(Math.hypot(G.vel.x, G.vel.y) * 10)];
@@ -543,17 +601,20 @@ const SYNC19 = (function () {
     const gs = H.gs, m = G.map;
     const base = gs.ackEp === H.ep ? H.ring.get(gs.ackQ) : null;
     const full = !base;
-    if (full) gs.censusDone = false;
-    const wide = full || !gs.censusDone;   // the census of the whole map, in chunks, until it has all gone over
+    // the census of the whole map, in chunks, until a snapshot the guest has ACKNOWLEDGED holds all of it. Completeness
+    // belongs to a lineage of snapshots, not to the host: a slow guest can acknowledge a full census cut short by the
+    // size limit after the rest went over on another base, and a snapshot built on that must send the rest again
+    // (Phase 185: Oakhaven's graveyard, at the far end of the map, was dropped from the guest's copy for good)
+    const wide = full || !H.done.has(gs.ackQ);
     const held = full ? new Map() : new Map(base);
-    const q = ++H.q, R2 = B.RANGE * B.RANGE, NEAR2 = B.NEAR * B.NEAR;
+    const q = ++H.q, R = interest(m), R2 = R * R, NEAR2 = B.NEAR * B.NEAR;
     const cand = [], seen = new Set();
     const ents = m.entities;
     for (let i = 0; i < ents.length; i++) {
       const e = ents[i]; if (!e || typeof e !== 'object' || e.deathArt) continue;   // a death playing out: the guest plays its own
       const sid = sidOf(e); seen.add(sid);
       const d2 = (e.x - gs.x) * (e.x - gs.x) + (e.y - gs.y) * (e.y - gs.y);
-      if (!wide && !(d2 <= R2)) continue;
+      if (!wide && !(d2 <= R2) && !isCritter(e)) continue;   // (a crow is seen further than B.RANGE in Cinematic: Phase 195)
       if (!wide && d2 > NEAR2 && (q & 1)) continue;   // beyond B.NEAR tiles: every other snapshot (7.5 Hz) is plenty
       const t = entTuple(e, sid); if (!t) continue;
       const k = t.join(',');
@@ -568,7 +629,9 @@ const SYNC19 = (function () {
       if (e.length >= lim || bytes + c[3].length + 3 > B.SNAP_MAX - 2000) break;
       e.push(c[3]); held.set(c[1], c[3]); bytes += c[3].length + 3;
     }
-    if (wide && e.length === cand.length) gs.censusDone = true;
+    if (!wide || e.length === cand.length) H.done.add(q);
+    H.done.delete(q - B.RING);
+    gs.censusDone = H.done.has(q);
     for (const k of held.keys()) if (k >= 0 && !seen.has(k)) { rm.push(k); held.delete(k); }
     if (full) for (let i = 0; i < (m.baseCount || 0); i++) if (!seen.has(i)) rm.push(i);   // map-built things the host's world no longer has
     for (const key in m.doors) {
@@ -582,6 +645,7 @@ const SYNC19 = (function () {
       you: [gs.lastSeq, Math.round(gs.x * 256), Math.round(gs.y * 256), Math.round(gs.vx * 256), Math.round(gs.vy * 256), Math.round(gs.feet * 32)],
       e, rm: rm.join(','), d: d.join(','),
     };
+    if (gs.censusDone) snap.c = 1;   // with this one the guest's copy holds the whole census (its own things may be swept)
     if (typeof Weather !== 'undefined') { const w = Weather.save(), ws = JSON.stringify(w); if (ws !== H.wxSent || full) { snap.wx = w; H.wxSent = ws; } }
     if (H.ext.size) {
       const x = {};
@@ -589,6 +653,7 @@ const SYNC19 = (function () {
       snap.x = x;
     }
     if (H.spdSent !== H.spdAttr) { snap.spd = H.spdAttr; H.spdSent = H.spdAttr; }
+    if (typeof ANIM === 'object' && ANIM && isNum(ANIM.T) && (full || !(q - (H.atAt || 0) < B.PT_REFRESH))) { snap.at = Math.round(ANIM.T * 1000); H.atAt = q; }
     const lk = hostLook(); if (lk) { const ls = JSON.stringify(lk); if (ls !== H.lookSent || full) { snap.lk = lk; H.lookSent = ls; } }
     const P = partner();
     if (P) {
@@ -616,7 +681,7 @@ const SYNC19 = (function () {
     const ins = [];
     for (const a of p.i) { const d = decodeInput(a); if (!d) { gs.rejected++; reject('in-value'); continue; } ins.push(d); }
     ins.sort((a, b) => a.seq - b.seq);
-    const ctx = hostCtx(), base = speedOf(H.spdAttr);
+    const ctx = hostCtx(), base = speedOf(H.spdAttr) * limpOf(true);
     adoptPartner();
     const held = partnerBlocked();
     let blockEdge = false;
@@ -714,26 +779,29 @@ const SYNC19 = (function () {
       for (const f of feed.slice(0, 8)) if (f && typeof f.text === 'string') send('sync.msg', { t: plainStr(f.text, B.MSG_MAX), c: ['voice', 'warn', 'good', 'bad', ''].includes(f.cls) ? f.cls : '' }, true);
     } else if (H.mapPending) { H.mapPending = false; sendMap(); }
     if (G.map && !H.mapPending && t0 - H.lastSnap >= B.SNAP_MS) { H.lastSnap = H.lastSnap && t0 - H.lastSnap < B.SNAP_MS * 2 ? H.lastSnap + B.SNAP_MS : t0; buildSnap(); }
-    if (t0 - H.lastFlags >= B.FLAG_MS) { H.lastFlags = t0; const f = flagsDiff(false), fk = Object.keys(f); for (let i = 0; i < fk.length; i += 400) { const c = {}; for (const k of fk.slice(i, i + 400)) c[k] = f[k]; send('sync.flags', { f: c }, true); } }
+    if (t0 - H.lastFlags >= B.FLAG_MS) { H.lastFlags = t0; sendFlags(flagsDiff(false), false); }
     ST.cpu.frames++; cpu(now() - t0); rateTick();
   }
   function hostMapChanged() {
     const gs = H.gs; if (!gs || !G.map) return;
-    H.ep++; H.ring.clear(); gs.ackEp = -1; gs.ackQ = -1; gs.buf = [];
+    H.ep++; H.ring.clear(); H.done.clear(); gs.ackEp = -1; gs.ackQ = -1; gs.buf = [];
     primeSids(G.map);
     const c = Engine.cam, at = placeNear(c.x, c.y, c.dir);
     gs.x = at.x; gs.y = at.y; gs.vx = gs.vy = 0; gs.dir = c.dir; gs.map = G.mapId; gs.feet = (G.map.lvls || G.map.smooth) ? G.map.groundAt(at.x, at.y) : 0;
     H.pw = null;
-    // PARTNER sets its partner down behind the host after this (its loadMap wrapper runs outside this one): the guest
-    // is told where on the next tick, once that has happened
-    if (partner()) { H.mapPending = true; H.pw = { x: NaN, y: NaN }; } else sendMap();
+    // PARTNER sets its partner down behind the host after this (its loadMap wrapper runs outside this one), and the
+    // modules loaded after this one dress the place after it too: the guest is told on the next tick, once all of that
+    // has happened, with the flags, clock and weather as they are then (Phase 192)
+    H.mapPending = true; if (partner()) H.pw = { x: NaN, y: NaN };
     H.lastSnap = 0;
     emit('map', { side: 'host', map: G.mapId });
   }
   function sendMap() {
     const gs = H.gs; if (!gs) return;
     if (partner()) adoptPartner(); else writePartner();
-    send('sync.map', { ep: H.ep, map: G.mapId, x: gs.x, y: gs.y, dir: Engine.cam.dir, sig: mapSig(G.map), gr: !!G.flags.greening }, true);
+    sendFlags(flagsDiff(false), false); H.lastFlags = now();   // (reliable and in order: the guest has them before the map)
+    send('sync.map', { ep: H.ep, map: G.mapId, x: gs.x, y: gs.y, dir: Engine.cam.dir, sig: mapSig(G.map), gr: !!G.flags.greening,
+      tod: Math.round(G.tod * 10000), day: G.day | 0, wx: typeof Weather !== 'undefined' ? Weather.save() : null }, true);
   }
 
   // ================================================================ GUEST
@@ -806,7 +874,7 @@ const SYNC19 = (function () {
     if (role() !== 'guest') return reject('welcome-state');
     if (C.on) {   // welcomed again (a reconnect): same session, fresh epoch
       if (from !== C.peer || !p || p.v !== B.V || !isInt(p.ep) || typeof p.map !== 'string' || !isNum(p.x) || !isNum(p.y) || !isNum(p.dir)) return reject('welcome-shape');
-      G.flags = cleanFlags(p.flags, {}); C.lastSnapAt = now(); C.offset = null; follow(p); return;
+      G.flags = cleanFlags(p.flags, C.pre || {}); C.pre = null; C.lastSnapAt = now(); C.offset = null; follow(p); return;
     }
     if (!p || p.v !== B.V || !isInt(p.ep) || typeof p.map !== 'string' || !isNum(p.x) || !isNum(p.y) || !isNum(p.dir)) return reject('welcome-shape');
     hold(B.BUILD_MS);   // (and this page hears nothing while it builds: the host has not gone anywhere)
@@ -829,7 +897,7 @@ const SYNC19 = (function () {
     if (C.entered && C.card && G.player) { if (own) wearOwn(G.player, own); else dressAs(G.player, C.card); }
     C.on = true; C.peer = from; C.hostName = plainStr(p.name, 24);
     try { installGuestGuards(); } catch (e) { console.warn('sync19: guest guards', e); }
-    G.flags = cleanFlags(p.flags, {}); G.maps = probe; if (p.gr || G.flags.greening) { G.maps.oakhaven = buildOakhaven(true); C.green = true; } else C.green = false;
+    G.flags = cleanFlags(p.flags, C.pre || {}); C.pre = null; G.maps = probe; if (p.gr || G.flags.greening) { G.maps.oakhaven = buildOakhaven(true); C.green = true; } else C.green = false;
     G.escapeTimer = 0; G.boreHold = 0; G.dead = false;
     if (isNum(p.tod)) G.tod = clampN(p.tod / 10000, 0, 0.9999); if (isInt(p.day) && p.day >= 0) G.day = p.day;
     if (typeof Weather !== 'undefined' && p.wx) Weather.load(p.wx);
@@ -837,7 +905,7 @@ const SYNC19 = (function () {
     ['#title', '#create', '#intro', '#death', '#ending', '#event'].forEach((s) => { try { hide(s); } catch (e) { /* absent */ } });
     try { closeModal(); } catch (e) { /* none open */ }
     C.lastSnapAt = now(); C.offset = null;
-    if (!follow(p)) { C.on = false; G.flags = C.stash.flags; G.maps = C.stash.maps; G.player = C.stash.player; C.stash = null; if (C.entered) { try { PL.guest.returnHome(); } catch (e) { /* home */ } } return; }
+    if (!follow(p)) { C.on = false; C.entering = false; G.flags = C.stash.flags; G.maps = C.stash.maps; G.player = C.stash.player; C.stash = null; if (C.entered) { try { PL.guest.returnHome(); } catch (e) { /* home */ } } return; }
     if (typeof hostLookOk === 'function') C.hostLook = hostLookOk(p.look);
     G.state = 'play'; G.keys = {};
     hold(2500);   // built: what the host sent meanwhile is waiting to be read, which takes a moment more
@@ -849,14 +917,25 @@ const SYNC19 = (function () {
     if ((p.gr || G.flags.greening) && !C.green) { G.maps.oakhaven = buildOakhaven(true); C.green = true; }
     const m0 = G.maps[p.map];
     const x = clampN(p.x, 0.5, m0.w - 0.5), y = clampN(p.y, 0.5, m0.h - 0.5);
-    ORIG.loadMap(p.map, { x, y, dir: wrapAng(p.dir) });
+    // The guest's world is the host's (the owner, 12 Dec: "in co op the other player should see exactly what the first
+    // player sees"): it enters the map through the same loadMap as the host, every module's wrapper in the same order
+    // (lived160's rooms, graves177, rooms178, crash178, dress182 ...), with the host's clock, day, weather and flags put
+    // in place first, so the deterministic dressing builds the same pieces. What the host's census can name it then
+    // claims; what it cannot (sprite-less 3D pieces, window glass) is the guest's own, built the same way.
+    if (isInt(p.tod) && p.tod >= 0 && p.tod < 10000) G.tod = p.tod / 10000;
+    if (isInt(p.day) && p.day >= 0 && p.day < 1e6) G.day = p.day;
+    if (p.wx && typeof Weather !== 'undefined') { try { Weather.load(p.wx); } catch (e) { reject('wx'); } }
+    primeSids(m0);   // (a map built outside buildAllMaps: numbered as the host numbers it, before anything is taken out)
+    C.entering = true;
+    try { loadMap(p.map, { x, y, dir: wrapAng(p.dir) }); } catch (e) { console.warn('sync19: entering ' + p.map, e); } finally { C.entering = false; }
+    if (G.mapId !== p.map || !G.map) { reject('map-entry'); ORIG.loadMap(p.map, { x, y, dir: wrapAng(p.dir) }); }   // a wrapper sent us elsewhere: the host's map, plainly
     const m = G.map;
     // map-built entities keep their identity; anything this page's own modules added on arrival waits to be claimed by
     // the host's census (the same prop in the same place) and goes if it is not
     C.ents.clear(); C.moving.clear();
     for (const e of m.entities) { e._sbuf = null; if (BASE.has(e)) { e._sid19 = BASE.get(e); C.ents.set(e._sid19, e); } else e._sid19 = null; }
     if (p.sig && (p.sig.n !== (m.baseCount || 0) || p.sig.w !== m.w || p.sig.h !== m.h)) { ST.mapMismatch++; console.warn('sync19: this copy of ' + p.map + ' differs from the host\'s'); }
-    C.ep = p.ep; C.ring.clear(); C.applied.clear(); C.lastQ = -1; C.pending = []; C.acc = 0; C.hostBuf = [];
+    C.ep = p.ep; C.whole = false; C.at = null; C.ring.clear(); C.applied.clear(); C.lastQ = -1; C.pending = []; C.acc = 0; C.hostBuf = [];
     const feet = (m.lvls || m.smooth) ? m.groundAt(x, y) : 0;
     C.st = { x, y, vx: 0, vy: 0, feet, dir: wrapAng(p.dir) }; C.prev = { x, y }; C.err = { x: 0, y: 0 };
     if (G.player) { G.player.feet = feet; }
@@ -869,7 +948,12 @@ const SYNC19 = (function () {
     if (!p || !isInt(p.ep) || p.ep <= C.ep || typeof p.map !== 'string' || !isNum(p.x) || !isNum(p.y) || !isNum(p.dir)) return reject('map-shape');
     if (follow(p)) say(TX.follow, '', 2500);
   }
-  function makeMirror(kind, name) {
+  function makeMirror(kind, name, look) {
+    // (Phase 195) a crow or a rat of the host's: made as the host made it (js/smalllife.js), never as a bare stand-in. A
+    // row with a look must be one; a creature's picture without a look is refused.
+    const S = SL(), critter = kind === 2 && S ? S.mirror(name) : null;
+    if (look != null) return critter;
+    if (critter) return null;
     if (kind === 0 && okName(name) && own(ENEMIES, name)) {
       const d = ENEMIES[name];
       return { kind: 'enemy', type: name, def: d, hp: d.hp, hpMax: d.hp, sprite: d.sprite, scale: d.scale || 1, yOff: d.yOff || 0, state: 'idle', solid: true, radius: 0.35, cool: 0, stun: 0, _h: true, transient: true };
@@ -885,32 +969,48 @@ const SYNC19 = (function () {
   // "sid,x,y,bits,hp,state,dir[,kind,name]" -> the tuple, or null
   function parseTuple(str) {
     if (typeof str !== 'string' || str.length > 120) return null;
-    const a = str.split(','); if (a.length !== 7 && a.length !== 9) return null;
+    const a = str.split(','); if (a.length !== 7 && a.length !== 9 && a.length !== 10) return null;
     const t = a.slice(0, 7).map((x) => (/^-?\d{1,7}$/.test(x) ? +x : NaN));
-    if (a.length === 9) { t.push(/^\d$/.test(a[7]) ? +a[7] : NaN, a[8]); }
+    if (a.length >= 9) { t.push(/^\d$/.test(a[7]) ? +a[7] : NaN, a[8]); }
+    if (a.length === 10) t.push(/^\d{1,4}$/.test(a[9]) ? +a[9] : NaN);
     return validTuple(t) ? t : null;
   }
   function validTuple(t) {
-    if (!Array.isArray(t) || t.length < 7 || t.length > 9) return false;
+    if (!Array.isArray(t) || t.length < 7 || t.length > 10 || t.length === 8) return false;
     for (let i = 0; i < 7; i++) if (!isInt(t[i])) return false;
-    return t[0] >= 0 && t[0] < 1e7 && Math.abs(t[1]) < 32 * 2048 && Math.abs(t[2]) < 32 * 2048 && t[3] >= 0 && t[3] < 128 && t[4] >= -1 && t[4] <= 100 && t[5] >= 0 && t[5] <= 4 && t[6] >= 0 && t[6] < 256;
+    if (t.length === 10 && !(t[7] === 2 && isInt(t[9]) && t[9] >= 0 && t[9] < 2048)) return false;
+    return t[0] >= 0 && t[0] < 1e7 && Math.abs(t[1]) < 32 * 2048 && Math.abs(t[2]) < 32 * 2048 && t[3] >= 0 && t[3] < 32768 && t[4] >= -1 && t[4] <= 100 && t[5] >= 0 && t[5] <= 4 && t[6] >= 0 && t[6] < 256;
+  }
+  // the host's picture of something added since the map was built (a sitter's seated frame, a re-dressed crowd figure),
+  // when this page has that picture
+  function pictureOf(e, kind, name) {
+    let spr = null;
+    if (kind === 3 && e.kind === 'npc' && typeof name === 'string') { const i = name.indexOf('|'); if (i > 0 && name.slice(0, i) === e.id) spr = name.slice(i + 1); }
+    else if (kind === 2 && e.kind === 'deco') spr = name;
+    if (spr && spr !== e.sprite && okName(spr) && own(Engine.sprites, spr)) e.sprite = spr;
   }
   function applyEnt(t, ts, census) {
     const sid = t[0];
     let e = C.ents.get(sid);
     if (!e) {
       if (sid < (G.map.baseCount || 0)) return;   // a map-built thing this copy does not have: nothing to show
-      e = claimLocal(t);
+      e = t.length === 10 ? null : claimLocal(t);   // (the guest keeps no creatures of its own to claim: Phase 195)
       if (!e) {
-        e = makeMirror(t[7], t[8]); if (!e) { reject('ent-kind'); return; }
+        e = makeMirror(t[7], t[8], t.length === 10 ? t[9] : null); if (!e) { reject('ent-kind'); return; }
         e._mirror19 = true; e.x = t[1] / 32; e.y = t[2] / 32; e.homeX = e.x; e.homeY = e.y;
         G.map.entities.push(e);
       }
       e._sid19 = sid; C.ents.set(sid, e); census = true;
     }
     const x = t[1] / 32, y = t[2] / 32;
-    if (census || !e._sbuf) { e._sbuf = []; e.x = x; e.y = y; }
-    if (e.x !== x || e.y !== y || e._sbuf.length) { sample(e._sbuf, ts, { x, y }); C.moving.add(e); }
+    if (e._slm && t.length === 10) { applyCritter(e, t, x, y, ts, census); return; }
+    // a thing already where the host has it, to the wire's 1/32 of a tile, keeps its own exact place: rounded onto the
+    // wire's grid, the Kestrel moved a hair and crash178 laid the Deep Woods' crash again from there, so the guest's torn
+    // earth (and deepwoods190's classic bake of it) came out a little different from the host's (Phase 192)
+    const here = Math.abs(e.x - x) <= 1 / 64 + 1e-9 && Math.abs(e.y - y) <= 1 / 64 + 1e-9;
+    if (census || !e._sbuf) { e._sbuf = []; if (!here) { e.x = x; e.y = y; } }
+    if ((!here && (e.x !== x || e.y !== y)) || e._sbuf.length) { sample(e._sbuf, ts, { x, y }); C.moving.add(e); }
+    if (t.length === 9 && e._sid19 === sid) pictureOf(e, t[7], t[8]);
     const wasAlive = !e.dead && !e.hidden;
     if (!census && wasAlive && e.kind === 'enemy' && (t[3] & 1) && typeof animSpawnDeath === 'function' && G.ents === G.map.entities) {
       // it fell on the host: play its death here, as the host's page does (a local effect, never sent back)
@@ -923,24 +1023,62 @@ const SYNC19 = (function () {
       // the host's pose of it (see poseBits): anim.js's own lunge and strike frame, its flinch, its wind-up frame
       const was = e._p19pb || 0, pb = t[3] & 112;
       e.cool = 1;                                            // the guest's camera is not its target: no local wind-up guess
+      if (e.sprite === 'proctor' && (pb & 48)) { e._p214sw = !!(t[3] & 4096); if ((pb & 16) && !(was & 16)) e._p214did = (t[3] & 8192) ? ((t[3] & 256) ? 'hold' : 'neck') : (t[3] & 1024) ? 'press' : (t[3] & 2048) ? 'miss' : 'hit'; }   // (Phase 217)
+      if (e.sprite === 'proctor') e.p219d = !!(t[3] & 16384);   // (Phase 219) the press is in his hand
+      if (e.def && e.def.office && typeof OFFICE221 !== 'undefined') OFFICE221.heard(e, (t[3] >> 10) & 31);   // (Phase 221)
+      if (e.def && e.def.machine && typeof MACHINES222 !== 'undefined' && MACHINES222) { MACHINES222.heard(e, (t[3] >> 10) & 31); e.m222f = t[6] ? byteDir(t[6]) : null; }   // (Phase 222)
+      if (e.def && e.def.church && typeof CHURCH223 !== 'undefined' && CHURCH223) { CHURCH223.heard(e, (t[3] >> 10) & 31); e.m222f = t[6] ? byteDir(t[6]) : null; }   // (Phase 223)
+      if (e.def && e.def.faith && typeof QUIET224 !== 'undefined' && QUIET224) { QUIET224.heard(e, (t[3] >> 10) & 31); e.m222f = t[6] ? byteDir(t[6]) : null; }   // (Phase 224)
       if ((pb & 16) && !(was & 16)) e._atk = 0.42;
       if ((pb & 64) && !(was & 64)) e._hurt = 0.3;
       e._p19wind = !!(pb & 32); e._p19pb = pb;
+      e.stun = (t[3] & 128) ? Math.max(e.stun || 0, 0.25) : 0; e._p205hold = !!(t[3] & 256); if (t[3] & 512) e.p205prov = true;
     }
     if (t[4] >= 0 && e.kind === 'enemy') e.hp = (e.hpMax || 1) * t[4] / 100;
     if (e.kind === 'enemy' || e.kind === 'npc') { const sn = STATE_NAME[t[5]]; if (e.state !== sn && !(e.state === 'passive' && t[5] === 2)) e.state = sn; }
     if (e.kind === 'npc' || e.kind === 'deco') e.dir = byteDir(t[6]);
+    if (e.kind === 'npc') e._slFlee = (t[3] & 16) ? 0.5 : 0;   // the cat darting away (js/smalllife.js draws its dart)
+  }
+  // (Phase 195) one of the host's crows or rats: its place, frame, height and whether it is out of sight go into its buffer
+  // together and are drawn B.INTERP_MS behind, as everything else of the host's is, so it flies and lands where the host's
+  // does and vanishes where the host's does. A jump (a crow coming back out of sight somewhere else) is a jump, not a slide.
+  function applyCritter(e, t, x, y, ts, census) {
+    const S = SL(); if (!S) return;
+    const [fr, lift] = S.unwire(t[9]), hid = (t[3] & 2) ? 1 : 0;   // its frame (a step) and its height (drawn between)
+    const hd = t[6] ? byteDir(t[6]) : null;                          // the way it last went (null: not yet)
+    e.dead = !!(t[3] & 1); e.solid = !!(t[3] & 4); e.flash = !!(t[3] & 8);
+    const buf = e._sbuf, last = buf && buf.length ? buf[buf.length - 1] : null;
+    if (census || !last) {
+      e._sbuf = []; e.x = x; e.y = y; e.hidden = !!hid;
+      S.show(e, fr, lift, hd, 0);   // (the first look at it: no caw for a crow already in the air)
+    } else if (last.hid !== hid || Math.hypot(last.x - x, last.y - y) > B.SNAP_DIST) {
+      sample(e._sbuf, ts - 1, { x: last.x, y: last.y, fr: last.fr, lift: last.lift, hid: last.hid, hd: last.hd });
+    }
+    sample(e._sbuf, ts, { x, y, fr, lift, hid, hd }); C.moving.add(e);
   }
   // a local, unclaimed entity that is the same thing in the same place as the host's (props and banners placed by
   // presentation modules from the same seeds on both sides)
+  // the same thing: a person is who they are (their picture changes as they sit, lean and walk, on each page's own clock:
+  // lived160's seated frames), anything else is its picture
+  function sameDesc(d, k, name) {
+    if (d[0] !== k) return false;
+    if (k !== 3) return d[1] === name;
+    const a = String(d[1]), b = String(name);
+    return a.slice(0, a.indexOf('|')) === b.slice(0, b.indexOf('|'));
+  }
+  const sameThing = (d, t) => sameDesc(d, t[7], t[8]);
   function claimLocal(t) {
     const x = t[1] / 32, y = t[2] / 32;
+    let near = null, nd = B.CLAIM_NEAR * B.CLAIM_NEAR;
     for (const e of G.map.entities) {
       if (e._sid19 != null || e._mirror19) continue;
-      const d = descOf(e); if (!d || d[0] !== t[7] || d[1] !== t[8]) continue;
+      const d = descOf(e); if (!d || d[0] !== t[7] || !sameThing(d, t)) continue;
       if (Math.abs(e.x - x) < 0.3 && Math.abs(e.y - y) < 0.3) return e;
+      // a thing that moves on each page's own clock (a crow hopping, a walker a step on): the nearest of its kind close by
+      // is the same one; it keeps this page's own look and life and takes the host's place (Phase 192)
+      if (e.transient) { const d2 = (e.x - x) * (e.x - x) + (e.y - y) * (e.y - y); if (d2 < nd) { nd = d2; near = e; } }
     }
-    return null;
+    return near;
   }
   // ... and the other way about: a prop this page's own modules put down AFTER the host's census had already been shown
   // (the wind's banners, the moored Kestrel: placed a moment after arrival) is the same thing as the stand-in the census
@@ -950,13 +1088,17 @@ const SYNC19 = (function () {
   // sways about its own anchor on each page's own clock (the moored Kestrel on her rope is never in quite the same place
   // on two screens), the same thing when there is exactly one of it on each side
   function twinOf(e, d) {
-    let only = null, n = 0;
+    let only = null, n = 0, near = null, nd = B.CLAIM_NEAR * B.CLAIM_NEAR;
     for (const [sid, q] of C.ents) {
       if (!q._mirror19 || q._sid19 !== sid) continue;
-      const dq = descOf(q); if (!dq || dq[0] !== d[0] || dq[1] !== d[1]) continue;
+      const dq = descOf(q); if (!dq || !sameDesc(d, dq[0], dq[1])) continue;
       if (Math.abs(q.x - e.x) < 0.3 && Math.abs(q.y - e.y) < 0.3) return q;
+      // (Phase 192) a person or a moving thing this page put down after the census came: the same one (a person by who
+      // they are, whatever picture of them is up) close by. lived160's sitters sit down on each page's own first tick.
+      if (e.transient) { const d2 = (q.x - e.x) * (q.x - e.x) + (q.y - e.y) * (q.y - e.y); if (d2 < nd) { nd = d2; near = q; } }
       only = q; n++;
     }
+    if (near) return near;
     if (n !== 1 || d[0] !== 2 || !e.transient || e.solid) return null;
     for (const o of G.map.entities) {
       if (o === e || o._mirror19 || (o._sid19 != null && C.ents.get(o._sid19) === o)) continue;
@@ -980,6 +1122,11 @@ const SYNC19 = (function () {
   }
   function removeEnt(sid) {
     const e = C.ents.get(sid); if (!e) return;
+    // one of this page's own things (built by its own map entry and claimed by the host's census), while the census is
+    // still going over: it is let go (hidden), not thrown away. A snapshot cut short can lack it for a moment and the next
+    // one has it again; thrown away, the next could only bring a bare stand-in (Oakhaven's graves lost their words, Phase
+    // 192). If the host really has it no more, the sweep takes it once the census is whole; after that a removal is real.
+    if (sid >= (G.map.baseCount || 0) && !e._mirror19 && !C.whole) { e._sid19 = null; e._sbuf = null; e.hidden = true; C.ents.delete(sid); C.moving.delete(e); return; }
     if (sid >= (G.map.baseCount || 0)) { const i = G.map.entities.indexOf(e); if (i >= 0) G.map.entities.splice(i, 1); C.ents.delete(sid); }
     else { e.hidden = true; e.solid = false; }
     C.moving.delete(e);
@@ -1012,12 +1159,19 @@ const SYNC19 = (function () {
     for (const k of Array.from(C.applied.keys())) if (!next.has(k)) { if (k >= 0) removeEnt(k); C.applied.delete(k); }
     try { reclaimLocals(); } catch (e) { console.warn('sync19: reclaim', e); }
     C.lastQ = p.q; C.lastSnapAt = t0;
+    // the census is whole here with this snapshot: what this page's own modules put down that the host's census did not
+    // claim goes NOW, not on a later frame. The host counts the guest's copy as whole when it sees this snapshot
+    // acknowledged, and a guest that has just built the world draws few frames: swept every twelve frames, its leftovers
+    // (its own chimneys where its own firesmoke put them, a traveller on its own clock) were still there then (Phase 192:
+    // the guest 5 over the host, 410 to 405, one run in four)
+    if (p.c === 1 && !C.whole) { C.whole = true; try { sweep(); } catch (e) { console.warn('sync19: sweep', e); } }
     // the host's figure
     if (Array.isArray(p.h) && p.h.length === 7 && p.h.every(isInt)) sample(C.hostBuf, p.t, { x: p.h[0] / 32, y: p.h[1] / 32, feet: p.h[2] / 32, dir: byteDir(p.h[3]), act: clampN(p.h[4], 0, 9), ap: clampN(p.h[5], 0, 15) / 15, spd: p.h[6] / 10 });
     if (isInt(p.tod) && p.tod >= 0 && p.tod < 10000) G.tod = p.tod / 10000;
     if (isInt(p.day) && p.day >= 0 && p.day < 1e6) G.day = p.day;
     if (p.wx && typeof Weather !== 'undefined') Weather.load(p.wx);
     if (isNum(p.spd)) C.spd = clampN(p.spd, 0, 100);
+    if (isInt(p.at) && p.at >= 0 && p.at < 1e12) C.at = { a: p.at, t: p.t };
     if (Array.isArray(p.you) && p.you.length === 6 && p.you.every(isInt)) reconcile(p.you);
     if (p.lk) { const l = hostLookOk(p.lk); if (l) C.hostLook = l; }
     if (p.pt && typeof p.pt === 'object') applyPartner(p.pt);
@@ -1047,7 +1201,7 @@ const SYNC19 = (function () {
     const st = C.st, ox = st.x, oy = st.y;
     C.pending = C.pending.filter((i) => i.seq > ack);
     st.x = xq / 256; st.y = yq / 256; st.vx = vxq / 256; st.vy = vyq / 256; st.feet = fq / 32;
-    const ctx = guestCtx(), base = speedOf(C.spd);
+    const ctx = guestCtx(), base = speedOf(C.spd) * limpOf(false);
     for (const inp of C.pending) stepMover(st, inp, base, ctx);
     const dx = st.x - ox, dy = st.y - oy, e = Math.hypot(dx, dy);
     ST.recon++; ST.reconErr = e; ST.reconErrMax = Math.max(ST.reconErrMax, e);
@@ -1057,7 +1211,9 @@ const SYNC19 = (function () {
   function guestInput() {
     const k = G.keys, c = Engine.cam, play = G.state === 'play';
     let fwd = 0, str = 0, run = false;
-    if (play && !C.down) {
+    // (Phase 205) held by a Legionnaire (the host says so: js/seize205.js), the guest's traveller takes no step
+    const seized = typeof SEIZE205 === 'object' && SEIZE205 && SEIZE205.S && SEIZE205.S.remote;
+    if (play && !C.down && !seized) {
       fwd = G.touch.fy; str = G.touch.fx;
       if (k.w || k.arrowup) fwd += 1; if (k.s || k.arrowdown) fwd -= 1; if (k.d) str += 1; if (k.a) str -= 1;
       run = (G.opts.alwaysRun ? !k.shift : !!k.shift) || G.touch.run;
@@ -1068,13 +1224,26 @@ const SYNC19 = (function () {
     const wire = [++C.seq, Math.round(clampN(fwd, -1, 1) * 100), Math.round(clampN(str, -1, 1) * 100), (run ? 1 : 0) | (block ? 2 : 0), dirQ, Math.round(clampN(c.pitch, -40, 40)), pose.act, pose.ap];
     return { wire, inp: decodeInput(wire) };
   }
+  // the host's things that this page shows by one of its own (claimed) and that a module of this page has since taken away
+  // (smalllife clears its crows when the look changes, lived160 undresses a room, a sitter gets up and goes): forgotten,
+  // so the next snapshot shows them again by another of this page's own or by a stand-in. Without this the host's thing
+  // was gone from the guest for good: the host sends a row again only when it changes (Phase 192: the guest one crow
+  // short of the host after a change of preset)
+  function recheck() {
+    const here = new Set(G.map.entities);
+    for (const [sid, e] of C.ents) if (!here.has(e)) { C.ents.delete(sid); C.applied.delete(sid); C.moving.delete(e); if (e._sid19 === sid) e._sid19 = null; }
+  }
   function sweep() {
+    recheck();
     const es = G.map.entities;
     for (let i = es.length - 1; i >= 0; i--) {
       const e = es[i]; if (e._sid19 != null || e._fx19) continue;
+      // something the host's census cannot carry (a 3D piece with no picture, window glass): this page's own map entry
+      // built it from the same state as the host's did, so it stays (Phase 192)
+      const d = descOf(e); if (!d) continue;
       // a module put its own copy back: if the host's copy is here as a stand-in, the module's own one takes its place
-      const d = descOf(e); let swapped = false;
-      const m = d ? twinOf(e, d) : null;
+      let swapped = false;
+      const m = twinOf(e, d);
       if (m) {
         const sid = m._sid19;
         for (const k of ['dead', 'hidden', 'solid', 'hp', 'state']) if (m[k] !== undefined) e[k] = m[k];
@@ -1098,13 +1267,20 @@ const SYNC19 = (function () {
       c.dir += G.turnV * dt;
     }
     for (const key in G.map.doors) { const d = G.map.doors[key]; if (d.open !== d.target) d.open = d.target > d.open ? Math.min(d.target, d.open + dt * 1.6) : Math.max(d.target, d.open - dt * 1.6); }
+    // the sky as the host has it: the weather's look (cloud, haze, darkness, wind, lightning) is drawn by Weather.tick,
+    // which the game's own update calls (js/upgrades.js) and the guest does not run; the state itself is the host's
+    // (the snapshots' wx, a held sky held here too) and the model's, from the host's clock (Phase 192: the guest's
+    // Oakhaven in the host's rain was bright and still)
+    if (typeof Weather !== 'undefined' && Weather.tick) {
+      try { Weather.tick(dt); if (typeof UPG === 'object' && UPG && UPG.weather !== Weather.state) { UPG.weather = Weather.state; UPG.weatherT = Weather.left * 3600; } } catch (e) { reject('wx-tick'); }
+    }
     if (G.attack.t > 0) G.attack.t -= dt;
     if (G.song.t > 0) G.song.t -= dt;
     if (G.hurtT > 0) G.hurtT -= dt;
     if (G.songFx > 0) G.songFx -= dt;
     // inputs: one per 1/30 s, predicted here at once and sent with the newest unacknowledged few
     C.acc += dt;
-    const base = speedOf(C.spd);
+    const base = speedOf(C.spd) * limpOf(false);
     let moved = false;
     while (C.acc >= B.STEP) {
       C.acc -= B.STEP;
@@ -1127,10 +1303,19 @@ const SYNC19 = (function () {
     const mx = c.x | 0, my = c.y | 0; if (mx >= 0 && my >= 0 && mx < G.map.w && my < G.map.h) G.map.visited[my * G.map.w + mx] = 1;
     // things this page's own modules add to the map later (banners, props) are not the host's: the host's own arrive
     // in its snapshots, so local ones go (a few times a second is plenty)
-    if ((C.sweep = (C.sweep || 0) + 1) % 12 === 0) sweep();
+    // (only once the host's census is whole here: until then this page's own things wait to be claimed - Phase 192)
+    if ((C.sweep = (C.sweep || 0) + 1) % 12 === 0 && C.whole) sweep();
     // everything else the host sent, drawn INTERP_MS behind
     const rt = now() - (C.offset || 0) - B.INTERP_MS, tmp = {};
-    for (const e of C.moving) { if (!e._sbuf || !e._sbuf.length) { C.moving.delete(e); continue; } if (lerpAt(e._sbuf, rt, tmp)) { e.x = tmp.x; e.y = tmp.y; } if (e._sbuf.length && rt > e._sbuf[e._sbuf.length - 1].t + 500) C.moving.delete(e); }
+    const S = SL();
+    for (const e of C.moving) {
+      if (!e._sbuf || !e._sbuf.length) { C.moving.delete(e); continue; }
+      if (lerpAt(e._sbuf, rt, tmp)) {
+        e.x = tmp.x; e.y = tmp.y;
+        if (e._slm && S && isInt(tmp.fr)) { e.hidden = !!tmp.hid; S.show(e, tmp.fr, tmp.lift, tmp.hd, dt); }   // the host's creature's frame and height, B.INTERP_MS behind (Phase 195)
+      }
+      if (e._sbuf.length && rt > e._sbuf[e._sbuf.length - 1].t + 500) C.moving.delete(e);
+    }
     try { Engine.setFlicker(G.map.outdoor ? 1 : 0.92 + Math.sin(G.time * 11) * 0.03 + Math.sin(G.time * 23.7) * 0.03); } catch (e) { /* cosmetic */ }
     // what is under the crosshair (the same reading the game gives)
     const h = Engine.pick(G.ents, 3.2); let hint = '';
@@ -1162,7 +1347,7 @@ const SYNC19 = (function () {
     const s = C.stash, c = Engine.cam;
     if (why !== 'lost' && !C.leaving) send('sync.bye', {}, true);
     C.leaving = 0; C.byeSent = false;
-    C.on = false; C.stash = null; C.ents.clear(); C.moving.clear(); C.ring.clear(); C.applied.clear(); C.pending = []; C.hostBuf = [];
+    C.on = false; C.stash = null; C.at = null; C.ents.clear(); C.moving.clear(); C.ring.clear(); C.applied.clear(); C.pending = []; C.hostBuf = [];
     // PARTNER already took the guest home (its handler ran first): its isolated session is gone, nothing to put back
     let gone = false; try { gone = C.entered && typeof EXTRAS17 === 'object' && EXTRAS17.inExtra && EXTRAS17.inExtra() !== 'p19coop'; } catch (e) { gone = false; }
     if (gone) { if (why === 'left') C.quit = true; C.entered = false; C.standIn = false; C.down = false; C.partner = null; C.card = null; emit('leave', { side: 'guest', why }); return; }
@@ -1210,7 +1395,15 @@ const SYNC19 = (function () {
     try { if (typeof SLOTS === 'undefined') return -1; for (let i = 0; i < SLOTS.length; i++) { const d = SLOTS[i]; if (!d || !d.player || d.player.hardcore || (d.flags && d.flags.p17x_on)) continue; const w = isNum(d.when) ? d.when : 0; if (w > when) { when = w; best = i; } } } catch (e) { return -1; }
     return best;
   }
-  function onFlags(p, from) { if (!C.on || from !== C.peer || !p || typeof p.f !== 'object' || !p.f) return reject('flags'); cleanFlags(p.f, G.flags); }
+  function onFlags(p, from) {
+    if (!p || typeof p.f !== 'object' || !p.f) return reject('flags');
+    if (p.pre === 1 || p.pre === 2) {   // the host's flags ahead of its welcome (or a welcome again): held for it
+      if (role() !== 'guest') return reject('flags');
+      C.pre = cleanFlags(p.f, p.pre === 1 ? {} : (C.pre || {})); return;
+    }
+    if (!C.on || from !== C.peer) return reject('flags');
+    cleanFlags(p.f, G.flags);
+  }
   function onMsg(p, from) {
     if (!C.on || from !== C.peer || !p || typeof p.t !== 'string') return reject('msg');
     const cls = ['voice', 'warn', 'good', 'bad', ''].includes(p.c) ? p.c : '';
@@ -1294,16 +1487,27 @@ const SYNC19 = (function () {
   const ORIG = {};
   // where each map-built entity sits in its map as built (both sides build the same maps: seeded, deterministic)
   const BASE = new WeakMap();
+  const recordBase = (maps) => { try { for (const id in maps) { const m = maps[id]; if (!m || !Array.isArray(m.entities)) continue; const n = Math.min(m.baseCount || 0, m.entities.length); for (let i = 0; i < n; i++) BASE.set(m.entities[i], i); } } catch (e) { /* bookkeeping only */ } };
   ORIG.buildAllMaps = buildAllMaps;
-  buildAllMaps = function () {
-    const maps = ORIG.buildAllMaps.apply(this, arguments);
-    try { for (const id in maps) { const m = maps[id], n = Math.min(m.baseCount || 0, m.entities.length); for (let i = 0; i < n; i++) BASE.set(m.entities[i], i); } } catch (e) { /* bookkeeping only */ }
-    return maps;
-  };
+  buildAllMaps = function () { const maps = ORIG.buildAllMaps.apply(this, arguments); recordBase(maps); return maps; };
+  // ... and again around the whole chain, once every module has put its wrapper on: a module loaded after this one may
+  // build a map again in its own wrapper (libraries26 rebuilds the Scriptorium), and the map that counts is the one the
+  // game keeps. The same rule on both pages gives the same thing the same number (Phase 192: the guest's Scriptorium lost
+  // its desks, shelves and hearths, which its copy of the census could not find).
+  {
+    const outer = () => { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); recordBase(maps); return maps; }; };
+    if (typeof document !== 'undefined' && document.readyState === 'loading') document.addEventListener('DOMContentLoaded', outer, { once: true }); else outer();
+  }
   // the guest: an enemy the host shows winding up takes its wind-up frame (anim.js picks the other frames itself)
   if (typeof animFrame === 'function' && typeof animHasFrames === 'function') {
     ORIG.animFrame = animFrame;
     animFrame = function () {
+      // (Phase 195) the animation clock is the host's, at the moment the guest draws the host's world (B.INTERP_MS behind):
+      // animFrame adds this frame's step to it, so it is set one step short. Things drawn from it (a tree's sway, a
+      // flame's frame, the moored Kestrel on her rope) are then where the host's are, not on this page's own clock.
+      if (C.on && C.at && typeof ANIM === 'object' && ANIM) {
+        try { const tn = now(), rt = tn - (C.offset || 0) - B.INTERP_MS, step = Math.min(0.1, ANIM.last ? tn / 1000 - ANIM.last : 0.016); ANIM.T = Math.max(0, (C.at.a + (rt - C.at.t)) / 1000 - step); } catch (err) { /* cosmetic */ }
+      }
       const r = ORIG.animFrame.apply(this, arguments);
       if (C.on && G.ents) { try { for (const e of G.ents) if (e._p19wind && e.kind === 'enemy' && !e.dead && !e.hidden && !(e._strike > 0) && animHasFrames(e.sprite)) e.animSprite = e.sprite + '_a1'; } catch (err) { /* cosmetic */ } }
       return r;
@@ -1352,7 +1556,7 @@ const SYNC19 = (function () {
     if (G.attack.t > 0 || G.song.t > 0) return;
     const w = currentWeapon();
     G.attack.t = w.speed; G.attack.dur = w.speed; G.attack.dirLabel = dirLabel;
-    try { if (w.ammo) (w.ammo === 'bolts' ? Audio_.sfx.bow() : Audio_.sfx.shot()); else Audio_.sfx.swing(); } catch (e) { /* no audio yet */ }
+    try { if (w.ammo) (w.ammo === 'bolts' ? Audio_.sfx.bow() : Audio_.sfx.shot()); else Audio_.sfx.swing(w); } catch (e) { /* no audio yet */ }
     sendAction({ a: 'atk', dir: SWINGS.includes(dirLabel) ? dirLabel : 'thrust', w: clampN(G.player.weapon | 0, 0, 15) });
   };
   castSong = function (id) {
@@ -1450,6 +1654,13 @@ const SYNC19 = (function () {
     B, TX, SWINGS,
     isHost: () => !!H.gs, isGuest: () => C.on, active: () => !!H.gs || C.on,
     guestState: publicGuest,
+    // (Phase 195) the guest's traveller on the host's present map, with its pace, for the creatures that take fright at it
+    // (js/smalllife.js, js/hunters13.js): null with nobody joined, on the guest's own page, or when it is elsewhere
+    guestHere() {
+      const g = H.gs; if (!g || g.map !== G.mapId || !isNum(g.x) || !isNum(g.y)) return null;
+      const v = Math.hypot(g.vx, g.vy);
+      return { x: g.x, y: g.y, vx: g.vx, vy: g.vy, v, moving: v > 0.4, run: !!g.run && v > 0.4 };
+    },
     onGuestAction(fn) { if (typeof fn === 'function') H.actFns.push(fn); },
     setGuestSpeed(v) { if (isNum(v)) H.spdAttr = clampN(v, 0, 100); },
     placeGuest(x, y, dir) {
@@ -1486,8 +1697,9 @@ const SYNC19 = (function () {
     resetStats() { for (const k of ['out', 'in', 'outN', 'inN', 'rejected']) ST[k] = {}; Object.assign(ST, { snaps: 0, snapBytes: 0, snapMax: 0, snapEntsMax: 0, census: 0, inputs: 0, acts: 0, recon: 0, reconErr: 0, reconErrMax: 0, peakOut: 0, peakIn: 0, mapMismatch: 0 }); ST.cpu.peak = 0; },
     useTransport(t) { Toverride = t || null; bind(); },
     // for tests
-    _internal: { H, C, stepMover, decodeInput, blockedAt, hostTick: () => { if (H.gs) hostTick(); } },
+    _internal: { H, C, B, interest, stepMover, decodeInput, blockedAt, hostTick: () => { if (H.gs) hostTick(); } },
   };
   return api;
 })();
 window.SYNC19 = SYNC19;
+

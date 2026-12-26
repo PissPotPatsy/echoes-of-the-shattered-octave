@@ -541,7 +541,7 @@ vec4 r3dLandmarks(float az, float te) {
   const atlas = (() => {
     const PAGE = 1024, LV = 4, AL = 8;   // 4 levels; regions sit on an 8-texel grid with an 8-texel gap, so each level
     // of a sprite is its own block (level L of a region at (x, y) lives at (x >> L, y >> L)) and nothing bleeds
-    const A = { tex: null, pages: 0, shelves: [], map: new WeakMap(), list: [], uploads: 0, full: false };
+    const A = { tex: null, pages: 0, shelves: [], map: new WeakMap(), list: [], uploads: 0, full: false, released: 0 };
     A.reset = function () { A.tex = null; A.pages = 0; A.shelves = []; A.map = new WeakMap(); A.list = []; };
     function grow(n) {
       const max = Math.min(64, gl.getParameter(gl.MAX_ARRAY_TEXTURE_LAYERS) || 64);
@@ -619,6 +619,8 @@ vec4 r3dLandmarks(float az, float te) {
       if (!A.tex) grow(2);
       if (sp.w > PAGE - 2 * AL || sp.h > PAGE - 2 * AL) return null;
       let r = place(sp.w, sp.h);
+      // (Phase 203) full, with room given back (A.release): start the atlas over; sprites in use upload again as they are drawn
+      if (!r && A.pages >= 64 && A.released > 0) { const old = A.tex; A.tex = null; A.pages = 0; A.shelves = []; A.map = new WeakMap(); A.list = []; A.released = 0; A.full = false; grow(2); if (old) gl.deleteTexture(old); r = place(sp.w, sp.h); }
       if (!r) { if (A.pages >= 64) { if (!A.full) { A.full = true; warnOnce('atlas full', new Error('sprite atlas full')); } return null; } grow(A.pages * 2); r = place(sp.w, sp.h); if (!r) return null; }
       e = { sp, p: r.p, x: r.x, y: r.y, w: sp.w, h: sp.h, src: null, emitSrc: null, dirty: false };
       e.u0 = e.x / PAGE; e.v0 = e.y / PAGE; e.u1 = (e.x + e.w) / PAGE; e.v1 = (e.y + e.h) / PAGE;
@@ -626,6 +628,8 @@ vec4 r3dLandmarks(float az, float te) {
       return e;
     };
     A.dirty = function (sp) { const e = A.map.get(sp); if (e) e.dirty = true; };
+    // (Phase 203) a sprite that will not be drawn again: its place is given back when the atlas is next started over
+    A.release = function (sp) { const e = sp && A.map.get(sp); if (e) { A.map.delete(sp); e.sp = null; A.released++; } };
     A.PAGE = PAGE; A.LEVELS = LV;
     return A;
   })();
@@ -768,8 +772,14 @@ vec4 r3dLandmarks(float az, float te) {
     const decOf = (ci) => { const n = decals && decals[ci]; return n && Engine.textures[n] ? worldTex(n) : -1; };
     const wTop0 = wallTop0(m);
     const tex = (name) => { const L = worldTex(name); return L < 0 ? worldTex('t_stone') : L; };
+    // (Phase 137) rooms with their own ceiling heights (map.ceilH; 0 = the map's ceilZ). A wall reaches the tallest
+    // ceiling beside it: from a lower room the excess is above that room's ceiling, hidden by it, as the CPU's walk
+    // stops each wall at the ceiling of the room it is seen from.
+    const CH = (m.ceil && m.ceilH) || null;
+    const ceilOf = (cx, cy) => { if (!CH || cx < 0 || cy < 0 || cx >= W || cy >= H) return wTop0; const v = CH[cy * W + cx]; return v > 0 ? v : wTop0; };
+    const blockCeil = (cx, cy) => { let z = 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x2 = cx + dx, y2 = cy + dy; if (x2 < 0 || y2 < 0 || x2 >= W || y2 >= H || isBlock(grid[y2 * W + x2])) continue; const v = ceilOf(x2, y2); if (v > z) z = v; } return z || wTop0; };
     // surface height of a cell at fractional (fx, fy): blocks their top, open cells their ground
-    const blockTop = (c, cx, cy, fx, fy) => relief ? (c.top != null ? c.top : Math.max(cellGround(m, cx, cy, fx, fy) + 1, wTop0)) : (c.top != null ? c.top : 1);
+    const blockTop = (c, cx, cy, fx, fy) => relief ? (c.top != null ? c.top : Math.max(cellGround(m, cx, cy, fx, fy) + 1, CH ? blockCeil(cx, cy) : wTop0)) : (c.top != null ? c.top : 1);
     const surfAt = (cx, cy, fx, fy) => {
       const c = grid[cy * W + cx];
       if (isBlock(c)) return blockTop(c, cx, cy, fx, fy);
@@ -931,10 +941,12 @@ vec4 r3dLandmarks(float az, float te) {
       const ci = cy * W + cx, c = grid[ci];
       if (!c || !c.door || !relief) continue;
       const base = cellGround(m, cx, cy, 0.5, 0.5), or = doorOrient(m, cx, cy);
-      if (wTop0 > base + 1) {
+      if ((CH ? Math.max(ceilOf(cx - 1, cy), ceilOf(cx + 1, cy), ceilOf(cx, cy - 1), ceilOf(cx, cy + 1)) : wTop0) > base + 1) {
         const L = tex('t_stone');
         for (const p of doorPlanes(or)) for (const sgn of [1, -1]) {
           const nx = p === 'x' ? sgn : 0, ny = p === 'y' ? sgn : 0;
+          // (Phase 137) each face of the lintel reaches the ceiling of the room it faces
+          const wTop0 = CH ? ceilOf(cx + nx, cy + ny) : wallTop0(m); if (!(wTop0 > base + 1)) continue;
           const x0 = p === 'x' ? cx + 0.5 : cx, y0 = p === 'x' ? cy : cy + 0.5, x1 = p === 'x' ? cx + 0.5 : cx + 1, y1 = p === 'x' ? cy + 1 : cy + 0.5;
           const flip = (p === 'x' && sgn < 0) || (p === 'y' && sgn > 0);
           const u0 = flip ? 1 : 0, u1 = flip ? 0 : 1, side = p === 'y' ? 0.8 : 1;
@@ -944,12 +956,26 @@ vec4 r3dLandmarks(float az, float te) {
         }
       }
     }
-    // ---- ceilings (interiors): one plane at ceilZ over every cell a full wall does not fill
+    // ---- ceilings (interiors): one plane at ceilZ over every cell a full wall does not fill (each at its own height
+    // where rooms differ, Phase 137, with the face of each step down seen from the taller room)
     if (m.ceil && Engine.textures[m.ceil]) {
-      const cz = m.ceilZ || 1;
       const cl = m.ceilCells, ctl = m.ceilTextures;
+      if (CH) {
+        const edge = (m.ceilEdgeTex && Engine.textures[m.ceilEdgeTex]) ? m.ceilEdgeTex : 't_stone';
+        for (let cy = 0; cy < H; cy++) for (let cx = 0; cx < W; cx++) {
+          if (isBlock(grid[cy * W + cx])) continue;
+          const zA = ceilOf(cx, cy);
+          for (let k = 0; k < 4; k++) {
+            const nx2 = cx + DIRS[k][0], ny2 = cy + DIRS[k][1];
+            if (nx2 < 0 || ny2 < 0 || nx2 >= W || ny2 >= H || isBlock(grid[ny2 * W + nx2])) continue;
+            const zN = ceilOf(nx2, ny2);
+            if (zN < zA - 0.02) pushFace(nx2, ny2, k ^ 1, zN, zN, zA, zA, edge, -1, zA, zA);
+          }
+        }
+      }
       for (let cy = 0; cy < H; cy++) for (let cx = 0; cx < W; cx++) {
         const ci = cy * W + cx, c = grid[ci];
+        const cz = CH ? ceilOf(cx, cy) : (m.ceilZ || 1);
         if (isBlock(c) && blockTop(c, cx, cy, 0.5, 0.5) >= cz - 1e-4 && c.top == null) continue;
         let name = m.ceil;
         if (cl && ctl) { const idx = cl[ci]; if (idx && ctl[idx] && Engine.textures[ctl[idx]]) name = ctl[idx]; }
@@ -1122,7 +1148,7 @@ vec4 r3dLandmarks(float az, float te) {
   }
   function arrSig(a) { if (!a) return 0; let h = 0x811c9dc5 | 0; for (let i = 0; i < a.length; i++) { const v = a[i]; h = Math.imul(h ^ (typeof v === 'number' ? (v * 4096) | 0 : hs(v)), 16777619) | 0; } return h; }
   function objSig(o) { if (!o) return 0; let h = 7; for (const k in o) h = Math.imul(h ^ ((+k) | 0) ^ hs(o[k]), 16777619) | 0; return h; }
-  const refs = (m) => [m.cells, m.lvls, m.verts, m.smooth, m.floorCells, m.ceilCells, m.decals, m.sideTex, m.floorTextures, m.ceilTextures, m.ceil, m.floor, m.ceilZ, m.relief];
+  const refs = (m) => [m.cells, m.lvls, m.verts, m.smooth, m.floorCells, m.ceilCells, m.ceilH, m.decals, m.sideTex, m.floorTextures, m.ceilTextures, m.ceil, m.floor, m.ceilZ, m.relief];
   let lastRefs = [], lastCellSig = 0, lastArrSig = 0, arrT = 0;
   function needRebuild(m) {
     if (mesh.dirty || mesh.map !== m || !mesh.vao) return true;
@@ -1150,6 +1176,16 @@ vec4 r3dLandmarks(float az, float te) {
   function invalidate() { mesh.dirty = true; }
   const meshExt = [];
   function extendMesh(fn) { if (typeof fn === 'function' && !meshExt.includes(fn)) { meshExt.push(fn); mesh.dirty = true; } return fn; }
+  // (Phase 140) move a range of the merged mesh's vertices in place (a vertex is VSTRIDE floats), for a part of the
+  // map that turns without rebuilding the map's whole buffer. v0 is a vertex index in the mesh as built; the caller's
+  // range is valid until the next build. A range the last build did not have, or a length that is not whole vertices, is refused.
+  function meshUpdate(v0, floats) {
+    if (!gl || !mesh.vbo || !floats || !(v0 >= 0) || !mesh.info || (floats.length % VSTRIDE)) return false;
+    if (v0 + floats.length / VSTRIDE > mesh.info.verts) return false;
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vbo);
+    gl.bufferSubData(gl.ARRAY_BUFFER, v0 * VSTRIDE * 4, floats);
+    return true;
+  }
 
   // ---------------------------------------------------------------------------------------------------- shaders: world
   const WORLD_VS = `
@@ -1539,7 +1575,9 @@ void main() {
     const m = F.map;
     const n = 0.02, far = Math.max(48, (m ? Math.hypot(m.w, m.h) : 64) * 1.25, (env ? env.fogDist : 12) * 2 + 4);
     F.near = n; F.far = far;
-    const ax = FX / 160, ay = FX / 75, sy = bob / 75, A = (far + n) / (far - n), Bz = -2 * far * n / (far - n);
+    // (Phase 153) a zoom: a narrower lens, for a sighting closing in on a figure in the sky (1 = the game's own lens)
+    const zk = camZoom > 1 ? camZoom : 1;
+    const ax = FX / 160 * zk, ay = FX / 75 * zk, sy = bob / 75, A = (far + n) / (far - n), Bz = -2 * far * n / (far - n);
     const re = R[0] * E[0] + R[1] * E[1] + R[2] * E[2], ue = U[0] * E[0] + U[1] * E[1] + U[2] * E[2], fe = Fw[0] * E[0] + Fw[1] * E[1] + Fw[2] * E[2];
     // view (rows: R, U, -F) and projection with the lens shift, multiplied out
     const V = F.view;
@@ -1814,6 +1852,44 @@ void main() {
       return heightMap ? heightMap[i] : 0;
     };
     let found = -1;
+    // (Phase 190) the fine relief (map.fine, js/engine.js; js/deepwoods190.js bakes the Kestrel's crash into it): the CPU walk draws
+    // its cells as many short pieces, and picking and the screen test follow what the CPU frame would hold. Kept in step with
+    // engine.js (fzAt, fmarch, the seams, the blocks and the door under a fine top); test/r3d21.test.js's relief-depth check guards it.
+    if (typeof DEEPWOODS190 !== 'undefined' && DEEPWOODS190.sync) { try { DEEPWOODS190.sync(m); } catch (e) { /* the coarse walk */ } }
+    const fine = m.fine && m.fine.mask ? m.fine : null, fMask = fine ? fine.mask : null, fZ = fine ? fine.z : null, FR = fine ? fine.R : 1, FR1 = FR + 1;
+    const fSq = Math.sqrt(h / 150), fLod0 = 2.2 * fSq, fLod1 = 4.4 * fSq, fLod2 = 8.8 * fSq;
+    const fzAt = (ci, cx, cy, px, py) => {
+      const z = fZ[ci];
+      let lx = (px - cx) * FR, ly = (py - cy) * FR;
+      lx = lx < 0 ? 0 : lx > FR ? FR : lx; ly = ly < 0 ? 0 : ly > FR ? FR : ly;
+      let i = lx | 0, j = ly | 0; if (i >= FR) i = FR - 1; if (j >= FR) j = FR - 1;
+      const fx = lx - i, fy = ly - j, o = j * FR1 + i;
+      return (z[o] * (1 - fx) + z[o + 1] * fx) * (1 - fy) + (z[o + FR1] * (1 - fx) + z[o + FR1 + 1] * fx) * fy;
+    };
+    let fzOut = 0;
+    const fmarch = (rdx, rdy, tIn, tOut, cx, cy, ci, clip, zIn) => {
+      const n = tIn < fLod0 ? FR : tIn < fLod1 ? (FR >> 1 || 1) : tIn < fLod2 ? (FR >> 2 || 1) : 1;
+      const ox = (CX - cx) * n, oy = (CY - cy) * n, dX = rdx * n, dY = rdy * n;
+      let i = Math.floor(ox + dX * tIn), j = Math.floor(oy + dY * tIn);
+      if (i < 0) i = 0; else if (i >= n) i = n - 1; if (j < 0) j = 0; else if (j >= n) j = n - 1;
+      const si = dX > 0 ? 1 : -1, sj = dY > 0 ? 1 : -1;
+      const ddX = dX !== 0 ? Math.abs(1 / dX) : 1e30, ddY = dY !== 0 ? Math.abs(1 / dY) : 1e30;
+      let tX = dX > 0 ? (i + 1 - ox) / dX : dX < 0 ? (i - ox) / dX : 1e30;
+      let tY = dY > 0 ? (j + 1 - oy) / dY : dY < 0 ? (j - oy) / dY : 1e30;
+      let t = tIn, z0 = zIn != null ? zIn : fzAt(ci, cx, cy, CX + t * rdx, CY + t * rdy), z1 = z0;
+      for (let k = 0; k < 4 * n + 4; k++) {
+        let tb = tX < tY ? tX : tY; if (tb > tOut || n === 1) tb = tOut; if (tb < t) tb = t;
+        z1 = fzAt(ci, cx, cy, CX + tb * rdx, CY + tb * rdy);
+        if (tb > t) clip = surf(t, z0, tb, z1, clip);
+        if (tb >= tOut || clip <= 0 || found >= 0) break;
+        if (tX < tY) { tX += ddX; i += si; } else { tY += ddY; j += sj; }
+        if (i < 0 || j < 0 || i >= n || j >= n) break;
+        t = tb; z0 = z1;
+      }
+      fzOut = tOut > t ? fzAt(ci, cx, cy, CX + tOut * rdx, CY + tOut * rdy) : z1;
+      return clip;
+    };
+    let capFine = -1, fSeam = null;
     const surf = (t0, z0, t1, z1, clip) => {
       if (t0 < 0.03) t0 = 0.03;
       if (t1 <= t0) return clip;
@@ -1851,10 +1927,12 @@ void main() {
     for (let iter = 0; iter < maxIter && found < 0; iter++) {
       const tOut = sdx < sdy ? sdx : sdy;
       let zOut;
-      if (capZ !== null) { zOut = capZ; if (capZ < CZ) clip = surf(tIn, capZ, tOut, capZ, clip); }
+      if (capFine >= 0) { clip = fmarch(rdx, rdy, tIn, tOut, cx, cy, capFine, clip, null); zOut = fzOut; }
+      else if (capZ !== null) { zOut = capZ; if (capZ < CZ) clip = surf(tIn, capZ, tOut, capZ, clip); }
       else {
         const ci = cy * mw + cx;
-        if (smooth && smooth[ci]) {
+        if (fMask && fMask[ci] === 1) { clip = fmarch(rdx, rdy, tIn, tOut, cx, cy, ci, clip, fSeam); zOut = fzOut; }
+        else if (smooth && smooth[ci]) {
           const tm = (tIn + tOut) * 0.5;
           const z0 = gAt(CX + tIn * rdx, CY + tIn * rdy, cx, cy), zm = gAt(CX + tm * rdx, CY + tm * rdy, cx, cy);
           zOut = gAt(CX + tOut * rdx, CY + tOut * rdy, cx, cy);
@@ -1867,8 +1945,9 @@ void main() {
       if (cx < 0 || cy < 0 || cx >= mw || cy >= mh) break;
       tIn = tOut;
       const ci = cy * mw + cx, c = grid[ci];
-      const base = (smooth && smooth[ci]) ? gAt(CX + tIn * rdx, CY + tIn * rdy, cx, cy) : (heightMap ? heightMap[ci] : 0);
-      capZ = null;
+      const fk = fMask ? fMask[ci] : 0;
+      const base = fk === 1 ? fzAt(ci, cx, cy, CX + tIn * rdx, CY + tIn * rdy) : (smooth && smooth[ci]) ? gAt(CX + tIn * rdx, CY + tIn * rdy, cx, cy) : (heightMap ? heightMap[ci] : 0);
+      capZ = null; capFine = -1; fSeam = null;
       if (c && c.door) {
         const d = doors[ci]; const openAmt = d ? d.open : 0;
         if (openAmt < 0.98) {
@@ -1883,6 +1962,7 @@ void main() {
             clip = riser(tD, base, base + 1, clip);
             if (wallTop0v > base + 1) clip = riser(tD, base + 1, wallTop0v, clip);
             capZ = Math.max(base + 1, wallTop0v); tIn = tD;
+            if (fk === 3) { const fz = fzAt(ci, cx, cy, CX + tD * rdx, CY + tD * rdy); if (fz > capZ + 0.02) clip = riser(tD, capZ, fz, clip); if (fz > capZ) capZ = fz; capFine = ci; }
             continue;
           }
         }
@@ -1890,11 +1970,13 @@ void main() {
         continue;
       }
       if (c) {
-        const top = c.top != null ? c.top : Math.max(base + 1, wallTop0v);
+        let top = c.top != null ? c.top : Math.max(base + 1, wallTop0v);
+        if (fk === 2) { const fz = fzAt(ci, cx, cy, CX + tIn * rdx, CY + tIn * rdy); if (fz > top) top = fz; capFine = ci; }
         clip = riser(tIn, zOut, top, clip);
         capZ = top;
         continue;
       }
+      if (fk === 1 && base <= zOut + 0.02 && base >= zOut - 0.02) fSeam = zOut;
       if (base > zOut + 0.02) clip = riser(tIn, zOut, base, clip);
     }
     if (found >= 0) return found;
@@ -2171,8 +2253,11 @@ void main() {
   function wantedNowNoMap() { return !!(gl && resourcesOK && !st.lost && !st.failed && !originalish() && typeof GPU18 !== 'undefined' && GPU18.claimHud); }
 
   // ---- the camera: free look in angle space, clamped per renderer
+  let camZoom = 1;
   const camera = {
     angle: () => Math.atan(((typeof Engine !== 'undefined' && Engine.cam.pitch) || 0) / FX),
+    // (Phase 153) the lens: 1 is the game's own; more closes in (a sighting at a standing-stone), 1 to 8
+    zoom: () => camZoom, setZoom(z) { camZoom = clamp(+z || 1, 1, 8); return camZoom; },
     setAngle(a) { a = clamp(+a || 0, -camera.limit(), camera.limit()); Engine.cam.pitch = FX * Math.tan(a); return a; },
     // the widest look the active renderer can show: R3D 80 degrees (comfort 45); the CPU's y-shear up to CPU_ROWS rows;
     // the Original preset keeps the old 40 rows
@@ -2399,9 +2484,9 @@ void main() {
     active: () => st.shown && st.drew, shown: () => st.shown, available: () => st.available === true, mode: () => st.mode, setMode, sync, probe,
     // passes and shaders
     addPass, removePass, getPass, passes: () => passList.map(p => ({ name: p.name, order: p.order })), program, use, setChunk, chunk, bindScene, bindOutput, resolveScene,
-    gl: () => gl, worldTex, textureDirty, invalidate, extendMesh,
+    gl: () => gl, worldTex, textureDirty, invalidate, extendMesh, meshUpdate,
     // sprites
-    sprites: { submit, setProvider, defaultProvider, dirty: (sp) => atlas.dirty(sp), atlas: () => ({ tex: atlas.tex, pages: atlas.pages, page: atlas.PAGE }), entry: (sp) => atlas.get(sp), count: () => spr.n },
+    sprites: { submit, setProvider, defaultProvider, dirty: (sp) => atlas.dirty(sp), release: (sp) => atlas.release(sp), atlas: () => ({ tex: atlas.tex, pages: atlas.pages, page: atlas.PAGE }), entry: (sp) => atlas.get(sp), count: () => spr.n },
     // picking and read-back
     pick, depthAt, materialAt, project, unproject, groundGL, sampleLight: (x, y) => sampleLight(F.env && F.env.ptLights, x, y),
     // hooks

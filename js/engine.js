@@ -295,6 +295,10 @@ const Engine = (() => {
     if (m.lvls) { any = true; for (let i = 0; i < m.lvls.length; i++) if (m.lvls[i] + 1 > top) top = m.lvls[i] + 1; }
     if (m.verts) { any = true; for (let i = 0; i < m.verts.length; i++) if (m.verts[i] > top) top = m.verts[i]; }
     for (let i = 0; i < m.cells.length; i++) { const c = m.cells[i]; if (c && c.top != null) { any = true; if (c.top > top) top = c.top; } }
+    // ceilings that change height room to room (map.ceilH, Phase 137) are drawn by the relief walk
+    if (m.ceilH) for (let i = 0; i < m.ceilH.length; i++) if (m.ceilH[i] > 0) { any = true; break; }
+    // (Phase 190) a fine relief (map.fine, below) is relief, as high as its highest point
+    if (m.fine && m.fine.mask) { any = true; if (m.fine.maxZ > top) top = m.fine.maxZ; }
     m.relief = any; m.maxTop = top;
     return any;
   }
@@ -441,12 +445,16 @@ const Engine = (() => {
     }
     const ceilZ = map.ceilZ || 1;                     // absolute ceiling height (interiors)
     const ceilMap = map.ceilCells, ceilTexList = map.ceilTextures ? map.ceilTextures.map(n => textures[n]) : null;
+    // Phase 137: a room may have its own ceiling height (map.ceilH). Then the relief walk draws the ceilings too, from
+    // the top of the screen down, each cell at its own height; every other map keeps the row cast below untouched.
+    const ceilCol = relief && !outdoor && !!ceilTex && !!map.ceilH;
     const decals = map.decals || null;                // cell index -> decal texture name
     const MAT_W = 4, MAT_G = 5;
 
     for (let y = 0; y < h; y++) {
       const isFloor = y > horizon;
       if (relief && isFloor) continue;   // the column pass owns the ground on relief maps
+      if (ceilCol) continue;             // ...and, where rooms differ in height, the ceilings too (Phase 137)
       if (!isFloor) {
         if (outdoor) {
           const sy = Math.max(0, Math.min(h - 1, y - ((cam.pitch + cam.bob) * S | 0) + (h >> 2)));
@@ -726,12 +734,97 @@ const Engine = (() => {
     // past tall faces for as long as anything taller could still show above.
     if (relief) {
       const CX = cam.x, CY = cam.y, CZ = cam.z;   // hoisted: these are read per pixel
+      let clipT = 0;                              // (Phase 137) the first row not yet filled from the top
       const sideTex = map.sideTex || null;     // per-cell riser texture names
       const maxTop = map.maxTop != null ? map.maxTop : 2;
       const ditherOn = !!opts.dither;
       const texOfFloor = (cx, cy) => { if (floorMap) { const idx = floorMap[cy * mw + cx]; if (idx && floorTexList[idx]) return floorTexList[idx]; } return floorTexDefault; };
       const sideOf = (cx, cy) => { const n = sideTex && sideTex[cy * mw + cx]; return (n && textures[n]) || texOfFloor(cx, cy); };
       const stoneTex = textures.t_stone;
+      // (Phase 190) the fine relief: cells whose surface is a finer height grid with its own 64x64 picture (map.fine: mask 1 open
+      // ground, 2 a block's top; z an (R+1)^2 grid of heights per cell; tex a picture per cell), baked by a module from a mesh
+      // (js/deepwoods190.js, the Kestrel's crash). A ray crossing such a cell walks its grid and draws each step as a straight
+      // piece of surface, exactly as the ground above; nearer than a few units it takes every step, farther fewer.
+      const fine = map.fine && map.fine.mask ? map.fine : null;
+      const fMask = fine ? fine.mask : null, fZ = fine ? fine.z : null, fTex = fine ? fine.tex : null, FR = fine ? fine.R : 1, FR1 = FR + 1;
+      const fSq = Math.sqrt(S), fLod0 = 2.2 * fSq, fLod1 = 4.4 * fSq, fLod2 = 8.8 * fSq;   // steps of 1/8, 1/4, 1/2, then the whole cell
+      const fNrm = fine && fine.nrm ? fine.nrm : null, fL = fine && fine.light ? fine.light : null;
+      const fLx = fL ? fL[0] / 127 : 0, fLy = fL ? fL[1] / 127 : 0, fLz = fL ? fL[2] / 127 : 0, fLA = fL ? fL[3] : 1, fLB = fL ? fL[4] : 0;
+      const fLInv = fL ? 1 / (fLA + fLB * Math.max(0, fL[2])) : 1;
+      const fUnder = fine && fine.under ? fine.under : null;
+      let fLnew = true;   // the first fine piece of a column takes a light sample at its first row; after that every fourth row
+      // a straight piece of a fine cell's surface: surf's perspective and light, the cell's own picture, and its faces lit by fine.light
+      const fsurf = (x, rdx, rdy, t0, z0, t1, z1, tex, clip, nrm, avg) => {
+        if (t0 < 0.03) t0 = 0.03;
+        if (t1 <= t0) return clip;
+        const yA = horizon + h * (CZ - z0) / t0, yB = horizon + h * (CZ - z1) / t1;
+        if (!(yB < yA)) return clip;
+        let ys = Math.ceil(yB); if (ys < clipT) ys = clipT;
+        let ye = yA < h ? Math.floor(yA) : h - 1; if (ye > clip - 1) ye = clip - 1;
+        if (ye < ys) return clip;
+        const dt = t1 - t0, dz = z1 - z0, K = h * (CZ - z0);
+        let o = ys * w + x;
+        for (let y = ys; y <= ye; y++, o += w) {
+          const p = y - horizon, den = p * dt + h * dz;
+          let s = den !== 0 ? (K - p * t0) / den : 0;
+          s = s < 0 ? 0 : s > 1 ? 1 : s;
+          const t = t0 + s * dt;
+          const fx = CX + t * rdx, fy = CY + t * rdy;
+          const tx = ((fx - (fx | 0)) * TEX) & 63, ty = ((fy - (fy | 0)) * TEX) & 63, ti = ty * TEX + tx;
+          let px = tex[ti];
+          if (far) { const fm = farMix(t); if (fm > 0) px = fm >= 1 ? avg : mixPx(px, avg, fm); }   // FAR: the cell's own average (baked)
+          if (nrm) {   // its face to the sun or moon, against flat ground's (flat ground keeps the classic view's light)
+            const q = ti * 3, d = nrm[q] * fLx + nrm[q + 1] * fLy + nrm[q + 2] * fLz;
+            let k = (fLA + fLB * (d > 0 ? d : 0)) * fLInv; k = k < 0.3 ? 0.3 : k > 1.7 ? 1.7 : k;
+            const r = (px & 255) * k, g = ((px >> 8) & 255) * k, b = ((px >> 16) & 255) * k;
+            px = (255 << 24) | ((b > 255 ? 255 : b | 0) << 16) | ((g > 255 ? 255 : g | 0) << 8) | (r > 255 ? 255 : r | 0);
+          }
+          mbuf[o] = MAT_G;
+          let f = light * (1 - t * fogMul); if (f < 0) f = 0;
+          f = ambient + (1 - ambient) * f;
+          if (!outdoor) f *= flick;
+          if (nL && (fLnew || (y & 3) === 0)) { fLnew = false; if (t < 10) { sampleLightV(fx, fy); lcr = LR; lcg = LG; lcb = LB; } else lcr = lcg = lcb = 0; }
+          const fi = Math.round(f * 255) / 255;
+          fb[o] = outdoor ? tint(px, fi, fogR, fogG, fogB, lcr, lcg, lcb) : shade(px, fi, lcr, lcg, lcb);
+          dbuf[o] = t + SURF_BIAS;
+        }
+        return ys < clip ? ys : clip;
+      };
+      let fzOut = 0;
+      // height of fine cell ci (at cx, cy) at world point (px, py): the bilinear of its grid
+      const fzAt = (ci, cx, cy, px, py) => {
+        const z = fZ[ci];
+        let lx = (px - cx) * FR, ly = (py - cy) * FR;
+        lx = lx < 0 ? 0 : lx > FR ? FR : lx; ly = ly < 0 ? 0 : ly > FR ? FR : ly;
+        let i = lx | 0, j = ly | 0; if (i >= FR) i = FR - 1; if (j >= FR) j = FR - 1;
+        const fx = lx - i, fy = ly - j, o = j * FR1 + i;
+        return (z[o] * (1 - fx) + z[o + 1] * fx) * (1 - fy) + (z[o + FR1] * (1 - fx) + z[o + FR1 + 1] * fx) * fy;
+      };
+      // the ray across fine cell ci from tIn to tOut; leaves the height where it leaves the cell in fzOut
+      const fmarch = (x, rdx, rdy, tIn, tOut, cx, cy, ci, clip, zIn) => {
+        const tex = fTex[ci], nrm = fNrm && fL ? fNrm[ci] : null, avg = far ? (fine.avg ? fine.avg[ci] : avgOf(tex)) : 0;
+        const n = tIn < fLod0 ? FR : tIn < fLod1 ? (FR >> 1 || 1) : tIn < fLod2 ? (FR >> 2 || 1) : 1;
+        const ox = (CX - cx) * n, oy = (CY - cy) * n, dX = rdx * n, dY = rdy * n;
+        let i = Math.floor(ox + dX * tIn), j = Math.floor(oy + dY * tIn);
+        if (i < 0) i = 0; else if (i >= n) i = n - 1; if (j < 0) j = 0; else if (j >= n) j = n - 1;
+        const si = dX > 0 ? 1 : -1, sj = dY > 0 ? 1 : -1;
+        const ddX = dX !== 0 ? Math.abs(1 / dX) : 1e30, ddY = dY !== 0 ? Math.abs(1 / dY) : 1e30;
+        let tX = dX > 0 ? (i + 1 - ox) / dX : dX < 0 ? (i - ox) / dX : 1e30;
+        let tY = dY > 0 ? (j + 1 - oy) / dY : dY < 0 ? (j - oy) / dY : 1e30;
+        // zIn: the height the ray brings from the cell before, where no face was drawn between them (no gap opens at the seam)
+        let t = tIn, z0 = zIn != null ? zIn : fzAt(ci, cx, cy, CX + t * rdx, CY + t * rdy), z1 = z0;
+        for (let k = 0; k < 4 * n + 4; k++) {
+          let tb = tX < tY ? tX : tY; if (tb > tOut || n === 1) tb = tOut; if (tb < t) tb = t;
+          z1 = fzAt(ci, cx, cy, CX + tb * rdx, CY + tb * rdy);
+          if (tb > t) clip = fsurf(x, rdx, rdy, t, z0, tb, z1, tex, clip, nrm, avg);
+          if (tb >= tOut || clip <= clipT) break;
+          if (tX < tY) { tX += ddX; i += si; } else { tY += ddY; j += sj; }
+          if (i < 0 || j < 0 || i >= n || j >= n) break;
+          t = tb; z0 = z1;
+        }
+        fzOut = tOut > t ? fzAt(ci, cx, cy, CX + tOut * rdx, CY + tOut * rdy) : z1;
+        return clip;
+      };
       let lcr = 0, lcg = 0, lcb = 0;
       const nL = ptLights.length;
       // a straight piece of surface along the ray, (t0,z0) to (t1,z1)
@@ -740,7 +833,7 @@ const Engine = (() => {
         if (t1 <= t0) return clip;
         const yA = horizon + h * (CZ - z0) / t0, yB = horizon + h * (CZ - z1) / t1;
         if (!(yB < yA)) return clip;                  // edge-on, or seen from behind
-        let ys = Math.ceil(yB); if (ys < 0) ys = 0;
+        let ys = Math.ceil(yB); if (ys < clipT) ys = clipT;
         let ye = yA < h ? Math.floor(yA) : h - 1; if (ye > clip - 1) ye = clip - 1;
         if (ye < ys) return clip;
         const dt = t1 - t0, dz = z1 - z0, K = h * (CZ - z0);
@@ -773,7 +866,7 @@ const Engine = (() => {
       const riser = (x, rdx, rdy, t, zLo, zHi, wallX, side, texHi, zSplit, texLo, clip, ci) => {
         if (zHi - zLo < 0.02) return clip;
         const yT = horizon + h * (CZ - zHi) / t, yBt = horizon + h * (CZ - zLo) / t;
-        let ys = yT | 0; if (ys < 0) ys = 0;
+        let ys = yT | 0; if (ys < clipT) ys = clipT;
         let ye = yBt < h ? yBt | 0 : h - 1; if (ye > clip - 1) ye = clip - 1;
         if (ye < ys) return clip;
         let tx = (wallX * TEX) | 0;
@@ -804,8 +897,39 @@ const Engine = (() => {
           fb[o] = outdoor ? tint(px, fUse, fogR, fogG, fogB, cr, cg, cb) : shade(px, fUse, cr, cg, cb);
           dbuf[o] = t; mbuf[o] = MAT_W;
         }
+        // (Phase 137) a face that meets the ceilings drawn from the top moves that front down; one that does not is
+        // ground's, as before
+        if (ceilCol && ys <= clipT) { clipT = ye + 1; return ye >= clip - 1 ? ys : clip; }
         return ys < clip ? ys : clip;
       };
+      // (Phase 137) a ceiling: a level plane above the eye, from t0 to t1, drawn from the top of the screen down
+      const csurf = (x, rdx, rdy, t0, t1, z, tex, clip) => {
+        if (t0 < 0.03) t0 = 0.03;
+        if (t1 <= t0 || z <= CZ + 1e-4) return;
+        const yA = horizon + h * (CZ - z) / t0, yB = horizon + h * (CZ - z) / t1;
+        let ys = Math.ceil(yA); if (ys < clipT) ys = clipT;
+        let ye = Math.floor(yB); if (ye > clip - 1) ye = clip - 1; if (ye > horizon) ye = horizon;
+        if (ye < ys) return;
+        const dz = z - CZ;
+        let o = ys * w + x;
+        for (let y = ys; y <= ye; y++, o += w) {
+          const pp = horizon - y; if (pp <= 0) break;
+          const t = h * dz / pp;
+          const fx = CX + t * rdx, fy = CY + t * rdy;
+          const tx = ((fx - Math.floor(fx)) * TEX) & 63, ty = ((fy - Math.floor(fy)) * TEX) & 63;
+          let px = tex[ty * TEX + tx];
+          if (far) { const fm = farMix(t); if (fm > 0) px = fm >= 1 ? avgOf(tex) : mixPx(px, avgOf(tex), fm); }
+          let f = light * (1 - t * fogMul); if (f < 0) f = 0;
+          f = ambient + (1 - ambient) * f; f *= flick;
+          if (nL && (y === ys || (y & 3) === 0)) { if (t < 10) { sampleLightV(fx, fy); lcr = LR; lcg = LG; lcb = LB; } else lcr = lcg = lcb = 0; }
+          const fi = Math.round(f * 255) / 255;
+          fb[o] = shade(px, fi, lcr, lcg, lcb); dbuf[o] = t; mbuf[o] = 7;
+        }
+        if (ys <= clipT) clipT = ye + 1;
+      };
+      const CH = map.ceilH, cAt = (ci) => { const v = CH ? CH[ci] : 0; return v > 0 ? v : ceilZ; };
+      const ceilTexOf = (ci) => { if (ceilMap && ceilTexList) { const idx = ceilMap[ci]; if (idx && ceilTexList[idx]) return ceilTexList[idx]; } return ceilTex; };
+      const edgeTex = (map.ceilEdgeTex && textures[map.ceilEdgeTex]) || stoneTex;
       // interiors: walls reach the ceiling unless they carry their own top
       const wallTop0 = map.ceil ? ceilZ : 0;
       const maxIter = far ? Math.max(160, mw + mh + 2) : 160;   // FAR: a ray may cross the whole map
@@ -818,17 +942,24 @@ const Engine = (() => {
         if (rdx < 0) { stepX = -1; sdx = (CX - cx) * ddx; } else { stepX = 1; sdx = (cx + 1 - CX) * ddx; }
         if (rdy < 0) { stepY = -1; sdy = (CY - cy) * ddy; } else { stepY = 1; sdy = (cy + 1 - CY) * ddy; }
         let clip = h, side = 0, tIn = 0, nearest = 1e9;
+        clipT = 0; fLnew = true;
         let capZ = null, capTex = null;     // set while the ray crosses the top of a block
+        let capFine = -1;                   // (Phase 190) ...whose top is a fine relief: its cell
+        let fSeam = null;                   // (Phase 190) the height carried into a fine cell across a seam with no face
         for (let iter = 0; iter < maxIter; iter++) {
           // -- the surface of the cell the ray is crossing, from tIn to tOut
           const tOut = sdx < sdy ? sdx : sdy;
           let zOut;
-          if (capZ !== null) {
+          const pci = cy * mw + cx;
+          if (ceilCol) csurf(x, rdx, rdy, tIn, tOut, cAt(pci), ceilTexOf(pci), clip);
+          if (capFine >= 0) { clip = fmarch(x, rdx, rdy, tIn, tOut, cx, cy, capFine, clip, null); zOut = fzOut; }
+          else if (capZ !== null) {
             zOut = capZ;
             if (capZ < CZ) clip = surf(x, rdx, rdy, tIn, capZ, tOut, capZ, capTex, clip);
           } else {
             const ci = cy * mw + cx, tex = texOfFloor(cx, cy);
-            if (smooth && smooth[ci]) {
+            if (fMask && fMask[ci] === 1) { clip = fmarch(x, rdx, rdy, tIn, tOut, cx, cy, ci, clip, fSeam); zOut = fzOut; }
+            else if (smooth && smooth[ci]) {
               const tm = (tIn + tOut) * 0.5;
               const z0 = gAt(CX + tIn * rdx, CY + tIn * rdy, cx, cy);
               const zm = gAt(CX + tm * rdx, CY + tm * rdy, cx, cy);
@@ -842,9 +973,9 @@ const Engine = (() => {
           }
           // nothing further can show: the screen is full, or the tallest thing
           // on the map would still project below what is already drawn
-          if (clip <= 0) break;
-          // (when the eye is above everything, things only approach the horizon)
-          if (tOut > 0.05 && (maxTop >= CZ ? horizon + h * (CZ - maxTop) / tOut : horizon) >= clip) break;
+          if (clip <= clipT) break;
+          // (when the eye is above everything, things only approach the horizon; with ceilings to draw, the walk goes on)
+          if (!ceilCol && tOut > 0.05 && (maxTop >= CZ ? horizon + h * (CZ - maxTop) / tOut : horizon) >= clip) break;
           // -- step into the next cell
           if (sdx < sdy) { sdx += ddx; cx += stepX; side = 0; } else { sdy += ddy; cy += stepY; side = 1; }
           if (cx < 0 || cy < 0 || cx >= mw || cy >= mh) break;
@@ -852,9 +983,12 @@ const Engine = (() => {
           let wallX = side === 0 ? CY + tIn * rdy : CX + tIn * rdx;
           wallX -= Math.floor(wallX);
           const ci = cy * mw + cx, c = grid[ci];
-          const base = (smooth && smooth[ci]) ? gAt(CX + tIn * rdx, CY + tIn * rdy, cx, cy) : (heightMap ? heightMap[ci] : 0);
-          capZ = null;
+          const fk = fMask ? fMask[ci] : 0;
+          const base = fk === 1 ? fzAt(ci, cx, cy, CX + tIn * rdx, CY + tIn * rdy) : (smooth && smooth[ci]) ? gAt(CX + tIn * rdx, CY + tIn * rdy, cx, cy) : (heightMap ? heightMap[ci] : 0);
+          capZ = null; capFine = -1; fSeam = null;
           if (c && c.door) {
+            // (Phase 137) the ceiling steps down into the doorway: its face, seen from below, whatever the door is doing
+            if (ceilCol) { const cF = cAt(pci), cN = cAt(ci); if (cN < cF - 0.02) clip = riser(x, rdx, rdy, tIn, cN, cF, wallX, side, edgeTex, -1e9, null, clip); }
             const d = doors[ci]; const openAmt = d ? d.open : 0;
             if (openAmt < 0.98) {
               let tD, frac, hit = true, dSide = side;
@@ -866,41 +1000,60 @@ const Engine = (() => {
               if (hit && frac >= openAmt) {
                 clip = riser(x, rdx, rdy, tIn, zOut, base, wallX, side, sideOf(cx, cy), -1e9, null, clip);
                 clip = surf(x, rdx, rdy, tIn, base, tD, base, texOfFloor(cx, cy), clip);
+                if (ceilCol) csurf(x, rdx, rdy, tIn, tD, cAt(ci), ceilTexOf(ci), clip);   // (Phase 137) the doorway's own ceiling, to the leaf
                 const dTex = textures[c.tex] || stoneTex;
                 clip = riser(x, rdx, rdy, tD, base, base + 1, frac - openAmt, dSide, dTex, base, dTex, clip, ci);
-                // a lintel over the door, up to the ceiling of a tall room
-                if (wallTop0 > base + 1) clip = riser(x, rdx, rdy, tD, base + 1, wallTop0, frac - openAmt, dSide, stoneTex, base + 1, stoneTex, clip);
+                // a lintel over the door, up to the ceiling of a tall room (Phase 137: of the doorway itself)
+                const wTopF = ceilCol ? cAt(ci) : wallTop0;
+                if (wTopF > base + 1) clip = riser(x, rdx, rdy, tD, base + 1, wTopF, frac - openAmt, dSide, stoneTex, base + 1, stoneTex, clip);
                 if (tD < nearest) nearest = tD;
                 // past a closed door: only taller things beyond can still show
-                capZ = Math.max(base + 1, wallTop0); capTex = dTex; tIn = tD;
+                capZ = Math.max(base + 1, wTopF); capTex = dTex; tIn = tD;
+                if (fk === 3) {   // (Phase 190) a door under a fine top (the Veil-house's roof over its door)
+                  const fz = fzAt(ci, cx, cy, CX + tD * rdx, CY + tD * rdy);
+                  if (fz > capZ + 0.02) clip = riser(x, rdx, rdy, tD, capZ, fz, frac - openAmt, dSide, fUnder || dTex, -1e9, null, clip);
+                  if (fz > capZ) capZ = fz; capFine = ci;
+                }
                 continue;
               }
             }
             // an open (or missed) door is ground
             if (base > zOut) clip = riser(x, rdx, rdy, tIn, zOut, base, wallX, side, sideOf(cx, cy), -1e9, null, clip);
+            if (ceilCol) { const cF = cAt(pci), cN = cAt(ci); if (cN < cF - 0.02) clip = riser(x, rdx, rdy, tIn, cN, cF, wallX, side, edgeTex, -1e9, null, clip); }
             continue;
           }
           if (c) {
             // a block: its face rises from whatever ground is in front to its
             // top; above its own base it wears the wall texture
-            const top = c.top != null ? c.top : Math.max(base + 1, wallTop0);
+            let top = c.top != null ? c.top : Math.max(base + 1, ceilCol ? cAt(pci) : wallTop0), own = top;
+            if (fk === 2) { const fz = fzAt(ci, cx, cy, CX + tIn * rdx, CY + tIn * rdy); if (fz > top) top = fz; capFine = ci; }   // (Phase 190) up to its fine top
             const wTex = textures[c.tex] || stoneTex;
             if (tIn < nearest && top > zOut + 0.02) nearest = tIn;
-            clip = riser(x, rdx, rdy, tIn, zOut, top, wallX, side, wTex, base, sideOf(cx, cy), clip, ci);
+            if (fk === 2 && fUnder && top > own + 0.02 && !(side === 0 && fine.gable && fine.gable[ci])) {
+              // (Phase 190) under the roof: the wall to its own top, and above it the underside of the roof over it (a gable end's stone
+              // goes on up to the roof's line)
+              clip = riser(x, rdx, rdy, tIn, zOut, own, wallX, side, wTex, base, sideOf(cx, cy), clip, ci);
+              clip = riser(x, rdx, rdy, tIn, own, top, wallX, side, fUnder, -1e9, null, clip);
+            } else clip = riser(x, rdx, rdy, tIn, zOut, top, wallX, side, wTex, base, sideOf(cx, cy), clip, ci);
             capZ = top; capTex = (c.capTex && textures[c.capTex]) || wTex;
             continue;
           }
           // open ground: a rise is a riser face, a drop draws nothing
+          if (fk === 1 && base <= zOut + 0.02 && base >= zOut - 0.02) fSeam = zOut;   // (Phase 190) a fine cell carries on from here
           if (base > zOut + 0.02) {
             if (tIn < nearest) nearest = tIn;
             clip = riser(x, rdx, rdy, tIn, zOut, base, wallX, side, sideOf(cx, cy), -1e9, null, clip);
           }
+          // (Phase 137) the ceiling steps down into this cell: the face of the step, seen from below
+          if (ceilCol) { const cF = cAt(pci), cN = cAt(ci); if (cN < cF - 0.02) clip = riser(x, rdx, rdy, tIn, cN, cF, wallX, side, edgeTex, -1e9, null, clip); }
         }
         // what the ray never reached is air: haze below the horizon, sky above
         zbuf[x] = nearest; ztop[x] = clip;
         // rows at or above the horizon already hold sky or ceiling (and their depth)
         let o = (horizon + 1) * w + x;
         for (let y = horizon + 1; y < clip; y++, o += w) { if (y < 0) continue; dbuf[o] = 1e9; mbuf[o] = 0; fb[o] = fogPx; }
+        // (Phase 137) where the ceilings are drawn here, what no ray reached above is the dark of the room
+        if (ceilCol) { const yE = Math.min(clip, horizon + 1); let q = clipT * w + x; for (let y = clipT; y < yE; y++, q += w) { if (y < 0) continue; dbuf[q] = 1e9; mbuf[q] = 0; fb[q] = fogPx; } }
       }
     }
 
@@ -1055,6 +1208,7 @@ const Engine = (() => {
 
   function setFlicker(v) { lightFlicker = v; }
   function setTime(t) { animT = t; }
+  function getTime() { return animT; }   // (Phase 185) the animation clock, for overlays drawn outside the engine (js/weather.js)
 
   // depth of what was drawn at a screen pixel on the last relief frame (1e9 = sky/air)
   // depth and material at a logical (320x150) pixel of the last frame
@@ -1079,7 +1233,7 @@ const Engine = (() => {
   function farInfo() { return { far, kEff: farK, fogDist, baseFog: farBase, haze: farHaze, lodDist: far ? Math.sqrt(farLod2) : null, mixFrom: far ? farA0 : null, mixTo: far ? farA1 : null, lightLimit: far ? farLightLim : null, indoorCap: INDOOR_CAP, farFrom: FAR_FROM, fogK }; }
   // the coloured light the given entities cast on a world point (walls shadow it)
   function lightAt(entities, wx, wy) { if (!map) return [0, 0, 0]; gatherLights(entities, {}); return sampleLight(wx, wy); }
-  return { canvas, ctx, cam, textures, sprites, images, loadAll, render, setMap, scanRelief, setWeather, pick, pickWall, setFlicker, setTime, depthAt, materialAt, rgb, VW, VH, VIEW_H,
+  return { canvas, ctx, cam, textures, sprites, images, loadAll, render, setMap, scanRelief, setWeather, pick, pickWall, setFlicker, setTime, getTime, depthAt, materialAt, rgb, VW, VH, VIEW_H,
     setScale, getScale, farInfo, lightAt, addSkyHook, addPostHook, addTexture, addSprite, setEmissive, setDetail, setLook, MAT,
     setRenderOverride, sampleLight, FOV, SURF_BIAS };
 })();

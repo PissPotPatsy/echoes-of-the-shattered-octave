@@ -227,6 +227,7 @@ const SIDEQ = (() => {
       evNo: S('Step back'),
       evTold: S('The skep hums back, softly.'),
       tooLoud: S('The bees lift off the comb at the noise and settle again, grumbling. Softer.'),
+      notYet: S('The straw is quiet. Whatever is coming has not come yet.'),   // P1.3: the birth skep, before the Madder birth
       tell1: S('You murmur it to the skep: a girl born to the Madders on Nullday, with her grandmother\'s hands. The straw hums back once, the way a kettle thinks about boiling.'),
       tell2: S('You murmur the dead to the skep, in the order of the years: Essa, the year the old king went into the glass; Joram Pellow, in 418. Inside the straw something settles.'),
       tell2b: S('You murmur the dead to the skep, in the order of the years: Essa, the year the old king went into the glass; Joram Pellow, in 418, whose reed hangs level over his door. Inside the straw something settles.'),
@@ -660,9 +661,12 @@ const SIDEQ = (() => {
     }
     return best;
   }
+  // P1.3: the bees cannot be told a birth that has not happened (js/p13madder.js; without it, as before)
+  function birthYet() { try { return typeof P13MADDER === 'undefined' || P13MADDER.birthDone(); } catch (e) { return true; } }
   function tellBees(hv) {
     const B = TX.bees, told = int('p9q_bees_told', 7);
     if (told & hv._bit) return false;
+    if (hv._bit === 1 && !birthYet()) { msg(B.notYet, '', 4000); return false; }
     if (G.noise > TUNE.murmurHi) { msg(B.tooLoud, 'warn', 4000); return false; }
     setInt('p9q_bees_told', told | hv._bit);
     msg(hv._bit === 1 ? B.tell1 : hv._bit === 2 ? (done('pellow') ? B.tell2b : B.tell2) : B.tell3, 'good', 8000);
@@ -691,6 +695,7 @@ const SIDEQ = (() => {
       const B = TX.bees;
       if (stage('bees') < 1 || !open('bees')) { msg(done('bees') ? B.skepTold : B.skepQuiet, '', 3500); return true; }
       if (int('p9q_bees_told', 7) & e._bit) { msg(B.evTold, '', 3000); return true; }
+      if (e._bit === 1 && !birthYet()) { msg(B.notYet, '', 4000); return true; }
       showEvent(B.evTitle, B.evBody, [
         { t: B.evYes, f: () => { if (typeof castSong === 'function') castSong('murmur'); } },
         { t: B.evNo, f: null },

@@ -210,7 +210,7 @@ const STORYRUM = (() => {
   world('x_bedrock', 'Oakhaven and Fortis have never gone to war. Not once. My granda said it was the only boast the Reach had that cost nothing.');
   world('x_lodestone', 'Every skyship in the world hangs on a Fortis-cut lodestone core, they say, even the corsair\'s. Think of that when she lifts. I do, daily.');
   world('x_organum_office', 'A drover who has been through Registry Square says the Organum looks like a tax office. Grey buildings, brass plates, and a coffee stall that has been there sixty years. He said that was the worst of it.');
-  world('x_organum_nine', 'Old folk say that when the Edict of Symmetry was proclaimed the Organum played the hour for nine hours together. They say you could hear it thirty miles off. They do not say what they did about it.');
+  world('x_organum_nine', 'Old folk say that when the Edict of Symmetry was proclaimed the Organum played the Edict for nine hours together. They say you could hear it thirty miles off. They do not say what they did about it.');
   world('x_nullwatch', 'The garrison at Null-Watch talks all night along the whole line, never stopping, because silence invites the Quiet. Line-talk, they call it. I have started doing it at home.');
   world('x_ninth', 'There is a half-line my nan used to hum and stop. The ninth is not stone. She never would sing the rest.');
   world('x_reed', 'Every child in the Reach has a reed hung over the door, tuned to them at birth. A pedlar says in the silenced places not one of them sounds. Mine does, if the wind is right.');

@@ -50,6 +50,11 @@ const TOBIAH57 = (function () {
     nothing: S('Say nothing'),
     knew: S('He shuts the case, and locks it, and stands with his hand on the lid for a while.'),
     silent: S('You say nothing. He shuts the case, and locks it, and does not ask again.'),
+    quarry: S('He looks at your hands before your face: the stone-dust in the creases of the knuckles that never quite washes out. "You cut stone," he says. "Did you ever hear a quarry ring, before it goes?"'),
+    quarryYes: S('"Yes."'),
+    quarryOnce: S('"Once."'),
+    quarryAns: S('"Then you know it isn\'t the stone that tells you," he says. "It\'s the sound around it." He holds the book against his chest and looks at the pump floor as if it might start ringing now.'),
+    quarryOnceAns: S('He opens the book to the margins, close-written in a hand that got smaller every year, and shows you without a word. He does not ask you to sign it.'),
     jBook: S('Tobiah Marsh carries a copy of On the Calibration of Resonant Bores, by K. Vance, with his name on the flyleaf and the year he was fourteen.'),
     jKit: S('Tobiah showed me the Stage Nine kit: the brass collar, the copper wire, the silver needle curved like a new moon. "Do you think she knows yet, sir?"'),
   };
@@ -63,6 +68,11 @@ const TOBIAH57 = (function () {
     const end = (n, t) => { f.p57_book = n; showEvent(TX.bookTitle, t, [{ t: TX.leave, f: after }]); };
     if (c === 'blade') showEvent(TX.bookTitle, TX.book + '<br><br>' + TX.blade, [{ t: TX.sign, f: () => end(2, TX.signed) }, { t: TX.whose, f: () => end(3, TX.told) }]);
     else if (c === 'archivist') showEvent(TX.bookTitle, TX.book + '<br><br>' + TX.archivist, [{ t: TX.yes, f: () => end(4, TX.saidYes) }, { t: TX.notAll, f: () => end(5, TX.saidNot) }]);
+    else if (c === 'quarry' && !(typeof P12CONSEQ !== 'undefined' && P12CONSEQ.off())) {
+      // P1.2 (6 Dec 2026): a Quarry-Hand's hands, and the sound before rock goes [PROPOSED: the question and answers]
+      const q = (n, t) => { try { if (typeof P12CONSEQ !== 'undefined') P12CONSEQ.markNpc('tobiah'); } catch (e) { /* the mark is P1.2's */ } end(n, t); };
+      showEvent(TX.bookTitle, TX.book + '<br><br>' + TX.quarry, [{ t: TX.quarryYes, f: () => q(6, TX.quarryAns) }, { t: TX.quarryOnce, f: () => q(6, TX.quarryOnceAns) }]);
+    }
     else showEvent(TX.bookTitle, TX.book + '<br><br>' + TX.other, [{ t: TX.leave, f: after }]);
   }
   function kit(after) {

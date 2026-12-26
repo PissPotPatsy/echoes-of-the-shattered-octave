@@ -61,6 +61,7 @@ const FP87 = (function () {
     p100_mallet: { head: 'kegmallet', haft: 'ash', len: 0.42 },
     p113_sprag: { head: 'sprag', haft: 'ash', len: 0.36 },   // Phase 113 C: a billet of ash shod with iron; the handle is the billet's own end, polished
     p87_sledge: { head: 'nightsledge', haft: 'ash' },
+    p114g_jar: { head: 'jar', haft: 'none', len: 0.17 },   // Phase 114d (the owner, 5 Dec: "do a proper jar in hand picture"): the Listening-Jar, held up by its foot
   };
   const BLADE_KINDS = { sword: 1, longsword: 1, greatsword: 1, knife: 1, dirk: 1 };   // throwing knives stay with the ranged (a fan of three)
   const HEAD_KINDS = { axe: 1, mace: 1, hammer: 1, maul: 1, spear: 1, glaive: 1 };
@@ -175,7 +176,7 @@ const FP87 = (function () {
   }
 
   // ---------------------------------------------------------------- hafted weapons (local frame: grip at 0,0; the head up -y)
-  function haftCol(f, e) { const g = e.col.grip || [110, 76, 46]; return f.haft === 'red' ? [132, 46, 36] : f.haft === 'pale' ? [196, 172, 128] : f.haft === 'iron' ? [80, 84, 90] : f.haft === 'shell' ? [232, 226, 210] : f.haft === 'bough' ? [62, 60, 52] : g; }
+  function haftCol(f, e) { const g = e.col.grip || [110, 76, 46]; return f.haft === 'red' ? [132, 46, 36] : f.haft === 'pale' ? [196, 172, 128] : f.haft === 'iron' ? [80, 84, 90] : f.haft === 'shell' ? [232, 226, 210] : f.haft === 'bough' ? [62, 60, 52] : f.haft === 'clay' ? [118, 106, 94] : g; }
   function drawHaft(x, f, e, top, bot, w, seed) {
     const c = haftCol(f, e);
     if (f.haft === 'bough' || f.haft === 'antler') { // a natural limb: bulges and a twist
@@ -184,6 +185,7 @@ const FP87 = (function () {
     x.fillStyle = lin(x, -w / 2, 0, w / 2, 0, [[0, mix(c, [255, 240, 220], 0.35)], [0.35, c], [1, mul(c, 0.45)]]); x.fill();
     x.save(); x.clip();
     if (f.haft === 'iron') { x.fillStyle = 'rgba(255,255,255,0.35)'; x.fillRect(-w / 2 + 2, top, 1.5, bot - top); }
+    else if (f.haft === 'clay') speckle(x, -w / 2, top, w, bot - top, 90, [60, 52, 44], 0.45, seed + 11);   // fired clay: no grain, a speckle of grit
     else for (let i = 0; i < 9; i++) { const u = (hash(i, seed, 5) - 0.5) * w * 0.7; x.strokeStyle = css(mul(c, 0.6), 0.5); x.lineWidth = 0.8; x.beginPath(); x.moveTo(u, top); x.bezierCurveTo(u + 2, top + (bot - top) * 0.3, u - 2, top + (bot - top) * 0.7, u + 1, bot); x.stroke(); }
     if (f.haft === 'red') for (let y = top + 30; y < bot - 10; y += 26) { x.fillStyle = 'rgba(20,10,8,0.5)'; x.fillRect(-w / 2, y, w, 3); }
     x.restore();
@@ -294,6 +296,139 @@ const FP87 = (function () {
         x.beginPath(); x.moveTo(-7, y + 22); x.quadraticCurveTo(-12, y + 34, -6, y + 40); x.lineTo(6, y + 38); x.quadraticCurveTo(10, y + 30, 6, y + 22); x.closePath(); x.fillStyle = lin(x, -8, 0, 8, 0, [[0, [196, 70, 52]], [1, [110, 30, 22]]]); x.fill();   // the rag
         x.beginPath(); x.moveTo(-6, y + 38); x.lineTo(-14, y + 50); x.lineTo(-8, y + 49); x.closePath(); x.fill();
         rrect(x, -6, y + 56, 12, 9, 1.5); x.fillStyle = lin(x, -6, 0, 6, 0, [[0, [236, 206, 120]], [1, [150, 112, 40]]]); x.fill(); x.fillStyle = 'rgba(60,40,10,0.8)'; x.fillRect(-3, y + 59, 6, 1); x.fillRect(-3, y + 62, 4, 1);   // the tag and its number
+        break; }
+      case 'jar': { // the Listening-Jar (Phase 114d): a squat grey clay jar, its mouth lined with lead, cupped in the hand as to the throat
+        // (Book One, ch. 6: "a clay jar pressed to the hollow of her own throat, the way Cantors had tested themselves")
+        const CL = [143, 129, 114], CLL = [200, 188, 170], CLD = [86, 76, 66], by = y - 18;
+        ell(x, 0, by, 27, 25); x.fillStyle = rad(x, -10, by - 11, 2, 33, [[0, CLL], [0.45, CL], [1, CLD]]); x.fill(); x.lineWidth = 1.2; x.strokeStyle = 'rgba(52,44,36,0.9)'; x.stroke();
+        x.save(); x.clip(); speckle(x, -27, by - 25, 54, 50, 110, [70, 60, 50], 0.4, seed + 21);
+        for (let k = 0; k < 5; k++) { x.strokeStyle = 'rgba(60,50,40,0.26)'; x.lineWidth = 0.8; x.beginPath(); x.ellipse(0, by - 16 + k * 8, 26, 3.6, 0, 0.15, Math.PI - 0.15); x.stroke(); }   // the throwing rings of the wheel
+        x.fillStyle = 'rgba(255,248,232,0.22)'; ell(x, -11, by - 8, 6, 10); x.fill(); x.restore();                                          // the lit shoulder
+        rrect(x, -12, by - 37, 24, 13, 3); x.fillStyle = lin(x, -12, 0, 12, 0, [[0, CLL], [0.5, CL], [1, CLD]]); x.fill(); x.lineWidth = 1; x.strokeStyle = 'rgba(52,44,36,0.9)'; x.stroke();   // the neck
+        ell(x, 0, by - 38, 16, 5.6); x.fillStyle = lin(x, -16, 0, 16, 0, [[0, [204, 208, 216]], [0.5, [125, 129, 137]], [1, [80, 84, 92]]]); x.fill(); x.lineWidth = 1; x.strokeStyle = 'rgba(40,42,48,0.9)'; x.stroke();   // the lead lip
+        ell(x, 0, by - 38, 10.5, 3.2); x.fillStyle = 'rgb(18,16,20)'; x.fill();                                                             // the mouth
+        x.fillStyle = 'rgba(232,236,242,0.8)'; x.fillRect(-14, by - 40.5, 7, 1.2);                                                          // light on the lead
+        break; }
+      // ---- Phase 201: the keepers' weapons, each its own shape (the owner: "every weapon and worn piece has its own look that belongs to this world")
+      case 'hailer': { // the Winch-Room Hailer: a brass speaking-trumpet, the mouthpiece in the fist, the bell flaring away, a dented rim
+        x.beginPath(); x.moveTo(-5, y + 24); x.lineTo(-8, y - 18); x.quadraticCurveTo(-12, y - 46, -34, y - 60); x.lineTo(34, y - 60); x.quadraticCurveTo(12, y - 46, 8, y - 18); x.lineTo(5, y + 24); x.closePath(); fillM(-34, y, 34, y);
+        ell(x, 0, y - 60, 34, 9); x.fillStyle = css(mul(H.base, 0.28)); x.fill(); x.lineWidth = 2.2; x.strokeStyle = css(H.hi); x.stroke();
+        rrect(x, -10, y - 22, 20, 6, 2); x.fillStyle = css(C.guard || H.dk); x.fill(); rrect(x, -7, y + 20, 14, 7, 3); x.fillStyle = css(H.lt); x.fill();
+        x.strokeStyle = css(H.dk, 0.7); x.lineWidth = 1; x.beginPath(); x.moveTo(-20, y - 52); x.lineTo(-14, y - 47); x.stroke();   // the dent
+        break; }
+      case 'pipe': { // the Counting-Pipe: a slim black pipe, five holes, tally-rings cut round it five and a bar, a bead of glass at the lip
+        rrect(x, -6, y - 74, 12, 100, 5); fillM(-6, y, 6, y);
+        for (let k = 0; k < 5; k++) { ell(x, 0, y - 56 + k * 13, 2.4, 2.4); x.fillStyle = 'rgb(8,8,10)'; x.fill(); }
+        for (let k = 0; k < 6; k++) { x.fillStyle = css(k === 5 ? (C.guard || H.hi) : H.lt, 0.8); x.fillRect(-6, y + 8 + k * 2.6, 12, k === 5 ? 1.6 : 0.9); }
+        ell(x, 0, y - 76, 5, 3.4); x.fillStyle = css(C.guard || [159, 216, 230]); x.fill();
+        break; }
+      case 'whistle': { // the Common Whistle: a stub of bone, a notch cut for the wind, a plaited lanyard of turf-green cord
+        rrect(x, -9, y - 36, 18, 58, 7); fillM(-9, y, 9, y);
+        x.beginPath(); x.moveTo(-9, y - 20); x.lineTo(3, y - 16); x.lineTo(-9, y - 10); x.closePath(); x.fillStyle = 'rgb(24,20,16)'; x.fill();
+        ell(x, 0, y - 36, 9, 3.2); x.fillStyle = css(mul(H.base, 0.4)); x.fill();
+        x.strokeStyle = css(C.guard || [79, 106, 58]); x.lineWidth = 2.4; x.beginPath(); x.moveTo(0, y + 22); x.bezierCurveTo(22, y + 36, 26, y + 6, 12, y + 18); x.stroke();
+        for (let k = 0; k < 3; k++) { x.fillStyle = css(H.dk, 0.5); x.fillRect(-7, y + 2 + k * 5, 14, 1); }
+        break; }
+      case 'ramhorn': { // the Mist-Horn: a drover's ram's horn, ridged, curling away to its mouth, a bone mouthpiece
+        x.beginPath(); x.moveTo(-6, y + 22); x.bezierCurveTo(-12, y - 30, 6, y - 62, 40, y - 54); x.lineTo(48, y - 30); x.bezierCurveTo(26, y - 38, 12, y - 14, 7, y + 22); x.closePath(); fillM(-10, y - 40, 44, y);
+        x.save(); x.clip(); for (let k = 0; k < 9; k++) { x.strokeStyle = css(H.dk, 0.45); x.lineWidth = 1.1; x.beginPath(); x.moveTo(-14 + k * 6, y + 18 - k * 9); x.lineTo(12 + k * 5, y + 12 - k * 8); x.stroke(); } x.restore();
+        ell(x, 44, y - 42, 5.5, 12.5, 0.3); x.fillStyle = 'rgb(20,16,14)'; x.fill(); x.lineWidth = 1.6; x.strokeStyle = css(H.hi); x.stroke();
+        rrect(x, -7, y + 18, 13, 8, 3); x.fillStyle = css(C.edge || [228, 220, 196]); x.fill();
+        break; }
+      case 'plough': { // the Breast-Plough: a broad iron share, one wing turned up to cut the turf's edge, on its beam
+        x.save(); x.translate(0, 36);   // (set down the beam a little, so the whole share is in the view)
+        x.beginPath(); x.moveTo(-9, y + 10); x.lineTo(-44, y - 6); x.lineTo(-38, y - 50); x.lineTo(40, y - 50); x.lineTo(46, y - 6); x.lineTo(9, y + 10); x.closePath(); fillM(-46, y, 46, y - 30);
+        x.beginPath(); x.moveTo(40, y - 50); x.lineTo(54, y - 44); x.lineTo(54, y - 12); x.lineTo(46, y - 6); x.closePath(); x.fillStyle = css(H.sh); x.fill(); x.strokeStyle = css(H.dk); x.stroke();   // the wing
+        x.fillStyle = css(H.hi, 0.9); x.fillRect(-38, y - 50, 78, 2.2);                                                                 // the ground edge
+        x.fillStyle = css(C.guard || [79, 106, 58], 0.55); x.fillRect(-30, y - 44, 22, 5); x.fillRect(6, y - 40, 16, 4);              // turf on it
+        rrect(x, -8, y + 4, 16, 14, 2); x.fillStyle = css(H.dk); x.fill();
+        x.restore();
+        break; }
+      case 'stay': { // the Belfry Stay: a squared ash bar, worn bright where the slider caught it, an iron pin through its end
+        rrect(x, -10, y - 14, 20, 64, 2); fillM(-10, y, 10, y);
+        x.fillStyle = css(H.hi, 0.7); x.fillRect(-10, y + 6, 20, 9);
+        rrect(x, -22, y - 6, 44, 6, 2.5); x.fillStyle = css([84, 88, 94]); x.fill(); x.strokeStyle = 'rgb(30,32,36)'; x.lineWidth = 1; x.stroke();
+        x.fillStyle = css(C.guard || [74, 122, 106], 0.6); x.fillRect(-10, y + 36, 20, 8);
+        break; }
+      case 'capstanbar': { // the Capstan Bar: an oak bar squared to fit the capstan's socket, shod in brass, a pin-hole through it
+        x.beginPath(); x.moveTo(-8, y + 44); x.lineTo(-14, y - 16); x.lineTo(14, y - 16); x.lineTo(8, y + 44); x.closePath(); fillM(-14, y, 14, y);
+        rrect(x, -15, y - 18, 30, 12, 1.5); x.fillStyle = lin(x, -15, 0, 15, 0, [[0, [236, 206, 120]], [0.5, C.guard || [178, 138, 58]], [1, [110, 80, 28]]]); x.fill(); x.strokeStyle = 'rgb(70,50,16)'; x.lineWidth = 1; x.stroke();
+        ell(x, 0, y + 2, 3.4, 3.4); x.fillStyle = 'rgb(14,14,16)'; x.fill();
+        for (let k = 0; k < 3; k++) { x.fillStyle = css(H.hi, 0.5); x.fillRect(-9 + k * 1.2, y + 14 + k * 9, 18 - k * 2.4, 1.2); }
+        break; }
+      case 'censer': { // the Censer on a Chain: a pierced brass censer hung from the haft's head on its chain, coals showing through
+        for (let k = 0; k < 6; k++) { ell(x, -5 - k * 5.4, y + 4 + k * 7.5, 3.2, 4.4, 0.6); x.lineWidth = 1.8; x.strokeStyle = css(k % 2 ? [150, 154, 160] : [84, 88, 94]); x.stroke(); }
+        x.beginPath(); x.moveTo(-40, y + 44); x.lineTo(-30, y + 44); x.lineTo(-26, y + 54); x.lineTo(-44, y + 54); x.closePath(); x.fillStyle = css(H.lt); x.fill();
+        ell(x, -35, y + 70, 18, 19); fillM(-53, y + 52, -17, y + 88);
+        for (const [a, b] of [[-42, 62], [-30, 62], [-36, 72], [-46, 76], [-26, 76], [-36, 84]]) { ell(x, a, y + b, 2.6, 2.6); x.fillStyle = 'rgb(40,14,6)'; x.fill(); ell(x, a, y + b, 1.3, 1.3); x.fillStyle = css(C.guard || [240, 160, 64]); x.fill(); }
+        rrect(x, -41, y + 88, 12, 4, 1.5); x.fillStyle = css(H.dk); x.fill();
+        break; }
+      case 'gaff': { // the Pole-Man's Gaff: one great iron hook, barbless, its point turned back, bound to the pole with tarred cord
+        x.lineCap = 'round';
+        for (const [lw, col] of [[9, H.dk], [6.4, H.base], [2, H.hi]]) { x.lineWidth = lw; x.strokeStyle = css(col); x.beginPath(); x.moveTo(lw === 2 ? -1.5 : 0, y + 30); x.lineTo(lw === 2 ? -1.5 : 0, y - 22); x.bezierCurveTo(0, y - 62, -46, y - 60, -44, y - 20); x.lineTo(-38, y - 6); x.stroke(); }
+        for (let k = 0; k < 5; k++) { x.fillStyle = css(k % 2 ? [20, 18, 18] : [52, 46, 42]); x.fillRect(-8, y + 6 + k * 5, 16, 4); }
+        break; }
+      case 'ringspanner': { // the Sluice-Wheel Spanner: an iron ring with a square eye for the sluice's spindle, on a shank as long as a leg
+        ell(x, 0, y - 8, 27, 27); fillM(-27, y - 34, 27, y + 18);
+        rrect(x, -11, y - 19, 22, 22, 1.5); x.fillStyle = 'rgb(14,14,18)'; x.fill(); x.strokeStyle = css(H.hi, 0.8); x.lineWidth = 1.2; x.stroke();
+        rrect(x, -8, y + 16, 16, 30, 3); fillM(-8, y, 8, y);
+        x.fillStyle = css(C.guard || [124, 74, 44], 0.7); for (const [a, b] of [[-20, -22], [14, -26], [18, 2], [-16, 6]]) x.fillRect(a, y + b, 5, 4);   // rust
+        break; }
+      case 'mattock': { // the Den-Digger's Mattock: an adze blade one way and a pick the other, earth still on the adze
+        rrect(x, -10, y - 2, 20, 28, 3); fillM(-10, y, 10, y);
+        x.beginPath(); x.moveTo(-8, y + 2); x.lineTo(-40, y - 8); x.lineTo(-52, y + 34); x.lineTo(-8, y + 24); x.closePath(); fillM(-52, y, -8, y + 30);
+        x.beginPath(); x.moveTo(8, y + 4); x.lineTo(64, y + 26); x.lineTo(8, y + 22); x.closePath(); fillM(8, y, 64, y + 26);
+        x.fillStyle = css(C.guard || [59, 44, 34], 0.8); x.beginPath(); x.moveTo(-44, y + 8); x.lineTo(-52, y + 34); x.lineTo(-30, y + 29); x.closePath(); x.fill();
+        break; }
+      case 'turfbeetle': { // the Turf-Beetle: a great wooden head like a cut log, end-grain showing, a green stain where it beats the turf
+        rrect(x, -50, y - 10, 100, 46, 12); fillM(-50, y - 10, -50, y + 36);
+        ell(x, -42, y + 13, 9, 22); x.fillStyle = css(H.lt); x.fill(); x.strokeStyle = css(H.dk); x.lineWidth = 1; x.stroke(); for (const r of [3, 6]) { ell(x, -42, y + 13, r, r * 2.3); x.strokeStyle = css(H.dk, 0.6); x.stroke(); }
+        x.fillStyle = css(C.guard || [79, 106, 58], 0.6); rrect(x, 30, y - 8, 20, 42, 10); x.fill();
+        x.strokeStyle = css(H.dk, 0.5); x.beginPath(); x.moveTo(-20, y - 2); x.lineTo(16, y + 2); x.moveTo(-24, y + 22); x.lineTo(20, y + 26); x.stroke();   // checks in the grain
+        break; }
+      case 'gatebeetle': { // the Lock-Gate Beetle: an upright block of elm, hooped top and bottom with iron, green from the lock
+        rrect(x, -30, y - 18, 60, 62, 5); fillM(-30, y, 30, y);
+        for (const b of [-16, 34]) { rrect(x, -32, y + b, 64, 8, 2); x.fillStyle = lin(x, -32, 0, 32, 0, [[0, [150, 154, 160]], [0.5, [84, 88, 94]], [1, [40, 42, 48]]]); x.fill(); x.strokeStyle = 'rgb(24,26,30)'; x.lineWidth = 1; x.stroke(); }
+        x.fillStyle = css(C.guard || [74, 122, 106], 0.55); x.fillRect(-30, y + 20, 60, 13);
+        for (let k = 0; k < 4; k++) { ell(x, -22 + k * 14.5, y - 12, 1.6, 1.6); x.fillStyle = 'rgb(20,20,24)'; x.fill(); }
+        break; }
+      case 'dresser': { // the Lead-Dresser: a plumber's dresser, a long flat-faced wedge, its face grey with the lead it has beaten
+        x.beginPath(); x.moveTo(-56, y + 36); x.lineTo(-56, y + 14); x.lineTo(34, y - 12); x.quadraticCurveTo(56, y - 8, 54, y + 36); x.closePath(); fillM(-56, y - 10, -56, y + 36);
+        x.fillStyle = css([190, 194, 200], 0.85); x.fillRect(-56, y + 31, 110, 5);
+        x.strokeStyle = css(H.dk, 0.5); x.lineWidth = 1; for (let k = 0; k < 4; k++) { x.beginPath(); x.moveTo(-40 + k * 22, y + 12 - k * 6); x.lineTo(-36 + k * 22, y + 30); x.stroke(); }
+        rrect(x, -9, y + 2, 18, 20, 3); x.fillStyle = css(H.sh); x.fill();
+        break; }
+      case 'kegram': { // the Keg-Ram: a billet set end-on, its striking face capped in copper gone green at the rim, two copper hoops
+        rrect(x, -17, y - 46, 34, 74, 5); fillM(-17, y, 17, y);
+        ell(x, 0, y - 46, 17, 6); x.fillStyle = lin(x, -17, 0, 17, 0, [[0, [236, 170, 120]], [0.5, [176, 106, 62]], [1, [96, 54, 28]]]); x.fill(); x.strokeStyle = css(C.guard || [95, 168, 138]); x.lineWidth = 1.8; x.stroke();
+        for (const b of [-30, 6]) { rrect(x, -18, y + b, 36, 7, 2); x.fillStyle = lin(x, -18, 0, 18, 0, [[0, [236, 170, 120]], [0.5, [176, 106, 62]], [1, [96, 54, 28]]]); x.fill(); x.fillStyle = css(C.guard || [95, 168, 138], 0.7); x.fillRect(-18, y + b + 5.4, 36, 1.6); }
+        break; }
+      case 'gatebar': { // the Drove-Gate Bar: a flat ash bar, iron-shod at the end, the staple it dropped into still riding it
+        rrect(x, -12, y - 34, 24, 86, 2); fillM(-12, y, 12, y);
+        rrect(x, -13, y - 36, 26, 18, 2); x.fillStyle = lin(x, -13, 0, 13, 0, [[0, [150, 154, 160]], [0.5, [84, 88, 94]], [1, [40, 42, 48]]]); x.fill(); x.strokeStyle = 'rgb(24,26,30)'; x.lineWidth = 1; x.stroke();
+        x.lineWidth = 3.4; x.strokeStyle = 'rgb(70,74,80)'; x.beginPath(); x.moveTo(-12, y + 8); x.bezierCurveTo(-30, y + 6, -30, y + 30, -12, y + 28); x.stroke();
+        x.strokeStyle = css(H.dk, 0.5); x.lineWidth = 1; x.beginPath(); x.moveTo(-4, y - 14); x.lineTo(-2, y + 48); x.moveTo(5, y - 10); x.lineTo(6, y + 44); x.stroke();
+        break; }
+      case 'chainflail': { // the Chain-Link Flail: five links of the Seventh Chain off the haft's ring, the last one the size of a fist
+        ell(x, 0, y + 2, 7, 5); x.lineWidth = 2.6; x.strokeStyle = css(H.base); x.stroke();
+        for (let k = 0; k < 4; k++) { ell(x, -7 - k * 8, y - 4 - k * 9, 4.2, 6.6, k % 2 ? 0.9 : 0.2); x.lineWidth = 3; x.strokeStyle = css(k % 2 ? H.lt : H.sh); x.stroke(); }
+        ell(x, -44, y - 46, 15, 19, 0.5); x.lineWidth = 9; x.strokeStyle = css(H.dk); x.stroke(); x.lineWidth = 6; x.strokeStyle = css(H.base); x.stroke(); x.lineWidth = 1.6; x.strokeStyle = css(H.hi); x.beginPath(); x.ellipse(-46, y - 48, 15, 19, 0.5, 3.4, 4.9); x.stroke();
+        break; }
+      case 'soundlead': { // the Sounding-Lead: a lead plummet on a line knotted at every fathom, the slack coiled in the fist
+        const R = C.guard || [184, 164, 122];
+        x.lineCap = 'round'; x.lineWidth = 2.2; x.strokeStyle = css(mul(R, 0.5)); x.beginPath(); x.moveTo(0, y + 34); x.bezierCurveTo(-4, y - 10, -30, y - 30, -30, y - 54); x.stroke(); x.lineWidth = 1.2; x.strokeStyle = css(R); x.stroke();
+        for (const [a, b] of [[-3, 14], [-12, -14], [-25, -36]]) { ell(x, a, y + b, 2.6, 2.6); x.fillStyle = css(R); x.fill(); }
+        for (let k = 0; k < 3; k++) { ell(x, 4, y + 30 + k * 4, 10, 3.4); x.lineWidth = 1.6; x.strokeStyle = css(R); x.stroke(); }
+        x.beginPath(); x.moveTo(-30, y - 54); x.bezierCurveTo(-46, y - 66, -44, y - 98, -30, y - 102); x.bezierCurveTo(-16, y - 98, -14, y - 66, -30, y - 54); x.closePath(); fillM(-44, y - 100, -16, y - 56);
+        ell(x, -30, y - 100, 4, 2); x.fillStyle = 'rgb(30,30,34)'; x.fill();
+        break; }
+      case 'bowl': { // the Pure-Note Bowl (Phase 201): a shallow white bowl of the Church's, cupped in the palm, its rim worn amber where it is hummed round
+        const by = y - 10, RIM = C.guard || [216, 150, 58];
+        x.beginPath(); x.moveTo(-30, by - 6); x.bezierCurveTo(-28, by + 22, 28, by + 22, 30, by - 6); x.closePath(); fillM(-30, by, 30, by + 20);
+        ell(x, 0, by - 6, 30, 7.5); x.fillStyle = lin(x, -30, 0, 30, 0, [[0, H.lt], [0.5, H.hi], [1, H.base]]); x.fill(); x.lineWidth = 1.6; x.strokeStyle = css(RIM); x.stroke();   // the rim
+        ell(x, 2, by - 5, 22, 4.6); x.fillStyle = css(mul(H.base, 0.62)); x.fill();                                                    // the hollow
+        x.fillStyle = 'rgba(255,255,255,0.5)'; x.fillRect(-20, by + 2, 9, 1.4);                                                         // light on the glaze
+        rrect(x, -9, by + 15, 18, 5, 2); x.fillStyle = css(H.sh); x.fill();                                                             // the foot
         break; }
       default: break;
     }
@@ -436,6 +571,32 @@ const FP87 = (function () {
       iron(x, [96, 98, 102], -24, -88, 48, 44, 5); band(x, br, 18, -112, 12, 34); ell(x, 24, -114, 9, 7); x.fillStyle = css(br); x.fill();   // the lock, the brass striker
       ell(x, -10, 20, 18, 22); x.lineWidth = 4; x.strokeStyle = css(mul(br, 0.8)); x.stroke();      // the trigger guard
       glowDot(x, 0, -L - 4, 7, c.edge || [180, 236, 244]);                                        // a glass pellet at the muzzle
+      // (Phase 201) the keepers' six pistols are each built differently: one feature of its own, drawn over the same stock
+      const pf = FORM[wid] && FORM[wid].pistol;
+      if (pf === 'flintlock') {   // the Floorstone-Lock Pistol: a knapped black flint in the cock's jaws, a white shell frizzen
+        x.beginPath(); x.moveTo(22, -130); x.lineTo(40, -124); x.lineTo(34, -108); x.lineTo(20, -112); x.closePath(); x.fillStyle = 'rgb(22,21,26)'; x.fill(); x.strokeStyle = 'rgb(96,94,110)'; x.lineWidth = 1; x.stroke();
+        rrect(x, -30, -104, 12, 26, 3); x.fillStyle = 'rgb(239,233,218)'; x.fill(); x.strokeStyle = 'rgb(150,144,128)'; x.stroke();
+      } else if (pf === 'gauge') {   // the Gauge-Barrel Pistol: the engine's gauge still on the lock, a pipe-flange at the muzzle
+        ell(x, 0, -66, 17, 17); x.fillStyle = rad(x, -4, -70, 1, 18, [[0, [250, 240, 210]], [1, [196, 160, 80]]]); x.fill(); x.lineWidth = 2; x.strokeStyle = 'rgb(90,66,24)'; x.stroke();
+        x.strokeStyle = 'rgb(140,30,24)'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(0, -66); x.lineTo(9, -76); x.stroke();
+        rrect(x, -22, -L - 2, 44, 9, 2); x.fillStyle = css(mul(b, 1.25)); x.fill(); for (const s of [-16, 16]) { ell(x, s, -L + 2.5, 2.2, 2.2); x.fillStyle = 'rgb(20,20,24)'; x.fill(); }
+      } else if (pf === 'short') {   // the Chain-Yard Hand-Gun: a short bell-mouthed barrel, a lanyard ring and its tether on the butt
+        x.beginPath(); x.moveTo(-14, -L + 22); x.lineTo(-26, -L - 6); x.lineTo(26, -L - 6); x.lineTo(14, -L + 22); x.closePath(); x.fillStyle = lin(x, -26, 0, 26, 0, [[0, mul(b, 0.6)], [0.3, mix(b, [255, 255, 255], 0.5)], [1, mul(b, 0.4)]]); x.fill(); x.strokeStyle = css(mul(b, 0.3)); x.lineWidth = 1; x.stroke();
+        ell(x, 0, 104, 11, 11); x.lineWidth = 3.4; x.strokeStyle = 'rgb(110,114,120)'; x.stroke();
+        cord(x, [0, 114, 20, 150, 50, 150, 70, 190], [60, 44, 30], 3.4);
+      } else if (pf === 'censer') {   // the Censer-Lock Pistol: a censer's pierced ember-cup for a pan, three coals showing
+        ell(x, 30, -74, 15, 13); x.fillStyle = lin(x, 15, 0, 45, 0, [[0, [236, 206, 120]], [0.5, br], [1, mul(br, 0.45)]]); x.fill(); x.strokeStyle = css(mul(br, 0.35)); x.lineWidth = 1; x.stroke();
+        for (const [a, c2] of [[24, -78], [34, -76], [29, -68]]) { ell(x, a, c2, 2.6, 2.6); x.fillStyle = 'rgb(40,14,6)'; x.fill(); glowDot(x, a, c2, 1.5, [240, 160, 64]); }
+        for (let k = 0; k < 3; k++) { ell(x, 42 + k * 4, -92 - k * 6, 2.2, 3.2, 0.5); x.lineWidth = 1.4; x.strokeStyle = css(br); x.stroke(); }
+      } else if (pf === 'copper') {   // the Copper Magazine Pistol: no iron on it: a copper lock-plate, and three hoops gone green
+        iron(x, [176, 106, 62], -24, -88, 48, 44, 5);
+        for (const t of [0.3, 0.5, 0.82]) { band(x, [176, 106, 62], -18, -L * t, 36, 7); x.fillStyle = 'rgba(95,168,138,0.75)'; x.fillRect(-18, -L * t + 5.4, 36, 1.8); }
+        x.fillStyle = 'rgba(95,168,138,0.6)'; x.fillRect(-22, -52, 44, 3);
+      } else if (pf === 'long') {   // the Common-Keeper's Pistol: a ramrod under a long barrel, the grip bound in turf-green cord against the wet
+        iron(x, [120, 124, 130], 15, -L + 10, 5, L * 0.62, 2);
+        for (let k = 0; k < 7; k++) { x.fillStyle = css(k % 2 ? [52, 71, 42] : [79, 106, 58]); x.fillRect(-18, 34 + k * 6, 36, 5); }
+        rrect(x, -5, -L - 12, 10, 10, 2); x.fillStyle = css(br); x.fill();
+      }
       return;
     }
     if (e.kind === 'sling') {
@@ -669,7 +830,7 @@ const FP87 = (function () {
     } else {
       // the heads are drawn in a small frame and scaled to the hand (HS), the haft as thick as a fist can close on
       const HS = pole ? 2.5 : 2.3, bot = pole ? 170 : two ? 150 : 90, w = f.hw || (pole ? 28 : two ? 30 : 24);
-      drawHaft(x, f, e, -len + 20, bot, w, seed);
+      if (f.haft !== 'none') drawHaft(x, f, e, -len + 20, bot, w, seed);   // (none: the hand holds the head itself, as the Listening-Jar)
       x.save(); x.translate(0, -len + 20); x.scale(HS, HS); drawHead(x, f, e, 0, seed); x.restore();
     }
     // the right hand closes round the grip

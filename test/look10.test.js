@@ -25,6 +25,7 @@ async function bootPage(browser, url, viewport) {
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   // a seeded Math.random at load, so the sky's cloud noise and every other load-time roll is the same on every page
   await page.addInitScript(() => { let s = 424242; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; });
+  await page.addInitScript(() => { try { if (localStorage.getItem('echoes-strike200-test') == null) localStorage.setItem('echoes-strike200-test', JSON.stringify({ on: false })); } catch (e) { /* none */ } });   // (Phase 205) this suite reads a blow the instant it is thrown, so it keeps the old fight; the new one, now the default, is test/strike200's
   await page.goto(url);
   await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title');
   await page.locator('#btn-new').click(); await page.locator('#cname').fill('Look Tester');
@@ -328,7 +329,7 @@ const HELPERS = () => {
       for (; swings < 40 && !kinds().includes('crack'); swings++) { G.attack.t = 0; G.song.t = 0; attack('swing'); render(); }
       Math.random = rr; G.player.weapons = w0; G.player.weapon = wi;
       o.mace = { swings, kinds: kinds() };
-      o.flagsSame = Object.keys(G.flags).filter(k => /look|l10|p10l|mark|shadow/i.test(k)).length === 0;
+      o.flagsSame = Object.keys(G.flags).filter(k => /look|l10|p10l|mark|shadow/i.test(k) && k !== 'p146_mark').length === 0;   // (p146_mark is the Willow Walks' chalk mark, Phase 146c: a story flag, not a fight mark)
       for (const e of [hound, golem, leg, g2, t1, t2, t3, ...ghosts]) { const i = G.ents.indexOf(e); if (i >= 0) G.ents.splice(i, 1); }
       return o;
     });

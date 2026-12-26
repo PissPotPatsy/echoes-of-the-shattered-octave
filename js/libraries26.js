@@ -1,9 +1,10 @@
 // libraries26 — Phase 26, the libraries of the Reach: four rooms full of books you can walk into, their keepers,
 // and the books they are missing. The books themselves are js/library26.js's catalogue (LIBRARY).
 //
-//   The Conservatory Reading Room   Oakhaven, Parts 1–2. Kept by Cantor-Master Ilse Brennan, who lost her voice to
-//                                   the Debt of Overtone and teaches by writing (Vol II, People). Her quest: the
-//                                   Conservatory's books lent out before the Hedge closed. Reward: the tending breath.
+//   The Conservatory Reading Room   Oakhaven, Parts 1–2. Kept by Cantor-Master Ilse Brennan, who lost her voice in the
+//                                   throat-fever of 408 and teaches by slate, hands and breath (Book Four; Vol V). Her
+//                                   quest: the Conservatory's books lent out before the Hedge closed. Reward: she teaches
+//                                   the tending breath (P1.3, js/narrow28.js LESSONS.lib_ilse).
 //   The Bonded Store                Stillwater Landing, Parts 1–2: where Cantabile broadsheets come in (Vol II).
 //                                   Kept by Odile Quayle, book-runner [PROPOSED], who sells. Her quest: a wet crate.
 //   The Moot-house                  Whisper-Grove, Part 3: the plaza's fourth side (Book One). Books whose owners lost
@@ -65,7 +66,9 @@ const LIBRARIES = (function () {
       },
       topics: {
         'The Conservatory': S('She writes, and it takes a while: "We taught the reed and the breath. Forty Cantors went out of this room. I kept the books because I could not keep the voices."'),
-        'Her voice': S('She writes: "The Debt of Overtone. Eleven years ago I sang one note too many for a dying boy. He lived. The note kept my voice. I would sing it again." She rubs it out with her sleeve before you can read it twice.'),
+        // Book Four Part One ch. 4 and Vol V: the throat-fever of 408, nine nights in the Hollow, the tenth morning (corrected
+        // 6 Dec 2026: the line had her lose it singing for one dying boy, which the books do not say)
+        'Her voice': S('She writes: "The Debt of Overtone. Eleven years ago the throat-fever went through Reedside. I sang nine nights in the Hollow to the dying. On the tenth morning my voice was gone. I would do it again." She rubs it out with her sleeve before you can read it twice.'),
         'Lyra': S('She writes: "My best pupil and my worst listener. She sings the way I used to. Tell her nothing I said."'),
         'The Cantors': S('She writes: "Older than the Synod. We sang the orchards. Ask the books, not me; they are less tired."'),
       },
@@ -108,6 +111,10 @@ const LIBRARIES = (function () {
       reward: S('She takes the last book and does not write anything. She takes your hands instead, turns them palm up, and breathes on them: four counts in, a long fall out. Then again, slower, until you are breathing with her. It is the tending breath, the one the orchard-cantors used before there was any singing at all. She writes: "Trees hear breath before voice. So do children."'),
       rewardKnown: S('She takes the last book, writes "All home," and presses a purse into your hand that she clearly cannot spare. When you try to give it back she writes "RUDE" and turns away.'),
       journalDone: ['side', 'I returned all of the Conservatory\'s lost books to Ilse Brennan. She taught me the tending breath with her hands.'],
+      // P1.3 (6 Dec 2026): the last book hands over to her lesson (js/narrow28.js, LESSONS.lib_ilse) instead of granting the song
+      rewardLesson: S('She takes the last book, writes "All home," and sets the slate between you. Under it she writes two more words, and underlines them: SIT. BREATHE.'),
+      journalLesson: ['side', S('I returned all of the Conservatory\'s lost books to Ilse Brennan. She will teach me the tending breath when I am ready to sit and learn it.')],
+      journalKnown: ['side', S('I returned all of the Conservatory\'s lost books to Ilse Brennan. I already had the tending breath; she pressed a purse on me she could not spare, and would not take it back.')],
     },
     odile: { keeper: 'lib_odile', start: 'libq_odile', done: 'libq_odile_done',
       offer: S('A crate went over the side in the Low Rings when the surge came early. Oilcloth, so the books may be dry. If you go that way, bring back what you find. I pay for paper, not for heroics.'),
@@ -152,19 +159,28 @@ const LIBRARIES = (function () {
       try { if (typeof questXp === 'function') questXp(25 * carried.length); } catch (e) { /* optional */ }
       if (books.every(b => returned(b.id))) {
         f[q.done] = true;
-        let text = q.reward;
-        if (qid === 'ilse') {
-          const known = g.player && Array.isArray(g.player.songs) && g.player.songs.includes('tending');
-          if (known) { text = q.rewardKnown; g.gold(30); } else if (g.player && Array.isArray(g.player.songs)) g.player.songs.push('tending');
-        }
+        let text = q.reward, journalDone = q.journalDone;
+        if (qid === 'ilse') { const r = ilseReward(g, q); text = r.text; journalDone = r.journal; }
         if (qid === 'odile' && NPCS.lib_odile) NPCS.lib_odile.markup = 0.75;
         const gift = giftBook(qid);
         if (gift && !g.has(gift.id)) { g.give(gift.id); f['libgot:' + gift.id] = true; }
-        return { text, journal: q.journalDone };
+        return { text, journal: journalDone };
       }
       const left = books.filter(b => !returned(b.id)).length;
       return { text: q.partial + ' ' + q.remaining.replace('{n}', String(left)) };
     };
+  }
+
+  // Ilse's last book (P1.3): known already → the purse; not known → her lesson waits in her dialogue; P1.3 switched off →
+  // the song granted on the spot, as before, so the quest can never dead-end
+  function ilseReward(g, q) {
+    const songs = g.player && Array.isArray(g.player.songs) ? g.player.songs : null;
+    const known = !!songs && songs.includes('tending');
+    const lesson = typeof P13MADDER !== 'undefined' && P13MADDER.enabled && P13MADDER.enabled();
+    if (known) { g.gold(30); return { text: q.rewardKnown, journal: lesson ? q.journalKnown : q.journalDone }; }
+    if (lesson) return { text: q.rewardLesson, journal: q.journalLesson };
+    if (songs) songs.push('tending');
+    return { text: q.reward, journal: q.journalDone };
   }
 
   // Names on the flyleaves: reading such a book puts them in your Ledger, and opens the shelver's quest.

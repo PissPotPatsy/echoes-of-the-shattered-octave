@@ -13,6 +13,7 @@ const ANIM = {
   trees: new Set(['oak', 'willow']),
   hanging: new Set(['cloaks', 'web', 'cocoon', 'sign', 'bigbell']),
   fire: new Set(['campfire', 'hearth']),
+  pureFlame: new Set(['p12_flames']),   // (Phase 154) sprites that are nothing but flame
   lamp: new Set(['lamp']),
 };
 
@@ -107,6 +108,35 @@ function animFireSprite(source, phase) {
   return frames[stage];
 }
 
+// Phase 205: the cut's timing, by the references (owner, 20 Dec 2026: "add the reference timing"). A measured cut is
+// mostly the blade turning about a pivot: first the body moves and the blade hardly does, then the blade accelerates
+// over a short arc, crosses the target at its full speed, and is braked to a stop (science-and-fiction.org, "Cutting
+// mechanics"); the hips start it and the arm follows (Academie Duello). So of the swing's own clock: the wind-up to
+// 0.26 (eased, slow off the mark), then the cut: a constant acceleration to 0.32, full speed to 0.46 (the blow lands at
+// 0.40, js/strike200.js F_MELEE), braking to the end of the cut at 0.62; then the recovery, eased, by 0.80 and to rest.
+// The swing takes exactly as long as before. Returns the segment (0 rest to wind-up, 1 the cut, 2 the recovery, 3 back
+// to rest) and how far through it the pose is. old: the even timing every segment had (ranged weapons keep it).
+const SWING = { wind: 0.26, acc: 0.06, run: 0.14, brake: 0.16, rec: 0.80 };   // full speed 0.32 to 0.46: the strike's rounding to a thirtieth stays inside it (review)
+function animSwingWarp(progress, old) {
+  const f = Math.max(0, Math.min(1, progress)), sm = (t) => t * t * (3 - 2 * t);
+  if (old) {
+    const times = [0, 0.24, 0.48, 0.74, 1]; let i = 0; while (i < 3 && f > times[i + 1]) i++;
+    return { i, k: sm(Math.max(0, Math.min(1, (f - times[i]) / (times[i + 1] - times[i])))) };
+  }
+  const S = SWING, cut0 = S.wind, cut1 = S.wind + S.acc + S.run + S.brake;
+  if (f <= cut0) return { i: 0, k: sm(f / cut0) };
+  if (f < cut1) {
+    const t = f - cut0, D = S.acc / 2 + S.run + S.brake / 2;      // the distance in units of full speed x time
+    let d;
+    if (t < S.acc) d = t * t / (2 * S.acc);                         // speeding up at a constant rate
+    else if (t < S.acc + S.run) d = S.acc / 2 + (t - S.acc);        // full speed
+    else { const u = t - S.acc - S.run; d = S.acc / 2 + S.run + u - u * u / (2 * S.brake); }   // braked to a stop
+    return { i: 1, k: d / D };
+  }
+  if (f < S.rec) return { i: 2, k: sm((f - cut1) / (S.rec - cut1)) };
+  return { i: 3, k: sm((f - S.rec) / (1 - S.rec)) };
+}
+
 // Pure visual choreography: attack() remains the sole owner of hit rolls,
 // costs and cooldowns. Wind-up, strike and recovery follow its existing clock.
 function animWeaponPose(w, progress, direction) {
@@ -120,10 +150,7 @@ function animWeaponPose(w, progress, direction) {
     overhead: [[0, 0, 0, 1], [14, -25, 0.5, 0.95], [-38, 12, -0.55, 1.1], [-18, 8, -0.2, 1.03], [0, 0, 0, 1]],
     sweep: [[0, 0, 0, 1], [18, 5, 0.35, 0.98], [-68, -12, -0.85, 1.06], [-30, -4, -0.4, 1.02], [0, 0, 0, 1]],
   };
-  const track = tracks[family], times = [0, 0.24, 0.48, 0.74, 1];
-  let i = 0; while (i < 3 && f > times[i + 1]) i++;
-  const t = Math.max(0, Math.min(1, (f - times[i]) / (times[i + 1] - times[i])));
-  const k = t * t * (3 - 2 * t), a = track[i], b = track[i + 1];
+  const track = tracks[family], sw = family === 'ranged' ? animSwingWarp(f, true) : animSwingWarp(f), i = sw.i, k = sw.k, a = track[i], b = track[i + 1];
   const mix = n => a[n] + (b[n] - a[n]) * k;
   const mirror = family === 'sweep' && direction === 'slash right' ? -1 : 1;
   return { x: mix(0) * mirror, y: mix(1), rotation: mix(2) * mirror, scale: mix(3), family };
@@ -215,7 +242,7 @@ function animCreature(e, dt, T) {
     if (comp) pick = comp;
     else if (e.companion && e.sprite === 'lyra') pick = null;
     else if (e._strike > 0) pick = '_a2';
-    else if (isEnemy && e.state === 'chase' && !e.stun && ((d.reach && dCam < d.reach + 0.35 && e.cool != null && e.cool < 0.38) || (shot != null && shot < 0.6 && shot > 0))) pick = '_a1';
+    else if (isEnemy && e.state === 'chase' && !e.stun && (e.s200 === 'wind' || (d.reach && dCam < d.reach + 0.35 && e.cool != null && e.cool < 0.38 && !(typeof STRIKE200 !== 'undefined' && STRIKE200.S.on)) || (shot != null && shot < 0.6 && shot > 0))) pick = '_a1';
     else if (d.horn && horn != null && horn > 0 && horn < 1) pick = '_a1';
     else if (d.horn) pick = [null, '_w1', null, '_w2'][Math.floor(((T * 0.45 + s) % 4 + 4) % 4)];
     else if (hover) pick = [null, '_w1', null, '_w2'][Math.floor(((T * 1.4 + s) % 4 + 4) % 4)];
@@ -256,11 +283,15 @@ function animDeco(e, dt, T, outdoor) {
   if (ANIM.trees.has(sp) && outdoor) {
     const gust = 0.7 + 0.3 * Math.sin(T * 0.23 + e.x * 0.05);
     e.animSkew = gust * (0.016 * Math.sin(T * 0.9 + e.x * 0.35 + e.y * 0.2) + 0.006 * Math.sin(T * 2.3 + s));
+    if (ANIM.treeLean) e.animSkew += ANIM.treeLean * (0.8 + 0.2 * gust);   // (Phase 183) crowns lean downwind (js/weather.js sets it)
   } else if (ANIM.hanging.has(sp)) {
     e.animSkew = (sp === 'bigbell' ? 0.012 : 0.03) * Math.sin(T * (sp === 'bigbell' ? 0.7 : 1.3) + s);
   } else if (ANIM.fire.has(sp)) {
-    e.animSY = 1 + 0.05 * Math.sin(T * 11 + s) + 0.03 * Math.sin(T * 17.3 + s * 2);
-    e.animSX = 1 - 0.03 * Math.sin(T * 13 + s);
+    // (Phase 154) the owner: "fireplaces bounce". A hearth, a brazier, a torch, a campfire's stones and logs, a beacon's
+    // cairn do not stretch: only their flames move (the four flame frames above) and their light flickers. A sprite that
+    // is all flame (ANIM.pureFlame) may still breathe a little.
+    if (ANIM.pureFlame.has(sp)) { e.animSY = 1 + 0.03 * Math.sin(T * 11 + s) + 0.02 * Math.sin(T * 17.3 + s * 2); e.animSX = 1 - 0.02 * Math.sin(T * 13 + s); }
+    else { e.animSY = 1; e.animSX = 1; }
     e.animGlow = 0.82 + 0.14 * Math.sin(T * 9.1 + s) + 0.04 * Math.sin(T * 23);
   } else if (ANIM.lamp.has(sp)) {
     e.animGlow = (e.glow || 0.7) * (0.92 + 0.08 * Math.sin(T * 6.3 + s) + 0.04 * Math.sin(T * 15.7));

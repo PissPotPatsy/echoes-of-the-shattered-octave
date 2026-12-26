@@ -60,6 +60,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       check(Weather.state === 'clear' && Weather.STATES[Weather.state].sight === 1, 'an outside hand can still hold the sky clear');
 
       // --- the clock carries the weather
+      // (Phase 185) these are the rules of the old sky, the dice (js/weather.js keeps them whole when GFX.weather183 is off).
+      // Since Phase 183 (the owner, 8 Dec: "a real weather system for the whole game") the world model is on by default:
+      // the game clock moves the weather and a save brings back only a held sky; test/weather183.test.js checks those.
+      GFX.weather183 = false;
       wxReset(); Weather.release();
       Weather.set('rain', 1);
       Weather.advance(4);

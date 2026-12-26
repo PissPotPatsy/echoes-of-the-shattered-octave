@@ -95,7 +95,7 @@ const ACCESS = (() => {
     'msg.always_run_off': 'Always run: off.', 'msg.always_run_on': 'Always run: on (hold Shift to walk).',
     'death.wake': 'Wake', 'ending.again': 'Begin again',
     'cap.bell': '[A bell tolls]', 'cap.bellDie': '[A bell cracks]', 'cap.door': '[A door grinds]', 'cap.thunder': '[Thunder]',
-    'cap.hound': '[A hound bays]', 'cap.golem': '[Stone grinds nearby]', 'cap.hurt': '[You are hurt]', 'cap.glasshit': '[Glass rings]',
+    'cap.hound': '[Wrong notes, close by]', 'cap.golem': '[Iron and steam nearby]', 'cap.hurt': '[You are hurt]', 'cap.glasshit': '[Glass rings]',
     'cap.shot': '[A shot cracks]', 'cap.bow': '[A bowstring snaps]', 'cap.hit': '[A blow lands]', 'cap.swing': '[A blade swings]',
     'cap.song': '[A Song is sung]', 'cap.fifth': '[A hollow fifth sounds]', 'cap.crack': '[Something cracks open]', 'cap.press': '[A press thumps]',
     'cap.quiet': '[The sound drains away]', 'cap.pickup': '[Something is picked up]', 'cap.voice': '[A voice murmurs]',
@@ -540,7 +540,7 @@ html.ac-hc #ac-captions div { background: #000; color: #fff; border-color: #fff;
       for (const k of Object.keys(Audio_.sfx)) {
         const f = Audio_.sfx[k]; if (typeof f !== 'function') continue;
         if (CAP_KEYS.has(k)) Audio_.sfx[k] = function () { try { caption(k); } catch (e) { /* cosmetic */ } return f.apply(this, arguments); };
-        else if (k === 'enemy') Audio_.sfx[k] = function (def, ev) { try { if (ev === 'alert' || ev === 'attack' || ev === 'death') caption(ev); } catch (e) { /* cosmetic */ } return f.apply(this, arguments); };
+        else if (k === 'enemy') Audio_.sfx[k] = function (def, ev) { try { if ((ev === 'alert' || ev === 'attack' || ev === 'death') && !(def && def.faith)) caption(ev);   /* (Phase 224) the Quiet Faith make no sound to caption */ } catch (e) { /* cosmetic */ } return f.apply(this, arguments); };
       }
     }
     // the Options screens

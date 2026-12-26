@@ -993,7 +993,8 @@ const PROLOGUE17 = (function () {
     if (G.mapId === 'p17p_wood') { RUN.woodT = fint('wood') >= 6 ? 99 : 0; if (fint('stage') < 4) setf('stage', 4); }
     setf('seen', fint('seen') | (G.mapId === 'p17p_road' ? 1 : 2));
     try { if (typeof WINTER17 !== 'undefined') WINTER17.apply(G.mapId, B.WINTER[G.mapId]); } catch (e) { /* the shared winter look is EXTRAS17's */ }
-    try { if (typeof Weather !== 'undefined' && Weather.hold) Weather.hold('overcast'); } catch (e) { /* no rain on a snow road */ }
+    // (Phase 183) the book's day is a row in js/weather183.js BOOK (b4-19fm: overcast, snow lying, WINTER17 draws the fall); the old hold without it
+    try { if (!(typeof WEATHER183 !== 'undefined' && WEATHER183.on && WEATHER183.on()) && typeof Weather !== 'undefined' && Weather.hold) Weather.hold('overcast'); } catch (e) { /* no rain on a snow road */ }
     lamp();
   }
 

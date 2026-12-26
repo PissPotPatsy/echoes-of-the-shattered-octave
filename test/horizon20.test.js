@@ -69,7 +69,10 @@ async function boot(browser, block) {
       // Phase 76 (js/paintfolk76.js) rigs a painting in a quiet moment, on a timer, so the moment a person's picture changes
       // from still to moving is not the same on two pages. The Chapel scene draws its people; hold the moving paintings out
       // of this page-to-page comparison (as test/folk14.test.js does).
-      GFX.paintfolk = false;
+      GFX.paintfolk = false; if (typeof MOVES203 !== 'undefined') MOVES203.setOn(false);   // (and, since Phase 217, the figures no row turns off, for the same reason)
+      // the same for the lived-in rooms (Phase 160, art, so on in Original too): their people come and go by the game's clock,
+      // which does not run at the same pace on two pages; and Phase 162's window lights follow the hour
+      GFX.lived160 = false;
       return scenes.map(([m, x, y, d, tod]) => { go(m, x, y, d); return hash(grab(tod, d, m === 'chapel')); });
     }, { scenes, preset });
     for (const flag of ['rite', 'plain']) {

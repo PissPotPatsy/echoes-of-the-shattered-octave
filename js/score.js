@@ -435,7 +435,7 @@ const SCORE = (() => {
   };
   // which MP3 cue each area's piece may stand in for (a request for anything else, say 'tavern', is left alone)
   const CUES_FOR = {
-    oakhaven: ['town'], whispergrove: ['grove'], deepwoods: ['coda', 'wild'],
+    oakhaven: ['town'], whispergrove: ['grove', 'canopy'], deepwoods: ['coda', 'wild'],
     quarry: ['dungeon'], rootvault: ['dungeon'], catacombs: ['dungeon'], mausoleum: ['coda'],
   };
   function pieceFor(mapId, cue) {

@@ -40,6 +40,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'warning' && /rift100/.test(m.text())) errors.push(m.text().slice(0, 200)); });
+  await page.addInitScript(() => { try { if (localStorage.getItem('echoes-strike200-test') == null) localStorage.setItem('echoes-strike200-test', JSON.stringify({ on: false })); } catch (e) { /* none */ } });   // (Phase 205) this suite reads a blow the instant it is thrown, so it keeps the old fight; the new one, now the default, is test/strike200's
   await page.goto(URL0 + '/?nosw=1');
   await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && !document.querySelector('#loading')?.classList.contains('on'));
   await page.locator('#btn-new').click(); await page.locator('#cname').fill('Rift Tester'); await page.locator('#c-next').click(); await page.locator('.classlist button').first().click(); await page.locator('#c-next').click(); await page.locator('#c-next').click();
@@ -102,7 +103,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const p = G.player; const keepArmor = Object.assign({}, p.armor), keepW = p.weapons.slice(), keepWi = p.weapon;
     p.armor.body = 'a_p100_coat'; p.armor.hands = 'a_p100_mitts'; p.armor.feet = 'a_p100_felts'; out.setTalk = GEAR87.special('talk') && !GEAR87.special('bell');
     G.murmurT = 0; R.talk(); run(B.TALK_S + 0.05); R.setQuiet(0); run(3, 0.1); out.slowQuiet = Math.abs(R.state().quiet - 2) < 0.11;
-    out.sets = GEAR87.SETS.length === 19 && GEAR87.SETS[18].id === 'watch';
+    out.sets = GEAR87.SETS.length >= 19 && GEAR87.SETS[18].id === 'watch';   // (Phase 114d added the Rift keepers' two sets after it)
     Object.assign(p.armor, { body: keepArmor.body, hands: keepArmor.hands, feet: keepArmor.feet }); p.weapons = keepW; p.weapon = keepWi;
     // ---- the battery rail: dead until the chock is knocked out at Nine's end; then three stops
     const rail = (which) => G.ents.find((e) => e && e._p100 === 'rail_' + which);

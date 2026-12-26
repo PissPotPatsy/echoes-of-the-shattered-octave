@@ -199,6 +199,18 @@ const SPATIAL = (() => {
     const outdoor = !!G.map.outdoor;
     out.indoors = !outdoor;
     const st = Weather.state;
+    // (Phase 183, GFX.weatherFx) the rain by its strength and the wind on every outdoor map (js/weather183.js)
+    let W = null; try { if (typeof WEATHER183 !== 'undefined' && WEATHER183.fx() && !Weather.held && !Weather.pinned) W = WEATHER183.here(); } catch (e) { W = null; }
+    if (W) {
+      const r = clamp(W.rain + (W.kind === 'sleet' ? 0.5 * W.snow : 0), 0, 1);
+      if (r > 0.02) {
+        if (outdoor) { out.rain = (0.025 + 0.075 * r) * lvl; out.cut = 5200; }
+        else if (DEEP[G.map.music]) { out.rain = 0.004 * lvl; out.cut = 300; }
+        else { out.rain = (0.016 + 0.05 * r) * lvl; out.cut = 650; }
+      }
+      if (outdoor) out.wind = clamp(W.wind, 0, 1) * (WILLOWS[G.mapId] ? 0.075 : 0.05) * lvl;
+      return out;
+    }
     if (st === 'rain' || st === 'storm') {
       const heavy = st === 'storm' ? 1 : 0;
       if (outdoor) { out.rain = (0.05 + 0.04 * heavy) * lvl; out.cut = 5200; }
@@ -213,18 +225,39 @@ const SPATIAL = (() => {
     const t = weatherTargets();
     if (Audio_.muted) { t.rain = 0; t.wind = 0; }
     lay.rain = t.rain; lay.wind = t.wind; lay.rainCut = t.cut; lay.indoors = t.indoors;
-    if (!nodes) { if (t.rain <= 0 && t.wind <= 0) return; build(); }
+    // (Phase 208) the recorded rain and wind (js/ambience208.js) play at these same levels and filters once decoded;
+    // until then, and wherever they cannot, the synthesized layers below carry them
+    let sr = t.rain, sw = t.wind;
+    try { if (typeof AMBIENCE208 !== 'undefined' && AMBIENCE208.drive) { if (AMBIENCE208.drive('rain', t.rain, t.cut)) sr = 0; if (AMBIENCE208.drive('wind', t.wind, 18000)) sw = 0; } } catch (e) { /* the synth carries them */ }
+    lay.recorded = { rain: t.rain > 0 && sr === 0, wind: t.wind > 0 && sw === 0 };
+    if (!nodes) { if (sr <= 0 && sw <= 0) return; build(); }
     const now = Audio_.ctx.currentTime;
-    nodes.rg.gain.setTargetAtTime(Math.max(0.0001, t.rain), now, 0.7);
-    nodes.rld.gain.setTargetAtTime(t.rain * 0.3, now, 0.7);
+    nodes.rg.gain.setTargetAtTime(Math.max(0.0001, sr), now, 0.7);
+    nodes.rld.gain.setTargetAtTime(sr * 0.3, now, 0.7);
     nodes.rl.frequency.setTargetAtTime(t.cut, now, 0.5);
-    nodes.wg.gain.setTargetAtTime(Math.max(0.0001, t.wind), now, 1.2);
-    nodes.gld.gain.setTargetAtTime(t.wind * 0.45, now, 1.2);
+    nodes.wg.gain.setTargetAtTime(Math.max(0.0001, sw), now, 1.2);
+    nodes.gld.gain.setTargetAtTime(sw * 0.45, now, 1.2);
   }
   // thunder: scheduled from the flash, delayed by how far off the bolt fell, quieter and duller the further it is
   let lastFlashAt = -99, prevFlash = 0;
   function rumble(dist, level) {
     const ctx = Audio_.ctx, t0 = ctx.currentTime, dur = 3.4 + dist * 0.5;
+    // (Phase 208) the recorded thunder (Phase 207's clap and roll), duller and quieter the further off, panned as the
+    // synth was; the synth rumble below until it is decoded. Its level is worked out from the synth's filter (white
+    // noise under a 520 Hz low-pass at the near peak) against the recorded key's measured level (Phase 207): about
+    // 4.6 dB over it, so the recording is lifted by 1.7 near, and falls off with distance.
+    try {
+      if (typeof SOUND207 !== 'undefined' && SOUND207.play) {
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.max(260, 2600 - dist * 520) * (lay.indoors ? 0.5 : 1); lp.Q.value = 0.5;
+        const g = ctx.createGain(); g.gain.value = level * 1.7 * clamp(1 - dist * 0.15, 0.25, 1);
+        let tail = g; lp.connect(g);
+        if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = (audioRnd() - 0.5) * 0.6; g.connect(p); tail = p; }
+        tail.connect(Audio_.sfxBus);
+        let played = false; try { played = SOUND207.play('thunder', [], lp, ctx); } catch (e) { played = false; }
+        if (played) { stats.recordedThunder = (stats.recordedThunder || 0) + 1; setTimeout(() => { try { tail.disconnect(); } catch (e) { /* gone */ } }, 9500); return; }
+        try { tail.disconnect(); } catch (e) { /* gone */ }
+      }
+    } catch (e) { /* the synth rumble */ }
     const s = ctx.createBufferSource(); s.buffer = noiseBuf || (() => { const b = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = audioRnd() * 2 - 1; noiseBuf = b; return b; })();
     s.loop = true;
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.max(160, 520 - dist * 70) * (lay.indoors ? 0.6 : 1); lp.Q.value = 0.7;
@@ -241,6 +274,8 @@ const SPATIAL = (() => {
     s.start(t0); sub.start(t0); s.stop(t0 + dur + 0.1); sub.stop(t0 + dur + 0.1);
   }
   function onFlash() {
+    // (Phase 210) a bolt of js/thunder210.js brings its own thunder, from its own distance
+    try { if (typeof THUNDER210 !== 'undefined' && THUNDER210.live()) return; } catch (e) { /* this thunder */ }
     const now = performance.now() / 1000;
     if (now - lastFlashAt < 1.5) return;
     lastFlashAt = now;

@@ -2078,15 +2078,6 @@
    "delivery": "flat Office dialect, boarding crew, hauling, winded"
   },
   {
-   "id": "bosun.intro.0",
-   "speaker": "bosun",
-   "kind": "intro",
-   "text": "Consignment Nineteen. Count is correct.",
-   "source": "PROPOSED",
-   "voiceOf": "bosun",
-   "delivery": "flat Office dialect, polite, exact, keeps the count"
-  },
-  {
    "id": "bosun.alert.0",
    "speaker": "bosun",
    "kind": "alert",

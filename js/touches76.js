@@ -289,7 +289,7 @@ const TOUCHES76 = (function () {
     const w = NARROW28.witness(); if (!w) return;
     f.p76_wday = day() + 1;
     const n = typeof NPCS !== 'undefined' && NPCS[w.id] && w.id !== 'townsman' && w.id !== 'townswoman' ? String(NPCS[w.id].name || '').split(',')[0] : '';
-    say(n ? fmt(TX.wardNamed, n) : (w.id === 'townswoman' || w.sprite === 'townswoman' ? TX.wardShe : TX.wardHe), 'warn', 7000);
+    say(n ? fmt(TX.wardNamed, n) : (w.id === 'townswoman' || (w.sprite === 'townswoman' || (w._d182 && typeof DRESS182 !== 'undefined' && DRESS182.KIND[w._d182.to] === 'w')) ? TX.wardShe : TX.wardHe), 'warn', 7000);
   }
 
   // ================================================================ p · the margin

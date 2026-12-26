@@ -24,6 +24,9 @@ CAST = {
     'vane':       dict(voice='am_puck',    speed=1.0,  pitch=-1, lang='en-us', fx=['room']),
     'rooke':      dict(voice='bm_daniel',  speed=0.96, pitch=-1, lang='en-gb', fx=['room']),
     'orla':       dict(voice='bf_lily',    speed=0.86, pitch=-1, lang='en-gb', fx=['old', 'room']),
+    # Sergeant Vause is a woman in her thirties (Vol II: "(f, 30s, Synod)"; Vol VIII: "She counts heads"); the automatic
+    # casting heard her profile's pitch (184 Hz, one short of its line) and gave her a man's voice (the sound audit, 5 Dec 2026)
+    'p16h_vause': dict(voice='af_river',   speed=0.9,  pitch=-1, lang='en-us', fx=['room']),
     'pim':        dict(voice='af_sky',     speed=1.06, pitch=3,  lang='en-us', fx=['child', 'outdoors']),
     'vosk':       dict(voice='bf_isabella',speed=0.96, pitch=-1, lang='en-gb', fx=['room']),
     'aldric':     dict(voice='bm_george',  speed=0.9,  pitch=-2, lang='en-gb', fx=['hall']),

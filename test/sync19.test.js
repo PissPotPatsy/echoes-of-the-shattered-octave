@@ -197,6 +197,9 @@ const TRACE = () => {
     await guest.page.waitForFunction(() => SYNC19.isGuest(), null, { timeout: 8000 });
     await host.page.waitForFunction(() => SYNC19.isHost());
     await guest.page.waitForFunction(() => SYNC19.stats().recon > 3, null, { timeout: 5000 });
+    // the census goes over in chunks and must be acknowledged whole before the guest's copy is complete (Phase 185):
+    // a slow guest takes longer than a few reconciliations
+    await host.page.waitForFunction(() => { const H = SYNC19._internal.H, gs = H.gs; return !!gs && gs.ackEp === H.ep && H.done.has(gs.ackQ); }, null, { timeout: 15000 });
     {
       const h = await host.page.evaluate(() => ({ map: G.mapId, n: G.ents.length, vis: G.ents.filter((e) => !e.hidden && !e.dead).length }));
       const g = await guest.page.evaluate(() => ({ map: G.mapId, n: G.ents.length, vis: G.ents.filter((e) => !e.hidden && !e.dead).length, st: G.state, figs: SYNC19.figures().length, msgs: document.getElementById('msgs').textContent }));
@@ -212,6 +215,29 @@ const TRACE = () => {
           const extra = []; for (const g0 of Gs) { const k = g0.split(' ').slice(0, 2).join(' '); if (hc.get(k) > 0) hc.set(k, hc.get(k) - 1); else extra.push(g0); }
           const missing = []; for (const [k, n] of hc) if (n > 0) missing.push(k + ' x' + n);
           console.log('  guest has, host has not:', JSON.stringify(extra.slice(0, 14))); console.log('  host has, guest has not:', JSON.stringify(missing.slice(0, 14))); }
+      }
+      // Phase 185: a census is complete only in the lineage the guest acknowledges. A slow guest acknowledges a full
+      // census snapshot cut short by the size limit AFTER the host has sent the rest on another base; what the host
+      // builds on that acknowledgement must still carry what it lacks (Oakhaven's graveyard, the far end of the map),
+      // or the guest's copy drops them for good (the census came up 12 short, intermittently)
+      {
+        relay.cut = true;   // the snapshot built here is the test's own: the guest never receives it
+        const r = await host.page.evaluate(() => {
+          const I = SYNC19._internal, H = I.H, gs = H.gs, ring = H.ring.get(gs.ackQ);
+          if (!ring) return { err: 'no acknowledged base' };
+          const sids = G.map.entities.filter((e) => e && H.sid.has(e)).map((e) => [e, H.sid.get(e)]);
+          const far = sids.filter(([e, s]) => ring.has(s) && Math.hypot(e.x - gs.x, e.y - gs.y) > 40).map(([, s]) => s);
+          const cut = new Map(ring); for (const s of far) cut.delete(s);
+          const was = [gs.ackQ, gs.ackEp];
+          const qF = ++H.q; H.ring.set(qF, cut); gs.ackQ = qF; gs.ackEp = H.ep;   // the guest acknowledges a cut-short census
+          H.lastSnap = 0; I.hostTick();
+          const next = H.ring.get(H.q), q = H.q;
+          // and back as it was: the real lineage goes on (the relay held this snapshot back from the guest)
+          for (const k of [qF, q]) { H.ring.delete(k); H.done.delete(k); } [gs.ackQ, gs.ackEp] = was;
+          return { far: far.length, back: far.filter((s) => next && next.has(s)).length, q, qF };
+        });
+        relay.cut = false;
+        ok(!r.err && r.far > 0 && r.back === r.far, 'a snapshot built on a census cut short carries the rest of the map (' + JSON.stringify(r) + ')');
       }
       ok(g.n === h.n && g.vis === h.vis, 'the census gives the guest the host\'s entities (' + g.n + ' / ' + g.vis + ' visible)');
       ok(g.st === 'play' && g.figs === 1 && (await host.page.evaluate(() => SYNC19.figures().length)) === 1, 'each side sees one remote traveller');
@@ -328,16 +354,209 @@ const TRACE = () => {
     }
     // ---- map change: the guest comes along
     {
+      // Phase 192, the co-op headcount: the guest's own modules put things down as it enters (the chimneys where its
+      // own firesmoke put them, a traveller on its own clock); what the host's census does not claim was swept every
+      // twelve frames, and a guest drawing few frames after building the world still held them when the census was
+      // acknowledged whole (410 to 405, one run in four). Here a module puts down a barrel the host does not have; at
+      // the moment the guest applies the snapshot that completes the census, nothing the host could name is left
+      // unclaimed. Recorded on the guest's 'snap' event, so the guest's frame rate plays no part.
+      await guest.page.evaluate(() => {
+        window.__whole = null;
+        SYNC19.on('map', (e) => { if (e.map === 'tavern' && !window.__planted) { window.__planted = { kind: 'deco', sprite: 'p_barrel', x: 1.5, y: 10.5, scale: 0.6, transient: true }; G.map.entities.push(window.__planted); } });
+        SYNC19.on('snap', (q) => {
+          if (window.__whole || G.mapId !== 'tavern' || !window.__planted || !SYNC19._internal.C.whole) return;
+          const left = G.map.entities.filter((e) => e && e._sid19 == null && !e._fx19 && typeof e.sprite === 'string' && Engine.sprites[e.sprite]);
+          window.__whole = { q, unclaimed: left.map((e) => e.kind + ' ' + e.sprite + ' ' + e.x.toFixed(1) + ',' + e.y.toFixed(1)), planted: G.map.entities.includes(window.__planted) };
+        });
+      });
       await host.page.evaluate(() => { transfer({ map: 'tavern', useSpawn: true }); G.state = 'play'; });
       await guest.page.waitForFunction(() => G.mapId === 'tavern', null, { timeout: 5000 });
       await guest.page.waitForTimeout(400);
+      // the census goes over in chunks and must be acknowledged whole before the guest's copy is complete (Phase 185):
+      // a slow guest takes longer than a few reconciliations
+      await host.page.waitForFunction(() => { const H = SYNC19._internal.H, gs = H.gs; return !!gs && gs.ackEp === H.ep && H.done.has(gs.ackQ); }, null, { timeout: 15000 });
       const hp = await host.page.evaluate(() => [Engine.cam.x, Engine.cam.y]);
       const gp = await guest.page.evaluate(() => [Engine.cam.x, Engine.cam.y, G.ents.length]);
       const hn = await host.page.evaluate(() => G.ents.length);
-      ok(Math.hypot(hp[0] - gp[0], hp[1] - gp[1]) < 2 && gp[2] === hn, 'the guest follows the host into the tavern and lands beside them (' + Math.hypot(hp[0] - gp[0], hp[1] - gp[1]).toFixed(2) + ' tiles)');
+      const whole = await guest.page.evaluate(() => window.__whole);
+      ok(!!whole && whole.unclaimed.length === 0 && !whole.planted, 'when the census is whole on the guest, nothing the host could name is left unclaimed there (' + JSON.stringify(whole) + ')');
+      ok(Math.hypot(hp[0] - gp[0], hp[1] - gp[1]) < 2 && gp[2] === hn, 'the guest follows the host into the tavern and lands beside them (' + Math.hypot(hp[0] - gp[0], hp[1] - gp[1]).toFixed(2) + ' tiles; ' + gp[2] + ' entities for the host\'s ' + hn + ')');
+      // Phase 192, the owner's ruling of 12 Dec ("in co op the other player should see exactly what the first player
+      // sees"): the guest enters through the same map entry as the host, so its rooms are dressed as the host's are
+      {
+        const dressed = (p) => p.evaluate(() => { const L = G.map._l160; return L ? { pieces: L.pieces.length, things: L.things.length, seats: L.seats.length, stat: L.stat.length } : null; });
+        const hl = await dressed(host.page), gl = await dressed(guest.page);
+        ok(!!hl && JSON.stringify(hl) === JSON.stringify(gl), 'the guest\'s tavern is lived in as the host\'s is (host ' + JSON.stringify(hl) + ', guest ' + JSON.stringify(gl) + ')');
+      }
+      // Phase 192: one of the guest's own things that stands for one of the host's, taken away by a module of the guest's
+      // page (smalllife clears its crows when the look changes, lived160 undresses a room): the host's thing is shown again.
+      // The host sends a row again only when it changes, so without this it was gone from the guest for good
+      {
+        const took = await guest.page.evaluate(() => {
+          const e = G.map.entities.find((x) => x._sid19 >= 100000 && !x._mirror19 && x.transient && typeof x.sprite === 'string' && Engine.sprites[x.sprite] && !x.hidden);
+          if (!e) return null; G.map.entities.splice(G.map.entities.indexOf(e), 1); return { sid: e._sid19, what: e.kind + ' ' + (e.id || e.sprite) };
+        });
+        await guest.page.waitForFunction((t) => !t || G.map.entities.some((x) => x._sid19 === t.sid), took, { timeout: 5000 }).catch(() => { });
+        const hostHas = await host.page.evaluate((t) => !!t && G.map.entities.some((x) => SYNC19._internal.H.sid.get(x) === t.sid), took);
+        const back = await guest.page.evaluate((t) => !!t && G.map.entities.some((x) => x._sid19 === t.sid), took);
+        ok(!!took && back === hostHas, 'a thing of the host\'s that the guest showed by one of its own comes back when a module takes that one away (' + JSON.stringify(took) + ', host has it: ' + hostHas + ', shown again: ' + back + ')');
+      }
       await host.page.evaluate(() => { loadMap('oakhaven', { x: 23.5, y: 6.5, dir: Math.PI / 2 }); G.state = 'play'; });
       await guest.page.waitForFunction(() => G.mapId === 'oakhaven', null, { timeout: 5000 });
       ok(true, 'and back out into Oakhaven');
+    }
+    // ---- Phase 195, the owner's ruling of 13 Dec ("in co op the other player should see exactly what the first player
+    // sees"): the host's crows and rats on the guest. Before, the guest drew each as a bare stand-in (a still picture at
+    // full size, no words), the host's crows and the guest's own dice apart; now they are the host's own, made as the host
+    // made them, with the host's frame and height of the moment, and they take fright at either traveller.
+    {
+      const HOSTC = () => G.ents.filter((e) => e._sl || e._c13).map((e) => ({ sid: SYNC19._internal.H.sid.get(e), x: e.x, y: e.y, fr: e.hidden ? '-' : (e.animSprite || e.sprite), lift: (e._sl || e._c13).lift || 0, st: (e._sl || e._c13).st, label: e.label, scale: e.scale, nopick: !!e.nopick, flip: !!e.animFlip, went: Number.isFinite((e._sl || e._c13).hd) }));
+      const GUESTC = () => G.ents.filter((e) => e._slm || e._sl || /^(crow|rat)_/.test(String(e.sprite))).map((e) => ({ sid: e._sid19, x: e.x, y: e.y, fr: e.hidden ? '-' : (e.animSprite || e.sprite), lift: e._slm ? e._slm.lift : -1, label: e.label, scale: e.scale, nopick: !!e.nopick, mirror: !!e._slm, own: !!e._sl, text: e._slm ? decoLabel(e) : '', flip: !!e.animFlip }));
+      const both = async () => { const [h, g] = await Promise.all([host.page.evaluate(`(${HOSTC})()`), guest.page.evaluate(`(${GUESTC})()`)]); return { h, g, gm: new Map(g.map((x) => [x.sid, x])) }; };
+      // the host's page keeps each crow's place and height every frame for the last three seconds, on its own clock
+      await host.page.evaluate(() => {
+        window.__crh = {}; const u = update;
+        update = function () { const r = u.apply(this, arguments); try { const t = performance.now(); for (const e of G.ents) { if (!e._sl && !e._c13) continue; const sid = SYNC19._internal.H.sid.get(e); if (sid == null) continue; const l = (__crh[sid] = __crh[sid] || []); l.push([t, e.x, e.y, (e._sl || e._c13).lift || 0]); while (l.length && l[0][0] < t - 3000) l.shift(); } } catch (err) { /* the record is the test's */ } return r; };
+      });
+      await host.page.evaluate(() => { G.tod = 0.45; loadMap('oakhaven', { x: 23.5, y: 6.5, dir: Math.PI / 2 }); G.state = 'play'; G.fadeT = 0; });
+      await host.page.waitForFunction(() => { const H = SYNC19._internal.H, gs = H.gs; return !!gs && gs.ackEp === H.ep && H.done.has(gs.ackQ); }, null, { timeout: 15000 });
+      await sleep(1500);
+      let s = await both();
+      const same = s.h.length > 0 && s.h.every((c) => { const q = s.gm.get(c.sid); return q && q.mirror && q.label === c.label && q.scale === c.scale && q.nopick === c.nopick && q.text === c.label; });
+      ok(same && s.g.length === s.h.length, 'the guest has the host\'s crows, the same ones (' + s.h.length + ' on each side), made as the host made them: size, words when looked at ("' + (s.g[0] && s.g[0].text) + '"), never picked out');
+      ok(s.g.every((q) => q.mirror && !q.own), 'none of them is a bare stand-in, and the guest keeps no crows of its own (' + JSON.stringify(s.g.filter((q) => !q.mirror || q.own).slice(0, 3)) + ')');
+      // where they are and what they are doing, every 60 ms for four seconds (the guest draws the host's world 100 ms behind).
+      // The guest looks the way the host looks, so a crow that has gone somewhere faces the same way on both screens
+      await guest.page.evaluate((d) => { Engine.cam.dir = d; G.turnV = 0; }, await host.page.evaluate(() => Engine.cam.dir));
+      const hseq = [], gseq = []; let far = 0, n = 0, worst = 0, fl = 0, flSame = 0;
+      for (let i = 0; i < 64; i++) {
+        s = await both(); hseq.push(new Map(s.h.map((c) => [c.sid, c.fr]))); gseq.push(new Map(s.g.map((c) => [c.sid, c.fr])));
+        for (const c of s.h) { const q = s.gm.get(c.sid); if (!q || !c.went || c.st === 'hop' || c.st === 'fly' || c.fr === '-') continue; fl++; if (q.flip === c.flip) flSame++; }
+        for (const c of s.h) { const q = s.gm.get(c.sid); if (!q || c.fr === '-' || c.st === 'fly') continue; const d = Math.hypot(q.x - c.x, q.y - c.y); n++; worst = Math.max(worst, d); if (d > 0.5) far++; }
+        await sleep(60);
+      }
+      ok(n > 20 && far === 0, 'the same places: every crow on the ground is within half a tile of the host\'s (' + n + ' looks, the furthest ' + worst.toFixed(2) + ' tiles)');
+      ok(fl > 20 && flSame / fl >= 0.95, 'facing the same way: a crow standing after it has gone somewhere faces as the host\'s does, the two looking the same way (' + flSame + ' of ' + fl + ' looks)');
+      let match = 0, tot = 0; const seen = new Set();
+      for (let i = 4; i < gseq.length; i++) for (const [sid, fr] of gseq[i]) { tot++; seen.add(fr); let hit = false; for (let k = i - 4; k <= i; k++) if (hseq[k].get(sid) === fr) hit = true; if (hit) match++; }
+      ok(tot > 0 && match / tot >= 0.9 && seen.has('crow_peck') && (seen.has('crow_w1') || seen.has('crow_w2')), 'the same frames: the guest shows the frame the host showed a moment before in ' + Math.round(100 * match / tot) + '% of ' + tot + ' looks, pecking and hopping (' + [...seen].join(' ') + ')');
+      // fright: a crow far from the host, and the guest set down beside it. The host's crow takes off, on both screens
+      const scare = async (who) => {
+        const t = await host.page.evaluate((who) => {
+          const c = Engine.cam, g = SYNC19.guestState();
+          const l = G.ents.filter((e) => e._sl && e._sl.kind === 'crow' && !e.hidden && e._sl.st !== 'fly' && Math.hypot(e.x - c.x, e.y - c.y) > 9 && Math.hypot(e.x - g.x, e.y - g.y) > 9);
+          for (const e of l) for (const [dx, dy] of [[1.3, 0], [-1.3, 0], [0, 1.3], [0, -1.3]]) {
+            const x = e.x + dx, y = e.y + dy; if (G.map.isBlocked(x | 0, y | 0)) continue;
+            if (who === 'guest') SYNC19.placeGuest(x, y, 0); else { Engine.cam.x = x; Engine.cam.y = y; }
+            return { sid: SYNC19._internal.H.sid.get(e), x: e.x, y: e.y };
+          }
+          return null;
+        }, who);
+        if (!t) return null;
+        let h = null, g = null; const looks = [];
+        for (let i = 0; i < 40 && !(h && g && looks.length >= 4); i++) {
+          await sleep(50);
+          const [a, b] = await Promise.all([host.page.evaluate((sid) => { const e = G.ents.find((x) => SYNC19._internal.H.sid.get(x) === sid); return e && /^crow_fly/.test(e.animSprite || '') ? (e._sl.lift || 0) : null; }, t.sid),
+            guest.page.evaluate((sid) => { const e = G.ents.find((x) => x._sid19 === sid), C = SYNC19._internal.C; return e && !e.hidden && /^crow_fly/.test(e.animSprite || '') && e._slm.lift > 0 ? { lift: e._slm.lift, x: e.x, y: e.y, at: performance.now() - C.offset - SYNC19.B.INTERP_MS } : null; }, t.sid)]);
+          if (a != null && h == null) h = a; if (b) { if (!g) g = b; looks.push(b); }
+        }
+        // the host's crow around each moment the guest showed (its own record of every frame): the guest draws between
+        // snapshots 1/15 s apart, and one can come late (the host's page draws a new view slowly after its camera jumps;
+        // the relay is shared), so what it shows must lie between what the host had two snapshots either side of that
+        // moment; how far outside that span it is, is the error
+        const air = await host.page.evaluate((o) => {
+          const H = (window.__crh || {})[o.sid] || [], W = 2000 / 15; let n = 0, worst = 0, lift = 0;
+          const at = (t) => { const i = H.findIndex((r) => r[0] >= t); if (i <= 0) return null; const a = H[i - 1], b = H[i], k = (t - a[0]) / Math.max(1e-6, b[0] - a[0]); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k]; };
+          const out = (v, lo, hi) => (v < lo ? lo - v : v > hi ? v - hi : 0);
+          for (const l of o.looks) {
+            const a = at(l.at - W), b = at(l.at + W); if (!a || !b) continue;
+            const span = [a, b, ...H.filter((r) => r[0] > l.at - W && r[0] < l.at + W).map((r) => [r[1], r[2], r[3]])];
+            const lo = [0, 1, 2].map((k) => Math.min(...span.map((p) => p[k]))), hi = [0, 1, 2].map((k) => Math.max(...span.map((p) => p[k])));
+            n++; worst = Math.max(worst, Math.hypot(out(l.x, lo[0], hi[0]), out(l.y, lo[1], hi[1]))); lift = Math.max(lift, out(l.lift, lo[2], hi[2]));
+          }
+          return { n, worst: +worst.toFixed(3), lift: +lift.toFixed(3) };
+        }, { sid: t.sid, looks });
+        return { sid: t.sid, host: h != null, guest: !!g, guestLift: g && +g.lift.toFixed(2), air };
+      };
+      const byGuest = await scare('guest');
+      ok(!!byGuest && byGuest.host && byGuest.guest, 'the guest walks up to a crow far from the host: it takes off on the host\'s page, and the guest sees it fly up (' + JSON.stringify(byGuest) + ')');
+      // in flight, the guest's crow is where the host's was at the moment the guest is drawing (B.INTERP_MS behind, on the
+      // host's clock): the host's page keeps every frame's place and height, the guest says which host moment it shows
+      const AIR = (r) => !!r && r.air.n >= 3 && r.air.worst < 0.15 && r.air.lift < 0.1;
+      ok(AIR(byGuest), 'in the air the same place and height as the host\'s crow, within what the host had two snapshots either side of that moment (' + JSON.stringify(byGuest && byGuest.air) + ')');
+      const back = await host.page.evaluate(() => [Engine.cam.x, Engine.cam.y]);
+      const byHost = await scare('host');
+      await host.page.evaluate((b) => { Engine.cam.x = b[0]; Engine.cam.y = b[1]; }, back);
+      ok(!!byHost && byHost.host && byHost.guest && AIR(byHost), 'and the host walks up to another: the guest sees that one fly up too, in the same place and height (' + JSON.stringify(byHost) + ')');
+      // the guest's own wish for less motion governs what the guest draws: the host's crows peck on the host's screen, and on
+      // a guest who asked for reduced motion they hold each pose (the places stay the host's)
+      {
+        await guest.page.evaluate(() => { GFX.reduceMotion = true; });
+        await sleep(400);
+        const hs = [], gsq = [];
+        for (let i = 0; i < 70; i++) { s = await both(); const t = Date.now(); hs.push([t, new Map(s.h.map((c) => [c.sid, c.fr]))]); gsq.push([t, new Map(s.g.map((c) => [c.sid, c.fr]))]); await sleep(60); }
+        const quick = (seq) => { let n = 0; const last = new Map(); for (let i = 1; i < seq.length; i++) for (const [sid, fr] of seq[i][1]) { const was = seq[i - 1][1].get(sid); if (!/^crow_(peck|stand)$/.test(fr) || !/^crow_(peck|stand)$/.test(was || '') || was === fr) continue; if (last.has(sid) && seq[i][0] - last.get(sid) < 900) n++; last.set(sid, seq[i][0]); } return n; };
+        const hq = quick(hs), gq = quick(gsq);
+        await guest.page.evaluate(() => { GFX.reduceMotion = false; });
+        ok(hq > 0 && gq === 0, 'a guest who asked for reduced motion sees the host\'s crows hold each pose: no peck flicker on the guest (' + gq + ' quick changes) while the host\'s peck (' + hq + ')');
+      }
+      // a crow already in the air when the guest first hears of it (joining, a new map) does not caw: only one seen to take
+      // off does. Two crows of the test's own, in snapshots ahead of the host's stream, a tile from the guest
+      {
+        const r = await guest.page.evaluate(() => ({ q: SYNC19._internal.C.lastQ, ep: SYNC19._internal.C.ep, x: Engine.cam.x, y: Engine.cam.y }));
+        const sendSnap = (o) => host.page.evaluate((o) => NET19.send('sync.snap', Object.assign({ t: performance.now(), rm: '', d: '' }, o), { reliable: true }), o);
+        const q1 = Math.max(r.q, await host.page.evaluate(() => SYNC19._internal.H.q)) + 40;
+        const X = Math.round((r.x + 1) * 32), Y = Math.round(r.y * 32), FLY = 4 + 16 * 32;
+        await sendSnap({ q: q1, b: r.q, ep: r.ep, e: ['9999600,' + X + ',' + Y + ',0,-1,4,0,2,crow_stand,' + FLY] });
+        await sleep(300);
+        await sendSnap({ q: q1 + 1, b: q1, ep: r.ep, e: ['9999601,' + X + ',' + (Y + 32) + ',0,-1,4,0,2,crow_stand,0'] });
+        await sleep(300);
+        await sendSnap({ q: q1 + 2, b: q1 + 1, ep: r.ep, e: ['9999601,' + (X + 8) + ',' + (Y + 32) + ',0,-1,4,0,2,crow_stand,' + (FLY + 1)] });
+        await sleep(600);
+        const c = await guest.page.evaluate(() => [9999600, 9999601].map((sid) => { const e = G.ents.find((x) => x._sid19 === sid); return e ? { fr: e.animSprite, cawed: e._slm.lastCaw > -1e8 } : null; }));
+        ok(c[0] && c[1] && !c[0].cawed && c[1].cawed && /^crow_fly/.test(c[0].fr), 'a crow already flying when the guest first hears of it does not caw; one seen to take off does (' + JSON.stringify(c) + ')');
+      }
+      // rats, below the town: the same ones, the same frames, and they bolt from the guest too
+      await host.page.evaluate(() => { loadMap('underhedge', G.maps.underhedge.spawn); G.state = 'play'; G.fadeT = 0; });
+      await guest.page.waitForFunction(() => G.mapId === 'underhedge', null, { timeout: 5000 });
+      await host.page.waitForFunction(() => { const H = SYNC19._internal.H, gs = H.gs; return !!gs && gs.ackEp === H.ep && H.done.has(gs.ackQ); }, null, { timeout: 15000 });
+      await sleep(800);
+      s = await both();
+      ok(s.h.length > 0 && s.g.length === s.h.length && s.h.every((c) => { const q = s.gm.get(c.sid); return q && q.mirror && q.label === 'A rat' && q.text === 'A rat' && q.scale === c.scale && Math.hypot(q.x - c.x, q.y - c.y) < 0.5; }), 'and the host\'s rats in the Underhedge, the same ones in the same places, with their words (' + s.h.length + ' on each side)');
+      {
+        const hseqR = [], gseqR = [];
+        for (let i = 0; i < 50; i++) { s = await both(); hseqR.push(new Map(s.h.map((c) => [c.sid, c.fr]))); gseqR.push(new Map(s.g.map((c) => [c.sid, c.fr]))); await sleep(60); }
+        let m = 0, t = 0; const seenR = new Set();
+        for (let i = 4; i < gseqR.length; i++) for (const [sid, fr] of gseqR[i]) { t++; seenR.add(fr); let hit = false; for (let k = i - 4; k <= i; k++) if (hseqR[k].get(sid) === fr) hit = true; if (hit) m++; }
+        ok(t > 0 && m / t >= 0.9 && seenR.has('rat_idle'), 'the rats\' frames: the guest shows the frame the host showed a moment before in ' + Math.round(100 * m / t) + '% of ' + t + ' looks (' + [...seenR].join(' ') + ')');
+        // the guest set down beside a rat far from the host: it bolts on the host's page, and the guest sees it run. (A rat
+        // with nowhere to go but past you stays put and cowers, as it does in single player: then the next one is tried)
+        let rt = null, hb = null, gb = null;
+        for (let k = 0; k < 8 && !(hb === 'flee' && gb); k++) {
+          rt = await host.page.evaluate((k) => {
+            const c = Engine.cam, l = G.ents.filter((e) => e._sl && e._sl.kind === 'rat' && !e.hidden && e._sl.st !== 'flee' && Math.hypot(e.x - c.x, e.y - c.y) > 6);
+            const e = l[k % Math.max(1, l.length)]; if (!e) return null;
+            const sides = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+            for (let j = 0; j < 4; j++) { const [dx, dy] = sides[(j + k) % 4], x = e.x + dx * 0.9, y = e.y + dy * 0.9; if (G.map.isBlocked(x | 0, y | 0)) continue; SYNC19.placeGuest(x, y, 0); return { sid: SYNC19._internal.H.sid.get(e), x: e.x, y: e.y }; }
+            return null;
+          }, k);
+          hb = null; gb = null;
+          for (let i = 0; i < 14 && rt && !(hb === 'flee' && gb); i++) {
+            await sleep(80);
+            const [a, b] = await Promise.all([host.page.evaluate((sid) => { const e = G.ents.find((x) => SYNC19._internal.H.sid.get(x) === sid); return e && (e._sl.st === 'flee' || e._sl.st === 'cower') ? e._sl.st : null; }, rt.sid), guest.page.evaluate((r) => { const e = G.ents.find((x) => x._sid19 === r.sid); return e && Math.hypot(e.x - r.x, e.y - r.y) > 0.3 && /^rat_(w1|w2|run)$/.test(e.animSprite || '') ? e.animSprite : null; }, rt)]);
+            if (a && hb !== 'flee') hb = a; if (b && !gb) gb = b;
+          }
+          if (!(hb === 'flee' && gb)) await sleep(1500);   // (let it settle before the next try)
+        }
+        ok(!!rt && hb === 'flee' && !!gb, 'the guest comes up to a rat far from the host: it bolts on the host\'s page, and the guest sees it run (' + JSON.stringify({ rat: rt && rt.sid, host: hb, guest: gb }) + ')');
+        // reduced motion on the guest: no sniffing
+        await guest.page.evaluate(() => { GFX.reduceMotion = true; }); await sleep(300);
+        let gs2 = 0, hs2 = 0; for (let i = 0; i < 40; i++) { s = await both(); if (s.g.some((q) => q.fr === 'rat_sniff')) gs2++; if (s.h.some((c) => c.fr === 'rat_sniff')) hs2++; await sleep(60); }
+        await guest.page.evaluate(() => { GFX.reduceMotion = false; });
+        ok(gs2 === 0 && hs2 > 0, 'and a guest who asked for reduced motion never sees them sniff (the host\'s did in ' + hs2 + ' of 40 looks)');
+      }
+      await host.page.evaluate(() => { loadMap('oakhaven', { x: 23.5, y: 6.5, dir: Math.PI / 2 }); G.state = 'play'; G.fadeT = 0; });
+      await guest.page.waitForFunction(() => G.mapId === 'oakhaven', null, { timeout: 5000 });
     }
     // ---- bounded snapshots: a 30-enemy scene around the host
     {
@@ -361,8 +580,11 @@ const TRACE = () => {
       ok(hs.snapMax <= SYNC_B_SNAP_MAX && hs.snapEntsMax <= 64, `snapshots bounded (largest ${hs.snapMax} B, at most ${hs.snapEntsMax} entities after the census)`);
       ok(gs.outRate < 8000, `the guest's uplink is small (${gs.outRate} B/s)`);
       ok(hs.msPerSec < 120 && gs.msPerSec < 120, `CPU: host ${hs.msPerSec} ms/s, guest ${gs.msPerSec} ms/s`);
+      // every foe the host has in the scene, chasing or not (since Phase 194 a swarm of mites wanders the clearing, idle
+      // and out of the fight at the scene's edge: the guest must see it too)
       const ge = await guest.page.evaluate(() => G.ents.filter((e) => e.kind === 'enemy' && !e.dead && !e.hidden).length);
-      ok(ge === chasing, 'the guest sees every enemy of the scene (' + ge + ')');
+      const he = await host.page.evaluate(() => G.ents.filter((e) => e.kind === 'enemy' && !e.dead && !e.hidden).length);
+      ok(ge === he && he >= chasing, 'the guest sees every enemy of the scene (' + ge + ' of the host\'s ' + he + ', ' + chasing + ' chasing)');
       await host.page.evaluate(() => { for (const e of G.ents) if (e.kind === 'enemy') { e.dead = true; e.hidden = true; e.solid = false; } });
     }
     // ---- screenshots: host and guest side by side, Medium and Cinematic
@@ -433,7 +655,9 @@ const TRACE = () => {
       await host.page.evaluate((g) => {
         const D = (t, p, r) => NET19.send(t, p, { reliable: r !== false });
         D('sync.snap', { q: Math.max(g.q, SYNC19._internal.H.q) + 2, b: g.q, ep: g.ep,   // ahead of the host's own stream, with ids no host hands out: a host world that moves (R3's lamplighter) keeps sending and numbering
-           t: performance.now(), tod: 0, day: 0, e: ['9999500,400,400,4,-1,0,0,2,<img src=x onerror="window.__pwned=1">', '9999501,400,400,4,-1,0,0,0,constructor', 'x,1,2'], rm: '', d: '-1:1,5:7' });
+           t: performance.now(), tod: 0, day: 0, e: ['9999500,400,400,4,-1,0,0,2,<img src=x onerror="window.__pwned=1">', '9999501,400,400,4,-1,0,0,0,constructor', 'x,1,2',
+             // (Phase 195) a crow as a bare stand-in (the old way: refused), a crow with a look out of range, a foe with a look
+             '9999502,400,400,0,-1,4,0,2,crow_stand', '9999503,400,400,0,-1,4,0,2,crow_stand,99999', '9999504,400,400,4,-1,0,0,0,hound,5'], rm: '', d: '-1:1,5:7' });
         D('sync.msg', { t: '<img src=x onerror="window.__pwned=1">Hello', c: 'evil' });
         D('sync.flags', { f: JSON.parse('{"__proto__": {"polluted": 1}, "x": true}') });
         D('sync.flags', { f: { ok_flag: true, obj: { a: 1 }, '<b>': true } });
@@ -441,9 +665,11 @@ const TRACE = () => {
         D('sync.in', { k: [0, 0], i: [] });   // a guest-only type from the host: NET drops it
       }, gq);
       await guest.page.waitForTimeout(800);
-      const gh = await guest.page.evaluate((gq) => ({ n0: gq.n0, n1: G.ents.length, imgs: document.querySelectorAll('#msgs img').length, pwned: window.__pwned, proto: ({}).polluted, okFlag: G.flags.ok_flag, objFlag: 'obj' in G.flags, badKey: '<b>' in G.flags, rej: SYNC19.stats().rejected, map: G.mapId, msgs: document.getElementById('msgs').textContent, x: 'x' in G.flags }), gq);
+      const gh = await guest.page.evaluate((gq) => ({ n0: gq.n0, n1: G.ents.length, hostile: G.ents.filter((e) => (e._sid19 >= 9999500 && e._sid19 <= 9999504) || /[<>]/.test(String(e.sprite || ''))).length, imgs: document.querySelectorAll('#msgs img').length, pwned: window.__pwned, proto: ({}).polluted, okFlag: G.flags.ok_flag, objFlag: 'obj' in G.flags, badKey: '<b>' in G.flags, rej: SYNC19.stats().rejected, map: G.mapId, msgs: document.getElementById('msgs').textContent, x: 'x' in G.flags }), gq);
       console.log('  hostile to guest:', JSON.stringify(gh.rej));
-      ok(gh.n1 === gh.n0 && gh.rej['ent-kind'] >= 1 && gh.rej['snap-ent'] >= 1, 'the guest refuses entities it cannot name from its own catalogue');
+      // (Phase 192: the guest's own world lives now, its crows scattered again after the change of look above, so its count
+      // may settle in this time; what matters is that none of the hostile rows became a thing)
+      ok(gh.hostile === 0 && gh.rej['ent-kind'] >= 1 && gh.rej['snap-ent'] >= 1, 'the guest refuses entities it cannot name from its own catalogue (' + gh.n0 + ' entities before, ' + gh.n1 + ' after, none of the hostile ones)');
       ok(gh.imgs === 0 && gh.pwned === undefined && gh.proto === undefined && /Hello/.test(gh.msgs) && !/</.test(gh.msgs), 'markup from the network is shown as plain text, never HTML; no prototype pollution');
       ok(gh.okFlag === true && !gh.objFlag && !gh.badKey, 'only plain world flags with plain names are taken');
       ok(gh.map === hostMap && gh.rej['map-shape'] >= 1 && gh.rej['map-unknown'] >= 1 && gh.rej['snap-shape'] >= 1, 'bogus map changes and snapshots are refused');
@@ -489,7 +715,18 @@ const TRACE = () => {
       // walk with the touch stick: a thumb down on the left of the view, pushed up
       const box = await pg.page.locator('#view').boundingBox();
       // face away from the host (PARTNER sets the newcomer down just behind them)
-      await pg.page.evaluate(() => { const f = SYNC19.figures()[0]; if (f) Engine.cam.dir = Math.atan2(Engine.cam.y - f.y, Engine.cam.x - f.x); });
+      // (Phase 195: and of the ways away from them, one with 4 tiles clear of walls and of people. A townsperson standing in
+      // the way stopped the phone after 0.66 tiles in 2 of 16 runs: the walkers are where the clock has them by then)
+      await pg.page.evaluate(() => {
+        const f = SYNC19.figures()[0], c = Engine.cam, m = G.map; if (!f) return;
+        const away = Math.atan2(c.y - f.y, c.x - f.x); let best = away, bs = -1;
+        for (let k = 0; k < 16; k++) {
+          const a = away + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 8; if (Math.cos(a - away) < 0.2) continue;
+          let clear = 0; for (let t = 0.3; t <= 4.5; t += 0.2) { const x = c.x + Math.cos(a) * t, y = c.y + Math.sin(a) * t; if (m.isBlocked(x | 0, y | 0) || G.ents.some((e) => e.solid && !e.hidden && !e.dead && Math.hypot(e.x - x, e.y - y) < 0.9)) break; clear = t; }
+          if (clear > bs + 0.01) { bs = clear; best = a; } if (clear >= 4.5) break;
+        }
+        c.dir = best;
+      });
       const start = await pg.page.evaluate(() => [Engine.cam.x, Engine.cam.y]);
       await pg.page.evaluate((b) => {
         const cv = document.getElementById('view'); const ev = (type, x, y) => cv.dispatchEvent(new PointerEvent(type, { pointerType: 'touch', pointerId: 7, clientX: x, clientY: y, bubbles: true, cancelable: true, isPrimary: true }));
@@ -550,3 +787,4 @@ const TRACE = () => {
   } finally { await browser.close(); }
 })();
 const SYNC_B_SNAP_MAX = 16000;
+

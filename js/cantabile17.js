@@ -1571,12 +1571,12 @@ const CANTABILE17 = (function () {
     AU.ctx = ctx;
     const root = ctx.createGain(); root.gain.value = 0; root.connect(A.sfxBus); AU.root = root;
     // the reef: two sines (the key and its octave) with a slow shimmer
-    const dg = ctx.createGain(); dg.gain.value = 0.0; dg.connect(root);
+    const dg = ctx.createGain(); dg.gain.value = 0.0; const dsh = ctx.createGain(); dsh.gain.value = 1; dg.connect(dsh); dsh.connect(root);   // (the shimmer rides on dsh, around 1: on dg's own level it swung ±0.35 about a level of 0.05, and sounded when the harbour counted; the sound audit, 5 Dec 2026)
     const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), o3 = ctx.createOscillator();
     o1.type = 'sine'; o2.type = 'sine'; o3.type = 'triangle';
     o1.frequency.value = B.NOTE_HZ[T.key]; o2.frequency.value = B.NOTE_HZ[T.key] * 2.003; o3.frequency.value = B.NOTE_HZ[T.key] * 0.5;
     const g2 = ctx.createGain(); g2.gain.value = 0.32; const g3 = ctx.createGain(); g3.gain.value = 0.5;
-    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.18; const lg = ctx.createGain(); lg.gain.value = 0.35; lfo.connect(lg); lg.connect(dg.gain);
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.18; const lg = ctx.createGain(); lg.gain.value = 0.35; lfo.connect(lg); lg.connect(dsh.gain);
     o1.connect(dg); o2.connect(g2); g2.connect(dg); o3.connect(g3); g3.connect(dg);
     for (const o of [o1, o2, o3, lfo]) o.start();
     AU.drone = { o: [o1, o2, o3], g: dg };
@@ -1585,9 +1585,9 @@ const CANTABILE17 = (function () {
     let last = 0, seed = 11; for (let i = 0; i < len; i++) { seed = (seed * 16807) % 2147483647; const w = seed / 2147483647 * 2 - 1; last = (last + 0.05 * w) / 1.05; d[i] = last * 3.4; }
     const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; lp.Q.value = 0.4;
-    const sg = ctx.createGain(); sg.gain.value = 0;
-    const sl = ctx.createOscillator(); sl.frequency.value = 0.11; const slg = ctx.createGain(); slg.gain.value = 0.35; sl.connect(slg); slg.connect(sg.gain);
-    src.connect(lp); lp.connect(sg); sg.connect(root); src.start(); sl.start();
+    const sg = ctx.createGain(); sg.gain.value = 0; const ssh = ctx.createGain(); ssh.gain.value = 1;   // (the surf's breathing rides on ssh, as the reef's shimmer does)
+    const sl = ctx.createOscillator(); sl.frequency.value = 0.11; const slg = ctx.createGain(); slg.gain.value = 0.35; sl.connect(slg); slg.connect(ssh.gain);
+    src.connect(lp); lp.connect(sg); sg.connect(ssh); ssh.connect(root); src.start(); sl.start();
     AU.surf = { g: sg, lp }; AU.srcs = [o1, o2, o3, lfo, src, sl];
   }
   // off the harbour's maps (or muted) the bed is faded out and its sources stopped: nothing of it runs, and nothing is
@@ -1610,19 +1610,29 @@ const CANTABILE17 = (function () {
       AU.root.gain.setTargetAtTime(inM ? 1 : 0, t, 0.3);
       AU.drone.g.gain.setTargetAtTime(inM ? (out ? 0.05 : 0.016) * hush : 0, t, 0.5);
       for (const [i, k] of [[0, 1], [1, 2.003], [2, 0.5]]) AU.drone.o[i].frequency.setTargetAtTime(B.NOTE_HZ[T.key] * k, t, 0.9);
-      AU.surf.g.gain.setTargetAtTime(inM ? (out ? 0.06 : 0.02) * hush : 0, t, 0.5);
+      // (Phase 208) the recorded surf (js/ambience208.js) carries the same level once decoded; the synth until then
+      const surf = inM ? (out ? 0.06 : 0.02) * hush : 0;
+      let rec = false; try { rec = typeof AMBIENCE208 !== 'undefined' && AMBIENCE208.drive('sea', surf, out ? 2400 : 700); } catch (e) { rec = false; }
+      AU.surf.g.gain.setTargetAtTime(rec ? 0 : surf, t, 0.5);
       AU.surf.lp.frequency.setTargetAtTime(out ? 620 : 240, t, 0.5);
     } catch (e) { return; }
     if (!inM || G.state === 'title' || T.count > 0) return;
     T.clockA = (T.clockA || 0) + dt;
+    if (!AU.warmed) { try { if (typeof FOLEY209 !== 'undefined' && Audio_.ctx) { FOLEY209.warm(WARM209); AU.warmed = true; } } catch (e) { /* the synth */ } }
+    // (Phase 209) water against the Mole, the jetties and the Cay's edge, from the nearest open water within eight
+    // cells, every few seconds outdoors
+    if (out && T.clockA > (AU.nextLap || 0)) { AU.nextLap = T.clockA + 2.6 + sndR() * 3.4; lap(); }
     if (G.mapId === HARBOUR) {
-      if (T.clockA > AU.nextChime) { AU.nextChime = T.clockA + 2.4 + Math.random() * 5.5; chime(); }
-      if (T.clockA > AU.nextGull) { AU.nextGull = T.clockA + 9 + Math.random() * 14; gull(); }
+      if (T.clockA > AU.nextChime) { AU.nextChime = T.clockA + 2.4 + sndR() * 5.5; chime(); }
+      if (T.clockA > AU.nextGull) { AU.nextGull = T.clockA + 9 + sndR() * 14; gull(); }
     } else if (G.mapId === CAY) {
-      if (T.clockA > AU.nextGrave) { AU.nextGrave = T.clockA + 1.4 + Math.random() * 3.2; graveChime(1); }
-      if (T.clockA > AU.nextGull) { AU.nextGull = T.clockA + 12 + Math.random() * 16; gull(); }
+      if (T.clockA > AU.nextGrave) { AU.nextGrave = T.clockA + 1.4 + sndR() * 3.2; graveChime(1); }
+      if (T.clockA > AU.nextGull) { AU.nextGull = T.clockA + 12 + sndR() * 16; gull(); }
     }
   }
+  // (Phase 199) The chimes and gulls drew from Math.random inside the step, and only when sound was running: a traveller with
+  // sound on got different numbers for the next blow than one with it off. Sounds draw from their own stream (xorshift32).
+  let _snd = 0x51ed270b; function sndR() { _snd ^= _snd << 13; _snd ^= _snd >>> 17; _snd ^= _snd << 5; return (_snd >>> 0) / 4294967296; }
   function ping(freq, gain, dur, pan, type) {
     const ctx = AU.ctx, t = ctx.currentTime;
     const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type || 'sine'; o.frequency.value = freq;
@@ -1633,17 +1643,44 @@ const CANTABILE17 = (function () {
   }
   function chime() {
     if (!audioOk() || !AU.root) return;
-    const base = B.NOTE_HZ[T.key], mul = [4, 5, 6, 8, 10][(Math.random() * 5) | 0], pan = (Math.random() * 2 - 1) * 0.8;
+    const base = B.NOTE_HZ[T.key], mul = [4, 5, 6, 8, 10][(sndR() * 5) | 0], pan = (sndR() * 2 - 1) * 0.8;
     try { ping(base * mul, 0.02, 1.8, pan); ping(base * mul * 2.76, 0.006, 0.9, pan); } catch (e) { return; }
     capLine(TX.reef.capChime, 20);
   }
   function graveChime(n) {
     if (!audioOk() || !AU.root) return;
-    try { for (let i = 0; i < (n || 1); i++) { const f = 1500 + Math.random() * 1400; ping(f, 0.02, 2.0, (Math.random() * 2 - 1) * 0.9); ping(f * 2.4, 0.005, 1.0, 0); } } catch (e) { return; }
+    try { for (let i = 0; i < (n || 1); i++) { const f = 1500 + sndR() * 1400; ping(f, 0.02, 2.0, (sndR() * 2 - 1) * 0.9); ping(f * 2.4, 0.005, 1.0, 0); } } catch (e) { return; }
     capLine(TX.reef.capGrave, 20);
+  }
+  // (Phase 209) the nearest open water to you, within eight cells (null if none)
+  const WARM209 = ['gull', 'lap'];
+  function waterNear() {
+    const m = G.map, ft = m.floorTextures || [], fc = m.floorCells || {}, cx = Engine.cam.x | 0, cy = Engine.cam.y | 0;
+    let best = null, bd = 1e9;
+    for (let y = cy - 8; y <= cy + 8; y++) for (let x = cx - 8; x <= cx + 8; x++) {
+      if (x < 0 || y < 0 || x >= m.w || y >= m.h) continue;
+      const t = fc[y * m.w + x], n = typeof t === 'number' ? ft[t] : t;
+      if (n !== 't_water') continue;
+      const d = (x + 0.5 - Engine.cam.x) ** 2 + (y + 0.5 - Engine.cam.y) ** 2; if (d < bd) { bd = d; best = { x: x + 0.5, y: y + 0.5 }; }
+    }
+    return best;
+  }
+  function lap() {
+    if (!audioOk() || !AU.root || typeof FOLEY209 === 'undefined') return;
+    try { const at = waterNear(); if (at) FOLEY209.play('lap', { at, dest: AU.root }); } catch (e) { /* silent */ }
   }
   function gull() {
     if (!audioOk() || !AU.root) return;
+    // (Phase 209) a recorded gull: from one of the harbour's own gulls on its bollard if one is near, else from the air
+    // somewhere off; the synth's cry until the calls are decoded
+    try {
+      if (typeof FOLEY209 !== 'undefined') {
+        const L = Engine.cam, birds = (G.ents || []).filter((e) => e && e.sprite === 'p17c_gull' && Math.hypot(e.x - L.x, e.y - L.y) < 16);
+        let at = birds.length ? birds[Math.floor(sndR() * birds.length)] : null;
+        if (!at) { const a = sndR() * Math.PI * 2, r = 6 + sndR() * 10; at = { x: L.x + Math.cos(a) * r, y: L.y + Math.sin(a) * r }; }
+        if (FOLEY209.play('gull', { at: { x: at.x, y: at.y }, dest: AU.root })) return;
+      }
+    } catch (e) { /* the synth */ }
     try {
       const ctx = AU.ctx, t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(), bp = ctx.createBiquadFilter();
       o.type = 'sawtooth'; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(1500, t + 0.14); o.frequency.exponentialRampToValueAtTime(820, t + 0.42);

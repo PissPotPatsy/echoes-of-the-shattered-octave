@@ -1,0 +1,35 @@
+// tools/art/foes221/bake.js — Phase 222: the cut paintings (cut.py) into the game, in two passes.
+//   python3 tools/art/foes221/cut.py                       cut/<name>.png
+//   node tools/art/foes221/bake.js still                   each painting as its foe's standing sprite in js/assets.js
+//   PREVIEW_URL=... node tools/art/foes221/bake.js poses   the four poses every foe has (two steps, a wind-up, a blow), made
+//                                                          from the game's own moving figure (js/figs222.js) seen from the front
+// The sprites are what the game shows where the moving figure is not used (the title's flight, a mod, the classic picture of a
+// foe standing far off), so both come from one painting.
+'use strict';
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+const HERE = __dirname, ROOT = path.join(HERE, '..', '..', '..'), FILE = path.join(ROOT, 'js', 'assets.js');
+// painting -> sprite, the figure's key, and the pictures that stand for the four poses: [move, share of it]
+const LIST = {
+  golem: ['golem', 'golem', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['wind', 1], _a2: ['swing', 0.6] }],
+  teller: ['bosun', 'teller', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['fourUp', 1], _a2: ['fourHit', 0.5] }],
+  flambeau: ['p95_flambeau', 'flambeau', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['lift', 1], _a2: ['short', 0.5] }],
+  lamplighter: ['p92_lamplighter', 'lamplighter', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['back', 1], _a2: ['sweep', 0.5] }],
+  sant: ['p95_sant', 'sant', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['raise', 1], _a2: ['bring', 0.55], _kneel: ['death', 1] }],
+  nineteen: ['p94_nineteen', 'nineteen', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['wind', 1], _a2: ['strike', 0.55] }],
+};
+// where each stands across its painting (a raised lamp or a hung censer puts a man off the middle of it)
+const CX = { golem: 53 / 104, teller: 42 / 78, flambeau: 43 / 75, lamplighter: 43 / 75, sant: 38 / 69, nineteen: 42 / 84 };
+const squash = (buf) => { const t = path.join(require('os').tmpdir(), 'bake222.png'); fs.writeFileSync(t, buf); return 'data:image/png;base64,' + execFileSync('python3', ['-c', 'import sys,io;from PIL import Image;m=Image.open(sys.argv[1]).convert("RGBA");a=m.split()[3].point(lambda v:255 if v>100 else 0);q=m.convert("RGB").quantize(255,dither=0);p=q.getpalette()[:765];d=bytearray(q.tobytes());A=a.tobytes();d=bytes(255 if A[i]==0 else v for i,v in enumerate(d));o=Image.frombytes("P",m.size,d);o.putpalette(p+[0]*(768-len(p)));b=io.BytesIO();o.save(b,"PNG",transparency=255);sys.stdout.buffer.write(b.getvalue())', t]).toString('base64'); };
+function edit(fn) {
+  const s = fs.readFileSync(FILE, 'utf8'), A = new Function(s + ';return ASSETS')(); fn(A);
+  if (!/^const ASSETS=\{/.test(s)) throw new Error('assets.js is not as expected');
+  fs.writeFileSync(FILE, 'const ASSETS=' + JSON.stringify(A) + s.slice(s.lastIndexOf('};') + 1)); new Function(fs.readFileSync(FILE, 'utf8'))();
+}
+const png = (f) => { const b = fs.readFileSync(f); return { b, w: b.readUInt32BE(16), h: b.readUInt32BE(20) }; };
+(async () => {
+  if (process.argv[2] === 'still') { edit((A) => { for (const k in LIST) { const [id] = LIST[k], { b } = png(path.join(HERE, 'cut', k + '.png')); A.spr[id] = squash(b); delete A.meta[id]; if (CX[k]) A.meta[id] = { hs: 1, cx: CX[k] }; } }); return; }
+  const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright'), br = await chromium.launch({ headless: true, args: ['--no-sandbox'] }), pg = await br.newPage();
+  await pg.goto((process.env.PREVIEW_URL || 'http://127.0.0.1:3000') + '/index.html?nosw=1'); await pg.waitForFunction(() => typeof MOVES221 !== 'undefined' && MOVES221.FIGS.golem && Engine.sprites.proctor && G.state === 'title', null, { timeout: 180000 });
+  const out = await pg.evaluate((L) => { const R = {}; for (const k in L) { const [id, key, P] = L[k]; for (const p in P) { const [mv, u] = P[p], n = MOVES221.FIGS[key].MOVES[mv].n, s = MOVES221.getFrame(key, mv, Math.round(u * (n - 1)), 0, true); const c = document.createElement('canvas'); const K = s.h / (s.hs * 160), w = Math.round(s.w / K), h = Math.round(s.h / K); c.width = s.w; c.height = s.h; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(s.data.buffer.slice(s.data.byteOffset, s.data.byteOffset + s.data.byteLength)), s.w, s.h), 0, 0); const d = document.createElement('canvas'); d.width = w; d.height = h; const g = d.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, w, h); R[id + p] = { u: d.toDataURL('image/png').split(',')[1], hs: s.hs, cx: s.cx, w, h, dy: s.dy || 0 }; } } return R; }, LIST);
+  await br.close(); edit((A) => { for (const k in out) { const o = out[k]; A.spr[k] = squash(Buffer.from(o.u, 'base64')); A.meta[k] = { hs: +o.hs.toFixed(4), cx: +o.cx.toFixed(4) }; if (o.dy) A.meta[k].dy = +o.dy.toFixed(4); console.log(k, o.w, o.h, A.meta[k], A.spr[k].length); } });
+})();

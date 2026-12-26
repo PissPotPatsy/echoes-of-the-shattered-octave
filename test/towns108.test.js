@@ -17,7 +17,8 @@ let passed = 0, failed = 0;
 async function step(text, fn) { try { await fn(); passed++; console.log('PASS ' + text); } catch (e) { failed++; console.log('FAIL ' + text + ' -- ' + (e && e.message ? String(e.message).split('\n')[0] : e)); } }
 
 // how many houses each town has raised (measured 21 Nov; a change to a town's map changes these on purpose)
-const RAISED = { greenroot: 7, flume_lowrings: 8, clearing: 1, p22_combe: 1, flume_landing: 5, cantabile_cay: 1, cantabile_harbour: 5, whispergrove: 12, p31_bellyard: 3, p61_yard: 1 };
+// (p22_combe 1 -> 4: Phase 151 built the Cobleys', the Haywards' and the Yeos' cottages, 7 Dec; re-measured 8 Dec, Phase 170)
+const RAISED = { greenroot: 7, flume_lowrings: 8, clearing: 1, p22_combe: 4, flume_landing: 5, cantabile_cay: 1, cantabile_harbour: 5, whispergrove: 12, p31_bellyard: 3, p61_yard: 1 };
 
 (async () => {
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -51,7 +52,9 @@ const RAISED = { greenroot: 7, flume_lowrings: 8, clearing: 1, p22_combe: 1, flu
           const m = G.maps[id], hs = EAVES78.planOf(m).houses.filter((b) => b.ground > 0), bad = [];
           for (const b of hs) {
             const g = T.ground * (TOWNS108.shed(b) ? 0.6 : 1);
-            if (Math.abs(b.ground - g) > 1e-9 || Math.abs(b.top - (b.base + 1 + g)) > 1e-6 || b.ridge <= b.top || b.wallTop < b.top - 1e-9) bad.push('shape ' + b.label);
+            // (the house's own wall height: a full block is 1, a lower one is its own `top`, the Yeos' cottage's 0.95, Phase 151)
+            const own = (() => { const c = m.cells[b.y0 * m.w + b.x0]; return c && c.top != null ? c.top - (m.lvls ? m.lvls[b.y0 * m.w + b.x0] || 0 : 0) : 1; })();
+            if (Math.abs(b.ground - g) > 1e-9 || Math.abs(b.top - (b.base + own + g)) > 1e-6 || b.ridge <= b.top || b.wallTop < b.top - 1e-9) bad.push('shape ' + b.label);
             if (Math.abs(b.doorH - Math.min(T.doorH, 1 + g - 0.08)) > 1e-9 || (b.doorH <= 1.1 && !TOWNS108.shed(b))) bad.push('door ' + b.label + ' ' + b.doorH);
             // a window is either in the map's own wall (below that wall cell's top) or above the band (the upper storey)
             for (const w of b.windows) {

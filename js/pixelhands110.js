@@ -1019,16 +1019,17 @@ const PIXELHANDS110 = (() => {
   const PALM_C = [0, 5, 0];
   function poses(kind, id, look) {
     if (!_paint) return null;
-    const lone = kind === 'c' || kind === 'o' || kind === 'r' || kind === 'p';
+    const lone = kind === 'c' || kind === 'b' || kind === 'o' || kind === 'r' || kind === 'p';
     const r = lone ? null : kind === 'w' ? _paint(id, look, { noHands: true }) : _paintHands(look, id, { noHands: true }); if (!r && !lone) return null;
-    const LN = kind === 'c' ? CL : kind === 'r' ? RS : kind === 'p' ? PN : OA, Wf = lone ? LN.w * 4 : r.canvas.width, Hf = lone ? LN.h * 4 : r.canvas.height; plain(Wf, Hf);
+    const LN = kind === 'c' || kind === 'b' ? CL : kind === 'r' ? RS : kind === 'p' ? PN : OA, Wf = lone ? LN.w * 4 : r.canvas.width, Hf = lone ? LN.h * 4 : r.canvas.height; plain(Wf, Hf);
     const wear = wearOf(look), out = { w: Wf, h: Hf, weapon: kind === 'w' ? r.canvas : null, hands: [] };
     const give = (P, curl, anchor, glass, dev, flexW) => {
       const a = scr(P, anchor); let arm = [0, -1, 0]; if (dev) arm = rot(arm, [0, 0, 1], dev * D2R); if (flexW) arm = rot(arm, [1, 0, 0], flexW * D2R);
       out.hands.push({ curl, glass: !!glass, x: a[0] * GR, y: a[1] * GR, cm: P.s * GR * a[3], Y: toWorld(P, [0, 1, 0]), Z: toWorld(P, [0, 0, 1]), left: !!P.mirror, arm: toWorld(P, arm) });
     };
-    if (kind === 'c') {
-      // a fist round a rung (climbArt above): id 'L' the left hand, 'R' the right
+    if (kind === 'c' || kind === 'b') {
+      // a fist round a rung (climbArt above): id 'L' the left hand, 'R' the right. (Phase 205) 'b': the same fist on the
+      // grip of a shield's back (js/body21.js drawShield), the arm not raised, so the sculpted arm keeps its sleeve
       const left = id === 'L', P = { f: frame([0, 0.97, -0.25], [0, 0.25, 0.97]), s: 34 * 4 / 9.2 / GR, ax: 0, ay: 0, D, mirror: left, roll: left ? -6 : 6 };
       const c = scr(P, GRIP_C); P.ax = CL.gx * 4 / GR - c[0]; P.ay = CL.gy * 4 / GR - c[1];
       give(P, 'grip', GRIP_C, left && !!(look && look.glassArm), 0, 0);

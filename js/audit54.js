@@ -35,7 +35,7 @@ const AUDIT54 = (function () {
   const inExtra = () => { try { if (typeof EXTRAS17 !== 'undefined' && EXTRAS17.inExtra()) return true; } catch (e) { /* none */ } return false; };
   const partOne = () => hasG() && !F().rite_started && !F().greening && !F().escaped;
 
-  const BITS = { kaelen: 1, lyra: 2, tobiah: 4, vane: 8, fight: 16, body: 32, gate: 64, hand: 128, stamp: 256, shift: 512 };   // stamp, shift: Phase 127 (js/callings127.js)
+  const BITS = { kaelen: 1, lyra: 2, tobiah: 4, vane: 8, fight: 16, body: 32, gate: 64, hand: 128, stamp: 256, shift: 512, column: 1024 };   // stamp, shift: Phase 127; column: Phase 141 (js/callings127b.js)
   const PEOPLE = ['kaelen', 'lyra', 'tobiah', 'vane'];
   const WATCH_MAPS = ['oakhaven', 'clearing', 'quarry', 'greenhall'];
   const EARSHOT = 7, WALK_FROM = 6, WALK_TO = 9, STEP = 0.15, CAP = 1.45;
@@ -58,6 +58,7 @@ const AUDIT54 = (function () {
       kaelen: S('A conversation at the Engineer\'s hut, with company. The coil was mentioned. Twice.'),
       lyra: S('The Cantor\'s visitor spoke of Hearthday and of the Hollow. The Cantor answered on her slate, which my Legionnaires cannot read. You could.'),
       tobiah: S('My junior engineer was told something on the pump floor that made him drop a wrench.'),
+      column: S('A stranger walked into Oakhaven behind the Inquisitor\'s fire, at a bearer\'s pace, eyes down. The Church did not notice. I did.'),
       vane: S('The Captain was asked about lift, and cargo, and how many people a ship that size could carry if the cargo were left on the dock.'),
       fight: S('Depot Three, in the middle watch: bronze on bronze, and boots on the terrace. The terraces heard it.'),
       body: S('Depot Three: one of my Legionnaires is lying in the doorway with its bell broken. They do wander, when an engram degrades. They do not usually break their own grilles.'),

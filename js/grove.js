@@ -38,7 +38,7 @@ function wgTick(dt) {
   // Sable stops a proctor dead by reading him his own surrendered name
   if (!f.wg_sable_read && f.wg_ambush_t < 31) {
     const t = amb.find(e => !e.dead && !e.hidden);
-    if (t) { f.wg_sable_read = true; t.name = 'Emory Wain'; killEnemy(t, false); msg('Sable is on her hands and knees in the water with blood coming out of her nose, and the Ledger hangs open above her, and she reads: "Emory Wain. Twenty-six. Of Cooper\'s Rise in the Iron Peaks. Your mother was Hanne. You had a sister called Ivy." The proctor stops, an absolute hitch in a machine, like a man who has walked into a door.', 'voice', 9000); }
+    if (t) { f.wg_sable_read = true; t.name = 'Emory Wain'; t.nameRead = true; killEnemy(t, false); msg('Sable is on her hands and knees in the water with blood coming out of her nose, and the Ledger hangs open above her, and she reads: "Emory Wain. Twenty-six. Of Cooper\'s Rise in the Iron Peaks. Your mother was Hanne. You had a sister called Ivy." The proctor stops, an absolute hitch in a machine, like a man who has walked into a door.', 'voice', 9000); }
   }
   // Halder Wick walks his loop straight through the middle of it
   if (!f.halder_dead && f.wg_ambush_t <= 0) {
@@ -129,7 +129,7 @@ function aegisWake() {
     if (e.kind === 'enemy' && e.type === 'aegis' && !e.dead) { e.hidden = false; e.state = 'chase'; e.alertT = 8; }
   }
   Audio_.sfx.press();
-  msg('The Aegis stands up out of its alcove. Nine feet. DEFEND THE SINGERS, stencilled. Its torso-plates part, and something inside it begins to hum a chord.', 'bad', 8000);
+  msg('The Aegis stands up out of its alcove. Nine feet. DEFEND THE SINGERS, stencilled. Behind the grille where a face would be, one point of lilac light comes round to you.', 'bad', 8000);
   setTimeout(() => msg(f.sable_joined ? 'From the doorway, very quietly, Sable says: "The board. Look at the board."' : f.hymn_read ? 'HYMN 9. You read it on the board by the risers on your way in, and you have not forgotten it.' : 'Behind it, on the board by the risers, someone chalked HYMN 9 three years ago and nobody ever rubbed it out.', 'voice', 7000), 3200);
   if (!f.aegis_journal) { f.aegis_journal = true; journal('main', 'The Aegis Sentinel of the Cloister stood up out of its alcove: DEFEND THE SINGERS. It is iron and bell-bronze; blades do little. The hymn board behind the risers still reads HYMN 9.'); }
 }
@@ -142,14 +142,15 @@ function chordBlast(e) {
 }
 function aegisCalm(how) {
   const f = G.flags; f.aegis_calmed = true; f.aegis_done = true; f.aegis_how = how;
-  for (const e of G.ents) {
-    if (e.kind === 'enemy' && e.type === 'aegis') { e.hidden = true; e.state = 'passive'; e.solid = false; }
-    if (e.id === 'aegis_wg') e.hidden = false;
-  }
+  // (Phase 222) it goes down on one knee where it stands (Book One, l.4800); a few breaths later it is by the risers, kneeling
+  const there = () => { for (const e of G.ents) if (e.id === 'aegis_wg') e.hidden = false; };
+  let knelt = false;
+  for (const e of G.ents) if (e.kind === 'enemy' && e.type === 'aegis') { if (!knelt && !e.dead && !e.hidden && typeof MACHINES222 !== 'undefined' && MACHINES222) { knelt = true; MACHINES222.kneel(e, there); } else { e.hidden = true; e.state = 'passive'; e.solid = false; } }
+  if (!knelt) there();
   [587, 659, 698, 784, 698, 659, 587].forEach((hz, i) => setTimeout(() => Audio_.sfx.song(hz, 0.5), i * 420));
   questXp(100);
   const how_t = how === 'sable' ? 'You point at the board. Sable, who stood in that doorway counting children while they sang it, has to sing Hymn 9, and she does, in a thin dry voice that has not sung in three years.' : 'You sing Hymn 9 off the board, badly, all four lines, in a voice that carries.';
-  msg(how_t + ' The Aegis stops. It kneels. Out of its open chest comes the alto line.', 'good', 10000);
+  msg(how_t + ' The Aegis stops. The plates of its chest close, one at a time. It kneels, and out of the shut chest, very quietly, comes the alto line.', 'good', 10000);
   journal('main', (how === 'sable' ? 'Sable sang Hymn 9 off the board' : 'I sang Hymn 9 off the board') + ', and the Aegis Sentinel knelt by the empty risers and chimed the alto line. Now: the Malting, the Office\'s harvest-house on the Cloister road, north-east of the Cloister. Take a press.');
   if (how === 'you') addNoise(3);
 }
@@ -186,9 +187,9 @@ function wgUse1(e) {
     const ch = [];
     if (f.sable_joined) ch.push({ t: 'Point at the board. Make Sable sing it.', f: () => aegisCalm('sable') });
     if (p.voice >= 10) ch.push({ t: 'Sing Hymn 9 yourself, off the board. (10 voice; it will carry)', f: () => { p.voice -= 10; aegisCalm('you'); } });
-    else ch.push({ t: 'Try to sing it.', f: () => msg('You open your mouth and nothing comes but breath. Your voice is spent. The bronze chord comes instead.', 'bad', 5000) });
+    else ch.push({ t: 'Try to sing it.', f: () => { for (const q of G.ents) if (q.type === 'aegis' && q.kind === 'enemy' && !q.dead) q.m222c = 0; msg('You open your mouth and nothing comes but breath. Your voice is spent. The bronze chord comes instead.', 'bad', 5000); } });
     ch.push({ t: 'Not now.', f: null });
-    showEvent('HYMN 9', 'The Aegis is between you and the risers with its chest-plates open and a chord building in it. The board is still chalked HYMN 9: four lines, a children\'s tune, the one they were singing when the Anchor went quiet. Something like that does not forget the last thing it was told to guard. It might remember what it was guarding them <i>for</i>.', ch);
+    showEvent('HYMN 9', 'The Aegis is between you and the risers, and there is a chord somewhere in it. The board is still chalked HYMN 9: four lines, a children\'s tune, the one they were singing when the Anchor went quiet. Something like that does not forget the last thing it was told to guard. It might remember what it was guarding them <i>for</i>.', ch);
     return true;
   }
   if (e.use === 'cloaks') {
@@ -292,10 +293,10 @@ function bookOneEnd1() {
   G.state = 'ending'; G.runs = (G.runs || 0) + 1; G.flags.book_one_done = true; hide('#event'); hide('#death'); closeModal();
   const f = G.flags, p = G.player, names = G.ledger.length, fr = sableFragments(G);
   const L = [];
-  L.push(`Eleven hundred pounds overloaded: a press, an archivist${f.aegis_follow ? ', and a nine-foot automaton coming up the mast-ladder with a red cloak held to its chest' : ''}. An Office cutter comes out of the mist hunting by sound, a listening horn on its bow, and the four hundred and thirty-two murmuring in the Kestrel\'s own hold are all it needs. Vane flies the canopy at forty feet${f.aegis_follow ? ', lets the proctors board, and the Aegis answers them the only way its stencil allows' : ', takes a grapnel, and will not cut the line'}. Then he puts the willow-crown through the cutter's bow.`);
+  L.push(`Eleven hundred pounds overloaded: a press, an archivist${f.aegis_follow ? ', and a nine-foot automaton coming up the mast-ladder with a red cloak folded in its left fist' : ''}. An Office cutter comes out of the mist hunting by sound, a listening horn on its bow, and the four hundred and thirty-two murmuring in the Kestrel\'s own hold are all it needs. Vane flies the canopy at forty feet${f.aegis_follow ? ', lets the proctors board, and the Aegis answers them the only way its stencil allows' : ', takes a grapnel, and will not cut the line'}. Then he puts the willow-crown through the cutter's bow.`);
   L.push('Mid-chase a boy of seventeen, made of lightning, crosses the foredeck with an undelivered writ clamped in his fist, asks the way east, and is gone, leaving two scorched footprints and two words: <i>if you stop.</i> A holed lift-tank puts you down in the deep woods by the Mausoleum of Chords.');
   if (f.aegis_calmed && f.aegis_follow) L.push('Sable tells the Aegis what she knows and cannot read, and promises to find his name in the Organum, and it gives her the red cloak.');
-  else if (f.aegis_calmed) L.push('In the Cloister of the Lost Choir an automaton kneels by eleven empty pegs, chiming the alto line of Hymn 9 to nobody. You left it with its risers. Sable does not ask you why.');
+  else if (f.aegis_calmed) L.push('In the Cloister of the Lost Choir an automaton kneels by the eleventh peg, where the red cloak hangs, chiming the alto line of Hymn 9 to nobody. You left it with its risers. Sable does not ask you why.');
   else if (f.aegis_destroyed) L.push(`WG-41,005 is in your ledger: the boy inside the Aegis, who said his number three times as the bronze went still. ${G.has('redcloak') ? 'The red cloak is folded in your pack. You have not decided whose it is.' : 'The red cloak is still on its peg.'}`);
   else L.push('The Aegis still stands in its alcove in the Cloister, guarding eleven empty places. Nobody sang to it.');
   if (f.cloak_names) L.push(`Nine children of the Cloister choir are in your ledger by the name-tapes in their collars: ${CLOISTER_NAMES.slice(0, 2).join(', ')}, and seven more. The tenth collar had only the holes where its tape had been, and the red cloak had none.`);
@@ -347,7 +348,7 @@ const WEAVER_VOICES = [
 ];
 function enemyExtra(e, dt, dist, canSee) {
   const d = e.def;
-  if (d.horn || d.grapnel || d.dirge) codaExtra(e, dt, dist, canSee);
+  if (d.horn || d.dirge) codaExtra(e, dt, dist, canSee);
   if (d.wilds) wildsExtra(e, dt, dist, canSee);
   if (d.mimic) { e.mimicT = (e.mimicT == null ? 2 : e.mimicT) - dt; if (e.mimicT <= 0 && dist < 10) { e.mimicT = rnd(7, 11); const V = d.coda ? codaVoices(e) : WEAVER_VOICES; msg((d.coda ? d.name + ' sings. ' : 'The Weaver speaks. ') + V[rndi(0, V.length - 1)](G.player), 'voice', 6000); Audio_.sfx.voice(); } }
   if (d.summon && canSee) {

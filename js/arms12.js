@@ -206,6 +206,7 @@ const ARMS12 = (() => {
   // how far a shove really goes: straight away from the player in 0.1 steps, stopping at the first wall, solid thing or drop
   function planKnock(e, want) {
     const c = Engine.cam; let ux = e.x - c.x, uy = e.y - c.y; const len = Math.hypot(ux, uy) || 1; ux /= len; uy /= len;
+    if (e.def && e.def.church === 'flambeau') return { dist: 0, ux, uy };   // (Phase 223) a Flambeau of the Chain gives no ground
     const g0 = (G.map.lvls || G.map.smooth) ? G.map.groundAt(e.x, e.y) : 0;
     let ok = 0;
     for (let s = 0.1; s <= want + 1e-6; s += 0.1) {
@@ -233,7 +234,7 @@ const ARMS12 = (() => {
     }
     p.fat = Math.max(0, p.fat - BAL.bash.cost); st.bashCool = BAL.bash.cool; st.bashes++;
     exposeDisguise('A patrol witnesses your attack.'); addNoise(BAL.bash.noise);
-    try { Audio_.sfx.hit(); } catch (er) { /* audio not started */ }
+    try { Audio_.sfx.hit(e, { blunt: true }); } catch (er) { /* audio not started */ }   // (Phase 207) the shield's face: a blunt blow
     const d = e.def, cls = classify(e), nm = theName(d.name, false);
     if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
     if (cls === 'boss') {

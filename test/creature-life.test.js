@@ -28,6 +28,11 @@ const SHOTS = process.env.SHOTS || '';
     const out = await page.evaluate(async (wantShots) => {
       const check = (ok, text) => { if (!ok) throw new Error(text); };
       const r = {}, shots = {};
+      // (Phase 205) this suite is the sprites' own life (stretch, skew, lift). A Legionnaire with its full painted moves
+      // (js/moves203.js, test/moves203) keeps its sprite square and moves in its frames, so here the painted moves are off
+      // (red on main since Phase 203, when they came on)
+      // (Phase 214) the Catalogue Proctor too (js/moves214.js), the figure this suite measures most
+      if (typeof MOVES203 !== 'undefined') MOVES203.setOn(false);
       for (const id in G.maps) for (const e of G.maps[id].entities) if (e.kind === 'enemy') e.hidden = true;
       loadMap('clearing', { x: 12.5, y: 11.5, dir: -Math.PI / 2 }); G.state = 'play'; G.fadeT = 0;
       Engine.setWeather({}); PARTICLES.list.length = 0;
@@ -171,11 +176,16 @@ const SHOTS = process.env.SHOTS || '';
         for (const e of list) G.ents.splice(G.ents.indexOf(e), 1);
         GFX.creatureLife = true; cam.x = 12.5; cam.y = 11.5; return tr.join('|');
       };
+      // (Phase 205) the raw trace is the foe step from before every later module's wrapper: the new fight (now the default)
+      // and the seize are later wrappers, so they are off for this comparison, and put back after it
+      const s200 = typeof STRIKE200 === 'object' ? STRIKE200.S.on : null, s205 = typeof SEIZE205 === 'object' ? SEIZE205.S.on : null;
+      if (s200 != null) STRIKE200.setOn(false); if (s205 != null) SEIZE205.setOn(false); if (typeof PRESS219 === 'object') PRESS219.setOn(false);   // (and the Proctor's press at the neck, Phase 219)
       trace(false, true); // warm-up: the first run of a map warms pathing's own caches, whatever this module does
       const tRaw = trace(false, true), tOn = trace(true, false), tOff = trace(false, false);
       const fd = (a, b) => { const x = a.split('|'), y = b.split('|'); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return i + ': ' + x[i] + ' / ' + y[i]; return -1; };
       check(tRaw === tOn && tRaw === tOff, fd(tRaw, tOn) + ' ## ' + fd(tRaw, tOff) + ' enemy positions/state/cooldowns/hp identical with and without the module');
       r.aiTraceLen = tRaw.length;
+      if (s200 != null) STRIKE200.setOn(s200); if (s205 != null) SEIZE205.setOn(s205); if (typeof PRESS219 === 'object') PRESS219.setOn(true);
       Math.random = (() => { let s = 99; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 
       // ---- 6. frame cost: median over many frames of a 12-enemy scene, isolated

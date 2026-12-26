@@ -246,7 +246,7 @@ async function boot(browser, opts) {
       const out = {};
       __stage('clearing', 22.5, 26.5, 0);
       HUNTERS13.set.wave = true; GFX.hushWave = true;
-      const e = __mk('hushwarden', 23.5, 26.5, 'chase');
+      const e = __mk('hushwarden', 23.5, 26.5, 'chase'); e.stun = 99;   // (Phase 221: left to himself he brings his own bell down, js/office221.js, and that is a wave too)
       // the mechanic (wilds.js): half the hits mute for 5 s. Pin the roll.
       Math.random = () => 0.1; wildsHitFx(e, ENEMIES.hushwarden);
       out.muted = G.mutedT; out.waves = HUNTERS13.waves.length; out.pos = HUNTERS13.waves[0] ? [HUNTERS13.waves[0].x, HUNTERS13.waves[0].y] : null;

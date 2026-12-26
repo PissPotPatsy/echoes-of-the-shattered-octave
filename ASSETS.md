@@ -52,6 +52,8 @@ Ten MP3 cues streamed by `Audio_.music` (js/audio.js). The README calls the scor
 | `town.mp3` | Oakhaven streets | 1928 KB | not recorded (README: original score) | unverified | unverified |
 | `wild.mp3` | wilderness and the Reach | 2766 KB | not recorded (README: original score) | unverified | unverified |
 | `opening.mp3` | the opening cinematic (Phase 24) | 1423 KB | composed in `tools/music/pieces/opening.py`, rendered with FluidSynth + FluidR3 GM (see CREDITS.md) | original; soundfont MIT | verified |
+| `canopy.mp3` | the Grove under the Weeping Canopy (Phase 146) | 2677 KB | composed in `tools/music/pieces/canopy.py`, rendered by `tools/music/render_cues146.py` (FluidSynth + FluidR3 GM, see CREDITS.md) | original; soundfont MIT | verified |
+| `undercanopy.mp3` | at the Canopy's foot (Phase 146) | 2183 KB | composed in `tools/music/pieces/undercanopy.py`, rendered by `tools/music/render_cues146.py` | original; soundfont MIT | verified |
 
 If a General MIDI soundfont was used to render these, its licence also applies to the audio. Check this before any release.
 
@@ -88,7 +90,7 @@ The soundfont is FluidR3 GM (Frank Wen), MIT licence per its Debian packaging (`
 
 ## Generated sounds (js/audio.js)
 
-No sample files. All run-time WebAudio: `Audio_.sfx.*` (footsteps by surface, hit, swing, bow, shot, hound, bell, golem, hurt, door, pickup, ui, song, fifth, murmur, press, quiet, crack, voice, thunder, rain, bird, rat), the drone and wind beds, the hush-lamp whistle and the `Audio_.hum` Root-note hum.
+Run-time WebAudio: `Audio_.sfx.*` (footsteps by surface, hit, swing, bow, shot, hound, bell, golem, hurt, door, pickup, ui, song, fifth, murmur, press, quiet, crack, voice, thunder, rain, bird, rat; since Phase 207 fourteen of them, the physical ones, play recordings from sfx/ instead, and the synth stands in only until those are decoded: see "Recorded sounds" below), the drone and wind beds, the hush-lamp whistle and the `Audio_.hum` Root-note hum.
 
 | Item | Module | Status |
 |---|---|---|
@@ -127,6 +129,7 @@ Generated paintings shown in place of the procedural stand-ins when present (js/
 | Files | Source | Licence | Status |
 |---|---|---|---|
 | area/hedge, street, hall, hearth, mill | Canva AI image generation (text-to-image), owner's Canva account, Oct 2026; resized to 1280x720 | Per Canva's terms for AI-generated content on the owner's account | generated |
+| area/belfry, chapel, crypt, grove, root, woods; death/ (9: bolt, drown, fall, found, greening, heartglass, quiet, unwrite, wearer); ending/ (3: b1_herald, p2_answered, p2_silent); sketch/ (4: gate, greening, hedge, tam) | generated locally with DreamShaper 8 LCM by `tools/art/paint.py` (as the in-game Full credits panel states) | CreativeML OpenRAIL-M (the model's licence) | generated |
 
 ## Painted pieces (img/painted20/)
 
@@ -149,6 +152,158 @@ Phase 25 (js/pixel3d.js, Options → Pixel-3D models): one atlas per extruded mo
 | orla, cutter | the enthroned Orla and the wrecked Cutter, not people shapes | the same | game source | done |
 | (no file) proctor, kaelen, lyra, townsman, townswoman, hetty, rooke, sable, hob, nell, flambeau, vane, pim, vosk, harrow, tobiah, aldric, bettany, tam, quist, halder, sexton, herald, mags, mourner, wren, burlsick | rigged at run time from their paintings by js/people25.js, like the bestiary | the paintings, cut and turned in code | game source | done |
 | the props (crates, chest, table, bed, loom, press, tomb, grave, hearth, chair, bore, gear, lever, coil, cloaks, cocoon, lifttank, kestrel, bones, loot, lamp, pump, bigbell, cores, basin, sign, hymnboard, grate, web, ladder, shelf, p_barrel, p_crate) | the scenery props | the same | game source | done |
+
+## Bestiary views (img/bestiary20a/)
+
+Phase 20 (js/bestiary20a.js): one atlas per species, every view of every pose, baked by `tools/art/bestiary/bake20a.js` from the recipes in `tools/art/bestiary/recipes20a.js`, which cut each view from the species' own embedded painting (js/assets.js) and turn and re-light it. Deterministic.
+
+| Files | Source | Licence | Status |
+|---|---|---|---|
+| aegis, briarsprite, broodmother, captain, deacon, dirge, drowned, fretcrawler, golem, horn, hound, hushwarden (12 PNG) | baked by the game's own tool from the embedded paintings | game source (the paintings' own origin is that of js/assets.js: unverified) | own render |
+
+## The Weeping Canopy (img/canopy146/)
+
+Phase 146a/b (js/canopy146.js): the canopy over the Grove and under it, baked into the sky by `tools/dev/canopy146/bake.js` (the game's own renderer, captured) and packed by `tools/dev/canopy146/pack.py`.
+
+| Files | Source | Licence | Status |
+|---|---|---|---|
+| court-col, court-glow, court-aux, under-col, under-glow, under-aux (6 PNG) | rendered by the game itself | game source | own render |
+
+## Recorded sounds (sfx/)
+
+Phase 207 (js/sound207.js): the recorded sound effects for physical things, played instead of the synth with no switch, in the offline cache's core set (on the device from the install). Built by `tools/sound207/build.py`: each source recording cut into single takes, trimmed, faded, levelled, mono MP3 at 32 kHz and 56 kbps. `tools/sound207/sources.json` names the source of every take. Every pack is CC0, so no credit is owed; they are listed here, and thanked in CREDITS.md, all the same.
+
+The weather's own sound (js/spatial-audio.js) skips a single call for rain or thunder while its rain bed plays. Since Phase 208 that bed is the recorded rain in `sfx/amb/`, and a flash plays this folder's recorded thunder, duller with distance (see "Background sounds" below).
+
+The owner's own files of 21 Dec (from the Sonniss GDC bundle, VADI and HorrorSound.org) are not here: the Sonniss licence bars supplying the sound files themselves without its written permission, and this repository is public; the others' licences are unchecked.
+
+| Pack | Author | Licence | Page | Used for | Takes |
+|---|---|---|---|---|---|
+| *Medieval sound effects - Weapon impacts* (`medieval-sound-effects-weapon-impacts`) | Ben Jaszczak & Brian Nelson | CC0 | https://opengameart.org/content/medieval-sound-effects-weapon-impacts | hit | 20 |
+| *37 hits/punches* (`37-hitspunches`) | Independent.nu | CC0 | https://opengameart.org/content/37-hitspunches | hit, hurt | 18 |
+| *50 RPG sound effects* (`50-rpg-sound-effects`) | Kenney | CC0 | https://opengameart.org/content/50-rpg-sound-effects | creak, pickup | 11 |
+| *Swish - bamboo stick weapon swhoshes* (`swish-bamboo-stick-weapon-swhoshes`) | qubodup | CC0 | https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes | swing | 11 |
+| *Swishes Sound Pack* (`swishes-sound-pack`) | artisticdude | CC0 | https://opengameart.org/content/swishes-sound-pack | swing | 9 |
+| *Door Open, Door Close Set* (`door-open-door-close-set`) | qubodup | CC0 | https://opengameart.org/content/door-open-door-close-set | door | 8 |
+| *Fantozzi's Footsteps (Grass/Sand & Stone)* (`fantozzis-footsteps-grasssand-stone`) | Fantozzi | CC0 | https://opengameart.org/content/fantozzis-footsteps-grasssand-stone | step | 8 |
+| *8 wet squish, slurp impacts* (`8-wet-squish-slurp-impacts`) | Independent.nu | CC0 | https://opengameart.org/content/8-wet-squish-slurp-impacts | hit | 7 |
+| *75 CC0 breaking / falling / hit sfx* (`75-cc0-breaking-falling-hit-sfx`) | rubberduck | CC0 | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx | shatter | 6 |
+| *40 CC0 water / splash / slime SFX* (`40-cc0-water-splash-slime-sfx`) | rubberduck | CC0 | https://opengameart.org/content/40-cc0-water-splash-slime-sfx | step | 5 |
+| *Different steps on wood, stone, leaves, gravel and mud* (`different-steps-on-wood-stone-leaves-gravel-and-mud`) | TinyWorlds | CC0 | https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud | step | 5 |
+| *Punch* (`punch`) | qubodup | CC0 | https://opengameart.org/content/punch | hit | 5 |
+| *Ambient Bird Sounds* (`ambient-bird-sounds`) | isaiah658 | CC0 | https://opengameart.org/content/ambient-bird-sounds | bird | 4 |
+| *Bird chirping sounds* (`bird-chirping-sounds`) | syncopika | CC0 | https://opengameart.org/content/bird-chirping-sounds | bird | 4 |
+| *Medieval sound effects - Weapon Textures* (`medieval-sound-effects-weapon-textures`) | Ben Jaszczak & Brian Nelson | CC0 | https://opengameart.org/content/medieval-sound-effects-weapon-textures | bow | 4 |
+| *51 UI sound effects (buttons, switches and clicks)* (`51-ui-sound-effects-buttons-switches-and-clicks`) | Kenney | CC0 | https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks | ui | 3 |
+| *Impact* (`impact`) | qubodup | CC0 | https://opengameart.org/content/impact | hit | 3 |
+| *Squeaky Rat* (`squeaky-rat`) | qubodup | CC0 | https://opengameart.org/content/squeaky-rat | rat | 3 |
+| *Rain (loopable)* (`rain-loopable`) | Ylmir | CC0 | https://opengameart.org/content/rain-loopable | rain | 2 |
+| *Rain + Long Thunder* (`rain-long-thunder`) | WuxiaScrub | CC0 | https://opengameart.org/content/rain-long-thunder | thunder | 1 |
+
+## Background sounds (sfx/amb/)
+
+Phase 208 (js/ambience208.js): the sounds that run under a place, recorded, with no switch, in the offline cache's core set. Built by `tools/sound208/build.py`:
+- **Beds** (wind, rain, a river, the surf, a fire, crickets, a wood, a cave's drip, the air under stone): the steadiest stretches of each source recording, two takes of 5 to 10 s each (from two recordings where one recording repeats itself), high-passed, levelled, soft at both ends. The dungeon air has its steady designed tones notched out: a drone is a lore sound. The game chains a bed's takes end to end with a 0.6 s crossfade, so no seam is a loop point.
+- **Bird calls:** single calls of 0.12 to 0.9 s with one clear pitch (no second peak within 6 dB), no two alike. Each call's pitch is stored, so in the Reach the game can retune it onto the realm's note ("Birdsong here is in tune", Vol II).
+- Mono MP3, 32 kHz, 48 kbps: 42 files, about 1.0 MB.
+
+Each file's source is in `tools/sound208/sources.json`, and each bed's level is in the Phase 208 record (measured with `tools/sound208/levels.js`). Every pack below is CC0 on its OpenGameArt page, so no credit is owed; they are thanked in CREDITS.md all the same. The owner's GDC, VADI and HorrorSound files are not used, as with Phase 207.
+
+| Pack | Author | Licence | Page | Used for | Files |
+|---|---|---|---|---|---|
+| *Forest bird sounds* (`forest-bird-sounds`) | pauliuw | CC0 | https://opengameart.org/content/forest-bird-sounds | bird calls, woods | 18 |
+| *Ambient Bird Sounds* (`ambient-bird-sounds`) | isaiah658 | CC0 | https://opengameart.org/content/ambient-bird-sounds | bird calls | 7 |
+| *CC0 Nature, Rain & Water Ambiences (11 Long Field Recordings · 52 min)* (`cc0-nature-rain-water-ambiences-11-long-field-recordings-%C2%B7-52-min`) | yorgen | CC0 | https://opengameart.org/content/cc0-nature-rain-water-ambiences-11-long-field-recordings-%C2%B7-52-min | fire, river, sea | 6 |
+| *Crickets Ambient Noise - loopable* (`crickets-ambient-noise-loopable`) | Wolfgang_ | CC0 | https://opengameart.org/content/crickets-ambient-noise-loopable | crickets | 2 |
+| *Dripping water loop* (`dripping-water-loop`) | Independent.nu | CC0 | https://opengameart.org/content/dripping-water-loop | drip | 2 |
+| *Loopable Dungeon Ambience* (`loopable-dungeon-ambience`) | JaggedStone | CC0 | https://opengameart.org/content/loopable-dungeon-ambience | deep | 2 |
+| *Rain (loopable)* (`rain-loopable`) | Ylmir | CC0 | https://opengameart.org/content/rain-loopable | rain | 2 |
+| *wind1* (`wind1`) | Luke.RUSTLTD | CC0 | https://opengameart.org/content/wind1 | wind | 2 |
+| *Bird chirping sounds* (`bird-chirping-sounds`) | syncopika | CC0 | https://opengameart.org/content/bird-chirping-sounds | bird calls | 1 |
+
+## Thunder (sfx/storm/)
+
+Phase 210 (js/thunder210.js) plays thunder by how far off the bolt fell, with no switch. The takes are in the offline cache's core set, built by `tools/sound210/build.py` with Phase 207's cutter (high-passed at 35 Hz, faded, levelled to -18 dBFS RMS; mono MP3, 32 kHz, 56 kbps). There are 7 takes, about 345 KB:
+- **near** (within 0.9 km): the close clap and its roll, 13 s;
+- **mid** (0.9 to 2.2 km): two rolls without the crack (the second the clap's tail, low-passed at 1.8 kHz);
+- **far** (beyond 2.2 km): four low rumbles, low-passed at 700 Hz to take off the rain they were recorded under. None of them is from the siren at the end of that recording.
+
+Each take's source and cut are in `tools/sound210/sources.json`. All three packs are CC0.
+
+| Pack | Author | Licence | Page | Used for | Takes |
+|---|---|---|---|---|---|
+| *Rain + Long Thunder* (`rain-long-thunder`) | WuxiaScrub | CC0 | https://opengameart.org/content/rain-long-thunder | near, mid | 2 |
+| *100 CC0 SFX #2* (`100-cc0-sfx-2`) | rubberduck | CC0 | https://opengameart.org/content/100-cc0-sfx-2 | mid | 1 |
+| *Storm & Siren* (`storm-siren`) | TinyWorlds | CC0 | https://opengameart.org/content/storm-siren | far | 4 |
+
+## Foley (sfx/foley/)
+
+Phases 209 and 211 (js/foley209.js, js/forge211.js) play single recorded takes with no switch. They are in the offline cache's core set and built by `tools/sound209/build.py` with Phase 207's cutter: high-passed, faded and levelled; mono MP3, 32 kHz, 56 kbps; 80 takes, about 606 KB. What they are for:
+- Port Cantabile's gulls (their calls, not their cries of pain), heard from the gulls on the bollards;
+- water against the Mole, the jetties and the Cay's edge;
+- what `js/rigging12.js` brings down or sets moving: a chain parting, an iron chandelier falling, scaffolding timber groaning and falling, the grapnel's line drawn taut (a rope creaking under load, since Phase 211), a landing, a foe shoved off the bank, a splash, a chain creaking and timber ticking;
+- (Phase 211) the forge at Jabez's anvil and your hearth: the hammer on the anvil, the quench, the bellows, the whetstone, the brewing pot bubbling and poured.
+
+Each take's source is in `tools/sound209/sources.json`, and each group's level is in the Phase 209 and Phase 211 records (measured with `tools/sound209/levels.js` and its rule). Every pack is CC0. Joseph Sardin's recordings for BigSoundBank are his own, released under CC0 on their pages.
+
+| Pack | Author | Licence | Page | Used for | Takes |
+|---|---|---|---|---|---|
+| *100 CC0 metal and wood SFX* (`100-cc0-metal-and-wood-sfx`) | rubberduck | CC0 | https://opengameart.org/content/100-cc0-metal-and-wood-sfx | chain_snap, timber_fall, timber_groan, timber_tick | 11 |
+| *75 CC0 breaking / falling / hit sfx* (`75-cc0-breaking-falling-hit-sfx`) | rubberduck | CC0 | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx | chain_snap, iron_crash, timber_fall | 10 |
+| *Solo Seagull Sound Effects* (`solo-seagull-sound-effects`) | Rango Mango | CC0 | https://opengameart.org/content/solo-seagull-sound-effects | gull | 10 |
+| *Anvil #1 and #2; Quenching, cooling* (`bsb-forge`) | Joseph Sardin (BigSoundBank) | CC0 | https://bigsoundbank.com/anvil-1-s3589.html, https://bigsoundbank.com/anvil-2-s3590.html, https://bigsoundbank.com/quenching-cooling-1-s1694.html, -2-s1695, -3-s1696 | anvil, quench | 8 |
+| *12 wet towel hitting/falling/punching floor sounds* (`12-wet-towel-hittingfallingpunching-floor-sounds`) | qubodup | CC0 | https://opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds | thud | 6 |
+| *35 wooden cracks/hits/destructions* (`35-wooden-crackshitsdestructions`) | Independent.nu | CC0 | https://opengameart.org/content/35-wooden-crackshitsdestructions | timber_groan | 6 |
+| *40 CC0 water / splash / slime SFX* (`40-cc0-water-splash-slime-sfx`) | rubberduck | CC0 | https://opengameart.org/content/40-cc0-water-splash-slime-sfx | splash | 6 |
+| *Rope; Rope #1; Rope #2* (`bsb-rope`) | Joseph Sardin (BigSoundBank) | CC0 | https://bigsoundbank.com/rope-s0554.html, https://bigsoundbank.com/rope-1-s3420.html, https://bigsoundbank.com/rope-2-s3421.html | line | 6 |
+| *Chain winch sounds* (`chain-winch-sounds`) | bart | CC0 | https://opengameart.org/content/chain-winch-sounds | chain_creak | 4 |
+| *Fantasy Sound Effects (Tinysized SFX)* (`fantasy-sound-effects-tinysized-sfx`) | Vehicle | CC0 | https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx | pour, whet | 4 |
+| *Water Waves* (`water-waves`) | transitking | CC0 | https://opengameart.org/content/water-waves | lap | 4 |
+| *Swamp Environment Audio* (`swamp-environment-audio`) | LokiF | CC0 | https://opengameart.org/content/swamp-environment-audio | brew | 3 |
+| *100 CC0 SFX #2* (`100-cc0-sfx-2`) | rubberduck | CC0 | https://opengameart.org/content/100-cc0-sfx-2 | bellows | 2 |
+
+## The walk (js/walk206.js)
+
+Phase 206: the gait of the people drawn from a skeleton, a table of eight curves of five Fourier terms each, built by `tools/anim/walk206-build.js` from four recorded walks. No recording ships.
+
+| Files | Source | Licence | Status |
+|---|---|---|---|
+| the `GAIT` table in js/walk206.js | CMU Graphics Lab Motion Capture Database, takes 02_01, 07_01, 16_15, 35_01 ("walk"), mocap.cs.cmu.edu | free to use; the raw data may not be resold; credit "created with funding from NSF EIA-0196217" (in CREDITS.md) | derived data, credited |
+
+Phase 221: moves for the painted figures, as short rows of whole numbers (`js/clips221.js`), sampled by `tools/anim/clips221.js` from two packs of ready-made animations. No model, texture or animation file ships.
+
+| Files | Source | Licence | Status |
+|---|---|---|---|
+| the `CLIPS221` table in js/clips221.js (26 clips) | *Universal Animation Library* and *Universal Animation Library 2*, Standard editions, by Quaternius, https://quaternius.com | CC0 1.0 (the packs' License.txt) | derived data |
+
+Phase 222: five foes painted new. The paintings (`tools/art/foes221/src/`) were made on the owner's Hugging Face (the Z-Image-Turbo Space) and approved by him on 25 Dec 2026; the seeds are in the Phase 221 record. Cut out by `tools/art/foes221/cut.py`, put in by `bake.js`.
+
+| Files | Source | Licence | Status |
+|---|---|---|---|
+| `golem`, `bosun`, `p92_lamplighter`, `p95_flambeau`, `p95_sant` (and `_w1`, `_w2`, `_a1`, `_a2` of each) in js/assets.js; `img/bestiary20a/golem.png` | made with a picture-making tool by the owner's ruling of 25 Dec | outputs' licence unverified, as with the faces of Phase 124d | in use |
+
+Phase 223: the Nineteen painted. Two tries made on the owner's SpriteCook account (Nano Banana 3, 25 Dec 2026, 12 credits each), put together by `tools/art/foes221/nineteen-mix.py`; approved by him at 07:09. The flames on the ground are drawn by the code (`js/church223.js`).
+
+| Files | Source | Licence | Status |
+|---|---|---|---|
+| `p94_nineteen` (and `_w1`, `_w2`, `_a1`, `_a2`), `p95_sant_kneel` in js/assets.js | the Nineteen: SpriteCook; Aurel Sant kneeling: posed from his Phase 222 painting | outputs' licence unverified | in use |
+
+Phase 224: the Aegis without the red cloth in its hand, and `aegis_cloak`, the same painting with that cloth over its left hand. Both are made from the painting the game had by `tools/art/foes221/aegis-cloak.py`; nothing new was brought in.
+
+| Files | Source | Licence | Status |
+|---|---|---|---|
+| `aegis` (and `_w1`, `_w2`, `_a1`, `_a2`), `aegis_cloak` in js/assets.js; `img/bestiary20a/aegis.png` | repainted by our own tool from the game's own painting, kept in `tools/art/foes221/src/aegis*-before.png` | as that painting's (js/assets.js: unverified) | in use |
+
+## App icons (assets/icons/, desktop/build/)
+
+| Files | Source | Licence | Status |
+|---|---|---|---|
+| assets/icons/apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png | drawn by `tools/pwa/icons.js` (Phase 18): the game's own sigil, every pixel computed, written with node's zlib | game source | own render |
+| desktop/build/icon.png, icon.ico | the desktop app's icon (the same sigil) | game source | own render |
+
+## Review captures (artifacts/)
+
+57 PNG captures of the game made for reviews (character creation, likeness casts, NPC height and standing eye checks). The game does not load them. Status: own capture.
 
 ## Images (img/)
 
@@ -195,7 +350,7 @@ All drawn or generated by the game's own code at run time; they ship no files. E
 
 ## Screenshots (screenshots/)
 
-85 README images (JPG, PNG, GIF) captured from the game itself. The game does not load them. Status: own capture.
+884 files (JPG, PNG, GIF) captured from the game itself, for the README and the phase records (counted 8 Dec 2026). The game does not load them. Status: own capture.
 
 ## Maintaining this file
 

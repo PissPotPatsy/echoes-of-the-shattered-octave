@@ -14,6 +14,7 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
     const errors = [];
     page.on('pageerror', e => errors.push('pageerror: ' + e.message));
     page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+    await page.addInitScript(() => { try { if (localStorage.getItem('echoes-strike200-test') == null) localStorage.setItem('echoes-strike200-test', JSON.stringify({ on: false })); } catch (e) { /* none */ } });   // (Phase 205) this suite reads a blow the instant it is thrown, so it keeps the old fight; the new one, now the default, is test/strike200's
     await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3863');
     await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title' && typeof RIGGING === 'object');
     await page.locator('#btn-new').click(); await page.locator('#cname').fill('Rig Tester');
@@ -490,8 +491,9 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
     ok(sv.after[0] === 7 && sv.after[1] === 3 && sv.after[2] === true, 'load: flags and the item come back');
     ok(sv.cloisterBroken && sv.mausoleum[0] === 'p12r_wreck' && sv.mausoleum[1] === 'p12r_wreck' && sv.scaff[0] === 'p12r_scrap' && sv.scaff[1] === 'p12r_scrap' && sv.pile, 'after load the right props are broken (p12r_ch 7, p12r_sc 3: cloister, both mausoleum lamps, both quarry scaffolds), and the picked-up gear is not there again');
     ok(sv.bad.every(s => !/THROW/.test(s)), 'hostile flag values (string, float, negative, huge, object, NaN, Infinity...) never throw');
-    ok(sv.bad.slice(0, 9).every(s => s === 'p12r_chand'), 'every junk flag value is clamped to "nothing broken" (the chandelier hangs)');
-    ok(sv.hostile && sv.hostileSprite === 'p12r_chand', 'a hostile save (markup in a flag, an object, an unknown item) loads; nothing from it reaches the DOM');
+    // (Phase 137: the Malting clerks' hall is 1.7 high, so its chandelier may take the tall picture; either one hangs)
+    ok(sv.bad.slice(0, 9).every(s => /^p12r_chandt?$/.test(s)), 'every junk flag value is clamped to "nothing broken" (the chandelier hangs)');
+    ok(sv.hostile && /^p12r_chandt?$/.test(sv.hostileSprite), 'a hostile save (markup in a flag, an object, an unknown item) loads; nothing from it reaches the DOM');
 
     // ---- 10. input paths
     const inp = await page.evaluate(() => {

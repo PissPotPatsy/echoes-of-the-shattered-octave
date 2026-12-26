@@ -480,9 +480,10 @@ const PARTNER19 = (function () {
     if (S.down || S.atkT > 0 || S.songT > 0) return { ok: false, reason: 'busy' };
     if (w.ammo) { const k = w.ammo; if (!((p[k] || 0) > 0)) { feed(TX.gNoAmmo, 'bad'); return { ok: false, reason: 'ammo' }; } p[k]--; S.earned.spent[k] = (S.earned.spent[k] || 0) + 1; }
     S.atkT = w.speed; setAct(w.ranged ? 6 : (POSE[label] || 1), w.speed);
-    try { if (w.ammo === 'bolts') Audio_.sfx.bow(); else if (w.ammo) Audio_.sfx.shot(); else Audio_.sfx.swing(); } catch (e) { /* sound only */ }
+    try { if (w.ammo === 'bolts') Audio_.sfx.bow(); else if (w.ammo) Audio_.sfx.shot(); else Audio_.sfx.swing(w); } catch (e) { /* sound only */ }
     addNoise(w.noise);
     p.fat = Math.max(0, p.fat - 1);
+    if (typeof OFFICE221 !== 'undefined') OFFICE221.swung(w, true);   // (Phase 221) hauled in by a Cutter-Man, a blade cuts the line
     let best = null, bd = 1e9;
     for (const e of G.ents) {
       if (e.kind !== 'enemy' || e.dead || e.hidden) continue;   // never townsfolk: the law is the host's world
@@ -495,6 +496,7 @@ const PARTNER19 = (function () {
     }
     if (!best) { if (!w.ranged) feed(TX.gAir); return { ok: true, hit: false }; }
     const e = best, d = e.def, rng = S.rng;
+    if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.struck(e, w, S.x, S.y)) return { ok: true, hit: false };   // (Phase 221) turned aside
     const hitChance = 0.55 + p.attrs.Agility / 250 + p.attrs.Luck / 600 + (w.ranged ? 0.15 : 0);
     if (rng() > hitChance) { feed(fmt(TX.gMiss, theName(d.name, false))); return { ok: true, hit: false }; }
     let dmg = Math.floor(w.dmg[0] + rng() * (w.dmg[1] - w.dmg[0] + 1)) + Math.floor(p.attrs.Strength / 25);
@@ -506,10 +508,12 @@ const PARTNER19 = (function () {
     if (w.type === 'bolt') { if (d.quiet) dmg = Math.floor(dmg * 1.4); if (d.cacophony) dmg = Math.floor(dmg * 0.5); }
     if (w.cleave && d.core) dmg = Math.floor(dmg * 1.2);
     if (d.armored && w.blunt) dmg = Math.floor(dmg * 1.5); else if (d.armored && w.type !== 'glass') dmg = Math.max(1, dmg - 3);
+    if (typeof behindMult === 'function') dmg *= behindMult(e, w, S.x, S.y, p);   // (Phase 200) the blow from behind is the partner's too
     if (d.coda && typeof codaShield === 'function') dmg = withRng(() => codaShield(e, dmg));
     e.hp -= dmg; e.flash = true; setTimeout(() => { e.flash = false; }, 90);
+    if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, S.x, S.y, true)) e.hp = Math.min(e.hp, 0);   // (Phase 222) at its knee
     threat(e, 1, dmg);
-    try { Audio_.sfx.hit(); Audio_.sfx.enemy(d, 'hurt'); } catch (x) { /* sound only */ }
+    try { Audio_.sfx.hit(e, w); Audio_.sfx.enemy(d, 'hurt'); } catch (x) { /* sound only */ }   // (Phase 207) what was struck, and with what
     if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; e.p19t = 'guest'; e.p19r = B.AGGRO_RETHINK; }
     if (dmg > 0) feed(fmt(TX.gLand, theName(d.name, false), dmg));
     if (e.hp <= 0) partnerKill(e);
@@ -529,6 +533,11 @@ const PARTNER19 = (function () {
     if (S.down || S.songT > 0 || S.atkT > 0) return { ok: false, reason: 'busy' };
     if (!s || !p.songs.includes(id) || (id !== 'tending' && id !== 'fifth')) return { ok: false, reason: 'song' };
     for (const e of G.ents) if (e.kind === 'enemy' && !e.dead && !e.hidden && e.def.quiet && dist2(e.x, e.y, S.x, S.y) < 16) { feed(TX.gQuiet, 'bad'); return { ok: false, reason: 'quiet' }; }
+    if (typeof OFFICE221 !== 'undefined') {   // (Phase 221) inside a Hushwarden's ring, or struck out by Mallow
+      if (OFFICE221.hushed(S.x, S.y)) { feed(TX.gQuiet, 'bad'); return { ok: false, reason: 'quiet' }; }
+      if (OFFICE221.refuses(id, true)) { feed(OFFICE221.TX.gone, 'bad'); return { ok: false, reason: 'struck' }; }
+    }
+    if (typeof QUIET224 !== 'undefined' && QUIET224 && QUIET224.hushed(S.x, S.y, true)) { feed(TX.gQuiet, 'bad'); return { ok: false, reason: 'quiet' }; }   // (Phase 224) near the Deacon's bell while it is up, or under it
     if (p.voice < s.cost) { feed(TX.gVoice, 'bad'); return { ok: false, reason: 'voice' }; }
     p.voice -= s.cost; addNoise(s.noise); S.songT = 0.7; setAct(7, 0.7);
     if (id === 'tending') { p.hp = Math.min(p.hpMax, p.hp + 14); feed(TX.gTend, 'good'); try { Audio_.sfx.song(174, 1.4); } catch (e) { /* sound only */ } }
@@ -1377,6 +1386,15 @@ const PARTNER19 = (function () {
     // not in the contract: the tests and the report read these
     B, TX, LIST, validateCard, chooseTarget, drawHook, frameOf, downFrame, toneColour, coopFigures, FIG, story,
     stats: S.stats, wireNet: net.wire,
+    // (Phase 219) the partner put down by something that is not a blow (js/press219.js: the eight seconds)
+    fell(src) { if (S.active && S.pp && !S.down) { S.pp.hp = 0; partnerDown(src); } },
+    // (Phase 222) something of a foe's that falls on both travellers at once (a bell, a chord, a grapple's sweep), done to the
+    // one it was not aimed at: fn runs as the foe's own blow on them would. e: whose it is
+    alsoOn(who, e, fn) {
+      if (!S.active || S.paused || !S.pp || S.map !== G.mapId || (who === 'guest' ? S.down : S.hostDown)) return;
+      const was = CTX.cur; CTX.cur = e || null;
+      try { if (who === 'guest') { asPartner(fn); if (S.pp.hp <= 0 && !S.down) partnerDown(e && e.def ? e.def.name : ''); } else fn(); } finally { CTX.cur = was; }
+    },
   };
   Object.defineProperties(api, { S: { get: () => S, enumerable: false }, earned: { get: () => S.earned, enumerable: true } });
   return api;

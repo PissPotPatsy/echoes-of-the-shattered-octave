@@ -107,7 +107,8 @@ const FLAGS = ['p20_ground', 'p20_walls', 'p20_trees', 'p20_pieces'];
       const counts = {}; for (let i = 0; i < oak.floorCells.length; i++) { const nm = oak.floorTextures[oak.floorCells[i]]; counts[nm] = (counts[nm] || 0) + 1; }
       for (const n of PAINTED20.GROUND.t_grass) check(counts[n] > 0, 'Oakhaven uses ' + n);
       check(counts.t_grass >= counts.t_grass_p20b_c && counts.t_grass >= counts.t_grass_p20b_d, 'the plain tile stays commoner than straw and earth');
-      for (const nm in counts) check(/^t_(grass|cobble|water)/.test(nm), 'only grass variants are added (' + nm + ')');
+      // (Phase 177's burying ground lays its own path, salted path and burnt earth: js/graves177.js)
+      for (const nm in counts) check(/^t_(grass|cobble|water)/.test(nm) || /^(t_p20_track|p177_salt|p177_char)$/.test(nm), 'only grass variants are added (' + nm + ')');
       const c0 = P.ground.cells0, t0 = P.ground.textures0;
       for (let i = 0; i < c0.length; i++) if (c0[i]) check(oak.floorTextures[oak.floorCells[i]] === t0[c0[i]], 'a road, water or set cell keeps its texture (' + i + ')');
       for (let i = 0; i < oak.cells.length; i++) if (oak.cells[i]) check(oak.floorCells[i] === c0[i], 'a wall cell\'s floor is untouched (' + i + ')');

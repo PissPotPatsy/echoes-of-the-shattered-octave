@@ -486,7 +486,7 @@ void main() {
   const ptDist = []; let ptOrder = new Uint32Array(256);
   let V = null;                                   // the view of this frame
   let fogDist = 12, rightX = 0, rightY = 1, fwdX = 1, fwdY = 0;
-  let mapNow = null, animT = 0, wxNow = null, chooseMs = 0;
+  let mapNow = null, animT = 0, wxNow = null, chooseMs = 0, timeChooser = true, chooseEst = 0;
   function growBB() { const n = new Float32Array(BB.length * 2); n.set(BB); BB = n; BBS = new Float32Array(BB.length); order = new Uint32Array(BB.length / BB_FLOATS); }
   function growPT(add) { if (add) { const n = new Float32Array(PTadd.length * 2); n.set(PTadd); PTadd = n; } else { const n = new Float32Array(PT.length * 2); n.set(PT); PT = n; ptOrder = new Uint32Array(PT.length / PT_FLOATS); } }
   function growDC() { const n = new Float32Array(DC.length * 2); n.set(DC); DC = n; }
@@ -585,8 +585,10 @@ void main() {
       let r;
       // the game's own sprite chooser (directional views, flinch and flame frames are made there, on demand): the raycaster
       // calls it exactly once per drawn sprite too, so its cost is not this module's; it is timed apart
-      const c0 = now();
-      try { r = chooser ? chooser(e) : { sprite: (e.animSprite && sprites[e.animSprite]) || sprites[e.sprite], flip: !!e.animFlip }; } catch (err) { warnOnce('chooser', err); continue; } finally { chooseMs += now() - c0; }
+      // (8 Dec 2026, the optimisation: the chooser is timed on one frame in eight, not with two clock reads for every
+      // sprite of every frame; a place of two thousand tufts of grass spent more on the clock than on the chooser)
+      const c0 = timeChooser ? now() : 0;
+      try { r = chooser ? chooser(e) : { sprite: (e.animSprite && sprites[e.animSprite]) || sprites[e.sprite], flip: !!e.animFlip }; } catch (err) { warnOnce('chooser', err); continue; } finally { if (timeChooser) chooseMs += now() - c0; }
       const sp = r && r.sprite; if (!sp) continue;
       const alpha = e.animAlpha == null ? 1 : e.animAlpha;
       if (alpha <= 0.02) continue;
@@ -778,7 +780,7 @@ void main() {
   function collectSmoke() {
     if (typeof FIRESMOKE === 'undefined' || !FIRESMOKE.count) return;
     const outdoor = !!V.outdoor, light = V.light == null ? 1 : V.light, amb = V.ambient || 0, fg0 = V.fog || [0, 0, 0], fog = [fg0[0] * 255, fg0[1] * 255, fg0[2] * 255];
-    const fogD = Math.max(4, fogDist), noFlash = !!GFX.noFlash, eye = V.eye;
+    const fogD = Math.max(4, fogDist), noFlash = !!GFX.noFlash, eye = V.eye, wxFx = GFX.weatherFx === true;
     let seed = 0;
     FIRESMOKE.each((p) => {
       seed++;
@@ -801,9 +803,11 @@ void main() {
       else if (p.life >= 2.4) { r0 = 0.05; r1 = 0.31; a0 = 0.41; warm = 1; }
       else { r0 = 0.04; r1 = 0.125; a0 = 0.5; warm = 1; }
       const rw = r0 + (r1 - r0) * Math.sqrt(t);
-      const fadeIn = Math.min(1, t / 0.12), A = a0 * fadeIn * (1 - t);
+      const fadeIn = Math.min(1, t / 0.12), A = a0 * fadeIn * (1 - t) * (p.kind === 0 && !warm && wxFx ? 1.35 : 1);
       if (A < 0.012) return;
-      const br = p.kind === 1 ? 232 : 168, bg = p.kind === 1 ? 236 : 164, bb = p.kind === 1 ? 240 : 168;
+      // (Phase 183, GFX.weatherFx) chimney smoke is wood smoke: darker and a little denser, so it reads against a grey sky as it leans downwind
+      const wood = p.kind === 0 && !warm && wxFx;
+      const br = p.kind === 1 ? 232 : wood ? 104 : 168, bg = p.kind === 1 ? 236 : wood ? 100 : 164, bb = p.kind === 1 ? 240 : wood ? 106 : 168;
       const f = Math.max(0, 1 - d / fogD);
       let cr, cg, cb;
       if (outdoor) { cr = (br * f + fog[0] * (1 - f)) * light; cg = (bg * f + fog[1] * (1 - f)) * light; cb = (bb * f + fog[2] * (1 - f)) * light; }
@@ -832,7 +836,7 @@ void main() {
           const r = 0.12 + 0.34 * k, a = 0.8 * (1 - k * 0.8) * 0.65;
           pushParticle(false, e.x, e.y, z, 0, r, r, 2, 0, 150 / 255, 126 / 255, 96 / 255, a, 0.38 * (1 - 0.5 * k), 2);
         } else if (g.style === 'ceiling') {
-          const top = mapNow && mapNow.ceilZ ? mapNow.ceilZ : (mapNow && mapNow.ceil ? 1 : 2);
+          const top = mapNow && mapNow.ceilH && mapNow.ceil && mapNow.ceilAt ? mapNow.ceilAt(Math.floor(e.x), Math.floor(e.y)) : (mapNow && mapNow.ceilZ ? mapNow.ceilZ : (mapNow && mapNow.ceil ? 1 : 2));   // (Phase 137: the room's own ceiling)
           const lo = g.t < CFG.markT ? groundAt(e.x, e.y) + 0.95 * (1 - (g.t / CFG.markT) * 0.35) : groundAt(e.x, e.y) + (e.scale || 1);
           const sway = reduce ? 0 : Math.sin(g.t * 5) * 0.01;
           pushParticle(false, e.x + sway, e.y, (top + lo) / 2, 0, 0.008, Math.max(0.01, (top - lo) / 2), 1, 0, 205 / 255, 200 / 255, 220 / 255, 0.6, 0, true);
@@ -1091,7 +1095,7 @@ void main() {
   function frame(ents, view) {
     const t0 = now();
     V = view; frameNo++; st.frames++;
-    nBB = 0; nPT = 0; nPTadd = 0; nDC = 0; nDCmul = 0; figures.length = 0; chooseMs = 0;
+    nBB = 0; nPT = 0; nPTadd = 0; nDC = 0; nDCmul = 0; figures.length = 0; chooseMs = 0; timeChooser = (st.frames & 7) === 0;
     st.sprites = st.culled = st.decals = st.figures = 0;
     mapNow = view.map || (typeof G !== 'undefined' ? G.map : null);
     // the engine's animation clock (R3D hands its frame in view.F.time; the parity view passes animT)
@@ -1148,7 +1152,8 @@ void main() {
       for (let k = 0; k < nPT; k++) PTA.set(PT.subarray(ord[k] * PT_FLOATS, ord[k] * PT_FLOATS + PT_FLOATS), k * PT_FLOATS);
     } else { if (!PTA || PTA.length < PT.length) PTA = new Float32Array(PT.length); if (nPT) PTA.set(PT.subarray(0, PT_FLOATS)); }
     lap('sort');
-    st.ms.frame = now() - t0; st.ms.chooser = chooseMs; st.ms.own = st.ms.frame - chooseMs;
+    if (timeChooser) chooseEst = chooseMs; else chooseMs = chooseEst;
+    st.ms.frame = now() - t0; st.ms.chooser = chooseMs; st.ms.own = Math.max(0, st.ms.frame - chooseMs);
   }
 
   // ================================================================ drawing

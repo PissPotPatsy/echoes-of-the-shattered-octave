@@ -26,7 +26,7 @@
 //    7 the hanging square (the keeper, the Lamplighter of the Seventh Chain; slung on four chains, its edges open)
 //    8 the bell-gallery stair (a lamp, under the black wall)     9 the iron door (seen, not entered: the Rite is Book Two's)
 //   10 the seventh chain's goods-cage (the shortcut: knock its pin out at the top and it drops to the docks; then it rides)
-//  THE DANGER: light. Patches of the Bleach below the line eat at you, and the Lamplighter's glass-fire burns you, while you stand in
+//  THE DANGER: light. Patches of the Bleach below the line eat at you, and the Lamplighter's glass-fire burns you (js/church223.js), while you stand in
 //  them; the safe way is the way through shadow. The chain-walks jerk on the chains' beat (a creak first): walk on through
 //  one and it throws you; stand still and you hold on. Fall into the gulf and you die, and your Piece is left at the last
 //  place you stood. What walks there: bleach-hounds (Phase 89 [PROPOSED]), Cacophony hounds, swarms.
@@ -86,7 +86,6 @@ const HEIGHTS92 = (function () {
     bellStair: S('The bell-gallery stair, under the black wall. The gallery is above, on the other side of the line. The bell is not: it hangs in the black tower, on this side.'),   // Book Two: "from the Basilica's black tower, a deep slow bronze note"; "Below them, in the black tower, a bell began to ring"
     streetlamp: S('A shade-lamp: a lantern under a black hood, so it lights the planks and nothing else.'),
     bleachPatch: S('A patch of the Bleach, below the line: the light has got in here, and the planks are white as bone.'),
-    firePatch: S('Glass-fire on the planks: white-gold, smokeless, burning on nothing.'),
     // the Souls lamps: shade-lamps
     lampLabel: S('A shade-lamp on an iron post, unlit: a hood of black tin over the glass. Stand by it to light it.'),
     lampLit: S('A shade-lamp on an iron post, burning under its black hood. Use it to rest.'),
@@ -105,7 +104,6 @@ const HEIGHTS92 = (function () {
     jerked: S('The chain-walk jerks under you and throws you sideways.'),
     held: S('The chain-walk jerks. You hold still, and it does not throw you.'),
     gulf: S('the gulf'),
-    glassfire: S('He swings his fire-stave, and white-gold fire splashes where you stood. It burns without smoke, on nothing.'),
     keeperName: S('The Lamplighter of the Seventh Chain'),
     keeperDesc: S('A Flambeau who stayed below the line when his chapter went up, and has been correcting the Tiers for seven years. He carries glass-fire into the dark, and burns what the dark has kept.'),
     keeperDown: S('The Lamplighter goes down on the hanging square, and his fire-stave rings on the planks. The dark comes back in over them like water.'),
@@ -456,7 +454,7 @@ const HEIGHTS92 = (function () {
   }
 
   // ---------------------------------------------------------------- the defs: foes, gear, people
-  const KEEPER_DEF = { name: TX.keeperName, sprite: 'p92_lamplighter', hp: 170, dmg: [6, 12], speed: 1.2, reach: 1.35, scale: 1.15, xp: 260, desc: TX.keeperDesc };
+  const KEEPER_DEF = { name: TX.keeperName, sprite: 'p92_lamplighter', hp: 170, dmg: [6, 12], speed: 1.2, reach: 1.35, scale: 1.15, xp: 260, church: 'lamplighter', desc: TX.keeperDesc };
   const HOUND_DEF = { name: TX.houndName, sprite: 'p92_bleachhound', hp: 22, dmg: [3, 8], speed: 2.4, reach: 1.0, cacophony: true, noiseLure: true, scale: 0.8, xp: 16, desc: TX.houndDesc };
   const ARMOR_DEFS = {
     a_p92_lamphood: { name: TX.hood, slot: 'head', ar: 2, noise: -0.1, value: 48, desc: TX.hoodDesc },
@@ -679,22 +677,15 @@ const HEIGHTS92 = (function () {
   const fint = (k, max) => { const v = Number(f()[k]); return Number.isFinite(v) ? Math.max(0, Math.min(max, Math.floor(v))) : 0; };
   const say = (t, cls, ms) => { try { msg(t, cls || '', ms || 6000); } catch (e) { /* quiet */ } };
   const once = (bit, t, cls, ms) => { const s = fint('p92_seen', 1023); if (s & (1 << bit)) return false; f().p92_seen = s | (1 << bit); say(t, cls, ms); return true; };
-  const patches = [];   // glass-fire on the planks: { x, y, r, t, ent }
-  let clock = 0, lastSafe = null, burnAcc = 0, jerkPhase = -1, keeperCool = 0;
+  let clock = 0, lastSafe = null, burnAcc = 0, jerkPhase = -1;
   const JERK = 13, CREAK = 1.4;
   const here = () => typeof G !== 'undefined' && G.map && G.mapId === MAP && G.map.id === MAP;
   const cellK = (x, y) => (y | 0) * W + (x | 0);
   function inBleach(x, y) {
     const d = G.map._p92; if (d && d.bleach[cellK(x, y)]) return 1;
-    for (const q of patches) if (Math.hypot(q.x - x, q.y - y) < q.r) return 1.5;
     return 0;
   }
   function onChainWalk(x, y) { const d = G.map._p92; return !!(d && d.kind[cellK(x, y)] === 4); }
-  function addPatch(x, y) {
-    const ent = { kind: 'deco', sprite: 'p92_glassfire', x, y, scale: 1.4, solid: false, radius: 0.05, transient: true, _decor: true, glow: 1, lightCol: [255, 240, 200], label: TX.firePatch };
-    G.ents.push(ent); patches.push({ x, y, r: 1.4, t: 6, ent });
-  }
-  function clearPatches() { for (const q of patches) { const i = G.ents.indexOf(q.ent); if (i >= 0) G.ents.splice(i, 1); } patches.length = 0; }
   // the Unison's note (Book Two ch. 9, 10: "one high pure tone, sustained, endless"; "You stop hearing it after a year"): heard
   // everywhere in the Tiers, clearest when you arrive, and then you stop hearing most of it
   let unisonT = 0;
@@ -726,14 +717,11 @@ const HEIGHTS92 = (function () {
     // the Bleach: it eats while you stand in it
     const b = inBleach(c.x, c.y);
     if (b) {
-      // glass-fire is fire, not the Bleach (Book Two ch. 14: the white parts round it), so the Umbral set's shade is no help against it
-      const fire = b > 1;
-      burnAcc += dt * 4 * b * (!fire && typeof GEAR87 === 'object' && GEAR87.special('shade') ? 0.5 : 1);   // the Umbral set, in full: half
-      if (burnAcc >= 1) { const n = Math.floor(burnAcc); burnAcc -= n; p.hp -= n; G.hurtT = 0.12; if (p.hp <= 0) { die(fire ? TX.firePatch : TX.bleachPatch); return; } }
-      if (!fire) { try { fx('p92-white', 220); } catch (e) { /* no overlay */ } once(0, TX.bleach, 'bad', 5000); }
+      // (the Lamplighter's glass-fire is fire, not the Bleach, and burns by its own rule: js/church223.js)
+      burnAcc += dt * 4 * b * (typeof GEAR87 === 'object' && GEAR87.special('shade') ? 0.5 : 1);   // the Umbral set, in full: half
+      if (burnAcc >= 1) { const n = Math.floor(burnAcc); burnAcc -= n; p.hp -= n; G.hurtT = 0.12; if (p.hp <= 0) { die(TX.bleachPatch); return; } }
+      try { fx('p92-white', 220); } catch (e) { /* no overlay */ } once(0, TX.bleach, 'bad', 5000);
     } else burnAcc = 0;
-    // glass-fire burns out
-    for (let i = patches.length - 1; i >= 0; i--) { const q = patches[i]; q.t -= dt; q.ent.glow = 0.6 + 0.4 * Math.sin(clock * 9 + i); if (q.t <= 0) { const j = G.ents.indexOf(q.ent); if (j >= 0) G.ents.splice(j, 1); patches.splice(i, 1); } }
     // the chain-walks jerk on the chains' beat
     const ph = clock % JERK, onWalk = onChainWalk(c.x, c.y);
     if (onWalk && ph > JERK - CREAK && jerkPhase !== 1) { jerkPhase = 1; once(1, TX.creak, 'warn', 4000); try { Audio_.sfx.door(); } catch (e) { /* */ } }
@@ -745,12 +733,7 @@ const HEIGHTS92 = (function () {
         else say(TX.held, '', 3000);
       }
     }
-    // the keeper: glass-fire at where you stand
     const kp = G.ents.find((e) => e && e._p92 === 'keeper');
-    if (kp && !kp.dead && kp.state === 'chase' && Math.hypot(kp.x - c.x, kp.y - c.y) < 10) {
-      keeperCool -= dt;
-      if (keeperCool <= 0) { keeperCool = 5.5; addPatch(c.x, c.y); once(2, TX.glassfire, 'bad', 6000); }
-    } else keeperCool = Math.min(keeperCool, 2);
     // his fire-stave lights the square: a light that goes where he goes (he himself keeps his colours: the red of banked coals)
     if (kp) {
       let kl = G.ents.find((e) => e && e._p92 === 'klight');
@@ -759,7 +742,7 @@ const HEIGHTS92 = (function () {
     }
     // the keeper's gear, once
     if (kp && kp.dead && !fint('p92_kdrop', 1)) {
-      f().p92_kdrop = 1; clearPatches();
+      f().p92_kdrop = 1; try { CHURCH223.snuff(); } catch (e) { /* no fire */ }
       for (const [id, dx] of [['a_p92_lamphood', -0.4], ['v_p92_amber', 0.4]]) { const it = ITEMS[id]; G.ents.push(hydrate({ kind: 'item', item: id, sprite: it.sprite || 'gear', x: kp.x + dx, y: kp.y, scale: 0.35, yOff: 0, solid: false })); }
       say(TX.keeperDown, 'good', 7000);
     }
@@ -800,14 +783,14 @@ const HEIGHTS92 = (function () {
     if (typeof document !== 'undefined' && document.head && !document.getElementById('p92-style')) { const st = document.createElement('style'); st.id = 'p92-style'; st.textContent = '#fx.p92-white { background: rgba(255, 252, 236, 0.22); }'; document.head.appendChild(st); }
     if (typeof buildAllMaps === 'function') { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); try { join(maps); } catch (e) { warnOnce('build', e); } return maps; }; }
     if (typeof useDeco === 'function') { const _ud = useDeco; useDeco = function (e) { try { if (useOwn(e)) return undefined; } catch (err) { warnOnce('use', err); } return _ud.apply(this, arguments); }; }
-    if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function () { const r = _l.apply(this, arguments); try { patches.length = 0; lastSafe = null; burnAcc = 0; unisonT = 0; sync(); } catch (e) { warnOnce('load', e); } return r; }; }
+    if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function () { const r = _l.apply(this, arguments); try { lastSafe = null; burnAcc = 0; unisonT = 0; sync(); } catch (e) { warnOnce('load', e); } return r; }; }
     if (typeof update === 'function') { const _u = update; update = function (dt) { const r = _u.apply(this, arguments); try { tick(Number(dt) || 0); } catch (e) { warnOnce('tick', e); } return r; }; }
     wireKestrel();
   }
   wire();
 
   return { TX, SAY, TEXTS, MAP, W, H, P, ROUTES, FLOORS, KEEPER_DEF, HOUND_DEF, ARMOR_DEFS, lvlAt, hv, build, join, decode, tick, useOwn, sync, inBleach, onChainWalk,
-    lamps: () => LAMPS, patches: () => patches, addPatch, clearPatches, JERK, CREAK, clock: () => clock, setClock: (v) => { clock = v; }, lastSafe: () => lastSafe };
+    lamps: () => LAMPS, JERK, CREAK, clock: () => clock, setClock: (v) => { clock = v; }, lastSafe: () => lastSafe };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = HEIGHTS92;
 if (typeof window !== 'undefined') window.HEIGHTS92 = HEIGHTS92;

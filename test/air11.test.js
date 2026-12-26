@@ -49,6 +49,10 @@ const HELPERS = () => {
   const KEYS = ['sunShafts', 'heatHaze', 'glassGlare', 'seeThrough', 'coldBreath', 'footprints'];
   S.frame = (ents, flags, t) => {
     for (const k of GFX.FX) GFX[k] = false; GFX.viewDist = 1; GFX.particles = 1; Engine.setLook({ fogK: 1 });
+    // the painted folk (js/paintfolk76.js) are drawn rigged or as their still paintings by how many pictures a tick of the
+    // game loop beside the test has allowed, which differs between two pages; since the lazy rigs of 12 Dec it nearly always
+    // does. They are held out of these frames, as the other two-page comparisons hold them out (horizon20; Phase 185)
+    GFX.paintfolk = false; if (typeof MOVES203 !== 'undefined') MOVES203.setOn(false);   // (and, since Phase 217, the figures no row turns off, for the same reason)
     for (const k of (flags || [])) GFX[k] = true;
     Engine.setTime(t == null ? 5 : t); Engine.setWeather({ haze: 0, dark: 0, cloud: 0, tint: [196, 200, 214], flash: 0 });
     S.on = true; Engine.render(ents, G.tod); S.on = false;
@@ -166,29 +170,31 @@ const HELPERS = () => {
     const hz = await page.evaluate(() => {
       const o = {};
       S.stage('deepwoods', 27.5, 38.0, 1.57, 0.5);
-      const camp = G.ents.find(e => e.sprite === 'campfire');
-      const a = S.frame(G.ents, [], 5), b = S.frame(G.ents, ['heatHaze'], 5), idx = S.diff(a, b);
+      // only what stands still: the game loop runs beside the test, and the camp's people (Phase 156) walk between two renders
+      const E = G.ents.filter(e => e.kind !== 'npc' && e.kind !== 'enemy');
+      const camp = E.find(e => e.sprite === 'campfire');
+      const a = S.frame(E, [], 5), b = S.frame(E, ['heatHaze'], 5), idx = S.diff(a, b);
       const sc = camp._screen, w = a.w;
       let outside = 0, srcPx = 0, above = 0;
       for (const i of idx) {
         const x = i % w, y = (i / w) | 0;
         if (x < sc.x0 - sc.x1 * 0 - (sc.x1 - sc.x0) * 0.6 || x > sc.x1 + (sc.x1 - sc.x0) * 0.6 || y > sc.y0 + (sc.y1 - sc.y0) * 0.35 + 1 || y < sc.y0 - (sc.y1 - sc.y0) * 1.0 - 1) outside++;
-        if (a.mbuf[i] === 6 || a.mbuf[i] === 8) srcPx++;
+        if ((a.mbuf[i] === 6 || a.mbuf[i] === 8) && a.dbuf[i] <= sc.z + 0.02) srcPx++;   // a sprite far behind the fire (the refugees' camp, Phase 156) rightly shimmers
         if (y < sc.y0) above++;
       }
       o.camp = { n: idx.length, outside, srcPx, above, box: [sc.x0, sc.y0, sc.x1, sc.y1] };
       // the shimmer moves with time
-      const c2 = S.frame(G.ents, ['heatHaze'], 5.3); o.moves = S.diff(b, c2).length;
+      const c2 = S.frame(E, ['heatHaze'], 5.3); o.moves = S.diff(b, c2).length;
       // reduce motion = off
-      GFX.reduceMotion = true; const r = S.frame(G.ents, ['heatHaze'], 5); o.rm = S.diff(a, r).length; GFX.reduceMotion = false;
+      GFX.reduceMotion = true; const r = S.frame(E, ['heatHaze'], 5); o.rm = S.diff(a, r).length; GFX.reduceMotion = false;
       // depth: something standing in front of the fire is not moved
       const cam = Engine.cam, man = S.npc('townsman', cam.x, cam.y + 1.9);
-      const e2 = G.ents.concat([man]), a2 = S.frame(e2, [], 5), b2 = S.frame(e2, ['heatHaze'], 5), idx2 = S.diff(a2, b2);
+      const e2 = E.concat([man]), a2 = S.frame(e2, [], 5), b2 = S.frame(e2, ['heatHaze'], 5), idx2 = S.diff(a2, b2);
       o.front = { moved: idx2.filter(i => a2.mbuf[i] === 6 && a2.dbuf[i] < camp._screen.z - 0.1).length };
       // the Steam Golem, outdoors in front of the far country
       S.stage('oakhaven', 23.5, 20.5, -1.57, 0.5); const gol = S.mk('golem', 23.5, 17.0);
       const ga = S.frame([gol], [], 5), gb = S.frame([gol], ['heatHaze'], 5); o.golem = S.diff(ga, gb).length;
-      const sol = S.diff(ga, gb).filter(i => ga.mbuf[i] === 6).length; o.golemBody = sol;
+      const sol = S.diff(ga, gb).filter(i => ga.mbuf[i] === 6 && ga.dbuf[i] <= gol._screen.z + 0.02).length; o.golemBody = sol;   // (Phase 222: twice a man's height, its haze reaches things standing far behind it, which may shimmer)
       // a hound is no source
       const h = S.mk('hound', 23.5, 17.0), ha = S.frame([h], [], 5), hb = S.frame([h], ['heatHaze'], 5); o.hound = S.diff(ha, hb).length;
       return o;

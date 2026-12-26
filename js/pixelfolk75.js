@@ -154,7 +154,7 @@ const PIXELFOLK = (() => {
     for (const [k, side] of [['L', 1], ['R', -1]]) {
       const g = P['arm' + k], sh = add(neck, rotz([side * B.shW * S, 0, -3 * S + (P.shrug || 0)], twC));
       let elbow, hand;
-      if (g.to) { const r = ik(sh, g.to, B.upper * S, B.fore * S, g.pole || [side * 0.7, -0.5, -0.5]); elbow = r.elbow; hand = r.hand; }
+      if (g.to) { const r = ik(sh, g.to, (g.len ? g.len[0] : B.upper) * S, (g.len ? g.len[1] : B.fore) * S, g.pole || [side * 0.7, -0.5, -0.5]); elbow = r.elbow; hand = r.hand; }   // (Phase 203) len: an arm of its own length
       else { elbow = add(sh, mul(limb(g.a, g.b || 0.1, side, twC), B.upper * S)); hand = add(elbow, mul(limb(g.a + g.e, (g.b || 0.1) - (g.in || 0), side, twC), B.fore * S)); }
       J['sh' + k] = sh; J['elbow' + k] = elbow; J['hand' + k] = hand;
     }
@@ -168,6 +168,9 @@ const PIXELFOLK = (() => {
   function animate(anim, ph, o = {}) {
     const f = 2 * PI * ph, P = { legL: {}, legR: {}, armL: {}, armR: {} };
     const stand = () => { for (const k of ['legL', 'legR']) Object.assign(P[k], { a: 0, b: 0.07, k: 0.04, f: 0 }); for (const k of ['armL', 'armR']) Object.assign(P[k], { a: 0.03, b: 0.11, e: 0.2 }); };
+    // (Phase 206) the walk from life: js/walk206.js gives the recorded walk while its switch is on
+    const W206 = anim === 'walk' && typeof globalThis !== 'undefined' ? globalThis.WALK206 : null;
+    if (W206 && W206.on()) return W206.pose(ph, o.stride || 0.42);
     if (anim === 'walk') {
       const A = o.stride || 0.42;
       for (const [k, off] of [['L', 0], ['R', PI]]) {
@@ -417,23 +420,102 @@ const PIXELFOLK = (() => {
   }
 
   // ---------------------------------------------------------------- render
+  const POSED = new Map();                                     // (Phase 203) anim name -> (animate, phase, o) => P
   // The pose of a figure at one moment: P (angles), J (joints, the figure's own space), wp (its weapon, if it has one).
   // An id with no figure of its own (js/paintfolk76.js rigs every painted person) is posed as a plain standing body.
   const GENERIC = { body: BODY };
+  // (Phase 214) a body that is only ever posed, never drawn here: js/moves214.js gives the Catalogue Proctor's measures
+  // and his rod (BODIES.proctor214), and js/paintfolk76.js poses his painting on it. has(), frame() and render() do not
+  // see these, so the pixel-folk pilot and everyone else are as they were.
+  const BODIES = {};
   function pose(id, anim, phase, o) {
-    const c = C[id] || GENERIC;
-    const B = o && o.stride ? Object.assign({}, c.body, { stride: o.stride }) : c.body, P = animate(c.attack || c.weapon || anim !== 'attack' ? anim : 'idle', phase, { stride: B.stride });
+    const c = C[id] || BODIES[id] || GENERIC;
+    const B = o && o.stride ? Object.assign({}, c.body, { stride: o.stride }) : c.body, X = POSED.get(anim);
+    // (Phase 203) a pose given by number (js/moves203.js): built on the stand or the walk, with its own halberd (P.wpn)
+    const P = X ? X(animate, phase, { stride: B.stride }) : animate(c.attack || c.weapon || anim !== 'attack' ? anim : 'idle', phase, { stride: B.stride });
     if (anim === 'attack' && c.attack) c.attack(P);
     let wp = null;
     if (c.weapon) {
-      wp = c.weapon(P, null); const pole = [-0.75, -0.45, -0.5];
-      P.armR = { to: add(wp.M, mul(wp.d, wp.both ? 18 : -6)), pole };
-      if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, -14)), pole: [0.75, -0.3, -0.6] };
+      wp = P.wpn || c.weapon(P, null); const pole = P.wpnPole || [-0.75, -0.45, -0.5];
+      if (wp.grip != null) {                                    // (Phase 203) M is the near hand; the far hand grips `grip` further along the haft
+        // (Phase 204, 205) elbows hang down and a little out and forward: an arm reaching across the body passes in front of it, and a hand at the chest is held from below, not akimbo
+        P.armR = { to: wp.M, pole: wp.pole || [-0.45, 0.3, -0.84], len: wp.lenR };
+        if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, wp.grip)), pole: wp.poleL || [0.45, 0.35, -0.82] };
+      } else {
+        P.armR = { to: add(wp.M, mul(wp.d, wp.both ? 18 : -6)), pole };
+        if (wp.both > 0.02) P.armL = { to: add(wp.M, mul(wp.d, -14)), pole: [0.75, -0.3, -0.6] };
+      }
     }
     const J0 = skeleton(B, P);
+    // (Phase 204) a hand held at the body is held in FRONT of it: a target inside the chest's depth (the owner, 20 Dec:
+    // "when the Legionnaire swings the halberd it looks like his arm travels through his body") is moved forward of the
+    // breastplate, in the chest's own frame (it turns and leans with him)
+    if (wp && wp.grip != null) {
+      const ax = sub(J0.neck, J0.root), al = vlen(ax), an = norm(ax), sd = norm(sub(J0.shL, J0.shR));
+      let fw = norm([sd[1] * an[2] - sd[2] * an[1], sd[2] * an[0] - sd[0] * an[2], sd[0] * an[1] - sd[1] * an[0]]);
+      if (fw[1] < 0) fw = mul(fw, -1);
+      const FRONT = (c.front != null ? c.front : 24) * (B.s || 1), S0 = B.s || 1;   // the painted breastplate is about 15 deep at the front, an arm about 7 thick (Phase 214: a body may say its own)
+      const fade = (v, a, b) => v <= a ? 1 : v >= b ? 0 : 1 - ease((v - a) / (b - a));   // 1 inside, easing to 0 outside: no jump at the edge
+      // how far a point must come forward to clear the plate (0 well to the side, above or below the chest)
+      P._push = (t) => {
+        const r = sub(t, J0.root), h = r[0] * an[0] + r[1] * an[1] + r[2] * an[2];
+        const lat = r[0] * sd[0] + r[1] * sd[1] + r[2] * sd[2], f = r[0] * fw[0] + r[1] * fw[1] + r[2] * fw[2];
+        const w = fade(Math.abs(lat), 16 * S0, 28 * S0) * fade(-h, 2 * S0, 12 * S0) * fade(h - al, 4 * S0, 14 * S0);
+        return f < FRONT && w > 0 ? mul(fw, (FRONT - f) * w) : [0, 0, 0];
+      };
+      // the near hand comes forward, and the haft with it: the far hand's place moves by the same, so the haft keeps its line
+      if (P.armR && P.armR.to) { P._shift = P._push(P.armR.to); P.armR.to = add(P.armR.to, P._shift); }
+      // which way along the haft the far hand goes: toward the head when the haft points forward, toward the foot when it
+      // points back past him (a wind-up): that hand stays in front of him either way. Eased through sideways, never a jump.
+      const dfw = wp.d[0] * fw[0] + wp.d[1] * fw[1] + wp.d[2] * fw[2];
+      P._gs = dfw >= 0 ? 1 : dfw <= -0.45 ? -1 : 1 - 2 * ease(-dfw / 0.45);
+      if (wp.side != null && Number.isFinite(wp.side)) P._gs = Math.max(-1, Math.min(1, wp.side));   // (Phase 205) the pose says which way
+    }
+    const J0b = wp && wp.grip != null ? skeleton(B, P) : J0;
+    // (Phase 203) the far hand goes on the haft where the near hand actually holds it (its reach may fall short of M)
+    if (wp && wp.grip != null && wp.both > 0.02 && P.armL && P.armL.to) P.armL.to = add(J0b.handR, mul(wp.d, wp.grip * (P._gs == null ? 1 : P._gs)));
     resolveArm(P, J0, 'L'); resolveArm(P, J0, 'R');
     if (c.idleArms && (anim === 'idle' || anim === 'talk')) { const keep = anim === 'talk' ? P.armR : null; c.idleArms(P, J0); if (keep) { P.armR = keep; P.armL = { a: 0.05, b: 0.12, e: 0.35 }; } }
-    return { B, P, J: skeleton(B, P), wp };
+    // (Phase 205) the owner, 20 Dec: "the sweep arms out front still clips through the body". Each forearm is kept CLEAR
+    // of the chest's core (waist to neck): the painted breastplate is about 13 deep and a forearm about 5. Where one comes
+    // closer, its hand is moved straight out from the core until it clears (the near hand takes the haft and the far hand
+    // with it, so the haft keeps its line). Three passes at most; grip poses only.
+    if (wp && wp.grip != null) {
+      // (review) one skeleton per pass, one shift for both hands on the haft (the larger needed), out from the chest's
+      // axis; only the chest's own width counts (an elbow at his side beside the chest is not inside it)
+      const CLEAR = 18 * (B.s || 1), WIDE = 14 * (B.s || 1);
+      const near = (p, a, b) => { const d = sub(b, a), l2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2] || 1, u = Math.max(0, Math.min(1, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1] + (p[2] - a[2]) * d[2]) / l2)); return add(a, mul(d, u)); };
+      for (let pass = 0; pass < 3; pass++) {
+        const Jc = skeleton(B, P), ax2 = norm(sub(Jc.neck, Jc.waist)), sd2 = norm(sub(Jc.shL, Jc.shR));
+        let fw2 = norm([sd2[1] * ax2[2] - sd2[2] * ax2[1], sd2[2] * ax2[0] - sd2[0] * ax2[2], sd2[0] * ax2[1] - sd2[1] * ax2[0]]); if (fw2[1] < 0) fw2 = mul(fw2, -1);
+        const need = { R: 0, L: 0 };
+        for (const k of ['R', 'L']) {
+          const g = P['arm' + k]; if (!g || !g.to) continue;
+          for (let i = 0; i <= 8; i++) {
+            const t = i / 8, p = add(Jc['elbow' + k], mul(sub(Jc['hand' + k], Jc['elbow' + k]), t)), c0 = near(p, Jc.waist, Jc.neck), r = sub(p, c0);
+            const lat = r[0] * sd2[0] + r[1] * sd2[1] + r[2] * sd2[2]; if (Math.abs(lat) > WIDE) continue;
+            const dd = vlen(r); if (dd < CLEAR && CLEAR - dd > need[k]) { need[k] = CLEAR - dd; need[k + 'v'] = vlen(r) > 1e-3 ? norm(r) : fw2; }
+          }
+        }
+        if (!need.R && !need.L) break;
+        if (wp.both > 0.02) { const k0 = need.R >= need.L ? 'R' : 'L', sh = mul(need[k0 + 'v'], need[k0] * 1.05); for (const k of ['R', 'L']) { const g = P['arm' + k]; if (g && g.to) g.to = add(g.to, sh); } }
+        else for (const k of ['R', 'L']) { const g = P['arm' + k]; if (need[k] && g && g.to) g.to = add(g.to, mul(need[k + 'v'], need[k] * 1.05)); }
+      }
+    }
+    const J = skeleton(B, P);
+    // (Phase 203) where the far hand could not reach its place on the haft, the haft turns to pass through both hands
+    if (wp && wp.grip != null && wp.both > 0.02) {
+      const g = P._gs == null ? 1 : P._gs, v = mul(sub(J.handL, J.handR), g < 0 ? -1 : 1), l = vlen(v);
+      // (the turn is weighed by how far apart the hands are along the haft, so it fades out as they come together)
+      // (and only toward a line close to the posed one: where the far hand fell well short, as a kneeling body's does, the
+      // haft keeps its pose rather than turn end over end)
+      if (l > 8) { const vn = norm(v), al2 = vn[0] * wp.d[0] + vn[1] * wp.d[1] + vn[2] * wp.d[2], near2 = al2 <= 0.3 ? 0 : al2 >= 0.7 ? 1 : ease((al2 - 0.3) / 0.4);
+        // (Phase 205) and by how far apart the hands are: close together (the far hand changing sides along the haft) their
+        // line says little about the haft's, so it keeps its pose
+        const apart = l >= 20 ? 1 : ease((l - 8) / 12);
+        const t = min(1, wp.both) * min(1, Math.abs(g) * 2) * near2 * apart, nd = norm(add(mul(wp.d, 1 - t), mul(vn, t))); wp = Object.assign({}, wp, { d: nd }); }
+    }
+    return { B, P, J, wp };
   }
   function render(id, anim, phase, yaw) {
     const c = C[id]; if (!c) return null;
@@ -447,7 +529,7 @@ const PIXELFOLK = (() => {
     if (!C[id]) return null; const n = COUNT[anim] || COUNT.idle, k = ((f % n) + n) % n, o = ((octant % 8) + 8) % 8, key = id + '|' + anim + '|' + k + '|' + o;
     let s = cache.get(key); if (!s) { s = render(id, anim, k / n, o * PI / 4); cache.set(key, s); } return s;
   }
-  return { W, H, COUNT, ids: () => Object.keys(C), has: (id) => !!C[id], canAttack: (id) => !!(C[id] && (C[id].attack || C[id].weapon)), render, frame, cache, pose };
+  return { W, H, COUNT, ids: () => Object.keys(C), has: (id) => !!C[id], canAttack: (id) => !!(C[id] && (C[id].attack || C[id].weapon)), render, frame, cache, pose, POSED, BODIES };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PIXELFOLK;
 
@@ -466,7 +548,7 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
     const T = typeof ANIM !== 'undefined' ? ANIM.T : 0, seed = e._seed || 0;
     const heading = Number.isFinite(e.facing) ? e.facing : Math.atan2(cam.y - e.y, cam.x - e.x);
     const rel = Math.atan2(cam.y - e.y, cam.x - e.x) - heading, octant = ((Math.round(-rel / (Math.PI / 4)) % 8) + 8) % 8;
-    if (e._pfx != null) { const d = Math.hypot(e.x - e._pfx, e.y - e._pfy); if (d < 1) e._pfd = (e._pfd || 0) + d; }
+    if (e._pfx != null) { const d = Math.hypot(e.x - e._pfx, e.y - e._pfy); if (d > 0 && d < 1) e._pfd = (e._pfd || 0) + d; }   // (only when it moved: a body standing still gains no field, test/air11 purity)
     e._pfx = e.x; e._pfy = e.y;
     const pose = e.animSprite && e.animSprite.startsWith(e.sprite) ? e.animSprite.slice(e.sprite.length) : '';
     let anim = 'idle', f = Math.floor(T * 2 + seed * 3);
@@ -495,23 +577,7 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
   };
 })();
 
-// the Options row (Options -> Graphics & access)
-if (typeof renderAccessibilityMenu === 'function' && typeof document !== 'undefined') (() => {
-  const _acc = renderAccessibilityMenu;
-  renderAccessibilityMenu = function () {
-    const r = _acc.apply(this, arguments);
-    try {
-      const grid = document.querySelector('#modal-panel .ctl-grid');
-      if (grid && !document.getElementById('gfx-pixelfolk')) {
-        const label = document.createElement('span'); label.className = 'gfx-label'; label.appendChild(document.createTextNode('Pixel folk (pilot) '));
-        const sm = document.createElement('small'); sm.className = 'muted'; sm.textContent = 'Kaelen, Lyra, the orchardmen and the Legionnaires drawn as pixel art with moving limbs, from eight sides'; label.appendChild(sm);
-        const b = document.createElement('button'); b.className = 'dfbtn small'; b.id = 'gfx-pixelfolk'; b.type = 'button'; b.setAttribute('aria-label', 'Pixel folk');
-        const sync = () => { b.textContent = GFX.pixelfolk !== false ? 'On' : 'Off'; b.setAttribute('aria-pressed', GFX.pixelfolk !== false ? 'true' : 'false'); };
-        b.onclick = () => { GFX.pixelfolk = GFX.pixelfolk === false; if (typeof GFX.changed === 'function') GFX.changed(); sync(); };
-        sync(); grid.appendChild(label); grid.appendChild(b);
-      }
-    } catch (e) { /* the menu still opens without the row */ }
-    return r;
-  };
-})();
+// (Phase 220) The Options row "Pixel folk (pilot)" is gone: the owner chose the paintings on 11 Nov 2026, and with them always
+// moving (Phase 218) it changed nobody in the game. GFX.pixelfolk stays off; the skeletons and poses above are what the
+// paintings move on.
 if (typeof window !== 'undefined') window.PIXELFOLK = PIXELFOLK;

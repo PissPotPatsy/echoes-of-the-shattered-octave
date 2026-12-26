@@ -16,12 +16,14 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const out = { ids: PAINTFOLK.ids(), has: {}, per: {} };
     // (1 Dec 2026) a fingerprint of the four hand-rigged paintings: the model's every pixel, owner and thickness, and 96
     // pictures of each (four animations, three moments, eight sides). Taken before the painter was made cheaper.
-    { const bits = (a) => (a instanceof Float32Array ? new Uint32Array(a.buffer, a.byteOffset, a.length) : a);
+    // (Phase 206) the fingerprint guards the painter, not the pose: it is taken with the old sine walk (GFX.walk206 off)
+    const w206 = GFX.walk206; GFX.walk206 = false;
+    try { const bits = (a) => (a instanceof Float32Array ? new Uint32Array(a.buffer, a.byteOffset, a.length) : a);
       const h = (a, s) => { a = bits(a); let x = s >>> 0; for (let i = 0; i < a.length; i++) x = Math.imul(x ^ a[i], 16777619) >>> 0; return x; };
       out.pin = {};
       for (const id of ['kaelen', 'townsman', 'legionnaire', 'lyra']) { const M = PAINTFOLK.model(id); if (!M) continue; let s = 2166136261; s = h(M.data, s); s = h(M.owner, s); s = h(M.thick, s);
         for (const an of ['idle', 'walk', 'talk', 'attack']) for (const ph of [0.1, 0.45, 0.8]) for (let o = 0; o < 8; o++) { const f = PAINTFOLK.render(id, an, ph, o * Math.PI / 4); if (f) { s = h(f.data, s); s = Math.imul(s ^ f.w, 16777619) >>> 0; s = Math.imul(s ^ f.h, 16777619) >>> 0; } }
-        out.pin[id] = s; } }
+        out.pin[id] = s; } } finally { GFX.walk206 = w206; }
     const same = (a, b) => a.w === b.w && a.h === b.h && a.data.every((v, i) => v === b.data[i]);
     for (const id of out.ids) {
       out.has[id] = PAINTFOLK.has(id); const src = Engine.sprites[id], o = {};
@@ -92,10 +94,15 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       ANIM.dt = 0.1; for (let k = 0; k < 9; k++) { ANIM.T += 0.0001; for (const p of crowd) animDirectionalSprite(p); } out.slowNine = PAINTFOLK.cache.size;
       ANIM.dt = 0.016; PAINTFOLK.cache.clear(); for (let k = 0; k < 9; k++) { ANIM.T += 0.0001; for (const p of crowd) animDirectionalSprite(p); } out.quickNine = PAINTFOLK.cache.size; ANIM.dt = dt0; }
     out.switches = GFX.ART.includes('paintfolk') && GFX.pixelfolk === false;
+    // (Phase 218; the owner, 24 Dec 2026: "yes just remove the option for moving paintings") no row, and every preset has them on
+    renderAccessibilityMenu(); out.row = document.querySelectorAll('#gfx-paintfolk').length + (document.querySelector('#modal-panel').textContent.includes('Moving paintings') ? 1 : 0); closeModal();
+    out.presets = ['original', 'low', 'medium', 'high', 'ultra', 'cinematic'].filter((p) => { PRESETS.apply(p); return GFX.paintfolk === false; });
     return out;
   });
   check(['kaelen', 'townsman', 'legionnaire', 'lyra'].every((id) => r.has[id]), 'the four hand-rigged paintings are loaded');
-  { const PIN = { kaelen: 2890919680, townsman: 3583858562, legionnaire: 2293500408, lyra: 3095618000 }, off = Object.keys(PIN).filter((id) => r.pin[id] !== PIN[id]);
+  // (24 Dec 2026, Phase 217: kaelen and townsman taken again. A few pure-black holes in the back of the hair now take the hair's
+  // own colour; of 131 figures compared standing, six changed, by 2 to 14 pixels, every one of them black before and none after.)
+  { const PIN = { kaelen: 4077349690, townsman: 2186720470, legionnaire: 2293500408, lyra: 3095618000 }, off = Object.keys(PIN).filter((id) => r.pin[id] !== PIN[id]);
     check(!off.length, 'the pictures are, to the last pixel, what they were before the painter was made cheaper on 1 Dec 2026 (if one of these four paintings was itself repainted, take the fingerprint again)' + (off.length ? ' (changed: ' + off.map((id) => id + ' ' + r.pin[id]).join(', ') + ')' : '')); }
   for (const id of r.ids) {
     const o = r.per[id];
@@ -123,7 +130,8 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   check(r.burst <= 2 && r.caughtUp, 'far off, never more than two new pictures in a frame, however many people have none yet; over the next frames everyone gets theirs (' + r.burst + ' in the first frame)');
   check(r.farIdle === 1 && r.nearIdle >= 4, 'far off, a standing person keeps to one picture; near, they breathe through them all (' + r.farIdle + ' far, ' + r.nearIdle + ' near)');
   check(r.slowNine === 3 && r.quickNine >= 8, 'when frames are slow, far-off people get one new picture every third frame; when they are quick, two a frame (' + r.slowNine + ' and ' + r.quickNine + ' in nine frames)');
-  check(r.switches, 'Moving paintings is an art switch, on by default; the drawn pixel figures are off by default');
+  check(r.switches, 'the moving paintings are on by default (the flag is the tests\' own); the drawn pixel figures are off by default');
+  check(r.row === 0 && r.presets.length === 0, 'Options has no "Moving paintings" row, and no preset stops them (' + r.row + ', ' + r.presets.join(' ') + ')');
   check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));
   await browser.close();
   console.log(fails ? fails + ' FAILED' : 'all passed'); process.exit(fails ? 1 : 0);

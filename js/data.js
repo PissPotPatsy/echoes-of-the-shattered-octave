@@ -156,7 +156,7 @@ const WEAPONS = {
   pistol: { name: 'Glass-Shot Pistol', img: 'fp_pistol', dmg: [9, 18], reach: 9, noise: 4.5, speed: 0.9, type: 'shot', ranged: true, ammo: 'pellets', value: 45,
     desc: 'Fires Aether-Glass pellets. Breaks hounds at a distance. Loud as a door slammed in church.' },
   hands: { name: 'Bare Hands', img: 'fp_hands', dmg: [1, 3], reach: 1.1, noise: 1.0, speed: 0.4, type: 'iron', innate: true, desc: 'Fists.' },
-  knife: { name: 'Carder\'s Knife', img: 'fp_knife', dmg: [2, 7], reach: 1.1, noise: 0.7, speed: 0.28, type: 'iron', value: 8,
+  knife: { name: 'Carder\'s Knife', img: 'fp_knife', dmg: [2, 7], reach: 1.1, noise: 0.7, speed: 0.28, type: 'iron', value: 8, behind: 4,
     desc: 'A wool-carder\'s blade. Quick and nearly silent. It will not trouble a golem.' },
   longsword: { name: 'Synod Longsword', img: 'fp_longsword', dmg: [6, 13], reach: 1.65, noise: 1.9, speed: 0.55, type: 'iron', value: 48,
     desc: 'Arsenal steel from the Fortis Synod. Long reach, good edge.' },
@@ -218,9 +218,9 @@ const ENEMIES = {
     desc: 'Static with appetite. Up close you can hear screaming inside it.' },
   legionnaire: { name: 'Carillon Legionnaire', sprite: 'legionnaire', hp: 34, dmg: [4, 9], speed: 1.1, reach: 1.2, core: true, scale: 1.0, xp: 25,
     desc: 'A bell-shaped helm. Stand close and you can hear someone murmuring inside.' },
-  golem: { name: 'Steam Golem', sprite: 'golem', hp: 52, dmg: [8, 16], speed: 0.9, reach: 1.4, scale: 1.15, xp: 60, armored: true,
+  golem: { name: 'Steam Golem', sprite: 'golem', hp: 52, dmg: [8, 16], speed: 0.9, reach: 1.4, scale: 2, xp: 60, armored: true, machine: 'golem',
     desc: 'A boiler on legs. It vents when it is about to swing.' },
-  proctor: { name: 'Catalogue Proctor', sprite: 'proctor', hp: 22, dmg: [3, 6], speed: 1.5, reach: 1.1, press: true, core: true, scale: 1.0, xp: 20,
+  proctor: { name: 'Catalogue Proctor', sprite: 'proctor', hp: 22, dmg: [3, 6], speed: 1.5, reach: 1.1, press: true, core: true, nobell: true, scale: 1.0, xp: 20,
     desc: 'Grey oilcloth, silver mesh, a hand-press tuned to 741.' },
   mites: { name: 'Cacophony Swarm', sprite: 'mites', hp: 10, dmg: [1, 3], speed: 1.8, reach: 0.9, cacophony: true, scale: 0.55, yOff: -0.2, xp: 8,
     desc: 'Mites and leeches. They strip a room of sound.' },
@@ -631,7 +631,7 @@ Object.assign(ITEMS, {
   redcloak: { name: 'The Red Cloak', sprite: 'loot', desc: 'A child\'s choir cloak, red, from the eleventh peg. There is no name-tape in the collar.', key: true },
 });
 
-ENEMIES.aegis = { name: 'The Aegis Sentinel', sprite: 'aegis', hp: 120, dmg: [6, 12], speed: 1.0, reach: 1.45, armored: true, chord: true, scale: 1.35, xp: 120,
+ENEMIES.aegis = { name: 'The Aegis Sentinel', sprite: 'aegis', hp: 120, dmg: [6, 12], speed: 1.0, reach: 1.45, armored: true, chord: true, machine: 'aegis', scale: 1.35, xp: 120,
   desc: 'Nine feet of Catalogue bronze, DEFEND THE SINGERS stencilled across the chest. It stands between you and the risers. The hymn board is behind it.' };
 
 TOPICS['Whisper-Grove'] = {
@@ -789,9 +789,9 @@ Object.assign(NPCS, {
       if (!f.aegis_spoke) { f.aegis_spoke = true; return { text: 'It kneels by the empty risers with its great bronze hand over the eleventh peg, where the red cloak hangs. When you come close its torso-plates part a finger\'s width and something inside chimes, very softly, the alto line of Hymn 9. Then: "DEFEND. THE. SINGERS." It looks at you. It is waiting for you to tell it where they are.' + (f.sable_joined ? ' Behind you Sable has gone very still. "WG-forty-one thousand and five," she says, reading its core. "I made his surname illegible. My hand shook." She says nothing else.' : '') }; }
       if (!f.aegis_follow) return { text: 'It is still waiting to be told where the singers are.', choices: [
         { t: '"The singers are on the ship. Come and defend them."', f: (g) => { f.aegis_follow = true; questXp(30); journal('side', 'The Aegis Sentinel of the Cloister will follow us to the Kestrel, carrying the red cloak. It thinks the singers are aboard. In a way, they are.'); return 'It stands. It takes the red cloak off the eleventh peg, gently, the way you would lift a sleeping child, and it chimes once, and it waits for you to lead.'; } },
-        { t: 'Leave it with its risers.', f: () => 'It kneels again, its hand over the empty peg. Behind you, as you go, it chimes the alto line to nobody.' },
+        { t: 'Leave it with its risers.', f: () => 'It kneels again, its hand over the eleventh peg. Behind you, as you go, it chimes the alto line to nobody.' },
       ] };
-      return { text: 'It holds the red cloak against its chest-plate and chimes, softly, the alto line.' };
+      return { text: f.cloak_given ? 'Its hands are empty. It chimes, softly, the alto line.' : 'It holds the red cloak over the fingers of its left hand and chimes, softly, the alto line.' };
     },
   },
   cat: { name: 'A cat', sprite: 'cat', portrait: 'townsman', tier: 'low', scale: 0.38, greet: { polite: 'The cat does not care.', normal: 'The cat does not care.', blunt: 'The cat does not care.' }, topics: {}, quest: () => null },
@@ -813,7 +813,7 @@ Object.assign(ENEMIES, {
     desc: 'A spider of static and lilac thread with a cluster of little mouths. Its threads stick, and slow you.' },
   drowned: { name: 'Drowned Hollow', sprite: 'drowned', hp: 26, dmg: [3, 8], speed: 1.4, reach: 1.0, cacophony: true, shriek: true, scale: 1.0, yOff: 0.12, xp: 22,
     desc: 'A Hollow with a Cacophony in it. When it sees you it screams in seventy voices, and everything in the mist hears.' },
-  pressman: { name: 'Pressman Mallow', sprite: 'pressman', hp: 80, dmg: [6, 12], speed: 1.2, reach: 1.25, press: true, forget: true, armored: true, scale: 1.2, xp: 90,
+  pressman: { name: 'Pressman Mallow', sprite: 'pressman', hp: 80, dmg: [6, 12], speed: 1.2, reach: 1.25, press: true, office: 'pressman', nobell: true, forget: true, armored: true, scale: 1.2, xp: 90,
     desc: 'Office of the Catalogue, Second Pressings. A hand-press on his back and a round-book on a chain. He does the ones who wander off the register.' },
   weaver: { name: 'The Phantom Weaver', sprite: 'weaver', hp: 150, dmg: [7, 14], speed: 1.3, reach: 1.5, cacophony: true, fearless: true, mimic: true, summon: 'weaverling', web: true, scale: 1.45, xp: 220,
     desc: 'A named horror of the Cacophony. It weaves the voices Whisper-Grove forgot into a shroud, and it speaks in all of them.' },
@@ -884,9 +884,9 @@ Object.assign(PLACES_WG, { 'The Sunken Stair (the Catacombs)': [8.5, 20.5], 'The
 Object.assign(ENEMIES, {
   horn: { name: 'Office Listening-Horn', sprite: 'horn', hp: 34, dmg: [0, 0], speed: 0, reach: 0.01, horn: true, noiseLure: true, armored: true, scale: 1.0, xp: 30,
     desc: 'A brass ear-trumpet on an iron tripod, with a dial in Hertz. It hunts by sound, and when it hears you it tells everybody.' },
-  marine: { name: 'Cutter-Man', sprite: 'marine', hp: 30, dmg: [3, 7], speed: 1.5, reach: 1.1, core: true, grapnel: true, scale: 1.0, xp: 26,
+  marine: { name: 'Cutter-Man', sprite: 'marine', hp: 30, dmg: [3, 7], speed: 1.5, reach: 1.1, core: true, nobell: true, scale: 1.0, office: 'marine', xp: 26,
     desc: 'Office boarding crew, grey oilcloth and a grapnel line. They do not chase you. They reel you in.' },
-  bosun: { name: 'Bosun Teller', sprite: 'marine', hp: 64, dmg: [5, 10], speed: 1.4, reach: 1.2, core: true, grapnel: true, armored: true, scale: 1.18, xp: 70,
+  bosun: { name: 'Bosun Teller', sprite: 'bosun', hp: 64, dmg: [5, 10], speed: 1.4, reach: 1.2, core: true, nobell: true, armored: true, scale: 1.18, office: 'bosun', xp: 70,
     desc: 'The cutter\'s bosun. He has the hold key on a lanyard round his neck, and he keeps the count.' },
   dirge: { name: 'Dirge', sprite: 'dirge', hp: 24, dmg: [2, 6], speed: 1.0, reach: 1.0, cacophony: true, dirge: true, scale: 0.95, yOff: -0.22, xp: 24,
     desc: 'A Cacophony made of three hundred years of eaten funeral songs. Near it your own voice runs out of you, into the mourning.' },
@@ -1031,8 +1031,8 @@ const CAMP = {
       if (f.cloak_given) return { text: 'It stands at the edge of the firelight between the camp and the dark, facing out. DEFEND THE SINGERS. It is.' };
       // Without Sable at the fire nobody can tell it what the cloak was; the thread still ends (R1: it used to dead-end)
       if (!f.sable_with) {
-        if (f.cloak_kept) return { text: 'It stands at the edge of the firelight with the red cloak against its chest, facing out. DEFEND THE SINGERS.' };
-        return { text: 'It holds the red cloak against its chest and faces the dark, between the fire and the trees. Whoever could have told it what the cloak was is not at this fire.', choices: [
+        if (f.cloak_kept) return { text: 'It stands at the edge of the firelight with the red cloak over the fingers of its left hand, facing out. DEFEND THE SINGERS.' };
+        return { text: 'It holds the red cloak over the fingers of its left hand and faces the dark, between the fire and the trees. Whoever could have told it what the cloak was is not at this fire.', choices: [
           { t: 'Sit with it a while.', f: (g) => { f.cloak_kept = true; questXp(30); journal('side', 'The Red Cloak: there is nobody at the fire who can tell the Aegis whose cloak it holds. I sat with it a while, and it chimed the alto line, and went on facing the dark. That will have to do.'); return 'You sit at its feet a while. After a long time it chimes the alto line, very softly, and goes on facing the dark.'; } },
           { t: 'Leave it to the dark.', f: () => 'It faces the dark.' },
         ] };
@@ -1074,7 +1074,8 @@ Object.assign(ENEMIES, {
 NPCS.mourner = {
   name: 'A Hollow mourner', sprite: 'mourner', portrait: 'townswoman', tier: 'low',
   greet: { polite: '"...lilies for the Cantor... lilies..."', normal: '"...we\'re late... the bell hasn\'t gone..."', blunt: 'She walks past you with her lilies.' }, topics: {},
-  quest: (g) => ({ text: g.flags.bell_rung ? 'She is kneeling at a grave with her lilies laid out on it in a careful row, and she is not walking any more. "...there," she says, to no one. "...there now."' : 'A Hollow in a black veil, carrying a bunch of pale lilies that glow faintly. She walks from the yard to the Mausoleum door and back, and back, waiting for something. "...the bell hasn\'t gone..." she says. "...we can\'t start till the bell..."' }),
+  // P1.2: once answered at the Mausoleum door (js/p12conseq.js, p12_res), her line remembers what you said, until the bell
+  quest: (g) => ({ text: (!g.flags.bell_rung && typeof P12CONSEQ !== 'undefined' && P12CONSEQ.mournerAfter()) || (g.flags.bell_rung ? 'She is kneeling at a grave with her lilies laid out on it in a careful row, and she is not walking any more. "...there," she says, to no one. "...there now."' : 'A Hollow in a black veil, carrying a bunch of pale lilies that glow faintly. She walks from the yard to the Mausoleum door and back, and back, waiting for something. "...the bell hasn\'t gone..." she says. "...we can\'t start till the bell..."') }),
 };
 TOPICS['Vesper'] = { low: 'Never heard the name.', high: 'The first mate of the Wave-Cutter, in 414. She went into a tonal trench with the tow. Captain Vane held the axe for ten heartbeats before he cut the hawser. Forty-eight men lived.' };
 TOPIC_KEYS.push('Vesper');
@@ -1122,21 +1123,21 @@ PLACES_DW['The bell-tower (in the Mausoleum)'] = [27.5, 10.5];
 
 // ---------------------------------------------------------------- Part Four, third pass: the Quiet Faith, the search party
 Object.assign(ENEMIES, {
-  tongueless: { name: 'Tongueless of the Quiet Faith', sprite: 'tongueless', hp: 30, dmg: [4, 9], speed: 1.5, reach: 1.1, scale: 1.0, xp: 26,
+  tongueless: { name: 'Tongueless of the Quiet Faith', sprite: 'tongueless', faith: 'tongueless', hp: 30, dmg: [4, 9], speed: 1.5, reach: 1.1, scale: 1.0, xp: 26,
     desc: 'A brother of the Quiet Faith. He cut out his own tongue to be already quiet. He makes no sound at all when he runs.' },
-  deacon: { name: 'The Deacon of the Unrung Bell', sprite: 'deacon', hp: 110, dmg: [6, 12], speed: 1.2, reach: 1.2, scale: 1.15, xp: 140, wilds: true, deaconAura: true, wildsBoss: true,
+  deacon: { name: 'The Deacon of the Unrung Bell', sprite: 'deacon', faith: 'deacon', hp: 110, dmg: [6, 12], speed: 1.2, reach: 1.2, scale: 1.15, xp: 140, wilds: true, deaconAura: true, wildsBoss: true,
     desc: 'He carries a bell with no clapper. When he lifts it, nothing rings, and nothing near him can.' },
-  outrider: { name: 'Office Outrider', sprite: 'outrider', hp: 30, dmg: [3, 7], speed: 1.4, reach: 1.1, core: true, scale: 1.0, xp: 30, wilds: true, crossbow: true,
+  outrider: { name: 'Office Outrider', sprite: 'outrider', hp: 30, dmg: [3, 7], speed: 1.4, reach: 1.1, core: true, nobell: true, office: 'outrider', scale: 1.0, xp: 30,
     desc: 'A crossbowman of the Arbiter\'s column, in a grey oilskin. He would rather shoot you from forty feet than meet you at four.' },
-  hushwarden: { name: 'Office Hushwarden', sprite: 'hushwarden', hp: 48, dmg: [5, 10], speed: 1.0, reach: 1.3, core: true, armored: true, scale: 1.1, xp: 40, mute: true,
-    desc: 'A felted iron bell on a staff. When it comes down on you, the sound goes out of your mouth for a while, and you cannot sing.' },
+  hushwarden: { name: 'Office Hushwarden', sprite: 'hushwarden', hp: 48, dmg: [5, 10], speed: 1.0, reach: 1.3, core: true, nobell: true, office: 'hushwarden', armored: true, scale: 1.1, xp: 40, mute: true,
+    desc: 'A felted iron bell on a staff. Where it comes down, the sound goes out of the ground for three paces round, and nobody inside can sing.' },
   hushmoth: { name: 'Hush-Moths', sprite: 'hushmoth', hp: 12, dmg: [1, 3], speed: 1.9, reach: 0.9, hushkin: true, moth: true, scale: 0.8, yOff: -0.15, xp: 10,
     desc: 'Pale moths of the Hush, drawn to light. They eat the light first and then the sound. Glass shot cannot ring in them.' },
-  captain: { name: 'Outrider-Captain Hal Brennick', sprite: 'captain', hp: 130, dmg: [6, 13], speed: 1.3, reach: 1.25, core: true, scale: 1.1, xp: 160, wilds: true, rally: true, wildsBoss: true,
+  captain: { name: 'Outrider-Captain Hal Brennick', sprite: 'captain', hp: 130, dmg: [6, 13], speed: 1.3, reach: 1.25, core: true, nobell: true, office: 'captain', scale: 1.1, xp: 160, rally: true, wildsBoss: true,
     desc: 'The officer the Arbiter\'s column sent to find out why OC-742 stopped reporting. He carries a lit hush-lantern and a sabre, and he is not in a hurry.' },
 });
 Object.assign(LOOT, {
-  tongueless: { chance: 0.4, table: [['whistle', 40], ['honey', 30], ['sovereigns', 30]] },
+  tongueless: { chance: 0.24, table: [['honey', 30], ['sovereigns', 30]] },   // (Phase 224) no Hush-Whistle: it "keeps the Hush off", and he prays to the Hush; his brothers stop a lamp's whistle with wax (js/wilds.js, the hush-gift). 0.4 less its 40 in 100, so the rest come as often as before
   outrider: { chance: 0.6, table: [['bolts', 40], ['sovereigns', 30], ['tonic', 15], ['a_hood', 8], ['w_crossbow', 7]] },
   hushwarden: { chance: 0.6, table: [['a_hushcoat', 25], ['sovereigns', 35], ['a_kettle', 15], ['w_mace', 10], ['tonic', 15]] },
   hushmoth: { chance: 0.15, table: [['v_fork', 60], ['honey', 40]] },

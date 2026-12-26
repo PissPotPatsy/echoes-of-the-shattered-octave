@@ -15,7 +15,7 @@ She did it at the foot of the willow where she had put her bedroll, in the dark,
 
 "One. The scriptorium at the Veil-house. Cold stone, tallow, wet wool, vinegar, because we cleaned the desks on the last day of every month. Fourteen desks. Mine by the second window."
 
-Four hundred yards away, through the trees, the Veil-house itself stood with no roof on it and eleven hundred years of records rotting in its cellars, and she had not gone to look, and was not going to.
+Four hundred yards away, through the trees, the Veil-house itself stood with the *Kestrel*'s wound torn through its roof and eleven hundred years of records rotting in its cellars, and she had not gone to look, and was not going to.
 
 "Two. My name is—"
 

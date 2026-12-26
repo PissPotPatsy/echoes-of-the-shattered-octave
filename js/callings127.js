@@ -151,6 +151,8 @@ const CALLINGS127 = (function () {
         if (bellSight(e)) { add({ e, kind: 'stamp' }); if (e.name && inLedger(e.name)) add({ e, kind: 'name' }); }
         else if (plateBlank(e)) add({ e, kind: 'blank' });
       }
+      // §3.4: the Clerk's second landings — the Bell Yard's household boards and the Cloister's name-tapes
+      try { if (typeof CALLINGS127B === 'object' && CALLINGS127B.clerkMarks) CALLINGS127B.clerkMarks(add); } catch (e) { /* the marks stand */ }
     },
     draw: {
       // the bronze plate beside the grille (MS 4828); within three paces the serial can be read
@@ -175,6 +177,9 @@ const CALLINGS127 = (function () {
         rec.text = nm; rec.x = x; rec.y = y;
         return true;
       },
+      // the second landings (§3.4): the household board's entry, the Cloister's nine name-tapes
+      board(g, t, fade, rec) { return typeof CALLINGS127B === 'object' ? CALLINGS127B.MARKS.board(g, t, fade, rec) : false; },
+      tapes(g, t, fade, rec) { return typeof CALLINGS127B === 'object' ? CALLINGS127B.MARKS.tapes(g, t, fade, rec) : false; },
       // a proctor's plate: no number, struck through (MS 4411)
       blank(g, t, fade, rec) {
         const s = t.s, h = s.y1 - s.y0, x = Math.round((s.x0 + s.x1) / 2 - 2), y = Math.round(s.y0 + h * 0.2), a = fade * 0.9;
@@ -184,7 +189,10 @@ const CALLINGS127 = (function () {
       },
     },
     acts: [{ verb: 'copy', can: canCopy, run: copyRun }],
-    tick: clerkTick,
+    tick: (dt) => {
+      clerkTick(dt);
+      try { if (typeof CALLINGS127B === 'object' && CALLINGS127B.clerkTick) CALLINGS127B.clerkTick(dt); } catch (e) { /* the relief's clock */ }
+    },
     lines: { first: TX.clerkFirst },
   });
   // with the sight hidden: the prompt, once a map, the first time you aim at a bell you could copy

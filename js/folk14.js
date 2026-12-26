@@ -59,6 +59,9 @@ const FOLK14 = (() => {
   };
   // people who get a hood or a stool (not beasts, constructs, or those already hooded, helmeted or mitred)
   const HUMAN = new Set(['townsman', 'townswoman', 'hetty', 'vane', 'sable', 'lyra', 'kaelen', 'rooke', 'orla', 'pim', 'vosk', 'aldric', 'tobiah', 'bettany', 'tam', 'hob', 'nell', 'mags', 'halder', 'quist', 'wren', 'herald']);
+  // (Phase 191) a crowd figure re-dressed by js/dress182.js is still the townsman or townswoman it was painted from: it
+  // sits at the Boar and pulls up a hood like them (before, a re-dressed patron stood all evening)
+  const human = (e) => HUMAN.has(e.sprite) || !!(e._d182 && e.sprite === e._d182.to && HUMAN.has(e._d182.from));
   const FIRE_SPR = new Set(['campfire', 'hearth', 'brazier']);
 
   // ------------------------------------------------------------------ settings
@@ -104,6 +107,7 @@ const FOLK14 = (() => {
     env.snow = st === 'snow';
     env.wet = st === 'rain' || st === 'storm' || st === 'snow';
     env.wind = 0; try { if (env.outdoor && typeof Weather !== 'undefined') env.wind = clamp(+Weather.wind || 0, 0, 1); } catch (e) { /* none */ }
+    env.wside = 0; try { if (env.outdoor && (typeof WEATHER183 !== 'undefined' && WEATHER183.fx() && typeof Weather !== 'undefined' && !Weather.held && !Weather.pinned)) env.wside = clamp(WEATHER183.across(Engine.cam.dir), -1, 1); } catch (e) { /* none */ }   // (Phase 183) capes stream downwind
     env.cold = m ? coldOf(m, G.tod) : 0;
     env.hour = ((((G.tod % 1) + 1) % 1) * 24 + 1e-7) % 24;
     env.fires.length = 0;
@@ -276,11 +280,12 @@ const FOLK14 = (() => {
     let v = 0;
     if (mv > 0.12) v += CFG.sway.walk * mv * Math.sin((e._phase || 0) * 1.0 + s) ;
     if (env.outdoor && env.wind > 0.12) v += CFG.sway.wind * env.wind * (0.6 * Math.sin(T * 2.3 + s) + 0.4 * Math.sin(T * 5.1 + s * 2));
+    if (env.wside) v += CFG.sway.wind * 0.7 * env.wside;
     return clamp(Math.round(v * amp), -CFG.sway.maxPx, CFG.sway.maxPx);
   }
 
   function hoodIdx(e, dt) {
-    if (e.kind !== 'npc' || !GFX.folkHoods || !HUMAN.has(e.sprite)) { e._f14hT = 0; return 0; }
+    if (e.kind !== 'npc' || !GFX.folkHoods || !human(e)) { e._f14hT = 0; return 0; }
     const want = env.outdoor && env.wet && !e.hidden;
     const s = seedOf(e), delay = CFG.hood.delayMin + (CFG.hood.delayMax - CFG.hood.delayMin) * frac(s * 0.37);
     e._f14hT = clamp((e._f14hT || 0) + (want ? dt : -dt * 0.5), 0, delay + 1);
@@ -298,7 +303,7 @@ const FOLK14 = (() => {
   }
   function canSit(e) {
     if (e.kind !== 'npc' || e.hidden || e.dead || e.companion || e.lawGuard || e.nightWatch) return false;
-    if (!HUMAN.has(e.sprite) || e.sprite === 'hetty') return false;
+    if (!human(e) || e.sprite === 'hetty') return false;
     if (e.id === 'hetty' || e.id === 'cat') return false;
     return true;
   }

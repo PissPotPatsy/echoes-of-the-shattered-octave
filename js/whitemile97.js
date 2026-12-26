@@ -490,7 +490,7 @@ const WHITEMILE97 = (() => {
     U.state = 'hold'; U.t = B.HOLD_S; once(9, TX.notYou, '', 9000);
   }
   function tickUnison(dt, p, c) {
-    const noise = Number(G.noise) || 0, hearR = B.HEAR * (special('unheard') ? 0.67 : 1), d = distToUnison(c.x, c.y), loud = noise >= B.HEAR_NOISE && d < hearR && tierOf(c.y) >= 2;
+    const noise = (typeof GEAR201 === 'object' && GEAR201.deaf && GEAR201.deaf()) ? 0 : Number(G.noise) || 0, hearR = B.HEAR * (special('unheard') ? 0.67 : 1), d = distToUnison(c.x, c.y), loud = noise >= B.HEAR_NOISE && d < hearR && tierOf(c.y) >= 2;
     if (U.state === 'walk') {
       U.clock += dt; const q = walkAt(U.clock); U.x = q.x; U.y = q.y; if (q.moving || q.x === WEST) U.dir = q.dir;
       if (loud) { U.state = 'lean'; U.t = B.LEAN_S; U.heardX = c.x; U.heardY = c.y; once(6, TX.lean, 'bad', 9000) || say(TX.lean, 'bad', 5000); }

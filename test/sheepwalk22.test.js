@@ -61,6 +61,7 @@ const URL = (process.env.PREVIEW_URL || 'http://127.0.0.1:3000') + '/index.html?
       const portals = (m) => { const out = []; for (const c of m.cells) if (c && c.portal) out.push(c.portal.map); return out; };
       const hanger = typeof HANGER22 !== 'undefined' ? [HANGER22.HANGER, HANGER22.BARROW] : [];   // Phase 22b adds the gap into the Hanger
       const r4 = typeof THIN29 !== 'undefined' ? [THIN29.MAPS.farm, THIN29.MAPS.barn, THIN29.MAPS.cottage] : [];   // R4 opens the farmsteads
+      if (typeof HOUSING151 !== 'undefined') r4.push(...Object.values(HOUSING151.COTS));   // Phase 151: three cottages for the families who go home at night
       // Phase 83 (js/drove83.js): the drove road runs between the Downs' stile and Wethercombe, in two stretches
       const drove = typeof DROVE83 !== 'undefined' && G.maps[DROVE83.WETHERS] ? [DROVE83.WETHERS, DROVE83.HOLLOWS] : [];
       const up = drove.length ? drove[1] : S.DOWNS, stileTo = drove.length ? drove[0] : S.COMBE;

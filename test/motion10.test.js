@@ -315,7 +315,9 @@ const SHOTS = process.env.SHOTS || '';
         Math.random = lcg(4242); reset(); loadMap('oakhaven', { x: 24.5, y: 24.5, dir: 0 }); G.fadeT = 0; G.tod = 0.9; G.player.hp = G.player.hpMax = 9999;
         MOTION10.setSwitch('lanterns', on); G.time = 1000; Math.random = lcg(4242); MOTION10.stepBy(null);
         for (const e of G.ents) if (e.kind === 'enemy') e.hidden = true;
-        const mk = (type, x, y) => { const e = hydrate({ kind: 'enemy', type, x, y }); e.state = 'idle'; e._tgSeen = true; G.ents.push(e); return e; };
+        // (Phase 200) each faces the traveller, so it sees them at once, as every foe did before a foe saw only in front of it;
+        // left facing away they idle and wander, and their wander draws show this page's unseeded noise from run to run
+        const mk = (type, x, y) => { const e = hydrate({ kind: 'enemy', type, x, y }); e.state = 'idle'; e._tgSeen = true; e.gaze = Math.atan2(24.5 - y, 24.5 - x); G.ents.push(e); return e; };
         const list = [mk('proctor', 27.5, 22.5), mk('legionnaire', 22.5, 26.5), mk('outrider', 26.5, 27.5)];   // (a hound is left out: its idle step reads something outside the game's seeded state)
         const tr = [];
         for (let i = 0; i < 360; i++) {
@@ -334,6 +336,9 @@ const SHOTS = process.env.SHOTS || '';
       out.traceLen = tOff.length;
 
       // ---- parry sparks: only on a turned blow
+      // (Phase 205) these step a foe once and read the blow at once: they test the sparks, not the timing, so they keep the
+      // old fight (with the new one, the default, a first blow winds up: test/strike200.test.js)
+      const s200 = STRIKE200.S.on; STRIKE200.setOn(false);
       reset(); loadMap('clearing', { x: 12.5, y: 11.5, dir: -Math.PI / 2 }); G.fadeT = 0; G.tod = 0.5; for (const e of G.ents) if (e.kind === 'enemy') e.hidden = true; clear();
       const foe = (type) => { const e = hydrate({ kind: 'enemy', type: type || 'proctor', x: 12.5, y: 10.7 }); e.state = 'chase'; e.cool = 0; e._tgSeen = true; G.ents.push(e); return e; };
       const e1 = foe(); const rnd0 = Math.random;
@@ -351,6 +356,7 @@ const SHOTS = process.env.SHOTS || '';
       check(hit.hurt === 0 && hit.fired === 1 && hit.kind === 'parry', 'a blow that would land inside the window is parried (guard.js)');
       check(noGuardHit.fired === 0 && noGuardHit.hurt > 0, 'a blow that lands sparks nothing');
       check(noGuardSlip.fired === 0 && noGuardHit.fired === 0, 'no guard up: no sparks, slipped or not');
+      STRIKE200.setOn(s200);
       // an ordinary hit by the player on a foe, and a foe struck while idle, do not spark either
       const w0 = G.player.weapon; const f0 = SPK.stats.fired; e1.state = 'chase'; e1.hp = e1.hpMax = 500; e1.x = 12.5; e1.y = 10.9; G.attack.t = 0; Math.random = () => 0.01; attack('swing'); Math.random = rnd0; G.attack.t = 0;
       check(SPK.stats.fired === f0, 'the player\'s own hit, landed or not, never makes parry sparks');
