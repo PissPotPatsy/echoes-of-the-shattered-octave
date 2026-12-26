@@ -230,7 +230,7 @@ const MOVES203 = (() => {
     let full = true; for (let k = 0, at = 0; k < runs.length && full; k += 2) { at += runs[k]; for (const e = at + runs[k + 1]; at < e; at++) if (d[at] >>> 24 !== 255) { full = false; break; } }   // (all of it solid, as nearly everybody's is: three bytes a pixel)
     const px = full ? new Uint8Array(ink * 3) : new Uint32Array(ink);
     for (let k = 0, at = 0, o = 0; k < runs.length; k += 2) { at += runs[k]; const e = at + runs[k + 1]; if (!full) { px.set(d.subarray(at, e), o); o += e - at; at = e; } else for (; at < e; at++) { const c = d[at]; px[o++] = c; px[o++] = c >>> 8; px[o++] = c >>> 16; } }
-    const rest = Object.assign({}, sp); delete rest.data; delete rest._half; const b = px.byteLength + runs.length * 2 + (sp.emit ? sp.emit.byteLength : 0);
+    const rest = Object.assign({}, sp); delete rest.data; delete rest._half; delete rest._mips; delete rest._mipsSrc; const b = px.byteLength + runs.length * 2 + (sp.emit ? sp.emit.byteLength : 0);
     while (foldBytes + b > FOLDS && folded.size) { const [ok, ov] = folded.entries().next().value; folded.delete(ok); foldBytes -= ov.b; }
     folded.set(key, { rest, n, px, full, runs: Uint16Array.from(runs), b, F }); foldBytes += b;
   }

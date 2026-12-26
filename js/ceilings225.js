@@ -11,7 +11,8 @@
 //  that somebody in it can walk to is given their height and SPARE; the rest of the place stays as it was. A door's own cell keeps a
 //  doorway's height with the wall drawn over it, as in Phase 137. In a dungeon the passages take the least that will do and the rooms a
 //  little more, each its own amount by its size and its place on the map, so that no two in a row are the same.
-//  A room with a height of its own already that is high enough is not touched.
+//  A room high enough already is not touched, nor one where nobody goes through (an ordinary house keeps its ceiling, and the classic
+//  view its quicker way of drawing it).
 //
 //  How high is low? A man is 1.0, so 1.0 is five feet and three quarters: under 1.5 is eight and a half feet, a low room by any
 //  measure. The rooms the books call low keep to that ("a long low room under the kiln", the Malting's archive, Book One, l.5124; the
@@ -23,7 +24,7 @@
 'use strict';
 
 const CEIL225 = (() => {
-  const SPARE = 0.15, MAN = 1.18;                                 // over a foe's highest picture; and the least over anybody (the tallest of the people is 1.08)
+  const SPARE = 0.15, MAN = 1.08, HAT = 0.1;                      // over a foe's highest picture; how high a person of the people stands (times his scale), and what is left over one who went through
   // the top of the tallest picture of each foe (tools/dev/ceilings.js prints this line)
   const TOP = { hound: 1.1, legionnaire: 1.32, golem: 2.01, proctor: 1.32, mites: 0.85, wearer: 1.17, quiet: 1.23, aegis: 1.36, weaverling: 0.54, drowned: 1.18, pressman: 1.49, weaver: 1.55, horn: 1.11, marine: 1.3, bosun: 1.3, dirge: 1.55, warden: 1.36, requiem: 1.61, wearer_coda: 1.28, broodmother: 1.29, tongueless: 1.05, deacon: 1.3, outrider: 1.01, hushwarden: 1.4, hushmoth: 1.05, captain: 1.26, miredrone: 0.84, fretcrawler: 0.5, briarsprite: 0.51, p17n_hollow: 1.15, p17n_hound: 1.1, p17n_moth: 1.05, p22_woolwight: 1.37, p22_lambkin: 0.59, p22_oldfleece: 1.93, p92_lamplighter: 1.33, p92_bleachhound: 1.1, p94_nineteen: 1.36, p95_sant: 1.14, p95_flambeau: 1.15, p96c_remnant: 0.41, p100_stray: 1.17 };
   // who comes to a place later, by a scene, a wave or an alarm, and is not in it when it is built
@@ -37,19 +38,24 @@ const CEIL225 = (() => {
   const PLACES = {
     // the game's own ("the Whisper Catacombs", Vol II, l.556, has only the Weaver in it): the loom chamber is the Weaver's, three years high
     catacombs: [[28, 8, 34, 22, 2.6], [16, 10, 22, 19, 2.1], [2, 21, 9, 28, 2.2], [13, 24, 24, 28, 1.9]],
-    p59_hall: [[1, 1, 20, 10, 2.2]],                              // the Conservatory's teaching hall, under its beams
-    lib_scriptorium: [[1, 1, 15, 6, 1.6]],                        // "A long room with narrow windows down both sides" (Book Four, Part One, l.1248)
-    p113_sally: [[1, 2, 29, 10, 1.7]],                            // the sally-way: an Office wagon goes down it
-    p178_tobit: [[1, 1, 8, 6, 1.3]],                              // a house like its neighbours
     arena: [[1, 1, 16, 16, 2.6]],                                 // the Trial's pit
   };
   const mirrored = (m) => { try { return PROPS14.MIRRORS.some((q) => q.map === m.id); } catch (e) { return false; } };
   const door = (c) => !!(c && (c.door || c.portal));
 
-  // the height each kind here needs, ground and all: by type, for whoever is in the place now or may come
+  // how high one of them stands: by what it is, or (a mod's own foe, js/mods.js) by whose picture it wears; and by its own scale, if it was
+  // given one, or will be (`_tall`: the Howe's keeper, js/howe79.js)
+  function topOf(type, scale) {
+    const d = typeof ENEMIES !== 'undefined' && ENEMIES[type]; if (!d) return TOP[type] || 0; let k = type;
+    if (!TOP[k]) { k = null; for (const t in TOP) if (ENEMIES[t] && ENEMIES[t].sprite === d.sprite && (!k || TOP[t] / (ENEMIES[t].scale || 1) > TOP[k] / (ENEMIES[k].scale || 1))) k = t; if (!k) return 1.2 * (scale || d.scale || 1); }
+    const b = ENEMIES[k], y = b.yOff || 0; return (TOP[k] + y) * (scale || d.scale || 1) / (b.scale || 1) - (d.yOff || 0);   // (its float is not scaled)
+  }
+  // those who come in at the door behind you (js/rules88.js): the room is as high as they need before you see it, not when they walk in
+  const following = (m) => { try { const R = RULES88, here = G.mapId === m.id; return (here && R.coming ? R.coming : []).concat(R.pending.filter((f) => f.map === m.id)); } catch (e) { return []; } };
+  // who is in the place now, each at its own spot ([x, y, height, one of the people]), and the highest of those who may come
   function who(m) {
-    const at = []; for (const e of m.entities || []) if (e && e.kind === 'enemy' && !e.dead && Number.isFinite(e.x) && TOP[e.type]) at.push([e.x, e.y, TOP[e.type]]);
-    const any = (LATER[m.id] || []).reduce((a, t) => Math.max(a, TOP[t] || 0), 0), wild = m.danger > 0 && !m.outdoor ? TOP.hound : 0; return { at, any: Math.max(any, wild) };
+    const at = []; for (const e of m.entities || []) if (e && !e.dead && Number.isFinite(e.x)) { if (e.kind === 'enemy') { const t = topOf(e.type, e._tall || e.scale); if (t > 0) at.push([e.x, e.y, t, false]); } else if (e.kind === 'npc') at.push([e.x, e.y, MAN * (e.scale || 1), true]); }
+    let any = m.danger > 0 ? TOP.hound : 0; for (const t of LATER[m.id] || []) any = Math.max(any, topOf(t)); for (const f of following(m)) any = Math.max(any, topOf(f.type, f.scale)); return { at, any };
   }
   // the rooms that open into one another (through doors too), each cell's number
   function regions(m) {
@@ -65,28 +71,36 @@ const CEIL225 = (() => {
       const x = s % W, y = (s - x) / W, more = 0.2 + 0.1 * ((x * 7 + y * 13) % 3) + (q.length >= 40 ? 0.15 : 0) + (q.length >= 80 ? 0.15 : 0); for (const i of q) E[i] = more; }
     return E;
   }
+  // what the answer hangs on: who is here, how tall, and which cells are open
+  function signature(m, w) {
+    let h = 7; for (const [x, y, t, p] of w.at) h = (Math.imul(h, 31) + Math.round(t * 1000) + (p ? 0 : Math.floor(x) * 7 + Math.floor(y) * 131)) | 0; for (let i = 0; i < m.cells.length; i++) { const c = m.cells[i]; h = (Math.imul(h, 33) + (!c ? 0 : c.portal ? 3 : c.door ? 2 : c.top != null ? 4 : 1)) | 0; } return h + '|' + w.any.toFixed(3);
+  }
   function fit(m) {
     if (!m || !m.ceil || m.outdoor || !m.cells || typeof m.ceilAt !== 'function' || m.ceil === 'p178_open') return false;
-    const sig = (m.entities ? m.entities.filter((e) => e && e.kind === 'enemy').map((e) => e.type).sort().join() : '') + '|' + (m.ceilZ || 1); if (m._c225 && m._c225.out === m.ceilH && m._c225.sig === sig) return false;
-    const base = { h: m.ceilH || null, z: m.ceilZ, edge: m.ceilEdgeTex };
-    const W = m.w, H = m.h, { R, n } = regions(m), { at, any } = who(m), need = new Float32Array(n).fill(Math.max(MAN, any ? any + SPARE : 0)), g = (x, y) => (m.groundAt && (m.lvls || m.smooth) ? m.groundAt(x + 0.5, y + 0.5) : 0);
-    for (const [x, y, t] of at) { const X = Math.floor(x), Y = Math.floor(y); for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) { const r = X + a >= 0 && Y + b >= 0 && X + a < W && Y + b < H ? R[(Y + b) * W + X + a] : -1; if (r >= 0) { need[r] = Math.max(need[r], t + SPARE); break; } } }
+    const w = who(m), sig = signature(m, w), had = m._c225; if (had && had.out === m.ceilH && had.z === m.ceilZ && had.sig === sig) return false; undo(m);   // (always worked out from the place as it was built)
+    const base = { h: m.ceilH || null, z: m.ceilZ, edge: m.ceilEdgeTex }, W = m.w, H = m.h, { R, n } = regions(m), need = new Float32Array(n).fill(w.any ? w.any + SPARE : 0), people = new Float32Array(n), g = (x, y) => (m.groundAt && (m.lvls || m.smooth) ? m.groundAt(x + 0.5, y + 0.5) : 0);
+    for (const [x, y, t, p] of w.at) { const X = Math.floor(x), Y = Math.floor(y); for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) { const r = X + a >= 0 && Y + b >= 0 && X + a < W && Y + b < H ? R[(Y + b) * W + X + a] : -1; if (r >= 0) { if (p) people[r] = Math.max(people[r], t); else need[r] = Math.max(need[r], t + SPARE); break; } } }
     const deep = m.danger > 0 || /^(dungeon|root|mausoleum)$/.test(m.music || ''), flat = !m.ceilH, more = deep && flat ? halls(m) : null, P = PLACES[m.id];
     const old = (i) => { const v = m.ceilH ? m.ceilH[i] : 0; return v > 0 ? v : m.ceilZ || 1; }, up = (z) => Math.ceil(z * 20 - 1e-6) / 20; let out = null, top = 0;
-    const want = (i) => { const x = i % W, y = (i - x) / W, gr = g(x, y); let z = old(i); const low = up(need[R[i]] + gr); if (z < low - 1e-4) z = up(low + (more ? more[i] : 0)); if (P) for (const [x0, y0, x1, y1, h] of P) if (x >= x0 && x <= x1 && y >= y0 && y <= y1) z = Math.max(z, low, h); return z; };
+    // (a room is touched for a foe that has not SPARE over it, and for one of the people only if he truly goes through: an ordinary house is left alone)
+    const want = (i) => { const x = i % W, y = (i - x) / W, gr = g(x, y); let z = old(i); const q = people[R[i]], low = up(Math.max(need[R[i]], q && q + gr > z + 0.005 ? q + HAT : 0) + gr); if (z < low - 1e-4) z = up(low + (more ? more[i] : 0)); if (P) for (const [x0, y0, x1, y1, h] of P) if (x >= x0 && x <= x1 && y >= y0 && y <= y1) z = Math.max(z, low, h); return z; };
     for (let i = 0; i < W * H; i++) { if (R[i] < 0 || m.cells[i]) continue; const z = want(i); if (z > old(i) + 1e-4) { if (!out) { out = new Float32Array(W * H); for (let j = 0; j < W * H; j++) out[j] = m.ceilH ? m.ceilH[j] : 0; } out[i] = z; top = Math.max(top, z); } }
     if (out && mirrored(m) && flat) { m.ceilZ = Math.max(m.ceilZ || 1, top); out = null; }   // (a tall glass is drawn only where one ceiling runs throughout, js/lived160.js)
     else if (out) {
       if (flat) for (let i = 0; i < W * H; i++) if (door(m.cells[i])) out[i] = Math.max(1.06, g(i % W, Math.floor(i / W)) + 1.06);   // a door stays a door's height, the wall over it
+      // a cell with something standing in it (a fallen stone, a counter, a wall that may be broken open) is roofed as the highest room beside it:
+      // else a plate of the old ceiling hangs over it. Stones lying together hand it on to one another
+      const lowBlock = (c) => c.top != null && c.top < top; for (let pass = 0; pass < 6; pass++) { let moved = false; for (let i = 0; i < W * H; i++) { const c = m.cells[i]; if (!c || door(c) || (pass && !lowBlock(c))) continue; const x = i % W; let z = 0; for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) { if (j < 0 || j >= W * H) continue; const d = m.cells[j]; if (!d || (pass && !door(d) && lowBlock(d))) z = Math.max(z, out[j] > 0 ? out[j] : m.ceilZ || 1); } if (z > (out[i] > 0 ? out[i] : m.ceilZ || 1) + 1e-4) { out[i] = z; moved = true; } } if (!moved && pass) break; }
       if (!m.ceilEdgeTex) { const c = m.cells[W] || m.cells[1]; m.ceilEdgeTex = (c && c.tex) || 't_stone'; }
       m.ceilH = out;
     }
-    m._c225 = { out: m.ceilH, sig, base }; return !!out;
+    m._c225 = { out: m.ceilH, z: m.ceilZ, sig, base }; return !!out;
   }
-  // the place as it was before this: a room that is about to be given its own height again (js/lived160.js, its switch turned) must find it so
-  function undo(m) { const c = m && m._c225; if (!c || !c.base) return; if (m.ceilH === c.out) { m.ceilH = c.base.h; if (c.base.z == null) delete m.ceilZ; else m.ceilZ = c.base.z; if (c.base.edge == null) delete m.ceilEdgeTex; } delete m._c225; }
+  // the place as it was before this: a room that is about to be given its own height again (js/lived160.js, js/bore129.js, their switches turned)
+  // must find it so. What somebody else has set since is left to him
+  function undo(m) { const c = m && m._c225; if (!c) return; if (m.ceilH === c.out) { m.ceilH = c.base.h; if (c.base.edge == null) delete m.ceilEdgeTex; } if (m.ceilZ === c.z) { if (c.base.z == null) delete m.ceilZ; else m.ceilZ = c.base.z; } delete m._c225; }
   if (typeof Engine !== 'undefined' && Engine.setMap) { const _set = Engine.setMap; Engine.setMap = function (m) { try { fit(m); } catch (e) { /* as built */ } return _set.apply(this, arguments); }; }
   if (typeof buildAllMaps === 'function') { const _all = buildAllMaps; buildAllMaps = function () { const maps = _all.apply(this, arguments); for (const id in maps) try { fit(maps[id]); } catch (e) { /* as built */ } return maps; }; }
-  return { TOP, LATER, PLACES, SPARE, MAN, fit, undo };
+  return { TOP, LATER, PLACES, SPARE, MAN, topOf, who, fit, undo };
 })();
 if (typeof window !== 'undefined') window.CEIL225 = CEIL225;

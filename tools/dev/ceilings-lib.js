@@ -40,7 +40,7 @@ function ceilingsInPage() {
     const rows = {}, put = (r) => { if (!r) return; const k = r.map + '|' + r.who, q = rows[k]; if (!q || r.over > q.over) rows[k] = Object.assign(r, { n: (q ? q.n : 0) + 1 }); else q.n++; }, maps = Object.values(G.maps).concat(generated());
     const add = (typeof CEIL225 !== 'undefined' && CEIL225.LATER) || {};
     for (const m of maps) { if (!m.ceil || m.outdoor || m.ceil === 'p178_open') continue; Engine.setMap(m);
-      for (const e0 of m.entities) { if (!e0 || (e0.kind !== 'enemy' && e0.kind !== 'npc')) continue; const e = hydrate(Object.assign({}, e0)); if (e.kind === 'enemy' ? !ENEMIES[e.type] : !Engine.sprites[e.sprite]) continue; put(check(m, e, e0.x, e0.y)); }
+      for (const e0 of m.entities) { if (!e0 || (e0.kind !== 'enemy' && e0.kind !== 'npc')) continue; const e = hydrate(Object.assign({}, e0)); if (e0._tall) e.scale = e0._tall; if (e.kind === 'enemy' ? !ENEMIES[e.type] : !Engine.sprites[e.sprite]) continue; put(check(m, e, e0.x, e0.y)); }
       for (const t of SCENES[m.id] || add[m.id] || []) { const sp = m.spawn || { x: 1.5, y: 1.5 }; put(check(m, foe(t), sp.x, sp.y)); }
       if (m.spawn) put(check(m, Object.assign(hydrate({ kind: 'npc', sprite: 'kaelen', x: 0, y: 0 }), { id: 'you, or Kaelen' }), m.spawn.x, m.spawn.y)); }
     return Object.values(rows).sort((a, b) => b.over - a.over);

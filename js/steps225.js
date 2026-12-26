@@ -356,7 +356,7 @@ const STEPS225 = (() => {
   const live = []; let starts = [], crowd = 0, crowdT = 0, capT = -1e9; const capBy = new WeakMap(), hooks = [];
   const time = () => (API.clock ? API.clock() : typeof G !== 'undefined' ? G.time || 0 : 0);
   const listener = () => { const c = typeof Engine !== 'undefined' && Engine.cam; return c ? { x: c.x, y: c.y, dir: c.dir } : null; };
-  const audible = () => typeof Audio_ !== 'undefined' && !!Audio_.ctx && !!Audio_.sfxBus && !Audio_.muted;
+  const audible = () => typeof Audio_ !== 'undefined' && !!Audio_.ctx && Audio_.ctx.state === 'running' && !!Audio_.sfxBus && !Audio_.muted;   // (on a page asleep, sounds would pile up and all be heard as it wakes)
   function hushedAt(x, y, L) {
     try { if (typeof QUIET224 !== 'undefined' && QUIET224 && (QUIET224.hushed(L.x, L.y) || QUIET224.hushed(x, y))) return true; } catch (e) { /* none */ }
     try { if (typeof OFFICE221 !== 'undefined' && OFFICE221 && (OFFICE221.hushed(L.x, L.y) || OFFICE221.hushed(x, y))) return true; } catch (e) { /* none */ }

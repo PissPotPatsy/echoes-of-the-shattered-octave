@@ -96,6 +96,7 @@ const RULES88 = (function () {
     return true;
   }
   const pending = [];   // { type, name, hp, at, x, y, map }
+  let coming = null;    // those on their way through the door with you, while the next place is being put up
   function wireFollow() {
     if (typeof transfer !== 'function') return;
     const _tr = transfer;
@@ -109,13 +110,14 @@ const RULES88 = (function () {
         }
         list.sort((a, b) => a.d - b.d);
       } catch (e) { warnOnce('follow', e); }
-      const r = _tr.apply(this, arguments);
+      coming = list.slice(0, B.FOLLOW_MAX).map(({ e }) => ({ type: e.type, scale: e.scale }));   // (Phase 225: the room you go into is high enough for them, js/ceilings225.js)
+      let r; try { r = _tr.apply(this, arguments); } finally { coming = null; }
       try {
         if (G.mapId !== from && list.length) {
           pending.length = 0;
           const at = { x: Engine.cam.x, y: Engine.cam.y, dir: Engine.cam.dir };
           list.slice(0, B.FOLLOW_MAX).forEach(({ e, d }, i) => {
-            pending.push({ type: e.type, name: e.name || null, hp: e.hp, map: G.mapId, x: at.x, y: at.y, dir: at.dir, t: B.FOLLOW_DELAY + d / Math.max(0.6, e.def.speed) * 0.6 + i * 0.5 });
+            pending.push({ type: e.type, scale: e.scale, name: e.name || null, hp: e.hp, map: G.mapId, x: at.x, y: at.y, dir: at.dir, t: B.FOLLOW_DELAY + d / Math.max(0.6, e.def.speed) * 0.6 + i * 0.5 });
             // it has gone through the door after you: it is not waiting on the other side any more
             e.hidden = true; e.followedOut = true; e.state = 'idle';
           });
@@ -171,6 +173,6 @@ const RULES88 = (function () {
   }
 
   wireBlocks(); wireFalls(); wireFollow();
-  return { TX, TEXTS, B, canFollow, pending, tickFollow };
+  return { TX, TEXTS, B, canFollow, pending, get coming() { return coming; }, tickFollow };
 })();
 if (typeof window !== 'undefined') window.RULES88 = RULES88;

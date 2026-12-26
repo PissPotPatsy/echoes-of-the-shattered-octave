@@ -701,7 +701,7 @@ function checkResonantWall(freq) {
   const w = Engine.pickWall(2.4);
   if (w && w.cell && (w.cell.resonant || w.cell.tex === 't_glassrock')) {
     if (w.cell.resonant || freq === 396) {
-      G.map.set(w.x, w.y, null);
+      G.map.set(w.x, w.y, null); try { CEIL225.fit(G.map); } catch (e) { /* its ceiling is already the room's */ }
       Audio_.sfx.crack();
       msg('The resonant stone splits along its harmonic seam, revealing a hidden chamber!', 'good', 4500);
       unlockAchievement('secret_wall', 'Stone-Tuner', 'Opened a secret resonant wall.');
