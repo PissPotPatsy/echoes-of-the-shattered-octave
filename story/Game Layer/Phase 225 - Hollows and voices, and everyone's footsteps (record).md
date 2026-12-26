@@ -56,7 +56,7 @@ The four fights are entries 14 to 17 of the list he approved at 01:57 (`Phase 22
 | Rocking, forward and back | Book Three, Part Three, l.369 |
 | Carding wool; setting down a cup and picking it up | the approved list |
 
-And ten that are only what people do of a day [PROPOSED]: knocking at a door, sweeping, kneading, rocking a child, waving somebody off, chopping wood, sowing, stirring a pot, brushing the hair, sewing. The Drowned stand in water, so they have the eighteen that are done standing. There is nothing in anybody's hands.
+And ten that are only what people do of a day [PROPOSED]: knocking at a door, sweeping, kneading, rocking a child, waving somebody off, chopping wood, sowing, stirring a pot, brushing the hair, sewing. The Drowned stand in water, so they have the eighteen that are done standing. Those of the Longest Night that sit, sit on the ground. There is nothing in anybody's hands.
 
 ## The Dirge
 
@@ -134,7 +134,8 @@ The owner, at 21:00: "raise the ceilings in the underground areas I notice how t
 - **What the books call low stays low:** the Malting's archive, "a long low room under the kiln" (Book One, l.5124), is eight and a half feet; the tavern (l.1510) is as it was.
 - What hangs from a ceiling goes up with it. Moss and cracks show once on a tall wall, and not again at every storey.
 - Aiming at a head under a high ceiling is mended: the 3D view had thought every room one storey high.
-- It costs nothing that could be measured. Old saves have the new rooms at once.
+- A place where nobody goes through is left as it was. A foe that follows you through a door counts: the Boar is 1.22, and 1.5 with a Legionnaire behind you. A wall broken open, a mod's foe and a foe grown bigger than its kind are counted too.
+- In the classic view at a phone's size, with the processor slowed four times, the Catacombs, the tavern, Lyra's house and the Under-hedge draw no slower than before. Old saves have the new rooms at once.
 - `js/ceilings225.js`; `tools/dev/ceilings.js` measures it all again; `test/ceilings225.test.js` holds it. Every height is a guess [PROPOSED].
 
 ## Mags's two lines
@@ -235,4 +236,12 @@ The four that were red on `main` in Phase 224, and `touches71`, are mended:
 
 ## Checked
 
-CHECKED_HERE
+137 suites were run on the joined branch, each with one browser at a time. The last code of the phase was run again through all the phase's own suites, and through every suite that names a ceiling. All are green but one:
+
+- `gpu18` compares two pages' pictures of the vault to the last dot, and fails now and then, on `main` too (once in two tries tonight).
+
+Suites that were taught, and why: `coopoffice221` waited for the bell's ring on one page only; `props14` caught the rooms with a mirror being a different height with the mirrors taken out, which was a real fault and is mended; `visual` expected a sinking Hollow to fade, and it goes under whole now; `foundation` wants a tavern as low as it was built; `howe79` had not learned that the felt bell is a song weapon (red on `main` too); `story-i18n` lets one new English line wait for its French, on his word of 16 December. The rest of the 329 suites were not run.
+
+**Reviews.** Two reviewers read the joined branch, one the code and one the books and the words, and a third read the ceilings and what came late. What they found is mended: a struck Hollow of the Longest Night could still do harm; the Warden's cracked elbow never showed; a partner gone from the game could wake him; a companion's fighting drew the Hollows to you; a stone plate hung over fallen blocks; two misquoted lines. Filming it found the rest: heads in the ceiling, a name over a face, a fork that hid his, Hollows seated on air.
+
+**How it was made.** Eleven subagents: seven builders (two for the rules, two for the figures, the Wearer, the words and old faults, the footsteps; one of them the ceilings as well), three reviewers and one to film; three lore readers before them. **Skills used:** `octave-phase-cycle`, `octave-foe-fight`, `dispatching-parallel-agents`, `writing-for-agents`, `codebase-design`, `tdd`, `diagnosing-bugs`, `artisan-motion-design`, `verification-before-completion`; the reviewers were given `code-review` and `edge-case-enumeration`.

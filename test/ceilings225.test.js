@@ -53,5 +53,6 @@ let fails = 0, passes = 0; const check = (ok, t) => { if (ok) { passes++; consol
       const o = { relief: !!m.relief }; try { Engine.render([], 0.5); o.classic = +lit().toFixed(2); } catch (e) { o.classic = e.message; } const ch = (m2) => (m2._p12r || []).filter((e) => e._p12r.k === 'chand').map((e) => +(m2.ceilAt(e.x | 0, e.y | 0) - (-e.yOff + e.scale)).toFixed(3)); o.chand = ch(G.maps.mausoleum).concat(ch(G.maps.malting), ch(G.maps.cloister)); return o; });
     check(view.relief && view.classic > 0.5 && view.chand.length >= 3 && view.chand.every((v) => Math.abs(v) < 0.02), 'the classic view draws it, and the chandeliers hang from it ' + JSON.stringify(view));
   }
+  { const g = await page.evaluate(() => [CEIL225.GLASS.slice().sort().join(), [...new Set(PROPS14.MIRRORS.map((q) => q.map))].sort().join()]); check(g[0] === g[1], 'the rooms with a tall glass are the ones js/props14.js hangs one in ' + JSON.stringify(g)); }
   check(!errors.length, 'no page errors ' + errors.slice(0, 3).join(' | ')); console.log(`ceilings225: ${passes} passed, ${fails} failed`); await browser.close(); process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

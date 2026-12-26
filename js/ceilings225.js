@@ -40,7 +40,8 @@ const CEIL225 = (() => {
     catacombs: [[28, 8, 34, 22, 2.6], [16, 10, 22, 19, 2.1], [2, 21, 9, 28, 2.2], [13, 24, 24, 28, 1.9]],
     arena: [[1, 1, 16, 16, 2.6]],                                 // the Trial's pit
   };
-  const mirrored = (m) => { try { return PROPS14.MIRRORS.some((q) => q.map === m.id); } catch (e) { return false; } };
+  const GLASS = ['wickhouse', 'cloister', 'p13h_tarrow', 'lyra_house'];      // the rooms with a tall glass in them (js/props14.js MIRRORS); named here, so that a room is as high whether its glass is hung or not
+  const mirrored = (m) => GLASS.includes(m.id);
   const door = (c) => !!(c && (c.door || c.portal));
 
   // how high one of them stands: by what it is, or (a mod's own foe, js/mods.js) by whose picture it wears; and by its own scale, if it was
@@ -101,6 +102,6 @@ const CEIL225 = (() => {
   function undo(m) { const c = m && m._c225; if (!c) return; if (m.ceilH === c.out) { m.ceilH = c.base.h; if (c.base.edge == null) delete m.ceilEdgeTex; } if (m.ceilZ === c.z) { if (c.base.z == null) delete m.ceilZ; else m.ceilZ = c.base.z; } delete m._c225; }
   if (typeof Engine !== 'undefined' && Engine.setMap) { const _set = Engine.setMap; Engine.setMap = function (m) { try { fit(m); } catch (e) { /* as built */ } return _set.apply(this, arguments); }; }
   if (typeof buildAllMaps === 'function') { const _all = buildAllMaps; buildAllMaps = function () { const maps = _all.apply(this, arguments); for (const id in maps) try { fit(maps[id]); } catch (e) { /* as built */ } return maps; }; }
-  return { TOP, LATER, PLACES, SPARE, MAN, topOf, who, fit, undo };
+  return { TOP, LATER, PLACES, GLASS, SPARE, MAN, topOf, who, fit, undo };
 })();
 if (typeof window !== 'undefined') window.CEIL225 = CEIL225;
