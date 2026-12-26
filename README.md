@@ -75,9 +75,11 @@ There is a person in a Drowned Hollow. It stands in the water washing a plate th
 
 The Dirge has no claw any more. It sings: a line, and a line, and then a silence where the third should be. Sing into the silence, and it has what it lacks. Leave it unanswered three times and it goes on to the naming, four times over, and the name is yours. The Chord-Warden is a statue, and moves only while you do. Stand still and it is stone, even with the fork over your head. And the Hollows of the Longest Night do nobody any harm now: each is busy with something it used to do at home.
 
+And the ceilings underground are higher. Nobody goes through the stone any more: the Weaver has her head again, and a Steam Golem in the deep vaults is all there.
+
 You can hear who is coming. Everyone who walks has a step of their own, on stone, boards, grass, mud, snow or water, and by what they are made of: a child, a man in plate, a hound at your back, a Steam Golem a long way off and getting nearer.
 
-<img src="screenshots/p225-hollows-and-voices.jpg" alt="Five pictures from the game: a Drowned Hollow with the dark thing coming apart above its open mouth; the Hollows of the Longest Night by lamplight, each at a different household task; the Dirge with the name Wren Ashby on the screen; the marble Chord-Warden with its fork raised; and the Wearer, made of air, with the fields showing through it" width="100%">
+<img src="screenshots/p225-hollows-and-voices.jpg" alt="Six pictures from the game: a Drowned Hollow with the dark thing coming apart above its open mouth; the Hollows of the Longest Night by lamplight, each at a different household task; the Dirge with its ring of white faces open in the silence; the marble Chord-Warden with its fork raised; the Wearer, made of air, with the wall showing through it; and the Phantom Weaver standing whole under a high ceiling" width="100%">
 
 ## Also new: the Quiet Faith
 
