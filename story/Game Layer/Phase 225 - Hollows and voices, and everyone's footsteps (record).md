@@ -109,6 +109,34 @@ His new painting is in, as he ruled at 17:39. It had been a man in a long brown 
 
 It has a moving figure now: it walks, listens, reaches and comes apart. The books give it no blow, so every pose is added. **Its fight and its scenes are as they were.** Its new way of fighting is entry 19, and comes later. When it is gone it leaves nothing: "there was nothing in the moss in front of her at all" (l.6126).
 
+## Things you can see through
+
+The Dirge, the Quiets and the Hollow mourners were drawn full of small holes, like a sieve, to look half there. They are drawn the way the Wearer is now, truly see-through, in both views and as they die. **A Drowned Hollow is not a ghost.** It is a living person (Book One, l.4157), so it is solid now, throws a shadow, leaves prints, and its breath shows in the cold.
+
+## The ceilings underground
+
+The owner, at 21:00: "raise the ceilings in the underground areas I notice how the chord warden and dirge are floating through the ceiling". Every place with a roof was gone through, and everybody who stands there or can come there was measured against it, in their tallest pose. A hundred and nine went into the stone somewhere. Now nobody does.
+
+| Place | Who went through | It was | It is |
+|---|---|---|---|
+| The deep vaults | the Steam Golem, gone from the waist up | 1.0 | 2.2 and more |
+| The Whisper Catacombs | the Weaver's head | 1.0 | 1.7 to 2.6 |
+| The Mausoleum | the Chord-Wardens, the Dirge, the Requiem | 1.0 | 1.8 to 2.8 |
+| Singers' Howe | the Dirges | 1.0 | 1.7 to 2.0 |
+| The Under-hedge, and each day's own floors | a Proctor's pole, and others | 1.0 to 1.25 | 1.5 and more |
+| The Malting | the Proctor | 1.0 to 1.7 | 1.5 to 1.7 |
+| The Belfry | the Dirge | 3.3 | 3.6 |
+| The Trial | the Steam Golem | 1.0 | 2.6 |
+| The Cloister's vestry | the Aegis | 1.2 | 1.55 |
+| Lyra's house | a Legionnaire | 1.3 | 1.5 |
+
+- One is a man's height. Halls are higher than passages, and no two rooms in a row are the same. A door keeps a door's height, with the wall over it.
+- **What the books call low stays low:** the Malting's archive, "a long low room under the kiln" (Book One, l.5124), is eight and a half feet; the tavern (l.1510) is as it was.
+- What hangs from a ceiling goes up with it. Moss and cracks show once on a tall wall, and not again at every storey.
+- Aiming at a head under a high ceiling is mended: the 3D view had thought every room one storey high.
+- It costs nothing that could be measured. Old saves have the new rooms at once.
+- `js/ceilings225.js`; `tools/dev/ceilings.js` measures it all again; `test/ceilings225.test.js` holds it. Every height is a guess [PROPOSED].
+
 ## Mags's two lines
 
 She has been "deaf since the day she was born" (Book One, l.1327). As he ruled:
