@@ -20,9 +20,20 @@ As first made, 13 of the 24 could not be finished. A gallery is one cell wide, e
 - `test/cymatic.test.js` (new) installs every pack in the running game and walks every dungeon from the stair by the game's own `solidAt()`. On the packs of 4 December it fails, with 13; on these it passes, 24 of 24, with no error or warning from the validator and no page error.
 - The two frozen places are untouched: today's plans differ from `js/heights92_grid.js` in 4 of 36,160 cells and from `js/rift100_grid.js` in 26 of 49,476.
 
-## For the owner's ruling
+## For the owner's ruling: the books say otherwise in places
 
-- **[PROPOSED]** that catacombs and deeps lie under each great city, and their names ("Sol-Luminary: catacomb stair 41"). No book was used as their source, and they are kept out of the story for that reason.
-- They have no enemies, no finds and no people: the balance is his to set.
+The packs were made on 4 December from the cities' notes alone, without reading the books for each place. The review of 25 December read them. **So this is not merged: he rules first.**
 
-Skills used: octave-phase-cycle, dispatching-parallel-agents, test-driven-development, verification-before-completion.
+| City | What the packs say | What the books say |
+|---|---|---|
+| **Sol-Luminary** | two catacombs and a shaft into the deeps under it | **It cannot be.** The city hangs on nine chains, "its narrow bottom dangling far down over a gulf of nothing between the peaks" (Book Two, Part Two Ch8-14, l.545; again Book Four, Part Two Ch5-8, l.98). Vol VIII dropped a cavern under it for this reason once already (Phase 94, the Anchorage) |
+| **Port Cantabile** | catacombs under it | The dead "go to the water"; the old burial caves are above the Salt Stair, and long full (Book Two, Part One Ch4-7, l.124) |
+| **Bastion Fortis** | catacombs with niches | "Peak-folk bury their dead standing" (Series Bible, l.213) |
+| **Whisper-Grove** | new catacombs under it | The Whisper Catacombs are canon (Series Bible, l.225) and already in the game (`js/maps.js`) |
+| Oakhaven, Cinderhold, Sandglass Bazaar, Null-Watch | catacombs and deeps | no contradiction found by the review; still **[PROPOSED]** |
+
+- **Recommended:** drop Sol-Luminary, Port Cantabile, Bastion Fortis and Whisper-Grove, and keep the other four as [PROPOSED] extras.
+- Looked at, any catacomb wall says "Somebody has strung lilac thread across the skulls" (`js/game.js` wallLabel): the Whisper Catacombs' own words, wrong anywhere else. It needs a line of its own if any pack stays.
+- The dungeons have no enemies, no finds and no people, against the rule of 12 December (nothing empty). The balance is his to set.
+
+Skills used: octave-phase-cycle, dispatching-parallel-agents, test-driven-development, code-review.

@@ -2535,7 +2535,7 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
 
 #### The dungeons under the great cities (25 Dec; `story/Game Layer/The dungeons under the great cities (record).md`)
 - **Ruled (the owner, 4 Dec):** only a region's largest city is laid out by its note.
-- **Invented [PROPOSED]:** that catacombs and deeps lie under the eight great cities, and the names of their stairs. They are optional packs (Options, Mod dungeons), not part of the story; no book was used as their source.
+- **Invented [PROPOSED]:** that catacombs and deeps lie under the eight great cities, and the names of their stairs. They are optional packs (Options, Mod dungeons), not part of the story. **Waiting for his ruling:** Sol-Luminary hangs over a gulf (Book Two, Part Two Ch8-14, l.545) and can have nothing under it; Port Cantabile gives its dead to the water (Book Two, Part One Ch4-7, l.124); the Peaks bury theirs standing (Series Bible, l.213); Whisper-Grove has the Whisper Catacombs already (Series Bible, l.225).
 - **Put right:** 13 of the 24 dungeons could not be finished, because a lamp or a tomb shut a gallery one cell wide. All 24 can now. They had never been on `main`.
 
 #### Phase 224: the Quiet Faith, and the Aegis's cloak (25 Dec; `story/Game Layer/Phase 224 - The Quiet Faith, and the Aegis's cloak (record).md`)
