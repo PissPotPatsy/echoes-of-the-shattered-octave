@@ -183,7 +183,7 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       const one = r.voice[0]; assert.ok(one > 0, JSON.stringify(r)); for (const k of ['none', 'ring', 'bell']) assert.equal(r[k][0], one * 2, k + ' ' + JSON.stringify(r));
     });
     await step('voiceless, with a sword and nothing else, it can still be beaten before it names you more than once', async () => {
-      const r = await Q(() => { __stage(); const e = __foe('dirge', 3, 0, { hp: ENEMIES.dirge.hp }); G.player.voice = 0; let sd = 77; const R0 = Math.random; Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647; let t = 0; for (; t < 60 * 60 && !e.dead; t++) { G.player.voice = 0; if (__d() < 1.6 && G.attack.t <= 0) attack('slash right'); update(1 / 60); } Math.random = R0; return { t: t / 60, lost: 400 - G.player.hp, dead: e.dead }; });
+      const r = await Q(() => { __stage(); const e = __foe('dirge', 3, 0, { hp: ENEMIES.dirge.hp }); G.player.voice = 0; let sd = 77; const R0 = Math.random; Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647; let t = 0; for (; t < 60 * 60 && !e.dead; t++) { G.player.voice = 0; G.keys = __d() > 1.15 ? { w: true } : {}; if (__d() < 1.6 && G.attack.t <= 0) attack('slash right'); update(1 / 60); } G.keys = {}; Math.random = R0; return { t: t / 60, lost: 400 - G.player.hp, dead: e.dead }; });
       assert.ok(r.dead && r.lost <= 14, JSON.stringify(r));
     });
     await step('two at once are not made impossible: the one Song serves for both, they do not name you together, and the Murmur is enough for each', async () => {
