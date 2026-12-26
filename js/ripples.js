@@ -134,7 +134,8 @@ const RIPPLES = (() => {
   }
 
   // ---- things seen by watching rather than hearing: foes' footfalls, doors that move -----------------
-  function quietFoe(e) { const d = e.def || {}; return !!(d.quiet || d.hushkin || d.faith); }   // the Hush makes no sound, so it makes no ripple; (Phase 224) nor do the Quiet Faith
+  // the Hush makes no sound, so it makes no ripple; (Phase 224) nor do the Quiet Faith; (Phase 225) nor does anything whose feet are not heard (js/steps225.js)
+  function quietFoe(e) { const d = e.def || {}; return !!(d.quiet || d.hushkin || d.faith || (typeof STEPS225 !== 'undefined' && STEPS225.silent(e))); }
   function tick() {
     if (!set.on || typeof G === 'undefined' || !G.map || !G.ents || G.state !== 'play') return;
     const L = listener(); if (!L) return;

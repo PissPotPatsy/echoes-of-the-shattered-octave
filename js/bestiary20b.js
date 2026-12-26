@@ -476,7 +476,7 @@ const BEASTB = (() => {
     const key = name + ':' + v + ':' + (pose || '');
     const hit = cache.get(key);
     if (hit) { hit.used = ++stamp; return hit.sprite; }
-    const sprite = render(name, v, pose || '');
+    const sprite = SPECIES[name].picture ? SPECIES[name].picture(v, pose || '') : render(name, v, pose || '');
     if (!sprite) return null;
     evict(sprite.data.byteLength);
     cache.set(key, { sprite, used: ++stamp }); bytes += sprite.data.byteLength;
@@ -872,54 +872,16 @@ const BEASTB = (() => {
   });
 
   // ---------------------------------------------------------------- The Wearer
-  // It wears Tobin Ashgrove: his long brown coat hanging open on a body of shadow, a pale face with a
-  // cantor's mark on the brow, long arms and clawed, pale-lit hands. Attack: the arms flung wide (a1),
-  // then the lunge with both claws reaching (a2).
-  SP.wearer = humanoid({
-    W: 132, axT: 66, knee: 104, hip: 70,
-    pose(pose) { if (pose === '_a2') return { atk: 2, lean: 9 }; return bipedPose(pose); },
-    patches: { cloth: [8, 50, 14, 60], dark: [26, 60, 12, 40], sleeve: [2, 40, 8, 30], hair: [18, 2, 6, 14] },
-    sil: [[[18, 0], [44, 0], [46, 22], [52, 28], [52, 70], [56, 126], [8, 126], [12, 70], [11, 28], [16, 22]]],
-    lift: [
-      { poly: [[[0, 26], [13, 26], [13, 106], [0, 106]]], axis: 13.5 },
-      { poly: [[[50, 26], [63, 26], [63, 106], [50, 106]]], axis: 49.5 },
-    ],
-    body: { mask: [[[0, 22], [63, 22], [63, 127], [0, 127]]], depth: (y, al) => (y < 60 ? al * 0.6 : al * 0.66), fwd: y => 0 },
-    head: { mask: [[[16, 0], [46, 0], [46, 24], [16, 24]]], depth: (y, al) => al * (y < 6 ? 0.55 + y * 0.07 : 0.9), fwd: y => (y < 8 ? -2 : 0) },
-    cuts: {
-      armR: [[[[0, 26], [13, 26], [13, 106], [0, 106]]], [8, 30]],
-      armL: [[[[50, 26], [63, 26], [63, 106], [50, 106]]], [55, 30]],
-      clawR: [[[[0, 78], [12, 78], [12, 104], [0, 104]]], [6, 80]],
-      clawL: [[[[51, 80], [63, 80], [63, 104], [51, 104]]], [57, 82]],
-      legR: [[[[13, 108], [31, 108], [31, 160], [13, 160]]], [22, 110]],
-      legL: [[[[31, 108], [51, 108], [51, 160], [31, 160]]], [41, 110]],
-    },
-    legs(x) { stride(x, x.S.cut.legR, x.S.cut.legL, -9, 10, 110, 7); },
-    back(B, S) {
-      // the back of his head: hair, no face, no mark; the coat's back is whole (no open front)
-      paintOut(B, [[[22, 4], [42, 4], [42, 24], [22, 24]]], S.pt.hair, { grain: 0.6, smooth: 30 });
-      paintOut(B, [[[20, 28], [44, 28], [46, 124], [18, 124]]], S.pt.cloth, { grain: 0.45, smooth: 200, like: S.pt.cloth.mean, tol: 50 });
-      const ax = Math.round(S.ax);
-      for (let y = 30; y < 124; y++) { const i = y * B.w + ax; if (L.solidPx(B.data[i])) B.data[i] = mul(B.data[i], 0.7); }
-    },
-    dress(x) {
-      const { C, S, th, axT, P, v } = x, shY = x.row(30), sw = (P.swing || 0) * 10;
-      if (!x.atk) { hangArm(C, S.cut.armR, th, axT, P, v, -21, shY, sw, 21); hangArm(C, S.cut.armL, th, axT, P, v, 21, shY, -sw, 22); return; }
-      const wide = x.atk === 1;
-      for (const s of [-1, 1]) {
-        const hand = wide ? { f: 4, l: s * 54, y: x.row(58) } : { f: 34, l: s * 9, y: x.row(48) };
-        arm(x, { f: 0, l: s * 20, y: shY }, hand, { w0: 9, w1: 8, w2: 6, bend: wide ? 0 : -4, id: s < 0 ? 30 : 34, hand: s < 0 ? S.cut.clawR : S.cut.clawL, handRot: wide ? -s * 70 : -s * 20 });
-      }
-    },
-  });
-
-  // A painted arm swung as one piece from its shoulder toward a body-frame direction (it foreshortens
-  // when it points at the viewer). Used by the long-armed horrors.
-  function swingArm(x, cut, sh, dir, o) {
-    o = o || {};
-    drawAlong(x.C, cut, x.th, x.axT, sh, dir, { dz: (o.dz == null ? x.front : o.dz) + 1, id: o.id || 30, shade: x.back && !o.keep ? 0.82 : 1, ky: o.ky });
-  }
-  const down = (sw, out) => ({ f: sw || 0, l: out || 0, up: -1 });
+  // (Phase 225) made of air: "her father's height, her father's stoop ... with the willow-dark showing straight through it" (Book
+  // One l.6072). It has a moving figure (js/figs222.js), and its turned views are that figure's own pictures, seen from the side
+  // asked for and set in the pose frame's height; the back is the side away from what light there is. The hand-cut rig of the man in the brown coat went with him.
+  SP.wearer = { picture(v, pose) {
+    const WR = typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER, idle = Engine.sprites.wearer; if (!WR || !idle) return null;
+    const [mv, i] = { '': ['idle', 0], _w1: ['walk', 3], _w2: ['walk', 8], _a1: ['wind', 8], _a2: ['strike', 4] }[pose], s = WR.small(MOVES221.getFrame('wearer', mv, i, v, true));
+    const fr = Engine.sprites['wearer' + pose] || idle, hs = fr === idle ? (idle.hs || 1) : (fr.hs || fr.h / idle.h), h = Math.round(hs * idle.h), data = new Uint32Array(s.w * h), k = [1, 0.97, 0.92, 0.85, 0.78][v];
+    for (let y = Math.max(0, h - s.h); y < h; y++) for (let x = 0; x < s.w; x++) { const p = s.data[(y - h + s.h) * s.w + x]; if (p >>> 24) data[y * s.w + x] = ((p & 0xff000000) | (((p >>> 16) & 255) * k) << 16 | (((p >>> 8) & 255) * k) << 8 | ((p & 255) * k)) >>> 0; }
+    return { w: s.w, h, data, hs, cx: s.cx, dy: 0, air: true };
+  } };
 
   // ---------------------------------------------------------------- A Hollow (the Long Night's foe)
   // The Book One Hollow drawing walked as a foe (js/longnight17.js): a gaunt, pale, barefoot figure in

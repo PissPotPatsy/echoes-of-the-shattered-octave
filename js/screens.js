@@ -460,14 +460,20 @@ const SCREENS = (function () {
     p2_silent: 'The Kestrel lifts from the burning, greening town on a rope full of children. Over the Hedge, pale shapes of the town\'s dead rise in the mist, still speaking.',
     p2_plain: 'The Kestrel lifts from the burning, greening town on a rope full of children, while the whole town stands in the mud and waves it away.',
     b1_herald: 'A lone herald walks a mist-bound road at dusk with a lantern and a writ, nine miles to read it aloud, a crashed ship and the Mausoleum of Chords behind.',
-    b1_follow: 'In the deep woods by the Mausoleum of Chords, a nine-foot bronze automaton stands beside Sable, holding a red choir cloak to its chest.',
-    b1_calmed: 'In the Cloister of the Lost Choir an automaton kneels beneath eleven empty pegs, chiming to nobody, while the wrecked ship smokes in the woods beyond.',
+    b1_follow: 'In the deep woods by the Mausoleum of Chords, a nine-foot bronze automaton stands beside Sable, a child\'s red choir cloak hanging over the fingers of its left hand.',
+    b1_calmed: 'In the Cloister of the Lost Choir an automaton kneels by a row of eleven pegs with its hand over the last, where a red choir cloak hangs, chiming to nobody, while the wrecked ship smokes in the woods beyond.',
     b1_destroyed: 'In the deep woods, scattered bronze plates from a broken automaton, and a red choir cloak folded on the ground.',
     b1_none: 'The deep woods at dusk by the Mausoleum of Chords, a wrecked ship smoking, and an empty alcove with eleven bare pegs.',
   };
   const ENDING_FALLBACK_ALT = 'The Oakhaven oaks over the burning town, and a skyship leaving.';
 
   function crowd(x, n, R, col) { for (let i = 0; i < n; i++) { const px = 6 + (i / n) * 308 + R() * 4; figure(x, px, 176 + R() * 4, 9 + R() * 4, col); if (R() < 0.35) { x.strokeStyle = col; x.lineWidth = 1; x.beginPath(); x.moveTo(px + 2, 168); x.lineTo(px + 6, 160 - R() * 4); x.stroke(); } } }
+  // a child's choir cloak hung by its collar from (px, top), w wide at the shoulder, h long: it falls in three folds
+  function cloak(x, px, top, w, h) {
+    x.fillStyle = '#9a1c18'; x.beginPath(); x.moveTo(px - w / 2, top); x.lineTo(px + w / 2, top); x.lineTo(px + w * 0.72, top + h); x.lineTo(px + w * 0.2, top + h - 1.5); x.lineTo(px - w * 0.25, top + h); x.lineTo(px - w * 0.7, top + h - 1); x.closePath(); x.fill();
+    x.fillStyle = '#c42a22'; x.fillRect(px - w / 2, top, w, 2.5); x.fillRect(px - w * 0.12, top + 2, 1.4, h - 4);
+    x.fillStyle = '#5e100e'; x.fillRect(px - w * 0.34, top + 3, 1, h - 5); x.fillRect(px + w * 0.28, top + 3, 1, h - 6);
+  }
   const END = {
     p2(x, R, v) {
       // the rope down from the ship, children climbing four to a line
@@ -503,12 +509,19 @@ const SCREENS = (function () {
         x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.moveTo(158, 168); x.lineTo(120, 176); x.lineTo(130, 178); x.lineTo(162, 170); x.fill();
       } else if (v === 'b1_follow') {
         x.fillStyle = '#05080a'; x.fillRect(142, 114, 20, 6); x.fillRect(146, 118, 12, 46); x.fillRect(142, 124, 6, 26); x.fillRect(158, 124, 6, 26); x.beginPath(); x.arc(152, 108, 7, 0, 6.3); x.fill(); x.fillRect(148, 164, 4, 14); x.fillRect(154, 164, 4, 14);
-        x.fillStyle = '#9a1c18'; x.fillRect(150, 130, 8, 16); x.fillStyle = '#c42a22'; x.fillRect(150, 130, 8, 3);
-        figure(x, 182, 178, 26, '#030405'); glow(x, 152, 140, 40, '255,110,80', 0.18);
+        x.fillStyle = '#b9a4ec'; x.fillRect(151, 107, 2, 2);   // the one lilac light: it is facing you, so its left hand is on your right
+        // (Phase 225) the red cloak hangs over the fingers of its left hand (Book One l.4846), not at its chest
+        glow(x, 162, 156, 26, '255,110,80', 0.2);
+        cloak(x, 161, 149, 9, 17); x.fillStyle = '#05080a'; for (let i = 0; i < 3; i++) x.fillRect(158 + i * 2.4, 148, 1.5, 3.4);
+        figure(x, 186, 178, 26, '#030405');
       } else if (v === 'b1_calmed') {
-        x.fillStyle = '#05080a'; x.fillRect(100, 118, 120, 3); for (let i = 0; i < 11; i++) { x.fillStyle = '#1a2026'; x.fillRect(104 + i * 10.4, 118, 2, 9); }
-        x.fillStyle = '#05080a'; x.beginPath(); x.arc(160, 150, 6, 0, 6.3); x.fill(); x.fillRect(154, 154, 14, 18); x.fillRect(146, 164, 30, 7); x.fillRect(172, 150, 4, 16);
-        glow(x, 160, 140, 50, '200,210,255', 0.2);
+        glow(x, 156, 140, 50, '200,210,255', 0.2);
+        x.fillStyle = '#05080a'; x.fillRect(96, 118, 100, 3); for (let i = 0; i < 11; i++) { x.fillStyle = '#1a2026'; x.fillRect(100 + i * 8.8, 118, 2, 9); }
+        // (Phase 225) the red cloak is on the eleventh peg, and the kneeling Aegis has its hand over it (js/data.js aegis_wg, js/grove.js)
+        glow(x, 189, 134, 24, '255,110,80', 0.2); cloak(x, 189, 125, 9, 18);
+        x.fillStyle = '#05080a'; x.beginPath(); x.arc(162, 146, 6, 0, 6.3); x.fill(); x.fillRect(155, 151, 14, 20); x.fillRect(145, 164, 28, 7); x.fillRect(151, 152, 4, 15);
+        x.strokeStyle = '#05080a'; x.lineWidth = 4; x.lineJoin = 'round'; x.beginPath(); x.moveTo(167, 154); x.lineTo(179, 144); x.lineTo(187, 125); x.stroke(); x.fillRect(184, 121, 10, 4.5);
+        x.fillStyle = '#b9a4ec'; x.fillRect(164, 145, 2, 2);
       } else if (v === 'b1_destroyed') {
         x.fillStyle = '#10161a'; for (let i = 0; i < 9; i++) { x.save(); x.translate(120 + R() * 80, 160 + R() * 14); x.rotate(R() * 3); x.fillRect(0, 0, 6 + R() * 12, 3 + R() * 6); x.restore(); }
         x.fillStyle = '#7a5a30'; x.beginPath(); x.arc(158, 166, 6, 0, 6.3); x.fill();

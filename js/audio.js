@@ -145,11 +145,22 @@ const Audio_ = (() => {
     const t = ctx.currentTime, g = hush.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t);
     g.linearRampToValueAtTime(to, t + down); g.setValueAtTime(to, t + down + hold); g.linearRampToValueAtTime(1, t + down + hold + up);
   }
-  // only the Steam Golem lets off steam; the rest of the armoured (the Aegis, the Chord-Wardens, the Pressman) are iron
-  // and stone. With no foe named (an old call), the Steam Golem is meant: it is the first of them
+  // only the Steam Golem lets off steam; the rest of the armoured (the Aegis, the Pressman) are iron, and a Chord-Warden is
+  // stone (below). With no foe named (an old call), the Steam Golem is meant: it is the first of them
   function steamy(def) { return !def || def.sprite === 'golem' || /steam/i.test(String(def.name || '')); }
+  // (Phase 225, the owner, 25 Dec 2026 17:39) a Chord-Warden's body is marble, and sounds of nothing else: knocks, grinding, grit, and no
+  // note anywhere in it. What rings is its fork, and js/warden225.js sounds that. ev: alert, turn, step, attack, hurt, death
+  const STONE = {
+    alert: () => { noiseBurst(0.9, 0.34, 150, 1.1, 'lowpass'); later(() => noiseBurst(0.5, 0.16, 520, 2.4, 'bandpass'), 180); },
+    turn: () => { noiseBurst(0.7, 0.16, 420, 2.2, 'bandpass'); noiseBurst(0.8, 0.18, 130, 0.9, 'lowpass'); },
+    step: () => { noiseBurst(0.22, 0.5, 120, 1.1, 'lowpass'); noiseBurst(0.07, 0.16, 700, 1.2, 'bandpass'); },
+    attack: () => { noiseBurst(0.3, 0.5, 140, 1, 'lowpass'); noiseBurst(0.1, 0.18, 900, 1, 'bandpass'); },
+    hurt: () => { noiseBurst(0.06, 0.26, 1100, 1.6, 'bandpass'); later(() => noiseBurst(0.12, 0.05, 2600, 0.9, 'bandpass'), 70); },   // the knock, and grit
+    death: () => { noiseBurst(0.7, 0.5, 130, 0.8, 'lowpass'); for (const [ms, f] of [[190, 480], [420, 330], [610, 620], [900, 260], [1150, 900]]) later(() => noiseBurst(0.16, 0.24, f, 1.3, 'bandpass'), ms); },
+  };
   function famOf(def) {
     if (!def) return 'man';
+    if (def.sprite === 'warden') return 'stone';
     if (def.core) return 'core';
     if (def.cacophony) return 'beast';
     if (def.quiet || def.hushkin) return 'quiet';
@@ -167,6 +178,7 @@ const Audio_ = (() => {
     enemy: (def, ev) => {
       if (def && def.faith) return;   // (Phase 224) the Quiet Faith make no sound at all, noticing you, struck or dying (js/data.js); the blows themselves are still heard
       const fam = famOf(def);
+      if (fam === 'stone') { if (STONE[ev]) STONE[ev](); return; }
       if (ev === 'alert') {
         if (fam === 'core') { sfx.bell(); return; }
         if (fam === 'beast') { sfx.hound(); return; }
@@ -221,7 +233,7 @@ const Audio_ = (() => {
     bell: () => bellStrike(440, 0.1, 2.0),
     bellDie: () => { bellStrike(440, 0.11, 2.8, 0.68); noiseBurst(0.25, 0.12, 1800, 0.6, 'bandpass'); },
     // the Steam Golem: iron, and steam let off
-    golem: (def) => { noiseBurst(0.6, 0.3, 500, 0.5, 'lowpass'); tone(60, 0.5, 0.3, 'square', 40); later(() => noiseBurst(0.05, 0.18, 1300, 3, 'bandpass'), 260); if (steamy(def)) noiseBurst(0.7, 0.05, 4200, 0.7, 'highpass'); },
+    golem: (def) => { if (def && famOf(def) === 'stone') { STONE.alert(); return; } noiseBurst(0.6, 0.3, 500, 0.5, 'lowpass'); tone(60, 0.5, 0.3, 'square', 40); later(() => noiseBurst(0.05, 0.18, 1300, 3, 'bandpass'), 260); if (steamy(def)) noiseBurst(0.7, 0.05, 4200, 0.7, 'highpass'); },
     hurt: () => { noiseBurst(0.2, 0.35, 180, 1, 'lowpass'); tone(130, 0.3, 0.2, 'sawtooth', 70); },
     door: () => { tone(120, 0.5, 0.12, 'sawtooth', 70); noiseBurst(0.4, 0.1, 500, 0.5, 'lowpass'); },
     // a floorboard giving under a foot (js/boards82b.js), and glass breaking (js/boar48.js): both were asked for and never made

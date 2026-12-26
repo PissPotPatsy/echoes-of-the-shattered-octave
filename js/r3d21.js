@@ -574,10 +574,10 @@ vec4 r3dLandmarks(float az, float te) {
     }
     // level 0 in RGBA bytes: alpha 0 transparent (CPU alpha <= 100), 255 opaque, 128 opaque and emissive
     function level0(sp) {
-      const n = sp.w * sp.h * 4, out = new Uint8Array(n), d = sp.data, emit = sp.emit;
+      const n = sp.w * sp.h * 4, out = new Uint8Array(n), d = sp.data, emit = sp.emit, cut = sp.air ? 60 : 100;
       for (let i = 0, o = 0; i < d.length; i++, o += 4) {
         const px = d[i], a = px >>> 24;
-        if (a <= 100) continue;
+        if (a <= cut) continue;
         out[o] = px & 255; out[o + 1] = (px >>> 8) & 255; out[o + 2] = (px >>> 16) & 255; out[o + 3] = emit && emit[i] ? 128 : 255;
       }
       return out;
@@ -1721,7 +1721,7 @@ void main() {
       const lr = (e.elite ? L[0] + 28 : L[0]) / 255, lg = (e.elite ? L[1] + 20 : L[1]) / 255, lb = L[2] / 255;
       const glowEnt = e.glow > 0.3 || e.animGlow > 0.3 || !!e.glassLamp || e.item === 'shard' || e.item === 'core';
       instTmp.sprite = sp; instTmp.x = e.x; instTmp.y = e.y; instTmp.z = bottom * ZK; instTmp.w = wGL; instTmp.h = hGame * ZK;
-      instTmp.cx = sp.cx == null ? 0.5 : sp.cx; instTmp.flip = !!dirl.flip; instTmp.skew = e.animSkew || 0; instTmp.alpha = alpha; instTmp.mode = 'upright';
+      instTmp.cx = sp.cx == null ? 0.5 : sp.cx; instTmp.flip = !!dirl.flip; instTmp.skew = e.animSkew || 0; instTmp.alpha = sp.air ? alpha * 0.6 : alpha; instTmp.mode = 'upright';   // (Phase 225: a figure made of air, thinned by the dither here; js/sprites21.js blends it)
       instTmp.fi = fi; instTmp.light = [lr, lg, lb]; instTmp.hurt = e.animHurt || 0; instTmp.flash = !!e.flash; instTmp.mat = glowEnt ? MAT.glow : MAT.sprite;
       instTmp.glowEnt = glowEnt; instTmp.ent = e;
       sub(instTmp);

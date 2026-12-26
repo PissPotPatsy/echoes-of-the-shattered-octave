@@ -663,7 +663,9 @@ const FAITH_DOWN = 'He lays his sickle down flat in front of him and folds over 
 function faithDown(e) { if (e.type !== 'deacon') msg(FAITH_DOWN, 'voice', 7000); }   // 'voice': a co-op guest is sent it, as the proctor's line
 function killEnemy(e, byGlass) {
   e.dead = true; e.solid = false; e.hidden = true; G.player.kills++; G.player.xp += e.def.xp;
-  if (e.def.nobell) officeDown(e);
+  const own = e.def.own && typeof FIGHTS225 !== 'undefined' && FIGHTS225.of(e), last = own && own.last && own.last(e);   // (Phase 225) a foe with a fight of its own may have its own dying line (js/fights225.js)
+  if (last) msg(last, 'good', 5000);
+  else if (e.def.nobell) officeDown(e);
   else if (e.def.core && e.name) {
     Audio_.sfx.bellDie();
     G.ledger.push({ name: e.name, where: G.map.name, day: G.day });
@@ -835,7 +837,9 @@ function castSong(id) {
   // a quiet eats the air
   for (const e of G.ents) if (e.kind === 'enemy' && !e.dead && !e.hidden && e.def.quiet && dist2(e.x, e.y, Engine.cam.x, Engine.cam.y) < 16) { msg('You open your mouth and nothing comes out. The air here cannot carry it.', 'bad'); return; }
   if (wildsSilenced()) return;
-  if (id === 'murmur') { G.murmurT = 4; addNoise(s.noise); Audio_.sfx.murmur(); msg('You murmur, low, inside the Narrow.', '', 1500); return; }
+  // (Phase 225) a Dirge hears what is sung to it, the Murmur too: over a line, or into the gap where a line is missing (js/dirge225.js)
+  const heard = () => { if (typeof DIRGE225 !== 'undefined' && DIRGE225) DIRGE225.sung(id, Engine.cam.x, Engine.cam.y, false); };
+  if (id === 'murmur') { G.murmurT = 4; addNoise(s.noise); Audio_.sfx.murmur(); msg('You murmur, low, inside the Narrow.', '', 1500); heard(); return; }
   if (p.voice < s.cost) { msg('Your voice is torn. There is nothing left in it.', 'bad'); return; }
   if (s.noise >= 2.5 || id === 'name') exposeDisguise('A patrol hears your forbidden Song.');
   p.voice -= s.cost; addNoise(s.noise); G.song.t = 0.7; fx('song', 600); G.songFx = 0.6;
@@ -857,6 +861,7 @@ function castSong(id) {
     best.nameRead = true; killEnemy(best, false);
   }
   else if (s.custom && typeof executeCustomSong === 'function') executeCustomSong(s);   // composed Songs (Spellmaker) were paid for but never sung
+  heard();
 }
 
 // ---------------------------------------------------------------- Oakhaven law (player data is included in existing saves)
