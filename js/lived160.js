@@ -487,6 +487,7 @@ const LIVED160 = (() => {
     const R = ROOMS[m.id]; if (!R) return false;
     if (!on()) { restore(m); return false; }
     if (m._l160s) return false;
+    try { if (window.CEIL225) window.CEIL225.undo(m); } catch (e) { /* as it stands */ }
     const orig = { ceilH: m.ceilH ? new Float32Array(m.ceilH) : null, ceilZ: m.ceilZ, ceilEdgeTex: m.ceilEdgeTex, floor: m.floor, cells: [] };
     // a room with one of Phase 14's tall mirrors keeps one ceiling height for the whole room (map.ceilZ): the engine draws
     // a mirror only on a map without relief, and a ceiling that changes cell by cell is relief (Phase 165)
