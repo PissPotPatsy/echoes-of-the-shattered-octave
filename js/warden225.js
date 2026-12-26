@@ -67,8 +67,8 @@ const WARDEN225 = (() => {
   const has = (k) => { try { return Object.values(MOVES221.FIGS).some((F) => F.sheet.sprite === 'warden' && F.MOVES[k]); } catch (e) { return false; } };
   const BR = 0.9, UP = 0.3;                                        // seconds the arm takes to come down, and of the ring's end it takes to stand up again, in the picture
   function show(e) {
-    if (!kindOf(e) || e.dead || e.stun > 0) return null; const o = doing(e), br = e._m225br == null ? BR : ANIM.T - e._m225br;
-    if (br >= 0 && br < BR && has('breaks')) return { mv: 'breaks', u: br / BR }; if (!o) return { mv: 'still', u: 0 }; const u = clamp(o.t / o.dur, 0, 1);
+    if (!kindOf(e) || e.dead || e.stun > 0) return null; const o = doing(e);
+    if (e._m225br > 0 && has('breaks')) return { mv: 'breaks', u: 1 - e._m225br / BR }; if (!o) return { mv: 'still', u: 0 }; const u = clamp(o.t / o.dur, 0, 1);
     if (o.k === 'step' && e._m225l && has('stepL')) return { mv: 'stepL', u }; if (o.k === 'ring' && o.t > o.dur - UP && has('rise')) return { mv: 'rise', u: clamp((o.t - o.dur + UP) / UP, 0, 1) };
     return { mv: o.k, u };
   }
@@ -78,7 +78,7 @@ const WARDEN225 = (() => {
     return o.k === 'lift' ? 7 + Math.round(u * 11) : o.k === 'step' ? (b ? 26 : 19) + Math.min(5, Math.floor(u * 6)) : LISTS.indexOf(o.k) + 1;
   }
   function heard(e, n) {
-    const b = n >= 25; if (b && !e.m225b && n > 0) e._m225br = ANIM.T; e.m225b = b; const f = e._m225g; let k = null, u = null;
+    const b = n >= 25; if (b && !e.m225b && n > 0) e._m225br = BR; e.m225b = b; const f = e._m225g; let k = null, u = null;
     if (n >= 26) { k = 'step'; u = (n - 26 + 0.5) / 6; } else if (n >= 19 && n <= 24) { k = 'step'; u = (n - 19 + 0.5) / 6; } else if (n >= 7 && n <= 18) { k = 'lift'; u = (n - 7) / 11; } else if (n > 1 && n <= LISTS.length) k = LISTS[n - 1];
     if (!k) e._m225g = null; else if (!f || f.k !== k || (u != null && u < f.u)) { e._m225g = { k, u, p: u, T0: ANIM.T }; if (k === 'step') e._m225l = !e._m225l; if (k === 'chip') mind(e).chips = Math.min(B.chips - 1, mind(e).chips + 1); } else if (u !== f.u) { f.p = near01(f); f.u = u; f.T0 = ANIM.T; }
   }
@@ -142,7 +142,7 @@ const WARDEN225 = (() => {
   const heavy = (w) => !!w && ((!!w.blunt && !w.innate && !w.ranged) || w.type === 'glass');
   function struck(e) {
     const m = mind(e), o = e.m225; if (broken(e) || m.c > 0 || (o && /^(drive|ring|chip)$/.test(o.k))) return;
-    m.chips++; st.chips++; if (m.chips >= B.chips) { e.m225b = true; e._m225br = ANIM.T; e.m225 = null; m.bank = 0; st.arms++; both(TX.arm, 'good'); sfx('hit', { metal: true }, { blunt: true }); return; }
+    m.chips++; st.chips++; if (m.chips >= B.chips) { e.m225b = true; e._m225br = BR; e.m225 = null; m.bank = 0; st.arms++; both(TX.arm, 'good'); sfx('hit', { metal: true }, { blunt: true }); return; }
     both(m.chips === B.chips - 1 ? TX.chip2 : TX.chip, 'good'); act(e, 'chip', { back: o && o.k !== 'chip' ? o : null });   // (the fork stays as far up as it was)
   }
   // fn deals a blow: whichever of them it lands on, with something heavy, is cracked
@@ -182,9 +182,9 @@ const WARDEN225 = (() => {
   // ---------------------------------------------------------------- to the ear and the eye, on each page by what it is doing
   // the body is stone (js/audio.js, js/sound207.js); only the fork rings
   function from(e, fn) { let was = null, on = false; try { was = SPATIAL.current; SPATIAL.current = e; on = true; } catch (err) { /* not placed */ } try { fn(); } finally { if (on) SPATIAL.current = was; } }
-  function hear() {
+  function hear(dt) {
     for (const e of G.ents) {
-      if (!kindOf(e)) continue; const o = alive(e) ? doing(e) : null, k = o ? o.k : null, was = e._m225s || { k: null, n: 0 }; if (!o && !was.k) continue; const n = !o ? 0 : k === 'step' ? (o.t / o.dur >= B.at ? 1 : 0) : k === 'ring' ? (o.t >= B.hum ? 1 : 0) : 0;
+      if (!kindOf(e)) continue; if (e._m225br > 0) e._m225br -= dt; const o = alive(e) ? doing(e) : null, k = o ? o.k : null, was = e._m225s || { k: null, n: 0 }; if (!o && !was.k) continue; const n = !o ? 0 : k === 'step' ? (o.t / o.dur >= B.at ? 1 : 0) : k === 'ring' ? (o.t >= B.hum ? 1 : 0) : 0;
       if (k === was.k && n === was.n) continue; e._m225s = { k, n }; if (Math.hypot(e.x - cam().x, e.y - cam().y) > 12) continue;
       from(e, () => {
         if (k === 'step' && n) sfx('enemy', e.def, 'step'); else if (k === 'lift' && was.k !== 'lift' && was.k !== 'chip') sfx('enemy', e.def, 'turn');
@@ -208,7 +208,7 @@ const WARDEN225 = (() => {
       if (alive(e)) { try { before(e); if ((e.state === 'idle' || e.state === 'investigate') && !(e.stun > 0)) { e.flash = false; wakes(e); return undefined; } } catch (err) { warnOnce('before', err); } }
       return _eu.apply(this, arguments);
     };
-    const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.state === 'play' && G.map && G.player) hear(); } catch (e) { warnOnce('hear', e); } return r; };
+    const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.state === 'play' && G.map && G.player) hear(dt); } catch (e) { warnOnce('hear', e); } return r; };
     const _dh = drawHUD; drawHUD = function () { try { draw(); } catch (e) { warnOnce('draw', e); } return _dh.apply(this, arguments); };
     // your swing: its clock from the moment it is thrown; what it lands on, at the strike (js/strike200.js calls this twice)
     const inStrike = () => { try { return !!STRIKE200.st.inStrike; } catch (e) { return false; } };
