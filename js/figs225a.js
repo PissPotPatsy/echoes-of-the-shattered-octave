@@ -2,24 +2,27 @@
 //  figs225a — Phase 225: two Hollows with moves for their own fights, as sheets for js/moves221.js. Painting pixels: x right,
 //  y down. The Drowned Hollow (its rules: js/drowned225.js) and a Hollow of the Longest Night (js/longnight17.js).
 //
-//  "A Hollow is a person with the top layer lifted off, and what is left underneath keeps working ... they walk their loop, or
-//  wash their plate, or set their table." (Book One, l.4157) So what both do nearly all the time is one household gesture, with
-//  nothing in the hands: `loop0` up for the Drowned (who stand in water: the first sixteen, all on their feet), `gesture0` up for
-//  the Longest Night's, slower ("make as many as you can be doing something different such as in life": the owner, 25 Dec 2026,
-//  17:52). FIGS225A tells how many there are and their names. The books' own:
+//  "Hollows always do something: they walk their loop, or wash their plate, or set their table." "A Hollow is a person with the top
+//  layer lifted off, and what is left underneath keeps working, the way a mill keeps turning when the miller has gone." (Book One,
+//  l.4157.) So what both do nearly all the time is one household gesture, with nothing in the hands: `loop0` up for the Drowned (who
+//  stand in water: the first eighteen, all on their feet), `gesture0` up for the Longest Night's, slower ("make as many as you can
+//  be doing something different such as in life": the owner, 25 Dec 2026, 17:52). FIGS225A tells how many there are and their names.
+//  The books' own:
 //    0 plate   "washing a plate that had no dirt on it" (Book One, l.4093)
-//    1 table   sets "a table for four", then stands behind it "with his hands folded" (Book One, l.4095)
+//    1 table   "he set it for four", then "stood behind it with his hands folded" (Book One, l.4095)
 //    2 lamp    "touching the taper to the wick and waiting, and moving on" (Book One, l.4239)
 //    3 coat    puts a coat over her arm, "setting something down and picking it up again" (Book One, l.5034)
 //    4 pump    "with a rhythm so perfect it looked like clockwork" (Book One, l.1777)
 //    5 basket  a hand into a basket and out, "Taking two loaves and the small one" (Book Four, Part One, l.1166)
-//    6 argue   a hand lifted to make a point in an old argument, then the wait, "politely" (Book One, l.4093)
-//   16 count   sitting: four on a knee, "And stopping. And beginning again." (Book Four, Part One, l.1176)
-//   17 hands   kneeling: twisting the hands in the lap (Book Three, Part One, l.1573; the kneeling is ours)
-//   18 rock    sitting on the ground, "very slightly, forward and back" (Book Three, Part Three, l.369)
-//  And what anybody in the Reach does of a day, all [PROPOSED]: 7 knock (at a door, and waits), 8 sweep, 9 knead, 10 child
-//  (rocked, turning slowly from side to side), 11 wave (someone off, from a gate), 12 chop, 13 sow (from the hip), 14 stir,
-//  15 brush (the hair), 19 sew (sitting). No two take the same time or rest at the same place, so a room of them never moves together.
+//    6 argue   a hand lifted "to make a point in an argument", then the wait, "politely" (Book One, l.4093)
+//   18 count   sitting: four on a knee, "And stopping. And beginning again." (Book Four, Part One, l.1176)
+//   19 hands   "twisting her hands in her lap" (Book Three, Part One, l.1573); the kneeling is ours
+//   20 rock    sitting on the ground, "very slightly, forward and back" (Book Three, Part Three, l.369)
+//  The owner's approved list (Phase 220, 15: "pumping, carding, setting down a cup and picking it up"): 16 card, two hand cards drawn
+//  across each other; 17 cup, set down, let go, and picked up again. And what anybody in the Reach does of a day, all [PROPOSED]:
+//  7 knock (at a door, and waits), 8 sweep, 9 knead, 10 child (rocked, turning slowly from side to side), 11 wave (someone off, from
+//  a gate), 12 chop, 13 sow (from the hip), 14 stir, 15 brush (the hair), 21 sew (sitting). No two take the same time or rest at the
+//  same place, so a room of them never moves together.
 //  The Drowned Hollow has something else in it. When that wakes the mouth is open, the eyes are lit and the arms are thrown
 //  about by a thing that does not know how arms work; when it does not, the mouth is shut and the arms are a person's.
 //  Poses, timings and the thing's own look (the breath, with the painting's mouth in it several times over) are [PROPOSED].
@@ -77,6 +80,10 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe && typeof PAINT
     F.fig.NUM = F.fig.NUM.concat(EXTRA); const base = F.fig.poseFn;
     F.fig.poseFn = (q) => { const f = base(q); return (animate, phase, o) => { const P = f(animate, phase, o); P.signR = most(q, 'r'); P.signL = most(q, 'l'); P.face = most(q, 'f'); P.breath = q.rise || 0; if (q.ex || q.ey || q.ez) P.wpn = Object.assign({}, P.wpn, { pole: MOVES203.engine.N3([q.ex, q.ey, q.ez]) }); return P; }; };
   }
+  // where a gesture rests, its pictures are one picture, painted once (js/moves203.js getFrame)
+  function rests(F) {
+    for (const k in F.MOVES) { const mv = F.MOVES[k], seen = new Map(); if (mv.n < 3) continue; mv.same = Array.from({ length: mv.n }, (_, i) => { const q = MOVES203.engine.poseAt(mv, i / (mv.loop ? mv.n : mv.n - 1), F.fig), t = JSON.stringify(q, (_k, v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v)); if (!seen.has(t)) seen.set(t, i); return seen.get(t); }); }
+  }
   const legs = (a, k, b, j, f, g) => ({ legL: { a, k, f: f || 0 }, legR: { a: b, k: j == null ? k : j, f: g || 0 } });
   // a pose: q the body; r and l each [hand, to his left, forward, up] from that shoulder as it is in this pose; pr and pl the elbows
   const poser = (F, kinds) => { const N = names(kinds), DOWN = [0, 0, -1]; return (q, r, l, pr, pl) => {
@@ -84,7 +91,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe && typeof PAINT
     return Object.assign({ base: 'stand', f0: 1 }, legs(0.05, 0.06, -0.05), q, { ['r' + N[r[0]]]: 1, ['l' + N[l[0]]]: 1, ex: e[0], ey: e[1], ez: e[2], wpn: F.HOLD(at(-1, r), DOWN, 0), armL: F.LEFT(at(1, l), pl || [0.55, -0.25, -0.8]) }); }; };
 
   // ---------------------------------------------------------------- the household: the same for both, `slow` times as long
-  const NAMES = ['plate', 'table', 'lamp', 'coat', 'pump', 'basket', 'argue', 'knock', 'sweep', 'knead', 'child', 'wave', 'chop', 'sow', 'stir', 'brush', 'count', 'hands', 'rock', 'sew'], STANDING = 16;
+  const NAMES = ['plate', 'table', 'lamp', 'coat', 'pump', 'basket', 'argue', 'knock', 'sweep', 'knead', 'child', 'wave', 'chop', 'sow', 'stir', 'brush', 'card', 'cup', 'count', 'hands', 'rock', 'sew'], STANDING = 18;
   function household(F, P, name, slow, count) {
     const out = {}, put = (i, n, period, keys, x) => { if (i < count) out[name + i] = Object.assign({ n, loop: true, period: period * slow, keys }, x); }, loop = (keys) => keys.concat([[1, keys[0][1]]]), turn = (n, f) => Array.from({ length: n + 1 }, (_, i) => [i / n, f(i / n * 2 * Math.PI)]);
     const REST = (o) => P(Object.assign({ headPitch: 0.08 }, o), ['hang', -6, 4, -49.4], ['hang', 6, 3, -49.4]);
@@ -135,17 +142,23 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe && typeof PAINT
     // from the crown down past the shoulder, the head held over to it
     const BR = (f, u, x) => P({ headYaw: 0.24, headPitch: 0.16, twC: -0.08 }, ['fist', x, f, u], ['flat', -16, 21, -4]);
     put(15, 10, 2.5, loop([[0, BR(10, 30, 2)], [0.5, BR(17, -8, -7)], [0.65, BR(24, -8, -12)], [0.82, BR(22, 18, -12)]]));
+    // the cards: laid one on the other, drawn apart across him, the upper lifted over and laid on again
+    const CARD = (r, l, h, w) => P({ lean: 0.14, headPitch: 0.36, twC: w, sway: 8 * w }, ['fist', r, 29, -17 + h], ['fist', l, 26, -24], [-0.9, -0.1, 0.1], [0.9, -0.1, 0]);
+    put(16, 10, 2.0, loop([[0, CARD(23, -21, 0, 0.12)], [0.45, CARD(-14, 9, 0, -0.14)], [0.55, CARD(-14, 9, 3, -0.14)], [0.78, CARD(6, -8, 15, 0)]]));
+    // the cup at the lips; down on the board, and let go; the hand comes away, and goes back for it
+    const SIP = P({ headPitch: -0.12, lean: -0.02, twC: 0.06 }, ['fist', 13, 19, 13], ['hang', 6, 4, -49]), CUP = (h, f, u) => P({ lean: 0.36, headPitch: 0.1, twC: 0.12, fwd: 2 }, [h, 0, f, u], ['hang', 5, 8, -48]), LEFT = REST({ headPitch: 0.3, headYaw: 0.1 });
+    put(17, 12, 6.7, loop([[0, SIP], [0.16, SIP], [0.33, CUP('fist', 42, -31)], [0.42, CUP('flat', 36, -24)], [0.54, LEFT], [0.72, LEFT], [0.84, CUP('fist', 42, -31)]]));
     // sitting: on nothing, at the height of a stool
     const SIT = (o) => Object.assign({ lean: 0.16, headPitch: 0.4, ...legs(1.48, 1.5, 1.42, 1.44) }, o), KNEE = ['flat', -4, 36, -29], TAP = (u) => P(SIT({ headPitch: 0.44 - u * 0.012 }), ['flat', 2, 36, -29 + u], KNEE), tap = [];
     for (let i = 0; i < 4; i++) tap.push([i / 7, TAP(0)], [(i + 0.5) / 7, TAP(9)]);
-    put(16, 14, 4.4, loop(tap.concat([[4 / 7, TAP(0)], [0.93, TAP(0)]])), { lin: true });
+    put(18, 14, 4.4, loop(tap.concat([[4 / 7, TAP(0)], [0.93, TAP(0)]])), { lin: true });
     // kneeling
-    put(17, 8, 2.1, turn(4, (a) => P({ lean: 0.24, headPitch: 0.42, sway: 0.8 * Math.sin(a), ...legs(0.12, 1.66, 0.06, 1.62) }, ['fist', 14 + 3 * Math.sin(a), 21 + 3 * Math.cos(a), -30 + 4 * Math.cos(a)], ['fist', -12 + 3 * Math.sin(a), 21 - 3 * Math.cos(a), -30 - 4 * Math.cos(a)])));
+    put(19, 8, 2.1, turn(4, (a) => P({ lean: 0.24, headPitch: 0.42, sway: 0.8 * Math.sin(a), ...legs(0.12, 1.66, 0.06, 1.62) }, ['fist', 14 + 3 * Math.sin(a), 21 + 3 * Math.cos(a), -30 + 4 * Math.cos(a)], ['fist', -12 + 3 * Math.sin(a), 21 - 3 * Math.cos(a), -30 - 4 * Math.cos(a)])));
     // on the ground, the arms round the knees
-    put(18, 8, 3.7, turn(2, (a) => P({ lean: 0.2 - 0.17 * Math.cos(a), headPitch: 0.3, ...legs(2.05, 2.5, 1.95, 2.45) }, ['hang', 7, 32 - 4 * Math.sin(0.2 - 0.17 * Math.cos(a)), -25], ['hang', -5, 32, -27])));
+    put(20, 8, 3.7, turn(2, (a) => P({ lean: 0.2 - 0.17 * Math.cos(a), headPitch: 0.3, ...legs(2.05, 2.5, 1.95, 2.45) }, ['hang', 7, 32 - 4 * Math.sin(0.2 - 0.17 * Math.cos(a)), -25], ['hang', -5, 32, -27])));
     // sitting: the needle in, through, and out to the length of the thread
     const CLOTH = ['cup', -13, 24, -20], DRAWN = P(SIT({ headPitch: 0.26, headYaw: 0.12, twC: -0.2 }), ['pinch', -24, 24, 14], CLOTH), PRICK = P(SIT({ headPitch: 0.46, twC: 0.04 }), ['pinch', 9, 26, -14], CLOTH);
-    put(19, 10, 3.9, loop([[0, PRICK], [0.2, PRICK], [0.5, DRAWN], [0.62, DRAWN]]));
+    put(21, 10, 3.9, loop([[0, PRICK], [0.2, PRICK], [0.5, DRAWN], [0.62, DRAWN]]));
     return out;
   }
 
@@ -234,7 +247,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe && typeof PAINT
         const SLACK = P({ rise: -1, headPitch: 0.5, lean: 0.12, ...legs(0.12, 0.2, -0.06, 0.2) }, ['hang', -2, 9, -47], ['hang', 3, 8, -47]);
         const KN = { sink: 42, ...legs(0.5, 1.2, 0.35, 1.2) }, burst = [[0, HUNG({ headPitch: -0.3 })], [0.1, OUT(3, { lean: -0.2 })], [0.2, OUT(4, { lean: -0.2 })], [0.3, OUT(5, { lean: -0.12, headPitch: -0.45 })], [0.38, OUT(6, { rise: 2, lean: 0, headPitch: -0.1, sink: 6, ...legs(0.3, 0.6, 0.2, 0.6) })]];
         const sway = (o) => HUNG(Object.assign({ headPitch: 0.3 }, o), -4, 4);
-        const home = household(F, P, 'loop', 1, STANDING), stops = {}; [6, 4, 3, 3, 1, 1, 1, 2, 0, 0, 1, 1, 1, 2, 2, 1].forEach((k, i) => { stops['stop' + i] = Object.assign({}, stop, { keys: [[0, home['loop' + i].keys[k][1]]].concat(stop.keys.slice(2)) }); });   // (each gesture broken off half way: `stop0` for `loop0`; plain `stop` will do for any)
+        const home = household(F, P, 'loop', 1, STANDING), stops = {}; [6, 4, 3, 3, 1, 1, 1, 2, 0, 0, 1, 1, 1, 2, 2, 1, 1, 2].forEach((k, i) => { stops['stop' + i] = Object.assign({}, stop, { keys: [[0, home['loop' + i].keys[k][1]]].concat(stop.keys.slice(2)) }); });   // (each gesture broken off half way: `stop0` for `loop0`; plain `stop` will do for any)
         return Object.assign({
           idle: { n: 1, keys: [[0, CALM()], [1, CALM()]] },
           walk: { n: 8, loop: true, keys: [0, 1].map((k) => [k, Object.assign(CALM({ headPitch: 0.12 }), { base: 'walk', bph: k, quiet: 1, legL: undefined, legR: undefined })]) },
@@ -258,7 +271,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe && typeof PAINT
       // (js/anim.js gives a drowned thing a second and a half to sink where the floor is water; everything else has less)
       onDeath(g) { if (g.dieDur === 1.5) { g.m203as = 'sunk'; g.dieStyle = 'sink'; g.dieDur = 2.4; } },
       LT: { title: 'A Drowned Hollow', lead: 'You search the wet clothes.', label: 'A Hollow, lying down (search)', empty: 'There is nothing in the pockets.' } });
-    wider(F);
+    wider(F); rests(F);
   }
 
   // ---------------------------------------------------------------- a Hollow of the Longest Night
@@ -289,7 +302,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe && typeof PAINT
       moves(F) {
         const P = poser(F, HK), pose = F.pose, CALM = (o) => P(Object.assign({ headPitch: 0.08 }, o), ['hang', -4, 4, -46.5], ['hang', 4, 3, -46.5]), still = (o) => pose(4, [[0, CALM()], [0.4, CALM(o)], [1, CALM()]]);
         // it only comes too close, and one hand is out for what it was doing at home. It is not looking at you
-        const IN = { lean: 0.2, fwd: 5, headPitch: 0.02, headYaw: -0.12, ...legs(0.3, 0.24, -0.24, 0.1) }, OUT = [['flat', 2, 42, -5], ['flat', 6, 43, -20], ['pinch', 0, 38, 8], ['fist', 0, 42, -3], ['fist', 8, 41, -14], ['flat', -8, 42, -8], ['pinch', -4, 36, 10], ['fist', 3, 40, 8], ['fist', 8, 40, -10], ['flat', 6, 42, -20], ['flat', 14, 38, -12], ['flat', -10, 30, 30], ['fist', 10, 38, 14], ['flat', -20, 38, -4], ['fist', 8, 41, -18], ['fist', 2, 34, 14], ['flat', 2, 42, -22], ['fist', 10, 40, -18], ['hang', 2, 42, -20], ['pinch', -6, 38, 2]];
+        const IN = { lean: 0.2, fwd: 5, headPitch: 0.02, headYaw: -0.12, ...legs(0.3, 0.24, -0.24, 0.1) }, OUT = [['flat', 2, 42, -5], ['flat', 6, 43, -20], ['pinch', 0, 38, 8], ['fist', 0, 42, -3], ['fist', 8, 41, -14], ['flat', -8, 42, -8], ['pinch', -4, 36, 10], ['fist', 3, 40, 8], ['fist', 8, 40, -10], ['flat', 6, 42, -20], ['flat', 14, 38, -12], ['flat', -10, 30, 30], ['fist', 10, 38, 14], ['flat', -20, 38, -4], ['fist', 8, 41, -18], ['fist', 2, 34, 14], ['fist', -4, 40, -12], ['fist', 2, 41, -16], ['flat', 2, 42, -22], ['fist', 10, 40, -18], ['hang', 2, 42, -20], ['pinch', -6, 38, 2]];
         const lean = (h) => pose(10, [[0, CALM()], [0.3, P({ lean: 0.08, headPitch: 0.06, ...legs(0.15, 0.14, -0.1) }, [h[0], -1, 22, -30], ['hang', 4, 4, -46])], [0.8, P(IN, h, ['hang', 5, 4, -46])], [1, P(Object.assign({}, IN, { lean: 0.22 }), h, ['hang', 5, 4, -46])]]);
         const SEAT = (o) => P(Object.assign({ lean: 0.22, headPitch: 0.3, ...legs(2.05, 2.5, 1.95, 2.45) }, o), ['hang', 6, 33, -26], ['hang', -4, 33, -28]);
         const sit = pose(16, [[0, CALM()], [0.16, CALM({ headPitch: 0.24, lean: 0.06, ...legs(0.3, 0.6, 0.2, 0.6) })], [0.42, P({ lean: 0.42, headPitch: 0.1, ...legs(1.2, 1.9, 1.05, 1.9) }, ['hang', -3, 20, -40], ['hang', 3, 20, -40])], [0.68, SEAT({ lean: 0.34 })], [0.84, SEAT({ headPitch: 0.42 })], [1, SEAT({ headPitch: 0.38 })]]);
@@ -304,10 +317,10 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe && typeof PAINT
         return out;
       },
       LT: { title: 'A Hollow', lead: 'It is sitting where it stood. There is nothing in its hands.', label: 'A Hollow, sitting', empty: 'There is nothing in its pockets.' } });
-    wider(F);
+    wider(F); rests(F);
     try { PAINTFOLK.alias(F.id, 'ln17_hollow', F.rig, () => F.fig.on !== false, () => Engine.sprites.hollow || null); } catch (e) { /* the copy will do */ }
   }
 
-  const FIGS225A = { gestures: NAMES.length, loops: STANDING, names: NAMES.slice() };   // for the rules: gesture0 to gesture19, loop0 to loop15, by these names
+  const FIGS225A = { gestures: NAMES.length, loops: STANDING, names: NAMES.slice() };   // for the rules: gesture0 to gesture21, loop0 to loop17, by these names
   MOVES221.FIGS225A = FIGS225A; if (typeof window !== 'undefined') window.FIGS225A = FIGS225A;
 })();
