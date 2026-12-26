@@ -274,7 +274,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
       } catch (err) { /* the painting itself */ }
       const r = _dir.apply(this, arguments);
       // under a roof lower than it is tall (the pit of the Trial) it is no taller than the roof: its head went into the stone
-      try { const m = typeof G !== 'undefined' && G.map; if (e && e.sprite === 'wearer' && m && m.ceil && r && r.sprite && r.sprite.air) { const k = Math.min(1, (m.ceilZ || 1) * 0.98 / ((e.scale || 1) * 1.04)); if (k < 1) return { sprite: lower(r.sprite, k), flip: r.flip }; } } catch (err) { /* as it stands */ }
+      try { const m = typeof G !== 'undefined' && G.map; if (e && e.sprite === 'wearer' && m && m.ceil && r && r.sprite && r.sprite.air) { const k = Math.min(1, (m.ceilAt ? m.ceilAt(Math.floor(e.x), Math.floor(e.y)) : m.ceilZ || 1) * 0.98 / ((e.scale || 1) * 1.04)); if (k < 1) return { sprite: lower(r.sprite, k), flip: r.flip }; } } catch (err) { /* as it stands */ }
       return r;
     };
   }

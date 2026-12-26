@@ -1157,7 +1157,7 @@ function buildMausoleum() {
   // but the outside, "a long low building of grey stone" (Book Four, Part One, l.1240), with a scriptorium "on the first floor" over it
   // (l.1248), and they have no hall of tombs and no choir: those are the game's. So the hall of the stone choirmasters, the choir and the
   // foot of the bell-tower are tall; the porch, the arches and the vestry (the scriptorium is above it) are as low as they can be; a door
-  // keeps a doorway's height. Built into the place, as the bell-tower's own 3.3 is: no option takes it away.
+  // keeps a doorway's height. Built into the place, as the bell-tower's own height is: no option takes it away.
   for (const [x0, y0, x1, y1, z] of [[17, 28, 22, 32, 1.6], [19, 27, 20, 27, 1.6], [12, 18, 27, 26, 2.5], [10, 21, 11, 22, 1.6], [2, 18, 9, 24, 1.6], [28, 21, 29, 22, 1.6], [30, 18, 37, 26, 2.8], [19, 13, 19, 14, 1.6], [19, 16, 19, 17, 1.6], [12, 2, 27, 12, 2.5]]) m.setCeil(x0, y0, x1, y1, z);
   m.ceilEdgeTex = 't_mausoleum';
   return m;
@@ -1185,7 +1185,7 @@ function extendMausoleum(m) {
 function buildBelfry() {
   const W = 14, H = 10;
   const m = new GameMap('belfry', 'The Bell-Tower', W, H, { floor: 't_wood', floorTextures: ['t_wood', 't_flag', 't_water'], ceil: 't_wood', fogDist: 10, ambient: 0.16, fogColor: [22, 16, 34], music: 'mausoleum', danger: 1, spawn: { x: 2.5, y: 5.5, dir: 0 } });
-  m.ceilZ = 3.3;   // a tall room: the walls and pillars reach this, not one unit
+  m.ceilZ = 3.6;   // (Phase 225: 3.3 until then; a Dirge on the gallery, 1.8 up, put its ring of faces through it) a tall room: the walls and pillars reach this, not one unit
   m.rect(0, 0, W - 1, H - 1, 't_mausoleum');
   m.clear(1, 1, W - 2, H - 2);
   m.set(0, 5, DOOR({ portal: { map: 'mausoleum', x: 37.0, y: 22.5, dir: Math.PI }, label: 'Down the tower stair' }));
