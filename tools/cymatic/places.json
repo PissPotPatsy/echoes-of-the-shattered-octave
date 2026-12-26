@@ -1,0 +1,15 @@
+{
+  "about": "Each realm's great city, laid out by the realm's note with the Cymatic City Engine (Phase 89: fundamental 48 Hz, seed 1, the city preset). Only a realm's largest city is laid out by its note (owner, 4 Dec 2026). The Organum has no note of its own and is not here. A place with \"mod\" has dungeons, made by tools/cymatic/regen.mjs from this table; one with \"noDungeons\" has none, and says why (owner, 25 Dec 2026).",
+  "engine": "1.8.1",
+  "underworld": { "ley": true, "underworld": { "catacombs": true, "deeps": true } },
+  "places": [
+    { "realm": "reach",   "realmName": "the Resonant Reach",  "city": "Oakhaven",          "frequency": 174, "mod": "under_oakhaven" },
+    { "realm": "cinder",  "realmName": "Cinderhold",          "city": "Cinderhold",        "frequency": 285, "mod": "under_cinderhold" },
+    { "realm": "peaks",   "realmName": "the Iron Peaks",      "city": "Bastion Fortis",    "frequency": 396, "plate": "square", "noDungeons": "the Peaks bury their dead standing (Series Bible, l.213)" },
+    { "realm": "dunes",   "realmName": "the Shifting Dunes",  "city": "Sandglass Bazaar",  "frequency": 417, "mod": "under_sandglass_bazaar" },
+    { "realm": "heights", "realmName": "the Dawning Heights", "city": "Sol-Luminary",      "frequency": 528, "noDungeons": "the city hangs over a gulf (Book Two, Part Two Ch8-14, l.545)", "grid": { "preset": "tiers92", "file": "js/heights92_grid.js", "frozen": true } },
+    { "realm": "coast",   "realmName": "the Rust Coast",      "city": "Port Cantabile",    "frequency": 639, "noDungeons": "the dead go to the water (Book Two, Part One Ch4-7, l.124)" },
+    { "realm": "woods",   "realmName": "the Spectral Woods",  "city": "Whisper-Grove",     "frequency": 741, "noDungeons": "the Whisper Catacombs are there already (Series Bible, l.225)" },
+    { "realm": "rift",    "realmName": "the Rift",            "city": "Null-Watch",        "frequency": 852, "mod": "under_null_watch", "grid": { "preset": "wall100", "file": "js/rift100_grid.js", "frozen": true } }
+  ]
+}
