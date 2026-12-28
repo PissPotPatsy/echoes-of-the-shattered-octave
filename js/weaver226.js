@@ -101,7 +101,8 @@ const WEAVER226 = (() => {
     if (m.shed <= 0 && see && e.def.summon) { m.shed = B.sheds; return act(e, 'shake'); }
     if (any(m)) {
       m.read -= dt; if (m.read <= 0) { m.read = B.reads; m.n++; st.reads++; return act(e, 'read'); }
-      const g = m.guest && (guestTurn() || !m.host); facing(e, heading(e)); if (dist > B.stop && (m[whose()] || !g)) go(e, cam().x, cam().y, e.def.speed * (e.slowed ? 0.6 : 1), dt); return true;
+      if (!m[whose()] && PS()) { e.p19t = m.host ? 'host' : 'guest'; e.p19r = 2; }   // (it follows its thread)
+      facing(e, heading(e)); if (dist > B.stop) go(e, cam().x, cam().y, e.def.speed * (e.slowed ? 0.6 : 1), dt); return true;
     }
     m.w -= dt; if (!see && dist > e.def.reach + 0.5) { e.m222f = null; return false; }   // it has lost you: the game's own step looks for you, and never comes within reach
     facing(e, heading(e)); if (see && level(e) && dist <= B.sees && m.w <= 0) { once('draws', () => say(TX.draws, 'warn', 3000)); return act(e, 'draw'); }
