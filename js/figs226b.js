@@ -11,7 +11,8 @@
 //  length so that tell / whole is near this, and the picture and the harm come together.
 //    wearer    take 0.65 (its edges have reached out; after it, it is going through you)     burst 0.12 (the wall of sound)
 //    nineteen  heave 0.28 (the chain snaps taut)     reach 0.68 (the hands are at their longest)
-//    stray     sweep 0.61, chop 0.61 (checked over the floor, never on it), break 0.55 (it stops there), wrong 0.3
+//    stray     sweep 0.8, chop 0.8 (checked over the floor, never on it), break 0.45 (it stops there), wrong 0.3;
+//              relieved: the step back is 0.6 to 0.71, and then the halberd is grounded
 //  Loops (by the clock, or by his steps when shown as { walk }): wearer circle; nineteen tramp; stray stand.
 // ============================================================
 if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.FIGS.nineteen) (() => {
@@ -30,6 +31,9 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
   const tilt = (T, P, c, thrown) => { const a = P.roll; if (!a || !T.head) return; const q = (thrown || 0) * c.K, h = T.head; T.head = Object.assign({}, h, { R: c.mm(ry(a), h.R), c: [h.c[0] + q * sin(a), h.c[1], h.c[2] - q * 0.5 * Math.abs(sin(a))] }); };
   // reduce motion changes the pictures themselves: those already painted are let go
   const drop = []; let still = reduced(); try { GFX.onChange(() => { const v = reduced(); if (v !== still) { still = v; for (const f of drop) E.clearF(f); } }); } catch (e) { /* no settings */ }
+
+  // a loop that is walked goes by the ground he covers (cells to a round of it), and never quite stops
+  const paced = (fig, mv, cells, least) => { const ch = fig.choose; fig.choose = (e, dt) => { const r = ch(e, dt), M = e._m; if (!r || r.mv !== mv || !M) return r; const n = fig.MOVES[mv].n; M.lp = (M.lp || 0) + Math.max(least, Math.min(3, e._spd || 0)) * (dt || 0) / cells; return { mv, i: Math.floor((M.lp % 1) * n) % n }; }; };
 
   // ================================================================ a Wearer
   // "It was his height, and his stoop ... weight on one leg, head a little to one side"; "made of the air" (Book One, l.2101, 2103).
@@ -58,7 +62,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       burst: pose(26, [[0, G({})], [0.1, BLOWN], [1, S(Object.assign({}, BLOWN, { lean: -0.16, headPitch: -0.4 }))]]),
       none: pose(1, [[0, G({})], [1, G({})]]),
     });
-    F.marks = { take: 0.65, burst: 0.12 };
+    F.marks = { take: 0.65, burst: 0.12 }; paced(fig, 'circle', 0.95, 0.3);
 
     // ---- what the air does in each. The edge that reaches: "The edges of him were going soft. Grainy. Like a charcoal drawing
     // someone was smudging with a thumb." (l.1578: what the Cacophony does to a body, and so what this one is made of)
@@ -168,7 +172,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
     const HOLD = { wpn: F.HOLD(F.SR(-6, 6, -44), [0.1, 0.1, -1], 0), armL: F.LEFT(F.SL(4, 6, -46)), lean: 0, headPitch: -0.04, legL: { a: 0.06, k: 0.06, f: 0 }, legR: { a: -0.05, k: 0.05, f: 0 } };
     const loop = (n, period, f) => { const keys = []; for (let i = 0; i <= n; i++) keys.push([i / n, f(i / n)]); return { n, loop: true, lin: true, period, keys }; };
     Object.assign(F.MOVES, {
-      idle: loop(12, 1.5, () => S(F.STILL)), ready: loop(12, 1.5, (u) => G({ lean: 0.02 + 0.02 * sin(u * PI2), mass: 0.02 * sin(u * PI2 - 1) })),
+      idle: loop(8, 1, () => S(F.STILL)), ready: loop(8, 1, (u) => G({ lean: 0.02 + 0.02 * sin(u * PI2), mass: 0.02 * sin(u * PI2 - 1) })),
       tramp: loop(12, 1.5, trudge),
       lean: pose(14, [[0, G({})], [0.3, S(TAUT)], [0.55, S(Object.assign({}, TAUT, { mass: 0.03 }))], [1, S(MORE)]]),
       heave: pose(9, [[0, S(MORE)], [0.28, S(HAUL)], [0.7, S(Object.assign({}, HAUL, { lean: -0.5 }))], [1, S(Object.assign({}, TAUT, { lean: -0.1, mass: 0, ...legs(0.4, 0.3, 0, 0.4) }))]], { cut: [0, 0.3] }),
@@ -177,12 +181,12 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       // they stop. "for a fraction of a second the smearing stopped and there was a face in there" (l.5622)
       death: pose(16, [[0, G({ headPitch: -0.1 })], [0.16, S(HOLD)], [1, S(HOLD)]]),
     });
-    F.marks = { heave: 0.28, reach: 0.68 }; fig.LT.lead = 'There is nobody here to search.';
+    F.marks = { heave: 0.28, reach: 0.68 }; paced(fig, 'tramp', 1.15, 0.5); fig.LT.lead = 'There is nobody here to search.';
 
     // ---- the smear. Each row is thrown to one side and the other, more at the edge than in the middle, and drags a thread or two of itself
     // out past it; for an instant now and then it stops, and there is a face
     function smear(s, i, amp) {
-      const P = 16, w = s.w + 2 * P, h = s.h, d = new Uint32Array(w * h), em = s.emit ? new Uint8Array(w * h) : null, src = s.data;
+      const P = 16, w = s.w + 2 * P, h = s.h, d = new Uint32Array(w * h), em = new Uint8Array(w * h), src = s.data;
       for (let y = 0; y < h; y++) {
         let a = -1, b = -1; const r0 = y * s.w; for (let x = 0; x < s.w; x++) if (src[r0 + x] >>> 24) { if (a < 0) a = x; b = x; } if (a < 0) continue;
         const band = y / 7 + i * 5.3, n1 = sin(band + 1.3 * sin(y / 19 + i * 2.1)), n2 = sin(y / 3.1 - i * 3.7), half = Math.max(4, (b - a) / 2), nar = Math.min(1, half / 46), up = clamp((h - y) / 60, 0.25, 1), t = amp * up * nar * (0.75 * n1 + 0.35 * n2), mid = (a + b) / 2, row = y * w + P;
@@ -192,28 +196,28 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
           const [p, q] = at(x), cp = p >= 0 && p < s.w ? src[r0 + p] : 0, cq = q >= 0 && q < s.w ? src[r0 + q] : 0; let c = 0;
           if (cp >>> 24 && cq >>> 24) c = (255 << 24 | ((cp >>> 16 & 255) * 0.62 + (cq >>> 16 & 255) * 0.38) << 16 | ((cp >>> 8 & 255) * 0.62 + (cq >>> 8 & 255) * 0.38) << 8 | ((cp & 255) * 0.62 + (cq & 255) * 0.38)) >>> 0;   // (seen twice, as a struck bell is)
           else if (cp >>> 24) c = cp; else if (cq >>> 24 && (y + i) % 3) c = cq;
-          else { const l = x < a, over = l ? a - x : x - b; if (over > 0 && over <= L[l ? 0 : 1]) { const e = src[r0 + (l ? a + 1 : b - 1)] || src[r0 + (l ? a : b)], k = 1.25 - 0.4 * over / Math.max(1, L[l ? 0 : 1]); c = rgba((e & 255) * k + 16, (e >>> 8 & 255) * k + 22, (e >>> 16 & 255) * k + 26, 255); } }
-          if (c >>> 24) { d[row + x] = c; if (em && cp >>> 24 && s.emit[r0 + p]) em[row + x] = 1; }
+          else { const l = x < a, over = l ? a - x : x - b; if (over > 0 && over <= L[l ? 0 : 1]) { const e = src[r0 + (l ? a + 1 : b - 1)] || src[r0 + (l ? a : b)], k = 1.25 - 0.4 * over / Math.max(1, L[l ? 0 : 1]); c = rgba((e & 255) * k + 16, (e >>> 8 & 255) * k + 22, (e >>> 16 & 255) * k + 26, 255); if (hash(y >> 1, i, l ? 21 : 22) > 0.45) em[row + x] = 1; } }
+          if (c >>> 24) { d[row + x] = c; if (cp >>> 24 && s.emit && s.emit[r0 + p]) em[row + x] = 1; }
         }
       }
       return { w, h, data: d, emit: em, _mask: em, hs: s.hs, cx: (s.cx * s.w + P) / w, dy: s.dy, paintfolk: true };
     }
-    // the light in them: up (a heave, the reaching) or down (spent)
-    function lit(s, k) { if (k === 1) return s; const d = s.data.slice(0); for (let i = 0; i < d.length; i++) { const p = d[i]; if (p >>> 24) d[i] = rgba((p & 255) * k, (p >>> 8 & 255) * k, (p >>> 16 & 255) * k, p >>> 24); } return Object.assign({}, s, { data: d }); }
+    // the light in them: up (a heave, the reaching) or down (spent). glow: above that much blue it is a light of its own, as the haul goes through them
+    function lit(s, k, glow) { if (k === 1) return s; const d = s.data.slice(0), em = glow ? new Uint8Array(d.length) : s.emit; for (let i = 0; i < d.length; i++) { const p = d[i]; if (!(p >>> 24)) continue; d[i] = rgba((p & 255) * k, (p >>> 8 & 255) * k, (p >>> 16 & 255) * k, p >>> 24); if (glow && (p >>> 16 & 255) > glow && (p >>> 16 & 255) > (p & 255) + 20) em[i] = 1; } return Object.assign({}, s, { data: d, emit: em, _mask: em }); }
     // and then there is nobody there: thinned from the head down, and what is left of the light lies on the iron
     function thin(s, u, i) {
-      const { w, h } = s, d = new Uint32Array(w * h), k = 1 - u;
-      for (let y = 0; y < h; y++) { const low = (h - y) / h; for (let x = 0; x < w; x++) { const p = s.data[y * w + x]; if (!(p >>> 24)) continue; const g = hash(x >> 1, y >> 1, 7), on = clamp((k * 1.45 - low * 0.35 - g * 0.4) * 2, 0, 1); if (on > 0.03) d[y * w + x] = rgba((p & 255) * 1.1 + 10, (p >>> 8 & 255) * 1.1 + 14, (p >>> 16 & 255) * 1.1 + 16, 235 * on * (0.35 + 0.65 * k)); } }
-      const m = S1(u, 0.3, 0.8); if (m) for (let n = 0; n < 60; n++) { const x = Math.round(w * (0.12 + 0.76 * hash(n, 1, 2))), y = h - 2 - 2 * Math.floor(8 * hash(n, 2, 2) ** 2), r = 2 + Math.floor(5 * hash(n, 3, 2)); for (let q = -r; q <= r; q++) for (const z of Math.abs(q) < r * 0.6 ? [0, 1] : [0]) if (x + q >= 0 && x + q < w) d[(y + z) * w + x + q] = rgba(150, 200, 238, 235 * m * (1 - 0.7 * Math.abs(q) / (r + 1))); }
-      return { w, h, data: d, emit: null, _mask: null, hs: s.hs, cx: s.cx, dy: s.dy, paintfolk: true, air: true };
+      const { w, h } = s, d = new Uint32Array(w * h), em = new Uint8Array(w * h), k = 1 - u;
+      for (let y = 0; y < h; y++) { const low = (h - y) / h; for (let x = 0; x < w; x++) { const p = s.data[y * w + x]; if (!(p >>> 24)) continue; const g = hash(x >> 1, y >> 1, 7), on = clamp((k * 1.45 - low * 0.35 - g * 0.4) * 2, 0, 1); if (on > 0.03) d[y * w + x] = rgba((p & 255) * 1.1 + 10, (p >>> 8 & 255) * 1.1 + 14, (p >>> 16 & 255) * 1.1 + 16, 235 * on * (0.35 + 0.65 * k)); if (on > 0.3 && s.emit && s.emit[y * w + x]) em[y * w + x] = 1; } }
+      const m = S1(u, 0.3, 0.8); if (m) for (let n = 0; n < 60; n++) { const x = Math.round(w * (0.12 + 0.76 * hash(n, 1, 2))), y = h - 2 - 2 * Math.floor(8 * hash(n, 2, 2) ** 2), r = 2 + Math.floor(5 * hash(n, 3, 2)); for (let q = -r; q <= r; q++) for (const z of Math.abs(q) < r * 0.6 ? [0, 1] : [0]) if (x + q >= 0 && x + q < w) d[(y + z) * w + x + q] = rgba(150, 200, 238, 235 * m * (1 - 0.7 * Math.abs(q) / (r + 1))), em[(y + z) * w + x + q] = 1; }
+      return { w, h, data: d, emit: em, _mask: em, hs: s.hs, cx: s.cx, dy: s.dy, paintfolk: true, air: true };
     }
-    const FACE = { idle: [5, 6], ready: [5, 6], walk: [3], tramp: [7], lean: [9], reach: [3] };   // the pictures in which it stops
+    const FACE = { idle: [4], ready: [4], walk: [3], tramp: [7], lean: [9], reach: [3] };   // the pictures in which it stops
     fig.after = (s, m, i) => {
       const n = F.MOVES[m] ? F.MOVES[m].n : 1, u = i / Math.max(1, n - 1), red = reduced();
       if (m === 'death') { const v = clamp((u - 0.36) / 0.6, 0, 1); return v > 0 ? thin(s, v, i) : red || u > 0.12 ? lit(s, 1.12) : smear(s, i, 3); }
       const k = m === 'heave' ? (u > 0.2 && u < 0.75 ? 1.22 : 1) : m === 'slack' ? 1 - 0.28 * S1(u, 0, 0.3) * (1 - S1(u, 0.8, 1)) : m === 'reach' ? 1 + 0.14 * S1(u, 0.3, 0.7) * (1 - S1(u, 0.82, 1)) : 1;
-      if (red) return lit(s, k); if ((FACE[m] || []).includes(i)) return lit(s, k * 1.12);
-      return smear(lit(s, k), i, m === 'heave' ? 8 : m === 'lean' ? 3 + 3 * u : m === 'slack' ? 2.2 : m === 'reach' ? 5 : /^flinch|stagger/.test(m) ? 7 : 4);
+      const L = lit(s, k, m === 'heave' ? 204 : 0); if (red) return L; if ((FACE[m] || []).includes(i)) return lit(s, k * 1.12);
+      return smear(L, i, m === 'heave' ? 8 : m === 'lean' ? 3 + 3 * u : m === 'slack' ? 2.2 : m === 'reach' ? 5 : /^flinch|stagger/.test(m) ? 7 : 4);
     };
     drop.push(fig);
   }
@@ -233,9 +237,10 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
         for (let y = 0; y < H; y++) for (let x = 0; x < W0; x++) {
           const i = y * MW + x, o = owner[i]; if (o < 0) continue; const py = (y + 0.5) / K, p = src[i], r = p & 255, g = p >>> 8 & 255, b = p >>> 16 & 255, l = r * 0.3 + g * 0.59 + b * 0.11;
           if (o === wp && py > 143) { const j = (y - Math.round((py - 128) * K / 14) * 14) * MW + x; const q = src[Math.max(0, j)]; data[i] = q >>> 24 && owner[j] === wp ? q : rgba(58, 54, 54, 255); } else if (feet.includes(o) && py > 139) {
-            const t = (py - 139) / 21, cord = Math.abs(((py * 0.9 + x / K * 0.42) % 5.2) - 2.6) < 0.5 || Math.abs(((py * 0.9 - x / K * 0.5 + 40) % 6.4) - 3.2) < 0.45, f = (0.74 + 0.3 * clamp((l - 150) / 60, -0.6, 0.8) + 0.16 * (hash(x >> 1, y >> 1, 4) - 0.5) - 0.16 * t) * (cord ? 0.52 : 1);
+            const t = (py - 139) / 21, cord = Math.abs(((py * 0.9 + x / K * 0.42) % 5.2) - 2.6) < 0.5 || Math.abs(((py * 0.9 - x / K * 0.5 + 40) % 6.4) - 3.2) < 0.45, f = (0.62 + 0.3 * clamp((l - 150) / 60, -0.6, 0.8) + 0.16 * (hash(x >> 1, y >> 1, 4) - 0.5) - 0.16 * t) * (cord ? 0.52 : 1);
             data[i] = rgba(164 * f, 158 * f, 148 * f, 255); thick[i] *= 1.18;
-          } else if (o === named('head')) { const q = 0.86 * l + 8, d = hash(x, y >> 1, 8) < 0.12 ? 12 : 0; data[i] = rgba(mix(q, r, 0.35) + d, mix(q, g, 0.35) + d, mix(q, b, 0.35) + d + 2, 255); }
+          } else if (o === named('head')) { const q = 30 + 0.42 * l, d = hash(x, y >> 1, 8) < 0.14 ? 14 : 0; data[i] = rgba(mix(q, r, 0.12) + d - 4, mix(q, g, 0.12) + d, mix(q, b, 0.12) + d + 12, 255); }
+          else if (r > b + 10 || l > 118) { const q = l > 118 ? 90 + 0.35 * (l - 118) : l * 0.9 + 4; data[i] = rgba(q - 3, q, q + 8, 255); }   // (the brass edges and the last of the polish)
         }
         // scraps cut off with the arms and the haft, which would float beside them
         const seen = new Uint8Array(MW * H), lots = []; for (let y0 = 0; y0 < H; y0++) for (let x0 = 0; x0 < W0; x0++) {
@@ -264,18 +269,18 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
         stand: pose(8, [[0, POST({})], [0.5, POST({ roll: 0.25, headYaw: 0.12, bph: 0.5 })], [1, POST({ bph: 1 })]], { loop: true, period: 5 }),
         walk: pose(8, [[0, step(0)], [1, step(1)]], { loop: true }),
         // two paces of the old beat, and round, and it has forgotten what comes next
-        beat: pose(20, [[0, step(0)], [0.55, step(1)], [0.66, PORT({ turn: 0.18, headYaw: -0.2, legL: { a: 0.3, k: 0.22, f: 0 }, legR: { a: -0.22, k: 0.18, f: -0.1 } })], [0.78, PORT({ turn: 0.4, headYaw: -0.34, roll: 0.02, legL: { a: 0.24, k: 0.2, f: 0 }, legR: { a: -0.14, k: 0.16, f: 0 } })], [0.9, PORT({ turn: 0.4, headYaw: 0.14, roll: 0.24, headPitch: 0.3, legL: { a: 0.24, k: 0.2, f: 0 }, legR: { a: -0.14, k: 0.16, f: 0 } })], [1, POST({ headPitch: 0.3, roll: 0.2 })]]),
-        sweep: pose(24, [[0, POST({})], [0.2, Object.assign({}, at('windSweep', 1), { roll: 0.12 })], [0.48, S_UP], [0.58, S_UP], [0.61, S_MID], [0.66, S_HIT], [0.73, S_OUT], [0.84, S_OUT], [1, POST({})]], { cut: [0.58, 0.74] }),
-        chop: pose(24, [[0, POST({})], [0.2, Object.assign({}, at('windChop', 1), { roll: 0.1 })], [0.48, C_UP], [0.57, C_UP], [0.6, C_MID], [0.65, CHECK], [0.84, S(Object.assign({}, CHECK, { lean: 0.13, headPitch: 0.36 }))], [1, POST({})]], { cut: [0.57, 0.655] }),
-        break: pose(16, [[0, POST({})], [0.25, Object.assign({}, at('windChop', 1), { roll: 0.08 })], [0.45, C_UP], [0.55, HUNG({ roll: 0.04 })], [0.75, HUNG({ roll: 0.46, headYaw: 0.16 })], [1, HUNG({ roll: 0.5, headYaw: 0.18 })]]),
+        beat: pose(20, [[0, step(0)], [0.6, step(1)], [0.7, PORT({ turn: 0.18, headYaw: -0.2, legL: { a: 0.3, k: 0.22, f: 0 }, legR: { a: -0.22, k: 0.18, f: -0.1 } })], [0.8, PORT({ turn: 0.4, headYaw: -0.34, roll: 0.02, legL: { a: 0.24, k: 0.2, f: 0 }, legR: { a: -0.14, k: 0.16, f: 0 } })], [0.9, PORT({ turn: 0.4, headYaw: 0.14, roll: 0.24, headPitch: 0.3, legL: { a: 0.24, k: 0.2, f: 0 }, legR: { a: -0.14, k: 0.16, f: 0 } })], [1, POST({ headPitch: 0.3, roll: 0.2 })]]),
+        sweep: pose(24, [[0, PORT({})], [0.26, Object.assign({}, at('windSweep', 1), { roll: 0.12 })], [0.62, S_UP], [0.75, S_UP], [0.78, S_MID], [0.81, S_HIT], [0.87, S_OUT], [0.91, S_OUT], [1, PORT({})]], { cut: [0.75, 0.88] }),
+        chop: pose(24, [[0, PORT({})], [0.26, Object.assign({}, at('windChop', 1), { roll: 0.1 })], [0.62, C_UP], [0.74, C_UP], [0.77, C_MID], [0.81, CHECK], [0.92, S(Object.assign({}, CHECK, { lean: 0.13, headPitch: 0.36 }))], [1, PORT({})]], { cut: [0.74, 0.815] }),
+        break: pose(16, [[0, POST({})], [0.17, Object.assign({}, at('windChop', 1), { roll: 0.08 })], [0.37, C_UP], [0.45, HUNG({ roll: 0.04 })], [0.62, HUNG({ roll: 0.46, headYaw: 0.16 })], [1, HUNG({ roll: 0.5, headYaw: 0.18 })]]),
         gap: pose(20, [[0, HUNG({ roll: 0.5, headYaw: 0.18 })], [0.24, WAIT({})], [0.55, WAIT({ headPitch: 0.12 })], [0.68, WAIT({ roll: -0.3, headYaw: -0.16 })], [0.86, WAIT({ roll: -0.36, headYaw: -0.2, headPitch: 0.14 })], [1, POST({})]]),
         // "The Stray's head comes up, and the halberd comes round" (js/rift100.js)
         wrong: pose(16, [[0, WAIT({ roll: 0.1, headPitch: -0.15 })], [0.14, Object.assign({}, at('windSpin', 2), { headPitch: -0.1, roll: 0 })], [0.2, Object.assign({}, FLAT, { turn: 0.3 })], [0.3, Object.assign({}, S_HIT, { turn: 0 })], [0.42, ROUND], [0.62, Object.assign({}, ROUND, { turn: -0.55 })], [1, POST({ roll: 0.06 })]], { cut: [0.14, 0.44] }),
         // relieved: a step back from the powder, and the halberd's foot set down as one sets down a sleeping child
-        relieved: pose(20, [[0, WAIT({ roll: 0.1 })], [0.14, PORT({ roll: 0.04, headPitch: 0, legL: { a: 0.08, k: 0.1, f: 0 }, legR: { a: -0.3, k: 0.45, f: 0 } })], [0.3, PORT({ roll: 0, headPitch: 0.02, legL: { a: 0.26, k: 0.16, f: 0 }, legR: { a: -0.22, k: 0.1, f: 0 } })], [0.44, PORT({ roll: 0, headPitch: 0.04 })], [0.82, EASE], [1, EASE]]),
+        relieved: pose(30, [[0, WAIT({ roll: 0.1 })], [0.2, WAIT({ roll: 0.22, headPitch: 0.1 })], [0.42, WAIT({ roll: 0.06, headPitch: 0.24 })], [0.58, WAIT({ roll: 0, headPitch: 0.02 })], [0.63, PORT({ roll: 0, headPitch: 0.02, legL: { a: 0.08, k: 0.1, f: 0 }, legR: { a: -0.34, k: 0.5, f: 0 } })], [0.68, PORT({ roll: 0, headPitch: 0.04, legL: { a: 0.28, k: 0.16, f: 0 }, legR: { a: -0.22, k: 0.1, f: 0 } })], [0.73, PORT({ roll: 0, headPitch: 0.06 })], [0.92, EASE], [1, EASE]]),
         flinchBack: shudder({ lean: -0.09, headPitch: -0.06 }), flinchL: shudder({ sway: -2, headYaw: 0.2 }), flinchR: shudder({ sway: 2, headYaw: -0.16 }),
       };
-      const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn'], F = { sheet, rig, id, MOVES, marks: { sweep: 0.61, chop: 0.61, break: 0.55, wrong: 0.3 } };
+      const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn'], F = { sheet, rig, id, MOVES, marks: { sweep: 0.8, chop: 0.8, break: 0.45, wrong: 0.3 } };
       function choose(e, dt) {
         const V = e._m || (e._m = { mv: 'stand', t: 0, hurt0: 0, ph: 0 }); V.t += dt;
         if ((e._hurt || 0) > (V.hurt0 || 0) + 0.05) { const c = Engine.cam, rel = Math.atan2(c.y - e.y, c.x - e.x) - (Number.isFinite(e.facing) ? e.facing : 0), s = sin(rel); V.fl = Math.abs(s) < 0.45 ? 'flinchBack' : s > 0 ? 'flinchR' : 'flinchL'; V.flT = 0.32; }
@@ -292,11 +297,11 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       PAINTFOLK.alias(id, 'p100_stray', rig, () => !F.fig || F.fig.on !== false);
       F.fig = E.register({ key, sprite: 'p100_stray', id, MOVES, REST: W([-23, 6, 66], [0.02, 0.03, 1], 0, 20, 0), NUM, choose, sits: true, keepLast: true, dropModel: true, LT: { title: '', lead: '', empty: '', take: 'Take', all: 'Take all', leave: 'Leave', label: '' } });
       numbers(F.fig, ['roll'], MOVES203.poseFn); FIGS.stray = F;
-      // stood down it is no foe, but a thing in the room (js/rift100.js, 'stood'): the same figure, as `relieved` leaves it
+      // stood down it is no foe, but a thing in the room (js/rift100.js, 'stood'): the same figure, as `relieved` leaves it (while js/stray226.js has it in the middle of that, e.m225p, js/drowned225.js draws it)
       if (typeof animDirectionalSprite === 'function') {
         const _dir = animDirectionalSprite;
         animDirectionalSprite = function (e) {
-          try { if (e && e.sprite === 'p100_stray' && e.kind === 'deco' && !e.deathArt && !e.m203die && E.onF(F.fig)) { E.allowance(); const s = E.getFrame(F.fig, 'relieved', MOVES.relieved.n - 1, E.octantOf(e, Engine.cam), true); if (s) return { sprite: E.sized(e, s), flip: false }; } } catch (err) { /* the flat picture */ }
+          try { if (e && e.sprite === 'p100_stray' && e.kind === 'deco' && !e.m225p && !e.deathArt && !e.m203die && E.onF(F.fig)) { E.allowance(); const s = E.getFrame(F.fig, 'relieved', MOVES.relieved.n - 1, E.octantOf(e, Engine.cam), true); if (s) return { sprite: E.sized(e, s), flip: false }; } } catch (err) { /* the flat picture */ }
           return _dir.apply(this, arguments);
         };
       }
