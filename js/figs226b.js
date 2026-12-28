@@ -1,4 +1,305 @@
 'use strict';
 // ============================================================
-//  figs226b — Phase 226: the figures of a Wearer that fights, the Nineteen's chain and shiver, and the Stray.
+//  figs226b — Phase 226: a Wearer that fights, the Nineteen that cannot stand still, and the Stray in the Legionnaire's figure.
+//
+//  No new painting: the Wearer's (js/figs222.js) and the Nineteen's (js/figs223.js) are the ones he approved, with more moves; the
+//  Stray is the Legionnaire's painting in its own dull colours (js/rift100.js) on the Legionnaire's joints (js/moves203.js), which it
+//  never had: until now it was five flat pictures. The rules are js/wearer226.js, js/nineteen226.js and js/stray226.js; a move here
+//  has the name of the act there. Every pose and timing is [PROPOSED]; what is from a book has its line beside it.
+//
+//  MARKS (also MOVES221.FIGS[key].marks): how far through an act (0 to 1) its picture lands. Give the act its tell and its whole
+//  length so that tell / whole is near this, and the picture and the harm come together.
+//    wearer    take 0.65 (its edges have reached out; after it, it is going through you)     burst 0.12 (the wall of sound)
+//    nineteen  heave 0.28 (the chain snaps taut)     reach 0.68 (the hands are at their longest)
+//    stray     sweep 0.61, chop 0.61 (checked over the floor, never on it), break 0.55 (it stops there), wrong 0.3
+//  Loops (by the clock, or by his steps when shown as { walk }): wearer circle; nineteen tramp; stray stand.
 // ============================================================
+if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.FIGS.nineteen) (() => {
+  const E = MOVES203.engine, FIGS = MOVES221.FIGS, sin = Math.sin, cos = Math.cos, PI2 = Math.PI * 2;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), S1 = (u, a, b) => { const t = clamp((u - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mix = (a, b, u) => a + (b - a) * u;
+  const reduced = () => { try { return !!E.reduced(); } catch (e) { return false; } };
+  const hash = (x, y, z) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(z | 0, 2147483629); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const rgba = (r, g, b, a) => (clamp(a, 0, 255) << 24 | clamp(b, 0, 255) << 16 | clamp(g, 0, 255) << 8 | clamp(r, 0, 255)) >>> 0;
+  const ry = (a) => [cos(a), 0, sin(a), 0, 1, 0, -sin(a), 0, cos(a)];
+  // numbers of a pose that the kit has no name for (`roll`: the head over to one side, + to his left), given to the figure's own bones
+  function numbers(fig, names, base) {
+    fig.NUM = (fig.NUM || []).concat(names.filter((n) => !(fig.NUM || []).includes(n))); const f = base || fig.poseFn;
+    fig.poseFn = (q) => { const g = f(q); return (...a) => { const P = g(...a); for (const n of names) P[n] = q[n] || 0; return P; }; };
+  }
+  // (thrown: how far the head goes over with it, painting pixels, for a painting whose neck is hidden behind the head)
+  const tilt = (T, P, c, thrown) => { const a = P.roll; if (!a || !T.head) return; const q = (thrown || 0) * c.K, h = T.head; T.head = Object.assign({}, h, { R: c.mm(ry(a), h.R), c: [h.c[0] + q * sin(a), h.c[1], h.c[2] - q * 0.5 * Math.abs(sin(a))] }); };
+  // reduce motion changes the pictures themselves: those already painted are let go
+  const drop = []; let still = reduced(); try { GFX.onChange(() => { const v = reduced(); if (v !== still) { still = v; for (const f of drop) E.clearF(f); } }); } catch (e) { /* no settings */ }
+
+  // ================================================================ a Wearer
+  // "It was his height, and his stoop ... weight on one leg, head a little to one side"; "made of the air" (Book One, l.2101, 2103).
+  // It has no blow in any book, so its arms never come up: what reaches for you is its edge.
+  {
+    const F = FIGS.wearer, fig = F.fig, { S, G, pose } = F, W = MOVES221.WEARER, DOWN = [0, 0.05, -1], PR = [-0.7, -0.45, -0.3], PL = [0.7, -0.45, -0.3];
+    F.sheet.faces = true;   // (the one in the clearing has no heading of its own, e.m222f, and is seen as it was)
+    numbers(fig, ['roll']); F.rig.bones = (T, P, c) => tilt(T, P, c, 10);
+    const hang = (r, l, o) => S(Object.assign({ wpn: F.HOLD(F.R(0, r, 1), DOWN, 0, PR), armL: F.LEFT(F.L(0, l, 1), PL) }, o));
+    const out = (d, f, u, o) => S(Object.assign({ wpn: F.HOLD(F.R(-d, f, u), DOWN, 0, PR), armL: F.LEFT(F.L(d, f, u), PL) }, o));
+    // it goes round you with its face, where the face is not, always to you: the feet part and come together
+    const side = (u) => { const a = sin(u * PI2), b = cos(u * PI2); return hang(12 + 2 * a, 10 - 2 * a, { lean: 0.17, sway: 2.2 * a, headYaw: 0.05 * a, roll: 0.1 + 0.03 * b, headPitch: -0.04, legL: { a: 0.16, b: 0.06 + 0.17 * Math.max(0, a), k: 0.16 + 0.3 * Math.max(0, b), f: 0 }, legR: { a: -0.04, b: 0.06 + 0.17 * Math.max(0, -a), k: 0.08 + 0.3 * Math.max(0, -b), f: 0 } }); };
+    // "the thing stopped talking at once and listened, with an attention she could feel on her skin like a hand" (l.5384)
+    const EAR = { lean: 0.06, sway: 3, headPitch: 0.05, legL: { a: 0.2, k: 0.34, f: 0 }, legR: { a: -0.05, k: 0.03, f: 0 } };
+    const TO = hang(20, 18, { lean: 0.3, fwd: 3, headPitch: -0.12, legL: { a: 0.3, k: 0.3, f: 0 }, legR: { a: -0.2, k: 0.1, f: -0.1 } }), THRU = out(3, -12, 4, { lean: 0.62, fwd: 16, headPitch: -0.3, legL: { a: 0.62, k: 0.5, f: 0 }, legR: { a: -0.6, k: 0.16, f: -0.3 } });
+    const BLOWN = out(17, -4, 6, { lean: -0.12, fwd: -3, headPitch: -0.34, legL: { a: 0.2, k: 0.12, f: 0 }, legR: { a: -0.16, k: 0.08, f: 0 } });
+    const loop = (n, period, f) => { const keys = []; for (let i = 0; i <= n; i++) keys.push([i / n, f(i / n)]); return { n, loop: true, lin: true, period, keys }; };
+    Object.assign(F.MOVES, {
+      circle: loop(12, 1.3, side),
+      listen: pose(12, [[0, G({})], [0.12, hang(4, 5, Object.assign({}, EAR, { roll: 0.04 }))], [0.36, hang(4, 5, Object.assign({}, EAR, { roll: 0.44, headYaw: 0.18 }))], [0.85, hang(4, 5, Object.assign({}, EAR, { roll: 0.5, headYaw: 0.22 }))], [1, hang(6, 6, Object.assign({}, EAR, { roll: 0.3, lean: 0.12 }))]]),
+      take: pose(16, [[0, G({})], [0.3, TO], [0.6, S(Object.assign({}, TO, { lean: 0.36, fwd: 5 }))], [0.72, THRU], [0.86, THRU], [1, G({})]]),
+      // "It tilted its rippling head the other way. Listening." (l.2125)
+      learn: pose(8, [[0, hang(4, 5, Object.assign({}, EAR, { roll: 0.3 }))], [0.4, hang(4, 5, Object.assign({}, EAR, { roll: -0.58, headYaw: -0.25, sway: -1 }))], [0.8, hang(4, 5, Object.assign({}, EAR, { roll: -0.62, headYaw: -0.28, sway: -1 }))], [1, G({})]]),
+      // "And then, out of the place where its face was not, came a whistle." (l.2125)
+      whistle: pose(10, [[0, G({})], [0.25, hang(4, 3, { lean: -0.04, fwd: -2, headPitch: -0.3, legL: { a: 0.12, k: 0.16, f: 0 }, legR: { a: -0.08, k: 0.04, f: 0 } })], [0.5, hang(12, 10, { lean: 0.16, fwd: 3, headPitch: -0.42, legL: { a: 0.26, k: 0.22, f: 0 }, legR: { a: -0.14, k: 0.06, f: 0 } })], [0.85, hang(12, 10, { lean: 0.2, fwd: 4, headPitch: -0.42, legL: { a: 0.26, k: 0.22, f: 0 }, legR: { a: -0.14, k: 0.06, f: 0 } })], [1, G({})]]),
+      burst: pose(26, [[0, G({})], [0.1, BLOWN], [1, S(Object.assign({}, BLOWN, { lean: -0.16, headPitch: -0.4 }))]]),
+      none: pose(1, [[0, G({})], [1, G({})]]),
+    });
+    F.marks = { take: 0.65, burst: 0.12 };
+
+    // ---- what the air does in each. The edge that reaches: "The edges of him were going soft. Grainy. Like a charcoal drawing
+    // someone was smudging with a thumb." (l.1578: what the Cacophony does to a body, and so what this one is made of)
+    // the nearest pixel of the body to each pixel outside it, and how far off (two sweeps)
+    function field(a, pad, padT) {
+      const w = a.w + 2 * pad, h = a.h + padT, n = w * h, d = new Uint32Array(n), dist = new Float32Array(n), near = new Int32Array(n).fill(-1), inn = new Float32Array(n);
+      for (let y = 0; y < a.h; y++) d.set(a.data.subarray(y * a.w, (y + 1) * a.w), (y + padT) * w + pad);
+      for (let i = 0; i < n; i++) if ((d[i] >>> 24) > 70) { near[i] = i; inn[i] = 99; } else dist[i] = 999;
+      const see = (i, j, k) => { if (dist[i] && dist[j] + k < dist[i]) { dist[i] = dist[j] + k; near[i] = near[j]; } if (inn[i] && inn[j] + k < inn[i]) inn[i] = inn[j] + k; };
+      for (let y = 1; y < h; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; see(i, i - 1, 1); see(i, i - w, 1); see(i, i - w - 1, 1.414); see(i, i - w + 1, 1.414); }
+      for (let y = h - 2; y >= 0; y--) for (let x = w - 2; x > 0; x--) { const i = y * w + x; see(i, i + 1, 1); see(i, i + w, 1); see(i, i + w + 1, 1.414); see(i, i + w - 1, 1.414); }
+      return { w, h, d, dist, near, inn };
+    }
+    const sized = (a, w, h, data, pad) => ({ w, h, data, emit: null, _mask: null, hs: a.hs * h / a.h, cx: (a.cx * a.w + pad) / w, dy: a.dy, paintfolk: true, air: true });
+    function grainy(a, g, i, rows) {   // g 0 to 1: how far the edge has gone out, in grains and smudged threads; the inside of the edge goes with it. rows: only that share of it from the top (its whistle goes out of its head)
+      const PAD = 34, T = 14, f = field(a, PAD, T), { w, h, d, dist, near, inn } = f, out2 = new Uint32Array(w * h), R = 36 * g;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const k = y * w + x;
+        if (!dist[k]) { const eat = rows ? 0 : clamp(1 - inn[k] / (2 + 11 * g), 0, 1) * g, q = 0.6 * hash(x, y, i * 7) + 0.4 * hash(x >> 1, y >> 1, i * 7), p = d[k]; out2[k] = ((p >>> 24) * (1 - 0.8 * clamp((eat - q + 0.2) * 2.5, 0, 1)) << 24 | (p & 0xffffff)) >>> 0; continue; }
+        const wx = clamp(x + Math.round(2.4 * sin(y * 0.31 + x * 0.13 + i)), 1, w - 2), wy = clamp(y + Math.round(2.4 * sin(x * 0.27 - y * 0.11 + i * 1.3)), 1, h - 2), j = near[wy * w + wx] >= 0 ? near[wy * w + wx] : near[k]; if (j < 0 || dist[k] > R) { if (d[k] >>> 24 > 15) out2[k] = d[k]; continue; }
+        const jx = j % w, jy = (j - jx) / w, L = R * (0.25 + 0.75 * hash(jx >> 2, jy >> 2, 5)) * (y > h - 26 ? 0.4 : 1) * (rows ? S1(jy, h * rows, h * rows * 0.6) : 1), t = dist[k] / L; if (t > 1) continue;
+        const thread = hash(jx >> 1, jy >> 1, 11 + (i >> 1)) > 0.42 ? 1 : 0.35, keep = (1 - t * 0.8) * thread; if (0.55 * hash(x, y, 31 + i) + 0.45 * hash(x >> 1, y >> 1, 31 + i) > keep * 0.8) { if (d[k] >>> 24 > 15) out2[k] = d[k]; continue; }
+        const c = d[j], l = 0.6 + 0.5 * hash(jx >> 1, jy >> 1, 3); out2[k] = rgba((c & 255) * l + 8, (c >>> 8 & 255) * l + 11, (c >>> 16 & 255) * l + 11, 200 * (1 - t * 0.75));
+      }
+      return sized(a, w, h, out2, PAD);
+    }
+    // "all of that came out at once, in the space of about three seconds, in a wall of sound" (l.6102): everybody it ever ate, standing out
+    // of it to either side. None has a face. Each: how tall, how broad (minus: turned about), how far it gets, when it starts, how it leans
+    const EATEN = [[0.63, 0.7, -64, 0.1, 0.1], [0.94, -0.9, 58, 0.12, -0.06], [0.86, 1.08, -34, 0.2, 0.16], [0.52, -0.62, 38, 0.26, 0.05], [0.97, 0.82, 84, 0.3, 0.12], [0.78, -1, -88, 0.33, -0.12], [0.9, 0.95, 16, 0.42, -0.14]];
+    function voices(a, u, i) {
+      const PAD = 96, w = a.w + 2 * PAD, h = a.h, R = new Float32Array(w * h * 4), mid = a.cx * a.w, went = S1(u, 0.9, 1);
+      const lay = (kx, ky, dx, sk, al, th) => {
+        const y0 = Math.max(0, Math.floor(h - h * ky)); for (let y = y0; y < h; y++) {
+          const sy = h - 1 - (h - 1 - y) / ky; if (sy < 0) continue; const wob = th * (sin(y * 0.21 + i * 1.7 + dx) + 0.6 * sin(y * 0.09 - i * 1.1 + dx * 2)), base = PAD + mid + dx + sk * (h - y) + wob;
+          for (let x = 0; x < w; x++) { const sx = Math.round(mid + (x - base) / kx); if (sx < 0 || sx >= a.w) continue; const p = a.data[Math.round(sy) * a.w + sx], q = (p >>> 24) / 255 * al; if (q < 0.01) continue; const o = (y * w + x) * 4, rest = R[o + 3], n = q + rest * (1 - q); for (let c = 0; c < 3; c++) R[o + c] = ((p >>> (8 * c) & 255) * q + R[o + c] * rest * (1 - q)) / n; R[o + 3] = n; }
+        }
+      };
+      for (const [ky, kx, dx, t0, sk] of EATEN) { const t = clamp((u - t0) / 0.5, 0, 1); if (!t) continue; const al = S1(t, 0, 0.25) * (1 - S1(t, 0.55, 1)) * 0.85; if (al > 0.01) lay(kx, ky, dx * Math.sqrt(t), sk * t, al, 1 + 3 * t); }
+      lay(1, 1, 0, 0, 1 - S1(u, 0.55, 0.9), 1 + 2.4 * u);
+      const out2 = new Uint32Array(w * h); for (let k = 0; k < w * h; k++) { const al = R[k * 4 + 3] * 255 * (1 - went); if (al > 5) out2[k] = rgba(R[k * 4], R[k * 4 + 1], R[k * 4 + 2], al); }
+      return sized(a, w, h, out2, PAD);
+    }
+    const AIR = {
+      circle: (u) => ({ more: 1.15 }), listen: (u) => ({ more: mix(1, 0.25, S1(u, 0.05, 0.3)) }),   // (it holds itself still to hear: its edges all but stop)
+      take: (u) => ({ more: 1 + 1.3 * S1(u, 0, 0.6) - 1.3 * S1(u, 0.85, 1), go: 0.2 * S1(u, 0.64, 0.74) * (1 - S1(u, 0.84, 0.97)), grain: S1(u, 0.04, 0.6) * (1 - S1(u, 0.8, 0.98)) }),
+      learn: (u) => ({ more: 0.7, face: 1.5 }), whistle: (u) => ({ more: 1, face: 1 + 0.9 * S1(u, 0.15, 0.4) * (1 - S1(u, 0.85, 1)), grain: 0.75 * S1(u, 0.2, 0.5) * (1 - S1(u, 0.8, 1)), rows: 0.2 }),
+      burst: (u) => ({ more: 1 + 2.5 * S1(u, 0, 0.12), go: 0.4 * S1(u, 0.1, 0.9), face: 1.6, out: u }), none: () => ({ out: 1 }),
+    };
+    const after = fig.after;
+    fig.after = (s, m, i, o) => {
+      const f = AIR[m]; if (!f) return after(s, m, i, o);
+      const mv = F.MOVES[m], u = mv.loop ? i / mv.n : i / Math.max(1, mv.n - 1), q = f(u), k = reduced() ? 0 : i;
+      const a = W.air(s, reduced() ? 0 : i % W.N, { side: ((o % 8) + 8) % 8, more: q.more || 1, go: q.go || 0, face: q.face || 1 });
+      return q.out != null ? voices(a, q.out, k) : q.grain > 0.02 ? grainy(a, q.grain, k, q.rows) : a;
+    };
+    // struck down in its own fight, it bursts: three seconds, and then the bare ground. (If the fight has played the bursting itself, as an
+    // act, nothing is left to show.) The one in the clearing goes as it went
+    const gone = fig.onDeath, DIE = fig.DIE, mine = (e) => !!(e && e.type === 'wearer' && e.def && e.def.own === 'wearer');
+    fig.onDeath = (g, e) => { const did = e && e.m226 && e.m226.k === 'burst', own = mine(e); fig.DIE = own ? (did ? 0.1 : 3) : DIE; if (own) { g.m203as = did ? 'none' : 'burst'; g.dieDur = fig.DIE; } if (gone) gone(g, e); };
+  }
+
+  // ================================================================ the Nineteen
+  // "he could not stand still; every part of him was moving, vibrating, his edges smearing and reforming so that looking at him was like
+  // looking at a struck bell" (Book One, l.5614: Jory Quill, the one person in the books made of lightning)
+  {
+    const F = FIGS.nineteen, fig = F.fig, { S, G, TWO, pose } = F, sh = F.sheet;
+    sh.faces = true; fig.sits = true; numbers(fig, ['roll', 'mass', 'men']);
+    sh.parts[0][1] = 'crowd';                                       // the men behind have a lean of their own, a little more than his
+    const hands = 6; F.rig.over = sh.over.concat([['page', [[0.2, 0.2, 0.2, 0.2, 0.1]]]]);
+    // where the men stand whose hands come round him (painting pixels, and how far behind him), and which way each arm goes
+    const MEN = [[13, 38, -9, [-0.42, 0.88, -0.12]], [71, 38, -9, [0.42, 0.88, -0.12]], [19, 24, -10, [-0.34, 0.86, 0.34]], [65, 24, -10, [0.34, 0.86, 0.34]], [16, 62, -8, [-0.52, 0.8, -0.34]], [68, 62, -8, [0.52, 0.8, -0.34]]], ARM = 47;
+    const pages = {}, touch0 = sh.touch;
+    sh.touch = (m) => {
+      if (touch0) touch0(m); const { K, W, W0, H } = m, pg = m.parts.find((P) => /^over-page/.test(P.name)); if (!pg) return;
+      for (let n = 0; n < hands; n++) {   // a sleeve, a forearm and an open hand, hanging down, in his own cold colours
+        const cw = 20, ct = ARM + 4, X0 = (n % 3) * (cw + 2) + 2, Y0 = (n / 3 | 0) * (ct + 3) + 2, p = m.parts.length, flip = n & 1 ? -1 : 1, name = 'men' + n;
+        for (let Y = 0; Y < ct * K; Y++) for (let X = 0; X < cw * K; X++) {
+          const x = ((X + 0.5) / K - cw / 2) * flip, y = (Y + 0.5) / K; let r = 0, c = 0, sleeve = 0;   // r: how far in from the edge
+          const wob = 0.5 * sin(y * 0.55 + n);
+          if (y < 17) { r = 5.6 - y * 0.03 + 0.5 * sin(y * 1.3 + n) - Math.abs(x - wob); c = 5.6; sleeve = 1; } else if (y < 34) { const t = (y - 17) / 17; c = 4.3 - 1.5 * t + 0.7 * sin(Math.min(1, t * 1.6) * Math.PI); r = c - Math.abs(x - wob); } else {
+            if (y < 41.5) { c = 3.9 - Math.abs(y - 38) * 0.18; r = c - Math.abs(x - 0.2); }                     // the palm
+            for (const [fx, fy, len, a] of [[-2.9, 40, 6.6, -0.26], [-1, 41, 8.6, -0.08], [0.9, 41, 8.4, 0.09], [2.7, 40, 6.6, 0.28], [-3.4, 36, 6.4, -0.9]]) { const dx = x - fx, dy = y - fy, al = clamp(dx * sin(a) + dy * cos(a), 0, len), d = Math.hypot(dx - al * sin(a), dy - al * cos(a)), q = 1.15 - 0.03 * al - d; if (q > r) { r = q; c = 1.2; } }
+          }
+          if (r <= 0) continue;
+          const px = X0 * K + X, py = Y0 * K + Y; if (px >= W0 || py >= H) continue;
+          const l = clamp(0.42 + 0.5 * Math.sqrt(clamp(r / Math.max(1, c), 0, 1)) - x * 0.035 * flip + (hash(px >> 1, py >> 2, n) - 0.5) * 0.16 - (sleeve ? 0.12 + 0.12 * (sin(y * 1.1 + x * 0.6 + n) > 0.55) : 0) - (y > 16 && y < 18 ? 0.25 : 0), 0.1, 1), i = py * W + px + pg.off;
+          m.owner[i] = p; m.al[i] = 1; m.data[i] = rgba(26 + 148 * l, 54 + 158 * l, 90 + 146 * l, 255); m.thick[i] = Math.max(0.9, Math.sqrt(Math.max(0.05, r * Math.max(1, 2 * c - r))) * K * 0.8);
+        }
+        m.parts.push({ name, bone: name, segs: [], o: { back: 'mirror', ghost: true }, off: pg.off, cap: 6 * K }); pages[name] = [(X0 + cw / 2 - F.rig.cx) * K, 0, (F.sheet.h || 160) * K - (Y0 + 2) * K];
+      }
+    };
+    F.rig.bones = (T, P, c) => {
+      const { K, add, mv, mm, rx, fromTo } = c, t = T.torso; if (!t) return; tilt(T, P, c);
+      T.crowd = P.mass ? Object.assign({}, t, { R: mm(t.R, rx(-P.mass)) }) : Object.assign({}, t);
+      const out = P.men || 0; if (out <= 0.03) return;
+      MEN.forEach(([x, y, back, d], n) => { const j = [(x - F.rig.cx) * K, back * K, (160 - y) * K], at = add(T.crowd.c, mv(T.crowd.R, c.sub(j, t.j0))), k = clamp(out * 1.35 - 0.06 * ((n * 5) % 6), 0, 1), D = mv(t.R, d), s = (k - 1) * 16 * K; if (k <= 0.02) return;   // (they form out of the smear, and come)
+        T['men' + n] = { R: fromTo([0, 0, -1], D), c: add(at, [D[0] * s, D[1] * s, D[2] * s]), j0: pages['men' + n] || [0, 0, 0], fray: k < 0.97 ? 0.92 * (1 - k) : 0 }; });
+    };
+    const legs = (a, k, b, j) => ({ legL: { a, k, f: 0 }, legR: { a: b, k: j == null ? 0.12 : j, f: b < -0.35 ? -0.2 : 0 } }), chain = (dx, f, u, d, g) => TWO(F.SR(dx, f, u), d || [0.5, 0.35, -0.78], 0, g || 24);
+    // round the bars: his weight on it, and theirs on him
+    const trudge = (u) => { const w = sin(u * PI2); return { base: 'walk', bph: u, quiet: 1, ...chain(10, 46 + 2 * w, -36, [0.85, 0.2, -0.45], 22), lean: 0.3 + 0.03 * cos(u * 2 * PI2), headPitch: 0.24, mass: 0.05 + 0.03 * sin(u * PI2 - 0.8), sway: 1.5 * w }; };
+    const TAUT = { ...chain(8, 36, -26, [0.74, 0.62, -0.25], 24), twC: 0.05, lean: -0.3, fwd: -5, headPitch: 0.2, mass: -0.05, ...legs(0.72, 0.3, 0.12, 0.62) }, MORE = Object.assign({}, TAUT, { lean: -0.42, fwd: -9, mass: -0.08, headPitch: 0.28, ...legs(0.86, 0.26, 0.16, 0.8) });
+    const HAUL = { ...chain(4, 16, -44, [0.8, 0.5, -0.35], 24), twC: 0.12, turn: -0.1, lean: -0.56, fwd: -14, sink: 2, headPitch: -0.1, mass: -0.09, ...legs(1.02, 0.2, 0.3, 1.1) };
+    // "Out across the gulf the cable went slack" (Book Two C, l.3003): all of them bent over it, spent
+    const SPENT = { ...chain(10, 24, -62, [0.4, 0.12, -0.9], 16), lean: 0.5, fwd: 3, headPitch: 0.3, mass: 0.1, ...legs(0.32, 0.42, 0.02, 0.36) };
+    const NEAR = { ...chain(12, 24, -20), lean: 0.12, fwd: 2, headPitch: 0.02, ...legs(0.3, 0.3, -0.2) };
+    const HOLD = { wpn: F.HOLD(F.SR(-6, 6, -44), [0.1, 0.1, -1], 0), armL: F.LEFT(F.SL(4, 6, -46)), lean: 0, headPitch: -0.04, legL: { a: 0.06, k: 0.06, f: 0 }, legR: { a: -0.05, k: 0.05, f: 0 } };
+    const loop = (n, period, f) => { const keys = []; for (let i = 0; i <= n; i++) keys.push([i / n, f(i / n)]); return { n, loop: true, lin: true, period, keys }; };
+    Object.assign(F.MOVES, {
+      idle: loop(12, 1.5, () => S(F.STILL)), ready: loop(12, 1.5, (u) => G({ lean: 0.02 + 0.02 * sin(u * PI2), mass: 0.02 * sin(u * PI2 - 1) })),
+      tramp: loop(12, 1.5, trudge),
+      lean: pose(14, [[0, G({})], [0.3, S(TAUT)], [0.55, S(Object.assign({}, TAUT, { mass: 0.03 }))], [1, S(MORE)]]),
+      heave: pose(9, [[0, S(MORE)], [0.28, S(HAUL)], [0.7, S(Object.assign({}, HAUL, { lean: -0.5 }))], [1, S(Object.assign({}, TAUT, { lean: -0.1, mass: 0, ...legs(0.4, 0.3, 0, 0.4) }))]], { cut: [0, 0.3] }),
+      slack: pose(14, [[0, S(Object.assign({}, TAUT, { lean: -0.1, mass: 0, ...legs(0.4, 0.3, 0, 0.4) }))], [0.2, S(SPENT)], [0.45, S(Object.assign({}, SPENT, { lean: 0.46, mass: 0.07, headPitch: 0.24 }))], [0.65, S(Object.assign({}, SPENT, { lean: 0.52, mass: 0.11 }))], [0.82, S(Object.assign({}, SPENT, { lean: 0.44 }))], [1, G({})]]),
+      reach: pose(13, [[0, G({})], [0.2, S(Object.assign({}, NEAR, { men: 0.12 }))], [0.68, S(Object.assign({}, NEAR, { men: 1, lean: 0.17 }))], [0.82, S(Object.assign({}, NEAR, { men: 1, lean: 0.17 }))], [1, G({ men: 0 })]]),
+      // they stop. "for a fraction of a second the smearing stopped and there was a face in there" (l.5622)
+      death: pose(16, [[0, G({ headPitch: -0.1 })], [0.16, S(HOLD)], [1, S(HOLD)]]),
+    });
+    F.marks = { heave: 0.28, reach: 0.68 }; fig.LT.lead = 'There is nobody here to search.';
+
+    // ---- the smear. Each row is thrown to one side and the other, more at the edge than in the middle, and drags a thread or two of itself
+    // out past it; for an instant now and then it stops, and there is a face
+    function smear(s, i, amp) {
+      const P = 16, w = s.w + 2 * P, h = s.h, d = new Uint32Array(w * h), em = s.emit ? new Uint8Array(w * h) : null, src = s.data;
+      for (let y = 0; y < h; y++) {
+        let a = -1, b = -1; const r0 = y * s.w; for (let x = 0; x < s.w; x++) if (src[r0 + x] >>> 24) { if (a < 0) a = x; b = x; } if (a < 0) continue;
+        const band = y / 7 + i * 5.3, n1 = sin(band + 1.3 * sin(y / 19 + i * 2.1)), n2 = sin(y / 3.1 - i * 3.7), half = Math.max(4, (b - a) / 2), nar = Math.min(1, half / 46), up = clamp((h - y) / 60, 0.25, 1), t = amp * up * nar * (0.75 * n1 + 0.35 * n2), mid = (a + b) / 2, row = y * w + P;
+        const L = [0, 1].map((k) => { const q = hash(y >> 1, i, k + 3); return q > 0.5 ? amp * 2.6 * (q - 0.5) * 2 * hash(y >> 1, i, k + 9) * up * (0.4 + 0.6 * nar) : 0; });
+        const at = (x) => { const u = Math.abs(x - mid) / half, k = 0.3 + 0.7 * u * u; return [Math.round(x - t * k), Math.round(x + t * k * 0.8)]; };
+        for (let x = a - P + 1; x < b + P; x++) {
+          const [p, q] = at(x), cp = p >= 0 && p < s.w ? src[r0 + p] : 0, cq = q >= 0 && q < s.w ? src[r0 + q] : 0; let c = 0;
+          if (cp >>> 24 && cq >>> 24) c = (255 << 24 | ((cp >>> 16 & 255) * 0.62 + (cq >>> 16 & 255) * 0.38) << 16 | ((cp >>> 8 & 255) * 0.62 + (cq >>> 8 & 255) * 0.38) << 8 | ((cp & 255) * 0.62 + (cq & 255) * 0.38)) >>> 0;   // (seen twice, as a struck bell is)
+          else if (cp >>> 24) c = cp; else if (cq >>> 24 && (y + i) % 3) c = cq;
+          else { const l = x < a, over = l ? a - x : x - b; if (over > 0 && over <= L[l ? 0 : 1]) { const e = src[r0 + (l ? a + 1 : b - 1)] || src[r0 + (l ? a : b)], k = 1.25 - 0.4 * over / Math.max(1, L[l ? 0 : 1]); c = rgba((e & 255) * k + 16, (e >>> 8 & 255) * k + 22, (e >>> 16 & 255) * k + 26, 255); } }
+          if (c >>> 24) { d[row + x] = c; if (em && cp >>> 24 && s.emit[r0 + p]) em[row + x] = 1; }
+        }
+      }
+      return { w, h, data: d, emit: em, _mask: em, hs: s.hs, cx: (s.cx * s.w + P) / w, dy: s.dy, paintfolk: true };
+    }
+    // the light in them: up (a heave, the reaching) or down (spent)
+    function lit(s, k) { if (k === 1) return s; const d = s.data.slice(0); for (let i = 0; i < d.length; i++) { const p = d[i]; if (p >>> 24) d[i] = rgba((p & 255) * k, (p >>> 8 & 255) * k, (p >>> 16 & 255) * k, p >>> 24); } return Object.assign({}, s, { data: d }); }
+    // and then there is nobody there: thinned from the head down, and what is left of the light lies on the iron
+    function thin(s, u, i) {
+      const { w, h } = s, d = new Uint32Array(w * h), k = 1 - u;
+      for (let y = 0; y < h; y++) { const low = (h - y) / h; for (let x = 0; x < w; x++) { const p = s.data[y * w + x]; if (!(p >>> 24)) continue; const g = hash(x >> 1, y >> 1, 7), on = clamp((k * 1.45 - low * 0.35 - g * 0.4) * 2, 0, 1); if (on > 0.03) d[y * w + x] = rgba((p & 255) * 1.1 + 10, (p >>> 8 & 255) * 1.1 + 14, (p >>> 16 & 255) * 1.1 + 16, 235 * on * (0.35 + 0.65 * k)); } }
+      const m = S1(u, 0.3, 0.8); if (m) for (let n = 0; n < 60; n++) { const x = Math.round(w * (0.12 + 0.76 * hash(n, 1, 2))), y = h - 2 - 2 * Math.floor(8 * hash(n, 2, 2) ** 2), r = 2 + Math.floor(5 * hash(n, 3, 2)); for (let q = -r; q <= r; q++) for (const z of Math.abs(q) < r * 0.6 ? [0, 1] : [0]) if (x + q >= 0 && x + q < w) d[(y + z) * w + x + q] = rgba(150, 200, 238, 235 * m * (1 - 0.7 * Math.abs(q) / (r + 1))); }
+      return { w, h, data: d, emit: null, _mask: null, hs: s.hs, cx: s.cx, dy: s.dy, paintfolk: true, air: true };
+    }
+    const FACE = { idle: [5, 6], ready: [5, 6], walk: [3], tramp: [7], lean: [9], reach: [3] };   // the pictures in which it stops
+    fig.after = (s, m, i) => {
+      const n = F.MOVES[m] ? F.MOVES[m].n : 1, u = i / Math.max(1, n - 1), red = reduced();
+      if (m === 'death') { const v = clamp((u - 0.36) / 0.6, 0, 1); return v > 0 ? thin(s, v, i) : red || u > 0.12 ? lit(s, 1.12) : smear(s, i, 3); }
+      const k = m === 'heave' ? (u > 0.2 && u < 0.75 ? 1.22 : 1) : m === 'slack' ? 1 - 0.28 * S1(u, 0, 0.3) * (1 - S1(u, 0.8, 1)) : m === 'reach' ? 1 + 0.14 * S1(u, 0.3, 0.7) * (1 - S1(u, 0.82, 1)) : 1;
+      if (red) return lit(s, k); if ((FACE[m] || []).includes(i)) return lit(s, k * 1.12);
+      return smear(lit(s, k), i, m === 'heave' ? 8 : m === 'lean' ? 3 + 3 * u : m === 'slack' ? 2.2 : m === 'reach' ? 5 : /^flinch|stagger/.test(m) ? 7 : 4);
+    };
+    drop.push(fig);
+  }
+
+  // ================================================================ the Stray in Magazine Four
+  // "Operates normally for weeks, then stops mid-patrol and says a name, or a recipe, or a lullaby" (Vol II, l.508). In the figure of a
+  // Legionnaire, slower; it stops half-way "as though someone had answered" (Book One, l.660). It never dies, is never put off its feet,
+  // and nothing it does touches the floor: there is powder on it.
+  {
+    const M = MOVES203.MOVES, W = E.W, key = 'stray', id = 'stray226', at = (mv, i) => M[mv].keys[i][1], S = (o) => Object.assign({ base: 'stand' }, o);
+    const legRig = () => PAINTFOLK.rigFor('legionnaire', { w: 66, h: 160, data: new Uint32Array(66 * 160) });   // (the joints alone are asked for: the painting is its own)
+    const base = legRig(); if (base) {
+      // the felts, bound round the feet with cord; the halberd's haft goes on to its foot, which the flat pictures painted as felt too; and
+      // the last of the shine is off the brass
+      const touch = (m) => {
+        const { K, W: MW, W0, H, data, owner, parts, thick } = m, src = data.slice(0), named = (n) => parts.findIndex((P) => P.name === n), wp = named('weapon'), feet = [named('shinR'), named('shinL')];
+        for (let y = 0; y < H; y++) for (let x = 0; x < W0; x++) {
+          const i = y * MW + x, o = owner[i]; if (o < 0) continue; const py = (y + 0.5) / K, p = src[i], r = p & 255, g = p >>> 8 & 255, b = p >>> 16 & 255, l = r * 0.3 + g * 0.59 + b * 0.11;
+          if (o === wp && py > 143) { const j = (y - Math.round((py - 128) * K / 14) * 14) * MW + x; const q = src[Math.max(0, j)]; data[i] = q >>> 24 && owner[j] === wp ? q : rgba(58, 54, 54, 255); } else if (feet.includes(o) && py > 139) {
+            const t = (py - 139) / 21, cord = Math.abs(((py * 0.9 + x / K * 0.42) % 5.2) - 2.6) < 0.5 || Math.abs(((py * 0.9 - x / K * 0.5 + 40) % 6.4) - 3.2) < 0.45, f = (0.74 + 0.3 * clamp((l - 150) / 60, -0.6, 0.8) + 0.16 * (hash(x >> 1, y >> 1, 4) - 0.5) - 0.16 * t) * (cord ? 0.52 : 1);
+            data[i] = rgba(164 * f, 158 * f, 148 * f, 255); thick[i] *= 1.18;
+          } else if (o === named('head')) { const q = 0.86 * l + 8, d = hash(x, y >> 1, 8) < 0.12 ? 12 : 0; data[i] = rgba(mix(q, r, 0.35) + d, mix(q, g, 0.35) + d, mix(q, b, 0.35) + d + 2, 255); }
+        }
+        // scraps cut off with the arms and the haft, which would float beside them
+        const seen = new Uint8Array(MW * H), lots = []; for (let y0 = 0; y0 < H; y0++) for (let x0 = 0; x0 < W0; x0++) {
+          const i0 = y0 * MW + x0, o = owner[i0]; if (o < 0 || seen[i0]) continue; const L = [i0]; seen[i0] = 1;
+          for (let n = 0; n < L.length; n++) { const i = L[n], x = i % MW; for (const j of [x > 0 ? i - 1 : -1, x < W0 - 1 ? i + 1 : -1, i - MW, i + MW]) if (j >= 0 && j < MW * H && !seen[j] && owner[j] === o) { seen[j] = 1; L.push(j); } } lots.push([o, L]);
+        }
+        for (const [o, L] of lots) if (L.length < 60 && lots.some(([q, M2]) => q === o && M2.length > L.length)) for (const i of L) { owner[i] = -1; m.al[i] = 0; }
+      };
+      const rig = Object.assign({}, base, { pose: 'legionnaire', touch, bones: tilt }), sheet = { key, sprite: 'p100_stray', faces: true, w: 66, rig, J: base.J };
+      // at its post: the halberd upright and grounded, "Its bell was tilted downward now" (l.1839), a little to one side
+      const L0 = { legL: { a: 0.05, k: 0.05, f: 0 }, legR: { a: -0.04, k: 0.05, f: 0 } }, POST = (o) => S(Object.assign({ wpn: W([-23, 6, 66], [0.02, 0.03, 1], 0, 20, 0), headPitch: 0.1, headYaw: 0.08, roll: 0.2 }, L0, o));
+      const PORT = (o) => S(Object.assign({ wpn: W([-20, 14, 76], [0.12, 0.1, 1], 0, 20, 0), headPitch: 0.08, roll: 0.12 }, L0, o)), step = (u, o) => ({ base: 'walk', bph: u, wpn: W([-21, 12, 74], [0.05, 0.08, 1], 0, 20, 0), headPitch: 0.1, roll: 0.12, ...o });
+      const S_UP = Object.assign({}, at('windSweep', 2), { roll: 0.1 }), S_MID = at('strikeSweep', 1), S_HIT = at('strikeSweep', 2), S_OUT = Object.assign({}, at('strikeSweep', 3), { roll: 0.1 });
+      const C_UP = Object.assign({}, at('windChop', 2), { roll: 0.08 }), C_MID = at('strikeChop', 1);
+      // the chop, caught: the blade as high as his knee, his arms and back held against it
+      const CHECK = S({ wpn: W([-1, 19, 92], [-0.06, 0.96, -0.26], 1, 24), twC: -0.25, twP: -0.1, turn: 0.1, lean: 0.16, fwd: 4, headPitch: 0.42, roll: 0.06, legL: { a: 0.5, k: 0.62, f: 0 }, legR: { a: -0.36, k: 0.3, f: -0.15 } });
+      // and the one it does not finish: half-way over, and the bell goes to the side
+      const HUNG = (o) => S(Object.assign({ wpn: W([4, 6, 116], [0.3, 0.42, 0.86], 1, 24), twC: 0.3, twP: 0.08, turn: -0.2, lean: 0.02, headPitch: 0.08, legL: { a: 0.32, k: 0.3, f: 0 }, legR: { a: -0.28, k: 0.16, f: 0 } }, o));
+      const WAIT = (o) => S(Object.assign({ wpn: W([-19, 14, 74], [0.06, 0.08, 1], 0, 20, 0), headPitch: 0.2, roll: 0.5, headYaw: 0.2, sway: 1.5, legL: { a: 0.16, k: 0.16, f: 0 }, legR: { a: -0.08, k: 0.06, f: 0 } }, o));
+      // (the other way from the sweep: from his right, flat, and round to his left)
+      const ROUND = S({ wpn: W([8, 16, 92], [0.93, 0.36, 0.02], 1, 24), twC: 0.75, twP: 0.15, turn: -0.45, lean: 0.14, fwd: 5, headPitch: 0.05, legL: { a: 0.35, k: 0.4, f: 0 }, legR: { a: -0.4, k: 0.2, f: -0.2 } });
+      const FLAT = at('strikeSpin', 1), pose = (n, keys, x) => Object.assign({ n, keys }, x || {});
+      const EASE = POST({ headPitch: 0.16, headYaw: 0, roll: 0.02, legL: { a: 0.02, k: 0.03, f: 0 }, legR: { a: -0.02, k: 0.03, f: 0 } });
+      const shudder = (o) => pose(4, [[0, POST({})], [0.35, POST(Object.assign({ lean: -0.05 }, o))], [1, POST({})]]);
+      const MOVES = {
+        stand: pose(8, [[0, POST({})], [0.5, POST({ roll: 0.25, headYaw: 0.12, bph: 0.5 })], [1, POST({ bph: 1 })]], { loop: true, period: 5 }),
+        walk: pose(8, [[0, step(0)], [1, step(1)]], { loop: true }),
+        // two paces of the old beat, and round, and it has forgotten what comes next
+        beat: pose(20, [[0, step(0)], [0.55, step(1)], [0.66, PORT({ turn: 0.18, headYaw: -0.2, legL: { a: 0.3, k: 0.22, f: 0 }, legR: { a: -0.22, k: 0.18, f: -0.1 } })], [0.78, PORT({ turn: 0.4, headYaw: -0.34, roll: 0.02, legL: { a: 0.24, k: 0.2, f: 0 }, legR: { a: -0.14, k: 0.16, f: 0 } })], [0.9, PORT({ turn: 0.4, headYaw: 0.14, roll: 0.24, headPitch: 0.3, legL: { a: 0.24, k: 0.2, f: 0 }, legR: { a: -0.14, k: 0.16, f: 0 } })], [1, POST({ headPitch: 0.3, roll: 0.2 })]]),
+        sweep: pose(24, [[0, POST({})], [0.2, Object.assign({}, at('windSweep', 1), { roll: 0.12 })], [0.48, S_UP], [0.58, S_UP], [0.61, S_MID], [0.66, S_HIT], [0.73, S_OUT], [0.84, S_OUT], [1, POST({})]], { cut: [0.58, 0.74] }),
+        chop: pose(24, [[0, POST({})], [0.2, Object.assign({}, at('windChop', 1), { roll: 0.1 })], [0.48, C_UP], [0.57, C_UP], [0.6, C_MID], [0.65, CHECK], [0.84, S(Object.assign({}, CHECK, { lean: 0.13, headPitch: 0.36 }))], [1, POST({})]], { cut: [0.57, 0.655] }),
+        break: pose(16, [[0, POST({})], [0.25, Object.assign({}, at('windChop', 1), { roll: 0.08 })], [0.45, C_UP], [0.55, HUNG({ roll: 0.04 })], [0.75, HUNG({ roll: 0.46, headYaw: 0.16 })], [1, HUNG({ roll: 0.5, headYaw: 0.18 })]]),
+        gap: pose(20, [[0, HUNG({ roll: 0.5, headYaw: 0.18 })], [0.24, WAIT({})], [0.55, WAIT({ headPitch: 0.12 })], [0.68, WAIT({ roll: -0.3, headYaw: -0.16 })], [0.86, WAIT({ roll: -0.36, headYaw: -0.2, headPitch: 0.14 })], [1, POST({})]]),
+        // "The Stray's head comes up, and the halberd comes round" (js/rift100.js)
+        wrong: pose(16, [[0, WAIT({ roll: 0.1, headPitch: -0.15 })], [0.14, Object.assign({}, at('windSpin', 2), { headPitch: -0.1, roll: 0 })], [0.2, Object.assign({}, FLAT, { turn: 0.3 })], [0.3, Object.assign({}, S_HIT, { turn: 0 })], [0.42, ROUND], [0.62, Object.assign({}, ROUND, { turn: -0.55 })], [1, POST({ roll: 0.06 })]], { cut: [0.14, 0.44] }),
+        // relieved: a step back from the powder, and the halberd's foot set down as one sets down a sleeping child
+        relieved: pose(20, [[0, WAIT({ roll: 0.1 })], [0.14, PORT({ roll: 0.04, headPitch: 0, legL: { a: 0.08, k: 0.1, f: 0 }, legR: { a: -0.3, k: 0.45, f: 0 } })], [0.3, PORT({ roll: 0, headPitch: 0.02, legL: { a: 0.26, k: 0.16, f: 0 }, legR: { a: -0.22, k: 0.1, f: 0 } })], [0.44, PORT({ roll: 0, headPitch: 0.04 })], [0.82, EASE], [1, EASE]]),
+        flinchBack: shudder({ lean: -0.09, headPitch: -0.06 }), flinchL: shudder({ sway: -2, headYaw: 0.2 }), flinchR: shudder({ sway: 2, headYaw: -0.16 }),
+      };
+      const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn'], F = { sheet, rig, id, MOVES, marks: { sweep: 0.61, chop: 0.61, break: 0.55, wrong: 0.3 } };
+      function choose(e, dt) {
+        const V = e._m || (e._m = { mv: 'stand', t: 0, hurt0: 0, ph: 0 }); V.t += dt;
+        if ((e._hurt || 0) > (V.hurt0 || 0) + 0.05) { const c = Engine.cam, rel = Math.atan2(c.y - e.y, c.x - e.x) - (Number.isFinite(e.facing) ? e.facing : 0), s = sin(rel); V.fl = Math.abs(s) < 0.45 ? 'flinchBack' : s > 0 ? 'flinchR' : 'flinchL'; V.flT = 0.32; }
+        V.hurt0 = e._hurt || 0; if (V.flT > 0) V.flT -= dt; if (Number.isFinite(e.m222f) && !e.dead) e.facing = e.m222f;
+        const O = typeof FIGHTS225 !== 'undefined' ? FIGHTS225.show(e) : null; let mv, u = null;
+        if (O && MOVES[O.mv]) { mv = O.mv; u = MOVES[mv].loop ? null : clamp(O.u, 0, 1); }
+        else if (V.flT > 0) { mv = V.fl; u = 1 - V.flT / 0.32; }          // ("Your blow rings on the bell-plate. It does not stop saying the words.")
+        else if ((e._spd || 0) > 0.2) { mv = O && MOVES[O.walk] ? O.walk : 'walk'; V.ph = (V.ph || 0) + (O && O.back ? -1 : 1) * e._spd * dt / 1.15; u = ((V.ph % 1) + 1) % 1; }
+        else mv = O && MOVES[O.stand] ? O.stand : 'stand';
+        if (mv !== V.mv) { V.mv = mv; V.t = 0; } const m = MOVES[mv];
+        if (u == null) u = m.loop ? (E.reduced() && !O ? 0 : (V.t / (m.period || 1)) % 1) : clamp(V.t / (m.period || 1), 0, 1);
+        return { mv, i: m.loop ? Math.floor(u * m.n) % m.n : Math.round(u * (m.n - 1)) };
+      }
+      PAINTFOLK.alias(id, 'p100_stray', rig, () => !F.fig || F.fig.on !== false);
+      F.fig = E.register({ key, sprite: 'p100_stray', id, MOVES, REST: W([-23, 6, 66], [0.02, 0.03, 1], 0, 20, 0), NUM, choose, sits: true, keepLast: true, dropModel: true, LT: { title: '', lead: '', empty: '', take: 'Take', all: 'Take all', leave: 'Leave', label: '' } });
+      numbers(F.fig, ['roll'], MOVES203.poseFn); FIGS.stray = F;
+      // stood down it is no foe, but a thing in the room (js/rift100.js, 'stood'): the same figure, as `relieved` leaves it
+      if (typeof animDirectionalSprite === 'function') {
+        const _dir = animDirectionalSprite;
+        animDirectionalSprite = function (e) {
+          try { if (e && e.sprite === 'p100_stray' && e.kind === 'deco' && !e.deathArt && !e.m203die && E.onF(F.fig)) { E.allowance(); const s = E.getFrame(F.fig, 'relieved', MOVES.relieved.n - 1, E.octantOf(e, Engine.cam), true); if (s) return { sprite: E.sized(e, s), flip: false }; } } catch (err) { /* the flat picture */ }
+          return _dir.apply(this, arguments);
+        };
+      }
+    }
+  }
+})();
