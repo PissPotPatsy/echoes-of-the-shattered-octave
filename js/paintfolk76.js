@@ -315,7 +315,7 @@ const PAINTFOLK = (() => {
     return T;
   }
 
-  const SW = 640, SHH = 440, GX = 320, GY = 420;                 // scratch picture; the ground line
+  const SW = 640, SHH = 540, GX = 320, GY = 520;                 // scratch picture; the ground line (Phase 226: a hundred rows higher, for a thing two hundred and ten tall that lifts)
   const zb = new Float32Array(SW * SHH), cb = new Uint32Array(SW * SHH), eb = new Uint8Array(SW * SHH);
   function shade(c, k) { return (255 << 24 | ((B_(c) * k) | 0) << 16 | ((G_(c) * k) | 0) << 8 | ((R_(c) * k) | 0)) >>> 0; }
   function backColour(M, P, ix, iy) {
