@@ -294,7 +294,7 @@ const ANCHORAGE94 = (function () {
   }
 
   // ================================================================ the defs: the keeper, the gear, Bardo
-  const KEEPER_DEF = { name: TX.keeperName, sprite: 'p94_nineteen', own: 'nineteen', hp: 220, dmg: [7, 13], speed: 1.15, reach: 1.5, scale: 1.35, xp: 280, desc: TX.keeperDesc };
+  const KEEPER_DEF = { name: TX.keeperName, sprite: 'p94_nineteen', own: 'nineteen', hp: 220, dmg: [8, 16], speed: 1.15, reach: 1.5, scale: 1.35, xp: 280, desc: TX.keeperDesc };
   const ARMOR_DEFS = {
     a_p94_cap: { name: TX.cap, slot: 'head', ar: 2, noise: 0, value: 34, desc: TX.capDesc },
     a_p94_gloves: { name: TX.gloves, slot: 'hands', ar: 2, noise: 0.05, value: 52, desc: TX.glovesDesc },
