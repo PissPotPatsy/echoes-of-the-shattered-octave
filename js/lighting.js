@@ -7,6 +7,8 @@
 //     ambient floor so rooms are lit by lamps, hearths and glass, and the
 //     player's lantern (UPG.lantern) becomes a warm light around the player,
 //     indoors and out at night. Every effect is fully off with its flag off.
+//  3. The lantern itself (LANTERN226, Phase 226): lit, doused, set down on the
+//     floor and taken up again.
 //  Masks are computed ONCE per sprite from its decoded pixels by colour rule.
 // ============================================================
 'use strict';
@@ -181,7 +183,10 @@ const LIGHTING = (() => {
   }
   Engine.addPostHook(darken, -5);
 
-  return { syncMasks, frameSetup, darken, computeMask, rule: name => SPRITES[name] || 'warm', stat, FLOOR, lanternLight, interiorK, stats, names: NAMES, masks: MASKS, frames: FRAMES, framesTouched, lantern };
+  // (Phase 226) how strongly a lantern burns here and now, wherever it stands: 1 indoors, by the hour out of doors
+  function lanternK() { const m = G.map; if (!m || !m.outdoor) return 1; return 1.6 * (0.12 + 0.88 * (1 - dayness(G.tod == null ? 0.5 : G.tod))); }
+
+  return { lanternK, syncMasks, frameSetup, darken, computeMask, rule: name => SPRITES[name] || 'warm', stat, FLOOR, lanternLight, interiorK, stats, names: NAMES, masks: MASKS, frames: FRAMES, framesTouched, lantern };
 })();
 
 // Flame frames are fresh sprite objects (anim.js moves the flame pixels), so
@@ -221,16 +226,91 @@ const LIGHTING = (() => {
     } catch (err) { opts2 = opts; }
     return _r.call(this, ents, tod, opts2);
   };
-  // The lantern has had a key binding (U) but no handler: wire it here.
-  window.addEventListener('keydown', (ev) => {
-    try {
-      if (ev.repeat || (ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA'))) return;
-      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
-      const key = (UPG.keybinds && UPG.keybinds.lantern || 'u').toLowerCase();
-      if (ev.key.toLowerCase() !== key || G.state !== 'play' || G.openPanel) return;
-      UPG.lantern = !UPG.lantern;
-      if (typeof msg === 'function') msg(UPG.lantern ? 'You light the lantern.' : 'You douse the lantern.', 'info', 1400);
-    } catch (err) { /* a key press must never throw */ }
-  });
   GFX.onChange(() => { try { LIGHTING.syncMasks(); } catch (err) { /* ignore */ } });
 })();
+
+// ============================================================
+//  LANTERN226 — Phase 226: your lantern, in your hand or on the floor.
+//
+//  A Quiet "goes to the light" (Series Bible, l.158), and the owner approved that you may "put your lantern down and walk away from it"
+//  (Phase 220, 21). There was no way to set it down. Now, while it is lit:
+//    U, held (0.4 s)       sets it down half a pace before you. A tap still lights it or puts it out.
+//    the phone             the same on the Lantern button in the "+" tray (js/phone131.js): a tap, or held.
+//    E, the phone's Use    on it takes it up again; and so does U, or the Lantern button, within reach of it.
+//  One at a time. It burns where it stands. It is never lost: leave the map by any road (a door, a fall, a load, a new game, joining
+//  or leaving a friend's world) and it is in your hand again, lit. It is a thing of this page and no save has it.
+//  Co-op: each traveller has their own; js/quiet226.js tells the other page where it stands.
+//  LANTERN226.press(held) · toggle() · setDown() · takeUp() · back(quiet) · use(e) · near() · thing(x, y, mine) · shine(e, warm) · S · B · TX
+// ============================================================
+const LANTERN226 = (() => {
+  const B = { hold: 400, ahead: 0.55, near: 1.7, r: [44, 28, 8] };
+  const TX = {
+    lit: 'You light the lantern.', litHow: 'You light the lantern. Hold {0} to set it down.', litTouch: 'You light the lantern. Hold the button to set it down.', doused: 'You douse the lantern.',
+    down: 'You set the lantern down. It burns where it stands.', up: 'You take up your lantern.', back: 'You took your lantern up as you went.', where: 'Your lantern is burning where you set it down.',
+    dark: 'It is not lit.', wet: 'Not in the water.', label: 'Your lantern. Take it up', theirs: 'Your companion\'s lantern, set down and burning.',
+  };
+  const S = { down: null, told: false };                             // down: { map, x, y, e, warm }: warm is 1, and less while something drinks it (js/quiet226.js)
+  const say = (t, k, ms) => { try { msg(t, k || 'info', ms || 1600); } catch (e) { /* no HUD */ } };
+  const keyName = () => ((UPG.keybinds && UPG.keybinds.lantern) || 'u').toLowerCase();
+  const ground = (x, y) => (G.map.lvls || G.map.smooth ? G.map.groundAt(x, y) : 0);
+  const wet = (x, y) => { try { const m = G.map, c = m.floorCells ? m.floorCells[(y | 0) * m.w + (x | 0)] : 0; return c === 2 || /water|shallows|_river$/.test((m.floorTextures && m.floorTextures[c]) || m.floor || ''); } catch (e) { return false; } };
+
+  // its picture, made once: an iron frame, four panes, a ring to carry it by
+  function sprite() {
+    if (Engine.sprites.p226_lantern || typeof document === 'undefined') return;
+    const W = 18, H = 30, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), px = (col, a, b, w, h) => { x.fillStyle = col; x.fillRect(a, b, w, h); };
+    x.strokeStyle = '#4a4238'; x.lineWidth = 1.6; x.beginPath(); x.arc(9, 5, 3.6, 0, Math.PI * 2); x.stroke();
+    px('#2c2620', 5, 8, 8, 2); px('#4a4238', 3, 10, 12, 2); px('#2c2620', 3, 12, 12, 14); px('#c98a34', 5, 13, 8, 12); px('#f0c468', 6, 15, 6, 9); px('#fff0c0', 8, 17, 2, 5); px('#2c2620', 9, 12, 1, 3); px('#4a4238', 2, 26, 14, 3); px('#6a6052', 3, 10, 12, 1);
+    Engine.addSprite('p226_lantern', { w: W, h: H, hs: 0.36, cx: 0.5, dy: 0, data: new Uint32Array(x.getImageData(0, 0, W, H).data.buffer.slice(0)) });
+  }
+  function shine(e, warm) { const k = LIGHTING.lanternK() * (0.3 + 0.7 * warm); e.glow = 0.35 + 0.6 * warm; e.lightCol = [B.r[0] * k, B.r[1] * k, B.r[2] * k]; }
+  // a lantern standing at (x, y): a thing of this page alone, never saved and never sent (js/quiet226.js tells the other page)
+  function thing(x, y, mine) {
+    sprite(); const e = { kind: 'deco', sprite: 'p226_lantern', x, y, scale: 1, yOff: 0, solid: false, radius: 0.1, transient: true, _decor: true, _fx19: true, label: mine ? TX.label : TX.theirs }; if (mine) e.use = 'p226_lantern';
+    shine(e, 1); G.map.entities.push(e); return e;
+  }
+  function gone(e) { try { for (const id in G.maps) { const L = G.maps[id].entities, i = L ? L.indexOf(e) : -1; if (i >= 0) L.splice(i, 1); } if (G.ents) { const i = G.ents.indexOf(e); if (i >= 0) G.ents.splice(i, 1); } } catch (err) { /* it went with its map */ } }
+
+  // half a pace before (c.x, c.y), or at the feet when there is no floor there; null in the water
+  function spot(c) {
+    const z = ground(c.x, c.y);
+    for (const d of [B.ahead, 0.3, 0]) { const x = c.x + Math.cos(c.dir) * d, y = c.y + Math.sin(c.dir) * d; if (wet(x, y)) continue; if (d && (G.map.isBlocked(x | 0, y | 0) || Math.abs(ground(x, y) - z) > 0.4 || !los(c.x, c.y, x, y) || G.ents.some((q) => q.solid && !q.hidden && !q.dead && Math.hypot(q.x - x, q.y - y) < (q.radius || 0.3) + 0.1))) continue; return { x, y }; }
+    return null;
+  }
+  const playing = () => typeof G !== 'undefined' && G.state === 'play' && !G.dead && !!G.map && !G.openPanel;
+  function setDown() {
+    if (!playing() || S.down) return false; if (!UPG.lantern) { say(TX.dark); return false; } const p = spot(Engine.cam); if (!p) { say(TX.wet, 'warn'); return false; }
+    S.down = { map: G.mapId, x: p.x, y: p.y, warm: 1, e: thing(p.x, p.y, true) }; UPG.lantern = false; say(TX.down, 'info', 2400); try { Audio_.sfx.hit({ metal: true }, { light: true }); } catch (e) { /* silent */ } return true;
+  }
+  const near = () => !!S.down && S.down.map === G.mapId && Math.hypot(S.down.x - Engine.cam.x, S.down.y - Engine.cam.y) <= B.near;
+  function takeUp() { if (!S.down) return false; gone(S.down.e); S.down = null; UPG.lantern = true; say(TX.up); return true; }
+  // it is in your hand again, wherever you have got to
+  function back(quiet) { if (!S.down) return false; const e = S.down.e; S.down = null; gone(e); UPG.lantern = true; if (!quiet) say(TX.back, 'info', 2400); return true; }
+  function toggle(touch) {
+    if (S.down) { if (near()) takeUp(); else say(TX.where); return; }
+    UPG.lantern = !UPG.lantern; if (!UPG.lantern) { say(TX.doused, 'info', 1400); return; }
+    if (S.told) say(TX.lit, 'info', 1400); else { S.told = true; say(touch ? TX.litTouch : TX.litHow.replace('{0}', keyName().toUpperCase()), 'info', 3200); }
+  }
+  const use = (e) => !!(e && e.use === 'p226_lantern' && S.down && S.down.e === e && takeUp());
+  // a press that may be held: start() as it goes down, end() as it comes up. A hold sets the lantern down the moment it is long enough
+  function press(touch) {
+    let t = 0, did = false; const start = () => { if (t) clearTimeout(t); did = false; if (!UPG.lantern) { if (!touch) { did = true; toggle(false); } t = 0; return; } t = setTimeout(() => { t = 0; did = true; setDown(); }, B.hold); };
+    const end = () => { if (t) { clearTimeout(t); t = 0; } if (!did) { did = true; if (playing()) toggle(touch); } }; const drop = () => { if (t) clearTimeout(t); t = 0; did = true; };
+    return { start, end, drop };
+  }
+
+  const K = press(false), typing = (ev) => ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA'); let held = false;
+  window.addEventListener('keydown', (ev) => {
+    try { if (ev.repeat || typing(ev) || ev.ctrlKey || ev.metaKey || ev.altKey || !ev.key || ev.key.toLowerCase() !== keyName() || !playing()) return; held = true; K.start(); } catch (err) { /* a key press must never throw */ }
+  });
+  window.addEventListener('keyup', (ev) => { try { if (held && ev.key && ev.key.toLowerCase() === keyName()) { held = false; K.end(); } } catch (err) { /* nor a key let go */ } });
+  window.addEventListener('blur', () => { held = false; K.drop(); });
+
+  function tick() { const d = S.down; if (!d) return; if (d.map !== G.mapId || !G.ents || G.ents.indexOf(d.e) < 0) { back(true); return; } shine(d.e, d.warm); }
+  const _up = update; update = function () { const r = _up.apply(this, arguments); try { tick(); } catch (e) { /* cosmetic */ } return r; };
+  const _lm = loadMap; loadMap = function () { const had = back(true), r = _lm.apply(this, arguments); if (had && G.state === 'play') say(TX.back, 'info', 2400); return r; };
+  const _rg = restoreGame; restoreGame = function () { back(true); return _rg.apply(this, arguments); };
+  const _ud = useDeco; useDeco = function (e) { if (use(e)) return undefined; return _ud.apply(this, arguments); };
+  return { S, B, TX, press, toggle, setDown, takeUp, back, use, near, thing, gone, shine, spot, wet };
+})();
+if (typeof window !== 'undefined') window.LANTERN226 = LANTERN226;
