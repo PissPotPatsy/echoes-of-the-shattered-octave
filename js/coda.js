@@ -59,6 +59,7 @@ function codaTick(dt) {
   if (f.part4 && G.mapId === 'deepwoods') { codaMourners(dt); ringTick(dt); }
   if (!f.part4 || !f.coda_fight || f.coda_sung || f.requiem_done) return;
   if (G.mapId !== 'mausoleum') return;
+  if (typeof UNENDED226 !== 'undefined' && UNENDED226 && UNENDED226.holds()) return;   // (Phase 226) it has reached Lyra, and she has broken off: her bars do not count until she has found her place
   f.coda_t = (f.coda_t || 0) - dt;
   const left = Math.ceil(f.coda_t);
   if (left > 0 && left % 10 === 0 && f.coda_said !== left) {
@@ -109,6 +110,7 @@ function codaHitFx(e, d, sure) {
 // damage taken by a coda boss: nothing until the coda is sung
 function codaShield(e, dmg) {
   if (e.ring) return ringShield(e, dmg);
+  if (typeof UNENDED226 !== 'undefined' && UNENDED226 && UNENDED226.shield(e)) return 0;   // (Phase 226) it is under the floor
   if (G.flags.coda_sung) return dmg;
   if (!e.shieldMsgT || performance.now() - e.shieldMsgT > 4000) { e.shieldMsgT = performance.now(); msg('It is singing in harmony with Lyra. Your blow goes through it like a hand through a voice. Keep it busy.', 'warn', 3000); }
   return 0;
@@ -251,7 +253,7 @@ function codaTrigger(t) {
   t.done = true;
   const boss = 'requiem';
   const begin = () => {
-    f.coda_fight = true; f.coda_t = 45; f.coda_said = 0;
+    f.coda_fight = true; f.coda_t = 45; f.coda_said = 0; f.coda_broke = 0;
     for (const o of G.ents) if (o.id === 'lyra_dw') o.hidden = false;
     const b = hydrate({ kind: 'enemy', type: boss, x: 19.5, y: 4.6 }); b.state = 'chase'; b.alertT = 20; G.ents.push(b);
     Audio_.sfx.voice();
