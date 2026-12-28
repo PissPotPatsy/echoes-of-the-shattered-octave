@@ -148,7 +148,7 @@ const AIR227 = (() => {
   function cap(q, n, always) {
     if (!n) return; const t = S.clock, last = S.capAt[q.i]; if (!always && last !== undefined && t - last < (q.kind === 'beat' ? 60 : q.kind === 'hum' ? 7 : 14)) return;
     try {
-      if (typeof ACCESS === 'undefined' || !ACCESS.settings || !ACCESS.settings.captions) return; S.capAt[q.i] = t;
+      if (typeof ACCESS === 'undefined' || !ACCESS.settings || !ACCESS.settings.cap) return; S.capAt[q.i] = t;
       const from = { left: ', to the left', right: ', to the right', behind: ', behind you', ahead: ', ahead', all: '' }[n.side], text = '[' + CAP[q.kind] + from + ']';
       let box = document.getElementById('ac-captions'); if (!box) { const g = document.getElementById('game'); if (!g) return; box = document.createElement('div'); box.id = 'ac-captions'; box.setAttribute('role', 'log'); box.setAttribute('aria-live', 'polite'); box.setAttribute('aria-label', 'Sound captions'); g.appendChild(box); }
       const d = document.createElement('div'); d.textContent = text; box.appendChild(d); while (box.children.length > 4) box.removeChild(box.firstChild); setTimeout(() => { if (d.parentNode) d.remove(); }, 3200);
