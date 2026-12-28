@@ -10,12 +10,13 @@
 //  faces sing by turns; all of them at once only when it is whole hearted about it. At half health the bell and the ribs crack
 //  (js/enemy-fx.js keeps the moment, and throws the shards; the cracks themselves are cut into the figure here, so they stay in
 //  their place whatever it does).
-//    gone   0 to 0.26 the tatters draw in; to 0.9 it stands and draws; then the hands close. (1.2 s, 3 s, 0.4 s)
-//    left   the bell turns to the other one, and an arm goes out to her. It holds its last picture. `walkleft`: going there
-//    name   the four names, a stride to each quarter; the hands meet on the fourth, at 0.88
-//    lower  bows and goes down through the floor.  rise: hands first, then the bell; it is out by 0.6
-//    cover  arms wide by 0.7, the shroud hung from them; then it goes over
-//    wait   the bell bowed by 0.16 of it, and from there one still picture.  close: everything lifts, to 0.6, and it hangs there
+//  (u is the act's own time, 0 to 1, over the lengths js/unended226.js gives them)
+//    gone   by 0.28 the tatters are drawn in, and it goes on drawing.   close: its hands, wide at 0.25, together at 0.5
+//    left   the bell leads and the body follows it round, whichever way she is (`leftB` is the other way about). Going there is `walkleft`
+//    name   four strides, each in the first half of its quarter; then it stands up into the name. Every time the hands are nearer
+//    lower  bows to 0.4, and is gone by 0.66.   rise: hands first; it is out at 0.3
+//    cover  arms wide by 0.27, the shroud hung from them; by 0.52 it is over, and hangs there to 0.91
+//    wait   the bell bowed by 0.1 of it, and from there one still picture. `lifts`: the once, when Lyra has sung the coda, everything lifts first
 //
 //  The Phantom Weaver is in no book either (Vol II, l.556: "It is weaving something"). It goes on its six lower legs, each foot
 //  staying where it was put, and its hands never stop working: that is how it stands and how it walks.
@@ -28,9 +29,10 @@
 //  settled." "Its fringe went over Bridie's shoulders and down, the way a shawl goes over a woman's shoulders" (Book Three, Part
 //  Three, l.987, 991). It has no hands here, and nothing of it is ever raised to strike. The painting gives it its body; each
 //  finished picture is then smoked over again from its own outline, by the painting's own rings and colours, thin at the edge.
-//    settle comes down out of the air, late at the hem; lean: hangs over by 0.3, settles by 0.75, and then goes on (`leaning`)
-//    pinned "it flinched along its whole length", and stays drawn in about the place; turn: the top first and the rest after
-//    swell  fills and stands up; shrunk: "smaller, and colder, and finally slack" (it loops). Its size is the rules' (e.scale)
+//    settle hangs over you by 0.4, and comes down by the end.   lean: it lies closer; and then goes on for as long as you let it (`leaning`)
+//    swell  the same, filling and filling (it goes round).   pinned: "It flinched along its whole length", drawn off, and held in the place
+//    turn   the top goes first and the rest comes round after it (`turnB` the other way).   shrunk: small, flat and slack (it goes round)
+//  Its size is the rules' (e.scale).
 // ============================================================
 'use strict';
 
@@ -44,12 +46,13 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
   // a piece that hangs straight down with its painted side to the front, turned to run along d with that side toward n
   const along = (d, n) => { const z = [-d[0], -d[1], -d[2]], k = dot(n, z); let y = [n[0] - z[0] * k, n[1] - z[1] * k, n[2] - z[2] * k]; if (Math.hypot(y[0], y[1], y[2]) < 1e-3) y = Math.abs(z[2]) < 0.9 ? [-z[0] * z[2], -z[1] * z[2], 1 - z[2] * z[2]] : [0, 1, 0]; y = nrm(y); const x = [y[1] * z[2] - y[2] * z[1], y[2] * z[0] - y[0] * z[2], y[0] * z[1] - y[1] * z[0]]; return [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]]; };
   // a limb of the painting from A to B, r wide on each side, cut out upright; it turns about A. depth: how thick for its width; k: made larger
-  const limb = (B, name, A, Z, r, o = {}) => { const k = o.k || 1, e = o.e == null ? 2 : o.e, L = Math.hypot(Z[0] - A[0], Z[1] - A[1]), ux = (Z[0] - A[0]) / L, uy = (Z[1] - A[1]) / L; B.cut(name, (2 * r + 1) * k, (L + 2 * e) * k, [(r + 0.5) * k, e * k], (x, y) => { const s = x / k - r - 0.5, t = y / k - e, X = A[0] + ux * t + uy * s, Y = A[1] + uy * t - ux * s; if (Math.abs(s) > r || (o.ok && !o.ok(X, Y, s, t, L))) return null; const c = B.at(X, Y); return c ? [o.dim ? dim(c, o.dim) : c, r * k * (o.depth || 0.8) * Math.sqrt(Math.max(0.05, 1 - (s / (r + 0.3)) ** 2))] : null; }, { back: 'mirror' }); return L * k; };
+  const limb = (B, name, A, Z, r, o = {}) => { const k = o.k || 1, e = o.e == null ? 2 : o.e, L = Math.hypot(Z[0] - A[0], Z[1] - A[1]), ux = (Z[0] - A[0]) / L, uy = (Z[1] - A[1]) / L; B.cut(name, (2 * r + 1) * k, (L + 2 * e) * k, [(r + 0.5) * k, e * k], (x, y) => { const s = x / k - r - 0.5, t = y / k - e, X = A[0] + ux * t + uy * s, Y = A[1] + uy * t - ux * s; if (Math.abs(s) > r || (o.ok && !o.ok(X, Y, s, t, L))) return null; const c = B.at(X, Y); return c ? [o.dim ? dim(c, o.dim) : c, r * k * (o.depth || 0.8) * Math.sqrt(Math.max(0.05, 1 - (s / (r + 0.3)) ** 2)) * (o.thin ? 1 - t / L * 0.75 : 1)] : null; }, { back: 'mirror' }); return L * k; };
   // hands counted from the shoulders as they are in that pose: [out to its side, forward, up], and which way each elbow goes
   const HANDS = (F, q, r, l, pr, pl) => { const a = F.B, y = (q.fwd || 0) + sin(q.lean || 0) * a.torso, z = a.hipZ + cos(q.lean || 0) * a.torso - 3, h = (side, v) => [(q.sway || 0) + side * (a.shW + v[0]), y + v[1], z + v[2]], p = pr || [0.7, -0.5, -0.4], p2 = pl || p; l = l || r; return Object.assign({}, q, { wpn: F.HOLD(h(-1, r), [0, 0, -1], 0, [-p[0], p[1], p[2]]), armL: F.LEFT(h(1, l), p2) }); };
   // a move painted from a few poses, with its own clock (wv) running evenly under them, `rate` over the whole of it
   const seq = (F, num, n, rate, keys, x) => { const D = { NUM: ['lean', 'fwd', 'sway', 'twC', 'headPitch', 'headYaw', 'turn', 'sink'].concat(num), REST: F.REST }, K0 = keys.map(([u, q]) => [u, F.G(q)]), out = []; for (let i = 0; i < n; i++) { const u = i / (n - 1), q = MOVES203.poseAt({ keys: K0 }, u, D); q.wv = u * rate; for (const k in x && x.also || {}) q[k] = x.also[k](u, q); out.push([u, q]); } return Object.assign({ n, lin: true, keys: out }, x && x.set); };
   const run = (F, n, k, f, x) => { const keys = []; for (let i = 0; i <= k; i++) keys.push([i / k, F.G(f(i / k))]); return Object.assign({ n, lin: true, keys }, x || {}); };
+  const LIFTS = 2.2; let WAY = null;   // (seconds everything is lifted for)
   const LEGS = { legL: { a: 0, k: 0.04, f: 0 }, legR: { a: 0, k: 0.04, f: 0 } };
 
   // ================================================================ the Unended Office
@@ -95,7 +98,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
       const { K, add, mv, mm, rz, rx } = c, V = B.V, w = P.wv || 0, inn = P.inn || 0, out = P.out || 0, up = P.up || 0, trail = P.trail || 0, burst = P.burst || 0, tor = T.torso, hd = T.head, lean = P.lean || 0, wing = P.wing || 0, swing = P.over || 0;
       const put = (n, R, at, fray) => { const q = B.CUT[n]; if (q && !(fray >= 1)) T[n] = { R, c: at, j0: q.j0, fray: fray || 0 }; };
       // at the last the bell lies over in the heap
-      if (P.bell) { const b = P.bell; T.head = { R: mm(rz(0.62 * b), mm(rx(-0.5 * b), hd.R)), c: add(hd.c, [7 * b * K, 9 * b * K, -15 * b * K]), j0: hd.j0 }; }
+      if (P.bell) { const b = P.bell; T.head = { R: mm(rz(0.62 * b), mm(rx(-0.12 * b), hd.R)), c: add(hd.c, [9 * b * K, 9 * b * K, -13 * b * K]), j0: hd.j0 }; }
       const RA = mm(rz((P.twC || 0) * 0.5), mm(rx(-0.35 * lean - 0.24 * trail + 0.02 * sin(w)), ry(0.025 * sin(w - 0.6)))), wa = placed(c, tor, V(48, 110)), RB = mm(rz((P.twC || 0) * 0.3), mm(rx(-0.3 * lean - 0.62 * trail + 0.05 * sin(w - 1.1)), ry(0.05 * sin(w - 1.7)))), wb = add(wa, mv(RA, [0, 0, -46 * K])), torn = P.apart || 0;
       put('coreA', RA, wa, torn * 0.5); put('coreB', RB, wb, torn * 0.7); if (torn) T.torso = Object.assign({}, tor, { fray: torn * 0.3 });
       const front = (x, y, f) => add(placed(c, tor, V(x, y)), mv(tor.R, [0, f * K, 0])), sing = P.sing || 0;
@@ -133,26 +136,28 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
       moves(F) {
         const mk = (n, rate, keys, x) => seq(F, NUM, n, rate, keys, x), H = (q, r, l, pr, pl) => HANDS(F, q, r, l, pr, pl), OUT = [0.75, -0.35, -0.55], UPP = [0.8, -0.3, -0.2], REST = H({ sing: 0.35, lean: 0.03, headPitch: 0.05, sink: -2 }, [16, 6, -64]);
         const drift = (n, period, o, r, l) => run(F, n, 8, (u) => { const s = sin(u * 2 * PI), k = cos(u * 2 * PI); return H(Object.assign({ wv: u * 2 * PI, sing: 0.35, lean: 0.03 + 0.012 * s, headPitch: 0.05 + 0.02 * k, sink: -3 - 2 * s }, typeof o === 'function' ? o(u) : o), r ? r(u) : [16 + s, 6 + s, -64 + k], l && l(u)); }, { loop: true, period });
-        const GON = (o, r) => H(Object.assign({ inn: 1, sing: 0.7, lean: 0.06, headPitch: 0.16, sink: -5 }, o), r || [13, 40, -26], null, OUT), SHUT = H({ inn: 0.55, sing: 1, lean: 0.24, fwd: 6, headPitch: 0.3, sink: 0 }, [-19, 47, -26], [-19, 47, -24], OUT);
-        // the naming: a stride to each name, longer each time, and lifted at the top of it; the hands come nearer to one another with every one
-        const NAME = [[0, H({ sing: 0.2, headPitch: 0.1 }, [16, 8, -60])]]; for (let i = 0; i < 4; i++) { const a = [18, 12, 6, 0][i], up = H({ sing: 1, sink: -8 - 3 * i, lean: -0.04, headPitch: -0.2 - 0.04 * i, trail: 0.35, out: 0.12 }, [a + 6, 26 + 5 * i, -34 + 7 * i], null, OUT), down = H({ sing: 0.1, sink: 3 + i, lean: 0.16 + 0.03 * i, fwd: 6 + i, headPitch: 0.2, trail: 0.75 }, [a, 34 + 4 * i, -36 + 5 * i], null, OUT); if (i < 3) NAME.push([(i + 0.42) / 4, up], [(i + 0.9) / 4, down]); else NAME.push([0.82, H({ sing: 1, sink: -18, lean: -0.1, headPitch: -0.36, out: 0.35 }, [22, 34, 6], null, UPP)], [0.88, SHUT], [1, SHUT]); }
+        const GON = (o, r) => H(Object.assign({ inn: 1, sing: 0.7, lean: 0.06, headPitch: 0.16, sink: -5 }, o), r || [13, 40, -26], null, OUT), AJAR = H({ sing: 1, sink: -9, lean: 0.02, headPitch: -0.05, out: 0.3 }, [26, 38, -6], null, OUT), SHUT = H({ inn: 0.35, sing: 1, lean: 0.28, fwd: 7, headPitch: 0.32, sink: 1 }, [-19, 47, -24], [-19, 47, -22], OUT);
+        // the naming: a stride to each name, longer each time; then it stands up into it. The hands come nearer to one another with every one
+        const NAME = [[0, H({ sing: 0.2, headPitch: 0.1 }, [16, 8, -60])]]; for (let i = 0; i < 4; i++) { const a = [20, 15, 9, 4][i], up = H({ sing: 1, sink: -8 - 4 * i, lean: -0.04 - 0.015 * i, headPitch: -0.2 - 0.05 * i, out: 0.14 + 0.05 * i }, [a + 4, 30 + 4 * i, -30 + 8 * i], null, OUT), down = H({ sing: 0.1, sink: 3 + i, lean: 0.17 + 0.03 * i, fwd: 6 + i, headPitch: 0.2, trail: 0.85 }, [a, 32 + 4 * i, -38 + 6 * i], null, OUT); NAME.push([(i + 0.26) / 4, down], [(i + 0.62) / 4, up], [(i + 0.88) / 4, up]); } NAME.push([1, NAME[NAME.length - 1][1]]);
         const BOW = H({ sing: 0, lean: 0.38, headPitch: 0.62, sink: 4 }, [4, 22, -56]), GONE = H({ lean: 0.2, headPitch: 0.5, sink: 236, puddle: 1 }, [4, 20, -40]);
         const REACH = H({ sing: 0.5, sink: 150, headPitch: -0.3, puddle: 1 }, [2, 10, 58], [6, 14, 52], [0.9, 0, 0.1]), BURST = H({ sing: 1, sink: -6, headPitch: -0.3, out: 0.35, up: 0.25 }, [26, 22, 34], [28, 22, 30], UPP);
         const WIDE = (o) => H(Object.assign({ sing: 0.8, wing: 1, out: 0.75, sink: -16, headPitch: -0.16, lean: -0.05 }, o), [46, 4, 6], [46, 4, 10], [0.2, -0.8, -0.5]), OVER = H({ sing: 1, wing: 1, over: 1, out: 0.6, sink: -12, headPitch: 0.1, lean: 0.2, fwd: 6 }, [10, 50, 30], [10, 50, 30], [0.8, -0.3, 0.2]);
         const HARK = (o) => H(Object.assign({ sing: 0, lean: 0.3, headPitch: 0.78, sink: 5 }, o), [3, 13, -62]), LIFT = H({ sing: 1, up: 1, sink: -26, lean: -0.1, headPitch: -0.42, out: 0.25 }, [34, 6, 2], [36, 6, -2], OUT);
         const still = (mv, from) => { mv.same = mv.keys.map(([u], i) => (u >= from ? Math.ceil(from * (mv.n - 1)) : i)); return mv; };   // (one and the same picture: it is stock still)
+        const LEFT = (d) => mk(12, 5, [[0, REST], [0.4, H({ sing: 0.6, headYaw: 1.05 * d, headPitch: 0.02, twC: -0.25 * d, sink: -4 }, [15, 6, -64])], [1, H({ sing: 0.6, headPitch: 0.12, lean: 0.08, sink: -4, trail: 0.2 }, [14, 2, -64], [2, 52, -16], null, OUT)]]);
         const flinch = (o) => F.pose(4, [[0, F.G({ sing: 0.3 })], [0.35, F.G(Object.assign({ wv: 1.2, sing: 1, out: 0.3 }, o))], [1, F.G({ wv: 2, sing: 0.3 })]]);
         const FLY = H({ sing: 1, up: 0.9, out: 0.4, sink: -20, headPitch: -0.5, lean: -0.12 }, [40, 6, 18], [42, 6, 14], UPP), HEAP = H({ sing: 0, burst: 1, apart: 0.12, bell: 1, sink: 142, lean: 0.3, headPitch: 0.2, puddle: 1 }, [22, 26, -13], [30, 8, -14], [0.8, 0.2, 0.6]);
         return {
           idle: drift(8, 4.4), ready: drift(8, 3.4), alert: F.pose(3, [[0, F.G({ sing: 0.35 })], [1, F.G({ wv: 0.5, sing: 0.35 })]]), walk: drift(8, 1, { trail: 0.7, lean: 0.11 }),
-          gone: mk(26, 26, [[0, REST], [0.26, GON({ sink: -9, headPitch: -0.05 }, [24, 34, -12])], [0.34, GON()], [0.62, GON({ sway: 1.5 }, [15, 42, -23])], [0.88, GON({ sink: -7 }, [17, 44, -20])], [0.95, SHUT], [1, SHUT]]),
-          left: mk(10, 5, [[0, REST], [0.55, H({ sing: 0.6, headYaw: 1.05, headPitch: 0.02, lean: 0.02, sink: -4 }, [15, 6, -64], [15, 8, -62])], [1, H({ sing: 0.6, headYaw: 1.2, headPitch: 0.1, twC: 0.4, lean: 0.06, sway: 3, sink: -4, trail: 0.2 }, [13, 0, -64], [34, 34, -18], null, OUT)]]),
-          walkleft: drift(8, 1, { trail: 0.7, lean: 0.13, sing: 0.6, headPitch: 0.12 }, (u) => [14, 2, -64], (u) => [10 + 2 * sin(u * 2 * PI), 50, -16]),
-          name: mk(34, 22, NAME), lower: mk(14, 7, [[0, REST], [0.28, BOW], [0.4, Object.assign({}, BOW, { sink: 10, puddle: 1 })], [1, GONE]]),
-          rise: mk(16, 9, [[0, Object.assign({}, REACH, { sink: 236 })], [0.24, REACH], [0.6, BURST], [0.76, BURST], [1, REST]]),
-          cover: mk(24, 13, [[0, REST], [0.32, WIDE({ wing: 0.45, out: 0.4, sink: -9 })], [0.66, WIDE()], [0.74, WIDE({ sink: -18 })], [0.88, OVER], [1, OVER]]),
-          wait: still(mk(20, 0.8, [[0, REST], [0.158, HARK()], [1, HARK()]]), 0.158),
-          close: mk(24, 11, [[0, HARK()], [0.2, H({ sing: 0.6, up: 0.3, sink: -6, headPitch: -0.1 }, [20, 8, -40], null, OUT)], [0.6, LIFT], [0.85, LIFT], [1, H({ sing: 0.7, up: 0.7, sink: -16, headPitch: -0.24 }, [26, 8, -24], null, OUT)]]),
+          gone: mk(26, 26, [[0, REST], [0.2, GON({ sink: -9, headPitch: -0.05, inn: 0.8 }, [24, 34, -12])], [0.29, GON()], [0.6, GON({ sway: 1.5 }, [15, 42, -23])], [0.86, GON({ sink: -7, sway: -1 }, [17, 44, -20])], [1, GON({ sink: -8 }, [20, 43, -16])]]),
+          close: mk(12, 4, [[0, GON({ inn: 0.6 }, [20, 43, -16])], [0.25, AJAR], [0.5, SHUT], [0.7, SHUT], [1, REST]]),
+          left: LEFT(1), leftB: LEFT(-1),
+          walkleft: drift(8, 1, { trail: 0.7, lean: 0.13, sing: 0.6, headPitch: 0.12 }, (u) => [14, 2, -64], (u) => [2 + 2 * sin(u * 2 * PI), 54, -14]),
+          name: mk(40, 24, NAME), lower: mk(18, 7, [[0, REST], [0.26, BOW], [0.4, Object.assign({}, BOW, { sink: 9, puddle: 1 })], [0.66, GONE], [1, GONE]]),
+          rise: mk(16, 9, [[0, Object.assign({}, REACH, { sink: 236 })], [0.12, REACH], [0.3, BURST], [0.5, BURST], [1, REST]]),
+          cover: mk(30, 22, [[0, REST], [0.14, WIDE({ wing: 0.45, out: 0.4, sink: -9 })], [0.27, WIDE()], [0.36, WIDE({ sink: -18 })], [0.52, OVER], [0.7, Object.assign({}, OVER, { sink: -9, sway: 2 })], [0.91, OVER], [0.96, WIDE({ wing: 0.3, out: 0.3, sink: -6 })], [1, REST]]),
+          wait: still(mk(21, 0.8, [[0, REST], [0.1, HARK()], [1, HARK()]]), 0.1),
+          lifts: mk(24, 11, [[0, REST], [0.12, H({ sing: 0.6, up: 0.3, sink: -6, headPitch: -0.1 }, [20, 8, -40], null, OUT)], [0.4, LIFT], [0.68, LIFT], [1, HARK()]]),
           flinchBack: flinch({ lean: -0.16, headPitch: -0.25, trail: -0.4 }), flinchL: flinch({ sway: -6, twC: 0.3, headYaw: 0.3 }), flinchR: flinch({ sway: 6, twC: -0.3, headYaw: -0.3 }),
           stagger: run(F, 8, 8, (u) => { const s = sin(u * 2 * PI); return H({ wv: u * 2 * PI, sing: 0.2, sink: 6, lean: 0.18 + 0.03 * s, sway: 3 * s, headPitch: 0.45, headYaw: 0.25 * s }, [10, 10, -62]); }, { loop: true, period: 2.2 }),
           // "eleven hundred years of funeral offices come out of it at once" (js/coda.js); and then there is a bell, and some cloth
@@ -160,7 +165,200 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
         };
       },
       LT: { title: 'What the Office was sung in', lead: 'A bell, cracked from the lip to the crown, and a heap of mourning cloth. You lift the cloth. There are no faces in it.', empty: 'A cracked bell, and a heap of cloth. It is quiet.', label: 'A cracked bell in a heap of cloth (search)' } });
+    // which way it is turning; and the pictures that follow from how it goes and not from its act
+    const way = (e, M) => { const h = Number.isFinite(e.m222f) ? e.m222f : e.facing || 0, d = M.h226 == null ? 0 : Math.atan2(sin(h - M.h226), cos(h - M.h226)); M.h226 = h; if (Math.abs(d) > 1e-4) M.d226 = d > 0 ? 1 : -1; return M.d226 || 1; }; WAY = way;
+    const ch = F0.fig.choose; F0.fig.choose = (e, dt) => {
+      const r = ch(e, dt), M = e._m; if (!r || !M) return r; const d = way(e, M), sfx = /C[ab]$/.test(r.mv) ? r.mv.slice(-2) : '', mv = sfx ? r.mv.slice(0, -2) : r.mv, MV = F0.MOVES, sung = !!(G.flags && G.flags.coda_sung);
+      if (sung && M.sung226 === false) M.lift226 = LIFTS; M.sung226 = sung; if (M.lift226 > 0) { M.lift226 -= dt; if (mv === 'wait') { const n = MV.lifts.n; return { mv: 'lifts' + sfx, i: clamp(Math.round((1 - M.lift226 / LIFTS) * (n - 1)), 0, n - 1) }; } }
+      if (mv === 'left') { if (r.i >= MV.left.n - 1 && (e._spd || 0) > 0.12) { M.ph = (M.ph || 0) + e._spd * dt / 1.15; const n = MV.walkleft.n; return { mv: 'walkleft' + sfx, i: Math.floor((((M.ph % 1) + 1) % 1) * n) % n }; } if (d < 0) return { mv: 'leftB' + sfx, i: r.i }; }
+      return r;
+    };
     // js/enemy-fx.js throws its shards from the picture it was shown: that is this one now. (And its shiver, which js/moves203.js stills)
     if (typeof animDirectionalSprite === 'function' && typeof ENEMY_FX !== 'undefined') { const _dir = animDirectionalSprite; animDirectionalSprite = function (e) { const r = _dir.apply(this, arguments); try { if (r && r.sprite && e && e.type === 'requiem' && e.kind === 'enemy' && E.onF(F0.fig) && e._m203) { if (GFX.enemyFx !== false && ENEMY_FX.phaseOf(e) === 1) { e._fxBase = r.sprite; e._fxFlip = false; e.animSkew = reduced() ? 0 : 0.035 * (1 - Math.min(1, e._fxT || 0)) * sin((ANIM.T || 0) * 58); } } } catch (err) { /* the picture as it is */ } return r; }; }
+  }
+  // ================================================================ the Phantom Weaver
+  {
+    const W0 = 88, H0 = 200, CX = 44, J = { root: [44, 108], neck: [44, 29], shR: [23, 38], shL: [64, 38], elbowR: [14, 75], elbowL: [75, 76], handR: [6, 102], handL: [82, 101], hipR: [37, 112], hipL: [51, 112], kneeR: [37, 154], kneeL: [51, 154], ankleR: [37, 196], ankleL: [51, 196] };
+    // its legs: where each comes out of the robe [across, forward, up], and where its foot is put down
+    const LEG = [[-17, 1, 76, -31, 2], [-10, 13, 70, -13, 27], [-13, -10, 74, -24, -22], [17, 1, 76, 31, 2], [10, 13, 70, 13, 27], [13, -10, 74, 24, -22]], TURN = [0, 0.5, 0.5, 0.5, 0, 0];   // (three go while three stand)
+    const NL = 26, LK = 5.2, LEN = [25, 29, 29], STEP = 25;
+    let B = null, M0 = null, GLOW = new Set();
+    const legArt = (x, y) => dseg(x, y, 30, 153, 33, 165) < 6 || dseg(x, y, 33, 163, 29, 200) < 7 || dseg(x, y, 60, 159, 56, 169) < 5.5 || dseg(x, y, 57, 168, 58, 200) < 7;
+    function touch(m) {
+      B = bench(m, CX, H0); M0 = m; GLOW = new Set(); const { cut, at, near, own, deep } = B;
+      const sleeve = (x, y) => Math.min(dseg(x, y, 23, 38, 14, 75), dseg(x, y, 64, 38, 75, 76)), fore = (x, y) => Math.min(dseg(x, y, 14, 75, 6, 102), dseg(x, y, 75, 76, 82, 101)), hand = (x, y) => y > 98 && y < 128 && Math.min(dseg(x, y, 6, 101, 5, 122), dseg(x, y, 82, 100, 82, 122)) < 8.5;
+      own((x, y) => {
+        const side = x < 44 ? 'R' : 'L'; if (y < 30) return Math.abs(x - 43.5) < 10.5 + Math.max(0, y - 22) * 0.1 ? 'head' : y > 26 ? 'torso' : null;
+        if (hand(x, y) || (y > 77 && fore(x, y) < 4.3)) return 'armF' + side; if ((x < 26 || x > 60 - Math.max(0, 60 - y) * 0.05) && y > 33 && y < 80 && sleeve(x, y) < 7.6 && !(y < 66 && x > 25 && x < 61)) return 'armU' + side; return y < 122 && x > 21.5 && x < 65 && !(y > 60 && (x < 25.5 - (y - 60) * 0.05 || x > 62)) ? 'torso' : null;
+      });
+      const half = (y) => (y < 60 ? 19 : 19 + (y - 60) * 0.045), oval = (x, y, k) => half(y) * k * Math.sqrt(Math.max(0.04, 1 - ((x - 44) / (half(y) + 1.5)) ** 2)), waist = (y) => 0.72 - 0.16 * step(y, 40, 78) + 0.14 * step(y, 84, 120) - 0.34 * (1 - step(y, 25, 42));
+      deep(/^torso$/, (x, y) => oval(x, y, waist(y))); deep(/^head$/, (x, y) => 10.5 * Math.sqrt(Math.max(0.05, 1 - ((x - 43.5) / 11.5) ** 2)) * (0.6 + 0.4 * step(y, 0, 9))); deep(/^armU/, (x, y) => 5.6 * Math.sqrt(Math.max(0.06, 1 - (sleeve(x, y) / 8) ** 2))); deep(/^armF/, (x, y) => (y > 104 ? 1.8 : 2.8));
+      for (const P of m.parts) if (!P.off) P.o = /^torso|^head/.test(P.name) ? { back: 'from', from: P.name === 'head' ? [26, 82, 36, 112] : [25, 84, 38, 116] } : { back: 'mirror' };
+      // the sleeves' own rags, hung from the elbow
+      cut('ragR', 22, 36, [11, 6], (x, y) => { x += 6; y += 70; const c = at(x, y); return c && x < 25.5 && y > 74 && fore(x, y) > 3.6 && !hand(x, y) ? [c, 1.6] : null; }, null, true); cut('ragL', 22, 36, [13, 6], (x, y) => { x += 61; y += 70; const c = at(x, y); return c && x > 61.5 && y > 74 && fore(x, y) > 3.6 && !hand(x, y) ? [c, 1.6] : null; }, null, true);
+      // the robe below: whole behind, and hung before that in eight strips (its legs lifted out of it, and the cloth put back)
+      const cloth = (x, y) => { let v = y; while (v > 112 && (legArt(x, v) || !at(x, v))) v -= 24; return near(x, v, 44); };
+      cut('robe', 48, 62, [24, 6], (x, y) => { x += 20; y += 106; const w = 21 + (y - 106) * 0.04; if (Math.abs(x - 44) > w) return null; const c = cloth(x, y); return c && y < 160 + 7 * noise(Math.floor(x / 2), 5) ? [dim(c, y > 150 ? 0.8 : 1), w * 0.7 * Math.sqrt(Math.max(0.04, 1 - ((x - 44) / (w + 1)) ** 2))] : null; }, { back: 'cloth' });
+      for (let i = 0; i < 10; i++) { const x0 = [25, 32, 39, 46, 53, 59, 29, 36, 46, 56][i]; cut('strip' + i, 12, 44, [6, 2], (x, y) => { const Y = 136 + y, w = 4.6 * (1 - Math.max(0, (y - 22) / 24) ** 2) + 1.3 * noise(Math.floor(y / 2), i); if (Math.abs(x - 6) > w || y > 36 + 7 * noise(i, 3)) return null; const c = cloth(clamp(x0 + x - 3, 23, 65), Y - (i > 5 ? 12 : 0)); return c ? [dim(c, i > 5 ? 0.8 : 1), 1.5] : null; }); }
+      // a leg: thigh, shin and claw of the outer one, for all six
+      LEG.forEach((_, i) => { const L = i > 2, X = (x) => (L ? 88 - x : x), k = i % 3 === 2 ? 0.74 : 1, o = { dim: k, e: 2.5, depth: 0.95 }; limb(B, 'la' + i, [X(23), 121.5], [X(9.5), 138], 4.4, Object.assign({ k: 1.17 }, o)); limb(B, 'lb' + i, [X(9), 137.5], [X(2.6), 163.5], 4.2, Object.assign({ k: 1.08, ok: (x, y) => (L ? 88 - x : x) < 14.5 }, o)); limb(B, 'lc' + i, [X(2.6), 162], [X(14), 189], 4, Object.assign({}, o, { thin: true, ok: (x, y, s, t, l) => Math.abs(s) < 4.2 * (1 - t / l * 0.7) })); });
+      // the thread, a link at a time
+      for (let i = 0; i < NL; i++) { cut('k' + i, 3, LK + 1.6, [1.5, 0.8], (x, y) => { const w = 0.95; return Math.abs(x - 1.5) > w ? null : [Math.abs(x - 1.5) < 0.5 ? rgb(236, 206, 255) : rgb(186, 128, 226), 0.9]; }); GLOW.add(m.parts.length - 1); }
+    }
+    const NUM = ['wv', 'gp', 'go', 'thr', 'wind', 'throwf', 'spill', 'curl', 'rise', 'shk', 'dig', 'taut', 'slip'];
+    function bones(T, P, c) {
+      const { K, add, sub, mv, mm, rz, rx } = c, V = B.V, w = P.wv || 0, tor = T.torso, lean = P.lean || 0, go = P.go || 0, curl = P.curl || 0, shk = P.shk || 0;
+      const put = (n, R, at, fray) => { const q = B.CUT[n]; if (q && !(fray >= 1)) T[n] = { R, c: at, j0: q.j0, fray: fray || 0 }; };
+      const down = Math.max(0, P.sink || 0), sway = 0.03 * sin(w - 0.8), RR = mm(rz((P.twC || 0) * 0.4), mm(rx(-0.1 * go - 0.12 * lean + 0.02 * sin(w)), ry(sway + 0.1 * shk * sin(w * 9)))), wa = placed(c, tor, V(44, 112)); put('robe', RR, wa);
+      for (let i = 0; i < 10; i++) { const a = [2.75, 2.25, 1.8, 1.34, 0.9, 0.4, -2.5, -1.95, -1.2, -0.65][i], o = mv(RR, [cos(a), sin(a), 0]), b = add(wa, mv(RR, [cos(a) * 18.5 * K, sin(a) * 12.5 * K, -26 * K])), wv = sin(w * 1.4 - 1.2 + i * 1.6); let d = nrm([o[0] * (0.1 + 0.06 * wv) + 0.3 * shk * sin(w * 9 + i), o[1] * (0.1 + 0.06 * wv) - 0.34 * go, -1]); if (b[2] + d[2] * 38 * K < K) { const z = clamp((K - b[2]) / (38 * K), -1, 1), f = Math.hypot(d[0], d[1]) || 1, g = Math.sqrt(1 - z * z); d = [(d[0] || o[0]) / f * g, (d[1] || o[1]) / f * g, z]; } put('strip' + i, along(d, o), b); }
+      for (const s of ['R', 'L']) { const f = T['armF' + s], sg = s === 'R' ? -1 : 1; put('rag' + s, along(nrm([0.08 * sg + 0.05 * sin(w + sg), -0.25 * go, -1]), [0.25 * sg, 1, 0]), f.c); }
+      // the legs: a foot stays where it is put until its turn comes, and is lifted over to the next place
+      LEG.forEach(([hx, hy, hz, fx, fy], i) => {
+        const sg = hx < 0 ? -1 : 1, ph = (((P.gp || 0) + TURN[i]) % 1 + 1) % 1, st = 0.58; let y = 0, z = 0; if (go) { if (ph < st) y = STEP * (1 - 2 * ph / st); else { const t = (ph - st) / (1 - st); y = STEP * (2 * step(t, 0, 1) - 1); z = 17 * sin(PI * t); } }
+        else z = 2.2 * Math.max(0, sin(w * 1.5 + i * 2.1) - 0.8) * 5;   // (standing, one or another of them is shifted a little)
+        const H = add(wa, mv(RR, [hx * K, hy * K, (hz - 88) * K])), foot = [((fx * (1 - 0.4 * curl)) + (P.sway || 0) * 0.3) * K, (fy * (1 - 0.3 * curl) + y * go) * K, (1.5 + z * (go || 1 - curl)) * K], out = nrm([fx, fy * 0.9, 0]);
+        const cl = nrm([out[0] * (0.5 + 0.3 * curl), out[1] * (0.5 + 0.3 * curl) - 0.2 * go * y / STEP, 0.92]), A = add(foot, [cl[0] * LEN[2] * K, cl[1] * LEN[2] * K, cl[2] * LEN[2] * K]);
+        const a = LEN[0] * K, b = LEN[1] * K, v = sub(A, H), D = Math.min(Math.hypot(...v), (a + b) * 0.985), u = nrm(v), k = clamp((a * a + D * D - b * b) / (2 * a * D), -1, 1), pole0 = nrm([out[0], out[1], 1.1]), pd = dot(pole0, u), pole = nrm([pole0[0] - u[0] * pd, pole0[1] - u[1] * pd, pole0[2] - u[2] * pd]), g = Math.sqrt(1 - k * k), knee = add(H, [(u[0] * k + pole[0] * g) * a, (u[1] * k + pole[1] * g) * a, (u[2] * k + pole[2] * g) * a]), dk = nrm(sub(A, knee)), an = add(knee, [dk[0] * b, dk[1] * b, dk[2] * b]);
+        const face = [0, 1, 0.12]; put('la' + i, along(nrm(sub(knee, H)), face), H); put('lb' + i, along(dk, face), knee); put('lc' + i, along(nrm(sub(foot, an)), face), an);
+      });
+      // the thread: out of the chest, through the one hand and the other, and what is over hangs from the last
+      const thr = P.thr || 0; if (thr > 0.02) {
+        const grip = (s) => { const f = T['armF' + s]; return placed(c, f, V(s === 'R' ? 6 : 82, 108)); }, chest = add(placed(c, tor, V(45, 56)), mv(tor.R, [0, 13.5 * K, 0])), R = grip('R'), L = grip('L'), far = P.throwf || 0, pts = [chest]; let N = Math.round(NL * thr);
+        const hangs = (a, b, sag) => { for (let k = 1; k <= 6; k++) { const t = k / 6, q = mix(a, b, t); q[2] -= sag * K * 4 * t * (1 - t); pts.push(q); } };
+        if (P.taut) { pts.length = 0; pts.push(add(R, [-6 * K, 0, -20 * K]), R); hangs(R, L, 0); pts.push(add(L, [5 * K, 0, -16 * K]), add(L, [7 * K, 2 * K, -34 * K])); }
+        else if (far) { hangs(chest, L, 5); hangs(L, R, 6); const e = add(R, [4 * K, 46 * K * far, 6 * K]); for (let k = 1; k <= 6; k++) { const t = k / 6; pts.push([R[0] + (e[0] - R[0]) * t, R[1] + (e[1] - R[1]) * t, R[2] + (e[2] - R[2]) * t + 9 * K * sin(PI * t) + 2 * K * sin(t * 9 + w * 2)]); } }
+        else { const a = (P.slip || 0) > 0.5 ? L : R, b = a === R ? L : R; hangs(chest, a, 4); hangs(a, b, 7); let q = b; for (let k = 1; k <= 7; k++) { q = add(q, [2.4 * K * sin(w * 1.2 + k * 0.9), 1.6 * K * cos(w + k), -LK * K]); pts.push(q); } }
+        let at = pts[0], j = 1; for (let i = 0; i < N && j < pts.length; i++) { let need = LK * K, nx = at; while (j < pts.length) { const v = sub(pts[j], nx), l = Math.hypot(...v); if (l >= need) { nx = add(nx, [v[0] / l * need, v[1] / l * need, v[2] / l * need]); need = 0; break; } nx = pts[j]; need -= l; j++; } const d = sub(nx, at); if (Math.hypot(...d) < K) break; if (at[2] > K) put('k' + i, along(nrm(d), [0, 1, 0.1]), at); at = nx; }
+      } else if (P.spill) for (let i = 0; i < NL; i++) {   // and at the end all that it was wearing, let go
+        const g = Math.floor(i / 3), n = i % 3, t = clamp(P.spill * 1.7 - noise(g, 2) * 0.7, 0, 1); if (t <= 0 || t >= 1) continue; const a = g * 2.4, r = 12 + 26 * t, q = [cos(a) * r * K, sin(a) * r * 0.7 * K, (30 + 60 * noise(g, 8) + 105 * t) * K]; let d = null;
+        for (let k = 0; k <= n; k++) { if (d) { q[0] += d[0] * LK * K; q[1] += d[1] * LK * K; q[2] += d[2] * LK * K; } d = nrm([0.6 * sin(g * 3 + w * 1.5 - k), 0.3 * cos(a + k), -1]); } put('k' + i, along(d, [0, 1, 0.1]), q, t ** 4);
+      }
+    }
+    const F0 = make({ key: 'weaver', sprite: 'weaver', w: W0, h: H0, cx: CX, J, hipZ: 88, grip: [6, 102, 5, 120], sits: true, die: 3.4, faces: true, num: NUM, barrel: {},
+      parts: [['torso', 'torso', [[44, 34, 44, 110, 20]], { cap: 15 }], ['head', 'head', [[44, 4, 44, 24, 11]], { cap: 11 }], ['armUR', 'armUR', [[23, 38, 14, 75, 7]], { cap: 6 }], ['armFR', 'armFR', [[14, 75, 6, 102, 5]], { cap: 3 }], ['armUL', 'armUL', [[64, 38, 75, 76, 7]], { cap: 6 }], ['armFL', 'armFL', [[75, 76, 82, 101, 5]], { cap: 3 }]],
+      ghosts: [], over: PAGES(3), touch, rig: { bones, isle: 60, emit: (r, g, b, x, y) => !!M0 && x >= W0 * 2 && r > 200 && GLOW.has(M0.owner[y * M0.W + x]) },
+      guard: (F) => { Object.assign(F.STILL, { sink: 0 }); return HANDS(F, Object.assign({ twC: 0, lean: 0.03, headPitch: 0.08, sink: 0 }, LEGS), [2, 24, -40]); },
+      moves(F) {
+        const mk = (n, rate, keys, x) => seq(F, NUM, n, rate, keys, x), H = (q, r, l, pr, pl) => HANDS(F, q, r, l, pr, pl), EL = [0.85, -0.45, -0.3];
+        // hand over hand: each goes in to the breast, takes hold, and draws down and out; when one is out the other is going in. far: how wide it draws
+        const pull = (u, far) => { u = ((u % 1) + 1) % 1; const t = u < 0.62 ? step(u, 0, 0.62) : 1 - step(u, 0.62, 1), arc = u < 0.62 ? 0 : sin(PI * (u - 0.62) / 0.38); return [-13 + (13 + 13 * far) * t + 3 * arc, 21 + (4 + 9 * far) * t + 5 * arc, -21 - (14 + 12 * far) * t + 9 * arc]; };
+        const work = (u, far, o) => H(Object.assign({ thr: 0.62, slip: ((u % 1) + 1) % 1 < 0.5 ? 0 : 1 }, o), pull(u, far), pull(u + 0.5, far), EL);
+        const loop = (n, period, o, cyc) => run(F, n, n, (u) => { const a = u * 2 * PI; return work(u * (cyc || 1), 0.35, Object.assign({ wv: a, lean: 0.05 + 0.02 * sin(a), headPitch: 0.16 + 0.03 * cos(a), sway: 1.2 * sin(a), sink: 1.2 + 1.2 * cos(a * 2) }, typeof o === 'function' ? o(u) : o)); }, { loop: true, period });
+        const WALK = loop(12, 1, (u) => ({ go: 1, gp: u, lean: 0.12, sink: 2.4 + 1.6 * cos(u * 4 * PI), sway: 1.6 * sin(u * 2 * PI) }));
+        const flinch = (o) => F.pose(4, [[0, F.G({})], [0.35, F.G(Object.assign({ wv: 1.2 }, o))], [1, F.G({ wv: 2 })]]);
+        const DIG = (o, r, l) => H(Object.assign({ lean: 0.26, headPitch: 0.5, sink: 7 }, o), r, l, [0.95, 0.1, -0.2]);
+        const FOLD = H({ sink: 74, lean: 1.38, headPitch: 0.35, headYaw: 0.3, curl: 1 }, [8, 22, -11], [14, 10, -13], [0.8, 0.2, 0.6]);
+        return {
+          idle: loop(12, 3.6, {}), ready: loop(12, 2.4, {}), alert: F.pose(3, [[0, F.G({})], [1, F.G({ headPitch: -0.05 })]]), walk: WALK,
+          // it leans back into each of three pulls, wider every time
+          draw: run(F, 26, 26, (u) => { const k = u * 3, f = k % 1, i = Math.min(2, Math.floor(k)), s = sin(PI * f); return u > 0.985 ? H({ thr: 1, wv: 9, lean: -0.05, headPitch: 0, sink: -2 }, [8, 34, -18], [16, 34, -34], EL) : work(k / 2 + 0.25, 0.8 + 0.35 * i, { thr: 0.4 + 0.6 * u, wv: u * 9, lean: 0.08 - 0.17 * s, headPitch: 0.2 - 0.2 * s, twC: 0.14 * s * (i % 2 ? -1 : 1), sway: 2 * s * (i % 2 ? -1 : 1), sink: 3 - 4 * s }); }),
+          tie: mk(16, 5, [[0, H({ thr: 1, lean: -0.05, sink: -2 }, [8, 34, -18], [16, 34, -34], EL)], [0.4, H({ thr: 0.8, lean: -0.16, twC: -0.45, headPitch: -0.05, sink: 1 }, [24, -14, 26], [2, 40, -20], [0.7, -0.5, 0.2])], [0.58, H({ thr: 1, throwf: 0.9, lean: 0.26, twC: 0.35, fwd: 7, headPitch: 0.02, sink: 5 }, [-4, 62, 6], [6, 22, -34], EL)], [0.72, H({ thr: 1, throwf: 1, lean: 0.22, twC: 0.3, fwd: 6, headPitch: 0.04, sink: 4 }, [-2, 60, -2], [6, 22, -34], EL)], [1, H({ thr: 1, throwf: 1, lean: 0.14, twC: 0.2, fwd: 4, headPitch: 0.08, sink: 2 }, [0, 54, -10], [6, 26, -30], EL)]]),
+          read: run(F, 20, 20, (u) => { const k = (u * 2) % 1, t = step(k, 0.05, 0.75), tug = sin(PI * clamp((k - 0.75) / 0.25, 0, 1)); return H({ thr: 1, taut: 1, wv: u * 7, lean: 0.2 + 0.03 * tug, headPitch: 0.52 + 0.1 * tug, headYaw: 0.32 - 0.62 * t, sink: 4, twC: 0.06 - 0.12 * t }, [14 - 27 * t + 6 * tug, 41, 0 - 2 * tug], [12, 41, 0], EL); }),
+          shake: run(F, 16, 16, (u) => { const s = step(u, 0.1, 0.25) * (1 - step(u, 0.66, 0.74)), q = sin(u * 58) * s, off = step(u, 0.66, 0.78); return H({ wv: u * 6, shk: s, lean: 0.14, headPitch: 0.3, headYaw: 0.28, twC: 0.16 * s + 0.05 * q, sway: 2 * q, sink: 3 }, [13 + 5 * q + 20 * off, 24 + 5 * off, -57 + 7 * q + 12 * off], [2, 20, -46], [0.9, -0.3, -0.2]); }),
+          grope: run(F, 26, 26, (u) => { const k = u * 3, i = Math.min(2, Math.floor(k)), f = k - i, inn = step(f, 0, 0.3) * (1 - step(f, 0.82, 1)), q = sin(u * 64) * inn, R = [[-13, 10, -27], [-8, 12, -58], [-17, 9, -40]][i], L = [[-12, 12, -50], [-15, 9, -28], [-10, 12, -62]][i], o = (p, s) => [p[0] + 7 * (1 - inn) + 1.8 * q * s, p[1] + 15 * (1 - inn), p[2] + 3 * q * s]; return DIG({ wv: u * 9, twC: [0.18, -0.2, 0.12][i] * inn + 0.03 * q, headYaw: [0.3, -0.34, 0.2][i] * inn, lean: 0.2 + 0.12 * inn, shk: 0.16 * inn }, o(R, 1), o(L, -1)); }),
+          flinchBack: flinch({ lean: -0.18, headPitch: -0.25 }), flinchL: flinch({ sway: -6, twC: 0.35, headYaw: 0.3 }), flinchR: flinch({ sway: 6, twC: -0.35, headYaw: -0.3 }),
+          stagger: run(F, 8, 8, (u) => { const s = sin(u * 2 * PI); return H({ wv: u * 2 * PI, lean: 0.12 + 0.04 * s, sway: 4 * s, headPitch: 0.4, headYaw: 0.25 * s, sink: 8 }, [4, 16, -50], [6, 12, -54], EL); }, { loop: true, period: 1.8 }),
+          // it lets go of all of them, and there is less in the robe than there was; and the legs draw in, as they do
+          death: mk(24, 10, [[0, F.G({ lean: -0.12, headPitch: -0.3 })], [0.2, H({ lean: -0.14, headPitch: -0.45, sink: -3, spill: 0.12 }, [26, 16, 4], [28, 16, 0], [0.8, -0.3, -0.3])], [0.5, H({ lean: 0.1, headPitch: 0.1, sink: 22, spill: 0.6, curl: 0.25 }, [12, 22, -30], [14, 20, -32], EL)], [0.8, Object.assign({}, FOLD, { spill: 0.92, sink: 72 })], [1, Object.assign({}, FOLD, { spill: 1 })]]),
+        };
+      },
+      LT: { title: 'The Weaver\'s robe', lead: 'You turn the robe over. It is threads, and every one of them is only a thread.', empty: 'It is a robe, and a great many threads.', label: 'The Phantom Weaver\'s robe (search)' } });
+    // its feet stay where they are put: a whole turn of its six legs carries it 43 of the painting's pixels to each half
+    const ch = F0.fig.choose, CYCLE = 2 * STEP / 0.58 / H0; F0.fig.choose = (e, dt) => { const r = ch(e, dt), M = e._m; if (!r || !M) return r; if (r.mv === 'walk') { M.gp226 = (M.gp226 || 0) + (e._spd || 0) * dt / (CYCLE * (e.scale || 1)); const n = F0.MOVES.walk.n; return { mv: 'walk', i: Math.floor((M.gp226 % 1) * n) % n }; } return r; };
+  }
+  // ================================================================ a Quiet
+  {
+    const W0 = 66, H0 = 160, CX = 33, J = { root: [33, 92], neck: [33, 32], shR: [18, 44], shL: [48, 44], elbowR: [12, 68], elbowL: [54, 68], handR: [8, 92], handL: [59, 92], hipR: [25, 94], hipL: [41, 94], kneeR: [23, 122], kneeL: [43, 122], ankleR: [21, 152], ankleL: [46, 152] };
+    // the body, from the hips up: each piece [top, foot of it] in the painting, and then the legs, which are only where the smoke ends
+    const SP = [[72, 100], [52, 78], [33, 58], [4, 40]], AT = [94, 74, 55, 36], FR = 14;
+    let B = null;
+    function touch(m) {
+      B = bench(m, CX, H0); const { cut, at, own } = B; own(() => null);
+      SP.forEach(([y0, y1], i) => cut('s' + i, 48, y1 - y0, [24, AT[i] - y0], (x, y) => { x += 9; y += y0; if (Math.abs(x - 33) > [17, 16, 21, 13][i]) return null; if (i === 3 && y < 29 && Math.hypot((x - 33) / 8.6, (y - 17) / 12) > 1) return null; const c = at(x, y) || (i < 3 && Math.abs(x - 33) < 11 ? 1 : 0); return c ? [rgb(20, 16, 14), [14, 13, 14, 11][i] * Math.sqrt(Math.max(0.05, 1 - ((x - 33) / [17, 16, 21, 12.5][i]) ** 2)) * (i === 3 && y < 17 ? Math.sqrt(Math.max(0.06, 1 - ((17 - y) / 12.5) ** 2)) : 1)] : null; }));
+      for (const s of ['R', 'L']) { const X = (x) => (s === 'R' ? x : 66 - x), o = { e: 3, depth: 1.15 };   // (the hands are left out: it ends in smoke)
+        limb(B, 'a' + s, [X(19), 44], [X(12), 68], 6.8, o); limb(B, 'b' + s, [X(12), 67], [X(7.5), 94], 6.2, Object.assign({}, o, { e: 2, thin: true, ok: (x, y, q, t, l) => Math.abs(q) < 6.2 * (1.05 - 0.75 * t / l) }));
+        limb(B, 'c' + s, [X(25), 92], [X(22.5), 122], 9, o); limb(B, 'd' + s, [X(22.5), 121], [X(20.5), 157], 8.6, Object.assign({}, o, { thin: true, ok: (x, y, q, t, l) => Math.abs(q) < 8.6 * (1.05 - 0.55 * t / l) })); }
+      // "with a sort of fringe along its underside that moved"
+      for (let i = 0; i < FR; i++) for (const k of [0, 1]) cut('f' + i + k, 7, 17, [3.5, 1.5], (x, y) => { const t = (y - 1.5) / 14; return Math.abs(x - 3.5) < (k ? 2.4 : 3) * (k ? 1 - 0.7 * t : 1) ? [rgb(20, 16, 14), k ? 1.4 : 2] : null; });
+    }
+    const NUM = ['wv', 'c0', 'c1', 'c2', 'c3', 'y0', 'y3', 'up', 'fd', 'hug', 'drop', 'tail', 'open', 'rip', 'thin', 'fat', 'slack'];
+    function bones(T, P, c) {
+      const { K, add, mv, mm, rz, rx } = c, w = P.wv || 0, hug = P.hug || 0, drop = P.drop || 0, tail = P.tail || 0, open = P.open || 0, rip = P.rip || 0, slack = P.slack || 0, put = (n, R, at) => { T[n] = { R, c: at, j0: B.CUT[n].j0 }; }, D = [0, 0, -1];
+      const lie = (at, d, l) => { if (at[2] + d[2] * l > 1.5 * K) return nrm(d); const z = clamp((1.5 * K - at[2]) / l, -0.97, 0.97), f = Math.hypot(d[0], d[1]) || 1, g = Math.sqrt(1 - z * z); return [(d[0] || 0.1) / f * g, (d[1] || 0.1) / f * g, z]; };
+      let at = [(P.sway || 0) * K, (P.fd || 0) * K, (68 + (P.up || 0)) * K]; const hip = at.slice(), R = [], pos = [];
+      // up from the hips, each piece bent on from the one below, and turned a little further round than it
+      for (let i = 0; i < 4; i++) { const u = i / 3, a = -(P['c' + i] || 0) + 0.025 * sin(w - i * 0.9), side = 0.035 * sin(w - i * 1.1) + 0.26 * rip * sin(w * 5 - i * 1.5); R[i] = mm(rz((P.y0 || 0) + ((P.y3 || 0) - (P.y0 || 0)) * u), mm(rx(a), ry(side))); pos[i] = at; put('s' + i, R[i], at); at = add(at, mv(R[i], [0, 0, (i < 3 ? AT[i] - AT[i + 1] : 0) * K])); }
+      for (const s of ['R', 'L']) {
+        const sg = s === 'R' ? -1 : 1, sh = add(pos[2], mv(R[2], [sg * 14.5 * K, 0, 11 * K])), o = nrm(mv(R[2], [sg, 0, 0])), f = nrm(mv(rz((P.y3 || 0) * 0.7), [0, 1, 0])), wv = sin(w * 1.2 + sg);
+        let d = nrm([o[0] * (0.3 + 0.55 * open) + 0.05 * wv, o[1] * 0.3 + f[1] * (0.05 + 0.4 * hug) + f[0] * 0, -1 + 0.35 * open]); d = nrm([d[0] + f[0] * 0.4 * hug, d[1], d[2]]); d = lie(sh, d, 25 * K); put('a' + s, along(d, f), sh); const el = add(sh, [d[0] * 25 * K, d[1] * 25 * K, d[2] * 25 * K]);
+        let e = nrm([o[0] * (0.16 + 0.4 * open - 0.75 * hug) + 0.1 * sin(w * 1.2 + sg - 1), f[1] * (0.05 + 0.2 * hug) - 0.12 * tail, -1]); e = lie(el, e, 27 * K); put('b' + s, along(e, f), el);
+        const join = Math.max(tail, drop * (1 - slack)), h = add(hip, mv(R[0], [sg * (8 - 5 * join) * K, 0, 2 * K])); d = lie(h, nrm([sg * (0.08 - 0.16 * join + 0.5 * slack), -0.85 * tail + 0.06 * sin(w - 0.8 + sg) + 0.3 * slack * sg, -1]), 30 * K); put('c' + s, along(d, [0, 1, 0.1]), h); const k = add(h, [d[0] * 30 * K, d[1] * 30 * K, d[2] * 30 * K]); d = lie(k, nrm([sg * (0.05 - 0.14 * join + 0.9 * slack), -1.5 * tail + 0.12 * sin(w - 1.8 + sg), -1]), 36 * K); put('d' + s, along(d, [0, 1, 0.1]), k);
+      }
+      // the fringe hangs from the edge of it, all round, and is the first of it to come down over anyone
+      for (let i = 0; i < FR; i++) { const a = (i + 0.5) / FR * 2 * PI, j = i % 2 ? 2 : 1, o = nrm(mv(R[j], [cos(a), sin(a), 0])), b = add(pos[j], mv(R[j], [cos(a) * (j === 2 ? 16 : 12) * K, sin(a) * 8 * K, (j === 2 ? 5 : 3) * K])); let p = b;
+        for (const k of [0, 1]) { const v = sin(w * 1.3 + i * 2.1 - k * 1.3), g = (0.42 + 0.7 * open) * (1 - 0.5 * drop); const d = lie(p, nrm([o[0] * g + 0.16 * v, o[1] * g + 0.14 * cos(w + i * 1.7 - k) - 0.7 * tail, -1 + 0.5 * open - 0.35 * o[2]]), 14 * K); put('f' + i + k, along(d, o), p); p = add(p, [d[0] * 14 * K, d[1] * 14 * K, d[2] * 14 * K]); } }
+      for (const b of ['torso', 'head', 'armUR', 'armFR', 'armUL', 'armFL']) delete T[b];
+    }
+
+    // ---- smoke. From its own outline inward the painting is: a frayed taupe line, a dark one, another, and then black; and here it
+    // is laid on again round whatever shape the body has, wavering, six steps of it that come round. thin at the edge, near solid within
+    const SIN = new Float32Array(1024); for (let i = 0; i < 1024; i++) SIN[i] = Math.sin(i / 1024 * 2 * PI); const sn = (a) => SIN[(a * 162.9746617) & 1023], PAD = 14;
+    function smoke(s, ph, o) {
+      const w = s.w, h = s.h, W = w + 2 * PAD, H = h + PAD, n = W * H, th = ph / 6 * 2 * PI, sd = new Float32Array(n), out = new Uint32Array(n), thin = o.thin || 0, more = 1 + 1.4 * thin, foot = o.foot, fat = o.fat || 0;
+      const din = new Float32Array(n), dout = new Float32Array(n);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const X = x - PAD, Y = y - PAD, on = X >= 0 && X < w && Y >= 0 && s.data[Y * w + X] >>> 24; din[y * W + x] = on ? 99 : 0; dout[y * W + x] = on ? 0 : 99; }
+      const sweep = (F, x, y, a, b) => { const i = y * W + x; if (!F[i]) return; let d = F[i], v; const xa = x + a, xb = x - a, ya = y + b; if (xa >= 0 && xa < W && (v = F[y * W + xa] + 1) < d) d = v; if (ya >= 0 && ya < H) { if ((v = F[ya * W + x] + 1) < d) d = v; if (xa >= 0 && xa < W && (v = F[ya * W + xa] + 1.414) < d) d = v; if (xb >= 0 && xb < W && (v = F[ya * W + xb] + 1.414) < d) d = v; } F[i] = d; };
+      for (const F of [din, dout]) { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) sweep(F, x, y, -1, -1); for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) sweep(F, x, y, 1, 1); }
+      for (let i = 0; i < n; i++) sd[i] = din[i] ? din[i] - 0.5 : 0.5 - dout[i];
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const i = y * W + x; if (sd[i] < -PAD + 1) continue;
+        // it curls as it goes up: small loops at the edge, long slow ones within
+        const n1 = sn(x * 0.043 + y * 0.029 + 7) + sn(y * 0.05 - x * 0.03 + 15), a = clamp(1.25 - Math.max(0, sd[i]) / 16, 0.15, 1.25) * more, g = 0.75 + 0.5 * sn(y * 0.07 + x * 0.045 + 21), dx = (3.6 * sn(y * 0.27 + n1 * 2.2 + th) + 2.6 * sn(y * 0.12 - x * 0.06 + n1 * 1.3 + th + 2)) * a * g, dy = (3 * sn(x * 0.24 + n1 * 2 - th + 4)) * a * g;
+        const X = clamp(x + dx, 0, W - 1.01), Y = clamp(y + dy, 0, H - 1.01), x0 = X | 0, y0 = Y | 0, u = X - x0, v = Y - y0, j = y0 * W + x0, d = ((sd[j] * (1 - u) + sd[j + 1] * u) * (1 - v) + (sd[Math.min(n - 1, j + W)] * (1 - u) + sd[Math.min(n - 1, j + W + 1)] * u) * v) / 2 + 1.7 + fat - (3.4 * thin) * (1 + n1 * 0.5);   // (in the painting's pixels)
+        if (d < -1.6) continue;
+        const ring = 0.5 + 0.5 * sn((d + 0.3 * n1) * 2.3 + 0.4), fall = clamp(1 - Math.max(0, d) / 8, 0, 1), l = clamp(0.16 + 0.95 * ring, 0, 1.05) * Math.pow(fall, 0.7), t = 0.5 + 0.5 * sn(x * 0.11 + y * 0.07 + 30);
+        const al = d < 0 ? 0.3 * (1 + d / 1.6) * (0.4 + 0.6 * ring) : clamp(0.4 + 0.2 * ring + 0.6 * step(d, 0.4, 5.5), 0, 1), low = foot ? clamp((H - y) / 26, 0.35, 1) : 1, A = al * low * (1 - 0.55 * thin);
+        if (A > 0.02) out[i] = (Math.round(A * 255) << 24 | (4 + (84 + 14 * t) * l) << 16 | (5 + (106 + 6 * t) * l) << 8 | (6 + (128 - 6 * t) * l)) >>> 0;
+      }
+      return { w: W, h: H, data: out, emit: null, _mask: null, hs: s.hs * H / h, cx: (s.cx * w + PAD) / W, dy: s.dy, paintfolk: true, air: true };
+    }
+    const F0 = make({ key: 'quiet', sprite: 'quiet', w: W0, h: H0, cx: CX, J, hipZ: 68, grip: [8, 92, 7, 104], sits: true, die: 2.6, faces: true, num: NUM, barrel: {},
+      parts: [['torso', 'torso', [[33, 40, 33, 90, 16]], { cap: 11 }]], ghosts: [], over: PAGES(3), touch, rig: { bones, isle: 1 }, guard: () => Object.assign({ twC: 0, lean: 0, headPitch: 0 }, LEGS),
+      moves(F) {
+        const G = F.G, mk = (n, rate, keys, x) => seq(F, NUM, n, rate, keys, x), S = (o) => Object.assign({ c1: 0.04, c2: 0.1, c3: 0.22, up: 3 }, o), T2 = 2 * PI;
+        const loop = (n, period, f) => run(F, n, 6, (u) => S(Object.assign({ wv: u * T2 }, f(sin(u * T2), cos(u * T2)))), { loop: true, period });
+        // hanging over you: the whole length of it bends at the hips and again at the shoulders, like smoke under a ceiling, and all its edge hangs
+        const HUNG = { c0: 0.1, c1: 0.46, c2: 1.02, c3: 1.75, up: 15, fd: -8, tail: 0.25, open: 0.55, drop: 0.6 };
+        // and settled: it has come down on both sides, round, and closes at the front. Nothing of it presses
+        const SHAWL = { c0: 0.24, c1: 0.62, c2: 1.02, c3: 1.6, up: 2, fd: 6, tail: 0, open: 0.22, hug: 0.8, drop: 1, slack: 0.04 };
+        const WRAP = Object.assign({}, SHAWL, { up: 6, open: 0.4, hug: 0.55 });
+        const SLACK = { c0: 1.05, c1: 1.45, c2: 1.62, c3: 1.75, up: -52, fd: -14, drop: 1, slack: 1, open: 0.1 };
+        const PIN = { c0: -0.12, c1: -0.3, c2: 0.35, c3: 1.25, up: -6, fd: -9, drop: 0.9, open: 0, slack: 0.2 };
+        // (it is seen as it is headed: the foot of it lags behind)
+        const ROUND = (d) => mk(12, 5, [[0, S({ c3: 0.4, c2: 0.2 })], [0.35, S({ y0: -0.95 * d, y3: 0.35 * d, c2: 0.2, c3: 0.55, sway: d })], [0.65, S({ y0: -0.6 * d, y3: 0.15 * d, c2: 0.2, c3: 0.5 })], [1, S({ c1: 0.08, c2: 0.2, c3: 0.42 })]]);
+        return {
+          idle: loop(12, 4.8, (s, k) => ({ up: 3 + 1.8 * s, c2: 0.1 + 0.03 * k })), ready: loop(12, 3.6, (s, k) => ({ up: 4 + 1.8 * s, c1: 0.08, c2: 0.2 + 0.03 * k, c3: 0.42 })), alert: F.pose(4, [[0, G(S({}))], [1, G(S({ c1: 0.08, c2: 0.2, c3: 0.42 }))]]),
+          // no step: it is drawn along by the top, and the rest comes after
+          walk: loop(12, 1, (s, k) => ({ up: 6 + 1.4 * s, c0: 0.16, c1: 0.24, c2: 0.36, c3: 0.6 + 0.03 * k, tail: 0.5 + 0.05 * s, fd: 2 })),
+          settle: mk(24, 9, [[0, S({ c1: 0.08, c2: 0.2, c3: 0.42, up: 4 })], [0.4, HUNG], [0.56, Object.assign({}, HUNG, { up: 17 })], [1, WRAP]]),
+          lean: mk(16, 11, [[0, WRAP], [0.4, SHAWL], [0.7, Object.assign({}, SHAWL, { up: 0 })], [1, SHAWL]]),
+          leaning: run(F, 12, 6, (u) => Object.assign({}, SHAWL, { wv: 11 + u * T2, up: 2 + 1.3 * sin(u * T2), hug: 0.8 + 0.05 * cos(u * T2) }), { loop: true, period: 4 }),
+          pinned: mk(24, 12, [[0, Object.assign({}, SHAWL, { rip: 0.6 })], [0.1, Object.assign({}, PIN, { rip: 1.3, up: 2, c1: -0.42 })], [0.3, Object.assign({}, PIN, { rip: 0.7 })], [0.6, Object.assign({}, PIN, { rip: 0.18 })], [1, Object.assign({}, PIN, { rip: 0.1, up: -9 })]]),
+          turn: ROUND(1), turnB: ROUND(-1),
+          swell: run(F, 12, 12, (u) => { const k = 0.5 - 0.5 * cos(u * T2); return Object.assign({}, SHAWL, { wv: 11 + u * T2, up: 2 + 3 * k, open: 0.22 + 0.16 * k, fat: 0.6 + 1.5 * k, c0: 0.24 - 0.06 * k }); }, { loop: true, period: 1.2 }),
+          shrunk: run(F, 12, 6, (u) => Object.assign({}, SLACK, { wv: u * T2, up: -52 + 0.8 * sin(u * T2) }), { loop: true, period: 6 }),
+          flinchBack: F.pose(4, [[0, G(S({}))], [0.4, G(S({ wv: 1, rip: 0.8, c0: -0.12, c2: -0.05, fd: -4 }))], [1, G(S({ wv: 2 }))]]), flinchL: F.pose(4, [[0, G(S({}))], [0.4, G(S({ wv: 1, rip: 0.9, sway: -4 }))], [1, G(S({ wv: 2 }))]]), flinchR: F.pose(4, [[0, G(S({}))], [0.4, G(S({ wv: 2.2, rip: 0.9, sway: 4 }))], [1, G(S({ wv: 3 }))]]),
+          stagger: loop(12, 2.2, (s) => ({ up: -4, c0: 0.1, c1: 0.2, c2: 0.5, c3: 1, sway: 2.5 * s, rip: 0.15, slack: 0.2, drop: 0.7 })),
+          // "It got smaller, and colder, and finally slack"; and it comes apart like wet paper (js/wilds.js), and is not there
+          death: mk(20, 9, [[0, S({ rip: 0.8 })], [0.3, S({ c0: 0.3, c1: 0.7, c2: 1.05, c3: 1.5, up: -18, slack: 0.4, drop: 0.8, thin: 0.05 })], [0.58, Object.assign({}, SLACK, { thin: 0.2 })], [1, Object.assign({}, SLACK, { up: -58, thin: 1.25 })]]),
+        };
+      },
+      LT: { title: 'Where the Quiet was', lead: 'There is a cold place on the ground, and a little frost.', empty: 'There is nothing here. It is only cold.', label: 'Where the Quiet was (search)' } });
+    const FG = F0.fig; FG.gone = true;   // it leaves nothing; what it had lies on the ground, as before
+    FG.after = (s, m, i) => { const mv = F0.MOVES[m], q = MOVES203.poseAt(mv, mv.loop ? i / mv.n : i / Math.max(1, mv.n - 1), { NUM: ['thin', 'fat'], REST: F0.REST }); return smoke(s, reduced() ? 0 : i % 6, { thin: clamp(q.thin || 0, 0, 1.6), fat: q.fat || 0, foot: !/shrunk|death/.test(m) }); };
+    // a lean goes on for as long as you stand in it: once it has settled the same picture breathes. (And a slow one, a third of a cell a second, is still going)
+    const ch = FG.choose; FG.choose = (e, dt) => { const r = ch(e, dt), M = e._m; if (!r || !M) return r; const d = WAY(e, M); if (r.mv === 'turn' && d < 0) return { mv: 'turnB', i: r.i }; const last = F0.MOVES.lean.n - 1; if (r.mv === 'lean' && r.i >= last) { M.ln226 = (M.ln226 || 0) + dt; const L = F0.MOVES.leaning; return { mv: 'leaning', i: Math.floor((M.ln226 / L.period % 1) * L.n) % L.n }; } if (r.mv !== 'lean') M.ln226 = 0;
+      if ((r.mv === 'idle' || r.mv === 'ready') && (e._spd || 0) > 0.06) { M.ph = (M.ph || 0) + e._spd * dt / 0.8; const n = F0.MOVES.walk.n; return { mv: 'walk', i: Math.floor((((M.ph % 1) + 1) % 1) * n) % n }; } return r; };
+    let still = reduced(); try { GFX.onChange(() => { const v = reduced(); if (v !== still) { still = v; E.clearF(FG); } }); } catch (e) { /* no settings */ }
   }
 })();
