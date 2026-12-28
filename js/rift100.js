@@ -607,7 +607,7 @@ const RIFT100 = (function () {
   }
 
   // ---------------------------------------------------------------- the defs: the keeper, the gear, the people
-  const STRAY_DEF = { name: TX.strayName, sprite: 'p100_stray', hp: 900, dmg: [5, 11], speed: 1.0, reach: 1.3, scale: 1.05, xp: 0, desc: TX.strayDesc };
+  const STRAY_DEF = { name: TX.strayName, sprite: 'p100_stray', own: 'stray', hp: 900, dmg: [5, 11], speed: 1.0, reach: 1.3, scale: 1.05, xp: 0, desc: TX.strayDesc };
   const ARMOR_DEFS = {
     a_p100_coat: { name: TX.coat, slot: 'body', ar: 5, noise: 0.5, value: 54, desc: TX.coatDesc },
     a_p100_mitts: { name: TX.mitts, slot: 'hands', ar: 1, noise: 0, value: 16, desc: TX.mittsDesc },

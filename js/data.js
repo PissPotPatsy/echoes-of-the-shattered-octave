@@ -224,9 +224,9 @@ const ENEMIES = {
     desc: 'Grey oilcloth, silver mesh, a hand-press tuned to 741.' },
   mites: { name: 'Cacophony Swarm', sprite: 'mites', hp: 10, dmg: [1, 3], speed: 1.8, reach: 0.9, cacophony: true, scale: 0.55, yOff: -0.2, xp: 8,
     desc: 'Mites and leeches. They strip a room of sound.' },
-  wearer: { name: 'The Wearer', sprite: 'wearer', hp: 90, dmg: [6, 14], speed: 1.6, reach: 1.3, cacophony: true, boss: true, scale: 1.1, xp: 150,
+  wearer: { name: 'The Wearer', sprite: 'wearer', own: 'wearer', hp: 90, dmg: [6, 14], speed: 1.6, reach: 1.3, cacophony: true, boss: true, scale: 1.1, xp: 150,
     desc: 'It wears Tobin Ashgrove. It has been practising your voice.' },
-  quiet: { name: 'A Quiet', sprite: 'quiet', hp: 40, dmg: [4, 9], speed: 1.0, reach: 1.1, quiet: true, scale: 1.0, xp: 40,
+  quiet: { name: 'A Quiet', sprite: 'quiet', own: 'quiet', hp: 40, dmg: [4, 9], speed: 1.0, reach: 1.1, quiet: true, scale: 1.0, xp: 40,
     desc: 'A hole in the world. Glass shot cannot ring inside it. Iron can.' },
 };
 
@@ -815,7 +815,7 @@ Object.assign(ENEMIES, {
     desc: 'A Hollow with a Cacophony in it. When it hears you it screams in seventy voices, and everything in the mist hears.' },
   pressman: { name: 'Pressman Mallow', sprite: 'pressman', hp: 80, dmg: [6, 12], speed: 1.2, reach: 1.25, press: true, office: 'pressman', nobell: true, forget: true, armored: true, scale: 1.2, xp: 90,
     desc: 'Office of the Catalogue, Second Pressings. A hand-press on his back and a round-book on a chain. He does the ones who wander off the register.' },
-  weaver: { name: 'The Phantom Weaver', sprite: 'weaver', hp: 150, dmg: [7, 14], speed: 1.3, reach: 1.5, cacophony: true, fearless: true, mimic: true, summon: 'weaverling', web: true, scale: 1.45, xp: 220,
+  weaver: { name: 'The Phantom Weaver', sprite: 'weaver', own: 'weaver', hp: 150, dmg: [7, 14], speed: 1.3, reach: 1.5, cacophony: true, fearless: true, mimic: true, summon: 'weaverling', web: true, scale: 1.45, xp: 220,
     desc: 'A named horror of the Cacophony. It weaves the voices Whisper-Grove forgot into a shroud, and it speaks in all of them.' },
 });
 Object.assign(ITEMS, {
@@ -892,7 +892,7 @@ Object.assign(ENEMIES, {
     desc: 'A Cacophony made of three hundred years of eaten funeral songs. Near it your own voice runs out of you, into the mourning.' },
   warden: { name: 'Chord-Warden', sprite: 'warden', own: 'warden', hp: 62, dmg: [6, 12], speed: 0.8, reach: 1.3, armored: true, toll: true, scale: 1.25, xp: 60,
     desc: 'A marble choirmaster who has stood at the Mausoleum\'s graves so long it has started to keep them. Its mouth is open, and something in there sings.' },
-  requiem: { name: 'The Unended Office', sprite: 'requiem', hp: 170, dmg: [7, 15], speed: 1.25, reach: 1.5, cacophony: true, fearless: true, coda: true, mimic: true, scale: 1.5, xp: 260,
+  requiem: { name: 'The Unended Office', sprite: 'requiem', own: 'unended', hp: 170, dmg: [7, 15], speed: 1.25, reach: 1.5, cacophony: true, fearless: true, coda: true, mimic: true, scale: 1.5, xp: 260,
     desc: 'A named horror of the Cacophony that has eaten every funeral office ever sung in the Mausoleum of Chords, and sings them back.' },
   wearer_coda: { name: 'The Wearer', sprite: 'wearer', hp: 140, dmg: [7, 15], speed: 1.5, reach: 1.4, cacophony: true, fearless: true, coda: true, mimic: true, scale: 1.2, xp: 260,
     desc: 'It wears Tobin Ashgrove. It has followed you a hundred miles through the mist, and it has practised everyone.' },
