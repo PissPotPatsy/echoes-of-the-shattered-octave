@@ -103,7 +103,7 @@ const PROPS227B = (() => {
     for (let i = 0; i < 9; i++) { const a = 14 + i * 7.6, b = 28 - h2(i, 2, 8) * 11, c = C[i % C.length]; K.P([[a - 5, 36], [a - 5, b + 6], [a + 5, b + 5], [a + 5, 36]], c); for (let f = 0; f < 4; f++) K.E(a - 3.8 + f * 2.5, b + 4 - (f === 1 || f === 2 ? 2 : 0), 1.5, 4.4, c); K.E(a - 6.4, b + 11, 1.7, 3.6, c, 0.5); K.L([[a - 1, b + 2], [a - 1, b + 8]], 'rgba(0,0,0,0.3)', 0.8); if (pairs) K.R(a - 5, 31, 10, 1.4, 'rgba(255,250,230,0.35)'); } K.R(6, 33, 84, 5, K.G(6, 0, 90, 0, '#5e4222', '#b08a52', '#5e4222'));
     K.R(34, 46, 28, 15, '#dcd2b2'); for (let i = 0; i < 3; i++) K.R(37, 49 + i * 3.6, 22 - (i === 2 ? 8 : 0), 1, '#4a3d2c'); K.grit(0.14, 2, pairs ? 9 : 8);
   }
-  SP.p227_basket = [96, 80, 0.42, (K) => basket(K, false)]; SP.p227_mittens = [96, 80, 0.42, (K) => basket(K, true)];
+  SP.p227_breadbasket = [96, 80, 0.42, (K) => basket(K, false)]; SP.p227_mittens = [96, 80, 0.42, (K) => basket(K, true)];
   // a niche with something in it, to be looked at: 1 a thimble, 2 three hooks, 3 a whistle, 4 a cup with no handle, 5 blank, 6 spectacles
   for (let q = 1; q <= 6; q++) SP['p227_niche' + q] = [72, 84, 0.46, (K) => {
     K.R(2, 2, 68, 80, K.G(2, 0, 70, 0, '#3a3631', '#4e4943', '#403b36')).R(2, 2, 68, 2, '#6a635a').R(68, 2, 2, 80, '#24201d');
