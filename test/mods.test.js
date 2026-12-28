@@ -20,23 +20,62 @@ const exMatch = /<!-- example:start -->\s*```json\n([\s\S]*?)```\s*<!-- example:
 assert.ok(exMatch, 'docs/mods.md carries the example mod');
 const SAMPLE = exMatch[1];
 
+async function newGame(page, name) {
+  await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000');
+  await title(page);
+  await page.locator('#btn-new').click(); await page.locator('#cname').fill(name);
+  await page.locator('#c-next').click(); await page.locator('.classlist button').first().click();
+  await page.locator('#c-next').click(); await page.locator('#c-next').click();
+  for (let i = 0; i < 20 && !(await page.locator('#c-go').count()); i++) {
+    const choice = page.locator('#create-panel .list button').first();
+    if (await choice.count()) await choice.click();
+    else await page.locator('#create-panel button').filter({ hasText: /Continue|Begin|Confirm|Accept/ }).first().click();
+  }
+  await page.locator('#c-go').click(); await page.locator('#btn-intro-skip').click();
+  await page.waitForTimeout(500);
+}
+const title = page => page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title' && typeof MODS !== 'undefined', null, { timeout: 120000 });
+
+// (Phase 227) An installed pack must outlive the page. It did not: the library was read as the script loaded, before a single
+// picture was decoded, so every wall and prop of every stored pack was "unknown" and the pack was dropped.
+async function reloadKeepsPacks(browser) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(e.message));
+  await newGame(page, 'Mod Keeper');
+  const oak = fs.readFileSync(path.join(ROOT, 'mods', 'cymatic', 'under_oakhaven.json'), 'utf8');
+  const before = await page.evaluate(([a, b]) => { const r = [MODS.install(a), MODS.install(b), null]; MODS.setEnabled('under_oakhaven', false); return { ok: r[0].ok && r[1].ok, list: MODS.list() }; }, [SAMPLE, oak]);
+  assert.ok(before.ok, 'both packs install');
+  const save = await page.evaluate(() => { closeModal(); G.state = 'play'; const e = MODS.enter('ember_crypt', 'crypt'); if (!e.ok) throw new Error(e.why); Engine.cam.x = 5.5; Engine.cam.y = 8.5; return JSON.stringify(snapshotGame()); });
+  await page.reload(); await title(page);
+  const after = await page.evaluate(() => MODS.list());
+  assert.deepEqual(after, before.list, 'after a reload the library is what it was, the disabled pack still disabled');
+  const back = await page.evaluate((save) => {
+    restoreGame(JSON.parse(save));
+    const out = { map: G.mapId, x: Engine.cam.x, y: Engine.cam.y, foe: G.ents.some(e => e.type === 'mod:ember_crypt:ashhound'), item: !!ITEMS['mod:ember_crypt:emberkey'] };
+    MODS.leave(); G.state = 'play'; out.again = MODS.enter('ember_crypt', 'crypt').ok; MODS.leave(); return out;
+  }, save);
+  assert.deepEqual(back, { map: 'mod:ember_crypt:crypt', x: 5.5, y: 8.5, foe: true, item: true, again: true }, 'a save made inside resumes inside, and the dungeon can be entered');
+  // storage is still as untrusted as a download on the way in, a key of the game's own hidden in it included
+  await page.evaluate(() => {
+    const o = JSON.parse(localStorage.getItem(MODS.KEY)), m = JSON.parse(o.mods[0].json); m.id = 'thief'; m.maps[0].entities.push({ kind: 'item', item: 'coil', x: 2.5, y: 2.5 });
+    const w = JSON.parse(o.mods[0].json); w.id = 'painter'; w.maps[0].walls = ['t_hax', 't_stone'];
+    o.mods.push({ id: 'thief', on: true, json: JSON.stringify(m) }, { id: 'painter', on: true, json: JSON.stringify(w) }); localStorage.setItem(MODS.KEY, JSON.stringify(o));
+  });
+  await page.reload(); await title(page);
+  assert.deepEqual(await page.evaluate(() => MODS.list().map(m => m.id)), ['ember_crypt', 'under_oakhaven'], 'a tampered pack in storage is dropped at the next load');
+  assert.deepEqual(errors, [], 'no page errors over three loads');
+  await ctx.close();
+  console.log('PASS reload: installed packs, their switches and a save made inside one all outlive the page; a tampered store does not');
+}
+
 (async () => {
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   try {
+    await reloadKeepsPacks(browser);
+    if (process.env.MODS_ONLY === 'reload') return;
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, acceptDownloads: true });
     const errors = []; page.on('pageerror', e => errors.push(e.message));
-    await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000');
-    await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title' && typeof MODS !== 'undefined');
-    await page.locator('#btn-new').click(); await page.locator('#cname').fill('Mod Tester');
-    await page.locator('#c-next').click(); await page.locator('.classlist button').first().click();
-    await page.locator('#c-next').click(); await page.locator('#c-next').click();
-    for (let i = 0; i < 20 && !(await page.locator('#c-go').count()); i++) {
-      const choice = page.locator('#create-panel .list button').first();
-      if (await choice.count()) await choice.click();
-      else await page.locator('#create-panel button').filter({ hasText: /Continue|Begin|Confirm|Accept/ }).first().click();
-    }
-    await page.locator('#c-go').click(); await page.locator('#btn-intro-skip').click();
-    await page.waitForTimeout(500);
+    await newGame(page, 'Mod Tester');
     await page.evaluate((sample) => {
       window.SAMPLE = sample;
       window.check = (ok, text) => { if (!ok) throw new Error(text); };

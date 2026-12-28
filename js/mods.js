@@ -444,7 +444,16 @@ const MODS = (() => {
   function persist() {
     try { localStorage.setItem(KEY, JSON.stringify({ v: 1, mods: lib.mods.map(m => ({ id: m.id, on: m.on, json: JSON.stringify(m.mod) })) })); return true; } catch (e) { return false; }
   }
-  function storedChars() { return lib.mods.reduce((n, m) => n + JSON.stringify(m.mod).length, 0); }
+  // (Phase 227) The library is read the first time anyone asks for it AFTER the pictures are in. It used to be read as this
+  // script loaded: Engine.textures was still empty, so every name in every stored pack was unknown, and every pack was dropped
+  // at every reload. Waiting keeps the check as strict as an import's; answering "yes" while loading would not have.
+  let settled = false;
+  function settle() {
+    if (settled || typeof G === 'undefined' || G.state === 'loading') return;
+    settled = true;
+    try { loadLib(); for (const rec of lib.mods) if (rec.on) activate(rec.mod); } catch (e) { console.warn('mods: library load failed', e); }
+  }
+  function storedChars() { settle(); return lib.mods.reduce((n, m) => n + JSON.stringify(m.mod).length, 0); }
   function loadLib() {
     lib.mods = [];
     try {
@@ -459,7 +468,7 @@ const MODS = (() => {
     } catch (e) { /* no storage or damaged: start empty */ }
   }
   function install(input, opts) {
-    opts = opts || {};
+    opts = opts || {}; settle();
     const r = validate(input); if (!r.ok) return r;
     const existing = lib.mods.findIndex(m => m.id === r.mod.id);
     if (existing < 0 && lib.mods.length >= LIM.mods) return { ok: false, errors: ['library full (max ' + LIM.mods + ' mods); remove one first'], warnings: [], mod: null };
@@ -472,17 +481,17 @@ const MODS = (() => {
     return r;
   }
   function setEnabled(id, on) {
-    const rec = lib.mods.find(m => m.id === id); if (!rec) return false;
+    settle(); const rec = lib.mods.find(m => m.id === id); if (!rec) return false;
     if (!on && insideMod(id)) return false; // leave the dungeon first
     rec.on = !!on; if (on) activate(rec.mod); else deactivate(rec.mod);
     syncMaps(); persist(); return true;
   }
   function remove(id) {
-    const i = lib.mods.findIndex(m => m.id === id); if (i < 0) return false;
+    settle(); const i = lib.mods.findIndex(m => m.id === id); if (i < 0) return false;
     if (insideMod(id)) return false;
     deactivate(lib.mods[i].mod); lib.mods.splice(i, 1); syncMaps(); persist(); return true;
   }
-  const activeMods = () => lib.mods.filter(m => m.on).map(m => m.mod).concat(lib.temp ? [lib.temp] : []);
+  const activeMods = () => (settle(), lib.mods).filter(m => m.on).map(m => m.mod).concat(lib.temp ? [lib.temp] : []);
   const findActive = id => activeMods().find(m => m.id === id) || null;
   function insideMod(id) { return typeof G !== 'undefined' && typeof G.mapId === 'string' && G.mapId.indexOf('mod:' + id + ':') === 0; }
 
@@ -722,7 +731,7 @@ const MODS = (() => {
     if (typeof restoreGame === 'function') {
       const _restore = restoreGame;
       restoreGame = function (d) {
-        let note = '';
+        let note = ''; settle();
         try { note = sanitizeSave(d); } catch (e) { console.warn('mods: save check failed', e); }
         const r = _restore.apply(this, arguments);
         if (note) { try { msg(note, 'warn', 8000); } catch (e) { /* cue only */ } }
@@ -850,7 +859,7 @@ const MODS = (() => {
 
   // ------------------------------------------------------------------ the Mod dungeons panel
   function renderModsPanel(note) {
-    installStyle();
+    installStyle(); settle();
     openModal('', 'mods'); const root = panelRoot(); G.state = 'panel';
     const wrap = el('div', { class: 'mods-panel' });
     wrap.appendChild(el('h2', null, 'Mod dungeons'));
@@ -1185,15 +1194,13 @@ const MODS = (() => {
 
   // ------------------------------------------------------------------ boot
   function init() {
-    try { loadLib(); } catch (e) { console.warn('mods: library load failed', e); }
-    try { for (const rec of lib.mods) if (rec.on) activate(rec.mod); } catch (e) { console.warn('mods: activate failed', e); }
     try { wire(); } catch (e) { console.warn('mods: wiring failed', e); }
   }
   const api = {
     LIM, WALL_TEX, FLOOR_TEX, CEIL_TEX, MUSIC, ENEMY_BASES, PROPS, NPC_SPRITES, PORTRAITS, ITEM_SPRITES, ITEM_KINDS, TRIGGERS, EFFECTS,
     validate, exportText, hashOf, catalogItems,
-    install, setEnabled, remove, list: () => lib.mods.map(m => ({ id: m.id, on: m.on, name: m.mod.name, version: m.mod.version, maps: m.mod.maps.map(x => x.id) })),
-    get: id => { const r = lib.mods.find(m => m.id === id); return r ? r.mod : null; }, reload: () => { loadLib(); },
+    install, setEnabled, remove, list: () => (settle(), lib.mods).map(m => ({ id: m.id, on: m.on, name: m.mod.name, version: m.mod.version, maps: m.mod.maps.map(x => x.id) })),
+    get: id => { settle(); const r = lib.mods.find(m => m.id === id); return r ? r.mod : null; }, reload: () => { settled = true; loadLib(); },
     enter, leave, whyNot, fullId, buildMap, flagKey, onceKey, insideMod,
     panel: renderModsPanel, editor: openEditor, ED, draftToMod, currentMod, modToDraft, newDraft, resizeDraft, apply, preview, playtest, validateDraft,
     sanitizeSave, storedChars, state: lib, KEY,
