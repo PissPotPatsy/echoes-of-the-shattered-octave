@@ -681,7 +681,7 @@ function killEnemy(e, byGlass) {
   if (e.type === 'weaver' || e.type === 'pressman') wgBossDown(e);
   if (e.type === 'bosun' || e.type === 'horn' || e.type === 'requiem' || e.type === 'wearer_coda' || e.type === 'broodmother') codaBossDown(e);
   if (e.def.wildsBoss) wildsBossDown(e);
-  if (e.type === 'wearer') G.flags.wearer_dead = true;
+  // (Phase 226) wearer_dead is the story's own Wearer (js/coda.js), or one met in Oakhaven (its onDeath, below). The one in the Trial of the Narrow is another (js/wearer226.js)
   if (e.onDeath) e.onDeath();
   checkLevel();
 }
