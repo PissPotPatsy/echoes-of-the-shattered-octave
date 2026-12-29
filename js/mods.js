@@ -1416,7 +1416,7 @@ const MODS = (() => {
       const row = el('div', { class: 'mods-row' }); row.appendChild(el('span', { class: 'grow' }, 'You are inside ' + G.map.name + '.'));
       const b = el('button', { class: 'dfbtn small', id: 'mods-leave' }, 'Leave the dungeon'); b.onclick = () => leave(); row.appendChild(b); wrap.appendChild(row);
     } else if (why) wrap.appendChild(el('p', { class: 'mods-msg warn' }, why));
-    if (!lib.mods.length) wrap.appendChild(el('p', { class: 'mods-msg' }, 'No mods installed. Import a .json mod below, or build a dungeon in the editor.'));
+    if (!lib.mods.length) wrap.appendChild(el('p', { class: 'mods-msg' }, 'No mods installed. Add one of ours below, import a .json mod, or build a dungeon in the editor.'));
     for (const rec of lib.mods) {
       const mod = rec.mod, row = el('div', { class: 'mods-row', 'data-mod': mod.id });
       const g = el('span', { class: 'grow' }, mod.name + ' ' + mod.version); g.appendChild(el('small', null, 'by ' + mod.author + ' · ' + mod.maps.length + ' dungeon' + (mod.maps.length === 1 ? '' : 's') + (mod.description ? ' · ' + mod.description : '')));

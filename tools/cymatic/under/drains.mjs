@@ -9,13 +9,13 @@ const talk = { type: 'talk', npc: 'dinah' }, use = (thing) => ({ type: 'use', th
 const thing = (sprite, id, x, y, label, look, more) => ({ kind: 'prop', sprite, id, label, look, x, y, ...more });
 
 const GREET = 'Softly. He is down there.';
-const FOURTH = 'The wool here is dry. He has hung it on a cooper\'s peg, out of the wet, and wrapped it the way you would wrap a child. Chalk, small: THERE SHE IS.';
+const FOURTH = 'The wool here is dry. He has hung it on a cooper\'s peg, out of the wet, and wrapped it the way you would wrap a child. Chalk, small: THERE SHE IS. It would lift down.';
 const PUTBACK = 'You hang it on his peg, and wrap it as he had it. The chalk is still good.';
 const BACK = 'It is, is it not. He was never wrong about a wall. Then you do it, and I shall go home and not know which one.';
 const CROCK = 'Behind it is a crock with a flat stone on the lid, and a smaller stone on that. Forty sovereigns. You count them twice. It is forty.';
 const PEG = { x: 1.3, y: 11.4 };
 const ASKS = [
-  { text: 'Why can you not leave it?', say: 'Because a grey man went down this morning with a hammer. He knocks on the brick and puts his ear to it. He has been past me twice. I told him I had lost the cat.' },
+  { text: 'Why can you not leave it?', say: 'Because a grey man went down this morning with a bronze hammer. He knocks on the brick and puts his ear to it. He has been past me twice. I told him I had lost the cat.' },
   { text: 'Where is it?', say: 'He made four bundles. He said they would find one and stop looking, and if they found two they would be sure. He chalked them for me. He always talked to me in chalk. The house had to be so quiet.' },
   { text: 'What if it rings?', say: 'Bronze answers bronze. If he knocks near it while it is swinging, it will say so. Stand still when he knocks, and hold it against you. And do not run.' },
 ];
@@ -119,25 +119,26 @@ bmmmmmm###########m..m##########bbbbbbbb
       rule('w_lap', talk, all(on('d_met'), on('d_bell')), [say('Is that her? No, do not give her to me. Put her in my lap.'),
         say('She unwraps it down to the last turn of wool. She puts two fingers up inside and takes hold of the tongue. Then she swings it, slowly, back and forth, the way it would go in the evening. There is no sound at all.'), set('d_lap')]),
       rule('w_quiet', talk, all(on('d_lap'), off('d_rang')), [say('There, she says. That is him coming up the row.'), set('d_told')]),
-      rule('w_rang', talk, all(on('d_lap'), off('d_told'), on('d_rang')), [say('I heard her, she says. A while ago. Only the once. I thought I should be frightened.'), set('d_told')]),
+      rule('w_rang', talk, all(on('d_lap'), off('d_told'), on('d_rang')), [say('I heard her, she says. I thought I should be frightened.'), set('d_told')]),
       rule('w_ask', talk, all(on('d_told'), ...undecided), [{ do: 'ask', text: 'What shall I do with her?', options: [
-        { text: 'Keep it. It is yours.', say: 'Then she goes in the wool-chest with the lid down, where I keep him.', flag: 'd_keep' },
+        { text: 'Keep it. It is yours.', say: 'Then she goes in the wool-chest with the lid down, in with his chalk.', flag: 'd_keep' },
         { text: 'It is safest where he put it.', say: BACK, flag: 'd_back' },
-        { text: 'I will take it out past the Hedge.', say: 'Out. Where there is a bit of wind. Yes. And when you are far enough, let go of the tongue.', flag: 'd_out' }] }], false),
+        { text: 'I will take it out past the Hedge.', say: 'Out. Where there is a bit of wind. Yes. You need not ring it. I have heard it.', flag: 'd_out' }] }], false),
       // you have not
-      rule('w_wait', talk, all(on('d_met'), off('d_bell')), [{ do: 'ask', text: GREET, options: ASKS }], false),
+      rule('w_wait_q', talk, all(on('d_met'), on('d_dead'), off('d_bell')), [{ do: 'ask', text: 'Is it quiet down there now? Then look for it. Four bundles, and only one of them dry.', options: [ASKS[1]] }], false),
+      rule('w_wait', talk, all(on('d_met'), off('d_dead'), off('d_bell')), [{ do: 'ask', text: GREET, options: ASKS }], false),
       rule('w_meet', talk, off('d_met'), [say(GREET),
-        { do: 'ask', text: 'You have sound knees. Good. My Enoch hung the little bells in the reed-rows. When the Synod\'s men came for every bell in the Reach he gave them all but one, and he put the one down here, in wool. He died in the spring. I cannot do the drains, and I cannot leave it.', options: ASKS },
+        { do: 'ask', text: 'You have sound knees. Good. My Enoch hung the little bells in the reed-rows, for the Cantors. When the Synod\'s men came for every bell in the Reach he gave them all but one, and he put the one down here, in wool. He died in the spring. I cannot do the drains, and I cannot leave it.', options: ASKS },
         log('Enoch Winslade hid a bell from the Synod in the drains under Cooper\'s Row. His widow wants it. So does a Proctor.'), set('d_met')]),
     ] },
     { id: 'bell', title: 'The reed-bell', rules: [
-      rule('f4_act', use('f4'), on('d_found'), [{ do: 'act', seconds: 4, lines: ['You lift it down. Inside all that wool something shifts its weight, and does not speak.'], flag: 'd_bell' }], false),
+      rule('f4_act', use('f4'), on('d_found'), [{ do: 'act', seconds: 4, lines: ['You lift it down. Inside all that wool something shifts its weight, and does not speak.'], flag: 'd_bell', broken: 'You step back. It hangs as it did.' }], false),
       rule('f4_see', use('f4'), null, [say(FOURTH), set('d_found')]),
       rule('lifted', state, on('d_bell'), [{ do: 'give', modItem: 'bell', n: 1 }]),
       rule('kept', state, on('d_keep'), [{ do: 'take', modItem: 'bell' }, log('The reed-bell is out of the drains. It is the only one in Oakhaven.'), set('d_done')]),
-      rule('out', state, on('d_out'), [{ do: 'take', modItem: 'bell' }, { do: 'give', modItem: 'reedbell', n: 1 }, log('The reed-bell is out of the drains. It is the only one in Oakhaven.'), set('d_done')]),
-      rule('peg_act', use('peg'), on('d_back'), [{ do: 'act', seconds: 3, lines: [], flag: 'd_hung' }], false),
-      rule('hung', state, on('d_hung'), [{ do: 'take', modItem: 'bell' }, say(PUTBACK), set('d_done')]),
+      rule('out', state, on('d_out'), [{ do: 'take', modItem: 'bell' }, { do: 'give', modItem: 'reedbell', n: 1 }, log('I have Enoch\'s bell. It is not to be rung inside the Hedge.'), set('d_done')]),
+      rule('peg_act', use('peg'), on('d_back'), [{ do: 'act', seconds: 3, lines: [], flag: 'd_hung', broken: 'You have it still.' }], false),
+      rule('hung', state, on('d_hung'), [{ do: 'take', modItem: 'bell' }, say(PUTBACK), log('The reed-bell is back on Enoch\'s peg. Dinah does not want to know which.'), set('d_done')]),
       rule('crock', use('crock'), null, [say(CROCK), { do: 'gold', amount: 40 }, set('d_crock')]),
       rule('nook', { type: 'enter', map: 'drains', x: 22.4, y: 11.5, r: 1 }, null, [say('A place cut back into the brick, so that one man with a barrow could let another go by.')]),
       rule('dead', { type: 'slain', foe: 'proctor' }, null, [set('d_dead')]),

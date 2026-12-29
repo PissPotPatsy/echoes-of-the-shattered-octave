@@ -177,7 +177,7 @@ const PROPS227A = (() => {
         for (const s of [-1, 1]) { box(M, F, s * (L / 2 - 0.15) - 0.07, s * (L / 2 - 0.15) + 0.07, -0.01, D * 0.72, z - 0.2, z - 0.085, C.stoneDark, 6); box(M, F, s * (L / 2 - 0.15) - 0.06, s * (L / 2 - 0.15) + 0.06, -0.01, D * 0.42, 0, z - 0.2, mul(C.stoneDark, 0.9), 6); }
         for (let i = 0; i < 4; i++) ball(M, F, (hash(e.x * 9, i, 1) - 0.5) * L, 0.1 + hash(e.y * 9, i, 2) * 0.3, 0.015, 0.03, 0.025, 0.03, mul(C.stoneDark, 1.1), 6, 6);
       }
-      dressing(M, F, e, w, quiet, L, D, z); ball(M, F, L / 2 - 0.05, D - 0.045, z + (w.barrow ? 0 : 0.03), 0.017, 0.017, 0.006, mul(C.brass, 1.5), 6, 10);
+      dressing(M, F, e, w, quiet, L, D, z);
       if (quiet) riverStone(M, F, -L / 2 + 0.09, D * 0.47 + 0.125, z + 0.006, 0.058, e.x * 7 | 0);
     }
     if (part !== 'rest') cloth(M, F, L, D, z, w, sh, t);
@@ -410,7 +410,7 @@ const PROPS227A = (() => {
     if (part === 0) { structure(M, m, A); return; }
     const W = (x, y) => frame(m, x, y);
     if (at === 'unbound') {
-      WAYS_IN.forEach((p, k) => { const w = way(p), last = k === 5, n = last ? 4 : 2; for (let g = 0; g < n; g++) { const off = (g - (n - 1) / 2) * 0.13 + (hash(k, g, 81) - 0.5) * 0.05, h = 0.012 + 0.012 * hash(k, g, 82); for (let d = 0, i = 0; d < w.len; i++, d += 0.16) if (hash(i, k * 7 + g, 83) > (last ? 0.10 : 0.16)) { const o = off + 0.045 * Math.sin(d * 1.7 + k + g); strip(M, w, d, d + 0.17, o - h, o + h, 0.005 + g * 0.0007, mul((g + k) % 2 ? [0.31, 0.29, 0.25] : [0.245, 0.23, 0.20], 0.92 + 0.16 * hash(i, g, 84)), 1); } } });
+      WAYS_IN.forEach((p, k) => { const w = way(p), last = k === 5, n = last ? 1 : 2; for (let g = 0; g < n; g++) { const off = (g - (n - 1) / 2) * 0.13 + (hash(k, g, 81) - 0.5) * 0.05, h = last ? 0.055 : 0.012 + 0.012 * hash(k, g, 82); for (let d = 0, i = 0; d < w.len; i++, d += 0.16) if (hash(i, k * 7 + g, 83) > (last ? 0.10 : 0.16)) { const o = off + 0.045 * Math.sin(d * 1.7 + k + g); strip(M, w, d, d + 0.17, o - h, o + h, 0.005 + g * 0.0007, mul((g + k) % 2 ? [0.31, 0.29, 0.25] : [0.245, 0.23, 0.20], 0.92 + 0.16 * hash(i, g, 84)), 1); } } });
       let F = loose(20.4, 18.45, 0); for (let i = 0; i < 11; i++) { const t = 0.3 + i * 0.235; stub(M, F, Math.cos(t) * (0.24 + 0.05 * hash(i, 3, 62)), 0.1 + Math.sin(t) * 0.26, i); }   // as far as this lamp, eleven times
       F = W(18.3, 20.9); spade(M, F, 0.05, 0.11, -0.12, 1); F = W(19.4, 21.8); sack(M, F, 0, 0.14, 3, C.sack); sack(M, F, 0.25, 0.13, 5, mul(C.sack, 0.9));
       for (const [x, y, k] of [[21.6, 1.7, 1], [11.6, 12.0, 2], [38.0, 30.5, 3], [29.6, 25.0, 4], [19.4, 37.3, 5], [22.6, 28.9, 6], [2.1, 19.4, 7], [21.5, 14.0, 8]]) { const Q = loose(x, y, k); for (let i = 0; i < 1 + k % 3; i++) stub(M, Q, i * 0.07, (i % 2) * 0.05, k * 5 + i); }

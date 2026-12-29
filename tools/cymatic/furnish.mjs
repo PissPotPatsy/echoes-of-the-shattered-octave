@@ -24,9 +24,9 @@ const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = resolve(HERE, '..',
 const AUTHOR = 'The Shattered Octave';
 export const PACKS = [
   { id: 'under_oakhaven', version: '2.0.0', name: 'Under Oakhaven', dungeons: ['unbound', 'drains'],
-    description: 'Two places under the town: the vault nobody talks about, and the drains, where a widow has lost something she must not ring.' },
+    description: 'Two places under the town: the vault nobody talks about, and the drains, where a dead man hid something that must not ring.' },
   { id: 'under_cinderhold', version: '2.0.0', name: 'Under Cinderhold', dungeons: ['wall', 'warm'],
-    description: 'Two places in the Tiers: the wall that was cut for nine hundred, and the rock behind Number Two furnace, where the cold ones sit.' },
+    description: 'Two places in the Tiers: the wall that was cut for nine hundred, and the rock behind Number Two furnace, where people bring their ember-blind to sit.' },
   { id: 'under_sandglass_bazaar', version: '2.0.0', name: 'Under Sandglass Bazaar', dungeons: ['sandway'],
     description: 'The old caravan road out from under the dome. The sand can be read: walk, hurry or hide.' },
 ];

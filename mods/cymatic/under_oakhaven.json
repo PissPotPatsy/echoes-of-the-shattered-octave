@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "name": "Under Oakhaven",
   "author": "The Shattered Octave",
-  "description": "Two places under the town: the vault nobody talks about, and the drains, where a widow has lost something she must not ring.",
+  "description": "Two places under the town: the vault nobody talks about, and the drains, where a dead man hid something that must not ring.",
   "maps": [
     {
       "id": "unbound",
@@ -256,7 +256,7 @@
           "y": 20.2,
           "id": "d9",
           "label": "The best shelf, out of the draught",
-          "look": "Now that the rest are quiet you can hear her. It is so low that it has been under all the others since you came down the stair.",
+          "look": "Now that the rest are quiet you can hear her. There is linen round her jaw already. Somebody has tried, with a strip torn off his own shirt, and tied it too loose.",
           "voice": {
             "kind": "hum",
             "hz": [
@@ -306,7 +306,7 @@
           "y": 20.2,
           "id": "d9q",
           "label": "The best shelf, out of the draught",
-          "look": "There is linen round her jaw already. Somebody has tried, with a strip torn off his own shirt, and tied it too loose. You tie it again.",
+          "look": "An old woman under a blanket with its corners folded square. The linen is tied now.",
           "if": {
             "flag": "q9",
             "is": true
@@ -784,7 +784,7 @@
           "y": 11.4,
           "id": "f4",
           "label": "A dry fleece",
-          "look": "The wool here is dry. He has hung it on a cooper's peg, out of the wet, and wrapped it the way you would wrap a child. Chalk, small: THERE SHE IS.",
+          "look": "The wool here is dry. He has hung it on a cooper's peg, out of the wet, and wrapped it the way you would wrap a child. Chalk, small: THERE SHE IS. It would lift down.",
           "solid": false,
           "if": {
             "flag": "d_bell",
@@ -1118,7 +1118,7 @@
           "then": [
             {
               "do": "say",
-              "text": "They left a coin each on the shelves, for the digger. It is always done. You did the digging."
+              "text": "Each of them left a coin on the stair, for the digger. It is always done. You did the digging."
             },
             {
               "do": "gold",
@@ -1176,7 +1176,7 @@
             },
             {
               "do": "journal",
-              "text": "The nine under the churchyard are quiet. The last was the sexton's mother."
+              "text": "The nine under the churchyard are quiet. The last was the sexton's mother. He has something more to ask me."
             },
             {
               "do": "setFlag",
@@ -1244,7 +1244,7 @@
               "options": [
                 {
                   "text": "Who took them up?",
-                  "say": "Their own. A son. A granddaughter. Each came alone, in the dark, and carried theirs down here, and pulled the door to, and thought nobody else ever had. I have nine graves with nobody in them. Nobody has said a word to me, and I have not said a word to them."
+                  "say": "Their own. A son. A granddaughter. Each came alone, in the dark, and carried theirs down here, and heard the others, and pulled the door to, and said nothing. I have nine graves with nobody in them. Nobody has said a word to me, and I have not said a word to them."
                 },
                 {
                   "text": "What do you want done?",
@@ -1284,7 +1284,7 @@
               "options": [
                 {
                   "text": "Who took them up?",
-                  "say": "Their own. A son. A granddaughter. Each came alone, in the dark, and carried theirs down here, and pulled the door to, and thought nobody else ever had. I have nine graves with nobody in them. Nobody has said a word to me, and I have not said a word to them."
+                  "say": "Their own. A son. A granddaughter. Each came alone, in the dark, and carried theirs down here, and heard the others, and pulled the door to, and said nothing. I have nine graves with nobody in them. Nobody has said a word to me, and I have not said a word to them."
                 },
                 {
                   "text": "What do you want done?",
@@ -1316,11 +1316,11 @@
             },
             {
               "do": "ask",
-              "text": "You can hear it. Good. Then it is not only me. That is people, humming. They went into the churchyard in the first year, before I knew to bind a jaw. They grew, and they hummed. And one night after another somebody came with a spade and took one up.",
+              "text": "You can hear it. Good. Then it is not only me. That is people, humming. They went into the churchyard in the first year, before I knew to bind a jaw. The turf lay flat over them then. It was only the sound. And one night after another somebody came with a spade and took one up.",
               "options": [
                 {
                   "text": "Who took them up?",
-                  "say": "Their own. A son. A granddaughter. Each came alone, in the dark, and carried theirs down here, and pulled the door to, and thought nobody else ever had. I have nine graves with nobody in them. Nobody has said a word to me, and I have not said a word to them."
+                  "say": "Their own. A son. A granddaughter. Each came alone, in the dark, and carried theirs down here, and heard the others, and pulled the door to, and said nothing. I have nine graves with nobody in them. Nobody has said a word to me, and I have not said a word to them."
                 },
                 {
                   "text": "What do you want done?",
@@ -1357,6 +1357,10 @@
             {
               "do": "say",
               "text": "Strips of linen, torn straight, and ten flat stones out of the river. He has counted them."
+            },
+            {
+              "do": "say",
+              "text": "Look at a shelf, and then do it. Stand still until it is done."
             },
             {
               "do": "setFlag",
@@ -1449,6 +1453,10 @@
           "once": true,
           "then": [
             {
+              "do": "say",
+              "text": "Eight are quiet, and there is still a note. It is so low that it has been under all the others since you came down the stair. It comes from the west."
+            },
+            {
               "do": "setFlag",
               "flag": "u_eight"
             }
@@ -1485,7 +1493,6 @@
               "do": "card",
               "title": "The vault",
               "lines": [
-                "There is linen round her jaw already. Somebody has tried, with a strip torn off his own shirt, and tied it too loose. You tie it again.",
                 "You stand and wait for it to start again.",
                 "Water, a long way off. Your own breath. The lamp.",
                 "That is all. That is what it ought to sound like down here."
@@ -1507,7 +1514,7 @@
             },
             {
               "do": "say",
-              "text": "And then you hear him. He has been humming the whole time."
+              "text": "And then, close by, you hear a man humming. He has been humming the whole time."
             }
           ]
         },
@@ -1524,7 +1531,7 @@
           "then": [
             {
               "do": "say",
-              "text": "There are drag-marks in the dust, one over another. They go in. None of them goes out."
+              "text": "There is one drag-mark in the dust, two years old. It goes in. Nobody has been this way since."
             }
           ]
         },
@@ -1545,7 +1552,7 @@
               "seconds": 2,
               "lines": [],
               "flag": "u_done",
-              "broken": "You step back, and it goes on."
+              "broken": "You step down. The place over the stair is still empty."
             }
           ]
         },
@@ -2265,10 +2272,44 @@
           ]
         },
         {
+          "id": "d7_see_h",
+          "when": {
+            "type": "use",
+            "thing": "d7"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "q7heard",
+                "is": true
+              },
+              {
+                "flag": "see7",
+                "is": false
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "You would have walked past him. He is humming now, as loud as any of them."
+            },
+            {
+              "do": "setFlag",
+              "flag": "see7"
+            }
+          ]
+        },
+        {
           "id": "d7_see",
           "when": {
             "type": "use",
             "thing": "d7"
+          },
+          "if": {
+            "flag": "q7heard",
+            "is": false
           },
           "once": true,
           "then": [
@@ -2424,7 +2465,7 @@
               "do": "act",
               "seconds": 4,
               "lines": [
-                "You pass the linen under the jaw and tie it at the crown.",
+                "You untie it, and tie it again.",
                 "You lay the stone on the tongue."
               ],
               "flag": "q9",
@@ -2468,7 +2509,7 @@
           "then": [
             {
               "do": "say",
-              "text": "Now that the rest are quiet you can hear her. It is so low that it has been under all the others since you came down the stair."
+              "text": "Now that the rest are quiet you can hear her. There is linen round her jaw already. Somebody has tried, with a strip torn off his own shirt, and tied it too loose."
             },
             {
               "do": "setFlag",
@@ -2642,7 +2683,7 @@
           "then": [
             {
               "do": "say",
-              "text": "I heard her, she says. A while ago. Only the once. I thought I should be frightened."
+              "text": "I heard her, she says. I thought I should be frightened."
             },
             {
               "do": "setFlag",
@@ -2684,7 +2725,7 @@
               "options": [
                 {
                   "text": "Keep it. It is yours.",
-                  "say": "Then she goes in the wool-chest with the lid down, where I keep him.",
+                  "say": "Then she goes in the wool-chest with the lid down, in with his chalk.",
                   "flag": "d_keep"
                 },
                 {
@@ -2694,8 +2735,44 @@
                 },
                 {
                   "text": "I will take it out past the Hedge.",
-                  "say": "Out. Where there is a bit of wind. Yes. And when you are far enough, let go of the tongue.",
+                  "say": "Out. Where there is a bit of wind. Yes. You need not ring it. I have heard it.",
                   "flag": "d_out"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w_wait_q",
+          "when": {
+            "type": "talk",
+            "npc": "dinah"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "d_met",
+                "is": true
+              },
+              {
+                "flag": "d_dead",
+                "is": true
+              },
+              {
+                "flag": "d_bell",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "Is it quiet down there now? Then look for it. Four bundles, and only one of them dry.",
+              "options": [
+                {
+                  "text": "Where is it?",
+                  "say": "He made four bundles. He said they would find one and stop looking, and if they found two they would be sure. He chalked them for me. He always talked to me in chalk. The house had to be so quiet."
                 }
               ]
             }
@@ -2714,6 +2791,10 @@
                 "is": true
               },
               {
+                "flag": "d_dead",
+                "is": false
+              },
+              {
                 "flag": "d_bell",
                 "is": false
               }
@@ -2727,7 +2808,7 @@
               "options": [
                 {
                   "text": "Why can you not leave it?",
-                  "say": "Because a grey man went down this morning with a hammer. He knocks on the brick and puts his ear to it. He has been past me twice. I told him I had lost the cat."
+                  "say": "Because a grey man went down this morning with a bronze hammer. He knocks on the brick and puts his ear to it. He has been past me twice. I told him I had lost the cat."
                 },
                 {
                   "text": "Where is it?",
@@ -2759,11 +2840,11 @@
             },
             {
               "do": "ask",
-              "text": "You have sound knees. Good. My Enoch hung the little bells in the reed-rows. When the Synod's men came for every bell in the Reach he gave them all but one, and he put the one down here, in wool. He died in the spring. I cannot do the drains, and I cannot leave it.",
+              "text": "You have sound knees. Good. My Enoch hung the little bells in the reed-rows, for the Cantors. When the Synod's men came for every bell in the Reach he gave them all but one, and he put the one down here, in wool. He died in the spring. I cannot do the drains, and I cannot leave it.",
               "options": [
                 {
                   "text": "Why can you not leave it?",
-                  "say": "Because a grey man went down this morning with a hammer. He knocks on the brick and puts his ear to it. He has been past me twice. I told him I had lost the cat."
+                  "say": "Because a grey man went down this morning with a bronze hammer. He knocks on the brick and puts his ear to it. He has been past me twice. I told him I had lost the cat."
                 },
                 {
                   "text": "Where is it?",
@@ -2809,7 +2890,8 @@
               "lines": [
                 "You lift it down. Inside all that wool something shifts its weight, and does not speak."
               ],
-              "flag": "d_bell"
+              "flag": "d_bell",
+              "broken": "You step back. It hangs as it did."
             }
           ]
         },
@@ -2823,7 +2905,7 @@
           "then": [
             {
               "do": "say",
-              "text": "The wool here is dry. He has hung it on a cooper's peg, out of the wet, and wrapped it the way you would wrap a child. Chalk, small: THERE SHE IS."
+              "text": "The wool here is dry. He has hung it on a cooper's peg, out of the wet, and wrapped it the way you would wrap a child. Chalk, small: THERE SHE IS. It would lift down."
             },
             {
               "do": "setFlag",
@@ -2896,7 +2978,7 @@
             },
             {
               "do": "journal",
-              "text": "The reed-bell is out of the drains. It is the only one in Oakhaven."
+              "text": "I have Enoch's bell. It is not to be rung inside the Hedge."
             },
             {
               "do": "setFlag",
@@ -2920,7 +3002,8 @@
               "do": "act",
               "seconds": 3,
               "lines": [],
-              "flag": "d_hung"
+              "flag": "d_hung",
+              "broken": "You have it still."
             }
           ]
         },
@@ -2942,6 +3025,10 @@
             {
               "do": "say",
               "text": "You hang it on his peg, and wrap it as he had it. The chalk is still good."
+            },
+            {
+              "do": "journal",
+              "text": "The reed-bell is back on Enoch's peg. Dinah does not want to know which."
             },
             {
               "do": "setFlag",

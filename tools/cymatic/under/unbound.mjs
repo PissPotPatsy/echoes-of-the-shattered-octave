@@ -9,6 +9,7 @@ const talk = { type: 'talk', npc: 'orrin' }, use = (thing) => ({ type: 'use', th
 const many = (n, of) => ({ atLeast: { n, of } });
 
 const ACT = ['You pass the linen under the jaw and tie it at the crown.', 'You lay the stone on the tongue.'];
+const ACT9 = ['You untie it, and tie it again.', 'You lay the stone on the tongue.'];
 const BROKEN = 'You step back, and it goes on.';
 const NOBASKET = 'You have nothing to do it with. The sexton\'s basket is by the stair.';
 const BASKET = 'Strips of linen, torn straight, and ten flat stones out of the river. He has counted them.';
@@ -40,8 +41,8 @@ const NINE = [
     see: 'The straw has been changed, and not long ago. There is a stool, a candle-end, the heel of a loaf. Somebody still comes.',
     done: 'Kezia Lovage. You put the stool straight. Whoever comes will think they have gone deaf. Then they will sit down.' },
   { x: 1.28, y: 20.2, hz: 55, label: 'The best shelf, out of the draught',
-    see: 'Now that the rest are quiet you can hear her. It is so low that it has been under all the others since you came down the stair.',
-    done: 'There is linen round her jaw already. Somebody has tried, with a strip torn off his own shirt, and tied it too loose. You tie it again.' },
+    see: 'Now that the rest are quiet you can hear her. There is linen round her jaw already. Somebody has tried, with a strip torn off his own shirt, and tied it too loose.',
+    done: 'An old woman under a blanket with its corners folded square. The linen is tied now.' },
 ];
 const MASKED = 'An old woman under a blanket with its corners folded square. There is a note in the stone. You can feel it in your feet. You cannot hear it for the others.';
 const Q = NINE.map((_, i) => `q${i + 1}`), EIGHT = Q.slice(0, 8);
@@ -58,14 +59,16 @@ NINE.forEach((d, i) => {
   // the first time you look; after that you do it, if you have the basket
   const ready = [on(seen), on('u_basket'), off(q)];
   if (n === 7) shelfRules.push(rule('d7_n', use(id), all(...ready, off('q7heard')), [say('You cannot tell whether he hums. Drive the grey things off him first.')], false));
-  shelfRules.push(rule(`${id}_act`, use(id), all(...ready, ...(n === 7 ? [on('q7heard')] : [])), [{ do: 'act', seconds: 4, lines: ACT, flag: q, broken: BROKEN }], false));
+  shelfRules.push(rule(`${id}_act`, use(id), all(...ready, ...(n === 7 ? [on('q7heard')] : [])), [{ do: 'act', seconds: 4, lines: last ? ACT9 : ACT, flag: q, broken: BROKEN }], false));
   shelfRules.push(rule(`${id}_none`, use(id), all(on(seen), off('u_basket')), [say(NOBASKET)], false));
-  shelfRules.push(rule(`${id}_see`, use(id), null, [say(d.see), set(seen)]));
+  // (Kit Tibbet, seen first when the grey things are gone already)
+  if (n === 7) shelfRules.push(rule('d7_see_h', use(id), all(on('q7heard'), off(seen)), [say('You would have walked past him. He is humming now, as loud as any of them.'), set(seen)]));
+  shelfRules.push(rule(`${id}_see`, use(id), n === 7 ? off('q7heard') : null, [say(d.see), set(seen)]));
   if (!last) shelfRules.push(rule(`${id}_done`, state, on(q), [say(d.done)]));
 });
 
 const ASKS = [
-  { text: 'Who took them up?', say: 'Their own. A son. A granddaughter. Each came alone, in the dark, and carried theirs down here, and pulled the door to, and thought nobody else ever had. I have nine graves with nobody in them. Nobody has said a word to me, and I have not said a word to them.' },
+  { text: 'Who took them up?', say: 'Their own. A son. A granddaughter. Each came alone, in the dark, and carried theirs down here, and heard the others, and pulled the door to, and said nothing. I have nine graves with nobody in them. Nobody has said a word to me, and I have not said a word to them.' },
   { text: 'What do you want done?', say: 'What I do for the new ones. Linen under the jaw and a flat stone on the tongue. They will not stir. They never have. They are only somebody\'s grandmother with her mouth open. The basket is there. Go by ear.' },
   { text: 'Why have you not done it?', say: 'I have been down as far as this lamp eleven times.' },
 ];
@@ -154,7 +157,7 @@ export default {
       // Orrin. The latest first: a flag set by one rule is seen by the next.
       rule('o_after', talk, on('u_done'), [say('Go on up. I shall sit a while. I have two years of it to sit.')], false),
       rule('o_stone', talk, all(on('u_paid'), off('u_done')), [say(LAST)], false),
-      rule('o_pay', talk, on('u_roll'), [say('They left a coin each on the shelves, for the digger. It is always done. You did the digging.'), { do: 'gold', amount: 9 }, say(LAST), set('u_paid')]),
+      rule('o_pay', talk, on('u_roll'), [say('Each of them left a coin on the stair, for the digger. It is always done. You did the digging.'), { do: 'gold', amount: 9 }, say(LAST), set('u_paid')]),
       rule('o_roll', talk, all(on('u_met'), on('u_nine')), [
         say('He has his hat off. He asks you which was the last, and you tell him: by the far wall, under the good blanket.'),
         say('My mother. I took her up myself. I was the sexton, and I was the first of any of them, and I told nobody. Then I found I had company.'),
@@ -162,23 +165,23 @@ export default {
         { do: 'card', title: 'The nine', lines: [
           'Martha Cobbold. Lydia Harbottle. Will Mabbot. Isaac Fairlamb. Ned Garth. Phoebe Ormerod. Kit Tibbet. Kezia Lovage.',
           'He stops there, and folds the paper. Then he says it without the paper. Averil Pale.'] },
-        log('The nine under the churchyard are quiet. The last was the sexton\'s mother.'), set('u_roll')]),
+        log('The nine under the churchyard are quiet. The last was the sexton\'s mother. He has something more to ask me.'), set('u_roll')]),
       rule('o_many', talk, all(on('u_met'), on('u_five'), off('u_nine')), [say('Something has come in at the west end, where there are no lamps. It is not one of mine. It has a burying to sing and nobody to sing it over. If it starts on you, sing across it.')], false),
       rule('o_few', talk, all(on('u_met'), on('u_one'), off('u_five')), [{ do: 'ask', text: 'That is fewer. I can hear the difference. I did not think I should be able to.', options: ASKS }], false),
       rule('o_wait', talk, all(on('u_met'), off('u_one')), [{ do: 'ask', text: GREET, options: ASKS }], false),
       rule('o_meet', talk, off('u_met'), [say(GREET),
-        { do: 'ask', text: 'You can hear it. Good. Then it is not only me. That is people, humming. They went into the churchyard in the first year, before I knew to bind a jaw. They grew, and they hummed. And one night after another somebody came with a spade and took one up.', options: ASKS },
+        { do: 'ask', text: 'You can hear it. Good. Then it is not only me. That is people, humming. They went into the churchyard in the first year, before I knew to bind a jaw. The turf lay flat over them then. It was only the sound. And one night after another somebody came with a spade and took one up.', options: ASKS },
         log('Orrin Pale has a vault under the churchyard with nine of Oakhaven\'s dead in it, and they hum. I am to quiet them, a stone on each tongue.'), set('u_met')]),
-      rule('basket', use('basket'), on('u_met'), [say(BASKET), set('u_basket')]),
+      rule('basket', use('basket'), on('u_met'), [say(BASKET), say('Look at a shelf, and then do it. Stand still until it is done.'), set('u_basket')]),
       // how many are quiet
       rule('one', state, many(1, Q), [set('u_one')]),
       rule('five', state, many(5, Q), [set('u_five'), log('Five are quiet. Something else has begun to sing, in the west passage.')]),
-      rule('eight', state, many(8, EIGHT), [set('u_eight')]),
-      rule('nine', state, many(9, Q), [set('u_nine'), { do: 'card', title: 'The vault', lines: [NINE[8].done, 'You stand and wait for it to start again.', 'Water, a long way off. Your own breath. The lamp.', 'That is all. That is what it ought to sound like down here.'] }]),
-      rule('heard', { type: 'slain', foe: 'swarm' }, null, [set('q7heard'), say('And then you hear him. He has been humming the whole time.')]),
-      rule('scrape', { type: 'enter', map: 'unbound', x: 4.5, y: 17.5, r: 1.2 }, null, [say('There are drag-marks in the dust, one over another. They go in. None of them goes out.')]),
+      rule('eight', state, many(8, EIGHT), [say('Eight are quiet, and there is still a note. It is so low that it has been under all the others since you came down the stair. It comes from the west.'), set('u_eight')]),
+      rule('nine', state, many(9, Q), [set('u_nine'), { do: 'card', title: 'The vault', lines: ['You stand and wait for it to start again.', 'Water, a long way off. Your own breath. The lamp.', 'That is all. That is what it ought to sound like down here.'] }]),
+      rule('heard', { type: 'slain', foe: 'swarm' }, null, [set('q7heard'), say('And then, close by, you hear a man humming. He has been humming the whole time.')]),
+      rule('scrape', { type: 'enter', map: 'unbound', x: 4.5, y: 17.5, r: 1.2 }, null, [say('There is one drag-mark in the dust, two years old. It goes in. Nobody has been this way since.')]),
       // the last stone
-      rule('lintel', use('lintel'), on('u_paid'), [{ do: 'act', seconds: 2, lines: [], flag: 'u_done', broken: BROKEN }], false),
+      rule('lintel', use('lintel'), on('u_paid'), [{ do: 'act', seconds: 2, lines: [], flag: 'u_done', broken: 'You step down. The place over the stair is still empty.' }], false),
       rule('set', state, on('u_done'), [{ do: 'card', title: 'Stone on the stone', lines: ['You set the small stone on the flat one, and it stays.', 'Stone on the tongue, stone on the stone. The next one down the stair will know that these are quiet, and will not dig.'] }]),
     ] },
     { id: 'nine_a', title: 'The nine', rules: shelfRules.slice(0, 20) },

@@ -93,6 +93,7 @@ for (const q of PACK.quests) for (const r of q.rules) for (const f of r.then) { 
         order.forEach((n, i) => {
           const d = B.thing(n === 9 && !B.on('u_eight') ? 'd9a' : 'd' + n); if (!d) { o.log.push('no d' + n); return; }
           B.spare = n === 7; const w = B.go(d); if (!w) o.log.push('cannot walk to d' + n + ' from ' + [Engine.cam.x.toFixed(2), Engine.cam.y.toFixed(2), G.state, Math.round(B.t), JSON.stringify(B.way(d.x, d.y, 0.9)), G.ents.filter((e) => e.kind === 'enemy' && !e.dead && !e.hidden).map((e) => [e.type, e.state, e.x.toFixed(1), e.y.toFixed(1)].join(' ')).join('; ')].join(' '));
+          if (n === 7 && k === 2) B.clear('swarm');
           B.use(d); B.step(6);
           if (n === 7 && !B.on('q7heard')) { o.met7 = true; const was = HEARD.length; B.use(d); o.refused = HEARD.slice(was).join('|'); B.step(150); o.refused7 = B.on('q7'); o.silent = B.voices().filter((v) => v.id === 'd7').length; B.clear('swarm'); B.step(30); o.heard7 = B.on('q7heard'); B.face(d); o.voice7 = B.voices().filter((v) => v.id === 'd7').length; }
           B.clear();
@@ -106,7 +107,7 @@ for (const q of PACK.quests) for (const r of q.rules) for (const f of r.then) { 
         });
         o.time = Math.round(B.t); o.nine = B.on('u_nine');
         o.roll = B.talk(); B.bye(); o.rolled = B.on('u_roll'); const g = B.gold(); o.pay = B.talk(); B.bye(); o.paid = B.gold() - g; o.again = B.talk(); B.bye(); o.paidAgain = B.gold() - g;
-        const l = B.thing('lintel'); B.go(l); B.use(l); B.step(75); { let q = 0; while (G.state === 'event' && q++ < 4) B.panel(); B.step(4); } o.done = B.on('u_done'); o.set = !!B.thing('lintel_set'); const l2 = B.thing('lintel_set'); if (l2) { B.go(l2); B.use(l2); }
+        const l = B.thing('lintel'); B.go(l); if (k === 0) { B.use(l); B.step(8); const c = Engine.cam; c.dir += Math.PI; B.step(20, { w: true }); o.stepped = B.on('u_done'); B.go(l); } B.use(l); B.step(75); { let q = 0; while (G.state === 'event' && q++ < 4) B.panel(); B.step(4); } o.done = B.on('u_done'); o.set = !!B.thing('lintel_set'); const l2 = B.thing('lintel_set'); if (l2) { B.go(l2); B.use(l2); }
         o.last = B.talk(); B.bye(); { const b = B.thing('basket'); B.go(b); B.use(b); }
         if (k === 0) for (const e of G.ents.slice()) if (e.m227 && e.m227.look && !e.hidden && !e.dead) { B.go(e); if (e.use === 'mod227') { B.use(e); B.step(3); } }
         HEARD.push(wallLabel({ tex: 't_cobble' })); o.end = Math.round(B.t);
@@ -117,7 +118,7 @@ for (const q of PACK.quests) for (const r of q.rules) for (const f of r.then) { 
       const T = `the vault in the order ${order.join(' ')}: `;
       assert.ok(!r.why, T + r.why); same(r.log, [], T + 'every one of the nine can be walked to and quieted');
       ok(/You can hear it\. Good\./.test(r.first.join(' ')) && r.options.length === 3 && r.after.length === 0, T + 'he speaks first, and each of the three questions can be asked');
-      if (k === 0) { same([r.early, r.lintelEarly], [false, false], T + 'the basket is his until he has spoken, and the lintel waits'); same(r.broke, [false, true], T + 'step back and it goes on'); }
+      if (k === 0) { same([r.early, r.lintelEarly], [false, false], T + 'the basket is his until he has spoken, and the lintel waits'); same(r.broke, [false, true], T + 'step back and it goes on'); same(r.stepped, false, T + 'step down, and the place over the stair is still empty'); }
       if (k === 1) ok(/nothing to do it with/.test(r.bare), T + 'nothing can be done without the basket');
       ok(r.basket, T + 'the basket is taken');
       if (k === 0) assert.ok(r.met7); if (r.met7) ok(/cannot tell whether he hums/.test(r.refused) && !r.refused7 && r.silent === 0 && r.heard7 && r.voice7 === 1, T + 'Kit Tibbet is not heard and is refused until the grey things are off him ' + JSON.stringify([r.refused, r.refused7, r.silent, r.heard7]));
@@ -143,25 +144,24 @@ for (const q of PACK.quests) for (const r of q.rules) for (const f of r.then) { 
           o.round = { far, hits, near: stops.filter(([x, y]) => Math.hypot(x - 20.5, y - 20.5) < 5) }; B.enter('drains', true);
         }
         const quiet = () => { const p = P(); if (p && !p.dead) { p.state = 'idle'; } };   // (a careful player is not seen; the suite of the Proctor is his own)
-        o.first = B.talk(); o.options = B.options(); for (const t of o.options) B.pick(t); B.bye(); o.wait = B.talk(); B.bye();
+        o.first = B.talk(); o.options = B.options(); for (const t of o.options) B.pick(t); B.bye(); o.wait = B.talk(); B.bye(); if (k === 3) { for (const e of G.ents) if (e.m227 && e.m227.id === 'proctor') killEnemy(e); B.step(3); o.quiet = B.talk(); B.bye(); }
         const near = () => { quiet(); return false; };
         const W = { each: near };
         for (const id of ['f1', 'staves', 'f2', 'hooks', 'f3', 'reeds', 'crock', 'kettle']) { const e = B.thing(id); if (!e) { o.log.push('no ' + id); continue; } if (!B.go(e, W)) o.log.push('cannot walk to ' + id); const g = B.gold(); B.use(e); B.step(4); if (id === 'crock') { B.step(4); const e2 = B.thing('crock_out'); if (e2) B.use(e2); o.forty = B.gold() - g; } }
         B.walk(22.3, 11.5, 0.3, W); B.step(3);
-        const f4 = B.thing('f4'); if (!B.go(f4, W)) o.log.push('cannot walk to the bell'); B.use(f4); B.step(5); B.act(f4); o.bell = [B.on('d_bell'), B.inv('bell')]; o.at = Math.round(B.t);
+        const f4 = B.thing('f4'); if (!B.go(f4, W)) o.log.push('cannot walk to the bell'); B.use(f4); B.step(5); const breakOff = (e) => { B.use(e); B.step(12); Engine.cam.dir += Math.PI; B.step(20, { w: true }); B.go(e, W); }; if (k === 0) { breakOff(f4); o.let = B.on('d_bell'); } B.act(f4); o.bell = [B.on('d_bell'), B.inv('bell')]; o.at = Math.round(B.t);
         const peg = B.thing('peg'); if (peg) { B.use(peg); B.step(3); }
         // back past him: stand for his knock; and in half the plays, do not
         const p = P(); p.x = 19.5; p.y = 12.6; p.homeX = p.x; p.homeY = p.y; let guard = 0; B.walk(15.2, 8.5, 0.3, W);
-        o.before = B.on('d_rang'); const seen = []; while (!B.on('d_still') && guard++ < 20 * 160) { quiet(); B.step(1); const h = AIR227.knocked(); if (h) seen.push([h.n, h.x.toFixed(1), h.y.toFixed(1)].join(' ')); } o.seen = seen; o.still = B.on('d_still'); o.noRing = B.on('d_rang');
+        o.before = B.on('d_rang'); const seen = []; while (k !== 3 && !B.on('d_still') && guard++ < 20 * 160) { quiet(); B.step(1); const h = AIR227.knocked(); if (h) seen.push([h.n, h.x.toFixed(1), h.y.toFixed(1)].join(' ')); } o.seen = seen; o.still = B.on('d_still'); o.noRing = B.on('d_rang');
         if (rung) { Engine.cam.dir = Math.PI; B.step(40, { w: true, shift: true }); } o.rang = B.on('d_rang'); o.noise = +G.noise.toFixed(1);
-        if (k === 3) { for (const e of G.ents) if (e.m227 && e.m227.id === 'proctor') killEnemy(e); B.step(3); }
         // home, standing still whenever he strikes
         const careful = () => { near(); const v = P(); const c = Engine.cam, ahead = !v.dead && v.y < 25 && v.y > c.y - 1 && Math.hypot(v.x - c.x, v.y - c.y) < 5; if (!v.dead && (ahead || (!rung && AIR227.holds(v)))) { B.step(1); return true; } return false; };
         // he turns at the top of the north drain; you go down after him
         { const v = P(); let g = 0; if (!v.dead) B.walk(4.5, 11.4, 0.4, { each: careful }); while (!v.dead && v.y < 15 && g++ < 20 * 200) { near(); B.step(1); } }
         const e = B.npc(); if (!B.go(e, { each: careful, max: 400 })) o.log.push('cannot walk home from ' + [Engine.cam.x.toFixed(1), Engine.cam.y.toFixed(1), P().x.toFixed(1), P().y.toFixed(1), P().state, G.state, Math.round(B.t)].join(' ')); o.home = B.on('d_rang');
         o.give = B.talk(); o.ask = B.options(); o.picked = B.pick(answer); o.reply = B.said().slice(-1)[0]; B.bye(); B.step(5); o.inv = [B.inv('bell'), B.inv('reedbell')]; o.done = B.on('d_done');
-        if (/safest/.test(answer)) { o.asks = B.talk(); B.bye(); const g = B.thing('peg'); B.go(g, W); B.use(g); B.step(110); o.inv = [B.inv('bell'), B.inv('reedbell')]; o.done = B.on('d_done'); const back = B.thing('f4_back'); if (back) { B.use(back); B.step(3); } o.back = !!back; }
+        if (/safest/.test(answer)) { o.asks = B.talk(); B.bye(); const g = B.thing('peg'); B.go(g, W); breakOff(g); o.let = B.on('d_hung'); B.use(g); B.step(110); o.inv = [B.inv('bell'), B.inv('reedbell')]; o.done = B.on('d_done'); const back = B.thing('f4_back'); if (back) { B.use(back); B.step(3); } o.back = !!back; }
         o.last = B.talk(); B.bye(); o.end = Math.round(B.t); MODS.leave(); B.enter('drains', false); o.kept = [B.on('d_done'), !B.thing('f4')]; return o;
       }, [answer, rung, k, !!process.env.UNDER227_NOROUND]);
       const T = `the drains, ${rung ? 'rung' : 'never rung'}, "${answer}": `;
@@ -169,10 +169,10 @@ for (const q of PACK.quests) for (const r of q.rules) for (const f of r.then) { 
       if (r.round) { ok(r.round.far[0] < 9.6 && r.round.far[1] > 35.8 && r.round.hits >= 8, T + `he goes the whole of his round, past the stair, and knocks (${r.round.hits} times in 160 seconds)`); round = r.round.near; }
       ok(/You have sound knees/.test(r.first.join(' ')) && r.options.length === 3 && /He is down there/.test(r.wait.join(' ')), T + 'she says what is hidden, and who is after it');
       same(r.forty, 40, T + 'forty sovereigns, forty exactly'); same(r.bell, [true, 1], T + 'the bell is lifted down');
-      same([r.before, r.still, r.noRing], [false, true, false], T + 'stand still and it keeps its counsel ' + JSON.stringify(r.seen)); same([r.rang, r.home], [rung, rung], T + (rung ? 'run and it speaks' : 'and it has not spoken by the stair'));
+      if (k !== 3) same([r.before, r.still, r.noRing], [false, true, false], T + 'stand still and it keeps its counsel ' + JSON.stringify(r.seen)); same([r.rang, r.home], [rung, rung], T + (rung ? 'run and it speaks' : 'and it has not spoken by the stair'));
       ok((rung ? /I heard her, she says/ : /That is him coming up the row/).test(r.give.join(' ')) && !(rung ? /coming up the row/ : /I heard her/).test(r.give.join(' ')) && r.ask.length === 3 && r.picked, T + 'she swings it with its tongue held, and asks');
       same(r.inv, /past the Hedge/.test(answer) ? [0, 1] : [0, 0], T + 'the bell goes where you said'); ok(r.done && /Mind the third step/.test(r.last.join(' ')), T + 'and she minds you of the step'); if (/safest/.test(answer)) ok(r.back && /never wrong about a wall/.test(r.asks.join(' ')), T + 'it hangs on his peg again');
-      if (k === 3) ok(/You met him, then/.test(r.give.join(' ')), T + 'she does not ask about the Proctor'); same(r.kept, [true, true], T + 'it is so when you come back');
+      if (k === 3) ok(/You met him, then/.test(r.quiet.join(' ')) && /Is it quiet down there now/.test(r.quiet.join(' ')) && !/He is down there/.test(r.quiet.join(' ')), T + 'she does not ask about the Proctor, and does not say he is down there'); if (r.let !== undefined) same(r.let, false, T + 'step back and it hangs, or you have it, as before'); same(r.kept, [true, true], T + 'it is so when you come back');
       console.log(`     ${r.at} seconds of play to the bell, ${r.end} to the end`);
     }
 
