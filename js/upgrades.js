@@ -798,6 +798,7 @@ function startArenaWave() {
   for (const [t, x, y] of spec) {
     const e = hydrate({ kind: 'enemy', type: t, x, y });
     e.state = 'chase'; e.alertT = 20;
+    if (t === 'wearer' && typeof WEARER226 !== 'undefined' && WEARER226) WEARER226.another(e);   // (Phase 226) not the story's: "A Wearer", and nobody knows whom it ate
     if (wave >= 3) { e.elite = true; e.hp = Math.round(e.hp * 1.25); e.hpMax = e.hp; }
     e.onDeath = () => {
       setTimeout(() => {

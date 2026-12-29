@@ -69,12 +69,20 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const gg = ents.filter((e) => e._p94 === 'gg');
     put(12.5, 70.5); msgs.length = 0; update(0.016); castSong('root'); A.sung();
     out.grown = gg.length === 7 && gg.every((e) => e.kind === 'deco' && e.sprite === 'p94_glassgrown_turn') && said(/turns its head toward you/) && ents.some((e) => e.kind === 'item' && e.item === 'a_p94_cap');
+    // (looked at now: later the mites wander, as they always have)
+    out.standing = m.entities.filter((e) => e.kind === 'npc' || e.kind === 'enemy').every((e) => m.smooth[(e.y | 0) * W + (e.x | 0)] === 1);
     // the Winch-Deep: the Nineteen keep to the capstan; they haul, and you weigh four times what you weigh
     const kp = ents.find((e) => e._p94 === 'keeper');
     kp.x = A.P.capstan[0] + 8; kp.y = A.P.capstan[1]; put(A.P.capstan[0], A.P.capstan[1] + 7.6); msgs.length = 0; A.tick(0.01);
     out.leash = Math.hypot(kp.x - A.P.capstan[0], kp.y - A.P.capstan[1]) <= A.consts.LEASH + 0.01;
-    A.setHaul(A.consts.CREAK - 0.01); A.tick(0.01); const creak = said(/capstan creaks/); A.setHaul(0.005); A.tick(0.01);
-    out.haul = creak && said(/They haul/) && A.heavy() > A.consts.HEAVY - 0.1;
+    // (Phase 226: the weight is on the chain, js/nineteen226.js.) The creak, 1.8 s, the heave: on a line you weigh it, and off every line you do not
+    const N = NINETEEN226, hpWas = p.hp, C = A.P.capstan, haul = (on) => {
+      N.reset(); kp.x = C[0]; kp.y = C[1] - 3; kp.state = 'chase'; kp.alertT = 9; kp.stun = 0; p.hp = p.hpMax = 900; msgs.length = 0; put(C[0], C[1] + 7.2);
+      const until = (k, t) => { for (let i = 0; i < 900 && !(kp.m226 && kp.m226.k === k && kp.m226.t >= t); i++) update(1 / 60); };
+      until('lean', 0.4); const q = N.lines()[0], a = q[0], b = q[1], u = 0.6, L = Math.hypot(b[0] - a[0], b[1] - a[1]), s = on ? 0 : 1.2; put(a[0] + (b[0] - a[0]) * u - (b[1] - a[1]) / L * s, a[1] + (b[1] - a[1]) * u + (b[0] - a[0]) / L * s);
+      until('heave', N.B.snap + 0.02); return { creak: said(/capstan creaks/), haul: said(/They haul\. For a few seconds/), heavy: A.heavy(), lost: 900 - p.hp };
+    };
+    const rnd = Math.random; Math.random = () => 0.99; const off = haul(false), on = haul(true); Math.random = rnd; out.offLine = off.creak && !off.haul && off.heavy <= 0 && off.lost === 0; out.haul = on.creak && on.haul && on.heavy > A.consts.HEAVY - 0.2 && on.lost > 0; out.hauls = [off, on]; p.hpMax = 100; p.hp = Math.min(hpWas, 100);
     // heavy: a step is three tenths of a step
     kp.x = A.P.capstan[0]; kp.y = A.P.capstan[1] - 3; kp.state = 'idle';
     put(A.P.capstan[0] + 7, A.P.capstan[1] + 2); A.tick(0.001); const hx = Engine.cam.x; Engine.cam.x += 1; A.tick(0.001);
@@ -96,7 +104,6 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     out.gear = ['a_p94_cap', 'a_p94_gloves', 'a_p94_harness'].every((id) => ARMOR[id] && ITEMS[id] && GEARLOOK21.ARMOR[id] && ICONS.PIX[id]) && WEAPONS.p94_lever && GEARLOOK21.WEAPONS.p94_lever && ICONS.PIX.w_p94_lever && ITEMS.v_p94_link.valuable
       && GEAR87.SET_OF && GEAR87.SET_OF.a_p94_harness === 'chainyards' && GEAR87.SETS.length >= 16;
     // everyone stands on the floor; the art is made in code
-    out.standing = m.entities.filter((e) => e.kind === 'npc' || e.kind === 'enemy').every((e) => m.smooth[(e.y | 0) * W + (e.x | 0)] === 1);
     out.art = ['p94_winch', 'p94_bardo', 'p94_glassgrown', 'p94_glassgrown_turn', 'p94_nineteen', 'p94_capstan', 'p94_chainend', 'p94_chainlamp'].every((k) => Engine.sprites[k]);
     msg = _m;
     return out;
@@ -111,7 +118,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   check(r.fell && r.piece, 'off the chain\'s side is the well: you wake by the last lamp and your Piece waits on the chain');
   check(r.bardo, 'Winchmaster Bardo (Vol II) is in his winch-room with the tally of nineteen, five things to say and a harness to sell');
   check(r.grown, 'the Glass-Grown: seven, not foes; sung to, they turn their heads; the winchman\'s cap lies before them');
-  check(r.leash && r.haul && r.heavy, 'the Nineteen keep to the capstan\'s reach; the capstan creaks, they haul, and for six seconds a step is three tenths of a step');
+  check(r.leash && r.haul && r.offLine && r.heavy, 'the Nineteen keep to the capstan\'s reach; the capstan creaks, they haul, and whoever is on the chain (and nobody else) goes three tenths of a step for six seconds ' + JSON.stringify(r.hauls));
   check(r.drops && r.dropsOnce, 'put down, they leave the brake-gloves and the notched link, once, and the keeper\'s week begins');
   check(r.cageShut && r.cageFree && r.cageDown, 'the counterweight cage: slack from the top, freed from below, then it rides both ways');
   check(r.link, 'shown the link, Bardo cuts one bar across the nineteen (he does not take it)');

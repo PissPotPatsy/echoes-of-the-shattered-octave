@@ -33,7 +33,7 @@
 //  THE KEEPER: the Nineteen (Phase 89's "Bardo's Nineteen" [PROPOSED]): Vol II's Static Remnant, "human-shaped voltage",
 //  cohered from the nineteen men Bardo lost. They haul on a chain that is already made fast. They are tied to the capstan and
 //  cannot leave its reach; on a beat they haul, and Vol II's tether jerk follows: "Everything on the walkway weighs four
-//  times normal for six seconds." Put down, they leave the brake-gloves and a link with nineteen notches, once.
+//  times normal for six seconds." (Phase 226: whoever stands on a chain as they haul, js/nineteen226.js, which calls weigh().) Put down, they leave the brake-gloves and a link with nineteen notches, once.
 //
 //  THE SOULS RULES: three shade-lamps (group 'i'); the keeper's week; a Piece here rings at 528.
 //  Flags (small ints): p94_cage (the counterweight cage freed), p94_kdrop (the keeper's gear given), p94_seen (bits),
@@ -294,7 +294,7 @@ const ANCHORAGE94 = (function () {
   }
 
   // ================================================================ the defs: the keeper, the gear, Bardo
-  const KEEPER_DEF = { name: TX.keeperName, sprite: 'p94_nineteen', own: 'nineteen', hp: 190, dmg: [7, 13], speed: 1.15, reach: 1.5, scale: 1.35, xp: 280, desc: TX.keeperDesc };
+  const KEEPER_DEF = { name: TX.keeperName, sprite: 'p94_nineteen', own: 'nineteen', hp: 220, dmg: [8, 16], speed: 1.15, reach: 1.5, scale: 1.35, xp: 280, desc: TX.keeperDesc };
   const ARMOR_DEFS = {
     a_p94_cap: { name: TX.cap, slot: 'head', ar: 2, noise: 0, value: 34, desc: TX.capDesc },
     a_p94_gloves: { name: TX.gloves, slot: 'hands', ar: 2, noise: 0.05, value: 52, desc: TX.glovesDesc },
@@ -447,9 +447,11 @@ const ANCHORAGE94 = (function () {
   const here = () => typeof G !== 'undefined' && G.map && G.mapId === MAP && G.map.id === MAP;
   const kindAt = (x, y) => { const d = G.map._p94; const k = at(x | 0, y | 0); return d && k >= 0 ? d.kind[k] : 0; };
   const inRect = (r, x, y) => x >= r[0] && x < r[2] + 1 && y >= r[1] && y < r[3] + 1;
-  const HAUL = 11, CREAK = 1.8, HEAVY = 6, LEASH = 5.6, HEAVY_MOVE = 0.3, THROW = 5;
-  let lastSafe = null, prev = null, haulT = HAUL, heavyT = 0, creaked = false, turned = false, ggLevel = 0;
+  const HEAVY = 6, LEASH = 5.6, HEAVY_MOVE = 0.3, THROW = 5;
+  let lastSafe = null, prev = null, heavyT = 0, turned = false, ggLevel = 0;
   const heavyFor = () => (typeof GEAR87 === 'object' && GEAR87.special && GEAR87.special('weight') ? HEAVY / 2 : HEAVY);
+
+  const dim = (e) => { try { return NINETEEN226.dim(e); } catch (err) { return 1; } };   // (Phase 226) the lamps go down while they reach
 
   // the card: the row, and where the change has got to
   let cardEl = null, cardN = -2;
@@ -508,20 +510,15 @@ const ANCHORAGE94 = (function () {
     if (inRect(P.gg, c.x, c.y)) once(4, TX.ggRoom, '', 9000);
     if (inRect(P.landing, c.x, c.y)) once(5, TX.landing, '', 6000);
     if (inRect(P.hall, c.x, c.y)) once(6, TX.weights, '', 8000);
-    // the Winch-Deep: the Nineteen keep to the capstan's reach, and haul on a beat
+    // the Winch-Deep: the Nineteen keep to the capstan's reach (what they do there, and when they haul: js/nineteen226.js)
     const kp = G.ents.find((e) => e && e._p94 === 'keeper');
     const inDeep = Math.hypot(c.x - P.deep[0], c.y - P.deep[1]) <= P.deep[2] + 0.5;
     if (inDeep) once(7, TX.deep, '', 8000);
     const kl = G.ents.find((e) => e && e._p94 === 'klight'); if (kl && kp) { kl.hidden = !!(kp.dead || kp.hidden); kl.glow = kl.hidden ? 0 : 0.3; }
     if (kp && !kp.dead && !kp.hidden) {
-      kp.glow = 0.3; kp.lightCol = [32, 58, 98];                                             // (Phase 223) seen in the dark by its own light, however far it is from the capstan's
+      kp.glow = 0.3 * dim(kp); if (kl) kl.glow = kp.glow; kp.lightCol = [32, 58, 98];                                             // (Phase 223) seen in the dark by its own light, however far it is from the capstan's
       const d = Math.hypot(kp.x - P.capstan[0], kp.y - P.capstan[1]);
       if (d > LEASH) { kp.x = P.capstan[0] + (kp.x - P.capstan[0]) * LEASH / d; kp.y = P.capstan[1] + (kp.y - P.capstan[1]) * LEASH / d; }
-      if (inDeep) {
-        haulT -= dt;
-        if (!creaked && haulT <= CREAK) { creaked = true; say(TX.creak, 'warn', 2500); try { Audio_.sfx.door(); } catch (e) { /* */ } }
-        if (haulT <= 0) { haulT = HAUL; creaked = false; heavyT = heavyFor(); say(TX.haul, 'bad', 3500); try { Audio_.sfx.golem(); } catch (e) { /* */ } }
-      } else { haulT = HAUL; creaked = false; }
     }
     // put down: what they were hauling with, once
     if (kp && kp.dead && !fint('p94_kdrop', 1)) {
@@ -570,7 +567,7 @@ const ANCHORAGE94 = (function () {
     defs(); (typeof LATEART !== 'undefined' ? LATEART.later('anchorage94', art) : art());
     if (typeof buildAllMaps === 'function') { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); try { join(maps); } catch (e) { warnOnce('build', e); } return maps; }; }
     if (typeof useDeco === 'function') { const _ud = useDeco; useDeco = function (e) { try { if (useOwn(e)) return undefined; } catch (err) { warnOnce('use', err); } return _ud.apply(this, arguments); }; }
-    if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function () { const r = _l.apply(this, arguments); try { lastSafe = null; prev = null; heavyT = 0; haulT = HAUL; creaked = false; turned = false; sync(); } catch (e) { warnOnce('load', e); } return r; }; }
+    if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function () { const r = _l.apply(this, arguments); try { lastSafe = null; prev = null; heavyT = 0; turned = false; sync(); } catch (e) { warnOnce('load', e); } return r; }; }
     if (typeof update === 'function') { const _u = update; update = function (dt) { const r = _u.apply(this, arguments); try { tick(Number(dt) || 0); } catch (e) { warnOnce('tick', e); } return r; }; }
     if (typeof drawHUD === 'function') { const _d = drawHUD; drawHUD = function () { const r = _d.apply(this, arguments); try { drawCard(); } catch (e) { warnOnce('hud', e); } return r; }; }
     if (typeof castSong === 'function') { const _cs = castSong; castSong = function () { const r = _cs.apply(this, arguments); try { sung(); } catch (e) { warnOnce('song', e); } return r; }; }
@@ -578,7 +575,7 @@ const ANCHORAGE94 = (function () {
   wire();
 
   return { TX, SAY, TEXTS, MAP, W, H, P, WEIGHTS, BONES, GG, ROWS, NOTES, STROKE, KEEPER_DEF, ARMOR_DEFS, LEVER_DEF, hv, lvlAt, plan, build, join, tick, useOwn, sync, sung, drawCard,
-    strokeAt, bellAt, lamps: () => LAMPS, clock: () => clock, setClock: (v) => { clock = v; lastStroke = -1; }, heavy: () => heavyT, setHaul: (v) => { haulT = v; }, consts: { HAUL, CREAK, HEAVY, LEASH, HEAVY_MOVE, THROW } };
+    strokeAt, bellAt, lamps: () => LAMPS, clock: () => clock, setClock: (v) => { clock = v; lastStroke = -1; }, heavy: () => heavyT, weigh: () => { heavyT = heavyFor(); }, consts: { HEAVY, LEASH, HEAVY_MOVE, THROW } };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = ANCHORAGE94;
 if (typeof window !== 'undefined') window.ANCHORAGE94 = ANCHORAGE94;
