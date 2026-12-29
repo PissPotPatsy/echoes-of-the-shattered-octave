@@ -117,7 +117,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.8,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "item",
@@ -135,7 +135,7 @@
           "look": "Candle-ends, pressed together into one lump as big as a calf. It has been lit at one corner, lately.",
           "solid": false,
           "scale": 1.2,
-          "glow": 0.8
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -225,7 +225,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -260,7 +260,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.8,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -271,7 +271,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.55,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -282,7 +282,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.55,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -293,7 +293,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -304,7 +304,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -324,7 +324,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.7,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "npc",
@@ -389,7 +389,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.7,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -560,7 +560,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.5,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -571,7 +571,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -582,7 +582,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.5,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -637,7 +637,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.45,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -771,7 +771,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -820,7 +820,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -878,7 +878,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -889,7 +889,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -947,7 +947,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.9,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -978,7 +978,7 @@
           "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.9,
-          "glow": 0.7
+          "glow": 0.3
         },
         {
           "kind": "prop",

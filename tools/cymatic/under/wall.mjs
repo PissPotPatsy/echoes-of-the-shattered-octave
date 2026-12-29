@@ -115,7 +115,7 @@ const ASKS = [
   { text: 'What needs doing?', say: 'Number-four head. My crew. Six of them. Their hooks are down at the far end and there is nothing on them, because whatever I hang up has gone back to work by morning. Read the tally. Hang up what is theirs. Then knock them off. Nobody ever knocked them off.' },
   { text: 'Will you not come?', say: 'You cannot talk down there. I tried.' },
 ];
-const wax = (x, y, s) => ({ kind: 'prop', sprite: 'p227_wax', x, y, scale: s, glow: 0.7, solid: false, label: 'Candle-ends', look: 'Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.' });
+const wax = (x, y, s) => ({ kind: 'prop', sprite: 'p227_wax', x, y, scale: s, glow: 0.3, solid: false, label: 'Candle-ends', look: 'Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.' });
 const lamp = (x, y) => ({ kind: 'prop', sprite: 'lamp', x, y }), dress = (sprite, x, y, scale, label, look) => ({ kind: 'prop', sprite, x, y, ...(scale ? { scale } : {}), ...(label ? { label, look } : {}), solid: false });
 
 export default {
@@ -140,7 +140,7 @@ export default {
       { kind: 'prop', id: 'railx', sprite: 'p227_rail', x: 38.2, y: 31.6, label: 'The pipe-rail', solid: false, look: 'A pipe-rail, worn bright in one place, at the height of a hand. It is only iron now.', if: yes('off') },
       lamp(33.5, 28.4), lamp(38.4, 32.6), wax(34.2, 26.4, 0.5), wax(36.3, 26.4, 0.6), wax(38.4, 26.6, 0.5), wax(38.6, 28.3, 0.45), dress('p227_bench', 34, 31.9, 0.8, 'The crew\'s bench', 'The crew\'s bench. Somebody has gone on mending the handles, one after another, and leaning them against the wall.'), dress('p_barrel', 33.5, 30.6, 0.65), dress('p9p_boots', 34.9, 32.5, 0.42, 'A pair of boots', 'A pair of boots, laced, and set side by side with the toes to the wall. The soles are warm.'),
       // the north-west gallery, and its west end
-      { kind: 'prop', id: 'wax', sprite: 'p227_wax', x: 9.6, y: 1.6, scale: 1.2, glow: 0.8, label: 'A lump of candle-ends', solid: false, look: 'Candle-ends, pressed together into one lump as big as a calf. It has been lit at one corner, lately.' },
+      { kind: 'prop', id: 'wax', sprite: 'p227_wax', x: 9.6, y: 1.6, scale: 1.2, glow: 0.3, label: 'A lump of candle-ends', solid: false, look: 'Candle-ends, pressed together into one lump as big as a calf. It has been lit at one corner, lately.' },
       lamp(10.5, 1.4), wax(4.5, 10.5, 0.8), lamp(1.45, 7.45), dress('p9p_boots', 3.4, 10.4, 0.36, 'A pair of boots', 'Small boots, resoled twice. Under one lace is a folded paper with a number on it: 611.'),
       // the north-east gallery: the mothers
       { kind: 'prop', id: 'mothers', sprite: 'p227_breadbasket', x: 37.6, y: 2, label: 'A basket of gloves', solid: false, look: 'A basket of gloves, all of them left hands. A note: IF IT IS HIS, HANG IT UP. NO NEED TO SAY.' },

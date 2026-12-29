@@ -66,12 +66,6 @@
       "entities": [
         {
           "kind": "prop",
-          "sprite": "lamp",
-          "x": 31.4,
-          "y": 1.5
-        },
-        {
-          "kind": "prop",
           "sprite": "p227_place",
           "x": 34.3,
           "y": 1.5,
@@ -276,13 +270,13 @@
         },
         {
           "kind": "prop",
-          "sprite": "p_bones_small",
+          "sprite": "p227_camel",
           "x": 23.5,
-          "y": 17.5,
+          "y": 17.6,
           "label": "A camel",
           "look": "What is left of a camel. Its halter has been taken off, and hung on the wall.",
           "solid": false,
-          "scale": 0.6
+          "scale": 1
         },
         {
           "kind": "item",
@@ -489,14 +483,13 @@
         },
         {
           "kind": "prop",
-          "sprite": "p_bones_small",
+          "sprite": "p227_bones",
           "x": 2.5,
           "y": 37.5,
           "id": "bones",
           "label": "Bones",
           "look": "Bones, in the last of the sand. No coat, no ring, nothing to say whose.",
-          "solid": false,
-          "scale": 0.6
+          "solid": false
         }
       ],
       "danger": 0.5,
