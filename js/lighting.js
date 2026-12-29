@@ -311,6 +311,6 @@ const LANTERN226 = (() => {
   const _lm = loadMap; loadMap = function () { const had = back(true), r = _lm.apply(this, arguments); if (had && G.state === 'play') say(TX.back, 'info', 2400); return r; };
   const _rg = restoreGame; restoreGame = function () { back(true); return _rg.apply(this, arguments); };
   const _ud = useDeco; useDeco = function (e) { if (use(e)) return undefined; return _ud.apply(this, arguments); };
-  return { S, B, TX, press, toggle, setDown, takeUp, back, use, near, thing, gone, shine, spot, wet };
+  return { S, B, TX, press, toggle, setDown, takeUp, back, use, near, thing, gone, shine, spot, wet, tick };
 })();
 if (typeof window !== 'undefined') window.LANTERN226 = LANTERN226;

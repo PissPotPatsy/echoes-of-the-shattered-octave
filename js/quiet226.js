@@ -200,8 +200,8 @@ const QUIET226 = (() => {
   let sentT = 0, sent = '', seen = null;
   function tick(dt) {
     S.clock += dt; here(); const L = []; for (const e of G.ents) if (alive(e)) L.push(e); const died = S.near.some((e) => e.dead); S.near = L; for (const e of L) size(e, dt);
-    if (isGuest()) {                                               // tell the host where my lantern is, when that changes and now and then
-      const d = LANTERN226.S.down, v = d ? [2, Math.round(d.x * 100) / 100, Math.round(d.y * 100) / 100] : [UPG.lantern ? 1 : 0], k = v.join(); if (k !== sent || ((sentT -= dt) <= 0 && v[0])) { sent = k; sentT = 2; SY().sendAction({ a: 'p.q226', v }); }
+    if (isGuest()) {                                               // tell the host where my lantern is, when that changes and now and then (the game's own update does not run here, so its flame is seen to too)
+      LANTERN226.tick(); const d = LANTERN226.S.down, v = d ? [2, Math.round(d.x * 100) / 100, Math.round(d.y * 100) / 100] : [UPG.lantern ? 1 : 0], k = v.join(); if (k !== sent || ((sentT -= dt) <= 0 && v[0])) { sent = k; sentT = 2; SY().sendAction({ a: 'p.q226', v }); }
       const h = far && far.l; if (seen && (!h || hyp(seen.x - h[0], seen.y - h[1]) > 0.01 || G.ents.indexOf(seen) < 0)) { LANTERN226.gone(seen); seen = null; } if (h && !seen) seen = LANTERN226.thing(h[0], h[1], false); if (seen) LANTERN226.shine(seen, h[2]);
     } else { sent = ''; if (seen) { LANTERN226.gone(seen); seen = null; } far = null; if (!PS()) { if (G2.st) guests(0); } else if (G2.e && G.ents.indexOf(G2.e) < 0) { G2.e = null; G2.st = 0; } G2.hostW = G.player.weapons[G.player.weapon]; flames(dt); }
     const h = silent(cam().x, cam().y); if (h) every('air' + G.mapId, 90, () => msg(TX.air, 'warn', 5200)); hush(h, died);
