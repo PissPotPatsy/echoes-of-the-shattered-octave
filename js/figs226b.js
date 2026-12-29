@@ -149,7 +149,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
           if (r <= 0) continue;
           const px = X0 * K + X, py = Y0 * K + Y; if (px >= W0 || py >= H) continue;
           const l = clamp(0.42 + 0.5 * Math.sqrt(clamp(r / Math.max(1, c), 0, 1)) - x * 0.035 * flip + (hash(px >> 1, py >> 2, n) - 0.5) * 0.16 - (sleeve ? 0.12 + 0.12 * (sin(y * 1.1 + x * 0.6 + n) > 0.55) : 0) - (y > 16 && y < 18 ? 0.25 : 0), 0.1, 1), i = py * W + px + pg.off;
-          m.owner[i] = p; m.al[i] = 1; m.data[i] = rgba(26 + 148 * l, 54 + 158 * l, 90 + 146 * l, 255); m.thick[i] = Math.max(0.9, Math.sqrt(Math.max(0.05, r * Math.max(1, 2 * c - r))) * K * 0.8);
+          m.owner[i] = p; m.al[i] = 1; m.data[i] = rgba(24 + 124 * l, 50 + 138 * l, 84 + 132 * l, 255); m.thick[i] = Math.max(0.9, Math.sqrt(Math.max(0.05, r * Math.max(1, 2 * c - r))) * K * 0.8);
         }
         m.parts.push({ name, bone: name, segs: [], o: { back: 'mirror', ghost: true }, off: pg.off, cap: 6 * K }); pages[name] = [(X0 + cw / 2 - F.rig.cx) * K, 0, (F.sheet.h || 160) * K - (Y0 + 2) * K];
       }
@@ -214,11 +214,14 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
     const FACE = { idle: [4], ready: [4], walk: [3], tramp: [7], lean: [9], reach: [3] };   // the pictures in which it stops
     fig.after = (s, m, i) => {
       const n = F.MOVES[m] ? F.MOVES[m].n : 1, u = i / Math.max(1, n - 1), red = reduced();
-      if (m === 'death') { const v = clamp((u - 0.36) / 0.6, 0, 1); return v > 0 ? thin(s, v, i) : red || u > 0.12 ? lit(s, 1.12) : smear(s, i, 3); }
-      const k = m === 'heave' ? (u > 0.2 && u < 0.75 ? 1.22 : 1) : m === 'slack' ? 1 - 0.28 * S1(u, 0, 0.3) * (1 - S1(u, 0.8, 1)) : m === 'reach' ? 1 + 0.14 * S1(u, 0.3, 0.7) * (1 - S1(u, 0.82, 1)) : 1;
-      const L = lit(s, k, m === 'heave' ? 204 : 0); if (red) return L; if ((FACE[m] || []).includes(i)) return lit(s, k * 1.12);
+      if (m === 'death') { const v = clamp((u - 0.36) / 0.6, 0, 1); return v > 0 ? thin(s, v, i) : red || u > 0.12 ? lit(s, 1.06) : smear(s, i, 3); }
+      const k = m === 'heave' ? (u > 0.2 && u < 0.75 ? 1.12 : 1) : m === 'slack' ? 1 - 0.28 * S1(u, 0, 0.3) * (1 - S1(u, 0.8, 1)) : m === 'reach' ? 1 + 0.05 * S1(u, 0.3, 0.7) * (1 - S1(u, 0.82, 1)) : 1;
+      const L = lit(s, k, m === 'heave' ? 204 : 0); if (red) return L; if ((FACE[m] || []).includes(i)) return lit(s, k * 1.05);
       return smear(L, i, m === 'heave' ? 8 : m === 'lean' ? 3 + 3 * u : m === 'slack' ? 2.2 : m === 'reach' ? 5 : /^flinch|stagger/.test(m) ? 7 : 4);
     };
+    // they are seen by a light of their own (js/anchorage94.js gives the living one 0.3 of it), and it goes out with them
+    fig.onDeath = (g, e) => { g.glow = g.n226 = Math.max(0.3, (e && e.glow) || 0); g.lightCol = [32, 58, 98]; };
+    if (typeof animDying === 'function') { const _ad = animDying; animDying = function (e) { const r = _ad.apply(this, arguments); if (e && e.n226 && e.m203T0 != null) e.glow = e.n226 * (1 - 0.8 * S1(ANIM.T - e.m203T0, 0.9, 2.2)); return r; }; }
     drop.push(fig);
   }
 
