@@ -159,7 +159,7 @@ const WEARER226 = (() => {
       const m = mind(e); face(e, o.a); if (o.t < B.tell) return;
       if (!o.end) {
         const x0 = e.x, y0 = e.y; for (let left = Math.min(o.L, B.past * 2 / B.go * dt); left > 1e-6;) { const s = Math.min(0.12, left), x = e.x + Math.cos(o.a) * s, y = e.y + Math.sin(o.a) * s; left -= s; o.L -= s; if (!floor(e, x, y)) { o.L = 0; break; } e.x = x; e.y = y; }
-        const x1 = e.x, y1 = e.y, through = () => { const w = guestTurn() ? 'guest' : 'host', c = cam(); if (o.got[w] || G.dead || !level(e) || off(c.x, c.y, x0, y0, x1, y1) > B.wide) return; o.got[w] = true; takes(e); };
+        const x1 = e.x, y1 = e.y, through = () => { const w = guestTurn() ? 'guest' : 'host', c = cam(); if (o.got[w] || G.dead || !level(e) || off(c.x, c.y, x0, y0, x1, y1) > B.wide) return; o.got[w] = true; smudges(e); };
         through(); also(e, through); if (e.stun > 0) return; if (o.L <= 1e-6 || o.t >= B.tell + B.go * 2.5) { o.end = true; o.t = B.tell + B.go; }
       }
       if (o.t < o.dur) return; if (!o.got.host && !o.got.guest) { st.misses++; once('miss', () => both(TX.miss, 'good')); }
@@ -170,7 +170,7 @@ const WEARER226 = (() => {
   };
   const off = (px, py, x0, y0, x1, y1) => { const dx = x1 - x0, dy = y1 - y0, L = dx * dx + dy * dy, u = L > 1e-9 ? clamp(((px - x0) * dx + (py - y0) * dy) / L, 0, 1) : 0; return hyp(px - x0 - dx * u, py - y0 - dy * u); };
   // it goes through someone: no steel is in the way of it, and it is as easily slipped as any blow
-  function takes(e) {
+  function smudges(e) {
     const r = blow(e, 99, e.def.dmg[0], e.def.dmg[1], { heavy: true, mute: true }); if (r !== 'hit') return; st.hits++; const p = G.player; p.voice = Math.max(0, p.voice - B.voice); if (!guestTurn()) try { fx('hurt', 500); } catch (err) { /* no overlay */ }
     if (!G.dead) say(TX.took, 'bad', 2600);
   }
@@ -201,12 +201,12 @@ const WEARER226 = (() => {
   const unheard = (e, x, y) => { const o = e.m226; return !!o && /^(listen|go|whistle|take)$/.test(o.k) && isBehind(e, x, y); };
   // yours, and your partner's: js/game.js ownTakes asks what it takes of the blow, before the blow is told
   let within = false, blowing = null;
-  function takes(e, dmg) { const w = blowing; return w ? Math.max(1, Math.round(dmg * worth(e, w.key) * (unheard(e, w.x, w.y) ? B.behind : 1))) : dmg; }
+  function takes(e, dmg) { const w = blowing; return w ? Math.max(1, Math.round(dmg * worth(e, w.key) * (w.behind.has(e) ? B.behind : 1))) : dmg; }
   // fn deals a blow. A companion's, and a Song's, tell no number: while fn deals one its health stands at what it would be if all of it landed,
   // so every rule of a kill is the game's own (told: ownTakes has it, and the health is let be)
   function dealt(key, name, x, y, fn, told) {
     if (within || isGuest() || !G.ents) return fn(); const L = G.ents.filter((e) => alive(e) && !e.passive && e.state !== 'passive'); if (!L.length) return fn();
-    const Q = L.map((e) => { const b = unheard(e, x, y), f = told ? 1 : worth(e, key) * (b ? B.behind : 1), q = { e, b, f, hp: e.hp }; e.hp /= f; return q; }); within = true; if (told) blowing = { key, x, y };
+    const Q = L.map((e) => { const b = unheard(e, x, y), f = told ? 1 : worth(e, key) * (b ? B.behind : 1), q = { e, b, f, hp: e.hp }; e.hp /= f; return q; }); within = true; if (told) blowing = { key, behind: new Set(Q.filter((q) => q.b).map((q) => q.e)) };   // (behind it as the swing began: the swing itself it hears)
     try { return fn(); } finally {
       within = false; blowing = null; for (const { e, b, f, hp } of Q) {
         const hit = e.hp < hp / f - 1e-9; if (!e.dead) e.hp = hit ? e.hp * f : hp; if (!hit || e.dead) continue;
