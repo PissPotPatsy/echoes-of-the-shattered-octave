@@ -232,7 +232,8 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const pairs = new Map(tsv.map((r) => [r[0], r[1]]));
     const texts = await page.evaluate(() => NARROW28.TEXTS);
     const party = ['Lyra whistles the falling fifth through two fingers, straight at the one you are looking at. It stops dead; the rest falter.', 'Lyra breathes the tending note close to your ear: no voice in it, only breath. Something knits, a little.'];
-    const noFr = texts.concat(party).filter((t) => !pairs.get(t));
+    const WAITING = ['A Quiet turns toward your lantern. They go to a lit lantern'];   // changed in Phase 226; no French for now (the owner, 16 Dec 2026)
+    const noFr = texts.concat(party).filter((t) => !pairs.get(t) && !WAITING.some((w) => t.startsWith(w)));
     check(!noFr.length && tsv.every((r) => r.length === 2), 'every new string has a French pair (' + noFr.length + ' missing' + (noFr.length ? ': ' + noFr[0].slice(0, 60) : '') + ')');
 
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
