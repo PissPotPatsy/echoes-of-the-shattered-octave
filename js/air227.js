@@ -224,7 +224,7 @@ const AIR227 = (() => {
 
   // ---------------------------------------------------------------- once a step
   function tick(dt) {
-    if (!S.on || !(dt > 0)) return;
+    if (!S.on || !(dt > 0)) return; try { if (typeof PROPS227B !== 'undefined') PROPS227B.seats(); } catch (e) { /* the pictures stay */ }
     if (S.run) sand(dt);
     if (S.list.length) { for (const q of S.list) if (q.live === undefined) q.live = alive(q); listen(); time(dt); } else S.clock += dt;
     try { drive(); } catch (e) { warnOnce('drive', e); }

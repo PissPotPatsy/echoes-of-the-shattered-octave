@@ -60,11 +60,11 @@ const drawn = rows.split('\n').map((r, y) => [...r].map((c, x) => (c === '#' && 
 // the crew: the tool, whose it was, where it is left, what is cut over the hook, and what is said when it is hung
 const CREW = [
   { name: 'Long square key', at: [8.6, 2.5], label: 'A long square key', desc: 'It opens steam, not doors.', who: 'Ottmar Reuter', hook: [33.62, 26.32],
-    look: 'An iron key as long as your forearm, square at the end, standing up on the floor by itself. The grip is worn to one hand. It is warm.',
+    look: 'An iron key as long as your forearm, square at the end, lying on the floor by itself. The grip is worn to one hand. It is warm.',
     cut: 'OTTMAR REUTER. A bare hook. Under the name, in another hand: He never took her past the mark till they told him to.',
     up: 'The key goes up, and stays. Somewhere behind you a pair of boots stops.', after: 'OTTMAR REUTER. The key is on its hook. He never took her past the mark till they told him to.',
     niche: ['p227_niche1', 6.6, 1.32, 'HILDE KRANZ. A thimble. She was only there to bring his dinner.'] },
-  { name: 'Brass rule', at: [2.5, 8.5], label: 'A brass rule', desc: 'For reading a glass. Past the red, you shout.', who: 'Trude Lenz', hook: [34.7, 26.32],
+  { name: 'Brass rule', at: [1.36, 9.5], label: 'A brass rule', desc: 'For reading a glass. Past the red, you shout.', who: 'Trude Lenz', hook: [34.7, 26.32],
     look: 'A brass rule no longer than a finger, with one notch filed near the top and painted red. It is on a ledge at the height of an eye. It is warm.',
     cut: 'TRUDE LENZ. A bare hook. Under it: Her eyes were going. She could tell you the pressure from the sound.',
     up: 'The rule goes up. It turns once, and settles with the red to the wall.', after: 'TRUDE LENZ. The rule is on its hook. Her eyes were going. She could tell you the pressure from the sound.',
