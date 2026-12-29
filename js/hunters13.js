@@ -443,7 +443,7 @@ const HUNTERS13 = (() => {
   }
   // is this a body crows may come to? (the rules in the table at the top)
   function eligibleBody(b) {
-    if (!b || !b.corpse || b.dead || b.hidden || b.stashedIn || b.kind !== 'deco') return false;
+    if (!b || !b.corpse || bodiless(b) || b.dead || b.hidden || b.stashedIn || b.kind !== 'deco') return false;
     if (typeof G !== 'undefined' && G.dragBody === b) return false;
     const si = srcInfo.get(b); if (si && si.sensitive) return false;
     if (typeof waterLvl === 'function' && waterLvl(b.x, b.y) > 0) return false;

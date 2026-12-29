@@ -86,14 +86,17 @@ const TELEGRAPHS = (() => {
     e._tgSeen = true;
     // every mid-play spawn site sends its arrivals straight into the chase; idle/passive ones are map furniture
     if (e.kind !== 'enemy' || e.dead || e.hidden || e.state !== 'chase') return;
-    const style = styleFor(e);
+    const from = e._outOf && !e._outOf.dead ? e._outOf : null, style = from ? 'out' : styleFor(e);   // (Phase 226) the Weaver's young is shaken out of its shroud (js/grove.js summonOne), and runs down from there
     const spot = safeSpot(e);
     if (!spot) return;   // nowhere safe: spawn normally, no telegraph
     e.x = spot.x; e.y = spot.y; e.homeX = spot.x; e.homeY = spot.y;
-    e._tg = { style, t: 0, solid: e.solid };
+    e._tg = { style, t: 0, solid: e.solid }; delete e._outOf;
+    if (from) { Object.assign(e._tg, { t: CFG.markT, x0: from.x, y0: from.y, x1: spot.x, y1: spot.y }); e.x = from.x; e.y = from.y; }
     e.solid = false;
   }
+  function comeOut(e) { const g = e._tg, k = ease((g.t - CFG.markT) / CFG.riseT); e.x = g.x0 + (g.x1 - g.x0) * k; e.y = g.y0 + (g.y1 - g.y0) * k; }
   function endEntrance(e) {
+    if (e._tg && e._tg.style === 'out') { e.x = e._tg.x1; e.y = e._tg.y1; }
     if (e._tg) { if (!e.dead) e.solid = e._tg.solid !== false; e._tg = null; }
   }
   const entranceLen = () => CFG.markT + CFG.riseT;
@@ -111,7 +114,7 @@ const TELEGRAPHS = (() => {
       if (e._tg) {
         if (e.dead || e.hidden) endEntrance(e);
         else {
-          e._tg.t += dt;
+          e._tg.t += dt; if (e._tg.style === 'out') comeOut(e);
           if (e._tg.t >= entranceLen()) endEntrance(e);
           return;   // non-solid, harmless, inactive for the whole entrance
         }
@@ -173,6 +176,8 @@ const TELEGRAPHS = (() => {
     if (g.style === 'ground') {
       // stand-in: the engine cannot clip a sprite at the floor, so the body grows up from its base
       e.animSY = Math.max(0.04, k) * (e.animSY || 1); e.animLift = 0; e.animAlpha = 0.45 + 0.55 * k;
+    } else if (g.style === 'out') {
+      e.animLift = (e.animLift || 0) + (1 - k) * 0.8; e.animSX = (e.animSX || 1) * (0.35 + 0.65 * k); e.animSY = (e.animSY || 1) * (0.35 + 0.65 * k); e.animAlpha = Math.min(1, 0.3 + k * 3);
     } else if (g.style === 'ceiling') {
       e.animLift = (e.animLift || 0) + (1 - k) * 1.7; e.animAlpha = Math.min(1, 0.3 + k * 1.5);
     } else {
@@ -285,7 +290,7 @@ const TELEGRAPHS = (() => {
         const g = e._tg;
         if (g.style === 'ground') groundRing(F, e, Math.min(1, g.t / entranceLen()), t0.ground);
         else if (g.style === 'ceiling') thread(F, e);
-        else mistSwirl(F, e);
+        else if (g.style !== 'out') mistSwirl(F, e);
       }
     }
   }

@@ -798,6 +798,7 @@ function startArenaWave() {
   for (const [t, x, y] of spec) {
     const e = hydrate({ kind: 'enemy', type: t, x, y });
     e.state = 'chase'; e.alertT = 20;
+    if (t === 'wearer' && typeof WEARER226 !== 'undefined' && WEARER226) WEARER226.another(e);   // (Phase 226) not the story's: "A Wearer", and nobody knows whom it ate
     if (wave >= 3) { e.elite = true; e.hp = Math.round(e.hp * 1.25); e.hpMax = e.hp; }
     e.onDeath = () => {
       setTimeout(() => {
@@ -937,7 +938,7 @@ if (typeof PARTY_BARKS !== 'undefined') {
   PARTY_BARKS.sable = {
     'map:mausoleum': 'Every Cantor of the Memory Anchor is filed in this stone. Do not let the Wardens strike the ledger.',
     'map:belfry': 'A death-bell. Three strokes is the Reach form. Even the Office did not change that.',
-    quiet: 'A Quiet. It digests names first. Keep steel in your hand.',
+    quiet: 'A Quiet. It takes the warm first. Keep iron in your hand.',
     dirge: 'An unfiled burial office. It is repeating because nobody signed the close.',
     warden: 'Marble and bronze. Strike the joints.',
     horn: 'An Office listening-horn. Model four. Silence it before the cylinder turns.',
@@ -991,7 +992,7 @@ function renderCodexModal(tab) {
     body = `<p class="muted">Encountered ${seenKeys.length} of ${allKeys.length} creature types. All 26 enemy types feature hand-drawn animated frames (at rest, walking, and at their work).</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6cqw;max-height:56cqh;overflow-y:auto">
       ${allKeys.map(k => {
-        const d = ENEMIES[k], rec = UPG.bestiary[k];
+        const d = k === 'wearer' && typeof WEARER226 !== 'undefined' && WEARER226 ? WEARER226.other() : ENEMIES[k], rec = UPG.bestiary[k];   // (Phase 226) the only one of its kind that is fought is the Trial's: the story's has its own entry, wearer_coda
         if (!rec) return `<div class="slot" style="opacity:.45"><b>??? (${k})</b><small class="muted">Not yet encountered in the field.</small></div>`;
         const wk = d.cacophony ? 'Weak to Glass, Bronze & Falling Fifth' : d.quiet || d.hushkin ? 'Weak to Iron & Bolts (immune to Glass Shot)' : d.armored ? 'Weak to Blunt, Maul & 396 Hz Shatter' : d.core ? 'Weak to Cleave, 741 Hz & Read the Name' : 'Standard steel & shot';
         return `<div class="slot" style="display:flex;gap:.8cqw;align-items:center">

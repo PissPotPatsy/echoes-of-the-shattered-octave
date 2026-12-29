@@ -53,7 +53,9 @@ const THUNDER210 = (() => {
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   try {
     if (typeof GFX !== 'undefined') {
-      if (GFX[FLAG] === undefined) GFX[FLAG] = true;
+      // this file loads after a returning player's own preset is applied (js/max20.js), so it starts as that preset wants (off in Original):
+      // started plainly on, it made Original read as Custom, and gave Original this phase's sky (found by test/sharp107)
+      if (GFX[FLAG] === undefined) GFX[FLAG] = typeof PRESETS !== 'undefined' && PRESETS.startValue ? PRESETS.startValue(FLAG) : true;
       if (GFX.FX && !GFX.FX.includes(FLAG)) GFX.FX.push(FLAG);
     }
   } catch (e) { /* a tool's page */ }

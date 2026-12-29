@@ -211,7 +211,8 @@ const GEAR114D = (function () {
       if (e.kind !== 'enemy' || e.dead || e.hidden || !e.def || !e.def.cacophony) continue;
       const dx = e.x - c.x, dy = e.y - c.y, dd = Math.sqrt(dx * dx + dy * dy);
       if (dd > w.reach || Math.abs(normAng(Math.atan2(dy, dx) - c.dir)) > 0.55 || !los(c.x, c.y, e.x, e.y)) continue;
-      const dmg = rndi(w.dmg[0], w.dmg[1]); e.hp -= dmg; e.stun = Math.max(e.stun || 0, 3); e.flash = true; setTimeout(() => { e.flash = false; }, 90); n++;
+      let dmg = rndi(w.dmg[0], w.dmg[1]); if (typeof ownTakes === 'function') dmg = ownTakes(e, dmg); e.hp -= dmg; e.stun = Math.max(e.stun || 0, 3);   // (Phase 226: what a foe with a fight of its own takes of it)
+      e.flash = true; setTimeout(() => { e.flash = false; }, 90); n++;
       if (e.state === 'idle' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
       if (e.hp <= 0) killEnemy(e, false);
     }

@@ -131,7 +131,7 @@ const DROWNED225 = (() => {
     scream(e, o) { if (o.t >= o.dur) { act(e, 'cast'); e.m225q = e.m225u = 0; voice(e); } },
     thrown(e, o) {
       face(e, Math.atan2(o.y - e.y, o.x - e.x));
-      if (!o.hit && o.t >= B.at) { o.hit = true; S.st.thrown++; sfx('swing', { twoHanded: true }); if (!falls(e, o)) every('miss', 4, () => say(TX.miss, 'good', 1800)); also(e, () => falls(e, o)); addNoise(0.8); }
+      if (!o.hit && o.t >= B.at) { o.hit = true; S.st.thrown++; sfx('swing', { twoHanded: true }); if (!falls(e, o)) every('miss', 4, () => say(TX.miss, 'good', 1800)); also(e, () => falls(e, o)); if (typeof partyStruck === 'function') partyStruck(o.x, o.y, B.spot, e.def.dmg[0], e.def.dmg[1]); addNoise(0.8); }
       if (o.t >= o.dur) { act(e, 'cast'); e.m225w = B.rest; }
     },
     cast(e, o, dt) {

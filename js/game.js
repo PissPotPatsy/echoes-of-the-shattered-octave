@@ -33,7 +33,7 @@ function theName(n, cap) { const b = /^(A|An|The) /.test(n) ? n.replace(/^(A|An|
 function show(id) { $(id).classList.remove('hidden'); }
 function hide(id) { $(id).classList.add('hidden'); }
 function msg(text, cls, ttl) {
-  const box = $('#msgs'); const el = document.createElement('div'); el.className = 'm' + (cls ? ' ' + cls : ''); el.textContent = text; box.appendChild(el);
+  const box = $('#msgs'); const el = document.createElement('div'); el.className = 'm' + (cls ? ' ' + cls : ''); el.textContent = typeof PHONE131 !== 'undefined' && PHONE131.words ? PHONE131.words(text) : text; box.appendChild(el);
   while (box.children.length > 5) box.removeChild(box.firstChild);
   setTimeout(() => el.classList.add('fade'), ttl || 5200); setTimeout(() => el.remove(), (ttl || 5200) + 700);
 }
@@ -419,7 +419,7 @@ function tickDistractions(dt) {
 // ---------------------------------------------------------------- bodies (current-visit visuals, never saved as loot or enemies)
 function bodyReachable(body) {
   const c = Engine.cam;
-  return !!(body && body.corpse && !body.dead && (!body.hidden || body.stashedIn) && G.ents.includes(body) &&
+  return !!(body && body.corpse && !bodiless(body) && !body.dead && (!body.hidden || body.stashedIn) && G.ents.includes(body) &&
     dist2(c.x, c.y, body.x, body.y) <= 1.8 ** 2 && los(c.x, c.y, body.x, body.y));
 }
 function bodyTarget() {
@@ -486,7 +486,7 @@ function tickBodies(dt) {
     }
   }
   G.bodyScanT = (G.bodyScanT || 0) - dt; if (G.bodyScanT > 0) return; G.bodyScanT = 0.25;
-  const bodies = G.ents.filter(e => e.corpse && !e.dead && !e.hidden);
+  const bodies = G.ents.filter(e => e.corpse && !bodiless(e) && !e.dead && !e.hidden);
   if (!bodies.length) return;
   const patrols = G.ents.filter(bodyPatrol);
   for (const remains of bodies) {
@@ -681,7 +681,7 @@ function killEnemy(e, byGlass) {
   if (e.type === 'weaver' || e.type === 'pressman') wgBossDown(e);
   if (e.type === 'bosun' || e.type === 'horn' || e.type === 'requiem' || e.type === 'wearer_coda' || e.type === 'broodmother') codaBossDown(e);
   if (e.def.wildsBoss) wildsBossDown(e);
-  if (e.type === 'wearer') G.flags.wearer_dead = true;
+  if (e.type === 'wearer') G.flags.wearer_other = true;   // (Phase 226) some other one: in the Trial of the Narrow (js/wearer226.js). wearer_dead is the story's own (js/coda.js), and one met in Oakhaven sets it itself (its onDeath, below)
   if (e.onDeath) e.onDeath();
   checkLevel();
 }
@@ -743,6 +743,8 @@ function dropLoot(e) {
   const L = LOOT[e.type]; if (!L || Math.random() > L.chance + G.player.attrs.Luck / 1000) return;
   const id = pickWeighted(L.table), it = ITEMS[id];
   let x = e.x, y = e.y; for (let k = 0; k < 8; k++) { const a = Math.random() * 6.28, rr = 0.25 + Math.random() * 0.3; if (!G.map.isBlocked((e.x + Math.cos(a) * rr) | 0, (e.y + Math.sin(a) * rr) | 0)) { x = e.x + Math.cos(a) * rr; y = e.y + Math.sin(a) * rr; break; } }
+  // (Phase 226) a Quiet never wore or carried anything. What lies there was somebody's it had lain over; only the frost shows where
+  if (e.def.quiet && Engine.sprites.q226_left) { G.ents.push(hydrate({ kind: 'item', item: id, sprite: 'q226_left', x, y, scale: 0.3, yOff: 0, solid: false })); msg('Something small lies in the frost where it was. It was somebody\'s, once.', '', 3200); return; }
   G.ents.push(hydrate({ kind: 'item', item: id, sprite: it.sprite || 'gear', x, y, scale: 0.35, yOff: 0, solid: false }));
   msg(`Something falls from ${theName(e.def.name, false)}.`, '', 2200);
 }
@@ -777,6 +779,9 @@ function behindMult(e, w, fx, fy, who) {
   const p = who || G.player;
   return (w.behind === 4 || (p.advantages && p.advantages.backstabber) || (p.perks && p.perks.backstabber)) ? 4 : 3;
 }
+// (Phase 226) what a foe with a fight of its own takes of a blow that has landed (js/wearer226.js: what it has learned; js/nineteen226.js:
+// twice, over the slack chain). Asked here, before the blow is told, so that the number told is the number taken; js/partner19.js asks too
+function ownTakes(e, dmg) { const f = dmg > 0 && e.def && e.def.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.of(e) : null; return f && f.takes ? f.takes(e, dmg) : dmg; }
 function attack(dirLabel) {
   const p = G.player; const w = currentWeapon(); if (G.attack.t > 0 || G.song.t > 0) return;
   if (w.type === 'glass' && G.glassLock > 0) { msg('Your glass arm is locked rigid, ringing flat.', 'bad', 1500); return; }
@@ -820,12 +825,14 @@ function attack(dirLabel) {
   else if (d.armored && w.type !== 'glass') dmg = Math.max(1, dmg - 3);
   const behind = behindMult(e, w); if (behind > 1) dmg *= behind;
   if (d.coda) dmg = codaShield(e, dmg);
+  dmg = ownTakes(e, dmg);
   e.hp -= dmg; e.flash = true; setTimeout(() => e.flash = false, 90);
   if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, c.x, c.y, false)) e.hp = Math.min(e.hp, 0);   // (Phase 222) at its knee
   if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(e, w); Audio_.sfx.bell(); } else Audio_.sfx.hit(e, w);   // (Phase 207) what was struck, and with what
   Audio_.sfx.enemy(d, 'hurt');
   if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
-  if (dmg > 0) msg(w.type === 'bolt' ? `Your bolt takes ${theName(d.name, false)} for ${dmg}.` : w.type === 'shot' ? `Your shot breaks on ${theName(d.name, false)} for ${dmg}.` : `Your ${dirLabel || 'blow'} lands on ${theName(d.name, false)} for ${dmg}.`, '', 1800);
+  const told = d.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.told(e, dmg) : dmg;   // (Phase 226) what it takes of the blow, when that is not all of it
+  if (dmg > 0) msg(w.type === 'bolt' ? `Your bolt takes ${theName(d.name, false)} for ${told}.` : w.type === 'shot' ? `Your shot breaks on ${theName(d.name, false)} for ${told}.` : `Your ${dirLabel || 'blow'} lands on ${theName(d.name, false)} for ${told}.`, '', 1800);
   if (behind > 1 && dmg > 0) msg(behind >= 4 ? 'From behind, unseen: four times the blow.' : 'From behind, unseen: three times the blow.', 'good', 2200);
   if (e.hp <= 0) killEnemy(e, w.type === 'glass');
 }
@@ -846,7 +853,7 @@ function castSong(id) {
   else if (id === 'root') { G.rootWard = 12; Audio_.sfx.song(174, 2.0); msg('You sing the Root note, the one it keeps losing. The hounds will not come to you, for a little while.', 'good'); }
   else if (id === 'fifth') {
     Audio_.sfx.fifth(); let n = 0;
-    for (const e of G.ents) { if (e.kind !== 'enemy' || e.dead || e.hidden || !e.def.cacophony) continue; if (dist2(e.x, e.y, Engine.cam.x, Engine.cam.y) > 100) continue; if (e.def.boss && e.fifthN > 0) { msg('The Wearer whistles the falling fifth back at you, exactly right. It has learned it.', 'bad'); continue; } const st = [4.5, 2.5, 1.2, 0.5][Math.min(3, e.fifthN)]; e.stun = st; e.fifthN++; n++; }
+    for (const e of G.ents) { if (e.kind !== 'enemy' || e.dead || e.hidden || !e.def.cacophony) continue; if (dist2(e.x, e.y, Engine.cam.x, Engine.cam.y) > 100) continue; if (e.def.boss && e.fifthN > 0) { msg('It has heard the falling fifth. It does not stop for it again.', 'bad'); continue; } const st = [4.5, 2.5, 1.2, 0.5][Math.min(3, e.fifthN)]; e.stun = st; e.fifthN++; n++; }
     msg(n ? `You sing the falling fifth at full voice. ${n === 1 ? 'The thing' : n + ' of them'} stop${n === 1 ? 's' : ''} for a breath.` : 'You sing the falling fifth. Nothing here is listening. Something further off may be.', n ? 'good' : 'warn');
     if (G.map.danger > 0 && Math.random() < 0.5) setTimeout(spawnHound, 2500);
   }
@@ -1673,6 +1680,7 @@ function die(src) {
   if (src === 'heartglass') { t.textContent = 'Heartglass.'; x.textContent = 'The glass reaches your heart. You hear the Chorister clearly now, every note of its lullaby, and you understand that it has been singing to you the whole time. You stand very still. You will stand there a long time, humming, alive and aware.'; }
   else if (src === 'unwrite') { t.textContent = 'Too still.'; x.textContent = 'You lost warmth first, then your name, then your outline. Something leaned in through the thin place and took you the way it takes everything: slowly, consciously, without end.'; }
   else if (src === 'greening') { t.textContent = 'The oaks close over.'; x.textContent = 'You hear the ship lift without you. Three hundred and eighty people stand in the mud and wave it away, and you are one of them, and then you are a tree.'; }
+  else if (src === ENEMIES.quiet.name || (typeof HOWE79 !== 'undefined' && src === HOWE79.TX.keeper)) { t.textContent = 'You have been found.'; x.textContent = 'It took the warm first. You heard nothing at all.'; }   // (Phase 226) a Quiet: js/quiet226.js
   else { t.textContent = 'You have been found.'; x.textContent = `${src} has you. The last thing you hear is your own voice, coming from somewhere else, saying your name.`; }
   if (hardcoreOn()) {
     // Permadeath: the run's only save is destroyed before the screen is drawn, and
