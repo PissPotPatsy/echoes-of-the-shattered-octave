@@ -79,21 +79,21 @@ for (const P of PACKS) {
       const r = await page.evaluate(() => {
         const o = { bad: [] }; B.id = 'under_cinderhold'; const from = HEARD.length, e0 = B.enter('wall', true); if (!e0.ok) return { why: e0.why }; const g0 = B.gold();
         HEARD.push(wallLabel({ tex: 'p227_niches' }), wallLabel({ tex: 't_p227_basalt' }));
-        o.boots0 = AIR227.places().filter((p) => p.live).length;
+        B.step(2); o.boots0 = AIR227.places().filter((p) => p.live).length;
         const rail = B.thing('rail'); o.far = B.way(rail.x, rail.y, 0.9).length / 5; B.go(rail); B.use(rail); B.step(40); o.early = B.on('off');
         const s7 = B.thing('seventh'); B.go(s7); B.use(s7); B.bye(); o.earlyGloves = B.on('gloves');
         o.first = B.talk('muty'); o.options = B.options(); for (const t of o.options) B.pick(t); B.bye(); o.second = B.talk('muty'); B.bye();
         { const t = B.thing('tally'); B.go(t); B.use(t); B.bye(); }
         for (const n of [2, 1, 3, 6, 4, 5]) { const t = B.thing('tool' + n); if (!t || !B.go(t)) { o.bad.push('tool' + n); continue; } B.use(t); B.bye(); if (!B.on('have' + n) || B.inv('t' + n) !== 1 || B.thing('tool' + n)) o.bad.push('not taken ' + n); }
         const NAME = MODS.get('under_cinderhold').items.map((i) => 'The ' + i.name.toLowerCase() + '.');
-        const pickAt = (n, k) => { const h = B.thing('hook' + n); if (!B.go(h)) o.bad.push('hook' + n); B.use(h); B.step(1); const b = [...document.querySelectorAll('#event-panel button')], x = b.find((q) => q.textContent === (k ? NAME[k - 1] : 'Nothing yet.')); o.count = Math.max(o.count || 0, b.length); if (!x) o.bad.push('no answer ' + n + ' ' + k + ' of ' + b.map((q) => q.textContent).join('|')); else x.click(); B.bye(); };
+        const pickAt = (n, k) => { const h = B.thing('hook' + n); if (!h) { o.bad.push(`no hook${n} for ${k}: ` + Object.keys(G.flags).filter((f) => /hung|have/.test(f)).join() + ' ' + HEARD.slice(-6).join('|')); return; } if (!B.go(h)) o.bad.push('hook' + n); B.face(h); useDeco(h); const b = [...document.querySelectorAll('#event-panel button')], x = b.find((q) => q.textContent === (k ? NAME[k - 1] : 'Nothing yet.')); o.count = Math.max(o.count || 0, b.length); if (!x) o.bad.push('no answer ' + n + ' ' + k + ' of ' + b.map((q) => q.textContent).join('|')); else x.click(); B.bye(); };
         G.state = 'play'; { const h = B.thing('hook1'); B.go(h); B.face(h); useDeco(h); } o.panel = [...document.querySelectorAll('#event-panel button')].map((b) => b.textContent); B.bye();
         pickAt(1, 0); pickAt(1, 3); o.wrong = [B.on('hung1'), B.inv('t3')];
         for (const n of [1, 2, 3, 4, 5]) { pickAt(n, n); if (!B.on('hung' + n) || B.inv('t' + n)) o.bad.push('not hung ' + n); if (n === 1) { o.boots1 = AIR227.places().filter((p) => p.live).length; o.some = B.talk('muty'); B.bye(); } }
         { const r = B.thing('rail'); B.go(r); B.use(r); B.step(40); o.five = B.on('off'); } pickAt(6, 6);
         { const r = B.thing('rail'); B.go(r); B.use(r); B.step(60); const c = Engine.cam; c.dir += Math.PI; B.step(20, { w: true }); o.broke = B.on('off'); B.go(r); const f0 = AIR227.S.falls; B.use(r); B.step(17 * 30); o.off = B.on('off'); o.falls = AIR227.S.falls - f0; B.bye(); }
         o.boots2 = AIR227.places().filter((p) => p.live).length; o.stopped = B.talk('muty'); B.bye();
-        { const s = B.thing('seventh'); B.go(s); useDeco(s); B.step(0); const x = [...document.querySelectorAll('#event-panel button')]; const l = x.find((q) => q.textContent === 'Leave them.'); if (l) l.click(); B.bye(); o.left = B.on('gloves'); B.go(s); useDeco(s); const y = [...document.querySelectorAll('#event-panel button')].find((q) => q.textContent === 'Yes.'); if (y) y.click(); B.bye(); o.gloves = B.inv('gloves'); }
+        { const s = B.thing('seventh'); B.go(s); useDeco(s); const x = [...document.querySelectorAll('#event-panel button')]; const l = x.find((q) => q.textContent === 'Leave them.'); if (l) l.click(); B.bye(); o.left = B.on('gloves'); B.go(s); useDeco(s); const y = [...document.querySelectorAll('#event-panel button')].find((q) => q.textContent === 'Yes.'); if (y) y.click(); B.bye(); o.gloves = B.inv('gloves'); }
         o.brought = B.talk('muty'); o.give = B.options(); B.pick('Give him the gloves.'); o.end = B.said().slice(); HEARD.push(...o.end); B.bye(); o.paid = B.gold() - g0; o.time = Math.round(B.t); o.read = reading(from);
         o.after = B.talk('muty_quiet'); o.afterOptions = B.options(); B.bye(); o.again = B.talk('muty_quiet').join(' '); B.bye(); everything(); o.paid2 = B.gold() - g0;
         MODS.leave(); B.enter('wall', false); o.kept = [B.on('m_done'), !!B.thing('hook1x'), !B.thing('hook1'), !!B.thing('railx'), !!B.P('muty_quiet'), !B.P('muty')]; o.cant = HEARD.filter((h) => /^CANNOT/.test(h)); return o;
