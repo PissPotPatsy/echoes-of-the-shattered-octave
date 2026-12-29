@@ -135,9 +135,29 @@ async function boot(browser, viewport, opts) {
     check(out1 === 'oakhaven', 'facing the street door from inside and pressing E leaves');
 
     // ---------------------------------------------------------------- sound: missing, late, kept
+    // your own feet, truly walked (the keys held, update() run) and counted where the game's step sound leaves for the speaker
+    // (js/audio.js's recorder), under every wrapper there is: asked is what the walk asked for, heard is what came out
+    const feet = await ev(async () => {
+      const out = {}, H = HOUSE13, raf = window.requestAnimationFrame; let heard = 0;
+      Audio_.init(); try { await Audio_.ctx.resume(); } catch (e) { /* counted all the same */ }
+      const kept = []; window.requestAnimationFrame = (f) => { kept.push(f); return 0; };   // (the page's own loop must not walk beside it: its frames are kept, and given back after)
+      Audio_.setRecorder((k) => { if (k === 'step') heard++; return true; });
+      const step = Audio_.sfx.step; let asked = 0; Audio_.sfx.step = function () { asked++; return step.apply(this, arguments); };
+      for (const [name, x, y] of [['front', 4.5, 11.0], ['parlour', 17.0, 11.0], ['back', 4.5, 4.5]]) {
+        __go('p13h_tarrow', x, y, 0); G.fadeT = 0; G.lastStep = -9; asked = heard = 0;
+        for (let i = 0; i < 60; i++) { G.state = 'play'; G.keys = (i % 24) < 12 ? { w: true } : { s: true }; update(0.05); }
+        G.keys = {}; const now = heard; await new Promise((r) => setTimeout(r, H.B.ECHO_MS + 300)); out[name] = { asked, now, later: heard, room: H.T.room };
+      }
+      Audio_.sfx.step = step; Audio_.setRecorder(SOUND207.play); window.requestAnimationFrame = raf; for (const f of kept) raf.call(window, f); return out;
+    });
+    console.log('feet ' + JSON.stringify(feet));
+    check(feet.front.asked >= 3 && feet.front.room === 0 && feet.front.now === feet.front.asked && feet.front.later === feet.front.asked, 'walking the front room, each of your steps is heard once');
+    check(feet.parlour.asked >= 3 && feet.parlour.room === 2 && feet.parlour.now === feet.parlour.asked && feet.parlour.later === 2 * feet.parlour.asked, 'walking the parlour, each of your steps is heard, and a beat later heard again with nobody taking it');
+    check(feet.back.asked >= 3 && feet.back.room === 3 && feet.back.later === 0, 'walking the back room, not one of your steps is heard');
+
     const snd = await ev(async () => {
       const out = {}; const H = HOUSE13;
-      let calls = 0; const spy = () => { calls++; }; Audio_.sfx.step._orig = spy; Audio_.sfx.step._test = true;
+      let calls = 0; const spy = () => { calls++; }; const real = Audio_.sfx.step._orig; Audio_.sfx.step._orig = spy; Audio_.sfx.step._test = true;
       __go('p13h_tarrow', 3.5, 11.3, -Math.PI / 2);
       Audio_.sfx.step(); out.front = calls; calls = 0;
       __go('p13h_tarrow', 16.5, 11.5, 0); H.T.room = H.roomOf(16.5, 11.5); H.T.clock += 1;
@@ -156,7 +176,7 @@ async function boot(browser, viewport, opts) {
       __go('oakhaven', 7.5, 11.0, 0);
       for (let i = 0; i < 4; i++) await new Promise((r) => requestAnimationFrame(r));
       Audio_.sfx.step(); out.street = calls; out.muffledOut = Audio_.muffled; out.floorOut = H.T.floor; out.muteOut = H.muteNow();
-      Audio_.sfx.step._orig = null; return out;
+      Audio_.sfx.step._orig = real; return out;
     });
     check(snd.front === 1, 'in the front room a footstep passes straight through (1 call)');
     check(snd.parlourNow === 1 && snd.parlourLate === 2, 'in the parlour a footstep is repeated once, a beat late (' + snd.parlourNow + ' then ' + snd.parlourLate + ')');
