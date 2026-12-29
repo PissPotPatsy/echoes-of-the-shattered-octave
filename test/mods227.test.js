@@ -200,6 +200,15 @@ async function newGame(page, name) {
       MODS.leave(); check(!MODS.on({ flag: 'hung' }), 'and outside it says no');
       const ED = MODS.ED, norm = MODS.validate(MODS.get('tiny_two')).mod; MODS.modToDraft(norm); const x = MODS.validateDraft(); check(x.ok && MODS.exportText(x.mod) === MODS.exportText(norm), 'the editor carries version 2 through untouched');
     });
+    // a solid thing does not come to be where you stand; and a quotation mark opens nothing
+    await page.evaluate((pack) => {
+      const p = clone(pack), q = 'x" onmouseover="window.__pwned=1" y="'; p.id = 'tiny_mark'; p.items[0].desc = q; p.items[0].name = 'K' + q; p.npcs.forEach(n => { n.greet = q; n.name = 'N' + q; }); p.maps[0].name = 'M' + q; p.maps[0].entities[3].label = q; p.quests[0].rules[4].then[0].options[1] = { text: q, say: q }; p.quests[0].rules[5].then[1].title = q;
+      p.maps[0].entities.push({ kind: 'prop', sprite: 'crates', id: 'wall', x: 3.5, y: 8.5, if: { flag: 'two' } });
+      const r = MODS.install(p); check(r.ok, r.errors.join(';')); play(); MODS.enter('tiny_mark', 'room'); still(); const bare = () => { check(!document.querySelector('[onmouseover]'), 'an attribute was made of a pack\'s words'); };
+      to(thing('hook')); interact(); bare(); pick(p.quests[0].rules[4].then[0].options[1].text); bare(); play(); G.give('mod:tiny_mark:key'); renderInventory(); bare(); play(); const n = G.ents.find(e => e.kind === 'npc' && !e.hidden && e.m227); to(n); talk(n); bare(); play(); MODS.panel(); bare(); renderMenu(); bare(); play();
+      Engine.cam.x = 3.5; Engine.cam.y = 8.5; G.flags['mod:tiny_mark:f_two'] = true; run(1); check(!thing('wall') && !solidAt(3.6, 8.5, null), 'it waits'); Engine.cam.x = 5.5; run(1); check(thing('wall'), 'and comes when you have stepped away');
+      MODS.leave(); MODS.remove('tiny_mark'); check(window.__pwned === undefined, 'nothing ran');
+    }, PACK);
     console.log('PASS game: look, use, acts broken three ways, state rules, counted conditions, questions, cards, take, slain, save and load, the editor');
     // ---- the second map
     const r2 = await page.evaluate(() => {

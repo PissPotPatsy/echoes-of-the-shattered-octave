@@ -752,7 +752,10 @@ const MODS = (() => {
   function show227(m, mod) {
     for (const e of (m && m.entities) || []) {
       const o = e.m227; if (!o || e.dead) continue;
-      if (o.none) e.hidden = true; else if (o.if) e.hidden = !holds(mod, o.if);
+      if (o.none) { e.hidden = true; continue; } if (!o.if) continue;
+      const off = !holds(mod, o.if), c = Engine.cam;
+      if (!off && e.hidden && e.solid && G.map === m && Math.hypot(e.x - c.x, e.y - c.y) < (e.radius || 0.3) + 0.3) continue;   // not on top of you: it comes when you have stepped away
+      e.hidden = off;
     }
   }
   function addModMaps(maps) {
