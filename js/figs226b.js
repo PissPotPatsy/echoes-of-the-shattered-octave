@@ -242,7 +242,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
           if (o === wp && py > 143) { const j = (y - Math.round((py - 128) * K / 14) * 14) * MW + x; const q = src[Math.max(0, j)]; data[i] = q >>> 24 && owner[j] === wp ? q : rgba(58, 54, 54, 255); } else if (feet.includes(o) && py > 139) {
             const t = (py - 139) / 21, cord = Math.abs(((py * 0.9 + x / K * 0.42) % 5.2) - 2.6) < 0.5 || Math.abs(((py * 0.9 - x / K * 0.5 + 40) % 6.4) - 3.2) < 0.45, f = (0.62 + 0.3 * clamp((l - 150) / 60, -0.6, 0.8) + 0.16 * (hash(x >> 1, y >> 1, 4) - 0.5) - 0.16 * t) * (cord ? 0.52 : 1);
             data[i] = rgba(164 * f, 158 * f, 148 * f, 255); thick[i] *= 1.18;
-          } else if (o === named('head')) { const q = 30 + 0.42 * l, d = hash(x, y >> 1, 8) < 0.14 ? 14 : 0; data[i] = rgba(mix(q, r, 0.12) + d - 4, mix(q, g, 0.12) + d, mix(q, b, 0.12) + d + 12, 255); }
+          } else if (o === named('head')) { const q = 30 + 0.42 * l, d = hash(x, y >> 1, 8) < 0.14 ? 14 : 0; data[i] = rgba(mix(q, r, 0.12) + d - 1, mix(q, g, 0.12) + d + 1, mix(q, b, 0.12) + d + 6, 255); }
           else if (r > b + 10 || l > 118) { const q = l > 118 ? 90 + 0.35 * (l - 118) : l * 0.9 + 4; data[i] = rgba(q - 3, q, q + 8, 255); }   // (the brass edges and the last of the polish)
         }
         // scraps cut off with the arms and the haft, which would float beside them
