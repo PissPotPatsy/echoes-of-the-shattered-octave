@@ -681,7 +681,7 @@ function killEnemy(e, byGlass) {
   if (e.type === 'weaver' || e.type === 'pressman') wgBossDown(e);
   if (e.type === 'bosun' || e.type === 'horn' || e.type === 'requiem' || e.type === 'wearer_coda' || e.type === 'broodmother') codaBossDown(e);
   if (e.def.wildsBoss) wildsBossDown(e);
-  // (Phase 226) wearer_dead is the story's own Wearer (js/coda.js), or one met in Oakhaven (its onDeath, below). The one in the Trial of the Narrow is another (js/wearer226.js)
+  if (e.type === 'wearer') G.flags.wearer_other = true;   // (Phase 226) some other one: in the Trial of the Narrow (js/wearer226.js). wearer_dead is the story's own (js/coda.js), and one met in Oakhaven sets it itself (its onDeath, below)
   if (e.onDeath) e.onDeath();
   checkLevel();
 }
@@ -777,6 +777,9 @@ function behindMult(e, w, fx, fy, who) {
   const p = who || G.player;
   return (w.behind === 4 || (p.advantages && p.advantages.backstabber) || (p.perks && p.perks.backstabber)) ? 4 : 3;
 }
+// (Phase 226) what a foe with a fight of its own takes of a blow that has landed (js/wearer226.js: what it has learned; js/nineteen226.js:
+// twice, over the slack chain). Asked here, before the blow is told, so that the number told is the number taken; js/partner19.js asks too
+function ownTakes(e, dmg) { const f = dmg > 0 && e.def && e.def.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.of(e) : null; return f && f.takes ? f.takes(e, dmg) : dmg; }
 function attack(dirLabel) {
   const p = G.player; const w = currentWeapon(); if (G.attack.t > 0 || G.song.t > 0) return;
   if (w.type === 'glass' && G.glassLock > 0) { msg('Your glass arm is locked rigid, ringing flat.', 'bad', 1500); return; }
@@ -820,6 +823,7 @@ function attack(dirLabel) {
   else if (d.armored && w.type !== 'glass') dmg = Math.max(1, dmg - 3);
   const behind = behindMult(e, w); if (behind > 1) dmg *= behind;
   if (d.coda) dmg = codaShield(e, dmg);
+  dmg = ownTakes(e, dmg);
   e.hp -= dmg; e.flash = true; setTimeout(() => e.flash = false, 90);
   if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, c.x, c.y, false)) e.hp = Math.min(e.hp, 0);   // (Phase 222) at its knee
   if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(e, w); Audio_.sfx.bell(); } else Audio_.sfx.hit(e, w);   // (Phase 207) what was struck, and with what
@@ -846,7 +850,7 @@ function castSong(id) {
   else if (id === 'root') { G.rootWard = 12; Audio_.sfx.song(174, 2.0); msg('You sing the Root note, the one it keeps losing. The hounds will not come to you, for a little while.', 'good'); }
   else if (id === 'fifth') {
     Audio_.sfx.fifth(); let n = 0;
-    for (const e of G.ents) { if (e.kind !== 'enemy' || e.dead || e.hidden || !e.def.cacophony) continue; if (dist2(e.x, e.y, Engine.cam.x, Engine.cam.y) > 100) continue; if (e.def.boss && e.fifthN > 0) { msg('The Wearer whistles the falling fifth back at you, exactly right. It has learned it.', 'bad'); continue; } const st = [4.5, 2.5, 1.2, 0.5][Math.min(3, e.fifthN)]; e.stun = st; e.fifthN++; n++; }
+    for (const e of G.ents) { if (e.kind !== 'enemy' || e.dead || e.hidden || !e.def.cacophony) continue; if (dist2(e.x, e.y, Engine.cam.x, Engine.cam.y) > 100) continue; if (e.def.boss && e.fifthN > 0) { msg('It has heard the falling fifth. It does not stop for it again.', 'bad'); continue; } const st = [4.5, 2.5, 1.2, 0.5][Math.min(3, e.fifthN)]; e.stun = st; e.fifthN++; n++; }
     msg(n ? `You sing the falling fifth at full voice. ${n === 1 ? 'The thing' : n + ' of them'} stop${n === 1 ? 's' : ''} for a breath.` : 'You sing the falling fifth. Nothing here is listening. Something further off may be.', n ? 'good' : 'warn');
     if (G.map.danger > 0 && Math.random() < 0.5) setTimeout(spawnHound, 2500);
   }

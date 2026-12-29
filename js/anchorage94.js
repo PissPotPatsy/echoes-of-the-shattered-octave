@@ -100,7 +100,7 @@ const ANCHORAGE94 = (function () {
     chainend: S('A bone\'s end, made fast in the keel-ring.'),
     keeperName: S('The Nineteen'),
     keeperDesc: S('Nineteen men lost to jerking tethers, cohered into one working shape of voltage. They haul on a chain that is already made fast, and they do not stop.'),
-    creak: S('The capstan creaks. Get clear of its reach.'),
+    creak: 'The capstan creaks. Get off the chain.',
     haul: S('They haul. For a few seconds you weigh what four of you weigh.'),
     keeperDown: S('The Nineteen stop hauling. The bars go round once more by themselves, and are still. On the nearest bar hang a pair of gloves and a notched link.'),
     // the cage
