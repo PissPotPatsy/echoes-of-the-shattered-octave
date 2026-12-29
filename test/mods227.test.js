@@ -21,7 +21,7 @@ const ROAD = {
   entities: [
     { kind: 'enemy', type: 'proctor', id: 'grey', x: 20.5, y: 5.5, round: [[20.5, 5.5], [24.5, 5.5, 1]], voice: { kind: 'knock', every: 8, reach: 14 }, if: { flag: 'walk' } },
     { kind: 'enemy', type: 'mites', id: 'eater', x: 3.5, y: 7.5, voice: { kind: 'silence', reach: 2 } },
-    { kind: 'enemy', type: 'proctor', id: 'giver', x: 13.5, y: 5.5, gift: 'rule' }, { kind: 'enemy', type: 'proctor', id: 'giver2', x: 15.5, y: 5.5, gift: 'dipper' },
+    { kind: 'enemy', type: 'proctor', id: 'giver', x: 13.5, y: 5.5, gift: 'rule' }, { kind: 'enemy', type: 'proctor', id: 'giver', x: 15.5, y: 5.5, gift: 'dipper' },
     { kind: 'npc', npc: 'frieda', x: 5.5, y: 4.5, face: 90, round: [[5.5, 4.5, 1], [9.5, 4.5, 1]], carries: 'bread' }, { kind: 'npc', npc: 'berta', x: 7.5, y: 6.5, face: 270, pose: 'sit', does: 'rub' }, { kind: 'npc', npc: 'jost', x: 8.5, y: 6.5, face: 270, pose: 'sit' },
     { kind: 'prop', sprite: 'table', id: 'peg', label: 'A peg', x: 3.5, y: 3.5, voice: { kind: 'hum', hz: [147, 151], reach: 6 } },
   ],
@@ -212,7 +212,7 @@ async function newGame(page, name) {
     console.log('PASS game: look, use, acts broken three ways, state rules, counted conditions, questions, cards, take, slain, save and load, the editor');
     // ---- the second map
     const r2 = await page.evaluate(() => {
-      const out = {}; play(); check(MODS.enter('tiny_two', 'road').ok, 'the road'); const giver = G.ents.find(e => e.m227 && e.m227.id === 'giver'), giver2 = G.ents.find(e => e.m227 && e.m227.id === 'giver2'), who = n => G.ents.find(e => e.kind === 'npc' && e.id.endsWith(':' + n));
+      const out = {}; play(); check(MODS.enter('tiny_two', 'road').ok, 'the road'); const giver = G.ents.find(e => e.m227 && e.m227.gift === 'rule'), giver2 = G.ents.find(e => e.m227 && e.m227.gift === 'dipper'), who = n => G.ents.find(e => e.kind === 'npc' && e.id.endsWith(':' + n));
       giver.passive = giver2.passive = true; giver.state = giver2.state = 'passive'; G.ents.find(e => e.m227 && e.m227.id === 'eater').stun = 1e6;
       const rolls = () => { let n = 0; const _r = Math.random; Math.random = function () { n++; return _r(); }; return () => { Math.random = _r; return n; }; };
       // people: she walks her round with a loaf out and nothing back; she who rubs his hands moves, he does not
