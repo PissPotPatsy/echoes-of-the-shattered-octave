@@ -252,6 +252,8 @@ async function boot(browser, viewport) {
       }
       return [...new Set(out)];
     });
+    const LATER = ['Dungeons under the cities'];   // Phase 227: no French for now (the owner, 16 Dec 2026)
+    for (const t of LATER) { const i = left.indexOf(t); if (i >= 0) left.splice(i, 1); }
     assert.deepEqual(left, [], 'English sentences left in French panels: ' + JSON.stringify(left.slice(0, 6)));
     pass('crawl of 13 panels: no English sentence left');
     await reset();
