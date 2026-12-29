@@ -586,6 +586,23 @@
         },
         {
           "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 8.4,
+          "y": 27.4,
+          "label": "Candle-ends",
+          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
+          "solid": false,
+          "scale": 0.6,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 12.6,
+          "y": 27.4
+        },
+        {
+          "kind": "prop",
           "sprite": "p227_bench",
           "x": 9.4,
           "y": 27.5,
@@ -593,12 +610,6 @@
           "label": "A mason's bench",
           "look": "A mason's bench. The last chisel is where it was put down. There was nobody else to cut.",
           "solid": false
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 13.5,
-          "y": 27.5
         },
         {
           "kind": "prop",
@@ -728,6 +739,16 @@
         },
         {
           "kind": "prop",
+          "sprite": "p227_cups",
+          "x": 33.32,
+          "y": 30,
+          "label": "Seven cups",
+          "look": "Seven cups on a shelf. Six are turned down.",
+          "solid": false,
+          "scale": 1.2
+        },
+        {
+          "kind": "prop",
           "sprite": "p_cart_broken",
           "x": 15.3,
           "y": 30.3,
@@ -748,6 +769,17 @@
         },
         {
           "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 14.6,
+          "y": 30.5,
+          "label": "Candle-ends",
+          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
+          "solid": false,
+          "scale": 0.6,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
           "sprite": "p52_slag",
           "x": 10.4,
           "y": 30.6,
@@ -761,6 +793,16 @@
           "y": 30.6,
           "solid": false,
           "scale": 0.65
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_bench",
+          "x": 34.6,
+          "y": 31.4,
+          "label": "The crew's bench",
+          "look": "The crew's bench. Somebody has gone on mending the handles, one after another, and leaning them against the wall.",
+          "solid": false,
+          "scale": 0.8
         },
         {
           "kind": "prop",
@@ -800,16 +842,6 @@
             "flag": "off",
             "is": true
           }
-        },
-        {
-          "kind": "prop",
-          "sprite": "p227_bench",
-          "x": 34,
-          "y": 31.9,
-          "label": "The crew's bench",
-          "look": "The crew's bench. Somebody has gone on mending the handles, one after another, and leaning them against the wall.",
-          "solid": false,
-          "scale": 0.8
         },
         {
           "kind": "prop",
@@ -1075,7 +1107,27 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 18.5,
-          "y": 19.5
+          "y": 19.45
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_mittens",
+          "x": 18.35,
+          "y": 20.5,
+          "id": "mittens",
+          "label": "A box of mittens",
+          "look": "A box of mittens, every size and every colour. TAKE A PAIR. BRING A PAIR.",
+          "solid": false
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_coat",
+          "x": 18.32,
+          "y": 21.5,
+          "label": "Coats on a shelf",
+          "look": "Coats, folded and left. You will not want one, further in.",
+          "solid": false,
+          "scale": 1.1
         },
         {
           "kind": "prop",
@@ -1217,16 +1269,6 @@
           "look": "Coal-sacks, stacked where the overseer would see them if he put his head in. There is no coal in them.",
           "solid": false,
           "scale": 1
-        },
-        {
-          "kind": "prop",
-          "sprite": "p227_mittens",
-          "x": 15.4,
-          "y": 29.4,
-          "id": "mittens",
-          "label": "A box of mittens",
-          "look": "A box of mittens, every size and every colour. TAKE A PAIR. BRING A PAIR.",
-          "solid": false
         },
         {
           "kind": "prop",
@@ -1490,6 +1532,12 @@
         },
         {
           "kind": "prop",
+          "sprite": "lamp",
+          "x": 4.4,
+          "y": 34.6
+        },
+        {
+          "kind": "prop",
           "sprite": "p227_stove",
           "x": 28.5,
           "y": 34.6,
@@ -1517,7 +1565,7 @@
         },
         {
           "kind": "prop",
-          "sprite": "p97_bedroll",
+          "sprite": "p227_roll",
           "x": 3.8,
           "y": 35.6,
           "solid": false
@@ -1531,7 +1579,7 @@
         },
         {
           "kind": "prop",
-          "sprite": "p97_bedroll",
+          "sprite": "p227_roll",
           "x": 3.7,
           "y": 37.3,
           "solid": false
@@ -1622,7 +1670,7 @@
         },
         {
           "kind": "prop",
-          "sprite": "p97_bedroll",
+          "sprite": "p227_roll",
           "x": 28.6,
           "y": 38.3,
           "label": "A bundle",

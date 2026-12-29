@@ -76,7 +76,7 @@ export default {
       { wall: 't_p227_basalt', text: 'Basalt, and warm. Lean on it and you can feel the furnace breathe.' },
       { wall: 't_stone', text: 'Cold stone. The heat does not come this far along.' }],
     entities: [
-      lamp(18.5, 19.5),
+      lamp(18.5, 19.45), dress('p227_coat', 18.32, 21.5, 1.1, 'Coats on a shelf', 'Coats, folded and left. You will not want one, further in.'),
       // the oven
       { kind: 'npc', npc: 'frieda', x: 11.6, y: 24.4, face: 90, round: [[11.6, 24.4, 22], [11.7, 27, 0], [12.4, 29.6, 5], [11.7, 27, 0]], carries: 'bread', if: no('f_b4') },
       { kind: 'npc', npc: 'frieda_after', x: 11.6, y: 24.4, face: 90, round: [[11.6, 24.4, 22], [11.7, 27, 0], [12.4, 29.6, 5], [11.7, 27, 0]], carries: 'bread', if: yes('f_b4') },
@@ -94,11 +94,11 @@ export default {
       { kind: 'prop', id: 'rail', sprite: 'p227_rail', x: 16.2, y: 33.3, scale: 0.8, label: 'A pipe-rail', solid: false, look: 'A pipe-rail with chalk on it: a stroke for a loaf, a stroke for a day. The Bellows keep their count on it.', if: no('rota') },
       { kind: 'prop', id: 'railx', sprite: 'p227_rail', x: 16.2, y: 33.3, scale: 0.8, label: 'A pipe-rail', solid: false, look: 'The rota is still there in chalk. EMIL. Stasisday has a name after it now. It is yours.', if: yes('rota') },
       { kind: 'prop', sprite: 'table', x: 11.5, y: 30.4 }, { kind: 'prop', sprite: 'table', x: 13.1, y: 30.4 },
-      { kind: 'prop', id: 'mittens', sprite: 'p227_mittens', x: 15.4, y: 29.4, label: 'A box of mittens', solid: false, look: 'A box of mittens, every size and every colour. TAKE A PAIR. BRING A PAIR.' },
+      { kind: 'prop', id: 'mittens', sprite: 'p227_mittens', x: 18.35, y: 20.5, label: 'A box of mittens', solid: false, look: 'A box of mittens, every size and every colour. TAKE A PAIR. BRING A PAIR.' },
       dress('p227_sacks', 6.5, 28.5, 1, 'Coal-sacks', 'Coal-sacks, stacked where the overseer would see them if he put his head in. There is no coal in them.'), dress('p_barrel', 6.5, 29.6, 0.6), dress('p227_cups', 6.5, 32.3, 1), lamp(6.5, 30.9), lamp(17.4, 30.6),
       { kind: 'item', item: 'tonic', x: 9.4, y: 30.8 },
       // the straw
-      { kind: 'prop', id: 'beds', sprite: 'bed', x: 1.7, y: 35, solid: false, label: 'Straw and coats', look: 'Straw and coats. Whoever has held a hand all day sleeps here all night.' }, { kind: 'prop', sprite: 'bed', x: 1.7, y: 36.7, solid: false }, dress('p97_bedroll', 3.8, 35.6), dress('p97_bedroll', 3.7, 37.3),
+      { kind: 'prop', id: 'beds', sprite: 'bed', x: 1.7, y: 35, solid: false, label: 'Straw and coats', look: 'Straw and coats. Whoever has held a hand all day sleeps here all night.' }, { kind: 'prop', sprite: 'bed', x: 1.7, y: 36.7, solid: false }, lamp(4.4, 34.6), dress('p227_roll', 3.8, 35.6), dress('p227_roll', 3.7, 37.3),
       { kind: 'prop', id: 'shelf', sprite: 'p227_cups', x: 4.6, y: 33.3, scale: 1.3, label: 'Cups on a shelf', solid: false, look: 'Cups, turned down. A tin with a slot in it, and no lock.' },
       dress('p227_coat', 1.4, 33.4, 1, 'A coat', 'A work-coat, folded, with a name in the collar in somebody else\'s stitches.'),
       // the way along, and the cold end
@@ -107,7 +107,7 @@ export default {
       sit('emil_cold', 26.9, 37.4, { if: all(yes('moved'), no('held2')) }), sit('emil_held', 26.9, 37.4, { if: yes('held2') }),
       { kind: 'prop', id: 'beside2', sprite: 'p227_place', x: 26, y: 37.3, solid: false, label: 'Sit down by him and take his hands', look: 'The place beside him. It is as cold as it looks, and you know that now.', if: yes('moved') },
       { kind: 'prop', id: 'stove', sprite: 'p227_stove', x: 28.5, y: 34.6, glow: 0.3, label: 'A stove', solid: false, look: 'It is lit. The flames stand quite still behind the bars, and there is frost on the door. Somebody has hung a card on it: DO NOT.' },
-      dress('chair', 24.5, 38.3, 0.8, 'A carrying-chair', 'A kitchen chair with two poles lashed under it. Ilka brought her mother down from Nine in it.'), dress('p97_bedroll', 28.6, 38.3, 0, 'A bundle', 'Two blankets and a clock. It is what they brought.'),
+      dress('chair', 24.5, 38.3, 0.8, 'A carrying-chair', 'A kitchen chair with two poles lashed under it. Ilka brought her mother down from Nine in it.'), dress('p227_roll', 28.6, 38.3, 0, 'A bundle', 'Two blankets and a clock. It is what they brought.'),
     ],
   },
   npcs: [

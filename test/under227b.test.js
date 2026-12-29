@@ -112,7 +112,7 @@ for (const P of PACKS) {
         const places = () => { const n = {}; for (const e of G.ents) if (e.kind === 'npc' && !e.hidden) { const k = e.id.split(':')[2].split('_')[0]; n[k] = (n[k] || 0) + 1; } return n; }, watch = () => { if (Object.values(places()).some((v) => v > 1)) o.two++; }; o.people = Object.keys(places()).sort().join();
         o.foes = G.ents.filter((e) => e.kind === 'enemy').length; o.seated = G.ents.filter((e) => e.kind === 'npc' && !e.hidden && /_l160s/.test(e.sprite)).length;
         { const b = B.talk('berta'); o.before = b.length; B.bye(); } o.first = B.talk('frieda'); o.options = B.options(); for (const t of o.options) B.pick(t); B.bye(); o.loaves = B.inv('loaf') || (G.player.inv.find((s) => /:loaf$/.test(s.id)) || {}).n; o.count = G.count('mod:under_cinderhold:loaf'); B.talk('frieda'); B.bye();
-        { const f = B.P('frieda'), x0 = f.x, y0 = f.y; let far = 0; for (let i = 0; i < 40; i++) { B.step(30); far = Math.max(far, Math.hypot(f.x - x0, f.y - y0)); } o.round = far; }
+        { B.walk(14.5, 29, 0.4); const f = B.P('frieda'), x0 = f.x, y0 = f.y; let far = 0; for (let i = 0; i < 40; i++) { B.step(30); far = Math.max(far, Math.hypot(f.x - x0, f.y - y0)); } o.round = far; }
         o.b = B.talk(mine ? 'berta' : 'wilhelm'); B.bye(); o.h = B.talk(mine ? 'hannelore' : 'jost'); B.bye(); o.e = B.talk('emil'); B.bye();
         o.i = B.talk('ilka'); B.bye(); o.i2 = B.talk(mine ? 'ilka' : 'alma'); B.bye(); o.left = G.count('mod:under_cinderhold:loaf');
         if (!mine) { for (const n of ['alma', 'wilhelm', 'jost']) { B.talk(n); B.bye(); } }

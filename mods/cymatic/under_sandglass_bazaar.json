@@ -210,6 +210,16 @@
         },
         {
           "kind": "prop",
+          "sprite": "p227_marker",
+          "x": 27.35,
+          "y": 8.25,
+          "label": "A lee-stone",
+          "look": "A post, limewashed at the top, so that a driver can find it in a hurry. One notch: the first lee.",
+          "solid": false,
+          "scale": 1
+        },
+        {
+          "kind": "prop",
           "sprite": "p_crate",
           "x": 25.5,
           "y": 11.4,
@@ -251,7 +261,27 @@
         },
         {
           "kind": "prop",
-          "sprite": "p97_bedroll",
+          "sprite": "p227_marker",
+          "x": 27.4,
+          "y": 13.75,
+          "label": "A lee-stone",
+          "look": "A post, limewashed at the top, so that a driver can find it in a hurry. Two notches: the second lee.",
+          "solid": false,
+          "scale": 1
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_marker",
+          "x": 19.35,
+          "y": 17.3,
+          "label": "A lee-stone",
+          "look": "A post, limewashed at the top, so that a driver can find it in a hurry. Three notches: the third lee.",
+          "solid": false,
+          "scale": 1
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_roll",
           "x": 18.4,
           "y": 17.4,
           "label": "Harness",
@@ -330,6 +360,16 @@
         },
         {
           "kind": "prop",
+          "sprite": "p227_marker",
+          "x": 20.4,
+          "y": 22.75,
+          "label": "A lee-stone",
+          "look": "A post, limewashed at the top, so that a driver can find it in a hurry. Four notches: the fourth lee.",
+          "solid": false,
+          "scale": 1
+        },
+        {
+          "kind": "prop",
           "sprite": "p227_place",
           "x": 15.5,
           "y": 23.5,
@@ -347,6 +387,16 @@
           "label": "A ring of wool",
           "look": "This was a lee. The wool has been dragged into a ring and trodden flat. No sound comes off it at all.",
           "solid": false
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_marker",
+          "x": 12.45,
+          "y": 26.25,
+          "label": "A broken lee-stone",
+          "look": "A post, snapped off short. There were five notches in it. Something has been scratching its back on what is left.",
+          "solid": false,
+          "scale": 0.45
         },
         {
           "kind": "enemy",
@@ -395,6 +445,16 @@
           "label": "A driver's coat",
           "look": "A driver's coat, folded, on a ledge. In the rock beside it a row of scratches, one for each time the key changed. There are four hundred and eleven.",
           "solid": false
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_marker",
+          "x": 13.45,
+          "y": 30.75,
+          "label": "A lee-stone",
+          "look": "A post, limewashed at the top, so that a driver can find it in a hurry. Six notches: the last lee before the turning.",
+          "solid": false,
+          "scale": 1
         },
         {
           "kind": "item",
@@ -474,7 +534,7 @@
         },
         {
           "kind": "prop",
-          "sprite": "p97_bedroll",
+          "sprite": "p227_roll",
           "x": 5.5,
           "y": 37.4,
           "label": "A bedroll",
