@@ -150,7 +150,8 @@ async function boot(browser, viewport) {
     assert(crawl.n > 500, 'the crawl saw the tables (' + crawl.n + ')');
     // The owner, 16 Dec 2026: "don't worry about doing anything in French anymore, I'll get back to it at some point". English changed or
     // written since then in the tables waits here, by name, so that nothing older can lose its French unseen.
-    const WAITING = ['A Hollow with a Cacophony in it. When it hears you it screams in seventy voices,'];   // Phase 225: it said "sees"
+    const WAITING = ['A Hollow with a Cacophony in it. When it hears you it screams in seventy voices,',   // Phase 225: it said "sees"
+      'A courier-cutter cannot carry anything heavier than paper and proctors.'];   // Phase 226: it said "in the dark"; a Quiet goes to a light
     crawl.miss = crawl.miss.filter((t) => !WAITING.some((w) => t.startsWith(w)));
     assert.deepEqual(crawl.miss, [], 'story strings without a French entry: ' + JSON.stringify(crawl.miss.slice(0, 8)));
     pass(`data crawl: ${crawl.n} strings in the story tables all have French`);
