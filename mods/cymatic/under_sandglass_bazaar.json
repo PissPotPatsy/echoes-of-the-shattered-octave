@@ -220,6 +220,16 @@
         },
         {
           "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 26.6,
+          "y": 8.6,
+          "label": "Candle-ends",
+          "look": "Candle-ends, a night old. Somebody comes this far, and sits, and goes back.",
+          "solid": false,
+          "scale": 0.5
+        },
+        {
+          "kind": "prop",
           "sprite": "p_crate",
           "x": 25.5,
           "y": 11.4,
@@ -271,6 +281,16 @@
         },
         {
           "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 28.4,
+          "y": 14.55,
+          "label": "Candle-ends",
+          "look": "Candle-ends, a night old. Somebody comes this far, and sits, and goes back.",
+          "solid": false,
+          "scale": 0.5
+        },
+        {
+          "kind": "prop",
           "sprite": "p227_marker",
           "x": 19.35,
           "y": 17.3,
@@ -313,6 +333,16 @@
           "item": "tonic",
           "x": 17.5,
           "y": 18.5
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 18.4,
+          "y": 18.6,
+          "label": "Candle-ends",
+          "look": "Candle-ends, a night old. Somebody comes this far, and sits, and goes back.",
+          "solid": false,
+          "scale": 0.5
         },
         {
           "kind": "prop",
@@ -508,7 +538,6 @@
           "y": 35.3,
           "id": "bill",
           "label": "A brass way-bill, on a nail",
-          "look": "TWELVE BALES, SALT. ONE DRIVER. TERM: OUT AND BACK. Under it, with the point of a knife: It is a tritone and it does not change. I will wait for it to change. Tell Soraya I am not late yet.",
           "solid": false,
           "glow": 0.5,
           "if": {
@@ -552,7 +581,7 @@
           "solid": false
         }
       ],
-      "danger": 0.5,
+      "danger": 0.6,
       "wallWords": [
         {
           "wall": "t_p227_sandrock",
@@ -587,9 +616,9 @@
         "high": 3
       },
       "swell": {
-        "every": 15,
+        "every": 16,
         "warn": 3,
-        "lasts": 8,
+        "lasts": 10,
         "order": [
           "fifth",
           "fourth",
@@ -643,7 +672,7 @@
             "flag": "bill",
             "is": true
           },
-          "every": 12
+          "every": 14
         }
       }
     }
@@ -759,6 +788,10 @@
             {
               "do": "setFlag",
               "flag": "sa_met"
+            },
+            {
+              "do": "say",
+              "text": "For how long?"
             },
             {
               "do": "journal",

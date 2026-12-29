@@ -5,7 +5,7 @@
 // The road, its lees, Soraya and Behram al-Harith are [PROPOSED]. The sand's own lines (A fifth. A fourth. A tritone.) are in js/air227.js.
 //
 // THE NUMBERS, and why they are not the design's (all in the noise bar's own units: hounds come over 7, a walk is 2.4, a run 4.2, standing 1).
-// The road is walked in twenty seconds, so a swell every 24 would be met once. It is every 15 (12 after the way-bill), and the first tritone is
+// The road is walked in twenty seconds, so a swell every 24 would be met once. It is every 16 (14 after the way-bill), its chord ten seconds long, and the first tritone is
 // the third swell. The air is 0 to 3 at the far end, not 4.5, and a fifth adds 0.5 and a fourth 1.2: with 4.5, 1 and 2.5 a man who did exactly
 // as Soraya told him stood over 7 on a fifth, and the keys meant nothing. A tritone still adds 6: in the open at the end of the road it is 10.
 const no = (flag) => ({ flag, is: false }), yes = (flag) => ({ flag, is: true }), all = (...a) => ({ all: a });
@@ -72,11 +72,11 @@ export default {
   key: { '#': 't_p227_sandrock', c: 't_cobble' },
   rows: drawn,
   map: {
-    id: 'sandway', name: 'The sand-way', floor: 't_p227_sand', ceil: 'c_rock', ambient: 0.5, fog: 18, music: 'dungeon', startDir: 90, danger: 0.5,
+    id: 'sandway', name: 'The sand-way', floor: 't_p227_sand', ceil: 'c_rock', ambient: 0.5, fog: 18, music: 'dungeon', startDir: 90, danger: 0.6,
     floor2: { tex: 't_flag', rects: [[30, 1, 37, 4]] },
     air: { from: [35.5, 2.5], to: [4, 35.5], low: 0, high: 3 },
-    swell: { every: 15, warn: 3, lasts: 8, order: ['fifth', 'fourth', 'tritone', 'fifth', 'tritone', 'fourth', 'fifth', 'tritone'],
-      lees: [[25, 7, 26, 8], [28, 13, 29, 14], [17, 17, 18, 18], [21, 22, 22, 23], [10, 25, 11, 26], [14, 30, 15, 31]], then: { if: yes('bill'), every: 12 } },
+    swell: { every: 16, warn: 3, lasts: 10, order: ['fifth', 'fourth', 'tritone', 'fifth', 'tritone', 'fourth', 'fifth', 'tritone'],
+      lees: [[25, 7, 26, 8], [28, 13, 29, 14], [17, 17, 18, 18], [21, 22, 22, 23], [10, 25, 11, 26], [14, 30, 15, 31]], then: { if: yes('bill'), every: 14 } },
     wallWords: [
       { wall: 't_p227_sandrock', text: 'The Erg, gone to stone in layers. It is worn smooth at the height of a cart, both sides, all the way down.' },
       { wall: 't_cobble', text: 'City work. They built this end to be looked at, when there was a toll on it.' }],
@@ -100,6 +100,8 @@ export default {
       thing('nest', 'p227_ring', 10.6, 25.5, 'A ring of wool', 'This was a lee. The wool has been dragged into a ring and trodden flat. No sound comes off it at all.'),
       // lee six: he waited
       thing('coat', 'p227_coat', 15.4, 30.45, 'A driver\'s coat', 'A driver\'s coat, folded, on a ledge. In the rock beside it a row of scratches, one for each time the key changed. There are four hundred and eleven.'), dress('p227_scratches', 14.45, 30.3, 1, 'Scratches', 'Scratches in the rock, in rows. They start neat. They stay neat. There are four hundred and eleven.'),
+      // she has been as far as the fourth lee, and left a light in each
+      ...[[26.6, 8.6], [28.4, 14.55], [18.4, 18.6]].map(([x, y]) => dress('p227_wax', x, y, 0.5, 'Candle-ends', 'Candle-ends, a night old. Somebody comes this far, and sits, and goes back.')),
       // the lee-stones, one at each mouth, for finding in a hurry
       ...[[27.35, 8.25, 'One notch: the first lee.'], [27.4, 13.75, 'Two notches: the second lee.'], [19.35, 17.3, 'Three notches: the third lee.'], [20.4, 22.75, 'Four notches: the fourth lee.'], [13.45, 30.75, 'Six notches: the last lee before the turning.']].map(([x, y, n]) => dress('p227_marker', x, y, 1, 'A lee-stone', `A post, limewashed at the top, so that a driver can find it in a hurry. ${n}`)),
       dress('p227_marker', 12.45, 26.25, 0.45, 'A broken lee-stone', 'A post, snapped off short. There were five notches in it. Something has been scratching its back on what is left.'),
@@ -108,7 +110,7 @@ export default {
       dress('p_barrel', 32.4, 7.3, 0.6, 'A driver\'s cask', 'A cask on its side. The bung is out, and the sand has gone in.'), dress('p_crate', 25.5, 11.4, 0.7, 'A lost crate', 'A crate, half under. The road takes them slowly, from the bottom.'), dress('p9p_boots', 23.4, 13.6, 0.42, 'A pair of boots', 'A driver\'s boots, worn through at the same place on both.'), dress('p227_camel', 23.5, 17.6, 1, 'A camel', 'What is left of a camel. Its halter has been taken off, and hung on the wall.'), dress('p227_place', 15.5, 23.5, 0.8, 'A saddle-cloth', 'A saddle-cloth. The colours have been blown out of it.'), dress('p_crate', 12.5, 28.4, 0.6), dress('p_barrel', 9.4, 30.4, 0.6),
       // the turning
       thing('salt', 'p227_salt', 4.4, 34.4, 'Bales, under a sheet', 'Twelve bales of salt, stacked square, and sheeted, and the sheet tied. He meant to come back for them.'), dress('p227_salt', 3, 34.5, 0.85), 
-      thing('bill', 'p227_waybill', 4.4, 35.3, 'A brass way-bill, on a nail', 'TWELVE BALES, SALT. ONE DRIVER. TERM: OUT AND BACK. Under it, with the point of a knife: It is a tritone and it does not change. I will wait for it to change. Tell Soraya I am not late yet.', { glow: 0.5, if: no('bill') }),
+      thing('bill', 'p227_waybill', 4.4, 35.3, 'A brass way-bill, on a nail', undefined, { glow: 0.5, if: no('bill') }),
       thing('fire', 'p227_ash', 6.5, 36.4, 'A cold fire', 'A ring of stones, and a little ash. One cup.'), thing('bones', 'p227_bones', 2.5, 37.5, 'Bones', 'Bones, in the last of the sand. No coat, no ring, nothing to say whose.'),
       thing('mouth', 'p227_sandfall', 1.5, 33.5, 'The mouth of the road', 'The mouth of the road. The sand has come down in it like a door, and all of it is moving, a grain at a time. This is where the sound comes from. It is not singing to anybody.', { voice: { kind: 'hiss', level: 0.5, reach: 12 } }), dress('p227_roll', 5.5, 37.4, 0, 'A bedroll', 'A bedroll, rolled, and strapped. It was never opened here.'),
       { kind: 'enemy', type: 'hound', x: 11.5, y: 26.5 }, { kind: 'enemy', type: 'hound', x: 13.6, y: 26.6 }, { kind: 'enemy', type: 'hound', x: 7.5, y: 35 }, { kind: 'enemy', type: 'hound', x: 5, y: 36.8 },
@@ -125,7 +127,7 @@ export default {
   quests: [
     { id: 'soraya', title: 'The term for a brother', rules: [
       { id: 'again', when: { type: 'talk', npc: 'soraya' }, once: false, if: all(yes('sa_met'), no('sa_out'), no('bill')), then: [{ do: 'ask', text: 'Ask, then. It costs nothing to ask. It is answers that have a term.', options: KEYS }] },
-      { id: 'met', when: { type: 'talk', npc: 'soraya' }, once: true, if: no('bill'), then: [{ do: 'setFlag', flag: 'sa_met' }, { do: 'journal', text: 'An old caravan road runs out from under the Bazaar\'s dome. They gave it up because of the sound. A fifth, walk. A fourth, hurry. A tritone, hide.' },
+      { id: 'met', when: { type: 'talk', npc: 'soraya' }, once: true, if: no('bill'), then: [{ do: 'setFlag', flag: 'sa_met' }, { do: 'say', text: 'For how long?' }, { do: 'journal', text: 'An old caravan road runs out from under the Bazaar\'s dome. They gave it up because of the sound. A fifth, walk. A fourth, hurry. A tritone, hide.' },
         { do: 'ask', text: 'It is a question. You say a number. As long as it takes is what children say. Never mind. You are going out on the road. Then you will want the keys.', options: KEYS }] },
       { id: 'part', when: { type: 'talk', npc: 'soraya' }, once: false, if: all(yes('sa_met'), yes('sa_out'), no('bill')), then: [{ do: 'ask', text: 'Further than that, or not at all. I have been as far as the fourth lee.', options: KEYS }] },
       { id: 'bill', when: { type: 'talk', npc: 'soraya' }, once: false, if: all(yes('bill'), no('told_b'), no('told_s')), then: [{ do: 'say', text: 'She reads it. She turns it over and reads the back, where there is nothing. She turns it to the light and reads the front again.' }, { do: 'ask', text: 'Was there anybody?', options: [
