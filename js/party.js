@@ -291,7 +291,7 @@ function partyTick(dt) {
   if (e.hurtT <= 0) {
     e.hurtT = 1.6;
     for (const o of G.ents) {
-      if (o.kind !== 'enemy' || o.dead || o.hidden || o.state !== 'chase' || o.stun > 0) continue;
+      if (o.kind !== 'enemy' || o.dead || o.hidden || o.state !== 'chase' || o.stun > 0 || o.def.own === 'unended') continue;   // (Phase 226) the Unended Office never stands and swings: what it does to you it does to them (js/unended226.js)
       const de = Math.hypot(o.x - e.x, o.y - e.y);
       if (de < o.def.reach + 0.3 && de < Math.hypot(o.x - c.x, o.y - c.y) && Math.random() < 0.6) {
         P.hp -= rndi(o.def.dmg[0], o.def.dmg[1]);
