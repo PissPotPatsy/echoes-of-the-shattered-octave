@@ -100,7 +100,7 @@ async function newGame(page, who) {
       await guest.page.evaluate((d) => { Engine.cam.dir = d; G.keys = {}; }, gdir); await host.page.waitForFunction((d) => Math.abs(normAng(PARTNER19.S.dir - d)) < 0.1, gdir, { timeout: 8000 }); for (const pp of [host.page, guest.page]) await pp.evaluate(() => { __said.length = 0; });
     };
     const N = -Math.PI / 2, E = 0, W = Math.PI, H = (fn, x) => host.page.evaluate(fn, x), Gu = (fn, x) => guest.page.evaluate(fn, x), until = (pg, fn, x, ms) => pg.page.waitForFunction(fn, x || null, { timeout: ms || 60000 });
-    const told = (pg, re) => pg.page.waitForFunction((s) => __said.some((t) => new RegExp(s).test(t)), re.source, { timeout: 8000 }).then(() => true, () => false);
+    const told = (pg, re) => pg.page.waitForFunction((s) => __said.some((t) => new RegExp(s).test(t)), re.source, { timeout: 8000 }).then(() => true, async () => { console.log('  the page was told: ' + JSON.stringify(await pg.page.evaluate(() => __said))); return false; });
 
     // ---- a Wearer goes to whoever made the sound
     { await place(18.5, E, 10.5, E); await H(() => { __foe('wearer', 14.5, 19.5); __mind(); }); await Gu(() => { G.attack.t = 0; attack('slash right'); }); await until(host, () => __k() === 'listen', null, 8000); const r = await H(() => { const s = __foes[0].m226m.s; return [s.who, s.x, s.y]; }); ok(r[0] === 'guest' && Math.abs(r[1] - 18.5) < 0.3 && Math.abs(r[2] - 23.5) < 0.3, 'the guest swings, and it goes to where the guest swung ' + JSON.stringify(r));

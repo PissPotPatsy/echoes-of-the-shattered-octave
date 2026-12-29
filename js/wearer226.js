@@ -138,7 +138,7 @@ const WEARER226 = (() => {
   // a voice: from the side it is on, to each of you as each stands
   function speaks(e) {
     const m = mind(e), t = TX.says[m.n++ % TX.says.length], side = (x, y, dir) => TX.side[Math.round((((normAng(Math.atan2(e.y - y, e.x - x) - dir)) + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 2)) % 4], of = (x, y, dir) => TX.from.replace('{0}', side(x, y, dir)).replace('{1}', t), ps = PS();
-    if (guestTurn()) K.say2(of(HV.x, HV.y, HV.dir), 'voice'); else say(of(cam().x, cam().y, cam().dir), 'voice', 3600); if (ps) tellG(of(ps.x, ps.y, ps.dir), 'voice'); if (m.n % 2 === 0) m.side = -m.side;
+    const c = ps ? '' : 'voice', mine = of(HV.x, HV.y, HV.dir); if (guestTurn()) K.say2(mine, c); else say(mine, c, 3600); if (ps) tellG(of(ps.x, ps.y, ps.dir), 'voice');   // (a 'voice' of the host's is sent to a guest as it stands, js/sync19.js: each is told his own side) if (m.n % 2 === 0) m.side = -m.side;
   }
 
   const ACTS = {
@@ -231,7 +231,7 @@ const WEARER226 = (() => {
   function tick(dt) {
     const pit = G.mapId === 'arena', now = G.ents; host(); for (const e of now) if (e.kind === 'enemy' && e.def && e.def.own === 'wearer' && !e.dead && !e.hidden) { if (pit) another(e); live.add(e); }
     for (const e of live) { if (now.indexOf(e) < 0) live.delete(e); else if (e.dead) { live.delete(e); st.bursts++; bursts.push({ e, x: e.x, y: e.y, t: 0, i: 0, map: G.mapId }); } }
-    for (let i = bursts.length - 1; i >= 0; i--) { const b = bursts[i]; b.t += dt; if (b.map !== G.mapId || b.t > B.burst) { bursts.splice(i, 1); if (b.map === G.mapId && !isGuest()) both(TX.after, 'voice'); continue; } if (!b.bang && b.t >= B.bang) { b.bang = true; if (!isGuest()) wall(b); } while (b.i < VOICES.length && b.t >= VOICES[b.i]) { const n = b.i++; from(b.x, b.y, () => { sfx('voice'); if (n % 2) sfx('song', 120 + n * 31, 0.8); }); } }
+    for (let i = bursts.length - 1; i >= 0; i--) { const b = bursts[i]; b.t += dt; if (b.map !== G.mapId || b.t > B.burst) { bursts.splice(i, 1); if (b.map === G.mapId && !isGuest()) both(TX.after, 'good'); continue; } if (!b.bang && b.t >= B.bang) { b.bang = true; if (!isGuest()) wall(b); } while (b.i < VOICES.length && b.t >= VOICES[b.i]) { const n = b.i++; from(b.x, b.y, () => { sfx('voice'); if (n % 2) sfx('song', 120 + n * 31, 0.8); }); } }
     ears();
   }
 
