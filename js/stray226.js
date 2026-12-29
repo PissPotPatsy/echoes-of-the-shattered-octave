@@ -31,7 +31,7 @@ const STRAY226 = (() => {
   const B = {
     tell: 1.4, dur: 1.75, hang: 3.1, wrong: 0.9, beat: 1.0, pace: 1.3, paced: 0.62, relief: 7,
     slots: [[0.2, 'sweep'], [2.1, 'sweep'], [4.2, 'chop'], [6.1, 'chop'], [8.3, 'break'], [R.GAP0, 'gap']], grace: 0.35,
-    sweep: { reach: 1.95, arc: 1.6, dmg: [9, 15], turns: 1.0 }, chop: { reach: 2.4, wide: 0.42, dmg: [10, 16], turns: 0.9 }, kegs: 1.45,
+    sweep: { reach: 1.95, arc: 1.6, dmg: [12, 18], turns: 1.0 }, chop: { reach: 2.4, wide: 0.42, dmg: [13, 20], turns: 0.9 }, kegs: 1.45,
   };
   const TX = {
     sweep: 'The halberd goes back, a long way back. Step out of its reach.', chop: 'The halberd goes up over its head. Step aside.', under: 'The halberd comes round into you.', down: 'The halberd comes down on you, and stops a hand above the stone.',

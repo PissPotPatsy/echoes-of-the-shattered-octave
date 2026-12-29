@@ -6,7 +6,7 @@
 const assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const URL_ = (process.env.PREVIEW_URL || 'http://127.0.0.1:3938') + '/?nosw=1';
-let passed = 0;
+let passed = 0, relayPages = {};
 const ok = (cond, text) => { assert.ok(cond, text); passed++; console.log('PASS ' + text); };
 
 // The REAL NET19 (team NET) carries the session; only its link is this test's: an injected transport whose frames this
@@ -78,7 +78,7 @@ async function newGame(page, who) {
   if (!process.env.PREVIEW_URL) { console.log('0 passed, 0 failed (no PREVIEW_URL: the page checks were not run)'); return; }
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
   try {
-    const relay = new Relay();
+    const relay = new Relay(); relayPages = relay.pages;
     const host = await open(browser, relay, 'host'), guest = await open(browser, relay, 'guest');
     await newGame(host.page, 'Host Tester'); await newGame(guest.page, 'Guest Tester');
     await host.page.evaluate(() => { for (const id in G.maps) for (const e of G.maps[id].entities) if (e.kind === 'enemy') e.hidden = true; loadMap('clearing', { x: 14.5, y: 23.5, dir: 0 }); G.state = 'play'; G.fadeT = 0; G.player.hp = G.player.hpMax = 9999; G.tod = 0.45; });
@@ -91,7 +91,7 @@ async function newGame(page, who) {
     await host.page.evaluate(() => {
       window.__clear = () => { for (const e of G.ents) if (e.kind === 'enemy') { e.hidden = true; e.dead = true; } LANTERN226.back(true); UPG.lantern = false; QUIET226.reset(); const P = PARTNER19.S.pp; P.hp = P.hpMax = 9999; P.attrs.Agility = 0; G.player.attrs.Agility = 0; G.player.hp = G.player.hpMax = 9999; G.player.armor = {}; P.armor = {}; for (const p of [P, G.player]) for (const w of ['sword', 'mace']) if (!p.weapons.includes(w)) p.weapons.push(w); __arm('sword', 'mace'); G.keys = {}; };
       window.__arm = (h, g) => { const p = G.player, P = PARTNER19.S.pp; p.weapon = p.weapons.indexOf(h); P.weapon = P.weapons.indexOf(g); };
-      window.__foe = (x, y, hp) => { const e = hydrate({ kind: 'enemy', type: 'quiet', x, y }); e.hp = e.hpMax = hp || 400; e.state = 'chase'; e.alertT = 9999; e._tgSeen = true; G.ents.push(e); window.__q = e; window.__alert && clearInterval(__alert); window.__alert = setInterval(() => { e.alertT = 99; }, 50); };
+      window.__foe = (x, y, hp) => { for (let r = 0, ok = false; r < 1.5 && !ok; r += 0.15) for (let a = 0; a < 6.2 && !ok; a += 0.5) { const X = x + Math.cos(a) * r, Y = y + Math.sin(a) * r; if (!solidAt(X, Y, null) && !solidAt(X + 0.2, Y, null) && !solidAt(X - 0.2, Y, null)) { x = X; y = Y; ok = true; } } const e = hydrate({ kind: 'enemy', type: 'quiet', x, y }); e.hp = e.hpMax = hp || 400; e.state = 'chase'; e.alertT = 9999; e._tgSeen = true; G.ents.push(e); window.__q = e; window.__alert && clearInterval(__alert); window.__alert = setInterval(() => { e.alertT = 99; }, 50); };
     });
     const H = (fn, x) => host.page.evaluate(fn, x), Gu = (fn, x) => guest.page.evaluate(fn, x), until = (pg, fn, x, ms) => pg.page.waitForFunction(fn, x || null, { timeout: ms || 30000 });
     // the two of them: the guest at gx, the host at hx, on one line across the field
@@ -108,7 +108,7 @@ async function newGame(page, who) {
       const s = await H(() => { __q.hp = 100; return 1; }); await until(guest, () => __foeOn('quiet').scale < 0.75, null, 8000); ok(!!s, 'and the guest sees it small when it is hurt'); }
     // ---- the guest's lantern
     { await place(18.5, 14.5); await H(() => { __arm('sword', 'sword'); }); await Gu(() => { UPG.lantern = true; LANTERN226.setDown(); }); await until(host, () => __lan().length === 1, null, 8000); const a = await Gu(() => __lan()), b = await H(() => __lan()); ok(a.length === 1 && Math.abs(a[0].x - b[0].x) < 0.02 && Math.abs(a[0].y - b[0].y) < 0.02 && a[0].use && !b[0].use && /companion/.test(b[0].label), 'the guest sets a lantern down: both see it, and only the guest can take it up ' + JSON.stringify([a, b]));
-      await Gu(() => { G.keys = { s: true }; }); await guest.page.waitForTimeout(700); await Gu(() => { G.keys = {}; }); await H((x) => { __foe(x - 1.6, 23.5); }, a[0].x); await until(host, () => __q.m226 && __q.m226.k === 'lean' && __q.m226a.k === 'light', null, 15000); ok(true, 'it goes to the guest\'s lantern'); await until(guest, () => LANTERN226.S.down.warm < 0.7, null, 8000); const w = await Gu(() => [LANTERN226.S.down.warm, __lan()[0].glow]); ok(w[1] < 0.8, 'and the guest sees the flame sink ' + JSON.stringify(w));
+      await Gu(() => { G.keys = { s: true }; }); await guest.page.waitForTimeout(700); await Gu(() => { G.keys = {}; }); await H((x) => { __foe(x - 1.6, 23.5); }, a[0].x); await until(host, () => __q.m226 && __q.m226.k === 'lean' && __q.m226a.k === 'light', null, 15000); ok(true, 'it goes to the guest\'s lantern'); await until(guest, () => LANTERN226.S.down.warm < 0.7 && __lan()[0].glow < 0.8, null, 8000); const w = await Gu(() => [LANTERN226.S.down.warm, __lan()[0].glow]); ok(w[1] < 0.8, 'and the guest sees the flame sink ' + JSON.stringify(w));
       await H(() => { __q.dead = __q.hidden = true; }); await Gu(() => LANTERN226.takeUp()); await until(host, () => __lan().length === 0, null, 6000); ok(await Gu(() => UPG.lantern) === true, 'taken up, it is gone from the host\'s page and in the guest\'s hand');
       const lit = await H(() => { __foe(PARTNER19.S.x, PARTNER19.S.y - 6); const l = QUIET226.light(__q.x, __q.y, 10); return l && l.who; }); ok(lit === 'guest', 'a lantern lit in the guest\'s hand draws it too'); }
     // ---- the host's
@@ -128,5 +128,5 @@ async function newGame(page, who) {
 
     const errs = [...host.errors, ...guest.errors]; ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
     console.log(`${passed} passed, 0 failed`);
-  } catch (e) { console.error('FAIL', e && e.stack || e); process.exitCode = 1; } finally { await browser.close(); }
+  } catch (e) { console.error('FAIL', e && e.stack || e); try { for (const n of ['host', 'guest']) console.log(n, JSON.stringify(await relayPages[n].evaluate(() => ({ st: G.state, map: G.mapId, cam: [Engine.cam.x, Engine.cam.y], S: typeof PARTNER19 !== 'undefined' && PARTNER19.S ? [PARTNER19.S.x, PARTNER19.S.y, PARTNER19.S.paused, PARTNER19.S.down, PARTNER19.S.map] : 0, q: window.__q ? { x: __q.x, y: __q.y, st: __q.state, a: __q.m226a, k: __q.m226 && __q.m226.k, stun: __q.stun, hid: __q.hidden, dead: __q.dead, t: __q.p19t, inn: G.ents.includes(__q) } : 0, acts: window.__acts })))); } catch (x) { console.log(String(x)); } process.exitCode = 1; } finally { await browser.close(); }
 })();
