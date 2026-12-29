@@ -664,7 +664,7 @@ const FESTIVALS12 = (function () {
     const key = d + ':' + mapId + ':' + p;
     if (!out.length || state.said['e' + key]) return;
     state.said['e' + key] = true;
-    out.forEach(([t, c], i) => setTimeout(() => say(t, c, 8000), 2600 + i * 1100));
+    out.forEach(([t, c], i) => setTimeout(() => { if (G.mapId === mapId) say(t, c, 8000); }, 2600 + i * 1100));
   }
   const folkId = (id) => id === 'townsman' || id === 'townswoman';
   function folkLine(e) {

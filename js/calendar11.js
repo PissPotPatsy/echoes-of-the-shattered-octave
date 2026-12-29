@@ -137,7 +137,7 @@ const CALENDAR11 = (function () {
     if (shownKey[key]) return;
     const lines = entryLines(mapId); if (!lines.length) return;
     shownKey[key] = true;
-    lines.forEach(([t, c], i) => setTimeout(() => { try { msg(t, c, 7500); } catch (e) { /* cosmetic */ } }, i * 900));
+    lines.forEach(([t, c], i) => setTimeout(() => { try { if (G.mapId === mapId) msg(t, c, 7500); } catch (e) { /* cosmetic */ } }, i * 900));
   }
   // one line per (day, speaker) from the generic townsfolk, Oakhaven only and only before the Greening
   function folkLine(e) {

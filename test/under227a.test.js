@@ -80,7 +80,7 @@ for (const q of PACK.quests) for (const r of q.rules) for (const f of r.then) { 
     same([inst.ok, inst.errors, inst.warnings], [true, [], []], 'the pack installs with no error and no warning');
 
     // ---------------------------------------------------------------- the shut vault, three times over
-    const ORDERS = process.env.UNDER227_ONLY === 'drains' ? [] : [[7, 5, 4, 1, 2, 3, 8, 6, 9], [1, 2, 3, 8, 6, 7, 5, 4, 9], [4, 5, 6, 7, 8, 3, 2, 1, 9]];
+    const ORDERS = process.env.UNDER227_ONLY ? [] : [[7, 5, 4, 1, 2, 3, 8, 6, 9], [1, 2, 3, 8, 6, 7, 5, 4, 9], [4, 5, 6, 7, 8, 3, 2, 1, 9]];
     for (const [k, order] of ORDERS.entries()) {
       const r = await page.evaluate(([order, k]) => {
         const o = { log: [], dirge: [], nine: [] }; const e0 = B.enter('unbound', true); if (!e0.ok) return { why: e0.why };
@@ -131,7 +131,7 @@ for (const q of PACK.quests) for (const r of q.rules) for (const f of r.then) { 
     }
 
     // ---------------------------------------------------------------- the drains, with each answer
-    const PLAYS = [['Keep it. It is yours.', false], ['It is safest where he put it.', true], ['I will take it out past the Hedge.', false], ['Keep it. It is yours.', true]];
+    const PLAYS = process.env.UNDER227_ONLY === 'door' ? [] : [['Keep it. It is yours.', false], ['It is safest where he put it.', true], ['I will take it out past the Hedge.', false], ['Keep it. It is yours.', true]];
     let round = null;
     for (const [k, [answer, rung]] of PLAYS.entries()) {
       const r = await page.evaluate(([answer, rung, k, SKIP]) => {
@@ -177,6 +177,13 @@ for (const q of PACK.quests) for (const r of q.rules) for (const f of r.then) { 
     }
 
     if (round) same(round.length, 0, 'he never stops to strike within five cells of the stair');
+
+    // ---------------------------------------------------------------- the town does not speak down here
+    await page.evaluate(() => { if (String(G.mapId).startsWith('mod:')) MODS.leave(); window.TOWN = []; const _m = msg; msg = function (t) { TOWN.push([G.mapId, String(t)]); return _m.apply(this, arguments); }; G.day = 11; G.tod = 0.5; loadMap('oakhaven'); G.state = 'play'; });
+    await page.waitForTimeout(6000); const square = await page.evaluate(() => TOWN.splice(0).map((l) => l[1]).join(' ')); ok(/Massday market/.test(square), 'on Massday the market is spoken of in the square');
+    await page.evaluate(() => { G.day = 19; loadMap('oakhaven'); G.state = 'play'; MODS.enter('under_oakhaven', 'unbound', { fresh: true }); }); await page.waitForTimeout(7000);
+    same(await page.evaluate(() => { const t = TOWN.filter((l) => l[0].startsWith('mod:') && l[1] !== G.map.name).map((l) => l[1]); MODS.leave(); return t; }), [], 'and if you go straight down, it is not spoken of in the vault');
+    if (process.env.UNDER227_ONLY === 'door') { console.log('PASS under227a: the door only'); return; }
 
     // ---------------------------------------------------------------- every line, and the door
     const heard = new Set(await page.evaluate(() => HEARD.map((t) => t.replace(/\s+/g, ' ').trim())));

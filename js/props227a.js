@@ -29,7 +29,7 @@ const PROPS227A = (() => {
   const reduced = () => { try { return !!(GFX.reduceMotion || GFX.reducedMotion || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)); } catch (e) { return false; } };
   const C = {
     stone: [0.40, 0.385, 0.35], stoneDark: [0.27, 0.26, 0.24], river: [0.56, 0.575, 0.55], linen: [0.80, 0.76, 0.66], household: [0.70, 0.66, 0.56], shawl: [0.78, 0.72, 0.60],
-    red: [0.48, 0.17, 0.13], blue: [0.22, 0.28, 0.42], grey: [0.42, 0.40, 0.37], coat: [0.33, 0.24, 0.16], black: [0.16, 0.15, 0.16], blanket: [0.34, 0.215, 0.165], sack: [0.50, 0.42, 0.29],
+    red: [0.48, 0.17, 0.13], blue: [0.22, 0.28, 0.42], grey: [0.42, 0.40, 0.37], coat: [0.33, 0.24, 0.16], black: [0.16, 0.15, 0.16], blanket: [0.335, 0.235, 0.19], sack: [0.50, 0.42, 0.29],
     skin: [0.60, 0.55, 0.47], hair: [0.47, 0.44, 0.40], hairDark: [0.27, 0.2, 0.14], oak: [0.36, 0.26, 0.17], oakDark: [0.23, 0.165, 0.11], iron: [0.17, 0.165, 0.17], tin: [0.56, 0.57, 0.58], brass: [0.58, 0.44, 0.2],
     leather: [0.25, 0.165, 0.10], wool: [0.72, 0.68, 0.57], woolWet: [0.36, 0.345, 0.30], straw: [0.70, 0.58, 0.32], leaf: [0.30, 0.42, 0.17], chalk: [0.40, 0.40, 0.37], brick: [0.42, 0.22, 0.16],
     crock: [0.50, 0.36, 0.23], glass: [0.50, 0.66, 0.44], glassGold: [0.76, 0.70, 0.40], withy: [0.46, 0.34, 0.19], paper: [0.82, 0.78, 0.66], bread: [0.56, 0.36, 0.17], tallow: [0.84, 0.78, 0.6],
@@ -133,7 +133,7 @@ const PROPS227A = (() => {
   const PLAIN = [{ col: 'household' }, { col: 'linen' }, { col: 'grey' }, { col: 'sack' }];
   const WHO = {
     d1: { cloth: 'linen', check: 'blue', hem: true }, d2: { cloth: 'shawl', fringe: true, plait: true }, d3: { lift: 2.1, cloth: 'grey', len: 0.78, body: 0.84, boots: true }, d4: { cloth: 'black', to: 0.19, len: 0.86, body: 0.60, head: 'hair', collar: true, box: true },
-    d5: { cloth: 'coat', to: 0.18, head: 'hairDark', buttons: true, cup: true }, d6: { barrow: true, cloth: 'sack' }, d7: { cloth: 'household', key: true }, d8: { cloth: 'linen', straw: true }, d9: { lift: 2.3, cloth: 'blanket', square: true, stripe: true, strip: true },
+    d5: { cloth: 'coat', to: 0.18, head: 'hairDark', buttons: true, cup: true }, d6: { barrow: true, cloth: 'sack' }, d7: { cloth: 'household', key: true }, d8: { cloth: 'linen', straw: true }, d9: { lift: 2.0, cloth: 'blanket', square: true, stripe: true, strip: true },
   };
   // the cloth, as a sheet over the body and down over the ledge's lip; `sh` is how much it trembles, at `t`
   function cloth(M, F, L, D, z, w, sh, t) {
