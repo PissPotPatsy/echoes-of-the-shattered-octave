@@ -1,5 +1,5 @@
-// Under Oakhaven: the shut vault. Nine families each carried one of their dead down here by night, and each thought it was
-// the only one. (Phase 227; the design's section 1. Book Four l.1681: "People had dug up their own grandmothers in the first
+// Under Oakhaven: the shut vault. Nine families each carried one of their dead down here by night, heard the others, and
+// said nothing. (Phase 227; the design's section 1. Book Four l.1681: "People had dug up their own grandmothers in the first
 // year because of the humming." Where they took them is ours.) Made into the pack by tools/cymatic/furnish.mjs.
 const on = (flag) => ({ flag }), off = (flag) => ({ flag, is: false });
 const all = (...c) => ({ all: c });
@@ -142,7 +142,7 @@ export default {
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', solid: false, x: 3.6, y: 33.3 },
       ...shelves,
       // ---- three ways that end at a shelf with nobody on it. Nothing hums in them: whoever goes by ear walks past
-      ...[[28.5, 13.28, 'A shelf, swept, and a blanket folded on it. A scrap of paper under a stone: I could not leave him with strangers. He is back in the churchyard, and I have told nobody.'],
+      ...[[28.5, 13.28, 'A shelf, swept, and a blanket folded on it. A scrap of paper under a stone: I could not leave him with strangers. He is back in the churchyard, and deeper, and I have told nobody.'],
         [3.28, 27.5, 'The cloth is folded in four, the way you fold it for the next wash. Somebody carried her down, and stood here, and carried her up again.'],
         [15.5, 2.28, 'A shelf cut out of the wall and never used. Two candle-ends. Whoever cut it sat here a night, and went home.'],
       ].map(([x, y, look], i) => ({ kind: 'prop', sprite: 'p227_laid_quiet', id: `e${i + 1}`, label: 'An empty shelf', look, x, y })),
@@ -164,7 +164,7 @@ export default {
       rule('o_stone', talk, all(on('u_paid'), off('u_done')), [say(LAST)], false),
       rule('o_pay', talk, on('u_roll'), [say('Each of them left a coin on the stair, for the digger. It is always done. You did the digging.'), { do: 'gold', amount: 9 }, say(LAST), set('u_paid')]),
       rule('o_roll', talk, all(on('u_met'), on('u_nine')), [
-        say('He has his hat off. He asks you which was the last, and you tell him: by the far wall, under the good blanket.'),
+        say('He has his hat off. He asks you whether the blanket was straight, and you tell him that it was.'),
         say('My mother. I took her up myself. I was the sexton, and I was the first of any of them, and I told nobody. Then I found I had company.'),
         say('That strip was the first jaw I ever bound. I tied it too loose. I have tied them tight since.'),
         { do: 'card', title: 'The nine', lines: [
@@ -172,14 +172,14 @@ export default {
           'He stops there, and folds the paper. Then he says it without the paper. Averil Pale.'] },
         log('The nine under the churchyard are quiet. The last was the sexton\'s mother. He has something more to ask me.'), set('u_roll')]),
       rule('o_one', talk, all(on('u_met'), on('u_eight'), off('u_nine')), [say('There is one left. I can feel it in my boots. It is by the far wall, at the west end, and it is the lowest of them. I would sooner you went than I.')], false),
-      rule('o_sung', talk, all(on('u_met'), on('u_five'), on('u_dirge'), off('u_eight')), [say('It has stopped, whatever it was. I heard it stop. There are more of mine than that. Go on by ear.')], false),
+      rule('o_sung', talk, all(on('u_met'), on('u_five'), on('u_dirge'), off('u_eight')), [say('It has stopped, whatever it was. I heard it stop. Mine are still at it, some of them. Go on by ear.')], false),
       rule('o_many', talk, all(on('u_met'), on('u_five'), off('u_dirge'), off('u_nine')), [say('Something has come in at the west end, where there are no lamps. It is not one of mine. It has a burying to sing and nobody to sing it over. If it starts on you, sing across it.')], false),
       rule('o_few', talk, all(on('u_met'), on('u_one'), off('u_five')), [{ do: 'ask', text: 'That is fewer. I can hear the difference. I did not think I should be able to.', options: ASKS }], false),
       rule('o_wait', talk, all(on('u_met'), off('u_one')), [{ do: 'ask', text: GREET, options: ASKS }], false),
       rule('o_meet', talk, off('u_met'), [say(GREET),
         { do: 'ask', text: 'You can hear it. Good. Then it is not only me. That is people, humming. They went into the churchyard in the first year, before I knew to bind a jaw. The turf lay flat over them then. It was only the sound. And one night after another somebody came with a spade and took one up.', options: ASKS },
         log('Orrin Pale has a vault under the churchyard with nine of Oakhaven\'s dead in it, and they hum. I am to quiet them, a stone on each tongue.'), set('u_met')]),
-      rule('basket', use('basket'), on('u_met'), [say(BASKET), say('Look at a shelf, and then do it. Stand still until it is done.'), set('u_basket')]),
+      rule('basket', use('basket'), on('u_met'), [say(BASKET), say('Look at a shelf. Then use it again, and stand still until it is done.'), set('u_basket')]),
       // how many are quiet
       rule('one', state, many(1, Q), [set('u_one')]),
       rule('five', state, many(5, Q), [set('u_five'), log('Five are quiet. Something else has begun to sing, in the west passage.')]),

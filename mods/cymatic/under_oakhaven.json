@@ -201,7 +201,7 @@
           "y": 13.28,
           "id": "e1",
           "label": "An empty shelf",
-          "look": "A shelf, swept, and a blanket folded on it. A scrap of paper under a stone: I could not leave him with strangers. He is back in the churchyard, and I have told nobody."
+          "look": "A shelf, swept, and a blanket folded on it. A scrap of paper under a stone: I could not leave him with strangers. He is back in the churchyard, and deeper, and I have told nobody."
         },
         {
           "kind": "enemy",
@@ -823,20 +823,6 @@
         },
         {
           "kind": "prop",
-          "sprite": "p227_fleece",
-          "x": 1.3,
-          "y": 11.4,
-          "id": "f4_back",
-          "label": "A dry fleece",
-          "look": "You hang it on his peg, and wrap it as he had it. The chalk is still good.",
-          "solid": false,
-          "if": {
-            "flag": "d_hung",
-            "is": true
-          }
-        },
-        {
-          "kind": "prop",
           "sprite": "p227_peg",
           "x": 1.3,
           "y": 11.4,
@@ -872,6 +858,20 @@
           }
         },
         {
+          "kind": "prop",
+          "sprite": "p227_sacks",
+          "x": 1.45,
+          "y": 11.4,
+          "id": "sacks_back",
+          "label": "Wool-sacks",
+          "look": "Wool-sacks, stacked to your chin, and every one of them dry.",
+          "scale": 0.7,
+          "if": {
+            "flag": "d_hung",
+            "is": true
+          }
+        },
+        {
           "kind": "enemy",
           "type": "mites",
           "x": 3.4,
@@ -887,8 +887,16 @@
           "look": "His wool. You have not put it back.",
           "scale": 0.7,
           "if": {
-            "flag": "d_found",
-            "is": true
+            "all": [
+              {
+                "flag": "d_found",
+                "is": true
+              },
+              {
+                "flag": "d_hung",
+                "is": false
+              }
+            ]
           }
         },
         {
@@ -1254,7 +1262,7 @@
           "then": [
             {
               "do": "say",
-              "text": "He has his hat off. He asks you which was the last, and you tell him: by the far wall, under the good blanket."
+              "text": "He has his hat off. He asks you whether the blanket was straight, and you tell him that it was."
             },
             {
               "do": "say",
@@ -1342,7 +1350,7 @@
           "then": [
             {
               "do": "say",
-              "text": "It has stopped, whatever it was. I heard it stop. There are more of mine than that. Go on by ear."
+              "text": "It has stopped, whatever it was. I heard it stop. Mine are still at it, some of them. Go on by ear."
             }
           ]
         },
@@ -1526,7 +1534,7 @@
             },
             {
               "do": "say",
-              "text": "Look at a shelf, and then do it. Stand still until it is done."
+              "text": "Look at a shelf. Then use it again, and stand still until it is done."
             },
             {
               "do": "setFlag",
@@ -2953,11 +2961,11 @@
                 },
                 {
                   "text": "Where is it?",
-                  "say": "He made four bundles. He said they would find one and stop looking, and if they found two they would be sure. He chalked them for me. He always talked to me in chalk. The house had to be so quiet."
+                  "say": "He made four bundles. He said they would find one and stop looking, and if they found two they would be sure. He chalked them for me, words and pictures, and you will want all of them. He always talked to me in chalk. The house had to be so quiet."
                 },
                 {
                   "text": "What if it rings?",
-                  "say": "Bronze answers bronze. If he knocks near it while it is swinging, it will say so. Stand still when he knocks, and hold it against you. And do not run."
+                  "say": "Bronze answers bronze. If he knocks near it while it is swinging, it will say so. He goes by his ears. Stand still when he is near, and hold it against you. And do not run."
                 }
               ]
             }
@@ -2993,11 +3001,11 @@
                 },
                 {
                   "text": "Where is it?",
-                  "say": "He made four bundles. He said they would find one and stop looking, and if they found two they would be sure. He chalked them for me. He always talked to me in chalk. The house had to be so quiet."
+                  "say": "He made four bundles. He said they would find one and stop looking, and if they found two they would be sure. He chalked them for me, words and pictures, and you will want all of them. He always talked to me in chalk. The house had to be so quiet."
                 },
                 {
                   "text": "What if it rings?",
-                  "say": "Bronze answers bronze. If he knocks near it while it is swinging, it will say so. Stand still when he knocks, and hold it against you. And do not run."
+                  "say": "Bronze answers bronze. If he knocks near it while it is swinging, it will say so. He goes by his ears. Stand still when he is near, and hold it against you. And do not run."
                 }
               ]
             },
@@ -3164,7 +3172,7 @@
             },
             {
               "do": "say",
-              "text": "Three knocks, and this time nothing between you and them but the drain. He has come round. Keep to the wall and stand quite still, and he will go by you."
+              "text": "Three knocks, and this time no wall between you and them. He is in this drain now. When he is near, keep to the side and stand quite still, and he will go by you."
             }
           ]
         },
@@ -3261,7 +3269,7 @@
             },
             {
               "do": "say",
-              "text": "You hang it on his peg, and wrap it as he had it. The chalk is still good."
+              "text": "You hang it on his peg, and wrap it as he had it, and stack the sacks in front."
             },
             {
               "do": "journal",

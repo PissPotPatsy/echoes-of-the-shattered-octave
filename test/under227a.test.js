@@ -130,7 +130,7 @@ for (const q of PACK.quests) for (const r of q.rules) for (const f of r.then) { 
       same(r.dirge.slice(0, 5), [false, false, false, false, true], T + 'the Dirge is not there at four, and is there at five');
       ok(/That is fewer/.test(r.talk4.join(' ')) && /come in at the west end/.test(r.talk5.join(' ')) && /It has stopped, whatever it was/.test(r.talk6.join(' ')) && !/come in at the west/.test(r.talk6.join(' ')) && /There is one left/.test(r.talk8.join(' ')), T + 'he hears it change, he does not warn of a Dirge that is dead, and he says when one is left');
       ok(/cannot hear it for the others/.test(r.mask[0]) && !r.mask9 && r.open9 && r.mask[1].length === 1 && r.mask[1][0] <= 0.1 && r.quiet9 === 0, T + 'the ninth is masked until the eighth is quiet, and then nothing hums ' + JSON.stringify([r.mask, r.quiet9]));
-      ok(r.nine && /by the far wall/.test(r.roll.join(' ')) && r.rolled, T + 'nine quiet, and the roll is read');
+      ok(r.nine && /whether the blanket was straight/.test(r.roll.join(' ')) && r.rolled, T + 'nine quiet, and the roll is read');
       same([r.paid, r.paidAgain], [9, 9], T + 'nine sovereigns, once'); ok(/stone in the basket yet/.test(r.again.join(' ')), T + 'and one stone over');
       ok(r.done && r.set && /Go on up/.test(r.last.join(' ')), T + 'the stone is set over the stair, and he sits down to it'); same(r.kept, [true, true, true, true], T + 'it is so when you come back');
       console.log(`     ${r.time} seconds of play to the ninth, ${r.end} to the end, without reading or fighting`);
@@ -165,7 +165,7 @@ for (const q of PACK.quests) for (const r of q.rules) for (const f of r.then) { 
         if (!B.go(e, W)) o.log.push('cannot walk home from ' + [c.x.toFixed(1), c.y.toFixed(1), p.x.toFixed(1), p.y.toFixed(1), p.state, G.state, Math.round(B.t)].join(' '));
         o.home = Math.round(B.t - t0); o.rang = B.on('d_rang'); o.hurt = Math.round(B.hurt); o.hounds = Math.max(o.hounds || 0, G.ents.filter((e) => e.kind === 'enemy' && e.type === 'hound' && !e.dead).length); if (how === 'runs') { killEnemy(p); for (const h of G.ents) if (h.type === 'hound' && !h.dead) killEnemy(h); B.step(3); }
         o.give = B.talk(); o.ask = B.options(); o.picked = B.pick(answer); B.bye(); B.step(5); o.inv = [B.inv('bell'), B.inv('reedbell')]; o.done = B.on('d_done');
-        if (/safest/.test(answer)) { o.asks = B.talk(); B.bye(); const g = B.thing('peg'); B.go(g); breakOff(g); o.let = B.on('d_hung'); B.use(g); B.step(110); o.inv = [B.inv('bell'), B.inv('reedbell')]; o.done = B.on('d_done'); const back = B.thing('f4_back'); if (back) { B.use(back); B.step(3); } o.back = !!back; }
+        if (/safest/.test(answer)) { o.asks = B.talk(); B.bye(); const g = B.thing('peg'); B.go(g); breakOff(g); o.let = B.on('d_hung'); B.use(g); B.step(110); o.inv = [B.inv('bell'), B.inv('reedbell')]; o.done = B.on('d_done'); const back = !B.thing('sacks_by') && !B.thing('f4') && B.thing('sacks_back'); if (back) { B.use(back); B.step(3); } o.back = !!back; }
         o.last = B.talk(); B.bye(); o.end = Math.round(B.t); MODS.leave(); B.enter('drains', false); o.kept = [B.on('d_done'), !B.thing('f4')]; return o;
       }, [answer, how, all, k]);
       const T = `the drains, one who ${how}, "${answer}": `, rung = how !== 'obeys';
@@ -178,7 +178,7 @@ for (const q of PACK.quests) for (const r of q.rules) for (const f of r.then) { 
       if (how === 'runs') ok(r.rang && r.saw.length === 1 && r.hurt > 0, T + `run and it speaks, and he comes, and it costs you (${r.hurt})`);
       if (how === 'fights') ok(r.rang && r.dead && r.noise > 7 && r.hounds >= 1, T + `strike a blow with her in your arms and she rings, and it brings the hounds (${r.hounds})`);
       ok((rung ? /I heard her, she says/ : /That is him coming up the row/).test(r.give.join(' ')) && !(rung ? /coming up the row/ : /I heard her/).test(r.give.join(' ')) && r.ask.length === 3 && r.picked, T + 'she swings it with its tongue held, and asks'); if (rung) ok(/You met him, then/.test(r.give.join(' ')), T + 'she does not ask about the Proctor');
-      same(r.inv, /past the Hedge/.test(answer) ? [0, 1] : [0, 0], T + 'the bell goes where you said'); ok(r.done && /Mind the third step/.test(r.last.join(' ')), T + 'and she minds you of the step'); if (/safest/.test(answer)) { ok(r.back && /never wrong about a wall/.test(r.asks.join(' ')), T + 'it hangs on his peg again'); same(r.let, false, T + 'step back and you have it still'); } same(r.kept, [true, true], T + 'it is so when you come back');
+      same(r.inv, /past the Hedge/.test(answer) ? [0, 1] : [0, 0], T + 'the bell goes where you said'); ok(r.done && /Mind the third step/.test(r.last.join(' ')), T + 'and she minds you of the step'); if (/safest/.test(answer)) { ok(r.back && /never wrong about a wall/.test(r.asks.join(' ')), T + 'it hangs on his peg again, with the sacks in front'); same(r.let, false, T + 'step back and you have it still'); } same(r.kept, [true, true], T + 'it is so when you come back');
     }
 
     // ---------------------------------------------------------------- the town does not speak down here
