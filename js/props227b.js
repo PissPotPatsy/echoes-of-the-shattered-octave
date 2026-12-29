@@ -182,7 +182,7 @@ const PROPS227B = (() => {
     for (const k in SP) if (!Engine.sprites[k]) { const [w, h, hs, fn] = SP[k], up = HANG[k.slice(5)] || HANG[k.slice(5).replace(/[0-9]+$/, '')] || 0; try { Engine.addSprite(k, { w, h, hs, cx: 0.5, dy: -up / hs, data: draw(w, h, fn) }); } catch (e) { warnOnce('sprite ' + k, e); } }
   }
   paint();
-  if (typeof document !== 'undefined' && document.head && !document.getElementById('p227b-style')) { const st = document.createElement('style'); st.id = 'p227b-style'; st.textContent = '#p227-hands { position: absolute; left: 50%; bottom: 25%; width: 42cqw; transform: translateX(-50%); image-rendering: pixelated; pointer-events: none; z-index: 4; animation: p227in .6s ease-out; } #game.touchmode #p227-hands { bottom: 0; width: 38cqw; } @keyframes p227in { from { opacity: 0; transform: translate(-50%, 12%); } } @media (prefers-reduced-motion: reduce) { #p227-hands { animation: none; } } #game.p227 #hint:not(:empty) { background: rgba(10,7,4,.72); padding: .1cqh .9cqw; border-radius: .3cqw; } #game.p227 #msgs .m { background: linear-gradient(90deg, rgba(10,7,4,.62), rgba(10,7,4,.5) 70%, rgba(10,7,4,0)); padding: 0 1.4cqw 0 .4cqw; }'; document.head.appendChild(st); }
+  if (typeof document !== 'undefined' && document.head && !document.getElementById('p227b-style')) { const st = document.createElement('style'); st.id = 'p227b-style'; st.textContent = '#p227-hands { position: absolute; left: 50%; bottom: 25%; width: 42cqw; transform: translateX(-50%); pointer-events: none; z-index: 4; animation: p227in .6s ease-out; } #p227-hands canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; } #game.touchmode #p227-hands { bottom: 0; width: 44cqw; } @keyframes p227in { from { opacity: 0; transform: translate(-50%, 12%); } } @media (prefers-reduced-motion: reduce) { #p227-hands { animation: none; } } #game.p227 #hint:not(:empty) { background: rgba(10,7,4,.72); padding: .1cqh .9cqw; border-radius: .3cqw; } #game.p227 #msgs .m { background: linear-gradient(90deg, rgba(10,7,4,.62), rgba(10,7,4,.5) 70%, rgba(10,7,4,0)); padding: 0 1.4cqw 0 .4cqw; }'; document.head.appendChild(st); }
 
   // ---------------------------------------------------------------- the people: the game's own painted townsman and townswoman in their own clothes
   // (js/dress182.js's painter: every zone of the painting re-coloured with its own light and shade kept, the face and the hands left alone). They are
@@ -242,20 +242,40 @@ const PROPS227B = (() => {
   // ---------------------------------------------------------------- two pairs of hands
   // While you hold a man's hands (an act begun with somebody who sits, js/mods.js) your own are seen holding them, come up from the foot of the view; and at the end of the second,
   // for as long as you stay, his fingers closed on yours. A picture over the view, in either renderer: never saved, and gone when you move.
-  const SKIN = { you: ['#8a5a3c', '#c98d64', '#e6b48c'], glass: ['#24507e', '#4f8cc0', '#a6d4ee'], him: ['#8b8580', '#c4bdb5', '#e4ded6'], warm: ['#93796a', '#cfb2a0', '#eed8c8'] };
-  function handsPic(K, glass, closed) {
-    const cap = (p, q, r, c) => { K.L([p, q], c[0], r * 2 + 1.6).L([p, q], c[1], r * 2 - 0.6).L([[p[0] - r * 0.3, p[1] - r * 0.35], [q[0] - r * 0.3, q[1] - r * 0.35]], c[2], r * 0.7); };
-    const him = SKIN[closed ? 'warm' : 'him'], hand = (s, c, sleeve) => {   // one of yours, come up from below on its own side (s: -1 left, 1 right), under his and round it
-      const X = (a) => 80 + s * a; K.P([[X(78), 112], [X(48), 112], [X(27), 70], [X(44), 60]], sleeve); K.L([[X(47), 61], [X(28), 71]], 'rgba(0,0,0,0.45)', 3); K.P([[X(43), 63], [X(29), 71], [X(18), 58], [X(30), 47]], c[1]).L([[X(43), 63], [X(30), 47]], c[0], 1.6); K.E(X(27), 52, 14, 11, c[0], s * 0.5).E(X(27), 51, 12.6, 9.6, c[1], s * 0.5).E(X(30), 48, 7, 4, c[2], s * 0.5); };
-    K.E(80, 60, 46, 15, 'rgba(0,0,0,0.38)'); const L = glass ? SKIN.glass : SKIN.you; hand(-1, L, K.G(0, 60, 0, 112, '#4a4038', '#2c2622')); hand(1, SKIN.you, K.G(0, 60, 0, 112, '#4a4038', '#2c2622'));
-    for (const s of [-1, 1]) {   // his: laid together, the fingers toward you; and closed, bent back over your thumbs
-      const X = (a) => 80 + s * a; K.P([[X(17), 16], [X(4), 15], [X(3), 30], [X(18), 31]], '#4c5058'); K.R(Math.min(X(18), X(3)), 29, 15, 3, '#2c2f34'); K.E(X(11), 41, 9.6, 12, him[0], s * 0.12).E(X(11), 40.4, 8.4, 10.8, him[1], s * 0.12).E(X(12), 36, 4.6, 4.4, him[2]);
-      for (let i = 0; i < 4; i++) { const a = 3.6 + i * 4.7; if (closed) { cap([X(a), 49 + (i === 1 ? 1 : 0)], [X(a + 3.4), 57], 2.3, him); cap([X(a + 3.4), 57], [X(a + 7.4), 53.4], 2.2, him); } else cap([X(a), 49], [X(a - 0.6), 63 + (i === 1 ? 2.4 : i === 2 ? 1.6 : i === 3 ? -2.4 : 0)], 2.3, him); }
+  // Modelled, not drawn: rounded limbs in a height-field, lit from above on the left, so that they sit beside the painted people.
+  function handsPic(glass, closed) {
+    const Z = 1.5, W = 240, H = 168, N = W * H, hgt = new Float32Array(N).fill(-99), mat = new Uint8Array(N), out = new Uint32Array(N), smax = (a, b, k) => { const u = Math.max(k - Math.abs(a - b), 0) / k; return Math.max(a, b) + u * u * k * 0.25; };
+    // one limb: a chain of joints [x, y, z, r]; its height over the paper, falling away steeply outside it
+    const limb = (J, x, y) => { let v = -99, inn = false; for (let i = 0; i + 1 < J.length; i++) { const a = J[i], b = J[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], t = cl01(((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy + 1e-6)), r = a[3] + (b[3] - a[3]) * t, z = a[2] + (b[2] - a[2]) * t, d = Math.hypot(x - a[0] - dx * t, y - a[1] - dy * t), h = d < r ? z + Math.sqrt(r * r - d * d) : z - (d - r) * 3; if (d < r) inn = true; v = v < -98 ? h : smax(v, h, 1.2); } return [v, inn]; };
+    const cl01 = (v) => Math.max(0, Math.min(1, v));
+    // a part: a body of limbs run together, and fingers each run into the body but not into each other
+    const box = (L, g) => { const b = [1e9, 1e9, -1e9, -1e9]; for (const J of L) for (const [x, y, , r] of J) { b[0] = Math.min(b[0], x - r - g); b[1] = Math.min(b[1], y - r - g); b[2] = Math.max(b[2], x + r + g); b[3] = Math.max(b[3], y + r + g); } return b; };
+    const part = (m, body, fingers, k) => { const F = (fingers || []).map((J) => [J, box([J], 0.5)]), [x0, y0, x1, y1] = box(body.concat(fingers || []), 1); for (let j = Math.max(0, Math.floor(y0 * Z)); j < Math.min(H, y1 * Z); j++) for (let i = Math.max(0, Math.floor(x0 * Z)); i < Math.min(W, x1 * Z); i++) { const x = (i + 0.5) / Z, y = (j + 0.5) / Z; let b = -99, inn = false; for (const J of body) { const [h, n] = limb(J, x, y); inn = inn || n; b = b < -98 ? h : smax(b, h, 5); } let top = inn ? b : -99; for (const [J, B] of F) { if (x < B[0] || y < B[1] || x > B[2] || y > B[3]) continue; const [h, n] = limb(J, x, y); if (n || inn) top = Math.max(top, smax(b, h, k || 2.5)); } const q = j * W + i; if (top > hgt[q]) { hgt[q] = top; mat[q] = m; } } };
+    const S = (s, L) => L.map((J) => J.map(([a, y, z, r]) => [80 + s * a, y, z, r]));
+    for (const s of [-1, 1]) {
+      // his: out of his cuffs and laid together, the fingers toward you, hanging; and closed, hooked over your thumbs
+      part(closed ? 6 : 5, S(s, [[[30, 26, -4, 8.5], [20, 38, -2, 7.5]]]));
+      part(closed ? 2 : 1, S(s, [[[19, 38, -1, 5.4], [11, 50, 1, 6.4]], [[17, 42, -1, 5], [15.5, 55, 0, 5]], [[14, 42, 0, 5], [6.5, 56, 1, 4.6]]]),
+        S(s, [0, 1, 2, 3].map((i) => { const a = 3.6 + i * 4.7, l = [0, 1.6, 0.6, -3][i]; return closed ? [[a, 58, 3, 3.3], [a + 1.2, 68 + l * 0.6, 7.5, 3.1], [a + 2.6, 73.5 + l * 0.5, 7, 2.9], [a + 3, 75.5 + l * 0.5, 3.6, 2.6]] : [[a, 58, 3, 3.3], [a - 0.2, 68 + l, 3, 3], [a - 0.6, 76 + l * 1.4, 0.5, 2.7], [a - 0.8, 81 + l * 1.8, -2.5, 2.4]]; })), 2.6);
+      // yours: up from the foot of the view on your own side, the palm against the back of his, the fingers over it, the thumb beneath his
+      const you = s < 0 && glass ? 4 : 3;
+      part(7, S(s, [[[70, 122, 0, 17], [47, 86, 1, 13]]])); part(8, S(s, [[[50.5, 91, 2, 13.4], [46.5, 84.5, 2, 12.6]]]));
+      part(you, S(s, [[[47, 86, 2, 8.6], [38, 70, 4, 9.4]], [[40, 74, 3, 8], [35, 60, 5, 7]], [[42, 78, 3, 7.4], [31, 70, 4, 6]]]),
+        S(s, [[[33, 53.5, 6.5, 4], [24, 46.5, 9.6, 3.5], [15, 45.5, 8.4, 3.1], [9.6, 46.6, 6.4, 2.7]], [[34, 58.5, 7, 4.2], [24, 52, 10.4, 3.7], [14, 51.4, 9, 3.3], [7.4, 53, 6.6, 2.8]], [[34.6, 64, 7, 4.1], [25, 58.4, 10.2, 3.6], [15.6, 57.8, 8.8, 3.2], [9.6, 59.2, 6.6, 2.7]], [[35, 69.4, 6, 3.7], [27, 64.8, 9.2, 3.2], [19.6, 64, 8, 2.8], [15, 65, 6, 2.4]],
+          [[37, 78, 3, 5], [28, 77, 4, 4], [18, 73.6, 4, 3.6], [11, 71.6, 3, 3]]]), 3);
     }
-    for (const [s, c] of [[-1, L], [1, SKIN.you]]) { const X = (a) => 80 + s * a; cap([X(26), 47], [X(closed ? 12 : 10), closed ? 47 : 44], 3.6, c); for (let i = 0; i < 3; i++) cap([X(31 - i * 2), 57 + i * 4], [X(17 - i), 66 + i * 2.6], 3, c); }   // your thumbs over the top, your fingers underneath
-    K.grit(0.06, 1, 54);
+    // the light, and what is near throwing its shade on what is under it
+    const C = { 1: [150, 138, 128], 2: [186, 140, 112], 3: [184, 128, 92], 4: [58, 108, 152], 5: [92, 74, 60], 6: [140, 88, 44], 7: [66, 56, 48], 8: [84, 70, 56] }, at = (i, j) => hgt[Math.max(0, Math.min(H - 1, j)) * W + Math.max(0, Math.min(W - 1, i))];
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const q = j * W + i, z = hgt[q], m = mat[q]; if (z < -50) continue; const g = (a, b) => { const v = at(a, b); return v < -50 ? z - 4 : v; }; let nx = (g(i - 1, j) - g(i + 1, j)) * 0.75, ny = (g(i, j - 1) - g(i, j + 1)) * 0.75;
+      let e = 0; if (m === 4) { let b1 = 9e9, b2 = 9e9, cx = 0, cy = 0; const u = i / 7, v = j / 7; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const fx = Math.floor(u) + a, fy = Math.floor(v) + b, px = fx + h2(fx, fy, 71), py = fy + h2(fx, fy, 72), d = (px - u) * (px - u) + (py - v) * (py - v); if (d < b1) { b2 = b1; b1 = d; cx = fx; cy = fy; } else if (d < b2) b2 = d; } nx = nx * 0.75 + (h2(cx, cy, 73) - 0.5) * 1.5; ny = ny * 0.75 + (h2(cx, cy, 74) - 0.5) * 1.5; e = Math.sqrt(b2) - Math.sqrt(b1) < 0.09 ? 1 : 0; }
+      const l = Math.hypot(nx, ny, 1); nx /= l; ny /= l; const nz = 1 / l; let o = 0; for (let a = 0; a < 12; a++) { const t = a * Math.PI / 6, r = a % 2 ? 4 : 8, v = at(Math.round(i + Math.cos(t) * r), Math.round(j + Math.sin(t) * r)); if (v > z + 1) o += Math.min(1, (v - z) / 9); }
+      let sh = 0; for (let a = 2; a < 14; a += 2) { const v = at(i - a, j - Math.round(a * 1.1)); if (v > z + a * 0.75) sh = Math.max(sh, Math.min(1, (v - z - a * 0.75) / 3)); }
+      const lam = Math.max(0, nx * -0.42 + ny * -0.55 + nz * 0.72), skin = m < 4, cloth = m > 4, f = (cloth ? 0.26 : 0.3) + 0.86 * lam * (1 - 0.6 * sh) - 0.05 * o * 1.1, n = 1 + (vn(i, j, cloth ? 3 : 5, 60 + m) - 0.5) * (cloth ? 0.3 : 0.14) + (h2(i, j, 61) - 0.5) * (cloth ? 0.16 : 0.07);
+      const spec = m === 4 ? Math.pow(lam, 12) * 70 + e * 38 : skin ? Math.pow(lam, 16) * 26 : 0, k = Math.max(0.1, f) * n, c = C[m], deep = skin ? 1 - Math.min(1, f) : 0;
+      const r8 = cl(c[0] * k * (1 + 0.1 * deep) + spec), g8 = cl(c[1] * k * (1 - 0.1 * deep) + spec * 0.95), b8 = cl(c[2] * k * (1 - 0.16 * deep) + spec * 0.85), low = j > H - 16 ? (H - j) / 16 : m === 5 || m === 6 ? cl01((j - 26) / 22) : 1; out[q] = ((Math.round(255 * low) << 24) | (b8 << 16) | (g8 << 8) | r8) >>> 0; }
+    return { w: W, h: H, data: out };
   }
-  for (const g of [0, 1]) for (const c of [0, 1]) SP['p227_held' + g + c] = [160, 112, 0.36, (K) => handsPic(K, g, c)];
+  const HELD = {}, heldPic = (glass, closed) => { const k = (glass ? 1 : 0) + ' ' + (closed ? 1 : 0); return HELD[k] || (HELD[k] = handsPic(glass, closed)); };   // made when first wanted, and kept
   paint();
   let held = null;
   function hands(dt) {
@@ -265,9 +285,9 @@ const PROPS227B = (() => {
       if (held.act) { held.act = false; const n = G.map.entities.find((e) => sits(e) && !e.hidden && e.id === String(held.on.id).replace(/_cold$/, '_held') && Math.hypot(e.x - held.on.x, e.y - held.on.y) < 0.6 && e !== held.on); held.done = n || null; }
       if (!held.done || Math.hypot(c.x - held.x, c.y - held.y) > 0.5 || (held.t += dt || 0) > 40) { drop(); return; }
     }
-    if (!held) return; const e = held.done || held.on, glass = !!(G.player && G.player.glass > 0), k = 'p227_held' + (glass ? 1 : 0) + (held.done ? 1 : 0); if (!Engine.sprites[k]) return;
-    if (!held.pic) { const host = document.getElementById('game'); if (!host) return; const v = document.createElement('canvas'); v.id = 'p227-hands'; v.setAttribute('role', 'img'); host.appendChild(v); held.pic = v; }
-    if (held.k !== k) { const sp = Engine.sprites[k], v = held.pic, q = v.getContext('2d'); v.width = sp.w; v.height = sp.h; const im = q.createImageData(sp.w, sp.h); im.data.set(new Uint8Array(sp.data.buffer, sp.data.byteOffset, sp.data.byteLength)); q.putImageData(im, 0, 0); held.k = k; v.setAttribute('aria-label', held.done ? 'His fingers, closed on yours' : 'His hands, in yours'); }
+    if (!held) return; const e = held.done || held.on, glass = !!(G.player && G.player.glass > 0), k = (glass ? 1 : 0) + ' ' + (held.done ? 1 : 0);
+    if (!held.pic) { const host = document.getElementById('game'); if (!host) return; const v = document.createElement('div'); v.id = 'p227-hands'; v.setAttribute('role', 'img'); v.appendChild(document.createElement('canvas')); host.appendChild(v); held.pic = v;   /* (in a box: js/phone131.js spreads every canvas of #game itself over a whole phone) */ }
+    if (held.k !== k) { const sp = heldPic(glass, !!held.done), v = held.pic, cv = v.firstChild, q = cv.getContext('2d'); cv.width = sp.w; cv.height = sp.h; const im = q.createImageData(sp.w, sp.h); im.data.set(new Uint8Array(sp.data.buffer, sp.data.byteOffset, sp.data.byteLength)); q.putImageData(im, 0, 0); held.k = k; v.style.filter = /_(cold|held)$/.test(String(e.id)) ? 'brightness(.62)' : 'sepia(.22) brightness(.92)';   /* the light he sits in */ v.setAttribute('aria-label', held.done ? 'His fingers, closed on yours' : 'His hands, in yours'); }
   }
   function drop() { if (held && held.pic) held.pic.remove(); held = null; }
 

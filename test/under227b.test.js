@@ -158,10 +158,10 @@ for (const P of PACKS) {
             MODS.leave(); B.enter('sandway', false); o.kept = [B.on('sa_done'), !!B.thing('board2'), !B.thing('bill'), !!B.P('soraya_after')]; return o;
           } finally { Math.random = rn; }
         }, [k, how]);
-        ok(r.apart > 2.5, `the way-bill is ${r.apart.toFixed(1)} cells from anything else to be used`); const T = `the sand-way, one who ${how === 'careful' ? 'is careful' : how}: `; assert.ok(!r.why, r.why); same(r.bad, [], T + 'out to the turning and back'); ok(r.far > 55, T + `the way-bill is ${r.far} cells out`); same(r.own, 3, T + 'three hounds of the road\'s own'); same([r.bill, r.every], [1, 20], T + 'the way-bill, and the sand quicker behind you');
+        ok(r.apart > 2.5, `the way-bill is ${r.apart.toFixed(1)} cells from anything else to be used`); const T = `the sand-way, one who ${how === 'careful' ? 'is careful' : how}: `; assert.ok(!r.why, r.why); same(r.bad, [], T + 'out to the turning and back'); ok(r.far > 55, T + `the way-bill is ${r.far} cells out`); same(r.own, 2, T + 'two hounds of the road\'s own'); same([r.bill, r.every], [1, 20], T + 'the way-bill, and the sand quicker behind you');
         ok(r.options.length === 3 && r.more.includes('That was six years ago.'), T + 'she can be asked, and then asked the other thing'); same(r.answers.length, 2, T + 'two things to tell her'); same(r.told, [k === 'b', k === 's'], T + 'and one told'); same(r.paid, 25, T + 'the fee'); ok(/Open-ended/.test(r.end.join(' ')) && /rubs out NONE GIVEN/.test(r.end.join(' ')), T + 'the board'); same(r.board, [false, true], T + 'the board changes'); same(r.kept, [true, true, true, true], T + 'as it was left'); same(r.cant, [], T + 'everything can be walked to');
         console.log(`     noise ${r.peak.toFixed(1)} at the most, ${r.over.toFixed(1)} s over 7, ${r.hounds} hounds came; ${r.time} s walked and waited, ${r.words} s of words: ${((r.time + r.words) / 60).toFixed(1)} minutes`);
-        if (how === 'careful') ok(r.hounds === 0, T + 'meets only the three'); else ok(r.hounds >= 3, T + `brings ${r.hounds} more`);
+        if (how === 'careful') ok(r.hounds === 0, T + 'meets only the two'); else ok(r.hounds >= 1, T + `brings ${r.hounds} more`);
       }
     }
 

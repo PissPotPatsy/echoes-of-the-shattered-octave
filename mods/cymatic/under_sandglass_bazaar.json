@@ -549,14 +549,8 @@
           "y": 36.3,
           "id": "salt",
           "label": "Bales, under a sheet",
-          "look": "Twelve bales of salt, stacked square, and sheeted, and the sheet tied. He meant to come back for them.",
+          "look": "Twelve bales of salt, stacked square, and sheeted, and the sheet tied. The road is quiet behind them. He meant to come back for them.",
           "solid": false
-        },
-        {
-          "kind": "enemy",
-          "type": "hound",
-          "x": 3.4,
-          "y": 36.6
         },
         {
           "kind": "prop",
@@ -594,7 +588,7 @@
           "solid": false
         }
       ],
-      "danger": 0.6,
+      "danger": 0.2,
       "wallWords": [
         {
           "wall": "t_p227_sandrock",
@@ -678,6 +672,12 @@
             30,
             15,
             31
+          ],
+          [
+            1,
+            35,
+            2,
+            37
           ]
         ],
         "then": {

@@ -9,6 +9,8 @@
 // It is every 23 (20 after the way-bill), its chord ten seconds long, and the first tritone is
 // the third swell. The air is 0 to 3 at the far end, not 4.5, and a fifth adds 0.5 and a fourth 1.2: with 4.5, 1 and 2.5 a man who did exactly
 // as Soraya told him stood over 7 on a fifth, and the keys meant nothing. A tritone still adds 6: in the open at the end of the road it is 10.
+// The danger is 0.2 where the drains have 0.6: a fight with one hound takes the bar to 10 for four seconds, and at 0.6 each fight called the next (29 Dec, played three times, dead three times).
+// And there is a seventh lee, at the turning itself, behind the bales: where he waited.
 const no = (flag) => ({ flag, is: false }), yes = (flag) => ({ flag, is: true }), all = (...a) => ({ all: a });
 
 const rows = `
@@ -75,11 +77,11 @@ export default {
   key: { '#': 't_p227_sandrock', c: 't_cobble' },
   rows: drawn,
   map: {
-    id: 'sandway', name: 'The sand-way', floor: 't_p227_sand', ceil: 'c_rock', ambient: 0.5, fog: 18, music: 'dungeon', startDir: 90, danger: 0.6,
+    id: 'sandway', name: 'The sand-way', floor: 't_p227_sand', ceil: 'c_rock', ambient: 0.5, fog: 18, music: 'dungeon', startDir: 90, danger: 0.2,
     floor2: { tex: 't_flag', rects: [[30, 1, 37, 4]] },
     air: { from: [35.5, 2.5], to: [4, 35.5], low: 0, high: 3 },
     swell: { every: 23, warn: 3, lasts: 10, order: ['fifth', 'fourth', 'tritone', 'fifth', 'tritone', 'fourth', 'fifth', 'tritone'],
-      lees: [[25, 7, 26, 8], [28, 13, 29, 14], [17, 17, 18, 18], [21, 22, 22, 23], [10, 25, 11, 26], [14, 30, 15, 31]], then: { if: yes('bill'), every: 20 } },
+      lees: [[25, 7, 26, 8], [28, 13, 29, 14], [17, 17, 18, 18], [21, 22, 22, 23], [10, 25, 11, 26], [14, 30, 15, 31], [1, 35, 2, 37]], then: { if: yes('bill'), every: 20 } },
     wallWords: [
       { wall: 't_p227_sandrock', text: 'The Erg, gone to stone in layers. It is worn smooth at the height of a cart, both sides, all the way down.' },
       { wall: 't_cobble', text: 'City work. They built this end to be looked at, when there was a toll on it.' }],
@@ -112,11 +114,11 @@ export default {
       thing('cart', 'p_cart_broken', 20.4, 19.3, 'A salt-cart', 'A salt-cart with its axle gone. They took the salt off and left the cart. So there was still somebody who thought the salt was worth it.'),
       dress('p_barrel', 32.4, 7.3, 0.6, 'A driver\'s cask', 'A cask on its side. The bung is out, and the sand has gone in.'), dress('p_crate', 25.5, 11.4, 0.7, 'A lost crate', 'A crate, half under. The road takes them slowly, from the bottom.'), dress('p9p_boots', 23.4, 13.6, 0.42, 'A pair of boots', 'A driver\'s boots, worn through at the same place on both.'), dress('p227_camel', 23.5, 17.6, 1, 'A camel', 'What is left of a camel. Its halter has been taken off, and hung on the wall.'), dress('p227_place', 15.5, 23.5, 0.8, 'A saddle-cloth', 'A saddle-cloth. The colours have been blown out of it.'), dress('p_crate', 12.5, 28.4, 0.6), dress('p_barrel', 9.4, 30.4, 0.6),
       // the turning
-      thing('salt', 'p227_salt', 1.9, 36.3, 'Bales, under a sheet', 'Twelve bales of salt, stacked square, and sheeted, and the sheet tied. He meant to come back for them.'), dress('p227_salt', 1.6, 35.2, 0.85), 
+      thing('salt', 'p227_salt', 1.9, 36.3, 'Bales, under a sheet', 'Twelve bales of salt, stacked square, and sheeted, and the sheet tied. The road is quiet behind them. He meant to come back for them.'), dress('p227_salt', 1.6, 35.2, 0.85), 
       thing('bill', 'p227_waypost', 6.1, 34.9, 'A brass way-bill, on a post', undefined, { glow: 0.3, if: no('bill') }), thing('billx', 'p227_waypost2', 6.1, 34.9, 'A post, and a nail', 'The nail is bright where the brass hung.', { if: yes('bill') }),
       thing('fire', 'p227_ash', 4.6, 37.2, 'A cold fire', 'A ring of stones, and a little ash. One cup.'), thing('bones', 'p227_bones', 2.8, 38.1, 'Bones', 'Bones, in the last of the sand. No coat, no ring, nothing to say whose.'),
       thing('mouth', 'p227_sandfall', 1.5, 33.5, 'The mouth of the road', 'The mouth of the road. The sand has come down in it like a door, and all of it is moving, a grain at a time. This is where the sound comes from. It is not singing to anybody.', { voice: { kind: 'hiss', level: 0.5, reach: 12 } }), dress('p227_roll', 5.5, 37.4, 0, 'A bedroll', 'A bedroll, rolled, and strapped. It was never opened here.'),
-      { kind: 'enemy', type: 'hound', x: 11.3, y: 26.3 }, { kind: 'enemy', type: 'hound', x: 8.2, y: 37.4 }, { kind: 'enemy', type: 'hound', x: 3.4, y: 36.6 },   // three: there were four, and a beginner with bare hands died of the two by the fifth lee
+      { kind: 'enemy', type: 'hound', x: 11.3, y: 26.3 }, { kind: 'enemy', type: 'hound', x: 8.2, y: 37.4 },   // two, and each alone: with four, and again with three, a beginner with bare hands who hid from every tritone did not get home
     ],
   },
   npcs: [
