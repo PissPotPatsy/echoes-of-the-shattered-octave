@@ -13,7 +13,7 @@
 //   AIR227.tick(dt)           once a step while the game plays
 //   AIR227.floor()            what the air adds to your noise now (the bar itself stops at 10)
 //   AIR227.knocked()          null, or in the step a knock falls { x, y, n }. He strikes three blows; the first is only the warning, so n is 2, then 3
-//   AIR227.holds(ent)         true while a knocker stands to strike and to listen: whoever walks him on his round lets him stand
+//   AIR227.holds(ent)         true while a knocker stands to strike and to listen (never within five cells of the stair): whoever walks him lets him stand
 //   AIR227.hushed(x, y)       true within the reach of a `silence`: a foot there makes no sound
 //   AIR227.voices()           who is heard now, for the tests: at most four, the nearest
 //   AIR227.leave()            on going out: nothing goes on sounding
@@ -29,7 +29,7 @@ const AIR227 = (() => {
   const NEAR = 4, BEAT = 4, PI = Math.PI, ROOT = 98;                                    // four voices at once; the Beat falls "once every four seconds"
   const ADD = { fifth: 0.5, fourth: 1.2, tritone: 6 }, RATIO = { fifth: 3 / 2, fourth: 4 / 3, tritone: Math.SQRT2 };
   const KINDS = ['hum', 'drip', 'steps', 'knock', 'beat', 'hiss', 'silence'];
-  const KNOCK = { gap: 0.7, before: 0.9, after: 1.7 };                                  // seconds between his blows; how long he stands before the first, and listens after the last
+  const KNOCK = { gap: 0.7, before: 0.9, after: 1.7, clear: 5 };                                  // seconds between his blows; how long he stands before the first, and listens after the last; and how far from the stair he must be
   const STRIDE = 0.8;                                                                   // cells to a step of the shift: three steps, and one count standing
   const TX = {
     tune: 'One low note, and a thread of sand from the roof. It is tuning.', fifth: 'A fifth.', fourth: 'A fourth.', tritone: 'A tritone.', first: 'A tritone. Get in.',
@@ -59,6 +59,7 @@ const AIR227 = (() => {
       if (q.kind === 'steps') { q.path = way(map, x, y); q.at = q.path ? Math.floor(hash(q.i, 7, 1) * q.path.length * 1.99) : 0; }
       if (q.kind === 'drip') q.at = hash(q.i, 3, 5) * q.every; S.list.push(q);
     };
+    try { if (typeof PROPS227B !== 'undefined') for (const e of (map && map.entities) || []) PROPS227B.light(e); } catch (e) { /* no light but the lamps' */ }
     for (const v of spec.voices || []) add(v, num(v.x, v.ent ? v.ent.x : 0), num(v.y, v.ent ? v.ent.y : 0), v.ent);
     for (const e of (map && map.entities) || []) if (e && e.voice) add(e.voice, e.x, e.y, e);
     try { if (typeof G !== 'undefined' && G.ents !== (map && map.entities)) for (const e of G.ents || []) if (e && e.voice) add(e.voice, e.x, e.y, e); } catch (e) { /* none */ }
@@ -96,9 +97,10 @@ const AIR227 = (() => {
     return Math.min(10, n);
   }
   const swell = () => (S.run ? { ph: S.run.ph, chord: S.run.ph === 'rest' ? '' : chordOf(S.run.n), left: S.run.left, n: S.run.n } : null);
-  const give = () => (S.on ? { clock: Math.round(S.clock * 1000) / 1000, n: S.run ? S.run.n : 0, ph: S.run ? S.run.ph : 'rest', left: S.run ? S.run.left : 0 } : null);
+  const give = () => (S.on ? { clock: Math.round(S.clock * 1000) / 1000, n: S.run ? S.run.n : 0, ph: S.run ? S.run.ph : 'rest', left: S.run ? S.run.left : 0, knock: S.list.filter((q) => q.kind === 'knock' && q.start != null).map((q) => [q.i, q.k, Math.round(q.start * 1000) / 1000]) } : null);
   function take(s) {   // from the other screen: only what a clock can be
     if (!S.on || !s || typeof s !== 'object') return; if (Number.isFinite(s.clock) && s.clock >= 0 && s.clock < 1e6) S.clock = s.clock;
+    if (Array.isArray(s.knock)) for (const v of s.knock.slice(0, 8)) if (Array.isArray(v) && v.every((n) => Number.isFinite(n) && n >= 0 && n < 1e6)) { const q = S.list[v[0]]; if (q && q.kind === 'knock' && Math.abs(v[2] - v[1] * q.every) <= q.every) { q.k = v[1]; q.start = v[2]; } }
     if (!S.run || !['rest', 'tune', 'chord'].includes(s.ph) || !Number.isInteger(s.n) || s.n < 0 || s.n > 1e6 || !Number.isFinite(s.left) || s.left < 0 || s.left > 60) return;
     const was = S.run.ph + S.run.n; Object.assign(S.run, { n: s.n, ph: s.ph, left: s.left }); if (was !== s.ph + s.n) swellSound();
   }
@@ -121,11 +123,17 @@ const AIR227 = (() => {
     out.sort((a, b) => a.d - b.d || a.q.i - b.q.i); S.near = out.slice(0, NEAR);
   }
   const heard = (q) => S.near.find((n) => n.q === q) || null;
-  const voices = () => S.near.map((n) => ({ kind: n.q.kind, hz: n.q.hz.slice(), x: n.q.x, y: n.q.y, gain: n.gain, pan: n.pan, side: n.side }));
+  const voices = () => S.near.map((n) => ({ kind: n.q.kind, hz: n.q.hz.slice(), x: n.q.x, y: n.q.y, level: n.q.level, gain: n.gain, pan: n.pan, side: n.side, ent: n.q.ent }));
   const places = () => S.list.filter((q) => q.kind === 'steps').map((q) => ({ x: q.x, y: q.y, live: !!q.live, at: q.at }));
   const hushed = (x, y) => S.on && S.list.some((q) => q.kind === 'silence' && q.live !== false && alive(q) && Math.hypot(q.x - x, q.y - y) < q.reach);
   const knocked = () => S.hit;
-  function holds(ent) { for (const q of S.list) if (q.kind === 'knock' && q.ent === ent) { const t = S.clock % q.every; return S.clock > 1 && (t > q.every - KNOCK.before || (S.clock >= q.every && t < KNOCK.gap * 2 + KNOCK.after)); } return false; }
+  // A knock is due every `every` seconds of the shared clock. He stands for it first; but never within five cells of the stair: there it is put off until he is past
+  // it, and if that is too late it is let go. The next is due in its own place, whatever became of this one. q.k: which knock; q.start: when its first blow falls
+  function due(q, t) {
+    const k = Math.floor((t + KNOCK.before + 1e-6) / q.every); if (q.k !== k) { q.k = k; q.start = null; } if (k < 1 || q.start !== null) return;
+    const p = S.map && S.map.spawn; if (p && Math.hypot(q.x - p.x, q.y - p.y) < KNOCK.clear) return; const at = Math.max(k * q.every, t + KNOCK.before); if (at === k * q.every || at + KNOCK.gap * 2 + KNOCK.after <= (k + 1) * q.every - KNOCK.before) q.start = at;
+  }
+  function holds(ent) { for (const q of S.list) if (q.kind === 'knock' && q.ent === ent) return q.start != null && S.clock >= q.start - KNOCK.before - 1e-6 && S.clock < q.start + KNOCK.gap * 2 + KNOCK.after; return false; }
   const crossed = (t0, t1, per, at) => Math.floor((t1 - at) / per) > Math.floor((t0 - at) / per);   // whether a moment `at`, `at + per`... lies in this step
   function time(dt) {
     const a = S.clock, b = a + dt; S.clock = b; S.hit = null;
@@ -135,7 +143,7 @@ const AIR227 = (() => {
       if (q.kind === 'beat') { if (crossed(a, b, BEAT, 0)) { S.falls++; if (n) thud(n); shake(); cap(q, n); } }
       else if (q.kind === 'drip') { if (crossed(a, b, q.every, q.at) && n) { drop(n); cap(q, n); } }
       else if (q.kind === 'hum' || q.kind === 'hiss') { if (n && n.gain > 0.03) cap(q, n); }
-      else if (q.kind === 'knock' && b >= q.every) for (let k = 0; k < 3; k++) if (crossed(a, b, q.every, k * KNOCK.gap) && b - q.every >= k * KNOCK.gap - dt) { if (k) S.hit = { x: q.x, y: q.y, n: k + 1, ent: q.ent }; if (n) { blow(n); if (!k) cap(q, n, true); } }
+      else if (q.kind === 'knock') { due(q, b); if (q.start != null) for (let k = 0; k < 3; k++) { const at = q.start + k * KNOCK.gap; if (at > a + 1e-9 && at <= b + 1e-9) { if (k) S.hit = { x: q.x, y: q.y, n: k + 1, ent: q.ent }; if (n) { blow(n); if (!k) cap(q, n, true); } } } }
       if (q.kind === 'steps' && stepNow && count % BEAT) {                                // the shift: a step on one, two and three; on four the Beat falls, and it stands
         S.feet++; if (q.path) { const L = q.path.length, two = L * 2 - 2; q.at = (q.at + 1) % two; const p = q.path[q.at < L ? q.at : two - q.at]; q.x = p[0]; q.y = p[1]; }
         if (n) { boot(n, q.at % 2); cap(q, n); if (n.d < 7) S.dust.push({ x: q.x, y: q.y, t: b, k: 'foot' }); }

@@ -58,7 +58,7 @@ const LOOKING = [
 ];
 const sit = (npc, x, y, o) => ({ kind: 'npc', npc, x, y, face: 270, pose: 'sit', does: 'none', ...o });
 const lamp = (x, y) => ({ kind: 'prop', sprite: 'lamp', x, y }), dress = (sprite, x, y, scale, label, look) => ({ kind: 'prop', sprite, x, y, ...(scale ? { scale } : {}), ...(label ? { label, look } : {}), solid: false });
-const vent = (x, i) => ({ kind: 'prop', ...(i ? {} : { id: 'vent' }), sprite: 'p227_vent', x, y: 33.88, glow: 1, solid: false, label: 'A vent', look: 'A vent in the furnace\'s back. The brass is too hot to touch, and the rock on either side of it is exactly hot enough.', ...(i ? {} : { voice: { kind: 'beat', level: 0.7, reach: 'map' } }) });
+const vent = (x, i) => ({ kind: 'prop', ...(i ? {} : { id: 'vent' }), sprite: 'p227_vent', x, y: 33.88, glow: 0.3, solid: false, label: 'A vent', look: 'A vent in the furnace\'s back. The brass is too hot to touch, and the rock on either side of it is exactly hot enough.', ...(i ? {} : { voice: { kind: 'beat', level: 0.7, reach: 'map' } }) });
 const loaf = (who, flag, npc, say) => ({ id: `loaf_${who}`, when: { type: 'talk', npc }, once: true, if: all(yes('f_met'), no(flag)), then: [{ do: 'take', modItem: 'loaf' }, { do: 'setFlag', flag }, { do: 'say', text: say }] });
 const BE1 = 'In his hands. Both of them. There. Wilhelm, it is bread. He was twenty years in front of a white fire, and it was the fire that went out.';
 const HA1 = 'Jost. Bread. He bit my finger on Rootday, so he knows what it is for. I am not supposed to say that is good news.';
@@ -69,20 +69,20 @@ export default {
   key: { '#': 't_p227_basalt', s: 't_stone', m: 't_brass' },
   rows: drawn,
   map: {
-    id: 'warm', name: 'The Warm Wall', floor: 't_flag', ceil: 't_stone', ambient: 0.24, fog: 12, music: 'inside', startDir: 180,
+    id: 'warm', name: 'The Warm Wall', floor: 't_flag', ceil: 't_stone', ambient: 0.3, fog: 12, music: 'inside', startDir: 180,
     room: { kind: 'work', ceil: 1.25, seats: 'bench' },
     wallWords: [
       { wall: 't_brass', text: 'The back of Number Two furnace: brass plate, riveted, and warm through a coat.' },
       { wall: 't_p227_basalt', text: 'Basalt, and warm. Lean on it and you can feel the furnace breathe.' },
       { wall: 't_stone', text: 'Cold stone. The heat does not come this far along.' }],
     entities: [
-      lamp(18.5, 19.5),
+      lamp(18.5, 19.45), dress('p227_coat', 18.32, 21.5, 1.1, 'Coats on a shelf', 'Coats, folded and left. You will not want one, further in.'),
       // the oven
       { kind: 'npc', npc: 'frieda', x: 11.6, y: 24.4, face: 90, round: [[11.6, 24.4, 22], [11.7, 27, 0], [12.4, 29.6, 5], [11.7, 27, 0]], carries: 'bread', if: no('f_b4') },
       { kind: 'npc', npc: 'frieda_after', x: 11.6, y: 24.4, face: 90, round: [[11.6, 24.4, 22], [11.7, 27, 0], [12.4, 29.6, 5], [11.7, 27, 0]], carries: 'bread', if: yes('f_b4') },
-      { kind: 'prop', id: 'oven', sprite: 'p227_oven', x: 12.6, y: 22.3, glow: 0.9, solid: true, label: 'The oven', look: 'Only a hole in the back of the furnace with a door on it. It makes better bread than the Houses get.' },
-      { kind: 'prop', id: 'bread', sprite: 'p9p_bread', x: 10.4, y: 23, scale: 0.6, label: 'Loaves', solid: false, look: 'Loaves, too hot to hold. Left here an hour they go to rusk.' },
-      dress('p_barrel', 9.5, 22.4, 0, 'A flour-barrel', 'A flour-barrel. Somebody has cut a line inside it, and written: TO HERE BY MASSDAY.'), dress('p_crate', 9.5, 24.5, 0.8), dress('p227_cups', 13.4, 25.35, 1),
+      { kind: 'prop', id: 'oven', sprite: 'p227_oven', x: 12.6, y: 22.3, glow: 0.3, solid: true, label: 'The oven', look: 'Only a hole in the back of the furnace with a door on it. It makes better bread than the Houses get.' },
+      { kind: 'prop', id: 'bread', sprite: 'p9p_bread', x: 10.4, y: 23, scale: 0.5, label: 'Loaves', solid: false, look: 'Loaves, too hot to hold. Left here an hour they go to rusk.' },
+      dress('p_barrel', 9.5, 22.4, 0.65, 'A flour-barrel', 'A flour-barrel. Somebody has cut a line inside it, and written: TO HERE BY MASSDAY.'), dress('p_crate', 9.5, 24.5, 0.55), dress('p227_cups', 13.4, 25.35, 1),
       { kind: 'prop', id: 'stool', sprite: 'p227_place', x: 10.6, y: 25.3, scale: 0.7, solid: false, label: 'Frieda\'s stool', look: 'A stool with a folded sack on it. She does not sit on it much.', if: no('moved') },
       // the wall
       vent(8.9, 0), vent(10.9, 1), vent(12.95, 1), vent(15, 1),
@@ -93,12 +93,12 @@ export default {
       { kind: 'prop', id: 'beside', sprite: 'p227_place', x: 14.5, y: 33.3, solid: false, label: 'Hold his hands a while', look: 'The clean stone beside Emil. There is a folded blanket on it, and nobody has sat on the blanket.', if: all(yes('loaf3'), no('moved')) },
       { kind: 'prop', id: 'rail', sprite: 'p227_rail', x: 16.2, y: 33.3, scale: 0.8, label: 'A pipe-rail', solid: false, look: 'A pipe-rail with chalk on it: a stroke for a loaf, a stroke for a day. The Bellows keep their count on it.', if: no('rota') },
       { kind: 'prop', id: 'railx', sprite: 'p227_rail', x: 16.2, y: 33.3, scale: 0.8, label: 'A pipe-rail', solid: false, look: 'The rota is still there in chalk. EMIL. Stasisday has a name after it now. It is yours.', if: yes('rota') },
-      { kind: 'prop', sprite: 'table', x: 11.5, y: 30.4 }, { kind: 'prop', sprite: 'table', x: 13.1, y: 30.4 },
-      { kind: 'prop', id: 'mittens', sprite: 'p227_mittens', x: 15.4, y: 29.4, label: 'A box of mittens', solid: false, look: 'A box of mittens, every size and every colour. TAKE A PAIR. BRING A PAIR.' },
-      dress('p_crate', 6.5, 28.6, 0.9, 'Coal-sacks', 'Coal-sacks, stacked where the overseer would see them if he put his head in. There is no coal in them.'), dress('p_barrel', 6.6, 29.7), dress('p227_cups', 6.5, 32.3, 1), lamp(6.5, 30.9), lamp(17.4, 30.6),
+      { kind: 'prop', sprite: 'table', x: 11.5, y: 30.4 }, { kind: 'prop', sprite: 'table', x: 13.1, y: 30.4 }, dress('p227_fare', 11.4, 30.75, 1, 'The table', 'Bread, a knife, and cups that nobody has washed yet. It is eaten standing, by whoever has a hand free.'), dress('p227_fare', 13.2, 30.05, 0.9),
+      { kind: 'prop', id: 'mittens', sprite: 'p227_mittens', x: 18.35, y: 20.5, label: 'A box of mittens', solid: false, look: 'A box of mittens, every size and every colour. TAKE A PAIR. BRING A PAIR.' },
+      dress('p227_sacks', 6.5, 28.5, 1, 'Coal-sacks', 'Coal-sacks, stacked where the overseer would see them if he put his head in. There is no coal in them.'), dress('p_barrel', 6.5, 29.6, 0.6), dress('p227_cups', 6.5, 32.3, 1), lamp(6.5, 30.9), lamp(17.4, 30.6),
       { kind: 'item', item: 'tonic', x: 9.4, y: 30.8 },
       // the straw
-      { kind: 'prop', id: 'beds', sprite: 'bed', x: 1.7, y: 35, solid: false, label: 'Straw and coats', look: 'Straw and coats. Whoever has held a hand all day sleeps here all night.' }, { kind: 'prop', sprite: 'bed', x: 1.7, y: 36.7, solid: false }, dress('p97_bedroll', 3.8, 35.6), dress('p97_bedroll', 3.7, 37.3),
+      { kind: 'prop', id: 'beds', sprite: 'bed', x: 1.7, y: 35, solid: false, label: 'Straw and coats', look: 'Straw and coats. Whoever has held a hand all day sleeps here all night.' }, { kind: 'prop', sprite: 'bed', x: 1.7, y: 36.7, solid: false }, lamp(4.4, 34.6), dress('p227_roll', 3.8, 35.6), dress('p227_roll', 3.7, 37.3),
       { kind: 'prop', id: 'shelf', sprite: 'p227_cups', x: 4.6, y: 33.3, scale: 1.3, label: 'Cups on a shelf', solid: false, look: 'Cups, turned down. A tin with a slot in it, and no lock.' },
       dress('p227_coat', 1.4, 33.4, 1, 'A coat', 'A work-coat, folded, with a name in the collar in somebody else\'s stitches.'),
       // the way along, and the cold end
@@ -106,24 +106,24 @@ export default {
       sit('ilka', 26.5, 37.4, { does: 'rub', face: 0, if: no('moved') }), sit('alma', 27.3, 37.4, { if: no('moved') }),
       sit('emil_cold', 26.9, 37.4, { if: all(yes('moved'), no('held2')) }), sit('emil_held', 26.9, 37.4, { if: yes('held2') }),
       { kind: 'prop', id: 'beside2', sprite: 'p227_place', x: 26, y: 37.3, solid: false, label: 'Sit down by him and take his hands', look: 'The place beside him. It is as cold as it looks, and you know that now.', if: yes('moved') },
-      { kind: 'prop', id: 'stove', sprite: 'p227_stove', x: 28.5, y: 34.6, glow: 0.35, label: 'A stove', solid: false, look: 'It is lit. The flames stand quite still behind the bars, and there is frost on the door. Somebody has hung a card on it: DO NOT.' },
-      dress('p_crate', 24.5, 38.4, 0.8, 'A carrying-chair', 'A kitchen chair with two poles lashed under it. Ilka brought her mother down from Nine in it.'), dress('p97_bedroll', 28.6, 38.3, 0, 'A bundle', 'Two blankets and a clock. It is what they brought.'),
+      { kind: 'prop', id: 'stove', sprite: 'p227_stove', x: 28.5, y: 34.6, glow: 0.3, label: 'A stove', solid: false, look: 'It is lit. The flames stand quite still behind the bars, and there is frost on the door. Somebody has hung a card on it: DO NOT.' },
+      dress('chair', 24.5, 38.3, 0.8, 'A carrying-chair', 'A kitchen chair with two poles lashed under it. Ilka brought her mother down from Nine in it.'), dress('p227_roll', 28.6, 38.3, 0, 'A bundle', 'Two blankets and a clock. It is what they brought.'),
     ],
   },
   npcs: [
-    { id: 'frieda', name: 'Frieda, who keeps the oven', sprite: 'p150_farmwife', portrait: 'townswoman', own: true, greet: 'Still standing. Sit or carry. We have no room for looking.' },
-    { id: 'frieda_after', name: 'Frieda, who keeps the oven', sprite: 'p150_farmwife', portrait: 'townswoman', own: true, greet: 'Somebody has been at the rail with the chalk. I cannot think who.' },
-    { id: 'berta', name: 'Berta', sprite: 'p60_wom_a', portrait: 'townswoman', own: true, greet: 'Mind his feet.' },
-    { id: 'wilhelm', name: 'Wilhelm', sprite: 'p60_man_b', portrait: 'townsman', own: true, greet: 'His eyes are open. He has his hands in his lap, the way somebody put them.' },
-    { id: 'hannelore', name: 'Hannelore', sprite: 'p60_wom_b', portrait: 'townswoman', own: true, greet: 'He is not staring. It only looks like it.' },
-    { id: 'jost', name: 'Jost', sprite: 'p60_man_a', portrait: 'townsman', own: true, greet: 'Twenty, perhaps. Somebody has combed his hair with water. His jaw moves once, as if he had thought of something to chew.' },
-    { id: 'emil', name: 'Emil', sprite: 'p60_man_c', portrait: 'townsman', own: true, greet: 'An old man, sitting very straight, in the best place on the wall. Nobody is beside him. There is a hand\'s width of clean stone on either side.' },
-    { id: 'emil_cold', name: 'Emil', sprite: 'p60_man_c', portrait: 'townsman', own: true, greet: 'He is sitting where the floor is coldest, very straight, looking back at the glow of the wall.' },
-    { id: 'emil_held', name: 'Emil', sprite: 'p60_man_c', portrait: 'townsman', own: true, greet: 'Somebody has put a coat round him that was not there before.' },
-    { id: 'ilka', name: 'Ilka', sprite: 'p150_picker', portrait: 'townswoman', own: true, greet: 'Is there room?' },
-    { id: 'alma', name: 'Alma', sprite: 'townswoman', portrait: 'townswoman', own: true, greet: 'A small woman in two coats. When you come near, her head turns a little, toward the heat of you, and stays there.' },
-    { id: 'ilka_warm', name: 'Ilka', sprite: 'p150_picker', portrait: 'townswoman', own: true, greet: 'She is warm down one side. I have turned her twice, like a loaf.' },
-    { id: 'alma_warm', name: 'Alma', sprite: 'townswoman', portrait: 'townswoman', own: true, greet: 'She is sitting back against the rock. Her hands are in Ilka\'s. They are not doing anything. They do not have to.' },
+    { id: 'frieda', name: 'Frieda, who keeps the oven', sprite: 'p227_frieda', portrait: 'townswoman', own: true, greet: 'Still standing. Sit or carry. We have no room for looking.' },
+    { id: 'frieda_after', name: 'Frieda, who keeps the oven', sprite: 'p227_frieda', portrait: 'townswoman', own: true, greet: 'Somebody has been at the rail with the chalk. I cannot think who.' },
+    { id: 'berta', name: 'Berta', sprite: 'p227_berta', portrait: 'townswoman', own: true, greet: 'Mind his feet.' },
+    { id: 'wilhelm', name: 'Wilhelm', sprite: 'p227_wilhelm', portrait: 'townsman', own: true, greet: 'His eyes are open. He has his hands in his lap, the way somebody put them.' },
+    { id: 'hannelore', name: 'Hannelore', sprite: 'p227_hannelore', portrait: 'townswoman', own: true, greet: 'He is not staring. It only looks like it.' },
+    { id: 'jost', name: 'Jost', sprite: 'p227_jost', portrait: 'townsman', own: true, greet: 'Twenty, perhaps. Somebody has combed his hair with water. His jaw moves once, as if he had thought of something to chew.' },
+    { id: 'emil', name: 'Emil', sprite: 'p227_emil', portrait: 'townsman', own: true, greet: 'An old man, sitting very straight, in the best place on the wall. Nobody is beside him. There is a hand\'s width of clean stone on either side.' },
+    { id: 'emil_cold', name: 'Emil', sprite: 'p227_emil', portrait: 'townsman', own: true, greet: 'He is sitting where the floor is coldest, very straight, looking back at the glow of the wall.' },
+    { id: 'emil_held', name: 'Emil', sprite: 'p227_emil', portrait: 'townsman', own: true, greet: 'Somebody has put a coat round him that was not there before.' },
+    { id: 'ilka', name: 'Ilka', sprite: 'p227_ilka', portrait: 'townswoman', own: true, greet: 'Is there room?' },
+    { id: 'alma', name: 'Alma', sprite: 'p227_alma', portrait: 'townswoman', own: true, greet: 'A small woman in two coats. When you come near, her head turns a little, toward the heat of you, and stays there.' },
+    { id: 'ilka_warm', name: 'Ilka', sprite: 'p227_ilka', portrait: 'townswoman', own: true, greet: 'She is warm down one side. I have turned her twice, like a loaf.' },
+    { id: 'alma_warm', name: 'Alma', sprite: 'p227_alma', portrait: 'townswoman', own: true, greet: 'She is sitting back against the rock. Her hands are in Ilka\'s. They are not doing anything. They do not have to.' },
   ],
   items: [
     { id: 'loaf', name: 'loaf, wrapped in a cloth', desc: 'It is too hot to hold, and you are holding it.', kind: 'key', sprite: 'loot' },

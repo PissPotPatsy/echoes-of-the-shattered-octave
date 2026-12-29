@@ -115,7 +115,7 @@ const ASKS = [
   { text: 'What needs doing?', say: 'Number-four head. My crew. Six of them. Their hooks are down at the far end and there is nothing on them, because whatever I hang up has gone back to work by morning. Read the tally. Hang up what is theirs. Then knock them off. Nobody ever knocked them off.' },
   { text: 'Will you not come?', say: 'You cannot talk down there. I tried.' },
 ];
-const wax = (x, y, s) => ({ kind: 'prop', sprite: 'p227_wax', x, y, scale: s, glow: 0.7, solid: false, label: 'Candle-ends', look: 'Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.' });
+const wax = (x, y, s) => ({ kind: 'prop', sprite: 'p227_wax', x, y, scale: s, glow: 0.3, solid: false, label: 'Candle-ends', look: 'Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.' });
 const lamp = (x, y) => ({ kind: 'prop', sprite: 'lamp', x, y }), dress = (sprite, x, y, scale, label, look) => ({ kind: 'prop', sprite, x, y, ...(scale ? { scale } : {}), ...(label ? { label, look } : {}), solid: false });
 
 export default {
@@ -123,7 +123,7 @@ export default {
   key: { '#': 'p227_niches', b: 't_p227_basalt' },
   rows: drawn,
   map: {
-    id: 'wall', name: 'The Nine Hundred\'s Wall', floor: 't_stone', ceil: 'c_rock', ambient: 0.14, fog: 11, music: 'dungeon', startDir: 180,
+    id: 'wall', name: 'The Nine Hundred\'s Wall', floor: 't_stone', ceil: 'c_rock', ambient: 0.25, fog: 11, music: 'dungeon', startDir: 180,
     wallWords: [
       { wall: 'p227_niches', text: 'Niches, three deep, as far as the lamp goes. A glove. A cup. A boot. No bones. There was nothing to put in them.' },
       { wall: 't_p227_basalt', text: 'Black basalt, cut out of the tier in columns. It is what will stand four seconds of steam.' }],
@@ -131,38 +131,38 @@ export default {
       { kind: 'npc', npc: 'muty', x: 17.6, y: 21.6, face: 0, if: no('m_done') }, { kind: 'npc', npc: 'muty_quiet', x: 17.6, y: 21.6, face: 0, if: yes('m_done') },
       { kind: 'prop', id: 'tally', sprite: 'p227_tally', x: 17.3, y: 19.5, label: 'The tally of Number-four head', solid: false },
       { kind: 'prop', id: 'beat', sprite: 'p52_slag', x: 19.5, y: 22.5, scale: 0.5, solid: false, label: 'Slag', look: 'Slag off the Margin, let in along the foot of the wall. When the hammer falls it ticks, as a stove does.', voice: { kind: 'beat', level: 0.6, reach: 'map' } },
-      lamp(20.5, 22.45), dress('p227_breadbasket', 16.5, 22.5, 0.8, 'A basket', 'A basket of odd gloves, and on top of them a cloth with half a loaf in it. He has not touched the loaf.'),
+      lamp(20.5, 22.45), wax(17.25, 20.1, 0.7), dress('p227_breadbasket', 16.5, 22.5, 0.8, 'A basket', 'A basket of odd gloves, and on top of them a cloth with half a loaf in it. He has not touched the loaf.'),
       ...things,
       // the head of Number-four
       { kind: 'prop', id: 'seventh', sprite: 'p227_gloves', x: 38.66, y: 28.9, label: 'The seventh hook', solid: false, look: 'MUTY. Cut as deep as the others. There is a pair of gloves on the hook. They cut the whole crew before anybody had counted the living, and nobody has liked to say so to him.', if: no('gloves') },
       { kind: 'prop', id: 'seventhx', sprite: 'p227_hook7', x: 38.66, y: 28.9, label: 'The seventh hook', solid: false, look: 'MUTY. The hook is bare. That is as it should be.', if: yes('gloves') },
       { kind: 'prop', id: 'rail', sprite: 'p227_rail', x: 38.2, y: 31.6, label: 'The pipe-rail', solid: false, look: 'A pipe-rail, worn bright in one place, at the height of a hand. A shift is knocked off here. There are still bare hooks on the wall.', if: no('off') },
       { kind: 'prop', id: 'railx', sprite: 'p227_rail', x: 38.2, y: 31.6, label: 'The pipe-rail', solid: false, look: 'A pipe-rail, worn bright in one place, at the height of a hand. It is only iron now.', if: yes('off') },
-      lamp(33.5, 28.4), lamp(38.4, 32.6), dress('p227_bench', 34, 31.9, 0.8, 'The crew\'s bench', 'The crew\'s bench. Somebody has gone on mending the handles, one after another, and leaning them against the wall.'), dress('p_barrel', 33.5, 30.6), dress('p9p_boots', 34.9, 32.5, 0, 'A pair of boots', 'A pair of boots, laced, and set side by side with the toes to the wall. The soles are warm.'),
+      lamp(33.5, 28.4), lamp(38.4, 32.6), wax(34.2, 26.4, 0.5), wax(36.3, 26.4, 0.6), wax(38.4, 26.6, 0.5), wax(38.6, 28.3, 0.45), dress('p227_cups', 33.32, 30, 1.2, 'Seven cups', 'Seven cups on a shelf. Six are turned down.'), dress('p227_bench', 35.7, 29.7, 0.9, 'The crew\'s bench', 'The crew\'s bench. Somebody has gone on mending the handles, one after another, and leaning them against the wall.'), dress('p_barrel', 33.5, 30.6, 0.65), dress('p9p_boots', 34.9, 32.5, 0.42, 'A pair of boots', 'A pair of boots, laced, and set side by side with the toes to the wall. The soles are warm.'),
       // the north-west gallery, and its west end
-      { kind: 'prop', id: 'wax', sprite: 'p227_wax', x: 9.6, y: 1.6, scale: 1.2, glow: 0.8, label: 'A lump of candle-ends', solid: false, look: 'Candle-ends, pressed together into one lump as big as a calf. It has been lit at one corner, lately.' },
-      lamp(10.5, 1.4), wax(4.5, 10.5, 0.8), lamp(1.45, 7.45), dress('p9p_boots', 3.4, 10.4, 0, 'A pair of boots', 'Small boots, resoled twice. Under one lace is a folded paper with a number on it: 611.'),
+      { kind: 'prop', id: 'wax', sprite: 'p227_wax', x: 9.6, y: 1.6, scale: 1.2, glow: 0.3, label: 'A lump of candle-ends', solid: false, look: 'Candle-ends, pressed together into one lump as big as a calf. It has been lit at one corner, lately.' },
+      lamp(10.5, 1.4), wax(4.5, 10.5, 0.8), lamp(1.45, 7.45), dress('p9p_boots', 3.4, 10.4, 0.36, 'A pair of boots', 'Small boots, resoled twice. Under one lace is a folded paper with a number on it: 611.'),
       // the north-east gallery: the mothers
       { kind: 'prop', id: 'mothers', sprite: 'p227_breadbasket', x: 37.6, y: 2, label: 'A basket of gloves', solid: false, look: 'A basket of gloves, all of them left hands. A note: IF IT IS HIS, HANG IT UP. NO NEED TO SAY.' },
       { kind: 'item', item: 'honey', x: 36.9, y: 1.5 }, lamp(38.4, 4.5), wax(38.3, 1.4, 0.8), dress('p9p_pew', 35.2, 5.3, 0.6, 'A bench', 'A bench out of somebody\'s kitchen. The mothers take it in turns.'),
       // the masons' yard, and the west end
       { kind: 'prop', id: 'bench', sprite: 'p227_bench', x: 9.4, y: 27.5, label: 'A mason\'s bench', solid: false, look: 'A mason\'s bench. The last chisel is where it was put down. There was nobody else to cut.' },
       { kind: 'prop', id: 'slagtip', sprite: 'p52_slag', x: 13.3, y: 30.4, label: 'A tip of slag', solid: false, look: 'Slag off the Margin, barrowed in to face the wall with. It has had two years to go cold.' },
-      dress('p_cart_broken', 15.3, 30.3, 0.7, 'A barrow', 'A barrow with one handle gone. They finished the wall by carrying.'), dress('p_crate', 8.5, 28.5, 0.7), dress('p52_slag', 10.4, 30.6, 0.8), lamp(13.5, 27.5), { kind: 'item', item: 'tonic', x: 10.2, y: 28.4 },
+      dress('p_cart_broken', 15.3, 30.3, 0.7, 'A barrow', 'A barrow with one handle gone. They finished the wall by carrying.'), dress('p_crate', 8.5, 28.5, 0.6), dress('p52_slag', 10.4, 30.6, 0.8), lamp(12.6, 27.4), wax(8.4, 27.4, 0.6), wax(14.6, 30.5, 0.6), { kind: 'item', item: 'tonic', x: 10.2, y: 28.4 },
       { kind: 'prop', id: 'form', sprite: 'p227_form', x: 2, y: 26.4, label: 'A printed form', solid: false, look: 'A printed form for the widows, pasted to the stone. Next of kin. Number of the head. Hours worked. Cause: SEAL FAILURE. That line was printed with the rest, before anybody had looked at a seal.' },
       lamp(1.5, 28.4), dress('p9p_pew', 3.4, 25.4, 0.6, 'A bench', 'A bench under the form, for reading it sitting down.'), wax(1.4, 25.4, 0.7),
       // the south-west gallery
       { kind: 'prop', id: 'count', sprite: 'p227_count', x: 1.32, y: 37.5, label: 'A count, in chalk', solid: false, look: 'Somebody has counted the niches in chalk, in fives, the whole length of the gallery. Nine hundred. Then, after a gap, one more.' },
-      lamp(1.6, 34.6), wax(4.4, 38.4, 0.9), dress('p9p_boots', 2.6, 38.5, 0, 'A pair of boots', 'Two boots, and not a pair. Somebody did not know, and brought both.'),
+      lamp(1.6, 34.6), wax(4.4, 38.4, 0.9), dress('p9p_boots', 2.6, 38.5, 0.42, 'A pair of boots', 'Two boots, and not a pair. Somebody did not know, and brought both.'),
       // the south-east gallery
-      lamp(30.4, 34.5), wax(26.5, 37.4, 0.9), dress('p_barrel', 30.4, 38.4, 0, 'A water-barrel', 'A water-barrel, full, with a clean cloth over it. She used to carry from this.'), dress('p9p_kettle', 31.6, 38.3, 0, 'A kettle', 'A kettle, and one cup. Whoever minds this end sits here.'),
+      lamp(30.4, 34.5), wax(26.5, 37.4, 0.9), dress('p_barrel', 30.4, 38.4, 0.65, 'A water-barrel', 'A water-barrel, full, with a clean cloth over it. She used to carry from this.'), dress('p9p_kettle', 31.6, 38.3, 0.35, 'A kettle', 'A kettle, and one cup. Whoever minds this end sits here.'),
       // candle-ends in the long passages: somebody goes along them with a taper
-      wax(14.5, 12.4, 0.55), wax(17.45, 15.4, 0.6), wax(28.6, 13.4, 0.55), wax(24.5, 17.4, 0.6), wax(32.6, 8.4, 0.6), wax(19.5, 32.4, 0.6), wax(24.5, 34.6, 0.6), wax(8.6, 31.5, 0.6), wax(34.4, 34.6, 0.6),
+      wax(14.5, 12.4, 0.55), wax(17.45, 15.4, 0.6), wax(27.6, 13.4, 0.55), wax(23.6, 17.4, 0.6), wax(32.6, 8.4, 0.6), wax(19.5, 32.4, 0.6), wax(24.5, 34.6, 0.6), wax(8.6, 31.5, 0.6), wax(34.4, 34.6, 0.6),
     ],
   },
   npcs: [
-    { id: 'muty', name: 'Scrapper Muty', sprite: 'townsman', portrait: 'townsman', own: true, greet: 'Still standing! Who is that? Good. Say something. Go on.' },
-    { id: 'muty_quiet', name: 'Scrapper Muty', sprite: 'townsman', portrait: 'townsman', own: true, greet: 'He nods. He does not say anything. It seems to suit him.' },
+    { id: 'muty', name: 'Scrapper Muty', sprite: 'p227_muty', portrait: 'townsman', own: true, greet: 'Still standing! Who is that? Good. Say something. Go on.' },
+    { id: 'muty_quiet', name: 'Scrapper Muty', sprite: 'p227_muty', portrait: 'townsman', own: true, greet: 'He nods. He does not say anything. It seems to suit him.' },
   ],
   items: [
     ...CREW.map((c, i) => ({ id: `t${i + 1}`, name: c.name, desc: c.desc, kind: 'key', sprite: 'gear' })),

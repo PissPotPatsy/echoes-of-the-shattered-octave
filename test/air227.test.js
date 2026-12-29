@@ -64,10 +64,18 @@ const tests = {
     assert.equal(w.A.voices().length, 0); assert.equal(w.A.hushed(8, 1.5), true); assert.equal(w.A.hushed(1.5, 1.5), false); w.g.G.flags.q7 = true; w.run(0.3); assert.equal(w.A.hushed(8, 1.5), false);
   },
   'he knocks three times: the first is the warning, the other two are the bronze\'s'() {
-    const w = world(), e = { x: 5, y: 1.5 }; w.A.enter(w.map, { voices: [{ kind: 'knock', level: 1, reach: 14, every: 8, x: 5, y: 1.5, ent: e }] }); const hits = [], still = [];
+    const w = world(), e = { x: 9, y: 1.5 }; w.A.enter(w.map, { voices: [{ kind: 'knock', level: 1, reach: 14, every: 8, x: 9, y: 1.5, ent: e }] }); const hits = [], still = [];
     w.run(18, (t) => { e.x += 0.001; const k = w.A.knocked(); if (k) hits.push([Math.round(t * 10) / 10, k.n]); if (w.A.holds(e)) still.push(t); });
     assert.deepEqual(hits.map((h) => h[1]), [2, 3, 2, 3]); near(hits[2][0] - hits[0][0], 8, 0.11); assert.ok(still[0] < 8 && still.filter((t) => t < 12).pop() > hits[1][0] + 1, 'he stands before it, and listens after');
     w.g.G.ents = [e]; const k = w.A.knocked; assert.equal(typeof k, 'function'); w.A.leave(); assert.equal(w.A.knocked(), null);
+  },
+  'he never stops to strike within five cells of the stair: the knock is put off until he is past it, and the count goes on by the same clock'() {
+    const w = world(), e = { x: 12, y: 1.5 }; w.A.enter(w.map, { voices: [{ kind: 'knock', level: 1, reach: 40, every: 8, x: 12, y: 1.5, ent: e }] }); const at = [], stood = [];   // the stair is at (1.5, 1.5)
+    const step = (sec, x) => w.run(sec, () => { if (x !== undefined && !w.A.holds(e)) e.x = x; if (w.A.holds(e)) stood.push(e.x); const k = w.A.knocked(); if (k && k.n === 2) at.push([Math.round(w.A.S.clock * 10) / 10, k.x]); });
+    step(12, 12); assert.deepEqual(at, [[8.7, 12]]); step(5.5, 4); assert.equal(at.length, 1, 'due at sixteen, and he is at the stair'); step(2.2, 9); near(at[1][0], 17.5 + 0.9 + 0.7, 0.16, 'put off, and struck as soon as he is past it, standing first'); step(9, 9); near(at[2][0], 24.7, 0.11, 'and the next is in its own place');
+    step(20, 3); assert.equal(at.length, 3, 'one that never gets away from the stair is let go'); assert.ok(stood.every((x) => Math.abs(x - 1.5) >= 5), 'and he never stands there'); step(10, 12); const z = at[at.length - 1][0] - 0.7; near(z - Math.round(z / 8) * 8, 0, 0.11, 'the count has not slipped');
+    const b = world(), f = { x: 9, y: 1.5 }; b.A.enter(b.map, { voices: [{ kind: 'knock', level: 1, reach: 40, every: 8, x: 9, y: 1.5, ent: f }] }); const a = world(), g = { x: 4, y: 1.5 }; a.A.enter(a.map, { voices: [{ kind: 'knock', level: 1, reach: 40, every: 8, x: 4, y: 1.5, ent: g }] });
+    a.run(9); g.x = 9; a.run(0.2); b.run(3); b.A.take(JSON.parse(JSON.stringify(a.A.give()))); const ta = [], tb = []; a.run(4, () => { if (a.A.knocked()) ta.push(a.A.S.clock.toFixed(2)); }); b.run(4, () => { if (b.A.knocked()) tb.push(b.A.S.clock.toFixed(2)); }); assert.ok(ta.length === 2); assert.deepEqual(tb, ta, 'and one put off falls on both screens at once');
   },
   'the boots go out from the stair to their station and come back, and stand while the Beat falls'() {
     const w = world(); w.A.enter(w.map, { voices: [{ kind: 'steps', level: 1, reach: 16, x: 12.5, y: 1.5 }, { kind: 'beat', level: 1, reach: 'map', x: 1, y: 1 }] });
