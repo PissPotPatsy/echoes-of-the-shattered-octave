@@ -173,7 +173,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       const p = m.parts.length, MATES = [[22, 16, 0.54, 1], [62, 17, 0.54, 0.95], [11, 27, 0.56, 1.15], [73, 28, 0.56, 1.1], [18, 40, 0.6, 1.32], [66, 42, 0.6, 1.26]];
       for (const [cx, top, k, l] of MATES) for (let Y = Math.floor(top * K); Y < Math.min(H, 90 * K); Y++) for (let X = 0; X < W0; X++) {
         const px = (X + 0.5) / K, py = (Y + 0.5) / K, x = (px - cx) / k, y = (py - top) / k, half = y < 13.4 ? 10.6 * Math.sqrt(Math.max(0, 1 - ((13.4 - y) / 13.6) ** 2)) : y < 19 ? 10 : y < 23 ? 7 : 19 * Math.sqrt(clamp((y - 21) / 15, 0, 1)) - 5.5 * clamp((y - 42) / 40, 0, 1) ** 1.4; if (Math.abs(x) > half || py > 84 - 0.12 * (px - 42) ** 2 * 0.16 + 2 * sin(px * 1.7)) continue;
-        const i = Y * W + X + theirs, c = back(42 + x, Math.min(y, 71), (cx | 0) % 3 !== 0), e = half - Math.abs(x); m.owner[i] = p; m.al[i] = 1; m.data[i] = put([c[0] * 0.9, c[1] * 0.98, c[2] * 1.03], l * (e < 1.2 ? 0.6 : 1) * (y > 24 ? 0.86 - 0.003 * (y - 24) : 1) * (0.95 + 0.14 * (hash(X >> 1, Y >> 1, cx | 0) - 0.5))); m.thick[i] = Math.max(1.3, 8.5 * K * Math.sqrt(clamp(1 - (x / (half + 1)) ** 2, 0.05, 1)));
+        const i = Y * W + X + theirs, c = back(42 + x, Math.min(y, 71), (cx | 0) % 3 !== 0), e = half - Math.abs(x); m.owner[i] = p; m.al[i] = 1; m.data[i] = put([c[0] * 0.9, c[1] * 0.98, Math.min(c[2] * 1.03, 150)], l * (e < 1.2 ? 0.6 : 1) * (y > 24 ? 0.86 - 0.003 * (y - 24) : 1) * (0.95 + 0.14 * (hash(X >> 1, Y >> 1, cx | 0) - 0.5))); m.thick[i] = Math.max(1.3, 8.5 * K * Math.sqrt(clamp(1 - (x / (half + 1)) ** 2, 0.05, 1)));
       }
       m.parts.push({ name: 'mates', bone: 'crowd', segs: [], o: { back: 'mirror', ghost: true, y: -14.5 }, off: theirs, cap: 9 * K });
     }
