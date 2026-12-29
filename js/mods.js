@@ -865,7 +865,7 @@ const MODS = (() => {
         else if (f.do === 'say' && !said && two(mod)) speak(f.text);
         else if (f.do === 'journal') journal('side', f.text);
         else if (f.do === 'say') { if (said) said.push(f.text); else msg(f.text, 'voice', 7000); }
-        else if (f.do === 'give') { const id = f.item || fullId(mod.id, f.modItem); if (!ITEMS[id]) continue; let got = ''; for (let i = 0; i < f.n; i++) got = f.modItem ? (G.give(id), 'the ' + ITEMS[id].name) : gainItem(id); msg('You take ' + got + '.', 'good', 3500); Audio_.sfx.pickup(); }
+        else if (f.do === 'give') { const id = f.item || fullId(mod.id, f.modItem); if (!ITEMS[id]) continue; let got = ''; for (let i = 0; i < f.n; i++) got = f.modItem ? (G.give(id), theName(ITEMS[id].name)) : gainItem(id); msg('You take ' + got + '.', 'good', 3500); Audio_.sfx.pickup(); }
         else if (f.do === 'gold') { G.gold(f.amount); msg('You are given ' + f.amount + ' sovereigns.', 'good', 3500); }
         else if (f.do === 'setFlag') G.flags[flagKey(mod.id, f.flag)] = true;
         else if (f.do === 'spawn') spawnEnemy(mod, f);
@@ -1061,7 +1061,7 @@ const MODS = (() => {
   function gift(e) {
     const mod = here227(); if (!mod || guest() || !e || !e.m227 || !e.m227.gift || flagOn(giftKey(mod, e))) return false;
     const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return false;
-    G.flags[giftKey(mod, e)] = true; G.give(id); msg('You take the ' + ITEMS[id].name + '.', 'good', 3500); Audio_.sfx.pickup(); fire('pickup', w => w.modItem === e.m227.gift, null, mod.id, e); return true;
+    G.flags[giftKey(mod, e)] = true; G.give(id); msg('You take ' + theName(ITEMS[id].name) + '.', 'good', 3500); Audio_.sfx.pickup(); fire('pickup', w => w.modItem === e.m227.gift, null, mod.id, e); return true;
   }
   function dropGift(mod, e) {   // killed with it in his hand: it falls where he stood, so the place can always be finished
     if (!e.m227.gift || flagOn(giftKey(mod, e))) return; const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return;
@@ -1109,7 +1109,7 @@ const MODS = (() => {
   function settle227(e) {   // as he is when you come in
     const o = e.m227, n = NPCS[e.id]; if (!n) return; o.look = liveHas('spr', n.sprite) ? n.sprite : 'townsman';
     e.sprite = o.pose === 'sit' ? seat(o.look, false) : o.look; if (o.face !== undefined) e.facing = o.face * Math.PI / 180;
-    if (o.carries === 'bread' && !guest() && liveHas('spr', 'p9p_bread') && !G.map.entities.includes(o.loaf)) { o.loaf = { kind: 'deco', sprite: 'p9p_bread', x: e.x, y: e.y, scale: 0.22, yOff: -0.42, solid: false, nopick: true, transient: true, hidden: true }; G.map.entities.push(o.loaf); }
+    if (o.carries === 'bread' && !guest() && liveHas('spr', 'p9p_bread') && !G.map.entities.includes(o.loaf)) { o.loaf = { kind: 'deco', sprite: 'p9p_bread', x: e.x, y: e.y, scale: 0.11, yOff: -0.52, solid: false, nopick: true, transient: true, hidden: true }; G.map.entities.push(o.loaf); }
   }
   // straight on where the way is clear, round the corner where it is not; false when there
   function walkTo(e, o, x, y, step) {
@@ -1153,7 +1153,7 @@ const MODS = (() => {
       if (e.hidden) { if (o.loaf) o.loaf.hidden = true; continue; }
       if (!o.round) continue;
       const going = breath || onRound(e, o, dt, 0.8); if (!going && o.face !== undefined && o.leg === 0) e.facing = o.face * Math.PI / 180;
-      if (o.loaf) { const with_ = going && o.leg > 0 && o.leg <= o.far; o.loaf.hidden = !with_; o.loaf.x = e.x + Math.cos(e.facing || 0) * 0.2; o.loaf.y = e.y + Math.sin(e.facing || 0) * 0.2; }
+      if (o.loaf) { const with_ = going && o.leg > 0 && o.leg <= o.far; o.loaf.hidden = !with_; o.loaf.x = e.x + Math.cos(e.facing || 0) * 0.12; o.loaf.y = e.y + Math.sin(e.facing || 0) * 0.12; }
     }
   }
   const findMd = () => { const mod = here227(), md = mod && mod.maps.find(m => fullId(mod.id, m.id) === G.mapId); return md ? { beat227: (md.voices || []).some(v => v.kind === 'beat') || md.entities.some(e => e.voice && e.voice.kind === 'beat') } : null; };
