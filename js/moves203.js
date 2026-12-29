@@ -326,7 +326,7 @@ const MOVES203 = (() => {
         for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { const p = s.data[(y * 2 + j) * s.w + x * 2 + i], k = p >>> 24; r += (p & 255) * k; g += ((p >>> 8) & 255) * k; b += ((p >>> 16) & 255) * k; a += k; }
         if (a > 15) d[y * w + x] = (((a / 4) << 24) | (((b / a) | 0) << 16) | (((g / a) | 0) << 8) | ((r / a) | 0)) >>> 0;
       }
-      return (s._half = { w, h, data: d, hs: s.hs, cx: s.cx, dy: s.dy, paintfolk: true, air: true });
+      return (s._half = { w, h, data: d, hs: s.hs, cx: s.cx, dy: s.dy, paintfolk: true, air: true, rim: s.rim });
     }
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       let r = 0, g = 0, b = 0, n = 0;

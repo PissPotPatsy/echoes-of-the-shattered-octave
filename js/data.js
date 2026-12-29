@@ -262,6 +262,11 @@ const LOOT = {
   hound: { chance: 0.12, table: [['sovereigns', 70], ['v_scrap', 30]] },
   quiet: { chance: 0.5, table: [['v_fork', 40], ['v_signet', 30], ['a_hushcoat', 15], ['sovereigns', 15]] },
 };
+// (Phase 226) what is left where one of these falls. It is the one list of them: '' neither blood nor a body, 'body' somebody lying there who
+// does not bleed. js/look10.js (blood), js/game.js (a body to drag, or for a patrol to find) and js/hunters13.js (crows) ask here
+const LEAVES = { quiet: '', wearer: '', wearer_coda: '', weaver: '', weaverling: '', requiem: '', p94_nineteen: '', dirge: '', mites: '', hushmoth: '', drowned: 'body' };
+const leavesOf = (e) => { for (const k of [e && e.type, e && e.sprite]) if (k && Object.prototype.hasOwnProperty.call(LEAVES, k)) return LEAVES[k]; return null; };
+const bloodless = (e) => leavesOf(e) !== null, bodiless = (e) => leavesOf(e) === '';
 // strongbox tables by tier
 const CACHE = {
   1: { gold: [6, 16], table: [['a_cap', 8], ['a_gloves', 8], ['a_softboots', 7], ['a_gambeson', 7], ['w_knife', 6], ['tonic', 14], ['pellets', 10], ['bolts', 8], ['v_scrap', 12], ['honey', 10], ['a_buckler', 6]] },

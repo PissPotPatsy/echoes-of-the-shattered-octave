@@ -229,14 +229,13 @@ const LOOK10 = (() => {
   // ------------------------------------------------------------------
   //  what counts as what
   // ------------------------------------------------------------------
-  const NONE_TYPES = new Set(['quiet', 'mites', 'hushmoth', 'drowned', 'dirge']);
-  const CONSTRUCT_TYPES = new Set(['golem', 'aegis', 'horn', 'warden', 'requiem']);
+  const CONSTRUCT_TYPES = new Set(['golem', 'aegis', 'horn', 'warden']);
   const HEAVY_TYPES = new Set(['golem', 'aegis', 'pressman', 'warden']);
-  // 'none': leaves nothing (the Quiet, the Hush's moths, swarms, Hollows and the drowned);
+  // 'none': leaves nothing (js/data.js LEAVES, the Hush's own, and Hollows);
   // 'spark': constructs and glass-cored men (sparks and scorch, never blood); 'blood': everything else
   function classify(e) {
     const d = (e && e.def) || {}, t = (e && e.type) || '';
-    if (!e || d.quiet || d.hushkin || d.moth || NONE_TYPES.has(t) || (e.sprite === 'hollow' || (e._d182 && e._d182.from === 'hollow')) || e.sprite === 'ln17_hollow') return 'none';   // ln17_hollow: the Long Night's Hollow (js/longnight17.js)
+    if (!e || d.quiet || d.hushkin || d.moth || bloodless(e) || (e.sprite === 'hollow' || (e._d182 && e._d182.from === 'hollow')) || e.sprite === 'ln17_hollow') return 'none';   // ln17_hollow: the Long Night's Hollow (js/longnight17.js)
     if (d.core || CONSTRUCT_TYPES.has(t)) return 'spark';
     return 'blood';
   }
