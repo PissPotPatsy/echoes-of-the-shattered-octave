@@ -69,7 +69,19 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: Hollows and voices, and everyone's footsteps
+## New: the last voices, the Hush and the far places
+
+The last six of the people and things that will fight you now each fight in a way of their own, and that makes twenty-three.
+
+The Unended Office is a funeral that never got to its end. It goes through its five parts in order, every time, while Lyra sings. The floor draws you to it. It turns from you and goes for her, and stops at whoever stands in its way. It sings one name four times, and comes a stride nearer at each. It goes down through the floor and comes up where you were. The lamps dip, and in the dark it reaches everybody who is not beside a light. Then it stands and waits for a second voice, and there is your chance.
+
+A Wearer, in the Trial of the Narrow, does not go for you at all. It goes for the last sound it heard. Throw a stone, step off the line, and strike it from behind. But it learns: the same weapon lands whole once, and then less, and never whole again. The Phantom Weaver ties a thread to you, and half of every blow you give it comes back down the thread. Back away until it parts. The Nineteen drag slack chain over the floor of the Winch-Deep, and when the capstan creaks, do not be standing on it. The Stray in Magazine Four fights to a lullaby, and stops at the line it has forgotten.
+
+And a Quiet never strikes anybody. It hangs over you, and settles, and it is almost a comfort. Walk out from under it. It goes to a light before it goes to you, so you can now **set your lantern down** (hold U) and leave it burning there, and walk away in the dark.
+
+<img src="screenshots/p226-the-last-voices.jpg" alt="Six pictures from the game: the Unended Office standing over the player with pale faces in its ribs; the Phantom Weaver tied to the player by a white thread; a Wearer in the brazier light; the Nineteen in blue-white light, leaning on their chain; a Quiet, a shape of black smoke, leaning over the player at dusk; and the Stray with its halberd raised" width="100%">
+
+## Also new: Hollows and voices, and everyone's footsteps
 
 There is a person in a Drowned Hollow. It stands in the water washing a plate that is not there, or laying a table, or knocking at a door, and it does not see you at all. What is in it goes by what it hears. Run past, or strike something, and its hands stop, and it listens, and it screams, and its arms come down where your last sound was. Go quietly, and you can walk by. Or come close, take its wrist, and stand still and silent: the thing comes up out of its mouth and comes apart, and the person goes back to the plate.
 
@@ -1523,7 +1535,7 @@ Go to **Settings → Pages** and set **Source** to "GitHub Actions". The workflo
 | Journey needs | Esc options → Journey needs toggles hunger and sleep; switching it on starts you fed and rested |
 | Hardcore | Esc options → Hardcore run asks to confirm; one save for the run, and death ends it |
 | Weather | No input: the sky changes with the world clock, and C names it, its strength and how long it has left |
-| Lantern | U lights or puts out your lantern (it matters most indoors and at night) |
+| Lantern | U lights or puts out your lantern (it matters most indoors and at night). Hold U to set it down, E to take it up again. On a phone, the Lantern button under +, tapped or held |
 | Graphics | Esc options → Graphics & access: Original / Low / Medium / High, resolution 1x/2x, view distance, particles, upscaling, CRT curvature |
 | Camera feel | Esc options → Graphics & access: Head bob Off/Gentle, Reduce motion, No flashes |
 | Reading | Books and notes open full screen · ← → or PgUp/PgDn turn pages · + and − change the text size · touch arrows / controller shoulders or d-pad · Escape/B closes |
