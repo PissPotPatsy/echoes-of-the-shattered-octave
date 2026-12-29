@@ -87,11 +87,11 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
       for (const s of ['R', 'L']) cut('wing' + s, 62, 84, [s === 'R' ? 61 : 1, 2], (x, y) => { const a = s === 'R' ? 61 - x : x, end = 62 + 14 * noise(Math.floor(a / 3), 5) - a * 0.18 + (Math.floor(a / 9) % 2) * 7; if (y > end || y < 1.5 + 5 * sin(PI * clamp(a / 60, 0, 1)) + 2 * noise(Math.floor(a / 2), 9)) return null; const c = near(22 + (a * 0.86) % 52, 118 + y, 48); return c ? [dim(c, y > end - 1.2 ? 1.7 : 1), 1] : null; }, { back: 'mirror' });
       // its choir: the painting's own small faces, and each again with its mouth open
       FACES.forEach(([fx, fy], i) => { cut('fs' + i, 8, 10, [4, 5], (x, y) => { const c = at(x + fx - 4, y + fy - 5); return c && Math.hypot((x - 4) / 3, (y - 5) / 4.4) < 1 ? [c, 1.6] : null; });
-        cut('fo' + i, 9, 13, [4.5, 6.5], (x, y, X, Y) => { const u = (x - 4.5) / 3.6, v = (y - 6.5) / 5.6, r = Math.hypot(u, v); if (r > 1) return null; if (Math.hypot((x - 4.5) / 1.35, (y - 8.9) / 2.3) < 1 || Math.hypot((Math.abs(x - 4.5) - 1.7) / 0.85, (y - 5) / 0.75) < 1) return [rgb(14, 9, 12), 1.8]; const l = 1.04 - 0.5 * r * r - 0.14 * v + 0.1 * (noise(X, Y + i * 13) - 0.5); return [rgb(178 * l, 158 * l, 152 * l), 1.8]; }); lit('fo' + i); });
+        cut('fo' + i, 9, 13, [4.5, 6.5], (x, y, X, Y) => { const u = (x - 4.5) / 3.6, v = (y - 6.5) / 5.6, r = Math.hypot(u, v); if (r > 1) return null; if (Math.hypot((x - 4.5) / 1.35, (y - 8.9) / 2.3) < 1 || Math.hypot((Math.abs(x - 4.5) - 1.7) / 0.85, (y - 5) / 0.75) < 1) return [rgb(8, 5, 7), 1.8]; const l = 1.04 - 0.5 * r * r - 0.14 * v + 0.1 * (noise(X, Y + i * 13) - 0.5); return [rgb(142 * l, 119 * l, 106 * l), 1.8]; }); lit('fo' + i); });
       // what goes when it is half done: down the bell from the slit, and out across the ribs. In two stages
       const line = (sd, x, y, a, n, w) => { const L = []; for (let i = 0; i < n; i++) { a += (noise(i, sd) - 0.5) * 1.5; const x1 = x + cos(a) * 3.4, y1 = y + sin(a) * 3.8; L.push([x, y, x1, y1, w * (1 - 0.6 * i / n)]); x = x1; y = y1; } return L; };
       const CR = [[...line(3, 48, 49, 1.6, 9, 0.8), ...line(9, 47, 63, 2.7, 5, 0.6), ...line(11, 49, 63, 0.3, 5, 0.6)], [...line(3, 48, 49, 1.6, 17, 1), ...line(9, 47, 63, 2.7, 6, 0.8), ...line(11, 49, 63, 0.3, 6, 0.8), ...line(17, 49, 80, 2.5, 6, 0.7), ...line(23, 49, 84, 0.7, 6, 0.7), ...line(31, 46, 52, -2.7, 6, 0.6), ...line(37, 50, 52, -0.4, 6, 0.6)]], CH = [[...line(41, 47, 18, 2.5, 4, 0.7)], [...line(41, 47, 18, 2.5, 6, 0.8), ...line(47, 50, 12, 0.7, 6, 0.8), ...line(53, 46, 8, 2.2, 5, 0.6), ...line(59, 50, 24, 0.3, 4, 0.7)]];
-      for (const k of [0, 1]) { const crack = (n, w, h, x0, y0, L, th, px, py) => { cut(n, w, h, [px - x0, py - y0], (x, y) => { x += x0; y += y0; if (!at(x, y)) return null; let d = 9; for (const [a, b, c, e, r] of L) d = Math.min(d, dseg(x, y, a, b, c, e) / r); return d < 1 ? [rgb(206, 188, 250), th(x, y) + 0.9] : null; }); lit(n); }; crack('ct' + k, 42, 72, 27, 44, CR[k], (x, y) => oval(x, y, 21, y < 57 ? 0.74 : 0.78 - (y - 50) * 0.002), 48, 112); crack('ch' + k, 32, 34, 32, 1, CH[k], (x, y) => oval(x, y, hw(y), 0.98), 48, 42); }
+      for (const k of [0, 1]) { const crack = (n, w, h, x0, y0, L, th, px, py) => { cut(n, w, h, [px - x0, py - y0], (x, y) => { x += x0; y += y0; if (!at(x, y)) return null; let d = 9; for (const [a, b, c, e, r] of L) d = Math.min(d, dseg(x, y, a, b, c, e) / r); return d < 1 ? [rgb(206, 188, 250), th(x, y) + 0.9] : null; }); }; crack('ct' + k, 42, 72, 27, 44, CR[k], (x, y) => oval(x, y, 21, y < 57 ? 0.74 : 0.78 - (y - 50) * 0.002), 48, 112); crack('ch' + k, 32, 34, 32, 1, CH[k], (x, y) => oval(x, y, hw(y), 0.98), 48, 42); }
     }
     const NUM = ['wv', 'sing', 'inn', 'out', 'up', 'trail', 'wing', 'over', 'cr', 'apart', 'burst', 'bell', 'puddle'];
     function bones(T, P, c) {
@@ -131,7 +131,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
     const crackOf = (e) => { try { if (typeof ENEMY_FX === 'undefined' || GFX.enemyFx === false || e.kind !== 'enemy') return ''; const p = ENEMY_FX.phaseOf(e); return p === 2 || (p === 1 && (e._fxT || 0) > 0.55) ? 'Cb' : p === 1 ? 'Ca' : ''; } catch (err) { return ''; } };
     const F0 = make({ key: 'requiem', sprite: 'requiem', w: W0, h: H0, cx: CX, J, hipZ: 94, grip: [7, 125, 7, 140], sits: true, die: 3.8, faces: true, num: NUM, barrel: {}, states: { Ca: { cr: 1 }, Cb: { cr: 2 } }, state: crackOf, onDeath: (g, e) => { if (e) g.m203as = 'deathCb'; },
       parts: [['torso', 'torso', [[48, 40, 48, 110, 20]], { cap: 17 }], ['head', 'head', [[48, 4, 48, 30, 12]], { cap: 17 }], ['armUR', 'armUR', [[24, 62, 15, 98, 8]], { cap: 7 }], ['armFR', 'armFR', [[13, 106, 6, 148, 6]], { cap: 3 }], ['armUL', 'armUL', [[72, 62, 81, 98, 8]], { cap: 7 }], ['armFL', 'armFL', [[83, 106, 90, 148, 6]], { cap: 3 }]],
-      ghosts: [], over: PAGES(4), touch, rig: { bones, isle: 60, emit: (r, g, b, x, y) => { if (!M0 || x < W0 * 2) return false; const o = M0.owner[y * M0.W + x]; return GLOW.has(o) && r > 84; } },
+      ghosts: [], over: PAGES(4), touch, rig: { bones, isle: 60, emit: (r, g, b, x, y) => { if (!M0 || x < W0 * 2) return false; const o = M0.owner[y * M0.W + x]; return GLOW.has(o) && r > 40; } },
       guard: (F) => { Object.assign(F.STILL, { sink: -2 }); return HANDS(F, Object.assign({ twC: 0, lean: 0.03, headPitch: 0.05, sink: -2 }, LEGS), [16, 6, -64]); },
       moves(F) {
         const mk = (n, rate, keys, x) => seq(F, NUM, n, rate, keys, x), H = (q, r, l, pr, pl) => HANDS(F, q, r, l, pr, pl), OUT = [0.75, -0.35, -0.55], UPP = [0.8, -0.3, -0.2], REST = H({ sing: 0.35, lean: 0.03, headPitch: 0.05, sink: -2 }, [16, 6, -64]);
@@ -328,10 +328,10 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
         const G = F.G, mk = (n, rate, keys, x) => seq(F, NUM, n, rate, keys, x), S = (o) => Object.assign({ c1: 0.04, c2: 0.1, c3: 0.22, up: 3 }, o), T2 = 2 * PI;
         const loop = (n, period, f) => run(F, n, 6, (u) => S(Object.assign({ wv: u * T2 }, f(sin(u * T2), cos(u * T2)))), { loop: true, period });
         // hanging over you: the whole length of it bends at the hips and again at the shoulders, like smoke under a ceiling, and all its edge hangs
-        const HUNG = { c0: 0.1, c1: 0.46, c2: 1.02, c3: 1.75, up: 15, fd: -8, tail: 0.25, open: 0.55, drop: 0.6 };
+        const HUNG = { c0: 0.1, c1: 0.46, c2: 1.02, c3: 1.75, up: 36, fd: -8, tail: 0.25, open: 0.55, drop: 0.6 };
         // and settled: it has come down on both sides, round, and closes at the front. Nothing of it presses
-        const SHAWL = { c0: 0.24, c1: 0.62, c2: 1.02, c3: 1.6, up: 2, fd: 6, tail: 0, open: 0.22, hug: 0.8, drop: 1, slack: 0.04 };
-        const WRAP = Object.assign({}, SHAWL, { up: 6, open: 0.4, hug: 0.55 });
+        const SHAWL = { c0: 0.24, c1: 0.62, c2: 1.02, c3: 1.6, up: 18, fd: 6, tail: 0, open: 0.22, hug: 0.8, drop: 1, slack: 0.04 };
+        const WRAP = Object.assign({}, SHAWL, { up: 23, open: 0.4, hug: 0.55 });
         const SLACK = { c0: 1.05, c1: 1.45, c2: 1.62, c3: 1.75, up: -52, fd: -14, drop: 1, slack: 1, open: 0.1 };
         const PIN = { c0: -0.12, c1: -0.3, c2: 0.35, c3: 1.25, up: -6, fd: -9, drop: 0.9, open: 0, slack: 0.2 };
         // (it is seen as it is headed: the foot of it lags behind)
@@ -340,12 +340,12 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
           idle: loop(12, 4.8, (s, k) => ({ up: 3 + 1.8 * s, c2: 0.1 + 0.03 * k })), ready: loop(12, 3.6, (s, k) => ({ up: 4 + 1.8 * s, c1: 0.08, c2: 0.2 + 0.03 * k, c3: 0.42 })), alert: F.pose(4, [[0, G(S({}))], [1, G(S({ c1: 0.08, c2: 0.2, c3: 0.42 }))]]),
           // no step: it is drawn along by the top, and the rest comes after
           walk: loop(12, 1, (s, k) => ({ up: 6 + 1.4 * s, c0: 0.16, c1: 0.24, c2: 0.36, c3: 0.6 + 0.03 * k, tail: 0.5 + 0.05 * s, fd: 2 })),
-          settle: mk(24, 9, [[0, S({ c1: 0.08, c2: 0.2, c3: 0.42, up: 4 })], [0.4, HUNG], [0.56, Object.assign({}, HUNG, { up: 17 })], [1, WRAP]]),
-          lean: mk(16, 11, [[0, WRAP], [0.4, SHAWL], [0.7, Object.assign({}, SHAWL, { up: 0 })], [1, SHAWL]]),
-          leaning: run(F, 12, 6, (u) => Object.assign({}, SHAWL, { wv: 11 + u * T2, up: 2 + 1.3 * sin(u * T2), hug: 0.8 + 0.05 * cos(u * T2) }), { loop: true, period: 4 }),
+          settle: mk(24, 9, [[0, S({ c1: 0.08, c2: 0.2, c3: 0.42, up: 4 })], [0.4, HUNG], [0.56, Object.assign({}, HUNG, { up: 38 })], [1, WRAP]]),
+          lean: mk(16, 11, [[0, WRAP], [0.4, SHAWL], [0.7, Object.assign({}, SHAWL, { up: 16 })], [1, SHAWL]]),
+          leaning: run(F, 12, 6, (u) => Object.assign({}, SHAWL, { wv: 11 + u * T2, up: 18 + 1.3 * sin(u * T2), hug: 0.8 + 0.05 * cos(u * T2) }), { loop: true, period: 4 }),
           pinned: mk(24, 12, [[0, Object.assign({}, SHAWL, { rip: 0.6 })], [0.1, Object.assign({}, PIN, { rip: 1.3, up: 2, c1: -0.42 })], [0.3, Object.assign({}, PIN, { rip: 0.7 })], [0.6, Object.assign({}, PIN, { rip: 0.18 })], [1, Object.assign({}, PIN, { rip: 0.1, up: -9 })]]),
           turn: ROUND(1), turnB: ROUND(-1),
-          swell: run(F, 12, 12, (u) => { const k = 0.5 - 0.5 * cos(u * T2); return Object.assign({}, SHAWL, { wv: 11 + u * T2, up: 2 + 3 * k, open: 0.22 + 0.16 * k, fat: 0.6 + 1.5 * k, c0: 0.24 - 0.06 * k }); }, { loop: true, period: 1.2 }),
+          swell: run(F, 12, 12, (u) => { const k = 0.5 - 0.5 * cos(u * T2); return Object.assign({}, SHAWL, { wv: 11 + u * T2, up: 18 + 4 * k, open: 0.22 + 0.16 * k, fat: 0.6 + 1.5 * k, c0: 0.24 - 0.06 * k }); }, { loop: true, period: 1.2 }),
           shrunk: run(F, 12, 6, (u) => Object.assign({}, SLACK, { wv: u * T2, up: -52 + 0.8 * sin(u * T2) }), { loop: true, period: 6 }),
           flinchBack: F.pose(4, [[0, G(S({}))], [0.4, G(S({ wv: 1, rip: 0.8, c0: -0.12, c2: -0.05, fd: -4 }))], [1, G(S({ wv: 2 }))]]), flinchL: F.pose(4, [[0, G(S({}))], [0.4, G(S({ wv: 1, rip: 0.9, sway: -4 }))], [1, G(S({ wv: 2 }))]]), flinchR: F.pose(4, [[0, G(S({}))], [0.4, G(S({ wv: 2.2, rip: 0.9, sway: 4 }))], [1, G(S({ wv: 3 }))]]),
           stagger: loop(12, 2.2, (s) => ({ up: -4, c0: 0.1, c1: 0.2, c2: 0.5, c3: 1, sway: 2.5 * s, rip: 0.15, slack: 0.2, drop: 0.7 })),
@@ -357,7 +357,8 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
     const FG = F0.fig; FG.gone = true;   // it leaves nothing; what it had lies on the ground, as before
     FG.after = (s, m, i) => { const mv = F0.MOVES[m], q = MOVES203.poseAt(mv, mv.loop ? i / mv.n : i / Math.max(1, mv.n - 1), { NUM: ['thin', 'fat'], REST: F0.REST }); return smoke(s, reduced() ? 0 : i % 6, { thin: clamp(q.thin || 0, 0, 1.6), fat: q.fat || 0, foot: !/shrunk|death/.test(m) }); };
     // a lean goes on for as long as you stand in it: once it has settled the same picture breathes. (And a slow one, a third of a cell a second, is still going)
-    const ch = FG.choose; FG.choose = (e, dt) => { const r = ch(e, dt), M = e._m; if (!r || !M) return r; const d = WAY(e, M); if (r.mv === 'turn' && d < 0) return { mv: 'turnB', i: r.i }; const last = F0.MOVES.lean.n - 1; if (r.mv === 'lean' && r.i >= last) { M.ln226 = (M.ln226 || 0) + dt; const L = F0.MOVES.leaning; return { mv: 'leaning', i: Math.floor((M.ln226 / L.period % 1) * L.n) % L.n }; } if (r.mv !== 'lean') M.ln226 = 0;
+    const ch = FG.choose; FG.choose = (e, dt) => { const r = ch(e, dt), M = e._m; if (!r || !M) return r; e.animAlpha = 1;   // (js/anim.js breathed the whole of it in and out; the smoke does that now, and js/air11.js says how much is seen through it)
+      const d = WAY(e, M); if (r.mv === 'turn' && d < 0) return { mv: 'turnB', i: r.i }; const last = F0.MOVES.lean.n - 1; if (r.mv === 'lean' && r.i >= last) { M.ln226 = (M.ln226 || 0) + dt; const L = F0.MOVES.leaning; return { mv: 'leaning', i: Math.floor((M.ln226 / L.period % 1) * L.n) % L.n }; } if (r.mv !== 'lean') M.ln226 = 0;
       if ((r.mv === 'idle' || r.mv === 'ready') && (e._spd || 0) > 0.06) { M.ph = (M.ph || 0) + e._spd * dt / 0.8; const n = F0.MOVES.walk.n; return { mv: 'walk', i: Math.floor((((M.ph % 1) + 1) % 1) * n) % n }; } return r; };
     let still = reduced(); try { GFX.onChange(() => { const v = reduced(); if (v !== still) { still = v; E.clearF(FG); } }); } catch (e) { /* no settings */ }
   }

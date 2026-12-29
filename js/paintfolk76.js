@@ -385,6 +385,7 @@ const PAINTFOLK = (() => {
         }
       } }
     }
+    if (M.rig.bones && (bx1 < 0 || by0 >= GY)) return { w: 2, h: 2, data: new Uint32Array(4), emit: null, _mask: null, hs: 2 / (M.spH * K) * M.hs0, cx: 0.5, dy: M.dy0, paintfolk: true };   // (Phase 226) all of it under the floor (the Unended Office goes there): a clear picture, not none
     if (bx1 < 0) return null;
     if ((bx1 - bx0 + 1) & 1) { if (bx0 > 0) bx0--; else bx1++; } if ((GY - by0) & 1) by0--;      // even sizes: the half-size copy covers exactly the same ground
     const w = bx1 - bx0 + 1, h = GY - by0, out = new Uint32Array(w * h); let emit = null;
