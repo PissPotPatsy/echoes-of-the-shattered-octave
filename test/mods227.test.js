@@ -11,6 +11,21 @@ const NODE = require(path.join(ROOT, 'js', 'mods.js'));
 const clone = o => JSON.parse(JSON.stringify(o));
 
 const say = text => ({ do: 'say', text }), set = flag => ({ do: 'setFlag', flag });
+// the second map: the air, a swell with one lee, a man on a round who knocks, a bell, a thing that hums, a gift, people who live there
+const ROAD = {
+  id: 'road', name: 'The Trying Road', w: 30, h: 10, floor: 't_flag', ceil: 't_stone', walls: ['t_stone'],
+  rows: ['1'.repeat(30), '1S' + '.'.repeat(27) + '1', ...Array(5).fill('1' + '.'.repeat(28) + '1'), '1' + '.'.repeat(14) + '1'.repeat(15), '1' + '.'.repeat(13) + 'X' + '1'.repeat(15), '1'.repeat(30)],
+  ambient: 0.2, fog: 12, music: 'dungeon', startDir: 0, danger: 0.5,
+  air: { from: [1.5, 1.5], to: [27.5, 1.5], low: 0, high: 3 }, swell: { every: 14, warn: 3, lasts: 8, order: ['tritone', 'fifth'], lees: [[27, 1, 28, 2]], then: { if: { flag: 'rang' }, every: 12 } },
+  voices: [{ kind: 'beat', reach: 'map', level: 0.6 }],
+  entities: [
+    { kind: 'enemy', type: 'proctor', id: 'grey', x: 20.5, y: 5.5, round: [[20.5, 5.5], [24.5, 5.5, 1]], voice: { kind: 'knock', every: 8, reach: 14 }, if: { flag: 'walk' } },
+    { kind: 'enemy', type: 'mites', id: 'eater', x: 3.5, y: 7.5, voice: { kind: 'silence', reach: 2 } },
+    { kind: 'enemy', type: 'proctor', id: 'giver', x: 13.5, y: 5.5, gift: 'rule' }, { kind: 'enemy', type: 'proctor', id: 'giver2', x: 15.5, y: 5.5, gift: 'dipper' },
+    { kind: 'npc', npc: 'frieda', x: 5.5, y: 4.5, face: 90, round: [[5.5, 4.5, 1], [9.5, 4.5, 1]], carries: 'bread' }, { kind: 'npc', npc: 'berta', x: 7.5, y: 6.5, face: 270, pose: 'sit', does: 'rub' }, { kind: 'npc', npc: 'jost', x: 8.5, y: 6.5, face: 270, pose: 'sit' },
+    { kind: 'prop', sprite: 'table', id: 'peg', label: 'A peg', x: 3.5, y: 3.5, voice: { kind: 'hum', hz: [147, 151], reach: 6 } },
+  ],
+};
 const PACK = {
   schemaVersion: 2, id: 'tiny_two', version: '2.0.0', name: 'Tiny Two', author: 'The suite',
   maps: [{
@@ -27,9 +42,11 @@ const PACK = {
       { kind: 'enemy', type: 'mites', id: 'swarm', x: 12.5, y: 9.5 }, { kind: 'enemy', type: 'mites', id: 'swarm', x: 13.5, y: 10.5 },
       { kind: 'enemy', type: 'hound', id: 'late', x: 2.5, y: 9.5, if: { atLeast: { n: 2, of: ['opened', 'quiet', 'hung'] } } },
     ],
-  }],
-  items: [{ id: 'key', name: 'A long key', desc: 'It opens steam, not doors.', kind: 'key' }],
-  npcs: [{ id: 'old', name: 'Old Reuter', sprite: 'townsman', portrait: 'townsman', own: true, greet: 'Still standing.' }],
+  }, ROAD],
+  items: [{ id: 'key', name: 'A long key', desc: 'It opens steam, not doors.', kind: 'key' }, { id: 'rule', name: 'A brass rule', desc: 'Past the red, you shout.', kind: 'key' }, { id: 'dipper', name: 'A dipper', desc: 'One mouthful each.', kind: 'key' },
+    { id: 'silica', name: 'Singing silica', desc: 'It hums.', kind: 'trinket', value: 40, burden: { hum: 1.2 } },
+    { id: 'bell', name: 'A bell in wool', desc: 'You feel the tongue move.', kind: 'key', burden: { run: true, struck: true, knock: 6, noise: 4, says: 'It speaks.', flag: 'rang', still: { says: 'It keeps its counsel.', flag: 'kept' } } }],
+  npcs: [{ id: 'frieda', name: 'Frieda', sprite: 'townswoman', portrait: 'townswoman', own: true, greet: 'Sit or carry.' }, { id: 'berta', name: 'Berta', sprite: 'townswoman', portrait: 'townswoman', own: true, greet: 'Mind his feet.' }, { id: 'jost', name: 'Jost', sprite: 'townsman', portrait: 'townsman', greet: 'He does not look at you.' }, { id: 'old', name: 'Old Reuter', sprite: 'townsman', portrait: 'townsman', own: true, greet: 'Still standing.' }],
   quests: [{ id: 'q', title: 'Trying', rules: [
     { id: 'met', when: { type: 'talk', npc: 'old' }, then: [say('One.'), say('Two.'), { do: 'ask', text: 'Three?', options: [{ text: 'What is this place?', say: 'A room.' }, { text: 'Who were they?', say: 'My crew.', flag: 'asked' }, { text: 'All of them?', say: 'All six.', if: { flag: 'asked' } }, { text: 'I will do it.', say: 'Then do.', flag: 'promised' }, { text: 'I will not.', say: 'No.', flag: 'refused' }] }] },
     { id: 'open', when: { type: 'use', thing: 'box' }, once: false, then: [{ do: 'act', seconds: 2, lines: ['You lift.', 'It gives.'], flag: 'opened', broken: 'You let it go.' }] },
@@ -38,6 +55,8 @@ const PACK = {
     { id: 'hang', when: { type: 'use', thing: 'hook' }, if: { flag: 'hung', is: false }, once: false, then: [{ do: 'ask', text: 'What do you hang here?', options: [{ text: 'The key.', flag: 'hung', if: { flag: 'opened' } }, { text: 'Your hat.', say: 'It falls off.' }, { text: 'Nothing yet.' }] }] },
     { id: 'hung', when: { type: 'state' }, if: { flag: 'hung' }, then: [{ do: 'take', modItem: 'key' }, { do: 'card', title: 'Hung up', lines: ['It stays.', 'Somewhere, boots stop.'] }] },
     { id: 'down', when: { type: 'slain', foe: 'swarm' }, then: [set('quiet'), say('Now you can hear.')] },
+    { id: 'go', when: { type: 'use', thing: 'peg' }, then: [set('walk'), { do: 'give', modItem: 'bell' }] },
+    { id: 'given', when: { type: 'pickup', modItem: 'rule' }, then: [say('It is warm.')] },
     { id: 'tab', when: { type: 'use', thing: 'table' }, then: [set('one')] },
   ] }],
 };
@@ -174,6 +193,59 @@ async function newGame(page, name) {
       const ED = MODS.ED, norm = MODS.validate(MODS.get('tiny_two')).mod; MODS.modToDraft(norm); const x = MODS.validateDraft(); check(x.ok && MODS.exportText(x.mod) === MODS.exportText(norm), 'the editor carries version 2 through untouched');
     });
     console.log('PASS game: look, use, acts broken three ways, state rules, counted conditions, questions, cards, take, slain, save and load, the editor');
+    // ---- the second map
+    const r2 = await page.evaluate(() => {
+      const out = {}; play(); check(MODS.enter('tiny_two', 'road').ok, 'the road'); const giver = G.ents.find(e => e.m227 && e.m227.id === 'giver'), giver2 = G.ents.find(e => e.m227 && e.m227.id === 'giver2'), who = n => G.ents.find(e => e.kind === 'npc' && e.id.endsWith(':' + n));
+      giver.passive = giver2.passive = true; giver.state = giver2.state = 'passive'; G.ents.find(e => e.m227 && e.m227.id === 'eater').stun = 1e6;
+      const rolls = () => { let n = 0; const _r = Math.random; Math.random = function () { n++; return _r(); }; return () => { Math.random = _r; return n; }; };
+      // people: she walks her round with a loaf out and nothing back; she who rubs his hands moves, he does not
+      const f = who('frieda'), b = who('berta'), j = who('jost'), xs = [], bread = [], hands = new Set(), his = new Set();
+      Engine.cam.x = 2.5; Engine.cam.y = 1.5; check(/_l160s/.test(b.sprite) && /_l160s/.test(j.sprite), 'they sit: ' + b.sprite + ' ' + j.sprite); check(Math.abs(b.facing + Math.PI / 2 - Math.PI * 2) < 0.01, 'facing as they were set');
+      for (let i = 0; i < 30 * 16; i++) { run(1 / 30); xs.push(f.x); const l = G.ents.find(e => e.sprite === 'p9p_bread'); bread.push([f.x, !l.hidden, f.facing]); hands.add(b.sprite); his.add(j.sprite); }
+      check(Math.max(...xs) > 9.3 && Math.min(...xs) < 5.7 && xs.slice(-200).some((x, i, a) => i && x < a[i - 1]), 'she walks there and back: ' + Math.min(...xs) + ' to ' + Math.max(...xs));
+      check(bread.filter(q => q[1]).length > 60 && bread.every(q => !q[1] || Math.abs(q[2]) < 0.3), 'the loaf goes one way only'); check(hands.size === 2 && his.size === 1, 'she rubs his hands; he does not move');
+      GFX.reduceMotion = true; run(1); hands.clear(); for (let i = 0; i < 60; i++) { run(1 / 30); hands.add(b.sprite); } check(hands.size === 1, 'and under Reduce motion she holds them'); GFX.reduceMotion = false;
+      // a person of a pack answers for himself
+      to(f); talk(f); const seen = Array.from(document.querySelectorAll('#modal-panel .btns button, #modal-panel .topics button')).filter(x => x.offsetParent).map(x => x.id || x.textContent); check(seen.join() === 'd-bye', 'only Goodbye: ' + seen.join()); document.getElementById('d-bye').click();
+      talk(j); check(Array.from(document.querySelectorAll('#modal-panel #d-where')).some(x => x.offsetParent), 'one who is not `own` still answers as a townsman'); document.getElementById('d-bye').click();
+      // the gift: once, with the pickup rules; and out of a dead hand on to the floor
+      heard.length = 0; check(MODS.gift(giver) && !MODS.gift(giver) && G.has('mod:tiny_two:rule') && heard.includes('It is warm.'), 'given once'); const n0 = G.ents.length; killEnemy(giver); check(!G.ents.slice(n0).some(e => e.item === 'mod:tiny_two:rule'), 'he has nothing left to drop');
+      killEnemy(giver2); const d = G.ents.find(e => e.kind === 'item' && e.item === 'mod:tiny_two:dipper'); check(d && Math.abs(d.x - giver2.x) < 0.01, 'it falls where he stood'); check(!MODS.gift(giver2), 'and is not given too');
+      // the air: the floor of your noise, and a thing that hums
+      const settle = (x, y, s) => { play(); Engine.cam.x = x; Engine.cam.y = y; run(s); return G.noise; };
+      MODS.leave(); play(); MODS.enter('tiny_two', 'road'); for (const e of G.ents) if (e.kind === 'enemy' && !(e.m227 && e.m227.id === 'grey')) e.stun = 1e6;
+      out.near = settle(1.5, 1.5, 2.5); G.give('mod:tiny_two:silica'); out.hum = settle(1.5, 1.5, 0.4); G.take('mod:tiny_two:silica');
+      return out;
+    });
+    assert.ok(r2.near < 1.3 && r2.hum > r2.near + 1, 'standing at the head of the road: ' + JSON.stringify(r2));
+    const sw = await page.evaluate(() => {
+      const out = [], walk = lee => { MODS.leave(); play(); MODS.enter('tiny_two', 'road'); for (const e of G.ents) if (e.kind === 'enemy') e.stun = 1e6; let top = 0, hounds = G.ents.filter(e => e.type === 'hound').length; const line = [];
+        for (let i = 0; i < 30 * 40; i++) { play(); Engine.cam.x = lee ? 28 : 25; Engine.cam.y = lee ? 1.6 : 4.5; run(1 / 30); for (const e of G.ents) if (e.type === 'hound') e.stun = 1e6; top = Math.max(top, G.noise); line.push(G.noise); }
+        return { top, came: G.ents.filter(e => e.type === 'hound').length - hounds, at2: line[59] }; };
+      return { open: walk(false), lee: walk(true) };
+    });
+    assert.ok(sw.open.top > 9 && sw.open.came >= 1, 'a tritone on the open road is heard, and they come: ' + JSON.stringify(sw)); assert.ok(sw.lee.top < 5 && sw.lee.came === 0, 'in a lee nothing does');
+    // his round, his knock, and the bell that answers
+    await page.evaluate(() => {
+      MODS.leave(); play(); MODS.enter('tiny_two', 'road'); for (const e of G.ents) if (e.kind === 'enemy' && !(e.m227 && e.m227.id === 'grey')) e.stun = 1e6;
+      check(!thing('grey'), 'he is not here yet'); to(thing('peg')); interact(); const g = thing('grey'); check(g && G.has('mod:tiny_two:bell'), 'he has come, and you have the bell'); g.stun = 0;
+      Engine.cam.x = 1.6; Engine.cam.y = 1.6; let lo = 99, hi = 0, stood = 0, last = g.x; const n = 30 * 40; const _r = Math.random; let rolls = 0; Math.random = function () { rolls++; return _r(); }; const r0 = rolls;
+      const nmy = enemyUpdate; for (let i = 0; i < n; i++) { play(); Engine.cam.x = 1.6; Engine.cam.y = 1.6; G.noise = 0; run(1 / 30); lo = Math.min(lo, g.x); hi = Math.max(hi, g.x); if (AIR227.holds(g)) { check(Math.abs(g.x - last) < 1e-6, 'he stands to knock'); stood++; } last = g.x; }
+      Math.random = _r; check(lo < 20.8 && hi > 24.2 && g.state === 'idle' && Math.abs(g.y - 5.5) < 0.2, 'he walks his round: ' + lo + ' to ' + hi + ' ' + g.state); check(stood > 60, 'and stands to listen');
+      // still: it keeps its counsel. walking: it rings. running: it rings. struck: it rings.
+      const beside = () => { play(); Engine.cam.x = g.x - 4; Engine.cam.y = 2.2; g.state = 'idle'; g.stun = 0; g.gaze = 0; G.player.hp = G.player.hpMax; };
+      const until = (w, s) => { for (let i = 0; i < s * 30; i++) { if (w()) return true; } return false; };
+      heard.length = 0; check(until(() => { beside(); g.alertT = 0; update(1 / 30); return heard.includes('It keeps its counsel.'); }, 20), 'he knocks, you stand, it is said'); check(!heard.includes('It speaks.') && !F('rang') && F('kept'), 'it did not ring');
+      heard.length = 0; let dir = 1; check(until(() => { beside(); G.keys = { shift: !!G.opts.alwaysRun, w: true }; Engine.cam.dir = Math.PI / 2 * (dir = -dir); update(1 / 30); return heard.includes('It speaks.'); }, 30), 'he knocks, you walk, it rings'); check(F('rang'), 'and it is remembered'); check(G.noise > 3.5, 'and it is loud: ' + G.noise); check(g.state === 'investigate' || g.state === 'chase', 'and he comes to it: ' + g.state);
+      const quiet = () => { g.hidden = true; g.stun = 1e6; play(); run(3.2); heard.length = 0; };
+      quiet(); G.player.hp -= 6; G.touch.fy = 0; { const h = G.player.hp; update(1 / 30); G.player.hp = h; } check(heard.includes('It speaks.'), 'struck, it rings');
+      quiet(); run(2); check(!heard.includes('It speaks.'), 'standing, it does not'); for (let i = 0; i < 30; i++) { G.keys = { shift: !G.opts.alwaysRun, w: true }; Engine.cam.x = 12; Engine.cam.y = 3; G.player.fat = 50; update(1 / 30); } check(heard.includes('It speaks.'), 'running, it rings'); play();
+      // the silence round the eater of sound: your own foot makes none
+      const e = G.ents.find(x => x.m227 && x.m227.id === 'eater'); check(QUIET224.hushed(e.x + 1, e.y) && !QUIET224.hushed(e.x + 3, e.y), 'a silence, two cells about it');
+      check(AIR227.voices().length <= 4, 'four voices at most'); MODS.leave(); check(AIR227.voices().length === 0 && AIR227.floor() === 0 && !QUIET224.hushed(e.x, e.y), 'and nothing of it outside');
+      const N0 = G.noise; run(3); check(G.noise < 1.6, 'the bar is the game\'s own again: ' + G.noise);
+    });
+    console.log('PASS road: rounds, loaf, sitting and rubbing, own talk, gifts, the air and its swells, the hounds, the bell (still, walking, running, struck), the silence');
     assert.deepEqual(errors, [], 'no page errors'); assert.deepEqual(warns, [], 'nothing went wrong quietly');
   } finally { await browser.close(); }
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });
