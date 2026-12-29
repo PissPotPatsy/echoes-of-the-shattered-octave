@@ -517,7 +517,9 @@ const ANCHORAGE94 = (function () {
     if (inDeep) once(7, TX.deep, '', 8000);
     const kl = G.ents.find((e) => e && e._p94 === 'klight'); if (kl && kp) { kl.hidden = !!(kp.dead || kp.hidden); kl.glow = kl.hidden ? 0 : 0.3; }
     if (kp && !kp.dead && !kp.hidden) {
-      kp.glow = 0.3 * dim(kp); if (kl) kl.glow = kp.glow; kp.lightCol = [32, 58, 98];                                             // (Phase 223) seen in the dark by its own light, however far it is from the capstan's
+      kp.glow = 0.3 * dim(kp); if (kl) kl.glow = kp.glow; kp.lightCol = [18, 34, 58];   // (Phase 223) seen in the dark by its own light, however far it is from the capstan's
+      // (Phase 226: and only their brightest lines give light. The capstan's light falls on them too, and close to it they were burned out to one flat cyan: it sinks as they come to it, as if it were the same light)
+      if (kl) { const q = Math.min(1, Math.hypot(kp.x - kl.x, kp.y - kl.y) / 4.2), k = 0.2 + 0.8 * q * q; kl.lightCol = [150 * k, 200 * k, 255 * k]; }
       const d = Math.hypot(kp.x - P.capstan[0], kp.y - P.capstan[1]);
       if (d > LEASH) { kp.x = P.capstan[0] + (kp.x - P.capstan[0]) * LEASH / d; kp.y = P.capstan[1] + (kp.y - P.capstan[1]) * LEASH / d; }
     }

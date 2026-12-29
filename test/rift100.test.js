@@ -14,7 +14,8 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   const M = require('../js/rift100.js');
   const tsv = fs.readFileSync(path.join(__dirname, '..', 'tools', 'i18n', 'p100-rift.tsv'), 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('\t'));
   const en = new Set(tsv.map((l) => l[0]));
-  const missing = M.TEXTS.filter((t) => !en.has(t));
+  const WAITING = ['The Stray, stood down. It stands at ease with its halberd'];   // changed in Phase 226; no French for now (the owner, 16 Dec 2026)
+  const missing = M.TEXTS.filter((t) => !en.has(t) && !WAITING.some((w) => t.startsWith(w)));
   check(M.TEXTS.length > 250 && !missing.length && tsv.every((l) => l.length === 2 && l[1] && l[1].trim()), 'every new line has French (' + M.TEXTS.length + ' lines)' + (missing.length ? ': missing ' + missing.slice(0, 3).join(' | ') : ''));
   // what the books do later is never done here, and nobody from the books' company is named
   const words = M.TEXTS.join(' \n ');
