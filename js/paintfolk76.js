@@ -315,7 +315,7 @@ const PAINTFOLK = (() => {
     return T;
   }
 
-  const SW = 640, SHH = 440, GX = 320, GY = 420;                 // scratch picture; the ground line
+  const SW = 640, SHH = 540, GX = 320, GY = 520;                 // scratch picture; the ground line (Phase 226: a hundred rows higher, for a thing two hundred and ten tall that lifts)
   const zb = new Float32Array(SW * SHH), cb = new Uint32Array(SW * SHH), eb = new Uint8Array(SW * SHH);
   function shade(c, k) { return (255 << 24 | ((B_(c) * k) | 0) << 16 | ((G_(c) * k) | 0) << 8 | ((R_(c) * k) | 0)) >>> 0; }
   function backColour(M, P, ix, iy) {
@@ -385,6 +385,7 @@ const PAINTFOLK = (() => {
         }
       } }
     }
+    if (M.rig.bones && (bx1 < 0 || by0 >= GY)) return { w: 2, h: 2, data: new Uint32Array(4), emit: null, _mask: null, hs: 2 / (M.spH * K) * M.hs0, cx: 0.5, dy: M.dy0, paintfolk: true };   // (Phase 226) all of it under the floor (the Unended Office goes there): a clear picture, not none
     if (bx1 < 0) return null;
     if ((bx1 - bx0 + 1) & 1) { if (bx0 > 0) bx0--; else bx1++; } if ((GY - by0) & 1) by0--;      // even sizes: the half-size copy covers exactly the same ground
     const w = bx1 - bx0 + 1, h = GY - by0, out = new Uint32Array(w * h); let emit = null;

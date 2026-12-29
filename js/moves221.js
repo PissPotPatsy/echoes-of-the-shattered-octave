@@ -179,7 +179,7 @@ const MOVES221 = (() => {
     }, sh.moves(F));
     // (Phase 223) every move again in another state of him (sh.states: a letter's worth of name, and what it changes in each pose):
     // sh.state(e) says which he is in. Painted only when he is
-    for (const sfx in sh.states || {}) for (const k of Object.keys(F.MOVES)) if (!k.endsWith(sfx)) F.MOVES[k + sfx] = Object.assign({}, F.MOVES[k], { keys: F.MOVES[k].keys.map(([u, q]) => [u, Object.assign({}, q, sh.states[sfx])]) });
+    const whole = Object.keys(F.MOVES); for (const sfx in sh.states || {}) for (const k of whole) if (!k.endsWith(sfx)) F.MOVES[k + sfx] = Object.assign({}, F.MOVES[k], { keys: F.MOVES[k].keys.map(([u, q]) => [u, Object.assign({}, q, sh.states[sfx])]) });
     F.poseFn = (q) => (animate, phase, opt) => {
       const walk = q.base === 'walk', P = animate(walk ? 'walk' : 'idle', walk ? ((q.bph % 1) + 1) % 1 : 0, opt);
       P.breath = 0; P.shrug = 0; P.blink = false;
