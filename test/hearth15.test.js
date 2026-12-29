@@ -662,7 +662,7 @@ const btnsInside = (page) => page.evaluate(() => {
       const clear = () => { for (const id of Object.keys(ITEMS)) if (id.startsWith('p15_t_')) while (G.has(id)) G.take(id); };
       const trial = (flags, expect, why) => { clear(); G.flags = Object.assign({}, flags); H.scanTrophies(true); check(have() === expect, why + ': got [' + have() + '] wanted [' + expect + ']'); };
       trial({}, '', 'no bosses, no trophies');
-      trial({ wearer_dead: 1 }, 'wearer', 'the Hedge Wearer'); trial({ wearer_dead: 1, wearer_coda_dead: 1 }, 'coda', 'the coda Wearer is the second fight, not the first');
+      trial({ wearer_other: 1 }, 'wearer', 'another Wearer, the Trial of the Narrow\'s'); trial({ wearer_other: 1, wearer_dead: 1, wearer_coda_dead: 1 }, 'wearer,coda', 'another Wearer, and then the story\'s'); trial({ wearer_dead: 1 }, 'wearer', 'an old save\'s Hedge Wearer'); trial({ wearer_dead: 1, wearer_coda_dead: 1 }, 'coda', 'the coda Wearer is the second fight, not the first');
       trial({ coda_done: 1 }, 'requiem', 'the Requiem'); trial({ coda_done: 1, wearer_coda_dead: 1 }, 'coda', 'coda done by the Wearer is not the Requiem');
       trial({ aegis_destroyed: 1 }, 'aegis', 'the Aegis broken'); trial({ aegis_calmed: 1 }, 'hymn', 'the Aegis calmed'); trial({ aegis_calmed: 1, aegis_destroyed: 1 }, 'aegis', 'broken beats calmed');
       trial({ weaver_dead: 1 }, 'weaver', 'the Weaver'); trial({ mallow_dead: 1 }, 'mallow', 'Mallow'); trial({ brood_dead: 1 }, 'brood', 'the Brood-Mother'); trial({ bosun_dead: 1 }, 'bosun', 'the bosun');

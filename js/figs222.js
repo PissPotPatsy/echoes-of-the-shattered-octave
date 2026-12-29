@@ -225,7 +225,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
             const cu = (x - fx) * 0.96 + (y - fy) * 0.28, cv = (y - fy) * 0.96 - (x - fx) * 0.28, q = Math.sqrt(cu * cu / (fru * fru) * 1.25 + cv * cv / (frv * frv) * 0.95), f = o.side ? clamp((1.5 - q) / 0.3, 0, 1) : clamp((1.02 - q) / 0.34, 0, 1);
             if (f > 0) {
               const q1 = sn(cu * 0.17 + cv * 0.21 + 21) + sn(cv * 0.16 - cu * 0.09 + 14), q2 = sn(cu * 0.12 - cv * 0.24 + 31) + sn(cv * 0.13 + 18), vv = cv + 0.0063 * cu * cu + 2.4 * q1 + cu * 0.42;
-              let c = 0.62 * sn(vv / 1.2 + 0.7 * q2 - th + 60) + 0.42 * sn((cv * 0.8 + cu * 0.35 + 2.4 * q2) / 1.12 + 1.1 - th + 60) * clamp(0.5 + 0.5 * q1, 0, 1); c = c > 0 ? Math.pow(Math.min(1, c), 1.4) : Math.max(-1, c) * 0.75; c *= clamp(0.95 + 0.15 * q2, 0.6, 1.15);
+              let c = 0.62 * sn(vv / 1.2 + 0.7 * q2 - th + 60) + 0.42 * sn((cv * 0.8 + cu * 0.35 + 2.4 * q2) / 1.12 + 1.1 - th + 60) * clamp(0.5 + 0.5 * q1, 0, 1); c = c > 0 ? Math.pow(Math.min(1, c), 1.4) : Math.max(-1, c) * 0.75; c *= clamp(0.95 + 0.15 * q2, 0.6, 1.15); if (o.face) c = clamp(c * o.face, -1, 1);   // (Phase 226: it whistles)
               c *= clamp(0.7 + 0.45 * sn(cu * 0.23 - cv * 0.12 + 44), 0.25, 1);
               const v = front * clamp((0.45 * lum + 0.27) * (1 - 0.42 * clamp(1 - q, 0, 1)) + 0.3 * c, 0.03, 1) + (1 - front) * (0.26 + 0.2 * clamp(1 - q, 0, 1) + 0.035 * sn(cu * 1.1 + sn(cv * 0.12) + 20)), kf = f * 0.9;   // (behind, the back of a head: thin hair, and nothing on it)
               r += (v * 0.94 - r) * kf; g += (v * 1.03 - g) * kf; b += (v * 1.06 - b) * kf; al = al * (1 - f) + (0.52 + 0.2 * c * front) * f;

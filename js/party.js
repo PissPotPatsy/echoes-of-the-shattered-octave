@@ -291,7 +291,7 @@ function partyTick(dt) {
   if (e.hurtT <= 0) {
     e.hurtT = 1.6;
     for (const o of G.ents) {
-      if (o.kind !== 'enemy' || o.dead || o.hidden || o.state !== 'chase' || o.stun > 0) continue;
+      if (o.kind !== 'enemy' || o.dead || o.hidden || o.state !== 'chase' || o.stun > 0 || ownFight(o)) continue;
       const de = Math.hypot(o.x - e.x, o.y - e.y);
       if (de < o.def.reach + 0.3 && de < Math.hypot(o.x - c.x, o.y - c.y) && Math.random() < 0.6) {
         P.hp -= rndi(o.def.dmg[0], o.def.dmg[1]);
@@ -306,6 +306,15 @@ function partyTick(dt) {
   // out of a fight they mend, slowly
   if (!foe && P.hp < partyMax(P.id)) P.hp = Math.min(partyMax(P.id), P.hp + dt * 0.35);
   partyHud();
+}
+// (Phase 226) A foe with a fight of its own (js/fights225.js) does not stand and swing at you, and so not at them either. Where one
+// strikes a place, its own rules strike whoever of yours is in it, with partyStruck: the Unended Office's hands and its coming up, a
+// Chord-Warden's fork, a Drowned Hollow's arms (a Quiet draws the warmth out of them by itself, js/quiet226.js). The Dirge has no blow for anyone.
+function ownFight(o) { const f = typeof FIGHTS225 !== 'undefined' && FIGHTS225.of(o); return !!(f && f.step); }
+// a blow that falls at (x, y), r wide: true when it found the one who is with you
+function partyStruck(x, y, r, lo, hi) {
+  const P = G.party; if (!P || !P.id || P.map !== G.mapId) return false; const e = partyEnt(); if (!e || e.hidden || Math.hypot(e.x - x, e.y - y) > r) return false;
+  P.hp -= rndi(lo, hi); if (P.hp < partyMax(P.id) * 0.35) partyBark('selfhurt'); if (P.hp <= 0) partyDowned(); return true;
 }
 function partyDowned() {
   const P = G.party, n = COMPANIONS[P.id].name.split(' ')[0], id = P.id;

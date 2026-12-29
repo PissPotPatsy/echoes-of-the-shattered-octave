@@ -260,6 +260,7 @@ uniform sampler2D u_atlas; uniform float u_px; uniform vec3 u_eye;
 in vec2 v_uv; in vec4 v_k; in vec4 v_l; in vec3 v_w; in float v_h;
 layout(location=0) out vec4 oColor; layout(location=1) out vec4 oAux;
 ${shade}
+const float RIM = 0.85;
 const float BY[16] = float[16](0., 8., 2., 10., 12., 4., 14., 6., 3., 11., 1., 9., 15., 7., 13., 5.);
 void main() {
   vec4 t = texture(u_atlas, v_uv);
@@ -279,6 +280,7 @@ void main() {
   s21Far = (flags & 128) != 0 ? 1.0 : 0.0;
   s21Air = raw && (flags & 4) == 0 ? 1.0 : 0.0;
   vec3 col = (flags & 4) != 0 ? c : s21Shade(c, v_w, n, emis, f, v_l.rgb);
+  if ((flags & 256) != 0) col = max(col, c * RIM);   // (Phase 226) smoke whose edge can always just be seen (a Quiet's: js/figs226a.js); its black stays black
   // air11's see-through kinds: a faint cool wash over the body and a brighter ribbon travelling up it
   if ((flags & 32) != 0) { bool onBand = (flags & 64) == 0 && abs(v_h - band) < 0.012; col = mix(col, vec3(150.0, 190.0, 235.0) / 255.0, onBand ? 0.34 : 0.1); }
   if ((flags & 1) != 0) col = vec3(1.0, 230.0 / 255.0, 200.0 / 255.0);
@@ -626,8 +628,10 @@ void main() {
       const pull = Math.min(0.3, wW * 0.5);
       if (air || (e.animSoft && alpha < 1)) {   // lit and fogged like anyone else, but in the blended pass: it writes no depth, and casts nothing in LIGHT's shadow maps (its faint shadow is the disc under it). (js/air11.js's see-through kinds too, at the alpha it gives them)
         const u0 = flip ? en.u1 : en.u0, u1 = flip ? en.u0 : en.u1, inst = new Float32Array(BB_FLOATS);
-        inst.set([e.x, e.y, z0, wW, wH, Math.abs(anchor), (e.animSkew || 0) * aspectK, pull, u0, en.v0, u1, en.v1, f, e.animHurt || 0, alpha >= 1 ? 1 : alpha, air ? (flags & ~8) | 18 : flags + 2, lr / 255, lg / 255, lb / 255, Math.max(f, 0.95)]);
+        inst.set([e.x, e.y, z0, wW, wH, Math.abs(anchor), (e.animSkew || 0) * aspectK, pull, u0, en.v0, u1, en.v1, f, e.animHurt || 0, alpha >= 1 ? 1 : alpha, air ? ((flags & ~8) | 18) + (sp.rim ? 256 : 0) : flags + 2, lr / 255, lg / 255, lb / 255, Math.max(f, 0.95)]);
         figures.push({ en, inst, d2, raw: true }); st.figures++;
+        const gl = air && sp.glim, eg = gl ? entryFor(gl, true) : null;   // (Phase 226) a little light of its own on the thin edge of it (js/figs226b.js): a second, smaller picture laid over the first in its own colours, whatever the light of the place
+        if (eg) { const g = new Float32Array(inst); g[8] = flip ? eg.u1 : eg.u0; g[9] = eg.v0; g[10] = flip ? eg.u0 : eg.u1; g[11] = eg.v1; g[13] = 0; g[15] = 22; g[16] = g[17] = g[18] = 0; figures.push({ en: eg, inst: g, d2: d2 - 1e-4, raw: true }); st.figures++; }
       } else pushBillboard(en, e.x, e.y, z0, wW, wH, anchor, (e.animSkew || 0) * aspectK, pull, f, e.animHurt || 0, alpha >= 1 ? 1 : alpha, flags, lr / 255, lg / 255, lb / 255, Math.max(f, 0.95));
       // the screen rect every overlay reads (logical 320x150), as the raycaster left it
       const lat0 = -(flip ? 1 - cx0 : cx0) * wW, lat1 = lat0 + wW;

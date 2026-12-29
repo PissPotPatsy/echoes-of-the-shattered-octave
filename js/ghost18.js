@@ -214,7 +214,8 @@ const GHOST18 = (function () {
   const BOSS_LIST = ['wearer', 'wearer_coda', 'requiem', 'aegis', 'weaver', 'pressman', 'broodmother', 'bosun', 'horn', 'deacon', 'captain'];
   const isBossType = (t) => typeof t === 'string' && (BOSS_LIST.includes(t) || isBossDef(bossDef(t))) && !!bossDef(t);
   const TROPHY_BOSS = { wearer: 'wearer', coda: 'wearer_coda', requiem: 'requiem', aegis: 'aegis', weaver: 'weaver', mallow: 'pressman', brood: 'broodmother', bosun: 'bosun', horn: 'horn', deacon: 'deacon', captain: 'captain' };
-  const bossName = (type) => { const d = bossDef(type); return d && d.name ? String(d.name) : type; };
+  const bossName = (type) => { const d = type === 'wearer' && typeof WEARER226 !== 'undefined' && WEARER226 ? WEARER226.other() : bossDef(type);   // (Phase 226) the only one of them that is fought is the Trial's, and not the story's
+    return d && d.name ? String(d.name) : type; };
   const keyName = (key) => /^boss:/.test(key) ? bossName(key.slice(5)) : key.replace(/^daily:/, '');
 
   // ================================================================ CODEC

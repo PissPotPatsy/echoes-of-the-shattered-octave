@@ -82,7 +82,7 @@ const HELPERS = () => {
     if (typeof FLORA !== 'undefined') { FLORA.hold(true); FLORA.T = 5; }
     const ents = G.ents.filter(e => e.kind === 'deco');
     for (const e of ents) { for (const k of Object.keys(e)) if (k.startsWith('anim') && typeof e[k] === 'number') e[k] = (k === 'animSX' || k === 'animSY' || k === 'animAlpha') ? 1 : 0; e.animSprite = null; e.animFlip = false; e._fb = 0; }
-    PARTICLES.mapId = null; ANIM.dirLast = Engine.cam.dir;
+    PARTICLES.mapId = null; ANIM.dirLast = Engine.cam.dir; ANIM.T = 5;   // (a torch shows one of four painted flames by ANIM.T, js/anim.js: every page's at the same moment)
     Engine.setTime(t == null ? 5 : t); Engine.setWeather({ haze: 0, dark: 0, cloud: 0, tint: [196, 200, 214], flash: 0 }); Engine.setFlicker(1);
     Engine.cam.bob = 0;
     const er = Engine.render; Engine.render = function (e, tod, o) { return er.call(this, ents, tod, o); };
@@ -96,7 +96,7 @@ const HELPERS = () => {
     if (typeof FLORA !== 'undefined') { FLORA.hold(true); FLORA.T = 5; }
     const ents = G.ents.filter(e => e.kind === 'deco');
     for (const e of ents) { for (const k of Object.keys(e)) if (k.startsWith('anim') && typeof e[k] === 'number') e[k] = (k === 'animSX' || k === 'animSY' || k === 'animAlpha') ? 1 : 0; e.animSprite = null; e.animFlip = false; e._fb = 0; }
-    PARTICLES.mapId = null; ANIM.dirLast = Engine.cam.dir;
+    PARTICLES.mapId = null; ANIM.dirLast = Engine.cam.dir; ANIM.T = 5;   // (a torch shows one of four painted flames by ANIM.T, js/anim.js: every page's at the same moment)
     Engine.setTime(5); Engine.setWeather({ haze: 0, dark: 0, cloud: 0, tint: [196, 200, 214], flash: 0 }); Engine.setFlicker(1);
     Engine.cam.bob = 0; Engine.render(ents, G.tod);
     return S.cap;
@@ -328,8 +328,10 @@ const HELPERS = () => {
     B = await bootPage(browser, { block: true });
     C = await bootPage(browser, { block: true });
     await step('Original preset untouched: with the switch on, Original shows no compositor and its frames (and the view canvas) are byte-identical to a page without js/gpu18.js; so are Medium and Cinematic with the switch off', async () => {
-      const run = (P, mod) => P.evaluate(([SC, mod]) => {
-        const out = [];
+      // (each page is put at its own time first, seconds apart, as a loaded machine leaves them: a picture that hangs on how long its page
+      // has run shows here every time, and not now and then)
+      const run = (P, mod, ran) => P.evaluate(([SC, mod, ran]) => {
+        const out = []; ANIM.T += ran; G.time += ran;
         if (mod) GPU18.setEnabled(true, { noSave: true });
         for (const id of ['oak', 'clear', 'vault']) {
           S.stage(SC[id]);
@@ -340,7 +342,7 @@ const HELPERS = () => {
         for (const id of ['oak', 'clear', 'vault']) { S.stage(SC[id]); for (const p of ['medium', 'cinematic']) { PRESETS.apply(p); S.steady(); out.push(id + ':' + p + ':' + S.hash(S.raw(null).fb)); } }
         PRESETS.apply('medium');
         return out;
-      }, [SCENES, mod]);
+      }, [SCENES, mod, ran]);
       // with the switch on, Original goes through render() without the compositor: nothing shown, the view canvas holds the frame
       const orig = await Q((SC) => {
         S.stage(SC.oak); GPU18.setEnabled(true, { noSave: true }); PRESETS.apply('original');
@@ -353,16 +355,17 @@ const HELPERS = () => {
       }, SCENES);
       assert.deepEqual(orig, { active: false, presented: 0, ctxView: true, shown: 'none', viewIsFrame: orig.viewIsFrame, backOn: true });
       assert.ok(orig.viewIsFrame > 0.95, 'the view canvas shows the engine frame (weapon and crosshair drawn over it aside): ' + orig.viewIsFrame);
-      // other modules keep a little wall-clock state, so two module-less pages can disagree on a frame now and then (more on
-      // a loaded machine): compare only where they agree, retrying up to three times for enough stable references
+      // two module-less pages must agree on all nine, or the reference is no reference (until 28 Dec 2026 up to three were let differ: it
+      // was the vault's torches, and when the two happened on the same moment and the third page did not, this went red); three tries
       let a, b, c, stable;
       for (let attempt = 0; attempt < 3; attempt++) {
-        a = await run(D.page, true); b = await run(B.page, false); c = await run(C.page, false);
+        a = await run(D.page, true, 3.7); b = await run(B.page, false, 1.3); c = await run(C.page, false, 0.2);
         stable = b.map((x, i) => x === c[i]);
-        if (stable.filter(Boolean).length >= 7) break;
+        if (stable.every(Boolean)) break;
       }
+      console.log('  frames the two module-less pages agree on: ' + stable.filter(Boolean).length + ' of 9' + b.filter((x, i) => !stable[i]).map((x) => ' ' + x).join(''));
       assert.equal(a.length, 9);
-      assert.ok(stable.filter(Boolean).length >= 6, 'stable reference frames: ' + stable.filter(Boolean).length + ' of 9');
+      assert.ok(stable.every(Boolean), 'the two module-less pages draw all nine alike, whatever their clocks: ' + b.filter((x, i) => !stable[i]).join(' ') + ' vs ' + c.filter((x, i) => !stable[i]).join(' '));
       const bad = a.filter((x, i) => stable[i] && x !== b[i]);
       assert.deepEqual(bad, [], 'differing: ' + bad.join(' ') + ' vs ' + b.filter((x, i) => stable[i] && x !== a[i]).join(' '));
     });

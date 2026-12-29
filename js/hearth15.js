@@ -188,7 +188,7 @@ const HEARTH15 = (function () {
       statsHead: S('Trophies'), statsHung: S('Hung'), statsPack: S('In your pack'), statsCount: S('{0} of {1} won'),
       roundsRow: S('Rounds won'),
       items: [
-        { key: 'wearer', name: S('The Borrowed Collar'), desc: S('A collar of knotted cord, cut from the thing that wore the villagers\' voices at the Hedge. It is only cord now.'), hung: S('You hang the Borrowed Collar where the lamplight finds it. It stays quiet, which is the kindest thing it does.') },
+        { key: 'wearer', name: S('The Borrowed Collar'), desc: 'A collar of knotted cord, off a thing that wore somebody\'s voice. It is only cord now.', hung: S('You hang the Borrowed Collar where the lamplight finds it. It stays quiet, which is the kindest thing it does.') },
         { key: 'coda', name: S('The Split Funeral-Reed'), desc: S('A mourning-reed split down its length, from the choir of the Mausoleum. It sounds nothing now, and it is the right nothing.'), hung: S('You hang the split reed. For a moment you think you hear someone count to eight, and then the room is only a room.') },
         { key: 'requiem', name: S('The Unended Office\'s Chord-Plate'), desc: S('A bronze plate engraved with a chord that has one voice too many, taken from the Unended Office in the Mausoleum of Chords.'), hung: S('The chord-plate goes up beside the lamp. It does not ring. You are glad of that.') },
         { key: 'aegis', name: S('The Aegis\'s Cheek-Plate'), desc: S('A brass plate from the Aegis of the Cloister, still scratched with a chalk hymn-number.'), hung: S('The cheek-plate hangs crooked and you let it. It has earned crooked.') },
@@ -1099,9 +1099,10 @@ const HEARTH15 = (function () {
   // ================================================================ 3. BOSS TROPHIES
   const trophyId = (k) => 'p15_t_' + TX.trophy.items[k].key;
   // the boss flags the game already sets (js/coda.js, js/grove.js, js/wilds.js, js/game.js). The Wearer at the Hedge and the
-  // Wearer of the coda are different fights: wearer_dead is set by both, wearer_coda_dead only by the second.
+  // Wearer of the coda are different fights: wearer_dead is set by both, wearer_coda_dead only by the second. (Phase 226) Nobody is
+  // fought at the Hedge now: the collar is any other Wearer's (wearer_other: the Trial of the Narrow's), and an old save keeps its own.
   const TROPHY_TEST = {
-    wearer: (f) => !!f.wearer_dead && !f.wearer_coda_dead,
+    wearer: (f) => !!f.wearer_other || (!!f.wearer_dead && !f.wearer_coda_dead),
     coda: (f) => !!f.wearer_coda_dead,
     requiem: (f) => !!f.requiem_done || (!!f.coda_done && !f.wearer_coda_dead),
     aegis: (f) => !!f.aegis_destroyed,

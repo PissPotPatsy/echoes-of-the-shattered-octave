@@ -313,7 +313,7 @@ const FLOURISH11 = (() => {
       journal = function (cat, text) { try { if (cat === 'side' || cat === 'main') { PEND.text = text; schedule(); } } catch (e) { /* presentation only */ } return _j.apply(this, arguments); };
     }
   }
-  const blockedForBanner = () => typeof G === 'undefined' || G.state !== 'play';
+  const blockedForBanner = () => typeof G === 'undefined' || G.state !== 'play' || (typeof FIGHTS225 !== 'undefined' && FIGHTS225.falling());   // (Phase 226) not over the fall of a foe with a fight of its own
   function showBanner(name) {
     const L = layers(); if (!L) return false;
     const el = document.createElement('div'); el.className = 'fl11-banner on'; el.setAttribute('role', 'status');

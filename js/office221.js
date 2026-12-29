@@ -454,7 +454,11 @@ const OFFICE221 = (() => {
     const _dh = drawHUD; drawHUD = function () { const r = _dh.apply(this, arguments); try { draw(); } catch (e) { warnOnce('draw', e); } return r; };
     for (const k of ['loadMap', 'restoreGame']) { if (k === 'loadMap') { const _f = loadMap; loadMap = function () { reset(); return _f.apply(this, arguments); }; } else { const _f = restoreGame; restoreGame = function () { reset(); return _f.apply(this, arguments); }; } }
     // (a foe's alarm, its groan, its step, its weapon drawn back: inside the ring you hear none of them)
-    if (typeof Audio_ !== 'undefined' && Audio_.sfx) for (const k of ['enemy', 'swing', 'step', 'bow']) { const _s = Audio_.sfx[k]; if (typeof _s === 'function') Audio_.sfx[k] = function () { return deaf && (k === 'enemy' || inFoe) ? undefined : _s.apply(this, arguments); }; }
+    if (typeof Audio_ !== 'undefined' && Audio_.sfx) for (const k of ['enemy', 'swing', 'step', 'bow']) {
+      const _s = Audio_.sfx[k]; if (typeof _s !== 'function') continue;
+      const w = Audio_.sfx[k] = function () { return deaf && (k === 'enemy' || inFoe) ? undefined : _s.apply(this, arguments); };
+      for (const h of ['_orig', '_test', '_p13h', '_p16d']) if (h in _s) Object.defineProperty(w, h, { configurable: true, enumerable: true, get: () => _s[h], set: (v) => { _s[h] = v; } });   // the inner wrappers' hooks handed on (js/house13.js, js/deep16.js), as js/longnight17.js does
+    }
     if (typeof COMPASS97 === 'object' && COMPASS97) for (const k of ['seen', 'spoken']) { const _f = COMPASS97[k]; COMPASS97[k] = function () { const o = outNow(); return o ? (k === 'seen' ? [] : '') : _f.apply(this, arguments); }; }
     if (typeof OBJ131 === 'object' && OBJ131) for (const k of ['drawOn', 'spoken']) { const _f = OBJ131[k]; if (typeof _f === 'function') OBJ131[k] = function () { return outNow() ? (k === 'spoken' ? '' : null) : _f.apply(this, arguments); }; }
     if (typeof Engine !== 'undefined' && Engine.addPostHook) Engine.addPostHook((F) => { try { const c = F.cam; FI.x = c.x; FI.y = c.y; FI.z = c.z == null ? 0.5 : c.z; FI.w = F.w; FI.h = F.h; FI.S = F.S || 1; FI.hz = F.horizon; FI.dx = F.dirX; FI.dy = F.dirY; FI.px = F.planeX; FI.py = F.planeY; FI.ok = true; } catch (e) { FI.ok = false; } }, 991);

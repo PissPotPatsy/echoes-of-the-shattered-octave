@@ -52,6 +52,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
   const PAGES = (n) => { const a = []; for (let i = 0; i < n; i++) a.push(['page', [[0.2, 0.2, 0.2, 0.2, 0.1]]]); return a; };
   // a place on a bone, given in the painting's own pixels
   const placed = (c, t, j) => c.add(t.c, c.mv(t.R, c.sub(j, t.j0)));
+  MOVES221.BENCH = { bench, PAGES, placed };   // (Phase 226) for js/figs226a.js too
 
   // ================================================================ the Dirge: "the office for the dead, sung wrong. Every third line missing" (js/party.js)
   {

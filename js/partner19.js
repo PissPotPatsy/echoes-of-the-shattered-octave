@@ -511,12 +511,13 @@ const PARTNER19 = (function () {
     if (d.armored && w.blunt) dmg = Math.floor(dmg * 1.5); else if (d.armored && w.type !== 'glass') dmg = Math.max(1, dmg - 3);
     if (typeof behindMult === 'function') dmg *= behindMult(e, w, S.x, S.y, p);   // (Phase 200) the blow from behind is the partner's too
     if (d.coda && typeof codaShield === 'function') dmg = withRng(() => codaShield(e, dmg));
+    if (typeof ownTakes === 'function') dmg = ownTakes(e, dmg);   // (Phase 226) and what a foe with a fight of its own takes of it (js/game.js)
     e.hp -= dmg; e.flash = true; setTimeout(() => { e.flash = false; }, 90);
     if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, S.x, S.y, true)) e.hp = Math.min(e.hp, 0);   // (Phase 222) at its knee
     threat(e, 1, dmg);
     try { Audio_.sfx.hit(e, w); Audio_.sfx.enemy(d, 'hurt'); } catch (x) { /* sound only */ }   // (Phase 207) what was struck, and with what
     if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; e.p19t = 'guest'; e.p19r = B.AGGRO_RETHINK; }
-    if (dmg > 0) feed(fmt(TX.gLand, theName(d.name, false), dmg));
+    if (dmg > 0) feed(fmt(TX.gLand, theName(d.name, false), d.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.told(e, dmg) : dmg));
     if (e.hp <= 0) partnerKill(e);
     return { ok: true, hit: true, dmg, target: e.type };
   }

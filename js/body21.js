@@ -1435,6 +1435,18 @@ const BODY21 = (() => {
   // record is current; when the record the pass is about to draw was made under an older stamp (or there is none),
   // render() in js/game.js has drawHUD record the pictures once before the scene is drawn. Asked once for each stamp.
   function invalidate() { R3B.stamp++; }
+  // (Phase 226) What a fight draws over the view (a chain on the floor, a thread, a dark) lies behind your own hands. On the raycaster
+  // path it is enough to draw it before them; under the 3D view they are in the picture already, so it is drawn on a sheet of its own,
+  // the pictures the pass has just shown are cut out of it, and it is laid over the view. fn is given the context to draw on.
+  let sheet = null;
+  function under(fn) {
+    const ctx = Engine.ctx, L = r3dOn() && R3B.last ? R3B.last.list.filter((q) => !q.add && q.img && q.img.width) : []; if (!L.length) { fn(ctx); return; }
+    const T = ctx.getTransform(), w = ctx.canvas.width, h = Math.ceil(VHv() * T.d + T.f); if (!sheet) sheet = document.createElement('canvas'); if (sheet.width !== w || sheet.height !== h) { sheet.width = w; sheet.height = h; }
+    const c = sheet.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, w, h); c.setTransform(T); c.save(); try { fn(c); } finally { c.restore(); }
+    c.globalAlpha = 1; c.globalCompositeOperation = 'destination-out'; c.imageSmoothingEnabled = false;
+    for (const q of L) { const [a, b, , d] = q.pts, iw = q.img.width, ih = q.img.height; c.setTransform(T); c.transform((b[0] - a[0]) / iw, (b[1] - a[1]) / iw, (d[0] - a[0]) / ih, (d[1] - a[1]) / ih, a[0], a[1]); c.drawImage(q.img, 0, 0); }
+    ctx.save(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(sheet, -T.e / T.a, -T.f / T.d, w / T.a, h / T.d); ctx.restore();   // (by the transform it has: the view's own setTransform is scaled for fine text)
+  }
   function staleRecord() {
     if (!(on() && r3dOn()) || R3B.failed) return false;
     const L = R3B.last;
@@ -1896,7 +1908,7 @@ void main() {
   // (Phase 125b) a map change and a load make every record before them stale
   if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { invalidate(); return _lm.apply(this, arguments); }; }
   if (typeof restoreGame === 'function') { const _rg = restoreGame; restoreGame = function () { invalidate(); return _rg.apply(this, arguments); }; }
-  return { invalidate, staleRecord, early, setExtra, sculptLight, sculptAnim, sculptClimb, sculptRest, sculptPinch, sculptClimbEnd, owned: (c) => OWNED.get(c) || null, set, setSwitch, on, stats, META, K, LT, WS, segment, build, shieldArt, shieldBackArt, offArmArt, legArt, legsPose, headArt, headPose, shieldPose, armSpec, clearCaches, hemY,
+  return { under, invalidate, staleRecord, early, setExtra, sculptLight, sculptAnim, sculptClimb, sculptRest, sculptPinch, sculptClimbEnd, owned: (c) => OWNED.get(c) || null, set, setSwitch, on, stats, META, K, LT, WS, segment, build, shieldArt, shieldBackArt, offArmArt, legArt, legsPose, headArt, headPose, shieldPose, armSpec, clearCaches, hemY,
     R3B, FX3, LB, lbBuild, r3dOn, look: () => (GL() && G.player ? GL().of(G.player) : null), visibleWeapons, pix, part, poly, ell, cap, render, rampOf, onRamp, PATTERN };
 })();
 if (typeof window !== 'undefined') window.BODY21 = BODY21;

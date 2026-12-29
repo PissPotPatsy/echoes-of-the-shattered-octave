@@ -224,9 +224,9 @@ const ENEMIES = {
     desc: 'Grey oilcloth, silver mesh, a hand-press tuned to 741.' },
   mites: { name: 'Cacophony Swarm', sprite: 'mites', hp: 10, dmg: [1, 3], speed: 1.8, reach: 0.9, cacophony: true, scale: 0.55, yOff: -0.2, xp: 8,
     desc: 'Mites and leeches. They strip a room of sound.' },
-  wearer: { name: 'The Wearer', sprite: 'wearer', hp: 90, dmg: [6, 14], speed: 1.6, reach: 1.3, cacophony: true, boss: true, scale: 1.1, xp: 150,
+  wearer: { name: 'The Wearer', sprite: 'wearer', own: 'wearer', hp: 90, dmg: [6, 14], speed: 1.6, reach: 1.3, cacophony: true, boss: true, scale: 1.1, xp: 150,
     desc: 'It wears Tobin Ashgrove. It has been practising your voice.' },
-  quiet: { name: 'A Quiet', sprite: 'quiet', hp: 40, dmg: [4, 9], speed: 1.0, reach: 1.1, quiet: true, scale: 1.0, xp: 40,
+  quiet: { name: 'A Quiet', sprite: 'quiet', own: 'quiet', hp: 40, dmg: [4, 9], speed: 1.0, reach: 1.1, quiet: true, scale: 1.0, xp: 40,
     desc: 'A hole in the world. Glass shot cannot ring inside it. Iron can.' },
 };
 
@@ -262,6 +262,11 @@ const LOOT = {
   hound: { chance: 0.12, table: [['sovereigns', 70], ['v_scrap', 30]] },
   quiet: { chance: 0.5, table: [['v_fork', 40], ['v_signet', 30], ['a_hushcoat', 15], ['sovereigns', 15]] },
 };
+// (Phase 226) what is left where one of these falls. It is the one list of them: '' neither blood nor a body, 'body' somebody lying there who
+// does not bleed. js/look10.js (blood), js/game.js (a body to drag, or for a patrol to find) and js/hunters13.js (crows) ask here
+const LEAVES = { quiet: '', wearer: '', wearer_coda: '', weaver: '', weaverling: '', requiem: '', p94_nineteen: '', dirge: '', mites: '', hushmoth: '', drowned: 'body' };
+const leavesOf = (e) => { for (const k of [e && e.type, e && e.sprite]) if (k && Object.prototype.hasOwnProperty.call(LEAVES, k)) return LEAVES[k]; return null; };
+const bloodless = (e) => leavesOf(e) !== null, bodiless = (e) => leavesOf(e) === '';
 // strongbox tables by tier
 const CACHE = {
   1: { gold: [6, 16], table: [['a_cap', 8], ['a_gloves', 8], ['a_softboots', 7], ['a_gambeson', 7], ['w_knife', 6], ['tonic', 14], ['pellets', 10], ['bolts', 8], ['v_scrap', 12], ['honey', 10], ['a_buckler', 6]] },
@@ -575,6 +580,7 @@ PICKPOCKET  Oakhaven adults: face them within arm’s reach and press P to inspe
 DISGUISE  Buy Synod Clerk Robes from Jabez and Wear in Inventory · Y / touch Cover / controller Back opens status and wear/remove · distant Proctors/Legionnaires accept robes; close inspection fills suspicion in 3s; move away before exposure · noise 4+ speeds inspection; witnessed hostile acts break cover per area, saved · combat, monsters, bosses, alarms and bounty arrests still apply
 BODIES  Face settled physical remains: G / touch Body / controller left-stick click · Enter/A drags or drops, H/X conceals at a shrouded recess, Escape/B leaves · dragging slows you; visible remains raise one patrol alarm; witnessed dragging adds a watch bounty · remains last for this area visit, not through saves
 DISTRACTIONS  O / touch Throw / controller right-stick click opens throws · 1 or A stone, 2 or X empty bottle, Escape or B cancels · aim first; walls stop throws; active combat and bosses cannot be lured
+LANTERN  U lights it or puts it out · hold U to set it down · E takes it up again · on a phone the Lantern button under +, tapped or held
 SONGS  F1-F5 cast the song in that slot · N to murmur (keeps the Hush off)
 PANELS  I inventory · C character · L logbook · M map · T world map and travel · R rest · K ledger · Esc closes
 GEAR  I inventory: Wear / Off armour · AR blunts blows, but heavy armour is loud · 1–9 ready weapons · bronze rings the Cacophony, bolts bite the Quiet
@@ -815,7 +821,7 @@ Object.assign(ENEMIES, {
     desc: 'A Hollow with a Cacophony in it. When it hears you it screams in seventy voices, and everything in the mist hears.' },
   pressman: { name: 'Pressman Mallow', sprite: 'pressman', hp: 80, dmg: [6, 12], speed: 1.2, reach: 1.25, press: true, office: 'pressman', nobell: true, forget: true, armored: true, scale: 1.2, xp: 90,
     desc: 'Office of the Catalogue, Second Pressings. A hand-press on his back and a round-book on a chain. He does the ones who wander off the register.' },
-  weaver: { name: 'The Phantom Weaver', sprite: 'weaver', hp: 150, dmg: [7, 14], speed: 1.3, reach: 1.5, cacophony: true, fearless: true, mimic: true, summon: 'weaverling', web: true, scale: 1.45, xp: 220,
+  weaver: { name: 'The Phantom Weaver', sprite: 'weaver', own: 'weaver', hp: 150, dmg: [7, 14], speed: 1.3, reach: 1.5, cacophony: true, fearless: true, mimic: true, summon: 'weaverling', web: true, scale: 1.45, xp: 220,
     desc: 'A named horror of the Cacophony. It weaves the voices Whisper-Grove forgot into a shroud, and it speaks in all of them.' },
 });
 Object.assign(ITEMS, {
@@ -892,10 +898,10 @@ Object.assign(ENEMIES, {
     desc: 'A Cacophony made of three hundred years of eaten funeral songs. Near it your own voice runs out of you, into the mourning.' },
   warden: { name: 'Chord-Warden', sprite: 'warden', own: 'warden', hp: 62, dmg: [6, 12], speed: 0.8, reach: 1.3, armored: true, toll: true, scale: 1.25, xp: 60,
     desc: 'A marble choirmaster who has stood at the Mausoleum\'s graves so long it has started to keep them. Its mouth is open, and something in there sings.' },
-  requiem: { name: 'The Unended Office', sprite: 'requiem', hp: 170, dmg: [7, 15], speed: 1.25, reach: 1.5, cacophony: true, fearless: true, coda: true, mimic: true, scale: 1.5, xp: 260,
+  requiem: { name: 'The Unended Office', sprite: 'requiem', own: 'unended', hp: 170, dmg: [7, 15], speed: 1.25, reach: 1.5, cacophony: true, fearless: true, coda: true, mimic: true, scale: 1.5, xp: 260,
     desc: 'A named horror of the Cacophony that has eaten every funeral office ever sung in the Mausoleum of Chords, and sings them back.' },
   wearer_coda: { name: 'The Wearer', sprite: 'wearer', hp: 140, dmg: [7, 15], speed: 1.5, reach: 1.4, cacophony: true, fearless: true, coda: true, mimic: true, scale: 1.2, xp: 260,
-    desc: 'It wears Tobin Ashgrove. It has followed you a hundred miles through the mist, and it has practised everyone.' },
+    desc: 'It wears Tobin Ashgrove. It has followed you all the way from Oakhaven through the mist, and it has practised everyone.' },
 });
 WEAPONS.tollhammer = { name: 'Sexton\'s Toll-Hammer', img: 'fp_mace', dmg: [7, 15], reach: 1.35, noise: 3.0, speed: 0.6, type: 'bronze', blunt: true, value: 70,
   desc: 'A bell-ringer\'s hammer of bell-bronze, from the Mausoleum\'s tower. It rings the Cacophony, and breaks marble.' };
@@ -915,7 +921,7 @@ const TOMB_NOTES = [['Scribe Verdigris', 639], ['Scribe Lampblack', 852], ['Scri
 const CODA_VOICES_WEARER = [
   () => '"Lark," it says, in Tobin Ashgrove\'s voice. "Lark, come in now, the house is warm."',
   () => '"Line ninety-four," it says, in Kaelen\'s voice, very tired. "I initialled it. I was sure for three seconds."',
-  () => 'It sings the funeral office of Tobin Ashgrove, in Tobin Ashgrove\'s voice, beautifully, a third above her.',
+  () => 'It sings the funeral office of Tobin Ashgrove, in Tobin Ashgrove\'s voice, beautifully, a fifth below her.',
   () => '"I can\'t read, lark," it says, gently. "I only know what was said out loud."',
 ];
 const CODA_VOICES_REQUIEM = [

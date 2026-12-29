@@ -215,8 +215,8 @@ const MOVES203 = (() => {
   // the paint allowance, shared by every figure in a frame and set as the painted figures set theirs
   // (js/paintfolk76.js allowance(): two a frame; one every third frame once frames are already slow)
   const allowance = () => { try { const T = ANIM.T; if (T !== tick) { tick = T; tickNo++; budget = ANIM.dt > 0.05 ? (tickNo % 3 === 0 ? 1 : 0) : 2; } } catch (e) { /* no clock */ } };
-  const release = (sp) => { try { if (typeof R3D !== 'undefined' && R3D.sprites && R3D.sprites.release && sp) { R3D.sprites.release(sp); if (sp._half) R3D.sprites.release(sp._half); } } catch (e) { /* no atlas */ } };
-  const sizeOf = (sp) => sp.data.byteLength + (sp._half ? sp._half.data.byteLength : 0);
+  const release = (sp) => { try { if (typeof R3D !== 'undefined' && R3D.sprites && R3D.sprites.release && sp) { R3D.sprites.release(sp); if (sp._half) R3D.sprites.release(sp._half); if (sp.glim) R3D.sprites.release(sp.glim); } } catch (e) { /* no atlas */ } };
+  const sizeOf = (sp) => sp.data.byteLength + (sp._half ? sp._half.data.byteLength : 0) + (sp.glim && sp.glim.data ? sp.glim.data.byteLength : 0);
   const stats = { drawn: 0, stoodIn: 0, ms: 0, back: 0 };
   // (Phase 225) A picture that has to make room is not thrown away: painting it again costs a hundred times what it costs to keep.
   // With eight Hollows in sight, each at a gesture of its own, and you walking about among them, seven in ten of the pictures painted
@@ -326,7 +326,7 @@ const MOVES203 = (() => {
         for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { const p = s.data[(y * 2 + j) * s.w + x * 2 + i], k = p >>> 24; r += (p & 255) * k; g += ((p >>> 8) & 255) * k; b += ((p >>> 16) & 255) * k; a += k; }
         if (a > 15) d[y * w + x] = (((a / 4) << 24) | (((b / a) | 0) << 16) | (((g / a) | 0) << 8) | ((r / a) | 0)) >>> 0;
       }
-      return (s._half = { w, h, data: d, hs: s.hs, cx: s.cx, dy: s.dy, paintfolk: true, air: true });
+      return (s._half = { w, h, data: d, hs: s.hs, cx: s.cx, dy: s.dy, paintfolk: true, air: true, rim: s.rim, glim: s.glim });
     }
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       let r = 0, g = 0, b = 0, n = 0;

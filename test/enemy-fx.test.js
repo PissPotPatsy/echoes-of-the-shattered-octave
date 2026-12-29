@@ -22,7 +22,7 @@ const save = (name, dataUrl) => fs.writeFileSync(path.join(SHOTS, name), Buffer.
     // Phase 76 (js/paintfolk76.js) gives every figure its moving painting, which stands in for the older art this suite
     // checks; that art is still what draws with the switch off, so the suite holds the switch off.
     // (Phase 217: the Legionnaire's figure is never off in the game, so the tests' own switch puts it aside here)
-    await page.addInitScript(() => { setInterval(() => { try { if (typeof GFX !== 'undefined' && GFX.paintfolk) GFX.paintfolk = false; if (typeof MOVES203 !== 'undefined' && MOVES203.LEG.on) MOVES203.setOn(false); } catch (e) { /* not yet */ } }, 5); });
+    await page.addInitScript(() => { setInterval(() => { try { if (typeof GFX !== 'undefined' && GFX.paintfolk) GFX.paintfolk = false; if (typeof MOVES203 !== 'undefined' && MOVES203.engine.FIGS.some((F) => F.on)) MOVES203.setOn(false); } catch (e) { /* not yet */ } }, 5); });
     await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000');
     await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && typeof ENEMY_FX !== 'undefined' && typeof DIRECTIONS !== 'undefined' && G.state === 'title');
     await page.locator('#btn-new').click(); await page.locator('#cname').fill('Flinch Tester');
@@ -144,6 +144,12 @@ const save = (name, dataUrl) => fs.writeFileSync(path.join(SHOTS, name), Buffer.
       ok(req.x === rx && req.y === ry && req.hp === rhp - 12, 'hp and position follow only the test hits');
       out.reqFrames = frames.map(c => c.toDataURL('image/png'));
       drop(req);
+      // (Phase 226) and as it is in the game, its moving figure (js/figs226a.js): whole, then cracked in two stages, and the shards come off it
+      { MOVES203.setOn(true, 'requiem'); const m = spawn('requiem', 3.2); m.state = 'idle'; faceFor(m, 0); ENEMY_FX.bits.length = 0; const mv = [], see = () => { T += 0.1; ANIM.dt = 0.1; animCreature(m, 0.1, T); Engine.render(G.ents, G.tod); mv.push(m._m203.mv); };
+        see(); m.hp = Math.floor(m.hpMax * 0.49); let most = 0; for (let i = 0; i < 14; i++) { see(); most = Math.max(most, ENEMY_FX.bits.length); }
+        const tail = (s) => (/C[ab]$/.exec(s) || [''])[0], run = mv.map(tail).filter((v, i, L) => !i || v !== L[i - 1]).join('>'); out.movingCracks = [run, most];
+        ok(run === '>Ca>Cb', 'the moving figure cracks in two stages and stays cracked: ' + run); ok(most > 0, 'and shards come off it (' + most + ')'); ok(animDirectionalSprite(m).sprite.paintfolk === true, 'it is the figure that is shown');
+        ENEMY_FX.bits.length = 0; drop(m); MOVES203.setOn(false, 'requiem'); }
 
       // ---- 4. the Brood-Mother sheds her sacs
       ENEMY_FX.clear();
