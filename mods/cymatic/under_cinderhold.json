@@ -1645,7 +1645,7 @@
           "y": 37.3,
           "id": "beside2",
           "label": "A folded blanket",
-          "look": "The place beside him. It is as cold as it looks, and you know that now.",
+          "look": "The place beside him. It is as cold as it looks.",
           "solid": false,
           "if": {
             "flag": "moved",
@@ -1848,7 +1848,7 @@
       "name": "Frieda, who keeps the oven",
       "sprite": "p227_frieda",
       "portrait": "townswoman",
-      "greet": "Somebody has been at the rail with the chalk. I cannot think who.",
+      "greet": "Sit, if you like. You have carried.",
       "own": true
     },
     {
@@ -1912,7 +1912,7 @@
       "name": "Emil",
       "sprite": "p227_emil_held",
       "portrait": "townsman",
-      "greet": "Somebody has put a coat round him that was not there before. From here you can see the pipe-rail, at the end of the wall. There is fresh chalk on it.",
+      "greet": "Somebody has put a coat round him that was not there before. There is chalk dust on the sleeve of it, from the pipe-rail.",
       "own": true
     },
     {
@@ -4172,7 +4172,7 @@
               "seconds": 16,
               "lines": [
                 "One. It is cold here. It comes up through the floor.",
-                "Two. You can see the row of them from here, and the new one among them with her head back.",
+                "Two. You can hear them from here. Berta is telling Ilka to mind his feet.",
                 "Three. You have stopped counting.",
                 "Four."
               ],

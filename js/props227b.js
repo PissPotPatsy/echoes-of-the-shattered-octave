@@ -243,43 +243,51 @@ const PROPS227B = (() => {
   // While you hold a man's hands (an act begun with somebody who sits, js/mods.js) your own are seen holding them, come up from the foot of the view; and at the end of the second,
   // for as long as you stay, his fingers closed on yours. A picture over the view, in either renderer: never saved, and gone when you move.
   // Modelled, not drawn: rounded limbs in a height-field, lit from above on the left, so that they sit beside the painted people.
-  function handsPic(glass, closed) {
+  // It is a long sum (some 90 ms here, more on a phone), so it can be left at the end of any row: ready() does a little of it a frame.
+  function* handsGen(glass, closed) {
     const Z = 1.5, W = 240, H = 168, N = W * H, hgt = new Float32Array(N).fill(-99), mat = new Uint8Array(N), out = new Uint32Array(N), smax = (a, b, k) => { const u = Math.max(k - Math.abs(a - b), 0) / k; return Math.max(a, b) + u * u * k * 0.25; };
     // one limb: a chain of joints [x, y, z, r]; its height over the paper, falling away steeply outside it
     const limb = (J, x, y) => { let v = -99, inn = false; for (let i = 0; i + 1 < J.length; i++) { const a = J[i], b = J[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], t = cl01(((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy + 1e-6)), r = a[3] + (b[3] - a[3]) * t, z = a[2] + (b[2] - a[2]) * t, d = Math.hypot(x - a[0] - dx * t, y - a[1] - dy * t), h = d < r ? z + Math.sqrt(r * r - d * d) : z - (d - r) * 3; if (d < r) inn = true; v = v < -98 ? h : smax(v, h, 1.2); } return [v, inn]; };
     const cl01 = (v) => Math.max(0, Math.min(1, v));
     // a part: a body of limbs run together, and fingers each run into the body but not into each other
     const box = (L, g) => { const b = [1e9, 1e9, -1e9, -1e9]; for (const J of L) for (const [x, y, , r] of J) { b[0] = Math.min(b[0], x - r - g); b[1] = Math.min(b[1], y - r - g); b[2] = Math.max(b[2], x + r + g); b[3] = Math.max(b[3], y + r + g); } return b; };
-    const part = (m, body, fingers, k) => { const F = (fingers || []).map((J) => [J, box([J], 0.5)]), [x0, y0, x1, y1] = box(body.concat(fingers || []), 1); for (let j = Math.max(0, Math.floor(y0 * Z)); j < Math.min(H, y1 * Z); j++) for (let i = Math.max(0, Math.floor(x0 * Z)); i < Math.min(W, x1 * Z); i++) { const x = (i + 0.5) / Z, y = (j + 0.5) / Z; let b = -99, inn = false; for (const J of body) { const [h, n] = limb(J, x, y); inn = inn || n; b = b < -98 ? h : smax(b, h, 5); } let top = inn ? b : -99; for (const [J, B] of F) { if (x < B[0] || y < B[1] || x > B[2] || y > B[3]) continue; const [h, n] = limb(J, x, y); if (n || inn) top = Math.max(top, smax(b, h, k || 2.5)); } const q = j * W + i; if (top > hgt[q]) { hgt[q] = top; mat[q] = m; } } };
+    const part = function* (m, body, fingers, k) { const F = (fingers || []).map((J) => [J, box([J], 0.5)]), [x0, y0, x1, y1] = box(body.concat(fingers || []), 1); for (let j = Math.max(0, Math.floor(y0 * Z)); j < Math.min(H, y1 * Z); j++) { yield; for (let i = Math.max(0, Math.floor(x0 * Z)); i < Math.min(W, x1 * Z); i++) { const x = (i + 0.5) / Z, y = (j + 0.5) / Z; let b = -99, inn = false; for (const J of body) { const [h, n] = limb(J, x, y); inn = inn || n; b = b < -98 ? h : smax(b, h, 5); } let top = inn ? b : -99; for (const [J, B] of F) { if (x < B[0] || y < B[1] || x > B[2] || y > B[3]) continue; const [h, n] = limb(J, x, y); if (n || inn) top = Math.max(top, smax(b, h, k || 2.5)); } const q = j * W + i; if (top > hgt[q]) { hgt[q] = top; mat[q] = m; } } } };
     const S = (s, L) => L.map((J) => J.map(([a, y, z, r]) => [80 + s * a, y, z, r]));
     for (const s of [-1, 1]) {
       // his: out of his cuffs and laid together, the fingers toward you, hanging; and closed, hooked over your thumbs
-      part(closed ? 6 : 5, S(s, [[[30, 26, -4, 8.5], [20, 38, -2, 7.5]]]));
-      part(closed ? 2 : 1, S(s, [[[19, 38, -1, 5.4], [11, 50, 1, 6.4]], [[17, 42, -1, 5], [15.5, 55, 0, 5]], [[14, 42, 0, 5], [6.5, 56, 1, 4.6]]]),
+      yield* part(closed ? 6 : 5, S(s, [[[30, 26, -4, 8.5], [20, 38, -2, 7.5]]]));
+      yield* part(closed ? 2 : 1, S(s, [[[19, 38, -1, 5.4], [11, 50, 1, 6.4]], [[17, 42, -1, 5], [15.5, 55, 0, 5]], [[14, 42, 0, 5], [6.5, 56, 1, 4.6]]]),
         S(s, [0, 1, 2, 3].map((i) => { const a = 3.6 + i * 4.7, l = [0, 1.6, 0.6, -3][i]; return closed ? [[a, 58, 3, 3.3], [a + 1.2, 68 + l * 0.6, 7.5, 3.1], [a + 2.6, 73.5 + l * 0.5, 7, 2.9], [a + 3, 75.5 + l * 0.5, 3.6, 2.6]] : [[a, 58, 3, 3.3], [a - 0.2, 68 + l, 3, 3], [a - 0.6, 76 + l * 1.4, 0.5, 2.7], [a - 0.8, 81 + l * 1.8, -2.5, 2.4]]; })), 2.6);
       // yours: up from the foot of the view on your own side, the palm against the back of his, the fingers over it, the thumb beneath his
       const you = s < 0 && glass ? 4 : 3;
-      part(7, S(s, [[[70, 122, 0, 17], [47, 86, 1, 13]]])); part(8, S(s, [[[50.5, 91, 2, 13.4], [46.5, 84.5, 2, 12.6]]]));
-      part(you, S(s, [[[47, 86, 2, 8.6], [38, 70, 4, 9.4]], [[40, 74, 3, 8], [35, 60, 5, 7]], [[42, 78, 3, 7.4], [31, 70, 4, 6]]]),
+      yield* part(7, S(s, [[[70, 122, 0, 17], [47, 86, 1, 13]]])); yield* part(8, S(s, [[[50.5, 91, 2, 13.4], [46.5, 84.5, 2, 12.6]]]));
+      yield* part(you, S(s, [[[47, 86, 2, 8.6], [38, 70, 4, 9.4]], [[40, 74, 3, 8], [35, 60, 5, 7]], [[42, 78, 3, 7.4], [31, 70, 4, 6]]]),
         S(s, [[[33, 53.5, 6.5, 4], [24, 46.5, 9.6, 3.5], [15, 45.5, 8.4, 3.1], [9.6, 46.6, 6.4, 2.7]], [[34, 58.5, 7, 4.2], [24, 52, 10.4, 3.7], [14, 51.4, 9, 3.3], [7.4, 53, 6.6, 2.8]], [[34.6, 64, 7, 4.1], [25, 58.4, 10.2, 3.6], [15.6, 57.8, 8.8, 3.2], [9.6, 59.2, 6.6, 2.7]], [[35, 69.4, 6, 3.7], [27, 64.8, 9.2, 3.2], [19.6, 64, 8, 2.8], [15, 65, 6, 2.4]],
           [[37, 78, 3, 5], [28, 77, 4, 4], [18, 73.6, 4, 3.6], [11, 71.6, 3, 3]]]), 3);
     }
     // the light, and what is near throwing its shade on what is under it
     const C = { 1: [150, 138, 128], 2: [186, 140, 112], 3: [184, 128, 92], 4: [58, 108, 152], 5: [92, 74, 60], 6: [140, 88, 44], 7: [66, 56, 48], 8: [84, 70, 56] }, at = (i, j) => hgt[Math.max(0, Math.min(H - 1, j)) * W + Math.max(0, Math.min(W - 1, i))];
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const q = j * W + i, z = hgt[q], m = mat[q]; if (z < -50) continue; const g = (a, b) => { const v = at(a, b); return v < -50 ? z - 4 : v; }; let nx = (g(i - 1, j) - g(i + 1, j)) * 0.75, ny = (g(i, j - 1) - g(i, j + 1)) * 0.75;
+    for (let j = 0; j < H; j++) { yield; for (let i = 0; i < W; i++) { const q = j * W + i, z = hgt[q], m = mat[q]; if (z < -50) continue; const g = (a, b) => { const v = at(a, b); return v < -50 ? z - 4 : v; }; let nx = (g(i - 1, j) - g(i + 1, j)) * 0.75, ny = (g(i, j - 1) - g(i, j + 1)) * 0.75;
       let e = 0; if (m === 4) { let b1 = 9e9, b2 = 9e9, cx = 0, cy = 0; const u = i / 7, v = j / 7; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const fx = Math.floor(u) + a, fy = Math.floor(v) + b, px = fx + h2(fx, fy, 71), py = fy + h2(fx, fy, 72), d = (px - u) * (px - u) + (py - v) * (py - v); if (d < b1) { b2 = b1; b1 = d; cx = fx; cy = fy; } else if (d < b2) b2 = d; } nx = nx * 0.75 + (h2(cx, cy, 73) - 0.5) * 1.5; ny = ny * 0.75 + (h2(cx, cy, 74) - 0.5) * 1.5; e = Math.sqrt(b2) - Math.sqrt(b1) < 0.09 ? 1 : 0; }
       const l = Math.hypot(nx, ny, 1); nx /= l; ny /= l; const nz = 1 / l; let o = 0; for (let a = 0; a < 12; a++) { const t = a * Math.PI / 6, r = a % 2 ? 4 : 8, v = at(Math.round(i + Math.cos(t) * r), Math.round(j + Math.sin(t) * r)); if (v > z + 1) o += Math.min(1, (v - z) / 9); }
       let sh = 0; for (let a = 2; a < 14; a += 2) { const v = at(i - a, j - Math.round(a * 1.1)); if (v > z + a * 0.75) sh = Math.max(sh, Math.min(1, (v - z - a * 0.75) / 3)); }
       const lam = Math.max(0, nx * -0.42 + ny * -0.55 + nz * 0.72), skin = m < 4, cloth = m > 4, f = (cloth ? 0.26 : 0.3) + 0.86 * lam * (1 - 0.6 * sh) - 0.05 * o * 1.1, n = 1 + (vn(i, j, cloth ? 3 : 5, 60 + m) - 0.5) * (cloth ? 0.3 : 0.14) + (h2(i, j, 61) - 0.5) * (cloth ? 0.16 : 0.07);
       const spec = m === 4 ? Math.pow(lam, 12) * 70 + e * 38 : skin ? Math.pow(lam, 16) * 26 : 0, k = Math.max(0.1, f) * n, c = C[m], deep = skin ? 1 - Math.min(1, f) : 0;
-      const r8 = cl(c[0] * k * (1 + 0.1 * deep) + spec), g8 = cl(c[1] * k * (1 - 0.1 * deep) + spec * 0.95), b8 = cl(c[2] * k * (1 - 0.16 * deep) + spec * 0.85), low = j > H - 16 ? (H - j) / 16 : m === 5 || m === 6 ? cl01((j - 26) / 22) : 1; out[q] = ((Math.round(255 * low) << 24) | (b8 << 16) | (g8 << 8) | r8) >>> 0; }
+      const r8 = cl(c[0] * k * (1 + 0.1 * deep) + spec), g8 = cl(c[1] * k * (1 - 0.1 * deep) + spec * 0.95), b8 = cl(c[2] * k * (1 - 0.16 * deep) + spec * 0.85), low = j > H - 16 ? (H - j) / 16 : m === 5 || m === 6 ? cl01((j - 26) / 22) : 1; out[q] = ((Math.round(255 * low) << 24) | (b8 << 16) | (g8 << 8) | r8) >>> 0; } }
     return { w: W, h: H, data: out };
   }
-  const HELD = {}, heldPic = (glass, closed) => { const k = (glass ? 1 : 0) + ' ' + (closed ? 1 : 0); return HELD[k] || (HELD[k] = handsPic(glass, closed)); };   // made when first wanted, and kept
+  const HELD = {}, held0 = (glass, closed) => { const k = (glass ? 1 : 0) + ' ' + (closed ? 1 : 0); return HELD[k] || (HELD[k] = { go: handsGen(glass, closed), pic: null }); }, more = (h) => { const r = h.go.next(); if (r.done) { h.pic = r.value; h.go = null; } };
+  const heldPic = (glass, closed) => { const h = held0(glass, closed); while (!h.pic) more(h); return h.pic; };   // wanted now: whatever is left of it
+  function ready(ms) {   // both, from the moment you are in a room with a man whose hands can be held: at most `ms` of a frame, till they are done
+    const glass = !!(G.player && G.player.glass > 0), a = held0(glass, false), b = held0(glass, true); if (a.pic && b.pic) return true;
+    const t0 = performance.now(); do more(a.pic ? b : a); while (!(a.pic && b.pic) && performance.now() - t0 < ms); return !!(a.pic && b.pic);
+  }
+  let roomOf = null, holdable = false;
   paint();
   let held = null;
   function hands(dt) {
     let a = null; try { a = typeof MODS !== 'undefined' && MODS.acting ? MODS.acting() : null; } catch (e) { a = null; } const sits = (e) => !!(e && e.kind === 'npc' && e.m227 && e.m227.pose === 'sit'), c = typeof Engine !== 'undefined' ? Engine.cam : null; if (!c) return;
+    if (roomOf !== G.map) { roomOf = G.map; holdable = !!(G.map && (G.map.entities || []).some((e) => e.kind === 'npc' && /:emil(_|$)/.test(String(e.id)))); } if (holdable) ready(3);
     if (a && sits(a.at) && Math.hypot(a.at.x - c.x, a.at.y - c.y) < 2.2) { if (!held) held = { x: c.x, y: c.y, on: a.at, t: 0 }; held.on = a.at; held.act = true; }
     else if (held) {   // the act is over: done, and somebody else sits where he sat with his head up; or let go
       if (held.act) { held.act = false; const n = G.map.entities.find((e) => sits(e) && !e.hidden && e.id === String(held.on.id).replace(/_cold$/, '_held') && Math.hypot(e.x - held.on.x, e.y - held.on.y) < 0.6 && e !== held.on); held.done = n || null; }
@@ -411,5 +419,5 @@ void main() {
   };
   try { if (typeof R3D !== 'undefined' && R3D.addPass) { R3D.addPass(seatPass); R3D.addPass(pass); } } catch (e) { warnOnce('pass', e); }
   const holding = () => !!held;   // his hands are in the picture: yours are in his, so js/mods.js keeps the other pair down
-  return { hands, drop, holding, handsPic, build, leaks, pass, seatPass, seats, light, people, FOLK, LIGHT, HANG, names: () => Object.keys(SP), paint, SP, draw };
+  return { hands, drop, holding, heldPic, ready, build, leaks, pass, seatPass, seats, light, people, FOLK, LIGHT, HANG, names: () => Object.keys(SP), paint, SP, draw };
 })();

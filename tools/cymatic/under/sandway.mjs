@@ -88,7 +88,7 @@ export default {
     entities: [
       // the road-head
       { kind: 'npc', npc: 'soraya', x: 33.4, y: 1.7, face: 90, if: no('sa_done') }, { kind: 'npc', npc: 'soraya_after', x: 33.4, y: 1.7, face: 90, if: yes('sa_done') },
-      thing('brazier', 'p227_brazier', 32.3, 2.8, 'A brazier', 'A brazier in a ring of stones, and a pan of coffee grounds. She has been here long enough to have a place for the spoon.', { glow: 0.3 }),
+      thing('brazier', 'p227_brazier', 32.3, 2.8, 'A brazier', 'An iron brazier, and a pan of coffee beside the coals. She has been here long enough to have a place for the spoon.', { glow: 0.3 }),
       thing('board', 'p227_board', 31.5, 4.5, 'The Houses\' board', 'ROAD CLOSED BY THE HOUSES, 413. TERM: NONE GIVEN. Somebody has underlined the last two words, the way you would underline a mistake in spelling.', { if: no('sa_done') }),
       thing('board2', 'p227_board2', 31.5, 4.5, 'The Houses\' board', 'ROAD CLOSED BY THE HOUSES, 413. TERM: OPEN-ENDED. S. AL-HARITH.', { if: yes('sa_done') }),
       lamp(36.4, 4.6), lamp(29.4, 6.4), dress('p227_place', 34.3, 1.5, 0.9, 'A folded blanket', 'A camel-blanket, folded, with the dent of one person in it.'), dress('p_barrel', 36.5, 3.5, 0.65, 'A water-butt', 'A water-butt for the strings, dry. The dipper is still on its chain.'), dress('p_crate', 35.6, 4.6, 0.6), dress('p_crate', 30.5, 4.5, 0.65, 'Toll-crates', 'Toll-crates, with the seals of four Houses on them, and nothing in them but the seals.'),

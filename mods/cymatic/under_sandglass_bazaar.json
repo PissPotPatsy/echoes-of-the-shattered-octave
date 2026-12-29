@@ -103,7 +103,7 @@
           "y": 2.8,
           "id": "brazier",
           "label": "A brazier",
-          "look": "A brazier in a ring of stones, and a pan of coffee grounds. She has been here long enough to have a place for the spoon.",
+          "look": "An iron brazier, and a pan of coffee beside the coals. She has been here long enough to have a place for the spoon.",
           "solid": false,
           "glow": 0.3
         },
