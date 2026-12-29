@@ -1050,12 +1050,13 @@ const MODS = (() => {
     if (!a.guest) bar227(a.t / a.f.seconds); if (a.t >= a.f.seconds) endAct(true);
   }
   // The hands go down while you do it, and come back: the weapon, the fists, the shield arm. Every picture of them, in both sets of hands,
-  // hangs from the head's bob, so they are let down by it for as long as they are being drawn.
+  // hangs from the head's bob, so they are let down by it for as long as they are being drawn. (By the clock and not by the frame: a slow
+  // machine's third of a second is one frame, and the sword stood there half gone. The helm's brim, js/body21.js, is not a hand: it stays.)
   let down227 = 0, downAt = 0, actHere = false;   // actHere: on a companion's page, that the act is its own
   function hands227(draw) {
-    const now = performance.now(), dt = Math.min(0.1, (now - downAt) / 1000), mine = (guest() ? actHere : !!ACT && ACT.began && !ACT.guest) || (typeof PROPS227B !== 'undefined' && PROPS227B.holding()); downAt = now;
+    const now = performance.now(), dt = Math.min(0.3, (now - downAt) / 1000), mine = (guest() ? actHere : !!ACT && ACT.began && !ACT.guest) || (typeof PROPS227B !== 'undefined' && PROPS227B.holding()); downAt = now;
     down227 = clampN(down227 + (mine ? dt / 0.3 : -dt / 0.35), 0, 1); if (!down227 || G.attack.t > 0) return draw();
-    const c = Engine.cam, bob = c.bob, k = down227 * down227 * (3 - 2 * down227); c.bob = (bob || 0) + k * 170; try { return draw(); } finally { c.bob = bob; }
+    const c = Engine.cam, bob = c.bob, k = down227 * down227 * (3 - 2 * down227); c.bob = (bob || 0) + k * 170; c.down227 = k * 170; try { return draw(); } finally { c.bob = bob; c.down227 = 0; }
   }
   function bar227(k) {
     let b = document.getElementById('mods-act'); if (k < 0) { if (b) b.remove(); return; }
