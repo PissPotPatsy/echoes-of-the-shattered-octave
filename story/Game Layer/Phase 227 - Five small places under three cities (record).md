@@ -163,7 +163,7 @@ What they cost: the loader and the air at most 0.06 ms a step (in Node, drawing 
 - **The drains** had the Proctor walking from the first step, past the stair, and he was dead before the bell was in anybody's hand. The one rule of the place never came up. Now he is only heard until you lift the bell. Then his round lies across your way home, and he goes by ear: stand still against the wall and he passes a pace away. Three wet bundles come first.
 - **The vault** has its forks now, so that the ear has something to choose. Orrin no longer warns of a Dirge that is dead, and he tells you where the last one is.
 - **The sand-way** sounded ten seconds in every sixteen, and each fight called the next hound: a singer who never sang died there three times. There is more quiet now, a lee at the turning, and two hounds. A beginner who ignores the keys still gets home, hurt.
-- **The Warm Wall:** you held a mat, with your fists up. Now you hold his hands. Frieda says what is still to be done.
+- **The Warm Wall:** you held a mat, with your fists up. Now you hold his hands, and see his face over them. Frieda says what is still to be done.
 - **The Wall:** a wrong tool lost the name on the hook you were reading. The question stays now. The tally shows a stroke for each when they are knocked off.
 - **The way in:** nothing on the title led to these, and in the game they were behind "Mod dungeons". Now Extras, How to play and Options say "Dungeons under the cities", ours come first, and from the title you are asked who goes down.
 
@@ -182,8 +182,8 @@ All the names, sums, timings and distances are guesses until he has played.
 
 ## Checked
 
-____ of the ____ suites were run on ____. Red: ____.
-New: `test/mods227.test.js`, `test/air227.test.js`, `test/under227a.test.js`, `test/under227b.test.js`, `test/coopmods227.test.js`. Changed: `test/mods.test.js`, `test/cymatic.test.js`.
+All 344 suites were run on 29 December, over this phase and the one before it together. Seven suites were red once in the long run and green when run again: `couriers`, `light21`, `owed98` and `sounds138` (chance or a busy machine; green on `main` too), and `deepsky113` and `deepwoods190`, whose time limits were missed by a hair. `coopvoices226` began before the guest was in his place, and waits for him now. Four tests were taught: three rooms are higher for a halberd (`lived160`), a line of words is no part of a Wearer (`wearer225`), and two changed or new lines wait for their French (`r3narrow28`, `story-i18n`).
+New: `test/mods227.test.js` (10, with 92 hostile files refused), `test/air227.test.js` (16), `test/under227a.test.js` (90), `test/under227b.test.js` (89), `test/coopmods227.test.js` (23). Changed: `test/mods.test.js`, `test/cymatic.test.js`.
 
 **Reviews.** Five readings. One tried to break the loader with files made to do harm: 39,989 altered files of the old kind had the same verdict as before, and no way was found for a pack to run code, fetch anything or touch the story. It did find that taking a pack out with its thing in your pocket broke the inventory, and that one box used fifty times made a save of five megabytes. One read every line against the books, twice: forty-five changes, then eighteen. One played all five from what was on the screen alone, and what he found is above. One read the code of the whole: in co-op a guest whose host walked out kept his hands down for good, and a man who went out to the title and back in found the place dead. All mended, each with its test.
 

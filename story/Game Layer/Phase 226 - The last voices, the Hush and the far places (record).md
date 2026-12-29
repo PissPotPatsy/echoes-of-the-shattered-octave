@@ -190,9 +190,9 @@ Suites that were taught, and why: `anchorage94` had the weight everywhere in the
 
 ## Checked
 
-- Suites on the joined branch: ____ of ____ run. Red: ____.
-- The new ones: `unended226` ____, `weaver226` ____, `coopvoices226` ____, `wearer226` ____, `nineteen226` ____, `cooplisten226` ____, `quiet226` ____, `stray226` ____, `coophush226` ____.
-- Ceilings against the new poses: ____.
+- The whole suite was run once over this phase and the next together: all 344 on 29 December, 76 of them on this branch by itself. Seven suites were red once in the long run and green when run again: `couriers`, `light21`, `owed98` and `sounds138` (chance or a busy machine; green on `main` too), and `deepsky113` and `deepwoods190`, whose time limits were missed by a hair. `coopvoices226` began before the guest was in his place, and waits for him now. Four tests were taught: three rooms are higher for a halberd (`lived160`), a line of words is no part of a Wearer (`wearer225`), and two changed or new lines wait for their French (`r3narrow28`, `story-i18n`).
+- The new ones: `unended226` 23, `weaver226` 18, `coopvoices226` 19, `wearer226` 27, `nineteen226` 21, `cooplisten226` 25, `quiet226` 32, `stray226` 19, `coophush226` 23.
+- Ceilings against the new poses: 389 kinds of foe and person in 123 roofed places, none goes through. (Some older poses had been measured cropped; the Proctor's and the Legionnaire's raised arms are a little higher than was thought, and the rooms with them.)
 
 **The filming.** The six were filmed where they are met, and the filmmaker was told to list whatever looked wrong. He found thirteen things, and most were real faults: the words of the Nineteen's reach lay under the strip of the change; a Quiet in the water was a red smear; the Office rose black on black; a Wearer whose last line says there is nothing on the ground left blood; the Weaver's thread did not part at a walk; the Stray's chop landed with no halberd in sight; lines of chain were drawn over your own hand. All are mended. What leaves no blood and no body is one list now (`LEAVES`, `js/data.js`).
 
