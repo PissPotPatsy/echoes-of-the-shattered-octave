@@ -524,7 +524,8 @@ const SYNOD15 = (function () {
       if (mapId === 'oakhaven') out.push([TX.bell[B.SLOTS[st.slot].key], 'warn', 'b' + st.id]);
       else if (mapId === 'chapel') out.push([TX.bell.chapel, 'warn', 'c' + st.id]);
     }
-    out.forEach(([t, c, k], i) => { if (state.said[k]) return; state.said[k] = true; setTimeout(() => { try { const s2 = status(); if (G.mapId === mapId && s2.live && !s2.disrupted && G.state === 'play') say(t, c, 8000); } catch (e) { /* cosmetic */ } }, 2200 + i * 1000); });
+    out.forEach(([t, c, k], i) => { if (state.said[k]) return; setTimeout(() => { try { const s2 = status(); if (!state.said[k] && G.mapId === mapId && s2.live && !s2.disrupted && G.state === 'play') { state.said[k] = true; say(t, c, 8000); } } catch (e)   // (marked as it is said: through a door before its turn, it is still to be said)
+      { /* cosmetic */ } }, 2200 + i * 1000); });
     void d;
   }
   const folkId = (id) => id === 'townsman' || id === 'townswoman';
