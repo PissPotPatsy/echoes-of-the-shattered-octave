@@ -1433,7 +1433,24 @@
           "y": 33.4,
           "face": 270,
           "pose": "sit",
-          "does": "none"
+          "does": "none",
+          "if": {
+            "flag": "loaf1",
+            "is": false
+          }
+        },
+        {
+          "kind": "npc",
+          "npc": "wilhelm_fed",
+          "x": 10.3,
+          "y": 33.4,
+          "face": 270,
+          "pose": "sit",
+          "does": "none",
+          "if": {
+            "flag": "loaf1",
+            "is": true
+          }
         },
         {
           "kind": "npc",
@@ -1832,6 +1849,14 @@
       "own": true
     },
     {
+      "id": "wilhelm_fed",
+      "name": "Wilhelm",
+      "sprite": "p227_wilhelm",
+      "portrait": "townsman",
+      "greet": "His eyes are open. He has the bread in both hands, because somebody put it there.",
+      "own": true
+    },
+    {
       "id": "hannelore",
       "name": "Hannelore",
       "sprite": "p227_hannelore",
@@ -1951,7 +1976,7 @@
           "then": [
             {
               "do": "ask",
-              "text": "Ask me something. It does not matter what.",
+              "text": "Still standing! Who is that? Good. Say something. Go on.",
               "options": [
                 {
                   "text": "What is this place?",
@@ -1988,6 +2013,10 @@
             {
               "do": "setFlag",
               "flag": "m_met"
+            },
+            {
+              "do": "say",
+              "text": "Still standing! Who is that? Good. Say something. Go on."
             },
             {
               "do": "ask",
@@ -3316,7 +3345,7 @@
           "then": [
             {
               "do": "ask",
-              "text": "Well? My hands are busy. My ears are not.",
+              "text": "Still standing. Sit or carry. We have no room for looking.",
               "options": [
                 {
                   "text": "What is the matter with them?",
@@ -3816,7 +3845,7 @@
             },
             {
               "do": "say",
-              "text": "They said to wait here until there was room. We came down from Nine on Stasisday. That stove is lit, do you see? There is frost on the door. She put her hand to it because it was a stove."
+              "text": "Is there room? They said to wait here until there was room. We came down from Nine on Stasisday. That stove is lit, do you see? There is frost on the door. She put her hand to it because it was a stove."
             }
           ]
         }

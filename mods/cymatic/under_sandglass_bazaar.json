@@ -508,7 +508,6 @@
           "y": 35.3,
           "id": "bill",
           "label": "A brass way-bill, on a nail",
-          "look": "TWELVE BALES, SALT. ONE DRIVER. TERM: OUT AND BACK. Under it, with the point of a knife: It is a tritone and it does not change. I will wait for it to change. Tell Soraya I am not late yet.",
           "solid": false,
           "glow": 0.5,
           "if": {
@@ -759,6 +758,10 @@
             {
               "do": "setFlag",
               "flag": "sa_met"
+            },
+            {
+              "do": "say",
+              "text": "For how long?"
             },
             {
               "do": "journal",

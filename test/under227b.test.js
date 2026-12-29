@@ -30,7 +30,7 @@ for (const P of PACKS) {
     const inst = await page.evaluate((T) => {
       window.requestAnimationFrame = () => 0;
       const rs = T.map((t) => MODS.install(t));
-      window.HEARD = []; const _m = msg; msg = function (t) { HEARD.push(String(t)); return _m.apply(this, arguments); }; const _e = showEvent; showEvent = function (a, b, c) { HEARD.push(a, ...String(b).split('<br><br>'), ...c.map((x) => x.t)); return _e.apply(this, arguments); };
+      window.HEARD = []; const _j = journal; journal = function (c, t) { HEARD.push(t); return _j.apply(this, arguments); }; const _m = msg; msg = function (t) { HEARD.push(String(t)); return _m.apply(this, arguments); }; const _e = showEvent; showEvent = function (a, b, c) { HEARD.push(a, ...String(b).split('<br><br>'), ...c.map((x) => x.t)); return _e.apply(this, arguments); };
       window.B = {
         id: '', DT: 1 / 30, t: 0, words: 0,
         on: (f) => G.flags['mod:' + B.id + ':f_' + f] === true,
@@ -111,15 +111,15 @@ for (const P of PACKS) {
         const o = { bad: [], two: 0 }; B.id = 'under_cinderhold'; const from = HEARD.length, e0 = B.enter('warm', true); if (!e0.ok) return { why: e0.why };
         const places = () => { const n = {}; for (const e of G.ents) if (e.kind === 'npc' && !e.hidden) { const k = e.id.split(':')[2].split('_')[0]; n[k] = (n[k] || 0) + 1; } return n; }, watch = () => { if (Object.values(places()).some((v) => v > 1)) o.two++; }; o.people = Object.keys(places()).sort().join();
         o.foes = G.ents.filter((e) => e.kind === 'enemy').length; o.seated = G.ents.filter((e) => e.kind === 'npc' && !e.hidden && /_l160s/.test(e.sprite)).length;
-        { const b = B.talk('berta'); o.before = b.length; B.bye(); } o.first = B.talk('frieda'); o.options = B.options(); for (const t of o.options) B.pick(t); B.bye(); o.loaves = B.inv('loaf') || (G.player.inv.find((s) => /:loaf$/.test(s.id)) || {}).n; o.count = G.count('mod:under_cinderhold:loaf'); B.talk('frieda'); B.bye();
+        { const b = B.talk('berta'); o.before = b.length; B.bye(); B.talk('hannelore'); B.bye(); const s = B.thing('stool'); B.go(s); B.use(s); B.bye(); } o.first = B.talk('frieda'); o.options = B.options(); for (const t of o.options) B.pick(t); B.bye(); o.loaves = B.inv('loaf') || (G.player.inv.find((s) => /:loaf$/.test(s.id)) || {}).n; o.count = G.count('mod:under_cinderhold:loaf'); B.talk('frieda'); B.bye();
         { B.walk(14.5, 29, 0.4); const f = B.P('frieda'), x0 = f.x, y0 = f.y; let far = 0; for (let i = 0; i < 40; i++) { B.step(30); far = Math.max(far, Math.hypot(f.x - x0, f.y - y0)); } o.round = far; }
         o.b = B.talk(mine ? 'berta' : 'wilhelm'); B.bye(); o.h = B.talk(mine ? 'hannelore' : 'jost'); B.bye(); o.e = B.talk('emil'); B.bye();
         o.i = B.talk('ilka'); B.bye(); o.i2 = B.talk(mine ? 'ilka' : 'alma'); B.bye(); o.left = G.count('mod:under_cinderhold:loaf');
-        if (!mine) { for (const n of ['alma', 'wilhelm', 'jost']) { B.talk(n); B.bye(); } }
+        if (!mine) { for (const n of ['alma', 'wilhelm_fed', 'jost']) { B.talk(n); B.bye(); } }
         const b2 = B.talk('frieda'); o.tooSoon = /goes by who speaks up/.test(b2.join(' ')); B.bye(); { B.talk('emil'); o.emilSoon = B.options().length; B.bye(); }
         B.talk('berta'); o.rb = B.options(); B.pick(o.rb[0]); B.bye(); B.talk('hannelore'); B.pick(B.options()[0]); B.bye(); o.told = B.talk('frieda'); B.bye(); watch();
         const hold = (id, flag) => { const h = B.thing(id); if (!h || !B.go(h)) { o.bad.push(id); return; } B.use(h); B.step(100); const c = Engine.cam, d = c.dir; c.dir = -Math.PI / 2; B.step(26, { w: true }); if (B.on(flag)) o.bad.push(flag + ' though let go'); B.go(h); B.use(h); B.step(17 * 30); if (!B.on(flag)) o.bad.push(flag); };
-        hold('beside', 'held1'); B.bye(); B.talk('emil'); o.ask = B.options(); B.pick(o.ask[0]); B.bye(); watch(); o.moved = [B.on('moved'), !!B.P('ilka_warm'), !!B.P('alma_warm'), !!B.P('emil_cold'), !B.P('emil'), !B.P('ilka')];
+        hold('beside', 'held1'); B.bye(); { const x = B.thing('beside'); B.go(x); B.use(x); B.bye(); } B.talk('emil'); o.ask = B.options(); B.pick(o.ask[0]); B.bye(); watch(); o.moved = [B.on('moved'), !!B.P('ilka_warm'), !!B.P('alma_warm'), !!B.P('emil_cold'), !B.P('emil'), !B.P('ilka')];
         B.talk('frieda'); B.bye(); B.talk('ilka_warm'); B.bye(); B.talk('alma_warm'); B.bye(); B.talk('emil_cold'); B.bye(); { const x = B.thing('rail'); B.go(x); B.use(x); B.bye(); o.railSoon = B.on('rota'); }
         hold('beside2', 'held2'); const said = HEARD.slice(-12); o.card = said.includes('His fingers close.'); B.bye(); watch(); B.talk('emil_held'); B.bye(); o.closed = B.talk('frieda'); B.bye();
         { const x = B.thing('rail'); B.go(x); useDeco(x); const bs = [...document.querySelectorAll('#event-panel button')], y = bs.find((q) => q.textContent === (mine ? 'Write your name.' : 'Leave it.')); o.chalk = bs.map((q) => q.textContent); if (y) y.click(); B.bye(); o.rota = B.on('rota'); } o.time = Math.round(B.t); o.read = reading(from);
@@ -146,7 +146,7 @@ for (const P of PACKS) {
             const each = () => { look(); if (!hide()) return false; const c = Engine.cam; if (AIR227.inLee(c.x, c.y)) { while (hide()) { B.step(1); look(); } return true; } let best = null, bd = 1e9; for (const L of lees) for (let y = L[1]; y <= L[3]; y++) for (let x = L[0]; x <= L[2]; x++) { if (G.map.isBlocked(x, y)) continue; const w = B.way(x + 0.5, y + 0.5, 0.45); if (w && w.length < bd) { bd = w.length; best = [x + 0.5, y + 0.5]; } }
               if (!best) return false; let n = 0; while (hide() && !AIR227.inLee(Engine.cam.x, Engine.cam.y) && n++ < 200) { const P = B.way(best[0], best[1], 0.35); if (!P || P.length < 2) break; const q = P[Math.min(2, P.length - 1)]; Engine.cam.dir = Math.atan2(q[1] - Engine.cam.y, q[0] - Engine.cam.x); B.step(2, P.length > 45 ? { w: true, shift: true } : { w: true }); look(); } while (hide()) { B.step(1); look(); } return true; };
             const go = (id) => { const t = B.thing(id); if (!t || !B.go(t, { each, max: 240 })) { o.bad.push('cannot walk to ' + id); return null; } B.use(t); B.bye(); return t; };
-            if (how === 'careful') { for (const id of ['wool', 'pot']) go(id); B.walk(33.4, 2.8, 0.4, { each }); o.part = B.talk('soraya'); B.bye(); for (const id of ['chalk', 'bell', 'cart', 'silica', 'nest', 'coat']) go(id);  go('salt'); }
+            if (how === 'careful') { for (const id of ['board', 'wool', 'pot']) go(id); B.walk(33.4, 2.8, 0.4, { each }); o.part = B.talk('soraya'); B.bye(); for (const id of ['chalk', 'bell', 'cart', 'silica', 'nest', 'coat']) go(id);  go('salt'); }
             go('bill'); o.bill = B.inv('bill'); { const s = AIR227.S; o.every = s.sw.then.every; } if (how === 'careful') { go('fire'); go('bones'); go('mouth'); }
             if (how === 'careful') { const t = B.thing('silica'); B.go(t, { each }); useDeco(t); const y = [...document.querySelectorAll('#event-panel button')].find((q) => q.textContent === 'Take it.'); if (y) y.click(); B.bye(); o.silica = B.inv('silica'); }
             if (how !== 'careful') { for (let i = 0; i < 3; i++) { B.walk(28.5, 12, 0.6, { each }); B.walk(5.5, 34.5, 0.6, { each }); } }

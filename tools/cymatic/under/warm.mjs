@@ -86,7 +86,7 @@ export default {
       { kind: 'prop', id: 'stool', sprite: 'p227_place', x: 10.6, y: 25.3, scale: 0.7, solid: false, label: 'Frieda\'s stool', look: 'A stool with a folded sack on it. She does not sit on it much.', if: no('moved') },
       // the wall
       vent(8.9, 0), vent(10.9, 1), vent(12.95, 1), vent(15, 1),
-      sit('berta', 9.5, 33.4, { does: 'rub', face: 0 }), sit('wilhelm', 10.3, 33.4),
+      sit('berta', 9.5, 33.4, { does: 'rub', face: 0 }), sit('wilhelm', 10.3, 33.4, { if: no('loaf1') }), sit('wilhelm_fed', 10.3, 33.4, { if: yes('loaf1') }),
       sit('hannelore', 11.5, 33.4, { does: 'tear', face: 0 }), sit('jost', 12.3, 33.4),
       sit('emil', 13.7, 33.4, { if: no('moved') }), sit('alma_warm', 13.7, 33.4, { if: yes('moved') }), sit('ilka_warm', 14.5, 33.4, { does: 'rub', face: 180, if: yes('moved') }),
       { kind: 'prop', id: 'flatplace', sprite: 'p227_place', x: 7.7, y: 33.5, solid: false, label: 'A worn place in the rock', look: 'A place worn smooth in the rock, the shape of a back.' },
@@ -115,6 +115,7 @@ export default {
     { id: 'frieda_after', name: 'Frieda, who keeps the oven', sprite: 'p227_frieda', portrait: 'townswoman', own: true, greet: 'Somebody has been at the rail with the chalk. I cannot think who.' },
     { id: 'berta', name: 'Berta', sprite: 'p227_berta', portrait: 'townswoman', own: true, greet: 'Mind his feet.' },
     { id: 'wilhelm', name: 'Wilhelm', sprite: 'p227_wilhelm', portrait: 'townsman', own: true, greet: 'His eyes are open. He has his hands in his lap, the way somebody put them.' },
+    { id: 'wilhelm_fed', name: 'Wilhelm', sprite: 'p227_wilhelm', portrait: 'townsman', own: true, greet: 'His eyes are open. He has the bread in both hands, because somebody put it there.' },
     { id: 'hannelore', name: 'Hannelore', sprite: 'p227_hannelore', portrait: 'townswoman', own: true, greet: 'He is not staring. It only looks like it.' },
     { id: 'jost', name: 'Jost', sprite: 'p227_jost', portrait: 'townsman', own: true, greet: 'Twenty, perhaps. Somebody has combed his hair with water. His jaw moves once, as if he had thought of something to chew.' },
     { id: 'emil', name: 'Emil', sprite: 'p227_emil', portrait: 'townsman', own: true, greet: 'An old man, sitting very straight, in the best place on the wall. Nobody is beside him. There is a hand\'s width of clean stone on either side.' },
@@ -131,7 +132,7 @@ export default {
   ],
   quests: [
     { id: 'oven', title: 'Four loaves', rules: [
-      { id: 'again', when: { type: 'talk', npc: 'frieda' }, once: false, if: all(yes('f_met'), no('moved')), then: [{ do: 'ask', text: 'Well? My hands are busy. My ears are not.', options: LOOKING }] },
+      { id: 'again', when: { type: 'talk', npc: 'frieda' }, once: false, if: all(yes('f_met'), no('moved')), then: [{ do: 'ask', text: 'Still standing. Sit or carry. We have no room for looking.', options: LOOKING }] },
       { id: 'met', when: { type: 'talk', npc: 'frieda' }, once: true, then: [{ do: 'setFlag', flag: 'f_met' }, { do: 'journal', text: 'Behind the furnaces on Tier Eleven there is a wall that stays hot. People bring their ember-blind to it.' }, { do: 'give', modItem: 'loaf', n: 3 }, { do: 'give', modItem: 'loaf', n: 1 },
         { do: 'ask', text: 'Still standing. That is good morning, down here. You are the wrong side of the furnaces, so you have brought somebody, or you are lost. Lost? Then you can carry. Four loaves, one to a family. Three on the wall and one at the cold end. Put it in their hands and shut the fingers on it.', options: LOOKING }] },
       { id: 'told', when: { type: 'talk', npc: 'frieda' }, once: false, if: all(yes('loaf1'), yes('loaf2'), yes('loaf3'), yes('loaf4'), yes('ask_b'), yes('ask_h'), no('moved')), then: [{ do: 'say', text: 'No, they will not move, and I would not ask them. It goes by who speaks up. Emil has had the best of that wall three winters. He came in on his own feet with nobody. So nobody has ever asked him. There is nobody to ask.' }, { do: 'setFlag', flag: 'f_told' }] },
@@ -147,7 +148,7 @@ export default {
     { id: 'cold', title: 'The cold end', rules: [
       { id: 'loaf_a', when: { type: 'talk', npc: 'alma' }, once: true, if: all(yes('f_met'), yes('ilka'), no('loaf4')), then: [{ do: 'take', modItem: 'loaf' }, { do: 'setFlag', flag: 'loaf4' }, { do: 'say', text: 'Thank you, says Ilka. She will not know it is bread. I shall tell her it is bread.' }] },
       { id: 'loaf_i', when: { type: 'talk', npc: 'ilka' }, once: true, if: all(yes('f_met'), yes('ilka'), no('loaf4')), then: [{ do: 'take', modItem: 'loaf' }, { do: 'setFlag', flag: 'loaf4' }, { do: 'say', text: 'Thank you. She will not know it is bread. I shall tell her it is bread.' }] },
-      { id: 'met', when: { type: 'talk', npc: 'ilka' }, once: true, then: [{ do: 'setFlag', flag: 'ilka' }, { do: 'say', text: 'They said to wait here until there was room. We came down from Nine on Stasisday. That stove is lit, do you see? There is frost on the door. She put her hand to it because it was a stove.' }] },
+      { id: 'met', when: { type: 'talk', npc: 'ilka' }, once: true, then: [{ do: 'setFlag', flag: 'ilka' }, { do: 'say', text: 'Is there room? They said to wait here until there was room. We came down from Nine on Stasisday. That stove is lit, do you see? There is frost on the door. She put her hand to it because it was a stove.' }] },
     ] },
     { id: 'emil', title: 'Emil', rules: [
       { id: 'hold', when: { type: 'use', thing: 'beside' }, once: false, if: no('held1'), then: [{ do: 'act', seconds: 16, lines: ['One. They are not cold like stone. They are cold like something left out.', 'Two. It goes up your arms to the elbow.', 'Three. You tell him your name. It seems only manners.', 'Four. He is looking at the bread.'], flag: 'held1', broken: 'You let go. His hands stay where you had them.' }] },

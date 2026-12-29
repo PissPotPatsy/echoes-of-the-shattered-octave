@@ -170,8 +170,8 @@ export default {
   ],
   quests: [
     { id: 'muty', title: 'The day shift', rules: [
-      { id: 'again', when: { type: 'talk', npc: 'muty' }, once: false, if: { all: [yes('m_met'), ...HUNG.map(no)] }, then: [{ do: 'ask', text: 'Ask me something. It does not matter what.', options: ASKS }] },
-      { id: 'met', when: { type: 'talk', npc: 'muty' }, once: true, then: [{ do: 'journal', text: 'Tier Three of Cinderhold cut a wall for the nine hundred who died at the Margin in 417. There was nothing to put in it. Something still walks the shift.' }, { do: 'setFlag', flag: 'm_met' },
+      { id: 'again', when: { type: 'talk', npc: 'muty' }, once: false, if: { all: [yes('m_met'), ...HUNG.map(no)] }, then: [{ do: 'ask', text: 'Still standing! Who is that? Good. Say something. Go on.', options: ASKS }] },
+      { id: 'met', when: { type: 'talk', npc: 'muty' }, once: true, then: [{ do: 'journal', text: 'Tier Three of Cinderhold cut a wall for the nine hundred who died at the Margin in 417. There was nothing to put in it. Something still walks the shift.' }, { do: 'setFlag', flag: 'm_met' }, { do: 'say', text: 'Still standing! Who is that? Good. Say something. Go on.' },
         { do: 'ask', text: 'You want to know about the whistle. F-sharp. When you hear it you have four seconds, and the only thing that will stand four seconds of it is basalt, and I was next to basalt. That is all. That is the whole of it. I was next to it.', options: ASKS }] },
       { id: 'some', when: { type: 'talk', npc: 'muty' }, once: false, if: { all: [no('off')], atLeast: { n: 1, of: HUNG } }, then: [{ do: 'ask', text: 'How many? No. Do not tell me. Tell me about something else. What is the weather, where you are from? Is there a lot of it?', options: ASKS }] },
       ...(GHASTS ? [{ id: 'killed', when: { type: 'talk', npc: 'muty' }, once: true, if: yes('m_killed'), then: [{ do: 'say', text: 'I heard that. That was Ottmar, or it was Konrad. They only had it out to you. Never mind. You were not to know.' }] }] : []),
