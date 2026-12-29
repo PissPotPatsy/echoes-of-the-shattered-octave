@@ -143,7 +143,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       const { K, W, W0, H } = m, src = m.data.slice(0), fold = (v, a, b) => { const n = b - a, t = (((v - a) % (2 * n)) + 2 * n) % (2 * n); return a + (t < n ? t : 2 * n - t); };
       const at = (x, y) => { const c = src[Math.min(H - 1, Math.floor(y * K)) * W + clamp(Math.floor(x * K), 0, W0 - 1)]; return [c & 255, c >>> 8 & 255, c >>> 16 & 255]; }, dark = (c, k) => [c[0] * k, c[1] * k, c[2] * k], cold = (c, k) => { const l = (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) * k; return [l * 0.92 - 12, l, l * 1.08 + 10]; }, C = 42;   // (cold: in the blue they are all of)
       const line = (x, y, x0, y0, x1, y1) => { const dx = x1 - x0, dy = y1 - y0, t = clamp(((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy), 0, 1); return Math.hypot(x - x0 - dx * t, y - y0 - dy * t); };
-      const shirt = (x, y) => { const c = at(fold(x * 0.7, 16, 20.5), fold(y, 33, 41.5)), u = (x - C) / 22, l = 0.93 - 0.34 * u * u - 0.1 * Math.exp(-((x - C - 0.6 * sin(y * 0.2)) ** 2) / 2.2) + 0.07 * sin(y * 0.33 + Math.abs(x - C) * 0.4) - 0.1 * clamp((y - 58) / 16, 0, 1); return cold(c, l * 0.92); };
+      const shirt = (x, y) => { const c = at(fold(x * 0.7, 16, 20.5), fold(y, 33, 41.5)), u = (x - C) / 22, l = 0.93 - 0.34 * u * u - 0.1 * Math.exp(-((x - C - 0.6 * sin(y * 0.2)) ** 2) / 2.2) + 0.07 * sin(y * 0.33 + Math.abs(x - C) * 0.4) - 0.1 * clamp((y - 58) / 16, 0, 1); return cold(c, Math.max(0.5, l * 0.92)); };
       const apron = (x, y) => dark(at(fold(x, 20, 29), fold(y, 96, 117)), 0.95), cloth = (x, y) => dark([64, 94, 128], 0.94 + 0.12 * sin(x * 1.1 + 0.5 * sin(y * 0.16)) + 0.07 * sin(y * 0.5 + x * 0.3) + 0.12 * (hash(Math.floor(x * K), Math.floor(y * K / 4), 8) - 0.5));
       return (x, y, plain) => {   // (plain: a man with no apron on)
         const u = (x - C) / 10.5;
@@ -165,15 +165,16 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
         return dark(apron(x, y), Math.abs(x - C) - gap < 1 ? 1.2 : 1);
       };
     }
+    let dull = 1e9; const glows = F.rig.emit; F.rig.emit = (r, g, b, x) => glows(r, g, b) && !(x >= dull && x < dull + 2 * sh.w);   // (the men painted here give no light of their own)
     function backs(m, his, theirs) {
-      const { K, W, W0, H } = m, back = hisBack(m), put = (c, k) => rgba(c[0] * k, c[1] * k, c[2] * k, 255);
+      dull = theirs; const { K, W, W0, H } = m, back = hisBack(m), put = (c, k) => rgba(c[0] * k, c[1] * k, c[2] * k, 255);
       for (const P of m.parts) if (/^(head|torso|skirt|ghost-torso\d+)$/.test(P.name)) P.o.rear = his;
       for (let Y = 0; Y < H; Y++) for (let X = 0; X < W0; X++) { const c = back((X + 0.5) / K, (Y + 0.5) / K); m.data[Y * W + X + his] = put(c, 1.02 + 0.1 * (hash(X >> 1, Y >> 1, 2) - 0.5)); }
       // and beside him, over the arms that would show there, the nearest of the men: caps, napes and shoulders, each a little behind the last
       const p = m.parts.length, MATES = [[22, 16, 0.54, 1], [62, 17, 0.54, 0.95], [11, 27, 0.56, 1.15], [73, 28, 0.56, 1.1], [18, 40, 0.6, 1.32], [66, 42, 0.6, 1.26]];
       for (const [cx, top, k, l] of MATES) for (let Y = Math.floor(top * K); Y < Math.min(H, 90 * K); Y++) for (let X = 0; X < W0; X++) {
         const px = (X + 0.5) / K, py = (Y + 0.5) / K, x = (px - cx) / k, y = (py - top) / k, half = y < 13.4 ? 10.6 * Math.sqrt(Math.max(0, 1 - ((13.4 - y) / 13.6) ** 2)) : y < 19 ? 10 : y < 23 ? 7 : 19 * Math.sqrt(clamp((y - 21) / 15, 0, 1)) - 5.5 * clamp((y - 42) / 40, 0, 1) ** 1.4; if (Math.abs(x) > half || py > 84 - 0.12 * (px - 42) ** 2 * 0.16 + 2 * sin(px * 1.7)) continue;
-        const i = Y * W + X + theirs, c = back(42 + x, Math.min(y, 71), (cx | 0) % 3 !== 0), e = half - Math.abs(x); m.owner[i] = p; m.al[i] = 1; m.data[i] = put([c[0] * 0.9, c[1] * 0.98, Math.min(c[2] * 1.03, 150)], l * (e < 1.2 ? 0.6 : 1) * (y > 24 ? 0.86 - 0.003 * (y - 24) : 1) * (0.95 + 0.14 * (hash(X >> 1, Y >> 1, cx | 0) - 0.5))); m.thick[i] = Math.max(1.3, 8.5 * K * Math.sqrt(clamp(1 - (x / (half + 1)) ** 2, 0.05, 1)));
+        const i = Y * W + X + theirs, c = back(42 + x, Math.min(y, 71), (cx | 0) % 3 !== 0), e = half - Math.abs(x); m.owner[i] = p; m.al[i] = 1; m.data[i] = put([c[0] * 0.9, c[1] * 0.98, c[2] * 1.03], l * (e < 1.2 ? 0.6 : 1) * (y > 24 ? 0.86 - 0.003 * (y - 24) : 1) * (0.95 + 0.14 * (hash(X >> 1, Y >> 1, cx | 0) - 0.5))); m.thick[i] = Math.max(1.3, 8.5 * K * Math.sqrt(clamp(1 - (x / (half + 1)) ** 2, 0.05, 1)));
       }
       m.parts.push({ name: 'mates', bone: 'crowd', segs: [], o: { back: 'mirror', ghost: true, y: -14.5 }, off: theirs, cap: 9 * K });
     }

@@ -575,6 +575,7 @@ PICKPOCKET  Oakhaven adults: face them within arm’s reach and press P to inspe
 DISGUISE  Buy Synod Clerk Robes from Jabez and Wear in Inventory · Y / touch Cover / controller Back opens status and wear/remove · distant Proctors/Legionnaires accept robes; close inspection fills suspicion in 3s; move away before exposure · noise 4+ speeds inspection; witnessed hostile acts break cover per area, saved · combat, monsters, bosses, alarms and bounty arrests still apply
 BODIES  Face settled physical remains: G / touch Body / controller left-stick click · Enter/A drags or drops, H/X conceals at a shrouded recess, Escape/B leaves · dragging slows you; visible remains raise one patrol alarm; witnessed dragging adds a watch bounty · remains last for this area visit, not through saves
 DISTRACTIONS  O / touch Throw / controller right-stick click opens throws · 1 or A stone, 2 or X empty bottle, Escape or B cancels · aim first; walls stop throws; active combat and bosses cannot be lured
+LANTERN  U lights it or puts it out · hold U to set it down · E takes it up again · on a phone the Lantern button under +, tapped or held
 SONGS  F1-F5 cast the song in that slot · N to murmur (keeps the Hush off)
 PANELS  I inventory · C character · L logbook · M map · T world map and travel · R rest · K ledger · Esc closes
 GEAR  I inventory: Wear / Off armour · AR blunts blows, but heavy armour is loud · 1–9 ready weapons · bronze rings the Cacophony, bolts bite the Quiet
