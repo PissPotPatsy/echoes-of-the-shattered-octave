@@ -628,6 +628,8 @@ void main() {
         const u0 = flip ? en.u1 : en.u0, u1 = flip ? en.u0 : en.u1, inst = new Float32Array(BB_FLOATS);
         inst.set([e.x, e.y, z0, wW, wH, Math.abs(anchor), (e.animSkew || 0) * aspectK, pull, u0, en.v0, u1, en.v1, f, e.animHurt || 0, alpha >= 1 ? 1 : alpha, air ? (flags & ~8) | 18 : flags + 2, lr / 255, lg / 255, lb / 255, Math.max(f, 0.95)]);
         figures.push({ en, inst, d2, raw: true }); st.figures++;
+        const gl = air && sp.glim, eg = gl ? entryFor(gl, true) : null;   // (Phase 226) a little light of its own on the thin edge of it (js/figs226b.js): a second, smaller picture laid over the first in its own colours, whatever the light of the place
+        if (eg) { const g = new Float32Array(inst); g[8] = flip ? eg.u1 : eg.u0; g[9] = eg.v0; g[10] = flip ? eg.u0 : eg.u1; g[11] = eg.v1; g[13] = 0; g[15] = 22; g[16] = g[17] = g[18] = 0; figures.push({ en: eg, inst: g, d2: d2 - 1e-4, raw: true }); st.figures++; }
       } else pushBillboard(en, e.x, e.y, z0, wW, wH, anchor, (e.animSkew || 0) * aspectK, pull, f, e.animHurt || 0, alpha >= 1 ? 1 : alpha, flags, lr / 255, lg / 255, lb / 255, Math.max(f, 0.95));
       // the screen rect every overlay reads (logical 320x150), as the raycaster left it
       const lat0 = -(flip ? 1 - cx0 : cx0) * wW, lat1 = lat0 + wW;

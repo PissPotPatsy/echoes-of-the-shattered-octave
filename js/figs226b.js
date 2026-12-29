@@ -91,36 +91,59 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
     }
     // "all of that came out at once, in the space of about three seconds, in a wall of sound" (l.6102): everybody it ever ate, standing out
     // of it to either side. None has a face. Each: how tall, how broad (minus: turned about), how far it gets, when it starts, how it leans
-    const EATEN = [[0.63, 0.7, -64, 0.1, 0.1], [0.94, -0.9, 58, 0.12, -0.06], [0.86, 1.08, -34, 0.2, 0.16], [0.52, -0.62, 38, 0.26, 0.05], [0.97, 0.82, 84, 0.3, 0.12], [0.78, -1, -88, 0.33, -0.12], [0.9, 0.95, 16, 0.42, -0.14]];
+    const EATEN = [[0.63, 0.7, -92, 0.06, 0.08], [0.94, -0.9, 84, 0.08, -0.05], [0.86, 1.02, -48, 0.16, 0.1], [0.52, -0.62, 44, 0.2, 0.05], [0.97, 0.82, 132, 0.24, 0.1], [0.78, -1, -138, 0.27, -0.1], [0.9, 0.95, 12, 0.4, -0.08]];
+    // the line round a body: 1 on its edge, falling away inside
+    function edgeOf(a) { const f = field(a, 0, 0), E = new Float32Array(f.d.length); for (let k = 0; k < E.length; k++) E[k] = f.dist[k] ? clamp(1 - f.dist[k] / 3, 0, 1) * 0.7 : clamp(1.15 - f.inn[k] / 3.4, 0, 1); return E; }
     function voices(a, u, i) {
-      const PAD = 96, w = a.w + 2 * PAD, h = a.h, R = new Float32Array(w * h * 4), mid = a.cx * a.w, went = S1(u, 0.9, 1);
+      const PAD = 150, w = a.w + 2 * PAD, h = a.h, R = new Float32Array(w * h * 4), light = new Float32Array(w * h), E1 = edgeOf(a), mid = a.cx * a.w, went = S1(u, 0.9, 1);
       const lay = (kx, ky, dx, sk, al, th) => {
         const y0 = Math.max(0, Math.floor(h - h * ky)); for (let y = y0; y < h; y++) {
-          const sy = h - 1 - (h - 1 - y) / ky; if (sy < 0) continue; const wob = th * (sin(y * 0.21 + i * 1.7 + dx) + 0.6 * sin(y * 0.09 - i * 1.1 + dx * 2)), base = PAD + mid + dx + sk * (h - y) + wob;
-          for (let x = 0; x < w; x++) { const sx = Math.round(mid + (x - base) / kx); if (sx < 0 || sx >= a.w) continue; const p = a.data[Math.round(sy) * a.w + sx], q = (p >>> 24) / 255 * al; if (q < 0.01) continue; const o = (y * w + x) * 4, rest = R[o + 3], n = q + rest * (1 - q); for (let c = 0; c < 3; c++) R[o + c] = ((p >>> (8 * c) & 255) * q + R[o + c] * rest * (1 - q)) / n; R[o + 3] = n; }
+          const sy = h - 1 - (h - 1 - y) / ky; if (sy < 0) continue; const wob = th * (sin(y * 0.052 + i * 0.9 + dx) + 0.5 * sin(y * 0.13 - i * 0.7 + dx * 2)), base = PAD + mid + dx + sk * (h - y) + wob;
+          for (let x = 0; x < w; x++) { const sx = Math.round(mid + (x - base) / kx); if (sx < 0 || sx >= a.w) continue; const j = Math.round(sy) * a.w + sx, p = a.data[j], q = (p >>> 24) / 255 * al, e1 = E1[j] * al; if (e1 > light[y * w + x]) light[y * w + x] = e1; if (q < 0.01) continue; const o = (y * w + x) * 4, rest = R[o + 3], n = q + rest * (1 - q); for (let c = 0; c < 3; c++) R[o + c] = ((p >>> (8 * c) & 255) * q + R[o + c] * rest * (1 - q)) / n; R[o + 3] = n; }
         }
       };
       for (const [ky, kx, dx, t0, sk] of EATEN) { const t = clamp((u - t0) / 0.5, 0, 1); if (!t) continue; const al = S1(t, 0, 0.25) * (1 - S1(t, 0.55, 1)) * 0.85; if (al > 0.01) lay(kx, ky, dx * Math.sqrt(t), sk * t, al, 1 + 3 * t); }
       lay(1, 1, 0, 0, 1 - S1(u, 0.55, 0.9), 1 + 2.4 * u);
       const out2 = new Uint32Array(w * h); for (let k = 0; k < w * h; k++) { const al = R[k * 4 + 3] * 255 * (1 - went); if (al > 5) out2[k] = rgba(R[k * 4], R[k * 4 + 1], R[k * 4 + 2], al); }
-      return sized(a, w, h, out2, PAD);
+      for (let k = 0; k < w * h; k++) light[k] *= 1 - went; return Object.assign(sized(a, w, h, out2, PAD), { light });   // (light: the outline of each of them, for `glimmer`)
     }
-    const AIR = {
-      circle: (u) => ({ more: 1.15 }), listen: (u) => ({ more: mix(1, 0.25, S1(u, 0.05, 0.3)) }),   // (it holds itself still to hear: its edges all but stop)
-      take: (u) => ({ more: 1 + 1.3 * S1(u, 0, 0.6) - 1.3 * S1(u, 0.85, 1), go: 0.2 * S1(u, 0.64, 0.74) * (1 - S1(u, 0.84, 0.97)), grain: S1(u, 0.04, 0.6) * (1 - S1(u, 0.8, 0.98)) }),
-      learn: (u) => ({ more: 0.7, face: 1.5 }), whistle: (u) => ({ more: 1, face: 1 + 0.9 * S1(u, 0.15, 0.4) * (1 - S1(u, 0.85, 1)), grain: 0.75 * S1(u, 0.2, 0.5) * (1 - S1(u, 0.8, 1)), rows: 0.2 }),
-      burst: (u) => ({ more: 1 + 2.5 * S1(u, 0, 0.12), go: 0.4 * S1(u, 0.1, 0.9), face: 1.6, out: u }), none: () => ({ out: 1 }),
+    // a little pale light of its own on the crawling edge, and in the threads where the air bends, so that it can be found in the dark: never on
+    // the body of it, which is seen through as it was. A second picture at half the size (js/sprites21.js and js/engine.js lay it over the first)
+    function glimmer(a, k, i, rows) {
+      const w = a.w >> 1, h = a.h >> 1, n = w * h, A = new Float32Array(n), L = new Float32Array(n), d = new Uint32Array(n), th = (i % W.N) / W.N * PI2;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let q = 0, l = 0; for (let c = 0; c < 4; c++) { const p = a.data[(y * 2 + (c >> 1)) * a.w + x * 2 + (c & 1)], t = p >>> 24; q += t; l += ((p & 255) + (p >>> 8 & 255) + (p >>> 16 & 255)) * t; } A[y * w + x] = Math.min(1, q / 4 / 150); L[y * w + x] = l / 4 / 255 / 765; }
+      const blur = (S, R) => { let T = S; for (const [st, len, m, step] of [[1, w, h, w], [w, h, w, 1]]) { const O = new Float32Array(n); for (let b = 0; b < m; b++) { let sum = 0; for (let c = -R; c < len; c++) { if (c + R < len) sum += T[b * step + (c + R) * st]; if (c - R - 1 >= 0) sum -= T[b * step + (c - R - 1) * st]; if (c >= 0) O[b * step + c * st] = sum / (2 * R + 1); } } T = O; } return T; };
+      const B = blur(A, 3), M = blur(L, 2); let I = null, S2 = null; if (a.light) { I = new Float32Array(n); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const q = y * 2 * a.w + x * 2; I[y * w + x] = Math.max(a.light[q], a.light[q + 1], a.light[q + a.w], a.light[q + a.w + 1]); } S2 = blur(I, 2); }
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+        const q = y * w + x, rim = A[q] * clamp(1 - B[q], 0, 1) * 2.1, thread = clamp((L[q] - M[q]) * 7, 0, 1) * 0.8, haze = B[q] * (1 - A[q]) * 0.3, run = 0.78 + 0.22 * sin(y * 0.071 + 1.7 * sin(x * 0.16 + y * 0.05 + 1) + th);
+        const line = I ? I[q] * 0.6 + S2[q] * 0.85 : 0, al = clamp((a.light ? line + thread * 0.3 : rim + thread + haze) * run, 0, 1) * k * (rows ? 0.45 + 0.55 * S1(y, h * rows * 2.2, h * rows) : 1); if (al > 0.03) d[q] = rgba(186, 212, 210, 225 * al);
+      }
+      return { w, h, data: d, hs: a.hs, cx: a.cx, dy: a.dy, air: true };
+    }
+    const thinned = (a, k) => { const d = a.data; for (let i = 0; i < d.length; i++) { const p = d[i]; if (p >>> 24) d[i] = (((p >>> 24) * k) << 24 | (p & 0xffffff)) >>> 0; } return a; };
+    const AIR = {   // (lit: how much of that light)
+      circle: () => ({ more: 1.15, lit: 0.62 }), listen: (u) => ({ more: mix(1, 0.25, S1(u, 0.05, 0.3)), lit: mix(0.62, 0.85, S1(u, 0.05, 0.3)) }),   // (it holds itself still to hear: its edges all but stop)
+      take: (u) => ({ more: 1 + 1.3 * S1(u, 0, 0.6) - 1.3 * S1(u, 0.85, 1), go: 0.2 * S1(u, 0.64, 0.74) * (1 - S1(u, 0.84, 0.97)), grain: S1(u, 0.04, 0.6) * (1 - S1(u, 0.8, 0.98)), lit: 0.6 + 0.35 * S1(u, 0.04, 0.6) * (1 - S1(u, 0.8, 1)) }),
+      learn: () => ({ more: 0.7, face: 1.5, lit: 0.7 }), whistle: (u) => ({ more: 1, face: 1 + 0.9 * S1(u, 0.15, 0.4) * (1 - S1(u, 0.85, 1)), grain: 0.75 * S1(u, 0.2, 0.5) * (1 - S1(u, 0.8, 1)), rows: 0.2, lit: 0.6 + 0.35 * S1(u, 0.15, 0.4) * (1 - S1(u, 0.85, 1)) }),
+      burst: (u) => ({ more: 1 + 0.9 * S1(u, 0, 0.12), go: 0.16 * S1(u, 0.1, 0.9), face: 1.6, out: u, lit: 0.55 + 0.45 * S1(u, 0, 0.12) }), none: () => ({ out: 1 }),
+      // stopped by a Song it shivers and thins (every foe else is struck white: js/game.js)
+      staggerT: (u) => ({ more: 1.9 + 0.6 * sin(u * PI2 * 2), go: 0.05, thin: 0.6 + 0.12 * sin(u * PI2), lit: 0.4 }),
     };
+    // the moves it shares with the one in the clearing are painted again for this one, with the light; that one has none of it
+    for (const m of ['idle', 'alert', 'ready', 'walk', 'wind', 'strike', 'flinchBack', 'flinchL', 'flinchR', 'stagger']) { F.MOVES[m + 'T'] = Object.assign({}, F.MOVES[m]); if (!AIR[m + 'T']) AIR[m + 'T'] = () => ({ more: /^flinch/.test(m) ? 2.2 : 1, lit: /^flinch/.test(m) ? 0.75 : 0.6 }); }
     const after = fig.after;
     fig.after = (s, m, i, o) => {
       const f = AIR[m]; if (!f) return after(s, m, i, o);
       const mv = F.MOVES[m], u = mv.loop ? i / mv.n : i / Math.max(1, mv.n - 1), q = f(u), k = reduced() ? 0 : i;
-      const a = W.air(s, reduced() ? 0 : i % W.N, { side: ((o % 8) + 8) % 8, more: q.more || 1, go: q.go || 0, face: q.face || 1 });
-      return q.out != null ? voices(a, q.out, k) : q.grain > 0.02 ? grainy(a, q.grain, k, q.rows) : a;
+      let a = W.air(s, k % W.N, { side: ((o % 8) + 8) % 8, more: q.more || 1, go: q.go || 0, face: q.face || 1 });
+      a = q.out != null ? voices(a, q.out, k) : q.grain > 0.02 ? grainy(a, q.grain, k, q.rows) : q.thin ? thinned(a, q.thin) : a;
+      if (q.lit) a.glim = glimmer(a, q.lit, k, q.rows); if (a.light) delete a.light; return a;
     };
+    const mine = (e) => !!(e && e.type === 'wearer' && e.def && e.def.own === 'wearer'), pick = fig.choose;
+    fig.choose = (e, dt) => { if (e.flash) e.flash = false; const r = pick(e, dt); return r && mine(e) && F.MOVES[r.mv + 'T'] ? { mv: r.mv + 'T', i: r.i } : r; };   // (nothing made of air is struck white)
     // struck down in its own fight, it bursts: three seconds, and then the bare ground. (If the fight has played the bursting itself, as an
     // act, nothing is left to show.) The one in the clearing goes as it went
-    const gone = fig.onDeath, DIE = fig.DIE, mine = (e) => !!(e && e.type === 'wearer' && e.def && e.def.own === 'wearer');
+    const gone = fig.onDeath, DIE = fig.DIE;
     fig.onDeath = (g, e) => { const did = e && e.m226 && e.m226.k === 'burst', own = mine(e); fig.DIE = own ? (did ? 0.1 : 3) : DIE; if (own) { g.m203as = did ? 'none' : 'burst'; g.dieDur = fig.DIE; } if (gone) gone(g, e); };
   }
 
@@ -263,7 +286,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       return smear(L, i, m === 'heave' ? 8 : m === 'lean' ? 3 + 3 * u : m === 'slack' ? 2.2 : m === 'reach' ? 5 : /^flinch|stagger/.test(m) ? 7 : 4);
     };
     // they are seen by a light of their own (js/anchorage94.js gives the living one 0.3 of it), and it goes out with them
-    fig.onDeath = (g, e) => { g.glow = g.n226 = Math.max(0.3, (e && e.glow) || 0); g.lightCol = [32, 58, 98]; };
+    fig.onDeath = (g, e) => { g.glow = g.n226 = Math.max(0.3, (e && e.glow) || 0); g.lightCol = [18, 34, 58]; };
     if (typeof animDying === 'function') { const _ad = animDying; animDying = function (e) { const r = _ad.apply(this, arguments); if (e && e.n226 && e.m203T0 != null) e.glow = e.n226 * (1 - 0.8 * S1(ANIM.T - e.m203T0, 0.9, 2.2)); return r; }; }
     drop.push(fig);
   }
@@ -295,14 +318,16 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
         }
         for (const [o, L] of lots) if (L.length < 60 && lots.some(([q, M2]) => q === o && M2.length > L.length)) for (const i of L) { owner[i] = -1; m.al[i] = 0; }
       };
-      const rig = Object.assign({}, base, { pose: 'legionnaire', touch, bones: tilt }), sheet = { key, sprite: 'p100_stray', faces: true, w: 66, rig, J: base.J };
+      const rig = Object.assign({}, base, { pose: 'legionnaire', touch, bones: (T, P, c) => { tilt(T, P, c); if (P.edge && T.weapon) T.weapon = Object.assign({}, T.weapon, { R: c.mm(T.weapon.R, c.rz(P.edge)) }); } }), sheet = { key, sprite: 'p100_stray', faces: true, w: 66, rig, J: base.J };
       // at its post: the halberd upright and grounded, "Its bell was tilted downward now" (l.1839), a little to one side
       const L0 = { legL: { a: 0.05, k: 0.05, f: 0 }, legR: { a: -0.04, k: 0.05, f: 0 } }, POST = (o) => S(Object.assign({ wpn: W([-23, 6, 66], [0.02, 0.03, 1], 0, 20, 0), headPitch: 0.1, headYaw: 0.08, roll: 0.2 }, L0, o));
       const PORT = (o) => S(Object.assign({ wpn: W([-20, 14, 76], [0.12, 0.1, 1], 0, 20, 0), headPitch: 0.08, roll: 0.12 }, L0, o)), step = (u, o) => ({ base: 'walk', bph: u, wpn: W([-21, 12, 74], [0.05, 0.08, 1], 0, 20, 0), headPitch: 0.1, roll: 0.12, ...o });
       const S_UP = Object.assign({}, at('windSweep', 2), { roll: 0.1 }), S_MID = at('strikeSweep', 1), S_HIT = at('strikeSweep', 2), S_OUT = Object.assign({}, at('strikeSweep', 3), { roll: 0.1 });
       const C_UP = Object.assign({}, at('windChop', 2), { roll: 0.08 }), C_MID = at('strikeChop', 1);
-      // the chop, caught: the blade as high as his knee, his arms and back held against it
-      const CHECK = S({ wpn: W([-1, 19, 92], [-0.06, 0.96, -0.26], 1, 24), twC: -0.25, twP: -0.1, turn: 0.1, lean: 0.16, fwd: 4, headPitch: 0.42, roll: 0.06, legL: { a: 0.5, k: 0.62, f: 0 }, legR: { a: -0.36, k: 0.3, f: -0.15 } });
+      // the chop, caught: the shaft slants down across him, so that whoever stands in front of him sees it come and sees the blade stop a hand
+      // above the stone, his arms and back held against it
+      const CHECK = S({ wpn: W([-10, 14, 86], [-0.48, 0.6, -0.64], 1, 15), edge: -0.95, twC: -0.85, twP: -0.2, lean: 0.4, fwd: 8, headPitch: 0.3, roll: 0.06, legL: { a: 0.62, k: 0.75, f: 0 }, legR: { a: -0.42, k: 0.2, f: -0.2 } }); CHECK.wpn.side = -1;
+      const FALL = S({ wpn: W([-4, 20, 102], [-0.34, 0.86, 0.34], 1, 24), edge: -0.5, twC: -0.35, turn: -0.05, lean: 0.12, fwd: 4, headPitch: 0.24, legL: { a: 0.46, k: 0.5, f: 0 }, legR: { a: -0.36, k: 0.2, f: -0.12 } });
       // and the one it does not finish: half-way over, and the bell goes to the side
       const HUNG = (o) => S(Object.assign({ wpn: W([4, 6, 116], [0.3, 0.42, 0.86], 1, 24), twC: 0.3, twP: 0.08, turn: -0.2, lean: 0.02, headPitch: 0.08, legL: { a: 0.32, k: 0.3, f: 0 }, legR: { a: -0.28, k: 0.16, f: 0 } }, o));
       const WAIT = (o) => S(Object.assign({ wpn: W([-19, 14, 74], [0.06, 0.08, 1], 0, 20, 0), headPitch: 0.2, roll: 0.5, headYaw: 0.2, sway: 1.5, legL: { a: 0.16, k: 0.16, f: 0 }, legR: { a: -0.08, k: 0.06, f: 0 } }, o));
@@ -317,7 +342,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
         // two paces of the old beat, and round, and it has forgotten what comes next
         beat: pose(20, [[0, step(0)], [0.6, step(1)], [0.7, PORT({ turn: 0.18, headYaw: -0.2, legL: { a: 0.3, k: 0.22, f: 0 }, legR: { a: -0.22, k: 0.18, f: -0.1 } })], [0.8, PORT({ turn: 0.4, headYaw: -0.34, roll: 0.02, legL: { a: 0.24, k: 0.2, f: 0 }, legR: { a: -0.14, k: 0.16, f: 0 } })], [0.9, PORT({ turn: 0.4, headYaw: 0.14, roll: 0.24, headPitch: 0.3, legL: { a: 0.24, k: 0.2, f: 0 }, legR: { a: -0.14, k: 0.16, f: 0 } })], [1, POST({ headPitch: 0.3, roll: 0.2 })]]),
         sweep: pose(24, [[0, PORT({})], [0.26, Object.assign({}, at('windSweep', 1), { roll: 0.12 })], [0.62, S_UP], [0.75, S_UP], [0.78, S_MID], [0.81, S_HIT], [0.87, S_OUT], [0.91, S_OUT], [1, PORT({})]], { cut: [0.75, 0.88] }),
-        chop: pose(24, [[0, PORT({})], [0.26, Object.assign({}, at('windChop', 1), { roll: 0.1 })], [0.62, C_UP], [0.74, C_UP], [0.77, C_MID], [0.81, CHECK], [0.92, S(Object.assign({}, CHECK, { lean: 0.13, headPitch: 0.36 }))], [1, PORT({})]], { cut: [0.74, 0.815] }),
+        chop: pose(34, [[0, PORT({})], [0.26, Object.assign({}, at('windChop', 1), { roll: 0.1 })], [0.6, C_UP], [0.7, C_UP], [0.735, C_MID], [0.765, FALL], [0.8, CHECK], [0.84, S(Object.assign({}, CHECK, { lean: 0.37 }))], [0.93, CHECK], [1, PORT({})]], { cut: [0.7, 0.805] }),
         break: pose(16, [[0, POST({})], [0.17, Object.assign({}, at('windChop', 1), { roll: 0.08 })], [0.37, C_UP], [0.45, HUNG({ roll: 0.04 })], [0.62, HUNG({ roll: 0.46, headYaw: 0.16 })], [1, HUNG({ roll: 0.5, headYaw: 0.18 })]]),
         gap: pose(20, [[0, HUNG({ roll: 0.5, headYaw: 0.18 })], [0.24, WAIT({})], [0.55, WAIT({ headPitch: 0.12 })], [0.68, WAIT({ roll: -0.3, headYaw: -0.16 })], [0.86, WAIT({ roll: -0.36, headYaw: -0.2, headPitch: 0.14 })], [1, POST({})]]),
         // "The Stray's head comes up, and the halberd comes round" (js/rift100.js)
@@ -342,7 +367,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       }
       PAINTFOLK.alias(id, 'p100_stray', rig, () => !F.fig || F.fig.on !== false);
       F.fig = E.register({ key, sprite: 'p100_stray', id, MOVES, REST: W([-23, 6, 66], [0.02, 0.03, 1], 0, 20, 0), NUM, choose, sits: true, keepLast: true, dropModel: true, LT: { title: '', lead: '', empty: '', take: 'Take', all: 'Take all', leave: 'Leave', label: '' } });
-      numbers(F.fig, ['roll'], MOVES203.poseFn); FIGS.stray = F;
+      numbers(F.fig, ['roll', 'edge'], MOVES203.poseFn)   /* edge: the haft turned in his hands, so that the blade shows its side */; FIGS.stray = F;
       // stood down it is no foe, but a thing in the room (js/rift100.js, 'stood'): the same figure, as `relieved` leaves it (while js/stray226.js has it in the middle of that, e.m225p, js/drowned225.js draws it)
       if (typeof animDirectionalSprite === 'function') {
         const _dir = animDirectionalSprite;
