@@ -132,8 +132,8 @@ const PROPS227A = (() => {
   }
   const PLAIN = [{ col: 'household' }, { col: 'linen' }, { col: 'grey' }, { col: 'sack' }];
   const WHO = {
-    d1: { cloth: 'linen', check: 'blue', hem: true }, d2: { cloth: 'shawl', fringe: true, plait: true }, d3: { cloth: 'grey', len: 0.78, body: 0.84, boots: true }, d4: { cloth: 'black', to: 0.19, len: 0.86, body: 0.60, head: 'hair', collar: true, box: true },
-    d5: { cloth: 'coat', to: 0.18, head: 'hairDark', buttons: true, cup: true }, d6: { barrow: true, cloth: 'sack' }, d7: { cloth: 'household', key: true }, d8: { cloth: 'linen', straw: true }, d9: { cloth: 'blanket', square: true, stripe: true, strip: true },
+    d1: { cloth: 'linen', check: 'blue', hem: true }, d2: { cloth: 'shawl', fringe: true, plait: true }, d3: { lift: 2.1, cloth: 'grey', len: 0.78, body: 0.84, boots: true }, d4: { cloth: 'black', to: 0.19, len: 0.86, body: 0.60, head: 'hair', collar: true, box: true },
+    d5: { cloth: 'coat', to: 0.18, head: 'hairDark', buttons: true, cup: true }, d6: { barrow: true, cloth: 'sack' }, d7: { cloth: 'household', key: true }, d8: { cloth: 'linen', straw: true }, d9: { lift: 2.3, cloth: 'blanket', square: true, stripe: true, strip: true },
   };
   // the cloth, as a sheet over the body and down over the ledge's lip; `sh` is how much it trembles, at `t`
   function cloth(M, F, L, D, z, w, sh, t) {
@@ -319,8 +319,12 @@ const PROPS227A = (() => {
   function frameOf(m, e, w) { return e.sprite === 'p227_basket' ? loose(e.x, e.y, 0.5) : w && w.barrow ? loose(e.x + 0.12, e.y - 0.2, 0.28) : frame(m, e.x, e.y); }
   function draw(M, m, e, o) {
     const s = e.sprite, id = localId(m, e), w = s.startsWith('p227_laid') ? who(m, e) : null, F = frameOf(m, e, w);
+    const a0 = M.a.length;
     if (w) laid(M, F, e, w, s === 'p227_laid_quiet', o && o.sh || 0, o && o.t || 0, o && o.part);
-    else if (s === 'p227_fleece') fleece(M, F, e, id || (e.x * 7 | 0) % 2 && 'x' || 'x'); else if (s === 'p227_peg') { pegOnly(M, F); chalk(M, F, id); }
+    // where no lamp hangs, stone and cloth are the palest things there are: a shelf can be made out at two paces, and no more
+    if (w && w.lift) for (let k = a0; k < M.a.length; k += 12) for (let q = 6; q < 9; q++) M.a[k + q] = Math.min(1, M.a[k + q] * w.lift);
+    if (w) return;
+    if (s === 'p227_fleece') fleece(M, F, e, id || (e.x * 7 | 0) % 2 && 'x' || 'x'); else if (s === 'p227_peg') { pegOnly(M, F); chalk(M, F, id); }
     else if (s === 'p227_brick') brick(M, F, id); else if (s === 'p227_hooks') hooks(M, F); else if (s === 'p227_reeds') reeds(M, F, e); else if (s === 'p227_staves') staves(M, F); else if (s === 'p9p_kettle') corner(M, F); else if (s === 'p227_basket') basket(M, F, e); else if (s === 'p227_lintel') lintel(M, F, e, id, m);
   }
   // ---------------------------------------------------------------- the places themselves, in our own pack only
