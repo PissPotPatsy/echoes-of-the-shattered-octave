@@ -131,12 +131,54 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
     const F = FIGS.nineteen, fig = F.fig, { S, G, TWO, pose } = F, sh = F.sheet;
     sh.faces = true; fig.sits = true; numbers(fig, ['roll', 'mass', 'men']);
     sh.parts[0][1] = 'crowd';                                       // the men behind have a lean of their own, a little more than his
-    const hands = 6; F.rig.over = sh.over.concat([['page', [[0.2, 0.2, 0.2, 0.2, 0.1]]]]);
+    const hands = 6; F.rig.over = sh.over.concat([0, 1, 2].map(() => ['page', [[0.2, 0.2, 0.2, 0.2, 0.1]]]));   // (the hands; his back; the backs of the men beside him)
     // where the men stand whose hands come round him (painting pixels, and how far behind him), and which way each arm goes
     const MEN = [[13, 38, -9, [-0.42, 0.88, -0.12]], [71, 38, -9, [0.42, 0.88, -0.12]], [19, 24, -10, [-0.34, 0.86, 0.34]], [65, 24, -10, [0.34, 0.86, 0.34]], [16, 62, -8, [-0.52, 0.8, -0.34]], [68, 62, -8, [0.52, 0.8, -0.34]]], ARM = 47;
     const pages = {}, touch0 = sh.touch;
+    // From behind. The painting has only his front, and the kit made a hood and a cloak of it. So his back is painted, in the
+    // painting's own cloth: the same round cap, the hair and the nape under it, a collar, the shirt with the apron's straps
+    // crossed on it and its strings tied, and trousers where the apron does not meet [PROPOSED: no painting shows it]
+    const SKIN = [150, 184, 208], NAVY = [38, 60, 92];
+    function hisBack(m) {
+      const { K, W, W0, H } = m, src = m.data.slice(0), fold = (v, a, b) => { const n = b - a, t = (((v - a) % (2 * n)) + 2 * n) % (2 * n); return a + (t < n ? t : 2 * n - t); };
+      const at = (x, y) => { const c = src[Math.min(H - 1, Math.floor(y * K)) * W + clamp(Math.floor(x * K), 0, W0 - 1)]; return [c & 255, c >>> 8 & 255, c >>> 16 & 255]; }, dark = (c, k) => [c[0] * k, c[1] * k, c[2] * k], cold = (c, k) => { const l = (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) * k; return [l * 0.92 - 12, l, l * 1.08 + 10]; }, C = 42;   // (cold: in the blue they are all of)
+      const line = (x, y, x0, y0, x1, y1) => { const dx = x1 - x0, dy = y1 - y0, t = clamp(((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy), 0, 1); return Math.hypot(x - x0 - dx * t, y - y0 - dy * t); };
+      const shirt = (x, y) => { const c = at(fold(x * 0.7, 16, 20.5), fold(y, 33, 41.5)), u = (x - C) / 22, l = 0.93 - 0.34 * u * u - 0.1 * Math.exp(-((x - C - 0.6 * sin(y * 0.2)) ** 2) / 2.2) + 0.07 * sin(y * 0.33 + Math.abs(x - C) * 0.4) - 0.1 * clamp((y - 58) / 16, 0, 1); return cold(c, l * 0.92); };
+      const apron = (x, y) => dark(at(fold(x, 20, 29), fold(y, 96, 117)), 0.95), cloth = (x, y) => dark([64, 94, 128], 0.94 + 0.12 * sin(x * 1.1 + 0.5 * sin(y * 0.16)) + 0.07 * sin(y * 0.5 + x * 0.3) + 0.12 * (hash(Math.floor(x * K), Math.floor(y * K / 4), 8) - 0.5));
+      return (x, y, plain) => {   // (plain: a man with no apron on)
+        const u = (x - C) / 10.5;
+        if (y < 13.4) { const c = at(fold(x, 36.5, 47.5), fold(y * 0.5 + 1.6, 2, 6.3)), rib = Math.abs(((x - C) / (1.2 + y * 0.75)) % 1.1) < 0.09 ? 0.84 : 1; return dark(c, (1.08 - 0.32 * u * u - 0.012 * y) * rib * (y > 12.2 ? 0.62 : 1)); }   // the cap, its seams running to the crown
+        if (y < 24.5 && Math.abs(x - C) < 11.5) {
+          if (y < 14.9) return dark(NAVY, 1.25 - 0.3 * u * u);                                                          // its band
+          const ear = Math.abs(Math.abs(x - C) - 9.6); if (y > 14.6 && y < 19 && ear < 1.3) return dark(SKIN, 1.02 - ear * 0.18);
+          if (y < 19.6 + 0.35 * sin(x * 2.1) - 1.6 * u * u) return dark([82, 108, 134], 0.8 + 0.3 * hash(Math.floor(x * K), Math.floor(y * K / 3), 6) - 0.2 * u * u);   // cropped hair
+          return dark(SKIN, 0.92 - 0.34 * u * u - 0.16 * Math.exp(-((x - C) ** 2) / 1.6) - (y > 23.2 ? 0.2 : 0));            // the nape
+        }
+        if (y < 28 + 0.02 * (x - C) ** 2 && Math.abs(x - C) < 13) return dark([190, 214, 230], y > 27 + 0.02 * (x - C) ** 2 ? 0.5 : 0.96 - 0.2 * u * u * 0.6);   // the collar
+        if (y < 78) {
+          const sx = Math.abs(x - C), strap = Math.min(line(x, y, 29, 27, 54, 73), line(x, y, 55, 27, 30, 73)); if (!plain && strap < 1.9) return dark(apron(x, y), strap > 1.4 ? 0.55 : 1.02);
+          const c = shirt(x, y); if (!plain && strap < 2.9) return dark(c, 0.72);
+          if (y > 72.6) { const knot = Math.hypot((x - C) / 2, (y - 75) / 1.7), bow = Math.min(Math.hypot((x - 37.4) / 3.7, (y - 74.6 - (x - 37.4) * 0.16) / 1.9), Math.hypot((x - 46.6) / 3.7, (y - 74.6 + (x - 46.6) * 0.16) / 1.9)); if (knot < 1) return dark([150, 178, 200], 0.9); if (bow < 1) return dark([150, 178, 200], bow < 0.45 ? 0.52 : 0.94); if (y > 73.6 && y < 76.4) return dark([150, 178, 200], y > 75.8 || sx > 20 ? 0.6 : 0.95); return dark(c, 0.78); }
+          return y > 30 && y < 33 && sx < 19 ? dark(c, 0.86) : c;                                                       // (the yoke)
+        }
+        const gap = 6.5 + (y - 78) * 0.13; if (Math.abs(x - C) < gap) { const tie = Math.min(line(x, y, 41, 76, 38.2, 93 + 1.5 * sin(x)), line(x, y, 43, 76, 46.2, 90)); if (tie < 1) return dark([150, 178, 200], 0.9); const e = gap - Math.abs(x - C); return dark(cloth(x, y), (e < 1.6 ? 0.6 : 1) * (Math.abs(x - C) < 0.5 ? 0.7 : 1)); }
+        return dark(apron(x, y), Math.abs(x - C) - gap < 1 ? 1.2 : 1);
+      };
+    }
+    function backs(m, his, theirs) {
+      const { K, W, W0, H } = m, back = hisBack(m), put = (c, k) => rgba(c[0] * k, c[1] * k, c[2] * k, 255);
+      for (const P of m.parts) if (/^(head|torso|skirt|ghost-torso\d+)$/.test(P.name)) P.o.rear = his;
+      for (let Y = 0; Y < H; Y++) for (let X = 0; X < W0; X++) { const c = back((X + 0.5) / K, (Y + 0.5) / K); m.data[Y * W + X + his] = put(c, 1.02 + 0.1 * (hash(X >> 1, Y >> 1, 2) - 0.5)); }
+      // and beside him, over the arms that would show there, the nearest of the men: caps, napes and shoulders, each a little behind the last
+      const p = m.parts.length, MATES = [[22, 16, 0.54, 1], [62, 17, 0.54, 0.95], [11, 27, 0.56, 1.15], [73, 28, 0.56, 1.1], [18, 40, 0.6, 1.32], [66, 42, 0.6, 1.26]];
+      for (const [cx, top, k, l] of MATES) for (let Y = Math.floor(top * K); Y < Math.min(H, 90 * K); Y++) for (let X = 0; X < W0; X++) {
+        const px = (X + 0.5) / K, py = (Y + 0.5) / K, x = (px - cx) / k, y = (py - top) / k, half = y < 13.4 ? 10.6 * Math.sqrt(Math.max(0, 1 - ((13.4 - y) / 13.6) ** 2)) : y < 19 ? 10 : y < 23 ? 7 : 19 * Math.sqrt(clamp((y - 21) / 15, 0, 1)) - 5.5 * clamp((y - 42) / 40, 0, 1) ** 1.4; if (Math.abs(x) > half || py > 84 - 0.12 * (px - 42) ** 2 * 0.16 + 2 * sin(px * 1.7)) continue;
+        const i = Y * W + X + theirs, c = back(42 + x, Math.min(y, 71), (cx | 0) % 3 !== 0), e = half - Math.abs(x); m.owner[i] = p; m.al[i] = 1; m.data[i] = put([c[0] * 0.9, c[1] * 0.98, c[2] * 1.03], l * (e < 1.2 ? 0.6 : 1) * (y > 24 ? 0.86 - 0.003 * (y - 24) : 1) * (0.95 + 0.14 * (hash(X >> 1, Y >> 1, cx | 0) - 0.5))); m.thick[i] = Math.max(1.3, 8.5 * K * Math.sqrt(clamp(1 - (x / (half + 1)) ** 2, 0.05, 1)));
+      }
+      m.parts.push({ name: 'mates', bone: 'crowd', segs: [], o: { back: 'mirror', ghost: true, y: -14.5 }, off: theirs, cap: 9 * K });
+    }
     sh.touch = (m) => {
-      if (touch0) touch0(m); const { K, W, W0, H } = m, pg = m.parts.find((P) => /^over-page/.test(P.name)); if (!pg) return;
+      if (touch0) touch0(m); const { K, W, W0, H } = m, leaves = m.parts.filter((P) => /^over-page/.test(P.name)), pg = leaves[0]; if (leaves.length < 3) return; backs(m, leaves[1].off, leaves[2].off);
       for (let n = 0; n < hands; n++) {   // a sleeve, a forearm and an open hand, hanging down, in his own cold colours
         const cw = 20, ct = ARM + 4, X0 = (n % 3) * (cw + 2) + 2, Y0 = (n / 3 | 0) * (ct + 3) + 2, p = m.parts.length, flip = n & 1 ? -1 : 1, name = 'men' + n;
         for (let Y = 0; Y < ct * K; Y++) for (let X = 0; X < cw * K; X++) {
@@ -172,7 +214,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
     const HOLD = { wpn: F.HOLD(F.SR(-6, 6, -44), [0.1, 0.1, -1], 0), armL: F.LEFT(F.SL(4, 6, -46)), lean: 0, headPitch: -0.04, legL: { a: 0.06, k: 0.06, f: 0 }, legR: { a: -0.05, k: 0.05, f: 0 } };
     const loop = (n, period, f) => { const keys = []; for (let i = 0; i <= n; i++) keys.push([i / n, f(i / n)]); return { n, loop: true, lin: true, period, keys }; };
     Object.assign(F.MOVES, {
-      idle: loop(8, 1, () => S(F.STILL)), ready: loop(8, 1, (u) => G({ lean: 0.02 + 0.02 * sin(u * PI2), mass: 0.02 * sin(u * PI2 - 1) })),
+      idle: loop(8, 1, () => S(Object.assign({}, F.STILL, { wpn: Object.assign({}, F.STILL.wpn, { M: [F.STILL.wpn.M[0], 9, F.STILL.wpn.M[2]] }), armL: { to: [F.STILL.armL.to[0], 9, F.STILL.armL.to[2]], pole: F.STILL.armL.pole, len: F.STILL.armL.len } }))), ready: loop(8, 1, (u) => G({ lean: 0.02 + 0.02 * sin(u * PI2), mass: 0.02 * sin(u * PI2 - 1) })),
       tramp: loop(12, 1.5, trudge),
       lean: pose(14, [[0, G({})], [0.3, S(TAUT)], [0.55, S(Object.assign({}, TAUT, { mass: 0.03 }))], [1, S(MORE)]]),
       heave: pose(9, [[0, S(MORE)], [0.28, S(HAUL)], [0.7, S(Object.assign({}, HAUL, { lean: -0.5 }))], [1, S(Object.assign({}, TAUT, { lean: -0.1, mass: 0, ...legs(0.4, 0.3, 0, 0.4) }))]], { cut: [0, 0.3] }),

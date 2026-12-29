@@ -320,6 +320,7 @@ const PAINTFOLK = (() => {
   function shade(c, k) { return (255 << 24 | ((B_(c) * k) | 0) << 16 | ((G_(c) * k) | 0) << 8 | ((R_(c) * k) | 0)) >>> 0; }
   function backColour(M, P, ix, iy) {
     const W = M.W, data = M.data, own = M.owner, mode = P.o.back;
+    if (P.o.rear != null) { const c = data[iy * W + (ix - P.off) + P.o.rear]; if (c >>> 24) return shade(c, 0.92); }   // (Phase 226) a back painted for itself, on a page of its own (how far along the sheet that page begins), at the same place as the front
     if (mode === 'hair' && M.hairRow) { let y = Math.round(P.box[2] + 2 + (iy - P.box[2]) * (M.hairRow - 4) / max(1, P.box[3] - P.box[2])); for (let n = 0; n < 6 && own[y * W + ix] !== P.id && y > P.box[2]; n++) y--; if (own[y * W + ix] === P.id) return shade(data[y * W + ix], 0.84); let x = ix; const mid = (P.box[0] + P.box[1]) >> 1; for (let n = 0; n < 12 && own[y * W + x] !== P.id; n++) x += x < mid ? 1 : -1; for (let n = 0; n < 60 && !(data[y * W + x] >>> 24); n++) x += x < mid ? 1 : -1; return shade(data[y * W + x], 0.84); }   // (Phase 217) never the bare sheet: it showed as black holes in a pointed hood
     // (Phase 222) 'from': the back is plain plate, taken from a clean patch of the painting (o.from: [x0, y0, x1, y1]), folded over and over
     if (mode === 'from') { const f = P.o.from, fold = (v, a, b) => { const n = (b - a) * K, t = ((v % (2 * n)) + 2 * n) % (2 * n); return a * K + (t < n ? t : 2 * n - 1 - t); }, j = fold(iy, f[1], f[3]) * W + fold(ix, f[0], f[2]); if (data[j] >>> 24) return shade(data[j], 0.8); }
@@ -377,7 +378,7 @@ const PAINTFOLK = (() => {
           let col;
           if (side && P.rowL[iy] >= 0) {                        // seen edge-on: the painting's own cloth carried round the flank
             const L = P.rowL[iy], Rr = P.rowR[iy], half = (Rr - L) / 2, yn = min(1, abs(y) / cap), xt = min(Rr, max(L, Math.round(nearR ? Rr - 1 - yn * half * 0.8 : L + 1 + yn * half * 0.8)));
-            col = own[iy * W + xt] === pid ? (y < 0 ? (back === 'hair' ? backColour(M, P, xt, iy) : shade(data[iy * W + xt], 0.82)) : shade(data[iy * W + xt], 0.94)) : data[i];
+            col = own[iy * W + xt] === pid ? (y < 0 ? (back === 'hair' || P.o.rear != null ? backColour(M, P, xt, iy) : shade(data[iy * W + xt], 0.82)) : shade(data[iy * W + xt], 0.94)) : data[i];
           } else col = y < -0.25 * th && th > 1.2 ? backColour(M, P, ix, iy) : data[i];
           zb[o] = tt; cb[o] = col; if (M.emit) eb[o] = M.emit[i];
           if (px < bx0) bx0 = px; if (px > bx1) bx1 = px; if (py < by0) by0 = py;
