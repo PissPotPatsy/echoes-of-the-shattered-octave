@@ -124,7 +124,7 @@ const NINETEEN226 = (() => {
       const m = mind(e); if (!o.hit && o.t >= B.snap) {
         o.hit = true; st.heaves++; const L = chainsOf(e), f = () => {
           if (G.dead || !level(e) || hyp(cam().x - m.C.x, cam().y - m.C.y) > m.C.deep) return; if (!on(L, cam().x, cam().y)) { once('ring', () => say(TX.ring, 'good', 3000)); return; }
-          if (blow(e, 99, Math.round(e.def.dmg[0] * B.hard), Math.round(e.def.dmg[1] * B.hard), { heavy: true, mute: true }) === 'slip') return; st.weighed++; if (G.dead) return; weigh(); say(TX.haul, 'bad', 3500);   // (a shield takes the blow, and not the weight)
+          blow(e, 99, Math.round(e.def.dmg[0] * B.hard), Math.round(e.def.dmg[1] * B.hard), { heavy: true, mute: true }); st.weighed++; if (G.dead) return; weigh(); say(TX.haul, 'bad', 3500);   // (a shield, or a quick step, may take the blow off you; nothing takes the weight)
         }; f(); also(e, f); if (e.stun > 0) return;
       }
       if (o.t < o.dur) return; if (o.n === 1 && e.hp <= (e.hpMax || e.hp) * B.half) { st.seconds++; leans(e, 2); return; } act(e, 'slack'); once('slack', () => both(TX.slack, 'good'));
