@@ -109,7 +109,7 @@ if (process.env.MODS227_ONLY === 'node') return;
 // ---------------------------------------------------------------- 2. the game
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 async function newGame(page, name) {
-  await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000');
+  await page.goto((process.env.PREVIEW_URL || 'http://127.0.0.1:3000').replace(/\/$/, '') + '/?nosw=1');   // no service worker: the suite answers for the packs' own files itself
   await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title' && typeof MODS !== 'undefined', null, { timeout: 120000 });
   await page.locator('#btn-new').click(); await page.locator('#cname').fill(name);
   await page.locator('#c-next').click(); await page.locator('.classlist button').first().click();
@@ -246,6 +246,33 @@ async function newGame(page, name) {
       const N0 = G.noise; run(3); check(G.noise < 1.6, 'the bar is the game\'s own again: ' + G.noise);
     });
     console.log('PASS road: rounds, loaf, sitting and rubbing, own talk, gifts, the air and its swells, the hounds, the bell (still, walking, running, struck), the silence');
+    // ---- the room itself, the words of its walls, the door that shuts with the Greening, and what is left behind: nothing
+    await page.evaluate((pack) => {
+      const p = clone(pack), M = p.maps[0]; p.id = 'tiny_room'; p.version = '2.0.1'; M.open = 'reach'; M.wallWords = [{ wall: 't_cobble', text: 'Somebody built this to be let alone.' }]; M.floor2 = { tex: 't_wood', rects: [[3, 3, 5, 4]] }; M.room = { kind: 'work', ceil: 1.25, seats: 'bench' };
+      const keys = () => JSON.stringify([Object.keys(ITEMS), Object.keys(ENEMIES), Object.keys(NPCS), Object.keys(LIVED160.ROOMS), Object.keys(G.maps)]), before = keys();
+      const r = MODS.install(p); check(r.ok && !r.warnings.length, r.errors.join(';') + r.warnings.join(';')); const id = 'mod:tiny_room:room'; check(LIVED160.ROOMS[id] && LIVED160.ROOMS[id].own === true, 'a lived-in room, its own');
+      play(); check(MODS.enter('tiny_room', 'room').ok, 'in'); still(); check(G.map.floorTextures[G.map.floorCells[3 * G.map.w + 4]] === 't_wood' && G.map.floorTextures[G.map.floorCells[6 * G.map.w + 4]] === 't_flag', 'two floors'); check(Math.abs(G.map.ceilAt(5, 5) - 1.25) < 0.01, 'its ceiling: ' + G.map.ceilAt(5, 5));
+      check(wallLabel({ tex: 't_cobble' }) === 'Somebody built this to be let alone.' && wallLabel({ tex: 't_stone' }) === 'Cold stone.', 'its walls speak, and only those'); run(1);
+      check(G.ents.filter(e => e.kind === 'npc' && !e.m227 && !e.companion).length === 0, 'nobody of the game\'s has come to sit in it: ' + G.ents.filter(e => e.kind === 'npc' && !e.m227).map(e => e.id).join());
+      MODS.leave(); check(wallLabel({ tex: 't_cobble' }) !== 'Somebody built this to be let alone.', 'outside, the game\'s own words');
+      G.flags.greening = true; const no = MODS.enter('tiny_room', 'room'), other = MODS.enter('tiny_two', 'room'); check(!no.ok && /The ground has taken Oakhaven/.test(no.why), 'shut by the Greening: ' + no.why); check(other.ok, 'the other is not'); MODS.leave(); delete G.flags.greening;
+      check(MODS.remove('tiny_room') && keys() === before, 'taken out, it leaves nothing'); check(MODS.setEnabled('tiny_two', false) && !Object.keys(LIVED160.ROOMS).concat(Object.keys(ITEMS), Object.keys(NPCS), Object.keys(G.maps)).some(k => /^mod:tiny/.test(k)), 'switched off, nor does the other'); MODS.setEnabled('tiny_two', true);
+    }, PACK);
+    // a pack younger than the game: a name it has no picture for is said, and done without
+    await page.evaluate((pack) => { const p = clone(pack); p.id = 'tiny_young'; const real = Engine.sprites.crates; delete Engine.sprites.crates; const r = MODS.install(p); check(r.ok && r.warnings.some(w => /no picture "crates"/.test(w)), 'said: ' + r.warnings.join()); play(); check(MODS.enter('tiny_young', 'room').ok && G.ents.some(e => e.sprite === 'crates' && e.hidden) && !thing('crate'), 'and done without'); Engine.sprites.crates = real; MODS.leave(); MODS.remove('tiny_young'); }, PACK);
+    console.log('PASS room: ceiling, two floors, wall words, the shut door, nothing left behind, a missing picture');
+
+    // ---- ours, in the panel: three fixed files, through the same door as a stranger's
+    const asked = []; let served = clone(PACK); served.id = 'under_oakhaven'; served.name = 'Under Oakhaven';
+    await page.route('**/mods/cymatic/**', (r) => { asked.push(new URL(r.request().url()).pathname); if (served === null) return r.abort(); return r.fulfill({ status: 200, contentType: 'application/json', body: typeof served === 'string' ? served : JSON.stringify(served) }); });
+    await page.evaluate(() => { play(); MODS.panel(); }); assert.equal(await page.locator('[data-ours]').count(), 3);
+    const good = served, add = async () => { await page.locator('[data-add="under_oakhaven"]').click(); await page.waitForFunction(() => !/^Fetching/.test(document.getElementById('mods-out').textContent), null, { timeout: 8000 }); return page.locator('#mods-out').textContent(); };
+    served = null; assert.match(await add(), /could not be fetched/); served = JSON.stringify(good).replace('Under Oakhaven', '<b>x</b>'); assert.match(await add(), /markup/); served = clone(good); served.id = 'under_cinderhold'; assert.match(await add(), /not the pack/); served = '<!doctype html>'; assert.match(await add(), /not valid JSON/);
+    assert.equal(await page.evaluate(() => MODS.list().some(m => m.id === 'under_oakhaven')), false, 'none of those was installed'); served = good; assert.match(await add(), /Added Under Oakhaven/); assert.equal(await page.locator('[data-add="under_oakhaven"]').isDisabled(), true); assert.equal(await page.locator('[data-enter="under_oakhaven:room"]').count(), 1);
+    assert.ok(asked.every(p => p === '/mods/cymatic/under_oakhaven.json'), 'one fixed path'); assert.equal(await page.evaluate(async () => (await MODS.addOurs('../../save')).ok), false); assert.equal(asked.length, 5, 'and no other is ever asked for');
+    if (process.env.SHOTS_DIR) { await page.evaluate(() => { requestAnimationFrame = window.__raf; }); await page.screenshot({ path: path.join(process.env.SHOTS_DIR, 'panel.png') }); }
+    await page.evaluate(() => { MODS.remove('under_oakhaven'); play(); });
+    console.log('PASS ours: Add, refused when it cannot be had or is not what it says');
     assert.deepEqual(errors, [], 'no page errors'); assert.deepEqual(warns, [], 'nothing went wrong quietly');
   } finally { await browser.close(); }
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });
