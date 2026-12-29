@@ -35,7 +35,7 @@
     blockAria: 'Hold to keep your guard up',
     singAria: 'Tap to sing the last song again; hold to open the Song-book',
     moreAria: 'More: run, throw, weapon, the Song-book, the lantern and the pony',
-    lantern: 'Lantern', lanternAria: 'Light or douse your lantern; hold to set it down', setDown: 'hold: set down', takeUp: 'take up', pony: 'Pony', ponyAria: 'Get up on your pony, or down off her',
+    lantern: 'Lantern', lanternAria: 'Light or douse your lantern', pony: 'Pony', ponyAria: 'Get up on your pony, or down off her',
     opt: 'Phone layout', optHint: 'the picture fills the screen, the buttons under the left thumb, and one Menu button in place of the buttons on the bar',
     on: 'On', off: 'Off',
     labels: { CHAR: 'Character', INV: 'Inventory', SONG: 'Song-book', LOG: 'Logbook', MAP: 'Map', REST: 'Rest', NAMES: 'Names', HELP: 'How to play', MURMUR: 'Murmur', SAVE: 'Save and options' },
@@ -100,7 +100,7 @@
     hud.appendChild(el('button', { id: 'p131-sing', class: 'tb', 'aria-label': TX.singAria }, `${TX.sing}<small id="p131-sing-n"></small>`));
     const tray = el('div', { id: 'p131-tray' });
     tray.appendChild(el('button', { id: 'p131-wep2', class: 'tb', 'aria-label': TX.weaponAria }, TX.weapon));
-    tray.appendChild(el('button', { id: 'p131-lamp', class: 'tb', 'aria-label': TX.lanternAria }, `${TX.lantern}<small id="p131-lamp-n"></small>`));
+    tray.appendChild(el('button', { id: 'p131-lamp', class: 'tb', 'aria-label': LANTERN226.TX.aria }, `${TX.lantern}<small id="p131-lamp-n"></small>`));
     tray.appendChild(el('button', { id: 'p131-pony', class: 'tb', 'aria-label': TX.ponyAria }, TX.pony));
     hud.appendChild(tray);
     game.insertBefore(left, ui); game.insertBefore(hud, ui);
@@ -238,7 +238,7 @@
       if (st.singT && !st.singHold && performance.now() - st.singT > 450) { st.singHold = true; st.singT = 0; const s = $('#p131-sing'); if (s) s.classList.remove('held'); openBook(); }
       const n = $('#p131-sing-n'), id = G.player ? songNow() : null, nm = id && typeof SONGS !== 'undefined' && SONGS[id] ? SONGS[id].name : '';
       if (n && n.textContent !== nm) { n.textContent = nm; xlate(n); }
-      const ln = $('#p131-lamp-n'), lw = LANTERN226.S.down ? TX.takeUp : UPG.lantern ? TX.setDown : ''; if (ln && ln.textContent !== lw) { ln.textContent = lw; xlate(ln); }
+      const ln = $('#p131-lamp-n'), lw = LANTERN226.S.down ? LANTERN226.TX.take : UPG.lantern ? LANTERN226.TX.hold : ''; if (ln && ln.textContent !== lw) ln.textContent = lw;
       if (st.tray && show) { st.trayT += 1; if (st.trayT > 60 * 6) closeTray(); }
     }
     if (!show) { st.blockHeld = false; if (st.tray) closeTray(); }

@@ -247,6 +247,7 @@ const LANTERN226 = (() => {
   const TX = {
     lit: 'You light the lantern.', litHow: 'You light the lantern. Hold {0} to set it down.', litTouch: 'You light the lantern. Hold the button to set it down.', doused: 'You douse the lantern.',
     down: 'You set the lantern down. It burns where it stands.', up: 'You take up your lantern.', back: 'You took your lantern up as you went.', where: 'Your lantern is burning where you set it down.',
+    aria: 'Light or douse your lantern; hold to set it down', hold: 'hold: set down', take: 'take up',   // on the phone's button (js/phone131.js)
     dark: 'It is not lit.', wet: 'Not in the water.', label: 'Your lantern. Take it up', theirs: 'Your companion\'s lantern, set down and burning.',
   };
   const S = { down: null, told: false };                             // down: { map, x, y, e, warm }: warm is 1, and less while something drinks it (js/quiet226.js)

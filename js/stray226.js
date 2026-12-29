@@ -39,7 +39,7 @@ const STRAY226 = (() => {
   };
   const LISTS = ['stand', 'beat', 'sweep', 'chop', 'break', 'gap', 'wrong', 'relieved'];
   const DUR = { stand: 1, beat: B.beat, sweep: B.dur, chop: B.dur, break: B.hang, gap: R.GAP1 - R.GAP0, wrong: B.wrong, relieved: B.relief };
-  const S = { told: {}, clock: 0, stage: -1, relief: null, st: { sweeps: 0, chops: 0, hits: 0, breaks: 0, beats: 0, held: 0, wrongs: 0, sparks: 0 } };
+  const S = { told: {}, clock: 0, stage: -1, u: 0, relief: null, st: { sweeps: 0, chops: 0, hits: 0, breaks: 0, beats: 0, held: 0, wrongs: 0, sparks: 0 } };
   const warned = {}, warnOnce = (k, e) => { if (!warned[k]) { warned[k] = true; try { console.warn('stray226: ' + k, e); } catch (_) { /* no console */ } } };
   const every = (k, s, fn) => { if (!(S.clock - S.told[k] < s)) { S.told[k] = S.clock; fn(); } };
   const cam = () => Engine.cam, hyp = Math.hypot, PS = () => { const ps = K.PS(); return ps && !ps.paused && ps.map === G.mapId ? ps : null; };
@@ -104,7 +104,7 @@ const STRAY226 = (() => {
     const g = stood(); if (g && !g.hidden && !g.m225p) pose(g, B.relief);   // (come back to: at ease)
     if (isGuest()) return; const r = S.relief;
     if (r) { r.t += dt; const u = clamp((r.t - B.relief * 0.6) / 0.8, 0, 1); if (u > 0 && u < 1 && r.g) { const s = 0.7 / 0.8 * dt, x = r.g.x + Math.cos(r.a) * s, y = r.g.y + Math.sin(r.a) * s; if (!solidAt(x, y, r.g)) { r.g.x = x; r.g.y = y; } } if (r.t >= B.relief) S.relief = null; }
-    const st = RIFT100.state().sStage; if (st !== S.stage) { S.stage = st; const ps = PS(); if (st >= 0 && ps && inMag(ps.x, ps.y)) tellG([RT.line1, RT.line2, RT.line3, RT.lineGap, RT.lineAgain][st], st === 3 ? 'warn' : 'voice'); }
+    const R0 = RIFT100.state(), st = R0.sStage, u0 = S.u; S.u = R0.sClock % R.CYCLE; if (st !== S.stage || S.u < u0) { S.stage = st; const ps = PS(); if (st >= 0 && ps && inMag(ps.x, ps.y)) tellG([RT.line1, RT.line2, RT.line3, RT.lineGap, RT.lineAgain][st], st === 3 ? 'warn' : 'voice'); }
   }
   function reset() { S.told = {}; S.stage = -1; S.relief = null; try { for (const e of G.ents) { if (kindOf(e)) { e.m226 = null; e.m222f = null; e._m226g = null; } else if (e && e._p100 === 'stood') { e.m225p = null; const p = post(); e.x = p[0]; e.y = p[1]; } } } catch (err) { /* no world */ } }
 
