@@ -51,7 +51,9 @@ const MODS = (() => {
     'p227_laid', 'p227_laid_quiet', 'p227_fleece', 'p227_lintel', 'p227_basket', 'p227_peg', 'p227_brick', 'p227_hooks', 'p227_reeds', 'p227_staves'], TOOLS227,
   seq227('p227_hook', 7), seq227('p227_hung', 6), seq227('p227_niche', 6), ['p227_gloves', 'p227_rail', 'p227_tally', 'p227_form', 'p227_wax', 'p227_breadbasket', 'p227_mittens', 'p227_count', 'p227_bench',
     'p227_oven', 'p227_stove', 'p227_vent', 'p227_place', 'p227_cups', 'p227_silica', 'p227_board', 'p227_board2', 'p227_bales', 'p227_salt', 'p227_waybill', 'p227_chalk', 'p227_camelbell', 'p227_coat', 'p227_scratches', 'p227_ring', 'p9p_boots']);
+  PROPS2.push('p227_ash', 'p227_sandfall', 'p227_sacks', 'p227_bones', 'p227_camel', 'p227_roll', 'p227_marker');   // (builder C) js/props227b.js
   const NPC_SPRITES2 = NPC_SPRITES.concat(['sexton', 'p60_man_a', 'p60_man_b', 'p60_man_c', 'p60_wom_a', 'p60_wom_b', 'p150_farmer', 'p150_farmwife', 'p150_picker', 'p150_drover']);
+  NPC_SPRITES2.push('p227_muty', 'p227_frieda', 'p227_berta', 'p227_hannelore', 'p227_ilka', 'p227_alma', 'p227_wilhelm', 'p227_jost', 'p227_emil', 'p227_soraya');   // (builder C) painted by js/props227b.js as soon as the pictures are in
   const PORTRAITS2 = PORTRAITS.concat(['own_orrin']);
   const ITEM_SPRITES2 = ITEM_SPRITES.concat(TOOLS227, ['p227_gloves', 'p227_silica', 'p227_waybill', 'p227_fleece']);
   const TRIGGERS2 = TRIGGERS.concat(['use', 'slain', 'state']);
@@ -146,7 +148,7 @@ const MODS = (() => {
   }
   function E(rp, v, path, list, def) {
     if (v === undefined) { if (def !== undefined) return def; rp.err(path, 'required'); return undefined; }
-    if (typeof v !== 'string' || !list.includes(v)) { rp.err(path, 'must be one of: ' + list.join(', ')); return undefined; }
+    if (typeof v !== 'string' || !list.includes(v)) { rp.err(path, list.length > 24 ? 'is not on the list of names a pack may use (docs/mods.md)' : 'must be one of: ' + list.join(', ')); return undefined; }
     return v;
   }
   function ID(rp, v, path, re) {
