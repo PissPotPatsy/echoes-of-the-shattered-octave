@@ -122,7 +122,7 @@ const AIR227 = (() => {
     out.sort((a, b) => a.d - b.d || a.q.i - b.q.i); S.near = out.slice(0, NEAR);
   }
   const heard = (q) => S.near.find((n) => n.q === q) || null;
-  const voices = () => S.near.map((n) => ({ kind: n.q.kind, hz: n.q.hz.slice(), x: n.q.x, y: n.q.y, gain: n.gain, pan: n.pan, side: n.side }));
+  const voices = () => S.near.map((n) => ({ kind: n.q.kind, hz: n.q.hz.slice(), x: n.q.x, y: n.q.y, level: n.q.level, gain: n.gain, pan: n.pan, side: n.side, ent: n.q.ent }));
   const places = () => S.list.filter((q) => q.kind === 'steps').map((q) => ({ x: q.x, y: q.y, live: !!q.live, at: q.at }));
   const hushed = (x, y) => S.on && S.list.some((q) => q.kind === 'silence' && q.live !== false && alive(q) && Math.hypot(q.x - x, q.y - y) < q.reach);
   const knocked = () => S.hit;
