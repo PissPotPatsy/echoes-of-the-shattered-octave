@@ -40,6 +40,27 @@ const MODS = (() => {
   const ITEM_KINDS = ['trinket', 'tonic', 'draught', 'key'];
   const TRIGGERS = ['enter', 'talk', 'pickup'];
   const EFFECTS = ['journal', 'say', 'give', 'gold', 'setFlag', 'spawn'];
+  // ---- FORMAT 2 (Phase 227): things to look at and use, counted conditions, acts, questions, voices, the air. Every new thing is a
+  // word from a list below, a number held to a range, a local id, or text through T(): never code, markup, a path or an address.
+  // A version 1 file is still read by the lists and limits above, letter for letter.
+  const LIM2 = Object.assign({}, LIM, { npcs: 16, flags: 48, rules: 32, entities: 96, depth: 12, label: 60, option: 120, options: 8, lines: 6, cardLines: 4, all: 8, of: 16, round: 6, voices: 8, lees: 12, rects: 8, order: 16, flagName: 64, chain: 8 });
+  const WALL_TEX2 = WALL_TEX.concat(['t_brick', 't_p97_black', 'p227_niches', 't_p227_basalt', 't_p227_sandrock']);
+  const FLOOR_TEX2 = FLOOR_TEX.concat(['t_p227_sand']);
+  const seq227 = (name, n) => Array.from({ length: n }, (_, i) => name + (i + 1)), TOOLS227 = seq227('p227_tool', 6);
+  const PROPS2 = PROPS.concat(['p9p_bread', 'p9p_kettle', 'p9p_pew', 'p9p_table', 'p97_bedroll', 'p_barrel', 'p_crate', 'p_cart_broken', 'p_bones_small', 'p52_slag', 'p31_coldhearth', 'p73_sheet', 'p58_box',
+    'p227_laid', 'p227_laid_quiet', 'p227_fleece', 'p227_lintel', 'p227_basket', 'p227_peg', 'p227_brick', 'p227_hooks', 'p227_reeds', 'p227_staves'], TOOLS227,
+  seq227('p227_hook', 7), seq227('p227_hung', 6), seq227('p227_niche', 6), ['p227_gloves', 'p227_rail', 'p227_tally', 'p227_form', 'p227_wax', 'p227_breadbasket', 'p227_mittens', 'p227_count', 'p227_bench',
+    'p227_oven', 'p227_stove', 'p227_vent', 'p227_place', 'p227_cups', 'p227_silica', 'p227_board', 'p227_board2', 'p227_bales', 'p227_salt', 'p227_waybill', 'p227_chalk', 'p227_camelbell', 'p227_coat', 'p227_scratches', 'p227_ring', 'p9p_boots']);
+  const NPC_SPRITES2 = NPC_SPRITES.concat(['sexton', 'p60_man_a', 'p60_man_b', 'p60_man_c', 'p60_wom_a', 'p60_wom_b', 'p150_farmer', 'p150_farmwife', 'p150_picker', 'p150_drover']);
+  const PORTRAITS2 = PORTRAITS.concat(['own_orrin']);
+  const ITEM_SPRITES2 = ITEM_SPRITES.concat(TOOLS227, ['p227_gloves', 'p227_silica', 'p227_waybill', 'p227_fleece']);
+  const TRIGGERS2 = TRIGGERS.concat(['use', 'slain', 'state']);
+  const EFFECTS2 = EFFECTS.concat(['act', 'ask', 'take', 'card']);
+  const VOICES = ['hum', 'drip', 'steps', 'knock', 'beat', 'hiss', 'silence'];
+  const POSES = ['stand', 'sit'], DOES = ['none', 'rub', 'tear'], CARRIES = ['none', 'bread'], CHORDS = ['fifth', 'fourth', 'tritone'];
+  const ROOM_KINDS = ['work', 'home', 'hall', 'inn', 'shop', 'library', 'chapel', 'barn'], SEATS = ['none', 'bench', 'chair', 'stool'], OPENS = ['always', 'reach'];
+  const V1 = { v: 1, LIM, WALL_TEX, FLOOR_TEX, PROPS, NPC_SPRITES, PORTRAITS, ITEM_SPRITES, TRIGGERS, EFFECTS };
+  const V2 = { v: 2, LIM: LIM2, WALL_TEX: WALL_TEX2, FLOOR_TEX: FLOOR_TEX2, PROPS: PROPS2, NPC_SPRITES: NPC_SPRITES2, PORTRAITS: PORTRAITS2, ITEM_SPRITES: ITEM_SPRITES2, TRIGGERS: TRIGGERS2, EFFECTS: EFFECTS2, VOICES, POSES, DOES, CARRIES, CHORDS, ROOM_KINDS, SEATS, OPENS };
   const STATIC_ITEMS = ['tonic', 'honey', 'pellets', 'sovereigns'];
   const ID_RE = /^[a-z][a-z0-9_]{0,23}$/;
   const MODID_RE = /^[a-z][a-z0-9_]{2,23}$/;
@@ -73,7 +94,8 @@ const MODS = (() => {
   function enemyBaseOk(id) { return ENEMY_BASES.includes(id) && (typeof ENEMIES === 'undefined' || has(ENEMIES, id)); }
 
   // ------------------------------------------------------------------ validator
-  function Report() { this.errors = []; this.warnings = []; }
+  // F: the lists and limits of the file's own version. refs: every id in the pack. asks / sets: the flags its conditions read and its rules write.
+  function Report(F) { this.errors = []; this.warnings = []; this.F = F || V1; this.refs = { maps: new Set(), enemies: new Set(), items: new Set(), npcs: new Set(), things: new Set(), foes: new Set() }; this.asks = new Map(); this.sets = new Set(); }
   Report.prototype.err = function (path, msg) { if (this.errors.length < LIM.errors) this.errors.push(path + ': ' + msg); else if (this.errors.length === LIM.errors) this.errors.push('...and more errors'); };
   Report.prototype.warn = function (path, msg) { if (this.warnings.length < LIM.errors) this.warnings.push(path + ': ' + msg); };
 
@@ -84,7 +106,7 @@ const MODS = (() => {
     while (stack.length) {
       const [v, d, p] = stack.pop();
       if (++nodes > LIM.nodes) { rp.err(p, 'too many values in the file'); return false; }
-      if (d > LIM.depth) { rp.err(p, 'nested too deeply'); return false; }
+      if (d > rp.F.LIM.depth) { rp.err(p, 'nested too deeply'); return false; }
       const t = typeof v;
       if (v === null || t === 'boolean') continue;
       if (t === 'number') { if (!isFinite(v)) { rp.err(p, 'numbers must be finite'); return false; } continue; }
@@ -144,6 +166,45 @@ const MODS = (() => {
     return v;
   }
 
+  // A name that is on the list but has no picture in this copy of the game. In a version 1 file that is an error, as it always was;
+  // a version 2 pack may be younger than the game that opens it, so it says so and the map does without (buildMap, furnish).
+  function pic(rp, kind, name, path) {
+    if (!name || liveHas(kind, name)) return;
+    if (rp.F === V1) rp.err(path, kind === 'tex' ? 'unknown texture' : 'unknown sprite');
+    else if (typeof G !== 'undefined' && G.player) rp.warn(path, 'this game has no picture "' + name + '"; it is left out');
+  }
+  // ---- conditions: { flag, is }, and in version 2 also { all: [those], atLeast: { n, of: [flags] } }
+  function vOne(rp, c, path) {
+    if (!OBJ(rp, c, path, ['flag', 'is'])) return { flag: undefined, is: true };
+    const f = ID(rp, c.flag, path + '.flag'); if (f && !rp.asks.has(f)) rp.asks.set(f, path);
+    const is = c.is === undefined ? true : c.is; if (typeof is !== 'boolean') rp.err(path + '.is', 'must be true or false');
+    return { flag: f, is };
+  }
+  function vCond(rp, c, path) {
+    if (rp.F === V1 || !isObj(c) || (c.all === undefined && c.atLeast === undefined)) return vOne(rp, c, path);
+    OBJ(rp, c, path, ['all', 'atLeast']); const o = {};
+    if (c.all !== undefined) { o.all = ARR(rp, c.all, path + '.all', LIM2.all).map((x, i) => vOne(rp, x, path + '.all[' + i + ']')); if (!o.all.length) rp.err(path + '.all', 'needs at least one condition'); }
+    if (c.atLeast !== undefined && OBJ(rp, c.atLeast, path + '.atLeast', ['n', 'of'])) {
+      const of = [], p = path + '.atLeast';
+      ARR(rp, c.atLeast.of, p + '.of', LIM2.of).forEach((f, i) => { const q = p + '.of[' + i + ']', id = ID(rp, f, q); if (!id) return; if (of.includes(id)) rp.err(q, 'the same flag twice'); if (!rp.asks.has(id)) rp.asks.set(id, q); of.push(id); });
+      o.atLeast = { n: N(rp, c.atLeast.n, p + '.n', 1, Math.max(1, of.length), { int: true }), of };
+    }
+    return o;
+  }
+  const flagOut = (rp, v, path) => { const f = ID(rp, v, path); if (f) rp.sets.add(f); return f; };
+  const B = (rp, v, path, def) => { if (v === undefined) return def; if (typeof v !== 'boolean') { rp.err(path, 'must be true or false'); return def; } return v; };
+  const put = (o, k, v) => { if (v !== undefined) o[k] = v; };
+  // ---- a voice, on a thing, a foe or a place: which of the game's own sounds, how high, how loud, how far
+  function vVoice(rp, v, path, more) {
+    if (!OBJ(rp, v, path, ['kind', 'hz', 'level', 'reach', 'every', 'if'].concat(more || []))) return undefined;
+    const o = { kind: E(rp, v.kind, path + '.kind', VOICES) };
+    if (v.hz !== undefined) { const l = Array.isArray(v.hz) ? v.hz : [v.hz]; if (l.length < 1 || l.length > 2) rp.err(path + '.hz', 'one or two notes'); o.hz = l.slice(0, 2).map((n, i) => N(rp, n, path + '.hz[' + i + ']', 40, 900)); } else if (o.kind === 'hum') rp.err(path + '.hz', 'a hum needs its note');
+    o.level = N(rp, v.level, path + '.level', 0.1, 1, { clamp: true, def: 0.5 });
+    if (v.reach === 'map') { if (o.kind !== 'beat') rp.err(path + '.reach', 'only a beat is heard over the whole map'); o.reach = 'map'; } else o.reach = N(rp, v.reach, path + '.reach', 2, 16, { clamp: true, def: 8 });
+    put(o, 'every', N(rp, v.every, path + '.every', 2, 30, { clamp: true, opt: true }));
+    if (v.if !== undefined) o.if = vCond(rp, v.if, path + '.if');
+    return o;
+  }
   // ---- enemies
   function vEnemy(rp, e, path) {
     if (!OBJ(rp, e, path, ['id', 'base', 'name', 'hp', 'dmg', 'speed', 'reach', 'scale', 'xp', 'desc'])) return null;
@@ -167,50 +228,59 @@ const MODS = (() => {
   }
   // ---- items
   function vItem(rp, it, path) {
-    if (!OBJ(rp, it, path, ['id', 'name', 'desc', 'kind', 'sprite', 'n', 'value'])) return null;
+    if (!OBJ(rp, it, path, ['id', 'name', 'desc', 'kind', 'sprite', 'n', 'value'].concat(rp.F === V2 ? ['burden'] : []))) return null;
     const o = {};
     o.id = ID(rp, it.id, path + '.id');
     o.name = T(rp, it.name, path + '.name', LIM.name);
     o.desc = T(rp, it.desc, path + '.desc', LIM.desc);
     o.kind = E(rp, it.kind, path + '.kind', ITEM_KINDS);
     const sp = it.sprite === undefined ? 'loot' : it.sprite;
-    o.sprite = E(rp, sp, path + '.sprite', ITEM_SPRITES); if (o.sprite && !liveHas('spr', o.sprite)) rp.err(path + '.sprite', 'unknown sprite');
+    o.sprite = E(rp, sp, path + '.sprite', rp.F.ITEM_SPRITES); pic(rp, 'spr', o.sprite, path + '.sprite');
     if (o.kind === 'tonic' || o.kind === 'draught') o.n = N(rp, it.n, path + '.n', 1, 30, { int: true, clamp: true, def: 10 });
     else if (it.n !== undefined) rp.err(path + '.n', 'only tonics and draughts have n');
     if (o.kind === 'trinket') o.value = N(rp, it.value, path + '.value', 1, 50, { int: true, clamp: true, def: 5 });
     else if (it.value !== undefined) rp.err(path + '.value', 'only trinkets have a value');
+    const b = it.burden, bp = path + '.burden';   // (version 2) it is heard while you carry it
+    if (b !== undefined && rp.F === V2 && OBJ(rp, b, bp, ['hum', 'run', 'struck', 'knock', 'noise', 'says', 'flag', 'still'])) {
+      const x = o.burden = {};
+      put(x, 'hum', N(rp, b.hum, bp + '.hum', 0, 2, { opt: true })); put(x, 'run', B(rp, b.run, bp + '.run')); put(x, 'struck', B(rp, b.struck, bp + '.struck'));
+      put(x, 'knock', N(rp, b.knock, bp + '.knock', 0, 8, { opt: true })); put(x, 'noise', N(rp, b.noise, bp + '.noise', 0, 5, { opt: true }));
+      put(x, 'says', T(rp, b.says, bp + '.says', LIM2.text, { opt: true })); if (b.flag !== undefined) x.flag = flagOut(rp, b.flag, bp + '.flag');
+      if (b.still !== undefined && OBJ(rp, b.still, bp + '.still', ['says', 'flag'])) x.still = { says: T(rp, b.still.says, bp + '.still.says', LIM2.text), flag: flagOut(rp, b.still.flag, bp + '.still.flag') };
+    }
     return o;
   }
   // ---- NPCs
   function vNpc(rp, n, path) {
-    if (!OBJ(rp, n, path, ['id', 'name', 'sprite', 'portrait', 'greet'])) return null;
+    if (!OBJ(rp, n, path, ['id', 'name', 'sprite', 'portrait', 'greet'].concat(rp.F === V2 ? ['own'] : []))) return null;
     const o = {};
     o.id = ID(rp, n.id, path + '.id');
     o.name = T(rp, n.name, path + '.name', LIM.name);
-    o.sprite = E(rp, n.sprite, path + '.sprite', NPC_SPRITES); if (o.sprite && !liveHas('spr', o.sprite)) rp.err(path + '.sprite', 'unknown sprite');
-    o.portrait = E(rp, n.portrait, path + '.portrait', PORTRAITS);
+    o.sprite = E(rp, n.sprite, path + '.sprite', rp.F.NPC_SPRITES); if (rp.F === V1) pic(rp, 'spr', o.sprite, path + '.sprite');   // (some of version 2's people are painted when a game begins: furnish() looks again)
+    o.portrait = E(rp, n.portrait, path + '.portrait', rp.F.PORTRAITS);
     o.greet = T(rp, n.greet, path + '.greet', LIM.text);
+    if (rp.F === V2) put(o, 'own', B(rp, n.own, path + '.own'));
     return o;
   }
 
   // ---- maps
   const WALKABLE = '.SDX';
   function vMap(rp, m, path) {
-    if (!OBJ(rp, m, path, ['id', 'name', 'w', 'h', 'floor', 'ceil', 'walls', 'rows', 'ambient', 'fog', 'music', 'startDir', 'entities'])) return null;
-    const o = {};
+    if (!OBJ(rp, m, path, ['id', 'name', 'w', 'h', 'floor', 'ceil', 'walls', 'rows', 'ambient', 'fog', 'music', 'startDir', 'entities'].concat(rp.F === V2 ? ['danger', 'open', 'wallWords', 'floor2', 'room', 'voices', 'air', 'swell'] : []))) return null;
+    const o = {}, F = rp.F, two = F === V2;
     o.id = ID(rp, m.id, path + '.id');
     o.name = T(rp, m.name, path + '.name', LIM.name);
     o.w = N(rp, m.w, path + '.w', LIM.mapMin, LIM.mapMax, { int: true });
     o.h = N(rp, m.h, path + '.h', LIM.mapMin, LIM.mapMax, { int: true });
-    o.floor = E(rp, m.floor, path + '.floor', FLOOR_TEX, 't_flag');
+    o.floor = E(rp, m.floor, path + '.floor', F.FLOOR_TEX, 't_flag');
     o.ceil = m.ceil === null ? null : E(rp, m.ceil, path + '.ceil', CEIL_TEX, 't_stone');
-    for (const k of ['floor', 'ceil']) if (o[k] && !liveHas('tex', o[k])) rp.err(path + '.' + k, 'unknown texture');
+    for (const k of ['floor', 'ceil']) pic(rp, 'tex', o[k], path + '.' + k);
     // wall palette
     const walls = ARR(rp, m.walls, path + '.walls', LIM.walls);
     const wtex = [];
     walls.forEach((t, i) => {
-      const v = E(rp, t, path + '.walls[' + i + ']', WALL_TEX);
-      if (v) { if (wtex.includes(v)) rp.err(path + '.walls[' + i + ']', 'duplicate texture'); if (!liveHas('tex', v)) rp.err(path + '.walls[' + i + ']', 'unknown texture'); }
+      const v = E(rp, t, path + '.walls[' + i + ']', F.WALL_TEX);
+      if (v) { if (wtex.includes(v)) rp.err(path + '.walls[' + i + ']', 'duplicate texture'); pic(rp, 'tex', v, path + '.walls[' + i + ']'); }
       wtex.push(v);
     });
     o.ambient = N(rp, m.ambient, path + '.ambient', 0, 0.5, { clamp: true, def: 0.18 });
@@ -246,14 +316,26 @@ const MODS = (() => {
       }
     }
     // entities
-    const ents = ARR(rp, m.entities, path + '.entities', LIM.entities, true);
+    const ents = ARR(rp, m.entities, path + '.entities', F.LIM.entities, true);
     const outEnts = []; let nEn = 0;
+    const cellOk = (x, y) => { if (!grid || bad || grid.length !== o.h) return true; const ch = (grid[Math.floor(y)] || [])[Math.floor(x)]; return ch === '.' || ch === 'S'; };
+    // where a person or a foe walks: up to six points of open floor, and how long it stands at each
+    const round = (v, p) => {
+      if (v === undefined) return undefined;
+      const l = ARR(rp, v, p, LIM2.round).map((q, i) => {
+        const pp = p + '[' + i + ']'; if (!Array.isArray(q) || q.length < 2 || q.length > 3) { rp.err(pp, 'must be [x, y] or [x, y, wait]'); return null; }
+        const x = N(rp, q[0], pp + '[0]', 0.5, (o.w || LIM.mapMax) - 0.5), y = N(rp, q[1], pp + '[1]', 0.5, (o.h || LIM.mapMax) - 0.5), w = N(rp, q[2], pp + '[2]', 0, 60, { clamp: true, def: 0 });
+        if (x !== undefined && y !== undefined && !cellOk(x, y)) rp.err(pp, 'sits inside a wall, door or exit cell'); return [x, y, w];
+      });
+      if (l.length < 2) rp.err(p, 'a round needs at least two points'); return l;
+    };
     ents.forEach((e, i) => {
       const p = path + '.entities[' + i + ']';
       if (!isObj(e)) { rp.err(p, 'must be an object'); return; }
       const kind = E(rp, e.kind, p + '.kind', ['enemy', 'item', 'prop', 'npc']);
       const allowed = { enemy: ['kind', 'type', 'modEnemy', 'x', 'y'], item: ['kind', 'item', 'modItem', 'x', 'y'], prop: ['kind', 'sprite', 'x', 'y'], npc: ['kind', 'npc', 'x', 'y'] }[kind];
       if (!allowed) return;
+      if (two) allowed.push(...{ enemy: ['id', 'if', 'round', 'gift', 'voice'], item: ['if'], prop: ['id', 'label', 'look', 'solid', 'scale', 'glow', 'if', 'voice'], npc: ['if', 'face', 'pose', 'does', 'round', 'carries'] }[kind]);
       OBJ(rp, e, p, allowed);
       const out = { kind };
       const both = (a, b, label) => { if ((e[a] === undefined) === (e[b] === undefined)) { rp.err(p, 'give exactly one of "' + a + '" (game ' + label + ') or "' + b + '" (this mod\'s)'); return false; } return true; };
@@ -267,13 +349,24 @@ const MODS = (() => {
           if (e.item !== undefined) { const cat = catalogItems(); out.item = typeof e.item === 'string' && cat.includes(e.item) ? e.item : (rp.err(p + '.item', 'not an item mods may place (' + cat.slice(0, 8).join(', ') + '...)'), undefined); } else out.modItem = ID(rp, e.modItem, p + '.modItem');
         }
       } else if (kind === 'prop') {
-        out.sprite = E(rp, e.sprite, p + '.sprite', PROPS); if (out.sprite && !liveHas('spr', out.sprite)) rp.err(p + '.sprite', 'unknown sprite');
+        out.sprite = E(rp, e.sprite, p + '.sprite', F.PROPS); pic(rp, 'spr', out.sprite, p + '.sprite');
       } else if (kind === 'npc') out.npc = ID(rp, e.npc, p + '.npc');
       out.x = N(rp, e.x, p + '.x', 0.5, (o.w || LIM.mapMax) - 0.5);
       out.y = N(rp, e.y, p + '.y', 0.5, (o.h || LIM.mapMax) - 0.5);
       if (grid && !bad && out.x !== undefined && out.y !== undefined && grid.length === o.h) {
         const ch = (grid[Math.floor(out.y)] || [])[Math.floor(out.x)];
         if (ch !== '.' && ch !== 'S') rp.err(p, 'sits inside a wall, door, start or exit cell');
+      }
+      if (two) {
+        if (e.id !== undefined) { out.id = ID(rp, e.id, p + '.id'); if (out.id) rp.refs[kind === 'enemy' ? 'foes' : 'things'].add(out.id); }
+        put(out, 'label', T(rp, e.label, p + '.label', LIM2.label, { opt: true })); put(out, 'look', T(rp, e.look, p + '.look', LIM2.text, { opt: true }));
+        put(out, 'solid', B(rp, e.solid, p + '.solid')); put(out, 'scale', N(rp, e.scale, p + '.scale', 0.3, 1.5, { clamp: true, opt: true })); put(out, 'glow', N(rp, e.glow, p + '.glow', 0, 1, { clamp: true, opt: true }));
+        put(out, 'face', N(rp, e.face, p + '.face', 0, 359, { opt: true }));
+        for (const [k, list] of [['pose', POSES], ['does', DOES], ['carries', CARRIES]]) if (e[k] !== undefined) out[k] = E(rp, e[k], p + '.' + k, list);
+        if (e.gift !== undefined) { out.gift = ID(rp, e.gift, p + '.gift'); }
+        put(out, 'round', round(e.round, p + '.round'));
+        if (e.voice !== undefined) out.voice = vVoice(rp, e.voice, p + '.voice');
+        if (e.if !== undefined) out.if = vCond(rp, e.if, p + '.if');
       }
       outEnts.push(out);
     });
@@ -282,14 +375,52 @@ const MODS = (() => {
     if (grid && !bad) {
       const used = new Set();
       for (const line of grid) for (const ch of line) if (ch >= '1' && ch <= '8') used.add(wtex[+ch - 1]);
-      const canon = WALL_TEX.filter(t => used.has(t));
+      const canon = F.WALL_TEX.filter(t => used.has(t));
       o.walls = canon;
       o.rows = grid.map(line => line.map(ch => (ch >= '1' && ch <= '8') ? String(canon.indexOf(wtex[+ch - 1]) + 1) : ch).join(''));
     }
     const kindOrder = { enemy: 0, item: 1, prop: 2, npc: 3 };
-    outEnts.sort((a, b) => (a.y - b.y) || (a.x - b.x) || (kindOrder[a.kind] - kindOrder[b.kind]) || String(a.type || a.item || a.sprite || a.npc || a.modEnemy || a.modItem).localeCompare(String(b.type || b.item || b.sprite || b.npc || b.modEnemy || b.modItem)));
+    // version 2: two things in one place (one there before, one after) must come out in one order, whatever order they went in, or the hash moves
+    if (two) { const name = a => String(a.type || a.item || a.sprite || a.npc || a.modEnemy || a.modItem), txt = new Map(outEnts.map(a => [a, name(a) + ' ' + (a.id || '') + ' ' + JSON.stringify(a)])), lt = (a, b) => (a < b ? -1 : a > b ? 1 : 0); outEnts.sort((a, b) => (a.y - b.y) || (a.x - b.x) || (kindOrder[a.kind] - kindOrder[b.kind]) || lt(txt.get(a), txt.get(b))); }
+    else outEnts.sort((a, b) => (a.y - b.y) || (a.x - b.x) || (kindOrder[a.kind] - kindOrder[b.kind]) || String(a.type || a.item || a.sprite || a.npc || a.modEnemy || a.modItem).localeCompare(String(b.type || b.item || b.sprite || b.npc || b.modEnemy || b.modItem)));
     o.entities = outEnts;
+    if (two) vRoom(rp, m, o, path);
     return o;
+  }
+  // ---- version 2's own fields of a map: the air, the voices of places, the words of its walls, the room, the door
+  function vRoom(rp, m, o, path) {
+    const W = o.w || LIM.mapMax, HH = o.h || LIM.mapMax;
+    const rect = (q, p) => {
+      if (!Array.isArray(q) || q.length !== 4) { rp.err(p, 'must be [x0, y0, x1, y1], whole cells'); return [0, 0, 0, 0]; }
+      const a = q.map((v, i) => N(rp, v, p + '[' + i + ']', 0, (i % 2 ? HH : W) - 1, { int: true })); if (a[0] > a[2] || a[1] > a[3]) rp.err(p, 'the first corner must be the smaller'); return a;
+    };
+    const point = (q, p) => { if (!Array.isArray(q) || q.length !== 2) { rp.err(p, 'must be [x, y]'); return [0, 0]; } return [N(rp, q[0], p + '[0]', 0, W), N(rp, q[1], p + '[1]', 0, HH)]; };
+    put(o, 'danger', N(rp, m.danger, path + '.danger', 0, 0.6, { clamp: true, opt: true }));
+    if (m.open !== undefined) o.open = E(rp, m.open, path + '.open', OPENS);
+    if (m.wallWords !== undefined) {
+      const seen = new Set();
+      o.wallWords = ARR(rp, m.wallWords, path + '.wallWords', LIM.walls).map((w, i) => {
+        const p = path + '.wallWords[' + i + ']'; if (!OBJ(rp, w, p, ['wall', 'text'])) return null;
+        const wall = E(rp, w.wall, p + '.wall', WALL_TEX2); if (wall && !(o.walls || []).includes(wall)) rp.err(p + '.wall', 'no wall of this map is made of it'); if (seen.has(wall)) rp.err(p + '.wall', 'the same wall twice'); seen.add(wall);
+        return { wall, text: T(rp, w.text, p + '.text', LIM2.text) };
+      });
+    }
+    if (m.floor2 !== undefined && OBJ(rp, m.floor2, path + '.floor2', ['tex', 'rects'])) {
+      o.floor2 = { tex: E(rp, m.floor2.tex, path + '.floor2.tex', FLOOR_TEX2), rects: ARR(rp, m.floor2.rects, path + '.floor2.rects', LIM2.rects).map((q, i) => rect(q, path + '.floor2.rects[' + i + ']')) }; pic(rp, 'tex', o.floor2.tex, path + '.floor2.tex');
+    }
+    if (m.room !== undefined && OBJ(rp, m.room, path + '.room', ['kind', 'ceil', 'seats'])) o.room = { kind: E(rp, m.room.kind, path + '.room.kind', ROOM_KINDS), ceil: N(rp, m.room.ceil, path + '.room.ceil', 1.1, 2.4, { clamp: true, def: 1.3 }), seats: E(rp, m.room.seats, path + '.room.seats', SEATS, 'none') };
+    if (m.voices !== undefined) o.voices = ARR(rp, m.voices, path + '.voices', LIM2.voices).map((v, i) => {
+      const p = path + '.voices[' + i + ']', q = vVoice(rp, v, p, ['x', 'y']); if (!q) return null;
+      q.x = N(rp, v.x, p + '.x', 0, W, { def: q.reach === 'map' ? 0 : undefined }); q.y = N(rp, v.y, p + '.y', 0, HH, { def: q.reach === 'map' ? 0 : undefined }); return q;
+    });
+    if (m.air !== undefined && OBJ(rp, m.air, path + '.air', ['from', 'to', 'low', 'high'])) o.air = { from: point(m.air.from, path + '.air.from'), to: point(m.air.to, path + '.air.to'), low: N(rp, m.air.low, path + '.air.low', 0, 5, { def: 0 }), high: N(rp, m.air.high, path + '.air.high', 0, 5) };
+    if (m.swell !== undefined && OBJ(rp, m.swell, path + '.swell', ['every', 'warn', 'lasts', 'order', 'lees', 'then'])) {
+      const s = m.swell, p = path + '.swell', x = o.swell = { every: N(rp, s.every, p + '.every', 12, 60), warn: N(rp, s.warn, p + '.warn', 1, 6, { def: 3 }), lasts: N(rp, s.lasts, p + '.lasts', 2, 12, { def: 8 }) };
+      x.order = ARR(rp, s.order, p + '.order', LIM2.order).map((c, i) => E(rp, c, p + '.order[' + i + ']', CHORDS)); if (!x.order.length) rp.err(p + '.order', 'needs at least one chord');
+      x.lees = ARR(rp, s.lees, p + '.lees', LIM2.lees, true).map((q, i) => rect(q, p + '.lees[' + i + ']'));
+      const fits = (n, q) => { if (n !== undefined && x.warn !== undefined && x.lasts !== undefined && n < x.warn + x.lasts + 1) rp.err(q, 'is shorter than the warning and the chord'); }; fits(x.every, p + '.every');
+      if (s.then !== undefined && OBJ(rp, s.then, p + '.then', ['if', 'every'])) { if (s.then.if === undefined) rp.err(p + '.then.if', 'required'); x.then = { if: vCond(rp, s.then.if || {}, p + '.then.if'), every: N(rp, s.then.every, p + '.then.every', 12, 60) }; fits(x.then.every, p + '.then.every'); }
+    }
   }
   function reachable(grid, w, h, sx, sy, xx, xy) {
     const seen = new Uint8Array(w * h), q = [sy * w + sx]; seen[q[0]] = 1;
@@ -305,10 +436,11 @@ const MODS = (() => {
   }
 
   // ---- quests
-  function vQuest(rp, q, path, refs, flags) {
+  function vQuest(rp, q, path) {
+    const refs = rp.refs, F = rp.F, two = F === V2;
     if (!OBJ(rp, q, path, ['id', 'title', 'rules'])) return null;
     const o = { id: ID(rp, q.id, path + '.id'), title: T(rp, q.title, path + '.title', LIM.name), rules: [] };
-    const rules = ARR(rp, q.rules, path + '.rules', LIM.rules); const seen = new Set();
+    const rules = ARR(rp, q.rules, path + '.rules', F.LIM.rules); const seen = new Set();
     rules.forEach((r, i) => {
       const p = path + '.rules[' + i + ']';
       if (!OBJ(rp, r, p, ['id', 'when', 'if', 'once', 'then'])) return;
@@ -316,8 +448,8 @@ const MODS = (() => {
       if (out.id) { if (seen.has(out.id)) rp.err(p + '.id', 'duplicate rule id'); seen.add(out.id); }
       // trigger
       const w = r.when;
-      if (OBJ(rp, w, p + '.when', ['type', 'map', 'x', 'y', 'r', 'npc', 'item', 'modItem'])) {
-        const type = E(rp, w.type, p + '.when.type', TRIGGERS);
+      if (OBJ(rp, w, p + '.when', ['type', 'map', 'x', 'y', 'r', 'npc', 'item', 'modItem'].concat(two ? ['thing', 'foe'] : []))) {
+        const type = E(rp, w.type, p + '.when.type', F.TRIGGERS);
         const ww = { type };
         if (type === 'enter') {
           ww.map = ID(rp, w.map, p + '.when.map'); if (ww.map && !refs.maps.has(ww.map)) rp.err(p + '.when.map', 'no such map in this mod');
@@ -332,16 +464,17 @@ const MODS = (() => {
           else if (w.item !== undefined) { const cat = catalogItems(); if (typeof w.item === 'string' && cat.includes(w.item)) ww.item = w.item; else rp.err(p + '.when.item', 'not a catalog item mods may reference'); }
           else { ww.modItem = ID(rp, w.modItem, p + '.when.modItem'); if (ww.modItem && !refs.items.has(ww.modItem)) rp.err(p + '.when.modItem', 'no such item in this mod'); }
           for (const k of ['map', 'x', 'y', 'r', 'npc']) if (w[k] !== undefined) rp.err(p + '.when.' + k, 'not used by a pickup trigger');
+        } else if (two && type) {
+          if (type === 'use') { ww.thing = ID(rp, w.thing, p + '.when.thing'); if (ww.thing && !refs.things.has(ww.thing)) rp.err(p + '.when.thing', 'no thing in this mod has that id'); }
+          if (type === 'slain') { ww.foe = ID(rp, w.foe, p + '.when.foe'); if (ww.foe && !refs.foes.has(ww.foe)) rp.err(p + '.when.foe', 'no foe in this mod has that id'); }
+          for (const k of ['map', 'x', 'y', 'r', 'npc', 'item', 'modItem']) if (w[k] !== undefined) rp.err(p + '.when.' + k, 'not used by a ' + type + ' trigger');
         }
+        if (two) for (const [k, t] of [['thing', 'use'], ['foe', 'slain']]) if (w[k] !== undefined && type !== t) rp.err(p + '.when.' + k, 'only a ' + t + ' trigger has it');
         out.when = ww;
       }
       if (r.if !== undefined) {
-        if (OBJ(rp, r.if, p + '.if', ['flag', 'is'])) {
-          const f = ID(rp, r.if.flag, p + '.if.flag'); if (f) flags.add(f);
-          const is = r.if.is === undefined ? true : r.if.is; if (typeof is !== 'boolean') rp.err(p + '.if.is', 'must be true or false');
-          out.if = { flag: f, is };
-        }
-      }
+        if (isObj(r.if)) out.if = vCond(rp, r.if, p + '.if'); else rp.err(p + '.if', 'must be an object');
+      } else if (out.when && out.when.type === 'state') rp.err(p + '.if', 'a state rule needs the state it waits for');
       out.once = r.once === undefined ? true : r.once; if (typeof out.once !== 'boolean') rp.err(p + '.once', 'must be true or false');
       out.then = [];
       const eff = ARR(rp, r.then, p + '.then', LIM.effects);
@@ -350,8 +483,8 @@ const MODS = (() => {
       eff.forEach((f, j) => {
         const ep = p + '.then[' + j + ']';
         if (!isObj(f)) { rp.err(ep, 'must be an object'); return; }
-        const d = E(rp, f.do, ep + '.do', EFFECTS); if (!d) return;
-        const allowed = { journal: ['do', 'text'], say: ['do', 'text'], give: ['do', 'item', 'modItem', 'n'], gold: ['do', 'amount'], setFlag: ['do', 'flag'], spawn: ['do', 'map', 'type', 'modEnemy', 'x', 'y'] }[d];
+        const d = E(rp, f.do, ep + '.do', F.EFFECTS); if (!d) return;
+        const allowed = { journal: ['do', 'text'], say: ['do', 'text'], give: ['do', 'item', 'modItem', 'n'], gold: ['do', 'amount'], setFlag: ['do', 'flag'], spawn: ['do', 'map', 'type', 'modEnemy', 'x', 'y'], act: ['do', 'seconds', 'lines', 'flag', 'broken'], ask: ['do', 'text', 'options'], take: ['do', 'modItem'], card: ['do', 'title', 'lines'] }[d];
         OBJ(rp, f, ep, allowed);
         const x = { do: d };
         if (d === 'journal' || d === 'say') x.text = T(rp, f.text, ep + '.text', LIM.text);
@@ -362,7 +495,7 @@ const MODS = (() => {
           else { x.modItem = ID(rp, f.modItem, ep + '.modItem'); if (x.modItem && !refs.items.has(x.modItem)) rp.err(ep + '.modItem', 'no such item in this mod'); }
           x.n = N(rp, f.n, ep + '.n', 1, 3, { int: true, clamp: true, def: 1 });
         } else if (d === 'gold') { risky = true; x.amount = N(rp, f.amount, ep + '.amount', 1, 50, { int: true, clamp: true }); }
-        else if (d === 'setFlag') { x.flag = ID(rp, f.flag, ep + '.flag'); if (x.flag) flags.add(x.flag); }
+        else if (d === 'setFlag') { x.flag = ID(rp, f.flag, ep + '.flag'); if (x.flag) rp.sets.add(x.flag); }
         else if (d === 'spawn') {
           risky = true;
           x.map = ID(rp, f.map, ep + '.map'); if (x.map && !refs.maps.has(x.map)) rp.err(ep + '.map', 'no such map in this mod');
@@ -371,29 +504,55 @@ const MODS = (() => {
           else { x.modEnemy = ID(rp, f.modEnemy, ep + '.modEnemy'); if (x.modEnemy && !refs.enemies.has(x.modEnemy)) rp.err(ep + '.modEnemy', 'no such enemy in this mod'); }
           x.x = N(rp, f.x, ep + '.x', 0.5, LIM.mapMax - 0.5, { clamp: true }); x.y = N(rp, f.y, ep + '.y', 0.5, LIM.mapMax - 0.5, { clamp: true });
         }
+        else if (d === 'act') {
+          x.seconds = N(rp, f.seconds, ep + '.seconds', 1, 20, { clamp: true }); x.lines = ARR(rp, f.lines, ep + '.lines', LIM2.lines, true).map((t, k) => T(rp, t, ep + '.lines[' + k + ']', LIM2.text));
+          x.flag = flagOut(rp, f.flag, ep + '.flag'); put(x, 'broken', T(rp, f.broken, ep + '.broken', LIM2.text, { opt: true }));
+        } else if (d === 'ask') {
+          x.text = T(rp, f.text, ep + '.text', LIM2.text); const opts = ARR(rp, f.options, ep + '.options', LIM2.options); if (!opts.length) rp.err(ep + '.options', 'needs at least one');
+          x.options = opts.map((q, k) => {
+            const qp = ep + '.options[' + k + ']', a = {}; if (!OBJ(rp, q, qp, ['text', 'say', 'flag', 'if'])) return a;
+            a.text = T(rp, q.text, qp + '.text', LIM2.option); put(a, 'say', T(rp, q.say, qp + '.say', LIM2.text, { opt: true })); if (q.flag !== undefined) a.flag = flagOut(rp, q.flag, qp + '.flag'); if (q.if !== undefined) a.if = vCond(rp, q.if, qp + '.if'); return a;
+          });
+        } else if (d === 'take') { x.modItem = ID(rp, f.modItem, ep + '.modItem'); if (x.modItem && !refs.items.has(x.modItem)) rp.err(ep + '.modItem', 'no such item in this mod'); }
+        else if (d === 'card') { x.title = T(rp, f.title, ep + '.title', LIM2.label); x.lines = ARR(rp, f.lines, ep + '.lines', LIM2.cardLines).map((t, k) => T(rp, t, ep + '.lines[' + k + ']', LIM2.text)); if (!x.lines.length) rp.err(ep + '.lines', 'needs at least one'); }
         out.then.push(x);
       });
+      for (const k of ['act', 'ask']) if (out.then.filter(x => x.do === k).length > 1) rp.err(p + '.then', 'only one ' + k + ' to a rule');
+      if (out.once === false && out.when && (out.when.type === 'state' || out.when.type === 'slain')) rp.err(p + '.once', 'a ' + out.when.type + ' rule fires once');
       if (out.once === false && risky) rp.err(p + '.once', 'rules that give items, give gold or spawn enemies must be once:true');
       o.rules.push(out);
     });
     return o;
   }
 
+  // The flags a condition waits for to be TRUE: only those can set a state rule going.
+  const waitsFor = c => !c ? [] : c.flag ? (c.is ? [c.flag] : []) : (c.all || []).filter(x => x.is).map(x => x.flag).concat(c.atLeast ? c.atLeast.of : []);
+  // What only the whole file can show: a flag nothing sets, a name too long for co-op, state rules that set each other going.
+  function vWhole(rp, mod) {
+    for (const [f, p] of rp.asks) if (!rp.sets.has(f)) rp.err(p, 'nothing in this mod ever sets the flag "' + f + '"');
+    const long = (k, p) => { if (k.length > LIM2.flagName) rp.err(p, 'its full name, ' + k + ', is too long (max ' + LIM2.flagName + '): shorten the ids'); };
+    for (const f of rp.sets) long('mod:' + mod.id + ':f_' + f, '$.quests');
+    const st = [];
+    (mod.quests || []).forEach((q, i) => q.rules.forEach((r, j) => { long('mod:' + mod.id + ':r_' + q.id + '_' + r.id, '$.quests[' + i + '].rules[' + j + '].id'); if (r.when && r.when.type === 'state') st.push({ p: '$.quests[' + i + '].rules[' + j + ']', on: waitsFor(r.if), sets: r.then.filter(f => f.do === 'setFlag').map(f => f.flag), at: 0 }); }));
+    const go = a => { a.at = 1; for (const b of st) if (a.sets.some(f => b.on.includes(f))) { if (b.at === 1) { rp.err(b.p, 'state rules that set each other going, round and round'); a.at = 2; return; } if (!b.at) go(b); } a.at = 2; };
+    for (const a of st) if (!a.at) go(a);
+  }
+
   // ---- the whole mod
   function validateObject(src) {
-    const rp = new Report();
+    const v2 = isObj(src) && has(src, 'schemaVersion') && src.schemaVersion === 2, rp = new Report(v2 ? V2 : V1), F = rp.F;
     if (!scan(src, rp)) return { ok: false, errors: rp.errors, warnings: rp.warnings, mod: null };
     if (!OBJ(rp, src, '$', ['schemaVersion', 'id', 'version', 'name', 'author', 'description', 'maps', 'enemies', 'items', 'npcs', 'quests'])) return { ok: false, errors: rp.errors, warnings: rp.warnings, mod: null };
     const mod = {};
-    if (src.schemaVersion !== 1) rp.err('$.schemaVersion', 'unsupported schemaVersion (this game reads version 1)');
-    mod.schemaVersion = 1;
+    if (src.schemaVersion !== 1 && !v2) rp.err('$.schemaVersion', 'unsupported schemaVersion (this game reads versions 1 and 2)');
+    mod.schemaVersion = F.v;
     mod.id = ID(rp, src.id, '$.id', MODID_RE);
     mod.version = typeof src.version === 'string' && VER_RE.test(src.version) ? src.version : (rp.err('$.version', 'must look like 1.0.0'), undefined);
     mod.name = T(rp, src.name, '$.name', LIM.name);
     mod.author = T(rp, src.author, '$.author', LIM.author);
     const description = T(rp, src.description, '$.description', LIM.desc, { opt: true }); if (description !== undefined) mod.description = description;
     // first pass: ids of enemies, items, npcs, maps (for cross references)
-    const refs = { maps: new Set(), enemies: new Set(), items: new Set(), npcs: new Set() };
+    const refs = rp.refs;
     const list = (key, max, fn, set, min) => {
       const arr = ARR(rp, src[key], '$.' + key, max, !min); const out = [];
       if (min && !arr.length) rp.err('$.' + key, 'needs at least ' + min);
@@ -403,7 +562,7 @@ const MODS = (() => {
     mod.maps = list('maps', LIM.maps, vMap, refs.maps, 1);
     const enemies = list('enemies', LIM.enemies, vEnemy, refs.enemies);
     const items = list('items', LIM.items, vItem, refs.items);
-    const npcs = list('npcs', LIM.npcs, vNpc, refs.npcs);
+    const npcs = list('npcs', F.LIM.npcs, vNpc, refs.npcs);
     if (enemies.length) mod.enemies = enemies;
     if (items.length) mod.items = items;
     if (npcs.length) mod.npcs = npcs;
@@ -413,11 +572,13 @@ const MODS = (() => {
       if (e.modEnemy && !refs.enemies.has(e.modEnemy)) rp.err(p + '.modEnemy', 'no such enemy in this mod');
       if (e.modItem && !refs.items.has(e.modItem)) rp.err(p + '.modItem', 'no such item in this mod');
       if (e.npc && !refs.npcs.has(e.npc)) rp.err(p + '.npc', 'no such NPC in this mod');
+      if (e.gift && !refs.items.has(e.gift)) rp.err(p + '.gift', 'no such item in this mod');
     }));
-    const flags = new Set(); const qs = ARR(rp, src.quests, '$.quests', LIM.quests, true); const quests = []; const qseen = new Set();
-    qs.forEach((q, i) => { const r = vQuest(rp, q, '$.quests[' + i + ']', refs, flags); if (r) { if (r.id) { if (qseen.has(r.id)) rp.err('$.quests[' + i + '].id', 'duplicate id'); qseen.add(r.id); } quests.push(r); } });
-    if (flags.size > LIM.flags) rp.err('$.quests', 'too many distinct flags (max ' + LIM.flags + ')');
+    const qs = ARR(rp, src.quests, '$.quests', LIM.quests, true); const quests = []; const qseen = new Set();
+    qs.forEach((q, i) => { const r = vQuest(rp, q, '$.quests[' + i + ']'); if (r) { if (r.id) { if (qseen.has(r.id)) rp.err('$.quests[' + i + '].id', 'duplicate id'); qseen.add(r.id); } quests.push(r); } });
+    if (new Set([...rp.asks.keys(), ...rp.sets]).size > F.LIM.flags) rp.err('$.quests', 'too many distinct flags (max ' + F.LIM.flags + ')');
     if (quests.length) mod.quests = quests;
+    if (v2) vWhole(rp, mod);
     const ok = rp.errors.length === 0;
     return { ok, errors: rp.errors, warnings: rp.warnings, mod: ok ? mod : null, hash: ok ? hashOf(mod) : 0 };
   }
@@ -540,12 +701,13 @@ const MODS = (() => {
     md.rows.forEach((r, y) => {
       for (let x = 0; x < md.w; x++) {
         const ch = r[x];
-        if (ch >= '1' && ch <= '8') m.set(x, y, WALL(md.walls[+ch - 1]));
+        if (ch >= '1' && ch <= '8') m.set(x, y, WALL(liveHas('tex', md.walls[+ch - 1]) ? md.walls[+ch - 1] : 't_stone'));
         else if (ch === 'D') m.set(x, y, DOOR());
         else if (ch === 'X') m.set(x, y, DOOR({ portal: { modExit: true }, label: 'The way out of the dungeon' }));
       }
     });
     m.modded = mod.id;
+    if (mod.schemaVersion === 2) { furnish(mod, md, m); m.baseCount = m.entities.length; return m; }
     for (const e of md.entities) {
       if (e.kind === 'enemy') { const t = refType(mod, e); if (typeof ENEMIES !== 'undefined' && ENEMIES[t]) m.enemy(t, e.x, e.y); }
       else if (e.kind === 'item') { const id = e.item || fullId(mod.id, e.modItem); if (ITEMS[id]) m.item(id, e.x, e.y); }
@@ -554,6 +716,31 @@ const MODS = (() => {
     }
     m.baseCount = m.entities.length;
     return m;
+  }
+  // version 2: the same things, and what each carries of its own in `m227`, which is never saved and never taken from a save
+  function furnish(mod, md, m) {
+    const used = new Set(); for (const q of (mod.quests || [])) for (const u of q.rules) if (u.when.type === 'use') used.add(u.when.thing);
+    for (const e of md.entities) {
+      let o = null; const own = {};
+      if (e.kind === 'enemy') { const t = refType(mod, e); if (typeof ENEMIES === 'undefined' || !ENEMIES[t]) continue; o = m.enemy(t, e.x, e.y); }
+      else if (e.kind === 'item') { const id = e.item || fullId(mod.id, e.modItem); if (!ITEMS[id]) continue; o = m.item(id, e.x, e.y); }
+      else if (e.kind === 'npc') { const id = fullId(mod.id, e.npc); if (!NPCS[id]) continue; o = m.npc(id, e.x, e.y); }
+      else {
+        const opts = {}; for (const k of ['label', 'solid', 'scale', 'glow']) put(opts, k, e[k]);
+        if (e.look || (e.id && used.has(e.id))) opts.use = 'mod227';   // the loader's word, never the file's
+        o = m.deco(e.sprite, e.x, e.y, opts); put(own, 'look', e.look);
+        if (!liveHas('spr', e.sprite)) own.none = true;                // kept in its place, unseen, so a save's list still lines up
+      }
+      put(own, 'id', e.id); put(own, 'if', e.if); o.m227 = own;
+    }
+    show227(m, mod);
+  }
+  // what stands here now: everything with an `if` is looked at again on entry and after every flag
+  function show227(m, mod) {
+    for (const e of (m && m.entities) || []) {
+      const o = e.m227; if (!o || e.dead) continue;
+      if (o.none) e.hidden = true; else if (o.if) e.hidden = !holds(mod, o.if);
+    }
   }
   function addModMaps(maps) {
     for (const mod of activeMods()) {
@@ -642,11 +829,24 @@ const MODS = (() => {
   const flagKey = (modId, name) => 'mod:' + modId + ':f_' + name;
   const onceKey = (modId, qid, rid) => 'mod:' + modId + ':r_' + qid + '_' + rid;
   const flagOn = k => !!(G.flags && G.flags[k] === true);
-  function condOk(mod, rule) { return !rule.if || flagOn(flagKey(mod.id, rule.if.flag)) === rule.if.is; }
-  function runEffects(mod, rule, said) {
+  function holds(mod, c) {
+    if (!c) return true; const on = f => flagOn(flagKey(mod.id, f));
+    if (c.flag) return on(c.flag) === (c.is !== false);
+    return (c.all || []).every(x => on(x.flag) === (x.is !== false)) && (!c.atLeast || c.atLeast.of.filter(on).length >= c.atLeast.n);
+  }
+  const condOk = (mod, rule) => holds(mod, rule.if);
+  const two = mod => mod.schemaVersion === 2;
+  const speak = text => msg(text, 'voice', clampN(2500 + text.length * 55, 4000, 16000));   // a long line is given the time to read it
+  const guest = () => { try { return typeof SYNC19 !== 'undefined' && !!SYNC19.isGuest(); } catch (e) { return false; } };   // the rules run on the host's page alone
+  function runEffects(mod, rule, said, at) {
     for (const f of rule.then) {
       try {
-        if (f.do === 'journal') journal('side', f.text);
+        if (f.do === 'act') startAct(mod, f, at);
+        else if (f.do === 'ask') askNow(mod, f, said, at);
+        else if (f.do === 'card') { PANELS.push({ title: f.title, text: f.lines.join('<br><br>'), choices: () => [{ t: 'Go on.' }] }); }
+        else if (f.do === 'take') G.take(fullId(mod.id, f.modItem));
+        else if (f.do === 'say' && !said && two(mod)) speak(f.text);
+        else if (f.do === 'journal') journal('side', f.text);
         else if (f.do === 'say') { if (said) said.push(f.text); else msg(f.text, 'voice', 7000); }
         else if (f.do === 'give') { const id = f.item || fullId(mod.id, f.modItem); if (!ITEMS[id]) continue; let got = ''; for (let i = 0; i < f.n; i++) got = f.modItem ? (G.give(id), 'the ' + ITEMS[id].name) : gainItem(id); msg('You take ' + got + '.', 'good', 3500); Audio_.sfx.pickup(); }
         else if (f.do === 'gold') { G.gold(f.amount); msg('You are given ' + f.amount + ' sovereigns.', 'good', 3500); }
@@ -662,9 +862,10 @@ const MODS = (() => {
     if (G.map.isBlocked(Math.floor(f.x), Math.floor(f.y))) return;
     const e = hydrate({ kind: 'enemy', type: t, x: f.x, y: f.y }); G.ents.push(e);
   }
-  // fire the rules of one trigger kind; ctx.said collects dialogue lines for talk triggers
-  function fire(type, test, said, onlyMod) {
-    if (typeof G === 'undefined' || !G.flags || !G.mapId) return 0;
+  // fire the rules of one trigger kind, in the order of the file (a flag one rule sets is seen by the next); `said` collects the
+  // lines of a talk, `at` is the thing or person it began with
+  function fire(type, test, said, onlyMod, at) {
+    if (typeof G === 'undefined' || !G.flags || !G.mapId || guest()) return 0;
     let n = 0;
     for (const mod of activeMods()) {
       if (onlyMod && mod.id !== onlyMod) continue;
@@ -675,15 +876,125 @@ const MODS = (() => {
         if (rule.once && flagOn(ok)) continue;
         if (!condOk(mod, rule)) continue;
         if (rule.once) G.flags[ok] = true;
-        runEffects(mod, rule, said); n++;
+        runEffects(mod, rule, said, at); n++;
       }
+      if (n && two(mod)) settled227(mod, said, at);
     }
+    if (n) pump();
     return n;
   }
   function talkRules(mod, npcLocal) {
-    const said = [];
-    fire('talk', w => w.npc === npcLocal, said, mod.id);
-    return said.length ? { text: said.join(' ') } : null;
+    const said = []; TALK.ask = null;
+    fire('talk', w => w.npc === npcLocal, said, mod.id, typeof DLG !== 'undefined' ? DLG.ent : null);
+    if (!said.length) return null;
+    if (!two(mod)) return { text: said.join(' ') };
+    for (const t of said.slice(0, -1)) DLG.log.push({ who: 'them', t });   // each line on its own
+    return { text: said[said.length - 1], choices: TALK.ask ? choices(TALK.ask) : null };
+  }
+
+  // ------------------------------------------------------------------ version 2: what follows from a flag, acts, questions, cards
+  // After any act: what stands here is looked at again, then the rules that wait for a state, and those for a foe's death. At most
+  // eight in a row; any left over come with the next look (tick227), so no pack can hold the page.
+  function settled227(mod, said, at) {
+    if (guest() || G.mapId.indexOf('mod:' + mod.id + ':') !== 0) return;
+    show227(G.map, mod);
+    for (let n = 0; n < LIM2.chain; n++) {
+      let hit = null;
+      for (const q of (mod.quests || [])) { for (const u of q.rules) if ((u.when.type === 'state' || (u.when.type === 'slain' && slain(u.when.foe))) && !flagOn(onceKey(mod.id, q.id, u.id)) && condOk(mod, u)) { hit = [q, u]; break; } if (hit) break; }
+      if (!hit) return;
+      G.flags[onceKey(mod.id, hit[0].id, hit[1].id)] = true; runEffects(mod, hit[1], said, at); show227(G.map, mod);
+    }
+  }
+  function slain(id) { let n = 0; for (const e of G.map.entities) if (e.kind === 'enemy' && e.m227 && e.m227.id === id) { if (!e.dead) return false; n++; } return n > 0; }
+  function setFlag(mod, name) { G.flags[flagKey(mod.id, name)] = true; }
+
+  // ---- looking at and using a thing
+  function useThing(e) {
+    const mod = findActive(G.map.modded); if (!mod || !e.m227 || e.hidden || e.dead || ACT) return;
+    const n = e.m227.id ? fire('use', w => w.thing === e.m227.id, null, mod.id, e) : 0;
+    if (!n && e.m227.look) speak(e.m227.look);
+  }
+
+  // ---- a card or a question waits until nothing else is open. title and text have been through T(): the one tag in them is ours.
+  const PANELS = [];
+  function pump() {
+    if (!PANELS.length || G.state !== 'play' || G.dead) return;
+    const p = PANELS.shift(), list = p.choices(); if (list.length) showEvent(p.title, p.text, list);
+  }
+
+  // ---- a question. An option that only speaks leaves the others open; one that sets a flag is an answer and closes it, unless
+  // another option of the same question is waiting for that flag. In talk, "Goodbye" is always there; on a thing, "Step back" is.
+  const TALK = { ask: null, again: false };
+  const open227 = (q) => q.f.options.filter(o => !q.used.has(o) && holds(q.mod, o.if));
+  function askNow(mod, f, said, at) {
+    const q = { mod, f, at, used: new Set() };
+    if (said) { said.push(f.text); TALK.ask = q; return; }
+    PANELS.push(askPanel(q, f.text));
+  }
+  function answer(q, o) {
+    q.used.add(o); const said = o.say ? [o.say] : []; TALK.ask = null;
+    if (o.flag) { setFlag(q.mod, o.flag); settled227(q.mod, said, q.at); }
+    const stays = o.flag ? q.f.options.some(x => x !== o && waitsFor(x.if).includes(o.flag)) : !!o.say;
+    return { said, stays: stays && !TALK.ask && !ACT && open227(q).length > 0 };
+  }
+  function choices(q) {
+    return open227(q).map(o => ({ t: o.text, f: () => {
+      const a = answer(q, o), next = a.stays ? q : TALK.ask; TALK.ask = null;
+      if (next) { DLG.choices = choices(next); TALK.again = true; }
+      for (const t of a.said.slice(0, -1)) DLG.log.push({ who: 'them', t });
+      return a.said[a.said.length - 1] || null;
+    } }));
+  }
+  function askPanel(q, text) {
+    return { title: (q.at && (q.at.label || (NPCS[q.at.id] || {}).name)) || G.map.name, text, choices: () => {
+      const list = open227(q).map(o => ({ t: o.text, f: () => {
+        const a = answer(q, o);
+        const next = a.stays ? q : TALK.ask; TALK.ask = null;
+        if (next) { const p = askPanel(next, a.said.join('<br><br>') || next.f.text), l = p.choices(); if (l.length) { showEvent(p.title, p.text, l); return; } }
+        for (const t of a.said) speak(t); pump();
+      } }));
+      if (list.length && !q.f.options.some(o => !o.say && !o.flag)) list.push({ t: 'Step back.' });
+      return list;
+    } };
+  }
+
+  // ---- an act that takes time: stand still, and at the end one flag is set. It is never saved.
+  let ACT = null, look227 = 0;
+  function startAct(mod, f, at) { if (!ACT) ACT = { mod, f, at: at || null, t: 0, said: 0, began: false }; }
+  function endAct(done) {
+    const a = ACT; if (!a) return; ACT = null; bar227(-1);
+    if (!done) { if (a.f.broken) speak(a.f.broken); return; }
+    setFlag(a.mod, a.f.flag); settled227(a.mod, null, a.at); pump();
+  }
+  function tickAct(dt) {
+    const a = ACT, c = Engine.cam, hp = G.player.hp; if (!a) return;
+    if (!a.began) Object.assign(a, { began: true, x: c.x, y: c.y, hp, clock: G.time, dt: 0, map: G.map });
+    // moved, struck, or something was opened over it (the world's clock runs on under a panel; this step does not come)
+    else if (a.map !== G.map || G.dead) { ACT = null; bar227(-1); return; }
+    else if (Math.hypot(c.x - a.x, c.y - a.y) >= 0.6 || hp < a.hp - 0.9 || G.time - a.clock > dt * 1.5 + 0.01) { endAct(false); return; }
+    a.hp = hp; a.clock = G.time; a.t += dt;
+    const L = a.f.lines; while (a.said < L.length && a.t >= a.said * a.f.seconds / L.length) speak(L[a.said++]);
+    bar227(a.t / a.f.seconds); if (a.t >= a.f.seconds) endAct(true);
+  }
+  function bar227(k) {
+    let b = document.getElementById('mods-act'); if (k < 0) { if (b) b.remove(); return; }
+    if (!b) { const host = document.getElementById('game'); if (!host) return; installStyle(); b = el('div', { id: 'mods-act', role: 'progressbar', 'aria-label': 'Hold still', 'aria-valuemin': '0', 'aria-valuemax': '100' }); b.appendChild(el('div')); host.appendChild(b); }
+    const v = Math.round(clampN(k, 0, 1) * 100); b.firstChild.style.width = v + '%'; b.setAttribute('aria-valuenow', String(v));
+  }
+
+  // ---- once a step while the game plays in one of a version 2 pack's own dungeons
+  function here227() { const id = typeof G !== 'undefined' && typeof G.mapId === 'string' && G.mapId.indexOf('mod:') === 0 && G.map ? G.map.modded : ''; const mod = id ? findActive(id) : null; return mod && two(mod) ? mod : null; }
+  function tick227(dt) {
+    const mod = here227(); if (!mod) { if (ACT) { ACT = null; bar227(-1); } return; }
+    if (ACT) tickAct(dt);
+    if ((look227 -= dt) <= 0) { look227 = 0.25; if (guest()) show227(G.map, mod); else settled227(mod, null, null); }
+    pump();
+  }
+  function arrive227() {
+    PANELS.length = 0; if (ACT) { ACT = null; bar227(-1); } look227 = 0;
+    const mod = here227(); if (!mod) return;
+    for (const e of G.map.entities) if (e.kind === 'npc' && e.m227 && !liveHas('spr', e.sprite)) e.sprite = 'townsman';
+    show227(G.map, mod);
   }
   const inside = new Set();
   function checkEnter() {
@@ -719,6 +1030,19 @@ const MODS = (() => {
     if (typeof checkTriggers === 'function') {
       const _ct = checkTriggers;
       checkTriggers = function () { const r = _ct.apply(this, arguments); try { checkEnter(); } catch (e) { console.warn('mods: enter check failed', e); } return r; };
+    }
+    if (typeof useDeco === 'function') { const _use = useDeco; useDeco = function (e) { if (e && e.use === 'mod227') { useThing(e); return undefined; } return _use.apply(this, arguments); }; }
+    if (typeof killEnemy === 'function') { const _kill = killEnemy; killEnemy = function (e) { const r = _kill.apply(this, arguments); try { const mod = e && e.m227 && e.m227.id ? here227() : null; if (mod) { settled227(mod, null, e); pump(); } } catch (err) { console.warn('mods: slain rules failed', err); } return r; }; }
+    if (typeof updateNarrow === 'function') { const _un = updateNarrow; updateNarrow = function (dt) { const r = _un.apply(this, arguments); try { tick227(dt); } catch (e) { console.warn('mods: tick failed', e); } return r; }; }
+    if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { const r = _lm.apply(this, arguments); try { arrive227(); } catch (e) { console.warn('mods: arrival failed', e); } return r; }; }
+    if (typeof renderDialogue === 'function') {
+      const _rd = renderDialogue;
+      renderDialogue = function (mode) {
+        const again = TALK.again; TALK.again = false;
+        const r = _rd.call(this, again && mode === undefined ? 'choice' : mode);
+        if (ACT && !ACT.began && G.state === 'dialogue') { const l = DLG.log[DLG.log.length - 1]; closeModal(); G.state = 'play'; if (l && l.who === 'them') speak(l.t); }   // an act begun in talk: the talk makes room for it
+        return r;
+      };
     }
     if (typeof pickUp === 'function') {
       const _pick = pickUp;
@@ -840,6 +1164,8 @@ const MODS = (() => {
 .mods-editor .previews { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5cqw; }
 .mods-editor .previews:empty { display: none; }
 .mods-editor .previews canvas { width: 100%; height: auto; cursor: default; }
+#mods-act { position: absolute; left: 50%; top: 60%; transform: translateX(-50%); width: 18cqw; height: 1.1cqh; border: 1px solid var(--gold); background: rgba(0,0,0,.55); pointer-events: none; z-index: 6; }
+#mods-act div { height: 100%; width: 0; background: var(--gold); }
 .mods-note { font-size: 1.7cqw; padding: 1cqh 0; }
 `;
     document.head.appendChild(s);
@@ -923,11 +1249,11 @@ const MODS = (() => {
   function draftToMod() {
     const d = ED.draft, used = new Set();
     for (const row of d.grid) for (const c of row) if (c.length > 2) used.add(c);
-    const walls = WALL_TEX.filter(t => used.has(t));
+    const walls = WALL_TEX2.filter(t => used.has(t));
     const rows = d.grid.map(row => row.map(c => (c.length > 2) ? String(walls.indexOf(c) + 1) : c).join(''));
-    const map = { id: d.id, name: d.name, w: d.w, h: d.h, floor: d.floor, ceil: d.ceil, walls, rows, ambient: d.ambient, fog: d.fog, music: d.music, startDir: d.startDir, entities: d.entities.map(e => Object.assign({}, e)) };
+    const map = Object.assign({}, d.rest, { id: d.id, name: d.name, w: d.w, h: d.h, floor: d.floor, ceil: d.ceil, walls, rows, ambient: d.ambient, fog: d.fog, music: d.music, startDir: d.startDir, entities: d.entities.map(e => Object.assign({}, e)) });
     const m = ED.meta;
-    const mod = { schemaVersion: 1, id: m.id, version: m.version, name: m.name, author: m.author, maps: [map] };
+    const mod = { schemaVersion: m.v === 2 ? 2 : 1, id: m.id, version: m.version, name: m.name, author: m.author, maps: [map] };
     if (m.description) mod.description = m.description;
     for (const k of ['enemies', 'items', 'npcs', 'quests']) if (ED.extra[k] && ED.extra[k].length) mod[k] = JSON.parse(JSON.stringify(ED.extra[k]));
     return mod;
@@ -936,7 +1262,9 @@ const MODS = (() => {
     const md = mod.maps[0];
     const grid = md.rows.map(r => Array.from(r).map(c => (c >= '1' && c <= '8') ? md.walls[+c - 1] : c));
     ED.draft = { id: md.id, name: md.name, w: md.w, h: md.h, floor: md.floor, ceil: md.ceil, ambient: md.ambient, fog: md.fog, music: md.music, startDir: md.startDir, grid, entities: md.entities.map(e => Object.assign({}, e)) };
-    ED.meta = { id: mod.id, version: mod.version, name: mod.name, author: mod.author, description: mod.description || '' };
+    // what the editor has no tool for (all of version 2's map fields) rides along untouched
+    const rest = {}; for (const k of Object.keys(md)) if (!has(ED.draft, k) && k !== 'walls' && k !== 'rows') rest[k] = JSON.parse(JSON.stringify(md[k])); if (Object.keys(rest).length) ED.draft.rest = rest;
+    ED.meta = { v: mod.schemaVersion, id: mod.id, version: mod.version, name: mod.name, author: mod.author, description: mod.description || '' };
     ED.extra = {}; for (const k of ['enemies', 'items', 'npcs', 'quests']) if (mod[k]) ED.extra[k] = JSON.parse(JSON.stringify(mod[k]));
     // the first map only is editable; other maps ride along untouched
     ED.otherMaps = mod.maps.slice(1).map(m => JSON.parse(JSON.stringify(m)));
@@ -1197,6 +1525,7 @@ const MODS = (() => {
     try { wire(); } catch (e) { console.warn('mods: wiring failed', e); }
   }
   const api = {
+    V1, V2, on: (c, modId) => { const mod = findActive(modId || (typeof G !== 'undefined' && G.map && G.map.modded) || ''); return !!mod && holds(mod, c); }, acting: () => (ACT ? { k: clampN(ACT.t / ACT.f.seconds, 0, 1), at: ACT.at } : null),
     LIM, WALL_TEX, FLOOR_TEX, CEIL_TEX, MUSIC, ENEMY_BASES, PROPS, NPC_SPRITES, PORTRAITS, ITEM_SPRITES, ITEM_KINDS, TRIGGERS, EFFECTS,
     validate, exportText, hashOf, catalogItems,
     install, setEnabled, remove, list: () => (settle(), lib.mods).map(m => ({ id: m.id, on: m.on, name: m.mod.name, version: m.mod.version, maps: m.mod.maps.map(x => x.id) })),

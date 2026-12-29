@@ -190,7 +190,7 @@ async function reloadKeepsPacks(browser) {
       add('bad cell character', m => { m.maps[0].rows[2] = m.maps[0].rows[2].replace('.', '<'); });
       add('wall index past palette', m => { m.maps[0].rows[2] = '9' + m.maps[0].rows[2].slice(1); });
       add('duplicate wall texture', m => { m.maps[0].walls = ['t_stone', 't_stone']; });
-      add('wrong schema version', m => { m.schemaVersion = 2; }); add('missing schema version', m => { delete m.schemaVersion; });
+      add('wrong schema version', m => { m.schemaVersion = 3; }); add('missing schema version', m => { delete m.schemaVersion; });
       add('bad mod id', m => { m.id = 'Ember Crypt!'; }); add('mod id too short', m => { m.id = 'ab'; }); add('reserved-looking mod id', m => { m.id = 'mod:x'; });
       add('bad version', m => { m.version = '1.0'; });
       add('duplicate enemy ids', m => { m.enemies.push(clone(m.enemies[0])); });
