@@ -207,11 +207,13 @@ void main() { vec3 p = vec3(aPos.xy, aPos.z * uRight.w); vPos = p; vK = aK; vCol
 in vec3 vPos; in vec3 vK; in vec3 vCol; uniform vec2 uP227;
 layout(location=0) out vec4 oColor; layout(location=1) out vec4 oAux;
 float h(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float sn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x), mix(h(i + vec2(0.0, 1.0)), h(i + vec2(1.0, 1.0)), f.x), f.y); }
 void main() {
   float edge = abs(vK.x), z = vPos.z, a = vK.z;
   if (vK.y < 0.5) {   // threads, side by side, each running at its own pace; between them you see through
-    float c = floor((vPos.x + vPos.y) * 230.0), own = h(vec2(c, 7.0)), run = z + uP227.x * (2.1 + own * 1.3) + own * 9.0, body = h(vec2(floor(c / 5.0), floor(run * 1.6))), g = h(vec2(c, floor(run * 34.0))) * 0.7 + 0.3 * h(vec2(c, floor(run * 120.0)));
-    if (g > a * (0.25 + 0.75 * own) * (0.35 + 0.65 * body) * (1.12 - edge * edge)) discard;
+    float c = floor((vPos.x + vPos.y) * 300.0), own = h(vec2(c, 7.0)), run = z + uP227.x * (2.1 + own * 1.3) + own * 9.0;
+    float body = sn(vec2(c * 0.13, (z + uP227.x * 2.6) * 2.3)), g = h(vec2(c, floor(run * 42.0))) * 0.6 + 0.4 * h(vec2(c, floor(run * 150.0)));
+    if (g > a * (0.3 + 0.7 * own) * (0.25 + 0.95 * body) * (1.12 - edge * edge)) discard;
   }
   else { vec2 q = floor(vec2((vPos.x + vPos.y) * 90.0, z * 90.0 + uP227.x * 3.0)); if (h(q) > a * (1.0 - edge) * 0.8) discard; }
   R3DSurf s; s.albedo = vCol * (0.84 + 0.3 * h(floor(vPos.xy * 170.0) + floor(z * 60.0 + uP227.x * 40.0))); s.pos = vPos; s.nrm = vec3(0.0, 0.0, 1.0); s.side = 1.0; s.mat = 4.0; s.emissive = 0.0; s.fi = 1.0; s.ladd = vec3(0.0); s.kind = 0;
