@@ -100,6 +100,8 @@ export default {
       thing('nest', 'p227_ring', 10.6, 25.5, 'A ring of wool', 'This was a lee. The wool has been dragged into a ring and trodden flat. No sound comes off it at all.'),
       // lee six: he waited
       thing('coat', 'p227_coat', 15.4, 30.45, 'A driver\'s coat', 'A driver\'s coat, folded, on a ledge. In the rock beside it a row of scratches, one for each time the key changed. There are four hundred and eleven.'), dress('p227_scratches', 14.45, 30.3, 1, 'Scratches', 'Scratches in the rock, in rows. They start neat. They stay neat. There are four hundred and eleven.'),
+      // she has been as far as the fourth lee, and left a light in each
+      ...[[26.6, 8.6], [28.4, 14.55], [18.4, 18.6]].map(([x, y]) => dress('p227_wax', x, y, 0.5, 'Candle-ends', 'Candle-ends, a night old. Somebody comes this far, and sits, and goes back.')),
       // the lee-stones, one at each mouth, for finding in a hurry
       ...[[27.35, 8.25, 'One notch: the first lee.'], [27.4, 13.75, 'Two notches: the second lee.'], [19.35, 17.3, 'Three notches: the third lee.'], [20.4, 22.75, 'Four notches: the fourth lee.'], [13.45, 30.75, 'Six notches: the last lee before the turning.']].map(([x, y, n]) => dress('p227_marker', x, y, 1, 'A lee-stone', `A post, limewashed at the top, so that a driver can find it in a hurry. ${n}`)),
       dress('p227_marker', 12.45, 26.25, 0.45, 'A broken lee-stone', 'A post, snapped off short. There were five notches in it. Something has been scratching its back on what is left.'),
