@@ -126,6 +126,7 @@ export default {
       { kind: 'prop', sprite: 'p227_lintel', id: 'lintel', label: 'The lintel, over the stair', look: 'A flat place has been cut in the stone over the stair, no bigger than a coin. It is empty.', solid: false, x: 22.7, y: 19.4, if: off('u_done') },
       { kind: 'prop', sprite: 'p227_lintel', id: 'lintel_set', label: 'The lintel, over the stair', look: 'Stone on the tongue, stone on the stone. The next one down the stair will know that these are quiet, and will not dig.', solid: false, x: 22.7, y: 19.4, if: on('u_done') },
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', look: 'He has left it lit. It is as far as he comes.', x: 20.4, y: 18.4 },
+      { kind: 'prop', sprite: 'p_barrel', label: 'Salt', look: 'Grey salt, brought down by the bucket, and never carried past this lamp.', scale: 0.62, x: 18.4, y: 19.3 },
       // ---- the lamps he has hung since, on the three ways that have them
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', solid: false, x: 19.25, y: 16.3 },
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 18.4, y: 1.5 },
@@ -133,6 +134,7 @@ export default {
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 38.6, y: 26.4 },
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', solid: false, x: 19.25, y: 26.4 },
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 17.5, y: 34.5 },
+      { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 22.5, y: 38.4 },
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', solid: false, x: 14.3, y: 25.3 },
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 3.6, y: 33.3 },
       ...shelves,

@@ -177,7 +177,7 @@ const PROPS227A = (() => {
         for (const s of [-1, 1]) { box(M, F, s * (L / 2 - 0.15) - 0.07, s * (L / 2 - 0.15) + 0.07, -0.01, D * 0.72, z - 0.2, z - 0.085, C.stoneDark, 6); box(M, F, s * (L / 2 - 0.15) - 0.06, s * (L / 2 - 0.15) + 0.06, -0.01, D * 0.42, 0, z - 0.2, mul(C.stoneDark, 0.9), 6); }
         for (let i = 0; i < 4; i++) ball(M, F, (hash(e.x * 9, i, 1) - 0.5) * L, 0.1 + hash(e.y * 9, i, 2) * 0.3, 0.015, 0.03, 0.025, 0.03, mul(C.stoneDark, 1.1), 6, 6);
       }
-      dressing(M, F, e, w, quiet, L, D, z);
+      dressing(M, F, e, w, quiet, L, D, z); ball(M, F, L / 2 - 0.05, D - 0.045, z + (w.barrow ? 0 : 0.03), 0.017, 0.017, 0.006, mul(C.brass, 1.5), 6, 10);
       if (quiet) riverStone(M, F, -L / 2 + 0.09, D * 0.47 + 0.13, z + 0.025, 0.075, e.x * 7 | 0);
     }
     if (part !== 'rest') cloth(M, F, L, D, z, w, sh, t);
@@ -323,12 +323,114 @@ const PROPS227A = (() => {
     else if (s === 'p227_fleece') fleece(M, F, e, id || (e.x * 7 | 0) % 2 && 'x' || 'x'); else if (s === 'p227_peg') { pegOnly(M, F); chalk(M, F, id); }
     else if (s === 'p227_brick') brick(M, F, id); else if (s === 'p227_hooks') hooks(M, F); else if (s === 'p227_reeds') reeds(M, F, e); else if (s === 'p227_staves') staves(M, F); else if (s === 'p9p_kettle') corner(M, F); else if (s === 'p227_basket') basket(M, F, e); else if (s === 'p227_lintel') lintel(M, F, e, id, m);
   }
-  // what the words of the vault see on its floor: the drag-marks, that go in and do not come out
-  function marks(M, m) {
-    if (m.id !== OURS + 'unbound') return;
-    const F = loose(0, 0, 0), way = [[7.6, 15.3], [6.4, 16.4], [5.2, 17.3], [4.0, 18.2], [2.9, 19.3], [2.1, 20.0]];
-    for (let k = 0; k < 5; k++) { const off = (k - 2) * 0.10 + (hash(k, 1, 77) - 0.5) * 0.06, w = 0.012 + 0.014 * hash(k, 2, 77);
-      for (let i = 0; i + 1 < way.length; i++) for (let j = 0; j < 6; j++) { if (hash(k, i * 6 + j, 78) < 0.18) continue; const at = (t) => { const x = way[i][0] + (way[i + 1][0] - way[i][0]) * t, y = way[i][1] + (way[i + 1][1] - way[i][1]) * t, d = off + 0.05 * Math.sin((i + t) * 2.1 + k); return [x + 0.6 * d, y + 0.8 * d]; }, p = at(j / 6), q = at((j + 1) / 6), z = 0.006 + k * 0.0008; M.quad([p[0] - w, p[1], z], [p[0] + w, p[1], z], [q[0] + w, q[1], z], [q[0] - w, q[1], z], [0, 0, 1], k % 2 ? [0.36, 0.34, 0.3] : [0.15, 0.14, 0.125], 1, [[0, j], [w * 2, j], [w * 2, j + 1], [0, j + 1]]); } }
+  // ---------------------------------------------------------------- the places themselves, in our own pack only
+  // A vault somebody built, and a drain somebody walks down: ceilings by the room, arches, ribs, the water, and what people
+  // leave about them. All of it is drawn, none of it is solid (what you would walk into is a thing of the pack's own).
+  const ARCHED = {
+    unbound: {
+      stone: [0.43, 0.405, 0.355], pass: 1.08,
+      rooms: [[18, 1, 23, 5, 1.5], [34, 26, 39, 32, 1.5], [17, 34, 23, 39, 1.5], [1, 33, 7, 39, 1.42], [1, 17, 6, 22, 1.36], [18, 19, 23, 22, 1.3]],
+      arches: [[20, 5.4, 'x', 1], [20, 9.0, 'x', 1], [19, 15.6, 'x', 2], [19, 24.2, 'x', 2], [19, 28.0, 'x', 4], [19, 31.4, 'x', 2], [27.6, 22, 'y', 2], [32.9, 25, 'y', 2], [8, 14.0, 'x', 3], [13, 26.0, 'x', 2], [9, 30.0, 'x', 2]],
+    },
+    drains: {
+      stone: [0.36, 0.20, 0.15], brick: true, pass: 1.06,
+      rooms: [[17, 1, 23, 5, 1.4], [17, 34, 23, 39, 1.4], [33, 25, 39, 32, 1.4], [1, 26, 6, 32, 1.36], [1, 9, 6, 14, 1.36], [11, 6, 14, 9, 1.22], [17, 20, 22, 22, 1.24]],
+      arches: [[19, 6.2, 'x', 1], [19, 12.9, 'x', 2], [19, 16.4, 'x', 2], [15.6, 8, 'y', 1], [8.4, 9, 'y', 2], [19, 23.4, 'x', 2], [19, 26.6, 'x', 2], [19, 30.0, 'x', 2], [28.5, 23, 'y', 2], [13, 23.0, 'x', 3], [8, 25.4, 'x', 3]],
+      water: [[[22.9, 3.2], [21.2, 3.4], [19.7, 4.4], [19.5, 6], [19.5, 9.2], [19.9, 11], [20, 19.2], [19.4, 20.6], [19.6, 22], [20, 24], [20, 38.95]], [[1.1, 13.0], [3.0, 12.4], [4.6, 10.9], [6.4, 10.5], [10.4, 9.7], [12.2, 8.5], [18.4, 8.5], [19.4, 9.4]], [[3.0, 31.9], [3.2, 30], [3.9, 28.3], [5.2, 27.2], [8.2, 26], [11.4, 24.2], [14.6, 22.6], [17.4, 21.3], [19.2, 20.9]], [[38.9, 30.6], [37.4, 30.2], [35.6, 28.4], [32.6, 26.4], [28.8, 23.6], [24.6, 22.5], [22.4, 21.45], [20.2, 21.2]]],
+    },
+  };
+  const placeOf = (m) => (String(m.id).startsWith(OURS) ? String(m.id).slice(OURS.length) : '');
+  // the ceilings: each room its own height, before the map's mesh is made
+  function heights(m) {
+    const A = ARCHED[placeOf(m)]; if (!A || m._p227h || !m.setCeil) return; m._p227h = true;
+    m.setCeil(0, 0, m.w - 1, m.h - 1, A.pass); for (const [x0, y0, x1, y1, z] of A.rooms) m.setCeil(x0, y0, x1 - 1, y1 - 1, z);
+  }
+  // an arch between two points on the plan: springs at z0, crowns at z1; `half` its half-width; filled to `fill` over it (or a rib `d` deep)
+  function arch(M, p, q, z0, z1, half, fill, d, col, bricks) {
+    const L = Math.hypot(q[0] - p[0], q[1] - p[1]), F = { cx: (p[0] + q[0]) / 2, cy: (p[1] + q[1]) / 2, ax: (q[0] - p[0]) / L, ay: (q[1] - p[1]) / L }; F.ox = -F.ay; F.oy = F.ax;
+    F.P = (a, b) => [F.cx + F.ax * a + F.ox * b, F.cy + F.ay * a + F.oy * b]; F.N = (a, b, z) => [F.ax * a + F.ox * b, F.ay * a + F.oy * b, z];
+    const n = bricks ? Math.max(9, Math.round(L * 9)) : Math.max(7, Math.round(L * 5)), z = (u) => z0 + (z1 - z0) * Math.sqrt(Math.max(0, 1 - (2 * u - 1) * (2 * u - 1))), a = (u) => (u - 0.5) * L;
+    for (let i = 0; i < n; i++) {
+      // stones of an arch crowd at its feet: they are set by the angle
+      const u0 = 0.5 - Math.cos(i / n * Math.PI) / 2, u1 = 0.5 - Math.cos((i + 1) / n * Math.PI) / 2, k = 0.84 + 0.3 * hash(i, L * 90, 11), c = mul(col, k), zt = (u) => (fill ? Math.max(fill, z(u) + 0.01) : z(u) + d), v = (u, b, w) => { const o = F.P(a(u), b); return [o[0], o[1], w]; };
+      const am = a((u0 + u1) / 2), nl = Math.hypot(am, L / 2) || 1;
+      M.quad(v(u0, -half, z(u0)), v(u1, -half, z(u1)), v(u1, half, z(u1)), v(u0, half, z(u0)), F.N(-am / nl, 0, -0.7), mul(c, 0.8), 6, [[u0, 0], [u1, 0], [u1, half], [u0, half]]);
+      for (const s of [-1, 1]) {
+        const ring = 0.10, zr = (u) => Math.min(zt(u), z(u) + ring);
+        M.quad(v(u0, s * half, z(u0)), v(u1, s * half, z(u1)), v(u1, s * half, zr(u1)), v(u0, s * half, zr(u0)), F.N(0, s, 0), c, 6, [[u0 * L, z(u0)], [u1 * L, z(u1)], [u1 * L, zr(u1)], [u0 * L, zr(u0)]]);
+        if (fill) M.quad(v(u0, s * (half - 0.012), zr(u0)), v(u1, s * (half - 0.012), zr(u1)), v(u1, s * (half - 0.012), zt(u1)), v(u0, s * (half - 0.012), zt(u0)), F.N(0, s, 0), mul(col, 0.62), 6, [[u0 * L, 1], [u1 * L, 1], [u1 * L, 1.2], [u0 * L, 1.2]]);
+      }
+    }
+    return F;
+  }
+  function pier(M, x, y, r, h, col, k) { const F = loose(x, y, 0); for (let i = 0, z = 0; z < h; i++) { const t = Math.min(h - z, 0.15 + 0.05 * hash(k, i, 1)), w = r * (0.96 + 0.08 * hash(k, i, 2)); box(M, F, -w, w, -w, w, z, z + t - 0.008, mul(col, 0.82 + 0.3 * hash(k, i, 3)), 6, { top: false }); z += t; } box(M, F, -r * 1.22, r * 1.22, -r * 1.22, r * 1.22, h, h + 0.055, mul(col, 1.08), 6); }
+  function structure(M, m, A) {
+    A.rooms.forEach(([x0, y0, x1, y1, top], k) => {
+      const sp = 0.62, C4 = [[x0 + 0.05, y0 + 0.05], [x1 - 0.05, y0 + 0.05], [x1 - 0.05, y1 - 0.05], [x0 + 0.05, y1 - 0.05]], solid = ([x, y], i) => m.cells[Math.floor(y + (i > 1 ? 0.2 : -0.2)) * m.w + Math.floor(x)] && m.cells[Math.floor(y) * m.w + Math.floor(x + (i === 0 || i === 3 ? -0.2 : 0.2))];
+      C4.forEach((c, i) => { if (solid(c, i)) pier(M, c[0], c[1], 0.085, sp, A.stone, k * 9 + i); else pier(M, c[0], c[1], 0.02, sp, A.stone, k * 9 + i); });
+      for (const [i, j] of [[0, 2], [1, 3]]) arch(M, C4[i], C4[j], sp, top - 0.06, 0.07, 0, 0.085, A.stone, A.brick);
+      ball(M, loose((x0 + x1) / 2, (y0 + y1) / 2, 0), 0, 0, top - 0.05, 0.12, 0.12, 0.05, mul(A.stone, 1.1), 6, 12);
+    });
+    A.arches.forEach(([x, y, ax, w], k) => {
+      const p = [x, y], q = ax === 'x' ? [x + w, y] : [x, y + w], sp = w > 1 ? 0.60 : 0.78, half = 0.11;
+      for (const [c, s] of [[p, 1], [q, -1]]) { const F = loose(c[0], c[1], ax === 'x' ? 0 : Math.PI / 2); for (let i = 0, z = 0; z < sp; i++) { const t = Math.min(sp - z, A.brick ? 0.075 : 0.13 + 0.05 * hash(k, i, 5)); box(M, F, Math.min(0, s * 0.06), Math.max(0, s * 0.06), -half, half, z, z + t - 0.006, mul(A.stone, 0.8 + 0.32 * hash(k * 3 + s, i, 6)), 6, { top: false }); z += t; } }
+      arch(M, p, q, sp, A.pass - 0.07, half, A.pass, 0, A.stone, A.brick);
+    });
+  }
+  // a path on the ground: at(d) -> [x, y, dx, dy], and its length
+  function way(pts) { const s = [0]; for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); const len = s[s.length - 1], raw = (d) => { d = Math.max(0, Math.min(len, d)); let i = 1; while (i < s.length - 1 && s[i] < d) i++; const t = (d - s[i - 1]) / (s[i] - s[i - 1] || 1); return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t]; }, at = (d) => { const a = raw(d - 0.45), b = raw(d + 0.45), c = raw(d), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(a[0] + b[0] + 2 * c[0]) / 4, (a[1] + b[1] + 2 * c[1]) / 4, (b[0] - a[0]) / l, (b[1] - a[1]) / l]; }; return { len, at }; }
+  function strip(M, W, d0, d1, o0, o1, z, col, mat, up) { const a = W.at(d0), b = W.at(d1), v = (p, o, h) => [p[0] - p[3] * o, p[1] + p[2] * o, h]; M.quad(v(a, o0, z), v(b, o0, z), v(b, o1, up || z), v(a, o1, up || z), [0, 0, 1], col, mat, [[d0, o0], [d1, o0], [d1, o1], [d0, o1]]); }
+  const HALF = 0.17;
+  function channel(M, W, k) {   // the drain's own channel: setts at its edges, black water between
+    for (let d = 0, i = 0; d < W.len; i++) { const e = Math.min(W.len, d + 0.2); strip(M, W, d, e, -HALF, HALF, 0.006, mul([0.165, 0.19, 0.185], 0.8 + 0.4 * hash(i, k, 31)), 7);
+      for (const s of [-1, 1]) if (hash(i, k * 2 + s, 32) > 0.06) { const c = mul([0.30, 0.29, 0.26], 0.75 + 0.4 * hash(i, k * 2 + s, 33)); strip(M, W, d + 0.008, e - 0.008, s * HALF, s * (HALF + 0.075), 0.03, c, 6); strip(M, W, d + 0.008, e - 0.008, s * (HALF - 0.004), s * HALF, 0.006, mul(c, 0.5), 6, 0.03); strip(M, W, d + 0.008, e - 0.008, s * (HALF + 0.075), s * (HALF + 0.085), 0.03, mul(c, 0.6), 6, 0.004); }
+      d = e; }
+  }
+  function glints(M, A, t, c) {   // what little light there is, going down with the water
+    A.ways.forEach((W, k) => { const n = Math.round(W.len * 5); for (let i = 0; i < n; i++) { const d = (hash(i, k, 41) * W.len + t * (0.22 + 0.12 * hash(i, k, 42))) % W.len, l = 0.05 + 0.09 * hash(i, k, 43), p = W.at(d); if ((p[0] - c.x) ** 2 + (p[1] - c.y) ** 2 > 49) continue; const o = (hash(i, k, 44) - 0.5) * 2 * (HALF - 0.03) + 0.012 * Math.sin(t * 2 + i), w = 0.004 + 0.005 * hash(i, k, 45), f = Math.min(1, d * 3, (W.len - d) * 3); strip(M, W, d, Math.min(W.len, d + l), o - w, o + w, 0.009, mul([0.50, 0.52, 0.47], 0.35 + 0.65 * f * hash(i, k, 46)), 7); } });
+  }
+  function pipe(M, m, x, y, z, k) {   // a clay pipe out of the wall, its stain, and its thread of water
+    const F = frame(m, x, y); tube(M, F, [[0, -0.05, z - 0.03], [0, 0.05, z - 0.03], [0, 0.14, z - 0.04]], () => 0.062, () => mul(C.crock, 0.9)); ball(M, F, 0, 0.142, z - 0.02, 0.05, 0.004, 0.08, [0.02, 0.02, 0.02], 1, 12);
+    for (let i = 0; i < 9; i++) { const a = (hash(i, k, 51) - 0.5) * 0.16, w = 0.012 + 0.02 * hash(i, k, 52); box(M, F, a - w, a + w, 0.001, 0.003 + i * 0.0002, 0.02 + 0.2 * hash(i, k, 53), z - 0.10 - 0.05 * hash(i, k, 54), mix([0.09, 0.09, 0.075], C.leaf, 0.35 * hash(i, k, 55)), 1); }
+    rod(M, F, [0, 0.147, 0.01], [0, 0.146, z - 0.08], 0.006, [0.36, 0.40, 0.38], 7); ball(M, F, 0, 0.15, 0.004, 0.12, 0.09, 0.005, [0.10, 0.12, 0.12], 7, 12);
+  }
+  const stub = (M, F, a, b, k) => { ball(M, F, a, b, 0.006, 0.026 + 0.012 * hash(k, 1, 61), 0.026, 0.008, mul(C.tallow, 0.85), 7, 8); const h = 0.02 + 0.05 * hash(k, 2, 61); ball(M, F, a, b, h, 0.014, 0.014, h, C.tallow, 7, 7); rod(M, F, [a, b, h * 2], [a + 0.003, b, h * 2 + 0.018], 0.002, C.black, 1); };
+  function sack(M, F, a, b, k, col) { ball(M, F, a, b, 0.15, 0.125, 0.105, 0.17, mul(col, 0.95), 1, 14, { lump: k }); ball(M, F, a + 0.02, b, 0.33, 0.04, 0.035, 0.055, mul(col, 0.85), 1, 8, { lump: k + 1 }); }
+  function spade(M, F, a, b, lean, k) { rod(M, F, [a, b, 0.12], [a + lean, 0.03, 0.80], 0.012, C.oak, 0); rod(M, F, [a + lean - 0.045, 0.03, 0.80], [a + lean + 0.045, 0.03, 0.80], 0.011, C.oak, 0); box(M, F, a - 0.05, a + 0.05, b - 0.008, b + 0.008, 0, 0.19, mul(C.iron, 1.5), 6); }
+  function posy(M, F, a, b, z, k) { for (let i = 0; i < 7; i++) { const g = (hash(i, k, 71) - 0.5) * 0.9, l = 0.07 + 0.04 * hash(i, k, 72), e = [a + Math.cos(g) * l, b + Math.sin(g) * l, z + 0.012 + 0.01 * i / 7]; rod(M, F, [a - 0.03, b, z + 0.006], e, 0.0028, mul(C.withy, 0.8), 1); ball(M, F, e[0], e[1], e[2], 0.012, 0.012, 0.014, mix([0.5, 0.42, 0.3], [0.42, 0.24, 0.3], hash(i, k, 73)), 1, 5); } }
+  const WAYS_IN = [   // the drag-marks: who was carried where, from the stair
+    [[20.5, 19.4], [20.5, 9], [20.5, 3.0]], [[19.4, 19.2], [19.4, 14], [18.4, 9.4], [14, 11], [11.4, 12.6]], [[21, 21.4], [26, 22.6], [29.2, 24.4], [33.4, 25.8], [37.6, 29.2]], [[19.8, 22], [19.8, 34], [19.4, 35.8]], [[18.4, 21.6], [16, 23.6], [11.6, 28.6], [7.6, 33], [2.6, 34.4]], [[11.6, 12.8], [7.6, 15.3], [6.4, 16.4], [5.2, 17.3], [2.2, 20.0]]];
+  function places(M, m, part) {
+    const at = placeOf(m), A = ARCHED[at]; if (!A) return;
+    if (!A.ways) A.ways = (A.water || []).map(way);
+    if (part === 0) { structure(M, m, A); return; }
+    const W = (x, y) => frame(m, x, y);
+    if (at === 'unbound') {
+      WAYS_IN.forEach((p, k) => { const w = way(p), last = k === 5, n = last ? 4 : 2; for (let g = 0; g < n; g++) { const off = (g - (n - 1) / 2) * 0.13 + (hash(k, g, 81) - 0.5) * 0.05, h = 0.012 + 0.012 * hash(k, g, 82); for (let d = 0, i = 0; d < w.len; i++, d += 0.16) if (hash(i, k * 7 + g, 83) > (last ? 0.10 : 0.16)) { const o = off + 0.045 * Math.sin(d * 1.7 + k + g); strip(M, w, d, d + 0.17, o - h, o + h, 0.005 + g * 0.0007, mul((g + k) % 2 ? [0.285, 0.265, 0.225] : [0.20, 0.185, 0.16], 0.92 + 0.16 * hash(i, g, 84)), 1); } } });
+      let F = loose(20.4, 18.45, 0); for (let i = 0; i < 11; i++) { const t = 0.3 + i * 0.235; stub(M, F, Math.cos(t) * (0.24 + 0.05 * hash(i, 3, 62)), 0.1 + Math.sin(t) * 0.26, i); }   // as far as this lamp, eleven times
+      F = W(18.3, 20.9); spade(M, F, 0.05, 0.11, -0.12, 1); F = W(19.4, 21.8); sack(M, F, 0, 0.14, 3, C.sack); sack(M, F, 0.25, 0.13, 5, mul(C.sack, 0.9));
+      for (const [x, y, k] of [[21.6, 1.7, 1], [11.6, 12.0, 2], [38.0, 30.5, 3], [29.6, 25.0, 4], [19.4, 37.3, 5], [22.6, 28.9, 6], [2.1, 19.4, 7], [21.5, 14.0, 8]]) { const Q = loose(x, y, k); for (let i = 0; i < 1 + k % 3; i++) stub(M, Q, i * 0.07, (i % 2) * 0.05, k * 5 + i); }
+      F = W(20.5, 1.3); box(M, F, 0.30, 0.40, 0.27, 0.335, 0.415, 0.424, C.oak, 0); for (let i = 0; i < 9; i++) box(M, F, 0.303 + i * 0.011, 0.309 + i * 0.011, 0.335, 0.365, 0.415, 0.422, C.oak, 0); posy(M, F, 0.44, 0.12, 0.40, 1);   // her comb; what was in flower
+      F = W(1.3, 34.6); posy(M, F, 0.43, 0.32, 0.40, 2); F = W(1.4, 36.2); rod(M, F, [0, 0.12, 0.02], [0.06, 0.02, 0.82], 0.01, C.oak, 0); for (let i = 0; i < 12; i++) rod(M, F, [-0.05 + i * 0.009, 0.12, 0.0], [-0.012 + i * 0.002, 0.108, 0.15], 0.004, C.withy, 1);   // a broom: somebody sweeps here
+      F = W(1.3, 18.3); rod(M, F, [-0.16, 0.16, 0], [-0.16, 0.02, 0.98], 0.016, C.oakDark, 0); rod(M, F, [0.16, 0.16, 0], [0.16, 0.02, 0.98], 0.016, C.oakDark, 0); for (let i = 0; i < 6; i++) rod(M, F, [-0.16, 0.15 - i * 0.022, 0.1 + i * 0.15], [0.16, 0.15 - i * 0.022, 0.1 + i * 0.15], 0.011, C.oak, 0);   // the hurdle she came on
+      F = W(38.3, 26.3); for (let i = 0; i < 5; i++) box(M, F, -0.1 + i * 0.012, 0.75 - i * 0.03, 0.06 + i * 0.03, 0.17 + i * 0.03, 0.03 * i, 0.03 * i + 0.024, mul(C.oak, 0.7 + 0.3 * hash(i, 1, 9)), 0);
+      F = loose(19.6, 36.1, 1.1); ball(M, F, 0, 0, 0.03, 0.075, 0.03, 0.035, C.leather, 1, 9); ball(M, F, -0.045, 0, 0.065, 0.03, 0.03, 0.05, mul(C.leather, 0.9), 1, 8);   // one shoe
+    } else {
+      A.ways.forEach((w, k) => channel(M, w, k)); if (reduced()) glints(M, A, 3, { x: m.w / 2, y: m.h / 2 });
+      pipe(M, m, 21.8, 3.2, 0.62, 1); pipe(M, m, 1.3, 13.0, 0.56, 2); pipe(M, m, 22.7, 35.6, 0.6, 3); pipe(M, m, 20.7, 17.6, 0.5, 4); pipe(M, m, 38.7, 30.6, 0.6, 5); pipe(M, m, 3.0, 31.7, 0.6, 6);
+      let F = W(18.4, 20.4); sack(M, W(17.4, 21.6), 0, 0.14, 7, C.wool); F = W(17.3, 20.3); rod(M, F, [0.05, 0.1, 0], [0.1, 0.02, 0.62], 0.011, C.oak, 0); rod(M, F, [0.1, 0.02, 0.62], [0.16, 0.03, 0.64], 0.012, C.oak, 0);   // her stick
+      F = W(18.6, 1.3); spade(M, F, 0, 0.13, 0.08, 2); rod(M, F, [0.3, 0.14, 0], [0.24, 0.02, 0.95], 0.012, C.oak, 0); for (let i = 0; i < 6; i++) rod(M, F, [0.2 + i * 0.036, 0.15, 0.0], [0.2 + i * 0.036, 0.145, 0.07], 0.006, mul(C.iron, 1.4), 6); rod(M, F, [0.19, 0.147, 0.07], [0.39, 0.147, 0.07], 0.009, mul(C.iron, 1.4), 6);
+      for (const [x, y, r, k] of [[22.4, 3.9, 0.3, 1], [17.6, 38.3, 0.26, 2], [5.4, 31.3, 0.3, 3], [34.0, 31.4, 0.34, 4], [1.6, 9.6, 0.24, 5]]) ball(M, loose(x, y, 0), 0, 0, 0, r, r * 0.8, 0.09, [0.135, 0.12, 0.09], 1, 14, { half: true, lump: k });   // the silt they dug out
+      // where the cooper's water comes in: a trough through the wall over his spoilt staves
+      F = W(17.4, 37.4); box(M, F, -0.11, 0.11, -0.02, 0.26, 0.66, 0.685, C.oakDark, 0); for (const s of [-1, 1]) box(M, F, s * 0.11 - 0.012, s * 0.11 + 0.012, -0.02, 0.26, 0.66, 0.76, C.oak, 0); box(M, F, -0.1, 0.1, 0, 0.255, 0.685, 0.695, [0.12, 0.15, 0.15], 7); for (let i = 0; i < 4; i++) rod(M, F, [-0.06 + i * 0.04, 0.262, 0.05], [-0.06 + i * 0.04, 0.258, 0.68], 0.006, [0.34, 0.38, 0.36], 7);
+      // the orchard's things, put by: a picking-ladder, and baskets one inside another
+      F = W(3.4, 26.3); for (const s of [-1, 1]) rod(M, F, [s * 0.15, 0.24, 0], [s * 0.07, 0.03, 1.12], 0.013, C.oak, 0); for (let i = 0; i < 7; i++) { const f = 0.1 + i * 0.13; rod(M, F, [-0.15 + 0.08 * f, 0.24 - 0.21 * f, 1.12 * f], [0.15 - 0.08 * f, 0.24 - 0.21 * f, 1.12 * f], 0.009, C.oak, 0); }
+      for (let i = 0; i < 4; i++) sheet(M, F, 14, 3, (u, v) => { const t = u * 6.283, q = 0.12 + 0.035 * v; return [0.5 + Math.cos(t) * q, 0.2 + Math.sin(t) * q, 0.01 + i * 0.07 + v * 0.14]; }, (u, v) => mul(C.withy, (Math.floor(u * 14) + Math.floor(v * 3) + i) % 2 ? 1 : 0.7), 1, F.N(0, 1, 0.1));
+      // where somebody was found out: what they had put in front of the hooks, thrown over
+      F = loose(37.5, 26.3, 0.6); box(M, F, -0.3, 0.3, -0.02, 0.02, 0, 0.42, C.oak, 0); for (const [a, z] of [[-0.25, 0.05], [0.25, 0.05], [-0.25, 0.37], [0.25, 0.37]]) rod(M, F, [a, 0.02, z], [a, 0.34, z - 0.02], 0.014, C.oakDark, 0); for (let i = 0; i < 8; i++) { const g = hash(i, 1, 91) * 6.28, a = (hash(i, 2, 91) - 0.5) * 1.1, b = -0.2 - hash(i, 3, 91) * 0.45; ball(M, F, a, b, 0.012, 0.03 + 0.02 * hash(i, 4, 91), 0.022, 0.018, mul(C.crock, 0.8 + 0.4 * hash(i, 5, 91)), 6, 5); }
+      // wool-sacks, where he fetched the wool from; and the pegs beside hers, with nothing on them
+      F = W(1.4, 12.6); sack(M, F, 0, 0.15, 9, C.wool); sack(M, F, -0.27, 0.14, 11, mul(C.wool, 0.9)); for (const y of [10.4, 12.3]) pegOnly(M, W(1.3, y));
+    }
   }
 
   // ---------------------------------------------------------------- the pass
@@ -343,18 +445,27 @@ const PROPS227A = (() => {
   const pass = {
     name: 'props227a', order: 26,
     init(gl) { for (let k = 0; k < 2; k++) { GLS.vao[k] = gl.createVertexArray(); gl.bindVertexArray(GLS.vao[k]); GLS.vbo[k] = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, GLS.vbo[k]); gl.bufferData(gl.ARRAY_BUFFER, 48, gl.DYNAMIC_DRAW); for (const [i, n, o] of [[0, 3, 0], [1, 3, 12], [2, 4, 24], [3, 2, 40]]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 48, o); } GLS.key[k] = ''; GLS.n[k] = 0; } gl.bindVertexArray(null); },
-    enabled(F) { return !!F.map && !F.outdoor && survey(F.map).list.length > 0 && !!ready(); },
+    enabled(F) { return !!F.map && !F.outdoor && (survey(F.map).list.length > 0 || !!ARCHED[placeOf(F.map)]) && !!ready(); },
     draw(gl, F) {
       if (!GLS.vao[0] || !ready()) return; const m = F.map, S = seen, c = Engine.cam, still = reduced();
+      const put = (k, M) => { gl.bindBuffer(gl.ARRAY_BUFFER, GLS.vbo[k]); gl.bufferData(gl.ARRAY_BUFFER, M.n ? M.f32() : new Float32Array(12), k ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); GLS.n[k] = M.n; };
       // the nearest that hums, near enough to see its cloth: that one cloth is drawn anew, twenty times a second
       let near = null, bd = 25; if (!still) for (const e of S.list) if (trembles(e)) { const d = (e.x - c.x) ** 2 + (e.y - c.y) ** 2; if (d < bd) { bd = d; near = e; } }
-      const key = S.sig + '#' + (near ? near.x + ',' + near.y : '');
-      if (GLS.key[0] !== key) { const M = new LIVED160.Mesh(); for (const e of S.list) draw(M, m, e, e === near ? { part: 'rest' } : null); marks(M, m); gl.bindBuffer(gl.ARRAY_BUFFER, GLS.vbo[0]); gl.bufferData(gl.ARRAY_BUFFER, M.f32(), gl.STATIC_DRAW); GLS.n[0] = M.n; GLS.key[0] = key; GLS.tick = -1; }
-      if (near) { const t = Math.floor((typeof G !== 'undefined' && G.time || 0) * 20); if (GLS.tick !== t || GLS.key[1] !== key) { GLS.tick = t; GLS.key[1] = key; const M = new LIVED160.Mesh(); draw(M, m, near, { part: 'cloth', sh: 0.011, t: t / 20 }); gl.bindBuffer(gl.ARRAY_BUFFER, GLS.vbo[1]); gl.bufferData(gl.ARRAY_BUFFER, M.f32(), gl.DYNAMIC_DRAW); GLS.n[1] = M.n; } }
+      const A = ARCHED[placeOf(m)], wet = !!(A && A.water) && !still, key = S.sig + '#' + (near ? near.x + ',' + near.y : '') + (still ? 's' : '');
+      if (GLS.key[0] !== key) {
+        const M = new LIVED160.Mesh(); GLS.parts = [];
+        const part = (x, y, r, fn) => { const n0 = M.n; fn(); if (M.n > n0) GLS.parts.push([n0, M.n - n0, x, y, r]); };
+        for (const e of S.list) part(e.x, e.y, 1, () => draw(M, m, e, e === near ? { part: 'rest' } : null));
+        if (A) { part(0, 0, 99, () => places(M, m, 0)); part(0, 0, 99, () => places(M, m, 1)); }
+        put(0, M); GLS.key[0] = key; GLS.tick = -1;
+      }
+      if (near || wet) { const t = Math.floor((typeof G !== 'undefined' && G.time || 0) * 20); if (GLS.tick !== t || GLS.key[1] !== key) { GLS.tick = t; GLS.key[1] = key; const M = new LIVED160.Mesh(); if (near) draw(M, m, near, { part: 'cloth', sh: 0.011, t: t / 20 }); if (wet) glints(M, A, t / 20, c); put(1, M); } }
       R3D.bindScene(gl, F); gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
       gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
       R3D.use(LIVED160.GLS.prog);
-      for (let k = 0; k < (near ? 2 : 1); k++) if (GLS.n[k]) { gl.bindVertexArray(GLS.vao[k]); gl.drawArrays(gl.TRIANGLES, 0, GLS.n[k]); }
+      const far = (m.fogDist || 12) + 1; GLS.drawn = 0; gl.bindVertexArray(GLS.vao[0]);
+      for (const [n0, n, x, y, r] of GLS.parts || []) if (r > 50 || Math.hypot(x - c.x, y - c.y) < far + r) { gl.drawArrays(gl.TRIANGLES, n0, n); GLS.drawn += n / 3; }
+      if ((near || wet) && GLS.n[1]) { gl.bindVertexArray(GLS.vao[1]); gl.drawArrays(gl.TRIANGLES, 0, GLS.n[1]); GLS.drawn += GLS.n[1] / 3; }
       gl.bindVertexArray(null);
     },
     dispose(gl) { try { for (let k = 0; k < 2; k++) { if (GLS.vbo[k]) gl.deleteBuffer(GLS.vbo[k]); if (GLS.vao[k]) gl.deleteVertexArray(GLS.vao[k]); } } catch (e) { /* fine */ } GLS.vbo = [null, null]; GLS.vao = [null, null]; GLS.key = ['', '']; },
@@ -391,6 +502,7 @@ const PROPS227A = (() => {
   }
 
   function wire() {
+    if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function (id) { try { const m = typeof G !== 'undefined' && G.maps && G.maps[id]; if (m && ARCHED[placeOf(m)]) heights(m); } catch (e) { warnOnce('ceilings', e); } return _l.apply(this, arguments); }; }
     try { pictures(); } catch (e) { warnOnce('pictures', e); }
     if (typeof R3D !== 'undefined' && R3D.addPass) { try { R3D.addPass(pass); R3D.on('frame', (F) => { hideNow = !!F && pass.enabled(F); }); } catch (e) { warnOnce('pass', e); } }
     if (typeof SPRITES21 !== 'undefined' && SPRITES21 && typeof SPRITES21.frame === 'function') {
@@ -399,6 +511,6 @@ const PROPS227A = (() => {
     }
   }
   if (typeof document !== 'undefined') wire();
-  return { NAMES, WHO, GLS, pass, pictures, things, draw, rise, tris: () => (GLS.n[0] + GLS.n[1]) / 3 };
+  return { NAMES, WHO, ARCHED, GLS, pass, pictures, things, draw, heights, rise, tris: () => (GLS.n[0] + GLS.n[1]) / 3 };
 })();
 if (typeof window !== 'undefined') window.PROPS227A = PROPS227A;
