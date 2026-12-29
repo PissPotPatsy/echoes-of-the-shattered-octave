@@ -80,7 +80,7 @@ for (const q of PACK.quests) for (const r of q.rules) for (const f of r.then) { 
     same([inst.ok, inst.errors, inst.warnings], [true, [], []], 'the pack installs with no error and no warning');
 
     // ---------------------------------------------------------------- the shut vault, three times over
-    const ORDERS = [[7, 5, 4, 1, 2, 3, 8, 6, 9], [1, 2, 3, 8, 6, 7, 5, 4, 9], [4, 5, 6, 7, 8, 3, 2, 1, 9]];
+    const ORDERS = process.env.UNDER227_ONLY === 'drains' ? [] : [[7, 5, 4, 1, 2, 3, 8, 6, 9], [1, 2, 3, 8, 6, 7, 5, 4, 9], [4, 5, 6, 7, 8, 3, 2, 1, 9]];
     for (const [k, order] of ORDERS.entries()) {
       const r = await page.evaluate(([order, k]) => {
         const o = { log: [], dirge: [], nine: [] }; const e0 = B.enter('unbound', true); if (!e0.ok) return { why: e0.why };
@@ -150,13 +150,15 @@ for (const q of PACK.quests) for (const r of q.rules) for (const f of r.then) { 
         const f4 = B.thing('f4'); if (!B.go(f4, W)) o.log.push('cannot walk to the bell'); B.use(f4); B.step(5); B.act(f4); o.bell = [B.on('d_bell'), B.inv('bell')]; o.at = Math.round(B.t);
         const peg = B.thing('peg'); if (peg) { B.use(peg); B.step(3); }
         // back past him: stand for his knock; and in half the plays, do not
-        const p = P(); p.x = 19.5; p.y = 9; p.homeX = p.x; p.homeY = p.y; let guard = 0; B.walk(18, 8.5, 0.4, W);
+        const p = P(); p.x = 19.5; p.y = 9; p.homeX = p.x; p.homeY = p.y; let guard = 0; B.walk(14.4, 7.4, 0.3, W);
         o.before = B.on('d_rang'); while (!B.on('d_still') && guard++ < 30 * 60) { quiet(); B.step(1); } o.still = B.on('d_still'); o.noRing = B.on('d_rang');
         if (rung) { Engine.cam.dir = Math.PI; B.step(40, { w: true, shift: true }); } o.rang = B.on('d_rang'); o.noise = +G.noise.toFixed(1);
         if (k === 3) { for (const e of G.ents) if (e.m227 && e.m227.id === 'proctor') killEnemy(e); B.step(3); }
         // home, standing still whenever he strikes
-        const careful = () => { near(); const v = P(); if (!v.dead && !rung && AIR227.holds(v)) { B.step(1); return true; } return false; };
-        const e = B.npc(); if (!B.go(e, { each: careful, max: 400 })) o.log.push('cannot walk home'); o.home = B.on('d_rang');
+        const careful = () => { near(); const v = P(); const c = Engine.cam, ahead = !v.dead && v.y < 25 && v.y > c.y - 1 && Math.hypot(v.x - c.x, v.y - c.y) < 5; if (!v.dead && (ahead || (!rung && AIR227.holds(v)))) { B.step(1); return true; } return false; };
+        // he turns at the top of the north drain; you go down after him
+        { const v = P(); let g = 0; if (!v.dead) B.walk(4.5, 11.4, 0.4, { each: careful }); while (!v.dead && v.y < 15 && g++ < 30 * 200) { near(); B.step(1); } }
+        const e = B.npc(); if (!B.go(e, { each: careful, max: 400 })) o.log.push('cannot walk home from ' + [Engine.cam.x.toFixed(1), Engine.cam.y.toFixed(1), P().x.toFixed(1), P().y.toFixed(1), P().state, G.state, Math.round(B.t)].join(' ')); o.home = B.on('d_rang');
         o.give = B.talk(); o.ask = B.options(); o.picked = B.pick(answer); o.reply = B.said().slice(-1)[0]; B.bye(); B.step(5); o.inv = [B.inv('bell'), B.inv('reedbell')]; o.done = B.on('d_done');
         if (/safest/.test(answer)) { o.asks = B.talk(); B.bye(); const g = B.thing('peg'); B.go(g, W); B.use(g); B.step(110); o.inv = [B.inv('bell'), B.inv('reedbell')]; o.done = B.on('d_done'); const back = B.thing('f4_back'); if (back) { B.use(back); B.step(3); } o.back = !!back; }
         o.last = B.talk(); B.bye(); o.end = Math.round(B.t); MODS.leave(); B.enter('drains', false); o.kept = [B.on('d_done'), !B.thing('f4')]; return o;
