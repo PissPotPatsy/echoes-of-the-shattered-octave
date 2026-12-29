@@ -587,7 +587,7 @@ GEAR  I inventory: Wear / Off armour · AR blunts blows, but heavy armour is lou
 TRADE  talk to merchants (Jabez, Vane, Vosk, Tam, Ignatius) and choose Buy… or Sell… · strongboxes and the fallen carry loot
 SAVE  Esc (or the SAVE button) opens Options: save to a session slot, copy a save code, or change Controls
 SOUND  V sound on/off · B music on/off
-DUNGEONS UNDER THE CITIES  five places to go down to, whenever you like: Options (Esc), or Extras on the title
+DUNGEONS UNDER THE CITIES  five places to go down to, outside the story: Options (Esc), or Extras on the title
 TOUCH  left thumb is a stick, right thumb drags to look, tap to use or strike · swipe across STRIKE to slash
 COMPANIONS  Part Four: ask Kaelen or Lyra at the camp fire to come with you · G gives orders (follow, wait, keep quiet) · X uses their ability · talk to them for more
 THE NARROW  the amber bar — keep it between the two marks. Above: hounds. Below: the Hush. A companion adds a little noise unless told to keep quiet.`;

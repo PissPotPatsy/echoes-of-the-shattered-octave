@@ -82,13 +82,14 @@ const PACK = {
   maps: [{ id: 'vault', name: 'The Shared Vault', w: 16, h: 10, floor: 't_flag', walls: ['t_stone'], rows: ['1'.repeat(16), '1S' + '.'.repeat(13) + '1', ...Array(6).fill('1' + '.'.repeat(14) + '1'), '1' + '.'.repeat(13) + 'X1', '1'.repeat(16)], startDir: 0,
     entities: [
       { kind: 'prop', sprite: 'tomb', id: 'd1', label: 'A shelf', look: LONG, x: 6.5, y: 3.5, if: { flag: 'q1', is: false }, voice: { kind: 'hum', hz: 131 } }, { kind: 'prop', sprite: 'grave', id: 'd1q', label: 'A shelf', look: 'Quiet.', x: 6.5, y: 3.5, if: { flag: 'q1' } },
-      { kind: 'prop', sprite: 'crates', id: 'crate', label: 'A crate', look: 'Only a crate.', x: 10.5, y: 3.5 }, { kind: 'prop', sprite: 'crates', id: 'crate2', label: 'Another', x: 8.5, y: 6.5 }, { kind: 'prop', sprite: 'sign', id: 'hook', label: 'A hook', x: 12.5, y: 5.5 },
+      { kind: 'prop', sprite: 'crates', id: 'crate', label: 'A crate', look: 'Only a crate.', x: 10.5, y: 3.5 }, { kind: 'prop', sprite: 'crates', id: 'slow', label: 'A long job', x: 4.5, y: 3.5 }, { kind: 'prop', sprite: 'crates', id: 'crate2', label: 'Another', x: 8.5, y: 6.5 }, { kind: 'prop', sprite: 'sign', id: 'hook', label: 'A hook', x: 12.5, y: 5.5 },
     ] }],
   items: [{ id: 'bell', name: 'A bell in wool', desc: 'You feel the tongue move.', kind: 'key', burden: { struck: true, noise: 4, says: 'It speaks.' } }],
   quests: [{ id: 'q', title: 'Two', rules: [
     { id: 'act', when: { type: 'use', thing: 'd1' }, once: false, then: [{ do: 'act', seconds: 2, lines: ['You pass the linen under the jaw.'], flag: 'q1', broken: 'You step back, and it goes on.' }] },
     { id: 'done', when: { type: 'state' }, if: { flag: 'q1' }, then: [say(LONG)] },
     { id: 'ask', when: { type: 'use', thing: 'hook' }, once: false, then: [{ do: 'ask', text: 'What do you hang here?', options: [{ text: 'Nothing.' }] }] },
+    { id: 'slow', when: { type: 'use', thing: 'slow' }, once: false, then: [{ do: 'act', seconds: 20, lines: ['You begin.'], flag: 'slow' }] },
     { id: 'still', when: { type: 'use', thing: 'crate2' }, then: [{ do: 'card', title: 'The vault', lines: ['You stand and wait for it to start again.'], after: 2 }] },
   ] }],
 };
@@ -128,8 +129,14 @@ const PACK = {
     const parse = await H.evaluate(() => [['ok_one:1z', 1], ['<b>:1z', 0], ['ok_one:zzzzzzzzzz', 0], ['x'.repeat(900), 0], [{}, 0], [null, 0], ['__proto__:1', 0], ['constructor:1', 1]].map(([v, n]) => MODS.theirMods(v).size === n)); ok(parse.every(Boolean), 'what a guest says of its packs is read as names and numbers only');
     await at(8.5, 7.6); await U.evaluate(() => interact()); await U.waitForFunction(() => Audio_.stilled && MODS.still(), null, { timeout: 15000 }); ok(await H.evaluate(() => Audio_.stilled && MODS.still()), 'the guest does the last of it, and both pages go still'); await H.waitForFunction(() => G.state === 'event', null, { timeout: 20000 });
     await U.waitForFunction(() => heard.includes('You stand and wait for it to start again.'), null, { timeout: 8000 }); ok(await U.evaluate(() => Audio_.stilled), 'the card is told to the guest when it comes, in the same silence'); await H.evaluate(() => document.querySelector('#event-panel button').click()); await U.waitForFunction(() => !Audio_.stilled && !MODS.still(), null, { timeout: 15000 }); ok(await H.evaluate(() => !Audio_.stilled), 'and both have their sound again');
+    // the host walks out while the guest is in the middle of an act; and the guest goes home in the middle of one: nothing of it stays
+    const bob = () => U.evaluate(async () => { await new Promise(r => setTimeout(r, 900)); let b = []; const w = currentWeapon; currentWeapon = function () { b.push(Engine.cam.bob); return w.apply(this, arguments); }; try { drawHUD(); } finally { currentWeapon = w; } return [!!document.getElementById('mods-act'), Math.max(...b) > 60, G.mapId]; });
+    const begin = async () => { await at(4.5, 4.6); await U.evaluate(() => interact()); await U.waitForFunction(() => document.getElementById('mods-act'), null, { timeout: 15000 }); await U.waitForTimeout(600); };
+    await begin(); await H.evaluate(() => MODS.leave()); await U.waitForFunction(() => G.mapId === 'clearing', null, { timeout: 20000 }); const out = await bob(); ok(!out[0] && !out[1], 'the host walks out in the middle of it: no bar, and the hands are up ' + JSON.stringify(out));
+    r = await go(); ok(r.ok, 'in again'); await U.waitForFunction(() => G.mapId === 'mod:two_of_us:vault', null, { timeout: 30000 }); await begin(); await U.evaluate(() => SYNC19.leave()); await U.waitForFunction(() => !SYNC19.isGuest(), null, { timeout: 15000 }); const home = await bob(); ok(!home[0] && !home[1], 'the guest goes home in the middle of one: nor there ' + JSON.stringify(home));
+    await H.waitForFunction(() => !SYNC19.active(), null, { timeout: 15000 }); await U.evaluate(() => { try { NET19.leave(); } catch (e) { /* gone */ } }); await H.evaluate(() => { try { NET19.leave(); } catch (e) { /* gone */ } }); await H.waitForTimeout(800);
     // the host stands inside when a guest with another version of the file comes: it is told, and is not left in a place that is not the host's
-    await leave(); await U.evaluate((p) => { MODS.install(p); heard.length = 0; }, other); const code = await H.evaluate(async () => (await NET19.host({ transport: __relayT(), name: 'Host Tester' })).code);
+    await U.evaluate((p) => { MODS.install(p); heard.length = 0; }, other); const code = await H.evaluate(async () => (await NET19.host({ transport: __relayT(), name: 'Host Tester' })).code);
     await U.evaluate(async (c) => { await NET19.join(c, { transport: __relayT(), name: 'Guest Tester' }); }, code); await U.waitForFunction(() => heard.some(t => /Both of you need the same file/.test(t)) && !SYNC19.isGuest(), null, { timeout: 60000 }); ok(await U.evaluate(() => G.mapId.indexOf('mod:') !== 0), 'a guest with another version leaves a host who stands inside, and is told why');
     const errs = [...host.errors, ...guest.errors]; ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
     console.log(`${passed} passed, 0 failed`);

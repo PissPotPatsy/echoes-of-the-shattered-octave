@@ -139,6 +139,17 @@ async function go(page) { await page.locator('#c-go').click(); await page.locato
     check(mk.n1 === 3 && mk.n2 === 5 && mk.stock1 !== mk.stock0, 'the next markets have 3 and 5 stalls and another stock (' + mk.n1 + ',' + mk.n2 + ')');
     check(mk.green === 0 && mk.greenMap === 0 && mk.greenLines === 0 && mk.greenFolk === null, 'after the Greening: no stalls, no Oakhaven entry lines, no townsfolk lines');
 
+    // (Phase 227) through a door before the lines were spoken: they are not lost for the day, and nothing is said twice
+    const door = await page.evaluate(async () => {
+      const C = CALENDAR11, wait = ms => new Promise(r => setTimeout(r, ms)), said = []; const ob = new MutationObserver(l => { for (const m of l) for (const n of m.addedNodes) said.push(n.textContent); }); ob.observe(document.querySelector('#msgs'), { childList: true });
+      const d0 = G.day, f0 = Object.assign({}, G.flags); delete G.flags.greening; G.day = 803; G.state = 'play'; const all = C.entryLines('oakhaven').map(l => l[0]), n = t => said.filter(q => q === t).length;
+      loadMap('oakhaven'); loadMap('tavern'); await wait(1400 + all.length * 900); const lost = all.filter(n).length; loadMap('oakhaven'); await wait(600 + all.length * 900); const first = all.map(n); loadMap('tavern'); loadMap('oakhaven'); await wait(600 + all.length * 900); const second = all.map(n);
+      said.length = 0; G.day = 811; loadMap('tavern'); loadMap('oakhaven'); await wait(300); loadMap('tavern'); loadMap('oakhaven'); const B = C.entryLines('oakhaven').map(l => l[0]); await wait(900 + B.length * 900); loadMap('tavern'); loadMap('oakhaven'); await wait(900 + B.length * 900); const quick = B.map(n);
+      ob.disconnect(); G.day = d0; for (const k of Object.keys(G.flags)) if (!(k in f0)) delete G.flags[k]; Object.assign(G.flags, f0); return { lines: all.length, lost, first, second, quick };
+    });
+    check(door.lines >= 2 && door.lost === 0 && door.first.every(k => k === 1), 'a door taken before the lines were spoken does not lose them for the day ' + JSON.stringify(door));
+    check(door.second.every(k => k === 1), 'and once spoken they are not said again that day'); check(door.quick.every(k => k === 1), 'in and out and in again while they were being said: each of them once ' + JSON.stringify(door.quick));
+
     // ---------------- 1c. Rota and Canopy lines, before and after the Greening
     const hl = await page.evaluate(() => {
       const C = CALENDAR11, r = {}; G.flags = Object.assign({}, G.flags); delete G.flags.greening; G.tod = 0.6;

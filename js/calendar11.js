@@ -114,7 +114,7 @@ const CALENDAR11 = (function () {
   const moonSpawnMult = (d) => (cfg.events ? MOON_SPAWN[moonIndex(d)] : 1);
 
   // ================================================================ event lines (1)
-  const shownKey = {};                                  // day:map -> true, so an entry line is said once a visit
+  const shownKey = {}, coming = {};                     // day:map:line -> true: spoken that day; and waiting its turn to be
   const folkId = (id) => id === 'townsman' || id === 'townswoman';
   function entryLines(mapId) {
     const out = [], d = dayNo();
@@ -133,11 +133,10 @@ const CALENDAR11 = (function () {
   const MARKET_FOLK = ['Market day. Take the good honey before the Boar\'s cook does.', 'Prices are fair on Massday. Everyone is watching everyone else\'s scales.', 'The stalls come up at dawn and are gone by dark. Funny how quiet a busy place can be.'];   // [PROPOSED]
   function sayEntry(mapId) {
     if (!cfg.events || !hasG() || typeof msg !== 'function') return;
-    const key = dayNo() + ':' + mapId + ':' + (greened() ? 'g' : 'o');
-    if (shownKey[key]) return;
-    const lines = entryLines(mapId); if (!lines.length) return;
-    shownKey[key] = true;
-    lines.forEach(([t, c], i) => setTimeout(() => { try { if (G.mapId === mapId) msg(t, c, 7500); } catch (e) { /* cosmetic */ } }, i * 900));
+    // a line is marked as it is spoken, not as you come in: through a door before its turn, it is still to be said (Phase 227)
+    const key = dayNo() + ':' + mapId + ':' + (greened() ? 'g' : 'o') + ':';
+    const lines = entryLines(mapId).filter(([t]) => !shownKey[key + t] && !coming[key + t]);
+    lines.forEach(([t, c], i) => { coming[key + t] = true; setTimeout(() => { delete coming[key + t]; try { if (G.mapId === mapId && !shownKey[key + t]) { shownKey[key + t] = true; msg(t, c, 7500); } } catch (e) { /* cosmetic */ } }, i * 900); });
   }
   // one line per (day, speaker) from the generic townsfolk, Oakhaven only and only before the Greening
   function folkLine(e) {

@@ -648,14 +648,14 @@ const MODS = (() => {
     const wasOn = existing >= 0 ? lib.mods[existing].on : true;
     if (existing >= 0) { deactivate(lib.mods[existing].mod); lib.mods.splice(existing, 1); r.replaced = true; }
     const rec = { id: r.mod.id, on: opts.enabled === undefined ? wasOn : !!opts.enabled, mod: r.mod };
-    lib.mods.push(rec); if (rec.on) activate(rec.mod); syncMaps(); persist(); tellHost();
+    lib.mods.push(rec); if (rec.on) activate(rec.mod); syncMaps(); giveBack(); persist(); tellHost();
     return r;
   }
   function setEnabled(id, on) {
     settle(); const rec = lib.mods.find(m => m.id === id); if (!rec) return false;
     if (!on && insideMod(id)) return false; // leave the dungeon first
     rec.on = !!on; if (on) activate(rec.mod); else deactivate(rec.mod);
-    syncMaps(); persist(); tellHost(); return true;
+    syncMaps(); giveBack(); persist(); tellHost(); return true;
   }
   function remove(id) {
     settle(); const i = lib.mods.findIndex(m => m.id === id); if (i < 0) return false;
@@ -779,10 +779,23 @@ const MODS = (() => {
   }
   // keep the live world in step when a mod is toggled, imported or removed
   // a pack's thing in a pocket, the strongbox or the watch's evidence chest goes when the pack does: the game's own panels ask ITEMS for every slot
+  // What went is remembered among the pack's own flags, by number, and is given back when the pack is (its flags remember that you had it).
+  const KEPT_RE = /^mod:([a-z][a-z0-9_]{2,23}):k_([a-z][a-z0-9_]{0,23})_(\d{1,2})$/;
+  function keepIn(flags, slots) {   // slots: of things no pack that is on knows
+    for (const s of slots) {
+      const q = s && typeof s.id === 'string' && /^mod:([a-z][a-z0-9_]{2,23}):([a-z][a-z0-9_]{0,23})$/.exec(s.id); if (!q || q[1] === '_draft') continue;
+      let n = Math.max(1, Math.min(99, s.n | 0)); for (const k of Object.keys(flags)) { const w = KEPT_RE.exec(k); if (w && w[1] === q[1] && w[2] === q[2]) { n = Math.min(99, n + (+w[3])); delete flags[k]; } }
+      flags['mod:' + q[1] + ':k_' + q[2] + '_' + n] = true;
+    }
+  }
+  function giveBack() {
+    if (typeof G === 'undefined' || !G.player || !G.flags || guest()) return;
+    for (const k of Object.keys(G.flags)) { const w = KEPT_RE.exec(k), id = w && fullId(w[1], w[2]); if (!w || G.flags[k] !== true || !has(ITEMS, id)) continue; delete G.flags[k]; if (!(ITEMS[id].key && G.has(id))) G.give(id, ITEMS[id].key ? 1 : +w[3]); }
+  }
   function emptyPockets() {
     const p = typeof G !== 'undefined' && G.player; if (!p || typeof ITEMS === 'undefined') return;
     const known = s => !s || typeof s.id !== 'string' || s.id.indexOf('mod:') !== 0 || has(ITEMS, s.id), ev = p.crime && p.crime.evidence;
-    for (const o of [p, ev]) if (o) { for (const k of ['inv', 'houseStorage']) if (Array.isArray(o[k])) o[k] = o[k].filter(known); for (const k in o.armor || {}) if (!known({ id: o.armor[k] })) delete o.armor[k]; }
+    for (const o of [p, ev]) if (o) { for (const k of ['inv', 'houseStorage']) if (Array.isArray(o[k])) { if (G.flags) keepIn(G.flags, o[k].filter(s => !known(s))); o[k] = o[k].filter(known); } for (const k in o.armor || {}) if (!known({ id: o.armor[k] })) delete o.armor[k]; }
   }
   function syncMaps() {
     emptyPockets();
@@ -975,6 +988,8 @@ const MODS = (() => {
     return guest() ? guestStill : waiting() || (hushedCard && G.state === 'event');
   }
   function keepStill() {   // every frame, in every state: asked for again while it lasts, given back when it is over
+    if ((ACT || actHere) && (G.dead || G.state === 'dead' || G.state === 'title' || G.state === 'ending')) dropAct();
+    if (hushedCard && G.state !== 'event') hushedCard = false;   // shut: the next card is not that one
     const q = quiet227(); if (!q && !stillOn) return;
     const air = AIR();   // the pack's voices stop with everything else, and take up afterwards where their clock stood
     if (q && airOn && air) { stillAir = { map: G.map, at: air.give ? air.give() : null }; air.leave(); airOn = false; }
@@ -1032,11 +1047,17 @@ const MODS = (() => {
     if (!done) { if (a.f.broken) speak(a.f.broken); return; }
     setFlag(a.mod, a.f.flag); settled227(a.mod, null, a.at); pump();
   }
+  // held: the Proctor's press on your neck, the Legionnaire's hands on you. Neither takes any health, and nobody finishes anything in them.
+  function gripped(mate) {
+    try { if (typeof PRESS219 !== 'undefined' && (mate ? PRESS219.G2 && PRESS219.G2.by : PRESS219.held())) return true; } catch (e) { /* none */ }
+    try { return typeof SEIZE205 !== 'undefined' && !!(mate ? SEIZE205.G2 && SEIZE205.G2.by : SEIZE205.S.by); } catch (e) { return false; }
+  }
   function tickAct(dt) {
     const a = ACT; if (!a) return;
     const g = a.guest && SY() ? SY().guestHere() : null, ps = g && typeof PARTNER19 !== 'undefined' && PARTNER19.S ? PARTNER19.S.pp : null; if (a.guest && !g) { ACT = null; bar227(-1); return; }
     const c = g || Engine.cam, hp = g ? (ps ? ps.hp : 0) : G.player.hp;   // the seconds of a companion's act are counted here, from where the companion stands
     if (!a.began) Object.assign(a, { began: true, x: c.x, y: c.y, hp, clock: G.time, dt: 0, map: G.map });
+    else if (gripped(a.guest)) { endAct(false); return; }
     // moved, struck, or something was opened over it (the world's clock runs on under a panel; this step does not come)
     else if (a.map !== G.map || G.dead) { ACT = null; bar227(-1); return; }
     else if (Math.hypot(c.x - a.x, c.y - a.y) >= 0.6 || hp < a.hp - 0.9 || (!a.guest && G.time - a.clock > dt * 1.5 + 0.01)) { endAct(false); return; }
@@ -1082,8 +1103,11 @@ const MODS = (() => {
   function tickGuest(dt) { const mod = here227(), air = AIR(); if (!mod) return;
     if (G.flags['mod:' + mod.id + ':h'] !== undefined && G.flags['mod:' + mod.id + ':h'] !== H(mod) && !parted) { parted = true; msg(NOTSAME, 'warn', 9000); SY().leave(); return; }   // the host stands in another version of it
     if (air && !quiet227()) air.tick(dt); hands(dt, false); if ((look227 -= dt) <= 0) { look227 = 0.25; show227(G.map, mod); } }
+  // nothing of an act or a stillness stays on the screen: the bar goes and the hands come up. On going anywhere, on death and the title, and
+  // when the two of you part (the host's page tells a companion of its act only while both are below)
+  function dropAct() { ACT = null; actHere = guestStill = false; bar227(-1); }
   function arrive227() {
-    PANELS.length = 0; hushedCard = false; if (ACT) { ACT = null; bar227(-1); } look227 = 0; if (lifted) G.noise = Math.max(0, G.noise - lifted); lifted = 0; hunt = 0;   // (what the air added stays behind in it)
+    PANELS.length = 0; hushedCard = false; dropAct(); look227 = 0; if (lifted) G.noise = Math.max(0, G.noise - lifted); lifted = 0; hunt = 0;   // (what the air added stays behind in it)
     BURDEN.clear(); lastHp = G.player ? G.player.hp : 0;
     const air = AIR(), mod = here227(); if (!mod) { if (airOn && air) air.leave(); airOn = false; return; }
     lateWire(); stillAir = null;
@@ -1164,7 +1188,7 @@ const MODS = (() => {
   function wireCoop() {
     const y = SY(); if (!y || !y.extend) return;
     y.onGuestAction(guestUses);
-    y.on('join', i => { if (i && i.side === 'guest') { heardRing = -1; parted = false; guestStill = false; actHere = false; tellHost(); } }); y.on('leave', () => { theirs = null; });
+    y.on('join', i => { if (i && i.side === 'guest') { heardRing = -1; parted = false; guestStill = false; actHere = false; tellHost(); } }); y.on('leave', () => { theirs = null; if (actHere || guestStill || (ACT && ACT.guest)) dropAct(); });
     y.extend('m227', {
       host: () => { if (!here227()) return undefined; const air = AIR(), o = { r: rung }; if (ACT) { o.k = Math.round(ACT.t / ACT.f.seconds * 100); if (ACT.guest) o.g = 1; } if (quiet227()) o.q = 1; if (airOn && air && air.give) o.air = air.give(); return o; },
       guest: d => {   // numbers only, and each looked at
@@ -1328,7 +1352,7 @@ const MODS = (() => {
       restoreGame = function (d) {
         let note = ''; settle();
         try { note = sanitizeSave(d); } catch (e) { console.warn('mods: save check failed', e); }
-        const r = _restore.apply(this, arguments);
+        const r = _restore.apply(this, arguments); try { giveBack(); } catch (e) { console.warn('mods: giving back failed', e); }
         if (note) { try { msg(note, 'warn', 8000); } catch (e) { /* cue only */ } }
         return r;
       };
@@ -1369,6 +1393,8 @@ const MODS = (() => {
       const v = flags[k];
       if (k === 'mod:ret') { if (typeof v !== 'string' || v.length > 80) delete flags[k]; } else if (/^mod:[a-z0-9_]+:h$/.test(k)) { if (!(typeof v === 'number' && isFinite(v))) delete flags[k]; } else if (v !== true) delete flags[k];
     }
+    // the game's own reading of a save drops what it does not know: what a pack that is away has in it is remembered first
+    if (flags && d.player && typeof d.player === 'object') for (const k of ['inv', 'houseStorage']) if (Array.isArray(d.player[k])) keepIn(flags, d.player[k].filter(s => s && typeof s.id === 'string' && s.id.indexOf('mod:') === 0 && !has(ITEMS, s.id)));
     const usable = id => {
       const p = /^mod:([a-z][a-z0-9_]{2,23}):([a-z][a-z0-9_]{0,23})$/.exec(id); if (!p) return false;
       const mod = findActive(p[1]); if (!mod || !mod.maps.some(m => m.id === p[2])) return false;
@@ -1467,7 +1493,7 @@ const MODS = (() => {
   // ------------------------------------------------------------------ the Mod dungeons panel
   const OURS = [   // [the map's id, its name, what it is in one line]
     { id: 'under_oakhaven', version: '2.0.0', name: 'Under Oakhaven', dungeons: [['unbound', 'The shut vault', 'Nine of the town\'s dead are humming down there. Somebody has to quiet them.'], ['drains', 'The town drains', 'A bell is hidden from the Synod, and a man is listening for it.']] },
-    { id: 'under_cinderhold', version: '2.0.0', name: 'Under Cinderhold', dungeons: [['wall', 'The Nine Hundred\'s Wall', 'A shift is still on, because nobody ever knocked it off.'], ['warm', 'The Warm Wall', 'The hottest rock in the Tiers, and the cold people who sit at it.']] },
+    { id: 'under_cinderhold', version: '2.0.0', name: 'Under Cinderhold', dungeons: [['wall', 'The Nine Hundred\'s Wall', 'A shift is still on, because nobody ever knocked it off.'], ['warm', 'The Warm Wall', 'The hottest rock in the Tiers, and the people whose own heat has gone out.']] },
     { id: 'under_sandglass_bazaar', version: '2.0.0', name: 'Under Sandglass Bazaar', dungeons: [['sandway', 'The sand-way', 'An old road where the sand says when to walk, when to hurry and when to hide.']] },
   ];
   async function fetchOurs(id) {
@@ -1492,13 +1518,15 @@ const MODS = (() => {
     const wrap = shell(md.name), row = el('div', { class: 'mods-row' }), b = (id, t, f) => { const q = el('button', { class: 'dfbtn small', id }, t); q.onclick = f; row.appendChild(q); };
     const go = btn => { const q = document.getElementById(btn); if (!q) return; closeModal(); q.click(); going = { mod: modId, map: md.id }; };
     wrap.appendChild(el('p', { class: 'mods-msg' }, 'Somebody has to go down. Begin a traveller, or load one, and you will be taken to the stair.'));
-    if (typeof G !== 'undefined' && G.player && G.map && !whyNot()) b('mods-goon', 'Go on with ' + G.player.name, () => { closeModal(); hide('#title'); G.state = 'play'; const r = enter(modId, md.id); if (!r.ok) msg(r.why, 'warn', 6000); });
+    if (typeof G !== 'undefined' && G.player && G.map && !whyNot()) b('mods-goon', 'Go on with ' + G.player.name, () => { closeModal(); hide('#title'); G.state = 'play'; descend(modId, md.id); });
     b('mods-begin', 'Begin a new traveller', () => go('btn-new')); b('mods-load', 'Load a saved game', () => go('btn-load')); b('mods-back', 'Back', () => renderModsPanel()); wrap.appendChild(row);
   }
   function goDown() {   // every step: nothing to do unless somebody chose a dungeon on the title
     if (!going) return; if (G.state === 'title') { going = null; return; } if (G.state !== 'play' || !G.map || !G.player) return;
-    const g = going; going = null; const r = enter(g.mod, g.map); if (!r.ok) msg(r.why, 'warn', 6000);
+    const g = going; going = null; descend(g.mod, g.map);
   }
+  // whoever is below already (he left for the title from there, or his save was made there) comes up first: a place is alive only when it is entered
+  function descend(modId, mapLocal) { if (G.mapId.indexOf('mod:') === 0) leave(); const r = enter(modId, mapLocal); if (!r.ok) msg(r.why, 'warn', 6000); }
   function renderModsPanel(note) {
     settle(); const top = onTitle(), wrap = shell('Dungeons under the cities'), inside = !top && G.mapId.indexOf('mod:') === 0;
     const out = el('div', { class: 'mods-msg', id: 'mods-out', role: 'status' }); if (note) { out.textContent = note; }
