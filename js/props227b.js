@@ -223,9 +223,9 @@ void main() {
   const GL = { prog: null, vao: null, vbo: null, u: null, n: 0 };
   const reduced = () => { try { return !!GFX.reduceMotion; } catch (e) { return false; } }, low = () => { try { return GFX.preset === 'low' || GFX.preset === 'original'; } catch (e) { return false; } };
   const SAND = [0.93, 0.78, 0.54], DUST = [0.62, 0.58, 0.53];
-  // the nearest cells the sand comes down in: about one open cell in three, always the same ones, and never a lee
+  // the cells the sand comes down in: about two open cells in five, always the same ones, and never a lee. Of those, the nearest in front of you, then the rest
   function leaks(m, c, A, k) {
-    const out = [], R = 8; for (let y = Math.floor(c.y) - R; y <= c.y + R; y++) for (let x = Math.floor(c.x) - R; x <= c.x + R; x++) { if (x < 0 || y < 0 || x >= m.w || y >= m.h || m.get(x, y) || h2(x, y, 227) > 0.42 || A.inLee(x + 0.5, y + 0.5)) continue; const px = x + 0.25 + h2(x, y, 1) * 0.5, py = y + 0.25 + h2(x, y, 2) * 0.5, d = Math.hypot(px - c.x, py - c.y); if (d < 0.55) continue; out.push({ x: px, y: py, d, f: h2(x, y, 3) * PI }); }
+    const out = [], R = 8; for (let y = Math.floor(c.y) - R; y <= c.y + R; y++) for (let x = Math.floor(c.x) - R; x <= c.x + R; x++) { if (x < 0 || y < 0 || x >= m.w || y >= m.h || m.get(x, y) || h2(x, y, 227) > 0.42 || A.inLee(x + 0.5, y + 0.5)) continue; const px = x + 0.25 + h2(x, y, 1) * 0.5, py = y + 0.25 + h2(x, y, 2) * 0.5, d = Math.hypot(px - c.x, py - c.y); if (d < 0.55) continue; const ahead = ((px - c.x) * Math.cos(c.dir || 0) + (py - c.y) * Math.sin(c.dir || 0)) / d; out.push({ x: px, y: py, d: ahead > 0.35 ? d : d + 20, f: h2(x, y, 3) * PI }); }
     out.sort((a, b) => a.d - b.d); return out.slice(0, k);
   }
   function build(m, c) {

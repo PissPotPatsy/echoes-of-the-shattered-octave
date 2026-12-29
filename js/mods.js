@@ -686,7 +686,7 @@ const MODS = (() => {
       reg.npcs.push(k);
     }
     // a lived-in room (js/lived160.js): under the map's own namespaced id, and `own`, so nobody of the game's comes to sit in it
-    if (typeof LIVED160 !== 'undefined' && LIVED160.ROOMS) for (const md of mod.maps) if (md.room) { const k = fullId(mod.id, md.id); LIVED160.ROOMS[k] = { kind: md.room.kind, ceil: md.room.ceil, seats: md.room.seats, own: true }; reg.rooms.push(k); }
+    if (typeof LIVED160 !== 'undefined' && LIVED160.ROOMS) for (const md of mod.maps) if (md.room) { const k = fullId(mod.id, md.id); LIVED160.ROOMS[k] = { kind: md.room.kind, ceil: md.room.ceil, seats: md.room.seats, own: true, blackout: true }; reg.rooms.push(k); }
     registered.set(mod.id, reg);
   }
   function deactivate(mod) {

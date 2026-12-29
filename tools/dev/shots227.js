@@ -56,7 +56,7 @@ const args = process.argv.slice(2), RAW = args.includes('--raw'), [OUT, LIST, ..
     for (let i = 0; i < 4; i++) { await page.waitForTimeout(60); await page.evaluate((k) => S7.frame(k), !!v.words); }
     const clip = await page.evaluate(() => { const c = [...document.querySelectorAll('canvas')].filter((q) => q.offsetWidth > 300).sort((p, q) => q.offsetWidth * q.offsetHeight - p.offsetWidth * p.offsetHeight)[0].getBoundingClientRect(); return { x: c.x, y: c.y, width: c.width, height: c.height }; });
     for (let n = 0; n < (v.film || 1); n++) { if (n) { await page.evaluate((s) => { S7.step(s); S7.frame(true); }, v.step || 0.2); } await page.screenshot({ path: path.join(OUT, v.film ? `${v.name}-${String(n).padStart(3, '0')}.jpg` : `${v.name}.jpg`), type: 'jpeg', quality: 86, clip }); }
-    console.log(v.name);
+    console.log(v.name, process.env.WHY ? JSON.stringify(await page.evaluate(() => ({ st: AIR227.S.on, same: AIR227.S.map === G.map, sw: AIR227.swell(), n: PROPS227B.build(G.map, Engine.cam).length / 9, preset: GFX.preset, passes: R3D.passes().map((q) => q.name).join(), modded: G.map.modded, ents: G.ents.filter((e) => e.kind === 'npc' && !e.hidden).map((e) => [e.sprite, e.x.toFixed(1), e.y.toFixed(1), e.scale, e.animLift, e.animSY]) }))) : '');
   }
   await browser.close();
 })().catch((e) => { console.error(e); process.exit(1); });
