@@ -359,10 +359,10 @@ function enemyExtra(e, dt, dist, canSee) {
     }
   }
 }
-// one of a foe's brood, let go beside it, four at the most (Phase 226: js/weaver226.js shakes its own loose)
-function summonOne(e, d) {
+// one of a foe's brood, let go beside it, four at the most (Phase 226: js/weaver226.js shakes its own loose; out: it is seen to come out of the one that lets it go, js/telegraphs.js)
+function summonOne(e, d, out) {
   if (G.ents.filter(o => o.kind === 'enemy' && o.type === d.summon && !o.dead && !o.hidden).length >= 4) return;
-  for (let i = 0; i < 8; i++) { const a = rnd(0, 6.28), x = e.x + Math.cos(a) * 1.4, y = e.y + Math.sin(a) * 1.4; if (solidAt(x, y)) continue; const s = hydrate({ kind: 'enemy', type: d.summon, x, y }); s.state = 'chase'; s.alertT = 8; G.ents.push(s); msg(e.type === 'broodmother' ? 'The Brood-Mother\'s egg-sac splits along one seam, and a weaverling drops out of it running.' : 'The Weaver pulls a thread out of its shroud, and the thread runs at you on eight legs.', 'bad', 3500); Audio_.sfx.hound(); break; }
+  for (let i = 0; i < 8; i++) { const a = rnd(0, 6.28), x = e.x + Math.cos(a) * 1.4, y = e.y + Math.sin(a) * 1.4; if (solidAt(x, y)) continue; const s = hydrate({ kind: 'enemy', type: d.summon, x, y }); s.state = 'chase'; s.alertT = 8; if (out) s._outOf = e; G.ents.push(s); msg(e.type === 'broodmother' ? 'The Brood-Mother\'s egg-sac splits along one seam, and a weaverling drops out of it running.' : 'The Weaver pulls a thread out of its shroud, and the thread runs at you on eight legs.', 'bad', 3500); Audio_.sfx.hound(); break; }
 }
 function wgBossDown(e) {
   const f = G.flags;

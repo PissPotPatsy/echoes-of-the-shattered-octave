@@ -10,13 +10,28 @@
 //      code(e) / heard(e, n)      what it is doing, as a number from 0 to 31, for a co-op guest (js/sync19.js)
 //      told(e, n)                 (Phase 226) of a blow of n that has landed, how much it takes: what the message says (js/game.js, js/partner19.js)
 //      show(e)                    the picture of it: { mv, u } or { walk } or { stand } or null (js/moves221.js)
+//
+//  (Phase 226) And its end is seen. For two seconds after one of them falls, the lines that can wait do: that you have reached a level,
+//  that your best time and its ghost are kept, that a trophy is yours, that the logbook has been written in; and the banner of a quest
+//  that is done (js/flourish11.js asks falling()). What is said of the fall itself is said at once. Then they come, in their order.
 //  A fight that has not signed in leaves its foe as it was.
 // ============================================================
 const FIGHTS225 = (() => {
   const all = Object.create(null);
   const of = (e) => (e && e.def && e.def.own && all[e.def.own]) || null;
   const ask = (e, k, no, ...a) => { const f = of(e); if (!f || !f[k]) return no; const r = f[k](e, ...a); return r == null ? no : r; };
+  const FALL = 2, CAN_WAIT = /^You have learned enough from your travels|^You have grown quiet enough|^Level [^.]{1,20}\. Open Character|Your ghost is kept|is yours to keep\b|^Your logbook has been updated/;
+  let left = 0; const kept = [];
+  const letGo = () => { left = 0; while (kept.length) { const [f, me, a] = kept.shift(); try { f.apply(me, a); } catch (e) { /* no HUD */ } } };
+  if (typeof killEnemy === 'function' && typeof msg === 'function') {
+    const _ke = killEnemy; killEnemy = function (e) { const f = of(e); if (f && f.step) left = FALL; return _ke.apply(this, arguments); };
+    const _m = msg; msg = function (t) { if (left > 0 && !G.dead && CAN_WAIT.test(String(t))) { kept.push([_m, this, arguments]); return undefined; } return _m.apply(this, arguments); };
+    const _up = update; update = function (dt) { const r = _up.apply(this, arguments); if (left > 0 && ((left -= dt) <= 0 || G.dead)) letGo(); return r; };
+    const _l = loadMap; loadMap = function () { letGo(); return _l.apply(this, arguments); };
+    const _r = restoreGame; restoreGame = function () { kept.length = 0; left = 0; return _r.apply(this, arguments); };
+  }
   return {
+    falling: () => left > 0,
     add(name, f) { all[name] = f; }, of, names: () => Object.keys(all),
     step: (e, dt, dist, see) => !!ask(e, 'step', false, dt, dist, see),
     code: (e) => ask(e, 'code', 0) & 31,

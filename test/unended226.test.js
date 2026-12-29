@@ -176,6 +176,17 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       console.log('  ms: ' + JSON.stringify(r)); assert.ok(r.with - r.without < 0.3 && r.hudDark - r.hud < 3, JSON.stringify(r));
     });
 
+    await step('what it draws over the view lies behind your own hands, under the 3D view too', async () => {
+      const b2 = await chromium.launch({ headless: true, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+      try {
+        const p2 = await (await b2.newContext({ viewport: { width: 1280, height: 800 } })).newPage(); await p2.addInitScript(() => { window.__r3d21 = { automation: true, force: true }; }); await p2.goto(URL_); await p2.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title', null, { timeout: 180000 });
+        const hit = (q) => p2.locator(q).first().dispatchEvent('click'); await p2.evaluate(() => { GFX.illustratedScreens = false; }); await hit('#btn-new'); await p2.locator('#cname').fill('Held'); await hit('#c-next'); await hit('.classlist button'); await hit('#c-next'); await hit('#c-next');
+        for (let i = 0; i < 20 && !(await p2.locator('#c-go').count()); i++) { const c = p2.locator('#create-panel .list button').first(); if (await c.count()) await c.dispatchEvent('click'); else await p2.locator('#create-panel button').filter({ hasText: /Continue|Begin|Confirm|Accept/ }).first().dispatchEvent('click'); }
+        await hit('#c-go'); await hit('#btn-intro-skip'); await p2.waitForFunction(() => G.state === 'play');
+        const r = await p2.evaluate(() => { window.requestAnimationFrame = () => 0; PRESETS.apply('cinematic'); R3D.setMode('on'); if (!G.player.weapons.includes('sword')) G.player.weapons.push('sword'); G.player.weapon = G.player.weapons.indexOf('sword'); for (let i = 0; i < 40; i++) { update(1 / 60); render(); } const ctx = Engine.ctx, W = ctx.canvas.width, k = W / VW, H = Math.floor(VIEW_H * k); const cnt = () => { const d = ctx.getImageData(0, 0, W, H).data; let red = 0, right = 0; for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) { const o = (y * W + x) * 4; if (d[o] > 200 && d[o + 1] < 30 && d[o + 2] < 30 && d[o + 3] > 200) { red++; if (y > H * 0.6 && x > W * 0.7) right++; } } return [red / (W * H / 4), right / (W * H * 0.12 / 4)].map((v) => +v.toFixed(3)); }; const paint = (c) => { c.fillStyle = '#ff0000'; c.fillRect(0, 0, VW, VIEW_H); }; ctx.save(); BODY21.under(paint); const a = cnt(); paint(ctx); const b = cnt(); ctx.restore(); const t = []; for (let i = 0; i < 20; i++) { const s = performance.now(); BODY21.under(paint); t.push(performance.now() - s); } t.sort((x, y) => x - y); return { r3d: R3D.active(), under: a, over: b, ms: +t[10].toFixed(2) }; });
+        console.log('  ' + JSON.stringify(r)); assert.ok(r.r3d && r.over[0] > 0.99 && r.under[0] > 0.6 && r.under[0] < 0.97 && r.under[1] < 0.75, JSON.stringify(r));
+      } finally { await b2.close(); }
+    });
     assert.equal(errors.length, 0, errors.slice(0, 3).join(' | ')); console.log('PASS no page errors');
   } catch (e) { failed++; console.log('FAIL ' + (e.stack || e)); } finally { await browser.close(); }
   console.log(passed + ' passed, ' + failed + ' failed'); process.exit(failed ? 1 : 0);

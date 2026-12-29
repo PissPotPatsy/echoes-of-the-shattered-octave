@@ -251,8 +251,8 @@ const UNENDED226 = (() => {
   }
   const still = () => typeof GFX !== 'undefined' && !!GFX.reduceMotion;
   const seen = () => { let v = null; try { v = PHONE131.full() ? PHONE131.vis() : null; } catch (e) { v = null; } return { phone: !!v, x0: Math.max(0, v ? v.x0 : 0) + 2, x1: Math.min(VW, v ? v.x1 : VW) - 2, y0: Math.max(0, v ? v.y0 : 0) + 2, y1: Math.min(VIEW_H, v ? v.y1 : VIEW_H) }; };
-  function drawDark(ctx) {
-    ctx.fillStyle = 'rgba(5,4,10,' + (0.8 * gloom).toFixed(3) + ')'; ctx.fillRect(0, 0, VW, VIEW_H); const L = lamps(), y = lyra(), c = cam();   // (nothing in it moves: it is the same with motion reduced)
+  function drawLamps(ctx) {
+    const L = lamps(), y = lyra(), c = cam();   // (nothing in it moves: it is the same with motion reduced)
     const glow = (q, r, z) => {
       if (Math.hypot(q.x - c.x, q.y - c.y) > 14 || !los(c.x, c.y, q.x, q.y)) return; groundRing(ctx, q.x, q.y, r, gloom, [['#3a2208', 3, 0.5], ['#ffce7a', 1.2, 0.9]]); const p = toView(q.x, q.y, ground(q.x, q.y) + z); if (!p) return;
       const R = clamp(95 / Math.max(1, p.depth), 9, 80), g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R); g.addColorStop(0, 'rgba(255,206,122,' + (0.5 * gloom).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,170,70,0)'); ctx.fillStyle = g; ctx.fillRect(p.x - R, p.y - R, R * 2, R * 2);
@@ -274,9 +274,14 @@ const UNENDED226 = (() => {
     ctx.font = '13px "Alegreya SC", serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#05040a'; ctx.globalAlpha = 0.85; ctx.fillText(name, x + 0.8, y + 0.9); ctx.globalAlpha = 1; ctx.fillStyle = n === 3 ? '#f3d9a4' : '#e9e4f2'; ctx.fillText(name, x, y);
     for (let i = 0; i < B.names; i++) { ctx.fillStyle = i <= n ? (n === 3 ? '#f3d9a4' : '#c9c2dc') : 'rgba(190,184,210,.3)'; ctx.fillRect(x - 21 + i * 11, y + 9, 9, 1.8); }
   }
+  const behind = (fn) => { if (typeof BODY21 === 'object' && BODY21 && BODY21.under) BODY21.under(fn); else fn(Engine.ctx); };   // behind your own hands, in either view (js/body21.js)
   function draw() {
     if (typeof Engine === 'undefined' || !Engine.ctx || !G.map || G.state === 'title' || G.dead) return; const A = []; for (const e of G.ents) if (alive(e)) { const o = doing(e); if (o) A.push([e, o]); } if (!A.length && !gloom) return;
-    const ctx = Engine.ctx; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); if (gloom) drawDark(ctx);
+    if (gloom) { const ctx = Engine.ctx; ctx.save(); ctx.fillStyle = 'rgba(5,4,10,' + (0.8 * gloom).toFixed(3) + ')'; ctx.fillRect(0, 0, VW, VIEW_H); ctx.restore(); }   // (the dark is on your hands too)
+    behind((ctx) => paint(ctx, A));
+  }
+  function paint(ctx, A) {
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); if (gloom) drawLamps(ctx);
     for (const [e, o] of A) {
       if (o.k === 'gone') drawPull(ctx, e, o); else if (o.k === 'name') drawName(ctx, e, o);
       else if (o.x != null && (o.k === 'lower' || (o.k === 'rise' && o.t < B.up))) { const u = o.k === 'lower' ? clamp((o.t - B.bow - B.sink) / (B.below + B.up), 0, 1) : clamp((o.t + B.below) / (B.below + B.up), 0, 1); groundRing(ctx, o.x, o.y, B.spot, 1, [['#140d06', 2.6, 0.55], ['#cfc6e2', 1.1, 0.85]]); groundRing(ctx, o.x, o.y, Math.max(0.08, B.spot * u), 0.9, [['#cfc6e2', 0.8, 0.7]]); }
