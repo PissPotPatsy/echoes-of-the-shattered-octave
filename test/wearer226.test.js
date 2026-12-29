@@ -184,7 +184,7 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
     });
     await step('every act has a picture of its own name, and the mark on the ground is where the sound was', async () => {
       const r = await Q(() => { __stage(); const e = __foe(4, 0), F = MOVES221.FIGS.wearer, o = { miss: WEARER226.LISTS.filter((k) => !F.MOVES[k]), codes: [] }; for (const k of WEARER226.LISTS) { e.m226 = { k, t: 0.1, dur: 1 }; const s = WEARER226.show(e); o.codes.push([k, WEARER226.code(e), s && s.mv]); } e.m226 = { k: 'go', t: 0, dur: 1 }; o.go = [WEARER226.show(e), WEARER226.code(e)]; e.m226 = null; __swing(); __at('listen'); o.marks = WEARER226.marks(); return o; });
-      if (r.miss.length) console.log('  (no picture yet, js/figs226b.js: ' + r.miss.join() + ')'); else assert.deepEqual(r.miss, []);
+      if (r.miss.length === 6) console.log('  (no picture yet, js/figs226b.js: ' + r.miss.join() + ')'); else assert.deepEqual(r.miss, []);
       r.codes.forEach(([k, n, mv], i) => { assert.equal(n, i + 1); assert.equal(mv, k); }); assert.deepEqual(r.go, [{ walk: 'walk' }, 0]); assert.deepEqual(r.marks, [[9, 12, 0]]);
     });
     await step('the same fight twice is the same fight', async () => {
