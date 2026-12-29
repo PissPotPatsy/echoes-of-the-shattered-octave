@@ -21,7 +21,7 @@ const ROAD = {
   entities: [
     { kind: 'enemy', type: 'proctor', id: 'grey', x: 20.5, y: 5.5, round: [[20.5, 5.5], [24.5, 5.5, 1]], voice: { kind: 'knock', every: 8, reach: 14 }, if: { flag: 'walk' } },
     { kind: 'enemy', type: 'mites', id: 'eater', x: 3.5, y: 7.5, voice: { kind: 'silence', reach: 2 } },
-    { kind: 'enemy', type: 'proctor', id: 'giver', x: 13.5, y: 5.5, gift: 'rule' }, { kind: 'enemy', type: 'proctor', id: 'giver2', x: 15.5, y: 5.5, gift: 'dipper' },
+    { kind: 'enemy', type: 'proctor', id: 'giver', x: 13.5, y: 5.5, gift: 'rule' }, { kind: 'enemy', type: 'proctor', id: 'giver', x: 15.5, y: 5.5, gift: 'dipper' },
     { kind: 'npc', npc: 'frieda', x: 5.5, y: 4.5, face: 90, round: [[5.5, 4.5, 1], [9.5, 4.5, 1]], carries: 'bread' }, { kind: 'npc', npc: 'berta', x: 7.5, y: 6.5, face: 270, pose: 'sit', does: 'rub' }, { kind: 'npc', npc: 'jost', x: 8.5, y: 6.5, face: 270, pose: 'sit' },
     { kind: 'prop', sprite: 'table', id: 'peg', label: 'A peg', x: 3.5, y: 3.5, voice: { kind: 'hum', hz: [147, 151], reach: 6 } },
   ],
@@ -80,7 +80,7 @@ const docs = fs.readFileSync(path.join(ROOT, 'docs', 'mods.md'), 'utf8'), SAMPLE
   add('a look too long', m => { E(m, 0).look = 'x'.repeat(301); }, /too long/); add('a label too long', m => { E(m, 0).label = 'x'.repeat(61); }, /too long/);
   // code, paths, words that are not on a list
   add('`use` given by a file', m => { E(m, 0).use = 'bore'; }, /unknown field/); add('`onDeath` given by a file', m => { E(m, 7).onDeath = 'x'; }, /unknown field/); add('m227 given by a file', m => { E(m, 0).m227 = { look: bad }; }, /unknown field/);
-  add('a picture by its path', m => { E(m, 0).sprite = '../../img/x.png'; }, /one of/); add('a floor by address', m => { M(m).floor2 = { tex: 'https://x.example/a.png', rects: [[1, 1, 2, 2]] }; }, /one of/);
+  add('a picture by its path', m => { E(m, 0).sprite = '../../img/x.png'; }, /not on the list/); add('a floor by address', m => { M(m).floor2 = { tex: 'https://x.example/a.png', rects: [[1, 1, 2, 2]] }; }, /one of/);
   add('an unknown voice', m => { E(m, 0).voice = { kind: 'scream' }; }, /one of/); add('a voice by address', m => { E(m, 0).voice = { kind: 'hum', hz: 100, url: 'x' }; }, /unknown field/); add('a hum without a note', m => { E(m, 0).voice = { kind: 'hum' }; }, /needs its note/);
   add('three notes', m => { E(m, 0).voice = { kind: 'hum', hz: [100, 200, 300] }; }, /one or two/); add('a note no ear should have', m => { E(m, 0).voice = { kind: 'hum', hz: 15000 }; }, /out of range/); add('a hum over the whole map', m => { E(m, 0).voice = { kind: 'hum', hz: 99, reach: 'map' }; }, /only a beat/);
   add('a voice outside the map', m => { M(m).voices = [{ kind: 'drip', x: 40, y: 2 }]; }, /out of range/); add('an unknown pose', m => { E(m, 5).pose = 'dance'; }, /one of/); add('an unknown thing to do', m => { E(m, 5).does = 'eval'; }, /one of/); add('an unknown thing to carry', m => { E(m, 5).carries = 'gold'; }, /one of/);
@@ -102,6 +102,14 @@ const docs = fs.readFileSync(path.join(ROOT, 'docs', 'mods.md'), 'utf8'), SAMPLE
   // a version 1 file that uses any of it is refused as it always was; the version 1 example is what it was, to the letter
   for (const [k, f] of [['a label', m => { m.maps[0].entities[4].label = 'x'; }], ['an if', m => { m.maps[0].entities[4].if = { flag: 'warned' }; }], ['a use rule', m => { m.quests[0].rules[0].when = { type: 'use', thing: 'x' }; }], ['a card', m => { m.quests[0].rules[0].then = [{ do: 'card', title: 'x', lines: ['y'] }]; }], ['a new wall', m => { m.maps[0].walls[0] = 't_brick'; }], ['the air', m => { m.maps[0].air = {}; }], ['own', m => { m.npcs[0].own = true; }], ['a counted if', m => { m.quests[0].rules[1].if = { all: [{ flag: 'warned' }] }; }]]) { const m = JSON.parse(SAMPLE1); f(m); assert.equal(NODE.validate(m).ok, false, 'version 1 with ' + k); }
   assert.equal(NODE.validate(SAMPLE1).hash, 3470979142, 'the version 1 example has the hash the game gave it before Phase 227: a save made in it still opens');
+  // the schema files, and the example in the docs, say what the validator does
+  const S = {}; for (const k of ['mod', 'map', 'enemy', 'quest']) S[k] = JSON.parse(fs.readFileSync(path.join(ROOT, 'schemas', k + '.v2.json'), 'utf8'));
+  const V = NODE.V2, L = V.LIM, P = S.map.properties, [en, it, pr, np] = S.map.$defs.entity.oneOf, same = (a, b, w) => assert.deepEqual(a, b, 'schema and validator agree on ' + w);
+  same(P.walls.items.enum, V.WALL_TEX, 'walls'); same(P.floor.enum, V.FLOOR_TEX, 'floors'); same(pr.properties.sprite.enum, V.PROPS, 'props'); same(en.properties.type.enum, NODE.ENEMY_BASES, 'foes'); same(np.properties.pose.enum, V.POSES, 'poses'); same(np.properties.does.enum, V.DOES, 'does'); same(np.properties.carries.enum, V.CARRIES, 'carries'); same(S.map.$defs.voice.properties.kind.enum, V.VOICES, 'voices'); same(P.room.properties.kind.enum, V.ROOM_KINDS, 'rooms'); same(P.swell.properties.order.items.enum, V.CHORDS, 'chords'); same(it.properties.if, { $ref: '#/$defs/if' }, 'an item\'s if');
+  same(S.mod.$defs.npc.properties.sprite.enum, V.NPC_SPRITES, 'people'); same(S.mod.$defs.npc.properties.portrait.enum, V.PORTRAITS, 'portraits'); same(S.mod.$defs.item.properties.sprite.enum, V.ITEM_SPRITES, 'items'); same(S.quest.$defs.when.oneOf.map(w => w.properties.type.const), V.TRIGGERS, 'triggers'); same(S.quest.$defs.effect.oneOf.map(w => w.properties.do.const), V.EFFECTS, 'effects');
+  same([S.mod.properties.schemaVersion.const, S.mod.properties.npcs.maxItems, P.entities.maxItems, S.quest.properties.rules.maxItems, S.mod['x-limits'].distinctFlags], [2, L.npcs, L.entities, L.rules, L.flags], 'the limits');
+  const ex = NODE.validate(/<!-- example2:start -->\s*```json\n([\s\S]*?)```/.exec(docs)[1]); assert.deepEqual([ex.errors, ex.warnings], [[], []], 'the version 2 example in docs/mods.md is good');
+  assert.ok(!/Math\.random/.test(fs.readFileSync(path.join(ROOT, 'js', 'mods.js'), 'utf8')), 'no draw of chance in the loader');
   console.log('PASS files: ' + cases.length + ' hostile files of version 2 refused, each for its own reason; version 1 still has none of it');
 }
 if (process.env.MODS227_ONLY === 'node') return;
@@ -192,10 +200,19 @@ async function newGame(page, name) {
       MODS.leave(); check(!MODS.on({ flag: 'hung' }), 'and outside it says no');
       const ED = MODS.ED, norm = MODS.validate(MODS.get('tiny_two')).mod; MODS.modToDraft(norm); const x = MODS.validateDraft(); check(x.ok && MODS.exportText(x.mod) === MODS.exportText(norm), 'the editor carries version 2 through untouched');
     });
+    // a solid thing does not come to be where you stand; and a quotation mark opens nothing
+    await page.evaluate((pack) => {
+      const p = clone(pack), q = 'x" onmouseover="window.__pwned=1" y="'; p.id = 'tiny_mark'; p.items[0].desc = q; p.items[0].name = 'K' + q; p.npcs.forEach(n => { n.greet = q; n.name = 'N' + q; }); p.maps[0].name = 'M' + q; p.maps[0].entities[3].label = q; p.quests[0].rules[4].then[0].options[1] = { text: q, say: q }; p.quests[0].rules[5].then[1].title = q;
+      p.maps[0].entities.push({ kind: 'prop', sprite: 'crates', id: 'wall', x: 3.5, y: 8.5, if: { flag: 'two' } });
+      const r = MODS.install(p); check(r.ok, r.errors.join(';')); play(); MODS.enter('tiny_mark', 'room'); still(); const bare = () => { check(!document.querySelector('[onmouseover]'), 'an attribute was made of a pack\'s words'); };
+      to(thing('hook')); interact(); bare(); pick(p.quests[0].rules[4].then[0].options[1].text); bare(); play(); G.give('mod:tiny_mark:key'); renderInventory(); bare(); play(); const n = G.ents.find(e => e.kind === 'npc' && !e.hidden && e.m227); to(n); talk(n); bare(); play(); MODS.panel(); bare(); renderMenu(); bare(); play();
+      Engine.cam.x = 3.5; Engine.cam.y = 8.5; G.flags['mod:tiny_mark:f_two'] = true; run(1); check(!thing('wall') && !solidAt(3.6, 8.5, null), 'it waits'); Engine.cam.x = 5.5; run(1); check(thing('wall'), 'and comes when you have stepped away');
+      MODS.leave(); MODS.remove('tiny_mark'); check(window.__pwned === undefined, 'nothing ran');
+    }, PACK);
     console.log('PASS game: look, use, acts broken three ways, state rules, counted conditions, questions, cards, take, slain, save and load, the editor');
     // ---- the second map
     const r2 = await page.evaluate(() => {
-      const out = {}; play(); check(MODS.enter('tiny_two', 'road').ok, 'the road'); const giver = G.ents.find(e => e.m227 && e.m227.id === 'giver'), giver2 = G.ents.find(e => e.m227 && e.m227.id === 'giver2'), who = n => G.ents.find(e => e.kind === 'npc' && e.id.endsWith(':' + n));
+      const out = {}; play(); check(MODS.enter('tiny_two', 'road').ok, 'the road'); const giver = G.ents.find(e => e.m227 && e.m227.gift === 'rule'), giver2 = G.ents.find(e => e.m227 && e.m227.gift === 'dipper'), who = n => G.ents.find(e => e.kind === 'npc' && e.id.endsWith(':' + n));
       giver.passive = giver2.passive = true; giver.state = giver2.state = 'passive'; G.ents.find(e => e.m227 && e.m227.id === 'eater').stun = 1e6;
       const rolls = () => { let n = 0; const _r = Math.random; Math.random = function () { n++; return _r(); }; return () => { Math.random = _r; return n; }; };
       // people: she walks her round with a loaf out and nothing back; she who rubs his hands moves, he does not

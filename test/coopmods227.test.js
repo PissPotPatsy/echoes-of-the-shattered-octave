@@ -125,6 +125,9 @@ const PACK = {
     ok(await U.evaluate(() => !document.getElementById('mods-act')), 'and the guest\'s bar is gone');
     await U.evaluate(() => { sung = 0; heard.length = 0; }); await H.evaluate(() => { G.give('mod:two_of_us:bell'); sung = 0; G.player.hp -= 50; }); await H.waitForFunction(() => sung > 0, null, { timeout: 8000 }); await U.waitForFunction(() => sung > 0 && heard.includes('It speaks.'), null, { timeout: 8000 }); ok(true, 'the bell is heard by both');
     const parse = await H.evaluate(() => [['ok_one:1z', 1], ['<b>:1z', 0], ['ok_one:zzzzzzzzzz', 0], ['x'.repeat(900), 0], [{}, 0], [null, 0], ['__proto__:1', 0], ['constructor:1', 1]].map(([v, n]) => MODS.theirMods(v).size === n)); ok(parse.every(Boolean), 'what a guest says of its packs is read as names and numbers only');
+    // the host stands inside when a guest with another version of the file comes: it is told, and is not left in a place that is not the host's
+    await leave(); await U.evaluate((p) => { MODS.install(p); heard.length = 0; }, other); const code = await H.evaluate(async () => (await NET19.host({ transport: __relayT(), name: 'Host Tester' })).code);
+    await U.evaluate(async (c) => { await NET19.join(c, { transport: __relayT(), name: 'Guest Tester' }); }, code); await U.waitForFunction(() => heard.some(t => /Both of you need the same file/.test(t)) && !SYNC19.isGuest(), null, { timeout: 60000 }); ok(await U.evaluate(() => G.mapId.indexOf('mod:') !== 0), 'a guest with another version leaves a host who stands inside, and is told why');
     const errs = [...host.errors, ...guest.errors]; ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
     console.log(`${passed} passed, 0 failed`);
   } finally { await browser.close(); }

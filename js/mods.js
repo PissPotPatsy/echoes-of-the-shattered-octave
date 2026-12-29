@@ -148,7 +148,7 @@ const MODS = (() => {
   }
   function E(rp, v, path, list, def) {
     if (v === undefined) { if (def !== undefined) return def; rp.err(path, 'required'); return undefined; }
-    if (typeof v !== 'string' || !list.includes(v)) { rp.err(path, 'must be one of: ' + list.join(', ')); return undefined; }
+    if (typeof v !== 'string' || !list.includes(v)) { rp.err(path, list.length > 24 ? 'is not on the list of names a pack may use (docs/mods.md)' : 'must be one of: ' + list.join(', ')); return undefined; }
     return v;
   }
   function ID(rp, v, path, re) {
@@ -752,7 +752,10 @@ const MODS = (() => {
   function show227(m, mod) {
     for (const e of (m && m.entities) || []) {
       const o = e.m227; if (!o || e.dead) continue;
-      if (o.none) e.hidden = true; else if (o.if) e.hidden = !holds(mod, o.if);
+      if (o.none) { e.hidden = true; continue; } if (!o.if) continue;
+      const off = !holds(mod, o.if), c = Engine.cam;
+      if (!off && e.hidden && e.solid && G.map === m && Math.hypot(e.x - c.x, e.y - c.y) < (e.radius || 0.3) + 0.3) continue;   // not on top of you: it comes when you have stepped away
+      e.hidden = off;
     }
   }
   function addModMaps(maps) {
@@ -867,7 +870,7 @@ const MODS = (() => {
         else if (f.do === 'say' && !said && two(mod)) speak(f.text);
         else if (f.do === 'journal') journal('side', f.text);
         else if (f.do === 'say') { if (said) said.push(f.text); else msg(f.text, 'voice', 7000); }
-        else if (f.do === 'give') { const id = f.item || fullId(mod.id, f.modItem); if (!ITEMS[id]) continue; let got = ''; for (let i = 0; i < f.n; i++) got = f.modItem ? (G.give(id), 'the ' + ITEMS[id].name) : gainItem(id); msg('You take ' + got + '.', 'good', 3500); Audio_.sfx.pickup(); }
+        else if (f.do === 'give') { const id = f.item || fullId(mod.id, f.modItem); if (!ITEMS[id]) continue; let got = ''; for (let i = 0; i < f.n; i++) got = f.modItem ? (G.give(id), theName(ITEMS[id].name)) : gainItem(id); msg('You take ' + got + '.', 'good', 3500); Audio_.sfx.pickup(); }
         else if (f.do === 'gold') { G.gold(f.amount); msg('You are given ' + f.amount + ' sovereigns.', 'good', 3500); }
         else if (f.do === 'setFlag') G.flags[flagKey(mod.id, f.flag)] = true;
         else if (f.do === 'spawn') spawnEnemy(mod, f);
@@ -1059,11 +1062,11 @@ const MODS = (() => {
     if (b.flag && !flagOn(flagKey(mod.id, b.flag))) { setFlag(mod, b.flag); settled227(mod, null, null); }
   }
   // his gift: the thing changes hands once, and the pack's `pickup` rules run as if you had found it. For the foe's own fight to call.
-  const giftKey = (mod, e) => 'mod:' + mod.id + ':g_' + (e.m227.id || e.m227.gift);
+  const giftKey = (mod, e) => 'mod:' + mod.id + ':g_' + (e.m227.id || '') + '_' + e.m227.gift;   // (kept by the host's page alone)
   function gift(e) {
     const mod = here227(); if (!mod || guest() || !e || !e.m227 || !e.m227.gift || flagOn(giftKey(mod, e))) return false;
     const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return false;
-    G.flags[giftKey(mod, e)] = true; G.give(id); msg('You take the ' + ITEMS[id].name + '.', 'good', 3500); Audio_.sfx.pickup(); fire('pickup', w => w.modItem === e.m227.gift, null, mod.id, e); return true;
+    G.flags[giftKey(mod, e)] = true; G.give(id); msg('You take ' + theName(ITEMS[id].name) + '.', 'good', 3500); Audio_.sfx.pickup(); fire('pickup', w => w.modItem === e.m227.gift, null, mod.id, e); return true;
   }
   function dropGift(mod, e) {   // killed with it in his hand: it falls where he stood, so the place can always be finished
     if (!e.m227.gift || flagOn(giftKey(mod, e))) return; const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return;
@@ -1111,7 +1114,7 @@ const MODS = (() => {
   function settle227(e) {   // as he is when you come in
     const o = e.m227, n = NPCS[e.id]; if (!n) return; o.look = liveHas('spr', n.sprite) ? n.sprite : 'townsman';
     e.sprite = o.pose === 'sit' ? seat(o.look, false) : o.look; if (o.face !== undefined) e.facing = o.face * Math.PI / 180;
-    if (o.carries === 'bread' && !guest() && liveHas('spr', 'p9p_bread') && !G.map.entities.includes(o.loaf)) { o.loaf = { kind: 'deco', sprite: 'p9p_bread', x: e.x, y: e.y, scale: 0.22, yOff: -0.42, solid: false, nopick: true, transient: true, hidden: true }; G.map.entities.push(o.loaf); }
+    if (o.carries === 'bread' && !guest() && liveHas('spr', 'p9p_bread') && !G.map.entities.includes(o.loaf)) { o.loaf = { kind: 'deco', sprite: 'p9p_bread', x: e.x, y: e.y, scale: 0.11, yOff: -0.52, solid: false, nopick: true, transient: true, hidden: true }; G.map.entities.push(o.loaf); }
   }
   // straight on where the way is clear, round the corner where it is not; false when there
   function walkTo(e, o, x, y, step) {
@@ -1155,7 +1158,7 @@ const MODS = (() => {
       if (e.hidden) { if (o.loaf) o.loaf.hidden = true; continue; }
       if (!o.round) continue;
       const going = breath || onRound(e, o, dt, 0.8); if (!going && o.face !== undefined && o.leg === 0) e.facing = o.face * Math.PI / 180;
-      if (o.loaf) { const with_ = going && o.leg > 0 && o.leg <= o.far; o.loaf.hidden = !with_; o.loaf.x = e.x + Math.cos(e.facing || 0) * 0.2; o.loaf.y = e.y + Math.sin(e.facing || 0) * 0.2; }
+      if (o.loaf) { const with_ = going && o.leg > 0 && o.leg <= o.far; o.loaf.hidden = !with_; o.loaf.x = e.x + Math.cos(e.facing || 0) * 0.12; o.loaf.y = e.y + Math.sin(e.facing || 0) * 0.12; }
     }
   }
   const findMd = () => { const mod = here227(), md = mod && mod.maps.find(m => fullId(mod.id, m.id) === G.mapId); return md ? { beat227: (md.voices || []).some(v => v.kind === 'beat') || md.entities.some(e => e.voice && e.voice.kind === 'beat') } : null; };
@@ -1226,7 +1229,7 @@ const MODS = (() => {
       renderDialogue = function (mode) {
         const again = TALK.again; TALK.again = false;
         const r = _rd.call(this, again && mode === undefined ? 'choice' : mode);
-        if (DLG.npc && DLG.npc.own227) { const d = document.querySelector('#modal-panel .dlg'); if (d) { installStyle(); d.classList.add('own227');  } }
+        if (DLG.npc && DLG.npc.own227) { const d = document.querySelector('#modal-panel .dlg'); if (d) { installStyle(); d.classList.add('own227'); } }
         if (ACT && !ACT.began && G.state === 'dialogue') { const l = DLG.log[DLG.log.length - 1]; closeModal(); G.state = 'play'; if (l && l.who === 'them') speak(l.t); }   // an act begun in talk: the talk makes room for it
         return r;
       };
