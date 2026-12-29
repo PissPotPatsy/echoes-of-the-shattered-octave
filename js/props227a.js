@@ -113,7 +113,7 @@ const PROPS227A = (() => {
   }
   function uOf(p, F, soft, nu) { let b = 0, bd = 9; for (let i = 0; i <= nu; i += 3) { const c = soft(i / nu), w = F.P(c[0], c[1]), d = (p[0] - w[0]) ** 2 + (p[1] - w[1]) ** 2 + ((p[2] - c[2]) * ZK) ** 2; if (d < bd) { bd = d; b = i / nu; } } return b; }
   // letters, three by five, drawn on a wall (or on a face `b` out from it) in chalk or paint: left to right for whoever faces the wall
-  const FONT = { A: '25755', B: '65656', C: '34443', D: '65556', E: '74647', F: '74644', G: '34553', H: '55755', I: '72227', J: '11153', K: '55655', L: '44447', M: '57755', N: '65555', O: '25552', P: '65644', Q: '25573', R: '65655', S: '34216', T: '72222', U: '55557', V: '55552', W: '55775', X: '55255', Y: '55222', Z: '71247', 1: '26227', 4: '55711', 7: '71222', '.': '00002', ',': '00024', '-': '00700', ' ': '00000' };
+  const FONT = { A: '25755', B: '65656', C: '34443', D: '65556', E: '74647', F: '74644', G: '34553', H: '55755', I: '72227', J: '11153', K: '55655', L: '44447', M: '57755', N: '65555', O: '25552', P: '65644', Q: '25573', R: '65655', S: '34216', T: '72222', U: '55557', V: '55552', W: '55775', X: '55255', Y: '55222', Z: '71247', 1: '26227', 4: '55711', 7: '71222', '.': '00002', ',': '00024', '-': '00700', ' ': '00000', '|': '22222' };
   function write(M, F, text, a, z, px, b, col) {
     let x = a - (text.length * 4 - 1) * px / 2; const pz = px / ZK;
     for (const ch of text) {
@@ -178,7 +178,7 @@ const PROPS227A = (() => {
         for (let i = 0; i < 4; i++) ball(M, F, (hash(e.x * 9, i, 1) - 0.5) * L, 0.1 + hash(e.y * 9, i, 2) * 0.3, 0.015, 0.03, 0.025, 0.03, mul(C.stoneDark, 1.1), 6, 6);
       }
       dressing(M, F, e, w, quiet, L, D, z); ball(M, F, L / 2 - 0.05, D - 0.045, z + (w.barrow ? 0 : 0.03), 0.017, 0.017, 0.006, mul(C.brass, 1.5), 6, 10);
-      if (quiet) riverStone(M, F, -L / 2 + 0.09, D * 0.47 + 0.13, z + 0.025, 0.075, e.x * 7 | 0);
+      if (quiet) riverStone(M, F, -L / 2 + 0.09, D * 0.47 + 0.125, z + 0.006, 0.058, e.x * 7 | 0);
     }
     if (part !== 'rest') cloth(M, F, L, D, z, w, sh, t);
   }
@@ -299,7 +299,7 @@ const PROPS227A = (() => {
     box(M, F, 0.30, 0.50, 0.12, 0.22, 0, 0.095, mul(C.brick, 1.1), 6); ball(M, F, 0.40, 0.17, 0.105, 0.045, 0.045, 0.012, mul(C.glass, 0.6), 7, 12); ball(M, F, 0.40, 0.17, 0.135, 0.02, 0.02, 0.05, C.tallow, 7, 9); rod(M, F, [0.40, 0.17, 0.18], [0.402, 0.17, 0.205], 0.003, C.black, 1);
     for (let i = 0; i < 8; i++) { const t = i / 8 * 6.283; rod(M, F, [0.40 + Math.cos(t) * 0.047, 0.17 + Math.sin(t) * 0.047, 0.1], [0.40 + Math.cos(t) * 0.043, 0.17 + Math.sin(t) * 0.043, 0.24], 0.0035, mul(C.glass, 0.9), 7); }
     ball(M, F, -0.22, 0.30, 0.03, 0.032, 0.032, 0.045, mul(C.crock, 1.2), 6, 10);   // one cup
-    for (let i = 0; i < 6; i++) write(M, F, '1', -0.62 + i * 0.05, 0.62, 0.012, 0.006, C.chalk);   // the evenings, chalked up
+    write(M, F, '|||| |||| ||', -0.42, 0.66, 0.009, 0.006, C.chalk);   // the evenings, chalked up
   }
   // the wall over the way out nearest to a place: its frame, or none
   function doorFrame(m, x, y) {
@@ -406,7 +406,7 @@ const PROPS227A = (() => {
     if (part === 0) { structure(M, m, A); return; }
     const W = (x, y) => frame(m, x, y);
     if (at === 'unbound') {
-      WAYS_IN.forEach((p, k) => { const w = way(p), last = k === 5, n = last ? 4 : 2; for (let g = 0; g < n; g++) { const off = (g - (n - 1) / 2) * 0.13 + (hash(k, g, 81) - 0.5) * 0.05, h = 0.012 + 0.012 * hash(k, g, 82); for (let d = 0, i = 0; d < w.len; i++, d += 0.16) if (hash(i, k * 7 + g, 83) > (last ? 0.10 : 0.16)) { const o = off + 0.045 * Math.sin(d * 1.7 + k + g); strip(M, w, d, d + 0.17, o - h, o + h, 0.005 + g * 0.0007, mul((g + k) % 2 ? [0.285, 0.265, 0.225] : [0.20, 0.185, 0.16], 0.92 + 0.16 * hash(i, g, 84)), 1); } } });
+      WAYS_IN.forEach((p, k) => { const w = way(p), last = k === 5, n = last ? 4 : 2; for (let g = 0; g < n; g++) { const off = (g - (n - 1) / 2) * 0.13 + (hash(k, g, 81) - 0.5) * 0.05, h = 0.012 + 0.012 * hash(k, g, 82); for (let d = 0, i = 0; d < w.len; i++, d += 0.16) if (hash(i, k * 7 + g, 83) > (last ? 0.10 : 0.16)) { const o = off + 0.045 * Math.sin(d * 1.7 + k + g); strip(M, w, d, d + 0.17, o - h, o + h, 0.005 + g * 0.0007, mul((g + k) % 2 ? [0.31, 0.29, 0.25] : [0.245, 0.23, 0.20], 0.92 + 0.16 * hash(i, g, 84)), 1); } } });
       let F = loose(20.4, 18.45, 0); for (let i = 0; i < 11; i++) { const t = 0.3 + i * 0.235; stub(M, F, Math.cos(t) * (0.24 + 0.05 * hash(i, 3, 62)), 0.1 + Math.sin(t) * 0.26, i); }   // as far as this lamp, eleven times
       F = W(18.3, 20.9); spade(M, F, 0.05, 0.11, -0.12, 1); F = W(19.4, 21.8); sack(M, F, 0, 0.14, 3, C.sack); sack(M, F, 0.25, 0.13, 5, mul(C.sack, 0.9));
       for (const [x, y, k] of [[21.6, 1.7, 1], [11.6, 12.0, 2], [38.0, 30.5, 3], [29.6, 25.0, 4], [19.4, 37.3, 5], [22.6, 28.9, 6], [2.1, 19.4, 7], [21.5, 14.0, 8]]) { const Q = loose(x, y, k); for (let i = 0; i < 1 + k % 3; i++) stub(M, Q, i * 0.07, (i % 2) * 0.05, k * 5 + i); }
@@ -418,7 +418,9 @@ const PROPS227A = (() => {
     } else {
       A.ways.forEach((w, k) => channel(M, w, k)); if (reduced()) glints(M, A, 3, { x: m.w / 2, y: m.h / 2 });
       pipe(M, m, 21.8, 3.2, 0.62, 1); pipe(M, m, 1.3, 13.0, 0.56, 2); pipe(M, m, 22.7, 35.6, 0.6, 3); pipe(M, m, 20.7, 17.6, 0.5, 4); pipe(M, m, 38.7, 30.6, 0.6, 5); pipe(M, m, 3.0, 31.7, 0.6, 6);
-      let F = W(18.4, 20.4); sack(M, W(17.4, 21.6), 0, 0.14, 7, C.wool); F = W(17.3, 20.3); rod(M, F, [0.05, 0.1, 0], [0.1, 0.02, 0.62], 0.011, C.oak, 0); rod(M, F, [0.1, 0.02, 0.62], [0.16, 0.03, 0.64], 0.012, C.oak, 0);   // her stick
+      let F = W(18.4, 20.4); sack(M, W(17.4, 21.6), 0, 0.14, 7, C.wool); box(M, loose(18.4, 20.5, 0), -0.17, 0.0, -0.24, 0.24, 0, 0.25, C.oak, 0, { topCol: mul(C.oak, 1.2) });   // the box she sits on
+      F = W(22.7, 12.2); spade(M, F, 0.1, 0.12, -0.08, 4); stub(M, F, -0.2, 0.12, 9);
+      F = W(17.3, 20.3); rod(M, F, [0.05, 0.1, 0], [0.1, 0.02, 0.62], 0.011, C.oak, 0); rod(M, F, [0.1, 0.02, 0.62], [0.16, 0.03, 0.64], 0.012, C.oak, 0);   // her stick
       F = W(18.6, 1.3); spade(M, F, 0, 0.13, 0.08, 2); rod(M, F, [0.3, 0.14, 0], [0.24, 0.02, 0.95], 0.012, C.oak, 0); for (let i = 0; i < 6; i++) rod(M, F, [0.2 + i * 0.036, 0.15, 0.0], [0.2 + i * 0.036, 0.145, 0.07], 0.006, mul(C.iron, 1.4), 6); rod(M, F, [0.19, 0.147, 0.07], [0.39, 0.147, 0.07], 0.009, mul(C.iron, 1.4), 6);
       for (const [x, y, r, k] of [[22.4, 3.9, 0.3, 1], [17.6, 38.3, 0.26, 2], [5.4, 31.3, 0.3, 3], [34.0, 31.4, 0.34, 4], [1.6, 9.6, 0.24, 5]]) ball(M, loose(x, y, 0), 0, 0, 0, r, r * 0.8, 0.09, [0.135, 0.12, 0.09], 1, 14, { half: true, lump: k });   // the silt they dug out
       // where the cooper's water comes in: a trough through the wall over his spoilt staves
@@ -451,24 +453,26 @@ const PROPS227A = (() => {
       const put = (k, M) => { gl.bindBuffer(gl.ARRAY_BUFFER, GLS.vbo[k]); gl.bufferData(gl.ARRAY_BUFFER, M.n ? M.f32() : new Float32Array(12), k ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); GLS.n[k] = M.n; };
       // the nearest that hums, near enough to see its cloth: that one cloth is drawn anew, twenty times a second
       let near = null, bd = 25; if (!still) for (const e of S.list) if (trembles(e)) { const d = (e.x - c.x) ** 2 + (e.y - c.y) ** 2; if (d < bd) { bd = d; near = e; } }
-      const A = ARCHED[placeOf(m)], wet = !!(A && A.water) && !still, key = S.sig + '#' + (near ? near.x + ',' + near.y : '') + (still ? 's' : '');
+      const A = ARCHED[placeOf(m)], wet = !!(A && A.water) && !still, key = S.sig + (still ? '#s' : '#');
       if (GLS.key[0] !== key) {
-        const M = new LIVED160.Mesh(); GLS.parts = [];
-        const part = (x, y, r, fn) => { const n0 = M.n; fn(); if (M.n > n0) GLS.parts.push([n0, M.n - n0, x, y, r]); };
-        for (const e of S.list) part(e.x, e.y, 1, () => draw(M, m, e, e === near ? { part: 'rest' } : null));
-        if (A) { part(0, 0, 99, () => places(M, m, 0)); part(0, 0, 99, () => places(M, m, 1)); }
-        put(0, M); GLS.key[0] = key; GLS.tick = -1;
+        // each piece is made once in a visit and kept: when a thing changes (a stone is laid), only that one is made
+        const t0 = performance.now(), L = []; if (GLS.map !== m) { GLS.map = m; GLS.kept = new Map(); } GLS.parts = []; let n = 0;
+        const part = (k, x, y, r, fn, of) => { let f = GLS.kept.get(k); if (!f) { const M = new LIVED160.Mesh(); fn(M); f = M.f32(); GLS.kept.set(k, f); } if (f.length) { GLS.parts.push([n, f.length / 12, x, y, r, of]); L.push(f); n += f.length / 12; } };
+        for (const e of S.list) { const k = [e.sprite, localId(m, e), e.x, e.y].join(); if (trembles(e)) { part(k + 'r', e.x, e.y, 1, (M) => draw(M, m, e, { part: 'rest' })); part(k + 'c', e.x, e.y, 1, (M) => draw(M, m, e, { part: 'cloth' }), e); } else part(k, e.x, e.y, 1, (M) => draw(M, m, e, null)); }
+        if (A) { part('built', 0, 0, 99, (M) => places(M, m, 0)); part('left' + still, 0, 0, 99, (M) => places(M, m, 1)); }
+        const all = new Float32Array(Math.max(12, n * 12)); let o = 0; for (const f of L) { all.set(f, o); o += f.length; }
+        gl.bindBuffer(gl.ARRAY_BUFFER, GLS.vbo[0]); gl.bufferData(gl.ARRAY_BUFFER, all, gl.STATIC_DRAW); GLS.n[0] = n; GLS.key[0] = key; GLS.tick = -1; GLS.ms = performance.now() - t0;
       }
-      if (near || wet) { const t = Math.floor((typeof G !== 'undefined' && G.time || 0) * 20); if (GLS.tick !== t || GLS.key[1] !== key) { GLS.tick = t; GLS.key[1] = key; const M = new LIVED160.Mesh(); if (near) draw(M, m, near, { part: 'cloth', sh: 0.011, t: t / 20 }); if (wet) glints(M, A, t / 20, c); put(1, M); } }
+      if (near || wet) { const t = Math.floor((typeof G !== 'undefined' && G.time || 0) * 20); const k1 = key + (near ? near.x + ',' + near.y : ''); if (GLS.tick !== t || GLS.key[1] !== k1) { GLS.tick = t; GLS.key[1] = k1; const M = new LIVED160.Mesh(); if (near) draw(M, m, near, { part: 'cloth', sh: 0.011, t: t / 20 }); if (wet) glints(M, A, t / 20, c); put(1, M); } }
       R3D.bindScene(gl, F); gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
       gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
       R3D.use(LIVED160.GLS.prog);
       const far = (m.fogDist || 12) + 1; GLS.drawn = 0; gl.bindVertexArray(GLS.vao[0]);
-      for (const [n0, n, x, y, r] of GLS.parts || []) if (r > 50 || Math.hypot(x - c.x, y - c.y) < far + r) { gl.drawArrays(gl.TRIANGLES, n0, n); GLS.drawn += n / 3; }
+      for (const [n0, n, x, y, r, of] of GLS.parts || []) if (of && of === near) continue; else if (r > 50 || Math.hypot(x - c.x, y - c.y) < far + r) { gl.drawArrays(gl.TRIANGLES, n0, n); GLS.drawn += n / 3; }
       if ((near || wet) && GLS.n[1]) { gl.bindVertexArray(GLS.vao[1]); gl.drawArrays(gl.TRIANGLES, 0, GLS.n[1]); GLS.drawn += GLS.n[1] / 3; }
       gl.bindVertexArray(null);
     },
-    dispose(gl) { try { for (let k = 0; k < 2; k++) { if (GLS.vbo[k]) gl.deleteBuffer(GLS.vbo[k]); if (GLS.vao[k]) gl.deleteVertexArray(GLS.vao[k]); } } catch (e) { /* fine */ } GLS.vbo = [null, null]; GLS.vao = [null, null]; GLS.key = ['', '']; },
+    dispose(gl) { try { for (let k = 0; k < 2; k++) { if (GLS.vbo[k]) gl.deleteBuffer(GLS.vbo[k]); if (GLS.vao[k]) gl.deleteVertexArray(GLS.vao[k]); } } catch (e) { /* fine */ } GLS.vbo = [null, null]; GLS.vao = [null, null]; GLS.key = ['', '']; GLS.map = null; },
   };
 
   // ---------------------------------------------------------------- the painted pictures (the classic renderer, and what the crosshair finds)

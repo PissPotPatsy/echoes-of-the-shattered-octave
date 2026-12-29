@@ -759,6 +759,14 @@
         {
           "kind": "prop",
           "sprite": "lamp",
+          "x": 14.4,
+          "y": 8.75,
+          "label": "A lamp",
+          "solid": false
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
           "x": 5.4,
           "y": 9.5,
           "label": "A lamp"

@@ -77,6 +77,7 @@ bmmmmmm###########m..m##########bbbbbbbb
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 17.4, y: 1.5 },
       thing('p_barrel', 'butt', 17.5, 4.4, 'A water-butt', undefined, { scale: 0.6, voice: { kind: 'drip', reach: 7, every: 5, level: 0.4 } }),
       // ---- Enoch's corner, and the west room, where she is
+      { kind: 'prop', sprite: 'lamp', label: 'A lamp', solid: false, x: 14.4, y: 8.75 },
       thing('p9p_kettle', 'kettle', 12.2, 6.3, 'A kettle', 'A kettle, a stool, a candle in a jar. He used to come down and sit with it.', { scale: 0.5 }),
       { kind: 'item', item: 'tonic', x: 12.0, y: 7.2 },
       { ...thing('p227_fleece', 'f4', PEG.x, PEG.y, 'A dry fleece', FOURTH, { solid: false }), if: off('d_bell') },
