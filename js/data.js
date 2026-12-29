@@ -921,7 +921,7 @@ const TOMB_NOTES = [['Scribe Verdigris', 639], ['Scribe Lampblack', 852], ['Scri
 const CODA_VOICES_WEARER = [
   () => '"Lark," it says, in Tobin Ashgrove\'s voice. "Lark, come in now, the house is warm."',
   () => '"Line ninety-four," it says, in Kaelen\'s voice, very tired. "I initialled it. I was sure for three seconds."',
-  () => 'It sings the funeral office of Tobin Ashgrove, in Tobin Ashgrove\'s voice, beautifully, a third above her.',
+  () => 'It sings the funeral office of Tobin Ashgrove, in Tobin Ashgrove\'s voice, beautifully, a fifth below her.',
   () => '"I can\'t read, lark," it says, gently. "I only know what was said out loud."',
 ];
 const CODA_VOICES_REQUIEM = [

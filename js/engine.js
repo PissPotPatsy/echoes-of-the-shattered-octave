@@ -1162,7 +1162,7 @@ const Engine = (() => {
               if (a > 140) { dbuf[o] = trY; mbuf[o] = matS; }
             }
             if (sp.glim && (!relief || dbuf[o] >= trY)) {   // (Phase 226) the little light of its own on its edge (js/figs226b.js), whatever the light of the place
-              const G2 = sp.glim, gp = G2.data[((ty * G2.h / th) | 0) * G2.w + ((tx * G2.w / tw) | 0)], ga = (gp >>> 24) / 255 * (alpha < 1 ? alpha : 1); if (ga > 0.02) { const v = fb[o]; fb[o] = rgb((v & 255) + ((gp & 255) - (v & 255)) * ga | 0, ((v >>> 8) & 255) + (((gp >>> 8) & 255) - ((v >>> 8) & 255)) * ga | 0, ((v >>> 16) & 255) + (((gp >>> 16) & 255) - ((v >>> 16) & 255)) * ga | 0); }
+              const G2 = sp.glim, gp = G2.data[((ty * G2.h / th) | 0) * G2.w + ((tx * G2.w / tw) | 0)], ga = (gp >>> 24) / 300 * (alpha < 1 ? alpha : 1); if (ga > 0.02) { const v = fb[o]; fb[o] = rgb((v & 255) + ((gp & 255) - (v & 255)) * ga | 0, ((v >>> 8) & 255) + (((gp >>> 8) & 255) - ((v >>> 8) & 255)) * ga | 0, ((v >>> 16) & 255) + (((gp >>> 16) & 255) - ((v >>> 16) & 255)) * ga | 0); }
             }
             o += w; continue;
           }

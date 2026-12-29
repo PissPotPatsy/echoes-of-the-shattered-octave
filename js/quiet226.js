@@ -224,7 +224,9 @@ const QUIET226 = (() => {
     // the silence: whoever asks after the Deacon's asks after theirs too (a foot, js/steps225.js; a note)
     if (typeof QUIET224 !== 'undefined' && QUIET224) { theirs = QUIET224.hushed; QUIET224.hushed = function (x, y) { return theirs.apply(this, arguments) || silent(x, y); }; }
     // (nor does it dip the world's sound, which is out already: a dip ends by bringing it back)
-    if (typeof Audio_ !== 'undefined' && Audio_.sfx) { const mute = (k, when) => { const f = Audio_.sfx[k]; if (typeof f === 'function') Audio_.sfx[k] = function () { return S.quiet && when(arguments[0]) ? undefined : f.apply(this, arguments); }; }; mute('enemy', () => true); mute('step', () => true); mute('quiet', () => true); }
+    if (typeof Audio_ !== 'undefined' && Audio_.sfx) { const mute = (k, when) => { const f = Audio_.sfx[k]; if (typeof f !== 'function') return; const w = Audio_.sfx[k] = function () { return S.quiet && when(arguments[0]) ? undefined : f.apply(this, arguments); };
+      for (const h of ['_orig', '_test', '_p13h', '_p16d']) if (h in f) Object.defineProperty(w, h, { configurable: true, enumerable: true, get: () => f[h], set: (v) => { f[h] = v; } }); };   // (the inner wrappers' hooks handed on, as js/office221.js does)
+    mute('enemy', () => true); mute('step', () => true); mute('quiet', () => true); }
     const _lm = loadMap; loadMap = function () { reset(); return _lm.apply(this, arguments); }; const _rg = restoreGame; restoreGame = function () { reset(); return _rg.apply(this, arguments); };
     const sy = SY(), q2 = (v) => Math.round(v * 100) / 100;
     if (sy && sy.onGuestAction) sy.onGuestAction((a) => {

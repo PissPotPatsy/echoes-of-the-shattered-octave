@@ -53,7 +53,8 @@ const assert = require('node:assert'), { chromium } = require(process.env.PLAYWR
     for (let i = 0; i < 20 && !(await page.locator('#c-go').count()); i++) { const c = page.locator('#create-panel .list button').first(); if (await c.count()) await c.dispatchEvent('click'); else await page.locator('#create-panel button').filter({ hasText: /Continue|Begin|Confirm|Accept/ }).first().dispatchEvent('click'); }
     await hit('#c-go'); await hit('#btn-intro-skip'); await page.waitForFunction(() => G.state === 'play');
     const shot = async (how) => {
-      await page.evaluate((how) => { const F = MOVES221.FIGS.wearer.fig; if (!window.__after) window.__after = F.after; F.after = how === 'solid' ? (...a) => { const r = __after(...a), d = r.data.map((p) => ((p >>> 24) > 25 ? (p | 0xff000000) >>> 0 : 0)); return Object.assign(r, { data: d, air: false }); } : __after; MOVES203.clear(); __e._m203 = { mv: 'idle', i: 0 }; __e._pk203 = null; __e.hidden = how === 'none'; ANIM.T = 5; render(); render(); }, how);
+      await page.evaluate((how) => { const F = MOVES221.FIGS.wearer.fig; if (!window.__after) window.__after = F.after; F.after = how === 'solid' ? (...a) => { const r = __after(...a), d = r.data.map((p) => ((p >>> 24) > 25 ? (p | 0xff000000) >>> 0 : 0)); return Object.assign(r, { data: d, air: false }); } : __after; MOVES203.clear(); __e._m203 = { mv: 'idle', i: 0 }; __e._pk203 = null; __e.hidden = how === 'none'; ANIM.T = 5; const M = document.getElementById('msgs'); if (M) M.style.display = 'none';   // (a line of words that goes out between two of the pictures is not the Wearer's body)
+        render(); render(); }, how);
       return (await page.screenshot({ clip: { x: 0, y: 0, width: 1000, height: 480 } })).toString('base64');
     };
     for (const view of ['3d', 'classic']) {
