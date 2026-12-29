@@ -123,6 +123,12 @@ const flagSig = (page) => page.evaluate(() => JSON.stringify(Object.keys(G.flags
     // sheaf entry message
     const entry = await pg.evaluate(() => new Promise(res => { document.querySelector('#msgs').innerHTML = ''; FESTIVALS12.state.said = {}; FESTIVALS12.sayEntry('oakhaven'); setTimeout(() => res(document.querySelector('#msgs').textContent), 3300); }));
     check(entry.includes('Church notice'), 'entering Oakhaven after the postponement says the notice is up');
+    // (Phase 227) out again before it was spoken: it is not lost for the day, and it is said once
+    const door = await pg.evaluate(async () => {
+      const wait = ms => new Promise(r => setTimeout(r, ms)), said = []; const ob = new MutationObserver(l => { for (const m of l) for (const n of m.addedNodes) said.push(n.textContent); }); ob.observe(document.querySelector('#msgs'), { childList: true }); const n = () => said.filter(t => t.includes('Church notice')).length;
+      FESTIVALS12.state.said = {}; loadMap('oakhaven'); await wait(500); loadMap('tavern'); await wait(3200); const lost = n(); loadMap('oakhaven'); await wait(3300); const back = n(); loadMap('tavern'); loadMap('oakhaven'); await wait(3300); const again = n(); ob.disconnect(); G.state = 'play'; return [lost, back, again];
+    });
+    check(door.join() === '0,1,1', 'a door taken before it was spoken does not lose it, and it is said once a day ' + door.join());
 
     // ---------------------------------------------------------------- the side quest: Harrow
     await pg.evaluate(() => { NPCS.harrow.quest(G); });   // Harrow's own business first: the Cantor's word

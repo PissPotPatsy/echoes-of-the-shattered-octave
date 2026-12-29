@@ -1111,7 +1111,7 @@ const BODY21 = (() => {
     const p = headPose(); if (!p) return false;
     const a = headArt(look); if (!a) return false;
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VWv(), VHv()); ctx.clip();
-    put2(ctx, lit(a.canvas), 0, -32 + p.k * 32 + (Engine.cam.bob || 0) * 0.6, VWv(), 32);
+    put2(ctx, lit(a.canvas), 0, -32 + p.k * 32 + ((Engine.cam.bob || 0) - (Engine.cam.down227 || 0)) * 0.6, VWv(), 32);
     ctx.restore(); stats.drawn.head = (stats.drawn.head || 0) + 1;
     return true;
   }

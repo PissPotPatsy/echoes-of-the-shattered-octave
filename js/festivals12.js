@@ -658,13 +658,12 @@ const FESTIVALS12 = (function () {
       if (p === 'prep') { out.push([d === B.SHEAF_DAY ? TX.sheaf.hung : TX.sheaf.prep[d % TX.sheaf.prep.length], 'warn']); fset('p12f_seen', 1); }
       else if (p === 'post') { out.push([TX.sheaf.post, 'warn']); fset('p12f_seen', 1); }
       else if (p === 'rite') { for (const t of TX.rite.entry) out.push([t, 'voice']); }
-      else if (p === 'gone' && greenedOak(f) && fint('p12f_seen') && !cutDone() && !state.said.closed) { state.said.closed = true; out.push([TX.sheaf.standClosed, 'warn']); }
+      else if (p === 'gone' && greenedOak(f) && fint('p12f_seen') && !cutDone() && !state.said.closed) out.push([TX.sheaf.standClosed, 'warn', 'closed']);
       if (eelNight() && p !== 'rite') out.push([TX.eel.entry, 'warn']);
     } else if (mapId === 'whispergrove' && lanternNight()) out.push([TX.grove.entry, 'voice']);
-    const key = d + ':' + mapId + ':' + p;
-    if (!out.length || state.said['e' + key]) return;
-    state.said['e' + key] = true;
-    out.forEach(([t, c], i) => setTimeout(() => say(t, c, 8000), 2600 + i * 1100));
+    // a line is marked as it is spoken, not as you come in: through a door before its turn, it is still to be said (Phase 227)
+    const key = 'e' + d + ':' + mapId + ':' + p + ':', S = state.said;
+    out.filter(([t]) => !S[key + t]).forEach(([t, c, once], i) => { S[key + t] = 'coming'; setTimeout(() => { if (state.said !== S) return; if (G.mapId !== mapId) { delete S[key + t]; return; } S[key + t] = true; if (once) S[once] = true; say(t, c, 8000); }, 2600 + i * 1100); });
   }
   const folkId = (id) => id === 'townsman' || id === 'townswoman';
   function folkLine(e) {

@@ -1,0 +1,1013 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://octave.invalid/schemas/map.v2.json",
+  "title": "Octave mod map (schema v2)",
+  "x-schemaVersion": 2,
+  "description": "A dungeon grid. rows has h strings of w characters: \".\" open floor, \"1\"..\"8\" a wall (index into walls), \"D\" door, \"S\" start (exactly one), \"X\" exit (exactly one, reachable from S). Wall indexes are renumbered into a canonical order on import.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "w",
+    "h",
+    "walls",
+    "rows"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,23}$",
+      "description": "Lowercase local id. The game namespaces it as mod:<modid>:<id>."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[^<>&`\\\\\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069\\ufeff]+$",
+      "description": "Plain text. Markup characters (< > &), backticks, backslashes and control characters are refused."
+    },
+    "w": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 40,
+      "description": "width in cells"
+    },
+    "h": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 40,
+      "description": "height in cells"
+    },
+    "floor": {
+      "enum": [
+        "t_flag",
+        "t_cobble",
+        "t_grass",
+        "t_wood",
+        "t_moss",
+        "t_stone",
+        "t_marble",
+        "t_greymarble",
+        "t_p227_sand"
+      ],
+      "default": "t_flag"
+    },
+    "ceil": {
+      "enum": [
+        "t_stone",
+        "t_wood",
+        "c_beams",
+        "c_vault",
+        "c_rock"
+      ],
+      "default": "t_stone"
+    },
+    "walls": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "t_stone",
+          "t_wood",
+          "t_house",
+          "t_roof",
+          "t_hedge",
+          "t_cobble",
+          "t_glassrock",
+          "t_marble",
+          "t_brass",
+          "t_greymarble",
+          "t_catacomb",
+          "t_mausoleum",
+          "t_deepwood",
+          "t_moss",
+          "t_brick",
+          "t_p97_black",
+          "p227_niches",
+          "t_p227_basalt",
+          "t_p227_sandrock"
+        ]
+      }
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 40,
+      "items": {
+        "type": "string",
+        "pattern": "^[.1-8DSX]+$",
+        "minLength": 8,
+        "maxLength": 40
+      }
+    },
+    "ambient": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.5,
+      "description": "clamped",
+      "default": 0.18
+    },
+    "fog": {
+      "type": "number",
+      "minimum": 4,
+      "maximum": 24,
+      "description": "view distance, clamped",
+      "default": 12
+    },
+    "music": {
+      "enum": [
+        "dungeon",
+        "inside",
+        "cloister",
+        "mausoleum",
+        "root"
+      ],
+      "default": "dungeon"
+    },
+    "startDir": {
+      "enum": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "default": 0,
+      "description": "degrees; 0 faces east"
+    },
+    "entities": {
+      "type": "array",
+      "maxItems": 96,
+      "items": {
+        "$ref": "#/$defs/entity"
+      }
+    },
+    "danger": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.6,
+      "description": "clamped; over 7 on the noise bar the hounds may come"
+    },
+    "open": {
+      "enum": [
+        "always",
+        "reach"
+      ],
+      "default": "always",
+      "description": "reach: only while the Reach still stands"
+    },
+    "wallWords": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "wall",
+          "text"
+        ],
+        "properties": {
+          "wall": {
+            "enum": [
+              "t_stone",
+              "t_wood",
+              "t_house",
+              "t_roof",
+              "t_hedge",
+              "t_cobble",
+              "t_glassrock",
+              "t_marble",
+              "t_brass",
+              "t_greymarble",
+              "t_catacomb",
+              "t_mausoleum",
+              "t_deepwood",
+              "t_moss",
+              "t_brick",
+              "t_p97_black",
+              "p227_niches",
+              "t_p227_basalt",
+              "t_p227_sandrock"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^[^<>&`\\\\\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069\\ufeff]+$",
+            "description": "Plain text. Markup characters (< > &), backticks, backslashes and control characters are refused."
+          }
+        }
+      }
+    },
+    "floor2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tex",
+        "rects"
+      ],
+      "properties": {
+        "tex": {
+          "enum": [
+            "t_flag",
+            "t_cobble",
+            "t_grass",
+            "t_wood",
+            "t_moss",
+            "t_stone",
+            "t_marble",
+            "t_greymarble",
+            "t_p227_sand"
+          ]
+        },
+        "rects": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 39
+            },
+            "minItems": 4,
+            "description": "[x0, y0, x1, y1], whole cells, both ends in"
+          }
+        }
+      }
+    },
+    "room": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "work",
+            "home",
+            "hall",
+            "inn",
+            "shop",
+            "library",
+            "chapel",
+            "barn"
+          ]
+        },
+        "ceil": {
+          "type": "number",
+          "minimum": 1.1,
+          "maximum": 2.4,
+          "description": "clamped",
+          "default": 1.3
+        },
+        "seats": {
+          "enum": [
+            "none",
+            "bench",
+            "chair",
+            "stool"
+          ],
+          "default": "none"
+        }
+      }
+    },
+    "voices": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "hum",
+              "drip",
+              "steps",
+              "knock",
+              "beat",
+              "hiss",
+              "silence"
+            ]
+          },
+          "hz": {
+            "oneOf": [
+              {
+                "type": "number",
+                "minimum": 40,
+                "maximum": 900
+              },
+              {
+                "type": "array",
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": 40,
+                  "maximum": 900
+                },
+                "minItems": 1
+              }
+            ],
+            "description": "a hum must have it"
+          },
+          "level": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1,
+            "description": "clamped",
+            "default": 0.5
+          },
+          "reach": {
+            "oneOf": [
+              {
+                "type": "number",
+                "minimum": 2,
+                "maximum": 16,
+                "description": "cells, clamped",
+                "default": 8
+              },
+              {
+                "const": "map"
+              }
+            ],
+            "description": "'map' is for a beat alone"
+          },
+          "every": {
+            "type": "number",
+            "minimum": 2,
+            "maximum": 30,
+            "description": "seconds, clamped"
+          },
+          "if": {
+            "$ref": "#/$defs/if"
+          },
+          "x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 40
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 40
+          }
+        },
+        "description": "x and y are required unless reach is 'map'"
+      }
+    },
+    "air": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to",
+        "high"
+      ],
+      "properties": {
+        "from": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 40
+          },
+          "minItems": 2
+        },
+        "to": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 40
+          },
+          "minItems": 2
+        },
+        "low": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5,
+          "default": 0
+        },
+        "high": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        }
+      },
+      "description": "added to your noise, from one end of the road to the other"
+    },
+    "swell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "every",
+        "order"
+      ],
+      "properties": {
+        "every": {
+          "type": "number",
+          "minimum": 12,
+          "maximum": 60
+        },
+        "warn": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 6,
+          "default": 3
+        },
+        "lasts": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 12,
+          "default": 8
+        },
+        "order": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "enum": [
+              "fifth",
+              "fourth",
+              "tritone"
+            ]
+          },
+          "minItems": 1
+        },
+        "lees": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 39
+            },
+            "minItems": 4,
+            "description": "[x0, y0, x1, y1], whole cells, both ends in"
+          }
+        },
+        "then": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "if",
+            "every"
+          ],
+          "properties": {
+            "if": {
+              "$ref": "#/$defs/if"
+            },
+            "every": {
+              "type": "number",
+              "minimum": 12,
+              "maximum": 60
+            }
+          }
+        }
+      },
+      "description": "every must be at least warn + lasts + 1"
+    }
+  },
+  "$defs": {
+    "entity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "x",
+            "y"
+          ],
+          "properties": {
+            "kind": {
+              "const": "enemy"
+            },
+            "type": {
+              "enum": [
+                "hound",
+                "legionnaire",
+                "golem",
+                "proctor",
+                "mites",
+                "quiet",
+                "weaverling",
+                "drowned",
+                "marine",
+                "dirge",
+                "warden",
+                "tongueless",
+                "outrider",
+                "hushwarden",
+                "hushmoth",
+                "deacon",
+                "captain"
+              ]
+            },
+            "modEnemy": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,23}$",
+              "description": "Lowercase local id. The game namespaces it as mod:<modid>:<id>."
+            },
+            "x": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 39.5,
+              "description": "cell centre or anywhere inside an open cell"
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 39.5
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,23}$",
+              "description": "Lowercase local id. The game namespaces it as mod:<modid>:<id>."
+            },
+            "if": {
+              "$ref": "#/$defs/if"
+            },
+            "round": {
+              "type": "array",
+              "maxItems": 6,
+              "items": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2
+              },
+              "minItems": 2,
+              "description": "[x, y] or [x, y, seconds to wait], on open floor"
+            },
+            "gift": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,23}$",
+              "description": "Lowercase local id. The game namespaces it as mod:<modid>:<id>."
+            },
+            "voice": {
+              "$ref": "#/$defs/voice"
+            },
+            "listens": {
+              "type": "boolean",
+              "default": false,
+              "description": "needs a round: he goes by ear. He never sees you, and does not hear one who has stood still for a second"
+            }
+          },
+          "description": "exactly one of type / modEnemy"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "x",
+            "y"
+          ],
+          "properties": {
+            "kind": {
+              "const": "item"
+            },
+            "item": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,23}$",
+              "description": "A name from the game's item catalog that mods may use (healing, voice, ammunition, valuables). The validator checks it against the live ITEMS table."
+            },
+            "modItem": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,23}$",
+              "description": "Lowercase local id. The game namespaces it as mod:<modid>:<id>."
+            },
+            "x": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 39.5
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 39.5
+            },
+            "if": {
+              "$ref": "#/$defs/if"
+            }
+          },
+          "description": "exactly one of item / modItem"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "sprite",
+            "x",
+            "y"
+          ],
+          "properties": {
+            "kind": {
+              "const": "prop"
+            },
+            "sprite": {
+              "enum": [
+                "lamp",
+                "crates",
+                "bones",
+                "chair",
+                "table",
+                "bed",
+                "shelf",
+                "hearth",
+                "pump",
+                "sign",
+                "chest",
+                "basin",
+                "campfire",
+                "grave",
+                "cores",
+                "gear",
+                "web",
+                "tomb",
+                "oak",
+                "p9p_bread",
+                "p9p_kettle",
+                "p9p_pew",
+                "p9p_table",
+                "p97_bedroll",
+                "p_barrel",
+                "p_crate",
+                "p_cart_broken",
+                "p_bones_small",
+                "p52_slag",
+                "p31_coldhearth",
+                "p73_sheet",
+                "p58_box",
+                "p227_laid",
+                "p227_laid_quiet",
+                "p227_fleece",
+                "p227_lintel",
+                "p227_basket",
+                "p227_peg",
+                "p227_brick",
+                "p227_hooks",
+                "p227_reeds",
+                "p227_staves",
+                "p227_tool1",
+                "p227_tool2",
+                "p227_tool3",
+                "p227_tool4",
+                "p227_tool5",
+                "p227_tool6",
+                "p227_hook1",
+                "p227_hook2",
+                "p227_hook3",
+                "p227_hook4",
+                "p227_hook5",
+                "p227_hook6",
+                "p227_hook7",
+                "p227_hung1",
+                "p227_hung2",
+                "p227_hung3",
+                "p227_hung4",
+                "p227_hung5",
+                "p227_hung6",
+                "p227_niche1",
+                "p227_niche2",
+                "p227_niche3",
+                "p227_niche4",
+                "p227_niche5",
+                "p227_niche6",
+                "p227_gloves",
+                "p227_rail",
+                "p227_tally",
+                "p227_form",
+                "p227_wax",
+                "p227_breadbasket",
+                "p227_mittens",
+                "p227_count",
+                "p227_bench",
+                "p227_oven",
+                "p227_stove",
+                "p227_vent",
+                "p227_place",
+                "p227_cups",
+                "p227_silica",
+                "p227_board",
+                "p227_board2",
+                "p227_bales",
+                "p227_waypost",
+                "p227_waypost2",
+                "p227_tally2",
+                "p227_brazier",
+                "p227_salt",
+                "p227_waybill",
+                "p227_chalk",
+                "p227_camelbell",
+                "p227_coat",
+                "p227_scratches",
+                "p227_ring",
+                "p9p_boots",
+                "p227_ash",
+                "p227_sandfall",
+                "p227_sacks",
+                "p227_bones",
+                "p227_camel",
+                "p227_roll",
+                "p227_marker",
+                "p227_fare"
+              ]
+            },
+            "x": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 39.5
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 39.5
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,23}$",
+              "description": "need not be the only one: two places of one thing may share it"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "pattern": "^[^<>&`\\\\\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069\\ufeff]+$",
+              "description": "Plain text. Markup characters (< > &), backticks, backslashes and control characters are refused."
+            },
+            "look": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "pattern": "^[^<>&`\\\\\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069\\ufeff]+$",
+              "description": "Plain text. Markup characters (< > &), backticks, backslashes and control characters are refused."
+            },
+            "solid": {
+              "type": "boolean",
+              "default": true
+            },
+            "scale": {
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 1.5,
+              "description": "clamped"
+            },
+            "glow": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "clamped"
+            },
+            "if": {
+              "$ref": "#/$defs/if"
+            },
+            "voice": {
+              "$ref": "#/$defs/voice"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "npc",
+            "x",
+            "y"
+          ],
+          "properties": {
+            "kind": {
+              "const": "npc"
+            },
+            "npc": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,23}$",
+              "description": "Lowercase local id. The game namespaces it as mod:<modid>:<id>."
+            },
+            "x": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 39.5
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 39.5
+            },
+            "if": {
+              "$ref": "#/$defs/if"
+            },
+            "face": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 359,
+              "description": "degrees, 0 east, clockwise"
+            },
+            "pose": {
+              "enum": [
+                "stand",
+                "sit"
+              ],
+              "default": "stand"
+            },
+            "does": {
+              "enum": [
+                "none",
+                "rub",
+                "tear"
+              ],
+              "default": "none"
+            },
+            "round": {
+              "type": "array",
+              "maxItems": 6,
+              "items": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2
+              },
+              "minItems": 2,
+              "description": "[x, y] or [x, y, seconds to wait], on open floor"
+            },
+            "carries": {
+              "enum": [
+                "none",
+                "bread"
+              ],
+              "default": "none"
+            }
+          }
+        }
+      ]
+    },
+    "flagIs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "flag"
+      ],
+      "properties": {
+        "flag": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,23}$",
+          "description": "Lowercase local id. The game namespaces it as mod:<modid>:<id>."
+        },
+        "is": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "if": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/flagIs"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "all": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/flagIs"
+              },
+              "minItems": 1
+            },
+            "atLeast": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "n",
+                "of"
+              ],
+              "properties": {
+                "n": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16
+                },
+                "of": {
+                  "type": "array",
+                  "maxItems": 16,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{0,23}$",
+                    "description": "Lowercase local id. The game namespaces it as mod:<modid>:<id>."
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              }
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "all"
+              ]
+            },
+            {
+              "required": [
+                "atLeast"
+              ]
+            }
+          ]
+        }
+      ],
+      "description": "One of this pack's flags, or all of up to 8 and / or at least n of up to 16. Every flag asked for must be set by something in the pack."
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "hum",
+            "drip",
+            "steps",
+            "knock",
+            "beat",
+            "hiss",
+            "silence"
+          ]
+        },
+        "hz": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 40,
+              "maximum": 900
+            },
+            {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 40,
+                "maximum": 900
+              },
+              "minItems": 1
+            }
+          ],
+          "description": "a hum must have it"
+        },
+        "level": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1,
+          "description": "clamped",
+          "default": 0.5
+        },
+        "reach": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 16,
+              "description": "cells, clamped",
+              "default": 8
+            },
+            {
+              "const": "map"
+            }
+          ],
+          "description": "'map' is for a beat alone"
+        },
+        "every": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 30,
+          "description": "seconds, clamped"
+        },
+        "if": {
+          "$ref": "#/$defs/if"
+        }
+      }
+    }
+  }
+}

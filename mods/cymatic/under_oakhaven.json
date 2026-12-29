@@ -1,341 +1,3349 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "under_oakhaven",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "Under Oakhaven",
-  "author": "Cymatic City Engine",
-  "description": "The catacombs and deeps under Oakhaven, laid out by its note (174 Hz). Engine 1.8.1.",
+  "author": "The Shattered Octave",
+  "description": "Two places under the town: the vault nobody talks about, and the drains, where a dead man hid something that must not ring.",
   "maps": [
     {
-      "id": "c1",
-      "name": "Oakhaven: catacomb stair 1",
+      "id": "unbound",
+      "name": "The shut vault",
       "w": 40,
       "h": 40,
       "floor": "t_flag",
       "ceil": "t_stone",
-      "walls": [
-        "t_catacomb"
-      ],
-      "rows": [
-        "1111111111111111111111111111111111111111",
-        "11111111111111111111.1111111111111111111",
-        "11111111111111111111.1111111111111111111",
-        "11111111111111111111.1111111111111111111",
-        "11111111111111111111.1111111111111111111",
-        "11111111111111111111.1111111111111111111",
-        "11111111111111111111.1111111111111111111",
-        "11111111111111111111.1111111111111111111",
-        "111111111111111111...1111111111111111111",
-        "11111111111111111..1.1111111111111111111",
-        "111111111111111...11.1111111111111111111",
-        "1111111111111...1111.1111111111111111111",
-        "111111111111..111111.1111111111111111111",
-        "1111111111...1111111.1111111111111111111",
-        "11111111...11111111..1111111111111111111",
-        "1111111..1111111111..1111111111111111111",
-        "11111...11111111111..1111111111111111111",
-        "111...1111111111111..1111111111111111111",
-        "1....11111111111111..1111111111111111111",
-        "1X.1111111111111111..1111111111111111111",
-        "111111111111111111..S..11111111111111111",
-        "111111111111111111...1...111111111111111",
-        "11111111111111111....111....111111111111",
-        "1111111111111111..1..11111....1111111111",
-        "111111111111111..11..11111111...11111111",
-        "11111111111111..111..1111111111....11111",
-        "1111111111111..1111..111111111111....111",
-        "111111111111..11111..111111111111111...1",
-        "11111111111..111111..11111111111111111.1",
-        "1111111111..1111111..1111111111111111111",
-        "111111111..11111111..1111111111111111111",
-        "11111111..111111111..1111111111111111111",
-        "1111111..1111111111..1111111111111111111",
-        "111111..11111111111..1111111111111111111",
-        "11111..111111111111..1111111111111111111",
-        "1111..1111111111111..1111111111111111111",
-        "111..11111111111111..1111111111111111111",
-        "11..111111111111111.11111111111111111111",
-        "1..1111111111111111.11111111111111111111",
-        "1111111111111111111111111111111111111111"
-      ],
-      "ambient": 0.14,
-      "fog": 10,
+      "ambient": 0.15,
+      "fog": 9,
       "music": "mausoleum",
-      "startDir": 0,
-      "entities": [
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 19.5,
-          "y": 15.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 19.5,
-          "y": 25.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 20.5,
-          "y": 30.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 19.5,
-          "y": 35.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "tomb",
-          "x": 20.5,
-          "y": 1.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 19.5,
-          "y": 38.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "grave",
-          "x": 38.5,
-          "y": 28.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "tomb",
-          "x": 1.5,
-          "y": 38.5
-        }
-      ]
-    },
-    {
-      "id": "c7",
-      "name": "Oakhaven: catacomb stair 7",
-      "w": 40,
-      "h": 40,
-      "floor": "t_flag",
-      "ceil": "t_stone",
+      "startDir": 180,
       "walls": [
-        "t_catacomb"
+        "t_stone",
+        "t_cobble"
       ],
       "rows": [
-        "1111111111111111111111111111111111111111",
-        "1111111111111111111.11111111111111111111",
-        "1111111111111111111.11111111111111111111",
-        "1111111111111111111.11111111111111111111",
-        "1111111111111111111.11111111111111111111",
-        "1111111111111111111.11111111111111111111",
-        "1111111111111111111.11111111111111111111",
-        "111111111111111111..11111111111111111111",
-        "1111111111111.......11111111111111111111",
-        "11111111........111.11111111111111111111",
-        "111........11111111.11111111111111111111",
-        "1X...11111111111111..1111111111111111111",
-        "1111111111111111111..1111111111111111111",
-        "1111111111111111111..1111111111111111111",
-        "1111111111111111111..1111111111111111111",
-        "1111111111111111111..1111111111111111111",
-        "1111111111111111111..1111111111111111111",
-        "1111111111111111111..1111111111111111111",
-        "1111111111111111111..1111111111111111111",
-        "1111111111111111111..1111111111111111111",
-        "11111111111111111...S.111111111111111111",
-        "1111111111111111........1111111111111111",
-        "11111111111111...11..11...11111111111111",
-        "111111111111...1111..1111...111111111111",
-        "1111111111...111111..111111...1111111111",
-        "11111111...11111111..1111111....11111111",
-        "111111...1111111111..111111111...1111111",
-        "1111...111111111111..11111111111.......1",
-        "11....1111111111111..1111111111111.....1",
-        "1...111111111111111..1111111111111111111",
-        "1111111111111111111..1111111111111111111",
-        "1111111111111111111..1111111111111111111",
-        "1111111111111111111..1111111111111111111",
-        "1111111111111111111..1111111111111111111",
-        "1111111111111111111.11111111111111111111",
-        "1111111111111111111.11111111111111111111",
-        "1111111111111111111.11111111111111111111",
-        "1111111111111111111.11111111111111111111",
-        "1111111111111111111.11111111111111111111",
-        "1111111111111111111111111111111111111111"
+        "2222222222222222222222222222222222222222",
+        "222222222222222222.....22222222222222222",
+        "22222222222222...2.....22222222222222222",
+        "22222222222222...2.....22222222222222222",
+        "222222222222222.22.....22222222222222222",
+        "222222222222222.2222.2222222222222222222",
+        "222222222222222.2222.2222222222222222222",
+        "222222222222222.2222.2222222222222222222",
+        "222222222222222.22...2222222222222222222",
+        "222222222222222.2..2.2222222222222222222",
+        "222222222222222...22.2222222222222222222",
+        "2222222222..2...2222.2222222222222222222",
+        "2222222222....222222.2222222222222222222",
+        "2222222222...2222222...2222...2222222222",
+        "22222222...22222222....2222...2222222222",
+        "2222222..2222222222..2222222.22222222222",
+        "11111...22222222222..2222222.22222222222",
+        "1.....1222222222222..2222222.22222222222",
+        "1.....1222222222211..1112222.22222222222",
+        "1.....122222222221.....11222.22222222222",
+        "1.....122222222221..S..X1222.22222222222",
+        "1.....122222222211.......222.22222222222",
+        "11111112222222221......1.....22222222222",
+        "2222222222222222..1..11122....2222222222",
+        "222222222222222..22..2222222....22222222",
+        "22222222222222..222..2222222..2....22222",
+        "222...2222222..2222..222222222222......2",
+        "222...........22222..2222222222222.....2",
+        "222...22222..222222....22222222222.....2",
+        "2222222222..2222222....22222222222.....2",
+        "222222222..22222222..2222222222222.....2",
+        "22222222..222222222..2222222222222.....2",
+        "2222222..2222222222..2222222222222222222",
+        "2.......22222222222..2222222222222222222",
+        "2......2222222222......22222222222222222",
+        "2......2222222222......22222222222222222",
+        "2......2222222222......22222222222222222",
+        "2......2222222222......22222222222222222",
+        "2......2222222222......22222222222222222",
+        "2222222222222222222222222222222222222222"
       ],
-      "ambient": 0.14,
-      "fog": 10,
-      "music": "mausoleum",
-      "startDir": 0,
       "entities": [
         {
           "kind": "prop",
-          "sprite": "lamp",
+          "sprite": "p227_laid",
           "x": 20.5,
-          "y": 14.5
+          "y": 1.28,
+          "id": "d2",
+          "label": "A shelf, and a wedding shawl",
+          "look": "Her hair has gone on growing. It has gone over the edge of the shelf and along the floor, and somebody has plaited it, at least once, since.",
+          "voice": {
+            "kind": "hum",
+            "hz": [
+              185
+            ],
+            "level": 0.55,
+            "reach": 9
+          },
+          "if": {
+            "flag": "q2",
+            "is": false
+          }
         },
         {
           "kind": "prop",
-          "sprite": "lamp",
-          "x": 19.5,
-          "y": 25.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
+          "sprite": "p227_laid_quiet",
           "x": 20.5,
-          "y": 30.5
+          "y": 1.28,
+          "id": "d2q",
+          "label": "A shelf, and a wedding shawl",
+          "look": "Lydia Harbottle. You lay the plait back in her lap.",
+          "if": {
+            "flag": "q2",
+            "is": true
+          }
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 14.5,
-          "y": 8.5
+          "x": 18.4,
+          "y": 1.5,
+          "label": "A lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid_quiet",
+          "x": 15.5,
+          "y": 2.28,
+          "id": "e3",
+          "label": "An empty shelf",
+          "look": "A shelf cut out of the wall and never used. Two candle-ends. Whoever cut it sat here a night, and went home."
+        },
+        {
+          "kind": "item",
+          "item": "tonic",
+          "x": 19.2,
+          "y": 3.5
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid",
+          "x": 10.8,
+          "y": 11.28,
+          "id": "d3",
+          "label": "A shelf too short for him",
+          "look": "A big man. His hands are scarred to the wrist with thorn: he planted the Hedge with the rest of them, and did not see it close. Somebody has stuffed his boots with wool, as if that were the end it came from.",
+          "voice": {
+            "kind": "hum",
+            "hz": [
+              73
+            ],
+            "level": 0.55,
+            "reach": 9
+          },
+          "if": {
+            "flag": "q3",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid_quiet",
+          "x": 10.8,
+          "y": 11.28,
+          "id": "d3q",
+          "label": "A shelf too short for him",
+          "look": "Will Mabbot, the hedger. The dust on the floor lies down.",
+          "if": {
+            "flag": "q3",
+            "is": true
+          }
+        },
+        {
+          "kind": "enemy",
+          "type": "mites",
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid",
+          "x": 22.3,
+          "y": 13.28,
+          "id": "d1",
+          "label": "A shelf, and a good tablecloth",
+          "look": "A long shape under somebody's good tablecloth. The cloth is trembling at one end. There is a thimble on it, and under the thimble a scrap of paper: Gran. I could not stand it. Forgive me.",
+          "voice": {
+            "kind": "hum",
+            "hz": [
+              131
+            ],
+            "level": 0.55,
+            "reach": 9
+          },
+          "if": {
+            "flag": "q1",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid_quiet",
+          "x": 22.3,
+          "y": 13.28,
+          "id": "d1q",
+          "label": "A shelf, and a good tablecloth",
+          "look": "Martha Cobbold. The cloth stops trembling. You had not known how loud it was.",
+          "if": {
+            "flag": "q1",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid_quiet",
+          "x": 28.5,
+          "y": 13.28,
+          "id": "e1",
+          "label": "An empty shelf",
+          "look": "A shelf, swept, and a blanket folded on it. A scrap of paper under a stone: I could not leave him with strangers. He is back in the churchyard, and deeper, and I have told nobody."
+        },
+        {
+          "kind": "enemy",
+          "type": "dirge",
+          "x": 8.5,
+          "y": 14.5,
+          "id": "dirge",
+          "if": {
+            "flag": "u_five",
+            "is": true
+          }
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 35.5,
-          "y": 27.5
+          "x": 19.25,
+          "y": 16.3,
+          "label": "A lamp",
+          "solid": false
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 9.5,
-          "y": 9.5
+          "x": 20.4,
+          "y": 18.4,
+          "label": "A lamp",
+          "look": "He has left it lit. It is as far as he comes."
         },
         {
           "kind": "prop",
-          "sprite": "tomb",
-          "x": 19.5,
-          "y": 38.5
+          "sprite": "p_barrel",
+          "x": 18.4,
+          "y": 19.3,
+          "label": "Salt",
+          "look": "Grey salt, brought down by the bucket, and never carried past this lamp.",
+          "scale": 0.62
         },
         {
           "kind": "prop",
-          "sprite": "bones",
-          "x": 19.5,
-          "y": 1.5
+          "sprite": "p227_lintel",
+          "x": 22.7,
+          "y": 19.4,
+          "id": "lintel",
+          "label": "The lintel, over the stair",
+          "look": "A flat place has been cut in the stone over the stair, no bigger than a coin. It is empty.",
+          "solid": false,
+          "if": {
+            "flag": "u_done",
+            "is": false
+          }
         },
         {
           "kind": "prop",
-          "sprite": "grave",
-          "x": 1.5,
-          "y": 29.5
-        }
-      ]
-    },
-    {
-      "id": "d2",
-      "name": "Oakhaven: the deeps, shaft 2",
-      "w": 40,
-      "h": 40,
-      "floor": "t_stone",
-      "ceil": "c_rock",
-      "walls": [
-        "t_stone"
-      ],
-      "rows": [
-        "1111111111111111111111111111111111111111",
-        "111111111111X...111111111111111111111111",
-        "111111111111....111111111111111111111111",
-        "111111111111.....11111111111111111111111",
-        "1111111111111....11111111111111111111111",
-        "1111111111111....11111111111111111111111",
-        "1111111111111.....1111111111111111111111",
-        "11111111111111....1111111111111111111111",
-        "11111111111111....1111111111111111111111",
-        "11111111111111.....111111111111111111111",
-        "111111111111111....111111111111111111111",
-        "111111111111111....111111111111111111111",
-        "111111111111111.....11111111111111111111",
-        "1111111111111111....11111111111111111111",
-        "1111111111111111....11111111111111111111",
-        "1111111111111111.....1111111111111111111",
-        "11111111111111111....1111111111111111111",
-        "11111111111111111....1111111111111111111",
-        "11111111111111111.....111111111111111111",
-        "111111111111111111....111111111111111111",
-        "111111111111111111..S.111111111111111111",
-        "111111111111111111.....11111111111111111",
-        "1111111111111111111....11111111111111111",
-        "1111111111111111111....11111111111111111",
-        "1111111111111111111.....1111111111111111",
-        "11111111111111111111....1111111111111111",
-        "11111111111111111111....1111111111111111",
-        "11111111111111111111.....111111111111111",
-        "111111111111111111111....111111111111111",
-        "111111111111111111111....111111111111111",
-        "111111111111111111111.....11111111111111",
-        "1111111111111111111111....11111111111111",
-        "1111111111111111111111....11111111111111",
-        "1111111111111111111111.....1111111111111",
-        "11111111111111111111111....1111111111111",
-        "11111111111111111111111....1111111111111",
-        "11111111111111111111111.....111111111111",
-        "111111111111111111111111....111111111111",
-        "111111111111111111111111....111111111111",
-        "1111111111111111111111111111111111111111"
-      ],
-      "ambient": 0.1,
-      "fog": 14,
-      "music": "root",
-      "startDir": 0,
-      "entities": [
+          "sprite": "p227_lintel",
+          "x": 22.7,
+          "y": 19.4,
+          "id": "lintel_set",
+          "label": "The lintel, over the stair",
+          "look": "Stone on the tongue, stone on the stone. The next one down the stair will know that these are quiet, and will not dig.",
+          "solid": false,
+          "if": {
+            "flag": "u_done",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid",
+          "x": 1.28,
+          "y": 20.2,
+          "id": "d9",
+          "label": "The best shelf, out of the draught",
+          "look": "Now that the rest are quiet you can hear her. There is linen round her jaw already. Somebody has tried, with a strip torn off his own shirt, and tied it too loose.",
+          "voice": {
+            "kind": "hum",
+            "hz": [
+              55
+            ],
+            "level": 0.5,
+            "reach": 16
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "u_eight",
+                "is": true
+              },
+              {
+                "flag": "q9",
+                "is": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid",
+          "x": 1.28,
+          "y": 20.2,
+          "id": "d9a",
+          "label": "The best shelf, out of the draught",
+          "look": "An old woman under a blanket with its corners folded square. There is a note in the stone. You can feel it in your feet. You cannot hear it for the others.",
+          "voice": {
+            "kind": "hum",
+            "hz": [
+              55
+            ],
+            "level": 0.1,
+            "reach": 16
+          },
+          "if": {
+            "flag": "u_eight",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid_quiet",
+          "x": 1.28,
+          "y": 20.2,
+          "id": "d9q",
+          "label": "The best shelf, out of the draught",
+          "look": "An old woman under a blanket with its corners folded square. The linen is tied now.",
+          "if": {
+            "flag": "q9",
+            "is": true
+          }
+        },
+        {
+          "kind": "npc",
+          "npc": "orrin",
+          "x": 18.5,
+          "y": 20.2,
+          "face": 0
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_basket",
+          "x": 18.6,
+          "y": 21.6,
+          "id": "basket",
+          "label": "The sexton's basket",
+          "look": "Strips of linen, torn straight, and ten flat stones out of the river. He has counted them.",
+          "solid": false
+        },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 19.5,
-          "y": 15.5
+          "x": 27.75,
+          "y": 22.3,
+          "label": "A lamp",
+          "solid": false
         },
         {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 22.5,
+          "kind": "enemy",
+          "type": "mites",
+          "x": 30.5,
           "y": 24.5
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 21.5,
-          "y": 29.5
+          "x": 14.3,
+          "y": 25.3,
+          "label": "A lamp",
+          "solid": false
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid",
+          "x": 28.8,
+          "y": 25.72,
+          "id": "d5",
+          "label": "A shelf, and a drover's coat",
+          "look": "The coat has been buttoned wrong, by somebody in the dark. There is a tin cup upside down over his mouth. It has not helped. It rings.",
+          "voice": {
+            "kind": "hum",
+            "hz": [
+              211
+            ],
+            "level": 0.55,
+            "reach": 9
+          },
+          "if": {
+            "flag": "q5",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid_quiet",
+          "x": 28.8,
+          "y": 25.72,
+          "id": "d5q",
+          "label": "A shelf, and a drover's coat",
+          "look": "Ned Garth. You take the cup away. It goes on ringing in your hand a moment after he has stopped.",
+          "if": {
+            "flag": "q5",
+            "is": true
+          }
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 18.5,
-          "y": 10.5
+          "x": 19.25,
+          "y": 26.4,
+          "label": "A lamp",
+          "solid": false
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 25.5,
-          "y": 31.5
+          "x": 38.6,
+          "y": 26.4,
+          "label": "A lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid_quiet",
+          "x": 3.28,
+          "y": 27.5,
+          "id": "e2",
+          "label": "An empty shelf",
+          "look": "The cloth is folded in four, the way you fold it for the next wash. Somebody carried her down, and stood here, and carried her up again."
+        },
+        {
+          "kind": "enemy",
+          "type": "mites",
+          "x": 20.5,
+          "y": 27.5,
+          "id": "swarm",
+          "voice": {
+            "kind": "silence",
+            "level": 0.5,
+            "reach": 4
+          }
+        },
+        {
+          "kind": "enemy",
+          "type": "mites",
+          "x": 20.5,
+          "y": 28.5,
+          "id": "swarm",
+          "voice": {
+            "kind": "silence",
+            "level": 0.5,
+            "reach": 4
+          }
+        },
+        {
+          "kind": "enemy",
+          "type": "mites",
+          "x": 36.5,
+          "y": 28.5
+        },
+        {
+          "kind": "enemy",
+          "type": "mites",
+          "x": 19.5,
+          "y": 29.5,
+          "id": "swarm",
+          "voice": {
+            "kind": "silence",
+            "level": 0.5,
+            "reach": 4
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid",
+          "x": 38.72,
+          "y": 29.6,
+          "id": "d4",
+          "label": "A shelf, and a clean collar",
+          "look": "A small old man, humming with his eyebrows up, as if he had been asked something. At his feet a box of letters tied with string, and on the lid: HE WAS NEVER ANY TROUBLE.",
+          "voice": {
+            "kind": "hum",
+            "hz": [
+              147,
+              151
+            ],
+            "level": 0.55,
+            "reach": 9
+          },
+          "if": {
+            "flag": "q4",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid_quiet",
+          "x": 38.72,
+          "y": 29.6,
+          "id": "d4q",
+          "label": "A shelf, and a clean collar",
+          "look": "Isaac Fairlamb. His eyebrows are still up. It was only his face.",
+          "if": {
+            "flag": "q4",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid",
+          "x": 22,
+          "y": 29.72,
+          "id": "d7",
+          "label": "A shelf",
+          "look": "You would have walked past him. There is no sound here at all, not even yours. The grey stuff in the air has eaten it. Whatever he is humming, they are getting all of it.",
+          "voice": {
+            "kind": "hum",
+            "hz": [
+              98
+            ],
+            "level": 0.55,
+            "reach": 9,
+            "if": {
+              "flag": "q7heard",
+              "is": true
+            }
+          },
+          "if": {
+            "flag": "q7",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid_quiet",
+          "x": 22,
+          "y": 29.72,
+          "id": "d7q",
+          "label": "A shelf",
+          "look": "Kit Tibbet, who wound the town clock until they took the bell out of it. He has the key in his hand.",
+          "if": {
+            "flag": "q7",
+            "is": true
+          }
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 16.5,
-          "y": 6.5
+          "x": 3.6,
+          "y": 33.3,
+          "label": "A lamp",
+          "solid": false
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 23.5,
+          "x": 17.5,
+          "y": 34.5,
+          "label": "A lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid",
+          "x": 1.28,
+          "y": 34.6,
+          "id": "d8",
+          "label": "A shelf, and fresh straw",
+          "look": "The straw has been changed, and not long ago. There is a stool, a candle-end, the heel of a loaf. Somebody still comes.",
+          "voice": {
+            "kind": "hum",
+            "hz": [
+              165
+            ],
+            "level": 0.9,
+            "reach": 16
+          },
+          "if": {
+            "flag": "q8",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid_quiet",
+          "x": 1.28,
+          "y": 34.6,
+          "id": "d8q",
+          "label": "A shelf, and fresh straw",
+          "look": "Kezia Lovage. You put the stool straight. Whoever comes will think they have gone deaf. Then they will sit down.",
+          "if": {
+            "flag": "q8",
+            "is": true
+          }
+        },
+        {
+          "kind": "item",
+          "item": "honey",
+          "x": 2.5,
+          "y": 35.5
+        },
+        {
+          "kind": "enemy",
+          "type": "mites",
+          "x": 4.5,
           "y": 35.5
         },
         {
           "kind": "prop",
-          "sprite": "lamp",
-          "x": 27.5,
-          "y": 37.5
+          "sprite": "p227_laid",
+          "x": 18.6,
+          "y": 36.7,
+          "id": "d6",
+          "label": "A barrow",
+          "look": "She was brought here in a hurry. The barrow is still under her. One of its wheels has put out leaves, and the leaves are shivering.",
+          "voice": {
+            "kind": "hum",
+            "hz": [
+              117
+            ],
+            "level": 0.55,
+            "reach": 9
+          },
+          "if": {
+            "flag": "q6",
+            "is": false
+          }
         },
         {
           "kind": "prop",
-          "sprite": "bones",
-          "x": 24.5,
-          "y": 27.5
+          "sprite": "p227_laid_quiet",
+          "x": 18.6,
+          "y": 36.7,
+          "id": "d6q",
+          "label": "A barrow",
+          "look": "Phoebe Ormerod. The leaves stop. There was never any wind.",
+          "if": {
+            "flag": "q6",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 22.5,
+          "y": 38.4,
+          "label": "A lamp"
+        }
+      ],
+      "open": "reach",
+      "wallWords": [
+        {
+          "wall": "t_cobble",
+          "text": "River cobble and old lime. Somebody built this to be let alone."
+        }
+      ]
+    },
+    {
+      "id": "drains",
+      "name": "The town drains",
+      "w": 40,
+      "h": 40,
+      "floor": "t_cobble",
+      "ceil": "t_stone",
+      "ambient": 0.15,
+      "fog": 10,
+      "music": "dungeon",
+      "startDir": 180,
+      "walls": [
+        "t_cobble",
+        "t_moss",
+        "t_brick"
+      ],
+      "rows": [
+        "1111111111111111333333331111111111111111",
+        "11111111111111113......31111111111111111",
+        "11111111111111113......31111111111111111",
+        "11111111111111113......31111111111111111",
+        "11111111111111113......31111111111111111",
+        "1111111111333331333..3331111111111111111",
+        "11111111113...31111..1111111111111111111",
+        "11111111113..........1111111111111111111",
+        "33333331113..........1111111111111111111",
+        "3.....31........111..1111111111111111111",
+        "3..........11111113..3331111111111111111",
+        "3.....3111111111113....31111111111111111",
+        "3.....3111111111113....31111111111111111",
+        "3.....3111111111113..3331111111111111111",
+        "3333333111111111111..1111111111111111111",
+        "1111111111111111111..1111111111111111111",
+        "1111111111111111111..1111111111111111111",
+        "1111111111111111111..1111111111111111111",
+        "1111111111111111111..1111111111111111111",
+        "1111111111111111333..3331111111111111111",
+        "11111111111111113...S.X31111111111111111",
+        "1111111111111111........222...2111111111",
+        "11111111111111...33..33...2...2111111111",
+        "111111111222...1112..2122.....2111111111",
+        "1111111222...211112..211222...2233333333",
+        "22222222...22211112..2111122....3......3",
+        "3........2221111112..211111222.........3",
+        "3......222111111112..21111111111.......3",
+        "3.....2211111111112..211111111113......3",
+        "3.....2111111111112..211111111113......3",
+        "3.....2111111111112..211111111113......3",
+        "3.....2111111111112..211111111113......3",
+        "3222222111111111112..2111111111133333333",
+        "1111111111111111222..2221111111111111111",
+        "11111111111111112......21111111111111111",
+        "11111111111111112......21111111111111111",
+        "11111111111111112......21111111111111111",
+        "11111111111111112......21111111111111111",
+        "11111111111111112......21111111111111111",
+        "1111111111111111333333331111111111111111"
+      ],
+      "entities": [
+        {
+          "kind": "prop",
+          "sprite": "p227_brick",
+          "x": 21.4,
+          "y": 1.12,
+          "id": "crock",
+          "label": "A loose brick",
+          "look": "Behind it is a crock with a flat stone on the lid, and a smaller stone on that. Forty sovereigns. You count them twice. It is forty.",
+          "solid": false,
+          "if": {
+            "flag": "d_crock",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_brick",
+          "x": 21.4,
+          "y": 1.12,
+          "id": "crock_out",
+          "label": "A loose brick",
+          "look": "A crock with a flat stone on the lid, and a smaller stone on that.",
+          "solid": false,
+          "if": {
+            "flag": "d_crock",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 17.4,
+          "y": 1.5,
+          "label": "A lamp"
+        },
+        {
+          "kind": "enemy",
+          "type": "mites",
+          "x": 21.5,
+          "y": 3.4
+        },
+        {
+          "kind": "prop",
+          "sprite": "p_barrel",
+          "x": 17.5,
+          "y": 4.4,
+          "id": "butt",
+          "label": "A water-butt",
+          "scale": 0.6,
+          "voice": {
+            "kind": "drip",
+            "level": 0.4,
+            "reach": 7,
+            "every": 5
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p9p_kettle",
+          "x": 12.2,
+          "y": 6.3,
+          "id": "kettle",
+          "label": "A kettle",
+          "look": "A kettle, a stool, a candle in a jar. He used to come down and sit with it.",
+          "scale": 0.5
+        },
+        {
+          "kind": "item",
+          "item": "tonic",
+          "x": 12,
+          "y": 7.2
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 14.4,
+          "y": 7.2,
+          "label": "A lamp",
+          "solid": false
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 5.4,
+          "y": 9.5,
+          "label": "A lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_fleece",
+          "x": 1.3,
+          "y": 11.4,
+          "id": "f4",
+          "label": "A dry fleece",
+          "look": "The wool here is dry. He has hung it on a cooper's peg, out of the wet, and wrapped it the way you would wrap a child. Chalk, small: THERE SHE IS. It would lift down.",
+          "solid": false,
+          "if": {
+            "all": [
+              {
+                "flag": "d_found",
+                "is": true
+              },
+              {
+                "flag": "d_bell",
+                "is": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_peg",
+          "x": 1.3,
+          "y": 11.4,
+          "id": "peg",
+          "label": "A cooper's peg",
+          "look": "Chalk, small: THERE SHE IS.",
+          "solid": false,
+          "if": {
+            "all": [
+              {
+                "flag": "d_bell",
+                "is": true
+              },
+              {
+                "flag": "d_hung",
+                "is": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_sacks",
+          "x": 1.45,
+          "y": 11.4,
+          "id": "sacks",
+          "label": "Wool-sacks",
+          "look": "Wool-sacks, stacked to your chin, and every one of them dry. If you did not know what you were looking for you could be a day at it.",
+          "scale": 0.7,
+          "if": {
+            "flag": "d_found",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_sacks",
+          "x": 1.45,
+          "y": 11.4,
+          "id": "sacks_back",
+          "label": "Wool-sacks",
+          "look": "Wool-sacks, stacked to your chin, and every one of them dry.",
+          "scale": 0.7,
+          "if": {
+            "flag": "d_hung",
+            "is": true
+          }
+        },
+        {
+          "kind": "enemy",
+          "type": "mites",
+          "x": 3.4,
+          "y": 12.6
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_sacks",
+          "x": 1.5,
+          "y": 12.7,
+          "id": "sacks_by",
+          "label": "Wool-sacks",
+          "look": "His wool. You have not put it back.",
+          "scale": 0.7,
+          "if": {
+            "all": [
+              {
+                "flag": "d_found",
+                "is": true
+              },
+              {
+                "flag": "d_hung",
+                "is": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p_barrel",
+          "x": 5.4,
+          "y": 13.4,
+          "id": "drip_w",
+          "label": "A water-butt",
+          "scale": 0.6,
+          "voice": {
+            "kind": "drip",
+            "level": 0.45,
+            "reach": 8,
+            "every": 6
+          }
+        },
+        {
+          "kind": "enemy",
+          "type": "proctor",
+          "x": 19.4,
+          "y": 14.4,
+          "id": "proctor",
+          "round": [
+            [
+              19.4,
+              2.6,
+              0
+            ],
+            [
+              19.4,
+              8.6,
+              0
+            ],
+            [
+              9,
+              9.6,
+              0
+            ],
+            [
+              19.4,
+              8.6,
+              0
+            ],
+            [
+              19.4,
+              14.4,
+              0
+            ]
+          ],
+          "listens": true,
+          "voice": {
+            "kind": "knock",
+            "level": 0.5,
+            "reach": 14,
+            "every": 8
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "d_bell",
+                "is": true
+              },
+              {
+                "flag": "d_done",
+                "is": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "npc",
+          "npc": "dinah",
+          "x": 18.4,
+          "y": 20.5,
+          "face": 0,
+          "pose": "sit"
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 21.5,
+          "y": 21.72,
+          "label": "A lamp",
+          "solid": false
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 34.4,
+          "y": 25.4,
+          "label": "A lamp"
+        },
+        {
+          "kind": "enemy",
+          "type": "mites",
+          "x": 31.5,
+          "y": 25.5
+        },
+        {
+          "kind": "enemy",
+          "type": "mites",
+          "x": 6.5,
+          "y": 26.4
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_hooks",
+          "x": 38.8,
+          "y": 27.2,
+          "id": "hooks",
+          "label": "Six iron hooks",
+          "look": "Six iron hooks in the brick, and under them, in an official hand: HAND-BELLS, BRONZE, SIX. TAKEN 417. Somebody else had the same thought, and only hid them once.",
+          "solid": false
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_reeds",
+          "x": 4.4,
+          "y": 27.4,
+          "id": "reeds",
+          "label": "A bundle of reeds",
+          "look": "Wind-reeds, a whole bundle, cut before the orchards went. They have turned to sugar-glass. You do not touch them."
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 1.4,
+          "y": 28.2,
+          "label": "A lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_fleece",
+          "x": 38.6,
+          "y": 29.4,
+          "id": "f2",
+          "label": "A wet fleece",
+          "look": "Fleece and stones. Chalk: NOR THIS. MIND YOUR KNEES. Under it he has drawn a peg.",
+          "solid": false
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_fleece",
+          "x": 1.4,
+          "y": 30.4,
+          "id": "f3",
+          "label": "A wet fleece",
+          "look": "Fleece and stones. Chalk: YOU NEVER COULD WAIT. Under it he has drawn a peg, and a sack in front of it.",
+          "solid": false
+        },
+        {
+          "kind": "enemy",
+          "type": "mites",
+          "x": 36,
+          "y": 30.5
+        },
+        {
+          "kind": "prop",
+          "sprite": "p_barrel",
+          "x": 22.5,
+          "y": 34.5,
+          "id": "drip_s",
+          "label": "A water-butt",
+          "scale": 0.6,
+          "voice": {
+            "kind": "drip",
+            "level": 0.45,
+            "reach": 8,
+            "every": 4
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 17.5,
+          "y": 34.6,
+          "label": "A lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_staves",
+          "x": 17.5,
+          "y": 37.4,
+          "id": "staves",
+          "label": "Barrel staves",
+          "look": "Barrel staves, black with wet. The cooper's water comes down here, and whatever the cooper drops."
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_fleece",
+          "x": 21.6,
+          "y": 38.6,
+          "id": "f1",
+          "label": "A wet fleece",
+          "look": "Fleece, soaked, with stones in it. Chalk on the brick above: NOT THIS ONE, DINAH. Under it he has drawn a sack.",
+          "solid": false
+        }
+      ],
+      "danger": 0.6,
+      "open": "reach",
+      "voices": [
+        {
+          "kind": "knock",
+          "level": 0.9,
+          "reach": 16,
+          "every": 12,
+          "if": {
+            "flag": "d_bell",
+            "is": false
+          },
+          "x": 12.5,
+          "y": 16.5
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "bell",
+      "name": "Reed-bell, in wool",
+      "desc": "A wind-bell no bigger than a pear, in more fleece than a ewe carries. You can feel the tongue move.",
+      "kind": "key",
+      "sprite": "loot",
+      "burden": {
+        "run": true,
+        "struck": true,
+        "blow": true,
+        "knock": 6,
+        "noise": 4,
+        "says": "It speaks. One small bright note, out of the wool, all the way down the drain and back.",
+        "flag": "d_rang",
+        "still": {
+          "says": "You hold it against your ribs. He listens. You listen. It keeps its counsel.",
+          "flag": "d_still"
+        }
+      }
+    },
+    {
+      "id": "reedbell",
+      "name": "Reed-bell",
+      "desc": "Enoch Winslade's, out of the reed-rows. Not inside the Hedge.",
+      "kind": "key",
+      "sprite": "loot"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "orrin",
+      "name": "Orrin Pale, sexton",
+      "sprite": "sexton",
+      "portrait": "own_orrin",
+      "greet": "Low, now. Lower than that. I have always behaved as if they could hear us.",
+      "own": true
+    },
+    {
+      "id": "dinah",
+      "name": "Dinah Winslade",
+      "sprite": "townswoman",
+      "portrait": "townswoman",
+      "greet": "Softly. He is down there.",
+      "own": true
+    }
+  ],
+  "quests": [
+    {
+      "id": "vault",
+      "title": "The shut vault",
+      "rules": [
+        {
+          "id": "o_after",
+          "when": {
+            "type": "talk",
+            "npc": "orrin"
+          },
+          "if": {
+            "flag": "u_done",
+            "is": true
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "Go on up. I shall sit a while. I have two years of it to sit."
+            }
+          ]
+        },
+        {
+          "id": "o_stone",
+          "when": {
+            "type": "talk",
+            "npc": "orrin"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "u_paid",
+                "is": true
+              },
+              {
+                "flag": "u_done",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "There is a stone in the basket yet. It goes over the stair. I would like you to set it. I have never been sure I had the right."
+            }
+          ]
+        },
+        {
+          "id": "o_pay",
+          "when": {
+            "type": "talk",
+            "npc": "orrin"
+          },
+          "if": {
+            "flag": "u_roll",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Each of them left a coin on the stair, for the digger. It is always done. You did the digging."
+            },
+            {
+              "do": "gold",
+              "amount": 9
+            },
+            {
+              "do": "say",
+              "text": "There is a stone in the basket yet. It goes over the stair. I would like you to set it. I have never been sure I had the right."
+            },
+            {
+              "do": "setFlag",
+              "flag": "u_paid"
+            }
+          ]
+        },
+        {
+          "id": "o_roll",
+          "when": {
+            "type": "talk",
+            "npc": "orrin"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "u_met",
+                "is": true
+              },
+              {
+                "flag": "u_nine",
+                "is": true
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "He has his hat off. He asks you whether the blanket was straight, and you tell him that it was."
+            },
+            {
+              "do": "say",
+              "text": "My mother. I took her up myself. I was the sexton, and I was the first of any of them, and I told nobody. Then I found I had company."
+            },
+            {
+              "do": "say",
+              "text": "That strip was the first jaw I ever bound. I tied it too loose. I have tied them tight since."
+            },
+            {
+              "do": "card",
+              "title": "The nine",
+              "lines": [
+                "Martha Cobbold. Lydia Harbottle. Will Mabbot. Isaac Fairlamb. Ned Garth. Phoebe Ormerod. Kit Tibbet. Kezia Lovage.",
+                "He stops there, and folds the paper. Then he says it without the paper. Averil Pale."
+              ]
+            },
+            {
+              "do": "journal",
+              "text": "The nine under the churchyard are quiet. The last was the sexton's mother. He has something more to ask me."
+            },
+            {
+              "do": "setFlag",
+              "flag": "u_roll"
+            }
+          ]
+        },
+        {
+          "id": "o_one",
+          "when": {
+            "type": "talk",
+            "npc": "orrin"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "u_met",
+                "is": true
+              },
+              {
+                "flag": "u_eight",
+                "is": true
+              },
+              {
+                "flag": "u_nine",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "There is one left. I can feel it in my boots. It is by the far wall, at the west end, and it is the lowest of them. I would sooner you went than I."
+            }
+          ]
+        },
+        {
+          "id": "o_sung",
+          "when": {
+            "type": "talk",
+            "npc": "orrin"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "u_met",
+                "is": true
+              },
+              {
+                "flag": "u_five",
+                "is": true
+              },
+              {
+                "flag": "u_dirge",
+                "is": true
+              },
+              {
+                "flag": "u_eight",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "It has stopped, whatever it was. I heard it stop. Mine are still at it, some of them. Go on by ear."
+            }
+          ]
+        },
+        {
+          "id": "o_many",
+          "when": {
+            "type": "talk",
+            "npc": "orrin"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "u_met",
+                "is": true
+              },
+              {
+                "flag": "u_five",
+                "is": true
+              },
+              {
+                "flag": "u_dirge",
+                "is": false
+              },
+              {
+                "flag": "u_nine",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "Something has come in at the west end, where there are no lamps. It is not one of mine. It has a burying to sing and nobody to sing it over. If it starts on you, sing across it."
+            }
+          ]
+        },
+        {
+          "id": "o_few",
+          "when": {
+            "type": "talk",
+            "npc": "orrin"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "u_met",
+                "is": true
+              },
+              {
+                "flag": "u_one",
+                "is": true
+              },
+              {
+                "flag": "u_five",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "That is fewer. I can hear the difference. I did not think I should be able to.",
+              "options": [
+                {
+                  "text": "Who took them up?",
+                  "say": "Their own. A son. A granddaughter. Each came alone, in the dark, and carried theirs down here, and heard the others, and pulled the door to, and said nothing. I have nine graves with nobody in them. Nobody has said a word to me, and I have not said a word to them."
+                },
+                {
+                  "text": "What do you want done?",
+                  "say": "What I do for the new ones. Linen under the jaw and a flat stone on the tongue. They will not stir. They never have. They are only somebody's grandmother with her mouth open. The basket is there. Go by ear."
+                },
+                {
+                  "text": "Why have you not done it?",
+                  "say": "I have been down as far as this lamp eleven times."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o_wait",
+          "when": {
+            "type": "talk",
+            "npc": "orrin"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "u_met",
+                "is": true
+              },
+              {
+                "flag": "u_one",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "Low, now. Lower than that. I have always behaved as if they could hear us.",
+              "options": [
+                {
+                  "text": "Who took them up?",
+                  "say": "Their own. A son. A granddaughter. Each came alone, in the dark, and carried theirs down here, and heard the others, and pulled the door to, and said nothing. I have nine graves with nobody in them. Nobody has said a word to me, and I have not said a word to them."
+                },
+                {
+                  "text": "What do you want done?",
+                  "say": "What I do for the new ones. Linen under the jaw and a flat stone on the tongue. They will not stir. They never have. They are only somebody's grandmother with her mouth open. The basket is there. Go by ear."
+                },
+                {
+                  "text": "Why have you not done it?",
+                  "say": "I have been down as far as this lamp eleven times."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o_meet",
+          "when": {
+            "type": "talk",
+            "npc": "orrin"
+          },
+          "if": {
+            "flag": "u_met",
+            "is": false
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Low, now. Lower than that. I have always behaved as if they could hear us."
+            },
+            {
+              "do": "ask",
+              "text": "You can hear it. Good. Then it is not only me. That is people, humming. They went into the churchyard in the first year, before I knew to bind a jaw. The turf lay flat over them then. It was only the sound. And one night after another somebody came with a spade and took one up.",
+              "options": [
+                {
+                  "text": "Who took them up?",
+                  "say": "Their own. A son. A granddaughter. Each came alone, in the dark, and carried theirs down here, and heard the others, and pulled the door to, and said nothing. I have nine graves with nobody in them. Nobody has said a word to me, and I have not said a word to them."
+                },
+                {
+                  "text": "What do you want done?",
+                  "say": "What I do for the new ones. Linen under the jaw and a flat stone on the tongue. They will not stir. They never have. They are only somebody's grandmother with her mouth open. The basket is there. Go by ear."
+                },
+                {
+                  "text": "Why have you not done it?",
+                  "say": "I have been down as far as this lamp eleven times."
+                }
+              ]
+            },
+            {
+              "do": "journal",
+              "text": "Orrin Pale has a vault under the churchyard with nine of Oakhaven's dead in it, and they hum. I am to quiet them, a stone on each tongue."
+            },
+            {
+              "do": "setFlag",
+              "flag": "u_met"
+            }
+          ]
+        },
+        {
+          "id": "basket",
+          "when": {
+            "type": "use",
+            "thing": "basket"
+          },
+          "if": {
+            "flag": "u_met",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Strips of linen, torn straight, and ten flat stones out of the river. He has counted them."
+            },
+            {
+              "do": "say",
+              "text": "Look at a shelf. Then use it again, and stand still until it is done."
+            },
+            {
+              "do": "setFlag",
+              "flag": "u_basket"
+            }
+          ]
+        },
+        {
+          "id": "one",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "atLeast": {
+              "n": 1,
+              "of": [
+                "q1",
+                "q2",
+                "q3",
+                "q4",
+                "q5",
+                "q6",
+                "q7",
+                "q8",
+                "q9"
+              ]
+            }
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "setFlag",
+              "flag": "u_one"
+            }
+          ]
+        },
+        {
+          "id": "five",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "atLeast": {
+              "n": 5,
+              "of": [
+                "q1",
+                "q2",
+                "q3",
+                "q4",
+                "q5",
+                "q6",
+                "q7",
+                "q8",
+                "q9"
+              ]
+            }
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "setFlag",
+              "flag": "u_five"
+            },
+            {
+              "do": "journal",
+              "text": "Five are quiet. Something else has begun to sing, in the west passage."
+            }
+          ]
+        },
+        {
+          "id": "eight",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "atLeast": {
+              "n": 8,
+              "of": [
+                "q1",
+                "q2",
+                "q3",
+                "q4",
+                "q5",
+                "q6",
+                "q7",
+                "q8"
+              ]
+            }
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Eight are quiet, and there is still a note. It is so low that it has been under all the others since you came down the stair. It comes from the west."
+            },
+            {
+              "do": "setFlag",
+              "flag": "u_eight"
+            }
+          ]
+        },
+        {
+          "id": "nine",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "atLeast": {
+              "n": 9,
+              "of": [
+                "q1",
+                "q2",
+                "q3",
+                "q4",
+                "q5",
+                "q6",
+                "q7",
+                "q8",
+                "q9"
+              ]
+            }
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "setFlag",
+              "flag": "u_nine"
+            },
+            {
+              "do": "card",
+              "title": "The vault",
+              "lines": [
+                "You stand and wait for it to start again.",
+                "Water, a long way off. Your own breath. The lamp.",
+                "That is all. That is what it ought to sound like down here."
+              ],
+              "after": 2
+            }
+          ]
+        },
+        {
+          "id": "heard",
+          "when": {
+            "type": "slain",
+            "foe": "swarm"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "setFlag",
+              "flag": "q7heard"
+            },
+            {
+              "do": "say",
+              "text": "And then, close by, you hear a man humming. He has been humming the whole time."
+            }
+          ]
+        },
+        {
+          "id": "sung",
+          "when": {
+            "type": "slain",
+            "foe": "dirge"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "setFlag",
+              "flag": "u_dirge"
+            }
+          ]
+        },
+        {
+          "id": "scrape",
+          "when": {
+            "type": "enter",
+            "map": "unbound",
+            "x": 4.5,
+            "y": 17.5,
+            "r": 1.2
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "There is one drag-mark in the dust, two years old. It goes in. Nobody has been this way since."
+            }
+          ]
+        },
+        {
+          "id": "lintel",
+          "when": {
+            "type": "use",
+            "thing": "lintel"
+          },
+          "if": {
+            "flag": "u_paid",
+            "is": true
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 2,
+              "lines": [],
+              "flag": "u_done",
+              "broken": "You step down. The place over the stair is still empty."
+            }
+          ]
+        },
+        {
+          "id": "set",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "u_done",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "card",
+              "title": "Stone on the stone",
+              "lines": [
+                "You set the small stone on the flat one, and it stays.",
+                "Stone on the tongue, stone on the stone. The next one down the stair will know that these are quiet, and will not dig."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nine_a",
+      "title": "The nine",
+      "rules": [
+        {
+          "id": "d1_act",
+          "when": {
+            "type": "use",
+            "thing": "d1"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see1",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": true
+              },
+              {
+                "flag": "q1",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 4,
+              "lines": [
+                "You pass the linen under the jaw and tie it at the crown.",
+                "You lay the stone on the tongue."
+              ],
+              "flag": "q1",
+              "broken": "You step back, and it goes on."
+            }
+          ]
+        },
+        {
+          "id": "d1_none",
+          "when": {
+            "type": "use",
+            "thing": "d1"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see1",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "You have nothing to do it with. The sexton's basket is by the stair."
+            }
+          ]
+        },
+        {
+          "id": "d1_see",
+          "when": {
+            "type": "use",
+            "thing": "d1"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "A long shape under somebody's good tablecloth. The cloth is trembling at one end. There is a thimble on it, and under the thimble a scrap of paper: Gran. I could not stand it. Forgive me."
+            },
+            {
+              "do": "setFlag",
+              "flag": "see1"
+            }
+          ]
+        },
+        {
+          "id": "d1_done",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "q1",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Martha Cobbold. The cloth stops trembling. You had not known how loud it was."
+            }
+          ]
+        },
+        {
+          "id": "d2_act",
+          "when": {
+            "type": "use",
+            "thing": "d2"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see2",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": true
+              },
+              {
+                "flag": "q2",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 4,
+              "lines": [
+                "You pass the linen under the jaw and tie it at the crown.",
+                "You lay the stone on the tongue."
+              ],
+              "flag": "q2",
+              "broken": "You step back, and it goes on."
+            }
+          ]
+        },
+        {
+          "id": "d2_none",
+          "when": {
+            "type": "use",
+            "thing": "d2"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see2",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "You have nothing to do it with. The sexton's basket is by the stair."
+            }
+          ]
+        },
+        {
+          "id": "d2_see",
+          "when": {
+            "type": "use",
+            "thing": "d2"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Her hair has gone on growing. It has gone over the edge of the shelf and along the floor, and somebody has plaited it, at least once, since."
+            },
+            {
+              "do": "setFlag",
+              "flag": "see2"
+            }
+          ]
+        },
+        {
+          "id": "d2_done",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "q2",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Lydia Harbottle. You lay the plait back in her lap."
+            }
+          ]
+        },
+        {
+          "id": "d3_act",
+          "when": {
+            "type": "use",
+            "thing": "d3"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see3",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": true
+              },
+              {
+                "flag": "q3",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 4,
+              "lines": [
+                "You pass the linen under the jaw and tie it at the crown.",
+                "You lay the stone on the tongue."
+              ],
+              "flag": "q3",
+              "broken": "You step back, and it goes on."
+            }
+          ]
+        },
+        {
+          "id": "d3_none",
+          "when": {
+            "type": "use",
+            "thing": "d3"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see3",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "You have nothing to do it with. The sexton's basket is by the stair."
+            }
+          ]
+        },
+        {
+          "id": "d3_see",
+          "when": {
+            "type": "use",
+            "thing": "d3"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "A big man. His hands are scarred to the wrist with thorn: he planted the Hedge with the rest of them, and did not see it close. Somebody has stuffed his boots with wool, as if that were the end it came from."
+            },
+            {
+              "do": "setFlag",
+              "flag": "see3"
+            }
+          ]
+        },
+        {
+          "id": "d3_done",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "q3",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Will Mabbot, the hedger. The dust on the floor lies down."
+            }
+          ]
+        },
+        {
+          "id": "d4_act",
+          "when": {
+            "type": "use",
+            "thing": "d4"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see4",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": true
+              },
+              {
+                "flag": "q4",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 4,
+              "lines": [
+                "You pass the linen under the jaw and tie it at the crown.",
+                "You lay the stone on the tongue."
+              ],
+              "flag": "q4",
+              "broken": "You step back, and it goes on."
+            }
+          ]
+        },
+        {
+          "id": "d4_none",
+          "when": {
+            "type": "use",
+            "thing": "d4"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see4",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "You have nothing to do it with. The sexton's basket is by the stair."
+            }
+          ]
+        },
+        {
+          "id": "d4_see",
+          "when": {
+            "type": "use",
+            "thing": "d4"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "A small old man, humming with his eyebrows up, as if he had been asked something. At his feet a box of letters tied with string, and on the lid: HE WAS NEVER ANY TROUBLE."
+            },
+            {
+              "do": "setFlag",
+              "flag": "see4"
+            }
+          ]
+        },
+        {
+          "id": "d4_done",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "q4",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Isaac Fairlamb. His eyebrows are still up. It was only his face."
+            }
+          ]
+        },
+        {
+          "id": "d5_act",
+          "when": {
+            "type": "use",
+            "thing": "d5"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see5",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": true
+              },
+              {
+                "flag": "q5",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 4,
+              "lines": [
+                "You pass the linen under the jaw and tie it at the crown.",
+                "You lay the stone on the tongue."
+              ],
+              "flag": "q5",
+              "broken": "You step back, and it goes on."
+            }
+          ]
+        },
+        {
+          "id": "d5_none",
+          "when": {
+            "type": "use",
+            "thing": "d5"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see5",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "You have nothing to do it with. The sexton's basket is by the stair."
+            }
+          ]
+        },
+        {
+          "id": "d5_see",
+          "when": {
+            "type": "use",
+            "thing": "d5"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "The coat has been buttoned wrong, by somebody in the dark. There is a tin cup upside down over his mouth. It has not helped. It rings."
+            },
+            {
+              "do": "setFlag",
+              "flag": "see5"
+            }
+          ]
+        },
+        {
+          "id": "d5_done",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "q5",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Ned Garth. You take the cup away. It goes on ringing in your hand a moment after he has stopped."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nine_b",
+      "title": "The nine",
+      "rules": [
+        {
+          "id": "d6_act",
+          "when": {
+            "type": "use",
+            "thing": "d6"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see6",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": true
+              },
+              {
+                "flag": "q6",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 4,
+              "lines": [
+                "You pass the linen under the jaw and tie it at the crown.",
+                "You lay the stone on the tongue."
+              ],
+              "flag": "q6",
+              "broken": "You step back, and it goes on."
+            }
+          ]
+        },
+        {
+          "id": "d6_none",
+          "when": {
+            "type": "use",
+            "thing": "d6"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see6",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "You have nothing to do it with. The sexton's basket is by the stair."
+            }
+          ]
+        },
+        {
+          "id": "d6_see",
+          "when": {
+            "type": "use",
+            "thing": "d6"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "She was brought here in a hurry. The barrow is still under her. One of its wheels has put out leaves, and the leaves are shivering."
+            },
+            {
+              "do": "setFlag",
+              "flag": "see6"
+            }
+          ]
+        },
+        {
+          "id": "d6_done",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "q6",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Phoebe Ormerod. The leaves stop. There was never any wind."
+            }
+          ]
+        },
+        {
+          "id": "d7_n",
+          "when": {
+            "type": "use",
+            "thing": "d7"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see7",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": true
+              },
+              {
+                "flag": "q7",
+                "is": false
+              },
+              {
+                "flag": "q7heard",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "You cannot tell whether he hums. Drive the grey things off him first."
+            }
+          ]
+        },
+        {
+          "id": "d7_act",
+          "when": {
+            "type": "use",
+            "thing": "d7"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see7",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": true
+              },
+              {
+                "flag": "q7",
+                "is": false
+              },
+              {
+                "flag": "q7heard",
+                "is": true
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 4,
+              "lines": [
+                "You pass the linen under the jaw and tie it at the crown.",
+                "You lay the stone on the tongue."
+              ],
+              "flag": "q7",
+              "broken": "You step back, and it goes on."
+            }
+          ]
+        },
+        {
+          "id": "d7_none",
+          "when": {
+            "type": "use",
+            "thing": "d7"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see7",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "You have nothing to do it with. The sexton's basket is by the stair."
+            }
+          ]
+        },
+        {
+          "id": "d7_see_h",
+          "when": {
+            "type": "use",
+            "thing": "d7"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "q7heard",
+                "is": true
+              },
+              {
+                "flag": "see7",
+                "is": false
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "You would have walked past him. He is humming now, as loud as any of them."
+            },
+            {
+              "do": "setFlag",
+              "flag": "see7"
+            }
+          ]
+        },
+        {
+          "id": "d7_see",
+          "when": {
+            "type": "use",
+            "thing": "d7"
+          },
+          "if": {
+            "flag": "q7heard",
+            "is": false
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "You would have walked past him. There is no sound here at all, not even yours. The grey stuff in the air has eaten it. Whatever he is humming, they are getting all of it."
+            },
+            {
+              "do": "setFlag",
+              "flag": "see7"
+            }
+          ]
+        },
+        {
+          "id": "d7_done",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "q7",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Kit Tibbet, who wound the town clock until they took the bell out of it. He has the key in his hand."
+            }
+          ]
+        },
+        {
+          "id": "d8_act",
+          "when": {
+            "type": "use",
+            "thing": "d8"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see8",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": true
+              },
+              {
+                "flag": "q8",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 4,
+              "lines": [
+                "You pass the linen under the jaw and tie it at the crown.",
+                "You lay the stone on the tongue."
+              ],
+              "flag": "q8",
+              "broken": "You step back, and it goes on."
+            }
+          ]
+        },
+        {
+          "id": "d8_none",
+          "when": {
+            "type": "use",
+            "thing": "d8"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see8",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "You have nothing to do it with. The sexton's basket is by the stair."
+            }
+          ]
+        },
+        {
+          "id": "d8_see",
+          "when": {
+            "type": "use",
+            "thing": "d8"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "The straw has been changed, and not long ago. There is a stool, a candle-end, the heel of a loaf. Somebody still comes."
+            },
+            {
+              "do": "setFlag",
+              "flag": "see8"
+            }
+          ]
+        },
+        {
+          "id": "d8_done",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "q8",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Kezia Lovage. You put the stool straight. Whoever comes will think they have gone deaf. Then they will sit down."
+            }
+          ]
+        },
+        {
+          "id": "d9_act",
+          "when": {
+            "type": "use",
+            "thing": "d9"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see9",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": true
+              },
+              {
+                "flag": "q9",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 4,
+              "lines": [
+                "You untie it, and tie it again.",
+                "You lay the stone on the tongue."
+              ],
+              "flag": "q9",
+              "broken": "You step back, and it goes on."
+            }
+          ]
+        },
+        {
+          "id": "d9_none",
+          "when": {
+            "type": "use",
+            "thing": "d9"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "see9",
+                "is": true
+              },
+              {
+                "flag": "u_basket",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "You have nothing to do it with. The sexton's basket is by the stair."
+            }
+          ]
+        },
+        {
+          "id": "d9_see",
+          "when": {
+            "type": "use",
+            "thing": "d9"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Now that the rest are quiet you can hear her. There is linen round her jaw already. Somebody has tried, with a strip torn off his own shirt, and tied it too loose."
+            },
+            {
+              "do": "setFlag",
+              "flag": "see9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dinah",
+      "title": "The town drains",
+      "rules": [
+        {
+          "id": "w_grey",
+          "when": {
+            "type": "talk",
+            "npc": "dinah"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "d_met",
+                "is": true
+              },
+              {
+                "flag": "d_dead",
+                "is": true
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "You met him, then. I shall not ask."
+            }
+          ]
+        },
+        {
+          "id": "w_after",
+          "when": {
+            "type": "talk",
+            "npc": "dinah"
+          },
+          "if": {
+            "flag": "d_done",
+            "is": true
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "Mind the third step. He always said he would see to it."
+            }
+          ]
+        },
+        {
+          "id": "w_back",
+          "when": {
+            "type": "talk",
+            "npc": "dinah"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "d_back",
+                "is": true
+              },
+              {
+                "flag": "d_done",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "It is, is it not. He was never wrong about a wall. Then you do it, and I shall go home and not know which one."
+            }
+          ]
+        },
+        {
+          "id": "w_lap",
+          "when": {
+            "type": "talk",
+            "npc": "dinah"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "d_met",
+                "is": true
+              },
+              {
+                "flag": "d_bell",
+                "is": true
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Is that her? No, do not give her to me. Put her in my lap."
+            },
+            {
+              "do": "say",
+              "text": "She unwraps it down to the last turn of wool. She puts two fingers up inside and takes hold of the tongue. Then she swings it, slowly, back and forth, the way it would go in the evening. There is no sound at all."
+            },
+            {
+              "do": "setFlag",
+              "flag": "d_lap"
+            }
+          ]
+        },
+        {
+          "id": "w_quiet",
+          "when": {
+            "type": "talk",
+            "npc": "dinah"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "d_lap",
+                "is": true
+              },
+              {
+                "flag": "d_rang",
+                "is": false
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "There, she says. That is him coming up the row."
+            },
+            {
+              "do": "setFlag",
+              "flag": "d_told"
+            }
+          ]
+        },
+        {
+          "id": "w_rang",
+          "when": {
+            "type": "talk",
+            "npc": "dinah"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "d_lap",
+                "is": true
+              },
+              {
+                "flag": "d_told",
+                "is": false
+              },
+              {
+                "flag": "d_rang",
+                "is": true
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "I heard her, she says. I thought I should be frightened."
+            },
+            {
+              "do": "setFlag",
+              "flag": "d_told"
+            }
+          ]
+        },
+        {
+          "id": "w_ask",
+          "when": {
+            "type": "talk",
+            "npc": "dinah"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "d_told",
+                "is": true
+              },
+              {
+                "flag": "d_keep",
+                "is": false
+              },
+              {
+                "flag": "d_back",
+                "is": false
+              },
+              {
+                "flag": "d_out",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "What shall I do with her?",
+              "options": [
+                {
+                  "text": "Keep it. It is yours.",
+                  "say": "Then she goes in the wool-chest with the lid down, in with his chalk.",
+                  "flag": "d_keep"
+                },
+                {
+                  "text": "It is safest where he put it.",
+                  "say": "It is, is it not. He was never wrong about a wall. Then you do it, and I shall go home and not know which one.",
+                  "flag": "d_back"
+                },
+                {
+                  "text": "I will take it out past the Hedge.",
+                  "say": "Out. Where there is a bit of wind. Yes. You need not ring it. I have heard it.",
+                  "flag": "d_out"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w_wait",
+          "when": {
+            "type": "talk",
+            "npc": "dinah"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "d_met",
+                "is": true
+              },
+              {
+                "flag": "d_bell",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "Softly. He is down there.",
+              "options": [
+                {
+                  "text": "Why can you not leave it?",
+                  "say": "Because a grey man went down this morning with a bronze hammer. He knocks on the brick and puts his ear to it. He has been past me twice. I told him I had lost the cat."
+                },
+                {
+                  "text": "Where is it?",
+                  "say": "He made four bundles. He said they would find one and stop looking, and if they found two they would be sure. He chalked them for me, words and pictures, and you will want all of them. He always talked to me in chalk. The house had to be so quiet."
+                },
+                {
+                  "text": "What if it rings?",
+                  "say": "Bronze answers bronze. If he knocks near it while it is swinging, it will say so. He goes by his ears. Stand still when he is near, and hold it against you. And do not run."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w_meet",
+          "when": {
+            "type": "talk",
+            "npc": "dinah"
+          },
+          "if": {
+            "flag": "d_met",
+            "is": false
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Softly. He is down there."
+            },
+            {
+              "do": "say",
+              "text": "Hear him? Three. And then he listens."
+            },
+            {
+              "do": "ask",
+              "text": "You have sound knees. Good. My Enoch hung the little bells in the reed-rows, for the Cantors. When the Synod's men came for every bell in the Reach he gave them all but one, and he put the one down here, in wool. He died in the spring. I cannot do the drains, and I cannot leave it.",
+              "options": [
+                {
+                  "text": "Why can you not leave it?",
+                  "say": "Because a grey man went down this morning with a bronze hammer. He knocks on the brick and puts his ear to it. He has been past me twice. I told him I had lost the cat."
+                },
+                {
+                  "text": "Where is it?",
+                  "say": "He made four bundles. He said they would find one and stop looking, and if they found two they would be sure. He chalked them for me, words and pictures, and you will want all of them. He always talked to me in chalk. The house had to be so quiet."
+                },
+                {
+                  "text": "What if it rings?",
+                  "say": "Bronze answers bronze. If he knocks near it while it is swinging, it will say so. He goes by his ears. Stand still when he is near, and hold it against you. And do not run."
+                }
+              ]
+            },
+            {
+              "do": "journal",
+              "text": "Enoch Winslade hid a bell from the Synod in the drains under Cooper's Row. His widow wants it. So does a Proctor."
+            },
+            {
+              "do": "setFlag",
+              "flag": "d_met"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bell",
+      "title": "The reed-bell",
+      "rules": [
+        {
+          "id": "f1_see",
+          "when": {
+            "type": "use",
+            "thing": "f1"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Fleece, soaked, with stones in it. Chalk on the brick above: NOT THIS ONE, DINAH. Under it he has drawn a sack."
+            },
+            {
+              "do": "setFlag",
+              "flag": "d_f1"
+            }
+          ]
+        },
+        {
+          "id": "f2_see",
+          "when": {
+            "type": "use",
+            "thing": "f2"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Fleece and stones. Chalk: NOR THIS. MIND YOUR KNEES. Under it he has drawn a peg."
+            },
+            {
+              "do": "setFlag",
+              "flag": "d_f2"
+            }
+          ]
+        },
+        {
+          "id": "f3_see",
+          "when": {
+            "type": "use",
+            "thing": "f3"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Fleece and stones. Chalk: YOU NEVER COULD WAIT. Under it he has drawn a peg, and a sack in front of it."
+            },
+            {
+              "do": "setFlag",
+              "flag": "d_f3"
+            }
+          ]
+        },
+        {
+          "id": "sacks",
+          "when": {
+            "type": "use",
+            "thing": "sacks"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "d_f1",
+                "is": true
+              },
+              {
+                "flag": "d_f2",
+                "is": true
+              },
+              {
+                "flag": "d_f3",
+                "is": true
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 4,
+              "lines": [
+                "You lift the sacks down, one after another, and set them by. There is a peg behind them."
+              ],
+              "flag": "d_found",
+              "broken": "You let the sack back down."
+            }
+          ]
+        },
+        {
+          "id": "peg_seen",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "d_found",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "The wool here is dry. He has hung it on a cooper's peg, out of the wet, and wrapped it the way you would wrap a child. Chalk, small: THERE SHE IS. It would lift down."
+            }
+          ]
+        },
+        {
+          "id": "f4_act",
+          "when": {
+            "type": "use",
+            "thing": "f4"
+          },
+          "if": {
+            "flag": "d_found",
+            "is": true
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 4,
+              "lines": [
+                "You lift it down. Inside all that wool something shifts its weight, and does not speak."
+              ],
+              "flag": "d_bell",
+              "broken": "You step back. It hangs as it did."
+            }
+          ]
+        },
+        {
+          "id": "lifted",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "d_bell",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "give",
+              "modItem": "bell",
+              "n": 1
+            },
+            {
+              "do": "say",
+              "text": "Three knocks, and this time no wall between you and them. He is in this drain now. When he is near, keep to the side and stand quite still, and he will go by you."
+            }
+          ]
+        },
+        {
+          "id": "kept",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "d_keep",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "bell"
+            },
+            {
+              "do": "journal",
+              "text": "The reed-bell is out of the drains. It is the only one in Oakhaven."
+            },
+            {
+              "do": "setFlag",
+              "flag": "d_done"
+            }
+          ]
+        },
+        {
+          "id": "out",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "d_out",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "bell"
+            },
+            {
+              "do": "give",
+              "modItem": "reedbell",
+              "n": 1
+            },
+            {
+              "do": "journal",
+              "text": "I have Enoch's bell. It is not to be rung inside the Hedge."
+            },
+            {
+              "do": "setFlag",
+              "flag": "d_done"
+            }
+          ]
+        },
+        {
+          "id": "peg_act",
+          "when": {
+            "type": "use",
+            "thing": "peg"
+          },
+          "if": {
+            "flag": "d_back",
+            "is": true
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 3,
+              "lines": [],
+              "flag": "d_hung",
+              "broken": "You have it still."
+            }
+          ]
+        },
+        {
+          "id": "hung",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "d_hung",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "bell"
+            },
+            {
+              "do": "say",
+              "text": "You hang it on his peg, and wrap it as he had it, and stack the sacks in front."
+            },
+            {
+              "do": "journal",
+              "text": "The reed-bell is back on Enoch's peg. Dinah does not want to know which."
+            },
+            {
+              "do": "setFlag",
+              "flag": "d_done"
+            }
+          ]
+        },
+        {
+          "id": "crock",
+          "when": {
+            "type": "use",
+            "thing": "crock"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Behind it is a crock with a flat stone on the lid, and a smaller stone on that. Forty sovereigns. You count them twice. It is forty."
+            },
+            {
+              "do": "gold",
+              "amount": 40
+            },
+            {
+              "do": "setFlag",
+              "flag": "d_crock"
+            }
+          ]
+        },
+        {
+          "id": "nook",
+          "when": {
+            "type": "enter",
+            "map": "drains",
+            "x": 22.4,
+            "y": 11.5,
+            "r": 1
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "A place cut back into the brick, so that one man with a barrow could let another go by."
+            }
+          ]
+        },
+        {
+          "id": "dead",
+          "when": {
+            "type": "slain",
+            "foe": "proctor"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "setFlag",
+              "flag": "d_dead"
+            },
+            {
+              "do": "say",
+              "text": "He goes down with his hammer ringing on the stones, and the bell says it after him. You can hear claws."
+            },
+            {
+              "do": "spawn",
+              "map": "drains",
+              "type": "hound",
+              "x": 19.5,
+              "y": 3.4
+            }
+          ]
         }
       ]
     }

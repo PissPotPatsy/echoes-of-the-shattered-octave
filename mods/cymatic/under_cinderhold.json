@@ -1,33 +1,38 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "under_cinderhold",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "Under Cinderhold",
-  "author": "Cymatic City Engine",
-  "description": "The catacombs and deeps under Cinderhold, laid out by its note (285 Hz). Engine 1.8.1.",
+  "author": "The Shattered Octave",
+  "description": "Two places in the Tiers: the wall that was cut for nine hundred, and the rock behind Number Two furnace, where people bring their ember-blind to sit.",
   "maps": [
     {
-      "id": "c5",
-      "name": "Cinderhold: catacomb stair 5",
+      "id": "wall",
+      "name": "The Nine Hundred's Wall",
       "w": 40,
       "h": 40,
-      "floor": "t_flag",
-      "ceil": "t_stone",
+      "floor": "t_stone",
+      "ceil": "c_rock",
+      "ambient": 0.25,
+      "fog": 11,
+      "music": "dungeon",
+      "startDir": 180,
       "walls": [
-        "t_catacomb"
+        "p227_niches",
+        "t_p227_basalt"
       ],
       "rows": [
         "1111111111111111111111111111111111111111",
-        "111111.....111111111111111111111111111.1",
-        "1111111..11111111111111111111111111111.1",
-        "111111....111111111111111111111111111..1",
-        "11111..1..11111111111111111111111111..11",
-        "1111..111..11111111111111111111111...111",
+        "111111.....11111111111111111111111.....1",
+        "111111.....11111111111111111111111.....1",
+        "111111.....11111111111111111111111.....1",
+        "11111..1..111111111111111111111111.....1",
+        "1111..111..11111111111111111111111.....1",
         "111..11111..111111111111111111111...1111",
-        "11..1111111.11111111111111111111...11111",
-        "1..11111111..111111111111111111..1111111",
-        "1.1111111111..1111111111111111..11111111",
-        "1111111111111.111111111111111..111111111",
+        "1....111111.11111111111111111111...11111",
+        "1....111111..111111111111111111..1111111",
+        "1....1111111..1111111111111111..11111111",
+        "1....11111111.111111111111111..111111111",
         "1111111111111..1111111111111..1111111111",
         "11111111111111..11111111111..11111111111",
         "111111111111111.1111111111..111111111111",
@@ -35,349 +40,4228 @@
         "1111111111111111..111111..11111111111111",
         "11111111111111111..1111..111111111111111",
         "11111111111111111..111..1111111111111111",
-        "111111111111111111..1..11111111111111111",
-        "1111111111111111111...111111111111111111",
-        "111111111111111111..S1111111111111111111",
-        "11111111111111111...11111111111111111111",
-        "1111111111111111...111111111111111111111",
-        "111111111111111...1111111111111111111111",
-        "11111111111111...11111111111111111111111",
-        "1..1111111111...111111111111111111111111",
-        "1....1111111...1111111111111111111111111",
-        "111.....111...11111111111111111111111111",
-        "111111.......111111111111111111111111111",
-        "111111111......11111111111111111111111X1",
-        "111111111..11....11111111111111111111..1",
-        "11111111..111111...111111111111111111..1",
-        "1111111..111111111...111111111111111..11",
-        "111111..111111111111...111111111111..111",
-        "11111..111111111111111...111111111..1111",
-        "1111..111111111111111111...111111..11111",
-        "111..111111111111111111111...111..111111",
-        "11..111111111111111111111111.....1111111",
-        "1..11111111111111111111111111....1111111",
+        "111111111111111222..2..21111111111111111",
+        "11111111111111122.....221111111111111111",
+        "11111111111111122...SX221111111111111111",
+        "11111111111111122....2221111111111111111",
+        "1111111111111112.....2221111111111111111",
+        "111111111111111...2222221111111111111111",
+        "11111111111111...22222221111111111111111",
+        "1...111111111...111111111111111122222222",
+        "1....1122222...222111111111111112......2",
+        "1.............2222111111111111112......2",
+        "1...11........2222111111111111112......2",
+        "11111112.......222111111111111112......2",
+        "11111112.........2111111111111112......2",
+        "11111112..222222...11111111111112......2",
+        "1111111..222222222...111111111112......2",
+        "111111..111111111111...1111111112......2",
+        "1......111111111111111...1.....122..2222",
+        "1.....111111111111111111.......11..11111",
+        "1.....11111111111111111111.....1..111111",
+        "1.....11111111111111111111.......1111111",
+        "1.....11111111111111111111111....1111111",
         "1111111111111111111111111111111111111111"
       ],
-      "ambient": 0.14,
-      "fog": 10,
-      "music": "mausoleum",
-      "startDir": 180,
       "entities": [
         {
           "kind": "prop",
-          "sprite": "lamp",
-          "x": 12.5,
-          "y": 28.5
+          "sprite": "p227_niche1",
+          "x": 6.6,
+          "y": 1.32,
+          "id": "niche1",
+          "label": "A niche",
+          "look": "HILDE KRANZ. A thimble. She was only there to bring his dinner.",
+          "solid": false,
+          "voice": {
+            "kind": "steps",
+            "level": 0.8,
+            "reach": 12,
+            "if": {
+              "flag": "hung1",
+              "is": false
+            }
+          }
         },
         {
           "kind": "prop",
-          "sprite": "lamp",
-          "x": 8.5,
-          "y": 2.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 30.5,
-          "y": 37.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "tomb",
-          "x": 6.5,
-          "y": 1.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 10.5,
-          "y": 1.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "grave",
-          "x": 38.5,
-          "y": 1.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "tomb",
-          "x": 1.5,
-          "y": 38.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 1.5,
-          "y": 9.5
-        }
-      ]
-    },
-    {
-      "id": "c16",
-      "name": "Cinderhold: catacomb stair 16",
-      "w": 40,
-      "h": 40,
-      "floor": "t_flag",
-      "ceil": "t_stone",
-      "walls": [
-        "t_catacomb"
-      ],
-      "rows": [
-        "1111111111111111111111111111111111111111",
-        "1111111111111111111111111111111111..1..1",
-        "111111111111111111111111111111111..1..11",
-        "11111111111111111111111111111111..1..111",
-        "11111111111111111111111111111111....1111",
-        "1111111111111111111111111111111....11111",
-        "111111111111111111111111111111....111111",
-        "11111111111111111111111111111..1.1111111",
-        "1111111111111111111111111111..1111111111",
-        "1111111111111111111111111111..1111111111",
-        "111111111111111111111111111..11111111111",
-        "11111111111111111111111111..111111111111",
-        "1111111111111111111111111..1111111111111",
-        "111111111111111111111111..11111111111111",
-        "111111111111111111111111.111111111111111",
-        "11111111111111111111111..111111111111111",
-        "1111111111111111111111..1111111111111111",
-        "111111111111111111111..11111111111111111",
-        "11111111111111111111..111111111111111111",
-        "1111111111111111111..1111111111111111111",
-        "111111111111111111..S1111111111111111111",
-        "11111111111.11111...11111111111111111111",
-        "11111111111.1111...111111111111111111111",
-        "1111111111..111...1111111111111111111111",
-        "1111111111..11...11111111111111111111111",
-        "1111111111..1...111111111111111111111111",
-        "1111111111.....1111111111111111111111111",
-        "1111111111....11111111111111111111111111",
-        "1111111111...111111111111111111111111111",
-        "111111111......11111111111111111111111X1",
-        "11111111....11....11111111111111111111.1",
-        "1111111..1.11111....11111111111111111..1",
-        "111111..11.1111111....11111111111111..11",
-        "1..........111111111....11111111111..111",
-        "1........11111111111111...11111111..1111",
-        "1.1..11111111111111111111...11111..11111",
-        "1...11111111111111111111111...11..111111",
-        "1..11111111111111111111111111....1111111",
-        "1.1111111111111111111111111111.....11111",
-        "1111111111111111111111111111111111111111"
-      ],
-      "ambient": 0.14,
-      "fog": 10,
-      "music": "mausoleum",
-      "startDir": 180,
-      "entities": [
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 12.5,
-          "y": 26.5
+          "sprite": "p227_niche3",
+          "x": 34.6,
+          "y": 1.32,
+          "id": "niche3",
+          "label": "A niche",
+          "look": "A tin whistle. Nobody has blown it.",
+          "solid": false,
+          "voice": {
+            "kind": "steps",
+            "level": 0.8,
+            "reach": 12,
+            "if": {
+              "flag": "hung3",
+              "is": false
+            }
+          }
         },
         {
           "kind": "prop",
           "sprite": "lamp",
           "x": 10.5,
-          "y": 30.5
+          "y": 1.4,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
-          "sprite": "lamp",
-          "x": 7.5,
-          "y": 33.5
+          "sprite": "p227_wax",
+          "x": 38.3,
+          "y": 1.4,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.8,
+          "glow": 0.3
         },
         {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 32.5,
-          "y": 5.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 2.5,
-          "y": 34.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 31.5,
-          "y": 37.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "tomb",
-          "x": 11.5,
-          "y": 21.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "bones",
-          "x": 35.5,
+          "kind": "item",
+          "item": "honey",
+          "x": 36.9,
           "y": 1.5
         },
         {
           "kind": "prop",
-          "sprite": "grave",
-          "x": 38.5,
-          "y": 1.5
+          "sprite": "p227_wax",
+          "x": 9.6,
+          "y": 1.6,
+          "id": "wax",
+          "label": "A lump of candle-ends",
+          "look": "Candle-ends, pressed together into one lump as big as a calf. It has been lit at one corner, lately.",
+          "solid": false,
+          "scale": 1.2,
+          "glow": 0.3
         },
         {
           "kind": "prop",
-          "sprite": "tomb",
-          "x": 1.5,
-          "y": 38.5
+          "sprite": "p227_breadbasket",
+          "x": 37.6,
+          "y": 2,
+          "id": "mothers",
+          "label": "A basket of gloves",
+          "look": "A basket of gloves, all of them left hands. A note: IF IT IS HIS, HANG IT UP. NO NEED TO SAY.",
+          "solid": false
         },
         {
           "kind": "prop",
-          "sprite": "bones",
-          "x": 34.5,
-          "y": 38.5
-        }
-      ]
-    },
-    {
-      "id": "d13",
-      "name": "Cinderhold: the deeps, shaft 13",
-      "w": 40,
-      "h": 40,
-      "floor": "t_stone",
-      "ceil": "c_rock",
-      "walls": [
-        "t_stone"
-      ],
-      "rows": [
-        "1111111111111111111111111111111111111111",
-        "1111111111111111111111111...X11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1............................111111111.1",
-        "1......................................1",
-        "1...................S..................1",
-        "1......................................1",
-        "1111111111111111111111111.............11",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111....11111111111",
-        "1111111111111111111111111111111111111111"
-      ],
-      "ambient": 0.1,
-      "fog": 14,
-      "music": "root",
-      "startDir": 0,
-      "entities": [
+          "sprite": "p227_tool1",
+          "x": 8.6,
+          "y": 2.5,
+          "id": "tool1",
+          "label": "A long square key",
+          "look": "An iron key as long as your forearm, square at the end, lying on the floor by itself. The grip is worn to one hand. It is warm.",
+          "solid": false,
+          "if": {
+            "flag": "have1",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_tool3",
+          "x": 36.5,
+          "y": 3.5,
+          "id": "tool3",
+          "label": "A flat-tipped hook",
+          "look": "A hook with a flat tip, greasy with tallow, and a twist of rope still in it. It is warm.",
+          "solid": false,
+          "if": {
+            "flag": "have3",
+            "is": false
+          }
+        },
         {
           "kind": "prop",
           "sprite": "lamp",
+          "x": 38.4,
+          "y": 4.5,
+          "label": "An oil lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p9p_pew",
+          "x": 35.2,
+          "y": 5.3,
+          "label": "A bench",
+          "look": "A bench out of somebody's kitchen. The mothers take it in turns.",
+          "solid": false,
+          "scale": 0.6
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 1.45,
+          "y": 7.45,
+          "label": "An oil lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_niche2",
+          "x": 1.32,
+          "y": 8.4,
+          "id": "niche2",
+          "label": "A niche",
+          "look": "Three hooks, one name: BAUMANN, BAUMANN, BAUMANN.",
+          "solid": false,
+          "voice": {
+            "kind": "steps",
+            "level": 0.8,
+            "reach": 12,
+            "if": {
+              "flag": "hung2",
+              "is": false
+            }
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 32.6,
+          "y": 8.4,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.6,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_tool2",
+          "x": 1.36,
+          "y": 9.5,
+          "id": "tool2",
+          "label": "A brass rule",
+          "look": "A brass rule no longer than a finger, with one notch filed near the top and painted red. It is on a ledge at the height of an eye. It is warm.",
+          "solid": false,
+          "if": {
+            "flag": "have2",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p9p_boots",
+          "x": 3.4,
+          "y": 10.4,
+          "label": "A pair of boots",
+          "look": "Small boots, resoled twice. Under one lace is a folded paper with a number on it: 611.",
+          "solid": false,
+          "scale": 0.36
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 4.5,
+          "y": 10.5,
+          "label": "Candle-ends",
+          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
+          "solid": false,
+          "scale": 0.8,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 14.5,
+          "y": 12.4,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.55,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 27.6,
+          "y": 13.4,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.55,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 17.45,
+          "y": 15.4,
+          "label": "Candle-ends",
+          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
+          "solid": false,
+          "scale": 0.6,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 23.6,
+          "y": 17.4,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.6,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_tally",
+          "x": 17.3,
+          "y": 19.5,
+          "id": "tally",
+          "label": "The tally of Number-four head",
+          "solid": false,
+          "if": {
+            "flag": "off",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_tally2",
+          "x": 17.3,
+          "y": 19.5,
+          "id": "tallyx",
+          "label": "The tally of Number-four head",
+          "solid": false,
+          "if": {
+            "flag": "off",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 17.25,
+          "y": 20.1,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.7,
+          "glow": 0.3
+        },
+        {
+          "kind": "npc",
+          "npc": "muty",
+          "x": 17.6,
+          "y": 21.6,
+          "face": 0,
+          "if": {
+            "flag": "m_done",
+            "is": false
+          }
+        },
+        {
+          "kind": "npc",
+          "npc": "muty_quiet",
+          "x": 17.6,
+          "y": 21.6,
+          "face": 0,
+          "if": {
+            "flag": "m_done",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 20.5,
+          "y": 22.45,
+          "label": "An oil lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_breadbasket",
           "x": 16.5,
-          "y": 18.5
+          "y": 22.5,
+          "label": "A basket",
+          "look": "A basket of odd gloves, and on top of them a cloth with half a loaf in it. He has not touched the loaf.",
+          "solid": false,
+          "scale": 0.8
+        },
+        {
+          "kind": "prop",
+          "sprite": "p52_slag",
+          "x": 19.5,
+          "y": 22.5,
+          "id": "beat",
+          "label": "Slag",
+          "look": "Slag off the Margin, let in along the foot of the wall. When the hammer falls it ticks, as a stove does.",
+          "solid": false,
+          "scale": 0.5,
+          "voice": {
+            "kind": "beat",
+            "level": 0.6,
+            "reach": "map"
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 1.4,
+          "y": 25.4,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.7,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p9p_pew",
+          "x": 3.4,
+          "y": 25.4,
+          "label": "A bench",
+          "look": "A bench under the form, for reading it sitting down.",
+          "solid": false,
+          "scale": 0.6
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_hook1",
+          "x": 33.62,
+          "y": 26.32,
+          "id": "hook1",
+          "label": "A name, and a hook",
+          "look": "OTTMAR REUTER. A bare hook. Under the name, in another hand: He never took her past the mark till they told him to.",
+          "solid": false,
+          "if": {
+            "flag": "hung1",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_hung1",
+          "x": 33.62,
+          "y": 26.32,
+          "id": "hook1x",
+          "label": "Ottmar Reuter",
+          "look": "OTTMAR REUTER. The key is on its hook. He never took her past the mark till they told him to.",
+          "solid": false,
+          "if": {
+            "flag": "hung1",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_hook2",
+          "x": 34.7,
+          "y": 26.32,
+          "id": "hook2",
+          "label": "A name, and a hook",
+          "look": "TRUDE LENZ. A bare hook. Under it: Her eyes were going. She could tell you the pressure from the sound.",
+          "solid": false,
+          "if": {
+            "flag": "hung2",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_hung2",
+          "x": 34.7,
+          "y": 26.32,
+          "id": "hook2x",
+          "label": "Trude Lenz",
+          "look": "TRUDE LENZ. The rule is on its hook. Her eyes were going. She could tell you the pressure from the sound.",
+          "solid": false,
+          "if": {
+            "flag": "hung2",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_hook3",
+          "x": 35.78,
+          "y": 26.32,
+          "id": "hook3",
+          "label": "A name, and a hook",
+          "look": "VOLKER BRANDT. A bare hook. Cut deep, by somebody who broke the chisel doing it: IT WAS NOT HIS SEALS.",
+          "solid": false,
+          "if": {
+            "flag": "hung3",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_hung3",
+          "x": 35.78,
+          "y": 26.32,
+          "id": "hook3x",
+          "label": "Volker Brandt",
+          "look": "VOLKER BRANDT. The packing-hook is up. Cut deep under the name: IT WAS NOT HIS SEALS.",
+          "solid": false,
+          "if": {
+            "flag": "hung3",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_hook4",
+          "x": 36.86,
+          "y": 26.32,
+          "id": "hook4",
+          "label": "A name, and a hook",
+          "look": "JUTTA HARTWIG. A bare hook. The stone below it is dark, and shines, as if somebody had wiped her hands there every day for years.",
+          "solid": false,
+          "if": {
+            "flag": "hung4",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_hung4",
+          "x": 36.86,
+          "y": 26.32,
+          "id": "hook4x",
+          "label": "Jutta Hartwig",
+          "look": "JUTTA HARTWIG. The can is up, spout to the wall. The stone below it is dark, and shines.",
+          "solid": false,
+          "if": {
+            "flag": "hung4",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_hook5",
+          "x": 37.94,
+          "y": 26.32,
+          "id": "hook5",
+          "label": "A name, and a hook",
+          "look": "KONRAD WENZEL. A bare hook, thicker than the others. They have set it in lead.",
+          "solid": false,
+          "if": {
+            "flag": "hung5",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_hung5",
+          "x": 37.94,
+          "y": 26.32,
+          "id": "hook5x",
+          "label": "Konrad Wenzel",
+          "look": "KONRAD WENZEL. The great hook hangs from the lead, and the lead holds.",
+          "solid": false,
+          "if": {
+            "flag": "hung5",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_form",
+          "x": 2,
+          "y": 26.4,
+          "id": "form",
+          "label": "A printed form",
+          "look": "A printed form for the widows, pasted to the stone. Next of kin. Number of the head. Hours worked. Cause: SEAL FAILURE. That line was printed with the rest, before anybody had looked at a seal.",
+          "solid": false
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 34.2,
+          "y": 26.4,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.5,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 36.3,
+          "y": 26.4,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.6,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 38.4,
+          "y": 26.6,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.5,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 8.4,
+          "y": 27.4,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.6,
+          "glow": 0.3
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 24.5,
-          "y": 18.5
+          "x": 12.6,
+          "y": 27.4,
+          "label": "An oil lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_bench",
+          "x": 9.4,
+          "y": 27.5,
+          "id": "bench",
+          "label": "A mason's bench",
+          "look": "A mason's bench. The last chisel is where it was put down. There was nobody else to cut.",
+          "solid": false
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_hook6",
+          "x": 38.66,
+          "y": 27.6,
+          "id": "hook6",
+          "label": "A name, and a hook",
+          "look": "LIESL ULRICH. A bare hook, set low. Nineteen. Somebody has left her a cup.",
+          "solid": false,
+          "if": {
+            "flag": "hung6",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_hung6",
+          "x": 38.66,
+          "y": 27.6,
+          "id": "hook6x",
+          "label": "Liesl Ulrich",
+          "look": "LIESL ULRICH. The dipper hangs level. Nineteen. Somebody has left her a cup.",
+          "solid": false,
+          "if": {
+            "flag": "hung6",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 38.6,
+          "y": 28.3,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.45,
+          "glow": 0.3
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 12.5,
-          "y": 20.5
+          "x": 1.5,
+          "y": 28.4,
+          "label": "An oil lamp"
         },
         {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 28.5,
-          "y": 20.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 25.5,
-          "y": 23.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 25.5,
-          "y": 13.5
-        },
-        {
-          "kind": "prop",
-          "sprite": "lamp",
-          "x": 8.5,
-          "y": 18.5
+          "kind": "item",
+          "item": "tonic",
+          "x": 10.2,
+          "y": 28.4
         },
         {
           "kind": "prop",
           "sprite": "lamp",
           "x": 33.5,
-          "y": 19.5
+          "y": 28.4,
+          "label": "An oil lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p_crate",
+          "x": 8.5,
+          "y": 28.5,
+          "label": "A crate",
+          "solid": false,
+          "scale": 0.6
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_gloves",
+          "x": 38.66,
+          "y": 28.9,
+          "id": "seventh",
+          "label": "The seventh hook",
+          "look": "MUTY. Cut as deep as the others. There is a pair of gloves on the hook. They cut the whole crew before anybody had counted the living, and nobody has liked to say so to him.",
+          "solid": false,
+          "if": {
+            "flag": "gloves",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_hook7",
+          "x": 38.66,
+          "y": 28.9,
+          "id": "seventhx",
+          "label": "The seventh hook",
+          "look": "MUTY. The hook is bare. That is as it should be.",
+          "solid": false,
+          "if": {
+            "flag": "gloves",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_tool4",
+          "x": 11.5,
+          "y": 29.4,
+          "id": "tool4",
+          "label": "A long-spouted can",
+          "look": "A can with a spout like a heron's neck, set down with the spout to the wall, so that nobody should trip. It is warm.",
+          "solid": false,
+          "if": {
+            "flag": "have4",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_niche4",
+          "x": 8.32,
+          "y": 29.5,
+          "id": "niche4",
+          "label": "A niche",
+          "look": "A cup with no handle. On the stone: HE LIKED THIS ONE.",
+          "solid": false,
+          "voice": {
+            "kind": "steps",
+            "level": 0.8,
+            "reach": 12,
+            "if": {
+              "flag": "hung4",
+              "is": false
+            }
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_bench",
+          "x": 35.7,
+          "y": 29.7,
+          "label": "The crew's bench",
+          "look": "The crew's bench. Somebody has gone on mending the handles, one after another, and leaning them against the wall.",
+          "solid": false,
+          "scale": 0.9
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_cups",
+          "x": 33.32,
+          "y": 30,
+          "label": "Seven cups",
+          "look": "Seven cups on a shelf. Six are turned down.",
+          "solid": false,
+          "scale": 1.2
+        },
+        {
+          "kind": "prop",
+          "sprite": "p_cart_broken",
+          "x": 15.3,
+          "y": 30.3,
+          "label": "A barrow",
+          "look": "A barrow with one handle gone. They finished the wall by carrying.",
+          "solid": false,
+          "scale": 0.7
+        },
+        {
+          "kind": "prop",
+          "sprite": "p52_slag",
+          "x": 13.3,
+          "y": 30.4,
+          "id": "slagtip",
+          "label": "A tip of slag",
+          "look": "Slag off the Margin, barrowed in to face the wall with. It has had two years to go cold.",
+          "solid": false
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 14.6,
+          "y": 30.5,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.6,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p52_slag",
+          "x": 10.4,
+          "y": 30.6,
+          "label": "Slag",
+          "solid": false,
+          "scale": 0.8
+        },
+        {
+          "kind": "prop",
+          "sprite": "p_barrel",
+          "x": 33.5,
+          "y": 30.6,
+          "label": "A barrel",
+          "solid": false,
+          "scale": 0.65
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 8.6,
+          "y": 31.5,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.6,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_rail",
+          "x": 38.2,
+          "y": 31.6,
+          "id": "rail",
+          "label": "The pipe-rail",
+          "look": "A pipe-rail, worn bright in one place, at the height of a hand. A shift is knocked off here. There are still bare hooks on the wall.",
+          "solid": false,
+          "if": {
+            "flag": "off",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_rail",
+          "x": 38.2,
+          "y": 31.6,
+          "id": "railx",
+          "label": "The pipe-rail",
+          "look": "A pipe-rail, worn bright in one place, at the height of a hand. It is only iron now.",
+          "solid": false,
+          "if": {
+            "flag": "off",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 19.5,
+          "y": 32.4,
+          "label": "Candle-ends",
+          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
+          "solid": false,
+          "scale": 0.6,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p9p_boots",
+          "x": 34.9,
+          "y": 32.5,
+          "label": "A pair of boots",
+          "look": "A pair of boots, laced, and set side by side with the toes to the wall. The soles are warm.",
+          "solid": false,
+          "scale": 0.42
         },
         {
           "kind": "prop",
           "sprite": "lamp",
+          "x": 38.4,
+          "y": 32.6,
+          "label": "An oil lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_niche6",
+          "x": 26.6,
+          "y": 34.32,
+          "id": "niche6",
+          "label": "A niche",
+          "look": "A pair of spectacles, folded.",
+          "solid": false,
+          "voice": {
+            "kind": "steps",
+            "level": 0.8,
+            "reach": 12,
+            "if": {
+              "flag": "hung6",
+              "is": false
+            }
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 30.4,
+          "y": 34.5,
+          "label": "An oil lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 1.6,
+          "y": 34.6,
+          "label": "An oil lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 24.5,
+          "y": 34.6,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.6,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 34.4,
+          "y": 34.6,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.6,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_tool6",
+          "x": 28.4,
+          "y": 36,
+          "id": "tool6",
+          "label": "A tin dipper on a strap",
+          "look": "A tin dipper, its strap taken up to the last hole for somebody small. It is warm. There is a mouthful left in it.",
+          "solid": false,
+          "if": {
+            "flag": "have6",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_tool5",
+          "x": 3.5,
+          "y": 36.4,
+          "id": "tool5",
+          "label": "A hook on two links",
+          "look": "An iron hook on two links, too heavy to carry far. It is warm, and the links are still swinging.",
+          "solid": false,
+          "if": {
+            "flag": "have5",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_niche5",
+          "x": 5.66,
+          "y": 36.5,
+          "id": "niche5",
+          "label": "A niche",
+          "look": "A blank stone. They knew there was one more, and not who.",
+          "solid": false,
+          "voice": {
+            "kind": "steps",
+            "level": 0.8,
+            "reach": 12,
+            "if": {
+              "flag": "hung5",
+              "is": false
+            }
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 26.5,
+          "y": 37.4,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.9,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_count",
+          "x": 1.32,
+          "y": 37.5,
+          "id": "count",
+          "label": "A count, in chalk",
+          "look": "Somebody has counted the niches in chalk, in fives, the whole length of the gallery. Nine hundred. Then, after a gap, one more.",
+          "solid": false
+        },
+        {
+          "kind": "prop",
+          "sprite": "p9p_kettle",
+          "x": 31.6,
+          "y": 38.3,
+          "label": "A kettle",
+          "look": "A kettle, and one cup. Whoever minds this end sits here.",
+          "solid": false,
+          "scale": 0.35
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 4.4,
+          "y": 38.4,
+          "label": "Candle-ends",
+          "solid": false,
+          "scale": 0.9,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p_barrel",
+          "x": 30.4,
+          "y": 38.4,
+          "label": "A water-barrel",
+          "look": "A water-barrel, full, with a clean cloth over it. She used to carry from this.",
+          "solid": false,
+          "scale": 0.65
+        },
+        {
+          "kind": "prop",
+          "sprite": "p9p_boots",
+          "x": 2.6,
+          "y": 38.5,
+          "label": "A pair of boots",
+          "look": "Two boots, and not a pair. Somebody did not know, and brought both.",
+          "solid": false,
+          "scale": 0.42
+        }
+      ],
+      "wallWords": [
+        {
+          "wall": "p227_niches",
+          "text": "Niches, three deep, as far as the lamp goes. A glove. A cup. A boot. No bones. There was nothing to put in them."
+        },
+        {
+          "wall": "t_p227_basalt",
+          "text": "Black basalt, cut out of the tier in columns. It is what will stand four seconds of steam."
+        }
+      ]
+    },
+    {
+      "id": "warm",
+      "name": "The Warm Wall",
+      "w": 40,
+      "h": 40,
+      "floor": "t_flag",
+      "ceil": "t_stone",
+      "ambient": 0.3,
+      "fog": 12,
+      "music": "inside",
+      "startDir": 180,
+      "walls": [
+        "t_stone",
+        "t_brass",
+        "t_p227_basalt"
+      ],
+      "rows": [
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "3333333333333333333333333333333333333333",
+        "333333333333333333...3333333333333333333",
+        "333333333333333333..SX333333333333333333",
+        "33333333333.22223....3333333333333333333",
+        "333333333.....23.....3333333333333333333",
+        "333333333.....2...3333333333333333333333",
+        "333333333........33333333333333333333333",
+        "333333333.......333333333333333333333333",
+        "3333333333.....3333333333333333333333333",
+        "3333333333....33333333333333333333333333",
+        "333333...........33333333333333333333333",
+        "333333...........33333333333333333333333",
+        "333333............3333333333333333333333",
+        "333333..............33333333333333333333",
+        "333333...........3....333333333333333333",
+        "3................233....3333333333333333",
+        "3........22222222333331.......1111111111",
+        "3....3333333333333333311......1111111111",
+        "3....3333333333333333311......1111111111",
+        "3....3333333333333333311......1111111111",
+        "3.3333333333333333333311......1111111111",
+        "3333333333333333333333111111111111111111"
+      ],
+      "entities": [
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 18.5,
+          "y": 19.45,
+          "label": "An oil lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_mittens",
+          "x": 18.35,
+          "y": 20.5,
+          "id": "mittens",
+          "label": "A box of mittens",
+          "look": "A box of mittens, every size and every colour. TAKE A PAIR. BRING A PAIR.",
+          "solid": false
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_coat",
+          "x": 18.32,
+          "y": 21.5,
+          "label": "Coats on a shelf",
+          "look": "Coats, folded and left. You will not want one, further in.",
+          "solid": false,
+          "scale": 1.1
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_oven",
+          "x": 12.6,
+          "y": 22.3,
+          "id": "oven",
+          "label": "The oven",
+          "look": "Only a hole in the back of the furnace with a door on it. It makes better bread than the Houses get.",
+          "solid": true,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p_barrel",
+          "x": 9.5,
+          "y": 22.4,
+          "label": "A flour-barrel",
+          "look": "A flour-barrel. Somebody has cut a line inside it, and written: TO HERE BY MASSDAY.",
+          "solid": false,
+          "scale": 0.65
+        },
+        {
+          "kind": "prop",
+          "sprite": "p9p_bread",
+          "x": 10.4,
+          "y": 23,
+          "id": "bread",
+          "label": "Loaves",
+          "look": "Loaves, too hot to hold. Left here an hour they go to rusk.",
+          "solid": false,
+          "scale": 0.5
+        },
+        {
+          "kind": "npc",
+          "npc": "frieda",
+          "x": 11.6,
+          "y": 24.4,
+          "face": 90,
+          "carries": "bread",
+          "round": [
+            [
+              11.6,
+              24.4,
+              22
+            ],
+            [
+              11.7,
+              27,
+              0
+            ],
+            [
+              12.4,
+              29.6,
+              5
+            ],
+            [
+              11.7,
+              27,
+              0
+            ]
+          ],
+          "if": {
+            "flag": "f_b4",
+            "is": false
+          }
+        },
+        {
+          "kind": "npc",
+          "npc": "frieda_after",
+          "x": 11.6,
+          "y": 24.4,
+          "face": 90,
+          "carries": "bread",
+          "round": [
+            [
+              11.6,
+              24.4,
+              22
+            ],
+            [
+              11.7,
+              27,
+              0
+            ],
+            [
+              12.4,
+              29.6,
+              5
+            ],
+            [
+              11.7,
+              27,
+              0
+            ]
+          ],
+          "if": {
+            "flag": "f_b4",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p_crate",
+          "x": 9.5,
+          "y": 24.5,
+          "label": "A crate",
+          "solid": false,
+          "scale": 0.55
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_place",
+          "x": 10.6,
+          "y": 25.3,
+          "id": "stool",
+          "label": "Frieda's stool",
+          "look": "A stool with a folded sack on it. She does not sit on it much.",
+          "solid": false,
+          "scale": 0.7,
+          "if": {
+            "flag": "moved",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_cups",
+          "x": 13.4,
+          "y": 25.35,
+          "label": "Cups, turned down",
+          "solid": false,
+          "scale": 1
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_sacks",
+          "x": 6.5,
+          "y": 28.5,
+          "label": "Coal-sacks",
+          "look": "Coal-sacks, stacked where the overseer would see them if he put his head in. There is no coal in them.",
+          "solid": false,
+          "scale": 1
+        },
+        {
+          "kind": "prop",
+          "sprite": "p_barrel",
+          "x": 6.5,
+          "y": 29.6,
+          "label": "A barrel",
+          "solid": false,
+          "scale": 0.6
+        },
+        {
+          "kind": "prop",
+          "sprite": "table",
+          "x": 11.5,
+          "y": 30.4,
+          "label": "A table"
+        },
+        {
+          "kind": "prop",
+          "sprite": "table",
+          "x": 13.1,
+          "y": 30.4,
+          "label": "A table"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_fare",
+          "x": 11.15,
+          "y": 30.42,
+          "label": "The table",
+          "look": "Bread, a knife, and cups that nobody has washed yet. It is eaten standing, by whoever has a hand free.",
+          "solid": false,
+          "scale": 1
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_fare",
+          "x": 13.45,
+          "y": 30.42,
+          "label": "Bread, and a knife",
+          "solid": false,
+          "scale": 0.9
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 17.4,
+          "y": 30.6,
+          "label": "An oil lamp"
+        },
+        {
+          "kind": "item",
+          "item": "tonic",
+          "x": 9.4,
+          "y": 30.8
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 6.5,
+          "y": 30.9,
+          "label": "An oil lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_cups",
+          "x": 6.5,
+          "y": 32.3,
+          "label": "Cups, turned down",
+          "solid": false,
+          "scale": 1
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_wax",
+          "x": 20.5,
+          "y": 32.4,
+          "label": "Candle-ends",
+          "look": "Candle-ends, so that nobody trips on the way to the cold end.",
+          "solid": false,
+          "scale": 0.6
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_cups",
+          "x": 4.6,
+          "y": 33.3,
+          "id": "shelf",
+          "label": "Cups on a shelf",
+          "look": "Cups, turned down. A tin with a slot in it, and no lock.",
+          "solid": false,
+          "scale": 1.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_rail",
+          "x": 16.2,
+          "y": 33.3,
+          "id": "rail",
+          "label": "A pipe-rail",
+          "look": "A pipe-rail with chalk on it: a stroke for a loaf, a stroke for a day. The Bellows keep their count on it: they are what Tier Eleven has for a guild.",
+          "solid": false,
+          "scale": 0.8,
+          "if": {
+            "flag": "rota",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_rail",
+          "x": 16.2,
+          "y": 33.3,
+          "id": "railx",
+          "label": "A pipe-rail",
+          "look": "The rota is still there in chalk. EMIL. Stasisday has a name after it now. It is yours.",
+          "solid": false,
+          "scale": 0.8,
+          "if": {
+            "flag": "rota",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_coat",
+          "x": 1.4,
+          "y": 33.4,
+          "label": "A coat",
+          "look": "A work-coat, folded, with a name in the collar in somebody else's stitches.",
+          "solid": false,
+          "scale": 1
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_place",
+          "x": 14.45,
+          "y": 33.4,
+          "id": "beside",
+          "label": "A folded blanket",
+          "look": "The clean stone beside Emil. There is a folded blanket on it, and nobody has sat on the blanket.",
+          "solid": false,
+          "if": {
+            "flag": "moved",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_place",
+          "x": 7.7,
+          "y": 33.6,
+          "id": "flatplace",
+          "label": "A worn place in the rock",
+          "look": "A place worn smooth in the rock, the shape of a back.",
+          "solid": false
+        },
+        {
+          "kind": "npc",
+          "npc": "berta",
+          "x": 9.6,
+          "y": 33.66,
+          "face": 270,
+          "pose": "sit",
+          "does": "rub"
+        },
+        {
+          "kind": "npc",
+          "npc": "wilhelm",
+          "x": 10.3,
+          "y": 33.66,
+          "face": 270,
+          "pose": "sit",
+          "does": "none",
+          "if": {
+            "flag": "loaf1",
+            "is": false
+          }
+        },
+        {
+          "kind": "npc",
+          "npc": "wilhelm_fed",
+          "x": 10.3,
+          "y": 33.66,
+          "face": 270,
+          "pose": "sit",
+          "does": "none",
+          "if": {
+            "flag": "loaf1",
+            "is": true
+          }
+        },
+        {
+          "kind": "npc",
+          "npc": "hannelore",
+          "x": 11.6,
+          "y": 33.66,
+          "face": 270,
+          "pose": "sit",
+          "does": "tear"
+        },
+        {
+          "kind": "npc",
+          "npc": "jost",
+          "x": 12.3,
+          "y": 33.66,
+          "face": 270,
+          "pose": "sit",
+          "does": "none"
+        },
+        {
+          "kind": "npc",
+          "npc": "alma_warm",
+          "x": 13.7,
+          "y": 33.66,
+          "face": 270,
+          "pose": "sit",
+          "does": "none",
+          "if": {
+            "flag": "moved",
+            "is": true
+          }
+        },
+        {
+          "kind": "npc",
+          "npc": "emil",
+          "x": 13.7,
+          "y": 33.66,
+          "face": 270,
+          "pose": "sit",
+          "does": "none",
+          "if": {
+            "flag": "moved",
+            "is": false
+          }
+        },
+        {
+          "kind": "npc",
+          "npc": "ilka_warm",
+          "x": 14.4,
+          "y": 33.66,
+          "face": 270,
+          "pose": "sit",
+          "does": "rub",
+          "if": {
+            "flag": "moved",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_vent",
+          "x": 8.9,
+          "y": 33.88,
+          "id": "vent",
+          "label": "A vent",
+          "look": "A vent in the furnace's back. The brass is too hot to touch, and the rock on either side of it is exactly hot enough.",
+          "solid": false,
+          "glow": 0.3,
+          "voice": {
+            "kind": "beat",
+            "level": 0.7,
+            "reach": "map"
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_vent",
+          "x": 10.9,
+          "y": 33.88,
+          "label": "A vent",
+          "look": "A vent in the furnace's back. The brass is too hot to touch, and the rock on either side of it is exactly hot enough.",
+          "solid": false,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_vent",
+          "x": 12.95,
+          "y": 33.88,
+          "label": "A vent",
+          "look": "A vent in the furnace's back. The brass is too hot to touch, and the rock on either side of it is exactly hot enough.",
+          "solid": false,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_vent",
+          "x": 15,
+          "y": 33.88,
+          "label": "A vent",
+          "look": "A vent in the furnace's back. The brass is too hot to touch, and the rock on either side of it is exactly hot enough.",
+          "solid": false,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 4.4,
+          "y": 34.6,
+          "label": "An oil lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_stove",
           "x": 28.5,
-          "y": 26.5
+          "y": 34.6,
+          "id": "stove",
+          "label": "A stove",
+          "look": "It is lit. The flames stand quite still behind the bars, and there is frost on the door. Somebody has hung a card on it: DO NOT.",
+          "solid": false,
+          "glow": 0.3
+        },
+        {
+          "kind": "prop",
+          "sprite": "bed",
+          "x": 1.7,
+          "y": 35,
+          "id": "beds",
+          "label": "Straw and coats",
+          "look": "Straw and coats. Whoever has held a hand all day sleeps here all night.",
+          "solid": false
         },
         {
           "kind": "prop",
           "sprite": "lamp",
-          "x": 25.5,
-          "y": 29.5
+          "x": 24.4,
+          "y": 35.5,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
-          "sprite": "lamp",
-          "x": 4.5,
-          "y": 20.5
+          "sprite": "p227_roll",
+          "x": 3.8,
+          "y": 35.6,
+          "label": "A bedroll",
+          "solid": false
         },
         {
           "kind": "prop",
-          "sprite": "lamp",
-          "x": 25.5,
-          "y": 7.5
+          "sprite": "bed",
+          "x": 1.7,
+          "y": 36.7,
+          "label": "Straw and coats",
+          "solid": false
         },
         {
           "kind": "prop",
-          "sprite": "lamp",
-          "x": 28.5,
-          "y": 10.5
+          "sprite": "p227_roll",
+          "x": 3.7,
+          "y": 37.3,
+          "label": "A bedroll",
+          "solid": false
         },
         {
           "kind": "prop",
-          "sprite": "lamp",
-          "x": 38.5,
-          "y": 20.5
+          "sprite": "p227_place",
+          "x": 26,
+          "y": 37.3,
+          "id": "beside2",
+          "label": "A folded blanket",
+          "look": "The place beside him. It is as cold as it looks.",
+          "solid": false,
+          "if": {
+            "flag": "moved",
+            "is": true
+          }
+        },
+        {
+          "kind": "npc",
+          "npc": "ilka",
+          "x": 26.5,
+          "y": 37.4,
+          "face": 270,
+          "pose": "sit",
+          "does": "rub",
+          "if": {
+            "flag": "moved",
+            "is": false
+          }
+        },
+        {
+          "kind": "npc",
+          "npc": "emil_cold",
+          "x": 26.9,
+          "y": 37.4,
+          "face": 270,
+          "pose": "sit",
+          "does": "none",
+          "if": {
+            "all": [
+              {
+                "flag": "moved",
+                "is": true
+              },
+              {
+                "flag": "held2",
+                "is": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "npc",
+          "npc": "emil_held",
+          "x": 26.9,
+          "y": 37.4,
+          "face": 270,
+          "pose": "sit",
+          "does": "none",
+          "if": {
+            "flag": "held2",
+            "is": true
+          }
+        },
+        {
+          "kind": "npc",
+          "npc": "alma",
+          "x": 27.3,
+          "y": 37.4,
+          "face": 270,
+          "pose": "sit",
+          "does": "none",
+          "if": {
+            "flag": "moved",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "chair",
+          "x": 24.5,
+          "y": 38.3,
+          "label": "A carrying-chair",
+          "look": "A kitchen chair with two poles lashed under it. Ilka brought her mother down from Nine in it.",
+          "solid": false,
+          "scale": 0.8
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_roll",
+          "x": 28.6,
+          "y": 38.3,
+          "label": "A bundle",
+          "look": "Two blankets and a clock. It is what they brought.",
+          "solid": false
+        }
+      ],
+      "wallWords": [
+        {
+          "wall": "t_brass",
+          "text": "The back of Number Two furnace: brass plate, riveted, and warm through a coat."
+        },
+        {
+          "wall": "t_p227_basalt",
+          "text": "Basalt, and warm. Lean on it and you can feel the furnace breathe."
+        },
+        {
+          "wall": "t_stone",
+          "text": "Cold stone. The heat does not come this far along."
+        }
+      ],
+      "room": {
+        "kind": "work",
+        "ceil": 1.25,
+        "seats": "bench"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "t1",
+      "name": "Long square key",
+      "desc": "It opens steam, not doors.",
+      "kind": "key",
+      "sprite": "gear"
+    },
+    {
+      "id": "t2",
+      "name": "Brass rule",
+      "desc": "For reading a glass. Past the red, you shout.",
+      "kind": "key",
+      "sprite": "gear"
+    },
+    {
+      "id": "t3",
+      "name": "Packing-hook",
+      "desc": "For pushing packing into a joint that wants to leak.",
+      "kind": "key",
+      "sprite": "gear"
+    },
+    {
+      "id": "t4",
+      "name": "Long-spouted can",
+      "desc": "Half full. Somebody meant to finish the round.",
+      "kind": "key",
+      "sprite": "gear"
+    },
+    {
+      "id": "t5",
+      "name": "Chain-hook",
+      "desc": "It has lifted things a good deal heavier than you.",
+      "kind": "key",
+      "sprite": "gear"
+    },
+    {
+      "id": "t6",
+      "name": "Tin dipper",
+      "desc": "One mouthful each, and none for yourself till the end of the row.",
+      "kind": "key",
+      "sprite": "gear"
+    },
+    {
+      "id": "gloves",
+      "name": "Muty's gloves",
+      "desc": "Thick, scorched, and two years clean.",
+      "kind": "key",
+      "sprite": "loot"
+    },
+    {
+      "id": "loaf",
+      "name": "loaf, wrapped in a cloth",
+      "desc": "It is too hot to hold, and you are holding it.",
+      "kind": "key",
+      "sprite": "loot"
+    },
+    {
+      "id": "mittens",
+      "name": "pair of mittens",
+      "desc": "One red and one blue. Somebody ran out of red.",
+      "kind": "key",
+      "sprite": "loot"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "muty",
+      "name": "Scrapper Muty",
+      "sprite": "p227_muty",
+      "portrait": "townsman",
+      "greet": "Still standing! Who is that? Good. Say something. Go on.",
+      "own": true
+    },
+    {
+      "id": "muty_quiet",
+      "name": "Scrapper Muty",
+      "sprite": "p227_muty",
+      "portrait": "townsman",
+      "greet": "He nods, and does not say anything. He will be as loud as ever tomorrow. Today he is quiet.",
+      "own": true
+    },
+    {
+      "id": "frieda",
+      "name": "Frieda, who keeps the oven",
+      "sprite": "p227_frieda",
+      "portrait": "townswoman",
+      "greet": "Still standing. Sit or carry. We have no room for looking.",
+      "own": true
+    },
+    {
+      "id": "frieda_after",
+      "name": "Frieda, who keeps the oven",
+      "sprite": "p227_frieda",
+      "portrait": "townswoman",
+      "greet": "Sit, if you like. You have carried.",
+      "own": true
+    },
+    {
+      "id": "berta",
+      "name": "Berta",
+      "sprite": "p227_berta",
+      "portrait": "townswoman",
+      "greet": "Mind his feet.",
+      "own": true
+    },
+    {
+      "id": "wilhelm",
+      "name": "Wilhelm",
+      "sprite": "p227_wilhelm",
+      "portrait": "townsman",
+      "greet": "His eyes are open. He has his hands in his lap, the way somebody put them.",
+      "own": true
+    },
+    {
+      "id": "wilhelm_fed",
+      "name": "Wilhelm",
+      "sprite": "p227_wilhelm",
+      "portrait": "townsman",
+      "greet": "His eyes are open. He has the bread in both hands, because somebody put it there.",
+      "own": true
+    },
+    {
+      "id": "hannelore",
+      "name": "Hannelore",
+      "sprite": "p227_hannelore",
+      "portrait": "townswoman",
+      "greet": "He is not staring. It only looks like it.",
+      "own": true
+    },
+    {
+      "id": "jost",
+      "name": "Jost",
+      "sprite": "p227_jost",
+      "portrait": "townsman",
+      "greet": "Twenty, perhaps. Somebody has combed his hair with water. His jaw moves once, as if he had thought of something to chew.",
+      "own": true
+    },
+    {
+      "id": "emil",
+      "name": "Emil",
+      "sprite": "p227_emil",
+      "portrait": "townsman",
+      "greet": "An old man, sitting very straight, in the best place on the wall. Nobody is beside him. There is a hand's width of clean stone on either side.",
+      "own": true
+    },
+    {
+      "id": "emil_cold",
+      "name": "Emil",
+      "sprite": "p227_emil",
+      "portrait": "townsman",
+      "greet": "He is sitting where the floor is coldest, very straight, looking back at the glow of the wall.",
+      "own": true
+    },
+    {
+      "id": "emil_held",
+      "name": "Emil",
+      "sprite": "p227_emil_held",
+      "portrait": "townsman",
+      "greet": "Somebody has put a coat round him that was not there before. There is chalk dust on the sleeve of it, from the pipe-rail.",
+      "own": true
+    },
+    {
+      "id": "ilka",
+      "name": "Ilka",
+      "sprite": "p227_ilka",
+      "portrait": "townswoman",
+      "greet": "Is there room?",
+      "own": true
+    },
+    {
+      "id": "alma",
+      "name": "Alma",
+      "sprite": "p227_alma",
+      "portrait": "townswoman",
+      "greet": "A small woman in two coats. When you come near, her head turns a little, toward the heat of you, and stays there.",
+      "own": true
+    },
+    {
+      "id": "ilka_warm",
+      "name": "Ilka",
+      "sprite": "p227_ilka",
+      "portrait": "townswoman",
+      "greet": "She is warm down one side. I have turned her twice, like a loaf.",
+      "own": true
+    },
+    {
+      "id": "alma_warm",
+      "name": "Alma",
+      "sprite": "p227_alma",
+      "portrait": "townswoman",
+      "greet": "She is sitting back against the rock. Her hands are in Ilka's. They are not doing anything. They do not have to.",
+      "own": true
+    }
+  ],
+  "quests": [
+    {
+      "id": "muty",
+      "title": "The day shift",
+      "rules": [
+        {
+          "id": "again",
+          "when": {
+            "type": "talk",
+            "npc": "muty"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "m_met",
+                "is": true
+              },
+              {
+                "flag": "hung1",
+                "is": false
+              },
+              {
+                "flag": "hung2",
+                "is": false
+              },
+              {
+                "flag": "hung3",
+                "is": false
+              },
+              {
+                "flag": "hung4",
+                "is": false
+              },
+              {
+                "flag": "hung5",
+                "is": false
+              },
+              {
+                "flag": "hung6",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "Still standing! Who is that? Good. Say something. Go on.",
+              "options": [
+                {
+                  "text": "What is this place?",
+                  "say": "The Wall. Nine hundred niches, one each. Nothing to put in them, see. Not bodies. So the mothers hung up what there was. A glove. A cup. We cut it out of the tier and faced it with slag off the Margin, because that was where they were. My mistake, that. The shift came with the slag."
+                },
+                {
+                  "text": "The shift?",
+                  "say": "Boots. On the four. They go out to where they worked, and they come back. There is never anybody. But follow a pair to the end, and there is a tool put down there, and it is warm."
+                },
+                {
+                  "text": "What needs doing?",
+                  "say": "Number-four head. My crew. Six of them. Their hooks are down at the far end and there is nothing on them, because whatever I hang up has gone back to work by morning. Read the tally. Hang up what is theirs. Then knock them off. Nobody ever knocked them off."
+                },
+                {
+                  "text": "Will you not come?",
+                  "say": "You cannot talk down there. I tried."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "met",
+          "when": {
+            "type": "talk",
+            "npc": "muty"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "journal",
+              "text": "Tier Three of Cinderhold cut a wall for the nine hundred who died at the Margin in 417. There was nothing to put in it. Something still walks the shift."
+            },
+            {
+              "do": "setFlag",
+              "flag": "m_met"
+            },
+            {
+              "do": "say",
+              "text": "Still standing! Who is that? Good. Say something. Go on."
+            },
+            {
+              "do": "ask",
+              "text": "You want to know about the whistle. F-sharp. When you hear it you have four seconds, and the only thing that will stand four seconds of it is basalt, and I was next to basalt. That is all. That is the whole of it. I was next to it.",
+              "options": [
+                {
+                  "text": "What is this place?",
+                  "say": "The Wall. Nine hundred niches, one each. Nothing to put in them, see. Not bodies. So the mothers hung up what there was. A glove. A cup. We cut it out of the tier and faced it with slag off the Margin, because that was where they were. My mistake, that. The shift came with the slag."
+                },
+                {
+                  "text": "The shift?",
+                  "say": "Boots. On the four. They go out to where they worked, and they come back. There is never anybody. But follow a pair to the end, and there is a tool put down there, and it is warm."
+                },
+                {
+                  "text": "What needs doing?",
+                  "say": "Number-four head. My crew. Six of them. Their hooks are down at the far end and there is nothing on them, because whatever I hang up has gone back to work by morning. Read the tally. Hang up what is theirs. Then knock them off. Nobody ever knocked them off."
+                },
+                {
+                  "text": "Will you not come?",
+                  "say": "You cannot talk down there. I tried."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "some",
+          "when": {
+            "type": "talk",
+            "npc": "muty"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "off",
+                "is": false
+              }
+            ],
+            "atLeast": {
+              "n": 1,
+              "of": [
+                "hung1",
+                "hung2",
+                "hung3",
+                "hung4",
+                "hung5",
+                "hung6"
+              ]
+            }
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "How many? No. Do not tell me. Tell me about something else. What is the weather, where you are from? Is there a lot of it?",
+              "options": [
+                {
+                  "text": "What is this place?",
+                  "say": "The Wall. Nine hundred niches, one each. Nothing to put in them, see. Not bodies. So the mothers hung up what there was. A glove. A cup. We cut it out of the tier and faced it with slag off the Margin, because that was where they were. My mistake, that. The shift came with the slag."
+                },
+                {
+                  "text": "The shift?",
+                  "say": "Boots. On the four. They go out to where they worked, and they come back. There is never anybody. But follow a pair to the end, and there is a tool put down there, and it is warm."
+                },
+                {
+                  "text": "What needs doing?",
+                  "say": "Number-four head. My crew. Six of them. Their hooks are down at the far end and there is nothing on them, because whatever I hang up has gone back to work by morning. Read the tally. Hang up what is theirs. Then knock them off. Nobody ever knocked them off."
+                },
+                {
+                  "text": "Will you not come?",
+                  "say": "You cannot talk down there. I tried."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stopped",
+          "when": {
+            "type": "talk",
+            "npc": "muty"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "off",
+                "is": true
+              },
+              {
+                "flag": "gloves",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "It has stopped. The boots. What did you do? Do not stop talking. Was there anything on the seventh?"
+            }
+          ]
+        },
+        {
+          "id": "brought",
+          "when": {
+            "type": "talk",
+            "npc": "muty"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "gloves",
+                "is": true
+              },
+              {
+                "flag": "given",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "What have you got there? Where did you. Those are.",
+              "options": [
+                {
+                  "text": "Give him the gloves.",
+                  "say": "He puts them on. He opens his mouth, and nothing comes out of it. The hammer falls. One. Two. Three. You can see him listening for the whistle. Four.",
+                  "flag": "given"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "given",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "given",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "gloves"
+            },
+            {
+              "do": "say",
+              "text": "Huh, says Muty, quite low. It is not there. I thought it would be there."
+            },
+            {
+              "do": "say",
+              "text": "Crew's tin. Seven of us put in. You have it. I am knocking off."
+            },
+            {
+              "do": "gold",
+              "amount": 17
+            },
+            {
+              "do": "journal",
+              "text": "Muty has his gloves back. He stopped talking, for a while."
+            },
+            {
+              "do": "setFlag",
+              "flag": "m_done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "What the shift puts down",
+      "rules": [
+        {
+          "id": "take1",
+          "when": {
+            "type": "use",
+            "thing": "tool1"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "An iron key as long as your forearm, square at the end, lying on the floor by itself. The grip is worn to one hand. It is warm."
+            },
+            {
+              "do": "give",
+              "modItem": "t1",
+              "n": 1
+            },
+            {
+              "do": "setFlag",
+              "flag": "have1"
+            }
+          ]
+        },
+        {
+          "id": "take2",
+          "when": {
+            "type": "use",
+            "thing": "tool2"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "A brass rule no longer than a finger, with one notch filed near the top and painted red. It is on a ledge at the height of an eye. It is warm."
+            },
+            {
+              "do": "give",
+              "modItem": "t2",
+              "n": 1
+            },
+            {
+              "do": "setFlag",
+              "flag": "have2"
+            }
+          ]
+        },
+        {
+          "id": "take3",
+          "when": {
+            "type": "use",
+            "thing": "tool3"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "A hook with a flat tip, greasy with tallow, and a twist of rope still in it. It is warm."
+            },
+            {
+              "do": "give",
+              "modItem": "t3",
+              "n": 1
+            },
+            {
+              "do": "setFlag",
+              "flag": "have3"
+            }
+          ]
+        },
+        {
+          "id": "take4",
+          "when": {
+            "type": "use",
+            "thing": "tool4"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "A can with a spout like a heron's neck, set down with the spout to the wall, so that nobody should trip. It is warm."
+            },
+            {
+              "do": "give",
+              "modItem": "t4",
+              "n": 1
+            },
+            {
+              "do": "setFlag",
+              "flag": "have4"
+            }
+          ]
+        },
+        {
+          "id": "take5",
+          "when": {
+            "type": "use",
+            "thing": "tool5"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "An iron hook on two links, too heavy to carry far. It is warm, and the links are still swinging."
+            },
+            {
+              "do": "give",
+              "modItem": "t5",
+              "n": 1
+            },
+            {
+              "do": "setFlag",
+              "flag": "have5"
+            }
+          ]
+        },
+        {
+          "id": "take6",
+          "when": {
+            "type": "use",
+            "thing": "tool6"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "A tin dipper, its strap taken up to the last hole for somebody small. It is warm. There is a mouthful left in it."
+            },
+            {
+              "do": "give",
+              "modItem": "t6",
+              "n": 1
+            },
+            {
+              "do": "setFlag",
+              "flag": "have6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hooks",
+      "title": "The hooks of Number-four head",
+      "rules": [
+        {
+          "id": "hook1",
+          "when": {
+            "type": "use",
+            "thing": "hook1"
+          },
+          "if": {
+            "flag": "hung1",
+            "is": false
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "OTTMAR REUTER. A bare hook. Under the name, in another hand: He never took her past the mark till they told him to. What do you hang here?",
+              "options": [
+                {
+                  "text": "The long square key.",
+                  "say": "The key goes up, and stays. Somewhere behind you a pair of boots stops.",
+                  "flag": "hung1",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have1",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung1",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The brass rule.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have2",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung2",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The packing-hook.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have3",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung3",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The long-spouted can.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have4",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung4",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The chain-hook.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have5",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung5",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The tin dipper.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have6",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung6",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "Nothing yet."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "up1",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "hung1",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "t1"
+            }
+          ]
+        },
+        {
+          "id": "hook2",
+          "when": {
+            "type": "use",
+            "thing": "hook2"
+          },
+          "if": {
+            "flag": "hung2",
+            "is": false
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "TRUDE LENZ. A bare hook. Under it: Her eyes were going. She could tell you the pressure from the sound. What do you hang here?",
+              "options": [
+                {
+                  "text": "The long square key.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have1",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung1",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The brass rule.",
+                  "say": "The rule goes up. It turns once, and settles with the red to the wall.",
+                  "flag": "hung2",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have2",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung2",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The packing-hook.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have3",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung3",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The long-spouted can.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have4",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung4",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The chain-hook.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have5",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung5",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The tin dipper.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have6",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung6",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "Nothing yet."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "up2",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "hung2",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "t2"
+            }
+          ]
+        },
+        {
+          "id": "hook3",
+          "when": {
+            "type": "use",
+            "thing": "hook3"
+          },
+          "if": {
+            "flag": "hung3",
+            "is": false
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "VOLKER BRANDT. A bare hook. Cut deep, by somebody who broke the chisel doing it: IT WAS NOT HIS SEALS. What do you hang here?",
+              "options": [
+                {
+                  "text": "The long square key.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have1",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung1",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The brass rule.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have2",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung2",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The packing-hook.",
+                  "say": "The hook goes up. The twist of rope in it uncurls, slowly, like a hand.",
+                  "flag": "hung3",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have3",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung3",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The long-spouted can.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have4",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung4",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The chain-hook.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have5",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung5",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The tin dipper.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have6",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung6",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "Nothing yet."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "up3",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "hung3",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "t3"
+            }
+          ]
+        },
+        {
+          "id": "hook4",
+          "when": {
+            "type": "use",
+            "thing": "hook4"
+          },
+          "if": {
+            "flag": "hung4",
+            "is": false
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "JUTTA HARTWIG. A bare hook. The stone below it is dark, and shines, as if somebody had wiped her hands there every day for years. What do you hang here?",
+              "options": [
+                {
+                  "text": "The long square key.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have1",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung1",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The brass rule.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have2",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung2",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The packing-hook.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have3",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung3",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The long-spouted can.",
+                  "say": "The can goes up, spout to the wall.",
+                  "flag": "hung4",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have4",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung4",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The chain-hook.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have5",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung5",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The tin dipper.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have6",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung6",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "Nothing yet."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "up4",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "hung4",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "t4"
+            }
+          ]
+        },
+        {
+          "id": "hook5",
+          "when": {
+            "type": "use",
+            "thing": "hook5"
+          },
+          "if": {
+            "flag": "hung5",
+            "is": false
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "KONRAD WENZEL. A bare hook, thicker than the others. They have set it in lead. What do you hang here?",
+              "options": [
+                {
+                  "text": "The long square key.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have1",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung1",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The brass rule.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have2",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung2",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The packing-hook.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have3",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung3",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The long-spouted can.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have4",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung4",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The chain-hook.",
+                  "say": "It takes both arms. The lead holds.",
+                  "flag": "hung5",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have5",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung5",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The tin dipper.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have6",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung6",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "Nothing yet."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "up5",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "hung5",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "t5"
+            }
+          ]
+        },
+        {
+          "id": "hook6",
+          "when": {
+            "type": "use",
+            "thing": "hook6"
+          },
+          "if": {
+            "flag": "hung6",
+            "is": false
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "LIESL ULRICH. A bare hook, set low. Nineteen. Somebody has left her a cup. What do you hang here?",
+              "options": [
+                {
+                  "text": "The long square key.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have1",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung1",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The brass rule.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have2",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung2",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The packing-hook.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have3",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung3",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The long-spouted can.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have4",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung4",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The chain-hook.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have5",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung5",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The tin dipper.",
+                  "say": "The dipper goes up, level, so as not to spill.",
+                  "flag": "hung6",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have6",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung6",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "Nothing yet."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "up6",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "hung6",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "t6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rail",
+      "title": "Knocking off",
+      "rules": [
+        {
+          "id": "tally",
+          "when": {
+            "type": "use",
+            "thing": "tally"
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "card",
+              "title": "Number-four head, day shift",
+              "lines": [
+                "Reuter, driver. Lenz, needle. Brandt, seals. Hartwig, oil. Wenzel, chain. Ulrich, water. Muty, scrap.",
+                "On at six, the tenth day. There is a second column, for the hour they came off. It is empty all the way down."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tallyx",
+          "when": {
+            "type": "use",
+            "thing": "tallyx"
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "card",
+              "title": "Number-four head, day shift",
+              "lines": [
+                "Reuter, driver. Lenz, needle. Brandt, seals. Hartwig, oil. Wenzel, chain. Ulrich, water. Muty, scrap.",
+                "On at six, the tenth day. In the second column there is a stroke now, against every one of them. The chalk is fresh."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "knock",
+          "when": {
+            "type": "use",
+            "thing": "rail"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "hung1",
+                "is": true
+              },
+              {
+                "flag": "hung2",
+                "is": true
+              },
+              {
+                "flag": "hung3",
+                "is": true
+              },
+              {
+                "flag": "hung4",
+                "is": true
+              },
+              {
+                "flag": "hung5",
+                "is": true
+              },
+              {
+                "flag": "hung6",
+                "is": true
+              },
+              {
+                "flag": "off",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 16,
+              "lines": [
+                "One.",
+                "Two.",
+                "Three.",
+                "Four."
+              ],
+              "flag": "off",
+              "broken": "You let go of the rail, and the count goes on without you."
+            }
+          ]
+        },
+        {
+          "id": "six",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "hung1",
+                "is": true
+              },
+              {
+                "flag": "hung2",
+                "is": true
+              },
+              {
+                "flag": "hung3",
+                "is": true
+              },
+              {
+                "flag": "hung4",
+                "is": true
+              },
+              {
+                "flag": "hung5",
+                "is": true
+              },
+              {
+                "flag": "hung6",
+                "is": true
+              },
+              {
+                "flag": "off",
+                "is": false
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Six up. Along the wall is a pipe-rail, worn bright at the height of a hand. That is where a shift is knocked off. Stand still for the count."
+            }
+          ]
+        },
+        {
+          "id": "off",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "off",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "card",
+              "title": "Knocked off",
+              "lines": [
+                "Four on the rail. It goes down the iron to the end of the gallery, and it comes back.",
+                "Then the boots. All of them, the whole nine hundred. And they are going home."
+              ]
+            },
+            {
+              "do": "journal",
+              "text": "I knocked off the day shift. Two years late."
+            }
+          ]
+        },
+        {
+          "id": "gloves",
+          "when": {
+            "type": "use",
+            "thing": "seventh"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "off",
+                "is": true
+              },
+              {
+                "flag": "gloves",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "MUTY. Cut as deep as the others. There is a pair of gloves on the hook. They cut the whole crew before anybody had counted the living, and nobody has liked to say so to him. Take the gloves down?",
+              "options": [
+                {
+                  "text": "Yes.",
+                  "flag": "gloves"
+                },
+                {
+                  "text": "Leave them."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "have",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "gloves",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "give",
+              "modItem": "gloves",
+              "n": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oven",
+      "title": "Four loaves",
+      "rules": [
+        {
+          "id": "again",
+          "when": {
+            "type": "talk",
+            "npc": "frieda"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "f_met",
+                "is": true
+              },
+              {
+                "flag": "moved",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "Still standing. Sit or carry. We have no room for looking.",
+              "options": [
+                {
+                  "text": "What is the matter with them?",
+                  "say": "Ember-blind. The Cold Burn goes through a furnace and takes the heat out of whoever is nearest. They walk. They eat. There is no mending it that I know of. But they like the wall. You can tell. No, I cannot tell you how."
+                },
+                {
+                  "text": "What is this place?",
+                  "say": "The back of Number Two furnace. The hottest rock in Cinderhold that a person can lean on. The overseer thinks it is a coal store. It was."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bread",
+          "when": {
+            "type": "talk",
+            "npc": "frieda"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "f_met",
+                "is": true
+              },
+              {
+                "flag": "f_bread",
+                "is": false
+              },
+              {
+                "flag": "moved",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "There is bread in your arms yet. Three on the wall and one at the cold end."
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "when": {
+            "type": "talk",
+            "npc": "frieda"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "f_bread",
+                "is": true
+              },
+              {
+                "flag": "f_asked",
+                "is": false
+              },
+              {
+                "flag": "moved",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "That is the bread. You have seen the two at the cold end? Then ask along the wall if there is room, and come and tell me what they say."
+            }
+          ]
+        },
+        {
+          "id": "four",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "loaf1",
+                "is": true
+              },
+              {
+                "flag": "loaf2",
+                "is": true
+              },
+              {
+                "flag": "loaf3",
+                "is": true
+              },
+              {
+                "flag": "loaf4",
+                "is": true
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "setFlag",
+              "flag": "f_bread"
+            }
+          ]
+        },
+        {
+          "id": "both",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "ask_b",
+                "is": true
+              },
+              {
+                "flag": "ask_h",
+                "is": true
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "setFlag",
+              "flag": "f_asked"
+            }
+          ]
+        },
+        {
+          "id": "met",
+          "when": {
+            "type": "talk",
+            "npc": "frieda"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "setFlag",
+              "flag": "f_met"
+            },
+            {
+              "do": "journal",
+              "text": "Behind the furnaces on Tier Eleven there is a wall that stays hot. People bring their ember-blind to it."
+            },
+            {
+              "do": "give",
+              "modItem": "loaf",
+              "n": 3
+            },
+            {
+              "do": "give",
+              "modItem": "loaf",
+              "n": 1
+            },
+            {
+              "do": "ask",
+              "text": "Still standing. That is good morning, down here. You are the wrong side of the furnaces, so you have brought somebody, or you are lost. Lost? Then you can carry. Four loaves, one to a family. Three on the wall and one at the cold end. Put it in their hands and shut the fingers on it.",
+              "options": [
+                {
+                  "text": "What is the matter with them?",
+                  "say": "Ember-blind. The Cold Burn goes through a furnace and takes the heat out of whoever is nearest. They walk. They eat. There is no mending it that I know of. But they like the wall. You can tell. No, I cannot tell you how."
+                },
+                {
+                  "text": "What is this place?",
+                  "say": "The back of Number Two furnace. The hottest rock in Cinderhold that a person can lean on. The overseer thinks it is a coal store. It was."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "told",
+          "when": {
+            "type": "talk",
+            "npc": "frieda"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "loaf1",
+                "is": true
+              },
+              {
+                "flag": "loaf2",
+                "is": true
+              },
+              {
+                "flag": "loaf3",
+                "is": true
+              },
+              {
+                "flag": "loaf4",
+                "is": true
+              },
+              {
+                "flag": "ask_b",
+                "is": true
+              },
+              {
+                "flag": "ask_h",
+                "is": true
+              },
+              {
+                "flag": "moved",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "No, they will not move, and I would not ask them. It goes by who speaks up. Emil has had the best of that wall two winters. He came in on his own feet with nobody. So nobody has ever asked him. There is nobody to ask."
+            },
+            {
+              "do": "setFlag",
+              "flag": "f_told"
+            }
+          ]
+        },
+        {
+          "id": "moved",
+          "when": {
+            "type": "talk",
+            "npc": "frieda"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "moved",
+                "is": true
+              },
+              {
+                "flag": "held2",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "She moves her stool out of the way, and says nothing, and wipes her eyes with the bread-cloth."
+            }
+          ]
+        },
+        {
+          "id": "closed",
+          "when": {
+            "type": "talk",
+            "npc": "frieda"
+          },
+          "if": {
+            "flag": "held2",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "He did what? No. Do not say it is nothing. I know it is nothing. Berta! Put a loaf by. Put two."
+            },
+            {
+              "do": "say",
+              "text": "And read the pipe-rail as you go by. They have been at it with the chalk."
+            },
+            {
+              "do": "setFlag",
+              "flag": "f_b4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "row",
+      "title": "Along the wall",
+      "rules": [
+        {
+          "id": "loaf_w",
+          "when": {
+            "type": "talk",
+            "npc": "wilhelm"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "f_met",
+                "is": true
+              },
+              {
+                "flag": "loaf1",
+                "is": false
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "loaf"
+            },
+            {
+              "do": "setFlag",
+              "flag": "loaf1"
+            },
+            {
+              "do": "say",
+              "text": "In his hands. Both of them. There. Wilhelm, it is bread. He was twenty years in front of a furnace, and it was the fire that went out."
+            }
+          ]
+        },
+        {
+          "id": "loaf_b",
+          "when": {
+            "type": "talk",
+            "npc": "berta"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "f_met",
+                "is": true
+              },
+              {
+                "flag": "loaf1",
+                "is": false
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "loaf"
+            },
+            {
+              "do": "setFlag",
+              "flag": "loaf1"
+            },
+            {
+              "do": "say",
+              "text": "In his hands. Both of them. There. Wilhelm, it is bread. He was twenty years in front of a furnace, and it was the fire that went out."
+            }
+          ]
+        },
+        {
+          "id": "loaf_j",
+          "when": {
+            "type": "talk",
+            "npc": "jost"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "f_met",
+                "is": true
+              },
+              {
+                "flag": "loaf2",
+                "is": false
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "loaf"
+            },
+            {
+              "do": "setFlag",
+              "flag": "loaf2"
+            },
+            {
+              "do": "say",
+              "text": "Jost. Bread. He bit my finger on Rootday, so he knows what it is for. I am not supposed to say that is good news."
+            }
+          ]
+        },
+        {
+          "id": "loaf_h",
+          "when": {
+            "type": "talk",
+            "npc": "hannelore"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "f_met",
+                "is": true
+              },
+              {
+                "flag": "loaf2",
+                "is": false
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "loaf"
+            },
+            {
+              "do": "setFlag",
+              "flag": "loaf2"
+            },
+            {
+              "do": "say",
+              "text": "Jost. Bread. He bit my finger on Rootday, so he knows what it is for. I am not supposed to say that is good news."
+            }
+          ]
+        },
+        {
+          "id": "room_b",
+          "when": {
+            "type": "talk",
+            "npc": "berta"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "loaf1",
+                "is": true
+              },
+              {
+                "flag": "ilka",
+                "is": true
+              },
+              {
+                "flag": "moved",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "She does not stop rubbing his hands to look at you.",
+              "options": [
+                {
+                  "text": "There is a woman at the cold end. Is there room?",
+                  "say": "Move? He has had the wall two days. I carried him down nine tiers. Ask somebody who has had a week.",
+                  "flag": "ask_b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "room_h",
+          "when": {
+            "type": "talk",
+            "npc": "hannelore"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "loaf2",
+                "is": true
+              },
+              {
+                "flag": "ilka",
+                "is": true
+              },
+              {
+                "flag": "moved",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "She is tearing the crust small, and laying it in a row on her knee.",
+              "options": [
+                {
+                  "text": "There is a woman at the cold end. Is there room?",
+                  "say": "He has only just begun to bite. If he goes to the cold end now he will forget how. I am sorry. I would say the same to my own mother, and she would say it back. Ask Frieda.",
+                  "flag": "ask_h"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold",
+      "title": "The cold end",
+      "rules": [
+        {
+          "id": "loaf_a",
+          "when": {
+            "type": "talk",
+            "npc": "alma"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "f_met",
+                "is": true
+              },
+              {
+                "flag": "ilka",
+                "is": true
+              },
+              {
+                "flag": "loaf4",
+                "is": false
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "loaf"
+            },
+            {
+              "do": "setFlag",
+              "flag": "loaf4"
+            },
+            {
+              "do": "say",
+              "text": "Thank you, says Ilka. She will not know it is bread. I shall tell her it is bread."
+            }
+          ]
+        },
+        {
+          "id": "loaf_i",
+          "when": {
+            "type": "talk",
+            "npc": "ilka"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "f_met",
+                "is": true
+              },
+              {
+                "flag": "ilka",
+                "is": true
+              },
+              {
+                "flag": "loaf4",
+                "is": false
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "loaf"
+            },
+            {
+              "do": "setFlag",
+              "flag": "loaf4"
+            },
+            {
+              "do": "say",
+              "text": "Thank you. She will not know it is bread. I shall tell her it is bread."
+            }
+          ]
+        },
+        {
+          "id": "met",
+          "when": {
+            "type": "talk",
+            "npc": "ilka"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "setFlag",
+              "flag": "ilka"
+            },
+            {
+              "do": "say",
+              "text": "Is there room? They said to wait here until there was room. We came down from Nine on Stasisday. That stove is lit, do you see? There is frost on the door. She put her hand to it because it was a stove."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emil",
+      "title": "Emil",
+      "rules": [
+        {
+          "id": "hold",
+          "when": {
+            "type": "talk",
+            "npc": "emil"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "loaf3",
+                "is": true
+              },
+              {
+                "flag": "held1",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "You take his hands in yours."
+            },
+            {
+              "do": "act",
+              "seconds": 16,
+              "lines": [
+                "One. They are not cold like stone. They are cold like something left out.",
+                "Two. It goes up your arms to the elbow.",
+                "Three. You tell him your name. It seems only manners.",
+                "Four. He is looking at the bread."
+              ],
+              "flag": "held1",
+              "broken": "You let go. His hands stay where you had them."
+            }
+          ]
+        },
+        {
+          "id": "loaf_e",
+          "when": {
+            "type": "talk",
+            "npc": "emil"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "f_met",
+                "is": true
+              },
+              {
+                "flag": "loaf3",
+                "is": false
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "take",
+              "modItem": "loaf"
+            },
+            {
+              "do": "setFlag",
+              "flag": "loaf3"
+            },
+            {
+              "do": "say",
+              "text": "You put the loaf in his hands and shut the fingers. They stay shut the way you left them. You could take them in yours a while."
+            }
+          ]
+        },
+        {
+          "id": "place",
+          "when": {
+            "type": "talk",
+            "npc": "emil"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "f_told",
+                "is": true
+              },
+              {
+                "flag": "held1",
+                "is": true
+              },
+              {
+                "flag": "moved",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "He is looking at the bread. You think he is listening.",
+              "options": [
+                {
+                  "text": "There is a woman at the cold end. Will you give her your place? I will sit with you.",
+                  "say": "He does not answer. You ask again, slower, and wait the four. Then you help him up. He walks where you walk. It takes a long time.",
+                  "flag": "moved"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "moved",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "moved",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "journal",
+              "text": "Emil has given up his place on the wall. I said I would sit with him."
+            }
+          ]
+        },
+        {
+          "id": "hold2",
+          "when": {
+            "type": "talk",
+            "npc": "emil_cold"
+          },
+          "if": {
+            "flag": "held2",
+            "is": false
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "He is sitting where the floor is coldest, very straight, looking back at the glow of the wall. You sit down by him and take his hands."
+            },
+            {
+              "do": "act",
+              "seconds": 16,
+              "lines": [
+                "One. It is cold here. It comes up through the floor.",
+                "Two. You can hear them from here. Berta is telling Ilka to mind his feet.",
+                "Three. You have stopped counting.",
+                "Four."
+              ],
+              "flag": "held2",
+              "broken": "You let go. He goes on looking at the glow of the wall."
+            }
+          ]
+        },
+        {
+          "id": "closed",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "held2",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "card",
+              "title": "Emil",
+              "lines": [
+                "His fingers close.",
+                "Not hard. It may be nothing. It may be what a hand does.",
+                "You stay where you are until the hammer has come round a good many times."
+              ]
+            },
+            {
+              "do": "journal",
+              "text": "He took hold of my hand. It may be nothing."
+            }
+          ]
+        },
+        {
+          "id": "rota",
+          "when": {
+            "type": "use",
+            "thing": "rail"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "held2",
+                "is": true
+              },
+              {
+                "flag": "rota",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "ask",
+              "text": "EMIL. Dawnday, Berta. Driftday, Hannelore. Memoryday, Frieda. Nullday, Ilka. Rootday, Berta. Hearthday, Hannelore. Massday, Jost, if he likes. Stasisday. There is no name after it. The chalk has been left on the rail.",
+              "options": [
+                {
+                  "text": "Write your name.",
+                  "say": "You write it. It is not a large thing to have in Cinderhold, a day. It is yours.",
+                  "flag": "rota"
+                },
+                {
+                  "text": "Leave it.",
+                  "say": "You put the chalk back where it was. Somebody else will come."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mittens",
+          "when": {
+            "type": "use",
+            "thing": "mittens"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "A box of mittens, every size and every colour. TAKE A PAIR. BRING A PAIR."
+            },
+            {
+              "do": "give",
+              "modItem": "mittens",
+              "n": 1
+            }
+          ]
         }
       ]
     }

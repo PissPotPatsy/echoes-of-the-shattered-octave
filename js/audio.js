@@ -43,6 +43,21 @@ const Audio_ = (() => {
   const out = () => route || sfxBus;
   function withRoute(node, fn) { const prev = route; route = node || null; try { return fn(); } finally { route = prev; } }
   function later(f, ms) { const r = route; return setTimeout(() => withRoute(r, f), ms); }
+  // (Phase 227) Nothing at all: every sound, the score and the background too, goes to nothing and comes back softly. Used only for the
+  // moment under Oakhaven when the last of the nine is quiet (a card's `after`, js/mods.js). It is a lease: still(true) holds for a little
+  // over a second and must be asked for again, and its own way back is written on the gain as it is given. So whatever stops asking (a map
+  // left, a death, a load, the title, a fault) the sound always comes back by itself. still(false) begins the way back at once.
+  const STILL = { lease: 1.2, down: 0.12, up: 2.6 };
+  let stillGain = null, stillTill = 0, stillK = 1;   // stillK: the same for the nine streamed cues, whose elements do not pass through the graph
+  const stilled = () => performance.now() < stillTill;
+  function still(on) {
+    const n = performance.now(), held = n < stillTill;
+    if (on ? held && stillTill - n > 700 : !held) return;
+    stillTill = on ? n + STILL.lease * 1000 : 0; if (!ctx || !stillGain) return;
+    const g = stillGain.gain, t = ctx.currentTime, back = on ? t + STILL.lease : t; g.cancelScheduledValues(t);
+    if (held) g.setValueAtTime(0, t); else { g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + STILL.down); }
+    g.setValueAtTime(0, Math.max(back, held ? t : t + STILL.down)); g.linearRampToValueAtTime(1, back + STILL.up);
+  }
   let droneOsc = null, droneHz = 174, hush = null;
   let ctx = null, master = null, droneGain = null, wind = null, windGain = null, muted = false, lampOsc = null, lampGain = null, sfxBus = null, echoSend = null, echoDelay = null, echoTone = null, echoFb = null;
   function init() {
@@ -54,7 +69,9 @@ const Audio_ = (() => {
     // the hush: a gain of its own after the master, so that a Quiet taking the world's sound away never fights the
     // master's own dips (js/dread.js) or the mute (the sound audit of 5 Dec 2026)
     hush = ctx.createGain(); hush.gain.value = 1;
-    master.connect(hush); hush.connect(muffler); muffler.connect(ctx.destination);
+    // (Phase 227) and last of all the stillness: still() below, the one thing that takes every sound there is
+    stillGain = ctx.createGain(); stillGain.gain.value = 1;
+    master.connect(hush); hush.connect(muffler); muffler.connect(stillGain); stillGain.connect(ctx.destination);
     // sfx bus with a reverb-ish echo send (caves and cathedrals ring)
     sfxBus = ctx.createGain(); sfxBus.gain.value = 1; sfxBus.connect(master);
     echoSend = ctx.createGain(); echoSend.gain.value = 0.06;
@@ -297,6 +314,7 @@ const Audio_ = (() => {
     function request(id, vol, rate) { want = id; wantVol = vol == null ? 1 : vol; wantRate = rate || 1; if (id) get(id); }
     function preload(ids) { ids.forEach(get); }
     function tick(dt) {
+      stillK = stilled() ? Math.max(0, stillK - dt / STILL.down) : Math.min(1, stillK + dt / STILL.up);
       for (const id in els) {
         const e = els[id], T = TRACKS[id];
         const target = (id === want && enabled && !muted) ? wantVol : 0;
@@ -314,7 +332,7 @@ const Audio_ = (() => {
         if (e.playing && !T.loop && act.ended) { e.playing = false; e.gap = T.gap[0] + rnd() * (T.gap[1] - T.gap[0]); }
         if (e.xf > 0) e.xf = Math.max(0, e.xf - dt);
         const nowAct = e.cur ? e.b : e.a, nowOld = e.cur ? e.a : e.b;
-        const v = Math.max(0, Math.min(1, e.vol * VOL));
+        const v = Math.max(0, Math.min(1, e.vol * VOL * stillK));
         nowAct.volume = T.loop ? v * (1 - e.xf / XF) : v;
         if (nowOld) { nowOld.volume = v * (e.xf / XF); if (e.xf <= 0 && !nowOld.paused) nowOld.pause(); }
         if (nowAct.playbackRate !== (id === want ? wantRate : nowAct.playbackRate)) nowAct.playbackRate = wantRate;
@@ -325,5 +343,5 @@ const Audio_ = (() => {
     return { request, preload, tick, debug, seek, get enabled() { return enabled; }, set enabled(v) { enabled = !!v; }, get current() { return want; }, get wantVolume() { return wantVol; }, get unlocked() { return unlocked; } };
   })();
 
-  return { init, resume, setScene, setNote, get note() { return droneHz; }, sfx, toggleMute, setRecorder, RECORDED, music, muffle, get muffled() { return muffleAmt; }, get ctx() { return ctx; }, withRoute, get master() { return master; }, get hushNode() { return hush; }, get sfxBus() { return sfxBus; }, hum, get hums() { const o = {}; for (const k in hums) o[k] = hums[k].level; return o; }, get ready() { return !!ctx; }, get muted() { return muted; } };
+  return { init, resume, setScene, setNote, get note() { return droneHz; }, sfx, toggleMute, setRecorder, RECORDED, music, muffle, get muffled() { return muffleAmt; }, get ctx() { return ctx; }, withRoute, get master() { return master; }, get hushNode() { return hush; }, still, get stilled() { return stilled(); }, get stillNode() { return stillGain; }, get stillLevel() { return stillK; }, get sfxBus() { return sfxBus; }, hum, get hums() { const o = {}; for (const k in hums) o[k] = hums[k].level; return o; }, get ready() { return !!ctx; }, get muted() { return muted; } };
 })();
