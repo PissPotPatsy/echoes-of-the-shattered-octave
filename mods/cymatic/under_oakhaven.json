@@ -1496,7 +1496,8 @@
                 "You stand and wait for it to start again.",
                 "Water, a long way off. Your own breath. The lamp.",
                 "That is all. That is what it ought to sound like down here."
-              ]
+              ],
+              "after": 2
             }
           ]
         },

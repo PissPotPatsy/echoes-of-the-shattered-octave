@@ -177,7 +177,7 @@ export default {
       rule('one', state, many(1, Q), [set('u_one')]),
       rule('five', state, many(5, Q), [set('u_five'), log('Five are quiet. Something else has begun to sing, in the west passage.')]),
       rule('eight', state, many(8, EIGHT), [say('Eight are quiet, and there is still a note. It is so low that it has been under all the others since you came down the stair. It comes from the west.'), set('u_eight')]),
-      rule('nine', state, many(9, Q), [set('u_nine'), { do: 'card', title: 'The vault', lines: ['You stand and wait for it to start again.', 'Water, a long way off. Your own breath. The lamp.', 'That is all. That is what it ought to sound like down here.'] }]),
+      rule('nine', state, many(9, Q), [set('u_nine'), { do: 'card', title: 'The vault', after: 2, lines: ['You stand and wait for it to start again.', 'Water, a long way off. Your own breath. The lamp.', 'That is all. That is what it ought to sound like down here.'] }]),
       rule('heard', { type: 'slain', foe: 'swarm' }, null, [set('q7heard'), say('And then, close by, you hear a man humming. He has been humming the whole time.')]),
       rule('scrape', { type: 'enter', map: 'unbound', x: 4.5, y: 17.5, r: 1.2 }, null, [say('There is one drag-mark in the dust, two years old. It goes in. Nobody has been this way since.')]),
       // the last stone

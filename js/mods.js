@@ -488,7 +488,7 @@ const MODS = (() => {
         const ep = p + '.then[' + j + ']';
         if (!isObj(f)) { rp.err(ep, 'must be an object'); return; }
         const d = E(rp, f.do, ep + '.do', F.EFFECTS); if (!d) return;
-        const allowed = { journal: ['do', 'text'], say: ['do', 'text'], give: ['do', 'item', 'modItem', 'n'], gold: ['do', 'amount'], setFlag: ['do', 'flag'], spawn: ['do', 'map', 'type', 'modEnemy', 'x', 'y'], act: ['do', 'seconds', 'lines', 'flag', 'broken'], ask: ['do', 'text', 'options'], take: ['do', 'modItem'], card: ['do', 'title', 'lines'] }[d];
+        const allowed = { journal: ['do', 'text'], say: ['do', 'text'], give: ['do', 'item', 'modItem', 'n'], gold: ['do', 'amount'], setFlag: ['do', 'flag'], spawn: ['do', 'map', 'type', 'modEnemy', 'x', 'y'], act: ['do', 'seconds', 'lines', 'flag', 'broken'], ask: ['do', 'text', 'options'], take: ['do', 'modItem'], card: ['do', 'title', 'lines'].concat(two ? ['after'] : []) }[d];
         OBJ(rp, f, ep, allowed);
         const x = { do: d };
         if (d === 'journal' || d === 'say') x.text = T(rp, f.text, ep + '.text', LIM.text);
@@ -518,10 +518,11 @@ const MODS = (() => {
             a.text = T(rp, q.text, qp + '.text', LIM2.option); put(a, 'say', T(rp, q.say, qp + '.say', LIM2.text, { opt: true })); if (q.flag !== undefined) a.flag = flagOut(rp, q.flag, qp + '.flag'); if (q.if !== undefined) a.if = vCond(rp, q.if, qp + '.if'); return a;
           });
         } else if (d === 'take') { x.modItem = ID(rp, f.modItem, ep + '.modItem'); if (x.modItem && !refs.items.has(x.modItem)) rp.err(ep + '.modItem', 'no such item in this mod'); }
-        else if (d === 'card') { x.title = T(rp, f.title, ep + '.title', LIM2.label); x.lines = ARR(rp, f.lines, ep + '.lines', LIM2.cardLines).map((t, k) => T(rp, t, ep + '.lines[' + k + ']', LIM2.text)); if (!x.lines.length) rp.err(ep + '.lines', 'needs at least one'); }
+        else if (d === 'card') { x.title = T(rp, f.title, ep + '.title', LIM2.label); x.lines = ARR(rp, f.lines, ep + '.lines', LIM2.cardLines).map((t, k) => T(rp, t, ep + '.lines[' + k + ']', LIM2.text)); if (!x.lines.length) rp.err(ep + '.lines', 'needs at least one'); const wait = N(rp, f.after, ep + '.after', 0, 4, { clamp: true, opt: true }); if (wait) x.after = wait; }
         out.then.push(x);
       });
       if (out.once !== false && out.then.some(x => x.do === 'act')) rp.err(p + '.once', 'a rule with an act must say once: false, so that a broken act can be tried again (let its `if` ask that the flag is not yet set)');
+      if (out.then.filter(x => x.after).length > 1) rp.err(p + '.then', 'only one card to a rule may have an `after`');
       for (const k of ['act', 'ask']) if (out.then.filter(x => x.do === k).length > 1) rp.err(p + '.then', 'only one ' + k + ' to a rule');
       if (out.once === false && out.when && (out.when.type === 'state' || out.when.type === 'slain')) rp.err(p + '.once', 'a ' + out.when.type + ' rule fires once');
       if (out.once === false && risky) rp.err(p + '.once', 'rules that give items, give gold or spawn enemies must be once:true');
@@ -877,7 +878,7 @@ const MODS = (() => {
       try {
         if (f.do === 'act') startAct(mod, f, at);
         else if (f.do === 'ask') askNow(mod, f, said, at);
-        else if (f.do === 'card') { if (queue({ title: f.title, text: f.lines.join('<br><br>'), choices: () => [{ t: 'Go on.' }] })) { tellGuest(f.title + '.'); f.lines.forEach(tellGuest); } }
+        else if (f.do === 'card') { if (queue(cardPanel(f, f.after ? waitKey(mod, rule) : '')) && f.after) G.flags[waitKey(mod, rule)] = true; }
         else if (f.do === 'take') G.take(fullId(mod.id, f.modItem));
         else if (f.do === 'say' && !said && two(mod)) speak(f.text);
         else if (f.do === 'journal') { if (!G.journal.some(j => j.text === f.text)) journal('side', f.text); }   // written once: a rule that runs again does not write it again
@@ -944,16 +945,36 @@ const MODS = (() => {
 
   // ---- looking at and using a thing
   function useThing(e) {
-    const mod = findActive(G.map.modded); if (!mod || !e.m227 || e.hidden || e.dead || ACT) return;
+    const mod = findActive(G.map.modded); if (!mod || !e.m227 || e.hidden || e.dead || ACT || waiting()) return;
     const n = e.m227.id ? fire('use', w => w.thing === e.m227.id, null, mod.id, e) : 0;
     if (!n && e.m227.look) speak(e.m227.look);
   }
 
   // ---- a card or a question waits until nothing else is open. title and text have been through T(): the one tag in them is ours.
   const PANELS = [], queue = p => PANELS.length < 8 && !!PANELS.push(p);   // no pack can stand eight deep in your way
+  // A card may have an `after`: some seconds of nothing at all before it comes. It counts only while the game plays, moving does not stop
+  // it, and until the card is shut there is no sound (quiet227). A flag of the pack's keeps it, so a save, a door or a death on the way
+  // does not lose it: it begins again on coming in (arrive227), and the flag goes when the card is shown.
+  const waitKey = (mod, rule) => 'mod:' + mod.id + ':p_' + ((mod.quests || []).find(q => q.rules.includes(rule)) || {}).id + '_' + rule.id;
+  const cardPanel = (f, key) => ({ title: f.title, text: f.lines.join('<br><br>'), after: f.after || 0, choices: () => [{ t: 'Go on.' }], shown: () => { if (key) delete G.flags[key]; tellGuest(f.title + '.'); f.lines.forEach(tellGuest); } });
+  let hushedCard = false, stillOn = false, stillAir = null, guestStill = false;
+  const waiting = () => !!(PANELS[0] && PANELS[0].left > 0);
+  function quiet227() {
+    if (!here227() || G.dead || G.state === 'title' || G.state === 'dead') return false;
+    return guest() ? guestStill : waiting() || (hushedCard && G.state === 'event');
+  }
+  function keepStill() {   // every frame, in every state: asked for again while it lasts, given back when it is over
+    const q = quiet227(); if (!q && !stillOn) return;
+    const air = AIR();   // the pack's voices stop with everything else, and take up afterwards where their clock stood
+    if (q && airOn && air) { stillAir = { map: G.map, at: air.give ? air.give() : null }; air.leave(); airOn = false; }
+    else if (!q && stillAir) { const was = stillAir; stillAir = null; if (!airOn && was.map === G.map && here227()) { enterAir(here227()); if (airOn && was.at && air.take) air.take(was.at); } }
+    stillOn = q; if (typeof Audio_ !== 'undefined' && Audio_.still) Audio_.still(q);
+  }
   function pump() {
     if (!PANELS.length || G.state !== 'play' || G.dead) return;
-    const p = PANELS.shift(), list = p.choices(); if (list.length) showEvent(p.title, p.text, list);
+    const p = PANELS[0]; if (p.after && p.left === undefined) p.left = p.after; if (p.left > 0) return;
+    PANELS.shift(); const list = p.choices(); if (!list.length) return;
+    hushedCard = !!p.after; if (p.shown) p.shown(); showEvent(p.title, p.text, list);
   }
 
   // ---- a question. An option that only speaks leaves the others open; one that sets a flag is an answer and closes it, unless
@@ -1022,25 +1043,32 @@ const MODS = (() => {
   function here227() { const id = typeof G !== 'undefined' && typeof G.mapId === 'string' && G.mapId.indexOf('mod:') === 0 && G.map ? G.map.modded : ''; const mod = id ? findActive(id) : null; return mod && two(mod) ? mod : null; }
   function tick227(dt, moving, running) {
     const mod = here227(); if (!mod) { if (ACT) { ACT = null; bar227(-1); } return; }
-    const air = AIR(), hp = G.player.hp, struck = hp < lastHp - 0.9; lastHp = hp;
+    const air = quiet227() ? null : AIR(), hp = G.player.hp, struck = hp < lastHp - 0.9; lastHp = hp;
     if (air) air.tick(dt);
     rounds(dt);
     burdens(mod, dt, !!moving, !!running, struck, air);
     if (ACT) tickAct(dt);
     if ((look227 -= dt) <= 0) { look227 = 0.25; if (guest()) show227(G.map, mod); else settled227(mod, null, null); }
+    if (waiting()) PANELS[0].left -= dt;
     pump();
   }
   // the other screen: what stands, and what is heard; who walks and what follows is told to it by the host
   function tickGuest(dt) { const mod = here227(), air = AIR(); if (!mod) return;
     if (G.flags['mod:' + mod.id + ':h'] !== undefined && G.flags['mod:' + mod.id + ':h'] !== H(mod) && !parted) { parted = true; msg(NOTSAME, 'warn', 9000); SY().leave(); return; }   // the host stands in another version of it
-    if (air) air.tick(dt); hands(dt, false); if ((look227 -= dt) <= 0) { look227 = 0.25; show227(G.map, mod); } }
+    if (air && !quiet227()) air.tick(dt); hands(dt, false); if ((look227 -= dt) <= 0) { look227 = 0.25; show227(G.map, mod); } }
   function arrive227() {
-    PANELS.length = 0; if (ACT) { ACT = null; bar227(-1); } look227 = 0; if (lifted) G.noise = Math.max(0, G.noise - lifted); lifted = 0; hunt = 0;   // (what the air added stays behind in it)
+    PANELS.length = 0; hushedCard = false; if (ACT) { ACT = null; bar227(-1); } look227 = 0; if (lifted) G.noise = Math.max(0, G.noise - lifted); lifted = 0; hunt = 0;   // (what the air added stays behind in it)
     BURDEN.clear(); lastHp = G.player ? G.player.hp : 0;
     const air = AIR(), mod = here227(); if (!mod) { if (airOn && air) air.leave(); airOn = false; return; }
-    lateWire(); const md = mod.maps.find(m => fullId(mod.id, m.id) === G.mapId);
+    lateWire(); stillAir = null;
     for (const e of G.map.entities.slice()) if (e.kind === 'npc' && e.m227) settle227(e);
     show227(G.map, mod);
+    if (!guest()) for (const q of (mod.quests || [])) for (const u of q.rules) { const f = u.then.find(x => x.after); if (f && flagOn(waitKey(mod, u))) queue(cardPanel(f, waitKey(mod, u))); }   // a card that was still to come
+    enterAir(mod);
+  }
+
+  function enterAir(mod) {
+    const air = AIR(), md = mod.maps.find(m => fullId(mod.id, m.id) === G.mapId);
     if (air && md) { airOn = true; air.enter(G.map, { mod: mod.id, air: md.air || null, swell: md.swell || null, voices: (md.voices || []).concat(G.map.entities.filter(e => e.m227 && e.m227.voice).map(e => Object.assign({}, e.m227.voice, { x: e.x, y: e.y, ent: e }))) }); }
   }
 
@@ -1102,7 +1130,7 @@ const MODS = (() => {
   function guestUses(a) {
     if (!a || typeof a !== 'object' || guest()) return;
     if (a.a === 'p.m227') { theirs = theirMods(a.v); return; }
-    const e = a.a === 'use' ? a.ent : null, mod = e && e.use === 'mod227' && e.m227 ? here227() : null; if (!mod || G.state === 'dead' || ACT) return;
+    const e = a.a === 'use' ? a.ent : null, mod = e && e.use === 'mod227' && e.m227 ? here227() : null; if (!mod || G.state === 'dead' || ACT || waiting()) return;
     if (e.m227.id && (mod.quests || []).some(q => q.rules.some(u => u.when.type === 'use' && u.when.thing === e.m227.id && !(u.once && flagOn(onceKey(mod.id, q.id, u.id))) && condOk(mod, u) && u.then.some(f => f.do === 'ask')))) { tellGuest('That is for your companion to answer.'); return; }
     const n = e.m227.id ? fire('use', w => w.thing === e.m227.id, null, mod.id, e) : 0; if (ACT && !ACT.began) ACT.guest = true;
     if (!n && e.m227.look) tellGuest(e.m227.look);
@@ -1110,12 +1138,12 @@ const MODS = (() => {
   function wireCoop() {
     const y = SY(); if (!y || !y.extend) return;
     y.onGuestAction(guestUses);
-    y.on('join', i => { if (i && i.side === 'guest') { heardRing = -1; parted = false; tellHost(); } }); y.on('leave', () => { theirs = null; });
+    y.on('join', i => { if (i && i.side === 'guest') { heardRing = -1; parted = false; guestStill = false; tellHost(); } }); y.on('leave', () => { theirs = null; });
     y.extend('m227', {
-      host: () => { if (!here227()) return undefined; const air = AIR(), o = { r: rung }; if (ACT) o.k = Math.round(ACT.t / ACT.f.seconds * 100); if (airOn && air && air.give) o.air = air.give(); return o; },
+      host: () => { if (!here227()) return undefined; const air = AIR(), o = { r: rung }; if (ACT) o.k = Math.round(ACT.t / ACT.f.seconds * 100); if (quiet227()) o.q = 1; if (airOn && air && air.give) o.air = air.give(); return o; },
       guest: d => {   // numbers only, and each looked at
         if (!d || typeof d !== 'object' || !here227()) return; const air = AIR();
-        bar227(Number.isInteger(d.k) && d.k >= 0 && d.k <= 100 ? d.k / 100 : -1); if (airOn && air && air.take) air.take(d.air);
+        bar227(Number.isInteger(d.k) && d.k >= 0 && d.k <= 100 ? d.k / 100 : -1); guestStill = d.q === 1; if (airOn && air && air.take) air.take(d.air);
         if (Number.isInteger(d.r)) { if (heardRing >= 0 && d.r !== heardRing) Audio_.sfx.song(1318.5, 0.8); heardRing = d.r; }
       },
     });
@@ -1183,7 +1211,7 @@ const MODS = (() => {
   // what is made after this file has loaded: a `silence` voice hushes feet, as a Hushwarden's bell does
   let wiredLate = false;
   function lateWire() {
-    if (wiredLate) return; wiredLate = true; const hush = (x, y) => { const a = AIR(); return !!(airOn && a && a.hushed && a.hushed(x, y)); };
+    if (wiredLate) return; wiredLate = true; const hush = (x, y) => { const a = AIR(); return quiet227() || !!(airOn && a && a.hushed && a.hushed(x, y)); };
     if (typeof QUIET224 !== 'undefined' && QUIET224 && QUIET224.hushed) { const _h = QUIET224.hushed; QUIET224.hushed = function (x, y) { return _h.apply(this, arguments) || hush(x, y); }; }
     if (typeof Audio_ !== 'undefined' && Audio_.setScene) { const _sc = Audio_.setScene; Audio_.setScene = function (k) { if (k === 'title' && airOn) { airOn = false; const a = AIR(); if (a) a.leave(); } return _sc.apply(this, arguments); }; }   // the title is no dungeon
     if (typeof Audio_ !== 'undefined' && Audio_.sfx && Audio_.sfx.step) { const _s = Audio_.sfx.step; Audio_.sfx.step = function () { if (hush(Engine.cam.x, Engine.cam.y)) return undefined; return _s.apply(this, arguments); }; }
@@ -1234,7 +1262,7 @@ const MODS = (() => {
         try { tick227(dt, moving, running); } catch (e) { console.warn('mods: tick failed', e); } return r;
       };
     }
-    if (typeof update === 'function') { const _up = update; update = function (dt) { const r = _up.apply(this, arguments); if (guest()) try { tickGuest(dt); } catch (e) { console.warn('mods: guest tick failed', e); } return r; }; }
+    if (typeof update === 'function') { const _up = update; update = function (dt) { const r = _up.apply(this, arguments); if (guest()) try { tickGuest(dt); } catch (e) { console.warn('mods: guest tick failed', e); } keepStill(); return r; }; }
     if (typeof enemyUpdate === 'function') { const _eu = enemyUpdate; enemyUpdate = function (e, dt) { if (e.m227 && e.m227.round && e.state === 'idle' && !e.dead && !e.hidden) { foeRound(e, dt, () => _eu.apply(this, arguments)); return undefined; } return _eu.apply(this, arguments); }; }
     if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { const r = _lm.apply(this, arguments); try { arrive227(); } catch (e) { console.warn('mods: arrival failed', e); } return r; }; }
     if (typeof renderDialogue === 'function') {
@@ -1753,7 +1781,7 @@ const MODS = (() => {
     try { wire(); } catch (e) { console.warn('mods: wiring failed', e); }
   }
   const api = {
-    V1, V2, on: (c, modId) => { const mod = findActive(modId || (typeof G !== 'undefined' && G.map && G.map.modded) || ''); return !!mod && holds(mod, c); }, gift, addOurs: fetchOurs, theirMods, acting: () => (ACT ? { k: clampN(ACT.t / ACT.f.seconds, 0, 1), at: ACT.at } : null),
+    V1, V2, on: (c, modId) => { const mod = findActive(modId || (typeof G !== 'undefined' && G.map && G.map.modded) || ''); return !!mod && holds(mod, c); }, gift, addOurs: fetchOurs, theirMods, still: quiet227, acting: () => (ACT ? { k: clampN(ACT.t / ACT.f.seconds, 0, 1), at: ACT.at } : null),
     LIM, WALL_TEX, FLOOR_TEX, CEIL_TEX, MUSIC, ENEMY_BASES, PROPS, NPC_SPRITES, PORTRAITS, ITEM_SPRITES, ITEM_KINDS, TRIGGERS, EFFECTS,
     validate, exportText, hashOf, catalogItems,
     install, setEnabled, remove, list: () => (settle(), lib.mods).map(m => ({ id: m.id, on: m.on, name: m.mod.name, version: m.mod.version, maps: m.mod.maps.map(x => x.id) })),

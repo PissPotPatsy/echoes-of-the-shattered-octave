@@ -518,6 +518,13 @@
                 "description": "Plain text. Markup characters (< > &), backticks, backslashes and control characters are refused."
               },
               "minItems": 1
+            },
+            "after": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4,
+              "default": 0,
+              "description": "seconds of nothing at all before the card, clamped; one such card to a rule"
             }
           }
         }

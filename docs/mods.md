@@ -172,7 +172,7 @@ An entity with an `if` is there while it holds and gone while it does not. It is
 | `act` | `seconds` 1-20, `lines` (up to 6, said in turn over that time; may be empty), `flag`, `broken` (optional text). You stand still; at the end the one flag is set. Moving 0.6 of a cell, being struck or opening a panel breaks it. One to a rule |
 | `ask` | `text`, `options`: up to 8 of `{ "text", "say", "flag", "if" }`. One to a rule |
 | `take` | `modItem`: takes one of this pack's own items back |
-| `card` | `title` (up to 60), `lines` (1 to 4): a card to read |
+| `card` | `title` (up to 60), `lines` (1 to 4): a card to read. `after` 0-4 (seconds, default 0): that long with no sound at all before the card comes, and none until it is shut. Moving does not stop it, and a save made meanwhile does not lose it. One such card to a rule |
 
 - Rules are tried in the order of the file, and a flag one sets is seen by the next. Put what comes last in the story first.
 - In talk each `say` is a line of its own, and `ask.text` is what the person says.
