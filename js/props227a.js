@@ -311,7 +311,7 @@ const PROPS227A = (() => {
   }
 
   // ---------------------------------------------------------------- a map's things, as one mesh
-  const localId = (m, e) => (String(m.id).startsWith(OURS) ? String(e.mid || e.localId || e.id || '').split(':').pop() : '');
+  const localId = (m, e) => (String(m.id).startsWith(OURS) ? String((e.m227 && e.m227.id) || e.id || '').split(':').pop() : '');
   const who = (m, e) => { const id = localId(m, e).replace(/[qa]$/, ''); return WHO[id] || { cloth: PLAIN[Math.floor(hash(e.x * 10, e.y * 10, 227) * PLAIN.length)].col }; };
   // the game's own kettle in Enoch's corner is ours to set out (with his stool, and his candle in its jar)
   const isOurs = (m, e) => NAMES.includes(e.sprite) || (e.sprite === 'p9p_kettle' && localId(m, e) === 'kettle');
@@ -437,7 +437,7 @@ const PROPS227A = (() => {
   const GLS = { vao: [null, null], vbo: [null, null], n: [0, 0], key: ['', ''], map: null, tick: -1, ms: 0 };
   let hideNow = false, seen = { map: null, list: [], sig: '' };
   function survey(m) {   // cheap, every frame: which of this map's things are out
-    let sig = m.id; const list = []; for (const e of m.entities) if (e && e.kind === 'deco' && e.sprite && !e.hidden && !e.dead && isOurs(m, e)) { list.push(e); sig += '|' + e.sprite.length + (e.id || '') + ',' + e.x + ',' + e.y; }
+    let sig = m.id; const list = []; for (const e of m.entities) if (e && e.kind === 'deco' && e.sprite && !e.hidden && !e.dead && isOurs(m, e)) { list.push(e); sig += '|' + e.sprite.length + localId(m, e) + ',' + e.x + ',' + e.y; }
     seen = { map: m, list, sig }; return seen;
   }
   const trembles = (e) => e.sprite === 'p227_laid';
