@@ -1280,6 +1280,14 @@
         },
         {
           "kind": "prop",
+          "sprite": "p227_fare",
+          "x": 13.2,
+          "y": 30.05,
+          "solid": false,
+          "scale": 0.9
+        },
+        {
+          "kind": "prop",
           "sprite": "table",
           "x": 11.5,
           "y": 30.4
@@ -1295,6 +1303,16 @@
           "sprite": "lamp",
           "x": 17.4,
           "y": 30.6
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_fare",
+          "x": 11.4,
+          "y": 30.75,
+          "label": "The table",
+          "look": "Bread, a knife, and cups that nobody has washed yet. It is eaten standing, by whoever has a hand free.",
+          "solid": false,
+          "scale": 1
         },
         {
           "kind": "item",
