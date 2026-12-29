@@ -20,7 +20,7 @@
 
 const PROPS227A = (() => {
   const OURS = 'mod:under_oakhaven:';
-  const NAMES = ['p227_laid', 'p227_laid_quiet', 'p227_fleece', 'p227_peg', 'p227_brick', 'p227_hooks', 'p227_reeds', 'p227_staves', 'p227_basket', 'p227_lintel'];
+  const NAMES = ['p227_laid', 'p227_laid_quiet', 'p227_fleece', 'p227_peg', 'p227_brick', 'p227_hooks', 'p227_reeds', 'p227_staves', 'p227_basket', 'p227_lintel', 'p227_empty'];   // (p227_empty: ours alone, no pack can name it: an empty shelf's painted picture, put on by its id below)
   const warned = {};
   const warnOnce = (k, e) => { if (warned[k]) return; warned[k] = 1; try { console.warn('props227a: ' + k + ': ' + (e && e.message ? e.message : e)); } catch (x) { /* none */ } };
   const hash = (a, b, c) => { let h = Math.imul((a | 0) + 0x9e37, 374761393) ^ Math.imul((b | 0) + 0x7f4a, 668265263) ^ Math.imul((c | 0) + 0x1b87, 2147483647); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
@@ -133,7 +133,7 @@ const PROPS227A = (() => {
   const PLAIN = [{ col: 'household' }, { col: 'linen' }, { col: 'grey' }, { col: 'sack' }];
   const WHO = {
     d1: { cloth: 'linen', check: 'blue', hem: true }, d2: { cloth: 'shawl', fringe: true, plait: true }, d3: { lift: 2.1, cloth: 'grey', len: 0.78, body: 0.84, boots: true }, d4: { cloth: 'black', to: 0.19, len: 0.86, body: 0.60, head: 'hair', collar: true, box: true },
-    d5: { cloth: 'coat', to: 0.18, head: 'hairDark', buttons: true, cup: true }, d6: { barrow: true, cloth: 'sack' }, d7: { cloth: 'household', key: true }, d8: { cloth: 'linen', straw: true }, d9: { lift: 2.0, cloth: 'blanket', square: true, stripe: true, strip: true },
+    d5: { cloth: 'coat', to: 0.18, head: 'hairDark', buttons: true, cup: true }, d6: { barrow: true, cloth: 'sack' }, d7: { cloth: 'household', key: true }, d8: { cloth: 'linen', straw: true }, e1: { empty: 'folded', lift: 1.5, cloth: 'grey' }, e2: { empty: 'folded', lift: 1.5, cloth: 'linen' }, e3: { empty: 'bare', lift: 1.5 }, d9: { lift: 2.0, cloth: 'blanket', square: true, stripe: true, strip: true },
   };
   // the cloth, as a sheet over the body and down over the ledge's lip; `sh` is how much it trembles, at `t`
   function cloth(M, F, L, D, z, w, sh, t) {
@@ -177,10 +177,15 @@ const PROPS227A = (() => {
         for (const s of [-1, 1]) { box(M, F, s * (L / 2 - 0.15) - 0.07, s * (L / 2 - 0.15) + 0.07, -0.01, D * 0.72, z - 0.2, z - 0.085, C.stoneDark, 6); box(M, F, s * (L / 2 - 0.15) - 0.06, s * (L / 2 - 0.15) + 0.06, -0.01, D * 0.42, 0, z - 0.2, mul(C.stoneDark, 0.9), 6); }
         for (let i = 0; i < 4; i++) ball(M, F, (hash(e.x * 9, i, 1) - 0.5) * L, 0.1 + hash(e.y * 9, i, 2) * 0.3, 0.015, 0.03, 0.025, 0.03, mul(C.stoneDark, 1.1), 6, 6);
       }
+      if (w.empty) {   // nobody: the cloth folded in four, a note under a stone; or only the ends of two candles
+        if (w.empty === 'folded') { for (let i = 0; i < 4; i++) box(M, F, -0.17 + i * 0.004, 0.17 - i * 0.006, 0.08 + i * 0.004, 0.31 - i * 0.004, z + i * 0.022, z + i * 0.022 + 0.018, mul(C[w.cloth], 0.88 + 0.05 * i), 1); if (w.cloth === 'grey') { box(M, F, 0.24, 0.34, 0.14, 0.22, z, z + 0.004, C.paper, 7); riverStone(M, F, 0.30, 0.19, z - 0.004, 0.032, 3); } }
+        else { stub(M, F, -0.1, 0.2, 3); stub(M, F, 0.03, 0.26, 8); for (let i = 0; i < 7; i++) ball(M, F, (hash(i, 1, 93) - 0.5) * 0.9, D + 0.05 + hash(i, 2, 93) * 0.2, 0.012, 0.03, 0.022, 0.02, C.stone, 6, 5); }
+        return;
+      }
       dressing(M, F, e, w, quiet, L, D, z);
       if (quiet) riverStone(M, F, -L / 2 + 0.09, D * 0.47 + 0.125, z + 0.006, 0.058, e.x * 7 | 0);
     }
-    if (part !== 'rest') cloth(M, F, L, D, z, w, sh, t);
+    if (part !== 'rest' && !w.empty) cloth(M, F, L, D, z, w, sh, t);
   }
   function dressing(M, F, e, w, quiet, L, D, z) {
     const body = w.body || Math.min(0.76, L * 0.82), top = (a) => z + 0.02 + rise(a, body);
@@ -314,18 +319,18 @@ const PROPS227A = (() => {
   const localId = (m, e) => (String(m.id).startsWith(OURS) ? String((e.m227 && e.m227.id) || e.id || '').split(':').pop() : '');
   const who = (m, e) => { const id = localId(m, e).replace(/[qa]$/, ''); return WHO[id] || { cloth: PLAIN[Math.floor(hash(e.x * 10, e.y * 10, 227) * PLAIN.length)].col }; };
   // the game's own kettle in Enoch's corner is ours to set out (with his stool, and his candle in its jar)
-  const isOurs = (m, e) => NAMES.includes(e.sprite) || (e.sprite === 'p9p_kettle' && localId(m, e) === 'kettle');
+  const isOurs = (m, e) => NAMES.includes(e.sprite) || (e.sprite === 'p9p_kettle' && localId(m, e) === 'kettle') || (e.sprite === 'p227_sacks' && /^sacks/.test(localId(m, e)));
   const things = (m) => m.entities.filter((e) => e && e.kind === 'deco' && isOurs(m, e) && !e.hidden && !e.dead);
   function frameOf(m, e, w) { return e.sprite === 'p227_basket' ? loose(e.x, e.y, 0.5) : w && w.barrow ? loose(e.x + 0.12, e.y - 0.2, 0.28) : frame(m, e.x, e.y); }
   function draw(M, m, e, o) {
-    const s = e.sprite, id = localId(m, e), w = s.startsWith('p227_laid') ? who(m, e) : null, F = frameOf(m, e, w);
+    const s = e.sprite, id = localId(m, e), w = s.startsWith('p227_laid') || s === 'p227_empty' ? who(m, e) : null, F = frameOf(m, e, w);
     const a0 = M.a.length;
-    if (w) laid(M, F, e, w, s === 'p227_laid_quiet', o && o.sh || 0, o && o.t || 0, o && o.part);
+    if (w) laid(M, F, e, w, s !== 'p227_laid', o && o.sh || 0, o && o.t || 0, o && o.part);
     // where no lamp hangs, stone and cloth are the palest things there are: a shelf can be made out at two paces, and no more
     if (w && w.lift) for (let k = a0; k < M.a.length; k += 12) for (let q = 6; q < 9; q++) M.a[k + q] = Math.min(1, M.a[k + q] * w.lift);
     if (w) return;
     if (s === 'p227_fleece') fleece(M, F, e, id || (e.x * 7 | 0) % 2 && 'x' || 'x'); else if (s === 'p227_peg') { pegOnly(M, F); chalk(M, F, id); }
-    else if (s === 'p227_brick') brick(M, F, id); else if (s === 'p227_hooks') hooks(M, F); else if (s === 'p227_reeds') reeds(M, F, e); else if (s === 'p227_staves') staves(M, F); else if (s === 'p9p_kettle') corner(M, F); else if (s === 'p227_basket') basket(M, F, e); else if (s === 'p227_lintel') lintel(M, F, e, id, m);
+    else if (s === 'p227_brick') brick(M, F, id); else if (s === 'p227_hooks') hooks(M, F); else if (s === 'p227_reeds') reeds(M, F, e); else if (s === 'p227_staves') staves(M, F); else if (s === 'p9p_kettle') corner(M, F); else if (s === 'p227_sacks') sacks(M, F, id === 'sacks_by'); else if (s === 'p227_basket') basket(M, F, e); else if (s === 'p227_lintel') lintel(M, F, e, id, m);
   }
   // ---------------------------------------------------------------- the places themselves, in our own pack only
   // A vault somebody built, and a drain somebody walks down: ceilings by the room, arches, ribs, the water, and what people
@@ -333,13 +338,13 @@ const PROPS227A = (() => {
   const ARCHED = {
     unbound: {
       stone: [0.43, 0.405, 0.355], pass: 1.08,
-      rooms: [[18, 1, 23, 5, 1.5], [34, 26, 39, 32, 1.5], [17, 34, 23, 39, 1.5], [1, 33, 7, 39, 1.42], [1, 17, 6, 22, 1.36], [18, 19, 23, 22, 1.3]],
-      arches: [[20, 5.4, 'x', 1], [20, 9.0, 'x', 1], [19, 15.6, 'x', 2], [19, 24.2, 'x', 2], [19, 28.0, 'x', 4], [19, 31.4, 'x', 2], [27.6, 22, 'y', 2], [32.9, 25, 'y', 2], [8, 14.0, 'x', 3], [13, 26.0, 'x', 2], [9, 30.0, 'x', 2]],
+      rooms: [[27, 13, 30, 15, 1.36], [3, 26, 6, 29, 1.36], [14, 2, 17, 4, 1.36], [18, 1, 23, 5, 1.5], [34, 26, 39, 32, 1.5], [17, 34, 23, 39, 1.5], [1, 33, 7, 39, 1.42], [1, 17, 6, 22, 1.36], [18, 19, 23, 22, 1.3]],
+      arches: [[28, 21.6, 'x', 1], [28, 16.4, 'x', 1], [10.6, 27, 'y', 1], [7, 27, 'y', 1], [15, 8.4, 'x', 1], [15, 4.8, 'x', 1], [20, 5.4, 'x', 1], [20, 9.0, 'x', 1], [19, 15.6, 'x', 2], [19, 24.2, 'x', 2], [19, 28.0, 'x', 4], [19, 31.4, 'x', 2], [27.6, 22, 'y', 2], [32.9, 25, 'y', 2], [8, 14.0, 'x', 3], [13, 26.0, 'x', 2], [9, 30.0, 'x', 2]],
     },
     drains: {
       stone: [0.36, 0.20, 0.15], brick: true, pass: 1.06,
       rooms: [[17, 1, 23, 5, 1.4], [17, 34, 23, 39, 1.4], [33, 25, 39, 32, 1.4], [1, 26, 6, 32, 1.36], [1, 9, 6, 14, 1.36], [11, 6, 14, 9, 1.22], [17, 20, 22, 22, 1.24]],
-      arches: [[19, 6.2, 'x', 1], [19, 12.9, 'x', 2], [19, 16.4, 'x', 2], [15.6, 8, 'y', 1], [8.4, 9, 'y', 2], [19, 23.4, 'x', 2], [19, 26.6, 'x', 2], [19, 30.0, 'x', 2], [28.5, 23, 'y', 2], [13, 23.0, 'x', 3], [8, 25.4, 'x', 3]],
+      arches: [[19, 6.2, 'x', 2], [19, 12.9, 'x', 2], [19, 16.4, 'x', 2], [15.6, 7, 'y', 2], [8.4, 9, 'y', 2], [19, 23.4, 'x', 2], [19, 26.6, 'x', 2], [19, 30.0, 'x', 2], [28.5, 23, 'y', 2], [13, 23.0, 'x', 3], [8, 25.4, 'x', 3]],
       water: [[[22.9, 3.2], [21.2, 3.4], [19.7, 4.4], [19.5, 6], [19.5, 9.2], [19.9, 11], [20, 19.2], [19.4, 20.6], [19.6, 22], [20, 24], [20, 38.95]], [[1.1, 13.0], [3.0, 12.4], [4.6, 10.9], [6.4, 10.5], [10.4, 9.7], [12.2, 8.5], [18.4, 8.5], [19.4, 9.4]], [[3.0, 31.9], [3.2, 30], [3.9, 28.3], [5.2, 27.2], [8.2, 26], [11.4, 24.2], [14.6, 22.6], [17.4, 21.3], [19.2, 20.9]], [[38.9, 30.6], [37.4, 30.2], [35.6, 28.4], [32.6, 26.4], [28.8, 23.6], [24.6, 22.5], [22.4, 21.45], [20.2, 21.2]]],
     },
   };
@@ -347,6 +352,7 @@ const PROPS227A = (() => {
   // the ceilings: each room its own height, before the map's mesh is made
   function heights(m) {
     const A = ARCHED[placeOf(m)]; if (!A || m._p227h || !m.setCeil) return; m._p227h = true;
+    for (const e of m.entities) if (e.sprite === 'p227_laid_quiet' && /^e[1-3]$/.test(localId(m, e))) e.sprite = 'p227_empty';
     m.setCeil(0, 0, m.w - 1, m.h - 1, A.pass); for (const [x0, y0, x1, y1, z] of A.rooms) m.setCeil(x0, y0, x1 - 1, y1 - 1, z);
   }
   // an arch between two points on the plan: springs at z0, crowns at z1; `half` its half-width; filled to `fill` over it (or a rib `d` deep)
@@ -400,17 +406,21 @@ const PROPS227A = (() => {
   }
   const stub = (M, F, a, b, k) => { ball(M, F, a, b, 0.006, 0.026 + 0.012 * hash(k, 1, 61), 0.026, 0.008, mul(C.tallow, 0.85), 7, 8); const h = 0.02 + 0.05 * hash(k, 2, 61); ball(M, F, a, b, h, 0.014, 0.014, h, C.tallow, 7, 7); rod(M, F, [a, b, h * 2], [a + 0.003, b, h * 2 + 0.018], 0.002, C.black, 1); };
   function sack(M, F, a, b, k, col) { ball(M, F, a, b, 0.15, 0.125, 0.105, 0.17, mul(col, 0.95), 1, 14, { lump: k }); ball(M, F, a + 0.02, b, 0.33, 0.04, 0.035, 0.055, mul(col, 0.85), 1, 8, { lump: k + 1 }); }
+  function sacks(M, F, by) {   // Enoch's wool: stacked in front of the peg, or set down beside it
+    const L = by ? [[-0.16, 0.15, 0], [0.13, 0.14, 0], [0.0, 0.36, 0], [0.34, 0.30, 0]] : [[-0.26, 0.15, 0], [0.0, 0.16, 0], [0.26, 0.15, 0], [-0.13, 0.15, 0.30], [0.14, 0.14, 0.30], [0.01, 0.14, 0.60]];
+    L.forEach(([a, b, z], i) => { const c = mul(C.wool, 0.84 + 0.05 * (i % 4)); ball(M, F, a, b, z + 0.16, 0.145, 0.12, 0.18, c, 1, 14, { lump: 9 + i }); ball(M, F, a + 0.02, b, z + 0.33, 0.035, 0.03, 0.045, mul(c, 0.8), 1, 8, { lump: 20 + i }); });
+  }
   function spade(M, F, a, b, lean, k) { rod(M, F, [a, b, 0.12], [a + lean, 0.03, 0.80], 0.012, C.oak, 0); rod(M, F, [a + lean - 0.045, 0.03, 0.80], [a + lean + 0.045, 0.03, 0.80], 0.011, C.oak, 0); box(M, F, a - 0.05, a + 0.05, b - 0.008, b + 0.008, 0, 0.19, mul(C.iron, 1.5), 6); }
   function posy(M, F, a, b, z, k) { for (let i = 0; i < 7; i++) { const g = (hash(i, k, 71) - 0.5) * 0.9, l = 0.07 + 0.04 * hash(i, k, 72), e = [a + Math.cos(g) * l, b + Math.sin(g) * l, z + 0.012 + 0.01 * i / 7]; rod(M, F, [a - 0.03, b, z + 0.006], e, 0.0028, mul(C.withy, 0.8), 1); ball(M, F, e[0], e[1], e[2], 0.012, 0.012, 0.014, mix([0.5, 0.42, 0.3], [0.42, 0.24, 0.3], hash(i, k, 73)), 1, 5); } }
   const WAYS_IN = [   // the drag-marks: who was carried where, from the stair
-    [[20.5, 19.4], [20.5, 9], [20.5, 3.0]], [[19.4, 19.2], [19.4, 14], [18.4, 9.4], [14, 11], [11.4, 12.6]], [[21, 21.4], [26, 22.6], [29.2, 24.4], [33.4, 25.8], [37.6, 29.2]], [[19.8, 22], [19.8, 34], [19.4, 35.8]], [[18.4, 21.6], [16, 23.6], [11.6, 28.6], [7.6, 33], [2.6, 34.4]], [[11.6, 12.8], [7.6, 15.3], [6.4, 16.4], [5.2, 17.3], [2.2, 20.0]]];
+    [[20.5, 19.4], [20.5, 9], [20.5, 3.0]], [[19.4, 19.2], [19.4, 14], [18.4, 9.4], [14, 11], [11.4, 12.6]], [[21, 21.4], [26, 22.6], [29.2, 24.4], [33.4, 25.8], [37.6, 29.2]], [[19.8, 22], [19.8, 34], [19.4, 35.8]], [[18.4, 21.6], [16, 23.6], [11.6, 28.6], [7.6, 33], [2.6, 34.4]], [[28.5, 22.6], [28.5, 15.0]], [[11.6, 27.5], [5.2, 27.5]], [[11.6, 12.8], [7.6, 15.3], [6.4, 16.4], [5.2, 17.3], [2.2, 20.0]]];
   function places(M, m, part) {
     const at = placeOf(m), A = ARCHED[at]; if (!A) return;
     if (!A.ways) A.ways = (A.water || []).map(way);
     if (part === 0) { structure(M, m, A); return; }
     const W = (x, y) => frame(m, x, y);
     if (at === 'unbound') {
-      WAYS_IN.forEach((p, k) => { const w = way(p), last = k === 5, n = last ? 1 : 2; for (let g = 0; g < n; g++) { const off = (g - (n - 1) / 2) * 0.13 + (hash(k, g, 81) - 0.5) * 0.05, h = last ? 0.055 : 0.012 + 0.012 * hash(k, g, 82); for (let d = 0, i = 0; d < w.len; i++, d += 0.16) if (hash(i, k * 7 + g, 83) > (last ? 0.10 : 0.16)) { const o = off + 0.045 * Math.sin(d * 1.7 + k + g); strip(M, w, d, d + 0.17, o - h, o + h, 0.005 + g * 0.0007, mul((g + k) % 2 ? [0.31, 0.29, 0.25] : [0.245, 0.23, 0.20], 0.92 + 0.16 * hash(i, g, 84)), 1); } } });
+      WAYS_IN.forEach((p, k) => { const w = way(p), last = k === 7, n = last ? 1 : 2; for (let g = 0; g < n; g++) { const off = (g - (n - 1) / 2) * 0.13 + (hash(k, g, 81) - 0.5) * 0.05, h = last ? 0.055 : 0.012 + 0.012 * hash(k, g, 82); for (let d = 0, i = 0; d < w.len; i++, d += 0.16) if (hash(i, k * 7 + g, 83) > (last ? 0.10 : 0.16)) { const o = off + 0.045 * Math.sin(d * 1.7 + k + g); strip(M, w, d, d + 0.17, o - h, o + h, 0.005 + g * 0.0007, mul((g + k) % 2 ? [0.31, 0.29, 0.25] : [0.245, 0.23, 0.20], 0.92 + 0.16 * hash(i, g, 84)), 1); } } });
       let F = loose(20.4, 18.45, 0); for (let i = 0; i < 11; i++) { const t = 0.3 + i * 0.235; stub(M, F, Math.cos(t) * (0.24 + 0.05 * hash(i, 3, 62)), 0.1 + Math.sin(t) * 0.26, i); }   // as far as this lamp, eleven times
       F = W(18.3, 20.9); spade(M, F, 0.05, 0.11, -0.12, 1); F = W(19.4, 21.8); sack(M, F, 0, 0.14, 3, C.sack); sack(M, F, 0.25, 0.13, 5, mul(C.sack, 0.9));
       for (const [x, y, k] of [[21.6, 1.7, 1], [11.6, 12.0, 2], [38.0, 30.5, 3], [29.6, 25.0, 4], [19.4, 37.3, 5], [22.6, 28.9, 6], [2.1, 19.4, 7], [21.5, 14.0, 8]]) { const Q = loose(x, y, k); for (let i = 0; i < 1 + k % 3; i++) stub(M, Q, i * 0.07, (i % 2) * 0.05, k * 5 + i); }
@@ -435,7 +445,7 @@ const PROPS227A = (() => {
       // where somebody was found out: what they had put in front of the hooks, thrown over
       F = loose(37.5, 26.3, 0.6); box(M, F, -0.3, 0.3, -0.02, 0.02, 0, 0.42, C.oak, 0); for (const [a, z] of [[-0.25, 0.05], [0.25, 0.05], [-0.25, 0.37], [0.25, 0.37]]) rod(M, F, [a, 0.02, z], [a, 0.34, z - 0.02], 0.014, C.oakDark, 0); for (let i = 0; i < 8; i++) { const g = hash(i, 1, 91) * 6.28, a = (hash(i, 2, 91) - 0.5) * 1.1, b = -0.2 - hash(i, 3, 91) * 0.45; ball(M, F, a, b, 0.012, 0.03 + 0.02 * hash(i, 4, 91), 0.022, 0.018, mul(C.crock, 0.8 + 0.4 * hash(i, 5, 91)), 6, 5); }
       // wool-sacks, where he fetched the wool from; and the pegs beside hers, with nothing on them
-      F = W(1.4, 12.6); sack(M, F, 0, 0.15, 9, C.wool); sack(M, F, -0.27, 0.14, 11, mul(C.wool, 0.9)); for (const y of [10.4, 12.3]) pegOnly(M, W(1.3, y));
+      for (const y of [10.4, 12.3]) pegOnly(M, W(1.3, y));
     }
   }
 
@@ -487,7 +497,7 @@ const PROPS227A = (() => {
   const L = (x, a, b, c, d, col, w, k) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.strokeStyle = css(col, k); x.lineWidth = w; x.stroke(); };
   function speckle(x, w, h, s) { const d = x.getImageData(0, 0, w, h), p = d.data; for (let i = 0; i < p.length; i += 4) if (p[i + 3] > 40) { const k = 0.86 + 0.26 * hash(i, s, 9); p[i] *= k; p[i + 1] *= k; p[i + 2] *= k; p[i + 3] = 255; } else p[i + 3] = 0; x.putImageData(d, 0, 0); }
   const PICS = {
-    p227_laid: [160, 66, 0.62, (x) => laidPic(x, false)], p227_laid_quiet: [160, 66, 0.62, (x) => laidPic(x, true)],
+    p227_laid: [160, 66, 0.62, (x) => laidPic(x, false)], p227_laid_quiet: [160, 66, 0.62, (x) => laidPic(x, true)], p227_empty: [160, 66, 0.62, (x) => laidPic(x, true, true)],
     p227_fleece: [72, 44, 0.34, (x) => { E(x, 36, 41, 34, 3, [0.1, 0.1, 0.1]); for (const [a, b, r, q] of [[24, 28, 18, 13], [46, 27, 19, 14], [35, 20, 20, 15]]) { E(x, a, b, r, q, C.woolWet, 0.95); E(x, a - 4, b - 4, r * 0.6, q * 0.5, C.woolWet, 1.3); } E(x, 30, 31, 6, 4, C.river); E(x, 50, 34, 5, 3.4, C.river); speckle(x, 72, 44, 1); }],
     p227_peg: [40, 100, 0.92, (x) => { R(x, 15, 10, 10, 16, C.oak); R(x, 18, 16, 5, 9, C.oakDark); for (let i = 0; i < 8; i++) L(x, 4 + i * 4, 62 + (i % 3), 6 + i * 4, 68, C.chalk, 1); }],
     p227_brick: [48, 100, 0.62, (x) => { R(x, 8, 12, 32, 12, [0.03, 0.03, 0.03]); R(x, 9, 13, 30, 10, C.brick, 1.2); R(x, 9, 13, 30, 2, C.brick, 1.5); speckle(x, 48, 100, 2); }],
@@ -497,8 +507,9 @@ const PROPS227A = (() => {
     p227_basket: [48, 48, 0.36, (x) => { x.beginPath(); x.arc(24, 24, 17, Math.PI, 0); x.strokeStyle = css(C.withy, 0.8); x.lineWidth = 2.6; x.stroke(); E(x, 16, 23, 6, 4, C.river); E(x, 26, 22, 6, 4, C.river, 1.1); R(x, 28, 17, 11, 8, C.linen); for (let r = 0; r < 6; r++) for (let c = 0; c < 10; c++) R(x, 5 + r * 0.7 + c * (3.8 - r * 0.14), 25 + r * 3.6, 3.6, 3.5, C.withy, (r + c) % 2 ? 1.1 : 0.7); }],
     p227_lintel: [128, 110, 0.96, (x) => { R(x, 4, 3, 120, 14, C.stone, 1.1); R(x, 4, 3, 120, 3, C.stone, 1.35); R(x, 8, 17, 14, 9, C.stoneDark); R(x, 106, 17, 14, 9, C.stoneDark); E(x, 64, 10, 4, 4, C.stone, 1.4); E(x, 64, 10, 2.6, 2.6, [0.05, 0.05, 0.05]); speckle(x, 128, 110, 6); }],
   };
-  function laidPic(x, quiet) {
+  function laidPic(x, quiet, empty) {
     R(x, 3, 32, 154, 9, C.stone); R(x, 3, 32, 154, 2, C.stone, 1.3); R(x, 20, 41, 20, 9, C.stoneDark); R(x, 120, 41, 20, 9, C.stoneDark); R(x, 23, 50, 14, 16, C.stoneDark, 0.85); R(x, 123, 50, 14, 16, C.stoneDark, 0.85);
+    if (empty) { for (let i = 0; i < 4; i++) R(x, 56 + i, 27 - i * 3, 46 - i * 2, 3, C.household, 0.85 + i * 0.07); speckle(x, 160, 66, 4); return; }
     x.beginPath(); x.moveTo(10, 46); for (let i = 0; i <= 140; i++) x.lineTo(10 + i, 33 - rise((i / 140 - 0.5) * 0.92, 0.76) * 125 + Math.sin(i / 5) * 0.6); x.lineTo(150, 45); x.lineTo(118, 47); x.lineTo(80, 44); x.lineTo(44, 47); x.closePath(); x.fillStyle = css(C.household); x.fill();
     for (let i = 0; i < 9; i++) L(x, 22 + i * 15, 22 + (i % 3) * 3, 18 + i * 15.5, 43, C.household, 1, 0.76); R(x, 10, 33, 140, 1.4, C.household, 0.82);
     if (quiet) { E(x, 16, 29, 9, 3.4, C.river, 1.1); E(x, 15, 28, 6, 1.6, C.river, 1.4); }

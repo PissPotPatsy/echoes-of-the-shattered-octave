@@ -50,7 +50,7 @@ const Q = NINE.map((_, i) => `q${i + 1}`), EIGHT = Q.slice(0, 8);
 const shelves = [], shelfRules = [];
 NINE.forEach((d, i) => {
   const n = i + 1, id = `d${n}`, q = `q${n}`, seen = `see${n}`, last = n === 9, spot = { kind: 'prop', x: d.x, y: d.y };
-  const voice = { kind: 'hum', hz: d.hz, level: last ? 0.5 : 0.55, reach: last ? 16 : 9 };
+  const voice = { kind: 'hum', hz: d.hz, level: last ? 0.5 : n === 8 ? 0.9 : 0.55, reach: last || n === 8 ? 16 : 9 };   // (Kezia Lovage is heard from the fork above her)
   // Kit Tibbet is not heard until the grey things are off him; the ninth is masked until the eight are quiet.
   if (n === 7) voice.if = on('q7heard');
   if (last) shelves.push({ ...spot, sprite: 'p227_laid', id: 'd9a', label: d.label, look: MASKED, voice: { ...voice, level: 0.1 }, if: off('u_eight') });
@@ -81,33 +81,33 @@ export default {
   rows: `
 ########################################
 ##################.....#################
-##################.....#################
-##################.....#################
-##################.....#################
-####################.###################
-####################.###################
-####################.###################
-##################...###################
-#################..#.###################
+##############...#.....#################
+##############...#.....#################
+###############.##.....#################
+###############.####.###################
+###############.####.###################
+###############.####.###################
+###############.##...###################
+###############.#..#.###################
 ###############...##.###################
 ##########..#...####.###################
 ##########....######.###################
-##########...#######...#################
-########...########....#################
-#######..##########..###################
-=====...###########..###################
-=.....=############..###################
-=.....=##########==..===################
-=.....=##########=.....==###############
-=.....=##########=..S..X=###############
-=.....=#########==.......###############
-=======#########=......=....############
+##########...#######...####...##########
+########...########....####...##########
+#######..##########..#######.###########
+=====...###########..#######.###########
+=.....=############..#######.###########
+=.....=##########==..===####.###########
+=.....=##########=.....==###.###########
+=.....=##########=..S..X=###.###########
+=.....=#########==.......###.###########
+=======#########=......=.....###########
 ################..=..===##....##########
 ###############..##..#######....########
 ##############..###..#######..#....#####
-#############..####..############......#
-############..#####..#############.....#
-###########..######....###########.....#
+###...#######..####..############......#
+###...........#####..#############.....#
+###...#####..######....###########.....#
 ##########..#######....###########.....#
 #########..########..#############.....#
 ########..#########..#############.....#
@@ -139,8 +139,13 @@ export default {
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 17.5, y: 34.5 },
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 22.5, y: 38.4 },
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', solid: false, x: 14.3, y: 25.3 },
-      { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 3.6, y: 33.3 },
+      { kind: 'prop', sprite: 'lamp', label: 'A lamp', solid: false, x: 3.6, y: 33.3 },
       ...shelves,
+      // ---- three ways that end at a shelf with nobody on it. Nothing hums in them: whoever goes by ear walks past
+      ...[[28.5, 13.28, 'A shelf, swept, and a blanket folded on it. A scrap of paper under a stone: I could not leave him with strangers. He is back in the churchyard, and I have told nobody.'],
+        [3.28, 27.5, 'The cloth is folded in four, the way you fold it for the next wash. Somebody carried her down, and stood here, and carried her up again.'],
+        [15.5, 2.28, 'A shelf cut out of the wall and never used. Two candle-ends. Whoever cut it sat here a night, and went home.'],
+      ].map(([x, y, look], i) => ({ kind: 'prop', sprite: 'p227_laid_quiet', id: `e${i + 1}`, label: 'An empty shelf', look, x, y })),
       // ---- what they left behind them
       { kind: 'item', item: 'tonic', x: 19.2, y: 3.5 },
       { kind: 'item', item: 'honey', x: 2.5, y: 35.5 },
@@ -166,7 +171,9 @@ export default {
           'Martha Cobbold. Lydia Harbottle. Will Mabbot. Isaac Fairlamb. Ned Garth. Phoebe Ormerod. Kit Tibbet. Kezia Lovage.',
           'He stops there, and folds the paper. Then he says it without the paper. Averil Pale.'] },
         log('The nine under the churchyard are quiet. The last was the sexton\'s mother. He has something more to ask me.'), set('u_roll')]),
-      rule('o_many', talk, all(on('u_met'), on('u_five'), off('u_nine')), [say('Something has come in at the west end, where there are no lamps. It is not one of mine. It has a burying to sing and nobody to sing it over. If it starts on you, sing across it.')], false),
+      rule('o_one', talk, all(on('u_met'), on('u_eight'), off('u_nine')), [say('There is one left. I can feel it in my boots. It is by the far wall, at the west end, and it is the lowest of them. I would sooner you went than I.')], false),
+      rule('o_sung', talk, all(on('u_met'), on('u_five'), on('u_dirge'), off('u_eight')), [say('It has stopped, whatever it was. I heard it stop. There are more of mine than that. Go on by ear.')], false),
+      rule('o_many', talk, all(on('u_met'), on('u_five'), off('u_dirge'), off('u_nine')), [say('Something has come in at the west end, where there are no lamps. It is not one of mine. It has a burying to sing and nobody to sing it over. If it starts on you, sing across it.')], false),
       rule('o_few', talk, all(on('u_met'), on('u_one'), off('u_five')), [{ do: 'ask', text: 'That is fewer. I can hear the difference. I did not think I should be able to.', options: ASKS }], false),
       rule('o_wait', talk, all(on('u_met'), off('u_one')), [{ do: 'ask', text: GREET, options: ASKS }], false),
       rule('o_meet', talk, off('u_met'), [say(GREET),
@@ -179,6 +186,7 @@ export default {
       rule('eight', state, many(8, EIGHT), [say('Eight are quiet, and there is still a note. It is so low that it has been under all the others since you came down the stair. It comes from the west.'), set('u_eight')]),
       rule('nine', state, many(9, Q), [set('u_nine'), { do: 'card', title: 'The vault', after: 2, lines: ['You stand and wait for it to start again.', 'Water, a long way off. Your own breath. The lamp.', 'That is all. That is what it ought to sound like down here.'] }]),
       rule('heard', { type: 'slain', foe: 'swarm' }, null, [set('q7heard'), say('And then, close by, you hear a man humming. He has been humming the whole time.')]),
+      rule('sung', { type: 'slain', foe: 'dirge' }, null, [set('u_dirge')]),
       rule('scrape', { type: 'enter', map: 'unbound', x: 4.5, y: 17.5, r: 1.2 }, null, [say('There is one drag-mark in the dust, two years old. It goes in. Nobody has been this way since.')]),
       // the last stone
       rule('lintel', use('lintel'), on('u_paid'), [{ do: 'act', seconds: 2, lines: [], flag: 'u_done', broken: 'You step down. The place over the stair is still empty.' }], false),

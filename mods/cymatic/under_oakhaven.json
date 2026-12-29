@@ -24,33 +24,33 @@
       "rows": [
         "2222222222222222222222222222222222222222",
         "222222222222222222.....22222222222222222",
-        "222222222222222222.....22222222222222222",
-        "222222222222222222.....22222222222222222",
-        "222222222222222222.....22222222222222222",
-        "22222222222222222222.2222222222222222222",
-        "22222222222222222222.2222222222222222222",
-        "22222222222222222222.2222222222222222222",
-        "222222222222222222...2222222222222222222",
-        "22222222222222222..2.2222222222222222222",
+        "22222222222222...2.....22222222222222222",
+        "22222222222222...2.....22222222222222222",
+        "222222222222222.22.....22222222222222222",
+        "222222222222222.2222.2222222222222222222",
+        "222222222222222.2222.2222222222222222222",
+        "222222222222222.2222.2222222222222222222",
+        "222222222222222.22...2222222222222222222",
+        "222222222222222.2..2.2222222222222222222",
         "222222222222222...22.2222222222222222222",
         "2222222222..2...2222.2222222222222222222",
         "2222222222....222222.2222222222222222222",
-        "2222222222...2222222...22222222222222222",
-        "22222222...22222222....22222222222222222",
-        "2222222..2222222222..2222222222222222222",
-        "11111...22222222222..2222222222222222222",
-        "1.....1222222222222..2222222222222222222",
-        "1.....1222222222211..1112222222222222222",
-        "1.....122222222221.....11222222222222222",
-        "1.....122222222221..S..X1222222222222222",
-        "1.....122222222211.......222222222222222",
-        "11111112222222221......1....222222222222",
+        "2222222222...2222222...2222...2222222222",
+        "22222222...22222222....2222...2222222222",
+        "2222222..2222222222..2222222.22222222222",
+        "11111...22222222222..2222222.22222222222",
+        "1.....1222222222222..2222222.22222222222",
+        "1.....1222222222211..1112222.22222222222",
+        "1.....122222222221.....11222.22222222222",
+        "1.....122222222221..S..X1222.22222222222",
+        "1.....122222222211.......222.22222222222",
+        "11111112222222221......1.....22222222222",
         "2222222222222222..1..11122....2222222222",
         "222222222222222..22..2222222....22222222",
         "22222222222222..222..2222222..2....22222",
-        "2222222222222..2222..222222222222......2",
-        "222222222222..22222..2222222222222.....2",
-        "22222222222..222222....22222222222.....2",
+        "222...2222222..2222..222222222222......2",
+        "222...........22222..2222222222222.....2",
+        "222...22222..222222....22222222222.....2",
         "2222222222..2222222....22222222222.....2",
         "222222222..22222222..2222222222222.....2",
         "22222222..222222222..2222222222222.....2",
@@ -104,6 +104,15 @@
           "x": 18.4,
           "y": 1.5,
           "label": "A lamp"
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid_quiet",
+          "x": 15.5,
+          "y": 2.28,
+          "id": "e3",
+          "label": "An empty shelf",
+          "look": "A shelf cut out of the wall and never used. Two candle-ends. Whoever cut it sat here a night, and went home."
         },
         {
           "kind": "item",
@@ -184,6 +193,15 @@
             "flag": "q1",
             "is": true
           }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_laid_quiet",
+          "x": 28.5,
+          "y": 13.28,
+          "id": "e1",
+          "label": "An empty shelf",
+          "look": "A shelf, swept, and a blanket folded on it. A scrap of paper under a stone: I could not leave him with strangers. He is back in the churchyard, and I have told nobody."
         },
         {
           "kind": "enemy",
@@ -401,6 +419,15 @@
           "label": "A lamp"
         },
         {
+          "kind": "prop",
+          "sprite": "p227_laid_quiet",
+          "x": 3.28,
+          "y": 27.5,
+          "id": "e2",
+          "label": "An empty shelf",
+          "look": "The cloth is folded in four, the way you fold it for the next wash. Somebody carried her down, and stood here, and carried her up again."
+        },
+        {
           "kind": "enemy",
           "type": "mites",
           "x": 20.5,
@@ -520,7 +547,8 @@
           "sprite": "lamp",
           "x": 3.6,
           "y": 33.3,
-          "label": "A lamp"
+          "label": "A lamp",
+          "solid": false
         },
         {
           "kind": "prop",
@@ -542,8 +570,8 @@
             "hz": [
               165
             ],
-            "level": 0.55,
-            "reach": 9
+            "level": 0.9,
+            "reach": 16
           },
           "if": {
             "flag": "q8",
@@ -647,12 +675,12 @@
         "11111111111111113......31111111111111111",
         "11111111111111113......31111111111111111",
         "11111111111111113......31111111111111111",
-        "1111111111333331333.33331111111111111111",
-        "11111111113...31111.11111111111111111111",
-        "11111111113...3111..11111111111111111111",
-        "33333331113.........11111111111111111111",
-        "3.....31........111.11111111111111111111",
-        "3..........11111113.33331111111111111111",
+        "1111111111333331333..3331111111111111111",
+        "11111111113...31111..1111111111111111111",
+        "11111111113..........1111111111111111111",
+        "33333331113..........1111111111111111111",
+        "3.....31........111..1111111111111111111",
+        "3..........11111113..3331111111111111111",
         "3.....3111111111113....31111111111111111",
         "3.....3111111111113....31111111111111111",
         "3.....3111111111113..3331111111111111111",
@@ -720,6 +748,12 @@
           "label": "A lamp"
         },
         {
+          "kind": "enemy",
+          "type": "mites",
+          "x": 21.5,
+          "y": 3.4
+        },
+        {
           "kind": "prop",
           "sprite": "p_barrel",
           "x": 17.5,
@@ -733,12 +767,6 @@
             "reach": 7,
             "every": 5
           }
-        },
-        {
-          "kind": "enemy",
-          "type": "mites",
-          "x": 19.5,
-          "y": 5.6
         },
         {
           "kind": "prop",
@@ -760,7 +788,7 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 14.4,
-          "y": 8.75,
+          "y": 7.2,
           "label": "A lamp",
           "solid": false
         },
@@ -772,12 +800,6 @@
           "label": "A lamp"
         },
         {
-          "kind": "enemy",
-          "type": "mites",
-          "x": 9.5,
-          "y": 9.5
-        },
-        {
           "kind": "prop",
           "sprite": "p227_fleece",
           "x": 1.3,
@@ -787,8 +809,16 @@
           "look": "The wool here is dry. He has hung it on a cooper's peg, out of the wet, and wrapped it the way you would wrap a child. Chalk, small: THERE SHE IS. It would lift down.",
           "solid": false,
           "if": {
-            "flag": "d_bell",
-            "is": false
+            "all": [
+              {
+                "flag": "d_found",
+                "is": true
+              },
+              {
+                "flag": "d_bell",
+                "is": false
+              }
+            ]
           }
         },
         {
@@ -829,6 +859,40 @@
         },
         {
           "kind": "prop",
+          "sprite": "p227_sacks",
+          "x": 1.45,
+          "y": 11.4,
+          "id": "sacks",
+          "label": "Wool-sacks",
+          "look": "Wool-sacks, stacked to your chin, and every one of them dry. If you did not know what you were looking for you could be a day at it.",
+          "scale": 0.7,
+          "if": {
+            "flag": "d_found",
+            "is": false
+          }
+        },
+        {
+          "kind": "enemy",
+          "type": "mites",
+          "x": 3.4,
+          "y": 12.6
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_sacks",
+          "x": 1.5,
+          "y": 12.7,
+          "id": "sacks_by",
+          "label": "Wool-sacks",
+          "look": "His wool. You have not put it back.",
+          "scale": 0.7,
+          "if": {
+            "flag": "d_found",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
           "sprite": "p_barrel",
           "x": 5.4,
           "y": 13.4,
@@ -840,6 +904,59 @@
             "level": 0.45,
             "reach": 8,
             "every": 6
+          }
+        },
+        {
+          "kind": "enemy",
+          "type": "proctor",
+          "x": 19.4,
+          "y": 14.4,
+          "id": "proctor",
+          "round": [
+            [
+              19.4,
+              2.6,
+              0
+            ],
+            [
+              19.4,
+              8.6,
+              0
+            ],
+            [
+              9,
+              9.6,
+              0
+            ],
+            [
+              19.4,
+              8.6,
+              0
+            ],
+            [
+              19.4,
+              14.4,
+              0
+            ]
+          ],
+          "listens": true,
+          "voice": {
+            "kind": "knock",
+            "level": 0.5,
+            "reach": 14,
+            "every": 8
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "d_bell",
+                "is": true
+              },
+              {
+                "flag": "d_done",
+                "is": false
+              }
+            ]
           }
         },
         {
@@ -910,7 +1027,7 @@
           "y": 29.4,
           "id": "f2",
           "label": "A wet fleece",
-          "look": "Fleece and stones. Chalk: NOR THIS. MIND YOUR KNEES.",
+          "look": "Fleece and stones. Chalk: NOR THIS. MIND YOUR KNEES. Under it he has drawn a peg.",
           "solid": false
         },
         {
@@ -920,7 +1037,7 @@
           "y": 30.4,
           "id": "f3",
           "label": "A wet fleece",
-          "look": "Fleece and stones. Chalk: YOU NEVER COULD WAIT.",
+          "look": "Fleece and stones. Chalk: YOU NEVER COULD WAIT. Under it he has drawn a peg, and a sack in front of it.",
           "solid": false
         },
         {
@@ -952,41 +1069,6 @@
           "label": "A lamp"
         },
         {
-          "kind": "enemy",
-          "type": "proctor",
-          "x": 19.5,
-          "y": 36.5,
-          "id": "proctor",
-          "round": [
-            [
-              19.5,
-              24.5,
-              0
-            ],
-            [
-              19.5,
-              9,
-              0
-            ],
-            [
-              19.5,
-              24.5,
-              0
-            ],
-            [
-              19.5,
-              36.5,
-              0
-            ]
-          ],
-          "voice": {
-            "kind": "knock",
-            "level": 0.5,
-            "reach": 14,
-            "every": 8
-          }
-        },
-        {
           "kind": "prop",
           "sprite": "p227_staves",
           "x": 17.5,
@@ -1002,11 +1084,26 @@
           "y": 38.6,
           "id": "f1",
           "label": "A wet fleece",
-          "look": "Fleece, soaked, with stones in it. Chalk on the brick above: NOT THIS ONE, DINAH.",
+          "look": "Fleece, soaked, with stones in it. Chalk on the brick above: NOT THIS ONE, DINAH. Under it he has drawn a sack.",
           "solid": false
         }
       ],
-      "open": "reach"
+      "danger": 0.6,
+      "open": "reach",
+      "voices": [
+        {
+          "kind": "knock",
+          "level": 0.9,
+          "reach": 16,
+          "every": 12,
+          "if": {
+            "flag": "d_bell",
+            "is": false
+          },
+          "x": 12.5,
+          "y": 16.5
+        }
+      ]
     }
   ],
   "items": [
@@ -1019,6 +1116,7 @@
       "burden": {
         "run": true,
         "struck": true,
+        "blow": true,
         "knock": 6,
         "noise": 4,
         "says": "It speaks. One small bright note, out of the wool, all the way down the drain and back.",
@@ -1185,6 +1283,70 @@
           ]
         },
         {
+          "id": "o_one",
+          "when": {
+            "type": "talk",
+            "npc": "orrin"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "u_met",
+                "is": true
+              },
+              {
+                "flag": "u_eight",
+                "is": true
+              },
+              {
+                "flag": "u_nine",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "There is one left. I can feel it in my boots. It is by the far wall, at the west end, and it is the lowest of them. I would sooner you went than I."
+            }
+          ]
+        },
+        {
+          "id": "o_sung",
+          "when": {
+            "type": "talk",
+            "npc": "orrin"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "u_met",
+                "is": true
+              },
+              {
+                "flag": "u_five",
+                "is": true
+              },
+              {
+                "flag": "u_dirge",
+                "is": true
+              },
+              {
+                "flag": "u_eight",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "It has stopped, whatever it was. I heard it stop. There are more of mine than that. Go on by ear."
+            }
+          ]
+        },
+        {
           "id": "o_many",
           "when": {
             "type": "talk",
@@ -1199,6 +1361,10 @@
               {
                 "flag": "u_five",
                 "is": true
+              },
+              {
+                "flag": "u_dirge",
+                "is": false
               },
               {
                 "flag": "u_nine",
@@ -1516,6 +1682,20 @@
             {
               "do": "say",
               "text": "And then, close by, you hear a man humming. He has been humming the whole time."
+            }
+          ]
+        },
+        {
+          "id": "sung",
+          "when": {
+            "type": "slain",
+            "foe": "dirge"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "setFlag",
+              "flag": "u_dirge"
             }
           ]
         },
@@ -2744,42 +2924,6 @@
           ]
         },
         {
-          "id": "w_wait_q",
-          "when": {
-            "type": "talk",
-            "npc": "dinah"
-          },
-          "if": {
-            "all": [
-              {
-                "flag": "d_met",
-                "is": true
-              },
-              {
-                "flag": "d_dead",
-                "is": true
-              },
-              {
-                "flag": "d_bell",
-                "is": false
-              }
-            ]
-          },
-          "once": false,
-          "then": [
-            {
-              "do": "ask",
-              "text": "Is it quiet down there now? Then look for it. Four bundles, and only one of them dry.",
-              "options": [
-                {
-                  "text": "Where is it?",
-                  "say": "He made four bundles. He said they would find one and stop looking, and if they found two they would be sure. He chalked them for me. He always talked to me in chalk. The house had to be so quiet."
-                }
-              ]
-            }
-          ]
-        },
-        {
           "id": "w_wait",
           "when": {
             "type": "talk",
@@ -2790,10 +2934,6 @@
               {
                 "flag": "d_met",
                 "is": true
-              },
-              {
-                "flag": "d_dead",
-                "is": false
               },
               {
                 "flag": "d_bell",
@@ -2840,6 +2980,10 @@
               "text": "Softly. He is down there."
             },
             {
+              "do": "say",
+              "text": "Hear him? Three. And then he listens."
+            },
+            {
               "do": "ask",
               "text": "You have sound knees. Good. My Enoch hung the little bells in the reed-rows, for the Cantors. When the Synod's men came for every bell in the Reach he gave them all but one, and he put the one down here, in wool. He died in the spring. I cannot do the drains, and I cannot leave it.",
               "options": [
@@ -2874,6 +3018,112 @@
       "title": "The reed-bell",
       "rules": [
         {
+          "id": "f1_see",
+          "when": {
+            "type": "use",
+            "thing": "f1"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Fleece, soaked, with stones in it. Chalk on the brick above: NOT THIS ONE, DINAH. Under it he has drawn a sack."
+            },
+            {
+              "do": "setFlag",
+              "flag": "d_f1"
+            }
+          ]
+        },
+        {
+          "id": "f2_see",
+          "when": {
+            "type": "use",
+            "thing": "f2"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Fleece and stones. Chalk: NOR THIS. MIND YOUR KNEES. Under it he has drawn a peg."
+            },
+            {
+              "do": "setFlag",
+              "flag": "d_f2"
+            }
+          ]
+        },
+        {
+          "id": "f3_see",
+          "when": {
+            "type": "use",
+            "thing": "f3"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Fleece and stones. Chalk: YOU NEVER COULD WAIT. Under it he has drawn a peg, and a sack in front of it."
+            },
+            {
+              "do": "setFlag",
+              "flag": "d_f3"
+            }
+          ]
+        },
+        {
+          "id": "sacks",
+          "when": {
+            "type": "use",
+            "thing": "sacks"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "d_f1",
+                "is": true
+              },
+              {
+                "flag": "d_f2",
+                "is": true
+              },
+              {
+                "flag": "d_f3",
+                "is": true
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "act",
+              "seconds": 4,
+              "lines": [
+                "You lift the sacks down, one after another, and set them by. There is a peg behind them."
+              ],
+              "flag": "d_found",
+              "broken": "You let the sack back down."
+            }
+          ]
+        },
+        {
+          "id": "peg_seen",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "flag": "d_found",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "The wool here is dry. He has hung it on a cooper's peg, out of the wet, and wrapped it the way you would wrap a child. Chalk, small: THERE SHE IS. It would lift down."
+            }
+          ]
+        },
+        {
           "id": "f4_act",
           "when": {
             "type": "use",
@@ -2897,24 +3147,6 @@
           ]
         },
         {
-          "id": "f4_see",
-          "when": {
-            "type": "use",
-            "thing": "f4"
-          },
-          "once": true,
-          "then": [
-            {
-              "do": "say",
-              "text": "The wool here is dry. He has hung it on a cooper's peg, out of the wet, and wrapped it the way you would wrap a child. Chalk, small: THERE SHE IS. It would lift down."
-            },
-            {
-              "do": "setFlag",
-              "flag": "d_found"
-            }
-          ]
-        },
-        {
           "id": "lifted",
           "when": {
             "type": "state"
@@ -2929,6 +3161,10 @@
               "do": "give",
               "modItem": "bell",
               "n": 1
+            },
+            {
+              "do": "say",
+              "text": "Three knocks, and this time nothing between you and them but the drain. He has come round. Keep to the wall and stand quite still, and he will go by you."
             }
           ]
         },
@@ -3087,6 +3323,17 @@
             {
               "do": "setFlag",
               "flag": "d_dead"
+            },
+            {
+              "do": "say",
+              "text": "He goes down with his hammer ringing on the stones, and the bell says it after him. You can hear claws."
+            },
+            {
+              "do": "spawn",
+              "map": "drains",
+              "type": "hound",
+              "x": 19.5,
+              "y": 3.4
             }
           ]
         }
