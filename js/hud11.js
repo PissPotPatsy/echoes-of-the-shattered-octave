@@ -294,10 +294,11 @@ const HUD11 = (() => {
     for (const e of G.ents) if (e && e.kind === 'enemy' && !e.dead) a.push(e, e.hp);
     return a;
   }
-  function afterDealt(before, crit) {
+  function afterDealt(before, crit, blow) {
     for (let i = 0; i < before.length; i += 2) {
-      const e = before[i], d = before[i + 1] - e.hp;
+      const e = before[i]; let d = before[i + 1] - e.hp;
       if (!(d > 0)) continue;
+      if (blow && e.def && e.def.own && typeof FIGHTS225 !== 'undefined') d = FIGHTS225.told(e, d);   // (Phase 226) a blow part of which goes through it: the number is what it takes
       if (GFX.enemyBars) recent.set(e, T + BAR_RECENT);
       if (GFX.dmgNumbers) addNumber(crit && crit(d) ? 'crit' : 'hit', d, e);
     }
@@ -350,7 +351,7 @@ const HUD11 = (() => {
         let top = 0;
         try { const w = currentWeapon(); top = w.dmg[1] + Math.floor(G.player.attrs.Strength / 25); if (!(w.dmg[1] > w.dmg[0])) top = 0; } catch (e) { top = 0; }
         const r = _at.apply(this, arguments);
-        try { afterDealt(before, (d) => top > 0 && d >= top); } catch (e) { console.warn('hud11 dealt failed', e); }
+        try { afterDealt(before, (d) => top > 0 && d >= top, true); } catch (e) { console.warn('hud11 dealt failed', e); }
         return r;
       };
     }

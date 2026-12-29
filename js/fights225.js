@@ -29,6 +29,7 @@ const FIGHTS225 = (() => {
     const _up = update; update = function (dt) { const r = _up.apply(this, arguments); if (left > 0 && ((left -= dt) <= 0 || G.dead)) letGo(); return r; };
     const _l = loadMap; loadMap = function () { letGo(); return _l.apply(this, arguments); };
     const _r = restoreGame; restoreGame = function () { kept.length = 0; left = 0; return _r.apply(this, arguments); };
+    if (typeof startGame === 'function') { const _s = startGame; startGame = function () { kept.length = 0; left = 0; return _s.apply(this, arguments); }; }   // (nor in another game)
   }
   return {
     falling: () => left > 0,
