@@ -311,7 +311,24 @@
           "y": 19.5,
           "id": "tally",
           "label": "The tally of Number-four head",
-          "solid": false
+          "solid": false,
+          "if": {
+            "flag": "off",
+            "is": false
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_tally2",
+          "x": 17.3,
+          "y": 19.5,
+          "id": "tallyx",
+          "label": "The tally of Number-four head",
+          "solid": false,
+          "if": {
+            "flag": "off",
+            "is": true
+          }
         },
         {
           "kind": "prop",
@@ -1406,20 +1423,12 @@
           "x": 14.45,
           "y": 33.4,
           "id": "beside",
-          "label": "Hold his hands a while",
+          "label": "A folded blanket",
           "look": "The clean stone beside Emil. There is a folded blanket on it, and nobody has sat on the blanket.",
           "solid": false,
           "if": {
-            "all": [
-              {
-                "flag": "loaf3",
-                "is": true
-              },
-              {
-                "flag": "moved",
-                "is": false
-              }
-            ]
+            "flag": "moved",
+            "is": false
           }
         },
         {
@@ -1635,7 +1644,7 @@
           "x": 26,
           "y": 37.3,
           "id": "beside2",
-          "label": "Sit down by him and take his hands",
+          "label": "A folded blanket",
           "look": "The place beside him. It is as cold as it looks, and you know that now.",
           "solid": false,
           "if": {
@@ -1901,9 +1910,9 @@
     {
       "id": "emil_held",
       "name": "Emil",
-      "sprite": "p227_emil",
+      "sprite": "p227_emil_held",
       "portrait": "townsman",
-      "greet": "Somebody has put a coat round him that was not there before.",
+      "greet": "Somebody has put a coat round him that was not there before. From here you can see the pipe-rail, at the end of the wall. There is fresh chalk on it.",
       "own": true
     },
     {
@@ -3196,6 +3205,24 @@
           ]
         },
         {
+          "id": "tallyx",
+          "when": {
+            "type": "use",
+            "thing": "tallyx"
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "card",
+              "title": "Number-four head, day shift",
+              "lines": [
+                "Reuter, driver. Lenz, needle. Brandt, seals. Hartwig, oil. Wenzel, chain. Ulrich, water. Muty, scrap.",
+                "On at six, the tenth day. In the second column there is a stroke now, against every one of them. The chalk is fresh."
+              ]
+            }
+          ]
+        },
+        {
           "id": "knock",
           "when": {
             "type": "use",
@@ -3667,6 +3694,10 @@
               "text": "He did what? No. Do not say it is nothing. I know it is nothing. Berta! Put a loaf by. Put two."
             },
             {
+              "do": "say",
+              "text": "And read the pipe-rail as you go by. They have been at it with the chalk."
+            },
+            {
               "do": "setFlag",
               "flag": "f_b4"
             }
@@ -3811,40 +3842,6 @@
             {
               "do": "say",
               "text": "Jost. Bread. He bit my finger on Rootday, so he knows what it is for. I am not supposed to say that is good news."
-            }
-          ]
-        },
-        {
-          "id": "loaf_e",
-          "when": {
-            "type": "talk",
-            "npc": "emil"
-          },
-          "if": {
-            "all": [
-              {
-                "flag": "f_met",
-                "is": true
-              },
-              {
-                "flag": "loaf3",
-                "is": false
-              }
-            ]
-          },
-          "once": true,
-          "then": [
-            {
-              "do": "take",
-              "modItem": "loaf"
-            },
-            {
-              "do": "setFlag",
-              "flag": "loaf3"
-            },
-            {
-              "do": "say",
-              "text": "You put the loaf in his hands and shut the fingers. They stay shut the way you left them."
             }
           ]
         },
@@ -4031,15 +4028,27 @@
         {
           "id": "hold",
           "when": {
-            "type": "use",
-            "thing": "beside"
+            "type": "talk",
+            "npc": "emil"
           },
           "if": {
-            "flag": "held1",
-            "is": false
+            "all": [
+              {
+                "flag": "loaf3",
+                "is": true
+              },
+              {
+                "flag": "held1",
+                "is": false
+              }
+            ]
           },
           "once": false,
           "then": [
+            {
+              "do": "say",
+              "text": "You take his hands in yours."
+            },
             {
               "do": "act",
               "seconds": 16,
@@ -4055,7 +4064,7 @@
           ]
         },
         {
-          "id": "beside",
+          "id": "loaf_e",
           "when": {
             "type": "talk",
             "npc": "emil"
@@ -4063,20 +4072,28 @@
           "if": {
             "all": [
               {
-                "flag": "f_told",
+                "flag": "f_met",
                 "is": true
               },
               {
-                "flag": "held1",
+                "flag": "loaf3",
                 "is": false
               }
             ]
           },
-          "once": false,
+          "once": true,
           "then": [
             {
+              "do": "take",
+              "modItem": "loaf"
+            },
+            {
+              "do": "setFlag",
+              "flag": "loaf3"
+            },
+            {
               "do": "say",
-              "text": "He is looking at the bread. There is room beside him, and a folded blanket."
+              "text": "You put the loaf in his hands and shut the fingers. They stay shut the way you left them. You could take them in yours a while."
             }
           ]
         },
@@ -4137,8 +4154,8 @@
         {
           "id": "hold2",
           "when": {
-            "type": "use",
-            "thing": "beside2"
+            "type": "talk",
+            "npc": "emil_cold"
           },
           "if": {
             "flag": "held2",
@@ -4146,6 +4163,10 @@
           },
           "once": false,
           "then": [
+            {
+              "do": "say",
+              "text": "He is sitting where the floor is coldest, very straight, looking back at the glow of the wall. You sit down by him and take his hands."
+            },
             {
               "do": "act",
               "seconds": 16,

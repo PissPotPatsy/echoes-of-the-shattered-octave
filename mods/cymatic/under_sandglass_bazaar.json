@@ -98,15 +98,14 @@
         },
         {
           "kind": "prop",
-          "sprite": "campfire",
-          "x": 32.5,
-          "y": 2.6,
+          "sprite": "p227_brazier",
+          "x": 32.3,
+          "y": 2.8,
           "id": "brazier",
           "label": "A brazier",
           "look": "A brazier in a ring of stones, and a pan of coffee grounds. She has been here long enough to have a place for the spoon.",
           "solid": false,
-          "scale": 0.6,
-          "glow": 1
+          "glow": 0.3
         },
         {
           "kind": "prop",
@@ -434,14 +433,8 @@
         {
           "kind": "enemy",
           "type": "hound",
-          "x": 11.5,
-          "y": 26.5
-        },
-        {
-          "kind": "enemy",
-          "type": "hound",
-          "x": 13.6,
-          "y": 26.6
+          "x": 11.3,
+          "y": 26.3
         },
         {
           "kind": "prop",
@@ -514,38 +507,13 @@
         },
         {
           "kind": "prop",
-          "sprite": "p227_salt",
-          "x": 4.4,
-          "y": 34.4,
-          "id": "salt",
-          "label": "Bales, under a sheet",
-          "look": "Twelve bales of salt, stacked square, and sheeted, and the sheet tied. He meant to come back for them.",
-          "solid": false
-        },
-        {
-          "kind": "prop",
-          "sprite": "p227_salt",
-          "x": 3,
-          "y": 34.5,
-          "label": "Bales, under a sheet",
-          "solid": false,
-          "scale": 0.85
-        },
-        {
-          "kind": "enemy",
-          "type": "hound",
-          "x": 7.5,
-          "y": 35
-        },
-        {
-          "kind": "prop",
-          "sprite": "p227_waybill",
-          "x": 4.4,
-          "y": 35.3,
+          "sprite": "p227_waypost",
+          "x": 6.1,
+          "y": 34.9,
           "id": "bill",
-          "label": "A brass way-bill, on a nail",
+          "label": "A brass way-bill, on a post",
           "solid": false,
-          "glow": 0.5,
+          "glow": 0.3,
           "if": {
             "flag": "bill",
             "is": false
@@ -553,19 +521,52 @@
         },
         {
           "kind": "prop",
-          "sprite": "p227_ash",
-          "x": 6.5,
-          "y": 36.4,
-          "id": "fire",
-          "label": "A cold fire",
-          "look": "A ring of stones, and a little ash. One cup.",
+          "sprite": "p227_waypost2",
+          "x": 6.1,
+          "y": 34.9,
+          "id": "billx",
+          "label": "A post, and a nail",
+          "look": "The nail is bright where the brass hung.",
+          "solid": false,
+          "if": {
+            "flag": "bill",
+            "is": true
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_salt",
+          "x": 1.6,
+          "y": 35.2,
+          "label": "Bales, under a sheet",
+          "solid": false,
+          "scale": 0.85
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_salt",
+          "x": 1.9,
+          "y": 36.3,
+          "id": "salt",
+          "label": "Bales, under a sheet",
+          "look": "Twelve bales of salt, stacked square, and sheeted, and the sheet tied. He meant to come back for them.",
           "solid": false
         },
         {
           "kind": "enemy",
           "type": "hound",
-          "x": 5,
-          "y": 36.8
+          "x": 3.4,
+          "y": 36.6
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_ash",
+          "x": 4.6,
+          "y": 37.2,
+          "id": "fire",
+          "label": "A cold fire",
+          "look": "A ring of stones, and a little ash. One cup.",
+          "solid": false
         },
         {
           "kind": "prop",
@@ -577,10 +578,16 @@
           "solid": false
         },
         {
+          "kind": "enemy",
+          "type": "hound",
+          "x": 8.2,
+          "y": 37.4
+        },
+        {
           "kind": "prop",
           "sprite": "p227_bones",
-          "x": 2.5,
-          "y": 37.5,
+          "x": 2.8,
+          "y": 38.1,
           "id": "bones",
           "label": "Bones",
           "look": "Bones, in the last of the sand. No coat, no ring, nothing to say whose.",
@@ -622,7 +629,7 @@
         "high": 3
       },
       "swell": {
-        "every": 16,
+        "every": 23,
         "warn": 3,
         "lasts": 10,
         "order": [
@@ -678,7 +685,7 @@
             "flag": "bill",
             "is": true
           },
-          "every": 14
+          "every": 20
         }
       }
     }

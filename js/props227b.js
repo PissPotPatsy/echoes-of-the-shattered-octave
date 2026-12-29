@@ -259,8 +259,8 @@ const PROPS227B = (() => {
   paint();
   let held = null;
   function hands(dt) {
-    let a = null; try { a = typeof MODS !== 'undefined' && MODS.act ? MODS.act() : null; } catch (e) { a = null; } const sits = (e) => !!(e && e.kind === 'npc' && e.m227 && e.m227.pose === 'sit'), c = typeof Engine !== 'undefined' ? Engine.cam : null; if (!c) return;
-    if (a && sits(a.at) && !a.guest) { if (!held) held = { x: c.x, y: c.y, on: a.at, t: 0 }; held.on = a.at; held.act = true; }
+    let a = null; try { a = typeof MODS !== 'undefined' && MODS.acting ? MODS.acting() : null; } catch (e) { a = null; } const sits = (e) => !!(e && e.kind === 'npc' && e.m227 && e.m227.pose === 'sit'), c = typeof Engine !== 'undefined' ? Engine.cam : null; if (!c) return;
+    if (a && sits(a.at) && Math.hypot(a.at.x - c.x, a.at.y - c.y) < 2.2) { if (!held) held = { x: c.x, y: c.y, on: a.at, t: 0 }; held.on = a.at; held.act = true; }
     else if (held) {   // the act is over: done, and somebody else sits where he sat with his head up; or let go
       if (held.act) { held.act = false; const n = G.map.entities.find((e) => sits(e) && !e.hidden && e.id === String(held.on.id).replace(/_cold$/, '_held') && Math.hypot(e.x - held.on.x, e.y - held.on.y) < 0.6 && e !== held.on); held.done = n || null; }
       if (!held.done || Math.hypot(c.x - held.x, c.y - held.y) > 0.5 || (held.t += dt || 0) > 40) { drop(); return; }
@@ -390,5 +390,6 @@ void main() {
     dispose(gl) { try { if (GS.vbo) gl.deleteBuffer(GS.vbo); if (GS.vao) gl.deleteVertexArray(GS.vao); } catch (e) { /* fine */ } GS.vbo = GS.vao = null; GS.key = ''; },
   };
   try { if (typeof R3D !== 'undefined' && R3D.addPass) { R3D.addPass(seatPass); R3D.addPass(pass); } } catch (e) { warnOnce('pass', e); }
-  return { hands, drop, handsPic, build, leaks, pass, seatPass, seats, light, people, FOLK, LIGHT, HANG, names: () => Object.keys(SP), paint, SP, draw };
+  const holding = () => !!held;   // his hands are in the picture: yours are in his, so js/mods.js keeps the other pair down
+  return { hands, drop, holding, handsPic, build, leaks, pass, seatPass, seats, light, people, FOLK, LIGHT, HANG, names: () => Object.keys(SP), paint, SP, draw };
 })();
