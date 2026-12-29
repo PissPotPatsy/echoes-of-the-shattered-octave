@@ -638,14 +638,14 @@ const MODS = (() => {
     const wasOn = existing >= 0 ? lib.mods[existing].on : true;
     if (existing >= 0) { deactivate(lib.mods[existing].mod); lib.mods.splice(existing, 1); r.replaced = true; }
     const rec = { id: r.mod.id, on: opts.enabled === undefined ? wasOn : !!opts.enabled, mod: r.mod };
-    lib.mods.push(rec); if (rec.on) activate(rec.mod); syncMaps(); persist();
+    lib.mods.push(rec); if (rec.on) activate(rec.mod); syncMaps(); persist(); tellHost();
     return r;
   }
   function setEnabled(id, on) {
     settle(); const rec = lib.mods.find(m => m.id === id); if (!rec) return false;
     if (!on && insideMod(id)) return false; // leave the dungeon first
     rec.on = !!on; if (on) activate(rec.mod); else deactivate(rec.mod);
-    syncMaps(); persist(); return true;
+    syncMaps(); persist(); tellHost(); return true;
   }
   function remove(id) {
     settle(); const i = lib.mods.findIndex(m => m.id === id); if (i < 0) return false;
@@ -660,7 +660,7 @@ const MODS = (() => {
   const registered = new Map(); // modId -> { items:[], enemies:[], npcs:[] }
   function activate(mod) {
     if (typeof ENEMIES === 'undefined' || registered.has(mod.id)) return;
-    const reg = { items: [], enemies: [], npcs: [] };
+    const reg = { items: [], enemies: [], npcs: [], rooms: [] };
     for (const e of (mod.enemies || [])) {
       const base = ENEMIES[e.base]; if (!base) continue;
       const k = fullId(mod.id, e.id);
@@ -683,6 +683,8 @@ const MODS = (() => {
       if (n.own) NPCS[k].own227 = true;   // he answers for himself alone: no shared subjects, no "Where is", no tones (renderDialogue below)
       reg.npcs.push(k);
     }
+    // a lived-in room (js/lived160.js): under the map's own namespaced id, and `own`, so nobody of the game's comes to sit in it
+    if (typeof LIVED160 !== 'undefined' && LIVED160.ROOMS) for (const md of mod.maps) if (md.room) { const k = fullId(mod.id, md.id); LIVED160.ROOMS[k] = { kind: md.room.kind, ceil: md.room.ceil, seats: md.room.seats, own: true }; reg.rooms.push(k); }
     registered.set(mod.id, reg);
   }
   function deactivate(mod) {
@@ -690,6 +692,7 @@ const MODS = (() => {
     for (const k of reg.enemies) delete ENEMIES[k];
     for (const k of reg.items) delete ITEMS[k];
     for (const k of reg.npcs) delete NPCS[k];
+    for (const k of reg.rooms) delete LIVED160.ROOMS[k];
     registered.delete(mod.id);
   }
 
@@ -737,6 +740,10 @@ const MODS = (() => {
       o.m227 = own;
     }
     if (md.danger) m.danger = md.danger;
+    if (md.floor2 && liveHas('tex', md.floor2.tex)) {
+      m.floorTextures = [md.floor, md.floor2.tex]; m.floorCells = new Uint8Array(md.w * md.h);
+      for (const [x0, y0, x1, y1] of md.floor2.rects) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) m.setFloor(x, y, 1);
+    }
     show227(m, mod);
   }
   // what stands here now: everything with an `if` is looked at again on entry and after every flag
@@ -796,11 +803,16 @@ const MODS = (() => {
     if (G.boreHold > 0 || G.escapeTimer > 0) return 'Not while the town is in danger.';
     return '';
   }
+  // the refusals are ours, never the file's
+  function shut227(md) {
+    if (md.open !== 'reach') return '';
+    try { return typeof LIFE155 === 'undefined' || LIFE155.reachTime() ? '' : 'The ground has taken Oakhaven. There is no way down there now.'; } catch (e) { return ''; }
+  }
   function enter(modId, mapLocal, opts) {
     opts = opts || {};
     const mod = findActive(modId); if (!mod) return { ok: false, why: 'That mod is not enabled.' };
     const md = mod.maps.find(m => m.id === mapLocal); if (!md) return { ok: false, why: 'No such dungeon.' };
-    const why = whyNot(); if (why) return { ok: false, why };
+    const why = whyNot() || shut227(md) || apart227(mod); if (why) return { ok: false, why };
     const id = fullId(modId, mapLocal);
     if (G.mapId.indexOf('mod:') === 0) return { ok: false, why: 'Leave this dungeon first.' };
     syncMaps();
@@ -840,14 +852,15 @@ const MODS = (() => {
   }
   const condOk = (mod, rule) => holds(mod, rule.if);
   const two = mod => mod.schemaVersion === 2;
-  const speak = text => msg(text, 'voice', clampN(2500 + text.length * 55, 4000, 16000));   // a long line is given the time to read it
+  // a long line is given the time to read it. A line marked `voice` crosses to a co-op companion by itself, but only its first 200 letters
+  function speak(text) { const whole = text.length <= 200 || !SY() || !SY().active() || guest(); msg(text, whole ? 'voice' : 'voice long227', clampN(2500 + text.length * 55, 4000, 16000)); if (!whole) tellGuest(text); }
   const guest = () => { try { return typeof SYNC19 !== 'undefined' && !!SYNC19.isGuest(); } catch (e) { return false; } };   // the rules run on the host's page alone
   function runEffects(mod, rule, said, at) {
     for (const f of rule.then) {
       try {
         if (f.do === 'act') startAct(mod, f, at);
         else if (f.do === 'ask') askNow(mod, f, said, at);
-        else if (f.do === 'card') { PANELS.push({ title: f.title, text: f.lines.join('<br><br>'), choices: () => [{ t: 'Go on.' }] }); }
+        else if (f.do === 'card') { PANELS.push({ title: f.title, text: f.lines.join('<br><br>'), choices: () => [{ t: 'Go on.' }] }); tellGuest(f.title + '.'); f.lines.forEach(tellGuest); }
         else if (f.do === 'take') G.take(fullId(mod.id, f.modItem));
         else if (f.do === 'say' && !said && two(mod)) speak(f.text);
         else if (f.do === 'journal') journal('side', f.text);
@@ -971,11 +984,13 @@ const MODS = (() => {
     setFlag(a.mod, a.f.flag); settled227(a.mod, null, a.at); pump();
   }
   function tickAct(dt) {
-    const a = ACT, c = Engine.cam, hp = G.player.hp; if (!a) return;
+    const a = ACT; if (!a) return;
+    const g = a.guest && SY() ? SY().guestHere() : null, ps = g && typeof PARTNER19 !== 'undefined' && PARTNER19.S ? PARTNER19.S.pp : null; if (a.guest && !g) { ACT = null; bar227(-1); return; }
+    const c = g || Engine.cam, hp = g ? (ps ? ps.hp : 0) : G.player.hp;   // the seconds of a companion's act are counted here, from where the companion stands
     if (!a.began) Object.assign(a, { began: true, x: c.x, y: c.y, hp, clock: G.time, dt: 0, map: G.map });
     // moved, struck, or something was opened over it (the world's clock runs on under a panel; this step does not come)
     else if (a.map !== G.map || G.dead) { ACT = null; bar227(-1); return; }
-    else if (Math.hypot(c.x - a.x, c.y - a.y) >= 0.6 || hp < a.hp - 0.9 || G.time - a.clock > dt * 1.5 + 0.01) { endAct(false); return; }
+    else if (Math.hypot(c.x - a.x, c.y - a.y) >= 0.6 || hp < a.hp - 0.9 || (!a.guest && G.time - a.clock > dt * 1.5 + 0.01)) { endAct(false); return; }
     a.hp = hp; a.clock = G.time; a.t += dt;
     const L = a.f.lines; while (a.said < L.length && a.t >= a.said * a.f.seconds / L.length) speak(L[a.said++]);
     bar227(a.t / a.f.seconds); if (a.t >= a.f.seconds) endAct(true);
@@ -999,7 +1014,9 @@ const MODS = (() => {
     pump();
   }
   // the other screen: what stands, and what is heard; who walks and what follows is told to it by the host
-  function tickGuest(dt) { const mod = here227(), air = AIR(); if (!mod) return; if (air) air.tick(dt); if ((look227 -= dt) <= 0) { look227 = 0.25; show227(G.map, mod); } }
+  function tickGuest(dt) { const mod = here227(), air = AIR(); if (!mod) return;
+    if (G.flags['mod:' + mod.id + ':h'] !== undefined && G.flags['mod:' + mod.id + ':h'] !== H(mod) && !parted) { parted = true; msg(NOTSAME, 'warn', 9000); SY().leave(); return; }   // the host stands in another version of it
+    if (air) air.tick(dt); hands(dt, false); if ((look227 -= dt) <= 0) { look227 = 0.25; show227(G.map, mod); } }
   function arrive227() {
     PANELS.length = 0; if (ACT) { ACT = null; bar227(-1); } look227 = 0; if (lifted) G.noise = Math.max(0, G.noise - lifted); lifted = 0; hunt = 0;   // (what the air added stays behind in it)
     BURDEN.clear(); lastHp = G.player ? G.player.hp : 0;
@@ -1034,7 +1051,7 @@ const MODS = (() => {
   }
   function ring(mod, b, st) {
     if (st.rest > 0) return; st.rest = 3; const c = Engine.cam;
-    Audio_.sfx.song(1318.5, 0.8); if (b.noise) addNoise(b.noise); if (b.says) speak(b.says);
+    rung = (rung + 1) % 1e6; Audio_.sfx.song(1318.5, 0.8); if (b.noise) addNoise(b.noise); if (b.says) speak(b.says);
     // whoever hears it and has not seen you comes to where it was
     for (const e of G.ents) if (e.kind === 'enemy' && !e.dead && !e.hidden && !e.passive && (e.state === 'idle' || e.state === 'investigate') && Math.hypot(e.x - c.x, e.y - c.y) < 14) { e.investigation = { x: c.x, y: c.y, left: 9 }; e.state = 'investigate'; }
     if (b.flag && !flagOn(flagKey(mod.id, b.flag))) { setFlag(mod, b.flag); settled227(mod, null, null); }
@@ -1049,6 +1066,42 @@ const MODS = (() => {
   function dropGift(mod, e) {   // killed with it in his hand: it falls where he stood, so the place can always be finished
     if (!e.m227.gift || flagOn(giftKey(mod, e))) return; const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return;
     G.flags[giftKey(mod, e)] = true; G.ents.push(hydrate({ kind: 'item', item: id, x: e.x, y: e.y, sprite: ITEMS[id].sprite, scale: 0.35, solid: false }));
+  }
+
+  // ------------------------------------------------------------------ co-op (js/sync19.js, through what it offers): both need the same
+  // file. The guest tells the host its packs and their hashes; the rules run on the host's page; flags cross by themselves.
+  const SY = () => (typeof SYNC19 !== 'undefined' && SYNC19 && SYNC19.active ? SYNC19 : null);
+  const NOTSAME = 'Your companion does not have this dungeon, or has another version of it. Both of you need the same file.';
+  let theirs = null, rung = 0, heardRing = -1, parted = false;   // theirs: Map of the guest's packs, or null until it has said
+  function apart227(mod) { const y = SY(); return y && !y.isGuest() && y.active() && (!theirs || theirs.get(mod.id) !== H(mod)) ? NOTSAME : ''; }
+  function tellHost() { const y = SY(); if (y && y.isGuest()) y.sendAction({ a: 'p.m227', v: activeMods().map(m => m.id + ':' + H(m).toString(36)).join(' ') }); }
+  function theirMods(v) {
+    const out = new Map(); if (typeof v !== 'string' || v.length > 480) return out;
+    for (const w of v.split(' ').slice(0, LIM.mods)) { const q = /^([a-z][a-z0-9_]{2,23}):([0-9a-z]{1,7})$/.exec(w); if (q) out.set(q[1], parseInt(q[2], 36)); } return out;
+  }
+  // a line for the companion's strip holds 200 letters: a longer one goes in two, broken at the end of a sentence
+  function halves(t) { if (t.length <= 200) return [t]; let i = t.lastIndexOf('. ', 198); if (i < 60) i = t.lastIndexOf(' ', 198); if (i < 1) i = 198; return [t.slice(0, i + 1), ...halves(t.slice(i + 1).trim())]; }
+  const tellGuest = t => { const y = SY(); if (y && !y.isGuest() && y.active()) for (const h of halves(t)) y.tellGuest(h, 'voice'); };
+  function guestUses(a) {
+    if (!a || typeof a !== 'object' || guest()) return;
+    if (a.a === 'p.m227') { theirs = theirMods(a.v); return; }
+    const e = a.a === 'use' ? a.ent : null, mod = e && e.use === 'mod227' && e.m227 ? here227() : null; if (!mod || G.state === 'dead' || ACT) return;
+    if (e.m227.id && (mod.quests || []).some(q => q.rules.some(u => u.when.type === 'use' && u.when.thing === e.m227.id && !(u.once && flagOn(onceKey(mod.id, q.id, u.id))) && condOk(mod, u) && u.then.some(f => f.do === 'ask')))) { tellGuest('That is for your companion to answer.'); return; }
+    const n = e.m227.id ? fire('use', w => w.thing === e.m227.id, null, mod.id, e) : 0; if (ACT && !ACT.began) ACT.guest = true;
+    if (!n && e.m227.look) tellGuest(e.m227.look);
+  }
+  function wireCoop() {
+    const y = SY(); if (!y || !y.extend) return;
+    y.onGuestAction(guestUses);
+    y.on('join', i => { if (i && i.side === 'guest') { heardRing = -1; parted = false; tellHost(); } }); y.on('leave', () => { theirs = null; });
+    y.extend('m227', {
+      host: () => { if (!here227()) return undefined; const air = AIR(), o = { r: rung }; if (ACT) o.k = Math.round(ACT.t / ACT.f.seconds * 100); if (airOn && air && air.give) o.air = air.give(); return o; },
+      guest: d => {   // numbers only, and each looked at
+        if (!d || typeof d !== 'object' || !here227()) return; const air = AIR();
+        bar227(Number.isInteger(d.k) && d.k >= 0 && d.k <= 100 ? d.k / 100 : -1); if (airOn && air && air.take) air.take(d.air);
+        if (Number.isInteger(d.r)) { if (heardRing >= 0 && d.r !== heardRing) Audio_.sfx.song(1318.5, 0.8); heardRing = d.r; }
+      },
+    });
   }
 
   // ------------------------------------------------------------------ version 2: people who live there, and foes on a round
@@ -1085,13 +1138,19 @@ const MODS = (() => {
     if ((o.wait -= dt) <= 0) { o.leg = (o.leg + 1) % R.length; o.wait = R[o.leg][2]; }
     return false;
   }
+  function hands(dt, breath) {   // who sits and rubs a man's hands, or tears bread: the seated picture's own two frames
+    for (const e of G.map.entities) {
+      const o = e.m227; if (!o || e.kind !== 'npc' || e.hidden) continue;
+      if (o.pose === 'sit' && o.does && o.does !== 'none') { o.t = (o.t || 0) + dt; const per = o.does === 'rub' ? 0.9 : 3.2, lean = !(typeof GFX !== 'undefined' && GFX.reduceMotion) && !breath && o.t % per > per * (o.does === 'rub' ? 0.5 : 0.8); const s = seat(o.look, lean); if (e.sprite !== s) e.sprite = s; }
+    }
+  }
   function rounds(dt) {
     const air = AIR(), clock = air && airOn && air.give ? (air.give() || {}).clock : 0, beat = airOn && G.map.entities.length && (findMd() || {}).beat227;
     const breath = beat && clock > 1 && clock % 4 < 0.9;   // the hammer falls, and whoever is walking stops for a breath
+    hands(dt, breath);
     for (const e of G.map.entities) {
       const o = e.m227; if (!o || e.kind !== 'npc') continue;
       if (e.hidden) { if (o.loaf) o.loaf.hidden = true; continue; }
-      if (o.pose === 'sit' && o.does && o.does !== 'none') { o.t = (o.t || 0) + dt; const per = o.does === 'rub' ? 0.9 : 3.2, lean = !(typeof GFX !== 'undefined' && GFX.reduceMotion) && !breath && o.t % per > per * (o.does === 'rub' ? 0.5 : 0.8); const s = seat(o.look, lean); if (e.sprite !== s) e.sprite = s; }
       if (!o.round) continue;
       const going = breath || onRound(e, o, dt, 0.8); if (!going && o.face !== undefined && o.leg === 0) e.facing = o.face * Math.PI / 180;
       if (o.loaf) { const with_ = going && o.leg > 0 && o.leg <= o.far; o.loaf.hidden = !with_; o.loaf.x = e.x + Math.cos(e.facing || 0) * 0.2; o.loaf.y = e.y + Math.sin(e.facing || 0) * 0.2; }
@@ -1146,6 +1205,8 @@ const MODS = (() => {
       const _ct = checkTriggers;
       checkTriggers = function () { const r = _ct.apply(this, arguments); try { checkEnter(); } catch (e) { console.warn('mods: enter check failed', e); } return r; };
     }
+    try { wireCoop(); } catch (e) { console.warn('mods: co-op wiring failed', e); }
+    if (typeof wallLabel === 'function') { const _wl = wallLabel; wallLabel = function (cell) { const mod = cell && !cell.door ? here227() : null, md = mod && mod.maps.find(m => fullId(mod.id, m.id) === G.mapId), w = md && md.wallWords ? md.wallWords.find(x => x.wall === cell.tex) : null; return w ? w.text : _wl.apply(this, arguments); }; }
     if (typeof askTopic === 'function') { const _at = askTopic; askTopic = function () { if (DLG.npc && DLG.npc.own227) return undefined; return _at.apply(this, arguments); }; }
     if (typeof useDeco === 'function') { const _use = useDeco; useDeco = function (e) { if (e && e.use === 'mod227') { useThing(e); return undefined; } return _use.apply(this, arguments); }; }
     if (typeof killEnemy === 'function') { const _kill = killEnemy; killEnemy = function (e) { const r = _kill.apply(this, arguments); try { const mod = e && e.m227 && !guest() ? here227() : null; if (mod) { dropGift(mod, e); settled227(mod, null, e); pump(); } } catch (err) { console.warn('mods: slain rules failed', err); } return r; }; }
@@ -1311,6 +1372,19 @@ const MODS = (() => {
   }
 
   // ------------------------------------------------------------------ the Mod dungeons panel
+  const OURS = [
+    { id: 'under_oakhaven', name: 'Under Oakhaven', lines: ['The shut vault', 'The town drains'] },
+    { id: 'under_cinderhold', name: 'Under Cinderhold', lines: ['The Nine Hundred\'s Wall', 'The Warm Wall'] },
+    { id: 'under_sandglass_bazaar', name: 'Under Sandglass Bazaar', lines: ['The sand-way'] },
+  ];
+  async function fetchOurs(id) {
+    const no = t => ({ ok: false, errors: [t], warnings: [], mod: null }); if (!OURS.some(p => p.id === id)) return no('No such pack.');
+    try {
+      const a = await fetch('mods/cymatic/' + id + '.json', { credentials: 'omit', cache: 'no-cache' }); if (!a.ok) return no('It could not be fetched. Try again when you are online.');
+      const text = await a.text(), v = validate(text); if (!v.ok) return v; if (v.mod.id !== id) return no('That is not the pack it says it is.');
+      return install(text);
+    } catch (e) { return no('It could not be fetched. Try again when you are online.'); }
+  }
   function renderModsPanel(note) {
     installStyle(); settle();
     openModal('', 'mods'); const root = panelRoot(); G.state = 'panel';
@@ -1343,6 +1417,15 @@ const MODS = (() => {
         eb.onclick = () => { const r = enter(mod.id, md.id); if (!r.ok) out.textContent = r.why; };
         r2row.appendChild(eb); wrap.appendChild(r2row);
       }
+    }
+    // ours: three fixed files of our own site, and what comes back goes through the same install as a stranger's
+    wrap.appendChild(el('h3', null, 'With the game'));
+    for (const p of OURS) {
+      const got = lib.mods.find(m => m.id === p.id), row = el('div', { class: 'mods-row', 'data-ours': p.id }), g = el('span', { class: 'grow' }, p.name);
+      for (const t of p.lines) g.appendChild(el('small', null, t)); row.appendChild(g);
+      const b = el('button', { class: 'dfbtn small', 'data-add': p.id }, got && got.mod.schemaVersion === 2 ? 'Added' : got ? 'Add the new version' : 'Add'); b.disabled = !!(got && got.mod.schemaVersion === 2) || insideMod(p.id);
+      b.onclick = () => { b.disabled = true; out.textContent = 'Fetching ' + p.name + '.'; fetchOurs(p.id).then(r => { if (G.openPanel !== 'mods') return; if (r.ok) renderModsPanel('Added ' + r.mod.name + '.'); else { b.disabled = false; out.textContent = r.errors[0]; } }); };
+      row.appendChild(b); wrap.appendChild(row);
     }
     wrap.appendChild(el('h3', null, 'Import a mod'));
     const file = el('input', { type: 'file', accept: '.json,application/json', id: 'mods-file', 'aria-label': 'Choose a mod file' });
@@ -1652,7 +1735,7 @@ const MODS = (() => {
     try { wire(); } catch (e) { console.warn('mods: wiring failed', e); }
   }
   const api = {
-    V1, V2, on: (c, modId) => { const mod = findActive(modId || (typeof G !== 'undefined' && G.map && G.map.modded) || ''); return !!mod && holds(mod, c); }, gift, acting: () => (ACT ? { k: clampN(ACT.t / ACT.f.seconds, 0, 1), at: ACT.at } : null),
+    V1, V2, on: (c, modId) => { const mod = findActive(modId || (typeof G !== 'undefined' && G.map && G.map.modded) || ''); return !!mod && holds(mod, c); }, gift, addOurs: fetchOurs, theirMods, acting: () => (ACT ? { k: clampN(ACT.t / ACT.f.seconds, 0, 1), at: ACT.at } : null),
     LIM, WALL_TEX, FLOOR_TEX, CEIL_TEX, MUSIC, ENEMY_BASES, PROPS, NPC_SPRITES, PORTRAITS, ITEM_SPRITES, ITEM_KINDS, TRIGGERS, EFFECTS,
     validate, exportText, hashOf, catalogItems,
     install, setEnabled, remove, list: () => (settle(), lib.mods).map(m => ({ id: m.id, on: m.on, name: m.mod.name, version: m.mod.version, maps: m.mod.maps.map(x => x.id) })),
