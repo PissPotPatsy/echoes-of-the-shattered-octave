@@ -938,7 +938,7 @@ if (typeof PARTY_BARKS !== 'undefined') {
   PARTY_BARKS.sable = {
     'map:mausoleum': 'Every Cantor of the Memory Anchor is filed in this stone. Do not let the Wardens strike the ledger.',
     'map:belfry': 'A death-bell. Three strokes is the Reach form. Even the Office did not change that.',
-    quiet: 'A Quiet. It digests names first. Keep steel in your hand.',
+    quiet: 'A Quiet. It takes the warm first. Keep iron in your hand.',
     dirge: 'An unfiled burial office. It is repeating because nobody signed the close.',
     warden: 'Marble and bronze. Strike the joints.',
     horn: 'An Office listening-horn. Model four. Silence it before the cylinder turns.',

@@ -201,12 +201,14 @@ const WEARER226 = (() => {
   const unheard = (e, x, y) => { const o = e.m226; return !!o && /^(listen|go|whistle|take)$/.test(o.k) && isBehind(e, x, y); };
   // while fn deals its blow, its health stands at what it would be if all of the blow landed: so every rule of a blow, and of a kill, is the game's own
   let within = false;
+  // what it takes of a blow, in whole numbers: that is what is told of it (js/game.js asks through js/fights225.js)
+  const whole = (n) => Math.max(1, Math.round(n)), share = new Map(), taken = (e, n) => (within && share.has(e) ? whole(n * share.get(e)) : n);
   function dealt(key, name, x, y, fn) {
     if (within || isGuest() || !G.ents) return fn(); const L = G.ents.filter((e) => alive(e) && !e.passive && e.state !== 'passive'); if (!L.length) return fn();
-    const Q = L.map((e) => { const b = unheard(e, x, y), f = worth(e, key) * (b ? B.behind : 1), q = { e, b, f, hp: e.hp }; e.hp /= f; return q; }); within = true;
+    const Q = L.map((e) => { const b = unheard(e, x, y), f = worth(e, key) * (b ? B.behind : 1), q = { e, b, f, hp: e.hp }; e.hp /= f; share.set(e, f); return q; }); within = true;
     try { return fn(); } finally {
-      within = false; for (const { e, b, f, hp } of Q) {
-        const hit = e.hp < hp / f - 1e-9; if (!e.dead) e.hp = hit ? e.hp * f : hp; if (!hit || e.dead) continue;
+      within = false; share.clear(); for (const { e, b, f, hp } of Q) {
+        const hit = e.hp < hp / f - 1e-9; if (!e.dead) e.hp = hit ? Math.max(0.5, hp - whole((hp / f - e.hp) * f)) : hp; if (!hit || e.dead) continue;
         if (b) { st.behind++; once('behind', () => both(TX.behind, 'good')); } if (e.m226 && e.m226.k === 'whistle') { st.cuts++; both(TX.cut, 'good'); act(e, mind(e).s ? 'listen' : 'circle'); }
         try { learns(e, key, name); } catch (err) { warnOnce('learns', err); }
       }
@@ -286,7 +288,7 @@ const WEARER226 = (() => {
     const _lm = loadMap; loadMap = function () { reset(); return _lm.apply(this, arguments); };
     const _rg = restoreGame; restoreGame = function () { reset(); return _rg.apply(this, arguments); };
   }
-  FIGHTS225.add('wearer', { step, code, heard, show, LISTS, last: () => TX.last });
+  FIGHTS225.add('wearer', { told: taken, step, code, heard, show, LISTS, last: () => TX.last });
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return { sound, worth, another, marks, bursts, show, code, heard, reset, kindOf, B, TX, LISTS, DUR, st };
 })();
