@@ -43,10 +43,10 @@ const NINETEEN226 = (() => {
   const words = (k, t) => { try { return ANCHORAGE94.TX[k] || t; } catch (e) { return t; } };   // (the Yards' own lines, js/anchorage94.js)
   const TX = {
     chain: 'Slack chain lies out over the floor, from the bars to the bones. When the capstan creaks, do not be standing on it.',
-    creak: words('creak', 'The capstan creaks. Get clear of its reach.'), again: 'The capstan creaks again.',
+    creak: words('creak', 'The capstan creaks. Get off the chain.'), again: 'The capstan creaks again.',
     haul: words('haul', 'They haul. For a few seconds you weigh what four of you weigh.'), ring: 'They haul, and every chain comes up taut and rings. You were not on it.',
     slack: 'The chain falls. They are bent over it, spent.', twice: 'They cannot straighten in time. The blow counts twice.',
-    lamps: 'The lamps go down. The men behind are reaching. Step back.', shock: 'Hands you cannot see take hold of you, and it goes through you like a struck sheet of tin.',
+    lamps: 'The lamps go down. The men behind are reaching. Step back.', shock: 'The men behind take hold of you, and it goes through you like a struck sheet of tin.',
   };
   const LISTS = ['tramp', 'lean', 'heave', 'slack', 'reach'];
   const DUR = { tramp: B.tramp, lean: B.lean, heave: B.heave, slack: B.slack, reach: B.reach };
@@ -144,7 +144,9 @@ const NINETEEN226 = (() => {
   function before(e) { const c = cam(); if (!guestTurn()) { HV.x = c.x; HV.y = c.y; } const o = e.m226; if (o && held(e)) { if (/^(lean|heave)$/.test(o.k)) next(e); else if (o.k === 'reach') act(e, 'tramp'); } }
 
   // ---------------------------------------------------------------- struck: bent over the chain, a blow counts twice
-  // while fn deals its blow their health stands at half, so every rule of a blow, and of a kill, is the game's own
+  // yours, and your partner's (js/game.js ownTakes, which tells the number)
+  function takes(e, dmg) { if (!spent(e)) return dmg; st.doubled++; once('twice', () => both(TX.twice, 'good')); return dmg * B.open; }
+  // a companion's, which tells none: while fn deals it their health stands at half, so every rule of a kill is the game's own
   const spent = (e) => alive(e) && !!e.m226 && e.m226.k === 'slack' && !(e.stun > 0);
   let within = false;
   function doubled(fn) {
@@ -191,9 +193,7 @@ const NINETEEN226 = (() => {
       if (alive(e)) { try { before(e); if ((e.state === 'idle' || e.state === 'investigate') && !held(e)) { e.wanderT = 1; delete e.investigation; e.state = 'idle'; goes(e, dt); if (e.state === 'chase') return undefined; } } catch (err) { warnOnce('before', err); } } return _eu.apply(this, arguments);
     };
     const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.state === 'play' && G.map && G.player) tick(dt); } catch (e) { warnOnce('tick', e); } return r; };
-    const _at = attack; attack = function () { const a = arguments; return doubled(() => _at.apply(this, a)); };
     if (typeof partyHit === 'function') { const _ph = partyHit; partyHit = function () { const a = arguments; return doubled(() => _ph.apply(this, a)); }; }
-    if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const _in = PARTNER19.input; PARTNER19.input = function (cmd) { const a = arguments; return cmd && cmd.t === 'attack' ? doubled(() => _in.apply(this, a)) : _in.apply(this, a); }; }
     if (typeof QUIET224 !== 'undefined' && QUIET224 && QUIET224.pace) { const _p = QUIET224.pace; QUIET224.pace = (host) => _p(host) * ((host ? W.guest > 0 : isGuest() && far && far.w) ? B.pace : 1); }
     const _dh = drawHUD; drawHUD = function () { try { draw(); } catch (e) { warnOnce('draw', e); } return _dh.apply(this, arguments); };   // (before the hands: the floor is behind them)
     const sy = SY(), q2 = (v) => Math.round(v * 100) / 100, num = (v) => typeof v === 'number' && Number.isFinite(v); if (sy && sy.extend) sy.extend('s226d', {
@@ -203,7 +203,7 @@ const NINETEEN226 = (() => {
     const _lm = loadMap; loadMap = function () { reset(); return _lm.apply(this, arguments); };
     const _rg = restoreGame; restoreGame = function () { reset(); return _rg.apply(this, arguments); };
   }
-  FIGHTS225.add('nineteen', { step, code, heard, show, LISTS });
+  FIGHTS225.add('nineteen', { step, code, heard, show, takes, LISTS });
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return { lines, onLine, weighed, dim, bones, show, code, heard, reset, kindOf, B, TX, LISTS, DUR, st };
 })();

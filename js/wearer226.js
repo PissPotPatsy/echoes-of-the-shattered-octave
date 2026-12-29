@@ -54,7 +54,7 @@ const WEARER226 = (() => {
     name: 'A Wearer', desc: 'It has eaten somebody whole, and it has the voice still. It goes to a sound, and it never forgets one.',
     side: ['Ahead of you', 'To your right', 'Behind you', 'To your left'], from: '{0}, somebody says: "{1}"',
     // (somebody nobody knows. "a mimic never asks a question it does not already have the answer to", Volume IV, l.54: so it asks none)
-    says: ['It is only a little further.', 'There you are.', 'I have left the lamp in for you.', 'Nobody is listening but me.', 'You can put that down now.', 'Come where I can hear you.', 'The kettle is on.', 'I never went anywhere.'],
+    says: ['It is only a little further.', 'There you are.', 'I have left the lamp lit for you.', 'Nobody is listening but me.', 'You can put that down now.', 'Come where I can hear you.', 'The kettle is on.', 'I never went anywhere.'],
     listen: 'It stops dead, and listens. It will go to where the sound was made, and not to you.', breath: 'You have made no sound for some time. It can hear you breathe.',
     miss: 'It goes through the place where the sound was, and nobody is in it.', took: 'It goes through you. Your edges go soft, and some of your voice goes with it.',
     first: 'It puts its head over the other way. It has learned the sound of that: {0}.', second: 'It has heard that before. Six parts in ten of the blow land.', third: 'It knows that one exactly. Three parts in ten will land from now on, and never fewer.',
@@ -159,7 +159,7 @@ const WEARER226 = (() => {
       const m = mind(e); face(e, o.a); if (o.t < B.tell) return;
       if (!o.end) {
         const x0 = e.x, y0 = e.y; for (let left = Math.min(o.L, B.past * 2 / B.go * dt); left > 1e-6;) { const s = Math.min(0.12, left), x = e.x + Math.cos(o.a) * s, y = e.y + Math.sin(o.a) * s; left -= s; o.L -= s; if (!floor(e, x, y)) { o.L = 0; break; } e.x = x; e.y = y; }
-        const x1 = e.x, y1 = e.y, through = () => { const w = guestTurn() ? 'guest' : 'host', c = cam(); if (o.got[w] || G.dead || !level(e) || off(c.x, c.y, x0, y0, x1, y1) > B.wide) return; o.got[w] = true; takes(e); };
+        const x1 = e.x, y1 = e.y, through = () => { const w = guestTurn() ? 'guest' : 'host', c = cam(); if (o.got[w] || G.dead || !level(e) || off(c.x, c.y, x0, y0, x1, y1) > B.wide) return; o.got[w] = true; smudges(e); };
         through(); also(e, through); if (e.stun > 0) return; if (o.L <= 1e-6 || o.t >= B.tell + B.go * 2.5) { o.end = true; o.t = B.tell + B.go; }
       }
       if (o.t < o.dur) return; if (!o.got.host && !o.got.guest) { st.misses++; once('miss', () => both(TX.miss, 'good')); }
@@ -170,7 +170,7 @@ const WEARER226 = (() => {
   };
   const off = (px, py, x0, y0, x1, y1) => { const dx = x1 - x0, dy = y1 - y0, L = dx * dx + dy * dy, u = L > 1e-9 ? clamp(((px - x0) * dx + (py - y0) * dy) / L, 0, 1) : 0; return hyp(px - x0 - dx * u, py - y0 - dy * u); };
   // it goes through someone: no steel is in the way of it, and it is as easily slipped as any blow
-  function takes(e) {
+  function smudges(e) {
     const r = blow(e, 99, e.def.dmg[0], e.def.dmg[1], { heavy: true, mute: true }); if (r !== 'hit') return; st.hits++; const p = G.player; p.voice = Math.max(0, p.voice - B.voice); if (!guestTurn()) try { fx('hurt', 500); } catch (err) { /* no overlay */ }
     if (!G.dead) say(TX.took, 'bad', 2600);
   }
@@ -199,13 +199,16 @@ const WEARER226 = (() => {
   // ---------------------------------------------------------------- struck
   // from behind, while it attends to something else: it did not hear it coming
   const unheard = (e, x, y) => { const o = e.m226; return !!o && /^(listen|go|whistle|take)$/.test(o.k) && isBehind(e, x, y); };
-  // while fn deals its blow, its health stands at what it would be if all of the blow landed: so every rule of a blow, and of a kill, is the game's own
-  let within = false;
-  function dealt(key, name, x, y, fn) {
+  // yours, and your partner's: js/game.js ownTakes asks what it takes of the blow, before the blow is told
+  let within = false, blowing = null;
+  function takes(e, dmg) { const w = blowing; return w ? Math.max(1, Math.round(dmg * worth(e, w.key) * (w.behind.has(e) ? B.behind : 1))) : dmg; }
+  // fn deals a blow. A companion's, and a Song's, tell no number: while fn deals one its health stands at what it would be if all of it landed,
+  // so every rule of a kill is the game's own (told: ownTakes has it, and the health is let be)
+  function dealt(key, name, x, y, fn, told) {
     if (within || isGuest() || !G.ents) return fn(); const L = G.ents.filter((e) => alive(e) && !e.passive && e.state !== 'passive'); if (!L.length) return fn();
-    const Q = L.map((e) => { const b = unheard(e, x, y), f = worth(e, key) * (b ? B.behind : 1), q = { e, b, f, hp: e.hp }; e.hp /= f; return q; }); within = true;
+    const Q = L.map((e) => { const b = unheard(e, x, y), f = told ? 1 : worth(e, key) * (b ? B.behind : 1), q = { e, b, f, hp: e.hp }; e.hp /= f; return q; }); within = true; if (told) blowing = { key, behind: new Set(Q.filter((q) => q.b).map((q) => q.e)) };   // (behind it as the swing began: the swing itself it hears)
     try { return fn(); } finally {
-      within = false; for (const { e, b, f, hp } of Q) {
+      within = false; blowing = null; for (const { e, b, f, hp } of Q) {
         const hit = e.hp < hp / f - 1e-9; if (!e.dead) e.hp = hit ? e.hp * f : hp; if (!hit || e.dead) continue;
         if (b) { st.behind++; once('behind', () => both(TX.behind, 'good')); } if (e.m226 && e.m226.k === 'whistle') { st.cuts++; both(TX.cut, 'good'); act(e, mind(e).s ? 'listen' : 'circle'); }
         try { learns(e, key, name); } catch (err) { warnOnce('learns', err); }
@@ -221,7 +224,8 @@ const WEARER226 = (() => {
   // ---------------------------------------------------------------- another one, and its end
   let DEF = null;
   // in the Trial it is not the story's: another name, and other words (on either page, and after a load)
-  function another(e) { const d = ENEMIES.wearer; if (!DEF || DEF.of !== d) DEF = { of: d, def: Object.assign({}, d, { name: TX.name, desc: TX.desc }) }; if (e.def === d) e.def = DEF.def; return e; }
+  function other() { const d = ENEMIES.wearer; if (!DEF || DEF.of !== d) DEF = { of: d, def: Object.assign({}, d, { name: TX.name, desc: TX.desc }) }; return DEF.def; }
+  function another(e) { if (e.def === ENEMIES.wearer) e.def = other(); return e; }
   const bursts = [], live = new Set();
   const VOICES = [0, 0.3, 0.7, 1.05, 1.5, 1.9, 2.4];
   function from(x, y, fn) { let was = null, on = false; try { was = SPATIAL.current; SPATIAL.current = { x, y }; on = true; } catch (err) { /* not placed */ } try { fn(); } finally { if (on) SPATIAL.current = was; } }
@@ -268,14 +272,14 @@ const WEARER226 = (() => {
       let p = null; try { p = distractionImpact(id); } catch (e) { /* none */ } const r = _td.apply(this, arguments);
       try { const d = typeof DISTRACTIONS !== 'undefined' && DISTRACTIONS[id]; if (r === true && p && d) for (const e of G.ents) if (alive(e) && e.state === 'chase' && !still(e) && hyp(e.x - p.x, e.y - p.y) <= d.hearing * (los(e.x, e.y, p.x, p.y) ? 1 : 0.35)) hear(e, { x: p.x, y: p.y, who: 'stone', t: 0 }); } catch (e) { warnOnce('stone', e); } return r;
     };
-    const _at = attack; attack = function () { const a = arguments, p = G.player; return dealt(keyOf(p), nameOf(currentWeapon()), cam().x, cam().y, () => _at.apply(this, a)); };
+    const _at = attack; attack = function () { const a = arguments, p = G.player; return dealt(keyOf(p), nameOf(currentWeapon()), cam().x, cam().y, () => _at.apply(this, a), true); };
     if (typeof partyHit === 'function') { const _ph = partyHit; partyHit = function () { const a = arguments; let e = null; try { e = partyEnt(); } catch (err) { /* nobody */ } e = e || cam(); return dealt('p:' + ((G.party && G.party.id) || ''), TX.friend, e.x, e.y, () => _ph.apply(this, a)); }; }
     const _cs = castSong; castSong = function (id) {
       if (isGuest()) return _cs.apply(this, arguments); const a = arguments, t0 = G.song.t, v0 = G.player.voice, s = SONGS[id], r = dealt('s:' + id, (s && s.name) || TX.song, cam().x, cam().y, () => _cs.apply(this, a)); try { if (s && G.song.t > 0 && G.song.t !== t0 && (G.player.voice < v0 || !(s.cost > 0))) sung(id, cam().x, cam().y); } catch (e) { warnOnce('song', e); } return r;
     };
     if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const _in = PARTNER19.input; PARTNER19.input = function (cmd) {
       const a = arguments, was = by, ps = K.PS(); by = 'guest';
-      try { if (!cmd || !ps || !ps.pp) return _in.apply(this, a); if (cmd.t === 'attack') return dealt(keyOf(ps.pp), nameOf(WEAPONS[ps.pp.weapons[ps.pp.weapon]]), ps.x, ps.y, () => _in.apply(this, a)); const r = _in.apply(this, a); if (cmd.t === 'song' && r && r.ok) sung(cmd.id, ps.x, ps.y); return r; } finally { by = was; }
+      try { if (!cmd || !ps || !ps.pp) return _in.apply(this, a); if (cmd.t === 'attack') return dealt(keyOf(ps.pp), nameOf(WEAPONS[ps.pp.weapons[ps.pp.weapon]]), ps.x, ps.y, () => _in.apply(this, a), true); const r = _in.apply(this, a); if (cmd.t === 'song' && r && r.ok) sung(cmd.id, ps.x, ps.y); return r; } finally { by = was; }
     }; }
     const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.state === 'play' && G.map && G.player) { tick(dt); const ps = live.size && !isGuest() ? PS() : null; if (ps && !ps.down) { let g = null; try { g = SY().guestHere(); } catch (e) { /* no link */ } steps('guest', ps.pp, g ? g.run : !!(ps.held && ps.held.run) && ps.spd > 0.5, ps.pp.armor && ps.pp.armor.feet === 'a_p114g_boots'); } } } catch (e) { warnOnce('tick', e); } return r; };
     const _dh = drawHUD; drawHUD = function () { try { draw(); } catch (e) { warnOnce('draw', e); } return _dh.apply(this, arguments); };
@@ -286,8 +290,8 @@ const WEARER226 = (() => {
     const _lm = loadMap; loadMap = function () { reset(); return _lm.apply(this, arguments); };
     const _rg = restoreGame; restoreGame = function () { reset(); return _rg.apply(this, arguments); };
   }
-  FIGHTS225.add('wearer', { step, code, heard, show, LISTS, last: () => TX.last });
+  FIGHTS225.add('wearer', { step, code, heard, show, takes, LISTS, last: () => TX.last });
   try { wire(); } catch (e) { warnOnce('wiring', e); }
-  return { sound, worth, another, marks, bursts, show, code, heard, reset, kindOf, B, TX, LISTS, DUR, st };
+  return { sound, worth, other, another, marks, bursts, show, code, heard, reset, kindOf, B, TX, LISTS, DUR, st };
 })();
 if (typeof window !== 'undefined') window.WEARER226 = WEARER226;
