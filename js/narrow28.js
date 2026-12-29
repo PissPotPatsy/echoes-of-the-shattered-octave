@@ -379,7 +379,8 @@ const NARROW28 = (function () {
   const inPatch = (x, y) => patches.some((p) => p.map === here() && d2(p.x, p.y, x, y) <= p.r * p.r);
   const playerInPatch = () => patches.length > 0 && hasG() && inPatch(cam().x, cam().y);
   let afraid = false;
-  const lanternLit = () => typeof UPG !== 'undefined' && !!UPG.lantern;
+  // a lantern that would draw a Quiet standing at (x, y): in your hand, or (Phase 226) where you or your companion set it down
+  const lanternLit = (x, y) => { if (typeof QUIET226 !== 'undefined' && QUIET226) return !!QUIET226.light(x, y, BAL.quietLanternR); const c = cam(); return typeof UPG !== 'undefined' && !!UPG.lantern && d2(x, y, c.x, c.y) < BAL.quietLanternR * BAL.quietLanternR; };
 
   // ================================================================ 7. the Listening Hour
   function lampPath(m) {
@@ -576,10 +577,10 @@ const NARROW28 = (function () {
           return undefined;
         }
         // a Quiet goes to a lit lantern
-        if (e.def && e.def.quiet && !e.passive && e.state === 'idle' && lanternLit() && d2(e.x, e.y, c.x, c.y) < BAL.quietLanternR * BAL.quietLanternR) {
+        if (e.def && e.def.quiet && !e.passive && e.state === 'idle' && lanternLit(e.x, e.y)) {
           e.state = 'chase'; e.alertT = 8;
           if (!G.map._n28quiet) { G.map._n28quiet = true; say(TX.quietLamp, 'warn', 4500); }
-        } else if (e.def && e.def.quiet && e.state === 'chase' && lanternLit() && d2(e.x, e.y, c.x, c.y) < BAL.quietLanternR * BAL.quietLanternR) e.alertT = Math.max(e.alertT || 0, 4);
+        } else if (e.def && e.def.quiet && e.state === 'chase' && lanternLit(e.x, e.y)) e.alertT = Math.max(e.alertT || 0, 4);
         // a dead patch: nothing in it hears, and nothing hears you in it
         if (patches.length && (inPatch(e.x, e.y) || playerInPatch())) {
           const n = G.noise; G.noise = -3;

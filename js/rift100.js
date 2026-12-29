@@ -1010,13 +1010,14 @@ const RIFT100 = (function () {
     const u = sClock % B.CYCLE;
     if (u < B.GAP0 || u > B.GAP1) { say(TX.notNow, '', 2500); return; }
     if (!fint('p100_words', 1)) { say(TX.noWords, 'warn', 6000); return; }
-    const wrongWay = (t) => () => { say(t, 'bad', 7000); sClock = 0; sStage = -1; const p = G.player; p.hp -= 8; G.hurtT = 0.2; try { Audio_.sfx.hurt(); } catch (e) { /* */ } if (p.hp <= 0) die(TX.strayName); };
+    const wrongWay = (t) => () => { say(t, 'bad', 7000); sClock = 0; sStage = -1; const p = G.player; p.hp -= 8; G.hurtT = 0.2; try { Audio_.sfx.hurt(); } catch (e) { /* */ } if (typeof STRAY226 !== 'undefined' && STRAY226) STRAY226.wrong(strayEnt()); if (p.hp <= 0) die(TX.strayName); };
     showEvent(TX.sayTitle, TX.sayBody, [
       { t: TX.sayWrong1, f: wrongWay(TX.wrong) }, { t: TX.sayRight, f: standDown }, { t: TX.sayWrong2, f: wrongWay(TX.hushed) }, { t: TX.sayNothing, f: () => { sClock = B.GAP1; } },
     ]);
   }
   function standDown() {
-    f().p100_stray = 1; sync();
+    f().p100_stray = 1; const e = strayEnt(); sync();
+    if (typeof STRAY226 !== 'undefined' && STRAY226) STRAY226.relieve(e);   // (Phase 226) where it stood, and not all at once at its post
     say(TX.stoodDown, 'good', 12000);
     try { if (typeof questXp === 'function') questXp(B.XP); } catch (e) { warnOnce('xp', e); }
     try { journal('side', TX.jStray); } catch (e) { warnOnce('journal', e); }
@@ -1040,8 +1041,7 @@ const RIFT100 = (function () {
     const u0 = sClock % B.CYCLE; sClock += dt; const u = sClock % B.CYCLE;
     const stage = u < 4 ? 0 : u < 8 ? 1 : u < B.GAP0 ? 2 : u < B.GAP1 ? 3 : 4;
     if (stage !== sStage || u < u0) { sStage = stage; say([TX.line1, TX.line2, TX.line3, TX.lineGap, TX.lineAgain][stage], stage === 3 ? 'warn' : '', stage === 3 ? 4000 : 3600); }
-    // while it waits for the line it does not strike
-    if (stage === 3) e.cool = Math.max(e.cool || 0, 1.2);
+    // (while it waits for the line it does not strike: js/stray226.js, which has a blow for each line and none for the last)
     void p;
   }
   function tick(dt) {

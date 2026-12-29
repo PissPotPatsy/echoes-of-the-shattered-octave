@@ -36,7 +36,6 @@
     singAria: 'Tap to sing the last song again; hold to open the Song-book',
     moreAria: 'More: run, throw, weapon, the Song-book, the lantern and the pony',
     lantern: 'Lantern', lanternAria: 'Light or douse your lantern', pony: 'Pony', ponyAria: 'Get up on your pony, or down off her',
-    lit: 'You light the lantern.', doused: 'You douse the lantern.',
     opt: 'Phone layout', optHint: 'the picture fills the screen, the buttons under the left thumb, and one Menu button in place of the buttons on the bar',
     on: 'On', off: 'Off',
     labels: { CHAR: 'Character', INV: 'Inventory', SONG: 'Song-book', LOG: 'Logbook', MAP: 'Map', REST: 'Rest', NAMES: 'Names', HELP: 'How to play', MURMUR: 'Murmur', SAVE: 'Save and options' },
@@ -101,14 +100,16 @@
     hud.appendChild(el('button', { id: 'p131-sing', class: 'tb', 'aria-label': TX.singAria }, `${TX.sing}<small id="p131-sing-n"></small>`));
     const tray = el('div', { id: 'p131-tray' });
     tray.appendChild(el('button', { id: 'p131-wep2', class: 'tb', 'aria-label': TX.weaponAria }, TX.weapon));
-    tray.appendChild(el('button', { id: 'p131-lamp', class: 'tb', 'aria-label': TX.lanternAria }, TX.lantern));
+    tray.appendChild(el('button', { id: 'p131-lamp', class: 'tb', 'aria-label': LANTERN226.TX.aria }, `${TX.lantern}<small id="p131-lamp-n"></small>`));
     tray.appendChild(el('button', { id: 'p131-pony', class: 'tb', 'aria-label': TX.ponyAria }, TX.pony));
     hud.appendChild(tray);
     game.insertBefore(left, ui); game.insertBefore(hud, ui);
     tbtn('#p131-menu', null, openSheet); tbtn('#p131-menu2', null, openSheet);
     tbtn('#p131-wep', null, swapWeapon); tbtn('#p131-wep2', null, () => { swapWeapon(); closeTray(); });
     tbtn('#p131-more', null, () => { st.tray = !st.tray; st.trayT = 0; hud.classList.toggle('tray', st.tray); });
-    tbtn('#p131-lamp', null, () => { lantern(); closeTray(); });
+    // the lantern, as the U key does (js/lighting.js LANTERN226): a tap lights it or puts it out, held it is set down
+    const lp = LANTERN226.press(true); tbtn('#p131-lamp', () => { if (G.state === 'play') lp.start(); }, () => { if (G.state === 'play') lp.end(); closeTray(); });
+    $('#p131-lamp').addEventListener('pointercancel', () => lp.drop());
     tbtn('#p131-pony', null, () => { pony(); closeTray(); });
     // Block: held, the guard stays up (js/guard.js turns aside a blow in the first instant and halves it after)
     tbtn('#p131-block', () => { st.blockHeld = true; guard(); }, null);
@@ -123,8 +124,7 @@
     return true;
   }
   function swapWeapon() { if (typeof cycleWeapon === 'function') cycleWeapon(1); }
-  // the lantern, as the U key does (js/lighting.js); the pony, as the X key does (js/mounts84.js: up when she is by you, down when you ride)
-  function lantern() { try { if (typeof UPG === 'undefined' || G.state !== 'play') return; UPG.lantern = !UPG.lantern; if (typeof msg === 'function') msg(tr(UPG.lantern ? TX.lit : TX.doused), 'info', 1400); } catch (e) { /* no lantern */ } }
+  // the pony, as the X key does (js/mounts84.js: up when she is by you, down when you ride)
   function pony() { try { if (typeof MOUNTS84 !== 'undefined' && G.state === 'play' && MOUNTS84.pony()) MOUNTS84.getUp(); } catch (e) { /* no pony */ } }
   function guard() { try { if (typeof triggerBlock === 'function' && G.state === 'play') triggerBlock(); } catch (e) { /* no guard */ } }
   function closeTray() { st.tray = false; const h = $('#p131-hud'); if (h) h.classList.remove('tray'); }
@@ -238,6 +238,7 @@
       if (st.singT && !st.singHold && performance.now() - st.singT > 450) { st.singHold = true; st.singT = 0; const s = $('#p131-sing'); if (s) s.classList.remove('held'); openBook(); }
       const n = $('#p131-sing-n'), id = G.player ? songNow() : null, nm = id && typeof SONGS !== 'undefined' && SONGS[id] ? SONGS[id].name : '';
       if (n && n.textContent !== nm) { n.textContent = nm; xlate(n); }
+      const ln = $('#p131-lamp-n'), lw = LANTERN226.S.down ? LANTERN226.TX.take : UPG.lantern ? LANTERN226.TX.hold : ''; if (ln && ln.textContent !== lw) ln.textContent = lw;
       if (st.tray && show) { st.trayT += 1; if (st.trayT > 60 * 6) closeTray(); }
     }
     if (!show) { st.blockHeld = false; if (st.tray) closeTray(); }
