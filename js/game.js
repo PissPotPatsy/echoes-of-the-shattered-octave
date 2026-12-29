@@ -419,7 +419,7 @@ function tickDistractions(dt) {
 // ---------------------------------------------------------------- bodies (current-visit visuals, never saved as loot or enemies)
 function bodyReachable(body) {
   const c = Engine.cam;
-  return !!(body && body.corpse && !body.dead && (!body.hidden || body.stashedIn) && G.ents.includes(body) &&
+  return !!(body && body.corpse && !bodiless(body) && !body.dead && (!body.hidden || body.stashedIn) && G.ents.includes(body) &&
     dist2(c.x, c.y, body.x, body.y) <= 1.8 ** 2 && los(c.x, c.y, body.x, body.y));
 }
 function bodyTarget() {
@@ -486,7 +486,7 @@ function tickBodies(dt) {
     }
   }
   G.bodyScanT = (G.bodyScanT || 0) - dt; if (G.bodyScanT > 0) return; G.bodyScanT = 0.25;
-  const bodies = G.ents.filter(e => e.corpse && !e.dead && !e.hidden);
+  const bodies = G.ents.filter(e => e.corpse && !bodiless(e) && !e.dead && !e.hidden);
   if (!bodies.length) return;
   const patrols = G.ents.filter(bodyPatrol);
   for (const remains of bodies) {
@@ -743,6 +743,8 @@ function dropLoot(e) {
   const L = LOOT[e.type]; if (!L || Math.random() > L.chance + G.player.attrs.Luck / 1000) return;
   const id = pickWeighted(L.table), it = ITEMS[id];
   let x = e.x, y = e.y; for (let k = 0; k < 8; k++) { const a = Math.random() * 6.28, rr = 0.25 + Math.random() * 0.3; if (!G.map.isBlocked((e.x + Math.cos(a) * rr) | 0, (e.y + Math.sin(a) * rr) | 0)) { x = e.x + Math.cos(a) * rr; y = e.y + Math.sin(a) * rr; break; } }
+  // (Phase 226) a Quiet never wore or carried anything. What lies there was somebody's it had lain over; only the frost shows where
+  if (e.def.quiet && Engine.sprites.q226_left) { G.ents.push(hydrate({ kind: 'item', item: id, sprite: 'q226_left', x, y, scale: 0.3, yOff: 0, solid: false })); msg('Something small lies in the frost where it was. It was somebody\'s, once.', '', 3200); return; }
   G.ents.push(hydrate({ kind: 'item', item: id, sprite: it.sprite || 'gear', x, y, scale: 0.35, yOff: 0, solid: false }));
   msg(`Something falls from ${theName(e.def.name, false)}.`, '', 2200);
 }

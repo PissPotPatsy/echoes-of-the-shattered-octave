@@ -52,6 +52,12 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
   // a move painted from a few poses, with its own clock (wv) running evenly under them, `rate` over the whole of it
   const seq = (F, num, n, rate, keys, x) => { const D = { NUM: ['lean', 'fwd', 'sway', 'twC', 'headPitch', 'headYaw', 'turn', 'sink'].concat(num), REST: F.REST }, K0 = keys.map(([u, q]) => [u, F.G(q)]), out = []; for (let i = 0; i < n; i++) { const u = i / (n - 1), q = MOVES203.poseAt({ keys: K0 }, u, D); q.wv = u * rate; for (const k in x && x.also || {}) q[k] = x.also[k](u, q); out.push([u, q]); } return Object.assign({ n, lin: true, keys: out }, x && x.set); };
   const run = (F, n, k, f, x) => { const keys = []; for (let i = 0; i <= k; i++) keys.push([i / k, F.G(f(i / k))]); return Object.assign({ n, lin: true, keys }, x || {}); };
+  // the foot of a heap, or of a thing coming through the floor, is no straight line: what lies nearer the sides of it lies further off. up: how far (painting pixels)
+  const rounded = (s, up) => { const w = s.w, h = s.h, d = s.data; let a = w, b = -1; for (let y = Math.max(0, h - 24); y < h; y++) for (let x = 0; x < w; x++) if (d[y * w + x]) { if (x < a) a = x; if (x > b) b = x; } if (b < a) return s; const mid = (a + b) / 2, half = (b - a) / 2 + 1, out = d.slice(), em = s.emit && s.emit.slice();
+    for (let x = a; x <= b; x++) { const u = (x - mid) / half, q = Math.round(2 * up * (1 - Math.sqrt(Math.max(0, 1 - u * u))) + 2.5 * noise(x >> 1, 3) + 3 * noise(x >> 3, 5)); for (let y = Math.max(0, h - q); y < h; y++) { out[y * w + x] = 0; if (em) em[y * w + x] = 0; } }
+    // (and a hair's breadth of cloth lying flat is no line along the ground)
+    for (let x = 0; x < w; x++) { let y = h - 1; while (y >= 0 && !out[y * w + x]) y--; let n = 0; while (y - n >= 0 && out[(y - n) * w + x]) n++; if (n && n < 5) for (let k = 0; k < n; k++) out[(y - k) * w + x] = 0; }
+    return Object.assign({}, s, { data: out, emit: em || s.emit, _mask: em || s._mask }); };
   const LIFTS = 2.2; let WAY = null;   // (seconds everything is lifted for)
   const LEGS = { legL: { a: 0, k: 0.04, f: 0 }, legR: { a: 0, k: 0.04, f: 0 } };
 
@@ -83,6 +89,13 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
       // the tatters: leaves of the same cloth, frayed, with a lilac thread along the edge
       TAT.forEach((t, i) => { const [sx, sy] = FROM[i % FROM.length], half = t.len / 2, leaf = (x, y) => { const u = y / t.len, w = t.w * (0.62 + 0.38 * sin(PI * Math.min(1, 0.15 + u * 1.3))) * (1 - Math.max(0, u - 0.35) ** 2 * 2.1) * (0.8 + 0.36 * noise(Math.floor(y / 1.5), i * 7)); const s = x - 1.4 * sin(u * 4 + i) * u; if (Math.abs(s) > w || u > 1) return null; const c = near(sx + s, sy + (y % 34), 48) || rgb(40, 34, 40), e = Math.abs(s) > w - 0.8 && noise(Math.floor(y), i) > 0.3; return [e ? rgb(98 - 20 * u, 82 - 18 * u, 108 - 14 * u) : dim(c, 1.12), 0.9]; };
         cut('ta' + i, 2 * t.w + 3, half + 3, [t.w + 1.5, 1.5], (x, y) => leaf(x - t.w - 1.5, Math.max(0, y - 1.5))); cut('tb' + i, 2 * t.w + 3, half + 2, [t.w + 1.5, 1.5], (x, y) => leaf(x - t.w - 1.5, y - 1.5 + half)); });
+      // a little light of its own, in two strengths: along the lip of the bell and down the edges of the crack, and in the bones of its hands
+      // (at rest only a thread of it: the last line of the lip, and a little of the bone)
+      for (const k of [0, 1]) {
+        const lamp = (c, by) => (Math.max(c & 255, c >>> 8 & 255) < 58 ? 0 : dim(c, by));
+        cut('rim' + k, 32, 38, [16, 41], (x, y) => { x += 32; y += 1; const c = at(x, y), lip = k ? y > 24.5 && y < 33.5 : y > 28.4 && y < 31, cr = k && Math.abs(x - 48.5) < 5 && y > 5; if (!c || y > 33.5 || Math.abs(x - 48) > hw(y) || !(lip || cr)) return null; const q = lamp(c, k ? (lip ? 0.95 : 0.8) : 0.92); return q ? [q, oval(x, y, hw(y), 0.98) + 0.7] : null; }); lit('rim' + k);
+        for (const s of ['R', 'L']) { cut('hl' + k + s, 22, 58, s === 'R' ? [15, 1] : [7, 1], (x, y, X, Y) => { x += s === 'R' ? 0 : 74; y += 97; const c = at(x, y); if (!c || y < 103 || !bone(x, y) || (!k && noise(X >> 1, Y >> 2) < 0.62)) return null; const q = lamp(c, k ? 0.92 : 0.8); return q ? [q, 2.7] : null; }); lit('hl' + k + s); }
+      }
       // the shroud: a sheet of it to each arm, only there while it is spread
       for (const s of ['R', 'L']) cut('wing' + s, 62, 84, [s === 'R' ? 61 : 1, 2], (x, y) => { const a = s === 'R' ? 61 - x : x, end = 62 + 14 * noise(Math.floor(a / 3), 5) - a * 0.18 + (Math.floor(a / 9) % 2) * 7; if (y > end || y < 1.5 + 5 * sin(PI * clamp(a / 60, 0, 1)) + 2 * noise(Math.floor(a / 2), 9)) return null; const c = near(22 + (a * 0.86) % 52, 118 + y, 48); return c ? [dim(c, y > end - 1.2 ? 1.7 : 1), 1] : null; }, { back: 'mirror' });
       // its choir: the painting's own small faces, and each again with its mouth open
@@ -93,7 +106,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
       const CR = [[...line(3, 48, 49, 1.6, 9, 0.8), ...line(9, 47, 63, 2.7, 5, 0.6), ...line(11, 49, 63, 0.3, 5, 0.6)], [...line(3, 48, 49, 1.6, 17, 1), ...line(9, 47, 63, 2.7, 6, 0.8), ...line(11, 49, 63, 0.3, 6, 0.8), ...line(17, 49, 80, 2.5, 6, 0.7), ...line(23, 49, 84, 0.7, 6, 0.7), ...line(31, 46, 52, -2.7, 6, 0.6), ...line(37, 50, 52, -0.4, 6, 0.6)]], CH = [[...line(41, 47, 18, 2.5, 4, 0.7)], [...line(41, 47, 18, 2.5, 6, 0.8), ...line(47, 50, 12, 0.7, 6, 0.8), ...line(53, 46, 8, 2.2, 5, 0.6), ...line(59, 50, 24, 0.3, 4, 0.7)]];
       for (const k of [0, 1]) { const crack = (n, w, h, x0, y0, L, th, px, py) => { cut(n, w, h, [px - x0, py - y0], (x, y) => { x += x0; y += y0; if (!at(x, y)) return null; let d = 9; for (const [a, b, c, e, r] of L) d = Math.min(d, dseg(x, y, a, b, c, e) / r); return d < 1 ? [rgb(206, 188, 250), th(x, y) + 0.9] : null; }); }; crack('ct' + k, 42, 72, 27, 44, CR[k], (x, y) => oval(x, y, 21, y < 57 ? 0.74 : 0.78 - (y - 50) * 0.002), 48, 112); crack('ch' + k, 32, 34, 32, 1, CH[k], (x, y) => oval(x, y, hw(y), 0.98), 48, 42); }
     }
-    const NUM = ['wv', 'sing', 'inn', 'out', 'up', 'trail', 'wing', 'over', 'cr', 'apart', 'burst', 'bell', 'puddle'];
+    const NUM = ['wv', 'sing', 'inn', 'out', 'up', 'trail', 'wing', 'over', 'cr', 'apart', 'burst', 'bell', 'puddle', 'lum'];
     function bones(T, P, c) {
       const { K, add, mv, mm, rz, rx } = c, V = B.V, w = P.wv || 0, inn = P.inn || 0, out = P.out || 0, up = P.up || 0, trail = P.trail || 0, burst = P.burst || 0, tor = T.torso, hd = T.head, lean = P.lean || 0, wing = P.wing || 0, swing = P.over || 0;
       const put = (n, R, at, fray) => { const q = B.CUT[n]; if (q && !(fray >= 1)) T[n] = { R, c: at, j0: q.j0, fray: fray || 0 }; };
@@ -104,6 +117,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
       const front = (x, y, f) => add(placed(c, tor, V(x, y)), mv(tor.R, [0, f * K, 0])), sing = P.sing || 0;
       FACES.forEach(([x, y], i) => { const open = sing > 0 && sin(w * 1.7 + i * 2.3) > 1 - 2 * sing, go = burst, at = front(x, y, 14.6 - Math.abs(x - 48) * 0.35 + 34 * go), d = (i * 5) % 8; at[0] += go * 46 * K * cos(d * 0.8); at[2] += go * K * (30 + 40 * sin(d * 0.8 + 0.4)); put((open ? 'fo' : 'fs') + i, mm(tor.R, mm(rx(open ? -0.14 : 0), ry(0.1 * sin(w + i)))), at, Math.max(0, go * 1.7 - 0.7)); });
       const cr = P.cr || 0; if (cr) { const k = cr > 1.5 ? 1 : 0; put('ct' + k, tor.R, tor.c, torn); put('ch' + k, T.head.R, T.head.c); }
+      { const k = (P.lum || 0) >= 0.5 ? 1 : 0; put('rim' + k, T.head.R, T.head.c, torn); if (torn < 0.05) for (const s of ['R', 'L']) { const f = T['armF' + s]; put('hl' + k + s, f.R, f.c); } }
       const lineOf = (s) => { const e = T['armU' + s], f = T['armF' + s], a = e.c, b = f.c, h = placed(c, f, V(...J['hand' + s])); return { a, b, h }; }, AR = { R: lineOf('R'), L: lineOf('L') };
       for (const s of ['R', 'L']) { const A = AR[s], sg = s === 'R' ? -1 : 1, d = nrm(c.sub(A.b, A.a)); put('drape' + s, along(nrm([d[0] * 0.18 + sg * 0.12 * out, d[1] * 0.25 - trail * 0.5, -1]), nrm([0.2 * sg, 1, 0])), A.b, torn);
         if (wing >= 0.5) {   // the sheet runs from the shoulder out along the arm; thrown over, it hangs from both hands before it, from the middle out
@@ -131,10 +145,11 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
     const crackOf = (e) => { try { if (typeof ENEMY_FX === 'undefined' || GFX.enemyFx === false || e.kind !== 'enemy') return ''; const p = ENEMY_FX.phaseOf(e); return p === 2 || (p === 1 && (e._fxT || 0) > 0.55) ? 'Cb' : p === 1 ? 'Ca' : ''; } catch (err) { return ''; } };
     const F0 = make({ key: 'requiem', sprite: 'requiem', w: W0, h: H0, cx: CX, J, hipZ: 94, grip: [7, 125, 7, 140], sits: true, die: 3.8, faces: true, num: NUM, barrel: {}, states: { Ca: { cr: 1 }, Cb: { cr: 2 } }, state: crackOf, onDeath: (g, e) => { if (e) g.m203as = 'deathCb'; },
       parts: [['torso', 'torso', [[48, 40, 48, 110, 20]], { cap: 17 }], ['head', 'head', [[48, 4, 48, 30, 12]], { cap: 17 }], ['armUR', 'armUR', [[24, 62, 15, 98, 8]], { cap: 7 }], ['armFR', 'armFR', [[13, 106, 6, 148, 6]], { cap: 3 }], ['armUL', 'armUL', [[72, 62, 81, 98, 8]], { cap: 7 }], ['armFL', 'armFL', [[83, 106, 90, 148, 6]], { cap: 3 }]],
-      ghosts: [], over: PAGES(4), touch, rig: { bones, isle: 60, emit: (r, g, b, x, y) => { if (!M0 || x < W0 * 2) return false; const o = M0.owner[y * M0.W + x]; return GLOW.has(o) && r > 40; } },
+      ghosts: [], over: PAGES(5), touch, rig: { bones, isle: 60, emit: (r, g, b, x, y) => { if (!M0 || x < W0 * 2) return false; const o = M0.owner[y * M0.W + x]; return GLOW.has(o) && r > 26; } },
       guard: (F) => { Object.assign(F.STILL, { sink: -2 }); return HANDS(F, Object.assign({ twC: 0, lean: 0.03, headPitch: 0.05, sink: -2 }, LEGS), [16, 6, -64]); },
       moves(F) {
         const mk = (n, rate, keys, x) => seq(F, NUM, n, rate, keys, x), H = (q, r, l, pr, pl) => HANDS(F, q, r, l, pr, pl), OUT = [0.75, -0.35, -0.55], UPP = [0.8, -0.3, -0.2], REST = H({ sing: 0.35, lean: 0.03, headPitch: 0.05, sink: -2 }, [16, 6, -64]);
+        const LUM = { also: { lum: () => 1 } };   // (the acts that must be read in the dark)
         const drift = (n, period, o, r, l) => run(F, n, 8, (u) => { const s = sin(u * 2 * PI), k = cos(u * 2 * PI); return H(Object.assign({ wv: u * 2 * PI, sing: 0.35, lean: 0.03 + 0.012 * s, headPitch: 0.05 + 0.02 * k, sink: -3 - 2 * s }, typeof o === 'function' ? o(u) : o), r ? r(u) : [16 + s, 6 + s, -64 + k], l && l(u)); }, { loop: true, period });
         const GON = (o, r) => H(Object.assign({ inn: 1, sing: 0.7, lean: 0.06, headPitch: 0.16, sink: -5 }, o), r || [13, 40, -26], null, OUT), AJAR = H({ sing: 1, sink: -9, lean: 0.02, headPitch: -0.05, out: 0.3 }, [26, 38, -6], null, OUT), SHUT = H({ inn: 0.35, sing: 1, lean: 0.28, fwd: 7, headPitch: 0.32, sink: 1 }, [-19, 47, -24], [-19, 47, -22], OUT);
         // the naming: a stride to each name, longer each time; then it stands up into it. The hands come nearer to one another with every one
@@ -149,13 +164,13 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
         const FLY = H({ sing: 1, up: 0.9, out: 0.4, sink: -20, headPitch: -0.5, lean: -0.12 }, [40, 6, 18], [42, 6, 14], UPP), HEAP = H({ sing: 0, burst: 1, apart: 0.12, bell: 1, sink: 142, lean: 0.3, headPitch: 0.2, puddle: 1 }, [22, 26, -13], [30, 8, -14], [0.8, 0.2, 0.6]);
         return {
           idle: drift(8, 4.4), ready: drift(8, 3.4), alert: F.pose(3, [[0, F.G({ sing: 0.35 })], [1, F.G({ wv: 0.5, sing: 0.35 })]]), walk: drift(8, 1, { trail: 0.7, lean: 0.11 }),
-          gone: mk(26, 26, [[0, REST], [0.2, GON({ sink: -9, headPitch: -0.05, inn: 0.8 }, [24, 34, -12])], [0.29, GON()], [0.6, GON({ sway: 1.5 }, [15, 42, -23])], [0.86, GON({ sink: -7, sway: -1 }, [17, 44, -20])], [1, GON({ sink: -8 }, [20, 43, -16])]]),
-          close: mk(12, 4, [[0, GON({ inn: 0.6 }, [20, 43, -16])], [0.25, AJAR], [0.5, SHUT], [0.7, SHUT], [1, REST]]),
+          gone: mk(26, 26, [[0, REST], [0.2, GON({ sink: -9, headPitch: -0.05, inn: 0.8 }, [24, 34, -12])], [0.29, GON()], [0.6, GON({ sway: 1.5 }, [15, 42, -23])], [0.86, GON({ sink: -7, sway: -1 }, [17, 44, -20])], [1, GON({ sink: -8 }, [20, 43, -16])]], LUM),
+          close: mk(12, 4, [[0, GON({ inn: 0.6 }, [20, 43, -16])], [0.25, AJAR], [0.5, SHUT], [0.7, SHUT], [1, REST]], LUM),
           left: LEFT(1), leftB: LEFT(-1),
           walkleft: drift(8, 1, { trail: 0.7, lean: 0.13, sing: 0.6, headPitch: 0.12 }, (u) => [14, 2, -64], (u) => [2 + 2 * sin(u * 2 * PI), 54, -14]),
-          name: mk(40, 24, NAME), lower: mk(18, 7, [[0, REST], [0.26, BOW], [0.4, Object.assign({}, BOW, { sink: 9, puddle: 1 })], [0.66, GONE], [1, GONE]]),
-          rise: mk(16, 9, [[0, Object.assign({}, REACH, { sink: 236 })], [0.12, REACH], [0.3, BURST], [0.5, BURST], [1, REST]]),
-          cover: mk(30, 22, [[0, REST], [0.14, WIDE({ wing: 0.45, out: 0.4, sink: -9 })], [0.27, WIDE()], [0.36, WIDE({ sink: -18 })], [0.52, OVER], [0.7, Object.assign({}, OVER, { sink: -9, sway: 2 })], [0.91, OVER], [0.96, WIDE({ wing: 0.3, out: 0.3, sink: -6 })], [1, REST]]),
+          name: mk(40, 24, NAME, LUM), lower: mk(18, 7, [[0, REST], [0.26, BOW], [0.4, Object.assign({}, BOW, { sink: 9, puddle: 1 })], [0.66, GONE], [1, GONE]]),
+          rise: mk(16, 9, [[0, Object.assign({}, REACH, { sink: 236 })], [0.12, REACH], [0.3, BURST], [0.5, BURST], [1, REST]], LUM),
+          cover: mk(30, 22, [[0, REST], [0.14, WIDE({ wing: 0.45, out: 0.4, sink: -9 })], [0.27, WIDE()], [0.36, WIDE({ sink: -18 })], [0.52, OVER], [0.7, Object.assign({}, OVER, { sink: -9, sway: 2 })], [0.91, OVER], [0.96, WIDE({ wing: 0.3, out: 0.3, sink: -6 })], [1, REST]], LUM),
           wait: still(mk(21, 0.8, [[0, REST], [0.1, HARK()], [1, HARK()]]), 0.1),
           lifts: mk(24, 11, [[0, REST], [0.12, H({ sing: 0.6, up: 0.3, sink: -6, headPitch: -0.1 }, [20, 8, -40], null, OUT)], [0.4, LIFT], [0.68, LIFT], [1, HARK()]]),
           flinchBack: flinch({ lean: -0.16, headPitch: -0.25, trail: -0.4 }), flinchL: flinch({ sway: -6, twC: 0.3, headYaw: 0.3 }), flinchR: flinch({ sway: 6, twC: -0.3, headYaw: -0.3 }),
@@ -165,10 +180,11 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
         };
       },
       LT: { title: 'What the Office was sung in', lead: 'A bell, cracked from the lip to the crown, and a heap of mourning cloth. You lift the cloth. There are no faces in it.', empty: 'A cracked bell, and a heap of cloth. It is quiet.', label: 'A cracked bell in a heap of cloth (search)' } });
+    F0.fig.after = (s, m, i) => { const k = /^(lower|rise|death)/.exec(m); if (!k) return s; const u = i / (F0.MOVES[m].n - 1), up = k[0] === 'lower' ? 7 * step(u, 0.36, 0.45) : k[0] === 'rise' ? 7 * (1 - step(u, 0.14, 0.24)) : 9 * step(u, 0.62, 0.74); return up > 0.5 && s.h > 4 ? rounded(s, up) : s; };
     // which way it is turning; and the pictures that follow from how it goes and not from its act
     const way = (e, M) => { const h = Number.isFinite(e.m222f) ? e.m222f : e.facing || 0, d = M.h226 == null ? 0 : Math.atan2(sin(h - M.h226), cos(h - M.h226)); M.h226 = h; if (Math.abs(d) > 1e-4) M.d226 = d > 0 ? 1 : -1; return M.d226 || 1; }; WAY = way;
     const ch = F0.fig.choose; F0.fig.choose = (e, dt) => {
-      const r = ch(e, dt), M = e._m; if (!r || !M) return r; const d = way(e, M), sfx = /C[ab]$/.test(r.mv) ? r.mv.slice(-2) : '', mv = sfx ? r.mv.slice(0, -2) : r.mv, MV = F0.MOVES, sung = !!(G.flags && G.flags.coda_sung);
+      const r = ch(e, dt), M = e._m; if (!r || !M) return r; e.animGlow = Math.max(e.animGlow || 0, 0.3); const d = way(e, M), sfx = /C[ab]$/.test(r.mv) ? r.mv.slice(-2) : '', mv = sfx ? r.mv.slice(0, -2) : r.mv, MV = F0.MOVES, sung = !!(G.flags && G.flags.coda_sung);
       if (sung && M.sung226 === false) M.lift226 = LIFTS; M.sung226 = sung; if (M.lift226 > 0) { M.lift226 -= dt; if (mv === 'wait') { const n = MV.lifts.n; return { mv: 'lifts' + sfx, i: clamp(Math.round((1 - M.lift226 / LIFTS) * (n - 1)), 0, n - 1) }; } }
       if (mv === 'left') { if (r.i >= MV.left.n - 1 && (e._spd || 0) > 0.12) { M.ph = (M.ph || 0) + e._spd * dt / 1.15; const n = MV.walkleft.n; return { mv: 'walkleft' + sfx, i: Math.floor((((M.ph % 1) + 1) % 1) * n) % n }; } if (d < 0) return { mv: 'leftB' + sfx, i: r.i }; }
       return r;
@@ -263,6 +279,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
         };
       },
       LT: { title: 'The Weaver\'s robe', lead: 'You turn the robe over. It is threads, and every one of them is only a thread.', empty: 'It is a robe, and a great many threads.', label: 'The Phantom Weaver\'s robe (search)' } });
+    F0.fig.after = (s, m, i) => { const up = m === 'death' ? 11 * step(i / (F0.MOVES.death.n - 1), 0.55, 0.72) : 0; return up > 0.5 ? rounded(s, up) : s; };
     // its feet stay where they are put: a whole turn of its six legs carries it 43 of the painting's pixels to each half
     const ch = F0.fig.choose, CYCLE = 2 * STEP / 0.58 / H0; F0.fig.choose = (e, dt) => { const r = ch(e, dt), M = e._m; if (!r || !M) return r; if (r.mv === 'walk') { M.gp226 = (M.gp226 || 0) + (e._spd || 0) * dt / (CYCLE * (e.scale || 1)); const n = F0.MOVES.walk.n; return { mv: 'walk', i: Math.floor((M.gp226 % 1) * n) % n }; } return r; };
   }
@@ -278,10 +295,12 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
       for (const s of ['R', 'L']) { const X = (x) => (s === 'R' ? x : 66 - x), o = { e: 3, depth: 1.15 };   // (the hands are left out: it ends in smoke)
         limb(B, 'a' + s, [X(19), 44], [X(12), 68], 6.8, o); limb(B, 'b' + s, [X(12), 67], [X(7.5), 94], 6.2, Object.assign({}, o, { e: 2, thin: true, ok: (x, y, q, t, l) => Math.abs(q) < 6.2 * (1.05 - 0.75 * t / l) }));
         limb(B, 'c' + s, [X(25), 92], [X(22.5), 122], 9, o); limb(B, 'd' + s, [X(22.5), 121], [X(20.5), 157], 8.6, Object.assign({}, o, { thin: true, ok: (x, y, q, t, l) => Math.abs(q) < 8.6 * (1.05 - 0.55 * t / l) })); }
+      // what it comes to in the water: a small pool of itself, in two halves, that swells a little in the middle
+      for (const s of ['R', 'L']) cut('p' + s, 58, 42, [s === 'R' ? 57 : 1, 41], (x, y) => { const X = s === 'R' ? 57 - x : x - 1, z = 41 - y - 9, u = X / (56 - 3 * noise(Math.floor(z / 3), 7)), o = Math.sqrt(Math.max(0, 1 - u * u)), top = 10 * o + 13 * Math.exp(-(((X - (s === 'L' ? 6 : -6)) / 15) ** 2)); return X >= -0.6 && u < 1 && z <= top && z >= -8 * o ? [rgb(20, 16, 14), z > 10 ? 15 : Math.max(2, 44 * o)] : null; });
       // "with a sort of fringe along its underside that moved"
       for (let i = 0; i < FR; i++) for (const k of [0, 1]) cut('f' + i + k, 7, 17, [3.5, 1.5], (x, y) => { const t = (y - 1.5) / 14; return Math.abs(x - 3.5) < (k ? 2.4 : 3) * (k ? 1 - 0.7 * t : 1) ? [rgb(20, 16, 14), k ? 1.4 : 2] : null; });
     }
-    const NUM = ['wv', 'c0', 'c1', 'c2', 'c3', 'y0', 'y3', 'up', 'fd', 'hug', 'drop', 'tail', 'open', 'rip', 'thin', 'fat', 'slack'];
+    const NUM = ['wv', 'c0', 'c1', 'c2', 'c3', 'y0', 'y3', 'up', 'fd', 'hug', 'drop', 'tail', 'open', 'rip', 'thin', 'fat', 'slack', 'pool', 'cold'];
     function bones(T, P, c) {
       const { K, add, mv, mm, rz, rx } = c, w = P.wv || 0, hug = P.hug || 0, drop = P.drop || 0, tail = P.tail || 0, open = P.open || 0, rip = P.rip || 0, slack = P.slack || 0, put = (n, R, at) => { T[n] = { R, c: at, j0: B.CUT[n].j0 }; }, D = [0, 0, -1];
       const lie = (at, d, l) => { if (at[2] + d[2] * l > 1.5 * K) return nrm(d); const z = clamp((1.5 * K - at[2]) / l, -0.97, 0.97), f = Math.hypot(d[0], d[1]) || 1, g = Math.sqrt(1 - z * z); return [(d[0] || 0.1) / f * g, (d[1] || 0.1) / f * g, z]; };
@@ -298,6 +317,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
       for (let i = 0; i < FR; i++) { const a = (i + 0.5) / FR * 2 * PI, j = i % 2 ? 2 : 1, o = nrm(mv(R[j], [cos(a), sin(a), 0])), b = add(pos[j], mv(R[j], [cos(a) * (j === 2 ? 16 : 12) * K, sin(a) * 8 * K, (j === 2 ? 5 : 3) * K])); let p = b;
         for (const k of [0, 1]) { const v = sin(w * 1.3 + i * 2.1 - k * 1.3), g = (0.42 + 0.7 * open) * (1 - 0.5 * drop); const d = lie(p, nrm([o[0] * g + 0.16 * v, o[1] * g + 0.14 * cos(w + i * 1.7 - k) - 0.7 * tail, -1 + 0.5 * open - 0.35 * o[2]]), 14 * K); put('f' + i + k, along(d, o), p); p = add(p, [d[0] * 14 * K, d[1] * 14 * K, d[2] * 14 * K]); } }
       for (const b of ['torso', 'head', 'armUR', 'armFR', 'armUL', 'armFL']) delete T[b];
+      if (P.pool >= 0.5) { for (const k in T) if (B.CUT[k]) delete T[k]; for (const s of ['R', 'L']) put('p' + s, [1, 0, 0, 0, 1, 0, 0, 0, 1], [0, 0, 2.5 * K]); }
     }
 
     // ---- smoke. From its own outline inward the painting is: a frayed taupe line, a dark one, another, and then black; and here it
@@ -311,7 +331,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
       for (let y = 0, i = 0; y < CH; y++) for (let x = 0; x < CW; x++, i++) { CN[i] = sn(x * 0.043 + y * 0.029 + 7) + sn(y * 0.05 - x * 0.03 + 15); CG[i] = 0.75 + 0.5 * sn(y * 0.07 + x * 0.045 + 21); CT[i] = 0.5 + 0.5 * sn(x * 0.11 + y * 0.07 + 30); }
     }
     function smoke(s, ph, o) {
-      const w = s.w, h = s.h, W = w + 2 * PAD, H = h + PAD, n = W * H, th = ph / 6 * 2 * PI, sd = new Float32Array(n), out = new Uint32Array(n), thin = o.thin || 0, more = 1 + 1.4 * thin, foot = o.foot, fat = o.fat || 0;
+      const w = s.w, h = s.h, W = w + 2 * PAD, H = h + PAD, n = W * H, th = ph / 6 * 2 * PI, sd = new Float32Array(n), out = new Uint32Array(n), thin = o.thin || 0, more = 1 + 1.4 * thin, foot = o.foot, fat = o.fat || 0, cold = o.cold || 0;
       // how far each point is from its outline: more than nothing within, less than nothing without. (Phase 226, the cost: one going over
       // for both, in a border that counts for nothing)
       const V = W + 2, D = new Float32Array(V * (H + 1)).fill(-1e9);
@@ -337,13 +357,13 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
         const X = clamp(x + dx, 0, W - 1.01), Y = clamp(y + dy, 0, H - 1.01), x0 = X | 0, y0 = Y | 0, u = X - x0, v = Y - y0, j = y0 * W + x0, d = ((sd[j] * (1 - u) + sd[j + 1] * u) * (1 - v) + (sd[j + W] * (1 - u) + sd[j + W + 1] * u) * v) / 2 + 1.7 + fat - (3.4 * thin) * (1 + n1 * 0.5);   // (in the painting's pixels)
         if (d < -1.6) continue;
         const ring = 0.5 + 0.5 * sn((d + 0.3 * n1) * 2.3 + 0.4), fall = d <= 0 ? 1 : d >= 8 ? 0 : 1 - d / 8, l = fall === 0 ? 0 : Math.min(1.05, 0.16 + 0.95 * ring) * FADE[(fall * 1024 + 0.5) | 0], t = CT[k];
-        const al = d < 0 ? 0.3 * (1 + d / 1.6) * (0.4 + 0.6 * ring) : d >= 5.5 ? 1 : Math.min(1, 0.4 + 0.2 * ring + 0.6 * step(d, 0.4, 5.5)), A = al * low * (1 - 0.55 * thin);
-        if (A > 0.02) out[i] = (((A * 255 + 0.5) | 0) << 24 | (4 + (84 + 14 * t) * l) << 16 | (5 + (106 + 6 * t) * l) << 8 | (6 + (128 - 6 * t) * l)) >>> 0;
+        const al = d < 0 ? 0.3 * (1 + d / 1.6) * (0.4 + 0.6 * ring) : d >= 5.5 ? 1 : Math.min(1, 0.52 + 0.34 * ring + 0.5 * step(d, 0.4, 5.5)), A = al * low * (1 - 0.55 * thin);
+        if (A > 0.02) out[i] = (((A * 255 + 0.5) | 0) << 24 | (4 + (84 + 14 * t + 78 * cold) * l) << 16 | (5 + (106 + 6 * t + 50 * cold) * l) << 8 | (6 + (128 - 6 * t + 14 * cold) * l)) >>> 0;
       } }
-      return { w: W, h: H, data: out, emit: null, _mask: null, hs: s.hs * H / h, cx: (s.cx * w + PAD) / W, dy: s.dy, paintfolk: true, air: true };
+      return { w: W, h: H, data: out, emit: null, _mask: null, hs: s.hs * H / h, cx: (s.cx * w + PAD) / W, dy: s.dy, paintfolk: true, air: true, rim: true };   // (rim: its edge is never quite lost, js/sprites21.js)
     }
     const F0 = make({ key: 'quiet', sprite: 'quiet', w: W0, h: H0, cx: CX, J, hipZ: 68, grip: [8, 92, 7, 104], sits: true, die: 2.6, faces: true, num: NUM, barrel: {},
-      parts: [['torso', 'torso', [[33, 40, 33, 90, 16]], { cap: 11 }]], ghosts: [], over: PAGES(3), touch, rig: { bones, isle: 1 }, guard: () => Object.assign({ twC: 0, lean: 0, headPitch: 0 }, LEGS),
+      parts: [['torso', 'torso', [[33, 40, 33, 90, 16]], { cap: 11 }]], ghosts: [], over: PAGES(4), touch, rig: { bones, isle: 1 }, guard: () => Object.assign({ twC: 0, lean: 0, headPitch: 0 }, LEGS),
       moves(F) {
         const G = F.G, mk = (n, rate, keys, x) => seq(F, NUM, n, rate, keys, x), S = (o) => Object.assign({ c1: 0.04, c2: 0.1, c3: 0.22, up: 3 }, o), T2 = 2 * PI;
         const loop = (n, period, f) => run(F, n, 6, (u) => S(Object.assign({ wv: u * T2 }, f(sin(u * T2), cos(u * T2)))), { loop: true, period });
@@ -366,20 +386,26 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
           pinned: mk(24, 12, [[0, Object.assign({}, SHAWL, { rip: 0.6 })], [0.1, Object.assign({}, PIN, { rip: 1.3, up: 2, c1: -0.42 })], [0.3, Object.assign({}, PIN, { rip: 0.7 })], [0.6, Object.assign({}, PIN, { rip: 0.18 })], [1, Object.assign({}, PIN, { rip: 0.1, up: -9 })]]),
           turn: ROUND(1), turnB: ROUND(-1),
           swell: run(F, 12, 12, (u) => { const k = 0.5 - 0.5 * cos(u * T2); return Object.assign({}, SHAWL, { wv: 11 + u * T2, up: 18 + 4 * k, open: 0.22 + 0.16 * k, fat: 0.6 + 1.5 * k, c0: 0.24 - 0.06 * k }); }, { loop: true, period: 1.2 }),
-          shrunk: run(F, 12, 6, (u) => Object.assign({}, SLACK, { wv: u * T2, up: -52 + 0.8 * sin(u * T2) }), { loop: true, period: 6 }),
+          shrunk: run(F, 12, 6, (u) => ({ wv: u * T2, pool: 1, cold: 1, fat: 1 + 0.5 * sin(u * T2) }), { loop: true, period: 6 }),
           flinchBack: F.pose(4, [[0, G(S({}))], [0.4, G(S({ wv: 1, rip: 0.8, c0: -0.12, c2: -0.05, fd: -4 }))], [1, G(S({ wv: 2 }))]]), flinchL: F.pose(4, [[0, G(S({}))], [0.4, G(S({ wv: 1, rip: 0.9, sway: -4 }))], [1, G(S({ wv: 2 }))]]), flinchR: F.pose(4, [[0, G(S({}))], [0.4, G(S({ wv: 2.2, rip: 0.9, sway: 4 }))], [1, G(S({ wv: 3 }))]]),
           stagger: loop(12, 2.2, (s) => ({ up: -4, c0: 0.1, c1: 0.2, c2: 0.5, c3: 1, sway: 2.5 * s, rip: 0.15, slack: 0.2, drop: 0.7 })),
           // "It got smaller, and colder, and finally slack"; and it comes apart like wet paper (js/wilds.js), and is not there
-          death: mk(20, 9, [[0, S({ rip: 0.8 })], [0.3, S({ c0: 0.3, c1: 0.7, c2: 1.05, c3: 1.5, up: -18, slack: 0.4, drop: 0.8, thin: 0.05 })], [0.58, Object.assign({}, SLACK, { thin: 0.2 })], [1, Object.assign({}, SLACK, { up: -58, thin: 1.25 })]]),
+          death: mk(20, 9, [[0, S({ rip: 0.8 })], [0.3, S({ c0: 0.3, c1: 0.7, c2: 1.05, c3: 1.5, up: -18, slack: 0.4, drop: 0.8, thin: 0.05 })], [0.5, Object.assign({}, SLACK, { thin: 0.1 })], [0.6, { pool: 1, cold: 0.6, thin: 0.15 }], [0.78, { pool: 1, cold: 1, thin: 0.25 }], [1, { pool: 1, cold: 1, thin: 1.4 }]]),
         };
       },
       LT: { title: 'Where the Quiet was', lead: 'There is a cold place on the ground, and a little frost.', empty: 'There is nothing here. It is only cold.', label: 'Where the Quiet was (search)' } });
     const FG = F0.fig; FG.gone = true;   // it leaves nothing; what it had lies on the ground, as before
-    FG.after = (s, m, i) => { const mv = F0.MOVES[m], q = MOVES203.poseAt(mv, mv.loop ? i / mv.n : i / Math.max(1, mv.n - 1), { NUM: ['thin', 'fat'], REST: F0.REST }); return smoke(s, reduced() ? 0 : i % 6, { thin: clamp(q.thin || 0, 0, 1.6), fat: q.fat || 0, foot: !/shrunk|death/.test(m) }); };
+    FG.after = (s, m, i) => { const mv = F0.MOVES[m], q = MOVES203.poseAt(mv, mv.loop ? i / mv.n : i / Math.max(1, mv.n - 1), { NUM: ['thin', 'fat', 'cold', 'pool'], REST: F0.REST }), a = smoke(s, reduced() ? 0 : i % 6, { thin: clamp(q.thin || 0, 0, 1.6), fat: q.fat || 0, cold: q.cold || 0, foot: !/shrunk|death/.test(m) }); if (q.pool >= 0.5) a.hs *= 1.7; return a; };   // (a pool lies wider than the thing stood)
     // a lean goes on for as long as you stand in it: once it has settled the same picture breathes. (And a slow one, a third of a cell a second, is still going)
     const ch = FG.choose; FG.choose = (e, dt) => { const r = ch(e, dt), M = e._m; if (!r || !M) return r; e.animAlpha = 1;   // (js/anim.js breathed the whole of it in and out; the smoke does that now, and js/air11.js says how much is seen through it)
+      // what the water takes from it is no wound: it does not redden and it does not start. (A blow does; the water takes less than half a point at a time, and a guest is told in hundredths)
+      const lost = (M.hp226 == null ? e.hp : M.hp226) - e.hp; M.hp226 = e.hp; if (r.mv === 'shrunk') { if (lost > 1.5) M.hit226 = 0.3; if (M.hit226 > 0) M.hit226 -= dt; else { e._hurt = 0; e.animHurt = 0; } } e.animGlow = Math.max(e.animGlow || 0, 0.3);
       const d = WAY(e, M); if (r.mv === 'turn' && d < 0) return { mv: 'turnB', i: r.i }; const last = F0.MOVES.lean.n - 1; if (r.mv === 'lean' && r.i >= last) { M.ln226 = (M.ln226 || 0) + dt; const L = F0.MOVES.leaning; return { mv: 'leaning', i: Math.floor((M.ln226 / L.period % 1) * L.n) % L.n }; } if (r.mv !== 'lean') M.ln226 = 0;
       if ((r.mv === 'idle' || r.mv === 'ready') && (e._spd || 0) > 0.06) { M.ph = (M.ph || 0) + e._spd * dt / 0.8; const n = F0.MOVES.walk.n; return { mv: 'walk', i: Math.floor((((M.ph % 1) + 1) % 1) * n) % n }; } return r; };
     let still = reduced(); try { GFX.onChange(() => { const v = reduced(); if (v !== still) { still = v; E.clearF(FG); } }); } catch (e) { /* no settings */ }
+    // what lies where one was (js/game.js dropLoot): a ring of frost ("There was a fine frost on his eyelashes", Book Three, Part Three, l.1149), and something small in it
+    try { const w = 72, h = 30, d = new Uint32Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const u = (x - 35.5) / 35, v = (y - 16) / 13, q = Math.hypot(u, v), n = noise(x, y), a = noise(x >> 2, y >> 1); if (q < 1 && n < (q > 0.55 ? 0.95 - q * 0.75 : 0.5) + 0.25 * a) { const l = 0.62 + 0.38 * n; d[y * w + x] = rgb(176 * l, 200 * l, 220 * l); }
+        const s = Math.hypot((x - 34) / 9, (y - 15) / 4.2); if (s < 1) { const l = 0.5 + 0.7 * (1 - (y - 11) / 8); d[y * w + x] = rgb(84 * l, 80 * l, 84 * l); } if (Math.abs(x - 40) + Math.abs(y - 13) < 2.4) d[y * w + x] = rgb(238, 232, 214); }
+      Engine.sprites.q226_left = { w, h, data: d }; } catch (e) { /* the game's own picture */ }
   }
 })();
