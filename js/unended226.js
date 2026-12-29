@@ -270,7 +270,7 @@ const UNENDED226 = (() => {
   const NAMES = (() => { try { return TOMB_NOTES.slice().sort((a, b) => b[1] - a[1]).map((t) => t[0]); } catch (e) { return ['', '', '', '']; } })();
   const nameNow = (e) => NAMES[(isGuest() ? far.v : e.m226m ? e.m226m.v : 0) % NAMES.length];
   function drawName(ctx, e, o) {
-    const s = e._screen; if (!s) return; const v = seen(), n = Math.min(B.names - 1, Math.floor(o.t / B.say)), low = v.phone ? 106 : 86, y = clamp(s.y0 + (s.y1 - s.y0) * 0.42, low, VIEW_H - 26), x = VW / 2, name = nameNow(e);   // (under its bell, clear of the lines of words at the top)
+    const s = e._screen, v = seen(), n = Math.min(B.names - 1, Math.floor(o.t / B.say)), low = v.phone ? 106 : 86, y = clamp(s ? s.y0 + (s.y1 - s.y0) * 0.42 : low, low, VIEW_H - 26), x = VW / 2, name = nameNow(e);   // (under its bell, clear of the lines of words at the top)
     ctx.font = '13px "Alegreya SC", serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#05040a'; ctx.globalAlpha = 0.85; ctx.fillText(name, x + 0.8, y + 0.9); ctx.globalAlpha = 1; ctx.fillStyle = n === 3 ? '#f3d9a4' : '#e9e4f2'; ctx.fillText(name, x, y);
     for (let i = 0; i < B.names; i++) { ctx.fillStyle = i <= n ? (n === 3 ? '#f3d9a4' : '#c9c2dc') : 'rgba(190,184,210,.3)'; ctx.fillRect(x - 21 + i * 11, y + 9, 9, 1.8); }
   }
