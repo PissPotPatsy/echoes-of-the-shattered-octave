@@ -99,7 +99,7 @@ const QUIET226 = (() => {
   function choose(e) {
     const ps = PS(), L = []; for (const l of lights()) { const d = hyp(l.x - e.x, l.y - e.y); if (d < B.light) L.push({ a: l.floor ? { k: 'light', who: l.who } : { k: 'body', who: l.who }, s: d - 200 }); }
     const body = (who, q, iron) => { if (q) { const d = hyp(q.x - e.x, q.y - e.y); if (d < B.body || who !== 'mate') L.push({ a: { k: 'body', who }, s: d + (d < B.body ? 0 : 100) - (iron ? 0 : 50) }); } };
-    body('host', place({ k: 'body', who: 'host' }), ironed(WEAPONS[G2.hostW] || null)); if (ps) body('guest', place({ k: 'body', who: 'guest' }), ironed(WEAPONS[ps.pp.weapons[ps.pp.weapon]])); body('mate', mateEnt(), false);
+    body('host', place({ k: 'body', who: 'host' }), ironed(WEAPONS[guestTurn() ? G2.hostW : G.player.weapons[G.player.weapon]])); if (ps) body('guest', place({ k: 'body', who: 'guest' }), ironed(WEAPONS[ps.pp.weapons[ps.pp.weapon]])); body('mate', mateEnt(), false);
     let b = null; for (const q of L) { if (same(q.a, e.m226a)) q.s -= B.stick; if (!b || q.s < b.s) b = q; } return b ? b.a : null;
   }
 
