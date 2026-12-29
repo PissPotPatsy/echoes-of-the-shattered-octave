@@ -322,5 +322,8 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 
-  window.PHONE131 = { TX, on, wanted, setWanted, layout, openSheet, label, songNow, singAgain, hudOver, refresh: () => { st.ctxIds = '-'; arrangeCtx(); }, state: st, full: () => st.full, over: () => st.over, vis: () => st.vis };
+  // (Phase 226) a line that names the Murmur's key names the button, where there is no key (asked by js/game.js msg, after everything else has had the line)
+  const words = (t) => (st.full && typeof t === 'string' ? t.replace(/\bMurmur, N\b/g, 'Murmur, on the Sing button').replace(/\bmurmur \(N\)/g, 'murmur (the Sing button)') : t);
+
+  window.PHONE131 = { TX, words, on, wanted, setWanted, layout, openSheet, label, songNow, singAgain, hudOver, refresh: () => { st.ctxIds = '-'; arrangeCtx(); }, state: st, full: () => st.full, over: () => st.over, vis: () => st.vis };
 })();

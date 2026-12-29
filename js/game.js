@@ -33,7 +33,7 @@ function theName(n, cap) { const b = /^(A|An|The) /.test(n) ? n.replace(/^(A|An|
 function show(id) { $(id).classList.remove('hidden'); }
 function hide(id) { $(id).classList.add('hidden'); }
 function msg(text, cls, ttl) {
-  const box = $('#msgs'); const el = document.createElement('div'); el.className = 'm' + (cls ? ' ' + cls : ''); el.textContent = text; box.appendChild(el);
+  const box = $('#msgs'); const el = document.createElement('div'); el.className = 'm' + (cls ? ' ' + cls : ''); el.textContent = typeof PHONE131 !== 'undefined' && PHONE131.words ? PHONE131.words(text) : text; box.appendChild(el);
   while (box.children.length > 5) box.removeChild(box.firstChild);
   setTimeout(() => el.classList.add('fade'), ttl || 5200); setTimeout(() => el.remove(), (ttl || 5200) + 700);
 }
