@@ -64,13 +64,13 @@ function codaTick(dt) {
   const left = Math.ceil(f.coda_t);
   if (left > 0 && left % 10 === 0 && f.coda_said !== left) {
     f.coda_said = left;
-    msg(`Lyra sings. ${left} more bars. It is singing with her, a third above, in harmony, and nothing you do touches it. Keep it off her.`, 'voice', 4500);
+    msg(`Lyra sings. ${left} more bars. It is singing with her, a fifth below, in harmony, and nothing you do touches it. Keep it off her.`, 'voice', 4500);
   }
   if (f.coda_t <= 0) {
     f.coda_sung = true;
     for (const e of G.ents) if (e.kind === 'enemy' && e.def && e.def.coda && !e.dead) { e.slowed = true; e.state = 'chase'; }
     codaClose();
-    msg('Eight bars, in harmony with the thing that ate him. Then Lyra sings the two-voice coda alone, both lines, and it has nothing to answer with. It can be hurt now.', 'good', 9000);
+    msg('Eight bars, in harmony with it. Then Lyra sings the two-voice coda alone, both lines, and it has nothing to answer with. It can be hurt now.', 'good', 9000);
   }
 }
 
