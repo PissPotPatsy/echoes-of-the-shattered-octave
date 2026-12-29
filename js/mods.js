@@ -1062,7 +1062,7 @@ const MODS = (() => {
     if (b.flag && !flagOn(flagKey(mod.id, b.flag))) { setFlag(mod, b.flag); settled227(mod, null, null); }
   }
   // his gift: the thing changes hands once, and the pack's `pickup` rules run as if you had found it. For the foe's own fight to call.
-  const giftKey = (mod, e) => 'mod:' + mod.id + ':g_' + (e.m227.id || e.m227.gift);
+  const giftKey = (mod, e) => 'mod:' + mod.id + ':g_' + (e.m227.id || '') + '_' + e.m227.gift;   // (kept by the host's page alone)
   function gift(e) {
     const mod = here227(); if (!mod || guest() || !e || !e.m227 || !e.m227.gift || flagOn(giftKey(mod, e))) return false;
     const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return false;
@@ -1229,7 +1229,7 @@ const MODS = (() => {
       renderDialogue = function (mode) {
         const again = TALK.again; TALK.again = false;
         const r = _rd.call(this, again && mode === undefined ? 'choice' : mode);
-        if (DLG.npc && DLG.npc.own227) { const d = document.querySelector('#modal-panel .dlg'); if (d) { installStyle(); d.classList.add('own227');  } }
+        if (DLG.npc && DLG.npc.own227) { const d = document.querySelector('#modal-panel .dlg'); if (d) { installStyle(); d.classList.add('own227'); } }
         if (ACT && !ACT.began && G.state === 'dialogue') { const l = DLG.log[DLG.log.length - 1]; closeModal(); G.state = 'play'; if (l && l.who === 'them') speak(l.t); }   // an act begun in talk: the talk makes room for it
         return r;
       };
