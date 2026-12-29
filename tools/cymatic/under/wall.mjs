@@ -131,7 +131,7 @@ export default {
       { wall: 't_p227_basalt', text: 'Black basalt, cut out of the tier in columns. It is what will stand four seconds of steam.' }],
     entities: [
       { kind: 'npc', npc: 'muty', x: 17.6, y: 21.6, face: 0, if: no('m_done') }, { kind: 'npc', npc: 'muty_quiet', x: 17.6, y: 21.6, face: 0, if: yes('m_done') },
-      { kind: 'prop', id: 'tally', sprite: 'p227_tally', x: 17.3, y: 19.5, label: 'The tally of Number-four head', solid: false },
+      { kind: 'prop', id: 'tally', sprite: 'p227_tally', x: 17.3, y: 19.5, label: 'The tally of Number-four head', solid: false, if: no('off') }, { kind: 'prop', id: 'tallyx', sprite: 'p227_tally2', x: 17.3, y: 19.5, label: 'The tally of Number-four head', solid: false, if: yes('off') },
       { kind: 'prop', id: 'beat', sprite: 'p52_slag', x: 19.5, y: 22.5, scale: 0.5, solid: false, label: 'Slag', look: 'Slag off the Margin, let in along the foot of the wall. When the hammer falls it ticks, as a stove does.', voice: { kind: 'beat', level: 0.6, reach: 'map' } },
       lamp(20.5, 22.45), wax(17.25, 20.1, 0.7), dress('p227_breadbasket', 16.5, 22.5, 0.8, 'A basket', 'A basket of odd gloves, and on top of them a cloth with half a loaf in it. He has not touched the loaf.'),
       ...things,
@@ -185,6 +185,7 @@ export default {
     { id: 'hooks', title: 'The hooks of Number-four head', rules: hooks },
     { id: 'rail', title: 'Knocking off', rules: [
       { id: 'tally', when: { type: 'use', thing: 'tally' }, once: false, then: [{ do: 'card', title: 'Number-four head, day shift', lines: ['Reuter, driver. Lenz, needle. Brandt, seals. Hartwig, oil. Wenzel, chain. Ulrich, water. Muty, scrap.', 'On at six, the tenth day. There is a second column, for the hour they came off. It is empty all the way down.'] }] },
+      { id: 'tallyx', when: { type: 'use', thing: 'tallyx' }, once: false, then: [{ do: 'card', title: 'Number-four head, day shift', lines: ['Reuter, driver. Lenz, needle. Brandt, seals. Hartwig, oil. Wenzel, chain. Ulrich, water. Muty, scrap.', 'On at six, the tenth day. In the second column there is a stroke now, against every one of them. The chalk is fresh.'] }] },
       { id: 'knock', when: { type: 'use', thing: 'rail' }, once: false, if: { all: [...HUNG.map(yes), no('off')] }, then: [{ do: 'act', seconds: 16, lines: ['One.', 'Two.', 'Three.', 'Four.'], flag: 'off', broken: 'You let go of the rail, and the count goes on without you.' }] },
       { id: 'six', when: { type: 'state' }, once: true, if: { all: [...HUNG.map(yes), no('off')] }, then: [{ do: 'say', text: 'Six up. Along the wall is a pipe-rail, worn bright at the height of a hand. That is where a shift is knocked off. Stand still for the count.' }] },
       { id: 'off', when: { type: 'state' }, once: true, if: yes('off'), then: [{ do: 'card', title: 'Knocked off', lines: ['Four on the rail. It goes down the iron to the end of the gallery, and it comes back.', 'Then the boots. All of them, the whole nine hundred. And they are going home.'] }, { do: 'journal', text: 'I knocked off the day shift. Two years late.' }] },

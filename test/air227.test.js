@@ -40,7 +40,7 @@ const tests = {
     const n = (t) => w.said.filter((s) => s === t).length;
     assert.equal(n('One low note, and a thread of sand from the roof. It is tuning.'), 6); assert.equal(n('A fifth.'), 2); assert.equal(n('A fourth.'), 2);
     assert.equal(n('A tritone. Get in.'), 1); assert.equal(n('A tritone.'), 1);
-    assert.equal(w.said.filter((s) => /like a wagon/.test(s)).length, 1); assert.equal(w.said.filter((s) => /in your teeth/.test(s)).length, 0);
+    assert.equal(w.said.filter((s) => /like a wagon/.test(s)).length, 1); assert.equal(w.said.filter((s) => /in your teeth/.test(s)).length, 0); assert.equal(w.said.filter((s) => s === 'The chord goes by outside. You are in the lee.').length, 1, 'said plainly, once'); assert.ok(w.said.indexOf('The chord goes by outside. You are in the lee.') < 3, 'at the first chord');
     w.at(20, 1.5); w.run(45); assert.equal(w.said.filter((s) => /in your teeth/.test(s)).length, 1);
   },
   'after its condition the swells come quicker, from the next one on'() {
@@ -76,6 +76,10 @@ const tests = {
     step(20, 3); assert.equal(at.length, 3, 'one that never gets away from the stair is let go'); assert.ok(stood.every((x) => Math.abs(x - 1.5) >= 5), 'and he never stands there'); step(10, 12); const z = at[at.length - 1][0] - 0.7; near(z - Math.round(z / 8) * 8, 0, 0.11, 'the count has not slipped');
     const b = world(), f = { x: 9, y: 1.5 }; b.A.enter(b.map, { voices: [{ kind: 'knock', level: 1, reach: 40, every: 8, x: 9, y: 1.5, ent: f }] }); const a = world(), g = { x: 4, y: 1.5 }; a.A.enter(a.map, { voices: [{ kind: 'knock', level: 1, reach: 40, every: 8, x: 4, y: 1.5, ent: g }] });
     a.run(9); g.x = 9; a.run(0.2); b.run(3); b.A.take(JSON.parse(JSON.stringify(a.A.give()))); const ta = [], tb = []; a.run(4, () => { if (a.A.knocked()) ta.push(a.A.S.clock.toFixed(2)); }); b.run(4, () => { if (b.A.knocked()) tb.push(b.A.S.clock.toFixed(2)); }); assert.ok(ta.length === 2); assert.deepEqual(tb, ta, 'and one put off falls on both screens at once');
+  },
+  'and not at all while he has hold of somebody: a knock is the wall\'s, and one he had begun is broken off'() {
+    const w = world(), e = { x: 12, y: 1.5, state: 'idle' }; w.A.enter(w.map, { voices: [{ kind: 'knock', level: 1, reach: 40, every: 8, x: 12, y: 1.5, ent: e }] }); let n = 0; const go = (sec) => w.run(sec, () => { if (w.A.knocked()) n++; });
+    go(7.5); assert.equal(w.A.holds(e), true); e.state = 'chase'; go(20); assert.equal(n, 0); assert.equal(w.A.holds(e), false); e.state = 'idle'; go(8); assert.equal(n, 2, 'and goes back to his round');
   },
   'the boots go out from the stair to their station and come back, and stand while the Beat falls'() {
     const w = world(); w.A.enter(w.map, { voices: [{ kind: 'steps', level: 1, reach: 16, x: 12.5, y: 1.5 }, { kind: 'beat', level: 1, reach: 'map', x: 1, y: 1 }] });

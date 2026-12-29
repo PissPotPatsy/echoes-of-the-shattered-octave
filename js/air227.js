@@ -22,6 +22,7 @@
 //   fourth or tritone over it), seen (sand from the roof: a thread, a rope, a curtain) and named in one line, every time.
 //  Its sounds are made in code, from its own stream of numbers. No part of any chord lies within eight of 417 or a multiple of it (the books
 //   keep that note for the Dial, and nobody may hear it here): a voice leaves out the partial that would.
+//  A knocker who has seen somebody (any state but idle) knocks on nothing.
 //  Nothing here is saved, but that a line said once was said (true flags of the pack's own).
 // ============================================================
 'use strict';
@@ -33,11 +34,12 @@ const AIR227 = (() => {
   const STRIDE = 0.8;                                                                   // cells to a step of the shift: three steps, and one count standing
   const TX = {
     tune: 'One low note, and a thread of sand from the roof. It is tuning.', fifth: 'A fifth.', fourth: 'A fourth.', tritone: 'A tritone.', first: 'A tritone. Get in.',
+    inlee: 'The chord goes by outside. You are in the lee.',
     lee: 'It goes past the mouth of the lee like a wagon. You can see your own breath shake, and hear nothing.',
     open: 'It is in your teeth and in your name. Whatever is out there has heard you from one end of the road to the other.',
   };
   const CAP = { hum: 'Humming', drip: 'Water dripping', steps: 'Boots', knock: 'Three flat knocks on brick', beat: 'A hammer, far off, through the rock', hiss: 'A hiss' };
-  const S = { on: false, map: null, mod: '', air: null, sw: null, run: null, list: [], near: [], clock: 0, falls: 0, feet: 0, hit: null, capAt: {}, dust: [], leeT: 0, openT: 0, chordT: 0 };
+  const S = { on: false, map: null, mod: '', air: null, sw: null, run: null, list: [], near: [], clock: 0, falls: 0, feet: 0, hit: null, capAt: {}, dust: [], leeT: 0, openT: 0, chordT: 0, inT: 0 };
   let seed = 0x2f6e2b1; const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;   // its own, never the game's
   const hash = (a, b, c) => { let h = Math.imul((a | 0) + 0x9e37, 374761393) ^ Math.imul((b | 0) + 0x7f4a, 668265263) ^ Math.imul((c | 0) + 0x1b87, 2147483647); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), num = (v, d) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
@@ -49,8 +51,9 @@ const AIR227 = (() => {
   const say = (t, cls, ms) => { try { msg(t, cls, ms); } catch (e) { /* no page */ } };
 
   // ---------------------------------------------------------------- coming in, going out
+  const mark = (on) => { try { const g = document.getElementById('game'); if (g) g.classList.toggle('p227', on); if (!on && typeof PROPS227B !== 'undefined') PROPS227B.drop(); } catch (e) { /* no page */ } };   // (js/props227b.js: a label that can be read against a furnace; the held hands put away)
   function enter(map, spec) {
-    leave(); spec = spec || {}; S.on = true; S.map = map || null; S.mod = String(spec.mod || (map && map.modded) || '');
+    leave(); mark(true); spec = spec || {}; S.on = true; S.map = map || null; S.mod = String(spec.mod || (map && map.modded) || '');
     S.air = spec.air || null; S.sw = spec.swell && Array.isArray(spec.swell.order) && spec.swell.order.length ? spec.swell : null;
     if (S.sw) { S.run = { n: 0, ph: 'rest', left: 0 }; S.run.left = rest(); }
     const seen = new Set(), add = (v, x, y, ent) => {
@@ -64,7 +67,7 @@ const AIR227 = (() => {
     for (const e of (map && map.entities) || []) if (e && e.voice) add(e.voice, e.x, e.y, e);
     try { if (typeof G !== 'undefined' && G.ents !== (map && map.entities)) for (const e of G.ents || []) if (e && e.voice) add(e.voice, e.x, e.y, e); } catch (e) { /* none */ }
   }
-  function leave() { quietAll(); Object.assign(S, { on: false, map: null, mod: '', air: null, sw: null, run: null, list: [], near: [], clock: 0, falls: 0, feet: 0, hit: null, capAt: {}, dust: [], leeT: 0, openT: 0, chordT: 0 }); }
+  function leave() { quietAll(); mark(false); Object.assign(S, { on: false, map: null, mod: '', air: null, sw: null, run: null, list: [], near: [], clock: 0, falls: 0, feet: 0, hit: null, capAt: {}, dust: [], leeT: 0, openT: 0, chordT: 0, inT: 0 }); }
   // the way from the mouth of the stair foot to a station, a cell at a time: never the last three cells to the stair itself
   function way(map, x, y) {
     const w = map.w, h = map.h, s = (Math.floor(y) * w + Math.floor(x)), g = Math.floor(map.spawn.y) * w + Math.floor(map.spawn.x), from = new Int32Array(w * h).fill(-1), q = [s]; from[s] = s;
@@ -82,6 +85,7 @@ const AIR227 = (() => {
   function sand(dt) {
     const R = S.run, c = cam(); R.left -= dt;
     if (R.ph === 'chord' && chordOf(R.n) === 'tritone') { S.chordT += dt; if (inLee(c.x, c.y)) S.leeT += dt; else { S.openT += dt; if (S.openT > 1.2 && !flagged('open')) { flag('open'); say(TX.open, 'bad', 7000); } } }
+    if (R.ph === 'chord' && !flagged('in') && inLee(c.x, c.y)) { S.inT += dt; if (S.inT > 0.8) { flag('in'); say(TX.inlee, 'good', 6000); } } else S.inT = 0;
     if (R.left > 1e-9) return;
     const over = R.left;
     if (R.ph === 'rest') { R.ph = 'tune'; R.left = S.sw.warn; say(TX.tune, 'warn', 2600); }
@@ -131,6 +135,7 @@ const AIR227 = (() => {
   // it, and if that is too late it is let go. The next is due in its own place, whatever became of this one. q.k: which knock; q.start: when its first blow falls
   function due(q, t) {
     const k = Math.floor((t + KNOCK.before + 1e-6) / q.every); if (q.k !== k) { q.k = k; q.start = null; } if (k < 1 || q.start !== null) return;
+    if (q.ent && q.ent.state && q.ent.state !== 'idle') return;   // he has found somebody: it is not the wall he is busy with
     const p = S.map && S.map.spawn; if (p && Math.hypot(q.x - p.x, q.y - p.y) < KNOCK.clear) return; const at = Math.max(k * q.every, t + KNOCK.before); if (at === k * q.every || at + KNOCK.gap * 2 + KNOCK.after <= (k + 1) * q.every - KNOCK.before) q.start = at;
   }
   function holds(ent) { for (const q of S.list) if (q.kind === 'knock' && q.ent === ent) return q.start != null && S.clock >= q.start - KNOCK.before - 1e-6 && S.clock < q.start + KNOCK.gap * 2 + KNOCK.after; return false; }
@@ -143,7 +148,7 @@ const AIR227 = (() => {
       if (q.kind === 'beat') { if (crossed(a, b, BEAT, 0)) { S.falls++; if (n) thud(n); shake(); cap(q, n); } }
       else if (q.kind === 'drip') { if (crossed(a, b, q.every, q.at) && n) { drop(n); cap(q, n); } }
       else if (q.kind === 'hum' || q.kind === 'hiss') { if (n && n.gain > 0.03) cap(q, n); }
-      else if (q.kind === 'knock') { due(q, b); if (q.start != null) for (let k = 0; k < 3; k++) { const at = q.start + k * KNOCK.gap; if (at > a + 1e-9 && at <= b + 1e-9) { if (k) S.hit = { x: q.x, y: q.y, n: k + 1, ent: q.ent }; if (n) { blow(n); if (!k) cap(q, n, true); } } } }
+      else if (q.kind === 'knock') { if (q.start != null && q.ent && q.ent.state && q.ent.state !== 'idle') q.start = null; due(q, b); if (q.start != null) for (let k = 0; k < 3; k++) { const at = q.start + k * KNOCK.gap; if (at > a + 1e-9 && at <= b + 1e-9) { if (k) S.hit = { x: q.x, y: q.y, n: k + 1, ent: q.ent }; if (n) { blow(n); if (!k) cap(q, n, true); } } } }
       if (q.kind === 'steps' && stepNow && count % BEAT) {                                // the shift: a step on one, two and three; on four the Beat falls, and it stands
         S.feet++; if (q.path) { const L = q.path.length, two = L * 2 - 2; q.at = (q.at + 1) % two; const p = q.path[q.at < L ? q.at : two - q.at]; q.x = p[0]; q.y = p[1]; }
         if (n) { boot(n, q.at % 2); cap(q, n); if (n.d < 7) S.dust.push({ x: q.x, y: q.y, t: b, k: 'foot' }); }
@@ -224,7 +229,7 @@ const AIR227 = (() => {
 
   // ---------------------------------------------------------------- once a step
   function tick(dt) {
-    if (!S.on || !(dt > 0)) return; try { if (typeof PROPS227B !== 'undefined') PROPS227B.seats(); } catch (e) { /* the pictures stay */ }
+    if (!S.on || !(dt > 0)) return; try { if (typeof PROPS227B !== 'undefined') { PROPS227B.seats(); PROPS227B.hands(dt); } } catch (e) { /* the pictures stay */ }
     if (S.run) sand(dt);
     if (S.list.length) { for (const q of S.list) if (q.live === undefined) q.live = alive(q); listen(); time(dt); } else S.clock += dt;
     try { drive(); } catch (e) { warnOnce('drive', e); }

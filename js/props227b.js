@@ -93,7 +93,7 @@ const PROPS227B = (() => {
   // how high off the floor a thing hangs, in cells (its picture is lowered by dy of its own height: a minus lifts it)
   const HANG = { tool2: 0.6, hung: 0.2, hook: 0.2, gloves: 0.2, tally: 0.2, form: 0.42, niche: 0.4, count: 0.2, chalk: 0.24, scratches: 0.3, waybill: 0.36, camelbell: 0.46, cups: 0.44, fare: 0.42, coat: 0.3, vent: 0.04 };
   // what gives light of its own (engine units, as a coil's): candle-ends, the furnace's vents, the oven, a stove that is lit and cold; and the crew's tools, which are warm, a little
-  const LIGHT = { p227_wax: [38, 25, 8], p227_vent: [60, 28, 7], p227_oven: [78, 40, 10], p227_stove: [14, 28, 46], p227_silica: [20, 17, 9], p227_waybill: [18, 13, 4], p227_tool1: [24, 15, 6], p227_tool2: [20, 14, 5], p227_tool3: [24, 15, 6], p227_tool4: [24, 15, 6], p227_tool5: [28, 18, 7], p227_tool6: [24, 15, 6] };
+  const LIGHT = { p227_wax: [38, 25, 8], p227_vent: [40, 18, 4], p227_oven: [52, 26, 7], p227_stove: [14, 28, 46], p227_silica: [20, 17, 9], p227_waybill: [18, 13, 4], p227_tool1: [24, 15, 6], p227_tool2: [20, 14, 5], p227_tool3: [24, 15, 6], p227_tool4: [24, 15, 6], p227_tool5: [28, 18, 7], p227_tool6: [24, 15, 6], p227_brazier: [34, 17, 5], p227_waypost: [30, 22, 9] };
   const light = (e) => { if (e && LIGHT[e.sprite] && !e.lightCol) e.lightCol = LIGHT[e.sprite].map((v) => v * Math.min(1.2, e.scale || 1)); };
   const SP = {};
   // put down, or dropped: the same thing on its side on the floor, seen from a standing man's height (so half as deep as it is long), its shadow under it.
@@ -150,6 +150,13 @@ const PROPS227B = (() => {
   SP.p227_bales = [128, 128, 1.0, (K) => { K.sh(64, 123, 60, 5); bale(K, 2, 88, 62, 36, 1); bale(K, 65, 88, 61, 36, 2); bale(K, 8, 51, 54, 36, 3); bale(K, 64, 52, 58, 35, 4); bale(K, 4, 15, 58, 35, 5); bale(K, 65, 14, 56, 37, 6); K.E(66, 74, 17, 25, 'rgba(26,20,10,0.6)').E(66, 78, 12, 19, 'rgba(14,10,4,0.55)'); K.grit(0.1, 3, 18); }];   // with the dent of a man in them
   SP.p227_salt = [144, 112, 0.86, (K) => { K.sh(72, 106, 66, 5); K.P([[8, 106], [10, 26], [26, 12], [118, 12], [134, 26], [136, 106]], K.G(8, 0, 136, 0, '#6a604c', '#b9ac8e', '#a2957a', '#5e543f')); for (const a of [42, 74, 106]) K.L([[a, 14], [a - 2, 104]], 'rgba(48,38,22,0.35)', 2); for (const b of [44, 75]) K.L([[10, b], [134, b]], 'rgba(48,38,22,0.35)', 2); for (let i = 0; i < 15; i++) K.L([[12 + i * 9, 92 + h2(i, 1, 19) * 6], [10 + i * 9 + h2(i, 2, 19) * 6, 106]], 'rgba(40,32,18,0.4)', 1.6); for (const b of [34, 62]) K.L([[8, b + 4], [44, b], [100, b + 1], [136, b + 5]], '#5c4424', 4).L([[8, b + 3], [44, b - 1], [100, b], [136, b + 4]], '#a88a54', 1.2); K.L([[72, 12], [71, 60], [73, 106]], '#5c4424', 4).L([[71, 12], [70, 60], [72, 106]], '#a88a54', 1.2); K.E(72, 62, 6, 5, '#7a5e34').L([[72, 64], [64, 78]], '#7a5e34', 2.4).L([[73, 64], [82, 77]], '#7a5e34', 2.4); K.grit(0.12, 3, 19); }];
   SP.p227_waybill = [56, 80, 0.28, (K) => { K.L([[28, 2], [28, 9]], '#8d867b', 3); K.R(8, 9, 40, 62, K.G(8, 0, 48, 0, '#6e5020', '#d2a94e', '#f0d488', '#8a6628')); K.R(8, 9, 40, 1.6, '#fff0bc').R(8, 69, 40, 2, '#4e3812').E(28, 13, 2.4, 2.4, '#2a1c08'); for (let i = 0; i < 4; i++) K.R(13, 21 + i * 5.4, i === 2 ? 20 : 30, 1.8, '#4e3812'); for (let i = 0; i < 5; i++) K.L([[13, 47 + i * 4.6], [22, 46 + i * 4.8], [31, 47.4 + i * 4.6], [43 - (i === 4 ? 14 : 0), 46.4 + i * 4.7]], '#fff4cc', 0.9); K.grit(0.1, 2, 21); }];
+  // the way-bill on a post of its own at the turning, at the height of an eye; and the post when you have taken it
+  const post = (bill) => (K) => { K.sh(40, 154, 26, 5); K.P([[31, 154], [33, 14], [38, 6], [44, 6], [49, 14], [50, 154]], K.G(31, 0, 50, 0, '#3e2c1a', '#8a6844', '#a88458', '#4a3420')); for (let i = 0; i < 9; i++) K.L([[34 + h2(i, 1, 51) * 12, 30 + i * 13], [34 + h2(i, 2, 51) * 12, 44 + i * 13]], 'rgba(40,26,12,0.35)', 1.2); K.P([[14, 156], [26, 142], [40, 138], [56, 141], [68, 156]], '#d2b581').P([[20, 156], [34, 147], [52, 148], [62, 156]], '#e6cc9a');
+    if (bill) { K.R(12, 34, 58, 46, 'rgba(0,0,0,0.35)'); K.R(10, 30, 60, 46, K.G(10, 30, 70, 76, '#8a6426', '#e6c063', '#fbe7a6', '#c1923c')); K.R(10, 30, 60, 2, '#fff5cc').R(10, 74, 60, 2, '#5a3f12').R(10, 30, 2, 46, '#ffeebb').R(68, 30, 2, 46, '#6e4e1a'); K.E(40, 35, 2.6, 2.6, '#2a1c08').E(39.4, 34.4, 1, 1, '#d8d0c0'); for (let i = 0; i < 3; i++) K.R(17, 42 + i * 5, i === 2 ? 30 : 46, 2, '#4e3812'); for (let i = 0; i < 4; i++) K.L([[17, 60 + i * 4], [30, 59 + i * 4.2], [44, 60.6 + i * 4], [62 - (i === 3 ? 20 : 0), 59.4 + i * 4]], '#fffbe6', 1); }
+    else { K.E(40, 35, 2.4, 2.4, '#1c1208').L([[40, 35], [43, 38]], '#9a9284', 1.6); } K.grit(0.1, 2, 51); };
+  SP.p227_waypost = [80, 160, 1.02, post(true)]; SP.p227_waypost2 = [80, 160, 1.02, post(false)];
+  SP.p227_tally2 = [112, 120, 0.72, (K) => { SP.p227_tally[3](K); for (let i = 0; i < 7; i++) K.L([[90.4 + h2(i, 1, 52), 39.4 + i * 9.4], [91.6 - h2(i, 2, 52), 46.6 + i * 9.4]], '#fffdf0', 1.7); }];   // one stroke each, under OFF
+  SP.p227_brazier = [96, 80, 0.44, (K) => { K.sh(48, 74, 34, 5); for (const [a, b] of [[28, 20], [68, 76], [48, 48]]) K.L([[a, 46], [b, 74]], '#2a2622', 4); K.P([[16, 32], [80, 32], [70, 54], [26, 54]], K.G(16, 0, 80, 0, '#1e1a18', '#5c534a', '#2a2521')); for (let i = 0; i < 7; i++) K.R(23 + i * 7.6, 38, 3, 10, i % 2 ? '#d05a1c' : '#a83a10'); K.E(48, 32, 32, 7, '#1a1412').E(48, 31, 28, 5.4, '#8a2c0c'); for (let i = 0; i < 26; i++) { const a = 24 + h2(i, 1, 53) * 48; K.E(a, 29 + h2(i, 2, 53) * 4, 3.4, 2.2, ['#3a1a10', '#c8501a', '#ef8a34', '#ffb65c'][i % 4]); } K.R(56, 14, 22, 13, K.G(56, 0, 78, 0, '#2c2824', '#6e665c', '#3a342e')).L([[78, 18], [90, 13]], '#4a443c', 3).E(67, 14, 11, 2.6, '#17120e'); }];   // a pan of coals and a pan of coffee: coals give a glow, and do not blind
   SP.p227_chalk = [112, 96, 0.62, (K) => { const c = 'rgba(246,240,224,0.92)', d = 'rgba(246,240,224,0.4)'; const st = (p, t) => K.L(p, d, t + 2).L(p, c, t); st([[12, 8], [13, 30]], 2.4); st([[40, 7], [41, 31]], 2.4); K.words('WALK', 80, 20, 12, c); st([[18, 38], [19, 58]], 2.4); st([[32, 37], [33, 59]], 2.4); K.words('WALK FAST', 78, 49, 10, c); st([[22, 66], [22, 88]], 2.4); st([[28, 66], [28, 88]], 2.4); K.A(78, 72, 5.4, 0, PI * 2, c, 2); st([[78, 78], [78, 90]], 2); st([[78, 81], [69, 78], [70, 68], [76, 65]], 1.8); st([[78, 81], [87, 78], [86, 68], [80, 65]], 1.8); }];
   SP.p227_camelbell = [48, 56, 0.28, (K) => { K.L([[24, 0], [24, 12]], '#7a5e34', 3); K.P([[14, 40], [16, 20], [24, 11], [32, 20], [34, 40]], K.G(14, 0, 34, 0, ...BRASS, '#74551f')); K.R(12, 39, 24, 3.4, '#8a6628'); K.P([[18, 42], [30, 42], [32, 52], [26, 50], [22, 54], [17, 50]], '#a89878').L([[19, 45], [30, 47]], '#5c4e36', 1).L([[22, 50], [21, 55]], '#a89878', 1); K.grit(0.14, 2, 22); }];
   SP.p227_coat = [96, 60, 0.34, (K) => { K.R(0, 48, 96, 8, K.G(0, 48, 0, 56, '#a68a62', '#5e4a30')); K.P([[12, 48], [12, 26], [22, 18], [74, 18], [84, 26], [84, 48]], K.G(0, 18, 0, 48, '#4f5a63', '#2c333a')); K.L([[13, 34], [83, 34]], '#20262b', 1.6).L([[13, 41], [83, 41]], '#20262b', 1.2); K.P([[36, 18], [48, 28], [60, 18]], '#6a7680'); for (let i = 0; i < 3; i++) K.E(66, 24 + i * 8, 1.8, 1.8, '#b9a26a'); K.L([[14, 27], [82, 27]], 'rgba(200,190,160,0.25)', 1); K.grit(0.14, 2, 23); }];
@@ -175,6 +182,7 @@ const PROPS227B = (() => {
     for (const k in SP) if (!Engine.sprites[k]) { const [w, h, hs, fn] = SP[k], up = HANG[k.slice(5)] || HANG[k.slice(5).replace(/[0-9]+$/, '')] || 0; try { Engine.addSprite(k, { w, h, hs, cx: 0.5, dy: -up / hs, data: draw(w, h, fn) }); } catch (e) { warnOnce('sprite ' + k, e); } }
   }
   paint();
+  if (typeof document !== 'undefined' && document.head && !document.getElementById('p227b-style')) { const st = document.createElement('style'); st.id = 'p227b-style'; st.textContent = '#p227-hands { position: absolute; left: 50%; bottom: 25%; width: 42cqw; transform: translateX(-50%); image-rendering: pixelated; pointer-events: none; z-index: 4; animation: p227in .6s ease-out; } #game.touchmode #p227-hands { bottom: 0; width: 38cqw; } @keyframes p227in { from { opacity: 0; transform: translate(-50%, 12%); } } @media (prefers-reduced-motion: reduce) { #p227-hands { animation: none; } } #game.p227 #hint:not(:empty) { background: rgba(10,7,4,.72); padding: .1cqh .9cqw; border-radius: .3cqw; } #game.p227 #msgs .m { background: linear-gradient(90deg, rgba(10,7,4,.62), rgba(10,7,4,.5) 70%, rgba(10,7,4,0)); padding: 0 1.4cqw 0 .4cqw; }'; document.head.appendChild(st); }
 
   // ---------------------------------------------------------------- the people: the game's own painted townsman and townswoman in their own clothes
   // (js/dress182.js's painter: every zone of the painting re-coloured with its own light and shade kept, the face and the hands left alone). They are
@@ -189,11 +197,12 @@ const PROPS227B = (() => {
     wilhelm: { base: 'M', cap: '#3c3632', shirt: '#625a52', apron: '#40342c', legs: '#302c2e', pallor: true },
     jost: { base: 'M', cap: '#5e3e2a', shirt: '#80503a', apron: '#80503a', split: 84, legs: '#36322f', pallor: true },
     emil: { base: 'M', cap: '#6c6860', shirt: '#4c5058', apron: '#4c5058', vneck: '#c8c2b4', buttons: '#a48e5c', legs: '#2e2e32', pallor: true },
+    emil_held: { base: 'M', cap: '#6c6860', shirt: '#7c5c3c', apron: '#7c5c3c', vneck: '#565a62', buttons: '#c0a468', legs: '#2e2e32', up: 5 },
     soraya: { base: 'W', scarf: '#d8a64c', bodice: '#8c4c36', shawl: ['#e2d0a6', 62], apron: '#c08c4c', skirt: '#5c3c4c', ears: '#e2b454' },
   };
   function people() {
     if (typeof DRESS182 === 'undefined' || typeof Engine === 'undefined') return;
-    for (const k in FOLK) { const n = 'p227_' + k, t = 'p227_' + k; if (Engine.sprites[n]) continue; try { DRESS182.L[t] = FOLK[k]; if (DRESS182.paintLook(t)) { Engine.addSprite(n, Object.assign({}, Engine.sprites['d182_' + t])); delete Engine.sprites['d182_' + t]; } } catch (e) { warnOnce('people ' + k, e); } finally { delete DRESS182.L[t]; } if (Engine.sprites[n]) { try { bundle(Engine.sprites[n], k); } catch (e) { warnOnce('bundle ' + k, e); } for (const lean of [0, 1]) try { SIT[n + '_l160s' + lean] = [seated(Engine.sprites[n], lean, k), upper(Engine.sprites[n], lean)]; } catch (e) { warnOnce('seated ' + k, e); } } }
+    for (const k in FOLK) { const n = 'p227_' + k, t = 'p227_' + k; if (Engine.sprites[n]) continue; try { DRESS182.L[t] = FOLK[k]; if (DRESS182.paintLook(t)) { Engine.addSprite(n, Object.assign({}, Engine.sprites['d182_' + t])); delete Engine.sprites['d182_' + t]; } } catch (e) { warnOnce('people ' + k, e); } finally { delete DRESS182.L[t]; } if (Engine.sprites[n]) { try { bundle(Engine.sprites[n], k); } catch (e) { warnOnce('bundle ' + k, e); } for (const lean of [0, 1]) try { const sp = FOLK[k].up ? raised(Engine.sprites[n], FOLK[k].up) : Engine.sprites[n]; SIT[n + '_l160s' + lean] = [seated(sp, lean, k), upper(sp, lean)]; } catch (e) { warnOnce('seated ' + k, e); } } }
     was = null; seats();
   }
   // The painted townswoman carries a clay jar. Only Frieda and Soraya keep it: in the others' arms it is a bundle, of wool or of bread
@@ -206,6 +215,8 @@ const PROPS227B = (() => {
   // Which of the two seated pictures the name stands for now: the one to the lap while the 3D view is up
   const SIT = {}; let was = null; const SEAT = 0.2;
   function seats() { let up = false; try { up = typeof R3D !== 'undefined' && !!R3D.shown() && !!(GS.prog && GS.prog.p); } catch (e) { up = false; } if (up === was) return; was = up; for (const k in SIT) { const q = SIT[k][up ? 1 : 0]; if (Engine.sprites[k]) { Engine.sprites[k] = q; } else Engine.addSprite(k, q), Engine.sprites[k] = Engine.sprites[k]; } }
+  // his head up: the same painting, its neck a little longer and its face to you
+  function raised(sp, n) { const w = sp.w, d = new Uint32Array(w * (sp.h + n)), neck = 25; for (let y = 0; y < sp.h + n; y++) { const sy = y < neck ? y : y < neck + n ? neck : y - n; d.set(sp.data.subarray(sy * w, sy * w + w), y * w); } return Object.assign({}, sp, { h: sp.h + n, data: d, hs: (sp.hs || 1) * (sp.h + n) / sp.h }); }
   function upper(sp, lean) {   // head to hips, set down on the seat
     const w = sp.w, H = sp.h, src = sp.data; let t = 0, b = H - 1; const has = (y) => { for (let x = 0; x < w; x++) if ((src[y * w + x] >>> 24) >= 128) return true; return false; }; while (t < H && !has(t)) t++; while (b > t && !has(b)) b--;
     const cut = t + Math.round((b - t + 1) * 0.53), d = new Uint32Array(w * cut), low = lean ? 3 : 0;
@@ -227,6 +238,38 @@ const PROPS227B = (() => {
   }
   // (the boot has begun decoding before this script runs, so it looks until the two paintings are in: a few looks, then none)
   { const ready = () => { try { return typeof Engine === 'undefined' || typeof document === 'undefined' || (!!Engine.sprites.townsman && !!Engine.sprites.townswoman && (typeof G === 'undefined' || G.state !== 'loading')); } catch (e) { return false; } }; const t = typeof document === 'undefined' ? 0 : setInterval(() => { if (!ready()) return; clearInterval(t); people(); }, 120); }
+
+  // ---------------------------------------------------------------- two pairs of hands
+  // While you hold a man's hands (an act begun with somebody who sits, js/mods.js) your own are seen holding them, come up from the foot of the view; and at the end of the second,
+  // for as long as you stay, his fingers closed on yours. A picture over the view, in either renderer: never saved, and gone when you move.
+  const SKIN = { you: ['#8a5a3c', '#c98d64', '#e6b48c'], glass: ['#24507e', '#4f8cc0', '#a6d4ee'], him: ['#8b8580', '#c4bdb5', '#e4ded6'], warm: ['#93796a', '#cfb2a0', '#eed8c8'] };
+  function handsPic(K, glass, closed) {
+    const cap = (p, q, r, c) => { K.L([p, q], c[0], r * 2 + 1.6).L([p, q], c[1], r * 2 - 0.6).L([[p[0] - r * 0.3, p[1] - r * 0.35], [q[0] - r * 0.3, q[1] - r * 0.35]], c[2], r * 0.7); };
+    const him = SKIN[closed ? 'warm' : 'him'], hand = (s, c, sleeve) => {   // one of yours, come up from below on its own side (s: -1 left, 1 right), under his and round it
+      const X = (a) => 80 + s * a; K.P([[X(78), 112], [X(48), 112], [X(27), 70], [X(44), 60]], sleeve); K.L([[X(47), 61], [X(28), 71]], 'rgba(0,0,0,0.45)', 3); K.P([[X(43), 63], [X(29), 71], [X(18), 58], [X(30), 47]], c[1]).L([[X(43), 63], [X(30), 47]], c[0], 1.6); K.E(X(27), 52, 14, 11, c[0], s * 0.5).E(X(27), 51, 12.6, 9.6, c[1], s * 0.5).E(X(30), 48, 7, 4, c[2], s * 0.5); };
+    K.E(80, 60, 46, 15, 'rgba(0,0,0,0.38)'); const L = glass ? SKIN.glass : SKIN.you; hand(-1, L, K.G(0, 60, 0, 112, '#4a4038', '#2c2622')); hand(1, SKIN.you, K.G(0, 60, 0, 112, '#4a4038', '#2c2622'));
+    for (const s of [-1, 1]) {   // his: laid together, the fingers toward you; and closed, bent back over your thumbs
+      const X = (a) => 80 + s * a; K.P([[X(17), 16], [X(4), 15], [X(3), 30], [X(18), 31]], '#4c5058'); K.R(Math.min(X(18), X(3)), 29, 15, 3, '#2c2f34'); K.E(X(11), 41, 9.6, 12, him[0], s * 0.12).E(X(11), 40.4, 8.4, 10.8, him[1], s * 0.12).E(X(12), 36, 4.6, 4.4, him[2]);
+      for (let i = 0; i < 4; i++) { const a = 3.6 + i * 4.7; if (closed) { cap([X(a), 49 + (i === 1 ? 1 : 0)], [X(a + 3.4), 57], 2.3, him); cap([X(a + 3.4), 57], [X(a + 7.4), 53.4], 2.2, him); } else cap([X(a), 49], [X(a - 0.6), 63 + (i === 1 ? 2.4 : i === 2 ? 1.6 : i === 3 ? -2.4 : 0)], 2.3, him); }
+    }
+    for (const [s, c] of [[-1, L], [1, SKIN.you]]) { const X = (a) => 80 + s * a; cap([X(26), 47], [X(closed ? 12 : 10), closed ? 47 : 44], 3.6, c); for (let i = 0; i < 3; i++) cap([X(31 - i * 2), 57 + i * 4], [X(17 - i), 66 + i * 2.6], 3, c); }   // your thumbs over the top, your fingers underneath
+    K.grit(0.06, 1, 54);
+  }
+  for (const g of [0, 1]) for (const c of [0, 1]) SP['p227_held' + g + c] = [160, 112, 0.36, (K) => handsPic(K, g, c)];
+  paint();
+  let held = null;
+  function hands(dt) {
+    let a = null; try { a = typeof MODS !== 'undefined' && MODS.act ? MODS.act() : null; } catch (e) { a = null; } const sits = (e) => !!(e && e.kind === 'npc' && e.m227 && e.m227.pose === 'sit'), c = typeof Engine !== 'undefined' ? Engine.cam : null; if (!c) return;
+    if (a && sits(a.at) && !a.guest) { if (!held) held = { x: c.x, y: c.y, on: a.at, t: 0 }; held.on = a.at; held.act = true; }
+    else if (held) {   // the act is over: done, and somebody else sits where he sat with his head up; or let go
+      if (held.act) { held.act = false; const n = G.map.entities.find((e) => sits(e) && !e.hidden && e.id === String(held.on.id).replace(/_cold$/, '_held') && Math.hypot(e.x - held.on.x, e.y - held.on.y) < 0.6 && e !== held.on); held.done = n || null; }
+      if (!held.done || Math.hypot(c.x - held.x, c.y - held.y) > 0.5 || (held.t += dt || 0) > 40) { drop(); return; }
+    }
+    if (!held) return; const e = held.done || held.on, glass = !!(G.player && G.player.glass > 0), k = 'p227_held' + (glass ? 1 : 0) + (held.done ? 1 : 0); if (!Engine.sprites[k]) return;
+    if (!held.pic) { const host = document.getElementById('game'); if (!host) return; const v = document.createElement('canvas'); v.id = 'p227-hands'; v.setAttribute('role', 'img'); host.appendChild(v); held.pic = v; }
+    if (held.k !== k) { const sp = Engine.sprites[k], v = held.pic, q = v.getContext('2d'); v.width = sp.w; v.height = sp.h; const im = q.createImageData(sp.w, sp.h); im.data.set(new Uint8Array(sp.data.buffer, sp.data.byteOffset, sp.data.byteLength)); q.putImageData(im, 0, 0); held.k = k; v.setAttribute('aria-label', held.done ? 'His fingers, closed on yours' : 'His hands, in yours'); }
+  }
+  function drop() { if (held && held.pic) held.pic.remove(); held = null; }
 
   // ---------------------------------------------------------------- what falls (the 3D view only)
   // Strands: strips standing in the room and turned to you, drawn over it as light through dust is: soft streaks, no two of a length or a pace, thick in
@@ -347,5 +390,5 @@ void main() {
     dispose(gl) { try { if (GS.vbo) gl.deleteBuffer(GS.vbo); if (GS.vao) gl.deleteVertexArray(GS.vao); } catch (e) { /* fine */ } GS.vbo = GS.vao = null; GS.key = ''; },
   };
   try { if (typeof R3D !== 'undefined' && R3D.addPass) { R3D.addPass(seatPass); R3D.addPass(pass); } } catch (e) { warnOnce('pass', e); }
-  return { build, leaks, pass, seatPass, seats, light, people, FOLK, LIGHT, HANG, names: () => Object.keys(SP), paint, SP, draw };
+  return { hands, drop, handsPic, build, leaks, pass, seatPass, seats, light, people, FOLK, LIGHT, HANG, names: () => Object.keys(SP), paint, SP, draw };
 })();
