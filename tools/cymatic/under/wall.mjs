@@ -141,7 +141,7 @@ export default {
       lamp(33.5, 28.4), lamp(38.4, 32.6), dress('p227_bench', 34, 31.9, 0.8, 'The crew\'s bench', 'The crew\'s bench. Somebody has gone on mending the handles, one after another, and leaning them against the wall.'), dress('p_barrel', 33.5, 30.6), dress('p9p_boots', 34.9, 32.5, 0, 'A pair of boots', 'A pair of boots, laced, and set side by side with the toes to the wall. The soles are warm.'),
       // the north-west gallery, and its west end
       { kind: 'prop', id: 'wax', sprite: 'p227_wax', x: 9.6, y: 1.6, scale: 1.2, glow: 0.8, label: 'A lump of candle-ends', solid: false, look: 'Candle-ends, pressed together into one lump as big as a calf. It has been lit at one corner, lately.' },
-      lamp(6.5, 3.5), wax(4.5, 10.5, 0.8), lamp(1.45, 7.45), dress('p9p_boots', 3.4, 10.4, 0, 'A pair of boots', 'Small boots, resoled twice. Under one lace is a folded paper with a number on it: 611.'),
+      lamp(10.5, 1.4), wax(4.5, 10.5, 0.8), lamp(1.45, 7.45), dress('p9p_boots', 3.4, 10.4, 0, 'A pair of boots', 'Small boots, resoled twice. Under one lace is a folded paper with a number on it: 611.'),
       // the north-east gallery: the mothers
       { kind: 'prop', id: 'mothers', sprite: 'p227_breadbasket', x: 37.6, y: 2, label: 'A basket of gloves', solid: false, look: 'A basket of gloves, all of them left hands. A note: IF IT IS HIS, HANG IT UP. NO NEED TO SAY.' },
       { kind: 'item', item: 'honey', x: 36.9, y: 1.5 }, lamp(38.4, 4.5), wax(38.3, 1.4, 0.8), dress('p9p_pew', 35.2, 5.3, 0.6, 'A bench', 'A bench out of somebody\'s kitchen. The mothers take it in turns.'),

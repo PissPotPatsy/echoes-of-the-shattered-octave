@@ -190,10 +190,10 @@ const AIR227 = (() => {
   function quietAll() { let t = 0; try { t = Audio_.ctx.currentTime; } catch (e) { /* no sound */ } for (const [, c] of held) drop_(c, t); held.clear(); stopChord(0.2); }
 
   // the sand's chord. Every partial, [hertz, how loud]: a voice at 98, a voice over it; what would lie by 417 is left out
-  const LOUD = { tune: 0.5, fifth: 0.62, fourth: 0.8, tritone: 1.25 };
+  const LOUD = { tune: 0.5, fifth: 0.62, fourth: 0.8, tritone: 1.32 };
   function partials(k) {
     const V = k === 'tune' ? [[ROOT, 1]] : [[ROOT, 1], [ROOT * RATIO[k], 0.9]], out = [];
-    for (const [f, a] of V) for (let p = 1; p <= 7; p++) { const h = f * p, m = Math.round(h / 417) * 417; if (m && Math.abs(h - m) <= 8) continue; out.push([h, a / Math.pow(p, k === 'tritone' ? 0.85 : 1.15)]); } return out;
+    for (const [f, a] of V) for (let p = 1; p <= 7; p++) { const h = f * p, m = Math.round(h / 417) * 417; if (m && Math.abs(h - m) <= 8) continue; out.push([h, a / Math.pow(p, k === 'tritone' ? 0.7 : 0.95)]); } return out;
   }
   let chordNow = null;
   function voiceSand(ctx, out, k, t, dur) {   // drawn into any context: the game's, or one that only renders (tools and tests)
