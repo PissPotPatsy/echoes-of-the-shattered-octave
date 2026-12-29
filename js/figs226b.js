@@ -115,7 +115,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       const blur = (S, R) => { let T = S; for (const [st, len, m, step] of [[1, w, h, w], [w, h, w, 1]]) { const O = new Float32Array(n); for (let b = 0; b < m; b++) { let sum = 0; for (let c = -R; c < len; c++) { if (c + R < len) sum += T[b * step + (c + R) * st]; if (c - R - 1 >= 0) sum -= T[b * step + (c - R - 1) * st]; if (c >= 0) O[b * step + c * st] = sum / (2 * R + 1); } } T = O; } return T; };
       const B = blur(A, 3), M = blur(L, 2); let I = null, S2 = null; if (a.light) { I = new Float32Array(n); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const q = y * 2 * a.w + x * 2; I[y * w + x] = Math.max(a.light[q], a.light[q + 1], a.light[q + a.w], a.light[q + a.w + 1]); } S2 = blur(I, 2); }
       for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
-        const q = y * w + x, rim = A[q] * clamp(1 - B[q], 0, 1) * 2.1, thread = clamp((L[q] - M[q]) * 7, 0, 1) * 0.8, haze = B[q] * (1 - A[q]) * 0.3, run = 0.78 + 0.22 * sin(y * 0.071 + 1.7 * sin(x * 0.16 + y * 0.05 + 1) + th);
+        const q = y * w + x, rim = A[q] * clamp(1 - B[q], 0, 1) * 2.1, thread = clamp((L[q] - M[q]) * 7, 0, 1) * 0.4, haze = B[q] * (1 - A[q]) * 0.25, run = 0.78 + 0.22 * sin(y * 0.071 + 1.7 * sin(x * 0.16 + y * 0.05 + 1) + th);
         const line = I ? I[q] * 0.6 + S2[q] * 0.85 : 0, al = clamp((a.light ? line + thread * 0.3 : rim + thread + haze) * run, 0, 1) * k * (rows ? 0.45 + 0.55 * S1(y, h * rows * 2.2, h * rows) : 1); if (al > 0.03) d[q] = rgba(186, 212, 210, 225 * al);
       }
       return { w, h, data: d, hs: a.hs, cx: a.cx, dy: a.dy, air: true };
@@ -130,7 +130,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       staggerT: (u) => ({ more: 1.9 + 0.6 * sin(u * PI2 * 2), go: 0.05, thin: 0.6 + 0.12 * sin(u * PI2), lit: 0.4 }),
     };
     // the moves it shares with the one in the clearing are painted again for this one, with the light; that one has none of it
-    for (const m of ['idle', 'alert', 'ready', 'walk', 'wind', 'strike', 'flinchBack', 'flinchL', 'flinchR', 'stagger']) { F.MOVES[m + 'T'] = Object.assign({}, F.MOVES[m]); if (!AIR[m + 'T']) AIR[m + 'T'] = () => ({ more: /^flinch/.test(m) ? 2.2 : 1, lit: /^flinch/.test(m) ? 0.75 : 0.6 }); }
+    for (const m of ['idle', 'alert', 'ready', 'walk', 'wind', 'strike', 'flinchBack', 'flinchL', 'flinchR', 'stagger']) { F.MOVES[m + 'T'] = Object.assign({}, F.MOVES[m]); if (!AIR[m + 'T']) AIR[m + 'T'] = () => ({ more: /^flinch/.test(m) ? 2.2 : 1, lit: /^flinch/.test(m) ? 0.75 : 0.55 }); }
     const after = fig.after;
     fig.after = (s, m, i, o) => {
       const f = AIR[m]; if (!f) return after(s, m, i, o);
