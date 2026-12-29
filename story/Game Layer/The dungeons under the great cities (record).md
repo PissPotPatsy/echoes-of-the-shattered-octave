@@ -1,5 +1,7 @@
 # The dungeons under the great cities
 
+> **29 December 2026:** replaced by `Phase 227 - Five small places under three cities (record).md`. Of the twelve below five were made into places, six were taken out and one waits.
+
 25 December 2026. Branch `claude/cymatic-dungeons` (first built 4 December), pull request #3. The owner, 4 December: only a region's largest city is laid out by its note. The owner, 25 December, 23:48, on the four cities the books contradict: **"drop the 4 and keep the rest"**.
 
 ## What it is

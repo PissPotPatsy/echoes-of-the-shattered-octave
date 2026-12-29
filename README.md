@@ -69,7 +69,19 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: the last voices, the Hush and the far places
+## New: under the cities
+
+Five small places, each about ten minutes long, and none of them part of the story. On the title, go to Extras, then *Dungeons under the cities*, and press Add.
+
+Under Oakhaven there is a vault that nobody in the town will talk about. People are humming in it. Go by ear, find the nine of them, and lay a flat stone on each tongue. And there are the drains, where a dead man hid a little bronze bell, wrapped in wool. A Proctor goes up and down there, knocking on the brick and listening for bronze to answer. Carry it out. Stand still when he knocks.
+
+Under Cinderhold there is a wall with nine hundred niches and no bodies, and boots that still walk the shift. Give each tool back to the one who used it. And there is the back of a furnace, where people bring those the cold has emptied, because it is warm. Nobody fights there. You carry the bread round, and hold a stranger's hands.
+
+Under the Sandglass Bazaar an old road runs out where the sand sings. A fifth, walk. A fourth, hurry. A tritone, get into a lee and stay there. The last man to walk it left his way-bill at the far end, and his sister has not stopped waiting.
+
+<img src="screenshots/p227-under-the-cities.jpg" alt="Five pictures from the game: a long shape under a tablecloth on a stone shelf; a Proctor with his lamp in a brick drain; a gallery of small niches with a cup, a boot or a glove in each; a man sitting very straight against a furnace wall while your hands hold his; and sand falling in threads across an old road seen from a place cut into its side" width="100%">
+
+## Also new: the last voices, the Hush and the far places
 
 The last six of the people and things that will fight you now each fight in a way of their own, and that makes twenty-three.
 
@@ -1610,7 +1622,9 @@ js/ripples.js     directional on-screen sound ripples
 js/painted.js     paintings in img/painted/ (made by tools/art/) with the procedural pictures as fallback
 js/playtools.js   photo mode, speedrun timer, statistics
 js/access.js      Accessibility block and the translation catalog (locales/)
-js/mods.js        data-only mod schemas (schemas/), validator, Mod dungeons, dungeon editor
+js/mods.js        data-only mod schemas (schemas/), validator, the dungeons under the cities, dungeon editor
+js/air227.js      what is heard and felt below: voices, a knock, the sand's swells
+js/props227a.js   what lies under Oakhaven, drawn (props227b.js: Cinderhold and the Bazaar)
 js/touchlink36.js the phone link: ?touch=1 (or a phone) starts the touch controls; the "turn sideways" hint
 desktop/          Electron desktop shell and packaging (docs/desktop.md)
 js/game.js        game logic, UI, combat, dialogue, trade, saving
