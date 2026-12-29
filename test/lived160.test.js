@@ -123,7 +123,7 @@ check(!/Math\.random/.test(src), 'lived160 uses no random numbers');
     });
     console.log(JSON.stringify(r));
     check(Math.abs(r.tavCeil - 1.22) < 1e-6 && Math.abs(r.tavDoor - 1.06) < 1e-6 && r.tavFloor === 't_flag' && r.tavBar === 0.5, 'the Boar: low black beams at 1.22, the door a doorway, the flags, the bar cut down to a counter (MS 1369, 1510)');
-    check(JSON.stringify(r.heights) === '{"lyra_house":[1.3,1.5]}', 'every room has its own ceiling height, but Lyra\'s, raised for the two Legionnaires\' halberds: ' + JSON.stringify(r.heights));
+    check(JSON.stringify(r.heights) === '{"lyra_house":[1.3,1.6],"p100_halls":[1.5,1.7],"p16h_depot3":[1.5,1.7]}', 'every room has its own ceiling height, but three raised for a halberd (the Legionnaires at Lyra\'s and in the depot, the Stray in Magazine Four: Phase 226 measured them whole): ' + JSON.stringify(r.heights));
     const rooms = Object.entries(r.rooms);
     check(rooms.every(([k, v]) => v !== 'none' && v !== 'missing' && v.verts > (k === 'p97_gutted' ? 200 : 600)),   // (Phase 163: the gutted house has nothing in it but its black beams)
      'every room dressed: a mesh of its own (' + rooms.map(([k, v]) => k + ' ' + (v.verts || v)).join(', ') + ')');
