@@ -161,6 +161,7 @@
           "sprite": "p_crate",
           "x": 35.6,
           "y": 4.6,
+          "label": "A crate",
           "solid": false,
           "scale": 0.6
         },
@@ -168,13 +169,15 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 36.4,
-          "y": 4.6
+          "y": 4.6,
+          "label": "A road-lamp"
         },
         {
           "kind": "prop",
           "sprite": "lamp",
           "x": 29.4,
-          "y": 6.4
+          "y": 6.4,
+          "label": "A road-lamp"
         },
         {
           "kind": "prop",
@@ -445,6 +448,7 @@
           "sprite": "p_crate",
           "x": 12.5,
           "y": 28.4,
+          "label": "A crate",
           "solid": false,
           "scale": 0.6
         },
@@ -454,7 +458,7 @@
           "x": 14.45,
           "y": 30.3,
           "label": "Scratches",
-          "look": "Scratches in the rock, in rows. They start neat. They stay neat. There are four hundred and eleven.",
+          "look": "Scratches in the rock, in rows, one for each tritone he sat out here. They start neat. They stay neat. There are four hundred and eleven.",
           "solid": false,
           "scale": 1
         },
@@ -463,6 +467,7 @@
           "sprite": "p_barrel",
           "x": 9.4,
           "y": 30.4,
+          "label": "A barrel",
           "solid": false,
           "scale": 0.6
         },
@@ -473,7 +478,7 @@
           "y": 30.45,
           "id": "coat",
           "label": "A driver's coat",
-          "look": "A driver's coat, folded, on a ledge. In the rock beside it a row of scratches, one for each time the key changed. There are four hundred and eleven.",
+          "look": "A driver's coat, folded, on a ledge, with the collar turned in to keep the sand out.",
           "solid": false
         },
         {
@@ -522,6 +527,7 @@
           "sprite": "p227_salt",
           "x": 3,
           "y": 34.5,
+          "label": "Bales, under a sheet",
           "solid": false,
           "scale": 0.85
         },
@@ -711,7 +717,7 @@
       "name": "Soraya al-Harith, caravan-hand",
       "sprite": "p227_soraya",
       "portrait": "townswoman",
-      "greet": "Until. No. Go well. That is what they say where you are from, is it not?",
+      "greet": "Until the term. No. Go well. That is what they say where you are from, is it not?",
       "own": true
     }
   ],
@@ -754,7 +760,7 @@
                 },
                 {
                   "text": "What is a lee?",
-                  "say": "A place cut back into the wall. There are six before the turning. Stand in one and the chord goes past you. Stand in the road, and you will be louder than you have ever been, and it will not be you making the noise."
+                  "say": "A place cut back into the wall, with a white post by it. There are six before the turning. Stand in one and the chord goes past you. Stand in the road, and you will be louder than you have ever been, and it will not be you making the noise."
                 },
                 {
                   "text": "Who are you waiting for?",
@@ -807,7 +813,7 @@
                 },
                 {
                   "text": "What is a lee?",
-                  "say": "A place cut back into the wall. There are six before the turning. Stand in one and the chord goes past you. Stand in the road, and you will be louder than you have ever been, and it will not be you making the noise."
+                  "say": "A place cut back into the wall, with a white post by it. There are six before the turning. Stand in one and the chord goes past you. Stand in the road, and you will be louder than you have ever been, and it will not be you making the noise."
                 },
                 {
                   "text": "Who are you waiting for?",
@@ -852,7 +858,7 @@
           "then": [
             {
               "do": "ask",
-              "text": "Further than that, or not at all. I have been as far as the fourth lee.",
+              "text": "Further than that, or not at all. I have been as far as the third lee.",
               "options": [
                 {
                   "text": "What keys?",
@@ -860,7 +866,7 @@
                 },
                 {
                   "text": "What is a lee?",
-                  "say": "A place cut back into the wall. There are six before the turning. Stand in one and the chord goes past you. Stand in the road, and you will be louder than you have ever been, and it will not be you making the noise."
+                  "say": "A place cut back into the wall, with a white post by it. There are six before the turning. Stand in one and the chord goes past you. Stand in the road, and you will be louder than you have ever been, and it will not be you making the noise."
                 },
                 {
                   "text": "Who are you waiting for?",
@@ -951,7 +957,7 @@
             },
             {
               "do": "say",
-              "text": "She takes a piece of chalk to the Houses' board. Under TERM she rubs out two words with her sleeve, and writes two, and her name."
+              "text": "She takes a piece of chalk to the Houses' board. Under TERM she rubs out NONE GIVEN with her sleeve, and writes OPEN-ENDED, and her name."
             },
             {
               "do": "say",
@@ -1081,7 +1087,7 @@
             },
             {
               "do": "journal",
-              "text": "Behram al-Harith's way-bill was at the turning. There were bones there too. I do not know whose."
+              "text": "Behram al-Harith's way-bill was at the turning, with his sister's name on it. There were bones there too. I do not know whose."
             }
           ]
         }

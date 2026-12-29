@@ -57,7 +57,7 @@ const tests = {
   },
   'a hum is on its own side, and out of reach is silent'() {
     const w = world(); w.A.enter(w.map, { voices: [{ kind: 'hum', hz: [131], level: 1, reach: 9, x: 1.5, y: 5.5 }, { kind: 'hum', hz: [55], level: 1, reach: 2, x: 9, y: 1.5 }] }); w.run(0.1);
-    let L = w.A.voices(); assert.equal(L.length, 1); assert.ok(L[0].pan > 0.3); assert.equal(L[0].side, 'right'); w.g.Engine.cam.dir = Math.PI; w.run(0.3); L = w.A.voices(); assert.equal(L[0].side, 'left');
+    let L = w.A.voices(); assert.equal(L.length, 1); assert.ok(L[0].pan > 0.3); assert.equal(L[0].side, 'right'); w.g.Engine.cam.dir = Math.PI; w.run(0.3); L = w.A.voices(); assert.equal(L[0].side, 'left'); assert.equal(w.A.CAP.hiss, 'A hiss', 'the only hiss there is, is sand');
   },
   'a silence is not heard, and hushes the feet within its reach'() {
     const w = world(); w.A.enter(w.map, { voices: [{ kind: 'silence', level: 1, reach: 4, x: 10, y: 1.5, if: { flag: 'q7', is: false } }] }); w.run(0.1);

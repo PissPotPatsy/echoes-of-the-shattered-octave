@@ -59,11 +59,13 @@ const drawn = rows.split('\n').map((r, y) => [...r].map((c, x) => (c === '#' && 
 
 const KEYS = [
   { text: 'What keys?', say: 'The sand\'s. The dome breaks its voice for the city. Out here nothing does. First it tunes: one low note, and sand runs from the roof. Then the chord. A fifth, walk. A fourth, walk quickly. A tritone, get into a lee and stay there. My father could name it from the first grain.' },
-  { text: 'What is a lee?', say: 'A place cut back into the wall. There are six before the turning. Stand in one and the chord goes past you. Stand in the road, and you will be louder than you have ever been, and it will not be you making the noise.' },
+  { text: 'What is a lee?', say: 'A place cut back into the wall, with a white post by it. There are six before the turning. Stand in one and the chord goes past you. Stand in the road, and you will be louder than you have ever been, and it will not be you making the noise.' },
   { text: 'Who are you waiting for?', say: 'My brother Behram took the last string out, in the autumn of 413. Twelve bales of salt. He was to turn at the mouth and come back. They closed the road that night. The term for a brother is two hundred days. I kept them.', flag: 'sa_asked' },
   { text: 'That was six years ago.', say: 'You are asking whether I am overdue. Everyone here is too polite to ask. Yes.', if: yes('sa_asked') },
 ];
-const lamp = (x, y) => ({ kind: 'prop', sprite: 'lamp', x, y }), dress = (sprite, x, y, scale, label, look) => ({ kind: 'prop', sprite, x, y, ...(scale ? { scale } : {}), ...(label ? { label, look } : {}), solid: false });
+// what a thing is called that has no more to say (the game's own word for one is "Something.", and its lamps are the Reach's)
+const PLAIN = { p_crate: 'A crate', p_barrel: 'A barrel', p52_slag: 'Slag', p227_cups: 'Cups, turned down', p227_roll: 'A bedroll', p227_fare: 'Bread, and a knife', p227_salt: 'Bales, under a sheet', bed: 'Straw and coats', table: 'A table' };
+const lamp = (x, y) => ({ kind: 'prop', sprite: 'lamp', x, y, label: 'A road-lamp' }), dress = (sprite, x, y, scale, label, look) => ({ kind: 'prop', sprite, x, y, ...(scale ? { scale } : {}), ...(label ? { label, look } : PLAIN[sprite] ? { label: PLAIN[sprite] } : {}), solid: false });
 const thing = (id, sprite, x, y, label, look, o) => ({ kind: 'prop', id, sprite, x, y, label, look, solid: false, ...o });
 const TOLD = { atLeast: { n: 1, of: ['told_b', 'told_s'] } };
 
@@ -99,8 +101,8 @@ export default {
       // lee five is no lee now
       thing('nest', 'p227_ring', 10.6, 25.5, 'A ring of wool', 'This was a lee. The wool has been dragged into a ring and trodden flat. No sound comes off it at all.'),
       // lee six: he waited
-      thing('coat', 'p227_coat', 15.4, 30.45, 'A driver\'s coat', 'A driver\'s coat, folded, on a ledge. In the rock beside it a row of scratches, one for each time the key changed. There are four hundred and eleven.'), dress('p227_scratches', 14.45, 30.3, 1, 'Scratches', 'Scratches in the rock, in rows. They start neat. They stay neat. There are four hundred and eleven.'),
-      // she has been as far as the fourth lee, and left a light in each
+      thing('coat', 'p227_coat', 15.4, 30.45, 'A driver\'s coat', 'A driver\'s coat, folded, on a ledge, with the collar turned in to keep the sand out.'), dress('p227_scratches', 14.45, 30.3, 1, 'Scratches', 'Scratches in the rock, in rows, one for each tritone he sat out here. They start neat. They stay neat. There are four hundred and eleven.'),
+      // she has been as far as the third lee, and left a light in each
       ...[[26.6, 8.6], [28.4, 14.55], [18.4, 18.6]].map(([x, y]) => dress('p227_wax', x, y, 0.5, 'Candle-ends', 'Candle-ends, a night old. Somebody comes this far, and sits, and goes back.')),
       // the lee-stones, one at each mouth, for finding in a hurry
       ...[[27.35, 8.25, 'One notch: the first lee.'], [27.4, 13.75, 'Two notches: the second lee.'], [19.35, 17.3, 'Three notches: the third lee.'], [20.4, 22.75, 'Four notches: the fourth lee.'], [13.45, 30.75, 'Six notches: the last lee before the turning.']].map(([x, y, n]) => dress('p227_marker', x, y, 1, 'A lee-stone', `A post, limewashed at the top, so that a driver can find it in a hurry. ${n}`)),
@@ -118,7 +120,7 @@ export default {
   },
   npcs: [
     { id: 'soraya', name: 'Soraya al-Harith, caravan-hand', sprite: 'p227_soraya', portrait: 'townswoman', own: true, greet: 'For how long?' },
-    { id: 'soraya_after', name: 'Soraya al-Harith, caravan-hand', sprite: 'p227_soraya', portrait: 'townswoman', own: true, greet: 'Until. No. Go well. That is what they say where you are from, is it not?' },
+    { id: 'soraya_after', name: 'Soraya al-Harith, caravan-hand', sprite: 'p227_soraya', portrait: 'townswoman', own: true, greet: 'Until the term. No. Go well. That is what they say where you are from, is it not?' },
   ],
   items: [
     { id: 'silica', name: 'Singing silica', desc: 'From the Erg. Keep it in wool, if you have wool.', kind: 'trinket', sprite: 'cores', value: 40, burden: { hum: 1.2 } },
@@ -129,17 +131,17 @@ export default {
       { id: 'again', when: { type: 'talk', npc: 'soraya' }, once: false, if: all(yes('sa_met'), no('sa_out'), no('bill')), then: [{ do: 'ask', text: 'Ask, then. It costs nothing to ask. It is answers that have a term.', options: KEYS }] },
       { id: 'met', when: { type: 'talk', npc: 'soraya' }, once: true, if: no('bill'), then: [{ do: 'setFlag', flag: 'sa_met' }, { do: 'say', text: 'For how long?' }, { do: 'journal', text: 'An old caravan road runs out from under the Bazaar\'s dome. They gave it up because of the sound. A fifth, walk. A fourth, hurry. A tritone, hide.' },
         { do: 'ask', text: 'It is a question. You say a number. As long as it takes is what children say. Never mind. You are going out on the road. Then you will want the keys.', options: KEYS }] },
-      { id: 'part', when: { type: 'talk', npc: 'soraya' }, once: false, if: all(yes('sa_met'), yes('sa_out'), no('bill')), then: [{ do: 'ask', text: 'Further than that, or not at all. I have been as far as the fourth lee.', options: KEYS }] },
+      { id: 'part', when: { type: 'talk', npc: 'soraya' }, once: false, if: all(yes('sa_met'), yes('sa_out'), no('bill')), then: [{ do: 'ask', text: 'Further than that, or not at all. I have been as far as the third lee.', options: KEYS }] },
       { id: 'bill', when: { type: 'talk', npc: 'soraya' }, once: false, if: all(yes('bill'), no('told_b'), no('told_s')), then: [{ do: 'say', text: 'She reads it. She turns it over and reads the back, where there is nothing. She turns it to the light and reads the front again.' }, { do: 'ask', text: 'Was there anybody?', options: [
         { text: 'There are bones at the mouth. I cannot tell you whose.', say: 'No. You would say, if you could. Thank you for the cannot.', flag: 'told_b' }, { text: 'Only the salt. It was tied down.', say: 'Tied down. That is him. He would tie down a cup.', flag: 'told_s' }] }] },
-      { id: 'told', when: { type: 'state' }, once: true, if: TOLD, then: [{ do: 'take', modItem: 'bill' }, { do: 'say', text: '\'Not late yet.\' He gave it no term. He, of all people. Do you know what we call that here? Open-ended. You say it of foreigners. You say it of drunkards, at funerals.' }, { do: 'say', text: 'She takes a piece of chalk to the Houses\' board. Under TERM she rubs out two words with her sleeve, and writes two, and her name.' }, { do: 'say', text: 'The fee for a road walked out and back. He would want it paid.' }, { do: 'gold', amount: 25 }, { do: 'setFlag', flag: 'sa_done' }] },
+      { id: 'told', when: { type: 'state' }, once: true, if: TOLD, then: [{ do: 'take', modItem: 'bill' }, { do: 'say', text: '\'Not late yet.\' He gave it no term. He, of all people. Do you know what we call that here? Open-ended. You say it of foreigners. You say it of drunkards, at funerals.' }, { do: 'say', text: 'She takes a piece of chalk to the Houses\' board. Under TERM she rubs out NONE GIVEN with her sleeve, and writes OPEN-ENDED, and her name.' }, { do: 'say', text: 'The fee for a road walked out and back. He would want it paid.' }, { do: 'gold', amount: 25 }, { do: 'setFlag', flag: 'sa_done' }] },
       { id: 'done', when: { type: 'state' }, once: true, if: yes('sa_done'), then: [{ do: 'journal', text: 'Soraya has written herself down as open-ended.' }] },
     ] },
     { id: 'road', title: 'The road', rules: [
       { id: 'out', when: { type: 'enter', map: 'sandway', x: 28.5, y: 8.5, r: 3 }, once: true, then: [{ do: 'setFlag', flag: 'sa_out' }] },
       { id: 'silica', when: { type: 'use', thing: 'silica' }, once: false, if: no('silica'), then: [{ do: 'ask', text: 'A stone the size of an egg, and it is singing: the roof\'s own note, thin, and a little late. It would fetch something in the Bazaar. It would also be heard.', options: [{ text: 'Take it.', say: 'It goes on singing in your pocket.', flag: 'silica' }, { text: 'Leave it where it is.' }] }] },
       { id: 'have', when: { type: 'state' }, once: true, if: yes('silica'), then: [{ do: 'give', modItem: 'silica' }] },
-      { id: 'bill', when: { type: 'use', thing: 'bill' }, once: true, then: [{ do: 'card', title: 'A brass way-bill', lines: ['TWELVE BALES, SALT. ONE DRIVER. TERM: OUT AND BACK.', 'Under it, with the point of a knife: It is a tritone and it does not change. I will wait for it to change. Tell Soraya I am not late yet.', 'You lift it off its nail. Behind you, the sand changes key.'] }, { do: 'give', modItem: 'bill' }, { do: 'setFlag', flag: 'bill' }, { do: 'journal', text: 'Behram al-Harith\'s way-bill was at the turning. There were bones there too. I do not know whose.' }] },
+      { id: 'bill', when: { type: 'use', thing: 'bill' }, once: true, then: [{ do: 'card', title: 'A brass way-bill', lines: ['TWELVE BALES, SALT. ONE DRIVER. TERM: OUT AND BACK.', 'Under it, with the point of a knife: It is a tritone and it does not change. I will wait for it to change. Tell Soraya I am not late yet.', 'You lift it off its nail. Behind you, the sand changes key.'] }, { do: 'give', modItem: 'bill' }, { do: 'setFlag', flag: 'bill' }, { do: 'journal', text: 'Behram al-Harith\'s way-bill was at the turning, with his sister\'s name on it. There were bones there too. I do not know whose.' }] },
     ] },
   ],
 };

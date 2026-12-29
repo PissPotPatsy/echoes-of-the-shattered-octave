@@ -36,7 +36,7 @@ const AIR227 = (() => {
     lee: 'It goes past the mouth of the lee like a wagon. You can see your own breath shake, and hear nothing.',
     open: 'It is in your teeth and in your name. Whatever is out there has heard you from one end of the road to the other.',
   };
-  const CAP = { hum: 'Humming', drip: 'Water dripping', steps: 'Boots', knock: 'Three flat knocks on brick', beat: 'A hammer, far off, through the rock', hiss: 'A hiss of steam' };
+  const CAP = { hum: 'Humming', drip: 'Water dripping', steps: 'Boots', knock: 'Three flat knocks on brick', beat: 'A hammer, far off, through the rock', hiss: 'A hiss' };
   const S = { on: false, map: null, mod: '', air: null, sw: null, run: null, list: [], near: [], clock: 0, falls: 0, feet: 0, hit: null, capAt: {}, dust: [], leeT: 0, openT: 0, chordT: 0 };
   let seed = 0x2f6e2b1; const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;   // its own, never the game's
   const hash = (a, b, c) => { let h = Math.imul((a | 0) + 0x9e37, 374761393) ^ Math.imul((b | 0) + 0x7f4a, 668265263) ^ Math.imul((c | 0) + 0x1b87, 2147483647); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };

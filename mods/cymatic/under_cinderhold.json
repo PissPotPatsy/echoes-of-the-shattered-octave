@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "name": "Under Cinderhold",
   "author": "The Shattered Octave",
-  "description": "Two places in the Tiers: the wall that was cut for nine hundred, and the rock behind Number Two furnace, where the cold ones sit.",
+  "description": "Two places in the Tiers: the wall that was cut for nine hundred, and the rock behind Number Two furnace, where people bring their ember-blind to sit.",
   "maps": [
     {
       "id": "wall",
@@ -106,7 +106,8 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 10.5,
-          "y": 1.4
+          "y": 1.4,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
@@ -114,7 +115,6 @@
           "x": 38.3,
           "y": 1.4,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.8,
           "glow": 0.3
@@ -179,7 +179,8 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 38.4,
-          "y": 4.5
+          "y": 4.5,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
@@ -195,7 +196,8 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 1.45,
-          "y": 7.45
+          "y": 7.45,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
@@ -222,7 +224,6 @@
           "x": 32.6,
           "y": 8.4,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
           "glow": 0.3
@@ -268,7 +269,6 @@
           "x": 14.5,
           "y": 12.4,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.55,
           "glow": 0.3
@@ -279,7 +279,6 @@
           "x": 27.6,
           "y": 13.4,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.55,
           "glow": 0.3
@@ -301,7 +300,6 @@
           "x": 23.6,
           "y": 17.4,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
           "glow": 0.3
@@ -321,7 +319,6 @@
           "x": 17.25,
           "y": 20.1,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.7,
           "glow": 0.3
@@ -352,7 +349,8 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 20.5,
-          "y": 22.45
+          "y": 22.45,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
@@ -386,7 +384,6 @@
           "x": 1.4,
           "y": 25.4,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.7,
           "glow": 0.3
@@ -478,7 +475,7 @@
           "y": 26.32,
           "id": "hook3x",
           "label": "Volker Brandt",
-          "look": "VOLKER BRANDT. His hook is on its hook. Cut deep under the name: IT WAS NOT HIS SEALS.",
+          "look": "VOLKER BRANDT. The packing-hook is up. Cut deep under the name: IT WAS NOT HIS SEALS.",
           "solid": false,
           "if": {
             "flag": "hung3",
@@ -557,7 +554,6 @@
           "x": 34.2,
           "y": 26.4,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.5,
           "glow": 0.3
@@ -568,7 +564,6 @@
           "x": 36.3,
           "y": 26.4,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
           "glow": 0.3
@@ -579,7 +574,6 @@
           "x": 38.4,
           "y": 26.6,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.5,
           "glow": 0.3
@@ -590,7 +584,6 @@
           "x": 8.4,
           "y": 27.4,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
           "glow": 0.3
@@ -599,7 +592,8 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 12.6,
-          "y": 27.4
+          "y": 27.4,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
@@ -645,7 +639,6 @@
           "x": 38.6,
           "y": 28.3,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.45,
           "glow": 0.3
@@ -654,7 +647,8 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 1.5,
-          "y": 28.4
+          "y": 28.4,
+          "label": "An oil lamp"
         },
         {
           "kind": "item",
@@ -666,13 +660,15 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 33.5,
-          "y": 28.4
+          "y": 28.4,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
           "sprite": "p_crate",
           "x": 8.5,
           "y": 28.5,
+          "label": "A crate",
           "solid": false,
           "scale": 0.6
         },
@@ -783,7 +779,6 @@
           "x": 14.6,
           "y": 30.5,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
           "glow": 0.3
@@ -793,6 +788,7 @@
           "sprite": "p52_slag",
           "x": 10.4,
           "y": 30.6,
+          "label": "Slag",
           "solid": false,
           "scale": 0.8
         },
@@ -801,6 +797,7 @@
           "sprite": "p_barrel",
           "x": 33.5,
           "y": 30.6,
+          "label": "A barrel",
           "solid": false,
           "scale": 0.65
         },
@@ -810,7 +807,6 @@
           "x": 8.6,
           "y": 31.5,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
           "glow": 0.3
@@ -868,7 +864,8 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 38.4,
-          "y": 32.6
+          "y": 32.6,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
@@ -893,13 +890,15 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 30.4,
-          "y": 34.5
+          "y": 34.5,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
           "sprite": "lamp",
           "x": 1.6,
-          "y": 34.6
+          "y": 34.6,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
@@ -907,7 +906,6 @@
           "x": 24.5,
           "y": 34.6,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
           "glow": 0.3
@@ -918,7 +916,6 @@
           "x": 34.4,
           "y": 34.6,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.6,
           "glow": 0.3
@@ -976,7 +973,6 @@
           "x": 26.5,
           "y": 37.4,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.9,
           "glow": 0.3
@@ -1007,7 +1003,6 @@
           "x": 4.4,
           "y": 38.4,
           "label": "Candle-ends",
-          "look": "Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.",
           "solid": false,
           "scale": 0.9,
           "glow": 0.3
@@ -1107,7 +1102,8 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 18.5,
-          "y": 19.45
+          "y": 19.45,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
@@ -1234,6 +1230,7 @@
           "sprite": "p_crate",
           "x": 9.5,
           "y": 24.5,
+          "label": "A crate",
           "solid": false,
           "scale": 0.55
         },
@@ -1257,6 +1254,7 @@
           "sprite": "p227_cups",
           "x": 13.4,
           "y": 25.35,
+          "label": "Cups, turned down",
           "solid": false,
           "scale": 1
         },
@@ -1275,6 +1273,7 @@
           "sprite": "p_barrel",
           "x": 6.5,
           "y": 29.6,
+          "label": "A barrel",
           "solid": false,
           "scale": 0.6
         },
@@ -1282,13 +1281,15 @@
           "kind": "prop",
           "sprite": "table",
           "x": 11.5,
-          "y": 30.4
+          "y": 30.4,
+          "label": "A table"
         },
         {
           "kind": "prop",
           "sprite": "table",
           "x": 13.1,
-          "y": 30.4
+          "y": 30.4,
+          "label": "A table"
         },
         {
           "kind": "prop",
@@ -1305,6 +1306,7 @@
           "sprite": "p227_fare",
           "x": 13.45,
           "y": 30.42,
+          "label": "Bread, and a knife",
           "solid": false,
           "scale": 0.9
         },
@@ -1312,7 +1314,8 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 17.4,
-          "y": 30.6
+          "y": 30.6,
+          "label": "An oil lamp"
         },
         {
           "kind": "item",
@@ -1324,13 +1327,15 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 6.5,
-          "y": 30.9
+          "y": 30.9,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
           "sprite": "p227_cups",
           "x": 6.5,
           "y": 32.3,
+          "label": "Cups, turned down",
           "solid": false,
           "scale": 1
         },
@@ -1362,7 +1367,7 @@
           "y": 33.3,
           "id": "rail",
           "label": "A pipe-rail",
-          "look": "A pipe-rail with chalk on it: a stroke for a loaf, a stroke for a day. The Bellows keep their count on it.",
+          "look": "A pipe-rail with chalk on it: a stroke for a loaf, a stroke for a day. The Bellows keep their count on it: they are what Tier Eleven has for a guild.",
           "solid": false,
           "scale": 0.8,
           "if": {
@@ -1569,7 +1574,8 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 4.4,
-          "y": 34.6
+          "y": 34.6,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
@@ -1596,13 +1602,15 @@
           "kind": "prop",
           "sprite": "lamp",
           "x": 24.4,
-          "y": 35.5
+          "y": 35.5,
+          "label": "An oil lamp"
         },
         {
           "kind": "prop",
           "sprite": "p227_roll",
           "x": 3.8,
           "y": 35.6,
+          "label": "A bedroll",
           "solid": false
         },
         {
@@ -1610,6 +1618,7 @@
           "sprite": "bed",
           "x": 1.7,
           "y": 36.7,
+          "label": "Straw and coats",
           "solid": false
         },
         {
@@ -1617,6 +1626,7 @@
           "sprite": "p227_roll",
           "x": 3.7,
           "y": 37.3,
+          "label": "A bedroll",
           "solid": false
         },
         {
@@ -1813,7 +1823,7 @@
       "name": "Scrapper Muty",
       "sprite": "p227_muty",
       "portrait": "townsman",
-      "greet": "He nods. He does not say anything. It seems to suit him.",
+      "greet": "He nods, and does not say anything. He will be as loud as ever tomorrow. Today he is quiet.",
       "own": true
     },
     {
@@ -1984,7 +1994,7 @@
                 },
                 {
                   "text": "The shift?",
-                  "say": "Boots. On the four. They go out to where they worked, and they come back. There is never anybody. But there is a tool on the floor after, and it is warm."
+                  "say": "Boots. On the four. They go out to where they worked, and they come back. There is never anybody. But follow a pair to the end, and there is a tool put down there, and it is warm."
                 },
                 {
                   "text": "What needs doing?",
@@ -2028,7 +2038,7 @@
                 },
                 {
                   "text": "The shift?",
-                  "say": "Boots. On the four. They go out to where they worked, and they come back. There is never anybody. But there is a tool on the floor after, and it is warm."
+                  "say": "Boots. On the four. They go out to where they worked, and they come back. There is never anybody. But follow a pair to the end, and there is a tool put down there, and it is warm."
                 },
                 {
                   "text": "What needs doing?",
@@ -2079,7 +2089,7 @@
                 },
                 {
                   "text": "The shift?",
-                  "say": "Boots. On the four. They go out to where they worked, and they come back. There is never anybody. But there is a tool on the floor after, and it is warm."
+                  "say": "Boots. On the four. They go out to where they worked, and they come back. There is never anybody. But follow a pair to the end, and there is a tool put down there, and it is warm."
                 },
                 {
                   "text": "What needs doing?",
@@ -2181,7 +2191,7 @@
             },
             {
               "do": "journal",
-              "text": "Muty has his gloves back. He has stopped talking."
+              "text": "Muty has his gloves back. He stopped talking, for a while."
             },
             {
               "do": "setFlag",
@@ -2374,7 +2384,7 @@
                 },
                 {
                   "text": "The brass rule.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2390,7 +2400,7 @@
                 },
                 {
                   "text": "The packing-hook.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2406,7 +2416,7 @@
                 },
                 {
                   "text": "The long-spouted can.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2422,7 +2432,7 @@
                 },
                 {
                   "text": "The chain-hook.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2438,7 +2448,7 @@
                 },
                 {
                   "text": "The tin dipper.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2494,7 +2504,7 @@
               "options": [
                 {
                   "text": "The long square key.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2527,7 +2537,7 @@
                 },
                 {
                   "text": "The packing-hook.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2543,7 +2553,7 @@
                 },
                 {
                   "text": "The long-spouted can.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2559,7 +2569,7 @@
                 },
                 {
                   "text": "The chain-hook.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2575,7 +2585,7 @@
                 },
                 {
                   "text": "The tin dipper.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2631,7 +2641,7 @@
               "options": [
                 {
                   "text": "The long square key.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2647,7 +2657,7 @@
                 },
                 {
                   "text": "The brass rule.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2680,7 +2690,7 @@
                 },
                 {
                   "text": "The long-spouted can.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2696,7 +2706,7 @@
                 },
                 {
                   "text": "The chain-hook.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2712,7 +2722,7 @@
                 },
                 {
                   "text": "The tin dipper.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2768,7 +2778,7 @@
               "options": [
                 {
                   "text": "The long square key.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2784,7 +2794,7 @@
                 },
                 {
                   "text": "The brass rule.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2800,7 +2810,7 @@
                 },
                 {
                   "text": "The packing-hook.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2833,7 +2843,7 @@
                 },
                 {
                   "text": "The chain-hook.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2849,7 +2859,7 @@
                 },
                 {
                   "text": "The tin dipper.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2905,7 +2915,7 @@
               "options": [
                 {
                   "text": "The long square key.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2921,7 +2931,7 @@
                 },
                 {
                   "text": "The brass rule.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2937,7 +2947,7 @@
                 },
                 {
                   "text": "The packing-hook.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2953,7 +2963,7 @@
                 },
                 {
                   "text": "The long-spouted can.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -2986,7 +2996,7 @@
                 },
                 {
                   "text": "The tin dipper.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -3042,7 +3052,7 @@
               "options": [
                 {
                   "text": "The long square key.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -3058,7 +3068,7 @@
                 },
                 {
                   "text": "The brass rule.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -3074,7 +3084,7 @@
                 },
                 {
                   "text": "The packing-hook.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -3090,7 +3100,7 @@
                 },
                 {
                   "text": "The long-spouted can.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -3106,7 +3116,7 @@
                 },
                 {
                   "text": "The chain-hook.",
-                  "say": "It hangs there a moment. Then it is on the floor, with the handle toward you.",
+                  "say": "It hangs there a moment. Then it is back in your hand, handle first.",
                   "if": {
                     "all": [
                       {
@@ -3240,6 +3250,51 @@
           ]
         },
         {
+          "id": "six",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "hung1",
+                "is": true
+              },
+              {
+                "flag": "hung2",
+                "is": true
+              },
+              {
+                "flag": "hung3",
+                "is": true
+              },
+              {
+                "flag": "hung4",
+                "is": true
+              },
+              {
+                "flag": "hung5",
+                "is": true
+              },
+              {
+                "flag": "hung6",
+                "is": true
+              },
+              {
+                "flag": "off",
+                "is": false
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "Six up. Along the wall is a pipe-rail, worn bright at the height of a hand. That is where a shift is knocked off. Stand still for the count."
+            }
+          ]
+        },
+        {
           "id": "off",
           "when": {
             "type": "state"
@@ -3360,6 +3415,124 @@
           ]
         },
         {
+          "id": "bread",
+          "when": {
+            "type": "talk",
+            "npc": "frieda"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "f_met",
+                "is": true
+              },
+              {
+                "flag": "f_bread",
+                "is": false
+              },
+              {
+                "flag": "moved",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "There is bread in your arms yet. Three on the wall and one at the cold end."
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "when": {
+            "type": "talk",
+            "npc": "frieda"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "f_bread",
+                "is": true
+              },
+              {
+                "flag": "f_asked",
+                "is": false
+              },
+              {
+                "flag": "moved",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "That is the bread. You have seen the two at the cold end? Then ask along the wall if there is room, and come and tell me what they say."
+            }
+          ]
+        },
+        {
+          "id": "four",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "loaf1",
+                "is": true
+              },
+              {
+                "flag": "loaf2",
+                "is": true
+              },
+              {
+                "flag": "loaf3",
+                "is": true
+              },
+              {
+                "flag": "loaf4",
+                "is": true
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "setFlag",
+              "flag": "f_bread"
+            }
+          ]
+        },
+        {
+          "id": "both",
+          "when": {
+            "type": "state"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "ask_b",
+                "is": true
+              },
+              {
+                "flag": "ask_h",
+                "is": true
+              }
+            ]
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "setFlag",
+              "flag": "f_asked"
+            }
+          ]
+        },
+        {
           "id": "met",
           "when": {
             "type": "talk",
@@ -3443,7 +3616,7 @@
           "then": [
             {
               "do": "say",
-              "text": "No, they will not move, and I would not ask them. It goes by who speaks up. Emil has had the best of that wall three winters. He came in on his own feet with nobody. So nobody has ever asked him. There is nobody to ask."
+              "text": "No, they will not move, and I would not ask them. It goes by who speaks up. Emil has had the best of that wall two winters. He came in on his own feet with nobody. So nobody has ever asked him. There is nobody to ask."
             },
             {
               "do": "setFlag",
@@ -3535,7 +3708,7 @@
             },
             {
               "do": "say",
-              "text": "In his hands. Both of them. There. Wilhelm, it is bread. He was twenty years in front of a white fire, and it was the fire that went out."
+              "text": "In his hands. Both of them. There. Wilhelm, it is bread. He was twenty years in front of a furnace, and it was the fire that went out."
             }
           ]
         },
@@ -3569,7 +3742,7 @@
             },
             {
               "do": "say",
-              "text": "In his hands. Both of them. There. Wilhelm, it is bread. He was twenty years in front of a white fire, and it was the fire that went out."
+              "text": "In his hands. Both of them. There. Wilhelm, it is bread. He was twenty years in front of a furnace, and it was the fire that went out."
             }
           ]
         },
@@ -3742,7 +3915,7 @@
               "options": [
                 {
                   "text": "There is a woman at the cold end. Is there room?",
-                  "say": "He has only just begun to bite. If he goes to the cold end now he will forget how. I am sorry. I would say the same to my own mother, and she would say it back.",
+                  "say": "He has only just begun to bite. If he goes to the cold end now he will forget how. I am sorry. I would say the same to my own mother, and she would say it back. Ask Frieda.",
                   "flag": "ask_h"
                 }
               ]
@@ -3878,6 +4051,32 @@
               ],
               "flag": "held1",
               "broken": "You let go. His hands stay where you had them."
+            }
+          ]
+        },
+        {
+          "id": "beside",
+          "when": {
+            "type": "talk",
+            "npc": "emil"
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "f_told",
+                "is": true
+              },
+              {
+                "flag": "held1",
+                "is": false
+              }
+            ]
+          },
+          "once": false,
+          "then": [
+            {
+              "do": "say",
+              "text": "He is looking at the bread. There is room beside him, and a folded blanket."
             }
           ]
         },
