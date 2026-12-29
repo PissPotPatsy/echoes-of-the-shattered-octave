@@ -552,7 +552,7 @@
           "solid": false
         }
       ],
-      "danger": 0.5,
+      "danger": 0.6,
       "wallWords": [
         {
           "wall": "t_p227_sandrock",
@@ -587,9 +587,9 @@
         "high": 3
       },
       "swell": {
-        "every": 15,
+        "every": 16,
         "warn": 3,
-        "lasts": 8,
+        "lasts": 10,
         "order": [
           "fifth",
           "fourth",
@@ -643,7 +643,7 @@
             "flag": "bill",
             "is": true
           },
-          "every": 12
+          "every": 14
         }
       }
     }

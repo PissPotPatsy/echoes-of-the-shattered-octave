@@ -5,7 +5,7 @@
 // The road, its lees, Soraya and Behram al-Harith are [PROPOSED]. The sand's own lines (A fifth. A fourth. A tritone.) are in js/air227.js.
 //
 // THE NUMBERS, and why they are not the design's (all in the noise bar's own units: hounds come over 7, a walk is 2.4, a run 4.2, standing 1).
-// The road is walked in twenty seconds, so a swell every 24 would be met once. It is every 15 (12 after the way-bill), and the first tritone is
+// The road is walked in twenty seconds, so a swell every 24 would be met once. It is every 16 (14 after the way-bill), its chord ten seconds long, and the first tritone is
 // the third swell. The air is 0 to 3 at the far end, not 4.5, and a fifth adds 0.5 and a fourth 1.2: with 4.5, 1 and 2.5 a man who did exactly
 // as Soraya told him stood over 7 on a fifth, and the keys meant nothing. A tritone still adds 6: in the open at the end of the road it is 10.
 const no = (flag) => ({ flag, is: false }), yes = (flag) => ({ flag, is: true }), all = (...a) => ({ all: a });
@@ -72,11 +72,11 @@ export default {
   key: { '#': 't_p227_sandrock', c: 't_cobble' },
   rows: drawn,
   map: {
-    id: 'sandway', name: 'The sand-way', floor: 't_p227_sand', ceil: 'c_rock', ambient: 0.5, fog: 18, music: 'dungeon', startDir: 90, danger: 0.5,
+    id: 'sandway', name: 'The sand-way', floor: 't_p227_sand', ceil: 'c_rock', ambient: 0.5, fog: 18, music: 'dungeon', startDir: 90, danger: 0.6,
     floor2: { tex: 't_flag', rects: [[30, 1, 37, 4]] },
     air: { from: [35.5, 2.5], to: [4, 35.5], low: 0, high: 3 },
-    swell: { every: 15, warn: 3, lasts: 8, order: ['fifth', 'fourth', 'tritone', 'fifth', 'tritone', 'fourth', 'fifth', 'tritone'],
-      lees: [[25, 7, 26, 8], [28, 13, 29, 14], [17, 17, 18, 18], [21, 22, 22, 23], [10, 25, 11, 26], [14, 30, 15, 31]], then: { if: yes('bill'), every: 12 } },
+    swell: { every: 16, warn: 3, lasts: 10, order: ['fifth', 'fourth', 'tritone', 'fifth', 'tritone', 'fourth', 'fifth', 'tritone'],
+      lees: [[25, 7, 26, 8], [28, 13, 29, 14], [17, 17, 18, 18], [21, 22, 22, 23], [10, 25, 11, 26], [14, 30, 15, 31]], then: { if: yes('bill'), every: 14 } },
     wallWords: [
       { wall: 't_p227_sandrock', text: 'The Erg, gone to stone in layers. It is worn smooth at the height of a cart, both sides, all the way down.' },
       { wall: 't_cobble', text: 'City work. They built this end to be looked at, when there was a toll on it.' }],
