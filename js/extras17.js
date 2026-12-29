@@ -351,6 +351,8 @@
     } catch (e) { warnOnce('scan', e); }
   }
 
+  const rows = [];   // (Phase 227) what stands here that is no extra: the dungeons under the cities (js/mods.js). Shown before the spoiler notice is answered, too
+  const putRows = (p) => { for (const f of rows) try { p.appendChild(f()); } catch (e) { warnOnce('row', e); } };
   function renderSpoiler() {
     const p = panel('x17spoil');
     p.appendChild(el('h2', null, TX.spoilH));
@@ -359,7 +361,7 @@
     const row = el('div', { class: 'btns' });
     const no = btn('x17-spoil-no', TX.spoilNo, () => { closeModal(); });
     const yes = btn('x17-spoil-yes', TX.spoilYes, () => { st.ack = 1; save(); renderExtras(); });
-    row.appendChild(yes); row.appendChild(no); p.appendChild(row);
+    row.appendChild(yes); row.appendChild(no); p.appendChild(row); putRows(p);
     try { no.focus(); } catch (e) { /* ignore */ }
   }
 
@@ -368,7 +370,7 @@
     const p = panel('x17menu');
     p.appendChild(el('h2', null, TX.h));
     const x = btn('x17-x', TX.close, () => { closeModal(); }, true); x.classList.add('close'); p.appendChild(x);
-    p.appendChild(el('p', { class: 'muted' }, TX.sub));
+    putRows(p); p.appendChild(el('p', { class: 'muted' }, TX.sub));
     if (st.done) p.appendChild(el('p', { class: 'muted', id: 'x17-done' }, TX.doneNote));
     else p.appendChild(el('p', { class: 'x17-lock', id: 'x17-locked' }, TX.lockedAll));
     const shown = reg.filter((r) => !r.hidden);
@@ -799,7 +801,7 @@
     hooks: { ground: groundHook, roof: roofHook, flakes: flakeHook, grade: gradeHook },
   };
   window.EXTRAS17 = {
-    register, list: () => reg.slice(), inExtra, finish,
+    register, list: () => reg.slice(), inExtra, finish, addRow: (f) => { if (typeof f === 'function') rows.push(f); },
     // not in the contract: the menu and tests use them
     start, quit, resume, open: openExtras, render: renderExtras, opened, playable: (id) => { const x = byId(id); return !!(x && playable(x)); },
     state: st, TX, TEXTS, BANNER: TX.banner, idCode, checkCode,

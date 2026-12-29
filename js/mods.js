@@ -50,10 +50,10 @@ const MODS = (() => {
   const PROPS2 = PROPS.concat(['p9p_bread', 'p9p_kettle', 'p9p_pew', 'p9p_table', 'p97_bedroll', 'p_barrel', 'p_crate', 'p_cart_broken', 'p_bones_small', 'p52_slag', 'p31_coldhearth', 'p73_sheet', 'p58_box',
     'p227_laid', 'p227_laid_quiet', 'p227_fleece', 'p227_lintel', 'p227_basket', 'p227_peg', 'p227_brick', 'p227_hooks', 'p227_reeds', 'p227_staves'], TOOLS227,
   seq227('p227_hook', 7), seq227('p227_hung', 6), seq227('p227_niche', 6), ['p227_gloves', 'p227_rail', 'p227_tally', 'p227_form', 'p227_wax', 'p227_breadbasket', 'p227_mittens', 'p227_count', 'p227_bench',
-    'p227_oven', 'p227_stove', 'p227_vent', 'p227_place', 'p227_cups', 'p227_silica', 'p227_board', 'p227_board2', 'p227_bales', 'p227_salt', 'p227_waybill', 'p227_chalk', 'p227_camelbell', 'p227_coat', 'p227_scratches', 'p227_ring', 'p9p_boots']);
+    'p227_oven', 'p227_stove', 'p227_vent', 'p227_place', 'p227_cups', 'p227_silica', 'p227_board', 'p227_board2', 'p227_bales', 'p227_waypost', 'p227_waypost2', 'p227_tally2', 'p227_brazier', 'p227_salt', 'p227_waybill', 'p227_chalk', 'p227_camelbell', 'p227_coat', 'p227_scratches', 'p227_ring', 'p9p_boots']);
   PROPS2.push('p227_ash', 'p227_sandfall', 'p227_sacks', 'p227_bones', 'p227_camel', 'p227_roll', 'p227_marker', 'p227_fare');   // (builder C) js/props227b.js
   const NPC_SPRITES2 = NPC_SPRITES.concat(['sexton', 'p60_man_a', 'p60_man_b', 'p60_man_c', 'p60_wom_a', 'p60_wom_b', 'p150_farmer', 'p150_farmwife', 'p150_picker', 'p150_drover']);
-  NPC_SPRITES2.push('p227_muty', 'p227_frieda', 'p227_berta', 'p227_hannelore', 'p227_ilka', 'p227_alma', 'p227_wilhelm', 'p227_jost', 'p227_emil', 'p227_soraya');   // (builder C) painted by js/props227b.js as soon as the pictures are in
+  NPC_SPRITES2.push('p227_muty', 'p227_frieda', 'p227_berta', 'p227_hannelore', 'p227_ilka', 'p227_alma', 'p227_wilhelm', 'p227_jost', 'p227_emil', 'p227_emil_held', 'p227_soraya');   // (builder C) painted by js/props227b.js as soon as the pictures are in
   const PORTRAITS2 = PORTRAITS.concat(['own_orrin']);
   const ITEM_SPRITES2 = ITEM_SPRITES.concat(TOOLS227, ['p227_gloves', 'p227_silica', 'p227_waybill', 'p227_fleece']);
   const TRIGGERS2 = TRIGGERS.concat(['use', 'slain', 'state']);
@@ -232,7 +232,7 @@ const MODS = (() => {
   }
   // ---- items
   function vItem(rp, it, path) {
-    if (!OBJ(rp, it, path, ['id', 'name', 'desc', 'kind', 'sprite', 'n', 'value'].concat(rp.F === V2 ? ['burden'] : []))) return null;
+    if (!OBJ(rp, it, path, ['id', 'name', 'desc', 'kind', 'sprite', 'n', 'value'].concat(rp.F === V2 ? ['burden', 'the'] : []))) return null;
     const o = {};
     o.id = ID(rp, it.id, path + '.id');
     o.name = T(rp, it.name, path + '.name', LIM.name);
@@ -244,10 +244,11 @@ const MODS = (() => {
     else if (it.n !== undefined) rp.err(path + '.n', 'only tonics and draughts have n');
     if (o.kind === 'trinket') o.value = N(rp, it.value, path + '.value', 1, 50, { int: true, clamp: true, def: 5 });
     else if (it.value !== undefined) rp.err(path + '.value', 'only trinkets have a value');
+    if (rp.F === V2) put(o, 'the', B(rp, it.the, path + '.the'));
     const b = it.burden, bp = path + '.burden';   // (version 2) it is heard while you carry it
-    if (b !== undefined && rp.F === V2 && OBJ(rp, b, bp, ['hum', 'run', 'struck', 'knock', 'noise', 'says', 'flag', 'still'])) {
+    if (b !== undefined && rp.F === V2 && OBJ(rp, b, bp, ['hum', 'run', 'struck', 'blow', 'knock', 'noise', 'says', 'flag', 'still'])) {
       const x = o.burden = {};
-      put(x, 'hum', N(rp, b.hum, bp + '.hum', 0, 2, { opt: true })); put(x, 'run', B(rp, b.run, bp + '.run')); put(x, 'struck', B(rp, b.struck, bp + '.struck'));
+      put(x, 'hum', N(rp, b.hum, bp + '.hum', 0, 2, { opt: true })); put(x, 'run', B(rp, b.run, bp + '.run')); put(x, 'struck', B(rp, b.struck, bp + '.struck')); put(x, 'blow', B(rp, b.blow, bp + '.blow'));
       put(x, 'knock', N(rp, b.knock, bp + '.knock', 0, 8, { opt: true })); put(x, 'noise', N(rp, b.noise, bp + '.noise', 0, 5, { opt: true }));
       put(x, 'says', T(rp, b.says, bp + '.says', LIM2.text, { opt: true })); if (b.flag !== undefined) x.flag = flagOut(rp, b.flag, bp + '.flag');
       if (b.still !== undefined && OBJ(rp, b.still, bp + '.still', ['says', 'flag'])) x.still = { says: T(rp, b.still.says, bp + '.still.says', LIM2.text), flag: flagOut(rp, b.still.flag, bp + '.still.flag') };
@@ -339,7 +340,7 @@ const MODS = (() => {
       const kind = E(rp, e.kind, p + '.kind', ['enemy', 'item', 'prop', 'npc']);
       const allowed = { enemy: ['kind', 'type', 'modEnemy', 'x', 'y'], item: ['kind', 'item', 'modItem', 'x', 'y'], prop: ['kind', 'sprite', 'x', 'y'], npc: ['kind', 'npc', 'x', 'y'] }[kind];
       if (!allowed) return;
-      if (two) allowed.push(...{ enemy: ['id', 'if', 'round', 'gift', 'voice'], item: ['if'], prop: ['id', 'label', 'look', 'solid', 'scale', 'glow', 'if', 'voice'], npc: ['if', 'face', 'pose', 'does', 'round', 'carries'] }[kind]);
+      if (two) allowed.push(...{ enemy: ['id', 'if', 'round', 'listens', 'gift', 'voice'], item: ['if'], prop: ['id', 'label', 'look', 'solid', 'scale', 'glow', 'if', 'voice'], npc: ['if', 'face', 'pose', 'does', 'round', 'carries'] }[kind]);
       OBJ(rp, e, p, allowed);
       const out = { kind };
       const both = (a, b, label) => { if ((e[a] === undefined) === (e[b] === undefined)) { rp.err(p, 'give exactly one of "' + a + '" (game ' + label + ') or "' + b + '" (this mod\'s)'); return false; } return true; };
@@ -368,7 +369,7 @@ const MODS = (() => {
         put(out, 'face', N(rp, e.face, p + '.face', 0, 359, { opt: true }));
         for (const [k, list] of [['pose', POSES], ['does', DOES], ['carries', CARRIES]]) if (e[k] !== undefined) out[k] = E(rp, e[k], p + '.' + k, list);
         if (e.gift !== undefined) { out.gift = ID(rp, e.gift, p + '.gift'); }
-        put(out, 'round', round(e.round, p + '.round'));
+        put(out, 'round', round(e.round, p + '.round')); put(out, 'listens', B(rp, e.listens, p + '.listens')); if (e.listens && e.round === undefined) rp.err(p + '.listens', 'only a foe on a round goes by ear');
         if (e.voice !== undefined) out.voice = vVoice(rp, e.voice, p + '.voice');
         if (e.if !== undefined) out.if = vCond(rp, e.if, p + '.if');
       }
@@ -469,9 +470,10 @@ const MODS = (() => {
           else { ww.modItem = ID(rp, w.modItem, p + '.when.modItem'); if (ww.modItem && !refs.items.has(ww.modItem)) rp.err(p + '.when.modItem', 'no such item in this mod'); }
           for (const k of ['map', 'x', 'y', 'r', 'npc']) if (w[k] !== undefined) rp.err(p + '.when.' + k, 'not used by a pickup trigger');
         } else if (two && type) {
-          if (type === 'use') { ww.thing = ID(rp, w.thing, p + '.when.thing'); if (ww.thing && !refs.things.has(ww.thing)) rp.err(p + '.when.thing', 'no thing in this mod has that id'); }
+          if (type === 'use' && w.npc !== undefined) { ww.npc = ID(rp, w.npc, p + '.when.npc'); if (ww.npc && !refs.npcs.has(ww.npc)) rp.err(p + '.when.npc', 'no such NPC in this mod'); if (w.thing !== undefined) rp.err(p + '.when', 'give a thing or an npc, not both'); }
+          else if (type === 'use') { ww.thing = ID(rp, w.thing, p + '.when.thing'); if (ww.thing && !refs.things.has(ww.thing)) rp.err(p + '.when.thing', 'no thing in this mod has that id'); }
           if (type === 'slain') { ww.foe = ID(rp, w.foe, p + '.when.foe'); if (ww.foe && !refs.foes.has(ww.foe)) rp.err(p + '.when.foe', 'no foe in this mod has that id'); }
-          for (const k of ['map', 'x', 'y', 'r', 'npc', 'item', 'modItem']) if (w[k] !== undefined) rp.err(p + '.when.' + k, 'not used by a ' + type + ' trigger');
+          for (const k of ['map', 'x', 'y', 'r', 'npc', 'item', 'modItem']) if (w[k] !== undefined && !(k === 'npc' && type === 'use')) rp.err(p + '.when.' + k, 'not used by a ' + type + ' trigger');
         }
         if (two) for (const [k, t] of [['thing', 'use'], ['foe', 'slain']]) if (w[k] !== undefined && type !== t) rp.err(p + '.when.' + k, 'only a ' + t + ' trigger has it');
         out.when = ww;
@@ -681,7 +683,7 @@ const MODS = (() => {
     }
     for (const it of (mod.items || [])) {
       const k = fullId(mod.id, it.id); const o = { name: it.name, sprite: it.sprite, desc: it.desc, modded: true };
-      if (it.burden) o.burden227 = it.burden;
+      if (it.the !== undefined) o.the = it.the;
       if (it.kind === 'trinket') { o.valuable = true; o.value = it.value; } else if (it.kind === 'tonic') { o.use = 'heal'; o.n = it.n; } else if (it.kind === 'draught') { o.use = 'voice'; o.n = it.n; } else o.key = true;
       ITEMS[k] = o; reg.items.push(k);
     }
@@ -744,7 +746,7 @@ const MODS = (() => {
         o = m.deco(e.sprite, e.x, e.y, opts); put(own, 'look', e.look);
         if (!liveHas('spr', e.sprite)) own.none = true;                // kept in its place, unseen, so a save's list still lines up
       }
-      for (const k of ['id', 'if', 'round', 'gift', 'voice', 'face', 'pose', 'does', 'carries']) put(own, k, e[k]);
+      for (const k of ['id', 'if', 'round', 'listens', 'gift', 'voice', 'face', 'pose', 'does', 'carries']) put(own, k, e[k]);
       o.m227 = own;
     }
     if (md.danger) m.danger = md.danger;
@@ -868,6 +870,8 @@ const MODS = (() => {
     if (c.flag) return on(c.flag) === (c.is !== false);
     return (c.all || []).every(x => on(x.flag) === (x.is !== false)) && (!c.atLeast || c.atLeast.of.filter(on).length >= c.atLeast.n);
   }
+  // "the long key", but "Behram's way-bill" and "Muty's gloves": a name that begins with somebody's own has no article, nor one whose file says so
+  const called = it => (it.the === false || (it.the === undefined && /^[A-Z][\w-]*('s|\u2019s|s'|s\u2019) /.test(it.name)) ? it.name : theName(it.name));
   const condOk = (mod, rule) => holds(mod, rule.if);
   const two = mod => mod.schemaVersion === 2;
   // a long line is given the time to read it. A line marked `voice` crosses to a co-op companion by itself, but only its first 200 letters
@@ -883,7 +887,7 @@ const MODS = (() => {
         else if (f.do === 'say' && !said && two(mod)) speak(f.text);
         else if (f.do === 'journal') { if (!G.journal.some(j => j.text === f.text)) journal('side', f.text); }   // written once: a rule that runs again does not write it again
         else if (f.do === 'say') { if (said) said.push(f.text); else msg(f.text, 'voice', 7000); }
-        else if (f.do === 'give') { const id = f.item || fullId(mod.id, f.modItem); if (!ITEMS[id]) continue; let got = ''; for (let i = 0; i < f.n; i++) got = f.modItem ? (G.give(id), theName(ITEMS[id].name)) : gainItem(id); msg('You take ' + got + '.', 'good', 3500); Audio_.sfx.pickup(); }
+        else if (f.do === 'give') { const id = f.item || fullId(mod.id, f.modItem); if (!ITEMS[id]) continue; let got = ''; for (let i = 0; i < f.n; i++) got = f.modItem ? (G.give(id), called(ITEMS[id])) : gainItem(id); msg('You take ' + got + '.', 'good', 3500); Audio_.sfx.pickup(); }
         else if (f.do === 'gold') { G.gold(f.amount); msg('You are given ' + f.amount + ' sovereigns.', 'good', 3500); }
         else if (f.do === 'setFlag') G.flags[flagKey(mod.id, f.flag)] = true;
         else if (f.do === 'spawn') spawnEnemy(mod, f);
@@ -920,7 +924,7 @@ const MODS = (() => {
   }
   function talkRules(mod, npcLocal) {
     const said = []; TALK.ask = null;
-    fire('talk', w => w.npc === npcLocal, said, mod.id, typeof DLG !== 'undefined' ? DLG.ent : null);
+    fire('talk', w => w.npc === npcLocal, said, mod.id, typeof DLG !== 'undefined' ? DLG.ent : null); TALK.mute = !said.length;
     if (!said.length) return null;
     if (!two(mod)) return { text: said.join(' ') };
     for (const t of said.slice(0, -1)) DLG.log.push({ who: 'them', t });   // each line on its own
@@ -948,6 +952,13 @@ const MODS = (() => {
     const mod = findActive(G.map.modded); if (!mod || !e.m227 || e.hidden || e.dead || ACT || waiting()) return;
     const n = e.m227.id ? fire('use', w => w.thing === e.m227.id, null, mod.id, e) : 0;
     if (!n && e.m227.look) speak(e.m227.look);
+  }
+
+  // A `use` rule may be hung on a person: pressing Use on him runs it, and he does not speak. When none of them holds, he is talked to.
+  function usePerson(e) {
+    const mod = e && e.kind === 'npc' && e.m227 && !guest() ? here227() : null; if (!mod) return false;
+    if (ACT || waiting()) return true;
+    const n = String(e.id).split(':')[2]; return fire('use', w => w.npc !== undefined && w.npc === n, null, mod.id, e) > 0;
   }
 
   // ---- a card or a question waits until nothing else is open. title and text have been through T(): the one tag in them is ours.
@@ -979,7 +990,7 @@ const MODS = (() => {
 
   // ---- a question. An option that only speaks leaves the others open; one that sets a flag is an answer and closes it, unless
   // another option of the same question is waiting for that flag. In talk, "Goodbye" is always there; on a thing, "Step back" is.
-  const TALK = { ask: null, again: false };
+  const TALK = { ask: null, again: false, mute: false };   // mute: an act begun by a rule that said nothing, so his greeting is not said over it
   const open227 = (q) => q.f.options.filter(o => !q.used.has(o) && holds(q.mod, o.if));
   function askNow(mod, f, said, at) {
     const q = { mod, f, at, used: new Set() };
@@ -994,7 +1005,7 @@ const MODS = (() => {
   }
   function choices(q) {
     return open227(q).map(o => ({ t: o.text, f: () => {
-      const a = answer(q, o), next = a.stays ? q : TALK.ask; TALK.ask = null;
+      const a = answer(q, o), next = a.stays ? q : TALK.ask; TALK.ask = null; TALK.mute = !a.said.length;
       if (next) { DLG.choices = choices(next); TALK.again = true; }
       for (const t of a.said.slice(0, -1)) DLG.log.push({ who: 'them', t });
       return a.said[a.said.length - 1] || null;
@@ -1005,7 +1016,7 @@ const MODS = (() => {
       const list = open227(q).map(o => ({ t: o.text, f: () => {
         const a = answer(q, o);
         const next = a.stays ? q : TALK.ask; TALK.ask = null;
-        if (next) { const p = askPanel(next, a.said.join('<br><br>') || next.f.text), l = p.choices(); if (l.length) { showEvent(p.title, p.text, l); return; } }
+        if (next) { const p = askPanel(next, [...a.said, next.f.text].join('<br><br>')), l = p.choices(); if (l.length) { showEvent(p.title, p.text, l); return; } }
         for (const t of a.said) speak(t); pump();
       } }));
       if (list.length && !q.f.options.some(o => !o.say && !o.flag)) list.push({ t: 'Step back.' });
@@ -1030,8 +1041,21 @@ const MODS = (() => {
     else if (a.map !== G.map || G.dead) { ACT = null; bar227(-1); return; }
     else if (Math.hypot(c.x - a.x, c.y - a.y) >= 0.6 || hp < a.hp - 0.9 || (!a.guest && G.time - a.clock > dt * 1.5 + 0.01)) { endAct(false); return; }
     a.hp = hp; a.clock = G.time; a.t += dt;
+    // begun with a person: the eye goes gently to his face, unless you turn it yourself
+    if (!a.guest && a.at && a.at.kind === 'npc' && !a.turned && !(typeof GFX !== 'undefined' && GFX.reduceMotion)) {
+      if (a.dir !== undefined && Math.abs(normAng(c.dir - a.dir)) > 0.002) a.turned = true;
+      else { c.dir += normAng(Math.atan2(a.at.y - c.y, a.at.x - c.x) - c.dir) * (1 - Math.exp(-dt * 2.5)); a.dir = c.dir; }
+    }
     const L = a.f.lines; while (a.said < L.length && a.t >= a.said * a.f.seconds / L.length) speak(L[a.said++]);
-    bar227(a.t / a.f.seconds); if (a.t >= a.f.seconds) endAct(true);
+    if (!a.guest) bar227(a.t / a.f.seconds); if (a.t >= a.f.seconds) endAct(true);
+  }
+  // The hands go down while you do it, and come back: the weapon, the fists, the shield arm. Every picture of them, in both sets of hands,
+  // hangs from the head's bob, so they are let down by it for as long as they are being drawn.
+  let down227 = 0, downAt = 0, actHere = false;   // actHere: on a companion's page, that the act is its own
+  function hands227(draw) {
+    const now = performance.now(), dt = Math.min(0.1, (now - downAt) / 1000), mine = (guest() ? actHere : !!ACT && ACT.began && !ACT.guest) || (typeof PROPS227B !== 'undefined' && PROPS227B.holding()); downAt = now;
+    down227 = clampN(down227 + (mine ? dt / 0.3 : -dt / 0.35), 0, 1); if (!down227 || G.attack.t > 0) return draw();
+    const c = Engine.cam, bob = c.bob, k = down227 * down227 * (3 - 2 * down227); c.bob = (bob || 0) + k * 170; try { return draw(); } finally { c.bob = bob; }
   }
   function bar227(k) {
     let b = document.getElementById('mods-act'); if (k < 0) { if (b) b.remove(); return; }
@@ -1044,6 +1068,7 @@ const MODS = (() => {
   function tick227(dt, moving, running) {
     const mod = here227(); if (!mod) { if (ACT) { ACT = null; bar227(-1); } return; }
     const air = quiet227() ? null : AIR(), hp = G.player.hp, struck = hp < lastHp - 0.9; lastHp = hp;
+    stood = moving ? 0 : stood + dt; { const y = SY(), g = y && !y.isGuest() ? y.guestHere() : null; stoodG = g && g.moving ? 0 : stoodG + dt; }
     if (air) air.tick(dt);
     rounds(dt);
     burdens(mod, dt, !!moving, !!running, struck, air);
@@ -1073,7 +1098,7 @@ const MODS = (() => {
   }
 
   // ------------------------------------------------------------------ version 2: the air and what you carry in it
-  let airOn = false, lifted = 0, hunt = 0, lastHp = 0;
+  let lastBlow = 0, airOn = false, lifted = 0, hunt = 0, lastHp = 0;
   const AIR = () => (typeof AIR227 !== 'undefined' && AIR227 && typeof AIR227.enter === 'function' ? AIR227 : null);
   const carried = mod => (mod.items || []).filter(i => i.burden && G.has(fullId(mod.id, i.id)));
   // The air and a thing that hums ADD to your noise. The game's own rule settles the rest of it (updateNarrow), so what we added is taken
@@ -1086,11 +1111,11 @@ const MODS = (() => {
   }
   const BURDEN = new Map();   // item id -> { ran, rest, stood }
   function burdens(mod, dt, moving, running, struck, air) {
-    const hit = air && airOn && air.knocked ? air.knocked() : null, c = Engine.cam;
+    const hit = air && airOn && air.knocked ? air.knocked() : null, c = Engine.cam, at = G.attack && G.attack.t > 0 ? G.attack.t : 0, swung = at > lastBlow; lastBlow = at;
     for (const it of carried(mod)) {
       const b = it.burden, st = BURDEN.get(it.id) || { ran: 0, rest: 0 }; BURDEN.set(it.id, st); st.rest -= dt; st.ran = running && moving ? st.ran + dt : 0;
       const near = hit && b.knock && Math.hypot(hit.x - c.x, hit.y - c.y) <= b.knock;
-      if ((b.run && st.ran > 0.35) || (b.struck && struck) || (near && moving)) ring(mod, b, st);
+      if ((b.run && st.ran > 0.35) || (b.struck && struck) || (b.blow && swung) || (near && moving)) ring(mod, b, st);
       else if (near && b.still && hit.n !== 2 && st.rest <= 0 && !flagOn(flagKey(mod.id, b.still.flag))) { speak(b.still.says); setFlag(mod, b.still.flag); settled227(mod, null, null); }
     }
   }
@@ -1106,7 +1131,7 @@ const MODS = (() => {
   function gift(e) {
     const mod = here227(); if (!mod || guest() || !e || !e.m227 || !e.m227.gift || flagOn(giftKey(mod, e))) return false;
     const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return false;
-    G.flags[giftKey(mod, e)] = true; G.give(id); msg('You take ' + theName(ITEMS[id].name) + '.', 'good', 3500); Audio_.sfx.pickup(); fire('pickup', w => w.modItem === e.m227.gift, null, mod.id, e); return true;
+    G.flags[giftKey(mod, e)] = true; G.give(id); msg('You take ' + called(ITEMS[id]) + '.', 'good', 3500); Audio_.sfx.pickup(); fire('pickup', w => w.modItem === e.m227.gift, null, mod.id, e); return true;
   }
   function dropGift(mod, e) {   // killed with it in his hand: it falls where he stood, so the place can always be finished
     if (!e.m227.gift || flagOn(giftKey(mod, e))) return; const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return;
@@ -1130,20 +1155,20 @@ const MODS = (() => {
   function guestUses(a) {
     if (!a || typeof a !== 'object' || guest()) return;
     if (a.a === 'p.m227') { theirs = theirMods(a.v); return; }
-    const e = a.a === 'use' ? a.ent : null, mod = e && e.use === 'mod227' && e.m227 ? here227() : null; if (!mod || G.state === 'dead' || ACT || waiting()) return;
-    if (e.m227.id && (mod.quests || []).some(q => q.rules.some(u => u.when.type === 'use' && u.when.thing === e.m227.id && !(u.once && flagOn(onceKey(mod.id, q.id, u.id))) && condOk(mod, u) && u.then.some(f => f.do === 'ask')))) { tellGuest('That is for your companion to answer.'); return; }
-    const n = e.m227.id ? fire('use', w => w.thing === e.m227.id, null, mod.id, e) : 0; if (ACT && !ACT.began) ACT.guest = true;
+    const e = a.a === 'use' ? a.ent : null, him = e && e.kind === 'npc' && e.m227 ? String(e.id).split(':')[2] : '', mod = e && e.m227 && (him || e.use === 'mod227') ? here227() : null, on = w => (him ? w.npc === him : !!e.m227.id && w.thing === e.m227.id); if (!mod || G.state === 'dead' || ACT || waiting()) return;
+    if ((mod.quests || []).some(q => q.rules.some(u => u.when.type === 'use' && on(u.when) && !(u.once && flagOn(onceKey(mod.id, q.id, u.id))) && condOk(mod, u) && u.then.some(f => f.do === 'ask')))) { tellGuest('That is for your companion to answer.'); return; }
+    const n = him || e.m227.id ? fire('use', on, null, mod.id, e) : 0; if (ACT && !ACT.began) ACT.guest = true;
     if (!n && e.m227.look) tellGuest(e.m227.look);
   }
   function wireCoop() {
     const y = SY(); if (!y || !y.extend) return;
     y.onGuestAction(guestUses);
-    y.on('join', i => { if (i && i.side === 'guest') { heardRing = -1; parted = false; guestStill = false; tellHost(); } }); y.on('leave', () => { theirs = null; });
+    y.on('join', i => { if (i && i.side === 'guest') { heardRing = -1; parted = false; guestStill = false; actHere = false; tellHost(); } }); y.on('leave', () => { theirs = null; });
     y.extend('m227', {
-      host: () => { if (!here227()) return undefined; const air = AIR(), o = { r: rung }; if (ACT) o.k = Math.round(ACT.t / ACT.f.seconds * 100); if (quiet227()) o.q = 1; if (airOn && air && air.give) o.air = air.give(); return o; },
+      host: () => { if (!here227()) return undefined; const air = AIR(), o = { r: rung }; if (ACT) { o.k = Math.round(ACT.t / ACT.f.seconds * 100); if (ACT.guest) o.g = 1; } if (quiet227()) o.q = 1; if (airOn && air && air.give) o.air = air.give(); return o; },
       guest: d => {   // numbers only, and each looked at
         if (!d || typeof d !== 'object' || !here227()) return; const air = AIR();
-        bar227(Number.isInteger(d.k) && d.k >= 0 && d.k <= 100 ? d.k / 100 : -1); guestStill = d.q === 1; if (airOn && air && air.take) air.take(d.air);
+        actHere = d.g === 1 && Number.isInteger(d.k) && d.k >= 0 && d.k <= 100; bar227(actHere ? d.k / 100 : -1); guestStill = d.q === 1; if (airOn && air && air.take) air.take(d.air);
         if (Number.isInteger(d.r)) { if (heardRing >= 0 && d.r !== heardRing) Audio_.sfx.song(1318.5, 0.8); heardRing = d.r; }
       },
     });
@@ -1202,9 +1227,17 @@ const MODS = (() => {
     }
   }
   const findMd = () => { const mod = here227(), md = mod && mod.maps.find(m => fullId(mod.id, m.id) === G.mapId); return md ? { beat227: (md.voices || []).some(v => v.kind === 'beat') || md.entities.some(e => e.voice && e.voice.kind === 'beat') } : null; };
+  // One who goes by ear (`listens`): from where he walks he never sees you. He hears you, as far as the game's own rule carries your noise,
+  // and whoever has stood quite still for a second he does not hear at all, unless he is close enough to touch. The same for your companion.
+  let stood = 0, stoodG = 0;   // seconds each of you has stood
+  function byEar(e) {
+    const c = Engine.cam, y = SY(), g = y && !y.isGuest() ? y.guestHere() : null, far = 1.5 + G.noise * 0.8, hears = (x, z, s) => { const d = Math.hypot(e.x - x, e.y - z); return d < 0.9 || (s <= 1 && d < far); };
+    const you = hears(c.x, c.y, stood) && !(typeof disguiseProtects === 'function' && disguiseProtects(e)), them = !!g && hears(g.x, g.y, stoodG); if (!you && !them) return;
+    e.state = 'chase'; e.alertT = 8; if (them && !you) { e.p19t = 'guest'; e.p19r = 3; } if (e.def) Audio_.sfx.enemy(e.def, 'alert');
+  }
   // an idle foe with a round: his senses are the game's own and come first; only the aimless wandering is taken from him
   function foeRound(e, dt, base) {
-    const o = e.m227; e.wanderT = 1; base(); if (e.state !== 'idle' || e.dead || e.hidden || e.stun > 0) { o.way = null; o.leg = undefined; return; }
+    const o = e.m227; e.wanderT = 1; if (o.listens && !(e.stun > 0)) byEar(e); else base(); if (e.state !== 'idle' || e.dead || e.hidden || e.stun > 0) { o.way = null; o.leg = undefined; return; }
     e.homeX = e.x; e.homeY = e.y; const air = AIR(); if (air && airOn && air.holds && air.holds(e)) return;
     onRound(e, o, dt, e.def.speed * 0.33);
   }
@@ -1214,7 +1247,11 @@ const MODS = (() => {
     if (wiredLate) return; wiredLate = true; const hush = (x, y) => { const a = AIR(); return quiet227() || !!(airOn && a && a.hushed && a.hushed(x, y)); };
     if (typeof QUIET224 !== 'undefined' && QUIET224 && QUIET224.hushed) { const _h = QUIET224.hushed; QUIET224.hushed = function (x, y) { return _h.apply(this, arguments) || hush(x, y); }; }
     if (typeof Audio_ !== 'undefined' && Audio_.setScene) { const _sc = Audio_.setScene; Audio_.setScene = function (k) { if (k === 'title' && airOn) { airOn = false; const a = AIR(); if (a) a.leave(); } return _sc.apply(this, arguments); }; }   // the title is no dungeon
-    if (typeof Audio_ !== 'undefined' && Audio_.sfx && Audio_.sfx.step) { const _s = Audio_.sfx.step; Audio_.sfx.step = function () { if (hush(Engine.cam.x, Engine.cam.y)) return undefined; return _s.apply(this, arguments); }; }
+    if (typeof Audio_ !== 'undefined' && Audio_.sfx && Audio_.sfx.step) { const _s = Audio_.sfx.step, w = function () { if (hush(Engine.cam.x, Engine.cam.y)) return undefined; return _s.apply(this, arguments); };
+      for (const h of ['_orig', '_test', '_p13h', '_p16d']) if (h in _s) Object.defineProperty(w, h, { configurable: true, enumerable: true, get: () => _s[h], set: (v) => { _s[h] = v; } });   // the inner wrappers' hooks handed on, as js/office221.js does
+      Audio_.sfx.step = w;
+    }
+    if (typeof drawHUD === 'function') { const _dh = drawHUD; drawHUD = function () { return hands227(() => _dh.apply(this, arguments)); }; }   // outside every other, so that all of them hang from it
   }
   const inside = new Set();
   function checkEnter() {
@@ -1253,6 +1290,7 @@ const MODS = (() => {
     }
     try { wireCoop(); } catch (e) { console.warn('mods: co-op wiring failed', e); }
     if (typeof wallLabel === 'function') { const _wl = wallLabel; wallLabel = function (cell) { const mod = cell && !cell.door ? here227() : null, md = mod && mod.maps.find(m => fullId(mod.id, m.id) === G.mapId), w = md && md.wallWords ? md.wallWords.find(x => x.wall === cell.tex) : null; return w ? w.text : _wl.apply(this, arguments); }; }
+    if (typeof talk === 'function') { const _tk = talk; talk = function (e) { let own = false; try { own = usePerson(e); } catch (err) { console.warn('mods: use of a person failed', err); } return own ? undefined : _tk.apply(this, arguments); }; }
     if (typeof askTopic === 'function') { const _at = askTopic; askTopic = function () { if (DLG.npc && DLG.npc.own227) return undefined; return _at.apply(this, arguments); }; }
     if (typeof useDeco === 'function') { const _use = useDeco; useDeco = function (e) { if (e && e.use === 'mod227') { useThing(e); return undefined; } return _use.apply(this, arguments); }; }
     if (typeof killEnemy === 'function') { const _kill = killEnemy; killEnemy = function (e) { const r = _kill.apply(this, arguments); try { const mod = e && e.m227 && !guest() ? here227() : null; if (mod) { dropGift(mod, e); settled227(mod, null, e); pump(); } } catch (err) { console.warn('mods: slain rules failed', err); } return r; }; }
@@ -1262,7 +1300,7 @@ const MODS = (() => {
         try { tick227(dt, moving, running); } catch (e) { console.warn('mods: tick failed', e); } return r;
       };
     }
-    if (typeof update === 'function') { const _up = update; update = function (dt) { const r = _up.apply(this, arguments); if (guest()) try { tickGuest(dt); } catch (e) { console.warn('mods: guest tick failed', e); } keepStill(); return r; }; }
+    if (typeof update === 'function') { const _up = update; update = function (dt) { const r = _up.apply(this, arguments); if (guest()) try { tickGuest(dt); } catch (e) { console.warn('mods: guest tick failed', e); } keepStill(); goDown(); return r; }; }
     if (typeof enemyUpdate === 'function') { const _eu = enemyUpdate; enemyUpdate = function (e, dt) { if (e.m227 && e.m227.round && e.state === 'idle' && !e.dead && !e.hidden) { foeRound(e, dt, () => _eu.apply(this, arguments)); return undefined; } return _eu.apply(this, arguments); }; }
     if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { const r = _lm.apply(this, arguments); try { arrive227(); } catch (e) { console.warn('mods: arrival failed', e); } return r; }; }
     if (typeof renderDialogue === 'function') {
@@ -1271,14 +1309,15 @@ const MODS = (() => {
         const again = TALK.again; TALK.again = false;
         const r = _rd.call(this, again && mode === undefined ? 'choice' : mode);
         if (DLG.npc && DLG.npc.own227) { const d = document.querySelector('#modal-panel .dlg'); if (d) { installStyle(); d.classList.add('own227'); } }
-        if (ACT && !ACT.began && G.state === 'dialogue') { const l = DLG.log[DLG.log.length - 1]; closeModal(); G.state = 'play'; if (l && l.who === 'them') speak(l.t); }   // an act begun in talk: the talk makes room for it
+        if (ACT && !ACT.began && G.state === 'dialogue') { const l = DLG.log[DLG.log.length - 1]; closeModal(); G.state = 'play'; if (l && l.who === 'them' && !TALK.mute) speak(l.t); }   // an act begun in talk: the talk makes room for it
         return r;
       };
     }
     if (typeof pickUp === 'function') {
       const _pick = pickUp;
       pickUp = function (e) {
-        const was = !!(e && e.dead); const r = _pick.apply(this, arguments);
+        const was = !!(e && e.dead), it = e && e.m227 && !e.dead && !e.hidden && ITEMS[e.item];
+        let r; if (it && it.modded && here227()) { e.hidden = e.dead = true; Audio_.sfx.pickup(); G.give(e.item); msg('You take ' + called(it) + '.', 'good', 3500); } else r = _pick.apply(this, arguments);
         try { if (e && !was && e.dead && typeof e.item === 'string') fire('pickup', w => (w.item || fullId(G.map.modded || '', w.modItem || '')) === e.item); } catch (err) { console.warn('mods: pickup rules failed', err); }
         return r;
       };
@@ -1293,6 +1332,10 @@ const MODS = (() => {
         return r;
       };
     }
+    if (typeof EXTRAS17 !== 'undefined' && EXTRAS17.addRow) EXTRAS17.addRow(() => {   // the way in from the title
+      const c = el('div', { class: 'x17-card', id: 'x17-dungeons' }), b = el('button', { class: 'dfbtn small', id: 'x17-mods', type: 'button' }, 'Dungeons under the cities'); installStyle(); b.onclick = () => renderModsPanel();
+      c.appendChild(el('h3', null, 'Dungeons under the cities')); c.appendChild(el('p', null, 'Five places under Oakhaven, Cinderhold and the Bazaar. They need no finished game, and spoil nothing.')); const q = el('div', { class: 'btns' }); q.appendChild(b); c.appendChild(q); return c;
+    });
     if (typeof renderMenu === 'function') {
       const _menu = renderMenu;
       renderMenu = function () {
@@ -1300,14 +1343,14 @@ const MODS = (() => {
         try {
           const list = document.querySelector('#modal-panel .menu-list');
           if (list && !document.getElementById('mn-mods')) {
-            const b = document.createElement('button'); b.className = 'dfbtn'; b.id = 'mn-mods'; b.type = 'button'; b.textContent = 'Mod dungeons';
+            const b = document.createElement('button'); b.className = 'dfbtn'; b.id = 'mn-mods'; b.type = 'button'; b.textContent = 'Dungeons under the cities';
             b.onclick = () => renderModsPanel();
             // share the How to play row instead of adding one: the Options panel is tight (hardcore.test.js checks it fits)
             const help = document.getElementById('mn-help');
             if (help && help.parentNode === list) {
               const pair = document.createElement('div'); pair.style.cssText = 'display:flex;gap:1cqw;margin-bottom:.6cqh';
               list.insertBefore(pair, help); pair.appendChild(help); pair.appendChild(b);
-              for (const x of [help, b]) { x.style.cssText = 'flex:1 1 0;min-width:0;margin-bottom:0'; }
+              for (const [x, w] of [[help, '0 1 34%'], [b, '1 1 0']]) x.style.cssText = 'flex:' + w + ';min-width:0;margin-bottom:0;white-space:nowrap';
             } else list.insertBefore(b, document.getElementById('mn-title') || null);
           }
         } catch (e) { console.warn('mods: menu row failed', e); }
@@ -1375,6 +1418,9 @@ const MODS = (() => {
 .mods-row .grow small { display: block; opacity: .75; font-size: 1.4cqw; }
 .mods-panel .dfbtn.small, .mods-editor .dfbtn.small { font-size: 1.5cqw; padding: .3cqh 1cqw; }
 .mods-panel textarea, .mods-editor textarea { width: 100%; box-sizing: border-box; height: 9cqh; font: 1.4cqw var(--font-body); background: #120d09; color: #e8d9b4; border: 1px solid var(--edge-d); resize: vertical; }
+.mods-city { display: flex; flex-direction: column; gap: .3cqh; } .mods-row.head { background: none; border-color: transparent; padding-bottom: 0; } .mods-row.head b { font-family: var(--font-sc), serif; color: var(--gold); font-weight: 400; font-size: 1.8cqw; }
+.mods-panel.touch .dfbtn, .mods-panel.touch input[type=file], #x17-mods { min-height: 44px; min-width: 64px; } .mods-panel.touch .dfbtn, .mods-panel.touch .dfbtn.small { font-size: max(1.7cqw, 14px); }
+.mods-panel.touch .mods-row .grow { font-size: max(1.8cqw, 14px); } .mods-panel.touch .mods-row .grow small, .mods-panel.touch .mods-msg { font-size: max(1.5cqw, 12px); }
 .mods-msg { font-size: 1.5cqw; margin: .2cqh 0; overflow-wrap: anywhere; }
 .mods-msg.bad { color: #e9806c; } .mods-msg.good { color: #9fd49a; } .mods-msg.warn { color: #e6c36b; }
 .mods-editor { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 1.2cqw; align-items: start; font-size: 1.5cqw; }
@@ -1418,10 +1464,10 @@ const MODS = (() => {
   }
 
   // ------------------------------------------------------------------ the Mod dungeons panel
-  const OURS = [
-    { id: 'under_oakhaven', name: 'Under Oakhaven', lines: ['The shut vault', 'The town drains'] },
-    { id: 'under_cinderhold', name: 'Under Cinderhold', lines: ['The Nine Hundred\'s Wall', 'The Warm Wall'] },
-    { id: 'under_sandglass_bazaar', name: 'Under Sandglass Bazaar', lines: ['The sand-way'] },
+  const OURS = [   // [the map's id, its name, what it is in one line]
+    { id: 'under_oakhaven', version: '2.0.0', name: 'Under Oakhaven', dungeons: [['unbound', 'The shut vault', 'Nine of the town\'s dead are humming down there. Somebody has to quiet them.'], ['drains', 'The town drains', 'A bell is hidden from the Synod, and a man is listening for it.']] },
+    { id: 'under_cinderhold', version: '2.0.0', name: 'Under Cinderhold', dungeons: [['wall', 'The Nine Hundred\'s Wall', 'A shift is still on, because nobody ever knocked it off.'], ['warm', 'The Warm Wall', 'The hottest rock in the Tiers, and the cold people who sit at it.']] },
+    { id: 'under_sandglass_bazaar', version: '2.0.0', name: 'Under Sandglass Bazaar', dungeons: [['sandway', 'The sand-way', 'An old road where the sand says when to walk, when to hurry and when to hide.']] },
   ];
   async function fetchOurs(id) {
     const no = t => ({ ok: false, errors: [t], warnings: [], mod: null }); if (!OURS.some(p => p.id === id)) return no('No such pack.');
@@ -1431,65 +1477,79 @@ const MODS = (() => {
       return install(text);
     } catch (e) { return no('It could not be fetched. Try again when you are online.'); }
   }
+  // Ours first, by their cities; what others made, and what makes them, below. It opens over a game, or over the title (from Extras), where
+  // there is nobody yet to go down: there Add works as it does anywhere, and Enter asks who is going.
+  const onTitle = () => typeof G === 'undefined' || G.state === 'title' || !G.player || !G.map;
+  const phone = () => { try { return !!G.touchMode || matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } };
+  function shell(title, close) {
+    installStyle(); const top = onTitle(); openModal('', 'mods'); if (!top) G.state = 'panel';   // (over the title the state stays, as Extras has it, so Escape goes back there)
+    const wrap = el('div', { class: 'mods-panel' + (phone() ? ' touch' : '') }); wrap.appendChild(el('h2', null, title));
+    const x = el('button', { class: 'dfbtn small close', id: 'x' }, 'Close'); x.onclick = close || (() => { closeModal(); if (!top) G.state = 'play'; }); wrap.appendChild(x); panelRoot().appendChild(wrap); return wrap;
+  }
+  let going = null;   // { mod, map }: chosen on the title, gone down to as soon as somebody is there to go
+  function whoGoes(modId, md) {
+    const wrap = shell(md.name), row = el('div', { class: 'mods-row' }), b = (id, t, f) => { const q = el('button', { class: 'dfbtn small', id }, t); q.onclick = f; row.appendChild(q); };
+    const go = btn => { const q = document.getElementById(btn); if (!q) return; closeModal(); q.click(); going = { mod: modId, map: md.id }; };
+    wrap.appendChild(el('p', { class: 'mods-msg' }, 'Somebody has to go down. Begin a traveller, or load one, and you will be taken to the stair.'));
+    if (typeof G !== 'undefined' && G.player && G.map && !whyNot()) b('mods-goon', 'Go on with ' + G.player.name, () => { closeModal(); hide('#title'); G.state = 'play'; const r = enter(modId, md.id); if (!r.ok) msg(r.why, 'warn', 6000); });
+    b('mods-begin', 'Begin a new traveller', () => go('btn-new')); b('mods-load', 'Load a saved game', () => go('btn-load')); b('mods-back', 'Back', () => renderModsPanel()); wrap.appendChild(row);
+  }
+  function goDown() {   // every step: nothing to do unless somebody chose a dungeon on the title
+    if (!going) return; if (G.state === 'title') { going = null; return; } if (G.state !== 'play' || !G.map || !G.player) return;
+    const g = going; going = null; const r = enter(g.mod, g.map); if (!r.ok) msg(r.why, 'warn', 6000);
+  }
   function renderModsPanel(note) {
-    installStyle(); settle();
-    openModal('', 'mods'); const root = panelRoot(); G.state = 'panel';
-    const wrap = el('div', { class: 'mods-panel' });
-    wrap.appendChild(el('h2', null, 'Mod dungeons'));
-    const close = el('button', { class: 'dfbtn small close', id: 'x' }, 'Close'); close.onclick = () => { closeModal(); G.state = 'play'; };
-    wrap.appendChild(close);
+    settle(); const top = onTitle(), wrap = shell('Dungeons under the cities'), inside = !top && G.mapId.indexOf('mod:') === 0;
     const out = el('div', { class: 'mods-msg', id: 'mods-out', role: 'status' }); if (note) { out.textContent = note; }
-    const why = whyNot();
-    if (typeof G !== 'undefined' && G.mapId && G.mapId.indexOf('mod:') === 0) {
+    const why = top ? '' : whyNot(), btn = (host, attrs, text, f, off) => { const b = el('button', Object.assign({ class: 'dfbtn small' }, attrs), text); b.disabled = !!off; b.onclick = f; host.appendChild(b); return b; };
+    if (inside) {
       const row = el('div', { class: 'mods-row' }); row.appendChild(el('span', { class: 'grow' }, 'You are inside ' + G.map.name + '.'));
-      const b = el('button', { class: 'dfbtn small', id: 'mods-leave' }, 'Leave the dungeon'); b.onclick = () => leave(); row.appendChild(b); wrap.appendChild(row);
+      btn(row, { id: 'mods-leave' }, 'Leave the dungeon', () => leave()); wrap.appendChild(row);
     } else if (why) wrap.appendChild(el('p', { class: 'mods-msg warn' }, why));
-    if (!lib.mods.length) wrap.appendChild(el('p', { class: 'mods-msg' }, 'No mods installed. Add one of ours below, import a .json mod, or build a dungeon in the editor.'));
-    for (const rec of lib.mods) {
+    const enterBtn = (host, mod, md) => btn(host, { 'data-enter': mod.id + ':' + md.id }, 'Enter', () => { if (onTitle()) { whoGoes(mod.id, md); return; } const r = enter(mod.id, md.id); if (!r.ok) out.textContent = r.why; }, !!why || inside);
+    const switches = (host, rec) => {
+      btn(host, { 'data-toggle': rec.id }, rec.on ? 'Enabled' : 'Disabled', () => { if (!setEnabled(rec.id, !rec.on)) out.textContent = 'Leave the dungeon first.'; else renderModsPanel(); });
+      btn(host, { 'data-remove': rec.id }, 'Remove', () => { if (!remove(rec.id)) out.textContent = 'Leave the dungeon first.'; else renderModsPanel('Removed ' + rec.mod.name + '. Your saves are untouched.'); });
+    };
+    // ours: three fixed files of our own site, and what comes back goes through the same install as a stranger's
+    wrap.appendChild(el('h3', null, 'With the game')); wrap.appendChild(out);
+    for (const p of OURS) {
+      const rec = lib.mods.find(m => m.id === p.id), box = el('div', { class: 'mods-city', 'data-ours': p.id }), head = el('div', { class: 'mods-row head' }); head.appendChild(el('b', { class: 'grow' }, p.name));
+      const add = b => { b.disabled = true; out.textContent = 'Fetching ' + p.name + '.'; fetchOurs(p.id).then(r => { if (G.openPanel !== 'mods' || !b.isConnected) return; if (r.ok) renderModsPanel('Added ' + r.mod.name + '.'); else { b.disabled = false; out.textContent = r.errors[0]; } }); };
+      if (rec && rec.mod.version !== p.version) { const b = btn(head, { 'data-renew': p.id }, 'Bring in the new copy', () => add(b), insideMod(p.id)); }
+      if (rec) switches(head, rec); box.appendChild(head);
+      for (const [id, name, line] of p.dungeons) {
+        const row = el('div', { class: 'mods-row', 'data-dungeon': id }), g = el('span', { class: 'grow' }, name), md = rec && rec.mod.maps.find(m => m.id === id); g.appendChild(el('small', null, line)); row.appendChild(g);
+        if (!md) { const b = btn(row, { 'data-add': p.id + ':' + id, 'aria-label': 'Add ' + name }, 'Add', () => add(b), insideMod(p.id)); } else if (rec.on) enterBtn(row, rec.mod, md);
+        box.appendChild(row);
+      }
+      wrap.appendChild(box);
+    }
+    wrap.appendChild(el('h3', null, 'Made by others'));
+    const others = lib.mods.filter(m => !OURS.some(p => p.id === m.id));
+    if (!others.length) wrap.appendChild(el('p', { class: 'mods-msg' }, 'None yet. Bring in a .json file here, or build a dungeon of your own in the editor.'));
+    for (const rec of others) {
       const mod = rec.mod, row = el('div', { class: 'mods-row', 'data-mod': mod.id });
       const g = el('span', { class: 'grow' }, mod.name + ' ' + mod.version); g.appendChild(el('small', null, 'by ' + mod.author + ' · ' + mod.maps.length + ' dungeon' + (mod.maps.length === 1 ? '' : 's') + (mod.description ? ' · ' + mod.description : '')));
-      row.appendChild(g);
-      const tog = el('button', { class: 'dfbtn small', 'data-toggle': mod.id }, rec.on ? 'Enabled' : 'Disabled');
-      tog.onclick = () => { if (!setEnabled(mod.id, !rec.on)) out.textContent = 'Leave the dungeon first.'; else renderModsPanel(); };
-      row.appendChild(tog);
-      const rm = el('button', { class: 'dfbtn small', 'data-remove': mod.id }, 'Remove'); rm.onclick = () => { if (!remove(mod.id)) out.textContent = 'Leave the dungeon first.'; else renderModsPanel('Removed ' + mod.name + '. Your saves are untouched.'); };
-      row.appendChild(rm);
-      const ex = el('button', { class: 'dfbtn small', 'data-export': mod.id }, 'Export'); ex.onclick = () => { download(mod.id + '.mod.json', exportText(mod)); out.textContent = 'Exported ' + mod.id + '.mod.json'; }; row.appendChild(ex);
-      wrap.appendChild(row);
-      if (rec.on) for (const md of mod.maps) {
-        const r2row = el('div', { class: 'mods-row', style: 'margin-left:2cqw' });
-        r2row.appendChild(el('span', { class: 'grow' }, md.name + ' (' + md.w + '×' + md.h + ')'));
-        const eb = el('button', { class: 'dfbtn small', 'data-enter': mod.id + ':' + md.id }, 'Enter'); eb.disabled = !!why || G.mapId.indexOf('mod:') === 0;
-        eb.onclick = () => { const r = enter(mod.id, md.id); if (!r.ok) out.textContent = r.why; };
-        r2row.appendChild(eb); wrap.appendChild(r2row);
-      }
+      row.appendChild(g); switches(row, rec);
+      btn(row, { 'data-export': mod.id }, 'Export', () => { download(mod.id + '.mod.json', exportText(mod)); out.textContent = 'Exported ' + mod.id + '.mod.json'; }); wrap.appendChild(row);
+      if (rec.on) for (const md of mod.maps) { const r2row = el('div', { class: 'mods-row', style: 'margin-left:2cqw' }); r2row.appendChild(el('span', { class: 'grow' }, md.name + ' (' + md.w + '×' + md.h + ')')); enterBtn(r2row, mod, md); wrap.appendChild(r2row); }
     }
-    // ours: three fixed files of our own site, and what comes back goes through the same install as a stranger's
-    wrap.appendChild(el('h3', null, 'With the game'));
-    for (const p of OURS) {
-      const got = lib.mods.find(m => m.id === p.id), row = el('div', { class: 'mods-row', 'data-ours': p.id }), g = el('span', { class: 'grow' }, p.name);
-      for (const t of p.lines) g.appendChild(el('small', null, t)); row.appendChild(g);
-      const b = el('button', { class: 'dfbtn small', 'data-add': p.id }, got && got.mod.schemaVersion === 2 ? 'Added' : got ? 'Add the new version' : 'Add'); b.disabled = !!(got && got.mod.schemaVersion === 2) || insideMod(p.id);
-      b.onclick = () => { b.disabled = true; out.textContent = 'Fetching ' + p.name + '.'; fetchOurs(p.id).then(r => { if (G.openPanel !== 'mods') return; if (r.ok) renderModsPanel('Added ' + r.mod.name + '.'); else { b.disabled = false; out.textContent = r.errors[0]; } }); };
-      row.appendChild(b); wrap.appendChild(row);
-    }
-    wrap.appendChild(el('h3', null, 'Import a mod'));
     const file = el('input', { type: 'file', accept: '.json,application/json', id: 'mods-file', 'aria-label': 'Choose a mod file' });
     const ta = el('textarea', { id: 'mods-paste', placeholder: 'Or paste a mod here', 'aria-label': 'Paste a mod' });
     const msgs = el('div', { id: 'mods-errs' });
     const doImport = (text) => {
       const r = install(text);
       if (r.ok) { renderModsPanel('Imported ' + r.mod.name + (r.replaced ? ' (replaced the earlier copy)' : '') + (r.warnings.length ? ' with ' + r.warnings.length + ' adjustment(s).' : '.')); }
-      else { listMsgs(msgs, r); out.textContent = 'That mod was rejected; nothing was installed.'; out.className = 'mods-msg bad'; }
+      else { listMsgs(msgs, r); msgs.scrollIntoView({ block: 'nearest' }); out.textContent = 'That mod was rejected; nothing was installed.'; out.className = 'mods-msg bad'; }
     };
     file.onchange = () => { const f = file.files && file.files[0]; if (!f) return; if (f.size > LIM.fileChars * 4) { out.textContent = 'That file is too large for a mod.'; return; } const rd = new FileReader(); rd.onload = () => doImport(String(rd.result || '')); rd.readAsText(f); };
     const imp = el('button', { class: 'dfbtn small', id: 'mods-import' }, 'Import pasted text'); imp.onclick = () => doImport(ta.value);
-    const ed = el('button', { class: 'dfbtn small', id: 'mods-open-editor' }, 'Open the dungeon editor'); ed.onclick = () => openEditor();
+    const ed = el('button', { class: 'dfbtn small', id: 'mods-open-editor' }, top ? 'The dungeon editor opens in play' : 'Open the dungeon editor'); ed.onclick = () => openEditor(); ed.disabled = top;
     wrap.appendChild(file); wrap.appendChild(ta);
     const bar = el('div', { class: 'mods-row' }); bar.appendChild(imp); bar.appendChild(ed); wrap.appendChild(bar);
-    wrap.appendChild(out); wrap.appendChild(msgs);
-    wrap.appendChild(el('p', { class: 'mods-msg' }, 'Mods are data only: they cannot run code. Anything unrecognised is refused, and your saves never depend on a mod.'));
-    root.appendChild(wrap);
+    wrap.appendChild(msgs);
+    wrap.appendChild(el('p', { class: 'mods-msg' }, 'What others make is data only: it cannot run code. Anything unrecognised is refused, and your saves never depend on it.'));
   }
 
   // ------------------------------------------------------------------ the dungeon editor

@@ -560,6 +560,11 @@
             },
             "voice": {
               "$ref": "#/$defs/voice"
+            },
+            "listens": {
+              "type": "boolean",
+              "default": false,
+              "description": "needs a round: he goes by ear. He never sees you, and does not hear one who has stood still for a second"
             }
           },
           "description": "exactly one of type / modEnemy"
@@ -702,6 +707,10 @@
                 "p227_board",
                 "p227_board2",
                 "p227_bales",
+                "p227_waypost",
+                "p227_waypost2",
+                "p227_tally2",
+                "p227_brazier",
                 "p227_salt",
                 "p227_waybill",
                 "p227_chalk",
@@ -716,7 +725,8 @@
                 "p227_bones",
                 "p227_camel",
                 "p227_roll",
-                "p227_marker", "p227_fare"
+                "p227_marker",
+                "p227_fare"
               ]
             },
             "x": {

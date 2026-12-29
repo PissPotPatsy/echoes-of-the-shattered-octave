@@ -1545,7 +1545,7 @@ Go to **Settings → Pages** and set **Source** to "GitHub Actions". The workflo
 | Photo mode | \\ (backslash) or Esc options → Graphics & access → Photo mode · drag/arrows look, Q/E tilt, W A S D or wheel move a few paces · Save picture exports a PNG · Escape leaves |
 | Speedrun timer | Esc options → Graphics & access → Speedrun timer: real and game time, with splits at each story milestone |
 | Statistics | Esc options → Graphics & access → Statistics |
-| Mod dungeons | Esc options → Mod dungeons: import, enable and play data-only mod dungeons, or build one in the dungeon editor (see docs/mods.md) |
+| Dungeons under the cities | Esc options, or Extras on the title: our five dungeons (Add, then Enter), and under *Made by others* import, enable and play data-only mod dungeons, or build one in the dungeon editor (see docs/mods.md) |
 | Touch | Left thumb stick moves, right thumb drags to look, tap to use or strike · Songs, Run, Throw, Use and Strike buttons on the right · a phone or tablet starts with these, and the `?touch=1` link starts them on any touchscreen |
 
 ## Project layout

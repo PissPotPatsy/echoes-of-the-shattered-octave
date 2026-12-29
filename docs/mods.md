@@ -8,7 +8,7 @@ Echoes of the Shattered Octave can load small, **versioned, data-only mods**. A 
 
 ## Using mods in the game
 
-1. Open **Options** (Esc), then **Mod dungeons**.
+1. Open **Options** (Esc), then **Dungeons under the cities**; or **Extras** on the title. Ours come first, **With the game**; the rest of this list is under **Made by others**. From the title, **Enter** asks who goes down: a new traveller or a saved one.
 2. **Import a mod**: choose a `.json` file or paste its text, then *Import*. The text is validated first. If anything is wrong you get a list of messages and **nothing is installed**.
 3. Each installed mod can be **Enabled / Disabled**, **Removed** or **Exported**. A mod's dungeons have an **Enter** button. You step in at the dungeon's start; its exit door (the `X` cell) puts you back exactly where you were (or at the Oakhaven gate if that place no longer exists).
 4. **With the game** lists our own packs, each with an **Add** button. It fetches one of three fixed files from the game's own site and puts it through the same import as any other.
@@ -157,26 +157,26 @@ An entity with an `if` is there while it holds and gone while it does not. It is
 | `npc` | `if`, `face` 0-359 (degrees, 0 east, clockwise), `pose` `stand` or `sit`, `does` `none`, `rub` or `tear` (a seated person's hands), `round`, `carries` `none` or `bread` (in hand on the way out from the first point to the farthest, and not on the way back) |
 | `enemy` | `id` (several may share it), `if`, `round`, `gift` (an item of this pack, for a foe whose own fight hands things over; if he is killed first it falls where he stood), `voice` |
 
-`round` is 2 to 6 points `[x, y]` or `[x, y, seconds]` on open floor. A foe walks it at a third of his speed until he notices you. On a person, `"own": true` (in `npcs`) means that he answers for himself alone: no shared subjects, no "Where is...", no tones.
+`round` is 2 to 6 points `[x, y]` or `[x, y, seconds]` on open floor. A foe walks it at a third of his speed until he notices you. With `"listens": true` he goes by ear on it: he never sees you, he hears you as far as your noise carries, and he does not hear one who has stood still for a second, unless he is close enough to touch. On a person, `"own": true` (in `npcs`) means that he answers for himself alone: no shared subjects, no "Where is...", no tones.
 
 ### Rules
 
 | Trigger | Fields | Fires |
 |---|---|---|
-| `use` | `thing`: a prop's `id` | when you use that thing. If any `use` rule fires, its `look` is not also said |
+| `use` | `thing`: a prop's `id`, or `npc`: a person of this pack | when you use that thing. If any `use` rule fires, its `look` is not also said, and a person is not talked to |
 | `slain` | `foe`: an enemy's `id` | once, when every foe with that id is down |
 | `state` | none; needs an `if` | once, when its `if` becomes true |
 
 | Effect | Fields |
 |---|---|
-| `act` | `seconds` 1-20, `lines` (up to 6, said in turn over that time; may be empty), `flag`, `broken` (optional text). You stand still; at the end the one flag is set. Moving 0.6 of a cell, being struck or opening a panel breaks it. One to a rule |
+| `act` | `seconds` 1-20, `lines` (up to 6, said in turn over that time; may be empty), `flag`, `broken` (optional text). You stand still; at the end the one flag is set. Moving 0.6 of a cell, being struck or opening a panel breaks it. Your hands are lowered while it lasts, and if it began with a person your eyes go to his face. One to a rule |
 | `ask` | `text`, `options`: up to 8 of `{ "text", "say", "flag", "if" }`. One to a rule |
 | `take` | `modItem`: takes one of this pack's own items back |
 | `card` | `title` (up to 60), `lines` (1 to 4): a card to read. `after` 0-4 (seconds, default 0): that long with no sound at all before the card comes, and none until it is shut. Moving does not stop it, and a save made meanwhile does not lose it. One such card to a rule |
 
 - Rules are tried in the order of the file, and a flag one sets is seen by the next. Put what comes last in the story first.
 - In talk each `say` is a line of its own, and `ask.text` is what the person says.
-- An option that only speaks leaves the others open. One that sets a flag is an answer and closes the question, unless another option of the same question is waiting for that flag. What follows from an answer is a `state` rule.
+- An option that only speaks leaves the others open (on a thing, the question stands again under what was said). One that sets a flag is an answer and closes the question, unless another option of the same question is waiting for that flag. What follows from an answer is a `state` rule.
 - `state` rules follow one another at most eight at a time. Rules that set each other going in a circle are refused.
 
 ### The map
@@ -198,7 +198,9 @@ A **voice** is `{ "kind", "hz", "level" 0.1-1, "reach" 2-16, "every" 2-30 second
 
 ### Items
 
-`burden` makes a thing heard while you carry it, inside the pack's own dungeons: `hum` 0-2 (added to your noise), `run`, `struck` (true or false), `knock` 0-8 (cells: it answers a `knock` that falls so near while you are moving), `noise` 0-5, `says`, `flag`, and `still` `{ "says", "flag" }` for the first knock you stand through.
+`burden` makes a thing heard while you carry it, inside the pack's own dungeons: `hum` 0-2 (added to your noise), `run`, `struck` (you are hit), `blow` (you strike a blow) (each true or false), `knock` 0-8 (cells: it answers a `knock` that falls so near while you are moving), `noise` 0-5, `says`, `flag`, and `still` `{ "says", "flag" }` for the first knock you stand through.
+
+An item's name is given an article ("You take the long key.") unless it begins with somebody's own ("Behram's way-bill"). `"the": false` leaves it off, `"the": true` puts it on.
 
 ### New names
 
@@ -417,7 +419,7 @@ This is a complete, valid mod (the test suite loads exactly this text):
 
 ## The dungeon editor
 
-Options, Mod dungeons, *Open the dungeon editor*. It needs a window of at least 900 by 560 pixels (smaller windows show a "use a larger window" notice).
+Options, Dungeons under the cities, *Open the dungeon editor*. It needs a window of at least 900 by 560 pixels (smaller windows show a "use a larger window" notice).
 
 - **Grid**: click or drag to paint with the chosen tool. Keyboard: arrow keys move the cursor, Enter applies the tool, Delete removes things on the cell.
 - **Tools**: Wall (pick a texture), Floor (erase to open floor), Door, Start, Exit, Enemy, Item, Prop, NPC (when the draft has NPCs) and *Remove things*. Start and exit each exist exactly once; moving one removes the old one.

@@ -155,8 +155,7 @@
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "type",
-            "thing"
+            "type"
           ],
           "properties": {
             "type": {
@@ -166,8 +165,25 @@
               "type": "string",
               "pattern": "^[a-z][a-z0-9_]{0,23}$",
               "description": "Lowercase local id. The game namespaces it as mod:<modid>:<id>."
+            },
+            "npc": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,23}$",
+              "description": "Lowercase local id. The game namespaces it as mod:<modid>:<id>."
             }
-          }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "thing"
+              ]
+            },
+            {
+              "required": [
+                "npc"
+              ]
+            }
+          ]
         },
         {
           "type": "object",
