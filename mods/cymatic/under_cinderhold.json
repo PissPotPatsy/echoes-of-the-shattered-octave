@@ -154,7 +154,7 @@
           "y": 2.5,
           "id": "tool1",
           "label": "A long square key",
-          "look": "An iron key as long as your forearm, square at the end, standing up on the floor by itself. The grip is worn to one hand. It is warm.",
+          "look": "An iron key as long as your forearm, square at the end, lying on the floor by itself. The grip is worn to one hand. It is warm.",
           "solid": false,
           "if": {
             "flag": "have1",
@@ -230,8 +230,8 @@
         {
           "kind": "prop",
           "sprite": "p227_tool2",
-          "x": 2.5,
-          "y": 8.5,
+          "x": 1.36,
+          "y": 9.5,
           "id": "tool2",
           "label": "A brass rule",
           "look": "A brass rule no longer than a finger, with one notch filed near the top and painted red. It is on a ledge at the height of an eye. It is warm.",
@@ -1280,14 +1280,6 @@
         },
         {
           "kind": "prop",
-          "sprite": "p227_fare",
-          "x": 13.2,
-          "y": 30.05,
-          "solid": false,
-          "scale": 0.9
-        },
-        {
-          "kind": "prop",
           "sprite": "table",
           "x": 11.5,
           "y": 30.4
@@ -1300,19 +1292,27 @@
         },
         {
           "kind": "prop",
-          "sprite": "lamp",
-          "x": 17.4,
-          "y": 30.6
-        },
-        {
-          "kind": "prop",
           "sprite": "p227_fare",
-          "x": 11.4,
-          "y": 30.75,
+          "x": 11.15,
+          "y": 30.42,
           "label": "The table",
           "look": "Bread, a knife, and cups that nobody has washed yet. It is eaten standing, by whoever has a hand free.",
           "solid": false,
           "scale": 1
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_fare",
+          "x": 13.45,
+          "y": 30.42,
+          "solid": false,
+          "scale": 0.9
+        },
+        {
+          "kind": "prop",
+          "sprite": "lamp",
+          "x": 17.4,
+          "y": 30.6
         },
         {
           "kind": "item",
@@ -1357,28 +1357,6 @@
         },
         {
           "kind": "prop",
-          "sprite": "p227_place",
-          "x": 14.5,
-          "y": 33.3,
-          "id": "beside",
-          "label": "Hold his hands a while",
-          "look": "The clean stone beside Emil. There is a folded blanket on it, and nobody has sat on the blanket.",
-          "solid": false,
-          "if": {
-            "all": [
-              {
-                "flag": "loaf3",
-                "is": true
-              },
-              {
-                "flag": "moved",
-                "is": false
-              }
-            ]
-          }
-        },
-        {
-          "kind": "prop",
           "sprite": "p227_rail",
           "x": 16.2,
           "y": 33.3,
@@ -1418,11 +1396,43 @@
           "scale": 1
         },
         {
+          "kind": "prop",
+          "sprite": "p227_place",
+          "x": 14.45,
+          "y": 33.4,
+          "id": "beside",
+          "label": "Hold his hands a while",
+          "look": "The clean stone beside Emil. There is a folded blanket on it, and nobody has sat on the blanket.",
+          "solid": false,
+          "if": {
+            "all": [
+              {
+                "flag": "loaf3",
+                "is": true
+              },
+              {
+                "flag": "moved",
+                "is": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "prop",
+          "sprite": "p227_place",
+          "x": 7.7,
+          "y": 33.6,
+          "id": "flatplace",
+          "label": "A worn place in the rock",
+          "look": "A place worn smooth in the rock, the shape of a back.",
+          "solid": false
+        },
+        {
           "kind": "npc",
           "npc": "berta",
-          "x": 9.5,
-          "y": 33.4,
-          "face": 0,
+          "x": 9.6,
+          "y": 33.66,
+          "face": 270,
           "pose": "sit",
           "does": "rub"
         },
@@ -1430,7 +1440,7 @@
           "kind": "npc",
           "npc": "wilhelm",
           "x": 10.3,
-          "y": 33.4,
+          "y": 33.66,
           "face": 270,
           "pose": "sit",
           "does": "none",
@@ -1443,7 +1453,7 @@
           "kind": "npc",
           "npc": "wilhelm_fed",
           "x": 10.3,
-          "y": 33.4,
+          "y": 33.66,
           "face": 270,
           "pose": "sit",
           "does": "none",
@@ -1455,9 +1465,9 @@
         {
           "kind": "npc",
           "npc": "hannelore",
-          "x": 11.5,
-          "y": 33.4,
-          "face": 0,
+          "x": 11.6,
+          "y": 33.66,
+          "face": 270,
           "pose": "sit",
           "does": "tear"
         },
@@ -1465,7 +1475,7 @@
           "kind": "npc",
           "npc": "jost",
           "x": 12.3,
-          "y": 33.4,
+          "y": 33.66,
           "face": 270,
           "pose": "sit",
           "does": "none"
@@ -1474,7 +1484,7 @@
           "kind": "npc",
           "npc": "alma_warm",
           "x": 13.7,
-          "y": 33.4,
+          "y": 33.66,
           "face": 270,
           "pose": "sit",
           "does": "none",
@@ -1487,7 +1497,7 @@
           "kind": "npc",
           "npc": "emil",
           "x": 13.7,
-          "y": 33.4,
+          "y": 33.66,
           "face": 270,
           "pose": "sit",
           "does": "none",
@@ -1499,25 +1509,15 @@
         {
           "kind": "npc",
           "npc": "ilka_warm",
-          "x": 14.5,
-          "y": 33.4,
-          "face": 180,
+          "x": 14.4,
+          "y": 33.66,
+          "face": 270,
           "pose": "sit",
           "does": "rub",
           "if": {
             "flag": "moved",
             "is": true
           }
-        },
-        {
-          "kind": "prop",
-          "sprite": "p227_place",
-          "x": 7.7,
-          "y": 33.5,
-          "id": "flatplace",
-          "label": "A worn place in the rock",
-          "look": "A place worn smooth in the rock, the shape of a back.",
-          "solid": false
         },
         {
           "kind": "prop",
@@ -1638,7 +1638,7 @@
           "npc": "ilka",
           "x": 26.5,
           "y": 37.4,
-          "face": 0,
+          "face": 270,
           "pose": "sit",
           "does": "rub",
           "if": {
@@ -2205,7 +2205,7 @@
           "then": [
             {
               "do": "say",
-              "text": "An iron key as long as your forearm, square at the end, standing up on the floor by itself. The grip is worn to one hand. It is warm."
+              "text": "An iron key as long as your forearm, square at the end, lying on the floor by itself. The grip is worn to one hand. It is warm."
             },
             {
               "do": "give",
