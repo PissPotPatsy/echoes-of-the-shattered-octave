@@ -1,0 +1,179 @@
+// PREVIEW_URL=http://127.0.0.1:3942 PLAYWRIGHT_MODULE=/opt/npm-tools/node_modules/playwright node test/mods227.test.js
+// Phase 227: format 2 of a mod pack (js/mods.js), with a tiny pack of its own. First in Node: hostile files, version 1 untouched,
+// the schema files. Then in the game: looking and using, counted conditions, acts, questions, cards, what comes and goes.
+// Never starts a server and never writes a player's save. MODS227_ONLY=node stops before the browser.
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const ROOT = path.join(__dirname, '..');
+const NODE = require(path.join(ROOT, 'js', 'mods.js'));
+const clone = o => JSON.parse(JSON.stringify(o));
+
+const say = text => ({ do: 'say', text }), set = flag => ({ do: 'setFlag', flag });
+const PACK = {
+  schemaVersion: 2, id: 'tiny_two', version: '2.0.0', name: 'Tiny Two', author: 'The suite',
+  maps: [{
+    id: 'room', name: 'The Trying Room', w: 16, h: 12, floor: 't_flag', ceil: 't_stone', walls: ['t_stone', 't_cobble'],
+    rows: ['1111111111111111', '1S.............1', '1..............1', '1..............1', '1..............1', '1..............1', '1..............1', '1..............1', '1..............1', '1.............X1', '1..............1', '1222222222222221'],
+    ambient: 0.2, fog: 12, music: 'dungeon', startDir: 0,
+    entities: [
+      { kind: 'prop', sprite: 'crates', id: 'crate', label: 'A plain crate', look: 'Only a crate.', x: 4.5, y: 2.5 },
+      { kind: 'prop', sprite: 'chest', id: 'box', label: 'A shut box', look: 'It is shut.', x: 6.5, y: 2.5, if: { flag: 'opened', is: false } },
+      { kind: 'prop', sprite: 'chest', id: 'box_open', label: 'An open box', look: 'It is empty.', x: 6.5, y: 2.5, scale: 0.8, solid: false, glow: 0.4, if: { flag: 'opened' } },
+      { kind: 'prop', sprite: 'sign', id: 'hook', label: 'A bare hook', x: 8.5, y: 2.5 },
+      { kind: 'prop', sprite: 'table', id: 'table', label: 'A table', x: 10.5, y: 2.5 },
+      { kind: 'npc', npc: 'old', x: 4.5, y: 6.5, if: { flag: 'opened', is: false } }, { kind: 'npc', npc: 'old', x: 12.5, y: 6.5, if: { flag: 'opened' } },
+      { kind: 'enemy', type: 'mites', id: 'swarm', x: 12.5, y: 9.5 }, { kind: 'enemy', type: 'mites', id: 'swarm', x: 13.5, y: 10.5 },
+      { kind: 'enemy', type: 'hound', id: 'late', x: 2.5, y: 9.5, if: { atLeast: { n: 2, of: ['opened', 'quiet', 'hung'] } } },
+    ],
+  }],
+  items: [{ id: 'key', name: 'A long key', desc: 'It opens steam, not doors.', kind: 'key' }],
+  npcs: [{ id: 'old', name: 'Old Reuter', sprite: 'townsman', portrait: 'townsman', own: true, greet: 'Still standing.' }],
+  quests: [{ id: 'q', title: 'Trying', rules: [
+    { id: 'met', when: { type: 'talk', npc: 'old' }, then: [say('One.'), say('Two.'), { do: 'ask', text: 'Three?', options: [{ text: 'What is this place?', say: 'A room.' }, { text: 'Who were they?', say: 'My crew.', flag: 'asked' }, { text: 'All of them?', say: 'All six.', if: { flag: 'asked' } }, { text: 'I will do it.', say: 'Then do.', flag: 'promised' }, { text: 'I will not.', say: 'No.', flag: 'refused' }] }] },
+    { id: 'open', when: { type: 'use', thing: 'box' }, once: false, then: [{ do: 'act', seconds: 2, lines: ['You lift.', 'It gives.'], flag: 'opened', broken: 'You let it go.' }] },
+    { id: 'gave', when: { type: 'state' }, if: { flag: 'opened' }, then: [{ do: 'give', modItem: 'key' }, set('one')] },
+    { id: 'chain', when: { type: 'state' }, if: { all: [{ flag: 'one' }, { flag: 'two', is: false }] }, then: [set('two')] },
+    { id: 'hang', when: { type: 'use', thing: 'hook' }, if: { flag: 'hung', is: false }, once: false, then: [{ do: 'ask', text: 'What do you hang here?', options: [{ text: 'The key.', flag: 'hung', if: { flag: 'opened' } }, { text: 'Your hat.', say: 'It falls off.' }, { text: 'Nothing yet.' }] }] },
+    { id: 'hung', when: { type: 'state' }, if: { flag: 'hung' }, then: [{ do: 'take', modItem: 'key' }, { do: 'card', title: 'Hung up', lines: ['It stays.', 'Somewhere, boots stop.'] }] },
+    { id: 'down', when: { type: 'slain', foe: 'swarm' }, then: [set('quiet'), say('Now you can hear.')] },
+    { id: 'tab', when: { type: 'use', thing: 'table' }, then: [set('one')] },
+  ] }],
+};
+
+// ---------------------------------------------------------------- 1. Node: the file
+const docs = fs.readFileSync(path.join(ROOT, 'docs', 'mods.md'), 'utf8'), SAMPLE1 = /<!-- example:start -->\s*```json\n([\s\S]*?)```/.exec(docs)[1];
+{
+  const r = NODE.validate(PACK); assert.deepEqual([r.errors, r.warnings], [[], []], 'the tiny pack is good');
+  const t = NODE.exportText(r.mod), again = NODE.validate(t); assert.equal(NODE.exportText(again.mod), t, 'normalising twice changes nothing'); assert.equal(again.hash, r.hash);
+  const mixed = clone(PACK); mixed.maps[0].entities.reverse(); assert.equal(NODE.validate(mixed).hash, r.hash, 'two things in one place come out in one order, whatever order they went in');
+  const cases = [], add = (name, mut, why) => { const m = clone(PACK); mut(m); cases.push([name, m, why]); };
+  const E = (m, i) => m.maps[0].entities[i], Q = (m, i) => m.quests[0].rules[i], M = m => m.maps[0], bad = '<img src=x onerror=alert(1)>';
+  // markup, in every new text there is
+  add('markup in a label', m => { E(m, 0).label = bad; }, /markup/); add('markup in a look', m => { E(m, 0).look = 'a<b>c'; }, /markup/);
+  add('markup in a question', m => { Q(m, 0).then[2].text = bad; }, /markup/); add('markup in an option', m => { Q(m, 0).then[2].options[0].text = '<i>x</i>'; }, /markup/); add('markup in an answer', m => { Q(m, 0).then[2].options[0].say = 'x &lt; y'; }, /markup/);
+  add('markup in a card title', m => { Q(m, 5).then[1].title = bad; }, /markup/); add('markup in a card line', m => { Q(m, 5).then[1].lines[1] = 'a`b'; }, /markup/);
+  add('markup in an act line', m => { Q(m, 1).then[0].lines[0] = bad; }, /markup/); add('markup in broken', m => { Q(m, 1).then[0].broken = 'a\\b'; }, /markup/);
+  add('markup in wall words', m => { M(m).wallWords = [{ wall: 't_stone', text: bad }]; }, /markup/);
+  add('markup in a burden', m => { m.items[0].burden = { says: bad }; }, /markup/); add('markup in a burden kept still', m => { m.items[0].burden = { still: { says: bad, flag: 'x' } }; }, /markup/);
+  add('a script address in a look', m => { E(m, 0).look = 'go to javascript:alert(1)'; }, /script addresses/); add('a bidi override in a look', m => { E(m, 0).look = 'evil\u202etxt'; }, /markup/);
+  add('a look too long', m => { E(m, 0).look = 'x'.repeat(301); }, /too long/); add('a label too long', m => { E(m, 0).label = 'x'.repeat(61); }, /too long/);
+  // code, paths, words that are not on a list
+  add('`use` given by a file', m => { E(m, 0).use = 'bore'; }, /unknown field/); add('`onDeath` given by a file', m => { E(m, 7).onDeath = 'x'; }, /unknown field/); add('m227 given by a file', m => { E(m, 0).m227 = { look: bad }; }, /unknown field/);
+  add('a picture by its path', m => { E(m, 0).sprite = '../../img/x.png'; }, /one of/); add('a floor by address', m => { M(m).floor2 = { tex: 'https://x.example/a.png', rects: [[1, 1, 2, 2]] }; }, /one of/);
+  add('an unknown voice', m => { E(m, 0).voice = { kind: 'scream' }; }, /one of/); add('a voice by address', m => { E(m, 0).voice = { kind: 'hum', hz: 100, url: 'x' }; }, /unknown field/); add('a hum without a note', m => { E(m, 0).voice = { kind: 'hum' }; }, /needs its note/);
+  add('three notes', m => { E(m, 0).voice = { kind: 'hum', hz: [100, 200, 300] }; }, /one or two/); add('a note no ear should have', m => { E(m, 0).voice = { kind: 'hum', hz: 15000 }; }, /out of range/); add('a hum over the whole map', m => { E(m, 0).voice = { kind: 'hum', hz: 99, reach: 'map' }; }, /only a beat/);
+  add('a voice outside the map', m => { M(m).voices = [{ kind: 'drip', x: 40, y: 2 }]; }, /out of range/); add('an unknown pose', m => { E(m, 5).pose = 'dance'; }, /one of/); add('an unknown thing to do', m => { E(m, 5).does = 'eval'; }, /one of/); add('an unknown thing to carry', m => { E(m, 5).carries = 'gold'; }, /one of/);
+  add('room kind "constructor"', m => { M(m).room = { kind: 'constructor' }; }, /one of/); add('room of another map', m => { M(m).room = { kind: 'work', id: 'tavern' }; }, /unknown field/); add('an unknown way in', m => { M(m).open = 'greening'; }, /one of/);
+  add('an unknown chord', m => { M(m).swell = { every: 24, order: ['octave'] }; }, /one of/); add('a swell faster than its chord', m => { M(m).swell = { every: 12, warn: 5, lasts: 12, order: ['fifth'] }; }, /shorter/); add('a lee outside the map', m => { M(m).swell = { every: 24, order: ['fifth'], lees: [[14, 2, 16, 3]] }; }, /out of range/); add('a lee inside out', m => { M(m).swell = { every: 24, order: ['fifth'], lees: [[5, 2, 3, 3]] }; }, /smaller/);
+  add('an air of 50', m => { M(m).air = { from: [1, 1], to: [5, 5], high: 50 }; }, /out of range/); add('words for a wall that is not there', m => { M(m).wallWords = [{ wall: 't_brass', text: 'x' }]; }, /no wall/);
+  add('a round through a wall', m => { E(m, 7).round = [[2.5, 2.5], [0.5, 0.5]]; }, /inside a wall/); add('a round of one point', m => { E(m, 7).round = [[2.5, 2.5]]; }, /two points/); add('a round of seven', m => { E(m, 7).round = Array(7).fill([2.5, 2.5]); }, /too many/);
+  add('a gift of something not in the pack', m => { E(m, 7).gift = 'sword'; }, /no such item/); add('a burden of 99', m => { m.items[0].burden = { noise: 99 }; }, /out of range/); add('a burden on a foe', m => { E(m, 7).burden = { noise: 1 }; }, /unknown field/);
+  // conditions and rules
+  add('a flag nothing sets', m => { E(m, 0).if = { flag: 'ghost' }; }, /ever sets/); add('atLeast of flags that do not exist', m => { E(m, 0).if = { atLeast: { n: 1, of: ['ghost', 'spook'] } }; }, /ever sets/); add('atLeast more than there are', m => { E(m, 0).if = { atLeast: { n: 3, of: ['one', 'two'] } }; }, /out of range/); add('atLeast the same flag twice', m => { E(m, 0).if = { atLeast: { n: 2, of: ['one', 'one'] } }; }, /twice/);
+  add('a condition on the game\'s own flag', m => { E(m, 0).if = { flag: 'mod:other:f_x' }; }, /lowercase/); add('a condition of nine', m => { E(m, 0).if = { all: Array(9).fill({ flag: 'one' }) }; }, /too many/); add('a condition inside a condition', m => { E(m, 0).if = { all: [{ all: [{ flag: 'one' }] }] }; }, /unknown field/); add('an empty condition', m => { E(m, 0).if = { all: [] }; }, /at least one/);
+  add('a state rule that fires again', m => { Q(m, 2).once = false; }, /fires once/); add('a state rule with nothing to wait for', m => { delete Q(m, 2).if; }, /waits for/); add('two state rules that set each other', m => { Q(m, 3).if = { flag: 'one' }; Q(m, 2).if = { flag: 'two' }; }, /round and round/);
+  add('a slain rule for nobody', m => { Q(m, 6).when.foe = 'crate'; }, /no foe/); add('a use rule for nothing', m => { Q(m, 1).when.thing = 'swarm'; }, /no thing/); add('a use rule with a place', m => { Q(m, 1).when.x = 3; }, /not used/); add('a talk rule with a thing', m => { Q(m, 0).when.thing = 'box'; }, /only a use/);
+  add('take of a thing of the game\'s', m => { Q(m, 5).then[0] = { do: 'take', item: 'tonic' }; }, /unknown field/); add('take of a thing not in the pack', m => { Q(m, 5).then[0].modItem = 'coil'; }, /no such item/); add('an option that runs a rule', m => { Q(m, 0).then[2].options[0].then = [say('x')]; }, /unknown field/); add('nine options', m => { Q(m, 0).then[2].options = Array(9).fill({ text: 'x' }); }, /too many/); add('two questions to a rule', m => { Q(m, 0).then = [Q(m, 0).then[2], Q(m, 0).then[2]]; }, /only one ask/);
+  add('an act that sets nothing', m => { delete Q(m, 1).then[0].flag; }, /required/); add('a farm of gold on a thing', m => { Q(m, 1).then = [{ do: 'gold', amount: 50 }]; }, /once:true/); add('a full name too long for co-op', m => { m.id = 'x'.repeat(24); m.quests[0].id = 'q'.repeat(20); Q(m, 7).id = 'r'.repeat(20); }, /too long/); add('49 flags', m => { for (let i = 0; i < 9; i++) m.quests[0].rules.push({ id: 'z' + i, when: { type: 'use', thing: 'table' }, then: Array.from({ length: 6 }, (_, j) => set('z' + i + '_' + j)) }); }, /too many distinct/);
+  add('a version of 3', m => { m.schemaVersion = 3; }, /versions 1 and 2/); add('version "2"', m => { m.schemaVersion = '2'; }, /unsupported/); add('a third dimension of nesting', m => { let o = E(m, 0); for (let i = 0; i < 30; i++) o = o.if = {}; }, /nested/);
+  for (const [name, m, why] of cases) { let v; try { v = NODE.validate(m); } catch (e) { assert.fail(name + ' threw ' + e.message); } assert.equal(v.ok, false, name + ' must be refused'); assert.equal(v.mod, null); assert.match(v.errors.join(' | '), why, name + ' is refused for the right reason: ' + v.errors.join(' | ')); }
+  assert.ok(cases.length >= 60);
+  // a version 1 file that uses any of it is refused as it always was; the version 1 example is what it was, to the letter
+  for (const [k, f] of [['a label', m => { m.maps[0].entities[4].label = 'x'; }], ['an if', m => { m.maps[0].entities[4].if = { flag: 'warned' }; }], ['a use rule', m => { m.quests[0].rules[0].when = { type: 'use', thing: 'x' }; }], ['a card', m => { m.quests[0].rules[0].then = [{ do: 'card', title: 'x', lines: ['y'] }]; }], ['a new wall', m => { m.maps[0].walls[0] = 't_brick'; }], ['the air', m => { m.maps[0].air = {}; }], ['own', m => { m.npcs[0].own = true; }], ['a counted if', m => { m.quests[0].rules[1].if = { all: [{ flag: 'warned' }] }; }]]) { const m = JSON.parse(SAMPLE1); f(m); assert.equal(NODE.validate(m).ok, false, 'version 1 with ' + k); }
+  assert.equal(NODE.validate(SAMPLE1).hash, 3470979142, 'the version 1 example has the hash the game gave it before Phase 227: a save made in it still opens');
+  console.log('PASS files: ' + cases.length + ' hostile files of version 2 refused, each for its own reason; version 1 still has none of it');
+}
+if (process.env.MODS227_ONLY === 'node') return;
+
+// ---------------------------------------------------------------- 2. the game
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+async function newGame(page, name) {
+  await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000');
+  await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title' && typeof MODS !== 'undefined', null, { timeout: 120000 });
+  await page.locator('#btn-new').click(); await page.locator('#cname').fill(name);
+  await page.locator('#c-next').click(); await page.locator('.classlist button').first().click();
+  await page.locator('#c-next').click(); await page.locator('#c-next').click();
+  for (let i = 0; i < 20 && !(await page.locator('#c-go').count()); i++) {
+    const choice = page.locator('#create-panel .list button').first();
+    if (await choice.count()) await choice.click();
+    else await page.locator('#create-panel button').filter({ hasText: /Continue|Begin|Confirm|Accept/ }).first().click();
+  }
+  await page.locator('#c-go').click(); await page.locator('#btn-intro-skip').click();
+  await page.waitForTimeout(500);
+}
+(async () => {
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } }), errors = [], warns = [];
+    page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (/mods:|air227/.test(m.text())) warns.push(m.text()); });
+    await newGame(page, 'Two Tester');
+    await page.evaluate(() => {
+      window.check = (ok, text) => { if (!ok) throw new Error(text); };
+      window.clone = o => JSON.parse(JSON.stringify(o));
+      window.play = () => { hide('#event'); closeModal(); G.state = 'play'; G.fadeT = 0; G.dead = false; G.keys = {}; G.escapeTimer = 0; G.touch.fx = G.touch.fy = 0; G.vel.x = G.vel.y = 0; };
+      window.heard = []; const _m = msg; msg = function (t, c) { heard.push(t); return _m.apply(this, arguments); };
+      window.F = n => G.flags['mod:tiny_two:f_' + n] === true;
+      window.thing = id => G.ents.find(e => e.m227 && e.m227.id === id && !e.hidden);
+      window.to = e => { Engine.cam.x = e.x; Engine.cam.y = e.y + 1.1; Engine.cam.dir = -Math.PI / 2; Engine.cam.pitch = 0; G.vel.x = G.vel.y = 0; };
+      window.run = s => { for (let i = 0; i < Math.round(s * 30); i++) { G.player.hp = Math.max(G.player.hp, 20); update(1 / 30); } };
+      window.pick = t => { const b = Array.from(document.querySelectorAll('#event-panel button, [data-choice]')).find(x => x.textContent === t && x.offsetParent); check(b, 'no such answer: ' + t + ' among ' + Array.from(document.querySelectorAll('#event-panel button, [data-choice]')).map(x => x.textContent).join(' / ')); b.click(); };
+      window.offered = () => Array.from(document.querySelectorAll(G.state === 'dialogue' ? '[data-choice]' : '#event-panel button')).map(x => x.textContent);
+      window.still = () => { for (const e of G.ents) if (e.kind === 'enemy') e.stun = 1e6; };
+      // the page's own clock would play between two steps of the suite: only run() moves the world from here on
+      window.__raf = requestAnimationFrame; requestAnimationFrame = () => 0;
+    });
+    await page.evaluate((pack) => { play(); const r = MODS.install(pack); check(r.ok, r.errors.join(';')); check(!r.warnings.length, 'warnings: ' + r.warnings.join(';')); const e = MODS.enter('tiny_two', 'room'); check(e.ok, e.why); still(); }, PACK);
+
+    // looking and using, through the game's own Use key
+    await page.evaluate(() => {
+      heard.length = 0; to(thing('crate')); interact(); check(heard.join('|') === 'Only a crate.', 'a look is said, once: ' + heard.join('|'));
+      check(G.ents.filter(e => e.m227 && /^box/.test(e.m227.id) && !e.hidden).length === 1 && thing('box') && !thing('box_open'), 'only the shut box is there');
+      check(G.ents.filter(e => e.kind === 'npc' && !e.hidden).length === 1, 'he is in one place'); check(!thing('late'), 'the late one is not there yet');
+      const b = G.ents.find(e => e.m227 && e.m227.id === 'box_open'); check(b.scale === 0.8 && b.solid === false && b.glow === 0.4 && b.use === 'mod227' && b.label === 'An open box', 'what the file said of it');
+    });
+    // an act: broken by a step, by a blow, by a panel; finished by standing still
+    await page.evaluate(() => {
+      const go = () => { play(); heard.length = 0; to(thing('box')); interact(); run(1.2); check(MODS.acting() && MODS.acting().k > 0.5, 'it is under way'); check(heard.join('|') === 'You lift.|It gives.', 'its lines, in their time: ' + heard.join('|')); check(document.getElementById('mods-act'), 'and is shown'); heard.length = 0; };
+      const broke = w => { check(!MODS.acting() && !F('opened') && heard.includes('You let it go.') && !document.getElementById('mods-act'), 'broken by ' + w + ': ' + heard.join('|')); };
+      go(); Engine.cam.x += 0.7; run(0.1); broke('a step');
+      go(); G.player.hp -= 5; { const h = G.player.hp; update(1 / 30); G.player.hp = h; } broke('a blow');
+      go(); renderInventory(); G.state = 'panel'; for (let i = 0; i < 20; i++) update(1 / 30); play(); run(0.1); broke('a panel');
+      go(); run(1); check(!MODS.acting() && F('opened'), 'finished');
+      check(G.has('mod:tiny_two:key') && F('one') && F('two'), 'the state rules follow, one from another');
+      check(!thing('box') && thing('box_open'), 'the box is open'); check(G.ents.filter(e => e.kind === 'npc' && !e.hidden).map(e => e.x).join() === '12.5', 'and he has moved, and is in one place');
+    });
+    // a question on a thing, the thing given up, the card, and the third place filled by a count
+    await page.evaluate(() => {
+      play(); to(thing('hook')); interact(); check(G.state === 'event' && offered().join('|') === 'The key.|Your hat.|Nothing yet.', 'the question: ' + offered().join('|')); check(document.querySelector('#event-panel h2').textContent === 'A bare hook', 'asked by the hook');
+      pick('Your hat.'); check(G.state === 'event' && document.querySelector('#event-panel p').textContent === 'It falls off.' && offered().join('|') === 'The key.|Nothing yet.', 'a wrong answer leaves the rest open'); pick('Nothing yet.'); check(G.state === 'play' && !F('hung'), 'let be');
+      interact(); pick('The key.'); check(F('hung') && !G.has('mod:tiny_two:key'), 'hung, and out of the pack'); check(G.state === 'event' && document.querySelector('#event-panel h2').textContent === 'Hung up' && document.querySelectorAll('#event-panel br').length === 2, 'the card'); pick('Go on.');
+      check(thing('late'), 'two of three: the late one has come'); heard.length = 0; interact(); check(!heard.length && G.state === 'play', 'a hook with no words and no rule left says nothing of its own');
+    });
+    // talk: each line its own; questions that stay, and an answer that closes
+    await page.evaluate(() => {
+      play(); const e = G.ents.find(x => x.kind === 'npc' && !x.hidden); to(e); talk(e);
+      const log = () => Array.from(document.querySelectorAll('#dlg-log > div')).map(d => d.textContent);
+      check(log().join('|') === 'One.|Two.|Three?', 'each line on its own: ' + log().join('|')); check(offered().join('|') === 'What is this place?|Who were they?|I will do it.|I will not.', offered().join('|'));
+      pick('What is this place?'); check(log().slice(-1)[0] === 'A room.' && offered().join('|') === 'Who were they?|I will do it.|I will not.', 'the others stay, and are shown: ' + offered().join('|'));
+      pick('Who were they?'); check(offered()[0] === 'All of them?', 'a question that waited for an answer opens: ' + offered().join('|')); pick('All of them?');
+      pick('I will do it.'); check(F('promised') && offered().length === 0, 'an answer closes it: nobody says yes and no'); document.getElementById('d-bye').click(); check(G.state === 'play', 'goodbye');
+      talk(e); check(log().join('|') === 'Still standing.', 'then his greeting'); document.getElementById('d-bye').click();
+    });
+    // slain: only when all of them are down
+    await page.evaluate(() => {
+      const s = G.ents.filter(e => e.m227 && e.m227.id === 'swarm'); killEnemy(s[0]); check(!F('quiet'), 'one is not all'); heard.length = 0; killEnemy(s[1]); check(F('quiet') && heard.includes('Now you can hear.'), 'both are');
+    });
+    // saved and loaded, inside
+    await page.evaluate(() => {
+      play(); to(thing('box_open')); const d = clone(snapshotGame()); check(!/m227|Only a crate/.test(JSON.stringify(d)), 'nothing of the file goes into a save');
+      restoreGame(d); check(G.mapId === 'mod:tiny_two:room' && thing('box_open') && !thing('box') && thing('late') && thing('crate').m227.look === 'Only a crate.', 'after a load it stands as it stood');
+      check(MODS.on({ flag: 'hung' }) && !MODS.on({ all: [{ flag: 'hung' }, { flag: 'refused' }] }) && MODS.on({ atLeast: { n: 2, of: ['hung', 'one', 'refused'] } }), 'MODS.on answers for the dungeon you are in');
+      MODS.leave(); check(!MODS.on({ flag: 'hung' }), 'and outside it says no');
+      const ED = MODS.ED, norm = MODS.validate(MODS.get('tiny_two')).mod; MODS.modToDraft(norm); const x = MODS.validateDraft(); check(x.ok && MODS.exportText(x.mod) === MODS.exportText(norm), 'the editor carries version 2 through untouched');
+    });
+    console.log('PASS game: look, use, acts broken three ways, state rules, counted conditions, questions, cards, take, slain, save and load, the editor');
+    assert.deepEqual(errors, [], 'no page errors'); assert.deepEqual(warns, [], 'nothing went wrong quietly');
+  } finally { await browser.close(); }
+})().catch(e => { console.error('FAIL', e.message); process.exit(1); });
