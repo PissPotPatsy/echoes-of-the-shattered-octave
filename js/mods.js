@@ -1003,7 +1003,8 @@ const MODS = (() => {
   // the other screen: what stands, and what is heard; who walks and what follows is told to it by the host
   function tickGuest(dt) { const mod = here227(), air = AIR(); if (!mod) return; if (air) air.tick(dt); if ((look227 -= dt) <= 0) { look227 = 0.25; show227(G.map, mod); } }
   function arrive227() {
-    PANELS.length = 0; if (ACT) { ACT = null; bar227(-1); } look227 = 0; lifted = 0; hunt = 0; BURDEN.clear(); lastHp = G.player ? G.player.hp : 0;
+    PANELS.length = 0; if (ACT) { ACT = null; bar227(-1); } look227 = 0; if (lifted) G.noise = Math.max(0, G.noise - lifted); lifted = 0; hunt = 0;   // (what the air added stays behind in it)
+    BURDEN.clear(); lastHp = G.player ? G.player.hp : 0;
     const air = AIR(), mod = here227(); if (!mod) { if (airOn && air) air.leave(); airOn = false; return; }
     lateWire(); const md = mod.maps.find(m => fullId(mod.id, m.id) === G.mapId);
     for (const e of G.map.entities.slice()) if (e.kind === 'npc' && e.m227) settle227(e);
