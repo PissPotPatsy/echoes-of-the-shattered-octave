@@ -87,6 +87,11 @@ const PROPS227B = (() => {
     const nm = NAMES[n]; K.words(nm, 40, 105, nm.length > 9 ? 7.6 : 11, '#0c0a08').words(nm, 40, 104.2, nm.length > 9 ? 7.6 : 11, '#b8ae9c');
     if (n < 6) for (let i = 0; i < 2; i++) for (let j = 0; j < 13; j++) if (h2(j, i, n + 60) > 0.2) K.R(13 + j * 4.2, 112 + i * 5, 3, 1.4, n === 2 ? '#a89e8c' : 'rgba(150,142,126,0.62)');
   }
+  // how high off the floor a thing hangs, in cells (its picture is lowered by dy of its own height: a minus lifts it)
+  const HANG = { hung: 0.2, hook: 0.2, gloves: 0.2, tally: 0.2, form: 0.42, niche: 0.4, count: 0.2, chalk: 0.24, scratches: 0.3, waybill: 0.36, camelbell: 0.46, cups: 0.44, coat: 0.3, vent: 0.04 };
+  // what gives light of its own (engine units, as a coil's): candle-ends, the furnace's vents, the oven, and a stove that is lit and cold
+  const LIGHT = { p227_wax: [38, 25, 8], p227_vent: [60, 28, 7], p227_oven: [78, 40, 10], p227_stove: [14, 28, 46], p227_silica: [20, 17, 9], p227_waybill: [18, 13, 4] };
+  const light = (e) => { if (e && LIGHT[e.sprite] && !e.lightCol) e.lightCol = LIGHT[e.sprite].map((v) => v * Math.min(1.2, e.scale || 1)); };
   const SP = {};
   for (let i = 1; i <= 6; i++) SP['p227_tool' + i] = [64, 104, 0.52, (K) => { K.sh(33, 98, i === 4 || i === 6 ? 20 : 11, 3.6); TOOL[i](K, 2); K.grit(0.2, 2, i); }];
   for (let i = 1; i <= 6; i++) SP['p227_hung' + i] = [80, 128, 0.74, (K) => { niche(K, i - 1, 1); K.grit(0.16, 2, 20 + i); }], SP['p227_hook' + i] = [80, 128, 0.74, (K) => { niche(K, i - 1, 0); K.grit(0.16, 2, 20 + i); }];
@@ -136,6 +141,9 @@ const PROPS227B = (() => {
   SP.p227_coat = [96, 60, 0.34, (K) => { K.R(0, 48, 96, 8, K.G(0, 48, 0, 56, '#a68a62', '#5e4a30')); K.P([[12, 48], [12, 26], [22, 18], [74, 18], [84, 26], [84, 48]], K.G(0, 18, 0, 48, '#4f5a63', '#2c333a')); K.L([[13, 34], [83, 34]], '#20262b', 1.6).L([[13, 41], [83, 41]], '#20262b', 1.2); K.P([[36, 18], [48, 28], [60, 18]], '#6a7680'); for (let i = 0; i < 3; i++) K.E(66, 24 + i * 8, 1.8, 1.8, '#b9a26a'); K.L([[14, 27], [82, 27]], 'rgba(200,190,160,0.25)', 1); K.grit(0.14, 2, 23); }];
   SP.p227_scratches = [96, 72, 0.5, (K) => { for (let r = 0; r < 6; r++) for (let i = 0; i < 24; i++) { if (h2(i, r, 24) < 0.06) continue; const a = 5 + i * 3.7, b = 5 + r * 11; K.L([[a, b + h2(i, r, 25) * 2], [a + 0.8, b + 7 + h2(i, r, 26) * 2]], 'rgba(238,222,184,0.9)', 1); } }];
   SP.p227_ring = [128, 40, 0.3, (K) => { K.sh(64, 26, 60, 12); K.E(64, 24, 60, 13, '#6e614a').E(64, 21, 56, 11, '#a99b7c').E(64, 23, 40, 7, '#5a4d38').E(64, 24, 34, 5, '#7b6d54'); for (let i = 0; i < 80; i++) { const t = h2(i, 1, 27) * PI * 2, r = 0.8 + h2(i, 2, 27) * 0.2; K.E(64 + Math.cos(t) * 57 * r, 22 + Math.sin(t) * 11 * r, 3, 1.4, i % 2 ? 'rgba(222,210,180,0.6)' : 'rgba(60,48,30,0.4)'); } }];
+  SP.p227_ash = [112, 44, 0.2, (K) => { K.sh(56, 34, 50, 8); K.E(56, 27, 42, 12, '#3b352c').E(56, 27, 34, 9, '#8f887b').E(52, 26, 20, 5, '#b9b2a3').E(62, 29, 12, 3, '#4c463c'); for (let i = 0; i < 13; i++) { const t = i / 13 * PI * 2, x0 = 56 + Math.cos(t) * 46, y0 = 25 + Math.sin(t) * 13, r = 6.5 + h2(i, 1, 31) * 3; K.E(x0, y0 + 1.5, r, r * 0.72, '#4a4032').E(x0, y0, r, r * 0.68, ['#a08a68', '#8a7658', '#b39c78'][i % 3]).E(x0 - 1.5, y0 - 1.8, r * 0.5, r * 0.26, 'rgba(255,240,206,0.35)'); } K.R(88, 8, 9, 10, K.G(88, 0, 97, 0, '#6d7f86', '#cfd8d6', '#7d8f95')).E(92.5, 8, 4.5, 1.4, '#22282a'); K.grit(0.14, 2, 31); }];   // a ring of stones, a little ash, one cup
+  SP.p227_sandfall = [128, 128, 1.12, (K) => { K.P([[2, 126], [8, 84], [16, 30], [30, 6], [98, 4], [112, 28], [121, 80], [126, 126]], K.G(0, 4, 0, 126, '#8c7448', '#c8a970', '#e2c690')); for (let i = 0; i < 260; i++) { const a = 8 + h2(i, 1, 32) * 112, b = 8 + h2(i, 2, 32) * 108, l = 6 + h2(i, 3, 32) * 22; const w = Math.min(1, (b + 10) / 60); if (Math.abs(a - 64) > 30 + 32 * w) continue; K.L([[a, b], [a + (a - 64) * 0.02, b + l]], i % 3 ? 'rgba(255,236,190,0.28)' : 'rgba(96,72,36,0.3)', 1.2); } K.P([[0, 127], [18, 112], [46, 103], [84, 104], [110, 113], [127, 127]], K.G(0, 103, 0, 127, '#e9cf9a', '#a98c58')); K.grit(0.16, 1, 32); }];   // the mouth: the sand has come down in it like a door
+  SP.p227_sacks = [120, 88, 0.62, (K) => { K.sh(60, 84, 56, 4); const sack = (x0, y0, w, h, i) => { K.P([[x0 + 2, y0 + h], [x0, y0 + h * 0.4], [x0 + w * 0.2, y0 + 6], [x0 + w * 0.8, y0 + 5], [x0 + w, y0 + h * 0.42], [x0 + w - 2, y0 + h]], K.G(x0, 0, x0 + w, 0, '#4c4232', '#86765a', '#6e6048', '#40372a')); K.P([[x0 + w * 0.3, y0 + 7], [x0 + w * 0.36, y0 - 3], [x0 + w * 0.64, y0 - 4], [x0 + w * 0.7, y0 + 6]], '#7a6b50').L([[x0 + w * 0.28, y0 + 7], [x0 + w * 0.72, y0 + 6]], '#33291a', 2); for (let k = 0; k < 4; k++) K.L([[x0 + 6 + k * w * 0.23, y0 + 14 + h2(i, k, 33) * 8], [x0 + 5 + k * w * 0.24, y0 + h - 5]], 'rgba(30,22,12,0.35)', 1.2); }; sack(4, 42, 38, 42, 1); sack(40, 44, 38, 40, 2); sack(76, 41, 40, 43, 3); sack(20, 10, 38, 38, 4); sack(58, 11, 40, 37, 5); K.grit(0.16, 2, 33); }];
   SP.p227_count = [128, 72, 0.62, (K) => { for (let i = 0; i < 30; i++) { const c = i % 10, r = Math.floor(i / 10), a = 5 + c * 12.2, b = 6 + r * 17; for (let k = 0; k < 4; k++) K.L([[a + k * 2.2, b], [a + 0.6 + k * 2.2, b + 11]], 'rgba(240,235,222,0.85)', 1); K.L([[a - 1, b + 9], [a + 8, b + 2]], 'rgba(240,235,222,0.85)', 1); } K.L([[92, 57], [93, 69]], 'rgba(255,252,242,0.98)', 1.6); }];
   SP.p227_bench = [144, 72, 0.6, (K) => { K.sh(72, 67, 62, 4.6); for (const a of [16, 116]) K.R(a, 34, 11, 32, K.G(a, 0, a + 11, 0, ...WOOD)); K.R(6, 26, 132, 10, K.G(0, 26, 0, 36, '#9c7c54', '#5a4024')); K.R(38, 8, 46, 19, K.G(38, 0, 84, 0, '#3a3632', '#5c564f', '#383430')).R(38, 8, 46, 1.6, '#7f776c').R(44, 13, 13, 9, '#141110'); K.L([[92, 25], [116, 23]], '#a8a093', 2.6).P([[115, 21], [122, 22.6], [115, 25]], '#ded7c8'); K.R(22, 14, 5, 12, '#6d4e2e').R(16, 8, 17, 8, '#77726a'); for (let i = 0; i < 22; i++) K.R(40 + h2(i, 1, 28) * 60, 24 + h2(i, 2, 28) * 3, 2, 1.2, '#7b746a'); K.grit(0.14, 2, 28); }];
 
@@ -143,9 +151,31 @@ const PROPS227B = (() => {
     if (typeof Engine === 'undefined' || !Engine.addTexture || typeof document === 'undefined') return;
     const T = { p227_niches: niches, t_p227_basalt: basalt, t_p227_sand: sand, t_p227_sandrock: sandrock };
     for (const k in T) if (!Engine.textures[k]) { try { Engine.addTexture(k, T[k]()); } catch (e) { warnOnce('texture ' + k, e); } }
-    for (const k in SP) if (!Engine.sprites[k]) { const [w, h, hs, fn] = SP[k]; try { Engine.addSprite(k, { w, h, hs, cx: 0.5, dy: 0, data: draw(w, h, fn) }); } catch (e) { warnOnce('sprite ' + k, e); } }
+    for (const k in SP) if (!Engine.sprites[k]) { const [w, h, hs, fn] = SP[k], up = HANG[k.slice(5).replace(/[0-9]+$/, '')] || 0; try { Engine.addSprite(k, { w, h, hs, cx: 0.5, dy: -up / hs, data: draw(w, h, fn) }); } catch (e) { warnOnce('sprite ' + k, e); } }
   }
   paint();
+
+  // ---------------------------------------------------------------- the people: the game's own painted townsman and townswoman in their own clothes
+  // (js/dress182.js's painter: every zone of the painting re-coloured with its own light and shade kept, the face and the hands left alone). They are
+  // made as soon as the pictures are in, so that a pack in the library knows them at the title.
+  const FOLK = {
+    muty: { base: 'M', cap: '#2e2a28', shirt: '#7a5a40', apron: '#4c3a2a', legs: '#2f2b29', kerchief: '#b0402a', grime: 0.18 },
+    frieda: { base: 'W', scarf: '#b84c30', bodice: '#6e5a46', apron: '#e8dfc8', skirt: '#4a3a30' },
+    berta: { base: 'W', scarf: '#46424a', bodice: '#5c4a42', shawl: ['#74727c', 58], apron: '#8c8276', skirt: '#3a343c' },
+    hannelore: { base: 'W', scarf: '#96703a', bodice: '#7a5238', apron: '#bca888', skirt: '#40342e' },
+    ilka: { base: 'W', scarf: '#506070', bodice: '#3c4852', shawl: ['#86503c', 60], apron: '#706c66', skirt: '#30343a' },
+    alma: { base: 'W', scarf: '#aaa498', bodice: '#5a565e', apron: '#504c54', skirt: '#504c54', collar: '#8e887c', grime: 0.2, pallor: true },
+    wilhelm: { base: 'M', cap: '#3c3632', shirt: '#625a52', apron: '#40342c', legs: '#302c2e', pallor: true },
+    jost: { base: 'M', cap: '#5e3e2a', shirt: '#80503a', apron: '#80503a', split: 84, legs: '#36322f', pallor: true },
+    emil: { base: 'M', cap: '#6c6860', shirt: '#4c5058', apron: '#4c5058', vneck: '#c8c2b4', buttons: '#a48e5c', legs: '#2e2e32', pallor: true },
+    soraya: { base: 'W', scarf: '#d8a64c', bodice: '#8c4c36', shawl: ['#e2d0a6', 62], apron: '#c08c4c', skirt: '#5c3c4c', ears: '#e2b454' },
+  };
+  function people() {
+    if (typeof DRESS182 === 'undefined' || typeof Engine === 'undefined') return;
+    for (const k in FOLK) { const n = 'p227_' + k, t = 'p227_' + k; if (Engine.sprites[n]) continue; try { DRESS182.L[t] = FOLK[k]; if (DRESS182.paintLook(t)) { Engine.addSprite(n, Object.assign({}, Engine.sprites['d182_' + t])); delete Engine.sprites['d182_' + t]; } } catch (e) { warnOnce('people ' + k, e); } finally { delete DRESS182.L[t]; } }
+  }
+  // (the boot has begun decoding before this script runs, so it looks until the two paintings are in: a few looks, then none)
+  { const ready = () => { try { return typeof Engine === 'undefined' || typeof document === 'undefined' || (!!Engine.sprites.townsman && !!Engine.sprites.townswoman && (typeof G === 'undefined' || G.state !== 'loading')); } catch (e) { return false; } }; const t = typeof document === 'undefined' ? 0 : setInterval(() => { if (!ready()) return; clearInterval(t); people(); }, 120); }
 
   // ---------------------------------------------------------------- what falls (the 3D view only)
   // Strands: strips standing in the room, cut out grain by grain in the shader, so nothing is blended and nothing has to be sorted.
@@ -160,7 +190,10 @@ layout(location=0) out vec4 oColor; layout(location=1) out vec4 oAux;
 float h(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 void main() {
   float edge = abs(vK.x), z = vPos.z, a = vK.z;
-  if (vK.y < 0.5) { vec2 q = vec2(floor((vPos.x + vPos.y) * 150.0), floor((z + uP227.x * 2.6) * 34.0)); float g = h(q), s = 0.55 + 0.45 * h(vec2(q.x, floor((z + uP227.x * 2.6) * 5.0))); if (g > a * s * (1.15 - edge * edge)) discard; }
+  if (vK.y < 0.5) {   // threads, side by side, each running at its own pace; between them you see through
+    float c = floor((vPos.x + vPos.y) * 230.0), own = h(vec2(c, 7.0)), run = z + uP227.x * (2.1 + own * 1.3), body = h(vec2(floor(c / 5.0), floor(run * 1.6))), g = h(vec2(c, floor(run * 95.0)));
+    if (g > a * (0.25 + 0.75 * own) * (0.35 + 0.65 * body) * (1.12 - edge * edge)) discard;
+  }
   else { vec2 q = floor(vec2((vPos.x + vPos.y) * 90.0, z * 90.0 + uP227.x * 3.0)); if (h(q) > a * (1.0 - edge) * 0.8) discard; }
   R3DSurf s; s.albedo = vCol * (0.84 + 0.3 * h(floor(vPos.xy * 170.0) + floor(z * 60.0 + uP227.x * 40.0))); s.pos = vPos; s.nrm = vec3(0.0, 0.0, 1.0); s.side = 1.0; s.mat = 4.0; s.emissive = 0.0; s.fi = 1.0; s.ladd = vec3(0.0); s.kind = 0;
   oColor = vec4(r3dShade(s), 1.0); oAux = vec4(4.0 / 255.0, 0.0, 0.0, 1.0);
@@ -178,7 +211,7 @@ void main() {
     const strip = (x, y, f, w0, w1, z0, z1, kind, a, col) => { const cx = Math.cos(f), cy = Math.sin(f), P = [[-1, z0, w0], [1, z0, w0], [1, z1, w1], [-1, z0, w0], [1, z1, w1], [-1, z1, w1]]; for (const [s, z, w] of P) V.push(x + cx * w * s, y + cy * w * s, z, s, kind, a, col[0], col[1], col[2]); };
     const s = A.swell(), toCam = (x, y) => Math.atan2(c.y - y, c.x - x) + PI / 2;
     if (s && s.ph !== 'rest') {
-      const k = s.ph === 'tune' ? 'tune' : s.chord, W = { tune: 0.012, fifth: 0.02, fourth: 0.05, tritone: 0.34 }[k], D = { tune: 0.75, fifth: 0.85, fourth: 0.95, tritone: 0.62 }[k], T = s.ph === 'tune' ? A.S.sw.warn : A.S.sw.lasts, up = Math.min(1, (T - s.left) / 0.5), end = Math.min(1, s.left / 0.7);
+      const k = s.ph === 'tune' ? 'tune' : s.chord, W = { tune: 0.012, fifth: 0.02, fourth: 0.05, tritone: 0.3 }[k], D = { tune: 1.3, fifth: 1.5, fourth: 1.7, tritone: 1.15 }[k], T = s.ph === 'tune' ? A.S.sw.warn : A.S.sw.lasts, up = Math.min(1, (T - s.left) / 0.5), end = Math.min(1, s.left / 0.7);
       for (const q of leaks(m, c, A, 8)) { const z = m.ceilAt ? m.ceilAt(q.x | 0, q.y | 0) : 1, z0 = z * (1 - up), f = k === 'tritone' ? q.f : toCam(q.x, q.y); strip(q.x, q.y, f, W * 1.25, W, z0, z, 0, D * end, SAND); if (k === 'tritone') strip(q.x, q.y, f + PI / 2, W * 0.8, W * 0.6, z0, z, 0, D * end * 0.8, SAND); if (up >= 1) strip(q.x, q.y, toCam(q.x, q.y), W * 1.6 + 0.09, 0.02, 0, k === 'tritone' ? 0.16 : 0.06, 1, 0.9 * end, SAND); }
     }
     for (const d of A.S.dust) { const t = A.S.clock - d.t; if (t < 0 || t > 1.4 || m.isSolidCell(d.x | 0, d.y | 0)) continue; const k = t / 1.4, f = toCam(d.x, d.y); if (Math.hypot(d.x - c.x, d.y - c.y) < 0.5) continue; if (d.k === 'foot') strip(d.x, d.y, f, 0.07 + k * 0.13, 0.03 + k * 0.1, 0, 0.05 + k * 0.1, 1, 0.8 * (1 - k), DUST); else { const z = m.ceilAt ? m.ceilAt(d.x | 0, d.y | 0) : 1, z1 = z - k * k * 0.75; strip(d.x, d.y, f, 0.05 + k * 0.08, 0.02 + k * 0.04, Math.max(0, z1 - 0.12 - k * 0.3), z1, 1, 0.75 * (1 - k), DUST); } }
@@ -197,5 +230,5 @@ void main() {
     dispose(gl) { try { if (GL.vbo) gl.deleteBuffer(GL.vbo); if (GL.vao) gl.deleteVertexArray(GL.vao); } catch (e) { /* fine */ } GL.vbo = GL.vao = null; },
   };
   try { if (typeof R3D !== 'undefined' && R3D.addPass) R3D.addPass(pass); } catch (e) { warnOnce('pass', e); }
-  return { build, leaks, pass, names: () => Object.keys(SP), paint, SP, draw };
+  return { build, leaks, pass, light, people, FOLK, LIGHT, HANG, names: () => Object.keys(SP), paint, SP, draw };
 })();

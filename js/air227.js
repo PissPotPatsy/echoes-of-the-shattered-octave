@@ -59,6 +59,7 @@ const AIR227 = (() => {
       if (q.kind === 'steps') { q.path = way(map, x, y); q.at = q.path ? Math.floor(hash(q.i, 7, 1) * q.path.length * 1.99) : 0; }
       if (q.kind === 'drip') q.at = hash(q.i, 3, 5) * q.every; S.list.push(q);
     };
+    try { if (typeof PROPS227B !== 'undefined') for (const e of (map && map.entities) || []) PROPS227B.light(e); } catch (e) { /* no light but the lamps' */ }
     for (const v of spec.voices || []) add(v, num(v.x, v.ent ? v.ent.x : 0), num(v.y, v.ent ? v.ent.y : 0), v.ent);
     for (const e of (map && map.entities) || []) if (e && e.voice) add(e.voice, e.x, e.y, e);
     try { if (typeof G !== 'undefined' && G.ents !== (map && map.entities)) for (const e of G.ents || []) if (e && e.voice) add(e.voice, e.x, e.y, e); } catch (e) { /* none */ }
