@@ -182,9 +182,10 @@ const NINETEEN226 = (() => {
     // link after link: one on its edge, one lying flat
     for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i]; if (!a || !b) continue; const w = clamp(6 / Math.max(0.6, b.depth), 1.1, 6); ctx.strokeStyle = c[1]; ctx.lineWidth = i % 2 ? w * 0.95 : w * 0.45; ctx.beginPath(); ctx.moveTo(a.x + (b.x - a.x) * 0.08, a.y + (b.y - a.y) * 0.08); ctx.lineTo(a.x + (b.x - a.x) * 0.92, a.y + (b.y - a.y) * 0.92); ctx.stroke(); if (i % 2 && w > 2) { ctx.strokeStyle = c[0]; ctx.lineWidth = w * 0.35; ctx.stroke(); } }
   }
+  const behind = (fn) => { if (typeof BODY21 === 'object' && BODY21 && BODY21.under) BODY21.under(fn); else fn(Engine.ctx); };   // behind your own hands, in either view (js/body21.js)
   function draw() {
     if (typeof Engine === 'undefined' || !Engine.ctx || !G.map || G.state === 'title') return; let e = null; for (const q of G.ents) if (alive(q)) { e = q; break; } if (!e) return; const L = lines(); if (!L.length) return;
-    const o = doing(e), how = o && o.k === 'heave' && o.t >= B.snap ? 'taut' : o && (o.k === 'lean' || o.k === 'heave') ? 'lean' : 'slack', ctx = Engine.ctx; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); ctx.lineCap = 'butt'; for (const P of L) drawChain(ctx, P, how); ctx.restore();
+    const o = doing(e), how = o && o.k === 'heave' && o.t >= B.snap ? 'taut' : o && (o.k === 'lean' || o.k === 'heave') ? 'lean' : 'slack'; behind((ctx) => { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); ctx.lineCap = 'butt'; for (const P of L) drawChain(ctx, P, how); ctx.restore(); });
   }
 
   function reset() { for (const k in told) delete told[k]; far = null; W.guest = 0; try { for (const e of G.ents) if (kindOf(e)) e.m226 = e.m226m = e._m226g = e._m226s = e.m222f = null; } catch (err) { /* no world */ } }

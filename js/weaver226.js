@@ -8,9 +8,9 @@
 //  is the game's, and its painting's. The acts and the numbers are [PROPOSED].
 //
 //    It draws a thread out of its own chest, hand over hand, and ties it to everyone it can reach. While it is tied to you, half of
-//    every blow it takes, from whomever, lands on you (never your last: it leaves you at 1). It comes after you on its lower legs, to
-//    keep the thread short, and now and then it stands and reads you in: a name out of your own Ledger, and then your own.
-//    The thread will only go so far. Hold your blows and back away, down the long side of the room, until it snaps: then its hands are
+//    every blow it takes, from whomever, lands on you (never your last: it leaves you at 1). It comes for you on its lower legs, and
+//    once it has you it stands and holds on, and now and then it reads you in: a name out of your own Ledger, and then your own.
+//    The thread will only go so far, and at its full stretch it frays. Hold your blows and back away, at a walk, until it snaps: then its hands are
 //    empty, and it gropes in its shroud for another. That is your opening. Only somebody who goes on standing against it is struck.
 //    A blade does not cut the thread ("a blade goes through a voice"): a Cutter-Man's line is cut, and this is not a line.
 //    It lets a weaverling run now and then, as it did. Its own contact blow, and the slowness that came with it, are gone; the
@@ -33,10 +33,11 @@ const WEAVER226 = (() => {
   if (typeof OFFICE221 === 'undefined' || !OFFICE221 || !OFFICE221.kit || typeof FIGHTS225 === 'undefined' || typeof UNENDED226 === 'undefined' || !UNENDED226) return null;
   const K = OFFICE221.kit, { blow, heading, also, level, guestTurn, isGuest, say, tellG, toView, ground, SY, sfx, clamp } = K, go = UNENDED226.go;
   const B = {
-    len: 5.5, sees: 5, share: 0.5,                                 // how far the thread goes; how near someone must be before it draws one; how much of a blow comes down it
+    len: 4.5, sees: 4, share: 0.5,                                 // how far the thread goes; how near someone must be before it draws one; how much of a blow comes down it
+    full: 2.0, frays: 1.5,                                         // and held out this far, for this long, it frays, and parts
     draw: 1.4, tie: 0.5, knots: 0.3, read: 1.0, shake: 0.8, runs: 0.55, grope: 2.4,
     against: 1.15, holds: 1.2, hands: 1.5,                         // near enough to stand against it, how long before its hands find you, and how far they go
-    again: 0.6, reads: 3.4, first: 1.2, sheds: 11, speaks: 9, stop: 1.35, taut: 4.4,
+    again: 0.6, reads: 3.4, first: 1.2, sheds: 11, speaks: 9, stop: 1.35,
   };
   const TX = {
     draws: 'The Weaver draws a thread out of its own chest, hand over hand. Back away.',
@@ -58,7 +59,7 @@ const WEAVER226 = (() => {
 
   // ---------------------------------------------------------------- what it is doing
   const act = (e, k, o) => { e.m226 = Object.assign({ k, t: 0, dur: DUR[k] }, o || {}); return true; };
-  const mind = (e) => e.m226m || (e.m226m = { w: 0, shed: 6, voice: 2, vo: 0, read: 0, n: -1, host: false, guest: false, hp: e.hp, ps: e.p19s });   // until it draws again, lets one run, speaks, reads; how many names it has read; whom it has
+  const mind = (e) => e.m226m || (e.m226m = { w: 0, shed: 6, voice: 2, vo: 0, read: 0, n: -1, host: false, guest: false, out: { host: 0, guest: 0 }, hp: e.hp, ps: e.p19s });   // until it draws again, lets one run, speaks, reads; how many names it has read; whom it has
   const any = (m) => m.host || m.guest;
   const doing = (e) => { if (e.dead) return null; if (isGuest()) { const f = e._m226g; return f && !(e.stun > 0) ? { k: f.k, dur: DUR[f.k], t: ANIM.T - f.T0 } : null; } return e.m226 && e.state === 'chase' && !(e.stun > 0) ? e.m226 : null; };
   function show(e) { if (!kindOf(e)) return null; const o = doing(e); if (o) return { mv: o.k, u: clamp(o.t / o.dur, 0, 1) }; return bits(e) && !e.dead && !(e.stun > 0) ? { walk: 'walk' } : null; }
@@ -79,12 +80,12 @@ const WEAVER226 = (() => {
     draw(e, o) { if (o.t >= o.dur) act(e, 'tie'); },
     tie(e, o) {
       if (!o.hit && o.t >= B.knots) {
-        o.hit = true; const m = mind(e), on = () => { const k = whose(); if (G.dead || m[k] || away(e) > B.len - 0.1 || !level(e) || !los(e.x, e.y, cam().x, cam().y)) return; m[k] = true; m.read = B.first; o.got = true; st.ties++; once('tied' + k, () => say(TX.tied, 'bad', 4200), () => say(TX.tied2, 'warn', 2000)); }; on(); also(e, on);
+        o.hit = true; const m = mind(e), on = () => { const k = whose(); if (G.dead || m[k] || away(e) > B.len - 0.1 || !level(e) || !los(e.x, e.y, cam().x, cam().y)) return; m[k] = true; m.out[k] = 0; m.read = B.first; o.got = true; st.ties++; once('tied' + k, () => say(TX.tied, 'bad', 4200), () => say(TX.tied2, 'warn', 2000)); }; on(); also(e, on);
       }
       if (o.t >= o.dur) { if (any(mind(e))) e.m226 = null; else { st.none++; say(TX.none, 'good', 2400); act(e, 'grope'); } }
     },
     read(e, o) { if (o.t >= o.dur) e.m226 = null; },
-    shake(e, o) { if (!o.hit && o.t >= B.runs) { o.hit = true; st.sheds++; summonOne(e, e.def); } if (o.t >= o.dur) e.m226 = null; },
+    shake(e, o) { if (!o.hit && o.t >= B.runs) { o.hit = true; st.sheds++; summonOne(e, e.def, true); } if (o.t >= o.dur) e.m226 = null; },
     // its hands are empty: whoever goes on standing against it, they find
     grope(e, o, dt) {
       const n = o.n || (o.n = { host: 0, guest: 0 }), on = () => { const k = whose(); n[k] = away(e) <= B.against && level(e) && !G.dead ? n[k] + dt : 0; if (n[k] >= B.holds && !o.hit) { o.hit = true; st.hands++; if (blow(e, B.hands, e.def.dmg[0], e.def.dmg[1], { mute: true }) === 'hit' && !G.dead) say(TX.hands, 'bad', 2200); } }; on(); also(e, on);
@@ -102,7 +103,7 @@ const WEAVER226 = (() => {
     if (any(m)) {
       m.read -= dt; if (m.read <= 0) { m.read = B.reads; m.n++; st.reads++; return act(e, 'read'); }
       if (!m[whose()] && PS()) { e.p19t = m.host ? 'host' : 'guest'; e.p19r = 2; }   // (it follows its thread)
-      facing(e, heading(e)); if (dist > B.stop) go(e, cam().x, cam().y, e.def.speed * (e.slowed ? 0.6 : 1), dt); return true;
+      facing(e, heading(e)); return true;                          // (it stands and holds on: so a walk is enough to be out of it)
     }
     m.w -= dt; if (!see && dist > e.def.reach + 0.5) { e.m222f = null; return false; }   // it has lost you: the game's own step looks for you, and never comes within reach
     facing(e, heading(e)); if (see && level(e) && dist <= B.sees && m.w <= 0) { once('draws', () => say(TX.draws, 'warn', 3000)); return act(e, 'draw'); }
@@ -119,13 +120,15 @@ const WEAVER226 = (() => {
     const ps = guest ? PS() : null, p = guest ? ps && ps.pp : G.player; if (!p || (guest ? ps.down : G.dead)) return; const d = Math.min(Math.max(1, Math.round(v * B.share)), Math.floor(p.hp) - 1); if (!(d > 0)) return; p.hp -= d; st.halves++;
     const t = TX.half.replace('{0}', d); if (guest) { ps.hurtT = 0.3; tellG(t, 'bad'); return; } flash = 0.25; G.hurtT = 0.25; try { fx('hurt', 220); } catch (e) { /* no picture */ } sfx('hurt'); try { msg(t, 'bad', 1800); } catch (e) { /* no HUD */ }
   }
-  function threads(e) {
+  // how long it has been held out at its full stretch by this one; too far, or too long, and it goes
+  const parts = (m, k, d, dt) => { m.out[k] = d >= B.full ? m.out[k] + dt : 0; return d > B.len || m.out[k] >= B.frays; };
+  function threads(e, dt) {
     const m = e.m226m; if (!m) return; if (e.dead || e.hidden) { m.host = m.guest = false; return; }
     if (m.hp > e.hp && m.ps === e.p19s) { const v = m.hp - e.hp; if (m.host) half(v, false); if (m.guest) half(v, true); } m.hp = e.hp; m.ps = e.p19s;   // (when a partner comes or goes its health is measured again: that is no blow)
     if (!any(m)) return; const ps = PS(), hd = (K.PS() || {}).hostDown; let snap = false;
     if (m.host && (G.dead || hd)) m.host = false; if (m.guest && (!ps || ps.down)) m.guest = false;
-    if (m.host && Math.hypot(cam().x - e.x, cam().y - e.y) > B.len) { m.host = false; snap = true; st.snaps++; try { msg(TX.snap, 'good', 2600); } catch (err) { /* no HUD */ } }
-    if (m.guest && Math.hypot(ps.x - e.x, ps.y - e.y) > B.len) { m.guest = false; snap = true; st.snaps++; tellG(TX.snap, 'good'); }
+    if (m.host && parts(m, 'host', Math.hypot(cam().x - e.x, cam().y - e.y), dt)) { m.host = false; snap = true; st.snaps++; try { msg(TX.snap, 'good', 2600); } catch (err) { /* no HUD */ } }
+    if (m.guest && parts(m, 'guest', Math.hypot(ps.x - e.x, ps.y - e.y), dt)) { m.guest = false; snap = true; st.snaps++; tellG(TX.snap, 'good'); }
     if (!any(m)) { if (snap) { m.snapped = true; if (e.m226 && e.m226.k !== 'shake') e.m226 = null; } else m.w = 1.5; }
   }
   // a swing at the thread, and not at it
@@ -149,7 +152,7 @@ const WEAVER226 = (() => {
   function line(ctx, e, x, y, own) {
     const a = Math.atan2(y - e.y, x - e.x), d = Math.hypot(x - e.x, y - e.y), A = toView(e.x + Math.cos(a) * 0.22, e.y + Math.sin(a) * 0.22, ground(e.x, e.y) + 0.92); if (!A) return;
     const Z = own ? { x: VW / 2 - 4, y: VIEW_H + 3, depth: 0.4 } : toView(x, y, ground(x, y) + 0.6); if (!Z) return; if (!own) { try { if (Engine.depthAt(clamp(A.x, 0, VW - 1), clamp(A.y, 0, VIEW_H - 1)) < A.depth - 0.6) return; } catch (err) { /* no depth: drawn */ } }
-    const slack = clamp(1 - d / B.len, 0, 1), hot = clamp((d - B.taut) / (B.len - B.taut), 0, 1), shiver = still() ? 0 : hot * 1.2 * Math.sin(ANIM.T * 46), mx = (A.x + Z.x) / 2 + shiver, my = (A.y + Z.y) / 2 + slack * 26 + shiver, wa = clamp(1.6 / Math.max(0.5, A.depth), 0.5, 1.8), wz = own ? 2.2 : clamp(1.6 / Math.max(0.5, Z.depth), 0.5, 1.8), at = (u) => { const v = 1 - u; return [v * v * A.x + 2 * u * v * mx + u * u * Z.x, v * v * A.y + 2 * u * v * my + u * u * Z.y]; };
+    const slack = clamp(1 - d / B.len, 0, 1), hot = clamp((d - B.full) / (B.len - B.full), 0, 1), shiver = still() ? 0 : hot * 1.2 * Math.sin(ANIM.T * 46), mx = (A.x + Z.x) / 2 + shiver, my = (A.y + Z.y) / 2 + slack * 26 + shiver, wa = clamp(1.6 / Math.max(0.5, A.depth), 0.5, 1.8), wz = own ? 2.2 : clamp(1.6 / Math.max(0.5, Z.depth), 0.5, 1.8), at = (u) => { const v = 1 - u; return [v * v * A.x + 2 * u * v * mx + u * u * Z.x, v * v * A.y + 2 * u * v * my + u * u * Z.y]; };
     const lit = own && flash > 0; for (const [col, k, al] of [['#1d1130', 2.2, 0.55], [lit ? '#ffffff' : hot > 0.02 ? '#f6e6ff' : '#bd97ee', 1, 1]]) { ctx.strokeStyle = col; ctx.globalAlpha = al; let p = [A.x, A.y]; for (let i = 1; i <= 16; i++) { const u = i / 16, q = at(u); ctx.lineWidth = (wa + (wz - wa) * u) * k * (lit ? 1.5 : 1); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); p = q; } }
     if (!still()) { ctx.fillStyle = '#f3e4ff'; for (let i = 0; i < 4; i++) { const u = (ANIM.T * 0.35 + i / 4) % 1, q = at(u), r = 0.6 + u * 0.7; ctx.globalAlpha = 0.8; ctx.fillRect(q[0] - r, q[1] - r, r * 2, r * 2); } } ctx.globalAlpha = 1;
   }
@@ -158,9 +161,13 @@ const WEAVER226 = (() => {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = px + 'px "Alegreya SC", serif'; const w = ctx.measureText(name).width; if (w > x1 - x0) { px = Math.max(5, px * (x1 - x0) / w); ctx.font = px + 'px "Alegreya SC", serif'; }
     const al = still() ? 1 : clamp(Math.min(u / 0.2, (1 - u) / 0.15), 0, 1), y = clamp(s ? s.y0 + (s.y1 - s.y0) * 0.55 : low, low, VIEW_H - 24); ctx.globalAlpha = al * 0.85; ctx.fillStyle = '#05040a'; ctx.fillText(name, VW / 2 + 0.8, y + 0.9); ctx.globalAlpha = al; ctx.fillStyle = '#e6d4fb'; ctx.fillText(name, VW / 2, y); ctx.globalAlpha = 1;
   }
+  const behind = (fn) => { if (typeof BODY21 === 'object' && BODY21 && BODY21.under) BODY21.under(fn); else fn(Engine.ctx); };   // behind your own hands, in either view (js/body21.js)
   function draw() {
     if (typeof Engine === 'undefined' || !Engine.ctx || !G.map || G.state === 'title' || G.dead) return; const A = G.ents.filter((e) => alive(e) && bits(e)); if (!A.length) return;
-    const ctx = Engine.ctx; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); ctx.lineCap = 'round';
+    behind((ctx) => paint(ctx, A));
+  }
+  function paint(ctx, A) {
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); ctx.lineCap = 'round';
     for (const e of A) { const b = bits(e), o = doing(e); if (b & (3 - me())) { const q = partner(); if (q) line(ctx, e, q[0], q[1], false); } if (b & me()) { line(ctx, e, cam().x, cam().y, true); if (o && o.k === 'read') drawName(ctx, e, clamp(o.t / o.dur, 0, 1)); } }
     ctx.restore();
   }
@@ -168,7 +175,7 @@ const WEAVER226 = (() => {
   function reset() { far = []; flash = 0; had = false; for (const k in told) delete told[k]; try { for (const e of G.ents) if (kindOf(e)) e.m226 = e.m226m = e._m226g = e._m226s = e.m222f = null; } catch (err) { /* no world */ } }
   function wire() {
     const _eu = enemyUpdate; enemyUpdate = function (e) { if (alive(e)) { try { before(e); } catch (err) { warnOnce('before', err); } } return _eu.apply(this, arguments); };
-    const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.map && G.player && (G.state === 'play' || G.dead)) { if (!isGuest()) for (const e of G.ents) if (kindOf(e)) threads(e); pages(dt); } } catch (e) { warnOnce('tick', e); } return r; };
+    const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.map && G.player && (G.state === 'play' || G.dead)) { if (!isGuest()) for (const e of G.ents) if (kindOf(e)) threads(e, dt); pages(dt); } } catch (e) { warnOnce('tick', e); } return r; };
     const _dh = drawHUD; drawHUD = function () { try { draw(); } catch (e) { warnOnce('draw', e); } return _dh.apply(this, arguments); };
     const _at = attack; attack = function () { const t0 = G.attack.t, r = _at.apply(this, arguments); try { if (!isGuest() && t0 <= 0 && G.attack.t > 0) swungAt(currentWeapon(), cam().x, cam().y, false); } catch (e) { warnOnce('swung', e); } return r; };
     const inp = typeof PARTNER19 === 'object' && PARTNER19 && PARTNER19.input;
