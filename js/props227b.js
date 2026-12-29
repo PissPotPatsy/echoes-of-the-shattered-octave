@@ -182,7 +182,7 @@ const PROPS227B = (() => {
     for (const k in SP) if (!Engine.sprites[k]) { const [w, h, hs, fn] = SP[k], up = HANG[k.slice(5)] || HANG[k.slice(5).replace(/[0-9]+$/, '')] || 0; try { Engine.addSprite(k, { w, h, hs, cx: 0.5, dy: -up / hs, data: draw(w, h, fn) }); } catch (e) { warnOnce('sprite ' + k, e); } }
   }
   paint();
-  if (typeof document !== 'undefined' && document.head && !document.getElementById('p227b-style')) { const st = document.createElement('style'); st.id = 'p227b-style'; st.textContent = '#p227-hands { position: absolute; left: 50%; bottom: 25%; width: 42cqw; transform: translateX(-50%); pointer-events: none; z-index: 4; animation: p227in .6s ease-out; } #p227-hands canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; } #game.touchmode #p227-hands { bottom: 0; width: 44cqw; } @keyframes p227in { from { opacity: 0; transform: translate(-50%, 12%); } } @media (prefers-reduced-motion: reduce) { #p227-hands { animation: none; } } #game.p227 #hint:not(:empty) { background: rgba(10,7,4,.72); padding: .1cqh .9cqw; border-radius: .3cqw; } #game.p227 #msgs .m { background: linear-gradient(90deg, rgba(10,7,4,.62), rgba(10,7,4,.5) 70%, rgba(10,7,4,0)); padding: 0 1.4cqw 0 .4cqw; }'; document.head.appendChild(st); }
+  if (typeof document !== 'undefined' && document.head && !document.getElementById('p227b-style')) { const st = document.createElement('style'); st.id = 'p227b-style'; st.textContent = '#p227-hands { position: absolute; transform: translateX(-50%); pointer-events: none; z-index: 4; } #game.p227h #hint, #game.p227h #lockhint { visibility: hidden; } #game.p227h #mods-act { top: 71%; } #game.touchmode.p227h #mods-act { top: 96%; } #p227-hands canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; } #game.p227 #hint:not(:empty) { background: rgba(10,7,4,.72); padding: .1cqh .9cqw; border-radius: .3cqw; } #game.p227 #msgs .m { background: linear-gradient(90deg, rgba(10,7,4,.62), rgba(10,7,4,.5) 70%, rgba(10,7,4,0)); padding: 0 1.4cqw 0 .4cqw; }'; document.head.appendChild(st); }
 
   // ---------------------------------------------------------------- the people: the game's own painted townsman and townswoman in their own clothes
   // (js/dress182.js's painter: every zone of the painting re-coloured with its own light and shade kept, the face and the hands left alone). They are
@@ -197,12 +197,12 @@ const PROPS227B = (() => {
     wilhelm: { base: 'M', cap: '#3c3632', shirt: '#625a52', apron: '#40342c', legs: '#302c2e', pallor: true },
     jost: { base: 'M', cap: '#5e3e2a', shirt: '#80503a', apron: '#80503a', split: 84, legs: '#36322f', pallor: true },
     emil: { base: 'M', cap: '#6c6860', shirt: '#4c5058', apron: '#4c5058', vneck: '#c8c2b4', buttons: '#a48e5c', legs: '#2e2e32', pallor: true },
-    emil_held: { base: 'M', cap: '#6c6860', shirt: '#7c5c3c', apron: '#7c5c3c', vneck: '#565a62', buttons: '#c0a468', legs: '#2e2e32', up: 5 },
+    emil_held: { base: 'M', cap: '#6c6860', shirt: '#7c5c3c', apron: '#7c5c3c', vneck: '#565a62', buttons: '#c0a468', legs: '#2e2e32', up: 2 },
     soraya: { base: 'W', scarf: '#d8a64c', bodice: '#8c4c36', shawl: ['#e2d0a6', 62], apron: '#c08c4c', skirt: '#5c3c4c', ears: '#e2b454' },
   };
   function people() {
     if (typeof DRESS182 === 'undefined' || typeof Engine === 'undefined') return;
-    for (const k in FOLK) { const n = 'p227_' + k, t = 'p227_' + k; if (Engine.sprites[n]) continue; try { DRESS182.L[t] = FOLK[k]; if (DRESS182.paintLook(t)) { Engine.addSprite(n, Object.assign({}, Engine.sprites['d182_' + t])); delete Engine.sprites['d182_' + t]; } } catch (e) { warnOnce('people ' + k, e); } finally { delete DRESS182.L[t]; } if (Engine.sprites[n]) { try { bundle(Engine.sprites[n], k); } catch (e) { warnOnce('bundle ' + k, e); } for (const lean of [0, 1]) try { const sp = FOLK[k].up ? raised(Engine.sprites[n], FOLK[k].up) : Engine.sprites[n]; SIT[n + '_l160s' + lean] = [seated(sp, lean, k), upper(sp, lean)]; } catch (e) { warnOnce('seated ' + k, e); } } }
+    for (const k in FOLK) { const n = 'p227_' + k, t = 'p227_' + k; if (Engine.sprites[n]) continue; try { DRESS182.L[t] = FOLK[k]; if (DRESS182.paintLook(t)) { Engine.addSprite(n, Object.assign({}, Engine.sprites['d182_' + t])); delete Engine.sprites['d182_' + t]; } } catch (e) { warnOnce('people ' + k, e); } finally { delete DRESS182.L[t]; } if (Engine.sprites[n]) { try { bundle(Engine.sprites[n], k); } catch (e) { warnOnce('bundle ' + k, e); } for (const lean of [0, 1]) try { const sp = FOLK[k].up ? raised(Engine.sprites[n], FOLK[k].up) : Engine.sprites[n]; SIT[n + '_l160s' + lean] = [seated(sp, lean, k), upper(sp, lean)]; if (/^emil/.test(k)) { const q = armless(sp, FOLK[k].up || 0); BARE[n + '_l160s' + lean] = [seated(q, lean, k), upper(q, lean)]; } } catch (e) { warnOnce('seated ' + k, e); } } }
     was = null; seats();
   }
   // The painted townswoman carries a clay jar. Only Frieda and Soraya keep it: in the others' arms it is a bundle, of wool or of bread
@@ -213,8 +213,12 @@ const PROPS227B = (() => {
     if (n < 60) return; const mean = sum / n; for (const i of hit) { const v = d[i], l = ((v & 255) * 0.4 + ((v >>> 8) & 255) * 0.45 + ((v >>> 16) & 255) * 0.15) / mean, q = 0.75 + (l - 1) * 0.8 + 0.25; d[i] = (((v >>> 24) << 24) | (cl(c[2] * q) << 16) | (cl(c[1] * q) << 8) | cl(c[0] * q)) >>> 0; }
   }
   // Which of the two seated pictures the name stands for now: the one to the lap while the 3D view is up
-  const SIT = {}; let was = null; const SEAT = 0.2;
-  function seats() { let up = false; try { up = typeof R3D !== 'undefined' && !!R3D.shown() && !!(GS.prog && GS.prog.p); } catch (e) { up = false; } if (up === was) return; was = up; for (const k in SIT) { const q = SIT[k][up ? 1 : 0]; if (Engine.sprites[k]) { Engine.sprites[k] = q; } else Engine.addSprite(k, q), Engine.sprites[k] = Engine.sprites[k]; } }
+  const SIT = {}, BARE = {}; let was = null, bare = false; const SEAT = 0.2;
+  function seats() { let up = false; try { up = typeof R3D !== 'undefined' && !!R3D.shown() && !!(GS.prog && GS.prog.p); } catch (e) { up = false; } if (up === was) return; was = up; for (const k in SIT) if (Engine.sprites[k]) Engine.sprites[k] = now227(k); else { Engine.addSprite(k, now227(k)); Engine.sprites[k] = now227(k); } }
+  const now227 = (k) => (bare && BARE[k] ? BARE[k] : SIT[k])[was ? 1 : 0];
+  function bared(on) { if (on === bare || was === null) return; bare = on; for (const k in BARE) if (Engine.sprites[k]) Engine.sprites[k] = now227(k); }
+  // the same man without his forearms: they are in the picture of the hands, and he has two (below his rolled cuffs, everything outside the apron)
+  function armless(sp, n) { const d = sp.data.slice(), w = sp.w; for (let y = 64; y < 94; y++) for (let x = 0; x < w; x++) if (x < (y < 82 ? 15 : 10) || x >= 47) d[(y + n) * w + x] = 0; return Object.assign({}, sp, { data: d, mips: null }); }
   // his head up: the same painting, its neck a little longer and its face to you
   function raised(sp, n) { const w = sp.w, d = new Uint32Array(w * (sp.h + n)), neck = 25; for (let y = 0; y < sp.h + n; y++) { const sy = y < neck ? y : y < neck + n ? neck : y - n; d.set(sp.data.subarray(sy * w, sy * w + w), y * w); } return Object.assign({}, sp, { h: sp.h + n, data: d, hs: (sp.hs || 1) * (sp.h + n) / sp.h }); }
   function upper(sp, lean) {   // head to hips, set down on the seat
@@ -252,11 +256,10 @@ const PROPS227B = (() => {
     // a part: a body of limbs run together, and fingers each run into the body but not into each other
     const box = (L, g) => { const b = [1e9, 1e9, -1e9, -1e9]; for (const J of L) for (const [x, y, , r] of J) { b[0] = Math.min(b[0], x - r - g); b[1] = Math.min(b[1], y - r - g); b[2] = Math.max(b[2], x + r + g); b[3] = Math.max(b[3], y + r + g); } return b; };
     const part = function* (m, body, fingers, k) { const F = (fingers || []).map((J) => [J, box([J], 0.5)]), [x0, y0, x1, y1] = box(body.concat(fingers || []), 1); for (let j = Math.max(0, Math.floor(y0 * Z)); j < Math.min(H, y1 * Z); j++) { yield; for (let i = Math.max(0, Math.floor(x0 * Z)); i < Math.min(W, x1 * Z); i++) { const x = (i + 0.5) / Z, y = (j + 0.5) / Z; let b = -99, inn = false; for (const J of body) { const [h, n] = limb(J, x, y); inn = inn || n; b = b < -98 ? h : smax(b, h, 5); } let top = inn ? b : -99; for (const [J, B] of F) { if (x < B[0] || y < B[1] || x > B[2] || y > B[3]) continue; const [h, n] = limb(J, x, y); if (n || inn) top = Math.max(top, smax(b, h, k || 2.5)); } const q = j * W + i; if (top > hgt[q]) { hgt[q] = top; mat[q] = m; } } } };
-    const S = (s, L) => L.map((J) => J.map(([a, y, z, r]) => [80 + s * a, y, z, r]));
+    const LOW = 17, S = (s, L) => L.map((J) => J.map(([a, y, z, r]) => [80 + s * a, y + LOW, z, r]));   // LOW: all of it, in the lower third of the view
     for (const s of [-1, 1]) {
-      // his: out of his cuffs and laid together, the fingers toward you, hanging; and closed, hooked over your thumbs
-      yield* part(closed ? 6 : 5, S(s, [[[30, 26, -4, 8.5], [20, 38, -2, 7.5]]]));
-      yield* part(closed ? 2 : 1, S(s, [[[19, 38, -1, 5.4], [11, 50, 1, 6.4]], [[17, 42, -1, 5], [15.5, 55, 0, 5]], [[14, 42, 0, 5], [6.5, 56, 1, 4.6]]]),
+      // his: bare arms down out of his own rolled cuffs, the hands laid together, the fingers toward you, hanging; and closed, hooked over your thumbs
+      yield* part(closed ? 2 : 1, S(s, [[[31, 12, -8, 4.4], [25.5, 26, -4, 4.9], [19, 38, -1, 5]], [[19, 38, -1, 5.4], [11, 50, 1, 6.4]], [[17, 42, -1, 5], [15.5, 55, 0, 5]], [[14, 42, 0, 5], [6.5, 56, 1, 4.6]]]),
         S(s, [0, 1, 2, 3].map((i) => { const a = 3.6 + i * 4.7, l = [0, 1.6, 0.6, -3][i]; return closed ? [[a, 58, 3, 3.3], [a + 1.2, 68 + l * 0.6, 7.5, 3.1], [a + 2.6, 73.5 + l * 0.5, 7, 2.9], [a + 3, 75.5 + l * 0.5, 3.6, 2.6]] : [[a, 58, 3, 3.3], [a - 0.2, 68 + l, 3, 3], [a - 0.6, 76 + l * 1.4, 0.5, 2.7], [a - 0.8, 81 + l * 1.8, -2.5, 2.4]]; })), 2.6);
       // yours: up from the foot of the view on your own side, the palm against the back of his, the fingers over it, the thumb beneath his
       const you = s < 0 && glass ? 4 : 3;
@@ -266,14 +269,14 @@ const PROPS227B = (() => {
           [[37, 78, 3, 5], [28, 77, 4, 4], [18, 73.6, 4, 3.6], [11, 71.6, 3, 3]]]), 3);
     }
     // the light, and what is near throwing its shade on what is under it
-    const C = { 1: [150, 138, 128], 2: [186, 140, 112], 3: [184, 128, 92], 4: [58, 108, 152], 5: [92, 74, 60], 6: [140, 88, 44], 7: [66, 56, 48], 8: [84, 70, 56] }, at = (i, j) => hgt[Math.max(0, Math.min(H - 1, j)) * W + Math.max(0, Math.min(W - 1, i))];
+    const C = { 1: [186, 148, 126], 2: [206, 134, 88], 3: [184, 128, 92], 4: [58, 108, 152], 5: [92, 74, 60], 6: [140, 88, 44], 7: [66, 56, 48], 8: [84, 70, 56] }, at = (i, j) => hgt[Math.max(0, Math.min(H - 1, j)) * W + Math.max(0, Math.min(W - 1, i))];
     for (let j = 0; j < H; j++) { yield; for (let i = 0; i < W; i++) { const q = j * W + i, z = hgt[q], m = mat[q]; if (z < -50) continue; const g = (a, b) => { const v = at(a, b); return v < -50 ? z - 4 : v; }; let nx = (g(i - 1, j) - g(i + 1, j)) * 0.75, ny = (g(i, j - 1) - g(i, j + 1)) * 0.75;
       let e = 0; if (m === 4) { let b1 = 9e9, b2 = 9e9, cx = 0, cy = 0; const u = i / 7, v = j / 7; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const fx = Math.floor(u) + a, fy = Math.floor(v) + b, px = fx + h2(fx, fy, 71), py = fy + h2(fx, fy, 72), d = (px - u) * (px - u) + (py - v) * (py - v); if (d < b1) { b2 = b1; b1 = d; cx = fx; cy = fy; } else if (d < b2) b2 = d; } nx = nx * 0.75 + (h2(cx, cy, 73) - 0.5) * 1.5; ny = ny * 0.75 + (h2(cx, cy, 74) - 0.5) * 1.5; e = Math.sqrt(b2) - Math.sqrt(b1) < 0.09 ? 1 : 0; }
       const l = Math.hypot(nx, ny, 1); nx /= l; ny /= l; const nz = 1 / l; let o = 0; for (let a = 0; a < 12; a++) { const t = a * Math.PI / 6, r = a % 2 ? 4 : 8, v = at(Math.round(i + Math.cos(t) * r), Math.round(j + Math.sin(t) * r)); if (v > z + 1) o += Math.min(1, (v - z) / 9); }
       let sh = 0; for (let a = 2; a < 14; a += 2) { const v = at(i - a, j - Math.round(a * 1.1)); if (v > z + a * 0.75) sh = Math.max(sh, Math.min(1, (v - z - a * 0.75) / 3)); }
       const lam = Math.max(0, nx * -0.42 + ny * -0.55 + nz * 0.72), skin = m < 4, cloth = m > 4, f = (cloth ? 0.26 : 0.3) + 0.86 * lam * (1 - 0.6 * sh) - 0.05 * o * 1.1, n = 1 + (vn(i, j, cloth ? 3 : 5, 60 + m) - 0.5) * (cloth ? 0.3 : 0.14) + (h2(i, j, 61) - 0.5) * (cloth ? 0.16 : 0.07);
       const spec = m === 4 ? Math.pow(lam, 12) * 70 + e * 38 : skin ? Math.pow(lam, 16) * 26 : 0, k = Math.max(0.1, f) * n, c = C[m], deep = skin ? 1 - Math.min(1, f) : 0;
-      const r8 = cl(c[0] * k * (1 + 0.1 * deep) + spec), g8 = cl(c[1] * k * (1 - 0.1 * deep) + spec * 0.95), b8 = cl(c[2] * k * (1 - 0.16 * deep) + spec * 0.85), low = j > H - 16 ? (H - j) / 16 : m === 5 || m === 6 ? cl01((j - 26) / 22) : 1; out[q] = ((Math.round(255 * low) << 24) | (b8 << 16) | (g8 << 8) | r8) >>> 0; } }
+      const r8 = cl(c[0] * k * (1 + 0.1 * deep) + spec), g8 = cl(c[1] * k * (1 - 0.1 * deep) + spec * 0.95), b8 = cl(c[2] * k * (1 - 0.16 * deep) + spec * 0.85), low = m < 3 ? cl01((j - 40) / 8) : 1; out[q] = ((Math.round(255 * low) << 24) | (b8 << 16) | (g8 << 8) | r8) >>> 0; } }
     return { w: W, h: H, data: out };
   }
   const HELD = {}, held0 = (glass, closed) => { const k = (glass ? 1 : 0) + ' ' + (closed ? 1 : 0); return HELD[k] || (HELD[k] = { go: handsGen(glass, closed), pic: null }); }, more = (h) => { const r = h.go.next(); if (r.done) { h.pic = r.value; h.go = null; } };
@@ -285,19 +288,35 @@ const PROPS227B = (() => {
   let roomOf = null, holdable = false;
   paint();
   let held = null;
+  // While you hold them you are brought to one place, a pace before him and lower, his face whole and his lap under it, from wherever you
+  // began; and given back your own after. Only the picture is moved: where you stand and look is never touched. Where he is on the screen is
+  // then always the same, and the hands are drawn to it: his arms come down out of his own cuffs.
+  const VW8 = { k: 0, e: null, map: null, t: 0, d: 0.96, a: -0.27, low: -40, z: 0.73 };
+  function seen() {   // how far there: 0 your own eyes, 1 the set place
+    const now = performance.now(), dt = Math.min(0.3, (now - VW8.t) / 1000); VW8.t = now; const e = held && (held.done || held.on); if (e) { VW8.e = e; VW8.map = G.map; } if (VW8.map !== G.map || !VW8.e || G.state === 'dead' || G.state === 'title') { VW8.k = 0; VW8.e = null; }
+    else VW8.k = reduced() ? (e ? 1 : 0) : Math.max(0, Math.min(1, VW8.k + (e ? dt / 0.6 : -dt / 0.45))); if (!VW8.k && !e) VW8.e = null; bared(!!e && VW8.k > 0.55); if (held && held.pic) held.pic.style.opacity = Math.max(0, Math.min(1, (VW8.k - 0.55) / 0.4)); return VW8.k * VW8.k * (3 - 2 * VW8.k);
+  }
+  function sit227(draw) {
+    let u = 0; try { u = seen(); } catch (err) { warnOnce('view', err); } if (!u || !VW8.e || !/^(play|event|dialogue)$/.test(G.state)) return draw();
+    const c = Engine.cam, own = { x: c.x, y: c.y, z: c.z, dir: c.dir, pitch: c.pitch, bob: c.bob }, e = VW8.e, f = e.facing == null ? Math.atan2(c.y - e.y, c.x - e.x) : e.facing, l = (a, b) => a + (b - a) * u; let turn = f + PI - c.dir; turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+    c.x = l(own.x, e.x + Math.cos(f) * VW8.d); c.y = l(own.y, e.y + Math.sin(f) * VW8.d); c.z = l(own.z, was ? 0.88 : VW8.z); c.dir = own.dir + turn * u; c.pitch = l(own.pitch || 0, was ? 160 / 0.66 * Math.tan(VW8.a) : VW8.low); c.bob = l(own.bob || 0, 0); try { place(); return draw(); } finally { Object.assign(c, own); }
+  }
+  // the picture's own place: 134 of the view's 320 across, on its lower edge, wherever the page has put the view (a phone spreads it past its box)
+  function place() { if (!held || !held.pic) return; const h = document.getElementById('game'), cv = h && [...h.children].find((q) => q.tagName === 'CANVAS' && q.offsetWidth > 200); if (!cv) return; const r = cv.getBoundingClientRect(), g = h.getBoundingClientRect(), q = [r.left - g.left, r.top - g.top, r.width, r.height].map(Math.round).join(); if (held.at === q) return; held.at = q; const st = held.pic.style, k = r.width / 320; st.width = (134 * k).toFixed(1) + 'px'; st.left = (r.left - g.left + 160 * k).toFixed(1) + 'px'; st.top = (r.top - g.top + r.height * 0.75 - 94 * k).toFixed(1) + 'px'; }
+  if (typeof render === 'function' && typeof document !== 'undefined') { const _r = render; render = function () { return sit227(() => _r.apply(this, arguments)); }; }
   function hands(dt) {
     let a = null; try { a = typeof MODS !== 'undefined' && MODS.acting ? MODS.acting() : null; } catch (e) { a = null; } const sits = (e) => !!(e && e.kind === 'npc' && e.m227 && e.m227.pose === 'sit'), c = typeof Engine !== 'undefined' ? Engine.cam : null; if (!c) return;
     if (roomOf !== G.map) { roomOf = G.map; holdable = !!(G.map && (G.map.entities || []).some((e) => e.kind === 'npc' && /:emil(_|$)/.test(String(e.id)))); } if (holdable) ready(3);
     if (a && sits(a.at) && Math.hypot(a.at.x - c.x, a.at.y - c.y) < 2.2) { if (!held) held = { x: c.x, y: c.y, on: a.at, t: 0 }; held.on = a.at; held.act = true; }
     else if (held) {   // the act is over: done, and somebody else sits where he sat with his head up; or let go
-      if (held.act) { held.act = false; const n = G.map.entities.find((e) => sits(e) && !e.hidden && e.id === String(held.on.id).replace(/_cold$/, '_held') && Math.hypot(e.x - held.on.x, e.y - held.on.y) < 0.6 && e !== held.on); held.done = n || null; }
-      if (!held.done || Math.hypot(c.x - held.x, c.y - held.y) > 0.5 || (held.t += dt || 0) > 40) { drop(); return; }
+      if (held.act) { held.act = false; held.dir = c.dir; held.pitch = c.pitch || 0; const n = G.map.entities.find((e) => sits(e) && !e.hidden && e.id === String(held.on.id).replace(/_cold$/, '_held') && Math.hypot(e.x - held.on.x, e.y - held.on.y) < 0.6 && e !== held.on); held.done = n || null; }
+      if (!held.done || Math.hypot(c.x - held.x, c.y - held.y) > 0.5 || Math.abs(c.dir - held.dir) > 0.12 || Math.abs((c.pitch || 0) - held.pitch) > 14 || (held.t += dt || 0) > 40) { drop(); return; }
     }
     if (!held) return; const e = held.done || held.on, glass = !!(G.player && G.player.glass > 0), k = (glass ? 1 : 0) + ' ' + (held.done ? 1 : 0);
-    if (!held.pic) { const host = document.getElementById('game'); if (!host) return; const v = document.createElement('div'); v.id = 'p227-hands'; v.setAttribute('role', 'img'); v.appendChild(document.createElement('canvas')); host.appendChild(v); held.pic = v;   /* (in a box: js/phone131.js spreads every canvas of #game itself over a whole phone) */ }
-    if (held.k !== k) { const sp = heldPic(glass, !!held.done), v = held.pic, cv = v.firstChild, q = cv.getContext('2d'); cv.width = sp.w; cv.height = sp.h; const im = q.createImageData(sp.w, sp.h); im.data.set(new Uint8Array(sp.data.buffer, sp.data.byteOffset, sp.data.byteLength)); q.putImageData(im, 0, 0); held.k = k; v.style.filter = /_(cold|held)$/.test(String(e.id)) ? 'brightness(.62)' : 'sepia(.22) brightness(.92)';   /* the light he sits in */ v.setAttribute('aria-label', held.done ? 'His fingers, closed on yours' : 'His hands, in yours'); }
+    if (!held.pic) { const host = document.getElementById('game'); if (!host) return; const v = document.createElement('div'); v.id = 'p227-hands'; v.setAttribute('role', 'img'); v.appendChild(document.createElement('canvas')); v.style.opacity = '0'; host.appendChild(v); host.classList.add('p227h'); held.pic = v;   /* (in a box: js/phone131.js spreads every canvas of #game itself over a whole phone) */ }
+    if (held.k !== k) { const sp = heldPic(glass, !!held.done), v = held.pic, cv = v.firstChild, q = cv.getContext('2d'); cv.width = sp.w; cv.height = sp.h; const im = q.createImageData(sp.w, sp.h); im.data.set(new Uint8Array(sp.data.buffer, sp.data.byteOffset, sp.data.byteLength)); q.putImageData(im, 0, 0); held.k = k; v.style.filter = /_(cold|held)$/.test(String(e.id)) ? (held.done ? 'brightness(.8)' : 'saturate(.6) brightness(.74)') : 'sepia(.2) brightness(1.08)';   /* the light he sits in */ v.setAttribute('aria-label', held.done ? 'His fingers, closed on yours' : 'His hands, in yours'); }
   }
-  function drop() { if (held && held.pic) held.pic.remove(); held = null; }
+  function drop() { if (held && held.pic) held.pic.remove(); held = null; bared(false); const g = typeof document !== 'undefined' && document.getElementById('game'); if (g) g.classList.remove('p227h'); }
 
   // ---------------------------------------------------------------- what falls (the 3D view only)
   // Strands: strips standing in the room and turned to you, drawn over it as light through dust is: soft streaks, no two of a length or a pace, thick in
@@ -419,5 +438,5 @@ void main() {
   };
   try { if (typeof R3D !== 'undefined' && R3D.addPass) { R3D.addPass(seatPass); R3D.addPass(pass); } } catch (e) { warnOnce('pass', e); }
   const holding = () => !!held;   // his hands are in the picture: yours are in his, so js/mods.js keeps the other pair down
-  return { hands, drop, holding, heldPic, ready, build, leaks, pass, seatPass, seats, light, people, FOLK, LIGHT, HANG, names: () => Object.keys(SP), paint, SP, draw };
+  return { hands, drop, holding, bare: () => bare, heldPic, ready, build, leaks, pass, seatPass, seats, light, people, FOLK, LIGHT, HANG, names: () => Object.keys(SP), paint, SP, draw };
 })();
