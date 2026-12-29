@@ -13,10 +13,10 @@
 //      2  for the one who is left   the bell turns from you to Lyra, and it goes for her. It never harms her; if it reaches her she
 //                                   breaks off for four seconds, three times at the most, and the coda is that much later. "HOLD IT
 //                                   OFF ME" (js/data.js): stand in its way, and it stops at you.
-//      3  the naming                "Third part. The naming" ... "and the thing came closer with every one" (l.6080). Four names, a
-//                                   long stride at each, and at the end its hands come together where it stands. Give ground.
-//      4  the lowering              "the long low close that goes under the floor" (l.6044). It bows, goes down through the floor,
-//                                   and comes up where you were when it went down.
+//      3  the naming                "Third part. The naming" ... "and the thing came closer with every one" (l.6080). One name,
+//                                   sung four times, "which is what the naming is", a long stride at each, and at the end its hands come together where it stands. Give ground.
+//      4  the lowering              it bows, goes down through the floor (the act is [PROPOSED]; the words are lent by the office's close,
+//                                   "the long low close that goes under the floor", l.6044, which is not this part), and comes up where you were when it went down.
 //      5  the covering              the lamps dip, and the shroud goes over the whole choir. In the dark it reaches everyone; in the
 //                                   light of a corner lamp, or beside Lyra, nobody.
 //    Then "it's a two-voice part" (l.6084), and it has no second voice: it waits. The first time Lyra sings the coda, and from then on
@@ -30,7 +30,7 @@
 //  G.flags.coda_broke. Aurel Sant (js/church223.js) has a fixed order too: his answers are high, low and wide. These are place, and Lyra.
 //  Chance is in the harm, and in whether a blow is slipped, and in nothing else.
 //  Co-op: the host decides. It draws, closes on, comes up under and covers both of you; either of you may stand before Lyra. The act goes
-//  in the foe's five bits; whether it is quick, and where it is coming up, in the extension 's226a'.
+//  in the foe's five bits; whether it is quick, whose name it sings, and where it is coming up, in the extension 's226a'.
 //  For the pictures: u runs evenly from 0 to 1 over DUR[k]. `left`: 0 to 1 is the turning, and it stays at 1 while it goes. `lower`: it is
 //  under the floor from SUNK on. `rise`: it strikes at UP. `name`: four strides, one in each quarter. `close`: the hands meet at MEET.
 //
@@ -52,12 +52,12 @@ const UNENDED226 = (() => {
     pace: 0.7, stop: 1.6,
   };
   const TX = {
-    part: ['The first part, for the one who is gone. Its tatters draw in, and the floor begins to go with them. Get a pillar between you.',
+    part: ['The first part, for the one who is gone. It draws you in. Get a pillar between you.',
       'The second part, for the one who is left. The bell turns from you to Lyra. Stand in its way.',
-      'The third part. The naming. Four names, and a stride at each. Give ground.',
-      'The fourth part. It bows, and goes down through the floor. Do not be where you are.',
+      'The third part. The naming. One name, four times, and a stride at each. Give ground.',
+      'The fourth part. It goes down through the floor. When it is gone, move.',
       'The fifth part, the covering. The lamps dip. Get into the light of one, or beside Lyra.'],
-    again: ['The first part, over again. The floor begins to go.', 'The second part. The bell turns to Lyra, and its back to you.', 'The third part. Four names. Give ground.', 'The fourth part. It goes down through the floor.', 'The fifth part. The lamps dip. Get to one.'],
+    again: ['The first part, over again. It draws you in.', 'The second part. The bell turns to Lyra, and its back to you.', 'The third part. One name, four times. Give ground.', 'The fourth part. When it is gone, move.', 'The fifth part. The lamps dip. Get to one.'],
     closes: 'The hands close on you, a great many of them, and none of them warm.', shut: 'Its hands come together on nothing.',
     stops: 'It stops at you. It will not go through anybody to get to her.', broke: 'It has reached Lyra. She breaks off, and has to find her place again.', brokeP: 'It bends its bell to Lyra and sings her the second part. She does not answer it.',
     under: 'It is under the floor. There is nothing there to hit.', up: 'It comes up through the floor where you were standing.',
@@ -116,11 +116,8 @@ const UNENDED226 = (() => {
     const at = (x, y) => { const d = Math.hypot(x - e.x, y - e.y); return d <= B.way && Math.abs(normAng(Math.atan2(y - e.y, x - e.x) - a)) <= B.arc; }, ps = PS();
     if (!(ps && ps.hostDown) && at(you.x, you.y)) return true; return !!(ps && !ps.down && at(ps.x, ps.y));
   }
-  // a companion of yours fights at your side, and is taken by what takes you (js/party.js leaves out this foe's old blow)
-  function friend(x, y, r, lo, hi) {
-    const P = G.party; if (!P || !P.id || P.map !== G.mapId) return; const q = partyEnt(); if (!q || Math.hypot(q.x - x, q.y - y) > r) return;
-    P.hp -= rndi(lo, hi); if (P.hp <= 0) partyDowned();
-  }
+  // a companion of yours is taken by what takes you (js/party.js), but for the dark: an arm of glass, and a throat that hums, are not put out by it [PROPOSED]
+  const friend = (x, y, r, lo, hi) => { if (typeof partyStruck === 'function') partyStruck(x, y, r, lo, hi); };
 
   // ---------------------------------------------------------------- how it goes
   const facing = (e, a) => { e.m222f = a; e.gaze = a; };
@@ -237,7 +234,7 @@ const UNENDED226 = (() => {
   function shield(e) { if (!kindOf(e) || !under(e)) return false; if (!(e._m226u > performance.now())) { e._m226u = performance.now() + 3000; mine(TX.under, 'warn', 1800); } return true; }
 
   // ---------------------------------------------------------------- on each page: what is heard and seen
-  let far = { q: 0, x: null, y: null };                            // on a guest's page: what the host sent
+  let far = { q: 0, v: 0, x: null, y: null };                            // on a guest's page: what the host sent
   const quickG = () => (far.q ? B.quick : 1);
   const NOTES = { gone: [[0, 174, 1.1], [1.2, 155, 1.4], [2.7, 138, 1.4]], left: [[0, 130, 1.2]], name: [[0, 116, 0.9], [1.2, 130, 0.9], [2.4, 138, 0.9], [3.6, 174, 1]], lower: [[0, 116, 1], [0.9, 87, 1.6]], rise: [[0.3, 98, 1]], cover: [[0, 138, 1.4], [1.6, 98, 2.6]], wait: [[0.2, 116, 2.2]], close: [] };
   function from(e, fn) { let was = null, on = false; try { was = SPATIAL.current; SPATIAL.current = e; on = true; } catch (err) { /* not placed */ } try { fn(); } finally { if (on) SPATIAL.current = was; } }
@@ -269,11 +266,12 @@ const UNENDED226 = (() => {
     for (let i = 0; i < 26; i++) { const a = i * 2.399, r = 6.5 * (1 - ((o.t * 0.42 + i * 0.137) % 1)) + 0.5, X = Math.cos(a), Y = Math.sin(a), z = ground(e.x, e.y) + 0.02, p = toView(e.x + X * r, e.y + Y * r, z), q = toView(e.x + X * (r + 0.5), e.y + Y * (r + 0.5), z); if (!p || !q || p.depth < 0.5 || q.depth < 0.5) continue; try { if (Engine.depthAt(clamp(p.x, 0, VW - 1), clamp(p.y, 0, VIEW_H - 1)) < p.depth - 0.4) continue; } catch (err) { /* no depth */ } ctx.globalAlpha = u * 0.6 * clamp((7 - r) / 2, 0, 1); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
     ctx.globalAlpha = 1;
   }
-  // the names it sings: the four whose tombs open its door (js/data.js TOMB_NOTES), from the highest note to the lowest, as they were rung; and four strokes that fill
+  // the name it sings, four times, and four strokes that fill. They are the four whose tombs open its door (js/data.js TOMB_NOTES), from the highest note to the lowest, as they were rung: one each time the naming comes round
   const NAMES = (() => { try { return TOMB_NOTES.slice().sort((a, b) => b[1] - a[1]).map((t) => t[0]); } catch (e) { return ['', '', '', '']; } })();
+  const nameNow = (e) => NAMES[(isGuest() ? far.v : e.m226m ? e.m226m.v : 0) % NAMES.length];
   function drawName(ctx, e, o) {
-    const s = e._screen; if (!s) return; const v = seen(), n = Math.min(B.names - 1, Math.floor(o.t / B.say)), low = v.phone ? 106 : 86, y = clamp(s.y0 + (s.y1 - s.y0) * 0.42, low, VIEW_H - 26), x = VW / 2;   // (under its bell, clear of the lines of words at the top)
-    ctx.font = '13px "Alegreya SC", serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#05040a'; ctx.globalAlpha = 0.85; ctx.fillText(NAMES[n], x + 0.8, y + 0.9); ctx.globalAlpha = 1; ctx.fillStyle = n === 3 ? '#f3d9a4' : '#e9e4f2'; ctx.fillText(NAMES[n], x, y);
+    const s = e._screen; if (!s) return; const v = seen(), n = Math.min(B.names - 1, Math.floor(o.t / B.say)), low = v.phone ? 106 : 86, y = clamp(s.y0 + (s.y1 - s.y0) * 0.42, low, VIEW_H - 26), x = VW / 2, name = nameNow(e);   // (under its bell, clear of the lines of words at the top)
+    ctx.font = '13px "Alegreya SC", serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#05040a'; ctx.globalAlpha = 0.85; ctx.fillText(name, x + 0.8, y + 0.9); ctx.globalAlpha = 1; ctx.fillStyle = n === 3 ? '#f3d9a4' : '#e9e4f2'; ctx.fillText(name, x, y);
     for (let i = 0; i < B.names; i++) { ctx.fillStyle = i <= n ? (n === 3 ? '#f3d9a4' : '#c9c2dc') : 'rgba(190,184,210,.3)'; ctx.fillRect(x - 21 + i * 11, y + 9, 9, 1.8); }
   }
   function draw() {
@@ -288,24 +286,24 @@ const UNENDED226 = (() => {
 
   function tick(dt) {
     if (hold > 0) hold = singing() ? Math.max(0, hold - dt) : 0;
-    while (later.length) { const [t, k, ms, one] = later.shift(); try { msg(t, k || '', ms || 2600); } catch (e) { /* no HUD */ } if (!one) tellG(t, k); }
+    while (later.length) { const [t, k, ms, one] = later.shift(); try { msg(t, k || '', ms || 2600); } catch (e) { /* no HUD */ } if (!one && k !== 'voice') tellG(t, k); }   // (msg sends the guest what is in 'voice' already: js/sync19.js)
     for (const e of G.ents) { if (e._m226r !== undefined) thick(e); if (alive(e)) whole(e); }
   }
-  function reset() { hold = 0; gloom = 0; later.length = 0; far = { q: 0, x: null, y: null }; for (const k in told) delete told[k]; try { for (const e of G.ents) if (kindOf(e)) { if (e._m226r !== undefined) { e.radius = e._m226r; delete e._m226r; } e.m226 = e.m226m = e._m226g = e._m226s = e.m222f = null; } } catch (err) { /* no world */ } }
+  function reset() { hold = 0; gloom = 0; later.length = 0; far = { q: 0, v: 0, x: null, y: null }; for (const k in told) delete told[k]; try { for (const e of G.ents) if (kindOf(e)) { if (e._m226r !== undefined) { e.radius = e._m226r; delete e._m226r; } e.m226 = e.m226m = e._m226g = e._m226s = e.m222f = null; } } catch (err) { /* no world */ } }
   function wire() {
     const _eu = enemyUpdate; enemyUpdate = function (e) { if (alive(e)) { try { before(e); } catch (err) { warnOnce('before', err); } } return _eu.apply(this, arguments); };
     const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.state === 'play' && G.map && G.player) { if (!isGuest()) tick(dt); pages(dt); } } catch (e) { warnOnce('tick', e); } return r; };
     const _dh = drawHUD; drawHUD = function () { try { draw(); } catch (e) { warnOnce('draw', e); } return _dh.apply(this, arguments); };
     const sy = SY(), q2 = (v) => Math.round(v * 100) / 100;
     if (sy && sy.extend) sy.extend('s226a', {
-      host: () => { for (const e of G.ents) if (alive(e) && e.state === 'chase') { const o = e.m226, up = o && o.x != null; if ((e.m226m && e.m226m.sung) || up) return up ? [e.m226m && e.m226m.sung ? 1 : 0, q2(o.x), q2(o.y)] : [1]; } return 0; },
-      guest: (v) => { const N = (q) => typeof q === 'number' && Number.isFinite(q); far = Array.isArray(v) && v.every(N) ? { q: v[0] === 1 ? 1 : 0, x: v.length === 3 ? v[1] : null, y: v.length === 3 ? v[2] : null } : { q: 0, x: null, y: null }; },
+      host: () => { for (const e of G.ents) if (alive(e) && e.state === 'chase') { const o = e.m226, m = e.m226m, up = o && o.x != null, L = m ? [m.sung ? 1 : 0, m.v % NAMES.length] : [0, 0]; if (up) return L.concat(q2(o.x), q2(o.y)); if (L[0] || L[1]) return L; } return 0; },
+      guest: (v) => { const N = (q) => typeof q === 'number' && Number.isFinite(q); far = Array.isArray(v) && (v.length === 2 || v.length === 4) && v.every(N) ? { q: v[0] === 1 ? 1 : 0, v: Math.min(NAMES.length - 1, Math.max(0, v[1] | 0)), x: v.length === 4 ? v[2] : null, y: v.length === 4 ? v[3] : null } : { q: 0, v: 0, x: null, y: null }; },
     });
     const _lm = loadMap; loadMap = function () { reset(); return _lm.apply(this, arguments); };
     const _rg = restoreGame; restoreGame = function () { reset(); return _rg.apply(this, arguments); };
   }
   FIGHTS225.add('unended', { step, code, heard, show, LISTS });
   try { wire(); } catch (e) { warnOnce('wiring', e); }
-  return { go, holds, shield, under, show, code, heard, lit, lamps, reset, kindOf, NAMES, B, TX, LISTS, DUR, SUNK, UP, MEET, st, dark: () => gloom };
+  return { go, holds, shield, under, show, code, heard, lit, lamps, reset, kindOf, NAMES, nameNow, B, TX, LISTS, DUR, SUNK, UP, MEET, st, dark: () => gloom };
 })();
 if (typeof window !== 'undefined') window.UNENDED226 = UNENDED226;

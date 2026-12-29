@@ -112,7 +112,8 @@ const WARDEN225 = (() => {
     drive(e, o) {
       if (o.t < o.dur) return; st.drives++;
       const under = () => { if (Math.hypot(cam().x - o.x, cam().y - o.y) > B.spot || away(e) <= B.close || !level(e)) return; if (blow(e, 9, e.def.dmg[0], e.def.dmg[1], { heavy: true, mute: true }) === 'hit') { st.hits++; say(TX.under, 'bad', 2200); } };
-      under(); also(e, under); if (e.stun > 0) return;             // (parried: it is thrown back, and rings nothing)
+      under(); also(e, under); { const q = typeof partyEnt === 'function' && partyEnt(); if (q && Math.hypot(q.x - e.x, q.y - e.y) > B.close) partyStruck(o.x, o.y, B.spot, e.def.dmg[0], e.def.dmg[1]); }   // (Phase 226) and whoever of yours is under it (js/party.js)
+      if (e.stun > 0) return;             // (parried: it is thrown back, and rings nothing)
       act(e, 'ring', { r: 0 }); st.rings++; if (away(e) <= B.far + 1) say(TX.hum, 'warn', 1500);
     },
     ring(e, o) {

@@ -895,7 +895,7 @@ Object.assign(ENEMIES, {
   requiem: { name: 'The Unended Office', sprite: 'requiem', own: 'unended', hp: 170, dmg: [7, 15], speed: 1.25, reach: 1.5, cacophony: true, fearless: true, coda: true, mimic: true, scale: 1.5, xp: 260,
     desc: 'A named horror of the Cacophony that has eaten every funeral office ever sung in the Mausoleum of Chords, and sings them back.' },
   wearer_coda: { name: 'The Wearer', sprite: 'wearer', hp: 140, dmg: [7, 15], speed: 1.5, reach: 1.4, cacophony: true, fearless: true, coda: true, mimic: true, scale: 1.2, xp: 260,
-    desc: 'It wears Tobin Ashgrove. It has followed you a hundred miles through the mist, and it has practised everyone.' },
+    desc: 'It wears Tobin Ashgrove. It has followed you all the way from Oakhaven through the mist, and it has practised everyone.' },
 });
 WEAPONS.tollhammer = { name: 'Sexton\'s Toll-Hammer', img: 'fp_mace', dmg: [7, 15], reach: 1.35, noise: 3.0, speed: 0.6, type: 'bronze', blunt: true, value: 70,
   desc: 'A bell-ringer\'s hammer of bell-bronze, from the Mausoleum\'s tower. It rings the Cacophony, and breaks marble.' };

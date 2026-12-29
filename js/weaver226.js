@@ -39,10 +39,10 @@ const WEAVER226 = (() => {
     again: 0.6, reads: 3.4, first: 1.2, sheds: 11, speaks: 9, stop: 1.35, taut: 4.4,
   };
   const TX = {
-    draws: 'The Weaver draws a thread out of its own chest, hand over hand.',
+    draws: 'The Weaver draws a thread out of its own chest, hand over hand. Back away.',
     tied: 'It has tied a thread to you. While it holds, half of every blow it takes is yours. Back away until it snaps.', tied2: 'It has a thread on you again.',
     half: 'Half of that comes back to you down the thread: {0}.', none: 'It ties the thread, and there is nobody on the end of it.',
-    snap: 'The thread snaps, and it gropes in its shroud for another. Now.', blade: 'Your blade goes through the thread as it would go through a voice. The thread is still there.',
+    snap: 'The thread snaps, and it gropes in its shroud for another. Strike now.', blade: 'Your blade goes through the thread as it would go through a voice. The thread is still there.',
     hands: 'Its bare hands find you.',
   };
   const LISTS = ['draw', 'tie', 'read', 'shake', 'grope'];
