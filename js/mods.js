@@ -673,12 +673,14 @@ const MODS = (() => {
     }
     for (const it of (mod.items || [])) {
       const k = fullId(mod.id, it.id); const o = { name: it.name, sprite: it.sprite, desc: it.desc, modded: true };
+      if (it.burden) o.burden227 = it.burden;
       if (it.kind === 'trinket') { o.valuable = true; o.value = it.value; } else if (it.kind === 'tonic') { o.use = 'heal'; o.n = it.n; } else if (it.kind === 'draught') { o.use = 'voice'; o.n = it.n; } else o.key = true;
       ITEMS[k] = o; reg.items.push(k);
     }
     for (const n of (mod.npcs || [])) {
       const k = fullId(mod.id, n.id);
       NPCS[k] = { name: n.name, sprite: n.sprite, portrait: n.portrait, tier: 'low', modded: true, greet: { polite: n.greet, normal: n.greet, blunt: n.greet }, topics: {}, quest: () => talkRules(mod, n.id) };
+      if (n.own) NPCS[k].own227 = true;   // he answers for himself alone: no shared subjects, no "Where is", no tones (renderDialogue below)
       reg.npcs.push(k);
     }
     registered.set(mod.id, reg);
@@ -731,8 +733,10 @@ const MODS = (() => {
         o = m.deco(e.sprite, e.x, e.y, opts); put(own, 'look', e.look);
         if (!liveHas('spr', e.sprite)) own.none = true;                // kept in its place, unseen, so a save's list still lines up
       }
-      put(own, 'id', e.id); put(own, 'if', e.if); o.m227 = own;
+      for (const k of ['id', 'if', 'round', 'gift', 'voice', 'face', 'pose', 'does', 'carries']) put(own, k, e[k]);
+      o.m227 = own;
     }
+    if (md.danger) m.danger = md.danger;
     show227(m, mod);
   }
   // what stands here now: everything with an `if` is looked at again on entry and after every flag
@@ -984,17 +988,127 @@ const MODS = (() => {
 
   // ---- once a step while the game plays in one of a version 2 pack's own dungeons
   function here227() { const id = typeof G !== 'undefined' && typeof G.mapId === 'string' && G.mapId.indexOf('mod:') === 0 && G.map ? G.map.modded : ''; const mod = id ? findActive(id) : null; return mod && two(mod) ? mod : null; }
-  function tick227(dt) {
+  function tick227(dt, moving, running) {
     const mod = here227(); if (!mod) { if (ACT) { ACT = null; bar227(-1); } return; }
+    const air = AIR(), hp = G.player.hp, struck = hp < lastHp - 0.9; lastHp = hp;
+    if (air) air.tick(dt);
+    rounds(dt);
+    burdens(mod, dt, !!moving, !!running, struck, air);
     if (ACT) tickAct(dt);
     if ((look227 -= dt) <= 0) { look227 = 0.25; if (guest()) show227(G.map, mod); else settled227(mod, null, null); }
     pump();
   }
+  // the other screen: what stands, and what is heard; who walks and what follows is told to it by the host
+  function tickGuest(dt) { const mod = here227(), air = AIR(); if (!mod) return; if (air) air.tick(dt); if ((look227 -= dt) <= 0) { look227 = 0.25; show227(G.map, mod); } }
   function arrive227() {
-    PANELS.length = 0; if (ACT) { ACT = null; bar227(-1); } look227 = 0;
-    const mod = here227(); if (!mod) return;
-    for (const e of G.map.entities) if (e.kind === 'npc' && e.m227 && !liveHas('spr', e.sprite)) e.sprite = 'townsman';
+    PANELS.length = 0; if (ACT) { ACT = null; bar227(-1); } look227 = 0; lifted = 0; hunt = 0; BURDEN.clear(); lastHp = G.player ? G.player.hp : 0;
+    const air = AIR(), mod = here227(); if (!mod) { if (airOn && air) air.leave(); airOn = false; return; }
+    lateWire(); const md = mod.maps.find(m => fullId(mod.id, m.id) === G.mapId);
+    for (const e of G.map.entities.slice()) if (e.kind === 'npc' && e.m227) settle227(e);
     show227(G.map, mod);
+    if (air && md) { airOn = true; air.enter(G.map, { mod: mod.id, air: md.air || null, swell: md.swell || null, voices: (md.voices || []).concat(G.map.entities.filter(e => e.m227 && e.m227.voice).map(e => Object.assign({}, e.m227.voice, { x: e.x, y: e.y, ent: e }))) }); }
+  }
+
+  // ------------------------------------------------------------------ version 2: the air and what you carry in it
+  let airOn = false, lifted = 0, hunt = 0, lastHp = 0;
+  const AIR = () => (typeof AIR227 !== 'undefined' && AIR227 && typeof AIR227.enter === 'function' ? AIR227 : null);
+  const carried = mod => (mod.items || []).filter(i => i.burden && G.has(fullId(mod.id, i.id)));
+  // The air and a thing that hums ADD to your noise. The game's own rule settles the rest of it (updateNarrow), so what we added is taken
+  // out before and put back after; it comes on at the bar's own pace. The hounds' rule is the game's (over 7), asked here for our part.
+  function lift(before, dt, mod) {
+    if (before) { G.noise = Math.max(0, G.noise - lifted); return; }
+    const air = AIR(), own = G.noise; let want = air && airOn ? air.floor() || 0 : 0; for (const i of carried(mod)) want += i.burden.hum || 0;
+    lifted = lifted < want ? Math.min(want, lifted + dt * 3) : Math.max(want, lifted - dt * 3); G.noise = Math.min(10, own + lifted);
+    if (G.map.danger > 0 && G.noise > 7 && own <= 7) { hunt += dt * 0.35 * G.map.danger; if (hunt >= 1) { hunt = 0; spawnHound(); } }
+  }
+  const BURDEN = new Map();   // item id -> { ran, rest, stood }
+  function burdens(mod, dt, moving, running, struck, air) {
+    const hit = air && airOn && air.knocked ? air.knocked() : null, c = Engine.cam;
+    for (const it of carried(mod)) {
+      const b = it.burden, st = BURDEN.get(it.id) || { ran: 0, rest: 0 }; BURDEN.set(it.id, st); st.rest -= dt; st.ran = running && moving ? st.ran + dt : 0;
+      const near = hit && b.knock && Math.hypot(hit.x - c.x, hit.y - c.y) <= b.knock;
+      if ((b.run && st.ran > 0.35) || (b.struck && struck) || (near && moving)) ring(mod, b, st);
+      else if (near && b.still && hit.n !== 2 && st.rest <= 0 && !flagOn(flagKey(mod.id, b.still.flag))) { speak(b.still.says); setFlag(mod, b.still.flag); settled227(mod, null, null); }
+    }
+  }
+  function ring(mod, b, st) {
+    if (st.rest > 0) return; st.rest = 3; const c = Engine.cam;
+    Audio_.sfx.song(1318.5, 0.8); if (b.noise) addNoise(b.noise); if (b.says) speak(b.says);
+    // whoever hears it and has not seen you comes to where it was
+    for (const e of G.ents) if (e.kind === 'enemy' && !e.dead && !e.hidden && !e.passive && (e.state === 'idle' || e.state === 'investigate') && Math.hypot(e.x - c.x, e.y - c.y) < 14) { e.investigation = { x: c.x, y: c.y, left: 9 }; e.state = 'investigate'; }
+    if (b.flag && !flagOn(flagKey(mod.id, b.flag))) { setFlag(mod, b.flag); settled227(mod, null, null); }
+  }
+  // his gift: the thing changes hands once, and the pack's `pickup` rules run as if you had found it. For the foe's own fight to call.
+  const giftKey = (mod, e) => 'mod:' + mod.id + ':g_' + (e.m227.id || e.m227.gift);
+  function gift(e) {
+    const mod = here227(); if (!mod || guest() || !e || !e.m227 || !e.m227.gift || flagOn(giftKey(mod, e))) return false;
+    const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return false;
+    G.flags[giftKey(mod, e)] = true; G.give(id); msg('You take the ' + ITEMS[id].name + '.', 'good', 3500); Audio_.sfx.pickup(); fire('pickup', w => w.modItem === e.m227.gift, null, mod.id, e); return true;
+  }
+  function dropGift(mod, e) {   // killed with it in his hand: it falls where he stood, so the place can always be finished
+    if (!e.m227.gift || flagOn(giftKey(mod, e))) return; const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return;
+    G.flags[giftKey(mod, e)] = true; G.ents.push(hydrate({ kind: 'item', item: id, x: e.x, y: e.y, sprite: ITEMS[id].sprite, scale: 0.35, solid: false }));
+  }
+
+  // ------------------------------------------------------------------ version 2: people who live there, and foes on a round
+  const seat = (name, lean) => (typeof LIVED160 !== 'undefined' && LIVED160.seatedSprite ? LIVED160.seatedSprite(name, lean) : name);
+  function settle227(e) {   // as he is when you come in
+    const o = e.m227, n = NPCS[e.id]; if (!n) return; o.look = liveHas('spr', n.sprite) ? n.sprite : 'townsman';
+    e.sprite = o.pose === 'sit' ? seat(o.look, false) : o.look; if (o.face !== undefined) e.facing = o.face * Math.PI / 180;
+    if (o.carries === 'bread' && !guest() && liveHas('spr', 'p9p_bread') && !G.map.entities.includes(o.loaf)) { o.loaf = { kind: 'deco', sprite: 'p9p_bread', x: e.x, y: e.y, scale: 0.22, yOff: -0.42, solid: false, nopick: true, transient: true, hidden: true }; G.map.entities.push(o.loaf); }
+  }
+  // straight on where the way is clear, round the corner where it is not; false when there
+  function walkTo(e, o, x, y, step) {
+    const d = Math.hypot(x - e.x, y - e.y); if (d < 0.12) { o.way = null; return false; }
+    if (!o.way || o.wayTo !== x + ',' + y) { o.wayTo = x + ',' + y; o.stuck = 0; o.way = path227(e.x, e.y, x, y); }
+    while (o.way.length > 1 && Math.hypot(o.way[0][0] - e.x, o.way[0][1] - e.y) < 0.2) o.way.shift();
+    const [tx, ty] = o.way[0] || [x, y], q = Math.hypot(tx - e.x, ty - e.y) || 1, st = Math.min(step, q), a = Math.atan2(ty - e.y, tx - e.x), x0 = e.x, y0 = e.y;
+    e.facing = a; if (e.kind === 'enemy') e.gaze = a;
+    moveWithSlide(e, Math.cos(a) * st, Math.sin(a) * st, e);
+    if (Math.hypot(e.x - x0, e.y - y0) < st * 0.3) { if (++o.stuck > 90) { o.stuck = 0; o.way = null; } } else o.stuck = 0;
+    return true;
+  }
+  // cell to cell, over the walls and doors of the map and the things that stand on it
+  function path227(ax, ay, bx, by) {
+    const m = G.map, W = m.w, shut = new Uint8Array(W * m.h), at = (x, y) => Math.floor(y) * W + Math.floor(x), s = at(ax, ay), t = at(bx, by);
+    for (let y = 0; y < m.h; y++) for (let x = 0; x < W; x++) if (m.get(x, y)) shut[y * W + x] = 1;
+    for (const e of m.entities) if (e.kind === 'deco' && e.solid && !e.hidden && !e.dead) shut[at(e.x, e.y)] = 1; shut[t] = 0;
+    const from = new Int32Array(W * m.h).fill(-1), q = [s]; from[s] = s;
+    for (let k = 0; k < q.length && from[t] < 0; k++) for (const d of [1, -1, W, -W]) { const n = q[k] + d; if (n >= 0 && n < from.length && from[n] < 0 && !shut[n]) { from[n] = q[k]; q.push(n); } }
+    if (from[t] < 0) return [[bx, by]];
+    const out = [[bx, by]]; for (let c = from[t]; c !== s && t !== s; c = from[c]) out.unshift([c % W + 0.5, Math.floor(c / W) + 0.5]); return out;
+  }
+  function onRound(e, o, dt, speed) {   // true while walking
+    const R = o.round; if (o.leg === undefined) { let best = 1e9; R.forEach((p, i) => { const d = Math.hypot(p[0] - e.x, p[1] - e.y); if (d < best) { best = d; o.leg = i; } }); o.wait = R[o.leg][2]; o.far = R.reduce((b, p, i) => (Math.hypot(p[0] - R[0][0], p[1] - R[0][1]) > Math.hypot(R[b][0] - R[0][0], R[b][1] - R[0][1]) ? i : b), 0); }
+    if (walkTo(e, o, R[o.leg][0], R[o.leg][1], speed * dt)) { o.wait = R[o.leg][2]; return true; }
+    if ((o.wait -= dt) <= 0) { o.leg = (o.leg + 1) % R.length; o.wait = R[o.leg][2]; }
+    return false;
+  }
+  function rounds(dt) {
+    const air = AIR(), clock = air && airOn && air.give ? (air.give() || {}).clock : 0, beat = airOn && G.map.entities.length && (findMd() || {}).beat227;
+    const breath = beat && clock > 1 && clock % 4 < 0.9;   // the hammer falls, and whoever is walking stops for a breath
+    for (const e of G.map.entities) {
+      const o = e.m227; if (!o || e.kind !== 'npc') continue;
+      if (e.hidden) { if (o.loaf) o.loaf.hidden = true; continue; }
+      if (o.pose === 'sit' && o.does && o.does !== 'none') { o.t = (o.t || 0) + dt; const per = o.does === 'rub' ? 0.9 : 3.2, lean = !(typeof GFX !== 'undefined' && GFX.reduceMotion) && !breath && o.t % per > per * (o.does === 'rub' ? 0.5 : 0.8); const s = seat(o.look, lean); if (e.sprite !== s) e.sprite = s; }
+      if (!o.round) continue;
+      const going = breath || onRound(e, o, dt, 0.8); if (!going && o.face !== undefined && o.leg === 0) e.facing = o.face * Math.PI / 180;
+      if (o.loaf) { const with_ = going && o.leg > 0 && o.leg <= o.far; o.loaf.hidden = !with_; o.loaf.x = e.x + Math.cos(e.facing || 0) * 0.2; o.loaf.y = e.y + Math.sin(e.facing || 0) * 0.2; }
+    }
+  }
+  const findMd = () => { const mod = here227(), md = mod && mod.maps.find(m => fullId(mod.id, m.id) === G.mapId); return md ? { beat227: (md.voices || []).some(v => v.kind === 'beat') || md.entities.some(e => e.voice && e.voice.kind === 'beat') } : null; };
+  // an idle foe with a round: his senses are the game's own and come first; only the aimless wandering is taken from him
+  function foeRound(e, dt, base) {
+    const o = e.m227; e.wanderT = 1; base(); if (e.state !== 'idle' || e.dead || e.hidden || e.stun > 0) { o.way = null; o.leg = undefined; return; }
+    e.homeX = e.x; e.homeY = e.y; const air = AIR(); if (air && airOn && air.holds && air.holds(e)) return;
+    onRound(e, o, dt, e.def.speed * 0.33);
+  }
+  // what is made after this file has loaded: a `silence` voice hushes feet, as a Hushwarden's bell does
+  let wiredLate = false;
+  function lateWire() {
+    if (wiredLate) return; wiredLate = true; const hush = (x, y) => { const a = AIR(); return !!(airOn && a && a.hushed && a.hushed(x, y)); };
+    if (typeof QUIET224 !== 'undefined' && QUIET224 && QUIET224.hushed) { const _h = QUIET224.hushed; QUIET224.hushed = function (x, y) { return _h.apply(this, arguments) || hush(x, y); }; }
+    if (typeof Audio_ !== 'undefined' && Audio_.sfx && Audio_.sfx.step) { const _s = Audio_.sfx.step; Audio_.sfx.step = function () { if (hush(Engine.cam.x, Engine.cam.y)) return undefined; return _s.apply(this, arguments); }; }
   }
   const inside = new Set();
   function checkEnter() {
@@ -1031,15 +1145,24 @@ const MODS = (() => {
       const _ct = checkTriggers;
       checkTriggers = function () { const r = _ct.apply(this, arguments); try { checkEnter(); } catch (e) { console.warn('mods: enter check failed', e); } return r; };
     }
+    if (typeof askTopic === 'function') { const _at = askTopic; askTopic = function () { if (DLG.npc && DLG.npc.own227) return undefined; return _at.apply(this, arguments); }; }
     if (typeof useDeco === 'function') { const _use = useDeco; useDeco = function (e) { if (e && e.use === 'mod227') { useThing(e); return undefined; } return _use.apply(this, arguments); }; }
-    if (typeof killEnemy === 'function') { const _kill = killEnemy; killEnemy = function (e) { const r = _kill.apply(this, arguments); try { const mod = e && e.m227 && e.m227.id ? here227() : null; if (mod) { settled227(mod, null, e); pump(); } } catch (err) { console.warn('mods: slain rules failed', err); } return r; }; }
-    if (typeof updateNarrow === 'function') { const _un = updateNarrow; updateNarrow = function (dt) { const r = _un.apply(this, arguments); try { tick227(dt); } catch (e) { console.warn('mods: tick failed', e); } return r; }; }
+    if (typeof killEnemy === 'function') { const _kill = killEnemy; killEnemy = function (e) { const r = _kill.apply(this, arguments); try { const mod = e && e.m227 && !guest() ? here227() : null; if (mod) { dropGift(mod, e); settled227(mod, null, e); pump(); } } catch (err) { console.warn('mods: slain rules failed', err); } return r; }; }
+    if (typeof updateNarrow === 'function') { const _un = updateNarrow; updateNarrow = function (dt, moving, running) {
+        const mod = here227(); if (!mod) return _un.apply(this, arguments);
+        lift(true); const r = _un.apply(this, arguments); lift(false, dt, mod);
+        try { tick227(dt, moving, running); } catch (e) { console.warn('mods: tick failed', e); } return r;
+      };
+    }
+    if (typeof update === 'function') { const _up = update; update = function (dt) { const r = _up.apply(this, arguments); if (guest()) try { tickGuest(dt); } catch (e) { console.warn('mods: guest tick failed', e); } return r; }; }
+    if (typeof enemyUpdate === 'function') { const _eu = enemyUpdate; enemyUpdate = function (e, dt) { if (e.m227 && e.m227.round && e.state === 'idle' && !e.dead && !e.hidden) { foeRound(e, dt, () => _eu.apply(this, arguments)); return undefined; } return _eu.apply(this, arguments); }; }
     if (typeof loadMap === 'function') { const _lm = loadMap; loadMap = function () { const r = _lm.apply(this, arguments); try { arrive227(); } catch (e) { console.warn('mods: arrival failed', e); } return r; }; }
     if (typeof renderDialogue === 'function') {
       const _rd = renderDialogue;
       renderDialogue = function (mode) {
         const again = TALK.again; TALK.again = false;
         const r = _rd.call(this, again && mode === undefined ? 'choice' : mode);
+        if (DLG.npc && DLG.npc.own227) { const d = document.querySelector('#modal-panel .dlg'); if (d) { installStyle(); d.classList.add('own227');  } }
         if (ACT && !ACT.began && G.state === 'dialogue') { const l = DLG.log[DLG.log.length - 1]; closeModal(); G.state = 'play'; if (l && l.who === 'them') speak(l.t); }   // an act begun in talk: the talk makes room for it
         return r;
       };
@@ -1164,6 +1287,9 @@ const MODS = (() => {
 .mods-editor .previews { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5cqw; }
 .mods-editor .previews:empty { display: none; }
 .mods-editor .previews canvas { width: 100%; height: auto; cursor: default; }
+/* a pack's person answers for himself: only his own answers, and Goodbye, whatever other modules hang on the panel */
+.dlg.own227 .btns > *:not(#d-bye):not(#d-answer) { display: none !important; }
+.dlg.own227 .topics > *:not([data-choice]) { display: none !important; }
 #mods-act { position: absolute; left: 50%; top: 60%; transform: translateX(-50%); width: 18cqw; height: 1.1cqh; border: 1px solid var(--gold); background: rgba(0,0,0,.55); pointer-events: none; z-index: 6; }
 #mods-act div { height: 100%; width: 0; background: var(--gold); }
 .mods-note { font-size: 1.7cqw; padding: 1cqh 0; }
@@ -1525,7 +1651,7 @@ const MODS = (() => {
     try { wire(); } catch (e) { console.warn('mods: wiring failed', e); }
   }
   const api = {
-    V1, V2, on: (c, modId) => { const mod = findActive(modId || (typeof G !== 'undefined' && G.map && G.map.modded) || ''); return !!mod && holds(mod, c); }, acting: () => (ACT ? { k: clampN(ACT.t / ACT.f.seconds, 0, 1), at: ACT.at } : null),
+    V1, V2, on: (c, modId) => { const mod = findActive(modId || (typeof G !== 'undefined' && G.map && G.map.modded) || ''); return !!mod && holds(mod, c); }, gift, acting: () => (ACT ? { k: clampN(ACT.t / ACT.f.seconds, 0, 1), at: ACT.at } : null),
     LIM, WALL_TEX, FLOOR_TEX, CEIL_TEX, MUSIC, ENEMY_BASES, PROPS, NPC_SPRITES, PORTRAITS, ITEM_SPRITES, ITEM_KINDS, TRIGGERS, EFFECTS,
     validate, exportText, hashOf, catalogItems,
     install, setEnabled, remove, list: () => (settle(), lib.mods).map(m => ({ id: m.id, on: m.on, name: m.mod.name, version: m.mod.version, maps: m.mod.maps.map(x => x.id) })),
