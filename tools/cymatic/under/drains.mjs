@@ -51,22 +51,22 @@ bbbbbbb############..###################
 #########mmm...###m..m#mm.....m#########
 #######mmm...m####m..m##mmm...mmbbbbbbbb
 mmmmmmmm...mmm####m..m####mm....b......b
-m........mmm######m..m#####mmm.........b
-m......mmm########m..m##########.......b
-m.....mm##########m..m##########b......b
-m.....m###########m..m##########b......b
-m.....m###########m..m##########b......b
-m.....m###########m..m##########b......b
-mmmmmmm###########m..m##########bbbbbbbb
+b........mmm######m..m#####mmm.........b
+b......mmm########m..m##########.......b
+b.....mm##########m..m##########b......b
+b.....m###########m..m##########b......b
+b.....m###########m..m##########b......b
+b.....m###########m..m##########b......b
+bmmmmmm###########m..m##########bbbbbbbb
 ################mmm..mmm################
 ################m......m################
 ################m......m################
 ################m......m################
 ################m......m################
 ################m......m################
-################mmmmmmmm################`,
+################bbbbbbbb################`,
   map: {
-    id: 'drains', name: 'The town drains', floor: 't_cobble', ceil: 't_stone', ambient: 0.13, fog: 10, music: 'dungeon', startDir: 180, open: 'reach',
+    id: 'drains', name: 'The town drains', floor: 't_cobble', ceil: 't_stone', ambient: 0.15, fog: 10, music: 'dungeon', startDir: 180, open: 'reach',
     entities: [
       // ---- the stair foot
       { kind: 'npc', npc: 'dinah', x: 18.4, y: 20.5, face: 0, pose: 'sit' },
@@ -77,14 +77,15 @@ mmmmmmm###########m..m##########bbbbbbbb
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 17.4, y: 1.5 },
       thing('p_barrel', 'butt', 17.5, 4.4, 'A water-butt', undefined, { scale: 0.6, voice: { kind: 'drip', reach: 7, every: 5, level: 0.4 } }),
       // ---- Enoch's corner, and the west room, where she is
-      thing('p9p_kettle', 'kettle', 12.4, 6.5, 'A kettle', 'A kettle, a stool, a candle in a jar. He used to come down and sit with it.', { scale: 0.5, solid: false }),
-      thing('chair', 'stool', 11.5, 6.5, 'A stool', 'A kettle, a stool, a candle in a jar. He used to come down and sit with it.', { scale: 0.8 }),
+      thing('p9p_kettle', 'kettle', 12.2, 6.3, 'A kettle', 'A kettle, a stool, a candle in a jar. He used to come down and sit with it.', { scale: 0.5 }),
       { kind: 'item', item: 'tonic', x: 12.0, y: 7.2 },
       { ...thing('p227_fleece', 'f4', PEG.x, PEG.y, 'A dry fleece', FOURTH, { solid: false }), if: off('d_bell') },
       { ...thing('p227_peg', 'peg', PEG.x, PEG.y, 'A cooper\'s peg', 'Chalk, small: THERE SHE IS.', { solid: false }), if: all(on('d_bell'), off('d_hung')) },
       { ...thing('p227_fleece', 'f4_back', PEG.x, PEG.y, 'A dry fleece', PUTBACK, { solid: false }), if: on('d_hung') },
       thing('p_barrel', 'drip_w', 5.4, 13.4, 'A water-butt', undefined, { scale: 0.6, voice: { kind: 'drip', reach: 8, every: 6, level: 0.45 } }),
+      { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 5.4, y: 9.5 },
       // ---- the south drain and its room
+      { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 17.5, y: 34.6 },
       thing('p227_fleece', 'f1', 21.6, 38.6, 'A wet fleece', 'Fleece, soaked, with stones in it. Chalk on the brick above: NOT THIS ONE, DINAH.', { solid: false }),
       thing('p227_staves', 'staves', 17.5, 37.4, 'Barrel staves', 'Barrel staves, black with wet. The cooper\'s water comes down here, and whatever the cooper drops.'),
       thing('p_barrel', 'drip_s', 22.5, 34.5, 'A water-butt', undefined, { scale: 0.6, voice: { kind: 'drip', reach: 8, every: 4, level: 0.45 } }),
@@ -95,12 +96,13 @@ mmmmmmm###########m..m##########bbbbbbbb
       // ---- the south-west drain and its room
       thing('p227_fleece', 'f3', 1.4, 30.4, 'A wet fleece', 'Fleece and stones. Chalk: YOU NEVER COULD WAIT.', { solid: false }),
       thing('p227_reeds', 'reeds', 4.4, 27.4, 'A bundle of reeds', 'Wind-reeds, a whole bundle, cut before the orchards went. They have turned to sugar-glass. You do not touch them.'),
+      { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 1.4, y: 28.2 },
       // ---- foes
       { kind: 'enemy', type: 'proctor', id: 'proctor', x: 19.5, y: 36.5, round: [[19.5, 24.5], [19.5, 9], [19.5, 24.5], [19.5, 36.5]], voice: { kind: 'knock', every: 8, reach: 14 } },
       ...[[9.5, 9.5], [19.5, 5.6], [6.5, 26.4], [31.5, 25.5], [36, 30.5]].map(([x, y]) => ({ kind: 'enemy', type: 'mites', x, y })),
     ],
   },
-  npcs: [{ id: 'dinah', name: 'Dinah Winslade', sprite: 'p150_farmwife', portrait: 'townswoman', own: true, greet: GREET }],
+  npcs: [{ id: 'dinah', name: 'Dinah Winslade', sprite: 'townswoman', portrait: 'townswoman', own: true, greet: GREET }],
   items: [
     { id: 'bell', name: 'Reed-bell, in wool', desc: 'A wind-bell no bigger than a pear, in more fleece than a ewe carries. You can feel the tongue move.', kind: 'key',
       burden: { run: true, struck: true, knock: 6, noise: 4, says: 'It speaks. One small bright note, out of the wool, all the way down the drain and back.', flag: 'd_rang',

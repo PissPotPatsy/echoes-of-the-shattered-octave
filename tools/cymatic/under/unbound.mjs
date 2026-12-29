@@ -117,11 +117,11 @@ export default {
 #......##########......#################
 ########################################`,
   map: {
-    id: 'unbound', name: 'The shut vault', floor: 't_flag', ceil: 't_stone', ambient: 0.12, fog: 9, music: 'mausoleum', startDir: 180, open: 'reach',
+    id: 'unbound', name: 'The shut vault', floor: 't_flag', ceil: 't_stone', ambient: 0.15, fog: 9, music: 'mausoleum', startDir: 180, open: 'reach',
     wallWords: [{ wall: 't_cobble', text: 'River cobble and old lime. Somebody built this to be let alone.' }],
     entities: [
       // ---- the stair foot, as far as he has ever come
-      { kind: 'npc', npc: 'orrin', x: 18.6, y: 19.6, face: 20 },
+      { kind: 'npc', npc: 'orrin', x: 18.5, y: 20.2, face: 0 },
       { kind: 'prop', sprite: 'p227_basket', id: 'basket', label: 'The sexton\'s basket', look: BASKET, solid: false, x: 18.6, y: 21.6 },
       { kind: 'prop', sprite: 'p227_lintel', id: 'lintel', label: 'The lintel, over the stair', look: 'A flat place has been cut in the stone over the stair, no bigger than a coin. It is empty.', solid: false, x: 22.7, y: 19.4, if: off('u_done') },
       { kind: 'prop', sprite: 'p227_lintel', id: 'lintel_set', label: 'The lintel, over the stair', look: 'Stone on the tongue, stone on the stone. The next one down the stair will know that these are quiet, and will not dig.', solid: false, x: 22.7, y: 19.4, if: on('u_done') },
@@ -132,14 +132,13 @@ export default {
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', solid: false, x: 27.75, y: 22.3 },
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 38.6, y: 26.4 },
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', solid: false, x: 19.25, y: 26.4 },
-      { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 22.6, y: 34.4 },
+      { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 17.5, y: 34.5 },
       { kind: 'prop', sprite: 'lamp', label: 'A lamp', solid: false, x: 14.3, y: 25.3 },
-      { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 6.5, y: 34.5 },
+      { kind: 'prop', sprite: 'lamp', label: 'A lamp', x: 3.6, y: 33.3 },
       ...shelves,
       // ---- what they left behind them
       { kind: 'item', item: 'tonic', x: 19.2, y: 3.5 },
       { kind: 'item', item: 'honey', x: 2.5, y: 35.5 },
-      { kind: 'prop', sprite: 'chair', id: 'kez_stool', label: 'A stool', look: 'There is a stool, a candle-end, the heel of a loaf. Somebody still comes.', scale: 0.8, x: 2.1, y: 34.3 },
       // ---- foes: the grey mites, three of them on Kit Tibbet, and what comes in at the west end
       { kind: 'enemy', type: 'mites', x: 12.5, y: 12.5 }, { kind: 'enemy', type: 'mites', x: 30.5, y: 24.5 },
       { kind: 'enemy', type: 'mites', x: 4.5, y: 35.5 }, { kind: 'enemy', type: 'mites', x: 36.5, y: 28.5 },
