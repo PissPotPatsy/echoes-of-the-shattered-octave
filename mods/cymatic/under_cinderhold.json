@@ -739,6 +739,16 @@
         },
         {
           "kind": "prop",
+          "sprite": "p227_bench",
+          "x": 35.7,
+          "y": 29.7,
+          "label": "The crew's bench",
+          "look": "The crew's bench. Somebody has gone on mending the handles, one after another, and leaning them against the wall.",
+          "solid": false,
+          "scale": 0.9
+        },
+        {
+          "kind": "prop",
           "sprite": "p227_cups",
           "x": 33.32,
           "y": 30,
@@ -793,16 +803,6 @@
           "y": 30.6,
           "solid": false,
           "scale": 0.65
-        },
-        {
-          "kind": "prop",
-          "sprite": "p227_bench",
-          "x": 34.6,
-          "y": 31.4,
-          "label": "The crew's bench",
-          "look": "The crew's bench. Somebody has gone on mending the handles, one after another, and leaning them against the wall.",
-          "solid": false,
-          "scale": 0.8
         },
         {
           "kind": "prop",
