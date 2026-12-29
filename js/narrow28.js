@@ -69,7 +69,7 @@ const NARROW28 = (function () {
     lureEnd: S('The song is gone from the air. The hounds mill about where it was.'),
     rout: S('The leader breaks off with a sound like tearing silk, and the whole pack goes with it.'),
     fear: S('Fear is loud. Your breath comes ragged, and anything listening can hear it.'),
-    quietLamp: S('A Quiet turns toward your lantern. They go to a lit lantern, the way moths would if moths ate sound.'),
+    quietLamp: S('A Quiet turns toward your lantern. They go to a lit lantern, the way moths would if moths ate sound. Set it down and walk away, or put it out.'),
     patchIn: S('Where the hound burst, the ground has gone dead. Your footsteps stop arriving.'),
     patchSong: S('You sing, and the sound stops at your lips. Where the hound burst, nothing carries.'),
     listening: S('The Listening Hour comes down on Oakhaven the way it always does: with lamplight, and the sound of people closing doors softly.'),

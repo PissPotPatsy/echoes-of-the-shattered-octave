@@ -174,7 +174,7 @@ const RIFT100 = (function () {
     stoodDown: S('You say it. The Stray does not move for the length of the line. Then it says the whole of it through, once, all four lines, in a voice that was never a soldier\'s, and steps back from the powder, and grounds its halberd, and stands as a sentry stands when the relief has come.'),
     rings: S('Your blow rings on the bell-plate. It does not stop saying the words.'),
     shot: S('Not in here. A shot in a powder magazine is the last thing anybody does. You lower it.'),
-    strayStood: S('The Stray, stood down. It stands at ease beside the kegs with its halberd grounded. Now and then, very low, it says four lines, and stops.'),
+    strayStood: S('The Stray, stood down. It stands at ease with its halberd grounded. Now and then, very low, it says four lines, and stops.'),
     tape: S('Nine days of brass tape, where the Stray\'s tally has been running out of its breastplate onto the floor'),
     // the battery rail
     railChocked: S('The battery rail: an ammunition trolley on an iron track that runs the foot of the wall. Its wheels are chocked with a wedge of black oak. Knock the chock out'),

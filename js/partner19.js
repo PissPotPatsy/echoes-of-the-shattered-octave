@@ -517,7 +517,7 @@ const PARTNER19 = (function () {
     threat(e, 1, dmg);
     try { Audio_.sfx.hit(e, w); Audio_.sfx.enemy(d, 'hurt'); } catch (x) { /* sound only */ }   // (Phase 207) what was struck, and with what
     if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; e.p19t = 'guest'; e.p19r = B.AGGRO_RETHINK; }
-    if (dmg > 0) feed(fmt(TX.gLand, theName(d.name, false), dmg));
+    if (dmg > 0) feed(fmt(TX.gLand, theName(d.name, false), d.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.told(e, dmg) : dmg));
     if (e.hp <= 0) partnerKill(e);
     return { ok: true, hit: true, dmg, target: e.type };
   }

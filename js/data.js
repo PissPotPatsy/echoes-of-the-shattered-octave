@@ -575,6 +575,7 @@ PICKPOCKET  Oakhaven adults: face them within arm’s reach and press P to inspe
 DISGUISE  Buy Synod Clerk Robes from Jabez and Wear in Inventory · Y / touch Cover / controller Back opens status and wear/remove · distant Proctors/Legionnaires accept robes; close inspection fills suspicion in 3s; move away before exposure · noise 4+ speeds inspection; witnessed hostile acts break cover per area, saved · combat, monsters, bosses, alarms and bounty arrests still apply
 BODIES  Face settled physical remains: G / touch Body / controller left-stick click · Enter/A drags or drops, H/X conceals at a shrouded recess, Escape/B leaves · dragging slows you; visible remains raise one patrol alarm; witnessed dragging adds a watch bounty · remains last for this area visit, not through saves
 DISTRACTIONS  O / touch Throw / controller right-stick click opens throws · 1 or A stone, 2 or X empty bottle, Escape or B cancels · aim first; walls stop throws; active combat and bosses cannot be lured
+LANTERN  U lights it or puts it out · hold U to set it down · E takes it up again · on a phone the Lantern button under +, tapped or held
 SONGS  F1-F5 cast the song in that slot · N to murmur (keeps the Hush off)
 PANELS  I inventory · C character · L logbook · M map · T world map and travel · R rest · K ledger · Esc closes
 GEAR  I inventory: Wear / Off armour · AR blunts blows, but heavy armour is loud · 1–9 ready weapons · bronze rings the Cacophony, bolts bite the Quiet
@@ -1014,7 +1015,7 @@ const CAMP = {
   sable_dw: {
     name: 'Sable, Archivist of the Veil', sprite: 'sable', portrait: 'sable', tier: 'high',
     greet: { polite: 'Entry: the Deep Woods. One wreck, twenty-six souls, a press, and me.', normal: 'Two things left in the inventory, and the third does not feel like a gap. It feels like a shelf.', blunt: 'I am counting. Wait.' },
-    topics: { 'The Office cutter': 'A courier-cutter cannot carry anything heavier than paper and proctors. She was not carrying; she was listening, to four hundred and thirty-two cores murmuring in our hold. If there is anything under her hatch it is evidence: the Office seizes vox-bottles off the Rust Coast boats. If you open that hold, do not unstopper them in the dark. Quiets come through an open bottle like water through a sluice.' },
+    topics: { 'The Office cutter': 'A courier-cutter cannot carry anything heavier than paper and proctors. She was not carrying; she was listening, to four hundred and thirty-two cores murmuring in our hold. If there is anything under her hatch it is evidence: the Office seizes vox-bottles off the Rust Coast boats. If you open that hold, do not unstopper them by a lit lantern. Quiets come through an open bottle like water through a sluice.' },
     quest: (g) => {
       const f = g.flags;
       if (f.bottles_done && !f.sable_bottles) { f.sable_bottles = true; return { text: f.bottles_kept ? 'Twelve seized vox-bottles in the hold of a ship that cannot lift a cat, beside four hundred and thirty-two cores. Tobiah has stopped speaking to you. I have started a list. I will need a larger book.' : 'You unstoppered them. I heard it from here: twelve people saying one sentence each, and then the woods were very quiet, and then something else was. I have written down the ones I heard.' }; }

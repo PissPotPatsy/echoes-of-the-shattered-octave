@@ -829,7 +829,8 @@ function attack(dirLabel) {
   if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(e, w); Audio_.sfx.bell(); } else Audio_.sfx.hit(e, w);   // (Phase 207) what was struck, and with what
   Audio_.sfx.enemy(d, 'hurt');
   if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
-  if (dmg > 0) msg(w.type === 'bolt' ? `Your bolt takes ${theName(d.name, false)} for ${dmg}.` : w.type === 'shot' ? `Your shot breaks on ${theName(d.name, false)} for ${dmg}.` : `Your ${dirLabel || 'blow'} lands on ${theName(d.name, false)} for ${dmg}.`, '', 1800);
+  const told = d.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.told(e, dmg) : dmg;   // (Phase 226) what it takes of the blow, when that is not all of it
+  if (dmg > 0) msg(w.type === 'bolt' ? `Your bolt takes ${theName(d.name, false)} for ${told}.` : w.type === 'shot' ? `Your shot breaks on ${theName(d.name, false)} for ${told}.` : `Your ${dirLabel || 'blow'} lands on ${theName(d.name, false)} for ${told}.`, '', 1800);
   if (behind > 1 && dmg > 0) msg(behind >= 4 ? 'From behind, unseen: four times the blow.' : 'From behind, unseen: three times the blow.', 'good', 2200);
   if (e.hp <= 0) killEnemy(e, w.type === 'glass');
 }
@@ -1677,6 +1678,7 @@ function die(src) {
   if (src === 'heartglass') { t.textContent = 'Heartglass.'; x.textContent = 'The glass reaches your heart. You hear the Chorister clearly now, every note of its lullaby, and you understand that it has been singing to you the whole time. You stand very still. You will stand there a long time, humming, alive and aware.'; }
   else if (src === 'unwrite') { t.textContent = 'Too still.'; x.textContent = 'You lost warmth first, then your name, then your outline. Something leaned in through the thin place and took you the way it takes everything: slowly, consciously, without end.'; }
   else if (src === 'greening') { t.textContent = 'The oaks close over.'; x.textContent = 'You hear the ship lift without you. Three hundred and eighty people stand in the mud and wave it away, and you are one of them, and then you are a tree.'; }
+  else if (src === ENEMIES.quiet.name || (typeof HOWE79 !== 'undefined' && src === HOWE79.TX.keeper)) { t.textContent = 'You have been found.'; x.textContent = 'It took the warm first. You heard nothing at all.'; }   // (Phase 226) a Quiet: js/quiet226.js
   else { t.textContent = 'You have been found.'; x.textContent = `${src} has you. The last thing you hear is your own voice, coming from somewhere else, saying your name.`; }
   if (hardcoreOn()) {
     // Permadeath: the run's only save is destroyed before the screen is drawn, and

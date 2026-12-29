@@ -303,23 +303,32 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
     // ---- smoke. From its own outline inward the painting is: a frayed taupe line, a dark one, another, and then black; and here it
     // is laid on again round whatever shape the body has, wavering, six steps of it that come round. thin at the edge, near solid within
     const SIN = new Float32Array(1024); for (let i = 0; i < 1024; i++) SIN[i] = Math.sin(i / 1024 * 2 * PI); const sn = (a) => SIN[(a * 162.9746617) & 1023], PAD = 14;
+    // what in the curling does not change from one of the six to the next, reckoned once for each place in the picture
+    let CW = 0, CH = 0, CN = null, CG = null, CT = null;
+    function curl(W, H) {
+      if (W <= CW && H <= CH) return; CW = Math.max(CW, W + 24); CH = Math.max(CH, H + 24); CN = new Float64Array(CW * CH); CG = new Float64Array(CW * CH); CT = new Float64Array(CW * CH);
+      for (let y = 0, i = 0; y < CH; y++) for (let x = 0; x < CW; x++, i++) { CN[i] = sn(x * 0.043 + y * 0.029 + 7) + sn(y * 0.05 - x * 0.03 + 15); CG[i] = 0.75 + 0.5 * sn(y * 0.07 + x * 0.045 + 21); CT[i] = 0.5 + 0.5 * sn(x * 0.11 + y * 0.07 + 30); }
+    }
     function smoke(s, ph, o) {
       const w = s.w, h = s.h, W = w + 2 * PAD, H = h + PAD, n = W * H, th = ph / 6 * 2 * PI, sd = new Float32Array(n), out = new Uint32Array(n), thin = o.thin || 0, more = 1 + 1.4 * thin, foot = o.foot, fat = o.fat || 0;
-      const din = new Float32Array(n), dout = new Float32Array(n);
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const X = x - PAD, Y = y - PAD, on = X >= 0 && X < w && Y >= 0 && s.data[Y * w + X] >>> 24; din[y * W + x] = on ? 99 : 0; dout[y * W + x] = on ? 0 : 99; }
-      const sweep = (F, x, y, a, b) => { const i = y * W + x; if (!F[i]) return; let d = F[i], v; const xa = x + a, xb = x - a, ya = y + b; if (xa >= 0 && xa < W && (v = F[y * W + xa] + 1) < d) d = v; if (ya >= 0 && ya < H) { if ((v = F[ya * W + x] + 1) < d) d = v; if (xa >= 0 && xa < W && (v = F[ya * W + xa] + 1.414) < d) d = v; if (xb >= 0 && xb < W && (v = F[ya * W + xb] + 1.414) < d) d = v; } F[i] = d; };
-      for (const F of [din, dout]) { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) sweep(F, x, y, -1, -1); for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) sweep(F, x, y, 1, 1); }
-      for (let i = 0; i < n; i++) sd[i] = din[i] ? din[i] - 0.5 : 0.5 - dout[i];
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-        const i = y * W + x; if (sd[i] < -PAD + 1) continue;
+      // how far each point is from its outline, within and without. (Phase 226, the cost: with a border of nothing all round, and both in one going over, it is the same sum in a third of the time)
+      const V = W + 2, N = V * (H + 2), din = new Float32Array(N).fill(1e9), dout = new Float32Array(N).fill(1e9);
+      for (let y = 0; y < H; y++) for (let x = 0, q = (y + 1) * V + 1; x < W; x++, q++) { const X = x - PAD, Y = y - PAD, on = X >= 0 && X < w && Y >= 0 && s.data[Y * w + X] >>> 24; din[q] = on ? 99 : 0; dout[q] = on ? 0 : 99; }
+      const pass = (F, q, x, r) => { let d = F[q]; if (d === 0) return; let v = F[q + x] + 1; if (v < d) d = v; v = F[q + r] + 1; if (v < d) d = v; v = F[q + r + x] + 1.414; if (v < d) d = v; v = F[q + r - x] + 1.414; if (v < d) d = v; F[q] = d; };
+      for (let y = 0; y < H; y++) for (let x = 0, q = (y + 1) * V + 1; x < W; x++, q++) { pass(din, q, -1, -V); pass(dout, q, -1, -V); }
+      for (let y = H - 1; y >= 0; y--) for (let x = W - 1, q = (y + 1) * V + W; x >= 0; x--, q--) { pass(din, q, 1, V); pass(dout, q, 1, V); }
+      for (let y = 0, i = 0; y < H; y++) for (let x = 0, q = (y + 1) * V + 1; x < W; x++, q++, i++) sd[i] = din[q] ? din[q] - 0.5 : 0.5 - dout[q];
+      curl(W, H); const deep = thin > 0 ? 1e9 : 16;                             // further in than this it is black whatever the smoke does (it wavers two pixels there, and the last line is at sixteen)
+      for (let y = 0; y < H; y++) { const low = foot ? clamp((H - y) / 26, 0.35, 1) : 1, black = (Math.round(low * 255) << 24 | 4 << 16 | 5 << 8 | 6) >>> 0; for (let x = 0; x < W; x++) {
+        const i = y * W + x; if (sd[i] < -PAD + 1) continue; if (sd[i] >= deep) { out[i] = black; continue; }
         // it curls as it goes up: small loops at the edge, long slow ones within
-        const n1 = sn(x * 0.043 + y * 0.029 + 7) + sn(y * 0.05 - x * 0.03 + 15), a = clamp(1.25 - Math.max(0, sd[i]) / 16, 0.15, 1.25) * more, g = 0.75 + 0.5 * sn(y * 0.07 + x * 0.045 + 21), dx = (3.6 * sn(y * 0.27 + n1 * 2.2 + th) + 2.6 * sn(y * 0.12 - x * 0.06 + n1 * 1.3 + th + 2)) * a * g, dy = (3 * sn(x * 0.24 + n1 * 2 - th + 4)) * a * g;
+        const k = y * CW + x, n1 = CN[k], a = clamp(1.25 - Math.max(0, sd[i]) / 16, 0.15, 1.25) * more, g = CG[k], dx = (3.6 * sn(y * 0.27 + n1 * 2.2 + th) + 2.6 * sn(y * 0.12 - x * 0.06 + n1 * 1.3 + th + 2)) * a * g, dy = (3 * sn(x * 0.24 + n1 * 2 - th + 4)) * a * g;
         const X = clamp(x + dx, 0, W - 1.01), Y = clamp(y + dy, 0, H - 1.01), x0 = X | 0, y0 = Y | 0, u = X - x0, v = Y - y0, j = y0 * W + x0, d = ((sd[j] * (1 - u) + sd[j + 1] * u) * (1 - v) + (sd[Math.min(n - 1, j + W)] * (1 - u) + sd[Math.min(n - 1, j + W + 1)] * u) * v) / 2 + 1.7 + fat - (3.4 * thin) * (1 + n1 * 0.5);   // (in the painting's pixels)
         if (d < -1.6) continue;
-        const ring = 0.5 + 0.5 * sn((d + 0.3 * n1) * 2.3 + 0.4), fall = clamp(1 - Math.max(0, d) / 8, 0, 1), l = clamp(0.16 + 0.95 * ring, 0, 1.05) * Math.pow(fall, 0.7), t = 0.5 + 0.5 * sn(x * 0.11 + y * 0.07 + 30);
-        const al = d < 0 ? 0.3 * (1 + d / 1.6) * (0.4 + 0.6 * ring) : clamp(0.4 + 0.2 * ring + 0.6 * step(d, 0.4, 5.5), 0, 1), low = foot ? clamp((H - y) / 26, 0.35, 1) : 1, A = al * low * (1 - 0.55 * thin);
+        const ring = 0.5 + 0.5 * sn((d + 0.3 * n1) * 2.3 + 0.4), fall = clamp(1 - Math.max(0, d) / 8, 0, 1), l = clamp(0.16 + 0.95 * ring, 0, 1.05) * Math.pow(fall, 0.7), t = CT[k];
+        const al = d < 0 ? 0.3 * (1 + d / 1.6) * (0.4 + 0.6 * ring) : clamp(0.4 + 0.2 * ring + 0.6 * step(d, 0.4, 5.5), 0, 1), A = al * low * (1 - 0.55 * thin);
         if (A > 0.02) out[i] = (Math.round(A * 255) << 24 | (4 + (84 + 14 * t) * l) << 16 | (5 + (106 + 6 * t) * l) << 8 | (6 + (128 - 6 * t) * l)) >>> 0;
-      }
+      } }
       return { w: W, h: H, data: out, emit: null, _mask: null, hs: s.hs * H / h, cx: (s.cx * w + PAD) / W, dy: s.dy, paintfolk: true, air: true };
     }
     const F0 = make({ key: 'quiet', sprite: 'quiet', w: W0, h: H0, cx: CX, J, hipZ: 68, grip: [8, 92, 7, 104], sits: true, die: 2.6, faces: true, num: NUM, barrel: {},

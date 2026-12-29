@@ -50,11 +50,11 @@ const QUIET226 = (() => {
   const OLD = { settle: 1.5, again: 0.7, slow: 5, fast: 7, pin: 1.0, nails: 1.2, iron: 4, grow: 5, drink: 5 };
   const TX = {
     air: 'Every sound has gone out of the air, your own boots too. Nothing will warn you here. Look round.',
-    settle: 'It hangs over you, the way smoke hangs.', lean: 'It settles over you like a shawl. You had not known how cold you were.', warm: 'It is very quiet. There is nothing you have to carry any more. It would be no trouble to stay.',
+    settle: 'It hangs over you, the way smoke hangs. Walk on.', lean: 'It settles over you like a shawl. You had not known how cold you were.', warm: 'It is very quiet. There is nothing you have to carry any more. It would be no trouble to stay.',
     low: 'You could sit down. Nobody would mind.', out: 'You step out from under it, and the cold comes in all at once.', pinned: 'The iron goes through its fringe and holds it. It flinches along its whole length, and is off you.', pinnedO: 'The iron goes through its fringe and holds it. It flinches along its whole length.',
-    turns: 'It turns, slowly, toward your lantern.', drunk: 'It has drunk your lantern low. It turns to look for something warmer.', grows: 'It is growing.', mate: 'It has settled over {0}, and {0} is smiling.', mateOff: '{0} shivers, and looks round.',
+    turns: 'It turns, slowly, toward your lantern.', drunk: 'It has drunk your lantern low. It turns to look for something warmer.', grows: 'It is growing.', mate: 'It has settled over {0}, and {0}\'s face has gone soft.', mateOff: '{0} shivers, and looks round.',
     smoke: 'Most of it closes behind the blow, like water. There is more of it to strike when it is down on something.',
-    water: 'The water takes more from it than it can take from the water. It shrinks.', last: 'It gets smaller, and colder, and goes slack. Then every sound in the world comes back at once.',
+    water: 'The water takes more from it than it can take from the water. It shrinks.', slack: 'It gets smaller, and colder, and goes slack.', last: 'It gets smaller, and colder, and goes slack. Then every sound in the world comes back at once.',
   };
   const LISTS = ['settle', 'lean', 'pinned', 'turn', 'swell', 'shrunk'];
   const DUR = { settle: B.settle, lean: 3, pinned: B.pin, turn: B.turn, swell: 1.2, shrunk: 1.2 };
@@ -80,11 +80,12 @@ const QUIET226 = (() => {
   // ---------------------------------------------------------------- what is lit, what is warm
   // the lights it goes to, each with where it is and whose: { x, y, floor: the lantern standing there, who }
   function lights() {
-    const L = [], d = LANTERN226.S.down, ps = PS(), c = HV; if (d && d.map === G.mapId && !d.low) L.push({ x: d.x, y: d.y, floor: d, who: 'host' }); if (!d && UPG.lantern && !(ps && ps.hostDown) && !G.dead) L.push({ x: c.x, y: c.y, who: 'host' });
-    if (ps && G2.st === 2 && !G2.low) L.push({ x: G2.x, y: G2.y, floor: G2, who: 'guest' }); else if (ps && G2.st === 1 && !ps.down) L.push({ x: ps.x, y: ps.y, who: 'guest' }); return L;
+    const L = [], d = LANTERN226.S.down, ps = PS(), c = HV; if (d && d.map === G.mapId && !d.low) L.push({ x: d.x, y: d.y, floor: d, who: 'host' }); if (((UPG.lantern && !d) || HV.pole) && !(ps && ps.hostDown) && !G.dead) L.push({ x: c.x, y: c.y, who: 'host' });
+    if (G2.st === 2 && !G2.low) L.push({ x: G2.x, y: G2.y, floor: G2, who: 'guest' }); else if (ps && G2.st === 1 && !ps.down) L.push({ x: ps.x, y: ps.y, who: 'guest' }); return L;
   }
-  const HV = { x: 0, y: 0 };                                       // the host's own place (inside the partner's turn the camera is the partner's)
-  const here = () => { if (!guestTurn()) { HV.x = cam().x; HV.y = cam().y; } };
+  const HV = { x: 0, y: 0, pole: false };                                     // the host's own place (inside the partner's turn the camera is the partner's)
+  const here = () => { if (!guestTurn()) { HV.x = cam().x; HV.y = cam().y; HV.pole = pole(); } };
+  const pole = () => { try { return !!GEAR114D.poleLit(); } catch (e) { return false; } };   // the Lantern-Pole and the Lamp-Stem: "while you hold it your lantern is lit" (js/gear114d.js, js/gear201.js)
   // the nearest light to (x, y), within R (js/narrow28.js: what wakes one)
   function light(x, y, R) { here(); let b = null, bd = R || B.light; for (const l of lights()) { const d = hyp(l.x - x, l.y - y); if (d < bd) { bd = d; b = l; } } return b; }
   const mateEnt = () => { const P = G.party; if (!P || !P.id || P.map !== G.mapId) return null; const e = partyEnt(); return e && !e.hidden && G.ents.indexOf(e) >= 0 ? e : null; };
@@ -174,8 +175,11 @@ const QUIET226 = (() => {
   // ---------------------------------------------------------------- struck
   const thick = (e) => { const o = e.m226; return e.state === 'passive' || !!o && /^(lean|pinned|shrunk)$/.test(o.k); };
   // a blow has landed on it for n; with iron, while it is down, it is held. (What goes through it is given back once the blow has landed: a blow that would have ended it ends it)
+  const thin = (e) => 1 - num(e, 'smoke'), whole = (n) => Math.max(1, Math.round(n));
+  // what it takes of a blow of n, in whole numbers, and so what is told of it; all of it when that has ended it
+  const told = (e, n) => (e.hp <= 0 || thick(e) || S.near.indexOf(e) < 0 ? n : whole(n * thin(e)));
   function wounded(e, iron, n) {
-    if (!alive(e)) return; e.m226u = 0; const o = e.m226; if (n > 0) { e.hp += n * num(e, 'smoke'); every('smoke', 12, () => say(TX.smoke, 'warn', 3400)); } if (!iron || !o || o.k !== 'lean' || o.t < num(e, 'nails') || e.m226p > 0) return;
+    if (!alive(e)) return; e.m226u = 0; const o = e.m226; if (n > 0) { e.hp += n - whole(n * thin(e)); every('smoke', 12, () => say(TX.smoke, 'warn', 3400)); } if (!iron || !o || o.k !== 'lean' || o.t < num(e, 'nails') || e.m226p > 0) return;
     const a = e.m226a; S.st.pins++; act(e, 'pinned'); e.m226o = B.forget; if (a && a.who === 'mate' && a.k !== 'light') msg(TX.mateOff.replace('{0}', name1()), 'good', 2400); else if (a) both(a.k === 'light' ? 'host' : a.who, a.k === 'light' ? TX.pinnedO : TX.pinned, 'good', 2600);
     const q = place(a); if (q) slide(e, Math.atan2(e.y - q.y, e.x - q.x), B.inch);
   }
@@ -201,9 +205,10 @@ const QUIET226 = (() => {
   function tick(dt) {
     S.clock += dt; here(); const L = []; for (const e of G.ents) if (alive(e)) L.push(e); const died = S.near.some((e) => e.dead); S.near = L; for (const e of L) size(e, dt);
     if (isGuest()) {                                               // tell the host where my lantern is, when that changes and now and then (the game's own update does not run here, so its flame is seen to too)
-      LANTERN226.tick(); const d = LANTERN226.S.down, v = d ? [2, Math.round(d.x * 100) / 100, Math.round(d.y * 100) / 100] : [UPG.lantern ? 1 : 0], k = v.join(); if (k !== sent || ((sentT -= dt) <= 0 && v[0])) { sent = k; sentT = 2; SY().sendAction({ a: 'p.q226', v }); }
+      LANTERN226.tick(); const d = LANTERN226.S.down, v = d ? [2, Math.round(d.x * 100) / 100, Math.round(d.y * 100) / 100] : [UPG.lantern || pole() ? 1 : 0], k = v.join(); if (k !== sent || ((sentT -= dt) <= 0 && v[0])) { sent = k; sentT = 2; SY().sendAction({ a: 'p.q226', v }); }
       const h = far && far.l; if (seen && (!h || hyp(seen.x - h[0], seen.y - h[1]) > 0.01 || G.ents.indexOf(seen) < 0)) { LANTERN226.gone(seen); seen = null; } if (h && !seen) seen = LANTERN226.thing(h[0], h[1], false); if (seen) LANTERN226.shine(seen, h[2]);
-    } else { sent = ''; if (seen) { LANTERN226.gone(seen); seen = null; } far = null; if (!PS()) { if (G2.st) guests(0); } else if (G2.e && G.ents.indexOf(G2.e) < 0) { G2.e = null; G2.st = 0; } G2.hostW = G.player.weapons[G.player.weapon]; flames(dt); }
+    } else { sent = ''; if (seen) { LANTERN226.gone(seen); seen = null; } far = null; const p = K.PS(); if (!p || p.map !== G.mapId) { if (G2.st) guests(0); G2.no = false; }   // (not while their link has only dropped: it stands there burning)
+       else if (G2.e && G.ents.indexOf(G2.e) < 0) { G2.e = null; G2.st = 0; } G2.hostW = G.player.weapons[G.player.weapon]; flames(dt); }
     const h = silent(cam().x, cam().y); if (h) every('air' + G.mapId, 90, () => msg(TX.air, 'warn', 5200)); hush(h, died);
     if (under() && !G.dead) { try { if (/^(p226-warm)?$/.test(document.getElementById('fx').className)) fx('p226-warm', 260); } catch (e) { /* no overlay */ } }
   }
@@ -224,15 +229,16 @@ const QUIET226 = (() => {
     const sy = SY(), q2 = (v) => Math.round(v * 100) / 100;
     if (sy && sy.onGuestAction) sy.onGuestAction((a) => {
       if (!a || a.a !== 'p.q226' || !PS()) return; const v = a.v, ps = PS(); if (!Array.isArray(v) || !v.every((q) => typeof q === 'number' && Number.isFinite(q))) return;
-      if (v[0] === 2 && v.length === 3) { if (G2.st === 2 && hyp(G2.x - v[1], G2.y - v[2]) < 0.05) return; if (hyp(v[1] - ps.x, v[2] - ps.y) <= 2.5 && !G.map.isBlocked(v[1] | 0, v[2] | 0)) guests(2, v[1], v[2]); } else if (v[0] === 1 || v[0] === 0) guests(v[0]);
+      if (v[0] === 2 && v.length === 3) { if (G2.st === 2 && hyp(G2.x - v[1], G2.y - v[2]) < 0.05) return; if (hyp(v[1] - ps.x, v[2] - ps.y) <= 2.5 && !G.map.isBlocked(v[1] | 0, v[2] | 0)) { guests(2, v[1], v[2]); G2.no = false; } else { guests(0); G2.no = true; } } else if (v[0] === 1 || v[0] === 0) { guests(v[0]); G2.no = false; }
     });
     if (sy && sy.extend) sy.extend('s226e', {
-      host: () => { const d = LANTERN226.S.down, w = G2.st === 2 ? q2(G2.warm) : 1, c = S.near.some((e) => over(e, 'guest')); return d || c || w < 1 ? { l: d ? [q2(d.x), q2(d.y), q2(d.warm)] : 0, w, c: c ? 1 : 0 } : 0; },
-      guest: (v) => { const ok = v && typeof v === 'object', l = ok && Array.isArray(v.l) && v.l.length === 3 && v.l.every((q) => typeof q === 'number' && Number.isFinite(q)) ? [v.l[0], v.l[1], clamp(v.l[2], 0, 1)] : null; far = ok ? { l, c: v.c === 1 } : null; const d = LANTERN226.S.down; if (d) d.warm = ok && typeof v.w === 'number' && Number.isFinite(v.w) ? clamp(v.w, 0, 1) : 1; },
+      host: () => { const d = LANTERN226.S.down, w = G2.st === 2 ? q2(G2.warm) : 1, c = S.near.some((e) => over(e, 'guest')); return d || c || w < 1 || G2.no ? { n: G2.no ? 1 : 0, l: d ? [q2(d.x), q2(d.y), q2(d.warm)] : 0, w, c: c ? 1 : 0 } : 0; },
+      guest: (v) => { const ok = v && typeof v === 'object', l = ok && Array.isArray(v.l) && v.l.length === 3 && v.l.every((q) => typeof q === 'number' && Number.isFinite(q)) ? [v.l[0], v.l[1], clamp(v.l[2], 0, 1)] : null; far = ok ? { l, c: v.c === 1 } : null; if (ok && v.n === 1 && LANTERN226.S.down) LANTERN226.back(true);   // (the host has no room for it there: it is in the hand again, and not lost)
+        const d = LANTERN226.S.down; if (d) d.warm = ok && typeof v.w === 'number' && Number.isFinite(v.w) ? clamp(v.w, 0, 1) : 1; },
     });
     if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const inp = PARTNER19.input; PARTNER19.input = function (cmd) { const ps = cmd && cmd.t === 'attack' ? K.PS() : null, w = ps && ps.pp ? WEAPONS[ps.pp.weapons[ps.pp.weapon]] : null; return w ? dealt(w, () => inp.apply(this, arguments)) : inp.apply(this, arguments); }; }
     if (typeof document !== 'undefined' && document.head) { const st = document.createElement('style'); st.id = 'p226-style'; st.textContent = '#fx.p226-warm{background:radial-gradient(ellipse at 50% 45%,rgba(190,205,220,0) 38%,rgba(176,194,214,.30) 100%)}'; document.head.appendChild(st); }
-    FIGHTS225.add('quiet', { step, code, heard, show, last: () => TX.last, LISTS });
+    FIGHTS225.add('quiet', { step, code, heard, show, told, last: (e) => (G.ents.some((q) => q !== e && alive(q)) ? TX.slack : TX.last), LISTS });
   }
   const api = { step, show, code, heard, silent, light, lights, choose, wounded, cold, under, reset, kindOf, S, G2, B, OLD, TX, LISTS, DUR };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
