@@ -58,6 +58,7 @@ const MODS = (() => {
   const ITEM_SPRITES2 = ITEM_SPRITES.concat(TOOLS227, ['p227_gloves', 'p227_silica', 'p227_waybill', 'p227_fleece']);
   const TRIGGERS2 = TRIGGERS.concat(['use', 'slain', 'state']);
   const EFFECTS2 = EFFECTS.concat(['act', 'ask', 'take', 'card']);
+  const KEPT = [208.5, 417, 834];   // the Dial's own note, 417, and its octaves: nobody hears it down here
   const VOICES = ['hum', 'drip', 'steps', 'knock', 'beat', 'hiss', 'silence'];
   const POSES = ['stand', 'sit'], DOES = ['none', 'rub', 'tear'], CARRIES = ['none', 'bread'], CHORDS = ['fifth', 'fourth', 'tritone'];
   const ROOM_KINDS = ['work', 'home', 'hall', 'inn', 'shop', 'library', 'chapel', 'barn'], SEATS = ['none', 'bench', 'chair', 'stool'], OPENS = ['always', 'reach'];
@@ -132,6 +133,7 @@ const MODS = (() => {
     if (!s && !o.empty) { rp.err(path, 'must not be empty'); return undefined; }
     if (s.length > max) { rp.err(path, 'too long (max ' + max + ' characters)'); return undefined; }
     if (BAD_TEXT.test(s)) { rp.err(path, 'markup, backslashes and control characters are not allowed in text'); return undefined; }
+    if (rp.F === V2 && /[\u00ad\u061c\u180e\u200b-\u200d\u2060-\u2065\u206a-\u206f\ufff9-\ufffb]/.test(s)) { rp.err(path, 'invisible characters are not allowed in text'); return undefined; }
     if (BAD_URL.test(s)) { rp.err(path, 'script addresses are not allowed'); return undefined; }
     return s;
   }
@@ -200,7 +202,7 @@ const MODS = (() => {
   function vVoice(rp, v, path, more) {
     if (!OBJ(rp, v, path, ['kind', 'hz', 'level', 'reach', 'every', 'if'].concat(more || []))) return undefined;
     const o = { kind: E(rp, v.kind, path + '.kind', VOICES) };
-    if (v.hz !== undefined) { const l = Array.isArray(v.hz) ? v.hz : [v.hz]; if (l.length < 1 || l.length > 2) rp.err(path + '.hz', 'one or two notes'); o.hz = l.slice(0, 2).map((n, i) => N(rp, n, path + '.hz[' + i + ']', 40, 900)); } else if (o.kind === 'hum') rp.err(path + '.hz', 'a hum needs its note');
+    if (v.hz !== undefined) { const l = Array.isArray(v.hz) ? v.hz : [v.hz]; if (l.length < 1 || l.length > 2) rp.err(path + '.hz', 'one or two notes'); o.hz = l.slice(0, 2).map((n, i) => N(rp, n, path + '.hz[' + i + ']', 40, 900)); if (o.hz.some(h => KEPT.some(n => Math.abs(h - n) <= 1))) rp.err(path + '.hz', 'the books keep that note'); } else if (o.kind === 'hum') rp.err(path + '.hz', 'a hum needs its note');
     o.level = N(rp, v.level, path + '.level', 0.1, 1, { clamp: true, def: 0.5 });
     if (v.reach === 'map') { if (o.kind !== 'beat') rp.err(path + '.reach', 'only a beat is heard over the whole map'); o.reach = 'map'; } else o.reach = N(rp, v.reach, path + '.reach', 2, 16, { clamp: true, def: 8 });
     put(o, 'every', N(rp, v.every, path + '.every', 2, 30, { clamp: true, opt: true }));
@@ -519,6 +521,7 @@ const MODS = (() => {
         else if (d === 'card') { x.title = T(rp, f.title, ep + '.title', LIM2.label); x.lines = ARR(rp, f.lines, ep + '.lines', LIM2.cardLines).map((t, k) => T(rp, t, ep + '.lines[' + k + ']', LIM2.text)); if (!x.lines.length) rp.err(ep + '.lines', 'needs at least one'); }
         out.then.push(x);
       });
+      if (out.once !== false && out.then.some(x => x.do === 'act')) rp.err(p + '.once', 'a rule with an act must say once: false, so that a broken act can be tried again (let its `if` ask that the flag is not yet set)');
       for (const k of ['act', 'ask']) if (out.then.filter(x => x.do === k).length > 1) rp.err(p + '.then', 'only one ' + k + ' to a rule');
       if (out.once === false && out.when && (out.when.type === 'state' || out.when.type === 'slain')) rp.err(p + '.once', 'a ' + out.when.type + ' rule fires once');
       if (out.once === false && risky) rp.err(p + '.once', 'rules that give items, give gold or spawn enemies must be once:true');
@@ -534,8 +537,8 @@ const MODS = (() => {
     for (const [f, p] of rp.asks) if (!rp.sets.has(f)) rp.err(p, 'nothing in this mod ever sets the flag "' + f + '"');
     const long = (k, p) => { if (k.length > LIM2.flagName) rp.err(p, 'its full name, ' + k + ', is too long (max ' + LIM2.flagName + '): shorten the ids'); };
     for (const f of rp.sets) long('mod:' + mod.id + ':f_' + f, '$.quests');
-    const st = [];
-    (mod.quests || []).forEach((q, i) => q.rules.forEach((r, j) => { long('mod:' + mod.id + ':r_' + q.id + '_' + r.id, '$.quests[' + i + '].rules[' + j + '].id'); if (r.when && r.when.type === 'state') st.push({ p: '$.quests[' + i + '].rules[' + j + ']', on: waitsFor(r.if), sets: r.then.filter(f => f.do === 'setFlag').map(f => f.flag), at: 0 }); }));
+    const st = [], keys = new Set();
+    (mod.quests || []).forEach((q, i) => q.rules.forEach((r, j) => { const k = q.id + '_' + r.id; if (keys.has(k)) rp.err('$.quests[' + i + '].rules[' + j + '].id', 'reads the same as another rule, quest and rule together (' + k + ')'); keys.add(k); long('mod:' + mod.id + ':r_' + q.id + '_' + r.id, '$.quests[' + i + '].rules[' + j + '].id'); if (r.when && r.when.type === 'state') st.push({ p: '$.quests[' + i + '].rules[' + j + ']', on: waitsFor(r.if), sets: r.then.filter(f => f.do === 'setFlag').map(f => f.flag), at: 0 }); }));
     const go = a => { a.at = 1; for (const b of st) if (a.sets.some(f => b.on.includes(f))) { if (b.at === 1) { rp.err(b.p, 'state rules that set each other going, round and round'); a.at = 2; return; } if (!b.at) go(b); } a.at = 2; };
     for (const a of st) if (!a.at) go(a);
   }
@@ -594,7 +597,7 @@ const MODS = (() => {
     if (input === null || typeof input !== 'object') return { ok: false, errors: ['$: a mod must be a JSON object'], warnings: [], mod: null };
     return validateObject(input);
   }
-  function exportText(mod) { return JSON.stringify(mod, null, 2); }
+  function exportText(mod) { const t = JSON.stringify(mod, null, 2); return t.length > LIM.fileChars ? JSON.stringify(mod) : t; }   // (spread out for reading, unless that would be too large to bring back)
   // 32-bit FNV-1a of the canonical text: a save remembers which build of a mod's maps it was made on
   function hashOf(mod) { const s = JSON.stringify(mod); let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
 
@@ -632,7 +635,9 @@ const MODS = (() => {
   }
   function install(input, opts) {
     opts = opts || {}; settle();
-    const r = validate(input); if (!r.ok) return r;
+    const r = validate(input); if (!r.ok) return r; const no = t => ({ ok: false, errors: [t], warnings: [], mod: null });
+    if (insideMod(r.mod.id)) return no('You are standing in one of its dungeons. Leave it first, then bring in the new copy.');
+    if (JSON.stringify(r.mod).length > LIM.fileChars) return no('$: too large once it is read (max ' + LIM.fileChars + ' characters)');   // as it will be stored, and read back at the next load
     const existing = lib.mods.findIndex(m => m.id === r.mod.id);
     if (existing < 0 && lib.mods.length >= LIM.mods) return { ok: false, errors: ['library full (max ' + LIM.mods + ' mods); remove one first'], warnings: [], mod: null };
     const others = lib.mods.filter(m => m.id !== r.mod.id).reduce((n, m) => n + JSON.stringify(m.mod).length, 0);
@@ -652,7 +657,7 @@ const MODS = (() => {
   function remove(id) {
     settle(); const i = lib.mods.findIndex(m => m.id === id); if (i < 0) return false;
     if (insideMod(id)) return false;
-    deactivate(lib.mods[i].mod); lib.mods.splice(i, 1); syncMaps(); persist(); return true;
+    deactivate(lib.mods[i].mod); lib.mods.splice(i, 1); syncMaps(); persist(); tellHost(); return true;
   }
   const activeMods = () => (settle(), lib.mods).filter(m => m.on).map(m => m.mod).concat(lib.temp ? [lib.temp] : []);
   const findActive = id => activeMods().find(m => m.id === id) || null;
@@ -770,7 +775,14 @@ const MODS = (() => {
     return maps;
   }
   // keep the live world in step when a mod is toggled, imported or removed
+  // a pack's thing in a pocket, the strongbox or the watch's evidence chest goes when the pack does: the game's own panels ask ITEMS for every slot
+  function emptyPockets() {
+    const p = typeof G !== 'undefined' && G.player; if (!p || typeof ITEMS === 'undefined') return;
+    const known = s => !s || typeof s.id !== 'string' || s.id.indexOf('mod:') !== 0 || has(ITEMS, s.id), ev = p.crime && p.crime.evidence;
+    for (const o of [p, ev]) if (o) { for (const k of ['inv', 'houseStorage']) if (Array.isArray(o[k])) o[k] = o[k].filter(known); for (const k in o.armor || {}) if (!known({ id: o.armor[k] })) delete o.armor[k]; }
+  }
   function syncMaps() {
+    emptyPockets();
     if (typeof G === 'undefined' || !G.maps) return;
     const want = new Set();
     for (const mod of activeMods()) for (const md of mod.maps) want.add(fullId(mod.id, md.id));
@@ -794,7 +806,7 @@ const MODS = (() => {
       const p = f.split('|');
       if (p.length === 4 && /^[a-z0-9_]{1,30}$/.test(p[0]) && p.slice(1).every(v => isFinite(+v))) { map = p[0]; x = +p[1]; y = +p[2]; dir = +p[3]; }
     }
-    const m = G.maps && G.maps[map];
+    const m = G.maps && has(G.maps, map) ? G.maps[map] : null;
     if (!m || map.indexOf('mod:') === 0 || map === 'watchhouse') { map = 'oakhaven'; x = null; }
     const mm = G.maps[map];
     if (x === null || x < 0.5 || y < 0.5 || x > mm.w - 0.5 || y > mm.h - 0.5 || mm.isBlocked(Math.floor(x), Math.floor(y))) return { map, x: mm.spawn.x, y: mm.spawn.y, dir: mm.spawn.dir || 0 };
@@ -840,7 +852,7 @@ const MODS = (() => {
     else msg('You climb back out into the light.', 'warn', 4000);
     // a playtest map is throwaway; reopen the editor on the draft
     if (from.indexOf('mod:_draft:') === 0) {
-      delete G.maps[from]; delete G.flags['mod:_draft:h']; if (lib.temp) { deactivate(lib.temp); lib.temp = null; }
+      delete G.maps[from]; delete G.flags['mod:_draft:h']; if (lib.temp) { deactivate(lib.temp); lib.temp = null; emptyPockets(); }
       setTimeout(() => { try { openEditor({ keep: true }); } catch (e) { console.warn('mods: editor reopen failed', e); } }, 60);
     }
     return r;
@@ -865,10 +877,10 @@ const MODS = (() => {
       try {
         if (f.do === 'act') startAct(mod, f, at);
         else if (f.do === 'ask') askNow(mod, f, said, at);
-        else if (f.do === 'card') { PANELS.push({ title: f.title, text: f.lines.join('<br><br>'), choices: () => [{ t: 'Go on.' }] }); tellGuest(f.title + '.'); f.lines.forEach(tellGuest); }
+        else if (f.do === 'card') { if (queue({ title: f.title, text: f.lines.join('<br><br>'), choices: () => [{ t: 'Go on.' }] })) { tellGuest(f.title + '.'); f.lines.forEach(tellGuest); } }
         else if (f.do === 'take') G.take(fullId(mod.id, f.modItem));
         else if (f.do === 'say' && !said && two(mod)) speak(f.text);
-        else if (f.do === 'journal') journal('side', f.text);
+        else if (f.do === 'journal') { if (!G.journal.some(j => j.text === f.text)) journal('side', f.text); }   // written once: a rule that runs again does not write it again
         else if (f.do === 'say') { if (said) said.push(f.text); else msg(f.text, 'voice', 7000); }
         else if (f.do === 'give') { const id = f.item || fullId(mod.id, f.modItem); if (!ITEMS[id]) continue; let got = ''; for (let i = 0; i < f.n; i++) got = f.modItem ? (G.give(id), theName(ITEMS[id].name)) : gainItem(id); msg('You take ' + got + '.', 'good', 3500); Audio_.sfx.pickup(); }
         else if (f.do === 'gold') { G.gold(f.amount); msg('You are given ' + f.amount + ' sovereigns.', 'good', 3500); }
@@ -938,7 +950,7 @@ const MODS = (() => {
   }
 
   // ---- a card or a question waits until nothing else is open. title and text have been through T(): the one tag in them is ours.
-  const PANELS = [];
+  const PANELS = [], queue = p => PANELS.length < 8 && !!PANELS.push(p);   // no pack can stand eight deep in your way
   function pump() {
     if (!PANELS.length || G.state !== 'play' || G.dead) return;
     const p = PANELS.shift(), list = p.choices(); if (list.length) showEvent(p.title, p.text, list);
@@ -951,7 +963,7 @@ const MODS = (() => {
   function askNow(mod, f, said, at) {
     const q = { mod, f, at, used: new Set() };
     if (said) { said.push(f.text); TALK.ask = q; return; }
-    PANELS.push(askPanel(q, f.text));
+    queue(askPanel(q, f.text));
   }
   function answer(q, o) {
     q.used.add(o); const said = o.say ? [o.say] : []; TALK.ask = null;
@@ -1173,6 +1185,7 @@ const MODS = (() => {
   function lateWire() {
     if (wiredLate) return; wiredLate = true; const hush = (x, y) => { const a = AIR(); return !!(airOn && a && a.hushed && a.hushed(x, y)); };
     if (typeof QUIET224 !== 'undefined' && QUIET224 && QUIET224.hushed) { const _h = QUIET224.hushed; QUIET224.hushed = function (x, y) { return _h.apply(this, arguments) || hush(x, y); }; }
+    if (typeof Audio_ !== 'undefined' && Audio_.setScene) { const _sc = Audio_.setScene; Audio_.setScene = function (k) { if (k === 'title' && airOn) { airOn = false; const a = AIR(); if (a) a.leave(); } return _sc.apply(this, arguments); }; }   // the title is no dungeon
     if (typeof Audio_ !== 'undefined' && Audio_.sfx && Audio_.sfx.step) { const _s = Audio_.sfx.step; Audio_.sfx.step = function () { if (hush(Engine.cam.x, Engine.cam.y)) return undefined; return _s.apply(this, arguments); }; }
   }
   const inside = new Set();
@@ -1304,7 +1317,7 @@ const MODS = (() => {
       const f = flags && flags['mod:ret'];
       if (typeof f === 'string') { const p = f.split('|'); if (p.length === 4 && /^[a-z0-9_]{1,30}$/.test(p[0]) && p.slice(1).every(v => isFinite(+v))) { map = p[0]; x = +p[1]; y = +p[2]; dir = +p[3]; } }
       const probe = (_baseBuild || buildAllMaps)();
-      if (map.indexOf('mod:') === 0 || !probe[map] || map === 'watchhouse') { map = 'oakhaven'; x = null; }
+      if (map.indexOf('mod:') === 0 || !has(probe, map) || map === 'watchhouse') { map = 'oakhaven'; x = null; }
       const mm = probe[map];
       if (x === null || x < 0.5 || y < 0.5 || x > mm.w - 0.5 || y > mm.h - 0.5 || mm.isBlocked(Math.floor(x), Math.floor(y))) { x = mm.spawn.x; y = mm.spawn.y; dir = mm.spawn.dir || 0; }
       d.mapId = map; d.cam = { x, y, dir };

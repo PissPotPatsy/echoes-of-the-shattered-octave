@@ -27,7 +27,7 @@ const NINE = [
   { x: 38.72, y: 29.6, hz: [147, 151], label: 'A shelf, and a clean collar',
     see: 'A small old man, humming with his eyebrows up, as if he had been asked something. At his feet a box of letters tied with string, and on the lid: HE WAS NEVER ANY TROUBLE.',
     done: 'Isaac Fairlamb. His eyebrows are still up. It was only his face.' },
-  { x: 28.8, y: 25.72, hz: 208, label: 'A shelf, and a drover\'s coat',
+  { x: 28.8, y: 25.72, hz: 211, label: 'A shelf, and a drover\'s coat',
     see: 'The coat has been buttoned wrong, by somebody in the dark. There is a tin cup upside down over his mouth. It has not helped. It rings.',
     done: 'Ned Garth. You take the cup away. It goes on ringing in your hand a moment after he has stopped.' },
   { x: 18.6, y: 36.7, hz: 117, label: 'A barrow',
