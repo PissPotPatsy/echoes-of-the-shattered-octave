@@ -1562,7 +1562,7 @@ She looked at the score in her hand. At the shape-notes, in the High Patriarch's
 
 Small, square, careful letters. An engineer's hand, or a mathematician's.
 
-She had seen that hand before. At the Mausoleum of Chords, by lamplight, in a grey folder Kaelen had taken out of his shirt and laid in her lap and made himself read aloud to her, every word. A cover-sheet. Fourteen months before the Dawning Spire fell. *The object of Stage Nine is not extraction.* And at the bottom, in exactly that small square careful hand: *Engineer V. is not to be informed.*
+She had seen that hand before. At the Mausoleum of Chords, by lamplight, in a grey folder Kaelen had taken out of his shirt and laid in her lap, and had sat there while she read it, every word. A cover-sheet. Fourteen months before the Dawning Spire fell. *The object of Stage Nine is not extraction.* And at the bottom, in exactly that small square careful hand: *Engineer V. is not to be informed.*
 
 Severin Ashe followed her eyes to the margin.
 
