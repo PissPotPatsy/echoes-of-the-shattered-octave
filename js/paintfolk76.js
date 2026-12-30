@@ -376,7 +376,8 @@ const PAINTFOLK = (() => {
           if (fray && grain(ix, iy) < fray) continue;
           const y = oy + tt * Dy - (bend ? bend[iy] : 0), th = thick[i]; if (y > th || y < -th) continue;
           let col;
-          if (side && P.rowL[iy] >= 0) {                        // seen edge-on: the painting's own cloth carried round the flank
+          if (side && P.o.flank != null) { const q = data[iy * W + P.o.mid + Math.round(y) + P.o.flank]; col = q >>> 24 ? q : data[i]; }   // (Phase 229) a side painted for itself, on a page of its own: across it, from the back of him (left) to the front
+          else if (side && P.rowL[iy] >= 0) {                        // seen edge-on: the painting's own cloth carried round the flank
             const L = P.rowL[iy], Rr = P.rowR[iy], half = (Rr - L) / 2, yn = min(1, abs(y) / cap), xt = min(Rr, max(L, Math.round(nearR ? Rr - 1 - yn * half * 0.8 : L + 1 + yn * half * 0.8)));
             col = own[iy * W + xt] === pid ? (y < 0 ? (back === 'hair' || P.o.rear != null ? backColour(M, P, xt, iy) : shade(data[iy * W + xt], 0.82)) : shade(data[iy * W + xt], 0.94)) : data[i];
           } else col = y < -0.25 * th && th > 1.2 ? backColour(M, P, ix, iy) : data[i];
