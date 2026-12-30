@@ -191,10 +191,10 @@ const UNENDED226 = (() => {
     const R = HOLD[k]; R.t = 0; R.g = B.grace; if (!R.froze) return; R.froze = false;
     try { if (!(SEIZE205.G2.by || PRESS219.G2.by)) SY().setGuestFrozen(false); } catch (err) { /* none */ }   // (someone else may have hold of the partner still)
   }
-  // the first of the part opens where he can see it, a few steps before him and to the left, while he is told of it: he has it once before his eyes
+  // the first of the part opens where he can see it, a few steps before him and to the left, while he is told of it: so far off that at a walk he has not passed it when it opens
   function first(e, o) {
     const c = cam(), k = guestTurn() ? 'guest' : 'host'; if (o.F[k]) return; o.F[k] = 1;
-    for (const r of [2.3, 1.9, 2.7]) for (const a of [-0.3, -0.15, 0.2, -0.45, 0]) { const x = c.x + Math.cos(c.dir + a) * r, y = c.y + Math.sin(c.dir + a) * r; if (clear(x, y) && floorGoes(x, y) && los(c.x, c.y, x, y) && Math.hypot(x - e.x, y - e.y) > 0.9) { o.H.push({ x, y, t: 0 }); return; } }
+    for (const r of [4.4, 3.8, 5, 3.2, 2.5, 1.9]) for (const a of [-0.2, -0.3, 0.12, -0.42]) { const x = c.x + Math.cos(c.dir + a) * r, y = c.y + Math.sin(c.dir + a) * r; if (clear(x, y) && floorGoes(x, y) && los(c.x, c.y, x, y) && Math.hypot(x - e.x, y - e.y) > 0.9) { o.H.push({ x, y, t: 0 }); return; } }
   }
   function fallsIn(o) {
     const k = guestTurn() ? 'guest' : 'host', R = HOLD[k], c = cam(); if (R.t > 0 || R.g > 0 || G.dead || !o.H.some((h) => h.t >= B.ring && Math.hypot(h.x - c.x, h.y - c.y) <= B.hole)) return;

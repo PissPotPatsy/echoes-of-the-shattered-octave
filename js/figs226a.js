@@ -96,7 +96,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
       // a little light of its own, in two strengths: along the lip of the bell and down the edges of the crack, and in the bones of its hands
       // (at rest only a thread of it: the last line of the lip, and a little of the bone)
       // (and a third, of the hands alone, for the moment they close)
-      for (const s of ['R', 'L']) { cut('hl2' + s, 22, 58, s === 'R' ? [15, 1] : [7, 1], (x, y) => { x += s === 'R' ? 0 : 74; y += 97; const c = at(x, y); return c && y > 103 && bone(x, y) && Math.max(c & 255, c >>> 8 & 255) > 40 ? [rgb((c & 255) * 1.35 + 18, (c >>> 8 & 255) * 1.3 + 14, (c >>> 16 & 255) * 1.15 + 6), 2.9] : null; }); lit('hl2' + s); }
+      for (const s of ['R', 'L']) { cut('hl2' + s, 22, 58, s === 'R' ? [15, 1] : [7, 1], (x, y) => { x += s === 'R' ? 0 : 74; y += 97; const c = at(x, y); return c && y > 103 && bone(x, y) && Math.max(c & 255, c >>> 8 & 255) > 40 ? [rgb((c & 255) * 1.12 + 10, (c >>> 8 & 255) * 1.08 + 8, (c >>> 16 & 255) + 4), 2.9] : null; }); lit('hl2' + s); }
       for (const k of [0, 1]) {
         const lamp = (c, by) => (Math.max(c & 255, c >>> 8 & 255) < 58 ? 0 : dim(c, by));
         cut('rim' + k, 32, 38, [16, 41], (x, y) => { x += 32; y += 1; const c = at(x, y), lip = k ? y > 24.5 && y < 33.5 : y > 28.4 && y < 31, cr = k && Math.abs(x - 48.5) < 5 && y > 5; if (!c || y > 33.5 || Math.abs(x - 48) > hw(y) || !(lip || cr)) return null; const q = lamp(c, k ? (lip ? 0.95 : 0.8) : 0.92); return q ? [q, oval(x, y, hw(y), 0.98) + 0.7] : null; }); lit('rim' + k);
