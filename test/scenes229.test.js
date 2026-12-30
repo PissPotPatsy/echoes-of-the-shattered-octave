@@ -154,15 +154,15 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
     r = await ev(() => {
       const out = {}; T.fresh({ lyra_met: true, kaelen_met: true }); G.day = BOAR48.DAY; G.tod = 19.4 / 24; T.go('tavern', 8.5, 9.4); T.step(2); G.tod = 19.4 / 24;
       const ly = () => T.find('_p48', 'lyra'), ka = () => T.find('_p48', 'kaelen'); out.before = T.a(ly()).keep === 'stool' && T.a(ka()).keep === 'seat' && PEOPLE229.dress(ka()) === 'sleeve';
-      G.tod = 20.01 / 24; T.step(1); const flags = () => JSON.stringify(G.flags); BOAR48.way('kids'); T.shut(); const f0 = flags(); T.step(1); out.own = ly().y < 2 && ly().hidden && !!SCENES229.standIn();
-      T.until(() => BOAR48.R.ci >= 5, 400); const s = SCENES229.standIn(), d = T.find('_p48', 'davin'); T.step(1); out.five = !!s && T.a(s).keep === 'heart' && Math.hypot(s.x - d.x, s.y - d.y) < 1.1 && !T.a(ka()).keep; out.flags = flags() === f0; if (!out.flags) out.dbg = Object.keys(G.flags).filter((k) => JSON.stringify(G.flags[k]) !== JSON.stringify(JSON.parse(f0)[k])).join();
+      G.tod = 20.01 / 24; T.step(1); const flags = () => JSON.stringify([G.flags, G.journal.length, G.player.hp, G.noise]); BOAR48.way('kids'); T.shut(); T.step(1); let same = true; const own = () => { const a = flags(), t = SCENES229.tick; t(0.01); same = same && flags() === a; }; out.own = ly().y < 2 && ly().hidden && !!SCENES229.standIn();
+      T.until(() => { own(); return BOAR48.R.ci >= 5; }, 400); const s = SCENES229.standIn(), d = T.find('_p48', 'davin'); T.step(1); out.five = !!s && T.a(s).keep === 'heart' && Math.hypot(s.x - d.x, s.y - d.y) < 1.1 && !T.a(ka()).keep; out.flags = same;
       T.until(() => BOAR48.R.step >= 2 && BOAR48.stage() === 3, 500); T.step(1); out.bares = PEOPLE229.dress(ka()) === 'bare' && T.a(ka()).mv === 'tear' && T.a(SCENES229.standIn()).k === 'pulled';
       let u = -1, blocked = 0; T.until(() => { const x = SCENES229.standIn(); if (x && G.map.isBlocked(x.x | 0, x.y | 0)) blocked++; const nw = PEOPLE229.now(ka()); if (nw && nw.mv === 'through') u = nw.u; return BOAR48.R.step >= 3; }, 200); out.u = u; out.lands = u > 0.3 && u < 0.8;
       T.until(() => BOAR48.stage() === 4, 200); const st0 = G.state; T.idle(20); T.shut(); T.step(12); out.bar = !SCENES229.standIn() && !ly().hidden && T.a(ly()).keep === 'hush' && !blocked; out.blocked = blocked;
       BOAR48.drew('vane'); T.idle(2); out.above = T.a(ka()).mv === 'above'; T.idle(24); out.look = T.a(ka()).mv === 'look'; out.st0 = st0; T.shut(); return out;
     });
     check(r.before, 'the Boar: she stands at his shoulder, her hand on his stool; the sleeve is laced');
-    check(r.own && r.five && r.flags, 'at five her hand is on Davin Hale\'s heart, whatever the scene has behind the bar already; no flag is touched' + (r.own && r.five && r.flags ? '' : ' ' + JSON.stringify([r.own, r.five, r.flags, r.dbg])));
+    check(r.own && r.five && r.flags, 'at five her hand is on Davin Hale\'s heart, whatever the scene has behind the bar already; nothing of the game\'s is touched' + (r.own && r.five && r.flags ? '' : ' ' + JSON.stringify([r.own, r.five, r.flags])));
     check(r.bares && r.lands, 'the sleeve torn off at its line, and his fist through the hound as the scene takes it (' + (r.u || 0).toFixed(2) + ' of the blow)');
     check(r.bar && r.above && r.look, 'she is behind the bar, the quietest thing in the room; his fist comes down; he looks at the arm');
     // left in the middle of it: she is not left hidden
