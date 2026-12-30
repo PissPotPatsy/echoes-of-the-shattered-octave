@@ -1068,26 +1068,6 @@ void main() {
     for (let i = 0; i < puffs.length; i++) { const p = puffs[i]; if (p.map !== mapNow) continue; const u = p.t / p.life; dust(p.x, p.y, p.z + u * 0.3, p.r * (0.5 + u * 0.8), (1 - u) * (calm ? 0.5 : 0.8)); }
   }
 
-  // ---------------------------------------------------------------- Kaelen's blade on the whetstone (js/companions.js)
-  function collectWhet(ents) {
-    if (!GFX.companionLife || GFX.noFlash || GFX.reduceMotion) return;
-    const pk = GFX.particles == null ? 1 : GFX.particles; if (pk <= 0.05) return;
-    const ax = camAxes(V);
-    for (let i = 0; i < ents.length; i++) {
-      const e = ents[i]; if (!e || e.hidden || e.dead || e.sprite !== 'kaelen' || !e._cSharp) continue;
-      const sp = Engine.sprites[e.animSprite || e.sprite]; if (!sp) continue;
-      const k = clamp(e._cSharpK == null ? 0 : e._cSharpK, 0, 1), sc = e.scale || 1, wH = sc * (sp.hs || 1), wW = wH * sp.w / sp.h * (V.spriteAspect || 1);
-      const d = Math.max(0.3, (e.x - V.eye[0]) * fwdX + (e.y - V.eye[1]) * fwdY), px = d / VHL;     // world units per logical pixel there
-      const bx = e.x + rightX * 0.24 * wW, by = e.y + rightY * 0.24 * wW, bz = groundAt(e.x, e.y) + 0.48 * wH;
-      const n = Math.max(1, Math.round(3 * pk));
-      for (let j = 0; j < n; j++) {
-        const ang = -0.6 - j * 0.7 + (e._cStroke || 0) * 0.5, r = (1 + k * 3.2) * (0.6 + 0.3 * j);
-        const sx = Math.cos(ang) * r * px, sy = (Math.sin(ang) * r + k * k * 2) * px;
-        pushParticle(true, bx + ax.r[0] * sx - ax.u[0] * sy, by + ax.r[1] * sx - ax.u[1] * sy, bz - ax.u[2] * sy, 0.2, 0.5 * px, 0.5 * px, 1, 0, 1, 214 / 255, 130 / 255, 0.9 * (1 - k * 0.6), 0, false);
-      }
-    }
-  }
-
   // ---------------------------------------------------------------- the co-op name tags (js/partner19.js)
   // partner19 places its name tags from what its post hook measured in the CPU depth buffer; under R3D that hook does not
   // run, so the figures' screen rects stand in (the head is the top of the rect)
@@ -1138,7 +1118,6 @@ void main() {
     try { collectLanterns(); collectSparks(); } catch (e) { warnOnce('motion10', e); }
     try { collectRope(); } catch (e) { warnOnce('rope', e); }
     try { collectCave(); } catch (e) { warnOnce('cave', e); }
-    try { collectWhet(ents); } catch (e) { warnOnce('whet', e); }
     if (!view.cpuHooks) { try { measureCoop(); } catch (e) { warnOnce('coop', e); } }
     lap('effects');
     st.particles = nPT + nPTadd;

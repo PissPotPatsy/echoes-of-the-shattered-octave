@@ -1,6 +1,6 @@
 // PREVIEW_URL=http://127.0.0.1:3101 PLAYWRIGHT_MODULE=/path/to/playwright node test/companions.test.js
 // Phase 4 companions: hit reactions, injury limp, Kaelen's chest-hold + Root-note hum (one ramp),
-// Lyra's singing rings, camp sharpening / warming hands, and "switch off = original game state".
+// Lyra's singing rings, warming hands at the camp, and "switch off = original game state".
 'use strict';
 const assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -138,18 +138,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       G.party = null; partySpawn(); loadMap('deepwoods', { x: 27.5, y: 46.0, dir: -Math.PI / 2 }); G.state = 'play'; G.fadeT = 0; G.party = null; partyCampNpcs();
       const kd = G.ents.find(o => o.id === 'kaelen_dw'); check(kd && !kd.hidden, 'Kaelen is at the camp');
       Engine.cam.x = 28.4; Engine.cam.y = 46.5; Engine.cam.dir = Math.atan2(kd.y - 46.5, kd.x - 28.4); frozen();
-      const skews = [], sharp = []; for (let i = 0; i < 400; i++) { ANIM.T += 0.016; animCreature(kd, 0.016, ANIM.T); skews.push(kd.animSkew); sharp.push(kd._cSharp); }
+      // (Phase 229, the owner, 30 Dec 2026: the whetstone "can go". He owns no blade in any book: "The Dissonant Blade" is a title)
+      const T0 = ANIM.T, skews = [], sharp = []; for (let i = 0; i < 400; i++) { ANIM.T += 0.016; animCreature(kd, 0.016, ANIM.T); skews.push(kd.animSkew); sharp.push(kd._cSharp); }
       const rangeOf = a => Math.max(...a) - Math.min(...a);
-      check(rangeOf(skews) > 0.03 && sharp.includes(1) && sharp.includes(0), 'Kaelen sharpens in strokes, with pauses');
-      GFX.companionLife = false; const offSkews = []; for (let i = 0; i < 400; i++) { ANIM.T += 0.016; animCreature(kd, 0.016, ANIM.T); offSkews.push(kd.animSkew); } GFX.companionLife = true;
-      check(rangeOf(offSkews) < rangeOf(skews) * 0.8, 'switch off: only the original sway');
-      // sparks (drawn on the stroke), removed by No flash and reduced motion
-      const sparkRun = () => { frozen(); const s0 = FX.state.sparks; for (let i = 0; i < 300; i++) { ANIM.T += 0.016; animCreature(kd, 0.016, ANIM.T); if (kd._cSharp) { frozen(); Engine.render(G.ents, G.tod); } } return FX.state.sparks - s0; };
-      Engine.cam.x = 28.4; Engine.cam.y = 46.5; Engine.cam.dir = Math.atan2(kd.y - 46.5, kd.x - 28.4); Engine.render(G.ents, G.tod);
-      const sparksN = sparkRun(); check(sparksN > 0, 'sparks fly off the stone (' + sparksN + ')');
-      GFX.noFlash = true; check(sparkRun() === 0, 'No flash: no sparks'); GFX.noFlash = false;
-      GFX.reduceMotion = true; check(sparkRun() === 0, 'reduced motion: no sparks'); GFX.reduceMotion = false;
-      GFX.particles = 0; check(sparkRun() === 0, 'GFX.particles 0: no sparks'); GFX.particles = 1;
+      check(!sharp.some(Boolean) && !('sparks' in FX.state), 'Kaelen sharpens nothing at the fire');
+      GFX.companionLife = false; ANIM.T = T0; const offSkews = []; for (let i = 0; i < 400; i++) { ANIM.T += 0.016; animCreature(kd, 0.016, ANIM.T); offSkews.push(kd.animSkew); } GFX.companionLife = true;
+      check(Math.abs(rangeOf(offSkews) - rangeOf(skews)) < 0.01, 'and has the same quiet sway with the switch off (' + rangeOf(skews).toFixed(3) + '/' + rangeOf(offSkews).toFixed(3) + ')');
       // warming hands: a camp figure leans toward the fire, whichever side you view from
       const fire = G.ents.find(o => o.sprite === 'campfire'), lyraDw = G.ents.find(o => o.id === 'lyra_dw'); check(fire && lyraDw && !lyraDw.hidden, 'a camp figure beside the fire');
       const leanFrom = (cx, cy) => { Engine.cam.x = cx; Engine.cam.y = cy; Engine.cam.dir = Math.atan2(lyraDw.y - cy, lyraDw.x - cx); let s = 0; for (let i = 0; i < 80; i++) { ANIM.T += 0.016; animCreature(lyraDw, 0.016, ANIM.T); s += lyraDw.animSkew; } return s / 80; };
@@ -186,7 +180,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       check(onRes === offRes, 'companionLife on or off: identical party, player and enemy results');
       out.twinLen = offRes.length; GFX.companionLife = true;
       // the original function: the wrapper adds nothing when off. Run the same trace through the un-wrapped body if it is reachable
-      out.stats = { hits: FX.state.hits, sparks: FX.state.sparks, rings: FX.state.rings };
+      out.stats = { hits: FX.state.hits, rings: FX.state.rings };
 
       // ---- 7. frame cost (median of many calls, in isolation)
       const med = (fn, n) => { const t = []; for (let i = 0; i < n; i++) { const a = performance.now(); fn(); t.push(performance.now() - a); } t.sort((x, y) => x - y); return t[t.length >> 1]; };

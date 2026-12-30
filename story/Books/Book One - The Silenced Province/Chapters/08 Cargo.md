@@ -71,7 +71,7 @@ It was in Oona Salt's own hand, which meant she had not wanted a scribe to see i
 
 *Vane.*
 
-*Four hundred and eighty sovereigns against the Kestrel, and you have paid me sixty since the spring. I have been patient because patience is cheaper than lawyers. I am not patient now. Bring me two hundred by the turn of the season or bring me the ship.*
+*Four hundred and eighty sovereigns against the Kestrel's tanks, and you have paid me sixty since the spring. I have been patient because patience is cheaper than lawyers. I am not patient now. Bring me two hundred by the turn of the season or bring me the ship.*
 
 *Also: a woman came to the Salt Stair asking after you. Pale. Came in off the water in the evening, which nobody does. Eyes gone violet, the way they go on people who have been down where the trenches open. She was very polite. She asked which captain it was who cut his tow over the trench off Cape Dissonance in the year of the Roaring Tide, and where he might be berthed these days.*
 
@@ -141,7 +141,7 @@ He put it down. He lifted another: **WG-41,006.** Another: **WG-41,007.**
 
 WG. Whisper-Grove.
 
-Numbered in the order they were taken.
+Numbered in order, by somebody who had known how many there would be.
 
 He knelt on the boards of his own hold with a lantern and thirty-six numbered people in front of him, and he lifted out the one from the corner of the second row, which was the one nearest where a boy's head had been resting against the pine, and he held it up to the light.
 
@@ -247,7 +247,7 @@ Pim thought about this with great seriousness.
 
 "You should tell her," he said. "Annet. She'd like to know. She can't hear me unless I'm right up close."
 
-So Captain Vane of the *Drift-Kestrel*, forty-one years old, master of a stolen ship and a hold full of stolen people, got down on the boards of his own hold in the lantern-light, and put his mouth close to the pine of the third crate, and said:
+So Captain Vane of the *Drift-Kestrel*, forty-one years old, master of a ship he had not paid for and a hold full of stolen people, got down on the boards of his own hold in the lantern-light, and put his mouth close to the pine of the third crate, and said:
 
 "Annet. You're going home."
 

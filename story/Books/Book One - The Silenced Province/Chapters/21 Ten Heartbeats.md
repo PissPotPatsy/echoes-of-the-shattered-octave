@@ -9,7 +9,7 @@
 
 ---
 
-They loaded in eleven minutes with a column of smoke standing over the Malting and every bird in the Spectral Woods going up out of the willows at once.
+They loaded in eleven minutes with a column of smoke standing over the Malting, and nothing went up out of the willows at the noise, because there was nothing in the Spectral Woods to go up.
 
 Pennick did his figures on the ladder, shouting them upward, which was how Vane learned that his ship was now carrying four hundred and thirty-two cores, twenty-one Oakhaven survivors, five crew, one archivist, one press at four hundredweight, one woman who could not stop screaming, and one thing that was walking up the mast-ladder at that moment and putting a hundred and sixty pounds on each rung.
 
@@ -19,7 +19,7 @@ Pennick did his figures on the ladder, shouting them upward, which was how Vane 
 
 "She can *sink slowly*—"
 
-"Then she can fly." Vane leaned over the rail. The Aegis Sentinel was two-thirds of the way up the ladder, climbing hand over hand with a red cloak still folded in its left fist, which meant it was climbing a hundred-foot ladder one-handed. "Water over the side. All of it. And the spare envelope canvas, and the tackle, and that chain."
+"Then she can fly." Vane leaned over the rail. The Aegis Sentinel was two-thirds of the way up the ladder, climbing hand over hand with a red cloak still folded in its left fist, which meant it was climbing a hundred-foot ladder one-handed. "Water over the side. All of it. And the tackle, and anything else that isn't breathing."
 
 "We'll have nothing to drink—"
 
@@ -85,7 +85,7 @@ The first one hit the deck in a crouch, perfectly balanced.
 
 The Aegis Sentinel picked him up off it and threw him over the side.
 
-It was not a fight. There was no exchange. Nine feet of Office ironwork took an Office proctor by the arm and the belt and threw him out over the rail into four hundred feet of nothing without breaking stride, and the man made no sound going down, because he had been trained not to.
+It was not a fight. There was no exchange. Nine feet of Office ironwork took an Office proctor by the arm and the belt and threw him out over the rail into the mist between the willows without breaking stride, and the man made no sound going down, because he had been trained not to, and then there was the sound of the road.
 
 The second one it caught mid-drop and put through the deckhouse wall.
 
@@ -95,9 +95,13 @@ The third and fourth had the sense to go for the rope rather than the deck, and 
 
 Vane looked away. He had the wheel. That was his excuse, and he kept it.
 
+He looked back too soon. The hand was closing on the mesh, not hard, as a child closes its hand on a moth that it means to keep. When it opened, the mask dropped out on to the deck, and it was about the size of a walnut. The machine bent its head and studied its palm. That was the right hand. The left, with the red cloak in it, was straight up over its head, as high as it would go. It had put it up there so that it should not get wet.
+
 ---
 
 "The line!" Tobiah was at the shrouds with an axe he had no idea how to use. "Captain, the hook — if we cut it we drop—"
+
+*One*, thought Vane, from habit, and found that there was no two. He was not going to count this one.
 
 "Don't cut it."
 
@@ -163,7 +167,7 @@ She came in too low and crabbing, and her keel took the ridge of a long black bu
 
 Sable looked at it for a while in the last of the light.
 
-"The Mausoleum of Chords," she said. "The old Veil-house. Eleven hundred years of records." A pause. "I learned to rule a page in there."
+"The Mausoleum of Chords," she said. "The old Veil-house. Eleven hundred years of records, once." A pause. "I learned to rule a page in there."
 
 "Is it dangerous?"
 
@@ -171,9 +175,23 @@ Sable looked at it for a while in the last of the light.
 
 They got Pennick's leg bound and Bettis dosed and the children fed, and Mags went up the envelope with a needle in her teeth and one working arm, and Vane walked his ruined deck in the dark: four feet of rail gone, two scorched footprints, a hole in the deckhouse the size and shape of a man, a cracked knee-strut on a nine-foot automaton that was standing at the bow facing the way they had come, and six feet of cut rope still hanging from the winch drum, which nobody had coiled in six days.
 
+Tobiah Marsh was sitting on the hatch-coaming beside the glass man with a hand to the side of his neck. He looked up as Vane went by, and then went on with what he had been asking.
+
+"Only I had it on the tip of my tongue, sir. I was telling you about a stair."
+
+"You used to go and hear the choir," said Kaelen Vance, after a time. "On the Pilgrims' Stair, at dawn. Your mother took you."
+
+"Did she?" said Tobiah. He thought about it. "That was nice of her."
+
+Vane went on aft.
+
 He stood at the stern for a long time looking back toward the Cloister road.
 
 "Twenty-one," he said, to the dark. He had got into the habit of saying it out loud, lately. "And four hundred and thirty-two. And one screaming."
+
+It was a while before he got the rest of it out.
+
+"And forty-seven," said Vane. "On the benches."
 
 In the hold beneath him, patiently, four hundred and thirty-two people went on talking in their sleep.
 

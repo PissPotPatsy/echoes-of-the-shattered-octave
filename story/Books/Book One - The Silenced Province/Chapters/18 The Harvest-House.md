@@ -11,7 +11,7 @@
 
 She had written the pamphlet.
 
-It was four pages long. It had no author's name on it, only an initial, because the Office did not put names on procedural documents; and it had been copied out and sent to every harvest-house in the Spectral Woods and then, in 417, to the Iron Peaks and the Caldera, and Registrar-General Quist had told her at the time, kindly, that it was the most useful thing anyone in his department had produced in twenty years.
+It was four pages long. It had no author's name on it, only an initial, because the Office did not put names on procedural documents; and it had been copied out and sent to every harvest-house in the Spectral Woods and then, before that summer was out, to the Iron Peaks and the Caldera, and Registrar-General Quist had told her at the time, kindly, that it was the most useful thing anyone in his department had produced in twenty years.
 
 Nine seconds. That was the figure she had found. A subject who has been prepared answers the three questions in nine seconds; an unprepared one takes a minute; a minute per subject across four thousand subjects is sixty-six hours of daylight you do not have, and a queue that stands overnight in the cold will start asking each other questions and then you have a different problem altogether.
 
@@ -181,7 +181,7 @@ Quist looked at her for a long moment over the half-moon spectacles.
 
 They brought Bettis Renn in from the yard.
 
-She came without any trouble at all, because Hollows do. She was thirty-eight years old, in a Whisper-Grove apron three years filthy, and her hands moved as she stood there: the small repeated gesture of a woman setting something down and picking it up again, which was, Sable knew, because she had written it in the margin of the entry on the ninth day of the harvest, the gesture of a woman putting a coat over her arm.
+She came without any trouble at all, because Hollows do. She had been thirty-eight years old for three years, in a Whisper-Grove apron that had not been washed in any of them, and her hands moved as she stood there: the small repeated gesture of a woman setting something down and picking it up again, which was, Sable knew, because she had written it in the margin of the entry on the fourth day of the harvest, the gesture of a woman putting a coat over her arm.
 
 They sat her on the stool.
 
@@ -199,13 +199,13 @@ The Ledger took its price before the tone had finished.
 
 She had expected pain. There was none. There was a small internal event, like a page turning somewhere behind her sternum, and then a gap, and the gap had no edges, and she stood in a whitewashed room with her hand on a lever and knew, with absolute clarity, that there had been three things in the inventory and that there were now two, and that she could no longer say what the third one had been.
 
-*The scriptorium. Cold stone, tallow, wet wool, vinegar. Fourteen desks; mine by the second window.*
+*My mother's hands, braiding my hair. She did it too tight. The ring caught.*
 
-*My name is —*
+*The scriptorium. Cold stone, tallow, wet wool, vinegar. Fourteen desks; mine by the second window.*
 
 Still there. Both still there.
 
-Something else had gone, and she would never, for the rest of her life, know what it was, except that she was fairly sure, standing there, that it had been warm and that it had had hands.
+Something else had gone, and she would never, for the rest of her life, know what it was, except that she was fairly sure, standing there, that it had been short, and that people used to call her by it.
 
 And then Bettis Renn began to scream.
 

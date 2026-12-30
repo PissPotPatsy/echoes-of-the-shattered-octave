@@ -13,17 +13,17 @@ Four fingers and a half.
 
 He measured it sitting on the keel-block in the grey light with the string and the knots, and then he measured it again because the first answer was wrong, and the second answer was the same.
 
-At midsummer it had been one finger from the point of the shoulder. On Rootday, in his father's hall, two and a half. On Massday, after he drank a Legionnaire's bell in a depot at the quarry, three. Four at the casing, after a Steam Golem and a boiler's worth of working noise. And now four and a half, because last night he had put his fist through a thing that had eaten five people and two years of sound, and the glass had taken all of it, and he had felt it go in like a man drinking in a doorway.
+At midsummer it had been one finger from the point of the shoulder. On Rootday, in his father's hall, two and a half. On Massday, after he drank a Legionnaire's bell in a depot at the quarry, three. Three and a half at the casing, after a Steam Golem and a boiler's worth of working noise. Four at the Cloister, which was the number he had not told anybody. And now four and a half, because last night he had put his fist through a thing that had eaten five people and two years of sound, and the glass had taken all of it, and he had felt it go in like a man drinking in a doorway.
 
 Four and a half fingers from the point of the shoulder puts the tideline past the collarbone, across the top of the chest, and three inches from the notch of the throat.
 
-The heart is deeper than that and further over. He had worked out the distance in the second winter with a piece of chalk on the hut wall, and had then not looked at the sum for seven years, which was its own kind of arithmetic.
+The heart is deeper than that and further over. He had worked out the distance in the second winter with a piece of chalk on the hut wall, and had then not looked at the sum since, which was its own kind of arithmetic.
 
-He wrote the number on the deck-beam under the nine names, in charcoal, and sat looking at the column.
+He wrote the number on the deck-beam under the last of the names, in charcoal, and sat looking at the column.
 
-*1 · 2½ · 3 · 4 · 4½*
+*1 · 2½ · 3 · 3½ · 4 · 4½*
 
-Six weeks, he thought. Perhaps eight, if nothing came at them. Nothing had failed to come at them in nineteen days.
+Six weeks, he thought. Perhaps eight, if nothing came at them. Nothing had failed to come at them in eighteen days.
 
 "Engineer."
 
@@ -35,7 +35,9 @@ Sable was at the hatch with the Ledger at her elbow and her arm out of its sling
 
 He was about twenty-five, and he had walked nine miles through the Spectral Woods at night alone to do this, which told you something about the Arbiterium's training or about what they had on him.
 
-He stood in the middle of the clearing in a white herald's tabard with the scales on the breast, holding a staff with a white rag knotted to it, with a nine-foot Office automaton eleven feet away and a skyship crew around him in a loose and extremely unfriendly ring, and he read from a sealed sheet with a black ribbon in a clear carrying voice, and his hands shook the entire time and he did not let it get into his reading, and Kaelen found that he respected him enormously.
+He stood in the middle of the clearing in a white herald's tabard with the scales on the breast, holding a staff with a white rag knotted to it, with a nine-foot Office automaton eleven feet away and a skyship crew around him in a loose and extremely unfriendly ring, and he read from a sheet with a black ribbon and the ink hardly dry, in a clear carrying voice, and his hands shook the entire time and he did not let it get into his reading, and Kaelen found that he respected him enormously. The words had come down the chime to the Malting in the night, he said, and he had been told where to walk before anybody at the Malting knew there was a ship there.
+
+Kaelen's hand went to the seam at his shoulder.
 
 "*By the Arbiterium of the Iron Synod, under the hand of the Supreme Arbiter, at the Organum, the seventeenth day of Leaffall, 419.*
 
@@ -75,7 +77,7 @@ They had gone twenty yards into the trees to have it, which fooled nobody, becau
 
 "Listen to me—"
 
-"No, it's wonderful. It's the best one yet." Her voice was still a ruin; it made everything she said sound as though it had been dragged over gravel, which suited her this morning. "Nineteen days ago you were going to go down a shaft on your own and break a bore with your hands. Then you were going to sign a paper so the Hollow wouldn't burn. Now you're going to walk into the Organum and lie down on a table for the man who used you, and every single time, Kaelen, every single time, the plan is *only Kaelen goes into the dark*."
+"No, it's wonderful. It's the best one yet." Her voice was still a ruin; it made everything she said sound as though it had been dragged over gravel, which suited her this morning. "Sixteen days ago you were going to go down a shaft on your own and break a bore with your hands. Then you were going to sign a paper so the Hollow wouldn't burn. Now you're going to walk into the Organum and lie down on a table for the man who used you, and every single time, Kaelen, every single time, the plan is *only Kaelen goes into the dark*."
 
 "It's twenty-one people off this ship and out of a war."
 
@@ -89,7 +91,7 @@ He said it, because she was right and because she had earned it. "It means they 
 
 The others came up, because of course they did.
 
-"I'd like to put one thing in," said Vane. He had his hands in his pockets. "I've been thinking about it since the herald started, which is longer than I usually think about anything. Nine days, he said. That's a column on the Tramway with a Justiciar at the head of it, and they'll be at this clearing on Driftday, and the *Kestrel* can't fly on three tanks."
+"I'd like to put one thing in," said Vane. He had his hands in his pockets. "I've been thinking about it since the herald started, which is longer than I usually think about anything. Nine days, he said. That's a column on the Tramway with a Justiciar at the head of it, and they'll be at this clearing by Hearthday week, and the *Kestrel* can't fly on three tanks."
 
 "I know."
 
@@ -103,7 +105,7 @@ She had the Ledger open and she was looking at it the way she looked at a page t
 
 "Sable—"
 
-"He does not want you punished, Engineer. He wants you *at the Organum*." Her voice did not rise. "He has eight Anchors to ask a question of, and a Planetary Engine thirty years in the building, and exactly two people alive who have heard a god answer. He is one of them. He is a hundred and forty years old and eighty percent glass and he will not last another twenty years, and he has just offered you a cure, a desk, and an education.
+"He does not want you punished, Engineer. He wants you *at the Organum*." Her voice did not rise. "He has eight Anchors to ask a question of, and a Planetary Engine thirty years in the building, and exactly two people alive who have heard a god answer. He is one of them. He is a hundred and forty years old and laced through with glass and he will not last another twenty years, and he has just offered you a cure, a desk, and an education.
 
 "That is not a sentence. That is a *succession*."
 
@@ -145,7 +147,7 @@ Lyra thought about that for a moment.
 
 "Lyra—"
 
-"I'm not doing this because I've forgiven you," said Lyra Ashgrove. "I want to be extremely clear, because I know exactly what you'll make of it if I leave a gap. I have not forgiven you. I'm not sure I'm going to. Last night I killed the last place my father's voice existed, and the day before that a thing in a fog told me what you did, kindly, and let me sit down, and both of those are in me now and they are not coming out."
+"I'm not doing this because I've forgiven you," said Lyra Ashgrove. "I want to be extremely clear, because I know exactly what you'll make of it if I leave a gap. I have not forgiven you. I'm not sure I'm going to. Last night I killed the last place my father's voice existed, and yesterday morning a thing in a fog told me what you did, kindly, and let me sit down, and both of those are in me now and they are not coming out."
 
 She turned round and faced him.
 
@@ -181,7 +183,7 @@ The Rust Coast. Oona Salt, and four hundred and eighty sovereigns, and a debt ca
 
 He said it in a perfectly ordinary voice, and went below, and stood in the hold among the crates in the dark for a while with his hand flat on the third one.
 
-Then he came up and set a course west-south-west, for the coast, which he had sworn for five years he would never do.
+Then he came up and set a course west-south-west, for the coast, which he had sworn in the spring he would never do again.
 
 ---
 
@@ -195,10 +197,15 @@ That night Kaelen went down into the hold with a lantern and a nub of charcoal a
 *Hob Wendle*
 *Ada Pellow*
 *8 men at the pumps — Edders. Ruhl. Caine. Ott. Sennet. Vey. Marrow. Hale, B. (no relation)*
+*Nan Ambry*
+*Eli Purley. Sam Purley.*
+*Joan Loveday. Esau Lidgett. Harrow, at the gate.*
 *Halder Wick*
 *Coralie — (no surname. There is no one to ask.)*
 
 He had added the eight from the carriage file, which had been exactly where Vaelen said it would be, and he had thought about that for a long time afterward and had still written them down.
+
+The four after those were the ones on the rope above his father, and the fifth was the old man in the knitted cap, who had held his breath. He had asked Hetty Bram who they were. She had told him, and gone back to her pots. Harrow was only Harrow. She had never heard him called anything else.
 
 He sat with his back against the third crate with the murmur going on around him, four hundred and thirty-two people talking in their sleep, and through the glass — faint, a week and a hundred miles behind them, with a hole in it, still going — he could hear the Chorister of Growth losing the tune of a five-note lullaby and starting again from the beginning.
 
@@ -208,7 +215,7 @@ He had been pushing the thought away for a week, the way you push a dog off a be
 
 He stopped pushing it, and looked at it, and found it looking back.
 
-Then Kaelen Vance picked up the charcoal, and under the last name on the list, in the hold of a stolen skyship flying west toward a coast he had never seen, he wrote two words that were not a name and were not a number, and that he could not have explained to anybody aboard:
+Then Kaelen Vance picked up the charcoal, and under the last name on the list, in the hold of a skyship flying west toward a coast he had never seen, he wrote two words that were not a name and were not a number, and that he could not have explained to anybody aboard:
 
 *Not yet.*
 
