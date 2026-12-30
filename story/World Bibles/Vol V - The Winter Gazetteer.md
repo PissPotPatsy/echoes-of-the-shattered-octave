@@ -105,7 +105,7 @@ The reefs off the Coast sing and change key with the tide, so the pitch of the o
 ### Site Nine
 A **Synod siphon platform** on the far, seaward lip of the trench off **Cape Dissonance**, in standing fog the Coast calls *the Cape's breath*, forty miles south of Port Cantabile: four iron legs, a derrick, and a black pipe drawing water down in a slow swirl.
 - **RULING: the Synod bored the trench in '13**, a year before the sea opened under the *Wave-Cutter*'s tow. The sea did not open on its own. The Synod opened it to draw on the Velocity root. Oona found the survey under the Prior's receiving-book.
-- **38 starving Hollows** worked the pumps, crewed and fed by a quarterly Synod tender for five years; the tender stopped after Harvestmonth, when the Synod split. When Mote hummed 639 they sang the god's question in unison, rising at the end of every stroke. They have been taken off. **The pipe keeps drawing on its own.** *(When Book Four is revised to the plan of 30 Dec 2026 the tender is monthly and its last mark is Ashfall, because the Writ is read on 2 Frostmonth.)*
+- **38 starving Hollows** worked the pumps, crewed and fed by a monthly Synod tender for five years; its last mark is Ashfall, because the Writ was read on 2 Frostmonth and the Synod split. When Mote hummed 639 they sang the god's question in unison, rising at the end of every stroke. They have been taken off. **The pipe keeps drawing on its own.**
 - Ending state: *"Somebody's going to have to cut that."* (This foreshadows Vane's death in Part Three.) *(Ruled 30 Dec 2026: this is where he dies, on the Longest Night, with the* Kestrel *made fast to the derrick.)*
 
 ### The *Merret*

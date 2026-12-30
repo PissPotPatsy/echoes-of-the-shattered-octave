@@ -6,7 +6,7 @@
   - **Replacement blind spot:** his glass is *laced*, never *set*. For eighty years he has kept it from spreading by never letting it carry a note. It hears, and will carry a speaking voice. He has never let it hold a note. He listens to the Anchors, and to all Dawning glass, and has never once sung back or held anything.
   - This is why he wants a successor, and why Kaelen, whose glass is set and singing, is one.
   - Line, stated once, late: *"You have listened to them for eighty years, and you have never once sung back."*
-- **Five-book structure** per Vol III. Book Two runs to Chapter 28 (ruled 30 Dec 2026). Chapters 1 to 14 are written.
+- **Five-book structure** per Vol III. Book Two runs to Chapter 28 (ruled 30 Dec 2026). All twenty-eight are drafted, the last fourteen on 30 Dec 2026.
 - **Book Three dial:** darker, more action, more dread, more death and destruction. Standing rules hold:
   - no death without an heir *(lifted by the author, 5 Nov 2026: a death no longer needs an heir; see Series Bible Part X)*;
   - damage persists;

@@ -38,7 +38,7 @@ Mags looked at him. Then she looked down at the *Kestrel*, at the engineer on th
 
 The Justiciar's name was Corvan Lisle, and he was twenty-six, and he was polite.
 
-Vane would remember that most about him afterward. He came to the General's room at the top of Tower Nine at the first hour of the night with two of his men, and took off his gloves at the door. He bowed to the General as you bow to a superior officer of another service, exactly as deep as the protocol required. He did not look at Vane, who was standing by the window, or at Sable, who had come up from the Shelf in the basket at dusk and was sitting on the stool by the door with the Ledger on her knees. He looked at the General. He spoke to the General. And when 94 began to talk, quietly, about the price of lamp-oil, he looked at 94 with the faint courteous puzzlement of a man hearing a dialect he has read about and never heard.
+Vane would remember that most about him afterward. He came to the General's room at the top of Tower Nine at the first hour of the night with two of his men, and took off his gloves at the door. He bowed to the General as you bow to a superior officer of another service, exactly as deep as the protocol required. The second button was gone from his coat. On any other man you would not have noticed. He did not look at Vane, who was standing by the window, or at Sable, who had come up from the Shelf in the basket at dusk and was sitting on the stool by the door with the Ledger on her knees. He looked at the General. He spoke to the General. And when 94 began to talk, quietly, about the price of lamp-oil, he looked at 94 with the faint courteous puzzlement of a man who has heard that voice somewhere lately, and cannot think where.
 
 "General Ward," said Corvan Lisle. "You'll have had the writ by chime. I'm instructed to post it at your gate and see it executed. It will be posted at first light. The statutory period runs from the posting." He drew a folded paper from his coat. "I'm also instructed to remind you of the prior writ, respecting the vessel *Drift-Kestrel*. I'm told she's at your mast."
 
@@ -80,7 +80,7 @@ Vane did not go back.
 
 They were at the crane.
 
-He saw their lanterns from a hundred yards off: a ring of them on the end of the buttress where it ran out into the Rift like a pier into a sea, round the black oak gallows-frame of the crane and its wheel and its rope. Ten men in black at the crane, with carbines, and nineteen more strung back along the spine of the buttress behind them, and the Justiciar in the middle of them with his hands behind his back. Beyond them, nothing. The not-colour. The edge of the world, thirty yards off the end of the buttress, where the land stopped being there.
+He saw their lanterns from a hundred yards off: a ring of them on the end of the buttress where it ran out into the Rift like a pier into a sea, round the black oak gallows-frame of the crane and its wheel and its rope. Ten men in black at the crane, with carbines, one of them a large slow sergeant with a cold in his head, and nineteen more strung back along the spine of the buttress behind them, and the Justiciar in the middle of them with his hands behind his back. Beyond them, nothing. The not-colour. The edge of the world, thirty yards off the end of the buttress, where the land stopped being there.
 
 And between the buttress and the edge, at intervals along the lip, the Lead Brothers. Standing. Hooded. Quite still. Their faces sealed in lead.
 
@@ -130,7 +130,7 @@ The shot was very loud.
 
 ---
 
-He did not see who fired. He would find out afterward. A boy of nineteen from the Justiciary depot at Hob's Cutting, in his first year, who had been told by his sergeant to keep his carbine on the old man. He had seen the old man go toward the edge and the captain go after him, and had thought, as he would say at his court-martial, which never took place, that they were going over the edge together to get down to the residuals. He had thought it was an escape. He had been told to prevent provision.
+He did not see who fired. He would find out afterward, from the boy himself, who lived until the noon with a hand on his belly and wanted somebody to understand it. He was nineteen, from the Justiciary depot at Hob's Cutting, in his first year. Clem Adair, he said his name was, and he spelled it. His sergeant had told him to keep his carbine on the old man. He had seen the old man go toward the edge and the captain go after him, and had thought, he said, as if he were already at his court-martial, that they were going over the edge together to get down to the residuals. He had thought it was an escape. He had been told to prevent provision.
 
 The ball took the Quartermaster in the back, below the shoulder, through the lead coat. Vane felt it go in. He felt the old man's body jerk under his hand like a man struck with a hammer. He felt the fists open.
 
@@ -226,7 +226,7 @@ He saw the Justiciary go. Not all of them. Not even most. The Watch killed most 
 
 He saw Corvan Lisle.
 
-The young Justiciar had his sword out. A narrow straight blade, a duelling sword, the kind they gave you with the silver collar. He was using it well. Vane had time to see that. He was very good, and very fast, and he had put two troopers of the Watch on the ground in the time it took Vane to count to thirty. He was fighting his way back along the buttress toward the postern, toward the mooring-yard, toward his cutter, with three of his men round him. And he was shouting orders. Clear and young and carrying. *To me. Close up. Fall back on the ship.* He had not stopped shouting.
+The young Justiciar had his sword out. A narrow straight blade, a duelling sword, the kind they gave you with the silver collar. He was using it well. Vane had time to see that. He was very good, and very fast, and he had put two troopers of the Watch on the ground in the time it took Vane to count to thirty. Once he glanced along it, and Vane saw him puzzled, as if he had expected it to be clean. He was fighting his way back along the buttress toward the postern, toward the mooring-yard, toward his cutter, with three of his men round him. And he was shouting orders. Clear and young and carrying. *To me. Close up. Fall back on the ship.* He had not stopped shouting.
 
 And then he did.
 
@@ -236,7 +236,7 @@ And he looked back.
 
 Not at the fight. Past it. Out past the end of the buttress, at the edge.
 
-He stood still on the grey ground with his narrow sword in his hand, and looked. Vane, counting, kneeling by the crane, saw his face in the light of the one lantern still burning on the rock. He saw the clear grey eyes that had never been afraid of anything go wide. Then go soft.
+He stood still on the grey ground with his narrow sword in his hand, and looked. Vane, counting, kneeling by the crane, saw his face in the light of the one lantern still burning on the rock. He saw the clear grey eyes that had never been afraid of anything go wide. Then go soft. One finger had begun to move, at his side, very slightly, as if it were keeping time.
 
 "*Oh*," said Corvan Lisle. Quite clearly. In a tone of enormous surprise. "*Oh, it's—*"
 
@@ -1826,13 +1826,15 @@ He looked at the sign. He thought about it. She watched him think about it, slow
 
 "I don't know," he said. "Nothing. I don't feel like anything's gone." He looked down at Mote in his lap, purring under his hand. "It just doesn't hurt."
 
-Lyra went cold.
+Lyra went cold. *IT'S HOW I KNOW WHERE YOU ARE*, she had written, a fortnight ago, in the hold.
 
 "The throat," said Kaelen. Quite calmly. He lifted his right hand off the purring thing in his lap and touched the side of his neck. He touched the hollow under the jaw, where the fine thread of sea-green showed through the skin above the edge of the glass. He touched it the way you touch a bruise to see if it is still sore. "It's through. I can feel it. Under the skin. It's in my throat now." He took his hand away and looked at his fingers. "It doesn't frighten me."
 
 He said it with mild surprise, as if he had found a coin in his pocket.
 
 "It should," said Kaelen. "I know it should. I've been afraid of this for seven years. Every morning I measured it. Every morning. A finger. Half a finger. I used to wake up in the night and feel for it." He looked at her with his calm clear eyes. "And now it's through, and it's in my throat, and one day, not far off, it'll have my voice. And whatever's in the glass will start to speak through me. And I'm—" He stopped. He seemed to search for the word. "I'm not afraid. I'm not anything. I know I ought to be. I'd like to be. For you." He looked at the purring thing in his lap. "I can't find it."
+
+The knotted string was hanging from the corner of the press, where she had put it the night before. It swung a little with the ship. He did not look at it.
 
 Vesper reached across and took Mote out of his lap.
 

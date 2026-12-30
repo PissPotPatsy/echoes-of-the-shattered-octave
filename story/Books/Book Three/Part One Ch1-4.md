@@ -10,7 +10,7 @@
 >
 > — Notice on the old Tramway gate at Hob's Cutting, painted over three times and still legible
 
-*The Valley of Velocity. Dawnday the thirteenth of Ashfall, to Memoryday the fifteenth.*
+*The Valley of Velocity. Dawnday the thirteenth of Ashfall, the night after Lumina, to Memoryday the fifteenth.*
 
 ---
 
@@ -284,7 +284,7 @@ And Pennick went with it.
 
 His arm was through the forward strap. He had hooked it there to hold on while he sawed. When the after strap parted, the Grandmother went up out of the cradle and the forward strap went with it and his arm was through the forward strap.
 
-Vane saw that. He would always see it. He saw Pennick come off the top of the cradle in one movement, as if he had been called, his boots going up past the rail, his lamp falling away from him, his face turned down toward the deck for one instant. Vane would swear for the rest of his life that it was not frightened. He would swear that Pennick was saying something. He would never know what. And then he was going up with the tank, hanging off it by his arm through the strap, past the envelope, into the white line it drew through the rain. Getting faster.
+Vane saw that. He would always see it. He saw Pennick come off the top of the cradle in one movement, as if he had been called, his boots going up past the rail, his lamp and his knife falling away from him, his face turned down toward the deck for one instant. Vane would swear for the rest of his life that it was not frightened. He would swear that Pennick was saying something. He would never know what. And then he was going up with the tank, hanging off it by his arm through the strap, past the envelope, into the white line it drew through the rain. Getting faster.
 
 "*Pennick!*"
 
@@ -398,7 +398,7 @@ A pause.
 
 "*Sir. The lanterns. Once they're swinging, sir—*"
 
-Another pause, longer. Then the cold young voice again, and it had changed a little, the way the voice of a man changes when he has been given a fact he cannot argue with by somebody he despises for knowing it.
+Another pause, longer. Then the cold young voice again, and it had changed a little, the way the voice of a man changes when he has been given a fact he cannot argue with.
 
 "*Very well. Hold the viaduct. Nobody fires. Nobody throws. Nobody lowers anything. We'll have it by morning when the light comes. It can't hang there for ever.*"
 
@@ -554,7 +554,7 @@ They both looked round.
 
 The boy was awake. He was sitting where he had been all night, among the three tanks, with his hand on the valve and his bandage black and his face the colour of candle-wax.
 
-"Jonah Pennick," said Tobiah. "From Greystairs, in the Peaks. He was twenty-four. He had a sister in the Lodestone Vaults. He was going to send her his wages at the Tramway, if we got there, so she could get out." He looked at the valve under his hand. "He told me. In the engine-room. Every night, after you'd all gone to sleep. He talked the whole time. He talked to the tanks and he talked to me. He said I was the only one who'd listen to him about the gaskets." His mouth moved. "He said the Grandmother didn't like to be rushed."
+"Jonah Pennick," said Tobiah. "From Greystairs, in the Peaks. He was twenty-four. He had a sister in the Lodestone Vaults. He was going to send her his wages at the Tramway, if we got there, so she could get out. He hung her a letter on the stick on the Long Mole, for the lightning boy, the way country people do." He looked at the valve under his hand. "He told me. In the engine-room. Every night, after you'd all gone to sleep. He talked the whole time. He talked to the tanks and he talked to me. He said I was the only one who'd listen to him about the gaskets." His mouth moved. "He said the Grandmother didn't like to be rushed."
 
 Sable wrote it down. *Jonah Pennick. Of Greystairs. Twenty-four.*
 
@@ -800,9 +800,9 @@ They came down to the Watch's mooring-mast at dusk on Massday the nineteenth of 
 
 She was fifty, perhaps, short and broad and grey-haired, with her hair cut close to the skull like a man's. She wore a long lead-plated coat like the others, and over it a breastplate of plain dark iron, dented and scratched. A general's sash, faded. She stood at the foot of the mast-ladder with her feet apart and her hands behind her back, and watched them come down.
 
-Beside her, a young man in grey with a rota-number stitched on his breast instead of a name, 94, talking. He was talking to her. Steadily, quietly, as the ship came in.
+Beside her, a tall young man in grey with a rota-number stitched on his breast instead of a name, 94, talking. He was talking to her. Steadily, quietly, as the ship came in, telling it off on his fingers.
 
-"—and that's the third mast-crew to the windlass, General, and that's the lines going on, and it's a Coast skyship by the cut of her, General, and she's been knocked about, the bag's patched on the starboard side, a lot, and there's a lot of people on her—"
+"—and it was four pence the pint in Ashfall, and that's the third mast-crew to the windlass, General, and that's the lines going on, and it's a Coast skyship by the cut of her, General, and she's been knocked about, the bag's patched on the starboard side, a lot, and there's a lot of people on her—"
 
 The woman did not answer him. She looked up the mast at the *Kestrel* as Vane brought her in. Her eyes went over the patched bag and the lashed foretopmast and the three tanks in the cradle where there should have been four. They went over the knight at the stern rail with the Blade, and the woman with the broken wings and the priest. They went over Vesper at the bow, in her quiet, and stayed there for one long moment. Then they came to Kaelen on the foredeck, and to the sack on his arm, and the open collar of his shirt.
 

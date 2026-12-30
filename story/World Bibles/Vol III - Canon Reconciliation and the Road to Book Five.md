@@ -2,7 +2,7 @@
 ### Canon Reconciliation · The Rendered · State of Play · The Outline for Books Three, Four & Five
 
 *Written after reading the Book Two drafts (Part One Ch4–7, Part Two Ch8–14). The manuscript is the highest authority in this project. Where Volumes I and II conflict with it, the manuscript wins and this volume corrects them.*
-> **READ THIS FIRST (30 Dec 2026).** Part D's outlines for Book Three and for Book Four Acts One and Two are now written. Where the books differ, the books win (SB Part X has the chapter maps). Part C is the state at the end of Ch 14 and has errors; Vol III (b) corrects it. By the ruling of 30 Dec 2026, Book Two now runs to Chapter 28.
+> **READ THIS FIRST (30 Dec 2026).** Part D's outlines for Book Three and for Book Four Acts One and Two are now written. Where the books differ, the books win (SB Part X has the chapter maps). Part C is the state at the end of Ch 14 and has errors; Vol III (b) corrects it. By the ruling of 30 Dec 2026 Book Two runs to Chapter 28, and all of it is now drafted; what Chapters 15 to 28 add, and what they still owe, is in SB Part X-B.
 ---
 
 # PART A — ERRATA & RECONCILIATION

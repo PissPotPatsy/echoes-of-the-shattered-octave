@@ -1199,7 +1199,7 @@ The old man turned his white eyes toward the voice.
 
 "Who reads to you?" said Ignatius Crane again. He did not come. "Your eyes have gone. Since Ashfall. Since before. Who reads you your correspondence?"
 
-"Why, Placidus," said Severin Ashe, surprised. "He always has. Since I came to the Patriarchate. He's been my reader for twenty years. He reads me the letters in the morning and the Office in the evening, and he sits with me at the night office while I pray." He smiled toward the sound of the priest. "You know Placidus. He taught you to write a writ, at the Organum, when you were a boy. He told me so. He was so proud of you."
+"Why, Placidus," said Severin Ashe, surprised. "He always has. Since I came to the Patriarchate. He's been my reader for twenty years. He reads me the letters in the morning and the Office in the evening, and he sits with me at the night office while I pray. There was a great deal by chime at the start of the month, he said, and he wouldn't tire me with it." He smiled toward the sound of the priest. "You know Placidus. He taught you to write a writ, at the Organum, when you were a boy. He told me so. He was so proud of you."
 
 Solenne heard the priest's breath stop.
 
@@ -1622,6 +1622,8 @@ She was almost sure of that. She would never be sure. She would tell Lyra, later
 She had wanted Casimir Vaelen to be right since Lumina. She had wanted it so much that she could not sleep.
 
 She found, standing on the chain in the white, that she did not any more. Not because he was wrong about the gods. He was not wrong. They were tired. They were asking to put it down. She had heard it on the riser and she heard it now.
+
+Not because of his son, though she had heard his son. She had heard him from the Shelf, on a Nullday, in front of his guns, say *I am against it* to nobody, eight days late, and she had told no one, because she had wanted the old man to be right.
 
 Because he had listened to them for eighty years and written to an old man every week and called him by his name, and had never once, in all that time, gone up to one of them and told it his.
 
@@ -2287,7 +2289,7 @@ He filed it.
 
 They had three days in the air between the Bastion and the Caldera, and the *Equity* did not like any of them.
 
-She was a cutter. She had been built to carry Justiciar Corvan Lisle and thirty men at speed across a plain in good weather, and she had been flown since then by a deaf bosun, a one-handed captain, a woman with violet eyes, and two engineers. Her number two cell had been leaking since the Shelf. Her trim had been wrong since Kaelen held her by the hawser at the edge of the world with a glass arm and Velocity in it. And the magnetic mist of the Peaks had got into her brass and would not come out; every fitting on her pulled a little astern, toward the lodestone, so that the compass lay to it like a dog at a door, and Kaelen steered by the sun, and Tobiah swore.
+She was a cutter. She had been built to carry a Justiciar and thirty men at speed across a plain in good weather, and she had been flown since then by a deaf bosun, a one-handed captain, a woman with violet eyes, and two engineers. Her number two cell had been leaking since the Shelf. Her trim had been wrong since Kaelen held her by the hawser at the edge of the world with a glass arm and Velocity in it. And the magnetic mist of the Peaks had got into her brass and would not come out; every fitting on her pulled a little astern, toward the lodestone, so that the compass lay to it like a dog at a door, and Kaelen steered by the sun, and Tobiah swore.
 
 Tobiah swore a great deal. Kaelen noticed it, and filed it, and understood it. The boy had not sworn on the Shelf. He had not sworn on the Tramway with Pennick's blood on the valves. He swore now, at the cell and the trim and the compass and the sleet, in a long flat steady stream of quarry language that he must have learned at fourteen on the night shift at Oakhaven. Kaelen understood that it was another blanket. That when the boy was swearing at the number two cell he was not looking at the man at the wheel.
 
@@ -2421,7 +2423,7 @@ They went down. Tier Five, Tier Six. Kaelen looked into the forges as they passe
 
 The forges of Cinderhold had fire in them. He could see it. In the hearths, on the anvils, in the mouths of the crucible furnaces, fire. It was white. Not the white of a great heat; the white of chalk, of salt, of a frosted pane. It stood up in the hearths in the shape fire stands in, tongues and curls and the long lick of a draught, and it did not move. Frozen in the middle of its own flicker. And from it, out through the forge doors in long white fans across the street, came cold. He felt it on his face as they passed the mouth of a crucible shop on Tier Six. Cold like the cold that comes off a block of ice. It made his eyes water and the tears froze on his lashes.
 
-"*They lit them on Nullday night,*" said Kell. "*When the Beat stopped. Every forge in the city. Because it was cold and they were afraid. And the fires went up the way fires go up, and then they stood still, and went white, and the shops froze round them.*" Four. "*Nobody's put them out. You can't put them out. You'd have to touch them.*"
+"*They lit them on Nullday night,*" said Kell. "*When the Beat stopped. Every forge in the city. Because it was cold and they were afraid. They'd been out since the end of Ashfall. Over a thing at Slag-Town that nobody will tell you about, so don't ask. And the fires went up the way fires go up, and then they stood still, and went white, and the shops froze round them.*" Four. "*Nobody's put them out. You can't put them out. You'd have to touch them.*"
 
 "Where's the heat going?" said Kaelen.
 
@@ -3239,7 +3241,7 @@ He knew. He felt the lead against his ribs. He turned round and walked toward th
 
 ---
 
-It was two miles. He walked them in the snow on the west road, past the carts going the other way. The men in grey beside the carts looked at his arm, and at his throat, and at his face, and looked away. Nobody stopped him. Nobody said anything. At the west gate there was nobody at all; the gate stood open, an arch of grey stone under a short rank of grey pipes, with snow in their mouths.
+It was two miles. He walked them in the snow on the west road, past the carts going the other way. The men in grey beside the carts looked at his arm, and at his throat, and at his face, and looked away. Nobody stopped him. One carter said, but to his horse, that the city had tried over a few low notes on the night of the second, like a man in an empty church, and had been waiting ever since. At the west gate there was nobody at all; the gate stood open, an arch of grey stone under a short rank of grey pipes, with snow in their mouths. Beyond it the tall houses with the green and black boards had their doors standing open and nobody in them.
 
 He went in.
 

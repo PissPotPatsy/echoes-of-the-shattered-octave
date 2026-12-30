@@ -147,19 +147,26 @@ Worked: 19 Frostmonth → (12−1)×30 + 19 = **349**. (349 + 3) mod 8 = 0, +1 =
 | 10 Ashfall | Hearthday | To Sol-Luminary |
 | Ashfall, second week | — | The Grove of Oakhaven rings itself round the old survey shaft |
 | 13 Ashfall | Dawnday | The Restoration on Mount Lumina. Lyra's voice goes |
-| 15 Ashfall | Memoryday | The Hanging Water. Jonah Pennick dies in the dead hour. *At first light, on the viaduct, Jory Quill delivers the Engine Writ and stops (Book Two Ch 15)* |
+| 14 Ashfall | Driftday | *A little after the seventh hour of the morning, in the* Kestrel*'s hold: Echo II* |
+| 15 Ashfall | Memoryday | The Hanging Water. Jonah Pennick dies in the dead hour. *At first light, on the viaduct, Jory Quill delivers the Engine Writ and stops (Book Two Ch 15). At dusk, at Hob's Cutting, Colonel Kessel is killed (Ch 16)* |
+| 16 Ashfall | Nullday | *The first Nullday of the Writ. Seventeen buried at Hob's Cutting* |
+| 17 Ashfall | Rootday | *The writ for the engineer and the ship goes out by chime.* NOTHING FURTHER *(Book Two Ch 16)* |
+| 18–19 Ashfall | Hearthday–Massday | *Night: hounds on the third train, by Fenwick. Percy Pettifer lost (Book Two Ch 17)* |
 | 19 Ashfall | Massday | The *Kestrel* at Null-Watch |
-| 19–20 Ashfall | Massday–Stasisday | *The column at Veridia (Book Two Ch 18, 19)* |
+| 19–20 Ashfall | Massday–Stasisday | *The column at Veridia. Walter Prewett dies on the 19th; before dawn on the 20th seven men hold the points, and Aurelian and Casimir are burned (Book Two Ch 18, 19)* |
+| 20 Ashfall | Stasisday | *Noon, the edge of the Erg: the* Equity *goes ahead with Lisle and thirty-two more (Book Two Ch 20)* |
 | 21 Ashfall | Dawnday | The reach: forty-seven taken from the Shelf. Halla born |
 | 22 Ashfall | Driftday | The writ against the Shelf |
 | 23 Ashfall | Memoryday | The *Equity* at Null-Watch; Lisle posts the writ |
-| 24 Ashfall | Nullday | The last basket. Halvard Greer killed |
-| 26–27 Ashfall | Hearthday–Massday | *The strikers in the Slag-Town cutting (Book Two Ch 21)* |
-| 28 Ashfall | Stasisday | Registry Square, Sorting, the Lock, bin seven. Hetty Bram killed |
-| 30 Ashfall | Driftday | *Stonehold; that night, the Tremor Gap (Book Two Ch 23, 24)* |
-| 2–3 Frostmonth | Nullday–Rootday | Quist brought down to the Shelf; the lots drawn. *2 Frostmonth, dusk to midnight: the Writ is read at Cold Harbour, and the Synod splits (Book Two Ch 25, 26)* |
-| 4–5 Frostmonth | Hearthday–Massday | The rent discovered. Davey Pruett and Agathe Morrow returned |
-| 6 Frostmonth | Stasisday | The tenth. Bridie Cole and Pellam Quist dead. Battery Nine shelled; 94 killed |
+| 23–24 Ashfall | Memoryday–Nullday | *Sundown to first light: the storm on the Erg; the Legionnaires speak.* EQUITY. WATCH. *(Book Two Ch 20)* |
+| 24 Ashfall | Nullday | The last basket. Halvard Greer killed; Corvan Lisle and Clem Adair die. *The second Nullday of the Writ* |
+| 26–27 Ashfall | Hearthday–Massday | *The strikers in the Slag-Town cutting; on the 27th at ten o'clock the Legion is set on them, and nine are spent for thirty (Book Two Ch 21). The dead hour after the 27th: Echo III, on the* Kestrel*; Ilias and Aurelian on the train (Ch 22)* |
+| 28 Ashfall | Stasisday | Registry Square, Sorting, the Lock, bin seven. Hetty Bram killed. *Evening, at Nether Skarth: Carrow's dinner. Dinah Cope and Ansgar die (Book Two Ch 22)* |
+| 29 Ashfall | Dawnday | *Four buried standing at Nether Skarth. Ilias sells the place and the hour. Away at noon (Book Two Ch 22)* |
+| 30 Ashfall | Driftday | *Stonehold: the Sisters got over the pit, ten lost, Dilys Pennick paid. That night, into 1 Frostmonth, the Tremor Gap; Maddock Fenn loose (Book Two Ch 23, 24)* |
+| 2–3 Frostmonth | Nullday–Rootday | Quist brought down to the Shelf; the lots drawn. *2 Frostmonth, the third Nullday of the Writ: it is read at Cold Harbour at eleven minutes to midnight, and the Synod splits; 332 dead by dawn (Book Two Ch 25, 26). Sunrise on the 3rd: Casimir's carriage (Ch 27)* |
+| 4–5 Frostmonth | Hearthday–Massday | The rent discovered. Davey Pruett and Agathe Morrow returned. *The column on the Rift road. The 4th: Casimir writes to Kaelen (Book Two Ch 27). The 5th, dusk: the relief of '13 found (Ch 28)* |
+| 6 Frostmonth | Stasisday | The tenth. Bridie Cole and Pellam Quist dead. Battery Nine shelled; 94 killed. *The fifth hour of the afternoon: Kit Orrel has the range (Book Two Ch 28)* |
 | 7 Frostmonth | Dawnday | **The Visit.** Vaelen walks a mile alone and has no answer |
 | 8–13 Frostmonth | Driftday–Massday | The press runs to the hundred and thirty-first. Fen is last |
 | 15 Frostmonth | Dawnday | The Burning of Port Cantabile |
@@ -177,7 +184,7 @@ Worked: 19 Frostmonth → (12−1)×30 + 19 = **349**. (349 + 3) mod 8 = 0, +1 =
 | **30 Frostmonth** | **Stasisday** | **THE LONGEST NIGHT** |
 | 1 Stillmonth 420 | Dawnday | *(whatever is left of the morning after)* |
 
-*(Rows in italics are Book Two, Chapters 15 to 28: approved 30 Dec 2026, being drafted.)*
+*(Words in italics are Book Two, Echo II to Chapter 28, drafted 30 Dec 2026.)*
 
 **Note what 1 Stillmonth 420 is.** Whatever happens under the Organum, the next date in the calendar is New Year's Day, and it is a Dawnday, and it has been a Dawnday every year for ten thousand years. **Book Five's last chapter has a date whether or not anyone is alive to write it.**
 
