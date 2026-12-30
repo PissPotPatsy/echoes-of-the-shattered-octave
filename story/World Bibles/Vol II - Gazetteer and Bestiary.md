@@ -2,7 +2,7 @@
 ### Full Continental Gazetteer & The Complete Bestiary of the Dissonant
 
 *Companion to Volume I (Deep Lore, Cosmology, History, Culture, Factions & Horror). All coordinates, capitals and frequencies match the Master Reference Report. Naming conventions are internally consistent per realm — see Appendix C.*
-
+> **READ THIS FIRST (30 Dec 2026).** Written before Book Two was drafted. Outranked by the manuscripts, the rulings and Vols III to VII. Strike Calloway, the Under-Choirs and the Sustained, the Relay and its shadowless zone, the rendering yards and Chord-row, Vaelen's daughter, and Port Cantabile's six islands (Vol IV Book Three has the cliff town). The palettes, dialects, hazards and most of the bestiary stand.
 ---
 
 # BOOK ONE — THE CONTINENTAL GAZETTEER
@@ -13,7 +13,7 @@
 
 ## REALM I — THE RESONANT REACH
 ### *Growth & Root • 174 Hz • Spire of Living Arbor • Capital: Oakhaven*
-
+*Superseded: the Relay and its shadowless light (the vault is the Root); Oakhaven as a river city in four quarters; Mossbrook as signatory of the lease.*
 ### Sensory Palette
 **Sound:** everything rings. Axes on timber produce bell-tones. The Chlorophyll Flume makes a continuous low vowel, like a held *ohh*, audible three kilometers out. Birdsong here is in tune, which visitors find unbearable within a week.
 **Light:** green-filtered, dim at noon under canopy, and since the Relay collapse, **shadowless** across the northern third — a white, flat, migraine light with no direction to it.
@@ -22,7 +22,7 @@
 
 ### Settlements
 
-**OAKHAVEN** *(capital, pop. ~40,000 pre-collapse, ~26,000 now)*
+**OAKHAVEN** *(capital; a market town of a little over four hundred inside the Hedge in 419). Since 16 Harvestmonth 419 it is a wood (Vol V).*
 A river city of grown architecture — iron-bough trunks trained into halls over two centuries, roofed in slate, floored in packed earth that hums. Four quarters: **Reedside** (the wind-reed orchards and the Cantors' school where Lyra trained), **The Ladder** (terraced market stacked up the river bluff), **Quarry Gate** (Synod-occupied, barracked, hated), and **The Low Rings** (flooded lower city, abandoned since the Flume began over-pumping).
 
 Since Act I, Oakhaven's northern half sits in permanent shadowless twilight. People have not left. They have hung lamps, which do not help, and gone on working, which does.
@@ -39,10 +39,10 @@ Since Act I, Oakhaven's northern half sits in permanent shadowless twilight. Peo
 
 ### People You Can Use Today
 
-- **Reeve Alder Mossbrook** *(m, 60s)* — Head of the Reeve-Moot. Signed the quarry lease in 404 for a price that looked excellent. Has not slept properly since 412. Decent, ruined, and will cooperate with the party out of guilt while actively hiding the lease documents because they have his name on them.
+- **Reeve Alder Mossbrook** *(m, 60s)* — Head of the Reeve-Moot. Witnessed the lease Aldric Vance signed. Has not slept properly since 412. Decent, ruined, and will cooperate with the party out of guilt while actively hiding the lease documents because they have his name on them.
 - **Reeds-Miner Tomas** *(m, 40s)* — Canon NPC. Timber-cutter. The one who tells you the logs ring like bronze bells. Blunt, kind, three fingers missing — the fourth grew back wrong and he keeps it in a glove.
 - **Alchemist Rowena Pell** *(f, 50s)* — Canon NPC. Sells Resonant Moss Poultice. The best field-medic in the province and the only person who understands the overgrowth cases, which she does not call healing. She has a ledger of patients and a column headed *stopped?*
-- **Cantor-Master Ilse Brennan** *(f, 70s)* — Ran the Conservatory; taught Lyra. Lost her voice to the Debt of Overtone eleven years ago and now teaches by writing. The sight of her is a preview of Lyra's future and Lyra knows it.
+- **Cantor-Master Ilse Brennan** *(f, 78)* — Ran the Conservatory; taught Lyra. Lost her voice to the Debt of Overtone eleven years ago and now teaches by writing. The sight of her is a preview of Lyra's future and Lyra knows it. See Vol V.
 - **Sergeant Vause** *(f, 30s, Synod)* — Commands the Quarry Gate detachment. Professional, not cruel, has read the Relay reports and has concluded her superiors are lying. A recruitable or defectable antagonist.
 
 ### Local Powers
@@ -65,14 +65,14 @@ Soft, rural, musical. Greeting: *"Does it ring?"* — meaning *are you well.* An
 1. Rowena's locked ward. Nine patients who cannot stop healing. One of them is a child, and the family is grateful, and that is the scene.
 2. The Moot votes on whether to revoke the quarry lease, knowing the Synod will burn Oakhaven for it. Mossbrook has the deciding vote and the party has leverage on him.
 3. A Timber Compact strike turns into a massacre at Quarry Gate. Sergeant Vause is ordered to fire.
-4. Ilse Brennan writes Lyra a letter she will not read until Book Three.
+4. Ilse Brennan writes Lyra a letter she will not read until Book Four.
 5. The Deep Grove. The path changes behind them. Something under the roots is transmitting, and it is not in any key the Octave uses.
 
 ---
 
 ## REALM II — THE DAWNING HEIGHTS
 ### *Light & Clarity • 528 Hz • Solar Empyrean • Capital: Sol-Luminary*
-
+*Superseded: Calloway (the Patriarch was Severin Ashe), the Under-Choirs, the city as hung from the mountain. Sol-Luminary is white and empty since 25 Frostmonth 419.*
 ### Sensory Palette
 **Sound:** thin. Sound dies fast at four thousand meters. The dominant noise is the sky-chains — kilometer-long adamantine links creaking and *tolling* as the city sways. Dawn is audible as a rising chord that takes two hours.
 **Light:** overwhelming, white, mirrored, everywhere, and engineered to eliminate shadow. Visitors from the lowlands develop headaches, then nosebleeds, then a conviction they are being watched.
@@ -81,20 +81,20 @@ Soft, rural, musical. Greeting: *"Does it ring?"* — meaning *are you well.* An
 
 ### Settlements
 
-**SOL-LUMINARY** *(capital, pop. ~90,000)*
-Hung from the face of Mt. Lumina on sky-chains, suspended over four thousand meters of cloud. Six tiers, and your tier is your worth.
+**SOL-LUMINARY** *(capital; eighty-one thousand before the Fracture, a little over nineteen thousand in 417, 18,640 in Frostmonth 419; empty since 25 Frostmonth 419)*
+At least eleven tiers, hung from the Spire's flank on nine chains, and your tier is your worth.
 - **The Empyrean Tier** — the Sun-Altar, the Patriarchy, the Spire of Light. Access by pitch.
 - **The Mirror Walks** — the solar arrays. Two thousand workers polishing coherent death.
 - **The Chain-Yards** — where the sky-chains are maintained by crews on three-month contracts and a 1-in-9 mortality rate.
 - **The Under-Choirs** — four hundred bound singers, fed through tubes, rotated in shifts. Officially: *the Sustained Choir.* It is the single worst place in the published world and should be used exactly once, late.
 
-**SUN-PEAK VIGIL** *(640, 720)* — Mountain monastery of the old Choral Orthodoxy. Twelve clergy left. They know what is under the Altar. They have known for thirty-eight years.
+**SUN-PEAK VIGIL** *(640, 720)* — Mountain monastery of the old Choral Orthodoxy. Twelve clergy left. They know what is under the Altar. They have known for seven years.
 
 **THE CHALK CLIFFS** — Below the cloud deck. Shadow remnants crawl up them nightly. The Vigil rings a bell at dusk and the bell is the only thing that works.
 
 ### People You Can Use Today
 
-- **High Patriarch Oren Calloway** *(m, apparent 50s, dead since 397)* — Revived monarch, maintained on Living Glass, gloved at all audiences because his hands are glass to the elbow. Charming, warm, genuinely believes he is merciful. He authored the Rite of Pure Unison. He asks after your family and means it.
+- **STRUCK (the Patriarch is Severin Ashe; Vol III §A.1).** **High Patriarch Oren Calloway** *(m, apparent 50s, dead since 397)* — Revived monarch, maintained on Living Glass, gloved at all audiences because his hands are glass to the elbow. Charming, warm, genuinely believes he is merciful. He authored the Rite of Pure Unison. He asks after your family and means it.
 - **Sky-Dock Winchmaster Bardo** *(m, 50s)* — Canon NPC. Runs the tether-chains. Swears beautifully. Has lost nineteen men to jerking gravity tethers and keeps their tally cut into his winch housing.
 - **Sun-Smith's Assistant Neve** *(f, 20s)* — Canon NPC. Says the Pure Unison line. Her sister is in the Under-Choirs. She does not know; she thinks her sister took a posting.
 - **Abbess Coriel of Sun-Peak Vigil** *(f, 80s)* — Orthodoxy. Watched the Rite and did nothing. Will help the party, completely, instantly, at any cost to herself, and will not accept thanks.
@@ -114,11 +114,11 @@ The **High Patriarchy**, the **Flambeau** (Inquisition, itinerant but headquarte
 | 6 | **Pitch-check.** Access by Signature. A character with dissonance drift simply cannot open the door, publicly, in front of everyone. |
 
 ### Dialect
-Formal, Latinate, status-obsessed. Greeting: *"Light keep you true."* A high-born speaks a half-step above their natural pitch and it is audible and everyone pretends not to notice. **"Low-pitched"** is the worst insult in the city. To say someone **"casts"** means they cast a shadow — i.e. they are vulgar, provincial, real.
+Formal, Latinate, status-obsessed. The old upper-tier greeting: *"Light keep you true."* The Tiers now say *"Are you in the shade?"* and answer *"I'm in yours."* A high-born speaks a half-step above their natural pitch and it is audible and everyone pretends not to notice. **"Low-pitched"** is the worst insult in the city. To say someone **"casts"** means they cast a shadow — i.e. they are vulgar, provincial, real.
 
 ### Scene Hooks
-1. Neve asks the party to carry a letter to her sister at her new posting. They find the Under-Choirs.
-2. Calloway grants the party an audience, is gracious, offers them everything they want, and means it, and they have to say no.
+1. Neve asks the party to carry a letter to her sister at her new posting. They find the Under-Choirs. *(Struck with the Under-Choirs.)*
+2. *(Struck with Calloway.)* Calloway grants the party an audience, is gracious, offers them everything they want, and means it, and they have to say no.
 3. The Sun-Peak bell cracks. Dusk is in forty minutes.
 4. A Mirror Walk polisher goes blind and claims the light spoke to him. He repeats one phrase. It is in Cant.
 5. Seraphina is required to return home and re-swear the oaths she broke. The ceremony is public. Ignatius is required to officiate.
@@ -127,7 +127,7 @@ Formal, Latinate, status-obsessed. Greeting: *"Light keep you true."* A high-bor
 
 ## REALM III — FORGE-SPIRE CINDERHOLD
 ### *Heat & Purge • 285 Hz • Ignis Hearth • Capital: Cinderhold*
-
+*Superseded: only the Great Beat, which stopped on 18 Frostmonth 419. The city in winter is in Book Four Ch 8.*
 ### Sensory Palette
 **Sound:** the four-beat industrial pulse, everywhere, at sixty kilometers. People time their speech to it without noticing. **A character from Cinderhold pauses in rhythm for the rest of their life, anywhere in the world** — this is a great tell.
 **Light:** orange from below, black above. No sky. Soot-fall like grey snow.
@@ -138,20 +138,20 @@ Formal, Latinate, status-obsessed. Greeting: *"Light keep you true."* A high-bor
 
 **CINDERHOLD** *(capital, pop. ~120,000)*
 Eleven basalt tiers descending into a live caldera. Tier One is House nobility and clean air; Tier Eleven is indentured, 56°C ambient, and has no House.
-- **The Eleven Houses:** Varn, Stolk, Grieber, Achen, Mordach, Kell, Pell-Ruin, Hasp, Drummond, Varn-the-Lesser, and *(Tier Eleven has no House)*.
+- **The Eleven Houses:** Varn, Stolk, Grieber, Achen, Mordach, Kell, Pell-Ruin, Hasp, Drummond, Varn-the-Lesser, and *(Tier Eleven has no House)*. The guild seal shows ten small marks in a ring and one empty place. The empty place is Tier Eleven's.
 - **The Great Beat** — the central reverberation hammer. Cathedral-sized. Stopping it is unthinkable; it has stopped twice in two hundred years and both times are dated eras.
 - **The Sealed Gallery, Tier Eleven** — Siphon Harvester's engine. Works. Needs no glass. Sealed by House order in 416.
 
 **SLAG-TOWN SCRAPS** *(1080, 240)* — Shanty settlement on the tailings. Where the Unstrung labour goes. No census, no names on file, no protection.
 
-**THE THERMAL MARGIN** — Ring of geothermal drills outside the caldera. Where the Synod increased bore-pressure. Where Tier Three's nine hundred died in four seconds.
+**THE THERMAL MARGIN** — Ring of geothermal drills outside the caldera. Where the Synod increased bore-pressure. The raised pressure killed nine hundred on Tier Three in four seconds.
 
 ### People You Can Use Today
 
 - **House-Master Edda Varn** *(f, 60s)* — First among the Eleven. Hard, witty, utterly commercial, and the only person who can stop the Synod's munitions supply. Will do it for a price the party cannot pay and might, eventually, do it for free, which will cost her everything.
 - **Scrapper Muty** *(m, 30s)* — Canon NPC. Tier Three. Tells you about the F-sharp whistle. Lost his crew in 417 and survived by diving behind basalt, and talks about it constantly, loudly, because the alternative is thinking about it.
 - **Overseer Grieber the Younger** *(m, 20s)* — Runs Tier Eleven. Inherited it. Is horrified by it. Is doing nothing about it, yet.
-- **Furnace-Priest Kell** *(m, 50s)* — Orthodoxy-adjacent heretic who holds that heat is the only honest Anchor because it *consumes* and admits to consuming. Ignatius finds him infuriating and keeps coming back.
+- **Furnace-Priest Kell** *(m, about eighty)* — Orthodoxy-adjacent heretic who holds that heat is the only honest Anchor because it *consumes* and admits to consuming. Ignatius finds him infuriating and keeps coming back.
 - **Thessa, of no House** *(f, teens)* — Tier Eleven. Unstrung parentage. Knows the Sealed Gallery exists because she cleans the corridor outside it.
 
 ### Local Powers
@@ -173,7 +173,7 @@ Percussive, profane, abbreviated between hammer-falls. Greeting: *"Still standin
 ### Scene Hooks
 1. Thessa shows the party the Sealed Gallery and three Furnace Houses mobilise to stop them.
 2. Ignatius and Furnace-Priest Kell argue theology in a tavern while a boiler builds pressure behind them.
-3. The Great Beat stops. Nobody alive has heard it stop.
+3. The Great Beat stops. Nobody alive has heard it stop. *(USED: it stopped at the dead hour of 18 Frostmonth 419; Book Four Ch 8.)*
 4. Edda Varn offers to cut Synod munitions in exchange for one of the party staying as a House hostage. Permanently.
 5. A Tier Eleven collapse. Thirty workers behind a wall. The rescue requires venting Tier Ten, which will kill nine. Someone has to choose, and the book should not let them off.
 
@@ -181,7 +181,7 @@ Percussive, profane, abbreviated between hammer-falls. Greeting: *"Still standin
 
 ## REALM IV — THE IRON PEAKS / BASTION FORTIS
 ### *Mass & Inertia • 396 Hz • Adamantine Keystone • Capital: Fortis*
-
+*Superseded: nothing that is not marked below. The city in winter is in Vol V §1.*
 ### Sensory Palette
 **Sound:** rain on stone, wind through the Spine, and the **Sounders' rods** — a constant, distant, irregular tapping as patrols test the floor. The tapping stopping is the worst sound in the realm.
 **Light:** grey, wet, honest. Lamp-lit interiors with long shadows.
@@ -194,7 +194,7 @@ Percussive, profane, abbreviated between hammer-falls. Greeting: *"Still standin
 Carved into the mountain. The outer Bastion wall has held forty-two waves and counting. Below: the Lodestone Vaults, descending nine known levels.
 - **The Wall** — rain-swept battlements. Vignette 3's setting. Kaelen, Aegis, the Golem.
 - **The Weighing Hall** — where oaths are sworn against calibrated masses.
-- **The Deep Vaults** — eleven dormant Crystalline Golems. Three cracked past function. One going down.
+- **The Deep Vaults** — twelve Crystalline Golems: eight dormant, three cracked past function, one going down.
 
 **QUARRY-KEEP STONEHOLD** *(1260, 600)* — Lodestone extraction. Magnetic mist. The fault edge.
 **TREMOR BASIN** — Terrasque territory. Nobody builds here. Three settlements tried.
@@ -202,8 +202,8 @@ Carved into the mountain. The outer Bastion wall has held forty-two waves and co
 ### People You Can Use Today
 
 - **Compact-Marshal Hadda Steyn** *(f, 50s)* — Elected command. Has refused three Synod demands and expects to be killed for the fourth. Speaks in complete sentences and no more of them than necessary.
-- **Sounder-Captain Ulf Brenner** *(m, 40s)* — Leads the rod-walkers. Has lost eleven Sounders to soft floor. Describes the dead note as *"like tapping a drum with the skin off."*
-- **Quarry-Keep Guard Dalla** *(f, 30s)* — Canon NPC. Tells you knockback doesn't work in the lodestone pits.
+- **Sounder-Captain Ulf Garrow** *(m, 40s)* — Leads the rod-walkers. Has lost eleven Sounders to soft floor. Describes the dead note as *"like tapping a drum with the skin off."* *(Dead, 17 Frostmonth 419; Book Four Ch 1.)*
+- **Sounder Dalla** *(f, 30s)* — Canon NPC. Tells you knockback doesn't work in the lodestone pits.
 - **Vault-Warden Orm** *(m, 70s)* — Keeps the register of the twelve Golems. Has marked one *AMBULATORY — DESCENDING* and has reported it four times and been ignored four times.
 - **Deep Consortium Factor Rike** *(m, 60s)* — Lodestone cartel. Could end the war by refusing to sell. Will not. Contracts.
 
@@ -234,7 +234,7 @@ Flat, literal, understated. Greeting: *"You're heavy?"* — *are you sound, are 
 
 ## REALM V — THE SHIFTING DUNES
 ### *Time & Stasis • 417 Hz • Chrono-Dial of the Sands • Capital: Sandglass Bazaar*
-
+*Superseded: the Maw as the reader of the Dial. The Dial reads itself (Book Four Ch 8).*
 ### Sensory Palette
 **Sound:** the Erg *chords*. Dunes moving produce sustained intervals; a storm is a scream in a key, and locals can name the key and tell you how bad it will be. Under the hemisphere, the sand's voice is broken into a soft white hiss.
 **Light:** brutal, white-gold, refracted through two kilometers of acoustic glass into faint rainbow seams across every surface.
@@ -254,11 +254,11 @@ Under the hemisphere. The greatest market on the continent.
 
 ### People You Can Use Today
 
-- **Dial-Keeper Yusra al-Mahrek** *(f, 50s)* — Custodian of the Chrono-Dial. Technically a civil servant; practically the closest thing the Dunes has to a head of state. Knows the Dial is being *read* rather than drained and has told exactly one person.
+- **Dial-Keeper Yusra al-Mahrek** *(f, 70)* — Custodian of the Chrono-Dial. Technically a civil servant; practically the closest thing the Dunes has to a head of state. Knows the Dial is being *read* rather than drained and has told exactly one person.
 - **Collegium Proctor Sahim** *(m, 40s)* — Certifies Signatures. Neutral to the point of obscenity. Will certify a Synod warrant and a forged passport in the same hour and see no tension in it.
 - **House-Factor Delmi Kass** *(f, 30s)* — Stasis crate magnate. Will store anything. Has stored people. Has a client list that is the single most dangerous document in the Dunes.
 - **Caravan-Master Oric** *(m, 60s)* — Runs the Silk & Silica Way. Has crossed the Erg two hundred times and is on his fourth set of scheduled mourning for the same wife, which his culture finds shameful.
-- **"The Scheduled Woman," Hanne of Mirage Rest** *(f, 30s, deceased Measure 418)* — The receipt-wound case. Her nine-day journal exists. It is in the Collegium archive. It should be read aloud in a scene.
+- **"The Scheduled Woman," Hanne of Mirage Rest** *(f, 30s, deceased 416)* — The receipt-wound case. Her nine-day journal exists. It is in the Collegium archive. It should be read aloud in a scene.
 
 ### Local Powers
 The **Mercantile Houses**, the **Chrono-Dial Custodianship**, the **Tuners' Collegium**, and the **Caravan Compacts**.
@@ -279,15 +279,15 @@ Precise, contractual, courteous. Greeting: *"For how long?"* — a real question
 ### Scene Hooks
 1. Dial Day. Every contract in the province expires at once and the party's safe passage is one of them.
 2. Delmi Kass's client list. Someone paid to have a *person* stored, and the crate is still sealed, and the term expires this week.
-3. Tide-Weaver finds the signature in the Dial. It is coming from the Maw. He has to tell someone, and the only person who will believe him is Sable.
-4. Hanne's journal, read in full. Nine entries. The last one is four words.
+3. Tide-Weaver finds the signature in the Dial. He thinks it is coming from the Maw. (It is the Dial itself.) He has to tell someone, and the only person who will believe him is Sable.
+4. Hanne's journal, read in full. Nine entries. The last one is four words. *(PART USED: Yusra tells it in outline, Book Four Ch 8. The nine entries are still unwritten.)*
 5. The party must cross the Erg during a storm and Oric names the key, and the key is a tritone, and he turns the caravan around and will not be argued with.
 
 ---
 
 ## REALM VI — THE TEMPEST ARCHIPELAGO
 ### *Velocity & Drift • 639 Hz • Capital: Port Cantabile*
-
+*Superseded: the six islands, the Compact House and Isolde Fenn. Port Cantabile is a cliff town under Oona Salt and the Articles (Vol IV, Book Three).*
 ### Sensory Palette
 **Sound:** the reefs sing, and they change key with the tide, so the *pitch of the ocean tells you the hour.* Carillon rigging harps in the wind. Gulls, rope, bell-buoys.
 **Light:** blinding and mobile — sun off water, constantly moving across every ceiling.
@@ -296,11 +296,11 @@ Precise, contractual, courteous. Greeting: *"For how long?"* — a real question
 
 ### Settlements
 
-**PORT CANTABILE** *(capital, pop. ~45,000 across six islands)*
+**PORT CANTABILE** *(capital, pop. ~45,000 across six islands)* *(Superseded: a cliff town above a harbour, climbed by the Salt Stair; Vol IV, Book Three.)*
 Strung together with rope bridges and carillon masts.
 - **The Jetty** — Vignette 4's setting. Rotting, salt-slick, where Vane and Vesper talk.
 - **The Compact House** — forty-one chairs, one per captain, one annual gathering.
-- **The Broadsheet Row** — the only free press on the continent. Four papers, all libellous, one occasionally correct.
+- **The Broadsheet Row** — the only free press on the continent. Four papers, all libellous, one occasionally correct. *(Kept. The* Cantabile *serial in the Library is it.)*
 - **The Attic Stations** — pirate chime-network operators broadcasting numbers stations to the resistance. *(Diegetic home of the tuner minigame.)*
 
 **DRIFTWOOD CAY** *(140, 360)* — Salvage town. Where dissolved hulls come ashore as blue jelly.
@@ -311,8 +311,8 @@ Strung together with rope bridges and carillon masts.
 
 - **Compact-Chair Isolde Fenn** *(f, 50s)* — Elected speaker of the forty-one. Hates the job. Excellent at it. Would rather be sailing and says so hourly.
 - **Vesper** *(canon)* — Returned. Twin daggers of crystallized vacuum. Sardonic, exhausted, and does not know her trench was a Synod bore.
-- **Broadsheet-man Cosimo Pell** *(m, 30s)* — Published the Whisper-Grove story. Is why anyone outside the Synod knows. Has survived four assassination attempts and is insufferable about all four.
-- **Station-Keeper Wren** *(f, teens)* — Attic numbers-station operator. Fourteen. Has been doing this for two years. Her hands shake on the dial and that shake is in every transmission the resistance receives.
+- **Broadsheet-man Cosimo Pell** *([PROPOSED]; see Vol IV, Book Three, on his surname)* *(m, 30s)* — Published the Whisper-Grove story. Is why anyone outside the Synod knows. Has survived four assassination attempts and is insufferable about all four.
+- **Station-Keeper Isla** *(f, teens)* — Attic numbers-station operator. Fourteen. Has been doing this for two years. Her hands shake on the dial and that shake is in every transmission the resistance receives.
 - **Reef-Reader Auld Bessa** *(f, 80s)* — Can name the sea's key by ear. The last of a trade. Has two apprentices and neither is good enough.
 
 ### Local Powers
@@ -329,12 +329,12 @@ The **Corsair Compacts**, the **Free Rigging**, the **Broadsheet Row**, the **Re
 | 6 | **Open-deck run.** Anyone sprinting invites the stutter. Children are taught not to. |
 
 ### Dialect
-Polyglot, rhythmic, profane, shanty-inflected. Greeting: *"What's she singing?"* — what key is the tide. Debt is sacred: **"I'm chorus to you"** means *I owe you and I will pay.* **"Cut the hawser"** has become, since 418, a continental idiom for an unforgivable correct decision, and **Vane cannot go anywhere without hearing it.**
+Polyglot, rhythmic, profane, shanty-inflected. Greeting: *"What's she singing?"* — what key is the tide. Debt is sacred: **"I'm chorus to you"** means *I owe you and I will pay.* **"Cut the hawser"** has become, since 414, a continental idiom for an unforgivable correct decision, and **Vane cannot go anywhere without hearing it.**
 
 ### Scene Hooks
-1. Wren's hands shake and a frequency is mis-dialed and a resistance cell dies.
+1. Isla's hands shake and a frequency is mis-dialed and a resistance cell dies.
 2. The Great Race at the Drift feast — forty-one captains, one course, and a Synod frigate in the channel.
-3. The party find Siphon Site 9's survey charts. Vane is in the room.
+3. The party find Siphon Site 9's survey charts. Vane is in the room. *(USED: Oona has the survey; Book Four Ch 2.)*
 4. Auld Bessa's apprentices fail their reading and a convoy is lost, and she has to decide whether to go to sea again at eighty.
 5. The Compact votes on whether to join the war. Twenty-one to twenty. Fenn has the casting vote.
 
@@ -342,7 +342,7 @@ Polyglot, rhythmic, profane, shanty-inflected. Greeting: *"What's she singing?"*
 
 ## REALM VII — THE SPECTRAL WOODS
 ### *Memory & Entropy • 741 Hz • Weeping Canopy • Capital: Whisper-Grove*
-
+*Superseded: the Cloister that got out in time, 421 as the end of the loops, and the Veil as the hunter. The Woods in winter are in Vol V §3.*
 > **Writing note.** This realm is the book's atrocity. Everything here should be quiet, slow, and specific. No monsters in the foreground. The horror is administrative and human.
 
 ### Sensory Palette
@@ -359,7 +359,7 @@ Sunken marble plazas, lilac mist, a kilometre-high spire of fused wood and cryst
 - **The Loop Quarters** — residential. People are *in their homes*. Doors are open. Meals are on tables, three years old.
 - **The Cordon** — Synod containment. "Restorative administration." Four checkpoints, no one admitted, no one leaving because no one thinks to.
 
-**CLOISTER OF THE LOST CHOIR** *(860, 490)* — Pre-Silencing monastery. The only building in the realm that was *evacuated in time*, because one sub-prior believed the warning. Thirty-one people. They are elsewhere now and none of them have recovered.
+**CLOISTER OF THE LOST CHOIR** *(860, 490)* — A charitable choir-school on the Cloister road. Its children were taken in one hour under Requisition 44, Ashfall 416.
 
 **THE MAUSOLEUM OF CHORDS** *(700, 620)* — Dungeon D5. Not a tomb. A holding cell. The silencing labyrinth is the only thing keeping ten thousand years of conscious archived dead from being audible to the living.
 
@@ -369,12 +369,12 @@ Sunken marble plazas, lilac mist, a kilometre-high spire of fused wood and cryst
 
 - **"—and I'll fetch the other one"** *(f, apparent 40s)* — Stands in a doorway. Has said this for three years. In 416 it was nine words.
 - **"Mira, the kettle"** *(m, apparent 60s)* — The only loop in the Grove containing a name. Relief workers in 416 tried to find Mira. They did not.
-- **"Four, and then we go"** *(child, apparent 9)* — Has not aged. Aging requires memory of having been younger.
-- **Sub-Prior Edrin Calloway** *(m, 50s)* — Evacuated the Cloister. Distant kin to the High Patriarch, which is why his warning reached him. Has spent three years trying to atone for saving thirty-one people and not seventy-four thousand.
+- **"Four, and then we go"** *(child, apparent 12)* — Has not aged. Aging requires memory of having been younger.
+- *(Superseded; nobody got out.)* **Sub-Prior Edrin Calloway** *(m, 50s)* — Evacuated the Cloister. Distant kin to the High Patriarch, which is why his warning reached him. Has spent three years trying to atone for saving thirty-one people and not seventy-four thousand.
 - **Cordon-Captain Reyes** *(m, 40s, Synod)* — Commands containment. Rotates his troops every three weeks because longer and they stop eating. Files honest reports. They are not read.
 
 ### Local Powers
-None. The **Synod Cordon**, the **looting crews**, and the **Silent Veil** — who are hunting the Great Tome, not Sable.
+None. The **Synod Cordon**, the **looting crews**, and the **Office of the Catalogue**, which is hunting the Ledger.
 
 ### Hazard Table — The Woods
 | d6 | Hazard |
@@ -390,9 +390,9 @@ None. The **Synod Cordon**, the **looting crews**, and the **Silent Veil** — w
 *There is no living dialect.* The loops preserve pre-416 Grove speech: formal, warm, full of diminutives, a language of people who liked each other. Reading a transcript of the loops is reading a town's last ordinary afternoon.
 
 ### Scene Hooks
-1. Sable reads the shortening curve aloud. 421. Two years.
+1. Sable reads the shortening curve aloud. 421. Two years. *(USED, and recalculated: the curve reaches zero on 30 Frostmonth 419; Book Four Ch 3.)*
 2. A party member's name goes missing from another party member's mouth.
-3. The Cloister survivors. Thirty-one people who got out and cannot be glad.
+3. *(Superseded.)* The Cloister survivors. Thirty-one people who got out and cannot be glad.
 4. The looters are selling bone-chime. One of the chimes answers to a name someone in the party knows.
 5. Reyes offers the party his unread reports. All three years of them.
 
@@ -400,7 +400,7 @@ None. The **Synod Cordon**, the **looting crews**, and the **Silent Veil** — w
 
 ## REALM VIII — THE CONTINENTAL RIFT & THE MAW
 ### *Decay & Silence • 852 Hz • Capital: Null-Watch*
-
+*Superseded: the yards, the Chord-row, Vaelen's service and daughter, the rotating command and the lead walls. The Watch as written is in Vol VI §1.*
 ### Sensory Palette
 **Sound:** line-talk. Constant, compulsory, meaningless human conversation in every corridor, because silence is a disciplinary offence. Under it, wind off the Rift, which has no pitch at all and is the only soundless wind in the world. At dawn: the dampening cannons. **The Morning Refusal.**
 **Light:** lead-grey, low, always about to rain. The Maw itself is not dark — looking at it is described as *forgetting that you were looking.*
@@ -409,27 +409,27 @@ None. The **Synod Cordon**, the **looting crews**, and the **Silent Veil** — w
 
 ### Settlements
 
-**NULL-WATCH GARRISON** *(capital, pop. ~8,000 under arms, ~2,000 condemned)*
-Lead ramparts above the lip. A posting, a prison, and a monastery depending on your gate.
+**NULL-WATCH GARRISON** *(capital; the books give no strength)*
+Obsidian and lead above the lip: four miles of wall, forty batteries. A posting, a prison, and a monastery depending on your gate.
 - **The Ramparts & the Dampening Batteries** — fire every dawn, forever.
-- **The Rendering Yards** — Grade V Signature Glass production. The Chord-row: nine vitrified people, standing, conscious, forty-plus years. *Vaelen's daughter is third from the left.*
+- **STRUCK (Vol III §A.1).** **The Rendering Yards** — Grade V Signature Glass production. The Chord-row: nine vitrified people, standing, conscious, forty-plus years. *Vaelen's daughter is third from the left.*
 - **The Talking Halls** — barracks. Line-talk never stops. New arrivals cannot sleep for a month.
 
-**REDOUBT ZERO** *(1350, 450)* — Forward position. Closest permanent structure to the Maw. Ninety-day rotations, strictly enforced. Vaelen stayed longer.
+**REDOUBT ZERO** *(1350, 450)* — Forward position. Closest permanent structure to the Maw. Ninety-day rotations, strictly enforced.
 **THE MAW LIP** *(1430, 320)* — Dungeon D6, the Cataclysm Singularity. Null-Amalgam territory.
 
 ### People You Can Use Today
 
 **Convention: Null-Watch personnel use rota numbers in service, because names invite the Quiet.** Officers earn back their names at discharge. Most do not discharge.
 
-- **Supreme Arbiter Vaelen** *(canon)* — Former Null-Watch command. Stayed past rotation. Heard the Maw use his daughter's name. Crowned with eight siphoning needles. Soothing, reasonable, and quoting something.
-- **Garrison-Commander Nine-Four ("Ferris")** *(f, 40s)* — Ninety-one days in post, one past rotation, and everybody has noticed.
-- **Battery-Sergeant Two-Eleven** *(m, 50s)* — Has fired the Morning Refusal for nineteen years and has never once missed a dawn, including the morning his brother went to listen.
-- **Yard-Overseer Hoyt** *(m, 60s)* — Runs the rendering. Keeps the Chord-row clean and dusted. Talks to them. Believes this is kindness. It might be.
-- **Chaplain of the Hollow Sermon** *(name expunged, executed 318)* — Dead three hundred years, and his text is in every footlocker in the garrison, and command knows, and command stopped confiscating it in 411.
+- **STRUCK (his service and his daughter; Vol III §A.1).** **Supreme Arbiter Vaelen** *(canon)* — Former Null-Watch command. Stayed past rotation. Heard the Maw use his daughter's name. Crowned with eight siphoning needles. Soothing, reasonable, and quoting something.
+- *(Superseded: the Watch is General Theresa Ward's, and 94 was Elric Orrel, her voice, killed 6 Frostmonth 419.)* **Garrison-Commander Nine-Four ("Ferris")** *(f, 40s)* — Ninety-one days in post, one past rotation, and everybody has noticed.
+- **Battery-Sergeant Two-Eleven** *(m, 50s)* — Has fired the Morning Refusal since the first night, six years, and has never once missed a dawn, including the morning his brother went to listen.
+- **STRUCK with the yards.** **Yard-Overseer Hoyt** *(m, 60s)* — Runs the rendering. Keeps the Chord-row clean and dusted. Talks to them. Believes this is kindness. It might be.
+- **Chaplain of the Hollow Sermon** *(name expunged, executed 318)* — Dead a hundred years, and his text is in every footlocker in the garrison, and command knows, and command stopped confiscating it in 411.
 
 ### Local Powers
-**Garrison Command**, the **Rendering Directorate**, and the **Hollow Chorus** — which is not an outside faction here. It is *roughly forty percent of the garrison.*
+**Garrison Command**, and the **Quiet Faith** (once called the Hollow Chorus here; merged 30 Dec 2026), whose Hollow Sermon is read at the Watch by men who still have their tongues.
 
 ### Hazard Table — The Rift
 | d6 | Hazard |
@@ -447,15 +447,15 @@ Compulsively verbose. Greeting: *"Keep talking."* Farewell: *"Keep talking."* A 
 ### Scene Hooks
 1. The Morning Refusal, written from the inside of the battery, once, in full.
 2. Ferris is one day past rotation. Then two.
-3. Hoyt dusts the Chord-row and talks to them, and one of them tracks him, and he says *"I know, love,"* and keeps dusting.
+3. *(Struck with the yards.)* Hoyt dusts the Chord-row and talks to them, and one of them tracks him, and he says *"I know, love,"* and keeps dusting.
 4. The party finds the Hollow Sermon in a dead man's footlocker and reads it, and it is good, and that is the problem.
-5. Vaelen's recruitment attempt — directed not at Kaelen but at **Sable**, with an offer she has no counter-argument for: *an ending that is recorded, and then rests.*
+5. *(As written, his letter goes to Kaelen; Book Three Ch 10.)* Vaelen's recruitment attempt — directed not at Kaelen but at **Sable**, with an offer she has no counter-argument for: *an ending that is recorded, and then rests.*
 
 ---
 
 # BOOK TWO — THE COMPLETE BESTIARY OF THE DISSONANT
 
-> **Universal rules.** Cacophony entities perceive *pitch*, not light. Stillness and silence are invisibility; **fear has a pitch**, so hiding works only if you can manage yourself. They prefer *meaning* to volume — a spoken name draws more than a scream. They cannot be killed, only **resolved**: forced into a consonant interval until they stop being an error. A "resolved" entity does not die. It *stops having been*, and everyone present forgets a little of the fight.
+> **Universal rules.** Cacophony entities perceive *pitch*, not light. Stillness and silence are invisibility; **fear has a pitch**, so hiding works only if you can manage yourself. They prefer *meaning* to volume — a spoken name draws more than a scream. Glass shot breaks them. A Cantor or a tuned bell can also **resolve** them: force them into a consonant interval until they stop being an error. Breaking is loud and draws more; resolving is quiet and costs the singer.
 
 ## CLASS I — RESOLVABLES *(common dissonance fauna; the infantry)*
 
@@ -470,7 +470,7 @@ Compulsively verbose. Greeting: *"Keep talking."* Farewell: *"Keep talking."* A 
 
 **BEAT-WOLVES** — Pack, Caldera only. Adapted to the Great Beat. They attack *on* the four-count and are therefore perfectly predictable, which is the only reason Cinderhold survives them. When the Great Beat skips, they do not, and that four-second desynchronization has killed more Cinderholders than the wolves themselves.
 
-**MIRE-DRONES** — Reach wetlands. Low, wallowing, bovine-sized. Emit a continuous 60 Hz drone that induces nausea and despair in a 200m radius. Not aggressive. Not avoidable. Villages downwind of a drone herd have the highest suicide rate in the province and nobody connected the two until Measure 414.
+**MIRE-DRONES** — Reach wetlands. Low, wallowing, bovine-sized. Emit a continuous 60 Hz drone that induces nausea and despair in a 200m radius. Not aggressive. Not avoidable. Villages downwind of a drone herd have the highest suicide rate in the province and nobody connected the two until 414.
 
 **SILICA ADDERS** — Dunes. Living glass serpents formed in singing sand. Their strike injects a *pitch* rather than venom: the bite site begins sounding, loudly, and will not stop, and every Cacophony entity within ten kilometers now has a beacon.
 *Horror beat:* the bitten party member must be left behind, or gagged — which doesn't work, because the sound isn't coming from their mouth.
@@ -519,7 +519,7 @@ Compulsively verbose. Greeting: *"Keep talking."* Farewell: *"Keep talking."* A 
 **FEEDBACK ANGELS** — Sol-Luminary and the high cliffs. What a Sky Choir singer becomes when they die in Unison. Standing waves shaped like people with too many wings, all sounding, none matching. They do not attack. They **join in**, and anything singing with them vitrifies from the throat outward over roughly four minutes.
 *Horror beat:* they are drawn to children's voices. Sol-Luminary schools teach silence before they teach letters.
 
-**THE SUSTAINED** — Under-Choir singers who died bound and could not stop. They remain in the under-choirs. They hold the pitch. **The Mirror Walks still run on them**, and the Choir-Warden's replacement schedule has quietly stopped needing to replace anyone, and nobody in the Patriarchy has asked why.
+**THE SUSTAINED** — **STRUCK with the Under-Choirs.** Under-Choir singers who died bound and could not stop. They remain in the under-choirs. They hold the pitch. **The Mirror Walks still run on them**, and the Choir-Warden's replacement schedule has quietly stopped needing to replace anyone, and nobody in the Patriarchy has asked why.
 
 **NULL-TIDE** — Archipelago. A moving zone of forgotten surface tension, 200–900m across, drifting with the current. Not alive. Absolutely predatory in effect. Ships enter and become jelly; crews do not float.
 *Resolve:* none. Read the water. Auld Bessa can hear it. Her apprentices cannot.
@@ -547,7 +547,7 @@ Compulsively verbose. Greeting: *"Keep talking."* Farewell: *"Keep talking."* A 
 
 **PYRAXIS** *(Caldera Core, 6,400 HP)* — Ash-Wing Sovereign. Takes flight at 50%. 800-degree thermite breath. Has nested in the Caldera for nine hundred years and predates the Synod, the Orthodoxy, and arguably the Compact of Stone. **It was here before the drills and it is furious about them specifically.**
 
-**SIRENA** *(Siren Reefs, 5,200 HP)* — Drowned Empress. Siren Chord charms frontliners; summons tidal waves. Was a Reef-Reader. The last one who could hear the whole ocean, which is more than a person is built for.
+**SIRENA** *(Siren Reefs, 5,200 HP)* — Drowned Empress. Siren Chord charms frontliners; summons tidal waves. DEAD: broken on 7 Ashfall 419 (Book Two Ch 5). Was a Reef-Reader. The last one who could hear the whole ocean, which is more than a person is built for.
 
 **TERRASQUE** *(Tremor Basin, 4,800 HP)* — Burrows every 15s; surfaces under the highest damage dealer. Three settlements have tried to build in its basin. The ruins are all at the same depth.
 
@@ -566,7 +566,7 @@ Compulsively verbose. Greeting: *"Keep talking."* Farewell: *"Keep talking."* A 
 | Cinderhold | Germanic, industrial, House-suffixed | Varn, Grieber, Stolk, Edda, Muty, Kell |
 | Iron Peaks | Blunt Norse-Germanic, one-syllable preferred | Steyn, Ulf, Orm, Dalla, Rike, Hadda |
 | Shifting Dunes | Levantine/Persianate, patronymic | al-Mahrek, Sahim, Yusra, Oric, Delmi Kass |
-| Tempest Archipelago | Polyglot maritime, borrowed everything | Fenn, Cosimo Pell, Isolde, Wren, Bessa |
+| Tempest Archipelago | Polyglot maritime, borrowed everything | Fenn, Cosimo Pell, Isolde, Isla, Bessa |
 | Spectral Woods | **No living names.** Loop-designations only | *"—and I'll fetch the other one"* |
 | The Rift | **Rota numbers.** Names returned at discharge | Nine-Four, Two-Eleven, Hoyt, Ferris |
 
@@ -578,14 +578,14 @@ A fast reference for which revelation belongs in which book.
 
 | Reveal | Earliest | Why |
 |---|---|---|
-| The Relay Network | Book One, Act I | Needed to make the Oakhaven collapse land |
+| ~~The Relay Network~~ (struck) | Book One, Act I | Needed to make the Oakhaven collapse land |
 | Signatures / identity is pitch | Book One, early | Everything else depends on it |
 | The Echo no longer catches | Book One, mid | Establishes the cost before any death matters |
 | Grade V glass / what legionnaires are | Book One, late | Turns the Synod from oppressor to atrocity |
-| The Under-Choirs | Book Two | Needs Seraphina and Ignatius both present |
-| Siphon Site 9 / Vesper's trench | Book Two or Three | Only when Vane can survive knowing |
-| The shortening loops / 421 | Book Two | Gives the Woods a clock |
-| The Chord-row is conscious | Book Three | Must land before Vaelen's motive |
-| Vaelen's daughter | Book Four, very late | The argument, not the twist |
+| ~~The Under-Choirs~~ (struck) | Book Two | Needs Seraphina and Ignatius both present |
+| Siphon Site 9 / Vesper's trench | DONE, Book Four Ch 2 | Only when Vane can survive knowing |
+| The shortening loops / 30 Frostmonth 419 | DONE, Book Four Ch 3 | Gives the Woods a clock |
+| ~~The Chord-row is conscious~~ (struck) | Book Three | Must land before Vaelen's motive |
+| ~~Vaelen's daughter~~ (struck) | Book Four, very late | The argument, not the twist |
 | The Ninth Anchor doctrine | Book Four / final act | It is the ending's mechanism |
 | The Veil Account (the Octave is a gag) | **Never confirmed** | Leave it standing |

@@ -83,13 +83,13 @@ The calendar was not designed to produce these. They fall out of it.
 
 ## 5. HOURS — RULING, and a register tell
 
-**Strike the eight bells.** The old *day divided into eight bells struck by the nearest carillon* does not match a single usage in the manuscript and should go the way of the month-names.
+Strike the town carillon's eight bells. The Church, scholars' houses and the Umbral Tiers keep bells of their own, and count by them; the Reach has none.
 
 What the manuscript actually does, consistently:
-- **Hours of the morning** count from midnight. *The eighth hour of the morning* is eight o'clock.
+- **Hours of the morning** count from midnight. *The eighth hour of the morning* is eight o'clock. That is the clock, and the cities. The Reach, the Watch and every ship count the morning from first light.
 - **Hours of the afternoon and evening** count from noon. *The fourth hour of the afternoon*; *the sixth hour*, which is dusk in Frostmonth.
 - **Hours of the night** count from full dark, and are given bare. *The first hour of the night*, then *the third*, *the fourth*, *the fifth* — and then dawn.
-- **The dead hour** is the hour before dawn. It is a name, not a number, and it is when things come.
+- **The dead hour** is the black stretch that begins about three hours after midnight. It is a name, not a number, and it is when things come. In winter some four hours of dark still lie between it and dawn, and it belongs to the evening before it.
 
 ### The tell — [PROPOSED], and free
 **The Organum counts from the clock. The Watch counts from the dark.**
@@ -121,7 +121,7 @@ Clerks, Justiciars and the Office say *the eighth hour of the morning*. Null-Wat
 | 21 Frostmonth | Massday | Massday | Bk 4 Ch4 |
 | 30 Frostmonth | Stasisday | the Longest Night | Vol V, as ruled |
 
-**Seventeen of seventeen.** The calendar is not retrofitted to the manuscript; the manuscript turns out to have been internally consistent all along, and this is the system it was unknowingly using.
+**Seventeen of seventeen.** The calendar is not retrofitted to the manuscript; the manuscript turns out to have been internally consistent all along, and this is the system it was unknowingly using. *(Rechecked 30 Dec 2026 by script: every weekday paired with a full date in Books Two, Three and Four is right, and so is Book One's, once Leaffall is counted from the sixth; see Vol VII (b).)*
 
 ### How to date any scene
 1. **Day of year** = (month number − 1) × 30 + day.
@@ -135,24 +135,49 @@ Worked: 19 Frostmonth → (12−1)×30 + 19 = **349**. (349 + 3) mod 8 = 0, +1 =
 
 | Date | Day | Event |
 |---|---|---|
-| Harvestmonth | — | The Greening of Oakhaven; the *Kestrel* out; the Grove rings itself at the shaft-head |
+| 6 Harvestmonth | Nullday | Book One opens. Ruth Madder's daughter is born |
+| 16 Harvestmonth | Hearthday | The Rite; the Greening of Oakhaven; the rope; the *Kestrel* out |
+| 21 Harvestmonth | Memoryday | The *Kestrel* at Whisper-Grove (Leaffall the sixteenth) |
+| 22 Harvestmonth | Nullday | The Malting; the cutter chase; the coda. The writ is sealed |
+| 23 Harvestmonth | Rootday | The writ is read at the Mausoleum. Book One ends |
+| 4 Ashfall | Stasisday | The *Bitter Nancy*; the Salt Stair. Coll Madder dies |
+| 5–7 Ashfall | Dawnday–Memoryday | Three dives. Pell lost on the 6th; the Chime broken on the 7th |
+| 8 Ashfall | Nullday | The counting-house; the Mole-head. Vane and Vesper |
+| 9 Ashfall | Rootday | Ormond Dace dropped; Merret Salt's bottle |
+| 10 Ashfall | Hearthday | To Sol-Luminary |
+| Ashfall, second week | — | The Grove of Oakhaven rings itself round the old survey shaft |
 | 13 Ashfall | Dawnday | The Restoration on Mount Lumina. Lyra's voice goes |
+| 15 Ashfall | Memoryday | The Hanging Water. Jonah Pennick dies in the dead hour. *At first light, on the viaduct, Jory Quill delivers the Engine Writ and stops (Book Two Ch 15)* |
+| 19 Ashfall | Massday | The *Kestrel* at Null-Watch |
+| 19–20 Ashfall | Massday–Stasisday | *The column at Veridia (Book Two Ch 18, 19)* |
+| 21 Ashfall | Dawnday | The reach: forty-seven taken from the Shelf. Halla born |
+| 22 Ashfall | Driftday | The writ against the Shelf |
 | 23 Ashfall | Memoryday | The *Equity* at Null-Watch; Lisle posts the writ |
 | 24 Ashfall | Nullday | The last basket. Halvard Greer killed |
+| 26–27 Ashfall | Hearthday–Massday | *The strikers in the Slag-Town cutting (Book Two Ch 21)* |
 | 28 Ashfall | Stasisday | Registry Square, Sorting, the Lock, bin seven. Hetty Bram killed |
-| 2–3 Frostmonth | Nullday–Rootday | Quist brought down to the Shelf; the lots drawn |
+| 30 Ashfall | Driftday | *Stonehold; that night, the Tremor Gap (Book Two Ch 23, 24)* |
+| 2–3 Frostmonth | Nullday–Rootday | Quist brought down to the Shelf; the lots drawn. *2 Frostmonth, dusk to midnight: the Writ is read at Cold Harbour, and the Synod splits (Book Two Ch 25, 26)* |
 | 4–5 Frostmonth | Hearthday–Massday | The rent discovered. Davey Pruett and Agathe Morrow returned |
 | 6 Frostmonth | Stasisday | The tenth. Bridie Cole and Pellam Quist dead. Battery Nine shelled; 94 killed |
 | 7 Frostmonth | Dawnday | **The Visit.** Vaelen walks a mile alone and has no answer |
 | 8–13 Frostmonth | Driftday–Massday | The press runs to the hundred and thirty-first. Fen is last |
 | 15 Frostmonth | Dawnday | The Burning of Port Cantabile |
 | 16 Frostmonth | Driftday | The company parts at Null-Watch: four teams, seven Anchors |
+| 17 Frostmonth | Memoryday | Fortis: Ulf Garrow dies. Lyra set down on the Greenroot road |
 | 18 Frostmonth | Nullday | The Keystone asks. **That night every leaf in Oakhaven falls at once** |
 | 19 Frostmonth | Rootday | Sable reaches Whisper-Grove; Lyra reaches Oakhaven |
 | 20 Frostmonth | Hearthday | The Cay; Bettany dies. The Grove is asked and sung down |
 | 21 Frostmonth | Massday | Site Nine. Ilse Brennan stays in the Root-vault |
+| 22 Frostmonth | Stasisday | Lyra's company climbs to Sol-Luminary; Kaelen and Tobiah at Cinderhold |
+| 23 Frostmonth | Dawnday | The Blade asks in words. The Ignis Hearth |
+| 24 Frostmonth | Driftday | Severin Ashe dies at sunrise. The fall-chains. Kaelen at Sandglass |
+| 25 Frostmonth | Memoryday | In the dead hour before it the Pure Note stops and Sol-Luminary is white. Dawn: 18,081 at the pass |
+| 26 Frostmonth | Nullday | Kaelen walks into the Organum |
 | **30 Frostmonth** | **Stasisday** | **THE LONGEST NIGHT** |
 | 1 Stillmonth 420 | Dawnday | *(whatever is left of the morning after)* |
+
+*(Rows in italics are Book Two, Chapters 15 to 28: approved 30 Dec 2026, being drafted.)*
 
 **Note what 1 Stillmonth 420 is.** Whatever happens under the Organum, the next date in the calendar is New Year's Day, and it is a Dawnday, and it has been a Dawnday every year for ten thousand years. **Book Five's last chapter has a date whether or not anyone is alive to write it.**
 

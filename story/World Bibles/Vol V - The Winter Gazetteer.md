@@ -17,7 +17,7 @@
 | Date | Day | Event |
 |---|---|---|
 | 16 | Driftday | The company parts at Null-Watch: four teams, seven Anchors |
-| 17 | Memoryday | Lyra's team is set down at Greenroot Hamlet |
+| 17 | Memoryday | Fortis: Ulf Garrow goes into the soft floor. Lyra's team is set down on the Greenroot road, two days out, because the snow has shut every field nearer |
 | 18 | Nullday | The Keystone asks; Kaelen walks three steps toward it. **That night every leaf in Oakhaven falls at once** |
 | 19 | Rootday | Sable reaches Whisper-Grove; Lyra reaches Oakhaven |
 | 20 | Hearthday | Vane reaches burned Port Cantabile; the Cay attack, Bettany's death; the Choir-That-Eats takes the Plaza of the Willows; the Grove of Oakhaven is asked and sung down |
@@ -36,7 +36,7 @@
 **Texture:** everything is heavy and cold, and everything is exactly where it was left.
 
 ### Status
-**Fortis is falling from the bottom up.** The Ninth Stratum golem is descending the root-shaft toward the Keystone, and as it goes down the floor goes *soft* (the quiet comes up from below). Compact-Marshal Hadda Steyn has moved **9,000 of the city's 12,000** people up above the second terrace. The lower terraces are empty and dark.
+**Fortis is falling from the bottom up.** The Ninth Stratum golem is descending the root-shaft toward the Keystone, and as it goes down the floor goes *soft* (the quiet comes up from below). Compact-Marshal Hadda Steyn has moved **9,000 of the 12,000 who lived below the second terrace** up above it. The lower terraces are empty and dark.
 
 ### The Culture of Weight
 - **Greeting.** *"You're heavy?" / "Heavy enough."* Meaning *are you well / I am myself.*
@@ -48,7 +48,7 @@
 
 ### The Sounders
 Fortis's deep-patrol corps. Each carries a **tuned rod** of black iron as tall as a man, and they walk in a wedge, tapping the floor ahead at every step. Good stone rings. The *dead note* (no ring at all) means the floor ahead has gone quiet.
-- Six Sounders under **Sounder-Captain Ulf Garrow** went into the soft floor of the root-shaft on 18 Frostmonth. Seventeen Sounders have been lost in nine years.
+- **Sounder-Captain Ulf Garrow and five Sounders** went into the soft floor of the root-shaft on 17 Frostmonth. Seventeen Sounders have been lost in nine years.
 - **Ulf Garrow** gave his rod to Kaelen ("Tap. Every step. All the way up. Don't run.") and went down without going soft. His last words: *"Heavy enough."*
 - **Heir: Dalla**, the last Sounder on the ninth level, received the rod from Hadda.
 
@@ -60,7 +60,7 @@ A long vault on the third terrace. When a soldier of the Compact dies, his kit i
 ### The Strata
 Twelve living-quartz golems, grown from the mountain at the First Compact, one to each sealed chamber below the ninth level. Each **Stratum** holds part of the Compact of Stone's tally.
 - **Orm**, the old **Vault-Warden**, keeps the iron-bound **Register of the Strata**. Each page is headed with a Stratum's name in the angular cant of the Compact, and the column under it reads *Dormant* in a hundred hands.
-- **The Ninth Stratum.** Five years ago Orm wrote *Ambulatory. Descending.* He reported it four times, and the Synod's surveyor wrote *settlement* twice. In its empty chamber the Ninth left **10,006 rows of tally-marks**, floor to ceiling, and one inscription: *IT IS THE TEN THOUSAND AND SEVENTH YEAR. THE TERM IS SERVED.*
+- **The Ninth Stratum.** Five years ago Orm wrote *Ambulatory. Descending.* He reported it four times, and the Synod's surveyor wrote *settlement* twice. In its empty chamber the Ninth left **10,001 rows of tally-marks**, floor to ceiling, and one inscription: *IT IS THE TEN THOUSAND AND SECOND YEAR. THE TERM IS SERVED.* (It left in 414.)
 - **RULING: the Compact of Stone's term was served in 412**, the year of the Fracture. The Rite of Pure Unison broke the Light, but the term had already run out underneath. The other Compacts may have terms too.
 - **The Fourteenth Stratum.** The first Warden left the register's last page blank under the heading *the Fourteenth Stratum*. There is no thirteenth and no chamber for a fourteenth. **Open mystery, reserved for Book Five.**
 
@@ -103,10 +103,10 @@ The reefs off the Coast sing and change key with the tide, so the pitch of the o
 - **RPG:** a Reef-Reader in the party grants safe passage through reef hexes and can read the hour without instruments.
 
 ### Site Nine
-A **Synod siphon platform** on the lip of the trench off **Cape Dissonance**, forty miles south of Port Cantabile: four iron legs, a derrick, and a black pipe drawing water down in a slow swirl.
-- **RULING: the Synod bored the trench in '13**, a year before the sea opened under the *Kestrel*. The sea did not open on its own. The Synod opened it to draw on the Velocity root. Oona found the survey under the Prior's receiving-book.
-- **38 starving Hollows** worked the pumps, crewed and fed by a quarterly Synod tender for five years; the tender stopped after Harvestmonth, when the Synod split. When Mote hummed 639 they sang the god's question in unison, rising at the end of every stroke. They have been taken off. **The pipe keeps drawing on its own.**
-- Ending state: *"Somebody's going to have to cut that."* (This foreshadows Vane's death in Part Three.)
+A **Synod siphon platform** on the far, seaward lip of the trench off **Cape Dissonance**, in standing fog the Coast calls *the Cape's breath*, forty miles south of Port Cantabile: four iron legs, a derrick, and a black pipe drawing water down in a slow swirl.
+- **RULING: the Synod bored the trench in '13**, a year before the sea opened under the *Wave-Cutter*'s tow. The sea did not open on its own. The Synod opened it to draw on the Velocity root. Oona found the survey under the Prior's receiving-book.
+- **38 starving Hollows** worked the pumps, crewed and fed by a quarterly Synod tender for five years; the tender stopped after Harvestmonth, when the Synod split. When Mote hummed 639 they sang the god's question in unison, rising at the end of every stroke. They have been taken off. **The pipe keeps drawing on its own.** *(When Book Four is revised to the plan of 30 Dec 2026 the tender is monthly and its last mark is Ashfall, because the Writ is read on 2 Frostmonth.)*
+- Ending state: *"Somebody's going to have to cut that."* (This foreshadows Vane's death in Part Three.) *(Ruled 30 Dec 2026: this is where he dies, on the Longest Night, with the* Kestrel *made fast to the derrick.)*
 
 ### The *Merret*
 Oona Salt's fast cutter-rigged ketch, named for her brother.
@@ -124,16 +124,16 @@ Oona Salt's fast cutter-rigged ketch, named for her brother.
 
 ### The Shortening of the Loops
 The loops of the Unstrung (the Hollows of the Grove) are decaying, and the decay has accelerated sharply.
-- The woman in the doorway, Plaza of the Willows: **nine words in spring 416, four in Harvestmonth 419, two on 19 Frostmonth.** *"— and I'll fetch the other one."* The first three words were struck out in 416 and are lost.
+- The woman in the doorway, Plaza of the Willows: **nine words in Ashfall 416, four in Harvestmonth 419, two on 19 Frostmonth.** *"— and I'll fetch the other one."* The first three words were struck out in 416 and are lost.
 - **Plaza of the Willows census, 19 Frostmonth:** 204 loops. **11** still speaking (one or two words), **171** decayed to gesture, **22** decayed to null.
 - **Loop-shade** is the Office's term for a Hollow whose loop has decayed to gesture. Its registers have a column for *Loop decayed to gesture* and another, never filled until now, for *Loop decayed to null*.
 - **Sable's curve.** In Harvestmonth she projected zero in 421. In Frostmonth the curve is falling like a stone, and **the last loop in Whisper-Grove falls silent on 30 Frostmonth, the Longest Night.**
 
 ### The Chorister's List
-Since the Silencing, the Memory Anchor (the Chorister of Memory, under the **Weeping Canopy**) has been reciting **the names of all 74,000 Unstrung**, in order, beginning with *Halder Wick*, so that someone would still know them. It is losing its place, and each pass reaches fewer names (on 19 Frostmonth it stopped at the 143rd). **When the god can no longer reach a name, that Hollow's loop loses a word.**
+Since the Silencing, the Memory Anchor (the Chorister of Memory, under the **Weeping Canopy**) has been reciting **the names of all 74,000 Unstrung**, one after another, in an order that is not Sable's, beginning with *Halder Wick*, so that someone would still know them. It is losing its place, and each pass reaches fewer names (on 19 Frostmonth it stopped at the 143rd). **When the god can no longer reach a name, that Hollow's loop loses a word.**
 
 ### The House of the Silent Veil (the "Mausoleum of Chords")
-The Veil kept its house in the deep Woods for **eleven hundred years** before the Synod absorbed the order. The Mausoleum of Chords is the Synod's survey name. The scribes called it **the House**.
+The Veil kept its house in the deep Woods for **eleven hundred years** before the Synod closed it in 416. (On paper the order had been absorbed about 300; the House kept its own rule and lent the Office its scribes.) The Mausoleum of Chords is the Synod's survey name. The scribes called it **the House**.
 - A long low building of grey stone on a rise above a frozen pool, now roofless where the *Kestrel* came down through it in Harvestmonth. Over the round arch is carved the motto in the Veil's pitched notation: ***What is written is not lost.***
 - **The scriptorium** is on the first floor at the east end, with two rows of sloped desks and a stove at each end. The duty-scribe lit the east stove at the second bell. **The third desk from the east end on the north side** was Sable's.
 - The Office took the vellum to the Organum archive. Sable lit the first fire in the east stove in three years.
@@ -149,7 +149,7 @@ It passed the House at dawn on 20 Frostmonth and **sang Hymn 9 in full harmony**
 - **RPG:** reading names aloud (a recitation check each round) is a counter-song against the Choir.
 
 ### Hennet Moor
-The Veil scribe who stood beside Sable in spring 416 and spoke the woman's nine words aloud. *"Never mind, girl, we'll have it right tomorrow."* She was pressed at the Malting in the harvest of 416, aged seventy-one, for refusing to sign.
+The Veil scribe who stood beside Sable in the first week of the harvest, Ashfall 416, and spoke the woman's nine words aloud. *"Never mind, girl, we'll have it right tomorrow."* She was pressed at the Malting in the harvest of 416, aged seventy-one, for refusing to sign.
 
 ### Sable's Answer
 The Chorister asked Sable *"Will you take it?"*, meaning become the list. She said ***"Not yet. I have to go and write the end."*** Her last fragment (the smell of the scriptorium on a winter morning) cannot be written down. It now exists nowhere in the world but in her.
@@ -166,9 +166,9 @@ The Chorister asked Sable *"Will you take it?"*, meaning become the list. She sa
 **Texture:** a foot of dead leaves under the snow that does not rustle.
 
 ### Status
-- **The Leaf-Fall.** At the dead hour of Nullday 18 Frostmonth, every leaf in Oakhaven fell at once, *"a sound like the whole world sighing."* Nothing has grown since. **Growth is stopping, and the Reach is getting its first winter in living memory.** The Root kept the cold out for ten thousand years.
+- **The Leaf-Fall.** At the dead hour of Nullday 18 Frostmonth, every leaf in Oakhaven fell at once, *"a sound like the whole world sighing."* Nothing has grown since. **Growth is stopping, and the Reach is getting its second winter.** The Root kept the cold out for ten thousand years, and failed once, the winter the Spire broke.
 - **Oakhaven is a wood.** The Greening carried the houses up into the oaks' crowns, forty to eighty feet up, and they are still there: a cordwainer's shop-front (*HALE & DAUGHTER*), a bed with frozen blankets, a cart.
-- **The Hedge is grey** but still holds every sound Oakhaven made inside it. **RULING: the Hedge, not the Wearer, speaks in the voices of the dead.** It still calls Lyra in Tobin Ashgrove's voice (*"Lyra-love"*, with a fall at the end like a question).
+- **The Hedge is grey** but still holds every sound Oakhaven made inside it. **RULING: the Hedge, not the Wearer, speaks in the voices of the dead.** It still calls Lyra in Tobin Ashgrove's voice (*"Lyra-lark"*, with a fall at the end like a question).
 - **The road graves.** The Greenroot road is lined with the graves of refugees who walked toward the Malting.
 
 ### The 380, accounted
@@ -177,12 +177,12 @@ The Chorister asked Sable *"Will you take it?"*, meaning become the list. She sa
 | Walked to the Malting relief station (never heard from; Lyra knows what the first room was) | 95 |
 | Died (hounds, cold, rooting) | 31 |
 | Rooted in the Grove | 212 |
-| Rooted at the shaft-head (Aldric Vance) | 1 |
+| Rooted at the old survey shaft in the square (Aldric Vance) | 1 |
 | At Reedside Conservatory, unrooted | 41 |
 | **Total** | **380** |
 
 ### The Grove of Oakhaven
-In the second week of Ashfall, when the Grafters never came, **Governor Aldric Vance** stood on the Root-shaft head with his feet already rooting and said ***"If we're to be a wood, we'll be one wood."*** Two hundred and twelve people stood with him in a closed ring around the shaft-head, holding hands, so that anyone wanting the Root again would have to cut through all of them. They sang for nine days while they rooted. They became slender trees with grey-white bark like birch, each with a face at head height and hands grown into its neighbours'.
+In the second week of Ashfall, when the Grafters never came, **Governor Aldric Vance** stood in the town square, on the iron head of the old survey shaft, with his feet already rooting and said ***"If we're to be a wood, we'll be one wood."*** Two hundred and twelve people stood with him in a closed ring around it, holding hands, so that anyone wanting the Root again would have to cut through all of them. They sang for nine days while they rooted. They became slender trees with grey-white bark like birch, each with a face at head height and hands grown into its neighbours'. *(Ruled 30 Dec 2026: this is not the quarry's shaft. It is the first one, the Synod's survey of three hundred years ago, which the well-house had been built to cover; the Greening took the well-house off it.)*
 - **They were awake in the wood.** With the Root letting go, the wood was dying around them.
 - **The Asking (20 Frostmonth).** Lyra went round the ring and asked each one, the way a Cantor asks a tree with her hand: *Do you want to go?* **187 said yes. 25 said no.** She marked the 25 with red chalk.
 - **The Felling.** That night the 187 were sung down. Seraphina took the falling fifth, Wren (in the Aegis) the alto, Dorran Sedge the bass, and Solenne in her void voice took *the fall below the fall*. Ilse Brennan breathed the tending breath, and Lyra conducted. At every chalk-mark the voices dropped to silence and went past.
@@ -195,9 +195,9 @@ The last song an orchard Cantor learns, at sixteen. It was sung to an old tree b
 
 ### The Cantors' Secret (Ilse Brennan's letter)
 **RULING, major canon.** The orchard Cantors of the Reach were not founded to tend trees. **They were founded to sing to the Root.**
-- At the First Compact a nameless woman went down to the bound god of Growth and sang it **a five-note lullaby** (five notes, a turn, the five again lower, a fall) so it would sleep, hold, and not be afraid of being bound. This is *the oldest song in the world*, passed from teacher to student for ten thousand years. The Cantors were *"the god's nurses."*
+- At the First Compact a nameless woman went down to the god of Growth and sang it **a five-note lullaby** (five notes, a turn, the five again lower, a fall) so it would sleep, hold, and not be afraid of being bound. This is *the oldest song in the world*, passed from teacher to student for ten thousand years. The Cantors were *"the god's nurses."* (*Bound* is the Synod's word. Ilse's teacher said it was asked.)
 - **The Long Tending.** Every Longest Night, every Cantor in the Reach went down **the old stair** into the Root-vault and sang the lullaby all through, because a god holding a law for ten thousand years gets tired and forgets the tune. **The Root waited all year for the stair. It was the only night it was not alone.**
-- The Synod's predecessors sealed the vault for a survey **three hundred years ago**. Humming into the hollow of the oldest orchard tree on the Longest Night is the remnant of that custom.
+- The Synod sealed the vault for a survey **three hundred years ago**. Humming into the hollow of the oldest orchard tree on the Longest Night is the remnant of that custom.
 - **Implication:** every Anchor may once have had keepers who came down on the Longest Night. On 30 Frostmonth, after centuries of no one, someone will come down the stair to all of them at once, and it will be Vaelen. **He knows.** *"Then he has been listening longer than any of us."*
 - **Implication, followed — see Vol VI §0.1, *The Rota* [PROPOSED].** If every Anchor had keepers, the eight-day week is their duty roster: one order to one god, one day each, and the Longest Night is the night all eight came down at once. That is why the Cantors' night is **Stasisday** and not Rootday — stasis is the only law that can hold the other seven still long enough to be handed over. It also means the Organum, built on the Keynote where all eight roots meet, stands on the old rendezvous, and that Vaelen is performing the Long Tending correctly, alone, with half the words.
 
@@ -207,11 +207,11 @@ On the east side of town, where the Hedge meets the Conservatory orchard wall, a
 ### Ilse Brennan (78)
 Cantor-Master of the Reedside Conservatory for forty years, and Lyra's teacher. She lost her voice in 408 after singing nine nights in the Hollow during the throat-fever, and taught for eleven years by slate, hands and breath. *"A Cantor's instrument is the breath. The voice is only the most common way of spending it."*
 - On 21 Frostmonth she **stayed in the gallery** to breathe the lullaby to the Root until the Longest Night, *"so that it is not alone when he comes… so that it knows it has been asked by someone who did not want anything from it."* The Root sang the lullaby to the end for the first time in three hundred years. She is not expected to live to the 30th.
-- **Heir: Lyra**, who receives **the pitch-reed**, the last sugar-glass wind-reed in the Reach. Blown across, it gives 174 true. *"The breath is the instrument. The reed is only so you know where to start."* Lyra's charge: on the Longest Night, find whatever god she can reach and give it the note.
+- **Heir: Lyra**, who receives **the pitch-reed**, the last in the Reach. Lyra leaves her own father's wind-reed in Ilse's hand. Blown across, it gives 174 true. *"The breath is the instrument. The reed is only so you know where to start."* Lyra's charge: on the Longest Night, find whatever god she can reach and give it the note.
 
 ### Other Reach Figures
 - **Dorran Sedge.** He kept the river gate and the reed-beds, sings bass like a bullfrog, and is married to Mabbie. He leads the 41 at Reedside.
-- **Ennis Crowle** (beekeeper, Flume road), the first sung down. **Fennick Dray** (15). **Garra Thorne** (orchard-school teacher), one of the 25.
+- **Ennis Crowle** (beekeeper, Flume road), the first sung down. **Fennick Dray** (15). **Garra Thorne** (orchard-school teacher), one of the 25. **Anselm Rooke**, the Surgeon-Grafter, who cut until his saw went, and is one of the 212, third from the arch.
 
 ### Reach Customs (expanded)
 - **"Does it ring?" / "True enough."** Since the Leaf-Fall *nobody says "true enough"*. Lyra answered NO on her slate.
@@ -257,11 +257,11 @@ Cantor-Master of the Reedside Conservatory for forty years, and Lyra's teacher. 
 ---
 
 ## 6. THE ASKING: A Unified Rule
-Each Anchor asks the same thing, in the same shape, through whatever it has: glass, deck, bark, stone, or a Hollow's mouth.
+Each Anchor asks the same thing, in the same shape, through whatever it has: glass, deck, bark, stone, or a Hollow's mouth. Seven ask. The eighth sounds the rest. Time asks the road, not the visitor.
 
 > *Is it you? Have you come? Can I put it down now?*
 
-**RULING, the inflection.** It goes up at the end, *"like a child at a door."* Auld Bessa heard it, then Mags (through the deck), then Lyra (through Aldric's roots). Ilse's letter supplies the meaning: **"Have you come?" means "Have you come down the stair? Is it the Night?"** The gods are asking for their keepers. They are asking whether this is the Longest Night, and whether anyone has finally come. Vaelen hears the words. In Book Four Part Three, Kaelen will make him hear the question mark.
+**RULING, the inflection.** It goes up at the end, *"like a child at a door."* Auld Bessa heard it, then Mags (through the deck), then Lyra (through Aldric's roots). Ilse's letter supplies the meaning: **"Have you come?" means "Have you come down the stair? Is it the Night?"** The gods are asking for their keepers. They are asking whether this is the Longest Night, and whether anyone has finally come. Vaelen hears the words. In Book Four Part Three, Kaelen will make him hear the space after the question.
 
 **What answers it:**
 - *Yes* (Vaelen's Grand Unison): the god puts the weight down.
