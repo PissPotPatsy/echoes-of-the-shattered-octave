@@ -34,12 +34,19 @@ Word counts are by `wc -w`, on 30 December 2026.
 | Three, *The Hall of Carriage* | complete draft: 12 chapters, and *The Pump* between Parts Two and Three | 102,860 |
 | Four, *The Relief Shift* | Part One, *Seven Voices*, Chapters 1–4 | 40,048 |
 | | Part Two, *The Bleach Falls*, Chapters 5–9 (*Dawnday*, *The Correspondence*, *The Fall-Chains*, *Lead*, *The Rest*) | 57,053 |
+| | Part Three, *Under the Organum*, Chapters 10–16 (`Part Three Ch10-16.md`) | 59,304 |
+| Five, *The Resonant Accord* | complete draft: 15 chapters and Echo IV, in four files | 138,983 |
 
-That is 529,884 words so far. Chapters 15 to 28 of Book Two were planned, approved and drafted on 30 December 2026,
+**SPOILERS.** Book Four, Part Three, and Book Five are the ending, and the author has not read them yet. Do not tell him what
+happens, in a message, a title or a summary, until he has. In the bibles, everything about them stands under a line that
+begins **SPOILERS**; the chapter titles are left out here for the same reason. Book Five's files are `Part One Ch1-5.md`,
+`Part Two Ch6-10.md`, `Part Three Ch11-13 and Echo IV.md` and `Part Four Ch14-15.md`.
+
+All five books are complete first drafts: 728,171 words. Chapters 15 to 28 of Book Two were planned, approved and drafted on 30 December 2026,
 and stand by the author's word of the same afternoon. Books One to Four were then strengthened (new scenes, deaths and
-people; the list is in the Series Bible's version history, v2.0) and read cold. Being written now: Book Four, Part Three, *Under the Organum*,
-which begins at Chapter Ten, and Book Five, *The Resonant Accord*. The series is five books
-(World Bible Vol III; Series Bible v2.0, Part X). The decided ending is the **Resonant Accord**; since 5 November 2026
+people; the list is in the Series Bible's version history, v2.0) and read cold. Book Four, Part Three, and Book Five were drafted,
+strengthened and read cold the same day, by the author's word that they be written on our judgement. What comes next is his reading. The series is five books
+(World Bible Vol III; Series Bible v2.1, Part X). The decided ending is the **Resonant Accord**; since 5 November 2026
 a character's death **no longer needs an heir** (the author's ruling); the Book Two action register
 is **kinetic, legible, lethal**; and the full violence of the dial applies to every book. All are written up in the Series Bible.
 

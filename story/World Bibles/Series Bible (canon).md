@@ -1,6 +1,6 @@
 # ECHOES OF THE SHATTERED OCTAVE
 
-### Series Bible · v2.0
+### Series Bible · v2.1
 
 *Canon for the dark-fantasy series and its RPG adaptation. Built from the Aethelgard master reference, the narrative bible, and the asset dossiers — reconciled, expanded, and taken somewhere darker.*
 
@@ -10,15 +10,17 @@
 
 This is the canon every chapter is written against. Nothing in the source material has been thrown away; most of it has been revealed to mean something worse than it first appeared. Where the source files disagreed, Part I records the ruling. Anything marked **[DECISION]** needs sign-off before the chapters that depend on it are drafted.
 
+**SPOILERS.** The ending (Book Four, Part Three, and Book Five) was written on 30 December 2026, and the author has not read it yet. Everything here that tells what happens in it stands in a section of its own, with a line in capitals at the head: **SPOILERS**. There are nine: at the end of Parts III, IV, V, VIII and IX; two in Part X, one for each book; one in Part X-B, after the list of what was owed; and one under Open Decisions. The rest of this bible can be read without learning the end, beyond what the author has himself decided.
+
 ## Roadmap
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
 | 1 · Discovery & planning | Canon audit, series architecture, Book One chapter map | Done (v1) |
 | 2 · Scaffolding | This bible: cosmology, rules of dread, timeline, realms, factions, cast, relationships | Done (v1) |
-| 3 · Core drafting | Book One in 26 installments, then Books Two to Five | **Book One complete — 26 of 26. Book Two: complete in draft, 28 chapters and two Echoes (~233k words); Chapters 15 to 28, drafted 30 Dec 2026, stand (the author, that afternoon). Book Three, *The Hall of Carriage*: complete in 12 chapters and *The Pump*, between its Parts Two and Three (~103k words). Book Four, *The Relief Shift*: Part One (*Seven Voices*, Ch 1–4, ~40k words) and Part Two (*The Bleach Falls*, Ch 5–9, ~57k words) drafted. All four were strengthened and then read cold on 30 Dec 2026. New world-building in World Bible Vols V to VII. Being written: Book Four, Part Three, *Under the Organum*, and Book Five. Series re-planned as five books per World Bible Vol III.** |
-| 4 · Testing | Continuity and dread audit at the close of each Part | Part One audit done; books check of Books One to Four, 29 Oct 2026; full story and lore audit of all four books and every volume, 30 Dec 2026, and its fixes applied; a cold reading of each of the four after its strengthening, the same day |
-| 5 · Refinement | Voice and pacing revision, book by book | **Books One to Four strengthened, 30 Dec 2026** (the new scenes are in Parts X, X-B and XI) |
+| 3 · Core drafting | Book One in 26 installments, then Books Two to Five | **Book One complete — 26 of 26. Book Two: complete in draft, 28 chapters and two Echoes (~233k words); Chapters 15 to 28, drafted 30 Dec 2026, stand (the author, that afternoon). Book Three, *The Hall of Carriage*: complete in 12 chapters and *The Pump*, between its Parts Two and Three (~103k words). Book Four, *The Relief Shift*: Part One (*Seven Voices*, Ch 1–4, ~40k words) and Part Two (*The Bleach Falls*, Ch 5–9, ~57k words) drafted. All four were strengthened and then read cold on 30 Dec 2026. New world-building in World Bible Vols V to VII. Book Four, Part Three (*Under the Organum*, Ch 10–16, ~59k words) and Book Five, *The Resonant Accord* (15 chapters and Echo IV, ~139k words): complete in first draft, strengthened and read cold, 30 Dec 2026; not yet read by the author. The five books stand at about 728,000 words. Series re-planned as five books per World Bible Vol III.** |
+| 4 · Testing | Continuity and dread audit at the close of each Part | Part One audit done; books check of Books One to Four, 29 Oct 2026; full story and lore audit of all four books and every volume, 30 Dec 2026, and its fixes applied; a cold reading of each of the four after its strengthening, the same day; and a cold reading of the end of Book Four and of all of Book Five, by readers who had not written them |
+| 5 · Refinement | Voice and pacing revision, book by book | **Books One to Four strengthened, 30 Dec 2026** (the new scenes are in Parts X, X-B and XI). Book Four Part Three and Book Five were strengthened as they were written. Next: the author's reading |
 | 6 · Documentation | Game layer: branch map, faction standings, quest seeds, encounters, endings matrix | **Under way.** The Book One game is built and playable; what it adds to canon, what the owner has ruled and what is still proposed is recorded in World Bible Vol VIII, *The Game Layer* (29 Oct 2026). Every line of in-game text is kept in `story/Game Layer/`. |
 | 7 · Finalization | Compiled manuscripts and exports | Queued |
 
@@ -145,6 +147,22 @@ The Choir-Church of the Pure Note teaches that celestial Architects pinned reali
 
 **The Grand Unison.** Supreme Arbiter Vaelen designed the Rite of Pure Unison as an experiment: can a god be persuaded to stop? It could. The Planetary Engine is the same trick at the scale of the world, and the Engine is the Organum itself. All eight laws will be sung back to their Choristers at once, in perfect unison, until all eight believe relief has come and let go together. Vaelen believes the Hush is rest. The Church and the Consortium believe the Engine is for fuel. **What the ceremony needs (ruled 30 Dec 2026).** The city is the choir. Seventeen hundred pipes over the place where the eight roots meet can play seven notes. No pipe can play a silence. Only a glassed man can carry the eighth part, the rest, and that is Kaelen: it is why he is wanted, and it gives him one clear thing to refuse. Revision Seven of the Vance Sequence carries one more line in the same small hand — *on failure of the hold, the Sequence is not to be halted; slippage is to be absorbed by the source* — which means the singer is not the steadying hand at all. She is the fuse.
 
+### What the Tomb says
+
+> **SPOILERS: the ending.** From Book Five Ch 4 (*The Roster*) and what follows it.
+
+**Nobody was bound.** The Tomb of the Astrolabe is the first shift's lodge. Seven bronze rings turn there on their own weight, and each wall is a lathe with an arm that cuts the marks. On the first ring is a shift board, four on and four off, with the talk of people who are tired. There are seven hands to begin with, and an eighth square left clean for weeks, until a round careful one comes in it. The shifts lengthen, and the hands get bad. On the second the eight sign off, in their best writing, and say what they will be: a cooper; a midwife; a mender of nets; *Bread*; *Has a ferry*; *Keeps goats*. The late one does not say. She has drawn five notes, and they are the Root's lullaby. Under them eight others sign on, with one stroke each. Those are the gods. From the third on there are two marks, side by side, every eighth day, about half a million times for each: *asked*, and *not yet*. *Bound for a term* is the Synod's word. They were asked once a week, and once a week they said it. The Architects never left. *They clocked off.*
+
+**The two small marks** at the foot of every contract in the Dunes are those two. The clerks say that they mean *renewed*.
+
+**The standing order,** on the seventh ring: *Each to be asked, on its own day, aloud, by whoever is passing; and waited for. Of its own day only. The rest hold it up.* So the week is a roster, and it is why the asking takes eight days.
+
+**The relief.** Round the edge of an off-watch bunk is the clause for one that goes off its shift and is not relieved. It is no use to ask it, since it is not there. Somebody must go on for it. He has to be glass, or it goes straight through him; he cannot sleep; there is a place ruled for how long, and nothing in it. Below, added afterward: *He will know what day it is.*
+
+**The fifth ring,** Dawnday's, stopped seven years ago. Its last mark is one stroke, deep, with a tail. Nobody has read it, and nobody has had to cut it since.
+
+**What the Grand Unison did.** Casimir asked the whole world for one still breath, and the word to let it go was never given. The gods had it half put down. Seven of them can still be asked. The Light let go in 412, and can only be relieved.
+
 ---
 
 ## Part IV — The Rules of Dread
@@ -171,6 +189,24 @@ The Choir-Church of the Pure Note teaches that celestial Architects pinned reali
 
 **Resonance Charge.** The world keeps trying to correct its own vibration, and the correction throws off power that people and machines can tune themselves to. Every spell, every Carillon engine, every one of Kaelen's blows runs on reality's attempt to heal itself. Using it slows the healing.
 
+### The rule of the dead hour
+
+> **SPOILERS: the ending.** Book Five, Chapters 1 to 13: from the dead hour of the Longest Night, 419, to sunrise on Dawnday 9 Stillmonth 420.
+
+**On the page it is stated once, on Lyra's slate:** *DON'T STOP. IF YOU MUST SLEEP BE CARRIED.*
+
+**Whoever stops, for the length of one slow breath, stays.** He feels nothing, he cannot be shifted, and the dark comes up under him from beneath. By the morning it has one in nine of them. Whatever is moving goes on: walking, rocking, a hammock, a cart, a train, a ship under way, a ring that turns, another person's back. The danger of a moving thing is that it pulls up.
+
+**The air stands.** There is no wind, and a ship has to push her way: the *Equity* makes twelve miles an hour, where she makes forty with a wind; the *Small Hours* five and a half, then two after the Valley. Water keeps the cut that is made in it. A flame has to be carried, or it stands. A blow given to the stopped is owed, and it comes at sunrise, all of them in order.
+
+**The brass never stop.** They were getting their dressing right when the breath was called. Three miles an hour, three ranks, half a beat late, and gentle: they lift people aside, and hold them still until they will stand, which is the harm of it. Hounds sleep if they are rocked, and wake when it stops. Quiets go about as before.
+
+**Nobody says that time has stopped.** People count watches, and say *by the walkers' count*. That is why eight days are dated in the one night.
+
+**The voice.** Something speaks to anyone who is tired: *It's me. I've come. You can put it down now.* It is patient, warm and civil. It has learned from whoever fell: from Solenne at eighteen, before she chipped a tooth; from Vesper, who said those words to Vane out of kindness. It has no body, and it is never described. To Sable it comes as itself, since she has nobody left for it to be. **It is still there after the ending.** *It says that one is tired. One is. We tell it so, and draw the bolt.*
+
+**How a god is asked.** Aloud, on its own day, by whoever is passing; and the asker waits. A yes to the wrong voice can be taken back, if somebody asks again properly (Heat, eleven breaths, three tiers of Cinderhold). Once it has said no, its law comes home: the sea moves, the Valley's rain falls.
+
 ---
 
 ## Part V — Timeline
@@ -195,6 +231,29 @@ The Choir-Church of the Pure Note teaches that celestial Architects pinned reali
 | 418 SR | The *Wave-Cutter*, laid up at her moorings since 414, dissolves in a jelly-tide. The Tide-Weaver is exiled. |
 | Early 419 SR | Vesper comes back out of the dark, with something following her. |
 | Autumn 419 SR | Book One opens. |
+
+### The end of 419, and the year 420
+
+> **SPOILERS: the ending.** The dates from 1 to 9 Stillmonth are by the walkers' count: the sun does not rise until the 9th.
+
+| When | Event |
+| --- | --- |
+| 27 Frostmonth 419 | The *Equity* reaches the pass; Lyra reads the beam. |
+| 28 Frostmonth | Before light, the rehearsal under the Organum: eighteen seconds, and Ralph Hobley dies of it. That night, at the toll-house, Aurelian tells Sable that he is against it. |
+| 30 Frostmonth | **The Longest Night.** The Choir comes in by the west gate at dusk and goes out by midnight. The *Kestrel* goes down on the hole at Site Nine, and Vane with her, at about the second hour. The dead hour: the breath is taken, and not let go. |
+| 1 Stillmonth 420, Dawnday | By the count only. Registry Square is lost, all but fifty-three. |
+| 2, Driftday | Bessa asks the sea: *No.* Una Trewin and Hesper die on the Cay. Ilias is put down at Veridia. |
+| 3, Memoryday | Sable asks Memory. The Valley is let go, and the Express comes in. |
+| 4, Nullday | Jory reaches the Watch. Theresa Ward asks Decay. Maddock Fenn brings back about a hundred. |
+| 5, Rootday | Dorran Sedge asks Growth. |
+| 6, Hearthday | Kell asks Heat, and dies; Thessa asks again. |
+| 7, Massday | Hadda Steyn asks Mass. The ring at the pass; Kaelen's voices go home. |
+| 8, Stasisday | Yusra al-Mahrek asks the Dial. The Siphon Foundry. Aurelian stops in the doorway. |
+| **9, Dawnday** | Kaelen takes the Light's shift. **Sunrise.** Casimir and Aurelian die. |
+| 11 to 13 | The halt on the northern line; the Cay, and the names given back. |
+| **15 Stillmonth 420, Massday** | The hundredth day. One leaf at Oakhaven. Mags says Sable's name. |
+| Lambmonth to autumn 420 | Merrick slates the roof. Wren goes home in the last week of summer. |
+| **30 Frostmonth 420, Stasisday** | The Longest Night, a year on. The first *I* in the Ledger, and its last page. |
 
 ---
 
@@ -361,7 +420,7 @@ The last Veil-sworn scribe, conscripted into the Catalogue. She recorded the Unn
 
 **The Siphon Harvester — Steam-Bore Artificer · 285 Hz · Bruiser.** Garret Tull, in his fifties, Deep Guild bore-mechanic, a man of gaskets and thermal margins. He dreams of an engine that turns dissonance into clean steam, until the seams he mines tell him what Aether-Glass is made of. He builds something else instead: the Reliquary, a machine to give pressed voices back. It is built by 419, and not at Cinderhold. **Its price:** set in a gasket and walked up slowly on steam, a broken core can say the rest of what it was saying, and a voice that has finished can never go home (*if there's a body it spends that too*). He uses it once, at Cold Harbour (Book Two Ch 26), and shuts it. His brother Aldo was burned by Flambeaux. His own old bore patents were licensed to the Consortium. (Entry: Part X-B.)
 
-**The Voidling Leech — Mutated Symbiote · 852 Hz · Drainer.** "Mote." A cat-sized larval thing that followed Vesper out of the trench. It purrs, chirps, eats bitter frequencies (pain), and wants to be warm and good. It is a child of the Hush, and its first sound was a soprano's note falling into the dark on the morning of the Fracture. It is growing. Something kin to it sleeps below the Maw, and it strains that way. On 28 Ashfall it ate Kaelen's fear, whole. The call home is still to come. What it was sent up to carry must be answered on the page in Book Four, Part Three.
+**The Voidling Leech — Mutated Symbiote · 852 Hz · Drainer.** "Mote." A cat-sized larval thing that followed Vesper out of the trench. It purrs, chirps, eats bitter frequencies (pain), and wants to be warm and good. It is a child of the Hush, and its first sound was a soprano's note falling into the dark on the morning of the Fracture. It is growing. Something kin to it sleeps below the Maw, and it strains that way. On 28 Ashfall it ate Kaelen's fear, whole. The call home, and what it was sent up to carry: see Open Decisions, *Planted mysteries*.
 
 **The Crystalline Golem — Living Resonant Quartz · 396 Hz · Tank.** It calls itself the Fourteenth Stratum; the Chord calls it Stratum. It was there when the stone agreed to be the floor, and it can confirm what no one wants confirmed: the Compact's term has run out, and it has been counting. *IT IS THE TEN THOUSAND AND SECOND YEAR.* It does not understand love. It understands promises, and it is trying to learn why people keep the ones that cost them. *"A MOUNTAIN WITHOUT CRACKS CANNOT ECHO."*
 
@@ -401,6 +460,61 @@ The last Veil-sworn scribe, conscripted into the Catalogue. She recorded the Unn
 
 *Book Four.* **Aldwin Merrick**, slater, sixty-one, entry two, the man by the fountain. His core is in the *Kestrel*'s hold, and his left hand is under the plaza steps. **Tib**, about eight, whose mother, Garra Thorne, said no; she sat down under her mark and was not sung to. **Bettany Madder**, Ruth's daughter, nine weeks old, named for the midwife; her coat's tape was left blank. **Crispin Orme**, red-haired, the first of the Flambeaux whose fire went out at the pass; a hound had his voice, and he wrote out the names of the thirty-one. *Rolf Ambach*, who had the slag-house; *Hedda Sillem*, who took in washing, sister of *Greta*, who lives; *Uwe Brandt* of Number Six hammer; and a man in a nightshirt whom Kell did not know.
 
+### How they end
+
+> **SPOILERS: the ending.** Book Four, Part Three, and Book Five. Deaths first, in order, and then the living as Sable's last page leaves them (30 Frostmonth 420).
+
+| Dead | Where, and of what |
+| --- | --- |
+| Ralph Hobley, the thin clerk of Book Four Ch 9 | the White Room, 28 Frostmonth: strangled in the rest that Kaelen held, four beats of Casimir's breath. *That was a hair long.* His name is on the wall under Coralie Thole's |
+| **Vane** | Site Nine, the Longest Night. His left leg is off at the knee; he goes down with the *Kestrel*, which stops the hole. *You didn't count, just then. … Well. That's one.* His last words, read off his lips by Mags: *Every sailor dies.* The short laugh. *This is somewhere else.* He is under the wheel, and *only dead* |
+| Orrin Hale | the ninetieth step of the Keynote stair, by a halberd, with his fear come home. *I can do my own now, thank you* |
+| Sergeant Herbert Mabbott, of the Justiciary guard | Registry Square, in the Mass note. He threw Aurelian down to the others and went up himself |
+| Nineteen, and Thirty-Three | stopped on the ninetieth step at the breath, with Orrin's head in Nineteen's lap; taken. Thirty-Three knew herself before it (onions) |
+| Ilse Brennan | the gallery of the Root-vault, at the breath |
+| Auld Bessa | in the *Merret*, 2 Stillmonth, stopped with her chin on the gunwale, smiling, when the sea had told her no |
+| Jabez Coad; Una Trewin, six; **Hesper** | the Cay. Jabez was the first to stop. Una sat down when something in the ring asked if she was not tired. Hesper went out to see a drowned man in |
+| Bates, a deck-hand; Sim, the fireman's lad | the Hanging Water. Bates by a ball come home; Sim at the points, which he threw himself on when the sword would not carry them |
+| **Jory Quill** | burned out on the wall at Null-Watch with the slate delivered. *Bang on* |
+| **General Theresa Ward** | the ground under Battery Nine, asking; discharged by Davey. *Of the guns* |
+| **Maddock Fenn**, and Elsie | the stone below Tower Nine, holding a gap while about a hundred people came home. *Jiggit!* is Elsie's |
+| Furnace-Priest Kell; Greta Sillem; tiers five, four and three of Cinderhold | the eleven breaths of Heat's yes |
+| **Mote** | in Vesper's lap at the pass, when it had given back every fear it had, Kaelen's last |
+| Jenifer, eleven; Digory's Ruth; Mouse | the Siphon Foundry, in Miss Carrow's sixty seconds. They were asked, and said yes, to oblige |
+| **Ilias Marren** | Veridia, at nought, with Merrial's hand in his: 9,468,906 turns paid at once |
+| **Aurelian Vaelen, and Casimir** | Aurelian stopped in the doorway of the seventh anchor-house, in the middle of a sentence. At sunrise about eight hundred blows came to both of them inside a minute. *—interrupt. / Quite right.* One grave, one hammock, the lavender bed in the court there |
+| Dilys Pennick | the halt; she had sat down. Four sovereigns, counted twice, are under her brother's clean mug |
+| Hester Vell; Ambrose | the bank of the west road, ninety miles out, where the Choir at last fell out of tune |
+| One in nine of the world | all those who had stopped. *There is another book, for the one in nine* |
+
+**Kaelen Vance** is not dead. His hair went white at the pass. He has no voice, and he has all his fear. He took the Light's shift at the head of the keepers' stair in the Dawning Spire on Dawnday 9 Stillmonth 420. He is glass to the last hair, and awake. His right hand is held out with a pencil in it. He sings 528, and under it, for Lyra alone, there is a low note. Of a Dawnday somebody asks him if he wants to put it down. He has never yet said so.
+
+| Living | |
+| --- | --- |
+| Lyra | no voice; the pitch-reed. She keeps the Keepers' House, teaches the forty, and corrects everybody. Her left collar-bone was broken by his arm |
+| Sable | gave Memory her last piece, and was left with nothing. Mags said her name on the hundredth day, and that is all that she has. She has the pen. She writes *I* |
+| Mags; Vesper | have a boat, and ask the sea of a Driftday. Mags's palms are scarred, and Vesper's right hand. The foundling has not forgiven Vesper |
+| Tobiah; Posy | at the House. He built the rail, and hung the door. Two or three toes of his left foot are dead. Posy is six and a half, *and she is not on loan to anybody, there is a paper* |
+| Thirza Marsh | last seen at Reedside on the hundredth day, putting up a shelf |
+| Seraphina | clear hands without feeling; the Blade is in the lintel of the Light's door. Head of the Church, *as far as there was one* |
+| Solenne | had her wings taken off at the Foundry by a horse-doctor. *Quite an ordinary face.* She leads the forty |
+| Ignatius | at the top of the House's road, counting who goes in and out. He has never been in |
+| Wren Halloway | fourteen, and himself, at Hollin Ford, in his own body, with his voice breaking. The iron stands empty by the door |
+| Tull | ran the Reliquary once, at the pass, for Kaelen's voices, with its price told first |
+| Ysolde Carrow | very well. She stopped in mid-sum, and was told, and does not know what was wrong. She has sent a stove |
+| Kit Orrel | has the lamps at Null-Watch. She gave the lamp man the rhyme, and Elric with it, and does not know that she had either |
+| Davey Pruett; Two-Eleven; Fen; Halla | the Watch and the Shelf. Fen minds a stone with a number on it, 306. It is the boy's own number that is cut there, not Brenna's count |
+| Nell, Pim, and twenty-five children | the Cay. Her right hand is white, half shut, and has no feeling |
+| Bettis Renn; Denzil Vail; Lamorna Sowerby | the Cay, where forty hold hands from the chair and share the price of a name, a crumb each. Lamorna is back. *Are the little ones in? / There's one.* |
+| Thessa | fifteen. She asked Heat again in the spring, as it had wished. *It says that it will let us know* |
+| Aldwin Merrick | himself, with one hand. He slated the House |
+| Hadda Steyn; Yusra al-Mahrek; Dorran Sedge; Oona Salt; Ruth Madder and Bettany; Tib | living when last heard of |
+| Merrial Marren, and all Veridia | loose in the year 420, and nobody has told them |
+
+**New people of Book Four, Part Three.** *Dame Ottilie Frayne*, over eighty, three hens, who taught Rooke, and left the case of thirty-one tools. *Hobley*, above. The ten guards before the Choir-Hall: *Captain Thwaite*, *Hythe*, nineteen, *Larkin*, *Nunn*, *Sibley*, and Mabbott among them; *Miss Ellis*, the door-clerk, whose last entry is *I*; *Binns* and *Nye*, troopers. *Mrs Gedney* of Low Haddon. Miss Carrow's salvage crew at Site Nine: *Hibbert*, *Gossage*, *Crick*, *Nabb*, *Treen* (all dead) and *Denzil Vail*, nineteen.
+
+**New people of Book Five.** In the square and on the ships: *Garside*, hatter; *Mrs Tressel*, left standing on the west parapet of the Hanging Water; *Mr Selwyn*, *Mrs Colley*, *Miss Purdey*, of Rates and Dues; *Bates*, *Luke Crake* and *Fitch*, of the *Small Hours*. On the Cay: *Jabez Coad*; *Una Trewin*; *Colan Strick*, who says no in the end, and is given a bun; *Benet*, *Mally*, *Senna*, *Kitto* and *Petrok Rowse*, *Wilf Bray*. On the train: *Mr Tidy*, the driver, *Sim*; and Mrs Lunt's husband. At the Watch: *Seventy-One*, wine trade. At the Foundry: *Mr Lovick*, clerk; *Dr Strood*, horse-doctor. At Oakhaven: *Gil*, who is bad at letters. In the Ledger's first entry: *Harriet Penrice*.
+
 ---
 
 ## Part IX — The Relationship Web
@@ -424,7 +538,32 @@ The last Veil-sworn scribe, conscripted into the Catalogue. She recorded the Unn
 | The Tide-Weaver and everyone | He has watched them all die, hundreds of times. | He sells them out because he loves them. | He has sold once, at Cold Harbour, and been wrong. Casimir has promised him a place at the Organum. |
 | Vesper and Mote | She should kill it. She keeps it warm. | The Hush will call it home through her. | It ate Kaelen's fear while she was in the hold with the coat put down, and she has not forgiven it, and keeps it warm. It strains toward the pipe at Site Nine, as it strained toward the Maw. The call home is still to come. |
 | Tull and Kaelen | Two drill-men who built the machines. | Bitter respect. Tull builds the Reliquary on Kaelen's math. | They have not spoken. Kaelen has read his sealed door, and on 26 Frostmonth walked past him: a broad man in a leather apron on the last waymark of the west road, sitting beside a box with one leg. The machine is shut; Tull knows its price. |
-| Lyra and Solenne | One sings small by choice. One was forced to sing one note forever. | Their duet is the first law-song sung by two who were each kept to one note. | Together at the pass below Sol-Luminary, the morning after. Their duet waits for Book Five: a whistle and a split voice. |
+| Lyra and Solenne | One sings small by choice. One was forced to sing one note forever. | Their duet is the first law-song sung by two who were each kept to one note. | Together at the pass below Sol-Luminary, the morning after. |
+
+### Where the knots end
+
+> **SPOILERS: the ending.** Where this differs from the column *Where it goes*, this is what was written.
+
+| Bond | How it ends |
+| --- | --- |
+| Kaelen and Lyra | She asks him the two questions on the slate. *DO YOU WANT TO GO?* No. *ASK ME THE OTHER ONE.* *WILL YOU.* Yes. Four letters are written in her palm, and nobody is told what they were. He asks her to tell him when; she opens her hand; he keeps the pencil. A year on he gets the fourth bar of "Apples in the Rain" wrong, out of the wall, and she turns round. |
+| Kaelen and Vane | Vane's laugh is the last voice to leave him (Book Five Ch 10). |
+| Kaelen and Tobiah | On the back of Tobiah's sling, in pencil: *LEFT AIRSCREW IS STILL A QUARTER OUT*, signed *K. Vance*. |
+| Kaelen and Aldric Vance | He is told, at the Keynote, off her slate, and feels it at the pass, when the fear is back. |
+| Kaelen and Vaelen | They rehearse, and it kills a man; each does the sums of the other's dead with him. Casimir hears the space, and goes on: *I can't leave them* asking. Kaelen takes his place at the stone when the Light goes by him, and has the offer back in his face. With the fear home he goes for the old man with his fist, and does not strike. |
+| Vane and Vesper | She counts, and stops at nine. It is the old tow, and this time he is on the hulk. |
+| Vane and Sable | He says the names himself, all of them, on the platform, with the tide coming up. |
+| Sable and Mags | Mags says it, two words, at Reedside. *Present*, says Sable. It is the only one that is said, and the reader does not get it. |
+| Sable and the Aegis | He goes home. His own body was the boy who had carried water for four years on the ward at Hollin Ford. In the last week of summer Wren sat down by him, in the iron, and took his hand; the rest of them took hold of the other; and the brass gave him back. |
+| Seraphina and Solenne | Seraphina washes her back, and holds her while the wings are cut off. She leaves the Blade in the door, and does not take it up again. |
+| Solenne and Ignatius | At the ring: *You're not mine. You're theirs.* It is not forgiveness. |
+| Solenne and Mote | It gives everybody their own back. |
+| The Behemoth and Mote | They never meet. His pain stays his, and so does Elsie. |
+| Aurelian and Vaelen | *Would you mind? / Yes, sir. I'd mind very much. I'm against it. / Is* that *what it was?* |
+| The Tide-Weaver and everyone | He tells Sable and Tobiah that he sold them. Aurelian, who had it from him, tells nobody that he told. |
+| Vesper and Mote | It dies in her lap. |
+| Tull and Kaelen | Tull offers to leave him the last five voices, for company. He will not have it. |
+| Lyra and Solenne | No duet for two is on the page. Lyra gives forty children where to start, with the reed, and Solenne leads them. |
 
 ---
 
@@ -434,7 +573,7 @@ The last Veil-sworn scribe, conscripted into the Catalogue. She recorded the Unn
 
 **Book Two: *The Great Discord*** (28 chapters, ~233k words in draft; one book, not two). The Chord gathers across the realms while the Engine Writ splits the Synod into open war. Full outline in Part X-B below; the horror of realms and laws, and the book where the violence becomes the point.
 
-**FIVE-BOOK STRUCTURE — DECIDED (supersedes the trilogy plan; follows World Bible Vol III).** Book Two runs to Chapter 28 (author, 30 Dec 2026; this reverses the earlier ruling that it ended at 14). Book Three: *The Hall of Carriage* (the heist book: the Shelf, the Organum, the Press). Book Four: *The Relief Shift* (seven Anchors asking; the Bleach falls; under the Organum; Vane's death). Book Five: *The Resonant Accord* (the Ninth; the throat; the Accord; Lyra can still hear him). Material once slotted for "The Silence at the Core" (the Maw, Mote called home, the Planetary Engine, the Scales) is redistributed across Books Three to Five.
+**FIVE-BOOK STRUCTURE — DECIDED (supersedes the trilogy plan; follows World Bible Vol III).** Book Two runs to Chapter 28 (author, 30 Dec 2026; this reverses the earlier ruling that it ended at 14). Book Three: *The Hall of Carriage* (the heist book: the Shelf, the Organum, the Press). Book Four: *The Relief Shift* (seven Anchors asking; the Bleach falls; under the Organum; Vane's death). Book Five: *The Resonant Accord* (the Ninth; the throat; the Accord; Lyra can still hear him). All five are drafted (30 Dec 2026). Material once slotted for "The Silence at the Core" (the Maw, Mote called home, the Planetary Engine, the Scales) is redistributed across Books Three to Five.
 
 **Book Three dial — DECIDED: darker, more action, more dread, more death and destruction.** Set pieces are bigger and costlier; named characters die on the page; the cosmic threat (the thing below the Maw) is awake and escalating. Standing rules still hold: no death without an heir (the rule then; lifted 5 Nov 2026); damage persists; harm to children never rendered in detail; the Hush is never described directly, is always kind, and nobody it takes screams.
 
@@ -524,17 +663,70 @@ The last Veil-sworn scribe, conscripted into the Catalogue. She recorded the Unn
 
 *(Rows in italics are the survivors of Book Two, Chapters 15 to 28, drafted 30 Dec 2026. Full entries, and the list of what is still owed them, are in Part X-B.)*
 
+### Book Four, Part Three as written: *Under the Organum*
+
+> **SPOILERS: the ending.** Chapters 10 to 16, 26 to 30 Frostmonth 419. Drafted, strengthened and read cold on 30 December 2026.
+
+10. **The Other Chair (Kaelen).** The White Room is the first landing of the stair under the Choir-Hall, ten steps down, and has no lock. A hundred steps more is the Keynote: eight root-stumps in a ring, a flagstone worn to a dish, a thing like a school harmonium with eight knobs, the last blank. Casimir boils him an egg. **The offer, for real:** Dame Ottilie Frayne has thirty-one tools and the order of work written in the lid; the glass can be drawn like a wire, and he would lose the arm and most of his voice, and live. Or he can sit in the other chair. They go through the eleven thousand and forty together, street by street. Before light on Hearthday the 28th they **rehearse**: he says yes, and holds the rest, four beats of the old man's breath, eighteen seconds. Weight goes, and breath, all over the city; and **Ralph Hobley**, on his feet with a tray, had just breathed out. *That was a hair long.* Casimir hears the space at last, and knows that it is not tiredness, and it does not turn him: *I can't leave them* asking. Orders go to the brass: Mr Vance to be brought back, gently.
+11. **In Parts (Sable).** Nine days behind the Choir-That-Eats, about nine thousand of them, half a mile in the hour, reading the Ledger to keep on her feet. Low Haddon, a hundred and twelve persons: *remaining, one, and a goat. It took nobody who had something to say.* In the altos is the grey woman, with the nine words that Sable took down wrong in the first week of the harvest: ***Hold this one, and I'll fetch the other one.*** At the toll-house on the night of the 28th are Aurelian, turned away from the city by a kind note about flannel, and Orrin and Nineteen; he tells her *I am against it*, and she does not enter it. She gives Orrin his fear, in a handkerchief, in his hat. She takes the Choir in by the west gate and round the ten bellows-lofts, where four hundred men tread the wind for the pipes; and they get down and go with it. Hester Vell goes, and Ambrose with his urn. Nobody is treading now, and that is why the ranks run short. *I opened the gate.*
+12. **The Open Side (Lyra).** She reads the beam at the pass. Then the stair: a square well, eleven flights of ten, no rail, and one brass at every turn, eleven from the Shelf. **The fight has no weight in it:** the Mass note takes it off everything on the stair, and they swim and spin, and it comes back three times over when somebody lifts his hand off a key. Two of the brass know themselves. Wren takes a hook through the plate and says *Ow*. **Orrin's fear comes home**, and he runs, and it is running that they do not let by; he dies on the ninetieth step with his head in Nineteen's lap. *Orrin's gone quiet*, the bells say, up the whole stair.
+13. **Light (Kaelen).** All eight. Memory makes strangers of him and Lyra, and they like each other. He stands on the stone, and the Light asks, and he says *Yes. It's me*, with his name and his number and his work; and **it was as though he had not spoken.** It goes over the answer, gently, and goes on asking. Nobody is told why. Three things are tried to stop it, and a lift that is let go would come down three times over, as at Sol-Luminary. So Casimir Vaelen takes off his glove, and stands on the stone in his stockings, and does the one thing that he has never done.
+14. **Ten (Vane).** The crates are ashore since the 22nd, and he has the names by heart. Miss Carrow's salvage men are at Site Nine to save the pipe. The plan is Bettis's: a flat-iron over a drain. It opens what it draws on, and can be stopped only while it is swallowing, and that will be the night. Four cables, and *You didn't count, just then.* He waits for a boy named Denzil whom Vesper's quiet has kept from hearing his mates; it costs him his leg. Vesper gives him Mote, and says the three things to him, for kindness; and he gives Mote back, because a name comes up light. He says all the names. The ship goes down on the hole and stops it.
+15. **The Wait (Aurelian).** Registry Square, all day and all night, arguing with ten guards on the Choir-Hall steps, who have been told beforehand what he will say. He does it as law, as comedy, and in the Mass note as a climb, flat on his back up the front of the building; and he goes back for a lad called Hythe, and so loses the door. Sergeant Mabbott. The letters *I AM A* on his arm, for his father to read. And then the one breath, and he is inside, and he says the four words, and *Sir.*
+16. **The Answer (Solenne).** About three minutes. The whole world holds its breath, and nobody says go; and the voice that answers the gods is her own, at eighteen, before the tooth. *It's me. I've come. You can put it down now.* She screams, with both halves of her voice, too late. Something parts in her throat. Then Kaelen's mouth opens, and somebody else is in it. *End of Book Four.*
+
+### Book Five as written: *The Resonant Accord*
+
+> **SPOILERS: the ending.** Fifteen chapters and Echo IV. The night of 30 Frostmonth 419 to 9 Stillmonth 420; then the hundredth day; then the Longest Night of 420. Drafted, strengthened and read cold on 30 December 2026.
+
+**Part One: The Dead Hour.**
+
+1. **Walk, or Be Carried (Lyra).** She hits Solenne in the face, and learns the rule. Up the stair, past the ninetieth step. In the square there are two hundred who were about at that hour, walking in a ring; Tobiah ties them together, under the arms, so as not to pinch, and the brass come, setting people aside, and the rope takes the most of them. Fifty-three are got to the ships. Solenne tells Casimir that she read Severin his letter, and that his son said *I am against it*, and that she kept it back because she wanted him to be right. She carries him.
+2. **Only Dead (Mags).** She goes down sixty feet on a line with Vesper. He is under the wheel, and he is only dead, and they laugh until they cry. They empty the blue bottle over the side. Bessa asks the sea, and dies of having sat down to listen; and it says **No**, very crossly, and moves.
+3. **Twenty-Seven (Nell).** Hesper's kitchen, twenty-six children walking round the beans in the dark, and a count that comes out one too many. *Aren't you tired? / Yes. Very.* She cuts it off with the shears, and it takes the next. By the end they are riding on chairs and the arms of the thirty-eight hands.
+4. **The Roster (Tobiah).** Ilias tells them that he sold them, and has his nose broken. The Tomb of the Astrolabe (Part III). Sable is wrong once, about the hounds' beds: she says that nothing carries where they have lain, and reads aloud, a yard outside them; and they lose a piece of the board by it. Tobiah drops his signed copy of Vance, with the whole roster written in it, down a gap between two rings, to catch Ilias by the sleeve. Ring six is cut twice before their eyes, and starts. By chime: *ASK EACH ON ITS DAY. IF IT SAYS NO LET IT.* The other thing, they keep back. Ilias is put down at Veridia.
+5. **The Inland Express (Aurelian).** The Valley is let go, and a train that has been late since 398 comes on. It must not stop at the platform where Mrs Lunt has come to meet it; the points want a lever, and there is Kessel's sword, and it is not enough: Sim, the lad with the shovel, jumps for them, and it kills him. *You were in* time!, Casimir calls to Jory Quill, who runs backward in front of the engine; and Jory takes the slate, *like that*. *You're late*, says Mrs Lunt.
+
+**Part Two: The Rota.**
+
+6. **Before the Second Bell (Sable).** She tells Memory the smell of the scriptorium, piece by piece, because it is all she has to stay it with; and each goes as she says it. It asks who she is. *I should like to see what they have for breakfast.* She rules lines on the air with one finger. The Woods have smelled of it since: people stop their carts, and take off their hats.
+7. **Cease Firing (Jory; Kit).** One sentence, the breadth of a continent, and *Bang on.* Then the wall: two hundred and nine have got up and walked off into the edge after the voice, and left their rifles. Ward gives the order to stop the Refusal, after six years; goes down and puts her hand on the ground; and it lets go. Kit fetches the lamp man home, and he takes the rhyme for it. *That's nice. Did you make that up?*
+8. **Jiggit (Maddock).** A shepherd in the dark between Nine and the lip, bringing them in by scores, with a mug-hook for a mark, and Elsie counting. He holds the gap, until it is stone.
+9. **In His Own Voice (Lyra).** In the hold of the *Small Hours* the glass has his voice, and it is the dead who talk with it, and then the other. It says to her what it says to people. His arm breaks her collar-bone, and he puts Bettany's strap between his teeth. Kell goes down and asks Heat, and it has already said yes to somebody.
+10. **Heavy (Kaelen).** The ring at the pass, a mile and three-quarters round, four abreast, which has been walking since the breath, with a priest counting. Mass says that it is heavy enough. Tull's engine lets the voices out, a hundred and ninety-three, and a street of a drowned town by houses, and a cat; Pell, Hollis, Pennick, Hetty, and Vane last. Vesper stands up and says the whole of what she did. Mote gives him back his fear.
+
+**Part Three: The Throat.**
+
+11. **Sixty Seconds (Seraphina).** Miss Carrow has an answer, and it is a good one: forty-one girls on swings at the Light's door, a minute a turn, wages, a birthday off. She has asked every one. *No, miss. Not very much. But I will, if you want.* Three die. She stops in mid-sum, with the pencil on a seven. The brass come. Seraphina drops the Blade to take a child's hand, and when the collar is down she leaves it in the lintel. Solenne has her wings off, for the stair.
+12. **The Still (Aurelian).** Lisle's button, sewn on while three hundred brass try the doors of the pilgrims' houses. Casimir gives him leave with a breath, and takes his hand away. He keeps the door by himself, and it is all in his wrist, and he is happy, and has something to say to the young man who is before him: it would be ill-bred to
+13. **The Other Question (Lyra).** Two hundred and six steps, each worn in two places. A ledge ten feet by seven. A piece of cake. He draws her the thirteen stairs, a rail, and a window on the turn. There are seven more steps, and a clear place with room in it for one. *It's Kaelen. I'm sorry. I'm late. I was looking at the gauges. … Are you frightened? / All the time. / Good. So was I. … Would you like me to have that, for a bit? / Yes, please.* TELL ME WHEN. He is not humming.
+
+**Echo IV · What Was in Her Hand (Ilias).** Nought. He has never stayed to see. It is the stone of an apricot. *I* ate *it. You were* late. The ten threads that he had only the count of are mornings after this one, and the last has somebody in it in a chair with a book.
+
+**Part Four: Morning.**
+
+14. **The Bill (Tobiah).** Red is red. What was done to the stopped is delivered. The brass sit down when he tells them that Mr Vance is quite well where he is. One in nine, all along the west road; four miles of the Choir, asleep, or waking, or neither. Dilys had sat down. On the Cay forty people join hands round a table and ask what they can none of them pay alone. Lyra does a sum, twice, and nobody asks her.
+15. **The Last Page (Lyra, then Sable).** A leaf the size of a mouse's ear, and a queue. The Hedge hums. Mags at Reedside. And a year on, at the Keepers' House, by the scribe: forty-one beds, and one with a pillow; forty of them, for one was asked and said no; the smallest asks; ***Not yet.*** They hold it for one breath, and the leaves in him move. Then a tune, out of the wall, that is wrong in the fourth bar. *She let it stand.* Over the ledge is the band of stars that they call the Chord, eight lights along it and no two of them the same, and the company was called after it.
+
+**What the Accord is, as the book has it.** The eight are asked, each on its day, by whoever is passing, and waited for. Seven said no, or *not yet*, or *ask me in the spring*. One man has the eighth's shift. Forty children can give him one breath in the year. *He does twenty thousand in the day.* Nobody says that it is just.
+
+**Where it differs from what was planned.** The house is under the Spire and not at Oakhaven. Lyra teaches singing, and it is for this. The line *I spent ten years building drills* is not used. *The ninth* is never said: what the Tomb has is a clause for a relief.
+
+**State of play on the last page.** In the Spire: Kaelen. At its foot: Lyra, Sable, Tobiah, Seraphina, Solenne, Posy, Colan Strick, Tansy Loveday, and the rest of the children; the red-ragged iron by the door; the pig of lead, 11 lb 4 oz, on the sill of the stair. At the top of the road, Ignatius. Everybody else is in Part VIII, *How they end*.
+
+---
+
 **Casimir Vaelen is glassed — DECIDED (author ruling).** A hundred and forty years old, eighty of them glass-laced, as the series bible has always said. World Bible Vol III's "he has never been glassed" is struck. His blind spot is rebuilt to fit: his glass is *laced*, never *set*. For eighty years he has kept it from spreading by never once letting it carry a note. It hears, and will carry a speaking voice. He has never let it hold a note. He listens through it to the Anchors and to every piece of Dawning glass on the continent, and he has never let it hold anything. He knows exactly what the glass costs and has arranged his whole life so as never to pay it. Stated once, late: *you have listened to them for eighty years, and you have never once sung back.* This is also why he wants a successor, and why Kaelen's set, singing, spreading glass makes him one.
 
 **Reconciliations made in Book Three Part One.** Vol III's "eleven years" of baskets → six (the Rift opened 413). Fen: pressed 413 at twelve, now eighteen. Sable has one piece, not two. The Hall has "three floors and a basement" counting the street floor as the first. Vol IV's proposed Deputy Registrar Halloway renamed **Hester Vell** (Wren Halloway exists). Early disposals (pre-416) carried rough dockets; Sable's F/3 is the standard form. The Organum dialect is enforced in writs: no verb with a person as its object.
 
 **Open threads seeded (as of Book Three, Part One; several are closed since):** the edge as the only room Vaelen cannot hear, and its price; the thing below the Maw now listening for Kaelen, so he cannot stay at the Watch; the writ's deadline and the column; Annis, possibly still in Tessa (she was, to the end: Ch 12); Orrin's fear in tray four; the fourteen Hollows who may match cores in the hold; Mote straining toward the Maw in Vesper's coat.
 
-**The Echo interludes.** Between Parts, the Tide-Weaver narrates a discarded thread, a timeline the book did not take. They let a single novel carry the game's branches, and they make the title literal. There is one after Book One, and there are two in Book Two: Echo II before Chapter 15, Echo III between its Parts Three and Four.
+**The Echo interludes.** Between Parts, the Tide-Weaver narrates a discarded thread, a timeline the book did not take. They let a single novel carry the game's branches, and they make the title literal. There is one after Book One; there are two in Book Two, Echo II before Chapter 15 and Echo III between its Parts Three and Four; and the last, Echo IV, is in Book Five, between its Parts Three and Four.
 
-**The canonical ending — DECIDED: the Resonant Accord.** The Octave is re-tuned, and the world is saved on the backs of eight exhausted gods and one volunteer. Kaelen takes the Light's shift. He is the ninth voice because he is the first who was asked, and answered: not a ninth chair, but the first singer from among the people, whom the others can hear answer (ruled 30 Dec 2026). He becomes the new voice of Light, sealed in the Dawning Spire, awake, singing 528 without end. It is not a clean victory and it is not meant to be — it is the Omelas bargain with a name and a face on it, and the series' moral argument is what the survivors do with a world they now know is held up by somebody they loved. The one mercy in it: the Cantors' craft is the Architects' lost curriculum, and Lyra spends the rest of her life teaching children the law-songs, so that one day nobody has to be in there. That is the Compact finally being kept, slowly, by hand. **Closing image:** the Spire of Light sings again, pure and holy at five hundred and twenty-eight — and underneath it, for anyone who knows what to listen for, there is a second note, low, like wet earth, like a root drinking. The sin of the second note is the sign that he is still in there. *The Shattered Crown*, *The Sovereign Void* and *The Silence* become Echo interludes and game endings.
+**The canonical ending — DECIDED: the Resonant Accord.** The Octave is re-tuned, and the world is saved on the backs of eight exhausted gods and one volunteer. Kaelen takes the Light's shift. He is the ninth voice because he is the first who was asked, and answered: not a ninth chair, but the first singer from among the people, whom the others can hear answer (ruled 30 Dec 2026). He becomes the new voice of Light, sealed in the Dawning Spire, awake, singing 528 without end. It is not a clean victory and it is not meant to be — it is the Omelas bargain with a name and a face on it, and the series' moral argument is what the survivors do with a world they now know is held up by somebody they loved. The one mercy in it: the Cantors' craft is the Architects' lost curriculum, and Lyra spends the rest of her life teaching children the law-songs, so that one day nobody has to be in there. That is the Compact finally being kept, slowly, by hand. **Closing image:** the Spire of Light sings again, pure and holy at five hundred and twenty-eight — and underneath it, for anyone who knows what to listen for, there is a second note, low, like wet earth, like a root drinking. The sin of the second note is the sign that he is still in there. *The Shattered Crown*, *The Sovereign Void* and *The Silence* become Echo interludes and game endings. *(This is what was decided. How the book tells it, and where it differs, is in* Book Five as written*, below, under SPOILERS.)*
 
-**Character deaths — RULED (author, 5 Nov 2026): a death does not need an heir.** From Book Four Chapter Six on, a character may die without anyone inheriting their function, and the ensemble is allowed to thin. This lifts the old rule, *no death without an heir* (its text is in the appendix). The rest of the old standard still applies: a death should devastate, the reader should stay for the aftermath, and it is never random, never off-page, and never a beat the plot needed rather than the character earned. Heirs already named on the page (Dalla, Nell, Two-Eleven, Davey Pruett, Fen, Ignatius at the stove, and the rest) stand as written; nobody is un-heired. The planned deaths stand on their own terms: **Vane's**, Book Four, Part Three, at the sea-pipe off Cape Dissonance on the Longest Night: the crates come off, he makes the *Kestrel* fast to the derrick, cuts the cables, and she goes down with it, two gods, two ends of one cord, one night (ruled 30 Dec 2026; the page must also say why it has to be that night, and he must first have met the others, or reached them by chime); **the Behemoth's**, after Book Two Ch 17 and 24 have made the reader love him, place still open; **the Tide-Weaver's**, after Book Two Ch 18, 22 and 27, before the world restarts; **Aurelian's**, after Book Two Ch 15 to 27, and by the Edict his father's inside the hour. **Kaelen's** fate is the Accord, which is worse than a death and has to be written as such. **The full violence applies to every book, One to Five** (author, 30 Dec 2026).
+**Character deaths — RULED (author, 5 Nov 2026): a death does not need an heir.** From Book Four Chapter Six on, a character may die without anyone inheriting their function, and the ensemble is allowed to thin. This lifts the old rule, *no death without an heir* (its text is in the appendix). The rest of the old standard still applies: a death should devastate, the reader should stay for the aftermath, and it is never random, never off-page, and never a beat the plot needed rather than the character earned. Heirs already named on the page (Dalla, Nell, Two-Eleven, Davey Pruett, Fen, Ignatius at the stove, and the rest) stand as written; nobody is un-heired. The planned deaths stand on their own terms: **Vane's**, Book Four, Part Three, at the sea-pipe off Cape Dissonance on the Longest Night: the crates come off, he makes the *Kestrel* fast to the derrick, cuts the cables, and she goes down with it, two gods, two ends of one cord, one night (ruled 30 Dec 2026; the page must also say why it has to be that night, and he must first have met the others, or reached them by chime); **the Behemoth's**, after Book Two Ch 17 and 24 have made the reader love him, place still open; **the Tide-Weaver's**, after Book Two Ch 18, 22 and 27, before the world restarts; **Aurelian's**, after Book Two Ch 15 to 27, and by the Edict his father's inside the hour. **Kaelen's** fate is the Accord, which is worse than a death and has to be written as such. **The full violence applies to every book, One to Five** (author, 30 Dec 2026). *(Who in fact dies, and where, is in Part VIII,* How they end*, under SPOILERS.)*
 
 ---
 
@@ -712,7 +904,7 @@ They run **beside Book Three**, 14 Ashfall to 6 Frostmonth 419. No written date 
 
 ### Still owed, for Book Four Part Three and Book Five
 
-*What these chapters opened and did not shut. The first two are paid; the rest are not.*
+*What these chapters opened and did not shut. The first two were paid in Book Two and Book Three. The rest is as it stood before the ending was written. What became of each is in the section after this, which is SPOILERS.*
 
 | Owed | Where it was left |
 | --- | --- |
@@ -758,6 +950,59 @@ They run **beside Book Three**, 14 Ashfall to 6 Frostmonth 419. No written date 
 | *Apples in the Rain* | off on the fourth bar. Tobin taught it to every child on the road, and Kaelen would have it still, wrong bar and all (Book One Ch 1) |
 | The strokes on the Fourteenth's page; the two marks on every contract in the Dunes; *of a Driftday*, *of a Stasisday* | seen, and not explained |
 | Harrow, and the nameless old man on the rope | not on Kaelen's list |
+
+### What became of what was owed
+
+> **SPOILERS: the ending.** *Paid*, and where; or *let go*, which means that nobody mentions it; or *open on purpose*, which means that it is mentioned, and must never be explained.
+
+| Owed | What became of it |
+| --- | --- |
+| The boy on the bridge; the Express, Mrs Lunt, Arthur Lumley | **Paid.** Book Five Ch 5. The box comes down |
+| Dot Pettifer, and the geranium | let go |
+| Edith Prewett; Ruddle's ring; Perrin's three letters; Peg Cope's letter | **on Tobiah's list,** to be delivered (Ch 14) |
+| Merrial's last note, and her hand; the ten threads | **Paid.** Echo IV. The stone of an apricot; and the mornings after |
+| The cup; *Jiggit* | **Paid.** Ch 8. Elsie says it. Fen has the cup |
+| The lamp man's core; the last line, *But they'll see you home* | **Paid,** and it cost Kit the rhyme and her brother (Ch 7) |
+| Tolly's cap, and the sum | the cap is held over Jory (Ch 7). The sum is let go |
+| Dilys at the halt | **Paid too late** (Ch 14) |
+| *I am against it* | **Paid.** To Sable (Book Four Ch 11), aloud (Ch 15), and to his father's face (Book Five Ch 12) |
+| Carrow, her sixty and her shoes | **Paid.** Ch 11. Nobody tells her what was wrong |
+| Tull's machine | **Paid.** Used once, at the pass, price first (Ch 10) |
+| Kessel's round; the horse; Lisle's button | in the grave with them (Ch 12, 14) |
+| Sable's name | **Paid,** by Mags, 15 Stillmonth 420 (Ch 15). **The reader is never told it** |
+| The red cloak | Pim takes it off the hook (Book Four Ch 14); Wren has it at the pass (Book Five Ch 10); the iron keeps a red rag of it, or like it, round its neck |
+| *I DID THAT* | **Paid.** Lyra reads the beam at the pass (Book Four Ch 12) |
+| Tobiah's lost stair | **Paid.** He looks for it, on the Cay, and it is a white place. Thirza sees (Book Five Ch 14) |
+| Posy's father | **Paid.** Sable reads her the entry. She asks who said *both feet on* to him, so that he could leave go, and is shown the name (Ch 15) |
+| Thirty-Three, and the onions | **Paid** (Book Four Ch 12) |
+| The fearless man's fear | **Paid.** Mags knows it by the shiver (Book Five Ch 10) |
+| The boy on the Cay | **Paid.** Vesper tells everybody (Ch 10) |
+| Seraphina's hands | she watches them |
+| The seven in the hold; Aldwin Merrick | one of the seven died on the road. Merrick has his name again, with one hand |
+| The edge at Battery Nine | **Paid.** It came in at the sally-door on the Longest Night (Ch 7, 8) |
+| What was listening | let go. It is never named again |
+| *Whuff*, up to ten | **Paid.** *That's one* (Book Four Ch 14) |
+| *Apples in the Rain* | **Paid.** The last scene |
+| The two marks on every contract | **Paid.** The Tomb (Ch 4) |
+| The Fourteenth's page; IT NEEDS NO GLASS; the sleeping dragon | let go |
+| The pipe at Site Nine; the 395 in the hold | **Paid.** The ship stops the hole. The crates are on the Cay, and those with bodies near are given back (Ch 14) |
+| Annet Sowerby | **not paid, and nobody pretends.** Her mother is alive, and sits with the crate |
+| Ione Pask, unrestored; WG-41,005's page; the emptied marine; the three gantry boys; Merret Salt; Dace; Kit's lie about the tank | let go |
+| Kaelen's glass at the edge, and what reached for it | he never goes back there |
+
+**Open on purpose. Never explain these, in a book, in the game or here:**
+
+- **Why the Light believes him the second time and not the first.** The first time he had no fear, and gave it his name and his work. That is all that is said.
+- What the voice in the dark is, and whether it is still hungry.
+- The four letters in Lyra's palm. What was said to her in the hold of the *Small Hours*. The answer to her sum.
+- Sable's two words.
+- What is sending under the Deep Grove. Lyra has been out to it twice. It is not in any key, and what she could write down has gaps in it.
+- What was wrong with Miss Carrow's paper.
+- The third mark, one stroke with a tail, that was cut for the Light in 412. Sable has it on a piece of paper, and has never had to make it.
+- What Mote was sent to carry.
+- Whether the note under 528 is meant for her; and whether, on the Longest Night, it was he or the other thing. *He did it again. It was wrong.* Nobody says what that proves.
+- Whether the leaf came because Garra Thorne said no.
+- That Aurelian knew who had sold them; that Kit's brother is gone from her; that Casimir offered to go in Kaelen's place and Aurelian told him no. The reader knows. The people in the book do not find out.
 
 ### Canon added in Book Two, Part One
 
@@ -920,7 +1165,7 @@ Added in v1.4 from the manuscript, because the game builds on them. Where the ma
 
 **The graphic ceiling.** Resolved (author, 2 Dec 2026): *"The books can get very very graphic."* The ceiling is raised: violence, wounds, body horror, law-rot and what the Cacophony and the Bleach do to a body are rendered in full, close and unflinching, from Book Four, Part Three on. **Widened (author, 30 Dec 2026):** the full violence applies to every book, One to Five, new and drafted. One line stays where it was and is not moved by this ruling: harm to children is present, felt and consequential, but never rendered in detail. No cruelty is staged for spectacle.
 
-**"The Chord" twice.** Resolved (author, 2 Dec 2026): keep both, and make the overlap deliberate. The band of stars in the night sky (the game layer's name, ruled 22 Oct; the Fold's sky) is the older name, and the company is called after it. One line in Book Five makes the link: eight lights along it, and none of them sounding the same.
+**"The Chord" twice.** Resolved (author, 2 Dec 2026): keep both, and make the overlap deliberate. The band of stars in the night sky (the game layer's name, ruled 22 Oct; the Fold's sky) is the older name, and the company is called after it. One line in Book Five makes the link: eight lights along it, and none of them sounding the same. *(Done: Book Five Ch 15.)*
 
 **The nineteen choices of the audit.** Resolved (author, 30 Dec 2026, "I approve": the recommended answer to each, except the eighth, which the plan answers).
 
@@ -948,6 +1193,8 @@ Added in v1.4 from the manuscript, because the game builds on them. Where the ma
 
 **Planted mysteries (choice 18).** Answered on the page: what Mote was sent up to carry (Book Four, Part Three, and it is urgent); and the eleven people of the Shelf whose names are walking about in Legion armour. One line each: the thing transmitting under the Deep Grove; the trench and Vaelen as "two mouths" of one thing; the drowned town the party opened to the Hush. Open for ever: what lay under the crust before the Architects.
 
+> **SPOILERS: the ending.** How the drafts of 30 Dec 2026 answer them. **Mote:** what it was sent to carry is not answered, on purpose; it takes home nothing (Book Five Ch 10). **The eleven:** eleven brass from the Shelf stand on the Keynote stair, and two of them know themselves, Thirty-Three and a girl with a cradle-song; nobody finds out who the others are (Book Four Ch 12). **The drowned town** is said by Oona, on the Cay (*I sent a man to drop a bell on them, to get a tank. I'd not blame them*; Book Five Ch 3), and paid at the pass, where four hundred and three of them go out of Kaelen's arm by houses (Ch 10). **The two mouths** are a small note of Sable's own, at the foot of a page: *The trench, off the Cape. The edge, at Null-Watch. Two mouths?* (Ch 15). **The thing under the Deep Grove** has its line in the same place, and is left open: it is sending, it is not in any key, and it has gaps in it.
+
 ---
 
 ## Version history
@@ -966,9 +1213,17 @@ Added in v1.4 from the manuscript, because the game builds on them. Where the ma
 
 - **v2.0** (30 Dec 2026, evening): **Books One to Four strengthened**, and the bible brought up to them. The author's word of the afternoon is entered (*"I'll follow your opinion for all. I approve. proceed"*): Chapters 15 to 28 stand, and Book Two is one book of twenty-eight chapters. The chapter maps have the new and changed scenes: in Book One, the burning choir, the hush in the Boar, Garrity's foot, the Hollow, the rope, the raid on the Malting and the blocked strike; in Book Two, the penny, Mags in the anchor-house, Piers, the chain fight, Joel Sark and the ladder-head, and the small changes of Chapters 16 to 28; in Book Three, the buttress, the aisle, Registry Square and Thirty-Three, *The Pump*, and the second quiet and Tessa Wray's death; in Book Four, the yard on the Cay, the tied man, Tib and the hounds, the old man at his soup, the nine who were asked, the pass, and the stair at Cinderhold. Book Four's Chapter Eight is now two, *Lead* and *The Rest*, and Part Three will begin at Chapter Ten. New in Part IV: what breaks a quiet, how a hound feeds, the Bleach as the books have shown it, the ember-blind, half-pressings. New in Part VIII: the people added, what each of the main cast has done since Book One, and where Sable's name is. Part IX has three new rows. The state table is brought to the page. *Still owed* has a second table. **Counts changed:** the Shelf ends Book Three at 362 Rendered, and Fen; a hundred and four Flambeaux stood at the pass, and seventy-three live. The replaced lines are in the appendix.
 
+- **v2.1** (30 Dec 2026, night): **the ending is written, and entered here.** Book Four, Part Three (Chapters 10 to 16) and Book Five (fifteen chapters and Echo IV), about 198,000 words, were drafted, strengthened and read cold on 30 Dec 2026, on the author's word of that afternoon (*"I'll follow your opinion for all. I approve. proceed"*). He has not read them yet. So everything about them stands in sections marked SPOILERS (listed under *How to use this bible*), and nothing outside those sections was made to give it away. New: what the Tomb says (Part III); the rule of the dead hour (Part IV); the dates to the Longest Night of 420 (Part V); how everybody ends (Part VIII); where the knots end (Part IX); both maps, and where the books differ from the plan (Part X); what became of what was owed, and what must never be explained (Part X-B). One thing that was ruled is not kept, on purpose: what Mote was sent to carry (Open Decisions). The replaced lines are in the appendix.
+
 ## Appendix: superseded text, kept for the record
 
 These lines were replaced by later rulings, or by later pages. They are not canon. They are kept so that nothing written is lost.
+
+From v2.0 (replaced in v2.1, because the ending is written):
+
+- Roadmap, Core drafting: "Being written: Book Four, Part Three, *Under the Organum*, and Book Five."
+- Part VIII, the Voidling Leech: "What it was sent up to carry must be answered on the page in Book Four, Part Three."
+- Part IX, Lyra and Solenne: "Their duet waits for Book Five: a whistle and a split voice."
 
 From v1.9 (replaced in v2.0, because the books were strengthened):
 

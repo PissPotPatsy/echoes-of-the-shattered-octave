@@ -26,8 +26,10 @@ Nine rows of the audit (LIB-1 to LIB-9) change books that are built from the gam
 - The two silent cults are one: the Quiet Faith, as built.
 - Smalt is the old scribe, Umber the runaway, as built.
 - Hew at the pump: he should stop, say his name once, and go back to it (Book One says nobody ever had).
-- The Architects' tomb waits until Book Five's first act is drafted.
-- The Long Night story (HOLD-6) waits for Book Five.
+- The Architects' tomb waited until Book Five's first act was drafted. It is drafted now (30 December 2026, night).
+- The Long Night story (HOLD-6) waited for Book Five. That is drafted too. Both should still wait until the author has read the ending, since either would give it away.
+
+**The ending changes nothing in the game's own time.** Book Four, Part Three, and Book Five run from 26 Frostmonth 419 to the end of 420, and the game stands in Harvestmonth 419. Nothing in them asks for a change to what is built. Do not put any of it in the game until he has read it (Series Bible v2.1, the sections marked SPOILERS).
 
 ## What the strengthening changed in Book One
 

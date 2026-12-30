@@ -1,5 +1,5 @@
 # World Bible Vol III — Errata and Rulings
-### Corrections made while drafting Book Three. Where this sheet and Vol III disagree, this sheet wins. The manuscript wins over both. *State of play as of Book Three, Ch 4. For later changes see SB Part X and Vol VI.*
+### Corrections made while drafting Book Three. Where this sheet and Vol III disagree, this sheet wins. The manuscript wins over both. *State of play as of Book Three, Ch 4. For later changes see SB Part X and Vol VI. The ending is at the foot, under SPOILERS.*
 
 ## Author rulings
 - **Casimir Vaelen has been glassed.** He is 140 years old, and glass-laced for 80 of them (series bible canon). Strike Vol III §A.3's "he has never been glassed himself."
@@ -47,3 +47,15 @@
 ## Deaths
 - **Vane's** death stays in **Book Four**.
 - **Pennick** died in Book Three Ch1, and Tobiah is his heir.
+
+## The ending
+
+> **SPOILERS: the ending.** Book Four, Part Three, and Book Five, written 30 Dec 2026. Full entries are in the Series Bible, Parts III to V and VIII to X-B.
+
+- **Lyra** never gets her voice back, not even a whisper. She has the reed, the slate, and a whistle, once more, for the fourth bar.
+- **Kaelen** loses his at the breath, on the Longest Night; other people have the use of it until the pass, and after that he has none. The glass crosses both collar-bones (Book Four Ch 13).
+- **Casimir's blind spot** is spent on the stone: he takes off his glove and carries the eighth part himself (Book Four Ch 13). His glass sets, and flakes off him when the breath is broken.
+- **The Edict** is carried out to the letter. What is done to Aurelian while he stands stopped is owed to both of them, and it comes at sunrise.
+- **The Compact:** "bound" is the Synod's word. They were asked once a week (Book Five Ch 4).
+- **Deaths:** Vane; Orrin Hale; Nineteen; Thirty-Three; Ilse Brennan; Auld Bessa; Hesper; Jory Quill; Theresa Ward; Maddock Fenn; Furnace-Priest Kell; Mote; Ilias Marren; Aurelian and Casimir Vaelen; Dilys Pennick; Hester Vell; Ambrose; and one in nine.
+- **Corrections made in the drafts:** Mags is Tennant; the Spire stands two thousand feet over the pass, not four; the sword that Aurelian carries from the Valley is Colonel Kessel's; Lyra is Ashgrove.

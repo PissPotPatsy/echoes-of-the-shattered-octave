@@ -102,7 +102,7 @@ Volume II filed the Hush's effects alongside dissonance fauna. **That was wrong.
 | Counter | Resolve into a consonant interval | **Nothing known.** Glass-fire does not hold it. A note does not hold it. |
 | Feeling it produces | Terror | **Relief.** *It doesn't hurt. That's what you'd want to know. It doesn't hurt at all. It just goes on.* |
 
-**The Quiet at Null-Watch and the Hush in the trench are the same phenomenon.** Garrison troopers who "go to listen" and Rust Coast men who go over the side are doing the same thing for the same reason. The Maw and the trench are two mouths. Nobody in-world has put this together except Vaelen, who has heard both, and Sable, who has written it down and told no one. *(To be said once on the page, in Book Four Part Three: ruled 30 Dec 2026.)*
+**The Quiet at Null-Watch and the Hush in the trench are the same phenomenon.** Garrison troopers who "go to listen" and Rust Coast men who go over the side are doing the same thing for the same reason. The Maw and the trench are two mouths. Nobody in-world has put this together except Vaelen, who has heard both, and Sable, who has written it down and told no one. *(To be said once on the page, in Book Four Part Three: ruled 30 Dec 2026. It is said in Book Five Ch 15, as a note of Sable's: see the Series Bible, Open Decisions.)*
 
 ## 1.8 Rules for writing the Hush
 
@@ -119,6 +119,16 @@ Volume II filed the Hush's effects alongside dissonance fauna. **That was wrong.
 - **The Maw at Null-Watch** — the eastern mouth. The Quiet, the Morning Refusal, the Null-Amalgam. And, below it, asleep, what the bores feed.
 - **Wendmere** — *newly opened.* Four hundred drowned people under a sunken tower, held awake for six years by a monster's song, and the bell has stopped, and the Hush is coming up the tower one step at a time. **This is a mouth that the party opened**, and it is on Kaelen's ledger whether he says so or not.
 - **The Woods**, at the far end of the stacks (Book Four Ch 3; Vol V §3).
+
+> **SPOILERS: the ending** (Book Four Ch 14 and 16; Book Five).
+>
+> - **Site Nine is stopped,** not closed. The *Kestrel* lies on her side across the hole at sixty feet, her keel right over it. Something the size of a cow is under her on the far side, and has not got by.
+> - **For nine days by the walkers' count it needs no mouth.** The dark comes up from beneath under anyone who has stopped. It has one in nine of them by the morning.
+> - **It speaks.** *It's me. I've come. You can put it down now.* Rules 1 to 3 hold: it is never described, it is always kind, and nobody it takes screams. In Book Five it says to people what they would like to hear, in a voice that they would mind. It is told no, and it goes on asking.
+> - **People come back once, by being fetched.** About a hundred are brought in from below Tower Nine by a shepherd who counted them, before the stone could shut (Ch 8). It has not been done since, and it cost him.
+> - **Wendmere:** four hundred and three of its people had been in Kaelen's arm. They go out at the pass, house by house, and are not asked back (Ch 10). What the sea still has of them is not said.
+> - **Mote** gives everybody their own back, and dies of it (Ch 10). Sable's objection was right.
+> - **It is still there at the end.** It is civil. One says no, and draws the bolt.
 
 ---
 
@@ -155,6 +165,8 @@ Long, grey, a basement and three floors, counting the street floor as the first.
 - **The Prior** *(counting-house, Port Cantabile — Organum's man on the Coast)* — kept the last of the receiving-book in his own hand. Dead or taken by Book Two's end; his book is Oona's.
 - **Deputy Registrar Hester Vell** *(once proposed here as Halloway; Book Three Ch 6)* — Runs third-floor Assignment. Knew Sable. Was fond of her. Will not help her, will not raise the alarm, and will stand in a corridor and let her pass and then go back to her desk and be unable to work for the rest of the day. The Organum is staffed entirely by people like this and that is why it functions.
 - **Canon Placidus Sorell**, the mole in Severin Ashe's household *(Book Four Ch 6; dead 25 Frostmonth 419)* — read Vaelen's correspondence aloud to the High Patriarch as revelation. Vaelen *has never discouraged this.* He thought he was doing a kindness.
+
+> **SPOILERS: the ending.** Hester Vell sees Sable from her window on the second floor, and comes down, and goes with the Choir, on the Longest Night, and Ambrose the coffee-man with her, his urn on his back (Book Four Ch 11). Both are dead on the west road, ninety miles out (Book Five Ch 14). Registry Square lost about a hundred and forty-seven people in the first hours of the dead hour, and fifty-three got away. The city's bellows have nobody to tread them.
 
 ### Hazards
 Not monsters. **Paperwork, recognition, and carpet.** A severed access key does not change a face. A clerk who knew you fifteen years ago. A receipt with your handwriting on it. A door that opens to a Signature you no longer match.

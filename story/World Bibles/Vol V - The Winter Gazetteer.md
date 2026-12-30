@@ -111,10 +111,10 @@ The reefs off the Coast sing and change key with the tide, so the pitch of the o
 ### Site Nine
 A **Synod siphon platform** on the far, seaward lip of the trench off **Cape Dissonance**, in standing fog the Coast calls *the Cape's breath*, forty miles south of Port Cantabile: four iron legs, a derrick, and a black pipe drawing water down in a slow swirl.
 - **RULING: the Synod bored the trench in '13**, a year before the sea opened under the *Wave-Cutter*'s tow. The sea did not open on its own. The Synod opened it to draw on the Velocity root. Oona found the survey under the Prior's receiving-book.
-- **38 starving Hollows** worked the pumps, crewed and fed by a monthly Synod tender for five years; its last mark is Ashfall, because the Writ was read on 2 Frostmonth and the Synod split. The tally says *meal and hands*. Under a tarpaulin by the derrick are the ones who worked there before, who had lain down one against another, some of them years ago, with their fingers still curled to the width of a pump-handle. When Mote hummed 639 they sang the god's question in unison, rising at the end of every stroke. They have been taken off. **The pipe keeps drawing on its own.** It is heard a long way out through the fog. Vane had counted that beat, up to ten, every night for five years, and had thought it was his heart.
+- **38 starving Hollows** worked the pumps, crewed and fed by a monthly Synod tender for six years; its last mark is Ashfall, because the Writ was read on 2 Frostmonth and the Synod split. The tally says *meal and hands*. Under a tarpaulin by the derrick are the ones who worked there before, who had lain down one against another, some of them years ago, with their fingers still curled to the width of a pump-handle. When Mote hummed 639 they sang the god's question in unison, rising at the end of every stroke. They have been taken off. **The pipe keeps drawing on its own.** It is heard a long way out through the fog. Vane had counted that beat, up to ten, every night for five years, and had thought it was his heart.
 - **A bore cannot be shut.** It can be stopped only while it is swallowing; cut it slack and it opens somewhere else (an engineer's word, by way of Hesper's brother and Oona).
 - The pipe hangs from the derrick's head by four iron cables, each as thick as an arm.
-- Ending state: *"Somebody's going to have to cut that."* (This foreshadows Vane's death in Part Three.) *(Ruled 30 Dec 2026: this is where he dies, on the Longest Night, with the* Kestrel *made fast to the derrick.)*
+- Ending state: *"Somebody's going to have to cut that."* (This foreshadows Vane's death in Part Three.) *(Ruled 30 Dec 2026: this is where he dies, on the Longest Night, with the* Kestrel *made fast to the derrick.)* What came of it is at the end of this volume, under SPOILERS.
 
 ### The *Merret*
 Oona Salt's fast cutter-rigged ketch, named for her brother.
@@ -288,3 +288,50 @@ Each Anchor asks the same thing, in the same shape, through whatever it has: gla
 - Ilse in the gallery, breathing.
 - Lyra's charge: give a god the note on the Longest Night.
 - Solenne's wavering: she is the likeliest defector, and now the likeliest convert to *asking*.
+
+---
+
+## 8. The Places After the Ending
+
+> **SPOILERS: the ending.** Book Four, Part Three, and Book Five (30 Frostmonth 419 to 30 Frostmonth 420). Everything below this line gives it away.
+
+**The threads above.** *The empty page:* let go. *The pipe:* stopped by the ship. *The Choir:* led in by the west gate of the Organum by Sable, and out again; it fell out of tune on the west road eight days later, and those who woke are being given boots. *Ilse:* died at the breath, in the gallery. *Lyra's charge:* she blew the reed on the Longest Night of 420, for forty children. *Solenne:* converted.
+
+**What each god answered.** Asked aloud, each on its own day, by one person, who waited.
+
+| God | Day, Stillmonth 420 | Who asked | Answer |
+|---|---|---|---|
+| Velocity | Driftday 2 | Auld Bessa, in the *Merret* | *No.* Very cross |
+| Memory | Memoryday 3 | Sable, in the Veil-house | *I should like to see what they have for breakfast* |
+| Decay | Nullday 4 | General Ward, with her hand on the ground | no words: the ground lets go |
+| Growth | Rootday 5 | Dorran Sedge | *She's had her song. She says to mind the step* |
+| Heat | Hearthday 6 | Kell; then Thessa, who was scrubbing | yes, to the wrong voice, for eleven breaths; then *Ask me in the spring* |
+| Mass | Massday 7 | Hadda Steyn, on foot, the lift being broken | *heavy enough* |
+| Time | Stasisday 8 | Yusra al-Mahrek | *not till I've seen who's coming* |
+| Light | Dawnday 9 | Kaelen | *Yes, please* |
+
+**Bastion Fortis.** Holding. They cut the weight of a thing in the wall there, and the custom has gone with Tobiah to the Heights: *11 lb. 4 oz.*, in chalk, on a pig of lead.
+
+**The Rust Coast.** Site Nine has one leg left, and no fog. Fog and quiets went out of the channel together. **The grave-bells:** the Cay has three hundred and nine graves on its high rock, each with a bell on a hook, so that the wind shall ring it and the dead not be by themselves. On a Longest Night with no wind, the whole house turns out in its coats and walks the rows till morning, and rings them by hand. It is what they were doing at the breath, and it saved them.
+
+**The Cay's table.** The price of a name (Vol VI §4.3) can be shared. Forty people join hands from the chair and round the table, and each pays a crumb: a word for a blue; the second verse of something; which hand is his left. Nobody had thought to try it, and it is Pim who asks why not. Since 12 Stillmonth people have come in whatever will float.
+
+**The Hanging Water, and the Valley of Velocity.** Mended. The rain that had stood since 398, eleven miles of it, fell on Memoryday the 3rd; the river runs. The Inland Express came in twenty-one years late. One long green car, and nobody on her had felt more than a bump. The old snow-halt under the pass is a hundred and seventy miles on.
+
+**Whisper-Grove and the Woods.** The names are being said, and the roots are lit. The whole Woods smell, for good, of cold stone, tallow, wet wool, ink, vinegar and bacon. Carters stop, and take off their hats. Nobody living knows whose it is.
+
+**Oakhaven and Reedside.** On the hundredth day, one leaf, as big as a mouse's ear, on Garra Thorne's tree, one of the twenty-five that said no. The others are bare. Four thousand of the Tiers are in the houses in the trees, which are the right way up for them. Half the Hedge has come down. What is left still hums "Apples in the Rain" of an evening, and gets it wrong.
+
+**The Deep Grove,** at the back of Greenroot. Something is sending there, under the roots, in no key, with gaps. Nobody knows what.
+
+**Hollin Ford.** A boy had carried water on the ward for four years, and he was Wren Halloway.
+
+**Cinderhold.** The fifth, fourth and third tiers burned in the eleven breaths. Thessa has taken her brush down to the Hearth.
+
+**Null-Watch.** The Refusal has been given up. The ground beyond the wall that had been the edge is solid now, thirty yards by two hundred, with a stone at the far end that has 306 cut on it. The Watch lost Ward and two hundred and nine, and got back about a hundred, some of them people whom nobody there had ever seen.
+
+**Veridia.** Out of its loop, and in the year 420. Nobody has told them.
+
+**Sol-Luminary, the Foundry and the Spire.** Out of the Bleach since sunrise on the 9th: red is red. The Siphon Foundry's collar is down. At dawn it lies in the mountain's shadow, all but a strip of sun that comes through a notch beside the Spire, down the hall and over the west sill. The Light's door is a yard wide, with a worn step and a sword in its lintel. **The keepers' stair:** two hundred and six steps, each worn in two places side by side, with a niche at the ninetieth; a ledge ten feet by seven, open on the right; seven steps more. **The Keepers' House** is on the rock at its foot, where there is not a tree: kitchen twelve feet by sixteen, doors ten feet high, thirteen stairs at seven inches and a quarter, the ninth worn; a table for fourteen; forty-one beds along the one wall, and another at the end, wider, with a pillow.
+
+**A new custom, the Dawnday asking.** Somebody goes up and asks him, aloud, and waits. *It is whoever is passing. The coalman has done it.* Two marks are cut for it on the wall at the head of the stair. On the Longest Night the smallest in the House asks, and if the answer is *not yet*, forty of them hold the note for him for the length of one breath.

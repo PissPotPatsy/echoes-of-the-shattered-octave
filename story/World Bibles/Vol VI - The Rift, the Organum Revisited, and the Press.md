@@ -40,7 +40,9 @@ Confirmed by Book Three's own chapter headers (2 Frostmonth Nullday, 3 Rootday, 
 ## 0.1 THE ROTA
 ### *Why the week has eight days, and what the Watch is really chanting*
 
-**[PARTLY CANON] The Reach, the Light's dawn office and the Dial-Keepers' vigil are on the page. The week as a roster is still proposed.** Vol V §4 establishes, from Ilse Brennan's letter, that the orchard Cantors were founded to sing to the Root; that every Longest Night every Cantor in the Reach went down the old stair to sing the god its lullaby; and that *"every Anchor may once have had keepers who came down on the Longest Night."* This section takes that last line seriously and follows it into the calendar. Nothing here contradicts the manuscript. Use the proposed part carefully.
+> **SPOILERS: the ending.** **The proposal below is canon since Book Five Ch 4.** The Tomb of the Astrolabe has the roster on its walls: two marks for every eighth day, *asked* and *not yet*, and the order *Each to be asked, on its own day, aloud, by whoever is passing; and waited for.* Two things in this section are changed by it. Nobody was bound, and so nobody had to be told not to be afraid of it: they were asked. And it was never one order to one god by right; it was whoever was passing.
+
+**[PARTLY CANON] The Reach, the Light's dawn office and the Dial-Keepers' vigil are on the page. The week as a roster was a proposal when this was written.** Vol V §4 establishes, from Ilse Brennan's letter, that the orchard Cantors were founded to sing to the Root; that every Longest Night every Cantor in the Reach went down the old stair to sing the god its lullaby; and that *"every Anchor may once have had keepers who came down on the Longest Night."* This section takes that last line seriously and follows it into the calendar. Nothing here contradicts the manuscript. Use the proposed part carefully.
 
 ### The proposal
 **The eight-day week is not named after the Anchors. It is the keepers' duty roster, fossilized.**
@@ -95,6 +97,8 @@ Two of these are devastating on their own. The Church inherited the Light's atte
 Eight Anchors. Eight days. **No day for the Ninth.**
 
 The Ninth Anchor doctrine says the Architects left the chord open to be closed by a living thing. The week has no room in it for that living thing — which is either proof the Architects never intended one, or proof that **the ninth's day is the one you make.** When Kaelen takes the shift, there is no day named for him and there never was, and somebody will have to decide what to call it.
+
+> **SPOILERS: the ending.** Not used in this shape. There is no ninth chair and no ninth day. He has the Light's day, Dawnday, and is asked on it like the rest. What the Tomb has instead is a line added under the clause for a relief: *He will know what day it is.*
 
 > Pair this with the **Fourteenth Stratum's blank page** (Vol V §1). Two counting systems, each with exactly one blank at the end, left by the people who built the world. Do not resolve them in the same scene.
 
@@ -369,6 +373,10 @@ Ten-foot brass trumpets on swivel mounts at a cutter's bow, a man with his ear a
 
 ### 6.4 Carillon Legionnaires — follow-up
 Eleven of the fourteen Malting Hollows had their names assigned to Legions. The Concordance does not follow a core once it leaves the Hall. **There are eleven people in the world whose names are walking around inside brass-skulled soldiers, and the series has no way to find them.** Hold this. *(Ruled 30 Dec 2026: answered on the page, in Book Four Part Three.)*
+
+> **SPOILERS: the ending.** Answered in part. Casimir asked for the eleven that had been hurt at the Shelf to stand near him, one at each turn of the Keynote stair (Book Four Ch 10, 12). Two know themselves for a while: Thirty-Three, and a girl who had three lines of a cradle-song and is given the fourth. Nobody finds out who the rest were.
+>
+> **What the brass are, in Book Five.** Three hundred and twelve, three miles in the hour, for eight days, five hundred miles. They do no violence: they lift people aside, and hold them still until they will stand, and in the dead hour that is death. They fetch, and cannot be told to leave off. About two hundred and ninety sat down in the court of the seventh anchor-house on Dawnday the 9th, when Tobiah told them that Mr Vance was *quite well where he is*.
 
 ---
 

@@ -19,6 +19,6 @@ By the author, in the afternoon, with Chapters 15 to 28 drafted.
 | "I'll follow your opinion for all. I approve. proceed" | **Everything that was waiting for his word is approved, and the choices in it are ours to make.** | 1. **Chapters 15 to 28 of Book Two stand,** with Echoes II and III. They are no longer marked as awaiting his reading. |
 | | | 2. **Book Two stays one book,** of twenty-eight chapters. It is not divided. |
 | | | 3. **The strengthening of all the books goes ahead on our judgement.** Books One to Four were done the same day, and then read cold, by other readers than those who had worked on them. What changed is in the Series Bible, v2.0. |
-| | | 4. **Book Four, Part Three, and Book Five are written on our judgement.** Part Three begins at Chapter Ten, since Book Four's Chapter Eight is now two, *Lead* and *The Rest*. |
+| | | 4. **Book Four, Part Three, and Book Five are written on our judgement.** Part Three begins at Chapter Ten, since Book Four's Chapter Eight is now two, *Lead* and *The Rest*. **Both were written the same day,** and strengthened, and read cold: seven chapters, then fifteen and Echo IV. **The author has not read them yet.** Nothing of what happens in them is told on this page. It is in the Series Bible, v2.1, under the lines marked SPOILERS. |
 
 What this does not change: his settings for gore, horror, deaths and fights (above); harm to children is felt, and never rendered in detail; no cruelty for spectacle; and the test for every choice is still the strongest story, not the fewest edits.

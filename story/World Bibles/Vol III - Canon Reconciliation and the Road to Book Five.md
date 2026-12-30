@@ -164,7 +164,9 @@ Vaelen is wrong about the question mark, and the only way to prove it is to get 
 ### Act Three — Under the Organum
 - Kaelen goes to Vaelen. Alone, as invited. **The offer, in a room, for real:** the glass drawn out, a life, and silence forever.
 - He takes neither option. He asks Vaelen to listen one more time — not to the exhaustion but to the *inflection* — and Vaelen, who is an honest man, listens, and hears, for the first time in eighty years, the space after the question.
-- **It does not change his mind.** That is the whole point. Vaelen hears it and says: *then it is worse than I thought, because they are asking and no one is coming, and I will not leave them asking.* He proceeds.
+- **It does not change his mind.** That is the whole point. Vaelen hears it and says: *then it is worse than I thought, because they are asking and no one is coming, and I will not leave them asking.* He proceeds. *(DONE: Book Four Ch 10 to 16.)*
+
+> **SPOILERS: the ending.** Written, with this changed: he does say yes, twice. Once is in a rehearsal, and a clerk dies of it; once is on the stone, and the Light goes by him as though he had not spoken. It is Casimir who takes the eighth part. The death is as ruled, at Site Nine; Vesper is on the platform and not on the deck, and she counts, and he does not. The map is in the Series Bible, Part X.
 
 ### The death
 **This is where the series spends its one unavoidable death**, and the bench is deep enough by now. The candidate the structure wants is **Vane** — because he carried 1,342 people in crates and did not ask, because he cut a hawser once and was right, and because the only ending that squares him is one where he cuts the last line himself and stays with the ship. Give him the short laugh, out of the side of his mouth, and no speech. Vesper is on the deck. Mags reads his lips. *(Ruled 30 Dec 2026: it is the sea-pipe at Site Nine, on the Longest Night. He makes the* Kestrel *fast to the derrick, cuts the cables, and she goes down with it. See the Series Bible, Part X.)*
@@ -174,6 +176,8 @@ Vaelen is wrong about the question mark, and the only way to prove it is to get 
 ---
 
 ## BOOK FIVE — **THE RESONANT ACCORD**
+
+> **SPOILERS: the ending.** Written, 30 Dec 2026: fifteen chapters and Echo IV. This outline is kept as it was. Where the two differ, the book wins, and it differs here. *Act One:* the Tomb has no doctrine of a ninth. It has a shift board, two marks for every eighth day, a standing order to ask each on its own day, and a clause for a relief. The whole of the book until sunrise is one night, in which whoever stops is lost. *Act Two:* the voices in the glass are let out, one at a time, at the pass. *Act Three:* he is asked, by Lyra, whether he will, and he says yes; and it is the Light that asks him if he is frightened. The line about drills and anchors is not used. *The last line:* Sable writes the final page, a year on, and Lyra hears him; the name comes from Mags, aloud, as *The Pump* has it. The map is in the Series Bible, Part X.
 
 ### Spine
 The chord has to close, and only a living thing can close it, and the living thing has a vein of drowned bell moving toward its throat.
@@ -223,6 +227,8 @@ The series ends on her, with a breath, on a note nobody else in the world can he
 | The Choir-That-Eats | Vol II | Bk 4 Act 1, Whisper-Grove |
 | Pennick's wages, and his sister at Stonehold | Bk 3 Ch 1 | Bk 2 Ch 23: paid, and she is free, on the wrong woman's money; Bk 4 Ch 1: Tobiah learns it too late |
 | The Veil Account (the Octave is a gag) | Vol I | **Never confirmed.** Leave it standing. |
+
+> **SPOILERS: the ending.** The rows marked OPEN, and the rows that point to Book Five, as they were paid. **The cores:** ashore on the Cay before the Longest Night; the names given back from 12 Stillmonth 420 (Bk 5 Ch 14). **Sable's name:** said by Mags, 15 Stillmonth (Ch 15). **Her last piece:** told to Memory, and spent (Ch 6). **Mote:** what it was sent to carry is not told; it gives back every fear and dies (Ch 10). **The Aegis's boy:** speaks from the dead hour on; home at Hollin Ford by the end of the summer (Ch 15). **The Blade:** left in the lintel of the Light's door (Ch 11). **The green vein:** goes out by houses (Ch 10). **"Is it you?":** answered (Ch 13). The full table is in the Series Bible, Part X-B.
 
 ---
 

@@ -186,11 +186,34 @@ Worked: 19 Frostmonth → (12−1)×30 + 19 = **349**. (349 + 3) mod 8 = 0, +1 =
 | 25 Frostmonth | Memoryday | In the dead hour before it the Pure Note stops and Sol-Luminary is white. Dawn: 18,081 at the pass |
 | 26 Frostmonth | Nullday | Kaelen walks into the Organum |
 | **30 Frostmonth** | **Stasisday** | **THE LONGEST NIGHT** |
-| 1 Stillmonth 420 | Dawnday | *(whatever is left of the morning after)* |
+| 1 Stillmonth 420 | Dawnday | *(whatever is left of the morning after)* The rows for the year 420 are below, under SPOILERS |
 
 *(Words in italics are Book Two, Echo II to Chapter 28, drafted 30 Dec 2026. The rows were brought up to the strengthened Books One to Four the same evening.)*
 
 **Note what 1 Stillmonth 420 is.** Whatever happens under the Organum, the next date in the calendar is New Year's Day, and it is a Dawnday, and it has been a Dawnday every year for ten thousand years. **Book Five's last chapter has a date whether or not anyone is alive to write it.**
+
+### The year 420, as far as it is told
+
+> **SPOILERS: the ending.** From the dead hour of 30 Frostmonth 419 the sun does not rise. The days from the 1st to the 9th are *by the walkers' count*: people counted watches, and said so. By the sun, all of them are one night, and the next morning is the 9th.
+
+| Date | Weekday | |
+|---|---|---|
+| 1 Stillmonth 420 | Dawnday | The dead hour. Registry Square; Site Nine; the Cay. The Light's own day, and they spent it running |
+| 2 Stillmonth | Driftday | The sea is asked, and says no. The Tomb of the Astrolabe; Veridia |
+| 3 Stillmonth | Memoryday | Memory is asked. The Valley is let go; the Inland Express |
+| 4 Stillmonth | Nullday | Jory Quill reaches Null-Watch. Decay is asked; Ward dies. Maddock Fenn |
+| 5 Stillmonth | Rootday | Growth is asked |
+| 6 Stillmonth | Hearthday | Heat is asked, twice. Three tiers of Cinderhold burn |
+| 7 Stillmonth | Massday | Mass is asked. The ring at the pass: 17,904, and then 17,905 |
+| 8 Stillmonth | Stasisday | Time is asked. The Siphon Foundry. The seventh anchor-house |
+| **9 Stillmonth** | **Dawnday** | **The Light is relieved, and the sun comes up.** Aurelian and Casimir Vaelen die and are buried |
+| 10 to 13 Stillmonth | Driftday to Rootday | The west road; the halt on the northern line, the 11th; the Cay, the 12th and 13th |
+| **15 Stillmonth** | **Massday** | **The hundredth day.** One leaf at Oakhaven. A name, at Reedside |
+| Lambmonth; Dustmonth | | Merrick comes to the Keepers' House. Sable does the asking herself, once |
+| late summer; autumn | | Wren goes home. Sable goes through the Woods |
+| **30 Frostmonth 420** | **Stasisday** | **The Longest Night.** The smallest asks. *Not yet.* The last page |
+
+*Every weekday here checks by the rule in §6. There are forty-three Dawndays after the 9th of Stillmonth and before the Longest Night of 420, and Sable has cut forty-three pairs of marks.*
 
 ---
 
