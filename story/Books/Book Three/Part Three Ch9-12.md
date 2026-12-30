@@ -1717,7 +1717,7 @@ He did not fall.
 
 ---
 
-The press ran at the light on Driftday, without a gun on the tower, with a water-butt full of ice-water and four people standing round it who did not panic.
+They had lost Dawnday's light to the old man. The press ran at the light on Driftday, without a gun on the tower, with a water-butt full of ice-water and four people standing round it who did not panic.
 
 Vane was one of them. He stood at the butt with his ribs strapped and an iron boat-hook in his good hand, and Mags was across from him with another. Lyra was by the chair with her burned hand bound, and behind it was Orrin Hale, who had come in off the edge to stand there because he could do it without being afraid. And Sable at the press, with her smooth face, struck the fork, and the line came up the plank one at a time in the order of the cards.
 
@@ -1833,7 +1833,7 @@ Amos Reddle sat in the chair with a blanket on him and his teeth knocking togeth
 
 Vane got up after a time. He found that he had the boat-hook in his hand again, and he stood it in the rack.
 
-Orrin had come back. He stood at the rail with his bare hand tucked into his armpit, looking down over the end of the Shelf into the dark. "It turned over," he said. "At the guns. I had a look, going by. It always does. But it was a long while about settling." He thought about how to put it. "It had stopped where it was. You'd have said that it was listening."
+Orrin had come back. He stood at the rail with his bare hand tucked into his armpit, looking down over the end of the Shelf into the dark. "It turned over," he said. "At the guns. I had a look, going by. It always does. But it was a long while about settling." He thought about how to put it. "It had stopped where it was. Three yards, and no more. You'd have said that it was listening."
 
 Nobody asked him to what.
 

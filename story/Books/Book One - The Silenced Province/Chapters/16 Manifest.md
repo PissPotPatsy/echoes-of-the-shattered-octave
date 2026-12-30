@@ -12,7 +12,7 @@
 
 Vane had spent the night doing sums, which was not his trade, and doing them badly.
 
-Twenty-one survivors out of a town of four hundred. Nine children. Two hundred gallons of water for thirty-odd people. Four planks and five feet of beam pulled up and thrown overboard with a man in them. Twelve crates of somebody else's people in the hold, the last of eleven loads, and a number underneath all of it that he had refused to total since the first night out of Oakhaven and which had been totalling itself anyway, quietly, in the back of his skull, the way a leak fills a bilge.
+Twenty-one survivors out of a town of four hundred. Nine children. Two hundred gallons of water for thirty-odd people. Four planks and five feet of beam pulled up and thrown overboard with a man in them. Twelve crates of somebody else's people in the hold, the last of eleven loads, and a number underneath all of it that he had refused to total since the first night out of Oakhaven and which had been totalling itself anyway, quietly, in the back of his skull, like a leak filling a bilge.
 
 He was at the stern rail with the empty bottle when Mags put a hand on his shoulder and pointed down the mast-ladder.
 
@@ -72,7 +72,7 @@ The murmur went on around them in the straw.
 
 "Eleven consignments between Greenleaf of 417 and Leaffall of this year," she said. "Twelve crates, then sixteen, then twenty-four and twenty-four and twenty-four and twenty-four. Four to a crate, at first, bedded like eggs. The carriage office increased your load after the fourth run because you had not complained about the noise; and this summer it stopped wasting straw. Thirty-six. There is a note about you in the file. It says: *carrier OK-114 is reliable and does not ask questions.*"
 
-Vane put his hand out and found a crate and sat down on it.
+Vane put his hand out behind him and found a crate and sat down on it.
 
 "I want to do something for you," said Sable, "and I want you to understand before I do it that it is not a kindness, and that I have thought about it for the whole of the climb up your ladder, and that I am going to do it anyway."
 
@@ -138,7 +138,7 @@ Vane turned the empty bottle over in his hands.
 
 "Aye." He set the bottle down on a crate. "Well. I'm a smuggler, and smugglers don't do sums we like the look of. We do the one in front of us and then we do the next one." He wiped his mouth with the back of his hand. "You'll want the press moved. It'll be iron and brass and a stone bed under it, I should think, and bolted, and you'll not carry it out under your arm with a broken wing. That's a ship's job. That's my job."
 
-Sable looked at him for a moment.
+Sable considered this.
 
 "Your ship is down by the head and overloaded and there are twenty-one refugees and nine children on her deck," she said.
 

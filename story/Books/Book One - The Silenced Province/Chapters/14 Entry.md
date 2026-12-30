@@ -109,7 +109,7 @@ On her bow, under two coats of paint that had been put on to cover the last name
 
 OK-114.
 
-Sable stopped walking.
+Sable read it twice.
 
 She knew that mark the way a clerk knows any mark she has read eleven times. She could have told you the color of the ink the carriage-office used for it. She had signed the consignment notes underneath it: *attested, dry, secure, unopened*, and a date, and the Office's stamp, and then her own initials, because the Registrar-General required initials on carriage as well as intake. She had gone on initialling them after she walked out. The notes still came to the old sky-dock on the Cloister road with a space for the archivist's initials, because nobody had struck the archivist off the form. Nobody in the Office reads initials. They check that there are some. If the space had come back empty a clerk would have been sent to find out why, and he would have found her. So she signed. It had bought her three winters in a plaza. It had cost thirteen hundred people, and she had not entered that anywhere.
 
@@ -129,19 +129,19 @@ She wrote:
 
 *The hold is occupied.*
 
-She stopped. She looked at the sentence for a while.
+She stopped, and let the ink dry on the sentence.
 
 Then she wrote, under it, in the same flat hand:
 
 *Note: the Office's proctors are in the Bell Yard and they will have heard it too. They will reach the sky-dock before dawn.*
 
-*Note: I have spent three years reading twenty names a night to people who cannot hear them, because I could not think of anything else to do.*
+*Note: this hand has spent three years reading twenty names a night to people who cannot hear them, because it could not think of anything else to do.*
 
 *Note: that ship can carry a book.*
 
 And then, because the Veil keeps three rules and the third one is the hardest, she made herself write the last line plainly, without any comfort in the margin at all:
 
-*Note: I am going to go and look at it. This is the first time in three years that I have written the word I.*
+*Note: I am going to go and look at it. This is the first time in three years that I have written the word I and let it stand.*
 
 ---
 ---

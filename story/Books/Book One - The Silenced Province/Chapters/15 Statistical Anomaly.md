@@ -31,7 +31,7 @@ She wiped the slate with her cuff and wrote again, harder, so the chalk squealed
 
 *I MEANT ARE THEY HUNGRY.*
 
-He did not have an answer to that. He had not, in fact, thought of the question, and he stood in a dead street in the fog and understood that for three days he had been thinking of four hundred glass spheres in a hold as *cargo to be delivered somewhere useful*, which was precisely the phrase the Catalogue used, and that this was how it happened, and that it took about a week.
+He did not have an answer to that. He had not, in fact, thought of the question, and he stood in a dead street in the fog and understood that for three days he had been thinking of four hundred glass spheres in a hold as *cargo to be delivered somewhere useful*, which was precisely the phrase the Catalogue used, and that this was how it happened, and that three days was all it took.
 
 The Weeping Plaza glowed at the end of the street like a fire under a door.
 
@@ -39,7 +39,7 @@ The Weeping Plaza glowed at the end of the street like a fire under a door.
 
 They went down the Moot-house steps into two feet of lit water, and the mist took the lantern-light and gave it back tenfold, and out past the first pillars of the colonnade a woman in grey was reading aloud.
 
-She was small, and thin, and her hair was cut off blunt at the jaw the way a clerk cuts her own hair in a mirror. She stood in the water in sodden skirts with her back to them. And beside her, at her left elbow, at exactly the height of a writing-desk, an open book hung in the air with nothing under it, and its pages were turning by themselves.
+She was small, and thin, and her hair was cut off blunt at the jaw, as a clerk cuts her own hair in a mirror. She stood in the water in sodden skirts with her back to them. And beside her, at her left elbow, at exactly the height of a writing-desk, an open book hung in the air with nothing under it, and its pages were turning by themselves.
 
 "Entry forty thousand, one hundred and nine," she said. "Ketter Dell, nineteen, apprenticed to a fuller. Taken on the fourth day. He gave his age as twenty so as not to be sent to the back of the queue."
 
@@ -125,7 +125,7 @@ His arm shrieked.
 
 It was not pain in the arm; there was no pain in the arm and had not been since 412. It was pain in the *seam*, the frost-line across his chest where glass met him, and in the bone behind it, and it went through his shoulder and down into his gut, and his left arm locked rigid from fingertip to collarbone like a bar of iron and would not answer him at all.
 
-He went down on one knee in the water with a dead arm and three broken ribs and a man coming at him with a press in his fist and eight seconds of contact between him and being nobody.
+He went down on one knee in the water with a dead arm and three cracked ribs and a man coming at him with a press in his fist and eight seconds of contact between him and being nobody.
 
 ---
 
@@ -157,7 +157,7 @@ Not a knife. A tuning key: four inches of square steel, heavy in the hand, with 
 
 She put it into the side of his knee.
 
-He went down at last with a sound — the first sound any of them had made, a short flat grunt bitten off at once — and rolled, and got up, and she was already moving backward, because she was not a fighter and knew it, and what she did next was the only thing left.
+He went down with a sound — the first sound any of them had made, a short flat grunt bitten off at once — and rolled, and got up, and she was already moving backward, because she was not a fighter and knew it, and what she did next was the only thing left.
 
 She put two fingers in her mouth and whistled.
 
@@ -207,7 +207,7 @@ One proctor gone. The second man, the one Lyra had put the tuning key into, had 
 
 Kaelen's ribs: two of the three had gone from cracked to broken, and his left arm did not come back until the small hours, and when it did it came back wrong, ringing a full tone flat, and it stayed that way for two days.
 
-And Halder Wick, fifty-eight, joiner, of the Bell Yard, was face-down in the water by his table with his skull broken, because during the fight he had walked into it — had walked into it, at the pace of a man going to answer his own front door, because his loop took him across that corner of the plaza at about that hour and nobody had told him not to — and one of the proctors had put a rod through the back of his head without breaking stride, the way you would push a chair out of a doorway.
+And Halder Wick, fifty-eight, joiner, of the Bell Yard, was face-down in the water by his table with his skull broken, because during the fight he had walked into it — had walked into it, at the pace of a man going to answer his own front door, because his loop took him across that corner of the plaza at about that hour and nobody had told him not to — and one of the proctors had put a rod through the back of his head without breaking stride, as you would push a chair out of a doorway.
 
 The four stones were still on his table. The fifth one, the loaf, had fallen into the water.
 

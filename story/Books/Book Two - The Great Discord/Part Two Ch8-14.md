@@ -694,7 +694,7 @@ They went round the ship. Vane's shaving-glass from the cabin. A tin looking-gla
 
 Then she stopped in front of Kaelen.
 
-He was standing by the press with the black canvas sack over his left arm. She looked at the sack. She looked at the shape of the arm under it, nine inches too long and wrong at the shoulder. She looked at the open collar of his shirt, where — Vane saw it at the same moment she did — the edge of the glass came up out of the cloth along his collarbone, cyan, faintly lit from inside, a gleam of pale light under the deep shade of the docks.
+He was standing by the press with the black canvas sack over his left arm. She looked at the sack, and at the shape of the arm under it, nine inches too long and wrong at the shoulder, and at the open collar of his shirt, where — Vane saw it at the same moment she did — the edge of the glass came up out of the cloth along his collarbone, cyan, faintly lit from inside, a gleam of pale light under the deep shade of the docks.
 
 She went down on her knees.
 
@@ -784,7 +784,7 @@ She was young. Twenty-three, perhaps; tall, broad in the shoulder as a rower, wi
 
 *The Sun-Blade*, Vane thought. *A splinter of the god's own body. And the light won't eat its own bone.*
 
-She looked at the ship the way he looked at a ship: everything. She looked at the white yard of canvas at the top of the envelope, and her face did not move, but he saw her see it. She looked at the press under its tarp. She looked at the deep shade at the bow where nothing was, and her eyes stayed there for one beat longer than they should have, and then moved on.
+She went over the ship as he would have: everything. She found the white yard of canvas at the top of the envelope, and her face did not move, but he saw her see it. She found the press under its tarp. She came to the deep shade at the bow where nothing was, and her eyes stayed there for one beat longer than they should have, and then moved on.
 
 Then she looked at Lyra.
 
@@ -800,7 +800,7 @@ Lyra did not move from the rail.
 
 "And then?" said Vane.
 
-The knight's eyes moved to him. She looked at his stitched face and his bandaged hand and, he thought, at the way he was standing, which was the way a man stands who is counting how many steps it is to three different things.
+The knight's eyes moved to him. She took in his stitched face and his bandaged hand and, he thought, how he was standing, like a man counting how many steps it is to three different things.
 
 "Captain Vane," she said. "Of the *Wave-Cutter*, once. Your registry was in the Office's circular. They want you more than the Altar does." A pause. "And then, Captain, the Cantor will be asked to hold one note at the Sun-Altar for as long as the Light needs to hear it, and the Light will come home, and the Tiers will come up out of the dark, and the people of this city will see the sun." She said it simply, as if reading a tide-table. "That is what I have been told. I believe it as much as I am required to."
 
@@ -3104,7 +3104,7 @@ He looked at the cable, taut on its rollers, under Sable's brake. At the drum. A
 
 ---
 
-She did not ask why. She looked at him over her shoulder for one beat, with her grey face and her ink-stained fingers on the brake-wheel, and he watched her see it — the cable, the loop, the cage uncoupled and riding free on the walkway with nothing between it and the runners except four hundred yards of downhill deck — and she put both hands on the lever and threw it, and the brake-band came off the drum with a bang.
+She did not ask why. She gave him one beat, over her shoulder, with her grey face and her ink-stained fingers on the brake-wheel, and he watched her see it — the cable, the loop, the cage uncoupled and riding free on the walkway with nothing between it and the runners except four hundred yards of downhill deck — and she put both hands on the lever and threw it, and the brake-band came off the drum with a bang.
 
 The drum spun.
 
@@ -3278,7 +3278,7 @@ He looked at the cable.
 
 It lay on the walkway in its long slack loops, from the anchor-house all the way out to the overturned cage, where it was wound round the cage's axle.
 
-He looked at the winch, with its brake-band off, and the big iron crank on the side of the drum that you turned to wind the cable in, which took four men.
+There was the winch, with its brake-band off, and the big iron crank on the side of the drum that you turned to wind the cable in, which took four men.
 
 He looked at the Aegis, with the Cantor in its arms.
 
@@ -3456,7 +3456,7 @@ It took him three tiers to understand that they were humming the second note.
 
 The one she had sung on Lumina. The one that did not match. They had heard it come across the gulf at dawn with the light coming down over their hammocks, and they had heard the light stop. And they had worked out, as they had worked out to walk in each other's shadows, which note had stopped it.
 
-On the sixth, in a doorway over the gulf, Thirza Marsh had a child on her hip who was too big to be carried. She looked at Vane's face. She looked at the cord round his coat. She did not ask him.
+On the sixth, in a doorway over the gulf, Thirza Marsh had a child on her hip who was too big to be carried. She looked at Vane's face, and at the cord round his coat. She did not ask him.
 
 "She wants to know where he's got to," said Thirza Marsh. "I've told her he's doing the ladder."
 

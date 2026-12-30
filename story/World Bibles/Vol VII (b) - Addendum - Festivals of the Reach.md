@@ -72,6 +72,6 @@ None of this moves a Vol VII date or contradicts a chapter header. The calendar 
 
 ## Note: Leaffall (ruled 8 Dec 2026)
 
-**Leaffall** is the Reach's old name for the harvest month, counted from the first leaf down and not from the first of the month. In 419 it began on the sixth, so Leaffall the sixteenth is Memoryday the twenty-first of Harvestmonth. *(Corrected 30 Dec 2026; this note first had the two months day for day.)*
+**Leaffall** is the Reach's old name for the harvest month, counted from the first leaf down and not from the first of the month. In 419 it began on the sixth, so Leaffall the sixteenth is Memoryday the twenty-first of Harvestmonth. *(Corrected 30 Dec 2026; this note first had the two months day for day.)* The books use it for the visits to Whisper-Grove, in Book One and, since 30 Dec 2026, in Book Four.
 
 **Two more old names.** Greenleaf is the Office's old name for Reedmonth. Candlefast is a winter fast in Thawmonth.

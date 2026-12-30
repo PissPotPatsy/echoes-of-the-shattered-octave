@@ -496,13 +496,13 @@ She took her hand off the line and signed, one-handed, a single word.
 
 At forty feet in the Drift, the sea had forgotten which way was up, and Kaelen Vance was standing inside his own breath.
 
-It had taken him the first morning to get used to that and he had not got used to it. Every breath he let out of the helmet's exhaust-valve went out in a gout of silver and then *stopped*, an arm's length from the copper, and hung. It did not rise. It trembled a little in the current, the way a cobweb trembles in a draught, and stayed. Fifty-three minutes of breathing at a breath every four seconds made eight hundred breaths, near enough, and all eight hundred of them were still here, in a loose bright drifting cloud around him in the green, so that he worked in a room whose walls were his own exhalations and which grew smaller every minute he stayed.
+It had taken him the first morning to get used to that and he had not got used to it. Every breath he let out of the helmet's exhaust-valve went out in a gout of silver and then *stopped*, an arm's length from the copper, and hung. It did not rise. It trembled a little in the current, like a cobweb in a draught, and stayed. Fifty-three minutes of breathing at a breath every four seconds made eight hundred breaths, near enough, and all eight hundred of them were still here, in a loose bright drifting cloud around him in the green, so that he worked in a room whose walls were his own exhalations and which grew smaller every minute he stayed.
 
 He could see perhaps nine feet. Beyond that the cloud closed, silver on green.
 
 Inside the nine feet was the work.
 
-He was on the *Seraph's Gale*'s main deck — or what had been her main deck, which was now a slope of grey planking tilted thirty degrees down to starboard and furred with weed — at the place where her back had broken across the parapet of Wendmere's tower. The hull split under him in a long dark wound along the starboard side, and through the split, in the black of her belly, the third drift-tank lay in its iron cradle where the second one had been until four minutes ago. He had the slings round the second one and it was hanging now from the derrick-line above him in the green, a brass shape going slowly up into the silver, out of sight. Up to the boat. Up to Lyra.
+He was on the *Seraph's Gale*'s main deck — or what had been her main deck, which was now a slope of grey planking tilted thirty degrees down to starboard and furred with weed — at the place where her back had broken across the parapet of Wendmere's tower. The hull split under him in a long dark wound along the starboard side, and through the split, in the black of her belly, the third drift-tank lay in its iron cradle, beside the empty one that had held the second until four minutes ago. The second was hanging now from the derrick-line above him in the green, a brass shape going slowly up into the silver, out of sight. Up to the boat. Up to Lyra.
 
 Around him and above him and below him, the belfry.
 
@@ -524,11 +524,11 @@ Five hundred and twenty-eight, at full voice.
 
 And the cloud moved.
 
-That was how he saw her, in the end. Not with his eyes — there was nothing to see with eyes, no shape in the green, no body. With his breath. Eight hundred silver breaths hanging in the water around him, and every one of them shivered at once to the stroke of the bells, and *arranged*. The way sand arranges on a struck plate. The bubbles slid and gathered and thinned along lines of pressure he could not see, and for as long as the bells rang, the cloud that had been his breath took on the shape of the thing that was ringing them.
+That was how he saw her, in the end. Not with his eyes — there was nothing to see with eyes, no shape in the green, no body. With his breath. Eight hundred silver breaths hanging in the water around him, and every one of them shivered at once to the stroke of the bells, and *arranged*. It was what sand does on a struck plate. The bubbles slid and gathered and thinned along lines of pressure he could not see, and for as long as the bells rang, the cloud that had been his breath took on the shape of the thing that was ringing them.
 
 It was very large.
 
-It filled the belfry. It was in the frame and around the frame and through the frame, in among the bells, a shape like a woman drawn by somebody who had heard women described but never seen one: long, too long, a head that was mostly mouth, arms that went on past where arms should end and became lines of pressure running up the inside of each bell's bronze throat, so that she wore the bells the way a hand wears rings. Her face was nine feet from his. It was made of his breath. It had his breath's eyes.
+It filled the belfry. It was in the frame and around the frame and through the frame, in among the bells, a shape like a woman drawn by somebody who had heard women described but never seen one: long, too long, a head that was mostly mouth, arms that went on past where arms should end and became lines of pressure running up the inside of each bell's bronze throat, so that she wore the bells as a hand wears rings. Her face was nine feet from his. It was made of his breath. It had his breath's eyes.
 
 She sang.
 
@@ -558,7 +558,7 @@ It was her voice. Her whole voice. The voice she had had in the Hollow before th
 
 *Kaelen. Love. You can stop now.*
 
-She had never in her life called him that. He knew it. He knew it the way he knew the load on a bolt. And it did not matter at all, because it was her voice, and it was what he had wanted her to say for twenty-three years.
+She had never in her life called him that. He knew it as he knew the load on a bolt. And it did not matter at all, because it was her voice, and it was what he had wanted her to say for twenty-three years.
 
 *You've carried it far enough,* said the voice in the tube. *Let me have it. Take the glass off your face so I can see you. Just for a moment. It's only water. I'm right here.*
 
@@ -608,7 +608,7 @@ And then he held on to it, and waited, and for a long moment nothing at all came
 
 The air went thin.
 
-He felt it at once. The bellows had a rhythm — *hush-ah, hush-ah*, a push of cool air across his face every two seconds that he had stopped noticing on the first morning, the way you stop noticing your own heart — and it stopped. The helmet's air went still and close and began, almost at once, to taste of his own breath. He had perhaps three minutes in the copper. Teague had told him that the first morning. *If the pump stops, you've got three minutes, and the first one's fine, and the second one you'll think is fine, and the third one you won't think anything.*
+He felt it at once. The bellows had a rhythm — *hush-ah, hush-ah*, a push of cool air across his face every two seconds that he had stopped noticing on the first morning, like his own heart — and it stopped. The helmet's air went still and close and began, almost at once, to taste of his own breath. He had perhaps three minutes in the copper. Teague had told him that the first morning. *If the pump stops, you've got three minutes, and the first one's fine, and the second one you'll think is fine, and the third one you won't think anything.*
 
 Somebody up there had let go of the pump.
 
@@ -634,9 +634,9 @@ The haul took him by the wrist and the waist and tried to lift him off the frame
 
 He felt the load go into him.
 
-It went into the ribs first. The haul came on at the waist, through the belt, straight across the place where they had gone from mended to not on the Salt Stair, and he felt the cracked ends grate, and the copper filled with a sound he was glad nobody could hear.
+It went into the ribs first. The haul came on at the waist, through the belt, straight across the place where the Salt Stair had broken them again, and he felt the cracked ends grate, and the copper filled with a sound he was glad nobody could hear.
 
-He felt it the way he had felt the Salt Stair's stanchion: not as pain, though there was pain, the shoulder-joint where flesh met glass shrieking as the haul pulled one way and the lock held the other — but as a *path*. A line of force running from the Aegis's iron hands down through forty feet of tarred cord, into the lanyard, into his wrist, through his body, out along the locked glass arm, into the bell-frame, into the brace behind the tenor bell. He could feel exactly where it went. He could feel exactly where it stopped.
+He felt it as he had felt the stanchion on the Stair: not as pain, though there was pain, the shoulder-joint where flesh met glass shrieking as the haul pulled one way and the lock held the other — but as a *path*. A line of force running from the Aegis's iron hands down through forty feet of tarred cord, into the lanyard, into his wrist, through his body, out along the locked glass arm, into the bell-frame, into the brace behind the tenor bell. He could feel exactly where it went. He could feel exactly where it stopped.
 
 It stopped at the tenor's headstock.
 
@@ -698,13 +698,13 @@ He would never know whether he had killed her or only taken her voice. Sable sai
 
 Then the line went down.
 
-It happened very fast, and he understood it only as it was happening: the tenor's broken headstock had taken his lifeline with it.
+It happened very fast: the tenor's broken headstock had taken his lifeline with it.
 
 The line ran from his wrist up through the frame to the boat, and he had been hauled up and across the cage when the pin sheared, and somewhere in the half-second of the bell's fall a bight of tarred cord a yard above his wrist had dropped across the headstock's iron strap, and the bell had taken it. A ton and a half of bronze falling down a seventy-five-foot tower, with his line round its neck and him on the last yard of it like a second weight on a plumb-line.
 
 The line snapped taut and went *down*.
 
-It took him off the frame. It took him down through the belfry floor after the bell, wrist-first, into the black of the tower, and the silver of his breath went past him upward like a flock of birds — and then stopped them both with a jerk that wrenched his shoulder half out of its socket, eight feet into the dark, the bell hanging on the line beside him and him hanging upside down on the yard of cord below the snag, and something, far above, holding the whole of it.
+It took him off the frame. It took him down through the belfry floor after the bell, wrist-first, into the black of the tower, and the silver of his breath went past him upward like a flock of birds — and then the line stopped them both, with a jerk that wrenched his shoulder half out of its socket, eight feet into the dark, the bell hanging on it beside him and him hanging upside down on the yard of cord below the snag.
 
 Something was holding it from above.
 
@@ -744,7 +744,7 @@ And then it went taut again, very fast, and took him up.
 
 He came out of the water into a world that had tipped over.
 
-The *Patience* was on her beam-ends. That was the first thing he saw through the faceplate when his helmet broke the surface: the sky where the sea should have been, and the boat lying on her side with her starboard gunwale under and green water pouring in over it in a sheet, and the stubby mast canted out over the waves at forty-five degrees with the derrick at its head and the Aegis Sentinel braced against the foot of it, all nine feet, its iron feet jammed into the bottom-boards and its back against the mast-step and both hands on his line. Then the line went slack and the boat came back up — slowly, wallowing, half-full — and the Aegis hauled the last of him in over the side like a fish, and he came down on the bottom-boards in eighteen inches of water with somebody already at the wing-nuts of his faceplate.
+The *Patience* was on her beam-ends. That was the first thing he saw through the faceplate when his helmet broke the surface: the sky where the sea should have been, and the boat lying on her side with her starboard gunwale under and green water pouring in over it in a sheet, and the stubby mast canted out over the waves at forty-five degrees with the derrick at its head and the Aegis Sentinel braced against the foot of it, all nine feet, its iron feet jammed into the bottom-boards and its back against the mast-step and both hands on his line. But there was no bell on her now, and she was coming back up — slowly, wallowing, half-full — and the Aegis hauled the last of him in over the side like a fish, and he came down on the bottom-boards in eighteen inches of water with somebody already at the wing-nuts of his faceplate.
 
 Mags. Mags, one-handed, her face white and furious.
 
@@ -822,7 +822,7 @@ Lyra looked at the bottle in Oona's hand. She did not take it.
 
 Lyra took the bottle.
 
-She held it in both hands. It was cold from the admiral's coat and heavier than it should have been, and when she held it close to her ear — she did it the way she held a hand to a fevered child's chest — she went quite still.
+She held it in both hands. It was cold from the admiral's coat and heavier than it should have been, and when she held it close to her ear she went quite still.
 
 The slate stayed on her belt. Kaelen could see her face.
 
@@ -920,11 +920,11 @@ Mags looked up at her. Mags looked at the coat, and at the Salt Stair going up t
 
 *Where?* she signed.
 
-Sable had learned the hand-speech on the *Kestrel* in two weeks, badly, the way she had learned everything: by writing it down. She signed back, slowly, a word at a time.
+Sable had learned the hand-speech on the *Kestrel* in two weeks, badly, as she had learned everything: by writing it down. She signed back, slowly, a word at a time.
 
 *Top. The House. Books.*
 
-Mags looked at her for a long moment. Then she signed, *Her?* and made a shape with two fingers that Sable had not learned yet but understood anyway: two short strokes, crossed.
+Mags signed, *Her?* and made a shape with two fingers that Sable had not learned yet but understood anyway: two short strokes, crossed.
 
 *I know,* signed Sable.
 
@@ -934,7 +934,7 @@ Sable considered that. It was a reasonable question. She had stood in the trees 
 
 *Yes,* she signed. *Alone.*
 
-Mags looked at her for another moment, and then shrugged one shoulder — the good one — and went back to watching the Yard. Sable would learn later that she had followed her up as far as the fourth landing, and sat on the step there, by the broken rail, for two hours, with a belaying pin across her knees.
+Mags thought it over, and then shrugged one shoulder — the good one — and went back to watching the Yard. Sable would learn later that she had followed her up as far as the fourth landing, and sat on the step there, by the broken rail, for two hours, with a belaying pin across her knees.
 
 ---
 
@@ -948,7 +948,7 @@ She climbed it again now and counted them off.
 
 *Second landing.* The shop with the big slow print. *Jonah Pike. The one who sold the Captain his. Found at his counter on the ninth of Harvestmonth with his chalk still in his hand. Two cuts. No blood. His dog, which was at his feet, did not bark.*
 
-She passed the broken rail on the fourth flight. Someone had lashed a spar across the gap where the stanchions had been, and hung a lantern from it, and under the lantern someone else had laid a single sprig of something green on the step, and Sable stopped for a moment and looked at the sprig, and at the drop beyond the spar, a hundred and twenty feet to the Lantern Yard roofs, and did not write anything. Then she went on.
+She passed the broken rail on the fourth flight. Someone had lashed a spar across the gap where the stanchions had been, and hung a lantern from it, and under the lantern someone else had laid a single sprig of something green on the step, and Sable stopped, and looked at the sprig, and at the drop beyond the spar, a hundred and twenty feet to the Lantern Yard roofs, and did not write anything. Then she went on.
 
 *Fourth. Fifth.* Two more dealers, two more crosses. Whoever was coming up this staircase was not choosing by anything except the stock on the shelves.
 
@@ -978,9 +978,9 @@ Sable walked into it with her hands clasped behind her back, like a woman in a m
 
 *Brother-Novice, Flambeau Order, name unknown. Perhaps twenty. Seated at the table's head with a pen in his hand. Two cuts, crossed, across the belly, through the cassock and the shirt and the skin beneath. Shallow: half an inch. The edges of the cuts are white, and dry, and there is frost on them.*
 
-She stopped there and looked at that for some time, because it was the thing the Harbour's report had not said and could not have said, because the Harbour's people had found their dead in the open air hours later. Here the house was warm, there was a fire still smouldering in the grate, and on the lips of a half-inch cut across a dead boy's stomach there was a fine white rime of frost like the frost on a window-pane, and it was not melting.
+She stopped there with the pencil lifted, because it was the thing the Harbour's report had not said and could not have said, because the Harbour's people had found their dead in the open air hours later. Here the house was warm, there was a fire still smouldering in the grate, and on the lips of a half-inch cut across a dead boy's stomach there was a fine white rime of frost like the frost on a window-pane, and it was not melting.
 
-The cut had not bled because there had been nothing to bleed into. Something had opened that boy for the length of a hand and a half, and where it had passed, for an instant, there had been *nothing* — not air, not cold, not darkness: an absence, a hole in the world the shape of a blade — and the blood had gone into it, as water goes into a hole in a hull. All of it. He was grey. Grey as ash, as slate, as a thing in a crypt. His face was very calm and his mouth was open, and he had not made a sound.
+The cut had not bled because there had been nothing to bleed into. Something had opened that boy for the length of a hand and a half, and where it had passed, for an instant, there had been *nothing* — not air, not cold, not darkness: an absence, a hole in the world the shape of a blade — and the blood had gone into it, as water goes into a hole in a hull. All of it. He was as grey as slate. His face was very calm and his mouth was open, and he had not made a sound.
 
 Sable did not record what her hands were doing while she looked at him. They were shaking. She clasped them tighter behind her back.
 
@@ -992,7 +992,7 @@ Sable did not record what her hands were doing while she looked at him. They wer
 
 *The Prior.*
 
-The Prior of the Flambeaux of Port Cantabile was in his study on the first floor, in a high-backed chair at a writing-desk, facing the window. He had been writing a letter. It lay on the desk under his right hand, and Sable read it without touching it, by bending over his shoulder, the way she had read the labels on the bottles.
+The Prior of the Flambeaux of Port Cantabile was in his study on the first floor, in a high-backed chair at a writing-desk, facing the window. He had been writing a letter. It lay on the desk under his right hand, and Sable read it without touching it, by bending over his shoulder, as she had read the labels on the bottles.
 
 *To the Reverend Inquisitor Ignatius Crane, at the Chapter-house of Sol-Luminary, with all haste. The ship* Drift-Kestrel*, formerly OK-114, lies at Port Cantabile on the Harbour's bench. Aboard her, by the report of our informants in the Lantern Yard, a Veil scribe, an automaton of the Catalogue pattern, a stolen press of the Office, a Cantor of the Reach, and a man with an arm of glass the colour of the Dawning Spire. I await your instruction and—*
 
@@ -1040,7 +1040,7 @@ At last the boy said, into his knees, so softly that in the felted air of that h
 
 "She looked at me." He lifted his face then. It was a very ordinary face, freckled, white with old crying. "She looked right at me. Her eyes were purple. Like the sky goes. And she put her finger on her mouth, like that, and then she went upstairs." He swallowed. "Why didn't she do me?"
 
-Sable looked at him for a while.
+Sable thought about it.
 
 "I do not know," she said. "But I would like to ask her. Will you wait here for me? There is a woman at the foot of this stair, on the chandler's step, with one good arm and a stick, who does not hear anything and is not afraid of anything. If I am not back by the time the rain starts, go down and find her. Her name is Mags. She will not be able to hear you, so take her hand. She will understand that."
 
@@ -1058,7 +1058,7 @@ The woman did not look up.
 
 "You're the scribe," she said.
 
-Her voice was low and dry and very quiet. It did not carry. In that felted room it arrived in Sable's ear as though it had been spoken from a hand's breadth away, and Sable understood, with the part of her that made entries, that this was why: the quiet of the house was coming from *her*. It went where she went. A little of the trench had come up with her, and she wore it the way other people wear a coat, and it took the edge off the world wherever she sat down.
+Her voice was low and dry and very quiet. It did not carry. In that felted room it arrived in Sable's ear as though it had been spoken from a hand's breadth away, and Sable understood, with the part of her that made entries, that this was why: the quiet of the house was coming from *her*. It went where she went. A little of the trench had come up with her, and she wore it as other people wear a coat, and it took the edge off the world wherever she sat down.
 
 "Yes," said Sable.
 
@@ -1086,7 +1086,7 @@ Vesper's eyes came up again. Something in them changed — not much. A point of 
 
 "His daybook." Sable took it out of her coat and held it up. "I took it from his shop on the fourth. Under the Twelfth it is Harbour property and I have committed a hanging offence." She paused. "I have a great deal of experience of reading things I should not have read and doing nothing about them. I am trying to give that up."
 
-Vesper looked at her for a long moment.
+Vesper took her finger off the page.
 
 Then she laughed. It was very low and very short and almost no sound at all, a breath through the nose, and it changed her whole face for a second, and Sable, who catalogued faces for a living, saw in that second exactly the woman who had been first mate of the *Wave-Cutter* at twenty-five and had laughed like that at Vane's jokes on deck in a gale for six years.
 
@@ -1130,17 +1130,17 @@ Pre-unnamed. That would be the term. She could see it on a requisition in her ow
 
 Something moved under Vesper's coat.
 
-Sable saw it: a small shifting, low on the left side, at the hip, as if something the size of a cat had turned over in its sleep. Vesper put her hand on it without looking, the way you put a hand on a dog's head, and the movement stopped.
+Sable saw it: a small shifting, low on the left side, at the hip, as if something the size of a cat had turned over in its sleep. Vesper put her hand on it without looking, as if on a dog's head, and the movement stopped.
 
 And Sable felt a thing she would afterward have the greatest difficulty recording.
 
 She felt *better*.
 
-Not a great deal. A little. It came over her the way warmth comes into cold hands, from the fingertips in: a loosening. She had been carrying, since the Malting, a particular kind of ache that she had not let herself catalogue — the place where the third thing used to be, the thing she had given to put a woman's name back in a woman, a hole in the shape of something she could no longer remember the shape of — and it had been with her every waking minute for two weeks, like a missing tooth under the tongue.
+Not a great deal. A little. It came over her as warmth comes into cold hands, from the fingertips in: a loosening. She had been carrying, since the Malting, a particular kind of ache that she had not let herself catalogue — the place where the third thing used to be, the thing she had given to put a woman's name back in a woman, a hole in the shape of something she could no longer remember the shape of — and it had been with her every waking minute for two weeks, like a missing tooth under the tongue.
 
 It eased.
 
-She stood in the doorway and felt it go dim, the way a lamp dims, and something under Vesper's coat made a small sound. A purr. Very low, and very warm, and coming, she was quite sure, from a throat that had never belonged to anything that lived in the Octave.
+She stood in the doorway and felt it go down like a lamp, and something under Vesper's coat made a small sound. A purr. Very low, and very warm, and coming, she was quite sure, from a throat that had never belonged to anything that lived in the Octave.
 
 "Don't," said Vesper, sharply.
 
@@ -1156,7 +1156,7 @@ Sable did not know what she had been about to do. She had made some movement. To
 
 The second blow arrived.
 
-They heard it on the slates above them — even through the felted quiet that came off Vesper like cold off ice: a hiss and then a roar, the weather that had been piling up over the Cay since Memoryday arriving all at once over Port Cantabile.
+They heard it on the slates above them — even through the felted quiet that came off Vesper like cold off ice: a hiss and then a roar, the weather that had been piling up over the Cay since Memoryday coming down on Port Cantabile.
 
 Vesper got down off the clerk's stool. She was taller than Sable had thought. She stood for a moment looking down at Ormond Dace on the floor, and Ormond Dace looked up at her with his eyes running, and Sable understood, in the instant before it happened, that she was about to see the two cuts made.
 
@@ -1174,7 +1174,7 @@ The night-sky eyes rested on her, and then on the daybook in her hand, and the s
 
 "You recited it to eight men on the fourth flight with your hands behind your back. Oona told me. She said you sounded like a woman reading a will." Vesper reached down, took Ormond Dace by the collar of his good waistcoat, and hauled him to his feet with one hand as if he weighed nothing at all. "Here. Harbour property. Under the Twelfth." She put the end of the marline that bound his wrists into Sable's hand. "Mind him on the stair. He's frightened of heights. He told me so last night, at length."
 
-Sable took the line. It was the first time anybody had ever handed her a prisoner. She did not know what to do with it, so she held it, the way she held a pen.
+Sable took the line. It was the first time anybody had ever handed her a prisoner. She did not know what to do with it, so she held it like a pen.
 
 "And the boy in the kitchen?" she said.
 
@@ -1298,13 +1298,13 @@ And he could hear the Mole-bell, at the base of the tower, thirty yards ahead of
 
 She was sitting on the bollard at the foot of the mast-tower, under the bell, with her back to the stone and her boots crossed at the ankle and her coat-collar up, and the lantern on the tower above threw her shadow out across the wet stone toward him, long and thin.
 
-She looked at him come up.
+She watched him come up.
 
 He stopped six paces off. He did not know why six. It seemed a reasonable number. In the quiet around her he could hear the rain on the shoulders of her coat.
 
 "You've got old," said Vesper.
 
-"I've *got* old? Have you seen a glass lately?" His voice came out of him too loud, the way it always did when he was frightened, and the quiet took it and folded it up small. "What happened to your face?"
+"I've *got* old? Have you seen a glass lately?" His voice came out of him too loud, as it always did when he was frightened, and the quiet took it and folded it up small. "What happened to your face?"
 
 "The trench happened to my face."
 
@@ -1334,7 +1334,7 @@ He said, "I had ten heartbeats."
 
 She got up off the bollard.
 
-She did it without hurry, the way she had once got up off a hatch-cover to take a watch, and walked toward him across the Mole-head through the rain, and he heard none of it. That was the thing. He could hear the rain on her coat and the water running off his own hat, and he could not hear her boots on the stone. Not because they were soft. Because they were *not there*. She walked across the space between them in a moving bubble of nothing, and the stone under her feet forgot to make a sound.
+She did it without hurry, as she had once got up off a hatch-cover to take a watch, and walked toward him across the Mole-head through the rain, and he heard none of it. That was the thing. He could hear the rain on her coat and the water running off his own hat, and he could not hear her boots on the stone. Not because they were soft. Because they were *not there*. She walked across the space between them in a moving bubble of nothing, and the stone under her feet forgot to make a sound.
 
 She stopped an arm's length from him. He did not step back. It took everything he had.
 
@@ -1372,7 +1372,7 @@ Felt it. Did not hear it. The pan flashed and the pistol kicked his wrist back a
 
 And went through the space where she had been.
 
-She had not been there for half a second. He had not seen her move, and he had not *heard* her move, and that, he understood in the half-second after, as the flame died and the dark came back, was going to be the whole of it. He had fought for twenty years by ear. A man's boots on a deck told you where his weight was. A blade being drawn told you which hand. The scrape, the breath, the grunt — every fight he had ever lived through, he had lived through by listening, the same way he had sailed through fog by the sound of surf.
+She had been gone for half a second. He had not seen her move, and he had not *heard* her move, and that, he understood in the half-second after, as the flame died and the dark came back, was going to be the whole of it. He had fought for twenty years by ear. A man's boots on a deck told you where his weight was. A blade being drawn told you which hand. The scrape, the breath, the grunt — every fight he had ever lived through, he had lived through by listening, the same way he had sailed through fog by the sound of surf.
 
 Inside her quiet, there was nothing to listen to.
 
@@ -1380,9 +1380,9 @@ She was on his left. His bad side. He knew it because the lantern-light changed 
 
 Cold.
 
-He looked down. His coat hung open. The lapel was gone, both lapels, the whole front of the good blue wool had been cut through in a single long line from his right hip to his left shoulder and lay open like a book, and the lining was cut, and his shirt under it, and along the line, on the cloth, there was frost.
+He looked down. His coat hung open. Both lapels were gone. The whole front of the good blue wool had been cut through in a single long line from his right hip to his left shoulder and lay open like a book, and the lining was cut, and his shirt under it, and along the line, on the cloth, there was frost.
 
-He had not felt the blade touch him. There had not been a blade. There had been, for an instant, a line of *nothing* across the front of him, the shape of a hook, and everything it had passed through had simply been — removed.
+He had not felt a blade. There had been, for an instant, a line of *nothing* across the front of him, the shape of a hook, and everything it had passed through had simply been — removed.
 
 "That's your coat," said Vesper, somewhere on his left. "The next one's you."
 
@@ -1436,7 +1436,7 @@ He hit Vesper at the waist with his shoulder and the wave took them both across 
 
 They stopped against a bollard, half in the wash. He was on top.
 
-He had the boarding axe. He did not remember drawing it. He had it in his right hand, the haft across her throat and his weight on it, the way he had held a hundred men down on a hundred decks, and she lay under him in the running water with her cropped hair floating and her nose broken and her violet eyes open, and she did not fight him.
+He had the boarding axe. He did not remember drawing it. He had it in his right hand, the haft across her throat and his weight on it, as he had held a hundred men down on a hundred decks, and she lay under him in the running water with her cropped hair floating and her nose broken and her violet eyes open, and she did not fight him.
 
 She did not fight him at all.
 
@@ -1476,7 +1476,7 @@ The way Pell had stepped off the *Patience*. The way you step off a quay into a 
 
 He did not count.
 
-That was all. That was the whole of it, when Mags told it to him, a week later, in the hold, in the hand-speech, slowly. *You didn't count,* she signed. *I was watching your mouth. You always count. Your lips move. You didn't.*
+That was the whole of it, when Mags told it to him. *You didn't count,* she signed. *I was watching your mouth. You always count. Your lips move. You didn't.*
 
 He was up and moving before she had gone below the edge. He did not take off his coat. He did not take off his boots. He did not look for a ladder, or a line, or a lifebuoy on the bracket by the bell, though there was one there and he had walked past it. He did not think about the harbour, or the black water, or the five years he had spent not looking at the sea, or the hawser, or the axe, or the ten heartbeats.
 
@@ -1500,7 +1500,7 @@ And then something took hold of the back of his collar, and pulled.
 
 She held him up.
 
-He came out of the water into the air with his heart starting again in great sick lurching beats and his mouth full of the harbour, and she had him. She had one arm across his chest from behind and her other hand on an iron ladder-rung in the face of the Mole, and she was holding his head out of the water against her shoulder the way you hold a drowning man, with the sea surging up and down the stone around them, lifting them both and dropping them, and the storm roaring overhead on the other side of her quiet, very far away.
+He came out of the water into the air with his heart starting again in great sick lurching beats and his mouth full of the harbour, and she had him. She had one arm across his chest from behind and her other hand on an iron ladder-rung in the face of the Mole, and she was holding his head out of the water against her shoulder, with the sea surging up and down the stone around them, lifting them both and dropping them, and the storm roaring overhead on the other side of her quiet, very far away.
 
 He coughed up half the harbour. She held him.
 
@@ -1572,7 +1572,7 @@ Mote touched his hand.
 
 ---
 
-It went into him the way warmth goes into frozen fingers. From the hand in. Up the wrist, up the arm, across the shoulder, into the cut on his face and the cut along his ribs and the cut on his thigh — a soft, spreading, terrible *ease*, as though someone had poured warm oil into every wound he had at once. The cuts stopped hurting. The broken fingers stopped hurting. The cold in his chest where his heart had stopped in the harbour loosened and went, and he lay on the stones of the Mole-head and felt, for the first time since the trench opened under the *Cutter* five years ago, nothing at all.
+It went into him from the hand in. Up the wrist, up the arm, across the shoulder, into the cut on his face and the cut along his ribs and the cut on his thigh — a soft, spreading, terrible *ease*, as though someone had poured warm oil into every wound he had at once. The cuts stopped hurting. The broken fingers stopped hurting. The cold in his chest where his heart had stopped in the harbour loosened and went, and he lay on the stones of the Mole-head and felt, for the first time since the trench opened under the *Cutter* five years ago, nothing at all.
 
 And then he felt it go further.
 
@@ -1582,7 +1582,7 @@ It found the ten heartbeats.
 
 He felt it find them. He felt it take hold — softly, so softly — of the thing he had carried for five years, the axe and the hawser and the spray and her face in the spray and the counting, one, two, three, four, all the way to ten, and the axe coming down — and he felt it begin, very tenderly, to *eat*.
 
-And it was going. He could feel it going. Getting lighter. Getting smaller. The way a fever goes. The way a bell goes on ringing after it is struck, fainter and fainter, until you are not sure you can hear it any more.
+And it was going. He could feel it going. Getting lighter. Getting smaller. A bell goes on ringing like that after it is struck, fainter and fainter, until you are not sure you can hear it any more.
 
 "No," said Vane.
 
@@ -1598,7 +1598,7 @@ He got his right hand onto the soft pale back of the thing and pushed, weakly, a
 
 It stopped.
 
-It stopped at once, the way a good dog stops. He felt it let go. He felt the ten heartbeats come back into him all at once, entire, exactly the weight they had always been, exactly the shape, the axe and the spray and her face, and it was the worst thing he had ever felt and he lay on the stones and wept with relief.
+It stopped at once, like a good dog. He felt it let go. He felt the ten heartbeats come back into him all at once, entire, exactly the weight they had always been, exactly the shape, the axe and the spray and her face, and it was the worst thing he had ever felt and he lay on the stones and wept with relief.
 
 Mote leaned back across the stone to Vesper's hip and folded itself against her and went still. It purred for a little while. It had, he thought, through the tears, a slightly disappointed air.
 
@@ -1638,7 +1638,7 @@ He put it back in his coat, over the heart.
 
 Mote began to hum.
 
-It had been still against her hip, folded up, warm, and it began, very softly, to make a sound — not a purr this time. A note. A single, sustained, perfectly pure tone, high and clear and very sweet, coming out of the soft pale shape of it the way a note comes out of a struck glass, and holding, and holding, and holding.
+It had been still against her hip, folded up, warm, and it began, very softly, to make a sound — not a purr this time. A note. A single, sustained, perfectly pure tone, high and clear and very sweet, coming out of the soft pale shape of it, and holding, and holding, and holding.
 
 Vesper looked down at it quickly.
 

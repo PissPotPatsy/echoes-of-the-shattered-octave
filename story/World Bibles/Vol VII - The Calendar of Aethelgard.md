@@ -199,7 +199,7 @@ Worked: 19 Frostmonth → (12−1)×30 + 19 = **349**. (349 + 3) mod 8 = 0, +1 =
 | Date | Weekday | |
 |---|---|---|
 | 1 Stillmonth 420 | Dawnday | The dead hour. Registry Square; Site Nine; the Cay. The Light's own day, and they spent it running |
-| 2 Stillmonth | Driftday | The sea is asked, and says no. The Tomb of the Astrolabe; Veridia |
+| 2 Stillmonth | Driftday | The sea is asked, and says no. The Tomb of the Astrolabe, where Yunis dies; Veridia |
 | 3 Stillmonth | Memoryday | Memory is asked. The Valley is let go; the Inland Express |
 | 4 Stillmonth | Nullday | Jory Quill reaches Null-Watch. Decay is asked; Ward dies. Maddock Fenn |
 | 5 Stillmonth | Rootday | Growth is asked |
