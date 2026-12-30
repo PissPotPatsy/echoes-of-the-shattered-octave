@@ -43,7 +43,7 @@ const PAIR229 = (() => {
     sits: 6, string: [19, 5],
     whistle: [0.8, 1.1], sing: [2.6, 1.4], breathe: 1.6, close: 1.15, waits: 1.4, drop: 0.9, behind: 1.9, dropAgain: 10,
     down: 0.9, gone: 1.5,
-    RING: { comes: 1.2, from: 7.5, arrives: 0.4, stop: 0.8, side: [0.45, 0.95], yard: 0.95 },
+    RING: { comes: 1.2, from: 7.5, arrives: 0.4, stop: 0.8, side: [0.22, 0.6], yard: 0.95 },
   };
   const TX = {
     noWay: 'Kaelen looks for a way to it, and there is none he can run.',
@@ -86,7 +86,7 @@ const PAIR229 = (() => {
   function goes(e, s, foe, dt, x) {
     s.slow = s.px != null && s.t - s.pt < 0.1 && hyp(e.x - s.px, e.y - s.py) < B.pace * dt * 0.3 ? s.slow + dt : 0; s.px = e.x; s.py = e.y; s.pt = s.t;
     if (s.round > 0) s.round -= dt; else if (s.slow > 0.15) { s.round = 0.6; s.slow = e.stuckT = 0; }
-    const n = s.round > 0 ? strideTo(e, foe, around(e, foe), e.x, e.y, foe.x, foe.y, 0.12) : null, k = n ? 4 : 0; return Object.assign({ sp: B.pace, x: n ? e.x + (n[0] - e.x) * k : foe.x, y: n ? e.y + (n[1] - e.y) * k : foe.y }, x);
+    const n = s.round > 0 ? strideTo(e, foe, around(e, foe, true), e.x, e.y, foe.x, foe.y, 0.12) : null, k = n ? 4 : 0; return Object.assign({ sp: B.pace, x: n ? e.x + (n[0] - e.x) * k : foe.x, y: n ? e.y + (n[1] - e.y) * k : foe.y }, x);
   }
   function blows(e, s, foe, d, dt) {
     if (e.atkT == null) e.atkT = 0;
@@ -114,9 +114,9 @@ const PAIR229 = (() => {
     const g0 = gnd(x0, y0), g = gnd(x, y); if (g - g0 > STEP_UP || g0 - g > R.drop || (m.smooth && g > g0 + 0.02 && m.gradeAt(x, y) > MAX_GRADE)) return 2;
     let hit = 0; for (const q of near) { const a = hyp(q.x - x, q.y - y); if (a < q.r && a < hyp(q.x - x0, q.y - y0)) { if (!q.who) return 2; hit = 1; } } return hit;
   }
-  const around = (e, foe) => {
+  const around = (e, foe, walks) => {   // (walking, he goes round a trunk or a stone too; it is the run that they stop)
     const L = [{ x: Engine.cam.x, y: Engine.cam.y, r: B.RUN.near, who: 1 }], ps = PS(); if (ps) L.push({ x: ps.x, y: ps.y, r: B.RUN.near, who: 1 });
-    for (const q of G.ents) if (q !== e && q !== foe && q.solid && !q.hidden && !q.dead && hyp(q.x - e.x, q.y - e.y) < B.RUN.far + 3) L.push({ x: q.x, y: q.y, r: (q.radius || 0.3) + 0.22, who: q.kind === 'npc' ? 1 : 0 }); return L;
+    for (const q of G.ents) if (q !== e && q !== foe && q.solid && !q.hidden && !q.dead && hyp(q.x - e.x, q.y - e.y) < B.RUN.far + 3) L.push({ x: q.x, y: q.y, r: (q.radius || 0.3) + 0.22, who: walks || q.kind === 'npc' ? 1 : 0 }); return L;
   };
   // the next step of `s` toward (tx, ty): round a person, and stopped by anything else. [x, y] or null
   function strideTo(e, foe, near, x, y, tx, ty, s) {
@@ -178,7 +178,7 @@ const PAIR229 = (() => {
   // two strides to get there, as he got to her at the Boar (l.1582), round you if he was behind you; and then he stands in the way of it a moment
   function across(e, s, foe, dt) {
     const N = B.BET, b = s.bet, d = hyp(b.x - e.x, b.y - e.y), face = foeOk(b.foe) ? Math.atan2(b.foe.y - e.y, b.foe.x - e.x) : null; b.t += dt; if (!foeOk(b.foe) || (foe && hyp(foe.x - e.x, foe.y - e.y) <= B.reach + 0.4)) return null;
-    if (b.at == null) { if (d <= 0.15) { b.at = b.t; act(e, 'between', { dur: N.dur }); } else { if (b.t > N.most) return null; const n = strideTo(e, b.foe, around(e, b.foe), e.x, e.y, b.x, b.y, Math.min(d, 0.12)); return n ? { x: e.x + (n[0] - e.x) * Math.min(4, d / 0.12), y: e.y + (n[1] - e.y) * Math.min(4, d / 0.12), sp: N.sp } : null; } }
+    if (b.at == null) { if (d <= 0.15) { b.at = b.t; act(e, 'between', { dur: N.dur }); } else { if (b.t > N.most) return null; const n = strideTo(e, b.foe, around(e, b.foe, true), e.x, e.y, b.x, b.y, Math.min(d, 0.12)); return n ? { x: e.x + (n[0] - e.x) * Math.min(4, d / 0.12), y: e.y + (n[1] - e.y) * Math.min(4, d / 0.12), sp: N.sp } : null; } }
     return b.t - b.at < N.dur ? { face } : null;
   }
 
@@ -252,7 +252,8 @@ const PAIR229 = (() => {
     const N = B.RING; if (!thing || w > N.comes || !(w > 0) && !R1) return;
     if (!R1) {
       const a0 = Math.atan2(thing.y - RING.by, thing.x - RING.bx); let at = null;
-      for (let r = N.from; r > 3 && !at; r -= 0.75) for (const q of [1, -1, 1.5, -1.5, 0.5, -0.5, 0].map((k) => k * N.side[0])) { const x = thing.x + Math.cos(a0 + q) * r, y = thing.y + Math.sin(a0 + q) * r; if (!G.map.isBlocked(x | 0, y | 0)) { at = [x, y, q < 0 ? -1 : 1]; break; } } if (!at) return;
+      for (let r = N.from; r > 3 && !at; r -= 0.75) for (const q of [1, 1.6, 0.5, -1, -1.6, -0.5].map((k) => k * N.side[0] * (Math.cos(a0) > 0 ? -1 : 1))) {   // (on the side it leaves open to her, and never straight behind it)
+        const x = thing.x + Math.cos(a0 + q) * r, y = thing.y + Math.sin(a0 + q) * r; if (!G.map.isBlocked(x | 0, y | 0)) { at = [x, y, q < 0 ? -1 : 1]; break; } } if (!at) return;
       const e = hydrate({ kind: 'deco', sprite: 'kaelen', x: at[0], y: at[1], scale: 1, solid: false, nopick: true, transient: true }); e.solid = false; e.m229ring = true; e.facing = Math.atan2(thing.y - at[1], thing.x - at[0]); G.ents.push(e);
       R1 = { e, x: at[0], y: at[1], k: at[2], w, mate: null }; const m = partyEnt(); if (m && G.party && G.party.id === 'kaelen' && !m.hidden) { m.hidden = true; R1.mate = m; } act(e, 'run', { dur: 0.5, loop: true });
     }
