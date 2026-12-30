@@ -39,8 +39,8 @@ const DOOR228 = (() => {
     guest: 'Not without your companion. Where they go, you go.',   // (the game's own line, js/sync19.js)
   };
   const PACK = 'under_oakhaven', MAP = 'unbound', VAULT = 'mod:' + PACK + ':' + MAP, OAK = 'oakhaven', PI = Math.PI;
-  const AT = { x: 67.85, y: 54.9, r: 0.5 }, FACE = 67.4, FRONT = { x: 66.7, y: 54.9, dir: PI };          // the hump's middle, the plane of its front, and where you stand
-  const HW = 0.62, BANK = { x0: 67.0, y0: AT.y - HW, x1: 68, y1: AT.y + HW }, HEAR = 7, FELT = 3, NEAR = 2.4, WAIT = 8000;
+  const AT = { x: 67.9, y: 54.9, r: 0.56 }, FACE = 67.4, FRONT = { x: 66.7, y: 54.9, dir: PI };          // the hump's middle, the plane of its front, and where you stand
+  const HW = 0.7, BANK = { x0: 67.0, y0: AT.y - HW, x1: 68, y1: AT.y + HW }, HEAR = 7, FELT = 3, NEAR = 2.4, WAIT = 8000;
   const ORRIN = ['orrin', 'p16h_orrin', 'p29_sexton', 'p194_sexton'];
   const HUM = [73, 98];                                                                                // low, and none of the nine's own (nor near 417)
   const warned = {}, warnOnce = (k, e) => { if (warned[k]) return; warned[k] = 1; try { console.warn('door228: ' + k + ': ' + (e && e.message ? e.message : e)); } catch (x) { /* none */ } };
@@ -197,15 +197,15 @@ const DOOR228 = (() => {
     add(T_.cob, (x, y) => {
       let a = 99, b = 99, k = null, ox = 0, oy = 0; for (const p of P) { let dx = x - p[0], dy = y - p[1]; dx -= Math.round(dx / 64) * 64; dy -= Math.round(dy / 64) * 64; const d = Math.hypot(dx * 0.86, dy * 1.08); if (d < a) { b = a; a = d; k = p; ox = dx; oy = dy; } else if (d < b) b = d; }
       const n = noise(x / 2, y / 2, 25) * 18; if (b - a < 1.5) return [112 + n, 106 + n, 92 + n];
-      const lit = 1 - (ox * 0.02 + oy * 0.045), v = 78 + k[2] * 46 + n, moss = noise(x / 7, y / 7, 27) > 0.66 && oy < 1;
+      const lit = 1 - (ox * 0.02 + oy * 0.045), v = 78 + k[2] * 46 + n, moss = noise(x / 5, y / 5, 27) + noise(x / 2, y / 2, 28) * 0.3 > 0.92 && oy < 1;
       return moss ? [(v * 0.62) * lit, (v * 0.78) * lit, (v * 0.4) * lit] : [v * lit * (1 + k[3] * 0.06), v * lit, v * lit * (0.94 - k[3] * 0.1)];
     });
     add(T_.slab, (x, y) => { const v = 128 + noise(x / 9, y / 9, 31) * 30 + (h3(x, y, 32) - 0.5) * 14 - (noise(x / 3, y / 18, 33) > 0.72 ? 26 : 0), li = noise(x / 5, y / 5, 34) > 0.78; return li ? [v * 0.92, v, v * 0.72] : [v, v * 0.96, v * 0.86]; });
     // what is past the door: the dark, and at the foot of it a lamp a long way down
-    add(T_.dark, (x, y) => { const k = Math.pow(y / 63, 5) * (0.8 + 0.2 * noise(x / 6, 1, 41)); return [6 + 120 * k, 5 + 66 * k, 5 + 22 * k]; });
+    add(T_.dark, (x, y) => { const k = Math.pow(y / 63, 3) * (0.8 + 0.2 * noise(x / 6, 1, 41)); return [6 + 176 * k, 5 + 98 * k, 5 + 34 * k]; });
     return true;
   }
-  const top = (dy) => 1.0 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(dy) / HW, 2.8)), 0.62);         // the hump's height across its front (game units)
+  const top = (dy) => 1.03 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(dy) / HW, 2.3)), 1.1) * (0.97 + 0.06 * noise(dy * 5 + 9, 1, 60));         // the hump's height across its front (game units)
   const LEAF = { w: 0.17, h: 0.68 }, JAMB = 0.085, LINT = { w: 0.3, h: 0.13 };                         // half the opening and its height; the jambs; the lintel
   const PX = 110, ZK = 0.61875;
   let painted = false;
@@ -249,7 +249,8 @@ const DOOR228 = (() => {
     }
     // a block of dressed stone: its front, top or underside, and ends
     const block = (x0, x1, a, b, z0, z1, s) => {
-      Q([[x0, a, z0], [x0, b, z0], [x0, b, z1], [x0, a, z1]], [[a * 3 + s, -z0 * 2], [b * 3 + s, -z0 * 2], [b * 3 + s, -z1 * 2], [a * 3 + s, -z1 * 2]], L.slab, W3, 1, MAT.wall);
+      const flat = b - a > z1 - z0, uv = (y, z) => (flat ? [-z * 1.6 + s, y * 1.8] : [y * 3 + s, -z * 2]);                 // the grain runs along the stone
+      Q([[x0, a, z0], [x0, b, z0], [x0, b, z1], [x0, a, z1]], [uv(a, z0), uv(b, z0), uv(b, z1), uv(a, z1)], L.slab, W3, 1, MAT.wall);
       for (const [z, n] of [[z1, 1], [z0, -1]]) Q([[x0, a, z], [x0, b, z], [x1, b, z], [x1, a, z]], [[a * 3, 0], [b * 3, 0], [b * 3, 0.3], [a * 3, 0.3]], L.slab, [0, 0, n], n > 0 ? 1 : 0.6, MAT.wall);
       for (const [y, n] of [[a, -1], [b, 1]]) Q([[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], [[0, -z0 * 2], [0.3, -z0 * 2], [0.3, -z1 * 2], [0, -z1 * 2]], L.slab, [0, n, 0], 0.85, MAT.wall);
     };
@@ -262,14 +263,17 @@ const DOOR228 = (() => {
     Q([[x0, -LEAF.w, 0], [xe, ye, 0], [xe, ye, LEAF.h], [x0, -LEAF.w, LEAF.h]], [[0.01, 0.99], [0.99, 0.99], [0.99, 0.01], [0.01, 0.01]], L.leaf, n, 1, MAT.wall);
     if (st === 2) Q([[xe, ye, 0], [xe + 0.03, ye - 0.01, 0], [xe + 0.03, ye - 0.01, LEAF.h], [xe, ye, LEAF.h]], [[0.1, 0.99], [0.2, 0.99], [0.2, 0.01], [0.1, 0.01]], L.leaf, [Math.sin(th), Math.cos(th), 0], 0.7, MAT.wall);
     // the turf over it, back into the Hedge, hanging a little over the front
-    const nu = 18, nd = 4, deep = 68.03 - FACE + 0.05, wob = (a, d) => (noise(a * 9 + 3, d * 5, 61) - 0.5) * 0.07, pt = (i, j) => { const a = -HW * 1.06 + 2.12 * HW * i / nu, d = j / nd, z = top(a / 1.06); return [FACE - 0.05 + deep * d, a, z + 0.03 + (z > 0.02 ? wob(a, d) : -0.05)]; }, id = [];
-    for (let j = 0; j <= nd; j++) for (let i = 0; i <= nu; i++) { const p = pt(i, j), a = pt(Math.max(0, i - 1), j), b = pt(Math.min(nu, i + 1), j); let ny = -(b[2] - a[2]) * ZK, nz = b[1] - a[1]; const l = Math.hypot(ny, nz) || 1; id.push(V(p[0], p[1], p[2], p[0] * 2.4, p[1] * 1.6 + p[2] * (p[1] < 0 ? -1.1 : 1.1), L.turf, [0, ny / l, nz / l])); }
+    const nu = 22, nd = 5, deep = 68.03 - FACE + 0.05, wob = (a, d) => (noise(a * 9 + 3, d * 5, 61) - 0.5) * 0.08, id = [], arc = [];
+    // (it spreads as it goes back, so that its sides lie down into the grass)
+    const pt = (i, j) => { const t = -1 + 2 * i / nu, d = j / nd, z = top(t * HW); return [FACE - 0.05 + deep * d, t * (HW + 0.04 + 0.2 * d * (0.4 + Math.abs(t))), (z < 0.03 ? -0.05 : z + 0.03 + wob(t, d)) * (1 - 0.1 * d)]; };
+    for (let i = 0, l = 0; i <= nu; i++) { if (i) { const p = pt(i - 1, 0), q = pt(i, 0); l += Math.hypot(q[1] - p[1], (q[2] - p[2]) * ZK); } arc.push(l * 2.4); }   // (the turf is laid by length, not stretched down the sides)
+    for (let j = 0; j <= nd; j++) for (let i = 0; i <= nu; i++) { const p = pt(i, j), a = pt(Math.max(0, i - 1), j), b = pt(Math.min(nu, i + 1), j), ny = -(b[2] - a[2]) * ZK, nz = b[1] - a[1], l = Math.hypot(ny, nz) || 1; id.push(V(p[0], p[1], p[2], p[0] * 2.4, arc[i], L.turf, [0, ny / l, nz / l], 0.82)); }
     for (let j = 0; j < nd; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i; B.quad(id[a], id[a + 1], id[a + nu + 2], id[a + nu + 1]); tris += 2; }
-    for (let i = 0; i < nu; i++) { const a = pt(i, 0), b = pt(i + 1, 0), drop = (p, k) => Math.max(-0.04, p[2] - 0.075 - noise(k * 1.7, 5, 62) * 0.09); Q([[a[0], a[1], drop(a, i)], [b[0], b[1], drop(b, i + 1)], [b[0], b[1], b[2]], [a[0], a[1], a[2]]], [[a[1] * 2.4, 0.2], [b[1] * 2.4, 0.2], [b[1] * 2.4, 0], [a[1] * 2.4, 0]], L.turf, W3, 0.8); }
+    for (let i = 0; i < nu; i++) { const a = pt(i, 0), b = pt(i + 1, 0), drop = (p, k) => Math.max(-0.05, p[2] - 0.05 - noise(k * 1.7, 5, 62) * 0.12); Q([[a[0], a[1], drop(a, i)], [b[0], b[1], drop(b, i + 1)], [b[0], b[1], b[2]], [a[0], a[1], a[2]]], [[arc[i], 0.2], [arc[i + 1], 0.2], [arc[i + 1], 0], [arc[i], 0]], L.turf, W3, 0.8); }
     // the salt: banked against the door, or shovelled to one side of it
-    const heap = (cx, cy, rx, ry, h, seed) => { const R = 5, K = 12, ring = []; const p = (r, k) => { const f = r / R, q = k / K * 2 * PI, w = 1 + (h3(k % K, 3, seed) - 0.5) * 0.25, z = h * Math.pow(1 - f, 0.8) * (0.9 + 0.2 * h3(r, k % K, seed)); return [cx + Math.cos(q) * rx * f * w, cy + Math.sin(q) * ry * f * w, r === R ? -0.02 : z, Math.cos(q) * 0.55, Math.sin(q) * 0.55]; };
+    const heap = (cx, cy, rx, ry, h, seed) => { const R = 5, K = 12, ring = []; const p = (r, k) => { const f = r / R, q = k / K * 2 * PI, w = 1 + (h3(k % K, 3, seed) - 0.5) * 0.25, z = h * Math.pow(1 - f, 0.8) * (r ? 0.88 + 0.2 * h3(r, k % K, seed) : 0.95); return [cx + Math.cos(q) * rx * f * w, cy + Math.sin(q) * ry * f * w, r === R ? -0.02 : z, Math.cos(q) * 0.55, Math.sin(q) * 0.55]; };
       for (let r = 0; r <= R; r++) for (let k = 0; k <= K; k++) { const q = p(r, k); ring.push(V(q[0], q[1], q[2], q[0] * 3, q[1] * 3, L.salt, r ? [q[3], q[4], 0.75] : [0, 0, 1])); }
-      for (let r = 0; r < R; r++) for (let k = 0; k < K; k++) { const a = r * (K + 1) + k; B.quad(ring[a], ring[a + 1], ring[a + K + 2], ring[a + K + 1]); tris += 2; } };
+      for (let r = 0; r < R; r++) for (let k = 0; k < K; k++) { const a = r * (K + 1) + k; B.quad(ring[a], ring[a + K + 1], ring[a + K + 2], ring[a + 1]); tris += 2; } };
     if (st === 1) heap(FACE - 0.06, 0.01, 0.2, 0.27, 0.24, 71); else { heap(FACE - 0.13, 0.42, 0.15, 0.17, 0.2, 72); Q([[FACE - 0.42, -0.3, 0.006], [FACE - 0.42, 0.34, 0.006], [FACE - 0.02, 0.34, 0.006], [FACE - 0.02, -0.3, 0.006]], [[0, 0], [1, 0], [1, 1], [0, 1]], L.drift, [0, 0, 1], 11); }
     BUILT.map = m; return tris;
   }
