@@ -298,7 +298,7 @@ The column was on the plain at dawn.
 
 The word came down the rope with the morning basket, on a note in Two-Eleven's big slow round hand, under the bread. Not about the dog this time.
 
-*Fires on the plain to the west. Lots. The General says Justiciary. The column for the writ. Three days, she says. Maybe four. She says the Watch holds the wall. She says to tell you she said so.*
+*Fires on the plain to the west. Lots. One of them very big. It burned all night. The General says that is Cold Harbour, and what are we to do for oil. She says the others are Justiciary. The column for the writ. Three days, she says. Maybe four. She says the Watch holds the wall. She says to tell you she said so.*
 
 *Also the General says the man with the glass arm can't stay on the Watch at dawn. Something about the Refusal. He's on the black cutter now, way off west, with the white-sided woman. The General says it's for the best.*
 
@@ -368,7 +368,7 @@ She told it all the way to the end.
 
 She did the arithmetic again on Hearthday morning, by lantern-light, at the far end of the Shelf, among the fourteen. It came out differently. It came out worse.
 
-The Concordance lay open across her knees. The fourteen sat round her on the black rock in the order they always sat, because a Hollow sits where it sat yesterday. Old Nan, twisting her hands in her lap. The tall man with grey hair who sat very straight, as if he were waiting to be called into a room. The young woman with the long plait who rocked, very slightly, forward and back. Eleven more. The last of two hundred residuals from the ward at the Malting, tipped over the lip on a single morning because, five weeks ago, a scribe had walked into a harvest-house and put one woman's name back.
+The Concordance lay open across her knees. The fourteen sat round her on the black rock in the order they always sat, because a Hollow sits where it sat yesterday. Old Nan, twisting her hands in her lap. The tall man with grey hair who sat very straight, as if he were waiting to be called into a room. The young woman with the long plait who rocked, very slightly, forward and back. A small square woman with old oven-burns up both forearms, who had kneaded her apron from first light to last every day since she came. She had stopped on Rootday. Nobody knew why. She sat with her hands open in her lap, palms up, as if something had just been lifted out of them. A stooped old man whose finger and thumb pinched, and pinched, at the air in front of him, as if there were a wick there. Nine more. The last of two hundred residuals from the ward at the Malting, tipped over the lip on a single morning because, five weeks ago, a scribe had walked into a harvest-house and put one woman's name back.
 
 She had found all fourteen in the Concordance. It had taken her the whole of the night. She had gone through the residual column page by page with her finger, looking for *the Malting, residual ward*, and then for the date the ward was closed, and then for the line in red ink in another hand beside each. *Ward closed. Residual routed Schedule F.* Two hundred lines. And then she had gone to the fourteen one by one with the lantern and looked at their faces, and their hands, and the little Office tattoos on the insides of their left wrists. Every residual had one, a number in blue ink, put there at the harvest-house so the body could be matched to the core. She had matched them. She had written each number in her own book with the name from the Concordance beside it.
 
@@ -964,7 +964,7 @@ Bridie gasped. Lyra saw her left hand on the arm of the chair close. Slowly. The
 
 And then the core in the cup did not go dark.
 
-It went dim, the way the others had. Nearly out. And then, at the very bottom, at the centre of the glass, where the seed was, the thing the press had set her name around, there was something else. Lyra saw it. A faint grey shimmer in the lilac, like a bubble rising through deep water.
+It went dim, the way the others had. Nearly out. And then, at the very bottom, at the centre of the glass, where the seed was, the thing the press had set her name around, there was something else. Lyra saw it. A faint grey shimmer in the lilac, like a bubble rising through deep water. The reed could not have told her. It had been lying under the name, and the reed had only heard the name.
 
 It came up.
 
@@ -1254,13 +1254,15 @@ Behind them, along the Shelf, a hundred and twenty-one people sat on the rock in
 
 The column came over the edge of the plain at the fourth hour of the afternoon, and Vane counted it, because there was nothing else he could do.
 
-He was on the wall above the postern at Tower Nine with Mags, in the voiceless wind. Below and behind him, at the foot of the black glass, the *Kestrel* lay moored to her pins at the end of the Shelf. Bridie Cole lay on her foredeck under a blanket, and a small neat man lay beside her under another, and a hundred and twenty-one people sat on the rock in the rain in the order of the cards and waited for the light. He could not do anything about any of that.
+He was on the wall above the gate with Mags, in the voiceless wind, three towers from Tower Nine. Below and behind him, at the foot of the black glass, the *Kestrel* lay moored to her pins at the end of the Shelf. Bridie Cole lay on her foredeck under a blanket, and a small neat man lay beside her under another, and a hundred and twenty-one people sat on the rock in the rain in the order of the cards and waited for the light. He could not do anything about any of that.
 
 So he counted the column.
 
 It came out of the west in a long dark line across the grey-green plain, the way a river comes, slow and wide and without hurry. Infantry first, in the black coats and silver collars of the Justiciary, in blocks of two hundred, carbines sloped. Then guns. Field-pieces on limbers, drawn by horses, eight of them. Then two long-barrelled siege guns on iron carriages, each drawn by twelve. Then more infantry. Then wagons. Then, behind everything, a single closed carriage, black, drawn by four greys, with no device on its door.
 
 *Two thousand foot*, said the clerk in the back of his head, who never stopped. *Eight field-pieces. Two siege. A hundred wagons. And whoever is in the carriage.*
+
+*And no brass,* said the clerk. *He had a column of the Legions in Harvestmonth. Where's his brass?* Every fourth man had a bandage on him, and half the wagons were scorched. Somebody had already fought these people. Vane did not care for the idea of who had lost.
 
 He knew who was in the carriage. Everybody on the wall knew. You did not bring two siege guns to the edge of the world to serve a writ on a garrison of the condemned unless you were the man who had signed it.
 
@@ -1284,7 +1286,7 @@ The Dread Arbiter came to the gate under a white flag at the sixth hour, on foot
 
 Vane went with her. So did 94, at her shoulder, talking. And Sable came up the rope from the Shelf and stood behind them in the postern with the Ledger under her arm and her smooth face. Nobody asked her to. Nobody told her not to.
 
-Aurelian Vaelen was forty. Vane had expected him older, the son of a man of a hundred and forty. Then he did the sum and understood: born late, to a father already old, and bound to him in the Edict at the age of nine, before he could have known what he was agreeing to. He was tall, and lean, and grey-eyed, in a black coat with a silver collar like his men's and no other mark of rank. Except a small silver scale on a chain round his neck, two pans hanging level. His face was the face of a man who has spent his whole life doing arithmetic in which he is one of the terms.
+Aurelian Vaelen was forty. Vane had expected him older, the son of a man of a hundred and forty. Then he did the sum and understood: born late, to a father already old, and bound to him in the Edict at the age of nine, before he could have known what he was agreeing to. He was tall, and lean, and grey-eyed, in a black coat with a silver collar like his men's and no other mark of rank. Except a small silver scale on a chain round his neck, two pans hanging level. His face was the face of a man who has spent his whole life doing arithmetic in which he is one of the terms. He wore one glove, on the right hand.
 
 He stopped in front of the General, ten feet off, in the open ground before the gate. He bowed exactly as deep as protocol required.
 
@@ -1308,7 +1310,11 @@ The General lifted her hand and struck her breastplate. A short phrase.
 
 Aurelian Vaelen looked at 94 for a long moment.
 
-"I see," he said.
+"Was it posted?" he said.
+
+The General did not tap.
+
+"It was to have been four nails," said Aurelian Vaelen. "I see."
 
 His man wrote it down.
 
@@ -1352,7 +1358,7 @@ He bowed, exactly as deep as protocol required, and turned and walked back acros
 
 He opened fire on Tower Nine at dusk.
 
-Vane did not understand it at first. He was on the wall above the postern again, in the last of the light, watching the column's fires spring up across the plain. He saw the two siege guns being run forward on their iron carriages to a low rise a mile from the wall, and the crews swarming round them in the dusk. He thought it was positioning. For Nullday. For the morning when the writ fell.
+Vane did not understand it at first. He was on the wall above the gate again, in the last of the light, watching the column's fires spring up across the plain. He saw the two siege guns being run forward on their iron carriages to a low rise a mile from the wall, and the crews swarming round them in the dusk. He thought it was positioning. For Nullday. For the morning when the writ fell.
 
 Then the near gun fired.
 
@@ -1368,7 +1374,7 @@ The second gun fired.
 
 ---
 
-He reached Tower Nine as the third ball hit. He came up the stair inside the obsidian, round and round, past troopers coming down. Some carried others. All talking, high and fast, *Rootday Hearthday Massday*. The tower shook under him like a ship in a heavy sea. Dust came down out of the joints in the black glass. The lead mortar cracked and sifted. He came out onto the battery platform at the top into the dusk and the smoke.
+He reached Tower Nine with the second ball still ringing in the stones. He came up the stair inside the obsidian, round and round, past troopers coming down. Some carried others. All talking, high and fast, *Rootday Hearthday Massday*. The tower shook under him like a ship in a heavy sea. Dust came down out of the joints in the black glass. The lead mortar cracked and sifted. He came out onto the battery platform at the top into the dusk and the smoke.
 
 The battery was wrecked.
 
@@ -1378,7 +1384,7 @@ And the General was on her knees by the parapet with 94 across her lap.
 
 ---
 
-He had been standing beside her. Vane learned that afterward from the battery-sergeant, a woman with half her face blackened by powder. When the first ball hit the hood, the General had gone to the parapet to look at the guns on the rise, and 94 had gone with her, at her shoulder, talking, the way he always did. The second ball had come over the parapet. Not the ball. A piece of the hood, the size of a door, torn off by the first ball and flung by the second. Edge-on.
+He had been standing beside her. Vane learned that afterward from the battery-sergeant, a woman with half her face blackened by powder. There should have been nobody up there. The crew had gone down to their soup at the change. Then somebody on the wall had seen the long guns coming up onto the rise, and they had all gone back up, because it was their gun, and the General and 94 with them. When the first ball hit the hood, the General had gone to the parapet to look at the guns on the rise, and 94 had gone with her, at her shoulder, talking, the way he always did. The second ball had come over the parapet. Not the ball. A piece of the hood, the size of a door, torn off by the first ball and flung by the second. Edge-on.
 
 The General had not been touched.
 
@@ -1386,7 +1392,7 @@ The General had not been touched.
 
 He was still talking.
 
-Vane bent close. He heard it. Faint, fast, steady, the way 94 had talked every moment Vane had known him, under everything. The price of lamp-oil. *—and it was four pence the pint in Ashfall and five in Frostmonth and the quartermaster says six by Rootday, General, six, it's robbery, I said so, I said—*
+Vane bent close. He heard it. Faint, fast, steady, the way 94 had talked every moment Vane had known him, under everything. The price of lamp-oil. *—and it was four pence the pint in Ashfall and five in Frostmonth and the quartermaster says six by Rootday, General, six, it's robbery, I said so, I said—* On the stones beside him his thumb was going along his fingers, one, and the next.
 
 The General had her hand flat on his chest. She was not tapping. She was holding it there, over his heart, the way you hold your hand on a bell to feel it ring.
 
@@ -1396,11 +1402,11 @@ He stopped.
 
 Not at the end of a sentence. In the middle. The way the voices in bin seven had stopped, Seraphina said. A syllable and then nothing.
 
-And the General, on her knees on the wrecked battery platform at the top of Tower Nine, with the siege guns on the rise still firing and the dust coming down, did a thing Vane had never seen her do. Nobody on the Watch had seen her do it in six years.
+And the General, on her knees on the wrecked battery platform at the top of Tower Nine, with the siege guns on the rise gone quiet and the dust coming down, did a thing Vane had never seen her do. Nobody on the Watch had seen her do it in six years.
 
 She opened her mouth.
 
-Nothing came out. Of course nothing came out. She had shouted her voice to rags on this wall on the first night of the Rift and it had gone over the edge and never come back. She knelt there with her mouth open over 94's face, and her throat working, and no sound at all. Vane watched her try. He watched her try to say something to a dead boy who had been her voice for six years. He watched it not come.
+Nothing came out. Of course nothing came out. She had shouted her voice to rags on this wall on the first night of the Rift and it had gone over the edge and never come back. She knelt there with her mouth open over 94's face, and her throat working, and no sound at all. Vane watched her try. He watched her try to say something to a dead boy who had been her voice for three years. He watched it not come.
 
 Then she closed her mouth. She lifted her hand from 94's chest and struck her own breastplate. Once. Very softly.
 
@@ -1442,6 +1448,16 @@ One breath. Two. Three.
 
 Then the battery-sergeant with the blackened face said, very loudly, "*Rootday.*" And they all said it with her.
 
+Sixty was on the stair. He had worn a dead boy's coat to the Organum and back, and that evening the cold had made him put his hands in the pockets for the first time. He had a tin of lamp-wicks and a letter. There was no number on the letter, only a name, and he had just heard Davey say it. He held it out.
+
+The General read it, and Vane, at her shoulder, read it too, because he had never in his life been able not to.
+
+*Elric. I'm coming with the column. Don't be cross. I've nearly got it all. When you see the guns, that's me. — K.*
+
+The General folded it along its folds. She knelt down again. She undid the dead boy's top button, and put it inside with the tin, and did the button up.
+
+Vane looked out at the rise. The crews were walking back from the guns. One of them had stopped.
+
 ---
 
 He went down to the Shelf in the dark, because there was nowhere else on the Watch he could stand to be. Two-Eleven let him down on the yellow rope, talking about lamp-oil, because 94 had been talking about it and somebody had to finish the sentence.
@@ -1464,7 +1480,7 @@ She looked at him. She did not ask. Nobody asked him anything any more. They loo
 
 "Who?" said Fen anyway.
 
-"Ninety-Four," said Vane. "The General's voice. A boy called Elric Orrel, from the Reach. In for debt." He looked at the baby asleep in the blanket. "Davey Pruett's her voice now. He came up the stair and said he'd do it."
+"Ninety-Four," said Vane. "The General's voice. A boy called Elric Orrel, from the Reach. In for debt. There was a letter for him. It was in a coat." He did not say who from. He looked at the baby asleep in the blanket. "Davey Pruett's her voice now. He came up the stair and said he'd do it."
 
 Fen looked at the baby too.
 
@@ -1486,7 +1502,7 @@ He did the sum again. It came out the same.
 
 The old man came at dawn.
 
-Vane was on the wall. He had come up the rope at the fifth hour, in the dark, because he could not sit on the Shelf any longer and watch Orrin Hale's lantern go along the edge and back. He stood on the wall-walk above the postern at Tower Nine, below the wreck of the battery, in the grey. And he watched the column's camp on the plain begin to stir, and the smoke of its cook-fires rise straight up in the still air.
+Vane was on the wall. He had come up the rope at the fifth hour, in the dark, because he could not sit on the Shelf any longer and watch Orrin Hale's lantern go along the edge and back. He stood on the wall-walk by Tower Nine, below the wreck of the battery, in the grey. And he watched the column's camp on the plain begin to stir, and the smoke of its cook-fires rise straight up in the still air.
 
 Then he saw the carriage.
 
@@ -1518,17 +1534,17 @@ Vane went down. He did not decide to. He found himself on the stair, and then in
 
 The old man stopped ten feet from the General and leaned on his stick and breathed.
 
-He breathed the way Vane had heard the engineer describe it. Slowly. Deliberately. A man who has to think about each breath. In and out, with a faint sound at the end of each, like wind across the mouth of a bottle. His face was very lined and very pale and very kind. His eyes were the clearest grey Vane had ever seen. He wore a plain coat of dark wool with no mark on it at all, and a soft hat, which he took off.
+He breathed the way Vane had heard the engineer describe it. Slowly. Deliberately. A man who has to think about each breath. In and out, with a faint sound at the end of each, like wind across the mouth of a bottle. His face was very lined and very pale and very kind. His eyes were the clearest grey Vane had ever seen. He wore a plain coat of dark wool with no mark on it at all, and a soft hat, which he took off. He wore one glove, on the right hand. Vane noticed that, and did not like it.
 
 Under the collar of his coat, at his throat, Vane saw the glass.
 
-Not like the engineer's. Not set, not cyan, not blazing. Laced. Fine pale threads of it under the old skin, like frost on a window, running up out of the collar and along the jaw and under the ear. Faintly lit from inside, so faint you could only see it in the grey of the morning, a glimmer, like the last light in a room after the lamp is turned out. It was everywhere, Vane thought. Under the skin of the hands on the stick. At the temples. In the whites of the eyes. A whole man laced through with it, like a leaf with its veins showing. And none of it had ever set.
+Not like the engineer's. Not set, not cyan, not blazing. Laced. Fine pale threads of it under the old skin, like frost on a window, running up out of the collar and along the jaw and under the ear. Faintly lit from inside, so faint you could only see it in the grey of the morning, a glimmer, like the last light in a room after the lamp is turned out. It was everywhere, Vane thought. Under the skin of the bare hand on the stick. At the temples. In the whites of the eyes. A whole man laced through with it, like a leaf with its veins showing. And none of it had ever set.
 
 "General Ward," said Casimir Vaelen.
 
 His voice was the voice the engineer had described, and Vane had not believed. A doctor sitting on the edge of a bed.
 
-"I'm so sorry about your adjutant," said the Supreme Arbiter. "I heard it. Not through the glass. My son told me, last night, when he came back to the carriage. He told me what he'd done, and why, and he told me the boy's name, which I gather you gave him." He turned his soft hat in his hands. "I wanted to tell you myself. I would have stopped it if I had known. I didn't know until it was done. That's not an excuse."
+"I'm so sorry about your adjutant," said the Supreme Arbiter. "I heard it. Not through the glass. My son told me, last night, when he came back to the carriage. He told me what he'd done, and why, and he told me the boy's name, which I gather you gave him, and that he has a gunner of the same one." He turned his soft hat in his hands. "I wanted to tell you myself. I would have stopped it if I had known. I didn't know until it was done. That's not an excuse."
 
 The General looked at him.
 
@@ -1616,7 +1632,7 @@ It was not like Quist. Vane had not been there for Quist; he had heard it from F
 
 And the glass in him.
 
-Vane saw it. He was not near enough to be sure, and he was sure. As the old man went along the line, further from the *Kestrel*, nearer the end of the Shelf where the new edge was, the faint light in the laced threads under his skin dimmed. At the jaw. At the temples. In the backs of his hands on the stick. The glimmer of frost on a window, going out. As if he were walking into a place where it could hear less.
+Vane saw it. He was not near enough to be sure, and he was sure. As the old man went along the line, further from the *Kestrel*, nearer the end of the Shelf where the new edge was, the faint light in the laced threads under his skin dimmed. At the jaw. At the temples. In the back of the bare hand on the stick. The glimmer of frost on a window, going out. As if he were walking into a place where it could hear less.
 
 At the hundredth card he stopped and stood for a long while. Not in front of anybody. Just stood, leaning on the stick, with his eyes half closed and his head a little on one side, the way a man stands in a garden in the evening when the birds have stopped. Listening.
 
@@ -1734,7 +1750,7 @@ Eleven. Twelve. Twenty.
 
 Nothing came up out of the cups but people coming home.
 
-He counted them. It was what he did. He stood at the water-butt with the boat-hook all through that day and every day after it, and counted them up the plank and into the chair and out again. Eleven through thirty-one on Driftday. Thirty-two through fifty-four on Memoryday. On Nullday, the morning the writ would have fallen, the guns on Batteries Eight and Ten fired the Refusal out over the edge of the world as they had every dawn for six years. Nobody on the plain fired at them. On the Shelf, on the *Kestrel*'s foredeck, the press ran fifty-five through seventy-nine.
+He counted them. It was what he did. He stood at the water-butt with the boat-hook all through that day and every day after it, and counted them up the plank and into the chair and out again. Eleven through thirty-one on Driftday. Thirty-two through fifty-four on Memoryday. On Nullday, the morning the writ would have fallen, the guns on Batteries Eight and Ten fired the Refusal out over the edge of the world as they had every dawn for six years. Nobody on the plain fired at them. The son had come out in front of his guns, Two-Eleven said, alone, with a paper, and read it aloud. There was no wind to bring it. When he had finished he folded it and stood there, as if he were waiting to be told that it would do. And on the trail of the near siege gun, with her back to it and her two arms bandaged to the elbow, a woman was sitting. She had been there on Driftday. She had been there all night. On the Shelf, on the *Kestrel*'s foredeck, the press ran fifty-five through seventy-nine.
 
 Four times a stranger came home with somebody's piece. A voice off the trench, a fisherman from the Cape, a girl who had gone in after her brother. They sat in a borrowed head for a day, asking very politely whether it was the tide. Then they went quiet, and took some small thing with them when they went. Sable wrote down every one, and what it had cost.
 
@@ -1774,7 +1790,7 @@ Vane stood at the water-butt with the boat-hook and listened to her. Somewhere f
 
 He counted. It was what he did.
 
-Three hundred and sixty-three on the Shelf. Thirteen at the far end, with their hands in their laps. One of them a young woman with a long plait whose name was in the hold, and for whom nobody had yet stood in the door. And an old woman below decks called Agathe Morrow who had her name again. One small figure by the chair who would never grow, and one in a blanket who would have to. And on the plain, a column that would not fire. And in the hold, three hundred and ninety-five people in crates, saying their names in the dark, with nowhere yet to go. Sable had found a line in the great book for every one of them. More than half were still walking, in the plazas. That was a great many doors, and nobody yet to stand in them.
+Three hundred and sixty-three on the Shelf. Thirteen at the far end, with their hands in their laps, though Bettany had begun to wonder about one of them. Another was a young woman with a long plait whose name was in the hold, and for whom nobody had yet stood in the door. And an old woman below decks called Agathe Morrow who had her name again. One small figure by the chair who would never grow, and one in a blanket who would have to. And on the plain, a column that would not fire, and a woman on a gun who had not come in. And in the hold, three hundred and ninety-five people in crates, saying their names in the dark, with nowhere yet to go. Sable had found a line in the great book for every one of them. More than half were still walking, in the plazas. That was a great many doors, and nobody yet to stand in them.
 
 And the engineer.
 

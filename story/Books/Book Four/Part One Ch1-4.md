@@ -73,11 +73,11 @@ Then she took the slate off her neck and wrote, and held it up.
 
 *ARE YOU THERE?*
 
-He read it.
+He read it. She had asked him that once before, with one finger, on a deck among the willows, and he had not had to think.
 
 He thought about it carefully, the way he would have thought about a question on a calibration return. Not to be kind. Because it was a real question and it deserved a real answer.
 
-"Yes," he said. His voice came out of him ringing, two notes now: the Light, and under it the drowned bell. The green had stopped being a sound and gone into the skin. "I'm here. All of me that was here before. I remember everything. I remember the orchards, and the Hedge, and the falling fifth, and you at ten with your knees scabbed, telling me I'd hummed the root wrong." He looked at her. "I remember loving you. I can see it. It's all there, like a drawing. Every line of it."
+"Yes," he said. His voice came out of him ringing, two notes now: the Light, and under it the drowned bell. The green had stopped being a sound and gone into the skin. "I'm here. All of me that was here before. I remember everything. I remember the orchards, and the Hedge, and the falling fifth, and you at ten with your knees scabbed, telling me I'd hummed the root wrong. I remember what you wrote on the slate. I remember there were no stairs." He looked at her. "I remember loving you. I can see it. It's all there, like a drawing. Every line of it."
 
 She did not move.
 
@@ -113,7 +113,23 @@ He knew that. He watched her go down the stair. He did not go after her. Not bec
 
 ---
 
-The *Equity* went up off her stake on the plain at the third hour with Tobiah at the tanks and Kaelen at the wheel. Neither of them was a pilot. They flew her north-west toward the Titan's Spine the way two engineers fly anything: by the book, carefully, arguing about the trim.
+There was a new trooper on the wall when he turned round.
+
+A woman, thirty perhaps, in a lead coat too long for her, with an old man's cap pulled down over the place where one ear had been. Both her arms were done up in lint to the elbow, with one thumb left out. The number on her breast had been unpicked from something else and sewn on again by somebody with big slow hands. *94.* Two-Eleven had come back along the wall to stand by her.
+
+"She came up the stair two days ago," he said, "and asked for it. She's learning the talking. She's not said one other thing."
+
+The woman was looking out at the plain. One hand was in her pocket, round something.
+
+"*Four pence the pint in Ashfall,*" she said, and stopped, and waited, with her good ear turned, as if somebody else had the next line.
+
+Kaelen counted the wait. It was four seconds. Then she began again.
+
+He filed it.
+
+---
+
+The *Equity* went up off her stake on the plain at the third hour with Tobiah at the tanks and Kaelen at the wheel. Neither of them was a pilot. They flew her north-west toward the Titan's Spine the way two engineers fly anything: by the book, carefully, arguing about the trim. The plain went away under them, empty and trodden to mud. There were two siege guns on the rise with spikes in them.
 
 Tobiah did most of the arguing. He was twenty-four, and he had been twenty-four the whole time Kaelen had known him, a long-faced boy with ink on his fingers and a gaff-wound under his ribs that still opened when he laughed. He had learned the Vance Sequence at fourteen and asked its author to sign his copy in a quarry office in Oakhaven two months ago. He had taken Pennick's tanks over the Valley with his side bleeding, and had not let go of the valve all night. He talked to the tanks the way Pennick had. *There's my girl. Don't rush her.* And he talked to Kaelen, all the way across the plain, about lift and ballast and the shocking state of the *Equity*'s number two cell, as if nothing had happened.
 
@@ -204,6 +220,18 @@ And one was walking.
 "Where?" said Kaelen.
 
 "Down," said Hadda Steyn. "Past the ninth level. Past the vaults. Into the root-shaft. Toward the Keystone." She stopped on the stair and turned and looked at him in the swinging lamplight. "And as it goes down, the floor goes up. You saw it from the air. The lower town. Three hundred houses since the month turned. We had twelve thousand people living below the second terrace. We have moved nine thousand. The other three will not leave, or cannot, or were asleep." She turned and went on down. "The floor does not make a sound when it goes. Did you know that? You hear the house creak. Then you don't."
+
+She went down six steps before she said the rest of it.
+
+"It took nine of mine at Stonehold. The last day of Ashfall. They were moving two guns off the wall for the Justiciar. I gave him those, to be let alone. I should have weighed that first."
+
+Tobiah asked if there was a Pennick in the Vaults.
+
+"On the winch, at Stonehold," said Hadda Steyn. "Not now. She bought her paper out that same night. Ninety sovereigns, counted twice. She told the clerk her brother had sent it. She's gone down to the halt on the northern line with a kettle, to meet him."
+
+Tobiah had two months of Jonah's wages in his coat. He put his hand on them.
+
+"He never," he said, and stopped, and could not have told you what came next.
 
 ---
 
@@ -955,9 +983,9 @@ He knew them at once. He had seen them in the quarry at Oakhaven, at the pumps, 
 
 Nobody answered.
 
-Nobody had been feeding them. Not lately. There was a tally chalked on the derrick-housing in a Synod clerk's hand: *tender, quarterly, meal and hands*, five years of it, the same mark every quarter. The last mark was Harvestmonth. Then nothing, since the Writ was read and the Synod split and nobody at a desk in the Organum remembered a platform off Cape Dissonance. He understood it slowly, as you understand cold. They were thin. So thin. Thinner than anyone on the Shelf. And the pile by the derrick's foot, which he did not look at twice. Hollows did not stop. Hollows did not feel hunger. Hollows went on doing the last thing they had been doing until they could not, and then they lay down by the derrick and somebody else, with the same smooth face, took the handle.
+Nobody had been feeding them. Not lately. There was a tally chalked on the derrick-housing in a Synod clerk's hand: *tender, monthly, meal and hands*, five years of it, the same mark every month. The last mark was Ashfall. Then nothing, since the Writ was read and the Synod split and nobody at a desk in the Organum remembered a platform off Cape Dissonance. Oona had had the reading off the chimes, two weeks ago, in four words. He understood it slowly, as you understand cold. They were thin. So thin. Thinner than anyone on the Shelf. And the pile by the derrick's foot, which he did not look at twice. Hollows did not stop. Hollows did not feel hunger. Hollows went on doing the last thing they had been doing until they could not, and then they lay down by the derrick and somebody else, with the same smooth face, took the handle.
 
-Six years, and nine weeks of nobody.
+Six years, and nineteen days of nobody.
 
 He stood on the iron deck of Site Nine and counted the people at the pumps. Thirty-eight. He did not count the pile.
 

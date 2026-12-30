@@ -47,7 +47,7 @@ And she is so frightened — not of dying; of *that*, of the shape of it coming 
 
 I have watched that moment four hundred and eleven times.
 
-I want to be precise with you, because precision is the only decency available to me: in two hundred and six of those threads she stays on her side of the thorn. In two hundred and five she does not. The variable is not courage. It is whether she slept the night before, and whether the Carder boy's roots came back that afternoon, and whether old Tam was humming at the Weavers' Cross as she passed, which is a thing that depends on the state of his knees, which depends on the weather in a week that is now three years gone.
+I want to be precise with you, because precision is the only decency available to me: in two hundred and six of those threads she stays on her side of the thorn. In a hundred and ninety-five she does not. The variable is not courage. It is whether she slept the night before, and whether the Carder boy's roots came back that afternoon, and whether old Tam was humming at the Weavers' Cross as she passed, which is a thing that depends on the state of his knees, which depends on the weather in a week that is now three years gone.
 
 That is what a thread is. You are a soup, and a thing in the dark is patient, and some nights you have had enough sleep.
 

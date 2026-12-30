@@ -1362,7 +1362,7 @@ And there was the wagon.
 
 It was the ninth from the engine and it was made of oak balks with an iron strap round every foot of it, with a hand's breadth left between one balk and the next, and there was a chain through the door that you could have moored a ship with. The man who had charge of it was called Hask. He was sitting by himself on an upturned bucket on the far side of the yard, paring his nails with a hoof-knife. No one was to go within ten feet of wagon nine. It was in orders, over the Justiciar's name. It did not say why.
 
-It had been standing in the yard when they got back to Hob's Cutting. Kit had been past it twice that day, at ten feet, and both times she had found that she was running her tongue along her teeth.
+It had come along behind the column since Harvestmonth, on some other train, and it had been standing in the yard when they got back to Hob's Cutting. Kit had been past it twice that day, at ten feet, and both times she had found that she was running her tongue along her teeth.
 
 It rang. It was ever so faint. It was the note you get from a wet finger going round the rim of a glass, two rooms off — a good glass, a big one — and it never stopped for breath.
 
