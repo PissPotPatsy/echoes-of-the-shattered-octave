@@ -119,6 +119,7 @@ def small(rgb, m, n, rim, sharp=0.6, sides=True):
     c = cv2.resize(rgb * e[..., None], (w2, h2), interpolation=cv2.INTER_AREA) / np.maximum(k, 1e-4)[..., None]; keep = (a > 0.46).astype(np.uint8); f = f32(keep); b = cv2.GaussianBlur(c * f[..., None], (0, 0), 0.9) / np.maximum(cv2.GaussianBlur(f, (0, 0), 0.9), 1e-3)[..., None]; c = np.clip(c + sharp * (c - b), 0, 255)
     q, l, st, _ = cv2.connectedComponentsWithStats(keep, connectivity=8); keep[np.isin(l, [i for i in range(1, q) if st[i, 4] < 12])] = 0; K = keep > 0; L = K & ~(np.roll(K, 1, 1) & np.roll(K, -1, 1)); L = L if sides else L | (K & ~(np.roll(K, 1, 0) & np.roll(K, -1, 0))); return np.dstack([np.where(L[..., None], c * rim, c), K * 255.0]).astype(np.uint8)
 def put(name, rgb, m, rim=0.74):   # a piece, at twice the game's size: its sides darkened a little, as the game's cut-outs are, and never its cut ends
+    l = rgb @ f32([0.114, 0.587, 0.299]); rgb = rgb * (np.where(l > 150, 150 + (l - 150) * 0.55, l) / np.maximum(l, 1))[..., None]   # (white wool is no lamp: in full sun, in the 3D view, what is brightest in her clothes would glow)
     s = small(rgb, m, S, rim); ys, xs = np.where(s[..., 3]); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1; PARTS[name] = (s[y0:y1, x0:x1], int(x0), int(y0))
 
 
@@ -157,7 +158,7 @@ def faces(I, m, t, d):
 
 
 def hair(shape, t, d):   # her hair from behind, in the colour of the hair in front: put up in a knot, or combed out
-    y, x = grid(shape); c = patch(d['I'], t['hairPatch']).reshape(-1, 3); c = c[np.argsort(c.sum(1))[:len(c) * 3 // 4]].mean(0); mid = t['middle']; n = 0.5 + 0.5 * np.sin(x * 2.1 + 2.3 * np.sin(y / 17 + x / 5)); l = 0.62 + 0.26 * n + 0.8 * bell(y - 9 - 0.012 * (x - mid) ** 2, 6) * (0.6 + 0.4 * n)
+    y, x = grid(shape); c = patch(d['I'], t['hairPatch']).reshape(-1, 3); c = c[np.argsort(c.sum(1))[:len(c) * 3 // 4]].mean(0); mid = t['middle']; n = 0.5 + 0.28 * np.sin(x * 2.1 + 2.3 * np.sin(y / 17 + x / 5)) + 0.22 * np.sin(x * 0.62 + 1.7 * np.sin(y / 23 + x / 9)); l = 0.68 + 0.22 * n + 0.8 * bell(y - 9 - 0.012 * (x - mid) ** 2, 6) * (0.6 + 0.4 * n)
     if 'bun' in t: bx, by, rx, ry = t['bun']; q = np.hypot((x - bx) / rx, (y - by) / ry); l = np.where(q < 1, np.clip(1.15 - q * 0.7, 0, 2) * (0.95 + 0.34 * np.sin(np.arctan2(y - by, x - bx) * 3 + q * 9)), np.where(q < 1.14, l * 0.45, l))
     return l[..., None] * c
 
@@ -191,7 +192,7 @@ q = (cv2.GaussianBlur(f32(poly(sh, t['folds'])), (0, 0), 6) > 0.5).astype(np.uin
 
 # ================================================================ the second: the shift and the borrowed coat
 B, b = painting('lyra_coat', look); T = TABLE['lyra_coat']; sb = b.shape; Y, X = grid(sb); mid = T['middle']
-hb = poly(sb, T['head']) & b; put('headB', B, hb); faces(B, hb, T, 'B'); q = hb | poly(sb, T['hair']); put('headBr', hair(sb, T, dict(I=B)), q)
+hb = poly(sb, T['head']) & b; put('headB', B, hb); faces(B, hb, T, 'B'); q = hb | poly(sb, T['hair']); q &= (Y < 73 - 0.022 * (X - mid) ** 2 + 2.6 * np.sin(X * 0.9) + 2.2 * np.sin(X * 0.37 + 1) + 1.2 * np.sin(X * 2.3)).astype(np.uint8); put('headBr', hair(sb, T, dict(I=B)), q)
 sl = {k: poly(sb, p) & b & (1 - hb) for k, p in T['sleeves'].items()}; hd = {k: poly(sb, p) & b for k, p in T['hands'].items()}; coat = b & (1 - hb) & (1 - sl['R']) & (1 - sl['L']); boots = poly(sb, T['below'][0]) | poly(sb, T['below'][1]) | poly(sb, T['below'][2]); w = T['waist']; opening = poly(sb, T['opening'])
 under = poly(sb, T['bodice']); tor = coat & under; nk = poly(sb, T['neck']); TB = np.where((nk & hb)[..., None] > 0, B, fill(B, under & (1 - tor) & (1 - nk), tor & (1 - opening) & (1 - cv2.dilate(nk, np.ones((31, 41), np.uint8))))); put('torsoB', TB, under); sk = coat.copy(); sk[:w * S] = 0; sk[T['foot'] * S:] = 0; sk &= 1 - boots; put('skirtB', B, sk)
 # the coat drawn shut: the cloth of its right side carried over the opening, lapped, the shift showing at the neck; and her back, one cloth, a seam down it, a half-belt

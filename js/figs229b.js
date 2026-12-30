@@ -47,14 +47,14 @@ const FIGS229B = (() => {
   // ---------------------------------------------------------------- the pieces, laid down on their pages and given their depths
   const lens = (tab) => (y) => { let i = 0; while (i < tab.length - 2 && y > tab[i + 1][0]) i++; const a = tab[i], b = tab[i + 1]; return mix(a[1], b[1], clamp((y - a[0]) / (b[0] - a[0]), 0, 1)); };
   const CHEST = { A: lens([[26, 4.5], [31, 7], [42, 9.6], [50, 8.6], [60, 7.4], [64, 7.8]]), B: lens([[26, 5], [32, 8], [42, 11.4], [52, 11], [64, 10.4]]) }; CHEST.W = CHEST.A;
-  const HEM = { A: lens([[59, 7.4], [66, 9.6], [76, 12], [100, 15], [146, 21]]), B: lens([[59, 10.4], [70, 12.4], [84, 14.4], [110, 17], [149, 21.5]]) }; HEM.W = HEM.A;
+  const HEM = { A: lens([[59, 5], [62, 7.6], [66, 9.6], [76, 12], [100, 15], [146, 21]]), B: lens([[59, 5], [62, 8.6], [70, 12.2], [84, 14.4], [110, 17], [149, 21.5]]) }; HEM.W = HEM.A;
   // [name, bone, piece, { d: half its depth by the row (or 'round': as deep as it is wide), r: its back, y: how far before her it lies, bend, rows }]
   function pieces(w) {
     const D = w.d, coat = D === 'B', c = w.c, h = w.head || D, hb = h === 'A' ? 'A' : 'B', hc = MID[h], L = [], add = (n, b, p, o) => L.push([n, b, p, Object.assign({ c }, o)]);
     // her head: the face and the hair before, the hair behind; a nose; in the shawl's days the hair is put up, afterwards it is down ("They combed it out", l.2914)
     const HD = lens([[0, 5], [4, 8], [10, 9.6], [17, 9.4], [22, 6.4], [27, 4.6], [34, 4.4]]), HR = lens([[0, 5], [4, 8], [10, 9.8], [17, 9.4], [22, 6.6], [30, 5.2], [40, 3]]);
     FACES.forEach((f, i) => add('head' + i, 'head' + i, 'head' + h, { c: hc, d: HD, r: 'head' + hb + 'r', rc: MID[hb], y: 0.8, face: f && 'f_' + f + h }));
-    add('hair', 'head', 'head' + hb + 'r', { c: MID[hb], d: HR, r: 'self', y: hb === 'B' ? -3.4 : -2.2, rows: [0, hb === 'B' ? 79 : 42] });
+    add('hair', 'head', 'head' + hb + 'r', { c: MID[hb], d: HR, r: 'self', y: hb === 'B' ? -3.4 : -2.2, rows: [0, hb === 'B' ? 79 : 42], bend: hb === 'B' ? lens([[20, 0], [27, -1.6], [40, -5]]) : null });
     if (h === 'A') add('bun', 'head', 'headAr', { c: hc, d: 'round', r: 'self', y: -9.6, box: [56, 26, 76, 41], oval: 1 });
     add('nose', 'head', 'head' + h, { c: hc, d: () => 2.4, y: 9.2, box: [hc - 3.5, 25, hc + 3.5, 34], oval: 1 });
     const ch = CHEST[D], bend = coat ? lens([[28, -0.5], [42, 1.4], [64, 0]]) : lens([[28, -1.6], [43, 1.8], [54, 0.4], [64, 0]]);
@@ -268,6 +268,8 @@ const FIGS229B = (() => {
     const MV = Object.assign({}, FIG.shawl.MOVES); for (const n in MV) if (LOW.test(n)) { MV[n] = Object.assign({}, MV[n]); Object.defineProperty(MV[n], 'low', { enumerable: true, get: () => { const k = cur ? P9.kept(cur) : ''; return k === 'hush' ? 'kneel' : /^(sit|seat|kneel)$/.test(k) ? k : ''; } }); }
     P9.figure('lyra', { MOVES: MV, of: (e, dress) => { cur = e; return figureOf(e, dress); }, state, as: { carryRun: 'carryWalk', singWalk: 'singWalk0', costWalk: 'cost' } });
   }
+  // where the moving figure is not drawn (a test's still paintings, the first moment of a page) she is in her coat all the same: its still pictures
+  if (P9 && typeof animDirectionalSprite === 'function') { const _d = animDirectionalSprite; animDirectionalSprite = function (e) { const r = _d.apply(this, arguments); try { if (r && r.sprite && e && e.sprite === 'lyra' && P9.dress(e) === 'coat') for (const x of ['', '_w1', '_w2', '_a1', '_a2']) if (r.sprite === Engine.sprites['lyra' + x] && Engine.sprites['lyra_coat' + x]) return Object.assign({}, r, { sprite: Engine.sprites['lyra_coat' + x] }); } catch (err) { /* the picture as it was */ } return r; }; }
   return { FIG, WEAR, PARTS, FACES, pieces, paint, state, figureOf, laid: () => sizes };
 })();
 if (typeof window !== 'undefined') window.FIGS229B = FIGS229B;

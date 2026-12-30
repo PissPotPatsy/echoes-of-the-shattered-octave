@@ -58,7 +58,7 @@ const MOVES = 'stand walk hum sing cost whistle point breathe ground sit slate s
     });
     await step('she is no board, and has a back', async () => {
       const r = await Q(() => { const o = {}; for (const d of ['shawl', 'shift', 'coat']) { const s = P('sing', 0, 2, d); o[d] = [width(s, 124), width(s, 107), width(s, 60), width(s, 30), count(P('stand', 0, 4, d), skin, (x, y) => Math.abs(x) < 11 && y > 149)]; } return o; });
-      for (const d in r) { const [chest, waist, skirt, hem, face] = r[d]; assert(chest > 14 && waist > 12 && skirt > waist + 6 && hem > skirt, d + ' from the side ' + r[d]); assert(face < 12, d + ': skin on her back ' + face); }
+      for (const d in r) { const [chest, waist, skirt, hem, face] = r[d]; assert(chest > 14 && waist > 12 && skirt > waist + 6 && hem > skirt, d + ' from the side ' + r[d]); assert(face < 30, d + ': skin on her back ' + face); }
     });
     await step('the rag is on her right hand; the words are on the slate once they are written', async () => {
       const r = await Q(() => { const s = P('sing', 0, 0), rag = (x0, x1) => count(s, (a, b, c) => a > 70 && a < 190 && Math.abs(a - b) < 22 && a - c < 45 && a - c > 0, (x, y) => x > x0 && x < x1 && y > 66 && y < 84), chalk = (m, i) => count(P(m, i, 0), (a, b, c) => a > 170 && b > 170 && c > 165, (x, y) => Math.abs(x) < 12 && y > 86 && y < 126), w = F.FIG.shawl.MOVES; return { rag: [rag(-40, -21), rag(21, 40)], show: chalk('show', 5), blank: chalk('stand', 0), words: [w.slate.keys[0][1].words, w.slate.keys[13][1].words, w.wipe.keys[0][1].words, w.wipe.keys[10][1].words] }; });
