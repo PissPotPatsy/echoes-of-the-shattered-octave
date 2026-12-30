@@ -3,9 +3,10 @@
 // Seconds at the Margin). They "walk the shift pattern they died on", and when approached "they attempt to hand you a tool" (Vol II, 501).
 // The Wall, its niches, the crew of Number-four head and the knocking off are [PROPOSED]. Scrapper Muty is the bible's (Vol II, 152).
 //
-// GHASTS: whether the six are to be seen. Their painting waits on the owner. While it is false the galleries are empty and the shift is
-// HEARD: boots, from the stair to a station and back, until that one's tool is hung. The place is whole either way.
-const GHASTS = false;
+// GHASTS: whether the six are to be seen. The owner chose their painting on 29 December 2026, and since then (2.1.0) they walk, each with his
+// own tool in his hand (js/slag228.js). With it false the galleries are empty and the shift is HEARD: boots, from the stair to a station and
+// back, until that one's tool is hung. The place is whole either way.
+const GHASTS = true;
 
 const no = (flag) => ({ flag, is: false }), yes = (flag) => ({ flag, is: true });
 const HUNG = [1, 2, 3, 4, 5, 6].map((i) => `hung${i}`);
@@ -57,34 +58,41 @@ const rows = `
 const rough = (x, y) => (x >= 15 && x <= 23 && y >= 18 && y <= 24) || (x >= 7 && x <= 17 && y >= 26 && y <= 32) || (x >= 32 && y >= 25 && y <= 34);
 const drawn = rows.split('\n').map((r, y) => [...r].map((c, x) => (c === '#' && rough(x, y) ? 'b' : c)).join(''));
 
-// the crew: the tool, whose it was, where it is left, what is cut over the hook, and what is said when it is hung
+// the crew: the tool, whose it was, where it is left, what is cut over the hook, and what is said when it is hung; his round, from his station
+// to the mouth of the stair foot, where he sits when it is over, and what is seen of the tool as he holds it out
 const CREW = [
-  { name: 'Long square key', at: [8.6, 2.5], label: 'A long square key', desc: 'It opens steam, not doors.', who: 'Ottmar Reuter', hook: [33.62, 26.32],
+  { name: 'Long square key', at: [8.6, 2.5], label: 'A long square key', desc: 'It opens steam, not doors.', who: 'Ottmar Reuter', hook: [33.62, 26.32], round: [[8.6, 2.5], [18.5, 17.5]], rest: { at: [33.62, 26.5], face: 90 },
+    held: 'An iron key as long as your forearm, square at the end. The grip is worn to one hand.',
     look: 'An iron key as long as your forearm, square at the end, lying on the floor by itself. The grip is worn to one hand. It is warm.',
     cut: 'OTTMAR REUTER. A bare hook. Under the name, in another hand: He never took her past the mark till they told him to.',
     up: 'The key goes up, and stays. Somewhere behind you a pair of boots stops.', after: 'OTTMAR REUTER. The key is on its hook. He never took her past the mark till they told him to.',
     niche: ['p227_niche1', 6.6, 1.32, 'HILDE KRANZ. A thimble. She was only there to bring his dinner.'] },
-  { name: 'Brass rule', at: [1.36, 9.5], label: 'A brass rule', desc: 'For reading a glass. Past the red, you shout.', who: 'Trude Lenz', hook: [34.7, 26.32],
+  { name: 'Brass rule', at: [1.36, 9.5], label: 'A brass rule', desc: 'For reading a glass. Past the red, you shout.', who: 'Trude Lenz', hook: [34.7, 26.32], round: [[2.5, 8.5], [18.5, 17.5]], rest: { at: [34.7, 26.5], face: 90 },
+    held: 'A brass rule no longer than a finger, with one notch filed near the top and painted red.',
     look: 'A brass rule no longer than a finger, with one notch filed near the top and painted red. It is on a ledge at the height of an eye. It is warm.',
     cut: 'TRUDE LENZ. A bare hook. Under it: Her eyes were going. She could tell you the pressure from the sound.',
     up: 'The rule goes up. It turns once, and settles with the red to the wall.', after: 'TRUDE LENZ. The rule is on its hook. Her eyes were going. She could tell you the pressure from the sound.',
     niche: ['p227_niche2', 1.32, 8.4, 'Three hooks, one name: BAUMANN, BAUMANN, BAUMANN.'] },
-  { name: 'Packing-hook', at: [36.5, 3.5], label: 'A flat-tipped hook', desc: 'For pushing packing into a joint that wants to leak.', who: 'Volker Brandt', hook: [35.78, 26.32],
+  { name: 'Packing-hook', at: [36.5, 3.5], label: 'A flat-tipped hook', desc: 'For pushing packing into a joint that wants to leak.', who: 'Volker Brandt', hook: [35.78, 26.32], round: [[36.5, 3.5], [22.5, 17.5]], rest: { at: [35.78, 26.5], face: 90 },
+    held: 'A hook with a flat tip, greasy with tallow, and a twist of rope still in it.',
     look: 'A hook with a flat tip, greasy with tallow, and a twist of rope still in it. It is warm.',
     cut: 'VOLKER BRANDT. A bare hook. Cut deep, by somebody who broke the chisel doing it: IT WAS NOT HIS SEALS.',
     up: 'The hook goes up. The twist of rope in it uncurls, slowly, like a hand.', after: 'VOLKER BRANDT. The packing-hook is up. Cut deep under the name: IT WAS NOT HIS SEALS.',
     niche: ['p227_niche3', 34.6, 1.32, 'A tin whistle. Nobody has blown it.'] },
-  { name: 'Long-spouted can', at: [11.5, 29.4], label: 'A long-spouted can', desc: 'Half full. Somebody meant to finish the round.', who: 'Jutta Hartwig', hook: [36.86, 26.32],
+  { name: 'Long-spouted can', at: [11.5, 29.4], label: 'A long-spouted can', desc: 'Half full. Somebody meant to finish the round.', who: 'Jutta Hartwig', hook: [36.86, 26.32], round: [[11.5, 29.4], [15.5, 23.5]], rest: { at: [36.86, 26.5], face: 90 },
+    held: 'A can with a spout like a heron\'s neck. He carries it with the spout down, so that nobody should walk into it.',
     look: 'A can with a spout like a heron\'s neck, set down with the spout to the wall, so that nobody should trip. It is warm.',
     cut: 'JUTTA HARTWIG. A bare hook. The stone below it is dark, and shines, as if somebody had wiped her hands there every day for years.',
     up: 'The can goes up, spout to the wall.', after: 'JUTTA HARTWIG. The can is up, spout to the wall. The stone below it is dark, and shines.',
     niche: ['p227_niche4', 8.32, 29.5, 'A cup with no handle. On the stone: HE LIKED THIS ONE.'] },
-  { name: 'Chain-hook', at: [3.5, 36.4], label: 'A hook on two links', desc: 'It has lifted things a good deal heavier than you.', who: 'Konrad Wenzel', hook: [37.94, 26.32],
+  { name: 'Chain-hook', at: [3.5, 36.4], label: 'A hook on two links', desc: 'It has lifted things a good deal heavier than you.', who: 'Konrad Wenzel', hook: [37.94, 26.32], round: [[3.5, 36.4], [15.5, 23.5]], rest: { at: [37.94, 26.5], face: 90 },
+    held: 'An iron hook on two links, too heavy to carry far. The links are still swinging.',
     look: 'An iron hook on two links, too heavy to carry far. It is warm, and the links are still swinging.',
     cut: 'KONRAD WENZEL. A bare hook, thicker than the others. They have set it in lead.',
     up: 'It takes both arms. The lead holds.', after: 'KONRAD WENZEL. The great hook hangs from the lead, and the lead holds.',
     niche: ['p227_niche5', 5.66, 36.5, 'A blank stone. They knew there was one more, and not who.'] },
-  { name: 'Tin dipper', at: [28.4, 36], label: 'A tin dipper on a strap', desc: 'One mouthful each, and none for yourself till the end of the row.', who: 'Liesl Ulrich', hook: [38.66, 27.6],
+  { name: 'Tin dipper', at: [28.4, 36], label: 'A tin dipper on a strap', desc: 'One mouthful each, and none for yourself till the end of the row.', who: 'Liesl Ulrich', hook: [38.66, 27.6], round: [[28.4, 36], [15.5, 23.5]], rest: { at: [38.5, 27.6], face: 180 },
+    held: 'A tin dipper, its strap taken up to the last hole for somebody small. There is a mouthful left in it.',
     look: 'A tin dipper, its strap taken up to the last hole for somebody small. It is warm. There is a mouthful left in it.',
     cut: 'LIESL ULRICH. A bare hook, set low. Nineteen. Somebody has left her a cup.',
     up: 'The dipper goes up, level, so as not to spill.', after: 'LIESL ULRICH. The dipper hangs level. Nineteen. Somebody has left her a cup.',
@@ -95,16 +103,18 @@ const NO = 'It hangs there a moment. Then it is back in your hand, handle first.
 const things = [], hooks = [], tools = [];
 CREW.forEach((c, i) => {
   const n = i + 1;
-  if (GHASTS) things.push({ kind: 'enemy', type: 'slagghast', id: `g${n}`, x: c.at[0], y: c.at[1], gift: `t${n}` });   // his round, and what he says as he holds it out (the look, ending "He holds it out to you."), belong to his own fight (js/slag227.js), when he comes
+  if (GHASTS) things.push({ kind: 'enemy', type: 'slagghast', id: `g${n}`, x: c.round[0][0], y: c.round[0][1], if: no('off'), round: c.round, gift: `t${n}`, look: `${c.held} He holds it out to you.`, rest: { ...c.rest, if: yes(`hung${n}`) } });
   else things.push({ kind: 'prop', id: `tool${n}`, sprite: `p227_tool${n}`, x: c.at[0], y: c.at[1], label: c.label, look: c.look, solid: false, if: no(`have${n}`) });
   const [sp, x, y, text] = c.niche;
   things.push({ kind: 'prop', id: `niche${n}`, sprite: sp, x, y, label: 'A niche', look: text, solid: false, ...(GHASTS ? {} : { voice: { kind: 'steps', level: 0.8, reach: 12, if: no(`hung${n}`) } }) });
   things.push({ kind: 'prop', id: `hook${n}`, sprite: `p227_hook${n}`, x: c.hook[0], y: c.hook[1], label: 'A name, and a hook', look: c.cut, solid: false, if: no(`hung${n}`) });
   things.push({ kind: 'prop', id: `hook${n}x`, sprite: `p227_hung${n}`, x: c.hook[0], y: c.hook[1], label: c.who, look: c.after, solid: false, if: yes(`hung${n}`) });
   tools.push({ id: `take${n}`, when: GHASTS ? { type: 'pickup', modItem: `t${n}` } : { type: 'use', thing: `tool${n}` }, once: true, then: [...(GHASTS ? [] : [{ do: 'say', text: c.look }, { do: 'give', modItem: `t${n}` }]), { do: 'setFlag', flag: `have${n}` }] });
+  if (GHASTS) tools.push({ id: `down${n}`, when: { type: 'slain', foe: `g${n}` }, once: true, then: [{ do: 'setFlag', flag: 'm_killed' }, ...(n === 1 ? [{ do: 'setFlag', flag: 'k1' }] : [])] });
   // the hook: the name, and what you carry. The right one stays up; a wrong one will not
   hooks.push({ id: `hook${n}`, when: { type: 'use', thing: `hook${n}` }, once: false, if: no(`hung${n}`), then: [{ do: 'ask', text: `${c.cut} What do you hang here?`, options: [
-    ...CREW.map((o, j) => ({ text: `The ${o.name.toLowerCase()}.`, say: j === i ? c.up : NO, ...(j === i ? { flag: `hung${n}` } : {}), if: { all: [yes(`have${j + 1}`), no(`hung${j + 1}`)] } })), { text: 'Nothing yet.' }] }] });
+    ...CREW.flatMap((o, j) => { const at = [yes(`have${j + 1}`), no(`hung${j + 1}`)], a = { text: `The ${o.name.toLowerCase()}.`, say: j === i ? c.up : NO, ...(j === i ? { flag: `hung${n}` } : {}), if: { all: at } };
+      return GHASTS && n === 1 && j === 0 ? [{ ...a, if: { all: [...at, no('k1')] } }, { ...a, say: 'The key goes up, and stays.', if: { all: [...at, yes('k1')] } }] : [a]; }), { text: 'Nothing yet.' }] }] });
   hooks.push({ id: `up${n}`, when: { type: 'state' }, once: true, if: yes(`hung${n}`), then: [{ do: 'take', modItem: `t${n}` }] });
 });
 
