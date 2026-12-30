@@ -18,7 +18,7 @@
 //  PEOPLE229.dress(e)              Kaelen 'sleeve' | 'bare'; Lyra 'shawl' | 'shift' | 'coat'
 //  PEOPLE229.wear(e, state|null)   a scene says otherwise (the sleeve torn off at the Boar). null: by the day again
 //  PEOPLE229.face(e, angle|null)   looks that way whatever it does (backing off with her face to it). null: its own heading again
-//  PEOPLE229.lit(e), green(e)      0 to 1: how bright his arm is, and how much of her breath is in it (Book One, l.1143)
+//  PEOPLE229.lit(e), green(e)      0 to 1: how bright his arm is, and how much of her breath is in it (Book One, l.1153)
 //  PEOPLE229.light(e, lit, green, secs)   sets them, for so long (secs left out: until set again; null: by what he does again)
 //  PEOPLE229.shine(e)              what the light he throws on the place is worth, 1 as it always was (js/engine.js, js/body21.js)
 //  PEOPLE229.figure(who, F)        a figure signs in: { MOVES (all its moves by name), of(e, dress, mv) -> the js/moves221.js figure that
@@ -66,9 +66,9 @@ const PEOPLE229 = (() => {
   }
 
   // ---------------------------------------------------------------- the clothes, by the day
-  // Kaelen: "last of all he drew the felt sleeve up over the glass arm and laced it tight at the shoulder" (Book One, l.646, Day 2), to go in
-  // to the town; the arm is bare in the clearing, and from the Greening on (l.3498, l.3688). Lyra: her mother's shawl (l.296, 2315); "A shift of
-  // white wool, new" on the day of the Rite (l.2912); from the ship on the same shift, stained, in "Vane's own coat" (l.3834, l.6278)
+  // Kaelen: "last of all he drew the felt sleeve up over the glass arm and laced it tight at the shoulder" (Book One, l.658, Day 2), to go in
+  // to the town; the arm is bare in the clearing, and from the Greening on (l.3604, l.3802). Lyra: her mother's shawl (l.306, 2351); "A shift of
+  // white wool, new" on the day of the Rite (l.2942); from the ship on the same shift, stained, in "Vane's own coat" (l.3952, l.6570)
   const TOWN = new Set(['oakhaven', 'tavern', 'lyra_house', 'rootvault']);
   function dress(e) {
     const who = is(e); if (!who) return ''; const s = ST.get(e); if (s && s.wear) return s.wear; const f = flags(), later = !!(f.escaped || f.part3 || f.part4);
@@ -77,8 +77,8 @@ const PEOPLE229 = (() => {
   }
   const wear = (e, state) => { if (is(e)) st(e).wear = state || null; };
 
-  // ---------------------------------------------------------------- his light. At rest a third; it blazes when he strikes (l.1618, l.3688), and is low and full
-  // after it has drunk (l.1855); locked it "would not answer him at all" (l.4345)
+  // ---------------------------------------------------------------- his light. At rest a third; it blazes when he strikes (l.1654, l.3802), and is low and full
+  // after it has drunk (l.1891); locked it "would not answer him at all" (l.4465)
   const REST = 0.35, up = (u, a, b) => { const t = clamp((u - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   const LIT = {
     run: (u) => REST + 0.5 * up(u, 0, 0.5), through: (u) => REST + 0.55 * up(u, 0.05, 0.35) * (1 - up(u, 0.55, 1)), above: (u) => REST + 0.55 * up(u, 0.05, 0.4) * (1 - up(u, 0.6, 1)), back: (u) => REST + 0.5 * up(u, 0.05, 0.4) * (1 - up(u, 0.6, 1)), knee: (u) => REST + 0.55 * up(u, 0.1, 0.45) * (1 - up(u, 0.65, 1)),

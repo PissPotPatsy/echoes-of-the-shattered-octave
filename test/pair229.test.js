@@ -108,6 +108,10 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       const r = await Q(() => { const e = __stage('kaelen', { at: [0, -2] }), a = __foe('hound', 0, -3, { hp: 1 }), b = __foe('hound', 0, -6, { hp: 1 }); __still(a); __still(b); const L = __acts(9, e).filter((q) => q[0]); const e2 = __stage('kaelen', { at: [0, -2] }); __still(__foe('hound', 0, -3, { hp: 1 })); __until(() => __mv(e2) === 'look', 5); Engine.cam.y += 5; __run(0.1); return [L, __mv(e2)]; });
       J(r); const k = r[0].map((q) => q[0]); assert.equal(k.filter((q) => q === 'look').length, 1); assert.equal(k[k.length - 1], 'look'); assert.ok(Math.abs(r[0][k.length - 1][1] - 1.6) < 0.1); assert.notEqual(r[1], 'look');
     });
+    await step('after hounds the arm is dark a moment, fed and lain down, and then it blazes and he looks at it; after men it is not; another coming ends it', async () => {
+      const r = await Q(() => { const go = (t, two) => { const e = __stage('kaelen', { at: [0, -2] }), f = __still(__foe(t, 0, -3, { hp: 1 })); f.def = Object.assign({}, f.def, { press: false }); __until(() => f.dead, 5); __until(() => !PR.of(e).blow, 2); let lo = 9, n = 0, hi = 0; if (two) { __run(0.3); lo = PP.lit(e); const g = __still(__foe('hound', 0, -4, { hp: 900 })); __run(0.05); return [+lo.toFixed(2), +PP.lit(e).toFixed(2) >= 0.3]; } while (__mv(e) !== 'look' && n < 240) { lo = Math.min(lo, PP.lit(e)); n++; update(1 / 60); } hi = PP.lit(e); return [+lo.toFixed(2), +(n / 60).toFixed(1), hi > 0.7]; }; return [go('hound'), go('proctor'), go('hound', true)]; });
+      J(r); assert.ok(r[0][0] < 0.1 && r[0][1] > 1 && r[0][1] < 1.4 && r[0][2] && r[1][0] > 0.3 && r[1][1] < 0.7 && r[1][2] && r[2][0] < 0.1 && r[2][1], JSON.stringify(r));
+    });
 
     // ---- Dissonant Blade
     await step('Dissonant Blade: he runs over the ground, about half a second, round you and never through you, and strikes where he arrives', async () => {
