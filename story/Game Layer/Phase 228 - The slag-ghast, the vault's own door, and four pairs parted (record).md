@@ -87,6 +87,8 @@ Yesterday's dungeons could not be added on the published game. The step that put
 
 ## For the owner
 
+**He answered on 30 December, 02:07** (`Rulings of 30 Dec 2026.md`): the Stray should come looking for you; the lines get their band everywhere. Both are in Phase 229. The slag-ghast's back and Orrin's words stand until he says otherwise.
+
 1. **A slag-ghast's back** is made from its front, for there is no painting of it. May it stand?
 2. **The Stray is gentle now.** Should it look for you, or keep to its beat?
 3. **The door:** Orrin says "The door was never locked." In the vault he says he has been down as far as the lamp eleven times. Is that the way you want him?

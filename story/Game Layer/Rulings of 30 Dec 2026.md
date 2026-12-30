@@ -1,0 +1,18 @@
+# Rulings of 30 December 2026
+
+The owner, 01:36 and 01:37: "use sub agents if it will help in any way", "as many as necessary".
+
+The owner, 02:07: "it should come looking for you. yes. keep to the lore Bible. paint a new one. yes it can go. yes you can. yes repaint the hound. use as many agents as you need and proceed."
+
+He answers seven of eight questions, in their order.
+
+| | Asked | His answer | What it means |
+|---|---|---|---|
+| 1 | The Stray is much gentler now. Keep it on its beat, or have it come looking for you? | "it should come looking for you" | It still walks to its song, and you may still fall in beside it, but its beat is toward you (Phase 229) |
+| 2 | A dark band behind the lines at the top of the view, everywhere? | "yes" | Phase 229 |
+| 3 | Rename the sexton, since Book Three has an Orrin Hale? | "keep to the lore Bible" | **No.** The bible has him as Orrin Pale (Vol VIII; he confirmed the name on 13 December). Orrin Hale is another man, in another book |
+| 4 | Lyra by the book, "small and dark", or the tall one with red hair? | "paint a new one" | A new painting. He sees it before it goes in |
+| 5 | Kaelen's whetstone: may it go? | "yes it can go" | Phase 229. The string and the tideline take its place |
+| 6 | May the jug be painted out of the townswoman's arms? | "yes you can" | He sees it before it goes in |
+| 7 | Paint the 690 people who are shapes drawn in code before making them move? | (not answered) | Asked again when their turn comes |
+| 8 | Repaint the hound by the book: no eyes, mouths along its back, made of air? | "yes repaint the hound" | He sees it before it goes in |
