@@ -14,7 +14,7 @@ Echoes of the Shattered Octave can load small, **versioned, data-only mods**. A 
 4. **With the game** lists our own packs, each with an **Add** button. It fetches one of three fixed files from the game's own site and puts it through the same import as any other.
 5. **Open the dungeon editor** builds or edits a dungeon with the same schemas (see below).
 
-Mods live in your browser's `localStorage` (key `octave.mods.v1`), capped at 12 mods and about 786 thousand characters in total. They are re-validated every time they are loaded, once the game's pictures are in (before Phase 227 this happened too early, and every pack was lost when the page was opened again). Entering mod dungeons is unavailable in hardcore runs, while in custody, and while the town is in danger (the escape timer or the bore hold is running).
+Mods live in your browser's `localStorage` (key `octave.mods.v1`), capped at 12 mods and about 786 thousand characters in total. They are re-validated every time they are loaded, once the game's pictures are in (before Phase 227 this happened too early, and every pack was lost when the page was opened again). Entering mod dungeons is unavailable in hardcore runs, while in custody, and while the town is in danger (the escape timer or the bore hold is running). The shut vault under Oakhaven also has a door in the game itself (Phase 228, `js/door228.js`): it brings that pack in by itself, through the same checker, and a hardcore run may use it.
 
 ### Saves and mods
 
