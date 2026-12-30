@@ -172,7 +172,7 @@ const PORTRAITS = (function () {
   // pixels at those features (brows, lids, mouth corners), plus a few soft shading touches sampled from the face's
   // own tones (a furrow, a mouth opening): the face itself changes expression, the colours stay the portrait's own.
   const FACES = {
-    kaelen: [39, 16, 48.5, 16, 44.5, 28.3, 6], lyra: [39.5, 18, 50.75, 18, 44.25, 29.75, 7], vane: [38.6, 14.7, 46.75, 14.7, 44, 21.9, 7],
+    kaelen: [39, 16, 48.5, 16, 44.5, 28.3, 6], lyra: [39.5, 18, 50.75, 18, 45.75, 29.75, 7], vane: [38.6, 14.7, 46.75, 14.7, 44, 21.9, 7],
     hetty: [38, 17, 48, 17, 45.4, 25, 8], aldric: [40.6, 14.4, 51, 14.4, 46.9, 25.4, 7],
     halder: [38.3, 23.6, 48.25, 23.6, 46.6, 38, 6], rooke: [45.6, 15.6, 56, 15.6, 51.25, 26.9, 6], vosk: [42.75, 23.4, 54, 23.4, 47.75, 34.4, 8],
     tobiah: [43.75, 16.5, 51.9, 16.5, 48, 29.4, 7], mags: [39.25, 17, 50.5, 17, 45.5, 28.4, 8], quist: [42.5, 21.5, 51.9, 21.5, 46.25, 34, 7],

@@ -1,11 +1,11 @@
 // test/figs229b.test.js — Phase 229: Lyra as she is seen, by the book (js/figs229b.js).
 //   PREVIEW_URL=http://127.0.0.1:3978 PLAYWRIGHT_MODULE=/opt/npm-tools/node_modules/playwright node test/figs229b.test.js [part of a name]
 // Holds:
-//   1. her paintings are there, small: 148 to Kaelen's 160 ("small and dark", Book One, l.1396), dark of hair, and nobody's red braid;
+//   1. her paintings are there, small: 148 to Kaelen's 160 ("small and dark", Book One, l.1406), dark of hair, and nobody's red braid;
 //   2. every move of the brief, and those the scenes ask for, has a picture from every side in all three dresses, and nothing hangs loose;
 //   3. which dress: the shawl, the shift, the shift with the blood on it from the Greening on, the coat;
-//   4. she walks with her hands in the wool (l.448, 2315); she sings with her hands at her sides and her chin up (l.6040, 6080), and walking she sings still;
-//   5. at the cost a hand is at her jaw and she does not stop (l.3950, 3486); the whistle, and then the other hand points (l.4381, 4387);
+//   4. she walks with her hands in the wool (l.458, 2351); she sings with her hands at her sides and her chin up (l.6292, 6332), and walking she sings still;
+//   5. at the cost a hand is at her jaw and she does not stop (l.4068, 3592); the whistle, and then the other hand points (l.4501, 4507);
 //   6. sat, knelt and down she is lower and on the ground; the slate is written sat if she is sat;
 //   7. she is no board: from the side she has a depth, narrowest at the waist; from behind there is no face;
 //   8. the rag is on her right hand; the slate turned round has its words on it, and only then;
