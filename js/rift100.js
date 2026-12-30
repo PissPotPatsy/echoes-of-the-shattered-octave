@@ -154,7 +154,7 @@ const RIFT100 = (function () {
     lockerClose: S('Put it back as you found it.'),
     jWords: S('In a footlocker in the Talking Halls I found a cradle-song written out, four lines. The thing in Magazine Four says three of them. Nobody has said the fourth to it.'),
     strayName: S('The Stray in Magazine Four'),
-    strayDesc: S('A Carillon Legionnaire, left with the Watch to guard the powder. Nine days ago it stopped in the middle of its patrol. It lets nobody into the magazine, and it says a cradle-song, three lines of it, over and over.'),
+    strayDesc: S('A Carillon Legionnaire, left with the Watch to guard the powder. Nine days ago it stopped in the middle of its patrol. Now it walks it to three lines of a cradle-song, over and over, and stops at the same place. It lets nobody into the magazine.'),
     strayWake: S('It turns its brass skull toward you, and grounds the butt of its halberd on the stone, very gently, because of the powder. It does not stop saying the words.'),
     line1: S('The Stray: "The lamp is low, the bread is put away."'),
     line2: S('The Stray: "The hens are shut, the dog is on the stair."'),
@@ -1005,7 +1005,7 @@ const RIFT100 = (function () {
   // ---- the Stray in Magazine Four
   const strayEnt = () => G.ents.find((e) => e && e._p100 === 'stray');
   const strayActive = () => inHalls() && fint('p100_stray', 1) === 0 && !!strayEnt();
-  let sClock = 0, sStage = -1, rang = false;
+  let sClock = 0, sStage = -1, rang = false, sHold = 0;   // (sHold: the first time you come in, the song waits till you have read that it has seen you)
   function answer() {
     const u = sClock % B.CYCLE;
     if (u < B.GAP0 || u > B.GAP1) { say(TX.notNow, '', 2500); return; }
@@ -1036,8 +1036,9 @@ const RIFT100 = (function () {
     if (!e) return;
     if (e.dead || e.hp < 400) { e.dead = false; e.hp = 900; e.hidden = false; if (!rang) { rang = true; say(TX.rings, '', 5000); } }   // it cannot be put down by blows
     if (!inRect(Q.mag, e.x, e.y)) { e.x = Q.stray[0]; e.y = Q.stray[1]; }   // it does not leave the powder
-    if (!inRect(Q.mag, c.x, c.y)) { sClock = 0; sStage = -1; rang = false; e.state = 'idle'; e.alertT = 0; e.x = Q.stray[0]; e.y = Q.stray[1]; return; }
-    once(4, TX.strayWake, 'warn', 8000);
+    if (!inRect(Q.mag, c.x, c.y)) { sClock = 0; sStage = -1; sHold = 0; rang = false; e.state = 'idle'; e.alertT = 0; e.x = Q.stray[0]; e.y = Q.stray[1]; return; }
+    if (once(4, TX.strayWake, 'warn', 8000)) sHold = 1.6;
+    if (sHold > 0) { sHold -= dt; return; }
     const u0 = sClock % B.CYCLE; sClock += dt; const u = sClock % B.CYCLE;
     const stage = u < 4 ? 0 : u < 8 ? 1 : u < B.GAP0 ? 2 : u < B.GAP1 ? 3 : 4;
     if (stage !== sStage || u < u0) { sStage = stage; say([TX.line1, TX.line2, TX.line3, TX.lineGap, TX.lineAgain][stage], stage === 3 ? 'warn' : '', stage === 3 ? 4000 : 3600); }
@@ -1104,7 +1105,7 @@ const RIFT100 = (function () {
     defs(); (typeof LATEART !== 'undefined' ? LATEART.later('rift100', art) : art());
     if (typeof buildAllMaps === 'function') { const _b = buildAllMaps; buildAllMaps = function () { const maps = _b.apply(this, arguments); try { join(maps); } catch (e) { warnOnce('build', e); } return maps; }; }
     if (typeof useDeco === 'function') { const _ud = useDeco; useDeco = function (e) { try { if (useOwn(e)) return undefined; } catch (err) { warnOnce('use', err); } return _ud.apply(this, arguments); }; }
-    if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function (id) { try { if (id === MAP && G.maps && G.maps[MAP]) wallLight(true); } catch (e) { warnOnce('light', e); } const r = _l.apply(this, arguments); try { quiet = 0; relieved = false; atParapet = 0; talkT = 0; lookT = 0; lastSafe = null; warnedQuiet = false; sClock = 0; sStage = -1; rang = false; try { document.getElementById('view').classList.remove('unwrite'); } catch (e2) { /* */ } sync(); } catch (e) { warnOnce('load', e); } return r; }; }
+    if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function (id) { try { if (id === MAP && G.maps && G.maps[MAP]) wallLight(true); } catch (e) { warnOnce('light', e); } const r = _l.apply(this, arguments); try { quiet = 0; relieved = false; atParapet = 0; talkT = 0; lookT = 0; lastSafe = null; warnedQuiet = false; sClock = 0; sHold = 0; sStage = -1; rang = false; try { document.getElementById('view').classList.remove('unwrite'); } catch (e2) { /* */ } sync(); } catch (e) { warnOnce('load', e); } return r; }; }
     if (typeof update === 'function') { const _u = update; update = function (dt) { const r = _u.apply(this, arguments); try { tick(Number(dt) || 0); } catch (e) { warnOnce('tick', e); } return r; }; }
     // the Murmur is talk here; and any sound of yours counts as talk on the wall, while in the Halls nothing of yours is heard
     if (typeof castSong === 'function') { const _c = castSong; castSong = function (id) { try { if (id === 'murmur' && (onWall() || inHalls()) && G.state === 'play' && !G.dead) { murmur(); return undefined; } } catch (e) { warnOnce('murmur', e); } return _c.apply(this, arguments); }; }
@@ -1116,7 +1117,7 @@ const RIFT100 = (function () {
   wire();
 
   return { TX, SAY, TEXTS, MAP, HALLS, W, H, HW, HH, P, Q, ROUTES, FLOORS, TOWERS, STAIRS, RC, CX, CY, WH, B, STRAY_DEF, ARMOR_DEFS, SPIKE_DEF, MALLET_DEF, pol, rOf, degOf, plan, build, buildHalls, join, decode, tick, useOwn, sync, murmur, talk, standDown, answer,
-    wallAmbient, wallDay, wallLight, LIGHT, addZone, paintTrooper: (name, o, hgt) => { if (!PAINT) art(); if (PAINT) PAINT(name, o, hgt); return !!(typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[name]); }, relieveNow: () => { talkT = 0; quiet = B.QUIET_S + 0.01; }, lamps: () => LAMPS, state: () => ({ quiet, relieved, atParapet, talkT, sClock, sStage }), setQuiet: (v) => { quiet = v; }, setStray: (v) => { sClock = v; }, onLip: (x, y) => onLip(x, y), mannedNear };
+    wallAmbient, wallDay, wallLight, LIGHT, addZone, paintTrooper: (name, o, hgt) => { if (!PAINT) art(); if (PAINT) PAINT(name, o, hgt); return !!(typeof Engine !== 'undefined' && Engine.sprites && Engine.sprites[name]); }, relieveNow: () => { talkT = 0; quiet = B.QUIET_S + 0.01; }, lamps: () => LAMPS, state: () => ({ quiet, relieved, atParapet, talkT, sClock, sStage }), setQuiet: (v) => { quiet = v; }, setStray: (v) => { sClock = v; sHold = 0; }, onLip: (x, y) => onLip(x, y), mannedNear };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = RIFT100;
 if (typeof window !== 'undefined') window.RIFT100 = RIFT100;
