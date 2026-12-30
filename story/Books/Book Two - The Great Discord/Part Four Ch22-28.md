@@ -1723,3 +1723,510 @@ She left the space. He waited for it, with the snow coming down on his head.
 *Are we nearly there?* she said.
 
 "Aye," said Maddock, and went on up.
+
+---
+
+## CHAPTER TWENTY-FIVE
+### Read Aloud and Witnessed
+
+> *The reader shall read entire. At the end he shall wait. If no objection is offered, all present shall say "Witnessed."*
+>
+> — Forms of Service, the Arbiterium
+
+*Cold Harbour, on the plain below the Rift. Nullday the second of Frostmonth, dusk to midnight.*
+
+---
+
+Perrin Ede had three letters left, and was dusting them.
+
+He sat on the lowest step of the water-tower with a lantern between his boots and the courier's satchel open on his knees, and he took out the three one after another, and blew along the edges, and wiped the fronts of them on his sleeve, and put them back all facing the same way. He had had the strap mended. At every halt in four hundred miles he had been down on the platform before the wheels stopped, and gone off up the wet streets of towns that he had never heard of, looking for a number; and he had been kissed at some of the doors, and cried on, and in Ashlane a man had gone for him with a shovel. Aurelian had had this last from the captain of the Third Company, who thought that it ought to be discouraged.
+
+"They're all for the capital, sir," said the herald, and got up. "I can't do those myself. They can go on by the carrier."
+
+"It has been very well done."
+
+"I only knock," said Perrin Ede.
+
+Behind him the yard was filling with horses. The first of the trains had come down off the Peaks at the fifth hour, and the line went no farther. It came to a pair of buffers, and after the buffers to grass, two days' march of it, going up to the edge of the world. So everything that two thousand men had carried upon wheels since Harvestmonth had now to be got on to its feet. Forage went by, and a field-oven, and a man leading a mule that had conceived an objection to rails. Aurelian had walked through the middle of it with his hat on, by himself, and the length of the yard they had left off swearing as he passed, and looked at the left side of his coat. They had been looking at it for nine days, sidelong, as one looks at a friend who has begun to cough.
+
+He had brought a sentence with him. He had got it ready in the train, and gone over it twice for anything that might be taken as an order.
+
+"I wonder whether you would be so good as to read something for me," he said. "Tonight. It would be to everyone."
+
+The herald did not look at the coat. He looked at Aurelian. Then he saw to the buckle of the satchel, and had some trouble with that, because his hands had started.
+
+"I wondered who you'd get, sir," he said.
+
+"I had not thought of getting anybody else."
+
+Perrin Ede turned pink. He was five-and-twenty, and neat, with ink on his right thumb that no soap had ever shifted, and he had read the office over every grave that this column had dug. "Is it long?"
+
+"Eight sentences."
+
+"Oh, *well*," said the herald. "I did the whole of the Rates and Dues at Hob's Cutting. In hail." But he had thought of something. "I couldn't look it over? I like to know where the breaths come."
+
+"I'm afraid that nobody may, until it is read. It's in the forms."
+
+"I'll have it cold, then. I don't mind them cold. It's only manners to inquire."
+
+"You have never met the man who wrote it," said Aurelian. He found that it mattered to him. "I don't know how you will tell what he — how it ought to go."
+
+"It's put down, sir. People do put themselves down. They can't help it, it's all in where they stop." He considered this, with his head on one side. "You've only got to keep out of the way of them. There was one on Driftday that I'd never met, and I could have told you what he had in his pockets." He stopped, as though he would sooner not have brought that up. He held out both his hands in the light of the lantern, for Aurelian to see, like a man with a pair of puppies to dispose of. They were going like leaves. "You mustn't mind these. They think it's them that will have to do it."
+
+"Does it trouble you?"
+
+"It used to. My mother's deaf, sir. I'd read her the paper of an evening, and she'd have her palm down on the table, and get it up through the wood. Every word. So I had to lean on it, you see, and speak *down*. And these could do as they liked underneath, and nobody any the wiser."
+
+There was a second matter, and Aurelian had not got a sentence ready for that one. He sat down on the step. It was a broad step. After a moment the herald sat down also, at the other end, with the satchel between them; and they both looked at the mule.
+
+"If a man had something that he wished to say himself," said Aurelian. "Afterward, I mean, when you had done. It would not be long. I have given a good many orders, and read a good many judgments, and I believe that this is different."
+
+"How many words, sir?"
+
+"Four."
+
+He watched them be counted. Perrin Ede had lips that went with whatever he was thinking, and he did it on the buckle, with the inky thumb, *one*, and *two*; and he came to the end of them and stopped there, with the thumb on the brass. His ears had gone scarlet. He did not say anything about it, then or later. He only shifted along the step by a few inches, though there was plenty of room.
+
+"It's just breath," he told the lantern, when he had got his voice to where he wanted it. "People snatch. They want to have it over, and then nobody's heard the front. What I do is I pick somebody. You don't say it to the lot of them, sir, you'd go off your head. You find the one, and you say it to him. And you take your breath *first*. Before you've opened your mouth. You let them see you take it." He turned his face, all lit up on the one side. "That's the whole trick. They can see that you're going to, and they'll wait for you."
+
+"Always?"
+
+"I've never known them not," said Perrin Ede.
+
+So that was arranged. Aurelian had one thing more to give him, and he had to get it out from where it lived, by itself, in the watch-pocket where there was no watch: a yard of black silk with a crease in it, and a crumb of wax at one end. "The boy was to have this back when the thing had been read," he said. "So that they should know at the office. I undertook it. I'd be obliged if you would mind it for me until then."
+
+"It can go home with the satchel," said Perrin. "There'll be somebody." He wound it round his left wrist, twice, over the cuff, and pulled the knot tight with his teeth, and looked to see that it was straight. "There. I can't very well forget it now."
+
+---
+
+Miss Orrel had been told to lie down.
+
+She had three broken ribs, and the surgeon had strapped them, and had used the word *bed*; and she was going round the yard at a slow walk with one elbow clamped to her side, in a very big coat, telling a boy what everything cost. The boy had the lantern. His name was Bede, and he had come to her out of the horse-lines the day before. He had the ears of a much larger person. Aurelian was going to the same place as they were, and there was only the one path beaten through the frost, so he went behind them, at his two yards. It did not occur to him that it was a thing that he might have mentioned.
+
+"What's that?" said Kit.
+
+"That's a platform, miss."
+
+"That's two hundred yards of dressed stone. Four foot up. There's a ramp at that end by the tower, and there's one down there by the coal, and you'd want to know about them if you had to get off in a hurry. What's on it?"
+
+"Us," said Bede. The guns had been run down off the flats just as they came, nine in a row, with the tompions in their mouths, to be out of the way of the wagons. They looked north across the rails with an air of having been stood in a corner.
+
+"What's six roads of rail? What's *that?*"
+
+"Is it a hill?"
+
+"It's a tip. Somebody's tipped that. That's thirty foot of cinders, that is, and it would be ninety yards from the platform, and you'd go up two steps and come down one. What's it got on top?"
+
+"Barrels."
+
+"*Casks*," said Kit, with real pain.
+
+They were in three tiers along the whole crown of the bank, black, on their sides, chocked, with the last green of the west shining along the hoops. She made him count them by the ends and multiply. It came to four hundred. She had stopped with her face up and her eyes shut, and was breathing in, as far as she was able to. "That's the Watch's winter," she said. "That goes up on the carts. That's what they'll be trimming by, up there. Smell that? That's proper winter grade, it doesn't go thick on you. Four pence the pint." And with no alteration in her voice, "Stop there, that's a cracked glass. Read me the board."
+
+He could not read. She told him what it said. *No naked light beyond this board*; and she took the lantern from him, between her two wrists, since her hands were done up in rag, and carried it round by the other way.
+
+Below the bank and up against the foot of it somebody had put a shed. It was tarred. It had a stovepipe, and a lamp on the inside of a small square window, and under the window a slot, and a ledge to lean on. Out from under the wall came an iron strap, as thick as a thumb, that ran along the cinders and was bolted to the nearest of the rails, for they did their business with the city by that, four hundred miles of it, at so much the word. Otherwise it might have been the place where they kept the brooms. Miss Orrel stood in front of that for a time as though she had been told to expect something with a brass rail.
+
+Then she put up her chin.
+
+"Orrel," she said into the slot. "E."
+
+A grey head was bent on the other side of the glass over a ledger. It did not rise. A finger went down, and turned the leaf, and went down. "*Orrel, E.*," said the clerk. "At the Watch. Ninety-one, with the interest."
+
+"I'd got it as ninety."
+
+"It was ninety in Harvestmonth. There's the quarter on it."
+
+"Does he —" said Kit. "If somebody was to have it. How would he be told?"
+
+"There's a cart at first light, with the flour. It'd take the quittance up with it. He could be out on it." The finger had stayed where it was, so as not to lose the place. "Have you got it?"
+
+"I've got two," said Kit.
+
+"Two what?"
+
+"Sovereigns."
+
+"They don't do it in bits," the clerk said, not unkindly.
+
+She thanked him. She stood there a little longer, with her wrists on the ledge, reading the grain of the wood, and then she turned round, and found Aurelian behind her in the queue.
+
+He had not been listening. He had been standing at two yards from a window. "Good evening, Miss Orrel," he said. "Had they what you wanted?"
+
+"Yes, thank you, sir," said Kit. "They'd got it all down."
+
+She had gone rather white, but that might have been the ribs. He thought of her sitting on the snow with a tin cup held against her, two nights ago, and of what it had been to come round the end of that wagon and see that there was somebody sitting there. He had ninety-one sovereigns. He had a great many more than that, at a bank, and had never known what they were for; and a fortnight since he would have gone round by the back, and paid it, and had her informed.
+
+"There is something that I should like to ask you," said Aurelian.
+
+"What is it, sir?"
+
+"It will keep until the morning. I have another to do first."
+
+"All right, sir," said Kit. She moved off, a step at a time, with the boy lighting the ground for her. He could hear her for some way. She was not telling him what anything cost.
+
+He bent down to the slot. "I shall have a return for you to send, a little before midnight," he said. "To the Organum. A writ is to be read."
+
+"What sort?"
+
+"In a named hand. Black ribbon."
+
+"Third Nullday?"
+
+"Yes."
+
+"It'd be deemed at midnight, then," said the clerk. He had a sheet of forms, and had begun to rule one. "You could save yourself the trouble. All those men stood out in the cold."
+
+"What is deemed may be argued with."
+
+"And what's read can't."
+
+"Not by anybody."
+
+"Oh, ah," the clerk said. He had seen the point of that. He wrote it down. "*Read entire and witnessed*. That's four words, that's the ordinary rate. Whose name to it?"
+
+"There may be another line," said Aurelian. He had bent lower, for the slot had been put there for shorter men. "The person it is addressed to might have something to say. He can't say it before. There's no objection lies to a thing that has not been read."
+
+"I've never had one of those."
+
+"No. It is not usual."
+
+"That'd be a separate form," said the clerk. He laid down the pen, and took up his spectacles, and polished them, and he still had not looked to see to whom he was talking. "I'll tell you what I'll do. I can't be stood at the door, with this stove. I'll put the window up an inch, and I'll listen out for *Witnessed*."
+
+---
+
+They had found him a wagon. It was a flat-bedded thing for hay, with the sides off, three feet from the ground, and it had been drawn up between the third road and the fourth, in the middle of everything, and left with one of its iron tyres hard against the rail. Perrin Ede stood on it with a trooper beside him to hold a light, and wanted to know what he should say.
+
+"Whatever comes," said Aurelian. "I should like to find out how far it goes."
+
+He walked off with his back to it, westward, stepping over rails. He had got no farther than the first of the horse-lines before it came past him on both sides, quite easily, like a person overtaking one on a road.
+
+"*Cold Harbour Stores*," said Perrin Ede. "*Lamp-oil, winter grade. Four hundred casks. No naked light beyond this board.*"
+
+He had seen it once, by a lantern, from the other side of the yard. He gave it them plain, first, like a writ, and then he gave it as the surgeon, who would clearly have liked to know what fool had left it there; and somebody laughed. Men had begun to put down what they were carrying. He did a clerk with a cold. He did the old gunner, the one with eight fingers, who didn't hold with it, and did not hold with oil, and would be giving up lights altogether come the spring; and that brought a roar from the platform and a voice crying out that it was a *liberty*. He was standing with his heels together and his hands behind him, where they could shake as much as they liked. One could have heard him in the next parish. It was years since anybody had enjoyed himself so much in a place that belonged to the Office.
+
+The tower stood on a footing of stone, as high as a man, with steps up it. A lamp was burning on the top of the tank, and all down one side the overflow had frozen. Aurelian climbed until he could see over the backs of the horses, and found that there was someone up there already.
+
+He had made himself comfortable, under the tank, out of the drip. He had his supper on his knees in a cloth, and next to him a long flat leather case, such as they have for a level. He wore the green of the Consortium. He was a man of about fifty, with a careful, weathered, uncommunicative face, like a keeper's; and he had started to rise.
+
+"Pray don't get up," said Aurelian. "Can you hear him from here?"
+
+"Every word, sir," said the man. He had taken off his cap. "It's a lovely voice, that is."
+
+"And see him?"
+
+The man did not answer at once. He turned his head and looked down the yard, though he must have been looking at it for some time. "I can see him very well," he said.
+
+Aurelian went up on to the top step, beside him, and looked for himself. The square would be all round it by then, but the square would be standing on the ground. It was a clear line. There were the rails running away side by side with the frost upon them, and the wagon, small and bright at the end of a hundred yards, and on it the trooper, who was Nye, holding up a lantern on a pole. A little to the left of the lantern stood a neat young man with his chin raised. No one was near him. One saw the whole of him, from his boots up.
+
+"— *beyond this board*," the young man was saying. It was level, and rather cold, and it carried without having been lifted. It was so courteous that you would have put out your own pipe. "*I should be so very much obliged to you.*"
+
+They were howling, down there. They were holding on to the mules. The man in the green coat had looked quickly at Aurelian, and away.
+
+"Who is that?" said Aurelian.
+
+"That's you, sir."
+
+"Is it?" He listened. He would never have known it. "Is that what I'm like?"
+
+"He's got you to the life," said the man; and after that he looked for a while at what was in the cloth.
+
+"Shall you be up here later on?"
+
+"I'm to be here. Yes, sir."
+
+"Then I should keep this place," said Aurelian. "I don't think that you'll find a better."
+
+He had gone down four of the steps before there was any reply to that. "No, sir," the man said. "That's what I was told." He was wrapping up the cloth. He had half a pie in it, and he had not finished.
+
+A pale young man was walking about on the rails, between there and the wagon, with long even strides and his lips moving. It was Hallam, from Miss Carrow's drawing-office. He had burned fingers. He had come out from the foot of the tower, and he got to the wheel as Aurelian did, and touched it. "A hundred," he said, to nobody.
+
+"They can hear you to the end of the yard," Aurelian said to Perrin Ede. "Every word."
+
+"I could do with a bit more light, sir," said the herald. He had come to the edge of the boards. His face was shining. "If there was a way. It jumps about so, a lantern does, and I'd not like to lose my place."
+
+And there was that great lamp on the tower, burning away to itself. It seemed a pity. "We might go nearer to that one," said Aurelian.
+
+He took hold of a spoke with his left hand, since it was his idea, and a good many of them came to help, and they ran the thing up between the rails with Perrin Ede standing on top of it like something in a carnival, until he called out *whoa*. The tower lamp fell on the boards from there as white as a cloth. They chocked her there, with her tyre up against the iron. When Aurelian had straightened his back he saw that the pale young man had gone away to the steps, and turned round at them, and come all along again, with those same strides. He stopped at the wheel. He looked at it as if it had said something.
+
+"Ninety," said Hallam.
+
+"Is it for a siding?"
+
+"It's for Miss Carrow, sir." He had not slept, one would have said, since that dinner. "She likes to know how far things are."
+
+"*That's* better," said Perrin Ede, up in the light, and held out a hand in front of him to see it. "Now I can tell what I'm doing."
+
+---
+
+He had supposed that he would be left alone behind the coal-stage, and he very nearly was.
+
+There were two of the Office's grey porters there, to shift the coal, and one of those had been let go for the night, and stood against the wall as they do, with its hands hanging. The other shovelled. It took a shovelful from one heap and put it on another, and did not look round. No one had told it to look round, or, he supposed, to stop, and he was ashamed to find that he minded having it there; so he took his hat off to it, and stood in front of the coal.
+
+"I am against it," said Aurelian.
+
+He had it in a form that could be entered. He had been over the grounds for it so often, in seventeen days, that they had got into paragraphs. There was the lamp that stood upon a table. There was a child in Slag-Town with a pail that was too heavy for her. He had got as far as eleven, in order of weight; and at each reading he had found less that he would care to say aloud to an old man, until there were only the four words left, and those were what he thought. They were not a ruling. He had not looked anything up.
+
+He heard how it had sounded. It had sounded like the balance of an account. He tried it again, and leaned in another place.
+
+"I *am* against it."
+
+That was worse. That was a person in the right. The shovel went in. He thought how Osmund Kessel would have done it, in the coal-yard, with salt on his fingers: *I'm against it, d'you see*, he would have said, and gone on to the next thing, and one would have felt that the roof had been put back. He tried that. He did not have the neck for it.
+
+*You find the one, and you say it to him.*
+
+Well, he could do that. He need not so much as shut his eyes. The breath was going in and out under his own, as it had all day; and it had a jolt in it, for the old man had been on a road since the morning, and was being shaken about. He was coming to see how they had got on. There would be a rug, and a stone bottle, and his hat would be upon his knees. Aurelian could remember only one occasion in thirty years upon which he had told his father that he would sooner not, and it was about some fish.
+
+Two nights ago he had stood up to his shins in snow, in front of a thing that he had kept in a wagon since Harvestmonth and had not once been to see. He had put a question to it, and then he had waited. He would not have believed what that was like. It took no longer than the lacing of a boot, and he had been frightened for the whole of it, down to the soles of his feet, because it might be *no*; and he had seen then, as one sees a step that one has just come down on with one's whole weight, what it must have been to an old man of a hundred and thirty-five to write that down on a sheet of paper, and fold it, and give it to a boy, and go on for five years inquiring about the post.
+
+He would be so glad to be told.
+
+"I am against it," said Aurelian to the coal. "Sir."
+
+It did not sound like anybody else. He put on his hat.
+
+The porter had come to the bottom of the one heap. It stood for a moment. Then it turned itself about, and drove in the shovel, and began to put it all back.
+
+---
+
+Ysolde Carrow came over the rails to him by herself, holding up her skirt in one hand.
+
+It was toward the eighth hour. The bulk of the second train had been got down, and they had lit fires along the south side, and there was a smell of onions. Her car had been stood on the first road, close in beside the tower, with all its blinds up. She was in the brown tweed with the burn in it, and somebody's muffler. She had a strip of plaster along the parting of her hair, and under her eyes the skin had gone the colour of tea; and she stopped at two yards from him, without appearing to think about it, as she always did, and he had always been obliged to her.
+
+"Are you really going to?" she said. "Tonight?"
+
+"At about the eleventh hour. As soon as the Legion's train is in."
+
+"You couldn't keep it in a drawer. No. I did say that to you before." She was twisting the end of the muffler. It was the left hand, and she had pushed her cuff up, and he saw that there was something written on the edge of that, in pencil, a nine and a nought. It had been through at least one wash. "And it has to be out loud."
+
+"It has to be heard. I'm afraid that's all it is."
+
+"Well, but, look here," said Ysolde Carrow. "Couldn't you do it?"
+
+"I beg your pardon?"
+
+"Read it. *You* read it. You've got a perfectly good voice. That nice boy was doing it just now, I nearly died. I'd so much sooner that it was you." She had come forward by half a step. He had seen her lie on her face in broken glass with her arms round a dying man, and she had not looked like this. "It's from your father. It's private, nearly. I shouldn't care for it at all, to have some — to have it read out by a person who'd nothing to do with it. I do wish you would. Just as a favour to me."
+
+It was kindly thought of. It was like her. He believed that she wished to spare him something.
+
+"It is not usual," he said. "The person that it's addressed to stands and hears it. One would be thinking of what one was to say."
+
+"Is there a rule?"
+
+He had to consider that. "No," said Aurelian.
+
+"Then —"
+
+"But I have invited him to, you see. And he has said that he'd like it."
+
+She looked across the yard. The herald had got down from the wagon, and he was being shown something by a couple of drivers; it was how to do a mule. "How old is he?" she said.
+
+"Five-and-twenty."
+
+"Oh, dear," said Ysolde Carrow.
+
+He would have liked to say something to her. He was conscious that he had it, in his coat, as it were, along with the rest. She was frightened of the thing, and she had every reason, for it would take away all that she had ever worked for, and every light on the continent into the bargain. He could have told her in one breath that she need not be, and it was the one matter in the world that he was not at liberty to mention. The bench does not hear a man's answer before the question has been put to him. His father had not heard it. She was a third party. He turned it over with real distress, and he went as near to it as he could honestly go.
+
+"I think that I may tell you this," he said. "When it has been read, there may be something further."
+
+"*Further?*"
+
+"I can't say what. Not until it's been read to the end. I should only like you to know that it might not be the — that you'll perhaps find it's not the last word."
+
+"Worse than what's in it?" said Ysolde Carrow.
+
+"I can't say," said Aurelian. "I am so very sorry. It would be out of order."
+
+He saw that he had not done it properly. She stood there with her clever brown eyes going over his face, back and forward, and it was a column that would not come out. She had never in her life left a thing alone because it was painful.
+
+"And if it weren't read to the end?" she said.
+
+"Then it would only be deemed. It could be argued with for years."
+
+"I see," said Ysolde Carrow slowly. She pulled down her cuff, and buttoned it. "Thank you, Aurelian. You've been most awfully clear."
+
+---
+
+"I'd sooner leave a hand with each of them, sir," said Kit. "If it's all the same."
+
+She was sitting against the wheel of Number Eight, at the coal end of the platform, on a folded blanket. They had given her a bowl. The boy Bede was holding it, and the old man, Tolly, was sitting on the trail with his cards laid out on the breech, and cheating.
+
+"Do you expect anybody?" said Aurelian.
+
+"No, sir. There's not a soul for twenty mile. I'd only sooner."
+
+He had had the same thought. At the sixth hour he had got as far as taking out his pencil, to put down two men for the tower, and two for each of the ramps, and a picket along by the coal; it was no more than he did every night, and he could have written it in his sleep. And he had stood there with the point on the paper. In the coal-yard, at Hob's Cutting, he had got his arm well out and his blade low, so as to be quite safe, before he put his hand to his coat; and it was in that half of a second that he lost his chance and the Colonel both. He had made sure of the captain at Veridia before he gave a thought to who the captain was. At Slag-Town he did the sum. Whenever in his life there had been a thing to be said to a person he had seen first to the arrangements, and they had been excellent; so he had put the pencil back into his pocket, and gone to look for the herald.
+
+"It's owed to everyone who can be there," he said. "It touches them all. But I should not like it to be an order. Would you object if I were to put it to them?"
+
+"To *them?*" said Kit. She had her eyebrows up, such as they were. "No, sir. You go on. They'll like that."
+
+So he went down the whole row, and put it to them, a crew at a time. There were two-and-thirty of them left for the nine guns. They got up when he came, with their mouths full, and he told them that they need not, and they stood there with the firelight on their buttons, and looked at the left side of his coat, and one another; and he said to each that there would be a paper read, before midnight, and that they had a right to it, but that if there was any man who would as soon stop up here by the guns then he should be much obliged to him, and nobody would think the worse of it.
+
+"Is it right it's from your dad, sir?" said a man at Number Three.
+
+"Yes," said Aurelian.
+
+"Oh, I'd want to hear *that*," said the man.
+
+They all would. They had been wondering about it since the Erg. At Number Five there was one with the toothache, tied up in a stocking, who said that he might as well be miserable in one place as another, and would stop; but the others looked at him so sadly that he took it back. The boy Bede had never heard anything read out except a summons. And when he had got round again to Number Eight there was only the old man left to speak to, who had been following his progress down the platform with deep mistrust.
+
+"I've a bad leg," said Tolly Judd. "I've sent in for my discharge. I've not stood about in the cold to be told something by the Office for the pleasure of it since the year of the Greening, and I don't hold with starting."
+
+"Then you would stay with them, Mr Judd? I'd be most grateful."
+
+"I never said that," said Tolly.
+
+"That's all of them, then," said Kit. She got to her feet, by way of the wheel and the boy's shoulder. She went off down the platform by herself with her elbow held in, and stopped at every one of the nine, and leaned over, and looked it in the mouth to see that the tompion was home. It was a slow business. He waited for her. "Well," she said, when she had come back to him, "you can't say that they weren't nicely spoken to." And they went down by the ramp to the fires, the two-and-thirty of them, with their bowls, and Tolly Judd last, on his bad leg, complaining, and left the platform to the guns.
+
+---
+
+He had meant to have it done by the eleventh hour, but the Legion was late.
+
+They were coming at a walk, the drivers sent to say, on account of the frost in the axles. He might have begun without them. But they had as good a claim to it as anybody; they had carried it for him, in a manner of speaking, from the Erg. *It's to be read aloud, sir, and witnessed. I'm to wait.* So the fires were made up, and the men sat down by them, and it got colder, and the stars came out over the plain in such numbers that the whole sky looked rough.
+
+"I'd have done it for the two thousand," said Ilias Marren, "only that they wouldn't keep still."
+
+He had three cups upon the lid of a biscuit-box. He put one of them down on the tail of the wagon, at the length of Aurelian's arm from Aurelian, and kept one, and with the third he stood looking about.
+
+"It's Mr Ede's," he said. "He won't take it. He says that he'll have it after." He set it on the boards by itself, up against the side, where there was no danger of its being kicked, and turned the saucer over on the top to keep the heat in.
+
+He had not been looking well since the bridge. He had been seen to pour a cup for somebody, and carry it half the length of a train, and stand there. She could not so much as cross the yard, Miss Orrel, but he was watching her, with a kind of stealth, and his fingers moving against the seam of his coat. He was doing that now. She had gone by with the boy, on the other side of the fires.
+
+"You've had them all down off the guns," said Ilias.
+
+"No. I put it to them. They would all of them like to hear it."
+
+"You put it to them." He had his own cup nearly at his mouth, and he left it there. "I had it that you told them to. It's in orders. It's quite a good order, there's a bit about what is owed."
+
+"I have rather given that up," said Aurelian.
+
+"Yes. You waited, at the bridge. I saw you wait." He seemed to go away for a moment and look into something. "Well, it comes to the same," he said. "They're down. It does come to the same." And he drank his tea; but he had the look of a man who has walked through his own house in the dark, and put out his hand for the banister.
+
+"Mr Marren," said Aurelian. "Is it going to go well?"
+
+"It will be beautifully read," said Ilias.
+
+That was the answer to something else. He knew it when he heard it. He had got to know, in a fortnight, how the man went about it, and how he would set down one true thing very gently in front of another; and on any other night he would have taken him by that, as it were, and gone round to look. He held the cup against his chest. Seventeen days he had been at it, and five years, and thirty, and he had only this afternoon got the thing up off the ground. He knew himself. If he were to lay it down now for as long as it took to see to something, he would be all night seeing to it.
+
+"Thank you," he said. "I am sure that it will."
+
+"I'd stand a bit back from the lantern," said Ilias Marren, looking into his tea. "If I were you. You'd find it get in your eyes."
+
+"I generally do stand a little way off."
+
+"Yes," said Ilias. "So you do."
+
+---
+
+She came in at last at twenty minutes past the eleventh hour, with one red lamp, and hardly a sound.
+
+And they got up off the ground, all of them, before any order had been given, and knocked out their pipes; and the sergeants went along between the fires and said it quite low, *on the wagon, hollow square, mind the rails*; and two thousand men who for the whole of that day had been carters and cooks and people looking for a bucket felt for one another's elbows in the dark, and became something with corners. He stood on the bed of the wagon and saw it come round him. The First came in on the west side, by companies, in five ranks, with the lamp of the tower behind them, so that he had a wall of black coats there and a bright line along the tops of the caps; and the Second closed up on the south, below the platform, and opened its middle files to let the gunners through, who fell in under the muzzles of their own guns with their backs to them and began at once to be told by a sergeant that they were not in a straight line; the Third went wide round by the coal, and stepped it out, heel to rail, and rail to heel, and shut up the east; and last of all, up out of their trucks on the farthest of the six roads, under the bank, a hundred and sixty-five of them came down on to the cinders and turned to their front in one movement, and the brass was the north side. The Factor had set up her little stand there. None of the four was much above thirty yards from the wheel. The farriers had come in their aprons, and the surgeon with her sleeves rolled, and Trooper Binns with his spade, and the driver of the first train had got up on his own tender with his wife's picture, to hold it to the light. In the green car on the first road every blind was up, and there was Mrs Lathom on a camp-stool with her trumpet, and on the step of the car stood Ysolde Carrow, in the muffler, holding the rail. Garret Tull was sitting upon the tail of a truck. They had left off talking. It was so cold that he could see all the breath that there was, going up off the four sides of that square in the lamplight, together, like the breath of one large beast lying down.
+
+The chaplains had the south-west corner, where the west ramp came down. The Preceptor had picked it out. He had been afraid that the censers might be a trouble to the men, he said, and there was hardly any wind, but what there was of it blew from there. It was bringing the smell across now: honey, and something struck. Ninety of them stood there in crimson with their hands in their sleeves. And Amias Bracken had come out from among them over the rails, on his large soft feet, and was standing at the wheel looking up. He had been weeping again. He had buried a hundred and more out of this column, and had taken off his crimson at Nether Skarth, and dug, for a man who had to be put in standing, and Aurelian had come to feel, about his face, that it was the only one he knew on which everything was entered.
+
+"I wanted to say how sorry I am," said Bracken.
+
+"It's good of you, Preceptor."
+
+"I do so hope that you'll — I wanted you to know that there's nobody —" He could not do it. He got out a very large handkerchief. "Might I give you the blessing? You needn't come down. I could do it from here."
+
+Aurelian had not been brought up to it. But he had learned what it was to refuse people things. He took off his hat, and laid it on the boards, and bent his head, up there under the lantern, and heard it go over him from beginning to end in that thick, kind voice, with nothing left out. When he looked again the big man had turned away. He was going back to his place across the rails, wiping his eyes, and he caught his foot on every one of them.
+
+"Fifteen minutes to, sir," said Nye.
+
+He was up at the front of the boards, at the corner, with the pole held against his shoulder and the captain's watch open in his other hand. He had held the captain's watch at Veridia. He had a round face with nothing in it but attention. Perrin Ede stood next to him, a little farther in, facing the south side and the guns, with his heels together; that brought the lamp of the tower on to his right cheek and the lantern on to the left, and he had never been so well lit in his life. He had brushed his hat. The ribbon showed, where the cuff ended.
+
+Aurelian unbuttoned his coat.
+
+He did it with his left hand. It took him some time, and there were two thousand people there who watched every button. The paper had been so long against him that it was curved, and he flattened it upon his chest, on the scales; and then he held it out, at the end of his arm, over the two yards, and the herald took it by the other edge. Nobody else had ever touched it but the boy, and the man who wrote it.
+
+"Cold as you please," said Perrin Ede, under his breath, with great contentment; and looked down.
+
+---
+
+He did not begin. He went down it once, with his lips shut, as far as the foot; and then something came over the back of him that Aurelian had watched him do upon a good many platforms and had never stood so near to. It started at the shoulders. They let go, and came forward a little. The chin went up and to one side, like that of a person who has mislaid his spectacles and is wearing them. He drew in his breath, and it had a rest in it, half-way, like somebody on a stair.
+
+"*I*," said Perrin Ede, "*Casimir Vaelen, will, on the Longest Night of 419, go down under the Organum and tell the eight of them that they may stop.*"
+
+He had not raised it at all. He laid it down in front of them, and it went out over the caps to the platform and the bank, dry, and light, and careful, the voice of someone who has got up in the night and does not want to wake the house. It was he. It was the way in which he came down upon *may*. There were perhaps forty people living who had heard that old man speak, and none of those had heard him do it in his shirt; and he was standing upon a hay-wagon under a lantern, in front of two thousand men, being shy.
+
+The hats had come off. "*Eight of who?*" said a driver to his fireman, and was told. In the south-west corner the Preceptor had shut his eyes. And behind Aurelian it had started among the brass, low down, half a beat late, as it did with whatever was said near them; thirty or forty of them had got hold of it, a carter, and a girl, and some old body with no teeth, *that they may stop, that they may, stop*; until one of them left off. "*Oh*," it said. It was a woman. She said it as though somebody had pushed a chair up behind her knees.
+
+"*I think it will not hurt.*"
+
+Aurelian had been ready for them to be frightened. He had lain and gone over it, night after night, how that would look, on faces that he knew. And here was Sergeant Sowter, in the front rank of the First, who had given up his own bed to him at Hob's Cutting, with egg on his collar, and the tears were running down on either side of the sergeant's moustache, and his whole face had come unbuttoned, like a boy's who has been told that he need not go back. He was not the only one. He saw a farrier. He saw a man of the Third who had walked along a burning train to look for his brother, and had found him, and he had put up his hand to his mouth, and behind it he was smiling. They had been tired for so long. Nobody had ever told them that it could be got leave from. It went on down the ranks from one to the next of them, here a man, and there a man; and Aurelian had been over the grounds of the matter for seventeen days, and got them into paragraphs, and that was not in any of the eleven.
+
+"*The city to sound it*," said the old man, in his official coat. "*I cannot do it without my son* —"
+
+"What does he say?" said Mrs Lathom, very loudly, from the green car. Garret Tull had taken the lens out of his eye, on the tail of the truck, and was looking at it as if it might have been that.
+
+"— *since what is done to me is done to him.*"
+
+And they came round to Aurelian. All of those faces had been upon the herald, and he heard the collars creak. They looked at his right hand. He could see them go back over it, man by man, from the beginning: that he did not ride; that he would not be helped down from things; the two yards, that had been told to every recruit on his first morning, together with the hour for soup. Some of them had been with him in the hut at Veridia, or had it from those who were, and they had got there before the others, and were looking at their boots. The Factor had been taking it down. Her pencil had stopped.
+
+He would have given a good deal for his hat.
+
+"*You were nine when we bound you*," said Perrin Ede, "*and nobody asked you.*"
+
+It had turned round. It did so upon the paper, at that place, and he had known it was coming. But he had only read it to himself, in a room, with ducks on the bed; he had never had it said to him. All of the shyness had gone out of it. It was simply somebody speaking.
+
+"*Nine*," said old Tolly Judd, aloud, in the middle of the south side. "That's no *age*."
+
+Nobody hushed him. Miss Orrel was standing next to him with her wrists crossed upon the boy Bede's shoulder, to take the weight off her side, and she was looking straight up at Aurelian. She had her head turned, for the ear. He had seen her look in that way at one other person, over a great many people's heads, in the snow, when it had a chain on.
+
+*You find the one*, the herald had told him, *and you say it to him*. He would have picked somebody out, down there, before he started, some cook or carter with a good plain face; and he let him go. He had lifted his eyes from the page. He turned about, with the lamp behind his ear, and he found Aurelian, who was standing a sensible way off from the lantern; and he said it across the two yards, not to anybody else, and not at all loud.
+
+"*I am asking now.*"
+
+He could not have looked anywhere else. It was a neat young man of five-and-twenty, with a crease in his cheek from the strap of a satchel, and it was his father.
+
+"*Take what time you need.*"
+
+He could have said it then. It had got up of itself, and come as far as his teeth. He saw the inky thumb, and the bit of black silk on the wrist, and both of those hands going like leaves, so that the paper chattered; and he saw, past them, over the heads of the First, small and clear on the step of her carriage, Ysolde Carrow with her cheeks wet. She had heard it right through. She gave everyone a hearing. She was looking at the page in the young man's hand, and there could not have been much of it that he had not read; and she bowed her head. He thought it was for the old man, and was grateful to her.
+
+Perrin Ede had turned round again to the light. He had one more to do, and it was a short one. He took his breath for it.
+
+---
+
+It made a noise like a plank let fall in an empty house.
+
+It went in on the right side, beneath the angle of the jaw, at a place that you could have covered with a wafer, and it came out on the left, and brought the throat out with it. That went across the boards, and over Nye, and the lantern, and a good way beyond the wheel, and lay on the frost there and smoked.
+
+The herald had opened his mouth, and nothing had come. He was very much surprised. It had never let him down. He bent his head and looked at the page, to see whether he had lost his place in it; and he tilted that a little more toward the lantern; and the breath that he had taken went out at the side of his neck, with a small wet whistle, and he listened to that with attention. Then he let himself down upon the front edge of the wagon, like a man who has been all day on his feet, and sat there, with his boots hanging. His hands had stopped shaking.
+
+Nobody called out. What Aurelian saw was the west side of the square, and it had its back to him. Some six hundred men had turned about, without a word from any quarter, to face the tower; and the nearest of them, two hundred or so, had not stopped at that, but had come in, backward, treading on each other, until they were packed as close as they could stand from the spokes of the wheel to the third road, between that lamp and him. The rank in front had got up on a rail. They stood along the top of it, heel to toe, and held on by one another's belts, so as to be taller. It gave them five inches. It was a drill that he had not known they were taught. And away on the other side, all by himself, an old man was getting up over the edge of the platform, by the wheel of a gun, with nothing on his head.
+
+And there was smoke at the foot of the tower. He had told the man that he would not find a better place.
+
+He had come forward two paces, and his heel had struck against a cup with a saucer on it, and it had not gone over. Nye had not let the pole move by a hair. He was wet from the cap to the belt, and the glass was wet, all down the side toward them, so that the light on that half of the wagon came red; and he was keeping it just where he had been told to, so that Mr Ede should be able to see. And Mr Ede had put up his arm. He could not turn his head. He was holding the paper out behind him, over his shoulder, as high as it would go, for somebody to take, and it was perfectly steady; and he had his thumb pressed in under the last line of it, hard, with the nail white, to keep the place.
+
+No one else in that yard had been told that there were four words to come after it.
+
+"When you're ready, sir," said Nye.
+
+It wanted eleven minutes to midnight. If it stopped at that then it had not been read. It would be deemed, when the watch in that boy's hand came round, and they could wrangle over what was deemed until the thirtieth, before the whole bench; and Aurelian Vaelen would have no more standing to object to it than the porter with the shovel. So it must be finished. He could have entered that, and it would have been perfectly true. But he was looking at the thumb. *What was it that she put to them?* he had said, at Slag-Town, to a man who was sitting on the ground; and *Nobody had put anything*, said Garret Tull. Nor had they now. An old man had got as far as begging him not to hurry, and had been stopped, there, with the thing itself still to come; and there was no one left on that wagon to put it to Aurelian but Aurelian.
+
+He took hold of the paper by the other edge, and the hand let go.
+
+"*If my son is against it*," he read, "*he need only say so.*"
+
+He could not do the voice. It was his own, and it went out level and rather cold above those men's heads, to the bank, and the platform, and the engines, and carried, as it always had. He came to the end; and he looked up from the page, to see if anyone had anything to say.
+
+"***Witnessed***," they said.
+
+They gave it to him from all the four sides, with everything that they had. The men on the rail shouted it at the tower. The cooks said it, and the drivers, and the First and the Second and the Third, and Sergeant Sowter with his wet moustache, and the woman who had strapped Miss Orrel's ribs, and Miss Orrel; the gunners roared it out from under the mouths of their own guns; and behind him came the brass, half a beat late, in a hundred and sixty-five voices, no two of them alike; and nobody had told them to, and nobody had thought, because it is the response, and because somebody had just done a thing to him, up there, in front of them all, and it was the one word that they had. He had not heard anything so loud since the Valley. It went up off the whole of that yard in one white cloud, and hung. And Perrin Ede said it. There was no sound to it. He made the shape of the word, with care, both halves, sitting on the edge of the boards with the ribbon round his wrist; he had never been known to miss one; and then he leaned over against the lantern-pole, and Nye held it still for him, and he was dead.
+
+A tick had started in the rail.
+
+The tyre stood hard up against it, and it came by way of the iron, and the spokes, and the boards, to the soles of Aurelian's feet. He knew what it was like to be told a thing through iron. There were four words, at the ordinary rate, and he felt them go, one after another, out from under him into the dark, toward the city; and that left off, and the rail began to hum.
+
+*At the end he shall wait.* It was in the form. They had come in on top of it, with the best will in the world, exactly as they had upon a hot day in '89; and he had been nine, then, and it had not crossed his mind that it was his. Well, it was his. He was the reader, and he had not stepped down. He could have as long as it took. He held the page against his chest with his bad hand, and put up his head, and did as he had been told to; he let them see that he was going to speak.
+
+And they saw. It went from face to face along the south side, and round by the coal. The men who were on the rail had begun to look over their shoulders. The Factor lifted her pencil. Sergeant Sowter saw it, and Garret Tull, and the boy with the ears, and Kit Orrel; there was not one person in that yard who did not know what a man looks like when he has something to say, and they had all shut their mouths. They were waiting for him. Perrin had never known them not.
+
+So he took his breath. He took it from the bottom, and it was so cold that it had an edge to it, and it tasted of honey; and as it came in he missed something, as though a clock had stopped in the house. There was nothing going on beneath it. The jolting had left off. Somebody had pulled up the horses. Out on a road in the dark, an old man with his hat on his knees was holding his, so as not to miss anything.
+
+Not a soul was breathing out. That great white cloud of theirs hung where it was, over the south side, between him and the guns, with the tower lamp shining into it, and began to thin. And the gunners turned their heads. They did it all together, to the left, like people in the street at the sound of a cart; and in the white above them, along the whole row of those nine stopped mouths, something was coming through that was red, and had lights in its hands.
+
+He had his breath. He had picked his man. His lips were open, and the first of the words was in them, and it was *I*.
