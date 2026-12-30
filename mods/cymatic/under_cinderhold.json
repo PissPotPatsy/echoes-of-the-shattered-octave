@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "under_cinderhold",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "name": "Under Cinderhold",
   "author": "The Shattered Octave",
   "description": "Two places in the Tiers: the wall that was cut for nine hundred, and the rock behind Number Two furnace, where people bring their ember-blind to sit.",
@@ -72,16 +72,7 @@
           "id": "niche1",
           "label": "A niche",
           "look": "HILDE KRANZ. A thimble. She was only there to bring his dinner.",
-          "solid": false,
-          "voice": {
-            "kind": "steps",
-            "level": 0.8,
-            "reach": 12,
-            "if": {
-              "flag": "hung1",
-              "is": false
-            }
-          }
+          "solid": false
         },
         {
           "kind": "prop",
@@ -91,16 +82,7 @@
           "id": "niche3",
           "label": "A niche",
           "look": "A tin whistle. Nobody has blown it.",
-          "solid": false,
-          "voice": {
-            "kind": "steps",
-            "level": 0.8,
-            "reach": 12,
-            "if": {
-              "flag": "hung3",
-              "is": false
-            }
-          }
+          "solid": false
         },
         {
           "kind": "prop",
@@ -148,30 +130,74 @@
           "solid": false
         },
         {
-          "kind": "prop",
-          "sprite": "p227_tool1",
+          "kind": "enemy",
+          "type": "slagghast",
           "x": 8.6,
           "y": 2.5,
-          "id": "tool1",
-          "label": "A long square key",
-          "look": "An iron key as long as your forearm, square at the end, lying on the floor by itself. The grip is worn to one hand. It is warm.",
-          "solid": false,
+          "id": "g1",
+          "look": "An iron key as long as your forearm, square at the end. The grip is worn to one hand. He holds it out to you.",
+          "gift": "t1",
+          "rest": {
+            "at": [
+              33.62,
+              26.5
+            ],
+            "face": 90,
+            "if": {
+              "flag": "hung1",
+              "is": true
+            }
+          },
+          "round": [
+            [
+              8.6,
+              2.5,
+              0
+            ],
+            [
+              18.5,
+              17.5,
+              0
+            ]
+          ],
           "if": {
-            "flag": "have1",
+            "flag": "off",
             "is": false
           }
         },
         {
-          "kind": "prop",
-          "sprite": "p227_tool3",
+          "kind": "enemy",
+          "type": "slagghast",
           "x": 36.5,
           "y": 3.5,
-          "id": "tool3",
-          "label": "A flat-tipped hook",
-          "look": "A hook with a flat tip, greasy with tallow, and a twist of rope still in it. It is warm.",
-          "solid": false,
+          "id": "g3",
+          "look": "A hook with a flat tip, greasy with tallow, and a twist of rope still in it. He holds it out to you.",
+          "gift": "t3",
+          "rest": {
+            "at": [
+              35.78,
+              26.5
+            ],
+            "face": 90,
+            "if": {
+              "flag": "hung3",
+              "is": true
+            }
+          },
+          "round": [
+            [
+              36.5,
+              3.5,
+              0
+            ],
+            [
+              22.5,
+              17.5,
+              0
+            ]
+          ],
           "if": {
-            "flag": "have3",
+            "flag": "off",
             "is": false
           }
         },
@@ -207,16 +233,7 @@
           "id": "niche2",
           "label": "A niche",
           "look": "Three hooks, one name: BAUMANN, BAUMANN, BAUMANN.",
-          "solid": false,
-          "voice": {
-            "kind": "steps",
-            "level": 0.8,
-            "reach": 12,
-            "if": {
-              "flag": "hung2",
-              "is": false
-            }
-          }
+          "solid": false
         },
         {
           "kind": "prop",
@@ -229,16 +246,38 @@
           "glow": 0.3
         },
         {
-          "kind": "prop",
-          "sprite": "p227_tool2",
-          "x": 1.36,
-          "y": 9.5,
-          "id": "tool2",
-          "label": "A brass rule",
-          "look": "A brass rule no longer than a finger, with one notch filed near the top and painted red. It is on a ledge at the height of an eye. It is warm.",
-          "solid": false,
+          "kind": "enemy",
+          "type": "slagghast",
+          "x": 2.5,
+          "y": 8.5,
+          "id": "g2",
+          "look": "A brass rule no longer than a finger, with one notch filed near the top and painted red. He holds it out to you.",
+          "gift": "t2",
+          "rest": {
+            "at": [
+              34.7,
+              26.5
+            ],
+            "face": 90,
+            "if": {
+              "flag": "hung2",
+              "is": true
+            }
+          },
+          "round": [
+            [
+              2.5,
+              8.5,
+              0
+            ],
+            [
+              18.5,
+              17.5,
+              0
+            ]
+          ],
           "if": {
-            "flag": "have2",
+            "flag": "off",
             "is": false
           }
         },
@@ -718,16 +757,38 @@
           }
         },
         {
-          "kind": "prop",
-          "sprite": "p227_tool4",
+          "kind": "enemy",
+          "type": "slagghast",
           "x": 11.5,
           "y": 29.4,
-          "id": "tool4",
-          "label": "A long-spouted can",
-          "look": "A can with a spout like a heron's neck, set down with the spout to the wall, so that nobody should trip. It is warm.",
-          "solid": false,
+          "id": "g4",
+          "look": "A can with a spout like a heron's neck. He carries it with the spout down, so that nobody should walk into it. He holds it out to you.",
+          "gift": "t4",
+          "rest": {
+            "at": [
+              36.86,
+              26.5
+            ],
+            "face": 90,
+            "if": {
+              "flag": "hung4",
+              "is": true
+            }
+          },
+          "round": [
+            [
+              11.5,
+              29.4,
+              0
+            ],
+            [
+              15.5,
+              23.5,
+              0
+            ]
+          ],
           "if": {
-            "flag": "have4",
+            "flag": "off",
             "is": false
           }
         },
@@ -739,16 +800,7 @@
           "id": "niche4",
           "label": "A niche",
           "look": "A cup with no handle. On the stone: HE LIKED THIS ONE.",
-          "solid": false,
-          "voice": {
-            "kind": "steps",
-            "level": 0.8,
-            "reach": 12,
-            "if": {
-              "flag": "hung4",
-              "is": false
-            }
-          }
+          "solid": false
         },
         {
           "kind": "prop",
@@ -892,16 +944,7 @@
           "id": "niche6",
           "label": "A niche",
           "look": "A pair of spectacles, folded.",
-          "solid": false,
-          "voice": {
-            "kind": "steps",
-            "level": 0.8,
-            "reach": 12,
-            "if": {
-              "flag": "hung6",
-              "is": false
-            }
-          }
+          "solid": false
         },
         {
           "kind": "prop",
@@ -938,30 +981,74 @@
           "glow": 0.3
         },
         {
-          "kind": "prop",
-          "sprite": "p227_tool6",
+          "kind": "enemy",
+          "type": "slagghast",
           "x": 28.4,
           "y": 36,
-          "id": "tool6",
-          "label": "A tin dipper on a strap",
-          "look": "A tin dipper, its strap taken up to the last hole for somebody small. It is warm. There is a mouthful left in it.",
-          "solid": false,
+          "id": "g6",
+          "look": "A tin dipper, its strap taken up to the last hole for somebody small. There is a mouthful left in it. He holds it out to you.",
+          "gift": "t6",
+          "rest": {
+            "at": [
+              38.5,
+              27.6
+            ],
+            "face": 180,
+            "if": {
+              "flag": "hung6",
+              "is": true
+            }
+          },
+          "round": [
+            [
+              28.4,
+              36,
+              0
+            ],
+            [
+              15.5,
+              23.5,
+              0
+            ]
+          ],
           "if": {
-            "flag": "have6",
+            "flag": "off",
             "is": false
           }
         },
         {
-          "kind": "prop",
-          "sprite": "p227_tool5",
+          "kind": "enemy",
+          "type": "slagghast",
           "x": 3.5,
           "y": 36.4,
-          "id": "tool5",
-          "label": "A hook on two links",
-          "look": "An iron hook on two links, too heavy to carry far. It is warm, and the links are still swinging.",
-          "solid": false,
+          "id": "g5",
+          "look": "An iron hook on two links, too heavy to carry far. The links are still swinging. He holds it out to you.",
+          "gift": "t5",
+          "rest": {
+            "at": [
+              37.94,
+              26.5
+            ],
+            "face": 90,
+            "if": {
+              "flag": "hung5",
+              "is": true
+            }
+          },
+          "round": [
+            [
+              3.5,
+              36.4,
+              0
+            ],
+            [
+              15.5,
+              23.5,
+              0
+            ]
+          ],
           "if": {
-            "flag": "have5",
+            "flag": "off",
             "is": false
           }
         },
@@ -973,16 +1060,7 @@
           "id": "niche5",
           "label": "A niche",
           "look": "A blank stone. They knew there was one more, and not who.",
-          "solid": false,
-          "voice": {
-            "kind": "steps",
-            "level": 0.8,
-            "reach": 12,
-            "if": {
-              "flag": "hung5",
-              "is": false
-            }
-          }
+          "solid": false
         },
         {
           "kind": "prop",
@@ -2003,7 +2081,7 @@
                 },
                 {
                   "text": "The shift?",
-                  "say": "Boots. On the four. They go out to where they worked, and they come back. There is never anybody. But follow a pair to the end, and there is a tool put down there, and it is warm."
+                  "say": "You will see them. Black, and red in the cracks. One of them will hold a tool out to you. Take it. That is all he wants. Do not stand in his road, and do not walk off and leave him holding it. You would not do it to a man."
                 },
                 {
                   "text": "What needs doing?",
@@ -2047,7 +2125,7 @@
                 },
                 {
                   "text": "The shift?",
-                  "say": "Boots. On the four. They go out to where they worked, and they come back. There is never anybody. But follow a pair to the end, and there is a tool put down there, and it is warm."
+                  "say": "You will see them. Black, and red in the cracks. One of them will hold a tool out to you. Take it. That is all he wants. Do not stand in his road, and do not walk off and leave him holding it. You would not do it to a man."
                 },
                 {
                   "text": "What needs doing?",
@@ -2098,7 +2176,7 @@
                 },
                 {
                   "text": "The shift?",
-                  "say": "Boots. On the four. They go out to where they worked, and they come back. There is never anybody. But follow a pair to the end, and there is a tool put down there, and it is warm."
+                  "say": "You will see them. Black, and red in the cracks. One of them will hold a tool out to you. Take it. That is all he wants. Do not stand in his road, and do not walk off and leave him holding it. You would not do it to a man."
                 },
                 {
                   "text": "What needs doing?",
@@ -2109,6 +2187,24 @@
                   "say": "You cannot talk down there. I tried."
                 }
               ]
+            }
+          ]
+        },
+        {
+          "id": "killed",
+          "when": {
+            "type": "talk",
+            "npc": "muty"
+          },
+          "if": {
+            "flag": "m_killed",
+            "is": true
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "say",
+              "text": "I heard that. That was Ottmar, or it was Konrad. They only had it out to you. Never mind. You were not to know."
             }
           ]
         },
@@ -2217,20 +2313,11 @@
         {
           "id": "take1",
           "when": {
-            "type": "use",
-            "thing": "tool1"
+            "type": "pickup",
+            "modItem": "t1"
           },
           "once": true,
           "then": [
-            {
-              "do": "say",
-              "text": "An iron key as long as your forearm, square at the end, lying on the floor by itself. The grip is worn to one hand. It is warm."
-            },
-            {
-              "do": "give",
-              "modItem": "t1",
-              "n": 1
-            },
             {
               "do": "setFlag",
               "flag": "have1"
@@ -2238,22 +2325,31 @@
           ]
         },
         {
-          "id": "take2",
+          "id": "down1",
           "when": {
-            "type": "use",
-            "thing": "tool2"
+            "type": "slain",
+            "foe": "g1"
           },
           "once": true,
           "then": [
             {
-              "do": "say",
-              "text": "A brass rule no longer than a finger, with one notch filed near the top and painted red. It is on a ledge at the height of an eye. It is warm."
+              "do": "setFlag",
+              "flag": "m_killed"
             },
             {
-              "do": "give",
-              "modItem": "t2",
-              "n": 1
-            },
+              "do": "setFlag",
+              "flag": "k1"
+            }
+          ]
+        },
+        {
+          "id": "take2",
+          "when": {
+            "type": "pickup",
+            "modItem": "t2"
+          },
+          "once": true,
+          "then": [
             {
               "do": "setFlag",
               "flag": "have2"
@@ -2261,22 +2357,27 @@
           ]
         },
         {
-          "id": "take3",
+          "id": "down2",
           "when": {
-            "type": "use",
-            "thing": "tool3"
+            "type": "slain",
+            "foe": "g2"
           },
           "once": true,
           "then": [
             {
-              "do": "say",
-              "text": "A hook with a flat tip, greasy with tallow, and a twist of rope still in it. It is warm."
-            },
-            {
-              "do": "give",
-              "modItem": "t3",
-              "n": 1
-            },
+              "do": "setFlag",
+              "flag": "m_killed"
+            }
+          ]
+        },
+        {
+          "id": "take3",
+          "when": {
+            "type": "pickup",
+            "modItem": "t3"
+          },
+          "once": true,
+          "then": [
             {
               "do": "setFlag",
               "flag": "have3"
@@ -2284,22 +2385,27 @@
           ]
         },
         {
-          "id": "take4",
+          "id": "down3",
           "when": {
-            "type": "use",
-            "thing": "tool4"
+            "type": "slain",
+            "foe": "g3"
           },
           "once": true,
           "then": [
             {
-              "do": "say",
-              "text": "A can with a spout like a heron's neck, set down with the spout to the wall, so that nobody should trip. It is warm."
-            },
-            {
-              "do": "give",
-              "modItem": "t4",
-              "n": 1
-            },
+              "do": "setFlag",
+              "flag": "m_killed"
+            }
+          ]
+        },
+        {
+          "id": "take4",
+          "when": {
+            "type": "pickup",
+            "modItem": "t4"
+          },
+          "once": true,
+          "then": [
             {
               "do": "setFlag",
               "flag": "have4"
@@ -2307,22 +2413,27 @@
           ]
         },
         {
-          "id": "take5",
+          "id": "down4",
           "when": {
-            "type": "use",
-            "thing": "tool5"
+            "type": "slain",
+            "foe": "g4"
           },
           "once": true,
           "then": [
             {
-              "do": "say",
-              "text": "An iron hook on two links, too heavy to carry far. It is warm, and the links are still swinging."
-            },
-            {
-              "do": "give",
-              "modItem": "t5",
-              "n": 1
-            },
+              "do": "setFlag",
+              "flag": "m_killed"
+            }
+          ]
+        },
+        {
+          "id": "take5",
+          "when": {
+            "type": "pickup",
+            "modItem": "t5"
+          },
+          "once": true,
+          "then": [
             {
               "do": "setFlag",
               "flag": "have5"
@@ -2330,25 +2441,44 @@
           ]
         },
         {
-          "id": "take6",
+          "id": "down5",
           "when": {
-            "type": "use",
-            "thing": "tool6"
+            "type": "slain",
+            "foe": "g5"
           },
           "once": true,
           "then": [
             {
-              "do": "say",
-              "text": "A tin dipper, its strap taken up to the last hole for somebody small. It is warm. There is a mouthful left in it."
-            },
-            {
-              "do": "give",
-              "modItem": "t6",
-              "n": 1
-            },
+              "do": "setFlag",
+              "flag": "m_killed"
+            }
+          ]
+        },
+        {
+          "id": "take6",
+          "when": {
+            "type": "pickup",
+            "modItem": "t6"
+          },
+          "once": true,
+          "then": [
             {
               "do": "setFlag",
               "flag": "have6"
+            }
+          ]
+        },
+        {
+          "id": "down6",
+          "when": {
+            "type": "slain",
+            "foe": "g6"
+          },
+          "once": true,
+          "then": [
+            {
+              "do": "setFlag",
+              "flag": "m_killed"
             }
           ]
         }
@@ -2387,6 +2517,31 @@
                       {
                         "flag": "hung1",
                         "is": false
+                      },
+                      {
+                        "flag": "k1",
+                        "is": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": "The long square key.",
+                  "say": "The key goes up, and stays.",
+                  "flag": "hung1",
+                  "if": {
+                    "all": [
+                      {
+                        "flag": "have1",
+                        "is": true
+                      },
+                      {
+                        "flag": "hung1",
+                        "is": false
+                      },
+                      {
+                        "flag": "k1",
+                        "is": true
                       }
                     ]
                   }

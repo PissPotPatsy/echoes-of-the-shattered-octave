@@ -25,7 +25,7 @@ const AUTHOR = 'The Shattered Octave';
 export const PACKS = [
   { id: 'under_oakhaven', version: '2.0.0', name: 'Under Oakhaven', dungeons: ['unbound', 'drains'],
     description: 'Two places under the town: the vault nobody talks about, and the drains, where a dead man hid something that must not ring.' },
-  { id: 'under_cinderhold', version: '2.0.0', name: 'Under Cinderhold', dungeons: ['wall', 'warm'],
+  { id: 'under_cinderhold', version: '2.1.0', name: 'Under Cinderhold', dungeons: ['wall', 'warm'],
     description: 'Two places in the Tiers: the wall that was cut for nine hundred, and the rock behind Number Two furnace, where people bring their ember-blind to sit.' },
   { id: 'under_sandglass_bazaar', version: '2.0.0', name: 'Under Sandglass Bazaar', dungeons: ['sandway'],
     description: 'The old caravan road out from under the dome. The sand can be read: walk, hurry or hide.' },
@@ -100,7 +100,7 @@ export function lookOver(mod, ds) {
     if (W.out === Infinity) bad.push(`${m.id}: the way out cannot be walked to`);
     for (const [x, y] of W.shut) bad.push(`${m.id}: the open cell (${x}, ${y}) cannot be stood in`);
     let last = 0;
-    for (const e of m.entities || []) { const n = e.id || e.npc || e.sprite || e.type || e.modItem || e.item, r = W.at(e.x, e.y, 1.0); if (r === Infinity) bad.push(`${m.id}: ${e.kind} ${n} at (${e.x}, ${e.y}) cannot be walked to`); else last = Math.max(last, r); }
+    for (const e of m.entities || []) { const n = e.id || e.npc || e.sprite || e.type || e.modItem || e.item, r = W.at(e.x, e.y, 1.0); if (r === Infinity) bad.push(`${m.id}: ${e.kind} ${n} at (${e.x}, ${e.y}) cannot be walked to`); else last = Math.max(last, r); if (e.rest && W.at(e.rest.at[0], e.rest.at[1], 1.0) === Infinity) bad.push(`${m.id}: where ${n} rests cannot be walked to`); for (const q of e.kind === 'enemy' ? e.round || [] : []) if (W.at(q[0], q[1], 0.4) === Infinity) bad.push(`${m.id}: the round of ${n} goes where nobody can stand, (${q[0]}, ${q[1]})`); }
     const spots = (m.entities || []).filter((e) => e.kind !== 'enemy');
     for (let a = 0; a < spots.length; a++) for (let b = a + 1; b < spots.length; b++) if (Math.hypot(spots[a].x - spots[b].x, spots[a].y - spots[b].y) < 0.3 && !spots[a].if && !spots[b].if) bad.push(`${m.id}: two things in one place at (${spots[a].x}, ${spots[a].y})`);
     note.push(`${m.id}: ${kept} cells of the plan kept, ${cut} cut, ${fill} filled; ${(m.entities || []).length} things, people and foes; the farthest ${last.toFixed(0)} steps of a cell from the stair`);
