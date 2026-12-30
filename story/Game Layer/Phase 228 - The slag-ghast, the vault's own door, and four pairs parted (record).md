@@ -91,6 +91,10 @@ Yesterday's dungeons could not be added on the published game. The step that put
 2. **The Stray is gentle now.** Should it look for you, or keep to its beat?
 3. **The door:** Orrin says "The door was never locked." In the vault he says he has been down as far as the lamp eleven times. Is that the way you want him?
 
+4. **The lines at the top of the view** are hard to read where the ceiling is lit, in the choir and the magazine. In the dungeons under the cities they have a dark band behind them. Should they have it everywhere?
+
+![Eight pictures from the game](../../screenshots/p228-ghast-and-door.jpg)
+
 @@CHECKS@@
 
 **The filming.** Seven films, by one who was told to list whatever looked wrong. He found fourteen things: the hammer still in the air when it had already hit you; its head lost in the ceiling; a spot beside a hole where nothing could reach you; the Office black on black; the Stray a pale cut-out beside its lamp. All the ones that matter are mended, and filmed again.

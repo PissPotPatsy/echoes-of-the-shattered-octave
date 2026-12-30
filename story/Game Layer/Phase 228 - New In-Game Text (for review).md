@@ -45,7 +45,7 @@ Three of the six are women and all wear one face, so no line says he of a slag-g
 - left: You walk off, and leave it holding the tool.
 - road: You are standing in its road.
 - noharm: That does it no harm. It goes on with its round.
-- angry: It puts the hammer up, and begins to count.
+- angry: It turns to you, and begins to count.
 - teach: On four the hammer comes down where you stood at three.
 - hand: Its other hand is still held out to you.
 - count: One. Two. Three.

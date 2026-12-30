@@ -69,7 +69,13 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: under the cities
+## New: a shift, a door, and three fights changed
+
+Six workers of black slag walk their last shift in the Nine Hundred's Wall, and each has a tool to give you. The shut vault has a door in Oakhaven's burying ground. And three of the last voices no longer fight like anything else: the floor opens where you have stood, a Stray lets you fall in beside it, and a Wearer's voice is never where the Wearer is.
+
+<img src="screenshots/p228-ghast-and-door.jpg" alt="Eight pictures from the game: a worker made of black slag, red in the cracks, holding out an oil-can; the same with its hammer raised and a ring on the floor; two dark holes in the floor of a choir; a hooded shape beside a pillar, and a name written on the floor; a brass Stray seen from its left shoulder; a Wearer in the half-dark, with rings at the edge of the view where its voice is; a low oak door in a bank of turf; and the sexton at the foot of a stair" width="100%">
+
+## Also new: under the cities
 
 Five small places, each about ten minutes long, and none of them part of the story. On the title, go to Extras, then *Dungeons under the cities*, and press Add.
 
