@@ -1165,13 +1165,14 @@ const MODS = (() => {
     return flagOn(giftKey(mod, e)) || G.has(fullId(mod.id, g)) || (mod.quests || []).some(q => q.rules.some(u => u.once && u.when.type === 'pickup' && u.when.modItem === g && flagOn(onceKey(mod.id, q.id, u.id))));
   }
   function gift(e) {
-    const mod = here227(); if (!mod || guest() || !e || !e.m227 || !e.m227.gift || given(e)) return false;
+    const mod = here227(); if (!mod || guest() || !e || !e.m227 || e.dead || !e.m227.gift || given(e)) return false;
     const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return false;
     G.flags[giftKey(mod, e)] = true; G.give(id); msg('You take ' + called(ITEMS[id]) + '.', 'good', 3500); Audio_.sfx.pickup(); fire('pickup', w => w.modItem === e.m227.gift, null, mod.id, e); return true;
   }
-  function dropGift(mod, e) {   // killed with it in his hand: it falls where he stood, so the place can always be finished
+  function dropGift(mod, e) {   // killed with it in his hand: it falls where he stood, so the place can always be finished.
+    // It has not changed hands until somebody picks it up (pickUp, below): a map made again has him standing there with it, and nothing on the floor
     if (!e.m227.gift || given(e)) return; const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return;
-    G.flags[giftKey(mod, e)] = true; G.ents.push(hydrate({ kind: 'item', item: id, x: e.x, y: e.y, sprite: ITEMS[id].sprite, scale: 0.35, solid: false }));
+    G.ents.push(hydrate({ kind: 'item', item: id, x: e.x, y: e.y, sprite: ITEMS[id].sprite, scale: 0.35, solid: false }));
   }
 
   // ------------------------------------------------------------------ co-op (js/sync19.js, through what it offers): both need the same
@@ -1353,6 +1354,7 @@ const MODS = (() => {
       const _pick = pickUp;
       pickUp = function (e) {
         const was = !!(e && e.dead), it = e && e.m227 && !e.dead && !e.hidden && ITEMS[e.item];
+        if (e && !was && typeof e.item === 'string' && e.item.indexOf('mod:') === 0 && here227()) { const mod = here227(); for (const q of G.map.entities) if (q.kind === 'enemy' && q.dead && q.m227 && q.m227.gift && fullId(mod.id, q.m227.gift) === e.item) G.flags[giftKey(mod, q)] = true; }   // what a dead hand let fall
         let r; if (it && it.modded && here227()) { e.hidden = e.dead = true; Audio_.sfx.pickup(); G.give(e.item); msg('You take ' + called(it) + '.', 'good', 3500); } else r = _pick.apply(this, arguments);
         try { if (e && !was && e.dead && typeof e.item === 'string') fire('pickup', w => (w.item || fullId(G.map.modded || '', w.modItem || '')) === e.item); } catch (err) { console.warn('mods: pickup rules failed', err); }
         return r;
