@@ -266,7 +266,7 @@ const FIGS229B = (() => {
   if (P9) {
     // (an act of the hands done sat is sat: js/people229.js asks each move how low it is, and here that is as she was)
     const MV = Object.assign({}, FIG.shawl.MOVES); for (const n in MV) if (LOW.test(n)) { MV[n] = Object.assign({}, MV[n]); Object.defineProperty(MV[n], 'low', { enumerable: true, get: () => { const k = cur ? P9.kept(cur) : ''; return k === 'hush' ? 'kneel' : /^(sit|seat|kneel)$/.test(k) ? k : ''; } }); }
-    P9.figure('lyra', { MOVES: MV, of: (e, dress) => { cur = e; return figureOf(e, dress); }, state, as: { carryRun: 'carry' } });
+    P9.figure('lyra', { MOVES: MV, of: (e, dress) => { cur = e; return figureOf(e, dress); }, state, as: { carryRun: 'carryWalk', singWalk: 'singWalk0', costWalk: 'cost' } });
   }
   return { FIG, WEAR, PARTS, FACES, pieces, paint, state, figureOf, laid: () => sizes };
 })();
