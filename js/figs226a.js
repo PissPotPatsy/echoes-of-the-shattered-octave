@@ -17,7 +17,7 @@
 //           mouth in its ribs is open: it is going to hers
 //    away   (Phase 228) its bell goes down and its hands hang, with every mouth shut, in the second it takes to turn its back; and then one still picture
 //    name   (Phase 228) one pillar of the four, and the same for each: up into the name, and gone, leaning, its hands trailing out behind it; there
-//           by THERE, its arms wide on both sides of the pillar, and together round it at SHUT (js/unended226.js)
+//           with its arms wide on both sides of the pillar, and then together round it (B.there and B.shut, js/unended226.js)
 //    lower  bows to 0.4, and is gone by 0.66.   rise: hands first; it is out at 0.3
 //    cover  arms wide by 0.27, the shroud hung from them; by 0.52 it is over, and hangs there to 0.91
 //    wait   the bell bowed by 0.1 of it, and from there one still picture. `lifts`: the once, when Lyra has sung the coda, everything lifts first
@@ -194,7 +194,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
       if (sung && M.sung226 === false) M.lift226 = LIFTS; M.sung226 = sung; if (M.lift226 > 0) { M.lift226 -= dt; if (mv === 'wait') { const n = MV.lifts.n; return { mv: 'lifts' + sfx, i: clamp(Math.round((1 - M.lift226 / LIFTS) * (n - 1)), 0, n - 1) }; } }
       const o = typeof UNENDED226 !== 'undefined' && UNENDED226 ? UNENDED226.show(e) : null, t = o ? o.u * UNENDED226.DUR[o.mv] : 0, at = (k, u) => ({ mv: k + sfx, i: clamp(Math.round(u * (MV[k].n - 1)), 0, MV[k].n - 1) });
       if (o && mv === 'gone') { if (t < TELL) return at('gone', t / TELL); const L = MV.going; return { mv: 'going' + sfx, i: Math.floor(((t - TELL) / L.period % 1) * L.n) % L.n }; }
-      if (o && mv === 'away') return at('away', t / TURNS); if (o && mv === 'name') return at('name', Math.min(0.9999, o.u) * 4 % 1);
+      if (o && mv === 'away') return at('away', t / TURNS); if (o && mv === 'name') return at('name', UNENDED226.nth(Math.min(t, UNENDED226.DUR.name - 0.001))[1] / UNENDED226.B.say);
       if (mv === 'left') { if (r.i >= MV.left.n - 1 && (e._spd || 0) > 0.12) { M.ph = (M.ph || 0) + e._spd * dt / 1.15; const n = MV.walkleft.n; return { mv: 'walkleft' + sfx, i: Math.floor((((M.ph % 1) + 1) % 1) * n) % n }; } if (d < 0) return { mv: 'leftB' + sfx, i: r.i }; }
       return r;
     };

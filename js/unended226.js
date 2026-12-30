@@ -39,7 +39,7 @@
 //  you; either of you may stand before Lyra. The act goes in the foe's five bits; whether it is quick, whose name it sings, whether the
 //  guest is held, and where it is coming up, which pillar it goes to or where the holes are, in the extension 's226a'.
 //  For the pictures: u runs evenly from 0 to 1 over DUR[k]. `left`: 0 to 1 is the turning, and it stays at 1 while it goes. `lower`: it is
-//  under the floor from SUNK on. `rise`: it strikes at UP. `name`: a pillar in each quarter, and there from THERE on; the hands meet at SHUT.
+//  under the floor from SUNK on. `rise`: it strikes at UP. `name`: nth(t) says which pillar, and how many seconds into it; it is there at B.there, and the hands meet at B.shut.
 //
 //  UNENDED226.holds() · holes() · held(guest) · shield(e) · under(e) · show(e) · code(e) · heard(e, n) · lit(x, y) · B · TX · LISTS · DUR · st · reset()
 // ============================================================
@@ -50,12 +50,12 @@ const UNENDED226 = (() => {
   const K = OFFICE221.kit, { blow, heading, shove, also, level, guestTurn, isGuest, tellG, unguarded, toView, ground, groundRing, SY, sfx, clamp } = K;
   const B = {
     part: 9, parts: 5, song: 45, quick: 0.8, wait: 5,              // seconds a part takes; how much of that when it begins again; how long it waits for the second voice
-    draw: 1.2, ring: 0.9, every: 0.8, apart: 0.9, most: 12, hole: 0.42, her: 1.3, holds: 0.8, grace: 1,   // the tell; from the ring to the hole; one so often, or so far on; how many at once; how wide (from the middle); how far from Lyra; how long the hands hold, and leave you then
+    draw: 1.2, ring: 0.9, every: 0.8, apart: 0.9, most: 12, hole: 0.42, her: 1.3, holds: 0.8, grace: 1.4,   // the tell; from the ring to the hole; one so often, or so far on; how many at once; how wide (from the middle); how far from Lyra; how long the hands hold, and leave you then
     turn: 1.0, comes: 4.2, slow: 1.3, fast: 3.2, near: 1.4, way: 1.3, arc: 0.95, broken: 4, times: 3, back: 2,   // to Lyra: the tell, seconds it means to take, its least and greatest pace, how near is reaching her; how near and how squarely someone stands in its way; how long she breaks off, how often; how far it draws off again
-    say: 1.9, names: 4, sets: 0.4, there: 1.35, shut: 1.6, round: 2.2, wide: 0.75, trail: 1, top: 12,   // to each pillar: the name first, and it sets off after it; there by then, the hands together by then, and how far round it they reach; how wide it goes, and how far its hands trail; never faster (cells a second)
+    say: 1.9, names: 4, lead: 0.5, sets: 0.4, there: 1.35, shut: 1.6, round: 2.2, wide: 0.75, trail: 1, top: 12,   // to each pillar (and a little longer before the first): the name first, and it sets off after it; there by then, the hands together by then, and how far round it they reach; how wide it goes, and how far its hands trail; never faster (cells a second)
     bow: 1.0, sink: 0.6, below: 0.8, up: 0.45, out: 1.05, spot: 0.9,
     dip: 1.6, dark: 1.6, touch: 0.7, touches: 4, lifts: 0.5, lamp: 1.9, lyra: 1.6,   // the lamps dip, the dark comes on, and then it reaches: so often, so far apart; how far a lamp's light, and hers, will do
-    hands: [12, 18], rise: [14, 22], cold: [7, 11], floor: [4, 7],
+    hands: [9, 14], rise: [14, 22], cold: [7, 11], floor: [2, 4],
     pace: 0.7, stop: 1.6,
   };
   const TX = {
@@ -73,10 +73,10 @@ const UNENDED226 = (() => {
     waits: 'The fifth part ends. It stands with its bell bowed, and waits for a second voice. Strike now.',
   };
   const LISTS = ['gone', 'left', 'name', 'lower', 'rise', 'cover', 'wait', 'away'];
-  const DUR = { gone: B.part - 0.5, left: B.turn, name: B.say * B.names, lower: B.bow + B.sink + B.below, rise: B.up + B.out, cover: B.dip + B.dark + B.touch * (B.touches - 1) + B.lifts, wait: B.wait, away: B.part - 0.4 };
-  const SUNK = (B.bow + B.sink) / DUR.lower, UP = B.up / DUR.rise, THERE = B.there / B.say, SHUT = B.shut / B.say;
+  const DUR = { gone: B.part - 0.5, left: B.turn, name: B.lead + B.say * B.names, lower: B.bow + B.sink + B.below, rise: B.up + B.out, cover: B.dip + B.dark + B.touch * (B.touches - 1) + B.lifts, wait: B.wait, away: B.part - 0.4 };
+  const SUNK = (B.bow + B.sink) / DUR.lower, UP = B.up / DUR.rise;
   // the order: in each part, what it begins and when
-  const ORDER = [[[0.3, 'gone']], [[0.2, 'left']], [[0.5, 'name']], [[0.3, 'lower'], [4.6, 'lower']], [[0.4, 'cover']]];
+  const ORDER = [[[0.3, 'gone']], [[0.2, 'left']], [[0.3, 'name']], [[0.3, 'lower'], [4.6, 'lower']], [[0.4, 'cover']]];
   const NEEDS = { gone: 3, left: 3, away: 1, name: DUR.name, lower: DUR.lower + DUR.rise, cover: DUR.cover };   // (nothing is begun that the part has no time for)
   const st = { opened: 0, held: 0, caught: 0, closes: 0, hits: 0, broke: 0, ups: 0, touches: 0, waits: 0, stopped: 0 };
   const told = {}, once = (k, fn) => { if (!told[k]) { told[k] = 1; fn(); } };
@@ -118,6 +118,8 @@ const UNENDED226 = (() => {
     const L = lyra(); if (L && Math.hypot(L.x - x, L.y - y) <= B.lyra) return true;
     for (const q of G.ents) if (q.kind === 'deco' && q.sprite === 'lamp' && !q.hidden && !q.dead && Math.hypot(q.x - x, q.y - y) <= B.lamp && los(q.x, q.y, x, y)) return true; return false;
   }
+  // the pillar it is naming to: the middle of the ring, on either page
+  const goes = () => { for (const e of G.ents) if (alive(e)) { const o = doing(e); if (o && o.k === 'name' && o.x != null) return [o.x, o.y]; } return null; };
   // is somebody standing between it and her? Your own place is kept from before the partner's turn began (js/partner19.js puts them in it)
   const you = { x: 0, y: 0 };
   function stood(e, a) {
@@ -149,6 +151,7 @@ const UNENDED226 = (() => {
   }
   // the corners it names to: the four pillars of the choir (js/maps.js), crossing between them; anywhere else, four places round where it stands.
   // [the middle of the ring x, y, where it stands for it x, y]
+  const nth = (t) => { t = Math.max(0, t - B.lead); const n = Math.min(B.names - 1, Math.floor(t / B.say)); return [n, t - n * B.say]; };   // which name it is at, and how far into it
   const PILLARS = [[16, 5], [23, 9], [23, 5], [16, 9]];
   function corners(e) {
     if (G.mapId === 'mausoleum' && e.y < 13 && e.x > 12 && e.x < 28) return PILLARS.map(([x, y]) => { x += 0.5; y += 0.5; const a = Math.atan2(7.5 - y, 20 - x); return [x, y, x + Math.cos(a), y + Math.sin(a)]; });
@@ -222,7 +225,7 @@ const UNENDED226 = (() => {
     away(e, o, dt, real, P) { if (P.i !== 1 || o.t >= o.dur) { e.m226 = null; return; } if (o.a == null) { o.a0 = lookOf(e); o.a = normAng(heading(e) + Math.PI - o.a0); } facing(e, o.a0 + o.a * smooth(o.t / B.turn)); },
     // the naming: once to each corner, and it goes with it
     name(e, o, dt, real) {
-      if (!o.P) o.P = corners(e); const n = Math.min(B.names - 1, Math.floor(o.t / B.say)), q = o.t - n * B.say, [px, py, sx, sy] = o.P[n], got = (k) => o.got[k || (guestTurn() ? 'guest' : 'host')];
+      if (!o.P) o.P = corners(e); const [n, q] = nth(o.t), [px, py, sx, sy] = o.P[n], got = (k) => o.got[k || (guestTurn() ? 'guest' : 'host')];
       if (o.n !== n) { o.n = n; o.x = px; o.y = py; o.x0 = e.x; o.y0 = e.y; o.got = {}; o.shut = false; o.side = 1; }
       const D = Math.hypot(sx - e.x, sy - e.y), take = (line) => { o.got[guestTurn() ? 'guest' : 'host'] = 1; st.caught++; hands(e, 99, B.hands, line); };
       o.on = D > 0.02 && !o.shut && q >= B.sets; if (q < B.sets) { if (D > 0.1) facing(e, Math.atan2(sy - e.y, sx - e.x)); } else if (o.on) {
@@ -293,7 +296,7 @@ const UNENDED226 = (() => {
   const none = () => ({ q: 0, v: 0, x: null, y: null, held: false, h: [] });
   let far = none();                            // on a guest's page: what the host sent
   const quickG = () => (far.q ? B.quick : 1);
-  const NOTES = { gone: [[0, 174, 1.1], [1.2, 155, 1.4], [2.7, 138, 1.4], [4.2, 174, 1.1], [5.4, 155, 1.4], [6.9, 116, 1.4]], left: [], away: [], name: [0, 1, 2, 3].flatMap((n) => [[n * B.say, 174, 0.5], [n * B.say + 0.4, 138, 1]]), lower: [[0, 116, 1], [0.9, 87, 1.6]], rise: [[0.3, 98, 1]], cover: [[0, 138, 1.4], [1.6, 98, 2.6]], wait: [[0.2, 116, 2.2]] };
+  const NOTES = { gone: [[0, 174, 1.1], [1.2, 155, 1.4], [2.7, 138, 1.4], [4.2, 174, 1.1], [5.4, 155, 1.4], [6.9, 116, 1.4]], left: [], away: [], name: [0, 1, 2, 3].flatMap((n) => [[n && B.lead + n * B.say, 174, 0.5], [(n && B.lead + n * B.say) + 0.4, 138, 1]]), lower: [[0, 116, 1], [0.9, 87, 1.6]], rise: [[0.3, 98, 1]], cover: [[0, 138, 1.4], [1.6, 98, 2.6]], wait: [[0.2, 116, 2.2]] };
   function from(e, fn) { let was = null, on = false; try { was = SPATIAL.current; SPATIAL.current = e; on = true; } catch (err) { /* not placed */ } try { fn(); } finally { if (on) SPATIAL.current = was; } }
   const heardOpen = new Set();
   let gloom = 0;                                                   // how dark it is now, 0 to 1, as this page shows it
@@ -331,16 +334,17 @@ const UNENDED226 = (() => {
     for (let y = Y0; y < Y1; y += sy) { const k = clamp((y + sy / 2 - y0) / Math.max(0.1, y1 - y0), 0, 1), far2 = 1 / ((1 - k) / df + k / dn); let a = null; for (let x = x0; x < x1 + sx; x += sx) { let ok = x < x1; if (ok) { try { if (Engine.depthAt(Math.min(VW - 1, x + sx / 2), Math.min(VIEW_H - 1, y + sy / 2)) < far2 - 0.3) ok = all = false; } catch (err) { /* no depth */ } } if (ok && a == null) a = x; else if (!ok && a != null) { S.push([a, y, Math.min(x, x1) - a]); a = null; } } }
     if (!S.length) return; ctx.save(); if (!all) { ctx.beginPath(); for (const [x, y, w] of S) ctx.rect(x, y, w, sy + 0.05); ctx.clip(); }
     path(P); ctx.fillStyle = '#4b4256'; ctx.fill(); ctx.clip(); const g = ctx.createLinearGradient(0, y0, 0, y0 + (y1 - y0) * 0.7); g.addColorStop(0, 'rgba(6,4,9,0.15)'); g.addColorStop(1, 'rgba(6,4,9,0.95)'); ctx.fillStyle = g; ctx.fillRect(x0, Y0, x1 - x0, Y1 - Y0);
-    const Q = oval(z - 0.3); if (Q.length > 9) { path(Q); ctx.fillStyle = '#030205'; ctx.fill(); } ctx.restore(); groundRing(ctx, h.x, h.y, R, dim(d), [['#0b0810', 1.8, 0.7], ['#b9b0cc', 0.8, 0.85]]);
+    ctx.strokeStyle = 'rgba(8,6,12,0.7)'; ctx.lineWidth = 0.7; for (const k of [0.09, 0.18]) { const C = oval(z - k); if (C.length > 9) { path(C); ctx.stroke(); } }   // (the courses of the stone)
+    const Q = oval(z - 0.3); if (Q.length > 9) { path(Q); ctx.fillStyle = '#030205'; ctx.fill(); } ctx.restore(); groundRing(ctx, h.x, h.y, R, dim(d), [['#0b0810', 1.8, 0.7], ['#b9b0cc', 0.65, 0.75]]);
   }
   // the name it sings, four times, and four strokes that fill. They are the four whose tombs open its door (js/data.js TOMB_NOTES), from the highest note to the lowest, as they were rung: one each time the naming comes round
   const NAMES = (() => { try { return TOMB_NOTES.slice().sort((a, b) => b[1] - a[1]).map((t) => t[0]); } catch (e) { return ['', '', '', '']; } })();
   const nameNow = (e) => NAMES[(isGuest() ? far.v : e.m226m ? e.m226m.v : 0) % NAMES.length];
   // at the foot of the pillar it goes to: a ring as wide as its hands reach, closing as they do, and the name. Turned from it, the name is at the side it lies on
-  function drawName(ctx, e, o) {
-    if (o.x == null) return; const q = o.t % B.say, u = clamp(q / B.shut, 0, 1), fade = q < B.shut ? 1 : clamp(1 - (q - B.shut) / (B.say - B.shut), 0, 1); groundRing(ctx, o.x, o.y, B.round, fade, [['#140d06', 2.8, 0.6], ['#f3d9a4', 1.3, 0.95]]); groundRing(ctx, o.x, o.y, Math.max(0.6, B.round * (1 - 0.7 * u)), fade, [['#f3d9a4', 0.8, 0.6]]);
+  function drawName(ctx, e, o, edge) {
+    if (o.x == null) return; const q = nth(o.t)[1], u = clamp(q / B.shut, 0, 1), fade = q < B.shut ? 1 : clamp(1 - (q - B.shut) / (B.say - B.shut), 0, 1); if (!edge) { groundRing(ctx, o.x, o.y, B.round, fade, [['#140d06', 2.8, 0.6], ['#f3d9a4', 1.3, 0.95]]); groundRing(ctx, o.x, o.y, Math.max(0.6, B.round * (1 - 0.7 * u)), fade, [['#f3d9a4', 0.8, 0.6]]); }
     const c = cam(), a = Math.atan2(c.y - o.y, c.x - o.x), d = Math.hypot(c.x - o.x, c.y - o.y), near = Math.min(1.1, d * 0.5), v = seen(), p = toView(o.x + Math.cos(a) * near, o.y + Math.sin(a) * near, ground(o.x, o.y) + 0.12), name = nameNow(e), turn = normAng(Math.atan2(o.y - c.y, o.x - c.x) - c.dir);
-    const on = p && Math.abs(turn) < 1.2 && p.x > v.x0 && p.x < v.x1, size = on ? clamp(52 / Math.max(1, p.depth), 9, 15) : 10; ctx.font = size.toFixed(1) + 'px "Alegreya SC", serif'; ctx.textBaseline = 'middle'; ctx.textAlign = on ? 'center' : turn < 0 ? 'left' : 'right';
+    const on = p && Math.abs(turn) < 1.2 && p.x > v.x0 && p.x < v.x1; if (on === !!edge) return; const size = on ? clamp(52 / Math.max(1, p.depth), 9, 15) : 10; ctx.font = size.toFixed(1) + 'px "Alegreya SC", serif'; ctx.textBaseline = 'middle'; ctx.textAlign = on ? 'center' : turn < 0 ? 'left' : 'right';
     const w = ctx.measureText(name).width / 2, x = on ? clamp(p.x, v.x0 + w, v.x1 - w) : turn < 0 ? v.x0 + 9 : v.x1 - 9, y = on ? clamp(p.y, v.y0 + 40, v.y1 - 22) : (v.y0 + v.y1) * 0.56;
     ctx.globalAlpha = 0.85 * fade; ctx.fillStyle = '#05040a'; ctx.fillText(name, x + 0.7, y + 0.8); ctx.globalAlpha = fade; ctx.fillStyle = '#f3d9a4'; ctx.fillText(name, x, y);
     if (!on) { const k = turn < 0 ? -1 : 1, X = k < 0 ? v.x0 + 2 : v.x1 - 2; ctx.beginPath(); ctx.moveTo(X, y); ctx.lineTo(X - k * 4.5, y - 3.5); ctx.lineTo(X - k * 4.5, y + 3.5); ctx.closePath(); ctx.fill(); } ctx.globalAlpha = 1;
@@ -349,7 +353,7 @@ const UNENDED226 = (() => {
   function draw() {
     if (typeof Engine === 'undefined' || !Engine.ctx || !G.map || G.state === 'title' || G.dead) return; const A = []; for (const e of G.ents) if (alive(e)) { const o = doing(e); if (o) A.push([e, o]); } if (!A.length && !gloom) return;
     if (gloom) { const ctx = Engine.ctx; ctx.save(); ctx.fillStyle = 'rgba(5,4,10,' + (0.8 * gloom).toFixed(3) + ')'; ctx.fillRect(0, 0, VW, VIEW_H); ctx.restore(); }   // (the dark is on your hands too)
-    behind((ctx) => paint(ctx, A));
+    behind((ctx) => paint(ctx, A)); for (const [e, o] of A) if (o.k === 'name') { const ctx = Engine.ctx; ctx.save(); drawName(ctx, e, o, true); ctx.restore(); }   // (what tells you to turn round lies over your hands)
   }
   function paint(ctx, A) {
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); if (gloom) drawLamps(ctx);
@@ -390,6 +394,6 @@ const UNENDED226 = (() => {
   }
   FIGHTS225.add('unended', { step, code, heard, show, LISTS });
   try { wire(); } catch (e) { warnOnce('wiring', e); }
-  return { go, holds, shield, under, show, code, heard, lit, lamps, reset, kindOf, NAMES, nameNow, B, TX, LISTS, DUR, SUNK, UP, THERE, SHUT, PILLARS, holes, held, st, dark: () => gloom };
+  return { go, holds, shield, under, show, code, heard, lit, lamps, reset, kindOf, NAMES, nameNow, B, TX, LISTS, DUR, SUNK, UP, nth, PILLARS, goes, holes, held, st, dark: () => gloom };
 })();
 if (typeof window !== 'undefined') window.UNENDED226 = UNENDED226;
