@@ -41,7 +41,7 @@ const SLAG228 = (() => {
   };
   // (three of the six are women, and all wear one face: to whoever meets one, it is "it". Only Muty knows them, by what they carry)
   const TX = {
-    prompt: 'E: take it', again: 'It is held out to you.', took: 'It looks at its empty hand, and goes back to work.', over: 'The hammer comes down to its side, and it goes back to work.', plain: 'You take it out of its hand.',
+    prompt: 'E: take it', again: 'The tool is held out to you.', took: 'It looks at its empty hand, and goes back to work.', over: 'The hammer comes down to its side, and it goes back to work.', plain: 'You take it out of its hand.',
     left: 'You walk off, and leave it holding the tool.', road: 'You are standing in its road.', noharm: 'That does it no harm. It goes on with its round.',
     angry: 'It puts the hammer up, and begins to count.', teach: 'On four the hammer comes down where you stood at three.', hand: 'Its other hand is still held out to you.', count: ['', 'One.', 'Two.', 'Three.'],
     under: 'The hammer comes down on you.', miss: 'The hammer comes down where you were.', hot: 'It is red-hot. Your blow sinks in, and half is lost.', dark: 'It has gone dark. All of that one counted.', singe: 'The slag singes your hand.',

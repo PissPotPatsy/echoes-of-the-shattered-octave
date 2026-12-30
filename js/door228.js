@@ -42,7 +42,11 @@ const DOOR228 = (() => {
   const AT = { x: 67.9, y: 54.9, r: 0.56 }, FACE = 67.4, FRONT = { x: 66.7, y: 54.9, dir: PI };          // the hump's middle, the plane of its front, and where you stand
   const HW = 0.7, BANK = { x0: 67.0, y0: AT.y - HW, x1: 68, y1: AT.y + HW }, HEAR = 7, FELT = 3, NEAR = 2.4, WAIT = 8000;
   const ORRIN = ['orrin', 'p16h_orrin', 'p29_sexton', 'p194_sexton'];
-  const HUM = [73, 98];                                                                                // low, and none of the nine's own (nor near 417)
+  // What comes through the door: two of the nine, Will Mabbot's note (73) and Kit Tibbet's (98), as unbound.mjs has them. A phone's
+  // speaker gives back neither, so the first is heard again, quietly, an octave and a twelfth up, and a hair sharp
+  // (147, 220: at 146 and 219 the two cancelled one another): still low. Nothing near 417.
+  const HUM = [73, 98], OVER = [147, 220];
+  const QUIET = ['loading', 'title', 'create', 'intro', 'dead', 'ending'];                              // where the town is not heard (the score's own list, and a death)
   const warned = {}, warnOnce = (k, e) => { if (warned[k]) return; warned[k] = 1; try { console.warn('door228: ' + k + ': ' + (e && e.message ? e.message : e)); } catch (x) { /* none */ } };
   const hasG = () => typeof G !== 'undefined' && !!G && !!G.flags;
   const SY = () => (typeof SYNC19 !== 'undefined' && SYNC19 && SYNC19.active ? SYNC19 : null);
@@ -138,14 +142,15 @@ const DOOR228 = (() => {
   function hum(d, dt) {
     if (typeof AIR227 === 'undefined') return;
     if (d >= HEAR || !hums()) { still(); return; }
-    if (!humming()) { onAir = G.map; AIR227.enter(G.map, { mod: PACK, voices: [{ kind: 'hum', hz: HUM, level: 0.6, reach: HEAR, x: FACE, y: AT.y }] }); const g = document.getElementById('game'); if (g) g.classList.remove('p227'); }   // (that class is for reading labels underground)
+    if (!humming()) { onAir = G.map; AIR227.enter(G.map, { mod: PACK, voices: [[HUM, 0.6], [OVER, 0.45]].map(([hz, level]) => ({ kind: 'hum', hz, level, reach: HEAR, x: FACE, y: AT.y })) }); AIR227.S.capAt[1] = Infinity;   // (one caption for the two)
+      const g = document.getElementById('game'); if (g) g.classList.remove('p227'); }   // (that class is for reading labels underground)
     AIR227.tick(dt);
   }
   function tick(dt) {
     if (!DOOR || !hasG()) return;
     if ((ask -= dt) <= 0) { ask = 1; joining(); }
     if (!G.map || G.mapId !== OAK) { if (onAir) still(); return; }
-    if (G.state !== 'play') return;
+    if (G.state !== 'play') { if (onAir && (QUIET.includes(G.state) || G.openPanel === 'loadtitle')) still(); return; }   // (a panel or a talk keeps it)
     const c = Engine.cam, d = dist(c.x, c.y);
     if ((look -= dt) <= 0) {
       look = 0.25; if (stage() !== shown || !G.map.entities.some((e) => e && e.use === 'door228')) place(G.map);
