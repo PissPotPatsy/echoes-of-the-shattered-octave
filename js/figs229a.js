@@ -53,7 +53,7 @@ const FIGS229A = (() => {
   }
 
   // ---------------------------------------------------------------- his sheet. The coat is a coat: open before him, two skirts and a back, and his legs walk inside it
-  const HUM = ['carry', 'fist', 'fistR', 'hx', 'hy', 'hz', 'gx', 'gy', 'gz', 'coatF', 'coatB', 'string', 'bit', 'dash'], W0 = 60, H0 = 160, CX = 29;
+  const HUM = ['carry', 'fist', 'fistR', 'hx', 'hy', 'hz', 'gx', 'gy', 'gz', 'coatF', 'coatB', 'string', 'bit', 'dash', 'short'], W0 = 60, H0 = 160, CX = 29;
   const at = (T, y) => { let i = 0; while (i < T.length - 2 && y > T[i + 1][0]) i++; return mix(T[i][1], T[i + 1][1], clamp((y - T[i][0]) / (T[i + 1][0] - T[i][0]), 0, 1)); };
   // where the coat's front edges run, how deep he is and how deep the coat hangs, by the painting's rows
   const IN_R = [[60, 21.5], [66, 21], [80, 18.8], [95, 17], [110, 15.2], [130, 13.8]], IN_L = [[60, 37.4], [72, 38.6], [80, 39.6], [95, 40.9], [110, 41.6], [130, 42.2]];
@@ -64,7 +64,7 @@ const FIGS229A = (() => {
     for (const off of [REAR, BACK, SPARE, FLANK]) for (let y = 0; y < H; y++) for (let x = 0; x < N0; x++) { const i = y * W + x + off; owner[i] = -1; al[i] = 0; data[i] = 0; }
     const add = (name, bone, off, cap, o) => { parts.push({ name, bone, segs: [], o: Object.assign({ back: 'mirror' }, o), off, cap: cap * K }); return parts.length - 1; };
     const p = { head: id('head'), torso: id('torso'), hips: id('skirt'), uR: id('armUR'), fR: id('armFR'), uL: id('armUL'), fL: id('armFL'), sR: id('shinR'), sL: id('shinL') };
-    p.tR = add('thighR', 'thighR', 0, 7); p.tL = add('thighL', 'thighL', 0, 7); p.cR = add('coatR', 'coatR', 0, 16); p.cL = add('coatL', 'coatL', 0, 16); p.hL = add('handL', 'handL', 0, 5); p.cB = add('coatB', 'coatB', BACK, 4, { ghost: true }); p.fist = add('fistL', 'fistL', SPARE, 5.5, { ghost: true }); p.fistR = add('fistR', 'fistR', SPARE, 5, { ghost: true }); p.hR = add('handR', 'handR', 0, 4);
+    p.tR = add('thighR', 'thighR', 0, 7); p.tL = add('thighL', 'thighL', 0, 7); p.cR = add('coatR', 'coatR', 0, 16); p.cL = add('coatL', 'coatL', 0, 16); p.hL = add('handL', 'handL', 0, 5); p.cB = add('coatB', 'coatB', BACK, 2, { ghost: true }); p.fist = add('fistL', 'fistL', SPARE, 4.5, { ghost: true }); p.fistR = add('fistR', 'fistR', SPARE, 5, { ghost: true }); p.hR = add('handR', 'handR', 0, 4);
     p.str = add('string', 'string', SPARE, 1.2, { ghost: true }); p.nub = add('nub', 'nub', SPARE, 1.5, { ghost: true }); p.turf = add('turf', 'turf', SPARE, 4, { ghost: true });
     // ---- each pixel to its own part
     for (let y = 0; y < H; y++) for (let x = 0; x < N0; x++) {
@@ -103,7 +103,7 @@ const FIGS229A = (() => {
         if (Y < 30) { const d = Y - 21.5 - Math.abs(X - 29) * 0.42; k *= d < 3.6 ? 1.18 : d < 4.6 ? 0.55 : 1; } if (Math.abs(Y - 63.4) < 0.7) k *= 0.6; }
       data[i + REAR] = rgb(v[0] * k, v[1] * k, v[2] * k);
     }
-    for (const q of [p.torso, p.hips, p.cR, p.cL]) { parts[q].o = Object.assign({}, parts[q].o, { back: 'mirror', rear: REAR }); parts[q].cap = 16 * K; } parts[p.cB].o.rear = REAR;
+    for (const [q, d] of [[p.torso, 11.8], [p.hips, 10.2], [p.cR, 14], [p.cL, 14]]) { parts[q].o = Object.assign({}, parts[q].o, { back: 'mirror', rear: REAR }); parts[q].cap = d * K; } parts[p.cB].o.rear = REAR;
     // the coat behind his legs: the lining before, dark, and the back of it behind
     for (let y = 65 * K; y < 129 * K; y++) { const Y = (y + 0.5) / K; for (let x = 0; x < N0; x++) { const X = (x + 0.5) / K, w = at(WIDE, Y) - 1.2, i = y * W + x + BACK; if (Math.abs(X - CX) > w || Y > 126.5 + 2 * hash(x >> 2, 1, 9) - 0.0016 * (X - CX) ** 2) continue; const k = (0.8 + 0.35 * hash(x >> 1, y >> 4, 2)) * (1 - 0.3 * S1(Math.abs(X - CX), 4, 14)); owner[i] = p.cB; al[i] = 1; data[i] = Math.abs(X - CX) > w - 1.4 ? data[i - BACK + REAR] : rgb(27 * k, 23 * k, 21 * k); thick[i] = 1.6 * K; } }
     // (the cut edge of each skirt is one colour down its length: seen from the side, it was striped)
@@ -181,17 +181,32 @@ const FIGS229A = (() => {
     const SAT = Object.assign({}, LT(-6, 45, 78, [0.9, 0.1, -0.3]), RT(-17, 40, 82, [-0.8, -0.2, -0.4]), { hx: -0.8, hy: 0.3, hz: -0.5, lean: -0.1, headPitch: 0.3, headYaw: 0.12, sink: 4, coatF: -0.12, coatB: -0.1 }, { legL: { a: 2.36, k: 2.36, f: 0, b: 0.16 }, legR: { a: 2.12, k: 1.72, f: 0, b: 0.14 } });
     const DOWNTO = Object.assign({}, CARRY, R(-0.5, 0.2, 0.3), { lean: 0.5, headPitch: 0.2, fwd: -8 }, legs(1.05, 1.7, 0.9, 1.6));
     // on his knees: "He knelt on the boards" (l.3064); one knee: "He went down on one knee in the water with a dead arm" (l.4347)
-    const KNEELS = Object.assign({}, CARRY, R(0.35, 0.4), { lean: 0.1, headPitch: 0.36, coatF: 0.06, coatB: 0.05 }, legs(0.16, 1.66, 0.04, 1.56, 0.9, 0.9)), ONE = legs(1.42, 1.5, -0.04, 1.5, 0, 0.9);
-    const TURF = (x, y, z, o) => Object.assign({}, KNEELS, RT(x, y, z, [-0.7, -0.4, -0.3]), { bit: 2, fistR: 0, lean: 0.62, headPitch: 0.25, fwd: 0, twC: -0.25 }, o || {});
+    // "Kaelen knelt down and put his hand into the mat of roots" (l.3934): sat back on his heels, bent over, the right hand on the ground and the glass one held to him
+    const KNEELS = Object.assign({}, CARRY, RT(-11, 52, 57, [-0.8, -0.4, 0.2]), { lean: 0.98, headPitch: 0.02, headYaw: 0.1, twC: -0.12, gx: 0.1, gy: 0.75, gz: -0.6, coatF: 0.06, coatB: 0.1 }, legs(1.02, 2.5, 0.9, 2.38, 0.9, 0.9)), ONE = legs(1.42, 1.5, -0.04, 1.5, 0, 0.9);
+    const TURF = (x, y, z, o) => Object.assign({}, KNEELS, RT(x, y, z, [-0.8, -0.4, 0.2]), { bit: 2, twC: -0.2 }, o || {});
     const BAR = Object.assign({}, LT(37, 56, shZ - 48, [0.5, -0.5, 0.6]), RT(17, 18, shZ - 14, [-0.4, 0.4, -0.8]), { hx: 0.25, hy: 0.6, hz: -0.76, twC: 0.12, lean: 0.36, sway: 3, headPitch: 0.42, headYaw: -0.3, coatF: 0.1, coatB: 0.05 }, ONE);
     const FALL = Object.assign({}, LT(14, 30, 52, [0.7, -0.2, 0.6]), RT(-22, 34, 58), { lean: 1.05, headPitch: 0.4, sway: 6, sink: 8, coatF: 0.1, coatB: 0.12, twC: 0.3 }, legs(0.55, 1.95, 0.2, 1.75, 0.9, 0.9)), OVER = Object.assign({}, FALL, LT(6, 34, 36, [0.7, 0, 0.6]), RT(-18, 40, 34), { lean: 1.5, sway: 12, sink: 32, headPitch: 0.55, headYaw: 0.3 });
     const WRITE = (x, z, y) => Object.assign({}, REST, CARRY, RT(-20 + x, 31 + (y || 0), shZ + 26 + z, [-0.9, -0.2, -0.4]), { bit: 1, fistR: 1, headPitch: -0.26, headYaw: 0.1, lean: 0.03, twC: -0.2 }, legs(0.12, 0.08, -0.1, 0.05));
+    // ---- what the scenes ask for by name (js/scenes229.js). On a stool: "The man sat." (l.1404): his forearms along his thighs, the glass one too
+    const SEAT = Object.assign({}, LT(13, 35, 89, [0.8, -0.5, 0]), RT(-12, 34, 89, [-0.8, -0.5, 0]), { hx: -0.25, hy: 0.95, hz: -0.15, gx: 0.25, gy: 0.95, gz: -0.15, lean: 0.24, headPitch: 0.04, coatF: 0.03, coatB: 0.04 }, { legL: { a: 1.5, k: 1.5, f: 0, b: 0.13 }, legR: { a: 1.46, k: 1.4, f: 0, b: 0.13 } });
+    // "she got up on the mounting-block by the gatepost with Kaelen holding her by the belt so she could be seen" (l.3538): his right fist up at the small of her back, and his weight against hers
+    const BELT = Object.assign({}, L(0.08, 0.12, 0.2), RT(-5, 47, shZ - 2, [-0.8, -0.3, -0.5]), { fistR: 1, lean: -0.1, fwd: -3, headPitch: -0.2, headYaw: 0.06, twC: -0.28, sway: -1 }, { legL: { a: 0.3, k: 0.22, f: 0, b: 0.16 }, legR: { a: -0.26, k: 0.1, f: 0, b: 0.16 } });
+    // at the corner of the well-house, "not moving, his right hand flat on the stone" (js/church55.js, its own words)
+    const WALL = Object.assign({}, CARRY, RT(-49, 10, shZ - 43, [-0.3, -0.9, -0.2]), { gx: -0.12, gy: 0.72, gz: 0.68, lean: 0.07, sway: -4, headPitch: 0.3, headYaw: 0.08, twC: 0.04 }, legs(0.12, 0.16, -0.05, 0.03));
+    // "The glass man tore the felt sleeve off his left arm with his teeth." (l.1584): the head down to the lacing, and the arm wrenched out of it
+    const BITE = Object.assign({}, FIST, LT(9, 25, shZ - 23, [0.9, 0.2, 0.1]), R(0.1, 0.5), { lean: 0.16, headPitch: 0.42, headYaw: -0.95, twC: 0.42, sway: 1 }, legs(0.16, 0.3, -0.12, 0.2)), RIP = Object.assign({}, FIST, LT(39, 26, shZ - 45, [0.5, -0.8, 0]), R(-0.35, 0.4, 0.3), { lean: 0.1, headPitch: -0.02, headYaw: 0.12, twC: -0.35, sway: -2 }, legs(0.24, 0.2, -0.24, 0.1));
+    // "she put her hand in his — the glass one, the left, the cold one with the ringing in it ... and stood beside him looking east" (l.6320)
+    const HAND = Object.assign({}, L(0.05, 0.06, 0.24), R(0.03, 0.18), { lean: 0.02, headPitch: 0.02, sway: 0.5 }, legs(0.05, 0.05, -0.02, 0.03));
     const ONEKNEE = Object.assign({}, L(0.25, 0.3, 0.2), RT(-20, 30, 74), { lean: 0.3, headPitch: 0.5, coatF: 0.1, coatB: 0.05 }, ONE);
     return {
       // he does not stand like a soldier: the weight on one leg, the shoulders a little down, the bright hand held to him
       stand: loop(6, 4.2, (u, a) => Object.assign({}, REST, R(0.04 + 0.02 * a, 0.22), { lean: 0.045 + 0.01 * a, headYaw: 0.06 * a })),
       // "at an engineer's pace, looking at the things an engineer would look at" (l.1717): that arm does not swing, and the other does
       walk: gait(8, 1.15, (u, a) => Object.assign({}, CARRY, R(-0.04 + 0.3 * a, 0.26 + 0.16 * Math.max(0, a), 0.15), { headPitch: 0.12, headYaw: 0.05 * sin(u * PI2 + 1), lean: 0.07 })),
+      // from the casing on "something went in his ribs" (l.3260), and stays: the left step a little short, and he holds himself over it
+      walkRibs: gait(8, 1.1, (u, a) => Object.assign({}, CARRY, R(-0.02 + 0.2 * a, 0.3, 0.12), { headPitch: 0.15, lean: 0.1, short: 0.75, sway: 1.4 + 0.8 * a, headYaw: 0.04 * a })),
+      // and badly hurt: "his right hand over the seam at his shoulder" (l.5212)
+      walkSeam: gait(8, 0.95, (u, a) => Object.assign({}, SEAM, { base: 'walk', lean: 0.24, headPitch: 0.4, sway: 1.6 + 1.6 * a, short: 0.55, twC: 0 }, { legL: undefined, legR: undefined })),
       run: gait(8, 1.75, (u, a) => Object.assign({}, FIST, LT(23, 4 - 9 * a, shZ - 36 + 3 * a, [0.25, -1, 0.2]), R(0.02 + 0.62 * a, 0.85 + 0.15 * a, 0.12), { lean: 0.34, headPitch: -0.12, twC: -0.35 + 0.12 * a, headYaw: 0.25, dash: 1, sink: -3.5 * Math.abs(cos(u * PI2)) })),
       talk: loop(8, 2.6, (u, a, b) => Object.assign({}, REST, RT(-14 - 2 * a, 22 + 3 * b, shZ - 26 + 4 * a, [-0.8, -0.4, -0.5]), { headPitch: 0.06 + 0.05 * b, headYaw: 0.08 * a, twC: 0.05 * a })),
       through: pose(15, [[0, S(W1)], [0.14, S(W1)], [MARKS.through, S(IN1)], [0.6, O(IN1, { lean: 0.38, fwd: 11 })], [0.8, O(W1, { twC: -0.1, lean: 0.12, headYaw: 0 })], [1, S(REST)]], { cut: [0.14, 0.44] }),
@@ -208,11 +223,16 @@ const FIGS229A = (() => {
       sit: loop(6, 5, (u, a) => Object.assign({}, SAT, { lean: -0.1 + 0.012 * a, headPitch: 0.3 + 0.03 * a, headYaw: 0.12 + 0.05 * a }), { low: 'sit' }), sitDown: pose(8, [[0, S(REST)], [0.45, S(DOWNTO)], [1, S(SAT)]], { secs: 0.9 }),
       // the collar pulled open, the thumbnail at the mark, the string held up with its knots and looked at (l.5704, 5706, 6172)
       string: pose(20, [[0, S(SAT)], [0.14, O(SAT, RT(9, 13, 116, [-0.7, 0.3, -0.6]), { headPitch: 0.62, headYaw: -0.25 })], [0.36, O(SAT, RT(10, 13, 113, [-0.7, 0.3, -0.6]), { headPitch: 0.66, headYaw: -0.25, string: 1, fistR: 1 })], [0.52, O(SAT, RT(-8, 32, 126, [-0.8, -0.2, -0.5]), { headPitch: 0.08, headYaw: 0.05, string: 1, fistR: 1 })], [0.78, O(SAT, RT(-8, 33, 127, [-0.8, -0.2, -0.5]), { headPitch: 0.12, headYaw: 0.05, string: 1, fistR: 1 })], [0.9, O(SAT, { headPitch: 0.42, headYaw: 0.2 })], [1, S(SAT)]], { low: 'sit' }),
-      kneel: loop(4, 5, (u, a) => Object.assign({}, KNEELS, { lean: 0.1 + 0.01 * a, headPitch: 0.36 + 0.02 * a }), { low: 'kneel' }), kneelDown: pose(7, [[0, S(REST)], [0.5, O(DOWNTO, { fwd: 0, lean: 0.24 })], [1, S(KNEELS)]], { secs: 0.7 }),
+      kneel: loop(4, 5, (u, a) => Object.assign({}, KNEELS, { lean: 0.98 + 0.008 * a, headPitch: 0.02 + 0.03 * a }), { low: 'kneel' }), kneelDown: pose(7, [[0, S(REST)], [0.5, O(DOWNTO, { fwd: 0, lean: 0.24 })], [1, S(KNEELS)]], { secs: 0.7 }),
       // "a nub of charcoal ... on the underside of the deck-beam" (l.4042): letters, small, the head back
       write: loop(12, 2.2, (u, a) => Object.assign({}, WRITE(-3 + 9 * u - (u > 0.92 ? 9 * (u - 0.92) / 0.08 : 0), 1.6 * sin(u * PI2 * 4), u > 0.92 ? -2 : 0))),
       // "He knelt and packed turf over two of its vents with his right hand and listened until the breathing slowed." (l.608)
-      turf: pose(22, [[0, S(KNEELS)], [0.1, S(TURF(-18, 40, 78))], [0.2, S(TURF(-10, 44, 66))], [0.28, O(TURF(-10, 44, 74), { bit: 0 })], [0.35, O(TURF(-6, 44, 65), { bit: 0 })], [0.42, O(TURF(-13, 44, 74), { bit: 0 })], [0.5, O(TURF(-13, 44, 65), { bit: 0 })], [0.62, O(TURF(-10, 42, 67), { bit: 0, headYaw: 0.75, headPitch: 0.1, lean: 0.56 })], [0.88, O(TURF(-10, 42, 67), { bit: 0, headYaw: 0.8, headPitch: 0.14, lean: 0.58 })], [1, S(KNEELS)]], { low: 'kneel' }),
+      turf: pose(22, [[0, S(KNEELS)], [0.1, S(TURF(-22, 46, 72))], [0.2, S(TURF(-10, 52, 62))], [0.28, O(TURF(-10, 52, 69), { bit: 0 })], [0.35, O(TURF(-6, 52, 59), { bit: 0 })], [0.42, O(TURF(-14, 52, 69), { bit: 0 })], [0.5, O(TURF(-14, 52, 59), { bit: 0 })], [0.62, O(TURF(-11, 52, 58), { bit: 0, headYaw: 0.8, headPitch: -0.15 })], [0.88, O(TURF(-11, 52, 58), { bit: 0, headYaw: 0.85, headPitch: -0.1, lean: 1 })], [1, S(KNEELS)]], { low: 'kneel' }),
+      seat: loop(6, 5.2, (u, a) => Object.assign({}, SEAT, { lean: 0.24 + 0.012 * a, headYaw: 0.04 * a }), { low: 'seat' }), seatDown: pose(6, [[0, S(REST)], [0.5, O(REST, { lean: 0.4, fwd: -6 }, legs(0.95, 1.2, 0.85, 1.05))], [1, S(SEAT)]], { secs: 0.6 }),
+      belt: loop(8, 1.9, (u, a) => Object.assign({}, BELT, { lean: -0.1 - 0.025 * a, sway: -1 + 0.7 * a })),
+      wall: { n: 1, keys: [[0, S(WALL)], [1, S(WALL)]] },
+      tear: pose(14, [[0, O(REST, FIST)], [0.24, S(BITE)], [0.46, O(BITE, { lean: 0.2, headPitch: 0.46 })], [0.6, S(RIP)], [0.8, S(RIP)], [1, O(HUNG, FIST, { headYaw: -0.1, headPitch: 0.12 })]]),
+      hand: loop(6, 4.6, (u, a) => Object.assign({}, HAND, { fist: 1, lean: 0.02 + 0.006 * a }), { low: 'hand' }), handDown: pose(8, [[0, S(REST)], [0.55, S(HAND)], [0.8, S(HAND)], [0.86, O(HAND, { fist: 1 })], [1, O(HAND, { fist: 1 })]], { secs: 1.2 }),
       // "his left arm locked rigid from fingertip to collarbone like a bar of iron and would not answer him at all" (l.4345)
       lock: pose(24, [[0, O(REST, L(0.5, 0.5))], [0.07, O(BAR, { lean: 0.1 }, legs(0.3, 0.3, -0.2, 0.2))], [0.2, S(BAR)], [0.32, O(BAR, { lean: 0.42, sway: 4.5 })], [0.45, O(BAR, { lean: 0.33, sway: 2 })], [0.58, O(BAR, { lean: 0.42, sway: 4 })], [0.74, O(BAR, { headPitch: 0.5 })], [0.88, O(ONEKNEE, L(0.4, 0.5))], [1, S(REST)]]),
       down: pose(14, [[0, O(REST, { lean: -0.04, headPitch: 0 })], [0.3, S(ONEKNEE)], [0.45, O(ONEKNEE, { lean: 0.42, headPitch: 0.6 })], [0.75, S(FALL)], [1, S(OVER)]], { low: 'kneel' }),
@@ -224,7 +244,7 @@ const FIGS229A = (() => {
   const STEPS = [0.12, 0.35, 0.6, 0.82, 1], lum = (v) => 0.62 + 0.62 * v, near = (v) => { let b = 0; for (let i = 1; i < STEPS.length; i++) if (Math.abs(STEPS[i] - v) < Math.abs(STEPS[b] - v)) b = i; return b; };
   // (glass is mostly seen by what light falls on it: at rest only the brightest of it gives light of its own, and the more he is roused the more of it does.
   // All of it alight, it was one white shape with no bones in it)
-  const SHOWS = [1.1, 0.72, 0.56, 0.4, 0.25], alight = (s, st) => { const g = s.glass, d = s.data, em = new Uint8Array(g.length); let any = false; for (let i = 0; i < g.length; i++) if (g[i]) { const c = d[i]; if (((c & 255) * 0.3 + (c >>> 8 & 255) * 0.5 + (c >>> 16 & 255) * 0.2) / 255 > SHOWS[st]) { em[i] = 1; any = true; } } s.emit = s._mask = any ? em : null; return s; };
+  const SHOWS = [1.1, 0.6, 0.5, 0.38, 0.25], alight = (s, st) => { const g = s.glass, d = s.data, em = new Uint8Array(g.length); let any = false; for (let i = 0; i < g.length; i++) if (g[i]) { const c = d[i]; if (((c & 255) * 0.3 + (c >>> 8 & 255) * 0.5 + (c >>> 16 & 255) * 0.2) / 255 > SHOWS[st]) { em[i] = 1; any = true; } } s.emit = s._mask = any ? em : null; return s; };
   function lights(F) {
     const MV = F.MOVES, fig = F.fig; fig.after = (s, m) => { const v = MV[m]; if (v && v.of229) return s; if (s.emit) { s.glass = s.emit; alight(s, 1); } return s; };
     fig.from = (m, i, o) => {
@@ -238,9 +258,10 @@ const FIGS229A = (() => {
   // the hand at his chest goes with the chest (it turns and leans as he walks), and is not left hanging in the air before it
   for (const F of [bare, felt]) {
     if (typeof PIXELFOLK !== 'undefined' && PIXELFOLK.BODIES) Object.assign(PIXELFOLK.BODIES[F.id], { front: -90, clear: 15 });   // (he is no breastplate, and an arm may swing behind him)
-    lights(F); const fig = F.fig, base = fig.poseFn; fig.poseFn = (q) => { const g = base(q); return (...a) => { const P = g(...a); if (q.base === 'walk') { if (q.lean) P.lean = q.lean; if (q.dash) for (const k of ['legL', 'legR']) { const g2 = P[k]; P[k] = Object.assign({}, g2, { a: g2.a * 1.75 + 0.12, k: 0.22 + g2.k * 1.25, f: g2.f * 1.1 }); } } if (q.carry > 0 && P.armL && P.armL.to) { const t = P.armL.to, H = F.B.hipZ, tw = P.twC || 0, ln = P.lean || 0, y = t[1], z = t[2] - H, x = t[0]; P.armL = Object.assign({}, P.armL, { to: [(P.sway || 0) + x * cos(tw) - y * sin(tw), (P.fwd || 0) + x * sin(tw) + y * cos(tw) + z * sin(ln), H + z * cos(ln) + (P.breath || 0)] }); } return P; }; };
+    lights(F); const fig = F.fig, base = fig.poseFn; fig.poseFn = (q) => { const g = base(q); return (...a) => { const P = g(...a); if (q.base === 'walk') { if (q.lean) P.lean = q.lean; if (q.short) P.legL = Object.assign({}, P.legL, { a: P.legL.a * q.short, k: P.legL.k * (0.5 + 0.5 * q.short) }); if (q.dash) for (const k of ['legL', 'legR']) { const g2 = P[k]; P[k] = Object.assign({}, g2, { a: g2.a * 1.75 + 0.12, k: 0.22 + g2.k * 1.25, f: g2.f * 1.1 }); } } if (q.carry > 0 && P.armL && P.armL.to) { const t = P.armL.to, H = F.B.hipZ, tw = P.twC || 0, ln = P.lean || 0, y = t[1], z = t[2] - H, x = t[0]; P.armL = Object.assign({}, P.armL, { to: [(P.sway || 0) + x * cos(tw) - y * sin(tw), (P.fwd || 0) + x * sin(tw) + y * cos(tw) + z * sin(ln), H + z * cos(ln) + (P.breath || 0)] }); } return P; }; };
   }
-  if (typeof PEOPLE229 !== 'undefined' && PEOPLE229) PEOPLE229.figure('kaelen', { MOVES: bare.MOVES, of: (e, dress) => (dress === 'sleeve' ? felt : bare), state: (e, F, mv) => (F === felt ? mv : F.named(mv, near(PEOPLE229.lit(e)), Math.round(PEOPLE229.green(e) * 2))) });
+  const ribs = () => { try { const f = G.flags; return !!(f.greening || f.escaped || f.part3 || f.part4); } catch (e) { return false; } };
+  if (typeof PEOPLE229 !== 'undefined' && PEOPLE229) PEOPLE229.figure('kaelen', { MOVES: bare.MOVES, of: (e, dress) => (dress === 'sleeve' || PEOPLE229.tearing(e) ? felt : bare), state: (e, F, mv0) => { const mv = mv0 !== 'walk' ? mv0 : PEOPLE229.kept(e) === 'hum' ? 'walkSeam' : ribs() ? 'walkRibs' : mv0; return F === felt ? mv : F.named(mv, near(PEOPLE229.lit(e)), Math.round(PEOPLE229.green(e) * 2)); } });
 
   // ================================================================ Lyra, in the painting she has had, until the new one is in (js/figs229b.js)
   // Her hands are painted over her body, so her arms cannot be cut from it and she never moves them: a painting for each thing that her
