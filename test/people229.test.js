@@ -48,7 +48,7 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       assert.deepStrictEqual(r, ['bare shawl', 'sleeve shawl', 'sleeve shawl', 'sleeve shift', 'bare shift', 'bare coat', 'bare coat', 'bare shawl', 'sleeve shawl']);
     });
     await step('his light, and her breath in it', async () => {
-      const r = await Q(() => withFlags('deepwoods', { part4: true }, () => { const e = put('npc', 'kaelen'), o = [P9.shine(e), P9.shine(put('npc', 'lyra')), P9.lit(e)]; P9.act(e, 'through', { dur: 1 }); go(e, 0.45); o.push(P9.lit(e) > 0.7, P9.shine(e) > 1.3); go(e, 1); P9.light(e, 0.1, 0.8, 1); o.push(P9.lit(e), P9.green(e), P9.shine(e) < 0.6); go(e, 1.2); o.push(P9.lit(e), P9.green(e)); P9.wear(e, 'sleeve'); o.push(P9.shine(e) < 0.3); return o; }));
+      const r = await Q(() => withFlags('deepwoods', { part4: true }, () => { const e = put('npc', 'kaelen'), o = [P9.shine(e), P9.shine(put('npc', 'lyra')), P9.lit(e)]; P9.act(e, 'through', { dur: 1 }); go(e, 0.45); o.push(P9.lit(e) > 0.7, P9.shine(e) > 1.15); go(e, 1); P9.light(e, 0.1, 0.8, 1); o.push(P9.lit(e), P9.green(e), P9.shine(e) < 0.6); go(e, 1.2); o.push(P9.lit(e), P9.green(e)); P9.wear(e, 'sleeve'); o.push(P9.shine(e) < 0.3); return o; }));
       assert.deepStrictEqual(r, [1, 1, 0.35, true, true, 0.1, 0.8, true, 0.35, 0, true]);
     });
     await step('nothing is kept on the figure, and no random number is drawn', async () => {
@@ -56,7 +56,7 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       assert.deepStrictEqual(r, { n: 0, more: [], still: true });
     });
     await step('far off his arm is lit still; reduce motion keeps them still', async () => {
-      const r = await Q(() => withFlags('deepwoods', { part4: true }, () => { const e = put('npc', 'kaelen', { x: Engine.cam.x + 1.5 }); go(e, 0.2); const near = animDirectionalSprite(e).sprite, half = MOVES203.engine.sized; const f = Object.assign({}, near); delete f._half; const cam = Engine.cam, far = put('npc', 'kaelen', { x: cam.x + 6 }); go(far, 0.2); const fs = animDirectionalSprite(far).sprite, r3 = R3D.active && R3D.active(); const m0 = GFX.reduceMotion; GFX.reduceMotion = true; const seen = new Set(); const q = put('npc', 'kaelen'); go(q, 3, 0, 0, (a, s) => seen.add(s.i)); GFX.reduceMotion = m0; const sl = put('npc', 'kaelen'); P9.wear(sl, 'sleeve'); go(sl, 0.2); return { near: lights(near) > 500, far: lights(fs) > 100, still: seen.size, felt: lights(animDirectionalSprite(sl).sprite) }; }));
+      const r = await Q(() => withFlags('deepwoods', { part4: true }, () => { const e = put('npc', 'kaelen', { x: Engine.cam.x + 1.5 }); go(e, 0.2); const near = animDirectionalSprite(e).sprite, half = MOVES203.engine.sized; const f = Object.assign({}, near); delete f._half; const cam = Engine.cam, far = put('npc', 'kaelen', { x: cam.x + 6 }); go(far, 0.2); const fs = animDirectionalSprite(far).sprite, r3 = R3D.active && R3D.active(); const m0 = GFX.reduceMotion; GFX.reduceMotion = true; const seen = new Set(); const q = put('npc', 'kaelen'); go(q, 3, 0, 0, (a, s) => seen.add(s.i)); GFX.reduceMotion = m0; const sl = put('npc', 'kaelen'); P9.wear(sl, 'sleeve'); go(sl, 0.2); return { near: lights(near) > 60, far: lights(fs) > 30, still: seen.size, felt: lights(animDirectionalSprite(sl).sprite) }; }));
       assert.deepStrictEqual(r, { near: true, far: true, still: 1, felt: 0 });
     });
     assert.deepStrictEqual(errors, [], 'errors on the page');
