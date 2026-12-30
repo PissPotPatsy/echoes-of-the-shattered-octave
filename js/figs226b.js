@@ -11,9 +11,9 @@
 //  length so that tell / whole is near this, and the picture and the harm come together.
 //    wearer    take 0.65 (its edges have reached out; after it, it is going through you)     burst 0.12 (the wall of sound)
 //    nineteen  heave 0.28 (the chain snaps taut)     reach 0.68 (the hands are at their longest)
-//    stray     sweep 0.8, chop 0.8 (checked over the floor, never on it), break 0.45 (it stops there), wrong 0.3;
+//    stray     beat 0.36 (the shaft is level), about 0.74 (the blade comes round), break 0.06 (it stops there), wrong 0.3;
 //              relieved: the step back is 0.6 to 0.71, and then the halberd is grounded
-//  Loops (by the clock, or by his steps when shown as { walk }): wearer circle; nineteen tramp; stray stand.
+//  Loops (by the clock, or by his steps when shown as { walk }): wearer circle; nineteen tramp; stray stand, mark.
 // ============================================================
 if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.FIGS.nineteen) (() => {
   const E = MOVES203.engine, FIGS = MOVES221.FIGS, sin = Math.sin, cos = Math.cos, PI2 = Math.PI * 2;
@@ -293,7 +293,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
 
   // ================================================================ the Stray in Magazine Four
   // "Operates normally for weeks, then stops mid-patrol and says a name, or a recipe, or a lullaby" (Vol II, l.508). In the figure of a
-  // Legionnaire, slower; it stops half-way "as though someone had answered" (Book One, l.660). It never dies, is never put off its feet,
+  // Legionnaire, slower; it stops "as though someone had answered" (Book One, l.660). It never dies, is never put off its feet,
   // and nothing it does touches the floor: there is powder on it.
   {
     const M = MOVES203.MOVES, W = E.W, key = 'stray', id = 'stray226', at = (mv, i) => M[mv].keys[i][1], S = (o) => Object.assign({ base: 'stand' }, o);
@@ -322,14 +322,18 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       // at its post: the halberd upright and grounded, "Its bell was tilted downward now" (l.1839), a little to one side
       const L0 = { legL: { a: 0.05, k: 0.05, f: 0 }, legR: { a: -0.04, k: 0.05, f: 0 } }, POST = (o) => S(Object.assign({ wpn: W([-23, 6, 66], [0.02, 0.03, 1], 0, 20, 0), headPitch: 0.1, headYaw: 0.08, roll: 0.2 }, L0, o));
       const PORT = (o) => S(Object.assign({ wpn: W([-20, 14, 76], [0.12, 0.1, 1], 0, 20, 0), headPitch: 0.08, roll: 0.12 }, L0, o)), step = (u, o) => ({ base: 'walk', bph: u, wpn: W([-21, 12, 74], [0.05, 0.08, 1], 0, 20, 0), headPitch: 0.1, roll: 0.12, ...o });
-      const S_UP = Object.assign({}, at('windSweep', 2), { roll: 0.1 }), S_MID = at('strikeSweep', 1), S_HIT = at('strikeSweep', 2), S_OUT = Object.assign({}, at('strikeSweep', 3), { roll: 0.1 });
-      const C_UP = Object.assign({}, at('windChop', 2), { roll: 0.08 }), C_MID = at('strikeChop', 1);
-      // the chop, caught: the shaft slants down across him, so that whoever stands in front of him sees it come and sees the blade stop a hand
-      // above the stone, his arms and back held against it
-      const CHECK = S({ wpn: W([-10, 14, 86], [-0.48, 0.6, -0.64], 1, 15), edge: -0.95, twC: -0.85, twP: -0.2, lean: 0.4, fwd: 8, headPitch: 0.3, roll: 0.06, legL: { a: 0.62, k: 0.75, f: 0 }, legR: { a: -0.42, k: 0.2, f: -0.2 } }); CHECK.wpn.side = -1;
-      const FALL = S({ wpn: W([-4, 20, 102], [-0.34, 0.86, 0.34], 1, 24), edge: -0.5, twC: -0.35, turn: -0.05, lean: 0.12, fwd: 4, headPitch: 0.24, legL: { a: 0.46, k: 0.5, f: 0 }, legR: { a: -0.36, k: 0.2, f: -0.12 } });
-      // and the one it does not finish: half-way over, and the bell goes to the side
-      const HUNG = (o) => S(Object.assign({ wpn: W([4, 6, 116], [0.3, 0.42, 0.86], 1, 24), twC: 0.3, twP: 0.08, turn: -0.2, lean: 0.02, headPitch: 0.08, legL: { a: 0.32, k: 0.3, f: 0 }, legR: { a: -0.28, k: 0.16, f: 0 } }, o));
+      const S_HIT = at('strikeSweep', 2);
+      // its beat. At the port the haft lies slanted across him; level, it is held out before him at the height of a chest, the blade away to his
+      // right, so that nothing of it is on his left: there is somebody there, or was
+      const AT_PORT = W([-15, 15, 80], [-0.5, 0.12, 0.86], 1, 24, 36), LEVEL = W([-13, 24, 88], [-1, 0.16, 0.05], 1, 24, 36); AT_PORT.side = LEVEL.side = -1;
+      const BEAT = [{ wpn: AT_PORT, headPitch: 0.08, roll: 0.1 }, { wpn: Object.assign({}, LEVEL, { M: [-14, 20, 84], d: [-0.86, 0.14, 0.5] }), edge: -0.5, headPitch: 0.1, roll: 0.1, lean: 0.05 }, { wpn: LEVEL, edge: -1, headPitch: 0.14, roll: 0.1, lean: 0.1, fwd: 2 }];
+      // about: the halberd goes down on his right shoulder and lies out behind him; and the free hand is held out from his left side, low and open
+      const HAND = { to: [31, 9, 70], pole: [0.7, -0.5, -0.3] }, SLOPE = W([-20, 17, 98], [-0.16, -0.94, 0.3], 0, 20, 34), OUT = W([-26, 8, 92], [-0.97, -0.22, 0.06], 0, 20, 34), PAST = W([-18, 20, 88], [-0.5, 0.86, 0.02], 0, 20, 30);
+      const tread = (u, o) => step(u, Object.assign({ armL: HAND, headYaw: 0.2, roll: 0.16 }, o));
+      // stopped in the middle of a pace: one foot up before him, and not yet down
+      const HUNG = (o) => S(Object.assign({ wpn: W([-21, 12, 74], [0.05, 0.08, 1], 0, 20, 0), armL: { to: [27, 4, 66], pole: [0.6, -0.6, -0.3] }, lean: 0.02, headPitch: 0.06, legL: { a: 1.05, k: 1, f: 0.2 }, legR: { a: -0.05, k: 0.07, f: 0 } }, o));
+      const loop8 = (o) => { const L = []; for (let i = 0; i < 8; i++) L.push(step(i / 8, o)); return L; }, BEATS = [].concat(...BEAT.map(loop8));
+      const STAMP = (u) => { const a = Math.max(0, sin(u * PI2)), b = Math.max(0, -sin(u * PI2)); return POST({ wpn: W([-22, 9, 70], [0.03, 0.05, 1], 0, 20, 0), headYaw: 0, roll: 0.12, sway: 1.4 * (b - a), legL: { a: 0.05 + 0.75 * a, k: 0.05 + 1.15 * a, f: 0.25 * a }, legR: { a: -0.02 + 0.75 * b, k: 0.05 + 1.15 * b, f: 0.25 * b } }); };
       const WAIT = (o) => S(Object.assign({ wpn: W([-19, 14, 74], [0.06, 0.08, 1], 0, 20, 0), headPitch: 0.2, roll: 0.5, headYaw: 0.2, sway: 1.5, legL: { a: 0.16, k: 0.16, f: 0 }, legR: { a: -0.08, k: 0.06, f: 0 } }, o));
       // (the other way from the sweep: from his right, flat, and round to his left)
       const ROUND = S({ wpn: W([8, 16, 92], [0.93, 0.36, 0.02], 1, 24), twC: 0.75, twP: 0.15, turn: -0.45, lean: 0.14, fwd: 5, headPitch: 0.05, legL: { a: 0.35, k: 0.4, f: 0 }, legR: { a: -0.4, k: 0.2, f: -0.2 } });
@@ -339,11 +343,10 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       const MOVES = {
         stand: pose(8, [[0, POST({})], [0.5, POST({ roll: 0.25, headYaw: 0.12, bph: 0.5 })], [1, POST({ bph: 1 })]], { loop: true, period: 5 }),
         walk: pose(8, [[0, step(0)], [1, step(1)]], { loop: true }),
-        // two paces of the old beat, and round, and it has forgotten what comes next
-        beat: pose(20, [[0, step(0)], [0.6, step(1)], [0.7, PORT({ turn: 0.18, headYaw: -0.2, legL: { a: 0.3, k: 0.22, f: 0 }, legR: { a: -0.22, k: 0.18, f: -0.1 } })], [0.8, PORT({ turn: 0.4, headYaw: -0.34, roll: 0.02, legL: { a: 0.24, k: 0.2, f: 0 }, legR: { a: -0.14, k: 0.16, f: 0 } })], [0.9, PORT({ turn: 0.4, headYaw: 0.14, roll: 0.24, headPitch: 0.3, legL: { a: 0.24, k: 0.2, f: 0 }, legR: { a: -0.14, k: 0.16, f: 0 } })], [1, POST({ headPitch: 0.3, roll: 0.2 })]]),
-        sweep: pose(24, [[0, PORT({})], [0.26, Object.assign({}, at('windSweep', 1), { roll: 0.12 })], [0.62, S_UP], [0.75, S_UP], [0.78, S_MID], [0.81, S_HIT], [0.87, S_OUT], [0.91, S_OUT], [1, PORT({})]], { cut: [0.75, 0.88] }),
-        chop: pose(34, [[0, PORT({})], [0.26, Object.assign({}, at('windChop', 1), { roll: 0.1 })], [0.6, C_UP], [0.7, C_UP], [0.735, C_MID], [0.765, FALL], [0.8, CHECK], [0.84, S(Object.assign({}, CHECK, { lean: 0.37 }))], [0.93, CHECK], [1, PORT({})]], { cut: [0.7, 0.805] }),
-        break: pose(16, [[0, POST({})], [0.17, Object.assign({}, at('windChop', 1), { roll: 0.08 })], [0.37, C_UP], [0.45, HUNG({ roll: 0.04 })], [0.62, HUNG({ roll: 0.46, headYaw: 0.16 })], [1, HUNG({ roll: 0.5, headYaw: 0.18 })]]),
+        beat: pose(24, BEATS.map((q, i) => [i / 23, q])),              // (the same eight steps three times: at the port, half-way, level. `choose` has which)
+        about: pose(26, [[0, step(0)], [0.2, tread(0.4, { wpn: SLOPE })], [0.68, tread(1.4, { wpn: SLOPE, twC: -0.22, turn: 0.12 })], [0.735, tread(1.5, { wpn: OUT, edge: -0.8, twC: -0.1, turn: 0.05 })], [0.79, tread(1.6, { wpn: PAST, edge: -0.5, twC: 0.3, turn: -0.2, lean: 0.06 })], [0.87, tread(1.75, { wpn: PAST, edge: -0.5, twC: 0.26, turn: -0.15, lean: 0.05 })], [1, tread(2, { wpn: SLOPE })]], { cut: [0.68, 0.8] }),
+        mark: Object.assign({ n: 8, loop: true, lin: true, period: 1.1 }, { keys: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => [i / 8, STAMP(i / 8)]) }),
+        break: pose(14, [[0, step(0.12)], [0.06, HUNG({ roll: 0.08 })], [0.3, HUNG({ roll: 0.1 })], [0.5, HUNG({ roll: 0.44, headYaw: 0.16 })], [1, HUNG({ roll: 0.5, headYaw: 0.18 })]]),
         gap: pose(20, [[0, HUNG({ roll: 0.5, headYaw: 0.18 })], [0.24, WAIT({})], [0.55, WAIT({ headPitch: 0.12 })], [0.68, WAIT({ roll: -0.3, headYaw: -0.16 })], [0.86, WAIT({ roll: -0.36, headYaw: -0.2, headPitch: 0.14 })], [1, POST({})]]),
         // "The Stray's head comes up, and the halberd comes round" (js/rift100.js)
         wrong: pose(16, [[0, WAIT({ roll: 0.1, headPitch: -0.15 })], [0.14, Object.assign({}, at('windSpin', 2), { headPitch: -0.1, roll: 0 })], [0.2, Object.assign({}, FLAT, { turn: 0.3 })], [0.3, Object.assign({}, S_HIT, { turn: 0 })], [0.42, ROUND], [0.62, Object.assign({}, ROUND, { turn: -0.55 })], [1, POST({ roll: 0.06 })]], { cut: [0.14, 0.44] }),
@@ -351,12 +354,15 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
         relieved: pose(30, [[0, WAIT({ roll: 0.1 })], [0.2, WAIT({ roll: 0.22, headPitch: 0.1 })], [0.42, WAIT({ roll: 0.06, headPitch: 0.24 })], [0.58, WAIT({ roll: 0, headPitch: 0.02 })], [0.63, PORT({ roll: 0, headPitch: 0.02, legL: { a: 0.08, k: 0.1, f: 0 }, legR: { a: -0.34, k: 0.5, f: 0 } })], [0.68, PORT({ roll: 0, headPitch: 0.04, legL: { a: 0.28, k: 0.16, f: 0 }, legR: { a: -0.22, k: 0.1, f: 0 } })], [0.73, PORT({ roll: 0, headPitch: 0.06 })], [0.92, EASE], [1, EASE]]),
         flinchBack: shudder({ lean: -0.09, headPitch: -0.06 }), flinchL: shudder({ sway: -2, headYaw: 0.2 }), flinchR: shudder({ sway: 2, headYaw: -0.16 }),
       };
-      const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn'], F = { sheet, rig, id, MOVES, marks: { sweep: 0.8, chop: 0.8, break: 0.45, wrong: 0.3 } };
+      const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn'], F = { sheet, rig, id, MOVES, marks: { beat: 0.36, about: 0.745, break: 0.06, wrong: 0.3 } };
       function choose(e, dt) {
         const V = e._m || (e._m = { mv: 'stand', t: 0, hurt0: 0, ph: 0 }); V.t += dt;
         if ((e._hurt || 0) > (V.hurt0 || 0) + 0.05) { const c = Engine.cam, rel = Math.atan2(c.y - e.y, c.x - e.x) - (Number.isFinite(e.facing) ? e.facing : 0), s = sin(rel); V.fl = Math.abs(s) < 0.45 ? 'flinchBack' : s > 0 ? 'flinchR' : 'flinchL'; V.flT = 0.32; }
         V.hurt0 = e._hurt || 0; if (V.flT > 0) V.flT -= dt; if (Number.isFinite(e.m222f) && !e.dead) e.facing = e.m222f;
         const O = typeof FIGHTS225 !== 'undefined' ? FIGHTS225.show(e) : null; let mv, u = null;
+        if (O && O.mv === 'beat') {                                        // (by the ground it covers, and lower by the clock)
+          V.ph = ((V.ph || 0) + Math.max(0.25, Math.min(3, e._spd || 0)) * dt / 1.15) % 1; if (V.mv !== 'beat') { V.mv = 'beat'; V.t = 0; } return { mv: 'beat', i: (O.u < 0.18 ? 0 : O.u < 0.33 ? 1 : 2) * 8 + Math.floor(V.ph * 8) % 8 };
+        }
         if (O && MOVES[O.mv]) { mv = O.mv; u = MOVES[mv].loop ? null : clamp(O.u, 0, 1); }
         else if (V.flT > 0) { mv = V.fl; u = 1 - V.flT / 0.32; }          // ("Your blow rings on the bell-plate. It does not stop saying the words.")
         else if ((e._spd || 0) > 0.2) { mv = O && MOVES[O.walk] ? O.walk : 'walk'; V.ph = (V.ph || 0) + (O && O.back ? -1 : 1) * e._spd * dt / 1.15; u = ((V.ph % 1) + 1) % 1; }
@@ -367,6 +373,13 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       }
       PAINTFOLK.alias(id, 'p100_stray', rig, () => !F.fig || F.fig.on !== false);
       F.fig = E.register({ key, sprite: 'p100_stray', id, MOVES, REST: W([-23, 6, 66], [0.02, 0.03, 1], 0, 20, 0), NUM, choose, sits: true, keepLast: true, dropModel: true, LT: { title: '', lead: '', empty: '', take: 'Take', all: 'Take all', leave: 'Leave', label: '' } });
+      // between the lanterns it is black on black, and which way the halberd lies is the whole of its warning: the last of the lamplight stays on
+      // the edge of it, along the upper side of every plate and of the haft (as the Office's rim, js/figs226a.js), and dimmer than a lamp shows it
+      F.fig.after = (s) => {
+        const { w, h, data: d } = s, out = d.slice(0), em = s.emit ? s.emit.slice(0) : new Uint8Array(w * h);
+        for (let y = 1; y < h; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x, p = d[i]; if (p >>> 24 < 128 || (d[i - w] >>> 24 > 100 && d[i - 1] >>> 24 > 100 && d[i + 1] >>> 24 > 100)) continue; const k = 0.75 + 0.35 * hash(x >> 1, y >> 1, 12); out[i] = rgba(Math.max(p & 255, 124 * k), Math.max(p >>> 8 & 255, 112 * k), Math.max(p >>> 16 & 255, 88 * k), p >>> 24); em[i] = 1; }
+        return Object.assign({}, s, { data: out, emit: em, _mask: em });
+      };
       numbers(F.fig, ['roll', 'edge'], MOVES203.poseFn)   /* edge: the haft turned in his hands, so that the blade shows its side */; FIGS.stray = F;
       // stood down it is no foe, but a thing in the room (js/rift100.js, 'stood'): the same figure, as `relieved` leaves it (while js/stray226.js has it in the middle of that, e.m225p, js/drowned225.js draws it)
       if (typeof animDirectionalSprite === 'function') {
