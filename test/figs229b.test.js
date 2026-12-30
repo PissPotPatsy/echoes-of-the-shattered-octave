@@ -43,7 +43,7 @@ const MOVES = 'stand walk hum sing cost whistle point breathe ground sit slate s
       assert.deepStrictEqual(r.k, ['lyraN229', 'lyraW229', 'lyraS229', 'lyraC229']); assert(r.d[1] > r.d[0] + 60, 'the blood ' + r.d);
     });
     await step('she walks with her hands in the wool, and sings with them at her sides', async () => {
-      const r = await Q(() => { const hands = (s, lo, hi) => count(s, skin, (x, y) => y > lo && y < hi), w = [], dark = (s) => count(s, (a, b, c) => a + b + c < 130, (x, y) => Math.abs(x) < 3 && y > 144 && y < 154); for (let i = 0; i < N('walk'); i++) w.push(hands(P('walk', i, 0), 60, 88)); const s = P('sing', 0, 0); return { w, low: hands(s, 66, 88), wide: [count(s, skin, (x, y) => y > 60 && y < 92 && Math.abs(x) > 36), count(s, skin, (x, y) => y > 104 && y < 128 && Math.abs(x) > 12)], mouth: dark(s) - dark(P('stand', 0, 0)) }; });
+      const r = await Q(() => { const hands = (s, lo, hi) => count(s, skin, (x, y) => y > lo && y < hi), w = [], dark = (s) => count(s, (a, b, c) => a > 26 && a < 120 && a > 1.9 * b && a > 1.7 * c, (x, y) => Math.abs(x) < 3 && y > 142 && y < 158); for (let i = 0; i < N('walk'); i++) w.push(hands(P('walk', i, 0), 60, 88)); const s = P('sing', 0, 0); return { w, low: hands(s, 66, 88), wide: [count(s, skin, (x, y) => y > 60 && y < 92 && Math.abs(x) > 36), count(s, skin, (x, y) => y > 104 && y < 128 && Math.abs(x) > 12)], mouth: dark(s) - dark(P('stand', 0, 0)) }; });
       assert(Math.max(...r.w) < 30, 'her hands are out as she walks ' + r.w); assert(r.low > 80, 'her hands are not at her sides ' + r.low); assert.deepStrictEqual(r.wide, [0, 0]); assert(r.mouth > 8, 'her mouth ' + r.mouth);
     });
     await step('singing as she goes; the third line; the whistle, and then she points', async () => {
