@@ -36,8 +36,8 @@ const STRAY226 = (() => {
   const K = OFFICE221.kit, { blow, also, heading, level, isGuest, say, tellG, SY, sfx, clamp, groundRing } = K, Q = RIFT100.Q, R = RIFT100.B, RT = RIFT100.TX;
   const B = {
     tell: 1.4, word: 0.5, dur: 1.88, wrong: 0.9, relief: 7, grace: 0.35,
-    ends: [-2.2, 2.2], line: 4.1, late: 3.2, pace: [0.7, 1.15], again: 1.5, back: 1.1,      // its nine paces: so far to either side of its post, there by the end of the line; how soon the shaft takes you again, and how far it puts you
-    slots: [[0.2, 'beat'], [4.2, 'about'], [6.1, 'about'], [7.95, 'pace'], [8.35, 'break'], [R.GAP0, 'gap']],
+    ends: [-2.2, 2.2], line: 4.1, late: 3.2, pace: [0.55, 1.15], again: 1.5, back: 1.1,      // its nine paces: so far to either side of its post, there by the end of the line; how soon the shaft takes you again, and how far it puts you
+    slots: [[0.2, 'beat'], [4.2, 'about'], [6.1, 'again'], [8.35, 'break'], [R.GAP0, 'gap']],
     down: { ahead: [0.2, 1.3], wide: 0.75, dmg: [12, 18] }, round: { reach: 2.3, from: -0.72, past: 0.74, dmg: [13, 20] },
     room: { ahead: [-0.65, 0.65], left: [0.35, 1.5], r: [0.78, 1.05], first: 0.6, mark: 0.9, ring: 0.36 }, wheel: 1.3, kegs: 1.45, near: 0.75,   // how close to it, on its left, you are let be; how wide it wheels round you; how long it takes to go about; how near powder it will not turn
   };
@@ -45,8 +45,8 @@ const STRAY226 = (() => {
     beat: 'It walks its beat, with the shaft level before it. It will not go round you. There is room at its left shoulder.', down: 'The shaft takes you in the chest and puts you back.', about: 'The halberd goes down on its right shoulder and out behind it. It is going to turn about.', under: 'The halberd comes round from behind it and into you.',
     room: 'It makes room for you on its left, and says nothing about it.', kegs: 'It looks past you at the kegs, and stops where it is.', mark: 'It is too near the kegs to turn. It marks time.', broke: 'It stops with one foot in the air, as if it had thought of something.',
   };
-  const LISTS = ['stand', 'beat', 'about', 'mark', 'break', 'gap', 'wrong', 'relieved'];
-  const DUR = { stand: 1, beat: B.line - 0.2, about: B.dur, mark: B.dur, break: R.GAP0 - 8.35, gap: R.GAP1 - R.GAP0, wrong: B.wrong, relieved: B.relief };
+  const LISTS = ['stand', 'beat', 'about', 'mark', 'break', 'gap', 'wrong', 'relieved', 'again'];   // (again: the second turn, begun with the halberd down already)
+  const DUR = { stand: 1, beat: 4, about: 1.9, again: 2.25, mark: B.dur, break: R.GAP0 - 8.35, gap: R.GAP1 - R.GAP0, wrong: B.wrong, relieved: B.relief };
   const S = { told: {}, clock: 0, stage: -1, u: 0, relief: null, st: { beats: 0, downs: 0, abouts: 0, rounds: 0, hits: 0, breaks: 0, marks: 0, held: 0, wrongs: 0, sparks: 0 } };
   const warned = {}, warnOnce = (k, e) => { if (!warned[k]) { warned[k] = true; try { console.warn('stray226: ' + k, e); } catch (_) { /* no console */ } } };
   const every = (k, s, fn) => { if (!(S.clock - S.told[k] < s)) { S.told[k] = S.clock; fn(); } };
@@ -89,11 +89,11 @@ const STRAY226 = (() => {
   function marks(e, dur, why) { S.st.marks++; every('mark', 20, () => say(TX[why || 'mark'], '', 2600)); return act(e, 'mark', { dur }); }
   const ACTS = {
     beat(e, dt, o) {
-      if (e.m226w) { if (o.soft) { wheels(e, dt); return; } e.m226w = null; }
+      e.m226w = null;
       const x = Q.stray[0] + B.ends[o.s > 0 ? 1 : 0], y = Q.stray[1], left = (x - e.x) * o.s, a = Math.atan2(y - e.y, Math.max(left, 1.2) * o.s); face(e, e.m222f + clamp(normAng(a - e.m222f), -6 * dt, 6 * dt)); beside(e, o, dt);
-      if (!o.soft && !o.said && o.t >= B.word) { o.said = true; every('beat', 20, () => say(TX.beat, 'warn', 3200)); }   // (after the line of the song, so that both can be read)
-      if (o.t >= B.tell && !o.soft) { if (!(o.t < o.next)) { const h = lands(e, 'down'); if (h === 'held') { marks(e, 0.8, 'kegs'); return; } if (h) { S.st.downs++; o.next = o.t + B.again; } } also(e, () => { if (!(o.t < o.next2) && lands(e, 'down')) o.next2 = o.t + B.again; beside(e, o, dt); }); }
-      if (left <= 0.05 && !o.soft || !clear(e.x + Math.cos(e.m222f) * 0.5, e.y + Math.sin(e.m222f) * 0.5)) { if (o.dur - o.t > 0.25) act(e, 'mark', { dur: o.dur - o.t }); return; }
+      if (!o.said && o.t >= B.word) { o.said = true; every('beat', 20, () => say(TX.beat, 'warn', 3200)); }   // (after the line of the song, so that both can be read)
+      if (o.t >= B.tell) { if (!(o.t < o.next)) { const h = lands(e, 'down'); if (h === 'held') { marks(e, 0.8, 'kegs'); return; } if (h) { S.st.downs++; o.next = o.t + B.again; } } also(e, () => { if (!(o.t < o.next2) && lands(e, 'down')) o.next2 = o.t + B.again; beside(e, o, dt); }); }
+      if (left <= 0.05 || !clear(e.x + Math.cos(e.m222f) * 0.5, e.y + Math.sin(e.m222f) * 0.5)) { if (o.dur - o.t > 0.6) act(e, 'mark', { dur: o.dur - o.t }); return; }
       if (Math.abs(normAng(a - e.m222f)) > 0.8) return; const s = o.v * dt; moveWithSlide(e, Math.cos(e.m222f) * s, Math.sin(e.m222f) * s, e);
     },
     // 1.4 s on the spot, the halberd down on its shoulder and out behind; then the blade comes round, and it goes about
@@ -103,6 +103,7 @@ const STRAY226 = (() => {
     },
     mark(e, dt) { wheels(e, dt); },
   };
+  ACTS.again = ACTS.about;
   // round whom it goes about: whoever is at its left shoulder, or the place where nobody is. From (x, y), going h
   function turning(e, x, y, h) {
     const p = { x: e.x, y: e.y, m222f: h }; p.x = x; p.y = y; const w = places().map((c) => as(p, c.x, c.y)).find(roomy), r = w ? clamp(w.d, B.room.r[0], B.room.r[1]) : B.room.r[0], b = w ? h + w.a : h - Math.PI / 2, a0 = b + Math.PI;
@@ -112,10 +113,10 @@ const STRAY226 = (() => {
     const q = e.m226w; if (!q) return; const w = Math.min(1, q.w + dt / B.wheel), t = q.a0 - Math.PI * w, x = q.x + Math.cos(t) * q.r, y = q.y + Math.sin(t) * q.r; if (solidAt(x, y, e)) return;
     q.w = w; e.x = x; e.y = y; face(e, t - Math.PI / 2 + q.d * (1 - w)); if (w >= 1) e.m226w = null;
   }
-  function abouts(e) {
+  function abouts(e, k, dur) {
     const q = e.m226w, t = q && q.a0 - Math.PI, c = q ? turning(e, q.x + Math.cos(t) * q.r, q.y + Math.sin(t) * q.r, t - Math.PI / 2) : turning(e, e.x, e.y, e.m222f);
-    for (let i = 0; i <= 16; i++) { const a = i / 8 * Math.PI; if (!clear(c.x + Math.cos(a) * c.r, c.y + Math.sin(a) * c.r)) return marks(e, B.dur); }
-    S.st.abouts++; every('about', 14, () => say(TX.about, 'warn', 2200)); return act(e, 'about');
+    for (let i = 0; i <= 16; i++) { const a = i / 8 * Math.PI; if (!clear(c.x + Math.cos(a) * c.r, c.y + Math.sin(a) * c.r)) return marks(e, dur); }
+    S.st.abouts++; every('about', 14, () => say(TX.about, 'warn', 2200)); return act(e, k, { dur });
   }
 
   function step(e, dt) {
@@ -125,10 +126,9 @@ const STRAY226 = (() => {
     const k = s[1];
     if (k === 'beat') {   // to the other end of its nine paces. From the middle of them, where it stopped: to the end you are nearer
       const at = e.x - Q.stray[0], way = Math.abs(at) > 0.6 ? -Math.sign(at) : Math.sign(cam().x - e.x) || 1, L = Math.abs(Q.stray[0] + B.ends[way > 0 ? 1 : 0] - e.x);
-      S.st.beats++; act(e, 'beat', { s: way, dur: B.line - u, v: clamp(L / (B.line - u - 0.2), B.pace[0], B.pace[1]) }); return true;
+      S.st.beats++; act(e, 'beat', { s: way, dur: 4.2 - u, v: clamp(L / (B.line - u - 0.2), B.pace[0], B.pace[1]) }); return true;
     }
-    if (k === 'about') { abouts(e); return true; }
-    if (k === 'pace') { act(e, 'beat', { s: Math.cos(e.m222f) >= 0 ? 1 : -1, soft: true, dur: 0.4, v: 0.9 }); return true; }
+    if (k === 'about' || k === 'again') { abouts(e, k, (k === 'about' ? 6.1 : 8.35) - u); return true; }   // (each runs up to the next, so that the halberd is never put up between them)
     if (k === 'break') { S.st.breaks++; act(e, 'break', { dur: Math.max(0.5, R.GAP0 - u) }); every('broke', 40, () => say(TX.broke, 'good', 2600)); return true; }
     act(e, 'gap', { dur: Math.max(0.5, R.GAP1 - u) }); return true;
   }
@@ -137,13 +137,20 @@ const STRAY226 = (() => {
   function wrong(e) { if (!alive(e)) return; S.st.wrongs++; e.m226w = null; face(e, Math.atan2(cam().y - e.y, cam().x - e.x)); act(e, 'wrong'); sfx('swing', { twoHanded: true }); }
 
   // ---------------------------------------------------------------- the place at its left shoulder, on the floor where somebody used to walk
-  // where it is now (on a guest's page too: it goes by the way the Stray is turned), or null when it is not walking
+  // where it is now (on a guest's page too: it goes by the way the Stray is turned), or null when you are not in the magazine with it
   function place(e) {
-    const o = alive(e) && doing(e), h = e && e.m222f; if (!o || !/^(beat|about|mark)$/.test(o.k) || !Number.isFinite(h)) return null; const q = e.m226w; return q ? { x: q.x, y: q.y } : { x: e.x + Math.sin(h) * B.room.mark, y: e.y - Math.cos(h) * B.room.mark };
+    const o = alive(e) && doing(e), h = e && e.m222f; if (!o || /^(wrong|relieved)$/.test(o.k) || !Number.isFinite(h) || !inMag(cam().x, cam().y)) return null; const q = e.m226w; return q ? { x: q.x, y: q.y } : { x: e.x + Math.sin(h) * B.room.mark, y: e.y - Math.cos(h) * B.room.mark };
+  }
+  // it is in view from the first line until you have fallen in: on the floor, brighter as you come near it; and when it is too near your feet to be
+  // seen, or out to one side, a short arc at the edge of the view, that way
+  function edgeOf(p) {
+    const c = cam(), a = normAng(Math.atan2(p.y - c.y, p.x - c.x) - c.dir), d = hyp(p.x - c.x, p.y - c.y), s = K.toView(p.x, p.y, K.ground(p.x, p.y)); if (d < 0.35 || (Math.abs(a) < 0.7 && (s ? s.x > 0 && s.x < VW && s.y < VIEW_H - 4 : d > 1.8))) return null;   // (s is null before the first picture is drawn)
+    return Math.abs(a) < 0.62 ? { x: VW * (0.5 + 0.62 * a), y: VIEW_H } : Math.abs(a) > 2.5 ? { x: VW / 2, y: VIEW_H } : { x: a < 0 ? 0 : VW, y: VIEW_H * 0.8 };
   }
   function draw() {
     if (G.mapId !== RIFT100.HALLS || G.state === 'title' || typeof Engine === 'undefined' || !Engine.ctx) return; const e = G.ents.find((q) => q._p100 === 'stray'), p = e && place(e), c = cam(); if (!p || hyp(e.x - c.x, e.y - c.y) > 9) return;
-    const ctx = Engine.ctx, on = inRoom(e, c.x, c.y) ? 1 : 0.62; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); groundRing(ctx, p.x, p.y, B.room.ring, on, [['#1a1409', 2.8, 0.5], ['#e6d6a4', 1.2, 0.9]]); ctx.restore();
+    const ctx = Engine.ctx, d = hyp(p.x - c.x, p.y - c.y), al = clamp(1.15 - d / 5, 0.4, 1), cols = [['#140e05', 3.4 + al, 0.7], ['#fff2c4', 1.2 + al, 1]], k = VIEW_H / 200, q = inRoom(e, c.x, c.y) ? null : edgeOf(p); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); groundRing(ctx, p.x, p.y, B.room.ring, al, cols);
+    if (q) for (const [col, w, a] of cols) { ctx.globalAlpha = a * al; ctx.strokeStyle = col; ctx.lineWidth = w * k; ctx.beginPath(); ctx.ellipse(q.x, q.y, (q.y === VIEW_H ? 30 : 11) * k, (q.y === VIEW_H ? 11 : 30) * k, 0, 0, Math.PI * 2); ctx.stroke(); } ctx.restore();
   }
 
   // ---------------------------------------------------------------- stood down
@@ -173,7 +180,7 @@ const STRAY226 = (() => {
     const sy = SY(); if (sy && sy.extend) sy.extend('s226f', { host: () => (S.relief ? Math.round(S.relief.t * 10) / 10 : 0), guest: (v) => { if (typeof v !== 'number' || !(v > 0) || v > B.relief || G.mapId !== RIFT100.HALLS) return; const g = stood(); if (g && (!g.m225p || Math.abs(DROWNED225.clock - g.m225p.T0 - v) > 1)) pose(g, v); } });
     FIGHTS225.add('stray', { step, code, heard, show, LISTS });
   }
-  const api = { step, show, code, heard, wrong, relieve, powder, inRoom, place, reset, kindOf, S, B, TX, LISTS, DUR };
+  const api = { step, show, code, heard, wrong, relieve, powder, inRoom, place, edgeOf, reset, kindOf, S, B, TX, LISTS, DUR };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return api;
 })();

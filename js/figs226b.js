@@ -11,7 +11,7 @@
 //  length so that tell / whole is near this, and the picture and the harm come together.
 //    wearer    take 0.65 (its edges have reached out; after it, it is going through you)     burst 0.12 (the wall of sound)
 //    nineteen  heave 0.28 (the chain snaps taut)     reach 0.68 (the hands are at their longest)
-//    stray     beat 0.36 (the shaft is level), about 0.74 (the blade comes round), break 0.06 (it stops there), wrong 0.3;
+//    stray     beat 0.36 (the shaft is level), about 0.74 and again 0.62 (the blade comes round), break 0.06 (it stops there), wrong 0.3;
 //              relieved: the step back is 0.6 to 0.71, and then the halberd is grounded
 //  Loops (by the clock, or by his steps when shown as { walk }): wearer circle; nineteen tramp; stray stand, mark.
 // ============================================================
@@ -314,6 +314,9 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
           } else if (o === named('head')) { const q = 30 + 0.42 * l, d = hash(x, y >> 1, 8) < 0.14 ? 14 : 0; data[i] = rgba(mix(q, r, 0.12) + d - 1, mix(q, g, 0.12) + d + 1, mix(q, b, 0.12) + d + 6, 255); }
           else if (r > b + 10 || l > 118) { const q = l > 118 ? 90 + 0.35 * (l - 118) : l * 0.9 + 4; data[i] = rgba(q - 3, q, q + 8, 255); }   // (the brass edges and the last of the polish)
         }
+        // from his left, where you walk, he was a flat board: the bell is as deep as it is wide, and the breast and the shoulders are filled out
+        const deep = (n, k, lift) => { const o = named(n); if (o < 0) return; let cap = 0; for (let y = 0; y < H; y++) { let a = -1, b = -1; for (let x = 0; x < W0; x++) if (owner[y * MW + x] === o) { if (a < 0) a = x; b = x; } if (a < 0) continue; const c = (a + b) / 2, r = (b - a) / 2 + 1; for (let x = a; x <= b; x++) { const i = y * MW + x; if (owner[i] !== o) continue; const t = k * Math.sqrt(Math.max(0, r * r - (x - c) * (x - c))) * (lift ? lift(y / K) : 1); thick[i] = Math.max(thick[i], t); cap = Math.max(cap, thick[i]); } } parts[o].cap = Math.max(parts[o].cap, cap + 1); };
+        deep('head', 0.97); deep('torso', 0.86, (y) => 0.86 + 0.18 * Math.exp(-(((y - 56) / 9) ** 2))); deep('pelvis', 0.84); deep('armUR', 1.1); deep('armUL', 1.1); deep('thighR', 1); deep('thighL', 1);
         // scraps cut off with the arms and the haft, which would float beside them
         const seen = new Uint8Array(MW * H), lots = []; for (let y0 = 0; y0 < H; y0++) for (let x0 = 0; x0 < W0; x0++) {
           const i0 = y0 * MW + x0, o = owner[i0]; if (o < 0 || seen[i0]) continue; const L = [i0]; seen[i0] = 1;
@@ -323,21 +326,22 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       };
       const rig = Object.assign({}, base, { pose: 'legionnaire', touch, bones: (T, P, c) => { tilt(T, P, c); if (P.edge && T.weapon) T.weapon = Object.assign({}, T.weapon, { R: c.mm(T.weapon.R, c.rz(P.edge)) }); } }), sheet = { key, sprite: 'p100_stray', faces: true, w: 66, rig, J: base.J };
       // at its post: the halberd upright and grounded, "Its bell was tilted downward now" (l.1839), a little to one side
-      const L0 = { legL: { a: 0.05, k: 0.05, f: 0 }, legR: { a: -0.04, k: 0.05, f: 0 } }, POST = (o) => S(Object.assign({ wpn: W([-23, 6, 66], [0.02, 0.03, 1], 0, 20, 0), headPitch: 0.1, headYaw: 0.08, roll: 0.2 }, L0, o));
-      const PORT = (o) => S(Object.assign({ wpn: W([-20, 14, 76], [0.12, 0.1, 1], 0, 20, 0), headPitch: 0.08, roll: 0.12 }, L0, o)), step = (u, o) => ({ base: 'walk', bph: u, wpn: W([-21, 12, 74], [0.05, 0.08, 1], 0, 20, 0), headPitch: 0.1, roll: 0.12, ...o });
+      const L0 = { legL: { a: 0.05, k: 0.05, f: 0 }, legR: { a: -0.04, k: 0.05, f: 0 } }, POST = (o) => S(Object.assign({ wpn: W([-23, 6, 66], [0.02, 0.03, 1], 0, 20, 0), edge: -0.7, headPitch: 0.1, headYaw: 0.08, roll: 0.2 }, L0, o));   // (edge: the blade turned between his front and his left, so that it is a halberd from both)
+      const PORT = (o) => S(Object.assign({ wpn: W([-20, 14, 76], [0.12, 0.1, 1], 0, 20, 0), edge: -0.7, headPitch: 0.08, roll: 0.12 }, L0, o)), step = (u, o) => ({ base: 'walk', bph: u, wpn: W([-21, 12, 74], [0.05, 0.08, 1], 0, 20, 0), edge: -0.7, headPitch: 0.1, roll: 0.12, ...o });
       const S_HIT = at('strikeSweep', 2);
       // its beat. At the port the haft lies slanted across him; level, it is held out before him at the height of a chest, the blade away to his
       // right, so that nothing of it is on his left: there is somebody there, or was
       const AT_PORT = W([-15, 15, 80], [-0.5, 0.12, 0.86], 1, 24, 36), LEVEL = W([-13, 24, 88], [-1, 0.16, 0.05], 1, 24, 36); AT_PORT.side = LEVEL.side = -1;
-      const BEAT = [{ wpn: AT_PORT, headPitch: 0.08, roll: 0.1 }, { wpn: Object.assign({}, LEVEL, { M: [-14, 20, 84], d: [-0.86, 0.14, 0.5] }), edge: -0.5, headPitch: 0.1, roll: 0.1, lean: 0.05 }, { wpn: LEVEL, edge: -1, headPitch: 0.14, roll: 0.1, lean: 0.1, fwd: 2 }];
+      const BEAT = [{ wpn: AT_PORT, edge: -0.7, headPitch: 0.08, roll: 0.1 }, { wpn: Object.assign({}, LEVEL, { M: [-14, 20, 84], d: [-0.86, 0.14, 0.5] }), edge: -0.85, headPitch: 0.1, roll: 0.1, lean: 0.05 }, { wpn: LEVEL, edge: -1, headPitch: 0.14, roll: 0.1, lean: 0.1, fwd: 2 }];
       // about: the halberd goes down on his right shoulder and lies out behind him; and the free hand is held out from his left side, low and open
       const HAND = { to: [31, 9, 70], pole: [0.7, -0.5, -0.3] }, SLOPE = W([-20, 17, 98], [-0.16, -0.94, 0.3], 0, 20, 34), OUT = W([-26, 8, 92], [-0.97, -0.22, 0.06], 0, 20, 34), PAST = W([-18, 20, 88], [-0.5, 0.86, 0.02], 0, 20, 30);
+      const DOWN = { wpn: SLOPE, edge: -1.05 }, WOUND = { wpn: SLOPE, edge: -1.05, twC: -0.22, turn: 0.12 }, ROUNDED = { wpn: OUT, edge: -1, twC: -0.1, turn: 0.05 }, OVER = { wpn: PAST, edge: -0.9, twC: 0.28, turn: -0.18, lean: 0.06 };
       const tread = (u, o) => step(u, Object.assign({ armL: HAND, headYaw: 0.2, roll: 0.16 }, o));
       // stopped in the middle of a pace: one foot up before him, and not yet down
-      const HUNG = (o) => S(Object.assign({ wpn: W([-21, 12, 74], [0.05, 0.08, 1], 0, 20, 0), armL: { to: [27, 4, 66], pole: [0.6, -0.6, -0.3] }, lean: 0.02, headPitch: 0.06, legL: { a: 1.05, k: 1, f: 0.2 }, legR: { a: -0.05, k: 0.07, f: 0 } }, o));
+      const HUNG = (o) => S(Object.assign({ wpn: W([-20, 18, 74], [0.05, 0.3, 0.95], 0, 20, 0), edge: -0.7, armL: { to: [27, 12, 68], pole: [0.6, -0.6, -0.3] }, lean: 0.26, fwd: 7, headPitch: 0.1, legL: { a: 1.05, k: 1, f: 0.2 }, legR: { a: -0.05, k: 0.07, f: 0 } }, o));
       const loop8 = (o) => { const L = []; for (let i = 0; i < 8; i++) L.push(step(i / 8, o)); return L; }, BEATS = [].concat(...BEAT.map(loop8));
       const STAMP = (u) => { const a = Math.max(0, sin(u * PI2)), b = Math.max(0, -sin(u * PI2)); return POST({ wpn: W([-22, 9, 70], [0.03, 0.05, 1], 0, 20, 0), headYaw: 0, roll: 0.12, sway: 1.4 * (b - a), legL: { a: 0.05 + 0.75 * a, k: 0.05 + 1.15 * a, f: 0.25 * a }, legR: { a: -0.02 + 0.75 * b, k: 0.05 + 1.15 * b, f: 0.25 * b } }); };
-      const WAIT = (o) => S(Object.assign({ wpn: W([-19, 14, 74], [0.06, 0.08, 1], 0, 20, 0), headPitch: 0.2, roll: 0.5, headYaw: 0.2, sway: 1.5, legL: { a: 0.16, k: 0.16, f: 0 }, legR: { a: -0.08, k: 0.06, f: 0 } }, o));
+      const WAIT = (o) => S(Object.assign({ wpn: W([-19, 14, 74], [0.06, 0.08, 1], 0, 20, 0), edge: -0.7, headPitch: 0.2, roll: 0.5, headYaw: 0.2, sway: 1.5, legL: { a: 0.16, k: 0.16, f: 0 }, legR: { a: -0.08, k: 0.06, f: 0 } }, o));
       // (the other way from the sweep: from his right, flat, and round to his left)
       const ROUND = S({ wpn: W([8, 16, 92], [0.93, 0.36, 0.02], 1, 24), twC: 0.75, twP: 0.15, turn: -0.45, lean: 0.14, fwd: 5, headPitch: 0.05, legL: { a: 0.35, k: 0.4, f: 0 }, legR: { a: -0.4, k: 0.2, f: -0.2 } });
       const FLAT = at('strikeSpin', 1), pose = (n, keys, x) => Object.assign({ n, keys }, x || {});
@@ -347,17 +351,18 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
         stand: pose(8, [[0, POST({})], [0.5, POST({ roll: 0.25, headYaw: 0.12, bph: 0.5 })], [1, POST({ bph: 1 })]], { loop: true, period: 5 }),
         walk: pose(8, [[0, step(0)], [1, step(1)]], { loop: true }),
         beat: pose(24, BEATS.map((q, i) => [i / 23, q])),              // (the same eight steps three times: at the port, half-way, level. `choose` has which)
-        about: pose(26, [[0, step(0)], [0.2, tread(0.4, { wpn: SLOPE })], [0.68, tread(1.4, { wpn: SLOPE, twC: -0.22, turn: 0.12 })], [0.735, tread(1.5, { wpn: OUT, edge: -0.8, twC: -0.1, turn: 0.05 })], [0.79, tread(1.6, { wpn: PAST, edge: -0.5, twC: 0.3, turn: -0.2, lean: 0.06 })], [0.87, tread(1.75, { wpn: PAST, edge: -0.5, twC: 0.26, turn: -0.15, lean: 0.05 })], [1, tread(2, { wpn: SLOPE })]], { cut: [0.68, 0.8] }),
+        about: pose(26, [[0, step(0, BEAT[2])], [0.2, tread(0.4, DOWN)], [0.68, tread(1.4, WOUND)], [0.735, tread(1.5, ROUNDED)], [0.79, tread(1.6, OVER)], [0.87, tread(1.75, OVER)], [1, tread(2, DOWN)]], { cut: [0.68, 0.8] }),
+        again: pose(30, [[0, tread(0, DOWN)], [0.56, tread(1.3, WOUND)], [0.62, tread(1.4, ROUNDED)], [0.665, tread(1.5, OVER)], [0.75, tread(1.75, OVER)], [1, step(2.3)]], { cut: [0.56, 0.68] }),   // (the second: the halberd is down already, and goes up only at the end of it)
         mark: Object.assign({ n: 8, loop: true, lin: true, period: 1.1 }, { keys: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => [i / 8, STAMP(i / 8)]) }),
-        break: pose(14, [[0, step(0.12)], [0.06, HUNG({ roll: 0.08 })], [0.3, HUNG({ roll: 0.1 })], [0.5, HUNG({ roll: 0.44, headYaw: 0.16 })], [1, HUNG({ roll: 0.5, headYaw: 0.18 })]]),
-        gap: pose(20, [[0, HUNG({ roll: 0.5, headYaw: 0.18 })], [0.24, WAIT({})], [0.55, WAIT({ headPitch: 0.12 })], [0.68, WAIT({ roll: -0.3, headYaw: -0.16 })], [0.86, WAIT({ roll: -0.36, headYaw: -0.2, headPitch: 0.14 })], [1, POST({})]]),
+        break: pose(14, [[0, step(0.12)], [0.06, HUNG({ roll: 0.08 })], [0.2, HUNG({ roll: 0.1, lean: 0.3 })], [0.42, HUNG({ roll: 0.5, headYaw: 0.16, headPitch: 0.4 })], [1, HUNG({ roll: 0.58, headYaw: 0.18, headPitch: 0.44, sway: 1.5 })]]),
+        gap: pose(20, [[0, HUNG({ roll: 0.58, headYaw: 0.18, headPitch: 0.44, sway: 1.5 })], [0.24, WAIT({})], [0.55, WAIT({ headPitch: 0.12 })], [0.68, WAIT({ roll: -0.3, headYaw: -0.16 })], [0.86, WAIT({ roll: -0.36, headYaw: -0.2, headPitch: 0.14 })], [1, POST({})]]),
         // "The Stray's head comes up, and the halberd comes round" (js/rift100.js)
         wrong: pose(16, [[0, WAIT({ roll: 0.1, headPitch: -0.15 })], [0.14, Object.assign({}, at('windSpin', 2), { headPitch: -0.1, roll: 0 })], [0.2, Object.assign({}, FLAT, { turn: 0.3 })], [0.3, Object.assign({}, S_HIT, { turn: 0 })], [0.42, ROUND], [0.62, Object.assign({}, ROUND, { turn: -0.55 })], [1, POST({ roll: 0.06 })]], { cut: [0.14, 0.44] }),
         // relieved: a step back from the powder, and the halberd's foot set down as one sets down a sleeping child
         relieved: pose(30, [[0, WAIT({ roll: 0.1 })], [0.2, WAIT({ roll: 0.22, headPitch: 0.1 })], [0.42, WAIT({ roll: 0.06, headPitch: 0.24 })], [0.58, WAIT({ roll: 0, headPitch: 0.02 })], [0.63, PORT({ roll: 0, headPitch: 0.02, legL: { a: 0.08, k: 0.1, f: 0 }, legR: { a: -0.34, k: 0.5, f: 0 } })], [0.68, PORT({ roll: 0, headPitch: 0.04, legL: { a: 0.28, k: 0.16, f: 0 }, legR: { a: -0.22, k: 0.1, f: 0 } })], [0.73, PORT({ roll: 0, headPitch: 0.06 })], [0.92, EASE], [1, EASE]]),
         flinchBack: shudder({ lean: -0.09, headPitch: -0.06 }), flinchL: shudder({ sway: -2, headYaw: 0.2 }), flinchR: shudder({ sway: 2, headYaw: -0.16 }),
       };
-      const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn'], F = { sheet, rig, id, MOVES, marks: { beat: 0.36, about: 0.745, break: 0.06, wrong: 0.3 } };
+      const NUM = ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn'], F = { sheet, rig, id, MOVES, marks: { beat: 0.36, about: 0.745, again: 0.625, break: 0.06, wrong: 0.3 } }, LIT = [2.4, 4];   // (how near a lantern it is taken down, and how far from one it is in the dark)
       function choose(e, dt) {
         const V = e._m || (e._m = { mv: 'stand', t: 0, hurt0: 0, ph: 0 }); V.t += dt;
         if ((e._hurt || 0) > (V.hurt0 || 0) + 0.05) { const c = Engine.cam, rel = Math.atan2(c.y - e.y, c.x - e.x) - (Number.isFinite(e.facing) ? e.facing : 0), s = sin(rel); V.fl = Math.abs(s) < 0.45 ? 'flinchBack' : s > 0 ? 'flinchR' : 'flinchL'; V.flT = 0.32; }
@@ -376,13 +381,20 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       }
       PAINTFOLK.alias(id, 'p100_stray', rig, () => !F.fig || F.fig.on !== false);
       F.fig = E.register({ key, sprite: 'p100_stray', id, MOVES, REST: W([-23, 6, 66], [0.02, 0.03, 1], 0, 20, 0), NUM, choose, sits: true, keepLast: true, dropModel: true, LT: { title: '', lead: '', empty: '', take: 'Take', all: 'Take all', leave: 'Leave', label: '' } });
-      // between the lanterns it is black on black, and which way the halberd lies is the whole of its warning: the last of the lamplight stays on
-      // the edge of it, along the upper side of every plate and of the haft (as the Office's rim, js/figs226a.js), and dimmer than a lamp shows it
-      F.fig.after = (s) => {
-        const { w, h, data: d } = s, out = d.slice(0), em = s.emit ? s.emit.slice(0) : new Uint8Array(w * h);
-        for (let y = 1; y < h; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x, p = d[i]; if (p >>> 24 < 128 || (d[i - w] >>> 24 > 100 && d[i - 1] >>> 24 > 100 && d[i + 1] >>> 24 > 100)) continue; const k = 0.75 + 0.35 * hash(x >> 1, y >> 1, 12); out[i] = rgba(Math.max(p & 255, 124 * k), Math.max(p >>> 8 & 255, 112 * k), Math.max(p >>> 16 & 255, 88 * k), p >>> 24); em[i] = 1; }
+      // it goes from the dark between the lanterns to a pace from one of them, and there it was a pale cut-out. So each picture is had three ways, by
+      // how far off the nearest lantern is: (D) in the dark, where which way the halberd lies is the whole of its warning, the last of the lamplight stays
+      // on the upper side of every plate and of the haft (as the Office's rim, js/figs226a.js); in the half-light it is as painted; (N) close by a lantern the paint is
+      // taken down, as the eye does with it, so that the pewter is still pewter
+      for (const m of Object.keys(MOVES)) { MOVES[m + 'D'] = MOVES[m]; MOVES[m + 'N'] = MOVES[m]; }
+      F.fig.after = (s, m) => {
+        const L = m[m.length - 1]; if (L !== 'D' && L !== 'N') return s; const { w, h, data: d } = s, out = d.slice(0);
+        if (L === 'N') { for (let i = 0; i < d.length; i++) { const p = d[i]; if (!(p >>> 24)) continue; const r = p & 255, g = p >>> 8 & 255, b = p >>> 16 & 255, l = (r * 0.3 + g * 0.59 + b * 0.11) / 255, k = 0.3 + 0.12 * l; out[i] = rgba(r * k * 0.95, g * k, b * k * 1.12, p >>> 24); } return Object.assign({}, s, { data: out }); }
+        const em = s.emit ? s.emit.slice(0) : new Uint8Array(w * h);
+        for (let y = 1; y < h; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x, p = d[i]; if (p >>> 24 < 128 || (d[i - w] >>> 24 > 100 && d[i - 1] >>> 24 > 100 && d[i + 1] >>> 24 > 100)) continue; const k = 0.55 + 0.35 * hash(x >> 1, y >> 1, 12); out[i] = rgba(Math.max(p & 255, 116 * k), Math.max(p >>> 8 & 255, 108 * k), Math.max(p >>> 16 & 255, 90 * k), p >>> 24); em[i] = 1; }
         return Object.assign({}, s, { data: out, emit: em, _mask: em });
       };
+      const lamps = { map: null, L: [] }, near = (e) => { if (lamps.map !== G.map) { lamps.map = G.map; lamps.L = G.ents.filter((q) => q && q.sprite === 'p100_lantern').map((q) => [q.x, q.y]); } let d = 99; for (const q of lamps.L) d = Math.min(d, Math.hypot(q[0] - e.x, q[1] - e.y)); return d; }, had = F.fig.choose;
+      F.fig.choose = (e, dt) => { const r = had(e, dt), V = e._m; if (!r || !V || !MOVES[r.mv + 'D']) return r; const d = near(e), s = V.lit || ''; V.lit = d < (s === 'N' ? LIT[0] + 0.25 : LIT[0]) ? 'N' : d > (s === 'D' ? LIT[1] - 0.25 : LIT[1]) ? 'D' : ''; return { mv: r.mv + V.lit, i: r.i }; };
       numbers(F.fig, ['roll', 'edge'], MOVES203.poseFn)   /* edge: the haft turned in his hands, so that the blade shows its side */; FIGS.stray = F;
       // stood down it is no foe, but a thing in the room (js/rift100.js, 'stood'): the same figure, as `relieved` leaves it (while js/stray226.js has it in the middle of that, e.m225p, js/drowned225.js draws it)
       if (typeof animDirectionalSprite === 'function') {
