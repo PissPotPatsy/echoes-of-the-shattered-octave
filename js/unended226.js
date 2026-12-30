@@ -182,7 +182,7 @@ const UNENDED226 = (() => {
   // where one of you is now: the next ring, if it is time for one
   function leaves(o, dt) {
     const c = cam(), k = guestTurn() ? 'guest' : 'host', L = o.L[k] || (o.L[k] = { x: c.x, y: c.y, t: B.every }); L.t += dt; if (L.t < B.every && Math.hypot(c.x - L.x, c.y - L.y) < B.apart) return;
-    L.x = c.x; L.y = c.y; L.t = 0; if (level({ x: c.x, y: c.y }) && floorGoes(c.x, c.y) && !o.H.some((h) => Math.hypot(h.x - c.x, h.y - c.y) < 0.5)) o.H.push({ x: c.x, y: c.y, t: 0 });
+    L.x = c.x; L.y = c.y; L.t = 0; if (level({ x: c.x, y: c.y }) && floorGoes(c.x, c.y) && !o.H.some((h) => Math.hypot(h.x - c.x, h.y - c.y) < B.hole)) o.H.push({ x: c.x, y: c.y, t: 0 });   // (only what would have him already will do instead: beside a hole nobody stands safe)
   }
   // the hands: they hold for a moment, and whatever happens they let go (a swing; the part, or it, ending; death; another map; a partner gone)
   const HOLD = { host: { t: 0, g: 0 }, guest: { t: 0, g: 0, froze: false } };
@@ -190,6 +190,11 @@ const UNENDED226 = (() => {
   function letGo(k) {
     const R = HOLD[k]; R.t = 0; R.g = B.grace; if (!R.froze) return; R.froze = false;
     try { if (!(SEIZE205.G2.by || PRESS219.G2.by)) SY().setGuestFrozen(false); } catch (err) { /* none */ }   // (someone else may have hold of the partner still)
+  }
+  // the first of the part opens where he can see it, a few steps before him and to the left, while he is told of it: he has it once before his eyes
+  function first(e, o) {
+    const c = cam(), k = guestTurn() ? 'guest' : 'host'; if (o.F[k]) return; o.F[k] = 1;
+    for (const r of [2.3, 1.9, 2.7]) for (const a of [-0.3, -0.15, 0.2, -0.45, 0]) { const x = c.x + Math.cos(c.dir + a) * r, y = c.y + Math.sin(c.dir + a) * r; if (clear(x, y) && floorGoes(x, y) && los(c.x, c.y, x, y) && Math.hypot(x - e.x, y - e.y) > 0.9) { o.H.push({ x, y, t: 0 }); return; } }
   }
   function fallsIn(o) {
     const k = guestTurn() ? 'guest' : 'host', R = HOLD[k], c = cam(); if (R.t > 0 || R.g > 0 || G.dead || !o.H.some((h) => h.t >= B.ring && Math.hypot(h.x - c.x, h.y - c.y) <= B.hole)) return;
@@ -205,9 +210,9 @@ const UNENDED226 = (() => {
   const PART = {
     // for the one who is gone
     gone(e, o, dt, real, P) {
-      facing(e, heading(e)); if (!o.H) { o.H = []; o.L = {}; } let open = 0; for (const h of o.H) { const was = h.t; h.t += dt; if (h.t >= B.ring) { open++; if (was < B.ring) st.opened++; } } for (; open > B.most; open--) o.H.shift();
-      if (P.i !== 0 || o.t >= o.dur) { e.m226 = null; return; } if (o.t < B.draw) return;
-      const on = () => { if (e.m226 !== o || G.dead || !within(e)) return; leaves(o, dt); fallsIn(o); }; on(); also(e, on);
+      facing(e, heading(e)); if (!o.H) { o.H = []; o.L = {}; o.F = {}; } let open = 0; for (const h of o.H) { const was = h.t; h.t += dt; if (h.t >= B.ring) { open++; if (was < B.ring) st.opened++; } } for (; open > B.most; open--) o.H.shift();
+      if (P.i !== 0 || o.t >= o.dur) { e.m226 = null; return; }
+      const on = () => { if (e.m226 !== o || G.dead || !within(e)) return; if (o.t < B.draw) first(e, o); else leaves(o, dt); fallsIn(o); }; on(); also(e, on);
     },
     // for the one who is left
     left(e, o, dt, real, P) {
@@ -301,16 +306,18 @@ const UNENDED226 = (() => {
   function from(e, fn) { let was = null, on = false; try { was = SPATIAL.current; SPATIAL.current = e; on = true; } catch (err) { /* not placed */ } try { fn(); } finally { if (on) SPATIAL.current = was; } }
   const heardOpen = new Set();
   let gloom = 0;                                                   // how dark it is now, 0 to 1, as this page shows it
+  // while it names it has a little light about it, the colour of the ring at the pillar's foot: the far corners are as black as it is. Most as its hands come together
+  const SHINE = [0, 0, 0]; function shine(o) { const q = nth(o.t)[1], k = 0.55 + 0.45 * smooth((q - B.there + 0.25) / 0.35) * (1 - smooth((q - B.shut - 0.12) / 0.18)); SHINE[0] = 66 * k; SHINE[1] = 53 * k; SHINE[2] = 30 * k; return SHINE; }
   function pages(dt) {
     let want = 0;
     for (const e of G.ents) {
-      if (!kindOf(e)) continue; const o = alive(e) ? doing(e) : null; if (!o) { e._m226s = null; continue; }
+      if (!kindOf(e)) continue; const o = alive(e) ? doing(e) : null; e.lightCol = o && o.k === 'name' ? shine(o) : null; if (!o) { e._m226s = null; continue; }
       if (!e._m226s || e._m226s.k !== o.k || o.t < e._m226s.t - 0.5) e._m226s = { k: o.k, i: 0, t: 0 }; const s = e._m226s, N = NOTES[o.k]; s.t = o.t;
       while (N && s.i < N.length && o.t >= N[s.i][0]) { const [, hz, d] = N[s.i++]; if (away(e) < 14) from(o.k === 'name' && o.x != null ? { x: o.x, y: o.y } : e, () => sfx('song', hz, d)); }   // (the name is sung to a pillar, and is heard from there)
       if (o.k === 'cover' && within(e)) { const t = o.t, end = o.dur - B.lifts; want = t < B.dip ? 0.4 * t / B.dip : t < B.dip + 1 ? 0.4 + 0.6 * (t - B.dip) : t < end ? 1 : clamp((o.dur - t) / B.lifts, 0, 1); if (t > B.dip && lit(cam().x, cam().y)) want *= 0.6; }
     }
     if (isGuest()) for (const h of far.h) h.t = h.open ? Math.max(B.ring, h.t + dt) : Math.min(B.ring - 0.01, h.t + dt);
-    for (const h of holes()) { const k = h.x.toFixed(2) + h.y.toFixed(2); if (h.open && !heardOpen.has(k)) { heardOpen.add(k); if (Math.hypot(h.x - cam().x, h.y - cam().y) < 8) from(h, () => sfx('song', 58, 0.35)); } } if (heardOpen.size && !holes().length) heardOpen.clear();
+    for (const h of holes()) { const k = h.x.toFixed(2) + h.y.toFixed(2); if (h.open && !heardOpen.has(k)) { heardOpen.add(k); if (Math.hypot(h.x - cam().x, h.y - cam().y) < 8) from(h, () => { sfx('song', 131, 0.2); sfx('song', 98, 0.5); }); } } if (heardOpen.size && !holes().length) heardOpen.clear();
     gloom += clamp(want - gloom, -2 * dt, 2 * dt); if (gloom < 0.004) gloom = 0;
   }
   const seen = () => { let v = null; try { v = PHONE131.full() ? PHONE131.vis() : null; } catch (e) { v = null; } return { phone: !!v, x0: Math.max(0, v ? v.x0 : 0) + 2, x1: Math.min(VW, v ? v.x1 : VW) - 2, y0: Math.max(0, v ? v.y0 : 0) + 2, y1: Math.min(VIEW_H, v ? v.y1 : VIEW_H) }; };
@@ -353,9 +360,11 @@ const UNENDED226 = (() => {
     if (o.x == null) return; const q = nth(o.t)[1], u = clamp(q / B.shut, 0, 1), fade = q < B.shut ? 1 : clamp(1 - (q - B.shut) / (B.say - B.shut), 0, 1); if (!edge) { groundRing(ctx, o.x, o.y, B.round, fade, [['#140d06', 2.8, 0.6], ['#f3d9a4', 1.3, 0.95]]); groundRing(ctx, o.x, o.y, Math.max(0.6, B.round * (1 - 0.7 * u)), fade, [['#f3d9a4', 0.8, 0.6]]); }
     const c = cam(), a = Math.atan2(c.y - o.y, c.x - o.x), d = Math.hypot(c.x - o.x, c.y - o.y), near = Math.min(1.1, d * 0.5), v = seen(), p = toView(o.x + Math.cos(a) * near, o.y + Math.sin(a) * near, ground(o.x, o.y) + 0.12), name = nameNow(e), turn = normAng(Math.atan2(o.y - c.y, o.x - c.x) - c.dir);
     const on = p && Math.abs(turn) < 1.2 && p.x > v.x0 && p.x < v.x1; if (on === !!edge) return; const size = on ? clamp(52 / Math.max(1, p.depth), 9, 15) : 10; ctx.font = size.toFixed(1) + 'px "Alegreya SC", serif'; ctx.textBaseline = 'middle'; ctx.textAlign = on ? 'center' : turn < 0 ? 'left' : 'right';
-    const w = ctx.measureText(name).width / 2, x = on ? clamp(p.x, v.x0 + w, v.x1 - w) : turn < 0 ? v.x0 + 9 : v.x1 - 9, y = on ? clamp(p.y, v.y0 + 40, v.y1 - 22) : (v.y0 + v.y1) * 0.56;
+    // clear of your sword hand, and of a phone's buttons: out of the right third below the middle. It slides along the ring, and no further than it must
+    const w = ctx.measureText(name).width / 2, lim = v.x0 + (v.x1 - v.x0) * 0.66 - w; let at = p, x = turn < 0 ? v.x0 + 9 : v.x1 - 9, y = v.y0 + (v.y1 - v.y0) * (turn < 0 ? 0.56 : 0.36), aside = !on;
+    if (on) { for (let i = 1; at.x > lim && i <= 14; i++) { const b = a + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.22, z = toView(o.x + Math.cos(b) * near, o.y + Math.sin(b) * near, ground(o.x, o.y) + 0.12); if (z && z.x < at.x) at = z; } x = clamp(at.x, v.x0 + w, lim); y = clamp(at.y, v.y0 + 40, v.y1 - 22); aside = at.x - x > 24; }
     ctx.globalAlpha = 0.85 * fade; ctx.fillStyle = '#05040a'; ctx.fillText(name, x + 0.7, y + 0.8); ctx.globalAlpha = fade; ctx.fillStyle = '#f3d9a4'; ctx.fillText(name, x, y);
-    if (!on) { const k = turn < 0 ? -1 : 1, X = k < 0 ? v.x0 + 2 : v.x1 - 2; ctx.beginPath(); ctx.moveTo(X, y); ctx.lineTo(X - k * 4.5, y - 3.5); ctx.lineTo(X - k * 4.5, y + 3.5); ctx.closePath(); ctx.fill(); } ctx.globalAlpha = 1;
+    if (aside) { const k = turn < 0 && !on ? -1 : 1, X = on ? x + w + 8 : k < 0 ? v.x0 + 2 : v.x1 - 2; ctx.beginPath(); ctx.moveTo(X, y); ctx.lineTo(X - k * 4.5, y - 3.5); ctx.lineTo(X - k * 4.5, y + 3.5); ctx.closePath(); ctx.fill(); } ctx.globalAlpha = 1;
   }
   const behind = (fn) => { if (typeof BODY21 === 'object' && BODY21 && BODY21.under) BODY21.under(fn); else fn(Engine.ctx); };   // behind your own hands, in either view (js/body21.js)
   function draw() {
@@ -377,7 +386,7 @@ const UNENDED226 = (() => {
     while (later.length) { const [t, k, ms, one] = later.shift(); try { msg(t, k || '', ms || 2600); } catch (e) { /* no HUD */ } if (!one && k !== 'voice') tellG(t, k); }   // (msg sends the guest what is in 'voice' already: js/sync19.js)
     for (const e of G.ents) { if (e._m226r !== undefined) thick(e); if (alive(e)) whole(e); }
   }
-  function reset() { hold = 0; gloom = 0; later.length = 0; far = none(); heardOpen.clear(); for (const k of ['host', 'guest']) { letGo(k); HOLD[k].g = 0; } for (const k in told) delete told[k]; try { for (const e of G.ents) if (kindOf(e)) { if (e._m226r !== undefined) { e.radius = e._m226r; delete e._m226r; } e.m226 = e.m226m = e._m226g = e._m226s = e.m222f = null; } } catch (err) { /* no world */ } }
+  function reset() { hold = 0; gloom = 0; later.length = 0; far = none(); heardOpen.clear(); for (const k of ['host', 'guest']) { letGo(k); HOLD[k].g = 0; } for (const k in told) delete told[k]; try { for (const e of G.ents) if (kindOf(e)) { if (e._m226r !== undefined) { e.radius = e._m226r; delete e._m226r; } e.lightCol = e.m226 = e.m226m = e._m226g = e._m226s = e.m222f = null; } } catch (err) { /* no world */ } }
   function wire() {
     const _eu = enemyUpdate; enemyUpdate = function (e) { if (alive(e)) { try { before(e); } catch (err) { warnOnce('before', err); } } return _eu.apply(this, arguments); };
     const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.state === 'play' && G.map && G.player) { if (!isGuest()) tick(dt); pages(dt); } } catch (e) { warnOnce('tick', e); } return r; };

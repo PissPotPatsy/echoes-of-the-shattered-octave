@@ -95,6 +95,8 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
         cut('ta' + i, 2 * t.w + 3, half + 3, [t.w + 1.5, 1.5], (x, y) => leaf(x - t.w - 1.5, Math.max(0, y - 1.5))); cut('tb' + i, 2 * t.w + 3, half + 2, [t.w + 1.5, 1.5], (x, y) => leaf(x - t.w - 1.5, y - 1.5 + half)); });
       // a little light of its own, in two strengths: along the lip of the bell and down the edges of the crack, and in the bones of its hands
       // (at rest only a thread of it: the last line of the lip, and a little of the bone)
+      // (and a third, of the hands alone, for the moment they close)
+      for (const s of ['R', 'L']) { cut('hl2' + s, 22, 58, s === 'R' ? [15, 1] : [7, 1], (x, y) => { x += s === 'R' ? 0 : 74; y += 97; const c = at(x, y); return c && y > 103 && bone(x, y) && Math.max(c & 255, c >>> 8 & 255) > 40 ? [rgb((c & 255) * 1.35 + 18, (c >>> 8 & 255) * 1.3 + 14, (c >>> 16 & 255) * 1.15 + 6), 2.9] : null; }); lit('hl2' + s); }
       for (const k of [0, 1]) {
         const lamp = (c, by) => (Math.max(c & 255, c >>> 8 & 255) < 58 ? 0 : dim(c, by));
         cut('rim' + k, 32, 38, [16, 41], (x, y) => { x += 32; y += 1; const c = at(x, y), lip = k ? y > 24.5 && y < 33.5 : y > 28.4 && y < 31, cr = k && Math.abs(x - 48.5) < 5 && y > 5; if (!c || y > 33.5 || Math.abs(x - 48) > hw(y) || !(lip || cr)) return null; const q = lamp(c, k ? (lip ? 0.95 : 0.8) : 0.92); return q ? [q, oval(x, y, hw(y), 0.98) + 0.7] : null; }); lit('rim' + k);
@@ -121,7 +123,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
       const front = (x, y, f) => add(placed(c, tor, V(x, y)), mv(tor.R, [0, f * K, 0])), sing = P.sing || 0;
       FACES.forEach(([x, y], i) => { const open = sing > 0 && sin(w * 1.7 + i * 2.3) > 1 - 2 * sing, go = burst, at = front(x, y, 14.6 - Math.abs(x - 48) * 0.35 + 34 * go), d = (i * 5) % 8; at[0] += go * 46 * K * cos(d * 0.8); at[2] += go * K * (30 + 40 * sin(d * 0.8 + 0.4)); put((open ? 'fo' : 'fs') + i, mm(tor.R, mm(rx(open ? -0.14 : 0), ry(0.1 * sin(w + i)))), at, Math.max(0, go * 1.7 - 0.7)); });
       const cr = P.cr || 0; if (cr) { const k = cr > 1.5 ? 1 : 0; put('ct' + k, tor.R, tor.c, torn); put('ch' + k, T.head.R, T.head.c); }
-      { const k = (P.lum || 0) >= 0.5 ? 1 : 0; put('rim' + k, T.head.R, T.head.c, torn); if (torn < 0.05) for (const s of ['R', 'L']) { const f = T['armF' + s]; put('hl' + k + s, f.R, f.c); } }
+      { const k = (P.lum || 0) >= 0.5 ? 1 : 0; put('rim' + k, T.head.R, T.head.c, torn); if (torn < 0.05) for (const s of ['R', 'L']) { const f = T['armF' + s]; put('hl' + (P.lum > 1.5 ? 2 : k) + s, f.R, f.c); } }
       const lineOf = (s) => { const e = T['armU' + s], f = T['armF' + s], a = e.c, b = f.c, h = placed(c, f, V(...J['hand' + s])); return { a, b, h }; }, AR = { R: lineOf('R'), L: lineOf('L') };
       for (const s of ['R', 'L']) { const A = AR[s], sg = s === 'R' ? -1 : 1, d = nrm(c.sub(A.b, A.a)); put('drape' + s, along(nrm([d[0] * 0.18 + sg * 0.12 * out, d[1] * 0.25 - trail * 0.5, -1]), nrm([0.2 * sg, 1, 0])), A.b, torn);
         if (wing >= 0.5) {   // the sheet runs from the shoulder out along the arm; thrown over, it hangs from both hands before it, from the middle out
@@ -174,7 +176,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
           away: mk(9, 2, [[0, REST], [0.5, H({ sing: 0, lean: 0.16, headPitch: 0.4, sink: 0 }, [12, 6, -64])], [1, H({ sing: 0, lean: 0.2, headPitch: 0.86, sink: 3 }, [9, 5, -66])]]),
           left: LEFT(1), leftB: LEFT(-1),
           walkleft: drift(8, 1, { trail: 0.7, lean: 0.13, sing: 0, headPitch: 0.12 }, (u) => [14, 2, -64], (u) => [2 + 2 * sin(u * 2 * PI), 54, -14]),
-          name: mk(20, 6, NAME, LUM), lower: mk(18, 7, [[0, REST], [0.26, BOW], [0.4, Object.assign({}, BOW, { sink: 9, puddle: 1 })], [0.66, GONE], [1, GONE]]),
+          name: mk(20, 6, NAME, { also: { lum: (u) => (u > 0.7 && u < 0.97 ? 2 : 1) } }), lower: mk(18, 7, [[0, REST], [0.26, BOW], [0.4, Object.assign({}, BOW, { sink: 9, puddle: 1 })], [0.66, GONE], [1, GONE]]),
           rise: mk(16, 9, [[0, Object.assign({}, REACH, { sink: 236 })], [0.12, REACH], [0.3, BURST], [0.5, BURST], [1, REST]], LUM),
           cover: mk(30, 22, [[0, REST], [0.14, WIDE({ wing: 0.45, out: 0.4, sink: -9 })], [0.27, WIDE()], [0.36, WIDE({ sink: -18 })], [0.52, OVER], [0.7, Object.assign({}, OVER, { sink: -9, sway: 2 })], [0.91, OVER], [0.96, WIDE({ wing: 0.3, out: 0.3, sink: -6 })], [1, REST]], LUM),
           wait: still(mk(21, 0.8, [[0, REST], [0.1, HARK()], [1, HARK()]]), 0.1),
