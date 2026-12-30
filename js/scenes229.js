@@ -73,7 +73,7 @@ const SCENES229 = (() => {
     // (l.6172). He sits turned from her ("not looking at Lyra", the game's own words; the wreck behind him)
     'npc:kaelen_dw': (e) => {
       const dawn = F().herald_come && !F().herald_answered;
-      return { k: dawn ? 'dawn' : 'sits', keep: 'sit', face: talking(e) ? null : -0.4, round: dawn ? 11 : 19, loop: [[4, 'string', 5]], far: dawn ? 0 : 3 };
+      return { k: dawn ? 'dawn' : 'sits', keep: 'sit', face: talking(e) ? null : -0.4, round: dawn ? 11 : 19, loop: [[4, 'string', 4]], far: dawn ? 0 : 3 };
     },
 
     // ---- 2 · the Greening (Day 11): js/greening44.js
@@ -118,13 +118,14 @@ const SCENES229 = (() => {
     // ---- 4 · the clearing (Day 2). "The second clamp was running hot. He knelt and packed turf over two of its vents with his right
     // hand and listened until the breathing slowed. The glass hand he kept against his chest" (l.608)
     // The clamps are the clearing's own (js/touches76.js): the fourth is two steps from where he stands. He goes to it, sees to it, and comes back
-    // to his place [PROPOSED: two steps, once in 26 seconds]; not while you are with him, and never while you walk them yourself for the day
+    // to his place [PROPOSED: two steps, once in 26 seconds]; never while you walk them yourself for the day
     'npc:kaelen': (e, o) => {
       if (G.mapId !== 'clearing') return null; if (talking(e)) return { k: 'talk' };
       const c = find('_p76', 'clamp3'); if (!o.home) o.home = [13.5, 16.5];
-      if (!c || c.hidden || off(e) < 2.2 || M(() => TOUCHES76.job())) return { k: 'home', to: o.home, v: 0.9 };
+      if (off(e) < 2.2) return { k: 'waits' };                 // you come up to him: he is on his feet, where he is
+      if (!c || c.hidden || M(() => TOUCHES76.job())) return { k: 'home', to: o.home, v: 0.9 };
       o.t = ((o.t || 0) + o.dt) % 26; const go = o.t > 5 && o.t < 16, by = [c.x - 0.4, c.y - 0.62], there = dist(e.x, e.y, by[0], by[1]) < 0.05;
-      return go ? { k: there ? 'clamp' : 'to the clamp', to: by, v: 0.9, face: there ? toward(e, c.x, c.y) : null, once: there ? [[0.3, 'turf', 7.5]] : null } : { k: 'home', to: o.home, v: 0.9 };
+      return go ? { k: there ? 'clamp' : 'to the clamp', to: by, v: 0.9, keep: there ? 'kneel' : '', face: there ? toward(e, c.x, c.y) : null, once: there ? [[0.8, 'turf', 5]] : null } : { k: 'home', to: o.home, v: 0.9 };
     },
 
     // ---- 5 · Whisper-Grove (Days 16, 17). "She wiped the slate with her cuff and wrote again, harder" (l.4249)
@@ -179,9 +180,9 @@ const SCENES229 = (() => {
       const near = S.hounds().map((h) => [dist(h.x, h.y, e.x, e.y), h]).sort((a, b) => a[0] - b[0])[0], f = near ? toward(e, near[1].x, near[1].y) : null;
       if (s === 2 || R.step < 2) return { k: 'stands', face: s === 2 ? toward(e, 13.3, 6.2) : f };
       // "tore the felt sleeve off his left arm with his teeth" (l.1584); "went into the nearest hound's flank and through it" (l.1590),
-      // begun so that the fist is through as the scene takes the hound (at 3.4)
+      // begun so that the fist is in it (a third of the blow, js/figs229a.js MARKS) as the scene takes the hound (at 3.4)
       if (F().p48_drew) return { k: 'drew', wear: 'bare', face: toward(e, cam().x, cam().y), once: [[0, 'above'], [0.9, 'look', 2.6]] };   // l.1606, l.1618
-      if (s === 3 && R.step === 2) return R.ft < 3.05 ? { k: 'bares', wear: 'bare', face: f, once: [[0, 'tear', 0.9]] } : { k: 'through', wear: 'bare', face: f, once: [[0, 'through']] };
+      if (s === 3 && R.step === 2) return R.ft < 3.16 ? { k: 'bares', wear: 'bare', face: f, once: [[0, 'tear', 0.9]] } : { k: 'through', wear: 'bare', face: f, once: [[0, 'through']] };
       return { k: 'before the bar', wear: 'bare', face: f, once: s === 3 ? [[0.35, 'back']] : null };
     },
     '_s229:lyra': (e, o) => standin(o),

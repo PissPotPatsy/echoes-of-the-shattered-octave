@@ -112,12 +112,12 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
       T.fresh({}); T.go('lyra_house'); T.step(2); const h = T.npc('lyra'); out.house = T.acts(h, 15.5).join(); out.shawl = PEOPLE229.dress(h) === 'shawl';
       T.go('clearing', 16.5, 17.5); T.step(2); const k = T.npc('kaelen'), c = T.find('_p76', 'clamp3'); let far = 0; out.turf = []; for (let i = 0; i < 540; i++) { T.step(1); const d = Math.hypot(k.x - 13.5, k.y - 16.5); far = Math.max(far, d); if (T.a(k).mv === 'turf' && !out.turf.length) out.turf.push(+Math.hypot(k.x - c.x, k.y - c.y).toFixed(2)); }
       out.home = far > 0.5 && far < 1.4 && Math.hypot(k.x - 13.5, k.y - 16.5) < 0.01; out.bare = PEOPLE229.dress(k) === 'bare';
-      T.until(() => T.a(k).k === 'to the clamp', 600); T.at(k.x + 1.5, k.y); T.step(40); out.waits = !T.a(k).mv && Math.hypot(k.x - 13.5, k.y - 16.5) < 0.01; return out;
+      T.until(() => T.a(k).mv === 'turf', 800); T.at(k.x + 1.5, k.y); const x0 = k.x, y0 = k.y; T.step(60); out.waits = !T.a(k).mv && k.x === x0 && k.y === y0; T.at(k.x + 6, k.y); T.step(300); out.waits = out.waits && Math.hypot(k.x - 13.5, k.y - 16.5) < 0.01; return out;
     });
     check(r.map && r.hums === 'hum' && r.not === '' && /slate,wipe/.test(r.slate), 'Whisper-Grove: he hums for his ribs only when he thinks no one is listening; she writes');
     check(r.house === 'hum' && r.shawl, 'her house: something in her hands, and the Narrow under it; her mother\'s shawl');
     check(r.turf.length && r.turf[0] < 0.9 && r.home && r.bare, 'the clearing: he goes the two steps to the fourth clamp and packs it with turf, his arm bare, and comes back to his place');
-    check(r.waits, 'and you come up to him: he is at his own place, on his feet');
+    check(r.waits, 'you come up to him at it: he is on his feet and does not walk off; leave him, and he goes back to his place');
 
     // ---- the ship
     r = await ev(() => {
@@ -157,7 +157,7 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
       G.tod = 20.01 / 24; T.step(1); const flags = () => JSON.stringify([G.flags, G.journal.length, G.player.hp, G.noise]); BOAR48.way('kids'); T.shut(); T.step(1); let same = true; const own = () => { const a = flags(), t = SCENES229.tick; t(0.01); same = same && flags() === a; }; out.own = ly().y < 2 && ly().hidden && !!SCENES229.standIn();
       T.until(() => { own(); return BOAR48.R.ci >= 5; }, 400); const s = SCENES229.standIn(), d = T.find('_p48', 'davin'); T.step(1); out.five = !!s && T.a(s).keep === 'heart' && Math.hypot(s.x - d.x, s.y - d.y) < 1.1 && !T.a(ka()).keep; out.flags = same;
       T.until(() => BOAR48.R.step >= 2 && BOAR48.stage() === 3, 500); T.step(1); out.bares = PEOPLE229.dress(ka()) === 'bare' && T.a(ka()).mv === 'tear' && T.a(SCENES229.standIn()).k === 'pulled';
-      let u = -1, blocked = 0; T.until(() => { const x = SCENES229.standIn(); if (x && G.map.isBlocked(x.x | 0, x.y | 0)) blocked++; const nw = PEOPLE229.now(ka()); if (nw && nw.mv === 'through') u = nw.u; return BOAR48.R.step >= 3; }, 200); out.u = u; out.lands = u > 0.3 && u < 0.8;
+      let u = -1, blocked = 0; T.until(() => { const x = SCENES229.standIn(); if (x && G.map.isBlocked(x.x | 0, x.y | 0)) blocked++; const nw = PEOPLE229.now(ka()); if (nw && nw.mv === 'through') u = nw.u; return BOAR48.R.step >= 3; }, 200); out.u = u; out.lands = Math.abs(u - FIGS229A.MARKS.through) < 0.12;
       T.until(() => BOAR48.stage() === 4, 200); const st0 = G.state; T.idle(20); T.shut(); T.step(12); out.bar = !SCENES229.standIn() && !ly().hidden && T.a(ly()).keep === 'hush' && !blocked; out.blocked = blocked;
       BOAR48.drew('vane'); T.idle(2); out.above = T.a(ka()).mv === 'above'; T.idle(24); out.look = T.a(ka()).mv === 'look'; out.st0 = st0; T.shut(); return out;
     });
