@@ -268,7 +268,7 @@ const SLAG228 = (() => {
     };
     const _up = update; update = function (dt) {
       const r = _up.apply(this, arguments);
-      try { if (G.state === 'play' && dt > 0 && G.map && G.player) { tick(dt); if (isGuest()) { const p = prompt(); if (p && G.hint != null && G.hint.indexOf(p) < 0) { G.hint += (G.hint ? ' · ' : '') + p; const el = document.getElementById('hint'); if (el) el.textContent = G.hint; } } } } catch (e) { warnOnce('tick', e); } return r;
+      try { if (G.map) for (const [e, q] of stood) if (e.m227.if && !wants(e.m227.if)) { const i = G.ents.indexOf(q); if (i >= 0) G.ents.splice(i, 1); stood.delete(e); } if (G.state === 'play' && dt > 0 && G.map && G.player) { tick(dt); if (isGuest()) { const p = prompt(); if (p && G.hint != null && G.hint.indexOf(p) < 0) { G.hint += (G.hint ? ' · ' : '') + p; const el = document.getElementById('hint'); if (el) el.textContent = G.hint; } } } } catch (e) { warnOnce('tick', e); } return r;
     };
     if (typeof DROWNED225 !== 'undefined' && DROWNED225 && DROWNED225.prompt) { const _p = DROWNED225.prompt; DROWNED225.prompt = function () { return prompt() || _p.apply(this, arguments); }; }   // (js/game.js asks it for the line under the crosshair)
     const _dh = drawHUD; drawHUD = function () { try { draw(); } catch (e) { warnOnce('draw', e); } return _dh.apply(this, arguments); };
