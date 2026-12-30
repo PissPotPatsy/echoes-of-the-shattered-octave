@@ -1,6 +1,8 @@
 # SPOILERS: continuity sheets for the ending
 
 > **This gives away the ending.** One sheet for each new chapter, made by its writer: who is where, who is hurt, who knows what. Then the two cold readers' reports. A few names were changed after some sheets were written; **the chapters are right**.
+>
+> *30 December 2026, late:* every chapter here has since had a line edit, a second reading, cuts and a proof. The sheets for Book Five Chapters Four, Five and Fifteen are corrected below where the chapters were remade, or the sheet was wrong. The other sheets, and the cold readers' reports, are left as records, and so are their word counts and grades.
 
 ---
 
@@ -226,13 +228,15 @@ Aurelian said to Sable *I am against it*, beating time to the hymn. She did not 
 
 **Ends.** About hour 38. *Equity*, under way south from Veridia for the Veil-house: Sable asleep. Ilias walking on the ballast, dark side, hat on.
 
-**Wounds.** Tobiah: left knuckles split (Ilias's handkerchief on them), burn reopened, right arm strapped, two or three toes of the left foot dead for good. Ilias: nose broken, two black eyes, his coat gone from the shoulder-blades down (front and lapels whole). Echo IV must have the nose; he means to tell Merrial that a young man hit him.
+**Wounds.** Tobiah: left knuckles split (Ilias's handkerchief on them), burn reopened, right arm strapped, three toes of the left foot gone (he has seven toes). **Sable: her voice is gone for good, drawn by a hound; only breath, and some consonants; a round white mark on her throat, the size of a button.** Ilias: nose broken, two black eyes, his coat gone from the shoulder-blades down (front and lapels whole). Echo IV must have the nose; he means to tell Merrial that a young man hit him.
 
 **Objects.** Kettle and **two** tin cups to Tobiah (the third was bowled at the hounds). Ballast: seven pigs left. Tobiah's signed Vance is destroyed, with the whole roster written in it; he dropped it to catch Ilias by the sleeve. Sable's Ledger has: *Marren*, put down at Veridia, and "the stair".
 
+**Dead.** **Yunis**, an old man in a goatskin coat, four teeth, the last of the line of *Keeps goats*. He greased the rings with a brush, twice a year; his mark is on the second wall with a hundred and three strokes after it. He sat a day and a night on the first ring under five sleeping hounds; scraped his brush on the bronze to call them off Sable, and lost the use of a hand; was pulled loose by Tobiah, and left a foot in its boot; and undid Tobiah's fingers ten yards from the stair, when his buckle rang. A hound has his voice. *Leave go.* His **fourteen goats** were let out of the pen by Ilias with the boat-hook. Sable has written him down: *that he had kept it going*.
+
 **The Tomb.** Seven bronze rings on their own momentum since the breath, stopping. Each wall is a lathe, with an arm that cuts the marks. Ring 5 (Dawnday) stopped seven years ago; its last mark is one deep one with a tail, unread. While they watch, ring 6 (Driftday) is cut twice, with a wait between, and starts up. (Bessa, Ch 2; they do not know.) The box is the off-watch bunk.
 
-**Who knows.** All three: who the Architects were; the standing order; the fifth-ring clause. Tobiah has not sent the last by chime. Sable says that she will tell Lyra. Both know Ilias sold them. He did **not** say that Aurelian knows, or anything of "I am against it".
+**Who knows.** All three: who the Architects were; the standing order; the fifth-ring clause. Tobiah has not sent the last by chime. Sable says that she will tell Lyra. Both know Ilias sold them. Ilias had told them that the old man never comes up, in any thread, and that it was the trying that did it. He did **not** say that Aurelian knows, or anything of "I am against it".
 
 **Exact lines to echo.** *Each to be asked, on its own day, aloud, by whoever is passing; and waited for. Of its own day only. The rest hold it up.* / *He will know what day it is.* / Sent: ASK EACH ON ITS DAY. IF IT SAYS NO LET IT. / "She has it with the milk in last. I'm afraid that it's all I know about her."
 
@@ -259,9 +263,9 @@ Aurelian said to Sable *I am against it*, beating time to the hymn. She did not 
 
 **Left behind.** **Mrs Tressel**, stopped, standing on the west parapet with the ship's mop, tied by Wren to a lamp-ring. She is on stone. Wake her at sunrise if anybody passes.
 
-**Dead.** Corley, deck-hand, by the fifth ball. Hap has ten men now. **Sim, the fireman:** the sword does not carry the points; he jumps and does, the car's step breaks his back, and he is gone from the snow when they come round. The baker fires.
+**Dead.** Bates, deck-hand, by the fifth ball. Hap has ten men now. **Sim, the fireman's lad:** he leaves his fire and holds the strap while Aurelian draws the Colonel's sword out of the wall; the last ball breaks his wrist, so that he cannot go back along the ledge; the sword does not carry the points; he jumps and does, the car's step breaks his back, and he is gone from the snow when they come round. The baker fires.
 
-***Small Hours.*** Number two tank gone, half her lift, binnacle broken, ballast overboard. Two miles an hour.
+***Small Hours.*** Number two tank gone, half her lift, binnacle broken off and over the side, ballast overboard. Two miles an hour.
 
 **Wounds.** Aurelian: cut over the eye (hail); one rib; a new burn down the inside of the left forearm, across I AM A. Casimir has every one of them. He did the arm, holding on to a red-hot lamp to keep his son from falling; both palms are skinned.
 
@@ -526,11 +530,11 @@ Aurelian said to Sable *I am against it*, beating time to the hymn. She did not 
 
 **New.** Dorran Sedge's limed field; Gil, bad at letters; the old woman of the ninth tier; Harriet Penrice (the woman in grey of b5-14, and Sable's first entry). Thessa (B4b) is Heat's asker, now 15; Tansy Loveday sings; Tobiah's rail. *I MINDED THE LEEF.* The leaf: one, on Tib's mother's tree; twenty-four others bare.
 
-**The house.** Kitchen 12 by 16; doors ten feet; thirteen stairs, ninth worn; forty-one beds, and one with a pillow. Lyra paces it in the field, then has it built under the Spire.
+**The house.** Kitchen 12 by 16; doors ten feet; thirteen stairs; forty-one beds, and one with a pillow. (*Mind the ninth. It's worn* is said by Colan on the bottom step of the big stair, in the Spire, and of that stair. A house built that year has no worn tread.) Lyra paces it in the field, then has it built under the Spire.
 
 **The marks.** Two each Dawnday, cut by Sable. Forty-three pairs, then tonight's. The third (one stroke, with a tail) has never been cut. One entire breath on the Longest Night.
 
-**Who knows what.** Mags says Sable's name (never given to the reader). Sable has her name and nothing else; she comes to the Ledger as a stranger. Lyra alone hears the low note under 528, on the step. She has told Sable that his heart can be heard; not what was in her palm, which is not mentioned.
+**Who knows what.** Mags says Sable's name (never given to the reader). Sable has her name and nothing else, and no voice, only breath; she comes to the Ledger as a stranger. She has looked up the mark on her throat, and found Yunis. Lyra alone hears the low note under 528, on the step. She has told Sable that his heart can be heard; not what was in her palm, which is not mentioned.
 
 **Lines.** "*Present*." / *TELL ME WHEN* / "Do you want to put it down?" / ***Not yet.*** / "Can we do it *again?*" / "He did it again. It was wrong." / "She let it stand."
 
@@ -611,8 +615,8 @@ The other seven chapters have their rude person already: Mrs Tressel, Bessa and 
 **Checked, and they hold:** 53, then 52; the ring on the Cay (the count of twenty-six with one too many in it is exact); Bessa's hour in 2, the sixth ring in 4, Casimir's soup in 5; the slate from Hap to Aurelian to Jory to Ward; the ground under Nine in 7 and 8; Tobiah's two bad arms.
 
 ## Not mended, and how I would
-- **5 is lucky five times**: the sword, the points, the cook, Jory, Mrs Lunt. Let one thing miss.
-- **4 is snug.** Cut four lines of the board, and let Sable be wrong once.
+- **5 is lucky five times**: the sword, the points, the cook, Jory, Mrs Lunt. Let one thing miss. *(Mended since: the sword no longer flies to his hand, and Sim pays for it.)*
+- **4 is snug.** Cut four lines of the board, and let Sable be wrong once. *(Remade since: Yunis, and Sable's voice.)*
 - **7 has three climaxes** (the door, the asking, the lamp man). Take half a page out of the hour before the voice.
 - **"It was not X. It was Y"** is still over the mark in 2, 3, 6 and 8.
 
@@ -676,7 +680,7 @@ Nobody explains why the Light believes one voice.
 - Dead: Jenifer, Digory's Ruth, Mouse; Kell; Cinderhold's tiers five to three; Mote; Ilias; Casimir; Aurelian; Dilys; Hester; Ambrose; one in nine.
 - Merrial is alive in 420. Nobody has told her.
 - Aurelian and Casimir share a grave: seventh anchor-house, the lavender bed. Kessel's round is in his hand.
-- The Keepers' House: thirteen stairs, ninth worn; forty-one beds and one with a pillow. Forty sing; Colan Strick said no.
+- The Keepers' House: thirteen stairs (the worn ninth is on the big stair, in the Spire); forty-one beds and one with a pillow. Forty sing; Colan Strick said no.
 - Lead, 11 lb 4 oz: on the seven steps till after the 9th, then on the sill.
 - Mags said Sable's name on 15 Stillmonth 420. We are not given it.
 

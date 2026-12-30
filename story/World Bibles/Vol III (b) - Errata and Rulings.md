@@ -54,8 +54,9 @@
 
 - **Lyra** never gets her voice back, not even a whisper. She has the reed, the slate, and a whistle, once more, for the fourth bar.
 - **Kaelen** loses his at the breath, on the Longest Night; other people have the use of it until the pass, and after that he has none. The glass crosses both collar-bones (Book Four Ch 13).
+- **Sable** loses hers to a hound at the Tomb (Book Five Ch 4). From there to the last page she has only breath.
 - **Casimir's blind spot** is spent on the stone: he takes off his glove and carries the eighth part himself (Book Four Ch 13). His glass sets, and flakes off him when the breath is broken.
 - **The Edict** is carried out to the letter. What is done to Aurelian while he stands stopped is owed to both of them, and it comes at sunrise.
 - **The Compact:** "bound" is the Synod's word. They were asked once a week (Book Five Ch 4).
-- **Deaths:** Vane; Orrin Hale; Nineteen; Thirty-Three; Ilse Brennan; Auld Bessa; Hesper; Jory Quill; Theresa Ward; Maddock Fenn; Furnace-Priest Kell; Mote; Ilias Marren; Aurelian and Casimir Vaelen; Dilys Pennick; Hester Vell; Ambrose; and one in nine.
+- **Deaths:** Vane; Orrin Hale; Nineteen; Thirty-Three; Ilse Brennan; Auld Bessa; Yunis, at the Tomb; Hesper; Sim, at the points; Jory Quill; Theresa Ward; Maddock Fenn; Furnace-Priest Kell; Mote; Ilias Marren; Aurelian and Casimir Vaelen; Dilys Pennick; Hester Vell; Ambrose; and one in nine.
 - **Corrections made in the drafts:** Mags is Tennant; the Spire stands two thousand feet over the pass, not four; the sword that Aurelian carries from the Valley is Colonel Kessel's; Lyra is Ashgrove.

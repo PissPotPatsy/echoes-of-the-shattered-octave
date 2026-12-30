@@ -1,6 +1,6 @@
 # Where the game must catch up with the books (30 December 2026)
 
-Two passes over the books on 30 December 2026 changed what the game follows: the story audit, which changed small things in all four drafted books, and the strengthening that evening, which added and rewrote scenes. The game is on hold, so nothing in `js/`, `tools/` or `test/` was touched. When game work starts again, begin here.
+Three passes over the books on 30 December 2026 changed what the game follows, or might have: the story audit, which changed small things in all four drafted books; the strengthening that evening, which added and rewrote scenes; and the last edit that night, which mended sentences and changed almost nothing that the game stages (its own section is at the foot). The game is on hold, so nothing in `js/`, `tools/` or `test/` was touched. When game work starts again, begin here.
 
 ## Tests that read the manuscript live, and will be red until the game follows
 
@@ -29,7 +29,7 @@ Nine rows of the audit (LIB-1 to LIB-9) change books that are built from the gam
 - The Architects' tomb waited until Book Five's first act was drafted. It is drafted now (30 December 2026, night).
 - The Long Night story (HOLD-6) waited for Book Five. That is drafted too. Both should still wait until the author has read the ending, since either would give it away.
 
-**The ending changes nothing in the game's own time.** Book Four, Part Three, and Book Five run from 26 Frostmonth 419 to the end of 420, and the game stands in Harvestmonth 419. Nothing in them asks for a change to what is built. Do not put any of it in the game until he has read it (Series Bible v2.1, the sections marked SPOILERS).
+**The ending changes nothing in the game's own time.** Book Four, Part Three, and Book Five run from 26 Frostmonth 419 to the end of 420, and the game stands in Harvestmonth 419. Nothing in them asks for a change to what is built. Do not put any of it in the game until he has read it (Series Bible v2.2, the sections marked SPOILERS).
 
 ## What the strengthening changed in Book One
 
@@ -37,7 +37,7 @@ Nine rows of the audit (LIB-1 to LIB-9) change books that are built from the gam
 
 | Where | The book now |
 | --- | --- |
-| `js/rope45.js`, the old man on the rope (`jitter`) | "He had shut his mouth and was holding his breath ... The front of his jacket jumped twice, out of time, and went in." |
+| `js/rope45.js`, the old man on the rope (`jitter`) | "He had shut his mouth and was holding his breath ... The front of his jacket jumped twice, out of time, and went in." He has a name now, Esau Lidgett, but only on Kaelen's list (Ch 24). In the game he goes into the ledger unnamed, and may be given it |
 | `js/rope45.js`, the last load (`lastLoad`) | The woman is calling *Tansy*, and stops, each time, to hear if it is answered. The caption's own words still stand. The old woman is Nan Ambry, the carters Eli and Sam Purley, the mother Joan Loveday |
 | `js/rite43.js`, the cage (`cageUp`) | The caption is still true. The shift-man with the crushed foot is Abel Garrity, whose foot was set in glass and broken off by Kaelen; and the boiler Kaelen drinks, and the eight going back to the pumps, are told more fully |
 | `js/touches75.js` and `test/touches75.test.js` | A Chapter 7 phrase is gone from the book. The test checks the game's own text, not the book's |
@@ -68,3 +68,16 @@ Comments and captions, found by script. None has a test on it, as far as the scr
 - The Shelf ends Book Three at 362 Rendered, and Fen. Tessa Wray dies on 10 Frostmonth, and Thirty-Three is taken on 28 Ashfall. The mimic in the press is the forty-third card.
 - The tableau of Merrial at Veridia: she stands on one stone step in the orchard gate, with a shut door behind her and one hand closed.
 - Book Four's old Chapter Eight is now Eight, *Lead*, and Nine, *The Rest*, and the file is `Part Two Ch5-9.md`. World Bible Vol VIII and some of the notes in this folder still give the old file name.
+
+## What the last edit changed (30 December 2026, night)
+
+Book Two's Chapters 15 to 28 were line-edited throughout, and small places were mended in Book One (Ch 14 to 17 and 24), Book Two (Ch 2 to 14), Book Three (Ch 12) and Book Four, Parts One and Two. A script looked for every sentence that the edit took away in the text of `js/`, `test/`, `tools/`, `voices/` and `locales/`, and found none that the game quotes from there. (One, "It does not go off.", stands in `vigil96` by chance.) No line was added to Book One or taken out of it, so its line numbers hold. In Book Two, from Chapter 15 on, they may not.
+
+Facts for a scene not yet built, or not yet put right:
+
+- **Kaelen's list on the beam** (Book One Ch 24) has two more names, *Esau Lidgett* and *Harrow, at the gate*. A scene that shows the list wants them, after Joan Loveday.
+- **The Aegis** weighs half a ton (Ch 17; it was three hundredweight). Mags drags Kaelen clear with her one good hand. Eleven children sang the alto part, not forty-one.
+- **The choir-room at the Cloister.** Sable had stood twice in the trees behind it, and never inside: the Aegis guards it.
+- **Kaelen's three ribs** are cracked, not broken, at the plaza fight (Ch 15).
+- **The month.** Book Four now calls the visits to Whisper-Grove Leaffall, as Book One does. The game says Harvestmonth, which is the same month by the calendar, and need not change.
+- **The Slag-Town cutting** (Book Two Ch 21). The Legion comes in with its halberds slung and its palms up, thirty-eight are broken, and the rest stand still when there is nobody left on the line to lift.

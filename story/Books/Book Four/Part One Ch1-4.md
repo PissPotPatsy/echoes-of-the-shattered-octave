@@ -1193,15 +1193,15 @@ On the north side of the plaza, in a doorway, was a woman. Apparent forty. Grey 
 
 There was a pause, and then the same two words.
 
-*Nine words in the Ashfall of 416*, said the scribe in her, who never stopped. *Four words in Harvestmonth of 419, the week Halder Wick was killed. Two words now. Two months.*
+*Nine words in the Ashfall of 416*, said the scribe in her, who never stopped. *Four words in Leaffall of 419, the week Halder Wick was killed. Two words now. Two months.*
 
 She did the sum. She did it again.
 
 ---
 
-She sat down on the steps at the edge of the Plaza of the Willows, in the snow, with the Ledger open on her knees, and found her place. She had a list of them from Harvestmonth, two hundred and four loops for the Plaza of the Willows alone. They were not names. They were the thing each one said, or did, that was all that was left of them, each entered in her small clear hand with the date and the number of words. She got up again and went round the frozen plaza with the list and the pen and checked each one against it.
+She sat down on the steps at the edge of the Plaza of the Willows, in the snow, with the Ledger open on her knees, and found her place. She had a list of them from Leaffall, two hundred and four loops for the Plaza of the Willows alone. They were not names. They were the thing each one said, or did, that was all that was left of them, each entered in her small clear hand with the date and the number of words. She got up again and went round the frozen plaza with the list and the pen and checked each one against it.
 
-*A man by the fountain. "Mind the step, Wenna, it's wet." Harvestmonth: six words.*
+*A man by the fountain. "Mind the step, Wenna, it's wet." Leaffall: six words.*
 
 He was lying on the ice by the fountain with one arm under him and his face turned up. His mouth was moving. She bent close.
 
@@ -1209,7 +1209,7 @@ He was lying on the ice by the fountain with one arm under him and his face turn
 
 *One word.*
 
-*A woman with a basket. "Two loaves and the small one, please." Harvestmonth: seven words.*
+*A woman with a basket. "Two loaves and the small one, please." Leaffall: seven words.*
 
 The woman was standing by the frozen fountain-rim with her basket on her arm and her mouth shut. Her hand went into the basket, and came out, and went into the basket, and came out, taking two loaves and the small one.
 
@@ -1217,7 +1217,7 @@ The woman was standing by the frozen fountain-rim with her basket on her arm and
 
 *A boy—*
 
-He was sitting on the ice with his back to the fountain. He had sat there in Harvestmonth too, saying five words that she had written in the Ledger, *four, and then we go*. He had not aged, because aging requires memory of having been younger. He was twelve, perhaps. He would always be twelve. They had put him that morning, whichever morning it was, into somebody else's shoes.
+He was sitting on the ice with his back to the fountain. He had sat there in Leaffall too, saying five words that she had written in the Ledger, *four, and then we go*. He had not aged, because aging requires memory of having been younger. He was twelve, perhaps. He would always be twelve. They had put him that morning, whichever morning it was, into somebody else's shoes.
 
 His mouth was not moving. His hand lay on his knee, and the fingers moved, one after another. One, two, three, four. They stopped, and began again. One, two, three, four.
 
@@ -1245,7 +1245,7 @@ Then she sat down on the steps in the snow and worked the curve.
 
 ---
 
-She had worked it once before, in Harvestmonth, in this plaza, by the light of the pools. She had taken the loops she had recorded in 416, and the loops she had recorded in 419, and drawn the line between them. Nine words to four, in three years. She had extended it, and it had reached zero in 421, and she had written in the margin of the Ledger: *I will be here to find out. That is the entire point of me.*
+She had worked it once before, in Leaffall, in this plaza, by the light of the pools. She had taken the loops she had recorded in 416, and the loops she had recorded in 419, and drawn the line between them. Nine words to four, in three years. She had extended it, and it had reached zero in 421, and she had written in the margin of the Ledger: *I will be here to find out. That is the entire point of me.*
 
 She worked it again now, with four words gone to one, or none, in two months.
 
@@ -1273,7 +1273,7 @@ The Silent Veil had kept its house in the deep Woods for eleven hundred years be
 
 It was a long low building of grey stone, roofless now, on a rise above a frozen pool. Its walls were thick and its windows narrow, and its doorway was a round arch of carved stone with words cut over it in the old pitched notation of the Veil. *What is written is not lost.* She had walked under them every morning for — she did not know how many years. She remembered the words. She walked under them.
 
-The *Kestrel* had come down through the roof in Harvestmonth, holed, when they ran from the Office cutter with Jory Quill's footprints on the foredeck, and the beams had been rotten for years before that. The snow had come in. It lay on the long tables of the refectory where she had eaten her breakfast, and on the floor of the cloister, and all the way up the stairs.
+The *Kestrel* had come down through the roof in Leaffall, holed, when they ran from the Office cutter with Jory Quill's footprints on the foredeck, and the beams had been rotten for years before that. The snow had come in. It lay on the long tables of the refectory where she had eaten her breakfast, and on the floor of the cloister, and all the way up the stairs.
 
 The scriptorium was on the first floor, at the east end, where the light came in first: a long room with narrow windows down both sides and desks under them in two rows, sloped, with ink-wells cut into their tops, and a stove at each end. She had sat at the third desk from the east end on the north side. The stove at the east end was lit by the duty-scribe at the second bell. She remembered sitting at her desk in the dark before the second bell, in winter, because she liked to be first. And she remembered the smell.
 
@@ -1325,7 +1325,7 @@ She heard the Chorister at dusk.
 
 She had not gone to the Canopy. She had sat at the desk until the window went grey and then dark. In the dark, under the House, under the floor, she heard it.
 
-She had heard it once before, in Harvestmonth, through the floor of the Tuning Room at the Malting, where the engineer had sat with the old man's voice coming out of his arm. The engineer had said it then, and she had written it down. *Beneath the floor the Chorister of Memory recites a list it can no longer finish.*
+She had heard it once before, in Leaffall, through the floor of the Tuning Room at the Malting, where the engineer had sat with the old man's voice coming out of his arm. The engineer had said it then, and she had written it down. *Beneath the floor the Chorister of Memory recites a list it can no longer finish.*
 
 It was reciting now. The roots of the Weeping Canopy ran under everything here, a kilometre down, and the voice came up through the stone of the House and the wood of the desk into her hands where they lay. Seven hundred and forty-one, low and thin and wavering. It had not quite got words. It had the shapes of words. A name, and a name, and a name.
 
@@ -1461,7 +1461,7 @@ She sat at the desk and felt her own mouth begin to open.
 
 ---
 
-She had sung Hymn 9 once. In the Cloister of the Lost Choir, in Harvestmonth, because the Cantor had no voice and pointed at the hymn board, and a nine-foot iron thing was standing up out of its alcove with *DEFEND THE SINGERS* on its chest, and Sable was the only one in the room who had stood in the doorway while forty-one children sang it, counting them. She had sung it badly. And the Aegis had knelt.
+She had sung Hymn 9 once. In the Cloister of the Lost Choir, in Leaffall, because the Cantor had no voice and pointed at the hymn board, and a nine-foot iron thing was standing up out of its alcove with *DEFEND THE SINGERS* on its chest, and Sable was the only one in the room who had stood in the doorway while forty-one children sang it, counting them. She had sung it badly. And the Aegis had knelt.
 
 It came up in her now. The first line. The soprano's.
 

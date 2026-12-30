@@ -13,7 +13,7 @@ The Cloister of the Lost Choir had been called something else before 416. Nobody
 
 That was the joke Sable made about it, walking up the road in the fog with her arm strapped across her chest, and it was not a joke, and nobody laughed. The building was low and long and built of good grey stone, with a slate roof and a bell-cote with no bell in it, and silver willows growing so close on the north side that their branches had come in through two windows and made themselves at home.
 
-"Two hundred yards past the orchard wall is the Malting," Sable said. "That is the harvest-house. Eleven staff, two presses, a queue-yard, and a sky-dock they do not use because the Office's freight comes by road. We will see the chimneys from the choir-room windows. I stood in that room twice and looked at those chimneys and came home."
+"Two hundred yards past the orchard wall is the Malting," Sable said. "That is the harvest-house. Eleven staff, two presses, a queue-yard, and a sky-dock they do not use because the Office's freight comes by road. We will see the chimneys from the choir-room windows. I have stood in the trees behind it twice, and looked at those chimneys, and gone home."
 
 "Then we go in through the choir-room," said Vane.
 
@@ -77,11 +77,11 @@ It did not swing at her. It *stepped*, and a piston in its shoulder let go with 
 
 Mags got up.
 
-That was the moment Lyra understood how the next four minutes were going to go, because Mags got up with one arm hanging and blood coming out of her hairline and her mouth shut, and the Aegis had already turned its head an inch to track her, and the point of lilac light behind the grille had not changed at all.
+That was the moment Lyra understood how this was going to go, because Mags got up with one arm hanging and blood coming out of her hairline and her mouth shut, and the Aegis had already turned its head an inch to track her, and the point of lilac light behind the grille had not changed at all.
 
 Kaelen went at it with the glass.
 
-He got one clean strike in — the arm came round and up and the fist went into the thing's flank with a noise like a cathedral door slamming, and Lyra saw the bronze *dent*, and saw Kaelen's whole body stop dead against three hundredweight of standing iron that did not move an inch.
+He got one clean strike in — the arm came round and up and the fist went into the thing's flank with a noise like a cathedral door slamming, and Lyra saw the bronze *dent*, and saw Kaelen's whole body stop dead against half a ton of standing iron that did not move an inch.
 
 Then it hit him.
 
@@ -97,7 +97,7 @@ His arm had done what it did at the plaza and worse: the glass had caught the ch
 
 The Aegis took a step toward the nearest singer.
 
-That was the part Lyra could not make sense of afterward, lying awake: it did not go for Kaelen, who had struck it. It went for the *risers* — for Sable, who had fallen into them — because the risers were where the singers stood, and the directive on its chest was three words long and had no clause in it for who was standing there.
+Lyra could make no sense of it until afterward, lying awake: it did not go for Kaelen, who had struck it. It went for the *risers* — for Sable, who had fallen into them — because the risers were where the singers stood, and the directive on its chest was three words long and had no clause in it for who was standing there.
 
 And Mags Tennant, who had heard none of it, walked through the middle of the chord.
 
@@ -107,7 +107,7 @@ Deafness is not silence. Mags had told Vane that once, in hand-cant, at some len
 
 So the chord that put four people on the floor of the Cloister of the Lost Choir did nothing at all to the bosun of the *Drift-Kestrel*, except move the air against her face.
 
-She crossed twenty feet of flagstone with one arm swinging dead, got both hands into the collar of Kaelen's coat, and dragged him backward out of the thing's path in three long heaves, and then put herself between the Aegis and the risers with her boots planted and her one good fist up, which was, Lyra thought later, the single most ridiculous and magnificent thing she had ever seen a human being do.
+She crossed twenty feet of flagstone with one arm swinging dead, got her good hand into the collar of Kaelen's coat, and dragged him backward out of the thing's path in three long heaves, and then put herself between the Aegis and the risers with her boots planted and her one good fist up, which was, Lyra thought later, the single most ridiculous and magnificent thing she had ever seen a human being do.
 
 The Aegis stopped.
 
@@ -135,7 +135,7 @@ And Lyra saw her understand — saw the whole thing land on the woman in about a
 
 Lyra pointed again, hard.
 
-"I can't. I have never sung in my *life*. I don't—" She was scrambling backward up the risers on one elbow as nine feet of iron came at her. "I stood in the *doorway*. I stood in the doorway with the intake sheets and they were singing it while we counted them, do you understand, they sang it the *whole way through the first eleven names*—"
+"I can't. I have never sung in my *life*. I don't—" She was scrambling backward up the risers on one elbow, away from that lifted arm. "I stood in the *doorway*. I stood in the doorway with the intake sheets and they were singing it while we counted them, do you understand, they sang it the *whole way through the first eleven names*—"
 
 Lyra got up onto the bottom riser in front of her, and turned, and put her back to the machine, and lifted both hands in front of the archivist's face in the oldest gesture of her trade — palms up, thumbs together, the way a Cantor asks a frightened child in a sickroom for a note.
 
@@ -165,7 +165,7 @@ Three bells and two bars. Not the tune Sable was singing.
 
 The line under it.
 
-Lyra's hands went up over her mouth. She knew what she was hearing the way you know your own name: it was the second line of a three-part hymn, the middle voice, the alto — the part you give to the children who are steady and can hold a note against a tune that is trying to pull them off it. It was in time. It was in tune. It was being played by a machine that had knelt down to do it, in a room where forty-one children had sung that exact part three years ago while a clerk in the doorway wrote their names in a book.
+Lyra's hands went up over her mouth. She knew what she was hearing the way you know your own name: it was the second line of a three-part hymn, the middle voice, the alto — the part you give to the children who are steady and can hold a note against a tune that is trying to pull them off it. It was in time. It was in tune. It was being played by a machine that had knelt down to do it, in a room where eleven children had sung that exact part three years ago while a clerk in the doorway wrote their names in a book.
 
 Sable stopped singing.
 
@@ -177,11 +177,11 @@ Afterward:
 
 Mags: collarbone broken, three ribs, sixteen stitches in the scalp, and would not sit down until Vane physically sat on her.
 
-Kaelen: the arm came back over the course of an hour, the way a leg comes back from being slept on, and rang a tone and a half flat for the rest of the day. When he could stand, he went out to the porch and was sick in the leaf-mould, which he seemed to find more humiliating than the screaming, and then came back in and measured the tideline with a piece of string, because he had left the tailor's tape in a hut in Oakhaven, and did not tell anybody the number.
+Kaelen: the arm came back over the course of an hour, like a leg that has been slept on, and rang a tone and a half flat for the rest of the day. When he could stand, he went out to the porch and was sick in the leaf-mould, which he seemed to find more humiliating than the screaming, and then came back in and measured the tideline with a piece of string, because he had left the tailor's tape in a hut in Oakhaven, and did not tell anybody the number.
 
 Vane: bruised, deaf in one ear till noon, and unable to look at the row of pegs.
 
-Sable: she got down off the risers, and stood in front of the kneeling Aegis for a long moment, and then she did the thing that Lyra would think about for months.
+Sable: she got down off the risers, and stood in front of the kneeling Aegis, and then she did the thing that Lyra would think about for months.
 
 She stepped up and put her hand on the grille in its chest — the small grille low down under the stencilled words, where the core sits — and tilted her head to read the serial stamped in the bronze beside it in the Office's blocky numerals.
 
@@ -189,7 +189,7 @@ Lyra was four feet away. She saw the number too.
 
 **WG-41,005.**
 
-She did not know what it meant. She knew what it did to Sable, which was that every bit of colour went out of the woman's face in the space of one breath, and her hand came off the bronze as though it had burned her, and she took one step back and then another.
+She did not know what it meant. She knew what it did to Sable, whose hand came off the bronze as though it had burned her, and who took one step back and then another.
 
 "Sable?"
 
@@ -201,7 +201,7 @@ The Aegis Sentinel got up and followed them.
 
 Nobody invited it. Nobody could have stopped it. It came out through the door it had been left to guard for three years, ducking its head, nine feet of Office property walking out of Office property, and fell in behind Lyra Ashgrove at a distance of about eight paces and stayed there, and when she stopped, it stopped.
 
-She looked back at it once from the orchard wall. It had the red cloak from the floor of the choir-room hanging over the fingers of its left hand, picked up in passing, carried the way you carry something you mean to give back.
+She looked back at it once from the orchard wall. It had the red cloak from the floor of the choir-room hanging over the fingers of its left hand, picked up in passing, and carried like something it meant to give back.
 
 ---
 ---

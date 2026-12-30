@@ -263,7 +263,7 @@ Vane put his hands in his pockets.
 
 "Then you've nothing I want," said Oona Salt, "and a tank is a hundred and ten sovereigns of drift-glass on a dead market, Captain, and the yard is Harbour property, and I am a woman with a dead boy on this Mole this morning and no patience at all."
 
-He had known all of it was coming. He had worked through the whole conversation three times in eleven days, at the wheel, at night, over the Verdant Pilgrimage, and he had arrived at the same place every time, which is the place you arrive at when you have nothing to trade: you have to give them a thing they want more than money.
+He had known all of it was coming. He had worked through the whole conversation three times in eleven days, at the wheel, at night, over the Verdant Pilgrimage, and he had arrived at the same place every time. When you have nothing to trade, you have to give them a thing they want more than money.
 
 "There's a war coming," said Vane.
 
@@ -273,7 +273,7 @@ He had known all of it was coming. He had worked through the whole conversation 
 
 Oona Salt did not take the paper.
 
-"And why," she said, "would the Harbour-Queen of Port Cantabile want to know that four days before the Church does?"
+"And why," she said, "would the Harbour-Queen of Port Cantabile want to know that before the Church does?"
 
 "Because you've got seven weeks to decide which end of the rope you're holding," said Vane, "and I'm giving them to you for a lift-tank."
 
@@ -321,7 +321,7 @@ He went up the Mole with his hands shaking and put them in his pockets so the cr
 
 *Three days. We dive the Chime for tanks. Then she clears the debt.*
 
-Mags looked at him for a moment.
+Mags thought about that.
 
 *The Chime ate the Hollis brothers.*
 
@@ -333,7 +333,7 @@ Mags looked at him for a moment.
 
 She let that stand just long enough to be a comment, which was her entire conversational style, and then signed: *The farmers?*
 
-That was the thing he had been carrying up the Mole underneath the rest of it, and he let himself look at it properly for the first time.
+He had been carrying that up the Mole underneath the rest of it, and he let himself look at it properly for the first time.
 
 Twenty-one people from Oakhaven: nine children, Nell Carder, Hetty Bram, old Bettany, a Tanner cousin, Lissa Merrow with no hands, and the rest. They had been on his deck for twenty days. They had watched a town go under a wood and a man grow into the foredeck, and two of the children had stopped talking entirely, and there was nowhere in the Reach to put any of them back.
 
@@ -373,11 +373,11 @@ Kaelen looked down at his left hand.
 
 ---
 
-Lyra came off the ship last, with Bettany's hand under her elbow, and stood on the Long Mole and looked at the sea for a long time without saying anything, because she had never seen it, and because of what was lying under a sail twelve feet away.
+Lyra came off the ship last, with Bettany's hand under her elbow, and stood on the Long Mole and said nothing for some time, because she had never seen the sea, and because of what was lying under a sail twelve feet away.
 
 She went over to it.
 
-Nobody stopped her. The Mole crew had got the body up and nobody had yet decided where it was going, and a Harbour-Queen with a morning like hers had six other things on her hands, and the upshot was a nineteen-year-old on a tarpaulin in the sun with his uncle sitting on a bollard beside him not doing anything at all.
+Nobody stopped her. The Mole crew had got the body up and nobody had yet decided where it was going, and a Harbour-Queen with a morning like hers had six other things on her hands, and the upshot was a nineteen-year-old under a sail in the sun with his uncle sitting on a bollard beside him not doing anything at all.
 
 Lyra Ashgrove knelt down on the stone.
 
@@ -393,7 +393,7 @@ And she sang the first part of the office on the Long Mole at Port Cantabile in 
 
 It cost her. Bettany got her under the arms at the end of the second part and sat her down on the stone with her head between her knees, and there was blood at the corner of her mouth again, and Kaelen came across the Mole very fast and then stopped dead six feet away because she put her hand up without lifting her head.
 
-It also did something nobody expected, which Vane understood about four seconds before anyone else and which made him want to sit down.
+It also did something nobody expected. Vane felt it coming about four seconds before anyone else, and wanted to sit down.
 
 Every rigging-chime in the harbour answered her.
 

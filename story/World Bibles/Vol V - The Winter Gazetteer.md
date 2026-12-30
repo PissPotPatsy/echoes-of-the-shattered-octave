@@ -132,18 +132,18 @@ Oona Salt's fast cutter-rigged ketch, named for her brother.
 
 ### The Shortening of the Loops
 The loops of the Unstrung (the Hollows of the Grove) are decaying, and the decay has accelerated sharply.
-- The woman in the doorway, Plaza of the Willows: **nine words in Ashfall 416, four in Harvestmonth 419, two on 19 Frostmonth.** *"— and I'll fetch the other one."* The first three words were struck out in 416 and are lost.
+- The woman in the doorway, Plaza of the Willows: **nine words in Ashfall 416, four in Leaffall 419, two on 19 Frostmonth.** *"— and I'll fetch the other one."* The first three words were struck out in 416 and are lost.
 - **Plaza of the Willows census, 19 Frostmonth:** 204 loops. **11** still speaking (one or two words), **171** decayed to gesture, **22** decayed to null.
 - **Loop-shade** is the Office's term for a Hollow whose loop has decayed to gesture. Its registers have a column for *Loop decayed to gesture* and another, never filled until now, for *Loop decayed to null*.
 - **Seven of the 204 had names in the *Kestrel*'s hold**, by the Concordance (*Plaza of the Willows, returned to loop*). Sable had found all seven on the 19th. She had not told Vane, and thought that there would be time.
-- **Sable's curve.** In Harvestmonth she projected zero in 421. In Frostmonth the curve is falling like a stone, and **the last loop in Whisper-Grove falls silent on 30 Frostmonth, the Longest Night.**
+- **Sable's curve.** In Leaffall she projected zero in 421. (Leaffall is the Reach's name for Harvestmonth: Vol VII (b).) In Frostmonth the curve is falling like a stone, and **the last loop in Whisper-Grove falls silent on 30 Frostmonth, the Longest Night.**
 
 ### The Chorister's List
 Since the Silencing, the Memory Anchor (the Chorister of Memory, under the **Weeping Canopy**) has been reciting **the names of all 74,000 Unstrung**, one after another, in an order that is not Sable's, beginning with *Halder Wick*, so that someone would still know them. It is losing its place, and each pass reaches fewer names (on 19 Frostmonth it stopped at the 143rd). **When the god can no longer reach a name, that Hollow's loop loses a word.**
 
 ### The House of the Silent Veil (the "Mausoleum of Chords")
 The Veil kept its house in the deep Woods for **eleven hundred years** before the Synod closed it in 416. (On paper the order had been absorbed about 300; the House kept its own rule and lent the Office its scribes.) The Mausoleum of Chords is the Synod's survey name. The scribes called it **the House**.
-- A long low building of grey stone on a rise above a frozen pool, now roofless where the *Kestrel* came down through it in Harvestmonth. Over the round arch is carved the motto in the Veil's pitched notation: ***What is written is not lost.***
+- A long low building of grey stone on a rise above a frozen pool, now roofless where the *Kestrel* came down through it in Leaffall. Over the round arch is carved the motto in the Veil's pitched notation: ***What is written is not lost.***
 - **The scriptorium** is on the first floor at the east end, with two rows of sloped desks and a stove at each end. The duty-scribe lit the east stove at the second bell. **The third desk from the east end on the north side** was Sable's.
 - The Office took the vellum to the Organum archive. Sable lit the first fire in the east stove in three years.
 
@@ -318,6 +318,8 @@ Each Anchor asks the same thing, in the same shape, through whatever it has: gla
 
 **The Hanging Water, and the Valley of Velocity.** Mended. The rain that had stood since 398, eleven miles of it, fell on Memoryday the 3rd; the river runs. The Inland Express came in twenty-one years late. One long green car, and nobody on her had felt more than a bump. The old snow-halt under the pass is a hundred and seventy miles on.
 
+**The Tomb of the Astrolabe,** in the Erg, in the trough between two of the great dunes, which walk over it about once in sixty years. A hut stands on the lip of the hollow, and beside it a goat-pen, with the bar off. A hundred and sixty steps go down to seven bronze rings, one within another, each as wide as a street, with a wall eight feet high and one gap in it. The outermost took four minutes and ten seconds to go round, a day after the breath, and the innermost under a minute; the fifth has been stopped for seven years, and has dust on it. They were packed in goat's fat, twice a year, by **Yunis**, who died there on 2 Stillmonth. All but the sixth had stopped when the three of them left, and nobody is there now to grease them. (What the walls say: Series Bible, Part III.)
+
 **Whisper-Grove and the Woods.** The names are being said, and the roots are lit. The whole Woods smell, for good, of cold stone, tallow, wet wool, ink, vinegar and bacon. Carters stop, and take off their hats. Nobody living knows whose it is.
 
 **Oakhaven and Reedside.** On the hundredth day, one leaf, as big as a mouse's ear, on Garra Thorne's tree, one of the twenty-five that said no. The others are bare. Four thousand of the Tiers are in the houses in the trees, which are the right way up for them. Half the Hedge has come down. What is left still hums "Apples in the Rain" of an evening, and gets it wrong.
@@ -332,6 +334,6 @@ Each Anchor asks the same thing, in the same shape, through whatever it has: gla
 
 **Veridia.** Out of its loop, and in the year 420. Nobody has told them.
 
-**Sol-Luminary, the Foundry and the Spire.** Out of the Bleach since sunrise on the 9th: red is red. The Siphon Foundry's collar is down. At dawn it lies in the mountain's shadow, all but a strip of sun that comes through a notch beside the Spire, down the hall and over the west sill. The Light's door is a yard wide, with a worn step and a sword in its lintel. **The keepers' stair:** two hundred and six steps, each worn in two places side by side, with a niche at the ninetieth; a ledge ten feet by seven, open on the right; seven steps more. **The Keepers' House** is on the rock at its foot, where there is not a tree: kitchen twelve feet by sixteen, doors ten feet high, thirteen stairs at seven inches and a quarter, the ninth worn; a table for fourteen; forty-one beds along the one wall, and another at the end, wider, with a pillow.
+**Sol-Luminary, the Foundry and the Spire.** Out of the Bleach since sunrise on the 9th: red is red. The Siphon Foundry's collar is down. At dawn it lies in the mountain's shadow, all but a strip of sun that comes through a notch beside the Spire, down the hall and over the west sill. The Light's door is a yard wide, with a worn step and a sword in its lintel. **The keepers' stair:** two hundred and six steps, each worn in two places side by side, the ninth badly (*Mind the ninth*, says Colan Strick, who sits on the bottom step with the lantern: it is this stair that he means, and not the stair of the house), with a niche at the ninetieth; a ledge ten feet by seven, open on the right; seven steps more. **The Keepers' House** is on the rock at its foot, where there is not a tree: kitchen twelve feet by sixteen, doors ten feet high, thirteen stairs at seven inches and a quarter; a table for fourteen; forty-one beds along the one wall, and another at the end, wider, with a pillow.
 
 **A new custom, the Dawnday asking.** Somebody goes up and asks him, aloud, and waits. *It is whoever is passing. The coalman has done it.* Two marks are cut for it on the wall at the head of the stair. On the Longest Night the smallest in the House asks, and if the answer is *not yet*, forty of them hold the note for him for the length of one breath.

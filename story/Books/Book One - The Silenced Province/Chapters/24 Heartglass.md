@@ -199,13 +199,13 @@ That night Kaelen went down into the hold with a lantern and a nub of charcoal a
 *8 men at the pumps — Edders. Ruhl. Caine. Ott. Sennet. Vey. Marrow. Hale, B. (no relation)*
 *Nan Ambry*
 *Eli Purley. Sam Purley.*
-*Joan Loveday*
+*Joan Loveday. Esau Lidgett. Harrow, at the gate.*
 *Halder Wick*
 *Coralie — (no surname. There is no one to ask.)*
 
 He had added the eight from the carriage file, which had been exactly where Vaelen said it would be, and he had thought about that for a long time afterward and had still written them down.
 
-The four after those were the ones on the rope above his father. He had asked Hetty Bram who they were. She had told him, and gone back to her pots.
+The four after those were the ones on the rope above his father, and the fifth was the old man in the knitted cap, who had held his breath. He had asked Hetty Bram who they were. She had told him, and gone back to her pots. Harrow was only Harrow. She had never heard him called anything else.
 
 He sat with his back against the third crate with the murmur going on around him, four hundred and thirty-two people talking in their sleep, and through the glass — faint, a week and a hundred miles behind them, with a hole in it, still going — he could hear the Chorister of Growth losing the tune of a five-note lullaby and starting again from the beginning.
 

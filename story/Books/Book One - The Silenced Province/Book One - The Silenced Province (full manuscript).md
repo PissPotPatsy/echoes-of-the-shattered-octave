@@ -4300,7 +4300,7 @@ On her bow, under two coats of paint that had been put on to cover the last name
 
 OK-114.
 
-Sable stopped walking.
+Sable read it twice.
 
 She knew that mark the way a clerk knows any mark she has read eleven times. She could have told you the color of the ink the carriage-office used for it. She had signed the consignment notes underneath it: *attested, dry, secure, unopened*, and a date, and the Office's stamp, and then her own initials, because the Registrar-General required initials on carriage as well as intake. She had gone on initialling them after she walked out. The notes still came to the old sky-dock on the Cloister road with a space for the archivist's initials, because nobody had struck the archivist off the form. Nobody in the Office reads initials. They check that there are some. If the space had come back empty a clerk would have been sent to find out why, and he would have found her. So she signed. It had bought her three winters in a plaza. It had cost thirteen hundred people, and she had not entered that anywhere.
 
@@ -4320,19 +4320,19 @@ She wrote:
 
 *The hold is occupied.*
 
-She stopped. She looked at the sentence for a while.
+She stopped, and let the ink dry on the sentence.
 
 Then she wrote, under it, in the same flat hand:
 
 *Note: the Office's proctors are in the Bell Yard and they will have heard it too. They will reach the sky-dock before dawn.*
 
-*Note: I have spent three years reading twenty names a night to people who cannot hear them, because I could not think of anything else to do.*
+*Note: this hand has spent three years reading twenty names a night to people who cannot hear them, because it could not think of anything else to do.*
 
 *Note: that ship can carry a book.*
 
 And then, because the Veil keeps three rules and the third one is the hardest, she made herself write the last line plainly, without any comfort in the margin at all:
 
-*Note: I am going to go and look at it. This is the first time in three years that I have written the word I.*
+*Note: I am going to go and look at it. This is the first time in three years that I have written the word I and let it stand.*
 
 ---
 ---
@@ -4370,7 +4370,7 @@ She wiped the slate with her cuff and wrote again, harder, so the chalk squealed
 
 *I MEANT ARE THEY HUNGRY.*
 
-He did not have an answer to that. He had not, in fact, thought of the question, and he stood in a dead street in the fog and understood that for three days he had been thinking of four hundred glass spheres in a hold as *cargo to be delivered somewhere useful*, which was precisely the phrase the Catalogue used, and that this was how it happened, and that it took about a week.
+He did not have an answer to that. He had not, in fact, thought of the question, and he stood in a dead street in the fog and understood that for three days he had been thinking of four hundred glass spheres in a hold as *cargo to be delivered somewhere useful*, which was precisely the phrase the Catalogue used, and that this was how it happened, and that three days was all it took.
 
 The Weeping Plaza glowed at the end of the street like a fire under a door.
 
@@ -4378,7 +4378,7 @@ The Weeping Plaza glowed at the end of the street like a fire under a door.
 
 They went down the Moot-house steps into two feet of lit water, and the mist took the lantern-light and gave it back tenfold, and out past the first pillars of the colonnade a woman in grey was reading aloud.
 
-She was small, and thin, and her hair was cut off blunt at the jaw the way a clerk cuts her own hair in a mirror. She stood in the water in sodden skirts with her back to them. And beside her, at her left elbow, at exactly the height of a writing-desk, an open book hung in the air with nothing under it, and its pages were turning by themselves.
+She was small, and thin, and her hair was cut off blunt at the jaw, as a clerk cuts her own hair in a mirror. She stood in the water in sodden skirts with her back to them. And beside her, at her left elbow, at exactly the height of a writing-desk, an open book hung in the air with nothing under it, and its pages were turning by themselves.
 
 "Entry forty thousand, one hundred and nine," she said. "Ketter Dell, nineteen, apprenticed to a fuller. Taken on the fourth day. He gave his age as twenty so as not to be sent to the back of the queue."
 
@@ -4464,7 +4464,7 @@ His arm shrieked.
 
 It was not pain in the arm; there was no pain in the arm and had not been since 412. It was pain in the *seam*, the frost-line across his chest where glass met him, and in the bone behind it, and it went through his shoulder and down into his gut, and his left arm locked rigid from fingertip to collarbone like a bar of iron and would not answer him at all.
 
-He went down on one knee in the water with a dead arm and three broken ribs and a man coming at him with a press in his fist and eight seconds of contact between him and being nobody.
+He went down on one knee in the water with a dead arm and three cracked ribs and a man coming at him with a press in his fist and eight seconds of contact between him and being nobody.
 
 ---
 
@@ -4496,7 +4496,7 @@ Not a knife. A tuning key: four inches of square steel, heavy in the hand, with 
 
 She put it into the side of his knee.
 
-He went down at last with a sound — the first sound any of them had made, a short flat grunt bitten off at once — and rolled, and got up, and she was already moving backward, because she was not a fighter and knew it, and what she did next was the only thing left.
+He went down with a sound — the first sound any of them had made, a short flat grunt bitten off at once — and rolled, and got up, and she was already moving backward, because she was not a fighter and knew it, and what she did next was the only thing left.
 
 She put two fingers in her mouth and whistled.
 
@@ -4546,7 +4546,7 @@ One proctor gone. The second man, the one Lyra had put the tuning key into, had 
 
 Kaelen's ribs: two of the three had gone from cracked to broken, and his left arm did not come back until the small hours, and when it did it came back wrong, ringing a full tone flat, and it stayed that way for two days.
 
-And Halder Wick, fifty-eight, joiner, of the Bell Yard, was face-down in the water by his table with his skull broken, because during the fight he had walked into it — had walked into it, at the pace of a man going to answer his own front door, because his loop took him across that corner of the plaza at about that hour and nobody had told him not to — and one of the proctors had put a rod through the back of his head without breaking stride, the way you would push a chair out of a doorway.
+And Halder Wick, fifty-eight, joiner, of the Bell Yard, was face-down in the water by his table with his skull broken, because during the fight he had walked into it — had walked into it, at the pace of a man going to answer his own front door, because his loop took him across that corner of the plaza at about that hour and nobody had told him not to — and one of the proctors had put a rod through the back of his head without breaking stride, as you would push a chair out of a doorway.
 
 The four stones were still on his table. The fifth one, the loaf, had fallen into the water.
 
@@ -4593,7 +4593,7 @@ She stood in the middle of the lit water with her back to him, in the fog, with 
 
 Vane had spent the night doing sums, which was not his trade, and doing them badly.
 
-Twenty-one survivors out of a town of four hundred. Nine children. Two hundred gallons of water for thirty-odd people. Four planks and five feet of beam pulled up and thrown overboard with a man in them. Twelve crates of somebody else's people in the hold, the last of eleven loads, and a number underneath all of it that he had refused to total since the first night out of Oakhaven and which had been totalling itself anyway, quietly, in the back of his skull, the way a leak fills a bilge.
+Twenty-one survivors out of a town of four hundred. Nine children. Two hundred gallons of water for thirty-odd people. Four planks and five feet of beam pulled up and thrown overboard with a man in them. Twelve crates of somebody else's people in the hold, the last of eleven loads, and a number underneath all of it that he had refused to total since the first night out of Oakhaven and which had been totalling itself anyway, quietly, in the back of his skull, like a leak filling a bilge.
 
 He was at the stern rail with the empty bottle when Mags put a hand on his shoulder and pointed down the mast-ladder.
 
@@ -4653,7 +4653,7 @@ The murmur went on around them in the straw.
 
 "Eleven consignments between Greenleaf of 417 and Leaffall of this year," she said. "Twelve crates, then sixteen, then twenty-four and twenty-four and twenty-four and twenty-four. Four to a crate, at first, bedded like eggs. The carriage office increased your load after the fourth run because you had not complained about the noise; and this summer it stopped wasting straw. Thirty-six. There is a note about you in the file. It says: *carrier OK-114 is reliable and does not ask questions.*"
 
-Vane put his hand out and found a crate and sat down on it.
+Vane put his hand out behind him and found a crate and sat down on it.
 
 "I want to do something for you," said Sable, "and I want you to understand before I do it that it is not a kindness, and that I have thought about it for the whole of the climb up your ladder, and that I am going to do it anyway."
 
@@ -4719,7 +4719,7 @@ Vane turned the empty bottle over in his hands.
 
 "Aye." He set the bottle down on a crate. "Well. I'm a smuggler, and smugglers don't do sums we like the look of. We do the one in front of us and then we do the next one." He wiped his mouth with the back of his hand. "You'll want the press moved. It'll be iron and brass and a stone bed under it, I should think, and bolted, and you'll not carry it out under your arm with a broken wing. That's a ship's job. That's my job."
 
-Sable looked at him for a moment.
+Sable considered this.
 
 "Your ship is down by the head and overloaded and there are twenty-one refugees and nine children on her deck," she said.
 
@@ -4775,7 +4775,7 @@ The Cloister of the Lost Choir had been called something else before 416. Nobody
 
 That was the joke Sable made about it, walking up the road in the fog with her arm strapped across her chest, and it was not a joke, and nobody laughed. The building was low and long and built of good grey stone, with a slate roof and a bell-cote with no bell in it, and silver willows growing so close on the north side that their branches had come in through two windows and made themselves at home.
 
-"Two hundred yards past the orchard wall is the Malting," Sable said. "That is the harvest-house. Eleven staff, two presses, a queue-yard, and a sky-dock they do not use because the Office's freight comes by road. We will see the chimneys from the choir-room windows. I stood in that room twice and looked at those chimneys and came home."
+"Two hundred yards past the orchard wall is the Malting," Sable said. "That is the harvest-house. Eleven staff, two presses, a queue-yard, and a sky-dock they do not use because the Office's freight comes by road. We will see the chimneys from the choir-room windows. I have stood in the trees behind it twice, and looked at those chimneys, and gone home."
 
 "Then we go in through the choir-room," said Vane.
 
@@ -4839,11 +4839,11 @@ It did not swing at her. It *stepped*, and a piston in its shoulder let go with 
 
 Mags got up.
 
-That was the moment Lyra understood how the next four minutes were going to go, because Mags got up with one arm hanging and blood coming out of her hairline and her mouth shut, and the Aegis had already turned its head an inch to track her, and the point of lilac light behind the grille had not changed at all.
+That was the moment Lyra understood how this was going to go, because Mags got up with one arm hanging and blood coming out of her hairline and her mouth shut, and the Aegis had already turned its head an inch to track her, and the point of lilac light behind the grille had not changed at all.
 
 Kaelen went at it with the glass.
 
-He got one clean strike in — the arm came round and up and the fist went into the thing's flank with a noise like a cathedral door slamming, and Lyra saw the bronze *dent*, and saw Kaelen's whole body stop dead against three hundredweight of standing iron that did not move an inch.
+He got one clean strike in — the arm came round and up and the fist went into the thing's flank with a noise like a cathedral door slamming, and Lyra saw the bronze *dent*, and saw Kaelen's whole body stop dead against half a ton of standing iron that did not move an inch.
 
 Then it hit him.
 
@@ -4859,7 +4859,7 @@ His arm had done what it did at the plaza and worse: the glass had caught the ch
 
 The Aegis took a step toward the nearest singer.
 
-That was the part Lyra could not make sense of afterward, lying awake: it did not go for Kaelen, who had struck it. It went for the *risers* — for Sable, who had fallen into them — because the risers were where the singers stood, and the directive on its chest was three words long and had no clause in it for who was standing there.
+Lyra could make no sense of it until afterward, lying awake: it did not go for Kaelen, who had struck it. It went for the *risers* — for Sable, who had fallen into them — because the risers were where the singers stood, and the directive on its chest was three words long and had no clause in it for who was standing there.
 
 And Mags Tennant, who had heard none of it, walked through the middle of the chord.
 
@@ -4869,7 +4869,7 @@ Deafness is not silence. Mags had told Vane that once, in hand-cant, at some len
 
 So the chord that put four people on the floor of the Cloister of the Lost Choir did nothing at all to the bosun of the *Drift-Kestrel*, except move the air against her face.
 
-She crossed twenty feet of flagstone with one arm swinging dead, got both hands into the collar of Kaelen's coat, and dragged him backward out of the thing's path in three long heaves, and then put herself between the Aegis and the risers with her boots planted and her one good fist up, which was, Lyra thought later, the single most ridiculous and magnificent thing she had ever seen a human being do.
+She crossed twenty feet of flagstone with one arm swinging dead, got her good hand into the collar of Kaelen's coat, and dragged him backward out of the thing's path in three long heaves, and then put herself between the Aegis and the risers with her boots planted and her one good fist up, which was, Lyra thought later, the single most ridiculous and magnificent thing she had ever seen a human being do.
 
 The Aegis stopped.
 
@@ -4897,7 +4897,7 @@ And Lyra saw her understand — saw the whole thing land on the woman in about a
 
 Lyra pointed again, hard.
 
-"I can't. I have never sung in my *life*. I don't—" She was scrambling backward up the risers on one elbow as nine feet of iron came at her. "I stood in the *doorway*. I stood in the doorway with the intake sheets and they were singing it while we counted them, do you understand, they sang it the *whole way through the first eleven names*—"
+"I can't. I have never sung in my *life*. I don't—" She was scrambling backward up the risers on one elbow, away from that lifted arm. "I stood in the *doorway*. I stood in the doorway with the intake sheets and they were singing it while we counted them, do you understand, they sang it the *whole way through the first eleven names*—"
 
 Lyra got up onto the bottom riser in front of her, and turned, and put her back to the machine, and lifted both hands in front of the archivist's face in the oldest gesture of her trade — palms up, thumbs together, the way a Cantor asks a frightened child in a sickroom for a note.
 
@@ -4927,7 +4927,7 @@ Three bells and two bars. Not the tune Sable was singing.
 
 The line under it.
 
-Lyra's hands went up over her mouth. She knew what she was hearing the way you know your own name: it was the second line of a three-part hymn, the middle voice, the alto — the part you give to the children who are steady and can hold a note against a tune that is trying to pull them off it. It was in time. It was in tune. It was being played by a machine that had knelt down to do it, in a room where forty-one children had sung that exact part three years ago while a clerk in the doorway wrote their names in a book.
+Lyra's hands went up over her mouth. She knew what she was hearing the way you know your own name: it was the second line of a three-part hymn, the middle voice, the alto — the part you give to the children who are steady and can hold a note against a tune that is trying to pull them off it. It was in time. It was in tune. It was being played by a machine that had knelt down to do it, in a room where eleven children had sung that exact part three years ago while a clerk in the doorway wrote their names in a book.
 
 Sable stopped singing.
 
@@ -4939,11 +4939,11 @@ Afterward:
 
 Mags: collarbone broken, three ribs, sixteen stitches in the scalp, and would not sit down until Vane physically sat on her.
 
-Kaelen: the arm came back over the course of an hour, the way a leg comes back from being slept on, and rang a tone and a half flat for the rest of the day. When he could stand, he went out to the porch and was sick in the leaf-mould, which he seemed to find more humiliating than the screaming, and then came back in and measured the tideline with a piece of string, because he had left the tailor's tape in a hut in Oakhaven, and did not tell anybody the number.
+Kaelen: the arm came back over the course of an hour, like a leg that has been slept on, and rang a tone and a half flat for the rest of the day. When he could stand, he went out to the porch and was sick in the leaf-mould, which he seemed to find more humiliating than the screaming, and then came back in and measured the tideline with a piece of string, because he had left the tailor's tape in a hut in Oakhaven, and did not tell anybody the number.
 
 Vane: bruised, deaf in one ear till noon, and unable to look at the row of pegs.
 
-Sable: she got down off the risers, and stood in front of the kneeling Aegis for a long moment, and then she did the thing that Lyra would think about for months.
+Sable: she got down off the risers, and stood in front of the kneeling Aegis, and then she did the thing that Lyra would think about for months.
 
 She stepped up and put her hand on the grille in its chest — the small grille low down under the stencilled words, where the core sits — and tilted her head to read the serial stamped in the bronze beside it in the Office's blocky numerals.
 
@@ -4951,7 +4951,7 @@ Lyra was four feet away. She saw the number too.
 
 **WG-41,005.**
 
-She did not know what it meant. She knew what it did to Sable, which was that every bit of colour went out of the woman's face in the space of one breath, and her hand came off the bronze as though it had burned her, and she took one step back and then another.
+She did not know what it meant. She knew what it did to Sable, whose hand came off the bronze as though it had burned her, and who took one step back and then another.
 
 "Sable?"
 
@@ -4963,7 +4963,7 @@ The Aegis Sentinel got up and followed them.
 
 Nobody invited it. Nobody could have stopped it. It came out through the door it had been left to guard for three years, ducking its head, nine feet of Office property walking out of Office property, and fell in behind Lyra Ashgrove at a distance of about eight paces and stayed there, and when she stopped, it stopped.
 
-She looked back at it once from the orchard wall. It had the red cloak from the floor of the choir-room hanging over the fingers of its left hand, picked up in passing, carried the way you carry something you mean to give back.
+She looked back at it once from the orchard wall. It had the red cloak from the floor of the choir-room hanging over the fingers of its left hand, picked up in passing, and carried like something it meant to give back.
 
 ---
 ---
@@ -6647,13 +6647,13 @@ That night Kaelen went down into the hold with a lantern and a nub of charcoal a
 *8 men at the pumps — Edders. Ruhl. Caine. Ott. Sennet. Vey. Marrow. Hale, B. (no relation)*
 *Nan Ambry*
 *Eli Purley. Sam Purley.*
-*Joan Loveday*
+*Joan Loveday. Esau Lidgett. Harrow, at the gate.*
 *Halder Wick*
 *Coralie — (no surname. There is no one to ask.)*
 
 He had added the eight from the carriage file, which had been exactly where Vaelen said it would be, and he had thought about that for a long time afterward and had still written them down.
 
-The four after those were the ones on the rope above his father. He had asked Hetty Bram who they were. She had told him, and gone back to her pots.
+The four after those were the ones on the rope above his father, and the fifth was the old man in the knitted cap, who had held his breath. He had asked Hetty Bram who they were. She had told him, and gone back to her pots. Harrow was only Harrow. She had never heard him called anything else.
 
 He sat with his back against the third crate with the murmur going on around him, four hundred and thirty-two people talking in their sleep, and through the glass — faint, a week and a hundred miles behind them, with a hole in it, still going — he could hear the Chorister of Growth losing the tune of a five-note lullaby and starting again from the beginning.
 
