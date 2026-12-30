@@ -95,7 +95,14 @@ Yesterday's dungeons could not be added on the published game. The step that put
 
 ![Eight pictures from the game](../../screenshots/p228-ghast-and-door.jpg)
 
-@@CHECKS@@
+## Checked
+
+110 of the game's suites were run, 29 and 30 December: the foes and their fights, all of co-op, the dungeons, the graveyard and Orrin, the ceilings, the presets, the offline list, the story's order and words. **Not run this time:** the other 230 or so, which cover places and books this phase does not touch; all of them passed the day before.
+
+- Red once and green when run again: `sync19` (a time limit, on a busy machine), and `festivals12`, which goes red now and then on `main` too: it compares two games, and in one of them the sexton had just thrown a shovel of salt.
+- Taught: `net19` (version 12); `lived160` (the magazine's ceiling is its own height again, for the Stray carries its halberd lower); `voices` (above); `under227b` (the rail may take in four falls or five).
+- New: `slag228` 24, `slagfig228` 10, `door228` 50, `coopslag228` 18, `coopdoor228` 20. Changed: `unended226` 35, `stray226` 25, `wearer226` 35, `rift100`, `coopvoices226`, `cooplisten226`, `coophush226`, `pwa18`.
+- The Nine Hundred's Wall was played to its end by script three ways: every tool taken; one refused, fought and brought down; one refused, fought, and its tool taken in the middle.
 
 **The filming.** Seven films, by one who was told to list whatever looked wrong. He found fourteen things: the hammer still in the air when it had already hit you; its head lost in the ceiling; a spot beside a hole where nothing could reach you; the Office black on black; the Stray a pale cut-out beside its lamp. All the ones that matter are mended, and filmed again.
 
