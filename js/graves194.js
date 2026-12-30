@@ -712,11 +712,14 @@ const GRAVES194 = (function () {
   //   'paths'  5:30 to 8:00, salting the chapel paths (js/thin29.js);
   //   'graves' 8:30 to 12:00 and 13:00 to 16:30, here;
   //   'chapel' the rest of the day, in the chapel with his stock (js/chapel27.js, or heist16's figure while it is live);
+  //   'below'  at the foot of the vault's stair, for as long as anybody is down there (Phase 228, js/door228.js);
   //   'none'   gone with Oakhaven's people.
   // With this switch off the game is as it was (the chapel at every hour, the paths at dawn).
   const heistNeeds = () => { try { const H = typeof HEIST16 !== 'undefined' ? HEIST16 : null; return !!(H && H.active() && H.stageL() >= 1 && !H.closed('L') && !H.done('L')); } catch (e) { return false; } };
+  const below = () => { try { return G.mapId === 'mod:under_oakhaven:unbound'; } catch (e) { return false; } };
   function orrinAt(h) {
     if (peopleGone()) return 'none';
+    if (below()) return 'below';
     if (heistNeeds()) return 'door';
     if (h >= 23 || h < 5.5) return 'home';
     if (h < 8) return 'paths';
