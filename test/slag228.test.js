@@ -13,7 +13,7 @@ const YARD = {
   maps: [{ id: 'yard', name: 'The Slag Yard', w: 34, h: 13, walls: ['t_stone'], startDir: 0, rows: ['1'.repeat(34), ...Array(4).fill('1' + '.'.repeat(32) + '1'), '1S' + '.'.repeat(31) + '1', ...Array(5).fill('1' + '.'.repeat(20) + '1' + '.'.repeat(11) + '1'), '1' + '.'.repeat(31) + 'X1', '1'.repeat(34)],
     voices: [{ kind: 'beat', level: 0.5, reach: 'map' }],
     entities: [
-      { kind: 'enemy', type: 'slagghast', id: 'g1', x: 24.5, y: 3.5, round: [[24.5, 3.5], [7.5, 3.5]], gift: 't1', look: 'A long iron key. He holds it out to you.', if: { flag: 'off', is: false }, rest: { at: [30.5, 9.5], face: 180, if: { flag: 'hung1' } } },
+      { kind: 'enemy', type: 'slagghast', id: 'g1', x: 24.5, y: 3.5, round: [[24.5, 3.5], [7.5, 3.5]], gift: 't1', look: 'A long iron key. It is held out to you.', if: { flag: 'off', is: false }, rest: { at: [30.5, 9.5], face: 180, if: { flag: 'hung1' } } },
       { kind: 'prop', sprite: 'sign', id: 'hook', label: 'A hook', x: 28.5, y: 9.5, solid: false }, { kind: 'prop', sprite: 'sign', id: 'rail', label: 'A rail', x: 27.5, y: 2.5, solid: false }] }],
   items: [{ id: 't1', name: 'Long key', desc: 'It opens steam.', kind: 'key', sprite: 'gear' }],
   quests: [{ id: 'q', title: 'The yard', rules: [
@@ -55,7 +55,7 @@ const YARD = {
       const st = r.steps.slice(2, 8); assert.ok(st.every((n) => n > 1.4 && n < 2), 'three steps to a bar: ' + st); assert.ok(!r.said.some((t) => /hold|count/.test(t)), r.said.join());
     });
     await step('the offer: within 2.2 cells and in sight he stops, turns, and holds it out for two falls; then he goes back to work', async () => {
-      const r = await Q(() => { stage({ x: 12, y: 9.5 }); run(6); const o = {}; beside(2.6); run(0.5); o.far = k(); beside(2.0); U(); o.near = k(); run(1); const a = Math.atan2(c().y - e.y, c().x - e.x); o.turned = Math.abs(normAng(e.m222f - a)); o.x = e.x; o.look = heard('A long iron key. He holds it out to you.'); const x = e.x; o.t = until(() => k() !== 'offer', 12); o.moved = Math.abs(e.x - x); o.then = k(); o.state = e.state; until(() => k() === 'round'); run(8); o.gone = Math.abs(e.x - x); return o; });
+      const r = await Q(() => { stage({ x: 12, y: 9.5 }); run(6); const o = {}; beside(2.6); run(0.5); o.far = k(); beside(2.0); U(); o.near = k(); run(1); const a = Math.atan2(c().y - e.y, c().x - e.x); o.turned = Math.abs(normAng(e.m222f - a)); o.x = e.x; o.look = heard('A long iron key. It is held out to you.'); const x = e.x; o.t = until(() => k() !== 'offer', 12); o.moved = Math.abs(e.x - x); o.then = k(); o.state = e.state; until(() => k() === 'round'); run(8); o.gone = Math.abs(e.x - x); return o; });
       assert.equal(r.far, 'round'); assert.equal(r.near, 'offer'); assert.ok(r.turned < 0.05 && r.look && r.moved < 1e-6, JSON.stringify(r)); assert.ok(r.t > 6.8 && r.t < 7.2, 'eight seconds in all: ' + (r.t + 1)); assert.equal(r.then, 'shift'); assert.equal(r.state, 'idle'); assert.ok(r.gone > 1.5, 'and walks on');
     });
     await step('not through a wall: he holds nothing out to somebody he cannot see', async () => { assert.deepEqual(await Q(() => { stage({ x: 20.4, y: 8.5 }); e.x = 22.6; e.y = 8.5; e.m227.round = [[22.6, 8.5], [22.6, 9.5]]; run(3); return [dist() < 2.4, S.st.offers === 0 || k()]; }), [true, await Q(() => (S.st.offers === 0 ? true : 'round'))]); });
@@ -66,6 +66,14 @@ const YARD = {
     await step('walked off from once, he is told of it and goes back to work; twice, and he puts the hammer up', async () => {
       const r = await Q(() => { stage({ x: 12, y: 9.5 }); run(4); const o = []; for (let i = 0; i < 2; i++) { until(() => k() === 'round' && !(e.m228n > 0)); beside(1.8); run(1); o.push(k()); c().y = 9.7; run(0.2); o.push(e.state, heard(S.TX.left)); } o.push(heard(S.TX.angry)); return o; });
       assert.deepEqual(r, ['offer', 'idle', true, 'offer', 'chase', true, true]);
+    });
+    await step('the first is forgotten after half a minute with nobody near him, and not before', async () => {
+      const r = await Q(() => { const go = (far, s) => { stage({ x: 12, y: 9.5 }); run(4); const o = []; for (let i = 0; i < 2; i++) { until(() => k() === 'round' && !(e.m228n > 0)); beside(1.8); run(1); o.push(k()); c().y = 9.7; run(0.2); o.push(e.state); if (!i) run(s, () => { c().y = 9.5; c().x = far ? (e.x > 16 ? 2 : 31) : e.x; }); } return o.join(); }; return [go(true, 33), go(true, 20), go(false, 33)]; });
+      assert.deepEqual(r, ['offer,idle,offer,idle', 'offer,idle,offer,chase', 'offer,idle,offer,chase']);
+    });
+    await step('the ring closes on you from two to three, and can be seen as you look him in the face; at three it stays where you stood', async () => {
+      const r = await Q(() => { stage({ x: 12, y: 9.5 }); run(3); anger(); until(() => S.phase() > 1.5 && S.phase() < 1.9 && S.st.blows > 0, 20); const o = { none: S.spots().length }; look(); c().pitch = 0; const seen = (R, x, y) => { let n = 0; for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2, q = OFFICE221.kit.toView(x + Math.cos(a) * R, y + Math.sin(a) * R, 0.01); if (q && q.x >= 0 && q.x < 320 && q.y >= 0 && q.y < 150) n++; } return n; }; until(() => S.phase() > 2.15 && S.phase() < 2.3); render(); const p = S.spots()[0]; o.on = p[2]; o.wide = S.ringOf(1); o.sees = seen(o.wide, p[0], p[1]); o.small = seen(0.6, p[0], p[1]); o.at = Math.hypot(p[0] - c().x, p[1] - c().y); until(() => S.phase() > 2.93); o.near = S.ringOf(1); until(() => S.phase() > 3.05 && S.phase() < 3.2); const q = S.spots()[0]; c().y += 0.8; U(); const q2 = S.spots()[0]; o.stays = q[2] === 0 && q2[0] === q[0] && q2[1] === q[1] && S.ringOf(0) === 0.6; return o; });
+      assert.equal(r.none, 0); assert.equal(r.on, 1); assert.ok(r.wide > 1.8 && r.near < 0.7, `${r.wide} ${r.near}`); assert.ok(r.sees >= 6 && r.at < 0.1, `seen ${r.sees} of 48; the small one ${r.small}`); assert.ok(r.stays);
     });
     await step('in his road for a second and a half as he walks, and he puts the hammer up; at his side he does not mind', async () => {
       const r = await Q(() => { const o = {}; for (const how of ['road', 'side']) { stage({ x: 12, y: 9.5 }); run(4); e.m228n = 99; let t = 0; for (; t < 60 * 7 && e.state === 'idle'; t++) { const a = e.m228a0 + (how === 'road' ? 0 : Math.PI / 2); c().x = e.x + Math.cos(a) * 0.8; c().y = e.y + Math.sin(a) * 0.8; U(); } o[how] = [e.state, t / 60, heard(S.TX.road)]; } return o; });

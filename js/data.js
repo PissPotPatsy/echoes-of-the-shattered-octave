@@ -231,7 +231,7 @@ const ENEMIES = {
   // (Phase 228) "Workers killed in thermal inversions, re-formed in cooling slag ... They are not hostile until approached, at which point
   // they attempt to hand you a tool." (World Bible, Volume II, l.501). Figure js/figs228.js, fight js/slag228.js. Nobody meets one but where he is put
   slagghast: { name: 'A slag-ghast', sprite: 'slagghast', own: 'slagghast', hp: 110, dmg: [5, 9], speed: 0.9, reach: 1.3, fearless: true, scale: 1.0, xp: 12,
-    desc: 'A worker killed in a thermal inversion, and made again out of the slag as it cooled. He walks the shift he died on. Come near, and he will try to hand you a tool.' },
+    desc: 'A worker killed in a thermal inversion, and made again out of the slag as it cooled. It walks the shift it died on. Come near, and it will try to hand you a tool.' },
 };
 
 // the dying names: invented people only. Nobody canon puts elsewhere (in a crate, a cloister tape, a story) can speak from a core (R2).
