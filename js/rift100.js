@@ -1041,7 +1041,7 @@ const RIFT100 = (function () {
     const u0 = sClock % B.CYCLE; sClock += dt; const u = sClock % B.CYCLE;
     const stage = u < 4 ? 0 : u < 8 ? 1 : u < B.GAP0 ? 2 : u < B.GAP1 ? 3 : 4;
     if (stage !== sStage || u < u0) { sStage = stage; say([TX.line1, TX.line2, TX.line3, TX.lineGap, TX.lineAgain][stage], stage === 3 ? 'warn' : '', stage === 3 ? 4000 : 3600); }
-    // (while it waits for the line it does not strike: js/stray226.js, which has a blow for each line and none for the last)
+    // (while it waits for the line it does not strike: js/stray226.js, where it walks its beat to the first line, turns about to the second, and stops in the third)
     void p;
   }
   function tick(dt) {
