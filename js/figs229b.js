@@ -1,4 +1,273 @@
+// ============================================================
+//  figs229b — Phase 229: Lyra Ashgrove, moving, by the book (a sheet for js/moves221.js; asked for through js/people229.js).
+//
+//  "She was small and dark and plainly dressed, with a rag wrapped round her right hand" (Book One, l.1396). She is thirty-three, tired,
+//  and she listens. She "was not a fighter and knew it" (l.4379); she sings "with her hands at her sides" (l.6040), and nowhere with her
+//  arms thrown wide. So: nothing quick but the whistle, nothing for show. If a move looks trained or sung to a hall, it is wrong.
+//
+//  Her clothes are the day's (PEOPLE229.dress): `shawl`, her mother's, until the Rite; `shift`, "white wool, new" and "sandals of pale
+//  leather" (l.2912), with the blood on it once the needle has been in (l.3122, 3702: from the Greening, or the pumps); `coat`, from the ship
+//  on, the same shift "stiff and black down the front" under "Vane's own coat" (l.3834). One set of moves for all of them.
+//
+//  She is made of the pieces in the sprite `lyra_parts` (tools/art/foes221/lyra229.py, out of the two paintings of 30 Dec 2026): each piece is
+//  whole, with what the painting hid behind another painted in, and each is given a depth of its own here, so from the side she has a chest, a
+//  waist, a skirt that widens, a face and a knot of hair. The skirt is one body; when she sits or kneels it goes over her knees in two.
+//
+//  Moves: stand, walk, talk, hum, sing (singWalk by itself, when she sings and walks), cost (costWalk), whistle, point, breathe, ground, sit
+//  (on the ground), seat (on a thing 0.25 high), slate, show, wipe (sat, if that is how she is), kneel, drop, door, hush, hurt, down, work,
+//  hand, stool, heart, wrist, mouth, carry. Every pose and time is [PROPOSED]; what is from the book has its line beside it.
+//  Places are painting pixels (she is 170 of them tall); hands are placed from the shoulders, x to her left, y forward, z up.
+// ============================================================
 'use strict';
-// Phase 229 stub: figs229b, see the phase's record.
-const FIGS229B = null;
+
+const FIGS229B = (() => {
+  if (typeof MOVES221 === 'undefined' || !MOVES221 || typeof MOVES203 === 'undefined') return null;
+  const E = MOVES203.engine, N3 = E.N3, clamp = E.clamp, sin = Math.sin, cos = Math.cos, PI2 = Math.PI * 2, mix = (a, b, u) => a + (b - a) * u, S1 = (u, a, b) => { const t = clamp((u - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const hash = (x, y, z) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul((z || 0) | 0, 2147483629); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const rgb = (r, g, b) => (255 << 24 | clamp(b, 0, 255) << 16 | clamp(g, 0, 255) << 8 | clamp(r, 0, 255)) >>> 0;
+  // PARTS (made by tools/art/foes221/lyra229.py: where each piece lies in the sprite, its size, and its place in the painting)
+  const MID = {A: 65.6, B: 86.4, W: 86.4, dressW: 65.6};   // the middle of each painted head, and of the white dress
+  const PARTS = {armFLA: [244,433,25,69,3,0], armFLB: [182,433,31,70,3,0], armFLW: [270,433,25,69,3,0], armFRA: [296,433,25,69,4,0], armFRB: [214,433,29,70,0,0], armFRW: [322,433,25,69,4,0], armULA: [256,354,23,77,2,1], armULB: [424,179,28,78,2,0], armULW: [280,354,23,77,2,1], armURA: [304,354,23,77,2,1], armURB: [453,179,28,78,2,0], armURW: [328,354,23,77,2,1], bootL: [482,179,26,78,71,262], bootR: [0,354,24,78,38,262], chalk: [166,577,3,9,0,0], f_downA: [425,510,27,35,52,19], f_downB: [201,510,27,36,73,19], f_downW: [229,510,27,36,73,19], f_humA: [453,510,27,35,52,19], f_humB: [257,510,27,36,73,19], f_humW: [285,510,27,36,73,19], f_painA: [481,510,27,35,52,19], f_painB: [313,510,27,36,73,19], f_painW: [341,510,27,36,73,19], f_singA: [0,577,27,35,52,19], f_singB: [369,510,27,36,73,19], f_singW: [397,510,27,36,73,19], hand0L: [78,577,13,25,4,0], hand0R: [60,577,17,29,6,0], hand1L: [92,577,20,25,3,3], hand1R: [113,577,20,23,8,6], hand2L: [134,577,15,22,5,0], hand2R: [150,577,15,22,6,0], hand3L: [28,577,15,31,5,0], hand3R: [44,577,15,31,6,0], headA: [454,433,43,66,44,0], headAr: [0,510,43,66,44,0], headB: [348,433,52,67,61,0], headBr: [371,179,52,79,61,0], headW: [401,433,52,67,61,0], muff: [44,510,50,52,41,84], sandalL: [25,354,26,78,71,262], sandalR: [52,354,23,78,38,262], shawl: [268,179,102,91,15,45], shawlr: [105,179,103,108,14,44], skirtA: [360,0,104,174,13,119], skirtB: [0,0,119,178,27,119], skirtBr: [120,0,119,178,27,119], skirtS: [240,0,119,178,27,119], skirtW: [0,179,104,174,13,119], slate0: [95,510,52,38,0,0], slate1: [148,510,52,38,0,0], stoolL: [209,179,58,92,1,0], stoolS: [170,577,60,6,0,0], torsoA: [76,354,59,78,37,50], torsoB: [352,354,90,76,42,52], torsoBr: [0,433,90,76,42,52], torsoS: [91,433,90,76,42,52], torsoW: [136,354,59,78,37,50], torsoWr: [196,354,59,78,37,50]};
+  // PARTS end
+  const W0 = 100, H0 = 170, CX = 50, K = 2, HS = 148 / 160;   // she is 148 to Kaelen's 160 [PROPOSED: the book says "small"]
+
+  // ---------------------------------------------------------------- the dresses: which pieces, where the middle of each painting is, and her joints
+  const joints = (sx, sy, a) => ({ root: [CX, 69], neck: [CX, 24.5], shR: [CX - sx, sy], shL: [CX + sx, sy], elbowR: [CX - sx, sy + 28.5], elbowL: [CX + sx, sy + 28.5], handR: [CX - sx, sy + 57], handL: [CX + sx, sy + 57], hipR: [CX - 6.4, 75], hipL: [CX + 6.4, 75], kneeR: [CX - 6.6, 118], kneeL: [CX + 6.6, 118], ankleR: [CX - a, 161], ankleL: [CX + a, 161] });
+  const WEAR = {
+    shawl: { key: 'lyraN229', J: joints(13.9, 34, 7), d: 'A', c: MID.A, boot: 'boot', bc: MID.A, pages: 11 },
+    shift: { key: 'lyraW229', J: joints(13.4, 33, 7), d: 'W', c: MID.dressW, boot: 'sandal', bc: MID.dressW, head: 'W', pages: 13 },
+    stained: { key: 'lyraS229', J: joints(13.4, 33, 7), d: 'W', c: MID.dressW, boot: 'sandal', bc: MID.dressW, stain: true, head: 'B', pages: 13 },
+    coat: { key: 'lyraC229', J: joints(17.4, 37, 7), d: 'B', c: MID.B, boot: 'boot', bc: MID.A, pages: 15 },
+  };
+  const FACES = ['', 'sing', 'hum', 'pain', 'down'];
+
+  let blank = null;
+  const paint = () => { const P = Engine.sprites.lyra_parts; if (!P || !(P.data instanceof Uint32Array)) return null; if (!blank || blank.of !== P) blank = { w: W0, h: H0, data: new Uint32Array(W0 * H0), hs: HS, cx: 0.5, dy: 0, of: P }; return blank; };
+
+  // ---------------------------------------------------------------- the pieces, laid down on their pages and given their depths
+  const lens = (tab) => (y) => { let i = 0; while (i < tab.length - 2 && y > tab[i + 1][0]) i++; const a = tab[i], b = tab[i + 1]; return mix(a[1], b[1], clamp((y - a[0]) / (b[0] - a[0]), 0, 1)); };
+  const CHEST = { A: lens([[26, 4.5], [31, 7], [42, 9.6], [50, 8.6], [60, 7.4], [64, 7.8]]), B: lens([[26, 5], [32, 8], [42, 11.4], [52, 11], [64, 10.4]]) }; CHEST.W = CHEST.A;
+  const HEM = { A: lens([[59, 7.4], [66, 9.6], [76, 12], [100, 15], [146, 21]]), B: lens([[59, 10.4], [70, 12.4], [84, 14.4], [110, 17], [149, 21.5]]) }; HEM.W = HEM.A;
+  // [name, bone, piece, { d: half its depth by the row (or 'round': as deep as it is wide), r: its back, y: how far before her it lies, bend, rows }]
+  function pieces(w) {
+    const D = w.d, coat = D === 'B', c = w.c, h = w.head || D, hb = h === 'A' ? 'A' : 'B', hc = MID[h], L = [], add = (n, b, p, o) => L.push([n, b, p, Object.assign({ c }, o)]);
+    // her head: the face and the hair before, the hair behind; a nose; in the shawl's days the hair is put up, afterwards it is down ("They combed it out", l.2914)
+    const HD = lens([[0, 5], [4, 8], [10, 9.6], [17, 9.4], [22, 6.4], [27, 4.6], [34, 4.4]]), HR = lens([[0, 5], [4, 8], [10, 9.8], [17, 9.4], [22, 6.6], [30, 5.2], [40, 3]]);
+    FACES.forEach((f, i) => add('head' + i, 'head' + i, 'head' + h, { c: hc, d: HD, r: 'head' + hb + 'r', rc: MID[hb], y: 0.8, face: f && 'f_' + f + h }));
+    add('hair', 'head', 'head' + hb + 'r', { c: MID[hb], d: HR, r: 'self', y: hb === 'B' ? -3.4 : -2.2, rows: [0, hb === 'B' ? 79 : 42] });
+    if (h === 'A') add('bun', 'head', 'headAr', { c: hc, d: 'round', r: 'self', y: -9.6, box: [56, 26, 76, 41], oval: 1 });
+    add('nose', 'head', 'head' + h, { c: hc, d: () => 2.4, y: 9.2, box: [hc - 3.5, 25, hc + 3.5, 34], oval: 1 });
+    const ch = CHEST[D], bend = coat ? lens([[28, -0.5], [42, 1.4], [64, 0]]) : lens([[28, -1.6], [43, 1.8], [54, 0.4], [64, 0]]);
+    for (const [n, p, r] of coat ? [['torso', 'torsoB', 'torsoBr'], ['torsoS', 'torsoS', 'torsoBr']] : [['torso', 'torso' + D, D === 'W' ? 'torsoWr' : '']]) add(n, n, p, { d: ch, r, bend, stain: w.stain && 'top' });
+    if (D === 'A') { add('shawl', 'torso', 'shawl', { d: (y) => ch(Math.min(y, 47)) * (y > 46 ? 0.62 : 0.86), y: 4.8, rim: 1 }); add('shawlR', 'torso', 'shawlr', { d: (y) => ch(Math.min(y, 47)) * (y > 52 ? 0.6 : 0.8), r: 'self', y: -4.2 }); add('muff', 'muff', 'muff', { d: lens([[42, 1.5], [47, 4], [54, 7.6], [60, 8.8], [65, 7], [68, 3.4]]), y: 11.6, rim: 1 }); }
+    // the skirt: one body when she stands; and when she sits or kneels, over the thighs and down from the knees, thinner, its bend rounded
+    const hem = HEM[D], sk = (sfx, p, r) => { add('skirt' + sfx, 'skirt' + sfx, p, { d: hem, r, stain: w.stain && 'low' });
+      add('lapA' + sfx, 'lapA' + sfx, p, { d: (y) => Math.min(hem(y), y < 72 ? hem(y) : coat ? 11 : 9.4) * (y > 113 ? Math.sqrt(Math.max(0.05, 1 - ((y - 113) / 11) ** 2)) : 1), r, rows: [118, 247], wide: 0.9, end: 234, half: coat ? 49 : 43, stain: w.stain && 'low' });
+      add('lapB' + sfx, 'lapB' + sfx, p, { d: (y) => mix(coat ? 11 : 9.4, coat ? 14 : 12.5, clamp((y - 118) / 30, 0, 1)) * (y < 119 ? Math.sqrt(Math.max(0.05, 1 - ((119 - y) / 10) ** 2)) : 1), r, rows: [219, 299], wide: 0.9, knee: 236, half: coat ? 49 : 43 }); };
+    sk('', 'skirt' + D, coat ? 'skirtBr' : 'skirt' + D); if (coat) sk('S', 'skirtS', 'skirtBr');
+    for (const k of 'RL') {
+      const sx = w.J['sh' + k][0], sy = w.J['sh' + k][1]; add('armU' + k, 'armU' + k, 'armU' + k + D, { at: [sx, sy - 6], mid: coat ? 16 : 13, d: 'round', deep: coat ? 0.86 : 0.92, lift: 1 }); add('armF' + k, 'armF' + k, 'armF' + k + D, { at: [sx, sy + 24], mid: coat ? 17 : 16, d: 'round', deep: 0.9, lift: 1 });
+      for (let n = 0; n < 4; n++) add('hand' + n + k, 'hand' + n + k, 'hand' + n + k, { at: [sx, sy + 55], mid: n === 1 ? 15 : 13, d: n === 0 ? () => 3.6 : n === 1 ? () => 2.2 : 'round', deep: 0.9, lift: 1 });
+      add('shin' + k, 'shin' + k, w.boot + k, { c: w.bc, rows: [277, 340], d: lens([[131, 4.6], [152, 4.7], [157, 7], [161, 8.4], [166, 9], [170, 8.6]]), bend: lens([[131, 0], [153, 0], [159, 3.4], [164, 5.4], [170, 5.8]]) });
+    }
+    add('slate0', 'slate0', 'slate0', { at: [CX, 70], mid: 26, d: () => 1.1, r: 'slate0' }); add('slate1', 'slate1', 'slate1', { at: [CX, 70], mid: 26, d: () => 1.1, r: 'slate0' }); add('chalk', 'chalk', 'chalk', { at: [CX, 100], mid: 1.5, d: () => 0.8 });
+    if (D === 'W') { add('stoolS', 'stool', 'stoolS', { at: [CX, 121], mid: 30, d: () => 12.5 }); add('stoolF', 'stool', 'stoolL', { at: [CX, 124], mid: 30, d: () => 1.5, y: 9 }); add('stoolB', 'stool', 'stoolL', { at: [CX, 124], mid: 30, d: () => 1.5, y: -9 }); }
+    return L;
+  }
+
+  // seen from the corner, the last pixel or two of each side is drawn out over the whole of her flank: given the colour of the cloth a little further in,
+  // and the same down the rows, it is a side in shadow and not a ladder of stripes
+  function flank(m, id, off, B, o) {
+    const { data, owner, W, H } = m, N = m.W0, y0 = Math.max(0, B[1]), y1 = Math.min(H, B[3] + 1);
+    for (const sd of [0, 1]) {
+      const col = [], edge = []; for (let y = y0; y < y1; y++) { let a = -1, b = -1; for (let x = Math.max(0, B[0] - 1); x < Math.min(N, B[2] + 2); x++) if (owner[y * W + x + off] === id) { if (a < 0) a = x; b = x; } if (a < 0) { col.push(null); edge.push(null); continue; }
+        const w = b - a + 1, q = [0, 0, 0]; let n = 0; for (let j = Math.round(w * 0.1); j <= Math.round(w * 0.2); j++) { const x = sd ? b - j : a + j, c = data[y * W + x + off]; if (owner[y * W + x + off] === id) { q[0] += c & 255; q[1] += c >>> 8 & 255; q[2] += c >>> 16 & 255; n++; } } col.push(n ? q.map((v) => v / n) : null); edge.push([a, b, w]); }
+      for (let i = 0; i < col.length; i++) { const e = edge[i]; if (!e || e[2] < 8) continue; const q = [0, 0, 0]; let n = 0; for (let j = -7; j <= 7; j++) { const c = col[i + j]; if (c) { q[0] += c[0]; q[1] += c[1]; q[2] += c[2]; n++; } } if (!n) continue; const deep = Math.max(2, Math.round(e[2] * 0.05)), y = y0 + i;
+        for (let j = 0; j < deep; j++) { const x = sd ? e[1] - j : e[0] + j, k = y * W + x + off; if (owner[k] !== id) continue; const l = (0.62 + 0.3 * j / deep) / n, u = 1 - 0.5 * j / deep, c = data[k]; data[k] = rgb(mix(c & 255, q[0] * l, u), mix(c >>> 8 & 255, q[1] * l, u), mix(c >>> 16 & 255, q[2] * l, u)); } }
+    }
+  }
+
+  // the blood of the needle, dried: "with blood on the collar" (l.3122), "blood down the front of a white shift that had been white that morning" (l.3702)
+  const bled = (X, Y, where) => {   // (X from her middle, Y the row, both in painting pixels): 0 clean, 1 dark
+    const n = 0.7 * sin(Y * 0.31 + 1) + 0.6 * sin(Y * 0.83 + 2.2) + 1.3 * (hash(X * 1.2, Y >> 2, 3) - 0.5); if (where === 'low') return clamp(0.8 - Math.abs(X - 2.2 - 0.25 * n) / 0.9, 0, 1) * (Y > 64 && Y < 74 ? 0.55 : 0);
+    if (Y < 27) return 0; const run = (x0, w0, y2, y1 = y2 + 9 * (hash(Math.round(X * 1.4), x0 * 7, 5) - 0.5)) => (Y > y1 ? 0 : clamp(0.75 - (Math.abs(X - x0 - 0.3 * n) - w0 * (1 - 0.6 * (Y - 27) / (y1 - 27))) / 1.5, 0, 1)); return 0.85 * Math.max(Y < 37 ? clamp(0.9 - (Math.abs(X - 2.2) - 4.4 - n) / 2 - (Y - 33) * 0.2, 0, 1) : 0, run(2, 3.1, 58), run(-1.2, 1.2, 46), run(5, 1.1, 51));
+  };
+
+  let sizes = null;   // (for the tests: each figure's pieces as laid)
+  function touch(w) {
+    return (m) => {
+      const { data, al, owner, thick, W, H, parts } = m, N = m.W0, A = Engine.sprites.lyra_parts, S = A.data, used = [], place = {}; owner.fill(-1); al.fill(0); data.fill(0); parts.length = 0; const L = pieces(w), bends = w.bends; for (const k in bends) delete bends[k];
+      const page = (x0, y0, x1, y1) => { for (let p = 0; p * N < W; p++) { const U = used[p] || (used[p] = []); if (U.every((b) => x1 < b[0] - 1 || x0 > b[2] + 1 || y1 < b[1] - 1 || y0 > b[3] + 1)) { U.push([x0, y0, x1, y1]); return p * N; } } throw new Error('lyra: out of pages'); };
+      const where = (piece, o) => { const [, , pw, ph, px, py] = PARTS[piece]; return o.at ? [Math.round((o.at[0] - o.mid / K) * K + px), Math.round(o.at[1] * K + py), pw, ph] : [Math.round(CX * K + px - o.c), py, pw, ph]; };
+      const lay = (piece, o, fn) => { const [sx, sy, pw, ph, px, py] = PARTS[piece], [x0, y0] = where(piece, o), r = o.rows || [-1e9, 1e9], b = o.box; for (let y = 0; y < ph; y++) { const row = o.at ? y + py : y + py; if (!o.at && (row < r[0] || row >= r[1])) continue; for (let x = 0; x < pw; x++) { const c = S[(sy + y) * A.w + sx + x]; if (!(c >>> 24)) continue; if (b) { const X = x + px, Y = y + py; if (X < b[0] || X > b[2] || Y < b[1] || Y > b[3]) continue; if (o.oval && ((X - (b[0] + b[2]) / 2) / ((b[2] - b[0]) / 2 + 0.5)) ** 2 + ((Y - (b[1] + b[3]) / 2) / ((b[3] - b[1]) / 2 + 0.5)) ** 2 > 1) continue; } fn(x0 + x, y0 + y, c, x, y); } } };
+      for (const [name, bone, piece, o] of L) {
+        if (!PARTS[piece]) throw new Error('lyra: no piece ' + piece); const [x0, y0, pw, ph] = where(piece, o), bx = o.box, B = bx ? [x0 + bx[0] - PARTS[piece][4], y0 + bx[1] - PARTS[piece][5], x0 + bx[2] - PARTS[piece][4], y0 + bx[3] - PARTS[piece][5]] : [x0, y0, x0 + pw, y0 + ph]; if (o.rows) { B[1] = Math.max(B[1], o.rows[0]); B[3] = Math.min(B[3], o.rows[1]); }
+        const off = page(...B), id = parts.length, P = { name, bone, segs: [], o: { back: 'mirror', ghost: true, y: o.y || 0 }, off, cap: 1 }; parts.push(P); const wide = o.wide || 1, mid = CX * K;
+        lay(piece, o, (x, y, c) => { if (wide !== 1) x = Math.round(mid + (x - mid) * wide); if (x < 0 || x >= N || y < 0 || y >= H) return; if (o.end && y > o.end && Math.abs(x - mid) > o.half * Math.sqrt(1 - ((y - o.end) / (o.rows[1] - o.end + 6)) ** 2)) return; if (o.knee && y < o.knee && Math.abs(x - mid) > o.half * Math.sqrt(1 - ((o.knee - y) / (o.knee - o.rows[0] + 6)) ** 2)) return; const i = y * W + x + off; owner[i] = id; al[i] = 1; data[i] = c; });
+        if (o.face) { const f = PARTS[o.face], fx = Math.round(CX * K + f[4] - o.c), fy = f[5]; for (let y = 0; y < f[3]; y++) for (let x = 0; x < f[2]; x++) { const c = S[(f[1] + y) * A.w + f[0] + x], i = (fy + y) * W + fx + x + off; if (c >>> 24 && owner[i] === id) data[i] = c; } }
+        if (o.stain) for (let y = B[1]; y < B[3]; y++) for (let x = Math.max(0, B[0]); x < Math.min(N, B[2]); x++) { const i = y * W + x + off; if (owner[i] !== id) continue; const v = bled((x + 0.5) / K - CX, y / K, o.stain); if (v > 0) { const c = data[i], l = ((c & 255) + (c >>> 8 & 255)) / 440, q = [74 * l, 42 * l, 35 * l]; data[i] = rgb(mix(c & 255, q[0], v), mix(c >>> 8 & 255, q[1], v), mix(c >>> 16 & 255, q[2], v)); } }
+        let cap = 0; for (let y = Math.max(0, B[1]); y < Math.min(H, B[3] + 1); y++) {   // its depth, row by row
+          let a = -1, b = -1; for (let x = Math.max(0, B[0] - 1); x < Math.min(N, B[2] + 2); x++) if (owner[y * W + x + off] === id) { if (a < 0) a = x; b = x; } if (a < 0) continue; const c = (a + b) / 2, half = (b - a) / 2 + 0.8, d = o.d === 'round' ? half * (o.deep || 1) : o.d((y + 0.5) / K) * K;
+          for (let x = a; x <= b; x++) { const i = y * W + x + off; if (owner[i] !== id) continue; const u = (x - c) / half, t = Math.max(1, d * Math.pow(Math.max(0.01, 1 - u * u), o.rim ? 0.4 : 0.5)); thick[i] = t; if (t > cap) cap = t; } }
+        if (!/^(head|nose|hand|slate|chalk|stool)/.test(name)) flank(m, id, off, B, o);
+        P.cap = cap + 0.5; if (o.bend) bends[name] = o.bend;
+        if (o.r === 'self') P.o.rear = off; else if (o.r) { const q = Object.assign({}, o, { box: null, c: o.rc || o.c }), [rx, ry, rw, rh] = where(o.r, q), key = o.r + (o.wide || ''); if (place[key] == null) { place[key] = page(rx, ry, rx + rw, ry + rh); lay(o.r, Object.assign(q, { rows: null }), (x, y, c) => { if (wide !== 1) x = Math.round(mid + (x - mid) * wide); if (x >= 0 && x < N && y >= 0 && y < H) data[y * W + x + place[key]] = c; }); } P.o.rear = place[key]; }
+      }
+      w.laid = { pages: used.filter((u) => u && u.length).length, parts: parts.length }; sizes = w.laid;
+    };
+  }
+  const hyp = Math.hypot;
+
+  // ---------------------------------------------------------------- the bones that are her own
+  function bones(w) {
+    const J = w.J, V = (x, y) => [(x - CX) * K, 0, (H0 - y) * K];
+    return (T, P, c) => {
+      const { add, sub, mv, mm, rz, rx } = c, place = (t, j) => add(t.c, mv(t.R, sub(j, t.j0))), swing = (b) => { const v = mv(T[b].R, [0, 0, -1]); return Math.atan2(v[1], -v[2]); }, on = (v) => (v || 0) >= 0.5;
+      // the face that she has: the strongest asked for
+      const f = [0.5, P.fs || 0, P.fh || 0, P.fp || 0, P.fd || 0]; let b = 0; for (let i = 1; i < 5; i++) if (f[i] >= f[b]) b = i; T['head' + b] = T.head;
+      const shut = w.d === 'B' && on(P.shut); if (shut) { T.torsoS = T.torso; delete T.torso; T.torsoS = Object.assign({}, T.torsoS); } if (w.d === 'A' && on(P.muff)) T.muff = Object.assign({}, T.torsoS || T.torso, { c: add((T.torso).c, mv(T.torso.R, [(P.mx || 0) * K, (P.my || 0) * K, (P.mz || 0) * K])) });
+      // her hands, by the wrist: which way each points (from her chest; or, not said, on along the forearm, bent so far), how far it is turned about that, and which hand it is
+      for (const k of ['R', 'L']) { const F = T['armF' + k], h = [0.5, P[k + '1'] || 0, P[k + '2'] || 0, P[k + '3'] || 0]; let n = 0; for (let i = 1; i < 4; i++) if (h[i] >= h[n]) n = i; const d = [P['dx' + k] || 0, P['dy' + k] || 0, P['dz' + k] || 0], own = Math.hypot(...d) > 0.35; T['hand' + n + k] = { R: own ? mm((T.torsoS || T.torso).R, mm(c.fromTo([0, 0, -1], d), rz(P['ro' + k] || 0))) : mm(F.R, mm(rz(P['ro' + k] || 0), rx(P['be' + k] || 0))), c: place(F, V(...J['hand' + k])), j0: V(...J['hand' + k]) }; }
+      if (T.muff) for (const k of ['R', 'L']) for (let n = 0; n < 4; n++) delete T['hand' + n + k];   // (in the wool)
+      // the skirt goes with her legs. Standing and walking it is one body, pushed a little by whichever leg is forward; sitting or kneeling it lies along the thighs and falls from the knees
+      const tR = swing('thighR'), tL = swing('thighL'), sR = swing('shinR'), sL = swing('shinL'), up = Math.max(tR, tL), low = Math.max(Math.abs(tR), Math.abs(tL)) > 0.62, pel = T.pelvis, sf = shut ? 'S' : '', top = place(pel, V(CX, 73));
+      if (!low) { const a = clamp(0.42 * (tR + tL) / 2 + 0.05 * (up > 0.05 ? 1 : 0) + (P.skirt || 0) + 0.12 * (sR + sL) / 2, -0.3, 0.4), R = mm(pel.R, rx(a)); T['skirt' + sf] = { R, c: top, j0: V(CX, 73) }; }
+      else { const a1 = Math.max((tR + tL) / 2, up - 0.35), a2 = clamp((sR + sL) / 2, -1.5, 1.2) * 0.96, RA = mm(pel.R, rx(a1)), knee = add(top, mv(RA, sub(V(CX, 117), V(CX, 73)))); T['lapA' + sf] = { R: RA, c: top, j0: V(CX, 73) }; T['lapB' + sf] = { R: mm(pel.R, rx(a2)), c: knee, j0: V(CX, 118) }; }
+      // what she has in her hands
+      if (on(P.slate)) { const n = on(P.words) ? 1 : 0, base = place(Object.assign({}, T.torsoS || T.torso, { R: rz((P.twC || 0)) }), V(CX, J.shR[1])), at = add(base, [(P.slx || 0) * K, (P.sly || 0) * K, (P.slz || 0) * K]); T['slate' + n] = { R: mm(rz(P.slw || 0), mm(rx(P.slp || 0), [cos(P.slr || 0), 0, sin(P.slr || 0), 0, 1, 0, -sin(P.slr || 0), 0, cos(P.slr || 0)])), c: at, j0: V(CX, 79.5) }; }
+      if (on(P.chalk)) { const h = T.hand2R || T.hand0R, q = add(h.c, mv(h.R, [-2 * K, 2 * K, -7 * K])); T.chalk = { R: rx(0.6), c: q, j0: V(CX, 101) }; }
+      // she stands on the ground with whatever is lowest: her feet, her knees, or what she sits on
+      let z = 0; if (low) for (const k of ['R', 'L']) z = Math.min(z, T['shin' + k].c[2] - 5.4 * K, T['thigh' + k].c[2] - 8.6 * K); if (P.lie > 0) z = Math.min(z, (T.torsoS || T.torso).c[2] - 9 * K * P.lie, T.head.c[2] - 7 * K * P.lie);
+      if (z < 0) for (const k in T) if (T[k] && T[k].c) T[k] = Object.assign({}, T[k], { c: [T[k].c[0], T[k].c[1], T[k].c[2] - z] });
+      if (on(P.stool)) T.stool = { R: [1, 0, 0, 0, 1, 0, 0, 0, 1], c: [0, -2 * K, 0], j0: [0, 0, 0] };
+    };
+  }
+
+  // ---------------------------------------------------------------- her moves
+  const NUM = ['fs', 'fh', 'fp', 'fd', 'R1', 'R2', 'R3', 'L1', 'L2', 'L3', 'roR', 'roL', 'beR', 'beL', 'dxR', 'dyR', 'dzR', 'dxL', 'dyL', 'dzL', 'muff', 'mx', 'my', 'mz', 'shut', 'slate', 'words', 'chalk', 'slx', 'sly', 'slz', 'slp', 'slr', 'slw', 'skirt', 'stool', 'lie', 'freeR', 'freeL'];
+  function moves(w) {
+    return (F) => {
+      const { S, HOLD, LEFT } = F, coat = w.d === 'B', shawl = w.d === 'A', x = w.J.shL[0] - CX, DN = [0, 0, -1];
+      // a hand, from between her shoulders: x to her left, y forward, z up from the shoulders. out: which way the elbow is
+      const R = (a, b, c, p) => HOLD([a, b, c], DN, 0, N3(p || [-0.5, -0.55, -0.67])), L = (a, b, c, p) => LEFT([a, b, c], p || [0.5, -0.55, -0.67]);
+      const legs = (a, ka, b, kb, fa, fb) => ({ legL: { a, k: ka, f: fa || 0 }, legR: { a: b, k: kb, f: fb || 0 } }), on = (o) => S(o), W = (...o) => S(Object.assign({}, ...o));
+      const loop = (n, period, f, x2) => { const keys = []; for (let i = 0; i <= n; i++) keys.push([i / n, S(f(i / n, sin(i / n * PI2)))]); return Object.assign({ n, loop: true, lin: true, period, keys }, x2 || {}); }, mv = (n, keys, x2) => Object.assign({ n, keys: keys.map(([u, q]) => [u, S(q)]) }, x2 || {});
+      const UPR = legs(0.05, 0.05, -0.04, 0.05), OUT = 10.5, SIDE = { wpn: R(-x - OUT, 3, -54.6), armL: L(x + OUT, 3, -54.6) }, aim = (k, a, b, c, ro) => ({ ['dx' + k]: a, ['dy' + k]: b, ['dz' + k]: c, ['ro' + k]: ro || 0 });
+      // what her arms do when they do nothing. In the shawl: "her hands in its folds" (l.2315). In the coat, that is too big for her: the two sides of it held together at her breast
+      // [PROPOSED]. In the shift, before three hundred people: one hand holding the other
+      const REST = shawl ? { wpn: R(-5.4, 11, -25.5, [-0.8, -0.35, -0.5]), armL: L(6, 11, -25, [0.8, -0.35, -0.5]), R2: 1, L2: 1, roR: 0, muff: 1 } : coat ? { wpn: R(-1.4, 17, -20, [-0.62, -0.3, -0.72]), armL: L(4.4, 17.6, -12.5, [0.66, -0.3, -0.68]), R2: 1, L2: 1, beR: 0.5, beL: 0.5, shut: 1 } : { wpn: R(-1.6, 13.4, -37, [-0.72, -0.5, -0.48]), armL: L(1.8, 15.2, -35, [0.72, -0.5, -0.48]), L2: 1 };
+      const STAND = Object.assign({ lean: 0.03, headPitch: 0.1 }, REST, UPR), SHUT = coat ? { shut: 1 } : {};
+      const stand = loop(6, 4.6, (u, a) => Object.assign({}, STAND, { lean: 0.03 + 0.007 * a, headPitch: 0.1 + 0.015 * a, headYaw: 0.06 * sin(u * PI2 + 1), sway: 0.6 * a }));
+      // "She walked at exactly the pace she had been walking before. She did not hurry and she did not slow." "She kept her eyes on the path and her hands in her shawl and her mouth closed" (l.448)
+      const step = (n, f) => { const keys = []; for (let i = 0; i <= n; i++) keys.push([i / n, Object.assign({ base: 'walk', bph: i / n, quiet: 1 }, f(i / n, sin(i / n * PI2)))]); return { n, loop: true, lin: true, period: 1.02, keys }; };
+      const walk = step(10, () => Object.assign({}, REST, { headPitch: 0.2, lean: 0.055 }));
+      // singing: "with her hands at her sides" (l.6040); "She lifted her chin" (l.6080). Once in three seconds she takes a breath: her shoulders lift, and the mouth closes for it
+      const SONG = (br) => ({ wpn: R(-x - OUT, 4.4, -54.4 + 1.4 * br), armL: L(x + OUT, 4.4, -54.4 + 1.4 * br), R1: 0, roR: 0.7, roL: -0.7, headPitch: -0.2 + 0.09 * br, lean: 0.015 - 0.04 * (1 - br), fs: br > 0.55 ? 0 : 1, breath: 0 }), breath = (u) => S1(u, 0.78, 0.9) * (1 - S1(u, 0.94, 1));
+      const sing = loop(12, 3.2, (u, a) => Object.assign({}, SONG(breath(u)), UPR, { sway: 0.5 * a, headYaw: 0.03 * a }));
+      const singWalk = (br) => step(10, (u, a) => { const q = SONG(br); return Object.assign(q, { wpn: R(-x - OUT, 4 - 5 * a, -54.4 + br), armL: L(x + OUT, 4 + 5 * a, -54.4 + br), lean: 0.03 }); });
+      // "the third time her hand went up to the hole under her jaw where the wire had been and stayed there" (l.3950); "Her throat tore on the third line and she went on through it" (l.3486)
+      const JAW = Object.assign({ wpn: R(-3.2, 12.4, -0.6, [-0.8, 0.1, -0.6]), R1: 1 }, aim('R', 0.62, 0.08, 0.78, Math.PI)), PAIN = Object.assign({ armL: L(x + 8, 6, -53), headPitch: 0.34, lean: 0.17, fp: 1, sway: -1.6, twC: 0.06 }, JAW, legs(0.12, 0.2, -0.02, 0.16)), costK = [[0, Object.assign({}, SONG(0), UPR)], [0.18, Object.assign({}, PAIN, { fp: 1 })], [0.48, PAIN], [0.72, Object.assign({}, PAIN, { headPitch: 0.05, lean: 0.06, fp: 0, fs: 1 })], [1, Object.assign({}, SONG(0), UPR)]];
+      // the humming under everything: chin down, a hand flat at her breastbone, "breathed the Root note" (l.977)
+      const HUM = Object.assign({}, STAND, { ...aim('R', 0.95, -0.08, 0.3, Math.PI), R1: 1, wpn: R(-5.4, 14, -14.5, [-0.8, -0.2, -0.56]), armL: shawl ? L(3, 14, -26, [0.7, -0.45, -0.55]) : coat ? L(5, 17, -20, [0.66, -0.3, -0.68]) : L(2, 13, -36, [0.72, -0.5, -0.48]), R2: 0, L2: 1, muff: 0, headPitch: 0.24, lean: 0.045, fh: 1 });
+      const hum = loop(10, 3.8, (u, a) => Object.assign({}, HUM, { lean: 0.045 + 0.012 * a, headPitch: 0.25 - 0.02 * a, sway: 0.9 * a }));
+      // "She put two fingers in her mouth and whistled" (l.4381), "sharp as a thrown stone" (l.4383); "She pointed. Not at the man in front of her" (l.4387)
+      const WH = Object.assign({ wpn: R(-4.6, 13.6, 4, [-0.9, 0.1, -0.42]), R3: 1, R2: 0, L2: 0, L1: 0, ...aim('R', 0.42, 0, 0.9, Math.PI), armL: L(x + OUT, 1, -53), muff: 0, shut: 0, headPitch: -0.04 }, legs(0.14, 0.14, -0.1, 0.1));
+      const whistle = mv(8, [[0, STAND], [0.26, Object.assign({}, WH, { lean: -0.07, fh: 0 })], [0.42, Object.assign({}, WH, { lean: 0.2, fwd: 2.5, headPitch: 0.02, fp: 1 })], [0.74, Object.assign({}, WH, { lean: 0.16, fwd: 2, fp: 1 })], [1, Object.assign({}, WH, { lean: 0.05, wpn: R(-5, 14, -10) })]]);
+      const PT = Object.assign({ wpn: R(-6, 13, -14, [-0.75, -0.3, -0.58]), R2: 1, armL: L(x - 1, 52, -5, [0.5, 0, -0.86]), L3: 1, twC: -0.34, headYaw: 0.1, headPitch: 0.03, lean: 0.07, fwd: 1.5 }, legs(0.2, 0.18, -0.16, 0.08)), point = mv(8, [[0, Object.assign({}, WH, { lean: 0.04, wpn: R(-5, 14, -10) })], [0.3, PT], [0.8, PT], [1, Object.assign({}, PT, { armL: L(x, 45, -13, [0.5, 0, -0.86]) })]]);
+      // "She lifted his glass hand in both of hers, and bent her head, and set her lips to the inside of the glass wrist ... and breathed the Root note into it" (l.1139)
+      const LIFTS = { wpn: R(-4, 27, -12, [-0.7, -0.3, -0.6]), armL: L(4, 27, -12, [0.7, -0.3, -0.6]), R1: 1, L1: 1, beR: 0.5, beL: 0.5, roR: -0.3, roL: 0.3, headPitch: 0.2, lean: 0.1, fh: 0 }, BR = Object.assign({}, LIFTS, { wpn: R(-4, 22, -3, [-0.7, -0.3, -0.6]), armL: L(4, 22, -3, [0.7, -0.3, -0.6]), headPitch: 0.55, lean: 0.27, fwd: 2, fh: 1 }, legs(0.16, 0.16, -0.12, 0.08));
+      const breathe = mv(12, [[0, STAND], [0.22, Object.assign({}, LIFTS, UPR)], [0.42, BR], [0.85, Object.assign({}, BR, { lean: 0.29 })], [1, Object.assign({}, LIFTS, UPR)]]);
+      // "she was already moving backward, because she was not a fighter and knew it" (l.4379): her face to it, one hand out behind her for whatever is there
+      const back = (u, a) => Object.assign({ base: 'walk', bph: (1 - u) % 1, quiet: 1, wpn: R(-x - 12, -17, -46, [-0.7, -0.6, 0.1]), R1: 1, armL: L(6, 20, -17, [0.7, -0.3, -0.6]), L1: 1, beL: -0.6, lean: -0.05, headPitch: 0.06, twC: 0.14 + 0.03 * a }, SHUT), ground = { n: 10, loop: true, lin: true, period: 0.9, keys: Array.from({ length: 11 }, (_, i) => [i / 10, back(i / 10, sin(i / 10 * PI2))]) };
+      // sat on the ground, her knees drawn up and her arms about them (l.516); sat on a thing, her hands in her lap (l.3000)
+      const SIT = Object.assign({ lean: 0.16, headPitch: 0.06, wpn: R(-6, 42, -25, [-0.8, -0.2, -0.5]), armL: L(6, 41, -27, [0.8, -0.2, -0.5]), ...aim('R', 0.9, 0.3, -0.3), L2: 1, fwd: 0, headYaw: 0 }, legs(2.3, 1.74, 2.26, 1.72));
+      const SEAT = Object.assign({ lean: 0.06, headPitch: 0.16, wpn: R(-2.6, 17.5, -36, [-0.75, -0.5, -0.44]), armL: L(3, 19, -34.6, [0.75, -0.5, -0.44]), roR: -1.2, L2: 1, beR: 0.7, beL: 0.5 }, legs(1.5, 1.46, 1.48, 1.5));
+      const down = (to, secs, mid) => Object.assign(mv(8, [[0, Object.assign({}, STAND, { shut: to.shut || 0 })], [0.5, Object.assign({}, STAND, { muff: 0 }, mid)], [1, to]]), { secs });
+      const HALF = Object.assign({ lean: 0.42, headPitch: 0.1, fwd: -5, wpn: R(-10, 18, -40), armL: L(10, 18, -40) }, legs(0.85, 1.2, 0.8, 1.15)), breathing = (Q, p, y) => loop(6, p, (u, a) => Object.assign({}, Q, { lean: Q.lean + 0.012 * a, headPitch: Q.headPitch + 0.02 * a, headYaw: y * sin(u * PI2 + 0.7) }));
+      // the slate: standing it lies along her left forearm; sat it is on her knees (l.5758). She "wrote again, harder" (l.4249); "wiped the slate with her sleeve ... and turned it round" (l.5768)
+      const place = (Q, at) => {
+        const z = at.z, y = at.y, wr = (u) => Object.assign({}, Q, { slate: 1, words: u > 0.5 ? 1 : 0, chalk: 1, slx: 2, sly: y, slz: z, slp: at.p, L2: 1, R2: 1, roR: 0, beR: 0.3, headPitch: at.h, lean: Q.lean + 0.05, muff: 0, armL: L(13, y - 2, z - 5, at.pl), wpn: R(-7 + 11 * ((u * 4) % 1), y - 5 + 1.2 * sin(u * 44), z + 5 - 3.5 * Math.floor(u * 4) / 4 + 0.8 * sin(u * 60), [-0.8, -0.3, -0.5]) });
+        const n = 14, keys = []; for (let i = 0; i <= n; i++) keys.push([i / n, S(wr(Math.min(0.999, i / n)))]);
+        const SH = Object.assign({}, Q, { slate: 1, words: 1, slx: 0, sly: y + 8, slz: at.sz, slp: -0.1, slw: 0, armL: L(13.5, y + 7, at.sz - 5, at.pl), wpn: R(-13.5, y + 7, at.sz - 5, [-0.7, -0.3, -0.6]), L2: 1, R2: 1, beR: 0, beL: 0, roR: 0, headPitch: 0.0, lean: Q.lean + 0.02, muff: 0 }), TURN = Object.assign({}, SH, { words: 0.4, slp: at.p, slz: mix(z, at.sz, 0.5), sly: y + 3, headPitch: 0.16 });
+        const WP = (a) => Object.assign({}, wr(0.99), { chalk: 0, words: a < 0.5 ? 1 : 0, R0: 1, R2: 0, wpn: R(-9 + 16 * (0.5 - 0.5 * cos(a * PI2 * 1.5)), y - 4, z + 4 - 5 * a, [-0.85, -0.1, -0.5]), headPitch: at.h - 0.04 });
+        return { slate: { n: n + 1, lin: true, keys }, show: mv(8, [[0, Object.assign(wr(0.99), { chalk: 0 })], [0.16, TURN], [0.3, SH], [1, Object.assign({}, SH, { headPitch: -0.03 })]]), wipe: { n: 10, lin: true, keys: Array.from({ length: 11 }, (_, i) => [i / 10, S(WP(i / 10))]) } };
+      };
+      const own = place(Object.assign({}, STAND, { shut: 0 }), { y: 19, z: -21, p: 0.95, h: 0.42, sz: -14, pl: [0.7, -0.4, -0.6] }), lap = place(SEAT, { y: 24, z: -31, p: 1.12, h: 0.5, sz: -21, pl: [0.8, -0.3, -0.5] }), knees = place(SIT, { y: 29, z: -20, p: 0.72, h: 0.3, sz: -11, pl: [0.8, -0.2, -0.5] });
+      // down on her knees, both hands forward to somebody small (l.350, 917); holding two of them, "the quietest thing in the room" (l.1594); flat (l.4371)
+      const KN = legs(0.5, 1.98, 0.34, 1.9, 0.5, 0.5), KNEEL = Object.assign({ lean: 0.2, headPitch: 0.36, wpn: R(-5, 27, -17, [-0.75, -0.3, -0.58]), armL: L(6, 27, -16, [0.75, -0.3, -0.58]), R1: 0, roR: -0.8, roL: 0.8, beR: 0.3, beL: 0.3 }, KN), HUSH = Object.assign({ lean: 0.4, headPitch: 0.62, wpn: R(5, 18, -24, [-0.8, 0.2, -0.56]), armL: L(-4, 20, -18, [0.8, 0.2, -0.56]), roR: -1.2, roL: 1.2, fd: 1 }, legs(1.0, 2.5, 0.9, 2.45, 0.5, 0.5));
+      const KDN = Object.assign({}, KNEEL, { lean: 0.3, headPitch: 0.3, wpn: R(-9, 16, -38), armL: L(9, 16, -38) }, legs(0.62, 1.3, 0.1, 1.0));
+      // "She dropped flat into the water" (l.4371): knees, hands, and down along it
+      const FLAT = Object.assign({ lean: 1.44, headPitch: -0.2, headYaw: 0.5, wpn: R(-15, 8, 20, [-0.9, 0.4, 0.1]), armL: L(15, 8, 20, [0.9, 0.4, 0.1]), R1: 1, L1: 1, fd: 1, lie: 1 }, legs(-1.42, 0.1, -1.36, 0.04, 1.2, 1.2)), drop = mv(8, [[0, STAND], [0.4, Object.assign({}, KDN, { lean: 0.7 })], [1, FLAT]]);
+      // "her knees went" (l.4734); "like a dropped coat" (l.3702): straight down and over to one side, and the coat on top of her
+      const FELL = Object.assign({ lean: 1.34, sway: -8, headPitch: 0.5, headYaw: -0.5, twC: 0.5, wpn: R(-10, 26, -14, [-0.8, 0.2, -0.5]), armL: L(4, 14, -30, [0.8, 0, -0.6]), roR: -0.6, fd: 1, lie: 1 }, legs(1.3, 2.75, 1.1, 2.6, 0.6, 0.6));
+      const fall = mv(12, [[0, STAND], [0.28, Object.assign({}, SIDE, { lean: 0.12, headPitch: 0.5, fd: 1 }, legs(0.55, 1.1, 0.4, 1.0))], [0.55, Object.assign({}, SIDE, { lean: 0.42, headPitch: 0.72, fd: 1 }, legs(0.9, 2.3, 0.7, 2.2, 0.5, 0.5))], [1, FELL]]);
+      // struck: she folds over it and her hands come up; "did not make a sound" (l.5446)
+      const HURT = Object.assign({ lean: 0.34, headPitch: 0.42, sway: -3, fwd: -3, twC: 0.2, wpn: R(-1, 13, -20, [-0.7, 0, -0.7]), armL: L(2, 15, 1, [0.8, 0.1, -0.6]), L1: 1, roR: -0.8, fp: 1 }, legs(0.32, 0.5, 0.02, 0.42)), hurt = mv(7, [[0, STAND], [0.3, HURT], [0.55, Object.assign({}, HURT, { lean: 0.28 })], [1, STAND]]);
+      // "put herself in the doorway with her back to the thing that wanted her and her arms out wide across the frame" (l.5432)
+      const DOOR = Object.assign({ wpn: R(-x - 42, 3, 4, [-0.3, -0.4, -0.86]), armL: L(x + 42, 3, 4, [0.3, -0.4, -0.86]), R1: 1, L1: 1, headPitch: 0.3, lean: 0.06, fd: 1 }, legs(0.14, 0.12, -0.12, 0.1));
+      const still = (Q, o) => loop(4, 4.4, (u, a) => Object.assign({}, Q, { lean: (Q.lean || 0) + 0.008 * a }), o), one = (Q) => mv(5, [[0, STAND], [0.7, Q], [1, Q]]);
+      // oiling her father's pipes, one after another (l.504): a reed held at her waist, and the rag along it end to end
+      const work = loop(12, 4.2, (u) => ({ lean: 0.12, headPitch: 0.42, wpn: R(-7 + 9 * (0.5 - 0.5 * cos(u * PI2)), 19, -31, [-0.75, -0.4, -0.52]), armL: L(9, 19, -31, [0.75, -0.4, -0.52]), L2: 1, R2: 1, roL: 0.5 * sin(u * PI2), beR: 0.5, beL: 0.5, headYaw: 0.05 * cos(u * PI2), ...UPR }));
+      // "she put her hand in his ... and stood beside him looking east" (l.6320); "her wrapped hand resting on the back of his stool" (l.1404); "laid her wrapped hand flat on his chest, over his heart, and looked up into his face"
+      // (l.1526); "taking them off the handles one at a time by the wrist" (l.3314); "with her hand over her mouth" (l.3400)
+      const HAND = Object.assign({}, SIDE, { wpn: R(-x - 13, 3, -53), R2: 1, headPitch: 0.0, lean: 0.005 }, legs(0.02, 0.02, -0.02, 0.02)), STOOL = Object.assign({}, SIDE, { wpn: R(-x - 9, 24, -34, [-0.6, -0.6, -0.5]), R1: 0, beR: 0.6, headPitch: 0.02, lean: 0.03 }, legs(0.03, 0.03, -0.03, 0.03));
+      const HEART = Object.assign({ wpn: R(-4, 41, -6, [-0.7, -0.2, -0.68]), R1: 1, ...aim('R', 0.1, 0.2, 0.96, Math.PI), armL: L(x + OUT, 6, -53), headPitch: -0.24, lean: 0.07, fwd: 2 }, legs(0.14, 0.1, -0.1, 0.06)), WRIST = (p) => Object.assign({ wpn: R(-7, 42 - 7 * p, -27 + 2 * p, [-0.6, -0.4, -0.68]), R2: 1, armL: L(x + OUT, 6, -53), lean: 0.13 - 0.1 * p, headPitch: 0.12, twC: 0.12 - 0.12 * p }, legs(0.2, 0.18, -0.14, 0.08));
+      const MOUTH = Object.assign({}, STAND, { muff: 0, armL: L(6, 12.6, 8, [0.9, 0.05, -0.42]), L2: 0, L1: 1, ...aim('L', -0.8, 0, 0.55, Math.PI), wpn: R(-x - OUT, 5, -54), R2: 0, beR: 0, headPitch: 0.12, lean: 0.06 });
+      const CARRY = Object.assign({ wpn: R(9, 19, -27, [-0.75, -0.1, -0.65]), armL: L(-9, 18, -20, [0.75, -0.1, -0.65]), L2: 1, R2: 1, headPitch: 0.3, lean: -0.02 }, UPR);
+      const talk = loop(12, 5, (u, a) => Object.assign({}, STAND, { muff: 0, shut: 0, armL: shawl ? L(3, 14, -26, [0.7, -0.45, -0.55]) : REST.armL, L2: 1, wpn: R(-9 - 1.5 * a, 21 + 2.5 * a, -25 + 3 * sin(u * PI2 * 2), [-0.7, -0.4, -0.6]), R1: 0, R2: 0, roR: -0.9, beR: 0.3, headPitch: 0.05 + 0.05 * a, headYaw: 0.07 * sin(u * PI2 + 1), fh: 0, lean: 0.035 }));
+      const MV = {
+        stand, walk, talk, sing, hum, whistle, point, breathe, ground, cost: mv(12, costK),
+        sit: Object.assign(breathing(SIT, 4.8, 0.1), { low: 'sit' }), sitDown: down(SIT, 1.1, HALF), seat: Object.assign(breathing(SEAT, 4.8, 0.08), { low: 'seat' }), seatDown: down(SEAT, 0.8, HALF), kneel: Object.assign(breathing(KNEEL, 4.4, 0.05), { low: 'kneel' }), kneelDown: down(KNEEL, 0.8, KDN), hush: Object.assign(breathing(HUSH, 5.2, 0.03), { low: 'kneel' }),
+        slate: own.slate, show: own.show, wipe: own.wipe, drop: Object.assign(drop, { low: 'kneel' }), down: Object.assign(fall, { low: 'kneel' }), hurt, door: one(DOOR), work, hand: still(HAND), stool: still(STOOL), heart: one(HEART), wrist: mv(6, [[0, Object.assign({}, WRIST(0), { wpn: R(-9, 30, -34), R2: 0 })], [0.35, WRIST(0)], [1, WRIST(1)]]), mouth: still(MOUTH), carry: still(CARRY),
+      };
+      for (const [k, Q] of [['seat', SEAT], ['sit', SIT], ['kneel', KNEEL]]) {   // the same, sat or knelt
+        const P = k === 'seat' ? lap : k === 'sit' ? knees : null, up = (o) => Object.assign({}, Q, o); if (P) for (const n in P) MV[n + '@' + k] = P[n];
+        MV['hum@' + k] = loop(10, 3.8, (u, a) => up({ ...aim('R', 0.95, -0.08, 0.3, Math.PI), R1: 1, wpn: R(-5.4, 14, -14.5, [-0.8, -0.2, -0.56]), R2: 0, headPitch: Q.headPitch + 0.12, lean: Q.lean + 0.012 * a, sway: 0.7 * a, fh: 1 })); MV['talk@' + k] = loop(12, 5, (u, a) => up({ wpn: k === 'seat' ? R(-9 - a, 23 + 2 * a, -27 + 2.4 * sin(u * PI2 * 2), [-0.7, -0.4, -0.6]) : Q.wpn, roR: -0.9, beR: 0.3, headPitch: 0.04 + 0.05 * a, headYaw: 0.06 * a }));
+        MV['sing@' + k] = loop(12, 3.2, (u, a) => { const b = breath(u); return up({ headPitch: -0.17 + 0.09 * b, lean: Q.lean - 0.05, fs: b > 0.55 ? 0 : 1, sway: 0.4 * a }); }); MV['cost@' + k] = mv(12, [[0, up({ headPitch: -0.14, fs: 1 })], [0.18, up(Object.assign({}, JAW, { headPitch: Q.headPitch + 0.3, lean: Q.lean + 0.1, fp: 1 }))], [0.6, up(Object.assign({}, JAW, { headPitch: Q.headPitch + 0.26, lean: Q.lean + 0.08, fp: 1 }))], [1, up({ headPitch: -0.14, fs: 1 })]]);
+      }
+      // singing as she goes: her breath and her step keep their own time. And the third line, which costs her, does not stop her
+      MV.singWalk0 = singWalk(0); MV.singWalk1 = singWalk(1); MV.carryWalk = step(10, () => Object.assign({}, CARRY, { lean: 0.1, headPitch: 0.24 })); for (let g = 0; g < 10; g++) MV['costWalk' + g] = { n: 12, keys: costK.map(([u, q]) => [u, Object.assign({}, q, { base: 'walk', bph: g / 10, quiet: 1 })]) };
+      for (const k of ['stand', 'seat']) MV[k + '@stool'] = Object.assign({}, MV[k], { keys: MV[k].keys.map(([u, q]) => [u, Object.assign({}, q, k === 'seat' ? { stool: 1 } : {})]) });
+      return MV;
+    };
+  }
+
+  // ---------------------------------------------------------------- the figures, one for each thing she wears
+  const FIG = {};
+  for (const d in WEAR) {
+    const w = WEAR[d], J = w.J; w.bends = {}; const dummy = ['torso', 'skirt', 'head'].map((n) => [n, n === 'skirt' ? 'pelvis' : n, [[CX, 60, CX, 70, 5]], {}]);
+    const F = MOVES221.make({ key: w.key, sprite: 'lyra', w: W0, h: H0, cx: CX, J, grip: [J.handR[0], J.handR[1], J.handR[0], J.handR[1] + 10], hipZ: 93, stride: 0.26, step: 0.92, barrel: {}, paint, num: NUM, parts: dummy, ghosts: [], over: Array.from({ length: w.pages - 1 }, () => ['page', [[0.2, 0.2, 0.2, 0.2, 0.1]]]), touch: touch(w),
+      rig: { big: () => ({ w: W0 * K, h: H0 * K, data: new Uint32Array(W0 * K * H0 * K), al: new Uint8Array(W0 * K * H0 * K) }), round: 0, bones: bones(w), bend: w.bends }, guard: (G) => ({ wpn: G.REST, armL: G.LEFT(G.L0, G.PL) }), walk: () => ({}), moves: moves(w) });
+    // a hand's place is counted from her chest, as it turns and leans: it goes with her. (And the rig is asked for the arm itself, not for a thing held in it: js/pixelfolk75.js would push her hands off her own breast)
+    const fig = F.fig, base = fig.poseFn, shZ = F.B.hipZ + F.B.torso - 3, POLE = (p, q, k) => p;
+    fig.poseFn = (q) => { const g = base(q); return (...a) => {
+      const P = g(...a), H = F.B.hipZ, tw = P.twC || 0; if (q.base === 'walk') { if (q.lean != null) P.lean = q.lean; for (const k of ['legL', 'legR']) P[k] = Object.assign({}, P[k], { a: Math.max(-0.2, P[k].a), k: Math.min(P[k].k * 0.62, Math.max(-0.2, P[k].a) + 0.46) }); P.headYaw = (q.headYaw || 0); P.twC = tw; } const ln = P.lean || 0;
+      const put = (t) => { const X = t[0], Y = t[1], Z = F.B.torso - 3 + t[2]; return [(P.sway || 0) + X * cos(tw) - Y * sin(tw), (P.fwd || 0) + (X * sin(tw) + Y * cos(tw)) * cos(ln) + Z * sin(ln), H + Z * cos(ln) - (X * sin(tw) + Y * cos(tw)) * sin(ln) + (P.breath || 0)]; };
+      const dir = (v) => { const Y = v[0] * sin(tw) + v[1] * cos(tw); return N3([v[0] * cos(tw) - v[1] * sin(tw), Y * cos(ln) + v[2] * sin(ln), v[2] * cos(ln) - Y * sin(ln)]); };
+      if (P.wpn && q.wpn && q.wpn !== F.REST) { const M = put(q.wpn.M); P.wpnPole = dir(q.wpn.pole || [-0.5, -0.5, -0.7]); P.wpn = { M: [M[0], M[1], M[2] - 6], d: [0, 0, -1], both: 0 }; }
+      if (P.armL && P.armL.to) P.armL = { to: put(P.armL.to), pole: dir(P.armL.pole), len: F.LL }; return P;
+    }; };
+    FIG[d] = F;
+  }
+
+  // ---------------------------------------------------------------- which of them, and in what state
+  const P9 = typeof PEOPLE229 !== 'undefined' && PEOPLE229 ? PEOPLE229 : null, ME = new WeakMap(); let cur = null;
+  const bleeds = () => { try { return !!(G.flags.greening || (typeof RITE43 !== 'undefined' && RITE43 && RITE43.stage && RITE43.stage() >= 6)); } catch (e) { return false; } };
+  const figureOf = (e, dress) => FIG[dress === 'shift' ? (bleeds() ? 'stained' : 'shift') : FIG[dress] ? dress : 'shawl'];
+  // how far she has gone, and how fast (as js/people229.js counts it for the walk)
+  function gone(e) { let s = ME.get(e); if (!s) ME.set(e, s = { x: e.x, y: e.y, T: ANIM.T, ph: 0, v: 0 }); const dt = ANIM.T - s.T; if (dt > 0 || dt < 0) { const d = hyp(e.x - s.x, e.y - s.y); if (dt > 0 && d < 1.2) { s.v += (d / dt - s.v) * Math.min(1, dt * 12); s.ph += d; } s.x = e.x; s.y = e.y; s.T = ANIM.T; } return s; }
+  const LOW = /^(slate|show|wipe|hum|talk|sing|cost)$/;
+  function state(e, F, mv) {
+    const s = gone(e), k = P9.kept(e), MV = F.MOVES, moving = s.v > 0.25, o = (n) => (MV[n] ? n : mv);
+    if (moving && mv === 'walk' && (k === 'sing' || (P9.now(e) || {}).mv === 'sing')) return o('singWalk' + ((P9.clock() / 3.2) % 1 > 0.84 ? 1 : 0)); if (moving && mv === 'walk' && k === 'carry') return 'carryWalk';
+    if (moving && mv === 'cost') return o('costWalk' + (Math.floor(s.ph / 1.02 / (e.scale || 1) * 10) % 10)); if (e.sprite === 'lyra_seated' && mv === 'seat') return 'seat@stool';
+    if (!moving && LOW.test(mv) && /^(sit|seat|kneel|hush)$/.test(k)) return o(mv + '@' + (k === 'hush' ? 'kneel' : k)); return mv;
+  }
+  if (P9) {
+    // (an act of the hands done sat is sat: js/people229.js asks each move how low it is, and here that is as she was)
+    const MV = Object.assign({}, FIG.shawl.MOVES); for (const n in MV) if (LOW.test(n)) { MV[n] = Object.assign({}, MV[n]); Object.defineProperty(MV[n], 'low', { enumerable: true, get: () => { const k = cur ? P9.kept(cur) : ''; return k === 'hush' ? 'kneel' : /^(sit|seat|kneel)$/.test(k) ? k : ''; } }); }
+    P9.figure('lyra', { MOVES: MV, of: (e, dress) => { cur = e; return figureOf(e, dress); }, state, as: { carryRun: 'carry' } });
+  }
+  return { FIG, WEAR, PARTS, FACES, pieces, paint, state, figureOf, laid: () => sizes };
+})();
 if (typeof window !== 'undefined') window.FIGS229B = FIGS229B;
