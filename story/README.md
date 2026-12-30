@@ -26,12 +26,13 @@ Markdown here is the source of truth. PDFs and a packaged archive are generated 
 ## State of the work
 
 Book One, *The Silenced Province*, is a complete draft: prologue, 24 chapters and an Echo
-interlude, around 94,000 words. Book Two, *The Great Discord*, runs to 28 chapters: 14 are drafted
-(Parts One and Two), and Chapters 15 to 28 were planned and approved on 30 December 2026 and are being drafted.
-Book Three, *The Hall of Carriage*, is complete in twelve (about 95,000 words). Book Four,
-*The Relief Shift*, has Part One (*Seven Voices*, chapters 1–4, about 39,000 words) drafted; Part
+interlude, around 91,000 words. Book Two, *The Great Discord*, is a complete draft in twenty-eight chapters and
+two Echoes, around 231,000 words. Chapters 15 to 28 were planned, approved and drafted on 30 December 2026 and are
+awaiting the author's reading. Book Three, *The Hall of Carriage*, is complete in twelve (around 97,000 words). Book Four,
+*The Relief Shift*, has Part One (*Seven Voices*, chapters 1–4, around 41,000 words) drafted; Part
 Two, *The Bleach Falls*, is drafted in Chapters Five to Eight (*Dawnday*, *The Correspondence*, *The Fall-Chains*
-and *The Rest*, about 53,000 words); Part Three, *Under the Organum*, is next. The series is planned as five books
+and *The Rest*, around 54,000 words). Books Three and Four were adjusted on 30 December 2026 to agree with the new
+chapters. Part Three, *Under the Organum*, is next. The series is planned as five books
 (World Bible Vol III; Series Bible v1.9, Part X). The decided ending is the **Resonant Accord**; since 5 November 2026
 a character's death **no longer needs an heir** (the author's ruling); the Book Two action register
 is **kinetic, legible, lethal**; and the full violence of the dial applies to every book. All are written up in the Series Bible.

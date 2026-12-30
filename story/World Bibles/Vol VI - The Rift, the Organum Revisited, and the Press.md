@@ -319,7 +319,7 @@ He asks his son to **stay** the writ, not lift it — *"I can't lift it; it's la
 **This is more frightening than any answer he could have given, and the books should never let him off it or redeem him for it.**
 
 ### Casimir Vaelen, physically — RULING
-Laced, never set. Fine pale threads of glass under old skin like frost on a window: up out of the collar, along the jaw, under the ear, in the backs of the hands, at the temples, in the whites of the eyes. **A whole man laced through like a leaf with its veins showing, and none of it has ever carried a note.** Faintly lit, visible only in grey light. He has to think about each breath, and there is a sound at the end of each one like wind across the mouth of a bottle.
+Laced, never set. Fine pale threads of glass under old skin like frost on a window: up out of the collar, along the jaw, under the ear, in the backs of the hands, at the temples, in the whites of the eyes. Since 20 Ashfall 419 there has been a burn across his right palm, with the last two fingers shut, and since 2 Frostmonth a scald from that wrist to the elbow; they are his son's, and he wears a glove on that hand (Book Two Ch 19, 26, 27). **A whole man laced through like a leaf with its veins showing, and none of it has ever carried a note.** Faintly lit, visible only in grey light. He has to think about each breath, and there is a sound at the end of each one like wind across the mouth of a bottle.
 
 ---
 
@@ -404,6 +404,25 @@ Eleven of the fourteen Malting Hollows had their names assigned to Legions. The 
 6. **Standing in the door.** Offer a player character the chance to return a stranger's name. Do not tell them the rent. Roll it, secretly, from the things on their own character sheet.
 7. **The sixty-third card.** Run the press as a procedure, one card at a time, with a hidden seed table. Let them get comfortable around the fortieth.
 8. **The Lock.** A heist city where the deaf character is the only one who can move. Build one dungeon around it and never reuse it.
+
+---
+
+## 10. THE ROAD OF THE COLUMN
+### *Places from Book Two, Chapters 15 to 28 (drafted 30 Dec 2026). New here unless another volume is named.*
+
+**Hob's Cutting.** The Tramway Company's depot at the northern end of the Hanging Water: forty beds, a pump, an oven, one long platform, a coal-yard with a mounting-block. A painted white line crosses both rails ten yards short of the last arch, and the Company's notice is on the gate (*what is still stays still, and what is moving goes on getting faster*). Bacon smoke goes sideways on this side of the line and not on the other. Mrs Verity Lunt sits on the bench every Memoryday with a lunch, to meet the Inland Express of 398. Seventeen are buried on the bank above.
+
+**The Veridia halt.** A grey stone platform ninety yards long at the west edge of Veridia, inside the loop: a guardroom with a chime in its window, a cinder path behind for the coal, a hut six feet square with one lever, and past the hut the points, which lie for the harbour road because that is where they lay on the day. Forty men of 412 guard it under Captain Pomeroy. The green is two hundred and seventy yards across, from brown grass to brown grass; from the stones at the west edge to the points it is a hundred and sixty. White stones off the beach mark the left boot of everybody at nought. Outside, a platelayer's hut, a stove and eleven cups, where Ilias Marren kept the kettle on for fourteen months.
+
+**The Slag-Town cutting.** Three hundred yards of railway through the tailings under Cinderhold, dead straight, thirty feet across at the bottom, with black glassy walls forty feet high. The steam main for Slag-Town runs along the north side on iron legs at the height of a man's head, and is the only warm thing in that country; the strikers dried their shirts on it. Two-thirds of the way east a stub runs off under the main to a buffer-stop. The Great Beat arrives from four miles off, through the ankles, once in four seconds, and everybody stops for it. The main is folded flat against the wall there now, with a locomotive in it. (Slag-Town itself: Vol II.)
+
+**Nether Skarth.** A passing-place in the Titan's Spine where trains wait for the tide in the weight of things: a board with the name, a stone wall, a wet black field with cows in it, and a hill going up into cloud. For a mile and a half the line lies along the top of a lodestone seam, forty feet down, that runs all in one piece to the Keystone under Fortis. Four are buried there standing, under the wall: Dinah Cope, Mr Threlkeld, Edwin Tunnicliffe and Ansgar. One twelve-pounder was left behind.
+
+**Stonehold's pit.** Quarry-Keep Stonehold (Vol II) is dug round a hole sixty yards from lip to lip and two hundred feet deep. Everybody is weighed at the gate, going in and coming out, by Aske, who keeps his daughter's birth-weight on a nail. A lump of iron on a chain by the edge shows when the weight is off, for a quarter of an hour or so, and then thirty people can walk a siege gun over the drop in a net, with a winch-house on the railway side to haul her in: a hundred and eleven turns of the drum. The shelf on the far side is rotten rock with a good face on it, and has ten chalk crosses.
+
+**The Tremor Gap.** Where the hills of the Spine come apart and the floor between them is bad: water runs in it, and stops, and runs. The railway crosses on five stone piers. The third stands on a sound hump of rock, but the lower courses had rotted, and on the night of 30 Ashfall Maddock Fenn stood in their place while three trains went over. The pier has sunk a yard since and the bridge has a dip in it like the back of an old horse. No train will go that way again. There is a handprint in the parapet, a yard across, open.
+
+**Cold Harbour.** The railhead on the plain below the Rift, and the last place before the grass; Null-Watch is two days' march on. A yard of six roads; a platform of dressed stone two hundred yards long on the south side, four feet high, with a ramp at each end; a water-tower with a lamp at the west; a coal-stage at the east; and on the north a bank of cinders thirty feet high, on top of which the Watch's stores were kept. Under the bank stood the debt-office, a tarred shed with a slot and a green-shaded lamp, where the notes of eleven thousand people were in the drawers. No houses. Vane played cards there in the winter of '18 (Book Three, Part One). The Writ was read in the yard on 2 Frostmonth 419, and by morning the oil, the shed and the notes were ash. Three hundred and thirty-two were laid out on the grass by the coal-stage, in eight rows, each with a blanket and a label. The four companies of the relief of '13 marched from here, and got as far as a long slope down to a stream, a day short of the wall.
 
 ---
 
