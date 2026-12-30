@@ -15,7 +15,7 @@ Everything that depends on where a thing is in a painting is in TABLE and nowher
 hair to her soles. The eyes and the mouth are looked for within four rows of where TABLE has them. No colour is written down for her cloth, skin
 or hair: each is taken from the patch of the painting that TABLE names.
 Writes cut/lyra.png and cut/lyra_coat.png (the still sprites, 170 rows), cut/lyra-parts.png (the pieces, 340 rows to her height) and the
-table of them, between the two PARTS lines of js/figs229b.js. With a folder: pictures to look at (the cut over a flat ground; the pieces).
+table of them, between the two PARTS lines of js/figs229b.js; and her face for talk, img/p_lyra.jpg, with its row in js/portraits.js. With a folder: pictures to look at (the cut over a flat ground; the pieces).
 """
 import hashlib, json, os, re, sys
 import cv2, numpy as np
@@ -153,6 +153,7 @@ def faces(I, m, t, d):
         if om: hw, hh = om; q = ((x - X0) / hw) ** 2 + ((y - Y0 - hh * 0.75) / hh) ** 2; a = (np.clip(1.75 - q, 0, 0.6) / 0.6 * 0.55)[..., None]; J = J * (1 - a) + lips * a; a = np.clip((1.12 - q) / 0.3, 0, 1)[..., None]; J = J * (1 - a) + dark * a
         for ex, ey in E if shut else []: a = (np.clip((1.25 - ((x - ex) / 5) ** 2 - ((y - ey) / 2.7) ** 2) / 0.45, 0, 1) * shut)[..., None]; lid = (I[int((ey - 5.6) * S), int(ex * S)] + I[int((ey + 5) * S), int(ex * S)]) / 2; J = J * (1 - a) + lid * (0.9 - 0.12 * (y - ey) / 2.7)[..., None] * a; J = J * (1 - 0.72 * (bell(y - ey - 1.5 + 0.05 * (x - ex) ** 2, 0.62) * (np.abs(x - ex) < 4.4) * shut))[..., None]
         put('f_' + name + d, J, r, rim=1)
+    return E, (X0, Y0)
 
 
 def hair(shape, t, d):   # her hair from behind, in the colour of the hair in front: put up in a knot, or combed out
@@ -170,7 +171,7 @@ look = sys.argv[1] if len(sys.argv) > 1 else ''
 if look: os.makedirs(look, exist_ok=True)
 A, a = painting('lyra', look); t = TABLE['lyra']; sh = a.shape; y, x = grid(sh); W0 = sh[1] // S
 shawl = poly(sh, t['shawl']) & a; head = poly(sh, t['head']) & a; arm = {k: poly(sh, p) & a & (1 - shawl) for k, p in t['arms'].items()}; body = a & (1 - shawl) & (1 - head) & (1 - arm['R']) & (1 - arm['L'])
-put('headA', A, head); put('shawl', A, shawl, rim=0.8); faces(A, head, t, 'A')
+put('headA', A, head); put('shawl', A, shawl, rim=0.8); EYES, LIPS = faces(A, head, t, 'A')
 hm = poly(sh, t['hair']) & head; hm |= poly(sh, [(48, 30), (82, 30), (77, 42), (54, 42)]); put('headAr', np.where(hm[..., None] > 0, hair(sh, t, dict(I=A)), cv2.GaussianBlur(A, (0, 0), 4) * 0.8), head | hm)
 # her bodice, whole: its line at the shoulders is under the shawl; drawn in at the band, full over the breast, gathered a little under the yoke
 bod = poly(sh, t['bodice']); m0, fine = tooth(A, t['clothPatch'], sh, 5); u = (x - t['middle'] - 0.2) / 28; w = t['waist']
@@ -262,4 +263,8 @@ cv2.imwrite(os.path.join(C, 'lyra-parts.png'), sheet); print('pieces', len(tab),
 J = os.path.join(HERE, '..', '..', '..', 'js', 'figs229b.js'); s = open(J).read(); mids = dict(A=t['middle'], B=mid, W=SHIFT.get('middle', mid), dressW=SHIFT.get('middle', t['middle']))
 q = '  const MID = ' + json.dumps(mids).replace('"', '') + ';   // the middle of each painted head, and of the white dress\n  const PARTS = {' + ', '.join('%s: %s' % (n, json.dumps(tab[n], separators=(',', ':'))) for n in sorted(tab)) + '};'
 s, done = re.subn(r"(  // PARTS \([^\n]*\n).*?\n(  // PARTS end)", lambda m: m.group(1) + q + '\n' + m.group(2), s, flags=re.S); assert done == 1; open(J, 'w').write(s)
+# her face for talk, 96 square like the others and on their dark ground: her eyes 11.3 apart, 18 down; and where her features are, for js/portraits.js
+k = 11.3 / (EYES[1][0] - EYES[0][0]); ox = 45.2 - k * (EYES[0][0] + EYES[1][0]) / 2; oy = 18 - k * (EYES[0][1] + EYES[1][1]) / 2; M = f32([[k / S, 0, ox], [0, k / S, oy]]); q = 4; M4 = M * q; g = cv2.GaussianBlur(f32(cv2.erode(a, np.ones((3, 3), np.uint8))), (0, 0), 1.2)[..., None]
+f4 = cv2.warpAffine(np.dstack([A * g, g]), M4, (96 * q, 96 * q), flags=cv2.INTER_LINEAR); f4 = cv2.resize(f4, (96, 96), interpolation=cv2.INTER_AREA); im = f4[..., :3] * 1.04 + f32([18, 20, 28]) * (1 - f4[..., 3:]); im = np.clip(im + 0.5 * (im - cv2.GaussianBlur(im, (0, 0), 0.8)), 0, 255); cv2.imwrite(os.path.join(HERE, '..', '..', '..', 'img', 'p_lyra.jpg'), im, [cv2.IMWRITE_JPEG_QUALITY, 92])
+r5 = lambda v: float(round(v * 4) / 4); row = [r5(k * EYES[0][0] + ox), 18, r5(k * EYES[1][0] + ox), 18, r5(k * LIPS[0] + ox), r5(k * LIPS[1] + oy), 7]; J = os.path.join(HERE, '..', '..', '..', 'js', 'portraits.js'); s = open(J).read(); s, done = re.subn(r'( lyra: )\[[\d., ]+\](?=, vane)', lambda m: m.group(1) + '[' + ', '.join('%g' % v for v in row) + ']', s); assert done == 1; open(J, 'w').write(s); print('face for talk', row)
 if look: b2 = cv2.resize(sheet, None, fx=2, fy=2, interpolation=cv2.INTER_NEAREST); cv2.imwrite(os.path.join(look, 'pieces.png'), np.where(b2[..., 3:] > 0, b2[..., :3], np.full_like(b2[..., :3], 120)))

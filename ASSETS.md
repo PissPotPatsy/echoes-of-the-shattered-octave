@@ -308,6 +308,12 @@ Phase 228: the slag-ghast painted (World Bible, Volume II, l.501). One picture m
 |---|---|---|---|
 | `slagghast` (and `_w1`, `_w2`, `_a1`, `_a2`), `slagghast_big`, `slagghast_back` in js/assets.js | made with a picture-making tool, chosen by the owner | outputs' licence unverified | in use |
 
+Phase 229: Lyra painted again, by the book ("small and dark and plainly dressed, with a rag wrapped round her right hand", Book One, l.1396). Two pictures made on the owner's Hugging Face (the Z-Image-Turbo Space, seed 229101, 30 Dec 2026), mended by hand in code (the notes are in the phase's record). Kept as `tools/art/foes221/src/lyra.png` and `lyra_coat.png`, each with its outline; taken apart into pieces by `tools/art/foes221/lyra229.py` and put in by `tools/art/foes221/lyra229.sh`, which is the one command to run when a painting is changed. The white shift, the sandals, the gorget, her back, her slate and the stool are made by that script and are in no painting.
+
+| File | Origin | Licence | Status |
+|---|---|---|---|
+| `lyra`, `lyra_coat` (and `_w1`, `_w2`, `_a1`, `_a2` of each), `lyra_parts` in js/assets.js; `img/p_lyra.jpg` | made with a picture-making tool, mended in code | outputs' licence unverified | in use |
+
 ## App icons (assets/icons/, desktop/build/)
 
 | Files | Source | Licence | Status |
