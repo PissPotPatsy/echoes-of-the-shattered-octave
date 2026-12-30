@@ -19,7 +19,7 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
   const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => { if (/moves203:|moves221:|figs228|slag228:/.test(m.text())) errors.push(m.text()); }); const Q = (fn, arg) => page.evaluate(fn, arg);
   try {
     // until the rules are in, their two answers are given by a stand-in
-    await page.route(/js\/slag228\.js/, async (r) => { const q = await r.fetch(), t = await q.text(); await r.fulfill({ response: q, body: /const SLAG228 = null/.test(t) ? t.replace('const SLAG228 = null', "const SLAG228 = { tool: () => 't1', heat: () => 0.35, LISTS: null }") : t }); });
+    await page.route(/js\/slag228\.js/, async (r) => { const q = await r.fetch(), t = await q.text(); await r.fulfill({ response: q, body: /const SLAG228 = null/.test(t) ? t.replace('const SLAG228 = null', "const SLAG228 = { tool: (e) => (e ? 't1' : ''), heat: () => 0.35, LISTS: null }") : t }); });
     await page.goto(URL_, { waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.slagghast_back && Engine.sprites.proctor && G.state === 'title', null, { timeout: 180000 });
     await Q(() => {
       window.F = FIGS228; window.SG = () => (typeof SLAG228 !== 'undefined' && SLAG228 ? SLAG228 : null); window.ACTS = ['offer', 'keep', 'count', 'blow', 'shift', 'sit', 'cold'];
@@ -44,7 +44,7 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       assert.deepStrictEqual(r, ['offer@32:' + n.o, 'keep@32:' + n.k, 'count@32:' + n.c, 'blow@32:' + n.b, 'shift@32:' + n.s, 'sit@32:0', 'countW@35', 'walk@32', 'walk@02']);
     });
     await step('each tool is its own, and none is in the open hand', async () => {
-      const r = await Q(() => { const i = N('offer') - 1, out = []; for (const o of [0, 2]) { const S = [0, 1, 2, 3, 4, 5, 6].map((t) => P('offer', i, o, t)); for (let a = 0; a < 7; a++) for (let b = a + 1; b < 7; b++) out.push([o, a, b, differ(S[a], S[b])]); } const keep = [1, 4].map((t) => P('keep', 3, 0, t)), none = differ(keep[0], P('keep', 3, 0, 0)); return { least: out.sort((a, b) => a[3] - b[3])[0], keep: differ(keep[0], keep[1]), none, of: [FIGS228.toolOf({ m227: {} }), FIGS228.toolOf(null)] }; });
+      const r = await Q(() => { const i = N('offer') - 1, out = []; for (const o of [0, 2]) { const S = [0, 1, 2, 3, 4, 5, 6].map((t) => P('offer', i, o, t)); for (let a = 0; a < 7; a++) for (let b = a + 1; b < 7; b++) out.push([o, a, b, differ(S[a], S[b])]); } for (const m of ['flinchBack', 'flinchL', 'flinchR', 'stagger', 'walk', 'ready']) out.push([m, 1, 5, differ(P(m, 1, 0, 1), P(m, 1, 0, 5))]); const keep = [1, 4].map((t) => P('keep', 3, 0, t)), none = differ(keep[0], P('keep', 3, 0, 0)); return { least: out.sort((a, b) => a[3] - b[3])[0], keep: differ(keep[0], keep[1]), none, of: [FIGS228.toolOf({ m227: {} }), FIGS228.toolOf(null)] }; });
       assert(r.least[3] > 120, 'two hands look alike ' + r.least); assert.strictEqual(r.keep, 0); assert.strictEqual(r.none, 0); assert.deepStrictEqual(r.of.slice(1), [0]);
     });
     await step('the red: up with the heat, out at nought, and only in the slag', async () => {

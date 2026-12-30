@@ -140,7 +140,7 @@ const FIGS228 = (() => {
     // the leather comes down whole, last of all but the cap, and lies over what is left of him; the hammer goes over beside him
     const dn = clamp((ap - 0.05) / 0.58, 0, 1), q = dn * dn, low = 13 * K, bibT = was.torso;
     { const h = place(bibT, V(51, 68)), R = mm(bibT.R, rx(-1.25 * q)), to = [mix(h[0], 0, q), mix(h[1], 5 * K, q), mix(h[2], low, q)], v = mv(R, sub(V(51, 68), bibT.j0)); T.torso = T.torso && L.some(([b]) => b === 'torso') ? T.torso : null; T.bib = { R, c: sub(to, v), j0: bibT.j0 };
-      const a = mix(a1, 1.38, q), k = add(to, [0, 3 * K, -4 * K * (1 - q)]), RA2 = rx(a), RB2 = rx(mix(a2, 1.55, q)), k2 = add(k, mv(RA2, [0, 0, -24.5 * K])); for (const [m2, x, t] of [[0, 51, 0], [1, 41, 0.36], [2, 61.5, -0.36]]) { const tw = rz(t * (1 - 0.6 * q)), dx = [(x - 51) * K, 0, 0]; T['lapA' + m2] = { R: mm(RA2, tw), c: add(k, mv(RA2, dx)), j0: V(x, 85.5) }; T['lapB' + m2] = { R: mm(RB2, tw), c: add(k2, mv(RB2, dx)), j0: V(x, 110) }; } }
+      const a = mix(a1, 1.38, q), k = [mix(hinge[0], to[0], q), mix(hinge[1], to[1] + 3 * K, q), mix(hinge[2], to[2], q)], RA2 = rx(a), RB2 = rx(mix(a2, 1.55, q)), k2 = add(k, mv(RA2, [0, 0, -24.5 * K])); for (const [m2, x, t] of [[0, 51, 0], [1, 41, 0.36], [2, 61.5, -0.36]]) { const tw = rz(t * (1 - 0.6 * q)), dx = [(x - 51) * K, 0, 0]; T['lapA' + m2] = { R: mm(RA2, tw), c: add(k, mv(RA2, dx)), j0: V(x, 85.5) }; T['lapB' + m2] = { R: mm(RB2, tw), c: add(k2, mv(RB2, dx)), j0: V(x, 110) }; } }
     const pe = was.pelvis; { const u = clamp((ap - 0.04) / 0.55, 0, 1), h = place(pe, V(51, 76)), R = mm(pe.R, rx(-0.9 * u)), v = mv(R, sub(V(51, 76), pe.j0)); T.pelvis = { R, c: sub([mix(h[0], 0, u), mix(h[1], -3 * K, u), mix(h[2], 8 * K, u * u)], v), j0: pe.j0 }; }
     if (was.weapon) { const u = S1(ap, 0.05, 0.5), w = was.weapon, a = 1.52 * u * u, R = mm(ry(-a), w.R), foot = add(w.c, mv(w.R, sub(V(20.3, 168), w.j0))), v = mv(R, sub(V(20.3, 168), w.j0)); T.weapon = { R, c: [foot[0] - v[0], foot[1] - v[1], mix(foot[2], 2.5 * K, u) - v[2]], j0: w.j0 }; }
   }
@@ -178,13 +178,14 @@ const FIGS228 = (() => {
     over: [['weapon', [[2, 44.5, 15.6, 43, 5.4], [9.3, 47, 10.4, 57.4, 2.9], [11.8, 69.4, 20.4, 168.5, 2.7]]], ['page', [[0.2, 0.2, 0.2, 0.2, 0.1]]], ['page', [[0.2, 0.2, 0.2, 0.2, 0.1]]], ['page', [[0.2, 0.2, 0.2, 0.2, 0.1]]]],
     grips: [['weapon', 10.4, 56.6, 11.8, 70.4, 2.3, 6]], touch,
     rig: { bones, big: (sp) => { const b = Engine.sprites.slagghast_big; if (!b || b.w !== W0 * 2 || b.h !== H0 * 2) return PAINTFOLK.enlarge(sp); const al = new Uint8Array(b.w * b.h); for (let i = 0; i < al.length; i++) al[i] = b.data[i] >>> 24 > 127 ? 1 : 0; return { w: b.w, h: b.h, data: b.data.slice(), al }; }, hands: [['fistR', 'R', 0], ['palmR', 'R', 1], ['palmL', 'L', 0], ['fistL', 'L', 1]] },
-    guard: (G) => ({ wpn: G.REST, armL: G.LEFT(G.L(0, 3, 1), G.PL), twC: 0, lean: 0.04, headPitch: 0.04 }),
+    guard: (G) => ({ wpn: G.REST, armL: G.LEFT(G.L(0, 3, 1), G.PL), twC: 0, lean: 0.04, headPitch: 0.04, signL: 1, tool: 1, tdx: -0.1, tdy: 0.75, tdz: 0.62 }),
     kneel: {},
     moves(G) {
       const { S, HOLD, LEFT, REST: AT } = G, legs = (a, ka, b, kb, fa, fb) => ({ legL: { a, k: ka, f: fa || 0 }, legR: { a: b, k: kb, f: fb || 0 } }), R = (dx, f, u, d, slide, p) => HOLD(G.SR(dx, f, u), d, slide || 0, p || [-0.75, -0.35, -0.55]), L = (dx, f, u, p) => LEFT(G.SL(dx, f, u), p || [0.75, -0.35, -0.55]);
+      // (held out a little to his left and not straight before him: seen from in front, a tool before his apron is lost against it)
       // the tool carried low at his side; held out; and the open hand that is left
-      const LOW = { signL: 1, tool: 1, tdx: -0.1, tdy: 0.75, tdz: 0.62 }, HELD = { signL: 1, tool: 1, tdx: -0.62, tdy: 0.12, tdz: 0.78 }, STAND = Object.assign({ wpn: AT, armL: L(6, 5, -56), lean: 0.05, headPitch: 0.06 }, LOW, legs(0.06, 0.06, -0.05, 0.06));
-      const OUT = Object.assign({}, STAND, HELD, { armL: L(-14, 47, -20, [0.7, -0.1, -0.7]), lean: 0.13, fwd: 2, twC: -0.12, headPitch: -0.32, ...legs(0.2, 0.2, -0.12, 0.08) });
+      const LOW = { signL: 1, tool: 1, tdx: -0.1, tdy: 0.75, tdz: 0.62 }, HELD = { signL: 1, tool: 1, tdx: 0.5, tdy: 0.16, tdz: 0.85 }, STAND = Object.assign({ wpn: AT, armL: L(6, 5, -56), lean: 0.05, headPitch: 0.06 }, LOW, legs(0.06, 0.06, -0.05, 0.06));
+      const OUT = Object.assign({}, STAND, HELD, { armL: L(13, 43, -19, [0.8, -0.1, -0.6]), lean: 0.13, fwd: 2, twC: -0.12, headPitch: -0.32, ...legs(0.2, 0.2, -0.12, 0.08) });
       const walk = (u, arms) => { const a = sin(2 * PI * u); return Object.assign({ base: 'walk', bph: u, lean: 0.15, sway: 1.8 * a, headPitch: 0.2 + 0.05 * cos(4 * PI * u), twC: 0.05 * a }, arms); };
       // tired: the hammer dragged behind him by the neck of it, its foot along the floor, and the tool swinging a little in the other hand
       const DRAG = (u) => { const a = sin(2 * PI * u); return Object.assign({ wpn: R(-9, -1 + 1.5 * a, -43 + 0.6 * cos(4 * PI * u), [-0.05, 0.6, 0.8]), armL: L(6, 5 - 6 * a, -55) }, LOW); };
@@ -192,7 +193,7 @@ const FIGS228 = (() => {
       // three pulls, one to a second: each a heave, and a wait. The heave is from the knees
       const UP = [AT, R(-13, 15, -24, [-0.12, 0.3, 0.95], 20), R(-13, 16, 5, [-0.1, 0.02, 1], 34), R(-7, -3, 27, [0.02, -0.62, 0.78], 46)], mixW = (a, b, u) => ({ M: a.M.map((v, i) => mix(v, b.M[i], u)), d: E.N3(a.d.map((v, i) => mix(v, b.d[i], u))), both: 0, grip: 0, slide: mix(a.slide, b.slide, u), lenR: G.LR, pole: (a.pole || AT.pole).map((v, i) => mix(v, (b.pole || AT.pole)[i], u)), side: null });
       const pull = (u, moving) => { const q = clamp(u * 3, 0, 3), k = Math.min(2, Math.floor(q)), t = q - k, up = S1(t, 0.04, 0.46), dip = sin(PI * clamp(t / 0.46, 0, 1)) * 0.5, back = S1(q, 2.02, 2.5), out = S1(q, 0.02, 0.4) * (1 - back), lift = k + up;
-        const o = Object.assign({}, STAND, HELD, { wpn: mixW(UP[k], UP[k + 1], up), armL: LEFT(G.SL(mix(mix(6, 14, back), -14, out), mix(mix(5, 14, back), 46, out), mix(mix(-56, -44, back), -20, out)), [0.7, -0.15, -0.65]), lean: 0.1 + 0.1 * dip - 0.07 * lift, fwd: 1, twC: 0.1 * lift - 0.1 * out, sway: 1.2 * lift, headPitch: mix(0.12, -0.2, out) - 0.02 * lift, tdy: mix(0.4, 0.12, out) });
+        const o = Object.assign({}, STAND, HELD, { wpn: mixW(UP[k], UP[k + 1], up), armL: LEFT(G.SL(mix(mix(6, 14, back), 13, out), mix(mix(5, 14, back), 42, out), mix(mix(-56, -44, back), -19, out)), [0.8, -0.15, -0.55]), lean: 0.1 + 0.1 * dip - 0.07 * lift, fwd: 1, twC: 0.1 * lift - 0.1 * out, sway: 1.2 * lift, headPitch: mix(0.12, -0.2, out) - 0.02 * lift, tdy: mix(0.4, 0.12, out) });
         return moving ? Object.assign(o, { base: 'walk', bph: 1.5 * u, lean: o.lean + 0.06 }) : Object.assign(o, { base: 'stand' }, legs(0.2, 0.18 + 0.35 * dip, -0.18, 0.12 + 0.35 * dip)); };
       const TOP = pull(1), HIT = Object.assign({}, STAND, HELD, { wpn: R(10, 34, -62, [0.06, 0.72, -0.7], 56, [-0.8, 0.2, -0.5]), armL: L(16, -14, -44), tdy: 0.6, lean: 0.74, fwd: 9, twC: -0.42, headPitch: -0.05, ...legs(0.78, 1.04, -0.32, 0.4, 0, -0.2) }), MID = Object.assign({}, HIT, { wpn: R(4, 38, 4, [0.03, 0.86, 0.5], 52), lean: 0.3, fwd: 5, twC: -0.1, ...legs(0.5, 0.5, -0.36, 0.2) });
       const BACKTO = Object.assign({}, STAND, { wpn: R(-9, 2, -42, [-0.05, 0.5, 0.86]), twC: 0.5, headYaw: 0.5, headPitch: 0.16, lean: 0.1, sway: 2, ...legs(0.04, 0.35, 0.16, 0.12) });
@@ -204,8 +205,8 @@ const FIGS228 = (() => {
         idle: { n: 1, keys: [[0, S(STAND)], [1, S(STAND)]] }, alert: { n: 1, keys: [[0, S(STAND)], [1, S(STAND)]] },
         ready: { n: 6, loop: true, period: 4, keys: [[0, S(STAND)], [0.5, S(Object.assign({}, STAND, { lean: 0.075, headPitch: 0.1, sway: 0.8 }))], [1, S(STAND)]] },
         walk: { n: 12, loop: true, lin: true, keys: keys(12, (u) => walk(u, DRAG(u))) },
-        offer: G.pose(10, [[0, S(STAND)], [0.35, S(Object.assign({}, OUT, { armL: L(0, 30, -38), headPitch: -0.1, lean: 0.08 }))], [0.8, S(OUT)], [1, S(OUT)]]),
-        keep: G.pose(12, [[0, S(Object.assign({}, OUT, EMPTY))], [0.4, S(Object.assign({}, OUT, EMPTY, { headPitch: -0.24 }))], [0.7, S(Object.assign({}, OUT, EMPTY, { armL: L(-8, 38, -30, [0.7, -0.1, -0.7]), headPitch: 0.22, lean: 0.1 }))], [1, S(Object.assign({}, STAND, EMPTY, { headPitch: 0.2 }))]]),
+        offer: G.pose(10, [[0, S(STAND)], [0.35, S(Object.assign({}, OUT, { armL: L(11, 28, -38), headPitch: -0.1, lean: 0.08 }))], [0.8, S(OUT)], [1, S(OUT)]]),
+        keep: G.pose(12, [[0, S(Object.assign({}, OUT, EMPTY))], [0.4, S(Object.assign({}, OUT, EMPTY, { headPitch: -0.24 }))], [0.7, S(Object.assign({}, OUT, EMPTY, { armL: L(11, 35, -31, [0.8, -0.1, -0.6]), headPitch: 0.22, lean: 0.1 }))], [1, S(Object.assign({}, STAND, EMPTY, { headPitch: 0.2 }))]]),
         count: { n: 25, lin: true, keys: keys(24, (u) => pull(u, false)) }, countW: { n: 25, lin: true, keys: keys(24, (u) => pull(u, true)) },
         blow: G.pose(14, [[0, TOP], [0.2, S(MID)], [MARKS.blow, S(HIT)], [0.62, S(Object.assign({}, HIT, { lean: 0.78, headPitch: 0.1 }))], [1, S(Object.assign({}, STAND, { lean: 0.2, headPitch: 0.24, wpn: AT }))]], { cut: [0, MARKS.blow] }),
         shift: G.pose(10, [[0, S(STAND)], [0.45, S(BACKTO)], [1, S(Object.assign({}, STAND, { wpn: DRAG(0).wpn, lean: 0.12, headPitch: 0.16, ...legs(0.14, 0.12, -0.12, 0.1) }))]]),
