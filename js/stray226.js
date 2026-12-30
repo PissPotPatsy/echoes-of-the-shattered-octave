@@ -38,8 +38,8 @@ const STRAY226 = (() => {
     tell: 1.4, dur: 1.88, wrong: 0.9, relief: 7, grace: 0.35,
     ends: [-2.2, 2.2], line: 4.1, late: 3.2, pace: [0.7, 1.15], again: 1.5, back: 1.1,      // its nine paces: so far to either side of its post, there by the end of the line; how soon the shaft takes you again, and how far it puts you
     slots: [[0.2, 'beat'], [4.2, 'about'], [6.1, 'about'], [7.95, 'pace'], [8.35, 'break'], [R.GAP0, 'gap']],
-    down: { ahead: [0.2, 1.3], wide: 0.75, dmg: [12, 18] }, round: { reach: 2.3, from: -0.5, past: 0.6, dmg: [13, 20] },
-    room: { ahead: [-0.8, 0.65], left: [0.3, 1.6], r: [0.78, 1.05], first: 0.6, mark: 0.9, ring: 0.36 }, wheel: 1.3, kegs: 1.45, near: 0.75,   // how close to it, on its left, you are let be; how wide it wheels round you; how long it takes to go about; how near powder it will not turn
+    down: { ahead: [0.2, 1.3], wide: 0.75, dmg: [12, 18] }, round: { reach: 2.3, from: -0.72, past: 0.74, dmg: [13, 20] },
+    room: { ahead: [-0.65, 0.65], left: [0.35, 1.5], r: [0.78, 1.05], first: 0.6, mark: 0.9, ring: 0.36 }, wheel: 1.3, kegs: 1.45, near: 0.75,   // how close to it, on its left, you are let be; how wide it wheels round you; how long it takes to go about; how near powder it will not turn
   };
   const TX = {
     beat: 'It walks its beat, with the shaft level before it. It will not go round you.', down: 'The shaft takes you in the chest and puts you back.', about: 'The halberd goes down on its right shoulder and out behind it. It is going to turn about.', under: 'The halberd comes round from behind it and into you.',
