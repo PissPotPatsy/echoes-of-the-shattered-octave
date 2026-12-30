@@ -9,6 +9,7 @@ A NEW PAINTING of her goes in by putting it in src/ under the old one's name and
   src/lyra.png        in her mother's shawl      src/lyra_coat.png   in the stained shift and Vane's coat
   src/lyra_shift.png  in the clean white shift, with the gorget and sandals. NOT PAINTED YET: until that file is there the third dress is made
                       out of the other two (below, "the shift"); once it is there (with a src/lyra_shift-outline.png) it is cut like them.
+  Look at what it made (the look-folder): if the cut sits wrong, say by hand how the painting lies, `lay=(right, down, larger)` in its row of TABLE.
   src/<name>-outline.png is the figure's own outline, white on black, as it was cut and approved. A painting of any size is laid over the
   outline by its shape (never by its colours), and where the new edge runs a little to one side of the old, the new one is found there.
 Everything that depends on where a thing is in a painting is in TABLE and nowhere else: x and y in the outline's own box, 340 rows from her
@@ -75,6 +76,7 @@ def painting(name, look):
         a, b = [cv2.GaussianBlur(f32(q), (0, 0), 6) for q in (np.clip(d / 40, 0, 1), ol > 127)]; M = np.eye(2, 3, dtype=np.float32); use = np.full(ol.shape, 255, np.uint8); use[y0 + int((y1 - y0) * 0.82):] = 0   # (not by her feet: a shadow lies there)
         try: _, M = cv2.findTransformECC(b, a, M, cv2.MOTION_AFFINE, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), use, 5)
         except cv2.error: print(name, 'could not be laid over its outline by its shape: laid as it is')
+        if t.get('lay'): dx, dy, k2 = t['lay']; M = f32([[k2, 0, dx], [0, k2, dy]])   # (said by hand in TABLE: moved so far, in the outline's own pixels, and so much larger)
         print(name, 'is new: laid over its outline, moved', np.round(M[:, 2], 1), 'and scaled', np.round([M[0, 0], M[1, 1]], 3)); A = f32(np.array(A) @ np.vstack([M, [0, 0, 1]]))
     M = f32(np.array(A) @ np.vstack([box, [0, 0, 1]])); I = out(im, M)
     if not same:   # and its own edge, looked for within a few rows of the old one
