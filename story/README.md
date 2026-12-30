@@ -40,7 +40,8 @@ Word counts are by `wc -w`, on 30 December 2026.
 **SPOILERS.** Book Four, Part Three, and Book Five are the ending, and the author has not read them yet. Do not tell him what
 happens, in a message, a title or a summary, until he has. In the bibles, everything about them stands under a line that
 begins **SPOILERS**; the chapter titles are left out here for the same reason. Book Five's files are `Part One Ch1-5.md`,
-`Part Two Ch6-10.md`, `Part Three Ch11-13 and Echo IV.md` and `Part Four Ch14-15.md`.
+`Part Two Ch6-10.md`, `Part Three Ch11-13 and Echo IV.md` and `Part Four Ch14-15.md`. The plan for the ending, the continuity
+sheets and the list of changes are in `Working Notes (SPOILERS)/`.
 
 All five books are complete first drafts: 728,171 words. Chapters 15 to 28 of Book Two were planned, approved and drafted on 30 December 2026,
 and stand by the author's word of the same afternoon. Books One to Four were then strengthened (new scenes, deaths and
