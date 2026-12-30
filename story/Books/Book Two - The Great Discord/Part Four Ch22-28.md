@@ -1190,3 +1190,536 @@ She got on.
 "Heavy enough," said Kit.
 
 He put the poise at ten stone nine and four ounces, and it went down upon the stop. He had to go back with it. He slid it along, a notch, and another. He was slow about it, he was a careful man. He bent down to see. He did it again. Then it lay level, and he looked at that, and he looked at what he had upon the slate, and took up his chalk. He was a civil man, and he did not like to say.
+
+---
+
+## CHAPTER TWENTY-FOUR
+### Nearly There
+
+> *Yan, tan, tethera, methera, pimp; sethera, lethera, hovera, dovera, dick; yan-a-dick, tan-a-dick, tethera-dick, methera-dick, bumfit; yan-a-bumfit, tan-a-bumfit, tethera-bumfit, methera-bumfit …*
+>
+> — Counting-rhyme of the Spine, one to twenty. The last number, *jiggit*, is also the word for the gate at home
+
+*The Tremor Gap, in the Peaks. Driftday the thirtieth of Ashfall, night, to Memoryday the first of Frostmonth.*
+
+---
+
+The water in the cup had ice on it, and he was trying not to break the ice.
+
+He had the cup in both hands. He did not trust the hands. They shut on things. Each finger was as thick as a gate-rail and had no sense in it, and the cup was tin. But he had worked out how to do it. You did not think about the cup. You thought about the room inside the cup, where the water went, and you held that. He had held it since Harvestmonth and put only the one dent in it. That had been a bad night.
+
+They had folded him to get him in. His knees came up by his head, and his neck bent, and the roof sat on his back. He could see out between two planks. Snow went down past the gap, small and dry, out of the north. It would lie. He had smelled it coming since noon.
+
+*Yan*, she said. *Tan. Tethera.*
+
+She said it low. She had been saying it low for some days now.
+
+He kept still and held the cup.
+
+---
+
+He used to have sheep.
+
+No. The man had them. The man had a house with a blue door, on the side of a hill, above Coldharrow. He had four fields and a right to the high ground, and seven score of the black-faced sort. He had a wife, for a time. He had a dog called Fly.
+
+No other dog on that hill came near her for work. She was small and ugly, and she would work for nobody else. She had one fault. When a ewe would not go, Fly took hold of its leg. She meant no harm. She shut her mouth on it and forgot to let go. The man never hit her for it. He never shouted. He said, *That'll do*. He said it low, and she opened her mouth, and lay down, and looked at him.
+
+She was sorry every time. She did it again every time. You had to be there to say it.
+
+He did not know why he had that in his head tonight. The cold had done it. On nights like this one, with snow coming, the man went up to see to them with a lantern, and the child went too.
+
+*Methera*, she said. *Pimp.*
+
+She was seven. She came up behind him on short legs, holding his coat.
+
+---
+
+He went over what he knew about her most nights, as the man used to walk the walls.
+
+She could count to a score, and she was proud of it. She did it in the old way, for sheep, and at the end of the score you came to *jiggit*. Now *jiggit* means twenty, and it means the gate as well, the top gate, at home. Everybody up there says it. *Is the jiggit shut?* So the man had made her a game. Coming down off the hill of a night she counted her steps by the score, over and over, and when he thought they had come about far enough he said, *Nearly there*. Then she let go of his coat and ran on. She kept the last one till she hit the bar. She slapped it with her hand. *Jiggit!* she said, and he heard it down the hill, and then he knew she was in.
+
+One night they had fog.
+
+She asked him if they were nearly there. He had hold of a ewe's foot, and he was looking at that. He said, *Aye, love, nearly there. Run on and count them in.*
+
+She ran on. He heard her go. *Methera-bumfit*, she said.
+
+Then he waited to hear the gate.
+
+---
+
+The wall stopped there. It had a gap in it, and he did not go through the gap.
+
+But he knew this too. The thing that ate her had lain in the fog a good while, he thought, and heard him talk. They learn you. A thing that hears you learns how you go, and then it can go like you. Any child knows it. *Never answer a voice you cannot see.* So when the man stood in the fog and called, and she called back to him, over and over, from the wrong side of the hill, he did not answer. He knew better. He stood there until it got light with his hand on Fly's neck.
+
+She called him Da. She asked where he was.
+
+He had been right. He turned that over a good deal. He had done the right thing, and he had done it all night.
+
+After that the man was no good. He let the wall go. He went down to the city with a stick and stood at a door and asked for her back. He came every day. Men in black went in and out, with silver on their collars, and they were sorry for him, and in the second winter one of them came out on the step. They had caught it. They had it in a bell. He took the man in to hear, in a room with a stove, and there she was, going *yan*, and *tan*, and *tethera*.
+
+They said they could not get her out of it. They said there was a way he could have her by him, and carry her. It would hurt, they said. They needed a strong man for it. He would have to say yes.
+
+He said aye before they had got to the end.
+
+They ought to have told him she would be frightened.
+
+---
+
+So he had that in him now. It lay along his back, mostly, and in the big bones of his head. He had grown as long as a hay-wagon and as grey as one, and it lay in there coiled round, asleep or near it, and it rang. When it woke up it stood in him. He could feel it stand. It had got a taste for being tall.
+
+He did not know if she was in it. It might be only wearing her. She might be a coat it had on, with nobody in the coat. He had looked at that once, and shut the door on it, and put a stone against the door.
+
+But if she was in there she could hear him.
+
+And if he spoke, it would hear him as well. It would have him. It would get up with his voice in its mouth, and then she would have the two of them in there with it. So he did not answer her. He had not said a word in six years. He held a cup.
+
+*Methera-bumfit*, she said.
+
+She always stopped there. Then she left a space, and in the space she used to ask.
+
+She had not asked for twelve days.
+
+He knew why. He had it on his thumb.
+
+---
+
+A bell had rung. They had been going down through the bean-fields, the night the one-eared woman drank the water. Forty dogs had got up on the roof and the sides. They made a cold bed, but they lay still in it. They had come for the ringing. They thought he was their bed. But the train had men on it, and it had got too quiet for men. He could smell them going out, like lamps. And an old fellow had gone off down the hill by himself with a bell, to call the dogs away.
+
+He liked that bell. It had a crack in it. It said, *here, here, I'm here, leave them*.
+
+The dogs put up their heads. They leaned. They looked at the bell and they looked at him. He rang louder than it did. She was going *yan* and *tan* and she would not stop, and he could not tell her to.
+
+He would have liked not to know what to do.
+
+He has a hole in the back of his neck. Hask made it. The goad goes in there, and it has not closed in six years. When the goad goes in, the thing drops flat. It hates that. And she stops. She thinks she has been told off.
+
+He had no goad. He put down the cup. He put up his hand behind him and found the hole, and he put his thumb in it. He put it in to the first joint, and turned it.
+
+*Oh*, she said.
+
+She said, *I'll be good.*
+
+Then nothing in him made any noise at all, and he could hear the bell himself, very small and plain, going away. The dogs went after it. They went over and round him in the moonlight, laughing. He sat with his thumb in the hole, and he kept it there until the bell stopped.
+
+Hask had only ever done it with an iron. She had never known whose hand held it.
+
+She knew that time.
+
+Two days went by before she began again. She began low. She got as far as she gets, and she left the space. He waited. She did not ask him anything.
+
+---
+
+"He'll do it," somebody said. "He'll do what he's told. Won't you, Beauty?"
+
+Hask called him that. Hask stood as high as his knee and had a red nose, and came from down the valley. He cleaned his nails with a hoof-knife, and had never wondered what it was for. He left gates open. He had a boy at home with a weak chest. He had put in the goad every day for six years and it made him feel sick each time, and after it he always said, *There. That's done.*
+
+The door came open and the snow blew in.
+
+The tall one stood behind the lantern. The others kept a space round him. He was the master there. He had his hat off, in the snow, and his right hand tied up in rag. He looked in. He took in all of it, the feet, and the knees, and up.
+
+Most men stopped at the hands.
+
+"I believe that you can understand me," said the tall one.
+
+Hask said yes, he could, sir, he was no trouble, you had only to show him the iron.
+
+"Put that down, please. I was not speaking to you." He came a step nearer. He had to put his head back. "There's a bridge here," he said. "It stands on five piers, and the third of them is going. We have three trains to put over it, and it would drop the first. My engineers want a prop under it, of your height or thereabouts, for as long as it takes, and we have nothing else. I am told that you could hold it. It will be very heavy. I think that it will injure you."
+
+*Yan-a-dick*, she was saying. *Tan-a-dick.*
+
+"I had your papers out this evening. I had not read them before. I ought to have," said the tall one. "My office did it. So I have no business to come to you for anything, and I should like you to know that I know it. You are not bound to do this. If it's no, you have only to shake your head, and I'll find some other way, and nobody is going to touch you. I shall see to that myself. I'll wait."
+
+And he did. He stood there. The snow settled on his hair.
+
+Nobody had waited for him since the man had a gate to be late at.
+
+He thought about the bridge. A bad post is a bad post. You don't stand about looking at it with your beasts coming down the lane. He thought of the men in the wagons. He had heard them singing, on and off, since Harvestmonth. He had heard the one-eared woman laugh.
+
+He moved his head down, and then up.
+
+"Thank you," said the tall one. He seemed to want to do something with his hand, the good one. Then he looked at the cup. "Is that yours? Would you like to have it by you?"
+
+Nobody had ever asked him about the cup.
+
+---
+
+He came out backward. It took some time. He put his feet down in snow, and got the one knee straight, and the other, and stood up. The men went back from him in a ring and did not call out. He went up past the lantern and past the roof of the wagon, into the wind. He could smell a hill through the snow, wet stone and old bracken and sheep. Some of them lay within half a mile. They would be under a wall.
+
+He stood and looked for it until Hask pulled the chain.
+
+The rails went out from the hill on to the bridge and into the dark. He could see the first pier, and the next. After that he listened. The hills came apart here, and the place between them had a bad floor. Water ran down there a long way under, and it ran for a bit, and stopped, and ran, because in some places it had a bed and in some it had not. A woman in one slipper stood at the edge, tapping with a rod, and did not like what she got.
+
+They had three trains, nose to tail. Yan, and tan, and tethera. The bridge had pimp piers, and the tethera pier was the bad one.
+
+They were making the one-eared woman get up on the first train. The tall one told her himself. She had rag on both hands. She said that her guns were the heavy ones, and what did he want her over there for? He said, that is an order, Miss Orrel. She looked along at him, over all their heads, standing in the snow with a chain on. She looked for longer than people do. Then she got up on the step.
+
+She only had the one ear now, on the right. So he turned his face round to the side she had, though he had nothing to say to her. You do that. You go round to where they can hear you.
+
+---
+
+An iron ladder went down the pier. They had not made it for him. He used every third rung.
+
+At the bottom a hump of rock stood up out of the dark. The rock was sound. It had stood there wet and black from the start. Men had come along and built a pier on top of the hump out of cut stone, and the bottom of what they built had gone bad. He put his hand on it. It gave, as a turnip does that has had the frost. The stones all kept their places, with the marks of the chisel on them, but they had left off being stones, and the good part on top was coming down through them a thumb's breadth at a time. A crack went up it, and he could hear the crack.
+
+The bad part came up about to the top of his head. They had measured that right.
+
+He put the cup on a ledge, on the lee side, where it would not get kicked. Then he dug. He did not need a tool. The stuff came out in his hands, wet and heavy, and he threw it down the gap, and never heard it get there. He dug till he had a place to stand. He backed into it and bent his knees, and got his shoulders up against the first of the good stones, and moved his feet till he liked the rock. He straightened his legs.
+
+The bridge came down on him and stopped.
+
+Well, he had been carrying already.
+
+"There," said Hask. "Good Beauty. That's done."
+
+Hask had come down on to the ledge with his lantern and his iron. They had put some men there with him. Sethera. They had guns, and they blew on their fingers, and they would sooner have been anywhere.
+
+*Sethera*, she said, inside. *Lethera. Hovera.*
+
+Up on the top somebody waved a light.
+
+---
+
+The first train went over.
+
+He felt it in his teeth before it got to him. The rail told him. Then the wheels came on to the arch, and then they came on to him, one, and one, and one. He had thought he would count them. He could not. Every wheel had its own weight and put it in the same place, on the left side, in the bend of the neck.
+
+He held his breath. He had to look to that before anything. If the breath came out of him it would come out as a noise, and the noise would be his. He shut his mouth and held it, and the wheels went on.
+
+The left collarbone went. It bent for a time and then it stopped bending. It made the noise of a stick in a wet cloth. The two ends slid across each other and the stones came down a hand's breadth and found the rest of him.
+
+He shoved up. He got it back.
+
+It hurt. He put the hurt over with the other hurt. He looked at the cup. The water in it had rings on it, one inside the other, very neat.
+
+*Bumfit*, she said. She stopped after it. *Yan-a-bumfit?*
+
+She could feel that something had gone wrong.
+
+The wheels came to an end, and a red light went away over the top of him, into the snow, toward the other side. He let out his breath by the nose, a little, and a little.
+
+"Is he all right?" said one of the men. "He's all crooked."
+
+"He's right as rain," said Hask. "Aren't you?"
+
+---
+
+The second one went on longer.
+
+It had horses on it. He pitied the horses. They could smell that they had no ground under them, and they stamped. He could feel each foot.
+
+She came down the ladder while it was going over.
+
+He smelled her first. She smelled of lamp-oil and powder, and goose-grease. She came down by her elbows, because she could not close her hands. She had a hammer stuck through her belt, and a knife. The one-eared woman. She had gone over on the first train as she was told, and got down, and walked back along the outside of the parapet with a train going by her sleeve. She had been crying, but not lately.
+
+"You can't come here, miss," said one of the men with guns.
+
+"I'm here," she said. "Budge up."
+
+She stood on the ledge, and saw what was holding up the bridge. Her head came to his hip. She looked at the bone, where it pushed out the skin like a tent-pole. Her mouth went flat. She turned round to Hask, so angry that it made her quiet.
+
+"What's he got that on for?"
+
+"What, the collar?"
+
+"He's holding up a bridge," she said. "Where do you think he's going to go?"
+
+Hask told her. It stops on, he said. We don't have that to keep *him* in, we have it to keep in the other. That's brass, and there's a word cut in it. If that comes off, and the thing gets up, nobody's going to put it down again. He'd seen it up. He had seen it one time, at the start, for as long as you could hold your breath. They'd had twenty men in that room.
+
+Hask told her the truth. He was frightened, and he had a boy.
+
+"Four pins," said the one-eared woman. She had been looking at the collar all the time. "It's choking him. See that? He can't get his neck round to it. He's taking it all on the one side." She rubbed her nose on her arm. "I'd a sponger, this morning," she said. "I'd ninety sovereigns. I've not done one thing right since that other bridge, and he gave me a drink of water. I'm having that off."
+
+None of them stopped her. She climbed him. She put her knee on his hip and her elbow in the crook of his arm, and up she went. She weighed about what a hogget does, in the back end of the year, when it has done well.
+
+She got astride of his neck, on the side where it had not broken, and took hold with her legs.
+
+---
+
+"Hold still," she said in his ear. "I've got hands like a pound of tripe."
+
+She had put the hammer between her two wrists. She got the knife to the first pin, and hit it, and missed, and hit it. *Tink.* The small noise went right through him. Nobody had done a job of work on him before that was for him.
+
+The pin came out. He felt it go by his arm.
+
+"That's one," she said.
+
+*Yan*, she said, the other one, inside. She had pricked up. *Yan?*
+
+They had never both been talking before. He stood there with the horses going over him, and one of them on his shoulder and one in his head, and he did not dare to swallow.
+
+*Tink. Tink.* "That's two."
+
+*Tan*, she said.
+
+Then the hammer stopped. She had found the hole. She had leaned over with the lantern to look for the third pin, and got her face right down by it. She did not speak. He could feel her breath going in there, warm.
+
+"An iron never did that," she said slowly. "Not all of it. Somebody's torn that. That's a bit torn down here that's new. That's *wide*, that is. Who did that?" He heard her work it out. She had a quick head. She turned the lantern on his hand, where he had it spread on the stones, holding them up. She looked at the thumb. "It stopped," she said. "That night. They'd all got up and they couldn't make up their minds, and then the noise stopped. You did that. You went and did that to *yourself*."
+
+He could not tell her. He had not done it to himself.
+
+She put her forehead down on the back of his neck, cold and wet. She kept it there for as long as it takes a wagon to go by.
+
+"Right," she said. "Two more."
+
+But they had come to the end of the horses, and behind the horses they had put a carriage, or a gun, he never knew. It weighed more than the rest. It came on to the arch, and the right one went.
+
+---
+
+They both went. The left had only been bent back. The two of them went in together, as a gate goes when the last hinge does, and all of it came down on to his backbone and his neck and he went down on one knee on the rock.
+
+He had his mouth shut. That did no good. The whole weight of the hill sat on the breath, and it came out between his teeth.
+
+He did not make much of a noise. A bullock says it. *Hhhn.*
+
+She heard him.
+
+She had got to *tethera-dick*. She stopped there, in the wrong place. She had never stopped there in her life.
+
+*Da?* she said.
+
+He got his foot under him. He pushed. He got the leg straight and the bridge went up on him by a hand, and a hand. He had salt in his eyes. He held on to the breath he had left as he would have held a ewe in a flood, by the wool, by anything.
+
+*Is that you?*
+
+He could feel her fright all the way along. He had a bird in his head, and it had got between him and the window.
+
+"He's making a noise," said Hask. "He mustn't do that. Oh, lord. You mustn't do that, Beauty —" He came across the ledge with the iron. His hands shook. He had to do it, he knew nothing else to do, and he shut his own eyes. "There. *There.* That's done."
+
+He put it in the hole.
+
+---
+
+They cut the iron to a note. It goes in cold. Everything in his back that is not his gets hold of itself and goes flat, and it turns over, under the skin, like men turning over in one bed. He could have put up with that. But it lies down on top of her.
+
+She cried out. And his knees went, both of them, because the thing had been doing some of the holding.
+
+The stones dropped. He heard them shout, up there. He heard couplings bang all along. "Take it *out!*" yelled the one-eared woman. "Take it out, you stupid little man, you'll have the whole lot down! He can't *hold* it with that in!" She kicked at Hask with her boot. She swung on the collar by her elbow with the hammer in her teeth. The last of the second train went over. A red light went away.
+
+They had the long one still to come, with the guns on it. It had the two big guns off the wall. He could hear it on the hill, getting its breath.
+
+Hask had let go. He had left the iron where it was, sticking out, and put his hands over his ears.
+
+She lay at the bottom of everything, underneath, in the dark, being good. She was trying to do it without any noise. He could just hear her.
+
+*Are we*, she said.
+
+She thought she had better not. She thought about it. She was only seven, and she could not see her own feet.
+
+*Are we nearly there?* said Elsie.
+
+He had been right, the other time. He had stood in the fog all night and been right.
+
+The first wheels came on to the arch.
+
+"Aye, love," he said. "Nearly there."
+
+---
+
+It got up.
+
+It had lain there for six years with its ears back, waiting to hear what he sounded like. It had him now. It had all of him, in the four words. It stood up in his back and put its arms down his arms as a man gets into a coat, and it opened its mouth, and it said it. It said it out loud, to the whole of that gap.
+
+"***AYE LOVE***," it said. "***NEARLY THERE***."
+
+The snow jumped off the bridge. The iron came out of his neck and went away somewhere. The collar had two pins left in it, and they stood it as long as pins could. Then it went off him like a hoop off a barrel, and the lantern went out, and somebody screamed.
+
+He had not thought that he would still be there. But he had only gone a good way down, and a long way back, and he looked out from the bottom of a well. He had a back. He had two feet on a rock. Wheels were coming over, with people in the wagons, and he knew what to do about that. He held it up. Nobody could make him do anything else. It could have the rest.
+
+It had the hands.
+
+He watched them go. They had always been bad, and now they had their way. The left one went along the ledge. It swept. You clear a shelf like that. The six men had guns, and some of them fired. He felt it as a sort of hot rain. The hand went along, and came back, and the ledge had nobody on it, and he could hear them for some time, going down. They made no noise when they got to the bottom.
+
+It found something small. The small thing had a red nose. It had been hurting him every day for six years, and it was saying *Beauty, Beauty, no, Beauty, there's a good* —
+
+The hand shut.
+
+It ran out between the fingers. It had been full of all kinds of things, and they were hot, and then they were only wet. A boot fell out. The hand opened and looked for some more.
+
+"***NEARLY THERE***," it shouted, in his mouth, over and over. "***NEARLY THERE. NEARLY THERE.***"
+
+The right hand had gone up to his neck to see what was biting it.
+
+---
+
+It took her off like a tick.
+
+She had been holding on by her knees and her elbows, with nothing to hold on to. The hand came down over the top of her, and went all the way round. He could feel everything it felt. It had a wool coat in it, wet through. It had a belt. It had her arms down against her sides, and her head stuck out at the top, by the thumb. She hit the thumb with her chin.
+
+She was shouting at him. He could see her mouth. She shouted one short word, over and over, and he could not hear what it was, for the noise he was making.
+
+He knew her. He stood down there in the bottom of the well with the whole of that train going over his neck, one, and one, and one, and he knew exactly who that was. She had drunk the water, and wiped the cup, and given it back with some left in it.
+
+*No*, he said. *Not that one.*
+
+It took no notice. It had never been his hand.
+
+It began to shut.
+
+It did not hurry. It shut as a hand shuts, from the little finger. He felt the wool give, and the belt. He felt what she had under that. She had ribs like the ribs of a basket, on the one side, and springy. They bent in, and they came to where they would not bend. *Yan.* They gave a small dry click. He had it all the way up his arm. *Tan.* Her mouth stopped shouting. It stayed open, and nothing went in. *Tethera.* Her eyes were on his face. They had been so angry, and they left off being angry, and then they did not look at him or at anything. Her head went over on one side against his thumb.
+
+She had been kicking. She stopped.
+
+He had pulled enough of them out, in the snow, in the dark, with the lantern on the wall. You know it by the neck. The neck goes a certain way.
+
+So that was that. It had her. It had got what it was after. It shook the hand a bit, to see if it had any more in there, and her boots knocked together.
+
+And it kept hold. It did not mean anything by it. It had only shut on a thing, and forgotten.
+
+---
+
+Fly used to do that.
+
+He saw her as plain as day. She stood on the hill in front of him in the wet, with her ears back and her eyes rolling, and a yearling ewe down on its side, and that leg in her mouth. She did not look angry. She did not know she had it. All the shouting in the world would not have made her let go. People had tried it. The harder you shouted, the harder she shut.
+
+You had to be there. You had to say it.
+
+It had his voice. Well, then. He had its ear.
+
+He came up out of the bottom of that well. He did not come fast. He had a train on his back. He came up through the noise to where his own mouth was, and it was shouting, and he waited till it took a breath.
+
+"That'll do," said Maddock Fenn.
+
+He said it low.
+
+Everybody had always run from it. It stopped where it was, with its mouth open. He could feel it looking for where that had come from.
+
+"That'll do," he told it. "Leave her."
+
+And Maddock opened his hand.
+
+---
+
+You don't put them down. If you put a lamb down when it has gone like that, it will stop so. And you don't look at it. If you look you will be sorry, and you have not the time.
+
+He had her across the flat of his palm, with her head hanging back over his fingers. The wheels went over him. He put one finger behind her neck, and another in her mouth, and hooked out blood, and some wool. He laid the ball of his thumb on her chest, on the side that had not broken. He rubbed. You do it with straw, if you have straw. You do it rough. Folk who don't know think you are being hard. You rub to have the hide off it, and you turn it over, and rub its back, and you swing it.
+
+He swung her, by the coat. He did it once, down, and up, out over the gap in the snow.
+
+Nothing.
+
+He put her face up against his own, and blew.
+
+He had blown life into a good many. It wants your whole heart and very little breath. He had only a little, with three trains' worth of stones on the rest. He gave her that. It smelled of old iron. He saw her cheeks go out, and he took his mouth away, and waited.
+
+*Come on*, he thought. *Come on, then. Up you get.*
+
+*Is somebody there?* said Elsie.
+
+"Whisht, love," said Maddock. "I'm just seeing to this one."
+
+He had her chest under his thumb, and it lay still. It had a dent in it. Then something in there gave a hitch, as a pump does that has lost its water, and it hitched again, and she drew in a breath that he could hear over a railway train. It went in all jagged. It hurt her so much that her eyes came open. She threw up down his wrist.
+
+"There," he said.
+
+He never heard a better noise. He could have listened to it till morning.
+
+---
+
+He could reach the parapet, just, with his arm up. He knew he had to be quick about the next bit. If you have hold of a lamb too long it gets the smell of you, and its own won't have it back.
+
+He put his hand up over the edge of the bridge and laid it down on the wall there, on the coping, flat, with her sitting in it. The stone had gone a bit bad. It took the shape of him, as dough does. He tipped her out.
+
+He set her on her feet, because you set them on their feet, and you don't let go. You keep a finger each side. The legs go all ways. She had hold of the finger with both her elbows. She swayed about, as white as the ground, and a gun as big as a house went by behind her on a wagon, and then another. He waited. You can feel it when they take their own weight. It comes up from the hoof.
+
+She stood.
+
+He took one finger away, and then the other one.
+
+She looked down at him. She would have had only his face to look at, and his arm. She pressed her hand to her side. She tried to say something and she had not the wind for it. She said it with her lips. He had seen her make that shape down there, when it had hold of her, and he had not been able to hear.
+
+*Cup.*
+
+She pointed. She had been telling him the whole of that time. It stood on the ledge there, right at the back, where he had put it out of the way. The hand had gone along that shelf twice, and it had come within an inch. He had not kicked it over.
+
+---
+
+*WHY DO YOU KEEP THE ONES THAT COST YOU?*
+
+He thought the pier had said it.
+
+It had come up through his feet. He had no word for how. You lay your hand on a rock at the end of a hot day and it still has some sun in it. It came to him like that, old and slow, and it had been thinking about this for some time.
+
+He had not much left to be surprised with. They had some more wagons to bring, he could feel them on the hill, and all he had was his legs, and it helped to have something to turn over.
+
+He gave it his mind.
+
+He did not think that it meant the sheep. But he thought about the sheep. You always have one. She gets on her back, and she gets in the beck. She has the one lamb in three years and it's dead. She eats what you'd give to two. Any man with sense would have her on the cart, come the autumn. And you go up there in the snow, for that one, with a lantern. He had known men with four hundred head who could not have told you the name of any but her.
+
+No. He had not got it yet.
+
+It waited. It knew how to listen. He had not had anyone to talk to in six years, and the thing in him lay down with its chin on its paws, so quiet that he could hear the snow.
+
+*Yan*, she was saying. She had started again, from the start, and not low. *Tan. Tethera. Methera.* She came along behind, on those legs. He could feel the pull of her on his coat.
+
+"She's asking are we nearly there," said Maddock.
+
+It seemed to think that over. It did not say if that was any help.
+
+---
+
+The ninth wagon of that train went over empty. He knew it by the rattle. Then the rest came, and the last one had a small red lamp on it.
+
+He stood there for a bit after that, until he was sure. Then he bent his knees and let it down, a bit at a time, and came out from under, and the pier sat. It sank by a yard, without any fuss, as an old ewe does, and it stopped there. The bridge had a dip in it now, over the bad pier, like the back of an old horse. No train would go that way again.
+
+He went up the ladder. He had to do it with his legs, and his elbows. His arms would not go above his ears.
+
+The trains had all stopped, on the other side, under a good hill. Men ran up and down with lights and called out names. When he came up over the wall they stopped running. They had their guns with them, and nobody put one to his shoulder. The tall one came through the snow with his hat gone. He looked to see who was standing by the parapet, and he saw her, and he stopped dead. He put his bandaged hand flat against the side of a wagon, and stood and held on to that.
+
+She had sat down when the bridge did. She had not moved else, and she did not look as if she would like to try. She had his cup.
+
+She had made one of the men go down for it. The water had spilled, and she had put in some snow.
+
+"I'd have liked that collar," said the one-eared woman. She had about enough breath for three words at a time, with a whistle in it. "For scrap. Good brass. That was."
+
+He got down on his knees, to be nearer. He put his mouth on the side where she had an ear. He had forgotten for a moment that he could. That would take some getting used to.
+
+"Did I hurt you?" he said.
+
+She thought about it. She had gone grey round the mouth. She held herself together on the left with her elbow.
+
+"Yes," said Kit.
+
+He nodded.
+
+"What do they call you?" she said.
+
+He had to go back for that. He had left it on a nail, behind a door, a long way in. "Fenn," he said. "Maddock."
+
+"I'm Kit."
+
+"Are you?" said Maddock. He turned it over. "I had a bitch called Kit. Before Fly." He was afraid that it might not have come out right. The man had never had many words, even when he was in the way of using them. "She was a good one," he told her.
+
+She made a noise. She got hold of her side with both her arms, and bent over, and the tears ran down. She was laughing. "Oh, don't," she said. "Oh, *don't*. It *hurts* —"
+
+She held out the cup to him. He put out his hand. He looked at the hand first, back and front. Then he took the cup from her by the rim, between the finger and the thumb. He did not think about the inside of it. He only noticed when he had done it.
+
+---
+
+They let him go. The tall one had said something. They opened out, and he saw the hill.
+
+He went up by a wall. Whoever had that wall had let it go, and wanted talking to. The snow came thick, and the wind had gone round. He would be stiff tomorrow. He had the cup inside of his arm.
+
+He stopped where the wall turned, to get his breath, and looked down.
+
+They had all gone small. He could see the lights, and the smoke. Out on the bridge, above the dip, he could see the place on the parapet where he had put his hand, a yard across, with the fingers spread out. The snow was getting into it.
+
+And one of them stood by himself. He stood at the back end of the last train, at the rail, under the lamp, in a soft coat. He made the tea. He had come by the wagon one time, and looked in, and said good evening, and seemed a pleasant sort of man. He had a cup of tea with him now. He had poured it for someone. It stood on the rail with the steam blowing off it, and no one had come for it, and he took no notice of that.
+
+He was counting on his fingers.
+
+Maddock knew what that looked like. He had seen men at it, by a gate, in every sort of weather. The tea man told them over. He went along the one hand, with his lips going, and then he went along the other, and he got to the end, and stood. He looked at his fingers. He looked down the train to where they had the one-eared woman sat upon a step, with a blanket on, and a lantern held to her. He shook his head. He began again from the thumb.
+
+He got it wrong again. You could see it by his back.
+
+If you are one short, you know where you are. You get your stick, and go up. But it does happen, once in a while, that a man counts them in, and he has one over. It gives you a turn. Maddock had never known anyone to be glad of it. You do it again, and you still have her. She stands in the middle of all your own and looks at you, with every right, and you can't think whose she is, or how she got by.
+
+He would have told him. But it was a long way to shout.
+
+*Tethera-bumfit*, said Elsie. *Methera-bumfit.*
+
+She left the space. He waited for it, with the snow coming down on his head.
+
+*Are we nearly there?* she said.
+
+"Aye," said Maddock, and went on up.
