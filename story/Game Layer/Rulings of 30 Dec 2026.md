@@ -16,3 +16,7 @@ He answers seven of eight questions, in their order.
 | 6 | May the jug be painted out of the townswoman's arms? | "yes you can" | He sees it before it goes in |
 | 7 | Paint the 690 people who are shapes drawn in code before making them move? | (not answered) | Asked again when their turn comes |
 | 8 | Repaint the hound by the book: no eyes, mouths along its back, made of air? | "yes repaint the hound" | He sees it before it goes in |
+
+**02:33, of the hound painted by the book:** "the original hound looks far more terrifying and overall just better. The new one with the mouths looks comically goofy I do not like it". **The original hound stays as it is painted.** This settles 8, against the book's look (no eyes, mouths along its back; Book One, l.1552): how it is painted is his. How it moves, hunts and ends may still follow the book.
+
+**02:35, of the townswoman without her jug:** "the updated chick without the vase also looks super goofy". **She keeps her painting, and the jug.** What her arms may do is asked again when the townsfolk's turn comes.
