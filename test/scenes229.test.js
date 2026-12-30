@@ -39,7 +39,7 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
         go(id, x, y, dir) { G.state = 'play'; loadMap(id, x == null ? undefined : { x, y, dir: dir || 0 }); },
         step(k, dt) { for (let i = 0; i < k; i++) { T.shut(); G.player.hp = G.player.hpMax; update(dt || 0.05); } },
         // a card is open: only the picture's clock runs
-        idle(k) { const st = G.state; for (let i = 0; i < k; i++) { ANIM.dt = 0.05; SCENES229.tick(0.05); } G.state = st; },
+        idle(k) { const st = G.state; for (let i = 0; i < k; i++) { SCENES229.tick(0.05); if (st !== 'play') PEOPLE229.tick(0.05); } G.state = st; },
         at(x, y) { Engine.cam.x = x; Engine.cam.y = y; },
         find(k, v) { return G.map.entities.find((e) => e && e[k] === v) || null; },
         npc(id) { return G.map.entities.find((e) => e && e.kind === 'npc' && e.id === id && !e.companion && !e.hidden) || null; },
@@ -54,10 +54,13 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
 
     // ---- the names: whatever is asked for is a move of the list, or written down as wanted
     const names = await ev(() => ({ acts: SCENES229.ACTS, keeps: SCENES229.KEEPS }));
-    const LIST = 'stand walk run through above back knee drink strike between look hurt hum sit string kneel write turf lock down sing cost whistle point breathe ground slate show wipe drop door hush'.split(' '), WANT = 'seat stool belt heart wall wrist hand tear'.split(' ');
-    const S = src('js/scenes229.js'), asked = new Set([...S.matchAll(/keep: (?:there \? )?'([a-z]+)'/gi)].map((m) => m[1]).concat([...S.matchAll(/\[[\d.]+, '([a-z]+)'/gi)].map((m) => m[1])));
+    const LIST = 'stand walk run through above back knee drink strike between look hurt hum sit string kneel write turf lock down sing cost whistle point breathe ground slate show wipe drop door hush'.split(' '), WANT = 'seat stool belt heart wall wrist hand tear work mouth carry'.split(' ');
+    const S = src('js/scenes229.js'), asked = new Set([...S.matchAll(/(?:keep: |\[0\.2, )(?:there \? |has\(e, '\w+'\) \? )?'([a-z]+)'/gi)].map((m) => m[1]).concat([...S.matchAll(/\[[\d.]+, '([a-z]+)'/gi)].map((m) => m[1])));
     check([...asked].every((m) => LIST.includes(m) || WANT.includes(m)), 'every move asked for is in the list, or written down as wanted (' + [...asked].join(' ') + ')');
     check([...asked].every((m) => names.acts.includes(m) || names.keeps.includes(m)), 'and the guest can be told of every one');
+
+    // ---- behind a card: the moves go on, once
+    check(await ev(() => { T.fresh({}); showEvent('x', 'y', [{ t: 'z' }]); const c0 = PEOPLE229.clock(); ANIM.dt = 0; animFrame(0.05, true); const c1 = PEOPLE229.clock(), d = ANIM.dt; T.shut(); return c1 > c0 && Math.abs(c1 - c0 - d) < 1e-9; }), 'behind an open card their clock goes on, once a frame');
 
     // ---- the Greening
     let r = await ev(() => {

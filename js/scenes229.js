@@ -84,7 +84,7 @@ const SCENES229 = (() => {
         return open(T, 'orla') ? { k: 'floor' } : open(T, 'orla2') ? { k: 'drops' } : G.state === 'event' ? null : singing('sheaf', { round: 12, loop: [[5.4, 'cost', 1.6]] });
       }
       // the lanes. "Lyra stops in the lane and looks back for you, with her hand over her mouth" (the scene's words; l.3400 has the hand)
-      if (s === 1) return R.lyraWait > 0.4 ? { k: 'waits', face: toward(e, cam().x, cam().y), once: [[0.2, 'cost', 2.4]] } : { k: 'lanes' };
+      if (s === 1) return R.lyraWait > 0.4 ? { k: 'waits', face: toward(e, cam().x, cam().y), once: [[0.2, has(e, 'mouth') ? 'mouth' : 'cost', 2.4]] } : { k: 'lanes' };
       if (s === 2) return singing('corridor');   // "walked down the middle of her own town singing a corridor open" (l.3446)
       if (s === 5) {   // the North Gate: she gets up on the block and screams it, twice (l.3536, 3538); then nothing is left (l.3950)
         const g = F().g44_gate | 0;
@@ -112,7 +112,8 @@ const SCENES229 = (() => {
     'npc:lyra': (e) => {
       if (G.mapId !== 'lyra_house') return null;
       if (F().church_come && !F().rite_started) return talking(e) ? Object.assign({ k: 'writes' }, WRITES) : { k: 'kept' };   // in the Church's keeping she has no voice, and two bells at her door (l.2447)
-      return talking(e) ? { k: 'talk' } : { k: 'works', round: 15, loop: [[4, 'hum', 6.5]] };
+      if (talking(e)) return { k: 'talk' };
+      return has(e, 'work') ? { k: 'works', keep: 'work' } : { k: 'works', round: 15, loop: [[4, 'hum', 6.5]] };
     },
 
     // ---- 4 · the clearing (Day 2). "The second clamp was running hot. He knelt and packed turf over two of its vents with his right
@@ -204,7 +205,7 @@ const SCENES229 = (() => {
         return open(T, 'sing') ? { k: 'sings', face: 0, keep: 'sing' } : { k: 'mud', face: 0 };                                                                        // "stood up in the mud of the water-meadow, and opened her mouth, and sang" (l.2145)
       }
       if (!R.said.caught) return { k: 'sings', face: 0, keep: 'sing' };
-      return { k: 'has him', keep: 'hush' };                                                    // "she caught him up in her arms" (l.2167): low, round him, till the way is clear; then she is gone for the culvert
+      return { k: 'has him', keep: has(e, 'carry') ? 'carry' : 'hush' };                                                    // "she caught him up in her arms" (l.2167): low, round him, till the way is clear; then she is gone for the culvert
     },
 
     // ---- 11 · the Hollow, with the Grafters (Rootday): js/grafters67.js. She has no voice this morning
@@ -360,15 +361,19 @@ const SCENES229 = (() => {
   function wire() {
     if (typeof showEvent === 'function') { const _s = showEvent; showEvent = function (t, b) { card = String(b == null ? '' : b); return _s.apply(this, arguments); }; }
     if (typeof update === 'function') { const _u = update; update = function (dt) { const go = typeof G !== 'undefined' && G.state === 'play', r = _u.apply(this, arguments); if (go) tick(num(dt)); return r; }; }
-    if (typeof animFrame === 'function') { const _a = animFrame; animFrame = function () { const r = _a.apply(this, arguments); if (typeof G !== 'undefined' && (G.state === 'dialogue' || G.state === 'event')) tick(num(ANIM.dt)); return r; }; }
+    if (typeof animFrame === 'function') { const _a = animFrame; animFrame = function () {
+      const p = P(), c0 = p ? p.clock() : 0, r = _a.apply(this, arguments);
+      if (p && hasG() && (G.state === 'dialogue' || G.state === 'event')) { if (G.state === 'event' && p.clock() === c0) p.tick(num(ANIM.dt)); tick(num(ANIM.dt)); }   // (js/people229.js keeps its clock going in a talk; behind a card, where these moments are seen, it is kept going from here)
+      return r;
+    }; }
     for (const fn of ['loadMap', 'restoreGame']) { if (typeof window[fn] !== 'function') continue; const _f = window[fn]; window[fn] = function () { const r = _f.apply(this, arguments); try { stand = null; singing.broke = 0; if (hasG()) { if (!guest()) tick(0); } } catch (e) { warnOnce('load', e); } return r; }; }
     const sy = typeof SYNC19 !== 'undefined' && SYNC19; if (sy && sy.extend) sy.extend('s229d', { host: told, guest: hear });
   }
 
   // ================================================================ co-op: the host says of each of the two on its map what he or she keeps to, is
   // doing, wears and looks at; the guest's copy of the figure (a plain sprite until now) does the same
-  const ACTS = ['', 'run', 'through', 'above', 'back', 'knee', 'drink', 'strike', 'between', 'look', 'hurt', 'hum', 'string', 'write', 'turf', 'lock', 'down', 'cost', 'whistle', 'point', 'breathe', 'ground', 'slate', 'show', 'wipe', 'drop', 'tear'];
-  const KEEPS = ['', 'sit', 'seat', 'kneel', 'sing', 'hush', 'stool', 'belt', 'heart', 'wall', 'wrist', 'hand'];
+  const ACTS = ['', 'run', 'through', 'above', 'back', 'knee', 'drink', 'strike', 'between', 'look', 'hurt', 'hum', 'string', 'write', 'turf', 'lock', 'down', 'cost', 'whistle', 'point', 'breathe', 'ground', 'slate', 'show', 'wipe', 'drop', 'tear', 'mouth'];
+  const KEEPS = ['', 'sit', 'seat', 'kneel', 'sing', 'hush', 'stool', 'belt', 'heart', 'wall', 'wrist', 'hand', 'work', 'carry'];
   const WEARS = ['', 'sleeve', 'bare', 'shawl', 'shift', 'coat'];
   function told() {
     if (!P() || !hasG()) return undefined; const p = P(), out = [];
