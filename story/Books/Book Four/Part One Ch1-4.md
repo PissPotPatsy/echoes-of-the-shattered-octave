@@ -19,7 +19,7 @@ He noticed it the way he had once noticed a hairline crack in a bore-collar at t
 
 It was not there.
 
-He knew what it should have felt like. He had the memory of it, exact, the way he had the Vance Sequence: every figure, every tolerance. Three months ago, a year ago, seven years ago, a ship leaving with people on it he loved would have taken hold of him somewhere under the breastbone and pulled. He remembered that. He remembered lying awake. He remembered measuring the glass on his collarbone every morning with Lyra's knotted string, and the way his hand shook.
+He knew what it should have felt like. He had the memory of it, exact, the way he had the Vance Sequence: every figure, every tolerance. Two months ago, a year ago, seven years ago, a ship leaving with people on it he loved would have taken hold of him somewhere under the breastbone and pulled. He remembered that. He remembered lying awake. He remembered measuring the glass on his collarbone every morning with Lyra's knotted string, and the way his hand shook.
 
 His hand did not shake now. He looked at it. Quite steady.
 
@@ -41,7 +41,7 @@ And the old man had answered. Out of the bone, very quietly, a doctor at a bedsi
 
 *Thank you. That's very fair. Listen carefully. Then come and tell me I'm wrong.*
 
-So now they were going to listen. All of them, all over the continent, in the first week of winter, with the Longest Night fourteen days off. That was the night the old man meant to do it, under the Organum, with all eight. Tobiah had worked it out from the Engine Writ's cover-sheet on the Rust Coast, five weeks ago, and nobody had said the date aloud since. They said it now. There was no longer any reason not to.
+So now they were going to listen. All of them, all over the continent, in the first week of winter, with the Longest Night fourteen days off. That was the night the old man meant to do it, under the Organum, with all eight. Tobiah had worked it out on the Rust Coast, five weeks ago, from the old man's own papers, and nobody had said the date aloud since. They said it now. There was no longer any reason not to.
 
 *The Longest Night. The thirtieth of Frostmonth. Fourteen days.*
 
@@ -49,7 +49,7 @@ Vane and Mags and Vesper to the Rust Coast, to the trench off Cape Dissonance, w
 
 Sable alone to Whisper-Grove, to the Memory Anchor. She had written *alone* on the slate and underlined it twice, and nobody had argued, because nobody had ever won an argument with a line Sable had underlined twice.
 
-Lyra to the Reach. To Oakhaven, what was left of it, to the Root, where she had sung the falling fifth four hundred feet down in Harvestmonth until a god let go of a question. With the Aegis, and Seraphina, and the woman with the broken wings and the priest. Then on, north and west, to the Heights, and the Light, and Sol-Luminary, where the line was three tiers down and not coming back up.
+Lyra to the Reach. To Oakhaven, what was left of it, to the Root, where she had sung the falling fifth four hundred feet down in Harvestmonth until a god let go of a question. With the Aegis, and Seraphina, and the woman with the broken wings and the priest. Then on, south, to the Heights, and the Light, and Sol-Luminary, where the line was three tiers down and not coming back up.
 
 And him to Fortis. To the Keystone. Mass. With Tobiah on the *Equity*'s tanks, because Tobiah had asked, and because the *Equity* needed an engineer, and because the boy who had learned the Vance Sequence at fourteen had looked at him across the Shelf's fire with an expression Kaelen had catalogued and could not feel.
 
@@ -77,7 +77,7 @@ He read it.
 
 He thought about it carefully, the way he would have thought about a question on a calibration return. Not to be kind. Because it was a real question and it deserved a real answer.
 
-"Yes," he said. His voice came out of him ringing, two notes now: the Light, and under it the drowned bell, green, like wind in reeds. "I'm here. All of me that was here before. I remember everything. I remember the orchards, and the Hedge, and the falling fifth, and you at eleven with your knees scabbed, telling me I'd hummed the root wrong." He looked at her. "I remember loving you. I can see it. It's all there, like a drawing. Every line of it."
+"Yes," he said. His voice came out of him ringing, two notes now: the Light, and under it the drowned bell. The green had stopped being a sound and gone into the skin. "I'm here. All of me that was here before. I remember everything. I remember the orchards, and the Hedge, and the falling fifth, and you at ten with your knees scabbed, telling me I'd hummed the root wrong." He looked at her. "I remember loving you. I can see it. It's all there, like a drawing. Every line of it."
 
 She did not move.
 
@@ -113,9 +113,9 @@ He knew that. He watched her go down the stair. He did not go after her. Not bec
 
 ---
 
-The *Equity* went up off her stake on the plain at the third hour with Tobiah at the tanks and Kaelen at the wheel. Neither of them was a pilot. They flew her north-east toward the Titan's Spine the way two engineers fly anything: by the book, carefully, arguing about the trim.
+The *Equity* went up off her stake on the plain at the third hour with Tobiah at the tanks and Kaelen at the wheel. Neither of them was a pilot. They flew her north-west toward the Titan's Spine the way two engineers fly anything: by the book, carefully, arguing about the trim.
 
-Tobiah did most of the arguing. He was twenty-four, and he had been twenty-four the whole time Kaelen had known him, a long-faced boy with ink on his fingers and a gaff-wound under his ribs that still opened when he laughed. He had learned the Vance Sequence at fourteen and asked its author to sign his copy in a quarry office in Oakhaven three months ago. He had taken Pennick's tanks over the Valley with his side bleeding, and had not let go of the valve all night. He talked to the tanks the way Pennick had. *There's my girl. Don't rush her.* And he talked to Kaelen, all the way across the plain, about lift and ballast and the shocking state of the *Equity*'s number two cell, as if nothing had happened.
+Tobiah did most of the arguing. He was twenty-four, and he had been twenty-four the whole time Kaelen had known him, a long-faced boy with ink on his fingers and a gaff-wound under his ribs that still opened when he laughed. He had learned the Vance Sequence at fourteen and asked its author to sign his copy in a quarry office in Oakhaven two months ago. He had taken Pennick's tanks over the Valley with his side bleeding, and had not let go of the valve all night. He talked to the tanks the way Pennick had. *There's my girl. Don't rush her.* And he talked to Kaelen, all the way across the plain, about lift and ballast and the shocking state of the *Equity*'s number two cell, as if nothing had happened.
 
 Kaelen knew he was doing it on purpose. He had watched Two-Eleven do it at the parapet for Vane. Laying a blanket of talk over a thing so that the thing would not have to be looked at.
 
@@ -135,7 +135,7 @@ Kaelen considered it.
 
 Tobiah was quiet for a while.
 
-"I used to watch you," he said. "In the quarry. Before you knew who I was. I used to watch you come down the shaft at night with your arm in that sack, and you'd stop at the bottom of the ladder, every time, and stand there. For a minute. Just stand there with your hand on the rail." He looked at his own hand on the master-valve. "I thought you were checking the air. Afterward I worked out you were deciding whether to go on."
+"I used to watch you," he said. "In the quarry. Those last nights before the Rite, when you didn't know I was there. I used to watch you come down the shaft at night with your arm in that sack, and you'd stop at the bottom of the ladder, every time, and stand there. For a minute. Just stand there with your hand on the rail." He looked at his own hand on the master-valve. "I thought you were checking the air. Afterward I worked out you were deciding whether to go on."
 
 Kaelen said nothing.
 
@@ -149,7 +149,7 @@ Fortis came up out of the sleet on the morning of the second day, and it was fal
 
 Not all at once. Not like a wall going down. Slowly, the way a man falls who has been standing too long, from the bottom up.
 
-He saw it first as they came over the last ridge of the Titan's Spine into the valley under the Bastion. The city was carved into the mountain, the old drawings said, its battlements rain-swept, its lower levels descending into the Lodestone Vaults nine known levels deep. He had seen the drawings at the Conservatory. He had seen the Bastion wall once with his own eyes, in his first year at the Conservatory, from the window of a Tramway carriage. A sheer grey face of cut stone four hundred feet high across the mouth of the valley, with the city climbing the mountain behind it in terraces, and the magnetic mist lying over everything like breath on a cold window.
+He saw it first as they came over the last ridge of the Titan's Spine into the valley under the Bastion. The city was carved into the mountain, the old drawings said, its battlements rain-swept, its lower levels descending into the Lodestone Vaults nine known levels deep. He had seen the drawings at the Conservatory. He had seen the Bastion wall once with his own eyes, in his first year at the Conservatory, from the window of a Tramway carriage, on the northern line, which still ran. A sheer grey face of cut stone four hundred feet high across the mouth of the valley, with the city climbing the mountain behind it in terraces, and the magnetic mist lying over everything like breath on a cold window.
 
 The wall was still there. The terraces were still there. The mist was still there, grey and heavy, dragging the *Equity*'s brass fittings sideways so that Tobiah swore and fought the trim.
 
@@ -397,7 +397,7 @@ The beam tipped.
 
 Not far. A tuning-weight is a small thing. But it tipped, and the other pan rose, and the lodestone beam above them groaned very slightly in its iron saddle.
 
-"Ulf Garrow," said Hadda Steyn. "Sounder-Captain. Nine years at the head of the wedge. Six of his men with him." She looked at the scale. "He carried the city. Every patrol. Every tap. He carried all of us down that shaft and back for nine years." She did not take the weight back out of the pan. "That's his weight. Cut it."
+"Ulf Garrow," said Hadda Steyn. "Sounder-Captain. Nine years at the head of the wedge. Five of his men with him." She looked at the scale. "He carried the city. Every patrol. Every tap. He carried all of us down that shaft and back for nine years." She did not take the weight back out of the pan. "That's his weight. Cut it."
 
 The Hall-keeper, an old man with a chisel and a mallet, looked at her. Then at the weight in the pan. Then he went to the wall without a word and began to cut. *Ulf Garrow, 419, the Marshal's weight.*
 
@@ -417,13 +417,13 @@ The Vault-Warden was seventy and bent and white-bearded, with lodestone dust gro
 
 He turned to a page near the end. The Ninth Stratum. Kaelen saw the column: *Dormant, dormant, dormant,* in a hundred hands. Then, five years ago, in a shaking old hand he guessed was Orm's: *Ambulatory. Descending.* And under it, every month since, the same two words.
 
-"It left marks," said Orm. "In its chamber. Before it went. I found them when I went in after it." He looked at Kaelen with old pale eyes. "On the walls. Cut into the stone with its own hand. Tally-marks. Rows of them. Floor to ceiling, round the whole chamber. Thousands." He laid his carved hand flat on the page. "I counted them. It took me a year. Ten thousand and six tallies, in rows of a hundred. And then, at the end, by the door, one more row, a different shape, deeper, cut fresh." He looked down at the book. "I had the cant-scholar from the Weighing Hall read it. It was words."
+"It left marks," said Orm. "In its chamber. Before it went. I found them when I went in after it." He looked at Kaelen with old pale eyes. "On the walls. Cut into the stone with its own hand. Tally-marks. Rows of them. Floor to ceiling, round the whole chamber. Thousands." He laid his carved hand flat on the page. "I counted them. It took me a year. Ten thousand and one tallies, in rows of a hundred. And then, at the end, by the door, one more row, a different shape, deeper, cut fresh." He looked down at the book. "I had the cant-scholar from the Weighing Hall read it. It was words."
 
 "What did it say?" said Kaelen.
 
 Orm closed the book.
 
-"*IT IS THE TEN THOUSAND AND SEVENTH YEAR*," said Orm. "*THE TERM IS SERVED.*"
+"*IT IS THE TEN THOUSAND AND SECOND YEAR*," said Orm. "*THE TERM IS SERVED.*"
 
 He sat in Hadda Steyn's chair with the iron-bound register under his hands and did not say anything else for a while. The lamp burned. The sleet beat on the shutters.
 
@@ -491,7 +491,7 @@ It did not stop. It *leaned*. The way the tenor bell of Wendmere had leaned towa
 
 And he heard it.
 
-Not words. It had never been words. The Light, on the three hundredth morning, had not spoken; Solenne had said so on Lumina, and he had felt it himself. It was a shape. A shape in the hum, in the breath, in the weight. He felt it come into the glass and up through the bone and into his throat, into the green, where it burned.
+Not words. It had never been words. The Light, on the three hundredth morning, had not spoken; Solenne had said so in the anchor-house, and he had felt it himself. It was a shape. A shape in the hum, in the breath, in the weight. He felt it come into the glass and up through the bone and into his throat, into the green, where it burned.
 
 *Is it you?*
 
@@ -499,7 +499,7 @@ He stood in the doorway of the Keystone chamber with his bare arm blazing and th
 
 *Have you come?*
 
-And under the question, the thing Solenne had heard on Lumina. The thing the old man had heard for eighty years. The thing that made the old man weep in his white room and plan the Longest Night.
+And under the question, the thing Solenne had heard in the Foundry. The thing the old man had heard for eighty years. The thing that made the old man weep in his white room and plan the Longest Night.
 
 *Can I put it down now?*
 
@@ -511,13 +511,13 @@ He did not decide to. He noticed it after it had happened, the way you notice yo
 
 He took another step.
 
-He knew exactly what he was doing. That was the thing. He understood it with perfect clarity, the way he understood a load-path. The god was tired. It had been holding the weight of the world for ten thousand years. It had been promised that someone would come and take a turn. The Ninth, Sable called it; the old books in the Tomb of the Astrolabe; *the ninth will be born*. And he was glassed, and set, and singing, and the green was in his throat. He could feel how close he was. He could feel exactly how the weight would come off it and onto him. Like a load transferred from one beam to another. Clean. Simple. A matter of engineering.
+He knew exactly what he was doing. That was the thing. He understood it with perfect clarity, the way he understood a load-path. The god was tired. It had been holding the weight of the world for ten thousand years. It had been promised that someone would come and take a turn. And he was glassed, and set, and singing, and the green was in his throat. He could feel how close he was. He could feel exactly how the weight would come off it and onto him. Like a load transferred from one beam to another. Clean. Simple. A matter of engineering.
 
 He could do it now.
 
 And there was nothing in him to stop him.
 
-That was what he understood, in the Keystone chamber, at the bottom of the world, with his bare arm blazing and the god asking. That was what the fear had been *for*. It had not been weakness. It had not been a flaw in the bore-collar. It had been the thing that stood at the bottom of the ladder every night for seven years with its hand on the rail, deciding whether to go on. It had been the brake on the drum.
+That was what he understood, in the Keystone chamber, at the bottom of the world, with his bare arm blazing and the god asking. That was what the fear had been *for*. It had not been weakness. It had not been a flaw in the bore-collar. It had been the thing that stood at the bottom of the ladder every night of his life with its hand on the rail, deciding whether to go on. It had been the brake on the drum.
 
 And Mote had eaten it. Gently. Believing it had been asked. And now there was a man with a glass arm walking toward a god in the dark, step by step, toward the weight of the world. Nothing in him said *stop*. Nothing in him said *wait*. Nothing in him said *Lyra*. Only a clear calm voice, his own, saying: *it would be easy. It would be right. They have been waiting so long.*
 
@@ -593,7 +593,7 @@ He looked at the second line for a while. He did not know why he had written it.
 
 He filed it.
 
-Then he went aft. Tobiah was asleep in the deckhouse on a pile of sailcloth, with his ribs bound and his arm in a sling and the burn on his forearm dressed in Hadda Steyn's salve. Kaelen sat down on the deck beside him in the dark. He did not know why he did that either. He sat there with his back against the bulkhead and the sack on his arm and the green burning in his throat. He listened to the boy breathe, slow and even. Under it, very faint, always, through the glass, he heard the Keystone four miles down in the dark, asking.
+Then he went aft. Tobiah was asleep in the deckhouse on a pile of sailcloth, with his ribs bound and his arm in a sling and the burn on his forearm dressed in Hadda Steyn's salve. Kaelen sat down on the deck beside him in the dark. He did not know why he did that either. He sat there with his back against the bulkhead and the sack on his arm and the green burning in his throat. He listened to the boy breathe, slow and even. Under it, very faint, always, through the glass, he heard the Keystone a mile down in the dark, asking.
 
 *Is it you?*
 
@@ -601,7 +601,7 @@ Somewhere below that, fainter, patient, a long slow grinding scrape. A pause. An
 
 Footsteps. Going down.
 
-He sat in the dark and listened to all three. The boy breathing. The god asking. The golem walking down to answer it. And he found that he was doing what he had once done at the bottom of every ladder for seven years. He was standing still. Not because anything in him was holding him. Because there was a boy asleep beside him who had held on, and he did not want to wake him by getting up.
+He sat in the dark and listened to all three. The boy breathing. The god asking. The golem walking down to answer it. And he found that he was doing what he had once done at the bottom of every ladder. He was standing still. Not because anything in him was holding him. Because there was a boy asleep beside him who had held on, and he did not want to wake him by getting up.
 
 *Heavy enough*, he thought.
 
@@ -623,9 +623,9 @@ He still did not know why.
 
 They heard the Mole-bell before they saw the town.
 
-Vane was at the wheel in the grey before dawn, riding the last of the high westerly down out of the cold. Four days out from the Watch, with two set-downs on the way, the *Kestrel*'s patched bag stiff with frost and her three tanks singing thin in the cradle. Mags was at his shoulder. Vesper was at the bow with her coat drawn tight round the thing in it, which had been leaning west since the Watch. Leaning toward the sea, toward the trench, toward the place it had come up out of.
+Vane was at the wheel in the grey before dawn, beating the last of the way against the high westerly, down out of the cold. Four days out from the Watch, with two set-downs on the way, the *Kestrel*'s patched bag stiff with frost and her three tanks singing thin in the cradle. Mags was at his shoulder. Vesper was at the bow with her coat drawn tight round the thing in it, which had been leaning west since the Watch. Leaning toward the sea, toward the trench, toward the place it had come up out of.
 
-And across forty miles of black winter water, faint, from the north, a bell.
+And across four miles of black winter water, faint, from the north, a bell.
 
 One stroke. A long pause. Another.
 
@@ -649,7 +649,7 @@ The Mole-bell rang.
 
 "*Oh*," said Mags, aloud, in the flat over-careful voice of the deaf. She had read it on the town. She did not need to hear the bell. "*Oh, no.*"
 
-At the bow, Vesper did not turn round. She was looking at the black on the Stair. At the third landing, where there had been a chandler's shop with four blue bottles on the counter. At the top, where there had been a counting-house, which the Church had kept, and which she had walked into one night in Ashfall with her hooks. Every Flambeau in it had sat down against the wall with two crossed cuts across his belly and frost on the edges of the wounds.
+At the bow, Vesper did not turn round. She was looking at the black on the Stair. At the Yard, where there had been a chandler's shop with four blue bottles on the counter. At the top, where there had been a counting-house, which the Church had kept, and which she had walked into one night in Ashfall with her hooks. Every Flambeau in it had been left where he stood, or sat, with two crossed cuts across his belly and frost on the edges of the wounds.
 
 "They came back," said Vesper. Very low. The hum of five years without air. "For that. They came back for that."
 
@@ -693,7 +693,7 @@ They came down on the Cay's north end at the second hour of the morning in a hai
 
 The Flambeaux had seen them coming. Of course they had; a brown skyship with a patched bag, low over the water in the grey, with a pale woman at the bow. Vane saw the crimson figures on the shingle by the cutters turn and look up, and saw the censers come up on their chains, and saw the glass-fire in the censers flare white-gold. Then something came up off the shingle toward the *Kestrel* like a thrown lamp, burning, and hit the bag over his head.
 
-It did not burn through. The bag was oiled canvas and Pennick had treated it, once, against exactly this, with something that stank of fish. But it stuck there, burning, white-gold, the way glass-fire burned, high and bright and untroubled. And another came up and hit the cradle-frame beside Sixty, and Sixty swore, the first word Vane had ever heard him say, and beat it out with his coat.
+It did not burn through. The bag was oiled canvas and Pennick had treated it, once, against exactly this, with something that stank of fish. But it stuck there, burning, white-gold, the way glass-fire burned, high and bright and untroubled. And another came up and hit the cradle-frame beside Sixty, and Sixty swore, the first word Vane had ever heard him say that was not a day of the week, and beat it out with his coat. And in the hold, all at once, three hundred and ninety-five people stopped saying their names.
 
 "*Put her down*," said Vesper from the bow. "*Put her down, Vane. On the rock. By the house.*"
 
@@ -709,7 +709,7 @@ And he saw the doorway of the orphan-house.
 
 It was a plain doorway. Grey stone, with a wooden door, standing open, and a lintel of grey slate with something carved on it that he could not read from the deck. And in it, filling it, with her arms spread across it from jamb to jamb, a woman.
 
-Not Nell. Older. Broad, grey, square. He did not know her at first, because she was not in Bettany's grey apron with Bettany's bag. She had been standing at his shoulder at the wheel a minute ago. She had gone over the rail before Vesper, and he had not seen her go.
+Not Nell. Older. Broad, grey, square. He did not know her at first, because she was not in Bettany's grey apron with Bettany's bag. She had been standing at his shoulder at the wheel a minute ago. She had gone over the landward rail, by the kitchen side, the last six feet in one jump, while every eye on the ship was on Vesper.
 
 Bettany stood in the doorway of the orphan-house on Driftwood Cay with her arms across it. Behind her in the dark of the house, he could see faces. Small ones. Many of them. Pressed together in the dark, very quiet.
 
@@ -729,7 +729,7 @@ The Flambeaux stopped at the foot of the yard. Ten yards from the door. Their ce
 
 "*The house has been named.*"
 
-"There's children in here," said Bettany again. Not loud. In the voice Vane had heard her use in the hold of the *Kestrel* for two months, to men with gaff-wounds and women in labour and a boy who would not let go of a valve. "Twenty-six. The youngest is four months. I brought nine of them into the world myself. In Oakhaven. In the Reach. Before you sang it under." She did not move her arms from the doorframe. "You want the house, you'll have to come through me."
+"There's children in here," said Bettany again. Not loud. In the voice Vane had heard her use in the hold of the *Kestrel* for two months, to men with gaff-wounds and women in labour and a boy who would not let go of a valve. "Twenty-six. The youngest is nine weeks. I wrapped her the hour she came. I brought nine of them into the world myself. In Oakhaven. In the Reach. Before you sang it under." She did not move her arms from the doorframe. "You want the house, you'll have to come through me."
 
 The man with the burned face looked at her for a long time.
 
@@ -775,7 +775,7 @@ At the doorway.
 
 "*Bettany*—"
 
-He fired *Last Rites*. A hundred feet, downhill, at a man on a moving deck, in the grey. The long Fortis-made pistol with the brass furniture and the bell engraved on the barrel, which had never once in twenty years missed anything he pointed her at. The Aether-Glass pellet went down the yard over the low stone wall and across the shingle like a struck spark.
+He fired *Last Rites*. A hundred feet, downhill, at a man behind a rail, in the grey. The long Fortis-made pistol with the brass furniture and the bell engraved on the barrel, which had missed once in twenty years, on the Mole-head, in Ashfall, and he had thanked the sea for it since. The Aether-Glass pellet went down the yard over the low stone wall and across the shingle like a struck spark.
 
 It took the man with the long gun in the throat.
 
@@ -795,7 +795,7 @@ Bettany looked at him.
 
 He beat at the fire with his hands. It would not go out. He tore his coat off and threw it over her and it went through his coat. White-gold, quiet, untroubled. He could feel the heat on his face. It was not like ordinary fire. It did not spread. It did not leap. It simply burned, in one place, steadily, down.
 
-Behind her in the doorway, the faces. Small ones. Very quiet.
+Behind her in the doorway, the faces. Small ones. Very quiet. And past them, at the far end of the dark, a door with grey light in it, and Lissa Merrow, who had no hands, holding it open with her back.
 
 "*The back*," said Bettany. "*Captain.*"
 
@@ -817,9 +817,11 @@ They counted the children in the kitchen-garden behind the orphan-house at the f
 
 Twenty-six.
 
+The woman from the Malting was carrying water. She did not stop. Somebody had got wet canvas over the bag. Under it, in the hold, one at a time, they had begun again.
+
 Hesper was alive. She was sitting on an upturned bucket by the garden wall with her arm in a sling, a big slow woman with a voice like a foghorn, and she did not say anything. She watched Nell count.
 
-And the foundling boy. Eleven, thin, dark, with the face of a child who had been under a kitchen table when the world ended once already. He was standing at the end of the row of children, a little apart. He was looking at Vesper.
+And the foundling boy. Eleven, thin, freckled, with the face of a child who had been under a kitchen table when the world ended once already. He was standing at the end of the row of children, a little apart. He was looking at Vesper.
 
 She was sitting on the low wall of the kitchen-garden with her back to them all. Mags was binding the burn on her shoulder and face with strips torn from a petticoat. The coat was gone. Burned off her. The thing that had been inside it was in her lap, small and pale and soft, lit from inside with a night sky. It was not purring. It was looking at the boy.
 
@@ -851,7 +853,7 @@ Vane carried her up. He would not let anyone else. He carried her up the path al
 
 Nell walked behind him with the twenty-six. Mags and Sixty and Hesper. And Vesper last, with her face bound and the thing in her arms, and the foundling boy a foot away from her, not touching.
 
-They dug the grave in the grey earth on the high rock beside Coll Madder's. Coll had died on the Salt Stair under a rail the engineer pulled, a father of a nineteen-day-old daughter. They put Bettany in it in her grey dress with the burned place on the front. Nell put Bettany's bag in with her, because she had never gone anywhere without it.
+They dug the grave in the grey earth on the high rock beside Coll Madder's. Coll had died on the Salt Stair under a rail the engineer pulled, a month a father. They put Bettany in it in her grey dress with the burned place on the front. Nell put Bettany's bag in with her, because she had never gone anywhere without it.
 
 Then Hesper said, in her foghorn voice, "She was a grown woman. She doesn't get a bell."
 
@@ -864,6 +866,10 @@ Hesper looked at her.
 Hesper looked at her for a long time. Then she went down the path to the orphan-house and came back with a small brass bell from the kitchen. The one they rang for supper. She hung it on an iron hook at the head of the grave, and the wind off the sea took it.
 
 It rang.
+
+Ruth Madder had come up the path last, with the baby inside her coat. She looked at the two graves.
+
+"Her name's Bettany," she said. "We were waiting to go home to do it."
 
 ---
 
@@ -883,7 +889,7 @@ The wind came off the sea. Below them the reefs were singing, very faintly, the 
 
 Vane looked at the water.
 
-"It wasn't the sea," said Oona. "That's what I'm telling you. The sea didn't open under you. The Synod opened it. A year before. With a bore. To draw on the root. And it's still there. Site Nine. Still drawing." She looked back at the sea. "The same Synod that paid for your ship. The same Synod you carried crates for. Thirteen hundred and forty-two of them." She said it without cruelty. She said it the way she read the tide-tables. "I thought you should know. Before you go and die for something. I thought you should know which something it was."
+"It wasn't the sea," said Oona. "That's what I'm telling you. The sea didn't open under you. The Synod opened it. A year before. With a bore. To draw on the root. And it's still there. Site Nine. Still drawing." She looked back at the sea. "The same Synod that paid for your ship. The same Synod you carried crates for. Thirteen hundred and forty-two people." She said it without cruelty. She said it the way she read the tide-tables. "I thought you should know. Before you go and die for something. I thought you should know which something it was."
 
 ---
 
@@ -909,17 +915,17 @@ The old woman did not answer for a long time. The *Merret* ran south down the bl
 
 ---
 
-Site Nine stood on the lip of the trench forty miles south of Port Cantabile, where Cape Dissonance ran out into the sea. It was the ugliest thing Vane had ever seen. He had seen the walls of Null-Watch.
+Site Nine stood forty miles south of Port Cantabile, off Cape Dissonance, on the far lip of the trench, the seaward one, where nobody went. The bottlers had worked the near side, on calm days, and none of them had ever crossed. There was always fog standing out there. The Coast called it the Cape's breath. What stood inside it was the ugliest thing Vane had ever seen. He had seen the walls of Null-Watch.
 
 It was iron. Four great iron legs going down into the sea, rusted red, crusted with weed and barnacle, as thick as towers. On top of them a platform, square, perhaps two hundred feet on a side, and on the platform a derrick. Not a crane like the Mole's. A drilling-derrick, a skeleton tower of iron girders going up a hundred and fifty feet into the grey sky. Through the middle of it, going down, a pipe.
 
-He could see the pipe from a mile off. Black iron, as wide as a house, going down through the platform and between the legs into the sea, straight down, into the water at the very lip of the trench. Where the shelf of the Coast ended and the sea went from green to black.
+He did not see the pipe until they were almost under it. Black iron, as wide as a house, going down through the platform and between the legs into the sea, straight down, into the water at the very lip of the trench, where the sea went from green to black.
 
 It was moving.
 
 Not the pipe. The water round it. A slow turning swirl at the surface, round the black pipe where it went into the sea, like water going down a drain. And from the top of the derrick, a hundred and fifty feet up, a long low sound came out across the water toward them. Rhythmic. Patient. A great slow pumping, *whuff*, *whuff*, *whuff*, like the breath of something enormous asleep.
 
-"*Still drawing*," said Oona Salt. "*Six years. None of ours has been out here in six years. Nobody comes past the Cape but the Synod's tender. We thought it was dead.*"
+"*Still drawing*," said Oona Salt. "*Six years. Dace came here every month and sat with his back to it. We all did. We thought it was weather.*"
 
 Vane looked at it.
 
@@ -929,7 +935,7 @@ At the bow of the *Merret*, Vesper had stood up. She was standing very still, wi
 
 Her voice was very low.
 
-"*That's where I was. Five years.*" She did not look round. "*Not near it. In it. Down the pipe. Where it opens. I could feel it pulling, the whole time. Like something breathing in. I never knew what it was. I called it the cord. I used to lie there in the dark and feel the cord pulling, and think, that's how it feeds. That's the umbilical cord.*" She looked at the black pipe going down into the sea. "*I didn't know it had a top. I didn't know somebody built it.*"
+"*That's where I was. Five years.*" She did not look round. "*Not near it. In it. Down the pipe. Where it opens. I could feel it pulling, the whole time. Like something breathing in. I never knew what it was. I called it the cord. I used to lie there in the dark and feel the cord pulling, and think, that's how it feeds. That's the umbilical cord.*" She looked at the black pipe going down into the sea. "*I didn't know it had a top. I could hear every bore on the continent from down there. I never heard that one. You don't. Not the one you're in.*"
 
 ---
 
@@ -979,7 +985,7 @@ She was standing with the thing in her arms, looking down at the black pipe goin
 
 Not five hundred and twenty-eight. Not Solenne's note. Lower. Six hundred and thirty-nine. The note of the drowned bell of Wendmere, the note in the green vein in the engineer's throat. The Velocity note, humming out of a small pale thing the size of a cat at the top of a pipe that went down into the dark.
 
-"*It's coming up the pipe*," said Vesper. "*From the root. Under the trench. I can hear it. I could always hear it, down there. I didn't know what it was.*" She did not look round. "*It's the same thing. The same as the engineer heard on the mountain. The same as the Light.*"
+"*It's coming up the pipe*," said Vesper. "*From the root. Under the trench. I can hear it. I could always hear it, down there. I didn't know what it was.*" She did not look round. "*It's the same thing the engineer heard on Lumina. The same as the Light.*"
 
 And Auld Bessa, in the stern-sheets of the *Merret* in the shadow between the iron legs, a hundred feet below, eighty-four years old, with her eyes closed and her head on one side, said it aloud. In her cracked thin voice, to the black water turning round the pipe. Vane heard it come up through the iron.
 
@@ -1009,7 +1015,7 @@ It was the right call. He had always known it was the right call. That had never
 
 The thing that kept him drinking was that the sea had opened under him for no reason. Nothing had done it. There was nobody to hate. Only the sea, and the axe, and a choice.
 
-And there had been a reason. It was standing in front of him. Four iron legs and a derrick and a pipe, and thirty-eight starving people at the pumps singing a god's question. Somebody had built it. Somebody had sat at a desk, as the scribe had sat at a desk and written *disposal*. They had drawn a red mark on a chart and written *Site Nine* beside it, and a year later the sea had opened under the *Wave-Cutter*. Vesper had gone down the cord into the dark and been held there and eaten and loved for five years. And the same somebody had paid for his ship, and he had carried their crates, thirteen hundred and forty-two of them, and not asked.
+And there had been a reason. It was standing in front of him. Four iron legs and a derrick and a pipe, and thirty-eight starving people at the pumps singing a god's question. Somebody had built it. Somebody had sat at a desk, as the scribe had sat at a desk and written *disposal*. They had drawn a red mark on a chart and written *Site Nine* beside it, and a year later the sea had opened under the *Wave-Cutter*. Vesper had gone down the cord into the dark and been held there and eaten and loved for five years. And the same somebody had paid for his ship, and he had carried their crates, thirteen hundred and forty-two people, and not asked.
 
 He laughed. The short one.
 
@@ -1083,7 +1089,7 @@ It came out the same.
 
 > *— and I'll fetch the other one.*
 >
-> — Loop recorded in the Plaza of the Willows, Whisper-Grove, by the Silent Veil, in the first week after the Silencing, 416. In that year it was nine words long. The first three are not recorded anywhere, because the scribe who heard them wrote them down wrong and struck them out
+> — Loop recorded in the Plaza of the Willows, Whisper-Grove, by the Silent Veil, in the first week of the harvest, 416. In that year it was nine words long. The first three are not recorded anywhere, because the scribe who heard them wrote them down wrong and struck them out
 
 *Whisper-Grove. Rootday the nineteenth of Frostmonth, to Hearthday the twentieth.*
 
@@ -1091,9 +1097,9 @@ It came out the same.
 
 It had snowed in the Woods. She had not known it could.
 
-In three years she had never seen the Spectral Woods in winter. The Office kept its scribes in the Organum from Ashfall to the thaw, because ink froze in the plazas and the Hollows did not mind the cold and nobody else wanted to be there. She had always imagined it would look the same. Lilac. Silver. Luminous. The willows weeping into the phosphorescent pools, and the mist at the height of a man's chest, and the loops.
+In three years she had never seen snow in the Spectral Woods. She had wintered here three times, reading twenty names a night with the water to her shins, and the pools had never so much as skinned over. The mist kept the cold out, the way the Root kept it out of the Reach. She had thought it was a law. Lilac. Silver. Luminous. The willows weeping into the phosphorescent pools, and the mist at the height of a man's chest, and the loops.
 
-The *Kestrel* set her down at the edge of the Woods at the first light of Rootday, on its way west. It did not stop. Vane did not want to stop, with Nell and the children waiting on the Cay, and she did not want him to. She went down the mast-ladder with the Ledger under her arm in its oilcloth. She stood on the frozen ground and watched the ship lift away into the grey without her. Then she turned round and walked into the Woods.
+The *Kestrel* set her down at the edge of the Woods at the first light of Rootday, on its way west. Vane had gone the long way about, because there were Office cutters working the eastern Woods with their horns out; so she was the second set down and not the first. The ship did not stop. Vane did not want to stop, with Nell and the children waiting on the Cay, and she did not want him to. She went down the mast-ladder with the Ledger under her arm in its oilcloth. She stood on the frozen ground and watched the ship lift away into the grey without her. Then she turned round and walked into the Woods.
 
 It was white.
 
@@ -1113,17 +1119,17 @@ A woman's. Saying two words. Over and over, at conversational volume.
 
 She knew the voice. She knew it before she reached the plaza, before she saw the doorway.
 
-She had heard it in the first week after the Silencing, in the spring of 416. She had stood in the Plaza of the Willows with her pen and her Ledger and her Veil-grey coat, the youngest scribe the order had sent, nineteen years old, or perhaps twenty; she did not remember her own age now. She had listened to a woman standing in a doorway on the north side of the plaza, saying something over and over. And she had written it down, because that was what she had been sent to do.
+She had heard it one evening in the first week of the harvest, in the Ashfall of 416, when the queue had been sent home. She had stood in the Plaza of the Willows with her pen and her Ledger and her Veil-grey coat, thirty-eight years old, lent back to the House for eleven days after half her life at an Office desk. She had listened to a woman standing in a doorway on the north side of the plaza, saying something over and over. And she had written it down, because that was what she had been sent to do.
 
 *— and I'll fetch the other one.*
 
-Nine words, the woman had said, that spring. The scribe who had stood beside Sable that day, an old woman called Hennet Moor who had been with the Veil since before Sable was born, had said them aloud as she wrote. *Nine words, girl, count them.* And Sable had counted them, and written three of them down wrong, because she had been nineteen and frightened and had never heard seventy-four thousand people forget themselves at once. And then Hennet had said, *never mind, we'll have it right tomorrow, she'll still be saying it tomorrow*, and Sable had crossed out the first three and left the last six. *— and I'll fetch the other one.*
+Nine words, the woman had said, that week. The scribe who had stood beside Sable that day, an old woman called Hennet Moor who had been with the Veil since before Sable was born, had said them aloud as she wrote. *Nine words, girl, count them.* And Sable had counted them, and written three of them down wrong, because she had been frightened, and no desk had ever taught her what it sounds like when a whole square of people forget themselves. And then Hennet had said, *never mind, we'll have it right tomorrow, she'll still be saying it tomorrow*, and Sable had crossed out the first three and left the last six. *— and I'll fetch the other one.*
 
 And the next day the woman had said only eight.
 
 She came into the Plaza of the Willows.
 
-It was a sunken square of white marble, a foot under water in the spring. She remembered the water lit from below, and two hundred Hollows walking their loops through it, splashing. The water was ice now. White. Thick. The Hollows were standing in it.
+It was a sunken square of white marble, a foot under water, always. She remembered the water lit from below, and two hundred Hollows walking their loops through it, splashing. The water was ice now. White. Thick. The Hollows were standing in it.
 
 Not walking. Standing. Frozen into the ice to the ankles, to the shins. Two hundred of them. Some were upright. Some had fallen and lay on the ice where they had fallen, with their faces turned up to the white sky. Their mouths were moving.
 
@@ -1141,7 +1147,7 @@ Two words. Then a pause. Then the same two.
 
 Sable stood at the edge of the frozen plaza and looked at her.
 
-*Nine words in the spring of 416*, said the scribe in her, who never stopped. *Four words in Harvestmonth of 419, when you sat in this plaza with the Ledger and Halder Wick set his table for four. Two words now. Two months.*
+*Nine words in the Ashfall of 416*, said the scribe in her, who never stopped. *Four words in Harvestmonth of 419, the week Halder Wick was killed. Two words now. Two months.*
 
 She did the sum.
 
@@ -1169,7 +1175,7 @@ The woman was standing by the frozen fountain-rim with her basket on her arm. He
 
 *A boy—*
 
-She stopped. She looked at the boy. He was sitting on the ice with his back to the fountain. He had sat there in Harvestmonth too, saying four words that she had written in the Ledger, *four, and then we go*. He had not aged, because aging requires memory of having been younger. He was twelve, perhaps. He would always be twelve.
+She stopped. She looked at the boy. He was sitting on the ice with his back to the fountain. He had sat there in Harvestmonth too, saying five words that she had written in the Ledger, *four, and then we go*. He had not aged, because aging requires memory of having been younger. He was twelve, perhaps. He would always be twelve.
 
 His mouth was not moving.
 
@@ -1193,17 +1199,19 @@ Twenty-two did not move at all.
 
 She went and looked at those. She knelt on the ice beside each one and looked. They were not dead. She could see them breathe, very slowly, a faint cloud at the lips in the cold. Their eyes were open. They were not looking at anything. They were not doing anything. They lay or sat or stood in the ice of the Plaza of the Willows with their eyes open, breathing, and there was nothing left of them that moved, or spoke, or did anything at all.
 
-*Loop-shades*, the Office called the silent ones. She had read the term on a report in her first year and not liked it. The Office had a column for them. *Loop decayed to gesture.* And under it, a second column, which she had never seen filled. *Loop decayed to null.*
+*Loop-shades*, the Office called the silent ones. She had read the term on a report in her last year and not liked it. The Office had a column for them. *Loop decayed to gesture.* And under it, a second column, which she had never seen filled. *Loop decayed to null.*
 
 She looked at the twenty-two.
 
 She wrote, in the Ledger, in her small clear hand: *Loop decayed to null. Twenty-two. The Plaza of the Willows. 19 Frostmonth.*
 
+She had a second list, folded in the back of the Ledger, made from the Concordance on the way west. Seven of the names in the hold had *Plaza of the Willows, returned to loop* beside them. She had not told Vane. Seven names wanted seven people to stand in the door and pay, and there were children waiting on the Cay. There would be time. She went round the ice and found all seven.
+
 And then, because she was a scribe, and because there was nobody else to do it, she sat down on the steps in the snow and worked the curve.
 
 ---
 
-She had worked it once before. In Harvestmonth, in this plaza, by the light of the pools, with Halder Wick setting his table for four. She had taken the loops she had recorded in 416, and the loops she had recorded in 419, and drawn the line between them. Nine words to four, in three years. She had extended the line. It had reached zero in 421. Two years and a little more. She had written it in the margin of the Ledger: *I will be here to find out. That is the entire point of me.*
+She had worked it once before. In Harvestmonth, in this plaza, by the light of the pools. She had taken the loops she had recorded in 416, and the loops she had recorded in 419, and drawn the line between them. Nine words to four, in three years. She had extended the line. It had reached zero in 421. Two years and a little more. She had written it in the margin of the Ledger: *I will be here to find out. That is the entire point of me.*
 
 She worked it again now. Four words to one, or none, in two months.
 
@@ -1229,13 +1237,13 @@ She went to the Veil-house in the afternoon.
 
 She had not meant to. She had meant to go to the Canopy. The Memory Anchor, the Weeping Canopy, the kilometre-high spire of fused wood and crystal at the heart of the Woods, where the Chorister of Memory had been reciting a list it could no longer finish since 416. That was what she had come for. To listen. All seven of them, the engineer had said. *I'd like to know what I'm talking about.*
 
-But the Veil-house was on the way. And she found, when she came to the fork in the frozen path where the left way went to the Canopy and the right way went down into the deep Woods, that her feet had gone right.
+But the Canopy meant going on. And she found, at the fork in the frozen path, that her feet had turned back the way she had come.
 
 She let them.
 
 ---
 
-The Silent Veil had kept its house in the deep Woods for eleven hundred years before the Synod absorbed it. Everybody in the Office called it the Mausoleum of Chords now. That was the Synod's name, from a survey; it was on the maps. The scribes who had lived there had called it the House. Just that. *The House.* As if there were no other.
+The Silent Veil had kept its house in the deep Woods for eleven hundred years before the Office closed it. Everybody in the Office called it the Mausoleum of Chords now. That was the Synod's name, from a survey; it was on the maps. The scribes who had lived there had called it the House. Just that. *The House.* As if there were no other.
 
 It was a long low building of grey stone, roofless now, on a rise above a frozen pool. Its walls were thick and its windows narrow, and its doorway was a round arch of carved stone with words cut over it in the old pitched notation of the Veil. She did not need to read them. She had walked under them every morning for — she did not know how many years. She did not remember. She remembered walking under them. She remembered the words. *What is written is not lost.*
 
@@ -1263,7 +1271,7 @@ Of snow, and of wet stone, and of rot. The beams that had come down when the *Ke
 
 No ink. The ink-wells in the desks were dry, cracked, full of snow.
 
-No vellum. The shelves along the west wall where the vellum had been kept were empty. Taken by the Office when it absorbed the order, to the Organum, to the archive, to be catalogued.
+No vellum. The shelves along the west wall where the vellum had been kept were empty. Taken by the Office when it closed the House, to the Organum, to the archive, to be catalogued.
 
 No breakfast. The kitchens underneath had been empty for three years.
 
@@ -1291,7 +1299,7 @@ It was cold. The wood was wet. She sat at the desk anyway, with the Ledger on th
 
 There was nobody else. There would never be anybody else. She was first, and last, and only.
 
-After a while she opened the Ledger and began to write. Not the loops. Not the curve. Something she had never written in the Ledger in three years, because the Ledger was for names and this was not a name.
+After a while she opened the Ledger and began to write. Not the loops. Not the curve. Something she had written in the Ledger only once, on the flyleaf, on the first night, because the Ledger was for names and this was not a name.
 
 *The scriptorium of the Silent Veil. The House, in the deep Woods. The east end, first floor. On a winter morning, before the second bell, before the stove was lit, it smelled of:*
 
@@ -1302,6 +1310,12 @@ She looked at the words. She tried to write the next line. *Cold stone.* She cou
 They were not it.
 
 They were words. They were a list. They were what you would write if you had read about the room in a book. They were not the thing in the corner of the purse. The thing in the corner of the purse was not cold stone and ink and vellum-dust and breakfast. It was *this room*. It was the exact particular weight of all of it at once, on a particular morning, in the dark, to a particular girl who liked to be first. And she could not get it onto the page. She could only get the list.
+
+There was another list. She turned back to the flyleaf, where she had set down on the first night the things she would mind losing.
+
+*Cold stone, tallow, wet wool, vinegar.*
+
+She breathed in for the vinegar. There was no vinegar. She did not remember there having been vinegar. It was in her own hand.
 
 She put the pen down.
 
@@ -1319,13 +1333,13 @@ It was reciting now. Under the House. Under the Woods. The roots of the Weeping 
 
 A name. And a name. And a name.
 
-She knew some of them. That was the first thing. She sat in the dark and listened, and some of the names were names she knew. Names from the Ledger. Names she had written down in the plazas of Whisper-Grove in the spring of 416, when the Memory Anchor was silenced and seventy-four thousand people forgot themselves overnight. The Chorister was reciting them. One after another. Slowly. In order.
+She knew some of them. That was the first thing. She sat in the dark and listened, and some of the names were names she knew. Names from the Ledger. Names she had written down in the Ashfall of 416, when the Memory Anchor was drilled and seventy-four thousand people were put through two rooms in eleven days. The Chorister was reciting them. One after another. Slowly. In an order that was not hers.
 
 *Halder Wick.*
 
 She went cold.
 
-*Halder Wick*, entry twelve thousand two hundred and seven, who had set a table for four in this plaza every evening for three years and been killed walking his loop through the middle of a fight. The Chorister said his name, and then the next, and the next. They were the names of the Unstrung. The Hollows of the Grove. Every one of them. The god was saying them over, the way you say a list you are afraid of forgetting, the way the cores said their own names in the dark of the hold. It had been saying them since 416, she understood. Every one of seventy-four thousand. Over and over. So that somewhere, somebody would still know them.
+*Halder Wick*, entry twelve thousand two hundred and seven, who had set a table for four in the Weeping Plaza every evening for three years and been killed walking his loop through the middle of a fight. The Chorister said his name, and then the next, and the next. They were the names of the Unstrung. The Hollows of the Grove. Every one of them. The god was saying them over, the way you say a list you are afraid of forgetting, the way the cores said their own names in the dark of the hold. It had been saying them since 416, she understood. Every one of seventy-four thousand. Over and over. So that somewhere, somebody would still know them. In Harvestmonth, the engineer said, it had been the eight laws it was trying to get through. It had let the laws go, one after another, and kept the names.
 
 It stopped.
 
@@ -1363,9 +1377,9 @@ And from the beginning again. *Halder Wick.*
 
 She would not remember deciding to go down. She would remember the stair.
 
-There was a stair under the scriptorium. Everybody in the Veil knew it was there, and nobody used it. It went down from a door at the back of the kitchens, through the rock of the rise the House stood on, into what the Synod's survey called the Mausoleum. The Veil had called it the stacks.
+There was a stair under the scriptorium. Everybody in the Veil knew it was there, and nobody spoke of it. It went down from a door at the back of the kitchens, through the rock of the rise the House stood on, into what the Synod's survey called the Mausoleum. The Veil had called it the stacks.
 
-She had been down once, in her first year, with Hennet Moor, on a lamp-lit walk that every new scribe was given and nobody was given twice. Down through a labyrinth of passages cut in the rock, narrow, turning, built to a pattern that the Veil said was a chord written in stone. A silencing chord. Because below the labyrinth were the stacks. And in the stacks were the archived dead.
+She had been down once, in her first year, with Hennet Moor, on the lamp-lit walk that every new scribe was given. After that you went when the roster said, and her name had not come up again before the House was shut. The way went down through a labyrinth of passages cut in the rock, narrow, turning, built to a pattern that the Veil said was a chord written in stone. A silencing chord. Because below the labyrinth were the stacks. And in the stacks were the archived dead.
 
 Ten thousand years of them. Every soul that had died in the reach of the Memory Anchor since the First Compact, caught as it decayed and held in the roots of the Weeping Canopy, the way the old faith said heaven held the dead. The Veil had not called it heaven. The Veil had called it the stacks, and catalogued it, and built a labyrinth over it to keep it quiet. Because the dead in the stacks were not at rest, Hennet had said, on the lamp-lit walk, very quietly, in the labyrinth. They were held. They were aware. And if the labyrinth were ever broken, the living would hear them.
 
@@ -1447,7 +1461,7 @@ She felt it turn. The way the engineer had described the Light on Lumina, and th
 
 And it asked.
 
-She had heard the engineer say it. She had heard Solenne say it on Lumina, and Auld Bessa, Vane would tell her later, would say it two days afterward to the black water under Site Nine. She had written it in the Ledger as testimony, in quotation marks, the words of a witness. She had never heard it herself. She was not glassed. She had no Anchor in her. She was a scribe with one piece of herself left and a face going smooth.
+She had heard the engineer say it. She had heard Solenne say it, on the *Kestrel*, coming away from the Heights, and Auld Bessa, Vane would tell her later, would say it two days afterward to the black water under Site Nine. She had written it in the Ledger as testimony, in quotation marks, the words of a witness. She had never heard it herself. She was not glassed. She had no Anchor in her. She was a scribe with one piece of herself left and a face going smooth.
 
 It asked her anyway.
 
@@ -1511,7 +1525,7 @@ She climbed the rest of the stair in the dark. The candle had gone out.
 
 The Choir came at dawn on Hearthday.
 
-She heard it from the Veil-house. She had sat all night at her desk, with the Ledger closed, in the cold. At the first grey of the morning, through the narrow window, across the frozen pool and the white willows, from somewhere deep in the Woods to the east, she heard singing.
+She heard it from the Veil-house. She had sat all night at her desk, with the Ledger closed, in the cold. At the first grey of the morning, through the narrow window, across the frozen pool and the white willows, from somewhere deep in the Woods to the west, she heard singing.
 
 It was beautiful.
 
@@ -1525,7 +1539,7 @@ She sat at the desk and listened, and felt her own mouth begin to open.
 
 ---
 
-She had sung Hymn 9 once. In the Cloister of the Lost Choir, in Harvestmonth, because the Cantor had no voice and pointed at the hymn board. A nine-foot iron thing was standing up out of its alcove with *DEFEND THE SINGERS* on its chest, and somebody had to sing, and Sable was the only one in the room who had stood in the doorway while eleven children sang it, counting them. She had sung it badly. She had sung it in a voice she had not used for singing since she was a child. And the Aegis had knelt.
+She had sung Hymn 9 once. In the Cloister of the Lost Choir, in Harvestmonth, because the Cantor had no voice and pointed at the hymn board. A nine-foot iron thing was standing up out of its alcove with *DEFEND THE SINGERS* on its chest, and somebody had to sing, and Sable was the only one in the room who had stood in the doorway while forty-one children sang it, counting them. She had sung it badly. She had sung it in a voice she had not used for singing since she was a child. And the Aegis had knelt.
 
 She felt it come up in her now. The first line. The soprano's.
 
@@ -1541,7 +1555,7 @@ She opened the Ledger.
 
 ---
 
-She read it aloud. That was all she had. She had read the names of the forty-seven on the Shelf aloud at the fire, in the voice for entries, so that the Shelf would hear them said once more before they were only ink. She opened the Ledger at the first page now, the Plaza of the Willows, the spring of 416. In the voice for entries, flat and clear and steady, as loud as she could, over the singing, she began to read.
+She read it aloud. That was all she had. She had read the names of the forty-seven on the Shelf aloud at the fire, in the voice for entries, so that the Shelf would hear them said once more before they were only ink. She opened the Ledger at the first page now, the Plaza of the Willows, the Ashfall of 416. In the voice for entries, flat and clear and steady, as loud as she could, over the singing, she began to read.
 
 "*Entry one. The Plaza of the Willows. A woman in a doorway on the north side. Apparent forty. Grey dress. Loop: '— and I'll fetch the other one.' Nine words.*"
 
@@ -1583,6 +1597,8 @@ It was empty.
 
 The ice was there, white and thick. The fountain. The steps. The doorway on the north side. But there was nobody in the ice. Two hundred and four people had been frozen into it to the ankles and shins yesterday. Standing, lying, sitting, moving their hands. Some still saying one word. They were gone.
 
+Seven of them had names, in a crate, on a ship gone west.
+
 There were footprints. In the snow on the ice. Hundreds of them. Going east, out of the plaza, toward the far side, toward the Woods. Some were bare. Some were in shoes worn through by three years of the same nine steps. All of them were going the same way, and none of them were coming back.
 
 And on the north side of the plaza, the doorway. Empty. A grey stone frame, with the door standing open into a dark house, and nobody in it. Nobody with one hand on the frame, half-turned, as if to call back into the house.
@@ -1593,7 +1609,7 @@ She looked down at the threshold, where the woman had stood for three years. The
 
 *— other one.*
 
-She would never know what the first three words had been. Hennet Moor had said them aloud as she wrote, in the spring of 416, and Sable had written them down wrong and crossed them out. *Never mind, girl, we'll have it right tomorrow, she'll still be saying it tomorrow.* Hennet was dead, in the harvest of 416, pressed, at the Malting, at seventy-one, for being a Veil scribe who would not sign. And the woman in the doorway had walked east out of the Plaza of the Willows that morning with two hundred others, singing Hymn 9 in harmony, toward something that would keep her.
+She would never know what the first three words had been. Hennet Moor had said them aloud as she wrote, in the Ashfall of 416, and Sable had written them down wrong and crossed them out. *Never mind, girl, we'll have it right tomorrow, she'll still be saying it tomorrow.* Hennet was dead, in the harvest of 416, pressed, at the Malting, at seventy-one, for being a Veil scribe who would not sign. And the woman in the doorway had walked east out of the Plaza of the Willows that morning with two hundred others, singing Hymn 9 in harmony, toward something that would keep her.
 
 She was not in the doorway any more. She was singing. Somewhere in the Woods, in the Choir, in a thousand voices, a little off from the one beside her.
 
@@ -1646,13 +1662,13 @@ She did not know for how much longer she would be able to. She held it anyway, t
 
 ---
 
-There was snow on the Greenroot road. There had never been snow on the Greenroot road in her life.
+There was snow on the Greenroot road. There had been snow on the Greenroot road once before in her life.
 
-Lyra had been born in the Reach and had lived in it for thirty-four years. She had learned the seasons as every orchard child learned them: as a list of things that grew. Frostmonth was not cold, in the Reach. Frostmonth was the month the iron-bark oaks dropped their mast and the second reed-crop came up green in the water-meadows. You hummed the tending note into the hollow of the oldest tree in the orchard on the Longest Night, and the tree hummed it back, and you went home to your supper in your shirt-sleeves. That was Frostmonth. The cold stopped at the edge of the Reach, the way the sea stops at the shore. It always had. The Root kept it out.
+Lyra had been born in the Reach and had lived in it for thirty-four years. She had learned the seasons as every orchard child learned them: as a list of things that grew. Frostmonth was not cold, in the Reach. Frostmonth was the month the iron-bark oaks dropped their mast and the second reed-crop came up green in the water-meadows. You hummed the tending note into the hollow of the oldest tree in the orchard on the Longest Night, and the tree hummed it back, and you went home to your supper in your shirt-sleeves. That was Frostmonth. The cold stopped at the edge of the Reach, the way the sea stops at the shore. The Root kept it out. It had failed once, the winter the Spire broke, when the sexton burned fires on the churchyard to get a spade in, and a young man with a glass arm stood at the Governor's gate until the snow had covered his shoulders.
 
-The *Kestrel* had set them down at Greenroot Hamlet on Memoryday, on its way to the Woods and the Coast. They had walked for two days. The snow had begun on the first night. It was ankle-deep now, grey and wet, and it lay on the road and on the iron-bark oaks on either side. And the oaks did not ring.
+The *Kestrel* had set them down on the Greenroot road, two days out, on Memoryday, because the snow had shut every field nearer. They had been walking since. It had snowed again on the first night. It was ankle-deep now, grey and wet, and it lay on the road and on the iron-bark oaks on either side. And the oaks did not ring.
 
-She had not noticed at first. She had noticed the cold, and the snow, and the silence. She had thought it was the silence of snow. Then at the second milestone a branch came down in the wind, an oak-limb as thick as her thigh, and fell across the road ten yards ahead of the Aegis. It struck the frozen ground with a dull wet crack.
+She had not noticed at first. She had noticed the cold, and the snow, and the silence. She had thought it was the silence of snow. Then at the fifth milestone a branch came down in the wind, an oak-limb as thick as her thigh, and fell across the road ten yards ahead of the Aegis. It struck the frozen ground with a dull wet crack.
 
 No bell.
 
@@ -1684,7 +1700,7 @@ There were a great many of them. She stopped counting at the fourth milestone, a
 
 Some of them did not have the second stone.
 
-She saw the first at the fifth milestone. A small grave, a child's. A stone at the head, and nothing on it. Whoever had buried this one had not had time to do it properly. Or had not had a stone. Or had not known how. Or had been the last of their family on the road and had buried the child alone and walked on.
+She saw the first at the sixth milestone. A small grave, a child's. A stone at the head, and nothing on it. Whoever had buried this one had not had time to do it properly. Or had not had a stone. Or had not known how. Or had been the last of their family on the road and had buried the child alone and walked on.
 
 She stopped by it.
 
@@ -1706,13 +1722,13 @@ It did that for the rest of the road. Every bare grave. It did not hurry. It fou
 
 The Hedge was grey.
 
-She saw it from the last rise before the town, in the dusk. She had lived inside it since she was thirty-two. She had watched it planted, in the autumn of 417, the same autumn the Synod sank the quarry bore and took her father. A wall of blackthorn and briar three men deep round the whole of Oakhaven, with fleece packed into the gaps between the roots, raw wool from every sheep in the Reach, to swallow the town's sounds. So that nothing inside would carry. So that the Hush would not hear a child cry at night, or a woman laugh, or a man call out. The Synod's engineers had planted it, and the law had made it grow, and in a year it was twenty feet high and so thick a hound could not get through. Oakhaven had lived inside it for two years like a voice inside a closed hand.
+She saw it from the last rise before the town, in the dusk. She had lived inside it since she was thirty-one. She had helped plant it, in the summer of 417, with the whole town on the bank and the Consortium's wool coming up by the cartload, the summer after the hounds took her father. A wall of blackthorn and briar three men deep round the whole of Oakhaven, with fleece packed into the gaps between the roots, raw wool from every sheep in the Reach, to swallow the town's sounds. So that nothing inside would carry. So that the Hush would not hear a child cry at night, or a woman laugh, or a man call out. The law had made it grow, and in a year it was twenty feet high and so thick a hound could not get through. Oakhaven had lived inside it for two years like a voice inside a closed hand.
 
 It had been green. Always. Even in the Greening it had been green. It was grey now. The thorn was bare and grey and the wool between the roots was grey and sodden and the whole long wall of it curved away round the hill in the dusk, under the snow, like the spine of something dead.
 
 The North Gate was sealed. It had been sealed since the Greening. A great iron grille set in an arch of stone, rusted shut, with the thorn grown through it. The Greening had been only two months ago. It looked as if it had been shut a hundred years.
 
-They would have to go round, to the river gate. She knew the way.
+They would have to go round, to the river gate. It had been under thirty feet of green on the day it was wanted. She knew the way.
 
 She did not go round. She stood in the road in front of the North Gate in the dusk with the snow falling on her, and looked at it.
 
@@ -1720,7 +1736,7 @@ This was where Ada Pellow had gone in. On the day of the Greening, with the town
 
 It had been Tobin Ashgrove's voice. Lyra's father's.
 
-She had watched Ada Pellow climb into the thorn toward her father's voice. She had not been able to stop her. She had had sixty people behind her and the town going under. She had kept walking.
+She had watched Ada Pellow climb into the thorn toward her father's voice. She had stood on the mounting-block and screamed at them not to answer. Four hundred people had held on to each other. Ada Pellow had not.
 
 She stood in front of the North Gate and did not hear anything. The Hedge was grey and silent in the snow. The wind went through the bare thorn and did not even whistle.
 
@@ -1728,7 +1744,7 @@ She stood in front of the North Gate and did not hear anything. The Hedge was gr
 
 She turned to go round to the river gate.
 
-"*Lyra-love.*"
+"*Lyra-lark.*"
 
 ---
 
@@ -1736,15 +1752,15 @@ She did not turn round.
 
 She stood in the road with her back to the Hedge and her hand at her throat and did not turn round, and did not breathe.
 
-"*Lyra-love. Is that you?*"
+"*Lyra-lark. Is that you?*"
 
-Low. Warm. A little hoarse, the way it always was at the end of the day, from singing in the orchards. A man's voice. Her father's, as it had been before they took him. She had heard it since, on forty-one nights, at this Hedge, at the dead hour, coming out of a thing that wore it, and she had gone back every night knowing what it was. And once at this gate, in the Greening, when it called to Ada Pellow. The thing that wore it had burst in front of her in the autumn, when she sang her father's funeral office at it, and let everything it had ever eaten out at once, ending with him.
+Low. Warm. A little hoarse, the way it always was at the end of the day, from singing in the orchards. A man's voice. Her father's, as it had been before the dark took him. She had heard it since, on forty-one nights, at this Hedge, at the dead hour, coming out of a thing that wore it, and she had gone back every night knowing what it was. And once at this gate, in the Greening, when it called to Ada Pellow. The thing that wore it had burst in front of her in the autumn, when she sang her father's funeral office at it, and let everything it had ever eaten out at once, ending with him.
 
 The Wearer was dead. She had watched it die.
 
-The Hedge was not the Wearer. The Hedge had been planted to swallow sound. Everything Oakhaven had said for two years had gone into the thorn and been kept there. Every word, every cry, every song. And her father had lived inside it for the last weeks before they took him, in the autumn it was planted, saying her name every evening at the supper table.
+The Hedge was not the Wearer. The Hedge had been planted to swallow sound. Everything Oakhaven had said for two years had gone into the thorn and been kept there. Every word, every cry, every song. And her father had never stood inside it. But for forty-one nights a thing had sat on the other side of this thorn, at the dead hour, and said her name the way he used to say it across the reed-rows. The Hedge had been listening.
 
-"*Lyra-love. Come round where I can see you.*"
+"*Lark. Come round where I can see you.*"
 
 She did not turn round.
 
@@ -1756,7 +1772,7 @@ Lyra took her good hand from her throat and lifted the slate on its cord, and fo
 
 *NOBODY.*
 
-She held it up. Then she walked away from the North Gate along the outside of the Hedge, toward the river gate, in the dusk. She did not look back. Behind her, very faint, through the grey thorn, the voice said her name once more, the way it had always said it, with the little fall at the end. *Lyra-love.*
+She held it up. Then she walked away from the North Gate along the outside of the Hedge, toward the river gate, in the dusk. She did not look back. Behind her, very faint, through the grey thorn, the voice said her name once more, the way it had always said it, with the little fall at the end. *Lyra-lark.*
 
 Like a question.
 
@@ -1764,7 +1780,7 @@ Like a question.
 
 Oakhaven was a wood.
 
-She had known that too. She had seen it go under from the square, with the oaks doubling and the churchyard heaving and the Chapel coming down. She had seen it from the deck of the *Kestrel* at dawn, four miles back, green, a forest where a town had been, ringing like a carillon in the wind. She had sung the calling-song after the ship with the last of her voice.
+She had known that too. She had seen it go under from the square, with the oaks doubling and the churchyard heaving and the Chapel coming down. She had seen it from the deck of the *Kestrel* at dawn, four miles back, green, a forest where a town had been, ringing like a carillon in the wind. She had stood at the stern rail with no voice left, and heard her own come after the ship, singing.
 
 She came through the river gate in the dark, and stood, and did not know where she was.
 
@@ -1788,7 +1804,7 @@ Somebody else did.
 
 ---
 
-"Nullday," said a voice from the dark. "Nullday night. Last night but one, at the dead hour. All at once."
+"Nullday," said a voice from the dark. "Nullday night. *Last* night. At the dead hour. All at once."
 
 A man. Old. He came out of the trees on the far side of the river street with a lantern of his own, wading through the leaves, and stopped, and held the lantern up, and looked at them. At the Aegis, nine feet of iron with *DEFEND THE SINGERS* on its chest and the rosy light in its helm. At the knight in white with the Sun-Blade. At the tall woman with the wings. At the priest with the translucent hand, in a woman's apron. And at Lyra.
 
@@ -1822,7 +1838,9 @@ Then she took up the slate and wrote on it, very slowly, with her stiff fingers,
 
 Dorran Sedge looked at it for a long time.
 
-"No," he said. "No. Nor me." He took his hand off her shoulder. "Nobody says it now, Cantor. Not since Nullday. Nobody's said *true enough* since the leaves came down." He turned, and held his lantern up toward the dark at the top of the river street, toward the square. "You'd best come and see the Governor. Before you see anything else. He's been asking for you. He's been asking every night." He stopped. "He doesn't ask so loud now. You'll have to go close."
+"No," he said. "No. Nor me." He took his hand off her shoulder. "Nobody's said it today, Cantor. I've been to every door. Nobody's said *true enough* since the leaves came down." He turned, and held his lantern up toward the dark at the top of the river street, toward the square. "You'd best come and see the Governor. Before you see anything else. He's been asking for you. He's been asking every night." He stopped. "He doesn't ask so loud now. You'll have to go close."
+
+*The Governor.* She did not understand him. She had not seen the rope go; she had been on the deck with her face in the boards. But she had read his name, in the *Kestrel*'s hold, in Kaelen's square capitals, the second name on the beam, under a girl called Tamsin Reed.
 
 ---
 
@@ -1830,7 +1848,7 @@ It was called the Grove now. Dorran told her that on the way up the river street
 
 The square of Oakhaven was gone.
 
-She remembered it the way she remembered her own hands. Cobbled. Sloping a little to the south. The Chapel on the north side, where the Church had come in Harvestmonth and put up its glass-fire and its Pure Note. The Moot-hall on the east side, where the Moot had voted every lease the Synod ever asked for. The Governor's House on the west, with the seal of the dead Queen Maelis over its door. And in the middle, where the old well had been, the black iron head of the Synod's quarry bore. The Root-shaft. Four hundred feet of it, straight down, to the vault where the god was.
+She remembered it the way she remembered her own hands. Cobbled. Sloping a little to the south. The Chapel on the north side, where the Church had come in Harvestmonth and put up its glass-fire and its Pure Note. The Greenhall on the east side, where the Governor's bench had signed every lease the Synod ever asked for. The Governor's House on the west, with the seal of the dead Queen Maelis over its door. And in the middle, where the well-house had been, the thing the well-house had been built to cover. The black iron head of a shaft. Not the quarry's. The first one, the old survey, three hundred years shut. The Greening had taken the well-house off it like a hat. The Root-shaft. Four hundred feet of it, straight down, to the vault where the god was.
 
 She stood at the top of the river street with Dorran's lantern and looked at where the square had been.
 
@@ -1852,15 +1870,15 @@ They had rooted holding hands.
 
 He stood beside her with the lantern. He did not look at the ring. He looked at the snow at his feet.
 
-"There was three hundred and eighty of us, after the airship went. Standing in the mud in the square. You'll know. You were on it." He did not wait for her to nod. "Ninety-five walked. The first week. Down the Greenroot road, to the relief station, the Synod said, there'd be bread and a bed and a doctor. They went in a long line. Mabbie's sister went. We never heard."
+"There was three hundred and eighty of us, after the airship went. Standing in the mud at the gate. You'll know. You were on it." He did not wait for her to nod. "Ninety-five walked. The first week. Down the Greenroot road, to the relief station, the Synod said, there'd be bread and a bed and a doctor. They went in a long line. Mabbie's sister went. We never heard."
 
 Lyra had heard. She had heard from Sable, on the *Kestrel*, what the first room at the Malting was. She did not say so. She had no slate free. She did not want one.
 
-"Thirty-one died," said Dorran. "Hounds, the first fortnight, before we got the river gate shut. And the cold. It was getting cold even then. And the growing. People had been rooting in the Greening, you'll know, the carters in the street, the baker's wife. It didn't stop when the airship went. It slowed down, but it didn't stop. Every morning somebody else couldn't get their feet up off the floor." He stopped. "And the Synod never sent the Grafters. We waited. Every day we thought they'd come up the road with the saws. That's the worst of it, Cantor. We *wanted* them. We'd have paid them. A man roots in the Reach, you send for the Grafters, and the Cantor sings him the felling-song, and they take him out of the floor before he's past it. That's how it's done. That's how it's always been done. And they didn't come. They'd done with us. The Church had come and gone and the Root had gone wrong and the Synod had what it wanted, and nobody was coming up that road with a saw ever again."
+"Thirty-one died," said Dorran. "Hounds, the first fortnight, before we got the river gate shut. And the cold. It was getting cold even then. And the growing. People had been rooting in the Greening, you'll know, the carters in the street, the baker's wife. It didn't stop when the airship went. It slowed down, but it didn't stop. Every morning somebody else couldn't get their feet up off the floor." He stopped. "And the Synod never sent the Grafters. We waited. Every day we thought they'd come up the road with the saws. That's the worst of it, Cantor. We *wanted* them. We'd have paid them. A man roots in the Reach, you send for the Grafters, and the Cantor sings him the felling-song, and they take him out of the floor before he's past it. That's how it's done. That's how it's always been done. And they didn't come. They'd done with us. We had the one. Rooke. He cut till his saw went, and then he cut with a hay-knife, and then it was in his own hands. He asked me to do them. I couldn't. He's third from the arch. You'll know the hands. The Church had come and gone and the Root had gone wrong and the Synod had what it wanted, and nobody was coming up that road with a saw ever again."
 
 He looked up at the ring.
 
-"So the Governor said, we'll not be took one at a time. That's what he said. Standing on the shaft-head in the square, with his feet already going. *If we're to be a wood, we'll be one wood.* And he said, any that wanted, come and stand with him. In a ring. Round the shaft. Holding hands. So that if anybody ever did come up the road, Synod or Church or anybody, to get at the Root again, they'd have to cut through all of us to do it." He stopped. "Two hundred and twelve went and stood with him. The rest of us couldn't. Or wouldn't. Forty-one. We went down to Reedside, to the Conservatory, to the Cantor-Master. We go up and see them, mornings."
+"The oak had the Governor two days. We walked under it and never looked up. Then it put him down. He said it knew him. So he said, we'll not be took one at a time. That's what he said. Standing on the shaft-head in the square, with his feet already going. *If we're to be a wood, we'll be one wood.* And he said, any that wanted, come and stand with him. In a ring. Round the shaft. Holding hands. So that if anybody ever did come up the road, Synod or Church or anybody, to get at the Root again, they'd have to cut through all of us to do it." He stopped. "Two hundred and twelve went and stood with him. The rest of us couldn't. Or wouldn't. Forty-one. We went down to Reedside, to the Conservatory, to the Cantor-Master. We go up and see them, mornings."
 
 He looked at the ring for a long time.
 
@@ -1874,7 +1892,7 @@ Not in the ring. Inside it. Dorran took her through, and she did not know how. T
 
 The others stayed outside. She had made them. On the slate. Seraphina had wanted to come and Lyra had shaken her head, and Seraphina had looked at the ring of faces and understood.
 
-Inside the ring, the snow was not so deep. The lattice of branches overhead had caught most of it. The iron head of the Root-shaft stood in the middle in a circle of grey trampled snow. It was a squat black iron collar the height of her waist, with the hatch on top rusted shut and the Synod's bore-mark stamped on its flank. And grown up against it, on its north side, with its back to the iron, was a tree.
+Inside the ring, the snow was not so deep. The lattice of branches overhead had caught most of it. The iron head of the Root-shaft stood in the middle in a circle of grey trampled snow. It was a squat black iron collar the height of her waist, with the hatch on top rusted shut and the Synod's survey-mark stamped on its flank. And grown up against it, on its north side, with its back to the iron, was a tree.
 
 It was not like the others. It was not slender or pale. It was thick, and its bark was rough and dark and deeply furrowed, like the bark of an old oak. It had not grown straight up. It had grown sideways. Its roots went into the ground on either side of the shaft-head, and down, and she could see where they went into the cracks in the iron collar and through them. They gripped it. They held it the way a man holds a door shut with his back.
 
@@ -1896,9 +1914,9 @@ She knelt down in the snow in front of him.
 
 She did not decide to. Her knees went, the way Kaelen's had gone at the edge of the world. She was kneeling in the trampled snow at the foot of the iron shaft-head in front of Aldric Vance, Governor of Oakhaven, who had sold the Root.
 
-He had sold it in the Cascade famine, when the reeds turned to glass and blew away and the Reach had nothing to eat. He had kept the town fed by bleeding it, slowly, ever since. He had stood on the speaking-tube in Harvestmonth and counted down the purge that had made the Greening. He had stood at the bottom of the *Kestrel*'s rope on the last load, because he had been loading his town onto it for twenty minutes, and looked up, and waved them on. And Kaelen had said *do it*, and the *Kestrel* had leapt a hundred and fifty feet, and three hundred and eighty people had stood in the mud and waved them away.
+He had sold it in the Cascade famine, when the reeds turned to glass and blew away and the Reach had nothing to eat. He had kept the town fed by bleeding it, slowly, ever since. He had stood on the speaking-tube in Harvestmonth and counted down the purge that had made the Greening. He had been on the lowest knot of the *Kestrel*'s rope on the last load, because he had been putting his town onto it for twenty minutes, and had looked up, and waved them on. And Kaelen had said *do it*, and the *Kestrel* had leapt a hundred and fifty feet, and three hundred and eighty people had stood in the mud and waved them away.
 
-She had hated him for most of her life. She had grown up in Reedside two streets from his house, and she had watched him sell the Root, and she had watched the Grafters come up the road. She had watched her father taken. She had sat in the Hollow behind the tannery with four hundred of the burl-sick and sung them the felling-song before the saws. And she had hated him for every one.
+She had hated him for most of her life. She had grown up in Reedside two streets from his house, and she had watched him sell the Root, and she had watched the Grafters come up the road. She had found her father's lyre by a stile. She had sat in the Hollow behind the tannery with four hundred of the burl-sick and sung them the felling-song before the saws. And she had hated him for every one.
 
 He looked at her out of the bark with his wet grey eyes.
 
@@ -1908,7 +1926,7 @@ She nodded.
 
 "*Is he...*"
 
-She knew what he was going to ask. She had known for two days, on the road. She had known since the slate in Kaelen's hand he had handed back on the Shelf that said *GOOD*. She had not known what she would write.
+She knew what he was going to ask. She had known since the river gate. She had not known what she would write.
 
 "*Is he... alive?*"
 
@@ -1924,7 +1942,7 @@ She had the slate. She had the chalk. She knelt in the snow in front of him with
 
 She thought about lying.
 
-She had lied once, to the Inquisitor, flattened onto a hundred and seventy-four, in the white room at Oakhaven. *I am fortunate.* She had told it with the wire in a fold of her skin. It had been the only lie she had ever told that saved anybody. She thought about telling Aldric Vance, rooted into the iron of the shaft-head, with his eyes open in the bark, that his son was well.
+She had lied once, to the Inquisitor, flattened onto a hundred and seventy-four, in the vault at Oakhaven. *I am fortunate.* She had told it with the wire in a fold of her skin. It had been the only lie she had ever told that saved anybody. She thought about telling Aldric Vance, rooted into the iron of the shaft-head, with his eyes open in the bark, that his son was well.
 
 She wrote. Slowly. In the square capitals.
 
@@ -1932,7 +1950,7 @@ She wrote. Slowly. In the square capitals.
 
 She held it up. He read it. She saw his eyes go along the lines. Then she rubbed it out with her sleeve and wrote again.
 
-*A CREATURE ATE HIS FEAR. HE ASKED IT TO. HE IS NOT AFRAID OF ANYTHING NOW.*
+*A CREATURE ATE HIS FEAR. NOBODY ASKED IT TO. HE IS NOT AFRAID OF ANYTHING NOW.*
 
 She held it up.
 
@@ -1940,7 +1958,7 @@ Aldric Vance read it.
 
 And she watched his face, in the bark, try to do something. She did not know what. The lines round the eyes moved. The mouth moved. She heard the wood creak, deep in the trunk, as if something in there were straining against it. And the grey eyes looked at the slate, and at her, and at the slate, and filled.
 
-"*He was... always... afraid,*" said Aldric Vance. "*Always. From a... boy. Of the dark. Of the bore. Of me.*" The creak again, deep in the wood. "*Of being... wrong. He went to the... Conservatory at seventeen... afraid. He came back... afraid. He calibrated the... Spire... and it fell... and he came home and sat in my... kitchen... and shook.*"
+"*He was... always... afraid,*" said Aldric Vance. "*Always. From a... boy. Of the dark. Of the bore. Of me.*" The creak again, deep in the wood. "*Of being... wrong. He went to the... Conservatory at seventeen... afraid. He came back... afraid. He calibrated the... Spire... and it fell... and he came home... and stood at my gate. In the snow. And shook. And I stood on the... step. I saw him shake. I should have... gone down.*"
 
 The eyes closed. Opened.
 
@@ -1966,7 +1984,7 @@ He stopped for a long time.
 
 She went very still.
 
-*Under the iron. Four hundred feet down. Through my... roots. I felt it ask. Not words. I don't know what it... asked. I couldn't... hear it right. I'm not a Cantor. I never had the... ear. But it was... asking. Something. Over and over. All that night. And at dawn it... went quiet. But it's still... asking. Under me. Very faint. And nothing's... grown since. Not a leaf. Not a root. The Reach is... stopping. Lyra. It's going... cold. The Root's... letting go of it.*
+*Under the iron. Four hundred feet down. Through my... roots. I felt it ask. Not words. I don't know what it... asked. I couldn't... hear it right. I'm not a Cantor. I never had the... ear. But it was... asking. Something. Over and over. All the rest of that night. And it wouldn't... get light. And it's still... asking. Under me. Very faint. And nothing's... grown since. Not a leaf. Not a root. The Reach is... stopping. Lyra. It's going... cold. The Root's... letting go of it.*
 
 He looked at her.
 
@@ -1978,7 +1996,9 @@ His eyes held hers.
 
 ---
 
-She did not sleep that night. She went down to Reedside with Dorran, to the Conservatory, in the dark. She lay on a pallet in the reed-hall among forty-one people, a dozen of them children, asleep round a fire of dry wind-reed stalks, and did not sleep.
+She did not sleep that night. She went down to Reedside with Dorran, to the Conservatory, in the dark. She lay on a pallet in the reed-hall among forty-one people, a dozen of them children, asleep round a fire of dry water-reed and broken desks, and did not sleep.
+
+Some time in the night she unwound the linen and looked at her burned hand. The root-hair in the crease of her palm had come back. It was grey, like the Hedge.
 
 She lay on her back and looked up at the high dark beams of the reed-hall where she had learned the tending note at eight years old. She thought about what Aldric Vance had not asked her.
 
@@ -2052,13 +2072,13 @@ It was three pages. Close-written. The small upright hand. She read it on the pa
 
 *The orchard Cantors were not founded to sing to trees. They were founded to sing to the Root.*
 
-*Ten thousand years ago, at the First Compact, when the god of Growth was bound under the Reach, there was a woman. We do not have her name. The Veil might have had it. She was a Cantor, though there was no such word yet, and she was the first person to go down to where the god was and sing to it. She sang it a lullaby. Five notes. If they take you down, you will hear them in the Root-vault, under the grinding, losing the tune. That is hers. That is the oldest song in the world. She sang it to the god so it would sleep, and hold, and not be afraid of being bound. And when she grew old she taught it to a girl, and the girl taught it to a girl, and that is what we are. That is what the Conservatory is. That is what every Cantor of the Reach has been for ten thousand years. Not orchard-keepers. The god's nurses.*
+*Ten thousand years ago, at the First Compact, the god of Growth went down under the Reach.* Bound, *the books say. My teacher said that was the Synod's word. She said it was asked. There was a woman. We do not have her name. The Veil might have had it. She was a Cantor, though there was no such word yet, and she was the first person to go down to where the god was and sing to it. She sang it a lullaby. Five notes. If they take you down, you will hear them in the Root-vault, under the grinding, losing the tune. That is hers. That is the oldest song in the world. She sang it to the god so it would sleep, and hold, and not be afraid of being bound. And when she grew old she taught it to a girl, and the girl taught it to a girl, and that is what we are. That is what the Conservatory is. That is what every Cantor of the Reach has been for ten thousand years. Not orchard-keepers. The god's nurses.*
 
 *And once a year, on the Longest Night, every Cantor in the Reach went down. Did you never wonder why we hummed into the hollow of the oldest tree? That was the shadow of it. That was what was left after the Synod's grandfathers took the vault for a survey and sealed it, three hundred years ago, and we were not allowed down any more. Before that we went down. On the Longest Night. All of us. Down the old stair, which the Synod filled in when they sank the bore. Into the vault. And we sat round the Root in the dark and sang it the lullaby, all through. From the first note to the last. So that it would remember. Because it forgets, Lyra. It always forgot. A god holding a law for ten thousand years gets tired, and the tired forget, and every year by the Longest Night it had lost a little more of the tune. So we went down, and sang it through, and it had the whole song again for another year.*
 
 *It waited for us. My teacher told me. Her teacher had told her. On the Longest Night, the Root listened for the Cantors coming down the stair. It listened all year. It was the only night it was not alone.*
 
-*Nobody has gone down since the Synod sealed the vault. Three hundred years. It has had nobody on the Longest Night for three hundred years. It has been losing the tune and nobody has come. You will hear it, under the grinding. Losing its place, and going back to the start. That is what three hundred years without a Cantor sounds like.*
+*Nobody has gone down since the Synod sealed the vault. Three hundred years. I have lain down with my ear on the slab, every Longest Night since my teacher died. It is very faint. You think it is your own blood, until it stops. It has had nobody on the Longest Night for three hundred years. It has been losing the tune and nobody has come. You will hear it, under the grinding. Losing its place, and going back to the start. That is what three hundred years without a Cantor sounds like.*
 
 *If they take you down, sing it the lullaby. All through. You know it. You have always known it. It is the song you hum when you are tired and think nobody can hear. I heard you, in the reed-hall, at nine. I did not tell you what it was.*
 
@@ -2094,7 +2114,7 @@ She went up to the Grove in the morning and went round it.
 
 She did not tell anybody she was going to do it. She did not know she was going to do it until she was there, under the low arch of hands on the south side, with the slate round her neck and Ilse's letter inside her coat. And then she knew. She went to the first trunk to the left of the arch, and stood in front of it, and put her good hand flat on the grey-white bark under the face. And she listened.
 
-Kaelen had said it on the Shelf, Tobiah told her, alone on the cutter, to the glass. *I'm going to listen to them first.* All seven. Before he did anything. Before he decided. The old man was going to go down the stair to every god in the world on the Longest Night and give them what they asked for, and Kaelen was going to listen to them first, so that he would know what he was talking about.
+Kaelen had said it, Tobiah told her, alone on the cutter, to the glass. *I'm going to listen to them first.* All seven. Before he did anything. Before he decided. The old man was going to go down the stair to every god in the world on the Longest Night and give them what they asked for, and Kaelen was going to listen to them first, so that he would know what he was talking about.
 
 There were two hundred and twelve people in the wood. Aldric Vance had told her what they would want. He had said it out of the bark with his wet grey eyes. *For... ever. In dead... wood. Awake.* He had not asked her. He had told her, and waited.
 
@@ -2126,7 +2146,7 @@ She went round the ring in the snow, trunk by trunk, under the grey lattice of h
 
 Seraphina came at noon, and stood outside the ring, and watched through the gaps between the trunks. She did not come in. Lyra had not asked her not to. She stayed outside anyway, all afternoon, in the snow, with the Sun-Blade on her back and her pale hands folded, the way she had stood in the gallery at the Spire for three hundred sunrises. But not looking away.
 
-Ignatius Crane brought soup at the second bell. He had made it in the reed-hall kitchen out of what Reedside had, which was not much, in Hetty Bram's apron, with his one good hand. He brought it up the river street in a covered pot and set it inside the arch on the south side, in the snow, and went away without a word. Lyra did not drink it. It went cold. At dusk she found that somebody had come and taken the cold pot away and left a hot one.
+Ignatius Crane brought soup at the turn of the afternoon. He had made it in the reed-hall kitchen out of what Reedside had, which was not much, in Hetty Bram's apron, with his one good hand. He brought it up the river street in a covered pot and set it inside the arch on the south side, in the snow, and went away without a word. Lyra did not drink it. It went cold. At dusk she found that somebody had come and taken the cold pot away and left a hot one.
 
 The Aegis stood at the arch all day. It did not come in. It could not have fitted. It stood outside with its helm bowed and the rosy light in it, and at intervals, very softly, so that she felt it in the frozen ground more than heard it, it hummed. The alto line. Not of Hymn 9. Something else. She did not recognise it at first. Then, in the late afternoon, with her hand on the bark of a boy called Fennick Dray who had been fifteen, she did.
 
@@ -2240,7 +2260,7 @@ Solenne would not.
 
 She stood in the doorway of the reed-hall with her broken wings folded and her arms crossed and would not.
 
-"No," said Solenne. Her voice came out of her in two halves, the way it always had since Lumina. One half copper, bright and thin and ringing. The other half under it, a dark hollow sound like wind over the mouth of a well. "No. I'll not."
+"No," said Solenne. Her voice came out of her in two halves, the way it always had since the dark. One half copper, bright and thin and ringing. The other half under it, a dark hollow sound like wind over the mouth of a well. "No. I'll not."
 
 Lyra looked at her.
 
@@ -2440,7 +2460,7 @@ She did not wipe it. She hung it back round her neck with the words on it, again
 
 They went down the Root on Massday.
 
-Not the bore. The bore was choked: four hundred feet of dead leaves and rot packed into it by the Greening and frozen solid. Dorran Sedge took them to the river gate instead, and along the outside of the Hedge in the snow. Past the North Gate, where Lyra did not look at the grey thorn and the thorn did not say anything. To a place on the east side of the town where the Hedge met the old wall of the Conservatory's orchard. There, under a fallen iron-bark oak, half-buried in dead leaves, was a slab of grey stone with a ring set in it.
+Not the shafts. The shafts were choked: four hundred feet of dead leaves and rot packed into them by the Greening and frozen solid. Dorran Sedge took them to the river gate instead, and along the outside of the Hedge in the snow. Past the North Gate, where Lyra did not look at the grey thorn and the thorn did not say anything. To a place on the east side of the town where the Hedge met the old wall of the Conservatory's orchard. There, under a fallen iron-bark oak, half-buried in dead leaves, was a slab of grey stone with a ring set in it.
 
 *The old stair*, Ilse's slate said. *The one the Synod filled in. They filled it at the bottom, where it came into the vault. Not at the top. Engineers are lazy. My teacher showed me. I have never been down it. Nobody has, in three hundred years.*
 
@@ -2520,9 +2540,9 @@ Ilse looked at that for a long time. Then she wiped her slate and wrote. Slowly.
 
 *Yes. Probably before the ninth. I am old and I have not been warm since Ashfall. I know.*
 
-*Listen to me, Lyra. It has had nobody for three hundred years. On the Longest Night it is going to listen for the stair, the way it always has. And somebody is going to come down. Not us. Him. And he is going to ask it if it wants to put the weight down, and it is going to be so tired, and so alone, and it has been waiting so long for somebody, anybody, that it will say yes to the first voice it hears.*
+*Listen to me, Lyra. It has had nobody* on the Night *for three hundred years. You came and whistled at it through four hundred feet of iron, and it stopped to listen. That is how I know what it will do. On the Longest Night it is going to listen for the stair, the way it always has. And somebody is going to come down. Not us. Him. And he is going to ask it if it wants to put the weight down, and it is going to be so tired, and so alone, and it has been waiting so long for somebody, anybody, that it will say yes to the first voice it hears.*
 
-*I do not want the first voice it hears in three hundred years to be his.*
+*I do not want the first voice it hears on the Night, in three hundred years, to be his.*
 
 She stopped. She breathed. Four in, and a fall.
 
@@ -2544,15 +2564,15 @@ A reed.
 
 A short length of wind-reed, a hand long, cut and bored and polished smooth with handling. Not green. Sugar-glass. Pale gold and clear, like amber, the way the wind-reeds of the Reach had gone in the Cascade before they blew away. There was a single hole in the side of it, near one end. Lyra knew what it was. Every Cantor-Master of the Reedside Conservatory had carried one. The pitch-reed. You blew across it, and it gave the tending note, a hundred and seventy-four, true. You gave it to your students so they would know where to begin.
 
-It was the last one. All the others had blown away.
+It was the last pitch-reed. All the others had blown away.
 
 *The breath is the instrument*, Ilse's slate said. *The reed is only so you know where to start.*
 
 *Take it up with you. Take it to the Organum. When he goes down the stair on the Longest Night, find whatever god you can reach and give it the note. So that it knows where to begin.*
 
-Lyra took it.
+Lyra took it. She unbuckled the little case from her belt. Her father's reed, that she had carried for seven years and never played. She put it in the old woman's hand and closed the fingers over it. *So you know where to start*, she did not write.
 
-She held it in her good hand. It was warm from the old woman's pocket. It was the only warm thing in the vault.
+She held the pitch-reed in her good hand. It was warm from the old woman's pocket. It was the only warm thing in the vault.
 
 Then she put down the broken chalk and leaned forward and put her arms round Ilse Brennan. She held her for a long time on the stone floor of the gallery, in the cold, with the lantern burning straight up beside them and the god humming to itself far below.
 
@@ -2606,7 +2626,9 @@ Lyra did not answer. She did not have to. She lifted the slate on its cord, that
 
 ---
 
-They left Oakhaven on Massday evening, going north. Lyra went to the Grove once more before they went. She stood under the low arch of hands on the south side and looked at the ring. A hundred and eighty-seven pale shapes in the bark that had been faces, and his within them. And twenty-five that still were, with their eyes shut, and their red chalk marks low on the trunks, holding hands with the dead.
+They left Oakhaven on Massday evening. Before they went Lyra held up the slate to Dorran Sedge. *OLD TAM. WHAT WAS HIS OTHER NAME?* Kaelen had him on the beam without one, and *ASK* beside it. Dorran thought about it with his hat in his hands. "Just Tam," he said. "Tam at the crossing. I don't believe anybody ever did ask."
+
+She went to the Grove once more. She stood under the low arch of hands on the south side and looked at the ring. A hundred and eighty-seven pale shapes in the bark that had been faces, and his within them. And twenty-five that still were, with their eyes shut, and their red chalk marks low on the trunks, holding hands with the dead.
 
 She put her hand on the nearest of the twenty-five. A woman called Garra Thorne, who had taught at the orchard-school. She stood with her hand on the bark and her eyes shut until she felt her, faint and slow in the wood, still there.
 
@@ -2614,11 +2636,11 @@ She did not ask her anything. She had already asked.
 
 She took the pitch-reed out of her coat, and put it to her lips, and blew across it. Once. Softly.
 
-A hundred and seventy-four. The tending note. True. Thin and clear and pale gold in the snow, out of the last wind-reed in the Reach. The song for a growing thing. The wrong song entirely, for a woman in dying wood who would never grow again.
+A hundred and seventy-four. The tending note. True. Thin and clear and pale gold in the snow, out of the last wind-reed above the ground in the Reach. The song for a growing thing. The wrong song entirely, for a woman in dying wood who would never grow again.
 
 She blew it anyway. For the twenty-five, who had been asked, and had said no. So that they would know somebody had heard.
 
-Then she put the reed away and went out under the arch and north along the Greenroot road with the others, in the dark, in the snow. Behind them, at the North Gate, as they passed it, the grey Hedge said her name once more in her father's voice, *Lyra-love*, with the little fall at the end, like a question. She did not turn round. She did not need to. She had learned what the question was, and who it was for, and that it was not hers to answer.
+Then she put the reed away and went under the arch and out along the Greenroot road with the others, in the dark, in the snow. Behind them, at the North Gate, as they passed it, the grey Hedge said her name once more in her father's voice, *Lyra-lark*, with the little fall at the end, like a question. She did not turn round. She did not need to. She had learned what the question was, and who it was for, and that it was not hers to answer.
 
 Under her feet, four hundred feet down, faint, so faint she could not be sure she felt it, a god sang itself a lullaby all the way to the end. An old woman breathed the last note beside it in the dark. And then they began again.
 

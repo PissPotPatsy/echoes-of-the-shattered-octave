@@ -9,9 +9,9 @@
 
 ---
 
-There were twenty-one of them on deck and nowhere to put any of them.
+There were twenty-two of them on deck and nowhere to put any of them.
 
-The *Drift-Kestrel* was sixty feet of working deck and a hold full of crates, and by the second hour of the night it had become a field hospital run by an eighty-year-old midwife with no lamp oil. Bettany had the wounded along the port rail under a spare staysail: a man with a crushed foot from the winch-house; a woman with a broken collarbone from the line; four people with hands flayed to the meat by forty feet of knotted rope; a girl of eleven who had no hands to flay, who had been carried up roped under the arms, and who had not spoken since.
+The *Drift-Kestrel* was sixty feet of working deck and a hold full of crates, and by the second hour of the night it had become a field hospital run by an eighty-year-old midwife with no lamp oil. Bettany had the wounded along the port rail under a spare staysail: a man with a crushed foot from the winch-house; a woman with a broken collarbone from the line; four people with hands flayed to the meat by a hundred feet of knotted rope; a girl of eleven who had no hands to flay, who had been carried up roped under the arms, and who had not spoken since.
 
 Hetty Bram had the children in the lee of the deckhouse in a nest of canvas, counted twice an hour, which Kaelen understood was not about safety.
 
@@ -71,7 +71,7 @@ They sat in the dark with four hundred murmuring people stacked in straw between
 
 Kaelen said nothing.
 
-"In two years. Whisper-Grove to the Organum, Whisper-Grove to Fortis, Whisper-Grove to the garrison at Redoubt Zero. Thirteen hundred-odd crates' worth, and I signed for every one, and I knew what was in them by the fourth run, and I kept taking the work, because the *Kestrel* was four hundred and eighty sovereigns and I had sixty." He looked up. "That's the whole confession. You can have it now, because I'd rather you had it from me than from the manifests."
+"In two years. Whisper-Grove to the Organum, Whisper-Grove to Fortis, Whisper-Grove to the garrison at Redoubt Zero. Thirteen hundred-odd people, and I signed for every one, and I knew what was in the crates by the fourth run, and I kept taking the work, because I owed four hundred and eighty sovereigns on the *Kestrel*'s tanks and had sixty." He looked up. "That's the whole confession. You can have it now, because I'd rather you had it from me than from the manifests."
 
 Kaelen reached into his coat and took out the cracked lilac sphere and set it on the lid of the crate between them.
 
@@ -103,7 +103,7 @@ Kaelen got to the deck four seconds behind Vane and found the boy on his knees a
 
 Not moss. Roots. Fine white ones, thousands of them, standing up out of the seams between the planks like hair on a cold arm, and swelling as he watched, and at the center of them, sitting with his back against the deckhouse and his boots stretched out in front of him and a blanket over his knees, was Hob Wendle.
 
-He had been on the line in the second load. Field-hand, forty, big-shouldered, sheepish. Three toes short. Rooke had taken them clean on Rootday with a hush-saw and a sap-iron, and he had walked afterward, as Rooke had promised.
+He had been on the line in the fourth load. Field-hand, forty, big-shouldered, sheepish. Three toes short. Rooke had taken them clean on Rootday with a hush-saw and a sap-iron, and he had walked afterward, as Rooke had promised.
 
 His boots were gone. The bandages were gone. What was left of his feet had come open like split fruit, and out of them, into the good dry oak of Vane's deck, had gone a mat of roots six feet across, and the planks around them had begun, very gently, to put out leaves.
 
@@ -125,7 +125,7 @@ Nobody said anything. In the stern, one of the children turned over in the canva
 
 Lyra was already on her knees beside Hob with the little brown bottle in her hand.
 
-Rooke's bottle. She had carried it up a four-hundred-foot ladder and out through a dying town and up a knotted rope in her fist, and there were, Kaelen saw when she turned it in the lantern-light, three doses left.
+Rooke's bottle. She had carried it out of Orla Hale's house and through a dying town and up a knotted rope in her fist, and there were, Kaelen saw when she turned it in the lantern-light, three doses left.
 
 Hob Wendle looked at the bottle, and then at her, and his face did something complicated.
 
@@ -145,7 +145,9 @@ Kaelen held his shoulders. He weighed nothing by the end.
 
 They cut him out of the deck with a chisel and a hand-saw, and they took up four planks and five feet of good oak beam with him, and they put all of it over the side together into the dark, because there was nothing else to be done with a thing that would grow wherever it was put down.
 
-Vane said the words. He knew them; he had said them a great many times at sea. Then he went aft to the wheel and stood there for an hour and would not be spoken to, and Pennick went round the whole deck on his hands and knees until dawn with a lamp and a chisel, prising up every seam that showed green, and did not find any more.
+"Twenty-one," said Vane, to nobody.
+
+He said the words after that. He knew them; he had said them a great many times at sea. Then he went aft to the wheel and stood there for an hour and would not be spoken to, and Pennick went round the whole deck on his hands and knees until dawn with a lamp and a chisel, prising up every seam that showed green, and did not find any more.
 
 Not that night.
 
@@ -153,9 +155,9 @@ Not that night.
 
 Tobiah Marsh came to him at first light.
 
-Kaelen was at the port rail watching the Reach go by underneath: eight hundred feet down, in the grey, a country that had been fields yesterday. Four miles of canopy where Oakhaven had been, and the green running south down the Greenroot road ahead of the light, following the ditches. Somewhere in the middle of it there was a dirty orange smear that had to be fire — a ring of it, burning in a circle around something, and Kaelen looked at it for a while before he understood.
+Kaelen was at the port rail watching the Reach go by underneath: eight hundred feet down, in the grey, a country that had been fields yesterday. Four miles of canopy where Oakhaven had been, and the green running down the Greenroot road ahead of the light, following the ditches. Somewhere in the middle of it there was a dirty orange smear that had to be fire — a ring of it, burning in a circle around something, and Kaelen looked at it for a while before he understood.
 
-Firebreaks. Glass-fire, in the square, burning a ring in the green.
+Firebreaks. Glass-fire, by the North Gate, burning a ring in the green.
 
 The Church had come to Oakhaven to purify ground for a Rite, and was now down there in the dark burning the ground to save what was left of the people it had come to burn. He wondered whether the Inquisitor had noticed that yet. He rather thought the Inquisitor had.
 
@@ -169,7 +171,7 @@ The boy had his charts under his arm. He had been up all night; they all had; bu
 
 Kaelen turned around.
 
-"I was sitting on the rail calling the pitch to you," the boy said. "You asked me for a spanner. And you took the plate off the drum and you put something in the phase port, and forty seconds later the lock threw." He was not shouting. His voice was shaking very slightly, in a way he was working hard to control, and that was worse. "Marten and Old Coyle and the Tanner twins died of slippage, sir. In the summer. I helped carry them up. And you put slippage into that machine on purpose, with two hundred men in the quarry and a Cantor ten feet from the collar."
+"I was sitting on the rail calling the pitch to you," the boy said. "You asked me for a spanner. And you took the plate off the drum and you put something in the phase port, and the lock threw." He was not shouting. His voice was shaking very slightly, in a way he was working hard to control, and that was worse. "Marten and Old Coyle and the Tanner twins died of slippage, sir. In the summer. I helped carry them up. And you put slippage into that machine on purpose, with two hundred men in the quarry and a Cantor ten feet from the collar."
 
 "Yes," said Kaelen.
 
@@ -201,7 +203,7 @@ The boy nodded. He stood there a moment longer, at a loss, the way people are wh
 
 "It was a beautiful Sequence, sir," he said, wretchedly. "That's the worst of it. It's the most beautiful piece of engineering I ever read."
 
-"I know," said Kaelen. "I've thought so for fifteen years."
+"I know," said Kaelen. "I've thought so for ten years."
 
 ---
 
@@ -231,7 +233,7 @@ First the number he had written on a wall in a charcoal-burner's hut every morni
 
 *3½.*
 
-Then, under it, because somebody had to have them and because he had watched a young woman spend her last three seconds trying to make sure that somebody did:
+Then, under it, because somebody had to have them and because he had watched a young woman spend her last three seconds trying to make sure that somebody did, and he said each one under his breath as he wrote it:
 
 *Tamsin Reed*
 *Aldric Vance*

@@ -11,7 +11,7 @@
 
 They moored at the Cloister road sky-dock an hour after dark, and Kaelen went down into the city with Lyra and a lantern and found out what a law looks like after it has been switched off.
 
-The Reach was dying of too much. Whisper-Grove had died of not enough, three years ago, in a single night, and then had gone on standing there.
+The Reach was dying of too much. Whisper-Grove had died of not enough, three years ago, in eleven days, and then had gone on standing there.
 
 Nothing had fallen down. That was the first wrong thing. The streets were swept; the shutters were latched; there were flowers in a window-box on Bell Yard, dead flowers, three years of them, one summer's crop fallen and the next grown up through the rot and fallen in its turn. There were carts in the carters' yard with their shafts up, and horses long since gone, and a cat — a perfectly ordinary tabby cat, fat and glossy, which came out of a doorway and walked alongside them for forty yards and then lost interest. Animals did not take the Forgetting. Nobody knew why. The Office had a paper about it.
 
@@ -25,7 +25,7 @@ She got out the slate. She wrote, and turned it to him.
 
 *CAN THEY EAT?*
 
-"Sable's paper says they feed themselves if food's put where their loop goes," said Kaelen. "The Office kept four thousand of them alive for two years at Whisper-Grove to work the pumps. So yes."
+"The Office's paper says they feed themselves if food's put where their loop goes," said Kaelen. "They kept four thousand of them alive for two years at Whisper-Grove to work the pumps. So yes."
 
 She wiped the slate with her cuff and wrote again, harder, so the chalk squealed.
 
@@ -37,7 +37,7 @@ The Weeping Plaza glowed at the end of the street like a fire under a door.
 
 ---
 
-They went down the Moot-house steps into a foot of lit water, and the mist took the lantern-light and gave it back tenfold, and out in the middle of the plaza, under the colonnade, a woman in grey was reading aloud.
+They went down the Moot-house steps into two feet of lit water, and the mist took the lantern-light and gave it back tenfold, and out past the first pillars of the colonnade a woman in grey was reading aloud.
 
 She was small, and thin, and her hair was cut off blunt at the jaw the way a clerk cuts her own hair in a mirror. She stood in the water in sodden skirts with her back to them. And beside her, at her left elbow, at exactly the height of a writing-desk, an open book hung in the air with nothing under it, and its pages were turning by themselves.
 
@@ -69,11 +69,11 @@ He put it to her three ways in ten minutes, and he was not, he realized somewher
 
 "You wrote the catalogue—"
 
-"I wrote the *catalogue*." She said the word as though handing him a tool and correcting his grip on it. "I am a list, Engineer. I am not a cure. I recorded what was taken, in the order it was taken, with the name and the age and the trade and any last thing the subject said that I could hear from the door. I have never operated a press. I could not tell you the first thing about how one works, except what it sounds like from twelve feet away, which is like a tuning fork struck against a rib." She paused. "Which you may find you already know, because I am told your Sequence assumes a hundred and seventy-four hertz, and the Office's press is tuned to seven hundred and forty-one, and they are cousins."
+"I wrote the *catalogue*." She said the word as though handing him a tool and correcting his grip on it. "I am a list, Engineer. I am not a cure. I recorded what was taken, in the order the Office had numbered it, with the name and the age and the trade and any last thing the subject said that I could hear from the door. I have never operated a press. I could not tell you the first thing about how one works, except what it sounds like from twelve feet away, which is like a tuning fork struck against a rib." She paused. "Which you may find you already know, because I am told your Sequence assumes a hundred and seventy-four hertz, and the Office's press is tuned to seven hundred and forty-one, and they are cousins."
 
 "Then come and look at one with me."
 
-"There is a harvest-house four miles north of us with two presses in it and eleven staff, and I have been within a quarter-mile of it twice." Her voice did not rise at all. "I went back the second time because I had begun to believe I might be brave. I stood in the trees for two hours, and then I came home and read twenty names."
+"There is a harvest-house four miles north of us with two presses in it and eleven staff, and I have been within a quarter-mile of it twice." Her voice did not rise at all. "I went back the second time because I had begun to believe I might be brave. I stood in the trees for two hours, and then I came home and read twenty names. I did it again tonight. I wrote down that I was going to go and look at your ship. I got as far as the third pillar. I have been reading the same twenty names since."
 
 Lyra came forward through the water then, and held up the slate.
 
@@ -203,7 +203,7 @@ One proctor dead in the water by the basin, killed with a marble finial by a vil
 
 One proctor — Emory Wain, twenty-six, of Cooper's Rise — unconscious, jaw broken, wrists bound with his own belt, and still, when he came round an hour later, absolutely silent.
 
-One proctor gone. The second man, the one Lyra had put the tuning key into, had got up and limped away into the mist during the last of it, and by the time anyone thought about him he was three streets off, and he had a name and a number for the ship and four hundred and thirty-two crates' worth of reasons for the Registrar-General to send everything he had.
+One proctor gone. The second man, the one Lyra had put the tuning key into, had got up and limped away into the mist during the last of it, and by the time anyone thought about him he was three streets off, and he had a name and a number for the ship and four hundred and thirty-two reasons for the Registrar-General to send everything he had.
 
 Kaelen's ribs: two of the three had gone from cracked to broken, and his left arm did not come back until the small hours, and when it did it came back wrong, ringing a full tone flat, and it stayed that way for two days.
 

@@ -11,7 +11,7 @@
 
 There were four hundred feet of service ladder between the Root-vault and the daylight, in a stone chimney a yard and a half across, and they went up it in the dark with the world growing underneath them.
 
-Lyra climbed. Kaelen came behind her, which meant that when her hands failed on the fortieth rung and the sixtieth and the hundred and tenth, there was a glass shoulder under her boot, and a voice saying *up*, and nothing else, because he did not have breath for anything else.
+Lyra climbed. Kaelen came behind her, which meant that when her hands failed on the fortieth rung and the sixtieth and the hundred and tenth, there was a glass shoulder under her foot, and a voice saying *up*, and nothing else, because he did not have breath for anything else.
 
 The shaft below them was filling.
 
@@ -23,7 +23,7 @@ She counted as she climbed. She could not help it. She had been counting since t
 
 Eight men in grey smocks standing at the handles four hundred feet down, working up and down, up and down, with nobody left on the platform to tell them anything else.
 
-At the hundred and seventieth rung the chimney went suddenly warm, and green light came up past them, and Lyra looked down between her own boots for the first and last time.
+At the hundred and seventieth rung the chimney went suddenly warm, and green light came up past them, and Lyra looked down between her own feet for the first and last time.
 
 The shaft beneath was full of leaves.
 
@@ -123,7 +123,7 @@ Her eyes moved. They found Lyra, and lit.
 
 "You're late, lovey," said Orla Hale.
 
-Lyra crossed that floor. She did not remember how. There were roots in it that turned toward her boots as she came, and she stepped over them with the great care of someone stepping over sleeping dogs, and she got both hands on the old woman's face.
+Lyra crossed that floor. She did not remember how. There were roots in it that turned toward her feet as she came, and she stepped over them with the great care of someone stepping over sleeping dogs, and she got both hands on the old woman's face.
 
 "Does it hurt," she said. It did not come out as a question. Her voice was almost gone.
 
@@ -161,11 +161,13 @@ Kaelen met the first one at the door of the house with his arm bare and blazing,
 
 They did not open it.
 
-Four hundred people of the town of Oakhaven stood at the North Gate in the last clear ground left inside the Hedge — a lozenge of trampled mud maybe sixty feet across, with the green coming in on three sides at a walking pace, and the Governor's men and the Consortium's men and the Church's men all shoulder to shoulder in it with everybody else, which Lyra would think about for years.
+Four hundred people of the town of Oakhaven stood at the North Gate in the last clear ground left inside the Hedge — the gate-apron, sixty feet of quarry stone and trodden clay that the town had salted every spring so that the thorn should never take root across its own way out, and a lozenge of trampled mud now, with the green coming in on three sides at a walking pace, and the Governor's men and the Consortium's men and the Church's men all shoulder to shoulder in it with everybody else, which Lyra would think about for years.
 
 And where the gate had been there was a wall of thorn thirty feet high and twenty feet thick, and it was still growing.
 
 They went at it with axes. They went at it with hedging-bills and hay-knives and a Legionnaire's halberd somebody had pulled off a Legionnaire who was no longer using it. The thorn grew back faster than they cut, and after a while the cutting stopped, and the town stood in the mud in the green light and listened to itself breathing.
+
+They had tried the river gate, and the Flume was over it, green from bank to bank. Two men had gone for the tannery culvert, because Lyra knew it, and come back and said it was full. Not of roots. Of voices.
 
 And the Hedge said:
 

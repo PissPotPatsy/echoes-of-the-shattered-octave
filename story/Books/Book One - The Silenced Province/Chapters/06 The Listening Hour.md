@@ -73,7 +73,7 @@ Lyra looked at her hands.
 
 "Whose?"
 
-"The missus, mostly." He smiled with half his mouth. "Forty years dead, near enough. The pox took her the year the old king went into the glass. She used to call me *Tammy*. Nobody else ever did, before or since. And now something out past the thorn calls me *Tammy*, three or four nights in the eight." He wove. "I don't answer. Never have. Never will."
+"The missus, mostly." He smiled with half his mouth. "Forty years dead, near enough. The pox took her the year the old king of the Peaks went into the glass. She used to call me *Tammy*. Nobody else ever did, before or since. And now something out past the thorn calls me *Tammy*, three or four nights in the eight." He wove. "I don't answer. Never have. Never will."
 
 The withies creaked in his fingers.
 
@@ -131,7 +131,7 @@ Tam was on his stool.
 
 He was humming *The Miller's Daughter* through his nose, missing the high notes, with his blanket over his knees and his eyes shut, and when Lyra came pelting down the bank he opened his eyes and stopped, and looked at her face, and then, slowly, at the culvert.
 
-The grate was pushed aside. A small bucket lay on its side in the mud beside it, a trickle of water running out of it into the reeds.
+The rusted bars were bent aside, not much wider than a boy. A small bucket lay on its side in the mud beside them, a trickle of water running out of it into the reeds.
 
 "I didn't see," Tam said. His face had gone grey. "I didn't — Lyra, I was listening. I'd stopped. Just for a bit. I was only—"
 
@@ -159,7 +159,7 @@ She drew her wrist out of his hand, very gently, and went down on her knees in t
 
 ---
 
-It was eight feet long, and low, and thick with the stink of lime and rotten hide, and when she came out of the far end on her hands and knees into the water-meadow, she was on the wrong side of the Hedge for the first time in two years.
+It was eight feet long, and low, and thick with the stink of lime and rotten hide, and when she came out of the far end on her hands and knees into the water-meadow, she was on the wrong side of the Hedge, in the Hour, for the first time in her life.
 
 The world outside was very quiet.
 
@@ -251,7 +251,7 @@ She did not look back. She did not need to. She could hear them: the jitter comi
 
 The culvert was thirty yards away. Twenty. She was not going to reach it. She knew it with perfect calm: she was carrying a boy, and her legs were heavy with mud, and her throat was full of blood, and the things behind her were faster than anything in the world.
 
-And then, from the Hedge, from the gap beside the culvert, somebody began to sing *The Miller's Daughter*.
+And then, from the Hedge, from the mouth of the culvert, somebody began to sing *The Miller's Daughter*.
 
 Loud. Very loud. Badly. An old man's cracked tenor, far above the Narrow, going for the high notes and missing every one of them.
 

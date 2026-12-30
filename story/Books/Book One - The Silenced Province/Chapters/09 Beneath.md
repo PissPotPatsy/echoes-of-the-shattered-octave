@@ -45,7 +45,7 @@ He rubbed his thumb once across her palm, which smudged it into nothing, and put
 
 At the door he stopped, with his back to the sisters, and looked at her, and gave her, very slightly, a nod.
 
-It was the only promise anyone made her all week, and it was made with a thumb and a nod, and she held onto it for four days.
+It was the only promise anyone made her all week, and it was made with a thumb and a nod, and she held onto it for two days.
 
 ---
 
@@ -73,7 +73,7 @@ Lyra stared at the words. Of course. Of course it was that. The little village t
 
 She wiped the slate and wrote: *IT'S A SMALL SONG.*
 
-*IT'S THE ONLY ONE THAT'S EVER WORKED,* he wrote.
+*IT'S THE ONLY ONE THAT'S EVER WORKED,* he wrote. And under it, smaller: *THERE'S SOMETHING DOWN THERE. IT BREATHES. I'VE NEVER TOLD ANYONE.*
 
 Then he sat looking at her throat for slightly too long, the way a man looks at a road he is going to have to drive a cart down in the dark, and she saw his jaw begin to set, and she took the chalk out of his fingers and wrote, in large letters:
 
@@ -99,7 +99,7 @@ Then they took her out into the road.
 
 The whole town had come.
 
-That was not the Church's doing. The Church had wanted a procession and had got one: the choir first, holding the Note, and the Flambeaux with their staves of glass-fire in the morning light, and the Inquisitor with the censer, and behind them the Governor in his chain and the Factor in her green lenses, and then Lyra in white between two Church sisters, with two bell-helmed Legionnaires walking at her shoulders.
+That was not the Church's doing. The Church had wanted a procession and had got one: half the choir first, holding the Note, and the Flambeaux with their staves of glass-fire in the morning light, and the Inquisitor with the censer, and behind them the Governor in his chain and the Factor in her green lenses, and then Lyra in white between two Church sisters, with two bell-helmed Legionnaires walking at her shoulders.
 
 But the people had come on their own. They lined Cooper's Row and the length of the market road and stood three deep at the mouth of the tannery lane, in their working clothes, on a Hearthday morning when there was work to do, and they did not cheer, because you do not cheer in Oakhaven.
 
@@ -177,7 +177,7 @@ They set a stool for her on the casing platform, ten feet from the bore's collar
 
 And there, sitting on a stool in a white shift with her hands in her lap, with the grinding of the Carrow Bore filling the whole world, Lyra Ashgrove heard, for the first time, what was underneath it.
 
-She had known there would be something. Kaelen had told her, on Rootday, in a voice that made it clear he had never said it aloud to anyone. *There's something in it. I can hear it through the glass. It breathes.*
+She had known there would be something. Kaelen had told her, on the slate, in letters smaller than his others. *There's something down there. It breathes.*
 
 He had not told her — perhaps he had not known how — that it was singing.
 
@@ -211,7 +211,7 @@ And that, in a little while, they were going to ask it — in her voice — whet
 
 Above her, on the catwalk, the Inquisitor began the rubric.
 
-"Holy daughter. You are the hand that steadies the patient. You hold the Light still, that it may be relieved of its excess." The censer swung; the chain creaked at the top of its arc. Somewhere above, at the shaft-head, four hundred feet up, the choir was still holding the Pure Note, and a thread of it came down the shaft like a wire. "Blessed is the single note. Blessed is the throat that holds it. Blessed is the hand that keeps the throat."
+"Holy daughter. You are the hand that steadies the patient. You hold the Light still, that it may be relieved of its excess." The censer swung; the chain creaked at the top of its arc. Somewhere above, at the shaft-head, four hundred feet up, half the choir was still holding the Pure Note, and a thread of it came down the shaft like a wire. "Blessed is the single note. Blessed is the throat that holds it. Blessed is the hand that keeps the throat."
 
 The black case was opened on a cloth beside her.
 

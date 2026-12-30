@@ -43,7 +43,7 @@ The Grafters came up the quarry road at the second hour.
 
 They came in a long white wagon drawn by two grey horses whose harness had been wrapped in felt so that nothing on them jingled, and whose hooves were booted in leather. On the wagon-bed rode a brazier of banked coals in an iron cage, a rack of instruments under oilcloth, and three Grafters in white. A Carillon Legionnaire walked at the tailboard with its bell lifted to the sky.
 
-Lyra watched them come from the mouth of the Hollow, where the lane dipped toward the tannery. She had watched them come every second Rootday for three years, and she had never got used to how quiet they were.
+Lyra watched them come from the mouth of the Hollow, where the lane dipped toward the tannery. She had watched them come every Rootday for three years, and she had never got used to how quiet they were.
 
 The Grafters wore long aprons of white leather over white smocks, white gloves to the elbow, and masks: a shell of stiffened leather over the whole face, with round glass eyepieces and, over the mouth, a lattice of fine wire, so that their breathing came through as a soft continuous hiss, exactly in the Narrow. They trained in the Organum to work in the Narrow. It was said they could take a leg off at the hip without making a sound louder than a kettle.
 
@@ -107,7 +107,7 @@ Nell made a sound behind her hand that was very nearly above the Narrow, and cau
 
 Then Orla Hale.
 
-Mother Hale was seventy-three. She had delivered half the Hollow before Bettany took over, and she had sung the harvest home every autumn for fifty years in a voice like a rusty gate that everyone in Oakhaven loved. Her roots had started in the spring, in her fingertips, the way Pim's had. She had been too proud to let anyone see and too poor to stop working, and by the time her son Davin found her sitting very still in her chair by the window one evening at midsummer, unable to lift her hands, it was far too late.
+Mother Hale was seventy-three. She had held the lamp for Bettany at half the births in the Hollow, and she had sung the harvest home every autumn for fifty years in a voice like a rusty gate that everyone in Oakhaven loved. Her roots had started in the spring, in her fingertips, the way Pim's had. She had been too proud to let anyone see and too poor to stop working, and by the time her son Davin found her sitting very still in her chair by the window one evening at midsummer, unable to lift her hands, it was far too late.
 
 She was in the chair still.
 
@@ -239,7 +239,7 @@ She looked up. He had seen her see it.
 
 Neither of them said anything.
 
-She had no voice to hum with. So she did the only other thing she could think of. She lifted his glass hand in both of hers, and bent her head, and set her lips to the inside of the glass wrist, where a pulse would have been, and breathed the Root note into it. Not sound. Only breath, shaped the way the note was shaped. One hundred and seventy-four. The first note her father had taught her, and the note she had taught Kaelen on a stile when he was nine and she was eight and he had been so hopeless at it.
+She had no voice to hum with. So she did the only other thing she could think of. She lifted his glass hand in both of hers, and bent her head, and set her lips to the inside of the glass wrist, where a pulse would have been, and breathed the Root note into it. Not sound. Only breath, shaped the way the note was shaped. One hundred and seventy-four. The first note her father had taught her, and the note she had taught Kaelen on a stile when he was eleven and she was ten and he had been so hopeless at it.
 
 The glass took it.
 
@@ -263,7 +263,7 @@ He told it like an engineer, in order, without adjectives: the Legionnaire at th
 
 Then he told her about Stage Nine.
 
-"*Source: Cantor, local*," he said. "*One*." He looked at her across the table. "There's one Cantor left in the Reach, Lyra."
+"*Source: Cantor, local*," he said. "*One*." He looked at her across the table. "There's one Cantor left in the Reach with a voice, Lyra."
 
 She had known where it was going since he said *unison*. It still went into her like cold water.
 
@@ -377,7 +377,7 @@ It was the first night in forty-two that she did not. She lay in the loft in her
 
 At the dead hour, it began.
 
-Very faint. From the direction of the cooperage wall, a street and a half away, under the whistling of every lamp in Oakhaven. She would not have heard it if she had not been listening for it. She would not have known what it was if she had not heard it, three hours earlier, in her own doorway.
+Very faint. From the direction of the cooperage wall, a street and a half away, under the whistling of every lamp in Oakhaven. She would not have heard it if she had not been listening for it. She would not have known what it was if she had not heard it, half a night earlier, in her own doorway.
 
 A low hum. The Root note, perfectly held. And threaded through the heart of it, thin and bright and cold, the ring of glass.
 

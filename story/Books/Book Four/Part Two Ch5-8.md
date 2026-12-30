@@ -21,11 +21,11 @@ She had lain in the hay with her eyes open and listened, and heard nothing.
 
 Then she had felt it go up at the end.
 
-She did not know what that meant, that first night. She knew now. She had stood outside the ring of grey hands at Oakhaven for a whole afternoon and watched Lyra go round it with her palm flat on the bark, and she had seen Lyra's face at the shaft-head at the end, with the blood on her chin, listening to something under the iron. She had heard Solenne, afterward, on the fallen oak: *it's not asking any more. It's just singing.* She knew what asking was.
+She had felt that before. Once, on Lumina, in the moment before she let go of the Blade. She had told herself every night since that it was over. She had stood outside the ring of grey hands at Oakhaven for a whole afternoon and watched Lyra go round it with her palm flat on the bark, and she had seen Lyra's face at the shaft-head at the end, with the blood on her chin, listening to something under the iron. She had heard Solenne, afterward, on the fallen oak: *it's not asking any more. It's just singing.* She could not tell herself so any more.
 
 She had not told them. She had not told Lyra, who had enough to carry. She had not told her sister, who would know what it meant before Seraphina did, and say so, in two voices. She had not told the priest, because she did not tell the priest anything any more.
 
-She had carried it north up the Greenroot road, and on to the Flume crossing, and onto the deck of a coal-freighter out of the Keel Docks. She carried it now, on her back, in the white leather, under a borrowed coat. Asking, very faintly, into the bones of her spine. The way it had asked the forty on the risers, in the Foundry, on the three hundredth morning. The way it had asked her sister.
+She had carried it down the Greenroot road, and on to the upper Flume, and onto the deck of a coal-freighter out of the Keel Docks. She carried it now, on her back, in the white leather, under a borrowed coat. Asking, very faintly, into the bones of her spine. The way it had asked the thirty-nine on the risers, in the Foundry, on the three hundredth morning. The way it had asked her sister.
 
 She had been taught that the Blade was a gift. A splinter of the god's own body, given to House Aubade by the Light in the First Cycle, so that the light would know its own and not eat it. She had been taught that it was the proof of her House's grace.
 
@@ -33,11 +33,11 @@ She understood now that she had been taught wrong about that too. It was not a g
 
 ---
 
-The freighter was called the *Small Hours*, and she smelled of coal and lamp-oil and the wet wool of the eleven men who crewed her. She had come down from the Heights to the Flume crossing on a chime out of Null-Watch, eight days before, and waited at her mast in a field of frozen reed for five people nobody would name to her. Her master was a Tiers man called Hap Tolland. He wore a black veil from the brim of his hat to his collarbones even at the wheel, even at night, even four hundred miles from the Spire, and he had not once lifted it.
+The freighter was called the *Small Hours*, and she smelled of coal and lamp-oil and the wet wool of the eleven men who crewed her. She had come down from the Heights to the upper Flume on a chime out of Null-Watch, eight days before, and waited at her mast in a field of frozen reed for five people nobody would name to her. She was old and she stank, but she had a full gale behind her that night. Her master was a Tiers man called Hap Tolland. He wore a black veil from the brim of his hat to his collarbones even at the wheel, even at night, even four hundred miles from the Spire, and he had not once lifted it.
 
 "Habit," he said, when the priest asked him. "You stop taking it off, you stop forgetting to put it on."
 
-He did not ask what the Aegis was. He did not ask about the wings. He looked at Seraphina once, at the Flume crossing, at the shape of the thing on her back under the coat, and then he looked at the deck and did not look at her again for three days. She knew why. Everybody in the Tiers knew who carried the Light's bone. Everybody in the Tiers knew that she had stood in the gallery at the Foundry for three hundred sunrises in white plate and had not looked at the risers, and that the light had parted round her on the last morning, and that eleven thousand and forty people had not been so lucky.
+He did not ask what the Aegis was. He did not ask about the wings. He looked at Seraphina once, at the upper Flume, at the shape of the thing on her back under the coat, and then he looked at the deck and did not look at her again all night. She knew why. Everybody in the Tiers knew who carried the Light's bone. Everybody in the Tiers knew that she had stood in the gallery at the Foundry for three hundred sunrises in white plate and had not looked at the risers, and that the light had parted round her on the last morning, and that eleven thousand and forty people had not been so lucky.
 
 She did not blame him. She had not looked at herself either, for seven years. There were no mirrors in the chains.
 
@@ -107,7 +107,7 @@ It was at the fourth tier.
 
 ---
 
-She did not say anything. There was nobody to say it to who would not already have seen. She stood at the rail with the snow melting on her hands and looked at it, and counted, the way Vane would have counted, the way the scribe would have written it down in a ruled column. Seventh. Sixth. Fifth. Three tiers in nine days, and the fourth half gone.
+She did not say anything. There was nobody to say it to who would not already have seen. She stood at the rail with the snow melting on her hands and looked at it, and counted, the way Vane would have counted, the way the scribe would have written it down in a ruled column. Seventh. Sixth. Fifth. Three tiers since Ashfall, and the fourth half gone.
 
 The Basilica's black tower was above the line. It had been above the line since Ashfall; it had been built on the ninth tier, straddling the old line with an iron wall through its nave, and in Ashfall the line had come down past it. She had not seen it since. She saw it now. It stood up out of the white on the city's south-west flank, the one black thing above the line, black stone, black slate, with its bell-chamber open. And round its foot, very faint, she could see a pale gold shimmer like heat over a road.
 
@@ -171,7 +171,7 @@ Lyra took the bag. She did not open it. She held it against Hetty Bram's coat wi
 
 Pennick's. Vane's. Hetty's. Bettany's.
 
-Three of the four were dead.
+Three of the four were dead. They knew about two.
 
 Lyra put the bag inside her coat, next to the slate, and did not look at it again.
 
@@ -183,7 +183,7 @@ The ladders went up from the Keel Docks through the hanging houses on iron rungs
 
 They were everywhere. On every walkway, on every ladder-head, in every doorway, in the shade. Sitting. Standing. Waiting. Not talking. Families on the walkways with bundles at their feet, tied up in black cloth, a bundle to a person, each the same size. Old men with their backs to the black stone and their eyes shut. Children, a great many children, sitting in rows along the walkways with their knees drawn up, in the shade of the adults beside them, very still. Every one of them had a bundle. Every one of them was facing the same way: down. Toward the Keel Docks. Toward the gulf.
 
-Somewhere on a walkway below them, as they climbed, a child was humming. Very low, under its breath, two notes: a high one, and under it, a hair off, a low one that did not match. Seraphina knew it. Every soul in the Tiers knew it. It was what Lyra had sung on Lumina under two hundred throats, the second note, the one that sent the Light back to sleep. The Tiers had been humming it since Ashfall. Somebody hushed the child. It stopped.
+Somewhere on a walkway below them, as they climbed, a child was humming. Very low, under its breath, two notes: a high one, and a long way under it a low one that did not match. Seraphina knew it. Every soul in the Tiers knew it. It was what Lyra had sung on Lumina under two hundred throats, the second note, the one that sent the Light back to sleep. The Tiers had been humming it since Ashfall. Somebody hushed the child. It stopped.
 
 Lyra, on the ladder above, did not look down. Seraphina saw her hand go still on the rung for a moment, and then go on.
 
@@ -308,13 +308,21 @@ Ignatius Crane was reading it over her shoulder with his white hand flat on the 
 
 "I don't know." He took his hand off the doorframe. "But somebody in that house writes like a clerk of the Organum, Knight, and puts it in the Patriarch's mouth, and he doesn't hear the difference." He looked down at his white hand. "He never did. He never heard the difference in anything."
 
-She looked at him. He did not look at her. He went back into the shop.
+Lyra had her slate up.
+
+*THERE WAS ANOTHER HAND ON HIS SCORE, TOO. SMALL. SQUARE. HE SAID IT CAME IN THE NIGHT.*
+
+"Whose?" said Seraphina.
+
+Lyra wrote it. The priest read the name and did not say anything at all.
+
+Seraphina looked at him. He did not look at her. He went back into the shop.
 
 She stood in the door a moment longer, reading the red words on the iron. *As a father comes down the stair.* Then she shut it.
 
 ---
 
-"Every ship that takes a soul off the chains," said Brenna Corliss, "is to be taken in the Light's name. You'll know what that means better than me, Inquisitor." She did not wait for the priest to answer. "The second chapter came home on Hearthday. From the Coast. Two hundred of them, and their censers, and the smell of Port Cantabile still on them. They're at the Basilica now, round the tower, holding it in the white with glass-fire in shifts. And on Massday the Basilica sent word down to the chime-house that any ship that drops a hawser off the Keel Docks with a soul aboard gets a censer through its envelope."
+"Every ship that takes a soul off the chains," said Brenna Corliss, "is to be taken in the Light's name. You'll know what that means better than me, Inquisitor." She did not wait for the priest to answer. "The second chapter came home on Hearthday. From the Coast. Two hundred of them, near enough, and two cutters short, and their censers, and the smell of Port Cantabile still on them. They're at the Basilica now, round the tower, holding it in the white with glass-fire in shifts. And on Massday the Basilica sent word down to the chime-house that any ship that drops a hawser off the Keel Docks with a soul aboard gets a censer through its envelope."
 
 "Can they reach the docks?" said Seraphina. "From the ninth?"
 
@@ -386,7 +394,7 @@ Brenna Corliss nodded. She did not say thank you. In the Tiers, Seraphina rememb
 
 ---
 
-Solenne was crouched on the rail of the iron gallery with her talons hooked over it and her broken wings half-open for balance, over the drop, the way she had crouched in the nest in Ashfall. She had not spoken since the chandlery. She had not spoken, Seraphina realised, since Oakhaven, since the fallen oak and the slab. *It's just singing.* She had come north on the Greenroot road and onto the *Small Hours* in silence and stood under the black canvas for three days with her arms wrapped round herself and her face turned toward the Heights.
+Solenne was crouched on the rail of the iron gallery with her talons hooked over it and her broken wings half-open for balance, over the drop, the way she had crouched in the nest in Ashfall. She had not spoken since the chandlery. She had not spoken, Seraphina realised, since Oakhaven, since the fallen oak and the slab. *It's just singing.* She had come down the Greenroot road and onto the *Small Hours* in silence and stood under the black canvas all night with her arms wrapped round herself and her face turned toward the Heights.
 
 She was looking up now. Not at the city. Past it. At the top of the cone, a thousand feet above them, where the white began and the rim was, and the anchor-houses, and the chains going up into the glare.
 
@@ -406,7 +414,7 @@ Solenne's talons tightened on the rail.
 
 She looked down. Not at Brenna. At her sister. For the first time since Oakhaven, Seraphina saw her sister look at her, straight, with the two lines cut down from her eyes to her jaw and the copper glinting at her throat.
 
-"I left them," said Solenne. "In Ashfall. I went down the chain with you, Sera, and I left ten of them in the chain's shadow at the top of the world, and I told myself I'd come back for them. And I went to the Shelf, and the Organum, and Oakhaven, and I never came back." Her voice was very quiet. "They're mine. They sang under me for seven years. They held the note because I held it. They're mine the way he's mine." She did not look round at the priest. She did not need to. "I'm going up tonight. I'd like you to come. I can't carry them down on my own with one wing. You've got the bone. The light goes round you."
+"I left them," said Solenne. "In Ashfall. I went down the chain with you, Sera, and I left ten of them in the chain's shadow at the top of the world, and I told myself I'd come back for them. And I went to the Shelf, and the Woods, and Oakhaven, and I never came back." Her voice was very quiet. "They're mine. They've sung my note for seven years. They held it because I held it. They're mine the way he's mine." She did not look round at the priest. She did not need to. "I'm going up tonight. I'd like you to come. I can't carry them down on my own with one wing. You've got the bone. The light goes round you."
 
 Seraphina looked at her.
 
@@ -554,11 +562,11 @@ Seven.
 
 ---
 
-They were lying down. All seven. In the chain's shadow, close together, on the black blankets and the white robes, the way the Tiers' children slept in their hammocks under the walkways, in rows. Thin. So thin. Seven years thin, and seven weeks more, and the light coming through them a little at the edges the way it came through the priest's hand. Copper glinting at their throats.
+They were lying down. All seven. In the chain's shadow, close together, on the black blankets and the white robes, the way the Tiers' children slept in their hammocks under the walkways, in rows. Thin. So thin. Seven years thin, and five weeks more, and the light coming through them a little at the edges the way it came through the priest's hand. Copper glinting at their throats.
 
 And they were singing.
 
-She had not heard it from the doorway. She heard it now. Very soft. Lying on their backs in the chain's shadow with their eyes open, all seven, singing. One note. Five hundred and twenty-eight. Not the Pure Note. Not held, not flat and unbroken like the note in the nave. It rose. Slowly, from the bottom of the breath, the way the deck had risen under Mags's palm on the Rust Coast, the way Vane had told them on the Shelf. And at the top, at the end of the breath, it lifted. A small tilt upward.
+She had not heard it from the doorway. She heard it now. Very soft. Lying on their backs in the chain's shadow with their eyes open, all seven, singing. One note. Five hundred and twenty-eight. Not the Pure Note. Not held, not flat and unbroken like the note in the nave. It rose. Slowly, from the bottom of the breath. And at the top, at the end of the breath, it lifted. A small tilt upward.
 
 A question.
 
@@ -592,7 +600,7 @@ Another note. Higher. Thinner.
 
 "I know," said Solenne. "I counted. I know."
 
-Seraphina had not seen the three. She saw them now. At the far end of the nest, in the shadow, laid out side by side under a white robe, with their hands folded. Somebody had folded them. Somebody in this nest, with no voice and copper in her throat and seven weeks of the cold, had laid three of her choir out under a robe in the chain's shadow at the top of the world and folded their hands. And then lain down beside the others and gone on singing.
+Seraphina had not seen the three. She saw them now. At the far end of the nest, in the shadow, laid out side by side under a white robe, with their hands folded. Somebody had folded them. Somebody in this nest, with no voice and copper in her throat and five weeks of the cold, had laid three of her choir out under a robe in the chain's shadow at the top of the world and folded their hands. And then lain down beside the others and gone on singing.
 
 The thin woman fought the wire again.
 
@@ -642,7 +650,7 @@ He looked.
 
 Seraphina watched him do it. She stood at the edge of the chain's shadow with the Blade up and the light going into it and parting round her, and watched Ignatius Crane look at seven people lying on their backs in a nest of robes and blankets with copper in their throats, singing a god's question to a chain. Thin as paper. Light coming through them at the edges. And three more laid out under a white robe at the far end with their hands folded.
 
-He had been in the Foundry on the three hundredth morning. In the gallery, with the censer, behind her. She had never looked round. She had stood in the gallery in white plate and looked at the Spire, because the guard looks at the Spire. And behind her, a man of thirty-three with a voice built for a nave had seen the light turn and the throats go and had shouted *Purify the Rite*, and lifted his fire, and brought it down on the risers.
+He had been in the Foundry on the three hundredth morning. On the censer platform, below her, with the chain. She had never looked down. She had stood in the gallery in white plate and looked at the Spire, because the guard looks at the Spire. And below her, a man of thirty-one with a voice built for a nave had seen the light turn and the throats go and had shouted *Purify the Rite*, and lifted his fire, and brought it down on the risers.
 
 On her sister.
 
@@ -668,13 +676,13 @@ After a while, he took the sack off his shoulder and knelt down at the edge of t
 
 ---
 
-The thin woman would not eat. None of them would. They could not stop singing long enough to eat. Ignatius broke the bread into pieces the size of a thumbnail and held them, one at a time, at the edge of each mouth, at the bottom of each breath, in the space between one question and the next, and waited. Sometimes it went in. Mostly it did not. He did not stop. He went down the row on his knees with the bread and the water-skin and did it, each of them, over and over, the way he had stood over Hetty Bram's stove on the *Equity* with a spoon. He did not speak. He did not look away from them while he did it. Not once.
+The thin woman would not eat. None of them would. They could not stop singing long enough to eat. Ignatius broke the bread into pieces the size of a thumbnail and held them, one at a time, at the edge of each mouth, at the bottom of each breath, in the space between one question and the next, and waited. Sometimes it went in. Mostly it did not. He did not stop. He went down the row on his knees with the bread and the water-skin and did it, each of them, over and over, the way he had stood over Hetty Bram's stove on the *Kestrel* with a spoon. He did not speak. He did not look away from them while he did it. Not once.
 
 Solenne sat in the middle of the nest with her broken wings round her and watched him.
 
 Seraphina stood at the edge of the shadow with the Blade.
 
-She could not put it down. She had understood that as soon as she came through the doorway. The chain's shadow was not what it had been in Ashfall. It was a band of black across the floor the width of a link, and in Ashfall that had been enough; ten of them had lived in it for seven weeks. But it was not black now. She could see that, with the Blade drinking beside her. It was grey. A dark grey, like ash, like a winter afternoon. And at its edges, very slowly, the grey was going paler.
+She could not put it down. She had understood that as soon as she came through the doorway. The chain's shadow was not what it had been in Ashfall. It was a band of black across the floor the width of a link, and in Ashfall that had been enough; ten of them had lived in it for five weeks. But it was not black now. She could see that, with the Blade drinking beside her. It was grey. A dark grey, like ash, like a winter afternoon. And at its edges, very slowly, the grey was going paler.
 
 The chain's shadow was thinning.
 
@@ -698,7 +706,7 @@ She knew every word. She had sung it at six.
 
 And the Blade in her hand went up at the end so hard that she cried out.
 
-She had not cried out in seven years. She heard herself do it, a short sound, in her own voice, the warm low mezzo that carried in a city of whisperers. She did not care. She could not have stopped it. It was not a shape any more. It was not a ring in the bones. It came up out of the Blade through her hand and her arm into the middle of her and it was *words*, the way the old man's voice was words to Kaelen through the glass. The first words she had ever heard from the god whose bone she had carried since she was sixteen. The god she had guarded for three hundred sunrises without once looking at the people it was eating.
+She had not cried out in seven years. She heard herself do it, a short sound, in her own voice, the warm low mezzo that carried in a city of whisperers. She did not care. She could not have stopped it. It was not a shape any more. It was not a ring in the bones. It came up out of the Blade through her hand and her arm into the middle of her and it was *words*, the way the old man's voice was words to Kaelen through the glass. On Lumina it had been a shape. This was the first time it had been words, from the god whose bone she had carried since she was sixteen. The god she had guarded for three hundred sunrises without once looking at the people it was eating.
 
 *Is it you?*
 
@@ -841,7 +849,7 @@ Seraphina stood in the middle of the nest with the Blade held up in both hands a
 
 "The chain's shadow is back. Listen to it."
 
-Her sister did not listen. Her sister had never been able to. That was one of the things about Seraphina that Solenne had loved most, once, when they were girls on the rim, in their mother's house with the window that looked straight across at the Spire: that Sera could not hear the things Solenne heard, and so she was never afraid of them. But Solenne listened, and the chain overhead was humming again. The long low note of a thing that has been holding a weight for a hundred years and is tired. And its shadow on the floor of the anchor-house had come back with the hum, grey, thin, a band of ash a hand's breadth narrower than it had been at midnight.
+Her sister did not listen. Her sister had never been able to. That was one of the things about Seraphina that Solenne had loved most, once, when they were girls on the rim, in their mother's house with the window that looked straight across at the Spire: that Sera could not hear the things Solenne heard, and so she was never afraid of them. But Solenne listened, and the chain overhead was humming again. The long low note of a thing that has been holding a weight for four hundred years and is tired. And its shadow on the floor of the anchor-house had come back with the hum, grey, thin, a band of ash a hand's breadth narrower than it had been at midnight.
 
 "It's enough for them," said Solenne. "For the day. If they lie close. Put it down before your hands go."
 
@@ -861,7 +869,7 @@ Solenne listened to her breathe until she slept.
 
 They spent the day in the chain's shadow.
 
-There was nothing else to do. Nothing walked in the white by day. Not even the Church, not even in glass-fire. The Tiers had a saying for it, Brenna Corliss had told them in Ashfall: *the Light by night is a fire in the next room; the Light by day is the fire.* So they lay in the nest under the sixth chain, the eleven of them, on the robes and the blankets and the gold leaf, in a band of ash-grey shade a yard wide across the floor of a roofless tower at the top of the world, and waited for it to be night.
+There was nothing else to do. Nothing walked in the white by day. Not even the Church, not even in glass-fire. The Tiers had a saying for it, Brenna Corliss had told them in Ashfall: *the Light by night is a fire in the next room; the Light by day is the fire.* So they lay in the nest under the sixth chain, the ten of them, and the three, on the robes and the blankets and the gold leaf, in a band of ash-grey shade a yard wide across the floor of a roofless tower at the top of the world, and waited for it to be night.
 
 The seven sang.
 
@@ -879,15 +887,15 @@ She lay in the nest and listened to the question, and to her sister breathing, a
 
 He sat at the edge of the chain's shadow with his back against the jagged wall and did not sleep.
 
-She could hear him not sleeping. It had a sound. She had been listening to it since Lumina: on the *Kestrel*, on the Shelf, on the *Equity*, in the reed-hall at Reedside. A man lying in the dark with his eyes open, breathing slowly on purpose, so that nobody would know. She had held him by the collar for two months, and she had never once let him go far enough away that she could not hear it.
+She could hear him not sleeping. It had a sound. She had been listening to it since Lumina: on the *Kestrel*, at the Woods, on the Shelf, in the reed-hall at Reedside. A man lying in the dark with his eyes open, breathing slowly on purpose, so that nobody would know. She had held him by the collar for forty days, and she had never once let him go far enough away that she could not hear it.
 
 He had looked at them. She had made him. He had stood at the edge of the nest in the dark and looked at each of them, one at a time, all seven, and the three under the robe, for as long as she had made him look, and he had not turned his head away once. And then he had knelt down and broken the bread.
 
 She had not told him to do that.
 
-She lay with her wings over the seven and listened to him sit at the edge of the shadow in the white heat of the day, not sleeping. His good hand was in his lap. His white hand, the one the Light had taken on the morning of the Fracture, lay on the stone beside him. She could hear the white hand. It made a very small sound, so small she did not think even he could hear it: a faint high ring, like a fingernail on a glass, the sound everything taken by the Bleach made if you were close enough. It had made it for seven years. She had heard it through the grille of the confessional, on the morning before the three hundredth sunrise, when she went to him to be shriven before the Rite, and he had told her the Light forgave her everything.
+She lay with her wings over the seven and listened to him sit at the edge of the shadow in the white heat of the day, not sleeping. His good hand was in his lap. His white hand, the one the Light had taken on the morning of the Fracture, lay on the stone beside him. She could hear the white hand. It made a very small sound, so small she did not think even he could hear it: a faint high ring, like a fingernail on a glass, the sound everything taken by the Bleach made if you were close enough. It had made it for seven years. The last time she had heard him without it was through the grille of the confessional, on the morning before the first sunrise, before the needle, when she went to him to be shriven, and he had told her the Light forgave her everything.
 
-She had been nineteen. She had told him she was afraid. He had said, in his deep nave voice, *the Light does not ask us to be unafraid, child, only to hold.*
+She had been eighteen. She had told him she was afraid. He had said, in his deep nave voice, *the Light does not ask us to be unafraid, child, only to hold.*
 
 She had held.
 
@@ -897,7 +905,7 @@ At the fourth hour of the afternoon the thin woman stopped singing and turned he
 
 Solenne turned her head and looked back.
 
-Marit Ferrand had sung second soprano in the Altar choir before the Fracture. Solenne remembered her. Not well. A thin girl of fifteen at the end of the second row on the riser, the row behind Solenne's, with a long neck and bitten nails, who had been too frightened to look at the Patriarch when he came along the riser on the first morning to bless them, and had looked instead at her own feet. She had not been one of the forty. She had been too young for the forty. The Church had wired her in the autumn of 413 with the cathedral choir, when the forty were gone, to give the Light throats.
+Marit Ferrand had sung second soprano in the Altar choir before the Fracture. Solenne remembered her. Not well. A thin girl of fifteen at the end of the second row on the riser, the row behind Solenne's, with a long neck and bitten nails, who had been too frightened to look at the Patriarch when he came along the riser on the first morning to bless them, and had looked instead at her own feet. She had not been one of the forty. She had been passed over for the forty. The Church had wired her in the autumn of 413 with the cathedral choir, when the forty were gone, to give the Light throats.
 
 She was twenty-two now. She looked fifty. She looked like a drawing of a woman in chalk on dark paper, that somebody had started to rub out.
 
@@ -1027,7 +1035,7 @@ And all the way down, under everything, she heard the god.
 
 The Basilica's square opened off the stair on the ninth tier, as it had in Ashfall, and she heard the Flambeaux before she saw them.
 
-Glass-fire had a sound. Nobody else seemed to know that either. A low steady roar, like a furnace heard through a wall, with a high crackle in it like frost breaking. Two hundred censers, burning white-gold, in a ring round the black tower and along the west front of the Basilica, a yard apart. She had heard that sound on the riser on the three hundredth morning, coming down from the gallery behind her, the moment before the fire came. She had heard it on Lumina, on the Altar, in a ring round two hundred throats. She heard it now across the white square, and the copper in her throat went tight, and her voice faltered on the hymn.
+Glass-fire had a sound. Nobody else seemed to know that either. A low steady roar, like a furnace heard through a wall, with a high crackle in it like frost breaking. Two hundred censers, burning white-gold, in a ring round the black tower and along the west front of the Basilica, a yard apart. She had heard that sound on the riser on the three hundredth morning, coming from the platform behind her, the moment before the fire came. She had heard it on Lumina, on the Altar, in a ring round two hundred throats. She heard it now across the white square, and the copper in her throat went tight, and her voice faltered on the hymn.
 
 Behind her, all seven faltered with it.
 
@@ -1047,7 +1055,7 @@ A man came out of the ring to meet her.
 
 He was tall and grey and very straight, in the crimson of a Flambeau-Preceptor, with the gold chain of the office across his chest and his censer held out on its chain in front of him so that the glass-fire made a little room of ordinary shade round him as he came. She knew him. Everybody in the Church knew him. Lucan Ostrel had preached the going-out of the Flambeaux at the Basilica every autumn for twenty years. *The Only Song.* Every Flambeau who had ever gone up the Greenroot road carried a printed copy in the breast of his crimson.
 
-He had been in the gallery on the three hundredth morning. Beside Ignatius. She had heard his voice in the moment before the fire.
+He had been on the censer platform on the three hundredth morning. Beside Ignatius. She had heard his voice in the moment before the fire.
 
 He stopped ten yards from her, in his room of shade, and looked at her. At the wings. At the seven behind her in a line with their hands on each other's shoulders, singing. At the knight with the Blade. And past them, to the back of the line, to the priest.
 
@@ -1081,7 +1089,7 @@ Lucan Ostrel looked.
 
 She watched him do it. She watched him look past her at the seven, at the thin bleached faces and the light coming through the robes, at the copper glinting at seven throats. She watched him look at the thin woman, Marit Ferrand, who had been too frightened to look at the Patriarch on the riser on the first morning, and who was looking now, straight, at him.
 
-"*They're yours*," said Solenne's void. "*You wired them. The autumn of '13. The cathedral choir. You stood at the end of the table in the Basilica undercroft with your censer while the surgeons did it, so that the fire would be in the room. I've heard about it. They told me. Marit told me. In notes, one word a note, over seven weeks, in the chain's shadow at the top of the world.*"
+"*They're yours*," said Solenne's void. "*You wired them. The autumn of '13. The cathedral choir. You stood at the end of the table in the Basilica undercroft with your censer while the surgeons did it, so that the fire would be in the room. I've heard about it. They told me. Marit told me. In notes, one word a note, over five weeks, in the chain's shadow at the top of the world.*"
 
 That was not true. Marit had not told her. But she had heard the Preceptor's breath go in again, and she had known.
 
@@ -1113,7 +1121,7 @@ And in the shade-side stalls, under the censers, nine people in white.
 
 Holding the note.
 
-She heard them as she came through the door. She had heard them from the square. She had heard them every hour of her life since she was six. Nine choristers in three rows of three, taking the note one from another without a breath between, so that the note was never not being sung. Five hundred and twenty-eight. Flat. Unbroken. *Yes.* They had held it through the Fracture and through Ashfall and through the line coming down past the Basilica on the morning of the Restoration, and they were holding it now, in the white, in their little rooms of fire, with the Light coming down the chains to find its city.
+She heard them as she came through the door. She had heard them from the square. She had heard that note every hour of her life since she was six. Nine choristers in three rows of three, taking the note one from another without a breath between, so that the note was never not being sung. Five hundred and twenty-eight. Flat. Unbroken. *Yes.* They had held it through the Fracture and through Ashfall and through the line coming down past the Basilica on the morning of the Restoration, and they were holding it now, in the white, in their little rooms of fire, with the Light coming down the chains to find its city.
 
 They were old. She saw that as she came down the nave. All nine. Grey, and white, and thin, the youngest of them sixty. They had been the old men and women of the cathedral choir in 412, too old to be wired, too old for the riser. Kept back. And they had held the note for seven years in shifts in the shade-side stalls of the Basilica while the young ones were taken.
 
@@ -1191,7 +1199,7 @@ The old man turned his white eyes toward the voice.
 
 "Who reads to you?" said Ignatius Crane again. He did not come. "Your eyes have gone. Since Ashfall. Since before. Who reads you your correspondence?"
 
-"Why, Placidus," said Severin Ashe, surprised. "He always has. Since I came to the Patriarchate. He's been my reader for thirty years. He reads me the letters in the morning and the Office in the evening, and he sits with me at the night office while I pray." He smiled toward the sound of the priest. "You know Placidus. He taught you to write a writ, at the Organum, when you were a boy. He told me so. He was so proud of you."
+"Why, Placidus," said Severin Ashe, surprised. "He always has. Since I came to the Patriarchate. He's been my reader for twenty years. He reads me the letters in the morning and the Office in the evening, and he sits with me at the night office while I pray." He smiled toward the sound of the priest. "You know Placidus. He taught you to write a writ, at the Organum, when you were a boy. He told me so. He was so proud of you."
 
 Solenne heard the priest's breath stop.
 
@@ -1203,7 +1211,7 @@ Solenne heard the priest's breath stop.
 
 The chapel of the night office was a black room off the north aisle, the shade side, the size of a ship's cabin, with a censer on a stand in each corner and no window. A kneeler, worn hollow in the middle by seven years of one old man's knees. An altar the size of a table, with a sun-disc on it in black enamel. And behind the altar, from wall to wall, a screen.
 
-Solenne knew the screen. Every chapel in the Heights had one. A lattice of black iron, fine as lace, from the floor to the height of a man's head, worked in the shape of a sun with its rays going out. In the old Church, before the Fracture, the Altar sisters had knelt behind it at the night office and sung the response to the Patriarch's prayer, so that he would hear it come from the place where the Light was, and not from a woman's mouth. *The Light gives the answer.* It had been beautiful. She had knelt behind a screen like it herself, at nine, in her first year in the Sky Choir, and sung the response at the Patriarch's night office in the old Basilica, and seen through the iron lace the back of his white head bowed over the kneeler.
+Solenne knew the screen. Every chapel in the Heights had one. A lattice of black iron, fine as lace, from the floor to the height of a man's head, worked in the shape of a sun with its rays going out. In the old Church, before the Fracture, the Altar sisters had knelt behind it at the night office and sung the response to the Patriarch's prayer, so that he would hear it come from the place where the Light was, and not from a woman's mouth. *The Light gives the answer.* It had been beautiful. She had knelt behind a screen like it herself, at nine, in her third year in the Sky Choir, and sung the response at the Patriarch's night office in the old Basilica, and seen through the iron lace the back of his white head bowed over the kneeler.
 
 There were no Altar sisters behind it now. She could hear that there was nobody behind it at all.
 
@@ -1263,7 +1271,7 @@ Heavy cream paper. Folded in three. A seal of plain grey wax, broken, with no de
 
 He looked up at her.
 
-She had seen him before. Seven years ago. On the riser, the first morning, behind the Patriarch, carrying the book while the old man went along the rows to bless them. She had not known his name then. She knew it now, because the old man had said it in the nave. *Placidus. He's been my reader for thirty years.* He had written a book once, before the Fracture. *On the Constancy of the Light.* There had been a copy of it in her mother's house.
+She had seen him before. Seven years ago. On the riser, the first morning, behind the Patriarch, carrying the book while the old man went along the rows to bless them. She had not known his name then. She knew it now, because the old man had said it in the nave. *Placidus. He's been my reader for twenty years.* He had written a book once, before the Fracture. *On the Constancy of the Light.* There had been a copy of it in her mother's house.
 
 He did not get up. He did not cover the letter. He knelt on his cushion behind the screen with the blade of lamplight on his knees and looked at her, at the wings and the copper and the two lines cut down her face. And she watched him understand that it was over. She heard it. His breath went out of him, all of it, the way a breath goes out at the end of a very long phrase. And did not come back in for a long time.
 
@@ -1734,11 +1742,11 @@ The barge went down into the grey with sixty children in its well and nine feet 
 
 Seraphina came down at the seventh hour with the seven.
 
-Lyra heard them before she saw them. Everybody did. The whole gallery heard it, and turned. Down the last ladder from the first tier, slowly, out of the dark of the hanging houses: a line of seven people in white robes with their hands on each other's shoulders, singing. One note. Rising. Lifting at the end. And beside them, with a borrowed coat over her shirt and a god's bone held up in both hands, Seraphina Aubade. She had gone back up for them from the chime-house, after the priest began to ring, and brought them down from the ninth tier through the white in her shadow, on the stair and the ladders, a tier at a time, through the dead hour, when the line came down past the second. Solenne was on the Pilgrim Chain with an old man in her arms. So Seraphina had sung them the lead of the morning hymn herself, in her own voice, the way she had sung it at six on a bench under the great east window, and they had got up off the floor of the nave and followed her.
+Lyra heard them before she saw them. Everybody did. The whole gallery heard it, and turned. Down the last ladder from the first tier, slowly, out of the dark of the hanging houses: a line of seven people in white robes with their hands on each other's shoulders, singing. One note. Rising. Lifting at the end. And beside them, with a borrowed coat over her shirt and a god's bone held up in both hands, Seraphina Aubade. She had gone back up for them from the chime-house, after the priest began to ring, and brought them down from the ninth tier through the white in her shadow, on the stair and the ladders, a tier at a time. Solenne was on the Pilgrim Chain with an old man in her arms. So Seraphina had sung them the lead of the morning hymn herself, in her own voice, the way she had sung it at six on a bench under the great east window, and they had got up off the floor of the nave and followed her.
 
 The Tiers on the gallery stood back from them.
 
-Not afraid. Lyra saw that. The Tiers did not step back the way the woman with the baby had pulled it out of the priest's shadow. They stood back the way you stand back for a procession. They had left bread on the line for these seven for seven weeks. They had drawn them, on scraps of paper, with crayons. A black shape with wings. Seven white ones.
+Not afraid. Lyra saw that. The Tiers did not step back the way the woman with the baby had pulled it out of the priest's shadow. They stood back the way you stand back for a procession. They had left bread on the line for these seven for five weeks. They had drawn them, on scraps of paper, with crayons. A black shape with wings. Seven white ones.
 
 Seraphina brought them along the gallery to Lyra and stopped.
 
@@ -1761,6 +1769,10 @@ Then she took the slate from round her neck. She turned it to the back, the clea
 Seraphina read it.
 
 "Yes," she said. "She asked him. *Do you want to go.*" She shut her eyes. "He said nobody had ever asked him that either."
+
+Then she took the chalk out of Lyra's hand and wrote the rest herself, because she could not say it.
+
+*THE CHAIN'S SHADOW WENT. IN THE DAWN BREATH. IT DOES NOT ONLY COME DOWN THE CITY. IT COMES INTO THE SHADE.*
 
 ---
 
@@ -1790,9 +1802,9 @@ Hap Tolland put his veiled head over the rail of the *Small Hours*.
 
 ---
 
-Lyra did not see the priest go down. She would learn afterward how it was done. Seraphina told her, on the scree, in the night, and Ignatius did not.
+Lyra saw the crimson, and thought the Church had come to close a chain. She had taken three steps toward it when Brenna said, "Leave them." She would learn afterward what it was. Seraphina told her, on the scree, in the night, and Ignatius did not.
 
-He had come down from the chime-house at the sixth hour, with Lucan Ostrel and forty Flambeaux in a ring of fire, leaving the rest of the second chapter to hold the bell and the ladder-heads. And at the foot of the last ladder, on the Keel Docks, he had stopped. He had stood there, in his brown coat with the white hand bare, and looked down through the gratings of the docks at the nine chains going down into the grey.
+The priest had come down from the chime-house at the sixth hour, with Lucan Ostrel and forty Flambeaux in a ring of fire, leaving the rest of the second chapter to hold the bell and the ladder-heads. And at the foot of the last ladder, on the Keel Docks, he had stopped. He had stood there, in his brown coat with the white hand bare, and looked down through the gratings of the docks at the nine chains going down into the grey.
 
 And he had said to Ostrel, in his nave voice: *Who is at the bottom?*
 
@@ -1804,9 +1816,9 @@ And Ostrel had not had an answer.
 
 So the priest had gone down. First. Ahead of everybody, on chain nine, at the far end of the gallery, at the sixth hour, before the first of the Tiers had reached the scree. And behind him on chain nine, three rungs apart, forty Flambeaux in crimson with their censers on their backs, unlit, going down two thousand feet of rope into the grey in a line. And lowered after them, on a line from the coal-winch of a Church tender with its sun-disc painted out, in bundles of twenty, wrapped in black oilcloth, every processional canopy in the undercroft of the Basilica of the Pure Note.
 
-Two hundred and four of them. Black silk, on frames of light ash, each with four poles. The canopies the Church had carried two hundred choristers under up the Pilgrim Chain in Ashfall, at night, in a procession like a line of black mushrooms. The canopies it had carried up the chain every Dawnday for four hundred years, to the Altar, to the Vessel's stone.
+A hundred and ninety-six of them. Black silk, on frames of light ash, each with four poles. The canopies the Church had carried two hundred choristers under up the Pilgrim Chain in Ashfall, at night, in a procession like a line of black mushrooms. The canopies it had carried up the chain every Dawnday for four hundred years, to the Altar, to the Vessel's stone.
 
-*I have moved a procession of two hundred through the white at the dead hour,* Ignatius Crane had said to the Preceptor, at the foot of the ladder. *Under moving shade. Without losing a throat. I have done it twice a year for twelve years, Lucan, and you have stood beside me and watched me do it. That is the only thing I was ever good at that did not burn anybody.*
+*I have walked a procession of two hundred up the Pilgrim Chain twice a year for twelve years, Lucan, and the last seven of them through the white,* Ignatius Crane had said to the Preceptor, at the foot of the ladder. *At the dead hour. Under moving shade. Without losing a throat. You have stood beside me and watched me do it. That is the only thing I was ever good at that did not burn anybody.*
 
 *Give me the canopies.*
 
@@ -1824,7 +1836,7 @@ She could not see the line from the gallery. There was too much city in the way:
 
 The shade was thinning.
 
-She had seen it on the slate. Seraphina had written it for her at midnight, in the chandlery: *THE CHAIN'S SHADOW WENT. IN THE DAWN BREATH. IT DOES NOT ONLY COME DOWN THE CITY. IT COMES INTO THE SHADE.* She had read it and understood it and not understood it at all. She understood it now. She stood on the iron gallery at the tip of the city and watched the shade under Sol-Luminary go pale round nine chains with six thousand people on them.
+She had read it on the slate not a quarter of an hour ago. *IT COMES INTO THE SHADE.* She had understood it and not understood it at all. She understood it now. She stood on the iron gallery at the tip of the city and watched the shade under Sol-Luminary go pale round nine chains with six thousand people on them.
 
 And she heard the hands change.
 
@@ -1838,7 +1850,7 @@ She went to the edge of the gallery and looked down chain five.
 
 The line of the Tiers went down it into the paling grey, three rungs apart, as far as she could see. They had stopped. Not all. Many. She saw them stop. A man forty feet down, with his face against the chain, and his hands on the rope, not moving. A girl below him. A woman below her. Stopped. Not frozen. Not afraid. She knew what fear looked like on a rope; she had seen it on the Salt Stair. This was not fear.
 
-The woman forty feet down turned her face away from the chain and looked out, into the grey. Lyra saw her face. It was the face she had seen on the Shelf on people walking into the quiet. On Bridie Cole in the chair. On the Sounders, Kaelen had said, going down into the stone. It went soft.
+The woman forty feet down turned her face away from the chain and looked out, into the grey. Lyra saw her face. It was the face she had seen on the Shelf on people walking into the quiet. On Bridie Cole in the chair. It went soft.
 
 *Not pain. Ease. A soft white loosening, as if all the colour in her were a held breath.*
 
@@ -1862,11 +1874,11 @@ Nobody would hear it past the first twenty feet.
 
 She put her hand in her coat.
 
-She had carried it against her chest since Oakhaven, in the inside pocket of Hetty Bram's coat, next to the slate with the words for Kaelen. The last wind-reed in the Reach. A hand long, cut and bored and polished with handling. Pale gold, sugar-glass, clear as amber, with a single hole near one end. *The breath is the instrument. The reed is only so you know where to start.* She had been told to take it to the Organum. To find whatever god she could reach on the Longest Night and give it the note, so that it would know where to begin.
+She had carried it against her chest since Oakhaven, in the inside pocket of Hetty Bram's coat, next to the slate with the words for Kaelen. The last wind-reed above the ground in the Reach. A hand long, cut and bored and polished with handling. Pale gold, sugar-glass, clear as amber, with a single hole near one end. *The breath is the instrument. The reed is only so you know where to start.* She had been told to take it to the Organum. To find whatever god she could reach on the Longest Night and give it the note, so that it would know where to begin.
 
 She had not been told what the note was for. Not exactly. Ilse had not needed to say.
 
-On Lumina, in Ashfall, under two hundred throats holding the Pure Note at a god that was coming home to answer them, she had sung one note. Low, under theirs. A hundred and seventy-four. The tending note of the Reach. The song for a growing thing, which tells it it is held and can go on. She had sung it a hair under the Church's note so that the two of them made something that was not unison. The second note. *Go back to sleep.* And the white tide had stopped in the middle of the gulf and gone back.
+On Lumina, in Ashfall, under two hundred throats holding the Pure Note at a god that was coming home to answer them, she had sung one note. Low, under theirs. A hundred and seventy-four. The tending note of the Reach. The song for a growing thing, which tells it it is held and can go on. She had sung it far down under the Church's note, so that the two of them made something that was not unison. The second note. *Go back to sleep.* And the white tide had stopped in the middle of the gulf and gone back.
 
 The Tiers had been humming it since. Seraphina said. Under their breath, in the dark, the two notes. A child had been humming it on the walkway on Stasisday when they came up the ladders, and been hushed.
 
@@ -1904,7 +1916,7 @@ Lyra saw it. She would see it for the rest of her life. A girl's small open hand
 
 And the whole gulf under the city began to hum.
 
-Six thousand people on nine chains in a line two thousand feet long, every one of them humming the same note under the breath, on the same count, the way they had breathed. It came up out of the grey to her through the iron of the gallery and the soles of her boots and the bones of her hand on the rail. Low. Steady. Not the Church's note, flat and held. The other one. The one under it. The tending note, that you hum into a child's back to tell it that it is held. Nobody had taught it to them. Nobody had had to. They had heard it once, from a torn voice on an altar in the white, and kept it for seven weeks in the dark under their breath.
+Six thousand people on nine chains in a line two thousand feet long, every one of them humming the same note under the breath, on the same count, the way they had breathed. It came up out of the grey to her through the iron of the gallery and the soles of her boots and the bones of her hand on the rail. Low. Steady. Not the Church's note, flat and held. The other one. The one under it. The tending note, that you hum into a child's back to tell it that it is held. Nobody had taught it to them. Nobody had had to. They had heard it once, from a torn voice on an altar in the white, and kept it for five weeks in the dark under their breath.
 
 And on the gallery, at the eyes of the nine chains, and on the walkways and the ladders of the first and second tier coming down in their nine long lines, the twelve thousand who had not yet gone down took it from the six thousand who had. Under the breath. On the foot.
 
@@ -1946,7 +1958,7 @@ Brenna wrote it at the bottom of the slate, under the long columns of figures, a
 
 *Dawnday, the third: 31.*
 
-*Driftday, dead hr, the second: 9.*
+*Dawnday, dead hr, the second: 9.*
 
 She had been counting since Nullday. Every breath. Every tier. Every walkway where somebody had not woken, or would not go, or had gone back for something.
 
@@ -1954,7 +1966,7 @@ She had been counting since Nullday. Every breath. Every tier. Every walkway whe
 
 ---
 
-Solenne came back at the third hour after noon.
+Solenne came back at the first hour after noon.
 
 Lyra heard about it before she saw it, the way everybody in the Tiers heard everything: as a change in the silence. A ripple along the walkways of the first tier, the ones still waiting, a turning of heads. And then she came down the last ladder onto the Keel Docks, out of the white, barefoot, on her talons, with her broken wing dragging and her arms empty.
 
@@ -2002,17 +2014,17 @@ Solenne read it, and nodded, and did not say anything else.
 
 ---
 
-She went down chain five at the fourth hour after noon, when the line on the gallery had shortened to the last of the first tier.
+She went down chain five at the second hour after noon, when the line on the gallery had shortened to the last of the first tier.
 
 Brenna sent her. Brenna stood at the eye with the slate and said, in the murmur, *Cantor, you're no use to me up here now, they've got your note, go and be some use at the bottom*, and put a big hand on her shoulder. Not a push. A touch. *Now.*
 
 Lyra went onto the chain.
 
-She had climbed ladders all her life. Orchard ladders, the long ones you lean into the crown of an iron-bark oak at harvest; the rope ladder of the *Kestrel*; the iron rungs of the Shelf. She had never been on anything like it. Two thousand and eleven feet of black iron link, each a forearm long, with rope rungs knotted to it on either side, swinging, very slightly, all the time, with the weight of the people on it. Her burned hand would not close properly on the hemp. She held with the good one and hooked the burned wrist through each rung, and went down. *Hand, foot, hand.* Three rungs below the boots of a man she did not know. Three rungs above the head of a girl she did not know. Humming.
+She had climbed ladders all her life. Orchard ladders, the long ones you lean into the crown of an iron-bark oak at harvest; the rope ladder of the *Kestrel*; the iron rungs of the Shelf. She had never been on anything like it. Two thousand and eleven feet of black iron link, each a forearm long, with rope rungs knotted to it on either side, swinging, very slightly, all the time, with the weight of the people on it. The Quartermaster had tied two thousand and eleven knots. She did not think he had ever been told. Her burned hand would not close properly on the hemp. She held with the good one and hooked the burned wrist through each rung, and went down. *Hand, foot, hand.* Three rungs below the boots of a man she did not know. Three rungs above the head of a girl she did not know. Humming.
 
-She hummed it too. She found she could. Not a voice. Breath through the torn place, on the out-breath, the shape of a note without the note. It did not hurt. It was the first sound she had made in two months that did not hurt.
+She hummed it too. She found she could. Not a voice. Breath through the torn place, on the out-breath, the shape of a note without the note. It did not hurt. It was the first sound she had made since Lumina that did not hurt.
 
-She went down through the grey under the city for an hour and a half. She did not look up and she did not look down. She looked at the black iron in front of her face and the rope in her good hand, and breathed on the foot, and hummed. Above her, the soles of a man's boots. Below her, the top of a girl's head, with a black cloth bundle on her back and a red ribbon in her hair. Every link of the chain had been broken out of a dead grating or a stair-rail on the dead tiers at night by somebody who had leaned out too far, and welded, and hung, one a night, for seven years.
+She went down through the grey under the city for an hour. She did not look up and she did not look down. She looked at the black iron in front of her face and the rope in her good hand, and breathed on the foot, and hummed. Above her, the soles of a man's boots. Below her, the top of a girl's head, with a black cloth bundle on her back and a red ribbon in her hair. Every link of the chain had been broken out of a dead grating or a stair-rail on the dead tiers at night by somebody who had leaned out too far, and welded, and hung, for seven years.
 
 She thought, about half-way down, that she was climbing down the inside of somebody's arithmetic. Brenna's husband's. A link a night.
 
@@ -2036,7 +2048,9 @@ And in the wedge, the procession.
 
 It went up the gulf floor from the foot of the chains to the notch of the pass, three miles, in a line. A line ten people wide and as long as the gulf, walking. Each in the shade of the one ahead. The line bent as the wedge bent. It curved up the scree to keep to the middle of the shade, the way a river keeps to the bottom of a valley. And along both edges of it, all the way up the gulf, like a hedge, like a row of black trees on either side of a road: the canopies.
 
-Two hundred and four of them. Black silk on frames of light ash, each one carried on four poles by four people. Flambeaux in crimson, and Tiers men in black, and Tiers women, and here and there a child, too small, holding one corner of a pole with both hands. They walked at the edges of the procession, on the side of the wedge where the shade was narrowing. And when the edge of the wedge swung in over the column, as it did, slowly, all afternoon, the canopies were there. The people under the edge of the shade walked under black silk instead, and did not stop walking, and the canopies moved with them, and the edge of the wedge went over the canopies, and the light lay on the black silk and could not get through.
+A hundred and ninety-six of them. Black silk on frames of light ash, each one carried on four poles by four people. Flambeaux in crimson, and Tiers men in black, and Tiers women, and here and there a child, too small, holding one corner of a pole with both hands. They walked at the edges of the procession, on the side of the wedge where the shade was narrowing. And when the edge of the wedge swung in over the column, as it did, slowly, all afternoon, the canopies were there. The people under the edge of the shade walked under black silk instead, and did not stop walking, and the canopies moved with them, and the edge of the wedge went over the canopies, and the light lay on the black silk and could not get through.
+
+Along the edge of the light, keeping pace with them, the air jittered. Hounds. A great many of them. Pacing. Not one had crossed into the white.
 
 She stood at the foot of chain five and looked at it for a long time.
 
@@ -2056,11 +2070,11 @@ He did not know that was what he was doing. She saw that at once. He would have 
 
 And his face—
 
-She had seen Ignatius Crane's face in the white room at Oakhaven, with the censer, when she was flattened onto a hundred and seventy-four with a wire in a fold of her skin. She had seen it in the doorway of her cell in Ashfall, with the fire guttering. She had seen it in the reed-hall at Reedside in Hetty Bram's apron, with a spoon, saying nothing. She had never seen it like this.
+She had seen Ignatius Crane's face in the vault at Oakhaven, with the censer, when she was flattened onto a hundred and seventy-four with a wire in a fold of her skin. She had seen it in the doorway of her cell in Ashfall, with the fire guttering. She had seen it in the reed-hall at Reedside in Hetty Bram's apron, with a spoon, saying nothing. She had never seen it like this.
 
 It was lit.
 
-Not with fire. There was no fire in him; there had not been since Lumina. With the other thing. The thing she had seen in old men in the orchard choir on the Longest Night, when the tune was going well and everyone was on the note. He was good at it. He was so good at it. He had moved processions through the white for twelve years and he knew exactly what he was doing and he was doing it perfectly, and eighteen thousand people were walking past him under black silk out of a city that was being eaten by the light, and not one of them was going pale.
+Not with fire. There was no fire in him; there had not been since Lumina. With the other thing. The thing she had seen in old men in the orchard choir on the Longest Night, when the tune was going well and everyone was on the note. He was good at it. He was so good at it. He had moved processions through the white for seven years and he knew exactly what he was doing and he was doing it perfectly, and eighteen thousand people were walking past him under black silk out of a city that was being eaten by the light, and not one of them was going pale.
 
 He was happy.
 
@@ -2080,21 +2094,25 @@ Seventeen had gone at the bottom. Lyra heard it from a Tiers woman with a corner
 
 *If the one below you stops, wait.* There was nothing in the drill for the bottom. Brenna had said so. *You only get to do the bottom once.*
 
+The woman on the next pole was not Tiers. She had on the grey apron of the dye-works at Oakhaven. They had put her on a bench at the Malting, she told Lyra, with her bundle between her feet, and when the bell started ringing she had got up and run, and she did not think she had properly sat down since.
+
 She reached the pass at the second hour of the night.
 
 It was a notch in the peaks at the head of the gulf, a saddle of rock and old snow between two white shoulders, and beyond it the long valley going down north and west toward the foothills, out of the white, into the ordinary dark. The *Small Hours* was there, moored to the rocks with her bag half-vented, and the coal-barge, and a dozen others, and the barge with the six balloons. She saw the Aegis standing in its well with sixty children asleep round its feet in black blankets, with its helm bowed and the rosy light in its slot, humming. And on the saddle, the Tiers, coming up out of the gulf in their long line under the last canopies, ten wide, and going over.
 
 And at the top of the saddle, under a canopy of his own that he had set up there himself on four poles wedged in the rocks, Ignatius Crane. Counting.
 
-He touched each person on the shoulder as they went past him. The way the ladder-masters had. *Now.* And made a mark on a board on his knee with a lump of chalk from the Basilica's vestry. Four strokes and a bar.
+He touched each person on the shoulder as they went past him. The way the ladder-masters had. *Now.* And made a mark on a board on his knee with a lump of chalk from the Basilica's vestry. Four strokes and a bar. The board had been begun in the morning, in Lucan Ostrel's hand. The priest had taken it from him at dusk, and gone back down the line of those already over, and through the ships, and touched every one again, because he had not seen them.
 
 She did not go to him. She went down off the saddle onto the north side of the pass, into the ordinary dark, and found a rock, and sat on it, and turned round, and looked back at the city.
+
+There were seven white robes in a row on the lee side of the saddle, and Seraphina asleep sitting up against the end of them, with the Blade across her knees and her sister's wing over her. Past them stood the Flambeaux, with their censers lit. And past the Flambeaux the dark was moving.
 
 ---
 
 From the pass you could see all of it.
 
-The whole of Sol-Luminary hung over the gulf on its nine chains, a mile off, against the white, the way she had seen it from the deck of the *Small Hours* on Stasisday. The Spire behind it, a mile high, with the black crack down its side. And the city white. All of it. Every tier, every dome, every hanging house, from the rim at the top to the first tier at the bottom. White. Glowing very faintly, in the night, from nowhere, the way the Bleach glowed at the dead hour. Except at the very bottom.
+The whole of Sol-Luminary hung over the gulf on its nine chains, three miles off, against the white, the way she had seen it from the deck of the *Small Hours* on Stasisday. The Spire behind it, a mile high, with the black crack down its side. And the city white. All of it. Every tier, every dome, every hanging house, from the rim at the top to the first tier at the bottom. White. Glowing very faintly, in the night, from nowhere, the way the Bleach glowed at the dead hour. Except at the very bottom.
 
 At the very bottom, the tip of the cone, the Keel Docks, a small black point. And hanging from it, nine threads.
 
@@ -2106,17 +2124,17 @@ The *Small Hours*'s master came and stood beside her rock with his veil down.
 
 Lyra did not answer. She had no slate free. Both her hands were round her knees.
 
-"She sent the harbourmaster down an hour since," said Hap Tolland. "On nine. I took her off the scree myself. She told me to tell you." He was quiet for a moment. "Brenna said to tell the Cantor she was right about the reed."
+"She sent the harbourmaster down an hour since," said Hap Tolland. "On nine. I took her off the scree myself. There's three hundred and six won't come. Brenna's been round every door since dusk. She said she'd ask them each the once more." He was quiet for a moment. "And she said to tell the Cantor she was right about the reed."
 
 ---
 
 The dead hour came, and the city breathed out.
 
-She felt it from the pass. She would not have thought you could, a mile off, through rock. She felt it through the rock under her and through the soles of her boots: the long slow sigh going out through every stone of Sol-Luminary, outward, down. And on the saddle above her, at the top of the pass, under the canopies, eighteen thousand people who had come out of that stone felt it too. She heard them. Not a sound. A stillness. Every one of them stopping, at once, wherever they were, to feel the city they had lived under for seven years breathe out without them.
+She felt it from the pass. She would not have thought you could, three miles off, through rock. She felt it through the rock under her and through the soles of her boots: the long slow sigh going out through every stone of Sol-Luminary, outward, down. And on the saddle above her, at the top of the pass, under the canopies, eighteen thousand people who had come out of that stone felt it too. She heard them. Not a sound. A stillness. Every one of them stopping, at once, wherever they were, to feel the city they had lived under for seven years breathe out without them.
 
 And somebody, on the saddle, began to hum.
 
-A hundred and seventy-four. Under the breath. And the people round them took it up, and the people round them, the way it had gone down the chains in the morning, until the whole long line of the Tiers on the saddle of the pass was humming the tending note into the dark over the gulf, toward the city, toward the threads hanging from the bottom of it.
+A hundred and seventy-four. Under the breath. And the people round them took it up, and the people round them, the way it had gone down the chains in the morning, until the whole long line of the Tiers on the saddle of the pass was humming the tending note into the dark over the gulf, toward the city, toward the threads hanging from the bottom of it. And every Flambeau on the saddle turned round and faced outward.
 
 She watched the Keel Docks go white.
 
@@ -2130,7 +2148,7 @@ And on chain one, two hundred feet below the tip, where the light was coming dow
 
 ---
 
-She could not have seen it. That was what she would think afterward. A mile off, at night, two thousand feet up, a person on a chain. She could not have seen it. But the light was round it now, white, glowing, and the shape was dark against the light, and she saw it.
+She could not have seen it. That was what she would think afterward. Three miles off, at night, two thousand feet up, a person on a chain. She could not have seen it. But the light was round it now, white, glowing, and the shape was dark against the light, and she saw it.
 
 It was climbing down.
 
@@ -2142,7 +2160,7 @@ The shape stopped.
 
 Lyra stood up.
 
-She did not know she had. She was standing on the rock on the north side of the pass with her good hand out, toward the city, a mile off, the way you put your hand out toward somebody on the far side of a river. Hap Tolland was beside her. She heard him make a sound under his veil.
+She did not know she had. She was standing on the rock on the north side of the pass with her good hand out, toward the city, three miles off, the way you put your hand out toward somebody on the far side of a river. Hap Tolland was beside her. She heard him make a sound under his veil.
 
 The shape on chain one was not moving. It had stopped two hundred feet below the white tip of the city, in the white, with the light round it. And as Lyra watched, it did something. A small movement. Something at its neck. Something taken off, over its head, and held out, away from the chain, into the air.
 
@@ -2154,7 +2172,7 @@ She watched the shape on the chain.
 
 It was paler. She could see that, even from the pass. The dark of it going grey against the white. Going lighter. The way the gull had gone, in Ashfall, that Vane had told them about on the *Kestrel*: paler, and then thin at the edges, so that you could see the light through it. She watched the light come through it. She watched a woman on a chain become a shape of a woman with the white showing through, two hundred feet below a city, hand on the rope.
 
-She did not go soft. Lyra would not have been able to see if she had, a mile off. But she would tell herself, for the rest of her life, that she had seen it, that she had seen it from the pass, and that Brenna Corliss's face had not gone soft. That she had stopped on the chain with her hand on the rope in the white and looked down the gulf toward the pass, toward the humming, with her one good eye and her milk-white one, and that her face had been exactly what it had been on the gallery at noon with the slate. Counting.
+She did not go soft. Lyra would not have been able to see if she had, three miles off. But she would tell herself, for the rest of her life, that she had seen it, that she had seen it from the pass, and that Brenna Corliss's face had not gone soft. That she had stopped on the chain with her hand on the rope in the white and looked down the gulf toward the pass, toward the humming, with her one good eye and her milk-white one, and that her face had been exactly what it had been on the gallery at noon with the slate. Counting.
 
 And then, very gently, like ash off a fire, there was nothing on chain one at all.
 
@@ -2164,7 +2182,7 @@ The chain swung, a little. Lighter.
 
 Nobody on the saddle stopped humming.
 
-Lyra stood on the rock with her hand out toward the city, and did not take it back, and the Tiers on the saddle hummed the tending note into the dark. And under it, from very far off, from the white city across the gulf, a mile away, she heard something stop.
+Lyra stood on the rock with her hand out toward the city, and did not take it back, and the Tiers on the saddle hummed the tending note into the dark. And under it, from very far off, from the white city across the gulf, three miles away, she heard something stop.
 
 She had heard it every hour since Stasisday. Since the *Small Hours* came up the valley under the Spire in the snow. Since Ashfall. Faint, steady, from the ninth tier, from the black tower that had gone white, from the shade-side stalls of the Basilica of the Pure Note: one note. Five hundred and twenty-eight. Flat. Unbroken. Held without a breath in it since the morning of the Fracture, by nine old people in white who had been too old for the riser, and an old canon with ink on his fingers who had sat down in the stalls beside them when the Flambeaux took the censers down to the ladder-heads, and had not been seen again.
 
@@ -2182,13 +2200,17 @@ She heard it. She would always say she had heard it, and that she was not glasse
 
 And then the question again.
 
+On the lee side of the saddle Marit Ferrand had lifted her head. She did not sing it back. Lyra saw the cords stand out in her neck.
+
+*Heard*, said Marit.
+
 ---
 
 At dawn on Memoryday the priest brought her the board.
 
 He came down off the saddle in his brown coat with the white hand bare and the board under his arm, and stood in front of her rock, and held it out. He did not say anything. He had not said anything to her since the reed-hall at Reedside. He held out the board, and she took it.
 
-Four strokes and a bar. Four strokes and a bar. Rows and rows of them, in chalk, the whole board, both sides, in a hand that had copied writs at the Organum when it was a boy. And at the bottom, a figure, and a line under it.
+Four strokes and a bar. Four strokes and a bar. Rows and rows of them, in chalk, the whole board, both sides, in two hands, and the second had copied writs at the Organum when it was a boy. And at the bottom, a figure, and a line under it.
 
 She looked at it for a long time.
 
@@ -2207,6 +2229,8 @@ The numbers were not the same. They were seventeen apart.
 She knew which seventeen. A family of five on a shoulder of grey rock, who had stepped out of the line a yard to let a canopy past. Six more behind them in the press. Six along three miles of scree, alone. Brenna had counted every soul who went onto a chain and every soul who went into a ship, and every one who let go in the dawn breath, and she had not been able to count the bottom. Nobody could. You only got to do the bottom once.
 
 She wrote under the figures, smaller:
+
+*306 ASKED. 306 NO.*
 
 *NOT ALL OF THEM.*
 
@@ -2239,7 +2263,7 @@ And you walked on in their shade.
 
 The arm had been breathing for three days.
 
-He had noticed it first on the night they left Fortis. Rootday, the dead hour, on the *Equity*'s deck, with the sleet coming sideways off the Titan's Spine and Tobiah asleep in the deckhouse with his ribs bound. Kaelen had been sitting with his back against the bulkhead and the sack on his arm, listening to the Keystone go on asking behind them. It was fainter with every mile. *Is it you? Is it you?* Like a voice calling after a cart that has already turned the corner.
+He had noticed it first on their last night at Fortis. The dead hour, on the *Equity*'s deck, at the Bastion's mast, with the sleet coming sideways off the Titan's Spine and Tobiah asleep in the deckhouse with his ribs bound. Kaelen had been sitting with his back against the bulkhead and the sack on his arm, listening to the Keystone go on asking under the mountain. *Is it you? Is it you?*
 
 And the glass had pulled.
 
@@ -2255,7 +2279,7 @@ It breathed again at dawn. And at the dead hour of Rootday night, and at dawn on
 
 *The Light*, he wrote on the beam. *Coming down. In breaths. Dawn and the dead hour. Like something breathing.*
 
-He looked at that for a while. He thought: *Lyra is there. Or near there. Going north to it with the sisters and the priest and Wren.* He held the thought up and turned it over the way he would turn a casting to look for flaws, and found that it was true, and that it was the shape of a thing that should have frightened him, and that it did not.
+He looked at that for a while. He thought: *Lyra is there. Or near there. Going south to it with the sisters and the priest and Wren.* He held the thought up and turned it over the way he would turn a casting to look for flaws, and found that it was true, and that it was the shape of a thing that should have frightened him, and that it did not.
 
 He filed it.
 
@@ -2263,7 +2287,7 @@ He filed it.
 
 They had three days in the air between the Bastion and the Caldera, and the *Equity* did not like any of them.
 
-She was a cutter. She had been built to carry Justiciar Corvan Lisle and thirty men at speed across a plain in good weather, and she had been flown since then by a deaf bosun, a one-handed captain, a woman with violet eyes, and two engineers. Her number two cell had been leaking since the Shelf. Her trim had been wrong since Kaelen held her by the hawser at the edge of the world with a glass arm and Velocity in it. And the magnetic mist of the Peaks had got into her brass and would not come out; every fitting on her pulled a little to the north-east, toward the lodestone, so that the compass lay to it like a dog at a door, and Kaelen steered by the sun, and Tobiah swore.
+She was a cutter. She had been built to carry Justiciar Corvan Lisle and thirty men at speed across a plain in good weather, and she had been flown since then by a deaf bosun, a one-handed captain, a woman with violet eyes, and two engineers. Her number two cell had been leaking since the Shelf. Her trim had been wrong since Kaelen held her by the hawser at the edge of the world with a glass arm and Velocity in it. And the magnetic mist of the Peaks had got into her brass and would not come out; every fitting on her pulled a little astern, toward the lodestone, so that the compass lay to it like a dog at a door, and Kaelen steered by the sun, and Tobiah swore.
 
 Tobiah swore a great deal. Kaelen noticed it, and filed it, and understood it. The boy had not sworn on the Shelf. He had not sworn on the Tramway with Pennick's blood on the valves. He swore now, at the cell and the trim and the compass and the sleet, in a long flat steady stream of quarry language that he must have learned at fourteen on the night shift at Oakhaven. Kaelen understood that it was another blanket. That when the boy was swearing at the number two cell he was not looking at the man at the wheel.
 
@@ -2297,7 +2321,7 @@ And the sentence of Sable's was on a slate that had come up to him on the cutter
 
 *You said all seven. You meant all seven. I have checked the teams against the Anchors and you are two short. I am recording that I noticed.*
 
-So: Cinderhold. And then the Sandglass. And then, with whatever was left of the four days, the Organum, where an old man had asked him to come before the Longest Night and tell him he was wrong.
+So: Cinderhold. And then the Sandglass. And then, with whatever was left of the eleven days, the Organum, where an old man had asked him to come before the Longest Night and tell him he was wrong.
 
 *When you've heard the rest*, the old man had said, on the stair at Fortis. *Come and tell me.*
 
@@ -2389,7 +2413,7 @@ He told them the rest walking down.
 
 There was no other way to the bottom. The lifts were steam, and the steam had frozen in its pipes. They went down the public stairs from tier to tier, black basalt, worn into a trough in the middle by two hundred years of boots, with the frost on the treads that Kell told them not to touch.
 
-"*Frost scalds,*" he said, on the stair between Four and Five, and stopped, four, and went on. "*Since the summer, a little. Since Nullday, all of it. The Cold Burn, the Synod's surveyors called it, when it started in the Margin. Heat won't do what it's told. It goes the wrong way.*" He held up one of his scarred hands without looking at it. "*Fire freezes. Frost burns. Put your hand to a stove and you'll lose the skin to the cold. Put your hand to that rail and you'll come away blistered.*"
+"*Frost scalds,*" he said, on the stair between Four and Five, and stopped, four, and went on. "*Since the Screaming Year, a little. Since the summer, more. Since Nullday, all of it. The Cold Burn, the Synod's surveyors called it, when it got to the Margin. Heat won't do what it's told. It goes the wrong way.*" He held up one of his scarred hands without looking at it. "*Fire freezes. Frost burns. Put your hand to a stove and you'll lose the skin to the cold. Put your hand to that rail and you'll come away blistered.*"
 
 Tobiah, behind Kaelen, had his good hand an inch from the iron rail of the stair. He took it away.
 
@@ -2443,7 +2467,7 @@ Kell looked at her for a long moment. Then he looked at Kaelen, and shook his he
 
 Kaelen did not go on at once. He looked at the door.
 
-It was a plain door. Iron, riveted, painted black once and rusted brown at the edges. It was sealed: there was a bar across it, bolted into the basalt on either side, with a lead seal on the bar stamped with eleven small marks in a ring and one empty place. Somebody had painted words across the door, above the bar, in the square white capitals of a House notice. *SEALED BY ORDER OF THE ELEVEN HOUSES. 416.*
+It was a plain door. Iron, riveted, painted black once and rusted brown at the edges. It was sealed: there was a bar across it, bolted into the basalt on either side, with a lead seal on the bar stamped with ten small marks in a ring and one empty place. Somebody had painted words across the door, above the bar, in the square white capitals of a House notice. *SEALED BY ORDER OF THE ELEVEN HOUSES. 416.*
 
 And under that, small, scratched into the paint with something sharp, in a different hand, a hand used to scratching figures on metal:
 
@@ -2483,7 +2507,9 @@ It was good engineering. It was what you did with a machine that had lost its go
 
 "Yes," he said. "That'll do."
 
-Kell had been watching from the gallery mouth with his scarred hands folded over the empty grate on his breast. He did not say anything until Tobiah had the belt round Kaelen's waist and the line made fast to it and a turn taken round a rusted ring-bolt in the wall. Then he came and stood in front of Kaelen and looked at the lead.
+Nobody went to the Hearth but at dawn, Kell said. It had been the rule when there was a rule. So they waited, a day and most of a night, by a count that was only his. At the dead hour the arm breathed. Kaelen felt it sitting down, with his heels against the rock, and Tobiah looked at the marks the heels had made, and went on threading lead.
+
+Kell had been watching from the gallery mouth with his scarred hands folded over the empty grate on his breast. He did not say anything more until Tobiah had the belt round Kaelen's waist and the line made fast to it and a turn taken round a rusted ring-bolt in the wall. Then he came and stood in front of Kaelen and looked at the lead.
 
 "*In Fortis,*" he said, four, "*they'd call a man with that on him heavy.*"
 
@@ -2763,7 +2789,7 @@ Yusra al-Mahrek looked at him for a long moment. Then she laughed, once, softly,
 
 "Who did?"
 
-"*The man I told.*" She set the cup down. "*Seven years ago I told one person what I'm about to tell you. Only one. I didn't tell the Houses or the Collegium or my own daughter. I wrote it in a letter, and sent it to the Organum, to the only man in the world I thought might understand it. And he wrote back. Very kindly. In a small square hand.*" She looked at Kaelen's arm. "*He's written to me every month since. He told me in Ashfall that one day a man with a glass arm would come to the Sandglass to listen, and that I should tell him everything, because he'd want to know, and because the man in the Organum would rather it came from me.*"
+"*The man I told.*" She set the cup down. "*Seven years ago I wrote to one person to say that something was reading my Dial. Only one. I didn't tell the Houses or the Collegium or my own daughter. I sent it to the Organum, to the only man in the world I thought might understand it. And he wrote back. Very kindly. In a small square hand.*" She looked at Kaelen's arm. "*He's written to me every month since. He told me in Ashfall that one day a man with a glass arm would come to the Sandglass to listen, and that I should tell him everything, because he'd want to know, and because the man in the Organum would rather it came from me.*"
 
 Kaelen did not say anything.
 
@@ -2835,7 +2861,7 @@ They had come out into the kitchen. The light through the window had gone a deep
 
 The Dial-Keeper of Sandglass looked at him across her small kitchen.
 
-"*Go down,*" she said. "*And sit with it. At the dead hour. The Dial-Keepers used to. Every Longest Night. My grandmother told me. Before the Collegium decided it was superstition. You went down with a lamp and sat on the rim and watched the hands go round the year, so that the Dial would know somebody was watching.*" She was quiet for a moment. "*It's been a long time since anybody sat with it. I think that's why it keeps going to the window.*"
+"*Go down,*" she said. "*And sit with it. At the dead hour. The Dial-Keepers used to. Every Longest Night. My grandmother told me. Before the Collegium decided it was superstition. You went down with a lamp and sat on the rim and watched the hands go round the year, so that the Dial would know somebody was watching.*" She was quiet for a moment. "*It's been a long time since anybody sat with it on the Night. I think that's why it keeps going to the window.*"
 
 He opened his mouth to answer her.
 
@@ -2863,7 +2889,7 @@ And then his own mouth said, in a voice that was not his:
 
 "*Oh — it's lovely — listen — it's lovely, it's—*"
 
-A young man's voice. Light, and cheerful, and delighted, the way a man sounds when he has heard something wonderful across the water and wants the person beside him to hear it too. It came out of Kaelen's mouth, in Kaelen's breath, out of Kaelen's throat. It was not his voice. It was nobody he knew. He had heard it before, he thought. Somewhere. Once. He could not think where.
+A woman's voice. Low, and a little hoarse, and so glad that it was nearly laughing, the way a tired woman sounds when she has heard something wonderful across the water and wants the person beside her to hear it too. It came out of Kaelen's mouth, in Kaelen's breath, out of Kaelen's throat. It was not his voice. It was nobody he knew. He had heard it before, he thought. Somewhere. Once. He could not think where.
 
 "*—listen—*"
 
@@ -2905,7 +2931,7 @@ He wrote it on the beam that night, at the mast outside the dome, by lantern-lig
 
 *24 Frostmonth. Sandglass. The Dial reads one night. The 30th. Dead hour. Not past it.*
 
-*Receipt. Nine seconds no voice. Then a voice not mine. A young man. Cheerful. "It's lovely, listen." I think I have heard it before. I cannot think where.*
+*Receipt. Nine seconds no voice. Then a voice not mine. A woman. Tired. Glad. "It's lovely, listen." I think I have heard it before. I cannot think where.*
 
 He looked at it for a while.
 
@@ -3021,7 +3047,7 @@ He was quiet for a long time.
 
 "What does it mean?"
 
-*It means there's nobody left in the Basilica.* The voice did not change. A doctor at a bedside, reading a chart. *They would never have stopped while Severin lived. He'd never have let them. He'd have sat at the foot of the iron wall and held the note himself, in that voice of his that couldn't find a pitch to save its life, before he let it stop.* A breath. *I think Severin is dead.*
+*It means there's nobody left in the Basilica.* The voice did not change. A doctor at a bedside, reading a chart. *They would never have stopped while Severin lived. He'd never have let them. He'd have sat at the foot of the iron wall and held the note himself, in a voice that Placidus tells me couldn't find a pitch to save its life, before he let it stop.* A breath. *I think Severin is dead.*
 
 Kaelen did not say anything.
 
@@ -3031,17 +3057,23 @@ Kaelen did not say anything.
 
 The old man did not answer at once.
 
-*I was his correspondent,* he said at last. *He never once answered a letter himself. His reader did. A canon called Placidus Sorell, a very tired and very good man, who read my letters to him at the night office in the voice of God, because otherwise Severin would have walked into the white on the ninth night after the Fracture. I knew. I guessed it the first winter, from his sermons; they began to quote my letters, without the names. I let it stand.* A breath. *I'd do it again. He'd not have lived the winter.*
+*I was his correspondent,* he said at last. *He never once answered a letter himself. His reader did. I told you once that somebody in his house read my letters to him. I did not tell you his name. A canon called Placidus Sorell, a very tired and very good man, who read my letters to him at the night office in the voice of God, because otherwise Severin would have walked into the white on the ninth night after the Fracture. I knew. I guessed it the first winter, from his sermons; they began to quote my letters, without the names. I let it stand.* A breath. *I'd do it again. He'd not have lived the winter.*
 
 "And the last letter?"
 
 *I told him not to move them.* Very quietly. *The people under the city. The Tiers. Eighteen thousand of them. I wrote on Hearthday and told him it wouldn't hurt them, and that they'd be better at home in the shade they'd made than on a ladder over a drop in the dark.* A pause. *It won't hurt them. I've listened to the Light take a great many people. Nobody screams. I'm right about that. I've always been right about that.*
 
+*There was something under it yesterday, at dawn. Low. I thought it was the stone.*
+
+"It was a hundred and seventy-four," said Kaelen.
+
+*That's the Root's note. Not the Light's.* A pause. *How odd.*
+
 He was quiet again. When he spoke, it was more slowly.
 
 *I put his name at the top. I always did. My dear Severin. Placidus always left it out; he had to, or Severin would have known it wasn't the Light.* The bottle-sound, at the end of the breath. *I hope somebody read him the last one properly. That's all. I hope that before the end somebody read it to him with his name in it.*
 
-Kaelen sat in the snow with the question pouring through his arm and said nothing at all. There was nothing he knew that he could say. He did not know that a woman with broken wings had read it to him in a black chapel with his name in it. He did not know that the old man in the glass was wrong about the Tiers. He would know both later, on a slate, and he would think, reading them, of this moment: the old man asking him to hope, and him having nothing to hope with.
+Kaelen sat in the snow with the question pouring through his arm and said nothing at all. There was nothing else he knew that he could say. He did not know that a woman with broken wings had read it to him in a black chapel with his name in it. He did not know that the old man in the glass was wrong about the Tiers. He would know both later, on a slate, and he would think, reading them, of this moment: the old man asking him to hope, and him having nothing to hope with.
 
 "I'm sorry," he said. Because it was the kind of thing you said, and because he could see the shape of where it went.
 
@@ -3065,7 +3097,7 @@ He did not know how to say it. He did not have a word for it. He had a shape, an
 
 He shut his mouth.
 
-*Four days,* said the old man. *Come to the Organum. You've heard the rest now.*
+*Five days,* said the old man. *Come to the Organum. You've heard the rest now.*
 
 "Not all of them. Four. Mass and Heat and Time with my own glass, and the Light always. The others—"
 
@@ -3105,7 +3137,7 @@ He noticed that. He did not know what to do with it.
 
 The Organum came up out of the plain on the morning of Nullday, the twenty-sixth, the old rest-day. The day people feared.
 
-He had been there once. At twenty-seven, for his commission, in a new coat, in a hired carriage, on a summer morning, with every pipe in the city sounding the Arbiterium's welcome-chord for the new engineers of the year, seven of them in a row on the steps of the Choir-Hall, and the old men of the Consortium shaking their hands.
+He had lived in it for ten years. He had come up this road at seventeen, with a scholarship and one bag, and at twenty-five he had stood on the steps of the Choir-Hall for his commission, in a new coat, on a summer morning, with every pipe in the city sounding the writ that made him, and seven of them in a row, and the old men of the Consortium shaking their hands. After that he had gone back to his room over the chandler's, and inside a week he had stopped hearing it.
 
 It did not look like a city. It had never looked like a city. It looked like what it was: an instrument. A great organ the size of a town, laid out on the plain east of the Woods over the place where the eight roots of the world met under the ground. Its towers were pipes, tall and thin and grey, in ranks, seventeen hundred of them, from the little ones at the edge no higher than a house, through the great ranks of four hundred feet, to the giants round the Choir-Hall, six hundred feet, open at the top. Its streets ran between the ranks the way the walkways of an organ-loft run between the pipes. When the Synod spoke, the city played. Every decree, every writ, every verdict of the Arbiterium had a chord, and the chord sounded from the pipes over the whole of the plain, so that the farmers in the fields for twenty miles could hear the law being made.
 
@@ -3130,6 +3162,12 @@ Tobiah looked at him.
 "The Light's come down past the city," said Kaelen. "All of it. Sol-Luminary's white from top to bottom. I felt it go. If Lyra's alive, she's somewhere in the Heights, or near them, with whatever came out from under that city. And whatever she's doing, she'll be coming here. By the thirtieth. On foot, if she has to." He looked at the boy. "She'll need a ship. The *Kestrel*'s on the Coast. The *Equity*'s the only one."
 
 Tobiah did not move.
+
+"My mother's in the Tiers," he said.
+
+Kaelen looked for what went there.
+
+"I know," he said. "You told me. I should have said it differently."
 
 "Go to the Heights," said Kaelen. "Find her. Bring her here. And Seraphina, and the others, whoever's left. Bring them all."
 
@@ -3215,7 +3253,7 @@ Mass, the Keystone, a weight held an inch off the floor of the world, its questi
 
 Growth was different. He stopped in the street to listen to it. It was asking, like the others. Very faint, from very far off in the west, through the root under the Woods and the root under the plain. *Is it you.* But under the asking there was something else, the way under the Light's breath on Driftday there had been something else. A tune. Five notes, and a turn, and five again, lower, and a fall. All the way to the end. And then again. And beside it, so faint he could barely hear it, breath. Somebody breathing. Four counts in, a long fall out.
 
-He did not know who it was. He did not know the tune. He had known it once. He was sure of that. He had known it at eleven with his knees in the dirt of an orchard. He could not think what it was called.
+He did not know who it was. He knew the five notes; he had lain awake to them for years. He had never known there was a turn. He had never once heard it get to the end.
 
 And the Light. With nobody holding it. *Is it you? Is it the night?* And the space.
 
@@ -3233,7 +3271,7 @@ Not silence. Not the Quiet at the edge of the world, where his arm had gone dead
 
 He stood in it.
 
-He understood, standing there, why the Synod had drilled it first, in 413. Why the old man had wanted this city built over this place. You cannot make eight voices into one while there is a rest between them. You have to take the rest out first.
+He understood, standing there, why the old man had drilled it next, in 413, when the Light had hardly let go. Why he had wanted his Engine here, under this city, over this place. You cannot make eight voices into one while there is a rest between them. You have to take the rest out first.
 
 And he understood, standing in the rest under the Organum with seven gods asking on either side of him, that it was the same gap. The one on Tier Four, in Cinderhold, between two people in a frozen street, each waiting for the other's beat. The one at the Dial, the long hand standing for a breath beside *now*. The one in the Light's question, since the dead hour of Driftday.
 
@@ -3281,13 +3319,15 @@ They were half-way across when the city played.
 
 ---
 
-Not loud. He would remember that. He had heard the Organum play a writ at twenty-seven, the whole city at once, every pipe, a chord so loud it had shaken the coins in his pocket. This was not that. One rank of pipes, somewhere near the centre, very softly, one note, in the snow.
+Not loud. He would remember that. He had heard the Organum play a writ at twenty-five, the whole city at once, every pipe, a chord so loud it had shaken the coins in his pocket. This was not that. One rank of pipes, somewhere near the centre, very softly, one note, in the snow.
 
 He knew it.
 
 He had set it on a calibrator at the Conservatory at nineteen, the first morning of his first year in the bore-shops. The reference tone. The first figure in the first column of the method he had written at twenty-four, that the Conservatory had named after him, that the Arbiterium had improved in a small square hand and the Synod had used to drill the Light. The tone every engineer in the Consortium tuned to before they touched a bore. The first pitch of the Vance Sequence.
 
-The old man had had it played for him. As a courtesy. A welcome. The way you play a guest's own anthem when he comes into the hall.
+The window over the chandler's was dark. He had counted along to it without meaning to.
+
+The old man had had the note played for him. As a courtesy. A welcome. The way you play a guest's own anthem when he comes into the hall.
 
 It was exactly in tune.
 
