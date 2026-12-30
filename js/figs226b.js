@@ -335,7 +335,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       const BEAT = [{ wpn: AT_PORT, edge: -0.7, headPitch: 0.08, roll: 0.1 }, { wpn: Object.assign({}, LEVEL, { M: [-14, 20, 84], d: [-0.86, 0.14, 0.5] }), edge: -0.85, headPitch: 0.1, roll: 0.1, lean: 0.05 }, { wpn: LEVEL, edge: -1, headPitch: 0.14, roll: 0.1, lean: 0.1, fwd: 2 }];
       // about: the halberd goes down on his right shoulder and lies out behind him; and the free hand is held out from his left side, low and open
       const HAND = { to: [31, 9, 70], pole: [0.7, -0.5, -0.3] }, SLOPE = W([-20, 17, 98], [-0.16, -0.94, 0.3], 0, 20, 34), OUT = W([-26, 8, 92], [-0.97, -0.22, 0.06], 0, 20, 34), PAST = W([-18, 20, 88], [-0.5, 0.86, 0.02], 0, 20, 30);
-      const DOWN = { wpn: SLOPE, edge: -1.05 }, WOUND = { wpn: SLOPE, edge: -1.05, twC: -0.22, turn: 0.12 }, ROUNDED = { wpn: OUT, edge: -1, twC: -0.1, turn: 0.05 }, OVER = { wpn: PAST, edge: -0.9, twC: 0.28, turn: -0.18, lean: 0.06 };
+      const DOWN = { wpn: SLOPE, edge: -0.65 }, WOUND = { wpn: SLOPE, edge: -0.65, twC: -0.22, turn: 0.12 }, ROUNDED = { wpn: OUT, edge: -1, twC: -0.1, turn: 0.05 }, OVER = { wpn: PAST, edge: -0.9, twC: 0.28, turn: -0.18, lean: 0.06 };
       const tread = (u, o) => step(u, Object.assign({ armL: HAND, headYaw: 0.2, roll: 0.16 }, o));
       // stopped in the middle of a pace: one foot up before him, and not yet down
       const HUNG = (o) => S(Object.assign({ wpn: W([-20, 18, 74], [0.05, 0.3, 0.95], 0, 20, 0), edge: -0.7, armL: { to: [27, 12, 68], pole: [0.6, -0.6, -0.3] }, lean: 0.26, fwd: 7, headPitch: 0.1, legL: { a: 1.05, k: 1, f: 0.2 }, legR: { a: -0.05, k: 0.07, f: 0 } }, o));
