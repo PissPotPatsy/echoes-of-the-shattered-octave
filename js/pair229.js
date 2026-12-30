@@ -33,17 +33,17 @@
 const PAIR229 = (() => {
   if (typeof partyTick !== 'function') return null;
   const B = {
-    every: 1.3, reach: 1.0, over: 0.5, pace: 2.4,                 // his blow: how often, how near he goes, how far off it still lands, his walk (all but `over` js/party.js's own)
+    every: 1.3, reach: 1.0, over: 0.5, pace: 2.4, arm: 0.7,       // his blow: how often, how near he goes, how far off it still lands, his walk (all but `over` js/party.js's own); and the last step in, to where his arm reaches it
     BLOW: { through: [0.68, 0.357], above: [0.70, 0.4375], back: [0.66, 0.357], knee: [0.80, 0.4375], drink: [1.5, 0.6] },   // seconds, and the part of it at which it lands: where the picture has it land (js/figs229a.js MARKS); what he drinks is gone a moment after his hand is on it
     large: 1.2, last: 8, hold: 0.3,                               // what is large; health that is one blow (and half his level); from where in it the thing is held
-    look: 1.6, calm: 0.5, breaks: 4.5,                            // looks at the arm; so long after the last of them; not if you are further off than this
-    RUN: { far: 7, time: 0.5, slow: 5, fast: 12, stop: 0.95, most: 0.9, step: 0.12, near: 0.63, drop: 0.5, hit: [0.7, 0.3125], lands: 1.6, back: 5, wide: 3, reel: 1.5 },
-    BET: { from: 7, near: 1.7, out: 1.0, side: 0.5, far: 1.9, dur: 0.6, sp: 3.6, again: 8 },
+    look: 1.6, calm: 0.5, breaks: 6.5,                            // looks at the arm; so long after the last of them; not if you are further off than this
+    RUN: { far: 7, time: 0.5, slow: 5, fast: 12, stop: 0.78, most: 0.9, step: 0.12, near: 0.63, drop: 0.5, hit: [0.7, 0.3125], lands: 1.6, back: 5, wide: 3, reel: 1.5 },
+    BET: { from: 7, near: 2.2, out: 1.45, side: 0.5, far: 3.6, dur: 0.5, most: 1.0, sp: 4.6, again: 8 },   // (out in front of you, a little to one side, and not over your sight)
     lock: 3, fight: 10, hurt: 0.5, beat: 0.1, low: 0.35,
     sits: 6, string: [19, 5],
     whistle: [0.8, 1.1], sing: [2.6, 1.4], breathe: 1.6, close: 1.15, waits: 1.4, drop: 0.9, behind: 1.9, dropAgain: 10,
     down: 0.9, gone: 1.5,
-    RING: { comes: 1.2, from: 7.5, arrives: 0.22, stop: 0.95, yard: 0.95 },
+    RING: { comes: 1.2, from: 7.5, arrives: 0.4, stop: 0.8, side: [0.45, 0.95], yard: 0.95 },
   };
   const TX = {
     noWay: 'Kaelen looks for a way to it, and there is none he can run.',
@@ -103,7 +103,7 @@ const PAIR229 = (() => {
     if (!b.hit && b.mv === 'drink' && ok && b.t >= b.dur * B.hold && d <= B.reach + B.over) o.stun = Math.max(o.stun || 0, 0.12);   // (his hand is on it, and it is held)
     if (!b.hit && b.t >= b.at) lands(e, s);
     if (b.t >= b.dur || (b.hit && ok && d > B.reach + 0.3 && b.t >= b.at + 0.15)) { s.blow = null; if (b.t < b.dur) stop(e, b.mv); }
-    return !b.hit && ok && d > B.reach * 0.9 ? goes(e, s, o, dt, { face }) : { face };
+    return !b.hit && ok && d > B.arm + 0.12 * Math.max(0, (o.scale || 1) - 1) ? goes(e, s, o, dt, { face }) : { face };
   }
 
   // ---------------------------------------------------------------- Dissonant Blade: the ground he runs over
@@ -121,7 +121,7 @@ const PAIR229 = (() => {
   // the next step of `s` toward (tx, ty): round a person, and stopped by anything else. [x, y] or null
   function strideTo(e, foe, near, x, y, tx, ty, s) {
     const a = Math.atan2(ty - y, tx - x), d = hyp(tx - x, ty - y), go = (b, n) => bars(e, foe, near, x, y, x + Math.cos(b) * n, y + Math.sin(b) * n), ahead = Math.min(0.6, Math.max(s, d - B.RUN.stop));
-    let k = Math.max(go(a, s), go(a, ahead)); if (k === 2 && go(a, s) === 2) return null; if (k !== 1) return [x + Math.cos(a) * s, y + Math.sin(a) * s];
+    const k = go(a, s); if (k === 2) return null; if (!k && go(a, ahead) !== 1) return [x + Math.cos(a) * s, y + Math.sin(a) * s];
     for (const w of [0.4, 0.8, 1.15, 1.5, 1.85, 2.3]) for (const q of [1, -1]) if (!go(a + q * w, s) && !go(a + q * w, 0.5)) return [x + Math.cos(a + q * w) * s, y + Math.sin(a + q * w) * s];
     return null;
   }
@@ -175,6 +175,13 @@ const PAIR229 = (() => {
     } return null;
   }
 
+  // two strides to get there, as he got to her at the Boar (l.1582), round you if he was behind you; and then he stands in the way of it a moment
+  function across(e, s, foe, dt) {
+    const N = B.BET, b = s.bet, d = hyp(b.x - e.x, b.y - e.y), face = foeOk(b.foe) ? Math.atan2(b.foe.y - e.y, b.foe.x - e.x) : null; b.t += dt; if (!foeOk(b.foe) || (foe && hyp(foe.x - e.x, foe.y - e.y) <= B.reach + 0.4)) return null;
+    if (b.at == null) { if (d <= 0.15) { b.at = b.t; act(e, 'between', { dur: N.dur }); } else { if (b.t > N.most) return null; const n = strideTo(e, b.foe, around(e, b.foe), e.x, e.y, b.x, b.y, Math.min(d, 0.12)); return n ? { x: e.x + (n[0] - e.x) * Math.min(4, d / 0.12), y: e.y + (n[1] - e.y) * Math.min(4, d / 0.12), sp: N.sp } : null; } }
+    return b.t - b.at < N.dur ? { face } : null;
+  }
+
   // ---------------------------------------------------------------- each step, asked by js/party.js before its own walking
   function tick(e, foe, dt, o) {
     const P = G.party, s = of(e); s.t += dt;
@@ -188,15 +195,15 @@ const PAIR229 = (() => {
     if (s.lock > 0) { if ((s.lock -= dt) <= 0) { s.lock = 0; stop(e, 'lock'); } return { }; }
     if (s.run) return runs(e, s, dt);
     const P = G.party, waits = P.order === 'wait' && !foe && !low(); s.wait = waits ? s.wait + dt : 0; pic('keep', e, low() ? 'hum' : s.wait > B.sits ? 'sit' : null);
-    if (waits && s.wait > B.sits + 4 && (s.str -= dt) <= 0) { s.str = B.string[0]; act(e, 'string', { dur: B.string[1] }); } else if (!waits && !s.str) stop(e, 'string'); if (!waits) { if (s.str) stop(e, 'string'); s.str = 0; }
+    if (waits && s.wait > B.sits + 4 && (s.str -= dt) <= 0) { s.str = B.string[0]; act(e, 'string', { dur: B.string[1] }); } if (!waits && s.str) { stop(e, 'string'); s.str = 0; }
     if (s.blow) return swings(e, s, dt, foe);
     if (P.order === 'quiet') { s.fought = false; s.look = 0; stop(e, 'look'); return null; }
     s.betT -= dt;
-    if (s.bet) { const b = s.bet; b.t += dt; const d = hyp(b.x - e.x, b.y - e.y), face = foeOk(b.foe) ? Math.atan2(b.foe.y - e.y, b.foe.x - e.x) : null; if (b.t < B.BET.dur && (!foe || hyp(foe.x - e.x, foe.y - e.y) > B.reach + 0.4)) return d > 0.12 ? { x: b.x, y: b.y, sp: B.BET.sp, face } : { face }; s.bet = null; stop(e, 'between'); }
-    if (s.betT <= 0) { s.betT = 0.15; const b = between(e, s); if (b) { s.bet = b; s.betT = B.BET.again; st.steps++; act(e, 'between', { dur: B.BET.dur }); return { x: b.x, y: b.y, sp: B.BET.sp }; } }
+    if (s.bet) { const r = across(e, s, foe, dt); if (r) return r; s.bet = null; stop(e, 'between'); }
+    if (s.betT <= 0) { s.betT = 0.15; const b = between(e, s); if (b) { s.bet = b; s.betT = B.BET.again; st.steps++; const r = across(e, s, foe, 0); if (r) return r; } }
     if (foe) { s.calm = 0; if (s.look) { s.look = 0; stop(e, 'look'); } return blows(e, s, foe, Math.sqrt((foe.x - e.x) ** 2 + (foe.y - e.y) ** 2), dt); }
     if (s.look > 0) { if ((s.look -= dt) > 0 && o.d < B.breaks) return { }; s.look = 0; stop(e, 'look'); return null; }
-    if (s.fought && (s.calm += dt) >= B.calm) { s.fought = false; s.calm = 0; if (o.d < B.breaks) { s.look = B.look; st.looks++; act(e, 'look', { dur: B.look }); return { }; } }
+    if (s.fought) { if (o.d >= B.breaks) s.fought = false; else if ((s.calm += dt) >= B.calm) { s.fought = false; s.calm = 0; s.look = B.look; st.looks++; act(e, 'look', { dur: B.look }); } if (s.look || s.fought) return { }; }   // (he stays where it ended)
     return null;
   }
   function lyra(e, s, foe, dt, o) {
@@ -245,12 +252,12 @@ const PAIR229 = (() => {
     const N = B.RING; if (!thing || w > N.comes || !(w > 0) && !R1) return;
     if (!R1) {
       const a0 = Math.atan2(thing.y - RING.by, thing.x - RING.bx); let at = null;
-      for (let r = N.from; r > 3 && !at; r -= 0.75) for (const q of [0, 0.2, -0.2, 0.4, -0.4, 0.6, -0.6]) { const x = thing.x + Math.cos(a0 + q) * r, y = thing.y + Math.sin(a0 + q) * r; if (!G.map.isBlocked(x | 0, y | 0)) { at = [x, y]; break; } } if (!at) return;
+      for (let r = N.from; r > 3 && !at; r -= 0.75) for (const q of [1, -1, 1.5, -1.5, 0.5, -0.5, 0].map((k) => k * N.side[0])) { const x = thing.x + Math.cos(a0 + q) * r, y = thing.y + Math.sin(a0 + q) * r; if (!G.map.isBlocked(x | 0, y | 0)) { at = [x, y, q < 0 ? -1 : 1]; break; } } if (!at) return;
       const e = hydrate({ kind: 'deco', sprite: 'kaelen', x: at[0], y: at[1], scale: 1, solid: false, nopick: true, transient: true }); e.solid = false; e.m229ring = true; e.facing = Math.atan2(thing.y - at[1], thing.x - at[0]); G.ents.push(e);
-      R1 = { e, x: at[0], y: at[1], w, mate: null }; const m = partyEnt(); if (m && G.party && G.party.id === 'kaelen' && !m.hidden) { m.hidden = true; R1.mate = m; } act(e, 'run', { dur: 0.5, loop: true });
+      R1 = { e, x: at[0], y: at[1], k: at[2], w, mate: null }; const m = partyEnt(); if (m && G.party && G.party.id === 'kaelen' && !m.hidden) { m.hidden = true; R1.mate = m; } act(e, 'run', { dur: 0.5, loop: true });
     }
-    const e = R1.e, u = clampN((R1.w - w) / Math.max(0.01, R1.w - N.arrives), 0, 1), a = Math.atan2(R1.y - thing.y, R1.x - thing.x), tx = thing.x + Math.cos(a) * N.stop, ty = thing.y + Math.sin(a) * N.stop;
-    e.x = R1.x + (tx - R1.x) * u; e.y = R1.y + (ty - R1.y) * u; e.facing = a + Math.PI; if (w <= N.arrives && !R1.up) { R1.up = true; stop(e); act(e, 'strike', { dur: B.RUN.hit[0], hold: true }); }
+    const e = R1.e, u = clampN((R1.w - w) / Math.max(0.01, R1.w - N.arrives), 0, 1), a = Math.atan2(thing.y - RING.by, thing.x - RING.bx) + N.side[1] * R1.k, tx = thing.x + Math.cos(a) * N.stop, ty = thing.y + Math.sin(a) * N.stop;
+    e.x = R1.x + (tx - R1.x) * u; e.y = R1.y + (ty - R1.y) * u; e.facing = Math.atan2(thing.y - e.y, thing.x - e.x); if (w <= N.arrives && !R1.up) { R1.up = true; stop(e); act(e, 'strike', { dur: B.RUN.hit[0], hold: true }); }
   }
   // "Kaelen got to her and did not touch her and knelt a yard away" (l.6132)
   function ringAfter() { if (!R1) return; const e = R1.e, k = B.RING.yard; stop(e); e.x = RING.bx + k; e.y = RING.by - 0.35; e.facing = Math.atan2(RING.by - e.y, RING.bx - e.x); pic('keep', e, 'kneel'); }
