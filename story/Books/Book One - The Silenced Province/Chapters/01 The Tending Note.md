@@ -74,7 +74,7 @@ On the corner by the well, a sapling had come up overnight through the cobbles, 
 
 That was how you lived in Oakhaven now. You stepped around things.
 
-You stepped around the bakery, where the loaves had started rising past their tins and splitting the ovens, so that the baker's wife punched the dough down every hour through the night and wept with exhaustion into the flour. You stepped around your own fingernails, which grew a quarter-inch between dusk and dawn, so that every household kept a knife by the washbasin. You stepped around the churchyard, where the graves had begun to heave in the spring. Not opening; only *swelling*, the turf rising in long soft mounds over the dead as if they were growing down there. The sexton had started salting every new grave by the barrow-load, and binding the jaws of the dead with linen, and setting a flat stone on each tongue, so that no corpse in Oakhaven could ring.
+You stepped around the bakery, where the loaves had started rising past their tins and splitting the ovens, so that the baker's wife punched the dough down every hour through the night and wept with exhaustion into the flour. You stepped around your own fingernails, which grew a quarter-inch between dusk and dawn, so that every household kept a knife by the washbasin. You stepped around the churchyard, where the graves had begun to heave in the first spring of the bore. Not opening; only *swelling*, the turf rising in long soft mounds over the dead as if they were growing down there. The sexton salted every new grave by the barrow-load, and bound the jaws of the dead with linen, and set a flat stone on each tongue, so that no corpse in Oakhaven could ring.
 
 Lyra had never heard a corpse ring. She knew two people who had. Neither of them would talk about it.
 
@@ -94,7 +94,7 @@ Her signature was very steady. People said that was because her hand no longer s
 
 The Hollow was the lanes behind the tannery, where the ground dipped toward the Flume and the damp came up through the floorboards. It had been a poor district before the Fracture. Now it was where the town kept its burl-sick.
 
-Nobody had decided that. It had happened the way water finds the lowest place. The first ones had gone there because the tannery reek covered the smell of green sap. The rest had gone because the first ones were there, and because the Grafters came to the Hollow on the second Rootday of every month, and it was easier, people said, to have everyone in one place.
+Nobody had decided that. It had happened the way water finds the lowest place. The first ones had gone there because the tannery reek covered the smell of green sap. The rest had gone because the first ones were there, and because the Grafters came to the Hollow every Rootday, and it was easier, people said, to have everyone in one place.
 
 Easier for whom, nobody said.
 
@@ -202,7 +202,7 @@ She stopped walking.
 
 It was not loud. It was never loud; it knew better. It came from the dark on the far side of the thorn, low and warm and a little hoarse, the way it had always gone hoarse at the end of a long day's singing in the orchards. Her father's voice. Tobin Ashgrove's voice, that had sung her to sleep and taught her the Root note and called her home across the reed-rows at dusk. *Lyra-lark. Lark, come in, it's getting dark.*
 
-And after it, softly, humming: the first bars of "Apples in the Rain." The old orchard working-song. He had hummed it every autumn of her life, off-key on the fourth bar. Always the fourth bar.
+And after it, softly, humming: the first bars of "Apples in the Rain." The old orchard working-song. He had hummed it every autumn of her life, off-key on the fourth bar. Always the fourth bar. He had taught it to every child on that road, and there was a boy who had been gone from it these twenty years and would have it off him still, wrong bar and all.
 
 Off-key on the fourth bar.
 
@@ -214,7 +214,7 @@ She heard him get up from his stool. She heard the tiny hiss of breath through h
 
 Lyra began to walk again.
 
-She walked at exactly the pace she had been walking before. She did not hurry and she did not slow. She kept her eyes on the path and her hands in her shawl and her mouth closed, and she walked away from her father's voice as if it were no more than the wind in the thorn, the way every child in Oakhaven was taught to, the way the rhyme said. *Answer it once and you'll answer no more.* She felt Tam watching her all the way to the corner. She knew what he would tell his wife tonight — *the Ashgrove girl, walked right past it, cool as milk, didn't so much as turn her head, and it her own da* — and she knew the tone he would use, which was the tone people used about Cantors. Admiring. A little afraid.
+She walked at exactly the pace she had been walking before. She did not hurry and she did not slow. She kept her eyes on the path and her hands in her shawl and her mouth closed, and she walked away from her father's voice as if it were no more than the wind in the thorn, the way every child in Oakhaven was taught to, the way the rhyme said. *Answer it once and you'll answer no more.* She felt Tam watching her all the way to the corner. She knew what he would tell the other hummers at the change of watch — *the Ashgrove girl, walked right past it, cool as milk, didn't so much as turn her head, and it her own da* — and she knew the tone he would use, which was the tone people used about Cantors. Admiring. A little afraid.
 
 Behind her, off-key on the fourth bar, the humming followed her along the Hedge for a while, and then stopped.
 
@@ -265,6 +265,8 @@ She took the other path home.
 ---
 
 Her father's house on Cooper's Row was two rooms and a loft, with a lean-to kitchen and a hush-lamp in every window. She had lived in it alone for two years and had not moved a single thing.
+
+There was a bowl of new milk on the step when she came to it, with a saucer over the top. There was one every week. It was Mistress Pellow's bowl, and neither of them had ever mentioned it.
 
 His chair still stood by the hearth, the cushion still dented. His books were still on the shelf over the settle, the Cantor's notebooks, twenty years of them, full of intervals and orchard-lore and small pencil sketches of trees. And on the wall by the door, on their pegs, hung his wind-reed pipes, a set of seven, cut from the orchard reeds when she was small.
 

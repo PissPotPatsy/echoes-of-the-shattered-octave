@@ -14,7 +14,7 @@ const assert = require('assert');
 const URL_ = (process.env.PREVIEW_URL || 'http://127.0.0.1:3971') + '/index.html?nosw=1', ONLY = process.argv[2] || '';
 let passed = 0, failed = 0;
 const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try { await fn(); passed++; console.log('PASS ' + name); } catch (e) { failed++; console.log('FAIL ' + name + ': ' + String(e.message).slice(0, 1500)); } };
-const KAELEN = 'stand walk run through above back knee drink strike between look hurt hum sit string kneel write turf lock down talk'.split(' ');
+const KAELEN = 'stand walk run through above back knee drink strike between look hurt hum sit string kneel write turf lock down talk seat belt wall tear hand'.split(' ');
 (async () => {
   const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright'), browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] }), page = await browser.newPage({ viewport: { width: 700, height: 500 } });
   const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => { if (/people229:|figs229|moves203:|moves221:/.test(m.text())) errors.push(m.text()); }); const Q = (fn, arg) => page.evaluate(fn, arg);
@@ -38,7 +38,7 @@ const KAELEN = 'stand walk run through above back knee drink strike between look
     });
     await step('the blows land where MARKS says, and are three', async () => {
       const r = await Q(() => { const out = {}; for (const m of ['through', 'above', 'back', 'knee', 'strike', 'drink']) { const n = MV[m].n, reach = []; for (let i = 0; i < n; i++) { const g = glass(P(m, i, m === 'back' ? 0 : 2)); reach.push(m === 'back' ? g.x1 : -g.x0); } const at = Math.round(F.MARKS[m] * (n - 1)); out[m] = { at, reach: reach[at], most: Math.max(...reach), first: reach[0], g: glass(P(m, at, 2)), up: Math.max(...Array.from({ length: at + 1 }, (_, i) => glass(P(m, i, 0)).y1)) }; } return out; });
-      for (const m of ['through', 'knee', 'strike', 'drink', 'above']) { assert(r[m].reach > r[m].most * 0.86, m + ' is not out: ' + JSON.stringify(r[m])); assert(r[m].reach > 34, m + ' falls short ' + r[m].reach); } assert(r.back.reach > r.back.first + 12, JSON.stringify(r.back));
+      for (const m of ['through', 'knee', 'strike', 'drink', 'above']) { assert(r[m].reach > r[m].most * 0.86, m + ' is not out: ' + JSON.stringify(r[m])); assert(r[m].reach > 34, m + ' falls short ' + r[m].reach); } assert(r.back.reach > r.back.first + 10 && -r.back.g.x0 > 34, JSON.stringify(r.back));
       assert(r.above.up > 160 && r.through.up < 150 && r.back.up < 150, 'only one of them comes from above ' + [r.above.up, r.through.up, r.back.up]); assert(r.knee.g.y0 < 75 && r.through.g.y0 > 75, 'the knee is low ' + r.knee.g.y0 + ' ' + r.through.g.y0);
     });
     await step('nothing of him hangs loose', async () => {
@@ -49,7 +49,18 @@ const KAELEN = 'stand walk run through above back knee drink strike between look
     });
     await step('low, and on the ground', async () => {
       const r = await Q(() => { const h = (m, i) => P(m, i == null ? MV[m].n - 1 : i, 0).h / P('stand', 0, 0).h; return { sit: h('sit', 0), string: h('string', 10), kneel: h('kneel', 0), down: h('down'), lows: ['sit', 'string', 'kneel', 'turf', 'down'].map((m) => MV[m].low), ways: !!(MV.sitDown && MV.kneelDown) }; });
-      assert(r.sit > 0.5 && r.sit < 0.75, 'sat ' + r.sit); assert(r.kneel > 0.65 && r.kneel < 0.85, 'knelt ' + r.kneel); assert(r.down < 0.4, 'down ' + r.down); assert.deepStrictEqual(r.lows, ['sit', 'sit', 'kneel', 'kneel', 'kneel']); assert(r.ways);
+      assert(r.sit > 0.5 && r.sit < 0.75, 'sat ' + r.sit); assert(r.kneel > 0.4 && r.kneel < 0.7, 'knelt ' + r.kneel); assert(r.down < 0.4, 'down ' + r.down); assert.deepStrictEqual(r.lows, ['sit', 'sit', 'kneel', 'kneel', 'kneel']); assert(r.ways);
+    });
+    await step('what the scenes ask for by name', async () => {
+      const r = await Q(() => {
+        const lowest = (s, x0, x1) => { let y0 = 1e9; for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) { const c = s.data[y * s.w + x], X = (x - s.cx * s.w) / 2; if (c >>> 24 && X > x0 && X < x1 && !(s.glass && s.glass[y * s.w + x]) && (c & 255) > 100 && (c & 255) > 1.25 * (c >>> 16 & 255)) y0 = Math.min(y0, (s.h - y) / 2); } return y0; };
+        const far = (s) => { let a = 1e9, b = -1e9; for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) if (s.data[y * s.w + x] >>> 24) { const X = (x - s.cx * s.w) / 2; a = Math.min(a, X); b = Math.max(b, X); } return [a, b]; };
+        const e = { kind: 'deco', sprite: 'kaelen', x: Engine.cam.x + 3, y: Engine.cam.y, facing: Math.PI, scale: 1 }, map = G.mapId; G.mapId = 'tavern'; const at = []; PEOPLE229.wear(e, 'bare'); PEOPLE229.act(e, 'tear', { dur: 0.9 });
+        for (let i = 0; i < 9; i++) { ANIM.T += 0.1; PEOPLE229.tick(0.1); const s = animDirectionalSprite(e).sprite; at.push([!!s.emit, +PEOPLE229.lit(e).toFixed(2)]); } PEOPLE229.stop(e); PEOPLE229.keep(e, 'nosuch'); ANIM.T += 0.1; animDirectionalSprite(e); const none = [PEOPLE229.shown(e).mv, PEOPLE229.kept(e)]; PEOPLE229.keep(e, 'hand'); const lit = PEOPLE229.lit(e); PEOPLE229.keep(e, null); PEOPLE229.act(e, 'neither'); ANIM.T += 0.1; animDirectionalSprite(e); none.push(PEOPLE229.shown(e).mv, PEOPLE229.now(e).mv); G.mapId = map;
+        return { ground: lowest(P('kneel', 0, 0), -30, 0), chest: glass(P('kneel', 0, 0)).y0, wall: far(P('wall', 0, 0))[0], belt: far(P('belt', 0, 2))[0], hangs: glass(P('belt', 0, 0)).y0, seat: P('seat', 0, 0).h / P('stand', 0, 0).h, at, none, lit };
+      });
+      assert(r.ground < 14, 'his right hand is not on the ground: ' + r.ground); assert(r.chest > 28, 'the glass one is: ' + r.chest); assert(r.wall < -38, 'no arm out to the wall ' + r.wall); assert(r.belt < -38 && r.hangs < 80, JSON.stringify([r.belt, r.hangs])); assert(r.seat > 0.7 && r.seat < 0.85, 'sat on a stool ' + r.seat);
+      assert(!r.at[1][0] && !r.at[3][0] && r.at[7][0] && r.at[1][1] === 0 && r.at[7][1] > 0.9, 'the felt goes, and the light comes: ' + JSON.stringify(r.at)); assert.deepStrictEqual(r.none, ['stand', 'nosuch', 'stand', 'neither']); assert.strictEqual(r.lit, 0.5);
     });
     await step('his arm: how bright, how green, and dark under the felt', async () => {
       const r = await Q(() => { const B = F.bare, tone = (s) => { let n = 0, r2 = 0, g = 0, b = 0; for (let i = 0; i < s.data.length; i++) if (s.glass[i]) { const c = s.data[i]; n++; r2 += c & 255; g += c >>> 8 & 255; b += c >>> 16 & 255; } return [(r2 + g + b) / n, g / b]; }, shown = (s) => (s.emit ? s.emit.reduce((a, v) => a + v, 0) : 0), S = F.STEPS.map((_, l) => P(B.named('stand', l, 0), 0, 0)), L = S.map(tone), E2 = S.map(shown), gr = [0, 1, 2].map((g) => tone(P(B.named('stand', 1, g), 0, 0))[1]); let other = 0; for (let i = 0; i < S[1].data.length; i++) if (!S[1].glass[i] && S[1].data[i] !== S[4].data[i]) other++; return { L: L.map((v) => v[0]), E2, gr, other, felt: shown(P('stand', 0, 0, 'kaelenS229')), sf: !!P('stand', 0, 0, 'kaelenS229').glass }; });

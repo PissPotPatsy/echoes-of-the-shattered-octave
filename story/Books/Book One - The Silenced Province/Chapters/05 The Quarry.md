@@ -51,9 +51,9 @@ The night-shift office was a plank shed against the foot of the headframe, full 
 
 "Say it."
 
-"Like it's moving in its sleep." He did not look up from the charts. "The last time a head shattered, I was at the rail. The pitch went up a whole tone in about four heartbeats, like when you touch someone who's sleeping and they flinch. And then the head went. And the crew on the platform—" He stopped. "Marten, and Old Coyle, and the Tanner twins. I'd been drinking with the Tanner boys the night before."
+"Like it's moving in its sleep." He did not look up from the charts. "The first time a head shattered, I was at the rail. The pitch went up a whole tone in about four heartbeats, like when you touch someone who's sleeping and they flinch. And then the head went. And the crew on the platform—" He stopped. "Marten, and Old Coyle, and the Tanner twins. I'd been drinking with the Tanner boys the night before."
 
-Kaelen said nothing. There was nothing to say that the boy would believe.
+There was nothing Kaelen could say that the boy would believe.
 
 "The Organum's revisions are brilliant, though," Tobiah said, rallying. "Revision Seven especially. The unison hold will pin the Root's pitch exactly. It won't be able to shift. I've never seen anything like it." He brightened. "And the Factor runs the tightest works in the Reach. She walks the Legion every morning before the day shift, with her lenses, and listens to every one of them. They keep everything, you know. Everything they've seen and heard. She can hear it all back like reading a ledger. Nobody gets away with anything on her terraces." He said it with real pride. "Oh — and the kit came up yesterday. For Stage Nine. Would you like to see it?"
 
@@ -111,7 +111,7 @@ He had felt it once before. He had felt it in the Siphon Foundry at the foot of 
 
 He took his hand off the Root.
 
-"Sir?" Tobiah was staring at the gauge on the platform rail. The needle was swinging, slowly, back down toward its line. "Sir, it just jumped. A whole tone. Just now. Did you see?"
+"Sir?" Tobiah was staring at the gauge on the platform rail. The needle was swinging back down toward its line. "Sir, it just jumped. A whole tone. Just now. Did you see?"
 
 "Slippage," said Kaelen.
 
@@ -121,7 +121,7 @@ His voice was perfectly level. It always was.
 
 He made himself do what he had come for.
 
-He walked the platform with Tobiah and let the boy talk, and asked the questions an engineer would ask, and looked where an engineer would look, and the whole time he was reading the bore the way he had once read a hundred bores, listening for the note at which it wished to fail. It did not take long. He had built its grandfather. The Carrow Bore's harmonic lock was housed in a drum of brass and glass on the bore's collar, where the head met the shaft, and in the drum's flank, sealed by a plate and eight bolts, was the phase port: the place where the Sequence's timing entered the machine, and the place where, if you knew how — if you had written the book — it could be made to fail.
+He walked the platform with Tobiah and let the boy talk, and asked the questions an engineer would ask, and looked where an engineer would look, and the whole time he was reading the bore as he had once read a hundred bores, listening for the note at which it wished to fail. It did not take long. He had built its grandfather. The Carrow Bore's harmonic lock was housed in a drum of brass and glass on the bore's collar, where the head met the shaft, and in the drum's flank, sealed by a plate and eight bolts, was the phase port: the place where the Sequence's timing entered the machine, and the place where, if you knew how — if you had written the book — it could be made to fail.
 
 A reverse-phase coil, seated in that port at the wrong moment, would throw the lock. The head would seize in the Root. The Sequence would die.
 
@@ -135,7 +135,7 @@ A reverse-phase coil, seated in that port at the wrong moment, would throw the l
 
 He left the boy at the headframe with the readings and a promise to come back, and walked up the terraces in the dark toward the tailings.
 
-Depot Three was the last shed on the lowest terrace, a long low building of tarred planks with its back to the slag-slope, where the waste stone of two centuries tumbled away to a pit of grey rubble and old green water. There was no one at the door. The Consortium did not waste guards on spare parts. It had not wasted a lock, either. He went in.
+Depot Three was the last shed on the highest terrace, a long low building of tarred planks with its back to the lip, where the waste stone of two centuries tumbled away to a pit of grey rubble and old green water. There was no one at the door. The Consortium did not waste guards on spare parts. It had not wasted a lock, either. He went in.
 
 The coils lay at the back on a rack, in straw: two squat drums of copper and glass, each the size of a hatbox, stencilled RPC-II, their glass windows dark. He knelt and lifted one out of the straw with his right hand to feel its weight. Heavy. But a man could carry it. It could be carried in a toolbag. It could be carried down a shaft in a cage, among an engineer's instruments, by an engineer the Consortium had begged to come and supervise.
 
@@ -145,7 +145,7 @@ He did not turn at once. He set the coil back into its straw, carefully, and sto
 
 The Legionnaire stood in the doorway with the night behind it. Its bell was tilted downward now, toward him, and the grille at its mouth was worked in a pattern of interlaced reeds.
 
-He knew that grille. He had walked across Oakhaven beside it three days ago.
+He knew that grille. He had walked across Oakhaven beside it yesterday.
 
 *—the blue jug, Mam. Not the white—*
 
@@ -177,13 +177,13 @@ And stopped.
 
 The Legionnaire folded at the knees and went down onto the plank floor, slowly, the way a tent comes down when the pole is pulled, and lay there. Inside the broken bell, something small and cold and cracked rolled once against the bronze and was still.
 
-He stood over it for a long time.
+He stood over it and listened. There was nothing to hear.
 
-Then he reached into the bell with his right hand and found the core in the dark and took it out: a sphere of pale lilac glass the size of an apple, cracked clean through, with a milky fog inside it that was already going thin. It was cold. It was very light. He put it into the inside pocket of his coat, over his heart, and buttoned the pocket.
+Then he reached into the bell with his right hand and found the core in the dark and took it out: a sphere of pale lilac glass the size of an apple, cracked clean through, with a milky fog inside it that was already going thin. It was cold, and it weighed hardly anything. He put it into the inside pocket of his coat, over his heart, and buttoned the pocket.
 
-Then he dragged the Legionnaire out of the back door of Depot Three by its pewter feet, forty yards along the lowest terrace in the dark, to the head of the slag-slope, and set his boot against its breastplate, and pushed. It went over the edge and tumbled end over end down two hundred feet of grey waste stone, bell and gauntlets and pewter plate, and came to rest at the bottom in the old green water of the pit, and sank.
+Then he dragged the Legionnaire out of the back door of Depot Three by its pewter feet, forty yards along the top terrace in the dark, to the head of the slag-slope, and set his boot against its breastplate, and pushed. It went over the edge and tumbled end over end down two hundred feet of grey waste stone, bell and gauntlets and pewter plate, and came to rest at the bottom in the old green water of the pit, and sank.
 
-It made no sound. The glass had drunk that too.
+It made the noise a cart of waste stone makes, going over. In that quarry, at any hour of any night, that was no noise at all.
 
 ---
 

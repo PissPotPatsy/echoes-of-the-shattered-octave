@@ -69,6 +69,7 @@
 #game.p131full > canvas, #game.p131full > #fx { left: var(--p131-cx) !important; top: var(--p131-cy) !important; width: var(--p131-cw) !important; height: var(--p131-ch) !important; right: auto !important; bottom: auto !important; }
 #game.p131full #cine14-veil { left: var(--p131-cx) !important; top: var(--p131-cy) !important; width: var(--p131-cw) !important; height: var(--p131-vh) !important; right: auto !important; bottom: auto !important; inset: auto; }
 #game.p131full #touchui { display: none !important; }
+#game.p131full #msgs { left: calc(var(--p131-sx) + 12px); top: calc(var(--p131-sy) + var(--p131-mt, 60px)); }
 #game.p131full #p131-hud.on { display: block; }
 #p131-hud { position: absolute; z-index: 3; left: var(--p131-sx); top: var(--p131-sy); width: var(--p131-sw); height: var(--p131-sh); pointer-events: none; }
 #p131-hud .tb { position: absolute; pointer-events: auto; transform: translate(-50%, -50%); }
@@ -267,11 +268,11 @@
     } catch (e) { /* marks stay off */ }
     ctx.restore();
     ctx.fillStyle = '#fff1c8'; ctx.fillRect(cx, top, 1, h);
-    let line = top + h + 6;
+    let line = top + h + 6, low = top + 12.5;   // low: the lowest of the words up here (the day's, at first)
     // the objective's star (js/objective131.js) and its name
     try {
       const m = typeof OBJ131 !== 'undefined' ? OBJ131.drawOn(ctx, x0, top + h / 2, cw, 1.6, 3.6) : null;
-      if (m) { ctx.font = '6px "Alegreya SC", serif'; ctx.textAlign = 'center'; shadowText(ctx, tr(m.label) + ' · ' + (Math.round(m.d) <= 1 ? tr(TX.pace) : tr(TX.paces).replace('{0}', Math.round(m.d))), cx, line, '#fff1c8'); line += 7; }
+      if (m) { ctx.font = '6px "Alegreya SC", serif'; ctx.textAlign = 'center'; shadowText(ctx, tr(m.label) + ' · ' + (Math.round(m.d) <= 1 ? tr(TX.pace) : tr(TX.paces).replace('{0}', Math.round(m.d))), cx, line, '#fff1c8'); low = line + 3.5; line += 7; }
     } catch (e) { /* no star */ }
     // the timers the bar showed
     ctx.font = '7px "Alegreya SC", serif'; ctx.textAlign = 'center';
@@ -280,6 +281,9 @@
     else if (G.boreHold > 0) shadowText(ctx, 'HOLD ' + clock(G.boreHold), cx, line, '#7fe060');
     else if (G.rootWard > 0) shadowText(ctx, 'ROOT NOTE', cx, line, '#a9e07a');
     else if (G.whistleT > 0) shadowText(ctx, 'REED', cx, line, '#a9e07a');
+    if (G.escapeTimer > 0 || G.boreHold > 0 || G.rootWard > 0 || G.whistleT > 0) low = line + 4;
+    // (Phase 229) the lines at the top of the view have their own ground here, under all of that and under Menu: they were printed over the compass and the day
+    { const g = st.geo, mt = g ? Math.round(Math.max(g.top + (low + 1) * g.cw / 320, g.H - (SPOT.menu[1] - SPOT.menu[2] - 3) * st.u)) : 0; if (g && mt !== st.mt) { st.mt = mt; $('#game').style.setProperty('--p131-mt', mt + 'px'); } }
     // health, stamina, voice and the Narrow at the top right
     const bw = 44, bx = v.x1 - bw - 5; let by = top;
     const bars = [[p.hp / p.hpMax, '#b23a2a'], [p.fat / p.fatMax, '#4e8a3a'], [p.voice / p.voiceMax, '#3d6aa8']];
