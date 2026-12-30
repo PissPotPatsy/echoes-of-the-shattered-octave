@@ -21,7 +21,7 @@ The bottles came down the Salt Stair at ten o'clock that night in a net-bag carr
 
 Then he went back up into the dark as fast as a man can go on wet steps.
 
-Lyra was in the back room with Tobiah when they arrived. She had been there since Ruth went in, on a stool by the trestle with a lamp, because Bettany had to sleep sometime and because the boy's breathing had a catch at the top of every breath that she wanted to keep listening to, the way you keep a hand on a pot you think might boil. A catch at the top was a rib. A catch at the bottom would have been a lung. She had been counting them. Two hundred and eleven, so far, all at the top.
+Lyra was in the back room with Tobiah when they arrived. She had been there since Ruth went in to feed the baby, on a stool by the trestle with a lamp, because Bettany had to sleep sometime and because the boy's breathing had a catch at the top of every breath that she wanted to keep listening to, the way you keep a hand on a pot you think might boil. A catch at the top was a rib. A catch at the bottom would have been a lung. She had been counting them. Two hundred and eleven, so far, all at the top.
 
 She heard the bottles go down on the counter through the curtain. Four. Glass on oak, each a little higher than the one before, as if the hand setting them down got more careful as it went.
 
@@ -910,7 +910,7 @@ Mags looked up at her. Mags looked at the coat, and at the Salt Stair going up t
 
 *Where?* she signed.
 
-Sable had learned the hand-speech on the *Kestrel* in three weeks, badly, the way she had learned everything: by writing it down. She signed back, slowly, a word at a time.
+Sable had learned the hand-speech on the *Kestrel* in two weeks, badly, the way she had learned everything: by writing it down. She signed back, slowly, a word at a time.
 
 *Top. The House. Books.*
 

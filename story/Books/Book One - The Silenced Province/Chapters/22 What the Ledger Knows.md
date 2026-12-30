@@ -153,7 +153,7 @@ And then she wrote, and her hand was quite steady now:
 
 *DOES ANYTHING IN HERE SAY HE SHOUTED?*
 
-"Only that," said Sable. "*A dissonance from the gantry.* Crane wrote it as the cause of the catastrophe. There is no other record of it anywhere in that box, and there will not be one anywhere else, because the only other names on that gantry are three apprentices, and the return has them as *not found*, which is not the same word as dead."
+"Only that," said Sable. "*A dissonance from the gantry.* Crane wrote it as the cause of the catastrophe. There is no other record of it anywhere in that box, and there will not be one anywhere else, because the only other people on that gantry are dead, but for three apprentices, and the return has them as *not found*, which is not the same word."
 
 *SO THE ONLY PROOF HE TRIED*
 

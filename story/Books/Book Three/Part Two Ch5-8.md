@@ -904,7 +904,7 @@ The Lock.
 
 She had heard the old clerks talk about it. *When the Synod speaks, the city plays.* And when the Synod wishes nobody to leave the Organum, the city plays the Lock. Every door in the city that is keyed to a Signature shuts and will not open. Every gate. Every mooring-ring on every mast. And anyone who is not of the Organum, whose own pitch is not tuned to the Keynote by years of living over it, feels it in the bone. Feels it go in at the ears, and down, and take hold, and hold them where they stand. Like a hand on the back of the neck.
 
-She felt it take hold. It would have gone over her once. Three years in the Woods had put her out of tune.
+She felt it take hold. It would have gone over her, three years ago.
 
 It was not pain. It was weight. As if the air had become water and she was standing at the bottom of it. She could move. Slowly. Every movement like moving through cold syrup. She could feel her own heart labouring against it.
 
@@ -1578,7 +1578,7 @@ Vesper looked at Kaelen for one long moment. Then she stood up.
 
 She held out her hand to him. He looked at it, and at the hatch, and shook his head. He pointed up, at the horns, and then at himself. If they heard the arm, they would come to the bow. If they heard the hold, they would burn it.
 
-Lyra saw his face as the quiet went off him. As Vesper got up from beside him against the press and walked aft along the deck to the after hatch, and went down the ladder into the hold, and took the quiet with her. Lyra saw it go off Kaelen like a blanket pulled off a sleeper in a cold room. She saw his hand go to the back of his neck.
+Lyra saw his face as the quiet went off him. As Vesper left him against the press and walked aft along the deck to the after hatch, and went down the ladder into the hold, and took the quiet with her. Lyra saw it go off Kaelen like a blanket pulled off a sleeper in a cold room. She saw his hand go to the back of his neck.
 
 She saw the old man come back.
 

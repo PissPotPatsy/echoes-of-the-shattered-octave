@@ -305,7 +305,7 @@ On the corner by the well, a sapling had come up overnight through the cobbles, 
 
 That was how you lived in Oakhaven now. You stepped around things.
 
-You stepped around the bakery, where the loaves had started rising past their tins and splitting the ovens, so that the baker's wife punched the dough down every hour through the night and wept with exhaustion into the flour. You stepped around your own fingernails, which grew a quarter-inch between dusk and dawn, so that every household kept a knife by the washbasin. You stepped around the churchyard, where the graves had begun to heave the first spring of the quarry. Not opening; only *swelling*, the turf rising in long soft mounds over the dead as if they were growing down there. The sexton salted every new grave by the barrow-load, and bound the jaws of the dead with linen, and set a flat stone on each tongue, so that no corpse in Oakhaven could ring.
+You stepped around the bakery, where the loaves had started rising past their tins and splitting the ovens, so that the baker's wife punched the dough down every hour through the night and wept with exhaustion into the flour. You stepped around your own fingernails, which grew a quarter-inch between dusk and dawn, so that every household kept a knife by the washbasin. You stepped around the churchyard, where the graves had begun to heave in the first spring of the bore. Not opening; only *swelling*, the turf rising in long soft mounds over the dead as if they were growing down there. The sexton salted every new grave by the barrow-load, and bound the jaws of the dead with linen, and set a flat stone on each tongue, so that no corpse in Oakhaven could ring.
 
 Lyra had never heard a corpse ring. She knew two people who had. Neither of them would talk about it.
 
@@ -4118,7 +4118,7 @@ The water moved gently around her knees. The mist glowed.
 
 Nothing happened. Nothing had ever happened, except four times in three years, and each of those four times was recorded in the back of the Ledger in her own hand under the heading OBSERVED EFFECTS, and each of them had amounted to a Hollow stopping what it was doing for between one and nine seconds.
 
-She read twenty names a night. She had not begun at the first name. She had begun where the book fell open, somewhere past the eighteen-thousandth. She had done the arithmetic on the first night, standing in this water with her hands shaking: seventy-four thousand and six hundred and eleven entries, at twenty a night, is ten years and a hundred and thirty-one days, and then you begin again at the first name, and by then the ones you started with will have been standing in the rain for ten years.
+She read twenty names a night. She had not begun at the first name; she had begun where the book fell open, somewhere past the eighteen-thousandth. She had done the arithmetic on the first night, standing in this water with her hands shaking: seventy-four thousand and six hundred and eleven entries, at twenty a night, is ten years and a hundred and thirty-one days, and then you begin again at the first name, and by then the ones you started with will have been standing in the rain for ten years.
 
 She read twenty names a night anyway.
 
@@ -4398,7 +4398,7 @@ She pointed. Not at the man in front of her — at the third proctor, the one no
 
 Kaelen could not lift his left arm.
 
-He turned on his knee in the water and drove his right shoulder into the man's hips, which is not a technique, and the two of them went down together into a foot of glowing water among the legs of the colonnade.
+He turned on his knee in the water and drove his right shoulder into the man's hips, which is not a technique, and the two of them went down together into two feet of glowing water among the legs of the colonnade.
 
 The press went out of the proctor's hand and skittered away.
 
@@ -5651,7 +5651,7 @@ She came in too low and crabbing, and her keel took the ridge of a long black bu
 
 Sable looked at it for a while in the last of the light.
 
-"The Mausoleum of Chords," she said. "The old Veil-house. Eleven hundred years of records." A pause. "I learned to rule a page in there."
+"The Mausoleum of Chords," she said. "The old Veil-house. Eleven hundred years of records, once." A pause. "I learned to rule a page in there."
 
 "Is it dangerous?"
 
@@ -5823,7 +5823,7 @@ And then she wrote, and her hand was quite steady now:
 
 *DOES ANYTHING IN HERE SAY HE SHOUTED?*
 
-"Only that," said Sable. "*A dissonance from the gantry.* Crane wrote it as the cause of the catastrophe. There is no other record of it anywhere in that box, and there will not be one anywhere else, because the only other names on that gantry are three apprentices, and the return has them as *not found*, which is not the same word as dead."
+"Only that," said Sable. "*A dissonance from the gantry.* Crane wrote it as the cause of the catastrophe. There is no other record of it anywhere in that box, and there will not be one anywhere else, because the only other people on that gantry are dead, but for three apprentices, and the return has them as *not found*, which is not the same word."
 
 *SO THE ONLY PROOF HE TRIED*
 

@@ -178,7 +178,7 @@ And Pennick's voice from the tank-cradle, not high now, not flat, but very calm,
 
 He looked.
 
-The tank-cradle was an iron frame amidships the size of a cart, bolted to the deck through the keelson, with the four tanks slung in it on straps and pipes. The Dawnday tank, the new one, was forward. Number two was aft of it on the starboard side, the oldest, the one Pennick called the Grandmother. He had seen a tank holed before, over the Woods. It had wept, slow and cobalt, and given them four miles. This one had started to weep in the Valley. There was a hole in the top of it the size of a fist, the copper petalled outward, and out of the hole, with a sound like a kettle the size of a house, the lift-gas was coming.
+The tank-cradle was an iron frame amidships the size of a cart, bolted to the deck through the keelson, with the four tanks slung in it on straps and pipes. The Dawnday tank, the new one, was forward. Number two was aft of it on the starboard side, the oldest, the one Pennick called the Grandmother. Vane had seen a tank holed before, over the Woods. It had wept, slow and cobalt, and given them four miles. This one had started to weep in the Valley. There was a hole in the top of it the size of a fist, the copper petalled outward, and out of the hole, with a sound like a kettle the size of a house, the lift-gas was coming.
 
 He could see it, faintly, by the starlight: a pale shimmer in the air over the tank. Going up. And he watched it begin, as it went, to go *faster*.
 
@@ -934,7 +934,7 @@ Kaelen looked at him.
 
 He was quiet for a while.
 
-"He remembered me," said Vane. "The Quartermaster. Remembered the pistol. Remembered the card-game, the first one and the one at Cold Harbour. He said I owed him a game. He said—" He stopped. "He said he wished I'd asked, at Cold Harbour. When he said about the bread. He said I was the only one at the table who looked like he'd heard. He said he waited for me to ask, and I didn't, and he went back to the Watch on the morning cart and never saw me again." He laughed. The short one. It went three feet from his mouth into the pitchless wind and was gone. "I was carrying a consignment for the Office. He knew what they were. He said he could hear them from the next table."
+"He remembered me," said Vane. "The Quartermaster. Remembered the pistol. Remembered the card-game, the first one and the one at Cold Harbour. He said I owed him a game. He said—" He stopped. "He said he wished I'd asked, at Cold Harbour. When he said about the bread. He said I was the only one at the table who looked like he'd heard. He said he waited for me to ask, and I didn't, and he went back to the Watch on the morning cart and never saw me again." He laughed. The short one. It went three feet from his mouth into the pitchless wind and was gone. "I was carrying crates for the Office. He knew what they were. He said he could hear them from the next table."
 
 Two-Eleven talked about the dog. Kaelen understood, slowly, that the big trooper was doing it on purpose. He was laying a blanket of talk over whatever Vane said, so that anybody listening would hear the dog louder than the captain.
 

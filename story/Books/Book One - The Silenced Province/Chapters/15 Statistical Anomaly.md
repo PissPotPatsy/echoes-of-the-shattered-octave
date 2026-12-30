@@ -171,7 +171,7 @@ She pointed. Not at the man in front of her — at the third proctor, the one no
 
 Kaelen could not lift his left arm.
 
-He turned on his knee in the water and drove his right shoulder into the man's hips, which is not a technique, and the two of them went down together into a foot of glowing water among the legs of the colonnade.
+He turned on his knee in the water and drove his right shoulder into the man's hips, which is not a technique, and the two of them went down together into two feet of glowing water among the legs of the colonnade.
 
 The press went out of the proctor's hand and skittered away.
 

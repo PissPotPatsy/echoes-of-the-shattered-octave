@@ -163,7 +163,7 @@ She came in too low and crabbing, and her keel took the ridge of a long black bu
 
 Sable looked at it for a while in the last of the light.
 
-"The Mausoleum of Chords," she said. "The old Veil-house. Eleven hundred years of records." A pause. "I learned to rule a page in there."
+"The Mausoleum of Chords," she said. "The old Veil-house. Eleven hundred years of records, once." A pause. "I learned to rule a page in there."
 
 "Is it dangerous?"
 

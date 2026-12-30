@@ -90,7 +90,7 @@ She stood at the foot of the rope and found that what came out of her instead wa
 
 "No," said Orrin. "A bar. A tuned bar. It breaks cracked glass along the crack. The Registrar-General struck it, and it went down the shelves from the door, and it broke them. In order. Low numbers first. Then the deaf woman put her arm round the bar and stopped it. But not before—" He looked at her. "You were near the door, Fen. You were the fourth."
 
-"I know I was the fourth," said Fen. "I was a trial." She was talking very fast. She could hear herself. "I was a trial at Ebb Cross in the summer of '13, when they'd just started with the bottles. The fourth one they ever did on one. Three before me and the man said *right, let's try a small one*." She stopped. She started again. "Did it hurt?"
+"I know I was the fourth," said Fen. "I was a trial." She was talking very fast. She could hear herself. "I was a trial at Ebb Cross in the summer of '13, when they'd just started with the bottles. The fourth they ever did on one. Three before me and the man said *right, let's try a small one*." She stopped. She started again. "Did it hurt?"
 
 Orrin thought about that. He always thought about things properly before he answered them.
 

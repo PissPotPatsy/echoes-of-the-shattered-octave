@@ -322,7 +322,7 @@ She stood in the door a moment longer, reading the red words on the iron. *As a 
 
 ---
 
-"Every ship that takes a soul off the chains," said Brenna Corliss, "is to be taken in the Light's name. You'll know what that means better than me, Inquisitor." She did not wait for the priest to answer. "The second chapter came home on Hearthday. From the Coast. Two hundred of them, near enough, and two cutters short, and their censers, and the smell of Port Cantabile still on them. They're at the Basilica now, round the tower, holding it in the white with glass-fire in shifts. And on Massday the Basilica sent word down to the chime-house that any ship that drops a hawser off the Keel Docks with a soul aboard gets a censer through its envelope."
+"Every ship that takes a soul off the chains," said Brenna Corliss, "is to be taken in the Light's name. You'll know what that means better than me, Inquisitor." She did not wait for the priest to answer. "The second chapter came home on Hearthday. From the Coast. Two hundred of them, near enough, and two cutters short, with their censers, and the smell of Port Cantabile still on them. They're at the Basilica now, round the tower, holding it in the white with glass-fire in shifts. And on Massday the Basilica sent word down to the chime-house that any ship that drops a hawser off the Keel Docks with a soul aboard gets a censer through its envelope."
 
 "Can they reach the docks?" said Seraphina. "From the ninth?"
 
@@ -2050,7 +2050,7 @@ It went up the gulf floor from the foot of the chains to the notch of the pass, 
 
 A hundred and ninety-six of them. Black silk on frames of light ash, each one carried on four poles by four people. Flambeaux in crimson, and Tiers men in black, and Tiers women, and here and there a child, too small, holding one corner of a pole with both hands. They walked at the edges of the procession, on the side of the wedge where the shade was narrowing. And when the edge of the wedge swung in over the column, as it did, slowly, all afternoon, the canopies were there. The people under the edge of the shade walked under black silk instead, and did not stop walking, and the canopies moved with them, and the edge of the wedge went over the canopies, and the light lay on the black silk and could not get through.
 
-Along the edge of the light, keeping pace with them, the air jittered. Hounds. A great many of them. Pacing. Not one had crossed into the white.
+Along the far edge of the light, keeping pace with them, the air jittered. Hounds. A great many of them. Pacing. Not one had crossed into the white.
 
 She stood at the foot of chain five and looked at it for a long time.
 

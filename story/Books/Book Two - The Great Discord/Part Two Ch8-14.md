@@ -121,7 +121,7 @@ Sable stood there a long time. Then she went back up the ladder without her lamp
 
 Vesper did not turn.
 
-"It is eating them," said Sable. Her voice was perfectly level. "It is lying on the crates and eating them. Whatever it is in a pressed person that hurts — and I can tell you, because I designed the procedure, that what is left in a core is mostly the part that hurts — it is eating that. They have stopped saying their names." She stood very straight. "They are quiet. They are *comfortable*. I have been reading them their names for three weeks so that they would not forget them, and your animal has spent one afternoon on top of the Sowerby crate, and now the six-year-old in it has stopped asking for her mother."
+"It is eating them," said Sable. Her voice was perfectly level. "It is lying on the crates and eating them. Whatever it is in a pressed person that hurts — and I can tell you, because I designed the procedure, that what is left in a core is mostly the part that hurts — it is eating that. They have stopped saying their names." She stood very straight. "They are quiet. They are *comfortable*. I have been reading them their names for two weeks so that they would not forget them, and your animal has spent one afternoon on top of the Sowerby crate, and now the six-year-old in it has stopped asking for her mother."
 
 Vesper got up off the anchor-bitts.
 
@@ -373,7 +373,7 @@ Kaelen was looking at Mote. He had been looking at it since Lyra came up the lad
 
 He did not say anything. He could not say anything. Every word went east.
 
-So Lyra took the slate off her belt, and the chalk, and sat down on the deck beside him where he could see it, and wrote, slowly, in capitals, the thing she had been carrying since the first night at Whisper-Grove when Sable had stood in a foot of lit water and told him he was a statistical anomaly, one of two.
+So Lyra took the slate off her belt, and the chalk, and sat down on the deck beside him where he could see it, and wrote, slowly, in capitals, the thing she had been carrying since the first night at Whisper-Grove when Sable had stood in two feet of lit water and told him he was a statistical anomaly, one of two.
 
 *WHO WAS THE OTHER ONE?*
 
@@ -3054,7 +3054,7 @@ Three hundred yards.
 
 There was no roof. The cage was the roof, and the cage was lying on its side against the rail with its canopy gone.
 
-He looked at the censer in Mags's hand, and had it off her and was two strides out onto the deck with it when the fire in it went down, quite gently, like a lamp in a room where somebody has stopped breathing. Then the other one, on the floor behind him. Their faith had not had time to go out. Well. Now it had.
+He looked at the censer in Mags's hand, and had it off her and one boot on the deck when the fire in it went down, quite gently, like a lamp in a room where somebody has stopped breathing. Then the other one, on the floor behind him. Their faith had not had time to go out. Well. Now it had.
 
 Two hundred and fifty.
 
@@ -3120,7 +3120,7 @@ Fifty yards. The anchor-house doorway. The Aegis in it, nine feet of iron, with 
 
 Kaelen ran up the last yards of the walkway into the shadow of the doorway and stopped in front of it.
 
-He did not say anything. He held her out. And the Aegis Sentinel took Lyra Ashgrove out of his arms the way you take a child out of a cart — both hands, under her back and her knees, slowly, so slowly — and brought her in against its iron chest, into the curve of its arm, and folded the black canvas sack it had been holding all night over her like a blanket. Then it turned its back on the chain, and stood there, filling the doorway, with her on the dark side of it.
+He did not say anything. He held her out. And the Aegis Sentinel took Lyra Ashgrove out of his arms the way you take a child out of a cart — both hands, under her back and her knees, slowly, so slowly — and brought her in against its iron chest, into the curve of its arm, and folded the black canvas sack it had been holding all night over her like a blanket. Then it turned its back on the chain, and stood there in the doorway, with her on the dark side of it.
 
 The chiming in its chest stopped.
 

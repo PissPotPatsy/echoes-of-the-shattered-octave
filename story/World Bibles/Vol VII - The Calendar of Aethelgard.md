@@ -89,7 +89,7 @@ What the manuscript actually does, consistently:
 - **Hours of the morning** count from midnight. *The eighth hour of the morning* is eight o'clock. That is the clock, and the cities. The Reach, the Watch and every ship count the morning from first light.
 - **Hours of the afternoon and evening** count from noon. *The fourth hour of the afternoon*; *the sixth hour*, which is dusk in Frostmonth.
 - **Hours of the night** count from full dark, and are given bare. *The first hour of the night*, then *the third*, *the fourth*, *the fifth* — and then dawn.
-- **The dead hour** is the black stretch that begins about three hours after midnight. It is a name, not a number, and it is when things come. In winter some four hours of dark still lie between it and dawn, and it belongs to the evening before it.
+- **The dead hour** is the black stretch that begins about three hours after midnight. It is a name, not a number, and it is when things come. In winter some four hours of dark still lie between it and dawn, and in speech it belongs to the evening before it; a written record gives the new day's date.
 
 ### The tell — [PROPOSED], and free
 **The Organum counts from the clock. The Watch counts from the dark.**

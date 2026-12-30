@@ -39,7 +39,7 @@ The water moved gently around her knees. The mist glowed.
 
 Nothing happened. Nothing had ever happened, except four times in three years, and each of those four times was recorded in the back of the Ledger in her own hand under the heading OBSERVED EFFECTS, and each of them had amounted to a Hollow stopping what it was doing for between one and nine seconds.
 
-She read twenty names a night. She had not begun at the first name. She had begun where the book fell open, somewhere past the eighteen-thousandth. She had done the arithmetic on the first night, standing in this water with her hands shaking: seventy-four thousand and six hundred and eleven entries, at twenty a night, is ten years and a hundred and thirty-one days, and then you begin again at the first name, and by then the ones you started with will have been standing in the rain for ten years.
+She read twenty names a night. She had not begun at the first name; she had begun where the book fell open, somewhere past the eighteen-thousandth. She had done the arithmetic on the first night, standing in this water with her hands shaking: seventy-four thousand and six hundred and eleven entries, at twenty a night, is ten years and a hundred and thirty-one days, and then you begin again at the first name, and by then the ones you started with will have been standing in the rain for ten years.
 
 She read twenty names a night anyway.
 

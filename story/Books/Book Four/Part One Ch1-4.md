@@ -817,7 +817,7 @@ They counted the children in the kitchen-garden behind the orphan-house at the f
 
 Twenty-six.
 
-The woman from the Malting was carrying water. She did not stop. Somebody had got wet canvas over the bag. Under it, in the hold, one at a time, they had begun again.
+The woman from the Malting was carrying water. She did not stop. Somebody had got wet canvas over the bag. Under it, in the hold, one at a time, the names had begun again.
 
 Hesper was alive. She was sitting on an upturned bucket by the garden wall with her arm in a sling, a big slow woman with a voice like a foghorn, and she did not say anything. She watched Nell count.
 
@@ -867,7 +867,7 @@ Hesper looked at her for a long time. Then she went down the path to the orphan-
 
 It rang.
 
-Ruth Madder had come up the path last, with the baby inside her coat. She looked at the two graves.
+Ruth Madder had come up the path behind the children, with the baby inside her coat. She looked at the two graves.
 
 "Her name's Bettany," she said. "We were waiting to go home to do it."
 
@@ -1097,7 +1097,7 @@ It came out the same.
 
 It had snowed in the Woods. She had not known it could.
 
-In three years she had never seen snow in the Spectral Woods. She had wintered here three times, reading twenty names a night with the water to her shins, and the pools had never so much as skinned over. The mist kept the cold out, the way the Root kept it out of the Reach. She had thought it was a law. Lilac. Silver. Luminous. The willows weeping into the phosphorescent pools, and the mist at the height of a man's chest, and the loops.
+In three years she had never seen snow in the Spectral Woods. She had wintered here three times, reading twenty names a night with the water to her knees, and the pools had never so much as skinned over. The mist kept the cold out, the way the Root kept it out of the Reach. She had thought it was a law. Lilac. Silver. Luminous. The willows weeping into the phosphorescent pools, and the mist at the height of a man's chest, and the loops.
 
 The *Kestrel* set her down at the edge of the Woods at the first light of Rootday, on its way west. Vane had gone the long way about, because there were Office cutters working the eastern Woods with their horns out; so she was the second set down and not the first. The ship did not stop. Vane did not want to stop, with Nell and the children waiting on the Cay, and she did not want him to. She went down the mast-ladder with the Ledger under her arm in its oilcloth. She stood on the frozen ground and watched the ship lift away into the grey without her. Then she turned round and walked into the Woods.
 
@@ -1119,7 +1119,7 @@ A woman's. Saying two words. Over and over, at conversational volume.
 
 She knew the voice. She knew it before she reached the plaza, before she saw the doorway.
 
-She had heard it one evening in the first week of the harvest, in the Ashfall of 416, when the queue had been sent home. She had stood in the Plaza of the Willows with her pen and her Ledger and her Veil-grey coat, thirty-eight years old, lent back to the House for eleven days after half her life at an Office desk. She had listened to a woman standing in a doorway on the north side of the plaza, saying something over and over. And she had written it down, because that was what she had been sent to do.
+She had heard it one evening in the first week of the harvest, in the Ashfall of 416, when the queue had been sent home. She had stood in the Plaza of the Willows with her pen and her Ledger and her Veil-grey coat, thirty-eight years old, sent back to the Woods for eleven days after half her life at an Office desk. She had listened to a woman standing in a doorway on the north side of the plaza, saying something over and over. And she had written it down, because that was what she had been sent to do.
 
 *— and I'll fetch the other one.*
 
@@ -1129,7 +1129,7 @@ And the next day the woman had said only eight.
 
 She came into the Plaza of the Willows.
 
-It was a sunken square of white marble, a foot under water, always. She remembered the water lit from below, and two hundred Hollows walking their loops through it, splashing. The water was ice now. White. Thick. The Hollows were standing in it.
+It was a sunken square of white marble, two feet under water, always. She remembered the water lit from below, and two hundred Hollows walking their loops through it, splashing. The water was ice now. White. Thick. The Hollows were standing in it.
 
 Not walking. Standing. Frozen into the ice to the ankles, to the shins. Two hundred of them. Some were upright. Some had fallen and lay on the ice where they had fallen, with their faces turned up to the white sky. Their mouths were moving.
 
@@ -1339,7 +1339,7 @@ She knew some of them. That was the first thing. She sat in the dark and listene
 
 She went cold.
 
-*Halder Wick*, entry twelve thousand two hundred and seven, who had set a table for four in the Weeping Plaza every evening for three years and been killed walking his loop through the middle of a fight. The Chorister said his name, and then the next, and the next. They were the names of the Unstrung. The Hollows of the Grove. Every one of them. The god was saying them over, the way you say a list you are afraid of forgetting, the way the cores said their own names in the dark of the hold. It had been saying them since 416, she understood. Every one of seventy-four thousand. Over and over. So that somewhere, somebody would still know them. In Harvestmonth, the engineer said, it had been the eight laws it was trying to get through. It had let the laws go, one after another, and kept the names.
+*Halder Wick*, entry twelve thousand two hundred and seven, who had set a table for four in the Weeping Plaza every evening for three years and been killed walking his loop through the middle of a fight. The Chorister said his name, and then the next, and the next. They were the names of the Unstrung. The Hollows of the Grove. Every one of them. The god was saying them over, the way you say a list you are afraid of forgetting, the way the cores said their own names in the dark of the hold. It had been saying them since 416, she understood. Every one of seventy-four thousand. Over and over. So that somewhere, somebody would still know them. In Harvestmonth, the engineer said, it had been trying to get through the eight laws as well. It had let the laws go, one after another, and kept the names.
 
 It stopped.
 
@@ -1840,7 +1840,7 @@ Dorran Sedge looked at it for a long time.
 
 "No," he said. "No. Nor me." He took his hand off her shoulder. "Nobody's said it today, Cantor. I've been to every door. Nobody's said *true enough* since the leaves came down." He turned, and held his lantern up toward the dark at the top of the river street, toward the square. "You'd best come and see the Governor. Before you see anything else. He's been asking for you. He's been asking every night." He stopped. "He doesn't ask so loud now. You'll have to go close."
 
-*The Governor.* She did not understand him. She had not seen the rope go; she had been on the deck with her face in the boards. But she had read his name, in the *Kestrel*'s hold, in Kaelen's square capitals, the second name on the beam, under a girl called Tamsin Reed.
+*The Governor.* She did not understand him. She had not seen the rope go; she had been on the deck with her face in the boards. But she had read his name, in the *Kestrel*'s hold, in Kaelen's square capitals, the second name on the beam where he kept his dead, under a girl called Tamsin Reed.
 
 ---
 
@@ -1878,7 +1878,7 @@ Lyra had heard. She had heard from Sable, on the *Kestrel*, what the first room 
 
 He looked up at the ring.
 
-"The oak had the Governor two days. We walked under it and never looked up. Then it put him down. He said it knew him. So he said, we'll not be took one at a time. That's what he said. Standing on the shaft-head in the square, with his feet already going. *If we're to be a wood, we'll be one wood.* And he said, any that wanted, come and stand with him. In a ring. Round the shaft. Holding hands. So that if anybody ever did come up the road, Synod or Church or anybody, to get at the Root again, they'd have to cut through all of us to do it." He stopped. "Two hundred and twelve went and stood with him. The rest of us couldn't. Or wouldn't. Forty-one. We went down to Reedside, to the Conservatory, to the Cantor-Master. We go up and see them, mornings."
+"The oak had the Governor two days. We walked under it and never looked up. Then it put him down. He said it knew him. And when the saws didn't come he said, we'll not be took one at a time. That's what he said. Standing on the shaft-head in the square, with his feet already going. *If we're to be a wood, we'll be one wood.* And he said, any that wanted, come and stand with him. In a ring. Round the shaft. Holding hands. So that if anybody ever did come up the road, Synod or Church or anybody, to get at the Root again, they'd have to cut through all of us to do it." He stopped. "Two hundred and twelve went and stood with him. The rest of us couldn't. Or wouldn't. Forty-one. We went down to Reedside, to the Conservatory, to the Cantor-Master. We go up and see them, mornings."
 
 He looked at the ring for a long time.
 
@@ -1914,7 +1914,7 @@ She knelt down in the snow in front of him.
 
 She did not decide to. Her knees went, the way Kaelen's had gone at the edge of the world. She was kneeling in the trampled snow at the foot of the iron shaft-head in front of Aldric Vance, Governor of Oakhaven, who had sold the Root.
 
-He had sold it in the Cascade famine, when the reeds turned to glass and blew away and the Reach had nothing to eat. He had kept the town fed by bleeding it, slowly, ever since. He had stood on the speaking-tube in Harvestmonth and counted down the purge that had made the Greening. He had been on the lowest knot of the *Kestrel*'s rope on the last load, because he had been putting his town onto it for twenty minutes, and had looked up, and waved them on. And Kaelen had said *do it*, and the *Kestrel* had leapt a hundred and fifty feet, and three hundred and eighty people had stood in the mud and waved them away.
+He had sold it in the Cascade famine, when the reeds turned to glass and blew away and the Reach had nothing to eat. He had kept the town fed by bleeding it, slowly, ever since. He had stood on the speaking-tube in Harvestmonth and counted down the purge that had made the Greening. He had been on the lowest knot of the *Kestrel*'s rope on the last load, because he had been putting his town onto it for twenty minutes, and had looked up, and waved them on. And Kaelen had said *do it*, and Vane had cut the rope, and the *Kestrel* had leapt a hundred and fifty feet, and three hundred and eighty people had stood in the mud and waved them away.
 
 She had hated him for most of her life. She had grown up in Reedside two streets from his house, and she had watched him sell the Root, and she had watched the Grafters come up the road. She had found her father's lyre by a stile. She had sat in the Hollow behind the tannery with four hundred of the burl-sick and sung them the felling-song before the saws. And she had hated him for every one.
 
@@ -2078,7 +2078,7 @@ It was three pages. Close-written. The small upright hand. She read it on the pa
 
 *It waited for us. My teacher told me. Her teacher had told her. On the Longest Night, the Root listened for the Cantors coming down the stair. It listened all year. It was the only night it was not alone.*
 
-*Nobody has gone down since the Synod sealed the vault. Three hundred years. I have lain down with my ear on the slab, every Longest Night since my teacher died. It is very faint. You think it is your own blood, until it stops. It has had nobody on the Longest Night for three hundred years. It has been losing the tune and nobody has come. You will hear it, under the grinding. Losing its place, and going back to the start. That is what three hundred years without a Cantor sounds like.*
+*Nobody has gone down since the Synod sealed the vault. Three hundred years. I have lain down with my ear on the slab, every Longest Night since my teacher died. It is very faint. You think it is your own blood, until it stops. The Root has had nobody on the Longest Night for three hundred years. It has been losing the tune and nobody has come. You will hear it, under the grinding. Losing its place, and going back to the start. That is what three hundred years without a Cantor sounds like.*
 
 *If they take you down, sing it the lullaby. All through. You know it. You have always known it. It is the song you hum when you are tired and think nobody can hear. I heard you, in the reed-hall, at nine. I did not tell you what it was.*
 
