@@ -262,9 +262,16 @@ const WEARER226 = (() => {
   // the place of the voice, or of the sound it is listening to, as a mark on the ground. Which side it is on is the whole of the fight, so it is shown
   function marks() { if (isGuest()) return far || []; const L = []; for (const e of G.ents) { if (!alive(e) || e.state !== 'chase' || held(e)) continue; const o = e.m226, v = o && (/^(call|go)$/.test(o.k) || (o.k === 'take' && !o.end)), s = v ? o : o && /^(listen|whistle|learn)$/.test(o.k) ? mind(e).s : null; if (s) L.push([s.x, s.y, v ? 1 : 0]); } return L; }
   const calm = () => typeof GFX !== 'undefined' && !!GFX.reduceMotion;
+  // the voice is out of your sight: three thin rings at the edge of the view, on its side of you (the foot of it, when it is behind)
+  function where(x, y) { const c = cam(), a = normAng(Math.atan2(y - c.y, x - c.x) - c.dir); return Math.abs(a) < 0.55 ? null : Math.abs(a) > 2.36 ? 'behind' : a < 0 ? 'left' : 'right'; }
+  function edge(ctx, x, y) {
+    const w = where(x, y); if (!w) return; const X = w === 'left' ? 0 : w === 'right' ? VW : VW / 2, Y = w === 'behind' ? VIEW_H : VIEW_H * 0.5, u = calm() ? 0.5 : (ANIM.T * 0.9) % 1, k = VIEW_H / 200;
+    for (let i = 0; i < 3; i++) { const v = (i + u) / 3; ctx.globalAlpha = 0.85 * (1 - v) + 0.1; ctx.strokeStyle = '#f0e4c8'; ctx.lineWidth = 1.6 * k; ctx.beginPath(); ctx.arc(X, Y, (8 + 26 * v) * k, 0, Math.PI * 2); ctx.stroke(); } ctx.globalAlpha = 1;
+  }
   function draw() {
     if (typeof Engine === 'undefined' || !Engine.ctx || !G.map || G.state === 'title') return; const M = marks(); if (!M.length && !bursts.length) return; const ctx = Engine.ctx; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip();
     for (const [x, y, t] of M) { const u = calm() ? 0.5 : (ANIM.T * 0.9) % 1; groundRing(ctx, x, y, B.wide, 1, [['#0c1214', 2.6, 0.45], [t ? '#f0e4c8' : '#b9cfd0', 1.1, 0.85]]); if (t) groundRing(ctx, x, y, B.wide * (0.15 + 0.8 * u), 1 - u * 0.7, [['#f0e4c8', 0.8, 0.55]]); }
+    for (const [x, y, t] of M) if (t) edge(ctx, x, y);
     for (const b of bursts) { const t = b.t - B.bang, R = B.wall * clamp(t / 0.5, 0, 1), f = t < 0 ? 0 : clamp(1 - t / 0.9, 0, 1); if (f > 0 && R > 0.1) groundRing(ctx, b.x, b.y, calm() ? B.wall * 0.6 : R, f, [['#dfe8e6', 3.4, 0.3], ['#eef4f2', 1.1, 0.8]]); }
     ctx.restore();
   }
@@ -304,6 +311,6 @@ const WEARER226 = (() => {
   }
   FIGHTS225.add('wearer', { step, code, heard, show, takes, LISTS, last: () => TX.last });
   try { wire(); } catch (e) { warnOnce('wiring', e); }
-  return { sound, worth, other, another, marks, bursts, show, code, heard, reset, kindOf, B, TX, LISTS, DUR, st };
+  return { sound, worth, other, another, marks, where, bursts, show, code, heard, reset, kindOf, B, TX, LISTS, DUR, st };
 })();
 if (typeof window !== 'undefined') window.WEARER226 = WEARER226;
