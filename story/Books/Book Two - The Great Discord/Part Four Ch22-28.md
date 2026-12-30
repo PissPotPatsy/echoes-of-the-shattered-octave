@@ -1,3 +1,9 @@
+# Echoes of the Shattered Octave — Book Two: The Great Discord
+
+*Echo III, and Part Four: The Price of Lamp-Oil, Chapters 22–28 (draft, 30 Dec 2026). Canon is in the Series Bible v1.9.*
+
+---
+
 ## ECHO III
 ### The Dead Hour
 
