@@ -8,7 +8,7 @@
 //  is js/slag228.js; a move here has the name of the act there.
 //
 //  offer (the tool held out; its last picture is held), keep (the hand out, open and empty, and down), count (three pulls of the hammer,
-//  one to a second: how far through is how far through the three), blow (it lands at MARKS.blow), shift (he turns back to his work: the
+//  at One, Two and Three: how far through is how far from One to half a second after Three; `heft` before it, `carry0` to `carry9` as he walks), blow (it lands at MARKS.blow), shift (he turns back to his work: the
 //  turning itself is his heading, e.m222f), sit (against a wall, the hands open), cold (his end, and `death`), walk, and standing.
 //
 //  Two things about him are not in a move's name, and are asked for each time a picture is chosen:
@@ -26,7 +26,10 @@ const FIGS228 = (() => {
   const E = MOVES203.engine, PI = Math.PI, sin = Math.sin, cos = Math.cos, clamp = (v, a, b) => (v < a ? a : v > b ? b : v), S1 = (u, a, b) => { const t = clamp((u - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mix = (a, b, u) => a + (b - a) * u;
   const hash = (x, y, z) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul((z || 0) | 0, 2147483629); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   const rgb = (r, g, b) => (255 << 24 | clamp(b, 0, 255) << 16 | clamp(g, 0, 255) << 8 | clamp(r, 0, 255)) >>> 0;
-  const W0 = 81, H0 = 170, CX = 51, REST = 0.35, STEPS = [0, 0.18, REST, 0.55, 0.78, 1], MARKS = { blow: 0.36 };
+  const W0 = 81, H0 = 170, CX = 51, REST = 0.35, STEPS = [0, 0.18, REST, 0.55, 0.78, 1], MARKS = { blow: 0.375 }, LANDS = 9;   // (the blow lands in its tenth picture of twenty-five)
+  // the count's own picture runs from One (0) to half a second after Three (1): how far up the hammer is, 0 to 3, a pull at each
+  const PULLS = 2.5, liftAt = (u) => { const t = clamp(u, 0, 1) * PULLS; return S1(t, 0, 0.44) + S1(t, 1, 1.44) + S1(t, 2, 2.44); };
+  let carry = null;   // (as he comes on: the hammer at one of ten heights, his legs walking)
   const J = { root: [51, 68.5], neck: [51, 28.5], shR: [33.8, 34], shL: [70, 34], elbowR: [30.5, 60], elbowL: [75, 62.5], handR: [10.8, 63.5], handL: [76.6, 91], hipR: [42.5, 76], hipL: [60, 76], kneeR: [41, 116], kneeL: [61.5, 116], ankleR: [39.5, 159], ankleL: [62.5, 159] };
   const HEAD0 = [51, 20], HEART = [51, 46];
   // the leather: the apron's bib and the strap to either side of his neck, and the edge of the skirt of it (painting pixels)
@@ -190,12 +193,17 @@ const FIGS228 = (() => {
       // tired: the hammer dragged behind him by the neck of it, its foot along the floor, and the tool swinging a little in the other hand
       const DRAG = (u) => { const a = sin(2 * PI * u); return Object.assign({ wpn: R(-9, -1 + 1.5 * a, -43 + 0.6 * cos(4 * PI * u), [-0.05, 0.6, 0.8]), armL: L(6, 5 - 6 * a, -55) }, LOW); };
       const keys = (n, f) => { const k = []; for (let i = 0; i <= n; i++) k.push([i / n, f(i / n)]); return k; };
-      // three pulls, one to a second: each a heave, and a wait. The heave is from the knees
-      const UP = [AT, R(-13, 15, -24, [-0.12, 0.3, 0.95], 20), R(-13, 16, 5, [-0.1, 0.02, 1], 34), R(-7, -3, 27, [0.02, -0.62, 0.78], 46)], mixW = (a, b, u) => ({ M: a.M.map((v, i) => mix(v, b.M[i], u)), d: E.N3(a.d.map((v, i) => mix(v, b.d[i], u))), both: 0, grip: 0, slide: mix(a.slide, b.slide, u), lenR: G.LR, pole: (a.pole || AT.pole).map((v, i) => mix(v, (b.pole || AT.pole)[i], u)), side: null });
-      const pull = (u, moving) => { const q = clamp(u * 3, 0, 3), k = Math.min(2, Math.floor(q)), t = q - k, up = S1(t, 0.04, 0.46), dip = sin(PI * clamp(t / 0.46, 0, 1)) * 0.5, back = S1(q, 2.02, 2.5), out = S1(q, 0.02, 0.4) * (1 - back), lift = k + up;
-        const o = Object.assign({}, STAND, HELD, { wpn: mixW(UP[k], UP[k + 1], up), armL: LEFT(G.SL(mix(mix(6, 14, back), 13, out), mix(mix(5, 14, back), 42, out), mix(mix(-56, -44, back), -19, out)), [0.8, -0.15, -0.55]), lean: 0.1 + 0.1 * dip - 0.07 * lift, fwd: 1, twC: 0.1 * lift - 0.1 * out, sway: 1.2 * lift, headPitch: mix(0.12, -0.2, out) - 0.02 * lift, tdy: mix(0.4, 0.12, out) });
-        return moving ? Object.assign(o, { base: 'walk', bph: 1.5 * u, lean: o.lean + 0.06 }) : Object.assign(o, { base: 'stand' }, legs(0.2, 0.18 + 0.35 * dip, -0.18, 0.12 + 0.35 * dip)); };
-      const TOP = pull(1), HIT = Object.assign({}, STAND, HELD, { wpn: R(10, 34, -62, [0.06, 0.72, -0.7], 56, [-0.8, 0.2, -0.5]), armL: L(16, -14, -44), tdy: 0.6, lean: 0.74, fwd: 9, twC: -0.42, headPitch: -0.05, ...legs(0.78, 1.04, -0.32, 0.4, 0, -0.2) }), MID = Object.assign({}, HIT, { wpn: R(4, 38, 4, [0.03, 0.86, 0.5], 52), lean: 0.3, fwd: 5, twC: -0.1, ...legs(0.5, 0.5, -0.36, 0.2) });
+      // three pulls, one to a second, each a heave from the knees and a wait. He has it by the neck, a hand's breadth under the iron, so that
+      // the head of it stands beside his own at three and is seen, and not lost in the roof; the haft hangs clear of him, outside his arm
+      const UP = [R(-13, 17, -34, [-0.16, 0.42, 0.89], 6), R(-16, 20, -16, [-0.1, 0.22, 0.97], 10), R(-20, 15, -1, [-0.04, 0.06, 1], 12), R(-20, -1, 12, [0.02, -0.3, 0.95], 14)], mixW = (a, b, u) => ({ M: a.M.map((v, i) => mix(v, b.M[i], u)), d: E.N3(a.d.map((v, i) => mix(v, b.d[i], u))), both: 0, grip: 0, slide: mix(a.slide, b.slide, u), lenR: G.LR, pole: (a.pole || AT.pole).map((v, i) => mix(v, (b.pole || AT.pole)[i], u)), side: null });
+      // lift: 0 the hammer off the floor before him, 3 all the way up. His other hand is out with the tool until the third pull
+      const held = (lift, dip) => { const k = Math.min(2, Math.floor(lift)), out = 1 - clamp(lift - 2, 0, 1); dip = dip || 0;
+        return Object.assign({}, STAND, HELD, { wpn: mixW(UP[k], UP[k + 1], lift - k), armL: LEFT(G.SL(mix(14, 13, out), mix(14, 42, out), mix(-44, -19, out)), [0.8, -0.15, -0.55]), lean: 0.1 + 0.1 * dip - 0.05 * lift, fwd: 1, twC: 0.1 * lift - 0.1 * out, sway: 1.2 * lift, headPitch: mix(0.12, -0.2, out) - 0.02 * lift, tdy: mix(0.4, 0.16, out) }); };
+      const pull = (u) => { const t = u * PULLS, k = Math.min(2, Math.floor(t)), dip = sin(PI * clamp((t - k) / 0.44, 0, 1)) * 0.5; return Object.assign(held(liftAt(u), dip), { base: 'stand' }, legs(0.2, 0.18 + 0.35 * dip, -0.18, 0.12 + 0.35 * dip)); };
+      carry = (j) => ({ n: 8, loop: true, lin: true, keys: keys(8, (u) => { const a = sin(2 * PI * u), o = held(j / 3); return Object.assign(o, { base: 'walk', bph: u, lean: o.lean + 0.06, sway: o.sway + 1.4 * a }); }) });
+      // the fall: over, and down on the place before him, quicker and quicker; the haft runs through his fist as it goes, and keeps outside his knee
+      const TOP = pull(1), HIT = Object.assign({}, STAND, HELD, { wpn: R(-9, 34, -61, [0.12, 0.64, -0.76], 65, [-0.9, 0.2, -0.4]), armL: L(16, -14, -44), tdy: 0.6, lean: 0.74, fwd: 9, twC: -0.42, headPitch: -0.05, ...legs(0.78, 1.04, -0.32, 0.4, 0, -0.2) });
+      const BACK = Object.assign({}, TOP, { wpn: R(-19, -5, 13, [0.02, -0.5, 0.86], 14), lean: -0.08, twC: 0.36 }), MID = Object.assign({}, HIT, { wpn: R(-15, 34, 8, [0.05, 0.62, 0.78], 30, [-0.8, 0.1, -0.5]), armL: L(15, 0, -44), lean: 0.24, fwd: 5, twC: 0, ...legs(0.46, 0.48, -0.26, 0.2) }), LATE = Object.assign({}, HIT, { wpn: R(-11, 40, -28, [0.09, 0.98, 0.04], 50, [-0.9, 0.2, -0.4]), lean: 0.5, fwd: 7, twC: -0.24, ...legs(0.64, 0.8, -0.3, 0.32, 0, -0.1) });
       const BACKTO = Object.assign({}, STAND, { wpn: R(-9, 2, -42, [-0.05, 0.5, 0.86]), twC: 0.5, headYaw: 0.5, headPitch: 0.16, lean: 0.1, sway: 2, ...legs(0.04, 0.35, 0.16, 0.12) });
       const EMPTY = { tool: 0, signL: 0 }, COLD0 = Object.assign({}, STAND, EMPTY, { headPitch: 0.02 }), COLD1 = Object.assign({}, STAND, EMPTY, { lean: 0.12, headPitch: 0.24, armL: L(4, 4, -57) });
       // his back to it, his knees up, his arms along them, and both hands open
@@ -207,8 +215,8 @@ const FIGS228 = (() => {
         walk: { n: 12, loop: true, lin: true, keys: keys(12, (u) => walk(u, DRAG(u))) },
         offer: G.pose(10, [[0, S(STAND)], [0.35, S(Object.assign({}, OUT, { armL: L(11, 28, -38), headPitch: -0.1, lean: 0.08 }))], [0.8, S(OUT)], [1, S(OUT)]]),
         keep: G.pose(12, [[0, S(Object.assign({}, OUT, EMPTY))], [0.4, S(Object.assign({}, OUT, EMPTY, { headPitch: -0.24 }))], [0.7, S(Object.assign({}, OUT, EMPTY, { armL: L(11, 35, -31, [0.8, -0.1, -0.6]), headPitch: 0.22, lean: 0.1 }))], [1, S(Object.assign({}, STAND, EMPTY, { headPitch: 0.2 }))]]),
-        count: { n: 25, lin: true, keys: keys(24, (u) => pull(u, false)) }, countW: { n: 25, lin: true, keys: keys(24, (u) => pull(u, true)) },
-        blow: G.pose(14, [[0, TOP], [0.2, S(MID)], [MARKS.blow, S(HIT)], [0.62, S(Object.assign({}, HIT, { lean: 0.78, headPitch: 0.1 }))], [1, S(Object.assign({}, STAND, { lean: 0.2, headPitch: 0.24, wpn: AT }))]], { cut: [0, MARKS.blow] }),
+        heft: G.pose(7, [[0, S(STAND)], [1, pull(0)]]), count: { n: 26, lin: true, keys: keys(25, (u) => pull(u)), same: Array.from({ length: 26 }, (_, i) => (i % 10 > 5 ? i - i % 10 + 5 : i)) },   // (while he waits it is one picture)
+        blow: { n: 25, lin: true, keys: [[0, TOP], [0.1, S(BACK)], [0.23, S(MID)], [0.31, S(LATE)], [MARKS.blow, S(HIT)], [0.64, S(Object.assign({}, HIT, { lean: 0.77, headPitch: 0.06 }))], [0.84, S(Object.assign({}, held(0), { lean: 0.3, ...legs(0.36, 0.4, -0.22, 0.2) }))], [1, pull(0)]] },
         shift: G.pose(10, [[0, S(STAND)], [0.45, S(BACKTO)], [1, S(Object.assign({}, STAND, { wpn: DRAG(0).wpn, lean: 0.12, headPitch: 0.16, ...legs(0.14, 0.12, -0.12, 0.1) }))]]),
         sit: { n: 1, heat: 0, keys: [[0, S(SAT)], [1, S(SAT)]] },
         cold, death: cold,
@@ -227,15 +235,26 @@ const FIGS228 = (() => {
     MV[k] = Object.assign({}, m, { heat: m.heat == null ? STEPS[h] : m.heat, keys: m.keys.map(([u, q]) => [u, q.tool ? Object.assign({}, q, none ? { tool: 0, signL: 0 } : { tool }) : q]) }); Object.defineProperty(MV, k, { enumerable: false }); return k;   // (not listed with the rest: whoever goes through his moves goes through those above)
   }
   fig.after = (s, m, i) => { const v = MV[m]; if (!v) return s; const u = v.n > 1 ? i / (v.loop ? v.n : v.n - 1) : 0; return lit(s, v.heat == null ? REST : v.heat, v.cool ? v.cool(u) : 0); };
-  const choose = fig.choose;
+  for (let j = 0; j <= 9; j++) Object.defineProperty(MV, 'carry' + j, { value: carry(j), enumerable: false });   // (no higher than `count`)
+  const choose = fig.choose, COUNTS = /^(count|carry|blow|heft)/;
   fig.choose = (e, dt) => {
     const r = choose(e, dt); if (!r) return r; const h = heatOf(e); e.m228light = h; e.lightCol = [46 * h, 15 * h, 4 * h];
-    const mv = r.mv === 'count' && (e._spd || 0) > 0.2 ? 'countW' : r.mv; return { mv: named(mv, toolOf(e), step(h)), i: r.i };
+    const t = toolOf(e), M = e._m || {}, T = typeof ANIM !== 'undefined' ? ANIM.T : 0; let mv = r.mv, i = r.i, k = step(h);
+    if (mv === 'count') {
+      const u = i / (MV.count.n - 1), o = E.octantOf(e, Engine.cam); if (!COUNTS.test(M.was228 || '')) M.up228 = T;
+      if ((e._spd || 0) > 0.2) { M.leg = (M.leg || 0) + e._spd * (dt || 0) / 1.15; mv = 'carry' + Math.round(liftAt(u) * 3); i = Math.floor((M.leg % 1) * 8) % 8; }
+      else if (u === 0 && T - M.up228 < 0.35) { mv = 'heft'; i = Math.min(6, Math.floor((T - M.up228) / 0.05)); }
+      if (i >= 20 && h < 0.25) k = 0;                                                       // by three he has gone dark
+      // while he waits, what comes next is painted from the side he is seen from: the third pull, the fall, and what is hot after it, so that they come whole
+      if (mv === 'count' && i >= 15 && i % 10 >= 5) { for (let j = 20; j <= 25 && i < 20 && E.budget() > 0; j++) E.getFrame(fig, named('count', t, 0), j, o); for (let j = 0; j < MV.blow.n && E.budget() > 0; j++) E.getFrame(fig, named('blow', t, j < LANDS ? 0 : 5), j, o); }
+      if (mv === 'count' && i >= 20) E.getFrame(fig, named('count', t, k), i, o, true);
+    } else if (mv === 'blow') { k = h > 0.5 ? 5 : h < 0.25 ? 0 : k; if (i <= LANDS) E.getFrame(fig, named('blow', t, k), i, E.octantOf(e, Engine.cam), true); }   // (never a stand-in for a picture of the fall)
+    M.was228 = mv; return { mv: named(mv, t, k), i };
   };
   // his end begins with the heat he had, and with the tool gone from his hand (it lies where he stood)
   fig.onDeath = (g, e) => { const h = Math.max(1, step(Number.isFinite(e && e.m228light) ? e.m228light : REST)); g.m203as = named('cold', 0, h); g.dieDur = fig.DIE; g.lightCol = null; };
   // sat at his hook he may be one of the people rather than a foe: still he is drawn so
   fig.still = (e) => (e && e.m228s ? named('sit', 0, 0) : null);
-  return { FIG: F, MARKS, STEPS, toolOf, heatOf, stateOf, named, lit, TOOLS };
+  return { FIG: F, MARKS, liftAt,  STEPS, toolOf, heatOf, stateOf, named, lit, TOOLS };
 })();
 if (typeof window !== 'undefined') window.FIGS228 = FIGS228;

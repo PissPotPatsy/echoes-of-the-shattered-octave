@@ -127,7 +127,7 @@ const ASKS = [
 ];
 const wax = (x, y, s, said) => ({ kind: 'prop', sprite: 'p227_wax', x, y, scale: s, glow: 0.3, solid: false, label: 'Candle-ends', ...(said ? { look: 'Candle-ends, pressed into a lump by the wall. Somebody has been along here with a taper.' } : {}) });
 // what a thing is called that has no more to say (the game's own word for one is "Something.", and its lamps are the Reach's)
-const PLAIN = { p_crate: 'A crate', p_barrel: 'A barrel', p52_slag: 'Slag', p227_cups: 'Cups, turned down', p227_roll: 'A bedroll', p227_fare: 'Bread, and a knife', p227_salt: 'Bales, under a sheet', bed: 'Straw and coats', table: 'A table' };
+const PLAIN = { crates: 'Crates', p_crate: 'A crate', p_barrel: 'A barrel', p52_slag: 'Slag', p227_cups: 'Cups, turned down', p227_roll: 'A bedroll', p227_fare: 'Bread, and a knife', p227_salt: 'Bales, under a sheet', bed: 'Straw and coats', table: 'A table' };
 const lamp = (x, y) => ({ kind: 'prop', sprite: 'lamp', x, y, label: 'An oil lamp' }), dress = (sprite, x, y, scale, label, look) => ({ kind: 'prop', sprite, x, y, ...(scale ? { scale } : {}), ...(label ? { label, look } : PLAIN[sprite] ? { label: PLAIN[sprite] } : {}), solid: false });
 
 export default {
@@ -160,7 +160,7 @@ export default {
       // the masons' yard, and the west end
       { kind: 'prop', id: 'bench', sprite: 'p227_bench', x: 9.4, y: 27.5, label: 'A mason\'s bench', solid: false, look: 'A mason\'s bench. The last chisel is where it was put down. There was nobody else to cut.' },
       { kind: 'prop', id: 'slagtip', sprite: 'p52_slag', x: 13.3, y: 30.4, label: 'A tip of slag', solid: false, look: 'Slag off the Margin, barrowed in to face the wall with. It has had two years to go cold.' },
-      dress('p_cart_broken', 15.3, 30.3, 0.7, 'A barrow', 'A barrow with one handle gone. They finished the wall by carrying.'), dress('p_crate', 8.5, 28.5, 0.6), dress('p52_slag', 10.4, 30.6, 0.8), lamp(12.6, 27.4), wax(8.4, 27.4, 0.6), wax(14.6, 30.5, 0.6), { kind: 'item', item: 'tonic', x: 10.2, y: 28.4 },
+      dress('p_cart_broken', 15.3, 30.3, 0.7, 'A barrow', 'A barrow with one handle gone. They finished the wall by carrying.'), dress('crates', 8.5, 28.5, 0.75), dress('p52_slag', 10.4, 30.6, 0.8), lamp(12.6, 27.4), wax(8.4, 27.4, 0.6), wax(14.6, 30.5, 0.6), { kind: 'item', item: 'tonic', x: 10.2, y: 28.4 },
       { kind: 'prop', id: 'form', sprite: 'p227_form', x: 2, y: 26.4, label: 'A printed form', solid: false, look: 'A printed form for the widows, pasted to the stone. Next of kin. Number of the head. Hours worked. Cause: SEAL FAILURE. That line was printed with the rest, before anybody had looked at a seal.' },
       lamp(1.5, 28.4), dress('p9p_pew', 3.4, 25.4, 0.6, 'A bench', 'A bench under the form, for reading it sitting down.'), wax(1.4, 25.4, 0.7),
       // the south-west gallery

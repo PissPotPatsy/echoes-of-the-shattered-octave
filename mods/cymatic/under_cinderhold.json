@@ -721,12 +721,12 @@
         },
         {
           "kind": "prop",
-          "sprite": "p_crate",
+          "sprite": "crates",
           "x": 8.5,
           "y": 28.5,
-          "label": "A crate",
+          "label": "Crates",
           "solid": false,
-          "scale": 0.6
+          "scale": 0.75
         },
         {
           "kind": "prop",
@@ -1322,12 +1322,12 @@
         },
         {
           "kind": "prop",
-          "sprite": "p_crate",
+          "sprite": "crates",
           "x": 9.5,
           "y": 24.5,
-          "label": "A crate",
+          "label": "Crates",
           "solid": false,
-          "scale": 0.55
+          "scale": 0.7
         },
         {
           "kind": "prop",

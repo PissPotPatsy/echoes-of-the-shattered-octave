@@ -35,7 +35,7 @@ const SLAG228 = (() => {
     see: 2.2, off: 3.5, offer: 8, again: 5, twice: 2, forgive: 30, about: 7,                // he holds it out; you have walked off; for how long; how soon he may offer again; how often before he minds; and the first is forgotten after this long with nobody so near
     road: 0.9, ahead: 1.1, crowd: 1.5,                               // in his road: how near, how far to the side of straight on (radians), how long
     hand: 1.7, aim: 0.75, opens: 0.4,                                // your reach to his hand; how long after a blow it is held out again
-    stand: 1.15, far: 1.9, spot: 0.6, wide: 2.6, join: 2.4, forget: 8,          // he comes no nearer; how far the hammer goes; how wide it falls, and how wide the ring is as it begins to close; after this much of a bar he waits for the next; out of sight
+    stand: 1.15, far: 1.9, spot: 0.6, wide: 2.8, edge: 2, swing: 0.3, join: 2.4, forget: 8,          // he comes no nearer; how far the hammer goes; how wide it falls; how wide the ring round it is as it begins to close, and as it stays; the fall begins so long before the Beat, and ends on it; after this much of a bar he waits for the next; out of sight
     rest: 0.35, hot: 0.4, cools: 0.3, singe: 1, burns: 1.5,                    // his heat on the round; hot; how fast it goes; what it takes from you
     stair: 10, most: 2, unseen: 0.4,
   };
@@ -73,8 +73,9 @@ const SLAG228 = (() => {
   const doing = (e) => { if (isGuest()) { const f = e._m228g; return f ? { k: f.k, t: ANIM.T - f.T0, dur: DUR[f.k] } : null; } return e.m228 || null; };
   const heat = (e) => (!kindOf(e) || e.dead || e.m228s ? 0 : e.m228h == null ? B.rest : e.m228h);
   function show(e) {
-    if (!alive(e) || e.stun > 0) return null; const o = doing(e); if (!o) return null;
-    return { mv: o.k, u: o.k === 'count' ? (o.up ? 1 : clamp(phase() / 3, 0, 1)) : clamp(o.t / (o.k === 'offer' ? 0.7 : o.dur), 0, 1) };
+    if (!alive(e) || e.stun > 0) return null; const o = doing(e);
+    if (!o ? e.state === 'chase' : o.k === 'count') return { mv: 'count', u: isGuest() || e.m228b ? clamp((phase() - 1) / 2.5, 0, 1) : 0 }; if (!o) return null;   // a pull at One, at Two and at Three, whether he stands or comes on (js/figs228.js)
+    return { mv: o.k, u: clamp(o.t / (o.k === 'offer' ? 0.7 : o.dur), 0, 1) };
   }
   const code = (e) => { const o = alive(e) && !(e.stun > 0) ? doing(e) : null; return o ? L.indexOf(o.k) + 1 : 0; };
   function heard(e, n) { const k = L[n - 1] || null, f = e._m228g; if (!k) e._m228g = null; else if (!f || f.k !== k) e._m228g = { k, T0: ANIM.T }; }
@@ -173,13 +174,14 @@ const SLAG228 = (() => {
     }
     b.on = k === 2 && dist < 3 ? [e.x + Math.cos(Math.atan2(c.y - e.y, c.x - e.x)) * Math.min(dist, B.far), e.y + Math.sin(Math.atan2(c.y - e.y, c.x - e.x)) * Math.min(dist, B.far)] : null;   // from two to three: where it would be
     const now = e.m228; if (now && now.k === 'blow') { if (now.t < now.dur) return true; e.m228 = null; }
-    if (p >= B.to) { if (b.x != null) face(e, Math.atan2(b.y - e.y, b.x - e.x), dt); if (!e.m228) act(e, 'count'); e.m228.up = 1; return true; }
+    if (p >= B.beat - B.swing && b.x != null) { act(e, 'blow'); return true; }                            // so that it is on the floor when the Beat falls
+    if (p >= B.to) { if (b.x != null) face(e, Math.atan2(b.y - e.y, b.x - e.x), dt); if (!e.m228) act(e, 'count'); return true; }
     if ((dist > B.stand || !level(e) || !see) && (!now || now.k !== 'count' || dist > B.stand + 0.25)) { e.m228 = null; goes(e, c.x, c.y, pace(e) * dt, dt); return true; }   // he comes on, and counts as he comes
     face(e, Math.atan2(c.y - e.y, c.x - e.x), dt); if (!e.m228) act(e, 'count'); return true;
   }
   const pace = (e) => e.def.speed * (e.slowed ? 0.6 : 1);
   function falls(e, b) {
-    st.blows++; const x = b.x, y = b.y, d = e.def.dmg; b.x = b.y = null; e.m228h = 1; act(e, 'blow'); let hit = false;
+    st.blows++; const x = b.x, y = b.y, d = e.def.dmg; b.x = b.y = null; e.m228h = 1; if (!e.m228 || e.m228.k !== 'blow') act(e, 'blow').t = B.swing; let hit = false;
     const under = () => { if (G.dead || hyp(cam().x - x, cam().y - y) > B.spot || !level(e)) return; hit = true; if (blow(e, 9, d[0], d[1], { heavy: true, mute: true }) === 'hit') { st.hits++; say(TX.under, 'bad', 2200); } };
     under(); also(e, under); if (typeof partyStruck === 'function') partyStruck(x, y, B.spot, d[0], d[1]); if (!hit) every('miss', 9, () => say(TX.miss, 'good', 1800));
     from(e, () => { sfx('hit', { metal: true }, { blunt: true }); sfx('golem'); });
@@ -243,13 +245,16 @@ const SLAG228 = (() => {
     for (const e of G.ents) { if (!kindOf(e)) continue; any = true; if (isGuest() || !alive(e)) continue; const h = heat(e); e.m228h = e.state === 'chase' ? Math.max(0.08, h - B.cools * dt) : h + clamp(B.rest - h, -0.2 * dt, 0.1 * dt); e.solid = !given(e); }
     if (any && (look -= dt) <= 0) { look = 0.2; seats(); } else if (any) for (const e of stood.keys()) { e.hidden = true; e.solid = false; }
   }
-  // the places under the hammers: [x, y, 1 while it is still closing on whoever it is for]. At your feet it is below what you see when you look
-  // him in the face; so from two to three it closes in, from beyond him to the place itself, and at three it is there and stays
+  // the places under the hammers: [x, y, 1 while it is still closing on whoever it is for]. The place itself is at your feet, below what you
+  // see when you look him in the face. So there are two rings about it: the small one is where it hurts; the wide one, whose far edge lies on
+  // the floor in front of you, closes in from two to three and then stays till the hammer is down. It is red as long as you stand under
+  // the hammer, and goes grey the moment you are clear
   const spots = () => { if (isGuest()) return far; const P = []; for (const e of G.ents) { const b = alive(e) && e.state === 'chase' && !(e.stun > 0) ? e.m228b : null; if (b && b.x != null) P.push([b.x, b.y, 0]); else if (b && b.on) P.push([b.on[0], b.on[1], 1]); } return P; };
-  const ringOf = (closing) => { if (!closing) return B.spot; const u = clamp(phase() - 2, 0, 1); return B.wide + (B.spot - B.wide) * (GFX.reduceMotion ? 0.25 : u * u * u); };
+  const ringOf = (closing) => { if (!closing || GFX.reduceMotion) return B.edge; const u = clamp(phase() - 2, 0, 1); return B.wide + (B.edge - B.wide) * u * u; };
+  const under = (x, y) => { const c = cam(); return hyp(c.x - x, c.y - y) <= B.spot; };
   function draw() {
     if (typeof Engine === 'undefined' || !Engine.ctx || !G.map || G.state === 'title') return; const P = spots(); if (!P.length) return;
-    const paint = (ctx) => { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); for (const [x, y, on] of P) groundRing(ctx, x, y, ringOf(on), 1, [['#160a05', 3, 0.55], ['#f08a3c', 1.4, 0.95]]); ctx.restore(); };
+    const paint = (ctx) => { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); for (const [x, y, on] of P) { const hot = !!on || under(x, y); groundRing(ctx, x, y, ringOf(on), 1, hot ? [['#160a05', 3, 0.55], ['#f08a3c', 1.4, 0.95]] : [['#0d0b0a', 2.6, 0.5], ['#8f8880', 1, 0.7]]); if (!on) groundRing(ctx, x, y, B.spot, 1, [['#160a05', 3, 0.55], ['#f08a3c', 1.4, 0.95]]); } ctx.restore(); };
     if (typeof BODY21 === 'object' && BODY21 && BODY21.under) BODY21.under(paint); else paint(Engine.ctx);   // on the floor: behind your own hands, in either view (js/body21.js)
   }
   function reset() {
@@ -295,6 +300,6 @@ const SLAG228 = (() => {
   }
   FIGHTS225.add('slagghast', { step, code, heard, show, takes, last: () => TX.last, LISTS });
   try { wire(); } catch (e) { warnOnce('wiring', e); }
-  return { heat, tool, given, show, code, heard, step, take, prompt, holds, phase, calm, reset, kindOf, doing, spots, ringOf, seated: () => [...stood.values()], S, B, TX, LISTS, DUR, st };
+  return { heat, tool, given, show, code, heard, step, take, prompt, holds, phase, calm, reset, kindOf, doing, spots, ringOf, under, seated: () => [...stood.values()], S, B, TX, LISTS, DUR, st };
 })();
 if (typeof window !== 'undefined') window.SLAG228 = SLAG228;

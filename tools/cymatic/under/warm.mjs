@@ -58,7 +58,7 @@ const LOOKING = [
 ];
 const sit = (npc, x, y, o) => ({ kind: 'npc', npc, x, y, face: 270, pose: 'sit', does: 'none', ...o });
 // what a thing is called that has no more to say (the game's own word for one is "Something.", and its lamps are the Reach's)
-const PLAIN = { p_crate: 'A crate', p_barrel: 'A barrel', p52_slag: 'Slag', p227_cups: 'Cups, turned down', p227_roll: 'A bedroll', p227_fare: 'Bread, and a knife', p227_salt: 'Bales, under a sheet', bed: 'Straw and coats', table: 'A table' };
+const PLAIN = { crates: 'Crates', p_crate: 'A crate', p_barrel: 'A barrel', p52_slag: 'Slag', p227_cups: 'Cups, turned down', p227_roll: 'A bedroll', p227_fare: 'Bread, and a knife', p227_salt: 'Bales, under a sheet', bed: 'Straw and coats', table: 'A table' };
 const lamp = (x, y) => ({ kind: 'prop', sprite: 'lamp', x, y, label: 'An oil lamp' }), dress = (sprite, x, y, scale, label, look) => ({ kind: 'prop', sprite, x, y, ...(scale ? { scale } : {}), ...(label ? { label, look } : PLAIN[sprite] ? { label: PLAIN[sprite] } : {}), solid: false });
 const vent = (x, i) => ({ kind: 'prop', ...(i ? {} : { id: 'vent' }), sprite: 'p227_vent', x, y: 33.88, glow: 0.3, solid: false, label: 'A vent', look: 'A vent in the furnace\'s back. The brass is too hot to touch, and the rock on either side of it is exactly hot enough.', ...(i ? {} : { voice: { kind: 'beat', level: 0.7, reach: 'map' } }) });
 const loaf = (who, flag, npc, say) => ({ id: `loaf_${who}`, when: { type: 'talk', npc }, once: true, if: all(yes('f_met'), no(flag)), then: [{ do: 'take', modItem: 'loaf' }, { do: 'setFlag', flag }, { do: 'say', text: say }] });
@@ -84,7 +84,7 @@ export default {
       { kind: 'npc', npc: 'frieda_after', x: 11.6, y: 24.4, face: 90, round: [[11.6, 24.4, 22], [11.7, 27, 0], [12.4, 29.6, 5], [11.7, 27, 0]], carries: 'bread', if: yes('f_b4') },
       { kind: 'prop', id: 'oven', sprite: 'p227_oven', x: 12.6, y: 22.3, glow: 0.3, solid: true, label: 'The oven', look: 'Only a hole in the back of the furnace with a door on it. It makes better bread than the Houses get.' },
       { kind: 'prop', id: 'bread', sprite: 'p9p_bread', x: 10.4, y: 23, scale: 0.5, label: 'Loaves', solid: false, look: 'Loaves, too hot to hold. Left here an hour they go to rusk.' },
-      dress('p_barrel', 9.5, 22.4, 0.65, 'A flour-barrel', 'A flour-barrel. Somebody has cut a line inside it, and written: TO HERE BY MASSDAY.'), dress('p_crate', 9.5, 24.5, 0.55), dress('p227_cups', 13.4, 25.35, 1),
+      dress('p_barrel', 9.5, 22.4, 0.65, 'A flour-barrel', 'A flour-barrel. Somebody has cut a line inside it, and written: TO HERE BY MASSDAY.'), dress('crates', 9.5, 24.5, 0.7), dress('p227_cups', 13.4, 25.35, 1),
       { kind: 'prop', id: 'stool', sprite: 'p227_place', x: 10.6, y: 25.3, scale: 0.7, solid: false, label: 'Frieda\'s stool', look: 'A stool with a folded sack on it. She does not sit on it much.', if: no('moved') },
       // the wall
       vent(8.9, 0), vent(10.9, 1), vent(12.95, 1), vent(15, 1),
