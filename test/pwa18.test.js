@@ -284,6 +284,7 @@ const waitReady = (page) => page.waitForFunction(() => window.PWA18 && PWA18.sta
       // the real script URL the page shipped with (its ?v= cache-buster moves with the build; hard-coding one rots)
       const gsrc = [...document.querySelectorAll('script')].map((s) => s.getAttribute('src')).find((s) => s && /^js\/game\.js(\?|$)/.test(s)) || 'js/game.js';
       out.script = await fetch(gsrc).then((r) => r.ok).catch(() => false);
+      out.vault = await (typeof MODS === 'undefined' ? Promise.resolve({ errors: ['no MODS'] }) : MODS.addOurs('under_oakhaven')).then((r) => (r.ok ? r.mod.name : r.errors[0])); try { MODS.remove('under_oakhaven'); } catch (e) { /* never added */ }   // (Phase 228) js/door228.js
       out.unknown = await fetch('js/not-a-file.js').then((r) => r.status).catch(() => 'error');
       return out;
     }, [m0, m1]);
@@ -293,6 +294,7 @@ const waitReady = (page) => page.waitForFunction(() => window.PWA18 && PWA18.sta
     check(off.past.s === 416, 'offline: a Range past the end is answered 416');
     check(off.uncachedMedia.err === true, 'offline: a music file that was never cached fails cleanly (the game already copes with a missing track)');
     console.log('info: offline probe ' + JSON.stringify(off));
+    check(off.vault === 'Under Oakhaven', 'offline: the vault behind the low door is there without the network (' + off.vault + ')');
     check(off.script === true && off.unknown === 'error', 'offline: scripts are served from the cache; an unknown file fails instead of hanging');
 
     await page.reload({ waitUntil: 'domcontentloaded' });
