@@ -74,10 +74,10 @@ const SLAG228 = (() => {
   const heat = (e) => (!kindOf(e) || e.dead || e.m228s ? 0 : e.m228h == null ? B.rest : e.m228h);
   function show(e) {
     if (!alive(e) || e.stun > 0) return null; const o = doing(e);
-    if (!o ? e.state === 'chase' : o.k === 'count') return { mv: 'count', u: isGuest() || e.m228b ? clamp((phase() - 1) / 2.5, 0, 1) : 0 }; if (!o) return null;   // a pull at One, at Two and at Three, whether he stands or comes on (js/figs228.js)
+    if (!o ? e.state === 'chase' : o.k === 'count') return { mv: 'count', u: (isGuest() ? o : e.m228b) ? clamp((phase() - 1) / 2.5, 0, 1) : 0 }; if (!o) return null;   // a pull at One, at Two and at Three, whether he stands or comes on (js/figs228.js)
     return { mv: o.k, u: clamp(o.t / (o.k === 'offer' ? 0.7 : o.dur), 0, 1) };
   }
-  const code = (e) => { const o = alive(e) && !(e.stun > 0) ? doing(e) : null; return o ? L.indexOf(o.k) + 1 : 0; };
+  const code = (e) => { const o = alive(e) && !(e.stun > 0) ? doing(e) : null; return o ? L.indexOf(o.k) + 1 : alive(e) && !(e.stun > 0) && e.state === 'chase' && e.m228b ? L.indexOf('count') + 1 : 0; };   // (he keeps the count as he comes on too; with no count sent, the guest's page leaves the hammer at rest)
   function heard(e, n) { const k = L[n - 1] || null, f = e._m228g; if (!k) e._m228g = null; else if (!f || f.k !== k) e._m228g = { k, T0: ANIM.T }; }
   function face(e, a, dt) { const was = Number.isFinite(e.m222f) ? e.m222f : a; e.m222f = dt == null ? normAng(a) : normAng(was + clamp(normAng(a - was), -4 * dt, 4 * dt)); e.gaze = e.m222f; }
 
@@ -232,7 +232,7 @@ const SLAG228 = (() => {
       if (!kindOf(e) || e.dead || !e.m227 || !e.m227.rest) continue; const r = e.m227.rest;
       if (!isGuest() && !e.m228s && wants(r.if) && e.state !== 'chase') { if (hyp(e.x - r.at[0], e.y - r.at[1]) < 0.02) sit(e); else if (e.hidden || looksAt(e.x, e.y) || looksAt(r.at[0], r.at[1])) e.m228v = 0; else if ((e.m228v = (e.m228v || 0) + 0.2) >= B.unseen) sit(e); }
       const on = e.m228s && (!e.m227.if || wants(e.m227.if)), g = stood.get(e); if (e.m228s) { e.hidden = true; e.solid = false; }
-      if (on && !(g && G.ents.indexOf(g) >= 0)) { const q = { kind: 'deco', sprite: e.def.sprite, x: r.at[0], y: r.at[1], scale: e.scale || 1, yOff: e.def.yOff || 0, facing: (r.face || 0) * Math.PI / 180, gaze: (r.face || 0) * Math.PI / 180, solid: false, radius: 0.28, nopick: true, transient: true, _fx19: true, _decor: true, m228sit: true, m225p: { mv: 'sit', dur: 1, T0: -9, then: null } }; G.ents.push(q); stood.set(e, q); }
+      if (on && !(g && G.ents.indexOf(g) >= 0)) { const q = { kind: 'deco', sprite: e.def.sprite, x: r.at[0], y: r.at[1], scale: e.scale || 1, yOff: e.def.yOff || 0, facing: (r.face || 0) * Math.PI / 180, gaze: (r.face || 0) * Math.PI / 180, solid: false, radius: 0.28, nopick: true, transient: true, _fx19: true, _own19: true, _decor: true, m228sit: true, m225p: { mv: 'sit', dur: 1, T0: -9, then: null } }; G.ents.push(q); stood.set(e, q); }
       else if (!on && g) { const i = G.ents.indexOf(g); if (i >= 0) G.ents.splice(i, 1); stood.delete(e); }
     }
   }
