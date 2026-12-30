@@ -34,16 +34,16 @@ const PAIR229 = (() => {
   if (typeof partyTick !== 'function') return null;
   const B = {
     every: 1.3, reach: 1.0, over: 0.5, pace: 2.4,                 // his blow: how often, how near he goes, how far off it still lands, his walk (all but `over` js/party.js's own)
-    BLOW: { through: [0.62, 0.45], above: [0.70, 0.45], back: [0.60, 0.42], knee: [0.80, 0.45], drink: [1.5, 0.6] },   // seconds, and the part of it at which it lands
+    BLOW: { through: [0.68, 0.357], above: [0.70, 0.4375], back: [0.66, 0.357], knee: [0.80, 0.4375], drink: [1.5, 0.6] },   // seconds, and the part of it at which it lands: where the picture has it land (js/figs229a.js MARKS); what he drinks is gone a moment after his hand is on it
     large: 1.2, last: 8, hold: 0.3,                               // what is large; health that is one blow (and half his level); from where in it the thing is held
     look: 1.6, calm: 0.5, breaks: 4.5,                            // looks at the arm; so long after the last of them; not if you are further off than this
-    RUN: { far: 7, time: 0.5, slow: 5, fast: 12, stop: 0.95, most: 0.9, step: 0.12, near: 0.63, drop: 0.5, hit: [0.7, 0.3], lands: 1.6, back: 5, wide: 3, reel: 1.5 },
+    RUN: { far: 7, time: 0.5, slow: 5, fast: 12, stop: 0.95, most: 0.9, step: 0.12, near: 0.63, drop: 0.5, hit: [0.7, 0.3125], lands: 1.6, back: 5, wide: 3, reel: 1.5 },
     BET: { from: 7, near: 1.7, out: 1.0, side: 0.5, far: 1.9, dur: 0.6, sp: 3.6, again: 8 },
     lock: 3, fight: 10, hurt: 0.5, beat: 0.1, low: 0.35,
     sits: 6, string: [19, 5],
     whistle: [0.8, 1.1], sing: [2.6, 1.4], breathe: 1.6, close: 1.15, waits: 1.4, drop: 0.9, behind: 1.9, dropAgain: 10,
     down: 0.9, gone: 1.5,
-    RING: { comes: 1.2, from: 7.5, arrives: 0.24, stop: 0.95, yard: 0.95 },
+    RING: { comes: 1.2, from: 7.5, arrives: 0.22, stop: 0.95, yard: 0.95 },
   };
   const TX = {
     noWay: 'Kaelen looks for a way to it, and there is none he can run.',
@@ -65,7 +65,7 @@ const PAIR229 = (() => {
   const level = (a, b) => Math.abs(gnd(a.x, a.y) - gnd(b.x, b.y)) <= MELEE_RISE;
 
   // what each is doing: never on the figure, never saved
-  const ST = new WeakMap(), of = (e) => { let s = ST.get(e); if (!s) ST.set(e, s = { n: 0, blow: null, run: null, look: 0, fought: false, calm: 0, bet: null, betT: 0, lock: 0, locked: false, quiet: 0, hp: null, hurt: 0, wait: 0, str: 0, tend: -9, tendT: 0, round: 0, hold: 0, dropT: 0, t: 0, faced: false }); return s; };
+  const ST = new WeakMap(), of = (e) => { let s = ST.get(e); if (!s) ST.set(e, s = { n: 0, blow: null, run: null, look: 0, fought: false, calm: 0, bet: null, betT: 0, lock: 0, locked: false, quiet: 0, hp: null, hurt: 0, wait: 0, str: 0, tend: -9, tendT: 0, round: 0, slow: 0, px: null, py: 0, pt: -9, hold: 0, dropT: 0, t: 0, faced: false }); return s; };
   const low = () => { const P = G.party; return !!P && P.hp < partyMax(P.id) * B.low; };
   const large = (o) => { const d = o.def; return !d.cacophony && !!(d.machine || (o.scale || d.scale || 1) >= B.large); };
   const bell = (o) => !!(o.def.machine || (o.def.core && !o.def.nobell));
@@ -84,7 +84,8 @@ const PAIR229 = (() => {
   }
   // his way to it: straight, as ever; and round you, once he has walked up against you (he used to stand there pushing)
   function goes(e, s, foe, dt, x) {
-    if (s.round > 0) s.round -= dt; else if ((e.stuckT || 0) > 0.15) { s.round = 0.6; e.stuckT = 0; }
+    s.slow = s.px != null && s.t - s.pt < 0.1 && hyp(e.x - s.px, e.y - s.py) < B.pace * dt * 0.3 ? s.slow + dt : 0; s.px = e.x; s.py = e.y; s.pt = s.t;
+    if (s.round > 0) s.round -= dt; else if (s.slow > 0.15) { s.round = 0.6; s.slow = e.stuckT = 0; }
     const n = s.round > 0 ? strideTo(e, foe, around(e, foe), e.x, e.y, foe.x, foe.y, 0.12) : null, k = n ? 4 : 0; return Object.assign({ sp: B.pace, x: n ? e.x + (n[0] - e.x) * k : foe.x, y: n ? e.y + (n[1] - e.y) * k : foe.y }, x);
   }
   function blows(e, s, foe, d, dt) {
@@ -121,7 +122,7 @@ const PAIR229 = (() => {
   function strideTo(e, foe, near, x, y, tx, ty, s) {
     const a = Math.atan2(ty - y, tx - x), d = hyp(tx - x, ty - y), go = (b, n) => bars(e, foe, near, x, y, x + Math.cos(b) * n, y + Math.sin(b) * n), ahead = Math.min(0.6, Math.max(s, d - B.RUN.stop));
     let k = Math.max(go(a, s), go(a, ahead)); if (k === 2 && go(a, s) === 2) return null; if (k !== 1) return [x + Math.cos(a) * s, y + Math.sin(a) * s];
-    for (const w of [0.4, 0.8, 1.15, 1.5]) for (const q of [1, -1]) if (!go(a + q * w, s) && !go(a + q * w, 0.5)) return [x + Math.cos(a + q * w) * s, y + Math.sin(a + q * w) * s];
+    for (const w of [0.4, 0.8, 1.15, 1.5, 1.85, 2.3]) for (const q of [1, -1]) if (!go(a + q * w, s) && !go(a + q * w, 0.5)) return [x + Math.cos(a + q * w) * s, y + Math.sin(a + q * w) * s];
     return null;
   }
   // how far it is to run to this one, or 0: no way

@@ -84,9 +84,13 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
     const J = (r) => console.log('   ', JSON.stringify(r).slice(0, 700));
 
     // ---- his blow
-    await step('one blow becomes three, in their order, as often as ever, and the harm falls inside the picture and not before it', async () => {
-      const r = await Q(() => { const e = __stage('kaelen', { at: [0, -2] }), f = __still(__foe('hound', 0, -4, { hp: 9999 })); const L = []; let h = f.hp, was = ''; for (let i = 0; i < 60 * 9; i++) { update(1 / 60); const n = PP.now(e); if (f.hp < h) { L.push([n && n.mv, +(n ? n.u : -1).toFixed(2), i / 60, h - f.hp]); h = f.hp; } } return L; });
-      J(r); assert.deepEqual(r.slice(0, 6).map((q) => q[0]), ['through', 'above', 'back', 'through', 'above', 'back']); for (const q of r) assert.ok(q[1] > 0.38 && q[1] < 0.52 && q[3] >= 6 && q[3] <= 14, JSON.stringify(q)); for (let i = 1; i < r.length; i++) { const d = r[i][2] - r[i - 1][2]; assert.ok(d > 1.2 && d < 1.45, 'every ' + d); } assert.ok(r[0][2] < 0.9, 'and at once ' + r[0][2]);
+    await step('one blow becomes three, in their order, as often as ever, and the harm falls where the picture has it land', async () => {
+      let r = await Q(() => { const e = __stage('kaelen', { at: [0, -2] }), f = __still(__foe('hound', 0, -4, { hp: 9999 })); const L = []; let h = f.hp, was = ''; for (let i = 0; i < 60 * 9; i++) { update(1 / 60); const n = PP.now(e); if (f.hp < h) { L.push([n && n.mv, +(n ? n.u : -1).toFixed(2), i / 60, h - f.hp]); h = f.hp; } } return { L, marks: FIGS229A.MARKS }; });
+      J(r); r.L.marks = r.marks; r = r.L; assert.deepEqual(r.slice(0, 6).map((q) => q[0]), ['through', 'above', 'back', 'through', 'above', 'back']); for (const q of r) assert.ok(Math.abs(q[1] - r.marks[q[0]]) < 0.045 && q[3] >= 6 && q[3] <= 14, JSON.stringify(q)); for (let i = 1; i < r.length; i++) { const d = r[i][2] - r[i - 1][2]; assert.ok(d > 1.2 && d < 1.45, 'every ' + d); } assert.ok(r[0][2] < 0.9, 'and at once ' + r[0][2]);
+    });
+    await step('straight behind you with the foe straight before you, he comes round you to it and does not stand pushing at your back', async () => {
+      const r = await Q(() => { const e = __stage('kaelen', { at: [0, 1.2] }), f = __still(__foe('hound', 0, -3, { hp: 9999 })); let min = 9; const t = __until(() => { min = Math.min(min, __d(e, Engine.cam)); return f.hp < 9999; }, 8); return [t, +min.toFixed(2)]; });
+      J(r); assert.ok(r[0] > 0 && r[0] < 3.6 && r[1] > 0.55, JSON.stringify(r));
     });
     await step('anything large has the knee first, and never a blow from above', async () => {
       const r = await Q(() => ['golem', 'warden', 'broodmother', 'hound', 'proctor'].map((t) => { const e = __stage('kaelen', { at: [0, -2] }), f = __still(__foe(t, 0, -4, { hp: 9999 })); f.def = Object.assign({}, f.def, { own: null, machine: f.def.machine ? 'x' : undefined, press: false }); const a = __acts(6, e).map((q) => q[0]).filter(Boolean); return [t, a.slice(0, 4).join()]; }));
