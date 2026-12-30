@@ -30,3 +30,5 @@ He answers seven of eight questions, in their order.
 **04:18**, on the hound's first new painting, of which I had said that it lost the burning white eyes, the light in the body and the crouch: "I agree with you on the hound". It is painted again.
 
 **04:25:** "make sure the hound has a much more aggressive look especially its head and face".
+
+**04:39**, on being shown the third Lyra (the shawl, the bandage, the tuning key, mud at the hem) and asked whether she may go in once the yellow scraps are off the shawl and the red in her cheeks is eased: "excellent". Taken as yes for Lyra. The same message held sixteen questions on combat; whether the word covers them too was asked, and nothing is built on them until he says.
