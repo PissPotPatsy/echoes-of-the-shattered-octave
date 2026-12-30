@@ -20,3 +20,5 @@ He answers seven of eight questions, in their order.
 **02:33, of the hound painted by the book:** "the original hound looks far more terrifying and overall just better. The new one with the mouths looks comically goofy I do not like it". **The original hound stays as it is painted.** This settles 8, against the book's look (no eyes, mouths along its back; Book One, l.1552): how it is painted is his. How it moves, hunts and ends may still follow the book.
 
 **02:35, of the townswoman without her jug:** "the updated chick without the vase also looks super goofy". **She keeps her painting, and the jug.** What her arms may do is asked again when the townsfolk's turn comes.
+
+**02:42:** "the new lyra is better but take another look at the story and the world Bible and lets see if we can get these painted better. I feel like we can get each of them looking better. The hound looks good but a better painting will look better in game". So the small dark Lyra stands, and she, the hound and the townswoman are painted again: the hound **as it is, only better painted**. He sees each before it goes in.
