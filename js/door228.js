@@ -142,8 +142,7 @@ const DOOR228 = (() => {
   function hum(d, dt) {
     if (typeof AIR227 === 'undefined') return;
     if (d >= HEAR || !hums()) { still(); return; }
-    if (!humming()) { onAir = G.map; AIR227.enter(G.map, { mod: PACK, voices: [[HUM, 0.6], [OVER, 0.45]].map(([hz, level]) => ({ kind: 'hum', hz, level, reach: HEAR, x: FACE, y: AT.y })) }); AIR227.S.capAt[1] = Infinity;   // (one caption for the two)
-      const g = document.getElementById('game'); if (g) g.classList.remove('p227'); }   // (that class is for reading labels underground)
+    if (!humming()) { onAir = G.map; AIR227.enter(G.map, { mod: PACK, voices: [[HUM, 0.6], [OVER, 0.45]].map(([hz, level]) => ({ kind: 'hum', hz, level, reach: HEAR, x: FACE, y: AT.y })) }); AIR227.S.capAt[1] = Infinity; }   // (one caption for the two)
     AIR227.tick(dt);
   }
   function tick(dt) {

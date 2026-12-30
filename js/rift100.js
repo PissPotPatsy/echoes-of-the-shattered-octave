@@ -154,14 +154,14 @@ const RIFT100 = (function () {
     lockerClose: S('Put it back as you found it.'),
     jWords: S('In a footlocker in the Talking Halls I found a cradle-song written out, four lines. The thing in Magazine Four says three of them. Nobody has said the fourth to it.'),
     strayName: S('The Stray in Magazine Four'),
-    strayDesc: S('A Carillon Legionnaire, left with the Watch to guard the powder. Nine days ago it stopped in the middle of its patrol. Now it walks it to three lines of a cradle-song, over and over, and stops at the same place. It lets nobody into the magazine.'),
+    strayDesc: S('A Carillon Legionnaire, left with the Watch to guard the powder. Nine days ago it stopped in the middle of its patrol. Now it walks again, to three lines of a cradle-song, toward whoever comes in, and stops each time at the same place. It lets nobody into the magazine.'),
     strayWake: S('It turns its brass skull toward you, and grounds the butt of its halberd on the stone, very gently, because of the powder. It does not stop saying the words.'),
     line1: S('The Stray: "The lamp is low, the bread is put away."'),
     line2: S('The Stray: "The hens are shut, the dog is on the stair."'),
     line3: S('The Stray: "Your father\'s boots are drying by the grate."'),
     lineGap: S('The Stray stops. It waits, with its head a little on one side. Nothing comes. (If you know what comes next, say it: Murmur, N.)'),
     lineAgain: S('It begins again.'),
-    notNow: S('It does not hear you. It is saying the words.'),
+    notNow: S('It hears you, and does not stop for you. It is saying the words.'),
     noWords: S('You do not know what comes next. Somebody on this Watch does: somebody wrote it down.'),
     sayTitle: S('What comes next'),
     sayBody: S('<i>"Your father\'s boots are drying by the grate,"</i> it says, and stops, and waits. What do you say?'),
@@ -1042,7 +1042,7 @@ const RIFT100 = (function () {
     const u0 = sClock % B.CYCLE; sClock += dt; const u = sClock % B.CYCLE;
     const stage = u < 4 ? 0 : u < 8 ? 1 : u < B.GAP0 ? 2 : u < B.GAP1 ? 3 : 4;
     if (stage !== sStage || u < u0) { sStage = stage; say([TX.line1, TX.line2, TX.line3, TX.lineGap, TX.lineAgain][stage], stage === 3 ? 'warn' : '', stage === 3 ? 4000 : 3600); }
-    // (while it waits for the line it does not strike: js/stray226.js, where it walks its beat to the first line, turns about to the second, and stops in the third)
+    // (while it waits for the line it does not strike: js/stray226.js, where it comes looking for you to the first line, turns about to the second, and stops in the third)
     void p;
   }
   function tick(dt) {

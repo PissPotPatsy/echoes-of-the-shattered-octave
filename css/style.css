@@ -71,6 +71,9 @@ html, body { margin: 0; height: 100%; background: #050403; color: var(--parch); 
 
 #msgs { position: absolute; left: 1.2cqw; top: 1cqh; width: 62cqw; pointer-events: none; font-family: var(--font-body); font-size: 2.1cqw; line-height: 1.25; color: var(--parch); text-shadow: 0 0 2px #000, 1px 1px 0 #000, -1px 0 0 #000; }
 #msgs .m { opacity: 1; transition: opacity 600ms; margin-bottom: .2em; }
+/* (Phase 229) behind every line, as wide as its words, a dark soft band: they are read against a lit ceiling, a bright sky and white
+   stone, not only in the dungeons under the cities. High contrast has its own (js/access.js) */
+#msgs .m:not(:empty) { width: fit-content; max-width: 100%; box-sizing: border-box; padding: 0 1.8cqw 0 .5cqw; background: linear-gradient(90deg, rgba(10,7,4,.72) calc(100% - 2.6cqw), rgba(10,7,4,0)); }
 #msgs .m.fade { opacity: 0; }
 #msgs .m.warn { color: #f0b060; }
 #msgs .m.bad { color: #ff7a60; }
@@ -80,6 +83,7 @@ html, body { margin: 0; height: 100%; background: #050403; color: var(--parch); 
 /* a long look-at description wraps inside the view instead of running off both edges, growing upward so it clears the
    tips line under it (one line stays exactly where it was) */
 #hint { width: max-content; max-width: 92cqw; white-space: normal; text-align: center; transform: translate(-50%, calc(-100% + 1lh)); }
+#hint:not(:empty) { background: rgba(10,7,4,.72); padding: .1cqh .9cqw; border-radius: .3cqw; }
 #debug { position: absolute; right: 0; top: 0; font: 10px/1.3 monospace; color: #7f7; background: rgba(0,0,0,.6); padding: 2px 5px; pointer-events: none; white-space: pre; display: none; }
 
 .screen { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 5; }
