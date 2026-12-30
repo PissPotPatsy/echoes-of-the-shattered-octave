@@ -71,7 +71,7 @@ const FIGS229B = (() => {
       add('shin' + k, 'shin' + k, w.boot + k, { c: w.bc, rows: [277, 340], d: lens([[131, 4.6], [152, 4.7], [157, 7], [161, 8.4], [166, 9], [170, 8.6]]), bend: lens([[131, 0], [153, 0], [159, 3.4], [164, 5.4], [170, 5.8]]) });
     }
     add('slate0', 'slate0', 'slate0', { at: [CX, 70], mid: 26, d: () => 1.1, r: 'slate0' }); add('slate1', 'slate1', 'slate1', { at: [CX, 70], mid: 26, d: () => 1.1, r: 'slate0' }); add('chalk', 'chalk', 'chalk', { at: [CX, 100], mid: 1.5, d: () => 0.8 });
-    if (D === 'W') { add('stoolS', 'stool', 'stoolS', { at: [CX, 121], mid: 30, d: () => 12.5 }); add('stoolF', 'stool', 'stoolL', { at: [CX, 124], mid: 30, d: () => 1.5, y: 9 }); add('stoolB', 'stool', 'stoolL', { at: [CX, 124], mid: 30, d: () => 1.5, y: -9 }); }
+    if (D === 'W') { /* (sat, in the white shift, she is on the stool of the Rite: she sits on nothing else in it) */ add('stoolS', 'stool', 'stoolS', { at: [CX, 121], mid: 30, d: () => 12.5 }); add('stoolF', 'stool', 'stoolL', { at: [CX, 124], mid: 30, d: () => 1.5, y: 9 }); add('stoolB', 'stool', 'stoolL', { at: [CX, 124], mid: 30, d: () => 1.5, y: -9 }); }
     return L;
   }
 
@@ -182,7 +182,7 @@ const FIGS229B = (() => {
       const back = (u, a) => Object.assign({ base: 'walk', bph: (1 - u) % 1, quiet: 1, wpn: R(-x - 12, -17, -46, [-0.7, -0.6, 0.1]), R1: 1, armL: L(6, 20, -17, [0.7, -0.3, -0.6]), L1: 1, beL: -0.6, lean: -0.05, headPitch: 0.06, twC: 0.14 + 0.03 * a }, SHUT), ground = { n: 10, loop: true, lin: true, period: 0.9, keys: Array.from({ length: 11 }, (_, i) => [i / 10, back(i / 10, sin(i / 10 * PI2))]) };
       // sat on the ground, her knees drawn up and her arms about them (l.516); sat on a thing, her hands in her lap (l.3000)
       const SIT = Object.assign({ lean: 0.16, headPitch: 0.06, wpn: R(-6, 42, -25, [-0.8, -0.2, -0.5]), armL: L(6, 41, -27, [0.8, -0.2, -0.5]), ...aim('R', 0.9, 0.3, -0.3), L2: 1, fwd: 0, headYaw: 0 }, legs(2.3, 1.74, 2.26, 1.72));
-      const SEAT = Object.assign({ lean: 0.06, headPitch: 0.16, wpn: R(-2.6, 17.5, -36, [-0.75, -0.5, -0.44]), armL: L(3, 19, -34.6, [0.75, -0.5, -0.44]), roR: -1.2, L2: 1, beR: 0.7, beL: 0.5 }, legs(1.5, 1.46, 1.48, 1.5));
+      const SEAT = Object.assign({ lean: 0.06, headPitch: 0.16, wpn: R(-2.6, 17.5, -36, [-0.75, -0.5, -0.44]), armL: L(3, 19, -34.6, [0.75, -0.5, -0.44]), roR: -1.2, L2: 1, beR: 0.7, beL: 0.5, stool: 1 }, legs(1.5, 1.46, 1.48, 1.5));
       const down = (to, secs, mid) => Object.assign(mv(8, [[0, Object.assign({}, STAND, { shut: to.shut || 0 })], [0.5, Object.assign({}, STAND, { muff: 0 }, mid)], [1, to]]), { secs });
       const HALF = Object.assign({ lean: 0.42, headPitch: 0.1, fwd: -5, wpn: R(-10, 18, -40), armL: L(10, 18, -40) }, legs(0.85, 1.2, 0.8, 1.15)), breathing = (Q, p, y) => loop(6, p, (u, a) => Object.assign({}, Q, { lean: Q.lean + 0.012 * a, headPitch: Q.headPitch + 0.02 * a, headYaw: y * sin(u * PI2 + 0.7) }));
       // the slate: standing it lies along her left forearm; sat it is on her knees (l.5758). She "wrote again, harder" (l.4249); "wiped the slate with her sleeve ... and turned it round" (l.5768)
@@ -228,7 +228,6 @@ const FIGS229B = (() => {
       }
       // singing as she goes: her breath and her step keep their own time. And the third line, which costs her, does not stop her
       MV.singWalk0 = singWalk(0); MV.singWalk1 = singWalk(1); MV.carryWalk = step(10, () => Object.assign({}, CARRY, { lean: 0.1, headPitch: 0.24 })); for (let g = 0; g < 10; g++) MV['costWalk' + g] = { n: 12, keys: costK.map(([u, q]) => [u, Object.assign({}, q, { base: 'walk', bph: g / 10, quiet: 1 })]) };
-      for (const k of ['stand', 'seat']) MV[k + '@stool'] = Object.assign({}, MV[k], { keys: MV[k].keys.map(([u, q]) => [u, Object.assign({}, q, k === 'seat' ? { stool: 1 } : {})]) });
       return MV;
     };
   }
@@ -261,7 +260,7 @@ const FIGS229B = (() => {
   function state(e, F, mv) {
     const s = gone(e), k = P9.kept(e), MV = F.MOVES, moving = s.v > 0.25, o = (n) => (MV[n] ? n : mv);
     if (moving && mv === 'walk' && (k === 'sing' || (P9.now(e) || {}).mv === 'sing')) return o('singWalk' + ((P9.clock() / 3.2) % 1 > 0.84 ? 1 : 0)); if (moving && mv === 'walk' && k === 'carry') return 'carryWalk';
-    if (moving && mv === 'cost') return o('costWalk' + (Math.floor(s.ph / 1.02 / (e.scale || 1) * 10) % 10)); if (e.sprite === 'lyra_seated' && mv === 'seat') return 'seat@stool';
+    if (moving && mv === 'cost') return o('costWalk' + (Math.floor(s.ph / 1.02 / (e.scale || 1) * 10) % 10));
     if (!moving && LOW.test(mv) && /^(sit|seat|kneel|hush)$/.test(k)) return o(mv + '@' + (k === 'hush' ? 'kneel' : k)); return mv;
   }
   if (P9) {

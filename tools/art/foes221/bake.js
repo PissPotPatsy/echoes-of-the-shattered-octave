@@ -11,7 +11,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const HERE = __dirname, ROOT = path.join(HERE, '..', '..', '..'), FILE = path.join(ROOT, 'js', 'assets.js');
 // painting -> sprite, the figure's key, and the pictures that stand for the four poses: [move, share of it]
 const LIST = {
-  lyra: ['lyra', 'lyraN229', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['hum', 0], _a2: ['sing', 0], _seated: ['seat@stool', 0, 'lyraW229'] }],             // Phase 229 (js/figs229b.js); all of it by lyra229.sh
+  lyra: ['lyra', 'lyraN229', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['hum', 0], _a2: ['sing', 0], _seated: ['seat', 0, 'lyraW229'] }],             // Phase 229 (js/figs229b.js); all of it by lyra229.sh
   lyra_coat: ['lyra_coat', 'lyraC229', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['hum', 0], _a2: ['sing', 0] }],
   golem: ['golem', 'golem', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['wind', 1], _a2: ['swing', 0.6] }],
   teller: ['bosun', 'teller', { _w1: ['walk', 0.25], _w2: ['walk', 0.75], _a1: ['fourUp', 1], _a2: ['fourHit', 0.5] }],
