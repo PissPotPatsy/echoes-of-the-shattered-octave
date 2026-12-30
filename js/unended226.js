@@ -10,8 +10,9 @@
 //    It never stands and swings. While Lyra sings (45 s, js/coda.js) no blow counts, and it goes through its parts, nine seconds each:
 //      1  for the one who is gone   (Phase 228) wherever you have stood is gone: "The song is not for the dead. It is for the hole the dead left"
 //                                   (l.5890), "You sang it to make the hole the right shape" (l.6046). The place you stood opens behind
-//                                   you, the size of a grave's end, and stays open until the part ends. Step in one and cold hands hold
-//                                   you a moment. Keep walking, and never turn back.
+//                                   you, the size of a grave's end. (The first of them opens a few steps before you, so that you see what
+//                                   is meant.) They stay open until the part ends, twelve at the most: after that the oldest closes. Step
+//                                   in one and cold hands hold you a moment. Keep walking, and never turn back.
 //      2  for the one who is left   the bell turns from you to Lyra, and it goes to her voice, the loudest in the room: "a mouth that goes
 //                                   toward a voice" (l.6080). It sings her nothing. It never harms her; if it reaches her she breaks off
 //                                   for four seconds, three times at the most, and the coda is that much later. "HOLD IT OFF ME"
@@ -304,7 +305,6 @@ const UNENDED226 = (() => {
   const quickG = () => (far.q ? B.quick : 1);
   const NOTES = { gone: [[0, 174, 1.1], [1.2, 155, 1.4], [2.7, 138, 1.4], [4.2, 174, 1.1], [5.4, 155, 1.4], [6.9, 116, 1.4]], left: [], away: [], name: [0, 1, 2, 3].flatMap((n) => [[n && B.lead + n * B.say, 174, 0.5], [(n && B.lead + n * B.say) + 0.4, 138, 1]]), lower: [[0, 116, 1], [0.9, 87, 1.6]], rise: [[0.3, 98, 1]], cover: [[0, 138, 1.4], [1.6, 98, 2.6]], wait: [[0.2, 116, 2.2]] };
   function from(e, fn) { let was = null, on = false; try { was = SPATIAL.current; SPATIAL.current = e; on = true; } catch (err) { /* not placed */ } try { fn(); } finally { if (on) SPATIAL.current = was; } }
-  const heardOpen = new Set();
   let gloom = 0;                                                   // how dark it is now, 0 to 1, as this page shows it
   // while it names it has a little light about it, the colour of the ring at the pillar's foot: the far corners are as black as it is. Most as its hands come together
   const SHINE = [0, 0, 0]; function shine(o) { const q = nth(o.t)[1], k = 0.55 + 0.45 * smooth((q - B.there + 0.25) / 0.35) * (1 - smooth((q - B.shut - 0.12) / 0.18)); SHINE[0] = 66 * k; SHINE[1] = 53 * k; SHINE[2] = 30 * k; return SHINE; }
@@ -317,7 +317,7 @@ const UNENDED226 = (() => {
       if (o.k === 'cover' && within(e)) { const t = o.t, end = o.dur - B.lifts; want = t < B.dip ? 0.4 * t / B.dip : t < B.dip + 1 ? 0.4 + 0.6 * (t - B.dip) : t < end ? 1 : clamp((o.dur - t) / B.lifts, 0, 1); if (t > B.dip && lit(cam().x, cam().y)) want *= 0.6; }
     }
     if (isGuest()) for (const h of far.h) h.t = h.open ? Math.max(B.ring, h.t + dt) : Math.min(B.ring - 0.01, h.t + dt);
-    for (const h of holes()) { const k = h.x.toFixed(2) + h.y.toFixed(2); if (h.open && !heardOpen.has(k)) { heardOpen.add(k); if (Math.hypot(h.x - cam().x, h.y - cam().y) < 8) from(h, () => { sfx('song', 131, 0.2); sfx('song', 98, 0.5); }); } } if (heardOpen.size && !holes().length) heardOpen.clear();
+    for (const h of holes()) { if (h.open && !h.heard) { h.heard = true; if (Math.hypot(h.x - cam().x, h.y - cam().y) < 8) from(h, () => { sfx('song', 131, 0.2); sfx('song', 98, 0.5); }); } }
     gloom += clamp(want - gloom, -2 * dt, 2 * dt); if (gloom < 0.004) gloom = 0;
   }
   const seen = () => { let v = null; try { v = PHONE131.full() ? PHONE131.vis() : null; } catch (e) { v = null; } return { phone: !!v, x0: Math.max(0, v ? v.x0 : 0) + 2, x1: Math.min(VW, v ? v.x1 : VW) - 2, y0: Math.max(0, v ? v.y0 : 0) + 2, y1: Math.min(VIEW_H, v ? v.y1 : VIEW_H) }; };
@@ -345,10 +345,10 @@ const UNENDED226 = (() => {
     const sx = Math.max(1, (x1 - x0) / (close ? 16 : 10)), sy = Math.max(1, (Y1 - Y0) / (close ? 6 : 3)); let all = true, m = 0;
     for (let y = Y0; y < Y1 && m < ST.length - 60; y += sy) { const k = clamp((y + sy / 2 - y0) / Math.max(0.1, y1 - y0), 0, 1), far2 = 1 / ((1 - k) / df + k / dn); let a = -1; for (let x = x0; x < x1 + sx; x += sx) { let ok = x < x1; if (ok && hid(Math.min(VW - 1, x + sx / 2), Math.min(VIEW_H - 1, y + sy / 2), far2 - 0.3)) ok = all = false; if (ok && a < 0) a = x; else if (!ok && a >= 0) { ST[m++] = a; ST[m++] = y; ST[m++] = Math.min(x, x1) - a; a = -1; } } }
     if (!m) return; ctx.save(); if (!all) { ctx.beginPath(); for (let i = 0; i < m; i += 3) ctx.rect(ST[i], ST[i + 1], ST[i + 2], sy + 0.05); ctx.clip(); }
-    trace(ctx, n); ctx.globalAlpha = dim(d); ctx.strokeStyle = '#0b0810'; ctx.lineWidth = 2.4; ctx.stroke(); ctx.globalAlpha = 1; ctx.fillStyle = close ? '#4b4256' : '#0d0a12'; ctx.fill();
+    trace(ctx, n); ctx.globalAlpha = dim(d); ctx.strokeStyle = '#0b0810'; ctx.lineWidth = 2.4; ctx.stroke(); ctx.globalAlpha = 1; ctx.fillStyle = close ? '#2c2535' : '#0d0a12'; ctx.fill();
     if (close) {   // near by, the end of the floor and what is under it; from further off it is only dark
-      ctx.save(); ctx.clip(); const g = ctx.createLinearGradient(0, y0, 0, y0 + (y1 - y0) * 0.7); g.addColorStop(0, 'rgba(6,4,9,0.15)'); g.addColorStop(1, 'rgba(6,4,9,0.95)'); ctx.fillStyle = g; ctx.fillRect(x0, Y0, x1 - x0, Y1 - Y0);
-      const q = oval(h.x, h.y, z - 0.3); if (q > 9) { trace(ctx, q); ctx.fillStyle = '#030205'; ctx.fill(); } ctx.restore(); trace(ctx, oval(h.x, h.y, z));
+      ctx.save(); ctx.clip(); let q = oval(h.x, h.y, z - 0.1); if (q > 9) { trace(ctx, q); ctx.fillStyle = '#130f18'; ctx.fill(); }
+      q = oval(h.x, h.y, z - 0.24); if (q > 9) { trace(ctx, q); ctx.fillStyle = '#030205'; ctx.fill(); } ctx.restore(); trace(ctx, oval(h.x, h.y, z));
     }
     ctx.globalAlpha = 0.8 * dim(d); ctx.strokeStyle = '#b9b0cc'; ctx.lineWidth = 0.8; ctx.stroke(); ctx.restore();
   }
@@ -386,7 +386,7 @@ const UNENDED226 = (() => {
     while (later.length) { const [t, k, ms, one] = later.shift(); try { msg(t, k || '', ms || 2600); } catch (e) { /* no HUD */ } if (!one && k !== 'voice') tellG(t, k); }   // (msg sends the guest what is in 'voice' already: js/sync19.js)
     for (const e of G.ents) { if (e._m226r !== undefined) thick(e); if (alive(e)) whole(e); }
   }
-  function reset() { hold = 0; gloom = 0; later.length = 0; far = none(); heardOpen.clear(); for (const k of ['host', 'guest']) { letGo(k); HOLD[k].g = 0; } for (const k in told) delete told[k]; try { for (const e of G.ents) if (kindOf(e)) { if (e._m226r !== undefined) { e.radius = e._m226r; delete e._m226r; } e.lightCol = e.m226 = e.m226m = e._m226g = e._m226s = e.m222f = null; } } catch (err) { /* no world */ } }
+  function reset() { hold = 0; gloom = 0; later.length = 0; far = none(); for (const k of ['host', 'guest']) { letGo(k); HOLD[k].g = 0; } for (const k in told) delete told[k]; try { for (const e of G.ents) if (kindOf(e)) { if (e._m226r !== undefined) { e.radius = e._m226r; delete e._m226r; } e.lightCol = e.m226 = e.m226m = e._m226g = e._m226s = e.m222f = null; } } catch (err) { /* no world */ } }
   function wire() {
     const _eu = enemyUpdate; enemyUpdate = function (e) { if (alive(e)) { try { before(e); } catch (err) { warnOnce('before', err); } } return _eu.apply(this, arguments); };
     const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.state === 'play' && G.map && G.player) { if (!isGuest()) tick(dt); pages(dt); } } catch (e) { warnOnce('tick', e); } return r; };
@@ -403,7 +403,7 @@ const UNENDED226 = (() => {
       guest: (v) => {
         const N = (q) => typeof q === 'number' && Number.isFinite(q), H = v && typeof v === 'object' && Array.isArray(v.h) ? v.h : null, A = H || v, was = far; far = none(); if (!Array.isArray(A) || !A.every(N) || A.length > 2 + 3 * 40 || (H ? (A.length - 2) % 3 : A.length !== 2 && A.length !== 4)) return;
         far.q = A[0] & 1; far.held = !!(A[0] & 2); far.v = Math.min(NAMES.length - 1, Math.max(0, A[1] | 0)); if (!H) { if (A.length === 4) { far.x = A[2]; far.y = A[3]; } return; }
-        for (let i = 2; i < A.length; i += 3) { const p = was.h.find((q) => q.x === A[i] && q.y === A[i + 1]); far.h.push({ x: A[i], y: A[i + 1], t: p ? p.t : 0, open: !!A[i + 2] }); }
+        for (let i = 2; i < A.length; i += 3) { const p = was.h.find((q) => q.x === A[i] && q.y === A[i + 1]); far.h.push({ x: A[i], y: A[i + 1], t: p ? p.t : 0, open: !!A[i + 2], heard: !!p && !!p.heard }); }
       },
     });
     const _lm = loadMap; loadMap = function () { reset(); return _lm.apply(this, arguments); };
