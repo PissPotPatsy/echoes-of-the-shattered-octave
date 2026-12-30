@@ -265,7 +265,7 @@ She felt it go past her — not at her; *past* her — like a gust of wind that 
 
 She reached the culvert. She pushed Pim into it ahead of her and heard Nell's voice at the other end, a sob, and small hands being taken, and she went in after him on her knees. At the mouth of it she turned, because she could not help it, and looked back.
 
-Tam stood in the middle of the meadow with the hounds all around him. He was still singing. He had his face turned up to the dark sky and his eyes shut and his blanket round his shoulders, and he was singing *The Miller's Daughter*, and the song was going grainy, and he was going grainy with it, his edges softening and blurring like a drawing someone is rubbing out with a thumb, and still he sang. He came to the high note at the end of the verse. The one he had never, in eighty-one years, been able to reach.
+Tam stood in the middle of the meadow with the hounds all around him. He was still singing. He had his face turned up to the dark sky and his eyes shut and his blanket round his shoulders, and he was singing *The Miller's Daughter*, and the song was going grainy, and he was going grainy with it, his edges softening and blurring, and still he sang. He came to the high note at the end of the verse. The one he had never, in eighty-one years, been able to reach.
 
 He missed it.
 
@@ -279,7 +279,7 @@ Nell sat on the bank in the lamplight with Pim in her lap, rocking, both of them
 
 People came down the lane with lamps. They stood at a distance. Somebody had seen the Cantor go through the culvert at the Listening Hour; somebody had heard the calling-song at full voice over the whole of the Hollow; somebody had heard Tam. They did not come close. They stood and looked at her, sitting in the tannery mud with blood at the corner of her mouth, and she knew what they were seeing, and she could not blame them for it.
 
-After a while, one of the old women from the dye-works came down the bank without a word, and picked up Tam's stool, and set it straight at the crossing, and sat down on it. She pulled her shawl around her. She began to hum.
+After a while, one of the old women from the dye-works came down the bank without a word, and picked up Tam's stool, and set it straight at the crossing, and sat down on it. Her name was Nan Ambry, and she had never been able to carry a tune either. She pulled her shawl around her. She began to hum.
 
 The Listening Hour went on. The hush-lamps whistled. Somewhere in the town, a door closed softly.
 

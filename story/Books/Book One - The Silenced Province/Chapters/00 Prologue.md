@@ -79,7 +79,7 @@ He came up the gantry every dawn with the Tuning Men to calibrate the bore: a yo
 
 Low. So low it was nearly under the floor. A note like wet earth, like a root drinking. A *Reach* note, her mother would have said, with a sniff; the Reach, where they still sang to their apple trees. It was nowhere near five hundred and twenty-eight. It was, strictly speaking, a second note, and in the Foundry of the Pure Unison a second note was very nearly a sin.
 
-Solenne had come to wait for it the way prisoners wait for the hour the sun touches their window.
+Solenne had come to wait for it the way prisoners wait for the hour the sun touches their window. Somewhere around the hundred and fortieth sunrise he had left off in the middle of it to cough, and it was just there that she had heard the catch.
 
 He had looked at her once. On the ninth morning, when the wire was still new and she was bleeding into the collar of her shift, he had come down from the gantry to check the resonance at the risers, and his eyes had gone to her throat, and he had flinched. Not looked away. *Flinched*, the way you flinch from a stove. Then he had gone back up the gantry and never looked at the risers again.
 
@@ -89,7 +89,7 @@ In three hundred days, he was the only one who ever flinched.
 
 "Today," said Inquisitor Ignatius, "the bore reaches the casing."
 
-Dawn was coming up behind the Spire the way it always did in Sol-Luminary, not rising so much as *arriving*, the whole white length of the tower catching fire from the top down. The Foundry smelled of hot iron and rosin and the sweetish mineral stink of raw glass. On the gantry the Tuning Men were calling numbers to one another. The engineer stood at the calibration rail with his fork in his fist.
+Dawn was coming up behind the Spire the way it always did in Sol-Luminary, not rising so much as *arriving*, the whole white length of the tower catching fire from the top down. The Foundry smelled of hot iron and rosin and the sweetish mineral stink of raw glass. On the gantry the Tuning Men were calling numbers to one another. The engineer stood at the calibration rail with his fork in his fist. He was not humming.
 
 "Three hundred sunrises," said the Inquisitor. His voice was trained for cathedrals; it carried without seeming to try. "Three hundred sunrises you have held the Light for us, daughters, and today the Light will give us its heart. Sing as you have never sung." He lifted the censer. "One note."
 
@@ -176,6 +176,16 @@ The Inquisitor was on his knees on the censer platform with the chain wrapped ar
 "The choir has broken the unison — it is the *choir* — Flambeaux! Purify them! Purify the Rite!"
 
 Along the walls, where they had stood for three hundred days with their fire-staves grounded, the Flambeaux lifted their staves.
+
+The fire came along the bottom tier first. It was white-gold, and there was no smoke in it, and it went up the wool faster than a hand could brush it off.
+
+There were a dozen girls left on the risers for it to find. Solenne had lain awake in the dark beside them for three hundred nights and she knew every one of them by her voice, and she knew them now. They were screaming. She saw them do it. She saw the mouths go wide and the cords stand out on either side of the copper, and what came out was the note.
+
+All of them, on the one pitch, five hundred and twenty-eight. The wire would not let it be anything else. There was not a scream to be heard from one wall of the Foundry to the other. There was only the Pure Note, louder than they had sung it on any morning of the three hundred, because they had never before had so much to say. On the second tier Winna Sale was beating at her hair with both hands. Then she had no hair, and she went on beating, and the hands came apart, and she was perfectly in tune.
+
+On the censer platform the Inquisitor lifted his head. He had heard it come back. Solenne saw the joy come into his face, and the tears run down it.
+
+By her left shoulder, under the hem of a white shift, a small hand was still moving. It had got about halfway through a joke.
 
 In the last instant before the fire reached her, Solenne looked up at the gallery.
 

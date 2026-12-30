@@ -95,9 +95,13 @@ The third and fourth had the sense to go for the rope rather than the deck, and 
 
 Vane looked away. He had the wheel. That was his excuse, and he kept it.
 
+He looked back too soon. The hand was closing on the mesh, not hard, as a child closes its hand on a moth that it means to keep. When it opened, the mask dropped out on to the deck, and it was about the size of a walnut. The machine bent its head and studied its palm. That was the right hand. The left, with the red cloak in it, was straight up over its head, as high as it would go. It had been holding it there the whole time, so that it should not get wet.
+
 ---
 
 "The line!" Tobiah was at the shrouds with an axe he had no idea how to use. "Captain, the hook — if we cut it we drop—"
+
+*One*, thought Vane, from habit, and found that there was no two. He was not going to count this one.
 
 "Don't cut it."
 
@@ -171,9 +175,23 @@ Sable looked at it for a while in the last of the light.
 
 They got Pennick's leg bound and Bettis dosed and the children fed, and Mags went up the envelope with a needle in her teeth and one working arm, and Vane walked his ruined deck in the dark: four feet of rail gone, two scorched footprints, a hole in the deckhouse the size and shape of a man, a cracked knee-strut on a nine-foot automaton that was standing at the bow facing the way they had come, and six feet of cut rope still hanging from the winch drum, which nobody had coiled in six days.
 
+Tobiah Marsh was sitting on the hatch-coaming beside the glass man with a hand to the side of his neck. He looked up as Vane went by, and then went on with what he had been asking.
+
+"Only I had it on the tip of my tongue, sir. I was telling you about a stair."
+
+"You used to go and hear the choir," said Kaelen Vance, after a time. "On the Pilgrims' Stair, at dawn. Your mother took you."
+
+"Did she?" said Tobiah. He thought about it. "That was nice of her."
+
+Vane went on aft.
+
 He stood at the stern for a long time looking back toward the Cloister road.
 
 "Twenty-one," he said, to the dark. He had got into the habit of saying it out loud, lately. "And four hundred and thirty-two. And one screaming."
+
+It was a while before he got the rest of it out.
+
+"And forty-seven," said Vane. "On the benches."
 
 In the hold beneath him, patiently, four hundred and thirty-two people went on talking in their sleep.
 

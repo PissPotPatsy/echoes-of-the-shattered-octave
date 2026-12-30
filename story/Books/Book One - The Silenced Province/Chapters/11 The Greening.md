@@ -15,7 +15,7 @@ Lyra climbed. Kaelen came behind her, which meant that when her hands failed on 
 
 The shaft below them was filling.
 
-You could hear it. Not a roar — a roar would have been easier. It was a rustling. It was the sound a hayfield makes when the wind crosses it, except that it came from beneath her and it was getting closer, and every so often something would go past them in the dark: a tendril, rising up the wall of the chimney, pale as a root-hair and thick as a wrist, feeling its way toward the light with slow deliberate turns of its tip, the way a snail's horns turn.
+You could hear it. A roar would have been easier. It was a rustling, the sound a hayfield makes when the wind crosses it, except that it came from beneath her and it was getting closer, and every so often something would go past them in the dark: a tendril, rising up the wall of the chimney, pale as a root-hair and thick as a wrist, feeling its way toward the light with slow deliberate turns of its tip.
 
 She counted as she climbed. She could not help it. She had been counting since the cage went up without them.
 
@@ -51,7 +51,7 @@ Oakhaven was drowning in its own ground.
 
 The Greening had gone up the quarry road ahead of them and it was going through the town from the north, a swell of green moving over roofs and walls the way water moves over a weir: not fast, exactly. You could walk faster. You could not walk faster for an hour.
 
-The iron-oaks had doubled. That was the thing she could not make sense of at first, standing on the road with her hand over her mouth. The great trees on the common, which had been a hundred and fifty years old that morning, were now three hundred years old, and still going, their crowns swelling and splitting the sky, their roots heaving the common into long ridges like something shrugging under a blanket. Every one of them was ringing. The whole town rang like a struck carillon, on and on, and there was not one bell in it.
+The iron-oaks had doubled. She could not make sense of it at first, standing on the road with her hand over her mouth. The great trees on the common, which had been a hundred and fifty years old that morning, were now three hundred years old, and still going, their crowns swelling and splitting the sky, their roots heaving the common into long ridges like something shrugging under a blanket. Every one of them was ringing. The whole town rang like a struck carillon, on and on, and there was not one bell in it.
 
 The Hedge was rising.
 
@@ -73,7 +73,7 @@ The churchyard, heaving. The sexton's salt lay in white drifts along the paths, 
 
 The bakery, with the door burst outward and dough coming down the step in a slow white tongue, and inside, the oven cracked open like an egg, and the baker's wife standing in the middle of it with her hands in her hair, saying *I punched it down, I punched it down, I punched it down.*
 
-A carter on his knees in the middle of Weavers' Cross with his hands pressed to the cobbles, unable to lift them, watching the fine white root-hairs come out of his palms and go down between the stones and take hold. He was not screaming. That was the part she would keep. He was looking at his own hands with an expression of dreadful embarrassment, as though he had spilled something in somebody's house.
+A carter on his knees in the middle of Weavers' Cross with his hands pressed to the cobbles, unable to lift them, watching the fine white root-hairs come out of his palms and go down between the stones and take hold. He was not screaming. He was looking at his own hands with an expression of dreadful embarrassment, as though he had spilled something in somebody's house.
 
 And the Hollow, when she reached it, where every person in Oakhaven who had ever had a root in them was —
 
@@ -96,6 +96,54 @@ It was not a miracle. It was a half-step let down, on a scale she had never in h
 "*Behind me!*" she shouted, between phrases, and her voice came out like a torn sheet. "In a line! Hands on the shoulder in front! *Behind me!*"
 
 Hetty Bram got them into a line. Bettany got the children into the middle of it. The dye-works women came out of a doorway and took the old ones by the elbows, and Surgeon-Grafter Rooke came up the lane in his shirtsleeves with his bag in one hand and blood on both, and started pulling people out of doorways and pushing them into the column, shouting names.
+
+---
+
+The Hollow was one long lane, when you left out the yards. It went down from the well-head to the Flume between two rows of houses, twenty feet from door to door, with a gutter along the middle, and it was full of people talking.
+
+She had heard it from the top and not believed it. Nobody was screaming. Everybody who was held fast in that lane was keeping it under a hand.
+
+"Cantor. If you've a minute, Cantor."
+
+"When you've done there, love."
+
+"I don't like to trouble you—"
+
+Lewin Tilling was in his own doorway with a chair in his arms. He had been getting the furniture out. The sill had come up through the sole of his left boot, and he had not put the chair down, because there was nowhere to put it. Over the way Peg Underhay knelt at her washtub with both arms in it to the elbow and the staves grown shut on them. There was water all down the step, and she was apologising for the wet. At an upper window somebody was tapping on the glass with a fingernail, patiently, as you tap to let the night-hummer know that you are up.
+
+Eight feet. Lyra could feel the edge of it moving with her like the hem of a skirt. If she kept to the gutter she would reach neither side. And the green was standing in at the top of the lane, behind the last of the line, so that she could go down it once, and out at the bottom by the dye-works steps, and that would be all.
+
+There were nineteen children in the Hollow. She had been at the births of six of them. Fourteen lived on the left.
+
+She went to the left.
+
+*Down. Go back.* The sill let go of Lewin Tilling by about an inch. Rooke was already on his knees with the hush-saw.
+
+"I've no drops," he told him. He said it to every one of them, that day, and he looked at them while he said it. "I've none left. Bite on your sleeve."
+
+Tilling had his arms full. He bit on the chair. The felt had come off the saw, and without it the blade sang, a high clear wet note, and it went through at the ankle in nine strokes. Tilling took his teeth out of the chair-back. "Much obliged to you, sir," he said. The foot stayed where it was on the step, in its boot. It had put out two leaves before they were past the window.
+
+Hob Wendle took him. Hob had been told to stay off his feet for a month. He got the man up across his big shoulders, and somebody took charge of the chair, and he walked down the Hollow in his bandages through the wet.
+
+A door, and a door. Bettany went in under Lyra's arm and came out with them two at a time and handed them back along the line. Rooke sawed. Lyra sang, and kept her face to the left, and it made no difference at all, because she had been listening to the people in that lane for two years and she had the best ears in the Reach.
+
+"Cantor?" said the right-hand side. "It's only Peg, Cantor."
+
+They could see which way she was going. They could count doors as well as she could. They went on asking, first one and then another, under a hand, so as not to be a nuisance.
+
+Lissa Merrow crossed over.
+
+She had been walking in the line with nothing to hold on by. She went over the gutter and out of the circle, on to ground that was heaving, and nothing took hold of her. There was no root left in her for it to call to. Rooke had seen to that, a fortnight ago, a hand's width below the elbow, and he had got every thread. She put her shoulder to a door. She came out of it pushing a small boy along in front of her with her chest, and turned round and went in at the next.
+
+Rooke had stopped. He knelt on a step with the saw across his knees and watched her, and then he looked at the saw.
+
+She went in five times. She came out with four.
+
+After that it went quiet, from the top. There had been a murmur all down the right side, and it stopped at the tannery wall, and then it stopped at the house below. It came down the lane beside them a door at a time. The tapping left off. By the time Lyra could smell the river there was only one voice over there, low and rusty and in no hurry, and it was not asking for anything. Orla Hale was humming the harvest home.
+
+Lyra kept her face to the left. She had promised, and there was a line of sixty people with their hands on one another's shoulders, and the front of it was hers.
+
+---
 
 And Lyra Ashgrove walked down the middle of her own town singing a corridor open, with sixty people in a line behind her and the green closing over the road behind the last of them, three feet back, the way a wake closes behind a boat.
 
@@ -161,11 +209,17 @@ Kaelen met the first one at the door of the house with his arm bare and blazing,
 
 They did not open it.
 
-Four hundred people of the town of Oakhaven stood at the North Gate in the last clear ground left inside the Hedge — the gate-apron, sixty feet of quarry stone and trodden clay that the town had salted every spring so that the thorn should never take root across its own way out, and a lozenge of trampled mud now, with the green coming in on three sides at a walking pace, and the Governor's men and the Consortium's men and the Church's men all shoulder to shoulder in it with everybody else, which Lyra would think about for years.
+Four hundred people of the town of Oakhaven stood at the North Gate in the last clear ground left inside the Hedge — the gate-apron, sixty feet of quarry stone and trodden clay that the town had salted every spring so that the thorn should never take root across its own way out, and a lozenge of trampled mud now, with the green coming in on three sides at a walking pace, and the Governor's men and the Consortium's men and the Church's men all shoulder to shoulder in it with everybody else.
 
 And where the gate had been there was a wall of thorn thirty feet high and twenty feet thick, and it was still growing.
 
+Old Harrow was in it. He had gone to open the gate, and it had closed on him at the lock, and he was about four feet in, upright, with his face to the iron and his right arm out. He had the key home. They could hear it. It went round a quarter, and stuck, and came back, and went round a quarter.
+
+"She's stiff," said Harrow, when they called to him. "She's always stiff in the wet."
+
 They went at it with axes. They went at it with hedging-bills and hay-knives and a Legionnaire's halberd somebody had pulled off a Legionnaire who was no longer using it. The thorn grew back faster than they cut, and after a while the cutting stopped, and the town stood in the mud in the green light and listened to itself breathing.
+
+There was the key, as well. It went round a quarter, and stuck, and came back. He was seven feet in by then, and they could not see him.
 
 They had tried the river gate, and the Flume was over it, green from bank to bank. Two men had gone for the tannery culvert, because Lyra knew it, and come back and said it was full. Not of roots. Of voices.
 
@@ -205,7 +259,7 @@ She was fifty-one years old. Her youngest had had a marsh-fever two springs ago,
 
 She went into it.
 
-The thorn did not part for her. That was the thing Lyra could not stop seeing afterward: it did not part. She climbed into it, with her arms up over her face, and it closed over her, and for four or five seconds there was the sound of a woman going into a hedge.
+The thorn did not part for her. She climbed into it, with her arms up over her face, and it closed over her, and for four or five seconds there was the sound of a woman going into a hedge.
 
 Then there was no sound at all.
 

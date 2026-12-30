@@ -86,7 +86,7 @@ He came up the gantry every dawn with the Tuning Men to calibrate the bore: a yo
 
 Low. So low it was nearly under the floor. A note like wet earth, like a root drinking. A *Reach* note, her mother would have said, with a sniff; the Reach, where they still sang to their apple trees. It was nowhere near five hundred and twenty-eight. It was, strictly speaking, a second note, and in the Foundry of the Pure Unison a second note was very nearly a sin.
 
-Solenne had come to wait for it the way prisoners wait for the hour the sun touches their window.
+Solenne had come to wait for it the way prisoners wait for the hour the sun touches their window. Somewhere around the hundred and fortieth sunrise he had left off in the middle of it to cough, and it was just there that she had heard the catch.
 
 He had looked at her once. On the ninth morning, when the wire was still new and she was bleeding into the collar of her shift, he had come down from the gantry to check the resonance at the risers, and his eyes had gone to her throat, and he had flinched. Not looked away. *Flinched*, the way you flinch from a stove. Then he had gone back up the gantry and never looked at the risers again.
 
@@ -96,7 +96,7 @@ In three hundred days, he was the only one who ever flinched.
 
 "Today," said Inquisitor Ignatius, "the bore reaches the casing."
 
-Dawn was coming up behind the Spire the way it always did in Sol-Luminary, not rising so much as *arriving*, the whole white length of the tower catching fire from the top down. The Foundry smelled of hot iron and rosin and the sweetish mineral stink of raw glass. On the gantry the Tuning Men were calling numbers to one another. The engineer stood at the calibration rail with his fork in his fist.
+Dawn was coming up behind the Spire the way it always did in Sol-Luminary, not rising so much as *arriving*, the whole white length of the tower catching fire from the top down. The Foundry smelled of hot iron and rosin and the sweetish mineral stink of raw glass. On the gantry the Tuning Men were calling numbers to one another. The engineer stood at the calibration rail with his fork in his fist. He was not humming.
 
 "Three hundred sunrises," said the Inquisitor. His voice was trained for cathedrals; it carried without seeming to try. "Three hundred sunrises you have held the Light for us, daughters, and today the Light will give us its heart. Sing as you have never sung." He lifted the censer. "One note."
 
@@ -183,6 +183,16 @@ The Inquisitor was on his knees on the censer platform with the chain wrapped ar
 "The choir has broken the unison — it is the *choir* — Flambeaux! Purify them! Purify the Rite!"
 
 Along the walls, where they had stood for three hundred days with their fire-staves grounded, the Flambeaux lifted their staves.
+
+The fire came along the bottom tier first. It was white-gold, and there was no smoke in it, and it went up the wool faster than a hand could brush it off.
+
+There were a dozen girls left on the risers for it to find. Solenne had lain awake in the dark beside them for three hundred nights and she knew every one of them by her voice, and she knew them now. They were screaming. She saw them do it. She saw the mouths go wide and the cords stand out on either side of the copper, and what came out was the note.
+
+All of them, on the one pitch, five hundred and twenty-eight. The wire would not let it be anything else. There was not a scream to be heard from one wall of the Foundry to the other. There was only the Pure Note, louder than they had sung it on any morning of the three hundred, because they had never before had so much to say. On the second tier Winna Sale was beating at her hair with both hands. Then she had no hair, and she went on beating, and the hands came apart, and she was perfectly in tune.
+
+On the censer platform the Inquisitor lifted his head. He had heard it come back. Solenne saw the joy come into his face, and the tears run down it.
+
+By her left shoulder, under the hem of a white shift, a small hand was still moving. It had got about halfway through a joke.
 
 In the last instant before the fire reached her, Solenne looked up at the gallery.
 
@@ -497,6 +507,8 @@ She took the other path home.
 
 Her father's house on Cooper's Row was two rooms and a loft, with a lean-to kitchen and a hush-lamp in every window. She had lived in it alone for two years and had not moved a single thing.
 
+There was a bowl of new milk on the step when she came to it, with a saucer over the top. There was one every week. It was Mistress Pellow's bowl, and neither of them had ever mentioned it.
+
 His chair still stood by the hearth, the cushion still dented. His books were still on the shelf over the settle, the Cantor's notebooks, twenty years of them, full of intervals and orchard-lore and small pencil sketches of trees. And on the wall by the door, on their pegs, hung his wind-reed pipes, a set of seven, cut from the orchard reeds when she was small.
 
 The orchards themselves were gone. The wind-reeds had been the Reach's glory once: whole valleys of them, planted in rows by the Cantors over three hundred years and tuned by pruning, so that when the wind came down off the hills the orchards *sang*, great slow chords you could hear from Greenroot. On the day the Spire of Dawning broke, every reed in the Reach turned in an hour to something like spun sugar, brittle and glassy and clear, and the next wind blew them into glittering dust. Lyra had been standing in the rows when it happened. She watched her father open his mouth to call her name and heard nothing come out but a kind of hiss, like static. It lasted a moment. Then his voice came back, and he was calling her, and the orchard was dust.
@@ -581,7 +593,7 @@ It heard everything. That was what the glass did. It heard the clamps ticking as
 
 And under the bore, it heard the thing he did not name.
 
-It was not a sound, exactly. It was the shape of one: something vast, and slow, and very far down, drawing in and letting out. Like breathing heard through a wall. Like someone in the next room who has been ill for a very long time. It had been there, faintly, for as long as the bore had been in the quarry, and in the last month it had grown. Not louder. *Nearer*, the way a sound grows nearer when you stop pretending you can't hear it.
+It was not a sound, exactly. It was the shape of one: something vast, and slow, and very far down, drawing in and letting out. Like breathing heard through a wall, from someone in the next room who has been ill for a very long time. It had been there, faintly, for as long as the bore had been in the quarry, and in the last month it had grown. Not louder. *Nearer*, the way a sound grows nearer when you stop pretending you can't hear it.
 
 He had heard something like it once before.
 
@@ -625,7 +637,7 @@ He stood and looked at it for a while. Then he looked at the Hedge, a long dark 
 
 The Legionnaire was waiting at the Hedge gate when he brought the week's first barrow of charcoal down the track.
 
-Old Harrow the gate-warden stood beside it with his keys in his fist and the look of a man who had been asked to stand next to a lit furnace. The Legionnaire did not look at anything. It stood very straight in its pewter-grey plate, hands at its sides, its bell-helm tilted slightly toward the sky, as if it were listening for something only it could hear. Up close, the bell was beautifully made. Kaelen had not stood this near to one since the Organum. Someone had cast it with care: the bronze was thin, the lip finely turned, the grille at the mouth worked into a pattern of interlaced reeds.
+Old Harrow the gate-warden stood beside it with his keys in his fist and the look of a man who had been asked to stand next to a lit furnace. The Legionnaire did not look at anything. It stood straight in its pewter-grey plate, hands at its sides, its bell-helm tilted slightly toward the sky, as if it were listening for something only it could hear. Up close, the bell was beautifully made. Kaelen had not stood this near to one since the Organum. Someone had cast it with care: the bronze was thin, the lip finely turned, the grille at the mouth worked into a pattern of interlaced reeds.
 
 "Got a letter for you," Harrow muttered, and would come no nearer to hand it over, so the Legionnaire did.
 
@@ -693,7 +705,7 @@ Aldric Vance had been a big man, handsome in a red-faced, shouting way — a man
 
 "Sit."
 
-He did not sit. His father's jaw moved once and did not move again.
+He did not sit. His father's jaw moved once, and set.
 
 There was a woman at the end of the table. She rose as he came in, which nobody in Oakhaven had done for him in seven years, and inclined her head.
 
@@ -701,7 +713,7 @@ There was a woman at the end of the table. She rose as he came in, which nobody 
 
 Nobody had called him that in seven years either.
 
-She was perhaps forty-five, tall and spare and very neat, in black with green piping at the collar and cuffs: Consortium colors, worn by someone who had never needed telling to wear them. Her grey hair was cropped close to the skull. On her nose sat a pair of round spectacles whose lenses were not glass but Aether-Glass, pale green and faintly luminous, and through them her eyes looked slightly too large and slightly too bright.
+She was perhaps forty-five, tall and spare and neat, in black with green piping at the collar and cuffs: Consortium colors, worn by someone who had never needed telling to wear them. Her grey hair was cropped close to the skull. On her nose sat a pair of round spectacles whose lenses were not glass but Aether-Glass, pale green and faintly luminous, and through them her eyes looked slightly too large and slightly too bright.
 
 Resonance lenses. He had helped to calibrate the first pair.
 
@@ -743,7 +755,7 @@ He had never known the Arbiterium to care about bore-work. The Arbiterium cared 
 
 He turned to the seventh revision, and his arm rang.
 
-Not the usual ringing. A sharp, high, rising note, straight up through the felt, so sudden and loud that the glass chimney of the lamp at his elbow sang back in sympathy and his father flinched in his chair.
+It was a sharp, high, rising note, straight up through the felt, so sudden and loud that the glass chimney of the lamp at his elbow sang back in sympathy and his father flinched in his chair.
 
 The seventh revision added a stage. It sat at the foot of the pitch tables, at the moment the bore-head met the casing, in the same small beautiful hand:
 
@@ -812,7 +824,7 @@ Kaelen did not touch it.
 
 "Don't."
 
-His father drank. He drank the way he had always done everything, like a man with a job to get through. Then he set the cup down and looked at his son properly for the first time.
+His father drank. He drank as he had always done everything, like a man with a job to get through. Then he set the cup down and looked at his son properly for the first time.
 
 "You'll do it, then."
 
@@ -848,7 +860,7 @@ Aldric did not raise his voice. He had not raised it in years. But his big hands
 
 "You were in the Organum the winter the Spire broke. You were in a hospital bed with the best physicians the Consortium could buy. I was here. The orchards went in an hour — you've seen the dust. The wheat came up wrong. By midwinter we'd eaten the seed-corn. By Candlefast we were boiling harness leather. I buried the Wetherby twins, and the Hale girl, and the miller's three, and eleven more that winter, Kaelen — *eleven* — in ground so hard the sexton had to burn fires on it to get the spade in. And in the spring the Consortium came up the Greenroot road with forty wagons of grain and a paper." He sat back. "And I signed it. And I'd sign it again tomorrow. Don't you look at me like that. Don't you *dare*, with that on your arm. You drew the pictures, boy. I only sold them the ground."
 
-He was right. That was the thing. He was right about all of it except the part he did not know.
+He was right. He was right about all of it except the part he did not know.
 
 "Da," Kaelen said. "Your hair."
 
@@ -884,8 +896,6 @@ The square was full of pale noon light. The skyship rode at the mast above the r
 
 He stood by the well-house with the Consortium's purse in one pocket and the Consortium's glass in the other, and made himself think about it like an engineer. That was what he was for.
 
-Nine days. A bore he had designed, walking down to a casing he could hear, on a Sequence someone in the Arbiterium had improved into something he did not yet understand and did not like. A unison hold on a single local source, which could only be one throat. An Inquisitor four days out with a warrant for the Hollow. A smuggler at the mast who would not ask questions.
-
 Every structure had a note at which it wished to fail. The bore was a structure. He had written the book on finding that note.
 
 Nine days to break a machine he had designed. Nine days to get Lyra Ashgrove out of the Reach without telling her how he knew what the wire would do to her.
@@ -912,7 +922,7 @@ She had told Nell Hearthday. She had lain awake after the Hedge, after the forty
 
 Nell opened the blue door at the first soft knock. She had not been asleep either.
 
-Pim had. He lay curled on the pallet by the hearth with his hands held out stiff in front of him even in sleep, the way he'd been taught, and his roots had grown in the night. Not back to what they had been. But longer. Reaching, very slowly, for the damp of the hearthstones.
+Pim had. He lay curled on the pallet by the hearth with his hands held out stiff in front of him even in sleep, the way he'd been taught, and his roots had grown in the night. They were not back to what they had been. But they were longer, and they were reaching for the damp of the hearthstones.
 
 Lyra knelt beside him, cupped his small hands in hers, and began.
 
@@ -1086,11 +1096,11 @@ It was a strange thing, to be a Cantor with no voice.
 
 People came to the door all afternoon. A carter's wife with a feverish baby. The sexton, about a burial on Massday. One of the Tanner cousins, pale and shaking, because her mother had begun to hear a ringing in her ears, and wasn't that the first sign of glassing, didn't Lyra think, and couldn't she come and listen? Lyra stood in the doorway and opened her mouth and shook her head, and pointed at her throat, and wrote on a slate, and watched each of them understand, and watched each of them go away with the look of people who have come to a well and found it dry.
 
-In the evening, washing at the basin, she found two root-hairs growing from the crease of her right palm. She pulled them one after the other. The second bled green for a long time.
+In the evening, washing at the basin, she found two root-hairs growing from the crease of her right palm. She pulled them one after the other. The second went on bleeding until the water in the basin was cloudy with green.
 
 She was sitting at the table with the hand wrapped in a rag and a cup of cold tea in front of her when someone knocked on the door.
 
-Not the soft Oakhaven knock, two knuckles, one tap. Three raps, firm, the way people knocked in towns where knocking was not a risk.
+It was not the soft Oakhaven knock, two knuckles, one tap. It was three raps, firm, as people knock in towns where knocking is not a risk.
 
 She knew who it was before she opened it. She could hear the other sound under the knock. High, thin, and fast. Much faster than usual.
 
@@ -1136,7 +1146,7 @@ She looked up. He had seen her see it.
 
 Neither of them said anything.
 
-She had no voice to hum with. So she did the only other thing she could think of. She lifted his glass hand in both of hers, and bent her head, and set her lips to the inside of the glass wrist, where a pulse would have been, and breathed the Root note into it. Not sound. Only breath, shaped the way the note was shaped. One hundred and seventy-four. The first note her father had taught her, and the note she had taught Kaelen on a stile when he was eleven and she was ten and he had been so hopeless at it.
+She had no voice to hum with. So she did the only other thing she could think of. She lifted his glass hand in both of hers, and bent her head, and set her lips to the inside of the glass wrist, where a pulse would have been, and breathed the Root note into it. There was no sound in it, only breath, in the shape of the note. One hundred and seventy-four. The first note her father had taught her, and the note she had taught Kaelen on a stile when he was eleven and she was ten and he had been so hopeless at it.
 
 The glass took it.
 
@@ -1186,7 +1196,7 @@ She saw him see it there. She saw him brace.
 
 "Who did you see it done to?" she whispered instead.
 
-Something in his face gave way, very slightly.
+Something in his face gave way, slightly.
 
 "A girl," he said. "In the choir. She stood on the top tier, at the end. She'd have been nineteen, maybe twenty. On the ninth morning her collar was bleeding. Down the front of her shift. Not a lot. Just — steadily. I came down to check the resonance at the risers, and I saw it, and I—" He stopped.
 
@@ -1226,7 +1236,7 @@ She stared at him.
 
 He looked at her for a long moment.
 
-"The coil might not be enough," he said at last, slowly. "If the Sequence is running on a unison hold, even a partial one, the lock will be too strong for a coil alone. It would need a counter-note. Something pulling against the bore from the other side. Something live."
+"The coil might not be enough," he said at last. "If the Sequence is running on a unison hold, even a partial one, the lock will be too strong for a coil alone. It would need a counter-note. Something pulling against the bore from the other side. Something live."
 
 "A Cantor's voice."
 
@@ -1252,7 +1262,7 @@ Lyra went still.
 
 She had heard that sound before.
 
-Not from him. Not in this room, or on the stile, or in the clearing. She had heard it in the dark, at the Hedge, behind the cooperage — on some of the forty-one nights, not all of them. Under her father's voice. A low drone running beneath his words the way a Cantor's drone runs beneath a song, with a thin cold ring threaded through its heart. She had thought it was the thorn creaking. She had thought it was the oaks, chiming somewhere far off.
+It had not been from him, or in this room, or on the stile, or in the clearing. She had heard it in the dark, at the Hedge, behind the cooperage — on some of the forty-one nights, not all of them. Under her father's voice. A low drone running beneath his words the way a Cantor's drone runs beneath a song, with a thin cold ring threaded through its heart. She had thought it was the thorn creaking. She had thought it was the oaks, chiming somewhere far off.
 
 It was not the oaks.
 
@@ -1264,7 +1274,7 @@ She closed her mouth.
 
 "Nothing," she whispered. "Go home, Kael. Before the Hour."
 
-He looked at her a moment longer, the way the Factor with the green lenses must have looked at him, as if he could see something through her that was a different color from her face. Then he nodded, and went.
+He looked at her a moment longer, as the Factor with the green lenses must have looked at him, for a color that was not the color of her face. Then he nodded, and went.
 
 ---
 
@@ -1573,9 +1583,11 @@ Every other hound in the room turned toward the gunshot.
 
 And toward the laughter.
 
-Which was — Vane understood, with a clarity that was almost peaceful — the loudest remaining sound in the Boar & Dulcimer.
+Which was, Vane understood, almost peacefully, the loudest remaining sound in the Boar & Dulcimer.
 
 Davin Hale was still singing. The hounds had reached him first. They were around him now like dogs around a fallen stag, and he stood in the middle of them with the Cantor's hand still flat on his chest, and he was singing. But the song was changing. It was rising in pitch, and thinning, and breaking into grains, the way a voice breaks up at the far end of a speaking-tube. And Davin Hale was changing with it. The edges of him were going soft. Grainy. Like a charcoal drawing someone was smudging with a thumb. Vane could see the hearth through his shoulder.
+
+They took him in order, and they took the loudest first. The song was still coming; it had stopped coming from him. Then it was his breath, which had been sawing in and out between the lines. Vane heard it leave the man and begin again in the thing beside him, wet, at the same pace. And then low down in the flank of the hound at his left side a heart started to beat. It was slow and heavy, a big man's. The Cantor had her palm flat on his chest, and Vane saw her face when it went out from under her hand. Davin Hale looked down to see where it had gone.
 
 The Cantor had not let go.
 
@@ -1587,7 +1599,7 @@ The sound of the glass filled the room like a struck bell. It was so pure and so
 
 Kaelen Vance put Lyra Ashgrove behind him and walked into them.
 
-He did not fight like a soldier. He fought like a man breaking up a wall. His glass fist went into the nearest hound's flank and through it, and where it went through, the hound's jittering substance fell apart into a spray of dying sound — a laugh, a creak, a scrap of hymn — and the glass arm drank it. Vane saw it drink. The ringing of the arm dipped for an instant, as if swallowing, and then came back stronger. Fuller. As if the thing had fed. The glass man hit another one, and another. His face was perfectly blank. He looked like a man chopping wood.
+He did not fight like a soldier. He fought like a man breaking up a wall. His glass fist went into the nearest hound's flank and through it, and where it went through, the hound's jittering substance fell apart into a spray of dying sound — a laugh, a creak, a scrap of hymn — and the glass arm drank it. Vane saw it drink. The ringing of the arm dipped for an instant, as if swallowing, and then came back stronger. Fuller. As if the thing had fed. The glass man hit another one, and another. His face was perfectly blank.
 
 *Second Opinion* went off. Another hound came apart in a shower of glass-bright notes.
 
@@ -1609,13 +1621,37 @@ Then there was nothing in the Boar & Dulcimer but people breathing.
 
 ---
 
-Nobody spoke for a long time.
+It was some time before he noticed the lamps.
+
+The shots had put them out, every reed in the room. There was a red inch of coals in the hearth, and by that he could make out shapes: the bar, the settles, forty people exactly where they had stopped. No one had got up. No one had coughed. They had just been taught the lesson again, in front of their children, and not one of them was going to be the first to make a noise.
+
+It was pleasant, for about five breaths. After that laugh it was like getting into a bath.
+
+The glass arm had gone quiet too. It hung at the tall man's side with no more light in it than a bottle, like something that has fed and lain down. And where hounds have lain nothing carries; there is not a carter on the continent who doesn't know that. They had been over the whole of the floor.
+
+He found that he was cold. It had begun in his hands. He had put one of them inside his coat to warm it, and it came to him after a time that he had laid it over his heart, and that there was nothing going on in there that he could make out.
+
+On the settle by the chimney sat one of the old men, with his hat on his knee. Vane looked at the man's left sleeve for some while before he saw what was the matter with it. It was lying flat. There was a cuff, and beyond the cuff, on the hat, there was a hand, or the place where a hand goes; and in between, the cloth had settled down on to the wood as a sleeve does when you have taken it off. While he watched, the shoulder went down a little to join it. The old man was looking across at him. It was a polite look, with some worry in it, the look of a man who knows you well and has lost your name, and is hoping that you will be the one to speak.
+
+*Say something*, thought Vane.
+
+He had been talking since he was eleven months old. He opened his mouth. He knew that there was a thing you did then, and that you did it with the breath. He sat in the dark with his mouth open and could not for the life of him think how it went, and the only thing that troubled him was how little it troubled him.
+
+Behind the bar, something wet slapped down on wood.
+
+Hetty Bram had put her rag on the bar. She put both her hands on the rag, and the whole of herself behind her hands, and shoved it the length of the bar top, and the wood *squealed*.
+
+It was the ugliest noise he had ever heard. It went into him like a hook, and forty people breathed in. She dragged it back. It squealed again. A child began to cry, and somebody said *there*, *there*, out loud, and somebody else got a taper to a lamp, and swore, because his fingers would not work, and then the reed caught and began to whistle. Hetty went on polishing. She was watching the settle by the chimney. She did not leave off until the old man had picked his left hand up off his hat with his right one, and turned it over, and looked at both sides of it.
+
+It had three fingers. He counted them twice. Then he put his hat on.
+
+---
 
 Davin Hale's boots stood on the flags by the hearth, side by side, still laced. Nothing else. Not his jerkin. Not his hat. The boots, and a leather mug on its side, and a patch of hearthstone where the ash had gone dead and flat, and would not, Vane knew from long experience, make a sound when you stepped on it for a day or two.
 
 Someone was weeping. Above a hand. Nobody stopped them.
 
-Kaelen Vance stood in the middle of the room with his left arm hanging bare at his side, blazing and ringing, and the ringing was different now. Deeper. It had a fullness in it that it had not had when he came in. He was looking down at the arm as though it belonged to someone else, someone he did not like very much.
+Kaelen Vance stood in the middle of the room with his left arm hanging bare at his side, blazing and ringing again, and the ringing was different now. Deeper. It had a fullness in it that it had not had when he came in. He was looking down at the arm as though it belonged to someone else, someone he did not like very much.
 
 Vane's hands were shaking so badly he could not get his powder-horn open. He put the pistols down on the felt and sat on them.
 
@@ -1632,7 +1668,7 @@ Her hand did not shake at all.
 
 ---
 
-The Cantor came and sat down across from him at last, the glass man beside her. She looked at him for a long time with that counting look.
+The Cantor came and sat down across from him at last, the glass man beside her. She went over him again with that counting look.
 
 "You drew them off the children," she whispered.
 
@@ -1672,7 +1708,7 @@ And then, in a different voice, a smaller one, carefully:
 
 He took his ear away from the crate before it got to ten.
 
-He stood in the hold for a while with the lantern. Then he sat down on the bottom rung of the ladder, and reached into his coat, and took out the bottle.
+He stood in the hold until the lantern got heavy. Then he sat down on the bottom rung of the ladder, and reached into his coat, and took out the bottle.
 
 It was a small thing of blue glass, sealed with red wax and a paper label in a big slow print. A dealer on the Salt Stair had sold it to him two springs ago, for four sovereigns, which was an absurd amount of money. *Genuine last words*, the dealer had said. *Recovered from the trench off Cape Dissonance. First mate of the* Wave-Cutter*, Captain. I thought you'd want it.* The label said, in letters somebody had taken trouble over: VESPER.
 
@@ -1746,7 +1782,7 @@ The night-shift office was a plank shed against the foot of the headframe, full 
 
 "Like it's moving in its sleep." He did not look up from the charts. "The first time a head shattered, I was at the rail. The pitch went up a whole tone in about four heartbeats, like when you touch someone who's sleeping and they flinch. And then the head went. And the crew on the platform—" He stopped. "Marten, and Old Coyle, and the Tanner twins. I'd been drinking with the Tanner boys the night before."
 
-Kaelen said nothing. There was nothing to say that the boy would believe.
+There was nothing Kaelen could say that the boy would believe.
 
 "The Organum's revisions are brilliant, though," Tobiah said, rallying. "Revision Seven especially. The unison hold will pin the Root's pitch exactly. It won't be able to shift. I've never seen anything like it." He brightened. "And the Factor runs the tightest works in the Reach. She walks the Legion every morning before the day shift, with her lenses, and listens to every one of them. They keep everything, you know. Everything they've seen and heard. She can hear it all back like reading a ledger. Nobody gets away with anything on her terraces." He said it with real pride. "Oh — and the kit came up yesterday. For Stage Nine. Would you like to see it?"
 
@@ -1804,7 +1840,7 @@ He had felt it once before. He had felt it in the Siphon Foundry at the foot of 
 
 He took his hand off the Root.
 
-"Sir?" Tobiah was staring at the gauge on the platform rail. The needle was swinging, slowly, back down toward its line. "Sir, it just jumped. A whole tone. Just now. Did you see?"
+"Sir?" Tobiah was staring at the gauge on the platform rail. The needle was swinging back down toward its line. "Sir, it just jumped. A whole tone. Just now. Did you see?"
 
 "Slippage," said Kaelen.
 
@@ -1814,7 +1850,7 @@ His voice was perfectly level. It always was.
 
 He made himself do what he had come for.
 
-He walked the platform with Tobiah and let the boy talk, and asked the questions an engineer would ask, and looked where an engineer would look, and the whole time he was reading the bore the way he had once read a hundred bores, listening for the note at which it wished to fail. It did not take long. He had built its grandfather. The Carrow Bore's harmonic lock was housed in a drum of brass and glass on the bore's collar, where the head met the shaft, and in the drum's flank, sealed by a plate and eight bolts, was the phase port: the place where the Sequence's timing entered the machine, and the place where, if you knew how — if you had written the book — it could be made to fail.
+He walked the platform with Tobiah and let the boy talk, and asked the questions an engineer would ask, and looked where an engineer would look, and the whole time he was reading the bore as he had once read a hundred bores, listening for the note at which it wished to fail. It did not take long. He had built its grandfather. The Carrow Bore's harmonic lock was housed in a drum of brass and glass on the bore's collar, where the head met the shaft, and in the drum's flank, sealed by a plate and eight bolts, was the phase port: the place where the Sequence's timing entered the machine, and the place where, if you knew how — if you had written the book — it could be made to fail.
 
 A reverse-phase coil, seated in that port at the wrong moment, would throw the lock. The head would seize in the Root. The Sequence would die.
 
@@ -1870,9 +1906,9 @@ And stopped.
 
 The Legionnaire folded at the knees and went down onto the plank floor, slowly, the way a tent comes down when the pole is pulled, and lay there. Inside the broken bell, something small and cold and cracked rolled once against the bronze and was still.
 
-He stood over it for a long time.
+He stood over it and listened. There was nothing to hear.
 
-Then he reached into the bell with his right hand and found the core in the dark and took it out: a sphere of pale lilac glass the size of an apple, cracked clean through, with a milky fog inside it that was already going thin. It was cold. It was very light. He put it into the inside pocket of his coat, over his heart, and buttoned the pocket.
+Then he reached into the bell with his right hand and found the core in the dark and took it out: a sphere of pale lilac glass the size of an apple, cracked clean through, with a milky fog inside it that was already going thin. It was cold, and it weighed hardly anything. He put it into the inside pocket of his coat, over his heart, and buttoned the pocket.
 
 Then he dragged the Legionnaire out of the back door of Depot Three by its pewter feet, forty yards along the top terrace in the dark, to the head of the slag-slope, and set his boot against its breastplate, and pushed. It went over the edge and tumbled end over end down two hundred feet of grey waste stone, bell and gauntlets and pewter plate, and came to rest at the bottom in the old green water of the pit, and sank.
 
@@ -2188,7 +2224,7 @@ She felt it go past her — not at her; *past* her — like a gust of wind that 
 
 She reached the culvert. She pushed Pim into it ahead of her and heard Nell's voice at the other end, a sob, and small hands being taken, and she went in after him on her knees. At the mouth of it she turned, because she could not help it, and looked back.
 
-Tam stood in the middle of the meadow with the hounds all around him. He was still singing. He had his face turned up to the dark sky and his eyes shut and his blanket round his shoulders, and he was singing *The Miller's Daughter*, and the song was going grainy, and he was going grainy with it, his edges softening and blurring like a drawing someone is rubbing out with a thumb, and still he sang. He came to the high note at the end of the verse. The one he had never, in eighty-one years, been able to reach.
+Tam stood in the middle of the meadow with the hounds all around him. He was still singing. He had his face turned up to the dark sky and his eyes shut and his blanket round his shoulders, and he was singing *The Miller's Daughter*, and the song was going grainy, and he was going grainy with it, his edges softening and blurring, and still he sang. He came to the high note at the end of the verse. The one he had never, in eighty-one years, been able to reach.
 
 He missed it.
 
@@ -2202,7 +2238,7 @@ Nell sat on the bank in the lamplight with Pim in her lap, rocking, both of them
 
 People came down the lane with lamps. They stood at a distance. Somebody had seen the Cantor go through the culvert at the Listening Hour; somebody had heard the calling-song at full voice over the whole of the Hollow; somebody had heard Tam. They did not come close. They stood and looked at her, sitting in the tannery mud with blood at the corner of her mouth, and she knew what they were seeing, and she could not blame them for it.
 
-After a while, one of the old women from the dye-works came down the bank without a word, and picked up Tam's stool, and set it straight at the crossing, and sat down on it. She pulled her shawl around her. She began to hum.
+After a while, one of the old women from the dye-works came down the bank without a word, and picked up Tam's stool, and set it straight at the crossing, and sat down on it. Her name was Nan Ambry, and she had never been able to carry a tune either. She pulled her shawl around her. She began to hum.
 
 The Listening Hour went on. The hush-lamps whistled. Somewhere in the town, a door closed softly.
 
@@ -2436,7 +2472,7 @@ She went still.
 
 He told her, in the lowest whisper he had. Depot Three. The coil in the straw. The reed-pattern grille. The bell he drank, and the core he broke, and the young woman inside it who had been looking for a blue jug, and who had said her own name three times over as if she were afraid of losing it. He took the cracked lilac sphere out of his coat and set it on the table between them. The fog in it was gone. It was only broken glass now.
 
-Lyra looked at it for a long moment. Then she reached out and laid one finger on it, very gently, the way she had touched Pim's roots.
+Lyra looked at it for a long moment. Then she reached out and laid one finger on it, gently, as she had touched Pim's roots.
 
 "Tamsin Reed," she whispered.
 
@@ -2452,7 +2488,7 @@ She read it twice. Then she wiped the slate with her sleeve and wrote two words 
 
 "No," he breathed.
 
-"Eighty-four people, Kael." She said it very evenly, in the ruin of her voice. "Nineteen children. Orla. Nell and Pim. The Merrow girl. Hob Wendle, who can't run on those feet. They'll burn them in their houses on Hearthday while the choir sings its one note, so that nobody hears them scream. I heard the warrant." She laid her hands flat on the table. "Four hours."
+"Eighty-four people, Kael." She said it evenly, in the ruin of her voice. "Nineteen children. Orla. Nell and Pim. The Merrow girl. Hob Wendle, who can't run on those feet. They'll burn them in their houses on Hearthday while the choir sings its one note, so that nobody hears them scream. I heard the warrant." She laid her hands flat on the table. "Four hours."
 
 "It isn't four hours. I told you what it is."
 
@@ -2484,7 +2520,7 @@ He said nothing. She was right. He had known she was right before he said it. He
 
 "No," Lyra said, and took the chalk. "Listen. This is what we do."
 
-She wrote it out, and whispered it, slowly, in the ruin of her voice, with her other hand resting on the broken core of Tamsin Reed. As she did, he understood that she had been working it out since the warrant was read — standing at the mouth of Cooper's Row, with three hundred people staring at her and two Legionnaires taking up their places at her shoulders.
+She wrote it out, and whispered it, in the ruin of her voice, with her other hand resting on the broken core of Tamsin Reed. As she did, he understood that she had been working it out since the warrant was read — standing at the mouth of Cooper's Row, with three hundred people staring at her and two Legionnaires taking up their places at her shoulders.
 
 *1. YOU SIGN.* "You're the supervising engineer. The Consecrated hand. The Inquisitor gets what he wants, the Factor gets her petition, and the fire waits until after the Rite. That buys the Hollow past Hearthday."
 
@@ -2522,11 +2558,11 @@ He said none of them.
 
 "Leave the pirate to me."
 
-She wiped the slate clean with her sleeve, slowly, line by line, until there was nothing written on it at all.
+She wiped the slate clean with her sleeve, line by line, until there was nothing written on it at all.
 
 ---
 
-On Driftday afternoon, from the rail of the upper terrace, with a pitch table in his hand that he was not reading, he watched a small figure in a dead man's cut-down shirt climb the mast-ladder of the *Drift-Kestrel* behind a woman built like a ship's hawser, his stiff little hands locked around her neck, and go aboard. A while later a thinner figure followed, climbing slowly, looking down at every rung. Nell Carder did not like heights. She climbed anyway.
+On Driftday afternoon, from the rail of the upper terrace, with a pitch table in his hand that he was not reading, he watched a small figure in a dead man's cut-down shirt climb the mast-ladder of the *Drift-Kestrel* behind a woman built like a ship's hawser, his stiff little hands locked around her neck, and go aboard. A while later a thinner figure followed, looking down at every rung. Nell Carder did not like heights. She climbed anyway.
 
 He signed the Factor's paper at dusk that day, in the Greenhall, under the pale green seal of the dead Queen.
 
@@ -2541,14 +2577,6 @@ Kaelen could not look at him.
 The Inquisitor lifted the censer and swung it once over the signed paper in blessing, and the chain creaked at the top of its arc.
 
 Creak.
-
-Outside, in the square, the four cages of glass-fire burned white-gold on their staves in the falling dark, and over the rooftops the Pure Note went on without end. Along the tree-line beyond the Hedge, the jitter paced. In the Hollow, eighty-four souls had been given until after the Rite. On Cooper's Row, two Legionnaires stood at a door with their bells lifted to the sky, murmuring, and behind the door a woman with a ruined voice sat at her father's table with a wiped slate in front of her, planning.
-
-Four days.
-
-Creak.
-
-And under the felt of his sleeve, very softly, his arm began to keep time.
 
 ---
 ---
@@ -3101,7 +3129,7 @@ He came all the way to the platform, and crouched, and looked at the collar from
 
 Lyra's eyes flicked to Kaelen's for the length of a heartbeat.
 
-Then she opened her mouth, and what came out was not speech. It was a sound pressed flat, every syllable ironed onto one pitch, no rise and no fall, the way a voice comes out of a throat that has been tuned like a string — the way Kaelen had heard forty voices come out for three hundred days.
+Then she opened her mouth, and what came out was not speech. It was a sound pressed flat, every syllable ironed onto one pitch, no rise and no fall, the way Kaelen had heard forty voices come out for three hundred days.
 
 "I. Am. Fortunate."
 
@@ -3129,7 +3157,7 @@ Kaelen stood at the calibration rail with his toolbag at his feet and listened t
 
 The Root heard her in the first minute.
 
-He felt it in the arm before the gauges saw it. The vast slow breathing under everything — the in, and the out, and the five-note lullaby stumbling around and around — checked. Hesitated. And then, very slowly, it began to move.
+He felt it in the arm before the gauges saw it. The vast slow breathing under everything — the in, and the out, and the five-note lullaby stumbling around and around — checked. Hesitated. And then, slowly, it began to move.
 
 "Pitch coming up," said Tobiah, at the gauges, delighted. "It's coming up to her, sir. It's — gods, look at it — it's matching."
 
@@ -3147,7 +3175,7 @@ He had read Revision Seven four times.
 
 He had read it in the Greenhall in front of the Factor, and twice at the burner's hut with a lamp and a rule, and once in the night-shift office with Tobiah's charts beside it, and he had read it as an engineer reads: for the load paths, for the failure modes, for the assumptions hidden in the arithmetic. He had noted where they had improved his mathematics. He had noted the small pair of scales in the margin, and not understood it.
 
-He had noted, and not understood, the little line at the bottom of Stage Nine in the same small beautiful hand:
+He had noted the little line at the bottom of Stage Nine, in the same small beautiful hand:
 
 *On failure of the hold, for any cause, the Sequence is not to be halted. Slippage is to be absorbed by the source.*
 
@@ -3215,6 +3243,12 @@ Then everything happened at once.
 
 The platform lurched. A chain-drum ran away with a shriek, spun its cable off the sheave and came down through the scaffolding, and the scaffolding went with it. Men were shouting. A glass channel split lengthwise and a tongue of green-gold glass went across the platform in a wave two inches deep, and where it touched the deck-boards the boards smoked and sang.
 
+It went round Abel Garrity. He was a chain-man, a widower with a grey moustache, and he had jumped for the runaway cable when he should have jumped for the rail. He was standing with one boot up on a plank and the other flat on the deck when the glass came by. It hardly wet his laces. He went to take a step, and the foot did not come with him. He tugged at it, crossly, as you tug at a boot in mud, and then he looked down to see what had got hold of him, and there was no boot. There was a green foot, quite clear, with the small bones in it.
+
+Kaelen knew what the noise was going to be before the man made it.
+
+Past him the glass ran on toward the stool, and divided round the front legs. Lyra looked down at it. She drew up her sandals, one and then the other, and set them on the rung.
+
 On the catwalk, the Inquisitor was on his knees with the chain wrapped round his fist.
 
 "*The hold!*" he was shouting. "*Hold the note! Daughter — hold the note!*"
@@ -3261,11 +3295,13 @@ The second one caught him across the chest with a grapple and threw him eight fe
 
 Something went in his ribs. He got up anyway, because the platform was on fire in two places and Lyra was still on her stool ten feet from a broken bore-head with a wire through her throat, and he could hear, under everything, the note she was still making.
 
+The Golem had finished with him. It was swinging its one dim eye along the platform for whatever else was out of place, and the next thing along was the stool.
+
+He could not get at the knee; the whole of the machine was in the way. What he had in front of him was the boiler. He knew what it would cost. He had written it on a wall every morning for seven years, and he had seen what three hounds and a bell had added to the column. He put his hand flat on the plate.
+
 He drank the second Golem.
 
-That was what it felt like, afterward, when he tried to think about it: he got his glass hand flat on the boiler and the arm *pulled*, the way it had pulled the bell out of a Legionnaire's helmet, and the machine's own working noise — the hammer of the piston, the shriek of the valve, the ring of brass under strain — went into him. The Golem shuddered and went quiet and dead, and Kaelen's arm rang so loud and so full that men on the far side of the platform put their hands over their ears, and something in his shoulder went cold, and the cold ran down into his chest.
-
-*The tideline*, he thought, distantly. *That will have cost me.*
+The arm *pulled*, as it had pulled the bell out of a Legionnaire's helmet, and the machine's own working noise — the hammer of the piston, the shriek of the valve, the ring of brass under strain — went into him. The Golem shuddered and went quiet and dead, and Kaelen's arm rang so loud and so full that men on the far side of the platform put their hands over their ears, and something in his shoulder went cold, and the cold ran down into his chest. He did not look to see how far.
 
 The third Golem stopped where it stood. So did the fourth.
 
@@ -3301,21 +3337,41 @@ The silence on the other end lasted three of the sixty.
 
 ---
 
-Afterward Kaelen could never lay the next part out in order, which was a thing that had never happened to him before. He had always been able to lay things out in order.
+The Inquisitor came down the ladder from the catwalk three rungs at a time with his red robes burning at the hem where the glass had run, shouting for the Rite, for the case, for the collar, for the daughter. The Factor took him by the arm and said something short, and for one instant Ignatius Crane looked exactly like a man in a Foundry with a censer chain in his fist and everything going wrong. Then he went with her.
 
-He remembered the Inquisitor coming down the ladder from the catwalk three rungs at a time with his red robes burning at the hem where the glass had run, shouting for the Rite, for the case, for the collar, for the daughter — and the Factor taking him by the arm and saying something short, and Ignatius Crane looking, for one instant, exactly like a man in a Foundry with a censer chain in his fist and everything going wrong.
+At eleven the tube stopped counting. Somebody up there was arguing with his father again, and his father was letting them.
 
-He remembered Tobiah Marsh helping a shift-man with a crushed foot toward the cage, and turning, and looking back at Kaelen with his charts still under his arm.
+Kaelen got the collar off. There was the buckle, at the second notch, and the wire coming out of her skin easily because it had never been anywhere but her skin, and the blood, and her face. She said something he could not hear over the alarm and the running feet. She put her hand on his jaw and said it again.
 
-He remembered getting the collar off Lyra's throat: the buckle at the second notch, and the wire coming out of her skin easily because it had never been anywhere but her skin, and the blood, and her face, and her saying something he could not hear over the alarm and the running feet, and then saying it again with her hand on his jaw, which was: *"The pumps."*
+"The pumps."
 
-And the pumps.
+There were twelve men on the pumps. The cage held eight. When the alarm went, the shift-men had run for the service-stair, and the Church had run after them, and the Legionnaires had walked, and the Hollows had gone on pumping, because nobody had told them to do anything else, up and down, up and down, with a rhythm like clockwork, while the platform burned behind them.
 
-There were twelve men on the pumps. The cage held eight. When the alarm went, the shift-men ran for the service-stair, and the Church ran after them, and the Legionnaires walked, and the Hollows kept pumping, because nobody had told them to do anything else, up and down, up and down, with a rhythm like clockwork, while the platform burned behind them.
+She was off across the deck before he had straightened up. He went after her, and Abel Garrity was in the way.
 
-He remembered Lyra in her white shift going along the line and taking them off the handles one at a time by the wrist, and each of them stopping when she touched him, the way a cart stops when you unhook the horse, and standing there. He remembered getting four of them into the cage with Tobiah and the crushed foot and the sisters, and the cage going up, and the bell ringing for the next, and the next not coming, because the winch-house had already been cleared.
+Garrity had sat down, as well as a man can with one foot fixed to the floor. He had left off shouting. He looked at Kaelen's arm, beginning at the fingers and going up, like somebody being shown round a house he will have to live in.
 
-He remembered the man with the wedding ring and the scar through his eyebrow looking at Lyra's hand on his wrist with his lips moving.
+"Does it stay cold?" he said.
+
+"Yes."
+
+Garrity thought about that.
+
+"Go on, then," he said.
+
+Kaelen hit him just above the ankle. It broke clean. The glass drank the crack of it, and the man went over backward without his foot, which stayed where it was, standing on the deck with the green light coming up through it. Tobiah Marsh was there. He had a shoulder under him before he was all the way down: a shift-man with a crushed foot, that was all, if anybody asked. At the cage the boy turned, and looked back at Kaelen, with his charts still under his arm.
+
+Lyra was going along the line in her white shift, taking them off the handles one at a time by the wrist, each of them stopping when she touched him, the way a cart stops when you unhook the horse, and standing there. The two sisters were in the cage already, and Tobiah, and Garrity. That left four. She took the four who were nearest. One was the boy of nineteen, and one was the old man with the white hair. She walked them over the deck and put them in and pulled the gate across on them.
+
+The man with the wedding ring and the scar through his eyebrow was the fifth. He stood where the line had stopped, looking at Lyra's hand on his wrist with his lips moving.
+
+"The next one," she told him. She had hardly any voice to do it with. "You're on the next one."
+
+The cage went up. After a while the bell rang for the next, and the next did not come, because the winch-house had already been cleared. Kaelen rang back. He rang until the cord came down on his shoulders. Then he took the nearest man to the foot of the service-ladder and put his hands to it. The man took hold of the first rung, and let go of it, and took hold of the first rung.
+
+Eight men stood along the pumps with their hands held a little out from their sides. The boards were shaking. One of the long iron handles had begun to lift, by itself, with whatever was coming up underneath it. The man with the wedding ring watched it go. Then he turned round and took hold of it, and leaned, and it went down; and the man across from him took hold of the other end. Somebody had to hold it. One after another, down the line, they turned back to the handles. Up and down. Up and down.
+
+Lyra had started toward them. Kaelen had her by the arm.
 
 And then, four hundred feet above, at the top of the world, the reservoir gates opened.
 
@@ -3323,13 +3379,13 @@ And then, four hundred feet above, at the top of the world, the reservoir gates 
 
 It did not sound like a flood.
 
-It sounded like the largest bell in the world being poured full of sand. Forty thousand gallons of raw Aether-Glass came down the shaft in a column, and the noise of it arrived first, and the light arrived with it — green-gold, rising up the chamber walls, bright as a summer field — and Kaelen grabbed Lyra by the arm and put her behind a chain-drum and got the glass arm up over them both.
+It sounded like the largest bell in the world being poured full of sand. Forty thousand gallons of raw Aether-Glass came down the shaft in a column, and the noise of it arrived first, and the light arrived with it — green-gold, rising up the chamber walls, bright as a summer field — and Kaelen pulled Lyra down behind a chain-drum and got the glass arm up over them both.
 
 The column struck the platform and went through it and hit the open wound in the Root.
 
 And the Root drank.
 
-That was the thing. That was the thing he could never explain afterward to anyone who had not been in the chamber. The raw glass did not smother the wound; it did not seal it, or cool it, or quench anything. It went *in*, all forty thousand gallons of it, into a hole that had been bored into the flank of a living thing, and for a heartbeat every vein in the walls of that chamber blazed like a lamp with the wick turned all the way up —
+He could never explain it afterward to anyone who had not been in the chamber. The raw glass did not smother the wound; it did not seal it, or cool it, or quench anything. It went *in*, all forty thousand gallons of it, into a hole that had been bored into the flank of a living thing, and for a heartbeat every vein in the walls of that chamber blazed like a lamp with the wick turned all the way up —
 
 — and the thing in the stone, which had been singing a lullaby badly for ten thousand years, stopped.
 
@@ -3363,7 +3419,7 @@ Lyra climbed. Kaelen came behind her, which meant that when her hands failed on 
 
 The shaft below them was filling.
 
-You could hear it. Not a roar — a roar would have been easier. It was a rustling. It was the sound a hayfield makes when the wind crosses it, except that it came from beneath her and it was getting closer, and every so often something would go past them in the dark: a tendril, rising up the wall of the chimney, pale as a root-hair and thick as a wrist, feeling its way toward the light with slow deliberate turns of its tip, the way a snail's horns turn.
+You could hear it. A roar would have been easier. It was a rustling, the sound a hayfield makes when the wind crosses it, except that it came from beneath her and it was getting closer, and every so often something would go past them in the dark: a tendril, rising up the wall of the chimney, pale as a root-hair and thick as a wrist, feeling its way toward the light with slow deliberate turns of its tip.
 
 She counted as she climbed. She could not help it. She had been counting since the cage went up without them.
 
@@ -3399,7 +3455,7 @@ Oakhaven was drowning in its own ground.
 
 The Greening had gone up the quarry road ahead of them and it was going through the town from the north, a swell of green moving over roofs and walls the way water moves over a weir: not fast, exactly. You could walk faster. You could not walk faster for an hour.
 
-The iron-oaks had doubled. That was the thing she could not make sense of at first, standing on the road with her hand over her mouth. The great trees on the common, which had been a hundred and fifty years old that morning, were now three hundred years old, and still going, their crowns swelling and splitting the sky, their roots heaving the common into long ridges like something shrugging under a blanket. Every one of them was ringing. The whole town rang like a struck carillon, on and on, and there was not one bell in it.
+The iron-oaks had doubled. She could not make sense of it at first, standing on the road with her hand over her mouth. The great trees on the common, which had been a hundred and fifty years old that morning, were now three hundred years old, and still going, their crowns swelling and splitting the sky, their roots heaving the common into long ridges like something shrugging under a blanket. Every one of them was ringing. The whole town rang like a struck carillon, on and on, and there was not one bell in it.
 
 The Hedge was rising.
 
@@ -3421,7 +3477,7 @@ The churchyard, heaving. The sexton's salt lay in white drifts along the paths, 
 
 The bakery, with the door burst outward and dough coming down the step in a slow white tongue, and inside, the oven cracked open like an egg, and the baker's wife standing in the middle of it with her hands in her hair, saying *I punched it down, I punched it down, I punched it down.*
 
-A carter on his knees in the middle of Weavers' Cross with his hands pressed to the cobbles, unable to lift them, watching the fine white root-hairs come out of his palms and go down between the stones and take hold. He was not screaming. That was the part she would keep. He was looking at his own hands with an expression of dreadful embarrassment, as though he had spilled something in somebody's house.
+A carter on his knees in the middle of Weavers' Cross with his hands pressed to the cobbles, unable to lift them, watching the fine white root-hairs come out of his palms and go down between the stones and take hold. He was not screaming. He was looking at his own hands with an expression of dreadful embarrassment, as though he had spilled something in somebody's house.
 
 And the Hollow, when she reached it, where every person in Oakhaven who had ever had a root in them was —
 
@@ -3444,6 +3500,54 @@ It was not a miracle. It was a half-step let down, on a scale she had never in h
 "*Behind me!*" she shouted, between phrases, and her voice came out like a torn sheet. "In a line! Hands on the shoulder in front! *Behind me!*"
 
 Hetty Bram got them into a line. Bettany got the children into the middle of it. The dye-works women came out of a doorway and took the old ones by the elbows, and Surgeon-Grafter Rooke came up the lane in his shirtsleeves with his bag in one hand and blood on both, and started pulling people out of doorways and pushing them into the column, shouting names.
+
+---
+
+The Hollow was one long lane, when you left out the yards. It went down from the well-head to the Flume between two rows of houses, twenty feet from door to door, with a gutter along the middle, and it was full of people talking.
+
+She had heard it from the top and not believed it. Nobody was screaming. Everybody who was held fast in that lane was keeping it under a hand.
+
+"Cantor. If you've a minute, Cantor."
+
+"When you've done there, love."
+
+"I don't like to trouble you—"
+
+Lewin Tilling was in his own doorway with a chair in his arms. He had been getting the furniture out. The sill had come up through the sole of his left boot, and he had not put the chair down, because there was nowhere to put it. Over the way Peg Underhay knelt at her washtub with both arms in it to the elbow and the staves grown shut on them. There was water all down the step, and she was apologising for the wet. At an upper window somebody was tapping on the glass with a fingernail, patiently, as you tap to let the night-hummer know that you are up.
+
+Eight feet. Lyra could feel the edge of it moving with her like the hem of a skirt. If she kept to the gutter she would reach neither side. And the green was standing in at the top of the lane, behind the last of the line, so that she could go down it once, and out at the bottom by the dye-works steps, and that would be all.
+
+There were nineteen children in the Hollow. She had been at the births of six of them. Fourteen lived on the left.
+
+She went to the left.
+
+*Down. Go back.* The sill let go of Lewin Tilling by about an inch. Rooke was already on his knees with the hush-saw.
+
+"I've no drops," he told him. He said it to every one of them, that day, and he looked at them while he said it. "I've none left. Bite on your sleeve."
+
+Tilling had his arms full. He bit on the chair. The felt had come off the saw, and without it the blade sang, a high clear wet note, and it went through at the ankle in nine strokes. Tilling took his teeth out of the chair-back. "Much obliged to you, sir," he said. The foot stayed where it was on the step, in its boot. It had put out two leaves before they were past the window.
+
+Hob Wendle took him. Hob had been told to stay off his feet for a month. He got the man up across his big shoulders, and somebody took charge of the chair, and he walked down the Hollow in his bandages through the wet.
+
+A door, and a door. Bettany went in under Lyra's arm and came out with them two at a time and handed them back along the line. Rooke sawed. Lyra sang, and kept her face to the left, and it made no difference at all, because she had been listening to the people in that lane for two years and she had the best ears in the Reach.
+
+"Cantor?" said the right-hand side. "It's only Peg, Cantor."
+
+They could see which way she was going. They could count doors as well as she could. They went on asking, first one and then another, under a hand, so as not to be a nuisance.
+
+Lissa Merrow crossed over.
+
+She had been walking in the line with nothing to hold on by. She went over the gutter and out of the circle, on to ground that was heaving, and nothing took hold of her. There was no root left in her for it to call to. Rooke had seen to that, a fortnight ago, a hand's width below the elbow, and he had got every thread. She put her shoulder to a door. She came out of it pushing a small boy along in front of her with her chest, and turned round and went in at the next.
+
+Rooke had stopped. He knelt on a step with the saw across his knees and watched her, and then he looked at the saw.
+
+She went in five times. She came out with four.
+
+After that it went quiet, from the top. There had been a murmur all down the right side, and it stopped at the tannery wall, and then it stopped at the house below. It came down the lane beside them a door at a time. The tapping left off. By the time Lyra could smell the river there was only one voice over there, low and rusty and in no hurry, and it was not asking for anything. Orla Hale was humming the harvest home.
+
+Lyra kept her face to the left. She had promised, and there was a line of sixty people with their hands on one another's shoulders, and the front of it was hers.
+
+---
 
 And Lyra Ashgrove walked down the middle of her own town singing a corridor open, with sixty people in a line behind her and the green closing over the road behind the last of them, three feet back, the way a wake closes behind a boat.
 
@@ -3509,11 +3613,17 @@ Kaelen met the first one at the door of the house with his arm bare and blazing,
 
 They did not open it.
 
-Four hundred people of the town of Oakhaven stood at the North Gate in the last clear ground left inside the Hedge — the gate-apron, sixty feet of quarry stone and trodden clay that the town had salted every spring so that the thorn should never take root across its own way out, and a lozenge of trampled mud now, with the green coming in on three sides at a walking pace, and the Governor's men and the Consortium's men and the Church's men all shoulder to shoulder in it with everybody else, which Lyra would think about for years.
+Four hundred people of the town of Oakhaven stood at the North Gate in the last clear ground left inside the Hedge — the gate-apron, sixty feet of quarry stone and trodden clay that the town had salted every spring so that the thorn should never take root across its own way out, and a lozenge of trampled mud now, with the green coming in on three sides at a walking pace, and the Governor's men and the Consortium's men and the Church's men all shoulder to shoulder in it with everybody else.
 
 And where the gate had been there was a wall of thorn thirty feet high and twenty feet thick, and it was still growing.
 
+Old Harrow was in it. He had gone to open the gate, and it had closed on him at the lock, and he was about four feet in, upright, with his face to the iron and his right arm out. He had the key home. They could hear it. It went round a quarter, and stuck, and came back, and went round a quarter.
+
+"She's stiff," said Harrow, when they called to him. "She's always stiff in the wet."
+
 They went at it with axes. They went at it with hedging-bills and hay-knives and a Legionnaire's halberd somebody had pulled off a Legionnaire who was no longer using it. The thorn grew back faster than they cut, and after a while the cutting stopped, and the town stood in the mud in the green light and listened to itself breathing.
+
+There was the key, as well. It went round a quarter, and stuck, and came back. He was seven feet in by then, and they could not see him.
 
 They had tried the river gate, and the Flume was over it, green from bank to bank. Two men had gone for the tannery culvert, because Lyra knew it, and come back and said it was full. Not of roots. Of voices.
 
@@ -3553,7 +3663,7 @@ She was fifty-one years old. Her youngest had had a marsh-fever two springs ago,
 
 She went into it.
 
-The thorn did not part for her. That was the thing Lyra could not stop seeing afterward: it did not part. She climbed into it, with her arms up over her face, and it closed over her, and for four or five seconds there was the sound of a woman going into a hedge.
+The thorn did not part for her. She climbed into it, with her arms up over her face, and it closed over her, and for four or five seconds there was the sound of a woman going into a hedge.
 
 Then there was no sound at all.
 
@@ -3613,7 +3723,7 @@ And then they were free, and rising, and turning slowly, and the town of Oakhave
 
 He had come up the ladder with his tuning-hammer still in his fist and his mouth open, and he stood at the rail and looked down at it and said *oh*, in a small voice, and did not say anything else for a long time.
 
-From a thousand feet, you could see the shape of it. The Greening was not a fire and did not move like one. It moved like a tide coming up a beach: a green edge, advancing, and behind the edge, everything changed. It had the whole north of the town. It had the quarry road and the common and the churchyard. As Vane watched, it took the roof of a long building near the square — the roof did not burn or fall, it simply came apart into green — and something inside it that must have been a beam went up thirty feet in about four seconds, putting out leaves.
+From a thousand feet, you could see the shape of it. The Greening did not move like a fire. It moved like a tide coming up a beach: a green edge, advancing, and behind the edge, everything changed. It had the whole north of the town. It had the quarry road and the common and the churchyard. As Vane watched, it took the roof of a long building near the square — the roof did not burn or fall, it simply came apart into green — and something inside it that must have been a beam went up thirty feet in about four seconds, putting out leaves.
 
 Nell Carder had come up out of the hold. Nobody had stopped her. She stood at the rail with her son's hand in hers and looked down at the Hollow, and did not make a sound, because she was from Oakhaven, and that was what they had all been taught.
 
@@ -3667,7 +3777,7 @@ Thirteen. Fifteen.
 
 The *Kestrel* was settling. He could feel it in the wheel and see it in the way the horizon crept up the shrouds: she was forty feet lower than she had been ten minutes ago, and the iron-oaks on the common were not forty feet lower than they had been ten minutes ago. They were higher.
 
-That was the thing nobody had said out loud yet. The trees were coming up at them.
+Nobody had said it out loud yet. The trees were coming up at them.
 
 ---
 
@@ -3681,7 +3791,7 @@ The jitter came out of the crown of the nearest oak and dropped onto the line.
 
 There were four on the rope: a young man near the top, then two women, then an old man at the bottom with his boots hooked in a knot. The jitter went down the line the way a spider goes down silk, and it did not stop at the old man. It went through him.
 
-Vane saw it happen from thirty feet away in clean afternoon light. The man's shape went soft at the edges, and then grainy, like a charcoal drawing with a thumb dragged across it, and the grain came apart, and the screaming — he was screaming, and everyone below was screaming — pitched up and thinned into static in the space of a breath and a half.
+Vane saw it happen from thirty feet away in clean afternoon light. Everyone on the ground was screaming, and the women above were screaming, and the old man had seen it coming and had done what he was taught. He had shut his mouth and was holding his breath. His cheeks were round with it, like a boy's under water. But he was past seventy, and he was forty feet up a rope, and he could do nothing about his heart. It took that. The front of his jacket jumped twice, out of time, and went in. His face lasted a little longer than the rest of him, holding its breath.
 
 His hands stayed on the rope.
 
@@ -3713,7 +3823,7 @@ And Mags put the line down for the last load.
 
 Five went onto it.
 
-Vane, leaning over the rail with the wind of the envelope beating up into his face, saw them from above: an old woman in a dye-works apron — the same one who had been pulling children out of the queue, who had, somebody told him later, taken over the night-hummer's stool at the Flume crossing when the old man died; two carters who had been passing children up all afternoon; a woman who was screaming somebody's name up at the ship.
+Vane, leaning over the rail with the wind of the envelope beating up into his face, saw them from above: an old woman in a dye-works apron — the same one who had been pulling children out of the queue, who had, somebody told him later, taken over the night-hummer's stool at the Flume crossing when the old man died; two carters who had been passing children up all afternoon; a woman who was screaming somebody's name up at the ship. It was *Tansy*. She stopped, each time, to hear if it was answered.
 
 And at the bottom, last, with his boots on the lowest knot and one arm through it and the other hand still on the shoulder of the man he had just pushed up ahead of himself, was a big grey-headed old man in a Governor's chain of bronze oak-leaves.
 
@@ -3771,6 +3881,8 @@ It was forty feet. Vane could see his face perfectly well. He was a big old man 
 
 He let go of the rope with one hand, and raised it, palm out, the way a man waves a cart on past a hole in the road.
 
+The wind off the envelope got in under his long grey hair and stood it straight up. There were leaves beneath it. They grew close against the skull behind the temple, small and bright and quite open, and they fluttered. Vane thought that they had blown there. Beside him Kaelen's good hand went up to the side of his own head, and stopped.
+
 *Nine.*
 
 "Do it," said Kaelen.
@@ -3807,7 +3919,7 @@ Pim Carder was at the hatch. He had come up in the middle of it, and nobody had 
 
 Vane opened his mouth to say something to him.
 
-He found that his body, which had laughed in a brothel in the Screaming Year with a girl dying in the next room, and laughed in the Boar & Dulcimer with a hound's mouth coming at his boots, and laughed at his own reflection every bad morning of his adult life, was not going to do it this time. Nothing came up at all.
+He found that his body was not going to do it this time. Nothing came up at all.
 
 He shut his mouth and went aft and stood at the wheel and set a course north-east, into the wind, away from the coast, toward the Spectral Woods.
 
@@ -3833,7 +3945,7 @@ There were twenty-two of them on deck and nowhere to put any of them.
 
 The *Drift-Kestrel* was sixty feet of working deck and a hold full of crates, and by the second hour of the night it had become a field hospital run by an eighty-year-old midwife with no lamp oil. Bettany had the wounded along the port rail under a spare staysail: a man with a crushed foot from the winch-house; a woman with a broken collarbone from the line; four people with hands flayed to the meat by a hundred feet of knotted rope; a girl of eleven who had no hands to flay, who had been carried up roped under the arms, and who had not spoken since.
 
-Hetty Bram had the children in the lee of the deckhouse in a nest of canvas, counted twice an hour, which Kaelen understood was not about safety.
+Hetty Bram had the children in the lee of the deckhouse in a nest of canvas, counted twice an hour, which Kaelen understood was not about safety. The smallest was a girl of five called Tansy Loveday. Her mother had put her on the line and told her that she would be along on the next one, and whenever anybody came down the deck Tansy sat up to see.
 
 Nell Carder had her son.
 
@@ -3865,7 +3977,7 @@ He went below.
 
 The hold smelled of pine and straw and cold glass, and the crates talked among themselves the way they always did, and he sat down on the boards with his back against the third crate and his glass arm out in front of him and let the murmur go over him.
 
-Through the arm, faintly, four hours behind and four hundred feet down, he could still hear the Root.
+He could hear Abel Garrity's ankle. It was under the staysail, twelve yards along the deck and over his head, a thin green note, a hair off his own. And behind it, through the arm, faintly, four hours behind and four hundred feet down, he could still hear the Root.
 
 He had expected it to be gone. He had done the arithmetic, in the shaft, climbing: forty thousand gallons of raw glass into a wound in a living anchor; a bore-head broken off in the casing; the law running wild across four miles of the Reach. He had expected to hear whatever he had heard at the Dawning Spire: the chord stopping, and the floor going out from under sound.
 
@@ -3889,7 +4001,7 @@ They sat in the dark with four hundred murmuring people stacked in straw between
 
 "Thirteen hundred," Vane said at last.
 
-Kaelen said nothing.
+Kaelen waited.
 
 "In two years. Whisper-Grove to the Organum, Whisper-Grove to Fortis, Whisper-Grove to the garrison at Redoubt Zero. Thirteen hundred-odd people, and I signed for every one, and I knew what was in the crates by the fourth run, and I kept taking the work, because I owed four hundred and eighty sovereigns on the *Kestrel*'s tanks and had sixty." He looked up. "That's the whole confession. You can have it now, because I'd rather you had it from me than from the manifests."
 
@@ -3897,7 +4009,7 @@ Kaelen reached into his coat and took out the cracked lilac sphere and set it on
 
 "Tamsin Reed," he said. "She ran a Legionnaire at the quarry. I broke her because she'd seen me lift a coil." He looked at it. "She spent her last three seconds saying her own name so somebody would have it."
 
-Vane looked at the sphere for a long time.
+Vane put out a finger, and turned the sphere to the lantern, and turned it back.
 
 "Whisper-Grove," he said. "There's a scribe. The one who wrote the catalogue, they say — signed it, then stole the ledger and walked off into the mist. If anybody alive knows how to put a name back into a head, it's whoever worked out how to take it out."
 
@@ -3929,7 +4041,7 @@ His boots were gone. The bandages were gone. What was left of his feet had come 
 
 "I did try," said Hob.
 
-He was awake. That was the horror of it: he was perfectly awake, and perfectly lucid, and had been for some time, and had lain there with a blanket over his knees while it happened and not called out, because he was from Oakhaven and it was the middle of the night and there were children asleep eight feet away.
+He was awake. He was perfectly awake, and lucid, and had been for some time, and had lain there with a blanket over his knees while it happened and not called out, because he was from Oakhaven and it was the middle of the night and there were children asleep eight feet away.
 
 "I kept 'em dry," he said. "Like she told me. I kept 'em warm and dry the whole — but it's in the wood, see. It's got into the wood." He looked up at Vane with an expression of absolutely unbearable apology. "I'm sorry about your ship, Captain."
 
@@ -3937,17 +4049,17 @@ Pennick was on his knees with his hands in his hair. "It's a *wooden ship*," he 
 
 Mags took him by the collar and lifted him up and put him at the rail and stood between him and the foredeck.
 
-Kaelen knelt down and put his hand into the mat of roots. They turned toward the warmth of him, slowly, the way they always did. He followed them with his fingers to where they went into the seam, and in under the plank, and along the beam beneath, and he did the arithmetic he had spent his life doing.
+Kaelen knelt down and put his hand into the mat of roots. They turned toward the warmth of him, as they always did. He followed them with his fingers to where they went into the seam, and in under the plank, and along the beam beneath, and he did the arithmetic he had spent his life doing.
 
 "Two hours," he said. "Maybe three. After that the beams go and she comes apart in the air."
 
-Nobody said anything. In the stern, one of the children turned over in the canvas nest and muttered something.
+In the stern, one of the children turned over in the canvas nest and muttered something.
 
 Lyra was already on her knees beside Hob with the little brown bottle in her hand.
 
 Rooke's bottle. She had carried it out of Orla Hale's house and through a dying town and up a knotted rope in her fist, and there were, Kaelen saw when she turned it in the lantern-light, three doses left.
 
-Hob Wendle looked at the bottle, and then at her, and his face did something complicated.
+Hob Wendle looked at the bottle, and then at her, and nodded two or three times, like a man who has been told a fair price.
 
 "Ah," he said. "Right you are, Cantor."
 
@@ -3991,7 +4103,7 @@ The boy had his charts under his arm. He had been up all night; they all had; bu
 
 Kaelen turned around.
 
-"I was sitting on the rail calling the pitch to you," the boy said. "You asked me for a spanner. And you took the plate off the drum and you put something in the phase port, and the lock threw." He was not shouting. His voice was shaking very slightly, in a way he was working hard to control, and that was worse. "Marten and Old Coyle and the Tanner twins died of slippage, sir. In the summer. I helped carry them up. And you put slippage into that machine on purpose, with two hundred men in the quarry and a Cantor ten feet from the collar."
+"I was sitting on the rail calling the pitch to you," the boy said. "You asked me for a spanner. And you took the plate off the drum and you put something in the phase port, and the lock threw." He was not shouting. His voice was shaking slightly, and he was working hard to stop it, and that was worse. "Marten and Old Coyle and the Tanner twins died of slippage, sir. In the summer. I helped carry them up. And you put slippage into that machine on purpose, with two hundred men in the quarry and a Cantor ten feet from the collar."
 
 "Yes," said Kaelen.
 
@@ -3999,7 +4111,7 @@ Kaelen turned around.
 
 So he told him.
 
-Not all of it. Not the part that mattered most, which he had never told anyone and was not going to tell a twenty-four-year-old on a deck at dawn. But he told him about Stage Nine, and what a wire does to a throat, and what the Rite of Pure Unison had been for, and what he had understood standing at the calibration rail while the pitch came up and the thing in the Root stopped singing and started *listening*. And last, because the boy was an engineer and would need the one sentence that made the rest of it undeniable, he told him about the note in the margin of his own Sequence, in a small beautiful hand, under the scales.
+He left out the part that mattered most, which he had never told anyone and was not going to tell a twenty-four-year-old on a deck at dawn. He told him about Stage Nine, and what a wire does to a throat, and what the Rite of Pure Unison had been for, and what he had understood standing at the calibration rail while the pitch came up and the thing in the Root stopped singing and started *listening*. And last, because the boy was an engineer and would need the one sentence that made the rest of it undeniable, he told him about the note in the margin of his own Sequence, in a small beautiful hand, under the scales.
 
 *On failure of the hold, the Sequence is not to be halted. Slippage is to be absorbed by the source.*
 
@@ -4019,7 +4131,7 @@ Kaelen took it.
 
 "Then we won't use your name," said Kaelen.
 
-The boy nodded. He stood there a moment longer, at a loss, the way people are when the thing they have been carrying all night is suddenly out of their hands.
+The boy nodded. He stood there a moment longer, at a loss, as people are when the thing they have been carrying all night is suddenly out of their hands.
 
 "It was a beautiful Sequence, sir," he said, wretchedly. "That's the worst of it. It's the most beautiful piece of engineering I ever read."
 
@@ -5137,9 +5249,9 @@ He found the box in four minutes because it was exactly where a man who had spen
 
 He put it on the table and opened it and stood there with the lamp.
 
-His own pitch tables, in his own hand, from the Foundry. The daily calibration returns with his initials at the foot of each one, three hundred of them. The procurement order — one page, two hundred lines, line ninety-four *collars, tuning, brass, forty (40); wire, copper, filament, spools (40); needles, silver, curved (40)* — with *K.V.* against it in his own pen, because a chief engineer signs for what comes into his works, and he had signed for it between a requisition for lamp oil and one for scaffold clips.
+The daily calibration returns from the Foundry, with his initials at the foot of each one, three hundred of them. The procurement order — one page, two hundred lines, line ninety-four *collars, tuning, brass, forty (40); wire, copper, filament, spools (40); needles, silver, curved (40)* — with *K.V.* against it in his own pen, because a chief engineer signs for what comes into his works, and he had signed for it between a requisition for lamp oil and one for scaffold clips.
 
-Under that, the schedule of the Rite. Under that, the casualty return for the Great Foundry Rupture, eleven thousand and forty at Sol-Luminary, of which thirty-nine were listed as SKY CHOIR (CONSECRATED), which meant the Church had decided they were relics rather than corpses.
+Under that, the casualty return for the Great Foundry Rupture, eleven thousand and forty at Sol-Luminary, of which thirty-nine were listed as SKY CHOIR (CONSECRATED), which meant the Church had decided they were relics rather than corpses.
 
 And under that, at the bottom of the box, clipped inside a plain grey folder with the Arbiterium's small scales stamped in the corner, four sheets of paper in a small, exact, very beautiful hand.
 
@@ -5269,6 +5381,10 @@ Kaelen said, through his teeth: "Get out of my arm."
 
 "First: the Cantor lived. Stage Nine was run and the source survived it, which has never happened, and the Arbiterium's file on her is two inches thick and growing, and the Church has already asked for her back. You will not be able to keep her hidden, and you should stop trying, and you should start thinking about what she is *for*, because she is the most important person alive on this continent and neither of you has understood that yet.
 
+"I had nine days' notice of your coil. You told her about it across her own table, out loud, and one line to the Factor would have stopped you. I spent the nine days deciding not to write it. If she held, I should learn one thing, and if you broke it I should learn another." There was the small creak of a chair. "I am sorry about your father. I had not thought of the purge."
+
+Kaelen said nothing. A tag had come loose on the rack beside his head and was turning on its string, and he watched it go round.
+
 "Second." A pause; and for the first time, something moved under the gentleness, and it was not gentle at all. "You have four sheets of my handwriting inside your shirt, and a boy upstairs with a copy of Revision Seven with my margin on it, and if those reach the High Patriarch or the Consortium's seven chairs, they will not read them as I intend them. They will read them as a method. Every drill on this continent will have a Rite bolted to it inside a year, and there will be forty children with wire in their throats at the foot of every Spire, and it will be done badly, by people who do not hear them, for fuel.
 
 "I would very much rather that did not happen. You may take that as a warning or as a plea; I find I do not care which, provided you take it."
@@ -5282,6 +5398,134 @@ Above him, through the kiln floor, the shift-bell began to ring and did not stop
 The glass went quiet.
 
 Kaelen stood in the archive for three more seconds. Then he turned and pulled the grey-spined box off the third shelf and tore it open and found the carriage file, and the manifest, and eight names, and he tore that page out and put it inside his shirt with the other four, and went up the steps into the noise with his ribs grinding and his arm ringing flat, and did not let himself think about how easy it had been to do exactly what he had been told.
+
+---
+
+The smoke was coming up through the floor.
+
+There had been two kilns under that roof in the brewer's day, side by side. The Office had put its archive beneath the one. The other it had left as it found it: a floor of tiles thirty feet square, every tile pierced like a colander, so that the heat could come up through the grain, and ten feet down below the tiles an iron grate that nobody had lit for three years.
+
+"I've lit it," said Vane. He was coming up out of the stokehole stair in the corner, black to the elbows. "Don't look at me like that. Who sits still in a queue at a fire? They'll be over that wall like hares, the whole forty of them, and nobody will have the time to—" He saw Kaelen's face. "What?"
+
+"Nothing. Where are we?"
+
+They were where he had left them. The other seven bolts were out. They had got the press three feet up without him, and then Vane had gone to see to his fire, and the boy had had the fall by himself, and it had run. That was the crash. The press was back on its bed, a little crooked. Tobiah was taking up the slack again hand over hand, with a face like lard.
+
+"I dropped it once, sir," he said. "I won't again."
+
+Kaelen looked at the ground. He did not expect to have another quiet look at it. The stone bed stood in the middle of the tiles. The hoist beam ran over it, twelve feet up, north to the freight door, and in the freight door, with the hand-cart behind her and the hand-axe in her good fist, stood Mags. The inner door was south, and shut. In the east wall there was a hatch for the sacks, with its shutter down, and Tobiah had taken his stand just in front of that, where there was a ring to brace his foot on. He had flaked the slack down behind him in long neat loops, so that no one should tread on it. He did everything as if somebody were going to mark it.
+
+The bell went on and on.
+
+"Take her up," said Kaelen.
+
+He got his right hand on the rope ahead of the boy's, and Vane came in behind. Four hundredweight of brass and iron came up off the stone a hand at a time, turning. She had to be five feet up to clear the side of the cart. They walked the block along the beam on its iron shoe until she hung halfway to the door, and then Vane let go and ran to bring the cart round.
+
+---
+
+The inner door opened.
+
+It was the lame one. Lyra had put four inches of steel into the side of his knee the night before, and he had walked four miles on it, and he had evidently done some thinking on the way. He did not come in. He put his arm round the door-frame and struck his press on the iron of the hinge.
+
+Seven hundred and forty-one. Kaelen's arm shut from the fingertips to the collarbone. It swung him half round and took him off the rope, and he went down on his knee on the tiles, and felt through the cloth that they were warm.
+
+That left Tobiah with all of it. The boy made a small noise through his nose, and held.
+
+Vane fired from beside the cart. *Second Opinion* was loaded with glass, at a sovereign the pellet, for use on things that are made of noise, and it did as well as lead. The proctor sat down in the doorway. He laid his hand over the middle of his oilcloth, and looked at the hand, and then he leaned his head against the frame. The press was still ringing in his other fist. Kaelen could not have got up for a kingdom until it stopped.
+
+Behind the dead man, in the passage, there were feet.
+
+*Clerks*, he thought. They came round the dead man, and over him, two by two, and they were not clerks. They had on grey smocks. They went along the west wall, and each of them took a malt-shovel down off a nail, and they spread out over the tiles and began to turn the malt.
+
+There was not any malt. There had not been any for three years. The wooden blades went along the floor, *hush*, and over, and *hush*.
+
+It was the shift-bell. Nobody had told them that it was ringing for anything else.
+
+There were about forty. They worked round the stone bed, and round the press where it hung, and round Kaelen. The Office had not gone to the expense of shoes.
+
+"Oh, no," said Vane.
+
+He was looking at the smoke. It stood up straight now out of every hole in the floor. Kaelen put his palm down flat to push himself off, and took it away again. Over the grate, in the very middle, an old man was turning his shovel, with care, right into the corners of the tiles. He came to the end of his row. He stepped back, as you do, to begin the next, and the soles of his feet stayed where they had been.
+
+Vane got to him and took him by the shoulders and walked him to the wall. He let go of him. The old man walked back.
+
+"They won't stop off it," said Kaelen. "They don't know to."
+
+From where Vane was standing you could see out past Mags, slantwise over the yard, to the end of the tarred shelter and the last two benches. There were people on them in Reach clothes with bundles between their boots. They had put their heads up to look at the chimney. Two or three were on their feet.
+
+"They were getting up," said Vane. "Look at them. They're getting *up*."
+
+He looked at them for about as long as it takes to say it. Then he went down the stokehole stair three at a time, and Kaelen heard the rake go in, and the coals come out across the brick, and Vane cursing them, and coughing, and after that a great deal of water.
+
+Kaelen had one arm, and he used that. He got an old woman off the middle and stood her on the door-sill, and a man, and turned round, and the old woman was back. At the corner of the stone bed there was a small girl. She was about six. They had given her a hearth-broom, because the shovels were too long for her, and she was sweeping with it one-handed, since her other arm was in use. She was holding it out from her side and a little behind her, and the fingers of it were shut, quite firmly, and there was nothing in them. He took her round the middle and lifted her on to the stone. It had been under a press all the morning and it was as cold as a step. She weighed about what a cat does. She went on sweeping, in front of her, at the air. The fingers did not open.
+
+---
+
+"Sir," said Tobiah.
+
+He said it in his ordinary voice. Kaelen looked round.
+
+There had been two of them in the building; Sable had said so. The other had been out in the yard. He had not come in past Mags, because nobody had ever come in past Mags. The shutter was up, on the sack-hatch, and there was a man in grey oilcloth standing behind the boy, close, as a tailor stands, with one hand on his shoulder, and the two brass tines of a hand-press resting on the side of his neck. He had already struck it.
+
+*One.*
+
+Eight seconds. Kaelen was on his feet. He had an arm like an iron bar and three ribs adrift, and there were twenty feet of floor to cover, and the floor was full of people turning malt.
+
+*Two.* Tobiah's eyes had gone wide. He could have put an elbow into the man. He could have ducked. But he had both hands on the rope, and four hundredweight on the end of it, and he had said that he would not drop it again.
+
+He had stood just like that on the rail above the port, with his charts under his arm, waiting to be told. Kaelen had had one sentence for him then, and what he had said was *hold onto something*.
+
+"Marsh! *Let go!*"
+
+*Three.* The boy looked at him. He was straining after something. It was going past him faster than he could read it.
+
+"Tobiah. *Let go of the rope!*"
+
+*Four.*
+
+He let go.
+
+The press came down and the rope went up. All that slack went with it, up off the floor behind him, loop after loop, and the proctor was standing in the loops. It had him above the knee. He went across the tiles on his back, and then he went up, feet first, past the press coming down, and his leg went into the block as far as the hip, and the block stopped.
+
+The press had stopped too. It hung a hand's width above the tiles, turning a little, on the end of him. There had been nobody under it. Kaelen had not thought to look.
+
+He had not made a sound. They never did. His mask had come off and lay on the floor with its silver side up. He hung by the one hip with his arms down past his head, and he was about nineteen, and he had cut himself shaving. He looked at Kaelen upside down, attentively, for what seemed a good while, and at some point in it he left off looking.
+
+---
+
+They could not lower the press until he was out of the block. He would not come out of the block. In the end Mags went up the wall-ladder one-handed, with the axe in her belt, and Kaelen stood underneath, since somebody had to take him. It needed three strokes. He was very warm.
+
+Vane came up from below while they were doing it, grey all over, with the front of his hair singed off. The tiles were ticking as they cooled. The Hollows had nearly finished the floor. He looked up at the beam, and he looked at what Kaelen was holding, and he went and brought the cart in under, and nobody said a word until the press was on it.
+
+"Marsh," said Kaelen. "What's your name?"
+
+"Tobiah Marsh, sir." The boy was looking into his own two hands. There were a couple of red marks on the side of his neck, a thumb's width apart. "Junior engineer. Night shift. I'm all right, sir, he only just—" He stopped, and frowned, like somebody who has come into a room for something. "I'm all right," he said.
+
+The screaming had been getting nearer. It came in at the south door backward: first Sable, bent double, with her good arm locked round a woman's chest, and then the woman, whose heels were going on the boards, and who had no other words in the world but the three. And after them came a small neat old man with his spectacles hanging off one ear. He had the door. He was holding it wide with his back, so that it should not swing on them, and he went on holding it until they were through.
+
+"Mind the step," said Pellam Quist.
+
+Then he saw his floor. He stood there with his hand on the door, and looked up at the block, and down at the wall where they had laid the boy in grey, and round at the ward, sweeping. Sable did not look back at him. She said that she wanted a strap for the cart, and Kaelen told her there was one in the archive, and she went down for it and was gone rather longer than it takes to find a strap.
+
+---
+
+He got the woman over his right shoulder. When he came out to the freight door with her, Vane was in the yard.
+
+Wet coals make more smoke than dry ones, and it was going up out of the kiln chimney in a great dirty column; but the people on the benches had seen it change, and they had sat down again. There were forty-eight of them. Vane ran out in front of them, black and grey and smoking a little at the cuffs, and he did what nobody who came from Oakhaven would ever have done. He shouted.
+
+"Get *up!* It isn't food, there isn't any food! They take your *name* out! They sit you on a stool and they — get up, damn you, *run!* RUN!"
+
+They looked at him in horror. It was not for what he said. A woman had clapped her hands over a child's ears. All down the two rows the hands were coming up, palm flat, as they had been taught to do and had taught their own, a hand's width, *a hand's width*, and the old man at the end of the near bench leaned forward to him, and spoke in the Narrow, kindly, as you would to someone who was not from there.
+
+"Softly, sir," he said. "*Softly*, now. You'll have them on us."
+
+A clerk had come out from under the canvas with a board on his arm. He was quite young. "It's only a drill," he was telling them, going along. "It's a fire drill, we have them every quarter. If you'd all just keep your places."
+
+One got up. She had on the grey apron of the dye-works. She looked at Vane, and at all the hands, and she ran. She went over the orchard wall with her skirts in her fist, and they could hear her for some way, going through the wet grass.
+
+The others moved up to fill the gap.
+
+Vane stood there. His mouth was still open. Forty-seven people sat in front of him on Sable's benches with their hands held up, patiently, waiting for him to be quiet.
 
 ---
 ---
@@ -5423,7 +5667,7 @@ She shut her eyes.
 
 She did not answer.
 
-It was the single hardest thing she had ever done, and she had sung a woman down inside a tree, and she had held a wire in her throat for four hours, and she stood in a doorway at the Cloister of the Lost Choir with her hands over her mouth and tears coming off her jaw and did not answer.
+It was the single hardest thing she had ever done, and she had sung a woman down inside a tree, and she had sung to a god with a wire in her throat, and she stood in a doorway at the Cloister of the Lost Choir with her hands over her mouth and tears coming off her jaw and did not answer.
 
 ---
 
@@ -5583,9 +5827,13 @@ The third and fourth had the sense to go for the rope rather than the deck, and 
 
 Vane looked away. He had the wheel. That was his excuse, and he kept it.
 
+He looked back too soon. The hand was closing on the mesh, not hard, as a child closes its hand on a moth that it means to keep. When it opened, the mask dropped out on to the deck, and it was about the size of a walnut. The machine bent its head and studied its palm. That was the right hand. The left, with the red cloak in it, was straight up over its head, as high as it would go. It had been holding it there the whole time, so that it should not get wet.
+
 ---
 
 "The line!" Tobiah was at the shrouds with an axe he had no idea how to use. "Captain, the hook — if we cut it we drop—"
+
+*One*, thought Vane, from habit, and found that there was no two. He was not going to count this one.
 
 "Don't cut it."
 
@@ -5659,9 +5907,23 @@ Sable looked at it for a while in the last of the light.
 
 They got Pennick's leg bound and Bettis dosed and the children fed, and Mags went up the envelope with a needle in her teeth and one working arm, and Vane walked his ruined deck in the dark: four feet of rail gone, two scorched footprints, a hole in the deckhouse the size and shape of a man, a cracked knee-strut on a nine-foot automaton that was standing at the bow facing the way they had come, and six feet of cut rope still hanging from the winch drum, which nobody had coiled in six days.
 
+Tobiah Marsh was sitting on the hatch-coaming beside the glass man with a hand to the side of his neck. He looked up as Vane went by, and then went on with what he had been asking.
+
+"Only I had it on the tip of my tongue, sir. I was telling you about a stair."
+
+"You used to go and hear the choir," said Kaelen Vance, after a time. "On the Pilgrims' Stair, at dawn. Your mother took you."
+
+"Did she?" said Tobiah. He thought about it. "That was nice of her."
+
+Vane went on aft.
+
 He stood at the stern for a long time looking back toward the Cloister road.
 
 "Twenty-one," he said, to the dark. He had got into the habit of saying it out loud, lately. "And four hundred and thirty-two. And one screaming."
+
+It was a while before he got the rest of it out.
+
+"And forty-seven," said Vane. "On the benches."
 
 In the hold beneath him, patiently, four hundred and thirty-two people went on talking in their sleep.
 
@@ -5721,33 +5983,13 @@ She sat down four feet away with her back against the next tree, which was as cl
 
 She had taken them off the archive table after he had gone. She had come down for a strap for the hand-cart, with one arm and a cracked face and the bell going, and she had seen a box open on a table with a lamp still burning beside it, and a gap in the dust the size of a folder, and she had done what she always did, which was read.
 
-Three hundred daily calibration returns, initialled *K.V.*
-
-A procurement order, two hundred lines, line ninety-four, the same initials.
-
-The casualty return of the Great Foundry Rupture: eleven thousand and forty, with thirty-nine listed as SKY CHOIR (CONSECRATED).
-
-And the Inquisitorial report, filed by one I. Crane, Flambeau of the Synod, in the ninth month of 412, which recorded that the unison had been broken on the three hundredth morning by *a dissonance from the gantry*.
-
 "I have read them," she said. "I have read them twice. Do you want to tell me anything?"
 
 Kaelen looked at the papers on the moss.
 
 "No," he said.
 
-"You walked the bore down. Three hundred days, a hair under the failure-pitch, which they tell me was the finest piece of work in forty years."
-
-"Yes."
-
-"And you signed for the collars."
-
-"Line ninety-four."
-
-"And the Church's own report says that at the end there was a dissonance from the gantry." She let that sit. "There was one man on that gantry, Engineer. The report is the only document in that box that says anybody tried to stop it, and it was written by somebody who meant it as the charge against you."
-
-"I know what's in the report," said Kaelen.
-
-"Then you know that I have in front of me the whole of the evidence against you and precisely one line in your favour, and that the line in your favour is being used as the accusation." Sable tilted her head. "Which is tidy. Almost too tidy. I spent nineteen years in that Office and I have never once seen a file that complete and that one-sided that did not have something taken out of it."
+"It is the whole of the evidence against you," said Sable, "in order, and initialled, and there is nothing in with it." She tilted her head. "Which is tidy. Almost too tidy. I spent nineteen years in that Office and I have never once seen a file that complete and that one-sided that did not have something taken out of it."
 
 He said nothing at all.
 
@@ -5813,11 +6055,11 @@ They sat with that for some minutes. In the hold, muffled, four hundred and thir
 
 Then Lyra picked up the papers.
 
-She read them by the light of a shuttered lamp held an inch above the page, with her hair falling forward, slowly, the way a woman reads a thing she intends to be able to recite afterward. The returns. The order. Line ninety-four, with the initials against it, between the lamp oil and the scaffold clips.
+She read them by the light of a shuttered lamp held an inch above the page, with her hair falling forward, as you read a thing that you intend to be able to recite. The returns. The order.
 
 She stopped at the casualty return and stayed there a long time.
 
-Then the Inquisitor's report.
+Then the Inquisitor's report, which was one page, by I. Crane, Flambeau of the Synod.
 
 And then she wrote, and her hand was quite steady now:
 
@@ -5851,7 +6093,7 @@ She wrote one word, and showed it, and it was not the one Sable expected.
 
 ---
 
-Afterward, when Lyra had gone across the clearing toward the tree where Kaelen Vance was sitting with his shirt closed and his string in his fist — walking slowly, with the papers held down at her side, in no hurry at all, the way a woman walks toward a thing she has decided to do — Sable went and stood in front of the Aegis Sentinel.
+Afterward, when Lyra had gone across the clearing toward the tree where Kaelen Vance was sitting with his shirt closed and his string in his fist — walking, with the papers held down at her side, in no hurry at all — Sable went and stood in front of the Aegis Sentinel.
 
 It was a clear night. Through the willow-tops the stars were out, and the Spire of Decay's end of the sky had that faint wrongness to it that everybody had stopped mentioning years ago.
 
@@ -5927,11 +6169,7 @@ He told her about the question — about the chord drawing in and in until it wa
 
 He did not tell her about the conduit. He noticed himself not telling her. It was the only thing in the whole account that anybody could have thanked him for, and he put it back where he kept it.
 
-And then, because she sat there with her ruined throat and his own papers in her lap and did not look away, he told her the rest of it, which nobody alive had heard.
-
-That he had read the grey folder in the archive at the Malting.
-
-That it was dated fourteen months before the Fracture. That the object of Stage Nine had never been extraction; that the whole Rite had been built to put a question to a god in a form it could not mistake; that the Arbiterium had expected the Light to let go, and had regarded that as the proof of a method; and that there was a line at the bottom of the third sheet, in a small beautiful hand, saying that Engineer V. was not to be informed, because his ear was more accurate when his conscience was not engaged.
+And then, because she sat there with her ruined throat and his own papers in her lap and did not look away, he told her the rest of it, which nobody alive had heard. He told her what was in the grey folder.
 
 He took the four sheets out of his shirt and put them on the moss between them.
 
@@ -5949,11 +6187,15 @@ And she wrote, and her hand was shaking so badly that the letters came out like 
 
 Kaelen looked at her.
 
-"In the archive," he said, "something spoke to me out of the glass."
+"There's a line at the foot of Stage Nine," he said. "In the margin. *On failure of the hold, slippage is to be absorbed by the source.* The source was you. I'd read it four times by then, the way I read everything, for the load. I read it properly at the rail, with the wire already in you and you singing." He made himself keep his eyes where they were. "And I let you go on singing."
+
+She did not write anything. She put the end of the chalk under the last two words on the slate, and tapped it.
+
+"Yes." He rubbed his face with his good hand. "There's that as well. In the archive," he said, "something spoke to me out of the glass."
 
 ---
 
-He told her about Vaelen, too. All of it: two pieces of one Spire are one thing in two places; seven years of listening; a voice that had heard every word Kaelen Vance had said aloud in an empty room since the year the sky went grey.
+He told her about Vaelen, too, all of it, and the nine days with the rest. Two pieces of one Spire are one thing in two places. He had had company in that hut since the year the sky went grey.
 
 "He's heard me talk to the hut," he said. "Every night. The second winter, when I — he's heard the whole of it. And he never spoke, because he said it would have been an intrusion." He laughed, once, with no humour in it at all. "That's the man. That's exactly the man. He will unmake the world and he will be *polite* about it."
 
@@ -6019,11 +6261,11 @@ She lifted her head.
 
 Here is what the Wearer was, and what it was not.
 
-It was not clever. It had no plan beyond its appetite, and its appetite had one shape: a voice, taken whole, and the sounds around that voice, taken with it. It could not read. It could not guess. Everything it knew, it knew because somebody had said it out loud where it could hear.
+It was not clever. It had no plan beyond its appetite, and its appetite had one shape: a voice, taken whole, and the sounds around that voice, taken with it.
 
 But it learned, and it kept what it learned forever, and it had been learning Lyra Ashgrove for two years.
 
-It knew her note. It knew her torn voice and her whole one. It knew the falling fifth, and Pim's whistle, and eleven hymns, and the particular hitch her breath made when she was about to cry. It had followed her note four miles out of a drowning town, and then ninety more to a drowned city, and then nine again through the deep woods to a clearing by the Mausoleum of Chords, because once it has your note it can find you anywhere, and because she had never once, in forty-one nights, told it to stop coming.
+It knew her torn voice and her whole one, and the falling fifth, and Pim's whistle, and the particular hitch her breath made when she was about to cry. It had followed her note four miles out of a drowning town, and then ninety more to a drowned city, and then nine again through the deep woods to a clearing by the Mausoleum of Chords, because once it has your note it can find you anywhere, and because she had never once, in forty-one nights, told it to stop coming.
 
 It knew everything about her except one thing, which is the thing nobody can learn by listening: what she would do.
 
@@ -6103,6 +6345,44 @@ And she sang the coda alone.
 
 ---
 
+There are two lines to the close. The upper one goes up, and waits, and the lower comes in beneath it and takes the weight. Lyra sang the upper one. Where the other should have come in she stopped, and left it room, to the beat, and went on.
+
+It is the first mistake a pupil makes. It would have set the teeth on edge of any second voice in the Reach.
+
+*"Lark,"* it said. *"Lark, you've left—"*
+
+She went up again, and waited.
+
+She watched it try. The crawling edge of it leaned in over the lamplight and drew back. It was a mouth, and it went toward a voice; but there was one thing it went to harder, and that was the place where its own voice ought to have been and was not. At the third entry it came in. It came a fifth below, warm and hoarse, a little late, as he always was, and it came over the lamps to do it, and it was standing in front of her.
+
+*Now*, she thought. *Kael.*
+
+Nothing came.
+
+She could see him. She could see him through its shoulder. He had got six yards into his run, and nine feet of bronze had stepped out from between the willows and stood in his way. It had its hand shut on the glass arm above the elbow. There were two people singing in that clearing, and there was a man running at one of them with his fist up, and it had been told what to do about that a long time ago.
+
+Kaelen pulled, once, and his ribs folded him over it. He did not shout. If he shouted the thing would go. He looked at her across the wet moss, and she saw that he had no more idea what to do than she had.
+
+It put up its hand then. It had the place where a hand would be, and it laid that along her cheek, as he used to when she was small and hot, and the side of her face went away.
+
+She sang the next word. Half of it came out of her mouth, and the other half came out of its.
+
+So that was how it was done. It did not even hurt. She went on with what was left to go on with, and the noise that made was horrible, and the thing heard that it was horrible, and helped. It left the lower line and came up on to hers. It sang it for her, over the top of her, in her own whole voice, as she would have sung it two summers ago in the churchyard with the sun on the stones, and it was so beautiful that her eyes stung.
+
+*Tick.*
+
+The bronze head had come round. The lilac light went to the thing in front of her, and it went to her, and back. There were two of her again. One of them was perfect. The other sounded like a gate. And only one of them had ever stood in a doorway in front of him with her arms out.
+
+*Tick-tick.*
+
+She had seen that look before, on a small white face, turning, in the middle of a wet field.
+
+She had no breath to whistle with. She sang the last line in what voice she had, and at the end of it, where the other should come in, she left the room, and looked at him.
+
+The great hand opened.
+
+---
+
 It came apart four feet in front of her.
 
 Kaelen came out of the dark behind it at a dead run with his left arm bare and blazing and his ribs grinding and he hit it with everything he had left, and nine feet of bronze came out of the dark one second behind him and hit it from the other side, because DEFEND THE SINGERS is three words long and has no clause in it for what the thing in front of you is wearing.
@@ -6139,7 +6419,7 @@ And then the clearing was quiet, and there was nothing in the moss in front of h
 
 She sat down.
 
-Not gracefully; her legs stopped and she went down on them in the wet moss. Kaelen got to her and did not touch her and knelt a yard away with his arm ringing low and full — it had fed; she heard it feed; it was the fullest she had ever heard it — and said her name twice.
+Not gracefully; her legs stopped and she went down on them in the wet moss. Kaelen got to her and did not touch her and knelt a yard away with his arm ringing low and full — it had fed; she heard it feed; it was the fullest she had ever heard it — and said her name twice. She heard it once. It had laid its hand on the left side of her face, and no sound would carry there until the next night.
 
 "That's it," said Lyra.
 
@@ -6365,10 +6645,15 @@ That night Kaelen went down into the hold with a lantern and a nub of charcoal a
 *Hob Wendle*
 *Ada Pellow*
 *8 men at the pumps — Edders. Ruhl. Caine. Ott. Sennet. Vey. Marrow. Hale, B. (no relation)*
+*Nan Ambry*
+*Eli Purley. Sam Purley.*
+*Joan Loveday*
 *Halder Wick*
 *Coralie — (no surname. There is no one to ask.)*
 
 He had added the eight from the carriage file, which had been exactly where Vaelen said it would be, and he had thought about that for a long time afterward and had still written them down.
+
+The four after those were the ones on the rope above his father. He had asked Hetty Bram who they were. She had told him, and gone back to her pots.
 
 He sat with his back against the third crate with the murmur going on around him, four hundred and thirty-two people talking in their sleep, and through the glass — faint, a week and a hundred miles behind them, with a hole in it, still going — he could hear the Chorister of Growth losing the tune of a five-note lullaby and starting again from the beginning.
 

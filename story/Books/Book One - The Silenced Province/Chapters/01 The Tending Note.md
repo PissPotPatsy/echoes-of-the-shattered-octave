@@ -266,6 +266,8 @@ She took the other path home.
 
 Her father's house on Cooper's Row was two rooms and a loft, with a lean-to kitchen and a hush-lamp in every window. She had lived in it alone for two years and had not moved a single thing.
 
+There was a bowl of new milk on the step when she came to it, with a saucer over the top. There was one every week. It was Mistress Pellow's bowl, and neither of them had ever mentioned it.
+
 His chair still stood by the hearth, the cushion still dented. His books were still on the shelf over the settle, the Cantor's notebooks, twenty years of them, full of intervals and orchard-lore and small pencil sketches of trees. And on the wall by the door, on their pegs, hung his wind-reed pipes, a set of seven, cut from the orchard reeds when she was small.
 
 The orchards themselves were gone. The wind-reeds had been the Reach's glory once: whole valleys of them, planted in rows by the Cantors over three hundred years and tuned by pruning, so that when the wind came down off the hills the orchards *sang*, great slow chords you could hear from Greenroot. On the day the Spire of Dawning broke, every reed in the Reach turned in an hour to something like spun sugar, brittle and glassy and clear, and the next wind blew them into glittering dust. Lyra had been standing in the rows when it happened. She watched her father open his mouth to call her name and heard nothing come out but a kind of hiss, like static. It lasted a moment. Then his voice came back, and he was calling her, and the orchard was dust.

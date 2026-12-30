@@ -576,7 +576,23 @@ I took up my cup and went away with it.
 
 They bury people standing, in the Peaks, so that the hill can carry them. It took nine men to dig Ansgar's.
 
-That was on the Dawnday, as soon as there was light. There were four of them, in a row, under the wall. The herald read the office. The black cow had come along again, with some friends. When they had done, the Justiciar stopped behind at the last of the four, which was Miss Cope's, with his hat in his left hand, and I was gathering up the spades.
+That was on the Dawnday, as soon as there was light. There were four of them, in a row, under the wall.
+
+All the while that they were digging there was somebody singing. It takes about two hours, if you do it as the Church does it and leave nothing out, and nobody had asked for it. It was the smallest of the chaplains, who was nineteen, and had chilblains, and was called Brother Lewin. He had stood himself at the edge of Ansgar's hole with his hands up his sleeves and the snow over his ankles. He had a light, correct, breathy little voice, and his nose was running; and when he came to the end of the thing he did not know what one did next, and so he went back and began it again.
+
+Tolly Judd was sitting on the wall with his back to that. He bore it for as long as he could.
+
+"You want to go in," he said. "You look like something off a slab."
+
+"I don't mind it, thank you, Mr Judd."
+
+"*I* mind it. I've got to look at you." And he got down, in a temper, and went off to the van, and I could hear him in there throwing things about; and he came back and dropped a pair of socks on the boy's feet. They were thick grey ones, with a red heel. I believe that he had been keeping them for the boat. "And don't you go giving me them back," said Tolly. "I don't hold with lending."
+
+Brother Lewin sat down on the heap, there and then, and put them on. He looked at them for some time, the one and then the other. Then he got up and went on from where he had stopped.
+
+I knew those socks. They wear very well.
+
+The herald read the office. The black cow had come along again, with some friends. When they had done, the Justiciar stopped behind at the last of the four, which was Miss Cope's, with his hat in his left hand, and I was gathering up the spades.
 
 "Did anybody tell her what it was?" he asked me.
 
@@ -660,7 +676,7 @@ He was a good while over it. I saw him try to find some way to have misunderstoo
 
 The tears were running down and dropping off his chin into the bowl. He had begun rubbing his great soft hands up and down upon his knees. And presently I told him about Cold Harbour. I said that there was a platform there, on the south side, with the guns along it, and that no one would ever get by that if there were crews to them. But when a writ is witnessed then everybody has to stand in the square. It is owed to them. It was in the form. There would be about three minutes, on the Nullday, near midnight, in which there was nobody at the guns.
 
-They do not get to him. I had better tell you, or you will think worse of me than there is any need. I know who it is that stops them. I did not mention that to Bracken — and I have been in two minds whether to mention it to you.
+There would be a good many people round the wagon, I said; but they would all be looking the other way. He did not ask me why.
 
 "I don't know how to thank you," he said. He had hold of my hand, in both of his. They were warm, and wet. "It must have cost you something, to come and say that. Will you kneel down?"
 
@@ -731,7 +747,7 @@ He moved the poise. She had on her big coat, and she had not taken anything out 
 
 "Ten stone nine, and four ounces," said Aske.
 
-He chalked that up. He did Tolly, who told him that it was the boots, and he did the herald. Mossop had come along to see the sights. He got up there with his one eye on the beam and the other on the hut, humming, and he had the thing swinging before the man could catch it.
+He chalked that up. He did Tolly, who told him that it was the boots, and he did the herald, and he did Garrod of Number Five, who had his jaw tied up in a stocking, and wished to know if they would take the tooth in there, and give him a ticket. Mossop had come along to see the sights. He got up there with his one eye on the beam and the other on the hut, humming, and he had the thing swinging before the man could catch it.
 
 "You must keep still."
 
@@ -815,7 +831,7 @@ It was four tons. She had just seen it lift off its bed like a cat off a cushion
 
 And that was right. Kit had put her palm to the breech and shoved, and nothing had happened, and then a good while later it did. It began to go. It went at about the pace that a cloud does, and you saw that you could no more have stopped it than you could the hill. It did not weigh a hat, and it was four tons of iron, both at the one time, and neither of them would give way to the other. She was charmed. She had been laying guns for nine years, and she had never been introduced to one.
 
-So that was the way of it. You walked her off the edge in her net, thirty of you, holding on to the skirts. There was the one rope that ran over, for her to hang from in case, and there was the other to pull by. It came out of a winch-house on the railway side. They made that fast. And then you all let out your lines a bit, and there was somebody over there, that you could not see, at a wheel, and there was a sort of small brisk clacking, and Kit turned her head round for it, and got it in the good ear.
+So that was the way of it. The net came up round her on all sides, and was bunched to a ring on the top of her back, and every line there was came in to that ring — your own, and the other twenty-nine, and a sling to the rope that ran over, for her to hang from in case — and one lashing went round the lot. That was what held her. "You cut that," said the boy, "and we'd all be stood here with a bit of string." The line to pull by was bent on to the net itself, and it came out of a winch-house on the railway side. You walked her off the edge, thirty of you, holding on to the skirts. And then you all let out your lines a bit, and there was somebody over there, that you could not see, at a wheel, and there was a sort of small brisk clacking, and Kit turned her head round for it, and got it in the good ear.
 
 It was a girl's voice. It was coming clear across that hole with the mist in it, as sharp as a tack.
 
@@ -871,7 +887,7 @@ She was at the back, near the hill. She had her rod held an inch off the ground,
 
 And they were doing it. They were quarry-people, and they had been told what to do about this before they had been told about the fire. They had turned round, all together, with their faces like boards. But they had a turn of the rope round the wrist, each of them. That was how you held it. You had to stop and take it off.
 
-There was a lad on the far side who had got his off first. He was only nineteen or so. He looked at the wall, and it was twenty yards. She saw him look.
+A lad on the far side got his off first. He was only nineteen or so. He looked at the wall, and it was twenty yards. She saw him look.
 
 "*Walk!*" said Sunna Holm.
 
@@ -881,19 +897,19 @@ He ran. He did three steps. Running is heavy.
 
 There ought to have been some sort of a sound.
 
-That was what Kit had to go back to, after. You would have thought that a person could not go through a rock without there being something said about it. He had put his foot down, the third time, on good grey stone with a bit of moss, and it was not there. It was there to look at. He went into it as you would into a pond, when you have been told it's shallow. He had his mouth open to say so. Then it was up to his chin, and he had tipped his head back. There was the stone, with the moss on it.
+That was what Kit had to go back to, after. You would have thought that a person could not go through a rock without there being something said about it. He had put his foot down, the third time, on good grey stone with a bit of moss, and it was not there. It was there to look at. He went into it as you would into a pond, when you have been told it's shallow. He had his mouth open to say so. Then it was up to his chin, and he tipped his head back. Then there was the stone, with the moss on it.
 
-And that had let it out. It came along the shelf from where he had been like a wet stain coming through a cloth, at about the pace of a brisk walk, and it took the plank and what was under the plank, and it was perfectly quiet about it. A big woman went, in a leather hood. She went straight down with her arms at her sides. There were two together, who had been helping one another with a knot. An old fellow sat down on the edge of a bit that was still sound, with his legs in it, and looked at where his legs were. "Oh, well," he said. It was six. It was eight. You saw them get to the waist, and each of them left off struggling, about there, and turned their faces up. It could not have been that it hurt. The boy next to her had got his hand out of the loop. He was saying something with his mouth full. He took hold of her sleeve, and he went down past her, holding on to it, and she had him by the wrist in both of her hands. She pulled. It was like trying to pull up a street. The sleeve came off.
+And that had let it out. It came along the shelf from where he had been like a wet stain coming through a cloth, at about the pace of a brisk walk, and it took the plank and what was under the plank, and it was perfectly quiet about it. A big woman went, in a leather hood. She went straight down with her arms at her sides. Two went together, who had been helping one another with a knot. An old fellow sat down on the edge of a bit that was still sound, with his legs in it, and looked at where his legs were. "Oh, well," he said. That was six. That was eight. You saw them get to the waist, and each of them left off struggling, about there, and turned their faces up. It could not have hurt. The boy next to her had got his hand out of the loop. He was saying something with his mouth full. He took hold of her sleeve, and he went down past her, holding on to it, and she had him by the wrist in both of her hands. She pulled. It was like trying to pull up a street. The sleeve came off.
 
 He was the ninth.
 
-And they had not got the ropes off, most of those. They had gone in with them on. She looked along that net, and there were seven lines that went down from it to the ground, and into the ground, as straight as rods — and they were still going. There were one-and-twenty people fast to the other side of it.
+And they had not got the ropes off, most of those. They had gone in with them on. She looked along that net, and seven lines went down from it to the ground, and into the ground, as straight as rods — and they were still going. One-and-twenty people were fast to the other side of it.
 
 The Sister dipped. She weighed about a hat. She put her breech down and her nose in the air, and she began to be drawn, quite steadily, backward, off of the edge and over the shelf and down — and she drew all the rest of them along with her, on their heels, by the wrists, toward that place where it looked the same as anywhere. They had begun to scream. It was the first noise that there had been.
 
-Kit had got up on the gun. She did not know when. She was lying along the top of it, on her stomach, with one arm round. There was the net, all bunched, just by her face, where it came up to the ring, and there was the main lashing that it hung by. It was tarred hemp, about as thick as your wrist.
+Kit had got up on the gun. She did not know when. She was lying along the top of it, on her stomach, with one arm round. She had the net all bunched, just by her face, where it came up to the ring, and there round the bunch of it went the lashing, tarred hemp, about as thick as your wrist.
 
-She put her thumb out, since it was what she did. There was the other lip, sixty yards away, with some little men on it, and the winch-house. It was a thumb and a half too high. The gun had been going that way before ever they stopped her. She would like to go. She would go like a boat, only that she was *held* — and if you let her have her head this minute, with the tide off and her muzzle up —
+She put her thumb out, since it was what she did. She had the other lip, sixty yards away, with some little men on it, and the winch-house. The muzzle looked over it by a thumb and a half. The gun had been going that way before ever they stopped her. She would like to go. She would go like a boat, only that she was *held* — and if you let her have her head this minute, with the tide off and her muzzle up —
 
 She had the knife out. She got it open with her teeth.
 
@@ -901,13 +917,13 @@ It was a good knife. Somebody had seen to that, week after week, on a stone. She
 
 "Kit," said someone.
 
-It was a yard from her, down by the breech. He was at the back, where he had had the last line, and he was in it to the belt.
+Mossop was a yard from her, down by the breech, at the back, where he had had the last line, and he was in it to the belt.
 
 ---
 
-He was holding on to the rope. He was the only one of those ten who had still got it in his hands — he had it in both, wrapped round, and it was that which was keeping him. He was going down slower than the others had, having something to hold by. It ran straight up from his two fists to the net, and through the ring, under her knife.
+He was holding on to the rope. He was the only one of those ten who had still got it in his hands — in both of them, wrapped round — and it was keeping him. He was going down slower than the others had, having something to hold by. It ran straight up from his two fists to the net, and through the ring, under her knife.
 
-He could see what she was doing. Mossop had been her sponger for seven years. He had one eye that looked at you, and one that looked out of the window, and nobody had ever found out which of them he saw with. They were both looking at her.
+He could see what she was doing. He had been her sponger for seven years. He had one eye that looked at you, and one that looked out of the window, and nobody had ever found out which of them he saw with. They were both looking at her.
 
 She had stopped.
 
@@ -927,13 +943,13 @@ It parted. It went with a crack beside her head like a carter's whip, and she di
 
 It was quite silent, out there.
 
-She lay along the Sister with her cheek on the iron. There was the mist coming up from under, very cold, and there was a good deal of light in it. They were turning a little. They went along like a leaf. Behind her there was a lot of screaming, going farther off, but it was only people who were alive. Somebody had shouted out *twenty! twenty-one!* She kept her knees in. When the breech began to hang she shuffled up a bit. That was all that you had to do. It was not the least trouble. You had only to lie there, and be the right weight, in the right place. She had time to shut the knife.
+She lay along the Sister with her cheek on the iron. The mist came up from under, very cold, with a good deal of light in it. They were turning a little. They went along like a leaf. Behind her there was a lot of screaming, going farther off, but it was only people who were alive. Somebody had shouted out *twenty! twenty-one!* She kept her knees in. When the breech began to hang she shuffled up a bit. That was all that you had to do. It was not the least trouble. You had only to lie there, and be the right weight, in the right place. She had time to shut the knife.
 
 The hauling-line had been made fast to the net. She saw it go by.
 
-It was going past her underneath, all loose, in a long curl, with a bit of net on the end of it. There was a girl's voice. "— four-and-thirty — what's the *matter* with her? She's come off light! She's never — Orla! *Look* out there, I've got no *weight* on —"
+It went past her underneath, all loose, in a long curl, with a bit of net on the end of it. Then she had a girl's voice. "— four-and-thirty — what's the *matter* with her? She's come off light! She's never — Orla! *Look* out there, I've got no *weight* on —"
 
-And there was that lump of iron, over there, on a post. There was one on this side also. It was up on the end of its chain, standing on nothing. It gave a small jerk, like a fish when it has just thought about it.
+And over there was that lump of iron, by its post, up on the end of its chain and standing on nothing. It gave a small jerk, like a fish when it has just thought about it.
 
 So Kit leaned out, and down, and got it in both hands.
 
@@ -941,7 +957,7 @@ It ran. It was an inch and a half, and wet, with grit in it, and it had sixty ya
 
 "*There* you are!" cried the voice. "Oh, you beauty, that's you! What are you at? *Come* on, then! Five-and-thirty, six, seven, *eight* —" It was going like a mill-clapper, faster than anybody could have turned a wheel. "One-and-fifty, *three*, *five*, never mind that, I'll put them in after — Orla, *sit* on it!"
 
-There was the lip coming up. There were the little men. They had stopped being little. She felt it in her boots, first. They wanted to hang down. It was as if somebody had come into the room, on tiptoe, and put a coat across her shoulders, and it was her own — and then he put another one. The barrel gave a groan. It was four tons. It had only just remembered. The nose went down, she was looking along it over a black hole with a railway sleeper going by above her eyes, and somebody had got her by the hair — "*Hundred and ten!*" screamed the girl, "and *heave*, you —"
+The lip was coming up. The little men had stopped being little. She felt it in her boots, first. They wanted to hang down. It was as if somebody had come into the room, on tiptoe, and put a coat across her shoulders, and it was her own — and then he put another one. The barrel gave a groan. It was four tons. It had only just remembered. The nose went down, she was looking along it over a black hole with a railway sleeper going by above her eyes, and somebody had got her by the hair — "*Hundred and ten!*" screamed the girl, "and *heave*, you —"
 
 They were a yard past the edge when it came on.
 
@@ -1739,7 +1755,7 @@ She left the space. He waited for it, with the snow coming down on his head.
 
 Perrin Ede had three letters left, and was dusting them.
 
-He sat on the lowest step of the water-tower with a lantern between his boots and the courier's satchel open on his knees, and he took out the three one after another, and blew along the edges, and wiped the fronts of them on his sleeve, and put them back all facing the same way. He had had the strap mended. At every halt in four hundred miles he had been down on the platform before the wheels stopped, and gone off up the wet streets of towns that he had never heard of, looking for a number; and he had been kissed at some of the doors, and cried on, and in Ashlane a man had gone for him with a shovel. Aurelian had had this last from the captain of the Third Company, who thought that it ought to be discouraged.
+He sat on the lowest step of the water-tower with a lantern between his boots and the courier's satchel open on his knees, and he took out the three one after another, and blew along the edges, and put them back all facing the same way. At every halt in four hundred miles he had been down on the platform before the wheels stopped, and gone off up the wet streets of towns that he had never heard of, looking for a number — and he had been kissed at some of the doors, and cried on, and in Ashlane a man had gone for him with a shovel. Aurelian had had this last from the captain of the Third Company, who thought that it ought to be discouraged.
 
 "They're all for the capital, sir," said the herald, and got up. "I can't do those myself. They can go on by the carrier."
 
@@ -1747,7 +1763,21 @@ He sat on the lowest step of the water-tower with a lantern between his boots an
 
 "I only knock," said Perrin Ede.
 
-Behind him the yard was filling with horses. The first of the trains had come down off the Peaks at the fifth hour, and the line went no farther. It came to a pair of buffers, and after the buffers to grass, two days' march of it, going up to the edge of the world. So everything that two thousand men had carried upon wheels since Harvestmonth had now to be got on to its feet. Forage went by, and a field-oven, and a man leading a mule that had conceived an objection to rails. Aurelian had walked through the middle of it with his hat on, by himself, and the length of the yard they had left off swearing as he passed, and looked at the left side of his coat. They had been looking at it for nine days, sidelong, as one looks at a friend who has begun to cough.
+He had buttoned down the flap, and then he thought of something, and felt in his breast.
+
+"We did have one come the other way, sir. It was waiting for us at Stonehold. It's to the whole of the Third, but I've read it them three times, and I don't think they'd mind."
+
+It was a card, with a view of the Three Tuns on it. He ran his eye down that, and began to look as if he were lying on his back.
+
+"*Dear all*," he said, in a clear, reasonable voice. "*They say I may sit up on Dawnday. The Company is going to let me do the board over. I have had it in here by the bed and measured it. There will be a margin both sides, and the E is going on the wood. A lady comes of a Memoryday with a lunch, when her train is late. Please tell the Captain I have not firred. — Selby.*"
+
+Aurelian looked at the nearest horse. He found that he had to.
+
+"I'm keeping that by for the Captain," said Perrin Ede.
+
+"Yes," said Aurelian. "I should do that."
+
+Behind him the yard was filling with horses. The first of the trains had come down off the Peaks at the fifth hour, and the line went no farther. It came to a pair of buffers, and after the buffers to grass, two days' march of it, going up to the edge of the world; so everything that two thousand men had carried upon wheels since Harvestmonth had now to be got on to its feet. A man went by leading a mule that had conceived an objection to rails. Aurelian had walked through the middle of it with his hat on, by himself, and the length of the yard they had left off swearing as he passed, and looked at the left side of his coat. They had been looking at it for nine days, sidelong, as one looks at a friend who has begun to cough.
 
 He had brought a sentence with him. He had got it ready in the train, and gone over it twice for anything that might be taken as an order.
 
@@ -1801,17 +1831,17 @@ So that was arranged. Aurelian had one thing more to give him, and he had to get
 
 Miss Orrel had been told to lie down.
 
-She had three broken ribs, and the surgeon had strapped them, and had used the word *bed*; and she was going round the yard at a slow walk with one elbow clamped to her side, in a very big coat, telling a boy what everything cost. The boy had the lantern. His name was Bede, and he had come to her out of the horse-lines the day before. He had the ears of a much larger person. Aurelian was going to the same place as they were, and there was only the one path beaten through the frost, so he went behind them, at his two yards. It did not occur to him that it was a thing that he might have mentioned.
+She had three broken ribs, and the surgeon had strapped them, and had used the word *bed*; and she was going round the yard at a slow walk with one elbow clamped to her side, in a very big coat, telling a boy what everything cost. The boy had the lantern. His name was Bede, and he had come to her out of the horse-lines the day before. He had the ears of a much larger person. Aurelian was going to the same place as they were, so he went behind them, at his two yards. It did not occur to him that it was a thing that he might have mentioned.
 
 "What's that?" said Kit.
 
 "That's a platform, miss."
 
-"That's two hundred yards of dressed stone. Four foot up. There's a ramp at that end by the tower, and there's one down there by the coal, and you'd want to know about them if you had to get off in a hurry. What's on it?"
+"That's two hundred yards of dressed stone. Four foot up. There's a ramp at that end by the tower, and there's one down there by the coal. What's on it?"
 
-"Us," said Bede. The guns had been run down off the flats just as they came, nine in a row, with the tompions in their mouths, to be out of the way of the wagons. They looked north across the rails with an air of having been stood in a corner.
+"Us," said Bede. The guns had been run down off the flats just as they came, nine in a row, with the tompions in their mouths, to be out of the way of the wagons. They looked north across the rails with an air of having been stood in a corner. Miss Orrel read them along from the tower end. "*Five*," she said. "One. Ten, Four, Seven. *Three*, Nine, Two, Eight. That's not a battery. That's a raffle."
 
-"What's six roads of rail? What's *that?*"
+"What's *that?*" said Kit, across the six roads of rail.
 
 "Is it a hill?"
 
@@ -1821,11 +1851,11 @@ She had three broken ribs, and the surgeon had strapped them, and had used the w
 
 "*Casks*," said Kit, with real pain.
 
-They were in three tiers along the whole crown of the bank, black, on their sides, chocked, with the last green of the west shining along the hoops. She made him count them by the ends and multiply. It came to four hundred. She had stopped with her face up and her eyes shut, and was breathing in, as far as she was able to. "That's the Watch's winter," she said. "That goes up on the carts. That's what they'll be trimming by, up there. Smell that? That's proper winter grade, it doesn't go thick on you. Four pence the pint." And with no alteration in her voice, "Stop there, that's a cracked glass. Read me the board."
+They were in three tiers along the whole crown of the bank, black, on their sides, chocked, with the last green of the west shining along the hoops. She made him count them by the ends and multiply. It came to four hundred. She had stopped with her face up and her eyes shut, and was breathing in, as far as she was able to. "That's the Watch's winter," she said. "That goes up on the carts. That's what they'll be trimming by, up there. Smell that? That's proper winter grade, it doesn't go thick on you. Four pence the pint." And with no alteration in her voice, "Read me the board."
 
 He could not read. She told him what it said. *No naked light beyond this board*; and she took the lantern from him, between her two wrists, since her hands were done up in rag, and carried it round by the other way.
 
-Below the bank and up against the foot of it somebody had put a shed. It was tarred. It had a stovepipe, and a lamp on the inside of a small square window, and under the window a slot, and a ledge to lean on. Out from under the wall came an iron strap, as thick as a thumb, that ran along the cinders and was bolted to the nearest of the rails, for they did their business with the city by that, four hundred miles of it, at so much the word. Otherwise it might have been the place where they kept the brooms. Miss Orrel stood in front of that for a time as though she had been told to expect something with a brass rail.
+Below the bank and up against the foot of it somebody had put a shed. It was tarred. It had a stovepipe, and a lamp on the inside of a small square window, and under the window a slot, and a ledge to lean on. Out from under the wall came an iron strap, as thick as a thumb, that ran along the cinders and was bolted to the nearest of the rails, for they did their business with the city by that, at so much the word. Miss Orrel stood in front of it for a time as though she had been told to expect something with a brass rail.
 
 Then she put up her chin.
 
@@ -1855,7 +1885,7 @@ He had not been listening. He had been standing at two yards from a window. "Goo
 
 "Yes, thank you, sir," said Kit. "They'd got it all down."
 
-She had gone rather white, but that might have been the ribs. He thought of her sitting on the snow with a tin cup held against her, two nights ago, and of what it had been to come round the end of that wagon and see that there was somebody sitting there. He had ninety-one sovereigns. He had a great many more than that, at a bank, and had never known what they were for; and a fortnight since he would have gone round by the back, and paid it, and had her informed.
+She had gone rather white, but that might have been the ribs. He thought of her sitting on the snow with a tin cup held against her, two nights ago, and of what it had been to come round the end of that wagon and see that there was somebody sitting there. He had ninety-one sovereigns. A fortnight since he would have gone round by the back, and paid it, and had her informed.
 
 "There is something that I should like to ask you," said Aurelian.
 
@@ -1875,7 +1905,7 @@ He bent down to the slot. "I shall have a return for you to send, a little befor
 
 "Yes."
 
-"It'd be deemed at midnight, then," said the clerk. He had a sheet of forms, and had begun to rule one. "You could save yourself the trouble. All those men stood out in the cold."
+"It'd be deemed at midnight, then," said the clerk. "You could save yourself the trouble. All those men stood out in the cold."
 
 "What is deemed may be argued with."
 
@@ -1883,7 +1913,7 @@ He bent down to the slot. "I shall have a return for you to send, a little befor
 
 "Not by anybody."
 
-"Oh, ah," the clerk said. He had seen the point of that. He wrote it down. "*Read entire and witnessed*. That's four words, that's the ordinary rate. Whose name to it?"
+"Oh, ah," the clerk said, and wrote it down. "*Read entire and witnessed*. That's four words, that's the ordinary rate. Whose name to it?"
 
 "There may be another line," said Aurelian. He had bent lower, for the slot had been put there for shorter men. "The person it is addressed to might have something to say. He can't say it before. There's no objection lies to a thing that has not been read."
 
@@ -1891,7 +1921,7 @@ He bent down to the slot. "I shall have a return for you to send, a little befor
 
 "No. It is not usual."
 
-"That'd be a separate form," said the clerk. He laid down the pen, and took up his spectacles, and polished them, and he still had not looked to see to whom he was talking. "I'll tell you what I'll do. I can't be stood at the door, with this stove. I'll put the window up an inch, and I'll listen out for *Witnessed*."
+"That'd be a separate form," said the clerk. He still had not looked to see to whom he was talking. "I'll tell you what I'll do. I can't be stood at the door, with this stove. I'll put the window up an inch, and I'll listen out for *Witnessed*."
 
 ---
 
@@ -1903,7 +1933,7 @@ He walked off with his back to it, westward, stepping over rails. He had got no 
 
 "*Cold Harbour Stores*," said Perrin Ede. "*Lamp-oil, winter grade. Four hundred casks. No naked light beyond this board.*"
 
-He had seen it once, by a lantern, from the other side of the yard. He gave it them plain, first, like a writ, and then he gave it as the surgeon, who would clearly have liked to know what fool had left it there; and somebody laughed. Men had begun to put down what they were carrying. He did a clerk with a cold. He did the old gunner, the one with eight fingers, who didn't hold with it, and did not hold with oil, and would be giving up lights altogether come the spring; and that brought a roar from the platform and a voice crying out that it was a *liberty*. He was standing with his heels together and his hands behind him, where they could shake as much as they liked. One could have heard him in the next parish. It was years since anybody had enjoyed himself so much in a place that belonged to the Office.
+He had seen it once, by a lantern, from the other side of the yard. He gave it them plain, like a writ — and then he gave it as somebody who did not hold with oil, and would be giving up lights altogether come the spring, and a voice from the platform cried out that it was a *liberty*. Men had begun to put down what they were carrying. He stood with his heels together and his hands behind him, where they could shake as much as they liked.
 
 The tower stood on a footing of stone, as high as a man, with steps up it. A lamp was burning on the top of the tank, and all down one side the overflow had frozen. Aurelian climbed until he could see over the backs of the horses, and found that there was someone up there already.
 
@@ -1959,13 +1989,11 @@ He took hold of a spoke with his left hand, since it was his idea, and a good ma
 
 ---
 
-He had supposed that he would be left alone behind the coal-stage, and he very nearly was.
-
-There were two of the Office's grey porters there, to shift the coal, and one of those had been let go for the night, and stood against the wall as they do, with its hands hanging. The other shovelled. It took a shovelful from one heap and put it on another, and did not look round. No one had told it to look round, or, he supposed, to stop, and he was ashamed to find that he minded having it there; so he took his hat off to it, and stood in front of the coal.
+He had supposed that he would be left alone behind the coal-stage, and he very nearly was. Two of the Office's grey porters were there, to shift the coal, and one of those had been let go for the night, and stood against the wall as they do, with its hands hanging. The other shovelled. It took a shovelful from one heap and put it on another, and did not look round. He was ashamed to find that he minded having it there; so he took his hat off to it, and stood in front of the coal.
 
 "I am against it," said Aurelian.
 
-He had it in a form that could be entered. He had been over the grounds for it so often, in seventeen days, that they had got into paragraphs. There was the lamp that stood upon a table. There was a child in Slag-Town with a pail that was too heavy for her. He had got as far as eleven, in order of weight; and at each reading he had found less that he would care to say aloud to an old man, until there were only the four words left, and those were what he thought. They were not a ruling. He had not looked anything up.
+He had been over the grounds for it so often, in seventeen days, that they had got into paragraphs. He had got as far as eleven, in order of weight; and at each reading he had found less that he would care to say aloud to an old man, until there were only the four words left, and those were what he thought. They were not a ruling. He had not looked anything up.
 
 He heard how it had sounded. It had sounded like the balance of an account. He tried it again, and leaned in another place.
 
@@ -1975,9 +2003,9 @@ That was worse. That was a person in the right. The shovel went in. He thought h
 
 *You find the one, and you say it to him.*
 
-Well, he could do that. He need not so much as shut his eyes. The breath was going in and out under his own, as it had all day; and it had a jolt in it, for the old man had been on a road since the morning, and was being shaken about. He was coming to see how they had got on. There would be a rug, and a stone bottle, and his hat would be upon his knees. Aurelian could remember only one occasion in thirty years upon which he had told his father that he would sooner not, and it was about some fish.
+Well, he could do that. He need not so much as shut his eyes. The breath was going in and out under his own, as it had all day; and it had a jolt in it, for the old man had been on a road since the morning, and was being shaken about. He was coming to see how they had got on. Aurelian could remember only one occasion in thirty years upon which he had told his father that he would sooner not, and it was about some fish.
 
-Two nights ago he had stood up to his shins in snow, in front of a thing that he had kept in a wagon since Harvestmonth and had not once been to see. He had put a question to it, and then he had waited. He would not have believed what that was like. It took no longer than the lacing of a boot, and he had been frightened for the whole of it, down to the soles of his feet, because it might be *no*; and he had seen then, as one sees a step that one has just come down on with one's whole weight, what it must have been to an old man of a hundred and thirty-five to write that down on a sheet of paper, and fold it, and give it to a boy, and go on for five years inquiring about the post.
+Two nights ago he had stood up to his shins in snow, in front of a thing that he had kept in a wagon since Harvestmonth and had not once been to see. He had put a question to it, and then he had waited. It took no longer than the lacing of a boot, and he had been frightened for the whole of it, down to the soles of his feet, because it might be *no* — and he had thought what it must have been to an old man of a hundred and thirty-five to write that down on a sheet of paper, and fold it, and give it to a boy, and go on for five years inquiring about the post.
 
 He would be so glad to be told.
 
@@ -2005,19 +2033,11 @@ It was toward the eighth hour. The bulk of the second train had been got down, a
 
 "I beg your pardon?"
 
-"Read it. *You* read it. You've got a perfectly good voice. That nice boy was doing it just now, I nearly died. I'd so much sooner that it was you." She had come forward by half a step. He had seen her climb down out of that car at Nether Skarth with a dead man's blood to her shoulders, and she had not looked like this. "It's from your father. It's private, nearly. I shouldn't care for it at all, to have some — to have it read out by a person who'd nothing to do with it. I do wish you would. Just as a favour to me."
+"*You* read it. You've got a perfectly good voice. I'd so much sooner that it was you." She had come forward by half a step. He had seen her climb down out of that car at Nether Skarth with a dead man's blood to her shoulders, and she had not looked like this. "It's from your father. It's private, nearly. I shouldn't care for it at all, to have some — to have it read out by a person who'd nothing to do with it. I do wish you would. Just as a favour to me."
 
 It was kindly thought of. It was like her. He believed that she wished to spare him something.
 
-"It is not usual," he said. "The person that it's addressed to stands and hears it. One would be thinking of what one was to say."
-
-"Is there a rule?"
-
-He had to consider that. "No," said Aurelian.
-
-"Then —"
-
-"But I have invited him to, you see. And he has said that he'd like it."
+"It is not usual," he said. "The person that it's addressed to stands and hears it. One would be thinking of what one was to say. And I have invited him to, you see. He has said that he'd like it."
 
 She looked across the yard. The herald had got down from the wagon, and he was being shown something by a couple of drivers; it was how to do a mule. "How old is he?" she said.
 
@@ -2025,7 +2045,7 @@ She looked across the yard. The herald had got down from the wagon, and he was b
 
 "Oh, dear," said Ysolde Carrow.
 
-He would have liked to say something to her. He was conscious that he had it, in his coat, as it were, along with the rest. She was frightened of the thing, and she had every reason, for it would take away all that she had ever worked for, and every light on the continent into the bargain. He could have told her in one breath that she need not be, and it was the one matter in the world that he was not at liberty to mention. The bench does not hear a man's answer before the question has been put to him. His father had not heard it. She was a third party. He turned it over with real distress, and he went as near to it as he could honestly go.
+He would have liked to say something to her. She was frightened of the thing, and she had every reason, for it would take away all that she had ever worked for, and every light on the continent into the bargain — and he could have told her in one breath that she need not be, and it was the one matter in the world that he was not at liberty to mention. The bench does not hear a man's answer before the question has been put to him. He turned it over with real distress, and he went as near to it as he could honestly go.
 
 "I think that I may tell you this," he said. "When it has been read, there may be something further."
 
@@ -2055,13 +2075,13 @@ She was sitting against the wheel of Number Eight, at the coal end of the platfo
 
 "No, sir. There's not a soul for twenty mile. I'd only sooner."
 
-He had had the same thought. At the sixth hour he had got as far as taking out his pencil, to put down two men for the tower, and two for each of the ramps, and a picket along by the coal; it was no more than he did every night, and he could have written it in his sleep. And he had stood there with the point on the paper. In the coal-yard, at Hob's Cutting, he had got his arm well out and his blade low, so as to be quite safe, before he put his hand to his coat; and it was in that half of a second that he lost his chance and the Colonel both. He had made sure of the captain at Veridia before he gave a thought to who the captain was. At Slag-Town he did the sum. Whenever in his life there had been a thing to be said to a person he had seen first to the arrangements, and they had been excellent; so he had put the pencil back into his pocket, and gone to look for the herald.
+He had had the same thought. At the sixth hour he had got as far as taking out his pencil, to put down two men for the tower, and two for each of the ramps, and a picket along by the coal — it was no more than he did every night, and he could have written it in his sleep. And he had stood there with the point on the paper. Whenever in his life there had been a thing to be said to a person he had seen first to the arrangements, and they had been excellent; so he had put the pencil back into his pocket, and gone to look for the herald.
 
 "It's owed to everyone who can be there," he said. "It touches them all. But I should not like it to be an order. Would you object if I were to put it to them?"
 
 "To *them?*" said Kit. She had her eyebrows up, such as they were. "No, sir. You go on. They'll like that."
 
-So he went down the whole row, and put it to them, a crew at a time. There were two-and-thirty of them left for the nine guns. They got up when he came, with their mouths full, and he told them that they need not, and they stood there with the firelight on their buttons, and looked at the left side of his coat, and one another; and he said to each that there would be a paper read, before midnight, and that they had a right to it, but that if there was any man who would as soon stop up here by the guns then he should be much obliged to him, and nobody would think the worse of it.
+So he went down the whole row, and put it to them, a crew at a time. There were two-and-thirty of them left for the nine guns. They got up when he came, with their mouths full, and looked at the left side of his coat, and one another; and he said to each that there would be a paper read, before midnight, and that they had a right to it, but that if there was any man who would as soon stop up here by the guns then he should be much obliged to him, and nobody would think the worse of it.
 
 "Is it right it's from your dad, sir?" said a man at Number Three.
 
@@ -2069,7 +2089,7 @@ So he went down the whole row, and put it to them, a crew at a time. There were 
 
 "Oh, I'd want to hear *that*," said the man.
 
-They all would. They had been wondering about it since the Erg. At Number Five there was one with the toothache, tied up in a stocking, who said that he might as well be miserable in one place as another, and would stop; but the others looked at him so sadly that he took it back. The boy Bede had never heard anything read out except a summons. And when he had got round again to Number Eight there was only the old man left to speak to, who had been following his progress down the platform with deep mistrust.
+They all would. They had been wondering about it since the Erg. Garrod, at Number Five, with his jaw still in its stocking, said that he might as well be miserable in one place as another, and would stop; but the others looked at him so sadly that he took it back. And when Aurelian had got round again to Number Eight there was only the old man left to speak to, who had been following his progress down the platform with deep mistrust.
 
 "I've a bad leg," said Tolly Judd. "I've sent in for my discharge. I've not stood about in the cold to be told something by the Office for the pleasure of it since the year the Valley went, and I don't hold with starting."
 
@@ -2077,13 +2097,13 @@ They all would. They had been wondering about it since the Erg. At Number Five t
 
 "I never said that," said Tolly.
 
-"That's all of them, then," said Kit. She got to her feet, by way of the wheel and the boy's shoulder. She went off down the platform by herself with her elbow held in, and stopped at every one of the nine, and leaned over, and looked it in the mouth to see that the tompion was home. It was a slow business. He waited for her. "Well," she said, when she had come back to him, "you can't say that they weren't nicely spoken to." And they went down by the ramp to the fires, the two-and-thirty of them, with their bowls, and Tolly Judd last, on his bad leg, complaining, and left the platform to the guns.
+"That's all of them, then," said Kit. She went off down the platform by herself with her elbow held in, and stopped at every one of the nine, and leaned over, and looked it in the mouth to see that the tompion was home. "Well," she said, when she had come back to him, "you can't say that they weren't nicely spoken to." And they went down by the ramp to the fires, the two-and-thirty of them, with their bowls, and Tolly Judd last, on his bad leg, complaining, and left the platform to the guns.
 
 ---
 
 He had meant to have it done by the eleventh hour, but the Legion was late.
 
-They were coming at a walk, the drivers sent to say, on account of the frost in the axles. He might have begun without them. But they had as good a claim to it as anybody; they had carried it for him, in a manner of speaking, from the Erg. *It's to be read aloud, sir, and witnessed. I'm to wait.* So the fires were made up, and the men sat down by them, and it got colder, and the stars came out over the plain in such numbers that the whole sky looked rough.
+They were coming at a walk, the drivers sent to say, on account of the frost in the axles. He might have begun without them. But they had as good a claim to it as anybody; they had carried it for him, in a manner of speaking, from the Erg. So the fires were made up, and the men sat down by them, and it got colder, and the stars came out over the plain in such numbers that the whole sky looked rough.
 
 "I'd have done it for the two thousand," said Ilias Marren, "only that they wouldn't keep still."
 
@@ -2091,7 +2111,7 @@ He had three cups upon the lid of a biscuit-box. He put one of them down on the 
 
 "It's Mr Ede's," he said. "He won't take it. He says that he'll have it after." He set it on the boards by itself, up against the side, where there was no danger of its being kicked, and turned the saucer over on the top to keep the heat in.
 
-He had not been looking well since the bridge. He had been seen to pour a cup for somebody, and carry it half the length of a train, and stand there. She could not so much as cross the yard, Miss Orrel, but he was watching her, with a kind of stealth, and his fingers moving against the seam of his coat. He was doing that now. She had gone by with the boy, on the other side of the fires.
+He had not been looking well since the bridge. Miss Orrel could not so much as cross the yard but he was watching her, with a kind of stealth, and his fingers moving against the seam of his coat. She had gone by just then with the boy, on the other side of the fires.
 
 "You've had them all down off the guns," said Ilias.
 
@@ -2107,7 +2127,7 @@ He had not been looking well since the bridge. He had been seen to pour a cup fo
 
 "It will be beautifully read," said Ilias.
 
-That was the answer to something else. He knew it when he heard it. He had got to know, in a fortnight, how the man went about it, and how he would set down one true thing very gently in front of another; and on any other night he would have taken him by that, as it were, and gone round to look. He held the cup against his chest. Seventeen days he had been at it, and five years, and thirty, and he had only this afternoon got the thing up off the ground. He knew himself. If he were to lay it down now for as long as it took to see to something, he would be all night seeing to it.
+That was the answer to something else. He knew it when he heard it, and on any other night he would have taken the man by that, as it were, and gone round to look. He held the cup against his chest. Seventeen days he had been at it, and five years, and thirty, and he had only this afternoon got the thing up off the ground. If he were to lay it down now for as long as it took to see to something, he would be all night seeing to it.
 
 "Thank you," he said. "I am sure that it will."
 
@@ -2121,9 +2141,15 @@ That was the answer to something else. He knew it when he heard it. He had got t
 
 She came in at last at twenty minutes past the eleventh hour, with one red lamp, and hardly a sound.
 
-And they got up off the ground, all of them, before any order had been given, and knocked out their pipes; and the sergeants went along between the fires and said it quite low, *on the wagon, hollow square, mind the rails*; and two thousand men who for the whole of that day had been carters and cooks and people looking for a bucket felt for one another's elbows in the dark, and became something with corners. He stood on the bed of the wagon and saw it come round him. The First came in on the west side, by companies, in five ranks, with the lamp of the tower behind them, so that he had a wall of black coats there and a bright line along the tops of the caps; and the Second closed up on the south, below the platform, and opened its middle files to let the gunners through, who fell in under the muzzles of their own guns with their backs to them and began at once to be told by a sergeant that they were not in a straight line; the Third went wide round by the coal, and stepped it out, heel to rail, and rail to heel, and shut up the east; and last of all, up out of their trucks on the farthest of the six roads, under the bank, a hundred and sixty-five of them came down on to the cinders and turned to their front in one movement; and the empty train was backed off from behind them, with the two long guns still roped down on it, out past the tower into the dark, and the brass was the north side. The Factor had set up her little stand there. None of the four was much above thirty yards from the wheel. The farriers had come in their aprons, and the surgeon with her sleeves rolled, and Trooper Binns with his spade, and the driver of the first train had got up on his own tender with his wife's picture, to hold it to the light. In the green car on the first road every blind was up, and there was Mrs Lathom on a camp-stool with her trumpet, and on the step of the car stood Ysolde Carrow, in the muffler, holding the rail. Garret Tull was sitting upon the tail of a truck. They had left off talking. It was so cold that he could see all the breath that there was, going up off the four sides of that square in the lamplight, together, like the breath of one large beast lying down.
+And they got up off the ground, all of them, before any order had been given, and knocked out their pipes — and the sergeants went along between the fires and said it quite low, *on the wagon, hollow square, mind the rails* — and two thousand men who for the whole of that day had been carters and cooks and people looking for a bucket felt for one another's elbows in the dark, and became something with corners. He stood on the bed of the wagon and saw it come round him.
 
-The chaplains had the south-west corner, where the west ramp came down. The Preceptor had picked it out. He had been afraid that the censers might be a trouble to the men, he said, and there was hardly any wind, but what there was of it blew from there. It was bringing the smell across now: honey, and something struck. Ninety of them stood there in crimson with their hands in their sleeves. And Amias Bracken had come out from among them over the rails, on his large soft feet, and was standing at the wheel looking up. He had been weeping again. He had buried close on seventy people since Hob's Cutting, and had taken off his crimson at Nether Skarth, and dug, for a man who had to be put in standing, and Aurelian had come to feel, about his face, that it was the only one he knew on which everything was entered.
+The First came in on the west side, by companies, in five ranks, with the lamp of the tower behind them, so that he had a wall of black coats there and a bright line along the tops of the caps. The Second closed up on the south, below the platform, and opened its middle files to let the gunners through, who fell in under the muzzles of their own guns with their backs to them, and began at once to be told by a sergeant that they were not in a straight line. The Third went wide round by the coal, and stepped it out, heel to rail, and rail to heel, and shut up the east.
+
+And last of all came the brass. A hundred and sixty-five of them got up out of their trucks on the farthest of the six roads, under the bank, and came down on to the cinders, and turned to their front in one movement; and the empty train was backed off from behind them, with the two long guns still roped down on it, out past the tower into the dark. That was the north side. The Factor set up her little stand there. None of the four was much above thirty yards from the wheel.
+
+The rest got in where they could. The farriers had come in their aprons, and the surgeon with her sleeves rolled, and Trooper Binns with his spade, and the driver of the first train had got up on his own tender with his wife's picture, to hold it to the light. In the green car on the first road every blind was up, and there was Mrs Lathom on a camp-stool with her trumpet, and on the step of the car stood Ysolde Carrow, in the muffler, holding the rail. Garret Tull was sitting upon the tail of a truck. They had left off talking. It was so cold that he could see all the breath that there was, going up off the four sides of that square in the lamplight, together, like the breath of one large beast lying down.
+
+The chaplains had the south-west corner, where the west ramp came down. The Preceptor had picked it out. He had been afraid that the censers might be a trouble to the men, he said, and there was hardly any wind, but what there was of it blew from there. It was bringing the smell across now: honey, and something struck. Ninety of them stood there in crimson with their hands in their sleeves. And Amias Bracken had come out from among them on his large soft feet, and was standing at the wheel looking up. He had been weeping again. He had stood at close on seventy graves since Hob's Cutting, and had taken off his crimson at Nether Skarth, and dug, for a man who had to be put in standing, and Aurelian had come to feel, about his face, that it was the only one he knew on which everything was entered.
 
 "I wanted to say how sorry I am," said Bracken.
 
@@ -2135,7 +2161,7 @@ Aurelian had not been brought up to it. But he had learned what it was to refuse
 
 "Fifteen minutes to, sir," said Nye.
 
-He was up at the front of the boards, at the corner, with the pole held against his shoulder and the captain's watch open in his other hand. He had held the captain's watch at Veridia. He had a round face with nothing in it but attention. Perrin Ede stood next to him, a little farther in, facing the south side and the guns, with his heels together; that brought the lamp of the tower on to his right cheek and the lantern on to the left, and he had never been so well lit in his life. He had brushed his hat. The ribbon showed, where the cuff ended.
+He was up at the front of the boards, at the corner, with the pole held against his shoulder and the captain's watch open in his other hand. He had a round face with nothing in it but attention. Perrin Ede stood next to him, a little farther in, facing the south side and the guns, with his heels together; that brought the lamp of the tower on to his right cheek and the lantern on to the left, and he had never been so well lit in his life. He had brushed his hat. The ribbon showed, where the cuff ended.
 
 Aurelian unbuttoned his coat.
 
@@ -2246,7 +2272,7 @@ He had his breath. He had picked his man. His lips were open, and the first of t
 
 When two thousand people hold their breath the stars come out.
 
-Kit would never have known that. They had been steaming away in that yard all night like a wash-house, and then they had shouted, every one of them, as loud as they could, and shut their mouths, and the last of it went up off the caps and thinned; and behind it, by ones and twos and then by the shovelful, there they were. She had time to see it. She had time for a good many things. She went back over them afterward, and by her reckoning the whole of it took about as long as you want to lift a kettle off, and she could have filled a ledger.
+Kit would never have known that. They had been steaming away in that yard all night like a wash-house, and then they had shouted, every one of them, as loud as they could, and shut their mouths, and the last of it went up off the caps and thinned — and behind it, by ones and twos and then by the shovelful, there they were. She had time to see it. She had time for a good many things. By her reckoning, afterward, the whole of it took about as long as you want to lift a kettle off, and she could have filled a ledger.
 
 He was going to say something. He stood up there on that hay-wagon, with Mr Ede's blood down the one side of him and the paper held flat to his chest, and he had put up his chin, and his mouth had come open. She knew the look. Customers have it. They have been twice round the shop, and handled the cheap one, and they put back their shoulders. *Go on, then*, thought Kit. *Go on, sir.* She had no idea what it was, and she would have let him have it on credit.
 
@@ -2256,7 +2282,7 @@ She had her two wrists on the boy Bede's shoulder, and she could feel him shakin
 
 He had Tolly's cap.
 
-*Hold that*, Tolly had said. *And don't you lose it.* That was at the shot. Two-and-thirty gunners had been standing with their backs to nine guns when somebody let off a rifle, and one-and-thirty of them had looked at the wagon. He had said "Oh, no," quite low. He had shoved his cap at the boy, and turned himself round, and gone up over the edge of the platform on his bad leg by the spokes of Number Three, like a man getting out of a cellar, and there he was at this minute, over their heads, by himself, grunting. He had got her tompion out. He had got a rammer to lean on. He would be feeling about for a charge.
+*Hold that*, Tolly had said. *And don't you lose it.* That was at the shot. Two-and-thirty gunners had been standing with their backs to nine guns when somebody let off a rifle, and one-and-thirty of them had looked at the wagon. He had said "Oh, no," quite low. He had shoved his cap at the boy, and turned himself round, and gone up over the edge of the platform on his bad leg by the spokes of Number Three, like a man getting out of a cellar, and there he was at this minute, over their heads, by himself, grunting. He had got her tompion out, and a rammer to lean on. He would be feeling about for a charge.
 
 He had wanted to know what she was short. It came back to her then for no reason. That was before supper. He had been cheating at patience, on the breech of Number Eight, and he had not looked up from it.
 
@@ -2276,7 +2302,7 @@ And every head in front of her went round to the left.
 
 ---
 
-They did it all together, five ranks of the Second and the gunners on either hand. She had got to know that. People's faces went, and she looked where they had gone. She had thought for a moment that he must have said it, and that she had missed it, and she was so vexed that it cost her about a second; so she was the last one in that yard to turn round and see.
+They did it all together, five ranks of the Second and the gunners on either hand. She had got to know that. People's faces went, and she looked where they had gone. She had thought for a moment that he must have said it, and that she had missed it, and she was so vexed that it cost her about a second. So she was the last one in that yard to turn round and see.
 
 A man was standing on the trail of Number Five in his stockings.
 
@@ -2286,7 +2312,7 @@ The big one had got to the edge, by the wheel of Number Nine, and he could hardl
 
 "Let us by!" said Preceptor Bracken. He was crying as she had never seen a grown man do it, with his whole face. "Oh, please. Please, my dears, do let us by. We don't want *you*. It's only him! If he dies then the old man dies, and it stops, don't you see, it all of it *stops* — it's only the one —"
 
-He had sat up with Hann's wife's letter. He had taken his coat off, at Nether Skarth, and dug. There was not a crew along that row that he had not buried somebody for. And he was right. She thought so then, and she has been over it since as she would a bill, up one side and down the other, and never found the place where it was wrong. Eight sentences had been read out in that yard to two thousand people, and they were the only ones who had heard what it said, and got up, and done something about it.
+He had wanted to know if he might tell Bess Hann about the laughing. And he was right. She thought so then, and she has been over it since as she would a bill, up one side and down the other, and never found the place where it was wrong. Eight sentences had been read out in that yard to two thousand people, and they were the only ones who had heard what it said, and got up, and done something about it.
 
 "What does he say?" said somebody behind her.
 
@@ -2296,21 +2322,21 @@ And he turned round with the rammer, to see who it was.
 
 ---
 
-It was the little one with the chilblains. She knew him. They called him Brother Lewin, and he was perhaps nineteen. He had stood for two hours up to his ankles in snow at Nether Skarth, singing for Ansgar, and Tolly had told him that he looked like something off a slab, and had gone into his bag; and he had them on now, a pair of thick grey ones with a red heel. He came round the end of Number Three as fast as he could run, and there was a big man in front of him in the dark swinging round quick with six feet of pole, just at the height of his head. He put up what he had in his hand.
+It was the little one, Brother Lewin. He had the socks on. He came round the end of Number Three as fast as he could run, and a big man in front of him in the dark swung round quick with six feet of pole, just at the height of his head, and he put up what he had in his hand.
 
 The lid came off it.
 
-They keep glass in them, a lump about the size of your fist, and once it is out of the cage it is not solid. It went over him from the crown down. It was white, with some gold along the edge, and as thick as treacle, and it ran down over that bald head with no hurry whatever, as you would ice a bun — over the freckles, and into the ears, and down inside of the collar. It did not smoke. It did not so much as crackle. His eyebrows went, in two small puffs. She could see his face through it, perfectly plain, like a stone at the bottom of a stream, and the eyes were open, and he looked thoroughly put out.
+They keep glass in them, a lump about the size of your fist, and once it is out of the cage it is not solid. It went over him from the crown down. It was white, with some gold along the edge, and it ran down over that bald head with no hurry whatever, as you would ice a bun — over the freckles, and into the ears, and down inside of the collar. It did not smoke. His eyebrows went, in two small puffs. She could see his face through it, perfectly plain, and the eyes were open, and he looked thoroughly put out.
 
 "Oh, Mr Judd," said Brother Lewin. "Oh, no. Oh, *Mr Judd* —"
 
-She had got up there. She never knew how, with those ribs, and she thought that Bede must have thrown her. She had him by the skirts of his coat, between her two wrists, and she pulled, and it was like taking hold of an oven door. He looked down. There was a drop hanging off his chin, as bright as a lamp, and it let go, and went through the toe of his boot.
+She had got up there. She never knew how, with those ribs, and she thought that Bede must have thrown her. She had him by the skirts of his coat, between her two wrists, and she pulled, and the heat came straight in through the lint. He looked down. A drop hung off his chin, and it let go, and went through the toe of his boot.
 
 "What are you stood *there* for?" said Tolly. It came out of him with a light behind it. You could see his teeth. "Get *under*, girl!"
 
 And he put the butt of the rammer in her chest and shoved.
 
-She went over backward between the wheels, on her left side, on to the three of them, and for a time she was not anywhere. But she had taken Bede down with her. There was somebody's elbow in her eye. "Under!" she was saying, as soon as there was any wind to say it with. "Get under her! Get *in!*" — and they were coming in on top of her, heads first, whoever was nearest, the lad with his ears, and Nan Purkiss out of Number Seven, and that poor soul with his jaw in a stocking — and over the top of them the light turned white. Somebody had swung another. It struck on the breech, just where she had been standing, and it went away along Number Three from the one end to the other, with a sort of a sigh, like brandy going round a pudding. The bronze sang with it. It dripped off the muzzle in front of them, and lay on the edge of the platform in bright pats, and the stone popped.
+She went over backward between the wheels, on her left side, on to the three of them, and for a time she was not anywhere. But she had taken Bede down with her. There was somebody's elbow in her eye. "Under!" she was saying, as soon as there was any wind to say it with. "Get under her! Get *in!*" — and they were coming in on top of her, heads first, whoever was nearest, the lad with his ears, and Nan Purkiss, and Garrod with his jaw in its stocking — and over the top of them the light turned white. Somebody had swung another. It struck on the breech, just where she had been standing, and it went away along Number Three from the one end to the other, with a sort of a sigh. The bronze sang with it. It dripped off the muzzle in front of them, and lay on the edge of the platform in bright pats, and the stone popped.
 
 They were in there as you find mice in under a bucket, six or seven of them, with their faces on the ballast. Fire was coming down on either side. She had to turn her head right round to see out.
 
@@ -2320,7 +2346,7 @@ She could see between two spokes.
 
 Half of the chaplains had stopped where they were, along the guns. That was what they had been told to do. They had only to keep people off them. They stood there two to a wheel, holding their fire out in front of them in both hands, and begging, and the gunners came up over the edge of that platform and went for them with whatever they had.
 
-They need not have. Nobody ever made that out, that was not a gunner. There was no order. But it was somebody else's hand on the breech; and Dan Lubbock of Number Three, who had said to the Justiciar that he would want to hear *that*, got a man by his crimson front and butted him, and went down with him, all alight, in one bundle, over the trail, and the pair of them were shouting that they were sorry. There was a woman called Dorcas Farrow that had laid Number Ten since before Kit had stripes. She walked up to the end of a stave as if it had been a gate, and took hold of the cage with both her hands to put it aside, and it was not to be let go of. You could smell honey, and then you could smell something else, that was a good deal like it. It went along from the west. Number Five. Number One. It took about as long as it does to go along a street and knock. There was sand by every gun, and nobody thought of it, and there was not a drop of water, because it was Kit who had said that they should not have it stood about in a frost, for people to break their necks on.
+They need not have. Nobody ever made that out, that was not a gunner. Nobody gave an order. But it was somebody else's hand on the breech, and Dan Lubbock of Number Three, who had said to the Justiciar that he would want to hear *that*, got a man by his crimson front and butted him, and went down with him, all alight, in one bundle, over the trail, and the pair of them were shouting that they were sorry. Dorcas Farrow, that had laid Number Ten since before Kit had stripes, walked up to the end of a stave as if it had been a gate, and took hold of the cage with both her hands to put it aside, and it was not to be let go of. You could smell honey, and then you could smell something else, that was a good deal like it. It went along from the west. Number Five. Number One. Number Ten. It took about as long as it does to go along a street and knock. They had sand by every gun, and nobody thought of it, and they had not a drop of water, because it was Kit who had said that they should not have it stood about in a frost, for people to break their necks on.
 
 And forty went through.
 
@@ -2328,13 +2354,13 @@ They dropped down off the platform on to the backs of the Second, and trod on th
 
 She saw him see them.
 
-He shut his mouth. He put that paper away in his breast, and did up the one button. He looked round at Mr Ede, and then he got down from the wagon, on the near side, quite quickly, with his left hand on the wheel, and she understood that. He wanted to have it where Mr Ede would not be knocked about.
+He shut his mouth. He put that paper away in his breast, and did up the one button. He looked round at Mr Ede, and then he got down from the wagon, on the near side, quite quickly, with his left hand on the wheel, and she understood that. He wanted to have it where Mr Ede would not be knocked about. He had put his foot on the ground; and right over on the far side, under the bank, somebody in that shed put down the window.
 
 ---
 
 He had his sword in the wrong hand, and there was nobody within two yards of him, and for as long as that lasted she had never seen anything like it.
 
-She did not know about swords. She knew about change. A great tall brother came at him first, with his stave right back over his shoulder, and fetched it round with the cage roaring at the side of the Justiciar's head, and the Justiciar did not stop it. He did not put anything in the way. He was only not there, by about the thickness of a hat, and it went by, and then he gave it him back. He leaned in and put the pommel of the sword to that man's temple, on the left, just where he had been going to have it himself, and just as hard, and the bone went in, and he dropped. It was like watching a person at a counter. You laid down a cut at the neck and he slid it over to you again with his finger on it. You put down a burn along the ribs, and there it was, your own, not a farthing over. There was a woman who swung hers low, on a long chain, to break his knee. There was a boy with a knife, that he would have had for bread, and he went in under with it for the throat, and he had it back in the throat; an inch and a half; it was what he had put down.
+She did not know about swords. She knew about change. A great tall brother came at him first, with his stave right back over his shoulder, and fetched it round with the cage roaring at the side of the Justiciar's head, and the Justiciar did not stop it. He did not put anything in the way. He was only not there, by about the thickness of a hat, and it went by, and then he gave it him back. He leaned in and put the pommel of the sword to that man's temple, on the left, just where he had been going to have it himself, and just as hard, and the bone went in, and he dropped. It was like watching a person at a counter. You laid down a cut at the neck and he slid it over to you again with his finger on it. You put down a burn along the ribs, and there it was, your own, not a farthing over. A woman swung hers low, on a long chain, to break his knee, and it was her own that went. A boy had a knife, that he would have had for bread, and he went in under with it for the throat, and he had it back in the throat — an inch and a half. It was what he had put down.
 
 And he was talking to them the whole of the time. She could see his lips. He had his order-of-business face on, a little anxious, like somebody who has come to the wrong window. She had only the one ear, and all that yard was screaming, and she got a word of it when his head was turned. "— no standing," he was saying. "— not been *heard*. There is a form. I must ask you to — I had not finished. If you'd be so very good. Preceptor. I had *not finished* —"
 
@@ -2346,7 +2372,7 @@ He was not in any hurry. He had a censer too, a big one, all silver, and he came
 
 He opened his arms.
 
-The Justiciar was waiting for it. He had the sword a bit to the side, and his weight on the back foot, and that grave, attentive look; he was waiting to see what it was that he would have to give back. And nothing came. The man only walked up to him. He walked in past the point, through the two yards, that there was not a soul in the whole of the Synod but would have taken his hat off to, and he put his arms round him, alight, and held him tight, and laid his wet face down on his shoulder.
+The Justiciar was waiting for it. He had the sword a bit to the side, and his weight on the back foot, and that grave, attentive look. He was waiting to see what it was that he would have to give back. And nothing came. The man only walked up to him. He walked in past the point, through the two yards, that there was not a soul in the whole of the Synod but would have taken his hat off to, and he put his arms round him, alight, and held him tight, and laid his wet face down on his shoulder.
 
 Nobody had done that since he was nine years old. You could see it by his hands. They stuck out on either side, with the sword in one of them, and had no idea where they went.
 
@@ -2356,7 +2382,7 @@ Nobody had done that since he was nine years old. You could see it by his hands.
 
 It takes a little time to go through a good coat.
 
-She was trying to get out. She had her knee under her. Something hot had her by the hair, and the lad with the stocking was hitting at it. She was shouting, and so were six hundred men, and the whole of the First had turned round and was falling over itself, and they were none of them going to be there. It had got to the Justiciar's sleeve. It ran up his arm as neat as a mouse. He had begun to turn his face away.
+She was trying to get out. She had her knee under her. Something hot had her by the hair, and Garrod was hitting at it. She was shouting, and so were six hundred men, and the whole of the First had turned round and was falling over itself, and they were none of them going to be there. It had got to the Justiciar's sleeve. It ran up his arm as neat as a mouse. He had begun to turn his face away.
 
 And somebody was coming along through the middle of it with a light.
 
@@ -2372,7 +2398,7 @@ He did it all of a piece, straight back, with everything he weighed. Bracken was
 
 "Oh," said Bracken. He was surprised. "Oh, who is it?"
 
-And the Justiciar had gone down on his knees. He had dropped the sword. He was reaching in, right in under Bracken's shoulder, up to the elbow in it. He had seen who it was before she did. He had hold of Tolly by the wrist, with his right hand, and he was pulling, he had got one foot against a sleeper, to pull him out from there; and she saw the bandage go, that she had put on herself, and she saw the hand. The first finger was shut. The middle one was shut. The other two were shut as well, on nothing, and were in the way. He could not make them open. He kept looking down at them. It would have wanted the four. He would get him a little way, by the foot of the rail, six inches, and then it slid through, and he took a fresh hold, and got him a little way.
+And the Justiciar went down on his knees. He dropped the sword. He reached in, right in under Bracken's shoulder, up to the elbow in it. He had seen who it was before she did. He got hold of Tolly by the wrist, with his right hand, and set one foot against a sleeper, and pulled, to have him out of there — and she saw the bandage go, that she had put on herself, and she saw the hand. The first finger was shut. The middle one was shut. The other two were shut as well, on nothing, and were in the way. He could not make them open. He kept looking down at them. It would have wanted the four. He would get him a little way, by the foot of the rail, six inches, and then it slid through, and he took a fresh hold, and got him a little way.
 
 He did that for as long as there was anything to hold.
 
@@ -2382,19 +2408,19 @@ The chaplains had all stopped. They stood about among those rails in their stock
 
 "He's got it on him," said a voice. "It is an instrument, you know. It isn't to be burned."
 
-It was the Factor. She had a small clear schoolroom sort of voice, and she was not raising it. She stood over there at her stand, under the bank, as she might have at a pianoforte, with her green glasses turned toward the fire. You could see that she was put out. "Would you fetch it, please?" said Factor Vosk to the north side of the square, and she did not trouble to choose. She ran her hand along from the one end to the other, and turned every key she had.
+It was the Factor, in her small clear schoolroom voice, and she was not raising it. She stood over there at her stand, under the bank, as she might have at a pianoforte, with her green glasses turned toward the fire. You could see that she was put out. "Would you fetch it, please?" said Factor Vosk to the north side of the square, and she did not trouble to choose. She ran her hand along from the one end to the other, and turned every key she had.
 
 It made a pretty noise. It was like someone shaking out the spoons.
 
 And a hundred and sixty-five of them stepped off with the left foot.
 
-There were a lot of people in the way. It was nothing to do with them. The Legion had been asked to fetch a paper, and it went by the shortest road, in three ranks, with its bells all tilted to where the paper was, and the First had only just got itself turned about, and was running in upon its own wagon from every side to see if he was hurt. Nobody had been told that they were enemies. They were not. Kit had come up on her knees on the ballast, with her arm clamped to her side, and she saw a corporal go up to one of them, and put a hand upon its chest, and tell it to *hold on, hold on, chum, you'll have somebody over* — and it took him by the head. It was quite gentle. It moved him, as you would shift a jar along a shelf, by the lid. It put him down on one side of it and most of him was still on the other.
+A lot of people were in the way. It was nothing to do with them. The Legion had been asked to fetch a paper, and it went by the shortest road, in three ranks, with its bells all tilted to where the paper was, and the First had only just got itself turned about, and was running in upon its own wagon from every side to see if he was hurt. Nobody had been told that they were enemies. They were not. Kit had come up on her knees on the ballast, with her arm clamped to her side, and she saw a corporal go up to one of them, and put a hand upon its chest, and tell it to *hold on, hold on, chum, you'll have somebody over* — and it took him by the head. It was quite gentle. It moved him, as you would shift a jar along a shelf, by the lid. It put him down on one side of it and most of him was still on the other.
 
-Then it was all noise. They had them round the wagon as thick as a crowd at a booth, and the brass came through that at a walk, picking people up, and setting them down. If it met with an arm it moved the arm. She saw a whole file of men who had linked elbows, so as to be a wall for him, and they had not had the time to unlink. It took hold of the end one. There was a man she knew, a stout old party with egg on his collar who had cried all through the reading and not troubled to hide it. He had got his carbine clubbed. He swung it, and it broke, and he stood looking at what he had, and the second rank walked over him. It went over from the feet up, and it did not tread anywhere but where it would have trodden. *Halt!* they were shouting. *Halt! Halt!* That was no use. She was at Slag-Town. The Factor could start them.
+Then it was all noise. They had them round the wagon as thick as a crowd at a booth, and the brass came through that at a walk, picking people up, and setting them down. If it met with an arm it moved the arm. She saw a whole file of men who had linked elbows, so as to be a wall for him, and they had not had the time to unlink. It took hold of the end one. She knew one of them, a stout old party with egg on his collar who had cried all through the reading and not troubled to hide it. He had his carbine clubbed. He swung it, and it broke, and he stood looking at what he had, and the second rank walked over him. It went over from the feet up, and it did not tread anywhere but where it would have trodden. *Halt!* they were shouting. *Halt! Halt!* That was no use. She was at Slag-Town. The Factor could start them.
 
 And there was an old lady going about in the middle of it, in a good fur, with an ear-trumpet.
 
-She must have got down out of the green car to ask. She was picking her way over the rails, very cross, from one back to the next, and plucking at their sleeves. Kit had seen her trouble with the thing at supper. They had all shouted something, and it was important, and there was not one of them who would trouble to turn round and tell her. She was looking to her right, where there was a sergeant with his mouth wide open. She had put up the trumpet to that side. Kit knew all about that. She had got to her feet, and she was yelling, "Not *that* way! Behind you! Oh, turn *round* —"
+She must have got down out of the green car to ask. She was picking her way over the rails, very cross, from one back to the next, and plucking at their sleeves. Kit had seen her trouble with the thing at supper. They had all shouted something, and it was important, and there was not one of them who would trouble to turn round and tell her. She was looking to her right, where there was a sergeant with his mouth wide open. She had put up the trumpet to that side. Kit knew all about that. She got to her feet, and yelled, "Not *that* way! Behind you! Oh, turn *round* —"
 
 "What does he say?" said Mrs Lathom.
 
@@ -2404,9 +2430,9 @@ They found the trumpet, in the morning. It was quite flat.
 
 There were ten gunners.
 
-She counted them on the platform. She had got herself up there by the ramp, past the last fire, going along it by the wheels like an old woman along a wall, and they came in to her by ones and twos. The west end was only light. She did not look at it. She did not look between the rails. She would have to do that later, there was a lot that she would have to do later, and she had it all put on one side in a heap. There was the boy Bede with a cap stuffed in the front of his jacket. There was Nan Purkiss, a long, sour, freckled woman with no eyelashes left, and there was the one with the stocking, whose name was Garrod. "It's stopped hurting," he told her. He sounded shocked. "My tooth. It's gone off." There were six more, out of four crews. With herself it was ten. It was nine, really, and somebody to talk, for she could not so much as make a fist.
+She counted them on the platform. She had got herself up there by the ramp, past the last fire, going along it by the wheels like an old woman along a wall, and they came in to her by ones and twos. The west end was only light. She did not look at it. She did not look between the rails. She would have to do that later, there was a lot that she would have to do later, and she had it all put on one side in a heap. She had the boy Bede, with a cap stuffed in the front of his jacket. She had Nan Purkiss, a long, sour, freckled woman with no eyelashes left, who kept looking back along the row to where Number Ten was; and she had Garrod. "It's stopped hurting," he told her. He sounded shocked. "My tooth. It's gone off." She had six more, out of four crews. With herself it was ten. It was nine, really, and somebody to talk, for she could not so much as make a fist.
 
-"Eight," said Kit. "And Two. They're next each other. That's canister in that locker, there's four, and there's seven charges. Get the bungs out. Who's got a match?"
+"Eight," said Kit. "And Two." They were the last of the row, next each other, down at the coal end, and the fire had not got to them. "That's canister in that locker, there's four, and there's seven charges. Get the bungs out. Who's got a match?"
 
 "What are we shooting at?" said Nan Purkiss.
 
@@ -2416,7 +2442,7 @@ She counted them on the platform. She had got herself up there by the ramp, past
 
 "There won't be," said Kit.
 
-For the Justiciar had seen what it was. He had got up off his knees. He was standing by himself in all that, at the end of the wagon, with his coat smoking, and he had looked at the dead corporal, and he looked at the bells, coming round to him, every one, and he put his good hand up to his breast, where the paper was. And then he walked away. He did not run. He went off down the third road by himself toward the coal, with his arms at his sides, stepping from sleeper to sleeper. He might have been going to post a letter. They came round after him. It was as you see it with cows, when the man goes across the top of the field with a bucket — the near end stopped, and marked time, and the far end began to swing, out from the wagon, away from all those men who were crawling, a hundred and more of them coming about in one line across the rails like a gate upon its hinge.
+For the Justiciar had seen what it was. He got up off his knees, and stood by himself in all that, at the end of the wagon, with his coat smoking. He looked at the dead corporal, and he looked at the bells, coming round to him, every one, and he put his good hand up to his breast, where the paper was. And then he walked away. He did not run. He went off down the third road by himself toward the coal, with his arms at his sides, stepping from sleeper to sleeper. He might have been going to post a letter. They came round after him. It was as you see it with cows, when the man goes across the top of the field with a bucket — the near end stopped, and marked time, and the far end began to swing, out from the wagon, away from all those men who were crawling, a hundred and more of them coming about in one line across the rails like a gate upon its hinge.
 
 He was taking them for a walk. And he was taking them across her front.
 
@@ -2428,7 +2454,7 @@ She could have kissed him.
 
 "Double charge. One can. And then you'll *wait*," said Kit, "until I tell you."
 
-There was someone at her elbow. He was on the wrong side, and she did not know how long he had been there. He had come after her the whole length of that platform in his stocking feet. He had tears and soot all down his face, and he was still holding on to the chain.
+Someone was at her elbow. He was on the wrong side, and she did not know how long he had been there. He had come after her the whole length of that platform in his stocking feet. He had tears and soot all down his face, and he was still holding on to the chain.
 
 "What can I do?" said Brother Lewin. "Please. What shall I — he gave me his *socks*. Oh, please tell me what to do."
 
@@ -2446,7 +2472,7 @@ They had no time for it. The end of the line was coming round.
 
 "Oh, *don't*," said Nan Purkiss. "Don't stop there, you silly — get *in!* Get them in out of it!"
 
-They had looked up and seen what it was. There were men on the ground, and the brass was going to walk over them, not meaning anything, and they let go of the arms, and got in front. They stood over them. There was a ring of them round one lot, and a ring round another, and a long straggling row in between, with their staves held out in both hands before them, crimson, in their stockings, in the very middle of the place that she had her thumb on. They were singing. It was only the one note, it was the only thing that they had. The brass had started to do it along with them.
+They had looked up and seen what it was. The men were on the ground, and the brass was going to walk over them, not meaning anything, and they let go of the arms, and got in front. They stood over them. There was a ring of them round one lot, and a ring round another, and a long straggling row in between, with their staves held out in both hands before them, crimson, in their stockings, in the very middle of the place that she had her thumb on. They were singing. It was only the one note; they had nothing else. The brass had started to do it along with them.
 
 "Kit," said Garrod. He had the match in his hand. "Kit, they're in the road."
 
@@ -2456,9 +2482,9 @@ They had looked up and seen what it was. There were men on the ground, and the b
 
 "You wait."
 
-She had her arm up. She had said *double*, and there it was, rammed. She was known for it. Any fool can fire a gun; and the brass came on, edgeways, down that slope of light, with its knees going up and down, seventy yards and sixty-eight, and it came to the first of the red ones and moved her to one side.
+She had her arm up. She had said *double*, and there it was, rammed. She was known for it. Any fool can fire a gun. And the brass came on, edgeways, down that slope of light, with its knees going up and down, seventy yards and sixty-eight, and it came to the first of the red ones and moved her to one side.
 
-They did better than you would have thought. It does not mind being burned. But there was a big raw-boned brother in the row who had got his stave right down on a helm, with the cage broken, and was holding it on with all his weight, as you do with a cork, and that white stuff ran down inside by the grille. It walked him backward. It had got him by the shoulder, and the shoulder was gone, and he held it there — and there was a crack. It was a sharp, small, silly noise. It was just such a one as she had heard every winter of her life. *Tuppence*, she thought. The thing had stopped with its foot in the air. "*Peggy Strand*," it said, and folded up.
+They did better than you would have thought. It does not mind being burned. But a big raw-boned brother in the row had got his stave right down on a helm, with the cage broken, and was holding it on with all his weight, as you do with a cork, and that white stuff ran down inside by the grille. It walked him backward. It had him by the shoulder, and the shoulder went, and he held it there — and something cracked. It was a sharp, small, silly noise, just such a one as she had heard every winter of her life. *Tuppence*, she thought. The thing had stopped with its foot in the air. "*Peggy Strand*," it said, and folded up.
 
 She put that away. She had nowhere to put it, and it went in on the heap with all the rest.
 
@@ -2470,9 +2496,9 @@ She put that away. She had nowhere to put it, and it went in on the heap with al
 
 "Any one of you puts a light to that I'll break his arm," said Kit.
 
-For they were in front of it. You could not get a hat between them. If she let go this minute, at this range, it would open out to about four yards wide, and it would take every one of those red backs first, and what was left over might scratch the plate. It wanted to be when they were down. That was all that it wanted, there was no harm in knowing it; it wanted nothing between her and the brass but air. So she stood on that platform with her arm up in the air and she waited for them to be killed. She watched it. She did not think that it would be right to look somewhere else. They went by ones and by twos, and none of them ran. Some had their eyes shut. There were fifteen, and there were nine. They were all screaming at her behind, she could hear it on the one side, somebody was calling her a name that she had not been called before, and Bede had sat down on the platform with his ears held in both hands. Fifty yards. She could see the bells, and the straps. There were five. She could see how they had each of them been buffed for the occasion, with a cloth, round and round. There were two, and there was one.
+For they were in front of it. You could not get a hat between them. If she let go this minute, at this range, it would open out to about four yards wide, and it would take every one of those red backs first, and what was left over might scratch the plate. It wanted to be when they were down. That was all that it wanted, there was no harm in knowing it — it wanted nothing between her and the brass but air. So she stood on that platform with her arm up in the air and she waited for them to be killed. She watched it. She did not think that it would be right to look somewhere else. They went by ones and by twos, and none of them ran. Some had their eyes shut. There were fifteen, and there were nine. They were all screaming at her behind, she could hear it on the one side, somebody was calling her a name that she had not been called before, and Bede had sat down on the platform with his ears held in both hands. Fifty yards. She could see the bells, and the straps. There were five. She could see how they had each of them been buffed for the occasion, with a cloth, round and round. There were two, and there was one.
 
-He was at the near end. He had got a man by the collar and he was dragging him, going backward, sitting down and getting up. It was Trooper Somebody, with no feet. You could see the red heels. He only wanted about four yards more to be out of it. He looked over his shoulder to see how far it was, and he saw her, up there, with her arm in the air, and he saw the guns, one at each side of her. He had a very young sort of face.
+He was at the near end. He had a man by the collar, and was dragging him, going backward, sitting down and getting up. It was Trooper Somebody, with no feet. You could see the red heels. He only wanted about four yards more to be out of it. He looked over his shoulder to see how far it was, and he saw her, up there, with her arm in the air, and he saw the guns, one at each side of her. He had a very young sort of face.
 
 He tried to be quick. She did see that. He would have hated to keep people waiting.
 
@@ -2488,9 +2514,9 @@ It is a tin, with a wooden bottom to it, and it has forty-one balls in it about 
 
 The two went off together. They came back on their trails as if somebody had kicked them, and she could see nothing, only the inside of her own eyes, and she stood in the reek and heard it arrive. It went on for some time. Then the wind took hold of the smoke and drew it off to one side, and there was a hole.
 
-It went from the hay-wagon to the butt. They had been in three ranks, and edgeways on, and she had never had such a shot in her life. There was nothing standing in it. They were in heaps, with their legs going. Some had been opened down the front like cupboards, and there was that lilac light coming up, all over, out of the rails, and they were telling people who they were.
+It went from the hay-wagon to the butt. They had been in three ranks, and edgeways on, and she had never had such a shot in her life. Nothing was standing in it. They were in heaps, with their legs going. Some had been opened down the front like cupboards, and there was that lilac light coming up, all over, out of the rails, and they were telling people who they were.
 
-"*Ann Tarry*," said one. It lay on its back with no arms. It was as civil as if she had asked. "*Whistler Dow*." "*Rose*." "*John Ames, off the Flume boats*." There was one who had walked on another few yards by itself. It had been cut in two at the belt, and only not come apart. She knew it by a dent. It had been going to sell her a pig. "*Will Hatherley*," it told her, and sat down on a rail, and slid off. "*Mary Ashby*." "*Mary*." "*I'm Mary, too*." You would have said that they were at a party.
+"*Ann Tarry*," said one. It lay on its back with no arms. It was as civil as if she had asked. "*Whistler Dow*." "*Rose*." "*John Ames, off the Flume boats*." One had walked on another few yards by itself. It had been cut in two at the belt, and only not come apart. She knew it by a dent. It had been going to sell her a pig. "*Will Hatherley*," it told her, and sat down on a rail, and slid off. "*Mary Ashby*." "*Mary*." "*I'm Mary, too*." You would have said that they were at a party.
 
 It was five-and-forty, if it was one. There was nobody in red in it at all.
 
@@ -2504,9 +2530,9 @@ And the rest of them had not so much as turned their heads. They came on over th
 
 The Justiciar had got round to the Factor.
 
-She had it in bits, between the smoke and the swab. It was right over on the other side, by the foot of the bank, where that shed had its lamp in the window, and there was a clerk in there. She could see his head. He was writing.
+She had it in bits, between the smoke and the swab. They were right over on the other side, by the foot of the bank, where that shed had its lamp in the window. She could see the clerk's head. He was writing.
 
-There was one that always stood by her, a pace behind, to see that nobody jogged her arm. It had stepped in front. He had no quarrel with it. He had walked up to it with his coat still smoking and his sword in his left hand; he had lost his hat, and the line was coming round after him by the coal, he had the half of a minute, perhaps. He touched it on the neck, where the bell is held to the collar by a pin.
+One of the brass always stood by her, a pace behind, to see that nobody jogged her arm, and it stepped in front. He had no quarrel with it. He walked up to it with his coat still smoking and his sword in his left hand and no hat, and the line was coming round after him by the coal; he had the half of a minute, perhaps. He touched it on the neck, where the bell is held to the collar by a pin.
 
 "Lacquer," said the Justiciar.
 
@@ -2522,7 +2548,7 @@ It put out a hand for his breast. He was not there. It tore the sleeve off him.
 
 "Pin," said the Justiciar.
 
-It was not much of a stroke. It went in where the other two had, and something flew off, and tinkled, and the bell came over backward on its strap. There was the stalk in there, and the cup. There was wet sand running out of it. That was One-Seventeen. She had had it stood against a wall by itself since the Erg, with its mouth stopped, so as to be asked. It had hold of the edge of the music-stand. "*Jessamy Bright*," it said, in a small dry voice. "*Thank you.*" And it went down on the keys.
+It was not much of a stroke. It went in where the other two had, and something flew off, and tinkled, and the bell came over backward on its strap. You could see the stalk in there, and the cup, and wet sand running out. That was One-Seventeen. She had had it stood against a wall by itself since the Erg, with its mouth stopped, so as to be asked. It had hold of the edge of the music-stand. "*Jessamy Bright*," it said, in a small dry voice. "*Thank you.*" And it went down on the keys.
 
 They were all over the ground. She got down on her knees at once, to pick them up. She had her back to the coal-stage. She had put up her green glasses, to see better, and she was feeling about in the cinders, and hanging them again upon her finger, in the right order. She heard the feet. She had known them for years, every one of them, by number. She looked round.
 
@@ -2538,11 +2564,11 @@ It had been told to go to where the paper was, and it did. So did the one behind
 
 "This one, miss. Number Two. She's weeping. Look." He had been put to hold the bucket. He had his face close up to the breech, with his big ears black against the light, and he was pointing, not liking to touch. There was a bit of something at the vent. It was a thread of smoke, no more than you get from a wick; it came, and left off, and it came. There was some wet with it. "There's a letter about it," said Bede. "Mr Judd told me. It was in that letter that the lady had. She put her hand on the floor."
 
-They had loaded. They had one can left to each gun, and that was to be all of it, for everything else was on the carts. There was a hundred and more of that brass still walking. It had gone round by the shed, and he was coming back. She could see him in front of it, on the fifth road, with one white arm, stepping over the rails. He was bringing it straight at them down the middle, for there was nothing else in the yard that he could be sure of its not treading on. He looked quite tired.
+They had loaded. They had one can left to each gun, and that was to be all of it, for everything else was on the carts. A hundred and more of that brass was still walking. It had gone round by the shed, and now the Justiciar was coming back. She could see him in front of it, on the fifth road, with one white arm, stepping over the rails. He was bringing it straight at them down the middle, for there was nothing else in the yard that he could be sure of its not treading on. He looked quite tired.
 
 Kit laid her palm on the breech.
 
-She could not feel it with that. There was too much on it, there was a finger's thickness of lint and rag and Dilys Pennick's goose-grease. She put her cheek down. It was as hot as a loaf. It ought to be; but something in there was not heat, a sort of a flutter, a long way in, like a moth in a lamp-glass. That was the bush of the vent. It had been let in new at the Cutting. She could have told you to an inch where the crack ran. It would stand it. It would very likely stand it. It had stood one double.
+She could not feel it with that, through a finger's thickness of lint and rag and Dilys Pennick's goose-grease. She put her cheek down. It was as hot as a loaf. It ought to be — but something in there was not heat, a sort of a flutter, a long way in, like a moth in a lamp-glass. That was the bush of the vent. It had been let in new at the Cutting. She could have told you to an inch where the crack ran. It would stand it. It would very likely stand it. It had stood one double.
 
 There were three people on either side of that wheel. There was a boy of fourteen with his nose against it.
 
@@ -2558,7 +2584,7 @@ So she knelt down there, on the right-hand side, with her good ear to it, and Co
 
 "Sorry, my old love," said Kit to Number Two, and leaned over, and put it to her.
 
-She did hear Eight go. She was always sure of that. And there was a gun on this side as well, there was a great deal of a gun, she had all her weight against the wheel of it; but it did not go out at the front. It went *up*. The bush came out like the cork from a bottle, past her ear, and she never saw where that got to. And there was a noise of tearing, and what came after it was only a flame. It was blue. It stood up out of the top of the breech as straight as a poplar tree, and roared, and then it lay over on its side, along the wheel, where she had got both of her arms.
+She did hear Eight go. She was always sure of that. And she had a gun on this side as well, a great deal of a gun, with all her weight against the wheel of it; but it did not go out at the front. It went *up*. The bush came out like the cork from a bottle, past her ear, and she never saw where that got to. Something tore, and what came after it was only a flame, a blue one. It stood up out of the top of the breech as straight as a poplar tree, and roared, and then it lay over on its side, along the wheel, where she had both of her arms.
 
 There was goose-grease on them to the elbow. Dilys had been generous.
 
@@ -2590,7 +2616,7 @@ They had come to the second road. They were walking on their own dead, to do it,
 
 *Tuppence*, she thought.
 
-It had come up off the heap by itself. She had not sent for it. There was a brother with raw bones, leaning on a stave, and it went *crack*. She thought, *It doesn't like the hot*. Well, it doesn't. No more it does. You never stand your glass by the stove. You never put it on cold, and turn the wick up, and walk away; you would hear it go before you had got to the door, and she had been told that by her father, before she could see over the counter, every winter of her life until he died —
+It had come up off the heap by itself. She had not sent for it. There was a brother with raw bones, leaning on a stave, and it went *crack*. She thought, *It doesn't like the hot*. Well, it doesn't. No more it does. You never stand your glass by the stove. You never put it on cold, and turn the wick up, and walk away. You would hear it go before you had got to the door, and she had been told that by her father, before she could see over the counter, every winter of her life until he died —
 
 She put up her head.
 
@@ -2622,7 +2648,7 @@ And she had done the sum before she could help it. Four hundred casks, and it wa
 
 That was when she saw the arm.
 
-It was out in the yard. She had it down the side of the barrel, where you do not look, as a rule; past the front of the brass; right out between the third road and the fourth, among those heaps. There was a stout old party sitting up against a wheel. She had seen him walked on. He had not got any legs that would be of use to him, but he had got his back against the hay-wagon, and there was egg on his collar. There was another, by him, going along on his elbows. There were two holding hands. That would be four. She could see four. It was low, out there. It ran down to there from both sides. It was where she would have looked for it to lie, if she had spilled something.
+It was out in the yard. She had it down the side of the barrel, where you do not look, as a rule — past the front of the brass, right out between the third road and the fourth, among those heaps. The stout old party was sitting up against a wheel. She had seen him walked on. He had not got any legs that would be of use to him, but he had got his back against the hay-wagon, and there was egg on his collar. Another one, by him, was going along on his elbows. Two were holding hands. That would be four. She could see four. It was low, out there. It ran down to there from both sides. It was where she would have looked for it to lie, if she had spilled something.
 
 She had turned her head, to see whether anybody else had seen. The Justiciar was looking straight at her.
 
@@ -2658,7 +2684,7 @@ The brass had started to get up. There were sixty of them on their feet in no ti
 
 She could smell it now. They could all smell it. It had come down the slope after the casks, for that is how it is with oil, it lets everybody else go first. It was in no hurry. It slid in between the rails, and filled up between the one sleeper and the next, and when it had filled those it went on. It went in under the hay-wagon. It had stars in it. She saw the old party lift his hand up out of it, and smell his fingers.
 
-There was a light, over there, that was all out of true. That was the shed. It had had its front stove in, and it was leaning, and there was the window, and there was a lamp still burning in the window, on a ledge, with a green shade on. It was a good lamp. It would have been one of Pratt's. And the oil had come round by the corner, as if it had been asked for, and in under the door, and it stood there, going up the leg of the table.
+A light was burning over there, all out of true. The shed had had its front stove in, and was leaning, and in the window, on the ledge, under a green shade, the lamp was still lit. It was a good lamp. It would have been one of Pratt's. And the oil had come round by the corner, as if it had been asked for, and in under the door, and it stood there, going up the leg of the table.
 
 *No naked light beyond this board*, thought Kit.
 
@@ -2668,19 +2694,19 @@ There was a light, over there, that was all out of true. That was the shed. It h
 
 It does not go off. People think that it will. That is gas that does that.
 
-It was blue, to begin with, and very low. It came out at the door of that shed like a cat, and looked about, and ran along the edge of things, and then it went across the yard to the platform faster than anybody could have run; and it stood up.
+It was blue, to begin with, and very low. It came out at the door of that shed like a cat, and looked about, and ran along the edge of things, and then it went across the yard to the platform faster than anybody could have run — and it stood up.
 
-She was lying on her face behind the wheel, with the Justiciar's arm across the back of her neck, and she saw her own shadow on the stone in front of her like a thing cut out with scissors. She heard the breath go in. The whole of the night went by over her, inward, with hats in it. The paint got up off the barrel of Number Eight in one long blister, and she could smell her hair. It roared. She had been in one fire, when she was a girl, the time that Lacey's went, and they had stood out in the road in their nightgowns, and *that* had been a hundred and ten gallons. This was fourteen thousand. It went up from the coal to the tower, and from the bank to her feet, in one piece, with a sort of a waist to it, higher than you could tip your head. It had a colour. You would have known it anywhere. It was the clearest, steadiest, whitest yellow, that did not stink, and hardly smoked; she had been selling it across a counter since she was nine years old. *That's proper*, she thought. *That's best winter. You could read by that.* They were reading by it at Hollin Cross, that night, she heard, five-and-twenty miles off. They had come out in the street with a newspaper.
+She was lying on her face behind the wheel, with the Justiciar's arm across the back of her neck, and she saw her own shadow on the stone in front of her like a thing cut out with scissors. She heard the breath go in. The whole of the night went by over her, inward, with hats in it. The paint got up off the barrel of Number Eight in one long blister, and she could smell her hair. It roared. She had been in one fire, when she was a girl, the time that Lacey's went, and they had stood out in the road in their nightgowns, and *that* had been a hundred and ten gallons. This was fourteen thousand. It went up from the coal to the tower, and from the bank to her feet, in one piece, with a sort of a waist to it, higher than you could tip your head. It had a colour. You would have known it anywhere. It was the clearest, steadiest, whitest yellow, that did not stink, and hardly smoked. She had been selling it across a counter since she was nine years old. *That's proper*, she thought. *That's best winter. You could read by that.* They were reading by it at Hollin Cross, that night, she heard, five-and-twenty miles off. They had come out in the street with a newspaper.
 
 She got her head up. She had to. She put it round the wheel, with her eyes nearly shut.
 
 They were walking.
 
-They were still walking. They were in it to the waist, there might have been a hundred of them, with their arms down at their sides and it streaming up off their shoulders. They were at twelve yards. They were at ten. They had been asked to fetch something. She could see the bells going from yellow to straw, and from straw to brown, and there was that light in behind the bars, getting up, and getting up, lilac and blue and a dreadful sort of a white, until you could see every one of them from inside, all the ribs and the rivets, like a street with the lamps lit; and she thought, *Oh, go on, go on*, and she thought, *I'm sorry*, and there was one of them went.
+They were still walking. They were in it to the waist, there might have been a hundred of them, with their arms down at their sides and it streaming up off their shoulders. They were at twelve yards. They were at ten. They had been asked to fetch something. She could see the bells going from yellow to straw, and from straw to brown, and there was that light in behind the bars, getting up, and getting up, lilac and blue and a dreadful sort of a white, until you could see every one of them from inside, all the ribs and the rivets, like a street with the lamps lit — and she thought, *Oh, go on, go on*, and she thought, *I'm sorry*, and there was one of them went.
 
 *Tink.*
 
-It was the front rank, on the left. There was the one beside it. And then it ran, it ran away along the line from both ends, exactly as it did on the top shelf when the dray had gone by, *tink*, and *tink-tink*, and faster than you could hear; and they stopped. They all of them stopped. They were standing there in the fire with the one foot forward. And they said who they were.
+It was the front rank, on the left. There was the one beside it. And then it ran, it ran away along the line from both ends, exactly as it did on the top shelf when the dray had gone by, *tink*, and *tink-tink*, and faster than you could hear — and they stopped. They all of them stopped. They were standing there in the fire with the one foot forward. And they said who they were.
 
 They did it all together, and it was not loud. They were only telling somebody, as you would at a door. "*Harry Stote*," they said, and "*Ellen Tite*," and "*Widow Pascoe*," and "*Tam*"; they said "*Josiah Crewe, wheelwright*," and "*Bessy*," and "*Dor'thy Marsh from the Malting*," and "*Mother*," and "*Little Ned Oakes*," and "*I'm Lucas's Sal*," and "*Anthony John Beech*," and "*Me*"; there were old ones, and there were some who had had to think, and it went up out of there with the sparks. She heard it all with the one ear. She did not get above a dozen of them. She has always been sorry for that. There would have been somebody, once, who would have given their two hands to be stood where she was.
 
@@ -2716,7 +2742,7 @@ A small man was coming along by the edge of the fire with no eyebrows and one sl
 
 "It was ninety-one," said Kit.
 
-She thought it out. She had to take it slowly. It was nineteen hundred and twenty sovereigns' worth, at four pence, and she had got him for that. It was robbery. She would have given it twice.
+She thought it out. It was nineteen hundred and twenty sovereigns' worth, at four pence, and she had got him for that. It was robbery. She would have given it twice.
 
 She would tell him. She would say it across a counter. She would say, *you're quits, my lad*, and he'd want to know what she gave.
 
@@ -2734,9 +2760,33 @@ He was shaking the bottle. It was linseed and lime-water, half and half. He was 
 
 She had thought that she was not going to. She put her forehead down on his shoulder; it was just there, and he held quite still, and let it be.
 
-It had burned down by then to a red floor. The roads stood up out of it, in ridges. It was as warm as a kitchen right along that platform, and people had come in to it from all over the yard, black coats and drivers and cooks, and sat down in rows with their legs hanging. Nobody was giving orders. There was an engine gone. Somebody had seen her go, with nothing behind her, westward, and a woman on the footplate in a muffler, with a paper. Nobody had thought to send after. And a man in a leather apron had got down off the tail of the last truck, and was going about on the hot cinders, bent double, turning things over with a stick.
+It had burned down by then to a red floor. The roads stood up out of it, in ridges. It was as warm as a kitchen right along that platform, and people had come in to it from all over the yard, black coats and drivers and cooks, and sat down in rows with their legs hanging. Nobody was giving orders.
 
-He had a box with him. It was on a strap, with one leg to stand on, and a handle, and there was a little boiler slung under it no bigger than a teapot. You would have looked for the monkey.
+There was one bit of the wall that had nobody by it. That was where Trooper Nye had set down Mr Ede; and about a yard along from him a man was sitting in a green coat, with his knees up. He was fifty or so, with a face like a keeper's. They had gone up the tower for him in the first minute, a dozen of the First, to kill him, and he had put his gun away in its case, and had his cap off, all ready; and then the noise had started behind them. And somebody who did not know who he was had shouted at him to take hold of a pair of legs, and he had been carrying people ever since. They all knew who he was by now. No one had laid a finger on him, and no one had sat down there. He had the half of a pie in a cloth. He had got it open on his knee, and could not seem to think what came next.
+
+"I was told I'd see him very well," he said, when he saw Kit looking.
+
+Miss Carrow came along by the wall. She had on that muffler, and one green glove, and she was going from one to the next of them and stooping down. "Have you seen Mrs Lathom?" she was saying. "In a fur. She's rather deaf." Nobody had liked to tell her. She had got as far as the gap, and she stopped. The man in the green coat had stood up, with his pie. She did not look at him. She was looking at a hat, that somebody had put straight.
+
+"Did he get to the end of it?" she said.
+
+"No, ma'am," said Trooper Nye.
+
+"But it was *finished*."
+
+"Yes, ma'am. The Justiciar did it. He'd only the one line to go."
+
+You could see her take that in, and go through it. She was a person who did. Then she had pushed up her sleeve. There was something in pencil on the edge of the cuff, and she wetted her thumb, and began rubbing.
+
+"What's it for, Ysolde?" said somebody.
+
+It was a man in a leather apron, a broad, slow man, out on the hot cinders with a stick. He had been going about there bent double, turning things over, and he had stood up. He was not angry. He might have been asking it about a washer. She lifted that clever brown face to him with her mouth open; she had never been asked a thing in her life but she was pleased to say; and it did not come. She looked for it. She looked at the hat, and along the platform at the legs hanging down, and out over the red.
+
+"I've a *figure*, Garret," said Ysolde Carrow.
+
+He went on waiting. She pulled down the sleeve, and did up the button, and walked away from them all toward the tower, rather fast. By and by they heard an engine go, westward, with nothing behind her. Somebody had seen a woman on the footplate in a muffler, holding a paper. Nobody thought to send after.
+
+He got up by the ramp, when he had done looking after that, and he had a box with him. It was on a strap, with one leg to stand on, and a handle, and there was a little boiler slung under it no bigger than a teapot. You would have looked for the monkey.
 
 "Still standing," said Garret Tull to the Justiciar. He got it down off his shoulder. "I'd not finished it. I've not tried it on but the one. You'll have heard them give their names? It's all they've time for. They break, d'you see, and it's out in the one go, bang." He had a lump of glass in his apron. It had a crack right through, and there was hardly any light to it. He felt about him for something to bed it in. The Justiciar had had that bit of grey in his bad hand since Slag-Town, and had got it out at last with the tweezers, and he held it across. Tull looked at it, and at him. He bedded the glass down in the top, in that, and screwed it down with his finger and his thumb. "Somebody was *pressed*, to make that. I can't undo it. But I can let it out slow." And he opened a tap, by about the width of a hair.
 
@@ -2760,7 +2810,7 @@ Nobody liked to say anything. "Well, that's a weight off," said a driver, by and
 
 He did forty-one.
 
-There were not any more than that with enough left in them. He went over the whole of that field for them, on his knees, and he brought them in a few at a time in his apron, and it took until it got light. And they sat there in the ash, and heard them out. You would not have got those men to sit still for a sermon. "*Rose*," said the next one, "*and I never did like her, and I'm glad I've said so*", and a girl wanted it known that it had been her who broke the jug, and there was the old fellow with the pig, Will Hatherley, and he got her sold. He got eleven for her. Whistler Dow gave his name, and then he whistled. It had about six bars to go. It was the miller's daughter, and he had it right, right down to the turn at the end, and Kit had to look at the sky.
+There were not any more than that with enough left in them. He went over the whole of that field for them, on his knees, and he brought them in a few at a time in his apron, and it took until it got light. And they sat there in the ash, and heard them out. You would not have got those men to sit still for a sermon. The old fellow with the pig was Will Hatherley, and he got her sold. He got eleven for her. Whistler Dow gave his name, and then he whistled. It had about six bars to go. It was the miller's daughter, and he had it right, right down to the turn at the end, and Kit had to look at the sky.
 
 "*Can I get down now?*" said one. It was a small voice. You could not have told the age of it.
 
@@ -2778,7 +2828,7 @@ There was one that he had to take a long time over. It was a woman. There was a 
 
 "She never told us about the lid," he said to them. He was crying. "I've been wondering and wondering. She never got to the *lid*."
 
-It was the best thing that had come out of that whole war. She has heard men say so. There were some of them laughing, along there, with their arms round each other's necks. And Garret Tull was on his knees in the middle of it, with that lens in his eye, and his hand on the tap, and the sweat had made two clean lines down his face, and he looked as people do who have been told that the child will live. He had made a thing. It had never cost anybody a farthing.
+There were some of them laughing, along there, with their arms round each other's necks. And Garret Tull was on his knees in the middle of it, with that lens in his eye, and his hand on the tap, and the sweat had made two clean lines down his face, and he looked as people do who have been told that the child will live.
 
 He had got to the last. The edge of the plain was grey. It had been hot, that one, and it was in three bits, and he had to hold them together with his palm. It would not say its name. "*Oh, dear*," it said. "*Oh, my back.*" It was a man, not young. He had come in from something. "*Well, that's that lot shifted. I'll have a sit-down now, if it's all the same to you.*"
 
@@ -2903,7 +2953,7 @@ The horses would not come into the yard.
 
 They were four greys, and they had done five-and-twenty miles since midnight, and at the place where the grass left off and the black began they stopped of their own accord and stood blowing, with the steam going up off them into the sun. So the carriage waited there, at the edge, as a doctor's does at the end of a lane. It had no device on the door. The coachman got down, and offered his arm, and was thanked for it; and a stick came out, and felt about for the ground, and then one foot, and after some thought the other.
 
-Aurelian had been at the far end of the third row since it got light, trying to find a name for somebody. He stood up. He had known for the last hour that it could not be far off, because the jolting had gone out of his chest; and he saw a small old man in a dark coat and a soft hat coming toward him over the cinders, by himself, looking neither at the rows nor at the engines nor at the bank. He was looking at Aurelian.
+Aurelian had been at the far end of the third row since it got light, trying to find a name for somebody. He stood up. He had known for the last hour that it could not be far off, because the jolting had gone out of his chest — and he saw a small old man in a dark coat and a soft hat coming toward him over the cinders, by himself, looking neither at the rows nor at the engines nor at the bank. He was looking at Aurelian.
 
 "They've burned your coat," said Casimir Vaelen.
 
@@ -2959,13 +3009,23 @@ In the seventh row he came to a neat one. Somebody had folded the blanket in und
 
 Aurelian gave it his consideration. "It's very kind, sir," he said.
 
-The old man did not answer. He had seen that a hand had been left outside the blanket, the left, and that there was a bit of black silk round the wrist. It had gone stiff. He asked whose that was. It was the courier's, Aurelian told him; he had it back when the thing had been read, so that they should know at the office. "Oh, well, then," said Casimir, and he gave Binns his stick, and got down. He did it one knee at a time, and nobody dared to help. He would not have a knife. He sat back on his heels in the grass, in the sun, with that grey hand in his lap, and picked at the knot; the boy had pulled it tight with his teeth; and he had three fingers to do it with, and it took so long that one of the greys could be heard to stamp, away at the edge of the grass. It came undone. He smoothed it out over his knee, and rolled it, and put it into the satchel, with the three letters.
+The old man did not answer. He had seen that a hand had been left outside the blanket, the left, and that there was a bit of black silk round the wrist. It had gone stiff. He asked whose that was. It was the courier's, Aurelian told him; he had it back when the thing had been read, so that they should know at the office. "Oh, well, then," said Casimir, and he gave Binns his stick, and got down. He did it one knee at a time, and nobody dared to help. He would not have a knife. He sat back on his heels in the grass, in the sun, with that grey hand in his lap, and picked at the knot — the boy had pulled it tight with his teeth — and he had three fingers to do it with, and it took so long that one of the greys could be heard to stamp, away at the edge of the grass. It came undone. He smoothed it out over his knee, and rolled it, and put it into the satchel, with the three letters.
 
 "Was he in time?" said Casimir. "The courier?"
 
 "By forty-five days."
 
 "I'm so glad. I should have hated him to have had it all for nothing." Then one could see him do the sum, and get as far as the Rootday, and a brass key, and stop there. "*Nothing further*," he said. "Well, no. Of course not. It isn't a thing that one would care to say by chime." He laid the hand back as he had found it. "Do you know, I thought, when I'd let it go, what a great way it was to send a boy," he said. "And I couldn't call after him. He'd gone."
+
+He had stayed where he was, on his knees, looking at the neat fold in the blanket.
+
+"Had he anybody?" he said. "This one?"
+
+"There is a mother, I believe, sir. She's deaf. He used to read her the paper of an evening, and she got it up through the table."
+
+"Then who reads it to her now?" said Casimir.
+
+Aurelian did not know. Binns did not, either; and it turned out that nobody had ever thought to ask him where she lived. The old man got himself to his feet, by way of the stick, and felt about in his waistcoat for a pencil, and turned back his cuff, and wrote on that, and stood there reading over what he had put.
 
 The last person whom he spoke to was alive. She was sitting on the trail of a gun, in a cap too large for her, with her two arms laid out in front of her in lint. He stood in front of her with his hat against his chest. He told her that he had been wondering what it was worth, the oil.
 
@@ -2975,7 +3035,11 @@ She had looked at him for some time before she seemed to see that it was a perso
 
 "I don't know, sir."
 
-"I should think that I am," said Casimir; and he felt for a pencil, and wrote it on his cuff. Then he bent, and looked at the ends of the bandages. "That's a flat knot, on the outside," he said, with pleasure. "I taught him that."
+"I should think that I am," said Casimir. "And they've none of it, up there? On the wall?"
+
+"No, sir. That was their winter."
+
+"Dear me. Then it isn't money that they want, is it?" he said. "It's oil. I'll see to that." And he had out the pencil again, and put it down upon the cuff, underneath the other. Then he bent, and looked at the ends of the bandages. "That's a flat knot, on the outside," he said, with pleasure. "I taught him that."
 
 ---
 
@@ -2983,9 +3047,9 @@ The box of the carriage was six feet by five. It was buttoned in grey cloth that
 
 The column had taken the road in front, at the second hour of the afternoon, without a drum. One heard it through the floor. Behind the carriage came the wagons and what was left of the guns, and behind that Cold Harbour lay down until it was only a dark place on the plain, with a tower.
 
-His own box had been saved off the second of the trains. The old man had it open on his knees. He had stowed the razor, and the day-book, and had been a good while admiring a pair of socks; and he drew out something wrapped in a clean handkerchief, and undid it, and it was the pistol.
+His own box had been saved off the second of the trains. The old man had it open on his knees. He had stowed the razor, and the day-book, and had been a good while admiring a pair of socks — and he drew out something wrapped in a clean handkerchief, and undid it, and it was the pistol.
 
-"That's Osmund's," said Casimir. He tilted it to the window, to see the letters on the plate. "I gave him that. I was there when they cut the *K*. He told the man that it leaned." He turned it over. He had been brought up in the country, and was not afraid of such things. He put his thumb to the catch, and broke it, and looked to see whether it was loaded, and closed it again with a small sound like a tongue against the teeth. "It ought not to be lying about with your socks. It's a lonely road, isn't it? You'd better have it by you." There was a pocket in the door, for maps. He leaned over, across Aurelian, on the side of the good hand, and slid it down in there with the butt uppermost; and had it out again, and turned it the other way about, so that one had only to let one's arm drop.
+"That's Osmund's," said Casimir. He tilted it to the window, to see the letters on the plate. "I gave him that. I was there when they cut the *K*. He told the man that it leaned." He turned it over. He had been brought up in the country, and was not afraid of such things. He put his thumb to the catch, and broke it, and looked to see whether it was loaded, and closed it again with a small sound like a tongue against the teeth. "It ought not to be lying about with your socks. It's a lonely road, isn't it? You'd better have it by you." There was a pocket in the door, for maps. He leaned over, across Aurelian, on the side of the good hand, and slid it down in there with the butt uppermost — and had it out again, and turned it the other way about, so that one had only to let one's arm drop.
 
 "There," he said. "Now, where did she put the spoons?"
 
@@ -3015,13 +3079,13 @@ Only his father's was so small, and it had a light in it. One forgot that. In th
 
 "Yes," said Casimir. He bent his head over, and began to wind.
 
-He did it very badly. He had never been any good at it. He went round, and across, and lost his place, and he put a thing at the end that he believed to be a flat knot; and it would be off by midnight. Aurelian did his father's afterward. He could do them properly now with the left hand; and he looked at the one that he had been given, and did it like that, so that they should match.
+He did it very badly. He had never been any good at it. He went round, and across, and lost his place, and he put a thing at the end that he believed to be a flat knot — and it would be off by midnight. Aurelian did his father's afterward. He could do them properly now with the left hand; and he looked at the one that he had been given, and did it like that, so that they should match.
 
 ---
 
 "I couldn't have done it, you know," said Casimir. "Not without."
 
-The lamp had not been lit. They were going at a walk. Outside there was the plain, with some of the snow left on it, and the road, and the noise of a great number of people not talking; and in there it was nearly dark, and quite warm, and the rug was over both of them.
+The lamp had not been lit. They were going at a walk. Outside there was the plain, with some of the snow left on it, and the road, and the noise of a great number of people not talking — and in there it was nearly dark, and quite warm, and the rug was over both of them.
 
 "Without what, sir?"
 
@@ -3043,7 +3107,7 @@ He had moved a little closer. He had always felt the cold.
 
 A wheel went into a rut, and came up.
 
-"I'd never thought of it. I'd never once thought what it was that you had been carrying about. You've breathed off the top ever since you were nine years old, so as not to put me out. Did you think I didn't know? And there it was, read, and done with, and nobody the worse, and it was off your chest. And you had just taken a good long breath of air, like anybody. Like a boy who's got out of school." He had found the hand, under the rug, the bad one; he had it in both of his. "I sat down on the mounting-block and cried like a tap. The ostler thought that I was ill. I told him, it's my son. I said, he's quite happy about it."
+"I'd never thought of it. I'd never once thought what it was that you had been carrying about. You've breathed off the top ever since you were nine years old, so as not to put me out. Did you think I didn't know? And there it was, read, and done with, and nobody the worse, and it was off your chest. And you had just taken a good long breath of air, like anybody. Like a boy who's got out of school." He had found the hand, under the rug, the bad one — he had it in both of his. "I sat down on the mounting-block and cried like a tap. The ostler thought that I was ill. I told him, it's my son. I said, he's quite happy about it."
 
 It had got too dark to see his face, except what the threads lit of it, underneath, the corner of the jaw, and an ear. It was wet. Aurelian knew the look he wore for the bench, and the one for the sick, and how he looked when he thought himself alone and had his head on one side, listening, with his lips moving a little, saying *yes*, and *I know*, and *I know, my dears*. He had never seen this. It was as though someone had gone through a shut house and taken the cloths off.
 
@@ -3053,7 +3117,9 @@ He had only to open his mouth.
 
 It was open. He found that he had gone in by the nose already, and that there had been a stop. He had the first of them there. It had been there since eleven minutes to midnight, as plain as a stone in the mouth, and as round, with three behind it, and this time nobody was going to come over the top of anything. One old man was sitting there in the dark with his head turned. He had heard the breath, and he was waiting. He was not even anxious. He had his face all ready to be pleased.
 
-It was seventeen hours late. It would alter nothing. What was read was read, he had said so himself, through a slot, to a clerk: *Not by anybody*. It could not be lodged. It could only be told to him. He would believe it, for he had never yet doubted a thing that Aurelian said. He would say *Oh*, and he would say *Quite right*, and it would go out of his face from the top to the bottom. And would he turn the horses round?
+It was seventeen hours late. It would alter nothing. What was read was read, he had said so himself, through a slot, to a clerk: *Not by anybody*. The reader may wait for as long as he likes; but he must be there to do it. Aurelian had had eleven minutes in hand, with two thousand people holding their breath for him, and he had taken hold of a wheel, and got down. A young man had been leaning on the lantern-pole, dead, and he had not cared to have him jostled.
+
+So it could not be lodged. It could only be told to him. He would believe it, for he had never yet doubted a thing that Aurelian said. He would say *Oh*, and he would say *Quite right*, and it would go out of his face from the top to the bottom. And would he turn the horses round?
 
 He might. He very well might, and go home, and tell them.
 
@@ -3077,13 +3143,13 @@ Ilias Marren sat down across from them, with his knees drawn in, and the kettle 
 
 "And he tells me that you told him to stand back from the lantern," said Casimir. "I shan't forget that. I don't suppose that you'd any idea what it was you were doing. But there might have been the two of us gone, you know, like *that*."
 
-Aurelian had told him it at supper. He had offered it as an example of the man's thoughtfulness. He heard it now, coming back to him across four feet of lamplight in that warm, grateful voice, and he turned his head and looked at Ilias Marren; and Ilias Marren was looking at the lid of the kettle.
+Aurelian had told him it at supper. He had offered it as an example of the man's thoughtfulness. He heard it now, coming back to him across four feet of lamplight in that warm, grateful voice, and he turned his head and looked at Ilias Marren — and Ilias Marren was looking at the lid of the kettle.
 
 So then he knew that as well.
 
 "You'll have some of our loaf," the old man was saying. "And I want you to have the place in the carriage, afterward, when we go home. To the Organum. I should like you to be there. I've so often thought, there's not a soul I could talk it over with who would know how long it had taken. — I dare say you thought it was all for the lawyers, the other night? People do. They think that you have a thing read so as to make it hold. It's nothing to do with that, really. It's so that the other man shall hear how it sounds. You can't tell, on paper. You might go on for ever, thinking that he'd understood you. And then it's read, and he's heard it, and if he can hear that, all the way through, and at the end he only —" He had leaned back. He was smiling at the lamp. "He only —" said Casimir.
 
-They waited for the rest. It caught, once, half-way up, and Aurelian felt it do so under his own breastbone, like a foot that misses a stair; and it went on again, slow, and level, and much deeper down.
+They waited for the rest. It caught, once, half-way up, and Aurelian felt it do so under his own breastbone, like a foot that misses a stair — and it went on again, slow, and level, and much deeper down.
 
 "He's asleep," said Aurelian.
 
@@ -3091,11 +3157,11 @@ They waited for the rest. It caught, once, half-way up, and Aurelian felt it do 
 
 "That I was against it," said Aurelian.
 
-He had not lowered his voice. He noticed that, when it was out, and that he had stopped breathing. It had been said in a box six feet by five. The old man's head had moved on the cushion. The breath hung there, in the pair of them, at the top; and it came down, after a time, on the other side.
+He had not lowered his voice. He noticed that, when it was out, and that he had stopped breathing. It had been said in a box six feet by five. The old man's head had moved on the cushion. The breath hung there, in the pair of them, at the top — and it came down, after a time, on the other side.
 
 "You don't say anything," said Ilias Marren. "I've been to see it more than four hundred times. You never say anything, in any of them. There are ten that I can't account for. I've always been ten out. I hadn't thought it worth mentioning."
 
-He looked at his hands. They had started to go through it by themselves, on the lid of the kettle, a finger and a finger and the thumb; and they came to the last of the ten, and there were none over. It came out. Aurelian saw it come out. Then he picked up a cup, with great care, and began to fill it, and it was full, and it ran over into the saucer, and over the edge of that, and down on to the rug and his good boots, steaming, and he sat there and poured it.
+He looked at his hands. They had started to go through it by themselves, on the lid of the kettle, a finger and a finger and the thumb — and they came to the last of the ten, and there were none over. It came out. Aurelian saw it come out. Then he picked up a cup, with great care, and began to fill it, and it was full, and it ran over into the saucer, and over the edge of that, and down on to the rug and his good boots, steaming, and he sat there and poured it.
 
 "I've forgotten how he takes it," he said.
 
@@ -3103,7 +3169,7 @@ He looked at his hands. They had started to go through it by themselves, on the 
 
 They crossed the whole of the next day at the pace of a man on foot.
 
-There was nothing whatever to look at, and Casimir looked at it with the closest interest, with the window down, and his hat on, and the rug up to his chin. He remarked on a hawk. He wanted to know what a great many people's fathers did, and had a trooper to ride by the door so that he could find out. At noon they pulled up at a carter's halt, which was a chimney, with a woman in it. He explained to her how he liked an egg, and she did it otherwise, and he ate every bit, and told her that he had been wrong about eggs for a hundred years. While he was telling her he cut up Aurelian's toast, into threes, without attending to it, and pushed the plate along.
+There was nothing whatever to look at, and Casimir looked at it with the closest interest, with the window down, and his hat on, and the rug up to his chin. He remarked on a hawk. At noon they pulled up at a carter's halt, which was a chimney, with a woman in it. He explained to her how he liked an egg, and she did it otherwise, and he ate every bit, and told her that he had been wrong about eggs for a hundred years. While he was telling her he cut up Aurelian's toast, into threes, without attending to it, and pushed the plate along.
 
 *When they had stopped for the horses.* They had stopped for the horses. *When it was light.*
 
@@ -3141,7 +3207,7 @@ He said it as a man tells you how he came by his house.
 
 "You were in the passage," said Casimir. "You'd got a drawing of a horse. I'd hardly met you. I was so old, you see, when you came, I had been rather shy of it, and there'd always been somebody to see to you. And you stood on one side to let me go by. You said, *Good morning, sir.* And I thought, *Now, I couldn't leave that*. I thought, if I were tied on to that. I'd never get down as far as the first landing.
 
-"And it answered! You've no idea how it answered. I'd wake up in the night, with all of them at it, and I'd have one foot out of bed; and there would be this small breath, going in and out, down here. It had a cold, as often as not. And I'd think, *Well, I can't go tonight. He's got sums in the morning.* It was always something. You had the measles. You had your examinations, and then you were going to be called; I couldn't very well go before you'd been called; and there was the winter that you were so interested in leases. Thirty years. It's gone like *nothing*." He had turned right round, on the seat, to tell him. His whole old face was alight with it. "You mustn't ever think that I was kept. I've been dreadfully afraid, sometimes, that you'd got hold of that idea. I was never so glad of anything in my life."
+"And it answered! You've no idea how it answered. I'd wake up in the night, with all of them at it, and I'd have one foot out of bed — and there would be this small breath, going in and out, down here. It had a cold, as often as not. And I'd think, *Well, I can't go tonight. He's got sums in the morning.* It was always something. You had the measles. You had your examinations, and then you were going to be called; I couldn't very well go before you'd been called; and there was the winter that you were so interested in leases. Thirty years. It's gone like *nothing*." He had turned right round, on the seat, to tell him. His whole old face was alight with it. "You mustn't ever think that I was kept. I've been dreadfully afraid, sometimes, that you'd got hold of that idea. I was never so glad of anything in my life."
 
 The rain had got heavier. Aurelian sat with his hands before him on the rug. He was as happy as he had ever been, and there was something the matter with him, and it had gone in at the one place. He would have liked to have that drawing. He wondered what had become of it.
 
@@ -3151,7 +3217,7 @@ The rain had got heavier. Aurelian sat with his hands before him on the rug. He 
 
 He gave the sleeve a pat. He yawned, all at once, like a cat, and put his head back into the corner.
 
-Aurelian looked at the lamp. Somebody went by outside, in the wet, leading a horse. After a time it caught, and dropped, and was even; and he had got his mouth open again, he found; and he shut it.
+Aurelian looked at the lamp. Somebody went by outside, in the wet, leading a horse. After a time it caught, and dropped, and was even; and he had got his mouth open again, he found — and he shut it.
 
 "They pinched," said Casimir. He had not opened his eyes. "Those boots. Didn't they?"
 
@@ -3167,7 +3233,7 @@ He had been with the master-gunner. They had sat on two boxes with a map between
 
 "There you are," said Casimir. "I've kept your side warm."
 
-The grass was bad in that place. It was long, and grey, and it was not the wind that moved it. Nobody in the column had cared to lie down. One could see the plain going off to the eastward as flat as a table, and where it ought to have met the stars there was a black line ruled; and above that, a short way up, the stars left off. Aurelian got in, and shut the door upon it. He sat down. He put the rug across. His father came up close against him on the right, out of the draught, as he had for two nights; he had left off his neckcloth, and had his collar undone, because he had said that he could not get his breath in it.
+The grass was bad in that place. It was long, and grey, and it was not the wind that moved it. Nobody in the column had cared to lie down. One could see the plain going off to the eastward as flat as a table, and where it ought to have met the stars there was a black line ruled — and above that, a short way up, the stars left off. Aurelian got in, and shut the door upon it. He sat down. He put the rug across. His father came up close against him on the right, out of the draught, as he had for two nights; he had left off his neckcloth, and had his collar undone, because he had said that he could not get his breath in it.
 
 "Mr Vance is on that cutter," he said presently. "He's stopped being frightened. I can't think why. I find I miss it."
 
@@ -3207,7 +3273,7 @@ A long way off, at the front of the camp, they called the first hour of the morn
 
 He let down his arm, and it was in his hand.
 
-Osmund had balanced it for a man who fenced. It weighed no more than it should. He brought it across him under the rug, by the inch, and stopped, and saw where he was; and brought it another inch; and it came out at the top edge of the wool, by the old man's breast, and the light ran along the barrel. The hammer had a stiff spring, and he had to do it with his thumb against his own chest, for fear of the click. It did click. It was a small, dry sound, and outside one of the horses put up its head. The old man did not stir. The mouth had come open, and there was a crumb of toast at the corner.
+Osmund had balanced it for a man who fenced. It weighed no more than it should. He brought it across him under the rug, by the inch, and stopped, and saw where he was, and brought it another inch — and it came out at the top edge of the wool, by the old man's breast, and the light ran along the barrel. The hammer had a stiff spring, and he had to do it with his thumb against his own chest, for fear of the click. It did click. It was a small, dry sound, and outside one of the horses put up its head. The old man did not stir. The mouth had come open, and there was a crumb of toast at the corner.
 
 He put it to the place.
 
@@ -3227,11 +3293,11 @@ So that was what it was like. And one had only to stop there.
 
 The tapping had got quicker.
 
-He could feel it all the way up his arm. It had been slow, and it was going now like a boy running along by a railing with a stick; and the weight on his shoulder had changed. The hand that had hold of his under the rug had begun to pluck at it. There was a small crease between the old man's brows, such as he had when he could not find a word. His mouth had opened as wide as it would go. There was nothing to go in, and it tried again. He had not waked. He was drowning, with the best of manners, in his sleep, in a warm carriage, against his son's arm.
+He could feel it all the way up his arm. It had been slow, and it was going now like a boy running along by a railing with a stick — and the weight on his shoulder had changed. The hand that had hold of his under the rug had begun to pluck at it. There was a small crease between the old man's brows, such as he had when he could not find a word. His mouth had opened as wide as it would go. There was nothing to go in, and it tried again. He had not waked. He was drowning, with the best of manners, in his sleep, in a warm carriage, against his son's arm.
 
 Aurelian had forgotten that it went in both directions.
 
-He held on to it. He would have that to know about himself. He sat there with his thumb on the hammer, and the thing in the bottom of his own chest beating to be let up; and he watched his father want it. It would not even have needed the pistol. He counted. It was four, and it was five, and he could have gone on until there was no more to count.
+He held on to it. He would have that to know about himself. He sat there with his thumb on the hammer, and the thing in the bottom of his own chest beating to be let up — and he watched his father want it. It would not even have needed the pistol. He counted. It was four, and it was five, and he could have gone on until there was no more to count.
 
 The hand had found his fingers. It took hold of two of them, the dead ones, that could not feel it, and held them tight.
 
@@ -3251,7 +3317,7 @@ He did nothing else. He was a good while afterward about getting the thing back 
 
 A grey line had come along the bottom of the window. It had crept up as far as the catch, and the light in the old man had gone in before it, a thread at a time, till he was only an old man with his hair on end. The arm had been dead since the third hour. The breath on the glass was all on the one side.
 
-He had waked, as he always did, by stages, and with every sign of enjoyment. He had put his feet out. He had felt for his spectacles, and got them on, and inspected the ceiling; and then one saw something come to him. He put up his hand to the side of his neck. He laid two fingers there, under the jaw, and kept them there, like a doctor, and Aurelian watched him count. There was a mark, as round as a ring and as fine as a pencil line, that would be gone in an hour. He felt round the edge of it. Then he turned his head, and looked at his son's, on the same side, and there was one there.
+He had waked, as he always did, by stages, and with every sign of enjoyment. He had put his feet out. He had felt for his spectacles, and got them on, and inspected the ceiling — and then one saw something come to him. He put up his hand to the side of his neck. He laid two fingers there, under the jaw, and kept them there, like a doctor, and Aurelian watched him count. There was a mark, as round as a ring and as fine as a pencil line, that would be gone in an hour. He felt round the edge of it. Then he turned his head, and looked at his son's, on the same side, and there was one there.
 
 "Oh," he said. "You did think of it, then."
 
@@ -3318,13 +3384,13 @@ He thought. She had told it him four times. "*It's robbery?*"
 
 "*And the wicks are worse*," said Bede, with relief.
 
-He was the worst that there had ever been. He was worse than Mossop. She shut her eyes and tried to put the flatness on it for him, and the little lift at the end that meant that somebody was up on his toes, and it would not go on.
+He was the worst that there had ever been. He was worse than Mossop. She shut her eyes and tried to put the flatness on it for him, and the little lift at the end that meant that somebody was up on his toes — and it would not go on.
 
 "And then it's you," said Bede, over his shoulder. "Miss? You've got the last one."
 
 "I know I have. I'm only having a rest."
 
-As a rule she liked it the other way about, with him to finish. But he would be the one to start, she was sure of that, so she had to have her half ready, and that was *Five*, and *I said so*, and then the last, and after it she would say the other thing. She had been three days over the other thing, and had tried it a good many ways. *You're quits. You're quits, my lad. You can put that down, you're quits.* It only wanted the one breath, and she could not get to the end of it without her voice going up like a kettle. She had never once pictured what his face would do. She got as far as the top of his head, and the crown of it, where it stuck up.
+As a rule she liked it the other way about, with him to finish. But he would be the one to start, she was sure of that, so she had to have her half ready, and that was *Five*, and *I said so*, and then the last, and after it she would say the other thing. She had been three days over the other thing, and had tried it a good many ways. *You're quits. You're quits, my lad. You can put that down, you're quits.* It only wanted the one breath — and she could not get to the end of it without her voice going up like a kettle. She had never once pictured what his face would do. She got as far as the top of his head, and the crown of it, where it stuck up.
 
 "What's he like?" said Bede. "So I'd know him."
 
@@ -3344,7 +3410,7 @@ She laughed. She had not done that since the bridge, and it hurt just as much. "
 
 ---
 
-He was to learn his figures. A gunner must have somebody to write down for her, and she could not hold a pencil, and it had turned out that there was nobody left who did not make his sevens like a gallows. So they had a book, a little one with a marbled cover, such as they give out for a prize. It had three words to a line, in a neat round hand, and then three in another, and then three in slate-pencil, very square, and after that it was clean to the end. She had him start on a fresh leaf, right over. She had told him that it was a waste of paper otherwise.
+He was to learn his figures. A gunner must have somebody to write down for her — she could not hold a pencil — and it had turned out that there was nobody left who did not make his sevens like a gallows. So they had a book, a little one with a marbled cover, such as they give out for a prize. It had three words to a line, in a neat round hand, and then three in another, and then three in slate-pencil, very square, and after that it was clean to the end. She had him start on a fresh leaf, right over. She had told him that it was a waste of paper otherwise.
 
 "That's a six," said Kit.
 
@@ -3354,13 +3420,13 @@ He was to learn his figures. A gunner must have somebody to write down for her, 
 
 He went round again, with his tongue out.
 
-They had nothing else to look at. They had had grass since Cold Harbour, flat out to the edge on every side, first yellow, and then a sort of a green, and since about that morning it had been grey. The road was good. The country must have been good, too, when there was anyone in it. They went by a farm with a door open, and they went by a field of cut oats in the stook, standing there as bright as a new broom, and Garrod, who had been brought up to it, got down and rubbed out an ear in his palm, and ate it, and stood looking.
+They had nothing else to look at. They had had grass since Cold Harbour, flat out to the edge on every side, first yellow, and then a sort of a green, and since about that morning it had been grey. The road was good. The country must have been good, too, when there was anyone in it. They went by a farm with a door open — and they went by a field of cut oats in the stook, standing there as bright as a new broom, and Garrod, who had been brought up to it, got down and rubbed out an ear in his palm, and ate it, and stood looking.
 
 "That's this year's?" said Nan Purkiss.
 
 "No," said Garrod. "They'd have had it in."
 
-Nothing went off. That was what the cook said. He had a churn of milk that he had brought from Cold Harbour, and by rights it should have been cheese, and he went up and down telling people to smell it. He had meat that was as sweet as the day it was hung. He was in heaven. He had got hold of a hare that was lying in the road, as plump as you please, without a mark on it, and still soft, and he held it up by the ears to show them, and told them that it was going to be jugged. He opened it at noon, on a board, and stopped with the knife in it. The inside was as pink as a baby. He looked at that for some time, and then he took it away behind a wheel, and laid it down, and when he had come back he washed his hands. He did not say anything about the milk after that.
+Nothing went off. The cook said so, and he was in heaven. He had got hold of a hare that was lying in the road, as plump as you please, without a mark on it, and still soft, and he held it up by the ears to show them, and told them that it was going to be jugged. He opened it at noon, on a board, and stopped with the knife in it. The inside was as pink as a baby. He looked at that for some time, and then he took it away behind a wheel, and laid it down, and when he had come back he washed his hands.
 
 "There's no crows," said Bede. "Miss? I haven't seen one. Where do they go?"
 
@@ -3398,9 +3464,9 @@ He seemed to be thinking it over.
 
 The light came over her shoulder.
 
-He was a man of about thirty, with a snub nose and a day's beard and a good healthy colour, and he had a button done up wrong. He was looking straight up, with his lips a little bit open, as people do who are lying out of a summer night picking out the stars. And his eyes were full of water. It had rained the night before, and it had filled each of them to the brim, and was standing in there quite level, with the lantern, very small, in the one and in the other.
+He was a man of about thirty, with a snub nose and a day's beard and a good healthy colour — and he had a button done up wrong. He was looking straight up, with his lips a little bit open, as people do who are lying out of a summer night picking out the stars. And his eyes were full of water. It had rained the night before, and it had filled each of them to the brim, and was standing in there quite level, with the lantern, very small, in the one and in the other.
 
-She put out the end of her finger, that stuck out of the lint, and laid it on his cheek, and it was soft, and it was not anything at all.
+She put out the end of her finger, that stuck out of the lint, and laid it on his cheek, and it was soft — and it was not anything at all.
 
 "He's got an old coat on," said Bede.
 
@@ -3426,11 +3492,11 @@ They had. He was over by the water, and he was standing up, with his rifle groun
 
 Binns thought that they ought to be put under. He had his spade. He said that it was only right, they had been waiting long enough, and here was a sergeant, at the head of the second row, and they might as well begin with him, and do it in order. He was a big fresh-faced man, with grey in his moustache, and a pencil in his fingers, and he had been doing the roll. He had it on his knee. So Binns got him beneath the arms, and Garrod took hold of him by the boots, and they counted three.
 
-Only his coat came. It came up so light, with nothing at all to stop it, that Binns sat down. The rest of the man stayed as he was for about as long as it takes to see it, with his pencil, and that good colour in his cheeks, and then he went. He went in from the edges, all grey, like a tray of ash when a door has been opened, and left a bit of a hump, and the hump ran down flat, and there was the grass.
+Only his coat came. It came up so light, with nothing at all to stop it, that Binns sat down. The rest of the man stayed as he was for about as long as it takes to see it, with his pencil, and that good colour in his cheeks — and then he went. He went in from the edges, all grey, like a tray of ash when a door has been opened, and left a bit of a hump, and the hump ran down flat, and there was the grass.
 
 Nobody had made a sound.
 
-And the man in the next place went. No one had touched him. He sank in under his blanket, and it came down gently after him and lay flat, and then the one by that, and it went away from them down the row, not fast, one, and one, and one, and turned at the bottom, and came along the next. Beyond the lanterns they could not see it. They could only hear. By day you would not have noticed such a noise. It was dry, and light, and regular, with a small pause to each, like somebody turning over pages, who has lost his place, and is going through to find it, and it went right away down that slope in the dark, and she heard it cross the stream, and they stood there with their caps off, and it went on for such a time.
+And the man in the next place went. No one had touched him. He sank in under his blanket, and it came down gently after him and lay flat, and then the one by that, and it went away from them down the row, not fast, one, and one, and one, and turned at the bottom, and came along the next. Beyond the lanterns they could not see it. They could only hear. By day you would not have noticed such a noise. It was dry, and light, and regular, with a small pause to each, like somebody turning over pages, who has lost his place, and is going through to find it — and it went right away down that slope in the dark, and she heard it cross the stream, and they stood there with their caps off, and it went on for such a time.
 
 Then they heard the splash that a rifle makes.
 
@@ -3442,7 +3508,15 @@ They did not go to bed. Nobody gave an order about it, but by the ninth hour the
 
 "It wants to come off," said the Justiciar.
 
-He was doing her arms. He had sent for a second box, so that there should be one for each of them, and they had the lantern on a wagon-tail and a good fire, a bit out of the noise. He had done it each night, at about this hour. He had got so that he could shake a bottle left-handed without looking at it. He wound off the old lint, and laid it on the fire, and bent over what there was under it with his head on one side. It had begun to dry, at the edges, and looked like something put together out of a good many maps.
+He was doing her arms. He had sent for a second box, so that there should be one for each of them, and they had the lantern on a wagon-tail and a good fire, a bit out of the noise. He had done it each night, at about this hour. He had got so that he could shake a bottle left-handed without looking at it.
+
+A cup was standing on the wagon-tail, by the lantern, with a saucer on it to keep the heat in. One had been there last night, too. She had never yet seen who put it down. It would have milk in, and two sugars; she could smell it from where she was, like a garden.
+
+"Bede," said Kit. "Tip that out for me."
+
+He took the saucer off, and looked at her. That was six shillings the pound. But he did as he was told, and carried it off out of the light, with both hands, and they heard it go on the grass. The Justiciar had stopped with the bottle half-way. He did not ask her why; and she saw that he did not have to.
+
+He wound off the old lint, and laid it on the fire, and bent over what there was under it with his head on one side. It had begun to dry, at the edges, and looked like something put together out of a good many maps.
 
 "Does that hurt you?"
 
@@ -3450,7 +3524,7 @@ He was doing her arms. He had sent for a second box, so that there should be one
 
 "I should be happier if it did," said the Justiciar.
 
-She asked him how the old gentleman was. He was well, he said. He had eaten an egg. Then for a while he only wound. He looked as if he had not slept since Cold Harbour, and he had a way of starting to say something and then folding it up.
+She asked him how the old gentleman was. He was well, he said. He had eaten an egg. Then for a while he only wound. He looked as if he had not slept since Cold Harbour — and he had a way of starting to say something and then folding it up.
 
 "I was to have asked you something," he said, "on the morning after. At the window. I was behind you in the queue. I had not listened, but one can't help one's ears. I have some money that I have never used. I was going to ask if you would let me."
 
@@ -3458,7 +3532,7 @@ She asked him how the old gentleman was. He was well, he said. He had eaten an e
 
 "I had it in an envelope."
 
-She thought about that. She thought of a cap. So there had been two of them, that night, going about with it, and neither of them had said, and she had been the richest woman on the plain. She had to laugh, or she would have done the other thing. "Well, it's been seen to," she said.
+She thought about that. She thought of a cap. So there had been two of them, that night, going about with it, and neither of them had said — and she had been the richest woman on the plain. She had to laugh, or she would have done the other thing. "Well, it's been seen to," she said.
 
 "So I heard. I was so very glad." He tucked in an end. "You will have your brother out, at all events. That's one good thing that we shall have come here for."
 
@@ -3476,13 +3550,13 @@ They had drawn Null-Watch from on top, four miles of wall, in ink, as straight a
 
 "Ladders," said the Justiciar.
 
-They were for Nullday, when the other writ fell. Three batteries were to stand idle, Eight and Nine and Ten, there, in a row, and that was all that it asked. They had only not to fire them, for the one morning. And the General would not have it. She had been sent to, and she had sent back five words. So he must be ready to go up and stop them, if it came to that, and he had put it to his captains, that evening, and this was what they had. He showed her with the end of the spoon. The towers had no door to the outside. The stairs were on the far side, and so they must have the wall first, and that meant ladders here, and here, forty of them, with two hundred yards to go over in the open, and they would take from this tower to that one, and hold it, and go along the top.
+They were for Nullday, when the other writ fell. Three batteries were to stand idle, Eight and Nine and Ten, there, in a row, and that was all that it asked. And the General would not have it. She had been sent to, and she had sent back five words. So he must be ready to go up and stop them, if it came to that, and he had put it to his captains, that evening, and this was what they had. He showed her with the end of the spoon. The towers had no door to the outside. The stairs were on the far side, and so they must have the wall first, and that meant ladders here, and here, forty of them, with two hundred yards to go over in the open, and they would take from this tower to that one, and hold it, and go along the top.
 
 "What's he say it'll come to?" said Kit.
 
 "Captain Hurst puts it at six hundred. Of ours. He had not made a figure for theirs."
 
-She knew what three hundred and thirty-two looked like. They had got it in eight rows.
+She knew what three hundred and thirty-two looked like, in rows.
 
 "What have they got to stop you with? They've nobody in there but clerks."
 
@@ -3490,7 +3564,7 @@ She knew what three hundred and thirty-two looked like. They had got it in eight
 
 They would, too. She could see it. They would be sent up there with whatever there was, with a rammer, or a bit of pipe, and somebody would tell them to push when they saw a head come over. And there he would be, the great silly thing, up at the front, on a box so as to see. He would be telling the next man what he ought to have paid for his ladder.
 
-She looked at it for a time. She had begun by only looking at it. But she had been nine years on guns, and you cannot put a drawing in front of a person, and she had her chin forward by then, and her lips stuck out.
+She looked at it for a time. She had begun by only looking at it. But she had been nine years on guns, and you cannot put a drawing in front of a person — and she had her chin forward by then, and her lips stuck out.
 
 "It's a lot of ladder," said Kit.
 
@@ -3508,7 +3582,7 @@ He had lifted his head.
 
 "I'm told that it's about a mile."
 
-"You couldn't have a nicer. You'd be looking right at them. You don't want the wall. You never go near the wall. You just want the one thing on the top of the one tower, and you put a ball in it, and it's scrap, and it can't fire on Nullday nor any other day, and there's nobody's disobeyed anybody. They can say they'd have liked to." She had gone quite pink. She had not had a clean sum to do since the bridge. "It'd be two. You'd do it with two. They've a sort of a lead lid to it, haven't they? I'd use the right-hand Sister to take that off, and see where I was; and then the left, to put it in the works. She throws east, by about a door. She'd do it whichever way you pointed her, it's how she's made. But it's east that we'd be firing, so that's only a bit over the top. I'd allow for it."
+"You couldn't have a nicer. You'd be looking right at them. You don't want the wall. You never go near the wall. You just want the one thing on the top of the one tower, and you put a ball in it, and it's scrap, and it can't fire on Nullday nor any other day, and there's nobody's disobeyed anybody." She had gone quite pink. She had not had a clean sum to do since the bridge. "It'd be two. You'd do it with two. They've a sort of a lead lid to it, haven't they? I'd use the right-hand Sister to take that off, and see where I was; and then the left, to put it in the works. She throws east, by about a door. She'd do it whichever way you pointed her, it's how she's made. But it's east that we'd be firing, so that's only a bit over the top. I'd allow for it."
 
 "There is a crew, though," said the Justiciar. "I understand that there are twelve to a gun."
 
@@ -3516,9 +3590,9 @@ He had lifted his head.
 
 She had not even had to think. That was the best part. She was so pleased with it that she leaned over, and he had to move the lantern.
 
-"It's when they change," said Kit. "It's the same everywhere. It's the same on every wall there is. You've the day crew, and they've been up there since dinner, and they can smell their supper, and as soon as the light starts to go they're off down those stairs like water. And the night crew's not going to go up before it must. They'll be having a warm. You've a good quarter of an hour when there's nobody up there but the cat. I ought to know. I've been nine years having my supper in it. And they'll be worse than most, just now. They'll not sit about up there with no lamps." It had only that minute struck her. "They haven't got any oil," she said.
+"It's when they change," said Kit. "It's the same everywhere. It's the same on every wall there is. You've the day crew, and they've been up there since dinner, and they can smell their supper, and as soon as the light starts to go they're off down those stairs like water. And the night crew's not going to go up before it must. They'll be having a warm. You've a good quarter of an hour when there's nobody up there but the cat. I've been nine years having my supper in it. They'll not sit about up there with no lamps." It had only that minute struck her. "They haven't got any oil," she said.
 
-He did not say anything. He was looking at the drawing. The fire shifted, and it lit up all those little red ladders, and she saw him go along them, one after the other, with his eyes.
+He did not say anything. He was looking at the drawing. The fire shifted, and lit up all those little red ladders — and she saw him go along them, one after the other, with his eyes.
 
 "Two balls," he said.
 
@@ -3526,7 +3600,7 @@ He did not say anything. He was looking at the drawing. The fire shifted, and it
 
 "And you could do that, and hurt no one."
 
-She heard what was in it. He had such a careful voice. People ask what a thing costs in that voice, when they have been carrying it about the shop for some time, and have made up their minds that it will be too much. She thought about it properly. She had had four people lying in the way of the last one, that she had not reckoned on until she had it laid, and she was not going to do another of those.
+She heard what was in it. He had such a careful voice. People ask what a thing costs in that voice, when they have made up their minds that it will be too much. She thought about it properly. She had had four people lying in the way of the last one, that she had not reckoned on until she had it laid, and she was not going to do another of those.
 
 "I'd want to look first," said Kit. "I'm not having it on anybody's say-so. I'd go up on that rise beforehand with a glass, and I'd watch it, and I'd see for myself. But I could take the hat off a scarecrow, sir. He'd never feel the draught."
 
@@ -3544,7 +3618,7 @@ He took up her hand again, for he had not got to the end of it. He had been goin
 
 She was awake for the gun.
 
-She had not lain down. She had sat all night against the wheel of the left-hand Sister with a horse-cloth on, between Bede and Nan Purkiss, listening to somebody a long way down the line who was telling somebody the plot of a play. She had it on the good side. She got up. The frost had just begun to show. The gun was nine or ten miles off, over there on the edge, and as big as any that she had ever heard, and it was *wrong*. A gun goes out. You have it come to you over the ground like a man walking. This had turned its back. It went off away from them, and it went on going, down, and down, with a rushing in it, like all the water there is being let out of something, and a sort of an echo came up a good deal later than it ought.
+She had not lain down. She had sat all night against the wheel of the left-hand Sister with a horse-cloth on, between Bede and Nan Purkiss, listening to somebody a long way down the line who was telling somebody the plot of a play. She had it on the good side. She got up. The frost had just begun to show. The gun was nine or ten miles off, over there on the edge, and as big as any that she had ever heard — and it was *wrong*. A gun goes out. You have it come to you over the ground like a man walking. This had turned its back. It went off away from them — and it went on going, down, and down, with a rushing in it, like all the water there is being let out of something, and a sort of an echo came up a good deal later than it ought.
 
 "What was that?" said Bede.
 
@@ -3572,7 +3646,7 @@ And so it proved. He had it by noon, off a rider on a good bay, who had it from 
 
 She said, "Yes, sir." She said, "Thank you, sir," in an ordinary sort of a voice. He lifted his hat to her, and went on up the line, and she waited until he had got well past the wagons.
 
-Then she went round behind the limber. It was moving, so she had to walk, and she held on by her elbow to the tail-board, and went along at the back of it with her mouth square, like a child's, and her nose running, and the tears going down inside of the lint, and made no noise, on account of Garrod, and cried from there right to the milestone. She had not known how frightened she was. She had been frightened for three years, and there was nothing left of it, there was only the one small simple thing to do, and it was the thing that she was good at.
+Then she went round behind the limber. It was moving, so she had to walk, and she held on by her elbow to the tail-board, and went along at the back of it with her mouth square, like a child's, and her nose running, and the tears going down inside of the lint, and made no noise, on account of Garrod, and cried from there right to the milestone. She had not known how frightened she was. She had been frightened for three years — and there was nothing left of it, there was only the one small simple thing to do, and it was the thing that she was good at.
 
 *You're quits, my lad.* And her voice did not go up at all.
 
@@ -3586,7 +3660,7 @@ He did not wave. The Justiciar had got down, up in front, and gone over there. T
 
 "That's Clem's ship," said Kit to Bede. "That's the one with Clem on. You'd like Clem. So they got here, then!"
 
-She had known they had, but it was nice to see it. That was four-and-twenty of them, in the warm, with their boots off, and he would have done what she told him, he would have listened out. He would have gone straight up to a barrow. *I won't give it to anybody else.* She had put one of them down in the right place, anyhow. So he had had his letter. He had had it a fortnight, and the wicks. He knew that it was her.
+That was four-and-twenty of them, in the warm, with their boots off, and he would have done what she told him, he would have listened out. He would have gone straight up to a barrow. *I won't give it to anybody else.* She had put one of them down in the right place, anyhow. So he had had his letter. He had had it a fortnight, and the wicks. He knew that it was her.
 
 He would be looking out for the guns.
 
@@ -3594,11 +3668,11 @@ He would be looking out for the guns.
 
 She went on ahead of them with six spades and a glass.
 
-The rise was about as high as a hayrick, with a flat top, and it lay out there by itself in the grey grass as if somebody had thought of it. The column was still coming up over the edge of the plain behind them, all the foot first, and it would be another hour before they had the Sisters there. She showed Garrod where she would want the platforms, and which way about; and they took their coats off, and began to dig. The grass came away in one piece, like a rug, and they had nobody under it. She had asked them to be careful.
+The rise was about as high as a hayrick, with a flat top, and lay out there by itself in the grey grass. The column was still coming up over the edge of the plain behind them, all the foot first, and it would be another hour before they had the Sisters there. She showed Garrod where she would want the platforms, and which way about; and they took their coats off, and began to dig. The grass came away in one piece, like a rug, and they had nobody under it. She had asked them to be careful.
 
 The sun had got down behind her somewhere, under the cloud, and what there was of it went all one way, low and yellow, straight across the plain, and lit the thing up from the one end to the other, like a shelf when you hold up a lamp.
 
-So that was it. The wall was black, and shone, and went out of sight on both hands, and there was not anything behind it. She had thought that there would be something. She looked just over the top, and her eye slid off, as your foot does when there has been one stair less than you thought, and she did not do that again. The wind was blowing, but it did not make any noise. She could hear the spades, on the one side, and they sounded as though they were in a box.
+So that was it. The wall was black, and shone, and went out of sight on both hands — and there was not anything behind it. She had thought that there would be something. She looked just over the top, and her eye slid off, as your foot does when there has been one stair less than you thought, and she did not do that again. The wind was blowing, but it did not make any noise. She could hear the spades, on the one side, and they sounded as though they were in a box.
 
 "Hold that steady," said Kit.
 
@@ -3612,7 +3686,7 @@ They were along the whole of the top, in their long grey coats, with the collars
 
 Well, she would have to do it the long way.
 
-She began at the left-hand end. She did it as you would go through a bin of odd buttons, not quickly, so as not to have to do it again. He would be where somebody was trying to get on with his work. So she went along by the barrows, and did all of those, and then a gang on a rope, that were singing, or it looked like it, and a stair with people on it, and a man asleep, with his lips moving, and any time that she came to a short one she stopped, and had a proper look. A lad with a tray had the back of the neck. Her heart got up and stood in her mouth, and he turned round, and he was a woman of forty, with a squint. One was on a box, and got down off it. One had his arms going, and was telling two others about something as big as a cow, and he was near enough the right size, and she had got her breath in to say so, before he scratched his head and she saw that he had not a hair on it. She went on, past a place where the stone was new, and somebody's washing, and a dog. She must have looked four hundred people in the face, and they were nice faces, a good many of them, that might have been left out in the rain, and she came down to the end, where it got too small, and he was not there.
+She began at the left-hand end. She did it as you would go through a bin of odd buttons, not quickly, so as not to have to do it again. He would be where somebody was trying to get on with his work. So she went along by the barrows, and did all of those, and then a gang on a rope, that were singing, or it looked like it, and a stair with people on it, and a man asleep, with his lips moving, and any time that she came to a short one she stopped, and had a proper look. A lad with a tray had the back of the neck. Her heart got up and stood in her mouth — and he turned round, and he was a woman of forty, with a squint. One was on a box, and got down off it. One had his arms going, and was telling two others about something as big as a cow, and he was near enough the right size, and she had got her breath in to say so, before he scratched his head and she saw that he had not a hair on it. She went on, past a place where the stone was new, and somebody's washing, and a dog. She must have looked four hundred people in the face, and they were nice faces, a good many of them, that might have been left out in the rain, and she came down to the end, where it got too small — and he was not there.
 
 He would be below. He'd be having his tea.
 

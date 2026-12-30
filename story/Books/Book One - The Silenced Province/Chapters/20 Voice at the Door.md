@@ -135,7 +135,7 @@ She shut her eyes.
 
 She did not answer.
 
-It was the single hardest thing she had ever done, and she had sung a woman down inside a tree, and she had held a wire in her throat for four hours, and she stood in a doorway at the Cloister of the Lost Choir with her hands over her mouth and tears coming off her jaw and did not answer.
+It was the single hardest thing she had ever done, and she had sung a woman down inside a tree, and she had sung to a god with a wire in her throat, and she stood in a doorway at the Cloister of the Lost Choir with her hands over her mouth and tears coming off her jaw and did not answer.
 
 ---
 

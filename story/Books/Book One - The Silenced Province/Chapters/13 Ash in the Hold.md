@@ -13,7 +13,7 @@ There were twenty-two of them on deck and nowhere to put any of them.
 
 The *Drift-Kestrel* was sixty feet of working deck and a hold full of crates, and by the second hour of the night it had become a field hospital run by an eighty-year-old midwife with no lamp oil. Bettany had the wounded along the port rail under a spare staysail: a man with a crushed foot from the winch-house; a woman with a broken collarbone from the line; four people with hands flayed to the meat by a hundred feet of knotted rope; a girl of eleven who had no hands to flay, who had been carried up roped under the arms, and who had not spoken since.
 
-Hetty Bram had the children in the lee of the deckhouse in a nest of canvas, counted twice an hour, which Kaelen understood was not about safety.
+Hetty Bram had the children in the lee of the deckhouse in a nest of canvas, counted twice an hour, which Kaelen understood was not about safety. The smallest was a girl of five called Tansy Loveday. Her mother had put her on the line and told her that she would be along on the next one, and whenever anybody came down the deck Tansy sat up to see.
 
 Nell Carder had her son.
 
@@ -45,7 +45,7 @@ He went below.
 
 The hold smelled of pine and straw and cold glass, and the crates talked among themselves the way they always did, and he sat down on the boards with his back against the third crate and his glass arm out in front of him and let the murmur go over him.
 
-Through the arm, faintly, four hours behind and four hundred feet down, he could still hear the Root.
+He could hear Abel Garrity's ankle. It was under the staysail, twelve yards along the deck and over his head, a thin green note, a hair off his own. And behind it, through the arm, faintly, four hours behind and four hundred feet down, he could still hear the Root.
 
 He had expected it to be gone. He had done the arithmetic, in the shaft, climbing: forty thousand gallons of raw glass into a wound in a living anchor; a bore-head broken off in the casing; the law running wild across four miles of the Reach. He had expected to hear whatever he had heard at the Dawning Spire: the chord stopping, and the floor going out from under sound.
 
@@ -69,7 +69,7 @@ They sat in the dark with four hundred murmuring people stacked in straw between
 
 "Thirteen hundred," Vane said at last.
 
-Kaelen said nothing.
+Kaelen waited.
 
 "In two years. Whisper-Grove to the Organum, Whisper-Grove to Fortis, Whisper-Grove to the garrison at Redoubt Zero. Thirteen hundred-odd people, and I signed for every one, and I knew what was in the crates by the fourth run, and I kept taking the work, because I owed four hundred and eighty sovereigns on the *Kestrel*'s tanks and had sixty." He looked up. "That's the whole confession. You can have it now, because I'd rather you had it from me than from the manifests."
 
@@ -77,7 +77,7 @@ Kaelen reached into his coat and took out the cracked lilac sphere and set it on
 
 "Tamsin Reed," he said. "She ran a Legionnaire at the quarry. I broke her because she'd seen me lift a coil." He looked at it. "She spent her last three seconds saying her own name so somebody would have it."
 
-Vane looked at the sphere for a long time.
+Vane put out a finger, and turned the sphere to the lantern, and turned it back.
 
 "Whisper-Grove," he said. "There's a scribe. The one who wrote the catalogue, they say — signed it, then stole the ledger and walked off into the mist. If anybody alive knows how to put a name back into a head, it's whoever worked out how to take it out."
 
@@ -109,7 +109,7 @@ His boots were gone. The bandages were gone. What was left of his feet had come 
 
 "I did try," said Hob.
 
-He was awake. That was the horror of it: he was perfectly awake, and perfectly lucid, and had been for some time, and had lain there with a blanket over his knees while it happened and not called out, because he was from Oakhaven and it was the middle of the night and there were children asleep eight feet away.
+He was awake. He was perfectly awake, and lucid, and had been for some time, and had lain there with a blanket over his knees while it happened and not called out, because he was from Oakhaven and it was the middle of the night and there were children asleep eight feet away.
 
 "I kept 'em dry," he said. "Like she told me. I kept 'em warm and dry the whole — but it's in the wood, see. It's got into the wood." He looked up at Vane with an expression of absolutely unbearable apology. "I'm sorry about your ship, Captain."
 
@@ -117,17 +117,17 @@ Pennick was on his knees with his hands in his hair. "It's a *wooden ship*," he 
 
 Mags took him by the collar and lifted him up and put him at the rail and stood between him and the foredeck.
 
-Kaelen knelt down and put his hand into the mat of roots. They turned toward the warmth of him, slowly, the way they always did. He followed them with his fingers to where they went into the seam, and in under the plank, and along the beam beneath, and he did the arithmetic he had spent his life doing.
+Kaelen knelt down and put his hand into the mat of roots. They turned toward the warmth of him, as they always did. He followed them with his fingers to where they went into the seam, and in under the plank, and along the beam beneath, and he did the arithmetic he had spent his life doing.
 
 "Two hours," he said. "Maybe three. After that the beams go and she comes apart in the air."
 
-Nobody said anything. In the stern, one of the children turned over in the canvas nest and muttered something.
+In the stern, one of the children turned over in the canvas nest and muttered something.
 
 Lyra was already on her knees beside Hob with the little brown bottle in her hand.
 
 Rooke's bottle. She had carried it out of Orla Hale's house and through a dying town and up a knotted rope in her fist, and there were, Kaelen saw when she turned it in the lantern-light, three doses left.
 
-Hob Wendle looked at the bottle, and then at her, and his face did something complicated.
+Hob Wendle looked at the bottle, and then at her, and nodded two or three times, like a man who has been told a fair price.
 
 "Ah," he said. "Right you are, Cantor."
 
@@ -171,7 +171,7 @@ The boy had his charts under his arm. He had been up all night; they all had; bu
 
 Kaelen turned around.
 
-"I was sitting on the rail calling the pitch to you," the boy said. "You asked me for a spanner. And you took the plate off the drum and you put something in the phase port, and the lock threw." He was not shouting. His voice was shaking very slightly, in a way he was working hard to control, and that was worse. "Marten and Old Coyle and the Tanner twins died of slippage, sir. In the summer. I helped carry them up. And you put slippage into that machine on purpose, with two hundred men in the quarry and a Cantor ten feet from the collar."
+"I was sitting on the rail calling the pitch to you," the boy said. "You asked me for a spanner. And you took the plate off the drum and you put something in the phase port, and the lock threw." He was not shouting. His voice was shaking slightly, and he was working hard to stop it, and that was worse. "Marten and Old Coyle and the Tanner twins died of slippage, sir. In the summer. I helped carry them up. And you put slippage into that machine on purpose, with two hundred men in the quarry and a Cantor ten feet from the collar."
 
 "Yes," said Kaelen.
 
@@ -179,7 +179,7 @@ Kaelen turned around.
 
 So he told him.
 
-Not all of it. Not the part that mattered most, which he had never told anyone and was not going to tell a twenty-four-year-old on a deck at dawn. But he told him about Stage Nine, and what a wire does to a throat, and what the Rite of Pure Unison had been for, and what he had understood standing at the calibration rail while the pitch came up and the thing in the Root stopped singing and started *listening*. And last, because the boy was an engineer and would need the one sentence that made the rest of it undeniable, he told him about the note in the margin of his own Sequence, in a small beautiful hand, under the scales.
+He left out the part that mattered most, which he had never told anyone and was not going to tell a twenty-four-year-old on a deck at dawn. He told him about Stage Nine, and what a wire does to a throat, and what the Rite of Pure Unison had been for, and what he had understood standing at the calibration rail while the pitch came up and the thing in the Root stopped singing and started *listening*. And last, because the boy was an engineer and would need the one sentence that made the rest of it undeniable, he told him about the note in the margin of his own Sequence, in a small beautiful hand, under the scales.
 
 *On failure of the hold, the Sequence is not to be halted. Slippage is to be absorbed by the source.*
 
@@ -199,7 +199,7 @@ Kaelen took it.
 
 "Then we won't use your name," said Kaelen.
 
-The boy nodded. He stood there a moment longer, at a loss, the way people are when the thing they have been carrying all night is suddenly out of their hands.
+The boy nodded. He stood there a moment longer, at a loss, as people are when the thing they have been carrying all night is suddenly out of their hands.
 
 "It was a beautiful Sequence, sir," he said, wretchedly. "That's the worst of it. It's the most beautiful piece of engineering I ever read."
 
