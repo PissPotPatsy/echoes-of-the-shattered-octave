@@ -144,6 +144,14 @@ async function begin(ctx, errors, before) {
     });
     same([s.inside, s.where, s.up], [['mod:under_oakhaven:unbound', 20.5, 19.5], 'below', F], 'a save inside opens inside, and the way up is the door'); same([s.gone, s.kept, s.back, s.quiet], [F, true, true, true], 'with the pack gone you wake at the door; it puts the place back, and Martha Cobbold is still quiet');
 
+    // ---------------------------------------------------------------- where it may sound: in play, and under a panel as the game's own air does; nowhere else
+    const so = await ev(() => {
+      const o = {}; T.clean(); for (const st of ['title', 'create', 'intro', 'dead', 'ending', 'panel', 'dialogue', 'paused']) { T.at(21); T.run(0.3); const was = DOOR228.humming(); G.state = st; update(0.05); update(0.05); o[st] = [was, DOOR228.humming(), AIR227.S.on].join(); G.state = 'play'; T.run(0.2); if (!DOOR228.humming()) o[st] += ' lost'; }
+      T.at(21); T.run(0.3); G.state = 'panel'; G.openPanel = 'loadtitle'; update(0.05); o.loadtitle = DOOR228.humming(); G.openPanel = null; G.state = 'play'; T.run(0.2); o.voices = AIR227.voices().map((v) => v.hz.join('+')); return o;
+    });
+    same(['title', 'create', 'intro', 'dead', 'ending'].map((k) => so[k]), Array(5).fill('true,false,false'), 'it stops with the title, the making of a character, the intro, a death and the ending, and comes back with play'); same([so.panel, so.dialogue, so.paused, so.loadtitle], [...Array(3).fill('true,true,true'), false], 'and goes on under a panel or a talk, but not where a game is loaded from the title');
+    same(so.voices, ['73+98', '147+220'], 'two of the nine, and the first of them again higher, for a speaker that has no low notes');
+
     // ---------------------------------------------------------------- Orrin, every hour, before and after; the Gazette; hardcore; the town in danger; the end of Oakhaven
     const or = await ev(() => {
       const o = {}, IDS = ['orrin', 'p16h_orrin', 'p29_sexton', 'p194_sexton'], count = () => G.map.entities.filter((e) => e && e.kind === 'npc' && IDS.includes(e.id) && !e.hidden).length, day = () => { const out = []; for (let h = 0.25; h < 24; h += 1) { let n = 0; for (const m of ['chapel', 'oakhaven']) { G.day = 1; G.tod = h / 24; T.go(m); G.tod = h / 24; T.run(0.3); n += count(); } out.push(n); } return out.join(''); };
