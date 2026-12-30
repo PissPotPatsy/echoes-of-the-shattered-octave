@@ -479,11 +479,11 @@ const PIXELFOLK = (() => {
     // (Phase 205) the owner, 20 Dec: "the sweep arms out front still clips through the body". Each forearm is kept CLEAR
     // of the chest's core (waist to neck): the painted breastplate is about 13 deep and a forearm about 5. Where one comes
     // closer, its hand is moved straight out from the core until it clears (the near hand takes the haft and the far hand
-    // with it, so the haft keeps its line). Three passes at most; grip poses only.
+    // with it, so the haft keeps its line). Three passes at most; grip poses only. (Phase 229: a body may say its own, c.clear)
     if (wp && wp.grip != null) {
       // (review) one skeleton per pass, one shift for both hands on the haft (the larger needed), out from the chest's
       // axis; only the chest's own width counts (an elbow at his side beside the chest is not inside it)
-      const CLEAR = 18 * (B.s || 1), WIDE = 14 * (B.s || 1);
+      const CLEAR = (c.clear || 18) * (B.s || 1), WIDE = 14 * (B.s || 1);
       const near = (p, a, b) => { const d = sub(b, a), l2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2] || 1, u = Math.max(0, Math.min(1, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1] + (p[2] - a[2]) * d[2]) / l2)); return add(a, mul(d, u)); };
       for (let pass = 0; pass < 3; pass++) {
         const Jc = skeleton(B, P), ax2 = norm(sub(Jc.neck, Jc.waist)), sd2 = norm(sub(Jc.shL, Jc.shR));

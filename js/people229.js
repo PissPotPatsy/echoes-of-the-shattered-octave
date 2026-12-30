@@ -87,7 +87,7 @@ const PEOPLE229 = (() => {
   function lit(e) { if (is(e) !== 'kaelen') return 0; const l = lightOf(e); if (l && l.lit != null) return l.lit; const n = now(e); return n && LIT[n.mv] ? clamp(LIT[n.mv](n.u), 0, 1) : REST; }
   function green(e) { if (is(e) !== 'kaelen') return 0; const l = lightOf(e); return l && l.green != null ? l.green : 0; }
   const light = (e, v, g, secs) => { if (is(e)) st(e).light = v == null && g == null ? null : { lit: v == null ? null : clamp(v, 0, 1), green: g == null ? null : clamp(g, 0, 1), until: secs > 0 ? clk + secs : 0 }; };
-  const shine = (e) => { if (is(e) !== 'kaelen') return 1; if (dress(e) === 'sleeve') return 0.15; const v = lit(e); return v <= REST ? 0.35 + 0.65 * v / REST : 1 + 0.75 * (v - REST) / (1 - REST); };
+  const shine = (e) => { if (is(e) !== 'kaelen') return 1; if (dress(e) === 'sleeve') return 0.15; const v = lit(e); return v <= REST ? 0.35 + 0.65 * v / REST : 1 + 0.35 * (v - REST) / (1 - REST); };
 
   // ---------------------------------------------------------------- which picture
   const on = () => { try { return GFX.paintfolk !== false && GFX.pixelfolk !== true; } catch (e) { return true; } };
