@@ -32,3 +32,5 @@ He answers seven of eight questions, in their order.
 **04:25:** "make sure the hound has a much more aggressive look especially its head and face".
 
 **04:39**, on being shown the third Lyra (the shawl, the bandage, the tuning key, mud at the hem) and asked whether she may go in once the yellow scraps are off the shawl and the red in her cheeks is eased: "excellent". Taken as yes for Lyra. The same message held sixteen questions on combat; whether the word covers them too was asked, and nothing is built on them until he says.
+
+**04:40**: "i have agents working on the story so maybe hold off on everything for right now". Everything was stopped. **18:39**: "proceed". By then all five books were drafted and merged; the game follows the books as they now stand. He has not read the ending: nothing from it goes into the game, or is told to him, until he has. The sixteen combat questions are still open.
