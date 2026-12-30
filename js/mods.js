@@ -648,7 +648,7 @@ const MODS = (() => {
     const wasOn = existing >= 0 ? lib.mods[existing].on : true;
     if (existing >= 0) { deactivate(lib.mods[existing].mod); lib.mods.splice(existing, 1); r.replaced = true; }
     const rec = { id: r.mod.id, on: opts.enabled === undefined ? wasOn : !!opts.enabled, mod: r.mod };
-    lib.mods.push(rec); if (rec.on) activate(rec.mod); syncMaps(); giveBack(); persist(); tellHost();
+    lib.mods.push(rec); if (rec.on) activate(rec.mod); syncMaps(); giveBack(); r.stored = persist(); tellHost();
     return r;
   }
   function setEnabled(id, on) {
@@ -828,10 +828,10 @@ const MODS = (() => {
     if (x === null || x < 0.5 || y < 0.5 || x > mm.w - 0.5 || y > mm.h - 0.5 || mm.isBlocked(Math.floor(x), Math.floor(y))) return { map, x: mm.spawn.x, y: mm.spawn.y, dir: mm.spawn.dir || 0 };
     return { map, x, y, dir };
   }
-  function whyNot() {
+  function whyNot(door) {   // door: the game's own way in (js/door228.js), which a hardcore run may use too
     if (typeof G === 'undefined' || !G.player || !G.map) return 'Start or load a game first.';
     if (G.dead || G.state === 'ending') return 'Not now.';
-    if (G.player.hardcore) return 'Mod dungeons are not available in hardcore runs.';
+    if (G.player.hardcore && !door) return 'Mod dungeons are not available in hardcore runs.';
     if (G.mapId === 'watchhouse' || (typeof crimeState === 'function' && crimeState().custody)) return 'You cannot go anywhere while in custody.';
     if (G.boreHold > 0 || G.escapeTimer > 0) return 'Not while the town is in danger.';
     return '';
@@ -841,18 +841,19 @@ const MODS = (() => {
     if (md.open !== 'reach') return '';
     try { return typeof LIFE155 === 'undefined' || LIFE155.reachTime() ? '' : 'The ground has taken Oakhaven. There is no way down there now.'; } catch (e) { return ''; }
   }
+  const vaultDoor = () => (typeof DOOR228 !== 'undefined' ? DOOR228 : null);   // (Phase 228) the shut vault's door in the burying ground: where you come up, and what is said
   function enter(modId, mapLocal, opts) {
     opts = opts || {};
     const mod = findActive(modId); if (!mod) return { ok: false, why: 'That mod is not enabled.' };
     const md = mod.maps.find(m => m.id === mapLocal); if (!md) return { ok: false, why: 'No such dungeon.' };
-    const why = whyNot() || shut227(md) || apart227(mod); if (why) return { ok: false, why };
+    const why = whyNot(opts.door) || shut227(md) || apart227(mod); if (why) return { ok: false, why, apart: why === NOTSAME };
     const id = fullId(modId, mapLocal);
     if (G.mapId.indexOf('mod:') === 0) return { ok: false, why: 'Leave this dungeon first.' };
     syncMaps();
     if (opts.fresh || !G.maps[id]) { G.maps[id] = buildMap(mod, md); }
     G.maps[id].modHash = H(mod);
     const c = Engine.cam;
-    G.flags['mod:ret'] = G.mapId + '|' + r2(c.x) + '|' + r2(c.y) + '|' + r2(c.dir);
+    G.flags['mod:ret'] = (vaultDoor() && vaultDoor().comesUp(id)) || G.mapId + '|' + r2(c.x) + '|' + r2(c.y) + '|' + r2(c.dir);
     G.flags['mod:' + modId + ':h'] = H(mod);
     closeModal(); G.state = 'play'; G.keys = {};
     loadMap(id);
@@ -865,7 +866,7 @@ const MODS = (() => {
     loadMap(r.map, { x: r.x, y: r.y, dir: r.dir });
     G.dragBody = null;
     if (note) msg(note, 'warn', 6000);
-    else msg('You climb back out into the light.', 'warn', 4000);
+    else msg((vaultDoor() && vaultDoor().upWords(from, r)) || 'You climb back out into the light.', 'warn', 4000);
     // a playtest map is throwaway; reopen the editor on the draft
     if (from.indexOf('mod:_draft:') === 0) {
       delete G.maps[from]; delete G.flags['mod:_draft:h']; if (lib.temp) { deactivate(lib.temp); lib.temp = null; emptyPockets(); }
@@ -1870,7 +1871,7 @@ const MODS = (() => {
     try { wire(); } catch (e) { console.warn('mods: wiring failed', e); }
   }
   const api = {
-    V1, V2, on: (c, modId) => { const mod = findActive(modId || (typeof G !== 'undefined' && G.map && G.map.modded) || ''); return !!mod && holds(mod, c); }, gift, addOurs: fetchOurs, theirMods, still: quiet227, acting: () => (ACT ? { k: clampN(ACT.t / ACT.f.seconds, 0, 1), at: ACT.at } : null),
+    V1, V2, on: (c, modId) => { const mod = findActive(modId || (typeof G !== 'undefined' && G.map && G.map.modded) || ''); return !!mod && holds(mod, c); }, gift, addOurs: fetchOurs, oursVersion: id => (OURS.find(p => p.id === id) || {}).version || '', theirMods, still: quiet227, acting: () => (ACT ? { k: clampN(ACT.t / ACT.f.seconds, 0, 1), at: ACT.at } : null),
     LIM, WALL_TEX, FLOOR_TEX, CEIL_TEX, MUSIC, ENEMY_BASES, PROPS, NPC_SPRITES, PORTRAITS, ITEM_SPRITES, ITEM_KINDS, TRIGGERS, EFFECTS,
     validate, exportText, hashOf, catalogItems,
     install, setEnabled, remove, list: () => (settle(), lib.mods).map(m => ({ id: m.id, on: m.on, name: m.mod.name, version: m.mod.version, maps: m.mod.maps.map(x => x.id) })),
