@@ -141,7 +141,7 @@ const CHURCH223 = (() => {
       if (!e || G.ents.indexOf(e) < 0) {
         // a light for the great ones, and for one in twelve of a line: they stand close, and together would drown the place
         const lit = f.k === 1 || ents.size % 12 === 3;
-        e = { kind: 'deco', sprite: 'p223_flame0', x: f.x, y: f.y, scale: 1, solid: false, radius: 0.05, transient: true, _decor: true, _fx19: true, nopick: true, m223: 1 }; if (lit) { e.glow = 0.25; e.lightCol = f.k === 1 ? [34, 27, 15] : [44, 34, 18]; } G.ents.push(e); ents.set(key, e);
+        e = { kind: 'deco', sprite: 'p223_flame0', x: f.x, y: f.y, scale: 1, solid: false, radius: 0.05, transient: true, _decor: true, _fx19: true, _own19: true, nopick: true, m223: 1 }; if (lit) { e.glow = 0.25; e.lightCol = f.k === 1 ? [34, 27, 15] : [44, 34, 18]; } G.ents.push(e); ents.set(key, e);
       }
       const still = GFX.reduceMotion, h = (f.k === 1 ? 1.5 : f.k === 2 ? 1.2 : 1.1) * (0.8 + 0.4 * (((Math.round(f.x * 16) * 7 + Math.round(f.y * 16) * 13) % 11) / 10)); e.sprite = 'p223_flame' + (still ? 0 : Math.floor(ANIM.T * 9 + f.x * 3 + f.y * 5) % FLAMES);
       e.scale = h * (1 + (still ? 0 : Math.sin(ANIM.T * 7 + f.x * 5 + f.y * 3) * 0.08)) * (f.t != null ? clamp(f.t / 0.5, 0.25, 1) : 1);

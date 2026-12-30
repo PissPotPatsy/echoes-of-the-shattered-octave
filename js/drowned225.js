@@ -235,7 +235,7 @@ const DROWNED225 = (() => {
   // m225p: { mv, dur, T0, then, next, ph }: a move kept up for `dur` from T0, then the one after it (which takes `next`); ph: how far into a loop it begins
   function person(x, y, f, n, out, def) {
     const room = [-1, 0, 1].every((i) => [-1, 0, 1].every((j) => !G.map.isBlocked((x + i) | 0, (y + j) | 0)));   // (solid only where there is a way round)
-    const g = { kind: 'deco', sprite: def ? def.sprite : 'drowned', x, y, scale: def && def.scale || 1, yOff: def && def.yOff || 0, facing: f, gaze: f, solid: room, radius: 0.28, transient: true, _fx19: true, _decor: true, label: TX.left[nameOf(n)] || TX.leftAny, m225p: out ? { mv: 'out', dur: B.out, T0: S.clock, then: 'loop' + n, ph: (n * 0.618) % 1 } : { mv: 'loop' + n, dur: B.loop, T0: 0, then: null, ph: (n * 0.618) % 1 } }; G.ents.push(g); return g;
+    const g = { kind: 'deco', sprite: def ? def.sprite : 'drowned', x, y, scale: def && def.scale || 1, yOff: def && def.yOff || 0, facing: f, gaze: f, solid: room, radius: 0.28, transient: true, _fx19: true, _own19: true, _decor: true, label: TX.left[nameOf(n)] || TX.leftAny, m225p: out ? { mv: 'out', dur: B.out, T0: S.clock, then: 'loop' + n, ph: (n * 0.618) % 1 } : { mv: 'loop' + n, dur: B.loop, T0: 0, then: null, ph: (n * 0.618) % 1 } }; G.ents.push(g); return g;
   }
   const stood = new Map();                                            // the saved foe (or, on a guest's page, its place) -> the person
   function stand(e, out) { const g = stood.get(e); if (g && G.ents.indexOf(g) >= 0) return; stood.set(e, person(e.x, e.y, e.m225f != null ? e.m225f : normAng(numberOf(e) * 2.4 + 0.6), numberOf(e), out, e.def)); }

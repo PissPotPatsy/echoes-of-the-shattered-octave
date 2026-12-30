@@ -267,7 +267,7 @@ const LANTERN226 = (() => {
   function shine(e, warm) { const k = LIGHTING.lanternK() * (0.3 + 0.7 * warm); e.glow = 0.35 + 0.6 * warm; e.lightCol = [B.r[0] * k, B.r[1] * k, B.r[2] * k]; }
   // a lantern standing at (x, y): a thing of this page alone, never saved and never sent (js/quiet226.js tells the other page)
   function thing(x, y, mine) {
-    sprite(); const e = { kind: 'deco', sprite: 'p226_lantern', x, y, scale: 1, yOff: 0, solid: false, radius: 0.1, transient: true, _decor: true, _fx19: true, label: mine ? TX.label : TX.theirs }; if (mine) e.use = 'p226_lantern';
+    sprite(); const e = { kind: 'deco', sprite: 'p226_lantern', x, y, scale: 1, yOff: 0, solid: false, radius: 0.1, transient: true, _decor: true, _fx19: true, _own19: true, label: mine ? TX.label : TX.theirs }; if (mine) e.use = 'p226_lantern';
     shine(e, 1); G.map.entities.push(e); return e;
   }
   function gone(e) { try { for (const id in G.maps) { const L = G.maps[id].entities, i = L ? L.indexOf(e) : -1; if (i >= 0) L.splice(i, 1); } if (G.ents) { const i = G.ents.indexOf(e); if (i >= 0) G.ents.splice(i, 1); } } catch (err) { /* it went with its map */ } }
