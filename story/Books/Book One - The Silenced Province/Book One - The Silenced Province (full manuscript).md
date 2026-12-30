@@ -443,7 +443,7 @@ She stopped walking.
 
 It was not loud. It was never loud; it knew better. It came from the dark on the far side of the thorn, low and warm and a little hoarse, the way it had always gone hoarse at the end of a long day's singing in the orchards. Her father's voice. Tobin Ashgrove's voice, that had sung her to sleep and taught her the Root note and called her home across the reed-rows at dusk. *Lyra-lark. Lark, come in, it's getting dark.*
 
-And after it, softly, humming: the first bars of "Apples in the Rain." The old orchard working-song. He had hummed it every autumn of her life, off-key on the fourth bar. Always the fourth bar.
+And after it, softly, humming: the first bars of "Apples in the Rain." The old orchard working-song. He had hummed it every autumn of her life, off-key on the fourth bar. Always the fourth bar. He had taught it to every child on that road, and there was a boy who had been gone from it these twenty years and would have it off him still, wrong bar and all.
 
 Off-key on the fourth bar.
 

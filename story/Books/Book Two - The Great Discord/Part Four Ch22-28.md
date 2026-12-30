@@ -2963,7 +2963,7 @@ He had come a good way, on that stick, and he did not stop at the end of it. He 
 
 It was what he had called him since he was nine. It had been a joke, at first, when one of them was a hundred and ten.
 
-He had brought a shirt. He had it inside his own coat, folded small, and it was warm, because he had had it round the stone bottle ever since Hollin Cross; and he would not hear of its being put on later. "They won't mind," he said. "They've all got shirts." So Aurelian took off the half of one that he had on him, in front of two thousand men, and stood there in the frost with his ribs showing, and put his arms where he was told; and his father did up the buttons. He began with the bottom one, as he always had. He had a rag tied round his right hand, and the last two fingers of it were shut. It took him a long time, and he breathed through his nose while he was doing it, and it could be felt at both ends.
+He had brought a shirt. He had it inside his own coat, folded small, and it was warm, because he had had it round the stone bottle ever since Hollin Cross; and he would not hear of its being put on later. "They won't mind," he said. "They've all got shirts." So Aurelian took off the half of one that he had on him, in front of two thousand men, and stood there in the frost with his ribs showing, and put his arms where he was told; and his father did up the buttons. He began with the bottom one, as he always had. He had a needle in his lapel. He always carried one; he had never learned to use it. He had a rag tied round his right hand, and the last two fingers of it were shut. It took him a long time, and he breathed through his nose while he was doing it, and it could be felt at both ends.
 
 "Nothing's come for —" said Casimir.
 

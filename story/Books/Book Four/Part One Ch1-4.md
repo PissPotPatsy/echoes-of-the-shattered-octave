@@ -51,7 +51,9 @@ Lyra to the Reach. To Oakhaven, what was left of it, to the Root, where she had 
 
 And him to Fortis. To the Keystone. Mass. With Tobiah on the *Equity*'s tanks, because Tobiah had asked, and because the *Equity* needed an engineer, and because the boy who had learned the Vance Sequence at fourteen had looked at him across the Shelf's fire with an expression Kaelen had catalogued and could not feel.
 
-He had read the plan on the slate twice, and had written under it *GOOD.*, and handed it back. The rest of them had gone on to the bread. Lyra had gone on reading the word.
+Orrin Hale had gone already, west, with the black column. The old man had written to ask for the one at the end of the line, if he could be spared. Nineteen had said that she would see him as far as the Organum; she had something to tell a friend.
+
+Kaelen had read the plan on the slate twice, and had written under it *GOOD.*, and handed it back. The rest of them had gone on to the bread. Lyra had gone on reading the word.
 
 ---
 
@@ -107,7 +109,7 @@ There was a new trooper on the wall when he turned round.
 
 A woman, thirty perhaps, in a lead coat too long for her, with an old man's cap pulled down over the place where one ear had been. Both her arms were done up in lint to the elbow, with one thumb left out. The number on her breast had been unpicked from something else and sewn on again by somebody with big slow hands. *94.* Two-Eleven had come back along the wall to stand by her.
 
-"She came up the stair two days ago," he said, "and asked for it. She's learning the talking. She's not said one other thing."
+"She came up the stair two days ago," he said, "and asked for it. She's learning the talking. She's not said one other thing." He looked along toward Nine. "It's come in as far as the mug-hooks," he said, about something else. "It was three yards, when Orrin had the measuring of it."
 
 The woman was looking out at the plain. One hand was in her pocket, round something.
 
@@ -829,7 +831,7 @@ Bettany looked at him.
 
 "Don't let them," she said, quite calmly. "Captain. Don't let them out the front. Take them out the back. There's a door to the kitchen-garden. Take them out the back."
 
-He beat at it with his hands, and it would not go out. He tore his coat off and threw it over her and it went through his coat. It did not leap or spread. It simply burned, in one place, steadily, down.
+He beat at it with his hands, and it would not go out. He got the blue bottle out of the breast of his coat, without thinking, and tore the coat off and threw it over her, and the fire went through it. It did not leap or spread. It simply burned, in one place, steadily, down.
 
 Behind her in the doorway were the faces, and past them, at the far end of the dark, a door with grey light in it, and Lissa Merrow, who had no hands, holding it open with her back.
 
@@ -915,7 +917,7 @@ Ruth Madder had come up the path behind the children, with the baby inside her c
 
 "Is she still in the box?"
 
-It was after supper, such as it was. Vane was sitting on the *Kestrel*'s hatch-coaming with a bottle he had not opened. Pim Carder stood in front of him in a marine's grey wool to the knees, turned up twice at the cuff. He had lost a tooth since Ashfall.
+It was after supper, such as it was. Vane was sitting on the *Kestrel*'s hatch-coaming with a bottle of rum he had not opened. Pim Carder stood in front of him in a marine's grey wool to the knees, turned up twice at the cuff. He had lost a tooth since Ashfall.
 
 "Yes," said Vane.
 
@@ -935,7 +937,7 @@ It was the third crate still. Pim got down on the boards and put his ear to the 
 
 "Hello," he said. "It's Pim. I was on an island."
 
-He listened. Vane could not hear anything but rain. He saw the boy's face, though, and after a time he hung the lantern on the hook by the crate and left it there, and went up, and put the bottle over the side.
+He listened. Vane could not hear anything but rain. He saw the boy's face, though, and after a time he hung the lantern on the hook by the crate and left it there, and went up, and put the rum over the side.
 
 ---
 
@@ -947,7 +949,7 @@ She told him on the Long Mole on the night of Hearthday, after the Mole-bell had
 
 Vane turned up his collar.
 
-"I didn't know what it meant," said Oona. "Not at first. I'm not an engineer. I sent it to Hesper's brother, who was on a Synod bore in the Valley before the Valley broke. He wrote back. He said it was a siphon platform. He said they bored it into the trench in '13, to draw on the Velocity root that runs under the Cape. Under the trench. Where the trench goes down to the dark." She was quiet for a moment. "He said a siphon-bore opens the thing it draws on. Like a tap in a barrel. He said that the trench off the Cape was not always so deep, before '13. That it opened. That it was *opened*."
+"I didn't know what it meant," said Oona. "Not at first. I'm not an engineer. I sent it to Hesper's brother, who was on a Synod bore in the Valley before the Valley broke. He wrote back. He said it was a siphon platform. He said they bored it into the trench in '13, to draw on the Velocity root that runs under the Cape. Under the trench. Where the trench goes down to the dark." She was quiet for a moment. "He said a siphon-bore opens the thing it draws on. Like a tap in a barrel. He said you can't shut one. You can stop it, but only while it's swallowing. Cut it slack and it opens somewhere else. He said that the trench off the Cape was not always so deep, before '13. That it opened. That it was *opened*."
 
 The wind came off the sea. Below them the reefs were singing, very faintly, the way they always sang, a low wandering chord in the dark water that changed key with the tide.
 
@@ -967,7 +969,7 @@ Vane had heard of her. Everybody had. The reefs off the Coast sang, and they cha
 
 She sat in the stern-sheets of the *Merret* all the way down the Coast with her eyes closed and her head on one side, and every so often she said something to Oona in a cracked thin voice, and Oona put the helm over, and they went through a gap in the white water that Vane would not have tried in a skiff.
 
-"She's singing in the low key," said Auld Bessa, once, to nobody. "The winter key. She's been in the winter key since the Fracture. Seven years of winter." She put her head a little further over. "And under it—"
+"She's singing in the low key," said Auld Bessa, once, to nobody. "The winter key. She's been in the winter key since the Fracture. Seven years of winter. You want to ask her of a Driftday. She's no time for you else." She put her head a little further over. "And under it—"
 
 Oona had the helm. She took her eyes off the water.
 
@@ -1003,7 +1005,7 @@ At the bow of the *Merret*, Vesper had stood up, with her bound face and the thi
 
 They went aboard at the third hour.
 
-Oona brought the *Merret* in under the platform, between two of the great iron legs, into the shadow. The water there was black and moving, turning slowly round the pipe. There was a ladder, iron, rusted, going up one of the legs. Vane went up it first, with *Last Rites* reloaded in his coat. Then Mags. Then Vesper, one-handed, with the thing in the crook of her arm.
+Oona brought the *Merret* in under the platform, between two of the great iron legs, into the shadow. The water there was black and moving, turning slowly round the pipe. There was a ladder, iron, rusted, going up one of the legs. Vane went up it first, with *Last Rites* reloaded, in a borrowed oilskin. Then Mags. Then Vesper, one-handed, with the thing in the crook of her arm.
 
 The platform was manned.
 
@@ -1065,7 +1067,7 @@ It was one note. Thirty-eight smooth-faced people sang it together at the pumps 
 
 *Is it you?*
 
-He did not hear any more of it. He found that he could not. He found that he had turned round, and that what he had in front of him was the great black iron pipe going down through the platform into the water, and the turning swirl of the sea round it, and the place where, a year after it was driven, a hulk had gone down, and a tow-line had come taut, and a man with an axe had had ten heartbeats.
+He did not hear any more of it. He found that he could not. He found that he had turned round, and that what he had in front of him was the great black iron pipe going down through the platform into the water, and the turning swirl of the sea round it, and the place where, a year after it was driven, a hulk had gone down, and a tow-line had come taut, and a man with an axe had had ten heartbeats. His hand had gone to the inside of the oilskin, on the left, where the blue bottle was.
 
 *It wasn't the sea.*
 
@@ -1541,7 +1543,7 @@ Then she went and stood in the doorway on the north side. There was a pale worn 
 
 *— other one.*
 
-She would never know what the first three words had been. Hennet Moor had said them aloud as she wrote, in the Ashfall of 416, and Sable had written them down wrong and crossed them out. Hennet was dead, in the harvest of 416, pressed, at the Malting, at seventy-one, for being a Veil scribe who would not sign. The woman in the doorway had walked east out of the Plaza of the Willows that morning with two hundred others, singing Hymn 9 in harmony, toward something that would keep her.
+She did not know what the first three words had been. Hennet Moor had said them aloud as she wrote, in the Ashfall of 416, and Sable had written them down wrong and crossed them out. Hennet was dead, in the harvest of 416, pressed, at the Malting, at seventy-one, for being a Veil scribe who would not sign. The woman in the doorway had walked east out of the Plaza of the Willows that morning with two hundred others, singing Hymn 9 in harmony, toward something that would keep her.
 
 Perhaps she was happy.
 

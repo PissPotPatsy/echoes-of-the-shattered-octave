@@ -2171,7 +2171,7 @@ She did not know what came out. Nobody ever told her. But the iron boy shifted o
 
 ---
 
-The captain took the *Equity*. She was holed in nine places and flew like a gate, and he did not ask anybody else to do it. So Mags had the *Kestrel*. The two of them went up out of the mist one behind the other at noon on Dawnday, with the sun behind it somewhere, and turned their backs on the trees.
+Nobody had come back for them. The two cutters that got away had a day's flight home, and a report to write at the end of it, and the Office had been told ten days. The captain took the *Equity*. She was holed in nine places and flew like a gate, and he did not ask anybody else to do it. So Mags had the *Kestrel*. The two of them went up out of the mist one behind the other at noon on Dawnday, with the sun behind it somewhere, and turned their backs on the trees.
 
 It is a dull thing, a long run in good air. She was glad of it. She sent the boy to lie down. She had the clerk with no fear up on the bag with a palm and needle, taking out the long stitches and putting in short ones, since he was as good as a cat up there, and he sewed very neatly, and told her with his hands, for he had picked it up in a morning, that he had a tin of cards with him and was wondering in what order you would read out a thing like that. She said she did not know. She said she would do the good ones last. He thought about it, and shook his head. *They'd be counting*, he signed. *They'd know by the middle.*
 

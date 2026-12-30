@@ -2470,7 +2470,7 @@ And Lyra, without looking at him, reached out and took it.
 
 The glass hand. Seraphina saw the Cantor's small brown fingers close round the great cyan fingers of the arm, which were as long as her whole hand, and hold on. She saw his face. She looked away from it, as you look away from a thing that is not yours.
 
-"It's just as it was given to me," said the High Patriarch. He was hunting through his cassock for a handkerchief. "In the margin, one morning, beside her name. *A voice can only ask them. It takes glass to hold what they put down.* I thought it must be something about the altar cups." He found it, and blew his nose, and wept.
+"It's just as it was given to me," said the High Patriarch. He was hunting through his cassock for a handkerchief. "In the margin, one morning, beside her name. *One voice can only ask them. It takes glass to hold what they put down.* I thought it must be something about the altar cups." He found it, and blew his nose, and wept.
 
 The Consecrated had turned his head and was looking at him.
 

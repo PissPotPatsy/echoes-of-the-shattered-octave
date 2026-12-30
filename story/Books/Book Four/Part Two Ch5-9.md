@@ -2118,7 +2118,7 @@ Thirza Marsh read it with her lips. She read it twice through. She put her hand 
 
 "Is he eating?" she said.
 
-Then the line wanted to come on, and the twine went tight, and she was gone down the slope after it among the rest.
+Then the line wanted to come on, and the twine went tight. "A hammock's never still," said Thirza Marsh, to nobody. "That's what I tell them." And she was gone down the slope after it among the rest.
 
 Lyra went down off the saddle onto the north side of the pass, into the ordinary dark, and found a rock, and sat on it.
 
@@ -2392,7 +2392,7 @@ Under that, smaller still, because it was the only other thing she had learned i
 
 She hung the slate back round her neck.
 
-Behind her, on the saddle of the pass, the Tiers were going down into the ordinary dark on the north side, in their lines, each in the shade of the one ahead, though there was no need now. They did it anyway. They would do it, she thought, for the rest of their lives. In front of her, across the gulf, in the first grey of Memoryday, the whole of Sol-Luminary hung white on its nine chains from the flank of a cracked Spire, with nine black threads hanging empty from the bottom of it, swinging, very slightly, in the wind.
+Behind her, on the saddle of the pass, the Tiers were going down into the ordinary dark on the north side, in their lines, each in the shade of the one ahead, though there was no need now. They did it anyway. They would do it, she thought, for the rest of their lives. Down at the snow-line an engine stood with steam up, and a woman in one green glove was going along the bundles, asking mothers how old. She had a great many shoes. In front of her, across the gulf, in the first grey of Memoryday, the whole of Sol-Luminary hung white on its nine chains from the flank of a cracked Spire, with nine black threads hanging empty from the bottom of it, swinging, very slightly, in the wind.
 
 The sun came up over the peaks to the east.
 
@@ -3096,7 +3096,7 @@ They had come out into the kitchen. There was a lease lying on the dresser, unde
 
 "What are those?" said Kaelen.
 
-"Those? They're on everything. They've been at the foot of every contract in the Dunes since there were contracts. The clerks put them in without looking." She shrugged. "The Collegium thinks that it means *renewed*."
+"Those? They're on everything. They've been at the foot of every contract in the Dunes since there were contracts. The clerks put them in without looking." She shrugged. "The Collegium thinks that it means *renewed*. We do them of a Stasisday. You don't ask the Dial a thing on any other. My grandmother said that the rest of the week it has its hands full."
 
 The light through the window had gone a deeper grey. Tobiah sat down at the tiled table without being asked and laid both his hands on it, and stared at them.
 
@@ -3480,7 +3480,7 @@ He turned round and walked toward the Organum. He had gone some way down the roa
 
 ---
 
-It was two miles, and he had two ribs gone. He walked them in the snow on the west road, past the carts going the other way. The men in grey beside the carts looked at his arm, and at his throat, and at his face, and looked away. One carter said, but to his horse, that the city had tried over a few low notes on the night of the second, like a man in an empty church, and had been waiting ever since. At the west gate there was nobody at all; the gate stood open, an arch of grey stone under a short rank of grey pipes, with snow in their mouths. Beyond it the tall houses with the green and black boards had their doors standing open and nobody in them.
+It was two miles, and he had two ribs gone. He walked them in the snow on the west road, past the carts going the other way. The men in grey beside the carts looked at his arm, and at his throat, and at his face, and looked away. One carter said, but to his horse, that the city had tried over a few low notes on the night of the second, like a man in an empty church, and had been waiting ever since. On the last waymark a broad man in a leather apron was sitting beside a box with one leg. He looked as if he were waiting for somebody to ask him what it was for. At the west gate there was nobody at all; the gate stood open, an arch of grey stone under a short rank of grey pipes, with snow in their mouths. Beyond it the tall houses with the green and black boards had their doors standing open and nobody in them.
 
 He went in.
 
@@ -3514,7 +3514,7 @@ He understood why the old man had drilled it next, in 413, when the Light had ha
 
 There was something else about it, and he could not get it. It was like something. He had stood in the snow outside the dome with the same thing in his hands, two nights ago, and turned it round and round. He turned it round now. It was a gap, and it was the right size, and he did not know for what.
 
-He stood there with the lead against his ribs until his feet were cold, and then he went on.
+He stood there with the lead against his ribs until his feet were cold, and then he went on. There were brass soldiers down both sides of the avenue, a yard apart, with snow on their shoulders. He counted three hundred and twelve. None of them turned its head.
 
 ---
 
