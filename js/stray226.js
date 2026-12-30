@@ -143,14 +143,16 @@ const STRAY226 = (() => {
   }
   // it is in view from the first line until you have fallen in: on the floor, brighter as you come near it; and when it is too near your feet to be
   // seen, or out to one side, a short arc at the edge of the view, that way
+  // what of the view is shown: a phone crops it (js/phone131.js)
+  const seen = () => { let v = null; try { v = PHONE131.full() ? PHONE131.vis() : null; } catch (e) { v = null; } return { x0: Math.max(0, v ? v.x0 : 0), x1: Math.min(VW, v ? v.x1 : VW), y0: Math.max(0, v ? v.y0 : 0), y1: Math.min(VIEW_H, v ? v.y1 : VIEW_H) }; };
   function edgeOf(p) {
-    const c = cam(), a = normAng(Math.atan2(p.y - c.y, p.x - c.x) - c.dir), d = hyp(p.x - c.x, p.y - c.y), s = K.toView(p.x, p.y, K.ground(p.x, p.y)); if (d < 0.35 || (Math.abs(a) < 0.7 && (s ? s.x > 0 && s.x < VW && s.y < VIEW_H - 4 : d > 1.8))) return null;   // (s is null before the first picture is drawn)
-    return Math.abs(a) < 0.62 ? { x: VW * (0.5 + 0.62 * a), y: VIEW_H } : Math.abs(a) > 2.5 ? { x: VW / 2, y: VIEW_H } : { x: a < 0 ? 0 : VW, y: VIEW_H * 0.8 };
+    const c = cam(), v = seen(), mid = (v.x0 + v.x1) / 2, a = normAng(Math.atan2(p.y - c.y, p.x - c.x) - c.dir), d = hyp(p.x - c.x, p.y - c.y), s = K.toView(p.x, p.y, K.ground(p.x, p.y)); if (d < 0.35 || (Math.abs(a) < 0.7 && (s ? s.x > v.x0 && s.x < v.x1 && s.y < v.y1 - 4 : d > 1.8))) return null;   // (s is null before the first picture is drawn)
+    return Math.abs(a) < 0.62 ? { x: clamp(VW * (0.5 + 0.62 * a), v.x0, v.x1), y: v.y1 } : Math.abs(a) > 2.5 ? { x: mid, y: v.y1 } : { x: a < 0 ? v.x0 : v.x1, y: v.y0 + (v.y1 - v.y0) * 0.8, side: true };
   }
   function draw() {
     if (G.mapId !== RIFT100.HALLS || G.state === 'title' || typeof Engine === 'undefined' || !Engine.ctx) return; const e = G.ents.find((q) => q._p100 === 'stray'), p = e && place(e), c = cam(); if (!p || hyp(e.x - c.x, e.y - c.y) > 9) return;
     const ctx = Engine.ctx, d = hyp(p.x - c.x, p.y - c.y), al = clamp(1.15 - d / 5, 0.4, 1), cols = [['#140e05', 3.4 + al, 0.7], ['#fff2c4', 1.2 + al, 1]], k = VIEW_H / 200, q = inRoom(e, c.x, c.y) ? null : edgeOf(p); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); groundRing(ctx, p.x, p.y, B.room.ring, al, cols);
-    if (q) for (const [col, w, a] of cols) { ctx.globalAlpha = a * al; ctx.strokeStyle = col; ctx.lineWidth = w * k; ctx.beginPath(); ctx.ellipse(q.x, q.y, (q.y === VIEW_H ? 30 : 11) * k, (q.y === VIEW_H ? 11 : 30) * k, 0, 0, Math.PI * 2); ctx.stroke(); } ctx.restore();
+    if (q) for (const [col, w, a] of cols) { ctx.globalAlpha = a * al; ctx.strokeStyle = col; ctx.lineWidth = w * k; ctx.beginPath(); ctx.ellipse(q.x, q.y, (q.side ? 11 : 30) * k, (q.side ? 30 : 11) * k, 0, 0, Math.PI * 2); ctx.stroke(); } ctx.restore();
   }
 
   // ---------------------------------------------------------------- stood down

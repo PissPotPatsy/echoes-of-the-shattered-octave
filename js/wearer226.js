@@ -152,7 +152,7 @@ const WEARER226 = (() => {
   const ACTS = {
     circle(e, o, dt) {
       const m = mind(e); circles(e, dt); if ((m.says -= dt) > 0 && m.quiet < B.breath && !m.due) return; if (!e.def.fearless && afraid()) { m.says = 1; m.quiet = 0; m.due = false; return; }
-      const breath = m.quiet >= B.breath; if (!calls(e)) { m.says = 0.3; return; } m.quiet = 0; if (breath) { st.breaths++; once('breath', () => both(TX.breath, 'warn')); }
+      const breath = m.quiet >= B.breath; if (!calls(e)) { m.says = 0.3; m.due = false; return; } m.quiet = 0; if (breath) { st.breaths++; once('breath', () => both(TX.breath, 'warn')); }
     },
     listen(e, o, dt) {
       const m = mind(e), s = m.s; if (!s) { act(e, 'circle'); return; } turns(e, Math.atan2(s.y - e.y, s.x - e.x), 5 * dt); if (o.t < o.dur && !(m.song && o.t >= B.call)) return;
@@ -264,8 +264,11 @@ const WEARER226 = (() => {
   const calm = () => typeof GFX !== 'undefined' && !!GFX.reduceMotion;
   // the voice is out of your sight: three thin rings at the edge of the view, on its side of you (the foot of it, when it is behind)
   function where(x, y) { const c = cam(), a = normAng(Math.atan2(y - c.y, x - c.x) - c.dir); return Math.abs(a) < 0.55 ? null : Math.abs(a) > 2.36 ? 'behind' : a < 0 ? 'left' : 'right'; }
+  // what of the view is shown: a phone crops it (js/phone131.js)
+  const seen = () => { let v = null; try { v = PHONE131.full() ? PHONE131.vis() : null; } catch (e) { v = null; } return { x0: Math.max(0, v ? v.x0 : 0), x1: Math.min(VW, v ? v.x1 : VW), y0: Math.max(0, v ? v.y0 : 0), y1: Math.min(VIEW_H, v ? v.y1 : VIEW_H) }; };
+  const rim = (w) => { const v = seen(); return { x: w === 'left' ? v.x0 : w === 'right' ? v.x1 : (v.x0 + v.x1) / 2, y: w === 'behind' ? v.y1 : (v.y0 + v.y1) / 2 }; };
   function edge(ctx, x, y) {
-    const w = where(x, y); if (!w) return; const X = w === 'left' ? 0 : w === 'right' ? VW : VW / 2, Y = w === 'behind' ? VIEW_H : VIEW_H * 0.5, u = calm() ? 0.5 : (ANIM.T * 0.9) % 1, k = VIEW_H / 200;
+    const w = where(x, y); if (!w) return; const { x: X, y: Y } = rim(w), u = calm() ? 0.5 : (ANIM.T * 0.9) % 1, k = VIEW_H / 200;
     for (let i = 0; i < 3; i++) { const v = (i + u) / 3; ctx.globalAlpha = 0.85 * (1 - v) + 0.1; ctx.strokeStyle = '#f0e4c8'; ctx.lineWidth = 1.6 * k; ctx.beginPath(); ctx.arc(X, Y, (8 + 26 * v) * k, 0, Math.PI * 2); ctx.stroke(); } ctx.globalAlpha = 1;
   }
   function draw() {
@@ -311,6 +314,6 @@ const WEARER226 = (() => {
   }
   FIGHTS225.add('wearer', { step, code, heard, show, takes, LISTS, last: () => TX.last });
   try { wire(); } catch (e) { warnOnce('wiring', e); }
-  return { sound, worth, other, another, marks, where, bursts, show, code, heard, reset, kindOf, B, TX, LISTS, DUR, st };
+  return { sound, worth, other, another, marks, where, rim, bursts, show, code, heard, reset, kindOf, B, TX, LISTS, DUR, st };
 })();
 if (typeof window !== 'undefined') window.WEARER226 = WEARER226;
