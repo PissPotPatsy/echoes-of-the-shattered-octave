@@ -26,17 +26,17 @@ Pennick wrote it on the chart. *Hanging Water. Dead hour. 500.*
 
 Thirty feet forward of the wheel, on the foredeck, with his back against the press under its tarpaulin, the engineer was asleep. He had been asleep for the first time in three days, and nobody had wanted to wake him. His left arm lay bare across his chest. The black canvas sack was still in the hold, folded over the Cantor where the Aegis had laid it that morning, and the glass burned a soft steady cyan in the dark, rising and falling with his breath.
 
-He was asleep. That was the thing Vane would turn over afterward, again and again, the way you turn a stone you have pulled out of a wound. *He was asleep.* As if that made any difference to the glass. As if the old man in his white room at the Organum needed the engineer to be awake to hear.
+Vane would turn that over afterward, again and again, like a stone he had pulled out of a wound. *He was asleep.* As if that made any difference to the glass. As if the old man in his white room at the Organum needed the engineer to be awake to hear.
 
 Thirty feet. Within thirty feet of any Dawning glass on the continent, anything said, for seven years.
 
 He had known that for three weeks. He had sent the engineer out of a hundred rooms. He had planned in grease-pencil on the walls of the hold and on Pennick's charts and on the Cantor's slate, and watched Kaelen get up and go and see about the bilge pump every time he walked into a room where people were not talking. He had watched what that did to him.
 
-And on the first night out from Sol-Luminary, at the end of the second watch, tired, with the engineer asleep, he had forgotten.
+And on the first night out from Sol-Luminary, at the end of the second watch, tired, with the engineer asleep, and the arm for once in his life a thing that he had been glad of, he had forgotten.
 
 ---
 
-The Valley of Velocity is not wide. That was the first thing anybody noticed about it who had only ever heard it talked about. You came down off the foothills of the Heights onto the long ridge called the Combe, and there it was below you, a cleft in the country eleven miles long, two across at its widest and less than one at its eastern end, running east and west. Its floor was green and pleasant-looking at a distance, and across its eastern end, from wall to wall on forty arches of grey stone, ran the Iron Tramway.
+The Valley of Velocity is not wide. You came down off the foothills of the Heights onto the long ridge called the Combe, and there it was below you, a cleft in the country eleven miles long, two across at its widest and less than one at its eastern end, running east and west. Its floor was green and pleasant-looking at a distance, and across its eastern end, from wall to wall on forty arches of grey stone, ran the Iron Tramway.
 
 The rails were still there. Nothing had run on them since 398, twenty-one years ago, when the Synod drilled the first spire-root at the Valley's western head and the law of motion came loose in it like a tooth. The stories said there was still a tram on the line, a single car of the Inland Express with its passengers, standing on the viaduct where it had stopped dead on the morning the law went, and that it was going to start again some day, without warning, and not stop. The Tramway Company had put up the notice at Hob's Cutting a week later. Nobody had taken it down.
 
@@ -50,15 +50,15 @@ He could see it as they came over the lip. Not falling. Standing. A wall of it a
 
 Through the curtain, black on the grey, the viaduct ran from wall to wall on its forty arches.
 
-"There's a train on it," said Mags.
+*There's a train on it*, signed Mags.
 
-She said it aloud, in the flat over-careful voice of the deaf, and pointed. Vane put the glass up. Half-way across the viaduct, in the curtain, there was a long dark shape on the rails. A single car. It had lamps along its side, and they were lit. Or they were not lit; they were still lit. Twenty-one years on the same morning, with the oil unburned, because the flame had stood still.
+She had to put the line down to do it. She pointed. Vane put the glass up. Half-way across the viaduct, in the curtain, there was a long dark shape on the rails. A single car. It had lamps along its side, and they were lit. Or they were not lit; they were still lit. Twenty-one years on the same morning, with the oil unburned, because the flame had stood still.
 
 "That's the Express," he said, so that she could read it. "It doesn't go anywhere."
 
-She looked at him for a moment and then looked back at it, and he saw her decide she did not like it.
+She read it off his mouth, and turned back to the thing on the bridge, and he saw her decide that she did not like it.
 
-He did not like it either. He did not like any of it. He had not liked it when he planned it. But the Arbiterium's column was on the Tramway road, coming down out of the Reach toward the Heights with a writ for the engineer and everybody who had sailed with him. Every other crossing between here and the coast had a Justiciar's picket on it by now, or soon would have. This was the one place on the line where no column would set a picket, because no sane man would fire a gun here. The ball would never stop. It would go through what you aimed at and on through whatever was behind it, getting faster, through the far wall of the Valley and the hill behind that, for ever. A gunner who fired in the Valley could not know what he would kill a mile away, or next week.
+He did not like it either. He had not liked it when he planned it. But the Arbiterium's column was on the Tramway road, coming down out of the Reach toward the Heights with a writ for the engineer and everybody who had sailed with him. Every other crossing between here and the coast had a Justiciar's picket on it by now, or soon would have. This was the one place on the line where no column would set a picket, because no sane man would fire a gun here. The ball would never stop. It would go through what you aimed at and on through whatever was behind it, getting faster, through the far wall of the Valley and the hill behind that, for ever. A gunner who fired in the Valley could not know what he would kill a mile away, or next week.
 
 The Arbiterium was law. Law did not do things it could not account for.
 
@@ -66,7 +66,7 @@ That was what he had told himself.
 
 ---
 
-He took her down to five hundred feet at the east end of the Valley and let the wind have her.
+He hitched up the rope's end that he was wearing for a belt, and took her down to five hundred feet at the east end of the Valley, and let the wind have her.
 
 There was always a little wind on the Combe. It came over the ridge and down into the Valley and died there, and what was left of it carried them, very slowly, toward the curtain. Pennick had trimmed the tanks to a hair. The *Kestrel* went into the Valley at the speed of a man walking, with her envelope black against the stars and her deck dark, and nobody spoke.
 
@@ -76,11 +76,11 @@ Vesper at the bow, on the anchor-bitts, with her quiet round her. It took the ed
 
 Mags at the windlass with a line across her knees, watching. Mags could not hear the Valley. She would see it.
 
-Pennick in the tank-cradle amidships, among his four great tanks, brass and copper, in their iron frame: the new one from the *Gale*, which he called the Dawnday tank and spoke to by name, and the three old ones, which he spoke to the way you speak to old horses. He had his hand on the master-valve and his lamp hooded at his knee.
+Pennick in the tank-cradle amidships, among his four great tanks, brass and copper, in their iron frame: the new one from the *Gale*, which he called the Dawnday tank and spoke to by name, and the three old ones, which he spoke to the way you speak to old horses. He had his hand on the master-valve and his lamp hooded at his knee, and his other arm put through the Grandmother's forward strap to the elbow, as another man would put a hand in his pocket. One of his eyebrows was white. The knife was stuck in the frame by his ear, where he always kept it, with its two letters toward the wheel, and Vane had been looking at it on and off since the Combe. *Tomorrow*, he thought. *I'll ask him over breakfast.*
 
 Tobiah Marsh in the hatchway, propped on his elbows, with his side bound. He was not supposed to be up. He had heard where they were going and asked to see the Express, and Bettany had said no and Tobiah had said please, and here he was, white-faced in the hatch, staring at the lit car on the viaduct with the eyes of a boy who had learned the Vance Sequence at fourteen.
 
-Sable in the hold, with the Ledger, among the crates. Lyra on her cot, below. Bettany with her. Hetty Bram in the galley with the stove out. The knight at the stern rail, in the dark, with the bare Blade across her knees. It was useless at night: there was no light for it to draw. The woman with the wings in the lee of the tank-cradle with her priest.
+Sable in the hold, with the Ledger, among the crates. Lyra on her cot, below. Bettany with her. Hetty Bram in the galley with the stove banked down to nothing. The knight at the stern rail, in the dark, with the bare Blade across her knees. It was useless at night: there was no light for it to draw. The woman with the wings in the lee of the tank-cradle with her priest.
 
 The Aegis in the hold, folded down against the bulkhead beside Sable, humming the alto line so softly you felt it in the deck rather than heard it.
 
@@ -90,11 +90,11 @@ Vane brought her in.
 
 ---
 
-The rain was cold. That was the first thing.
+The rain was cold.
 
-They went into the curtain at the speed of a walking man and the rain came onto the deck: not falling, but *met*. The ship moved into the standing drops and they burst on her like walking into a fine wet net hung across a lane. It came onto his face and the stitches stung. It came through his coat. It beaded on the envelope and the rigging and ran, and where it ran it moved, and where it moved it began, very slightly, to go faster. He saw it on the rail in front of him: a drop that had burst on the brass and run down it, running faster than water should, faster still. It reached the bottom of the rail and went off the edge of the deck into the dark like a struck spark, with a tiny thin whine, and was gone. He did not hear it hit anything.
+They went into the curtain at the speed of a walking man and the rain came onto the deck: not falling, but *met*. The ship moved into the standing drops and they burst on her, and it was like walking into a fine wet net hung across a lane. It came onto his face and the stitches stung. It came through his coat. It beaded on the envelope and the rigging and ran, and where it ran it moved, and where it moved it began, very slightly, to go faster. He saw it on the rail in front of him: a drop that had burst on the brass and run down it, running faster than water should, faster still. It reached the bottom of the rail and went off the edge of the deck into the dark like a struck spark, with a tiny thin whine, and was gone. He did not hear it hit anything.
 
-All over the ship, the rain was doing that. Running off the rigging and the envelope and the rail in little streaks and whining away into the Valley in every direction, faster and faster, gone. It sounded like a thousand mosquitoes. It sounded like a ship full of wasps.
+All over the ship, the rain was doing that. Running off the rigging and the envelope and the rail in little streaks and whining away into the Valley in every direction, faster and faster, gone. It sounded like a ship full of wasps.
 
 "Keep her slow," he said to Pennick, very quietly.
 
@@ -118,11 +118,11 @@ He did not know if that was true.
 
 It was Mags who saw it.
 
-He would think afterward that that was right; that it could only have been Mags, who could not hear the wasp-whine of the running rain or the hum of the tanks or her own heart, and who therefore watched the dark the way nobody else on the ship could. She had been watching the Valley floor. She came up off the windlass and her good hand slapped the rail twice, hard, and he turned his head and saw her face, and then he saw where she was looking.
+It could only have been Mags, who could not hear the wasp-whine of the running rain or the hum of the tanks or her own heart, and who therefore watched the dark the way nobody else on the ship could. She had been watching the Valley floor. She came up off the windlass and her good hand slapped the rail twice, hard, and he turned his head and saw her face, and then he saw where she was looking.
 
 On the embankment at the north end of the viaduct, where the Tramway came off the last arch onto the solid ground of the Valley's wall, a light.
 
-Not a lamp. A slow match. A red point the size of a coal. And beside it another. And another. Eleven of them, in a line along the top of the embankment, glowing and going dim and glowing as men blew on them. And behind them, very faintly, by their own red light, the shapes of guns.
+It was a slow match, a red point the size of a coal. There was another beside it, and another. There were eleven of them, in a line along the top of the embankment, glowing and going dim and glowing as men blew on them. And behind them, very faintly, by their own red light, the shapes of guns.
 
 Eleven guns on the embankment, in the dark, pointing up.
 
@@ -178,7 +178,7 @@ And Pennick's voice from the tank-cradle, not high now, not flat, but very calm,
 
 He looked.
 
-The tank-cradle was an iron frame amidships the size of a cart, bolted to the deck through the keelson, with the four tanks slung in it on straps and pipes. The Dawnday tank, the new one, was forward. Number two was aft of it on the starboard side, the oldest, the one Pennick called the Grandmother. Vane had seen a tank holed before, over the Woods. It had wept, slow and cobalt, and given them four miles. This one had started to weep in the Valley. There was a hole in the top of it the size of a fist, the copper petalled outward, and out of the hole, with a sound like a kettle the size of a house, the lift-gas was coming.
+The tank-cradle was an iron frame amidships the size of a cart, bolted to the deck through the keelson, with the four tanks slung in it on straps and pipes. The Dawnday tank, the new one, was forward. Number two was aft of it on the starboard side, the oldest, the one Pennick called the Grandmother. Vane had seen a tank holed before, over the Woods. It had wept, slow and cobalt, and given them four miles. This one had started to weep in the Valley. There was a hole in the crown of it the size of a fist, the copper petalled outward, and out of the hole, with a sound like a kettle the size of a house, the lift-gas was coming.
 
 He could see it, faintly, by the starlight: a pale shimmer in the air over the tank. Going up. And he watched it begin, as it went, to go *faster*.
 
@@ -226,7 +226,7 @@ The flash. The line coming up the curtain. Coming straight at the waist of the s
 
 And Kaelen stepped into it.
 
-He did not throw himself. Vane would remember that. He did not leap or shout. He took two steps to the starboard rail by the cradle the way a man steps to a door he has heard knock. He put his left arm out over the rail into the dark, open-handed, palm out. The line came up the curtain at him faster than anything Vane had ever seen move—
+He did not throw himself, or shout. He took two steps to the starboard rail by the cradle the way a man steps to a door he has heard knock. He put his left arm out over the rail into the dark, open-handed, palm out. The line came up the curtain at him faster than anything Vane had ever seen move—
 
 And the glass took it.
 
@@ -240,7 +240,7 @@ Then the noise came. Not the gun. The *arm*. A note, very deep, deeper than any 
 
 Kaelen opened his hand. The ball dropped onto the deck with a thud and lay there, steaming in the rain, quite still.
 
-He turned round. His face was the colour of paper. He looked at Vane down the length of the deck, and his mouth moved, and nothing came out. He tried again.
+He turned round. He looked at Vane down the length of the deck, and his mouth moved, and nothing came out. He tried again.
 
 "It drank it," he said. His voice came out ringing, two notes now, the Light and the drowned bell under it. "The speed. The green took it. Velocity glass. It's a — it's a Velocity bell, it *drank* it—" He put his right hand up to his throat.
 
@@ -248,7 +248,7 @@ Then his knees went, and he sat down on the wet deck against the rail with the g
 
 ---
 
-There was no time to think about that. There was never time. That was the thing about action, the thing he had tried to tell Tobiah once and failed: it does not leave room for you to feel anything until afterward, and then it leaves nothing else.
+There was no time to think about that.
 
 The ship was still turning. The Grandmother was still screaming. The guns on the embankment were coming round across the stern as the *Kestrel* swung, and in a minute — less — ten fresh crews would put matches to ten touch-holes, and there was no engineer in the world who could catch ten.
 
@@ -274,7 +274,7 @@ On the embankment, a slow-match went bright.
 
 ---
 
-He would not be able to say afterward what he saw clearly and what he made up later to fill the gap. He would know that the strap parted, because he heard it: a deep twanging crack, like a bowstring the size of a mast. He would know the Grandmother came free. He would know what the Valley did then, because he knew the Valley.
+The strap parted, with a deep twanging crack, like a bowstring the size of a mast, and the Grandmother came free. And then there was the Valley.
 
 The Grandmother was a copper tank the size of a cow with a hole in its crown and a jet of shrieking gas coming out of it that had been getting faster for a minute and a half. Held in the cradle, the jet had turned the ship. Free, it took the tank.
 
@@ -282,13 +282,13 @@ It went up out of the cradle the way a cork goes out of a bottle, and on. Slowly
 
 And Pennick went with it.
 
-His arm was through the forward strap. He had hooked it there to hold on while he sawed. When the after strap parted, the Grandmother went up out of the cradle and the forward strap went with it and his arm was through the forward strap.
+His arm was through the forward strap. It was where he always put it.
 
-Vane saw that. He would always see it. He saw Pennick come off the top of the cradle in one movement, as if he had been called, his boots going up past the rail, his lamp and his knife falling away from him, his face turned down toward the deck for one instant. Vane would swear for the rest of his life that it was not frightened. He would swear that Pennick was saying something. He would never know what. And then he was going up with the tank, hanging off it by his arm through the strap, past the envelope, into the white line it drew through the rain. Getting faster.
+He came off the top of the cradle in one movement, as if he had been called, his boots going up past the rail, his lamp and his knife falling away from him, his face turned down toward the deck for one instant. It was not frightened, Vane would have sworn to that. He was saying something. Then he was going up past the envelope, hanging by his arm, into the white line that the tank drew through the rain, and getting faster.
 
 "*Pennick!*"
 
-That was Tobiah. In the hatch. With his side bound.
+That was Tobiah, in the hatch, with his side bound.
 
 The tank went up into the dark over the Hanging Water, screaming, with a man hanging off it, and the scream went up and up and grew thin, and thinner, and became a whine, and became nothing anybody on the *Kestrel* could hear, and did not stop. It never stopped. Vane knew that. Somewhere over the Valley of Velocity tonight the Grandmother was still going up, faster than she had been a moment ago, with Pennick's arm through her strap. She would be going up tomorrow, and next year, past the clouds, past the place where the air ran out, for ever.
 
@@ -306,7 +306,7 @@ The viaduct.
 
 He looked at it. The great grey arches marching across the Valley floor under the curtain. Each one a hundred and forty feet high at the crown and eighty wide between the piers.
 
-And the guns on the embankment at the east end, pointing up.
+And the guns on the embankment at the north end, pointing up.
 
 He turned the wheel.
 
@@ -360,7 +360,7 @@ His bare arm lay across his knees. It was cyan again, the green gone back into t
 
 The engineer was looking at Vane. He did not say anything.
 
-He did not need to. Vane knew what he was thinking. He had been thinking it himself for eight minutes.
+Vane knew what he was thinking. He had been thinking it himself for eight minutes.
 
 *He's listening.*
 
@@ -378,7 +378,7 @@ Overhead, the column stopped.
 
 They stood on the viaduct for an hour.
 
-He would remember that hour as the longest of his life, longer than the ten heartbeats at the hawser, and he had thought nothing would ever be longer than those. The *Kestrel* hung under the arch, still, in the dark, with the stopped river under her and the standing rain all round. Overhead, through the wet stone of the arch, a column of the Arbiterium stood on the rails of the Iron Tramway, and talked.
+It was the longest hour of his life, longer than the ten heartbeats at the hawser. The *Kestrel* hung under the arch, still, in the dark, with the stopped river under her and the standing rain all round. Overhead, through the wet stone of the arch, a column of the Arbiterium stood on the rails of the Iron Tramway, and talked.
 
 He could hear them. Stone carried. Vesper's quiet covered the forward half of the ship and not the arch, and the voices came down through the masonry the way voices come down through the floor of a house: words lost, tone clear. Men being given orders. Men reporting. A voice, once, very close over the envelope, so clear he could pick the words out:
 
@@ -544,7 +544,7 @@ He looked up at her.
 
 Vane opened his mouth.
 
-He had known Pennick for two years. He had hired him off the dock at Stillwater Landing for two sovereigns a month and his keep, because he had stood at the foot of the gangway talking to the *Kestrel*'s lift-tanks as if they could hear him, and Vane had liked that. Pennick had slept in the tank-cradle. He had named the tanks. He had called Vane *Captain* every single time he spoke to him, even drunk, even the night in Fortis when Vane had been so drunk he could not stand and Pennick had carried him up the ladder.
+He had known Pennick for two years, and he had seen the two letters burned in the horn of that knife every day of them. He had hired him off the dock at Stillwater Landing for two sovereigns a month and his keep, because he had stood at the foot of the gangway talking to the *Kestrel*'s lift-tanks as if they could hear him, and Vane had liked that. Pennick had slept in the tank-cradle. He had named the tanks. He had called Vane *Captain* every single time he spoke to him, even drunk, even the night in Fortis when Vane had been so drunk he could not stand and Pennick had carried him up the ladder.
 
 He did not know his first name. He had never asked.
 
@@ -552,7 +552,7 @@ He did not know his first name. He had never asked.
 
 They both looked round.
 
-The boy was awake. He was sitting where he had been all night, among the three tanks, with his hand on the valve and his bandage black and his face the colour of candle-wax.
+The boy was awake. He was sitting where he had been all night, among the three tanks, with his hand on the valve and his bandage black.
 
 "Jonah Pennick," said Tobiah. "From Greystairs, in the Peaks. He was twenty-four. He had a sister in the Lodestone Vaults. He was going to send her his wages at the Tramway, if we got there, so she could get out. He hung her a letter on the stick on the Long Mole, for the lightning boy, the way country people do." He looked at the valve under his hand. "He told me. In the engine-room. Every night, after you'd all gone to sleep. He talked the whole time. He talked to the tanks and he talked to me. He said I was the only one who'd listen to him about the gaskets." His mouth moved. "He said the Grandmother didn't like to be rushed."
 
@@ -584,7 +584,7 @@ Vane stopped.
 
 They wrote it on the wall.
 
-On the forward bulkhead of the hold, in grease-pencil, among three weeks of other plans. The Wendmere tower drawn from three sides. The Salt Stair. The Pilgrim Chain and its anchor-houses. The cage. They stood round it in the lamplight among the crates, in the murmur of three hundred and ninety-six names: Vane and Sable and Mags, the knight with the Blade, Vesper in the shadow with her quiet, Hetty with her wrist strapped, Bettany. Lyra was propped on her cot at the end of the hold where she could see, with the slate in her lap.
+On the forward bulkhead of the hold, in grease-pencil, among three weeks of other plans. The Wendmere tower drawn from three sides. The Salt Stair. The Pilgrim Chain and its anchor-houses. The cage. They stood round it in the lamplight among the crates, beside the hook where the red cloak hung, very straight, in the murmur of three hundred and ninety-six names: Vane and Sable and Mags, the knight with the Blade, Vesper in the shadow with her quiet, Hetty with her wrist strapped, Bettany. Lyra was propped on her cot at the end of the hold where she could see, with the slate in her lap.
 
 Nobody said anything. That was the rule now. Not in the hold. Not anywhere on the ship. The engineer was thirty-one feet above them on the foredeck and Vane was no longer willing to trust a foot.
 
@@ -600,7 +600,7 @@ He wrote under it: *Column on Tramway. Pickets every crossing. They know we want
 
 Sable took the pencil from him.
 
-She stood in front of the bulkhead with the pencil in her ink-stained fingers for a long time. Then she wrote in her small clear clerk's hand, under his, two words.
+She stood in front of the bulkhead turning the pencil over in her ink-stained fingers. Then she wrote in her small clear clerk's hand, under his, two words.
 
 *SCHEDULE F.*
 
@@ -626,7 +626,7 @@ The word was *Rendered*.
 
 It was what the clerks on the third floor had called them. Never on paper. Over coffee.
 
-Vane looked at the bulkhead for a long time. He looked at the plans of three weeks, the tower and the stair and the chain. He looked at the three hundred and ninety-six crates — no, not crates; the crates were twelve, and one was in pieces — at the eleven whole crates round him in the lamplight, murmuring. He looked at the slate in the Cantor's lap at the end of the hold, where she had written something and was holding it up for him to read.
+Vane looked at the plans of three weeks, the tower and the stair and the chain, and at the eleven whole crates round him in the lamplight, murmuring, and the one in pieces. The slate was in the Cantor's lap at the end of the hold, and she had written something on it, and was holding it up for him to read.
 
 *WHERE NOBODY FOLLOWS.*
 
@@ -676,23 +676,23 @@ He hoped so. Pennick had always talked to the tanks.
 
 For five days nobody told him where he was going, and he did not ask, and the old man talked to him once.
 
-He had known it would come. He had felt it coming since the Valley the way you feel weather in an old break: the attention at the back of his neck, the sense of somebody standing behind his chair. It had been there for seven years. Most days it was as faint as a draught under a door. Since the Valley it had been close. Patient. Interested. A man leaning in to hear the end of a story.
+He had known it would come. He had felt it coming since the Valley, as you feel weather in an old break: the attention at the back of his neck, the sense of somebody standing behind his chair. It had been there for seven years. Most days it was as faint as a draught under a door. Since the Valley it had been close, and patient, like a man leaning in to hear the end of a story.
 
 It came on the second night, Nullday, at the dead hour, when he was alone on the foredeck. The ship was asleep round him and the bag was patched with sailcloth, and Tobiah was snoring at the valves like a dog by a fire.
 
 "I'm sorry about the young man with the tanks."
 
-It came out of the glass. Not out of the air: out of the arm, out of the bone of it, the way it had come to him twice before, in the Tuning Room at the Malting and in the white streets under the Spire. Quiet and courteous and very tired, and pitched so low that nobody three feet away would have heard it. A voice like a doctor sitting on the edge of a bed.
+It came out of the arm, out of the bone of it, as it had come to him twice before, in the Tuning Room at the Malting and in the white streets under the Spire. It was quiet and courteous and very tired, and pitched so low that nobody three feet away would have heard it. A voice like a doctor sitting on the edge of a bed.
 
 "I want you to know that. I did tell my son where you would cross. I tell Aurelian what he needs to know. That's the arrangement between us, and I have kept it for thirty years." A breath, slow and careful, a man who had to think about each one. "I did not tell him to fire. He decided that. He is a very literal young man, and he thought he could take the ship whole, and he was wrong, and a boy from the Peaks went up into the sky on a copper tank. I heard it. I heard the strap go." A pause. "I am sorry. I don't expect you to believe it. I would like you to know that it is true."
 
-Kaelen did not answer.
+Kaelen put his right hand over his mouth.
 
-He sat with his back against the press and his right hand over his mouth, and looked at the stars over the bow, and did not answer. He had decided that on the first night, in the dark under the thirtieth arch with the column's boots overhead: whatever came out of the glass, he would give it nothing. Not a word, not a breath it could read. He would be a wall.
+He had decided that on the first night, in the dark under the thirtieth arch with the column's boots overhead. Whatever came out of the glass, he would give it nothing, not a word, not a breath it could read. He would be a wall. He sat with his back against the press and looked at the stars over the bow.
 
 "They haven't told you where you're going," said the voice. "That's wise of them. I'd have done the same." The faint sound of something that was nearly a laugh, and too tired to finish. "It's lonely, though. I know. I have spent seven years in a white room listening to people who don't know I'm there. You are the only one who has ever known, and you won't speak to me. I do understand."
 
-Kaelen looked at the stars.
+One of the stars went behind the edge of the bag. He watched for it to come out.
 
 "It doesn't matter, you know," said the old man gently. "Wherever it is. When you get there, people will say where they are. They always do. They can't help it. *Mind the step, the wall's slippery here, it's cold on the Watch at night.* People are always telling each other where they are." A breath. "I'm not threatening you. I'm only telling you how it is. I should hate for you to think the silence will keep anyone safe. It won't. It only keeps you alone."
 
@@ -704,15 +704,15 @@ Kaelen sat on the foredeck with his hand over his mouth until the sun came up. T
 
 Bettany measured him on the third morning. Lyra came up on deck to watch.
 
-She was not supposed to be up. She was supposed to be on her cot with her throat bound and her mouth shut and a cup of honey-water at her elbow, and she had been there for five days, sleeping and waking and writing on her slate. On the third morning she came up the companion-ladder in a blanket, white as a sheet, with Hetty Bram's good hand under her elbow and the slate on its cord round her neck. She sat down beside him on the deck against the press without asking.
+She was supposed to be on her cot with her throat bound and her mouth shut and a cup of honey-water at her elbow, and she had been there for five days, sleeping and waking and writing on her slate. On the third morning she came up the companion-ladder in a blanket, white as a sheet, with Hetty Bram's good hand under her elbow and the slate on its cord round her neck. She sat down beside him on the deck against the press without asking.
 
 Bettany knelt in front of him with the knotted string.
 
 It was Lyra's string, the one she had made in the Reach a lifetime ago to measure the glass on his collarbone. A length of waxed thread with knots in it at every quarter-inch. Bettany laid the end of it in the hollow of his throat, under the jaw, very gently, and drew it out along the bone to the edge of the glass, and looked.
 
-She did not say anything. She showed it to Lyra.
+She showed it to Lyra.
 
-Lyra looked at the string. Then she looked at his throat. He watched her eyes go to the place where the cyan came up under the skin along the collarbone, and stop, and go on to the thread of green. The thread had come into the glass out of the drowned bell of Wendmere and lain along the bone for two weeks like a vein of copper in a rock. Since the Valley it had run right up to the edge, to the place where the glass ended and the skin began, as if it were looking for a way out.
+Lyra looked at the string, and then at his throat. Her eyes went to the place where the cyan came up under the skin along the collarbone, and stopped, and went on to the thread of green. The thread had come into the glass out of the drowned bell of Wendmere and lain along the bone for two weeks like a vein of copper in a rock. Since the Valley it had run right up to the edge, to the place where the glass ended and the skin began, as if it were looking for a way out.
 
 She took the slate off her neck and wrote on it. She held it up so that he could see.
 
@@ -728,33 +728,33 @@ She rubbed it out with the heel of her hand and wrote again. It took her a long 
 
 The country changed on the fourth day.
 
-He watched it from the foredeck, because it was the only thing he was allowed to watch. The brown hills of the Heights' eastern foot went down into a long rolling grassland, empty, under a high grey sky that got lower by the hour. Then, toward evening, the grass changed. It did not die. It stopped.
+It was the only thing he was allowed to watch. The brown hills of the Heights' eastern foot went down into a long rolling grassland, empty, under a high grey sky that got lower by the hour. Then, toward evening, the grass stopped.
 
-He saw it first in a field. A herd of cattle, perhaps forty head, lying in long grass by a stream. Every one of them dead, every one of them perfect. Lying on their sides with their legs out straight and their eyes open and their coats glossy, the grass round them green and untrampled. No crows. No flies. No smell, when the wind came round. They had been lying in that field, he thought, for years. They looked as if they had lain down an hour ago.
+He saw it first in a field. A herd of cattle, perhaps forty head, lying in long grass by a stream. Every one of them was dead, and every one of them was perfect. They lay on their sides with their legs out straight and their eyes open and their coats glossy, and the grass round them was green and untrampled. There were no crows and no flies, and no smell when the wind came round. They had been lying in that field, he thought, for years. They looked as if they had lain down an hour ago.
 
 He knew what it was. He had read about it in the Conservatory, in a chapter nobody had believed: the Unrotting. The first stage of the eighth law going. Nothing decays. Then the second stage, which nobody had ever described, because nobody who had seen it had come back to write it down.
 
-Sable had come up the ladder with the Ledger under her arm. She looked at the field for a long moment with her hands clasped behind her back. Her mouth opened, and closed. Then she went below again without a word, and he understood that she had been about to name it and had remembered, just in time, what he was.
+Sable had come up the ladder with the Ledger under her arm. She stood looking at the field with her hands clasped behind her back. Her mouth opened, and closed. Then she went below again without a word, and he understood that she had been about to name it and had remembered, just in time, what he was.
 
 There was a village after the cattle. Twenty houses and a mill round a green, with washing on the lines and smoke in no chimney. A woman was lying on the green on her back with a basket beside her and her face turned up to the sky. Her cheeks were pink. Her hair moved in the wind. He watched until it was gone behind them and did not see her move.
 
 After the village the wind changed.
 
-He felt it before he understood it. It had been a cold wind out of the east all day, hissing in the rigging, singing very faintly in the stays the way wind always sings in a ship's rigging. Toward dusk the singing stopped. The wind did not stop. It came on harder, cold and steady and dry, out of the east, pressing on the patched bag so that the *Kestrel* heeled and Vane, at the wheel, had to hold her up into it. The rigging was as taut as a harp. And it made no sound. None. A wind blowing through a ship's shrouds with no pitch in it at all, like a wind in a dream.
+It had been a cold wind out of the east all day, hissing in the rigging, singing very faintly in the stays the way wind always sings in a ship's rigging. Toward dusk the singing stopped, and the wind did not. It came on harder, cold and steady and dry, pressing on the patched bag so that the *Kestrel* heeled and Vane, at the wheel, had to hold her up into it. The rigging was as taut as a harp, and it made no sound. The wind blew through a ship's shrouds with no pitch in it at all, like a wind in a dream.
 
 His arm went quiet.
 
-Not silent. Not yet. But for seven years it had rung, five hundred and twenty-eight, a high faint clear tone under everything, so constant he only heard it when it changed. And now, in the pitchless wind, it was thinner. Flatter. As if somebody had put a hand over the mouth of the bell.
+It had not stopped, not yet. But for seven years it had rung, five hundred and twenty-eight, a high faint clear tone under everything, so constant he only heard it when it changed; and now, in the pitchless wind, it was thinner, as if somebody had put a hand over the mouth of the bell.
 
 He looked down at it in its sack across his knees, and then up, east, over the bow.
 
-And there, on the far edge of the world, under the low grey sky, something that was not a horizon.
+And there, on the far edge of the world, under the low grey sky, was something that was not a horizon.
 
 ---
 
 He could not describe it afterward. He tried, to Lyra, on her slate. He wrote it six different ways and rubbed out every one.
 
-The land ran east to the edge of sight, grey-green and flat. Then it stopped. Not at a cliff, not at a sea. It simply stopped being there. Where the far edge of the world should have been there was a band of something that was not dark and not light and not any colour he had a name for. When he looked at it he found, a moment later, that he was looking at the deck, or the rigging, or his own hand, and could not remember turning his head.
+The land ran east to the edge of sight, grey-green and flat. Then it stopped, not at a cliff or a sea. It simply stopped being there. Where the far edge of the world should have been there was a band of something that was not dark and not light and not any colour he had a name for. When he looked at it he found, a moment later, that he was looking at the deck, or the rigging, or his own hand, and could not remember turning his head.
 
 *Forgetting that you were looking.* Somebody had said that to him once, in the Conservatory of Bores, about a place on the far edge of the continent that nobody went to. He had thought it was a figure of speech.
 
@@ -770,13 +770,13 @@ He sat on the foredeck and looked at it and did not say the name aloud. He made 
 
 Nobody did, for a while. The *Kestrel* came down out of the pitchless wind toward the walls at the last of the light, with every soul aboard silent. And the walls came up out of the grey to meet them, and they were the ugliest thing Kaelen had ever seen.
 
-Obsidian. Black volcanic glass, quarried somewhere and hauled here in blocks the size of wagons, laid course on course along the lip of the land for as far as he could see in either direction. The mortar between the blocks was dull grey, and it was lead. The whole wall was laced through and through, inside and out, with cable: thick grey tungsten cable strung from iron eyes, in great slack loops and tight diagonals, like a net thrown over the wall to hold it down. Every two hundred yards there was a squat round tower, forty of them along four miles of wall, and on every tower, under a lead hood, a gun. Not cannon. Great flared brass mouths like the bells of horns, nine feet across, pointing out over the edge of the land at the thing that was not a horizon.
+They were obsidian, black volcanic glass, quarried somewhere and hauled here in blocks the size of wagons and laid course on course along the lip of the land for as far as he could see in either direction. The mortar between the blocks was dull grey, and it was lead. The whole wall was laced through and through, inside and out, with cable: thick grey tungsten cable strung from iron eyes, in great slack loops and tight diagonals, like a net thrown over the wall to hold it down. Every two hundred yards there was a squat round tower, forty of them along four miles of wall, and on every tower, under a lead hood, a gun. Not cannon. Great flared brass mouths like the bells of horns, nine feet across, pointing out over the edge of the land at the thing that was not a horizon.
 
 The dampening batteries. He had read about them in the Conservatory. He had not believed the drawings.
 
 And everywhere, on every wall-walk and tower and stair, there were people, and every one of them was talking.
 
-He heard it as the ship came down. Under the pitchless wind, rising up off the walls like the noise off a market: voices. Hundreds of them. Not shouting. Talking, steadily, in ordinary conversational tones, all at once, all along the wall. And as the *Kestrel* came down level with the nearest tower he could make out words.
+He heard it as the ship came down. Under the pitchless wind, rising up off the walls like the noise off a market: voices. There were hundreds of them, talking, steadily, in ordinary conversational tones, all at once, all along the wall. And as the *Kestrel* came down level with the nearest tower he could make out words.
 
 "—and then you take your onions, and you want them sliced thin, not chopped, thin, and you want a heavy pan—"
 
@@ -786,13 +786,13 @@ He heard it as the ship came down. Under the pitchless wind, rising up off the w
 
 "—Rootday, Hearthday, Massday, Stasisday, Dawnday, Driftday, Memoryday, Nullday, Rootday, Hearthday—"
 
-Men and women in grey, in pairs, on the walls, in long coats with lead plates sewn into them that made them walk like people wading. Every one of them talking to the one beside them, on and on, about nothing, about onions and cable-eyes and the days of the week. Faces set and tired, eyes on the edge of the world. The talk rose off the walls in a long unbroken murmur, and it did not stop, and it never stopped. He would learn that over the next three days. It went on day and night, in every corridor, on every stair, in the barracks while men slept. Paired watchers sat by the bunks and talked to the sleepers, to keep the sleepers' breathing company.
+Men and women in grey, in pairs, on the walls, in long coats with lead plates sewn into them that made them walk like people wading. Their faces were set and tired, and their eyes were on the edge of the world, and every one of them was talking to the one beside them, on and on, about nothing. It never stopped. It went on day and night, in every corridor, on every stair, in the barracks while men slept. Paired watchers sat by the bunks and talked to the sleepers, to keep the sleepers' breathing company.
 
 And nobody, anywhere, was silent.
 
-Except, he saw, at intervals along the very edge of the land beyond the wall, outside it, on the bare grey ground between the obsidian and the not-colour, figures standing. Tall. Hooded. In robes that hung straight to the ground without a fold, dull grey, heavy. Lead. Standing quite still, a hundred yards apart, facing the edge, like posts along a field. Not talking. Not moving.
+Except, he saw, at intervals along the very edge of the land beyond the wall, outside it, on the bare grey ground between the obsidian and the not-colour, there were figures standing, tall and hooded, in robes that hung straight to the ground without a fold. The robes were lead. They stood quite still, a hundred yards apart, facing the edge, like posts along a field, and they did not talk.
 
-He looked at them for a long time. None of them turned round.
+None of them turned round.
 
 ---
 
@@ -804,7 +804,7 @@ Beside her, a tall young man in grey with a rota-number stitched on his breast i
 
 "—and it was four pence the pint in Ashfall, and that's the third mast-crew to the windlass, General, and that's the lines going on, and it's a Coast skyship by the cut of her, General, and she's been knocked about, the bag's patched on the starboard side, a lot, and there's a lot of people on her—"
 
-The woman did not answer him. She looked up the mast at the *Kestrel* as Vane brought her in. Her eyes went over the patched bag and the lashed foretopmast and the three tanks in the cradle where there should have been four. They went over the knight at the stern rail with the Blade, and the woman with the broken wings and the priest. They went over Vesper at the bow, in her quiet, and stayed there for one long moment. Then they came to Kaelen on the foredeck, and to the sack on his arm, and the open collar of his shirt.
+The woman looked up the mast at the *Kestrel* as Vane brought her in. Her eyes went over the patched bag and the lashed foretopmast and the three tanks in the cradle where there should have been four. They went over the knight at the stern rail with the Blade, and the woman with the broken wings and the priest. They went over Vesper at the bow, in her quiet, and stayed there for one long moment. Then they came to Kaelen on the foredeck, and to the sack on his arm, and the open collar of his shirt.
 
 She lifted her right hand and struck her breastplate with her knuckles. Twice, sharp. Then a long one, a flat-handed blow. Then three quick taps with the side of a finger.
 
@@ -814,13 +814,13 @@ She lifted her right hand and struck her breastplate with her knuckles. Twice, s
 
 It was iron-cant. He had heard of it: the old signal-code of the Fortis sappers, tapped on pipes in the deep galleries where voices did not carry. Theresa Ward had commanded Null-Watch in it for six years, by knuckle and palm and fingertip on the iron over her heart, because she had not had a voice since the night the Rift opened.
 
-He would hear the story over the next three days, in pieces, from a dozen troopers, in the endless talk on the walls. Nobody told it straight, because the whole point of talk on the Watch was never to tell anything straight. But it came out of the talk the way a shape comes out of fog.
+He would hear the story over the next three days, in pieces, from a dozen troopers, in the endless talk on the walls. Nobody told it straight, because the whole point of talk on the Watch was never to tell anything straight. But it came out of the talk as a shape comes out of fog.
 
 In the spring of 413 the Synod had drilled the Gate of Decay. The eighth spire, the one at the very edge of the world, the rest between notes. They had drilled it to balance the Cascade that had come out of the Dawning Spire the year before. And the Gate had cracked, and the continent had cracked behind it, a gash forty miles long running back from the Maw into the land. The first night, everything that had been holding still at the bottom of the world for ten thousand years had come up out of the gash at once.
 
 There had been a garrison then, a small one, old, half a regiment of lead-coated men minding a spire nobody visited. Theresa Ward had been a colonel of their gunners. The batteries had been new, and nobody knew how to lay them. The thing that came up out of the Rift that night could not be seen or heard, only *not*-heard: a widening silence moving along the lip, taking everything that fell into it. And the only thing that held it was the white noise of the guns, laid exactly, fired exactly, all along the line, all night.
 
-She had laid them by voice. Thirty-one hours. Shouting the elevations from tower to tower along the wall in the dark, because the chime-pairs had gone dead in the silence, and the runners who went along the wall did not come back. Battery by battery. Gun by gun. Until the dawn of the second day, when the thing settled back into the dark. Not beaten. Nobody on the Watch had ever called it beaten. Only quiet again, for a while, behind a door the guns held shut. And she had opened her mouth to give the order to cease firing, and nothing had come out.
+She had laid them by voice. Thirty-one hours. Shouting the elevations from tower to tower along the wall in the dark, because the chime-pairs had gone dead in the silence, and the runners who went along the wall did not come back. She did it battery by battery and gun by gun until the dawn of the second day, when the thing settled back into the dark. Nobody on the Watch had ever called it beaten. It was quiet again, for a while, behind a door the guns held shut. And she had opened her mouth to give the order to cease firing, and nothing had come out.
 
 *She shouted it to rags,* said a woman on Tower Six to her partner, in a voice like someone telling a story about a cousin. *Shouted her voice to bits, and the bits went over the edge, and she's never had it back. Now, the thing with gravy—*
 
@@ -832,13 +832,13 @@ Vane went down the mast-ladder first, one-handed, with his ribs strapped and his
 
 "Captain Vane," he said. "Of the *Drift-Kestrel*. I think you've had a chime about us."
 
-Ward looked at him. She tapped. Two short, a pause, one long.
+Ward tapped. Two short, a pause, one long.
 
 "The General says yes," said 94. "The General says it came on Rootday. From the Arbiterium, the Dread Arbiter's seal, a writ for the man with the glass arm and every soul that has sailed with him, to be held and delivered." He did not stop talking. His voice did not change. "The General says she has read it. The General says she reads everything."
 
 Vane waited.
 
-Ward looked past him, up the mast, at Kaelen on the foredeck. She looked at him for a long time. Then she tapped again, longer: a phrase of it, quick and flat, her knuckles on the iron like a man knocking at a door he does not expect to be opened.
+Ward looked past him, up the mast, at Kaelen on the foredeck. Then she tapped again, longer: a phrase of it, quick and flat, her knuckles on the iron like a man knocking at a door he does not expect to be opened.
 
 "The General says," said 94, "the Watch holds the wall and nothing else. The General says the Watch obeys the Synod when the Synod is not mad. The General says the Synod has been mad since the spring of 413." He paused, very briefly, for the first time; then went on, as if he had only been drawing breath. "The General says, you are not the wall."
 
@@ -852,7 +852,7 @@ Kaelen saw Vane go still.
 
 Vane looked at her. Kaelen saw him decide something. Then Vane looked up the mast at the foredeck, at him, at the sack on his arm, and Kaelen knew what he had decided before he said it.
 
-He got up. He went aft along the deck, past the press and the tank-cradle and the hatch, past Tobiah at the valves, to the stern rail and beyond it, as far from the bow as the *Kestrel* went. He stood there in the pitchless wind with his back to the mast and his good hand on the taffrail, and counted the planks of the deck. When he had counted them twice he looked round. Vane was at the foot of the ladder with his head bent close to the General's, and the General was looking up at Kaelen over Vane's shoulder. Her face did not change at all. She lifted her hand and tapped once on the iron, a single flat blow, and he did not need 94 to tell him what it meant.
+He got up, and went aft along the deck, past the press and the tank-cradle and the hatch, past Tobiah at the valves, to the stern rail and beyond it, as far from the bow as the *Kestrel* went. He stood there in the pitchless wind with his back to the mast and his good hand on the taffrail, and counted the planks of the deck. When he had counted them twice he looked round. Vane was at the foot of the ladder with his head bent close to the General's, and the General was looking up at Kaelen over Vane's shoulder. She lifted her hand and tapped once on the iron, a single flat blow, and he did not need 94 to tell him what it meant.
 
 *I see.*
 
@@ -862,9 +862,9 @@ They put him on the walls that night. He did not ask why. He knew.
 
 A trooper came for him at the first hour after dark. A big slow man in a lead coat with 211 on his breast, who talked to him all the way up the stair from the mooring-yard without once requiring an answer: about the weather, which was always the same, and the food, which was always worse, and a dog he had had as a boy in the Peaks that could open a gate. He took Kaelen up onto the wall-walk between Towers Five and Six, where the wind came over the obsidian off the edge of the world with no sound in it. He stood beside him at the parapet and went on talking.
 
-Below, in the mooring-yard, the *Kestrel* swung on her mast with lamps lit, and people went up and down the ladder. Far off along the wall, at the foot of Tower Nine, he could see a knot of lanterns. Vane. Sable. Mags. The General. 94. A man he did not know, standing a little apart, very still. And Lyra, a small figure in a blanket, with her slate.
+Below, in the mooring-yard, the *Kestrel* swung on her mast with lamps lit, and people went up and down the ladder. Far off along the wall, at the foot of Tower Nine, there was a knot of lanterns: Vane, and Sable, and Mags, and the General with 94, and a man he did not know, standing a little apart. And there was Lyra, a small figure in a blanket, with her slate.
 
-They were talking. He could see their hands move. He could not hear them. He was half a mile away along the wall.
+They were talking. He could see their hands move. He was half a mile away along the wall.
 
 Two-Eleven was still talking about the dog.
 
@@ -874,7 +874,7 @@ Kaelen looked at the edge of the world.
 
 "I can't," he said. His voice came out of him double, ringing, the Light and the drowned bell under it, and Two-Eleven's eyes flicked to his throat and back. "Not about anything that matters. Anything I say, somebody else hears."
 
-Two-Eleven thought about that. Kaelen watched him think. A slow, heavy, decent man turning it over.
+Two-Eleven thought about that. He was a slow, heavy, decent man, and you could watch him do it.
 
 "Then don't say anything that matters," said Two-Eleven. "Nobody on the Watch does. That's what talk's for. That's the whole trick of it." He nodded at the wall-walk, the towers, the murmur rising off them. "You think anybody here's said anything that matters in six years? Onions. Days of the week. Counting cable-eyes. My dog." He shrugged. "Listen all you like, whoever you are. You'll get the dog."
 
@@ -882,7 +882,7 @@ And Kaelen stood on the wall of Null-Watch in the voiceless wind and, for the fi
 
 Then he began to talk.
 
-He talked about the Vance Sequence. It was the only thing he had that was long enough. The eight stages of a bore-head's calibration under load, and every tolerance in every stage, three hundred figures, which he had written at twenty-four and which every Synod engineer on the continent had learned by heart, including Tobiah Marsh at fourteen. He started at the first stage and went on. He said the numbers aloud to the edge of the world in his ringing double voice, steadily, one after another. Seat clearance under a twelve-ton thrust. Flange torque at the third collar. The heat-bleed figure that nobody believed until the Foundry. On and on, numbers that had killed eleven thousand and forty people on a morning seven years ago, and that meant nothing now to anybody, and that the old man had certainly heard before.
+He talked about the Vance Sequence. It was the only thing he had that was long enough. The eight stages of a bore-head's calibration under load, and every tolerance in every stage, three hundred figures, which he had written at twenty-four and which every Synod engineer on the continent had learned by heart, including Tobiah Marsh at fourteen. He started at the first stage and went on. He said them to the edge of the world in his ringing double voice, one after another: seat clearance under a twelve-ton thrust, flange torque at the third collar, the heat-bleed figure that nobody believed until the Foundry. They were numbers that had killed eleven thousand and forty people on a morning seven years ago, and they meant nothing now to anybody, and the old man had certainly heard them before.
 
 Two-Eleven listened to him with every sign of interest, and nodded, and said *is that so*, and *well I never*, and *fancy*, and Kaelen talked until the third hour.
 
@@ -890,53 +890,53 @@ At the third hour the knot of lanterns at Tower Nine moved. They went along the 
 
 ---
 
-He watched them go. Two-Eleven watched them go. The man Kaelen did not know went first. A big old man in a lead coat, with something on his back like a pedlar's pack, and a lantern, going out across the grey ground toward the not-colour at a steady walk. Then the General. Then Vane and Sable and the rest behind.
+The man Kaelen did not know went first, a big old man in a lead coat, with something on his back like a pedlar's pack, and a lantern, going out across the grey ground toward the not-colour at a steady walk. Then came the General, and Vane and Sable and the rest behind.
 
-They did not go to the edge itself. They went along it, a little back from it, south, the way the wall went, toward a place where a great buttress of rock ran out from the foot of Tower Nine toward the Rift like a pier into a sea. And on the end of it, a timber frame. A crane. A gallows-shape of black oak with a wheel on top, and a rope.
+They did not go to the edge itself. They went along it, a little back from it, south, the way the wall went, toward a place where a great buttress of rock ran out from the foot of Tower Nine toward the Rift like a pier into a sea. On the end of it was a crane, a gallows-shape of black oak with a wheel on top, and a rope.
 
-The old man in the lead coat went out along the buttress to the crane. He took the thing off his back and set it down. Kaelen saw what it was by the lantern-light. A basket. A big round wicker basket with a lid, like a fisherman's creel, packed full.
+The old man in the lead coat went out along the buttress to the crane. He took the thing off his back and set it down in the lantern-light, and it was a big round wicker basket with a lid, like a fisherman's creel, packed full.
 
 He hooked it on the rope. He put his hands to the wheel. And the basket went over the edge into the Rift.
 
-Kaelen watched it go. Out over the lip on the end of its rope, swinging, the lantern hung on its handle making a small gold point in the dark. And down. Into the gash at the edge of the world. Down past the place where the rock went black and then went to the not-colour. And still down, the gold point getting smaller and smaller and swinging very slowly, until it was a spark. He could still see it. A spark in the dark of the Rift, far below. Going down.
+It went out over the lip on the end of its rope, swinging, with the lantern hung on its handle making a small gold point in the dark, and down into the gash, past the place where the rock went black and then went to the not-colour. And still it went down, and the gold point got smaller and swung more slowly, until it was a spark.
 
-The old man paid out the rope through his hands at the wheel. Slowly. Steadily. Hand over hand.
+The old man paid out the rope through his hands at the wheel, hand over hand.
 
-And beside him, at his elbow, a smaller figure in a long coat with its head bent and its lips moving. Counting.
+And at his elbow there was a smaller figure in a long coat with its head bent and its lips moving.
 
 Vane.
 
-He knew Vane's way of standing when Vane was counting something. He had seen it on the *Kestrel*'s deck a hundred times. Head down, very still, weight back on his heels, his good hand moving very slightly at his side like a man telling beads. He was counting the rope as it went through the old man's hands.
+He knew Vane's way of standing when Vane was counting something. He had his head down and his weight back on his heels, and his good hand was moving very slightly at his side, like a man telling beads. He was counting the rope as it went through the old man's hands.
 
-Not the rope. The knots in it. Kaelen could see them now, by the old man's lantern: small hard lumps, in the rope as it came off the drum, every inch or two. Tied there one at a time, by hand, by a man standing on the end of a buttress of rock at the edge of the world at night. One for every time the basket went down. For years.
+It was the knots he was counting. Kaelen could see them now, by the old man's lantern, small hard lumps in the rope as it came off the drum, every inch or two. They had been tied there one at a time, by hand, one for every time the basket went down. There were years of them.
 
 The spark in the Rift stopped going down.
 
-It stopped a long way down. Three hundred feet. More. It hung there, a gold point in the dark. And then, very slowly, it moved. Sideways. As if somebody down there in the dark had taken hold of the basket and drawn it in.
+It hung there, three hundred feet down, or more. And then, very slowly, it moved sideways, as if somebody down there in the dark had taken hold of the basket and drawn it in.
 
-And then, very faintly, so faintly he would wonder afterward whether he had heard it at all or only seen it in the way the spark moved, from far below in the Rift, a light. A second light. Answering.
+And then, far below in the Rift, there was a second light, answering.
 
-Small and yellow. A cooking fire, on a ledge of rock in the dark, three hundred feet below the lip of the world.
+It was small and yellow. It was a cooking fire, on a ledge of rock in the dark, three hundred feet below the lip of the world.
 
-And round it, moving, shapes.
+And there were shapes moving round it.
 
 ---
 
-Vane came back to the ship at the fifth hour. He came up onto the wall-walk between Five and Six where Kaelen was still standing with Two-Eleven, and leaned on the parapet beside him, and said nothing for a long time.
+Vane came back to the ship at the fifth hour. He came up onto the wall-walk between Five and Six where Kaelen was still standing with Two-Eleven, and leaned on the parapet beside him.
 
 Two-Eleven talked about the dog.
 
 "Two thousand and eleven," said Vane at last.
 
-Kaelen looked at him.
+Kaelen waited.
 
-"Knots," said Vane. "In the rope. One a basket. He ties one every time she goes down. He's been going down since the summer of '13. He's missed more than he'll say. He had a fever in '16 and couldn't get up for nine days, and somebody else went for him, and he made them tie the knots anyway." His voice was flat and quiet. He was not looking at Kaelen. He was looking at the not-colour, which was a thing you could not do for long. "Two thousand and eleven. I counted them going down and I counted them coming up. It's two thousand and eleven both ways."
+"Knots," said Vane. "In the rope. One a basket. He ties one every time she goes down. He's been going down since the summer of '13. He's missed more than he'll say. He had a fever in '16 and couldn't get up for nine days, and somebody else went for him, and he made them tie the knots anyway." His voice was flat and quiet. He was looking at the not-colour, which was a thing you could not do for long. "Two thousand and eleven. I counted them going down and I counted them coming up. It's two thousand and eleven both ways."
 
 He was quiet for a while.
 
 "He remembered me," said Vane. "The Quartermaster. Remembered the pistol. Remembered the card-game, the first one and the one at Cold Harbour. He said I owed him a game. He said—" He stopped. "He said he wished I'd asked, at Cold Harbour. When he said about the bread. He said I was the only one at the table who looked like he'd heard. He said he waited for me to ask, and I didn't, and he went back to the Watch on the morning cart and never saw me again." He laughed. The short one. It went three feet from his mouth into the pitchless wind and was gone. "I was carrying crates for the Office. He knew what they were. He said he could hear them from the next table."
 
-Two-Eleven talked about the dog. Kaelen understood, slowly, that the big trooper was doing it on purpose. He was laying a blanket of talk over whatever Vane said, so that anybody listening would hear the dog louder than the captain.
+Two-Eleven talked about the dog. The big trooper was doing it on purpose, Kaelen saw. He was laying a blanket of talk over whatever Vane said, so that anybody listening would hear the dog louder than the captain.
 
 Vane looked at his own hands on the parapet.
 
@@ -960,25 +960,21 @@ Kaelen did not say anything. There was nothing he could say that would not make 
 
 ---
 
-He was not allowed down. Nobody said so. Nobody needed to. The guns had gone off over his head at dawn, and the thing under them had turned over, and settled. He had felt it through his boots and not known what it was. That morning, Stasisday, they began going down in the Quartermaster's basket one and two at a time. Sable first, with the Ledger. Then Mags. Then Bettany with her bag. Then Lyra, in a blanket, with her slate round her neck and her face set, lowered into the Rift in a wicker basket on the end of an old man's rope like a loaf of bread. He stood on the wall and watched each one go down into the dark, and each one came back up hours later with a face he could not read, and wrote on the walls of the hold, and did not look at him.
+He was not allowed down, and nobody had to say so. The guns had gone off over his head at dawn, and the thing under them had turned over, and settled. He had felt it through his boots and not known what it was. That morning, Stasisday, they began going down in the Quartermaster's basket one and two at a time. Sable went first, with the Ledger, and then Mags, and Bettany with her bag, and then Lyra, in a blanket, with her slate round her neck and her face set, lowered into the Rift in a wicker basket on the end of an old man's rope like a loaf of bread. Each one came back up hours later with a face he could not read, and wrote on the walls of the hold, and did not look at him.
 
 Except Lyra, who did not come back up at all. At dusk Sable came up in the basket alone, and crossed the mooring-yard to him without a word, and put the Cantor's slate into his hands. On it, in square careful capitals: *STAYING. NOT YET.*
 
-It was not the old man's attention he minded. He had had that for seven years. It was theirs. The way they came up out of the Rift and saw him on the wall and looked away. The way a room went quiet when he came into it. The way Lyra, who had sat beside him every night for three weeks, had gone down into the dark rather than sit beside him tonight. He did not blame her. He held her slate on his knees on the foredeck until the dead hour, and did not rub it out.
+A room went quiet when he came into it. That he was used to. But Lyra had sat beside him every night for three weeks, and she had gone down into the dark rather than sit beside him tonight. He did not blame her. He held her slate on his knees on the foredeck until the dead hour, and did not rub it out.
 
-He was the danger. He had always been the danger. Seven years he had walked into rooms, and the old man had walked into them with him and sat down and listened, and he had not known. For three weeks now he had known. Since the Valley he had understood exactly what it cost. A boy from the Peaks, and thirty-six people in a crate, saying their names, stopped in the middle.
-
-*When you get there, people will say where they are. They always do.*
-
-They had tried not to say it. Vane had said it anyway, on the wall, because Vane had needed to say it to somebody, and Kaelen was the only somebody there. And the Watch talked. The whole Watch talked, day and night, on every wall, about onions and cable-eyes and dogs. And somewhere in the talk, sooner or later, somebody would say *the basket*, or *the ledge*, or *the ones below*, and he would be standing within thirty feet of them. Wherever he stood, he was the leak.
+They had all tried not to say where he was. Vane had said it anyway, because Vane had needed to say it to somebody, and Kaelen was the only somebody there. And the whole Watch talked, day and night, about onions and cable-eyes and dogs, and sooner or later, somewhere in it, somebody would say *the basket*, or *the ledge*, or *the ones below*, and he would be standing within thirty feet of them.
 
 ---
 
 On the night of Stasisday, at the dead hour, the General came for him.
 
-She came along the wall-walk alone, without 94, in her lead coat and her dented breastplate, and stopped in front of him and looked at him. Then she tapped. One flat blow. *Come.*
+She came along the wall-walk alone, without 94, in her lead coat and her dented breastplate, and stopped in front of him, and tapped. One flat blow. *Come.*
 
-He looked at Two-Eleven. Two-Eleven was looking at the General with an expression Kaelen had not seen on his face before, and had stopped talking about the dog.
+Two-Eleven was looking at the General with an expression Kaelen had not seen on his face before, and had stopped talking about the dog.
 
 "General," said Two-Eleven. "General, I don't—"
 
@@ -986,19 +982,19 @@ She looked at him. He stopped.
 
 She turned and went along the wall-walk toward Tower Six, and Kaelen followed her.
 
-She took him down the tower stair, round and round inside the obsidian, past troopers on the landings talking in pairs. Past a door with STANDING ORDER NINE painted over it at the height of a man's eyes. Out through a postern at the foot of the tower onto the bare grey ground beyond the wall, in the pitchless wind, under no stars. Toward the edge.
+She took him down the tower stair, round and round inside the obsidian, past troopers on the landings talking in pairs. They went under STANDING ORDER NINE, and out through a postern at the foot of the tower onto the bare grey ground beyond the wall, in the pitchless wind, under no stars. She went toward the edge.
 
-He knew then. He did not know how; something in the way she walked, steady and fast and without looking back, as if she had made up her mind to something and did not want to be talked out of it. He knew what she wanted to know.
+She walked fast and did not look back, like someone who has made up her mind to a thing and does not want to be talked out of it. He knew then what she wanted to know.
 
-She had read the writ. She had listened to Vane. She had stood for six years on a wall at the edge of a thing that kept people, and she had heard four hundred people in a hold, and a man's arm ringing. And she wanted to see what the edge of the world would do to Dawning glass.
+She had read the writ. She had listened to Vane. She had heard four hundred people in a hold, and a man's arm ringing. And she wanted to see what the edge of the world would do to Dawning glass.
 
-He could have stopped. He could have turned round. He did not. He wanted to know too.
+He could have turned round. He wanted to know too.
 
-They walked out across the grey ground. Past the first of the lead-robed figures standing along the edge, tall and hooded and quite still. As he went by it he saw that under the hood it had no face. Not *no face*. A face covered in a sheet of hammered lead, pressed to the shape of the features like a death-mask, with no holes in it for the eyes or the mouth. It did not turn its head. He did not think it could.
+They passed the first of the lead-robed figures that stood along the edge. Under the hood, where the face should have been, was a sheet of hammered lead, pressed to the shape of the features like a death-mask, with no holes in it for the eyes or the mouth. It did not turn its head. He did not think it could.
 
-The Lead Brothers. Two-Eleven had told him, in among the dog. The only men on the Watch allowed to be silent. They had taken vows and covered their mouths with lead, so that the edge could not hear them breathe. They stood along the lip day and night in shifts, and listened for the Watch. When one of them began to walk, very slowly, toward the edge, the ones on either side took hold of his arms and brought him back. Nobody knew how they knew. Two-Eleven said they didn't need to know. They just did.
+They were the Lead Brothers. Two-Eleven had told him, in among the dog. They were the only men on the Watch allowed to be silent. They had taken vows and covered their mouths with lead, so that the edge could not hear them breathe. They stood along the lip day and night in shifts, and listened for the Watch. When one of them began to walk, very slowly, toward the edge, the ones on either side took hold of his arms and brought him back. Nobody knew how they knew. Two-Eleven said they didn't need to know. They just did.
 
-He walked past them. The General walked beside him. The ground went on, grey and flat and bare. And the not-colour came up in front of him like a wall, and like no wall, and he found he was looking at his own feet and could not remember lowering his eyes.
+The ground went on, grey and flat and bare. And the not-colour came up in front of him like a wall, and like no wall, and he found he was looking at his own feet and could not remember lowering his eyes.
 
 His arm went quiet.
 
@@ -1006,33 +1002,31 @@ His arm went quiet.
 
 Not quieter. *Quiet.*
 
-He felt it go. He was walking toward the edge of the world with the General at his side and his left arm in its sack at his side, and for seven years, for every moment of every day since the Foundry, it had been ringing. Five hundred and twenty-eight, high and faint and clear, so constant that it was not a sound any more but a condition, like the beat of his own heart. Since the Chime there had been a second note under it, deep, six hundred and thirty-nine, the drowned bell.
+He was walking toward the edge of the world with the General beside him and his left arm in its sack, and for seven years, for every moment of every day since the Foundry, it had been ringing. Five hundred and twenty-eight, high and faint and clear, so constant that it was not a sound any more but a condition, like the beat of his own heart. Since the Chime there had been a second note under it, deep, six hundred and thirty-nine, the drowned bell.
 
 And they stopped.
 
-Both of them. All at once, in the middle of a step, the way a voice stops when a door is shut on it.
+Both of them, in the middle of a step, as a voice stops when a door is shut on it.
 
-He stopped walking.
+He stood still.
 
-He stood on the grey ground thirty yards from the edge of the world and listened, and there was nothing. Nothing in the arm. Nothing in the bone. For the first time in seven years, nothing. A silence so complete that he could hear, for the first time since he was twenty-seven years old, his own blood in his ears. His own breath. The faint dry creak of the General's lead coat as she stopped beside him.
+He listened, thirty yards from the edge of the world, and there was nothing in the arm and nothing in the bone. For the first time since he was twenty-seven years old he could hear his own blood in his ears, and his own breath, and the faint dry creak of the General's lead coat as she stopped beside him.
 
 And behind him, at the back of his neck, the place where the old man's attention always stood like somebody behind his chair—
 
 Empty.
 
-Gone. Not eased off, not faint. *Gone.* As if the man behind the chair had got up and left the room and shut the door.
-
-Nobody was listening.
+*Gone.* The man behind the chair had got up and left the room and shut the door.
 
 Nobody was listening to him.
 
 ---
 
-He did not know how long he stood there. He would think afterward that it could not have been more than a minute, and he would not believe it.
+It could not have been more than a minute.
 
 It went into him like warm water.
 
-That was the only way he would ever be able to describe it. Like getting into a hot bath after a day in the cold, like lying down after standing for a week. Something going out of every muscle at once, a loosening, a letting-go, starting at the arm and the shoulder and running down through his whole body. The ringing had stopped. The listening had stopped. The weight of the glass, a hundredweight of it on his left side for seven years, dragging his shoulder down and his spine crooked, was simply not there. He could not feel it. He could not feel the arm at all.
+It was like getting into a hot bath after a day in the cold. Something was going out of every muscle at once, starting at the arm and the shoulder and running down through his whole body. The weight of the glass, a hundredweight of it on his left side for seven years, dragging his shoulder down and his spine crooked, was simply not there. He could not feel the arm at all.
 
 He could not feel the edge of the glass at his throat.
 
@@ -1040,15 +1034,13 @@ He could not feel the half-finger.
 
 *Oh*, he thought. *Oh. This is what it is.*
 
-It did not hurt. That was the first thing he understood, and he understood it the way you understand something you have always known. It did not hurt at all. It was the opposite of hurting. Every hurt he had ever had was going out of him, softly, gently, the way the pain had gone out of Vane when the thing in Vesper's coat lay on his chest. The Foundry. The eleven thousand and forty. Tobin Ashgrove and the Hedge. Coll Madder on the Salt Stair, with the rail Kaelen had pulled. Pell stepping off the gunwale, smiling. Jonah Pennick going up into the sky on a copper tank, and the strap, and Kaelen asleep against the press while Vane named the place.
+It did not hurt at all. Every hurt he had ever had was going out of him, softly, as the pain had gone out of Vane when the thing in Vesper's coat lay on his chest. The Foundry. The eleven thousand and forty. Tobin Ashgrove and the Hedge. Coll Madder on the Salt Stair, with the rail Kaelen had pulled. Pell stepping off the gunwale, smiling. Jonah Pennick going up into the sky on a copper tank, and the strap, and Kaelen asleep against the press while Vane named the place.
 
-All of it going. Not forgotten. Just put down. Like a load set down at the end of a road.
+None of it was forgotten. It was only put down, like a load at the end of a road.
 
-He wanted to sit down.
+He wanted to sit down on the grey ground and not get up. He wanted to stop. Not die; he understood, very clearly, that it was not dying. *Stop.* As a clock stops. As a note stops at the end of a bar. He wanted to be the rest between notes, and never have to be the next one.
 
-He wanted to sit down on the grey ground and not get up. He wanted to stay here, in the silence, where nobody was listening. He wanted to stop. Not die — he understood, very clearly, that it was not dying. *Stop.* The way a clock stops. The way a note stops at the end of a bar. He wanted to be the rest between notes, and never have to be the next one.
-
-*Wouldn't you rather*, said something. Not a voice. Not words. A feeling, the way warmth is a feeling. *Wouldn't you rather it had never had to hurt?*
+*Wouldn't you rather*, said something. It was hardly a voice. It was a feeling, as warmth is a feeling. *Wouldn't you rather it had never had to hurt?*
 
 His knees began to go.
 
@@ -1056,19 +1048,15 @@ His knees began to go.
 
 Iron.
 
-A sound. Close. *Loud*. Knuckles on iron, hard and fast and flat, over and over, right beside him. *Tap-tap. Tap. Tap-tap-tap.* Like somebody hammering on a door.
+It was close, and *loud*, knuckles on iron, hard and fast and flat, over and over, right beside him. *Tap-tap. Tap. Tap-tap-tap.*
 
-The General.
-
-She was standing beside him with her face a foot from his, beating her own breastplate with her fist, fast, steady, a rhythm, the same rhythm over and over. He did not know iron-cant. He did not need to. He knew what it was. It was talk. It was the only talk she had. She was standing on the edge of the world in front of a man who had gone quiet, and doing what every soul on Null-Watch was sworn to do. She was talking to him. As loud as she could. With her fist, on the iron over her heart, because she had shouted her voice to rags on this wall six years ago and had nothing else.
+The General was standing with her face a foot from his, beating her own breastplate with her fist, the same rhythm over and over. He had no iron-cant, but he knew what it was. It was talk. It was the only talk she had. She was standing on the edge of the world in front of a man who had gone quiet, and doing what every soul on Null-Watch was sworn to do, as loud as she could.
 
 *Tap-tap. Tap. Tap-tap-tap.*
 
-He looked at her.
-
 She took hold of the front of his coat with her other hand and pulled.
 
-He came. He did not want to. Every muscle in him wanted to sit down, and she pulled him anyway, backward, away from the edge, one step and another, beating on her breastplate the whole time. *Tap-tap. Tap. Tap-tap-tap.* Her face was set and grey and running with sweat in the cold. Ten yards. Twenty. Past the Lead Brother with the lead over his face, who had turned, Kaelen saw — had turned his blind head toward them, and lifted one hand a little from his side, as if to catch him if he fell.
+He came. Every muscle in him wanted to sit down, and she pulled him anyway, backward, away from the edge, one step and another, beating on her breastplate the whole time. *Tap-tap. Tap. Tap-tap-tap.* Her face was set and grey and running with sweat in the cold. Ten yards. Twenty. Past the Lead Brother with the lead over his face, who had turned his blind head toward them, and lifted one hand a little from his side, as if to catch him if he fell.
 
 Thirty yards.
 
@@ -1078,33 +1066,33 @@ The arm came back.
 
 It came back like a scream.
 
-Five hundred and twenty-eight, and six hundred and thirty-nine under it, all at once, at full strength, slammed back into the bone of his arm like a bell struck with a sledge. It went through him from the fingertips to the throat. He felt the edge of the glass at his throat ring like a struck wineglass. The hundredweight came back onto his shoulder and drove him down onto one knee on the grey ground. Every hurt he had set down came back up the road after him and climbed onto his back, every one of them, exactly the weight it had always been.
+Five hundred and twenty-eight, and six hundred and thirty-nine under it, slammed back into the bone of his arm like a bell struck with a sledge. It went through him from the fingertips to the throat. The edge of the glass at his throat rang like a struck wineglass. The hundredweight came back onto his shoulder and drove him down onto one knee on the grey ground. Every hurt he had set down came back up the road after him and climbed onto his back, every one of them, exactly the weight it had always been.
 
 And at the back of his neck, the attention.
 
-Back. All at once. Not leaning in. *Lunging*. The old man had sat up in his chair in the white room. Kaelen felt it the way you feel a man come through a door behind you at a run.
+It *lunged*. The old man had sat up in his chair in the white room. It was like having a man come through a door behind you at a run.
 
 *Where were you?*
 
-He did not hear it. It was not words. It was the shape of the attention, sharp and close and, for the first time in seven years, *startled*.
+That was only the shape of the attention, sharp and close and, for the first time in seven years, *startled*.
 
 *Where did you go?*
 
-Kaelen knelt on the grey ground with the General's fist knotted in his coat and his whole left side ringing like a struck bell. And he understood two things at once, so clearly that he would never afterward be able to separate them.
+Kaelen knelt on the grey ground with the General's fist knotted in his coat and his whole left side ringing like a struck bell. And he understood two things at once.
 
 The first was that the old man did not know.
 
-He had not known that this could happen. In seven years of listening through every piece of Dawning glass on the continent, he had never once lost the line. Not like that. Not to silence. Whatever was at the edge of the world, it was the one thing the old man could not hear through. And he had just found out, through Kaelen, in the same instant Kaelen had.
+In seven years of listening through every piece of Dawning glass on the continent, he had never once lost the line. He had just found out that he could, in the same instant Kaelen had.
 
 The second was that he must not say so.
 
-Not a word. Not *it went quiet*, not *he couldn't hear*, not *the edge*. If he said any of it aloud, here, now, the old man would know exactly what had happened and exactly where. And then the one place on the continent where a word could be said that the Organum would not hear would become the place the Organum watched hardest.
+If he said a word of it aloud, the old man would know exactly what had happened and exactly where, and the one place on the continent where a word could be said that the Organum would not hear would become the place the Organum watched hardest.
 
 He shut his mouth.
 
-He put his right hand over it, the way he had under the thirtieth arch, and held it there.
+He put his right hand over it, and held it there.
 
-The General let go of his coat. She stood over him, breathing hard, and he looked up at her. And he saw, in her grey sweating face, that she had seen. She had seen him go quiet, and the arm go quiet, and his face. She had seen him come back, and the startle go through him like a shot. She did not know what it meant. But she had watched the edge for six years and she knew that something had happened.
+The General let go of his coat. She stood over him, breathing hard, and he could see in her grey sweating face that she had seen all of it, the arm go quiet, and the startle go through him like a shot. She did not know what it meant. But she had watched the edge for six years.
 
 She held out her hand. He took it, with his right hand, and she pulled him up.
 
@@ -1116,13 +1104,13 @@ He nodded.
 
 ---
 
-The Morning Refusal came some hours later. He watched it from inside Battery Six with the General beside him and the arm screaming in its sack, and would remember it for the rest of his life.
+The Morning Refusal came some hours later. He watched it from inside Battery Six with the General beside him and the arm screaming in its sack.
 
-Dawn on the Watch was not a sunrise. The sun did not come up over the edge of the world, because there was no edge for it to come up over, only the not-colour. It came up out of it. Or the light did. Toward the sixth hour, the grey of the sky over the Rift began, very faintly, to lighten. And as it lightened, the not-colour below it began, very faintly, to move.
+The sun did not come up over the edge of the world at the Watch, because there was no edge for it to come up over. Toward the sixth hour, the grey of the sky over the Rift began, very faintly, to lighten. And as it lightened, the not-colour below it began to move.
 
-He could not see it move. He could not look at it long enough to see anything. But he could feel it in the arm. The Light in the glass was pulling, very gently, *toward* it, the way a compass needle swings toward iron. And the attention at the back of his neck was very still, listening as hard as it had ever listened.
+He could not look at it long enough to see it move. But the Light in the glass was pulling, very gently, *toward* it, as a compass needle swings toward iron. And the attention at the back of his neck was very still.
 
-The battery was a round room of obsidian at the top of Tower Six, open to the east under its lead hood. It held one gun: the great flared brass mouth, nine feet across, mounted on an iron carriage on a rail that ran round the room, pointing out over the edge of the world. Behind it, a nest of pipes and valves and a long brass cylinder like a ship's boiler, and a crew of twelve in lead coats. All of them talking. A sergeant at the breech. Another at the elevation-wheel. Two men at the bellows, which were enormous, leather, the size of a cart, and pumped by a treadle. A woman at a little brass desk to one side with a row of dials and a pair of ear-cups made of lead. An intercept-tuner, listening.
+The battery was a round room of obsidian at the top of Tower Six, open to the east under its lead hood. It held one gun: the great flared brass mouth, nine feet across, mounted on an iron carriage on a rail that ran round the room, pointing out over the edge of the world. Behind it was a nest of pipes and valves and a long brass cylinder like a ship's boiler, and a crew of twelve in lead coats: a sergeant at the breech, another at the elevation-wheel, two men at the treadle of a leather bellows the size of a cart, and to one side, at a little brass desk with a row of dials, a woman with a pair of ear-cups made of lead, an intercept-tuner, listening.
 
 All of them talking. *Rootday, Hearthday, Massday. Forty-four, forty-five. And then you want your onions thin.*
 
@@ -1132,41 +1120,39 @@ The talk did not stop. It changed. It went from a murmur to a chant, steady, eve
 
 "*Elevation four and a quarter*," said the sergeant at the breech, in the middle of *Dawnday*. "*Bellows.*"
 
-The men at the treadle began to pump. The bellows filled and emptied, filled and emptied, with a vast leathery groan. Behind the gun the brass cylinder began to hum. It was a low steady sound, building. It was not a note. It was every note at once. It was the sound of rain on a roof and wind in a chimney and the sea on shingle, and a crowd in a square, all together, getting louder.
+The men at the treadle began to pump. The bellows filled and emptied, filled and emptied, with a vast leathery groan. Behind the gun the brass cylinder began to hum. It was a low steady sound, building, and it was every note at once. It was rain on a roof and wind in a chimney and the sea on shingle, and a crowd in a square, all together, getting louder.
 
 "*On my word*," said the sergeant. "*Rootday, Hearthday—*"
 
-Kaelen felt the arm pull toward the edge. Hard now. The Light in the glass leaning out of the battery's mouth toward the not-colour as the sun came up behind it, like a dog straining on a lead.
+The arm was pulling hard now, toward the battery's mouth, like a dog straining on a lead.
 
 "*—Massday—*"
 
-And all along the wall, in every tower, the same chant. He could hear it through the obsidian. Forty batteries. Forty crews. Four miles of wall. *Stasisday. Dawnday.*
+And all along the wall, in every tower, the same chant. He could hear it through the obsidian, forty crews, four miles of wall. *Stasisday. Dawnday.*
 
 "*Fire.*"
 
 ---
 
-It was not a bang. It was a *roar*. It came out of the great brass mouth in a solid wall of white noise. It was the loudest thing Kaelen had ever heard, louder than the Foundry, louder than the Chime. Every sound in the world at once, poured out over the edge in a flood. It went out from Battery Six, and from Battery Five beside it, and Seven, and every battery along four miles of wall, all at the same instant. A single unbroken roar the length of the edge of the world.
+It was a *roar*. It came out of the great brass mouth in a solid wall of white noise, every sound in the world at once, louder than the Foundry, louder than the Chime. It went out from Battery Six, and from Battery Five beside it, and Seven, and every battery along four miles of wall, all at the same instant. A single unbroken roar the length of the edge of the world.
 
 It hit the not-colour.
 
 And the not-colour *flinched*.
 
-He saw it. He could not look at it, and he saw it anyway. He felt it in the arm like a blow. The whole band of the thing at the edge of the world went back. A yard. Less. A hair. The way a hand goes back from a stove. And the pull on the glass went slack, all at once, like a cut rope. It was not a victory. Nobody on the Watch had ever called it one. It was a door held shut for one more day.
+He could not look at it, and he saw it anyway. The whole band of the thing at the edge of the world went back, a yard, or less, or a hair, as a hand goes back from a stove. And the pull on the glass went slack, all at once, like a cut rope. It was a door held shut for one more day.
 
 And under it — far down, far below the edge, in the dark of the Rift under the shelf where the cooking fire had been — something moved.
 
-He did not see it. He felt it. Through the glass, through the bone, through the stone of the tower, through his boots. Something large. Something so large that the word did not apply, the way the word *large* does not apply to a mountain. Something down in the dark at the bottom of the gash at the end of the world turned over, the way a sleeper turns over when a door bangs in the house. Turned. And settled.
+He felt it through the stone of the tower, through his boots. It was so large that the word did not apply, as it does not apply to a mountain. Down in the dark, at the bottom of the gash, it turned over, as a sleeper turns over when a door bangs in the house, and settled.
 
-And, for one instant, before it settled, *reached*.
-
-Not toward the batteries. Not toward the wall.
+And, for one instant, before it settled, it *reached*.
 
 Toward him.
 
-Toward the arm. Toward the Light in the glass. He felt it the way you feel someone look at you across a crowded room. Something at the bottom of the world had turned over in its sleep at the noise and, for one instant, noticed that there was Dawning glass on the wall. It had leaned toward it. The way the Light in his arm had leaned toward the edge.
+It was like feeling someone look at you across a crowded room.
 
-The roar went on. Thirty seconds. A minute. The crews at the bellows pumped and chanted. *Memoryday, Nullday, Rootday.* The woman at the dials had her eyes shut and her hands pressed flat over the lead cups at her ears.
+The roar went on. The crews at the bellows pumped and chanted. *Memoryday, Nullday, Rootday.* The woman at the dials had her eyes shut and her hands pressed flat over the lead cups at her ears.
 
 Then it stopped.
 
@@ -1174,29 +1160,19 @@ Then it stopped.
 
 The silence after was enormous, and full of talk.
 
-All along the wall, all at once, the crews went back to it, the murmur rising again off four miles of obsidian like steam off a horse. *And that's the Refusal done, and that's another one, and what's for breakfast, and I don't know, onions probably.* The sergeant at the breech wiped his face. The men at the bellows sat down on the floor. The woman at the dials took off the lead ear-cups and looked at them and put them on again.
+All along the wall the crews went back to it, the murmur rising again off four miles of obsidian like steam off a horse. *And that's the Refusal done, and that's another one, and what's for breakfast, and I don't know, onions probably.* The sergeant at the breech wiped his face. The men at the bellows sat down on the floor. The woman at the dials took off the lead ear-cups and looked at them and put them on again.
 
-The General was looking at him.
+The General was not looking at him.
 
-He had not noticed her looking. He noticed now. She was standing beside him at the battery's open mouth. She was not looking at the edge. She was looking at his arm, at the sack, at the place under the canvas where the glass had blazed when the thing at the bottom of the world reached for it. He looked down and saw it. The light coming through the weave. Not cyan. White. White-gold. Bright enough to throw his shadow on the battery floor.
+She was looking at the sack. He looked down. There was light coming through the weave, and it was not cyan. It was white, white-gold, bright enough to throw his shadow on the battery floor.
 
-It was fading. Slowly.
+It took some time to fade.
 
-The General looked at it for a long time. Then she looked out over the edge of the world, down, into the dark of the Rift where the cooking fire had been. Then back at him. She did not tap. She did not need to. He saw it in her face, and he knew it was in his.
+The General looked out over the battery's lip, down, into the dark of the Rift where the cooking fire had been. Then she looked back at him. She did not tap. It was in her face, and he knew it was in his.
 
 *It noticed you.*
 
-*Six years it has slept down there under the Refusal, and turned over every dawn when the guns fired, and settled. It settled yesterday, with you on the wall. And then I walked you out to the lip and let it look at you.*
-
-*Now it knows you are here.*
-
-He looked down past the battery's lip at the Rift. Somewhere down there, three hundred feet under the edge of the world, on a ledge of rock in the dark, there was a cooking fire. Round it, there were people that somebody had thrown over the lip. An old man had lowered bread to them on a rope every night for six years and tied a knot for every basket. Two thousand and eleven knots. And Lyra and Sable and Mags had been going down to them for a day and coming back with faces he could not read.
-
-And under them, further down, in the dark, something very large had just turned over in its sleep and reached up past them toward the light in his arm.
-
-The attention at the back of his neck leaned close. Interested. Patient. Waiting for somebody to say where they were.
-
-Kaelen put his right hand over his mouth, and stood in the battery at the top of Tower Six, and said nothing at all.
+Kaelen put his right hand over his mouth.
 
 On the wall below him, the Watch talked.
 
@@ -1216,7 +1192,7 @@ On the wall below him, the Watch talked.
 
 The Quartermaster talked to her all the way down.
 
-She had not expected it. She had expected silence: the rope, the creak of the wheel, the wind with no pitch in it, the dark coming up round the basket. She had braced herself for it the way you brace for cold water. But the basket went over the lip of the buttress into the Rift and began to go down, and from above, from the wheel, the old man's voice came down after her. Steady. Unhurried. Pitched to carry down a rope.
+She had expected silence: the rope, the creak of the wheel, the wind with no pitch in it, the dark coming up round the basket. She had braced herself for it as you brace for cold water. But the basket went over the lip of the buttress into the Rift and began to go down, and from above, from the wheel, the old man's voice came down after her, steady and unhurried, pitched to carry down a rope.
 
 "—and that's the first fifty feet, Cantor, and you'll feel her swing a bit now she's off the rock, don't mind that, she always swings, she's swung two thousand and fourteen times and never tipped anybody out yet. Two thousand and fifteen, now. That's you. You're a knot."
 
@@ -1226,7 +1202,7 @@ She held on to the rim of the basket with both hands and looked up. He was a bla
 
 She looked down.
 
-The Rift went down under her. It was a gash in the world a quarter of a mile across, with walls of black volcanic glass streaked grey and white. They went down, and down, and became dark, and became something else. Below a certain depth she could not see them. She could not see anything. She found she was looking at her own hands on the rim of the basket and could not remember having looked away.
+The Rift went down under her. It was a gash in the world a quarter of a mile across, with walls of black volcanic glass streaked grey and white. They went down, and down, and became dark, and became something else. Below a certain depth she could not see them. She found she was looking at her own hands on the rim of the basket and could not remember having looked away.
 
 "Told you," said the Quartermaster from above. "A hundred and twenty. Look at the wall, Cantor. Look at the wall and listen to me. I'm going to tell you about my sister's cat."
 
@@ -1246,25 +1222,25 @@ After the third time he stopped in the middle of a sentence. When he went on, hi
 
 There it was.
 
-A ledge of black rock running along the Rift wall like a shelf in a cupboard. Three hundred feet below the lip. A quarter of a mile long, perhaps forty yards deep at its widest, narrowing at either end to nothing. It was littered with shapes she could not at first make out, and in the middle of it, in the angle where the ledge met the wall, there was a fire.
+It was a ledge of black rock running along the Rift wall like a shelf in a cupboard, three hundred feet below the lip, a quarter of a mile long and perhaps forty yards deep at its widest, narrowing at either end to nothing. It was littered with shapes she could not at first make out, and in the middle of it, in the angle where the ledge met the wall, there was a fire.
 
 And people.
 
-They were coming out from the wall as the basket came down. She saw them by the fire's light and the basket's lantern. Dozens of them. Out of holes and lean-tos and shacks along the back of the ledge, out of the black glass itself, where there were openings cut into it, dark doorways. Moving slowly toward the place under the rope where the basket would land. Men and women in rags and blankets and the remains of grey Office smocks, with faces thin and pale in the firelight, all looking up.
+They were coming out from the wall as the basket came down. There were dozens of them, out of holes and lean-tos and shacks along the back of the ledge, and out of the black glass itself, where there were openings cut into it, dark doorways. They moved toward the place under the rope where the basket would land, men and women in rags and blankets and the remains of grey Office smocks, with faces thin and pale in the firelight, all looking up.
 
 All talking.
 
-She heard it come up the Rift to meet her, before she could make out a word. A murmur. Like the wall above, but different. On the wall the talk had been heavy, dogged, onions and cable-eyes, men hauling on a rope. This was lighter. Quicker. It went up and down. There was laughter in it. Not much. Some.
+She heard it come up the Rift to meet her, before she could make out a word. On the wall the talk had been heavy, dogged, onions and cable-eyes, men hauling on a rope. This was lighter and quicker. It went up and down. There was some laughter in it, though not much.
 
 She did not understand until the basket touched rock and a hundred people stood round it in a ring, looking at her. Then she heard what they were saying.
 
-"—Corran, who can't read, and that's Maud beside him, she lost the word for mother, and there's Ansel, he lost his wife's laugh but he's got the rest of her—"
+"—Corran, who can't read, and that's Maud beside him, she lost the word for mother, and there's Ansel, he lost his wife's laugh but he's got the rest of her, don't get him started—"
 
 "—Bridie, my left hand, it works, look, I just don't know it's mine, it feels like somebody else's hand on my wrist, I'm used to it now—"
 
 "—and I'm Hob, and I lost nine days in the spring of '17, I don't know what I did, I've got blood under my nails in the memory either side of them—"
 
-Names. And what had been taken. Over and over, round the ring, the way the Watch said the days of the week. Every one of them saying who they were and what was gone, quietly, steadily, to her and to each other and to nobody. And they would go on saying it, she would learn, day and night, for as long as they were on the Shelf. Because it was the one thing they had that the press had not taken, and a person on the Shelf who stopped saying it was a person who had started to go.
+Names. And what had been taken. Over and over, round the ring, the way the Watch said the days of the week. Every one of them saying who they were and what was gone, quietly, steadily, to her and to each other and to nobody. They would go on saying it, she would learn, day and night, for as long as they were on the Shelf, because it was the one thing they had that the press had not taken, and a person on the Shelf who stopped saying it was a person who had started to go.
 
 A small figure came pushing through the ring to the basket. A thin child in a man's coat with the sleeves rolled back four times, with a narrow freckled face and enormous grey eyes and cropped red hair, and it put its hands on the rim of the basket and looked up at her.
 
@@ -1288,9 +1264,9 @@ She wanted, so badly that her eyes stung, to hum.
 
 That was the first thing you did. You put your hands on the belly and hummed the tending note into it, a hundred and seventy-four, low and steady, the Root. The child heard it through the water and the mother heard it through her bones, and both of them steadied, and the room steadied with them. She had done it a thousand times. She had hummed it into a clay jar to bring Pim Carder's little sister into the world through a door she could not open. It was the oldest thing she knew.
 
-She opened her mouth, out of habit, and nothing came.
+She opened her mouth, out of habit.
 
-Nothing. Not a whisper, not a breath of sound. Only the dry raw scrape of air in a throat that had been torn through on Lumina. And the pain of it, sudden and sharp, all the way down to the breastbone. She shut her mouth and stayed quite still with her hands on Bridie Cole's belly until the pain went.
+There was not a whisper. There was only the dry raw scrape of air in a throat that had been torn through on Lumina, and the pain of it, sudden and sharp, all the way down to the breastbone. She shut her mouth and stayed quite still with her hands on Bridie Cole's belly until the pain went.
 
 Fen was watching her.
 
@@ -1308,7 +1284,7 @@ Fen looked at her for a moment with the grey eyes. Then the girl knelt down on t
 
 Under Lyra's hands, the child kicked.
 
-Bridie Cole laughed, and then put her face in her right hand and cried. Fen went on talking to her belly, steadily, about nothing. And Lyra knelt on the black rock at the edge of the world with her hands on a stranger's child and understood that she had just been given something, and did not know how to give it back.
+Bridie Cole laughed, and then put her face in her right hand and cried. Fen went on talking to her belly, steadily, about nothing. And Lyra knelt on the black rock at the edge of the world with her hands on a stranger's child, and had just been given something, and did not know how to give it back.
 
 ---
 
@@ -1318,7 +1294,7 @@ Sable and Mags and Bettany had come down before her that morning. They walked th
 
 *STAYING. NOT YET.*
 
-She did not let herself think about him reading it. She did not let herself think about him at all, up there on the wall in the pitchless wind with the old man in his arm, waiting for somebody to say where they were.
+She did not let herself think about him reading it, up there on the wall in the pitchless wind with the old man in his arm, waiting for somebody to say where they were.
 
 She watched the basket go up the black glass into the dark with its lantern swinging. The last gold point of it went over the lip, and was gone. Fen sat down beside her on the rock with her knees drawn up inside the enormous coat.
 
@@ -1346,9 +1322,9 @@ He sat down across the fire from her.
 
 She nodded.
 
-"The scribe was down today. Sable. She walked the Shelf with me. She wrote down every name and every missing thing. Four hundred and four of us, last night. I've the count. I keep the count." He looked at the fire. "She was very quiet. The scribe. She asked me how we came here, and I told her, and she wrote it down. Then she asked to see the docket. They come with a docket, you see, the ones who live. Pinned to the coat. *Schedule F. Residual. Disposal at the lip.* I've kept them all. Four hundred and four dockets in a tin box in my hole in the wall." He looked at her across the fire. "She looked at the first one for a long time. And then she said, *that is my hand*. And she put it back in the tin, and finished walking the Shelf, and wrote down every name, and went up in the basket. And she didn't say anything else."
+"The scribe was down today. Sable. She walked the Shelf with me. She wrote down every name and every missing thing. Four hundred and four of us, last night. I've the count. I keep the count." He looked at the fire. "She was very quiet. The scribe. She asked me how we came here, and I told her, and she wrote it down. Then she asked to see the docket. They come with a docket, you see, the ones who live. Pinned to the coat. *Schedule F. Residual. Disposal at the lip.* I've kept them all. Four hundred and four dockets in a tin box in my hole in the wall." He looked at her across the fire. "She looked at the first one till the fire wanted seeing to. And then she said, *that is my hand*. And she put it back in the tin, and finished walking the Shelf, and wrote down every name, and went up in the basket. And she didn't say anything else."
 
-Lyra looked at him.
+Lyra put her hand down flat on the rock.
 
 "I'm not telling you to be cruel," said Orrin Hale. "I can't be cruel. You need a bit of fear to be cruel, I've found. You need to be afraid of something to want to hurt it. I'm telling you because she won't, and somebody should. She drafted it. The routing. The docket. *Disposal at the lip.* Oh, there were dockets before hers, rougher ones; Fen came over with a scrap of card that just said *F* on it. But the one that's come pinned to every coat for three years is hers. She sat at a desk in the Organum in the spring of '16 and wrote it out fair in her best clerk's hand, and it came here." He was quiet for a moment. "And now she's come here too. And she's walked the Shelf and written down every name. I don't know what that means. Nobody here does. I thought you might."
 
@@ -1366,13 +1342,13 @@ Sable, in the harvest-house, putting Bettis Renn's name back in her. The *Kestre
 
 Two hundred.
 
-"Yes," said Orrin Hale, watching her face. "I thought it might have been you. Sable thought so too. She didn't say. She went down to the far end and looked at them for a long time, and wrote down what they say, because they haven't got names any more, only what they say." He looked into the fire. "They're no trouble. We feed them. They loop. One of them sets out stones in a row every morning and every night, nine stones, and moves them one at a time from one end to the other. One of them sings. Just the one line, over and over. We don't know what it is."
+"Yes," said Orrin Hale, watching her face. "I thought it might have been you. Sable thought so too. She didn't say. She went down to the far end and sat with them, and wrote down what they say, because they haven't got names any more, only what they say." He looked into the fire. "They're no trouble. We feed them. They loop. One of them sets out stones in a row every morning and every night, nine stones, and moves them one at a time from one end to the other. One of them sings. Just the one line, over and over. We don't know what it is."
 
 He got up. He was very big, standing, against the firelight.
 
 "That's the things," he said. "The baby's tomorrow, Fen says. Fen's usually right. I'll be at the edge, if you want me. I generally am."
 
-He went off along the Shelf toward the dark at the narrow end, where the ledge ran out to nothing over the drop. She watched him go. He walked along the very lip of it, with his boots half over the edge, steady and slow, looking down. The way a man walks along a garden path looking at flowers.
+He went off along the Shelf toward the dark at the narrow end, where the ledge ran out to nothing over the drop. She watched him go. He walked along the very lip of it, with his boots half over the edge, steady and slow, looking down. He might have been going along a garden path to look at the flowers.
 
 "He does that," said Fen, beside her. "Every night. He walks the edge. He says somebody has to look, and he's the only one who can do it without wanting to jump." She was quiet for a moment. "I hate it. Everybody hates it. He knows."
 
@@ -1390,7 +1366,17 @@ Bridie looked at her. "It's a long way."
 
 Lyra pointed again.
 
-So they went. It took half an hour, a hundred and fifty yards, with Bridie stopping every few steps to lean on Lyra and Fen and breathe. People came out of their holes in the wall and saw what it was, and talked to her as she passed, steadily, kindly, about nothing. They laid blankets by the fire in the angle of the wall. Somebody put water on to heat in a battered pot. Somebody else brought a lamp. By the fifth hour Bridie Cole was on her back on four blankets in the warmest place on the Shelf, with the fire beside her and the black glass wall of the Rift at her head. Lyra was kneeling between her knees with her sleeves rolled up and her hands washed in hot water.
+So they went. It took half an hour, a hundred and fifty yards, with Bridie stopping every few steps to lean on Lyra and Fen and breathe. People came out of their holes in the wall and saw what it was, and talked to her as she passed, steadily, kindly, about nothing. They laid blankets by the fire in the angle of the wall. Somebody put water on to heat in a battered pot. A thin man with a drooping moustache brought a lamp, and as nobody told him to go away he stayed there and held it. By the fifth hour Bridie Cole was on her back on four blankets in the warmest place on the Shelf, with the fire beside her and the black glass wall of the Rift at her head. Lyra was kneeling between her knees with her sleeves rolled up and her hands washed in hot water.
+
+"Ansel," he said to Lyra. "I'm the laugh. Go on, Bridie, I've a new one for you. Is it this?" And he laughed, high up, through his nose.
+
+"That's a goat," said Bridie Cole, between her teeth.
+
+"It's not that, then. She was lower. She'd start, and then she'd stop, right in the middle, as if somebody might be asleep." He tried it. He tried it again, with his head on one side, listening, and the lamp quite steady. It was a dreadful noise. Bridie let go of Lyra's sleeve and put the back of her hand against her mouth, and what came out round the edges of it was a gulp, and a stop, and another gulp.
+
+The lamp jumped.
+
+"No," said Ansel, after a moment. "Nearly, though. By God. Do that again, when you've a minute." He looked round at the blankets, and counted them, and said that they would want another. He had a good thick one, up at the far end. He had lent it to one of the twenty-two, and it did not do to hurry them, so he might be a bit. He set the lamp on a ledge, and went off along the rock, trying it over under his breath.
 
 And a woman Lyra had not seen before came and sat down at Bridie's head, took Bridie's face between her hands, and began to talk.
 
@@ -1404,7 +1390,7 @@ She was thirty, perhaps, thin, with dark hair cut short and a narrow quiet face,
 
 Bridie nodded, white-faced.
 
-"I'm going to tell you something I've never told anyone," said Tessa Wray. "Not Orrin. Not Fen. I'm going to tell you, because you've got something else to think about. And the Cantor can't ask me questions. That's the thing that's always stopped me. The questions." She looked down at Lyra between Bridie's knees, in the firelight. Her face was quite calm. "You don't mind?"
+"I'm going to tell you something I've never told anyone," said Tessa Wray. "Not Orrin. Not Fen. I'm going to tell you, because you've got something else to think about. And the Cantor can't ask me questions. That's what's always stopped me. The questions." She looked down at Lyra between Bridie's knees, in the firelight. Her face was quite calm. "You don't mind?"
 
 Lyra shook her head.
 
@@ -1450,7 +1436,7 @@ It was a short sharp scream, and Lyra had her hands where they needed to be. *Pu
 
 The child's head came at the sixth hour, in the grey before dawn.
 
-Lyra had it in her hands. She had the shoulders. She was saying, with her face, with her eyes, with her hands on Bridie's knee, *one more, one more, you're nearly there*. She had always said it aloud, in every birthing room of her life, and she could not, and Bridie was reading it in her face instead. And Tessa Wray held Bridie's face and talked.
+Lyra had it in her hands. She had the shoulders. She was saying, with her eyes, with her hands on Bridie's knee, *one more, one more, you're nearly there*. She had said it aloud in every birthing room of her life, and Bridie had to read it in her face instead. Tessa Wray held Bridie's head and talked.
 
 "I knew what it was. As soon as I came to. I was lying on the Shelf and the envelope was on my chest and I could feel it in there. Like a coal. Like something alive. *Me*. The half of me they'd taken. Wat Hollis and the rain and my mother's face and my *name*. I couldn't remember my name. I could feel it in the envelope, the way you feel somebody standing on the other side of a door.
 
@@ -1470,11 +1456,11 @@ Lyra had it in her hands. She had the shoulders. She was saying, with her face, 
 
 Bridie pushed.
 
-The child came out into Lyra's hands in a rush, all at once, the way they do, slippery and grey and furious. A girl. Lyra had her before she knew it, turned her, cleared her mouth with a finger, and held her up in the firelight. And the girl drew breath and screamed at the edge of the world as if it had personally offended her.
+The child came out into Lyra's hands in a rush, all at once, the way they do, slippery and grey and furious. It was a girl. Lyra had her before she knew it, turned her, cleared her mouth with a finger, and held her up in the firelight. And the girl drew breath and screamed at the edge of the world as if it had personally offended her.
 
 The Shelf went quiet.
 
-Not silent. Never silent; somebody somewhere along the ledge was still saying their name and what was gone, steadily, as they always did. But round the fire, for a moment, the talk stopped. A hundred people who had not heard a newborn cry in six years stood in the grey before dawn and listened to one.
+Somebody somewhere along the ledge was still saying their name and what was gone. But round the fire, for a moment, the talk stopped. A hundred people who had not heard a newborn cry in six years stood in the grey before dawn and listened to one.
 
 Then Fen laughed out loud and began to talk again, faster than ever. And everyone else did too.
 
@@ -1504,7 +1490,7 @@ She looked at Lyra.
 
 "On the tenth day she went quiet. I don't know where she went. I don't know if she went back down. Or if she's still in here, somewhere, in a room I don't go into." She touched the side of her own head, lightly, with two fingers. "Some nights I think I can hear her asking about the tide."
 
-Lyra looked at her for a long time.
+Lyra looked at the baby, and at the fire, and at those two fingers.
 
 Then she reached across Bridie Cole and her daughter and took Tessa Wray's moving hands in hers, and held them still.
 
@@ -1512,11 +1498,11 @@ Then she reached across Bridie Cole and her daughter and took Tessa Wray's movin
 
 The Morning Refusal came at the first grey of dawn, and the Shelf heard it from underneath.
 
-Fen had told her what it was like, in among everything else. The guns on the wall fired out, over the edge of the world, at the not-colour; and the Shelf was under the wall, in the lee. The roar went out over their heads and away, the way the wind goes over a man lying in a ditch. *It's loud*, Fen had said. *You'll feel it in your teeth. Then it's over and we have breakfast. Six years. It's the best part of the day.*
+Fen had told her what it was like, in among everything else. The guns on the wall fired out, over the edge of the world, at the not-colour; and the Shelf was under the wall, in the lee. The roar went out over their heads and away, as the wind goes over a man lying in a ditch. *It's loud*, Fen had said. *You'll feel it in your teeth. Then it's over and we have breakfast. Six years. It's the best part of the day.*
 
 So when the people round the fire began, very slightly, to look up at the grey sky over the lip of the Rift three hundred feet above, Lyra looked up too.
 
-She heard the chant first. Coming down the black glass from the wall. Faint, deep, rolling, from four miles of towers, from forty crews at the bellows. *Rootday, Hearthday, Massday.* And on the Shelf, round the fire, round the new mother and the child, the Rendered took it up. They said the days of the week with the Watch, softly, all together, a hundred voices at the edge of the world. *Stasisday. Dawnday.*
+She heard the chant first, coming down the black glass from the wall, faint and deep and rolling, from four miles of towers and forty crews at the bellows. *Rootday, Hearthday, Massday.* On the Shelf, round the fire, round the new mother and the child, the Rendered took it up. They said the days of the week with the Watch, softly, all together, a hundred voices at the edge of the world. *Stasisday. Dawnday.*
 
 She could not say it with them. She knelt by Bridie Cole with the child in her arms, the child she had taken from Bridie to wrap, and moved her lips.
 
@@ -1532,17 +1518,17 @@ And under her, the Shelf moved.
 
 Not shook. *Moved*.
 
-She felt it through her knees. Through the rock. A long slow heave, from very deep, far down under the Shelf in the dark of the Rift. As if something down there had rolled over in its sleep.
+She felt it through her knees, a long heave, from very deep, far down under the Shelf in the dark of the Rift, as if something down there had rolled over in its sleep.
 
 She heard Fen stop talking.
 
-That was what she would remember. Fen stopped talking. In six years of keeping talking, Lyra thought later, Fen had never once stopped. And she stopped now, in the middle of a word, and Lyra looked round and saw her standing by the fire with her grey eyes on the edge of the Shelf.
+In six years of keeping talking Fen had never once stopped, and she stopped now, in the middle of a word. She was standing by the fire with her grey eyes on the edge of the Shelf.
 
-And then Lyra felt it reach.
+And then it reached.
 
-She did not see it. She felt it, the way she felt breath. Something moved up from below the Shelf, past the Shelf, *through* the Shelf, from the dark at the bottom of the world. Not toward the Rendered. Not toward the fire. Past them. Up. Toward the lip three hundred feet overhead, toward the wall, toward the towers, as if something on the wall had called it.
+Lyra felt it as she felt breath. Something moved up from below the Shelf, past the Shelf, *through* the Shelf, from the dark at the bottom of the world. It had no interest in the fire, or in anybody round it. It was going up, toward the lip three hundred feet overhead, toward the wall, toward the towers, as if something on the wall had called it.
 
-She did not know how she knew where. She knew. She felt it go past her up the black glass the way you feel someone brush past you in the dark. And she felt where it was going. Not in her head. Lower. In the place under the breastbone where, for seven years, there had been a thread running from her to a man with a glass arm, and she had never once been able to cut it.
+It went past her up the black glass as someone brushes past you in the dark. And she knew where it was going. She knew it in the place under the breastbone where, for seven years, there had been a thread running from her to a man with a glass arm, and she had never once been able to cut it.
 
 *Kaelen.*
 
@@ -1550,23 +1536,25 @@ And as it went past, the far end of the Shelf stopped being there.
 
 ---
 
-There was no sound. That was the thing.
+There was no sound.
 
-She had been in the Bleach. She had seen the light take a gull and a city. She had been at the Chime when the bells sang a man off a gunwale smiling. She thought she knew what the world sounded like when it broke. It sounded like nothing. It sounded like the absence of a sound she had not known she was hearing until it stopped.
+She had been in the Bleach. She had seen the light take a gull and a city. She had been at the Chime when the bells sang a man off a gunwale smiling. She thought she knew what the world sounded like when it broke. It sounded like a thing she had not known she was hearing until it stopped.
 
 The narrow end of the Shelf, where the ledge ran out to nothing over the drop, was simply not there.
 
-She saw it go. A hundred and fifty yards of black rock and the people on it, and their holes in the wall and their lean-tos and their blankets. The hollow where Bridie Cole had sat last night with her hands in the small of her back, three yards from the edge. The far end of the Shelf where the twenty-two had sat, with the man who moved nine stones and the woman who sang one line.
+A hundred and fifty yards of black rock had gone, and the people on it, and their holes in the wall and their lean-tos and their blankets. The hollow where Bridie Cole had sat last night with her hands in the small of her back was gone. So was the far end, where the twenty-two had sat, with the man who moved nine stones and the woman who sang one line.
 
-It did not crack. It did not fall. It did not crumble away into the dark with a roar of stone. It went *quiet*. That was the only word. The rock went quiet the way a voice goes quiet. Then it was not rock. Then there was nothing there, and the edge of the Shelf was a hundred and fifty yards nearer than it had been, clean and smooth as a cut loaf.
+It did not crack. It did not fall. It did not crumble away into the dark with a roar of stone. It went *quiet*. The rock went quiet as a voice goes quiet. Then it was not rock. Then there was nothing there, and the edge of the Shelf was a hundred and fifty yards nearer than it had been, clean and smooth as a cut loaf.
 
 And the people on it went with it.
 
-She saw them. In the grey light, in the roar of the Refusal going over, along the far end of the Shelf, people sitting up in their blankets. People coming out of their holes. People standing. And then not standing. Going down. Not falling. *Going*. The way you go down into sleep. Without a sound.
+She saw them, in the grey light, with the roar of the Refusal going over: people sitting up in their blankets, people coming out of their holes, people standing, and then not standing. They did not fall. They *went*, as you go down into sleep, without a sound.
 
 Nobody screamed.
 
-That was what she would remember for the rest of her life, longer than anything else. Not one of them screamed. A man by the far wall stood up as the ground went quiet under him and looked down. He looked at it with an expression she would see in her sleep, of enormous, startled *relief*. And he went down into the dark with his arms a little out from his sides like a man stepping into a warm bath. A woman with a blanket round her shoulders lay back on the rock as it went, the way you lie back on a bed. Two people holding hands went together, and did not let go.
+Not one of them screamed. A man by the far wall stood up as the ground went quiet under him and looked down. He looked at it with an expression of enormous, startled *relief*. And he went down into the dark with his arms a little out from his sides like a man stepping into a warm bath. A woman with a blanket round her shoulders lay back on the rock as it went, the way you lie back on a bed. Two people holding hands went together, and did not let go.
+
+Ansel was half-way back. He had the blanket over his arm, folded, with the edges squared. He had stopped, and turned round, with his head on one side, as if he had been called from behind; and his whole long face opened, and he said something to somebody. She could not hear it. Whatever it was, it stopped right in the middle. Then he went, and the blanket stayed where it was for a moment longer, in the air, at the height of a man's arm, before it went too.
 
 At the very end, by the wall, the man with the nine stones sat over his row and moved one stone from one end to the other. And went.
 
@@ -1576,15 +1564,13 @@ The woman who sang the one line went on singing it, all the way down, until Lyra
 
 Fen was running.
 
-Lyra saw her. The girl had gone from the fire like a hare from a hedge, toward the new edge of the Shelf, the clean cut where the rock stopped. A Hollow was there, sitting. One of the twenty-two who had been at the very edge of the far end and had not gone, an old woman in a grey smock sitting on the brink with her feet over the drop, twisting her hands in her lap. And the ground under her was going quiet. Lyra could see it. A soft dark line crossing the rock toward her, like a shadow when a cloud goes over the sun.
+The girl had gone from the fire like a hare from a hedge, toward the new edge of the Shelf, the clean cut where the rock stopped. A Hollow was there, sitting. One of the twenty-two who had been at the very edge of the far end and had not gone, an old woman in a grey smock sitting on the brink with her feet over the drop, twisting her hands in her lap. And the ground under her was going quiet. A soft dark line was crossing the rock toward her, like a shadow when a cloud goes over the sun.
 
 Fen ran for her. Fen was twelve years old and eighteen, and she ran straight at the quiet as if it were a cart she could pull a child out from under.
 
 Lyra opened her mouth to scream at her to stop.
 
-Nothing.
-
-Nothing came. The dry raw scrape of air in a torn throat, and the pain, all the way down to the breastbone, white. No sound at all. She was standing at the edge of the world with a newborn in her arms, watching a girl run at her death. And she could not call her name. She could not call anything. She had sung down a god on Mount Lumina, and she could not make one sound to make a child turn round.
+Nothing came but the dry raw scrape of air in a torn throat, and the pain, white, all the way down to the breastbone. She was standing at the edge of the world with a newborn in her arms, watching a girl run at her death. She had sung down a god on Mount Lumina, and she could not make one sound to make a child turn round.
 
 She looked round wildly. The fire. The pot. The battered iron pot of water on its stones, half-full, still steaming.
 
@@ -1592,23 +1578,23 @@ She put the baby into Tessa Wray's arms. She did not look to see if Tessa took h
 
 *Clang. Clang. Clang.*
 
-Iron on iron. As hard as she could. Over and over. The way the General had beaten her fist on the iron over her heart at the foot of the mooring-mast, because she had no voice either. The noise went out across the Shelf, harsh and flat and ugly and *loud*. It was the only sound she could make, and she made it with everything she had.
+It was iron on iron, over and over, as hard as she could, as the General had beaten her fist on the iron over her heart at the foot of the mooring-mast, because she had no voice either. The noise went out across the Shelf, harsh and flat and ugly and *loud*.
 
 *Clang. Clang. Clang.*
 
-Fen stopped. Turned her head. Six yards from the old woman and the dark line crossing the rock between them. She looked back at Lyra beating the pot by the fire, and Lyra saw her see. See the line. See the rock going quiet at her feet. See the old woman on the brink, who had looked up at last from her hands, and was smiling.
+Fen stopped. Turned her head. Six yards from the old woman and the dark line crossing the rock between them. She looked back at Lyra beating the pot by the fire, and then down, and saw the line, and the rock going quiet at her feet. The old woman on the brink had looked up at last from her hands, and was smiling.
 
 And Orrin Hale went past her.
 
 ---
 
-He came out of nowhere. Out of the dark along the back wall, at a steady walk. Not running. He did not run. He walked past Fen, past the dark line on the rock, *across* it, as if it were a crack in a pavement. Lyra saw the quiet take his boots. Saw them go soft at the edges like wet paper. And he walked on across it, three steps, four, to the old woman at the brink. He bent and picked her up in his arms like a child, and turned round, and walked back.
+He came out of the dark along the back wall, at a steady walk. He walked past Fen, past the dark line on the rock, *across* it, as if it were a crack in a pavement. The quiet took his boots. They went soft at the edges like wet paper. And he walked on across it, three steps, four, to the old woman at the brink. He bent and picked her up in his arms like a child, and turned round, and walked back.
 
-He did not hurry. Lyra saw his face as he came back across the line. It was quite calm. Interested. Faintly, politely curious, the way a man looks at weather. There was nothing in it at all of what there should have been. Nothing of the thing that would have made any other man on earth run, or freeze, or not go at all.
+He did not hurry. His face, as he came back across the line, was faintly, politely curious, like that of a man looking at weather. There was nothing in it of the thing that would have made any other man on earth run, or freeze, or not go at all.
 
-He walked back across the quiet with the old Hollow woman in his arms. On the far side of it, his left boot came off his foot. Not pulled off. *Gone*. The sole and the upper and the laces gone soft and grey and then gone, and his bare foot came down on the black rock, white and whole. He did not look at it.
+He walked back across the quiet with the old Hollow woman in his arms. On the far side of it, his left boot came off his foot. The sole and the upper and the laces went soft and grey, and then they were gone, and his bare foot came down on the black rock, white and whole. He did not look at it.
 
-He reached Fen. He set the old woman down on her feet beside her. The woman stood there, swaying, and went on twisting her hands. Then he took Fen by the back of the collar of the enormous coat, quite gently, the way you take a cat. He walked her back toward the fire, with the old woman shuffling after.
+He reached Fen. He set the old woman down on her feet beside her. The woman stood there, swaying, and went on twisting her hands. Then he took Fen by the back of the collar of the enormous coat, as you take a cat, and walked her back toward the fire, with the old woman shuffling after.
 
 Behind them the dark line crossed the place where the woman had been sitting, and the place where Fen had been standing, and stopped. The edge of the Shelf moved six yards nearer.
 
@@ -1646,7 +1632,7 @@ Fen was sitting beside him with her knees drawn up inside the coat and her face 
 
 Lyra looked at her.
 
-She did not answer. She could not have answered; she had no voice and no slate. But she would not have answered if she had had both. She sat by the fire on the Shelf with a newborn asleep in her arm and her burned hand in a wet strip of blanket. And she looked up past Fen and past Orrin Hale, up the black glass of the Rift wall, three hundred feet, to the lip, and the obsidian wall above it, and the towers. Smoke was still drifting off the great brass mouths of the batteries in the grey morning air.
+She had no voice and no slate, and she would not have answered if she had had both. She sat by the fire on the Shelf with a newborn asleep in her arm and her burned hand in a wet strip of blanket, and looked up past Fen and past Orrin Hale, up the black glass of the Rift wall, three hundred feet, to the lip, and the obsidian wall above it, and the towers. Smoke was still drifting off the great brass mouths of the batteries in the grey morning air.
 
 Somewhere up there, on the wall, a man with a glass arm was standing in the wind off the edge of the world with his hand over his mouth, saying nothing at all.
 
@@ -1670,15 +1656,15 @@ She looked down again at the child. She did not look up at the wall again for th
 
 Sable entered them by their dockets. It was the only way she had.
 
-She sat on a flat stone by the fire in the angle of the Rift wall, with the Ledger open on her knees and Orrin Hale's tin box beside her. She took out the dockets one at a time, the thirty-nine that Orrin had moved from one side of the tin to the other on his long walk in the grey of the morning, and copied them into the Ledger in her small clear hand.
+She sat on a flat stone by the fire in the angle of the Rift wall, with the Ledger open on her knees and Orrin Hale's tin box beside her. She took out the dockets one at a time, the thirty-nine that Orrin had moved from one side of the tin to the other in the grey of the morning, and copied them into the Ledger.
 
 *Hob Tennery. Lost nine days in the spring of '17. Disposed at the lip, Harvestmonth '17. Taken by the quiet at the Shelf, the twenty-first of Ashfall, at the Refusal.*
 
 *Ansel Dray. Lost his wife's laugh. Disposed at the lip, Frostmonth '16. Taken by the quiet—*
 
-It was what she did. She wrote things down. The Ledger would want its weight for them. She had one thing left to weigh. She wrote them anyway.
+The Ledger would want its weight for them. She had one thing left to weigh. She wrote them anyway.
 
-The dockets were square slips of buff card, a little larger than a playing-card, with a pinhole in the top where they had been fixed to a coat. Each had a printed heading, and a number, and three lines filled in by a clerk at the harvest-house in a fair round hand. And the heading on nearly every one of them was the same. She had known it would be before Orrin opened the tin. She had known it on the *Kestrel*, in the hold, when she wrote *SCHEDULE F* on the bulkhead in grease-pencil. And still, each time she lifted one out of the box and turned it to the firelight, she read it again, as if it might have changed.
+The dockets were square slips of buff card, a little larger than a playing-card, with a pinhole in the top where they had been fixed to a coat. Each had a printed heading, and a number, and three lines filled in by a clerk at the harvest-house in a fair round hand. The heading on nearly every one of them was the same. She had known it would be before Orrin opened the tin. And still, each time she turned one to the firelight, she read it again, as if it might have changed.
 
 > **OFFICE OF THE CATALOGUE — ROUTING FORM F/3**
 > *Incomplete draw. Residual to be conveyed under escort to Null-Watch and disposed of at the lip. No further entry is required.*
@@ -1687,7 +1673,7 @@ Her words. Her sentence, from the spring of 416. She had drafted it at her desk 
 
 She had not, at the time, asked herself what *disposed of at the lip* meant at the lip.
 
-She copied the thirty-ninth docket. Then she turned to the eight who had no dockets. The eight of the twenty-two from the Malting who had sat at the far end of the Shelf, and had no names any more. And she entered them, as she had entered the Hollows of Whisper-Grove for three years, by the only thing they had left.
+She copied the thirty-ninth docket. Then she turned to the eight of the twenty-two from the Malting who had sat at the far end of the Shelf, and had no dockets, and no names any more. And she entered them, as she had entered the Hollows of Whisper-Grove for three years, by the only thing they had left.
 
 *The man who moved nine stones.*
 
@@ -1695,11 +1681,11 @@ She copied the thirty-ninth docket. Then she turned to the eight who had no dock
 
 *Two people, a man and a woman, who held hands. Their loop was holding hands.*
 
-She wrote them all. Then she sat with the Ledger open on her knees and looked at the forty-seven new lines. Her own hand, small and clear, and the date the same on every line. And she did a thing she had not done in all her years of keeping books for the Veil and the Office, or in three years of keeping this one.
+She wrote them all. Then she did a thing she had not done in all her years of keeping books for the Veil and the Office, or in three years of keeping this one.
 
 She went back to the top of the page and read it aloud.
 
-Not loudly. In the voice she used for entries. Each name, and what had been lost, and when the Office had disposed of it. Fen sat beside her with her knees drawn up inside the enormous coat and listened. Somewhere along the Shelf the talk went on, steady, the names of the living and what had gone. And Sable read the names of the forty-seven into it, one after another, so that the Shelf would have heard them said once more before they were only ink.
+She did it in the voice she used for entries, each name, and what had been lost, and when the Office had disposed of it. Fen sat beside her with her knees drawn up inside the enormous coat and listened. Somewhere along the Shelf the living were saying theirs. And Sable read the names of the forty-seven into it, one after another, so that the Shelf would have heard them said once more before they were only ink.
 
 When she had finished, Fen said, "Thank you."
 
@@ -1711,19 +1697,19 @@ Sable closed the Ledger.
 
 She had come down at the first grey after the Refusal, alone, in the basket.
 
-She had heard it from the wall. Not the Refusal; everyone at the Watch heard that. *After*. The silence in which the forty towers went back to their talk. And then, from far below, from three hundred feet down the black glass of the Rift, a sound she had not been able to place. It went on and on. Harsh, flat, iron, over and over, like a smith beating a bar.
+She had heard it from the wall, in the silence after the Refusal, in which the forty towers went back to their talk. It came from three hundred feet down the black glass of the Rift, and it went on and on, harsh, flat, iron, like a smith beating a bar.
 
 She had known, at once, without knowing how, that it was the Cantor.
 
-The Quartermaster had already been at the wheel. He had not said anything to her when she came out along the buttress in the dawn. He had looked at her face and hooked the basket on and let her down. And he had talked to her all the way, about his sister's cat, steadily, in a flat cheerful voice, with his hands shaking on the rope.
+The Quartermaster had already been at the wheel. He had looked at her face and hooked the basket on and let her down. And he had talked to her all the way, about his sister's cat, steadily, in a flat cheerful voice, with his hands shaking on the rope.
 
 She had come down onto the Shelf and seen the edge.
 
 She had been a scribe of the Silent Veil for longer than she could now count, and for nineteen years of it she had sat at a desk in the Office of the Catalogue. She had stood in the doorway of a harvest-house and counted children. She had walked the plazas of Whisper-Grove and catalogued seventy-four thousand people who did not know their names. There was very little, she had believed, that she had not seen and could not write down.
 
-She stood on the Shelf in the grey of the morning and looked at the new edge of it, a hundred and fifty yards nearer than it had been at dusk. Clean and smooth as a cut loaf. And she found that her hands would not open the Ledger.
+She stood on the Shelf in the grey of the morning, with the new edge of it a hundred and fifty yards nearer than it had been at dusk, and her hands would not open the Ledger.
 
-Lyra was by the fire with her right hand wrapped in a strip of wet blanket and a newborn in the crook of her left arm. Lyra had looked up at her across the fire. And Sable, for the first time since she had known her, could not read the Cantor's face, and did not try.
+Lyra was by the fire with her right hand wrapped in a strip of wet blanket and a newborn in the crook of her left arm. Sable, for the first time since she had known her, could not read the Cantor's face, and did not try.
 
 ---
 
@@ -1743,7 +1729,7 @@ Sable went still.
 
 "What is it?"
 
-Sable thought about that. She had not been asked before. Not like that, so plainly, as if it were a thing a person might reasonably want to know.
+Sable thought about that. She had not been asked before, so plainly, as if it were a thing a person might reasonably want to know.
 
 "The smell of the Veil's scriptorium," she said, "on a winter morning. Before the stoves are lit. Cold stone, and ink, and the dust off the vellum, and very faintly, somebody's breakfast from the kitchens under the floor." She looked at the tin of dockets. "It's the last thing I have of myself that I can identify. There are other things. But they aren't *mine* any more. I don't know whose they are. I remember them the way you remember a book."
 
@@ -1751,7 +1737,7 @@ Tessa Wray was quiet for a moment.
 
 "Then don't spend it on us," she said. "You don't have to. That's what I'm telling you. You put a Hollow back, you pay, because there's nobody home in a Hollow to call the piece. It's all gone out of them. Somebody has to stand in the door and say the name for them. That's you. And it costs." She turned the charcoal. "But us — we're not empty. We're only half. There's someone home. If we had our pieces in our hands, we could call them ourselves. The way I did. *A piece knows its way home, if there's someone home to call it.*" She put the charcoal down on the rock between them. "You don't have to pay for us. We'd pay for ourselves."
 
-Sable looked at her.
+Sable put the lid on the tin.
 
 "You screamed for nine days," she said.
 
@@ -1763,31 +1749,25 @@ Sable looked at her.
 
 "And you would let three hundred and sixty-five people do it."
 
-"I'd let them choose," said Tessa Wray. She stood up. "Which is more than anybody at Ebb Cross did." She looked down at Sable on the rock with the tin box. Her face was quite calm. Her hands, Sable saw, had started to move again, very slightly, braiding something too fine to see. "You'd have to get them first. The pieces. Ask Orrin where they are. He knows. He's always known. He just never had anybody to tell who could do anything about it."
+"I'd let them choose," said Tessa Wray. She stood up. "Which is more than anybody at Ebb Cross did." Her hands had started to move again, very slightly. "You'd have to get them first. The pieces. Ask Orrin where they are. He knows. He's always known. He just never had anybody to tell who could do anything about it."
 
 She went away along the Shelf.
 
-Sable sat with the tin box and the charcoal for a long time. Then she picked up the charcoal and turned it over in her fingers, the way Tessa had. Then she opened the Ledger at the back, where the blank pages were, and began to do arithmetic.
+Sable picked up the charcoal and turned it over in her fingers, as Tessa had. Then she opened the Ledger at the back, where the blank pages were, and began to do arithmetic.
 
 ---
 
 It did not come out.
 
-She did it three times, in three different ways, on three facing pages, in charcoal, because her pen was in the *Kestrel*. Every time it came to the same place and stopped, the way a cart stops at a ford it cannot cross.
+She did it three times, in three different ways, on three facing pages, in charcoal, because her pen was in the *Kestrel*. Every time it came to the same place and stopped, as a cart stops at a ford.
 
 *Cores in the hold: 396. Whisper-Grove harvest of 416. Pressed at harvest-houses on the Cloister road, the Malting among them.*
 
-*Bodies of those 396: unknown. Some in the plazas of Whisper-Grove. Some at the Malting, in the residual ward. The ward was closed after we came through. 200 residuals disposed at the lip. 22 lived. 8 taken this morning. 14 left.*
-
-*Of the 178 who did not live, or did not stay: some were the bodies of cores in my hold. I cannot know which. I do not have the Concordance. The Concordance is at the Hall of Carriage, second floor, Assignment.*
-
-She stopped, and looked at that line, and went on.
-
-*Of the 14 Hollows on the Shelf: some may be the bodies of cores in my hold. I cannot know which without the Concordance. If I knew, I could put one back. One. With what I have left.*
+*Of the 14 Hollows on the Shelf: some may be the bodies of cores in my hold. I cannot know which without the Concordance, and the Concordance is at the Hall of Carriage. If I knew, I could put one back. One. With what I have left.*
 
 *Then I would have nothing left.*
 
-She did not know what would happen then. Nobody did. Nobody had ever spent the last piece. She thought it likely that she would become what the fourteen at the far end of the Shelf were. That she would sit somewhere with her hands in her lap and say one sentence over and over, about ink, or winter, or stone.
+Nobody had ever spent the last piece. She thought it likely that she would become what the fourteen were, and would sit somewhere with her hands in her lap and say one sentence over and over, about ink, or winter, or stone.
 
 *The Rendered on the Shelf: 365. Each one half-drawn. Each one's other half in a cracked core. The cracked cores—*
 
@@ -1801,27 +1781,23 @@ And underneath that, very small, at the bottom of the page, because it was true 
 
 *I put one woman back. It cost two hundred.*
 
-She looked at that for a long time. Then she closed the Ledger on it, because the arithmetic was finished. It did not come out, and nothing she could write on the page would make it.
+Then she closed the Ledger on it.
 
 ---
 
 She went up in the basket at dusk. She left Lyra on the Shelf with the baby and Bridie Cole and Fen, and went to find Kaelen, because there was a thing she needed to know, and only one person on the Watch could tell her.
 
-She found him on the wall-walk between Towers Five and Six, where the Watch had kept him for three days. He was standing at the parapet in the pitchless wind with the big slow trooper who talked about a dog. Vesper was on the next stretch of wall, twenty yards off, sitting on the parapet with her back to the Rift and her coat drawn tight. Something in the coat was straining. Sable could see it from the stair. It was pressing against the cloth toward the edge of the world, the way a dog strains on a lead toward a gate. Vesper had both hands on it.
+She found him on the wall-walk between Towers Five and Six, where the Watch had kept him for three days. He was standing at the parapet in the pitchless wind with the big slow trooper who talked about a dog. Vesper was on the next stretch of wall, twenty yards off, sitting on the parapet with her back to the Rift and her coat drawn tight. Something in the coat was pressing against the cloth toward the edge of the world, as a dog strains on a lead toward a gate. Vesper had both hands on it.
 
-Neither of them could go down. That was the arithmetic too. Kaelen, because of the glass. Vesper, because of what was in her coat. Three hundred and sixty-five people on the Shelf, every one with a hole in them where something had been taken, and a thing that found what hurt worst in a person and ate it. Vesper had not needed to be told. She had looked over the parapet on the first night at the cooking fire three hundred feet below, and wrapped her coat round the thing inside it, and sat down on the wall, and had not moved since.
+Neither of them could go down: Kaelen, because of the glass, and Vesper, because of what was in her coat. There were three hundred and sixty-five people on the Shelf, every one with a hole in them where something had been taken, and this was a thing that found what hurt worst in a person and ate it. She had looked over the parapet on the first night at the cooking fire three hundred feet below, and wrapped her coat round the thing inside it, and sat down on the wall, and had not moved since.
 
-Sable stopped at the top of the stair and looked at the two of them, twenty yards apart on the wall, each holding on to what they had brought.
-
-Then she went to Kaelen.
-
-He saw her coming and turned. He did not say anything. He had not said anything to anyone, Two-Eleven told her later, since the morning in Battery Six, except the Vance Sequence, which he had recited to the edge of the world four times through.
+Kaelen saw her coming and turned. He had not said anything to anyone, Two-Eleven told her later, since the morning in Battery Six, except the Vance Sequence, which he had recited to the edge of the world four times through.
 
 He took something out of the breast of his coat. A folded square of paper, torn from the back of one of Pennick's tank-charts. He held it out to her.
 
-She took it. She unfolded it.
+She unfolded it.
 
-His hand. An engineer's hand, square and careful, block capitals, the hand of a man who had written specifications for twenty years. She had seen it on the margins of the Wendmere drawings. It was not careful now. The letters leaned. The pencil had gone through the paper in two places.
+It was an engineer's hand, square block capitals, the hand of a man who had written specifications for twenty years. It was not careful now. The letters leaned. The pencil had gone through the paper in two places.
 
 *AT THE EDGE HE CAN'T HEAR. 30 YDS FROM THE LIP. THE ARM GOES QUIET AND HE GOES. I'VE TRIED IT. ONCE. WARD SAW.*
 
@@ -1835,7 +1811,7 @@ And under it, smaller, as if he had come back to it afterward:
 
 Sable read it twice.
 
-She looked up at him. He was watching her face. His own was grey and set, and his right hand was at his throat. She saw the edge of the glass there, under his fingers, the cyan and the thread of green in it, half a finger from the hollow. She saw that he already knew the answer to the last line, and that he had written it anyway, because he needed somebody to say it.
+He was watching her face. His own was grey and set, and his right hand was at his throat, over the edge of the glass. He already knew the answer to the last line. He had written it because he needed somebody to say it.
 
 She could not say it. Not here. Not within thirty feet.
 
@@ -1845,23 +1821,19 @@ He shut his eyes.
 
 ---
 
-She burned it in the brazier at the foot of Tower Six, where the battery crew warmed their hands between Refusals. She held the paper in the coals by one corner until it caught, and watched it go black and curl and come apart in the heat. *AT THE EDGE HE CAN'T HEAR.* Gone. *IT WAS ME.* Gone.
+She burned it in the brazier at the foot of Tower Six, where the battery crew warmed their hands between Refusals. She held the paper in the coals by one corner until it caught, and watched it go black and curl and come apart.
 
-It was the second document she had ever destroyed. The first had been a letter from a dead Prior at the top of the Salt Stair, naming the *Kestrel* to a man who would have burned her. She had thought, at the time, that she would never do it again. That a scribe who burned one document had stopped being a scribe and had become something else, and she did not yet know what.
+It was the second document she had ever destroyed. The first had been a letter from a dead Prior at the top of the Salt Stair, naming the *Kestrel* to a man who would have burned her. She had thought, at the time, that a scribe who burned one document had stopped being a scribe and had become something else, and she did not yet know what.
 
 She was learning.
 
-She stood by the brazier and thought about what the engineer had written, and what it meant, which he would have seen too.
+There was one place on the continent, then, where a word could be said that would not go to the Organum. It was a room where you could speak freely, if you could stand to stay in it, and a hundred and eighty troopers of the Watch had not come out.
 
-*At the edge he can't hear.* Thirty yards from the lip of the world, there was a place where a word could be said that would not go to the Organum. The only such place on the continent. And it was the place where the Quiet took you. Where the Lead Brothers stood with their mouths sealed in metal. Where a hundred and eighty troopers of the Watch had gone to listen. Where a man with a hundredweight of glass on his arm had wanted, so badly, to sit down.
+And there was the other thing, that he had not had to write.
 
-A room where you could speak freely, if you could stand to stay in it. And to stay in it was to be pulled into the dark.
+Six years the thing below had slept under the Refusal, and on the first dawn after Dawning glass had stood at the lip, it had *reached*. Forty-seven people had gone into the quiet because they were in the way.
 
-And the other thing. The thing he had not had to write, because she had read it on his face.
-
-*This morning it reached for me.* Six years the thing below had slept under the Refusal. And on the first dawn after Dawning glass had stood at the lip, it had turned over and *reached*. Forty-seven people had gone into the quiet because they were in the way.
-
-She did the arithmetic. She could not help it. *If the engineer is on the wall at the next Refusal—*
+*If the engineer is on the wall at the next Refusal—*
 
 She went to find the General.
 
@@ -1873,7 +1845,7 @@ She looked up as Sable came in. She did not tap. She waited.
 
 "The engineer," said Sable. "At the Refusal tomorrow. Where will he be?"
 
-Ward looked at her for a long moment. Then she tapped. One long, two short.
+Ward squared the paper she was reading to the edge of the desk. Then she tapped. One long, two short.
 
 "The General says," said 94, without a pause in the lamp-oil, "she has already thought of that. The General says she has sent the man with the glass arm to the mooring-yard, on the west side of the Watch, with Two-Eleven, at the fifth hour. As far from the lip as the Watch goes." A pause. "The General says she wants to see what happens."
 
@@ -1883,7 +1855,7 @@ Ward tapped again. A long phrase, slow, deliberate, her knuckles on the iron.
 
 "The General says," said 94, "if it reaches for him tomorrow from the west side of the Watch, then it will reach for him from anywhere. And then he must go. Far. Very far." His voice did not change at all. "The General says, if it does not reach for him tomorrow, then he must still go. Because now it knows he is on the Watch, and it will be listening. The General has stood on this wall six years, and she knows what it is like to be listened to by something that wants you."
 
-Sable looked at the General. The General looked back. And Sable understood that she was being told something by a woman who had once been able to speak. Who had shouted her voice to rags on this wall six years ago to hold the thing in the Rift. Who had stood at the edge before dawn that morning and beaten her fist on her own breastplate to pull a man back from the Quiet. And who was telling her now, as plainly as iron-cant could tell anything, that the man would have to go, and that the General was sorry.
+The General looked at her. It was not a thing that iron-cant could carry. But she was a woman who had once been able to speak, and had gone out on that grey ground before dawn and beaten her fist on her own breastplate to pull a man back; and she was telling Sable now, as plainly as she could, that the man would have to go, and that she was sorry.
 
 "Thank you," said Sable.
 
@@ -1893,7 +1865,7 @@ Ward nodded once, and went back to her reading.
 
 Orrin Hale drew the Hall of Carriage that night, by the fire on the Shelf, on the back of Jonah Pennick's tank-chart.
 
-It was Vane who brought the chart down. He came down in the basket at the third hour of the night with Mags, his ribs strapped and his face a mess, and the rolled chart under his good arm. He sat down by the fire across from Orrin and unrolled it on the black rock and weighted the corners with stones. He did not say why he had chosen that one, out of all the charts on the *Kestrel*.
+It was Vane who brought the chart down. He came down in the basket at the third hour of the night with Mags, his ribs strapped and his face a mess, and the rolled chart under his good arm. He sat down by the fire across from Orrin and weighted the corners with stones. He did not say why he had chosen that one, out of all the charts on the *Kestrel*.
 
 Sable saw the front of it as he unrolled it. Pennick's lift-tables, and a course in pencil, and near the top in Pennick's round untidy hand, four words and a number.
 
@@ -1901,47 +1873,41 @@ Sable saw the front of it as he unrolled it. Pennick's lift-tables, and a course
 
 Vane turned it over. The back was blank.
 
-Orrin Hale looked at the front for a moment before he turned it face-down. Then he looked up at Vane. He did not say anything. He took a stick of charcoal from the fire, knocked the glowing end off it on the rock, and began to draw.
+Orrin Hale had read it, all the same. He looked up at Vane. Then he took a stick of charcoal from the fire, knocked the glowing end off it on the rock, and began to draw.
 
-They were round him in the firelight. Vane and Mags. Lyra, with the baby asleep in a sling of blanket against her chest and her burned hand in her lap. Tessa Wray. Fen, with her chin on her knees. Sable, with the Ledger. And beyond the circle of the fire, sitting along the back wall of the Shelf in the dark, two dozen Rendered, not talking for once, but whispering. The names and what was gone, very low, so as not to drown him out.
+They were round him in the firelight, Vane and Mags, and Tessa Wray, and Fen with her chin on her knees, and Lyra, with the baby asleep in a sling of blanket against her chest. Along the back wall of the Shelf, in the dark, two dozen Rendered were whispering for once, so as not to drown him out.
 
-Three hundred feet up the black glass and half a mile along the wall, the engineer stood on the wall-walk between Towers Five and Six. He was too far away to hear any of it. Too far for anything said by the fire on the Shelf to go into the glass on his arm and along it to a white room at the Organum.
-
-Too far to be in the room. Sable thought about that while Orrin drew. She thought about the engineer on the wall, alone, looking out at the edge of the world, while three hundred feet below him and half a mile along, the people he had walked into the Bleach for drew a plan he could not know.
+Three hundred feet up the black glass and half a mile along the wall, the engineer stood on the wall-walk between Towers Five and Six, looking out at the edge of the world, while the people he had walked into the Bleach for drew a plan he could not know.
 
 ---
 
-"Registry Square," said Orrin Hale.
+"Registry Square," said Orrin Hale. He drew a rectangle. "Four sides, grey stone, a brass plate by every door. You'll know it." He did not look at Sable. He put a small cross at the south-east corner. "Coffee stall. Man called Ambrose. He's served every clerk in that square every morning since before I was born, and he's never once asked any of us what we did."
 
-He drew a rectangle. Long, grey, in charcoal on the back of a dead man's chart. Four sides, each lined with oblongs.
+He drew a long oblong on the east side.
 
-"Four sides. Grey stone. Four storeys, every building, no ornament. A brass plate by every door. You'll know it." He did not look at Sable. "North side, the Arbiterium. Courts, Justiciars, the writs. West side, the Treasury and the Rolls. South side, the Office. The Office of the Catalogue. Where the scribe worked. Registry, records, the Registrar-General's rooms on the fourth floor." He drew a small square at the south-east corner. "Coffee stall. Sixty years. Man called Ambrose. He's served every clerk in Registry Square every morning since before I was born and he's never once asked any of us what we did."
+"The Hall of Carriage. It isn't on any map. There's no plate on that one. People walk past it every day of their lives and never look at it, and it's one storey short of everything round it, and nobody's ever asked why. I worked there nineteen years, on the ground floor. I counted things in."
 
-He drew a long oblong on the east side of the square, bigger than the others.
+He drew the building again, larger, in section, as an engineer draws a cut through a house, in four bands, one on top of the other.
 
-"The Hall of Carriage. Not on any plan of the city. You won't find it on a map. It's long and grey and there's no plate on the door. People who work in the square walk past it every day of their lives and never look at it. That's the point of it." He tapped it with the charcoal. "Three floors and a basement. One storey short of everything round it, and nobody's ever asked why. I worked there nineteen years. Tally-clerk. Ground floor, Receiving. I counted things in."
-
-He drew the building again, larger, in section, the way an engineer draws a cut through a house. Four bands, one on top of the other: the basement, and three floors above it.
-
-"Basement. Sorting." He shaded it, slowly, with the side of the charcoal, until it was black. "That's where the pressings come in from the harvest-houses. In crates. Like the ones in your hold, Captain. They're opened and the cores are graded. By voice, mostly. A sorter holds a core to her ear and listens to how it says its name, and grades it. Clear, fair, poor. And they go into racks. Rows and rows. By grade and by number. It's cold down there. They keep it cold. The cores keep better cold." He was quiet for a moment. "It smells of honey. Very faintly. Nobody ever says so."
+"Basement. Sorting." He shaded it with the side of the charcoal until it was black. "That's where they come in from the harvest-houses, in crates, like the ones in your hold, Captain, and get graded. I'll not tell you about it. You'll see it." He was quiet for a moment. "It smells of honey. Nobody ever says so."
 
 "And the cracked ones?" said Sable.
 
 He looked at her for the first time.
 
-"Bin seven," he said. "At the far end of Sorting. Past the racks. A cold-room with a door, and a lock. Incomplete draws. The ones that failed in the press, that came out half." He drew a small square at the end of the black band. "The Office doesn't throw away a voice. Even a broken one. You never know, the Registrar-General used to say, when one might be wanted. So they keep them. In bin seven. On shelves. By docket number." He looked at the tin box at Sable's elbow. "*By docket number.* Every cracked core in bin seven has a tag. And the tag has the same number as the docket that was pinned to the coat of the residual that went over the lip."
+"Bin seven," he said. "At the far end. A cold-room with a door, and a lock. Incomplete draws. The ones that came out half." He drew a small square at the end of the black band. "The Office doesn't throw away a voice. Even a broken one. You never know, the Registrar-General used to say, when one might be wanted. So they keep them. In bin seven. On shelves. By docket number." He looked at the tin box at Sable's elbow. "*By docket number.* Every cracked core in bin seven has a tag. And the tag has the same number as the docket that was pinned to the coat of the residual that went over the lip."
 
 He let that sit.
 
-Sable looked at the tin box. At three hundred and sixty-five buff cards, and thirty-nine more she had copied into the Ledger that morning. Each with a pinhole in the top. Each with a number.
+Sable looked at the tin box. There were three hundred and sixty-five buff cards in it, and thirty-nine more, each with a pinhole in the top, and each with a number.
 
 "It's an index," said Vane slowly.
 
-"It's an index," said Orrin Hale. "To bin seven. I've been sitting on the Shelf for three years with an index to bin seven in a tin box in my hole in the wall. I didn't know what to do with it. There was nobody to give it to." He put the charcoal back on the drawing. "First floor, at the street. Receiving. Carriage. Where I was. Crates come in from the harvest-houses on carts and go down to Sorting. Cores come up from Sorting and go out to the Legions, and the engines, and the clients. Every one with a carrier's receipt in red wax. A key crossed with a quill, inside a ring." He drew it, small, in the corner: a key, a quill, a circle. "Tuning stock comes in at Receiving too. Forty bottles a month off the Cape. In straw, in crates marked *glass, fragile*. I signed for every one of them for three years, until they took me down to the chair." He did not look up. "I didn't know what they were. I didn't ask."
+"It's an index," said Orrin Hale. "To bin seven. I've been sitting on the Shelf for three years with an index to bin seven in a tin box in my hole in the wall. I didn't know what to do with it. There was nobody to give it to." He put the charcoal back on the drawing. "First floor, at the street. Receiving. That was me. Tuning stock comes in there too, forty bottles a month off the Cape, in straw, in crates marked *glass, fragile*. I signed for every one of them for three years, until they took me down to the chair." He did not look up. "I didn't know what they were. I didn't ask."
 
 "The second floor," said Sable.
 
-"Assignment. Where the cores are allocated. Which Legion, which engine, which client. Clerks at long desks under the windows. Ledgers. And in the corner room at the north end, the Concordance." He drew a square. "A great book. Three great books, now. Every core that's ever come through the Hall, by number. And beside every number, where the residual went. *Whisper-Grove, plaza of such-and-such. Malting, residual ward. Schedule F, the lip.* So that if a client complains a core is unruly, they can find the body it came out of and see why." He looked at Sable. "You'll want that."
+"Assignment. And in the corner room at the north end, the Concordance." He drew a square. "Three great books, now. Every core that's ever come through the Hall, by number, and beside every number, where the residual went. So that if a client complains a core is unruly, they can find the body it came out of and see why." He looked at Sable. "You'll want that."
 
 "Yes," said Sable.
 
@@ -1955,25 +1921,25 @@ Sable looked at the tin box. At three hundred and sixty-five buff cards, and thi
 
 ---
 
-He drew it carefully. More carefully than the others. A long corridor down the middle of the band, running the length of the building. Doors on either side. And at the far end, at the north end, a room.
+He drew that one more carefully than the others: a long corridor, running the length of the building, and at the far end, at the north end, a room.
 
-"The corridor's carpeted," said Orrin Hale. "Red. Thick. The only carpet in the Hall. You'll feel it under your feet before you see it, coming up the stair. It changes how you walk. Everybody who goes up there goes quiet without meaning to, because of the carpet." He drew small marks along the corridor, close together, all the way to the end. "The doors on the sides are offices. The Registrar-General's deputy for Carriage. The Office's own auditors. Nobody much goes in them. The corridor's what matters. And the room at the end."
+"There's a carpet," said Orrin Hale. "It's the only one in the Hall. It changes how you walk." He drew small marks along the corridor, close together, all the way to the end.
 
-He drew the room. A small square. And in it, against the far wall, a long narrow oblong.
+He drew the room, a small square, and in it, against the far wall, a long narrow oblong.
 
-"The cabinet," he said. "Walnut. Glass-fronted. Brass handles. Six trays, one above the other, pulling out like drawers. Each tray lined with velvet. Dark red. And in the velvet, in rows, in little hollows pressed to fit them like eggs in a box—"
+"The cabinet," he said. "Six trays, one above the other, lined with velvet. And in the velvet, in rows—"
 
 "The staff trays," said Sable.
 
-Her voice came out quite level. She heard it. She did not know how she had managed it.
+Her voice came out quite level.
 
-Orrin Hale looked at her across the fire for a long moment.
+The charcoal had stopped.
 
-"The staff trays," he said. "Very small cores. Smaller than a pressing. Smaller than a thumbnail. One for every scribe and clerk and officer ever sworn to the Office. Not a pressing. A copy. Taken at the swearing, with a little fork, very gently, while you say the oath. You don't feel it. You don't know. You're not meant to know. It's only a copy. You keep the original. The Office keeps the copy." He put the charcoal on the drawing, on the long oblong in the little room. "Against the day."
+"The staff trays," he said. "One for every scribe and clerk and officer ever sworn to the Office. Very small. It isn't a pressing. It's a copy, taken at the swearing, with a little fork, very gently, while you say the oath. You don't feel it. You don't know. You're not meant to know. It's only a copy. You keep the original. The Office keeps the copy." He put the charcoal on the drawing, on the long oblong in the little room. "Against the day."
 
 "*Against the day the scribe may need reminding of her duty,*" said Sable. She had heard that read with eight others in a row, and thought it meant ink.
 
-"That's what the card says," said Orrin. "There's a card in a brass frame on the front of the cabinet. I read it, the day I was sent up with a tally. I'd been nineteen years in the Hall and I'd never been sent up. A clerk on the third floor was ill and I took a tally up for him. And I walked down the red carpet and into the room, and there was the cabinet. And the trays were open, because somebody was dusting. And there were the little cores in the velvet, in their rows. And there were *names* on them."
+"That's what the card says," said Orrin. "There's a card in a brass frame on the front of the cabinet. I read it, the day I was sent up with a tally. I'd been nineteen years in the Hall and I'd never been sent up. A clerk on the third floor was ill and I took a tally up for him. And the trays were open, because somebody was dusting. And there were *names* on them."
 
 He drew a row of tiny circles in the oblong. Then, under each one, a short line.
 
@@ -1987,7 +1953,7 @@ The fire cracked.
 
 "That's all," said Orrin Hale. "That's all I did. I asked a question." He put the charcoal down. "They took me down to the chair the next morning. Hester Vell brought me a cup of tea. I don't know what the seed was in my glass. It was poor. It failed half-way. And what they had of me when it failed was the fear."
 
-He looked round the fire at them, one by one. At Vane, and Mags, and Lyra with the baby, and Tessa, and Fen. At Sable.
+He looked round the fire at them, one by one.
 
 "I know what you're all thinking," he said. "You're all thinking, *what's that like*. Everybody does. They're too polite to ask. So I'll tell you." His voice did not change. Low, pleasant, like a man reading a receipt. "It's not like being brave. I want you to understand that. Brave is being afraid and doing it anyway. I'm not afraid. I know about the drop. I can see the edge. I know that if I walk off it I'll die, or worse. I know it the way I know two and two. It just doesn't *matter*. It doesn't reach me. Fear isn't knowing. It's the thing that makes knowing *matter*. It's the thing that takes hold of you by the collar and shakes you and says *this is you, this is your life, look*. I haven't got that. I know everything. It just never takes hold."
 
@@ -1995,9 +1961,7 @@ He was quiet for a moment.
 
 "So I walk the edge every night, and look," he said. "Because somebody has to, and I'm the only one who can do it without wanting to go over. And I went across the quiet this morning and fetched old Nan back, because I could, and it cost me a boot." He looked at his bare left foot on the black rock, white in the firelight. "And Fen hates it. And Tessa hates it. And everybody on the Shelf hates it. And I don't feel anything about that either. I know they hate it. I know I ought to mind. I'd like to. I can't."
 
-Nobody said anything.
-
-Sable found she could not look at him. She looked at the charcoal drawing on the back of the chart instead. At the long corridor and the little room at the end and the cabinet with its six trays. She saw that Vane was looking at the fire. And Mags at her own hands. And Lyra at the baby. And Tessa at the dark. And Fen had put her face down on her knees inside the enormous coat. Nobody round the fire on the Shelf could look at Orrin Hale. And Orrin Hale sat there with his bare foot on the rock and watched them not look at him, and did not mind.
+Sable found she could not look at him. She looked at the little room at the end of the corridor instead. Vane had his eyes on the fire, and Mags on her own hands, and Lyra on the baby. Fen had put her face down on her knees inside the enormous coat. And Orrin Hale sat there with his bare foot on the rock and watched them not look at him, and did not mind.
 
 "It's in the fourth tray," he said. "Mine. My fear. The deputy told me, when they took me down. He said it was fitting. A clerk who forgot his duty, kept with the staff, so the staff could see what happened to clerks who forgot their duty." He picked up the charcoal again. He drew a small cross in the fourth tray. "There."
 
@@ -2007,13 +1971,11 @@ Then he drew another cross. In the third tray. Near the middle.
 
 ---
 
-She did not say anything for a long time. Nobody did. The fire burned. The Rendered along the back wall whispered their names.
+The Rendered along the back wall whispered their names.
 
-She looked at the cross in the third tray, in charcoal, on the back of Jonah Pennick's chart.
+She had known it was there for three years, since she was told it in that room. She had thought about it for four weeks, since she gave up her third piece in the harvest-house at the Malting, and understood that what she had given was her own name, the true one, the one under *Sable*.
 
-She had known it was there. She had known for three years, since she was told it in that room. She had thought about it for four weeks, since she gave up her third piece in the harvest-house at the Malting. She had understood then that what she had given was her own name, the true one, the one under *Sable*. The Office had a copy of it on the third floor of the Hall of Carriage, in the third tray, near the middle.
-
-A copy. She would not get the original back. The original was in Bettis Renn now, or gone, or spent; she did not know how the price worked, only that it was paid. But a copy was not nothing. A copy, taken at her swearing, with a little fork, while she said the oath. Her name, as it had been on the morning the Office swore her in, in 416, before Whisper-Grove, before the harvest schedule, before any of it.
+A copy. She would not get the original back. The original was in Bettis Renn now, or gone, or spent; she did not know how the price worked, only that it was paid. But a copy was not nothing. It was her name, as it had been on the morning the Office swore her in, in 416, before Whisper-Grove, before the harvest schedule, before any of it.
 
 If she had it in her hand, she could call it home. *A piece knows its way home, if there's someone home to call it.* She was still home. Just.
 
@@ -2021,7 +1983,7 @@ And then she would have two pieces. Her name and the scriptorium.
 
 And she could spend one.
 
-She looked at the arithmetic, which she had not written down, because she had not needed to. Two pieces. Fourteen Hollows on the Shelf who might, or might not, be the bodies of cores in her hold. Three hundred and ninety-six cores. Three hundred and sixty-five Rendered whose other halves were in bin seven, on shelves, by docket number, with an index in a tin box at her elbow. A building four hundred miles away that she used to walk past every morning with a cup of Ambrose's coffee.
+Two pieces. Fourteen Hollows. Three hundred and sixty-five Rendered whose other halves were in bin seven, on shelves, by docket number, with an index in a tin box at her elbow. And a building four hundred miles away that she used to walk past every morning with a cup of Ambrose's coffee.
 
 It still did not come out. It was never going to come out.
 
@@ -2031,25 +1993,25 @@ But it came out *differently*.
 
 They went up in the basket at the fourth hour, before dawn. Vane, Mags, Sable. They left Lyra on the Shelf with the baby. She shook her head when Sable looked at her from the basket, and Sable did not argue.
 
-At the fifth hour Two-Eleven took the engineer down from the wall to the mooring-yard on the west side of the Watch. It was as far from the lip as the Watch went. Sable watched them go from the top of Tower Nine: the big slow trooper talking, the engineer silent at his side with the sack on his arm. Down the stair. Across the yard. To the foot of the *Kestrel*'s mast, where the ship swung on her lines in the pitchless wind with her patched bag and her three tanks.
+At the fifth hour Two-Eleven took the engineer down from the wall to the mooring-yard on the west side of the Watch. It was as far from the lip as the Watch went. Sable watched them go from the top of Tower Nine: the big slow trooper talking, the engineer silent at his side with the sack on his arm. They went down the stair and across the yard to the foot of the *Kestrel*'s mast, where the ship swung on her lines in the pitchless wind.
 
 At the sixth hour, the Refusal.
 
-She stood in Battery Nine beside the General and watched it. The chant. The bellows. The great brass mouth, and the roar going out over the edge of the world in a solid wall of white. She felt the not-colour flinch.
+She stood in Battery Nine beside the General and watched it. There was the chant, and the bellows, and the roar going out over the edge of the world in a solid wall of white, and the not-colour flinched.
 
 And she felt, through the obsidian under her boots, from far down in the dark under the Shelf, the thing turn over.
 
 She held her breath.
 
-It turned over. Slowly. The way it had turned every dawn for six years, according to Orrin and Fen and the General and everyone on the Watch who had ever stood at a battery. A sleeper turning when a door bangs.
+It turned over, as it had turned every dawn for six years, like a sleeper when a door bangs.
 
 And settled.
 
-It did not reach. She waited, with the roar going over and the General's iron shoulder against hers, for it to reach. It did not. It turned, and settled, and lay still in the dark at the bottom of the world.
+She waited, with the roar going over and the General's iron shoulder against hers, for it to reach. It lay still in the dark at the bottom of the world.
 
 The roar stopped. The talk came back.
 
-The General turned her head and looked at Sable. Sable looked back at her. Neither of them needed iron-cant.
+The General turned her head and looked at Sable.
 
 *Then it was him.*
 
@@ -2059,9 +2021,7 @@ The chime came at the seventh hour.
 
 Sable was still in the General's room at the top of Tower Nine. She was drinking a cup of something hot that 94 had put in her hands, and he was talking about the weather. The brass chime-pair on the shelf began to sing.
 
-It was a thin high sound, like a fingertip drawn round the rim of a wineglass. It went up and down in the long and short of the Arbiterium's chime-cipher. The General got up from her desk and went to it and stood listening with her head bent, a pencil in her hand. 94 stopped talking about the weather. He went to the shelf and stood beside her, and when the chime stopped he took the pencil from her and the pad from the desk and began to read the cipher off a card on the wall. He wrote it out, in clear, letter by letter. The General stood behind him and read it over his shoulder as he wrote. Sable watched her face.
-
-It did not change at all.
+It was a thin high sound, like a fingertip drawn round the rim of a wineglass. It went up and down in the long and short of the Arbiterium's chime-cipher. The General got up from her desk and went to it and stood listening with her head bent, a pencil in her hand. 94 stopped talking about the weather. He went to the shelf and stood beside her, and when the chime stopped he took the pencil from her and the pad from the desk and began to read the cipher off a card on the wall. He wrote it out, in clear, letter by letter. The General stood behind him and read it over his shoulder as he wrote. Her face did not change at all.
 
 When 94 had finished, the General took the pad from him and read it through once more. Then she held it out to Sable.
 
@@ -2081,21 +2041,17 @@ Sable took it.
 >
 > *Entered at the Organum. A. Vaelen, Justiciar, for the Arbiterium.*
 
-She read it twice. Then a third time, the way she read everything that mattered, slowly, word by word, as a scribe reads. And on the third reading she understood it. Not what it said. What it *was*.
+She read it twice, and then a third time, word by word, as a scribe reads, and on the third reading she understood what it *was*.
 
 It did not say *kill*. It did not say *fire on*. There was not a verb in it with a person as its object. *Provision cease. Refusal withdrawn. Disposal completed.* Nobody would lift a hand against anybody. The Quartermaster would not lower a basket. Three batteries would not fire. The guns above the Shelf would stand silent under their lead hoods on the morning of the third Nullday, and the crews would stand beside them with their hands at their sides. And under the Shelf, in the dark at the bottom of the world, something would turn over in its sleep with no door banging to make it settle again.
 
 And nobody would have done anything at all.
 
-It was the best-drafted writ she had ever read. She could have written it herself. She very nearly had: *No further entry is required.*
-
 "How did they know?" said 94. His voice had gone quite steady and quite flat. "How did they know about the Shelf? Six years. Command's known. Nobody's ever *said*—"
 
 Sable did not answer.
 
-She was thinking of what Vane had told her by the fire on the Shelf the night before, with his face in his good hand. A stretch of wall-walk between Towers Five and Six, at the fifth hour on the night they came, and himself leaning on the parapet beside the engineer, saying *two thousand and eleven* and *knots* and *the bread* and *it's people*. With Two-Eleven talking about his dog to cover it, as if a dog could cover anything from a man who listened through glass. Of every trooper on every wall who had talked about the ones below for three days, idly, in among the onions. People always said where they were. They could not help it.
-
-They were people. That was all.
+She was thinking of what Vane had told her by the fire on the Shelf the night before, with his face in his good hand: a stretch of wall-walk between Towers Five and Six, and himself on the parapet beside the engineer, saying *two thousand and eleven* and *knots* and *the bread* and *it's people*.
 
 "*A. Vaelen,*" said 94. "That's the son. The Dread Arbiter. It's not the — it's not *him*."
 
@@ -2105,7 +2061,7 @@ They were people. That was all.
 
 The General took the pad back from her.
 
-She stood at the desk in the round obsidian room at the top of Tower Nine, and read the writ one more time. Then she set it down on the desk, squared to the edge, and put her pencil beside it. She stood for a while looking at the map on the wall. Four miles of wall, every battery marked. Eight, Nine and Ten in a row, above the place on the map where somebody, a long time ago, had drawn in pencil a small shelf of rock in the Rift and written beside it, in very bad writing, a single word. Sable could not read it from where she stood.
+She stood at the desk in the round obsidian room at the top of Tower Nine, and read the writ one more time. Then she set it down on the desk, squared to the edge, and put her pencil beside it. She stood for a while before the map on the wall. Eight, Nine and Ten were in a row, above the place where somebody, a long time ago, had drawn in pencil a small shelf of rock in the Rift and written beside it, in very bad writing, a single word. Sable could not read it from where she stood.
 
 Then the General lifted her right hand and struck the iron over her heart.
 
@@ -2129,29 +2085,27 @@ Lyra was across the fire with the baby. Bridie Cole was asleep. Fen was talking 
 
 Sable turned to a new page.
 
-She had kept books for longer than she could remember. For the Veil, for the Office, for herself. In all that time she had written down the deaths of nine civilizations and seventy-four thousand names, and the routing of the residuals, and the forty-seven of the morning before. She had written in the voice the Veil taught and the Office perfected. The voice in which things are recorded, and nothing is done. *Disposed of. Taken by the quiet. Returned. Broken. No further entry is required.* The voice of a sentence with no one in it.
+She had kept books for longer than she could remember. For the Veil, for the Office, for herself. In all that time she had written down the deaths of nine civilisations and seventy-four thousand names, and the routing of the residuals, and the forty-seven of the morning before. She had written in the voice the Veil taught and the Office perfected. The voice in which things are recorded, and nothing is done. *Disposed of. Taken by the quiet. Returned. Broken. No further entry is required.* The voice of a sentence with no one in it.
 
-She looked at the blank page for a long time.
+She mended the pen, which did not need it.
 
 Then she wrote, in her small clear hand, the date. *Driftday, the twenty-second of Ashfall, 419. The Shelf.*
 
-And under it, a sentence. Nine words. She had not written a sentence like it since she was a girl in the scriptorium of the Veil on a winter morning before the stoves were lit, with the smell of cold stone and ink and dust and somebody's breakfast coming up through the floor. Before anyone had taught her better.
+And under it, a sentence of nine words. She had not written one like it since she was a girl in the scriptorium of the Veil on a winter morning before the stoves were lit, with the smell of cold stone and ink and dust and somebody's breakfast coming up through the floor. Before anyone had taught her better.
 
 A sentence with a person in it, doing something to someone.
 
 *I am going to the Hall to fetch them.*
 
-She looked at it. It looked strange on the page. Raw. Unfinished, the way a sentence looks when it has no clause after it to soften it.
+It looked strange on the page, and raw, as a sentence does when it has no clause after it to soften it.
 
 She did not soften it. She blotted it, and closed the Ledger, and looked up across the fire.
 
-Lyra was watching her. The Cantor had seen her write it. Lyra could not have read it upside-down at that distance, Sable thought, and had read it anyway, on her face. Lyra looked at her across the fire on the Shelf, with a newborn asleep against her chest and her burned hand in her lap. Very slowly, with two fingers of her good hand, she made the *Kestrel*'s sign.
+Lyra was watching her. She could not have read it upside-down at that distance, Sable thought, and had read it anyway, on her face. With two fingers of her good hand she made the *Kestrel*'s sign.
 
 *Here.*
 
-Sable looked at her for a long time.
-
-Then, badly, with ink-stained fingers, because she had learned it by writing it down, she made the sign back.
+Badly, with ink-stained fingers, because she had learned it by writing it down, Sable made the sign back.
 
 ---
 

@@ -53,6 +53,11 @@ Paper lanterns are set on the lit water of the drowned capital for the names of 
 
 ---
 
+### A Coast custom, for the record — *the Longest Night, if there is no wind*
+> **SPOILERS: the ending** (Book Five Ch 3), in the date only. On Driftwood Cay every grave has a bell on a hook, for the wind to ring. If the Longest Night has no wind, the whole house walks the rows till morning and rings them by hand. It belongs to the Rust Coast and not to the Reach; the account is in Vol V §8. *Not in the game.*
+
+---
+
 ## 5. IN THE GAME (Book One; being built in Phase 12)
 
 | Festival | When in play | What happens |

@@ -1,7 +1,7 @@
 # ECHOES OF THE SHATTERED OCTAVE
 ## Book Two: *The Great Discord*
 
-*Draft in progress — Part One: The Rust Coast, Chapters 1–3.*
+*Part One: The Rust Coast, Chapters 1–3 (draft, revised 30 Dec 2026). Canon is in the Series Bible.*
 
 ---
 
@@ -148,7 +148,9 @@ Nineteen sovereigns of Aether-Glass went into a thing out of the Rift and did pr
 
 So she used the boat.
 
-She took Teague by the arm and put the point of the boat-hook in his hands against the seacock housing under the sole-boards, and he looked at her as though she were mad, and then he understood, because Teague had been on the water since he was six.
+She took Teague by the arm and set the point of the boat-hook against the seacock housing under the sole-boards, and he did not so much as glance at it. He was looking past her at Colm, who was his brother's boy, and at the wet grey fringe going up over Colm's belt, and then he let the hook hang and started, and he was a strong man and a stride past her before she got him by the scruff. She turned his head round, as you would a horse's, until the seacock was what he was looking at, and she held it there. There was no way in the world to tell him why. There was no way to tell him she was sorry, either, and she would have given the coat for it. She felt the cords of his neck working under her palm.
+
+Then he shut his eyes, and opened them, and set his feet, because Teague had been on the water since he was six.
 
 He broke out the seacock with the butt of the hook.
 
@@ -164,7 +166,7 @@ It came back all at once, and it was the loudest thing she had ever heard.
 
 ---
 
-They lost Colm Teague — Teague's nephew, which she had known and had still sent him down the ladder, and would be carrying up the Mole in front of his uncle for the rest of her life.
+They lost Colm Teague. She had known whose nephew he was and had still sent him down the ladder, and she would be carrying that up the Mole in front of his uncle for the rest of her life, along with the feel of the back of his neck.
 
 They lost two of the *Bitter Nancy*'s crew in the first hour on the stones, and a third that night. Mellis Crane lived and never went aboard anything again. Of the rest, four would be all right in a season and three would not: the quiet had been in that hold eleven days and there were things in a person that go cold and do not come back warm.
 
@@ -432,9 +434,13 @@ They were going to the suit-maker, which is a very boring reason to be on a stai
 
 Kaelen went up with Mags, because Mags could carry more one-armed than most men could with two; with Tobiah Marsh, because Tobiah had asked and Kaelen had not been able to think of a reason to say no; with Sable, who wanted the shuttered shop on the sixth landing; and with Coll Madder, who came because somebody had to carry rope and because he had been on a ship for twenty days with a wife and a newborn and had asked, very politely, whether he might walk somewhere.
 
+He was counting as well. It took Kaelen most of a flight to hear it, half a step behind his own count and under the breath, and when Coll saw that he had been overheard he went red to the neck.
+
+"It's for the baby," he said. "I said I'd tell her how many. The rope man says two hundred and forty-six." He went up three more, being an honest man, and thinking about it. "She'll not want to know for a bit."
+
 Coll Madder was thirty-four. He had a daughter not yet a month old who had been hummed into the world through a clay jar.
 
-That is the whole of what matters about him and Kaelen would have it in his head for years.
+That is very nearly the whole of what matters about him, and Kaelen would have it in his head for years.
 
 ---
 
@@ -558,7 +564,7 @@ They had gone over at the turn, where the stanchions were out.
 
 Kaelen got down the flight in four strides. There was nothing at the bottom but the Lantern Yard roofs, a hundred and twenty feet down, and two shapes on them, and people already running.
 
-He stood there with his hand on the last stanchion that was still in the rock.
+He stood there with his hand on the last stanchion that was still in the rock. A hundred and thirty-one, Coll had said. It was the last thing he had heard him say, just before the lantern went out.
 
 He had pulled the rail out eleven seconds before. He had done the arithmetic on a hundred and nine years of wet lead with a man with an axe coming at him and he had got it right, and the rail had come out exactly where he meant it to come out, and he had not once — not in any part of the eleven seconds — thought about who was standing on the open side of the flight behind him. He had counted four left. There had been five.
 

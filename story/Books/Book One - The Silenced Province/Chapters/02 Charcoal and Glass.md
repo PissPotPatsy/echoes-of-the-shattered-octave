@@ -21,7 +21,7 @@ It heard everything. That was what the glass did. It heard the clamps ticking as
 
 And under the bore, it heard the thing he did not name.
 
-It was not a sound, exactly. It was the shape of one: something vast, and slow, and very far down, drawing in and letting out. Like breathing heard through a wall. Like someone in the next room who has been ill for a very long time. It had been there, faintly, for as long as the bore had been in the quarry, and in the last month it had grown. Not louder. *Nearer*, the way a sound grows nearer when you stop pretending you can't hear it.
+It was not a sound, exactly. It was the shape of one: something vast, and slow, and very far down, drawing in and letting out. Like breathing heard through a wall, from someone in the next room who has been ill for a very long time. It had been there, faintly, for as long as the bore had been in the quarry, and in the last month it had grown. Not louder. *Nearer*, the way a sound grows nearer when you stop pretending you can't hear it.
 
 He had heard something like it once before.
 
@@ -65,7 +65,7 @@ He stood and looked at it for a while. Then he looked at the Hedge, a long dark 
 
 The Legionnaire was waiting at the Hedge gate when he brought the week's first barrow of charcoal down the track.
 
-Old Harrow the gate-warden stood beside it with his keys in his fist and the look of a man who had been asked to stand next to a lit furnace. The Legionnaire did not look at anything. It stood very straight in its pewter-grey plate, hands at its sides, its bell-helm tilted slightly toward the sky, as if it were listening for something only it could hear. Up close, the bell was beautifully made. Kaelen had not stood this near to one since the Organum. Someone had cast it with care: the bronze was thin, the lip finely turned, the grille at the mouth worked into a pattern of interlaced reeds.
+Old Harrow the gate-warden stood beside it with his keys in his fist and the look of a man who had been asked to stand next to a lit furnace. The Legionnaire did not look at anything. It stood straight in its pewter-grey plate, hands at its sides, its bell-helm tilted slightly toward the sky, as if it were listening for something only it could hear. Up close, the bell was beautifully made. Kaelen had not stood this near to one since the Organum. Someone had cast it with care: the bronze was thin, the lip finely turned, the grille at the mouth worked into a pattern of interlaced reeds.
 
 "Got a letter for you," Harrow muttered, and would come no nearer to hand it over, so the Legionnaire did.
 
@@ -133,7 +133,7 @@ Aldric Vance had been a big man, handsome in a red-faced, shouting way — a man
 
 "Sit."
 
-He did not sit. His father's jaw moved once and did not move again.
+He did not sit. His father's jaw moved once, and set.
 
 There was a woman at the end of the table. She rose as he came in, which nobody in Oakhaven had done for him in seven years, and inclined her head.
 
@@ -141,7 +141,7 @@ There was a woman at the end of the table. She rose as he came in, which nobody 
 
 Nobody had called him that in seven years either.
 
-She was perhaps forty-five, tall and spare and very neat, in black with green piping at the collar and cuffs: Consortium colors, worn by someone who had never needed telling to wear them. Her grey hair was cropped close to the skull. On her nose sat a pair of round spectacles whose lenses were not glass but Aether-Glass, pale green and faintly luminous, and through them her eyes looked slightly too large and slightly too bright.
+She was perhaps forty-five, tall and spare and neat, in black with green piping at the collar and cuffs: Consortium colors, worn by someone who had never needed telling to wear them. Her grey hair was cropped close to the skull. On her nose sat a pair of round spectacles whose lenses were not glass but Aether-Glass, pale green and faintly luminous, and through them her eyes looked slightly too large and slightly too bright.
 
 Resonance lenses. He had helped to calibrate the first pair.
 
@@ -183,7 +183,7 @@ He had never known the Arbiterium to care about bore-work. The Arbiterium cared 
 
 He turned to the seventh revision, and his arm rang.
 
-Not the usual ringing. A sharp, high, rising note, straight up through the felt, so sudden and loud that the glass chimney of the lamp at his elbow sang back in sympathy and his father flinched in his chair.
+It was a sharp, high, rising note, straight up through the felt, so sudden and loud that the glass chimney of the lamp at his elbow sang back in sympathy and his father flinched in his chair.
 
 The seventh revision added a stage. It sat at the foot of the pitch tables, at the moment the bore-head met the casing, in the same small beautiful hand:
 
@@ -252,7 +252,7 @@ Kaelen did not touch it.
 
 "Don't."
 
-His father drank. He drank the way he had always done everything, like a man with a job to get through. Then he set the cup down and looked at his son properly for the first time.
+His father drank. He drank as he had always done everything, like a man with a job to get through. Then he set the cup down and looked at his son properly for the first time.
 
 "You'll do it, then."
 
@@ -288,7 +288,7 @@ Aldric did not raise his voice. He had not raised it in years. But his big hands
 
 "You were in the Organum the winter the Spire broke. You were in a hospital bed with the best physicians the Consortium could buy. I was here. The orchards went in an hour — you've seen the dust. The wheat came up wrong. By midwinter we'd eaten the seed-corn. By Candlefast we were boiling harness leather. I buried the Wetherby twins, and the Hale girl, and the miller's three, and eleven more that winter, Kaelen — *eleven* — in ground so hard the sexton had to burn fires on it to get the spade in. And in the spring the Consortium came up the Greenroot road with forty wagons of grain and a paper." He sat back. "And I signed it. And I'd sign it again tomorrow. Don't you look at me like that. Don't you *dare*, with that on your arm. You drew the pictures, boy. I only sold them the ground."
 
-He was right. That was the thing. He was right about all of it except the part he did not know.
+He was right. He was right about all of it except the part he did not know.
 
 "Da," Kaelen said. "Your hair."
 
@@ -323,8 +323,6 @@ He went out.
 The square was full of pale noon light. The skyship rode at the mast above the roofs, turning slowly on its line. Under his boots the bore ground on at the Root, and under the bore, very far down, the vast slow breathing that was not a sound went in, and out, and in.
 
 He stood by the well-house with the Consortium's purse in one pocket and the Consortium's glass in the other, and made himself think about it like an engineer. That was what he was for.
-
-Nine days. A bore he had designed, walking down to a casing he could hear, on a Sequence someone in the Arbiterium had improved into something he did not yet understand and did not like. A unison hold on a single local source, which could only be one throat. An Inquisitor four days out with a warrant for the Hollow. A smuggler at the mast who would not ask questions.
 
 Every structure had a note at which it wished to fail. The bore was a structure. He had written the book on finding that note.
 

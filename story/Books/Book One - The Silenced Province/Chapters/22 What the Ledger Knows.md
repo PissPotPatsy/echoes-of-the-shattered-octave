@@ -51,33 +51,13 @@ She sat down four feet away with her back against the next tree, which was as cl
 
 She had taken them off the archive table after he had gone. She had come down for a strap for the hand-cart, with one arm and a cracked face and the bell going, and she had seen a box open on a table with a lamp still burning beside it, and a gap in the dust the size of a folder, and she had done what she always did, which was read.
 
-Three hundred daily calibration returns, initialled *K.V.*
-
-A procurement order, two hundred lines, line ninety-four, the same initials.
-
-The casualty return of the Great Foundry Rupture: eleven thousand and forty, with thirty-nine listed as SKY CHOIR (CONSECRATED).
-
-And the Inquisitorial report, filed by one I. Crane, Flambeau of the Synod, in the ninth month of 412, which recorded that the unison had been broken on the three hundredth morning by *a dissonance from the gantry*.
-
 "I have read them," she said. "I have read them twice. Do you want to tell me anything?"
 
 Kaelen looked at the papers on the moss.
 
 "No," he said.
 
-"You walked the bore down. Three hundred days, a hair under the failure-pitch, which they tell me was the finest piece of work in forty years."
-
-"Yes."
-
-"And you signed for the collars."
-
-"Line ninety-four."
-
-"And the Church's own report says that at the end there was a dissonance from the gantry." She let that sit. "There was one man on that gantry, Engineer. The report is the only document in that box that says anybody tried to stop it, and it was written by somebody who meant it as the charge against you."
-
-"I know what's in the report," said Kaelen.
-
-"Then you know that I have in front of me the whole of the evidence against you and precisely one line in your favour, and that the line in your favour is being used as the accusation." Sable tilted her head. "Which is tidy. Almost too tidy. I spent nineteen years in that Office and I have never once seen a file that complete and that one-sided that did not have something taken out of it."
+"It is the whole of the evidence against you," said Sable, "in order, and initialled, and there is nothing in with it." She tilted her head. "Which is tidy. Almost too tidy. I spent nineteen years in that Office and I have never once seen a file that complete and that one-sided that did not have something taken out of it."
 
 He said nothing at all.
 
@@ -143,11 +123,11 @@ They sat with that for some minutes. In the hold, muffled, four hundred and thir
 
 Then Lyra picked up the papers.
 
-She read them by the light of a shuttered lamp held an inch above the page, with her hair falling forward, slowly, the way a woman reads a thing she intends to be able to recite afterward. The returns. The order. Line ninety-four, with the initials against it, between the lamp oil and the scaffold clips.
+She read them by the light of a shuttered lamp held an inch above the page, with her hair falling forward, as you read a thing that you intend to be able to recite. The returns. The order.
 
 She stopped at the casualty return and stayed there a long time.
 
-Then the Inquisitor's report.
+Then the Inquisitor's report, which was one page, by I. Crane, Flambeau of the Synod.
 
 And then she wrote, and her hand was quite steady now:
 
@@ -181,7 +161,7 @@ She wrote one word, and showed it, and it was not the one Sable expected.
 
 ---
 
-Afterward, when Lyra had gone across the clearing toward the tree where Kaelen Vance was sitting with his shirt closed and his string in his fist — walking slowly, with the papers held down at her side, in no hurry at all, the way a woman walks toward a thing she has decided to do — Sable went and stood in front of the Aegis Sentinel.
+Afterward, when Lyra had gone across the clearing toward the tree where Kaelen Vance was sitting with his shirt closed and his string in his fist — walking, with the papers held down at her side, in no hurry at all — Sable went and stood in front of the Aegis Sentinel.
 
 It was a clear night. Through the willow-tops the stars were out, and the Spire of Decay's end of the sky had that faint wrongness to it that everybody had stopped mentioning years ago.
 

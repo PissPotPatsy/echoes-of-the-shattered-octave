@@ -136,17 +136,19 @@ Worked: 19 Frostmonth → (12−1)×30 + 19 = **349**. (349 + 3) mod 8 = 0, +1 =
 | Date | Day | Event |
 |---|---|---|
 | 6 Harvestmonth | Nullday | Book One opens. Ruth Madder's daughter is born |
-| 16 Harvestmonth | Hearthday | The Rite; the Greening of Oakhaven; the rope; the *Kestrel* out |
+| 16 Harvestmonth | Hearthday | The Rite; the Greening of Oakhaven; the Hollow; Harrow dies in the North Gate; the rope; the *Kestrel* out |
 | 21 Harvestmonth | Memoryday | The *Kestrel* at Whisper-Grove (Leaffall the sixteenth) |
-| 22 Harvestmonth | Nullday | The Malting; the cutter chase; the coda. The writ is sealed |
+| 22 Harvestmonth | Nullday | The Malting, and the raid on the kiln floor: Tobiah pressed for four seconds, two proctors dead, forty-seven left on the benches; the cutter chase; the coda. The writ is sealed |
 | 23 Harvestmonth | Rootday | The writ is read at the Mausoleum. Book One ends |
 | 4 Ashfall | Stasisday | The *Bitter Nancy*; the Salt Stair. Coll Madder dies |
 | 5–7 Ashfall | Dawnday–Memoryday | Three dives. Pell lost on the 6th; the Chime broken on the 7th |
 | 8 Ashfall | Nullday | The counting-house; the Mole-head. Vane and Vesper |
 | 9 Ashfall | Rootday | Ormond Dace dropped; Merret Salt's bottle |
 | 10 Ashfall | Hearthday | To Sol-Luminary |
+| 11 Ashfall | Massday | The Keel Docks. That night the Bleach, and the penny |
+| 12 Ashfall | Stasisday | The Unison at the sixth anchor-house. *Was he singing?* |
 | Ashfall, second week | — | The Grove of Oakhaven rings itself round the old survey shaft |
-| 13 Ashfall | Dawnday | The Restoration on Mount Lumina. Lyra's voice goes |
+| 13 Ashfall | Dawnday | The Restoration on Mount Lumina. Lyra's voice goes. The chain fight; six Flambeaux taken by the drawn light; forty-one of the Tiers dead, Joel Sark at the ladder-head among them |
 | 14 Ashfall | Driftday | *A little after the seventh hour of the morning, in the* Kestrel*'s hold: Echo II* |
 | 15 Ashfall | Memoryday | The Hanging Water. Jonah Pennick dies in the dead hour. *At first light, on the viaduct, Jory Quill delivers the Engine Writ and stops (Book Two Ch 15). At dusk, at Hob's Cutting, Colonel Kessel is killed (Ch 16)* |
 | 16 Ashfall | Nullday | *The first Nullday of the Writ. Seventeen buried at Hob's Cutting* |
@@ -161,32 +163,57 @@ Worked: 19 Frostmonth → (12−1)×30 + 19 = **349**. (349 + 3) mod 8 = 0, +1 =
 | 23–24 Ashfall | Memoryday–Nullday | *Sundown to first light: the storm on the Erg; the Legionnaires speak.* EQUITY. WATCH. *(Book Two Ch 20)* |
 | 24 Ashfall | Nullday | The last basket. Halvard Greer killed; Corvan Lisle and Clem Adair die. *The second Nullday of the Writ* |
 | 26–27 Ashfall | Hearthday–Massday | *The strikers in the Slag-Town cutting; on the 27th at ten o'clock the Legion is set on them, and nine are spent for thirty (Book Two Ch 21). The dead hour after the 27th: Echo III, on the* Kestrel*; Ilias and Aurelian on the train (Ch 22)* |
-| 28 Ashfall | Stasisday | Registry Square, Sorting, the Lock, bin seven. Hetty Bram killed. *Evening, at Nether Skarth: Carrow's dinner. Dinah Cope and Ansgar die (Book Two Ch 22)* |
-| 29 Ashfall | Dawnday | *Four buried standing at Nether Skarth. Ilias sells the place and the hour. Away at noon (Book Two Ch 22)* |
+| 28 Ashfall | Stasisday | Registry Square, Sorting, the Lock, bin seven; Thirty-Three taken on the Arbiterium's roof. Hetty Bram killed; Mote eats Kaelen's fear. *Evening, at Nether Skarth: Carrow's dinner. Dinah Cope and Ansgar die (Book Two Ch 22)* |
+| 29 Ashfall | Dawnday | Hetty Bram buried at the edge of the Woods; the two ships away at noon (Book Three, *The Pump*). *Four buried standing at Nether Skarth. Ilias sells the place and the hour. Away at noon (Book Two Ch 22)* |
 | 30 Ashfall | Driftday | *Stonehold: the Sisters got over the pit, ten lost, Dilys Pennick paid. That night, into 1 Frostmonth, the Tremor Gap; Maddock Fenn loose (Book Two Ch 23, 24)* |
 | 2–3 Frostmonth | Nullday–Rootday | Quist brought down to the Shelf; the lots drawn. *2 Frostmonth, the third Nullday of the Writ: it is read at Cold Harbour at eleven minutes to midnight, and the Synod splits; 332 dead by dawn (Book Two Ch 25, 26). Sunrise on the 3rd: Casimir's carriage (Ch 27)* |
 | 4–5 Frostmonth | Hearthday–Massday | The rent discovered. Davey Pruett and Agathe Morrow returned. *The column on the Rift road. The 4th: Casimir writes to Kaelen (Book Two Ch 27). The 5th, dusk: the relief of '13 found (Ch 28)* |
 | 6 Frostmonth | Stasisday | The tenth. Bridie Cole and Pellam Quist dead. Battery Nine shelled; 94 killed. *The fifth hour of the afternoon: Kit Orrel has the range (Book Two Ch 28)* |
 | 7 Frostmonth | Dawnday | **The Visit.** Vaelen walks a mile alone and has no answer |
 | 8–13 Frostmonth | Driftday–Massday | The press runs to the hundred and thirty-first. Fen is last |
+| 10 Frostmonth | Nullday | The fifty-fifth card, the second quiet: the Shelf breaks it by talking, and Tessa Wray dies at first light. The writ, that would have fallen that morning, is read as stayed |
+| 11 Frostmonth | Rootday | Casimir's oil comes to the Watch: six wagons |
 | 15 Frostmonth | Dawnday | The Burning of Port Cantabile |
 | 16 Frostmonth | Driftday | The company parts at Null-Watch: four teams, seven Anchors |
 | 17 Frostmonth | Memoryday | Fortis: Ulf Garrow dies. Lyra set down on the Greenroot road |
-| 18 Frostmonth | Nullday | The Keystone asks. **That night every leaf in Oakhaven falls at once** |
+| 18 Frostmonth | Nullday | The Keystone asks; Kaelen takes three steps, and eleven houses fall. **That night every leaf in Oakhaven falls at once** |
 | 19 Frostmonth | Rootday | Sable reaches Whisper-Grove; Lyra reaches Oakhaven |
-| 20 Frostmonth | Hearthday | The Cay; Bettany dies. The Grove is asked and sung down |
+| 20 Frostmonth | Hearthday | At dawn the Choir-That-Eats takes the Plaza of the Willows, and the man Sable had tied there. The Cay; Bettany dies. The Grove is asked and sung down |
 | 21 Frostmonth | Massday | Site Nine. Ilse Brennan stays in the Root-vault |
 | 22 Frostmonth | Stasisday | Lyra's company climbs to Sol-Luminary; Kaelen and Tobiah at Cinderhold |
-| 23 Frostmonth | Dawnday | The Blade asks in words. The Ignis Hearth |
-| 24 Frostmonth | Driftday | Severin Ashe dies at sunrise. The fall-chains. Kaelen at Sandglass |
+| 23 Frostmonth | Dawnday | The Blade asks in words. The Ignis Hearth; and the stair at Cinderhold, where Kaelen kills four |
+| 24 Frostmonth | Driftday | Severin Ashe dies at sunrise. The fall-chains. Kaelen at Sandglass. That night the fight at the pass: Lucan Ostrel and thirty more Flambeaux dead |
 | 25 Frostmonth | Memoryday | In the dead hour before it the Pure Note stops and Sol-Luminary is white. Dawn: 18,081 at the pass |
 | 26 Frostmonth | Nullday | Kaelen walks into the Organum |
 | **30 Frostmonth** | **Stasisday** | **THE LONGEST NIGHT** |
-| 1 Stillmonth 420 | Dawnday | *(whatever is left of the morning after)* |
+| 1 Stillmonth 420 | Dawnday | *(whatever is left of the morning after)* The rows for the year 420 are below, under SPOILERS |
 
-*(Words in italics are Book Two, Echo II to Chapter 28, drafted 30 Dec 2026.)*
+*(Words in italics are Book Two, Echo II to Chapter 28, drafted 30 Dec 2026. The rows were brought up to the strengthened Books One to Four the same evening.)*
 
 **Note what 1 Stillmonth 420 is.** Whatever happens under the Organum, the next date in the calendar is New Year's Day, and it is a Dawnday, and it has been a Dawnday every year for ten thousand years. **Book Five's last chapter has a date whether or not anyone is alive to write it.**
+
+### The year 420, as far as it is told
+
+> **SPOILERS: the ending.** From the dead hour of 30 Frostmonth 419 the sun does not rise. The days from the 1st to the 9th are *by the walkers' count*: people counted watches, and said so. By the sun, all of them are one night, and the next morning is the 9th.
+
+| Date | Weekday | |
+|---|---|---|
+| 1 Stillmonth 420 | Dawnday | The dead hour. Registry Square; Site Nine; the Cay. The Light's own day, and they spent it running |
+| 2 Stillmonth | Driftday | The sea is asked, and says no. The Tomb of the Astrolabe; Veridia |
+| 3 Stillmonth | Memoryday | Memory is asked. The Valley is let go; the Inland Express |
+| 4 Stillmonth | Nullday | Jory Quill reaches Null-Watch. Decay is asked; Ward dies. Maddock Fenn |
+| 5 Stillmonth | Rootday | Growth is asked |
+| 6 Stillmonth | Hearthday | Heat is asked, twice. Three tiers of Cinderhold burn |
+| 7 Stillmonth | Massday | Mass is asked. The ring at the pass: 17,904, and then 17,905 |
+| 8 Stillmonth | Stasisday | Time is asked. The Siphon Foundry. The seventh anchor-house |
+| **9 Stillmonth** | **Dawnday** | **The Light is relieved, and the sun comes up.** Aurelian and Casimir Vaelen die and are buried |
+| 10 to 13 Stillmonth | Driftday to Rootday | The west road; the halt on the northern line, the 11th; the Cay, the 12th and 13th |
+| **15 Stillmonth** | **Massday** | **The hundredth day.** One leaf at Oakhaven. A name, at Reedside |
+| Lambmonth; Dustmonth | | Merrick comes to the Keepers' House. Sable does the asking herself, once |
+| late summer; autumn | | Wren goes home. Sable goes through the Woods |
+| **30 Frostmonth 420** | **Stasisday** | **The Longest Night.** The smallest asks. *Not yet.* The last page |
+
+*Every weekday here checks by the rule in §6. There are forty-three Dawndays after the 9th of Stillmonth and before the Longest Night of 420, and Sable has cut forty-three pairs of marks.*
 
 ---
 

@@ -282,9 +282,11 @@ Every other hound in the room turned toward the gunshot.
 
 And toward the laughter.
 
-Which was — Vane understood, with a clarity that was almost peaceful — the loudest remaining sound in the Boar & Dulcimer.
+Which was, Vane understood, almost peacefully, the loudest remaining sound in the Boar & Dulcimer.
 
 Davin Hale was still singing. The hounds had reached him first. They were around him now like dogs around a fallen stag, and he stood in the middle of them with the Cantor's hand still flat on his chest, and he was singing. But the song was changing. It was rising in pitch, and thinning, and breaking into grains, the way a voice breaks up at the far end of a speaking-tube. And Davin Hale was changing with it. The edges of him were going soft. Grainy. Like a charcoal drawing someone was smudging with a thumb. Vane could see the hearth through his shoulder.
+
+They took him in order, and they took the loudest first. The song was still coming; it had stopped coming from him. Then it was his breath, which had been sawing in and out between the lines. Vane heard it leave the man and begin again in the thing beside him, wet, at the same pace. And then low down in the flank of the hound at his left side a heart started to beat. It was slow and heavy, a big man's. The Cantor had her palm flat on his chest, and Vane saw her face when it went out from under her hand. Davin Hale looked down to see where it had gone.
 
 The Cantor had not let go.
 
@@ -296,7 +298,7 @@ The sound of the glass filled the room like a struck bell. It was so pure and so
 
 Kaelen Vance put Lyra Ashgrove behind him and walked into them.
 
-He did not fight like a soldier. He fought like a man breaking up a wall. His glass fist went into the nearest hound's flank and through it, and where it went through, the hound's jittering substance fell apart into a spray of dying sound — a laugh, a creak, a scrap of hymn — and the glass arm drank it. Vane saw it drink. The ringing of the arm dipped for an instant, as if swallowing, and then came back stronger. Fuller. As if the thing had fed. The glass man hit another one, and another. His face was perfectly blank. He looked like a man chopping wood.
+He did not fight like a soldier. He fought like a man breaking up a wall. His glass fist went into the nearest hound's flank and through it, and where it went through, the hound's jittering substance fell apart into a spray of dying sound — a laugh, a creak, a scrap of hymn — and the glass arm drank it. Vane saw it drink. The ringing of the arm dipped for an instant, as if swallowing, and then came back stronger. Fuller. As if the thing had fed. The glass man hit another one, and another. His face was perfectly blank.
 
 *Second Opinion* went off. Another hound came apart in a shower of glass-bright notes.
 
@@ -318,13 +320,37 @@ Then there was nothing in the Boar & Dulcimer but people breathing.
 
 ---
 
-Nobody spoke for a long time.
+It was some time before he noticed the lamps.
+
+The shots had put them out, every reed in the room. There was a red inch of coals in the hearth, and by that he could make out shapes: the bar, the settles, forty people exactly where they had stopped. No one had got up. No one had coughed. They had just been taught the lesson again, in front of their children, and not one of them was going to be the first to make a noise.
+
+It was pleasant, for about five breaths. After that laugh it was like getting into a bath.
+
+The glass arm had gone quiet too. It hung at the tall man's side with no more light in it than a bottle, like something that has fed and lain down. And where hounds have lain nothing carries; there is not a carter on the continent who doesn't know that. They had been over the whole of the floor.
+
+He found that he was cold. It had begun in his hands. He had put one of them inside his coat to warm it, and it came to him after a time that he had laid it over his heart, and that there was nothing going on in there that he could make out.
+
+On the settle by the chimney sat one of the old men, with his hat on his knee. Vane looked at the man's left sleeve for some while before he saw what was the matter with it. It was lying flat. There was a cuff, and beyond the cuff, on the hat, there was a hand, or the place where a hand goes; and in between, the cloth had settled down on to the wood as a sleeve does when you have taken it off. While he watched, the shoulder went down a little to join it. The old man was looking across at him. It was a polite look, with some worry in it, the look of a man who knows you well and has lost your name, and is hoping that you will be the one to speak.
+
+*Say something*, thought Vane.
+
+He had been talking since he was eleven months old. He opened his mouth. He knew that there was a thing you did then, and that you did it with the breath. He stood in the dark with his mouth open and could not for the life of him think how it went, and the only thing that troubled him was how little it troubled him.
+
+Behind the bar, something wet slapped down on wood.
+
+Hetty Bram had put her rag on the bar. She put both her hands on the rag, and the whole of herself behind her hands, and shoved it the length of the bar top, and the wood *squealed*.
+
+It was the ugliest noise he had ever heard. It went into him like a hook, and forty people breathed in. She dragged it back. It squealed again. A child began to cry, and somebody said *there*, *there*, out loud, and somebody else got a taper to a lamp, and swore, because his fingers would not work, and then the reed caught and began to whistle. Hetty went on polishing. She was watching the settle by the chimney. She did not leave off until the old man had picked his left hand up off his hat with his right one, and turned it over, and looked at both sides of it.
+
+It had three fingers. He counted them twice. Then he put his hat on.
+
+---
 
 Davin Hale's boots stood on the flags by the hearth, side by side, still laced. Nothing else. Not his jerkin. Not his hat. The boots, and a leather mug on its side, and a patch of hearthstone where the ash had gone dead and flat, and would not, Vane knew from long experience, make a sound when you stepped on it for a day or two.
 
 Someone was weeping. Above a hand. Nobody stopped them.
 
-Kaelen Vance stood in the middle of the room with his left arm hanging bare at his side, blazing and ringing, and the ringing was different now. Deeper. It had a fullness in it that it had not had when he came in. He was looking down at the arm as though it belonged to someone else, someone he did not like very much.
+Kaelen Vance stood in the middle of the room with his left arm hanging bare at his side, blazing and ringing again, and the ringing was different now. Deeper. It had a fullness in it that it had not had when he came in. He was looking down at the arm as though it belonged to someone else, someone he did not like very much.
 
 Vane's hands were shaking so badly he could not get his powder-horn open. He put the pistols down on the felt and sat on them.
 
@@ -341,7 +367,7 @@ Her hand did not shake at all.
 
 ---
 
-The Cantor came and sat down across from him at last, the glass man beside her. She looked at him for a long time with that counting look.
+The Cantor came and sat down across from him at last, the glass man beside her. She went over him again with that counting look.
 
 "You drew them off the children," she whispered.
 
@@ -381,7 +407,7 @@ And then, in a different voice, a smaller one, carefully:
 
 He took his ear away from the crate before it got to ten.
 
-He stood in the hold for a while with the lantern. Then he sat down on the bottom rung of the ladder, and reached into his coat, and took out the bottle.
+He stood in the hold until the lantern got heavy. Then he sat down on the bottom rung of the ladder, and reached into his coat, and took out the bottle.
 
 It was a small thing of blue glass, sealed with red wax and a paper label in a big slow print. A dealer on the Salt Stair had sold it to him two springs ago, for four sovereigns, which was an absurd amount of money. *Genuine last words*, the dealer had said. *Recovered from the trench off Cape Dissonance. First mate of the* Wave-Cutter*, Captain. I thought you'd want it.* The label said, in letters somebody had taken trouble over: VESPER.
 

@@ -1,6 +1,6 @@
 # Echoes of the Shattered Octave — Book Two: The Great Discord
 
-*Part One: The Rust Coast, Chapters 4–7 (draft, revised 16 Oct 2026). Chapters 1–3 are in the Book Two artifact; canon is in the Series Bible v1.2.*
+*Part One: The Rust Coast, Chapters 4–7 (draft, revised 30 Dec 2026). Canon is in the Series Bible.*
 
 ---
 
@@ -103,7 +103,7 @@ It had started at the Mausoleum, after Kaelen told them what his arm could hear 
 
 What they did about it was write.
 
-They wrote plans on Lyra's slate and on the backs of Pennick's tank-charts and on the wall of the hold in grease-pencil, and when they needed to talk, somebody would say, *Engineer, would you go and see about the—*, and Kaelen would go and see about it. He did not argue. He went, every time, with his collar up. He did not need to be told what they were doing. He knew the exact sound of a room that stopped talking when he walked into it, and he had heard it more in eleven days than in the seven years he had lived alone outside the Hedge.
+They wrote plans on Lyra's slate and on the backs of Pennick's tank-charts and on the wall of the hold in grease-pencil, and when they needed to talk, somebody would say, *Engineer, would you go and see about the—*, and Kaelen would go and see about it. He did not argue. He went, every time, with his collar up. He knew the exact sound of a room that stopped talking when he walked into it, and he had heard it more in eleven days than in the seven years he had lived alone outside the Hedge.
 
 That night, when the chandler's back room had the dive to plan, Vane said, "Engineer, would you go and see if the bellows are any good," and Kaelen got up from the floor by Tobiah's trestle and went out into the rain, and Lyra watched the curtain fall closed behind him and felt it like a hand pressed flat on her chest.
 
@@ -131,9 +131,9 @@ Lyra had not known that. She learned it at the top of the Long Mole at sunset wi
 
 The man looked at Lyra, as if she might be in charge of this, and she shook her head.
 
-In the end it was Hesper who settled it. There was a burying-ground on Driftwood Cay, she said, on the high rock above the orphan-house, because the Cay was older than the Coast's customs and the Cay's people had been farmers once. Coll could go across with the Oakhaven folk when they went, and lie in earth, among the children. Ruth held the baby and nodded and did not say anything else, and the Harbour men took Coll Madder back down off the Mole on a hand-cart, under a sail, and laid him in the cool of the Harbour office to wait four days for a boat.
+In the end it was Hesper who settled it. There was a burying-ground on Driftwood Cay, she said, on the high rock above the orphan-house, because the Cay was older than the Coast's customs and the Cay's people had been farmers once. Coll could go across with the Oakhaven folk when they went, and lie in earth, among the children. Ruth held the baby and nodded, and the Harbour men took Coll Madder back down off the Mole on a hand-cart, under a sail, and laid him in the cool of the Harbour office to wait four days for a boat.
 
-Lyra sat with Ruth afterward on the steps of the chandler's in the dark. Neither of them said anything. Lyra did not trust her voice and Ruth would not, and they sat in the Narrow of it, a murmur of rain and a baby's breathing, until the baby woke and needed feeding, and Ruth went in.
+Lyra sat with Ruth afterward on the steps of the chandler's in the dark. Lyra did not trust her voice and Ruth did not offer hers, and they sat in the Narrow of it, a murmur of rain and a baby's breathing, until the baby woke and needed feeding, and Ruth went in.
 
 Coll's daughter did not have a name yet. They had been waiting to name her until they could do it in the Hollow, properly, under the apple trees, with Lyra to sing it.
 
@@ -149,7 +149,7 @@ It had come aboard last. Nobody had asked it to. Lyra had seen it at the head of
 
 It was why Oona had agreed to the job at all. A thing nine feet tall that did not tire and did not breathe could stand at the derrick and haul a man up from forty feet hand over hand, as fast as a winch, for as long as it took.
 
-Vane had the tiller. He sat with it under his arm and his eyes on the Chime-buoy ahead, and Lyra, watching him across the boat, saw that he never once looked over the side. He looked at the buoy, and at the sky, and at the pipes, and at the back of the Aegis's head. He did not look at the sea. When spray came over the bow he wiped it off his face with the back of his wrist like a man wiping off something worse than water.
+Vane had the tiller. He sat with it under his arm and his eyes on the Chime-buoy ahead, and Lyra, watching him across the boat, saw that he never once looked over the side. He looked at the buoy, and at the sky, and at the pipes, and at the back of the Aegis's head. When spray came over the bow he wiped it off his face with the back of his wrist like a man wiping off something worse than water.
 
 The Chime-buoy was a barrel painted red on a chain, a mile and a half south-west of the Cay. Under it, Teague said, the reef fell away off a shelf, and on the slope of the shelf, in the Screaming Year, the old fishing town of Wendmere had slid into the sea in a single afternoon with its church and its bell-tower and four hundred people, and the tower had come to rest standing up.
 
@@ -179,7 +179,7 @@ Then they cinched the weight-belt round his middle, and Lyra saw him go white an
 
 "It's been in worse," said Kaelen.
 
-He did not say anything else. He had said very little since the Salt Stair and none of it was about Coll. Lyra had been watching him. He ate when Bettany put food in his hand and slept when Pennick took the lamp away and the rest of the time he stood somewhere with his back to a wall and his collar up and looked at nothing. He had looked at her once, on the Mole, across the width of Coll Madder's sailcloth, and she had looked back at him, and she had not known what her face was doing, and neither of them had moved.
+He had said very little since the Salt Stair and none of it was about Coll. Lyra had been watching him. He ate when Bettany put food in his hand and slept when Pennick took the lamp away and the rest of the time he stood somewhere with his back to a wall and his collar up and looked at nothing. He had looked at her once, on the Mole, across the width of Coll Madder's sailcloth, and she had looked back at him, and she had not known what her face was doing, and neither of them had moved.
 
 They put the helmet on him: copper, twelve-bolt, with three round windows like the eyes of a startled thing. They screwed the faceplate home. Mags Tennant took the handle of his pump with her good hand and looked at Lyra and nodded once, and Lyra took the brass trumpet of his speaking-tube in her two hands and put it to her ear.
 
@@ -229,7 +229,7 @@ A long pause.
 
 *No. Not now.* Another pause. *My arm is.*
 
-She did not need to be told. She had heard it start, in the tube, under his breathing: a high faint clear tone, glass-thin, five hundred and twenty-eight, the note that she had heard every day for a month without wanting to, coming off the bare glass of his arm into the sea. And she had heard, very faintly, the tenor bell of Wendmere — which had been tuned by some long-dead founder to the Velocity Anchor's six hundred and thirty-nine — lean toward it.
+She had heard it start, in the tube, under his breathing: a high faint clear tone, glass-thin, five hundred and twenty-eight, the note that she had heard every day for a month without wanting to, coming off the bare glass of his arm into the sea. And she had heard, very faintly, the tenor bell of Wendmere — which had been tuned by some long-dead founder to the Velocity Anchor's six hundred and thirty-nine — lean toward it.
 
 Not ring. Lean. The way a dog's head turns.
 
@@ -237,9 +237,7 @@ Not ring. Lean. The way a dog's head turns.
 
 They got the first tank up at eleven.
 
-It took two hours. The *Gale*'s drift-tanks were brass cylinders as long as a man and twice as thick, slung in iron cradles below her main deck, and they had been under the sea for three years with the Drift scouring round them, and the cradle-bolts had grown into the cradles. Kaelen worked them with his right hand and a spanner and then, when the spanner would not do it, with the flat of the glass, very carefully, in short controlled pushes, and Lyra lay on the bottom-boards of the *Patience* with the trumpet against her ear and listened to every one of them land.
-
-He talked to Teague through the water by touch. He told the surface almost nothing. Lyra knew why. Every word he said in that helmet, he said with the glass bare and a hand's breadth from his mouth.
+It took two hours. The *Gale*'s drift-tanks were brass cylinders as long as a man and twice as thick, slung in iron cradles below her main deck, and in three years under the sea the cradle-bolts had grown into the cradles. Kaelen worked them with his right hand and a spanner and then, when the spanner would not do it, with the flat of the glass, in short controlled pushes, and Lyra lay on the bottom-boards with the trumpet against her ear and listened to every one of them land. He told the surface almost nothing. Whatever he said in that helmet, he said with the glass bare and a hand's breadth from his mouth.
 
 At eleven he said: *Slings on. Haul.* And the Aegis Sentinel stood up in the bow, and took the derrick-line in its two iron hands, and began to pull.
 
@@ -249,11 +247,15 @@ And then it rang anyway.
 
 Drift-glass is Aether-Glass that has been tuned to lift: Velocity-glass, pale green as sea-ice, packed in brass with a reed-valve at one end. A tank is full of song. This one had been three years in the dark with its valve stopped, and when the air reached the reed it began, very softly, to sing — a sour, cold, drowned little note, six hundred and thirty-nine and flat — and every man in the boat stopped working to listen to it.
 
-Pennick's tanks had sung like that once, Lyra thought. Before the hops and the gaskets and the eleven days. *That is what we are here for,* she thought. *That note. That is four hundred and thirty-two people in a hold.*
+Pennick's tanks had sung like that once, before the hops and the gaskets and the eleven days. *That is what we are here for,* Lyra thought. *That note. That is four hundred and thirty-two people in a hold.*
 
 "One," said Vane, from the tiller, not looking at the sea. "One and a half if Pennick lies to me."
 
 They brought Kaelen and Teague up the mast and out at noon, grey-lipped and shaking, with the cold in them so deep that Bettany would not let either of them near the brazier for an hour for fear of their hearts. Teague had a cut across his palm from a cradle-bolt and did not seem to know it was there. Kaelen sat in the bow with a blanket over his good shoulder and the bare glass arm across his knees, and the arm was still ringing, very faintly, five hundred and twenty-eight.
+
+Pell coiled down her pipe on the thwart next to Lyra's with her boots off and her feet in the bilge-water. They had not been warm since '13, she said, and she had given up humouring them. She was a long flat-backed woman with a cold sore, and nobody aboard had thought to ask her anything all morning, and now she talked: about a lodger who paid in crab, and about her sister-in-law's knees. It came to Lyra, after a while, that she was being told all this because she could not say anything back.
+
+"It's Arkwright," said Pell. "If you want the rest of it. Pell Arkwright." She tucked the end of the pipe in under the last turn and patted it. "Nobody's ever asked. I used to say it over on the way to work, in case."
 
 The Chime did not ring again all afternoon. They rowed back to the Mole in a silence that Lyra did not like at all.
 
@@ -295,13 +297,13 @@ And the tenor bell of Wendmere rang once, very softly, forty feet beneath them.
 
 Lyra felt it in the bottom-boards. One note. Not a struck note. A note that had been *leaned on*, the way you lean on a door to see if it will give.
 
-Then the treble. Then the fifth. Then all eight, very quietly, slowly, in a phrase she did not know.
+Then the treble. Then the fifth. Then all eight, in a phrase she did not know.
 
 And in the bells, there were voices.
 
 ---
 
-She could not afterward say what anyone else heard. People told her, later, some of them; most of them would not. Mabb heard his mother, who had been dead nine years, calling him in for supper off the Lantern Yard in exactly the tone she had used when he was seven and late. One of the Harbour men heard a woman laughing who was not anybody he would name. Vane, at the tiller, heard something that made him take his hand off the tiller and put both hands over his ears and sit like that, rocking very slightly, with his eyes shut — and when Lyra asked him about it, a week later, he looked at her for a long time and said, *the hawser, Cantor,* and nothing else, ever.
+She could not afterward say what anyone else heard. People told her, later, some of them; most of them would not. Mabb heard his mother, who had been dead nine years, calling him in for supper off the Lantern Yard in exactly the tone she had used when he was seven and late. One of the Harbour men heard a woman laughing who was not anybody he would name. Vane, at the tiller, heard something that made him take his hand off the tiller and put both hands over his ears and sit like that, rocking very slightly, with his eyes shut — and when Lyra asked him about it, a week later, he turned the wheel a spoke over and a spoke back and said, *the hawser, Cantor,* and nothing else, ever.
 
 Lyra heard herself.
 
@@ -317,7 +319,7 @@ She was on her knees at the gunwale when Mags Tennant hit her.
 
 Mags could not hear it.
 
-That was the whole of it, afterward, when they tried to work out how anyone in that boat had lived. Mags Tennant had been deaf from birth. She had grown up on Hesper's houses in the Lantern Yard reading lips and hands and faces, and she had come aboard the *Wave-Cutter* at nineteen because a deaf girl on the Rust Coast can work rigging in a gale as well as any boy and Vane had been the only captain on the Mole who did not care, and she had followed him off the *Cutter* onto the *Kestrel* when there was nothing left of the *Cutter* to follow. She had been the one of the crew no voice could lure for ten years, and she had never once in all that time had a reason to be glad of it.
+Mags Tennant had been deaf from birth. She had grown up on Hesper's houses in the Lantern Yard reading lips and hands and faces, and she had come aboard the *Wave-Cutter* at nineteen because a deaf girl on the Rust Coast can work rigging in a gale as well as any boy and Vane had been the only captain on the Mole who did not care, and she had followed him off the *Cutter* onto the *Kestrel* when there was nothing left of the *Cutter* to follow. She had been the one of the crew no voice could lure for ten years, and she had never once in all that time had a reason to be glad of it.
 
 What Mags saw, on the *Patience*, was a boat where everybody had stopped moving.
 
@@ -341,7 +343,7 @@ Lyra got Mabb's handle. Mags went back to Kaelen's.
 
 Two pumps, two women, one of them with a torn throat and a split lip and the other with one arm, *hush-ah, hush-ah*, while the bells rang in the green beneath them and the Harbour men sat at their stations with their faces slack and their hands in their laps, listening to whatever they were listening to.
 
-The voice was still singing. Lyra could still hear it. She worked the pump handle and kept her eyes on the wood of it, on the grain, on a knot in the grain the size of her thumbnail, and she did not look at the water, and the voice sang the office for the one who is left in a voice that was hers and was beautiful and was not hers, and with every stroke she said to herself, in her head, in her own ruined voice, *that is not me. That is not me. That is a thing that has learned me.*
+The voice was still singing. Lyra worked the pump handle and kept her eyes on a knot in the grain of it the size of her thumbnail, and the voice sang the office for the one who is left, and it was hers, and it was beautiful, and with every stroke she said to herself, in her head, in her own ruined voice, *that is not me. That is a thing that has learned me.*
 
 She was thinking it on the fortieth stroke when she understood that she could hear something else in the trumpet.
 
@@ -377,7 +379,15 @@ Oona Salt was on the Mole. She had seen them coming. She looked at the boat, and
 
 "Yes," said Vane.
 
-Oona stood for a moment. Then she said, to nobody in particular: "I never knew her other name. Six years she worked my Mole, and I was asked for it on the fourth, and I didn't know it. I've been meaning to find out." She looked at the water. "Well. I'll find it out now."
+Oona stood for a moment. Then she said, to nobody in particular: "I never knew her other name. Six years she worked my Mole, and I was asked for it on the fourth, and I didn't know it. I've been meaning to find out."
+
+Lyra had the slate on her knees. Her lip had opened again and she had to wipe the thing with her sleeve before she could write on it. She held it up.
+
+*ARKWRIGHT.*
+
+Oona Salt read it. She read it over again with her lips moving.
+
+"Two days," she said, "you knew her."
 
 She went back up the Mole. Lyra watched her go — fifty-six, built like a capstan, in an admiral's coat, walking slowly, with her hands clasped behind her back as if she were holding one of them still with the other.
 
@@ -406,7 +416,7 @@ She wrote: *YOU WILL BE WAXED. YOU WILL NOT HEAR ME.*
 
 That was not true, and she knew it was not true while she was writing it, and so did Sable, who was watching her from the end of the counter with a candle and five blue bottles and an expression Lyra could not read. A trick works on a mimic once; everybody in the Reach knew that. Nothing in the Reach had ever said the same thing about a person.
 
-Vane looked at the sail-bag for a long time.
+Vane smoothed the sail-bag out flat with the side of his hand, though it was flat already.
 
 "Teague won't go," he said finally. "Bettany says he'll be lucky to stand by Nullday. So the engineer goes down alone."
 
@@ -438,7 +448,7 @@ She had the slate in her lap. She wrote *BOTH. TWENTY MINUTES* and held it up, a
 
 At fifty-three minutes the bells began.
 
-Not softly, this time. Not leaning. All eight of them at once, struck, hard, a great broken bronze roar coming up out of the green under the boat so loud that Lyra felt it in her teeth and her breastbone and the bottom-boards jumped under her knees, and the Harbour men in their wax felt it too, because she saw every one of them turn his head.
+Not leaning, this time. All eight of them at once, struck, hard, a great broken bronze roar coming up out of the green under the boat so loud that Lyra felt it in her teeth and her breastbone and the bottom-boards jumped under her knees, and the Harbour men in their wax felt it too, because she saw every one of them turn his head.
 
 And in the trumpet, Kaelen said: *Lyra.*
 
@@ -496,11 +506,11 @@ He was on the *Seraph's Gale*'s main deck — or what had been her main deck, wh
 
 Around him and above him and below him, the belfry.
 
-He had drawn it on the back of a tank-chart on the second night because he could not stop drawing it, and he knew it now the way he had once known the inside of a bore-head. Wendmere's tower was square and forty feet on a side at the belfry stage, with tall louvred openings in each wall that had long since lost their louvres, so that the belfry was a stone box open on four sides to the sea. In the middle of it stood the bell-frame: a great cage of iron-strapped oak twelve feet high, in which the eight bells of Wendmere hung in a ring, mouth-down, the treble the size of a bucket and the tenor the size of a cart. The *Gale* had come down through the frame from the north-west in the storm of '16 and stopped there, her keel across the west parapet and her bow in the frame, and three years of her weight on the oak had bent the whole cage over toward the south-east like a tree in a wind.
+He had drawn it on the back of a tank-chart on the second night because he could not stop drawing it, and he knew it now the way he had once known the inside of a bore-head. Wendmere's tower was square and forty feet on a side at the belfry stage, with tall louvred openings in each wall that had long since lost their louvres, so that the belfry was a stone box open on four sides to the sea. In the middle of it stood the bell-frame: a great cage of iron-strapped oak twelve feet high, in which the eight bells of Wendmere hung in a ring, mouth-down, the treble the size of a bucket and the tenor the size of a cart. The *Gale* had come down through the frame from the north-west in the storm of '16 and stopped there, her keel across the west parapet and her bow in the frame, and three years of her weight on the oak had bent the whole cage over toward the south-east.
 
 The bells hung crooked in it. Seven of them, a little crooked. The tenor badly.
 
-The tenor was nine feet from him, through the frame, to his left. He had his left arm through the frame beside it. That was how he held station in the Drift: arm through the oak to the shoulder like a bolt through a hasp, the glass hooked behind the frame's main brace, so that the current could pull at him all it liked and only had a hundredweight of Light-glass to argue with. The arm had been ringing for fifty-three minutes, very faintly, five hundred and twenty-eight. The tenor had been leaning toward it the whole time, the way a dog's head turns.
+The tenor was nine feet from him, through the frame, to his left. He had his left arm through the frame beside it. That was how he held station in the Drift: arm through the oak to the shoulder like a bolt through a hasp, the glass hooked behind the frame's main brace, so that the current could pull at him all it liked and only had a hundredweight of Light-glass to argue with. The arm had been ringing for fifty-three minutes, very faintly, five hundred and twenty-eight. The tenor had been leaning toward it the whole time.
 
 And then all eight bells were struck at once.
 
@@ -508,13 +518,13 @@ And then all eight bells were struck at once.
 
 It went through him like a blow to the chest.
 
-Underwater, sound does not come from anywhere. It is simply everywhere at once, inside the copper and inside the bone, and a peal of eight bronze bells struck together at a range of nine feet is not a sound at all but a weight — he felt it land in his breastbone and his teeth and the back of his eyes, felt the helmet ring with it like a struck pot, felt the arm in the frame take it and *answer*.
+Underwater, sound does not come from anywhere. It is simply everywhere at once, inside the copper and inside the bone, and a peal of eight bronze bells struck together at a range of nine feet is not a sound at all but a weight — he felt it land in his breastbone and his teeth and the back of his eyes, felt the helmet ring with it, felt the arm in the frame take it and *answer*.
 
 Five hundred and twenty-eight, at full voice.
 
 And the cloud moved.
 
-That was how he saw her, in the end. Not with his eyes — there was nothing to see with eyes, no shape in the green, no body. With his breath. Eight hundred silver breaths hanging in the water around him, and every one of them shivered at once to the stroke of the bells, and *arranged*. The way sand arranges on a struck plate. The way iron filings stand up along a lodestone's lines. The bubbles slid and gathered and thinned along lines of pressure he could not see, and for as long as the bells rang, the cloud that had been his breath took on the shape of the thing that was ringing them.
+That was how he saw her, in the end. Not with his eyes — there was nothing to see with eyes, no shape in the green, no body. With his breath. Eight hundred silver breaths hanging in the water around him, and every one of them shivered at once to the stroke of the bells, and *arranged*. The way sand arranges on a struck plate. The bubbles slid and gathered and thinned along lines of pressure he could not see, and for as long as the bells rang, the cloud that had been his breath took on the shape of the thing that was ringing them.
 
 It was very large.
 
@@ -534,7 +544,7 @@ His arm was through the bell-frame to the shoulder.
 
 He was not holding station in the Drift any more. He was bolted to it.
 
-He pulled. He put his boots against the oak and his right hand on the brace and pulled with everything in his legs and back, and the arm did not move a quarter-inch, and the current took the rest of him and laid him out sideways along the frame like a flag on a pole, and the helmet banged against an iron strap, and the cloud of his breath, which was her, leaned in.
+He pulled. He put his boots against the oak and his right hand on the brace and pulled with everything in his legs and back, and the arm did not move a quarter-inch, and the current took the rest of him and laid him out sideways along the frame, and the helmet banged against an iron strap, and the cloud of his breath, which was her, leaned in.
 
 *Kaelen,* said Lyra, in his helmet.
 
@@ -632,7 +642,7 @@ It stopped at the tenor's headstock.
 
 He saw it as clearly as if he had drawn it. The tenor of Wendmere hung from a beam of black oak by two iron gudgeons, one at each end, sitting in brass bearings in the frame. Three years of the *Gale*'s weight on the north-west corner of the cage had bent the whole frame south-east, and the tenor's beam with it, so that the tenor's weight — a ton and a half of bronze, more — no longer hung down through both bearings but sat almost entirely on the south-east one. One gudgeon. One bearing. Three years of the Drift scouring round it, and a broken ship leaning on the frame, and a ton and a half on a single iron pin as thick as his wrist.
 
-And his locked arm lay along the brace directly beneath that pin, like a pry-bar laid under a stone.
+And his locked arm lay along the brace directly beneath that pin.
 
 All it would take was a lever and a load.
 
@@ -668,11 +678,11 @@ The arm drank it.
 
 He did not, afterward, have the words. He tried, for Lyra, a week later, with the slate between them, and gave up.
 
-It was not like the hounds. Hounds went into the glass like a burn going into a hand: a shock, and then heat, and the tideline climbing a little toward his collarbone in a creep of frost. This was not a little. This was a ton and a half of bronze that had rung for two hundred years over a fishing town, and four hundred people who had gone under with it in a single afternoon in the Screaming Year, and the Hollis brothers, and Dunnet's crew, and everyone who had ever spoken at the waterline in Port Cantabile for six years, and Pell — he felt Pell, he would swear to it, a woman's relief, a single step off a quay — all of it, the whole bottom of the thing she was, coming up through the glass into him at once like the sea coming in through a broken seacock.
+Hounds went into the glass as a shock, and then heat, and the tideline climbing a little toward his collarbone in a creep of frost. This was a ton and a half of bronze that had rung for two hundred years over a fishing town, and four hundred people who had gone under with it in a single afternoon in the Screaming Year, and the Hollis brothers, and Dunnet's crew, and everyone who had ever spoken at the waterline in Port Cantabile for six years, and Pell — he felt Pell, he would swear to it, a woman's relief, a single step off a quay — all of it, the whole bottom of the thing she was, coming up through the glass into him at once like the sea coming in through a broken seacock.
 
 He felt the tideline move.
 
-Not creep. *Move*. He felt it go along his collarbone like a cold hand laid flat, toward his throat, and stop there — two fingers, two and a half, a cold that went in and in and settled under the bone like a stone on a grave — and he felt the arm, for the first time in seven years, sing *two* notes at once. Five hundred and twenty-eight, high and cyan and holy. And under it, cold and green and moving, six hundred and thirty-nine.
+Not creep. *Move*. He felt it go along his collarbone like a cold hand laid flat, toward his throat, and stop there — two fingers, two and a half, a cold that went in and in and settled under the bone — and he felt the arm, for the first time in seven years, sing *two* notes at once. Five hundred and twenty-eight, high and cyan and holy. And under it, cold and green and moving, six hundred and thirty-nine.
 
 The lock broke.
 
@@ -718,7 +728,7 @@ At ten, Kaelen Vance understood that it was not going to be cut, and that he had
 
 He came up the line hand over hand with his right hand and his left, and the left was free and it was a hundredweight of glass that rang two notes now, and he did not need it to be gentle.
 
-The bell hung beside him in the dark of the tower, twisting slowly on the line. He could not see it. He did not need to see it. He could hear exactly where the line was fouled, because the bell was ringing — a dull cracked tremor running up the cord into his hand — and the note changed where the cord crossed iron.
+The bell hung beside him in the dark of the tower, twisting slowly on the line. He could not see it. He could hear exactly where the line was fouled, because the bell was ringing — a dull cracked tremor running up the cord into his hand — and the note changed where the cord crossed iron.
 
 He reached for it, upside down in a black shaft with his breath going past him in the wrong direction, and found the headstock strap with his right hand by feel, and the loop of cord across it, and the shackle-pin of the strap where the iron had rusted thin, and put the heel of his glass hand against it and *struck*.
 
@@ -784,7 +794,7 @@ Oona Salt met them on the Long Mole in the first of the rain with her coat butto
 
 Kaelen had come up the Mole steps with his collar open, because it no longer made any difference. Everyone on the Mole could see the glass now. It came up out of his shirt in a sheet of pale cyan along the whole length of the collarbone toward the hollow of his throat — Bettany would measure it that night at six and a half fingers from the point of the shoulder, two more than on Stasisday, an inch and a half from the throat — and where it had crossed the collarbone that afternoon there was a new thing in it, a thread of colder colour running through the cyan like a vein through marble: green, the pale moving green of sea-ice, of drift-glass, of the water off Wendmere.
 
-Oona looked at it for a long time.
+Oona looked at it until the rain had got down inside her collar.
 
 "Two," she said.
 
@@ -812,9 +822,9 @@ Lyra looked at the bottle in Oona's hand. She did not take it.
 
 Lyra took the bottle.
 
-She held it in both hands. It was cold from the admiral's coat and heavier than it should have been, and when she held it close to her ear — Kaelen saw her do it, he would remember it, she did it the way she held a hand to a fevered child's chest — she went quite still.
+She held it in both hands. It was cold from the admiral's coat and heavier than it should have been, and when she held it close to her ear — she did it the way she held a hand to a fevered child's chest — she went quite still.
 
-She did not write anything on the slate. She did not need to. He could see her face.
+The slate stayed on her belt. Kaelen could see her face.
 
 Something in the bottle was breathing.
 
@@ -956,9 +966,7 @@ Sable stood at the head of the stair in the wind and looked at it for some time.
 
 The first thing she noticed was the quiet.
 
-Not the quiet of an empty house. She knew that one: she had lived for three years in a city of Hollows, where every house was empty in that way. This was different. The wind had been loud on the stair. The weather was coming over the Cay with a roar in it like surf on a reef. She stepped over the threshold into the counting-house of the Flambeaux of Port Cantabile and the wind *stopped*, as if she had shut a door behind her, which she had not, and her own boots on the flagstones made no sound at all.
-
-Not none. Less. A little. As if the house had been padded with felt.
+Not the quiet of an empty house. She knew that one: she had lived for three years in a city of Hollows, where every house was empty in that way. This was different. The wind had been loud on the stair. The weather was coming over the Cay with a roar in it like surf on a reef. She stepped over the threshold into the counting-house of the Flambeaux of Port Cantabile and the wind *stopped*, as if she had shut a door behind her, which she had not, and her own boots on the flagstones made hardly any sound. The house might have been padded with felt.
 
 It was not a quiet. She knew what a quiet did; she had read the Harbour's report on the *Bitter Nancy*. A quiet took all the sound and then it took the warm. This was only the *edge* of something — the place where a quiet's border would have been — a thinning, as if sound in this house had been told to keep its voice down and had obeyed.
 
@@ -990,9 +998,9 @@ The Prior of the Flambeaux of Port Cantabile was in his study on the first floor
 
 There was no more. There was a pen lying across the bottom of the page, and a single drop of ink where it had fallen from his fingers, and the Prior sitting in his chair with his chin on his chest and two cuts across his belly crossed in the middle, and frost.
 
-Sable stood and looked at the letter for a long time.
+Sable read the letter through a second time.
 
-It had not been sent. The Prior had not finished it. Whoever had come into this room had come in while he was writing *and*, and had let him get no further, and had then — this was the part that made her stand there — left it on the desk, with a ship's name in it and a direction at the top, for anybody to fold and seal and send east by the next Church packet out of Port Cantabile.
+It had not been sent. Whoever had come into this room had come in while he was writing *and*, and had let him get no further, and had then — this was the part that made her stand there — left it on the desk, with a ship's name in it and a direction at the top, for anybody to fold and seal and send east by the next Church packet out of Port Cantabile.
 
 Sable Veil-sworn, last of her order, keeper of seventy-four thousand names, had spent nineteen years writing things down so that other people could do something about them.
 
@@ -1050,7 +1058,7 @@ The woman did not look up.
 
 "You're the scribe," she said.
 
-Her voice was low and dry and very quiet. It did not carry; it did not need to. In that felted room it arrived in Sable's ear as though it had been spoken from a hand's breadth away, and Sable understood, with the part of her that made entries, that this was why: the quiet of the house was coming from *her*. It went where she went. A little of the trench had come up with her, and she wore it the way other people wear a coat, and it took the edge off the world wherever she sat down.
+Her voice was low and dry and very quiet. It did not carry. In that felted room it arrived in Sable's ear as though it had been spoken from a hand's breadth away, and Sable understood, with the part of her that made entries, that this was why: the quiet of the house was coming from *her*. It went where she went. A little of the trench had come up with her, and she wore it the way other people wear a coat, and it took the edge off the world wherever she sat down.
 
 "Yes," said Sable.
 
@@ -1108,11 +1116,9 @@ Ormond Dace made a sound behind his neckcloth. Vesper did not look at him.
 
 "You tell me, archivist. You designed their schedule."
 
-Sable stood in the doorway of the records room with her hands clasped behind her back and made herself think it through, the way she had made herself think through every efficiency she had ever built into the harvest at Whisper-Grove: coldly, step by step, as a problem.
+Sable clasped her hands behind her back and thought it through as she had thought through every efficiency she ever built into the harvest at Whisper-Grove: step by step, as a problem.
 
-The Catalogue unnamed people. It drew a person's name and memory and voice out of them and pressed it into glass, using the Memory Anchor. It needed the Anchor to do it. It needed the person present. It needed a harvest-house and a press and staff and a schedule, and every one of those cost money and was hard to hide.
-
-And here, at the lip of a trench off a forgotten cape, was a place where the Hush was doing it for nothing. Slowly. To people already gone. And what leaked up was voice, and memory, and name — already loosened, already half-drawn, already coming apart from the person it belonged to.
+To unname a person the Catalogue needed the Memory Anchor, and a press, and a harvest-house and staff and a schedule, and it needed the person, and every one of those cost money and was hard to hide. And here, at the lip of a trench off a forgotten cape, the Hush was doing it for nothing, to people already gone, and what leaked up was voice, and memory, and name, already half-drawn.
 
 Pre-unnamed. That would be the term. She could see it on a requisition in her own hand.
 
@@ -1160,7 +1166,7 @@ Vesper's hand stopped on its way to the hooks.
 
 "In '14. Off the Chime, not the trench. It is in his daybook on the seventh page — *M. Salt, pilot, lost off Wendmere, 1 btl., held for H.Q., not to be sold under 40.* Harbour-Queen." Sable held the daybook out, open. "He was keeping Oona Salt's own brother back, to sell to her at forty sovereigns when he judged she would pay it. It went out with the Cape stock to be kept cool, and the *Bitter Nancy* found it there. She has not opened it. She has asked the Cantor to open it for her before the *Kestrel* leaves this harbour." She swallowed. "If he is to be killed, he will be killed. I cannot prevent it and I have watched a great deal worse. But there is a woman at the foot of this stair who has a better claim to him than you do, and under the Articles he is Harbour property, and I have already committed one hanging offence today on the Harbour's account."
 
-Vesper looked at her for a long time with her night-sky eyes. Then she looked down at the daybook in Sable's hand, and the seventh page, and the line.
+The night-sky eyes rested on her, and then on the daybook in her hand, and the seventh page, and the line.
 
 "Article the Twelfth," she said.
 

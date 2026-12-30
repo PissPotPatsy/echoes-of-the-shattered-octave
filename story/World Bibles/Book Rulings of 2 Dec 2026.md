@@ -1,6 +1,6 @@
 # Book rulings of 2 December 2026
 
-Six of the Series Bible's open decisions, settled by the author on the evening of 2 Dec 2026 (which leaves none open), and the canon Book Four, Chapter 8 adds. All of it is written into **Series Bible v1.7** (GitHub: `story/World Bibles/Series Bible (canon).md`). The project's copy of the Series Bible is still v1.6; where they differ, v1.7 and this record win. *(Note, 30 Dec 2026: the Series Bible is now v1.9.)*
+Six of the Series Bible's open decisions, settled by the author on the evening of 2 Dec 2026 (which leaves none open), and the canon Book Four, Chapter 8 adds. All of it is written into **Series Bible v1.7** (GitHub: `story/World Bibles/Series Bible (canon).md`). The project's copy of the Series Bible is still v1.6; where they differ, v1.7 and this record win. *(Note, 30 Dec 2026: the Series Bible is now v2.0.)*
 
 | His words | Ruling | What follows |
 | --- | --- | --- |
@@ -19,6 +19,8 @@ Six of the Series Bible's open decisions, settled by the author on the evening o
 Also corrected in v1.7: **the Longest Night is a Stasisday** (the Book Four dial had said Rootday).
 
 ## Book Four, Chapter 8, *The Rest*: canon added
+
+*(Note, 30 Dec 2026: this is now two chapters, Eight,* Lead*, and Nine,* The Rest*.)*
 
 Kaelen, Stasisday 22 to Nullday 26 Frostmonth. About 17,000 words; the end of Part Two.
 
