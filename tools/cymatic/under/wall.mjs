@@ -120,7 +120,7 @@ CREW.forEach((c, i) => {
 
 const ASKS = [
   { text: 'What is this place?', say: 'The Wall. Nine hundred niches, one each. Nothing to put in them, see. Not bodies. So the mothers hung up what there was. A glove. A cup. We cut it out of the tier and faced it with slag off the Margin, because that was where they were. My mistake, that. The shift came with the slag.' },
-  { text: 'The shift?', say: GHASTS ? 'You will see them. Black, and red in the cracks, and all with the one face, the way the slag took it. I know them by what they carry. One of them will hold a tool out to you. Take it. That is all they want. Do not stand in the road, and do not walk off and leave one holding it. You would not do it to a man.'
+  { text: 'The shift?', say: GHASTS ? 'You will see them. Black, and red in the cracks, and all with the one face, the way the slag took it. I know them by what they carry. One will hold a tool out to you. Take it. That is all they want. Do not stand in the road, and do not walk off and leave one holding it. You would not do it to a man.'
     : 'Boots. On the four. They go out to where they worked, and they come back. There is never anybody. But follow a pair to the end, and there is a tool put down there, and it is warm.' },
   { text: 'What needs doing?', say: 'Number-four head. My crew. Six of them. Their hooks are down at the far end and there is nothing on them, because whatever I hang up has gone back to work by morning. Read the tally. Hang up what is theirs. Then knock them off. Nobody ever knocked them off.' },
   { text: 'Will you not come?', say: 'You cannot talk down there. I tried.' },
