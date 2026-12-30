@@ -33,7 +33,7 @@ And on this night — because the difference between the threads is one night, a
 
 And she says no.
 
-She says no eleven times over the next three hours, which I want you to know, because it matters later and nobody in that thread ever finds out. She is not weak and she is not a fool; she is a thirty-three-year-old woman who has been doing triage for two years with nothing in the account, and the thing on the other side of the thorn has her father's voice and has been practising for seven hundred and thirty nights.
+She says no eleven times over the next three hours, which I want you to know, because it matters later and nobody in that thread ever finds out. She is not weak and she is not a fool; she is a thirty-three-year-old woman who has been doing triage for two years with nothing in the account, and the thing on the other side of the thorn has her father's voice and has been practising for seven hundred and twenty nights.
 
 On the twelfth time, it says: *All right, lark. Then I'll come through to you.*
 
@@ -63,7 +63,7 @@ It does not kill her. It does not, in any sense you would recognize, *hurt* her.
 
 And it is very good.
 
-That is the thing nobody in that thread ever works out, and I have watched them not work it out four hundred and eleven times. It has her whole voice. It has two years of her nights — every patient, every fear, every small stupid thing she told it on a stone behind a cooperage. It knows the falling fifth. It knows that Nell Carder takes two sugars and that Bettany's hip hurts in the wet and that the Tanner cousins are not speaking. It is kind, because kindness is a sound and it has heard a great deal of it.
+That is the thing nobody in that thread ever works out, and I have watched them not work it out four hundred and eleven times. It has her whole voice. It has forty-one of her nights — every patient, every fear, every small stupid thing she told it on a stone behind a cooperage. It knows the falling fifth. It knows that Nell Carder takes two sugars and that Bettany's hip hurts in the wet and that the Tanner cousins are not speaking. It is kind, because kindness is a sound and it has heard a great deal of it.
 
 It cannot sing the Root note into a clay jar and make a baby breathe. But in a town where the Cantor has been running on empty for two years, nobody notices for nine days that the mending has stopped working, and by then it does not matter.
 
@@ -71,7 +71,7 @@ It cannot sing the Root note into a clay jar and make a baby breathe. But in a t
 
 Here is the rest of it, quickly, because you have a book to finish.
 
-Kaelen Vance comes to her door on the forty-second night with a bore plan under his arm and a Stage Nine to tell her about, and the thing wearing her face lets him in, and he sits at her table and tells it everything — the Sequence, the coil, the phase port, the eight bolts, the forty seconds — and it listens with her eyes, and asks the questions she would have asked, and at the door he hums his note and it does not recognize it, because there is nothing in there that was ever eight years old on a stile.
+Kaelen Vance comes to her door on the forty-second night with a bore plan under his arm and a Stage Nine to tell her about, and the thing wearing her face lets him in, and he sits at her table and tells it everything — the Sequence, the coil, the phase port, the eight bolts, the forty seconds — and it listens with her eyes, and asks the questions she would have asked, and at the door he hums his note and it does not recognize it, because there is nothing in there that was ever ten years old on a stile.
 
 He goes away believing he has a plan and an ally.
 
@@ -95,7 +95,7 @@ Kaelen Vance dies under the purge, in the vault, with his father's voice coming 
 
 Vane cuts the mast-line at the quarry and runs, because there is nobody at the North Gate worth going back for, and lives another nine years, and drinks, and dies on the Rust Coast of something ordinary.
 
-Sable reads twenty names a night in a drowned plaza until the Office finds her in the spring.
+Sable reads twenty names a night in a drowned plaza for four more nights. On the fifth a man in grey brings her a chair.
 
 And the thing wearing Lyra Ashgrove goes on walking around inside the Greening, singing, for a very long time, because there is a great deal to eat.
 

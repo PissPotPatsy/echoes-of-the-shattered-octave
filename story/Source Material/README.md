@@ -2,8 +2,9 @@
 
 The original files supplied at the start of the project, preserved unedited (bar a title header on
 each, and one stray upload token stripped from file 02). Everything in the Series Bible is
-reconciled *from* these; when the bible and these disagree, these are the ground truth and the
-bible's Canon Ledger should record the ruling.
+reconciled *from* these; when they disagree, the manuscripts and the
+bibles win. These are the origin, kept for the record
+and for unused ideas.
 
 - **01 - Master Reference Report** — the Solfeggio cosmology, the Harmonic Spire system, factions
   and character roster in report form.

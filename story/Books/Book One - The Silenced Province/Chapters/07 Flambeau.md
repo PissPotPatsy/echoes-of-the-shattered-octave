@@ -187,6 +187,8 @@ He put a finger to his lips, and pointed at the door, and at the bells beyond it
 
 She read it. She looked at the door. Then she took the chalk out of his fingers and wrote underneath: *THEN WE WHISPER, AND WE WRITE.*
 
+She had stood the hush-lamp against the door. Whatever the bells kept of this, it would be mostly reed.
+
 "I heard," he said, barely a breath.
 
 "The whole town heard." Her voice was a ruin — worse than Rootday, hoarse and cracked right through, the voice of somebody who has screamed at a funeral. "Tam walked out into the meadow singing, so I could get Pim back through the culvert. He never reached a note above the middle of the stave in his life. He didn't reach that one either."
@@ -201,7 +203,7 @@ She went still.
 
 He told her, in the lowest whisper he had. Depot Three. The coil in the straw. The reed-pattern grille. The bell he drank, and the core he broke, and the young woman inside it who had been looking for a blue jug, and who had said her own name three times over as if she were afraid of losing it. He took the cracked lilac sphere out of his coat and set it on the table between them. The fog in it was gone. It was only broken glass now.
 
-Lyra looked at it for a long moment. Then she reached out and laid one finger on it, very gently, the way she had touched Pim's roots.
+Lyra looked at it for a long moment. Then she reached out and laid one finger on it, gently, as she had touched Pim's roots.
 
 "Tamsin Reed," she whispered.
 
@@ -217,7 +219,7 @@ She read it twice. Then she wiped the slate with her sleeve and wrote two words 
 
 "No," he breathed.
 
-"Eighty-four people, Kael." She said it very evenly, in the ruin of her voice. "Nineteen children. Orla. Nell and Pim. The Merrow girl. Hob Wendle, who can't run on those feet. They'll burn them in their houses on Hearthday while the choir sings its one note, so that nobody hears them scream. I heard the warrant." She laid her hands flat on the table. "Four hours."
+"Eighty-four people, Kael." She said it evenly, in the ruin of her voice. "Nineteen children. Orla. Nell and Pim. The Merrow girl. Hob Wendle, who can't run on those feet. They'll burn them in their houses on Hearthday while the choir sings its one note, so that nobody hears them scream. I heard the warrant." She laid her hands flat on the table. "Four hours."
 
 "It isn't four hours. I told you what it is."
 
@@ -249,11 +251,11 @@ He said nothing. She was right. He had known she was right before he said it. He
 
 "No," Lyra said, and took the chalk. "Listen. This is what we do."
 
-She wrote it out, and whispered it, slowly, in the ruin of her voice, with her other hand resting on the broken core of Tamsin Reed. As she did, he understood that she had been working it out since the warrant was read — standing at the mouth of Cooper's Row, with three hundred people staring at her and two Legionnaires taking up their places at her shoulders.
+She wrote it out, and whispered it, in the ruin of her voice, with her other hand resting on the broken core of Tamsin Reed. As she did, he understood that she had been working it out since the warrant was read — standing at the mouth of Cooper's Row, with three hundred people staring at her and two Legionnaires taking up their places at her shoulders.
 
 *1. YOU SIGN.* "You're the supervising engineer. The Consecrated hand. The Inquisitor gets what he wants, the Factor gets her petition, and the fire waits until after the Rite. That buys the Hollow past Hearthday."
 
-*2. THE CARDERS GO ON THE SHIP. AND ANYONE ELSE HE'LL CARRY.* "I'll make him take more than three. I don't care what it costs. There's the purse, and there's me, and I'll sing at his funeral for free."
+*2. THE CARDERS GO ON THE SHIP. AND ANYONE ELSE HE'LL CARRY.* "I'll make him take more than three. I don't care what it costs. He's had the purse. He can have Da's lyre, and me, and I'll sing at his funeral for free."
 
 *3. THE COIL GOES DOWN IN YOUR TOOLBAG.* "With your instruments. On Hearthday. Nobody searches the supervising engineer's toolbag."
 
@@ -287,11 +289,11 @@ He said none of them.
 
 "Leave the pirate to me."
 
-She wiped the slate clean with her sleeve, slowly, line by line, until there was nothing written on it at all.
+She wiped the slate clean with her sleeve, line by line, until there was nothing written on it at all.
 
 ---
 
-On Driftday afternoon, from the North Gate, he watched a small figure in a dead man's cut-down shirt climb the mast-ladder of the *Drift-Kestrel* behind a woman built like a ship's hawser, his stiff little hands locked around her neck, and go aboard. A while later a thinner figure followed, climbing slowly, looking down at every rung. Nell Carder did not like heights. She climbed anyway.
+On Driftday afternoon, from the rail of the upper terrace, with a pitch table in his hand that he was not reading, he watched a small figure in a dead man's cut-down shirt climb the mast-ladder of the *Drift-Kestrel* behind a woman built like a ship's hawser, his stiff little hands locked around her neck, and go aboard. A while later a thinner figure followed, looking down at every rung. Nell Carder did not like heights. She climbed anyway.
 
 He signed the Factor's paper at dusk that day, in the Greenhall, under the pale green seal of the dead Queen.
 
@@ -306,14 +308,6 @@ Kaelen could not look at him.
 The Inquisitor lifted the censer and swung it once over the signed paper in blessing, and the chain creaked at the top of its arc.
 
 Creak.
-
-Outside, in the square, the four cages of glass-fire burned white-gold on their staves in the falling dark, and over the rooftops the Pure Note went on without end. Along the tree-line beyond the Hedge, the jitter paced. In the Hollow, eighty-four souls had been given until after the Rite. On Cooper's Row, two Legionnaires stood at a door with their bells lifted to the sky, murmuring, and behind the door a woman with a ruined voice sat at her father's table with a wiped slate in front of her, planning.
-
-Four days.
-
-Creak.
-
-And under the felt of his sleeve, very softly, his arm began to keep time.
 
 ---
 ---

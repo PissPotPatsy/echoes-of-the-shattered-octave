@@ -2,7 +2,7 @@
 ### The Hush · The Organum · The Rust Coast
 
 *Three subjects Volumes I and II missed or got wrong because they were written before the Book Two drafts. All three are heavily canon-attested in the manuscript. Manuscript wins throughout; proposals are marked **[PROPOSED]**.*
-
+> **READ THIS FIRST (30 Dec 2026).** This volume was written before the later books. The manuscripts, the author's rulings, Vol III (b), Vol III and the Series Bible all outrank it. Book Two of this volume, the Organum, is extended and corrected by Vol VI §3.
 ---
 
 # BOOK ONE — THE HUSH
@@ -49,7 +49,7 @@ Six years of trade. Four to nine sovereigns a bottle to widows; six a bottle, fo
 
 Nobody can tell which they have until the stopper comes out. This is the engine of the whole trade, and of its horror: *if none were real it would be a cheat and we'd have hanged them years back; if all were real it would be a mercy; it's* **some**.
 
-**THE REAL.** A living person, still down there, still awake, still being eaten. Not a ghost — *their husband*. They can hear you. They can answer. They will ask whether it is the tide. They are calm, and the calm is the worst part.
+**THE REAL.** A living person, still down there, still awake, still being eaten. Not a ghost — *their husband*. They can hear you. They can answer. They will ask whether it is the tide. They are calm, and the calm is the worst part. *(Ruled 30 Dec 2026: a real bottle is both things, in order. It is a line to the person while the Hush still holds them, and an echo once they are out or dead. So Vane's bottle, with Vesper standing beside him, holds only the three years of her that went up in it, and it is the only place they still are.)*
 
 **THE MIMIC.** Something that learned a name off the water. It will say the name correctly. It will be glad to hear from you. **[PROPOSED] tells:** a mimic never asks a question it does not already have the answer to; it does not know the smell of a house; and if you say a name that belongs to nobody, it will answer to that too.
 
@@ -59,7 +59,7 @@ Nobody can tell which they have until the stopper comes out. This is the engine 
 - **Never on a ship.** In an open boat, in deep water, with somebody at the seacock and the lanterns dark, so you can put it in the sea and sail away.
 - **Never take the stopper out.** Bore the wax with something fine, leave a skin of wax across the glass mouth, and go through it with a **reed**.
 - **Listen through the reed, ear first, never mouth first.**
-- **You always hear your own breath coming back off the wax.** If the reed goes dead — if your breath stops coming back — that is a quiet, and the maul goes through the seacock and the bottle goes over the side and you do not look back.
+- **You always hear your own breath coming back off the wax.** If the reed goes dead — if your breath stops coming back — that is a quiet, and the maul goes through the seacock and the bottle goes over the side and you do not look back. This does not work on a core.
 - Afterward, re-seal with warmed candle-wax and a thumb.
 
 ## 1.6 The Returned
@@ -96,13 +96,13 @@ Volume II filed the Hush's effects alongside dissonance fauna. **That was wrong.
 | | **The Cacophony** | **The Hush** |
 |---|---|---|
 | Origin | Errors with appetite, formed where dissonance thins reality | Unknown; outside, underneath, or older than the Octave |
-| Behaviour | Hunts voice and meaning. Shrieks. Attacks. | Does not hunt. Does not attack. **Keeps.** |
+| Behaviour | Hunts voice and meaning. Shrieks. Attacks. | The Hush does not hunt; its quiets do. **It keeps.** |
 | Sound | Static, wrong notes, overlapping dissonance | None. It is the absence of carrying. |
 | Effect on the taken | Kills, harmonizes to death, consumes | Holds them awake for years |
 | Counter | Resolve into a consonant interval | **Nothing known.** Glass-fire does not hold it. A note does not hold it. |
 | Feeling it produces | Terror | **Relief.** *It doesn't hurt. That's what you'd want to know. It doesn't hurt at all. It just goes on.* |
 
-**The Quiet at Null-Watch and the Hush in the trench are the same phenomenon.** Garrison troopers who "go to listen" and Rust Coast men who go over the side are doing the same thing for the same reason. The Maw and the trench are two mouths. Nobody in-world has put this together except Vaelen, who has heard both, and Sable, who has written it down and told no one.
+**The Quiet at Null-Watch and the Hush in the trench are the same phenomenon.** Garrison troopers who "go to listen" and Rust Coast men who go over the side are doing the same thing for the same reason. The Maw and the trench are two mouths. Nobody in-world has put this together except Vaelen, who has heard both, and Sable, who has written it down and told no one. *(To be said once on the page, in Book Four Part Three: ruled 30 Dec 2026. It is said in Book Five Ch 15, as a note of Sable's: see the Series Bible, Open Decisions.)*
 
 ## 1.8 Rules for writing the Hush
 
@@ -110,15 +110,25 @@ Volume II filed the Hush's effects alongside dissonance fauna. **That was wrong.
 2. **It is always kind.** Every testimony says so. Every one.
 3. **Nobody screams.** Not the taken, not the kept, not the leaked. The absence of screaming is the horror.
 4. **It is quiet when it arrives.** The warning sign in a room is never a noise — it is that you cannot hear something you should. Your own kitchen. Your own breath in a reed.
-5. **It has never once been fought successfully**, and no scene should imply that it could be.
+5. **It has never once been fought successfully**, and no scene should imply that it could be. This rule is about the Hush. Quiets, the scraps of it that come up a bottle, a hold or a core, can be killed: iron pins one, cold water shrinks it, white noise breaks it, and so does a great crowd all talking at once (Book Three Ch 12).
 6. **It gives things back.** Vesper, Solenne, Mote, and the bottles. Everything it has returned has been a gift and a catastrophe at once.
 
 ## 1.9 Where the mouths are
 
 - **The trench off Cape Dissonance** — forty miles south of Port Cantabile. The canonical mouth. Siphon Site 9 bored into it, which is its own problem (see Vol II).
-- **The Maw at Null-Watch** — the eastern mouth. The Quiet, the Morning Refusal, the Null-Amalgam.
+- **The Maw at Null-Watch** — the eastern mouth. The Quiet, the Morning Refusal, the Null-Amalgam. And, below it, asleep, what the bores feed.
 - **Wendmere** — *newly opened.* Four hundred drowned people under a sunken tower, held awake for six years by a monster's song, and the bell has stopped, and the Hush is coming up the tower one step at a time. **This is a mouth that the party opened**, and it is on Kaelen's ledger whether he says so or not.
-- **[PROPOSED] a fourth** — under the Spectral Woods, which would explain why the Echo stacks cannot decay and why the loops are shortening rather than stopping. Hold this in reserve for Book Four.
+- **The Woods**, at the far end of the stacks (Book Four Ch 3; Vol V §3).
+
+> **SPOILERS: the ending** (Book Four Ch 14 and 16; Book Five).
+>
+> - **Site Nine is stopped,** not closed. The *Kestrel* lies on her side across the hole at sixty feet, her keel right over it. Something the size of a cow is under her on the far side, and has not got by.
+> - **For nine days by the walkers' count it needs no mouth.** The dark comes up from beneath under anyone who has stopped. It has one in nine of them by the morning.
+> - **It speaks.** *It's me. I've come. You can put it down now.* Rules 1 to 3 hold: it is never described, it is always kind, and nobody it takes screams. In Book Five it says to people what they would like to hear, in a voice that they would mind. It is told no, and it goes on asking.
+> - **People come back once, by being fetched.** About a hundred are brought in from below Tower Nine by a shepherd who counted them, before the stone could shut (Ch 8). It has not been done since, and it cost him.
+> - **Wendmere:** four hundred and three of its people had been in Kaelen's arm. They go out at the pass, house by house, and are not asked back (Ch 10). What the sea still has of them is not said.
+> - **Mote** gives everybody their own back, and dies of it (Ch 10). Sable's objection was right.
+> - **It is still there at the end.** It is civil. One says no, and draws the bolt.
 
 ---
 
@@ -126,7 +136,7 @@ Volume II filed the Hush's effects alongside dissonance fauna. **That was wrong.
 ### *The ninth city. Not a realm; a seat.*
 
 ### Sensory Palette
-**Sound:** paper. Pens. Doors. The Organum is the quietest large city on the continent and the quiet is *administrative* — not the Narrow of the Umbral Tiers, not the Hush, just the hush of a building where everyone is working and nobody is talking. Under it, from the undercroft, something very low that the staff have stopped hearing.
+**Sound:** paper, pens, doors, and over them the pipes breathing. Nobody talks: it is not the Narrow of the Umbral Tiers, and not the Hush, just the hush of a building where everyone is working. The staff have stopped hearing the pipes, and the very low thing under them, from the undercroft.
 **Light:** grey, even, northern. Clerestory windows. Lamps lit at three in the afternoon all winter.
 **Smell:** ink, wet wool, coal smoke, floor polish, and in the Hall of Carriage a faint sweetness like warm honey that nobody is comfortable mentioning.
 **Texture:** carpet in the corridors that matter. Stone in the ones that don't. You can navigate the Organum by your feet.
@@ -135,15 +145,15 @@ Volume II filed the Hush's effects alongside dissonance fauna. **That was wrong.
 Built around **Registry Square** — a rectangle of grey stone buildings, four storeys, no ornament, each with a brass plate. The city grew as the paperwork grew. There is no palace. **That is the whole point of the Organum: the most powerful place in the world looks like a tax office, and it is one.**
 
 **THE HALL OF CARRIAGE** *(east side of Registry Square)*
-Long, grey, three floors and a basement. **Does not appear on public plans of the city.** Where the Catalogue sends what it takes.
+Long, grey, a basement and three floors, counting the street floor as the first. **Does not appear on public plans of the city.** Where the Catalogue sends what it takes.
 - **Basement — Sorting.** Where pressings arrive from the harvest-houses and are graded. Write it once, in full, without flinching, and never return.
-- **Ground — Receiving & Carriage.** Carrier's receipts stamped in red wax: *a key, crossed with a quill, inside a ring.* Tuning stock comes in here, forty bottles a month.
-- **First & Second — Assignment.** Cores allocated to Legions, engines, and clients.
-- **Third — the corridor with the carpet.** At the end of it, a room Sable has been inside exactly once. **The cabinet of staff trays**: very small cores in velvet, assigned to nothing, belonging to the Office's own staff, *kept against the day the staff might need reminding of their duty.* Sable's is in the third tray.
+- **First, the street floor — Receiving & Carriage.** Carrier's receipts stamped in red wax: *a key, crossed with a quill, inside a ring.* Tuning stock comes in here, forty bottles a month.
+- **Second — Assignment, and the Concordance.** Cores allocated to Legions, engines, and clients.
+- **Third — the corridor with the carpet.** At the end of it, a room Sable has been inside exactly once. **The cabinet of staff trays**: very small cores in velvet, assigned to nothing, belonging to the Office's own staff, *kept against the day the staff might need reminding of their duty.* Sable's was in the third tray.
 
 **THE ARBITERIUM** *(north side)* — Courts, writs, Justiciars, and the columns that enforce them. The Dread Arbiter answers here. Writs from this building stay or lift the Church's claims, which is why the Church hates it and obeys it.
 
-**THE WHITE ROOM** — Casimir Vaelen's. He is a hundred and forty years old and sits in a chair and breathes slowly and deliberately, like a man who has to think about each breath. He has listened to every word spoken within thirty feet of any Dawning glass on the continent for seven years. **[PROPOSED]** the room is white because colour is a distraction from listening, and there is nothing in it but the chair, a window he does not look out of, and a table with nothing on it.
+**THE WHITE ROOM** — Casimir Vaelen's. He is a hundred and forty years old and sits in a chair and breathes slowly and deliberately, like a man who has to think about each breath. He has listened to every word spoken within thirty feet of any Dawning glass on the continent: seven years of Kaelen's arm, eighty of the gods. The room is white because colour is a distraction from listening. It is under the city and has no window. There is a chair, a table with one letter on it, and, since 26 Frostmonth, another chair.
 
 **THE UNDERCROFT** — Where Vaelen intends to do it. Beneath the Organum, the convergence: tuning spires and runic spheres where all eight Anchors can be reached at once. *"What I have been planning to do under the Organum."* The party does not see it until Book Four.
 
@@ -152,9 +162,11 @@ Long, grey, three floors and a basement. **Does not appear on public plans of th
 ### People
 - **Casimir Vaelen** — see Vol III §A.3. Kind, honest, correct about the exhaustion, wrong about the question mark.
 - **The Dread Arbiter** — the Arbiterium's enforcement hand; has a column in the field with a writ for Kaelen and everyone who has sailed with him.
-- **The Prior** *(counting-house, Port Cantabile — Organum's man on the Coast)* — kept the receiving-book in his own hand. Dead or taken by Book Two's end; his book is Sable's.
-- **[PROPOSED] Deputy Registrar Halloway** *(f, 40s)* — Runs third-floor Assignment. Knew Sable. Was fond of her. Will not help her, will not raise the alarm, and will stand in a corridor and let her pass and then go back to her desk and be unable to work for the rest of the day. The Organum is staffed entirely by people like this and that is why it functions.
-- **[PROPOSED] the mole in Severin Ashe's household** — reads Vaelen's correspondence aloud to the High Patriarch as revelation. Vaelen *has never discouraged this.* Whoever it is should turn out to be someone who thought they were doing a kindness.
+- **The Prior** *(counting-house, Port Cantabile — Organum's man on the Coast)* — kept the last of the receiving-book in his own hand. Dead or taken by Book Two's end; his book is Oona's.
+- **Deputy Registrar Hester Vell** *(once proposed here as Halloway; Book Three Ch 6)* — Runs third-floor Assignment. Knew Sable. Was fond of her. Will not help her, will not raise the alarm, and will stand in a corridor and let her pass and then go back to her desk and be unable to work for the rest of the day. The Organum is staffed entirely by people like this and that is why it functions.
+- **Canon Placidus Sorell**, the mole in Severin Ashe's household *(Book Four Ch 6; dead 25 Frostmonth 419)* — read Vaelen's correspondence aloud to the High Patriarch as revelation. Vaelen *has never discouraged this.* He thought he was doing a kindness.
+
+> **SPOILERS: the ending.** Hester Vell sees Sable from her window on the second floor, and comes down, and goes with the Choir, on the Longest Night, and Ambrose the coffee-man with her, his urn on his back (Book Four Ch 11). Both are dead on the west road, ninety miles out (Book Five Ch 14). Registry Square lost about a hundred and forty-seven people in the first hours of the dead hour, and fifty-three got away. The city's bellows have nobody to tread them.
 
 ### Hazards
 Not monsters. **Paperwork, recognition, and carpet.** A severed access key does not change a face. A clerk who knew you fifteen years ago. A receipt with your handwriting on it. A door that opens to a Signature you no longer match.
@@ -164,8 +176,8 @@ Flat, procedural, euphemistic. *Incomplete draw, Schedule F.* *Restorative admin
 
 ### Hooks
 1. The coffee stall. Sixty years. The man who runs it has served the staff of the Hall of Carriage every morning and has never once asked what they do.
-2. Halloway in the corridor.
-3. The third tray, and the fact that 432 is more than 2.
+2. Hester Vell in the corridor. *(DONE, Book Three Ch 6.)*
+3. The third tray, and the fact that 432 is more than 2. *(DONE: 395 and 1.)*
 4. Vaelen asks to meet, politely, by letter, delivered correctly, to a ship.
 5. The undercroft heard through a floor by someone who does not know what they are hearing.
 
@@ -182,29 +194,31 @@ Volume II's Archipelago entry was written blind and is wrong in its particulars.
 | Six islands strung with rope bridges | A **cliff town** above a harbour, climbed by the **Salt Stair** in six wet flights, with numbered **landings** (first through sixth) and shops on them |
 | "Compact-Chair Isolde Fenn," forty-one captains | **Oona Salt, the Harbour-Queen**, in an admiral's coat; the **Free Captains**; the **Articles** |
 | Generic corsair governance | Governance *is* the **Articles**, read aloud in a flat voice and enforced by **the drop** from the derrick on the Mole-head |
-| "Cosimo Pell, broadsheet-man" | Keep as **[PROPOSED]**; not contradicted, not attested |
+| "Cosimo Pell, broadsheet-man" | Keep as **[PROPOSED]**, but not as "Pell" if he ever comes into a book: the drowned Pell of Book Two Ch 4 speaks through Kaelen, and must not have a cousin |
 | Reef-readers as the central trade | The central trade is **salvage, pilotage, and vox-bottles** |
 
 Keep from Vol II: the reefs sing and change key with the tide; shanties encode navigation; the dialect; hazards 1–3.
 
 ### The town as written
 - **The Long Mole** — the harbour arm. At its head, **the derrick** and the **Mole-bell**, rung once for the dead when they go in the water.
-- **The Salt Stair** — six wet flights up the cliff, lit at night as a zigzag of small gold points. Shops on the landings. At the top, the **counting-house** (the Organum's).
+- **The Salt Stair** — six wet flights up the cliff, lit at night as a zigzag of small gold points. Shops on the landings. At the top, the **Flambeaux counting-house**.
 - **The Lantern Yard** — lower town. Hesper's four houses. Where the first vox-bottle was opened.
 - **The Cay** — out past the harbour mouth. Burial ground; children are buried in earth there.
 - **The mast-tower** — skyship mooring, sixty feet of iron rungs.
-- **Wendmere** — the drowned town, with the sunken **Chime** that rang in threes for six years and has now stopped.
+- **Wendmere** — the drowned town, with the sunken **Chime** that rang in threes for six years and has now stopped. The Coast knows its habit: it goes quiet when a ship sails out toward it. *It stops to listen* (Hesper; ruled 30 Dec 2026).
 - **Cape Dissonance** — forty miles south. The trench. The lip.
 
 ### The Free Captains and the Articles
 Law on the Rust Coast is a numbered list, read aloud, applied without discretion, in the voice you'd use for a tide-table.
 
+- **The First** *(canon, Book Two Ch 7)* — *No captain shall leave a hand in the water while the ship can bear the weight.* Amended in the Harbour-Queen's hand, 11 Frostmonth 414: *or until she cannot.*
+- **The Ninth** *(canon, Book Two Ch 1)* — a vessel making the harbour under no hand is boarded by the Harbour's people and no other, and what is found aboard her belongs to the Harbour.
+- **The Tenth** *(canon, Book Two Ch 1)* — if what is found aboard her is still hungry, the Ninth is void and the Harbour disclaims all interest.
 - **The Twelfth** *(canon)* — theft from the Harbour's own pocket. A different crime, and it carries **the drop**.
 - **The Sixteenth** *(canon)* — what lies below the tide-mark belongs to whoever brings it up. The Harbour takes a fifth. *The sea takes what it likes, and no court on this coast will hear a complaint against it.*
-- **[PROPOSED] The First** — a captain's word at sea is absolute and ends at the tide-mark.
 - **[PROPOSED] The Fourth** — no man is held to a debt his captain contracted without him.
-- **[PROPOSED] The Ninth** — a ship that takes aboard a Rust Coast crew takes aboard their dead.
 - **[PROPOSED] The Twenty-First** — no bottle may be opened within the harbour.
+- **[PROPOSED], numbers open** (the First and the Ninth are taken, above) — a captain's word at sea is absolute and ends at the tide-mark; a ship that takes aboard a Rust Coast crew takes aboard their dead.
 
 **Oona Salt.** Fifty-six, built like a capstan, admiral's coat, reads executions in the same voice as the tide-tables. Cannot sing — a voice like a cable running out over a fairlead — and has never tried in public in fifty-six years. Her brother Merret was a pilot, lost off Wendmere, and his bottle was held back by a dealer because *his sister would pay more.* She hanged the dealer under the Twelfth and did not nod to anybody; she put her hand flat on his chest, the way you fend a boat off a quay, and pushed.
 
@@ -213,7 +227,7 @@ A town drowned by the trench. Its bell — the **Chime** — rang in threes for 
 
 The party broke it to get a lift-tank.
 
-The bell is silent. The Hush is coming up the tower. It is very quiet, and very kind, and it does not hurt, and it goes on. **This is the single heaviest unpaid debt in the series and the books should not let anyone off it.**
+The bell is silent. The Hush is coming up the tower. It is very quiet, and very kind, and it does not hurt, and it goes on. **This is the single heaviest unpaid debt in the series and the books should not let anyone off it.** *(One line is owed, to Oona or Vane, before the pipe is cut: ruled 30 Dec 2026.)*
 
 ### Hooks
 1. The Mole-bell rung once, for someone nobody can name.
@@ -228,6 +242,6 @@ The bell is silent. The Hush is coming up the tower. It is very quiet, and very 
 
 **Volume II §III.6 (Tempest Archipelago)** — superseded for Port Cantabile's layout and governance by Book Three above. Reef acoustics, velocity hazards and dialect survive.
 
-**Volume II, Class II–IV bestiary** — unaffected, but note the taxonomy correction in §1.7: nothing produced by the Hush belongs in the Cacophony classes. **Move from the Cacophony list:** the quiets, mimics, and anything described as kind.
+**Volume II, Class II–IV bestiary** — unaffected, but note the taxonomy correction in §1.7: nothing produced by the Hush belongs in the Cacophony classes. **Move from the Cacophony list:** the quiets. Mimics stay Cacophony, even in a bottle.
 
 **Volume I §III.8 (the Rift)** — "rendering yards" and "Grade V" vocabulary retired per Vol III; the Quiet, the Morning Refusal and line-talk all stand, and are now understood to be the eastern face of the Hush.

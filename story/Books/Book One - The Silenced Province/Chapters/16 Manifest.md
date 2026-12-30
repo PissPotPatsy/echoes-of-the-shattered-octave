@@ -12,7 +12,7 @@
 
 Vane had spent the night doing sums, which was not his trade, and doing them badly.
 
-Twenty-one survivors out of a town of four hundred. Nine children. Two hundred gallons of water for thirty-odd people. Eleven feet of deck-plank pulled up and thrown overboard with a man in it. Four hundred and thirty-two crates' worth of somebody else's people in the hold, twelve crates to a load, eleven loads, and a number underneath all of it that he had refused to total since the first night out of Oakhaven and which had been totalling itself anyway, quietly, in the back of his skull, the way a leak fills a bilge.
+Twenty-one survivors out of a town of four hundred. Nine children. Two hundred gallons of water for thirty-odd people. Four planks and five feet of beam pulled up and thrown overboard with a man in them. Twelve crates of somebody else's people in the hold, the last of eleven loads, and a number underneath all of it that he had refused to total since the first night out of Oakhaven and which had been totalling itself anyway, quietly, in the back of his skull, like a leak filling a bilge.
 
 He was at the stern rail with the empty bottle when Mags put a hand on his shoulder and pointed down the mast-ladder.
 
@@ -46,7 +46,7 @@ She stood with one hand still on the rung and looked down the length of the hold
 
 She went along the stacks reading the stencils. Then she knelt at the third crate, the open one, and looked at the tags on their strings without touching a single sphere, and read them out under her breath the way a woman reads a shelf of preserves in her own larder.
 
-"Forty thousand, one hundred and one, in the next stack: Ivo Renn, forty-one, cooper, of Ashlane; his wife was taken within the hour, and the Office kept her. Forty-one thousand and nine, Ketter Dell, nineteen, fuller's apprentice, who said he was twenty. Forty-one thousand and twelve. Forty-one thousand and thirteen — those are the Aldritch brothers, they came in holding hands and the clerk had to write the second one's details twice because the ink ran." Her voice did not change at all. "Forty thousand nine hundred and ninety-one. That is Mirren Salk, twenty-six, wheelwright's widow. She was carrying her husband's coat and they let her keep it as far as the door."
+"Forty thousand, one hundred and one, in the next stack: Ivo Renn, forty-one, cooper, of Ashlane; his wife was taken within the hour, and the Office kept her. Forty thousand, one hundred and nine, Ketter Dell, nineteen, fuller's apprentice, who said he was twenty. Forty-one thousand and twelve. Forty-one thousand and thirteen — those are the Aldritch brothers, they came in holding hands and the clerk had to write the second one's details twice because the ink ran." Her voice did not change at all. "Forty thousand nine hundred and ninety-one. That is Mirren Salk, twenty-six, wheelwright's widow. She was carrying her husband's coat and they let her keep it as far as the door."
 
 "You've got the book open," said Vane. His voice came out wrong. "You're reading it off the book."
 
@@ -70,9 +70,9 @@ He had known the question was coming since the mast-ladder. He had known it, if 
 
 The murmur went on around them in the straw.
 
-"Eleven consignments between Greenleaf of 417 and Leaffall of this year," she said. "Twelve crates, then sixteen, then twenty-four and twenty-four and twenty-four and twenty-four; the carriage office increased your load after the fourth run because you had not complained about the noise. There is a note to that effect in the file. It says: *carrier OK-114 is reliable and does not ask questions.*"
+"Eleven consignments between Greenleaf of 417 and Leaffall of this year," she said. "Twelve crates, then sixteen, then twenty-four and twenty-four and twenty-four and twenty-four. Four to a crate, at first, bedded like eggs. The carriage office increased your load after the fourth run because you had not complained about the noise; and this summer it stopped wasting straw. Thirty-six. There is a note about you in the file. It says: *carrier OK-114 is reliable and does not ask questions.*"
 
-Vane put his hand out and found a crate and sat down on it.
+Vane put his hand out behind him and found a crate and sat down on it.
 
 "I want to do something for you," said Sable, "and I want you to understand before I do it that it is not a kindness, and that I have thought about it for the whole of the climb up your ladder, and that I am going to do it anyway."
 
@@ -92,15 +92,15 @@ Vane sat on a crate in his own hold with an empty bottle in his hand and looked 
 
 The Bound Ledger came round in front of her and opened itself, and she did not look at it.
 
-"Entry thirty-nine thousand, eight hundred and two," said Sable. "Corwin Aye. Fifty-three. Cooper of the Ashlane, and a good one; there is a barrel in the Moot-house cellar with his mark burned into the head and it has not leaked in nineteen years. Taken on the fourth day of the harvest, in the ninth hour. He was pressed in the second room because the first room had a queue. What he said at the door was: *will I be able to keep my hands?*" She paused exactly long enough. "He carried in the second consignment, Captain. Your sixteen crates. He was in your hold for eleven days."
+"The numbers do not run by day, Captain," said Sable. "They were given out a month before the first drill, off the census, street by street. Every one of them had a number before anybody knocked. Entry thirty-nine thousand, eight hundred and two. Corwin Aye. Fifty-three. Cooper of the Ashlane, and a good one; there is a barrel in the Moot-house cellar with his mark burned into the head and it has not leaked in nineteen years. Taken on the fourth day of the harvest, in the ninth hour. He was pressed in the second room because the first room had a queue. What he said at the door was: *will I be able to keep my hands?*" She paused exactly long enough. "He carried in the second consignment, Captain. Your sixteen crates. He was in your hold for eleven days."
 
 Vane did not move.
 
-"Entry forty thousand, nine hundred and ninety-one. Mirren Salk. Twenty-six. Wheelwright's widow, of the Bell Yard, four months a widow when the drills came. Taken on the ninth day. She was carrying her husband's coat over her arm and she asked whether she might keep it, and the clerk said that she might, and it was taken off her at the door of the pressing room and put in a bin with eleven hundred other coats." Sable's voice stayed perfectly flat. "She is in the stack behind you. Fourth consignment."
+"Entry forty thousand, nine hundred and ninety-one. Mirren Salk. Twenty-six. Wheelwright's widow, of the Bell Yard, four months a widow when the drills came. Taken on the ninth day. She was carrying her husband's coat over her arm and she asked whether she might keep it, and the clerk said that she might, and it was taken off her at the door of the pressing room and put in a bin with eleven hundred other coats." Sable's voice stayed perfectly flat. "She is in the stack behind you. This consignment. The eleventh."
 
 The lantern hissed.
 
-"Entry forty-one thousand and six," said Sable. "Annet Sowerby. Six years old. Daughter of Hesper and Tam Sowerby of the Cloister road. Taken on the eleventh day, in the hour after noon, with the rest of the little ones from the Cloister of the Lost Choir, because the Office had a requisition for small clear voices and the Cloister had forty-one of them in a choir under one roof." A beat. "She was third in the line. She would not let go of the hand of the boy in front of her, and rather than make a scene in front of forty children, the proctors took the two of them into the room together and pressed them in the same hour. I wrote both entries. Hers is legible. His is not, because my hand had begun to shake by then, and I have never been able to read the surname since, and there is no one left in this city to ask."
+"Entry forty-one thousand and six," said Sable. "Annet Sowerby. Six years old. Daughter of Lamorna and Tam Sowerby of the Cloister road. Taken on the eleventh day, in the hour after noon, with the rest of the little ones from the Cloister of the Lost Choir, because the Office had a requisition for small clear voices and the Cloister had forty-one of them in a choir under one roof." A beat. "She was third in the line. She would not let go of the hand of the boy in front of her, and rather than make a scene in front of forty children, the proctors took the two of them into the room together and pressed them in the same hour. I wrote both entries. Hers is legible. His is not, because my hand had begun to shake by then, and I have never been able to read the surname since, and there is no one left in this city to ask."
 
 Vane heard, from somewhere very close by, the sound of a man's breath going out of him and not coming back in.
 
@@ -138,7 +138,7 @@ Vane turned the empty bottle over in his hands.
 
 "Aye." He set the bottle down on a crate. "Well. I'm a smuggler, and smugglers don't do sums we like the look of. We do the one in front of us and then we do the next one." He wiped his mouth with the back of his hand. "You'll want the press moved. It'll be iron and brass and a stone bed under it, I should think, and bolted, and you'll not carry it out under your arm with a broken wing. That's a ship's job. That's my job."
 
-Sable looked at him for a moment.
+Sable considered this.
 
 "Your ship is down by the head and overloaded and there are twenty-one refugees and nine children on her deck," she said.
 
@@ -166,7 +166,7 @@ The archivist of the Silent Veil stood in the hold of a smuggler's skyship for a
 
 Then she got down on her knees in the straw — awkwardly, one-handed, with her ribs and her face and her arm — and leaned in until her mouth was a hand's width from the pine of the third crate, and the Ledger came down and hung beside her head, and she said, in the flat clear voice of a woman reading a will:
 
-"Annet Sowerby. You are six years old. Your mother is Hesper and your father is Tam, and you live on the Cloister road, and you sang alto in the little choir under Mistress Dray, and you would not let go of the hand of the boy in front of you." She stopped, and her voice did not change, but she put her hand flat on the wood. "You are entry forty-one thousand and six. You are not lost. You are *filed*. And I am four miles from the place where they put you in there, and I am coming with the ship."
+"Annet Sowerby. You are six years old. Your mother is Lamorna and your father is Tam, and you live on the Cloister road, and you sang alto in the little choir under Mistress Dray, and you would not let go of the hand of the boy in front of you." She stopped, and her voice did not change, but she put her hand flat on the wood. "You are entry forty-one thousand and six. You are not lost. You are *filed*. And I am four miles from the place where they put you in there, and I am coming with the ship."
 
 Inside the crate, quite close, a small voice said:
 

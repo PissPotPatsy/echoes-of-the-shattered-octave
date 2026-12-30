@@ -1,7 +1,7 @@
 # ECHOES OF THE SHATTERED OCTAVE
 ## Book Two: *The Great Discord*
 
-*Draft in progress — Part One: The Rust Coast, Chapters 1–3.*
+*Part One: The Rust Coast, Chapters 1–3 (draft, revised 30 Dec 2026). Canon is in the Series Bible.*
 
 ---
 
@@ -48,7 +48,7 @@ The Mole had gone quiet. Forty people — dockhands, net-women, two of Hesper's 
 
 "Harbour-Queen—"
 
-"Article the Ninth. Teague, gaffs and lanterns and the long hooks, and nobody steps aboard until I do." She was already shrugging out of the admiral's coat, because you do not board in good wool. "And send up the Mole for Hesper's cousin, the deaf one. Mabb! Where's Mabb?"
+"Article the Ninth. Teague, gaffs and lanterns and the long hooks, and nobody steps aboard until I do." She was already shrugging out of the admiral's coat, because you do not board in good wool. "Mabb! Where's Mabb?"
 
 "Here, missus."
 
@@ -102,7 +102,7 @@ What works is iron and cold water and about four people who do not panic.
 
 ---
 
-She counted thirty-one aboard when she started down the ladder, which was the last number she heard for a while.
+She counted four behind her when she started down the ladder, which was the last number she heard for a while.
 
 Four steps down, the world went off.
 
@@ -120,7 +120,7 @@ The thing in the middle was sitting too.
 
 It is hard to say what a quiet looks like, because the eye does with them what the ear does: it invents. Oona's eye gave her a shape about the size of a seated man, low and wide and wet, grey-blue, folded over itself like a tongue, with a sort of fringe along its underside that moved. It had no face that she could find. At its centre, where a belly would be, it was faintly, horribly warm — you could feel that from six feet, a bath-water warmth coming off it — and the warmth was Mellis Crane's and ten other people's and had been going in for eleven days.
 
-In front of it, tipped on their sides in a row, were eleven blue glass bottles with their wax seals broken.
+In front of it, tipped on their sides in a row, were eleven blue glass bottles, and the wax was broken on the nearest of them.
 
 *Vox-bottles*, Oona thought, with a clarity that surprised her. *They did find something out there. They found a case of bottles on the trench lip and they brought it home and somebody opened one to see whose it was.*
 
@@ -148,7 +148,9 @@ Nineteen sovereigns of Aether-Glass went into a thing out of the Rift and did pr
 
 So she used the boat.
 
-She took Teague by the arm and put the point of the boat-hook in his hands against the seacock housing under the sole-boards, and he looked at her as though she were mad, and then he understood, because Teague had been on the water since he was six.
+She took Teague by the arm and set the point of the boat-hook against the seacock housing under the sole-boards, and he did not so much as glance at it. He was looking past her at Colm, who was his brother's boy, and at the wet grey fringe going up over Colm's belt, and then he let the hook hang and started, and he was a strong man and a stride past her before she got him by the scruff. She turned his head round, as you would a horse's, until the seacock was what he was looking at, and she held it there. There was no way in the world to tell him why. There was no way to tell him she was sorry, either, and she would have given the coat for it. She felt the cords of his neck working under her palm.
+
+Then he shut his eyes, and opened them, and set his feet, because Teague had been on the water since he was six.
 
 He broke out the seacock with the butt of the hook.
 
@@ -164,11 +166,11 @@ It came back all at once, and it was the loudest thing she had ever heard.
 
 ---
 
-They lost Colm Teague — Teague's nephew, which she had known and had still sent him down the ladder, and would be carrying up the Mole in front of his uncle for the rest of her life.
+They lost Colm Teague. She had known whose nephew he was and had still sent him down the ladder, and she would be carrying that up the Mole in front of his uncle for the rest of her life, along with the feel of the back of his neck.
 
 They lost two of the *Bitter Nancy*'s crew in the first hour on the stones, and a third that night. Mellis Crane lived and never went aboard anything again. Of the rest, four would be all right in a season and three would not: the quiet had been in that hold eleven days and there were things in a person that go cold and do not come back warm.
 
-And at eight in the morning Oona Salt sat on a bollard on the Long Mole with wet legs and an empty coach gun across her knees, and looked at eleven blue glass bottles laid out on a tarpaulin in a row, and the one at the end with its wax broken and its paper label still legible.
+And at eight in the morning Oona Salt sat on a bollard on the Long Mole with wet legs and an empty coach gun across her knees, and looked at eleven blue glass bottles laid out on a tarpaulin in a row, and the one at the end with its wax still whole and its paper label still legible.
 
 The label said, in a Cantabile scribe's careful hand:
 
@@ -211,7 +213,7 @@ Then she got up off the bollard, and picked up the admiral's coat, and put it on
 
 ---
 
-It had taken them eleven days to come four hundred miles, which is a thing you can do in nine hours in a healthy ship.
+It had taken them eleven days to come four hundred miles, which is a thing you can do in nine hours in a healthy ship with a gale behind you, and in four days without one.
 
 They had done it in hops: forty miles and down, patch, pump, forty miles and down. Pennick had turned the number-three tank into a religion — a clip, a gasket, two hours of coaxing, a prayer, forty more miles — and twice they had come down in country where Vane had been genuinely unsure whether the people who came out of the trees would bring water or knives. Once it had been both.
 
@@ -261,19 +263,19 @@ Vane put his hands in his pockets.
 
 "Then you've nothing I want," said Oona Salt, "and a tank is a hundred and ten sovereigns of drift-glass on a dead market, Captain, and the yard is Harbour property, and I am a woman with a dead boy on this Mole this morning and no patience at all."
 
-He had known all of it was coming. He had worked through the whole conversation three times in eleven days, at the wheel, at night, over the Verdant Pilgrimage, and he had arrived at the same place every time, which is the place you arrive at when you have nothing to trade: you have to give them a thing they want more than money.
+He had known all of it was coming. He had worked through the whole conversation three times in eleven days, at the wheel, at night, over the Verdant Pilgrimage, and he had arrived at the same place every time. When you have nothing to trade, you have to give them a thing they want more than money.
 
 "There's a war coming," said Vane.
 
 "There's always—"
 
-"Not like this one." He took it out of his coat: a sheet of paper, folded in four, in a young engineer's careful hand. A fair copy of a fair copy. "That's a transcript of an Arbiterium cover-sheet dated eight months before the Dawning Spire broke, and it says the Rite of Pure Unison was never about fuel. It says an Anchor will give up its law if you convince it that somebody's taken over the singing, and that Sol-Luminary was the trial, and that the method transfers to the other seven." He held it out. "There's a courier running east with the order for the full attempt in his hand. When that gets read out in front of the Consortium's seven chairs and the High Patriarch, the Synod comes apart, and every coast on this continent is on fire by midwinter."
+"Not like this one." He took it out of his coat: a sheet of paper, folded in four, in a young engineer's careful hand. A fair copy of a fair copy. "That's a transcript of an Arbiterium cover-sheet dated fourteen months before the Dawning Spire broke, and it says the Rite of Pure Unison was never about fuel. It says an Anchor will give up its law if you convince it that somebody's taken over the singing, and that Sol-Luminary was the trial, and that the method transfers to the other seven." He held it out. "There's a courier been running east with a black-ribbon writ for five years, and my scribe and my engineer have put that beside this, and there's only one order the old man would seal like that. When that gets read out in front of the Consortium's seven chairs and the High Patriarch, the Synod comes apart, and every coast on this continent is on fire by midwinter."
 
 Oona Salt did not take the paper.
 
-"And why," she said, "would the Harbour-Queen of Port Cantabile want to know that four days before the Church does?"
+"And why," she said, "would the Harbour-Queen of Port Cantabile want to know that before the Church does?"
 
-"Because you've got eleven weeks to decide which end of the rope you're holding," said Vane, "and I'm giving them to you for a lift-tank."
+"Because you've got seven weeks to decide which end of the rope you're holding," said Vane, "and I'm giving them to you for a lift-tank."
 
 ---
 
@@ -291,7 +293,7 @@ She gave him a job instead, which he had expected, because nobody on this coast 
 
 Vane stopped.
 
-"The *Seraph's Gale*," she said. "Synod packet-boat, forty-one, went into the reef in the gale of '16 with four tanks in her belly and nobody's been able to get at them, because the Sunken Carillon is a flooded bell-tower with a siren in it and the last two crews that went never came back up. I have been looking at those tanks for three years." She let it sit. "Bring me two. Keep one. Debt cleared, bench free, and I'll have you off my coast in four days with a full set."
+"The *Seraph's Gale*," she said. "Synod packet-boat, forty-one, went into the reef in the gale of '16 with four tanks in her belly and nobody's been able to get at them, because the Sunken Carillon is a flooded bell-tower with a siren in it and the last two crews that went never came back up. I have been looking at those tanks for three years." She let it sit. "Bring me three. Keep one. Debt cleared, bench free, and I'll have you off my coast in four days with a full set."
 
 "You said the last two crews didn't come up."
 
@@ -319,7 +321,7 @@ He went up the Mole with his hands shaking and put them in his pockets so the cr
 
 *Three days. We dive the Chime for tanks. Then she clears the debt.*
 
-Mags looked at him for a moment.
+Mags thought about that.
 
 *The Chime ate the Hollis brothers.*
 
@@ -331,7 +333,7 @@ Mags looked at him for a moment.
 
 She let that stand just long enough to be a comment, which was her entire conversational style, and then signed: *The farmers?*
 
-That was the thing he had been carrying up the Mole underneath the rest of it, and he let himself look at it properly for the first time.
+He had been carrying that up the Mole underneath the rest of it, and he let himself look at it properly for the first time.
 
 Twenty-one people from Oakhaven: nine children, Nell Carder, Hetty Bram, old Bettany, a Tanner cousin, Lissa Merrow with no hands, and the rest. They had been on his deck for twenty days. They had watched a town go under a wood and a man grow into the foredeck, and two of the children had stopped talking entirely, and there was nowhere in the Reach to put any of them back.
 
@@ -349,7 +351,7 @@ Mags signed: *And the Cantor?*
 
 Kaelen came down the ladder at noon with his coat on in warm weather and his collar up, which told anybody who had been watching him for twenty days exactly where the tideline had got to.
 
-He stood on the Long Mole in the sun and looked at the harbour: the fans of coral green under the water, the carillon rigging on the moored ships — Cantabile boats carry a bar of little bronze tubes at the shroud-head, which the wind plays, which is beautiful and which inland people find horrifying — and the Salt Stair going up the cliff in six flights with the Lantern Yard halfway and the Church's counting-house at the top.
+He stood on the Long Mole in the sun and looked at the harbour: the fans of coral green under the water, the carillon rigging on the moored ships — Cantabile boats carry a bar of little bronze tubes at the shroud-head, which the wind plays, which is beautiful and which inland people find horrifying — and the Salt Stair going up the cliff in six flights with the Lantern Yard at the foot of it and the Church's counting-house at the top.
 
 "Engineer," said Sable, beside him. "Don't say anything."
 
@@ -371,11 +373,11 @@ Kaelen looked down at his left hand.
 
 ---
 
-Lyra came off the ship last, with Bettany's hand under her elbow, and stood on the Long Mole and looked at the sea for a long time without saying anything, because she had never seen it, and because of what was lying under a sail twelve feet away.
+Lyra came off the ship last, with Bettany's hand under her elbow, and stood on the Long Mole and said nothing for some time, because she had never seen the sea, and because of what was lying under a sail twelve feet away.
 
 She went over to it.
 
-Nobody stopped her. The Mole crew had got the body up and nobody had yet decided where it was going, and a Harbour-Queen with a morning like hers had six other things on her hands, and the upshot was a nineteen-year-old on a tarpaulin in the sun with his uncle sitting on a bollard beside him not doing anything at all.
+Nobody stopped her. The Mole crew had got the body up and nobody had yet decided where it was going, and a Harbour-Queen with a morning like hers had six other things on her hands, and the upshot was a nineteen-year-old under a sail in the sun with his uncle sitting on a bollard beside him not doing anything at all.
 
 Lyra Ashgrove knelt down on the stone.
 
@@ -387,11 +389,11 @@ Lyra Ashgrove knelt down on the stone.
 
 "Then everybody is guessing," said Lyra, in a voice like a torn sheet, "because nobody down there has ever come back to tell us, and in my town we sing the ones we're not sure about twice."
 
-And she sang the first part of the office on the Long Mole at Port Cantabile in front of ninety strangers, badly, in a voice six weeks ruined, in a harbour where no one had sung out of doors in four years.
+And she sang the first part of the office on the Long Mole at Port Cantabile in front of ninety strangers, badly, in a voice three weeks ruined, in a harbour where no one had sung out of doors in four years.
 
 It cost her. Bettany got her under the arms at the end of the second part and sat her down on the stone with her head between her knees, and there was blood at the corner of her mouth again, and Kaelen came across the Mole very fast and then stopped dead six feet away because she put her hand up without lifting her head.
 
-It also did something nobody expected, which Vane understood about four seconds before anyone else and which made him want to sit down.
+It also did something nobody expected. Vane felt it coming about four seconds before anyone else, and wanted to sit down.
 
 Every rigging-chime in the harbour answered her.
 
@@ -401,7 +403,7 @@ Ninety people on the Long Mole went absolutely silent.
 
 Then Teague, who had not moved in an hour, put his face in his hands.
 
-And on the second-from-top flight of the Salt Stair, far up the cliff, in a shuttered room above a shop that had not opened in nine days, something that had been waiting very patiently for a week heard a Cantor's voice come up off the harbour — and stopped waiting.
+And on the top flight of the Salt Stair, far up the cliff, in a shuttered room above a shop that had not opened in nine days, something that had been waiting very patiently for a week heard a Cantor's voice come up off the harbour — and stopped waiting.
 
 
 ---
@@ -422,19 +424,23 @@ The Salt Stair went up the cliff in six flights, and every flight was forty-one 
 
 Kaelen counted them on the way up because counting was a thing to do with the part of his head that had been telling him, since the Mole, that his arm had begun to ring along with something out past the Cay and had not stopped.
 
-Four feet wide. Cut into the rock, with a gutter down the middle that ran all day with the overflow of the cistern at the top, so that the stone was green and slick and the whole thing smelled of salt and soap. On the left, the cliff. On the right, a rail of iron stanchions and two strung cables, and beyond that a drop that started at thirty feet on the first flight and finished at a hundred and ninety at the sixth.
+Four feet wide. Cut into the rock, with a gutter down the middle that ran all day with the overflow of the cistern at the top, so that the stone was green and slick and the whole thing smelled of salt and soap. On the left, the cliff. On the right, a rail of iron stanchions and two strung cables, and beyond that a drop that started at thirty feet on the first flight and finished at a hundred and ninety at the sixth. The cliff leaned out over the upper flights, so that they lost the sun at noon, and the landings kept their lanterns lit all day.
 
-At the head of each flight, a landing: a flat place the size of a small room with a lantern on a hook, a washing line, and usually a shop cut back into the rock. Rope and tar on the first. A bottle-dealer on the second, shuttered nine days. On the third, a chandler with a diving-helm in the window that had been new in his grandfather's time.
+At the head of each flight, a landing: a flat place the size of a small room with a lantern on a hook, a washing line, and usually a shop cut back into the rock. Rope and tar on the first. A bottle-dealer's on the second, with a chalked cross on the door and nobody behind it. On the third, a chandler. On the fifth, a suit-maker with a diving-helm in the window that had been new in his grandfather's time.
 
-They were going to the chandler, which is a very boring reason to be on a staircase.
+They were going to the suit-maker, which is a very boring reason to be on a staircase.
 
 "Three suits," Vane had said. "And weight-belts, and forty fathom of air-pipe, and a bellows crew, and don't let him tell you the brass is from Fortis because it never is."
 
-Kaelen went up with Mags, because Mags could carry more one-armed than most men could with two; with Tobiah Marsh, because Tobiah had asked and Kaelen had not been able to think of a reason to say no; with Sable, who wanted the shuttered shop on the second landing; and with Coll Madder, who came because somebody had to carry rope and because he had been on a ship for twenty days with a wife and a newborn and had asked, very politely, whether he might walk somewhere.
+Kaelen went up with Mags, because Mags could carry more one-armed than most men could with two; with Tobiah Marsh, because Tobiah had asked and Kaelen had not been able to think of a reason to say no; with Sable, who wanted the shuttered shop on the sixth landing; and with Coll Madder, who came because somebody had to carry rope and because he had been on a ship for twenty days with a wife and a newborn and had asked, very politely, whether he might walk somewhere.
 
-Coll Madder was thirty-four. He had a daughter nineteen days old who had been hummed into the world through a clay jar.
+He was counting as well. It took Kaelen most of a flight to hear it, half a step behind his own count and under the breath, and when Coll saw that he had been overheard he went red to the neck.
 
-That is the whole of what matters about him and Kaelen would have it in his head for years.
+"It's for the baby," he said. "I said I'd tell her how many. The rope man says two hundred and forty-six." He went up three more, being an honest man, and thinking about it. "She'll not want to know for a bit."
+
+Coll Madder was thirty-four. He had a daughter not yet a month old who had been hummed into the world through a clay jar.
+
+That is very nearly the whole of what matters about him, and Kaelen would have it in his head for years.
 
 ---
 
@@ -452,9 +458,11 @@ So the first thing came down on them while every face was tilted.
 
 It was a crate of ballast-stone, about a hundredweight, and it came off the landing edge twelve feet above them and it had been aimed at the middle of the line, which was Mags. She did not see it and she did not hear it. Kaelen hit her in the shoulder with his hip and took them both into the cliff-wall, and the crate went past his back close enough to take the skin off two knuckles and burst on the step behind, and the stone of it went down the stair in a clattering rush, and then there were men.
 
-Six from below, coming up fast.
+Five from below, coming up fast.
 
-Two from the landing above, coming down.
+Three from the landing above, coming down.
+
+The five went by Coll Madder as if he had been a lamp-bracket. He had put his face to the cliff with his rope on his shoulder, the way anybody would.
 
 ---
 
@@ -472,7 +480,7 @@ The first man up the stair came into it at a run with a fish-knife low, and Kael
 
 The second one did the sensible thing and went under.
 
-He was not a soldier. None of them were. They were dock-men and bottom-crew, five of them with knives and gaffs and one with a boarding axe, and they fought like men who have won fights by weight and surprise in places where nobody has anywhere to go. This one went down on his hands and came in low under the glass to take Kaelen's legs, which would have worked on a drier step and nearly worked on this one; Kaelen's boot went out from under him in the gutter, and he came down on his bad ribs on the stone edge and felt something in his chest go from mended to not.
+He was not a soldier. None of them were. They were dock-men and bottom-crew with knives and gaffs, and they fought like men who have won fights by weight and surprise in places where nobody has anywhere to go. This one went down on his hands and came in low under the glass to take Kaelen's legs, which would have worked on a drier step and nearly worked on this one; Kaelen's boot went out from under him in the gutter, and he came down on his bad ribs on the stone edge and felt something in his chest go from mended to not.
 
 Mags Tennant killed that man with a belaying pin.
 
@@ -482,7 +490,7 @@ She had come off the wall while Kaelen was going down, and she had one arm and n
 
 Above them, Sable said, "Article the Twelfth."
 
-She said it in the flat clear voice of a woman reading a will, up the stairwell, into the dark landing where two more were coming down.
+She said it in the flat clear voice of a woman reading a will, up the stairwell, into the dark landing where three more were coming down.
 
 "Nothing is to be lifted off a vessel lying on the Harbour's bench. You all signed the Articles; every man on this coast signs them at fourteen. That ship is on the Harbour-Queen's bench as of this morning and her cargo is Harbour business, and what you are doing is not theft, it is theft *from the Harbour*, and it carries the drop."
 
@@ -490,7 +498,7 @@ One of them hesitated.
 
 Kaelen felt it happen above him — a man's weight changing on a step — and understood in that half-second two things about the archivist that he had not previously bothered to put together: that she could not fight at all, and that she had just done the only useful thing available to her, which was to make one man in eight think about a rope.
 
-Then the other one shoved past the hesitator and came down three steps at a time with a gaff.
+Then one of the others shoved past the hesitator and came down three steps at a time with a gaff.
 
 Tobiah Marsh got in front of her.
 
@@ -512,15 +520,15 @@ Every structure fails where the load finds it. The Salt Stair's rail was a hundr
 
 The stanchion came out of the rock.
 
-He went backward with it into the cliff-face and brought eleven feet of cable rail down off three posts, and the two men coming up on the outside of the stair — the axe and the gaff — went out into the air with it.
+He went backward with it into the cliff-face and brought eleven feet of cable rail down off three posts, and the two men coming up on the outside of the stair, gaffs both, went out into the air with it.
 
-They did not scream all the way down. The Coast would talk about that: there was a hundred and sixty feet under that flight and they went quiet after about forty, which is what men do when they stop believing it.
+They did not scream all the way down. The Coast would talk about that: there was a hundred and twenty feet under that flight and they went quiet after about forty, which is what men do when they stop believing it.
 
-Four left. Two below, two above.
+Four left. One below, three above.
 
 ---
 
-The man with the boarding axe had been the one on the landing, and he came down the last flight at Kaelen with the axe up, which in a four-foot stair is an error.
+The man with the boarding axe had been the last one on the landing, and he came down the last flight at Kaelen with the axe up, which in a four-foot stair is an error.
 
 Kaelen let him raise it.
 
@@ -550,15 +558,15 @@ Nobody answered.
 
 He was on the flight below, at the turn, where the rail was gone.
 
-He had taken the first man up the stair, who had gone into the glass at a run and come off it dazed and come up again with his knife, because dock-men on this coast have been in a hundred fights that never got anybody killed and do not stop the way soldiers stop. Coll Madder had put the coil of rope down to help. That was the whole of it. He had been standing at the back with forty fathom of air-pipe and a coil of three-strand over his shoulder, and a man had come at the Cantor's people with a knife, and Coll Madder from the Hollow had set the rope down on the step and taken hold of him.
+He had taken the first man up the stair, who had gone into the glass at a run and come off it dazed and come up again with his knife, because dock-men on this coast have been in a hundred fights that never got anybody killed and do not stop the way soldiers stop. Coll Madder had put the coil of rope down to help. That was the whole of it. He had been standing at the back with a coil of three-strand over his shoulder, and a man had come at the Cantor's people with a knife, and Coll Madder from the Hollow had set the rope down on the step and taken hold of him.
 
 They had gone over at the turn, where the stanchions were out.
 
 Kaelen got down the flight in four strides. There was nothing at the bottom but the Lantern Yard roofs, a hundred and twenty feet down, and two shapes on them, and people already running.
 
-He stood there with his hand on the last stanchion that was still in the rock.
+He stood there with his hand on the last stanchion that was still in the rock. A hundred and thirty-one, Coll had said. It was the last thing he had heard him say, just before the lantern went out.
 
-He had pulled the rail out eleven seconds before. He had done the arithmetic on a hundred and nine years of wet lead with a man with an axe coming at him and he had got it right, and the rail had come out exactly where he meant it to come out, and he had not once — not in any part of the eleven seconds — thought about who was standing on the open side of the flight behind him.
+He had pulled the rail out eleven seconds before. He had done the arithmetic on a hundred and nine years of wet lead with a man with an axe coming at him and he had got it right, and the rail had come out exactly where he meant it to come out, and he had not once — not in any part of the eleven seconds — thought about who was standing on the open side of the flight behind him. He had counted four left. There had been five.
 
 "Engineer," said Sable, from above.
 
@@ -572,11 +580,11 @@ He had pulled the rail out eleven seconds before. He had done the arithmetic on 
 
 They carried Tobiah Marsh down four flights of the Salt Stair in a cargo net, and Bettany met them at the second landing, and the boy lived.
 
-That was not obvious for three days. Bettany worked on him on a trestle in the chandler's back room with Lyra holding a lamp and two of Hesper's girls holding Tobiah, and at the end of it she came out into the Yard and sat down on a step and said, "If it doesn't go bad, he'll be on his feet in a month and useless for two. It'll go bad or it won't. That's all there is to say and I'd thank you not to ask me again before Driftday."
+That was not obvious for three days. Bettany worked on him on a trestle in the back room of the chandler's in the Yard with Lyra holding a lamp and two of Hesper's girls holding Tobiah, and at the end of it she came out into the Yard and sat down on a step and said, "If it doesn't go bad, he'll be on his feet in a month and useless for two. It'll go bad or it won't. That's all there is to say and I'd thank you not to ask me again before Driftday."
 
 Coll Madder was carried up the Mole at four in the afternoon by six men of the harbour crew, with Vane walking in front of them, because Vane had insisted on that with a particular expression that stopped the argument.
 
-Ruth Madder came down the ladder off the *Kestrel* with nineteen days of baby in her arms.
+Ruth Madder came down the ladder off the *Kestrel* with a month of baby in her arms.
 
 Lyra went to her. She had nothing in her throat and she had nothing in her hands and she had been singing somebody else's dead boy that morning on this same stretch of stone, and she went to her anyway, and Ruth Madder hit her once, hard, across the face, and then took hold of her and did not let go for a long time, and both of those things were fair.
 
@@ -584,7 +592,7 @@ Lyra went to her. She had nothing in her throat and she had nothing in her hands
 
 Afterward, in the last of the light, Oona Salt's people went up the Salt Stair to collect what was left on it, because that is Harbour business and because the Articles are specific about bodies.
 
-They found four on the stair and two in the Lantern Yard.
+They found two dead on the stair, and one with a ruined knee who would live to be hanged, and three in the Lantern Yard.
 
 They found the two who had run — the one who had hesitated at Article the Twelfth and his mate — on the sixth landing, at the very top, outside the shuttered shop of the last bottle-dealer in Port Cantabile.
 
