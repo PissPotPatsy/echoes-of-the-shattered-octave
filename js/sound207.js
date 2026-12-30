@@ -62,7 +62,7 @@ const SOUND207 = (() => {
   const metal = (e) => { const d = e && (e.def || e); return !!(d && (d.metal || METAL.has(d.sprite) || (e.def && METAL.has(e.sprite)))); };
   // (Phase 225) and what is stone: a Chord-Warden's body. There are no takes of a blow on marble, so it is struck with the takes of a boot on
   // stone, brought down in pitch: a blade's skid a little, a maul's knock a long way. (Its fork, struck into the floor, says { metal: true }.)
-  const STONE = new Set(['warden']);
+  const STONE = new Set(['warden', 'slagghast']);
   const stone = (e) => { const d = e && (e.def || e); return !!(d && !d.metal && STONE.has(d.sprite)); };
   const BORROWED = { 'hit|blade_stone': { from: ['step', 'stone'], rate: 0.86 }, 'hit|blunt_stone': { from: ['step', 'stone'], rate: 0.55 } };
   const heavy = (w) => !!(w && (w.twoHanded || w.blunt || (w.speed || 0) >= 0.6));

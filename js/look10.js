@@ -230,7 +230,7 @@ const LOOK10 = (() => {
   //  what counts as what
   // ------------------------------------------------------------------
   const CONSTRUCT_TYPES = new Set(['golem', 'aegis', 'horn', 'warden']);
-  const HEAVY_TYPES = new Set(['golem', 'aegis', 'pressman', 'warden']);
+  const HEAVY_TYPES = new Set(['golem', 'aegis', 'pressman', 'warden', 'slagghast']);
   // 'none': leaves nothing (js/data.js LEAVES, the Hush's own, and Hollows);
   // 'spark': constructs and glass-cored men (sparks and scorch, never blood); 'blood': everything else
   function classify(e) {

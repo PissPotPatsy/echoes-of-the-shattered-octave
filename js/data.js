@@ -228,6 +228,10 @@ const ENEMIES = {
     desc: 'It wears Tobin Ashgrove. It has been practising your voice.' },
   quiet: { name: 'A Quiet', sprite: 'quiet', own: 'quiet', hp: 40, dmg: [4, 9], speed: 1.0, reach: 1.1, quiet: true, scale: 1.0, xp: 40,
     desc: 'A hole in the world. Glass shot cannot ring inside it. Iron can.' },
+  // (Phase 228) "Workers killed in thermal inversions, re-formed in cooling slag ... They are not hostile until approached, at which point
+  // they attempt to hand you a tool." (World Bible, Volume II, l.501). Figure js/figs228.js, fight js/slag228.js. Nobody meets one but where he is put
+  slagghast: { name: 'A slag-ghast', sprite: 'slagghast', own: 'slagghast', hp: 60, dmg: [5, 9], speed: 0.9, reach: 1.3, fearless: true, scale: 1.0, xp: 12,
+    desc: 'A worker killed in a thermal inversion, and made again out of the slag as it cooled. He walks the shift he died on. Come near, and he will try to hand you a tool.' },
 };
 
 // the dying names: invented people only. Nobody canon puts elsewhere (in a crate, a cloister tape, a story) can speak from a core (R2).
@@ -264,7 +268,7 @@ const LOOT = {
 };
 // (Phase 226) what is left where one of these falls. It is the one list of them: '' neither blood nor a body, 'body' somebody lying there who
 // does not bleed. js/look10.js (blood), js/game.js (a body to drag, or for a patrol to find) and js/hunters13.js (crows) ask here
-const LEAVES = { quiet: '', wearer: '', wearer_coda: '', weaver: '', weaverling: '', requiem: '', p94_nineteen: '', dirge: '', mites: '', hushmoth: '', drowned: 'body' };
+const LEAVES = { quiet: '', wearer: '', wearer_coda: '', weaver: '', weaverling: '', requiem: '', p94_nineteen: '', dirge: '', mites: '', hushmoth: '', slagghast: '', drowned: 'body' };
 const leavesOf = (e) => { for (const k of [e && e.type, e && e.sprite]) if (k && Object.prototype.hasOwnProperty.call(LEAVES, k)) return LEAVES[k]; return null; };
 const bloodless = (e) => leavesOf(e) !== null, bodiless = (e) => leavesOf(e) === '';
 // strongbox tables by tier
