@@ -246,10 +246,11 @@ const SLAG228 = (() => {
   // the places under the hammers: [x, y, 1 while it is still closing on whoever it is for]. At your feet it is below what you see when you look
   // him in the face; so from two to three it closes in, from beyond him to the place itself, and at three it is there and stays
   const spots = () => { if (isGuest()) return far; const P = []; for (const e of G.ents) { const b = alive(e) && e.state === 'chase' && !(e.stun > 0) ? e.m228b : null; if (b && b.x != null) P.push([b.x, b.y, 0]); else if (b && b.on) P.push([b.on[0], b.on[1], 1]); } return P; };
-  const ringOf = (closing) => { if (!closing) return B.spot; const u = clamp(phase() - 2, 0, 1); return B.wide + (B.spot - B.wide) * (GFX.reduceMotion ? 0.25 : u * u * (3 - 2 * u)); };
+  const ringOf = (closing) => { if (!closing) return B.spot; const u = clamp(phase() - 2, 0, 1); return B.wide + (B.spot - B.wide) * (GFX.reduceMotion ? 0.25 : u * u * u); };
   function draw() {
     if (typeof Engine === 'undefined' || !Engine.ctx || !G.map || G.state === 'title') return; const P = spots(); if (!P.length) return;
-    const ctx = Engine.ctx; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); for (const [x, y, on] of P) groundRing(ctx, x, y, ringOf(on), on ? 0.75 : 1, [['#160a05', 2.6, 0.55], ['#e8803a', 1.1, 0.9]]); ctx.restore();
+    const paint = (ctx) => { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); for (const [x, y, on] of P) groundRing(ctx, x, y, ringOf(on), 1, [['#160a05', 3, 0.55], ['#f08a3c', 1.4, 0.95]]); ctx.restore(); };
+    if (typeof BODY21 === 'object' && BODY21 && BODY21.under) BODY21.under(paint); else paint(Engine.ctx);   // on the floor: behind your own hands, in either view (js/body21.js)
   }
   function reset() {
     S.told = {}; look = 0; far = []; stood.clear();
