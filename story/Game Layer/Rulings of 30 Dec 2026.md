@@ -28,3 +28,5 @@ He answers seven of eight questions, in their order.
 **04:17**, on what comes next: "leave a note that we will get to the other painted people at a later date because it does need to get done just not now. lets work on the rest of combat next then lets get the rest of the game built". So the order after Phase 229 is: **the rest of combat** (C2 to C12, with the hounds and beasts, whose moves are a part of it), then **the rest of the game built**, then the engine upgrades. **The townsfolk (about 690 people still drawn in code, to be painted and to move) are put off, not dropped.**
 
 **04:18**, on the hound's first new painting, of which I had said that it lost the burning white eyes, the light in the body and the crouch: "I agree with you on the hound". It is painted again.
+
+**04:25:** "make sure the hound has a much more aggressive look especially its head and face".
