@@ -9,7 +9,7 @@
 //             not look at you. At most two of them are within ten cells of the stair; a third turns round before he gets there.
 //    offer    come within 2.2 cells, in sight: he stops, turns, and holds his tool out for 8 s, two falls. E takes it. From then on he is
 //             never hostile and nothing of yours harms him, and he goes on his round with an empty hand.
-//    angry    if you strike him; or walk off beyond 3.5 cells while he holds it out, twice; or stand in his road for 1.5 s as he walks.
+//    angry    if you strike him; or walk off beyond 3.5 cells while he holds it out, twice (the first is forgotten after 30 s without you near); or stand in his road for 1.5 s as he walks.
 //    count    he does not chase. He comes on at his working pace and keeps the count: one, two, three, a pull of the hammer at each, and on
 //             four, with the Beat, it comes down where you stood at three. After it, until three, his left hand is out with the tool
 //             again: E takes it, and it is over.
@@ -32,19 +32,20 @@ const SLAG228 = (() => {
   const K = OFFICE221.kit, { blow, also, level, guestTurn, isGuest, say, tellG, ground, groundRing, SY, sfx, clamp } = K;
   const B = {
     beat: 4, from: 0.35, to: 3, pace: 0.62,                          // the Beat; the part of it he walks in; cells a second on his round (a step to a second)
-    see: 2.2, off: 3.5, offer: 8, again: 5, twice: 2,                // he holds it out; you have walked off; for how long; how soon he may offer again; how often before he minds
+    see: 2.2, off: 3.5, offer: 8, again: 5, twice: 2, forgive: 30, about: 7,                // he holds it out; you have walked off; for how long; how soon he may offer again; how often before he minds; and the first is forgotten after this long with nobody so near
     road: 0.9, ahead: 1.1, crowd: 1.5,                               // in his road: how near, how far to the side of straight on (radians), how long
     hand: 1.7, aim: 0.75, opens: 0.4,                                // your reach to his hand; how long after a blow it is held out again
-    stand: 1.15, far: 1.9, spot: 0.6, join: 2.4, forget: 8,          // he comes no nearer; how far the hammer goes; how wide it falls; after this much of a bar he waits for the next; out of sight
+    stand: 1.15, far: 1.9, spot: 0.6, wide: 2.6, join: 2.4, forget: 8,          // he comes no nearer; how far the hammer goes; how wide it falls, and how wide the ring is as it begins to close; after this much of a bar he waits for the next; out of sight
     rest: 0.35, hot: 0.4, cools: 0.3, singe: 1, burns: 1.5,                    // his heat on the round; hot; how fast it goes; what it takes from you
     stair: 10, most: 2, unseen: 0.4,
   };
+  // (three of the six are women, and all wear one face: to whoever meets one, it is "it". Only Muty knows them, by what they carry)
   const TX = {
-    prompt: 'E: take it', again: 'He holds it out to you.', took: 'He looks at his empty hand. Then he goes back to work.', over: 'The hammer comes down to his side. He goes back to work.', plain: 'You take it from him.',
-    left: 'You leave him holding it.', road: 'You are standing in his road.', noharm: 'It does him no harm. He goes on with his round.',
-    angry: 'He puts the hammer up, and begins to count.', teach: 'On four it comes down where you stood at three.', hand: 'His other hand is still held out to you.', count: ['', 'One.', 'Two.', 'Three.'],
-    under: 'The hammer comes down on you.', miss: 'It comes down where you were.', hot: 'He is red-hot. The blow sinks in, and half of it is lost.', dark: 'He has gone dark. All of that one counted.', singe: 'It singes your hand.',
-    last: 'The red goes out of him, hands first. What is left is only slag.',
+    prompt: 'E: take it', again: 'It is held out to you.', took: 'It looks at its empty hand, and goes back to work.', over: 'The hammer comes down to its side, and it goes back to work.', plain: 'You take it out of its hand.',
+    left: 'You walk off, and leave it holding the tool.', road: 'You are standing in its road.', noharm: 'That does it no harm. It goes on with its round.',
+    angry: 'It puts the hammer up, and begins to count.', teach: 'On four the hammer comes down where you stood at three.', hand: 'Its other hand is still held out to you.', count: ['', 'One.', 'Two.', 'Three.'],
+    under: 'The hammer comes down on you.', miss: 'The hammer comes down where you were.', hot: 'It is red-hot. Your blow sinks in, and half is lost.', dark: 'It has gone dark. All of that one counted.', singe: 'The slag singes your hand.',
+    last: 'The red goes out of it, hands first. What is left is only slag.',
   };
   const LISTS = { slagghast: ['offer', 'keep', 'count', 'blow', 'shift', 'sit', 'cold'] }, L = LISTS.slagghast;
   const DUR = { offer: B.offer, keep: 1, count: 3, blow: 0.8, shift: 0.9, sit: 1, cold: 2 };
@@ -152,6 +153,7 @@ const SLAG228 = (() => {
   // not after anybody: his round
   function works(e, dt) {
     if (e._p12net > 0 || e._p12netEnt) return; host(); e.homeX = e.x; e.homeY = e.y; if (e.m228n > 0) e.m228n -= dt; const o = e.m228, has = !given(e);
+    if (e.m228o) { if (['host', 'guest'].some((k) => { const w = at(k); return w && hyp(w.x - e.x, w.y - e.y) < B.about; })) e.m228i = 0; else if ((e.m228i = (e.m228i || 0) + dt) >= B.forgive) e.m228o = 0; }
     if (o) { o.t += dt; if (ACTS[o.k]) { ACTS[o.k](e, o, dt); return; } e.m228 = null; }
     if (has && !(e.m228n > 0)) { const who = nearest(e, B.see); if (who) { offer(e, who); return; } }
     if (has && crowded(e, dt)) return; round(e, dt);
@@ -169,6 +171,7 @@ const SLAG228 = (() => {
       if (k === 1) once('teach', () => say(TX.teach, 'warn', 5200)); else if (k === 2 && !given(e)) once('hand', () => say(TX.hand, 'warn', 5200));
       if (k === 3) { const d = Math.min(dist, B.far); b.x = e.x + Math.cos(a) * d; b.y = e.y + Math.sin(a) * d; } else if (k === 0 && b.x != null) { falls(e, b); if (e.m228b !== b) return true; }
     }
+    b.on = k === 2 && dist < 3 ? [e.x + Math.cos(Math.atan2(c.y - e.y, c.x - e.x)) * Math.min(dist, B.far), e.y + Math.sin(Math.atan2(c.y - e.y, c.x - e.x)) * Math.min(dist, B.far)] : null;   // from two to three: where it would be
     const now = e.m228; if (now && now.k === 'blow') { if (now.t < now.dur) return true; e.m228 = null; }
     if (p >= B.to) { if (b.x != null) face(e, Math.atan2(b.y - e.y, b.x - e.x), dt); if (!e.m228) act(e, 'count'); e.m228.up = 1; return true; }
     if ((dist > B.stand || !level(e) || !see) && (!now || now.k !== 'count' || dist > B.stand + 0.25)) { e.m228 = null; goes(e, c.x, c.y, pace(e) * dt, dt); return true; }   // he comes on, and counts as he comes
@@ -240,14 +243,18 @@ const SLAG228 = (() => {
     for (const e of G.ents) { if (!kindOf(e)) continue; any = true; if (isGuest() || !alive(e)) continue; const h = heat(e); e.m228h = e.state === 'chase' ? Math.max(0.08, h - B.cools * dt) : h + clamp(B.rest - h, -0.2 * dt, 0.1 * dt); e.solid = !given(e); }
     if (any && (look -= dt) <= 0) { look = 0.2; seats(); } else if (any) for (const e of stood.keys()) { e.hidden = true; e.solid = false; }
   }
-  const spots = () => { if (isGuest()) return far; const P = []; for (const e of G.ents) if (alive(e) && e.m228b && e.m228b.x != null) P.push([e.m228b.x, e.m228b.y]); return P; };
+  // the places under the hammers: [x, y, 1 while it is still closing on whoever it is for]. At your feet it is below what you see when you look
+  // him in the face; so from two to three it closes in, from beyond him to the place itself, and at three it is there and stays
+  const spots = () => { if (isGuest()) return far; const P = []; for (const e of G.ents) { const b = alive(e) && e.state === 'chase' && !(e.stun > 0) ? e.m228b : null; if (b && b.x != null) P.push([b.x, b.y, 0]); else if (b && b.on) P.push([b.on[0], b.on[1], 1]); } return P; };
+  const ringOf = (closing) => { if (!closing) return B.spot; const u = clamp(phase() - 2, 0, 1); return B.wide + (B.spot - B.wide) * (GFX.reduceMotion ? 0.25 : u * u * u); };
   function draw() {
     if (typeof Engine === 'undefined' || !Engine.ctx || !G.map || G.state === 'title') return; const P = spots(); if (!P.length) return;
-    const ctx = Engine.ctx; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); for (const [x, y] of P) groundRing(ctx, x, y, B.spot, 1, [['#160a05', 2.6, 0.55], ['#e8803a', 1.1, 0.9]]); ctx.restore();
+    const paint = (ctx) => { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); for (const [x, y, on] of P) groundRing(ctx, x, y, ringOf(on), 1, [['#160a05', 3, 0.55], ['#f08a3c', 1.4, 0.95]]); ctx.restore(); };
+    if (typeof BODY21 === 'object' && BODY21 && BODY21.under) BODY21.under(paint); else paint(Engine.ctx);   // on the floor: behind your own hands, in either view (js/body21.js)
   }
   function reset() {
     S.told = {}; look = 0; far = []; stood.clear();
-    try { for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].m228sit) G.ents.splice(i, 1); for (const e of G.ents) if (kindOf(e)) { for (const k of ['m228', 'm228a0', 'm228b', 'm228c', 'm228g', 'm228h', 'm228l', 'm228m', 'm228n', 'm228o', 'm228q0', 'm228t', 'm228u', 'm228v', 'm228w', 'm228y', '_m228f', '_m228g', '_m228m', 'm222f']) e[k] = null; e.m228x = e.m228s = false; if (e.m227) e.m227.sat = false; if (e.hpMax > 0) { e._m228m = e.hpMax; e._m228f = e.hp / e.hpMax; } } } catch (err) { /* no world */ }
+    try { for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].m228sit) G.ents.splice(i, 1); for (const e of G.ents) if (kindOf(e)) { for (const k of ['m228', 'm228a0', 'm228b', 'm228c', 'm228g', 'm228h', 'm228i', 'm228l', 'm228m', 'm228n', 'm228o', 'm228q0', 'm228t', 'm228u', 'm228v', 'm228w', 'm228y', '_m228f', '_m228g', '_m228m', 'm222f']) e[k] = null; e.m228x = e.m228s = false; if (e.m227) e.m227.sat = false; if (e.hpMax > 0) { e._m228m = e.hpMax; e._m228f = e.hp / e.hpMax; } } } catch (err) { /* no world */ }
   }
 
   function wire() {
@@ -281,13 +288,13 @@ const SLAG228 = (() => {
     if (sy && sy.extend) sy.extend('s228a', {
       host: () => { const M = mine(); return M.length ? { g: M.slice(0, 40).map((e) => (given(e) ? 1 : 0) + (e.m228s ? 2 : 0) + 4 * Math.round(heat(e) * 20)), p: [].concat(...spots().slice(0, 6).map((q) => q.map(q2))) } : 0; },
       guest: (v) => {
-        const num = (a) => Array.isArray(a) && a.every((n) => typeof n === 'number' && Number.isFinite(n)), P = v && num(v.p) && v.p.length % 2 === 0 && v.p.length <= 12 ? v.p : []; far = []; for (let i = 0; i < P.length; i += 2) far.push([P[i], P[i + 1]]); if (!v || !num(v.g)) return;
+        const num = (a) => Array.isArray(a) && a.every((n) => typeof n === 'number' && Number.isFinite(n)), P = v && num(v.p) && v.p.length % 3 === 0 && v.p.length <= 18 ? v.p : []; far = []; for (let i = 0; i < P.length; i += 3) far.push([P[i], P[i + 1], P[i + 2] ? 1 : 0]); if (!v || !num(v.g)) return;
         mine().forEach((e, i) => { const n = v.g[i]; if (!Number.isInteger(n) || n < 0 || n > 87) return; e.m228g = !!(n & 1); e.m228h = (n >> 2) / 20; const s = !!(n & 2); if (s !== !!e.m228s) { e.m228s = s; e.m227.sat = s; look = 0; } });
       },
     });
   }
   FIGHTS225.add('slagghast', { step, code, heard, show, takes, last: () => TX.last, LISTS });
   try { wire(); } catch (e) { warnOnce('wiring', e); }
-  return { heat, tool, given, show, code, heard, step, take, prompt, holds, phase, calm, reset, kindOf, doing, spots, seated: () => [...stood.values()], S, B, TX, LISTS, DUR, st };
+  return { heat, tool, given, show, code, heard, step, take, prompt, holds, phase, calm, reset, kindOf, doing, spots, ringOf, seated: () => [...stood.values()], S, B, TX, LISTS, DUR, st };
 })();
 if (typeof window !== 'undefined') window.SLAG228 = SLAG228;

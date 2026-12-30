@@ -80,7 +80,7 @@ const CREW = [
     up: 'The hook goes up. The twist of rope in it uncurls, slowly, like a hand.', after: 'VOLKER BRANDT. The packing-hook is up. Cut deep under the name: IT WAS NOT HIS SEALS.',
     niche: ['p227_niche3', 34.6, 1.32, 'A tin whistle. Nobody has blown it.'] },
   { name: 'Long-spouted can', at: [11.5, 29.4], label: 'A long-spouted can', desc: 'Half full. Somebody meant to finish the round.', who: 'Jutta Hartwig', hook: [36.86, 26.32], round: [[11.5, 29.4], [15.5, 23.5]], rest: { at: [36.86, 26.5], face: 90 },
-    held: 'A can with a spout like a heron\'s neck. He carries it with the spout down, so that nobody should walk into it.',
+    held: 'A can with a spout like a heron\'s neck. It is carried with the spout down, so that nobody should walk into it.',
     look: 'A can with a spout like a heron\'s neck, set down with the spout to the wall, so that nobody should trip. It is warm.',
     cut: 'JUTTA HARTWIG. A bare hook. The stone below it is dark, and shines, as if somebody had wiped her hands there every day for years.',
     up: 'The can goes up, spout to the wall.', after: 'JUTTA HARTWIG. The can is up, spout to the wall. The stone below it is dark, and shines.',
@@ -103,7 +103,7 @@ const NO = 'It hangs there a moment. Then it is back in your hand, handle first.
 const things = [], hooks = [], tools = [];
 CREW.forEach((c, i) => {
   const n = i + 1;
-  if (GHASTS) things.push({ kind: 'enemy', type: 'slagghast', id: `g${n}`, x: c.round[0][0], y: c.round[0][1], if: no('off'), round: c.round, gift: `t${n}`, look: `${c.held} He holds it out to you.`, rest: { ...c.rest, if: yes(`hung${n}`) } });
+  if (GHASTS) things.push({ kind: 'enemy', type: 'slagghast', id: `g${n}`, x: c.round[0][0], y: c.round[0][1], if: no('off'), round: c.round, gift: `t${n}`, look: `${c.held} It is held out to you.`, rest: { ...c.rest, if: yes(`hung${n}`) } });
   else things.push({ kind: 'prop', id: `tool${n}`, sprite: `p227_tool${n}`, x: c.at[0], y: c.at[1], label: c.label, look: c.look, solid: false, if: no(`have${n}`) });
   const [sp, x, y, text] = c.niche;
   things.push({ kind: 'prop', id: `niche${n}`, sprite: sp, x, y, label: 'A niche', look: text, solid: false, ...(GHASTS ? {} : { voice: { kind: 'steps', level: 0.8, reach: 12, if: no(`hung${n}`) } }) });
@@ -120,7 +120,7 @@ CREW.forEach((c, i) => {
 
 const ASKS = [
   { text: 'What is this place?', say: 'The Wall. Nine hundred niches, one each. Nothing to put in them, see. Not bodies. So the mothers hung up what there was. A glove. A cup. We cut it out of the tier and faced it with slag off the Margin, because that was where they were. My mistake, that. The shift came with the slag.' },
-  { text: 'The shift?', say: GHASTS ? 'You will see them. Black, and red in the cracks. One of them will hold a tool out to you. Take it. That is all he wants. Do not stand in his road, and do not walk off and leave him holding it. You would not do it to a man.'
+  { text: 'The shift?', say: GHASTS ? 'You will see them. Black, and red in the cracks, and all with the one face, the way the slag took it. I know them by what they carry. One will hold a tool out to you. Take it. That is all they want. Do not stand in the road, and do not walk off and leave one holding it. You would not do it to a man.'
     : 'Boots. On the four. They go out to where they worked, and they come back. There is never anybody. But follow a pair to the end, and there is a tool put down there, and it is warm.' },
   { text: 'What needs doing?', say: 'Number-four head. My crew. Six of them. Their hooks are down at the far end and there is nothing on them, because whatever I hang up has gone back to work by morning. Read the tally. Hang up what is theirs. Then knock them off. Nobody ever knocked them off.' },
   { text: 'Will you not come?', say: 'You cannot talk down there. I tried.' },

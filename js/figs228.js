@@ -214,7 +214,7 @@ const FIGS228 = (() => {
         cold, death: cold,
       };
     },
-    LT: { title: 'What is left of him', lead: 'Slag, and a leather apron. It is still a little warm.', empty: 'Nothing here that he would want taken.', label: 'Cold slag (search)' } });
+    LT: { title: 'What is left of it', lead: 'Slag, and a leather apron. It is still a little warm.', empty: 'Nothing here that anybody would want taken.', label: 'Cold slag (search)' } });
   const fig = F.fig, MV = F.MOVES;
 
   // ---------------------------------------------------------------- a tool and a heat to every picture

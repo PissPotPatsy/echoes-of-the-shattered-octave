@@ -135,7 +135,7 @@
           "x": 8.6,
           "y": 2.5,
           "id": "g1",
-          "look": "An iron key as long as your forearm, square at the end. The grip is worn to one hand. He holds it out to you.",
+          "look": "An iron key as long as your forearm, square at the end. The grip is worn to one hand. It is held out to you.",
           "gift": "t1",
           "rest": {
             "at": [
@@ -171,7 +171,7 @@
           "x": 36.5,
           "y": 3.5,
           "id": "g3",
-          "look": "A hook with a flat tip, greasy with tallow, and a twist of rope still in it. He holds it out to you.",
+          "look": "A hook with a flat tip, greasy with tallow, and a twist of rope still in it. It is held out to you.",
           "gift": "t3",
           "rest": {
             "at": [
@@ -251,7 +251,7 @@
           "x": 2.5,
           "y": 8.5,
           "id": "g2",
-          "look": "A brass rule no longer than a finger, with one notch filed near the top and painted red. He holds it out to you.",
+          "look": "A brass rule no longer than a finger, with one notch filed near the top and painted red. It is held out to you.",
           "gift": "t2",
           "rest": {
             "at": [
@@ -762,7 +762,7 @@
           "x": 11.5,
           "y": 29.4,
           "id": "g4",
-          "look": "A can with a spout like a heron's neck. He carries it with the spout down, so that nobody should walk into it. He holds it out to you.",
+          "look": "A can with a spout like a heron's neck. It is carried with the spout down, so that nobody should walk into it. It is held out to you.",
           "gift": "t4",
           "rest": {
             "at": [
@@ -986,7 +986,7 @@
           "x": 28.4,
           "y": 36,
           "id": "g6",
-          "look": "A tin dipper, its strap taken up to the last hole for somebody small. There is a mouthful left in it. He holds it out to you.",
+          "look": "A tin dipper, its strap taken up to the last hole for somebody small. There is a mouthful left in it. It is held out to you.",
           "gift": "t6",
           "rest": {
             "at": [
@@ -1022,7 +1022,7 @@
           "x": 3.5,
           "y": 36.4,
           "id": "g5",
-          "look": "An iron hook on two links, too heavy to carry far. The links are still swinging. He holds it out to you.",
+          "look": "An iron hook on two links, too heavy to carry far. The links are still swinging. It is held out to you.",
           "gift": "t5",
           "rest": {
             "at": [
@@ -2081,7 +2081,7 @@
                 },
                 {
                   "text": "The shift?",
-                  "say": "You will see them. Black, and red in the cracks. One of them will hold a tool out to you. Take it. That is all he wants. Do not stand in his road, and do not walk off and leave him holding it. You would not do it to a man."
+                  "say": "You will see them. Black, and red in the cracks, and all with the one face, the way the slag took it. I know them by what they carry. One will hold a tool out to you. Take it. That is all they want. Do not stand in the road, and do not walk off and leave one holding it. You would not do it to a man."
                 },
                 {
                   "text": "What needs doing?",
@@ -2125,7 +2125,7 @@
                 },
                 {
                   "text": "The shift?",
-                  "say": "You will see them. Black, and red in the cracks. One of them will hold a tool out to you. Take it. That is all he wants. Do not stand in his road, and do not walk off and leave him holding it. You would not do it to a man."
+                  "say": "You will see them. Black, and red in the cracks, and all with the one face, the way the slag took it. I know them by what they carry. One will hold a tool out to you. Take it. That is all they want. Do not stand in the road, and do not walk off and leave one holding it. You would not do it to a man."
                 },
                 {
                   "text": "What needs doing?",
@@ -2176,7 +2176,7 @@
                 },
                 {
                   "text": "The shift?",
-                  "say": "You will see them. Black, and red in the cracks. One of them will hold a tool out to you. Take it. That is all he wants. Do not stand in his road, and do not walk off and leave him holding it. You would not do it to a man."
+                  "say": "You will see them. Black, and red in the cracks, and all with the one face, the way the slag took it. I know them by what they carry. One will hold a tool out to you. Take it. That is all they want. Do not stand in the road, and do not walk off and leave one holding it. You would not do it to a man."
                 },
                 {
                   "text": "What needs doing?",
