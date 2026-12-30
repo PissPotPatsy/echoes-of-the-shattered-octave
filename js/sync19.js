@@ -612,7 +612,7 @@ const SYNC19 = (function () {
     const cand = [], seen = new Set();
     const ents = m.entities;
     for (let i = 0; i < ents.length; i++) {
-      const e = ents[i]; if (!e || typeof e !== 'object' || e.deathArt) continue;   // a death playing out: the guest plays its own
+      const e = ents[i]; if (!e || typeof e !== 'object' || e.deathArt || e._own19) continue;   // a death playing out: the guest plays its own; and (Phase 228) what each page puts up for itself (js/slag228.js, who sits at his hook)
       const sid = sidOf(e); seen.add(sid);
       const d2 = (e.x - gs.x) * (e.x - gs.x) + (e.y - gs.y) * (e.y - gs.y);
       if (!wide && !(d2 <= R2) && !isCritter(e)) continue;   // (a crow is seen further than B.RANGE in Cinematic: Phase 195)
