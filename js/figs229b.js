@@ -47,7 +47,7 @@ const FIGS229B = (() => {
   // ---------------------------------------------------------------- the pieces, laid down on their pages and given their depths
   const lens = (tab) => (y) => { let i = 0; while (i < tab.length - 2 && y > tab[i + 1][0]) i++; const a = tab[i], b = tab[i + 1]; return mix(a[1], b[1], clamp((y - a[0]) / (b[0] - a[0]), 0, 1)); };
   const CHEST = { A: lens([[26, 4.5], [31, 7], [42, 9.6], [50, 8.6], [60, 7.4], [64, 7.8]]), B: lens([[26, 5], [32, 8], [42, 11.4], [52, 11], [64, 10.4]]) }; CHEST.W = CHEST.A;
-  const HEM = { A: lens([[59, 5], [62, 7.6], [66, 9.6], [76, 12], [100, 15], [146, 21]]), B: lens([[59, 5], [62, 8.6], [70, 12.2], [84, 14.4], [110, 17], [149, 21.5]]) }; HEM.W = HEM.A;
+  const HEM = { A: lens([[59, 5], [62, 7.6], [66, 9.6], [76, 12], [100, 15.4], [146, 22]]), B: lens([[59, 5], [62, 8.6], [70, 12.2], [84, 14.4], [110, 17], [149, 21.5]]) }; HEM.W = HEM.A;
   // [name, bone, piece, { d: half its depth by the row (or 'round': as deep as it is wide), r: its back, y: how far before her it lies, bend, rows }]
   function pieces(w) {
     const D = w.d, coat = D === 'B', c = w.c, h = w.head || D, hb = h === 'A' ? 'A' : 'B', hc = MID[h], L = [], add = (n, b, p, o) => L.push([n, b, p, Object.assign({ c }, o)]);
@@ -70,7 +70,7 @@ const FIGS229B = (() => {
     for (const k of 'RL') {
       const sx = w.J['sh' + k][0], sy = w.J['sh' + k][1]; add('armU' + k, 'armU' + k, 'armU' + k + D, { at: [sx, sy - 6], mid: coat ? 16 : 13, d: 'round', deep: coat ? 0.86 : 0.92, lift: 1 }); add('armF' + k, 'armF' + k, 'armF' + k + D, { at: [sx, sy + 24], mid: coat ? 17 : 16, d: 'round', deep: 0.9, lift: 1 });
       for (let n = 0; n < 4; n++) add('hand' + n + k, 'hand' + n + k, 'hand' + n + k, { at: [sx, sy + 55], mid: n === 1 ? 15 : 13, d: n === 0 ? lens([[sy + 55, 2.4], [sy + 60, 3.8], [sy + 64, 3.2], [sy + 69, 1.2]]) : n === 1 ? lens([[sy + 55, 2.2], [sy + 62, 2.4], [sy + 69, 0.9]]) : 'round', deep: 0.9, lift: 1 });
-      add('shin' + k, 'shin' + k, w.boot + k, { c: w.bc, rows: [277, 340], d: lens([[131, 4.2], [152, 4.3], [157, 5.9], [161, 7], [166, 7.5], [170, 7.1]]), wide: 0.88, bend: lens([[131, 0], [153, 0], [159, 2.6], [164, 4.3], [170, 4.7]]) });
+      add('shin' + k, 'shin' + k, w.boot + k, { c: w.bc, rows: [281, 340], d: lens([[131, 4.2], [152, 4.3], [157, 5.9], [161, 7], [166, 7.5], [170, 7.1]]), wide: 0.88, bend: lens([[131, 0], [153, 0], [159, 2.6], [164, 4.3], [170, 4.7]]) });
     }
     add('slate0', 'slate0', 'slate0', { at: [CX, 70], mid: 26, d: () => 1.1, r: 'slate0' }); add('slate1', 'slate1', 'slate1', { at: [CX, 70], mid: 26, d: () => 1.1, r: 'slate0' }); add('chalk', 'chalk', 'chalk', { at: [CX, 100], mid: 1.5, d: () => 0.8 });
     if (D === 'W') { /* (sat, in the white shift, she is on the stool of the Rite: she sits on nothing else in it) */ add('stoolS', 'stool', 'stoolS', { at: [CX, 121], mid: 30, d: () => 12.5 }); add('stoolF', 'stool', 'stoolL', { at: [CX, 124], mid: 30, d: () => 1.5, y: 9 }); add('stoolB', 'stool', 'stoolL', { at: [CX, 124], mid: 30, d: () => 1.5, y: -9 }); }
@@ -136,7 +136,7 @@ const FIGS229B = (() => {
       if (T.drape) for (const k of ['R', 'L']) for (let n = 0; n < 4; n++) delete T['hand' + n + k];   // (in the wool)
       // the skirt goes with her legs. Standing and walking it is one body, pushed a little by whichever leg is forward; sitting or kneeling it lies along the thighs and falls from the knees
       const tR = swing('thighR'), tL = swing('thighL'), sR = swing('shinR'), sL = swing('shinL'), up = Math.max(tR, tL), low = Math.max(Math.abs(tR), Math.abs(tL)) > 0.62, pel = T.pelvis, sf = shut ? 'S' : '', top = place(pel, V(CX, 73));
-      if (!low) { const a = clamp(0.42 * (tR + tL) / 2 + 0.05 * (up > 0.05 ? 1 : 0) + (P.skirt || 0) + 0.12 * (sR + sL) / 2, -0.3, 0.4), R = mm(pel.R, rx(a)); T['skirt' + sf] = { R, c: top, j0: V(CX, 73) }; }
+      if (!low) { const a = clamp(0.42 * (tR + tL) / 2 - 0.028 * clamp(-Math.min(tR, tL) / 0.15, 0, 1) + (P.skirt || 0) + 0.12 * (sR + sL) / 2, -0.3, 0.4), R = mm(pel.R, rx(a)); T['skirt' + sf] = { R, c: top, j0: V(CX, 73) }; }
       else { const a1 = Math.max((tR + tL) / 2, up - 0.35), a2 = clamp((sR + sL) / 2, -1.5, 1.2) * 0.96, RA = mm(pel.R, rx(a1)), knee = add(top, mv(RA, sub(V(CX, 117), V(CX, 73)))); if (w.d === 'B') T.plug = { R: pel.R, c: place(pel, V(CX, 67)), j0: V(CX, 64) }; T['lapA' + sf] = { R: RA, c: top, j0: V(CX, 73) }; T['lapB' + sf] = { R: mm(pel.R, rx(a2)), c: knee, j0: V(CX, 118) }; }
       // what she has in her hands
       if (on(P.slate)) { const n = on(P.words) ? 1 : 0, base = place(Object.assign({}, T.torsoS || T.torso, { R: rz((P.twC || 0)) }), V(CX, J.shR[1])), at = add(base, [(P.slx || 0) * K, (P.sly || 0) * K, (P.slz || 0) * K]); T['slate' + n] = { R: mm(rz(P.slw || 0), mm(rx(P.slp || 0), [cos(P.slr || 0), 0, sin(P.slr || 0), 0, 1, 0, -sin(P.slr || 0), 0, cos(P.slr || 0)])), c: at, j0: V(CX, 79.5) }; }
@@ -164,7 +164,7 @@ const FIGS229B = (() => {
       const STAND = Object.assign({ lean: 0.03, headPitch: 0.1 }, REST, UPR), SHUT = coat ? { shut: 1 } : {};
       const stand = loop(6, 4.6, (u, a) => Object.assign({}, STAND, { lean: 0.03 + 0.007 * a, headPitch: 0.1 + 0.015 * a, headYaw: 0.06 * sin(u * PI2 + 1), sway: 0.6 * a }));
       // "She walked at exactly the pace she had been walking before. She did not hurry and she did not slow." "She kept her eyes on the path and her hands in her shawl and her mouth closed" (l.448)
-      const step = (n, f) => { const keys = []; for (let i = 0; i <= n; i++) keys.push([i / n, Object.assign({ base: 'walk', bph: i / n, quiet: 1 }, f(i / n, sin(i / n * PI2)))]); return { n, loop: true, lin: true, period: 1.02, keys }; };
+      const step = (n, f) => { const keys = []; for (let i = 0; i <= n; i++) keys.push([i / n, Object.assign({ base: 'walk', bph: i / n, quiet: 1 }, f(i / n, sin(i / n * PI2)))]); return { n, loop: true, lin: true, period: 0.92, keys }; };
       const walk = step(10, () => Object.assign({}, REST, { headPitch: 0.2, lean: 0.055 }));
       // singing: "with her hands at her sides" (l.6040); "She lifted her chin" (l.6080). Once in three seconds she takes a breath: her shoulders lift, and the mouth closes for it
       const SONG = (br) => ({ wpn: R(-x - OUT, 4.4, -54.4 + 1.4 * br), armL: L(x + OUT, 4.4, -54.4 + 1.4 * br), R1: 0, roR: 0.7, roL: -0.7, headPitch: -0.2 + 0.09 * br, lean: 0.015 - 0.04 * (1 - br), fs: br > 0.55 ? 0 : 1, breath: 0 }), breath = (u) => S1(u, 0.78, 0.9) * (1 - S1(u, 0.94, 1));
@@ -247,7 +247,7 @@ const FIGS229B = (() => {
     // a hand's place is counted from her chest, as it turns and leans: it goes with her. (And the rig is asked for the arm itself, not for a thing held in it: js/pixelfolk75.js would push her hands off her own breast)
     const fig = F.fig, base = fig.poseFn, shZ = F.B.hipZ + F.B.torso - 3, POLE = (p, q, k) => p;
     fig.poseFn = (q) => { const g = base(q); return (...a) => {
-      const P = g(...a), H = F.B.hipZ, tw = P.twC || 0; if (q.base === 'walk') { if (q.lean != null) P.lean = q.lean; for (const k of ['legL', 'legR']) P[k] = Object.assign({}, P[k], { a: Math.max(-0.2, P[k].a), k: Math.min(P[k].k * 0.62, Math.max(-0.2, P[k].a) + 0.46) }); P.headYaw = (q.headYaw || 0); P.twC = tw; } const ln = P.lean || 0;
+      const P = g(...a), H = F.B.hipZ, tw = P.twC || 0; if (q.base === 'walk') { if (q.lean != null) P.lean = q.lean; for (const k of ['legL', 'legR']) P[k] = Object.assign({}, P[k], { a: clamp(P[k].a, -0.15, 0.17), k: Math.min(P[k].k * 0.62, Math.max(-0.15, P[k].a) + 0.3) }); P.headYaw = (q.headYaw || 0); P.twC = tw; } const ln = P.lean || 0;
       const put = (t) => { const X = t[0], Y = t[1], Z = F.B.torso - 3 + t[2]; return [(P.sway || 0) + X * cos(tw) - Y * sin(tw), (P.fwd || 0) + (X * sin(tw) + Y * cos(tw)) * cos(ln) + Z * sin(ln), H + Z * cos(ln) - (X * sin(tw) + Y * cos(tw)) * sin(ln) + (P.breath || 0)]; };
       const dir = (v) => { const Y = v[0] * sin(tw) + v[1] * cos(tw); return N3([v[0] * cos(tw) - v[1] * sin(tw), Y * cos(ln) + v[2] * sin(ln), v[2] * cos(ln) - Y * sin(ln)]); };
       if (P.wpn && q.wpn && q.wpn !== F.REST) { const M = put(q.wpn.M); P.wpnPole = dir(q.ezR ? [q.exR, q.eyR, q.ezR] : [-0.5, -0.5, -0.7]); P.wpn = { M: [M[0], M[1], M[2] - 6], d: [0, 0, -1], both: 0 }; }
@@ -266,7 +266,7 @@ const FIGS229B = (() => {
   function state(e, F, mv) {
     const s = gone(e), k = P9.kept(e), MV = F.MOVES, moving = s.v > 0.25, o = (n) => (MV[n] ? n : mv);
     if (moving && mv === 'walk' && (k === 'sing' || (P9.now(e) || {}).mv === 'sing')) return o('singWalk' + ((P9.clock() / 3.2) % 1 > 0.84 ? 1 : 0)); if (moving && mv === 'walk' && k === 'carry') return 'carryWalk';
-    if (moving && mv === 'cost') return o('costWalk' + (Math.floor(s.ph / 1.02 / (e.scale || 1) * 10) % 10));
+    if (moving && mv === 'cost') return o('costWalk' + (Math.floor(s.ph / 0.92 / (e.scale || 1) * 10) % 10));
     if (!moving && LOW.test(mv) && /^(sit|seat|kneel|hush)$/.test(k)) return o(mv + '@' + (k === 'hush' ? 'kneel' : k)); return mv;
   }
   if (P9) {
