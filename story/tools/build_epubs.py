@@ -14,19 +14,28 @@ BOOKS = [
 ]
 SMALL = {'Of', 'The', 'And', 'A', 'In', 'On', 'To'}
 def title(s):
-    w = [x.capitalize() if x.isupper() else x for x in re.split(r'([ -])', s)]
+    w = [x.capitalize() if x.isupper() and not re.fullmatch('I{2,3}|IV', x) else x for x in re.split(r'([ -])', s)]
     return ''.join(x.lower() if x in SMALL and i and not w[max(i-2, 0)].endswith(':') else x for i, x in enumerate(w))
 CSS = 'body{line-height:1.45}p{margin:0;text-indent:1.3em}h1{text-align:center;margin:2.5em 0 1.2em;font-size:1.35em}h1+p,hr+p,blockquote p{text-indent:0}blockquote{margin:1em 1.6em}hr{border:0;margin:1.3em 0;text-align:center}hr:after{content:"*   *   *"}'
+def italics(l):
+    """Turn the asterisks of one line into tags. Markdown misreads *the ship* Kestrel*, at sea* and prints a star."""
+    if '*' not in l or l.count('*') % 2: return l
+    l = re.sub(r'\*\*\*(.+?)\*\*\*', r'<strong><em>\1</em></strong>', l); l = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', l)
+    k = iter(range(999)); return re.sub(r'\*', lambda m: '</em>' if next(k) % 2 else '<em>', l)
 for n, (no, name, files) in enumerate(BOOKS, 1):
-    t = ''
+    t = front = ''
     for f in files:
         s = open(f, encoding='utf-8').read()
+        head_ = s[:re.search(r'(?m)^## (?:PROLOGUE|PART [A-Z]+: |CHAPTER|ECHO)', s).start()]
+        front = front or '\n'.join(l for l in head_.split('\n') if l.startswith('>'))    # the book's own epigraph (Book Five)
         s = s[re.search(r'(?m)^## (?:PROLOGUE|PART [A-Z]+: |CHAPTER|ECHO)', s).start():]
         t += s.strip() + '\n\n'
     t = re.sub(r'(?m)^## ([^\n]+)\n### ([^\n]+)$', lambda m: '# ' + title(m[1]) + ': ' + m[2], t)
     t = re.sub(r'(?m)^## ([^\n]+)$', lambda m: '# ' + title(m[1]), t)
-    t = re.sub(r'(?:\n---\n\s*)+(?=\n# )', '\n', t); t = re.sub(r'(?m)^(# Part[^\n]*)\n+---\n', r'\1\n', t)
-    t = re.sub(r'\n---\n(\s*---\n)+', '\n---\n', t).rstrip().removesuffix('---')
+    t = re.sub(r'(?:\n---[ ]*\n\s*)+(?=# )', '\n\n', t); t = t.replace('½"', '½\u2033'); t = re.sub(r'(?m)^(# Part[^\n]*)\n+---\n', r'\1\n', t)
+    t = re.sub(r'\n---\n(\s*---\n)+', '\n---\n', t).rstrip().removesuffix('---').rstrip() + '\n'
+    if front: t = front + '\n\n' + t
+    t = '\n'.join(map(italics, t.split('\n')))
     with tempfile.TemporaryDirectory() as d:
         open(d + '/b.md', 'w', encoding='utf-8').write(t); open(d + '/s.css', 'w').write(CSS)
         out = os.path.join(OUT, f'Shattered Octave {n} - {name}.epub')
