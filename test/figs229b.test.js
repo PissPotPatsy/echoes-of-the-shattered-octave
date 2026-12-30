@@ -48,7 +48,7 @@ const MOVES = 'stand walk hum sing cost whistle point breathe ground sit slate s
     });
     await step('singing as she goes; the third line; the whistle, and then she points', async () => {
       const r = await Q(() => withFlags('oakhaven', { greening: true }, () => { const e = put(); P9.keep(e, 'sing'); const a = go(e, 0.6), b = go(e, 3.6, 0, 0.75); P9.act(e, 'cost', { dur: 1.6 }); const c = go(e, 1.4, 0, 0.75), d = go(e, 1.2, 0, 0.75), at = (m) => count(P(m, 4, 0), skin, (x, y) => y > 118 && y < 146 && Math.abs(x) < 16) - count(P(m === 'cost' ? 'sing' : 'stand', 0, 0), skin, (x, y) => y > 118 && y < 146 && Math.abs(x) < 16); return { a: [...new Set(a)], b: [...new Set(b.slice(6))], c: [...new Set(c)], d: [...new Set(d.slice(-10))], jaw: at('cost'), wh: at('whistle'), out: [P('point', 4, 2).w, P('stand', 0, 2).w] }; }));
-      assert.deepStrictEqual(r.a, ['sing']); assert(r.b.includes('singWalk0') && r.b.includes('singWalk1') && !r.b.includes('walk'), 'sung walking ' + r.b); assert(r.c.length > 3 && r.c.every((m) => /^costWalk\d$/.test(m)), 'the cost, walking ' + r.c); assert(r.d.every((m) => /^singWalk/.test(m)), 'after ' + r.d);
+      assert.deepStrictEqual(r.a, ['sing']); assert(r.b.includes('singWalk0') && r.b.includes('singWalk1') && !r.b.includes('walk'), 'sung walking ' + r.b); assert(r.c.length > 2 && r.c.every((m) => /^costWalk\d$/.test(m)), 'the cost, walking ' + r.c); assert(r.d.every((m) => /^singWalk/.test(m)), 'after ' + r.d);
       assert(r.jaw > 60, 'no hand at her jaw ' + r.jaw); assert(r.wh > 40, 'no hand at her mouth ' + r.wh); assert(r.out[0] > r.out[1] + 28, 'she does not point ' + r.out);
     });
     await step('low, and on the ground; and she writes as she sits', async () => {

@@ -230,8 +230,9 @@ const FIGS229B = (() => {
         MV['hum@' + k] = loop(10, 3.8, (u, a) => up({ ...aim('R', 0.95, -0.08, 0.3, Math.PI), R1: 1, wpn: R(-5.4, 14, -14.5, [-0.8, -0.2, -0.56]), R2: 0, headPitch: Q.headPitch + 0.12, lean: Q.lean + 0.012 * a, sway: 0.7 * a, fh: 1 })); MV['talk@' + k] = loop(12, 5, (u, a) => up({ wpn: k === 'seat' ? R(-9 - a, 23 + 2 * a, -27 + 2.4 * sin(u * PI2 * 2), [-0.7, -0.4, -0.6]) : Q.wpn, roR: -0.9, beR: 0.3, headPitch: 0.04 + 0.05 * a, headYaw: 0.06 * a }));
         MV['sing@' + k] = loop(12, 3.2, (u, a) => { const b = breath(u); return up({ headPitch: -0.17 + 0.09 * b, lean: Q.lean - 0.05, fs: b > 0.55 ? 0 : 1, sway: 0.4 * a }); }); MV['cost@' + k] = mv(12, [[0, up({ headPitch: -0.14, fs: 1 })], [0.18, up(Object.assign({}, JAW, { headPitch: Q.headPitch + 0.3, lean: Q.lean + 0.1, fp: 1 }))], [0.6, up(Object.assign({}, JAW, { headPitch: Q.headPitch + 0.26, lean: Q.lean + 0.08, fp: 1 }))], [1, up({ headPitch: -0.14, fs: 1 })]]);
       }
+      // (the cost, walking, is as many pictures as she has steps: five of the ten, and the ones of it that stand still are one)
       // singing as she goes: her breath and her step keep their own time. And the third line, which costs her, does not stop her
-      MV.singWalk0 = singWalk(0); MV.singWalk1 = singWalk(1); MV.carryWalk = step(10, () => Object.assign({}, CARRY, { lean: 0.1, headPitch: 0.24 })); for (let g = 0; g < 10; g++) MV['costWalk' + g] = { n: 12, keys: costK.map(([u, q]) => [u, Object.assign({}, q, { base: 'walk', bph: g / 10, quiet: 1 })]) };
+      MV.singWalk0 = singWalk(0); MV.singWalk1 = singWalk(1); MV.carryWalk = step(10, () => Object.assign({}, CARRY, { lean: 0.1, headPitch: 0.24 })); for (let g = 0; g < 10; g += 2) MV['costWalk' + g] = { n: 12, alone: true, same: [0, 1, 1, 3, 4, 4, 4, 7, 7, 9, 9, 11], keys: costK.map(([u, q]) => [u, Object.assign({}, q, { base: 'walk', bph: g / 10, quiet: 1 })]) };
       // (js/moves203.js carries a held thing from one pose to the next, and not where the elbow of that arm is: here it goes as three numbers)
       for (const n in MV) for (const [, q] of MV[n].keys) if (q.wpn && q.wpn.pole && q.exR == null) [q.exR, q.eyR, q.ezR] = q.wpn.pole;
       return MV;
@@ -266,7 +267,7 @@ const FIGS229B = (() => {
   function state(e, F, mv) {
     const s = gone(e), k = P9.kept(e), MV = F.MOVES, moving = s.v > 0.25, o = (n) => (MV[n] ? n : mv);
     if (moving && mv === 'walk' && (k === 'sing' || (P9.now(e) || {}).mv === 'sing')) return o('singWalk' + ((P9.clock() / 3.2) % 1 > 0.84 ? 1 : 0)); if (moving && mv === 'walk' && k === 'carry') return 'carryWalk';
-    if (moving && mv === 'cost') return o('costWalk' + (Math.floor(s.ph / 0.92 / (e.scale || 1) * 10) % 10));
+    if (moving && mv === 'cost') return o('costWalk' + ((Math.floor(s.ph / 0.92 / (e.scale || 1) * 5) % 5) * 2));
     if (!moving && LOW.test(mv) && /^(sit|seat|kneel|hush)$/.test(k)) return o(mv + '@' + (k === 'hush' ? 'kneel' : k)); return mv;
   }
   if (P9) {
