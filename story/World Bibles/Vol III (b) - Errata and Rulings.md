@@ -6,7 +6,7 @@
   - **Replacement blind spot:** his glass is *laced*, never *set*. For eighty years he has kept it from spreading by never letting it carry a note. It hears, and will carry a speaking voice. He has never let it hold a note. He listens to the Anchors, and to all Dawning glass, and has never once sung back or held anything.
   - This is why he wants a successor, and why Kaelen, whose glass is set and singing, is one.
   - Line, stated once, late: *"You have listened to them for eighty years, and you have never once sung back."*
-- **Five-book structure** per Vol III. Book Two runs to Chapter 28 (ruled 30 Dec 2026). All twenty-eight are drafted, the last fourteen on 30 Dec 2026.
+- **Five-book structure** per Vol III. Book Two runs to Chapter 28 (ruled 30 Dec 2026). All twenty-eight are drafted, the last fourteen on 30 Dec 2026, and they stand (author, the same afternoon).
 - **Book Three dial:** darker, more action, more dread, more death and destruction. Standing rules hold:
   - no death without an heir *(lifted by the author, 5 Nov 2026: a death no longer needs an heir; see Series Bible Part X)*;
   - damage persists;
@@ -14,7 +14,7 @@
   - the Hush rules apply.
 
 ## State-of-play corrections (manuscript wins)
-- **Sable** has **one** piece left at the end of Book Two, Chapter 14, not two: the smell of the Veil's scriptorium. Her mother's hands went on Wren, and her true name went at the Malting. A **copy** of her name (taken when the Office swore her in, in 416) sat in the third tray until 28 Ashfall; it is now lost in Sorting.
+- **Sable** has **one** piece left at the end of Book Two, Chapter 14, not two: the smell of the Veil's scriptorium. Her mother's hands went on Wren, and her true name went at the Malting. A **copy** of her name (taken when the Office swore her in, in 416) sat in the third tray until 28 Ashfall; it is now lost in Sorting. Mags read it off Quist's lips as he spoke it, and has it still (Book Three, *The Pump*).
 - **Kaelen's tideline:** a finger's width from the throat at the end of Book Two, Chapter 14, and half a finger after the Valley (Book Three Ch2). The green Velocity vein runs to the edge of the glass at the throat.
 - **Lyra** has no voice at all, not a whisper (Book Two Ch14). Vol III's "whisper" for Book Five should be treated as something hard-won, if it is kept at all.
 - **Cores:** 432 at the end of Book Two, Chapter 14, **396** after the Tramway (Book Three Ch1), **395** after Agathe Morrow (Book Three Ch10).
@@ -42,7 +42,7 @@
 - **The edge:** within about 30 yards of the Maw's lip, Kaelen's arm goes silent and **Vaelen cannot hear**. It is the only such place. The Quiet pulls anyone who stays.
 - **The thing below the Maw** reached for Kaelen's Dawning glass at the Refusal. Kaelen cannot stay at the Watch.
 - **"A piece knows its way home, if there's someone home to call it."** Rendered can reclaim their own cracked cores without a scribe's price. Hollows are empty, so someone must stand in the door and pay the rent. *(Book Three, Chapter 10: it was never only the scribe.)*
-- Cores set on **tuning stock** can carry a living trench-voice home with them (Tessa Wray and Annis). This seeds the failure of the tenth press.
+- Cores set on **tuning stock** can carry a living trench-voice home with them (Tessa Wray and Annis). This seeds the failure of the tenth press, and of the fifty-fifth. Annis was in Tessa until she died, 10 Frostmonth (Book Three Ch 12).
 
 ## Deaths
 - **Vane's** death stays in **Book Four**.

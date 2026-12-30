@@ -110,7 +110,7 @@ Volume II filed the Hush's effects alongside dissonance fauna. **That was wrong.
 2. **It is always kind.** Every testimony says so. Every one.
 3. **Nobody screams.** Not the taken, not the kept, not the leaked. The absence of screaming is the horror.
 4. **It is quiet when it arrives.** The warning sign in a room is never a noise — it is that you cannot hear something you should. Your own kitchen. Your own breath in a reed.
-5. **It has never once been fought successfully**, and no scene should imply that it could be. This rule is about the Hush. Quiets, the scraps of it that come up a bottle, a hold or a core, can be killed: iron pins one, cold water shrinks it, white noise breaks it.
+5. **It has never once been fought successfully**, and no scene should imply that it could be. This rule is about the Hush. Quiets, the scraps of it that come up a bottle, a hold or a core, can be killed: iron pins one, cold water shrinks it, white noise breaks it, and so does a great crowd all talking at once (Book Three Ch 12).
 6. **It gives things back.** Vesper, Solenne, Mote, and the bottles. Everything it has returned has been a gift and a catastrophe at once.
 
 ## 1.9 Where the mouths are

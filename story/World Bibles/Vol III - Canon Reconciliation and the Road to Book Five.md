@@ -2,7 +2,7 @@
 ### Canon Reconciliation · The Rendered · State of Play · The Outline for Books Three, Four & Five
 
 *Written after reading the Book Two drafts (Part One Ch4–7, Part Two Ch8–14). The manuscript is the highest authority in this project. Where Volumes I and II conflict with it, the manuscript wins and this volume corrects them.*
-> **READ THIS FIRST (30 Dec 2026).** Part D's outlines for Book Three and for Book Four Acts One and Two are now written. Where the books differ, the books win (SB Part X has the chapter maps). Part C is the state at the end of Ch 14 and has errors; Vol III (b) corrects it. By the ruling of 30 Dec 2026 Book Two runs to Chapter 28, and all of it is now drafted; what Chapters 15 to 28 add, and what they still owe, is in SB Part X-B.
+> **READ THIS FIRST (30 Dec 2026).** Part D's outlines for Book Three and for Book Four Acts One and Two are now written. Where the books differ, the books win (SB Part X has the chapter maps). Part C is the state at the end of Ch 14 and has errors; Vol III (b) corrects it. By the ruling of 30 Dec 2026 Book Two runs to Chapter 28, and all of it is now drafted; what Chapters 15 to 28 add, and what they still owe, is in SB Part X-B. Books One to Four were strengthened later the same day; the new scenes, deaths and counts are in SB v2.0.
 ---
 
 # PART A — ERRATA & RECONCILIATION
@@ -76,8 +76,8 @@ They have been fed, irregularly and illegally, for six years by individual Null-
 
 ## B.4 Leadership and useful people
 
-- **Orrin Hale** *(m, 50s)* — Was a tally-clerk at the Hall of Carriage. Pressed for asking why the velvet trays on the third floor had staff names on them. **They took his ability to be afraid.** He is not brave; he is *missing* fear, and he knows the difference, and he uses himself up accordingly because he is the only one who can walk into things. Everyone around him finds this unbearable.
-- **Tessa Wray** *(f, 30s)* — Took back a piece of herself from a core and survived it. The only known case. She screamed for nine days. She will not talk about what it was. She is the proof that the Kestrel's press can work on the Rendered, and she is also the warning.
+- **Orrin Hale** *(m, 50s)* — Was a tally-clerk at the Hall of Carriage. Pressed for asking why the velvet trays on the third floor had staff names on them. **They took his ability to be afraid.** He is not brave; he is *missing* fear, and he knows the difference, and he uses himself up accordingly because he is the only one who can walk into things. Everyone around him finds this unbearable. *(He goes west with the black column before 16 Frostmonth, because Vaelen has written to ask for him; Book Four Ch 1.)*
+- **Tessa Wray** *(f, 30s)* — Took back a piece of herself from a core and survived it. The only known case. She screamed for nine days. She will not talk about what it was. She is the proof that the Kestrel's press can work on the Rendered, and she is also the warning. *(Dead 10 Frostmonth 419: she sat down under the chair and took the second quiet into her own lap; Book Three Ch 12.)*
 - **The Quartermaster** *(Halvard Greer; dead 24 Ashfall 419)* — Lowered the first basket six years ago and has lowered one most nights since. Null-Watch trooper, past rotation, well past. Does not consider this disobedience. Considers it the job.
 - **Fen** *(looks twelve, is eighteen)* — Pressed at twelve. **They took the growing.** Six years on the Shelf and no older. The most quietly horrifying person in the faction and the one the party will want to protect, which is exactly why she is the one who makes the hard calls in Book Three.
 
@@ -131,12 +131,12 @@ Four hundred and thirty-two people are in the hold and Sable has one piece of he
 ### Act Two — The Organum
 - Infiltration of Registry Square. Sable walks back into the Office of the Catalogue as the woman who designed its harvest schedule. **Her access key was severed; her face was not.**
 - The Hall of Carriage. Three floors and a basement. The basement is where the sorting happens and it should be written once, in full, without flinching.
-- **The cabinet of staff trays.** Sable finds hers. The scene should not resolve the way the reader expects: she looks at it for a long time and *does not take it yet*, because she can count, and 432 is more than 1. *(DONE, changed: the tray is empty; Book Three Ch 6.)*
+- **The cabinet of staff trays.** Sable finds hers. The scene should not resolve the way the reader expects: she looks at it for a long time and *does not take it yet*, because she can count, and 432 is more than 1. *(DONE, changed: the tray is empty; Book Three Ch 6. Quist has the copy, and speaks it, and Mags reads his lips.)*
 - Kaelen's arm beats near the Rendered — a hair flat against their half-tuned Signatures — and that beat is how they find the sorted cores in the dark, because the whole floor rings wrong in the right direction.
 
 ### Act Three — The Press
 - Vane's press on the foredeck, worked for the first time at scale, on the Shelf, with four hundred Rendered queueing in the lee of the dampening batteries at dawn.
-- **It works perfectly nine times and fails the tenth**, and the tenth is someone the reader loves, and it fails because the core was tuned on stock from Cape Dissonance — on a living person still being eaten in the dark — and the thing that comes up out of the glass is not only who it should be. *(DONE: Bridie Cole, Book Three Ch 11.)*
+- **It works perfectly nine times and fails the tenth**, and the tenth is someone the reader loves, and it fails because the core was tuned on stock from Cape Dissonance — on a living person still being eaten in the dark — and the thing that comes up out of the glass is not only who it should be. *(DONE: Bridie Cole, Book Three Ch 11. It fails again at the fifty-fifth, with no gun to break it, and the whole Shelf does it by talking, and Tessa Wray dies; Ch 12.)*
 - **Fen** asks to be last and is told yes. She looks twelve and is eighteen and she is the one who says the line that ends the act.
 
 ### Book Three ends
@@ -152,12 +152,12 @@ Vaelen comes to the Shelf himself. Not with a column. **Alone, old, on foot, to 
 Vaelen is wrong about the question mark, and the only way to prove it is to get somebody to the Anchors and **listen**. The Light goes out in this book. Not all of it. Enough.
 
 ### Act One — Seven Voices
-- The party splits across the continent for the first time: Fortis, Cinderhold, Sandglass, Whisper-Grove. Each Anchor visited. Each one *asking* — the same shape, the same exhaustion, the same question. Seven variations on *is it you.* *(DONE: four teams, seven Anchors; Book Four Ch 1 to 4 and 8.)*
+- The party splits across the continent for the first time: Fortis, Cinderhold, Sandglass, Whisper-Grove. Each Anchor visited. Each one *asking* — the same shape, the same exhaustion, the same question. Seven variations on *is it you.* *(DONE: four teams, seven Anchors; Book Four Ch 1 to 4, 8 and 9.)*
 - Tide-Weaver's signature from the Chrono-Dial resolves here: what is reading the Dial is not the Maw. It is the **Octave itself**, checking whether anyone has come yet.
 - **The Spectral Woods chapter.** Sable goes home. The loops have shortened again. This is where the series' quietest and worst chapter lives, and it should be hers alone.
 
 ### Act Two — The Bleach Falls
-- Sol-Luminary's line comes down past the Keel Docks. The city is evacuated down nine chains by nineteen thousand people who have spent seven years learning to walk in each other's shadows, and it is the most beautiful logistics sequence in the series precisely because they are *good at this*. *(DONE: 18,640 of them; 18,081 at the pass; Book Four Ch 7.)*
+- Sol-Luminary's line comes down past the Keel Docks. The city is evacuated down nine chains by nineteen thousand people who have spent seven years learning to walk in each other's shadows, and it is the most beautiful logistics sequence in the series precisely because they are *good at this*. *(DONE: 18,640 of them; 18,081 at the pass, and a fight there in the dark that cost thirty-one Flambeaux and Seraphina the feeling in her hands; Book Four Ch 7.)*
 - **Severin Ashe finds out about the mole in his household.** He is not angry. He is an old man who discovers that the voice he has loved and obeyed for seven years was a man's correspondence read aloud, and that he has never once been spoken to. Write his collapse gently. He asks to be taken to the Altar and left there. *(DONE, changed: Solenne asks him if he wants to go, carries him, and stays; Book Four Ch 6.)*
 - **Solenne and Ignatius.** She has had him since Lumina. She has not killed him and will not explain why. The resolution is not forgiveness and should not be: she makes him *look*, every day, at what the fire did, and at the ten, and he does, and his fire does not come back, and he turns out to be useful in a way no penitent should be allowed to enjoy.
 
@@ -197,7 +197,7 @@ The chord has to close, and only a living thing can close it, and the living thi
 ### The last line
 Lyra can still hear him.
 
-The series ends on her, with a breath, on a note nobody else in the world can hear being answered — and on Sable writing the final page. Her name-copy is not in the third tray; it rolled under a rack in Sorting (Book Three, Chapter 7), smaller than a thumbnail, saying itself among tens of thousands. If she gets it back it is because somebody went along the racks and listened for the small one.
+The series ends on her, with a breath, on a note nobody else in the world can hear being answered — and on Sable writing the final page. Her name-copy is not in the third tray; it rolled under a rack in Sorting (Book Three, Chapter 7), smaller than a thumbnail, saying itself among tens of thousands. If she gets it back it is because somebody went along the racks and listened for the small one. *(Since 30 Dec 2026 there is another road: Mags read the two words off Quist's lips, and keeps them. A name comes home if it is called, so it would have to be said aloud; Book Three,* The Pump*.)*
 
 ---
 
@@ -206,15 +206,15 @@ The series ends on her, with a breath, on a note nobody else in the world can he
 | Thread | Opened | Pays off |
 |---|---|---|
 | 432 cores in the hold | Bk 2 | **OPEN.** 395 still in the hold at the end of Bk 3, each matched to a body in the Concordance; to go ashore on the Cay before Vane's last trip |
-| Sable's name, third tray | Bk 2 Ch4–7 | Bk 3 (lost in Sorting), Bk 5 (heard, not taken from a tray) |
+| Sable's name, third tray | Bk 2 Ch4–7 | Bk 3 (lost in Sorting; read off Quist's lips by Mags, and kept), Bk 5 (heard, not taken from a tray) |
 | Sable's one remaining piece | Bk 2 | **OPEN.** Refused to the Chorister, Bk 4 Ch 3; and going at the edges |
-| Tuning stock from Cape Dissonance | Bk 2 Ch4–7 | Bk 3 Act 3 — the tenth press fails |
+| Tuning stock from Cape Dissonance | Bk 2 Ch4–7 | Bk 3 Act 3 — the tenth press fails, and the fifty-fifth |
 | Vesper's trench / Siphon Site 9 | Vol II | DONE, Bk 4 Ch 2; paid when he cuts the pipe |
 | Mote and the Hush | Bk 2 | **OPEN.** Bk 4 Part Three, on the page: what it was sent up to carry |
 | The Aegis's boy, chiming the lead line | Bk 2 Ch12 | **OPEN.** He hums; he has not yet said a word |
 | The mole in Ashe's household | Bk 2 Ch10 | Bk 4 Act 2 |
 | Ignatius's dead fire | Bk 2 Ch13 | Bk 4 Act 2 — never relit |
-| Seraphina dropped the Blade | Bk 2 Ch13 | Bk 4 Ch 5 to 7 (it asks, and she answers); Bk 5 — she carries it bare |
+| Seraphina dropped the Blade | Bk 2 Ch13 | Bk 4 Ch 5 to 7 (it asks, and she answers; after the pass she can no longer feel it); Bk 5 — she carries it bare |
 | The green vein in Kaelen's glass | Bk 2 Ch8 | Bk 5 Act 2 — the throat |
 | Vaelen hears through all Dawning glass | Bk 2 | Bk 4 Act 3 — he hears the space after the question |
 | "Is it you? Have you come?" | Bk 2 Ch12 | Bk 5 — the whole ending |

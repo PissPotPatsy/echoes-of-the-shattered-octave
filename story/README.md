@@ -25,15 +25,21 @@ Markdown here is the source of truth. PDFs and a packaged archive are generated 
 
 ## State of the work
 
-Book One, *The Silenced Province*, is a complete draft: prologue, 24 chapters and an Echo
-interlude, around 91,000 words. Book Two, *The Great Discord*, is a complete draft in twenty-eight chapters and
-two Echoes, around 231,000 words. Chapters 15 to 28 were planned, approved and drafted on 30 December 2026 and are
-awaiting the author's reading. Book Three, *The Hall of Carriage*, is complete in twelve (around 97,000 words). Book Four,
-*The Relief Shift*, has Part One (*Seven Voices*, chapters 1–4, around 41,000 words) drafted; Part
-Two, *The Bleach Falls*, is drafted in Chapters Five to Eight (*Dawnday*, *The Correspondence*, *The Fall-Chains*
-and *The Rest*, around 54,000 words). Books Three and Four were adjusted on 30 December 2026 to agree with the new
-chapters. Part Three, *Under the Organum*, is next. The series is planned as five books
-(World Bible Vol III; Series Bible v1.9, Part X). The decided ending is the **Resonant Accord**; since 5 November 2026
+Word counts are by `wc -w`, on 30 December 2026.
+
+| Book | State | Words |
+| --- | --- | --- |
+| One, *The Silenced Province* | complete draft: prologue, 24 chapters, an Echo | 96,695 |
+| Two, *The Great Discord* | complete draft: 28 chapters, two Echoes | 233,228 |
+| Three, *The Hall of Carriage* | complete draft: 12 chapters, and *The Pump* between Parts Two and Three | 102,860 |
+| Four, *The Relief Shift* | Part One, *Seven Voices*, Chapters 1–4 | 40,048 |
+| | Part Two, *The Bleach Falls*, Chapters 5–9 (*Dawnday*, *The Correspondence*, *The Fall-Chains*, *Lead*, *The Rest*) | 57,053 |
+
+That is 529,884 words so far. Chapters 15 to 28 of Book Two were planned, approved and drafted on 30 December 2026,
+and stand by the author's word of the same afternoon. Books One to Four were then strengthened (new scenes, deaths and
+people; the list is in the Series Bible's version history, v2.0) and read cold. Being written now: Book Four, Part Three, *Under the Organum*,
+which begins at Chapter Ten, and Book Five, *The Resonant Accord*. The series is five books
+(World Bible Vol III; Series Bible v2.0, Part X). The decided ending is the **Resonant Accord**; since 5 November 2026
 a character's death **no longer needs an heir** (the author's ruling); the Book Two action register
 is **kinetic, legible, lethal**; and the full violence of the dial applies to every book. All are written up in the Series Bible.
 
