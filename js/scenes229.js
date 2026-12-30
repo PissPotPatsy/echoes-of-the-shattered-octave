@@ -13,7 +13,7 @@
 //      loop, round  the same, again every `round` seconds; with `far: d` only while the traveller is more than d cells off
 //      wear, face,  the clothes and the way he or she looks, where the scene differs from the day or from the map
 //      at, to,      where the picture of it needs them: set down at a place, or gone to on foot (speed `v`)
-//      lift }       how far off the floor (a mounting-block)
+//      lift }       how far off the floor (a mounting-block; 0: on it)
 //
 //  Two moments need her somewhere the scene does not put her until later: at the Boar the scene has Lyra behind the bar from the
 //  first count, and its own words have her at the hearth with her hand on Davin Hale's heart (l.1526). A stand-in walks that,
@@ -111,9 +111,14 @@ const SCENES229 = (() => {
 
     // ---- 4 · the clearing (Day 2). "The second clamp was running hot. He knelt and packed turf over two of its vents with his right
     // hand and listened until the breathing slowed. The glass hand he kept against his chest" (l.608)
-    'npc:kaelen': (e) => {
-      if (G.mapId !== 'clearing') return null;
-      return talking(e) ? { k: 'talk' } : { k: 'clamp', face: CLAMP.f, round: 21, loop: [[3, 'turf', 8]] };
+    // The clamps are the clearing's own (js/touches76.js): the fourth is two steps from where he stands. He goes to it, sees to it, and comes back
+    // to his place [PROPOSED: two steps, once in 26 seconds]; not while you are with him, and never while you walk them yourself for the day
+    'npc:kaelen': (e, o) => {
+      if (G.mapId !== 'clearing') return null; if (talking(e)) return { k: 'talk' };
+      const c = find('_p76', 'clamp3'); if (!o.home) o.home = [13.5, 16.5];
+      if (!c || c.hidden || off(e) < 2.2 || M(() => TOUCHES76.job())) return { k: 'home', to: o.home, v: 0.9 };
+      o.t = ((o.t || 0) + o.dt) % 26; const go = o.t > 5 && o.t < 16, by = [c.x - 0.4, c.y - 0.62], there = dist(e.x, e.y, by[0], by[1]) < 0.05;
+      return go ? { k: there ? 'clamp' : 'to the clamp', to: by, v: 0.9, face: there ? toward(e, c.x, c.y) : null, once: there ? [[0.3, 'turf', 7.5]] : null } : { k: 'home', to: o.home, v: 0.9 };
     },
 
     // ---- 5 · Whisper-Grove (Days 16, 17). "She wiped the slate with her cuff and wrote again, harder" (l.4249)
@@ -124,7 +129,7 @@ const SCENES229 = (() => {
     // ---- 6 · the ship by night (js/ash50.js)
     '_p50:lyra': (e) => {
       const S = M(() => ASH50); if (!S) return null; const s = S.stage(), T = S.TX, D = num(F().p50_do);
-      if (s === 2) return hob([23.3, 5.35], e);          // "already on her knees beside Hob" (l.3940), and holds his hand
+      if (s === 2) return hob([23.55, 3.95], e);          // "already on her knees beside Hob" (l.3940), and holds his hand
       if (s >= 4) return { k: 'rail', face: PI };        // "her hands on the rail did not move" (l.4032)
       if (open(T, 'lyra2')) return { k: 'slate', keep: 'sit', face: -0.1, once: [[0, 'slate', 2.2], [2.2, 'show', 8, true]] };   // "wrote four words and turned it around" (l.3844), past you, to him
       if (D & 2) return { k: 'after', keep: 'sit', face: PI, once: [[0, 'wipe', 1.4]] };                                             // "wiped the slate with the heel of her hand" (l.3854)
@@ -137,7 +142,7 @@ const SCENES229 = (() => {
         return { k: 'crate', keep: 'sit' };
       }
       if (s === 2) return hob(null, e);                                                         // "knelt down and put his hand into the mat of roots" (l.3934)
-      if (s >= 4 && cam().x < S.OX + 6) return { k: 'beside', at: L([1.75, 3.45]), face: PI };  // "came and stood beside her and did not say anything" (l.4034)
+      if (s >= 4 && cam().x < S.OX + 6) return { k: 'beside', at: L([1.75, 5.35]), face: PI };  // "came and stood beside her and did not say anything" (l.4034)
       return { k: 'mast' };
     },
 
@@ -176,7 +181,7 @@ const SCENES229 = (() => {
     '_s229:lyra': (e, o) => standin(o),
 
     // ---- 9 · the rope (Day 11): js/rope45.js
-    '_r45:lyra': () => ({ k: 'coat', keep: 'sit', once: [[0, 'down', 1.4]] }),                 // "She came over the rail like a dropped coat ... and she could not stand" (l.3702)
+    '_r45:lyra': () => ({ k: 'coat', keep: 'sit', lift: 0, once: [[0, 'down', 1.4]] }),                 // "She came over the rail like a dropped coat ... and she could not stand" (l.3702)
     '_r45:kaelen': () => {
       const S = M(() => ROPE45); if (!S) return null; const s = S.stage();
       if (s === 3) return { k: 'air', face: HALF, once: [[0, 'strike']] };                      // "he took it out of the air with his glass fist" (l.3688)
@@ -198,7 +203,7 @@ const SCENES229 = (() => {
     // ---- 11 · the Hollow, with the Grafters (Rootday): js/grafters67.js. She has no voice this morning
     '_g67:lyra': (e) => {
       const S = M(() => GRAFT67); if (!S) return null; const s = S.stage(), T = S.TX, A = S.AT;
-      if (s === 2) return { k: 'hob', keep: 'kneel', face: toward(e, A.hob.at[0], A.hob.at[1]) };                                         // "Lyra held his head against her shoulder while they did it" (l.975)
+      if (s === 2) return open(T, 'hob2') ? { k: 'hob', keep: 'kneel', at: [A.hob.at[0] - 0.62, A.hob.at[1] + 0.28], face: toward({ x: A.hob.at[0] - 0.62, y: A.hob.at[1] + 0.28 }, A.hob.at[0], A.hob.at[1]) } : { k: 'beside him' };                                         // "Lyra held his head against her shoulder while they did it" (l.975)
       if (s === 3 && G.mapId === S.MAPS.carders && open(T, 'pim2')) return { k: 'pim', keep: 'kneel', at: [A.carders.pim[0] + 0.62, A.carders.pim[1] + 0.05], face: PI };   // "Lyra went to him and knelt and put her arms around him"
       if (s === 4 && open(T, 'orla2')) return { k: 'orla', keep: 'kneel', face: toward(e, 4.5, 2.9) };                                     // "kneeling at the other side of the chair" (l.1031)
       if (s === 5 && open(T, 'lane')) return { k: 'mark', face: toward(e, A.street.mark[0], A.street.mark[1]), once: [[0.6, 'point', 3]] };   // "She points at the door behind them, at the green mark" (the scene's words)
@@ -217,7 +222,7 @@ const SCENES229 = (() => {
     // ---- 14 · the herald (Day 18): js/herald66.js
     '_h66:lyra': (e) => {
       const S = M(() => HERALD66); if (!S) return null; const s = S.stage(), T = S.TX;
-      if (open(T, 't1a')) return { k: 'proper', face: toward(e, 23.6, 44.8), once: [[1.4, 'point', 3]] };                                 // "She pointed back through the trees. Proper disposition." (l.6240)
+      if (open(T, 't1a')) return { k: 'proper', face: toward(e, 23.6, 44.8), once: [[1.4, 'point', 3]] };                                 // "She pointed back through the trees." (l.6240)
       if (s === 5) return voice() || !F().herald_answered ? { k: 'answers' } : { k: 'writes', round: 8, loop: [[0, 'slate', 3], [3, 'show', 3.4], [6.6, 'wipe', 1.2]] };
       if (s === 7) return { k: 'round', face: toward(e, S.BOW.kaelen[0], S.BOW.kaelen[1]) };                                                // "She turned round and faced him" (l.6308)
       // "she put her hand in his — the glass one, the left, the cold one with the ringing in it ... and stood beside him looking east" (l.6320)
@@ -279,30 +284,6 @@ const SCENES229 = (() => {
   }
   const drop = (e) => { const L = G.map.entities, i = L.indexOf(e); if (i >= 0) L.splice(i, 1); };
 
-  // ---------------------------------------------------------------- what they sit on and work at, where the maps have nothing: a crate under
-  // her at the camp ("on a crate", the game's own words), and the clamp beside him in the clearing, "a heap of cordwood built into a careful
-  // dome, packed round with turf and earth" (l.604; the book has four, one is [PROPOSED]). Transient, never solid, never picked
-  const CLAMP = { x: 14.35, y: 17.05, f: Math.atan2(17.05 - 16.5, 14.35 - 13.5) };
-  function props(m) {
-    if (!m || !Array.isArray(m.entities)) return;
-    const put = (k, o) => { if (!m.entities.some((e) => e && e._s229p === k)) m.entities.push(Object.assign({ kind: 'deco', solid: false, radius: 0.05, transient: true, _decor: true, nopick: true, _s229p: k }, o)); };
-    if (m.id === 'clearing' && m.entities.some((e) => e && e.id === 'kaelen')) { paint(); put('clamp', { sprite: 's229_clamp', x: CLAMP.x, y: CLAMP.y, scale: 1 }); }
-  }
-  function paint() {   // the clamp, drawn once: a low dome of turf over cordwood, two vents open and a little of the fire in them
-    if (typeof Engine === 'undefined' || !Engine.addSprite || (Engine.sprites && Engine.sprites.s229_clamp)) return;
-    const w = 72, h = 46, d = new Uint32Array(w * h), n = (x, y) => { let v = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0; v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
-    const px = (x, y, r, g, b) => { if (x >= 0 && y >= 0 && x < w && y < h) d[y * w + x] = ((255 << 24) | (Math.min(255, b) << 16) | (Math.min(255, g) << 8) | Math.min(255, r)) >>> 0; };
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const u = (x - w / 2 + 0.5) / (w / 2 - 1), top = h - 2 - (h - 5) * Math.pow(Math.max(0, 1 - u * u), 0.62) + (n(x >> 1, 7) - 0.5) * 2.4; if (Math.abs(u) >= 1 || y < top) continue;
-      const v = (y - top) / Math.max(1, h - top), lit = 1.12 - 0.5 * v - 0.22 * u + (n(x, y) - 0.5) * 0.28 + (n(x >> 2, y >> 1) - 0.5) * 0.3, sod = ((y + ((x / 9) | 0) * 5) % 8) === 0 ? 0.7 : 1;
-      const green = n(x >> 2, y >> 2) > 0.42 && v < 0.75, k = lit * sod; px(x, y, (green ? 78 : 92) * k | 0, (green ? 88 : 74) * k | 0, (green ? 50 : 54) * k | 0);
-    }
-    const log = (cx, cy, r) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) { const q = Math.hypot(x, y); if (q <= r + 0.2) { const ring = q > r - 1 ? 0.6 : 1 - 0.25 * ((q | 0) % 2); px(cx + x, cy + y, 150 * ring | 0, 116 * ring | 0, 78 * ring | 0); } } };
-    for (const [x, y, r] of [[15, 40, 3], [22, 42, 3], [29, 41, 3], [44, 42, 3], [51, 41, 3], [58, 41, 2]]) log(x, y, r);   // the ends of the cordwood at its foot
-    for (const [vx, vy] of [[25, 24], [46, 27]]) for (let y = -2; y <= 2; y++) for (let x = -3; x <= 3; x++) { const q = Math.hypot(x / 3, y / 2); if (q <= 1.05) px(vx + x, vy + y, q < 0.5 ? 196 : 34, q < 0.5 ? 86 : 26, q < 0.5 ? 34 : 20); }
-    Engine.addSprite('s229_clamp', { w, h, data: d, hs: 0.62, cx: 0.5, dy: 0 });
-  }
-
   // ================================================================ the driver
   const ST = new WeakMap();
   const st = (e) => { let s = ST.get(e); if (!s) ST.set(e, s = { k: null, t: 0, keep: '', wear: null, face: null, mem: {}, path: null, y0: null, mine: '' }); return s; };
@@ -342,7 +323,7 @@ const SCENES229 = (() => {
     if (face !== s.face) { p.face(e, face); s.face = face; }
     if (w.at && (e.x !== w.at[0] || e.y !== w.at[1])) { e.x = w.at[0]; e.y = w.at[1]; }
     if (w.to && dt > 0) goTo(e, s, w.to, w.v || 1, dt);
-    if (w.lift != null) { if (s.y0 == null) s.y0 = e.yOff || 0; e.yOff = s.y0 - w.lift; } else if (s.y0 != null) { e.yOff = s.y0; s.y0 = null; }
+    if (w.lift != null) { if (s.y0 == null) s.y0 = e.yOff || 0; e.yOff = -w.lift; } else if (s.y0 != null) { e.yOff = s.y0; s.y0 = null; }
     const u0 = s.u, t = s.t; s.u = t;
     if (w.once) for (const a of w.once) if (a[0] > u0 && a[0] <= t) begin(e, s, a);
     if (w.loop) {
@@ -350,23 +331,22 @@ const SCENES229 = (() => {
       const R = w.round, a0 = u0 < 0 ? -1 : u0 % R, a1 = t % R, wrap = a1 < a0; for (const a of w.loop) if (wrap ? a[0] > a0 || a[0] <= a1 : a[0] > a0 && a[0] <= a1) begin(e, s, a);
     }
   }
-  // the two of them on this map: looked for again when the list changes, and four times a second
-  let list = [], lm = null, ln = -1, la = 0;
-  function people(dt) {
-    const L = G.map.entities; la -= dt; if (L !== lm || L.length !== ln || la <= 0) { lm = L; ln = L.length; la = 0.25; const p = P(); list = L.filter((e) => e && !e.companion && p.is(e) && ruleOf(e)); } return list;
-  }
+  // the two of them on this map. Looked for every time: a scene puts its people down anew whenever it likes (some hundreds of names compared, a few
+  // thousandths of a millisecond)
+  let list = [];
+  const people = () => { const p = P(); list = G.map.entities.filter((e) => e && (e.sprite === 'lyra' || e.sprite === 'kaelen' || e.sprite === 'lyra_seated') && !e.companion && p.is(e) && ruleOf(e)); return list; };
   let far = null;                                          // the guest: what the host says of each
   function tick(dt) {
     if (!P() || !hasG()) return; if (guest()) { mirror(); return; }
     try { boar(dt); } catch (e) { warnOnce('boar', e); }
-    for (const e of people(dt)) { if (e.hidden) continue; const s = st(e); try { const w = ruleOf(e)(e, s.mem); if (w) apply(e, s, w, dt); else release(e, s); } catch (err) { warnOnce('rule ' + (e.id || KEYS.find((k) => e[k]) || ''), err); } }
+    for (const e of people()) { if (e.hidden) continue; const s = st(e); s.mem.dt = dt; try { const w = ruleOf(e)(e, s.mem); if (w) apply(e, s, w, dt); else release(e, s); } catch (err) { warnOnce('rule ' + (e.id || KEYS.find((k) => e[k]) || ''), err); } }
   }
   // it goes by the game's clock; while a card or a talk is open, by the picture's (js/people229.js does the same)
   function wire() {
     if (typeof showEvent === 'function') { const _s = showEvent; showEvent = function (t, b) { card = String(b == null ? '' : b); return _s.apply(this, arguments); }; }
     if (typeof update === 'function') { const _u = update; update = function (dt) { const go = typeof G !== 'undefined' && G.state === 'play', r = _u.apply(this, arguments); if (go) tick(num(dt)); return r; }; }
     if (typeof animFrame === 'function') { const _a = animFrame; animFrame = function () { const r = _a.apply(this, arguments); if (typeof G !== 'undefined' && (G.state === 'dialogue' || G.state === 'event')) tick(num(ANIM.dt)); return r; }; }
-    for (const fn of ['loadMap', 'restoreGame']) { if (typeof window[fn] !== 'function') continue; const _f = window[fn]; window[fn] = function () { const r = _f.apply(this, arguments); try { stand = null; lm = null; singing.broke = 0; if (hasG()) { props(G.map); if (!guest()) tick(0); } } catch (e) { warnOnce('load', e); } return r; }; }
+    for (const fn of ['loadMap', 'restoreGame']) { if (typeof window[fn] !== 'function') continue; const _f = window[fn]; window[fn] = function () { const r = _f.apply(this, arguments); try { stand = null; singing.broke = 0; if (hasG()) { if (!guest()) tick(0); } } catch (e) { warnOnce('load', e); } return r; }; }
     const sy = typeof SYNC19 !== 'undefined' && SYNC19; if (sy && sy.extend) sy.extend('s229d', { host: told, guest: hear });
   }
 
@@ -398,6 +378,6 @@ const SCENES229 = (() => {
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   // what each is about, for the tests: the moment's name, the kept move and the act
   const about = (e) => { const s = e && ST.get(e), n = e && P() && P().now(e); return s && s.k != null ? { k: s.k, t: s.t, keep: s.keep, mv: n ? n.mv : '', wear: s.wear, face: s.face } : null; };
-  return { RULES, ACTS, KEEPS, WEARS, CLAMP, TAKES, tick, about, ruleOf, told, hear, props, way, standIn: () => stand };
+  return { RULES, ACTS, KEEPS, WEARS, TAKES, tick, about, ruleOf, told, hear, way, standIn: () => stand };
 })();
 if (typeof window !== 'undefined') window.SCENES229 = SCENES229;

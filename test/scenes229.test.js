@@ -103,19 +103,21 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
     });
     check(r.sit, 'the camp: she sits with the slate, he sits turned from her; she in Vane\'s coat');
     check(r.far === 'string' && r.near === '' && r.stops, 'he measures the glass with his string only while nobody is by, and stops when he is seen');
-    check(r.slate === 'slate,wipe' || r.slate === 'wipe,slate', 'she writes and wipes the slate, now and then (' + r.slate + ')');
+    check(/slate,wipe/.test(r.slate), 'she writes and wipes the slate, now and then (' + r.slate + ')');
     check(r.writes, 'you speak to her with no voice in her: she writes'); check(r.dawn, 'on the last morning he does not hide the string');
     r = await ev(() => {
       const out = {}; T.fresh({ part3: true, escaped: true }); T.go('whispergrove', 24.5, 44.5); T.step(3);
       const ly = T.npc('lyra_wg'), ka = T.npc('kaelen_wg'); out.map = !!ly && !!ka; if (!out.map) return out;
       T.at(ka.x + 6, ka.y + 2); out.hums = T.acts(ka, 19).join(); T.at(ka.x + 1.5, ka.y); T.step(2); out.not = T.acts(ka, 19).join(); out.slate = T.acts(ly, 17.5).join();
       T.fresh({}); T.go('lyra_house'); T.step(2); const h = T.npc('lyra'); out.house = T.acts(h, 15.5).join(); out.shawl = PEOPLE229.dress(h) === 'shawl';
-      T.go('clearing', 16.5, 17.5); T.step(2); const k = T.npc('kaelen'), c = T.find('_s229p', 'clamp'); out.turf = T.acts(k, 21.5).join(); out.clamp = !!c && c.transient && !c.solid && c.nopick && Math.hypot(c.x - k.x, c.y - k.y) < 1.4 && !G.map.isBlocked(c.x | 0, c.y | 0); out.bare = PEOPLE229.dress(k) === 'bare';
-      T.go('clearing', 16.5, 17.5); out.one = G.map.entities.filter((e) => e && e._s229p === 'clamp').length === 1; return out;
+      T.go('clearing', 16.5, 17.5); T.step(2); const k = T.npc('kaelen'), c = T.find('_p76', 'clamp3'); let far = 0; out.turf = []; for (let i = 0; i < 540; i++) { T.step(1); const d = Math.hypot(k.x - 13.5, k.y - 16.5); far = Math.max(far, d); if (T.a(k).mv === 'turf' && !out.turf.length) out.turf.push(+Math.hypot(k.x - c.x, k.y - c.y).toFixed(2)); }
+      out.home = far > 0.5 && far < 1.4 && Math.hypot(k.x - 13.5, k.y - 16.5) < 0.01; out.bare = PEOPLE229.dress(k) === 'bare';
+      T.until(() => T.a(k).k === 'to the clamp', 600); T.at(k.x + 1.5, k.y); T.step(40); out.waits = !T.a(k).mv && Math.hypot(k.x - 13.5, k.y - 16.5) < 0.01; return out;
     });
     check(r.map && r.hums === 'hum' && r.not === '' && /slate,wipe/.test(r.slate), 'Whisper-Grove: he hums for his ribs only when he thinks no one is listening; she writes');
     check(r.house === 'hum' && r.shawl, 'her house: something in her hands, and the Narrow under it; her mother\'s shawl');
-    check(r.turf === 'turf' && r.clamp && r.one && r.bare, 'the clearing: he kneels to a clamp and packs it with turf, his arm bare; one clamp, in nobody\'s way');
+    check(r.turf.length && r.turf[0] < 0.9 && r.home && r.bare, 'the clearing: he goes the two steps to the fourth clamp and packs it with turf, his arm bare, and comes back to his place');
+    check(r.waits, 'and you come up to him: he is at his own place, on his feet');
 
     // ---- the ship
     r = await ev(() => {
@@ -153,14 +155,14 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
       const out = {}; T.fresh({ lyra_met: true, kaelen_met: true }); G.day = BOAR48.DAY; G.tod = 19.4 / 24; T.go('tavern', 8.5, 9.4); T.step(2); G.tod = 19.4 / 24;
       const ly = () => T.find('_p48', 'lyra'), ka = () => T.find('_p48', 'kaelen'); out.before = T.a(ly()).keep === 'stool' && T.a(ka()).keep === 'seat' && PEOPLE229.dress(ka()) === 'sleeve';
       G.tod = 20.01 / 24; T.step(1); const flags = () => JSON.stringify(G.flags); BOAR48.way('kids'); T.shut(); const f0 = flags(); T.step(1); out.own = ly().y < 2 && ly().hidden && !!SCENES229.standIn();
-      T.until(() => BOAR48.R.ci >= 5, 400); const s = SCENES229.standIn(), d = T.find('_p48', 'davin'); T.step(1); out.five = !!s && T.a(s).keep === 'heart' && Math.hypot(s.x - d.x, s.y - d.y) < 1.1 && !T.a(ka()).keep; out.flags = flags() === f0;
+      T.until(() => BOAR48.R.ci >= 5, 400); const s = SCENES229.standIn(), d = T.find('_p48', 'davin'); T.step(1); out.five = !!s && T.a(s).keep === 'heart' && Math.hypot(s.x - d.x, s.y - d.y) < 1.1 && !T.a(ka()).keep; out.flags = flags() === f0; if (!out.flags) out.dbg = Object.keys(G.flags).filter((k) => JSON.stringify(G.flags[k]) !== JSON.stringify(JSON.parse(f0)[k])).join();
       T.until(() => BOAR48.R.step >= 2 && BOAR48.stage() === 3, 500); T.step(1); out.bares = PEOPLE229.dress(ka()) === 'bare' && T.a(ka()).mv === 'tear' && T.a(SCENES229.standIn()).k === 'pulled';
       let u = -1, blocked = 0; T.until(() => { const x = SCENES229.standIn(); if (x && G.map.isBlocked(x.x | 0, x.y | 0)) blocked++; const nw = PEOPLE229.now(ka()); if (nw && nw.mv === 'through') u = nw.u; return BOAR48.R.step >= 3; }, 200); out.u = u; out.lands = u > 0.3 && u < 0.8;
       T.until(() => BOAR48.stage() === 4, 200); const st0 = G.state; T.idle(20); T.shut(); T.step(12); out.bar = !SCENES229.standIn() && !ly().hidden && T.a(ly()).keep === 'hush' && !blocked; out.blocked = blocked;
       BOAR48.drew('vane'); T.idle(2); out.above = T.a(ka()).mv === 'above'; T.idle(24); out.look = T.a(ka()).mv === 'look'; out.st0 = st0; T.shut(); return out;
     });
     check(r.before, 'the Boar: she stands at his shoulder, her hand on his stool; the sleeve is laced');
-    check(r.own && r.five && r.flags, 'at five her hand is on Davin Hale\'s heart, whatever the scene has behind the bar already; no flag is touched');
+    check(r.own && r.five && r.flags, 'at five her hand is on Davin Hale\'s heart, whatever the scene has behind the bar already; no flag is touched' + (r.own && r.five && r.flags ? '' : ' ' + JSON.stringify([r.own, r.five, r.flags, r.dbg])));
     check(r.bares && r.lands, 'the sleeve torn off at its line, and his fist through the hound as the scene takes it (' + (r.u || 0).toFixed(2) + ' of the blow)');
     check(r.bar && r.above && r.look, 'she is behind the bar, the quietest thing in the room; his fist comes down; he looks at the arm');
     // left in the middle of it: she is not left hidden
@@ -171,7 +173,7 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
       const out = {}; T.fresh({ lyra_met: true, p49: 3 }); T.go(MEADOW49.MAP); T.step(1); const ly = () => T.find('_p49', 'lyra');
       MEADOW49.R.holding = true; T.idle(8); out.whistle = T.a(ly()).mv === 'whistle'; MEADOW49.R.holding = false; showEvent('x', MEADOW49.TX.sing, [{ t: 'x' }]); T.idle(1); out.sings = T.a(ly()).keep === 'sing'; T.shut();
       G.flags.p49 = 4; MEADOW49.R.said = {}; MEADOW49.R.t = 0; T.at(4, 11); T.step(2); out.still = T.a(ly()).keep === 'sing'; T.until(() => MEADOW49.R.said.caught, 400); T.step(2); out.has = T.a(ly()).keep === 'hush';
-      T.fresh({ lyra_met: true, p67: 2 }); T.go('p30_hollow'); GRAFT67.restage(); T.step(1); const g = () => T.find('_g67', 'lyra'); out.hob = !!g() && T.a(g()).keep === 'kneel';
+      T.fresh({ lyra_met: true, p67: 2 }); T.go('p30_hollow'); GRAFT67.restage(); T.shut(); T.idle(1); const g = () => T.find('_g67', 'lyra'), up = !T.a(g()).keep; showEvent('x', GRAFT67.TX.hob2, [{ t: 'x' }]); T.idle(1); out.hob = up && T.a(g()).keep === 'kneel'; T.shut();
       T.fresh({ lyra_met: true, p55: 1 }); G.day = 5; G.tod = 6.2 / 24; T.go('oakhaven', 23.5, 24); CHURCH55.go(); CHURCH55.warrant(); T.shut(); T.idle(1); const c = T.find('_p55', 'lyra'); out.straight = !!c && T.a(c).k === 'straight' && !T.a(c).keep && !T.a(c).mv;
       G.flags.p55 = 2; CHURCH55.stageWell(G.map); T.idle(1); const k = T.find('_p55', 'kaelen'); out.corner = !!k && PEOPLE229.dress(k) === 'sleeve' && T.a(k).keep === 'wall';
       T.fresh({ lyra_met: true }); G.day = LYRA51.NIGHT41; for (let h = 0; h < 24; h += 0.5) { G.tod = h / 24; if (LYRA51.deadHour(LYRA51.NIGHT41)) break; } T.go('oakhaven', 40, 40); LYRA51.stage0(G.map); T.idle(1); const s = T.find('_p51', 'lyra'); out.stone = !!s && T.a(s).keep === 'sit';
