@@ -96,7 +96,7 @@ async function newGame(page, who) {
 
     // ---- the camp: people the map has, on both pages
     await H(() => __go({ part3: true, part4: true, escaped: true, lyra_dw_met: true }, 'deepwoods', 34, 42.5));
-    await until(guest, () => G.mapId === 'deepwoods' && __one('lyra').keep === 'seat' && __one('kaelen').keep === 'sit'); ok(true, 'the camp: the guest sees them both sat');
+    await until(guest, () => G.mapId === 'deepwoods' && /^(sit|seat)$/.test(__one('lyra').keep) && __one('kaelen').keep === 'sit'); ok(true, 'the camp: the guest sees them both sat');
     ok(await Gu(() => __one('lyra').wear === 'coat' && __one('kaelen').wear === 'bare'), 'in the clothes of the day');
     await until(host, () => __one('lyra').mv === 'slate', undefined, 60000); await until(guest, () => __one('lyra').mv === 'slate', undefined, 6000); ok(true, 'she writes on her slate, and the guest sees it');
     await until(host, () => __one('lyra').mv === ''); await until(guest, () => __one('lyra').mv === '', undefined, 6000); ok(true, 'and sees her stop');

@@ -13,7 +13,8 @@
 //      loop, round  the same, again every `round` seconds; with `far: d` only while the traveller is more than d cells off
 //      wear, face,  the clothes and the way he or she looks, where the scene differs from the day or from the map
 //      at, to,      where the picture of it needs them: set down at a place, or gone to on foot (speed `v`)
-//      lift }       how far off the floor (a mounting-block; 0: on it)
+//      lift,        how far off the floor (a mounting-block; 0: on it)
+//      on }         what is under one who sits, where the map has nothing: its picture
 //
 //  Two moments need her somewhere the scene does not put her until later: at the Boar the scene has Lyra behind the bar from the
 //  first count, and its own words have her at the hearth with her hand on Davin Hale's heart (l.1526). A stand-in walks that,
@@ -52,6 +53,11 @@ const SCENES229 = (() => {
   const voice = () => !!F().lyra_voice;
   const WRITES = { once: [[0, 'slate', 1.5], [1.5, 'show', 5, true]] };
 
+  // sat on something a quarter of a storey high. Only where the figure has the picture: then there is something under it (`on`), for the maps have
+  // no crate and no stool there. Without it, `alt`: on the ground, or on his feet
+  const has = (e, mv) => { const p = P(), f = p && p.FIG && p.FIG[p.is(e)]; return !!(f && f.MOVES && f.MOVES[mv]); };
+  const seat = (e, what, alt) => (has(e, 'seat') ? { keep: 'seat', on: what } : { keep: alt || '' });
+
   const RULES = {
     // ---- 1 · the camp in the Deep Woods (Days 17, 18)
     // "The Cantor was sitting on the keel-block ... and the slate on her knees" (l.5758); the game's own words: "She is sitting on a crate
@@ -59,8 +65,8 @@ const SCENES229 = (() => {
     'npc:lyra_dw': (e) => {
       if (G.mapId === 'mausoleum') return choir(e);
       if (e.ringLyra) return ring();
-      if (talking(e)) return voice() ? { k: 'talk', keep: 'seat' } : Object.assign({ k: 'writes', keep: 'seat' }, WRITES);
-      return { k: 'sits', keep: 'seat', round: 16, loop: [[5, 'slate', 4], [9.2, 'wipe', 1.4]] };
+      const on = seat(e, 'p_crate', 'sit'); if (talking(e)) return Object.assign(on, voice() ? { k: 'talk' } : { k: 'writes' }, voice() ? null : WRITES);
+      return Object.assign(on, { k: 'sits', round: 16, loop: [[5, 'slate', 4], [9.2, 'wipe', 1.4]] });
     },
     // "sitting against a tree with his coat off and his shirt open, doing something to his own chest with a piece of string"
     // (l.5704), and "He stopped when he saw her" (l.5708): he measures only while nobody is by. On the last morning he does not hide it
@@ -139,7 +145,7 @@ const SCENES229 = (() => {
       const S = M(() => ASH50); if (!S) return null; const s = S.stage(), L = (p) => [S.OX + p[0], S.OY + p[1]];
       if (G.mapId === S.HOLD) {   // "sat down on the boards with his back against the third crate" (l.3860); "wrote on the underside of the deck-beam" (l.4042)
         if (s === 5) return { k: 'beam', face: -HALF, round: 9, loop: [[0.6, 'write', 5.4]] };
-        return { k: 'crate', keep: 'sit' };
+        return { k: 'crate', keep: 'sit', at: [S.HOLD_AT.crate[0] + 0.12, S.HOLD_AT.crate[1] + 0.56], face: HALF };
       }
       if (s === 2) return hob(null, e);                                                         // "knelt down and put his hand into the mat of roots" (l.3934)
       if (s >= 4 && cam().x < S.OX + 6) return { k: 'beside', at: L([1.75, 5.35]), face: PI };  // "came and stood beside her and did not say anything" (l.4034)
@@ -169,7 +175,7 @@ const SCENES229 = (() => {
     },
     '_p48:kaelen': (e) => {
       const S = M(() => BOAR48); if (!S) return null; const s = S.stage(), R = S.R;
-      if (s < 2 || (s === 2 && R.ci < 2)) return { k: 'stool', keep: 'seat' };                  // "The man sat" (l.1404); "Two. Kaelen Vance was on his feet" (l.1524)
+      if (s < 2 || (s === 2 && R.ci < 2)) return Object.assign({ k: 'stool' }, seat(e, 'chair'));   // "The man sat" (l.1404); "Two. Kaelen Vance was on his feet" (l.1524)
       const near = S.hounds().map((h) => [dist(h.x, h.y, e.x, e.y), h]).sort((a, b) => a[0] - b[0])[0], f = near ? toward(e, near[1].x, near[1].y) : null;
       if (s === 2 || R.step < 2) return { k: 'stands', face: s === 2 ? toward(e, 13.3, 6.2) : f };
       // "tore the felt sleeve off his left arm with his teeth" (l.1584); "went into the nearest hound's flank and through it" (l.1590),
@@ -308,9 +314,16 @@ const SCENES229 = (() => {
     let left = v * dt; const L = s.path.L;
     while (left > 1e-6 && L.length) { const [x, y] = L[0], d = dist(e.x, e.y, x, y); if (d <= left) { e.x = x; e.y = y; left -= d; L.shift(); } else { e.x += (x - e.x) / d * left; e.y += (y - e.y) / d * left; left = 0; } }
   }
+  // the crate or the stool: a picture of the scene's own, never solid, never picked, a hair behind the sitter from wherever you look
+  function under(e, s, sprite) {
+    const L = G.map.entities; if (s.under && (!sprite || !L.includes(s.under))) { drop(s.under); s.under = null; } if (!sprite) return;
+    const sp = Engine.sprites && Engine.sprites[sprite]; if (!sp) return;
+    if (!s.under) L.push(s.under = { kind: 'deco', sprite, x: e.x, y: e.y, scale: 0.27 / (sp.hs || 1), solid: false, radius: 0.05, transient: true, _decor: true, nopick: true, _s229: 'under' });
+    const d = Math.max(0.2, off(e)); s.under.x = e.x + (e.x - cam().x) / d * 0.04; s.under.y = e.y + (e.y - cam().y) / d * 0.04;
+  }
   function release(e, s) {   // nothing more to say of this one: whatever was ours is taken back
     const p = P(); if (s.k == null && !s.keep && s.face == null && !s.wear) return;
-    if (s.keep) p.keep(e, null); if (s.face != null) p.face(e, null); if (s.wear) p.wear(e, null); if (s.mine) p.stop(e, s.mine); if (s.y0 != null) { e.yOff = s.y0; s.y0 = null; }
+    if (s.keep) p.keep(e, null); if (s.face != null) p.face(e, null); if (s.wear) p.wear(e, null); if (s.mine) p.stop(e, s.mine); if (s.y0 != null) { e.yOff = s.y0; s.y0 = null; } if (s.under) under(e, s, null);
     s.k = null; s.keep = ''; s.face = null; s.wear = null; s.mine = '';
   }
   const begin = (e, s, a) => { P().act(e, a[1], { dur: a[2], hold: !!a[3] }); s.mine = a[1]; };
@@ -324,6 +337,7 @@ const SCENES229 = (() => {
     if (w.at && (e.x !== w.at[0] || e.y !== w.at[1])) { e.x = w.at[0]; e.y = w.at[1]; }
     if (w.to && dt > 0) goTo(e, s, w.to, w.v || 1, dt);
     if (w.lift != null) { if (s.y0 == null) s.y0 = e.yOff || 0; e.yOff = -w.lift; } else if (s.y0 != null) { e.yOff = s.y0; s.y0 = null; }
+    if (w.on || s.under) under(e, s, w.on || null);
     const u0 = s.u, t = s.t; s.u = t;
     if (w.once) for (const a of w.once) if (a[0] > u0 && a[0] <= t) begin(e, s, a);
     if (w.loop) {

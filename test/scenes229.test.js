@@ -94,7 +94,7 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
     // ---- the camp, the Grove, her house, the clearing: loops
     r = await ev(() => {
       const out = {}; T.fresh({ part3: true, part4: true, escaped: true, lyra_dw_met: true }); T.go('deepwoods', 27.5, 46); T.step(4);
-      const ly = T.npc('lyra_dw'), ka = T.npc('kaelen_dw'); out.sit = T.a(ly).keep === 'seat' && T.a(ka).keep === 'sit' && PEOPLE229.dress(ly) === 'coat' && Math.cos(T.a(ka).face - Math.atan2(ly.y - ka.y, ly.x - ka.x)) < -0.5;
+      const ly = T.npc('lyra_dw'), ka = T.npc('kaelen_dw'); out.sit = /^(sit|seat)$/.test(T.a(ly).keep) && T.a(ka).keep === 'sit' && PEOPLE229.dress(ly) === 'coat' && Math.cos(T.a(ka).face - Math.atan2(ly.y - ka.y, ly.x - ka.x)) < -0.5;
       T.at(ka.x + 6, ka.y); out.far = T.acts(ka, 20).join(); T.at(ka.x + 1.2, ka.y); T.step(2); out.near = T.acts(ka, 20).join();
       T.at(ka.x + 6, ka.y); T.until(() => T.a(ka).mv === 'string', 500); T.at(ka.x + 1, ka.y); T.step(1); out.stops = T.a(ka).mv === '';
       out.slate = T.acts(ly, 16.5).join(); talk(ly); T.idle(4); out.writes = T.a(ly).k === 'writes' && T.a(ly).mv === 'slate'; const w0 = G.state; T.shut(); out.w0 = w0;
@@ -153,7 +153,7 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
     // ---- the Boar
     r = await ev(() => {
       const out = {}; T.fresh({ lyra_met: true, kaelen_met: true }); G.day = BOAR48.DAY; G.tod = 19.4 / 24; T.go('tavern', 8.5, 9.4); T.step(2); G.tod = 19.4 / 24;
-      const ly = () => T.find('_p48', 'lyra'), ka = () => T.find('_p48', 'kaelen'); out.before = T.a(ly()).keep === 'stool' && T.a(ka()).keep === 'seat' && PEOPLE229.dress(ka()) === 'sleeve';
+      const ly = () => T.find('_p48', 'lyra'), ka = () => T.find('_p48', 'kaelen'); const FK = PEOPLE229.FIG.kaelen.MOVES, had = FK.seat; delete FK.seat; T.step(1); const up = !T.a(ka()).keep && !G.map.entities.some((e) => e._s229 === 'under'); FK.seat = had || FK.sit; T.step(1); const un = T.find('_s229', 'under'); out.stool = up && T.a(ka()).keep === 'seat' && !!un && !un.solid && un.transient && Math.hypot(un.x - ka().x, un.y - ka().y) < 0.1; if (!had) delete FK.seat; T.step(1); out.none = had || !T.find('_s229', 'under'); out.before = T.a(ly()).keep === 'stool' && PEOPLE229.dress(ka()) === 'sleeve';
       G.tod = 20.01 / 24; T.step(1); const flags = () => JSON.stringify([G.flags, G.journal.length, G.player.hp, G.noise]); BOAR48.way('kids'); T.shut(); T.step(1); let same = true; const own = () => { const a = flags(), t = SCENES229.tick; t(0.01); same = same && flags() === a; }; out.own = ly().y < 2 && ly().hidden && !!SCENES229.standIn();
       T.until(() => { own(); return BOAR48.R.ci >= 5; }, 400); const s = SCENES229.standIn(), d = T.find('_p48', 'davin'); T.step(1); out.five = !!s && T.a(s).keep === 'heart' && Math.hypot(s.x - d.x, s.y - d.y) < 1.1 && !T.a(ka()).keep; out.flags = same;
       T.until(() => BOAR48.R.step >= 2 && BOAR48.stage() === 3, 500); T.step(1); out.bares = PEOPLE229.dress(ka()) === 'bare' && T.a(ka()).mv === 'tear' && T.a(SCENES229.standIn()).k === 'pulled';
@@ -162,6 +162,7 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
       BOAR48.drew('vane'); T.idle(2); out.above = T.a(ka()).mv === 'above'; T.idle(24); out.look = T.a(ka()).mv === 'look'; out.st0 = st0; T.shut(); return out;
     });
     check(r.before, 'the Boar: she stands at his shoulder, her hand on his stool; the sleeve is laced');
+    check(r.stool && r.none, 'he sits when his figure can, and then there is a stool under him; till then he is on his feet, and there is none');
     check(r.own && r.five && r.flags, 'at five her hand is on Davin Hale\'s heart, whatever the scene has behind the bar already; nothing of the game\'s is touched' + (r.own && r.five && r.flags ? '' : ' ' + JSON.stringify([r.own, r.five, r.flags])));
     check(r.bares && r.lands, 'the sleeve torn off at its line, and his fist through the hound as the scene takes it (' + (r.u || 0).toFixed(2) + ' of the blow)');
     check(r.bar && r.above && r.look, 'she is behind the bar, the quietest thing in the room; his fist comes down; he looks at the arm');
@@ -202,7 +203,7 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
       // the guest's copies are plain sprites at those places
       const own = SYNC19.isGuest; SYNC19.isGuest = () => true; T.go('deepwoods', 27.5, 46); const g = G.map.entities; for (const e of g) if (e && (e.id === 'lyra_dw' || e.id === 'kaelen_dw')) { PEOPLE229.keep(e, null); e.hidden = true; }
       const m1 = { kind: 'deco', sprite: 'lyra', x: ly.x + 0.03, y: ly.y, transient: true }, m2 = { kind: 'deco', sprite: 'kaelen', x: ka.x, y: ka.y, transient: true }; g.push(m1, m2); const v = d.slice(); for (let i = 0; i < 16; i += 8) if (v[i] === 0) { v[i + 4] = SCENES229.ACTS.indexOf('slate'); v[i + 7] = 40; }
-      SCENES229.hear(v); SCENES229.tick(0.05); out.guest = PEOPLE229.kept(m1) === 'seat' && PEOPLE229.kept(m2) === 'sit' && (PEOPLE229.now(m1) || {}).mv === 'slate' && PEOPLE229.dress(m1) === 'coat';
+      SCENES229.hear(v); SCENES229.tick(0.05); out.guest = PEOPLE229.kept(m1) === SCENES229.KEEPS[d[(d[0] ? 8 : 0) + 3]] && PEOPLE229.kept(m2) === 'sit' && (PEOPLE229.now(m1) || {}).mv === 'slate' && PEOPLE229.dress(m1) === 'coat';
       SCENES229.hear(['x']); SCENES229.tick(0.05); out.gone = PEOPLE229.kept(m1) === '' && PEOPLE229.now(m1) === null; g.splice(g.indexOf(m1), 1); g.splice(g.indexOf(m2), 1); SYNC19.isGuest = own; return out;
     });
     check(r.save, 'nothing of it is in a save'); check(r.free, 'when a scene has no more to say of one of them, what was kept is let go');
