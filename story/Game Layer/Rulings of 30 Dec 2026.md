@@ -22,3 +22,9 @@ He answers seven of eight questions, in their order.
 **02:35, of the townswoman without her jug:** "the updated chick without the vase also looks super goofy". **She keeps her painting, and the jug.** What her arms may do is asked again when the townsfolk's turn comes.
 
 **02:42:** "the new lyra is better but take another look at the story and the world Bible and lets see if we can get these painted better. I feel like we can get each of them looking better. The hound looks good but a better painting will look better in game". So the small dark Lyra stands, and she, the hound and the townswoman are painted again: the hound **as it is, only better painted**. He sees each before it goes in.
+
+**02:46**, asked whether four files (an open painting model, 6.6 GB) might be downloaded to the work machine to paint with: "yes proceed". They are deleted when he is content with the paintings.
+
+**04:17**, on what comes next: "leave a note that we will get to the other painted people at a later date because it does need to get done just not now. lets work on the rest of combat next then lets get the rest of the game built". So the order after Phase 229 is: **the rest of combat** (C2 to C12, with the hounds and beasts, whose moves are a part of it), then **the rest of the game built**, then the engine upgrades. **The townsfolk (about 690 people still drawn in code, to be painted and to move) are put off, not dropped.**
+
+**04:18**, on the hound's first new painting, of which I had said that it lost the burning white eyes, the light in the body and the crouch: "I agree with you on the hound". It is painted again.
