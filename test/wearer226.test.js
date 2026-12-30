@@ -1,4 +1,5 @@
-// test/wearer226.test.js — Phase 226: a Wearer in the Trial of the Narrow (js/wearer226.js). It goes to a sound, and it learns.
+// test/wearer226.test.js — Phase 226: and 228: a Wearer in the Trial of the Narrow (js/wearer226.js). Its voice is on one side of you and
+// it comes from the other; it stops for a sound; and it learns.
 //   PREVIEW_URL=http://127.0.0.1:3937 PLAYWRIGHT_MODULE=/opt/npm-tools/node_modules/playwright node test/wearer226.test.js [part of a name]
 // Never starts a server.
 const assert = require('assert');
@@ -46,7 +47,10 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       // you in the pit, looking north, with nobody else in it
       window.__stage = (o) => { o = o || {}; if (!G.maps.arena) G.maps.arena = buildArenaMap(); loadMap('arena', { x: o.x || 9, y: o.y || 12, dir: o.dir == null ? -Math.PI / 2 : o.dir }); for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].kind === 'enemy' || G.ents[i].m203die) G.ents.splice(i, 1); __clean(); };
       // it stands `f` paces before you and `s` to your right, in the middle of circling
-      window.__foe = (f, s, o) => { const c = Engine.cam, a = c.dir, e = hydrate(Object.assign({ kind: 'enemy', type: 'wearer', x: c.x + Math.cos(a) * f - Math.sin(a) * s, y: c.y + Math.sin(a) * f + Math.cos(a) * s }, o || {})); e.state = 'chase'; e.alertT = 99; e._tgSeen = true; e.hp = e.hpMax = 1000; G.ents.push(e); window.__e = e; update(1 / 60); return e; };
+      window.__foe = (f, s, o) => { const c = Engine.cam, a = c.dir, e = hydrate(Object.assign({ kind: 'enemy', type: 'wearer', x: c.x + Math.cos(a) * f - Math.sin(a) * s, y: c.y + Math.sin(a) * f + Math.cos(a) * s }, o || {})); e.state = 'chase'; e.alertT = 99; e._tgSeen = true; e.hp = e.hpMax = 1000; G.ents.push(e); window.__e = e; update(1 / 60); if (e.m226m && !(o && o.calls)) { e.m226m.says = 99; e.m226m.quiet = -99; } return e; };   // (it does not call by itself, unless told)
+      window.__call = () => { __e.m226m.says = 0; update(1 / 60); };
+      // where the voice is, and where it is, from where you stand: how far ahead, and to your right
+      window.__sees = (x, y) => { const c = Engine.cam, dx = x - c.x, dy = y - c.y; return [dx * Math.cos(c.dir) + dy * Math.sin(c.dir), -dx * Math.sin(c.dir) + dy * Math.cos(c.dir)].map((v) => +v.toFixed(1)); };
       window.__act = () => __e.m226 && __e.m226.k;
       window.__at = (k, t) => __until(() => __act() === k && __e.m226.t >= (t || 0), 20);
       // it has heard you where you stand, and is about to go through that place: `x` cells you step aside in that time
@@ -70,7 +74,7 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
             if (kind !== 'careless') {
               if (e.s200 === 'wind') { go = 's'; hit = false; }
               if (own && !N) { const o = e.m226; if (kind === 'two' && G.attack.t <= 0 && t % 90 === 0) hold(currentWeapon() === WEAPONS.sword ? 'mace' : 'sword');
-                if (k === 'circle') { go = null; hit = G.attack.t <= 0 && t % 60 === 0; } else if (k === 'listen' || k === 'walk' || k === 'learn') { go = null; hit = hit && k !== 'walk'; }
+                if (k === 'circle') { go = null; hit = G.attack.t <= 0 && t % 60 === 0; } else if (k === 'call' || k === 'walk') { hit = false; const off = -(c.x - o.x) * Math.sin(o.a) + (c.y - o.y) * Math.cos(o.a); side = off >= 0 ? 1 : -1; go = Math.abs(off) < 1.0 ? (side * Math.cos(normAng(c.dir - o.a)) > 0 ? 'd' : 'a') : null; }   // (across its line, whichever side the voice is on)
                 else if (k === 'take' && !o.end) { hit = false; const off = -(c.x - o.x) * Math.sin(o.a) + (c.y - o.y) * Math.cos(o.a); side = off >= 0 ? 1 : -1; go = Math.abs(off) < 1.0 ? (side * Math.cos(normAng(c.dir - o.a)) > 0 ? 'd' : 'a') : null; } }
               if (own && N) { const m = e.m226m; const near = d < 2.15;
                 if (k === 'lean' || k === 'heave') { const on = NINETEEN226.onLine(c.x, c.y) || [0.4, -0.4].some((q) => NINETEEN226.onLine(c.x + q, c.y) || NINETEEN226.onLine(c.x, c.y + q)); go = on ? (d > 1.7 ? 'w' : 'a') : null; }
@@ -95,18 +99,31 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       const r = await Q(() => WEARER226.TX.says.concat(WEARER226.TX.desc)); for (const t of r) assert.ok(!/Tobin|Ashgrove|Lyra|orchard|reed|apple|\?/i.test(t), t); assert.ok(r.length >= 7);
     });
     // ---- circling
-    await step('left alone it circles, five to seven cells off, and speaks from one side and then another; it strikes nobody by touch', async () => {
-      const r = await Q(() => { __stage({ y: 9 }); __foe(5, 0); const D = [], S = new Set(); let n = 0; for (let i = 0; i < 60 * 4.6; i++) { update(1 / 60); if (__act() === 'circle') { D.push(__d()); n++; } } for (const t of __said) { const m = /^(Ahead of you|To your right|Behind you|To your left), somebody says: "/.exec(t); if (m) S.add(m[1]); } const o = { min: Math.min(...D.slice(90)), max: Math.max(...D), says: __said.filter((t) => /somebody says/.test(t)).length, hp: G.player.hp }; __e.x = Engine.cam.x + 0.9; __e.y = Engine.cam.y; __e.m226m.quiet = 0; __run(3); o.touch = G.player.hp; return o; });
-      console.log('  ' + JSON.stringify(r)); assert.ok(r.min > 4 && r.max < 7.4 && r.says >= 1 && r.hp === 400 && r.touch === 400, JSON.stringify(r));
+    await step('left alone it circles, five to seven cells off, and says nothing till it calls; it strikes nobody by touch', async () => {
+      const r = await Q(() => { __stage({ y: 9 }); __foe(5, 0, { calls: true }); const D = [], o = {}; o.first = __until(() => { if (__act() === 'circle') D.push(__d()); return __act() !== 'circle'; }, 9); o.k = __act(); o.says = __said.filter((t) => /somebody says/.test(t)).length; o.min = Math.min(...D.slice(60)); o.max = Math.max(...D); __stage({ y: 9 }); __foe(5, 0); __run(2); __e.x = Engine.cam.x + 0.9; __e.y = Engine.cam.y; __run(3); o.touch = G.player.hp; return o; });
+      console.log('  ' + JSON.stringify(r)); assert.ok(r.first > 1.8 && r.first < 2.4 && r.k === 'call' && r.says === 1 && r.min > 4 && r.max < 7.4 && r.touch === 400, JSON.stringify(r));
     });
-    await step('it tells you which side the voice is on, as you stand', async () => {
-      const r = await Q(() => { __stage({ y: 9 }); return [[4, 0], [0, 4], [-4, 0], [0, -4]].map(([f, s]) => { const e = __foe(f, s); __said.length = 0; e.m226m.says = 0; update(1 / 60); G.ents.splice(G.ents.indexOf(e), 1); return (/^[^,]*/.exec(__said.find((t) => /somebody says/.test(t)) || '') || [''])[0]; }); });
-      assert.deepEqual(r, ['Ahead of you', 'To your right', 'Behind you', 'To your left']);
+    await step('the voice is never where it is: it is on the other side of you, you are told which, and it is so on the ground and to the ear', async () => {
+      const r = await Q(() => { __stage({ y: 9 }); const heard = [], v = Audio_.sfx.voice; Audio_.sfx.voice = function () { const c = SPATIAL.current; heard.push(c && __sees(c.x, c.y)); return v.apply(this, arguments); }; const L = [[4, 0], [0, 4], [-4, 0], [0, -4], [3, 3]].map(([f, s]) => { const e = __foe(f, s); __said.length = 0; heard.length = 0; __call(); const m = WEARER226.marks()[0], q = [(/^[^,]*/.exec(__said.find((t) => /somebody says/.test(t)) || '') || [''])[0], __act(), __sees(e.x, e.y), m && __sees(m[0], m[1]), heard[0]]; G.ents.splice(G.ents.indexOf(e), 1); return q; }); Audio_.sfx.voice = v; return L; });
+      console.log('  ' + JSON.stringify(r)); assert.deepEqual(r.slice(0, 4).map((q) => q[0]), ['Behind you', 'To your left', 'Ahead of you', 'To your right']); for (const [, k, e, m, h] of r) { assert.equal(k, 'call'); const a = Math.atan2(e[1], e[0]), b = Math.atan2(m[1], m[0]); assert.ok(Math.abs(Math.abs(a - b) - Math.PI) < 0.06 && Math.hypot(m[0], m[1]) > 2.8, JSON.stringify([e, m])); assert.deepEqual(h, m); }
+    });
+    // ---- it comes
+    const come = (o) => Q((o) => { __stage({ y: 9, x: 9 }); const e = __foe(o.f == null ? 4 : o.f, o.s || 0); Engine.cam.dir += o.turn || 0; __said.length = 0; __call(); const V = [e.m226.x, e.m226.y], c = Engine.cam, r = { still: 0, tell: 0 }; const p = [e.x, e.y]; let t = 0, tk = -1; for (; t < 60 * 9; t++) { const k = __act(); if (k === 'call') r.still = Math.max(r.still, Math.hypot(e.x - p[0], e.y - p[1])); if (k === 'take' && tk < 0) tk = t; if (G.player.hp < 400 && r.hit == null) { r.hit = +(t / 60).toFixed(2); r.tell = +((t - tk) / 60).toFixed(2); } if (k === 'circle' || k === 'learn') break; const go = o.go, w = { voice: [V[0] - c.x, V[1] - c.y], away: [c.x - e.x, c.y - e.y], across: [-(V[1] - c.y), V[0] - c.x] }[go]; G.keys = {}; if (w && t >= (o.at || 0) * 60 && t < ((o.at || 0) + (o.sec || 9)) * 60 && Math.hypot(w[0], w[1]) > 0.2) { if (r.dir == null) r.dir = Math.atan2(w[1], w[0]); c.dir = go === 'across' ? r.dir : Math.atan2(w[1], w[0]); G.keys = { w: true }; } update(1 / 60); } G.keys = {}; r.lost = 400 - G.player.hp; r.voice = 60 - G.player.voice; r.took = +(t / 60).toFixed(2); r.end = [e.x, e.y]; r.V = V; r.said = __said.slice(); return r; }, o);
+    await step('it stands still for 1.2 s, and then it comes to the voice, through you: stand, or walk to the voice, and it has you; go across, and it goes by', async () => {
+      const o = {}; for (const [k, q] of [['stand', {}], ['voice', { go: 'voice', at: 0.3 }], ['across', { go: 'across', at: 0.8, sec: 0.5 }], ['late', { go: 'across', at: 2.0, sec: 0.5 }], ['side', { f: 1, s: 4 }]]) o[k] = await come(q); console.log('  ' + JSON.stringify(Object.entries(o).map(([k, r]) => [k, r.lost, r.hit, r.tell, r.took])));
+      for (const k of ['stand', 'voice', 'side']) { assert.ok(o[k].lost >= 6 && o[k].lost <= 14 && o[k].voice > 7 && o[k].hit > 2.1 && o[k].tell > 0.88 && o[k].still === 0, k + JSON.stringify(o[k])); } for (const k of ['across', 'late']) assert.equal(o[k].lost, 0, k + JSON.stringify(o[k])); assert.ok(Math.hypot(o.stand.end[0] - o.stand.V[0], o.stand.end[1] - o.stand.V[1]) < 1.2, 'to the voice ' + JSON.stringify(o.stand)); assert.ok(said(o.stand, /not where the voice is/) && said(o.across, /goes by you/), JSON.stringify(o.across.said));
+    });
+    await step('turn your back on the voice and meet it: a blow in the face as it comes breaks it off; when it knows that blow too well it comes on', async () => {
+      const r = await Q(() => { const go = (n, turn) => { __stage({ y: 9 }); const e = __foe(4, 0); e.m226L = { 'w:sword': n }; __said.length = 0; __call(); __at('take', 0.15); Engine.cam.y -= 0.6; __swing('sword'); __until(() => !(G.attack.t > 0) || __act() !== 'take', 1); __R = 0.99; __until(() => __act() !== 'take' || e.m226.end, 3); return [__act(), 400 - G.player.hp, __said.some((t) => /You meet it/.test(t)), __said.some((t) => /comes on through it/.test(t))]; }; return [go(0), go(1), go(2)]; });
+      console.log('  ' + JSON.stringify(r)); assert.deepEqual(r[0], ['learn', 0, true, false]); assert.equal(r[1][1], 0); assert.ok(r[2][1] > 0 && !r[2][2] && r[2][3], JSON.stringify(r));
     });
     // ---- listening
-    await step('a swing within its hearing stops it dead for 1.2 s, and then it goes to where the sound was, and not to you', async () => {
-      const r = await Q(() => { __stage(); const e = __foe(6, 0); __said.length = 0; __swing(); const o = {}; o.k = (__until(() => __act() === 'listen', 1), __act()); const p = [e.x, e.y]; o.t = __until(() => __act() !== 'listen', 3); o.still = Math.hypot(e.x - p[0], e.y - p[1]); o.s = [e.m226m.s.x, e.m226m.s.y]; Engine.cam.x += 4; o.go = __until(() => __act() === 'take', 6); o.at = [e.m226.x, e.m226.y]; __run(2.6); o.hp = G.player.hp; o.said = __said.slice(); return o; });
-      assert.equal(r.k, 'listen'); assert.ok(Math.abs(r.t - 1.2) < 0.05 && r.still < 0.01, JSON.stringify(r)); assert.deepEqual(r.at, [9, 12]); assert.ok(r.go > 0.8 && r.hp === 400, JSON.stringify(r)); assert.ok(said(r, /go to where the sound was made/) && said(r, /nobody is in it/), JSON.stringify(r.said));
+    await step('a swing within its hearing stops it dead for 2 s with its head to the sound; it does not go to it, but calls, and comes from the other side of the voice', async () => {
+      const r = await Q(() => { __stage(); const e = __foe(6, 0); __said.length = 0; __swing(); const o = {}; o.k = (__until(() => __act() === 'listen', 1), __act()); const p = [e.x, e.y]; __run(0.6); o.face = Math.abs(normAng(e.m222f - Math.atan2(12 - e.y, 9 - e.x))); Engine.cam.x += 4; o.t = 0.6 + __until(() => __act() !== 'listen', 4); o.still = Math.hypot(e.x - p[0], e.y - p[1]); o.next = __act(); o.line = Math.abs(normAng(e.m226.a - Math.atan2(Engine.cam.y - e.y, Engine.cam.x - e.x))); o.said = __said.slice(); return o; });
+      assert.equal(r.k, 'listen'); assert.ok(Math.abs(r.t - 2) < 0.06 && r.still < 0.01 && r.face < 0.05 && r.next === 'call' && r.line < 0.03, JSON.stringify(r)); assert.ok(said(r, /turns its head to the sound/), JSON.stringify(r.said));
+    });
+    await step('one listening to a coming: swing without a stop and it comes all the same; and no sound stops it once it is coming', async () => {
+      const r = await Q(() => { __stage({ y: 9 }); const e = __foe(5, 0); const o = { L: [] }; let last = null; for (let i = 0; i < 60 * 9; i++) { if (i % 20 === 0) WEARER226.sound(9, 9, 3, 'host'); update(1 / 60); const k = __act(); if (k !== last) { o.L.push(k); last = k; } } o.hp = 400 - G.player.hp; return o; }); console.log('  ' + JSON.stringify(r)); assert.deepEqual(r.L.slice(0, 5), ['listen', 'call', 'go', 'take', 'listen']); assert.ok(r.hp > 0);
     });
     await step('what it hears: a sword from six cells and not a knife; a run and not a walk; a Song further than either; nothing inside a silence', async () => {
       const r = await Q(() => { const go = (f, fn) => { __stage({ y: 14 }); __foe(f, 0); fn(); for (let i = 0; i < 30; i++) { update(1 / 60); if (__act() !== 'circle') return true; } return false; };
@@ -115,28 +132,32 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
         o.run = (() => { __stage({ y: 14 }); __foe(5, 0); updateNarrow(1 / 60, true, true); return __act() !== 'circle'; })(); return o; });
       assert.deepEqual(r, { sword: true, knife: false, knifeNear: true, song: true, far: false, walk: false, hush: false, run: true });
     });
-    await step('a thrown stone draws it, and so do the lure and a companion\'s voice; of two sounds together it takes the nearer', async () => {
-      const r = await Q(() => { const o = {}; __stage({ y: 11 }); let e = __foe(4, 0); G.give('pebble', 2); G.throwReady = 0; Engine.cam.dir = 0; o.threw = throwDistraction('pebble'); Engine.cam.dir = -Math.PI / 2; o.stone = [__act(), e.m226m.s && e.m226m.s.who, +(e.m226m.s ? e.m226m.s.x : 0).toFixed(1)]; o.take = __until(() => __act() === 'take', 8); __run(1.4); o.hp = G.player.hp;
+    await step('a stone thrown past it turns its back to you, and so do the lure and a companion\'s voice; of two sounds together it takes the nearer', async () => {
+      const r = await Q(() => { const o = {}; __stage({ y: 11 }); let e = __foe(4, 0); G.give('pebble', 2); G.throwReady = 0; Engine.cam.dir = 0; o.threw = throwDistraction('pebble'); Engine.cam.dir = -Math.PI / 2; o.stone = [__act(), e.m226m.s && e.m226m.s.who, +(e.m226m.s ? e.m226m.s.x : 0).toFixed(1)];
+        __stage({ y: 11 }); e = __foe(3, 0); WEARER226.sound(9, 4, 3, 'stone'); __run(0.8); o.back = [__act(), isBehind(e, Engine.cam.x, Engine.cam.y)]; Engine.cam.y = e.y + 1.1; const h = e.hp; __swing('sword'); __until(() => e.hp < h, 1); o.three = h - e.hp; __stage({ y: 11 }); e = __foe(1.1, 0); const h2 = e.hp; __swing('sword'); __until(() => e.hp < h2, 1); o.one = h2 - e.hp;
         __stage({ y: 14 }); e = __foe(5, 0); DROWNED225.from(6, 11, () => addNoise(3)); o.friend = [__act(), e.m226m.s.who, e.m226m.s.x, e.m226m.s.y];
         WEARER226.sound(9, 14, 3, 'host'); o.further = e.m226m.s.who; __run(1.1); WEARER226.sound(9, 14, 3, 'host'); o.later = e.m226m.s.who; __stage({ y: 14 }); e = __foe(5, 0); WEARER226.sound(9, 14, 3, 'host'); WEARER226.sound(9, 10, 3, 'stone'); o.nearer = e.m226m.s.who; return o; });
-      console.log('  ' + JSON.stringify(r)); assert.ok(r.threw && r.stone[0] === 'listen' && r.stone[1] === 'stone' && r.stone[2] > 12 && r.take > 0 && r.hp === 400, JSON.stringify(r)); assert.deepEqual(r.friend, ['listen', 'friend', 6, 11]); assert.deepEqual([r.further, r.later, r.nearer], ['friend', 'host', 'stone']);
+      console.log('  ' + JSON.stringify(r)); assert.ok(r.threw && r.stone[0] === 'listen' && r.stone[1] === 'stone' && r.stone[2] > 12, JSON.stringify(r)); assert.deepEqual(r.back, ['listen', true]); assert.equal(r.three, r.one * 3); assert.deepEqual(r.friend, ['listen', 'friend', 6, 11]); assert.deepEqual([r.further, r.later, r.nearer], ['friend', 'host', 'stone']);
     });
-    await step('five seconds without a sound, and it can hear you breathe: standing still is no answer', async () => {
-      const r = await Q(() => { __stage({ y: 9 }); __foe(5, 0); const o = { t: __until(() => __act() === 'listen', 9), said: __said.slice() }; o.hit = __until(() => G.player.hp < 400, 9); return o; });
+    await step('five seconds without a sound, and it can hear you breathe, and does not wait to call: standing still is no answer', async () => {
+      const r = await Q(() => { __stage({ y: 9 }); const e = __foe(5, 0); e.m226m.quiet = 0; const o = { t: __until(() => __act() === 'call', 9), said: __said.slice() }; o.hit = __until(() => G.player.hp < 400, 9); return o; });
       assert.ok(Math.abs(r.t - 5) < 0.1 && r.hit > 2 && said(r, /hear you breathe/), JSON.stringify(r));
     });
     // ---- taking
-    await step('the take: 0.9 s of tell, and then it is through you: some health, eight of your voice, once; and it stands 1.1 s with its back to you', async () => {
-      const r = await Q(() => { __stage(); const e = __foe(4, 0); __swing(); __R = 0.99; __at('take'); const o = {}; o.tell = __until(() => G.player.hp < 400, 3); o.hp = 400 - G.player.hp; o.v = 60 - G.player.voice; __until(() => e.m226.end, 2); const p = [e.x, e.y]; o.past = e.y - Engine.cam.y; o.behind = isBehind(e, 9, 12); o.spent = __until(() => __act() !== 'take', 3); o.moved = Math.hypot(e.x - p[0], e.y - p[1]); o.hp2 = 400 - G.player.hp; o.said = __said.slice(); return o; });
-      console.log('  ' + JSON.stringify(Object.assign({}, r, { said: 0 }))); assert.ok(r.tell > 0.9 && r.tell < 1.2 && r.hp >= 6 && r.hp <= 14 && r.v === 8 && r.hp2 === r.hp, JSON.stringify(r)); assert.ok(r.behind && Math.abs(r.spent - 1.1) < 0.1 && r.moved < 0.01, JSON.stringify(r)); assert.ok(said(r, /edges go soft/), JSON.stringify(r.said));
+    await step('afterwards it stands where the voice was, 1.7 s, with its back to you', async () => {
+      const r = await Q(() => { __stage(); const e = __foe(4, 0); __call(); __at('take'); __until(() => e.m226.end, 3); const o = { past: e.y - Engine.cam.y, behind: isBehind(e, 9, 12) }, p = [e.x, e.y]; o.spent = __until(() => __act() !== 'take', 3); o.moved = Math.hypot(e.x - p[0], e.y - p[1]); o.said = __said.slice(); return o; });
+      console.log('  ' + JSON.stringify(Object.assign({}, r, { said: 0 }))); assert.ok(r.past > 2.5 && r.past < 4.2 && r.behind && Math.abs(r.spent - 1.7) < 0.1 && r.moved < 0.01, JSON.stringify(r)); assert.ok(said(r, /edges go soft/), JSON.stringify(r.said));
     });
     await step('step off its line in the tell and it goes by; a step along the line is no good; it does not turn', async () => {
-      const r = await Q(() => { const one = (dx, dy) => { __stage(); __foe(4, 0); __swing(); __R = 0.99; __at('take', 0.1); Engine.cam.x += dx; Engine.cam.y += dy; __until(() => __act() !== 'take', 4); return 400 - G.player.hp; }; return { stay: one(0, 0), little: one(0.4, 0), left: one(-0.8, 0), right: one(0.8, 0), back: one(0, 1) }; });
+      const r = await Q(() => { const one = (dx, dy) => { __stage(); __foe(4, 0); __call(); __at('take', 0.1); Engine.cam.x += dx; Engine.cam.y += dy; __until(() => __act() !== 'take', 4); return 400 - G.player.hp; }; return { stay: one(0, 0), little: one(0.4, 0), left: one(-0.8, 0), right: one(0.8, 0), back: one(0, 1) }; });
       assert.ok(r.stay > 0 && r.little > 0 && r.back > 0 && r.left === 0 && r.right === 0, JSON.stringify(r));
     });
     await step('a wall stops it, it never ends inside one, and you can always walk out from under it', async () => {
-      const r = await Q(() => { const out = []; for (const [x, y] of [[9, 16.3], [1.5, 9], [16.4, 9], [3.4, 4.5], [14.6, 13.5], [9, 9]]) { __stage({ x, y }); const a = Math.atan2(9 - y, 9.01 - x); Engine.cam.dir = a; const e = __foe(3.4, 0); __swing(); __R = 0.99; __at('take'); __until(() => __act() !== 'take', 5); const c = Engine.cam, m = G.map, x0 = c.x, y0 = c.y; G.keys = { w: true }; __run(0.8); G.keys = {}; out.push([m.isBlocked(e.x | 0, e.y | 0), +Math.hypot(c.x - x0, c.y - y0).toFixed(1)]); } return out; });
-      console.log('  ' + JSON.stringify(r)); for (const [b, d] of r) assert.ok(!b && d > 0.8, JSON.stringify(r));
+      const r = await Q(() => { const out = []; for (const [x, y] of [[9, 16.3], [1.5, 9], [16.4, 9], [3.4, 4.5], [14.6, 13.5], [9, 9]]) { __stage({ x, y }); const a = Math.atan2(9 - y, 9.01 - x); Engine.cam.dir = a; const e = __foe(3.4, 0); __call(); const k = __act(); __at('take'); __until(() => __act() !== 'take', 5); const c = Engine.cam, m = G.map, x0 = c.x, y0 = c.y; let best = 0; for (const q of ['w', 'a', 's', 'd']) { c.x = x0; c.y = y0; G.keys = { [q]: true }; __run(0.5); G.keys = {}; best = Math.max(best, Math.hypot(c.x - x0, c.y - y0)); } out.push([m.isBlocked(e.x | 0, e.y | 0), +best.toFixed(1), k]); } return out; });
+      console.log('  ' + JSON.stringify(r)); for (const [b, d, k] of r) assert.ok(!b && d > 0.8, JSON.stringify([r, k]));
+    });
+    await step('it finds a line to call from wherever you stand in the pit', async () => {
+      const r = await Q(() => { const bad = []; let n = 0; for (let y = 2.5; y < 16; y += 3.2) for (let x = 2.5; x < 16; x += 3.2) { __stage({ x, y }); if (solidAt(x, y, null)) continue; const e = __foe(0, 0, { calls: true }); e.x = 9; e.y = x === 9 && y === 9 ? 5 : 9; n++; const t = __until(() => __act() === 'take', 14); if (t < 0) bad.push([x, y, __act()]); } return { n, bad }; }); console.log('  ' + JSON.stringify(r)); assert.ok(r.n > 15 && r.bad.length === 0, JSON.stringify(r));
     });
     // ---- learning
     await step('the same weapon lands whole once, then six parts in ten, then three, and never less; another weapon begins again', async () => {
@@ -152,12 +173,12 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
     });
     await step('struck from behind while it attends to a sound elsewhere, the blow counts three times; from the front, or while it circles, it does not', async () => {
       const r = await Q(() => { const hit = (k, g, n = 5) => { __stage(); const e = __foe(1.1, 0); e.m226 = { k, t: 0, dur: 9, a: g, L: 0, end: true, got: {} }; e.m226m.s = k === 'circle' ? null : { x: 9, y: 4, who: 'stone', t: 0 }; e.m226m.quiet = -9; e.m226L = { 'w:maul': n }; __hold('maul'); e.m222f = e.gaze = g; const h = e.hp; if (k === 'go') e.def = Object.assign({}, e.def, { speed: 0 }); __R = 0; attackNow(); return +(h - e.hp).toFixed(2); }; window.attackNow = () => { G.attack.t = 0; const on = STRIKE200.S.on; STRIKE200.S.on = false; try { attack('chop down'); } finally { STRIKE200.S.on = on; } };
-        const N = -Math.PI / 2, F = Math.PI / 2; return { listen: hit('listen', N), go: hit('go', N), take: hit('take', N), front: hit('listen', F), circle: hit('circle', N), whole: hit('listen', F, 0) }; });
-      console.log('  ' + JSON.stringify(r)); for (const k of ['listen', 'go', 'take']) assert.equal(r[k], Math.round(r.whole * 0.9), k + JSON.stringify(r)); assert.ok(r.circle === r.front && r.front === Math.round(r.whole * 0.3) && r.front > 0, JSON.stringify(r));
+        const N = -Math.PI / 2, F = Math.PI / 2; return { listen: hit('listen', N), call: hit('call', N), go: hit('go', N), take: hit('take', N), front: hit('listen', F), circle: hit('circle', N), whole: hit('listen', F, 0) }; });
+      console.log('  ' + JSON.stringify(r)); for (const k of ['listen', 'call', 'go', 'take']) assert.equal(r[k], Math.round(r.whole * 0.9), k + JSON.stringify(r)); assert.ok(r.circle === r.front && r.front === Math.round(r.whole * 0.3) && r.front > 0, JSON.stringify(r));
     });
     // ---- its whistle
     await step('a Song: the first time it whistles it back wrong and nothing comes of it; the second it has it right, and the voice it cost you goes again', async () => {
-      const r = await Q(() => { const o = {}; __stage({ y: 9 }); const e = __foe(3.5, 0); __said.length = 0; __sing('tending'); __at('whistle'); o.t = __until(() => __act() !== 'whistle', 2); o.v1 = G.player.voice; o.s1 = __said.slice(); __said.length = 0; e.m226 = null; e.m226m.s = null; G.player.voice = 60; e.hp = 500; __sing('tending'); __at('whistle'); o.heard = __said.some((t) => /exactly right/.test(t)); __until(() => __act() !== 'whistle', 2); o.v2 = G.player.voice; o.hp = e.hp; o.said = __said.slice(); return o; });
+      const r = await Q(() => { const o = {}; __stage({ y: 9 }); const e = __foe(3.5, 0); __said.length = 0; __sing('tending'); __at('whistle'); o.t = __until(() => __act() !== 'whistle', 2); o.after = __act(); o.v1 = G.player.voice; o.s1 = __said.slice(); __said.length = 0; e.m226 = null; e.m226m.s = null; e.m226m.due = false; G.player.voice = 60; e.hp = 500; __sing('tending'); __at('whistle'); o.heard = __said.some((t) => /exactly right/.test(t)); __until(() => __act() !== 'whistle', 2); o.v2 = G.player.voice; o.hp = e.hp; o.said = __said.slice(); return o; });
       assert.ok(Math.abs(r.t - 0.8) < 0.05 && r.v1 >= 52 && r.s1.some((t) => /back to you, wrong/.test(t)), JSON.stringify(r)); assert.ok(r.heard && Math.abs(r.v2 - 44) < 1 && r.hp === 514, JSON.stringify(r)); assert.ok(said(r, /Your own Song, turned on you/), JSON.stringify(r.said));
     });
     await step('the Falling Fifth turned holds your feet, the Root note turned takes its ward from you; a blow breaks the whistle off, and five cells is far enough', async () => {
@@ -179,12 +200,12 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
     });
     // ---- it is held, it is left, it is seen
     await step('staggered in its tell it loses the take; and nothing is left of the fight on you when the map changes, or you die', async () => {
-      const r = await Q(() => { const o = {}; __stage(); let e = __foe(4, 0); __swing(); __R = 0.99; __at('take', 0.5); e.stun = 0.5; __run(0.7); o.k = __act(); o.hp = G.player.hp; __at('take', 0.2); loadMap('clearing', { x: 14.5, y: 23.5, dir: 0 }); G.state = 'play'; o.marks = WEARER226.marks().length; o.m = e.m226; __stage(); e = __foe(3, 0); G.dead = true; for (let i = 0; i < 300; i++) enemyUpdate(e, 1 / 60); o.dead = G.player.hp; G.dead = false; return o; });
+      const r = await Q(() => { const o = {}; __stage(); let e = __foe(4, 0); __call(); __at('take', 0.5); e.stun = 0.5; __run(0.7); o.k = __act(); o.hp = G.player.hp; __call(); __at('take', 0.2); loadMap('clearing', { x: 14.5, y: 23.5, dir: 0 }); G.state = 'play'; o.marks = WEARER226.marks().length; o.m = e.m226; __stage(); e = __foe(3, 0); G.dead = true; for (let i = 0; i < 300; i++) enemyUpdate(e, 1 / 60); o.dead = G.player.hp; G.dead = false; return o; });
       assert.ok(r.k !== 'take' && r.hp === 400 && r.marks === 0 && r.m === null && r.dead === 400, JSON.stringify(r));
     });
-    await step('every act has a picture of its own name, and the mark on the ground is where the sound was', async () => {
+    await step('every act has a picture of its own name, and the mark on the ground is where the sound was, or the voice is', async () => {
       const r = await Q(() => { __stage(); const e = __foe(4, 0), F = MOVES221.FIGS.wearer, o = { miss: WEARER226.LISTS.filter((k) => !F.MOVES[k]), codes: [] }; for (const k of WEARER226.LISTS) { e.m226 = { k, t: 0.1, dur: 1 }; const s = WEARER226.show(e); o.codes.push([k, WEARER226.code(e), s && s.mv]); } e.m226 = { k: 'go', t: 0, dur: 1 }; o.go = [WEARER226.show(e), WEARER226.code(e)]; e.m226 = null; __swing(); __at('listen'); o.marks = WEARER226.marks(); return o; });
-      if (r.miss.length === 6) console.log('  (no picture yet, js/figs226b.js: ' + r.miss.join() + ')'); else assert.deepEqual(r.miss, []);
+      if (r.miss.length === 7) console.log('  (no picture yet, js/figs226b.js: ' + r.miss.join() + ')'); else assert.deepEqual(r.miss, []);
       r.codes.forEach(([k, n, mv], i) => { assert.equal(n, i + 1); assert.equal(mv, k); }); assert.deepEqual(r.go, [{ walk: 'walk' }, 0]); assert.deepEqual(r.marks, [[9, 12, 0]]);
     });
     await step('the same fight twice is the same fight', async () => {

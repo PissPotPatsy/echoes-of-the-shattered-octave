@@ -55,6 +55,8 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       circle: loop(12, 1.3, side),
       listen: pose(12, [[0, G({})], [0.12, hang(4, 5, Object.assign({}, EAR, { roll: 0.04 }))], [0.36, hang(4, 5, Object.assign({}, EAR, { roll: 0.44, headYaw: 0.18 }))], [0.85, hang(4, 5, Object.assign({}, EAR, { roll: 0.5, headYaw: 0.22 }))], [1, hang(6, 6, Object.assign({}, EAR, { roll: 0.3, lean: 0.12 }))]]),
       take: pose(16, [[0, G({})], [0.3, TO], [0.6, S(Object.assign({}, TO, { lean: 0.36, fwd: 5 }))], [0.72, THRU], [0.86, THRU], [1, G({})]]),
+      // it stands with its head hung away from where the voice is, and nothing of it says a word (js/wearer226.js, call)
+      call: pose(10, [[0, G({})], [0.3, hang(5, 6, Object.assign({}, EAR, { roll: -0.3, headYaw: -0.12, headPitch: 0.12, lean: 0.12 }))], [0.8, hang(5, 6, Object.assign({}, EAR, { roll: -0.34, headYaw: -0.12, headPitch: 0.12, lean: 0.16 }))], [1, S(Object.assign({}, TO, { lean: 0.22 }))]]),
       // "It tilted its rippling head the other way. Listening." (l.2125)
       learn: pose(8, [[0, hang(4, 5, Object.assign({}, EAR, { roll: 0.3 }))], [0.4, hang(4, 5, Object.assign({}, EAR, { roll: -0.58, headYaw: -0.25, sway: -1 }))], [0.8, hang(4, 5, Object.assign({}, EAR, { roll: -0.62, headYaw: -0.28, sway: -1 }))], [1, G({})]]),
       // "And then, out of the place where its face was not, came a whistle." (l.2125)
@@ -123,6 +125,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
     const thinned = (a, k) => { const d = a.data; for (let i = 0; i < d.length; i++) { const p = d[i]; if (p >>> 24) d[i] = (((p >>> 24) * k) << 24 | (p & 0xffffff)) >>> 0; } return a; };
     const AIR = {   // (lit: how much of that light)
       circle: () => ({ more: 1.15, lit: 0.62 }), listen: (u) => ({ more: mix(1, 0.25, S1(u, 0.05, 0.3)), lit: mix(0.62, 0.85, S1(u, 0.05, 0.3)) }),   // (it holds itself still to hear: its edges all but stop)
+      call: (u) => ({ more: mix(1, 0.3, S1(u, 0.05, 0.3)), lit: mix(0.62, 0.8, S1(u, 0.05, 0.3)) }),
       take: (u) => ({ more: 1 + 1.3 * S1(u, 0, 0.6) - 1.3 * S1(u, 0.85, 1), go: 0.2 * S1(u, 0.64, 0.74) * (1 - S1(u, 0.84, 0.97)), grain: S1(u, 0.04, 0.6) * (1 - S1(u, 0.8, 0.98)), lit: 0.6 + 0.35 * S1(u, 0.04, 0.6) * (1 - S1(u, 0.8, 1)) }),
       learn: () => ({ more: 0.7, face: 1.5, lit: 0.7 }), whistle: (u) => ({ more: 1, face: 1 + 0.9 * S1(u, 0.15, 0.4) * (1 - S1(u, 0.85, 1)), grain: 0.75 * S1(u, 0.2, 0.5) * (1 - S1(u, 0.8, 1)), rows: 0.2, lit: 0.6 + 0.35 * S1(u, 0.15, 0.4) * (1 - S1(u, 0.85, 1)) }),
       burst: (u) => ({ more: 1 + 0.9 * S1(u, 0, 0.12), go: 0.16 * S1(u, 0.1, 0.9), face: 1.6, out: u, lit: 0.55 + 0.45 * S1(u, 0, 0.12) }), none: () => ({ out: 1 }),
