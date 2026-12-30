@@ -25,7 +25,7 @@
 //                                  has that move, as: { a move it has not: the move it shows }, state(e, F, mv) -> the move's name in the state he is in }
 //
 //  The moves' names: kaelen `stand, walk, run, through, above, back, knee, drink, strike, between, look, hurt, hum, sit, string, kneel,
-//  write, turf, lock, down`; lyra `stand, walk, hum, sing, cost, whistle, point, breathe, ground, sit, slate, show, wipe, kneel, drop, door,
+//  write, turf, lock, down`, and for the scenes `seat, belt, wall, tear, hand`; lyra `stand, walk, hum, sing, cost, whistle, point, breathe, ground, sit, slate, show, wipe, kneel, drop, door,
 //  hush, hurt, down`. A name a figure has no picture for is still an act (`now` tells it); the picture is then its `as`, or standing.
 //
 //  Presentation only: nothing here touches a rule, a place or a save (all of it is kept beside the figure, in a WeakMap), and no random
@@ -47,7 +47,7 @@ const PEOPLE229 = (() => {
   const st = (e) => { let s = ST.get(e); if (!s) ST.set(e, s = { act: null, keep: '', wear: null, face: null, light: null, low: null, spd: 0, ph: 0, x: null, y: null, T: -1, mv: '', mt: 0, up: 0, pk: null, pf: null }); return s; };
   const DUR = {   // [PROPOSED] seconds, when the asker says none
     run: 0.5, through: 0.62, above: 0.7, back: 0.6, knee: 0.8, drink: 1.8, strike: 0.7, between: 0.45, look: 1.6, hurt: 0.5, string: 4, write: 3.2, turf: 5, lock: 3, down: 1.2,
-    cost: 1.6, whistle: 0.8, point: 1.1, breathe: 2.6, ground: 0.9, slate: 3, show: 2.4, wipe: 1.2, drop: 0.7, hush: 2, kneel: 1, sit: 1,
+    cost: 1.6, whistle: 0.8, point: 1.1, breathe: 2.6, ground: 0.9, slate: 3, show: 2.4, wipe: 1.2, drop: 0.7, hush: 2, kneel: 1, sit: 1, tear: 0.9,
   };
   function act(e, mv, o) {
     if (!is(e) || !mv) return false; const s = st(e); o = o || {};
@@ -69,9 +69,10 @@ const PEOPLE229 = (() => {
   // Kaelen: "last of all he drew the felt sleeve up over the glass arm and laced it tight at the shoulder" (Book One, l.646, Day 2), to go in
   // to the town; the arm is bare in the clearing, and from the Greening on (l.3498, l.3688). Lyra: her mother's shawl (l.296, 2315); "A shift of
   // white wool, new" on the day of the Rite (l.2912); from the ship on the same shift, stained, in "Vane's own coat" (l.3834, l.6278)
+  const TOWN = new Set(['oakhaven', 'tavern', 'lyra_house', 'rootvault']);
   function dress(e) {
     const who = is(e); if (!who) return ''; const s = ST.get(e); if (s && s.wear) return s.wear; const f = flags(), later = !!(f.escaped || f.part3 || f.part4);
-    if (who === 'kaelen') return !later && !f.greening && mapId() && mapId() !== 'clearing' ? 'sleeve' : 'bare';
+    if (who === 'kaelen') return !later && !f.greening && TOWN.has(mapId()) ? 'sleeve' : 'bare';
     return later ? 'coat' : f.greening || (f.rite_started && mapId() === 'rootvault') ? 'shift' : 'shawl';
   }
   const wear = (e, state) => { if (is(e)) st(e).wear = state || null; };
@@ -81,15 +82,19 @@ const PEOPLE229 = (() => {
   const REST = 0.35, up = (u, a, b) => { const t = clamp((u - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   const LIT = {
     run: (u) => REST + 0.5 * up(u, 0, 0.5), through: (u) => REST + 0.55 * up(u, 0.05, 0.35) * (1 - up(u, 0.55, 1)), above: (u) => REST + 0.55 * up(u, 0.05, 0.4) * (1 - up(u, 0.6, 1)), back: (u) => REST + 0.5 * up(u, 0.05, 0.4) * (1 - up(u, 0.6, 1)), knee: (u) => REST + 0.55 * up(u, 0.1, 0.45) * (1 - up(u, 0.65, 1)),
-    strike: (u) => 0.75 + 0.25 * up(u, 0.1, 0.4) - 0.3 * up(u, 0.7, 1), drink: (u) => REST - 0.15 * up(u, 0, 0.3) + 0.8 * up(u, 0.3, 0.75) - 0.5 * up(u, 0.8, 1), look: (u) => 0.85 - 0.5 * up(u, 0.3, 1), lock: () => 0.12, down: (u) => REST - 0.25 * up(u, 0, 1), between: () => 0.6,
+    strike: (u) => 0.75 + 0.25 * up(u, 0.1, 0.4) - 0.3 * up(u, 0.7, 1), drink: (u) => REST - 0.15 * up(u, 0, 0.3) + 0.8 * up(u, 0.3, 0.75) - 0.5 * up(u, 0.8, 1), look: (u) => 0.85 - 0.5 * up(u, 0.3, 1), lock: () => 0.12, tear: (u) => up(u, 0.5, 0.7), down: (u) => REST - 0.25 * up(u, 0, 1), between: () => 0.6,
   };
   const lightOf = (e) => { const s = ST.get(e), l = s && s.light; if (!l) return null; if (l.until && clk > l.until) { s.light = null; return null; } return l; };
-  function lit(e) { if (is(e) !== 'kaelen') return 0; const l = lightOf(e); if (l && l.lit != null) return l.lit; const n = now(e); return n && LIT[n.mv] ? clamp(LIT[n.mv](n.u), 0, 1) : REST; }
+  function lit(e) { if (is(e) !== 'kaelen') return 0; const l = lightOf(e); if (l && l.lit != null) return l.lit; const n = now(e); return n && LIT[n.mv] ? clamp(LIT[n.mv](n.u), 0, 1) : !n && kept(e) === 'hand' ? 0.5 : REST; }
   function green(e) { if (is(e) !== 'kaelen') return 0; const l = lightOf(e); return l && l.green != null ? l.green : 0; }
   const light = (e, v, g, secs) => { if (is(e)) st(e).light = v == null && g == null ? null : { lit: v == null ? null : clamp(v, 0, 1), green: g == null ? null : clamp(g, 0, 1), until: secs > 0 ? clk + secs : 0 }; };
-  const shine = (e) => { if (is(e) !== 'kaelen') return 1; if (dress(e) === 'sleeve') return 0.15; const v = lit(e); return v <= REST ? 0.35 + 0.65 * v / REST : 1 + 0.35 * (v - REST) / (1 - REST); };
+  // (the felt is on his arm yet, though the scene has said that it is off: until the teeth have done it)
+  const tearing = (e) => { const n = now(e); return !!n && n.mv === 'tear' && n.u < 0.53; };
+  const shine = (e) => { if (is(e) !== 'kaelen') return 1; if (dress(e) === 'sleeve' || tearing(e)) return 0.15; const v = lit(e); return v <= REST ? 0.35 + 0.65 * v / REST : 1 + 0.35 * (v - REST) / (1 - REST); };
 
   // ---------------------------------------------------------------- which picture
+  // (Options, Glowing glass and flame, off: his arm is only what falls on it)
+  const unlit = (s) => { try { if (!s.emit || GFX.emissive !== false) return s; } catch (e) { return s; } return s._unlit || (s._unlit = Object.assign({}, s, { emit: null, _mask: null, _half: undefined })); };
   const on = () => { try { return GFX.paintfolk !== false && GFX.pixelfolk !== true; } catch (e) { return true; } };
   const figure = (who, F) => { FIG[who] = F; };
   const figOf = (e, who, mv) => { const P = FIG[who]; if (!P) return null; const F = P.of(e, dress(e), mv || 'stand'); return F && F.fig && E.onF(F.fig) ? F : null; };
@@ -126,6 +131,8 @@ const PEOPLE229 = (() => {
     const who = is(e), P = FIG[who]; if (!figOf(e, who)) return null; const s = st(e); E.allowance(); step(e, s);
     const c = choose(e, s, P), F = c && figOf(e, who, c.mv); if (!F) return null; const o = octant(e, s), m = P.state ? P.state(e, F, c.mv) : c.mv; s.shown = { mv: c.mv, i: c.i, o, m };
     let sp = E.frameOrNear(F.fig, m, c.i, o); if (!sp) sp = s.pk && s.pf === F ? s.pk : E.getFrame(F.fig, m, c.i, o, true);
+    // (what comes next of an act is painted while there is leave to, so that it comes whole)
+    if (s.act && running(s.act) && E.budget() > 0) { const n = F.MOVES[c.mv].n; for (let j = c.i + 1; j < n && j < c.i + 5 && E.budget() > 0; j++) E.getFrame(F.fig, c.mv, j, o); }
     if (sp) { s.pk = sp; s.pf = F; } return sp;
   }
 
@@ -136,12 +143,12 @@ const PEOPLE229 = (() => {
     if (typeof animDirectionalSprite === 'function') {
       const _d = animDirectionalSprite; animDirectionalSprite = function (e) {
         const r = _d.apply(this, arguments);
-        if (e && is(e)) try { if (on()) { const sp = picture(e); if (sp) { e.animSkew = 0; e.animLift = 0; e.animSX = 1; e.animSY = 1; return { sprite: E.sized(e, sp), flip: false }; } } } catch (err) { warnOnce('picture', err); }
+        if (e && is(e)) try { if (on()) { const sp = picture(e); if (sp) { e.animSkew = 0; e.animLift = 0; e.animSX = 1; e.animSY = 1; return { sprite: E.sized(e, unlit(sp)), flip: false }; } } } catch (err) { warnOnce('picture', err); }
         return r;
       };
     }
   } catch (e) { warnOnce('wire', e); }
 
-  return { is, act, stop, now, keep, kept, dress, wear, face, lit, green, light, shine, figure, takes, rigOf, picture, shown: (e) => { const s = e && ST.get(e); return (s && s.shown) || null; }, tick, clock: () => clk, FIG, DUR, REST };
+  return { is, act, stop, now, keep, kept, dress, wear, face, lit, green, light, shine, tearing, figure, takes, rigOf, picture, shown: (e) => { const s = e && ST.get(e); return (s && s.shown) || null; }, tick, clock: () => clk, FIG, DUR, REST };
 })();
 if (typeof window !== 'undefined') window.PEOPLE229 = PEOPLE229;
