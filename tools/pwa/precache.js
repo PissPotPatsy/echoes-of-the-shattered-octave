@@ -29,7 +29,7 @@ const BEGIN = '// <precache:begin>', END = '// <precache:end>';
 const CORE_DIRS = { img: /\.(jpg|jpeg|png|webp|svg)$/i, fonts: /\.(woff2?|ttf|otf)$/i, locales: /\.json$/i, css: /\.css$/i, js: /\.js$/i, 'assets/icons': /\.(png|svg)$/i, sfx: /\.mp3$/i };   // (Phase 207) sfx/: the recorded sound effects, on the device from the install (the owner's ruling of 21 Dec 2026)
 const MEDIA_DIRS = { music: /\.(mp3|ogg|m4a|wav)$/i, voices: /\.(mp3|ogg|m4a|wav)$/i, video: /\.(webm|mp4)$/i };
 const ROOT_FILES = ['manifest.webmanifest'];
-const STAGE_EXTRA = [/^fonts\/OFL-.*\.txt$/, /^\.nojekyll$/];
+const STAGE_EXTRA = [/^fonts\/OFL-.*\.txt$/, /^\.nojekyll$/, /^mods\/cymatic\/[a-z_]+\.json$/];   // the packs are published, and fetched when somebody adds them
 
 function walk(dir, re, out) {
   const abs = path.join(ROOT, dir);
@@ -110,7 +110,7 @@ function stage(L, dest) {
   if (out === ROOT || ROOT.startsWith(out + path.sep)) throw new Error('refusing to stage into the repository root or above it');
   fs.rmSync(out, { recursive: true, force: true });
   const files = new Set(['sw.js', ...L.core.map((e) => e.split('?')[0]), ...L.media]);
-  for (const re of STAGE_EXTRA) for (const d of ['', 'fonts']) { const dir = path.join(ROOT, d); if (fs.existsSync(dir)) for (const n of fs.readdirSync(dir)) { const rel = d ? d + '/' + n : n; if (re.test(rel) && fs.statSync(path.join(ROOT, rel)).isFile()) files.add(rel); } }
+  for (const re of STAGE_EXTRA) for (const d of ['', 'fonts', 'mods/cymatic']) { const dir = path.join(ROOT, d); if (fs.existsSync(dir)) for (const n of fs.readdirSync(dir)) { const rel = d ? d + '/' + n : n; if (re.test(rel) && fs.statSync(path.join(ROOT, rel)).isFile()) files.add(rel); } }
   for (const f of files) { const to = path.join(out, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), to); }
   return files.size;
 }
