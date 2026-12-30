@@ -124,7 +124,7 @@ const MOVES221 = (() => {
     const LEFT = (to, pole) => ({ to, pole: N3(pole || [0.8, -0.2, -0.5]), len: LL });
     // both hands on it: the left placed along the thing itself, `g` past the right (never turning the thing to suit the hand)
     const TWO = (M, d, slide, g, pole, poleR) => { const v = N3(d); return { wpn: HOLD(M, v, slide, poleR), armL: LEFT([M[0] + v[0] * g, M[1] + v[1] * g, M[2] + v[2] * g], pole || [0.45, 0.35, -0.82]) }; };
-    const rig = Object.assign({ w: sh.w, h: sh.h || 160, cx, hair: sh.hair || 10, J, parts: sh.parts, ghosts: sh.ghosts, over: sh.over, round: 1, mend: 1.2, isle: 420, pose: id, gen: { stride: B.stride }, touch: (m) => { if (sh.hem) mendHem(m, sh); dropScraps(m); freshLegs(m); if (sh.barrel) barrel(m, sh.barrel); else shape(m, sh); for (const L of sh.lathe ? (Array.isArray(sh.lathe[0]) ? sh.lathe : [sh.lathe]) : []) barrel(m, { [L[0]]: 1 }, L[1], L[2]); for (const g of sh.grips || []) fillGrip(m, g); if (sh.touch) sh.touch(m); } }, sh.rig || {});
+    const rig = Object.assign({ w: sh.w, h: sh.h || 160, cx, hair: sh.hair || 10, J, parts: sh.parts, ghosts: sh.ghosts, over: sh.over, round: 1, mend: 1.2, isle: 420, pose: id, gen: { stride: B.stride }, touch: (m) => { if (sh.cut) sh.cut(m); if (sh.hem) mendHem(m, sh); dropScraps(m); freshLegs(m); if (sh.barrel) barrel(m, sh.barrel); else shape(m, sh); for (const L of sh.lathe ? (Array.isArray(sh.lathe[0]) ? sh.lathe : [sh.lathe]) : []) barrel(m, { [L[0]]: 1 }, L[1], L[2]); for (const g of sh.grips || []) fillGrip(m, g); if (sh.touch) sh.touch(m); } }, sh.rig || {});
     if (typeof PIXELFOLK !== 'undefined' && PIXELFOLK.BODIES) PIXELFOLK.BODIES[id] = { body: B, front: 0, weapon() { return HOLD(R0, D0, 0, PR); },
       idleArms(P) { P.armR = { to: R0, pole: PR, len: LR }; P.armL = { to: L0, pole: PL, len: LL }; P.headYaw = 0; P.sway = 0; P.shrug = 0; P.breath = 0; } };
     const F = { sheet: sh, B, rig, R0, L0, D0, PR, PL, LR, LL, HOLD, LEFT, TWO, id };
@@ -192,7 +192,7 @@ const MOVES221 = (() => {
       P.wpn = q.rest > 0 ? Object.assign({}, q.wpn, { pole: N3(ELBOW.map((v, i) => v + (PR[i] - v) * q.rest)) }) : q.wpn;
       return P;
     };
-    try { if (typeof PAINTFOLK !== 'undefined' && PAINTFOLK.alias) PAINTFOLK.alias(id, sh.sprite, rig, () => F.fig && F.fig.on !== false, () => (sh.mirror ? mirrored(sh.sprite) : null)); } catch (e) { warnOnce('rig ' + sh.key, e); }
+    try { if (typeof PAINTFOLK !== 'undefined' && PAINTFOLK.alias) PAINTFOLK.alias(id, sh.sprite, rig, () => F.fig && F.fig.on !== false, () => (sh.paint ? sh.paint() : sh.mirror ? mirrored(sh.sprite) : null)); } catch (e) { warnOnce('rig ' + sh.key, e); }
     F.fig = E.register({ key: sh.key, sprite: sh.sprite, id, still: sh.still, MOVES: F.MOVES, REST: F.REST, NUM: KEYS, poseFn: F.poseFn, choose: (e, dt) => choose(F, e, dt), DIE: sh.die || 3.2, dieAt: sh.dieAt || [0.34, 0.6],
       sits: !!sh.sits, onDeath: sh.onDeath, LT: Object.assign({ empty: 'He carries nothing you can use.', take: 'Take', all: 'Take all', leave: 'Leave' }, sh.LT), keepLast: true, dropModel: true, follows: (mv) => (sh.follows && sh.follows[mv]) || null });
     FIGS[sh.key] = F; return F;

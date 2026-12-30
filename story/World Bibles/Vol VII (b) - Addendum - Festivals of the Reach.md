@@ -34,7 +34,7 @@ Every household takes down last year's First Reeds and hangs new ones tuned to e
 Lanterns along the Chlorophyll Flume, eel-traps, and a long night of quiet fishing. It is the one festival kept in near silence, because the eels can hear. In 419 the seasons ran wrong and the eels went down late, inside Harvestmonth.
 
 ### Ringing-Wood Day — *the first hard frost*
-Iron-bough timber is felled for the year's building, and each trunk rings as it falls. People gather to hear the wood ring and to name the beams. **Since 18 Frostmonth 419 wood no longer rings in the Reach (Vol V).** After that, Ringing-Wood Day is the festival that stopped.
+Iron-bough timber is felled for the year's building, and each trunk used to groan as it fell; since 417 it has rung. People gather to hear the wood and to name the beams. **Since 18 Frostmonth 419 wood no longer rings in the Reach (Vol V).** After that, Ringing-Wood Day is the festival that stopped.
 
 ---
 
@@ -53,6 +53,11 @@ Paper lanterns are set on the lit water of the drowned capital for the names of 
 
 ---
 
+### A Coast custom, for the record — *the Longest Night, if there is no wind*
+> **SPOILERS: the ending** (Book Five Ch 3), in the date only. On Driftwood Cay every grave has a bell on a hook, for the wind to ring. If the Longest Night has no wind, the whole house walks the rows till morning and rings them by hand. It belongs to the Rust Coast and not to the Reach; the account is in Vol V §8. *Not in the game.*
+
+---
+
 ## 5. IN THE GAME (Book One; being built in Phase 12)
 
 | Festival | When in play | What happens |
@@ -67,4 +72,6 @@ None of this moves a Vol VII date or contradicts a chapter header. The calendar 
 
 ## Note: Leaffall (ruled 8 Dec 2026)
 
-**Leaffall** is the Reach's old country name for **Harvestmonth**, the name the old people and the manuscripts still use ("the sixteenth of Leaffall, 419"). It is the same month: Leaffall the sixteenth is Harvestmonth the sixteenth. Official papers, the Church and the game use Harvestmonth.
+**Leaffall** is the Reach's old name for the harvest month, counted from the first leaf down and not from the first of the month. In 419 it began on the sixth, so Leaffall the sixteenth is Memoryday the twenty-first of Harvestmonth. *(Corrected 30 Dec 2026; this note first had the two months day for day.)* The books use it for the visits to Whisper-Grove, in Book One and, since 30 Dec 2026, in Book Four.
+
+**Two more old names.** Greenleaf is the Office's old name for Reedmonth. Candlefast is a winter fast in Thawmonth.

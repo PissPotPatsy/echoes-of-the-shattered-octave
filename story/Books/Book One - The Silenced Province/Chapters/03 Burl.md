@@ -15,7 +15,7 @@ She had told Nell Hearthday. She had lain awake after the Hedge, after the forty
 
 Nell opened the blue door at the first soft knock. She had not been asleep either.
 
-Pim had. He lay curled on the pallet by the hearth with his hands held out stiff in front of him even in sleep, the way he'd been taught, and his roots had grown in the night. Not back to what they had been. But longer. Reaching, very slowly, for the damp of the hearthstones.
+Pim had. He lay curled on the pallet by the hearth with his hands held out stiff in front of him even in sleep, the way he'd been taught, and his roots had grown in the night. They were not back to what they had been. But they were longer, and they were reaching for the damp of the hearthstones.
 
 Lyra knelt beside him, cupped his small hands in hers, and began.
 
@@ -43,7 +43,7 @@ The Grafters came up the quarry road at the second hour.
 
 They came in a long white wagon drawn by two grey horses whose harness had been wrapped in felt so that nothing on them jingled, and whose hooves were booted in leather. On the wagon-bed rode a brazier of banked coals in an iron cage, a rack of instruments under oilcloth, and three Grafters in white. A Carillon Legionnaire walked at the tailboard with its bell lifted to the sky.
 
-Lyra watched them come from the mouth of the Hollow, where the lane dipped toward the tannery. She had watched them come every second Rootday for three years, and she had never got used to how quiet they were.
+Lyra watched them come from the mouth of the Hollow, where the lane dipped toward the tannery. She had watched them come every Rootday for three years, and she had never got used to how quiet they were.
 
 The Grafters wore long aprons of white leather over white smocks, white gloves to the elbow, and masks: a shell of stiffened leather over the whole face, with round glass eyepieces and, over the mouth, a lattice of fine wire, so that their breathing came through as a soft continuous hiss, exactly in the Narrow. They trained in the Organum to work in the Narrow. It was said they could take a leg off at the hip without making a sound louder than a kettle.
 
@@ -107,7 +107,7 @@ Nell made a sound behind her hand that was very nearly above the Narrow, and cau
 
 Then Orla Hale.
 
-Mother Hale was seventy-three. She had delivered half the Hollow before Bettany took over, and she had sung the harvest home every autumn for fifty years in a voice like a rusty gate that everyone in Oakhaven loved. Her roots had started in the spring, in her fingertips, the way Pim's had. She had been too proud to let anyone see and too poor to stop working, and by the time her son Davin found her sitting very still in her chair by the window one evening at midsummer, unable to lift her hands, it was far too late.
+Mother Hale was seventy-three. She had held the lamp for Bettany at half the births in the Hollow, and she had sung the harvest home every autumn for fifty years in a voice like a rusty gate that everyone in Oakhaven loved. Her roots had started in the spring, in her fingertips, the way Pim's had. She had been too proud to let anyone see and too poor to stop working, and by the time her son Davin found her sitting very still in her chair by the window one evening at midsummer, unable to lift her hands, it was far too late.
 
 She was in the chair still.
 
@@ -189,11 +189,11 @@ It was a strange thing, to be a Cantor with no voice.
 
 People came to the door all afternoon. A carter's wife with a feverish baby. The sexton, about a burial on Massday. One of the Tanner cousins, pale and shaking, because her mother had begun to hear a ringing in her ears, and wasn't that the first sign of glassing, didn't Lyra think, and couldn't she come and listen? Lyra stood in the doorway and opened her mouth and shook her head, and pointed at her throat, and wrote on a slate, and watched each of them understand, and watched each of them go away with the look of people who have come to a well and found it dry.
 
-In the evening, washing at the basin, she found two root-hairs growing from the crease of her right palm. She pulled them one after the other. The second bled green for a long time.
+In the evening, washing at the basin, she found two root-hairs growing from the crease of her right palm. She pulled them one after the other. The second went on bleeding until the water in the basin was cloudy with green.
 
 She was sitting at the table with the hand wrapped in a rag and a cup of cold tea in front of her when someone knocked on the door.
 
-Not the soft Oakhaven knock, two knuckles, one tap. Three raps, firm, the way people knocked in towns where knocking was not a risk.
+It was not the soft Oakhaven knock, two knuckles, one tap. It was three raps, firm, as people knock in towns where knocking is not a risk.
 
 She knew who it was before she opened it. She could hear the other sound under the knock. High, thin, and fast. Much faster than usual.
 
@@ -239,7 +239,7 @@ She looked up. He had seen her see it.
 
 Neither of them said anything.
 
-She had no voice to hum with. So she did the only other thing she could think of. She lifted his glass hand in both of hers, and bent her head, and set her lips to the inside of the glass wrist, where a pulse would have been, and breathed the Root note into it. Not sound. Only breath, shaped the way the note was shaped. One hundred and seventy-four. The first note her father had taught her, and the note she had taught Kaelen on a stile when he was nine and she was eight and he had been so hopeless at it.
+She had no voice to hum with. So she did the only other thing she could think of. She lifted his glass hand in both of hers, and bent her head, and set her lips to the inside of the glass wrist, where a pulse would have been, and breathed the Root note into it. There was no sound in it, only breath, in the shape of the note. One hundred and seventy-four. The first note her father had taught her, and the note she had taught Kaelen on a stile when he was eleven and she was ten and he had been so hopeless at it.
 
 The glass took it.
 
@@ -263,7 +263,7 @@ He told it like an engineer, in order, without adjectives: the Legionnaire at th
 
 Then he told her about Stage Nine.
 
-"*Source: Cantor, local*," he said. "*One*." He looked at her across the table. "There's one Cantor left in the Reach, Lyra."
+"*Source: Cantor, local*," he said. "*One*." He looked at her across the table. "There's one Cantor left in the Reach with a voice, Lyra."
 
 She had known where it was going since he said *unison*. It still went into her like cold water.
 
@@ -289,7 +289,7 @@ She saw him see it there. She saw him brace.
 
 "Who did you see it done to?" she whispered instead.
 
-Something in his face gave way, very slightly.
+Something in his face gave way, slightly.
 
 "A girl," he said. "In the choir. She stood on the top tier, at the end. She'd have been nineteen, maybe twenty. On the ninth morning her collar was bleeding. Down the front of her shift. Not a lot. Just — steadily. I came down to check the resonance at the risers, and I saw it, and I—" He stopped.
 
@@ -329,7 +329,7 @@ She stared at him.
 
 He looked at her for a long moment.
 
-"The coil might not be enough," he said at last, slowly. "If the Sequence is running on a unison hold, even a partial one, the lock will be too strong for a coil alone. It would need a counter-note. Something pulling against the bore from the other side. Something live."
+"The coil might not be enough," he said at last. "If the Sequence is running on a unison hold, even a partial one, the lock will be too strong for a coil alone. It would need a counter-note. Something pulling against the bore from the other side. Something live."
 
 "A Cantor's voice."
 
@@ -355,7 +355,7 @@ Lyra went still.
 
 She had heard that sound before.
 
-Not from him. Not in this room, or on the stile, or in the clearing. She had heard it in the dark, at the Hedge, behind the cooperage — on some of the forty-one nights, not all of them. Under her father's voice. A low drone running beneath his words the way a Cantor's drone runs beneath a song, with a thin cold ring threaded through its heart. She had thought it was the thorn creaking. She had thought it was the oaks, chiming somewhere far off.
+It had not been from him, or in this room, or on the stile, or in the clearing. She had heard it in the dark, at the Hedge, behind the cooperage — on some of the forty-one nights, not all of them. Under her father's voice. A low drone running beneath his words the way a Cantor's drone runs beneath a song, with a thin cold ring threaded through its heart. She had thought it was the thorn creaking. She had thought it was the oaks, chiming somewhere far off.
 
 It was not the oaks.
 
@@ -367,7 +367,7 @@ She closed her mouth.
 
 "Nothing," she whispered. "Go home, Kael. Before the Hour."
 
-He looked at her a moment longer, the way the Factor with the green lenses must have looked at him, as if he could see something through her that was a different color from her face. Then he nodded, and went.
+He looked at her a moment longer, as the Factor with the green lenses must have looked at him, for a color that was not the color of her face. Then he nodded, and went.
 
 ---
 
@@ -377,7 +377,7 @@ It was the first night in forty-two that she did not. She lay in the loft in her
 
 At the dead hour, it began.
 
-Very faint. From the direction of the cooperage wall, a street and a half away, under the whistling of every lamp in Oakhaven. She would not have heard it if she had not been listening for it. She would not have known what it was if she had not heard it, three hours earlier, in her own doorway.
+Very faint. From the direction of the cooperage wall, a street and a half away, under the whistling of every lamp in Oakhaven. She would not have heard it if she had not been listening for it. She would not have known what it was if she had not heard it, half a night earlier, in her own doorway.
 
 A low hum. The Root note, perfectly held. And threaded through the heart of it, thin and bright and cold, the ring of glass.
 

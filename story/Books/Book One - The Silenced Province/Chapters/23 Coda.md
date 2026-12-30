@@ -29,17 +29,15 @@ He told her about the Conservatory, and the rented room over the chandler's, and
 
 He told her about line ninety-four.
 
-He told her about the question — about the chord drawing in and in until it was the size of a hand on his shoulder, and what it had meant, and the three seconds he had spent being sure, and what he had shouted, and who had answered him.
+He told her about the question — about the chord drawing in and in until it was the size of a hand on his shoulder, and what it had meant, and what he had shouted, and who had answered him.
 
-And then, because she sat there with her ruined throat and her father's papers in her lap and did not look away, he told her the rest of it, which nobody alive had heard.
+He did not tell her about the conduit. He noticed himself not telling her. It was the only thing in the whole account that anybody could have thanked him for, and he put it back where he kept it.
 
-That he had read the grey folder in the archive at the Malting.
-
-That it was dated eight months before the Fracture. That the object of Stage Nine had never been extraction; that the whole Rite had been built to put a question to a god in a form it could not mistake; that the Arbiterium had expected the Light to let go, and had regarded that as the proof of a method; and that there was a line at the bottom of the third sheet, in a small beautiful hand, saying that Engineer V. was not to be informed, because his ear was more accurate when his conscience was not engaged.
+And then, because she sat there with her ruined throat and his own papers in her lap and did not look away, he told her the rest of it, which nobody alive had heard. He told her what was in the grey folder.
 
 He took the four sheets out of his shirt and put them on the moss between them.
 
-"I was used," said Kaelen. "That's what those say. I've had them since yesterday morning and I haven't shown them to anybody, and I want you to understand why, because it isn't modesty." He looked at his own hands. "When I read them, the first thing I felt was relief. It came up in me like water. *It wasn't me. It was never me. A better man in my place would have done exactly the same.*" He swallowed. "And Coralie is still dead. Fifteen years old, second riser, left shoulder, and she used to make jokes under her hem with her hands because the wire wouldn't let her talk. And she gets nothing out of my relief. Nobody gets anything out of it except me. So I decided I wasn't entitled to it, and I put it inside my shirt, and I was going to burn it."
+"I was used," said Kaelen. "That's what those say. I've had them since this morning and I haven't shown them to anybody, and I want you to understand why, because it isn't modesty." He looked at his own hands. "When I read them, the first thing I felt was relief. It came up in me like water. *It wasn't me. It was never me. A better man in my place would have done exactly the same.*" He swallowed. "And Coralie is still dead. Fifteen years old, first riser, left shoulder, and she used to make jokes under her hem with her hands because the wire wouldn't let her talk. And she gets nothing out of my relief. Nobody gets anything out of it except me. So I decided I wasn't entitled to it, and I put it inside my shirt, and I was going to burn it."
 
 Lyra picked up the four sheets.
 
@@ -53,11 +51,15 @@ And she wrote, and her hand was shaking so badly that the letters came out like 
 
 Kaelen looked at her.
 
-"In the archive," he said, "something spoke to me out of the glass."
+"There's a line at the foot of Stage Nine," he said. "In the margin. *On failure of the hold, slippage is to be absorbed by the source.* The source was you. I'd read it four times by then, the way I read everything, for the load. I read it properly at the rail, with the wire already in you and you singing." He made himself keep his eyes where they were. "And I let you go on singing."
+
+She did not write anything. She put the end of the chalk under the last two words on the slate, and tapped it.
+
+"Yes." He rubbed his face with his good hand. "There's that as well. In the archive," he said, "something spoke to me out of the glass."
 
 ---
 
-He told her about Vaelen, too. All of it: two pieces of one Spire are one thing in two places; seven years of listening; a voice that had heard every word Kaelen Vance had said aloud in an empty room since the year the sky went grey.
+He told her about Vaelen, too, all of it, and the nine days with the rest. Two pieces of one Spire are one thing in two places. He had had company in that hut since the year the sky went grey.
 
 "He's heard me talk to the hut," he said. "Every night. The second winter, when I — he's heard the whole of it. And he never spoke, because he said it would have been an intrusion." He laughed, once, with no humour in it at all. "That's the man. That's exactly the man. He will unmake the world and he will be *polite* about it."
 
@@ -69,7 +71,7 @@ He told her about Vaelen, too. All of it: two pieces of one Spire are one thing 
 
 She went very still.
 
-"I don't now," he said. "I've been looking for one for two days. The Root under Oakhaven is still singing with a hole in it, right now, badly, and it will go on singing badly for as long as it can hold out, because that's what it agreed to do ten thousand years ago when somebody promised it that we'd learn to take over." He made himself say it. "I think they are owed. I think he's right about what they're owed, and I think he is entirely wrong about how it ends, and the distance between those two things is the only ground I have to stand on, and it is not very wide. So when you ask me what I am — I am a man who built the drill, and the only person on this continent who understands what the man at the other end of it wants, and some nights that feels less like opposition than like being the same thing twice."
+"I don't now," he said. "I've been looking for one all day. The Root under Oakhaven is still singing with a hole in it, right now, badly, and it will go on singing badly for as long as it can hold out, because that's what it agreed to do ten thousand years ago when somebody promised it that we'd learn to take over." He made himself say it. "I think they are owed. I think he's right about what they're owed, and I think he is entirely wrong about how it ends, and the distance between those two things is the only ground I have to stand on, and it is not very wide. So when you ask me what I am — I am a man who built the drill, and the only person on this continent who understands what the man at the other end of it wants, and some nights that feels less like opposition than like being the same thing twice."
 
 The lamp hissed.
 
@@ -77,11 +79,11 @@ The lamp hissed.
 
 ---
 
-Lyra Ashgrove opened her mouth to reach for the chalk.
+Lyra Ashgrove opened her mouth, out of habit, and reached for the chalk.
 
 And her voice came back.
 
-It came back the way a stream comes back after a dry month: not with the first push, and then suddenly, wrongly, in the wrong place. What came out of her was a cracked, ruined, barely-pitched thing, two tones lower than it had been a fortnight ago and furred like a split reed, and it was the first sound she had made in six days.
+It came back the way a stream comes back after a dry month: not with the first push, and then suddenly, wrongly, in the wrong place. What came out of her was a cracked, ruined, barely-pitched thing, two tones lower than it had been a fortnight ago and furred like a split reed, and it was the first word she had spoken in six days.
 
 "I breathed on your arm," she said.
 
@@ -91,7 +93,7 @@ Kaelen's head came up.
 
 "Yes."
 
-"I sang in a procession with a wire in my throat for you."
+"I walked through my own town in a white shift and sat down under a needle for you."
 
 "Yes."
 
@@ -123,11 +125,11 @@ She lifted her head.
 
 Here is what the Wearer was, and what it was not.
 
-It was not clever. It had no plan beyond its appetite, and its appetite had one shape: a voice, taken whole, and the sounds around that voice, taken with it. It could not read. It could not guess. Everything it knew, it knew because somebody had said it out loud where it could hear.
+It was not clever. It had no plan beyond its appetite, and its appetite had one shape: a voice, taken whole, and the sounds around that voice, taken with it.
 
 But it learned, and it kept what it learned forever, and it had been learning Lyra Ashgrove for two years.
 
-It knew her note. It knew her torn voice and her whole one. It knew the falling fifth, and Pim's whistle, and eleven hymns, and the particular hitch her breath made when she was about to cry. It had followed her note four miles out of a drowning town, and then nine more to a drowned city, and then nine again through the deep woods to a clearing by the Mausoleum of Chords, because once it has your note it can find you anywhere, and because she had never once, in forty-one nights, told it to stop coming.
+It knew her torn voice and her whole one, and the falling fifth, and Pim's whistle, and the particular hitch her breath made when she was about to cry. It had followed her note four miles out of a drowning town, and then ninety more to a drowned city, and then nine again through the deep woods to a clearing by the Mausoleum of Chords, because once it has your note it can find you anywhere, and because she had never once, in forty-one nights, told it to stop coming.
 
 It knew everything about her except one thing, which is the thing nobody can learn by listening: what she would do.
 
@@ -207,9 +209,47 @@ And she sang the coda alone.
 
 ---
 
+There are two lines to the close. The upper one goes up, and waits, and the lower comes in beneath it and takes the weight. Lyra sang the upper one. Where the other should have come in she stopped, and left it room, to the beat, and went on.
+
+It is the first mistake a pupil makes. It would have set the teeth on edge of any second voice in the Reach.
+
+*"Lark,"* it said. *"Lark, you've left—"*
+
+She went up again, and waited.
+
+She watched it try. The crawling edge of it leaned in over the lamps they had set round her, and drew back. It was a mouth, and it went toward a voice; but there was one thing it went to harder, and that was the place where its own voice ought to have been and was not. At the third entry it came in. It came a fifth below, warm and hoarse, a little late, as he always was, and it came over the lamps to do it, and it was standing in front of her.
+
+*Now*, she thought. *Kael.*
+
+Nothing came.
+
+She could see him. She could see him through its shoulder. He had gone round by the trees while it sang, and he had got six yards into his run, and nine feet of bronze had stepped out from between the willows and stood in his way. It had its hand shut on the glass arm above the elbow. There were two people singing in that clearing, and there was a man running at one of them with his fist up, and it had been told what to do about that a long time ago.
+
+Kaelen pulled, once, and his ribs folded him over it. He did not shout. If he shouted the thing would go. He looked at her across the wet moss, and she saw that he had no more idea what to do than she had.
+
+It put up its hand then. It had the place where a hand would be, and it laid that along her cheek, as he used to when she was small and hot, and the side of her face went away.
+
+She sang the next word. Half of it came out of her mouth, and the other half came out of its.
+
+So that was how it was done. It did not even hurt. She went on with what was left to go on with, and the noise that made was horrible, and the thing heard that it was horrible, and helped. It left the lower line and came up on to hers. It sang it for her, over the top of her, in her own whole voice, as she would have sung it two summers ago in the churchyard with the sun on the stones, and it was so beautiful that her eyes stung.
+
+*Tick.*
+
+The bronze head had come round. The lilac light went to the thing in front of her, and it went to her, and back. There were two of her again. One of them was perfect. The other sounded like a gate. And only one of them had ever stood in a doorway in front of him with her arms out.
+
+*Tick-tick.*
+
+She had seen that look before, on a small white face, turning, in the middle of a wet field.
+
+She had no breath to whistle with. She sang the last line in what voice she had, and at the end of it, where the other should come in, she left the room, and looked at him.
+
+The great hand opened.
+
+---
+
 It came apart four feet in front of her.
 
-Kaelen came out of the dark behind it at a dead run with his left arm bare and blazing and his ribs grinding and he hit it with everything he had left, and nine feet of bronze came out of the dark one second behind him and hit it from the other side, because DEFEND THE SINGERS is four words long and has no clause in it for what the thing in front of you is wearing.
+Kaelen came out of the dark behind it at a dead run with his left arm bare and blazing and his ribs grinding and he hit it with everything he had left, and nine feet of bronze came out of the dark one second behind him and hit it from the other side, because DEFEND THE SINGERS is three words long and has no clause in it for what the thing in front of you is wearing.
 
 The Wearer burst.
 
@@ -223,7 +263,7 @@ Ada Pellow, saying *oh, it's easy, come on, it's easy from this side* in the voi
 
 A boy whistling a falling fifth with too much air in it.
 
-Lyra's own voice, whole and warm and twenty-nine years old, saying *I've shown him how to hold his hands out stiff, Da, so they won't touch anything.*
+Lyra's own voice, whole and warm and thirty-three years old, saying *I've shown him how to hold his hands out stiff, Da, so they won't touch anything.*
 
 And under all of it, rising up through it as the rest came apart, her father.
 
@@ -243,7 +283,7 @@ And then the clearing was quiet, and there was nothing in the moss in front of h
 
 She sat down.
 
-Not gracefully; her legs stopped and she went down on them in the wet moss. Kaelen got to her and did not touch her and knelt a yard away with his arm ringing low and full — it had fed; she heard it feed; it was the fullest she had ever heard it — and said her name twice.
+Not gracefully; her legs stopped and she went down on them in the wet moss. Kaelen got to her and did not touch her and knelt a yard away with his arm ringing low and full — it had fed; she heard it feed; it was the fullest she had ever heard it — and said her name twice. She heard it once. It had laid its hand on the left side of her face, and no sound would carry there until the next night.
 
 "That's it," said Lyra.
 
@@ -261,7 +301,7 @@ Kaelen said nothing at all, which was, for once, precisely right.
 
 "You don't want something said," he said. "You want somebody to sit here. I can do that one."
 
-So he sat there, a yard away in the wet moss, with a nine-foot automaton standing over the pair of them holding a child's red cloak, and the lamps burning down, and the ship creaking in the dark, and four hundred and thirty-two people murmuring in her hold.
+So he sat there, a yard away in the wet moss, with a nine-foot automaton standing over the pair of them with its left hand open and nothing in it, and the lamps burning down, and the ship creaking in the dark, and four hundred and thirty-two people murmuring in her hold.
 
 And at some point before dawn Lyra Ashgrove put her hand out sideways, without looking, and found his good one, and did not let go of it, and did not forgive him either.
 

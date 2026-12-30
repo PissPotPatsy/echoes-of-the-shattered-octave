@@ -11,11 +11,11 @@
 
 His hands were shaking.
 
-He knelt on the boards with the needle in his fingers and looked at them as though they belonged to someone else, which in a way they did; they were the hands that had signed a procurement order without reading it, and drawn the third revision of a calibration sequence in a rented room at twenty-four, and held a bulkhead against a flood of glass while three boys got into a drainage conduit. They had never once, in all of that, shaken.
+He knelt on the boards with the needle in his fingers and looked at them as though they belonged to someone else, which in a way they did; they were the hands that had signed a procurement order without reading it, and drawn the first revision of a calibration sequence in a rented room at twenty-four, and held a bulkhead against a flood of glass while three boys got into a drainage conduit. They had never once, in all of that, shaken.
 
 Lyra was looking at him.
 
-She could not speak; she had not spoken in five days; and she could not have been heard in any case over the grinding of the bore ten feet away. So she did the only thing left to her. She turned her head a little to the side, and lifted her chin, and offered him her throat.
+She could not speak; she had not spoken in four days; and she could not have been heard in any case over the grinding of the bore ten feet away. So she did the only thing left to her. She turned her head a little to the side, and lifted her chin, and offered him her throat.
 
 *Get on with it.*
 
@@ -49,7 +49,7 @@ He came all the way to the platform, and crouched, and looked at the collar from
 
 Lyra's eyes flicked to Kaelen's for the length of a heartbeat.
 
-Then she opened her mouth, and what came out was not speech. It was a sound pressed flat, every syllable ironed onto one pitch, no rise and no fall, the way a voice comes out of a throat that has been tuned like a string — the way Kaelen had heard forty voices come out for three hundred days.
+Then she opened her mouth, and what came out was not speech. It was a sound pressed flat, every syllable ironed onto one pitch, no rise and no fall, the way Kaelen had heard forty voices come out for three hundred days.
 
 "I. Am. Fortunate."
 
@@ -77,7 +77,7 @@ Kaelen stood at the calibration rail with his toolbag at his feet and listened t
 
 The Root heard her in the first minute.
 
-He felt it in the arm before the gauges saw it. The vast slow breathing under everything — the in, and the out, and the five-note lullaby stumbling around and around — checked. Hesitated. And then, very slowly, it began to move.
+He felt it in the arm before the gauges saw it. The vast slow breathing under everything — the in, and the out, and the five-note lullaby stumbling around and around — checked. Hesitated. And then, slowly, it began to move.
 
 "Pitch coming up," said Tobiah, at the gauges, delighted. "It's coming up to her, sir. It's — gods, look at it — it's matching."
 
@@ -95,11 +95,11 @@ He had read Revision Seven four times.
 
 He had read it in the Greenhall in front of the Factor, and twice at the burner's hut with a lamp and a rule, and once in the night-shift office with Tobiah's charts beside it, and he had read it as an engineer reads: for the load paths, for the failure modes, for the assumptions hidden in the arithmetic. He had noted where they had improved his mathematics. He had noted the small pair of scales in the margin, and not understood it.
 
-He had noted, and not understood, the little line at the bottom of Stage Nine in the same small beautiful hand:
+He had noted the little line at the bottom of Stage Nine, in the same small beautiful hand:
 
 *On failure of the hold, for any cause, the Sequence is not to be halted. Slippage is to be absorbed by the source.*
 
-He had read that as a note about the machine. Every engineer writes notes like that. *If the buffer fails, dump the load into the flywheel.* It had not occurred to him — it had not once occurred to him in five days — to ask what the *source* was in a stage whose source was a person.
+He had read that as a note about the machine. Every engineer writes notes like that. *If the buffer fails, dump the load into the flywheel.* It had not occurred to him — it had not once occurred to him in nine days — to ask what the *source* was in a stage whose source was a person.
 
 He looked at Lyra on her stool, with the wire in her throat and the blood on her shift, singing.
 
@@ -163,6 +163,12 @@ Then everything happened at once.
 
 The platform lurched. A chain-drum ran away with a shriek, spun its cable off the sheave and came down through the scaffolding, and the scaffolding went with it. Men were shouting. A glass channel split lengthwise and a tongue of green-gold glass went across the platform in a wave two inches deep, and where it touched the deck-boards the boards smoked and sang.
 
+It went round Abel Garrity. He was a chain-man, a widower with a grey moustache, and he had jumped for the runaway cable when he should have jumped for the rail. He was standing with one boot up on a plank and the other flat on the deck when the glass came by. It hardly wet his laces. He went to take a step, and the foot did not come with him. He tugged at it, crossly, as you tug at a boot in mud, and then he looked down to see what had got hold of him, and there was no boot. There was a green foot, quite clear, with the small bones in it.
+
+Kaelen knew what the noise was going to be before the man made it.
+
+Past him the glass ran on toward the stool, and divided round the front legs. Lyra looked down at it. She drew up her sandals, one and then the other, and set them on the rung.
+
 On the catwalk, the Inquisitor was on his knees with the chain wrapped round his fist.
 
 "*The hold!*" he was shouting. "*Hold the note! Daughter — hold the note!*"
@@ -203,17 +209,19 @@ The nearest Golem swung a grapple at him that would have taken his head off his 
 
 Kaelen went under it and hit the thing in the knee-joint with his glass fist.
 
-He had never fought anything in his life until three days ago, and he did not fight now. He broke things. He had spent ten years learning exactly where machines wish to fail, and a haulage Golem wishes to fail at the knee, where the steam-line crosses the joint; the glass went through the brass housing and the line let go and the whole machine sat down in a screaming cloud of white vapor and did not get up.
+He had never fought anything in his life until eight days ago, and he did not fight now. He broke things. He had spent ten years learning exactly where machines wish to fail, and a haulage Golem wishes to fail at the knee, where the steam-line crosses the joint; the glass went through the brass housing and the line let go and the whole machine sat down in a screaming cloud of white vapor and did not get up.
 
 The second one caught him across the chest with a grapple and threw him eight feet into the platform rail.
 
 Something went in his ribs. He got up anyway, because the platform was on fire in two places and Lyra was still on her stool ten feet from a broken bore-head with a wire through her throat, and he could hear, under everything, the note she was still making.
 
+The Golem had finished with him. It was swinging its one dim eye along the platform for whatever else was out of place, and the next thing along was the stool.
+
+He could not get at the knee; the whole of the machine was in the way. What he had in front of him was the boiler. He knew what it would cost. He had written it on a wall every morning for seven years, and he had seen what three hounds and a bell had added to the column. He put his hand flat on the plate.
+
 He drank the second Golem.
 
-That was what it felt like, afterward, when he tried to think about it: he got his glass hand flat on the boiler and the arm *pulled*, the way it had pulled the bell out of a Legionnaire's helmet, and the machine's own working noise — the hammer of the piston, the shriek of the valve, the ring of brass under strain — went into him. The Golem shuddered and went quiet and dead, and Kaelen's arm rang so loud and so full that men on the far side of the platform put their hands over their ears, and something in his shoulder went cold, and the cold ran down into his chest.
-
-*The tideline*, he thought, distantly. *That will have cost me.*
+The arm *pulled*, as it had pulled the bell out of a Legionnaire's helmet, and the machine's own working noise — the hammer of the piston, the shriek of the valve, the ring of brass under strain — went into him. The Golem shuddered and went quiet and dead, and Kaelen's arm rang so loud and so full that men on the far side of the platform put their hands over their ears, and something in his shoulder went cold, and the cold ran down into his chest. He did not look to see how far.
 
 The third Golem stopped where it stood. So did the fourth.
 
@@ -241,7 +249,7 @@ The silence on the other end lasted three of the sixty.
 
 "Don't run the purge. The Root's wounded — if you dump forty thousand gallons of raw glass into an open casing it will not seal, it will—"
 
-"*I know what it will do,*" said his father. "*I've a bore-master here telling me exactly what it will do, and I've a Factor's clerk telling me the other thing, and I've got Tam's widow's grandson on the day shift on the third terrace and I have to choose between a hole and a town.*" His voice did not rise. It had not risen in years. "*Get to the cage, boy. I'm counting.*"
+"*I know what it will do,*" said his father. "*I've a bore-master here telling me exactly what it will do, and I've a Factor's clerk telling me the other thing, and I've got old Tam's grandson on the day shift on the third terrace and I have to choose between a hole and a town.*" His voice did not rise. It had not risen in years. "*Get to the cage, boy. I'm counting.*"
 
 "Da—"
 
@@ -249,21 +257,41 @@ The silence on the other end lasted three of the sixty.
 
 ---
 
-Afterward Kaelen could never lay the next part out in order, which was a thing that had never happened to him before. He had always been able to lay things out in order.
+The Inquisitor came down the ladder from the catwalk three rungs at a time with his red robes burning at the hem where the glass had run, shouting for the Rite, for the case, for the collar, for the daughter. The Factor took him by the arm and said something short, and for one instant Ignatius Crane looked exactly like a man in a Foundry with a censer chain in his fist and everything going wrong. Then he went with her.
 
-He remembered the Inquisitor coming down the ladder from the catwalk three rungs at a time with his red robes burning at the hem where the glass had run, shouting for the Rite, for the case, for the collar, for the daughter — and the Factor taking him by the arm and saying something short, and Ignatius Crane looking, for one instant, exactly like a man in a Foundry with a censer chain in his fist and everything going wrong.
+At eleven the tube stopped counting. Somebody up there was arguing with his father again, and his father was letting them.
 
-He remembered Tobiah Marsh helping a shift-man with a crushed foot toward the cage, and turning, and looking back at Kaelen with his charts still under his arm.
+Kaelen got the collar off. There was the buckle, at the second notch, and the wire coming out of her skin easily because it had never been anywhere but her skin, and the blood, and her face. She said something he could not hear over the alarm and the running feet. She put her hand on his jaw and said it again.
 
-He remembered getting the collar off Lyra's throat: the buckle at the second notch, and the wire coming out of her skin easily because it had never been anywhere but her skin, and the blood, and her face, and her saying something he could not hear over the alarm and the running feet, and then saying it again with her hand on his jaw, which was: *"The pumps."*
+"The pumps."
 
-And the pumps.
+There were twelve men on the pumps. The cage held eight. When the alarm went, the shift-men had run for the service-stair, and the Church had run after them, and the Legionnaires had walked, and the Hollows had gone on pumping, because nobody had told them to do anything else, up and down, up and down, with a rhythm like clockwork, while the platform burned behind them.
 
-There were twelve men on the pumps. The cage held eight. When the alarm went, the shift-men ran, and the Church ran, and the Legionnaires walked, and the Hollows kept pumping, because nobody had told them to do anything else, up and down, up and down, with a rhythm like clockwork, while the platform burned behind them.
+She was off across the deck before he had straightened up. He went after her, and Abel Garrity was in the way.
 
-He remembered Lyra in her white shift going along the line and taking them off the handles one at a time by the wrist, and each of them stopping when she touched him, the way a cart stops when you unhook the horse, and standing there. He remembered getting four of them into the cage with Tobiah and the crushed foot and the sisters, and the cage going up, and the bell ringing for the next, and the next not coming, because the winch-house had already been cleared.
+Garrity had sat down, as well as a man can with one foot fixed to the floor. He had left off shouting. He looked at Kaelen's arm, beginning at the fingers and going up, like somebody being shown round a house he will have to live in.
 
-He remembered the man with the wedding ring and the scar through his eyebrow looking at Lyra's hand on his wrist with his lips moving.
+"Does it stay cold?" he said.
+
+"Yes."
+
+Garrity thought about that.
+
+"Go on, then," he said.
+
+Kaelen hit him just above the ankle. It broke clean. The glass drank the crack of it, and the man went over backward without his foot, which stayed where it was, standing on the deck with the green light coming up through it. Tobiah Marsh was there. He had a shoulder under him before he was all the way down: a shift-man with a crushed foot, that was all, if anybody asked. At the cage the boy turned, and looked back at Kaelen, with his charts still under his arm.
+
+Lyra was going along the line in her white shift, taking them off the handles one at a time by the wrist, each of them stopping when she touched him, the way a cart stops when you unhook the horse, and standing there. The two sisters were in the cage already, and Tobiah, and Garrity. That left four. She took the four who were nearest. One was the boy of nineteen, and one was the old man with the white hair. She walked them over the deck and put them in and pulled the gate across on them.
+
+The man with the wedding ring and the scar through his eyebrow was the fifth. He stood where the line had stopped, looking at Lyra's hand on his wrist with his lips moving.
+
+"The next one," she told him. She had hardly any voice to do it with. "You're on the next one."
+
+The cage went up. Kaelen gave it as long as he could, and rang for the next, and the next did not come, because the winch-house had already been cleared. He rang until the cord came down on his shoulders. Then he took the nearest man to the foot of the service-ladder and put his hands to it. The man took hold of the first rung, and let go of it, and took hold of the first rung.
+
+Eight men stood along the pumps with their hands held a little out from their sides. The boards were shaking. One of the long iron handles had begun to lift, by itself, with whatever was coming up underneath it. The man with the wedding ring watched it go. Then he turned round and took hold of it, and leaned, and it went down; and the man across from him took hold of the other end. Somebody had to hold it. One after another, down the line, they turned back to the handles. Up and down. Up and down.
+
+Lyra had started toward them. Kaelen had her by the arm.
 
 And then, four hundred feet above, at the top of the world, the reservoir gates opened.
 
@@ -271,13 +299,13 @@ And then, four hundred feet above, at the top of the world, the reservoir gates 
 
 It did not sound like a flood.
 
-It sounded like the largest bell in the world being poured full of sand. Forty thousand gallons of raw Aether-Glass came down the shaft in a column, and the noise of it arrived first, and the light arrived with it — green-gold, rising up the chamber walls, bright as a summer field — and Kaelen grabbed Lyra by the arm and put her behind a chain-drum and got the glass arm up over them both.
+It sounded like the largest bell in the world being poured full of sand. Forty thousand gallons of raw Aether-Glass came down the shaft in a column, and the noise of it arrived first, and the light arrived with it — green-gold, rising up the chamber walls, bright as a summer field — and Kaelen pulled Lyra down behind a chain-drum and got the glass arm up over them both.
 
 The column struck the platform and went through it and hit the open wound in the Root.
 
 And the Root drank.
 
-That was the thing. That was the thing he could never explain afterward to anyone who had not been in the chamber. The raw glass did not smother the wound; it did not seal it, or cool it, or quench anything. It went *in*, all forty thousand gallons of it, into a hole that had been bored into the flank of a living thing, and for a heartbeat every vein in the walls of that chamber blazed like a lamp with the wick turned all the way up —
+He could never explain it afterward to anyone who had not been in the chamber. The raw glass did not smother the wound; it did not seal it, or cool it, or quench anything. It went *in*, all forty thousand gallons of it, into a hole that had been bored into the flank of a living thing, and for a heartbeat every vein in the walls of that chamber blazed like a lamp with the wick turned all the way up —
 
 — and the thing in the stone, which had been singing a lullaby badly for ten thousand years, stopped.
 

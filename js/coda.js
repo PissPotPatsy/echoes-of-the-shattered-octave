@@ -388,6 +388,7 @@ function ringReset(keepSet) {
   if (!keepSet) { f.ring_set = false; f.ring_go = false; f.coda_go = false; }
   delete f.ring_t; delete f.ring_w;
   if (G.ents) for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].ring && G.ents[i].kind === 'enemy') { G.ents[i].dead = true; G.ents[i].hidden = true; G.ents.splice(i, 1); }
+  if (typeof PAIR229 !== 'undefined' && PAIR229) PAIR229.ringOff();
   ringSync();
 }
 // a blow on the ring's Wearer does nothing: the strike is Kaelen's and the Aegis's (MS 6028, 6098)
@@ -425,6 +426,7 @@ function ringTick(dt) {
     const r = 1.2 + 8.8 * k, a = -Math.PI / 2 + Math.sin(f.ring_clock * 0.35) * (0.3 + 0.9 * k);
     e.x = RING.bx + Math.cos(a) * r; e.y = RING.by + Math.sin(a) * r; e.facing = Math.atan2(RING.by - e.y, RING.bx - e.x); e.state = 'passive';
   }
+  if (f.ring_sung && typeof PAIR229 !== 'undefined' && PAIR229) PAIR229.ring(f.ring_w, e);   // (Phase 229) Kaelen, seen to come out of the dark behind it: the kill is above, and stays when it was
 }
 // the part of the office a slip starts again (Lyra's boots): back to its first line
 function ringRestartPart() {
@@ -445,10 +447,10 @@ function ringKill(e) {
   codaCheckHerald();
 }
 function ringAfter() {
-  const f = G.flags, T = RING_TX;
+  const f = G.flags, T = RING_TX; if (typeof PAIR229 !== 'undefined' && PAIR229) PAIR229.ringAfter();
   const body = [T.satDown, T.legs, T.thatsIt, T.lyraName, T.endOfHim, T.nothingAtAll, T.saySomething, T.no, T.kaelenName, T.sitHere, f.aegis_follow ? T.sat : T.satAlone, T.hand, T.both].join('<br><br>');
   const inBoots = ringBoots();
-  showEvent(T.afterTitle, body, [{ t: inBoots && BOOTS125.TX ? BOOTS125.TX.stepOut : T.afterGo, f: () => { if (inBoots) { try { BOOTS125.exit(); } catch (e) { /* none */ } } ringSync(); } }]);
+  showEvent(T.afterTitle, body, [{ t: inBoots && BOOTS125.TX ? BOOTS125.TX.stepOut : T.afterGo, f: () => { if (inBoots) { try { BOOTS125.exit(); } catch (e) { /* none */ } } if (typeof PAIR229 !== 'undefined' && PAIR229) PAIR229.ringOff(); ringSync(); } }]);
 }
 
 // ---------------------------------------------------------------- the herald, and the end of Book One

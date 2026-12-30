@@ -234,7 +234,7 @@ const Engine = (() => {
       if (!e || e.hidden || e.dead) continue;
       const sp = e.sprite;
       if (sp === 'kaelen' || e.item === 'shard' || e.item === 'core' || e.glassLamp) {
-        const pulse = 0.88 + 0.12 * Math.sin(animT * 2.4 + e.x);
+        const pulse = (0.88 + 0.12 * Math.sin(animT * 2.4 + e.x)) * (sp === 'kaelen' && typeof PEOPLE229 !== 'undefined' && PEOPLE229 ? PEOPLE229.shine(e) : 1);   // (Phase 229: his arm as bright as it is, and laced under felt in the town)
         ptLights.push({ x: e.x, y: e.y, r: sp === 'kaelen' ? 3.2 : 2.5, cr: 18 * pulse, cg: 66 * pulse, cb: 58 * pulse });
       } else if (sp === 'lamp' && (e.glow === undefined || e.glow > 0.05)) {
         ptLights.push({ x: e.x, y: e.y, r: 4.5, cr: 58, cg: 38, cb: 12 });

@@ -1,10 +1,10 @@
 # THE EXPANDED WORLD BIBLE OF AETHELGARD
 ### *Echoes of the Shattered Octave* — Deep Lore, Cosmology, History, Culture, Factions & Horror
 
-*Companion volume to the Master Reference Report and the Master Narrative & Scripture. Everything here is built outward from established canon; nothing established is overwritten. Where this document proposes a fix to an existing inconsistency, it is marked **[CONTINUITY].***
+*Companion volume to the Master Reference Report and the Master Narrative & Scripture. Everything here is built outward from established canon. Where this document proposes a fix to an existing inconsistency, it is marked **[CONTINUITY].***
 
 *Revision note (2026-10-20): dates aligned with the game — the Silencing is 416 (Book One is Harvestmonth 419, so three years on, not eighteen), and relief convoys ran to Whisper-Grove from 416. Measure-dating, struck by Vol VII's Appendix, is given here as plain years throughout.*
-
+> **READ THIS FIRST (30 Dec 2026).** This volume was written before Book Two was drafted. The manuscripts, the author's rulings, Vol III (b), Vol III and the Series Bible all outrank it. Struck, wherever they appear below: Oren Calloway and any revived Patriarch; the Under-Choirs; Grade V glass and the rendering yards; the Chord-row; Vaelen's daughter and his Null-Watch service; surgically made Seraphim; the Relay; the eight Anchor-months and eight bells; the 388 Rite; the Reeve-Moot's lease of 404. Still good: the Sounding Body, the Ninth, the Echo, the realms' foods, customs and speech, the Disciplines, and the bestiary except where marked.
 ---
 
 # PART I — THE DEEP COSMOLOGY
@@ -48,26 +48,26 @@ The Ninth Anchor is not a spire. It is a **person**: a living thing that has bee
 
 **This is why Kaelen can do what he does.** The Aether-Glass in his arm is not an infection — it is *lathe-work*. The world has been slowly turning him into an instrument since the day the Foundry ruptured, and it did not ask.
 
-**[CANON — Resonant Accord ending]** When Kaelen drives his crystalline fist into the open core socket, he is not sacrificing himself to patch a hole. He is **closing the octave**: becoming the return to the root, the living *do* at the top of the spiral, the new voice of Light. The eight spires reignite not because they were repaired but because for the first time in ten thousand years the chord *resolves*, and a resolved chord sustains itself.
+**[CANON — Resonant Accord ending]** When Kaelen drives his crystalline fist into the open core socket, he is not sacrificing himself to patch a hole. He is **closing the octave**: becoming the return to the root, the living *do* at the top of the spiral, the new voice of Light. The eight spires reignite not because they were repaired but because for the first time in ten thousand years the chord *resolves*. It does not sustain itself. Nine can hold what eight could not, and they can be kept company while they do. *(Ruled 30 Dec 2026: he takes the Light's shift. He is the ninth voice because he is the first who was asked, and answered.)*
 
 The cost: a resolution cannot leave the chord. He is not dead. He is **held**.
 
 ## 1.3 The Interval Map — Which Spires Love Each Other
 
-The Anchors are not politically neutral. They are in *musical relationship*, and those relationships are physical facts.
+The Anchors are not politically neutral. They are in *musical relationship*, and those relationships are physical facts. *The names are the old craft's, counted by temper and not by pitch.*
 
 | Pair | Interval | Relationship | Consequence |
 |---|---|---|---|
 | Growth (174) & Mass (396) | Perfect Fifth | **Consonant — the Bedrock Fifth** | Oakhaven and Fortis have never gone to war. Crops grow heavy near lodestone. The oldest alliance on the continent is an acoustic accident. |
 | Heat (285) & Velocity (639) | Consonant | **The Forge Pair** | Cinderhold's steam only holds pressure because the Archipelago is still moving. When Velocity stutters, boilers across the Caldera detonate simultaneously. |
 | Time (417) & Memory (741) | Consonant | **The Keeping Pair** | The Dunes and the Woods share a dead language. When Memory was silenced, Sandglass clocks began running *backwards in sealed rooms.* |
-| **Light (528) & Decay (852)** | **Tritone — *Diabolus in Octava*** | **Violently dissonant** | The single most dangerous relationship in the world. Light and Silence cannot be in the same place without reality shrieking. This is why the Maw sits at the continent's far edge from Sol-Luminary, and why the Null-Watch garrison's dampening cannons must fire *at dawn, every dawn,* forever. |
+| **Light (528) & Decay (852)** | **Tritone — *Diabolus in Octava*** | **Violently dissonant** | The single most dangerous relationship in the world. Light and Silence cannot be in the same place without reality shrieking. This is why the Maw sits at the continent's far edge from Sol-Luminary, and why the Null-Watch garrison's dampening cannons must fire *at dawn, every dawn,* since 413. |
 
-The Tritone Pair is the engine of the whole cosmology. **The Maw is hungry specifically for Light.** It has been crawling toward Sol-Luminary at roughly four meters a year for a hundred years, and the Synod has classified every survey that says so.
+The Tritone Pair is the engine of the whole cosmology. **The Maw is hungry specifically for Light.** Since it opened in 413 it has been widening toward Sol-Luminary, and the Synod has classified every survey that says so.
 
 ## 1.4 The Celestial Architects — Three Accounts, No Truth
 
-Nobody knows what built the spires. There are three traditions, and the horror of the setting is sharpened by never confirming which is right.
+Nobody knows what built the spires. There are three traditions, and the horror of the setting is sharpened by never confirming which is right. *(Ruled 2 Dec 2026: the truth is a fourth thing. The Architects became the flesh, and the Cantors are their line. The three accounts below are what the world believes.)*
 
 **The Orthodox Account (the Choir Before).** They were a civilization of pure voice that sang themselves into the stone to give the next thing a place to stand. Benevolent. Sacrificial. Gone by choice. *Comforting. Almost certainly propaganda.*
 
@@ -90,7 +90,7 @@ When a law vibrates out of true, reality tries to correct it. That correction is
 
 ## 1.6 Aether-Glass
 
-Condensed celestial resonance. Cyan, faintly warm, faintly *wet-looking* even when dry. It hums at the pitch of whatever Anchor it was bled from, which means **no two tankers of glass are musically compatible**, and mixing grades in a single reservoir has killed more Synod workers than any battle.
+Condensed celestial resonance. Its colour is its Anchor's: green-gold from Growth, pale cyan from the Dawning Spire, lilac from Memory. Faintly warm, faintly *wet-looking* even when dry. It hums at the pitch of whatever Anchor it was bled from, which means **no two tankers of glass are musically compatible**, and mixing grades in a single reservoir has killed more Synod workers than any battle.
 
 ### Grades
 | Grade | Name | Source | Use | Hazard |
@@ -108,15 +108,15 @@ Condensed celestial resonance. Cyan, faintly warm, faintly *wet-looking* even wh
 The slow conversion of living tissue into Aether-Glass. It is not a curse. It is **tuning**, and the subject is the instrument.
 
 ### Stages
-1. **The Ring.** A persistent tone in one ear, usually a fifth above the subject's own pitch. Six weeks to a year. Treatable if caught — nobody catches it.
-2. **The Sheen.** Skin at the contact site becomes faintly translucent in low light. Nerves begin reporting *sound* as touch. Patients describe "feeling a chord go past."
-3. **The Set.** Tissue crystallizes. Joints lock to fixed angles and must be *broken and re-set* by a glass-smith to restore motion — a procedure done without anaesthetic, because anaesthetic dampens the resonance and the limb shatters instead of bending. The sound is described, universally, as *a chandelier being murdered.*
-4. **The Spread.** The glass propagates along nerve paths, not blood vessels. It follows pain. Old injuries glass first.
-5. **The Chord.** When the glass reaches the heart, the subject stops being a person and becomes a *sounding object*: a human-shaped bell that resonates with whatever Anchor claimed it. They remain conscious. This is the part the Synod's medical texts omit. **They remain conscious.**
+1. **Ringing.** A persistent tone in one ear, usually a fifth above the subject's own pitch. Six weeks to a year. Treatable if caught — nobody catches it.
+2. **Frost.** Skin at the contact site becomes faintly translucent in low light. Nerves begin reporting *sound* as touch. Patients describe "feeling a chord go past."
+3. **Set.** Tissue crystallizes. Joints lock to fixed angles and must be *broken and re-set* by a glass-smith to restore motion — a procedure done without anaesthetic, because anaesthetic dampens the resonance and the limb shatters instead of bending. The sound is described, universally, as *a chandelier being murdered.*
+   The glass propagates along nerve paths, not blood vessels. It follows pain. Old injuries glass first.
+4. **Heartglass.** When the glass reaches the heart, the subject stops being a person and becomes a *sounding object*: a human-shaped bell that resonates with whatever Anchor claimed it. They remain conscious. This is the part the Synod's medical texts omit. **They remain conscious.**
 
-There are nine documented Chord-cases standing upright in the Null-Watch rendering yards, and all nine have been there for over forty years, and Sable has recorded that three of them still track her with their eyes when she walks the row.
+The nine documented cases are the monarchs of the Glass Court, dead and revived, who sign whatever is placed before them and are aware (Series Bible, Parts IV and VII).
 
-**Kaelen is in late Stage 4.** His arm reached The Set years ago. The Spread has crossed his shoulder. He measures his remaining life in the distance from his collarbone to his sternum and does not tell anyone the number.
+**Kaelen is Stage Three, set, and spreading.** By Frostmonth 419 it is at his throat. He does not tell anyone the number.
 
 ## 1.8 Dissonance Sickness & the Tinnitus Plague
 
@@ -154,7 +154,7 @@ A soul, in Aethelgard's physics, is a **sustained note with no instrument** — 
 
 Time is counted in **Cycles** (a full turn of all eight Anchors through their tuning drift — nominally 1,000 years) and **Measures** (a year). A year is eight months of 45 days, named for the Anchors: *Root, Hearth, Keystone, Dial, Empyrean, Drift, Canopy, Maw*. The month of Maw has no festivals and no weddings; it is the rest at the end of the bar.
 
-The day is divided into **eight bells**, struck by the nearest carillon. In silenced provinces the bells still ring because the Synod pays men to ring them, and this is officially described as *continuity of service*.
+The day is divided into **eight bells**, struck by the nearest carillon. In the Reach there are no bells; the Synod took them for bore-teeth in 417.
 
 **Present day of Book One: Harvestmonth, 419.**
 
@@ -167,19 +167,20 @@ The day is divided into **eight bells**, struck by the nearest carillon. In sile
 | 1–10,000 | **The Age of the Perfect Octave.** Reality holds. This is not a golden age; it is a *stable* one. Wars, plagues, and cruelty occur normally. The floor simply stays a floor. |
 | 10,000 | **The Reckoning Reset.** The Orthodoxy declares the First Cycle complete. Counting restarts. Historians of the Veil consider this a deliberate erasure and are correct. |
 | ~280 (3rd Cycle) | **The Lodestone Prosperity.** Fortis discovers that anchor-adjacent ore can be worked into machines that run on *sympathy* rather than fuel. The acoustic logic gate is invented. Automata follow within forty years. |
-| 318 | **The Hollow Sermon.** A Null-Watch garrison chaplain, name expunged, preaches that the eighth Anchor is not a law but a *mercy*, and that the world's suffering is a sustain that ought to be released. Executed. His text survives. It will become the founding document of the Hollow Chorus. |
-| 340 | **First Siphon.** An Iron Synod engineering team proves that Aether-Glass can be bled from a spire without the spire immediately failing. The report's final line — *"degradation is non-linear and should be modelled before scaling"* — is struck from the published version. |
-| 341–400 | **The Siphon Boom.** Steam-arcana. Skyships. Synthetic legionnaires. Revived monarchs. A sixty-year period of staggering prosperity and miraculous medicine that every surviving character remembers fondly and feels guilty about remembering fondly. |
-| 388 | **The Rite of Pure Unison.** High Patriarch Oren Calloway decrees that the sun's seven-harmonic chord is "inefficient." Forty singers of the Sky Choirs have their vocal cords bound with copper wire and are made to hold a single pitch for three hundred sunrises. The light turns cannibal. Thirty-six die. Four fall. The **Corrupted Seraph** is one of the four. |
-| 405 | **The Valley of Velocity fails.** Partial. Kinetic law becomes probabilistic. The Archipelago does not fall but begins to *stutter*. |
-| 412 | **The First Fracture / the Great Foundry Rupture.** Chief Resonant Engineer **Kaelen Vance**, Badge 408-A, attempts to stabilize the Dawning Spire during an over-pressured draw. The Foundry ruptures. His left arm is pulverized and seeded with Living Glass. Survival probability recorded at two percent. The Dissonant Cascade begins; Resonance Kinetic Charge enters the world as a usable force. |
-| 413–418 | **The Siphon Wars.** Not one war — a slow continental dismemberment. Provinces are taken for their pitch, not their land. Seven of eight Anchors are muted, degraded, or captured. |
-| 416 | **The Silencing of Memory.** The Whisper-Grove anchor is drained past recovery to fuel Grade V rendering. A nation forgets itself overnight. 74,000 names recorded in Sable's catalog; 74,000 people who cannot read it. |
+| 318 | **The Hollow Sermon.** A Null-Watch garrison chaplain, name expunged, preaches that the eighth Anchor is not a law but a *mercy*, and that the world's suffering is a sustain that ought to be released. Executed. His text survives. It will become the founding document of the Quiet Faith. |
+| 372 | **First Siphon.** An Iron Synod engineering team proves that Aether-Glass can be bled from a spire without the spire immediately failing. The report's final line — *"degradation is non-linear and should be modelled before scaling"* — is struck from the published version. |
+| 372–412 | **The Siphon Boom.** Steam-arcana. Skyships. Synthetic legionnaires. Revived monarchs. A forty-year period of staggering prosperity and miraculous medicine that every surviving character remembers fondly and feels guilty about remembering fondly. |
+| 398 | **The Valley of Velocity fails.** Partial. Kinetic law becomes probabilistic. The Archipelago does not fall but begins to *stutter*. |
+| 398–418 | **The Siphon Wars.** Not one war — a slow continental dismemberment. Provinces are taken for their pitch, not their land. Seven of eight Anchors are muted, degraded, or captured. |
+| 411–412 | **The Rite of Pure Unison.** Designed by Vaelen, sung under Severin Ashe. Forty singers, three hundred sunrises. The light turns cannibal. The **Corrupted Seraph** is the one who comes back. |
+| 412 | **The First Fracture / the Great Foundry Rupture.** Chief Resonant Engineer **Kaelen Vance**, Badge 408-A, calibrates the bore; the Light lets go. *He says he failed to stabilise it.* The Foundry ruptures. His left arm is pulverized and seeded with Living Glass. Survival probability recorded at two percent. The Dissonant Cascade begins; Resonance Kinetic Charge enters the world as a usable force. |
+| 413 | **The Gate of Decay is drilled, and the Continental Rift opens.** The Watch fires the first Morning Refusal. |
+| Ashfall 416 | **The Silencing of Memory.** The Whisper-Grove anchor is drained past recovery for the Catalogue's cores. A nation forgets itself in eleven days. 74,000 names recorded in Sable's catalog; 74,000 people who cannot read it. |
 | 419 | **Book One.** The Oakhaven sub-vault breach. Seven notes muted. The final chord trembling. |
 
 ## 2.3 **[CONTINUITY]** The Relay Network — fixing the Oakhaven/Light problem
 
-*The Master Narrative places "the Anchor of Light vault" beneath Oakhaven, which is the Growth realm. Proposed canonical reconciliation, which adds rather than patches:*
+**STRUCK. Not adopted; the vault is the Root.** *The Master Narrative places "the Anchor of Light vault" beneath Oakhaven, which is the Growth realm. Proposed canonical reconciliation, which adds rather than patches:*
 
 The Synod does not only drill Anchors. It builds **Relays** — vaulted sub-chambers that capture a *sibling* Anchor's frequency and re-transmit it locally through a lattice of tuned quartz. A Relay lets the Synod draw Light-grade glass a thousand kilometers from Sol-Luminary, in a province whose governor they already own.
 
@@ -198,7 +199,7 @@ This keeps every line of existing dialogue intact and explains why the party can
 
 **The land.** Temperate river country gone subtly wrong with abundance. Iron-Bough oaks grow in groves that are acoustically tuned — walk the wrong path and the trees fall silent in a widening circle around you, which is how they identify strangers. The **Chlorophyll Flume** is a living aqueduct: a river carried in a channel of grown wood, green-glowing, pumped by nothing but the Anchor insisting that water should want to climb.
 
-**Government.** A **Reeve-Moot** of landholders, nominally elected, actually hereditary. The Synod does not occupy the Reach; it *leases* it, and the Moot sold the quarry rights in 404 for a price that seemed excellent.
+**Government.** A **Reeve-Moot** of landholders, nominally elected, actually hereditary. The Synod does not occupy the Reach; it *leases* it, and Governor Aldric Vance signed the quarry over for forty wagons of grain, in the spring after the famine winter. The Moot witnessed it.
 
 **Economy.** Timber that rings. Grain that regrows within a day of cutting (and tastes of less each time). Resonant Moss, harvested for poultices. The Reach feeds four provinces and resents all four.
 
@@ -214,9 +215,9 @@ This keeps every line of existing dialogue intact and explains why the party can
 
 ## III.2 — THE DAWNING HEIGHTS *(Light & Clarity • 528 Hz • Capital: Sol-Luminary)*
 
-**The land.** Glaciated alabaster peaks above a permanent cloud deck. Sol-Luminary hangs off the mountain face on kilometer-long adamantine sky-chains, a city of white stone and mirrored brass suspended over four thousand meters of nothing. Sunrise here lasts two hours and is audible.
+**The land.** Glaciated alabaster peaks above a permanent cloud deck. Sol-Luminary hangs from the Spire's flank on nine chains, a city of white stone and mirrored brass, two thousand and eleven feet from its lowest tip to the floor of the gulf. Sunrise here lasts two hours and is audible.
 
-**Government.** Theocratic. Seat of the **High Patriarchy** and the Synod's spiritual authority. The current High Patriarch is a **revived monarch** — Oren Calloway, dead since 397, walking since 398, maintained on Grade IV Living Glass. He is spoken of as though he never died. His hands are glass to the elbow and he wears gloves at all audiences.
+**Government.** Theocratic. Seat of the **High Patriarchy** and the Synod's spiritual authority. The High Patriarch is **Severin Ashe**, a living man (Vol III §A.1), until Driftday 24 Frostmonth 419.
 
 **Economy.** Pilgrimage, refined light-glass, optics, and the manufacture of **solar mirrors** — vast arrays that focus the Anchor's output into coherent beams for industry and, lately, for war.
 
@@ -234,7 +235,7 @@ This keeps every line of existing dialogue intact and explains why the party can
 
 **The land.** Basalt terraces stacked eleven tiers deep into a live caldera, roofed in soot. Reverberation steam-hammers the size of cathedrals beat continuously; the entire province operates on a **four-beat industrial pulse** audible at sixty kilometers. People here speak between hammer-falls and go silent in rhythm without noticing.
 
-**Government.** **Guild-Oligarchy** — eleven Furnace Houses, one per tier, feuding constantly and presenting a unified face to the Synod. Tier Eleven, lowest and hottest, is run by indentured labour and has no House.
+**Government.** **Guild-Oligarchy** — the Eleven Houses, as they call themselves: ten Furnace Houses, one to a tier, feuding constantly and presenting a unified face to the Synod, and an empty place kept in the ring for Tier Eleven, lowest and hottest, which is run by indentured labour and has no House.
 
 **Economy.** Everything metal. Munitions, boilers, rail, armor plate, and the refining of Grade II–III glass. Cinderhold makes the Synod's war and knows it.
 
@@ -242,7 +243,7 @@ This keeps every line of existing dialogue intact and explains why the party can
 
 **Food.** Ash-cured meat, hard flatbread, a vicious spirit called *slag-wine* distilled in the heat exchangers. Everything is salted heavily; everyone sweats constantly.
 
-**The horror here.** Heat has lost its *proportion*. Thermal dynamics no longer scale predictably: a candle can boil a room, or a blast furnace can run cold for an hour and then release the stored heat in one instant. The Tier Three disaster of 417 killed nine hundred in under four seconds when a pipe that had been cool for a week remembered. Workers listen for the **F-sharp whistle** — the sound of thermal law re-asserting — and have a drill: *dive behind basalt, mouth open, eyes shut.* Children practice it the way other children practice fire drills.
+**The horror here.** Heat has lost its *proportion*. Thermal dynamics no longer scale predictably: a candle can boil a room, or a blast furnace can run cold for an hour and then release the stored heat in one instant. The Tier Three disaster of 417 killed nine hundred in under four seconds when a pipe that had been cool for a week remembered, after the Synod raised the pressure in the Thermal Margin. Workers listen for the **F-sharp whistle** — the sound of thermal law re-asserting — and have a drill: *dive behind basalt, mouth open, eyes shut.* Children practice it the way other children practice fire drills.
 
 **The secret.** Siphon Harvester's dream engine — the one that converts dissonance into clean steam — **already exists**, in prototype, in a sealed gallery on Tier Eleven. It works. It was sealed because it works without glass, and three Furnace Houses would collapse within a year of its publication.
 
@@ -254,7 +255,7 @@ This keeps every line of existing dialogue intact and explains why the party can
 
 **Government.** **Martial Compact.** A standing army that elects its own command and acknowledges no civilian authority. Fortis has never been conquered and has also never won anything.
 
-**Economy.** Ore, armor, mercenary contracts, and the **graviton trade** — lodestone that makes skyships possible. Every airborne vessel on Aethelgard, Synod or corsair, has a Fortis-cut core.
+**Economy.** Ore, armor, mercenary contracts, and the **graviton trade** — the lodestone in the Synod's heavy hulls. Envelope ships fly on tuned drift-glass lift-tanks. Only the Synod's heavy hulls carry Fortis lodestone.
 
 **Culture.** Dour, literal, deeply decent, obsessed with weight as a moral category. "A heavy man" is the highest compliment in the local dialect — it means someone whose word has mass. Fortis holds the longest unbroken watch-rota in recorded history: forty-two waves at the Bastion wall in Book One, and the garrison counts them because counting is what they have instead of hope.
 
@@ -282,7 +283,7 @@ This keeps every line of existing dialogue intact and explains why the party can
 
 In sealed rooms, clocks run backwards. The Bazaar's lower vaults are full of sealed rooms.
 
-**The secret.** The Chrono-Dial is not drifting. It is being **read** — something is drawing causal data out of it, not energy. Tide-Weaver knows. He has found the signature in four hundred discarded timelines and in every one of them it is the same signature, and in every one of them it is **coming from the Maw**.
+**The secret.** The Chrono-Dial is not drifting. It is being **read** — something is drawing causal data out of it, not energy. Tide-Weaver knows. He has found the signature in four hundred discarded timelines and in every one of them it is the same signature. The Wardens thought it was the Maw. **It is the Dial itself, looking to see if anyone has come.**
 
 ---
 
@@ -298,9 +299,9 @@ In sealed rooms, clocks run backwards. The Bazaar's lower vaults are full of sea
 
 **Food.** Fish, lime, rum, hardtack, and *reef-pearl* — a tonal shellfish that must be eaten within a minute of opening or it goes atonal and poisonous.
 
-**The horror here.** Kinetic law is probabilistic now. A raindrop takes three days to fall; a sword stroke goes supersonic without warning and takes the swordsman's arm off at the shoulder from the recoil. The sea has begun **forgetting surface tension in patches** — Vane's frigate dissolved into blue jelly in 418 and forty-eight hands survived only because he cut a towing hawser and left his first mate to sink. Children in Cantabile are taught never to run on open deck, because a running stride is where velocity most likes to misbehave.
+**The horror here.** Kinetic law is probabilistic now. A raindrop takes three days to fall; a sword stroke goes supersonic without warning and takes the swordsman's arm off at the shoulder from the recoil. The sea has begun **forgetting surface tension in patches** — Vane cut a towing hawser in 414 and saved forty-eight hands, and left his first mate to sink; the frigate he saved dissolved at her moorings in 418. Children in Cantabile are taught never to run on open deck, because a running stride is where velocity most likes to misbehave.
 
-**The secret.** **The tonal sea-trenches are not natural.** They are *bore holes* — the Synod has been siphoning the Velocity Anchor from beneath the seabed for eleven years, and the trench that swallowed Vesper was Siphon Site 9. Vane has never known this. The day he learns it is a scene that should be written with care.
+**The secret.** **The tonal sea-trenches are not natural.** They are *bore holes* — the Synod has been siphoning the Velocity Anchor from beneath the seabed since 413, and the trench that swallowed Vesper was Siphon Site 9. He learns it in Book Four Ch 2.
 
 ---
 
@@ -328,19 +329,19 @@ Worse, quietly: the loops are **shortening**. A phrase that was nine words in 41
 
 ## III.8 — THE CONTINENTAL RIFT & THE MAW *(Decay & Silence • 852 Hz • Capital: Null-Watch)*
 
-**The land.** An abyssal divide splitting the continent's eastern edge, widening by four meters a year. At its head is **the Maw of the Octave** — not a hole, exactly; a place where the world's note has finished and the next note has not begun. Looking at it is described as "forgetting that you were looking."
+**The land.** An abyssal divide splitting the continent's eastern edge, opened in 413 and widening since. At its head is **the Maw of the Octave** — not a hole, exactly; a place where the world's note has finished and the next note has not begun. Looking at it is described as "forgetting that you were looking."
 
 Null-Watch Garrison sits on lead ramparts above the lip, armed with dampening cannons that fire at every dawn without fail, forever, in a ritual the garrison calls **the Morning Refusal**.
 
-**Government.** **Military-penal.** Null-Watch is a posting, a prison, and a monastery depending on which gate you came through. Command rotates every ninety days because longer postings produce the Quiet.
+**Government.** **Military-penal.** Null-Watch is a posting, a prison, and a monastery depending on which gate you came through. Troopers rotate every ninety days, because longer postings produce the Quiet; the General does not.
 
-**Economy.** None, officially. Unofficially: the **rendering yards**, where Grade V Signature Glass is produced from people the Synod has decided are no longer people.
+**Economy.** None, officially. Unofficially: disposal. The half-pressed are put over the lip, and those who live are fed by basket on **the Shelf** (Vol III Part B).
 
 **Culture.** The garrison speaks constantly. Silence is a disciplinary offence. Soldiers are paired and required to keep up continuous conversation on patrol — "line-talk" — and a trooper whose partner goes quiet is required by standing order to sound an alarm *immediately*, without checking.
 
 **The horror here.** **The Quiet.** Prolonged proximity to the Maw causes a subject to progressively stop. Not die — *stop*. They speak less, then move less, then breathe at longer intervals, and at no point do they experience distress, which is the terrible part: every recovered sufferer reports the approach of the Quiet as *the most profound relief they have ever felt*. Null-Watch's suicide rate is not high. Its **desertion-toward-the-Maw** rate is, and the garrison does not use the word desertion. They say a man has *gone to listen*.
 
-**The secret.** Vaelen's Hollow Chorus is not a cult that worships the Maw. It is a **congregation that has heard it**, and what they heard was not a void. It was an *invitation*, in a voice, using names. The Supreme Arbiter's philosophy — *why do you fight for pain, when I offer you peace* — is not a tyrant's rationalization. **He is quoting.**
+**The secret.** The Quiet Faith at the Watch (once "Vaelen's Hollow Chorus"; see §5.5) is not a cult that worships the Maw. It is a **congregation that has heard it**, and what they heard was not a void. It was an *invitation*, in a voice, using names. The Supreme Arbiter's philosophy — *why do you fight for pain, when I offer you peace* — is not a tyrant's rationalization. **He is quoting.**
 
 ---
 
@@ -394,8 +395,8 @@ One per month. Root (planting, loud), Hearth (forge-lighting), Keystone (the Wei
 Not an empire. A **holding company with a theology.**
 
 **Structure:**
-- **The High Patriarchy** (Sol-Luminary) — spiritual authority, legitimacy, the revived Oren Calloway. Produces doctrine.
-- **The Arbiter's Bench** (mobile, currently the Planetary Engine) — legal and executive authority. **Supreme Arbiter Vaelen** sits at its head. Produces law.
+- **The High Patriarchy** (Sol-Luminary) — spiritual authority, legitimacy, Severin Ashe. Produces doctrine.
+- **The Arbiter's Bench** (the Organum) — legal and executive authority. **Supreme Arbiter Vaelen** sits at its head. Produces law.
 - **The Siphon Corps** (Cinderhold/Fortis) — engineering and extraction. Kaelen's former service. Produces glass.
 - **The Flambeau** (itinerant) — the Inquisition. Ignatius's former order. Produces silence. Motto: *Progress is noisy.*
 - **The Legion** — synthetic legionnaires, Grade V-cored, brass-skulled, tireless, and occasionally, horribly, *reminiscent*.
@@ -416,17 +417,18 @@ The old faith. Maintainers turned worshippers turned irrelevant. Broken at the R
 
 Sable's order. Archivists sworn to record the death of civilizations so that history cannot be rewritten. They do not intervene. **That is the oath, and the oath is the horror.** A Veil scribe stood in Whisper-Grove in 416 and wrote down what was happening while it happened.
 
-Sable broke with them — stole the Great Tome, severed her access key, walked into the mist. She is the last, and the Veil is hunting the Tome, not her.
+Sable broke with them — stole the Great Tome, severed her access key, walked into the mist. She is the last, and the Office is hunting the Ledger.
 
 ## 5.4 The Sky Choirs & What a Seraph Is
 
-Seraphim are not angels. They are **humans grown into instruments**, the Orthodoxy's oldest and most beautiful atrocity: children with perfect Signatures, surgically fitted at seven years old with resonance-wings — vaned structures of tuned bone and glass that let them hold a pitch at altitude for hours. It is voluntary. It is voluntary the way a seven-year-old volunteers.
+**STRUCK (Vol III §A.1).** Seraphim are not angels. They are **humans grown into instruments**, the Orthodoxy's oldest and most beautiful atrocity: children with perfect Signatures, surgically fitted at seven years old with resonance-wings — vaned structures of tuned bone and glass that let them hold a pitch at altitude for hours. It is voluntary. It is voluntary the way a seven-year-old volunteers.
 
 Seraphina is one. The Corrupted Seraph is one. The difference between them is which institution broke faith first.
 
 ## 5.5 The Hollow Chorus
+*(Merged, ruled 30 Dec 2026, with the Series Bible's **Quiet Faith**. It is not Vaelen's congregation; he has none. The Hollow Sermon of 318 is the Faith's oldest text, and at Null-Watch it is read by men who still have their tongues. What follows is still the best account of why people join it.)*
 
-Vaelen's congregation. Not a cult of nihilists — a cult of the **relieved**. They are overwhelmingly composed of people who have lost something unbearable: the bereaved of Whisper-Grove, Null-Watch veterans who have gone to listen, parents of rendered children. Their recruitment pitch is one sentence and it is devastating: *"Wouldn't you rather it had never had to hurt?"*
+Not a cult of nihilists — a cult of the **relieved**. They are overwhelmingly composed of people who have lost something unbearable: the bereaved of Whisper-Grove, Null-Watch veterans who have gone to listen, parents of rendered children. Their recruitment pitch is one sentence and it is devastating: *"Wouldn't you rather it had never had to hurt?"*
 
 They are not monsters and should never be written as monsters. They are the setting's argument, and if the reader does not feel the pull of it at least once, the ending means nothing.
 
@@ -467,7 +469,7 @@ Every working leaves a small detuning in the practitioner. It is cumulative and 
 
 A career mage at sixty is perceptibly *off* — their reflection feels wrong, their dog is nervous around them, locks hesitate. A great mage at the end is a person their own family can no longer quite recognise and cannot say why.
 
-**Lyra knows her remaining working hours to within a hundred.** She has not told anyone. She heals Kaelen's arm anyway, every night, at 174 Hz, and each time it costs her an amount she has already calculated and has already decided is acceptable.
+**Lyra knows her remaining working hours to within a hundred.** She has not told anyone. She mended Kaelen's arm once, in Harvestmonth 419, on breath alone, and it cost her an amount she had already calculated and had already decided was acceptable.
 
 ## 6.4 Forbidden Workings
 
@@ -488,7 +490,7 @@ Cacophony entities are not animals. They are **errors with appetite** — struct
 **General rules:**
 - They cannot perceive silent, still things. They perceive *pitch*. A person holding their breath is invisible. A person holding their breath while terrified is not, because fear has a pitch.
 - They are drawn to *meaning* over volume. A scream attracts them. A spoken name attracts them more.
-- They cannot be killed, only **resolved** — forced into a consonant interval until they stop being an error.
+- Glass shot breaks them. A Cantor or a tuned bell can also **resolve** them, forcing them into a consonant interval until they stop being an error. Breaking is loud and draws more; resolving is quiet and costs the singer.
 
 ---
 
@@ -536,7 +538,7 @@ It is not the final threat. **It is the Maw's immune response**, and the fact th
 
 # PART VIII — TECHNOLOGY & INDUSTRY
 
-**Skyships.** Lodestone core (Fortis-cut) cancels mass; carillon rigging or steam-arcana provides thrust. Hulls are brass and iron-bough. They are slow, beautiful, expensive, and the single most important strategic asset on the continent — a six-day road march is an eight-hour flight. The *Drift-Kestrel* is Vane's; it is older than him, under-gunned, and held together by a winch he does not trust.
+**Skyships.** Envelope ships fly on tuned drift-glass lift-tanks; only the Synod's heavy hulls carry Fortis lodestone. Carillon rigging or steam-arcana provides thrust. Hulls are brass and iron-bough. They are slow, beautiful, expensive, and the single most important strategic asset on the continent — a six-day road march is an eight-hour flight. The *Drift-Kestrel* is Vane's; it is older than him, under-gunned, and held together by a winch he does not trust.
 
 **Acoustic logic gates.** Computation by resonance. A tuned chamber either sounds or doesn't; chain ten thousand and you have a mind that runs on chimes. This is what the Aegis Sentinel is. It is why he thinks slowly, why he cannot lie, and why his emotions — which are real — arrive as *chords he cannot name*.
 
@@ -544,7 +546,7 @@ It is not the final threat. **It is the Maw's immune response**, and the fact th
 
 **Dampening cannons.** Null-Watch's ramparts. They fire *destructive interference* — a shaped anti-wave that cancels incoming dissonance. Expensive, slow to reload, and the only reason the Rift has not already eaten Fortis.
 
-**The Chime Network.** Continental communication by paired singing-silica resonators. Instantaneous, unencrypted, and entirely Synod-controlled. The Archipelago maintains a pirate network of stolen pairs and broadcasts **numbers stations** — tuned frequency bands carrying coded intelligence, which must be physically *dialed in* against drift and noise. (This is the diegetic justification for the Numbers Station Tuner minigame: those dials are real objects, and the friction in them is the hand of a frightened operator in a Cantabile attic.)
+**The Chime Network.** Continental communication by paired singing-silica resonators. Instantaneous, unencrypted, and entirely Synod-controlled. The Archipelago maintains a pirate network of stolen pairs and broadcasts **numbers stations** — tuned frequency bands carrying coded intelligence, which must be physically *dialed in* against drift and noise. (This is the diegetic justification for the Numbers Station Tuner minigame: those dials are real objects, and the friction in them is the hand of a frightened operator in a Cantabile attic.) *(Game only. In the books the only such dials are Null-Watch's intercept dials; Series Bible, Part I.)*
 
 **Medicine.** Resonant setting of bones (fast, agonising), moss poultice, and glass-grafting — the Synod's miracle, which saves your life and begins your vitrification. Every grafted survivor is a slow death with a grateful family.
 
@@ -558,7 +560,7 @@ Not power. Not even oblivion, exactly. **Vaelen wants to finish the piece.**
 
 He has worked out — correctly — that the Octave is an open chord, that an open chord is an unbearable state, and that the Architects left it open on purpose. His conclusion differs from theirs by one assumption: he believes the resolution the Architects intended is **downward, into silence**, not upward into a ninth. He is not wrong that the chord must resolve. He is wrong about the direction, and he is wrong for a reason that is purely personal and which the books should withhold until very late.
 
-*(Suggested, usable, and devastating: Vaelen was Null-Watch command. Ninety-day rotation. He stayed longer. He has heard the Maw use a name, and the name was his daughter's, and she has been in the rendering yards' Chord-row for forty-one years, standing, conscious, tracking people with her eyes.)*
+**STRUCK (Vol III §A.1).** *(Suggested, usable, and devastating: Vaelen was Null-Watch command. Ninety-day rotation. He stayed longer. He has heard the Maw use a name, and the name was his daughter's, and she has been in the rendering yards' Chord-row for forty-one years, standing, conscious, tracking people with her eyes.)*
 
 ## 9.2 The Three Endings, Reframed
 
@@ -568,22 +570,22 @@ He has worked out — correctly — that the Octave is an open chord, that an op
 
 ## 9.3 Threads Left Open for Later Books
 
-1. The sun's chord is down to five harmonics. **426.** Seven years. The Patriarchy knows.
-2. The Maw advances four meters a year and is moving *toward Light.*
+1. The sun's chord is down to five harmonics. **426.** Seven years. The Patriarchy knows. *(An old forecast, and wrong by seven years: it is 30 Frostmonth 419.)*
+2. The Maw has been widening since 413 and is moving *toward Light.*
 3. The Echo stacks are full, conscious, and shortening.
 4. Something buried under the Reach's oldest grove was transmitting before the Synod existed.
-5. The twelfth Crystalline Golem is awake and going down.
+5. The **Ninth Stratum** is awake and going down.
 6. The Choir-That-Eats is learning harmony.
 7. The Tier Eleven engine works without glass, and three Furnace Houses would die if that were known.
-8. Tide-Weaver's signature from the Maw appears in every discarded timeline. Including the ones where the Synod never formed.
+8. The signature in the Dial (the Dial itself, not the Maw) appears in every discarded timeline. Including the ones where the Synod never formed.
 
 ---
 
 # APPENDIX A — CONTINUITY NOTES
 
-1. **Oakhaven / Anchor of Light.** Resolved via the Relay Network (§2.3). No dialogue changes required.
-2. **Kaelen's background.** Reference Report calls him a childhood protector; Narrative calls him former Chief Resonant Engineer for the Synod. Both hold: he protected his sister's cohort as a boy in the Reach, which is *why* he took Synod engineering work — it paid, and it looked like fixing things.
-3. **Vesper's survival.** Five years in a tonal trench, surviving on "held breath and a shanty." Proposed mechanism: the trench was Siphon Site 9, and the siphon's draw kept a pocket of Velocity law intact. She did not survive the void. She survived *inside the Synod's own wound*, which is thematically ideal and gives Vane's eventual discovery its teeth.
+1. **Oakhaven / Anchor of Light.** The Relay Network (§2.3) is struck. The vault is the Root (Series Bible, Part I).
+2. **Kaelen's background.** Reference Report calls him a childhood protector; Narrative calls him former Chief Resonant Engineer for the Synod. Both hold: he was Lyra's childhood shadow as a boy in the Reach, which is *why* he took Synod engineering work — it paid, and it looked like fixing things.
+3. **Vesper's survival.** Five years in a tonal trench, surviving on "held breath and a shanty." *(Struck as fact: she was let go, Vol IV §1.6. This is what the Synod would like to believe.)* Proposed mechanism: the trench was Siphon Site 9, and the siphon's draw kept a pocket of Velocity law intact. She did not survive the void. She survived *inside the Synod's own wound*, which is thematically ideal and gives Vane's eventual discovery its teeth.
 4. **Discordant Behemoth's collar.** Dissonant shriek-magic tortures imply Flambeau or Arbiter's Bench involvement. Recommend the Bench — Vaelen's own early research into weaponized dissonance, which makes the Behemoth a walking piece of evidence and gives the party a reason to protect him beyond kindness.
 5. **The 16 champions are not a party.** They are a *chord* — Kaelen's own word at Null-Watch. Sixteen voices, eight anchors, two voices per note. That pairing structure should govern how they are deployed, who dies, and in which order, because losing one voice of a pair leaves the note exposed.
 
