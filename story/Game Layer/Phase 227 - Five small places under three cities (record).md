@@ -169,6 +169,8 @@ What they cost: the loader and the air at most 0.06 ms a step (in Node, drawing 
 
 ## Left, and for the owner
 
+**He answered 2 to 7 on 29 December, 19:23** (`Rulings of 29 Dec 2026.md`): his mother, yes; Muty, yes; one bell, yes; the ember-blind, yes; the door, yes; the painting, the first. Phase 228 builds them. And "Add" could not work on the published game until that evening, because the files were not sent with it.
+
 1. **The nine were dug up and carried here.** The ruling has them laid here first, and the vault shut when the humming began. The book says dug up, and this is closer to it. Is it right by him?
 2. **The last is the sexton's own mother,** which makes the custom his. The books give it to "the sexton", and no reason.
 3. **Muty:** may he have his gloves, and be quiet for once?

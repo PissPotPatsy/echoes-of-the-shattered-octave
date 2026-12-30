@@ -228,6 +228,10 @@ const ENEMIES = {
     desc: 'It wears Tobin Ashgrove. It has been practising your voice.' },
   quiet: { name: 'A Quiet', sprite: 'quiet', own: 'quiet', hp: 40, dmg: [4, 9], speed: 1.0, reach: 1.1, quiet: true, scale: 1.0, xp: 40,
     desc: 'A hole in the world. Glass shot cannot ring inside it. Iron can.' },
+  // (Phase 228) "Workers killed in thermal inversions, re-formed in cooling slag ... They are not hostile until approached, at which point
+  // they attempt to hand you a tool." (World Bible, Volume II, l.501). Figure js/figs228.js, fight js/slag228.js. Nobody meets one but where he is put
+  slagghast: { name: 'A slag-ghast', sprite: 'slagghast', own: 'slagghast', hp: 110, dmg: [5, 9], speed: 0.9, reach: 1.3, fearless: true, scale: 1.0, xp: 12,
+    desc: 'A worker killed in a thermal inversion, and made again out of the slag as it cooled. It walks the shift it died on. Come near, and it will try to hand you a tool.' },
 };
 
 // the dying names: invented people only. Nobody canon puts elsewhere (in a crate, a cloister tape, a story) can speak from a core (R2).
@@ -264,7 +268,7 @@ const LOOT = {
 };
 // (Phase 226) what is left where one of these falls. It is the one list of them: '' neither blood nor a body, 'body' somebody lying there who
 // does not bleed. js/look10.js (blood), js/game.js (a body to drag, or for a patrol to find) and js/hunters13.js (crows) ask here
-const LEAVES = { quiet: '', wearer: '', wearer_coda: '', weaver: '', weaverling: '', requiem: '', p94_nineteen: '', dirge: '', mites: '', hushmoth: '', drowned: 'body' };
+const LEAVES = { quiet: '', wearer: '', wearer_coda: '', weaver: '', weaverling: '', requiem: '', p94_nineteen: '', dirge: '', mites: '', hushmoth: '', slagghast: '', drowned: 'body' };
 const leavesOf = (e) => { for (const k of [e && e.type, e && e.sprite]) if (k && Object.prototype.hasOwnProperty.call(LEAVES, k)) return LEAVES[k]; return null; };
 const bloodless = (e) => leavesOf(e) !== null, bodiless = (e) => leavesOf(e) === '';
 // strongbox tables by tier
@@ -587,7 +591,7 @@ GEAR  I inventory: Wear / Off armour · AR blunts blows, but heavy armour is lou
 TRADE  talk to merchants (Jabez, Vane, Vosk, Tam, Ignatius) and choose Buy… or Sell… · strongboxes and the fallen carry loot
 SAVE  Esc (or the SAVE button) opens Options: save to a session slot, copy a save code, or change Controls
 SOUND  V sound on/off · B music on/off
-DUNGEONS UNDER THE CITIES  five places to go down to, outside the story: Options (Esc), or Extras on the title
+DUNGEONS UNDER THE CITIES  five places to go down to, outside the story: Options (Esc), or Extras on the title. One of them also has a door in Oakhaven.
 TOUCH  left thumb is a stick, right thumb drags to look, tap to use or strike · swipe across STRIKE to slash
 COMPANIONS  Part Four: ask Kaelen or Lyra at the camp fire to come with you · G gives orders (follow, wait, keep quiet) · X uses their ability · talk to them for more
 THE NARROW  the amber bar — keep it between the two marks. Above: hounds. Below: the Hush. A companion adds a little noise unless told to keep quiet.`;

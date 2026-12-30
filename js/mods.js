@@ -32,7 +32,7 @@ const MODS = (() => {
   const CEIL_TEX = ['t_stone', 't_wood', 'c_beams', 'c_vault', 'c_rock'];
   const MUSIC = ['dungeon', 'inside', 'cloister', 'mausoleum', 'root'];
   // Enemy behaviour types a mod may vary. Bosses and the ones game.js special-cases by id are excluded.
-  const ENEMY_BASES = ['hound', 'legionnaire', 'golem', 'proctor', 'mites', 'quiet', 'weaverling', 'drowned', 'marine', 'dirge', 'warden', 'tongueless', 'outrider', 'hushwarden', 'hushmoth', 'deacon', 'captain'];
+  const ENEMY_BASES = ['hound', 'legionnaire', 'golem', 'proctor', 'mites', 'quiet', 'weaverling', 'drowned', 'marine', 'dirge', 'warden', 'tongueless', 'outrider', 'hushwarden', 'hushmoth', 'deacon', 'captain', 'slagghast'];
   const PROPS = ['lamp', 'crates', 'bones', 'chair', 'table', 'bed', 'shelf', 'hearth', 'pump', 'sign', 'chest', 'basin', 'campfire', 'grave', 'cores', 'gear', 'web', 'tomb', 'oak'];
   const NPC_SPRITES = ['townsman', 'townswoman', 'hetty', 'hob', 'nell', 'orla', 'aldric', 'tam', 'bettany', 'pim', 'harrow', 'tongueless'];
   const PORTRAITS = ['townsman', 'townswoman', 'harrow', 'hetty', 'hob', 'mags', 'nell', 'orla', 'pim', 'tam', 'quist', 'wren', 'aldric', 'bettany', 'rooke', 'tongueless'];
@@ -340,7 +340,7 @@ const MODS = (() => {
       const kind = E(rp, e.kind, p + '.kind', ['enemy', 'item', 'prop', 'npc']);
       const allowed = { enemy: ['kind', 'type', 'modEnemy', 'x', 'y'], item: ['kind', 'item', 'modItem', 'x', 'y'], prop: ['kind', 'sprite', 'x', 'y'], npc: ['kind', 'npc', 'x', 'y'] }[kind];
       if (!allowed) return;
-      if (two) allowed.push(...{ enemy: ['id', 'if', 'round', 'listens', 'gift', 'voice'], item: ['if'], prop: ['id', 'label', 'look', 'solid', 'scale', 'glow', 'if', 'voice'], npc: ['if', 'face', 'pose', 'does', 'round', 'carries'] }[kind]);
+      if (two) allowed.push(...{ enemy: ['id', 'if', 'round', 'listens', 'gift', 'look', 'rest', 'voice'], item: ['if'], prop: ['id', 'label', 'look', 'solid', 'scale', 'glow', 'if', 'voice'], npc: ['if', 'face', 'pose', 'does', 'round', 'carries'] }[kind]);
       OBJ(rp, e, p, allowed);
       const out = { kind };
       const both = (a, b, label) => { if ((e[a] === undefined) === (e[b] === undefined)) { rp.err(p, 'give exactly one of "' + a + '" (game ' + label + ') or "' + b + '" (this mod\'s)'); return false; } return true; };
@@ -369,6 +369,11 @@ const MODS = (() => {
         put(out, 'face', N(rp, e.face, p + '.face', 0, 359, { opt: true }));
         for (const [k, list] of [['pose', POSES], ['does', DOES], ['carries', CARRIES]]) if (e[k] !== undefined) out[k] = E(rp, e[k], p + '.' + k, list);
         if (e.gift !== undefined) { out.gift = ID(rp, e.gift, p + '.gift'); }
+        if (e.rest !== undefined && OBJ(rp, e.rest, p + '.rest', ['at', 'face', 'if'])) {   // (Phase 228) where he is sat for good, once this holds and nobody sees him
+          const a = Array.isArray(e.rest.at) && e.rest.at.length === 2 ? e.rest.at : [], x = N(rp, a[0], p + '.rest.at[0]', 0.5, (o.w || LIM.mapMax) - 0.5), y = N(rp, a[1], p + '.rest.at[1]', 0.5, (o.h || LIM.mapMax) - 0.5);
+          if (x !== undefined && y !== undefined && !cellOk(x, y)) rp.err(p + '.rest.at', 'sits inside a wall, door or exit cell');
+          out.rest = { at: [x, y], face: N(rp, e.rest.face, p + '.rest.face', 0, 359, { def: 0 }), if: vCond(rp, e.rest.if, p + '.rest.if') };
+        }
         put(out, 'round', round(e.round, p + '.round')); put(out, 'listens', B(rp, e.listens, p + '.listens')); if (e.listens && e.round === undefined) rp.err(p + '.listens', 'only a foe on a round goes by ear');
         if (e.voice !== undefined) out.voice = vVoice(rp, e.voice, p + '.voice');
         if (e.if !== undefined) out.if = vCond(rp, e.if, p + '.if');
@@ -648,7 +653,7 @@ const MODS = (() => {
     const wasOn = existing >= 0 ? lib.mods[existing].on : true;
     if (existing >= 0) { deactivate(lib.mods[existing].mod); lib.mods.splice(existing, 1); r.replaced = true; }
     const rec = { id: r.mod.id, on: opts.enabled === undefined ? wasOn : !!opts.enabled, mod: r.mod };
-    lib.mods.push(rec); if (rec.on) activate(rec.mod); syncMaps(); giveBack(); persist(); tellHost();
+    lib.mods.push(rec); if (rec.on) activate(rec.mod); syncMaps(); giveBack(); r.stored = persist(); tellHost();
     return r;
   }
   function setEnabled(id, on) {
@@ -746,7 +751,7 @@ const MODS = (() => {
         o = m.deco(e.sprite, e.x, e.y, opts); put(own, 'look', e.look);
         if (!liveHas('spr', e.sprite)) own.none = true;                // kept in its place, unseen, so a save's list still lines up
       }
-      for (const k of ['id', 'if', 'round', 'listens', 'gift', 'voice', 'face', 'pose', 'does', 'carries']) put(own, k, e[k]);
+      for (const k of ['id', 'if', 'round', 'listens', 'gift', 'rest', 'voice', 'face', 'pose', 'does', 'carries']) put(own, k, e[k]); if (e.kind === 'enemy') put(own, 'look', e.look);
       o.m227 = own;
     }
     if (md.danger) m.danger = md.danger;
@@ -760,7 +765,7 @@ const MODS = (() => {
   function show227(m, mod) {
     for (const e of (m && m.entities) || []) {
       const o = e.m227; if (!o || e.dead) continue;
-      if (o.none) { e.hidden = true; continue; } if (!o.if) continue;
+      if (o.none) { e.hidden = true; continue; } if (!o.if || o.sat) continue;   // (sat: js/slag228.js has him at his rest)
       const off = !holds(mod, o.if), c = Engine.cam;
       if (!off && e.hidden && e.solid && G.map === m && Math.hypot(e.x - c.x, e.y - c.y) < (e.radius || 0.3) + 0.3) continue;   // not on top of you: it comes when you have stepped away
       e.hidden = off;
@@ -828,10 +833,10 @@ const MODS = (() => {
     if (x === null || x < 0.5 || y < 0.5 || x > mm.w - 0.5 || y > mm.h - 0.5 || mm.isBlocked(Math.floor(x), Math.floor(y))) return { map, x: mm.spawn.x, y: mm.spawn.y, dir: mm.spawn.dir || 0 };
     return { map, x, y, dir };
   }
-  function whyNot() {
+  function whyNot(door) {   // door: the game's own way in (js/door228.js), which a hardcore run may use too
     if (typeof G === 'undefined' || !G.player || !G.map) return 'Start or load a game first.';
     if (G.dead || G.state === 'ending') return 'Not now.';
-    if (G.player.hardcore) return 'Mod dungeons are not available in hardcore runs.';
+    if (G.player.hardcore && !door) return 'Mod dungeons are not available in hardcore runs.';
     if (G.mapId === 'watchhouse' || (typeof crimeState === 'function' && crimeState().custody)) return 'You cannot go anywhere while in custody.';
     if (G.boreHold > 0 || G.escapeTimer > 0) return 'Not while the town is in danger.';
     return '';
@@ -841,18 +846,19 @@ const MODS = (() => {
     if (md.open !== 'reach') return '';
     try { return typeof LIFE155 === 'undefined' || LIFE155.reachTime() ? '' : 'The ground has taken Oakhaven. There is no way down there now.'; } catch (e) { return ''; }
   }
+  const vaultDoor = () => (typeof DOOR228 !== 'undefined' ? DOOR228 : null);   // (Phase 228) the shut vault's door in the burying ground: where you come up, and what is said
   function enter(modId, mapLocal, opts) {
     opts = opts || {};
     const mod = findActive(modId); if (!mod) return { ok: false, why: 'That mod is not enabled.' };
     const md = mod.maps.find(m => m.id === mapLocal); if (!md) return { ok: false, why: 'No such dungeon.' };
-    const why = whyNot() || shut227(md) || apart227(mod); if (why) return { ok: false, why };
+    const why = whyNot(opts.door) || shut227(md) || apart227(mod); if (why) return { ok: false, why, apart: why === NOTSAME };
     const id = fullId(modId, mapLocal);
     if (G.mapId.indexOf('mod:') === 0) return { ok: false, why: 'Leave this dungeon first.' };
     syncMaps();
     if (opts.fresh || !G.maps[id]) { G.maps[id] = buildMap(mod, md); }
     G.maps[id].modHash = H(mod);
     const c = Engine.cam;
-    G.flags['mod:ret'] = G.mapId + '|' + r2(c.x) + '|' + r2(c.y) + '|' + r2(c.dir);
+    G.flags['mod:ret'] = (vaultDoor() && vaultDoor().comesUp(id)) || G.mapId + '|' + r2(c.x) + '|' + r2(c.y) + '|' + r2(c.dir);
     G.flags['mod:' + modId + ':h'] = H(mod);
     closeModal(); G.state = 'play'; G.keys = {};
     loadMap(id);
@@ -865,7 +871,7 @@ const MODS = (() => {
     loadMap(r.map, { x: r.x, y: r.y, dir: r.dir });
     G.dragBody = null;
     if (note) msg(note, 'warn', 6000);
-    else msg('You climb back out into the light.', 'warn', 4000);
+    else msg((vaultDoor() && vaultDoor().upWords(from, r)) || 'You climb back out into the light.', 'warn', 4000);
     // a playtest map is throwaway; reopen the editor on the draft
     if (from.indexOf('mod:_draft:') === 0) {
       delete G.maps[from]; delete G.flags['mod:_draft:h']; if (lib.temp) { deactivate(lib.temp); lib.temp = null; emptyPockets(); }
@@ -1153,14 +1159,20 @@ const MODS = (() => {
   }
   // his gift: the thing changes hands once, and the pack's `pickup` rules run as if you had found it. For the foe's own fight to call.
   const giftKey = (mod, e) => 'mod:' + mod.id + ':g_' + (e.m227.id || '') + '_' + e.m227.gift;   // (kept by the host's page alone)
+  // whether it has changed hands already: here, or in an earlier copy of the pack, where the same thing was found and the same rule has run
+  function given(e) {
+    const mod = here227(), g = mod && e && e.m227 && e.m227.gift; if (!g) return false;
+    return flagOn(giftKey(mod, e)) || G.has(fullId(mod.id, g)) || (mod.quests || []).some(q => q.rules.some(u => u.once && u.when.type === 'pickup' && u.when.modItem === g && flagOn(onceKey(mod.id, q.id, u.id))));
+  }
   function gift(e) {
-    const mod = here227(); if (!mod || guest() || !e || !e.m227 || !e.m227.gift || flagOn(giftKey(mod, e))) return false;
+    const mod = here227(); if (!mod || guest() || !e || !e.m227 || e.dead || !e.m227.gift || given(e)) return false;
     const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return false;
     G.flags[giftKey(mod, e)] = true; G.give(id); msg('You take ' + called(ITEMS[id]) + '.', 'good', 3500); Audio_.sfx.pickup(); fire('pickup', w => w.modItem === e.m227.gift, null, mod.id, e); return true;
   }
-  function dropGift(mod, e) {   // killed with it in his hand: it falls where he stood, so the place can always be finished
-    if (!e.m227.gift || flagOn(giftKey(mod, e))) return; const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return;
-    G.flags[giftKey(mod, e)] = true; G.ents.push(hydrate({ kind: 'item', item: id, x: e.x, y: e.y, sprite: ITEMS[id].sprite, scale: 0.35, solid: false }));
+  function dropGift(mod, e) {   // killed with it in his hand: it falls where he stood, so the place can always be finished.
+    // It has not changed hands until somebody picks it up (pickUp, below): a map made again has him standing there with it, and nothing on the floor
+    if (!e.m227.gift || given(e)) return; const id = fullId(mod.id, e.m227.gift); if (!ITEMS[id]) return;
+    G.ents.push(hydrate({ kind: 'item', item: id, x: e.x, y: e.y, sprite: ITEMS[id].sprite, scale: 0.35, solid: false }));
   }
 
   // ------------------------------------------------------------------ co-op (js/sync19.js, through what it offers): both need the same
@@ -1342,6 +1354,7 @@ const MODS = (() => {
       const _pick = pickUp;
       pickUp = function (e) {
         const was = !!(e && e.dead), it = e && e.m227 && !e.dead && !e.hidden && ITEMS[e.item];
+        if (e && !was && typeof e.item === 'string' && e.item.indexOf('mod:') === 0 && here227()) { const mod = here227(); for (const q of G.map.entities) if (q.kind === 'enemy' && q.dead && q.m227 && q.m227.gift && fullId(mod.id, q.m227.gift) === e.item) G.flags[giftKey(mod, q)] = true; }   // what a dead hand let fall
         let r; if (it && it.modded && here227()) { e.hidden = e.dead = true; Audio_.sfx.pickup(); G.give(e.item); msg('You take ' + called(it) + '.', 'good', 3500); } else r = _pick.apply(this, arguments);
         try { if (e && !was && e.dead && typeof e.item === 'string') fire('pickup', w => (w.item || fullId(G.map.modded || '', w.modItem || '')) === e.item); } catch (err) { console.warn('mods: pickup rules failed', err); }
         return r;
@@ -1493,7 +1506,7 @@ const MODS = (() => {
   // ------------------------------------------------------------------ the Mod dungeons panel
   const OURS = [   // [the map's id, its name, what it is in one line]
     { id: 'under_oakhaven', version: '2.0.0', name: 'Under Oakhaven', dungeons: [['unbound', 'The shut vault', 'Nine of the town\'s dead are humming down there. Somebody has to quiet them.'], ['drains', 'The town drains', 'A bell is hidden from the Synod, and a man is listening for it.']] },
-    { id: 'under_cinderhold', version: '2.0.0', name: 'Under Cinderhold', dungeons: [['wall', 'The Nine Hundred\'s Wall', 'A shift is still on, because nobody ever knocked it off.'], ['warm', 'The Warm Wall', 'The hottest rock in the Tiers, and the people whose own heat has gone out.']] },
+    { id: 'under_cinderhold', version: '2.1.0', name: 'Under Cinderhold', dungeons: [['wall', 'The Nine Hundred\'s Wall', 'A shift is still on, because nobody ever knocked it off.'], ['warm', 'The Warm Wall', 'The hottest rock in the Tiers, and the people whose own heat has gone out.']] },
     { id: 'under_sandglass_bazaar', version: '2.0.0', name: 'Under Sandglass Bazaar', dungeons: [['sandway', 'The sand-way', 'An old road where the sand says when to walk, when to hurry and when to hide.']] },
   ];
   async function fetchOurs(id) {
@@ -1870,7 +1883,7 @@ const MODS = (() => {
     try { wire(); } catch (e) { console.warn('mods: wiring failed', e); }
   }
   const api = {
-    V1, V2, on: (c, modId) => { const mod = findActive(modId || (typeof G !== 'undefined' && G.map && G.map.modded) || ''); return !!mod && holds(mod, c); }, gift, addOurs: fetchOurs, theirMods, still: quiet227, acting: () => (ACT ? { k: clampN(ACT.t / ACT.f.seconds, 0, 1), at: ACT.at } : null),
+    V1, V2, on: (c, modId) => { const mod = findActive(modId || (typeof G !== 'undefined' && G.map && G.map.modded) || ''); return !!mod && holds(mod, c); }, gift, given, addOurs: fetchOurs, oursVersion: id => (OURS.find(p => p.id === id) || {}).version || '', theirMods, still: quiet227, acting: () => (ACT ? { k: clampN(ACT.t / ACT.f.seconds, 0, 1), at: ACT.at } : null),
     LIM, WALL_TEX, FLOOR_TEX, CEIL_TEX, MUSIC, ENEMY_BASES, PROPS, NPC_SPRITES, PORTRAITS, ITEM_SPRITES, ITEM_KINDS, TRIGGERS, EFFECTS,
     validate, exportText, hashOf, catalogItems,
     install, setEnabled, remove, list: () => (settle(), lib.mods).map(m => ({ id: m.id, on: m.on, name: m.mod.name, version: m.mod.version, maps: m.mod.maps.map(x => x.id) })),

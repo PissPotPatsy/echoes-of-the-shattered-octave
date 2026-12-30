@@ -14,7 +14,7 @@ Echoes of the Shattered Octave can load small, **versioned, data-only mods**. A 
 4. **With the game** lists our own packs, each with an **Add** button. It fetches one of three fixed files from the game's own site and puts it through the same import as any other.
 5. **Open the dungeon editor** builds or edits a dungeon with the same schemas (see below).
 
-Mods live in your browser's `localStorage` (key `octave.mods.v1`), capped at 12 mods and about 786 thousand characters in total. They are re-validated every time they are loaded, once the game's pictures are in (before Phase 227 this happened too early, and every pack was lost when the page was opened again). Entering mod dungeons is unavailable in hardcore runs, while in custody, and while the town is in danger (the escape timer or the bore hold is running).
+Mods live in your browser's `localStorage` (key `octave.mods.v1`), capped at 12 mods and about 786 thousand characters in total. They are re-validated every time they are loaded, once the game's pictures are in (before Phase 227 this happened too early, and every pack was lost when the page was opened again). Entering mod dungeons is unavailable in hardcore runs, while in custody, and while the town is in danger (the escape timer or the bore hold is running). The shut vault under Oakhaven also has a door in the game itself (Phase 228, `js/door228.js`): it brings that pack in by itself, through the same checker, and a hardcore run may use it.
 
 ### Saves and mods
 
@@ -87,7 +87,7 @@ An enemy is a **variant of an existing behaviour type**: it keeps its base's spr
 | Field | Notes |
 |---|---|
 | `id`, `name` | local id, text |
-| `base` | one of `hound legionnaire golem proctor mites quiet weaverling drowned marine dirge warden tongueless outrider hushwarden hushmoth deacon captain` (bosses and special-cased enemies are not offered) |
+| `base` | one of `hound legionnaire golem proctor mites quiet weaverling drowned marine dirge warden tongueless outrider hushwarden hushmoth deacon captain slagghast` (bosses and special-cased enemies are not offered) |
 | `hp` | 1-250 (clamped) |
 | `dmg` | `[low, high]`, each 0-30 (clamped, swapped if reversed) |
 | `speed` | 0.3-2.6 (clamped) |
@@ -155,9 +155,13 @@ An entity with an `if` is there while it holds and gone while it does not. It is
 | `prop` | `id` (two places of one thing may share it), `label` (up to 60, shown when you look at it), `look` (up to 300, said when you use it), `solid` (default true), `scale` 0.3-1.5, `glow` 0-1, `if`, `voice` |
 | `item` | `if` |
 | `npc` | `if`, `face` 0-359 (degrees, 0 east, clockwise), `pose` `stand` or `sit`, `does` `none`, `rub` or `tear` (a seated person's hands), `round`, `carries` `none` or `bread` (in hand on the way out from the first point to the farthest, and not on the way back) |
-| `enemy` | `id` (several may share it), `if`, `round`, `gift` (an item of this pack, for a foe whose own fight hands things over; if he is killed first it falls where he stood), `voice` |
+| `enemy` | `id` (several may share it), `if`, `round`, `gift` (an item of this pack, for a foe whose own fight hands things over; if he is killed first it falls where he stood), `look` (up to 300: said as he holds it out), `rest` (`{ "at": [x, y], "face": 0-359, "if" }`), `voice` |
 
-`round` is 2 to 6 points `[x, y]` or `[x, y, seconds]` on open floor. A foe walks it at a third of his speed until he notices you. With `"listens": true` he goes by ear on it: he never sees you, he hears you as far as your noise carries, and he does not hear one who has stood still for a second, unless he is close enough to touch. On a person, `"own": true` (in `npcs`) means that he answers for himself alone: no shared subjects, no "Where is...", no tones.
+`round` is 2 to 6 points `[x, y]` or `[x, y, seconds]` on open floor. A foe walks it at a third of his speed until he notices you. With `"listens": true` he goes by ear on it: he never sees you, he hears you as far as your noise carries, and he does not hear one who has stood still for a second, unless he is close enough to touch. 
+
+A `slagghast` is the foe that hands things over. He walks his `round` a step to a second, stands while the Beat falls (put a `beat` voice in the map: without one he counts for himself), and notices nobody until they are within 2.2 cells. Then he holds out his `gift`, and E takes it: he is no foe from then on. Struck, crowded, or left holding it twice, he works at you, and the gift is still there to be taken between his blows. Give each one a gift, a `look` and two points of a round. Once the `if` of his `rest` holds and nobody can see him, he is sat at that place for good, a thing and not a foe; an `if` of his own takes him away.
+
+On a person, `"own": true` (in `npcs`) means that he answers for himself alone: no shared subjects, no "Where is...", no tones.
 
 ### Rules
 

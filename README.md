@@ -69,13 +69,19 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: under the cities
+## New: a shift, a door, and three fights changed
+
+Six workers of black slag walk their last shift in the Nine Hundred's Wall, and each has a tool to give you. The shut vault has a door in Oakhaven's burying ground. And three of the last voices no longer fight like anything else: the floor opens where you have stood, a Stray lets you fall in beside it, and a Wearer's voice is never where the Wearer is.
+
+<img src="screenshots/p228-ghast-and-door.jpg" alt="Eight pictures from the game: a worker made of black slag, red in the cracks, holding out an oil-can; the same with its hammer raised and a ring on the floor; two dark holes in the floor of a choir; a hooded shape beside a pillar, and a name written on the floor; a brass Stray seen from its left shoulder; a Wearer in the half-dark, with rings at the edge of the view where its voice is; a low oak door in a bank of turf; and the sexton at the foot of a stair" width="100%">
+
+## Also new: under the cities
 
 Five small places, each about ten minutes long, and none of them part of the story. On the title, go to Extras, then *Dungeons under the cities*, and press Add.
 
-Under Oakhaven there is a vault that nobody in the town will talk about. People are humming in it. Go by ear, find the nine of them, and lay a flat stone on each tongue. And there are the drains, where a dead man hid a little bronze bell, wrapped in wool. A Proctor goes up and down there, knocking on the brick and listening for bronze to answer. Carry it out. Stand still when he knocks.
+Under Oakhaven there is a vault that nobody in the town will talk about. **It has a door in the town now:** look in the far corner of the burying ground, where the turf hums, and then ask the sexton. People are humming in it. Go by ear, find the nine of them, and lay a flat stone on each tongue. And there are the drains, where a dead man hid a little bronze bell, wrapped in wool. A Proctor goes up and down there, knocking on the brick and listening for bronze to answer. Carry it out. Stand still when he knocks.
 
-Under Cinderhold there is a wall with nine hundred niches and no bodies, and boots that still walk the shift. Give each tool back to the one who used it. And there is the back of a furnace, where people bring those the cold has emptied, because it is warm. Nobody fights there. You carry the bread round, and hold a stranger's hands.
+Under Cinderhold there is a wall with nine hundred niches and no bodies, and the shift that died there is still walking it: black slag in the shape of workers, red in the cracks. One of them will stop and hold a tool out to you. Take it. Strike it, or walk off and leave it holding the thing, and it goes to work on you: on the fourth count the hammer comes down where you were standing. You can take the tool then, too. Hang each one up for whoever used it. And there is the back of a furnace, where people bring those the cold has emptied, because it is warm. Nobody fights there. You carry the bread round, and hold a stranger's hands.
 
 Under the Sandglass Bazaar an old road runs out where the sand sings. A fifth, walk. A fourth, hurry. A tritone, get into a lee and stay there. The last man to walk it left his way-bill at the far end, and his sister has not stopped waiting.
 
@@ -85,9 +91,9 @@ Under the Sandglass Bazaar an old road runs out where the sand sings. A fifth, w
 
 The last six of the people and things that will fight you now each fight in a way of their own, and that makes twenty-three.
 
-The Unended Office is a funeral that never got to its end. It goes through its five parts in order, every time, while Lyra sings. The floor draws you to it. It turns from you and goes for her, and stops at whoever stands in its way. It sings one name four times, and comes a stride nearer at each. It goes down through the floor and comes up where you were. The lamps dip, and in the dark it reaches everybody who is not beside a light. Then it stands and waits for a second voice, and there is your chance.
+The Unended Office is a funeral that never got to its end. It goes through its five parts in order, every time, while Lyra sings. Wherever you have stood, the floor opens, so keep walking and do not turn back. It goes to Lyra's voice, and stops at whoever stands in its way. It sings one name four times, once to each pillar: read where it goes next, and stand where it has been. It goes down through the floor and comes up where you were. The lamps dip, and in the dark it reaches everybody who is not beside a light. Then it stands and waits for a second voice, and there is your chance.
 
-A Wearer, in the Trial of the Narrow, does not go for you at all. It goes for the last sound it heard. Throw a stone, step off the line, and strike it from behind. But it learns: the same weapon lands whole once, and then less, and never whole again. The Phantom Weaver ties a thread to you, and half of every blow you give it comes back down the thread. Back away until it parts. The Nineteen drag slack chain over the floor of the Winch-Deep, and when the capstan creaks, do not be standing on it. The Stray in Magazine Four fights to a lullaby, and stops at the line it has forgotten.
+A Wearer, in the Trial of the Narrow, speaks from one side of you and comes from the other. Go across, not toward the voice. Throw a stone, and while it listens, strike it from behind. But it learns: the same weapon lands whole once, and then less, and never whole again. The Phantom Weaver ties a thread to you, and half of every blow you give it comes back down the thread. Back away until it parts. The Nineteen drag slack chain over the floor of the Winch-Deep, and when the capstan creaks, do not be standing on it. The Stray in Magazine Four walks its beat to a lullaby, and stops at the line it has forgotten. Fall in at its left shoulder, and it takes you for whoever used to walk there.
 
 And a Quiet never strikes anybody. It hangs over you, and settles, and it is almost a comfort. Walk out from under it. It goes to a light before it goes to you, so you can now **set your lantern down** (hold U) and leave it burning there, and walk away in the dark.
 

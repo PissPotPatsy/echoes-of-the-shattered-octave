@@ -94,26 +94,26 @@ const ls = (d, re) => fs.readdirSync(path.join(ROOT, d)).filter((f) => re.test(f
       }
       UPG.tts = false;
     });
-    const made = () => ev(() => window.__made);
+    const made = () => ev(() => window.__kept);   // (Phase 228) kept in the same breath as the call: between two of these the place's own sounds go on
 
     // setting off = no extra nodes, original enemy sound untouched
     await ev(() => { VOICES.setMode('off'); VOICES.resetLimits(); window.__made = 0; VOICES.state.played = 0; });
-    const offPlay = await ev(() => VOICES.play('npc', 'harrow', 'greet'));
+    const offPlay = await ev(() => { window.__made = 0; const r = VOICES.play('npc', 'harrow', 'greet'); window.__kept = window.__made; return r; });
     assert.equal(offPlay, 0); assert.equal(await made(), 0, 'off: the voice call makes no nodes');
-    await ev(() => Audio_.sfx.enemy(ENEMIES.golem, 'hurt'));
+    await ev(() => { window.__made = 0; Audio_.sfx.enemy(ENEMIES.golem, 'hurt'); window.__kept = window.__made; });
     const offNodes = await made();
-    await ev(() => { VOICES.setMode('grunts'); VOICES.resetLimits(); window.__made = 0; Audio_.sfx.enemy(ENEMIES.golem, 'hurt'); });
+    await ev(() => { VOICES.setMode('grunts'); VOICES.resetLimits(); window.__made = 0; Audio_.sfx.enemy(ENEMIES.golem, 'hurt'); window.__kept = window.__made; });
     const onNodes = await made();
     assert.ok(onNodes > offNodes, `on adds voice nodes on top of the original (${offNodes} -> ${onNodes})`);
     // off keeps the original sound exactly: the same call with the setting off makes the same count as the raw function
-    await ev(() => { VOICES.setMode('off'); window.__made = 0; VOICES.rawEnemy.call(Audio_.sfx, ENEMIES.golem, 'hurt'); });
+    await ev(() => { VOICES.setMode('off'); window.__made = 0; VOICES.rawEnemy.call(Audio_.sfx, ENEMIES.golem, 'hurt'); window.__kept = window.__made; });
     const rawNodes = await made();
     assert.equal(rawNodes, offNodes, 'off: the wrapped call makes exactly the original number of nodes');
     console.log(`PASS setting: off makes no voice nodes (${offNodes} original), grunts add ${onNodes - offNodes}`);
 
     // silent profiles make no nodes
     await ev(() => { VOICES.setMode('grunts'); VOICES.resetLimits(); window.__made = 0; });
-    const silentRes = await ev(() => ({ q: VOICES.play('enemy', 'quiet', 'alert'), t: VOICES.play('enemy', 'tongueless', 'death'), d: ['alert', 'hurt', 'death'].reduce((n, ev) => n + VOICES.play('enemy', 'deacon', ev), 0), l: VOICES.play('npc', 'lyra_wg', 'greet') }));
+    const silentRes = await ev(() => { window.__made = 0; const r = { q: VOICES.play('enemy', 'quiet', 'alert'), t: VOICES.play('enemy', 'tongueless', 'death'), d: ['alert', 'hurt', 'death'].reduce((n, ev) => n + VOICES.play('enemy', 'deacon', ev), 0), l: VOICES.play('npc', 'lyra_wg', 'greet') }; window.__kept = window.__made; return r; });
     assert.deepEqual(silentRes, { q: 0, t: 0, d: 0, l: 0 }); assert.equal(await made(), 0, 'silent voices create no nodes');
     console.log('PASS silence: Quiet, Tongueless, the Deacon and slate-Lyra create no nodes');
 

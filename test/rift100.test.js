@@ -14,7 +14,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   const M = require('../js/rift100.js');
   const tsv = fs.readFileSync(path.join(__dirname, '..', 'tools', 'i18n', 'p100-rift.tsv'), 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('\t'));
   const en = new Set(tsv.map((l) => l[0]));
-  const WAITING = ['The Stray, stood down. It stands at ease with its halberd'];   // changed in Phase 226; no French for now (the owner, 16 Dec 2026)
+  const WAITING = ['The Stray, stood down. It stands at ease with its halberd', 'A Carillon Legionnaire, left with the Watch to guard the powder. Nine days ago'];   // changed in Phases 226 and 228; no French for now (the owner, 16 Dec 2026)
   const missing = M.TEXTS.filter((t) => !en.has(t) && !WAITING.some((w) => t.startsWith(w)));
   check(M.TEXTS.length > 250 && !missing.length && tsv.every((l) => l.length === 2 && l[1] && l[1].trim()), 'every new line has French (' + M.TEXTS.length + ' lines)' + (missing.length ? ': missing ' + missing.slice(0, 3).join(' | ') : ''));
   // what the books do later is never done here, and nobody from the books' company is named
@@ -131,7 +131,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     go(R.HALLS, R.Q.stray[0], R.Q.stray[1] + 3, -Math.PI / 2); R.sync();
     const stray = G.ents.find((e) => e && e._p100 === 'stray');
     out.stray = !!stray && !stray.hidden;
-    run(1); out.line1 = said(TX.line1); run(4); out.line2 = said(TX.line2); run(4); out.line3 = said(TX.line3); run(3.5); out.gap = said(TX.lineGap); run(4.6); out.again = said(TX.lineAgain); run(2); out.round = msgs.filter((t) => t === TX.line1).length === 2;
+    run(1.5); out.waits = !said(TX.line1); run(1.1); out.line1 = said(TX.line1); run(4); out.line2 = said(TX.line2); run(4); out.line3 = said(TX.line3); run(3.5); out.gap = said(TX.lineGap); run(4.6); out.again = said(TX.lineAgain); run(2); out.round = msgs.filter((t) => t === TX.line1).length === 2;
     // blows do not put it down
     stray.hp = 0; stray.dead = true; R.tick(0.1); out.rings = stray.hp === 900 && !stray.dead && said(TX.rings);
     // outside the gap it does not hear you; in the gap, without the words, you do not know them
@@ -183,7 +183,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   check(r.hallSwallows && r.barrackHears, 'the Talking Halls swallow every sound you make; the barrack does not');
   check(r.things && r.rosterChoices && r.subject, 'the talk-roster gives a visitor one of four subjects');
   check(r.felts, 'one pair of powder-felts from the rack');
-  check(r.stray && r.line1 && r.line2 && r.line3 && r.gap && r.again && r.round, 'the Stray says three lines, waits for the fourth, and begins again');
+  check(r.stray && r.waits && r.line1 && r.line2 && r.line3 && r.gap && r.again && r.round, 'the first time, the song waits till its waking is read; the Stray says three lines, waits for the fourth, and begins again');
   check(r.rings, 'blows ring on it and do not put it down');
   check(r.notNow && r.noWords, 'it hears you only in the gap; and you cannot say a line you have not read');
   check(r.lockerEvent && r.words, 'Fifty-One\'s footlocker has the four lines');

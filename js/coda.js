@@ -64,7 +64,9 @@ function codaTick(dt) {
   const left = Math.ceil(f.coda_t);
   if (left > 0 && left % 10 === 0 && f.coda_said !== left) {
     f.coda_said = left;
-    msg(`Lyra sings. ${left} more bars. It is singing with her, a fifth below, in harmony, and nothing you do touches it. Keep it off her.`, 'voice', 4500);
+    // (Phase 228) at thirty it is in its second part, and sings nothing: it is listening to her (js/unended226.js)
+    if (left === 30 && typeof UNENDED226 !== 'undefined' && UNENDED226) msg('Lyra sings. 30 more bars. It has stopped singing, to listen to her, and nothing you do touches it. Keep it off her.', 'voice', 4500);
+    else msg(`Lyra sings. ${left} more bars. It is singing with her, a fifth below, in harmony, and nothing you do touches it.`, 'voice', 4500);
   }
   if (f.coda_t <= 0) {
     f.coda_sung = true;
@@ -112,7 +114,7 @@ function codaShield(e, dmg) {
   if (e.ring) return ringShield(e, dmg);
   if (typeof UNENDED226 !== 'undefined' && UNENDED226 && UNENDED226.shield(e)) return 0;   // (Phase 226) it is under the floor
   if (G.flags.coda_sung) return dmg;
-  if (!e.shieldMsgT || performance.now() - e.shieldMsgT > 4000) { e.shieldMsgT = performance.now(); msg('It is singing in harmony with Lyra. Your blow goes through it like a hand through a voice. Keep it busy.', 'warn', 3000); }
+  if (!e.shieldMsgT || performance.now() - e.shieldMsgT > 4000) { e.shieldMsgT = performance.now(); msg('It is singing in harmony with Lyra. Your blow goes through it like a hand through a voice. Nothing counts until she sings the coda.', 'warn', 3000); }
   return 0;
 }
 function codaVoices(e) { return e.type === 'requiem' ? CODA_VOICES_REQUIEM : CODA_VOICES_WEARER; }

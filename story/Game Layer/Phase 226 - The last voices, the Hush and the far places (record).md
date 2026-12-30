@@ -176,6 +176,8 @@ Suites that were taught, and why: `anchorage94` had the weight everywhere in the
 
 ## Left, and for the owner
 
+**He answered on 29 December, 19:23:** the second part is saved for Book Two; the Quiet stays as it is; the four pairs are changed. **Phase 228 changes the Office, the Stray and the Wearer,** so what is said of their moves above is how they were until then.
+
 - All the numbers are guesses until he has played.
 - **Lyra:** may the Office reach her and break her song off? She is never harmed. As built, yes.
 - **The Office sings Lyra the second part** after the coda. In Book Two something else does that to her, later (Part One Ch4-7, l.312). Keep it, or leave it for Book Two?

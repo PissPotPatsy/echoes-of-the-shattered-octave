@@ -177,7 +177,7 @@ const Audio_ = (() => {
   };
   function famOf(def) {
     if (!def) return 'man';
-    if (def.sprite === 'warden') return 'stone';
+    if (def.sprite === 'warden' || def.sprite === 'slagghast') return 'stone';
     if (def.core) return 'core';
     if (def.cacophony) return 'beast';
     if (def.quiet || def.hushkin) return 'quiet';

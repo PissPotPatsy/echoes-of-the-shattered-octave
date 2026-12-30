@@ -10,7 +10,8 @@
 //         keep their ?v= tags, so the cached URL is the URL the page asks for), the manifest and icons, every file
 //         the stylesheets name (fonts), and the runtime folders img/, fonts/, locales/ (portraits, paintings,
 //         translations) and sfx/ (the recorded sound effects, Phase 207). Installed with the service worker; the install fails (and the old version keeps running)
-//         if any of it cannot be fetched.
+//         if any of it cannot be fetched. (Phase 228) And the one dungeon pack that has a door in the game itself
+//         (js/door228.js), so that the door opens with no network.
 // MEDIA = music/, voices/ and video/ (the MP3s, and the title's flight since Phase 132). Not fetched at install: cached the first time the game plays
 //         them, or all at once from Options > "Download the audio for offline play".
 // BUILD = a hash over CORE contents and the MEDIA names and sizes. Any change gives sw.js new bytes, which is what
@@ -29,7 +30,8 @@ const BEGIN = '// <precache:begin>', END = '// <precache:end>';
 const CORE_DIRS = { img: /\.(jpg|jpeg|png|webp|svg)$/i, fonts: /\.(woff2?|ttf|otf)$/i, locales: /\.json$/i, css: /\.css$/i, js: /\.js$/i, 'assets/icons': /\.(png|svg)$/i, sfx: /\.mp3$/i };   // (Phase 207) sfx/: the recorded sound effects, on the device from the install (the owner's ruling of 21 Dec 2026)
 const MEDIA_DIRS = { music: /\.(mp3|ogg|m4a|wav)$/i, voices: /\.(mp3|ogg|m4a|wav)$/i, video: /\.(webm|mp4)$/i };
 const ROOT_FILES = ['manifest.webmanifest'];
-const STAGE_EXTRA = [/^fonts\/OFL-.*\.txt$/, /^\.nojekyll$/, /^mods\/cymatic\/[a-z_]+\.json$/];   // the packs are published, and fetched when somebody adds them
+const CORE_FILES = ['mods/cymatic/under_oakhaven.json'];   // (Phase 228) Orrin's vault, behind the low door in the burying ground
+const STAGE_EXTRA = [/^fonts\/OFL-.*\.txt$/, /^\.nojekyll$/, /^mods\/cymatic\/[a-z_]+\.json$/];   // the other packs are published, and fetched when somebody adds them
 
 function walk(dir, re, out) {
   const abs = path.join(ROOT, dir);
@@ -69,7 +71,7 @@ function buildLists() {
   for (const [p] of withQuery) if (!fs.existsSync(path.join(ROOT, p))) problems.push('index.html references a missing file: ' + p);
 
   const core = new Set(['index.html']);
-  for (const p of ROOT_FILES) if (fs.existsSync(path.join(ROOT, p))) core.add(p);
+  for (const p of ROOT_FILES.concat(CORE_FILES)) if (fs.existsSync(path.join(ROOT, p))) core.add(p);
   for (const [p] of withQuery) core.add(p);
   for (const p of [...core]) if (p.endsWith('.css')) for (const u of cssRefs(p)) { core.add(u); if (!fs.existsSync(path.join(ROOT, u))) problems.push(p + ' references a missing file: ' + u); }
   for (const [dir, re] of Object.entries(CORE_DIRS)) for (const f of walk(dir, re, [])) core.add(f);
@@ -105,17 +107,23 @@ function render(src, L) {
   return src.slice(0, a) + block(L) + src.slice(b + END.length);
 }
 
+// what the site carries besides the two lists
+function stageExtra() {
+  const out = [];
+  for (const d of ['', 'fonts', 'mods/cymatic']) { const dir = path.join(ROOT, d); if (fs.existsSync(dir)) for (const n of fs.readdirSync(dir)) { const rel = d ? d + '/' + n : n; if (STAGE_EXTRA.some((re) => re.test(rel)) && fs.statSync(path.join(ROOT, rel)).isFile()) out.push(rel); } }
+  return out;
+}
 function stage(L, dest) {
   const out = path.resolve(dest);
   if (out === ROOT || ROOT.startsWith(out + path.sep)) throw new Error('refusing to stage into the repository root or above it');
   fs.rmSync(out, { recursive: true, force: true });
   const files = new Set(['sw.js', ...L.core.map((e) => e.split('?')[0]), ...L.media]);
-  for (const re of STAGE_EXTRA) for (const d of ['', 'fonts', 'mods/cymatic']) { const dir = path.join(ROOT, d); if (fs.existsSync(dir)) for (const n of fs.readdirSync(dir)) { const rel = d ? d + '/' + n : n; if (re.test(rel) && fs.statSync(path.join(ROOT, rel)).isFile()) files.add(rel); } }
+  for (const f of stageExtra()) files.add(f);
   for (const f of files) { const to = path.join(out, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), to); }
   return files.size;
 }
 
-module.exports = { buildLists, render, block, indexRefs, cssRefs, ROOT, CORE_DIRS, MEDIA_DIRS };
+module.exports = { buildLists, stageExtra, render, block, indexRefs, cssRefs, ROOT, CORE_DIRS, MEDIA_DIRS };
 
 if (require.main === module) {
   const args = process.argv.slice(2);

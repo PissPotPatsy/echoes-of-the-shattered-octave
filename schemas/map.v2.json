@@ -512,7 +512,8 @@
                 "hushwarden",
                 "hushmoth",
                 "deacon",
-                "captain"
+                "captain",
+                "slagghast"
               ]
             },
             "modEnemy": {
@@ -557,6 +558,40 @@
               "type": "string",
               "pattern": "^[a-z][a-z0-9_]{0,23}$",
               "description": "Lowercase local id. The game namespaces it as mod:<modid>:<id>."
+            },
+            "look": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "description": "said as he holds out his gift"
+            },
+            "rest": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "at",
+                "if"
+              ],
+              "properties": {
+                "at": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "face": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 359,
+                  "default": 0
+                },
+                "if": {
+                  "$ref": "#/$defs/if"
+                }
+              },
+              "description": "where he is sat for good, a thing and no foe, once this holds and nobody can see him"
             },
             "voice": {
               "$ref": "#/$defs/voice"

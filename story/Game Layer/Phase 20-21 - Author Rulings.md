@@ -68,7 +68,7 @@ Hedge is passed.
 **The Hedge stays a story boundary. Everything beyond it is reached from outside it, never from
 Oakhaven.** These rules apply to every new place:
 
-1. **Nothing new joins Oakhaven.** Its walls stay walls, as `js/horizon20.js` already says.
+1. **Nothing new joins Oakhaven.** (Lifted by him on 29 Dec 2026 for one door, the shut vault's in the burying ground, and for nothing else.) Its walls stay walls, as `js/horizon20.js` already says.
 2. **A new place joins only the map it is seen from**, or a new map beside it, and only one the
    player can already reach at that point in the story. It never joins two maps that are not
    already joined. The Watch Downs were built on this rule: "It joins nothing but the clearing, so
