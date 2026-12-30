@@ -68,10 +68,10 @@ A co-op guest who brings one down is no longer told "You destroy the slag-ghast.
 | Where | Old | New |
 |---|---|---|
 | js/data.js, ENEMIES.slagghast, name | - | A slag-ghast |
-| js/data.js, ENEMIES.slagghast, desc (the Hunters' book) | - | A worker killed in a thermal inversion, and made again out of the slag as it cooled. He walks the shift he died on. Come near, and he will try to hand you a tool. |
-| js/figs228.js, what is left of him: title | - | What is left of him |
+| js/data.js, ENEMIES.slagghast, desc (the Hunters' book) | - | A worker killed in a thermal inversion, and made again out of the slag as it cooled. It walks the shift it died on. Come near, and it will try to hand you a tool. |
+| js/figs228.js, what is left of it: title | - | What is left of it |
 | the same, lead | - | Slag, and a leather apron. It is still a little warm. |
-| the same, empty | - | Nothing here that he would want taken. |
+| the same, empty | - | Nothing here that anybody would want taken. |
 | the same, label | - | Cold slag (search) |
 | mods/cymatic, the Wall's yard and the Warm Wall, the crate's name | A crate | Crates |
 

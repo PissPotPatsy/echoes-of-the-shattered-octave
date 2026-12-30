@@ -2,7 +2,7 @@
 
 29 December 2026. Branch `p228-ghast-and-door`. The owner, 19:23: "I choose option 1 for the slag ghast. yes that's alright. yes he may. yes one bell may have escaped. yes keep them. yes. save it. keep it. change them now."
 
-He was answering nine questions; `Rulings of 29 Dec 2026.md` has each beside its answer. Three of the answers asked for work: the painting, the door, and "change them now".
+He was answering nine questions; `Rulings of 29 Dec 2026.md` has each beside its answer. Four of the answers asked for work: the painting, the door, "save it", and "change them now".
 
 "Added" below means that nobody has ruled on it and no line has it: it is [PROPOSED].
 
@@ -33,7 +33,7 @@ In the far corner of Oakhaven's burying ground, against the Hedge, there is a lo
 - **Orrin is in one place.** While you are below, he is below, and not above. His own day above, and all his business there, is as it was.
 - Coming up puts you at the door. After Oakhaven has gone, there is no door.
 - With two of you, the host opens it and both go down.
-- The door, the turf, the salt and Orrin's answer are added. "The door was never locked" is his.
+- The door, the turf, the salt and Orrin's answer are added. "The door was never locked" is Orrin's.
 - One word in `js/door228.js` (`DOOR`) shuts it again.
 
 ## Four pairs parted
