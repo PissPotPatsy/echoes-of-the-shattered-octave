@@ -20,19 +20,21 @@ Markdown here is the source of truth. PDFs and a packaged archive are generated 
   written for each build phase, the graphics roadmap, and the author's rulings on what each
   phase proposed (`Phase 20-21 - Author Rulings.md`).
 - **Source Material/** — the original notes supplied at the start of the project, unedited.
-  Where these and a world bible disagree, these are ground truth.
+  When they disagree, the manuscripts and the bibles win. These are the origin, kept for the
+  record and for unused ideas.
 
 ## State of the work
 
 Book One, *The Silenced Province*, is a complete draft: prologue, 24 chapters and an Echo
-interlude, around 94,000 words. Book Two, *The Great Discord*, is complete in fourteen chapters.
+interlude, around 94,000 words. Book Two, *The Great Discord*, runs to 28 chapters: 14 are drafted
+(Parts One and Two), and Chapters 15 to 28 were planned and approved on 30 December 2026 and are being drafted.
 Book Three, *The Hall of Carriage*, is complete in twelve (about 95,000 words). Book Four,
 *The Relief Shift*, has Part One (*Seven Voices*, chapters 1–4, about 39,000 words) drafted; Part
 Two, *The Bleach Falls*, is drafted in Chapters Five to Eight (*Dawnday*, *The Correspondence*, *The Fall-Chains*
 and *The Rest*, about 53,000 words); Part Three, *Under the Organum*, is next. The series is planned as five books
-(World Bible Vol III; Series Bible v1.7, Part X). The decided ending is the **Resonant Accord**; since 5 November 2026
+(World Bible Vol III; Series Bible v1.9, Part X). The decided ending is the **Resonant Accord**; since 5 November 2026
 a character's death **no longer needs an heir** (the author's ruling); the Book Two action register
-is **kinetic, legible, lethal**. All three are written up in the Series Bible.
+is **kinetic, legible, lethal**; and the full violence of the dial applies to every book. All are written up in the Series Bible.
 
 The Book One game follows the book (the owner's ruling of 28 October 2026). What it adds to the
 world is recorded, item by item, in World Bible Vol VIII.

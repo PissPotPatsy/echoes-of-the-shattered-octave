@@ -51,7 +51,7 @@ The night-shift office was a plank shed against the foot of the headframe, full 
 
 "Say it."
 
-"Like it's moving in its sleep." He did not look up from the charts. "The last time a head shattered, I was at the rail. The pitch went up a whole tone in about four heartbeats, like when you touch someone who's sleeping and they flinch. And then the head went. And the crew on the platform—" He stopped. "Marten, and Old Coyle, and the Tanner twins. I'd been drinking with the Tanner boys the night before."
+"Like it's moving in its sleep." He did not look up from the charts. "The first time a head shattered, I was at the rail. The pitch went up a whole tone in about four heartbeats, like when you touch someone who's sleeping and they flinch. And then the head went. And the crew on the platform—" He stopped. "Marten, and Old Coyle, and the Tanner twins. I'd been drinking with the Tanner boys the night before."
 
 Kaelen said nothing. There was nothing to say that the boy would believe.
 
@@ -135,7 +135,7 @@ A reverse-phase coil, seated in that port at the wrong moment, would throw the l
 
 He left the boy at the headframe with the readings and a promise to come back, and walked up the terraces in the dark toward the tailings.
 
-Depot Three was the last shed on the lowest terrace, a long low building of tarred planks with its back to the slag-slope, where the waste stone of two centuries tumbled away to a pit of grey rubble and old green water. There was no one at the door. The Consortium did not waste guards on spare parts. It had not wasted a lock, either. He went in.
+Depot Three was the last shed on the highest terrace, a long low building of tarred planks with its back to the lip, where the waste stone of two centuries tumbled away to a pit of grey rubble and old green water. There was no one at the door. The Consortium did not waste guards on spare parts. It had not wasted a lock, either. He went in.
 
 The coils lay at the back on a rack, in straw: two squat drums of copper and glass, each the size of a hatbox, stencilled RPC-II, their glass windows dark. He knelt and lifted one out of the straw with his right hand to feel its weight. Heavy. But a man could carry it. It could be carried in a toolbag. It could be carried down a shaft in a cage, among an engineer's instruments, by an engineer the Consortium had begged to come and supervise.
 
@@ -145,7 +145,7 @@ He did not turn at once. He set the coil back into its straw, carefully, and sto
 
 The Legionnaire stood in the doorway with the night behind it. Its bell was tilted downward now, toward him, and the grille at its mouth was worked in a pattern of interlaced reeds.
 
-He knew that grille. He had walked across Oakhaven beside it three days ago.
+He knew that grille. He had walked across Oakhaven beside it yesterday.
 
 *—the blue jug, Mam. Not the white—*
 
@@ -181,9 +181,9 @@ He stood over it for a long time.
 
 Then he reached into the bell with his right hand and found the core in the dark and took it out: a sphere of pale lilac glass the size of an apple, cracked clean through, with a milky fog inside it that was already going thin. It was cold. It was very light. He put it into the inside pocket of his coat, over his heart, and buttoned the pocket.
 
-Then he dragged the Legionnaire out of the back door of Depot Three by its pewter feet, forty yards along the lowest terrace in the dark, to the head of the slag-slope, and set his boot against its breastplate, and pushed. It went over the edge and tumbled end over end down two hundred feet of grey waste stone, bell and gauntlets and pewter plate, and came to rest at the bottom in the old green water of the pit, and sank.
+Then he dragged the Legionnaire out of the back door of Depot Three by its pewter feet, forty yards along the top terrace in the dark, to the head of the slag-slope, and set his boot against its breastplate, and pushed. It went over the edge and tumbled end over end down two hundred feet of grey waste stone, bell and gauntlets and pewter plate, and came to rest at the bottom in the old green water of the pit, and sank.
 
-It made no sound. The glass had drunk that too.
+It made the noise a cart of waste stone makes, going over. In that quarry, at any hour of any night, that was no noise at all.
 
 ---
 

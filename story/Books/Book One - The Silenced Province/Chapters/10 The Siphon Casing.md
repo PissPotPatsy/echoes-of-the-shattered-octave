@@ -11,11 +11,11 @@
 
 His hands were shaking.
 
-He knelt on the boards with the needle in his fingers and looked at them as though they belonged to someone else, which in a way they did; they were the hands that had signed a procurement order without reading it, and drawn the third revision of a calibration sequence in a rented room at twenty-four, and held a bulkhead against a flood of glass while three boys got into a drainage conduit. They had never once, in all of that, shaken.
+He knelt on the boards with the needle in his fingers and looked at them as though they belonged to someone else, which in a way they did; they were the hands that had signed a procurement order without reading it, and drawn the first revision of a calibration sequence in a rented room at twenty-four, and held a bulkhead against a flood of glass while three boys got into a drainage conduit. They had never once, in all of that, shaken.
 
 Lyra was looking at him.
 
-She could not speak; she had not spoken in five days; and she could not have been heard in any case over the grinding of the bore ten feet away. So she did the only thing left to her. She turned her head a little to the side, and lifted her chin, and offered him her throat.
+She could not speak; she had not spoken in four days; and she could not have been heard in any case over the grinding of the bore ten feet away. So she did the only thing left to her. She turned her head a little to the side, and lifted her chin, and offered him her throat.
 
 *Get on with it.*
 
@@ -99,7 +99,7 @@ He had noted, and not understood, the little line at the bottom of Stage Nine in
 
 *On failure of the hold, for any cause, the Sequence is not to be halted. Slippage is to be absorbed by the source.*
 
-He had read that as a note about the machine. Every engineer writes notes like that. *If the buffer fails, dump the load into the flywheel.* It had not occurred to him — it had not once occurred to him in five days — to ask what the *source* was in a stage whose source was a person.
+He had read that as a note about the machine. Every engineer writes notes like that. *If the buffer fails, dump the load into the flywheel.* It had not occurred to him — it had not once occurred to him in nine days — to ask what the *source* was in a stage whose source was a person.
 
 He looked at Lyra on her stool, with the wire in her throat and the blood on her shift, singing.
 
@@ -203,7 +203,7 @@ The nearest Golem swung a grapple at him that would have taken his head off his 
 
 Kaelen went under it and hit the thing in the knee-joint with his glass fist.
 
-He had never fought anything in his life until three days ago, and he did not fight now. He broke things. He had spent ten years learning exactly where machines wish to fail, and a haulage Golem wishes to fail at the knee, where the steam-line crosses the joint; the glass went through the brass housing and the line let go and the whole machine sat down in a screaming cloud of white vapor and did not get up.
+He had never fought anything in his life until eight days ago, and he did not fight now. He broke things. He had spent ten years learning exactly where machines wish to fail, and a haulage Golem wishes to fail at the knee, where the steam-line crosses the joint; the glass went through the brass housing and the line let go and the whole machine sat down in a screaming cloud of white vapor and did not get up.
 
 The second one caught him across the chest with a grapple and threw him eight feet into the platform rail.
 
@@ -241,7 +241,7 @@ The silence on the other end lasted three of the sixty.
 
 "Don't run the purge. The Root's wounded — if you dump forty thousand gallons of raw glass into an open casing it will not seal, it will—"
 
-"*I know what it will do,*" said his father. "*I've a bore-master here telling me exactly what it will do, and I've a Factor's clerk telling me the other thing, and I've got Tam's widow's grandson on the day shift on the third terrace and I have to choose between a hole and a town.*" His voice did not rise. It had not risen in years. "*Get to the cage, boy. I'm counting.*"
+"*I know what it will do,*" said his father. "*I've a bore-master here telling me exactly what it will do, and I've a Factor's clerk telling me the other thing, and I've got old Tam's grandson on the day shift on the third terrace and I have to choose between a hole and a town.*" His voice did not rise. It had not risen in years. "*Get to the cage, boy. I'm counting.*"
 
 "Da—"
 
@@ -259,7 +259,7 @@ He remembered getting the collar off Lyra's throat: the buckle at the second not
 
 And the pumps.
 
-There were twelve men on the pumps. The cage held eight. When the alarm went, the shift-men ran, and the Church ran, and the Legionnaires walked, and the Hollows kept pumping, because nobody had told them to do anything else, up and down, up and down, with a rhythm like clockwork, while the platform burned behind them.
+There were twelve men on the pumps. The cage held eight. When the alarm went, the shift-men ran for the service-stair, and the Church ran after them, and the Legionnaires walked, and the Hollows kept pumping, because nobody had told them to do anything else, up and down, up and down, with a rhythm like clockwork, while the platform burned behind them.
 
 He remembered Lyra in her white shift going along the line and taking them off the handles one at a time by the wrist, and each of them stopping when she touched him, the way a cart stops when you unhook the horse, and standing there. He remembered getting four of them into the cage with Tobiah and the crushed foot and the sisters, and the cage going up, and the bell ringing for the next, and the next not coming, because the winch-house had already been cleared.
 

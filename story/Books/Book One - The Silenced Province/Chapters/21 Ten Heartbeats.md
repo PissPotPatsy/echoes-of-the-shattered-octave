@@ -9,7 +9,7 @@
 
 ---
 
-They loaded in eleven minutes with a column of smoke standing over the Malting and every bird in the Spectral Woods going up out of the willows at once.
+They loaded in eleven minutes with a column of smoke standing over the Malting, and nothing went up out of the willows at the noise, because there was nothing in the Spectral Woods to go up.
 
 Pennick did his figures on the ladder, shouting them upward, which was how Vane learned that his ship was now carrying four hundred and thirty-two cores, twenty-one Oakhaven survivors, five crew, one archivist, one press at four hundredweight, one woman who could not stop screaming, and one thing that was walking up the mast-ladder at that moment and putting a hundred and sixty pounds on each rung.
 
@@ -19,7 +19,7 @@ Pennick did his figures on the ladder, shouting them upward, which was how Vane 
 
 "She can *sink slowly*—"
 
-"Then she can fly." Vane leaned over the rail. The Aegis Sentinel was two-thirds of the way up the ladder, climbing hand over hand with a red cloak still folded in its left fist, which meant it was climbing a hundred-foot ladder one-handed. "Water over the side. All of it. And the spare envelope canvas, and the tackle, and that chain."
+"Then she can fly." Vane leaned over the rail. The Aegis Sentinel was two-thirds of the way up the ladder, climbing hand over hand with a red cloak still folded in its left fist, which meant it was climbing a hundred-foot ladder one-handed. "Water over the side. All of it. And the tackle, and anything else that isn't breathing."
 
 "We'll have nothing to drink—"
 
@@ -85,7 +85,7 @@ The first one hit the deck in a crouch, perfectly balanced.
 
 The Aegis Sentinel picked him up off it and threw him over the side.
 
-It was not a fight. There was no exchange. Nine feet of Office ironwork took an Office proctor by the arm and the belt and threw him out over the rail into four hundred feet of nothing without breaking stride, and the man made no sound going down, because he had been trained not to.
+It was not a fight. There was no exchange. Nine feet of Office ironwork took an Office proctor by the arm and the belt and threw him out over the rail into the mist between the willows without breaking stride, and the man made no sound going down, because he had been trained not to, and then there was the sound of the road.
 
 The second one it caught mid-drop and put through the deckhouse wall.
 
@@ -163,7 +163,7 @@ She came in too low and crabbing, and her keel took the ridge of a long black bu
 
 Sable looked at it for a while in the last of the light.
 
-"The Mausoleum of Chords," she said. "The old Veil-house. Eleven hundred years of records." A pause. "I learned to rule a page in there."
+"The Mausoleum of Chords," she said. "The old Veil-house. Eleven hundred years of records, once." A pause. "I learned to rule a page in there."
 
 "Is it dangerous?"
 

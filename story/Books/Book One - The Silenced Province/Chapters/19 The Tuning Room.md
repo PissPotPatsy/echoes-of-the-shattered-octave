@@ -49,9 +49,9 @@ Under that, the schedule of the Rite. Under that, the casualty return for the Gr
 
 And under that, at the bottom of the box, clipped inside a plain grey folder with the Arbiterium's small scales stamped in the corner, four sheets of paper in a small, exact, very beautiful hand.
 
-He had last seen that hand in a title block in the Greenhall in Oakhaven, eleven days ago, improving his own work.
+He had last seen that hand in a title block in the Greenhall in Oakhaven, fifteen days ago, improving his own work.
 
-The cover-sheet was dated the ninth of Greenleaf, 411 — eight months before the Fracture.
+The cover-sheet was dated the ninth of Greenleaf, 411 — fourteen months before the Fracture.
 
 He read it standing up, with the lamp in his fist, and he read it twice, and then he sat down on the archive steps.
 
@@ -79,9 +79,9 @@ He sat on the archive steps for some time.
 
 Seven years. He had done the arithmetic on that morning perhaps four thousand times: if he had checked the resonance at the risers on the ninth day instead of going back up the gantry; if he had read line ninety-four; if he had shouted a half-minute sooner. He had built an entire life out of the certainty that a better man standing where he had stood would have stopped it.
 
-And here was a grey folder, eight months older than the morning, which said: *no, he would not have. That was the design. You were the part of the machine that had to believe.*
+And here was a grey folder, fourteen months older than the morning, which said: *no, he would not have. That was the design. You were the part of the machine that had to believe.*
 
-The relief came up in him like water in a cellar, and he put his head in his hands, and hated himself with a violence that astonished him, because he had no right to it — because relief is a thing you are allowed only if the dead get something out of it, and Coralie of the Sky Choir, fifteen years old, second riser, left shoulder, got nothing out of it whatsoever.
+The relief came up in him like water in a cellar, and he put his head in his hands, and hated himself with a violence that astonished him, because he had no right to it — because relief is a thing you are allowed only if the dead get something out of it, and Coralie of the Sky Choir, fifteen years old, first riser, left shoulder, got nothing out of it whatsoever.
 
 He put the four sheets inside his shirt.
 
@@ -129,13 +129,13 @@ He got up off the floor very fast and stood with his back against the shelves an
 
 "Who is this."
 
-"You know who this is. You have been reading my handwriting for eleven days."
+"You know who this is. You have been reading my handwriting for fifteen days."
 
 The archive was very cold.
 
 "Casimir Vaelen," said Kaelen.
 
-"Supreme Arbiter, yes, which is a title I have come to find embarrassing. I would much rather you used the name." A pause; the sound of an old man settling in a chair, absurdly, inside his own arm. "You are wondering how. It is not sorcery, Engineer, it is material. I am eighty percent Dawning glass; I have been since the year your grandfather was a boy. The glass in your arm came out of the same throat as the glass in my chest. Two pieces of the same Spire are not two things. They are one thing in two places, and if one of them is patient and listens for a very long time, it can hear what the other one hears."
+"Supreme Arbiter, yes, which is a title I have come to find embarrassing. I would much rather you used the name." A pause; the sound of an old man settling in a chair, absurdly, inside his own arm. "You are wondering how. It is not sorcery, Engineer, it is material. I am laced with Dawning glass from the scalp down; I have been since the year your grandfather was a boy. The glass in your arm came out of the same throat as the glass in my chest. Two pieces of the same Spire are not two things. They are one thing in two places, and if one of them is patient and listens for a very long time, it can hear what the other one hears."
 
 "How long."
 
@@ -145,7 +145,7 @@ Kaelen thought about a charcoal-burner's hut, and seven years of saying things o
 
 "Then you heard—"
 
-"Everything. Yes. Including the things you said in the second winter, which I will not repeat and have never written down." The voice was quite gentle. "And I heard you last night in the hold of that ship, saying nine names over a lantern while you wrote them on a beam. Tamsin Reed. Aldric Vance. Davin Hale. Tam, no surname, *ask*. Orla Hale. Hob Wendle. Ada Pellow. Eight men at the pumps, no names, *find them*."
+"Everything. Yes. Including the things you said in the second winter, which I will not repeat and have never written down." The voice was quite gentle. "And I heard you five nights ago in the hold of that ship, saying the names over a lantern while you wrote them on a beam. Tamsin Reed. Aldric Vance. Davin Hale. Tam, no surname, *ask*. Orla Hale. Hob Wendle. Ada Pellow. Eight men at the pumps, no names, *find them*."
 
 "Stop."
 

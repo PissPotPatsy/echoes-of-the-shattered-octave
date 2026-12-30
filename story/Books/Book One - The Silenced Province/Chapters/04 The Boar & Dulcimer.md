@@ -15,7 +15,7 @@ There were twelve crates in the hold of the *Drift-Kestrel*, and all twelve of t
 
 Captain Vane had carried worse. He told himself so at regular intervals, generally with a drink in his hand, and it had the great virtue of being true. He had carried powder for rebels and saints' bones for the Church, and forty barrels of something from the Blighted Caldera that ate through its own staves in a week and had to be poured into fresh barrels every three days by men in gloves. He had once carried a live Terrasque calf for a collector in Fortis, and it had eaten Pennick's predecessor and most of the starboard rail. In twenty-five years of carrying things for money, he had carried almost everything.
 
-He had never carried anything that talked in its sleep.
+He did not count what talked in its sleep.
 
 "Morning," he said to the hold, from the top of the ladder.
 
@@ -65,7 +65,7 @@ He did not think about the rumor on the way down.
 
 He was good at not thinking about it. He had had since spring to practice. A rumor in the waterfront taverns of Driftwood Cay: a woman, pale as a drowned thing, with eyes the color of the sky after sunset, going from tavern to tavern along the Rust Coast and asking, very politely, whether anyone knew where a certain captain was berthed these days. The captain who used to have the *Wave-Cutter*. The one who cut his tow over the trench off Cape Dissonance, five years back.
 
-Vane had signed on for the Catalogue's northern runs the next morning. The northern runs went inland. Nobody had ever been drowned inland.
+Vane had asked the Catalogue for nothing but its northern runs the next morning. The northern runs went inland. Nobody had ever been drowned inland.
 
 In his coat, against his ribs, a small stoppered bottle knocked with every rung of the ladder.
 
@@ -268,7 +268,7 @@ Five of them. Six.
 
 Vane had his pistols out.
 
-They were a matched pair of Rust Coast work, long-barrelled and silver-chased, and he had named them *Last Rites* and *Second Opinion* in a waterfront bar a very long time ago, for reasons that had seemed extremely funny at the time. They were loaded, as they were always loaded now, with glass shot: little pellets of Aether-Glass cast by a woman in Cantabile who charged a sovereign a pellet and was worth every copper. The Cacophony did not like glass. Nobody knew why. Some said it was the ring; some said glass was the Spires' blood and the Cacophony were the Spires' enemies. Vane had never much cared why, so long as it worked.
+They were nobody's idea of a pair, one long and brass-mounted and one cut down and ugly, and he had named them *Last Rites* and *Second Opinion* in a waterfront bar a very long time ago, for reasons that had seemed extremely funny at the time. They were loaded, as they were always loaded now, with glass shot: little pellets of Aether-Glass cast by a woman in Cantabile who charged a sovereign a pellet and was worth every copper. The Cacophony did not like glass. Nobody knew why. Some said it was the ring; some said glass was the Spires' blood and the Cacophony were the Spires' enemies. Vane had never much cared why, so long as it worked.
 
 He was laughing. He couldn't stop.
 
@@ -383,7 +383,7 @@ He took his ear away from the crate before it got to ten.
 
 He stood in the hold for a while with the lantern. Then he sat down on the bottom rung of the ladder, and reached into his coat, and took out the bottle.
 
-It was a small thing of blue glass, sealed with red wax and a paper label in a Cantabile scribe's hand. A dealer on the Salt Stair had sold it to him in the spring, the week before the rumor started, for an absurd amount of money. *Genuine last words*, the dealer had said. *Recovered from the trench off Cape Dissonance. First mate of the* Wave-Cutter*, Captain. I thought you'd want it.* The label said, in small careful letters: VESPER.
+It was a small thing of blue glass, sealed with red wax and a paper label in a big slow print. A dealer on the Salt Stair had sold it to him two springs ago, for four sovereigns, which was an absurd amount of money. *Genuine last words*, the dealer had said. *Recovered from the trench off Cape Dissonance. First mate of the* Wave-Cutter*, Captain. I thought you'd want it.* The label said, in letters somebody had taken trouble over: VESPER.
 
 It was a fake. It was obviously a fake. There were no last words in the trench; nobody had gone down with a bottle; the dealer had seen a drunk captain with money and made up a name. Vane knew that. He had known it when he paid.
 

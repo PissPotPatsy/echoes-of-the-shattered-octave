@@ -13,7 +13,7 @@ At dusk, the archivist called Sable went down into the Weeping Plaza to read to 
 
 They were not dead. She was careful about that, in the Ledger and in her head, because the distinction had cost seventy-four thousand people everything they had and the least she could do was keep it. *Dead* was a thing with an entry and an end date. These had neither. The Office's word for them was *residual*; the word in the villages was *Hollow*; the word Sable used in the Ledger, because it was the only honest one, was *unnamed*.
 
-The plaza had been the civic heart of Whisper-Grove: a square of white marble a mile on a side, laid round the foot of the Weeping Canopy, with a colonnade on three sides and the Moot-house on the fourth, and a shallow ornamental basin running round the roots in which the city had once floated lamps on festival nights. When the Anchor of Memory was drilled in 416, the water table had come up. Now the plaza stood under a foot of still water from end to end, the colonnade rose out of it like a row of teeth, and at dusk the water lit itself: a cold lilac phosphorescence, no brighter than a candle but everywhere at once, so that the whole square glowed from underneath and the mist over it glowed too, and everything that moved in it cast its shadow upward onto the fog.
+The plaza had been the civic heart of Whisper-Grove: a square of white marble a mile on a side, laid round the foot of the Weeping Canopy, with a colonnade on three sides and the Moot-house on the fourth, and a shallow ornamental basin running round the roots in which the city had once floated lamps on festival nights. When the Anchor of Memory was drilled in 416, the water table had come up. Now the plaza stood under two feet of still water from end to end, the colonnade rose out of it like a row of teeth, and at dusk the water lit itself: a cold lilac phosphorescence, no brighter than a candle but everywhere at once, so that the whole square glowed from underneath and the mist over it glowed too, and everything that moved in it cast its shadow upward onto the fog.
 
 Sable came down the Moot-house steps into the water with her skirts already sodden from three years of it, and the Bound Ledger came with her, floating at her left elbow at the height of a writing-desk, open, its pages turning themselves.
 
@@ -39,7 +39,7 @@ The water moved gently around her knees. The mist glowed.
 
 Nothing happened. Nothing had ever happened, except four times in three years, and each of those four times was recorded in the back of the Ledger in her own hand under the heading OBSERVED EFFECTS, and each of them had amounted to a Hollow stopping what it was doing for between one and nine seconds.
 
-She read twenty names a night. She had done the arithmetic on the first night, standing in this water with her hands shaking: seventy-four thousand and six hundred and eleven entries, at twenty a night, is ten years and two hundred and twenty days, and then you begin again at the first name, and by then the ones you started with will have been standing in the rain for fourteen years.
+She read twenty names a night. She had not begun at the first name; she had begun where the book fell open, somewhere past the eighteen-thousandth. She had done the arithmetic on the first night, standing in this water with her hands shaking: seventy-four thousand and six hundred and eleven entries, at twenty a night, is ten years and a hundred and thirty-one days, and then you begin again at the first name, and by then the ones you started with will have been standing in the rain for ten years.
 
 She read twenty names a night anyway.
 
@@ -69,7 +69,7 @@ She stopped there for a moment, as she always did, and made herself say the thir
 
 And she said it, out loud, to a plaza full of people who had none, and heard herself say it, and it was still there.
 
-Three fragments. There had been more. She could not have told anyone how many more, because the nature of the loss is that the shelf does not look empty; it looks like a shelf. She knew about these three only because she had written them down on the flyleaf on the first night, in the scriptorium, before she understood what she had agreed to — a young woman being clever, making a list of the things she would mind losing.
+Three fragments. There had been more. She could not have told anyone how many more, because the nature of the loss is that the shelf does not look empty; it looks like a shelf. She knew about these three only because she had written them down on the flyleaf on the first night, in the scriptorium, before she understood what she had agreed to — a careful woman being clever, making a list of the things she would mind losing.
 
 She had put the list at the front of a book that eats lists.
 
@@ -101,7 +101,7 @@ She was climbing the Moot-house steps out of the water when she heard the ship.
 
 She heard it long before she saw it, because Whisper-Grove is the quietest city in the world and has been since the drills, and a working skyship at three hundred feet sounds like a barn being dragged slowly across the sky: the hum of lift-tanks out of tune, the creak of an envelope, the slap of loose canvas, and under all of it a donkey-engine with a bad bearing.
 
-Then it came over the willows from the south-west with the last of the light behind it, and Sable stood on the steps with lilac mist to her knees and looked up.
+Then it came round the dark side of the Canopy from the south-west, keeping outside the hanging fronds, with the last of the light behind it, and Sable stood on the steps with lilac mist to her knees and looked up.
 
 Brass ribs. Oak planking. A grey envelope patched like a quilt, four lift-tanks under the keel burning cobalt, and a swivel-gun mount on the foredeck with no gun in it. She was flying light and she was flying badly, down by the head, and there were people on her deck — a great many people, far more than that class of hull was ever meant to carry, standing at the rail in a crowd and looking down.
 
@@ -111,7 +111,7 @@ OK-114.
 
 Sable stopped walking.
 
-She knew that mark the way a clerk knows any mark she has read eleven times. She could have told you the color of the ink the carriage-office used for it. She had signed the consignment notes underneath it: *attested, dry, secure, unopened*, and a date, and the Office's stamp, and then her own initials, because the Registrar-General required initials on carriage as well as intake.
+She knew that mark the way a clerk knows any mark she has read eleven times. She could have told you the color of the ink the carriage-office used for it. She had signed the consignment notes underneath it: *attested, dry, secure, unopened*, and a date, and the Office's stamp, and then her own initials, because the Registrar-General required initials on carriage as well as intake. She had gone on initialling them after she walked out. The notes still came to the old sky-dock on the Cloister road with a space for the archivist's initials, because nobody had struck the archivist off the form. Nobody in the Office reads initials. They check that there are some. If the space had come back empty a clerk would have been sent to find out why, and he would have found her. So she signed. It had bought her three winters in a plaza. It had cost thirteen hundred people, and she had not entered that anywhere.
 
 Eleven consignments. The first one twelve crates, the second sixteen, and then twenty-four, and twenty-four, and twenty-four.
 
@@ -119,7 +119,7 @@ The wind off the willows turned and came over the plaza, and it brought down fro
 
 ---
 
-She did not move until the ship had gone over the plaza and away north toward the old sky-dock at the Cloister road, and the sound of it had gone out of the mist, and the Hollows had gone on walking their loops through the glowing water as though nothing whatever had happened, which, for them, was true.
+She did not move until the ship had gone round the Canopy and away north toward the old sky-dock at the Cloister road, and the sound of it had gone out of the mist, and the Hollows had gone on walking their loops through the glowing water as though nothing whatever had happened, which, for them, was true.
 
 Then she went up to the room she had made for herself in the Moot-house muniment store, and lit her lamp, and set the Bound Ledger on the desk, and opened it to the current page, and took up her pen.
 

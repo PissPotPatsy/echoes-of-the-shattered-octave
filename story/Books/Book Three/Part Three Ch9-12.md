@@ -90,7 +90,7 @@ She stood at the foot of the rope and found that what came out of her instead wa
 
 "No," said Orrin. "A bar. A tuned bar. It breaks cracked glass along the crack. The Registrar-General struck it, and it went down the shelves from the door, and it broke them. In order. Low numbers first. Then the deaf woman put her arm round the bar and stopped it. But not before—" He looked at her. "You were near the door, Fen. You were the fourth."
 
-"I know I was the fourth," said Fen. "I was the fourth one ever. I was a trial." She was talking very fast. She could hear herself. "I was a trial at Ebb Cross in the summer of '13 when they were still learning how. The fourth one they ever did. Three before me and the man said *right, let's try a small one*." She stopped. She started again. "Did it hurt?"
+"I know I was the fourth," said Fen. "I was a trial." She was talking very fast. She could hear herself. "I was a trial at Ebb Cross in the summer of '13, when they'd just started with the bottles. The fourth they ever did on one. Three before me and the man said *right, let's try a small one*." She stopped. She started again. "Did it hurt?"
 
 Orrin thought about that. He always thought about things properly before he answered them.
 
@@ -236,13 +236,13 @@ So she went last.
 
 She came forward into the firelight and stood in front of him. She had to look up. Not far. He was small.
 
-"Fen," she said. "Fenella Ashby, if you want it properly. Ebb Cross, the summer of '13. I was the fourth one ever. They took the growing." She looked at him. "I'm eighteen."
+"Fen," she said. "Fenella Ashby, if you want it properly. Ebb Cross, the summer of '13. I was the fourth one on the bottles. They took the growing." She looked at him. "I'm eighteen."
 
 Pellam Quist looked down at her.
 
 For the first time in two hours, something moved in his face. Not much. A small thing at the corner of the mouth.
 
-"F-four," he said softly. "Ebb Cross. The trial pressings. The summer of '13." He looked at her for a long while. "I signed the authorisation. For the trials. It was my first year as Deputy. I didn't go down to watch. I read the report." He tilted his head. "*Subject four: female, approx. twelve years. Draw incomplete. Seed inadequate. Residual retained for observation, then routed to the lip.* I remember the line. *Retained for observation.* We wanted to see if the incomplete draws would recover." He looked at her, small, eighteen, twelve, in the old one's coat with the sleeves rolled back. "You didn't."
+"F-four," he said softly. "Ebb Cross. The trial pressings, on the new seed. The summer of '13." He looked at her for a long while. "I signed the authorisation. For the trials. It was my first year as Deputy. I didn't go down to watch. I read the report." He tilted his head. "*Subject four: female, approx. twelve years. Draw incomplete. Seed inadequate. Residual retained for observation, then routed to the lip.* I remember the line. *Retained for observation.* We wanted to see if the incomplete draws would recover." He looked at her, small, eighteen, twelve, in the old one's coat with the sleeves rolled back. "You didn't."
 
 "No," said Fen. "I didn't."
 
@@ -288,7 +288,7 @@ Pellam Quist looked down at her for a long time.
 
 Then he smiled. A small, soft, delighted smile, like a man who has been offered a seat at a lecture he has always wanted to hear.
 
-"Thank you," said the Registrar-General. "I'd like that very much. I've always wanted to see one go back."
+"Thank you," said the Registrar-General. "I'd like that very much. I've only seen one go back. At the Malting. She screamed so, and I was holding her arms, and I missed her face. I've thought of it every day since."
 
 And Fen understood, standing there in the firelight with the whole Shelf behind her, that she had not punished him at all. She had given him exactly what he wanted. And that she would do it again, because it was right, and because there was nothing else on the Shelf that was.
 
@@ -306,7 +306,9 @@ The word came down the rope with the morning basket, on a note in Two-Eleven's b
 
 *Keep talking. — 211*
 
-There was a boot in the basket. A big black army boot, lead-studded, old, with a hole in the toe. Orrin put it on his bare foot standing on the black rock at the foot of the rope. It fitted.
+Fen read one line of it twice. *Something about the Refusal.* She looked along the rock at the cut edge, and then she looked in the basket, because it was easier.
+
+There was a boot in it. A big black army boot, lead-studded, old, with a hole in the toe. Orrin put it on his bare foot standing on the black rock at the foot of the rope. It fitted.
 
 He looked down at it for a long while.
 
@@ -366,7 +368,7 @@ She told it all the way to the end.
 
 She did the arithmetic again on Hearthday morning, by lantern-light, at the far end of the Shelf, among the fourteen. It came out differently. It came out worse.
 
-The Concordance lay open across her knees. The fourteen sat round her on the black rock in the order they always sat, because a Hollow sits where it sat yesterday. Old Nan, twisting her hands in her lap. The tall man with grey hair who sat very straight, as if he were waiting to be called into a room. The young woman with the long plait who rocked, very slightly, forward and back. Eleven more. The last of two hundred residuals from the ward at the Malting, tipped over the lip on a single morning five weeks ago because a scribe had walked into a harvest-house and put one woman's name back.
+The Concordance lay open across her knees. The fourteen sat round her on the black rock in the order they always sat, because a Hollow sits where it sat yesterday. Old Nan, twisting her hands in her lap. The tall man with grey hair who sat very straight, as if he were waiting to be called into a room. The young woman with the long plait who rocked, very slightly, forward and back. Eleven more. The last of two hundred residuals from the ward at the Malting, tipped over the lip on a single morning because, five weeks ago, a scribe had walked into a harvest-house and put one woman's name back.
 
 She had found all fourteen in the Concordance. It had taken her the whole of the night. She had gone through the residual column page by page with her finger, looking for *the Malting, residual ward*, and then for the date the ward was closed, and then for the line in red ink in another hand beside each. *Ward closed. Residual routed Schedule F.* Two hundred lines. And then she had gone to the fourteen one by one with the lantern and looked at their faces, and their hands, and the little Office tattoos on the insides of their left wrists. Every residual had one, a number in blue ink, put there at the harvest-house so the body could be matched to the core. She had matched them. She had written each number in her own book with the name from the Concordance beside it.
 
@@ -374,7 +376,7 @@ Fourteen names. Fourteen cores. Pressed in the Whisper-Grove harvest of 416, and
 
 Eleven of the fourteen had been assigned to Legions. Carillon Legionnaires, the brass-skulled soldiers of the Arbiterium, who ran on a core behind their breastplates and sometimes said a name when they died. Eleven cores in eleven iron chests in eleven columns somewhere in Aethelgard. Or broken, if the Legionnaire had been. There was no way to know. The Concordance did not follow a core once it left the Hall.
 
-Three of the fourteen had not been assigned to Legions. Three had been put in crates and carried. In the hold of a skyship called the *Drift-Kestrel*, by a captain whose file said *reliable, does not ask questions*. To be delivered to the Hall on the Hearthday after the Rite, and never delivered.
+Three of the fourteen had not been assigned to Legions. Three had been put in crates and carried. In the hold of a skyship called the *Drift-Kestrel*, by a captain whose file said *reliable, does not ask questions*. To be delivered to the garrison at Oakhaven on the Hearthday after the Rite, and never delivered.
 
 They were in the hold. Two hundred yards along the Shelf from where she sat, in the hold of the *Kestrel*, which had come down into the Rift the day before. It had been moored to iron pins driven into the black glass of the wall at the end of the Shelf, the first ship that had ever come down to it. Three cores in crates, saying their names in the dark.
 
@@ -412,7 +414,7 @@ She could feel it. That was the thing she had not told anyone. She could feel it
 
 And since the cellar at the Hall of Carriage, she had felt it going thin.
 
-Not gone. Not spent. *Thin.* Like a coin worn down by thumbs. Pellam Quist had put her name to his lips, the copy, the little lilac core from the third tray, and said it. And everything she was had stopped, the way a clock stops. When he went down under Orrin's knee and stopped speaking, it had started again. But not all of it. Something had not come back. She did not know what. She only knew the scriptorium was thinner than it had been, and her face felt strange from the inside, as if it belonged to someone she had met once and could not place.
+Not gone. Not spent. *Thin.* Like a coin worn down by thumbs. Pellam Quist had put her name to his lips, the copy, the little lilac core from the third tray, and said it. And everything she was had stopped, the way a clock stops. When he went down under Orrin's knee and stopped speaking, it had started again. But not all of it. Something had not come back. She did not know what. She only knew the scriptorium was thinner than it had been, and her face felt strange from the inside, as if it belonged to someone she had met once and could not place. She had thought it was Quist. It was not only Quist. The Ledger had been taking its weight in shavings.
 
 She had seen Lyra look at her, on the *Kestrel*'s deck at the edge of the Woods, when she came over the rail. She had seen Fen look at her. She knew what they had seen.
 
@@ -480,6 +482,8 @@ She sat there for a long moment with the knowledge settling into her, cold and c
 
 "I could have asked," she said. Very quietly. "I could have asked anyone."
 
+She thought of Bettis Renn, on the Cay, with her husband in a crate. Nobody had told her that she could have asked.
+
 "You didn't know," said Tessa.
 
 "I could have asked."
@@ -494,7 +498,7 @@ Nobody said anything for a while.
 
 Then Nineteen stood up.
 
-She was the grey woman of fifty with the scar through her eyebrow, who had been talking to Davey Pruett about chickens for eight days. She had come down in the basket that afternoon with Davey beside her, holding his elbow, because she would not leave him on the cutter. He was sitting by the fire now with his big hands in his lap and his eyes on nothing.
+She was the grey woman of fifty with the scar through her eyebrow, who had been talking to Davey Pruett about chickens for six days. She had come down in the basket that afternoon with Davey beside her, holding his elbow, because she would not leave him on the cutter. He was sitting by the fire now with his big hands in his lap and his eyes on nothing.
 
 "I'll do Davey," said Nineteen.
 
@@ -502,7 +506,7 @@ Sable looked at her.
 
 "You heard what it costs," she said. "You don't know what it'll take. It might be anything. It might be your—"
 
-"I heard," said Nineteen. "I've been talking to the lad for eight days about his mother's chickens. I know more about those bloody chickens than I know about my own family. The brown one that got in the house. The speckled one that laid in the coal-scuttle. The cock that went for the priest." She looked at the boy by the fire. "I know what he's got to come back to. I'll stand in the door. Whatever it takes. I've got plenty."
+"I heard," said Nineteen. "I've been talking to the lad for six days about his mother's chickens. I know more about those bloody chickens than I know about my own family. The brown one that got in the house. The speckled one that laid in the coal-scuttle. The cock that went for the priest." She looked at the boy by the fire. "I know what he's got to come back to. I'll stand in the door. Whatever it takes. I've got plenty."
 
 She sat down again, next to Davey, and took his elbow.
 
@@ -510,7 +514,7 @@ Sable looked at old Nan, sitting at the end of the Shelf beyond the firelight wi
 
 "Agathe Morrow," she said. "WG-40,622."
 
-And from the edge of the firelight, where he always stood, with his one borrowed boot and his one bare foot, Orrin Hale said:
+And from the edge of the firelight, where he always stood, with his one old boot and his one borrowed one, Orrin Hale said:
 
 "I'll do that one. I carried her across the quiet. She's mine, rather." He said it pleasantly, the way he said everything. "And I won't mind what it takes. That's the advantage of me. I'll know it's gone. I just won't mind."
 
@@ -542,7 +546,7 @@ Kaelen was on the cutter's foredeck. Vesper was beside him with the quiet round 
 
 Sable climbed the ladder and stood in front of him.
 
-He looked up at her. His face was calm. She had heard about it from Lyra, on her slate, at the edge of the Woods. She had not believed it. She believed it now. She had known Kaelen Vance for three months, and in all that time his face had been grey and set and drawn tight round something, like a fist round a coin. It was not drawn round anything now. It was open. Easy. He looked up at her the way a man looks up from a book in a warm room.
+He looked up at her. His face was calm. She had heard about it from Lyra, on her slate, at the edge of the Woods. She had not believed it. She believed it now. She had known Kaelen Vance for six weeks, and in all that time his face had been grey and set and drawn tight round something, like a fist round a coin. It was not drawn round anything now. It was open. Easy. He looked up at her the way a man looks up from a book in a warm room.
 
 "Sable," he said. His voice came out ringing. Three notes now, she heard. The Light, and the drowned bell, and something under both of them, very faint, green, like wind in reeds. "Thank you for coming."
 
@@ -610,13 +614,13 @@ Vesper was sitting against the deckhouse with her arms folded across her coat, l
 
 Kaelen looked at the letter in Sable's hands. Then out over the rail at the young man on the bay horse, waiting with his hands folded on his saddle-bow.
 
-"I'm going to tell him," said Kaelen, "that I'll come to the Organum. After the press. When the Shelf's done." He said it quite simply, the way a man says he will be home for supper. "I'd like to talk to him too. I find I would. I've had him listening in my bones for seven years and I've never said one word back. I'd like to." He looked at his own right hand, lying in his lap. "I'm not afraid of him any more. I used to be so afraid of him. I'd lie awake. I don't any more."
+"I'm going to tell him," said Kaelen, "that I'll come to the Organum. After the press. When the Shelf's done." He said it quite simply, the way a man says he will be home for supper. "I'd like to talk to him too. I find I would. I've had him in my bones for seven years, and I've only ever answered him to say no. I'd like to hear him out." He looked at his own right hand, lying in his lap. "I'm not afraid of him any more. I used to be so afraid of him. I'd lie awake. I don't any more."
 
 Sable looked at him.
 
 She thought of a thing in Vesper's coat that found whatever hurt worst in a person and ate it, gently, believing it had been asked. She thought of what Lyra had written on her slate at the edge of the Woods, in letters that shook so badly she could barely read them. *IT ATE HIS FEAR. HE ISN'T AFRAID OF THE THROAT. HE ISN'T AFRAID OF ANYTHING.* She thought of Orrin Hale walking along the lip of the Rift with his boots half over the drop. *Fear isn't knowing. It's the thing that makes knowing matter.*
 
-"Kaelen," she said. "He wants a successor."
+"I told you at the Mausoleum," she said. "He wants a successor. You were afraid of it then."
 
 "I know."
 
@@ -662,9 +666,9 @@ She did not cross it out.
 
 They did Davey Pruett on the *Kestrel*'s foredeck that night, at the second hour, by lantern-light, with the ship moored to iron pins in the black glass of the Rift wall at the end of the Shelf.
 
-The press stood where it had always stood, bolted through the deck forward of the mast, under its tarpaulin. Sable took the tarpaulin off. It was a Catalogue machine, Office property, taken from the harvest-house at the Malting in Harvestmonth. A chair of black oak with brass fittings, and a frame over it like the frame of a printing-press. A long brass fork on a pivoted arm, tuned to seven hundred and forty-one. And a little brass cup at the end of the arm where the glass went, to be filled.
+The press stood where it had always stood, bolted through the deck forward of the mast, under its tarpaulin. Sable took the tarpaulin off. It was a Catalogue machine, Office property, taken from the harvest-house at the Malting in Harvestmonth. It was the kiln-floor machine, the older pattern, that came at the neck and not the breastbone, the way they did it at Ebb Cross. A chair of black oak with brass fittings, and a frame over it like the frame of a printing-press. A long brass fork on a pivoted arm, tuned to seven hundred and forty-one. And a little brass cup at the end of the arm where the glass went, to be filled.
 
-She had designed the schedule that kept a hundred of them busy. She had stood in the doorway at the Malting and watched one used. She had run this one backward twice: for Bettis Renn, and in her head, in the anchor-house, for Wren. She knew it the way a clerk knows a form.
+She had designed the schedule that kept a hundred of them busy. She had stood in the doorway at the Malting and watched one used. She had run its twin backward once, for Bettis Renn, and once in her head, in the anchor-house, for Wren. She knew it the way a clerk knows a form.
 
 Davey Pruett sat in the chair. Nineteen had walked him to it and sat him down and put his big hands on the arms. He sat there with his face smooth and his eyes on nothing, a boy of nineteen with a big nose.
 
@@ -710,7 +714,7 @@ He blinked again. He looked down at his own hand, in Nineteen's two hands. He lo
 
 His mouth opened.
 
-"The brown one," said Davey Pruett. His voice was hoarse, cracked, the voice of a boy who had not spoken in eight days. "The brown one got in the house again. Mum's going to kill her. She's going to wring her neck this time, she said, she said last time *one more*, and now she's — she's on the dresser, Nineteen, she's on the dresser in the good room on Mum's—" He stopped. He looked at Nineteen's face. "Why are you crying?"
+"The brown one," said Davey Pruett. His voice was hoarse, cracked, the voice of a boy who had not spoken in seven days. "The brown one got in the house again. Mum's going to kill her. She's going to wring her neck this time, she said, she said last time *one more*, and now she's — she's on the dresser, Nineteen, she's on the dresser in the good room on Mum's—" He stopped. He looked at Nineteen's face. "Why are you crying?"
 
 Nineteen could not answer him.
 
@@ -728,7 +732,7 @@ Davey Pruett looked at Nineteen weeping on his hand.
 
 "*Yes*," said Nineteen into his hand. "*Yes, you bloody did, nine times.*"
 
-And Davey Pruett, who had stolen a horse, and talked all the way from the edge of the world to the Organum about his mother's chickens, and been a room with no doors for eight days, began to laugh.
+And Davey Pruett, who had stolen a horse, and talked all the way from the edge of the world to the Organum about his mother's chickens, and been a room with no doors for seven days, began to laugh.
 
 ---
 
@@ -766,7 +770,7 @@ She looked up at him.
 
 "You're welcome," said Orrin Hale.
 
-And Sable, who had watched his face for three weeks, saw nothing in it at all. Not pleasure. Not relief. Nothing. He stood holding the old woman's hands and said *you're welcome* as if she had thanked him for passing the salt.
+And Sable, who had watched his face for two weeks, saw nothing in it at all. Not pleasure. Not relief. Nothing. He stood holding the old woman's hands and said *you're welcome* as if she had thanked him for passing the salt.
 
 Afterward, when Agathe Morrow had been taken below to Bettany and the tarpaulin was back on the press, Sable asked him.
 
@@ -812,7 +816,7 @@ And under it, at the bottom of the page, in the same small hand, because it was 
 
 She closed the Ledger.
 
-Across the deck, Lyra was sitting by the mast with Halla asleep against her chest, looking at her. The Cantor's face in the last of the lantern-light was very tired, and her chin was still stained with old blood, and her burned hand was bound in a clean strip of linen. Her eyes were the eyes Sable had known for three months. Not smooth. Not calm. Afraid, and awake, and *there*.
+Across the deck, Lyra was sitting by the mast with Halla asleep against her chest, looking at her. The Cantor's face in the last of the lantern-light was very tired, and her chin was still stained with old blood, and her burned hand was bound in a clean strip of linen. Her eyes were the eyes Sable had known for six weeks. Not smooth. Not calm. Afraid, and awake, and *there*.
 
 Lyra did not have the slate. She lifted two fingers of her good hand.
 
@@ -858,11 +862,13 @@ Pellam Quist sat on a crate beside the press with his hands tied in front of him
 
 Lyra did not look at him. She could not.
 
-Vane was at the rail by the plank, with his ribs strapped, handing people up. Mags was at the windlass behind the press with a boat-hook across her knees, as she had insisted. *In case.* Bettany at the hatch, with her bag. Tessa Wray on the Shelf at the head of the line, by the plank, saying each name as it went up, so that the person going up would hear it said by someone who knew what it was to come home.
+Vane was at the rail by the plank, with his ribs strapped, handing people up. Mags was at the windlass behind the press with a boat-hook across her knees, as she had insisted. *In case.* Bettany at the hatch, with her bag. The Aegis was under the hatch with its back open and Tobiah inside it to the shoulder with a rivet-hammer; it could not have stood. Solenne and the priest were in the galley. Seraphina was on the wall, with the Blade, where the General had asked for her. Tessa Wray on the Shelf at the head of the line, by the plank, saying each name as it went up, so that the person going up would hear it said by someone who knew what it was to come home.
 
 And Orrin Hale walking the edge.
 
 Lyra could see his lantern from the deck. A small gold point moving slowly along the new edge of the Shelf, past the end of the line, past Fen and the baby, and back. Along and back. Looking down. He was watching for the quiet. He was the only one who could do it without wanting to go.
+
+Lyra had held her father's reed to every one of the cores in the night. She had heard her own breath in it, a hundred and thirty-one times.
 
 Sable looked at the first card.
 
@@ -902,7 +908,7 @@ On his crate beside the press, Pellam Quist leaned forward very slightly. His li
 
 ---
 
-Edwin Rook, who had lost the colour blue. He came out of the press and looked round wildly at the dark and the grey and the black glass, and there was no blue anywhere. Not in the Rift, not in the sky, not in anything. He began to shake. Then Lyra took his arm and walked him down the plank and along the Shelf to the end of the line, where Fen stood, and Fen held the baby up for him. Edwin Rook looked down into the baby's eyes in the lantern-light, which were the deep slate-blue of all new eyes. He sat down on the deck very suddenly and did not get up for a long time.
+Edwin Rook, who had lost the colour blue. He came out of the press and looked round wildly at the dark and the grey and the black glass, and there was no blue anywhere. Not in the Rift, not in the sky, not in anything. He began to shake. Then Lyra took his arm and walked him down the plank and along the Shelf to the end of the line, where Fen stood, and Fen held the baby up for him. Edwin Rook looked down into the baby's eyes in the lantern-light, which were the deep slate-blue of all new eyes. He sat down on the rock very suddenly and did not get up for a long time.
 
 Wenna Holt, who had lost the sound of rain. She came out of the press and wept because it was not raining. Then it began to rain, very lightly, out of the grey over the Rift. She stood on the deck with her face turned up to it and her eyes shut, laughing.
 
@@ -1004,7 +1010,7 @@ And Lyra could feel the warm going out of her. From six feet away, across the de
 
 Mags moved first.
 
-Of course she did. She was the only one on the deck to whom this was not new. Lyra understood it afterward. Mags Tennant had lived her whole life in a room with no sound in it. Not a room that was never built; a room with the door shut, she would have said. But a room with no sound. She had spent forty years reading the world through her eyes and her skin and the deck under her feet. She did not need to hear. She had never needed to hear.
+Of course she did. She was the only one on the deck to whom this was not new. Lyra understood it afterward. Mags Tennant had lived her whole life in a room with no sound in it. Not a room that was never built; a room with the door shut, she would have said. But a room with no sound. She had always read the world through her eyes and her skin and the deck under her feet. She did not need to hear. She had never needed to hear.
 
 She came off the windlass with the boat-hook in her one good hand. She did not shout, because there was no point shouting, and she had never in her life wasted a breath on a shout. She went straight at the thing on the chair and drove the iron hook of the boat-hook through its fringe, where it spread over Bridie's shoulder, and down into the oak of the chair-back. Pinned it.
 
@@ -1132,6 +1138,8 @@ Then she lifted her left hand off the arm of the chair. Slowly. The hand that ha
 
 And Lyra had her, and held her, and breathed beside her. Slow and steady. In and out. The way a midwife breathes beside a labouring woman, so that there is one steady thing in the room. She had nothing else. No voice, no whistle. Only her breath. She breathed for Bridie Cole as long as Bridie breathed. She held her new hand in both of hers until it was as cold as the rest of her. And then a while longer.
 
+The priest came up from the galley with the kettle and stood there holding it. He had thought she would be cold.
+
 The rain went on falling on the deck of the *Kestrel* at the bottom of the Rift. It did not stop.
 
 ---
@@ -1166,7 +1174,7 @@ Nobody in the line moved.
 
 And then Tessa Wray, at the foot of the plank, said the next name.
 
-"Ivo Tarrant," said Tessa. "F-two-hundred-and-forty-one. Hollin Ford."
+"Seth Tarrant," said Tessa. "F-two-hundred-and-forty-one. Hollin Ford."
 
 Sable turned round and looked at her.
 
@@ -1209,6 +1217,12 @@ Lyra pressed her shoulder.
 "I kept her warm," said Fen. "The whole time. I didn't come any nearer. Bridie said. She said, *be with someone who's still waiting*. So I waited. I kept her warm." She looked down at the small face in the knitted blanket, asleep. "I was at the end of the line. I'm always at the end of the line."
 
 She was quiet again.
+
+"You knew," said Fen. "What it went up the wall for. I asked you."
+
+Lyra nodded.
+
+"You could have said," said Fen. "I'd still have held your hand."
 
 Then she lifted her face and looked out over the new edge of the Shelf at the grey light coming down into the Rift. Out at the wall of black glass on the other side, a quarter of a mile off. Up at the strip of white sky three hundred feet above, where the gun on Tower Nine had swung back to face the edge of the world, and smoke was drifting off its brass mouth in the rain.
 
@@ -1282,7 +1296,11 @@ The General looked at him. She did not tap.
 
 His man wrote it down.
 
-"And there is a third matter," said Aurelian Vaelen. His voice did not change at all. "Thirty-two men of the Justiciary came to this garrison on the twenty-third of Ashfall to post the writ. Under a Justiciar. Corvan Lisle." The grey eyes went past the General, briefly, to the Watch's wall. "He was twenty-six. He was the best I have ever trained. None of them came back."
+"There is a cutter of mine on the plain behind me, on a stake, with a man on her deck. My father has asked me to walk round it. I have walked round it. You may note that also."
+
+His man looked up, and noted it.
+
+"And there is a third matter," said Aurelian Vaelen. His voice did not change at all. "Thirty-two men of the Justiciary came to this garrison on the twenty-third of Ashfall to post the writ. Under a Justiciar. Corvan Lisle." The grey eyes went past the General, briefly, to the Watch's wall. "He was twenty-six. He was the best I have ever trained. He read one word of that writ seventeen days early. I have been over the draft. The fault was in the draft. None of them came back."
 
 The General lifted her hand and struck her breastplate. A short phrase.
 
@@ -1406,7 +1424,7 @@ The General understood it at the same moment he did. He saw it go across her fac
 
 A voice from the stair. Hoarse. A boy's.
 
-Davey Pruett came up onto the battery platform out of the smoke with his big nose and his enormous hands. Nineteen was behind him, holding his elbow, the way she had held it for eight days when he was a room with no doors. He looked at 94 on the stones. He looked at the General.
+Davey Pruett came up onto the battery platform out of the smoke with his big nose and his enormous hands. Nineteen was behind him, holding his elbow, the way she had held it for seven days when he was a room with no doors. He looked at 94 on the stones. He looked at the General.
 
 "I can read it," said Davey Pruett. "The iron. Not many bother. The crews learn the battery calls and that's all. I learned the lot. I'd nothing to do on the wall but talk and listen." He swallowed. "I can say it for you. If you want. I talk a lot. Everybody says." He looked at the dead boy on the stones again, and his face crumpled, and he made it stop. "I'll say it. If you want."
 
@@ -1558,7 +1576,7 @@ He had more than ten now. He had all the time it took a basket to go down three 
 
 He took his hand out of his coat.
 
-He would not be able to say why, afterward. Not to Mags, not to Vesper, not to the scribe, though she asked him once, very gently, a month later. He would only ever say one thing about it, and he said it once, on the *Kestrel*'s deck, at night, to Kaelen.
+He would not be able to say why, afterward. Not to Mags, not to Vesper, not to the scribe, though she asked him once, very gently, not three weeks later. He would only ever say one thing about it, and he said it once, on the *Kestrel*'s deck, at night, to Kaelen.
 
 *He came down to listen. You can't shoot a man who's come down to listen.*
 
@@ -1574,13 +1592,13 @@ Vane followed. Twenty yards behind, no nearer, along the foot of the wall, the w
 
 A hundred and twenty-one people sat on the rock in the order of the cards and looked up at him.
 
-He passed Ivo Tarrant, at the head of the line, with a long look and a word Vane did not catch. He stopped in front of the second.
+He passed Seth Tarrant, at the head of the line, with a long look and a word Vane did not catch. He stopped in front of the second.
 
 He did not say anything. He stood there, leaning on his stick, and looked at her. A woman of forty in a grey Office smock gone to rags, sitting on the black rock with her knees drawn up. She looked back at him.
 
 And then, the way they had for Pellam Quist, she told him.
 
-"Ivo Tarrant's sister," she said. "Mabry Tarrant. Hollin Ford, '16. They took my sense of smell. I can't smell bread. I can't smell rain. I can't smell my own children." She looked at him. "I've got three. They're in the Reach. I haven't seen them in three years. I'm after my brother, for the press."
+"Seth Tarrant's sister," she said. "Mabry Tarrant. Hollin Ford, '16. They took my sense of smell. I can't smell bread. I can't smell rain. I can't smell my own children." She looked at him. "I've got three. They're in the Reach. I haven't seen them in three years. I'm after my brother, for the press."
 
 The old man looked at her for some time.
 
@@ -1690,7 +1708,7 @@ Vane did not say anything.
 
 He looked up the rope, three hundred feet, at the buttress and the wheel and the big slow figure at the top of it.
 
-"Tell Mr Vance I've had his answer," he said. "*After the press.* I'll be at the Organum. The door will be open." He turned his soft hat in his hands. "And tell the General—" He stopped. He seemed to search for something. "Tell the General I'll speak to my son. About the writ. I'll ask him to stay it. Not lift it. I can't lift it; it's law, and he's law, and I won't ask him to stop being what he is. Stay it. Until I know." He was quiet for a moment. "Until I have an answer for the man at the end of the line."
+"Tell Mr Vance I've had his answer," he said. "*After the press.* I'll be at the Organum. The door will be open." He turned his soft hat in his hands. "And tell the General—" He stopped. He seemed to search for something. "Tell the General I'll speak to my son. About the writ. I'll ask him to stay it. Not lift it. I can't lift it; it's law, and he's law, and I won't ask him to stop being what he is. Stay it. Until I know. And the ship. He won't like that. I shall tell him that Mr Vance is coming to me of his own accord, and one doesn't arrest a guest's friends." He was quiet for a moment. "Stayed. Until I have an answer for the man at the end of the line."
 
 "And if you never have one?" said Vane.
 
@@ -1710,7 +1728,7 @@ The press ran at the light on Driftday, without a gun on the tower, with a water
 
 Vane was one of them. He stood at the butt with his ribs strapped and an iron boat-hook in his good hand. Mags was across from him with another. Lyra by the chair with her burned hand bound, and Orrin Hale, who had come in off the edge to stand there because he could do it without being afraid. And Sable at the press, with her smooth face, struck the fork, and the line came up the plank one at a time in the order of the cards.
 
-Ivo Tarrant. Mabry Tarrant, who could smell the rain. The man who had lost his wedding.
+Seth Tarrant. Mabry Tarrant, who could smell the rain. The man who had lost his wedding.
 
 Eleven. Twelve. Twenty.
 
@@ -1756,7 +1774,7 @@ Vane stood at the water-butt with the boat-hook and listened to her. Somewhere f
 
 He counted. It was what he did.
 
-Three hundred and sixty-three on the Shelf. Thirteen at the far end, with their hands in their laps. One of them a young woman with a long plait whose name was in the hold, and for whom nobody had yet stood in the door. And an old woman below decks called Agathe Morrow who had her name again. One small figure by the chair who would never grow, and one in a blanket who would have to. And on the plain, a column that would not fire. And in the hold, three hundred and ninety-five people in crates, saying their names in the dark, with nowhere yet to go.
+Three hundred and sixty-three on the Shelf. Thirteen at the far end, with their hands in their laps. One of them a young woman with a long plait whose name was in the hold, and for whom nobody had yet stood in the door. And an old woman below decks called Agathe Morrow who had her name again. One small figure by the chair who would never grow, and one in a blanket who would have to. And on the plain, a column that would not fire. And in the hold, three hundred and ninety-five people in crates, saying their names in the dark, with nowhere yet to go. Sable had found a line in the great book for every one of them. More than half were still walking, in the plazas. That was a great many doors, and nobody yet to stand in them.
 
 And the engineer.
 

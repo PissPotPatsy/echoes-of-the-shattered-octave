@@ -37,13 +37,13 @@ Inside, the choir-room went back forty feet in the grey dawn.
 
 It was a good room. That was the first thing she thought, and she thought it in the language of her trade: it was a *good room*, high and narrow with a barrel ceiling of plastered lath, the sort of room that gives a young voice back to itself just slightly improved, so that a child who is not sure she can sing stands in it and hears herself and decides that she can.
 
-Down the left-hand wall, at child height, a row of iron pegs.
+Down the left-hand wall, at child height, a row of iron pegs. Eleven, under a chalked A, for the altos. The other rows had been unscrewed for the iron.
 
 There were cloaks on them. Eleven cloaks, small ones, wool, mostly brown, one of them red and much better made than the others. Three years of damp had taken them; they hung in their own shapes, furred green along the shoulders, and under each peg was a pair of boots or clogs, set neatly, toes to the wall.
 
 Lyra stood in front of the red cloak for a while.
 
-At the far end of the room were the risers: three tiers of oak, waxed by generations of small hands, with the middle tier worn into shallow dips where children had stood in the same eleven places for a century. Chalk crosses on the boards. And behind them, on the wall, the hymn board — a slate frame with the number chalked up for the last practice anyone had held in this room.
+At the far end of the room were the risers: three tiers of oak, waxed by generations of small hands, with the middle tier worn into shallow dips where the altos had stood in the same eleven places for a century. Chalk crosses on the boards. And behind them, on the wall, the hymn board — a slate frame with the number chalked up for the last practice anyone had held in this room.
 
 **HYMN 9.**
 
@@ -97,7 +97,7 @@ His arm had done what it did at the plaza and worse: the glass had caught the ch
 
 The Aegis took a step toward the nearest singer.
 
-That was the part Lyra could not make sense of afterward, lying awake: it did not go for Kaelen, who had struck it. It went for the *risers* — for Sable, who had fallen into them — because the risers were where the singers stood, and the directive on its chest was four words long and had no clause in it for who was standing there.
+That was the part Lyra could not make sense of afterward, lying awake: it did not go for Kaelen, who had struck it. It went for the *risers* — for Sable, who had fallen into them — because the risers were where the singers stood, and the directive on its chest was three words long and had no clause in it for who was standing there.
 
 And Mags Tennant, who had heard none of it, walked through the middle of the chord.
 
@@ -119,7 +119,7 @@ Then it lifted the arm.
 
 Lyra was on her feet without knowing she had got up.
 
-She could not shout. She could not sing. She had six days of nothing in her throat and a hole under her jaw and Bettany's *not for weeks*, and there was no version of the next four seconds in which a Cantor's voice was of the slightest use to anybody.
+She could not shout. She could not sing. She had six days of nothing in her throat and a hole under her jaw and Bettany's *not for days*, and there was no version of the next four seconds in which a Cantor's voice was of the slightest use to anybody.
 
 So she did the only thing she had left, which was the thing she had done in a water-meadow at dusk with a whistle and a seven-year-old, and the thing she had done in a lit plaza with a tuning key and two fingers in her mouth.
 

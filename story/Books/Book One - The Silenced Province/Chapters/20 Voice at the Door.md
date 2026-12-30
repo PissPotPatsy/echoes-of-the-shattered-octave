@@ -35,7 +35,7 @@ Whisper-Grove mothers had done it too.
 
 Lyra sat down on the bottom riser with that one in her lap for a while.
 
-Then she went on, and wrote them on the slate as she went, in chalk, very small, so they would all fit: Orry. Dray. Sowerby. Halloran. Two Veskes, probably sisters. A Marchant. A Tipp. Nine, and then a tenth with the tape gone and only the holes where it had been.
+Then she went on, and wrote them on the slate as she went, in chalk, very small, so they would all fit: Orry. Dray. Sowerby. Halloran. Two Veskes, probably sisters. A Marchant. A Tipp. A Lorne. Nine, and then a tenth with the tape gone and only the holes where it had been.
 
 Ten cloaks. Eleven pegs.
 
@@ -75,7 +75,7 @@ Then: "*Lyra.*"
 
 And that one was Kaelen.
 
-Not an approximation. Not the way it had taken Davin Hale's voice in the tavern, a half-beat behind and a quarter-tone flat. It had had five days with him. It had stood in the clearing outside a charcoal-burner's hut for two years listening to a man who talked to an empty room because nobody heard, and it had learned him the way it had learned her: completely, from the inside, with the rasp at the bottom and the Reach in the vowels and the particular flat way he said a thing he had decided not to feel anything about.
+Not an approximation. Not the way it had taken Davin Hale's voice in the tavern, a half-beat behind and a quarter-tone flat. It had stood in the clearing outside a charcoal-burner's hut for two years listening to a man who talked to an empty room because nobody heard, and it had learned him the way it had learned her: completely, from the inside, with the rasp at the bottom and the Reach in the vowels and the particular flat way he said a thing he had decided not to feel anything about.
 
 "*Lyra, I need to tell you something and I'm not going to be able to say it to your face.*"
 
@@ -131,7 +131,7 @@ The slate came down.
 
 She shut her eyes.
 
-"*So say it out loud,*" said her own voice, kindly. "*Ask me anything you like, and I'll tell you. Is it true? Did he say it exactly like that? Did he cry when he said it, the second winter? You can ask. Nobody's listening but me.*"
+"*So say it out loud,*" said her own voice, kindly. "*Ask me anything you like, and I'll tell you. Is it true? Did he say it exactly like that? Did he cry when he said it, last winter? You can ask. Nobody's listening but me.*"
 
 She did not answer.
 
@@ -161,7 +161,7 @@ Lyra kept her arms across the door.
 
 It sang the hymn seven times.
 
-Then it sang "Apples in the Rain," off-key on the fourth bar, in her father's voice. Then it sang the harvest home, all the lines, in Davin Hale's. Then it did the thing that she had not braced for, because nothing could have braced her for it: it made the sound of a seven-year-old boy whistling a falling fifth, badly, with too much air in it, the way Pim had done it on his own doorstep in the sunshine the day before the Rite.
+Then it sang "Apples in the Rain," off-key on the fourth bar, in her father's voice. Then it sang the harvest home, all the lines, in Davin Hale's. Then it did the thing that she had not braced for, because nothing could have braced her for it: it made the sound of a seven-year-old boy whistling a falling fifth, badly, with too much air in it, the way Pim had done it on his own doorstep in the sunshine the day she taught him.
 
 Lyra stood in the doorway of the Cloister of the Lost Choir and bled from the mouth where something in her throat had torn again, and did not make a sound, and did not move.
 
@@ -169,7 +169,7 @@ Lyra stood in the doorway of the Cloister of the Lost Choir and bled from the mo
 
 It stopped when the others came up the road.
 
-They came at a run and they came loud — Vane bellowing, the press on a hand-cart with two wheels, Mags one-armed on the shafts, Tobiah under one corner of it, Kaelen behind with his ribs and a woman slung over his shoulder who was screaming the same four words over and over, and behind all of them the Office's shift-bell still going and a column of smoke standing up over the Malting.
+They came at a run and they came loud — Vane bellowing, the press on a hand-cart with two wheels, Mags one-armed on the shafts, Tobiah under one corner of it, Kaelen behind with his ribs and a woman slung over his shoulder who was screaming the same three words over and over, and behind all of them the Office's shift-bell still going and a column of smoke standing up over the Malting.
 
 The fog went out of the orchard the way a held breath goes.
 
@@ -179,7 +179,7 @@ Lyra came down off the step with her arms shaking and her mouth full of blood, a
 
 She looked at him.
 
-Seven years. The stile when she was eight and he was nine and hopeless at the Root note. The letters that stopped. The arm in the glass. *I was supposed to hold something together, and I didn't.* Her hands on his wrist in her father's kitchen with the green warmth going up into the blue. *Don't shake.*
+Seven years. The stile when she was ten and he was eleven and hopeless at the Root note. The letters that stopped. The arm in the glass. *I was supposed to hold something together, and I didn't.* Her hands on his wrist in her father's kitchen with the green warmth going up into the blue. *Don't shake.*
 
 "Lyra. *What happened?*"
 

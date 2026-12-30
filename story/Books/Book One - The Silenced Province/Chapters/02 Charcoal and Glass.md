@@ -17,7 +17,7 @@ This had not been a good night.
 
 He lay in the grey before dawn with his eyes open and listened to the arm listening.
 
-It heard everything. That was what the glass did. It heard the clamps ticking as they cooled, and a fox moving in the bracken at the edge of the clearing, and, half a mile off through the thorn and wadding of the Hedge, the whole field of Oakhaven's hush-lamps whistling their thin reed-whistles, like crickets in a jar. It heard the bore at the quarry, a mile north and five hundred feet down, grinding at the Root, a sound he felt in the glass the way you feel a cart go by in the boards of a floor.
+It heard everything. That was what the glass did. It heard the clamps ticking as they cooled, and a fox moving in the bracken at the edge of the clearing, and, half a mile off through the thorn and wadding of the Hedge, the whole field of Oakhaven's hush-lamps whistling their thin reed-whistles, like crickets in a jar. It heard the bore at the quarry, a mile north and near four hundred feet down, grinding at the Root, a sound he felt in the glass the way you feel a cart go by in the boards of a floor.
 
 And under the bore, it heard the thing he did not name.
 
@@ -57,7 +57,7 @@ They came down into the clearing some nights. Everyone knew that. They did not c
 
 This one was twenty paces from his door.
 
-He stood and looked at it for a while. Then he looked at the Hedge, a long dark wall of thorn a quarter mile off, and the lamplit town behind it.
+He stood and looked at it for a while. Then he looked at the Hedge, a long dark wall of thorn half a mile off, and the lamplit town behind it.
 
 "You're getting bold," he said, to no one, and went to fetch the barrow.
 
@@ -196,7 +196,7 @@ He knew those words. He had seen them once before, on a procurement order pinned
 
 *Collar: standard. Wire: standard.*
 
-There was one Cantor left in the Reach.
+There was one Cantor left in the Reach with a voice.
 
 "Is something wrong, Engineer?" said Factor Vosk.
 

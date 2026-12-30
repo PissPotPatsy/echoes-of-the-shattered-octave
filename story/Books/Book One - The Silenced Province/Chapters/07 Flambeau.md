@@ -187,6 +187,8 @@ He put a finger to his lips, and pointed at the door, and at the bells beyond it
 
 She read it. She looked at the door. Then she took the chalk out of his fingers and wrote underneath: *THEN WE WHISPER, AND WE WRITE.*
 
+She had stood the hush-lamp against the door. Whatever the bells kept of this, it would be mostly reed.
+
 "I heard," he said, barely a breath.
 
 "The whole town heard." Her voice was a ruin — worse than Rootday, hoarse and cracked right through, the voice of somebody who has screamed at a funeral. "Tam walked out into the meadow singing, so I could get Pim back through the culvert. He never reached a note above the middle of the stave in his life. He didn't reach that one either."
@@ -253,7 +255,7 @@ She wrote it out, and whispered it, slowly, in the ruin of her voice, with her o
 
 *1. YOU SIGN.* "You're the supervising engineer. The Consecrated hand. The Inquisitor gets what he wants, the Factor gets her petition, and the fire waits until after the Rite. That buys the Hollow past Hearthday."
 
-*2. THE CARDERS GO ON THE SHIP. AND ANYONE ELSE HE'LL CARRY.* "I'll make him take more than three. I don't care what it costs. There's the purse, and there's me, and I'll sing at his funeral for free."
+*2. THE CARDERS GO ON THE SHIP. AND ANYONE ELSE HE'LL CARRY.* "I'll make him take more than three. I don't care what it costs. He's had the purse. He can have Da's lyre, and me, and I'll sing at his funeral for free."
 
 *3. THE COIL GOES DOWN IN YOUR TOOLBAG.* "With your instruments. On Hearthday. Nobody searches the supervising engineer's toolbag."
 
@@ -291,7 +293,7 @@ She wiped the slate clean with her sleeve, slowly, line by line, until there was
 
 ---
 
-On Driftday afternoon, from the North Gate, he watched a small figure in a dead man's cut-down shirt climb the mast-ladder of the *Drift-Kestrel* behind a woman built like a ship's hawser, his stiff little hands locked around her neck, and go aboard. A while later a thinner figure followed, climbing slowly, looking down at every rung. Nell Carder did not like heights. She climbed anyway.
+On Driftday afternoon, from the rail of the upper terrace, with a pitch table in his hand that he was not reading, he watched a small figure in a dead man's cut-down shirt climb the mast-ladder of the *Drift-Kestrel* behind a woman built like a ship's hawser, his stiff little hands locked around her neck, and go aboard. A while later a thinner figure followed, climbing slowly, looking down at every rung. Nell Carder did not like heights. She climbed anyway.
 
 He signed the Factor's paper at dusk that day, in the Greenhall, under the pale green seal of the dead Queen.
 

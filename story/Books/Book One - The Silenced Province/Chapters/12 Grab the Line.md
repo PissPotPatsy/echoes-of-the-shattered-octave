@@ -65,7 +65,7 @@ He thought about the sensible thing, which was south-east, and about Oona Salt's
 
 They found the town in the only clear ground left: a lozenge of trampled mud inside the gate, sixty feet across, shrinking.
 
-Vane brought the *Kestrel* down to forty feet and held her there with the envelope taking a beating from the updraught off all that new wood, and Mags put the line over, and four hundred people looked up at it.
+Vane brought the *Kestrel* down to a hundred feet and held her there with the envelope taking a beating from the updraught off all that new wood, and Mags put the line over, and four hundred people looked up at it.
 
 They did not rush it. He would think about that for the rest of his life, too. Somebody down there — a big woman with her sleeves rolled, standing on a mounting-block by the gatepost — was pushing people into a queue with her forearms, and an old woman in an apron was going down the line pulling children out and moving them forward, and a man in shirtsleeves with a surgeon's bag was doing triage on the ground with two lamps and no table.
 
@@ -79,13 +79,13 @@ Four. Eight. Eleven.
 
 Thirteen. Fifteen.
 
-The *Kestrel* was settling. He could feel it in the wheel and see it in the way the horizon crept up the shrouds: she was a hundred feet lower than she had been ten minutes ago, and the iron-oaks on the common were not a hundred feet lower than they had been ten minutes ago. They were higher.
+The *Kestrel* was settling. He could feel it in the wheel and see it in the way the horizon crept up the shrouds: she was forty feet lower than she had been ten minutes ago, and the iron-oaks on the common were not forty feet lower than they had been ten minutes ago. They were higher.
 
 That was the thing nobody had said out loud yet. The trees were coming up at them.
 
 ---
 
-At eighteen, the hounds came into the canopy.
+At fifteen, the hounds came into the canopy.
 
 He heard them before he saw them, because that was how it always was: from the new green of the oaks below and to starboard, a woman's voice, singing something sweet and patient about lambs and dusk, and then a man's cracked tenor going up and up for a high note and missing it, and then, very clearly, a child laughing.
 
@@ -109,9 +109,9 @@ Kaelen Vance came over the port rail at that moment with his left sleeve gone an
 
 They got the three up. The old man on the deck-boards was a pair of boots and a knitted cap and nothing else, and one of the women who came over the rail after him had his blood on her, though there had been no blood, and Vane understood that she had bitten through her own lip getting up the rope.
 
-Twenty-one.
+Eighteen.
 
-"Captain." Pennick had hold of his arm with both hands. He was crying and did not seem to know it. "Captain, we are at twenty-one souls and the crates and we are *going down*. Not slow. Look at the trees. Look at the *trees*, Captain—"
+"Captain." Pennick had hold of his arm with both hands. He was crying and did not seem to know it. "Captain, we are at eighteen souls and the crates and we are *going down*. Not slow. Look at the trees. Look at the *trees*, Captain—"
 
 ---
 
@@ -120,6 +120,8 @@ Lyra Ashgrove came up with the last four before the last, with the girl with no 
 She came over the rail like a dropped coat, and the big landlady and the old midwife got her under the arms, and she could not stand, and there was blood down the front of a white shift that had been white that morning and a hole under her jaw where a copper wire had been. She got a hand into Kaelen's collar and pulled his ear down to her mouth, and Vane watched her try to say something, and nothing come out at all. Not a rasp. Nothing.
 
 Kaelen said, "I know. I know. They're coming."
+
+Twenty-two.
 
 And Mags put the line down for the last load.
 
@@ -133,7 +135,7 @@ He had loaded his town onto that rope. He had been doing it for twenty minutes, 
 
 "*Take her up*," Vane said.
 
-Mags wound. The line came up. And the *Drift-Kestrel*, sixty feet lower than she had been at the start of it, with twenty-one souls and twelve crates and four hundred gallons of nothing left to throw, did not go with it.
+Mags wound. The line came up. And the *Drift-Kestrel*, sixty feet lower than she had been at the start of it, with twenty-two souls and twelve crates and four hundred gallons of nothing left to throw, did not go with it.
 
 She went sideways.
 
@@ -151,7 +153,7 @@ Pennick was howling. "The drum — Captain, the drum's coming out of the *deck*�
 
 *One.*
 
-Twenty-one people on the deck. Nine of them children. A boy in the hold with his ear against a crate.
+Twenty-two people on the deck. Nine of them children. A boy in the hold with his ear against a crate.
 
 *Two.*
 
@@ -159,7 +161,7 @@ The old woman on the line had got her feet onto the branches and was trying to g
 
 *Three.*
 
-Mags, at the winch, with the axe already in her fist because she had been at sea for thirty years and knew exactly what came next, and she was looking at him, and she was not going to swing it without an order, because she never had.
+Mags, at the winch, with the axe already in her fist because she had been ten years at sea and knew exactly what came next, and she was looking at him, and she was not going to swing it without an order, because she never had.
 
 *Four.*
 
@@ -195,7 +197,7 @@ Vane cut the line.
 
 She came up like a cork.
 
-That was the obscene part. The instant the rope went, the *Drift-Kestrel* shed three hundred pounds and the tree's grip together, and she leapt — bodily leapt — a hundred and fifty feet into the green afternoon, and everyone on deck went down on their knees with the surge of it.
+That was the obscene part. The instant the rope went, the *Drift-Kestrel* shed the better part of eight hundred pounds and the tree's grip together, and she leapt — bodily leapt — a hundred and fifty feet into the green afternoon, and everyone on deck went down on their knees with the surge of it.
 
 Vane kept his feet, because he had the rail.
 
@@ -207,7 +209,7 @@ Then there was nothing down there but leaves.
 
 They lifted out of it into cold clean air at eight hundred feet, and the town went small below them, and the green kept coming.
 
-From up here you could see the whole shape of the Reach: Oakhaven going under, and the Greening spreading out from the quarry in a rough circle four miles across, and the spearhead of it already reaching down the Greenroot road toward the south, following the ditches, the way water follows a furrow.
+From up here you could see the whole shape of the Reach: Oakhaven going under, and the Greening spreading out from the quarry in a rough circle four miles across, and the spearhead of it already reaching down the Greenroot road, following the ditches, the way water follows a furrow.
 
 And in the trampled mud by the North Gate, three hundred and eighty people stood in the last clear ground in the world and watched the only ship go away.
 

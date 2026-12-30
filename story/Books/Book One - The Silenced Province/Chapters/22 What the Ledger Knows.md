@@ -3,7 +3,7 @@
 
 > *Rule the page before you write on it. A margin is not decoration. A margin is the place where you are not permitted to put your own opinion, and leaving it empty is the discipline of the whole trade.*
 >
-> — P. Quist, to a nineteen-year-old apprentice, c. 405 SR
+> — P. Quist, to a nineteen-year-old apprentice, c. 397 SR
 
 *The Mausoleum of Chords, deep Spectral Woods. Nullday night.*
 
@@ -13,17 +13,17 @@ There were two things in the inventory now, and Sable could not stop counting th
 
 She did it at the foot of the willow where she had put her bedroll, in the dark, with the ship's hull creaking forty feet away and no fire because a fire in these woods is a lamp hung out for the Cacophony.
 
-"One. The scriptorium at the Veil-house. Cold stone, tallow, wet wool, vinegar, because we cleaned the desks on the last day of every month. Fourteen desks. Mine by the second window."
-
-Four hundred yards away, through the trees, the Veil-house itself stood with the *Kestrel*'s wound torn through its roof and eleven hundred years of records rotting in its cellars, and she had not gone to look, and was not going to.
-
-"Two. My name is—"
+"One. My mother's hands, braiding my hair. She had a ring, and it caught."
 
 Still there.
 
+"Two. The scriptorium at the Veil-house. Cold stone, tallow, wet wool, vinegar. Fourteen desks. Mine by the second window."
+
+Four hundred yards away, through the trees, the Veil-house itself stood with the *Kestrel*'s wound torn through its roof and the shelves of eleven hundred years empty in it, and she had not gone to look, and was not going to.
+
 And then the place where the third thing had been, which was not an absence. That was what nobody understood who had not had it done to them, and she had written seventy-four thousand entries about it without understanding it herself: it does not feel like a gap. It feels like a shelf. You run your hand along it and it is smooth and complete and there is nothing missing, and the only reason you know is that you wrote down, three years ago, that there were three.
 
-Warm, she thought. It had been warm, and it had had hands in it, and she had been able to describe it at breakfast this morning.
+Short, she thought. It had been short, and somebody used to shout it up a stair, and she had said it aloud in a plaza last night.
 
 She sat in the dark with the Bound Ledger closed on her knees and worked out what that had cost, in the ledger-keeping way, which was the only way she had.
 
@@ -49,7 +49,7 @@ He stopped when he saw her and pulled his shirt closed.
 
 She sat down four feet away with her back against the next tree, which was as close as she got to anyone, and put the papers on the moss between them.
 
-She had taken them off the archive table while he was on his knees on the floor with his hand flat on the flagstones, saying nothing, with his eyes shut, somewhere she could not follow. She had been loading a hand-cart with one arm and a cracked face and she had seen a box open on a table with a lamp beside it, and she had done what she always did, which was read.
+She had taken them off the archive table after he had gone. She had come down for a strap for the hand-cart, with one arm and a cracked face and the bell going, and she had seen a box open on a table with a lamp still burning beside it, and a gap in the dust the size of a folder, and she had done what she always did, which was read.
 
 Three hundred daily calibration returns, initialled *K.V.*
 
@@ -77,11 +77,11 @@ Kaelen looked at the papers on the moss.
 
 "I know what's in the report," said Kaelen.
 
-"Then you know that I have in front of me the whole of the evidence against you and precisely one line in your favour, and that the line in your favour is being used as the accusation." Sable tilted her head. "Which is tidy. Almost too tidy. I spent eleven years in that Office and I have never once seen a file that complete and that one-sided that did not have something taken out of it."
+"Then you know that I have in front of me the whole of the evidence against you and precisely one line in your favour, and that the line in your favour is being used as the accusation." Sable tilted her head. "Which is tidy. Almost too tidy. I spent nineteen years in that Office and I have never once seen a file that complete and that one-sided that did not have something taken out of it."
 
 He said nothing at all.
 
-She watched him not say it. She was extremely good at watching people not say things; it had been, for eleven years, the largest part of her job.
+She watched him not say it. She was extremely good at watching people not say things; it had been, for nineteen years, the largest part of her job.
 
 "You are carrying something inside your shirt," she said, "and it is not the string."
 
@@ -99,7 +99,7 @@ The machine had not moved since they landed. It stood at the edge of the clearin
 
 Sable sat down on the moss in front of the woman she had come to ruin, and laid the papers on her lap, and said:
 
-"These are from the Catalogue archive at the Malting. They are the Consortium's file on the Rite of Pure Unison at the Dawning Spire, and they are in his hand, and I took them off the table in front of him while he was not looking, and I am giving them to you."
+"These are from the Catalogue archive at the Malting. They are the Consortium's file on the Rite of Pure Unison at the Dawning Spire, and they are in his hand, and I took them off the table where he left them, and I am giving them to you, and I have not told him that."
 
 Lyra did not pick them up.
 
@@ -153,7 +153,7 @@ And then she wrote, and her hand was quite steady now:
 
 *DOES ANYTHING IN HERE SAY HE SHOUTED?*
 
-"Only that," said Sable. "*A dissonance from the gantry.* Crane wrote it as the cause of the catastrophe. There is no other record of it anywhere in that box, and there will not be one anywhere else, because the only other people on that gantry are dead."
+"Only that," said Sable. "*A dissonance from the gantry.* Crane wrote it as the cause of the catastrophe. There is no other record of it anywhere in that box, and there will not be one anywhere else, because the only other people on that gantry are dead, but for three apprentices, and the return has them as *not found*, which is not the same word."
 
 *SO THE ONLY PROOF HE TRIED*
 
@@ -169,7 +169,7 @@ Sable did not touch her. She did not know how, and she suspected it would have b
 
 "I want to tell you why I brought them," she said instead, to the dark above the Cantor's head. "It is not kindness and I would rather you did not mistake it for kindness.
 
-"I stood in a doorway at a place four miles from here for eleven days with an intake sheet in my hand and watched forty-one children go into a room, and I told myself that what I was doing was *witnessing*. That the recording was the moral act. That so long as the book was true, I was not one of them." She heard her own voice do something unfamiliar and went on through it. "I have had three years in a drowned plaza to find out what that was worth, and the answer is that it was worth nothing whatsoever, and that a woman who watches and writes it down is simply a woman who watches.
+"I stood in a doorway at a place the other side of these trees for eleven days with an intake sheet in my hand and watched forty-one children go into a room, and I told myself that what I was doing was *witnessing*. That the recording was the moral act. That so long as the book was true, I was not one of them." She heard her own voice do something unfamiliar and went on through it. "I have had three years in a drowned plaza to find out what that was worth, and the answer is that it was worth nothing whatsoever, and that a woman who watches and writes it down is simply a woman who watches.
 
 "So I am not going to do it again. I know a thing, and the person it belongs to is you, and I am not going to sit on it and feel complicated about it. That is all this is."
 
@@ -189,7 +189,7 @@ It was a clear night. Through the willow-tops the stars were out, and the Spire 
 
 Tick. Tick-tick. Steady.
 
-"You are entry forty-one thousand and five. You were taken on the eleventh day of the Ashfall harvest in the year 416, in the hour after noon, out of the Cloister of the Lost Choir, with forty other children of a charitable choir under Mistress Dray, because the Office had a requisition for small clear voices and your choir had them under one roof." She kept her hands at her sides. "You were third in the line, or near it. The girl behind you would not let go of your hand. The proctors took the two of you into the room together rather than make a scene in front of forty children, and you were pressed in the same hour, and I wrote both of your entries.
+"You are entry forty-one thousand and five. You were taken on the eleventh day of the Ashfall harvest in the year 416, in the hour after noon, out of the Cloister of the Lost Choir, with forty other children of a charitable choir under Mistress Dray, because the Office had a requisition for small clear voices and your choir had them under one roof." She kept her hands at her sides. "You were second in the line. The girl behind you would not let go of your hand. The proctors took the two of you into the room together rather than make a scene in front of forty children, and you were pressed in the same hour, and I wrote both of your entries.
 
 "Hers is legible. She is in the third crate on that ship and her name is Annet Sowerby and she is six years old and she is frightened of the dark.
 
@@ -201,7 +201,7 @@ She made herself say the rest of it standing up straight.
 
 The lilac point behind the grille did not move.
 
-"I am telling you this," said Sable, "because you are owed it, and because I am not going to stand here and let you be a machine for my convenience." She opened the Ledger. It came round and hung at her elbow, and the pages turned themselves to a place she had found four hundred times. "And because I am going to find it. There is a duplicate schedule in the Organum, in the Hall of Carriage, third floor, and the Registrar-General told me himself this morning that no data has been lost. So there is a copy of your name in a building nine hundred miles east of here, and I know the room, and I know the shelf.
+"I am telling you this," said Sable, "because you are owed it, and because I am not going to stand here and let you be a machine for my convenience." She opened the Ledger. It came round and hung at her elbow, and the pages turned themselves to a place she had found four hundred times. "And because I am going to find it. There is a duplicate schedule in the Organum, in the Hall of Carriage, third floor, and the Registrar-General told me himself this morning that no data has been lost. So there is a copy of your name in a building a hundred and twenty miles east of here, and I know the room, and I know the shelf.
 
 "That is a long way and I am forty-one years old with a broken arm and two things left in my head. But I have been reading twenty names a night to people who cannot hear them for three years, and I would like, at least once before the end, to say one to somebody who can."
 
