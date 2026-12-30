@@ -60,14 +60,14 @@ const UNENDED226 = (() => {
   };
   const TX = {
     part: ['The first part, for the one who is gone. Wherever you have stood, the floor opens. Keep walking, and do not turn back.',
-      'The second part, for the one who is left. Lyra\'s is the loudest voice in the room, and it goes to it. Stand in its way.',
+      'The second part, for the one who is left. It goes to Lyra\'s voice, the loudest in the room. Stand in its way.',
       'The third part. The naming. One name, four times, once to each pillar. Keep out of its way, and stand where it has been.',
       'The fourth part. It goes down through the floor. When it is gone, move.',
       'The fifth part, the covering. The lamps dip. Get into the light of one, or beside Lyra.'],
-    again: ['The first part, over again. Keep walking, and do not turn back.', 'It does not sing the second part. It leaves the place where it would go.', 'The third part. One name, four times. Stand where it has been.', 'The fourth part. When it is gone, move.', 'The fifth part. The lamps dip. Get to one.'],
+    again: ['The first part, over again. Keep walking, and do not turn back.', 'It leaves the second part out, and turns its back. Strike now.', 'The third part. One name, four times. Stand where it has been.', 'The fourth part. When it is gone, move.', 'The fifth part. The lamps dip. Get to one.'],
     closes: 'The hands close on you, a great many of them, and none of them warm.', shut: 'Its hands come together on nothing.',
     stops: 'It stops at you. It will not go through anybody to get to her.', broke: 'It has reached Lyra. She breaks off, and has to find her place again.',
-    held: 'Cold hands come up out of the floor and take you by the boots. Swing, and they let go.', hole: 'A cold hand', way: 'It goes through you, and its hands trail after it.', listens: 'It is listening to Lyra. Your blow goes through it like a hand through a voice.',
+    held: 'Cold hands come up out of the floor and take you by the boots. Swing, and they let go.', hole: 'A cold hand', way: 'You are in its road, and its hands trail after it.', listens: 'It is listening to Lyra. Your blow goes through it like a hand through a voice.',
     under: 'It is under the floor. There is nothing there to hit.', up: 'It comes up through the floor where you were standing.',
     cold: 'The shroud goes over you, and it is cold, and there is no end to it.', src: 'The shroud',
     waits: 'The fifth part ends. It stands with its bell bowed, and waits for a second voice. Strike now.',
@@ -172,7 +172,8 @@ const UNENDED226 = (() => {
 
   // ---------------------------------------------------------------- the holes
   // They are the act's own, so whatever ends it closes them. A ring where you stand, and 0.9 s after it the floor is not there
-  const holes = () => { if (isGuest()) return far.h; for (const e of G.ents) if (alive(e) && e.m226 && e.m226.k === 'gone' && e.state === 'chase') return (e.m226.H || []).map((h) => ({ x: h.x, y: h.y, t: h.t, open: h.t >= B.ring })); return []; };
+  // (the act's own list, and not a copy: it is asked for several times a frame)
+  const NONE = [], holes = () => { if (isGuest()) return far.h; for (const e of G.ents) if (alive(e) && e.m226 && e.m226.k === 'gone' && e.state === 'chase') { const H = e.m226.H || NONE; for (const h of H) h.open = h.t >= B.ring; return H; } return NONE; };
   // not by Lyra, nor in a doorway or a passage, where there would be no way round it
   function floorGoes(x, y) {
     const L = lyra(), m = G.map, X = Math.floor(x), Y = Math.floor(y), no = (a, b) => m.isBlocked(X + a, Y + b); if (L && Math.hypot(L.x - x, L.y - y) < B.her) return false;
@@ -204,7 +205,7 @@ const UNENDED226 = (() => {
   const PART = {
     // for the one who is gone
     gone(e, o, dt, real, P) {
-      facing(e, heading(e)); if (!o.H) { o.H = []; o.L = {}; } for (const h of o.H) { const was = h.t; h.t += dt; if (was < B.ring && h.t >= B.ring) st.opened++; } while (o.H.filter((h) => h.t >= B.ring).length > B.most) o.H.shift();
+      facing(e, heading(e)); if (!o.H) { o.H = []; o.L = {}; } let open = 0; for (const h of o.H) { const was = h.t; h.t += dt; if (h.t >= B.ring) { open++; if (was < B.ring) st.opened++; } } for (; open > B.most; open--) o.H.shift();
       if (P.i !== 0 || o.t >= o.dur) { e.m226 = null; return; } if (o.t < B.draw) return;
       const on = () => { if (e.m226 !== o || G.dead || !within(e)) return; leaves(o, dt); fallsIn(o); }; on(); also(e, on);
     },
@@ -323,19 +324,26 @@ const UNENDED226 = (() => {
   }
   // a hole: the edge of the floor, the near end of what is under it, and then nothing. Whatever stands before it hides it
   const dim = (d) => clamp(1.3 - d / 11, 0.2, 1);
+  // (twelve of them may be open: the edge is laid out in the same few lists every time)
+  const NP = 24, PX = new Float32Array(NP), PY = new Float32Array(NP), PD = new Float32Array(NP), ST = new Float32Array(360), CO = Array.from({ length: NP }, (_, i) => Math.cos(i / NP * Math.PI * 2)), SI = Array.from({ length: NP }, (_, i) => Math.sin(i / NP * Math.PI * 2)), ORDERED = [], further = (a, b) => b.d - a.d;
+  function oval(x, y, z) { let n = 0; for (let i = 0; i < NP; i++) { const p = toView(x + CO[i] * B.hole, y + SI[i] * B.hole, z); if (p && p.depth > 0.12) { PX[n] = p.x; PY[n] = p.y; PD[n++] = p.depth; } } return n; }
+  function trace(ctx, n) { ctx.beginPath(); for (let i = 0; i < n; i++) if (i) ctx.lineTo(PX[i], PY[i]); else ctx.moveTo(PX[i], PY[i]); ctx.closePath(); }
+  const hid = (x, y, d) => { try { return Engine.depthAt(x, y) < d; } catch (err) { return false; } };
   function drawHole(ctx, h) {
-    const c = cam(), d = Math.hypot(h.x - c.x, h.y - c.y), z = ground(h.x, h.y) + 0.01; if (d > 11) return; const R = B.hole;
+    const d = h.d, z = ground(h.x, h.y) + 0.01, R = B.hole; if (d > 11) return;
     if (!h.open) { const u = clamp(h.t / B.ring, 0, 1); groundRing(ctx, h.x, h.y, R, dim(d), [['#0b0810', 2.2, 0.6], ['#cfc6e2', 1, 0.9]]); groundRing(ctx, h.x, h.y, Math.max(0.05, R * u), dim(d), [['#cfc6e2', 0.7, 0.6]]); return; }
-    const oval = (zz) => { const P = []; for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2, p = toView(h.x + Math.cos(a) * R, h.y + Math.sin(a) * R, zz); if (p && p.depth > 0.12) P.push(p); } return P; }, path = (P) => { ctx.beginPath(); P.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.closePath(); };
-    const P = oval(z); if (P.length < 10) return; let y0 = 1e9, y1 = -1e9, x0 = 1e9, x1 = -1e9, dn = 1e9, df = 0; for (const p of P) { y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); dn = Math.min(dn, p.depth); df = Math.max(df, p.depth); }
-    x0 = Math.max(0, x0); x1 = Math.min(VW, x1); const Y0 = Math.max(0, y0), Y1 = Math.min(VIEW_H, y1); if (x1 <= x0 || Y1 <= Y0) return;
+    const n = oval(h.x, h.y, z); if (n < 10) return; let y0 = 1e9, y1 = -1e9, x0 = 1e9, x1 = -1e9, dn = 1e9, df = 0; for (let i = 0; i < n; i++) { const x = PX[i], y = PY[i], k = PD[i]; if (y < y0) y0 = y; if (y > y1) y1 = y; if (x < x0) x0 = x; if (x > x1) x1 = x; if (k < dn) dn = k; if (k > df) df = k; }
+    x0 = Math.max(0, x0); x1 = Math.min(VW, x1); const Y0 = Math.max(0, y0), Y1 = Math.min(VIEW_H, y1), close = d < 5; if (x1 <= x0 || Y1 <= Y0) return;
     // the strips of it that nothing stands before
-    const sx = Math.max(1, (x1 - x0) / 24), sy = Math.max(1, (Y1 - Y0) / 8), S = []; let all = true;
-    for (let y = Y0; y < Y1; y += sy) { const k = clamp((y + sy / 2 - y0) / Math.max(0.1, y1 - y0), 0, 1), far2 = 1 / ((1 - k) / df + k / dn); let a = null; for (let x = x0; x < x1 + sx; x += sx) { let ok = x < x1; if (ok) { try { if (Engine.depthAt(Math.min(VW - 1, x + sx / 2), Math.min(VIEW_H - 1, y + sy / 2)) < far2 - 0.3) ok = all = false; } catch (err) { /* no depth */ } } if (ok && a == null) a = x; else if (!ok && a != null) { S.push([a, y, Math.min(x, x1) - a]); a = null; } } }
-    if (!S.length) return; ctx.save(); if (!all) { ctx.beginPath(); for (const [x, y, w] of S) ctx.rect(x, y, w, sy + 0.05); ctx.clip(); }
-    path(P); ctx.fillStyle = '#4b4256'; ctx.fill(); ctx.clip(); const g = ctx.createLinearGradient(0, y0, 0, y0 + (y1 - y0) * 0.7); g.addColorStop(0, 'rgba(6,4,9,0.15)'); g.addColorStop(1, 'rgba(6,4,9,0.95)'); ctx.fillStyle = g; ctx.fillRect(x0, Y0, x1 - x0, Y1 - Y0);
-    ctx.strokeStyle = 'rgba(8,6,12,0.7)'; ctx.lineWidth = 0.7; for (const k of [0.09, 0.18]) { const C = oval(z - k); if (C.length > 9) { path(C); ctx.stroke(); } }   // (the courses of the stone)
-    const Q = oval(z - 0.3); if (Q.length > 9) { path(Q); ctx.fillStyle = '#030205'; ctx.fill(); } ctx.restore(); groundRing(ctx, h.x, h.y, R, dim(d), [['#0b0810', 1.8, 0.7], ['#b9b0cc', 0.65, 0.75]]);
+    const sx = Math.max(1, (x1 - x0) / (close ? 16 : 10)), sy = Math.max(1, (Y1 - Y0) / (close ? 6 : 3)); let all = true, m = 0;
+    for (let y = Y0; y < Y1 && m < ST.length - 60; y += sy) { const k = clamp((y + sy / 2 - y0) / Math.max(0.1, y1 - y0), 0, 1), far2 = 1 / ((1 - k) / df + k / dn); let a = -1; for (let x = x0; x < x1 + sx; x += sx) { let ok = x < x1; if (ok && hid(Math.min(VW - 1, x + sx / 2), Math.min(VIEW_H - 1, y + sy / 2), far2 - 0.3)) ok = all = false; if (ok && a < 0) a = x; else if (!ok && a >= 0) { ST[m++] = a; ST[m++] = y; ST[m++] = Math.min(x, x1) - a; a = -1; } } }
+    if (!m) return; ctx.save(); if (!all) { ctx.beginPath(); for (let i = 0; i < m; i += 3) ctx.rect(ST[i], ST[i + 1], ST[i + 2], sy + 0.05); ctx.clip(); }
+    trace(ctx, n); ctx.globalAlpha = dim(d); ctx.strokeStyle = '#0b0810'; ctx.lineWidth = 2.4; ctx.stroke(); ctx.globalAlpha = 1; ctx.fillStyle = close ? '#4b4256' : '#0d0a12'; ctx.fill();
+    if (close) {   // near by, the end of the floor and what is under it; from further off it is only dark
+      ctx.save(); ctx.clip(); const g = ctx.createLinearGradient(0, y0, 0, y0 + (y1 - y0) * 0.7); g.addColorStop(0, 'rgba(6,4,9,0.15)'); g.addColorStop(1, 'rgba(6,4,9,0.95)'); ctx.fillStyle = g; ctx.fillRect(x0, Y0, x1 - x0, Y1 - Y0);
+      const q = oval(h.x, h.y, z - 0.3); if (q > 9) { trace(ctx, q); ctx.fillStyle = '#030205'; ctx.fill(); } ctx.restore(); trace(ctx, oval(h.x, h.y, z));
+    }
+    ctx.globalAlpha = 0.8 * dim(d); ctx.strokeStyle = '#b9b0cc'; ctx.lineWidth = 0.8; ctx.stroke(); ctx.restore();
   }
   // the name it sings, four times, and four strokes that fill. They are the four whose tombs open its door (js/data.js TOMB_NOTES), from the highest note to the lowest, as they were rung: one each time the naming comes round
   const NAMES = (() => { try { return TOMB_NOTES.slice().sort((a, b) => b[1] - a[1]).map((t) => t[0]); } catch (e) { return ['', '', '', '']; } })();
@@ -358,7 +366,7 @@ const UNENDED226 = (() => {
   function paint(ctx, A) {
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VIEW_H); ctx.clip(); if (gloom) drawLamps(ctx);
     for (const [e, o] of A) {
-      if (o.k === 'gone') { const c = cam(), L = holes().sort((a, b) => Math.hypot(b.x - c.x, b.y - c.y) - Math.hypot(a.x - c.x, a.y - c.y)); for (const h of L) drawHole(ctx, h); } else if (o.k === 'name') drawName(ctx, e, o);
+      if (o.k === 'gone') { const c = cam(); ORDERED.length = 0; for (const h of holes()) { h.d = Math.hypot(h.x - c.x, h.y - c.y); ORDERED.push(h); } ORDERED.sort(further); for (const h of ORDERED) drawHole(ctx, h); } else if (o.k === 'name') drawName(ctx, e, o);
       else if (o.x != null && (o.k === 'lower' || (o.k === 'rise' && o.t < B.up))) { const u = o.k === 'lower' ? clamp((o.t - B.bow - B.sink) / (B.below + B.up), 0, 1) : clamp((o.t + B.below) / (B.below + B.up), 0, 1); groundRing(ctx, o.x, o.y, B.spot, 1, [['#140d06', 2.6, 0.55], ['#cfc6e2', 1.1, 0.85]]); groundRing(ctx, o.x, o.y, Math.max(0.08, B.spot * u), 0.9, [['#cfc6e2', 0.8, 0.7]]); }
     }
     ctx.restore();
