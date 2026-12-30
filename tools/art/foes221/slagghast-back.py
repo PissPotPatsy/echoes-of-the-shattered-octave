@@ -73,8 +73,8 @@ def main():
     armsHot = ink & arms & (Y < 460) & (X > 90); out[armsHot] = f[armsHot]
     # trousers: his own cloth, from what shows under the apron
     cloth = ink & (Y > 712) & (Y < 800) & (((X > 176) & (X < 240)) | ((X > 294) & (X < 358))); Q = quilt(flat(f, cloth, 22) * np.array([0.93, 0.98, 1.0]), cloth, 560, 300, 40, 14)
-    T = np.zeros((h, w, 3), np.float32); Q = Q - cv2.GaussianBlur(Q, (0, 0), 7); T[330:890, 110:410] = np.array([66, 74, 74], np.float32) + 0.8 * Q[:560, :300]; leg = np.where(X < 268, (X - 211) / 54, (X - 325) / 54)
-    LT = 1.06 - 0.4 * np.clip(np.abs(leg), 0, 1.25) ** 2.2 + 0.1 * np.sin(Y * 0.055 + np.abs(X - 268) * 0.05) + 0.08 * np.sin(Y * 0.021 - X * 0.05) + 0.16 * np.exp(-((np.abs(leg) - 0.45) / 0.16) ** 2) * np.sin(Y * 0.034 + 1)
+    T = np.zeros((h, w, 3), np.float32); Q = Q - cv2.GaussianBlur(Q, (0, 0), 7); T[330:890, 110:410] = np.array([62, 68, 70], np.float32) + 0.5 * Q[:560, :300]; leg = np.where(X < 268, (X - 211) / 54, (X - 325) / 54)
+    LT = 1.06 - 0.4 * np.clip(np.abs(leg), 0, 1.25) ** 2.2 + 0.05 * np.sin(Y * 0.055 + np.abs(X - 268) * 0.05) + 0.08 * np.sin(Y * 0.021 - X * 0.05) + 0.1 * np.exp(-((np.abs(leg) - 0.45) / 0.16) ** 2) * np.sin(Y * 0.034 + 1)
     LT -= 0.5 * np.exp(-((X - 268) / (3.5 + np.clip((Y - 470) / 60, 0, 4))) ** 2) * np.clip((Y - 356) / 30, 0.35, 1) + 0.22 * np.exp(-((Y - 478 - 0.0025 * (X - 268) ** 2) / 9) ** 2) * (np.abs(X - 268) < 92)
     LT += 0.14 * np.exp(-(((np.abs(X - 268) - 46) / 32) ** 2 + ((Y - 430) / 40) ** 2)); LT -= 0.18 * np.exp(-((Y - 640) / 6) ** 2) * (np.abs(leg) < 0.8)
     legs = ink & ~arms & (Y >= 352) & (Y < 828); out[legs] = (T * np.clip(LT, 0.2, 1.4)[..., None])[legs]
@@ -96,7 +96,7 @@ def main():
     head = ink & (Y < 128) & (X > 196) & (X < 326); N = np.zeros((h, w, 3), np.float32); N[0:240, 180:340] = G[200:440, 100:260]; uh = (X - 272) / 46; hh = np.where((N[..., 2] - np.maximum(N[..., 1], N[..., 0]) > 34)[..., None], N, N * np.clip(0.95 - 0.45 * uh ** 2, 0.25, 1)[..., None])
     ear = poly(S, [(300, 66), (323, 62), (322, 96), (304, 100)]); k = head & ~ear & (Y > 60); out[k] = hh[k]
     crown = ink & (Y < 74) & (X > 200) & (X < 326) & ~ear; capc = f[10:46, 236:300].mean((0, 1)); uc = (X - 266) / 60; seam = np.abs((X - 266) / (6 + Y * 0.62)); rib = np.minimum(np.abs(seam - 0.55), np.abs(seam)) < 0.022
-    cl = 1.12 - 0.42 * uc ** 2 - 0.004 * Y + 0.05 * np.sin(X * 0.16 + Y * 0.1) + 0.04 * np.sin(Y * 0.3 - X * 0.07); cc = capc[None, None] * np.clip(cl, 0.3, 1.3)[..., None] * np.where(rib, 0.8, 1)[..., None]; cc = cc * (0.95 + 0.1 * RNG.random(S))[..., None]; cc[(Y > 58)] *= 0.72; cc[(Y > 58) & (Y < 61)] *= 0.7
+    cl = 1.3 - 0.42 * uc ** 2 - 0.004 * Y + 0.05 * np.sin(X * 0.16 + Y * 0.1) + 0.04 * np.sin(Y * 0.3 - X * 0.07); cc = capc[None, None] * np.clip(cl, 0.3, 1.3)[..., None] * np.where(rib, 0.8, 1)[..., None]; cc = cc * (0.95 + 0.1 * RNG.random(S))[..., None]; cc[(Y > 58)] *= 0.72; cc[(Y > 58) & (Y < 61)] *= 0.7
     out[crown] = cc[crown]
     R = np.dstack([np.clip(out, 0, 255), a * 255.0]).astype(np.float32)
     front = sized(340); H2, W2 = front.shape[:2]; al = R[..., 3:] / 255; sm = cv2.resize(R[..., :3] * al, (W2, H2), interpolation=cv2.INTER_AREA) / np.maximum(cv2.resize(al, (W2, H2), interpolation=cv2.INTER_AREA), 1e-3)[..., None]
