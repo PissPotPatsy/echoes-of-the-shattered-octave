@@ -877,7 +877,7 @@ Her face did a thing Lyra had seen a thousand times, in a thousand rooms. The th
 
 She said it to nobody. To the dark over the Rift. She said it as if she were tasting it.
 
-"*Mother.*" Again. Louder. And then her face broke, all at once, the way faces break. She put both hands over it in the black oak chair and said it into her palms, over and over, weeping, the word she had not had for a year. *Mother, mother, mother.* The woman who had had her. The woman who had sung to her and slapped her and died in the spring of '12 of a fever in a house by a river. The woman Nessa had been calling *the woman who had me* for a year because there was no other word.
+"*Mother.*" Again. Louder. And then her face broke, all at once. She put both hands over it in the black oak chair and said it into her palms, over and over, weeping, the word she had not had for a year. *Mother, mother, mother.* The woman who had had her. The woman who had sung to her and slapped her and died in the spring of '12 of a fever in a house by a river. The woman Nessa had been calling *the woman who had me* for a year because there was no other word.
 
 Lyra knelt by the chair and put her good hand on Nessa's back and breathed beside her, slow and steady, until the weeping eased.
 
@@ -893,7 +893,7 @@ Dunstan Marrow, who had lost the morning his son was born. He came out of the pr
 
 A woman whose name Lyra did not catch, who had lost the ability to recognise her own handwriting. She came out of the press and took a letter out of her coat that she had carried for four years. She read it standing at the rail in the lantern-light, and began to cry, because it was a letter she had written to her sister on the morning of the harvest. She had carried it for four years thinking it was from a stranger.
 
-Two more. Three. Lyra held hands and breathed beside them and wiped faces. Some of them screamed when the piece came home, a short sharp sound. They remembered the chair, Tessa said, the fork at the back of the neck. The first time had been the going out, and the coming back was the same road, and some people's bodies remembered the road before their minds did. They screamed, and then stopped, and looked round, and laughed. Or wept. Or sat very still.
+Three more. Four. Lyra held hands and breathed beside them and wiped faces. Some of them screamed when the piece came home, a short sharp sound. They remembered the chair, Tessa said, the fork at the back of the neck. The first time had been the going out, and the coming back was the same road, and some people's bodies remembered the road before their minds did. They screamed, and then stopped, and looked round, and laughed. Or wept. Or sat very still.
 
 Nine.
 
@@ -1503,7 +1503,7 @@ It took a long time. The old man walked as if he had to think about every step. 
 
 He could not go after him, Vane thought, and he could not order anyone to. And if the old man fell, or turned his ankle on a stone, the son would feel it in his own.
 
-He had come out a little way in front of the guns, by himself. He stood there with one arm bent, at the height of a stick.
+Aurelian Vaelen had come out a little way in front of the guns, by himself. He stood there with one arm bent, at the height of a stick.
 
 ---
 
@@ -1569,7 +1569,7 @@ He had more than ten now. He had all the time it took a basket to go down three 
 
 He took his hand out of his coat.
 
-He would not be able to say why, afterward. Not to Mags, not to Vesper, not to the scribe, though she asked him once, very gently, not three weeks later. He would only ever say one thing about it, and he said it once, on the *Kestrel*'s deck, at night, to Kaelen.
+He would not be able to say why, afterward. Not to Mags, not to Vesper, not to the scribe, though she asked him once, very gently, before the week was out. He would only ever say one thing about it, and he said it once, on the black cutter's deck, at night, to Kaelen.
 
 *He came down to listen. You can't shoot a man who's come down to listen.*
 
@@ -1661,7 +1661,7 @@ Vane heard that. Everybody on the Shelf heard it. Orrin did not raise his voice.
 
 The old man stood in front of him.
 
-He looked at Orrin's face, which was calm, and interested, and polite, and had not got the one thing in it that would have made it any other face on earth. He looked at Fen, at his feet, with the baby. He looked back along the line, at a hundred and twenty-one people sitting on the rock in the order of the cards, and the rain had stopped, and at the *Kestrel*, and the blankets on her foredeck.
+He looked at Orrin's face, which was calm, and interested, and polite, and had not got the one thing in it that would have made it any other face on earth. He looked at Fen, at his feet, with the baby. He looked back along the line, at a hundred and twenty-one people sitting on the rock in the order of the cards. The rain had stopped. He looked at the *Kestrel*, and the blankets on her foredeck.
 
 He opened his mouth.
 
@@ -1721,7 +1721,7 @@ The press ran at the light on Driftday, without a gun on the tower, with a water
 
 Vane was one of them. He stood at the butt with his ribs strapped and an iron boat-hook in his good hand, and Mags was across from him with another. Lyra was by the chair with her burned hand bound, and behind it was Orrin Hale, who had come in off the edge to stand there because he could do it without being afraid. And Sable at the press, with her smooth face, struck the fork, and the line came up the plank one at a time in the order of the cards.
 
-Seth Tarrant. Mabry Tarrant, who could smell the rain. A boy who had lost the way home from school.
+Seth Tarrant. Mabry Tarrant, who could smell the rain. A grey-haired man who had lost the way home from school.
 
 Eleven. Twelve. Twenty.
 
@@ -1729,9 +1729,9 @@ Nothing came up out of the cups but people coming home.
 
 They had it down to a drill. Tobiah had put the water-butt up on chocks with a lanyard to it, so that a child could have tipped it. The canvas was folded ready. There were two buckets of ice. He had told Fen, while he was hammering, that he reckoned himself lucky: he had had one near thing with a fork in his life, at the Malting, and nothing had come of it. Eleven through thirty-one they did on Driftday, and thirty-two through fifty-four on Memoryday, and Vane stood there with the hook and counted them up the plank and into the chair and out again.
 
-Four times a stranger came home with somebody's piece: a voice off the trench, a fisherman from the Cape, a girl who had gone in after her brother. They sat in a borrowed head for a day, asking very politely whether it was the tide. Then they went quiet, and took some small thing with them when they went. Sable wrote down every one, and what it had cost.
+Four times, from first to last, a stranger came home with somebody's piece: a voice off the trench, a fisherman from the Cape, a girl who had gone in after her brother. They sat in a borrowed head for a day, asking very politely whether it was the tide. Then they went quiet, and took some small thing with them when they went. Sable wrote down every one, and what it had cost.
 
-And on the forty-third, on Memoryday, about noon, a mimic came up out of the cup. It was a small grey thing that said a name in a woman's voice, and was glad to be out, and asked a question it already knew the answer to. Mags put the boat-hook through it before it finished the question. They pushed what was left into the butt and held it there until it stopped. The woman in the chair, whose piece had come home round it, wept a good deal and was all right.
+And on the forty-third card, about noon on Memoryday, a mimic came up out of the cup. It was a small grey thing that said a name in a woman's voice, and was glad to be out, and asked a question it already knew the answer to. Mags put the boat-hook through it before it finished the question. They pushed what was left into the butt and held it there until it stopped. The woman in the chair, whose piece had come home round it, wept a good deal and was all right.
 
 So they had had that. It had come, and they had been ready, and it had been about the size of a cat. That evening on the *Kestrel*, for the first time in a week, somebody made a joke about the food.
 
@@ -1749,7 +1749,7 @@ Coming down the black glass from the wall Vane could hear the chant, thin and de
 
 And the world went off.
 
-Vane had been in the inside of that before. It has no surprises, the second time; it is only as bad as it was. He saw it come up out of the cup, grey-blue, low, folding over itself, and lean, and he was already moving, and so was Mags. She had her iron through the fringe of it before it had touched the man's knees. Vane had his in on the other side. The big clerk pulled the lanyard and the butt went over like a gate, and sixty gallons of ice took the three of them round the shins, and Lyra had the canvas up. It was as pretty a piece of work as he had ever had a hand in. It shrank. It drew in all round and went small, much faster than the first one had, and he looked up.
+Vane had been inside that before. It has no surprises, the second time; it is only as bad as it was. He saw it come up out of the cup, grey-blue, low, folding over itself, and lean, and he was already moving, and so was Mags. She had her iron through the fringe of it before it had touched the man's knees. Vane had his in on the other side. The big clerk pulled the lanyard and the butt went over like a gate, and sixty gallons of ice took the three of them round the shins, and Lyra had the canvas up. It was as pretty a piece of work as he had ever had a hand in. It shrank. It drew in all round and went small, much faster than the first one had, and he looked up.
 
 They all did. You could not help it. They all of them looked up the glass to the top of Tower Nine.
 
@@ -1763,7 +1763,7 @@ Lyra had her arms round his chest from behind and was heaving. The chair came wi
 
 Then a woman went past Vane, on his bad side, with her skirt wet to the knee.
 
-She had walked up the plank by herself. She came straight into the dead air as you walk into a room in your own house where somebody has left the lamp off, and he remembered that she had. She had had nine days of it. She put her hand on Lyra's shoulder, and moved her a little. She sat down on the deck in the running water, with her back against the bed of the press and her legs out in front of her, right under the chair, and settled herself; and she held out her arms. They were quite bare. She must have taken off her jacket at the foot of the plank and left it for somebody.
+She had walked up the plank by herself. She came straight into the dead air as you walk into a room in your own house where the lamp has gone out. She had had nine days of it, once. Everybody on the Shelf knew that much. She put her hand on Lyra's shoulder, and moved her a little. She sat down on the deck in the running water, with her back against the bed of the press and her legs out in front of her, right under the chair, and settled herself; and she held out her arms. They were quite bare. She must have taken off her jacket at the foot of the plank and left it for somebody.
 
 It knew. He felt it know, all along the iron. It strained down toward her like a dog that has heard its name. It could not get there. It was held.
 
@@ -1771,7 +1771,7 @@ Tessa Wray looked up at Vane. She looked at the hook. She nodded.
 
 He shook his head at her.
 
-She did not argue, there was nothing there to argue in. She kept on looking at him, with that narrow quiet face, and waited, and he saw something that he had not seen in all the time he had known her, which was that her hands were not moving.
+She did not argue; there was nothing there to argue in. She kept on looking at him, with that narrow quiet face, and waited, and he saw something that he had not seen in all the time he had known her, which was that her hands were not moving.
 
 He had an ash haft in his fist with the wet running down it. He knew how it went. He had had it every night for five years. You stand there with the thing in your hand that will do it, and the face is quite near, and you count, not because it is of any use, but because while you are counting you have not done it yet. He counted. One was Vesper, in the spray. At three he looked across, and Mags was looking at him over the back of the chair, with her own haft against her hip, waiting for him to say. At six the man's lips were blue. At eight he thought, *she is asking me. Nobody asked me, the last time.* At nine he thought that it made no difference whatever.
 
@@ -1787,7 +1787,7 @@ He was on his knees in the water with his hand on her ankle, since he could not 
 
 They all had their mouths going. They always did. It was so much what one saw on that Shelf that it took him some time to see it.
 
-They came on until they got to where it stopped. You could tell where that was, from the inside. Fen walked into it, talking, and her face changed, and she put her hand to her own throat. She took half a step back, until she could hear herself, and there she planted her feet, and leaned, as you lean on a door. The rest came up on either side. They came along the wall and over the rail and up into the *Kestrel*'s shrouds. They stood on the coaming, and the bitts, and one another's feet, a hundred of them, two hundred, all the way round, a yard thick, with their toes to the edge of a thing that nobody could see. They were not saying the days of the week. They had not agreed on anything. That old man was telling somebody off for leaving a gate. She was doing a receipt for soap, and beside her was one who had simply gone back to the beginning, *Corran, I can't read, Corran*, and a woman with her eyes shut who was singing something, and a boy counting, and Maud with both her fists clenched, roaring it out at the top of her lungs, whatever it was, straight into nothing, and not one single sound of it came to him.
+They came on until they got to where it stopped. You could tell where that was, from the inside. Fen walked into it, talking, and her face changed, and she put her hand to her own throat. She took half a step back, until she could hear herself, and there she planted her feet, and leaned, as you lean on a door. The rest came up on either side. They came along the wall and over the rail and up into the *Kestrel*'s shrouds. They stood on the coaming, and the bitts, and one another's feet, a hundred of them, two hundred, all the way round, a yard thick, with their toes to the edge of a thing that nobody could see. They were not saying the days of the week. They had not agreed on anything. He had sailed long enough with Mags to get some of it off their lips. An old man was telling somebody off for leaving a gate. A woman was giving out a receipt for soap, and beside her was one who had simply gone back to the beginning, *Corran, I can't read, Corran*, and a woman with her eyes shut who was singing something, and a lad counting, and Maud with both her fists clenched, roaring it out at the top of her lungs, whatever it was, straight into nothing, and not one single sound of it came to him.
 
 The gun had not been magic. He had stood beside that gun. It had been rain on a roof and wind in a chimney and a crowd in a square. It had been *everything*. It was just every noise that there is, at once, and no room left between.
 
@@ -1801,7 +1801,7 @@ She was inside it. She had not stopped. He could see the cords in her neck. They
 
 ---
 
-It was not so quick as with the gun. It took them the best part of five minutes. There were three hundred of them round her at the end, jammed as tight as a barrel, bawling, with the tears running down their faces, about soap. In the middle was a clear space about the size of a hearthrug. She had got her chin down on top of it, and her arms right round. It was as big as a child, and then as big as a cat, and it did not get away from her at any point. Her skin had gone like candles.
+It was not so quick as with the gun. It took them the best part of five minutes. There were three hundred of them round her at the end, jammed as tight as a barrel, bawling, with the tears running down their faces, about soap. In the middle was a clear space about the size of a hearthrug. Tessa had got her chin down on top of it, and her arms right round. It was as big as a child, and then as big as a cat, and it did not get away from her at any point. Her skin had gone like candles.
 
 Toward the last of it he saw that she was talking too. She would have been from the start.
 
@@ -1853,7 +1853,7 @@ They did eighty through a hundred and four on Rootday. That was the day the oil 
 
 The hundred and thirty-first came out of the chair at dusk on Massday. A man called Harl Duggan, from Ebb Cross, who had lost his own face in the mirror. He looked at it in Sable's little steel looking-glass for a long time, and touched it, and said, "*Oh. He got old.*" And went down the plank onto the Shelf.
 
-And there was one card left on the rock by the press.
+And there was one card left.
 
 *Ashby, F. Last.*
 
@@ -1877,7 +1877,7 @@ Nineteen did not say anything for a time.
 
 "I'll tell her," she said.
 
-"That's all of them," said Fen.
+"That's all of them," said Fen, up by the chair.
 
 "That's all of them," said Sable. "Yes."
 

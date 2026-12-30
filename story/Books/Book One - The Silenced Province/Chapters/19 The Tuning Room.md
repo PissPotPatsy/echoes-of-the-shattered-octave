@@ -251,7 +251,7 @@ From where Vane was standing you could see out past Mags, slantwise over the yar
 
 He looked at them for about as long as it takes to say it. Then he went down the stokehole stair three at a time, and Kaelen heard the rake go in, and the coals come out across the brick, and Vane cursing them, and coughing, and after that a great deal of water.
 
-Kaelen had one arm, and he used that. He got an old woman off the middle and stood her on the door-sill, and a man, and turned round, and the old woman was back. At the corner of the stone bed there was a small girl. She was about six. They had given her a hearth-broom, because the shovels were too long for her, and she was sweeping with it one-handed, since her other arm was in use. She was holding it out from her side and a little behind her, and the fingers of it were shut, quite firmly, and there was nothing in them. He took her round the middle and lifted her on to the stone. It had been under a press all the morning and it was as cold as a step. She weighed about what a cat does. She went on sweeping, in front of her, at the air. The fingers did not open.
+Kaelen had one arm, and he used that. He got an old woman off the middle and stood her on the door-sill, and a man, and turned round, and the old woman was back. At the corner of the stone bed there was a small girl. She was about six. They had given her a hearth-broom, because the shovels were too long for her, and she was sweeping with it one-handed, since her other arm was in use. She was holding it out from her side and a little behind her. There was a number on the wrist, in blue, one of the high ones, and the fingers were shut, quite firmly, and there was nothing in them. He took her round the middle and lifted her on to the stone. It had been under a press all the morning and it was as cold as a step. She weighed about what a cat does. She went on sweeping, in front of her, at the air. The fingers did not open.
 
 ---
 
@@ -283,7 +283,7 @@ The press came down and the rope went up. All that slack went with it, up off th
 
 The press had stopped too. It hung a hand's width above the tiles, turning a little, on the end of him. There had been nobody under it. Kaelen had not thought to look.
 
-He had not made a sound. They never did. His mask had come off and lay on the floor with its silver side up. He hung by the one hip with his arms down past his head, and he was about nineteen, and he had cut himself shaving. He looked at Kaelen upside down, attentively, for what seemed a good while, and at some point in it he left off looking.
+The proctor had not made a sound. They never did. His mask had come off and lay on the floor with its silver side up. He hung by the one hip with his arms down past his head, and he was about nineteen, and he had cut himself shaving. He looked at Kaelen upside down, attentively, for what seemed a good while, and at some point in it he left off looking.
 
 ---
 

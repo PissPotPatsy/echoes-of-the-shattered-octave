@@ -63,7 +63,7 @@ Lyra promised.
 
 Old Tam was on the bench outside the cooperage in the midday sun, weaving a basket with his long knobbed fingers, and he looked up as she passed and patted the bench beside him, and she sat, because you did not refuse Tam.
 
-He was eighty-one. He had been a night-hummer since the first autumn of the Hedge, and a basket-maker for sixty years before that, and he had outlived his wife and both his sons and most of his friends. He had a face like a walnut and a voice, when he hummed at the crossings, that could not reach any note above the middle of the stave.
+He was eighty-one. He had been a night-hummer since the first autumn of the Hedge, and a basket-maker for sixty years before that, and he had outlived his wife and both his sons and most of his friends. He had a hat that nobody had ever seen him without, and a face like a walnut, and a voice, when he hummed at the crossings, that could not reach any note above the middle of the stave.
 
 "Saw you Nullday," he said, in the Narrow, weaving. "At the Weavers' Cross. Walked right past it." He nodded to himself. "Your da'd be proud. Cool as milk. Never turned your head."
 

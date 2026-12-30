@@ -1635,7 +1635,7 @@ On the settle by the chimney sat one of the old men, with his hat on his knee. V
 
 *Say something*, thought Vane.
 
-He had been talking since he was eleven months old. He opened his mouth. He knew that there was a thing you did then, and that you did it with the breath. He sat in the dark with his mouth open and could not for the life of him think how it went, and the only thing that troubled him was how little it troubled him.
+He had been talking since he was eleven months old. He opened his mouth. He knew that there was a thing you did then, and that you did it with the breath. He stood in the dark with his mouth open and could not for the life of him think how it went, and the only thing that troubled him was how little it troubled him.
 
 Behind the bar, something wet slapped down on wood.
 
@@ -2022,7 +2022,7 @@ Lyra promised.
 
 Old Tam was on the bench outside the cooperage in the midday sun, weaving a basket with his long knobbed fingers, and he looked up as she passed and patted the bench beside him, and she sat, because you did not refuse Tam.
 
-He was eighty-one. He had been a night-hummer since the first autumn of the Hedge, and a basket-maker for sixty years before that, and he had outlived his wife and both his sons and most of his friends. He had a face like a walnut and a voice, when he hummed at the crossings, that could not reach any note above the middle of the stave.
+He was eighty-one. He had been a night-hummer since the first autumn of the Hedge, and a basket-maker for sixty years before that, and he had outlived his wife and both his sons and most of his friends. He had a hat that nobody had ever seen him without, and a face like a walnut, and a voice, when he hummed at the crossings, that could not reach any note above the middle of the stave.
 
 "Saw you Nullday," he said, in the Narrow, weaving. "At the Weavers' Cross. Walked right past it." He nodded to himself. "Your da'd be proud. Cool as milk. Never turned your head."
 
@@ -3367,7 +3367,7 @@ The man with the wedding ring and the scar through his eyebrow was the fifth. He
 
 "The next one," she told him. She had hardly any voice to do it with. "You're on the next one."
 
-The cage went up. After a while the bell rang for the next, and the next did not come, because the winch-house had already been cleared. Kaelen rang back. He rang until the cord came down on his shoulders. Then he took the nearest man to the foot of the service-ladder and put his hands to it. The man took hold of the first rung, and let go of it, and took hold of the first rung.
+The cage went up. Kaelen gave it as long as he could, and rang for the next, and the next did not come, because the winch-house had already been cleared. He rang until the cord came down on his shoulders. Then he took the nearest man to the foot of the service-ladder and put his hands to it. The man took hold of the first rung, and let go of it, and took hold of the first rung.
 
 Eight men stood along the pumps with their hands held a little out from their sides. The boards were shaking. One of the long iron handles had begun to lift, by itself, with whatever was coming up underneath it. The man with the wedding ring watched it go. Then he turned round and took hold of it, and leaned, and it went down; and the man across from him took hold of the other end. Somebody had to hold it. One after another, down the line, they turned back to the handles. Up and down. Up and down.
 
@@ -3515,15 +3515,15 @@ She had heard it from the top and not believed it. Nobody was screaming. Everybo
 
 Lewin Tilling was in his own doorway with a chair in his arms. He had been getting the furniture out. The sill had come up through the sole of his left boot, and he had not put the chair down, because there was nowhere to put it. Over the way Peg Underhay knelt at her washtub with both arms in it to the elbow and the staves grown shut on them. There was water all down the step, and she was apologising for the wet. At an upper window somebody was tapping on the glass with a fingernail, patiently, as you tap to let the night-hummer know that you are up.
 
-Eight feet. Lyra could feel the edge of it moving with her like the hem of a skirt. If she kept to the gutter she would reach neither side. And the green was standing in at the top of the lane, behind the last of the line, so that she could go down it once, and out at the bottom by the dye-works steps, and that would be all.
+Eight feet. Lyra could feel the edge of it moving with her like the hem of a skirt. If she kept to the gutter she would reach neither side. And the green was already in at the top of the lane, behind the last of the line, so that she could go down it once, and out at the bottom by the dye-works steps, and that would be all.
 
-There were nineteen children in the Hollow. She had been at the births of six of them. Fourteen lived on the left.
+There were nineteen children in the Hollow, and one of them was on a ship. She had been at the births of six of them. Thirteen lived on the left.
 
 She went to the left.
 
 *Down. Go back.* The sill let go of Lewin Tilling by about an inch. Rooke was already on his knees with the hush-saw.
 
-"I've no drops," he told him. He said it to every one of them, that day, and he looked at them while he said it. "I've none left. Bite on your sleeve."
+"I've no mute-drops," he told him. He said it to every one of them, that day, and he looked at them while he said it. "I've none left. Bite on your sleeve."
 
 Tilling had his arms full. He bit on the chair. The felt had come off the saw, and without it the blade sang, a high clear wet note, and it went through at the ankle in nine strokes. Tilling took his teeth out of the chair-back. "Much obliged to you, sir," he said. The foot stayed where it was on the step, in its boot. It had put out two leaves before they were past the window.
 
@@ -3543,9 +3543,9 @@ Rooke had stopped. He knelt on a step with the saw across his knees and watched 
 
 She went in five times. She came out with four.
 
-After that it went quiet, from the top. There had been a murmur all down the right side, and it stopped at the tannery wall, and then it stopped at the house below. It came down the lane beside them a door at a time. The tapping left off. By the time Lyra could smell the river there was only one voice over there, low and rusty and in no hurry, and it was not asking for anything. Orla Hale was humming the harvest home.
+After that it went quiet, from the top. There had been a murmur all down the right side, and it stopped at the first house, and then it stopped at the next. It came down the lane beside them a door at a time. The tapping left off. By the time Lyra could smell the river there was only one voice over there, low and rusty and in no hurry, and it was not asking for anything. Orla Hale was humming the harvest home.
 
-Lyra kept her face to the left. She had promised, and there was a line of sixty people with their hands on one another's shoulders, and the front of it was hers.
+Lyra kept her face to the left. She had promised, and there was a line of people with their hands on one another's shoulders, and the front of it was hers.
 
 ---
 
@@ -4043,7 +4043,7 @@ His boots were gone. The bandages were gone. What was left of his feet had come 
 
 He was awake. He was perfectly awake, and lucid, and had been for some time, and had lain there with a blanket over his knees while it happened and not called out, because he was from Oakhaven and it was the middle of the night and there were children asleep eight feet away.
 
-"I kept 'em dry," he said. "Like she told me. I kept 'em warm and dry the whole — but it's in the wood, see. It's got into the wood." He looked up at Vane with an expression of absolutely unbearable apology. "I'm sorry about your ship, Captain."
+"I kept 'em dry," he said. "Like she told me. I kept 'em warm and dry, bar the once, the whole — but it's in the wood, see. It's got into the wood." He looked up at Vane with an expression of absolutely unbearable apology. "I'm sorry about your ship, Captain."
 
 Pennick was on his knees with his hands in his hair. "It's a *wooden ship*," he said, to nobody, to the deck, to the roots. "It's in the beams. Captain, it's in the *beams*—"
 
@@ -5457,7 +5457,7 @@ From where Vane was standing you could see out past Mags, slantwise over the yar
 
 He looked at them for about as long as it takes to say it. Then he went down the stokehole stair three at a time, and Kaelen heard the rake go in, and the coals come out across the brick, and Vane cursing them, and coughing, and after that a great deal of water.
 
-Kaelen had one arm, and he used that. He got an old woman off the middle and stood her on the door-sill, and a man, and turned round, and the old woman was back. At the corner of the stone bed there was a small girl. She was about six. They had given her a hearth-broom, because the shovels were too long for her, and she was sweeping with it one-handed, since her other arm was in use. She was holding it out from her side and a little behind her, and the fingers of it were shut, quite firmly, and there was nothing in them. He took her round the middle and lifted her on to the stone. It had been under a press all the morning and it was as cold as a step. She weighed about what a cat does. She went on sweeping, in front of her, at the air. The fingers did not open.
+Kaelen had one arm, and he used that. He got an old woman off the middle and stood her on the door-sill, and a man, and turned round, and the old woman was back. At the corner of the stone bed there was a small girl. She was about six. They had given her a hearth-broom, because the shovels were too long for her, and she was sweeping with it one-handed, since her other arm was in use. She was holding it out from her side and a little behind her. There was a number on the wrist, in blue, one of the high ones, and the fingers were shut, quite firmly, and there was nothing in them. He took her round the middle and lifted her on to the stone. It had been under a press all the morning and it was as cold as a step. She weighed about what a cat does. She went on sweeping, in front of her, at the air. The fingers did not open.
 
 ---
 
@@ -5489,7 +5489,7 @@ The press came down and the rope went up. All that slack went with it, up off th
 
 The press had stopped too. It hung a hand's width above the tiles, turning a little, on the end of him. There had been nobody under it. Kaelen had not thought to look.
 
-He had not made a sound. They never did. His mask had come off and lay on the floor with its silver side up. He hung by the one hip with his arms down past his head, and he was about nineteen, and he had cut himself shaving. He looked at Kaelen upside down, attentively, for what seemed a good while, and at some point in it he left off looking.
+The proctor had not made a sound. They never did. His mask had come off and lay on the floor with its silver side up. He hung by the one hip with his arms down past his head, and he was about nineteen, and he had cut himself shaving. He looked at Kaelen upside down, attentively, for what seemed a good while, and at some point in it he left off looking.
 
 ---
 
@@ -5827,7 +5827,7 @@ The third and fourth had the sense to go for the rope rather than the deck, and 
 
 Vane looked away. He had the wheel. That was his excuse, and he kept it.
 
-He looked back too soon. The hand was closing on the mesh, not hard, as a child closes its hand on a moth that it means to keep. When it opened, the mask dropped out on to the deck, and it was about the size of a walnut. The machine bent its head and studied its palm. That was the right hand. The left, with the red cloak in it, was straight up over its head, as high as it would go. It had been holding it there the whole time, so that it should not get wet.
+He looked back too soon. The hand was closing on the mesh, not hard, as a child closes its hand on a moth that it means to keep. When it opened, the mask dropped out on to the deck, and it was about the size of a walnut. The machine bent its head and studied its palm. That was the right hand. The left, with the red cloak in it, was straight up over its head, as high as it would go. It had put it up there so that it should not get wet.
 
 ---
 
@@ -6215,7 +6215,7 @@ The lamp hissed.
 
 ---
 
-Lyra Ashgrove opened her mouth to reach for the chalk.
+Lyra Ashgrove opened her mouth, out of habit, and reached for the chalk.
 
 And her voice came back.
 
@@ -6353,13 +6353,13 @@ It is the first mistake a pupil makes. It would have set the teeth on edge of an
 
 She went up again, and waited.
 
-She watched it try. The crawling edge of it leaned in over the lamplight and drew back. It was a mouth, and it went toward a voice; but there was one thing it went to harder, and that was the place where its own voice ought to have been and was not. At the third entry it came in. It came a fifth below, warm and hoarse, a little late, as he always was, and it came over the lamps to do it, and it was standing in front of her.
+She watched it try. The crawling edge of it leaned in over the lamps they had set round her, and drew back. It was a mouth, and it went toward a voice; but there was one thing it went to harder, and that was the place where its own voice ought to have been and was not. At the third entry it came in. It came a fifth below, warm and hoarse, a little late, as he always was, and it came over the lamps to do it, and it was standing in front of her.
 
 *Now*, she thought. *Kael.*
 
 Nothing came.
 
-She could see him. She could see him through its shoulder. He had got six yards into his run, and nine feet of bronze had stepped out from between the willows and stood in his way. It had its hand shut on the glass arm above the elbow. There were two people singing in that clearing, and there was a man running at one of them with his fist up, and it had been told what to do about that a long time ago.
+She could see him. She could see him through its shoulder. He had gone round by the trees while it sang, and he had got six yards into his run, and nine feet of bronze had stepped out from between the willows and stood in his way. It had its hand shut on the glass arm above the elbow. There were two people singing in that clearing, and there was a man running at one of them with his fist up, and it had been told what to do about that a long time ago.
 
 Kaelen pulled, once, and his ribs folded him over it. He did not shout. If he shouted the thing would go. He looked at her across the wet moss, and she saw that he had no more idea what to do than she had.
 

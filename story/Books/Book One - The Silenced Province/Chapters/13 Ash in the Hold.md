@@ -111,7 +111,7 @@ His boots were gone. The bandages were gone. What was left of his feet had come 
 
 He was awake. He was perfectly awake, and lucid, and had been for some time, and had lain there with a blanket over his knees while it happened and not called out, because he was from Oakhaven and it was the middle of the night and there were children asleep eight feet away.
 
-"I kept 'em dry," he said. "Like she told me. I kept 'em warm and dry the whole — but it's in the wood, see. It's got into the wood." He looked up at Vane with an expression of absolutely unbearable apology. "I'm sorry about your ship, Captain."
+"I kept 'em dry," he said. "Like she told me. I kept 'em warm and dry, bar the once, the whole — but it's in the wood, see. It's got into the wood." He looked up at Vane with an expression of absolutely unbearable apology. "I'm sorry about your ship, Captain."
 
 Pennick was on his knees with his hands in his hair. "It's a *wooden ship*," he said, to nobody, to the deck, to the roots. "It's in the beams. Captain, it's in the *beams*—"
 

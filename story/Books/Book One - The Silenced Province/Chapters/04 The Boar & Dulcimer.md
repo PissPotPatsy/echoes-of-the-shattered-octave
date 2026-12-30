@@ -334,7 +334,7 @@ On the settle by the chimney sat one of the old men, with his hat on his knee. V
 
 *Say something*, thought Vane.
 
-He had been talking since he was eleven months old. He opened his mouth. He knew that there was a thing you did then, and that you did it with the breath. He sat in the dark with his mouth open and could not for the life of him think how it went, and the only thing that troubled him was how little it troubled him.
+He had been talking since he was eleven months old. He opened his mouth. He knew that there was a thing you did then, and that you did it with the breath. He stood in the dark with his mouth open and could not for the life of him think how it went, and the only thing that troubled him was how little it troubled him.
 
 Behind the bar, something wet slapped down on wood.
 

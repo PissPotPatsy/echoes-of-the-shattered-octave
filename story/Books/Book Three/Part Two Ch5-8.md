@@ -208,7 +208,7 @@ One of the nine turned his head to it. He was quite young. He looked puzzled, an
 
 The General took him by the belt, and brought him down, and put her hand over his mouth.
 
-She did it from behind, with her whole arm round his head. She held it there. He took hold of her wrist in both hands, and she looked over his shoulder, down the length of the rock, at ten carbines laid on her people, and then at seven grey heaps that she was standing among, and then, past everyone, at the old man on his back by the crane. With her other hand she struck the iron. It was three blows, evenly spaced.
+She did it from behind, with her whole arm round his head. She held it there. He took hold of her wrist in both hands, and she looked over his shoulder, down the length of the rock, at the carbines laid on her people, and then at seven grey heaps that she was standing among, and then, past everyone, at the old man on his back by the crane. With her other hand she struck the iron. It was three blows, evenly spaced.
 
 The Watch stepped back.
 
@@ -240,7 +240,7 @@ His three men had stopped too.
 
 He dropped the sword. He turned round and walked back the way he had come, the whole sixty yards of it, down the lane that the Watch had made, and nobody touched him. 94 was sitting on the rock at the General's feet with his face in his arms. He passed the crane. He passed Vane, kneeling by the Quartermaster, counting. Close enough that Vane could have reached out and caught his ankle.
 
-He would think about that, as he thought about the hawser and the strap and the sentence at the wheel. He was holding *Last Rites* in one hand and the Quartermaster's collar in the other, and the old man had just taken a breath, a bad one, wet. Vane let go of neither. The boy who had ordered the rope cut went by him to the end of the buttress, and down the step, and off between the Lead Brothers, and they turned their sealed faces to watch him go and did not lift a hand.
+He would think about that, as he thought about the hawser and the strap and the sentence at the wheel. He was holding *Last Rites* in one hand and the Quartermaster's collar in the two sound fingers of the other, and the old man had just taken a breath, a bad one, wet. Vane let go of neither. The boy who had ordered the rope cut went by him to the end of the buttress, and down the step, and off between the Lead Brothers, and they turned their sealed faces to watch him go and did not lift a hand.
 
 *Seventy-three*, said Vane. Aloud. *Seventy-four.*
 
@@ -1178,7 +1178,7 @@ Somewhere in the dark of bin seven, beyond where the wave had reached, a broken 
 
 ---
 
-Pellam Quist looked at the bosun with his arms round his bar and her face covered in blood.
+Pellam Quist looked at the bosun with her arm round his bar and her face covered in blood.
 
 "Oh," he said, as if someone had told him a fact. "Oh, that's clever."
 
@@ -1416,7 +1416,7 @@ She was the only thing in the city that was moving as it should. She had a log-l
 
 ---
 
-It was eighty yards, corner to corner, to the door of the Arbiterium.
+It was eighty yards, slantwise, to the door of the Arbiterium.
 
 You could lift a foot. You could put it down in front of the other. In between there was a long time in which to look about you. The even grey light lay on the even grey stone. In three hundred windows the lamps were lit, and under each of them somebody was writing. On the parapet of the Treasury there were men lying down. Seraphina counted four long barrels, and four cheeks laid along the stocks, and could not think why they did not fire. Then she saw that every one of the four was moving, very slightly, to and fro, to and fro, trying to find a place to put a ball in that was not the Registrar-General.
 
@@ -1424,7 +1424,7 @@ You could lift a foot. You could put it down in front of the other. In between t
 
 There were proctors coming out of the Hall behind them. There were more by the Office steps, eight or nine, in their grey oilcloth, and they had not broken into a run. They came across the paving at the pace of men going to help with a cart. The line jerked; the one with the bad knees had gone down again, and the Concordance with him, and Mags put her head lower and did not stop, and he came along for five or six yards on his hip, with his arms round the book, like a child on a sledge. A pigeon got out of the way.
 
-They went by the coffee stall. The man there had a cloth in his hand. He was polishing his urn, up at the top, where he could see his own face in it.
+The coffee stall was away down in its corner, under the awning. The man there had a cloth in his hand. He was polishing his urn, up at the top, where he could see his own face in it.
 
 And in one window, on the second floor of the Hall, there was a woman with grey hair standing up. She had something blue against her chest. All the rest of those hundreds of heads were bent. She was looking straight down at them, at the string, and at Sable on it; and as Seraphina watched, a young man at the next desk saw her doing that, and turned to see what it was.
 
@@ -1464,7 +1464,7 @@ The net was at the masthead. Seraphina could see Mags lying out along the *Equit
 
 Seraphina had got there on her hands and one knee. She put the Blade in at the crack where the next rod was, and pushed. Somebody let go of it.
 
-The empty net was coming down, all anyhow, with a run. Nineteen was in it before it touched, and then the one with the knees. Sixty left the winch and put the sound man in, and got in after him, with his face like a shut door, and reached out a hand. There was nobody left to wind. There would be no need. When the ship went, it would go with her.
+The empty net was coming down, all anyhow, with a run. Nineteen was in it before it touched, and then the one with the knees. Sixty left the winch and put the sound man in, and got in after him, with his face like a shut door, and reached out a hand. There was nobody left to wind. There would be no need. Mags had the rope fast to a cleat up there, and when the ship went, the net would go with her.
 
 "How many's that?" said Thirty-Three.
 
@@ -1492,7 +1492,7 @@ The axe went in twice. Then the hawser spoke, and the roof dropped out from unde
 
 ---
 
-They went up like a cork. The net spun. The square went round beneath them, with all its bright windows, and got small, and there in the middle of a flat grey roof was a woman sitting on a trap-door with a carbine across her knees. Her voice was made for parapets. It came up after them, through the Lock and the wind, as clear as a bell, for a hundred feet.
+They went up like a cork. The net spun. Over her head a pair of boots went in across the *Equity*'s rail, and that was the captain, and Mags had the other end of him. The square went round beneath them, with all its bright windows, and got small, and there in the middle of a flat grey roof was a woman sitting on a trap-door with a carbine across her knees. Her voice was made for parapets. It came up after them, through the Lock and the wind, as clear as a bell, for a hundred feet.
 
 "—*and you want to get it good and hot, and then*—"
 
@@ -1706,7 +1706,7 @@ She held out her hand to Kaelen. He looked at it, and at the hatch, and shook hi
 
 Vesper walked aft along the deck to the after hatch, and went down the ladder into the hold, and took the quiet with her. It went off Kaelen like a blanket pulled off a sleeper in a cold room. His hand went to the back of his neck.
 
-He sat against the press with the sack on his arm and the old man behind him, ringing, clear and high and faint into the still lilac air, like a struck glass. He looked aft along the deck at Lyra. His face was quite calm.
+He sat against the press with the sack on his arm and the old man behind him, ringing, clear and high and faint into the still lilac air, like a struck glass. He looked aft along the deck at Lyra. His jaw was set.
 
 The horn on the nearest cutter stopped swivelling.
 
@@ -2125,7 +2125,7 @@ He leaned forward and read it. She saw him remember. It went over his face quite
 
 And there he stopped, and Mags waited, and she understood after some time that he had finished.
 
-She turned to get up. The Cantor was behind her. She was standing at the mast with one hand on it, in her stockings, in a grey coat a good deal too big, and she could not have heard him, because Vesper had gone aft and there was no quiet round them, but it was twelve feet and a poor light, and the wind was the wrong way. But she had been reading his mouth. Mags had taught her how, on the long nights in the hold, and had been proud of how quickly she got it.
+She turned to get up. The Cantor was behind her. She was standing at the mast with one hand on it, in her stockings, in a grey coat a good deal too big. She could hardly have heard him, at twelve feet, with the wind the wrong way. She had been reading his mouth. Mags had taught her how, on the long nights in the hold, and had been proud of how quickly she got it.
 
 Mags held out the slate.
 
@@ -2203,7 +2203,7 @@ The priest took the pan off. He held it, in both hands, well clear of the fire. 
 
 They had the prisoner tied to the foot of the mast. He had asked for nothing but his spectacles, and been refused them, and had said that he quite saw that. He sat with his knees together in his nice coat and gave no trouble. Somebody had put him there because it was in the middle of things and could be watched. It was not until the evening of that day that it came to Mags what else it was. It was over the hold.
 
-She was splicing the forestay, and she had him in the tail of her eye. His lips were moving. She supposed that he was praying, or doing sums. People did. She got the third strand tucked and hammered down, and wiped her marlinspike, and looked at him properly.
+She was splicing the forestay, with one hand and her teeth, and she had him in the tail of her eye. His lips were moving. She supposed that he was praying, or doing sums. People did. She got the third strand tucked and hammered down, and wiped her marlinspike, and looked at him properly.
 
 He had his head on one side. He was sitting very still, with the back of his skull against the mast, where it came up through the deck from the keelson, through the hold, from in among the crates.
 

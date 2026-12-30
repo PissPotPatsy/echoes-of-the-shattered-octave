@@ -632,7 +632,7 @@ It was six minutes altogether. He came down the way he had gone up, and about ha
 
 He stopped by the wheel to shut the knife. It had a horn handle, and two letters burned in the horn with a hot wire: *J.P.* The P was the wrong way round. Two years the man had slept in that tank-cradle, and called him Captain, drunk and sober, every time he opened his mouth. Vane had got as far as drawing breath to ask what the J was for.
 
-It gusted. He took the wheel, and counted, and did not let her drift again.
+It gusted. He bent to the wheel, and counted, and did not let her drift again.
 
 ---
 
@@ -648,7 +648,7 @@ Vesper, at the bow, said, "That was good."
 
 "I know," said Vane. His voice came out of him in a croak. "I know it was. Somebody write it down. The scribe. Write it down, I want it on record somewhere."
 
-Sable said, "I have," and he laughed, the loud one, and for the first time since Oakhaven it was not fear — and it went out over the swinging iron cradles of the Keel Docks into the gulf under the city, and the whole of the Umbral Tiers above them went silent.
+Sable said, "I have," and he laughed, the loud one, and for the first time since Oakhaven it was not fear — and it went out over the swinging iron cradles of the Keel Docks into the gulf under the city, and somewhere up there a shutter banged, and the whole of the Umbral Tiers above them went silent.
 
 He stopped.
 
@@ -2204,7 +2204,7 @@ And Solenne Aubade came down out of the nest onto her knees on the stone floor o
 
 The other nine came into the shadow, one at a time, and knelt down round them.
 
-Kaelen lay on the floor with his arm across his chest and did not look away. You stay for what comes after. His father had said that to him once, at seventeen, at the foot of a gallows in the Oakhaven square, and he had thought it was about the dead. It was not. It was about what you owed the people you had done a thing to.
+Kaelen lay on the floor with his arm across his chest and did not look away. You stay for what comes after. His father had said that to him once, at seventeen, at the foot of a gallows in the Oakhaven square, and he had thought it was about the dead.
 
 He stayed and looked.
 
@@ -2768,7 +2768,7 @@ The white tide stopped.
 
 A hundred yards out over the gulf, the great slow wall of it hung there, enormous, shivering, as a wave hangs at the top of a beach. And then it went back.
 
-It did not go all the way. It drew back across the gulf toward the Spire, leaving the peaks it had crossed paler than they had been, the snow gone, the rock gone grey. It drew back off the city. Seraphina did not see that; she would see it from the chain, later, and wish she had not. It drew back off Lumina too, so that for a little while the Altar lay in the ordinary light of an ordinary dawn; and already, at the Altar's rim, the white was creeping in again.
+It did not go all the way. It drew back across the gulf toward the Spire, leaving the peaks it had crossed paler than they had been, the snow gone, the rock gone grey. It did not draw back off the city. Seraphina did not see that; she would see it from the chain, later, and wish she had not. It drew back off Lumina, so that for a little while the Altar lay in the ordinary light of an ordinary dawn; and already, at the Altar's rim, the white was creeping in again.
 
 The crack in the Spire went dark.
 
@@ -2878,7 +2878,7 @@ Solenne looked at her wings.
 
 There was a guard at the head of the chain.
 
-She stood where she had stood when they came up, between her two censers, an old woman in white plate with her hands folded on the pommel of a plain sword and her one eye on the Spire. The Flambeaux were bawling at her across the stone. *Stop them. Stop the Bearer.* It was her post. It was what she was there for.
+She stood where she had stood when they came up, between her two censers, an old woman in white plate with her hands folded on the pommel of a plain sword and her one eye on the Spire. The Flambeaux were bawling at her from the wrong side of two hundred choristers, who had all got up at once. *Stop them. Stop the Bearer.* It was her post. It was what she was there for.
 
 The engineer went by her with the Cantor in his arms, and she did not turn her head. Solenne went by with her wings dragging, and the Inquisitor went by on the end of Solenne's arm.
 
@@ -2922,7 +2922,7 @@ It was Tobiah's mother who had known a man. Vane had gone up to the sixth tier t
 
 She took the thread out. "Is he eating?" she said.
 
-He said that he was. She looked at him for about as long as it takes to read a docket.
+He said that he was. She considered him for about as long as it takes to read a docket.
 
 "Which side is it?" said Thirza Marsh.
 
@@ -2944,7 +2944,7 @@ The fourth time that Vane came in with his face gone numb the child was awake, a
 
 It seemed that she did. She had been told that it was rude to come up on people in the dark, and the dark was where she lived, and so she told the ladders, and the lamps, and the bucket. She had once told the white, her father said, the time she got nearer to it than she should have, in case it had its back to her. She was five, and a half. She asked Vane, very politely, what it was that he had dropped out there.
 
-When he had done he had put a sovereign on the sill, and Joel Sark had looked at the sovereign as he might have at a dead mouse. "Both feet on?" he had said.
+When he had done he had put a sovereign on the sill, and Joel Sark had regarded it as he might have a dead mouse. "Both feet on?" he had said.
 
 "Both feet on," said Vane, and he had felt the fist come out of his belt.
 
@@ -3122,7 +3122,7 @@ It stopped as a horse stops at a wall. The front of it came up, the back of it c
 
 He saw them go. Two men in crimson, falling into the gulf, with their censers still lit on their chains, two little white-gold sparks going down and down through the white toward the peaks two thousand feet below.
 
-The others got up. Behind them, the ones on foot had pulled up short at the overturned cage lying across the walkway, and did not climb it.
+The others got up. Behind them, the ones on foot had pulled up short at the overturned cage lying across the walkway, and did not climb it. After a moment they turned about and went back.
 
 ---
 
@@ -3470,7 +3470,7 @@ The helm came round. It had the alto line in hand, and it did not leave off; but
 
 "I'd come down to him," said Thirza Marsh to Vane. "But I've her to see to." She shifted the child up, and was gruff about it. "You can tell him I said eat."
 
-At the third tier, a woman stepped out onto the walkway in front of the Aegis with a black blanket in her arms, and held it out to Sable. Sable looked at it, and at her, and took it, and put it over the Cantor on top of the black canvas, and the woman stepped back, and the humming went on.
+At the third tier, a woman stepped out onto the walkway in front of the Aegis with a black blanket in her arms, and held it out to Sable, who took it, and put it over the Cantor on top of the black canvas, and the woman stepped back, and the humming went on.
 
 At the second tier, Brenna Corliss stood in the door of her chandlery under the sign that said ROPE in black on black, with the white half of her face turned away from the lamp, and watched them go past, and lifted one hand.
 
@@ -3554,7 +3554,7 @@ He held the *Kestrel* on her heading — north-east, away from the Heights, towa
 
 He thought about it.
 
-Forty, on the seventh and eighth and ninth. And Joel Sark. Two Flambeaux off the chain. Six more in the light. Four of the Unison.
+Forty, on the seventh and eighth and ninth. And Joel Sark. Two Flambeaux at the winch, and two off the chain. Six more in the light. Four of the Unison.
 
 One god, ringing down. Still. Not today.
 

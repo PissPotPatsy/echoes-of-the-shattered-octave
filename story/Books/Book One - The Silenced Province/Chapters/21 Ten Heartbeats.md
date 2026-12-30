@@ -95,7 +95,7 @@ The third and fourth had the sense to go for the rope rather than the deck, and 
 
 Vane looked away. He had the wheel. That was his excuse, and he kept it.
 
-He looked back too soon. The hand was closing on the mesh, not hard, as a child closes its hand on a moth that it means to keep. When it opened, the mask dropped out on to the deck, and it was about the size of a walnut. The machine bent its head and studied its palm. That was the right hand. The left, with the red cloak in it, was straight up over its head, as high as it would go. It had been holding it there the whole time, so that it should not get wet.
+He looked back too soon. The hand was closing on the mesh, not hard, as a child closes its hand on a moth that it means to keep. When it opened, the mask dropped out on to the deck, and it was about the size of a walnut. The machine bent its head and studied its palm. That was the right hand. The left, with the red cloak in it, was straight up over its head, as high as it would go. It had put it up there so that it should not get wet.
 
 ---
 

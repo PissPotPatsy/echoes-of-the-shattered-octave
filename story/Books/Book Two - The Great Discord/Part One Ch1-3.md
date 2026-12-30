@@ -148,7 +148,7 @@ Nineteen sovereigns of Aether-Glass went into a thing out of the Rift and did pr
 
 So she used the boat.
 
-She took Teague by the arm and set the point of the boat-hook against the seacock housing under the sole-boards, and he did not so much as glance at it. He was looking past her at Colm, who was his brother's boy, and at the wet grey fringe going up over Colm's belt, and then he had let the hook hang and started, and he was a strong man and was a stride past her before she had him. She got him by the scruff. She turned his head round, as you would a horse's, until the seacock was what he was looking at, and she held it there. There was no way in the world to tell him why. There was no way to tell him she was sorry, either, and she would have given the coat for it. She felt the cords of his neck working under her palm.
+She took Teague by the arm and set the point of the boat-hook against the seacock housing under the sole-boards, and he did not so much as glance at it. He was looking past her at Colm, who was his brother's boy, and at the wet grey fringe going up over Colm's belt, and then he let the hook hang and started, and he was a strong man and a stride past her before she got him by the scruff. She turned his head round, as you would a horse's, until the seacock was what he was looking at, and she held it there. There was no way in the world to tell him why. There was no way to tell him she was sorry, either, and she would have given the coat for it. She felt the cords of his neck working under her palm.
 
 Then he shut his eyes, and opened them, and set his feet, because Teague had been on the water since he was six.
 

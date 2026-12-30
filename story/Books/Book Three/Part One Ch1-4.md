@@ -92,9 +92,9 @@ Vane brought her in.
 
 The rain was cold.
 
-They went into the curtain at the speed of a walking man and the rain came onto the deck: not falling, but *met*. The ship moved into the standing drops and they burst on her like walking into a fine wet net hung across a lane. It came onto his face and the stitches stung. It came through his coat. It beaded on the envelope and the rigging and ran, and where it ran it moved, and where it moved it began, very slightly, to go faster. He saw it on the rail in front of him: a drop that had burst on the brass and run down it, running faster than water should, faster still. It reached the bottom of the rail and went off the edge of the deck into the dark like a struck spark, with a tiny thin whine, and was gone. He did not hear it hit anything.
+They went into the curtain at the speed of a walking man and the rain came onto the deck: not falling, but *met*. The ship moved into the standing drops and they burst on her, and it was like walking into a fine wet net hung across a lane. It came onto his face and the stitches stung. It came through his coat. It beaded on the envelope and the rigging and ran, and where it ran it moved, and where it moved it began, very slightly, to go faster. He saw it on the rail in front of him: a drop that had burst on the brass and run down it, running faster than water should, faster still. It reached the bottom of the rail and went off the edge of the deck into the dark like a struck spark, with a tiny thin whine, and was gone. He did not hear it hit anything.
 
-All over the ship, the rain was doing that. Running off the rigging and the envelope and the rail in little streaks and whining away into the Valley in every direction, faster and faster, gone. It sounded like a thousand mosquitoes. It sounded like a ship full of wasps.
+All over the ship, the rain was doing that. Running off the rigging and the envelope and the rail in little streaks and whining away into the Valley in every direction, faster and faster, gone. It sounded like a ship full of wasps.
 
 "Keep her slow," he said to Pennick, very quietly.
 
@@ -178,7 +178,7 @@ And Pennick's voice from the tank-cradle, not high now, not flat, but very calm,
 
 He looked.
 
-The tank-cradle was an iron frame amidships the size of a cart, bolted to the deck through the keelson, with the four tanks slung in it on straps and pipes. The Dawnday tank, the new one, was forward. Number two was aft of it on the starboard side, the oldest, the one Pennick called the Grandmother. Vane had seen a tank holed before, over the Woods. It had wept, slow and cobalt, and given them four miles. This one had started to weep in the Valley. There was a hole in the top of it the size of a fist, the copper petalled outward, and out of the hole, with a sound like a kettle the size of a house, the lift-gas was coming.
+The tank-cradle was an iron frame amidships the size of a cart, bolted to the deck through the keelson, with the four tanks slung in it on straps and pipes. The Dawnday tank, the new one, was forward. Number two was aft of it on the starboard side, the oldest, the one Pennick called the Grandmother. Vane had seen a tank holed before, over the Woods. It had wept, slow and cobalt, and given them four miles. This one had started to weep in the Valley. There was a hole in the crown of it the size of a fist, the copper petalled outward, and out of the hole, with a sound like a kettle the size of a house, the lift-gas was coming.
 
 He could see it, faintly, by the starlight: a pale shimmer in the air over the tank. Going up. And he watched it begin, as it went, to go *faster*.
 
@@ -306,7 +306,7 @@ The viaduct.
 
 He looked at it. The great grey arches marching across the Valley floor under the curtain. Each one a hundred and forty feet high at the crown and eighty wide between the piers.
 
-And the guns on the embankment at the east end, pointing up.
+And the guns on the embankment at the north end, pointing up.
 
 He turned the wheel.
 
@@ -544,7 +544,7 @@ He looked up at her.
 
 Vane opened his mouth.
 
-He had known Pennick for two years, and he had seen the letter burned in the horn of that knife every day of them. He had hired him off the dock at Stillwater Landing for two sovereigns a month and his keep, because he had stood at the foot of the gangway talking to the *Kestrel*'s lift-tanks as if they could hear him, and Vane had liked that. Pennick had slept in the tank-cradle. He had named the tanks. He had called Vane *Captain* every single time he spoke to him, even drunk, even the night in Fortis when Vane had been so drunk he could not stand and Pennick had carried him up the ladder.
+He had known Pennick for two years, and he had seen the two letters burned in the horn of that knife every day of them. He had hired him off the dock at Stillwater Landing for two sovereigns a month and his keep, because he had stood at the foot of the gangway talking to the *Kestrel*'s lift-tanks as if they could hear him, and Vane had liked that. Pennick had slept in the tank-cradle. He had named the tanks. He had called Vane *Captain* every single time he spoke to him, even drunk, even the night in Fortis when Vane had been so drunk he could not stand and Pennick had carried him up the ladder.
 
 He did not know his first name. He had never asked.
 
@@ -712,7 +712,7 @@ It was Lyra's string, the one she had made in the Reach a lifetime ago to measur
 
 She showed it to Lyra.
 
-Lyra looked at the string, and then at his throat. Her eyes went to the place where the cyan came up under the skin along the collarbone, and stop, and go on to the thread of green. The thread had come into the glass out of the drowned bell of Wendmere and lain along the bone for two weeks like a vein of copper in a rock. Since the Valley it had run right up to the edge, to the place where the glass ended and the skin began, as if it were looking for a way out.
+Lyra looked at the string, and then at his throat. Her eyes went to the place where the cyan came up under the skin along the collarbone, and stopped, and went on to the thread of green. The thread had come into the glass out of the drowned bell of Wendmere and lain along the bone for two weeks like a vein of copper in a rock. Since the Valley it had run right up to the edge, to the place where the glass ended and the skin began, as if it were looking for a way out.
 
 She took the slate off her neck and wrote on it. She held it up so that he could see.
 
@@ -2085,7 +2085,7 @@ Lyra was across the fire with the baby. Bridie Cole was asleep. Fen was talking 
 
 Sable turned to a new page.
 
-She had kept books for longer than she could remember. For the Veil, for the Office, for herself. In all that time she had written down the deaths of nine civilizations and seventy-four thousand names, and the routing of the residuals, and the forty-seven of the morning before. She had written in the voice the Veil taught and the Office perfected. The voice in which things are recorded, and nothing is done. *Disposed of. Taken by the quiet. Returned. Broken. No further entry is required.* The voice of a sentence with no one in it.
+She had kept books for longer than she could remember. For the Veil, for the Office, for herself. In all that time she had written down the deaths of nine civilisations and seventy-four thousand names, and the routing of the residuals, and the forty-seven of the morning before. She had written in the voice the Veil taught and the Office perfected. The voice in which things are recorded, and nothing is done. *Disposed of. Taken by the quiet. Returned. Broken. No further entry is required.* The voice of a sentence with no one in it.
 
 She mended the pen, which did not need it.
 

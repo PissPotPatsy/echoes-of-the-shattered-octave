@@ -287,7 +287,7 @@ The man with the wedding ring and the scar through his eyebrow was the fifth. He
 
 "The next one," she told him. She had hardly any voice to do it with. "You're on the next one."
 
-The cage went up. After a while the bell rang for the next, and the next did not come, because the winch-house had already been cleared. Kaelen rang back. He rang until the cord came down on his shoulders. Then he took the nearest man to the foot of the service-ladder and put his hands to it. The man took hold of the first rung, and let go of it, and took hold of the first rung.
+The cage went up. Kaelen gave it as long as he could, and rang for the next, and the next did not come, because the winch-house had already been cleared. He rang until the cord came down on his shoulders. Then he took the nearest man to the foot of the service-ladder and put his hands to it. The man took hold of the first rung, and let go of it, and took hold of the first rung.
 
 Eight men stood along the pumps with their hands held a little out from their sides. The boards were shaking. One of the long iron handles had begun to lift, by itself, with whatever was coming up underneath it. The man with the wedding ring watched it go. Then he turned round and took hold of it, and leaned, and it went down; and the man across from him took hold of the other end. Somebody had to hold it. One after another, down the line, they turned back to the handles. Up and down. Up and down.
 

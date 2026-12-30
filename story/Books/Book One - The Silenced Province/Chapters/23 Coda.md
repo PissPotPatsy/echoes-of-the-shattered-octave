@@ -79,7 +79,7 @@ The lamp hissed.
 
 ---
 
-Lyra Ashgrove opened her mouth to reach for the chalk.
+Lyra Ashgrove opened her mouth, out of habit, and reached for the chalk.
 
 And her voice came back.
 
@@ -217,13 +217,13 @@ It is the first mistake a pupil makes. It would have set the teeth on edge of an
 
 She went up again, and waited.
 
-She watched it try. The crawling edge of it leaned in over the lamplight and drew back. It was a mouth, and it went toward a voice; but there was one thing it went to harder, and that was the place where its own voice ought to have been and was not. At the third entry it came in. It came a fifth below, warm and hoarse, a little late, as he always was, and it came over the lamps to do it, and it was standing in front of her.
+She watched it try. The crawling edge of it leaned in over the lamps they had set round her, and drew back. It was a mouth, and it went toward a voice; but there was one thing it went to harder, and that was the place where its own voice ought to have been and was not. At the third entry it came in. It came a fifth below, warm and hoarse, a little late, as he always was, and it came over the lamps to do it, and it was standing in front of her.
 
 *Now*, she thought. *Kael.*
 
 Nothing came.
 
-She could see him. She could see him through its shoulder. He had got six yards into his run, and nine feet of bronze had stepped out from between the willows and stood in his way. It had its hand shut on the glass arm above the elbow. There were two people singing in that clearing, and there was a man running at one of them with his fist up, and it had been told what to do about that a long time ago.
+She could see him. She could see him through its shoulder. He had gone round by the trees while it sang, and he had got six yards into his run, and nine feet of bronze had stepped out from between the willows and stood in his way. It had its hand shut on the glass arm above the elbow. There were two people singing in that clearing, and there was a man running at one of them with his fist up, and it had been told what to do about that a long time ago.
 
 Kaelen pulled, once, and his ribs folded him over it. He did not shout. If he shouted the thing would go. He looked at her across the wet moss, and she saw that he had no more idea what to do than she had.
 

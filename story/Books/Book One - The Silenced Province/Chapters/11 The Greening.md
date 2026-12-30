@@ -111,15 +111,15 @@ She had heard it from the top and not believed it. Nobody was screaming. Everybo
 
 Lewin Tilling was in his own doorway with a chair in his arms. He had been getting the furniture out. The sill had come up through the sole of his left boot, and he had not put the chair down, because there was nowhere to put it. Over the way Peg Underhay knelt at her washtub with both arms in it to the elbow and the staves grown shut on them. There was water all down the step, and she was apologising for the wet. At an upper window somebody was tapping on the glass with a fingernail, patiently, as you tap to let the night-hummer know that you are up.
 
-Eight feet. Lyra could feel the edge of it moving with her like the hem of a skirt. If she kept to the gutter she would reach neither side. And the green was standing in at the top of the lane, behind the last of the line, so that she could go down it once, and out at the bottom by the dye-works steps, and that would be all.
+Eight feet. Lyra could feel the edge of it moving with her like the hem of a skirt. If she kept to the gutter she would reach neither side. And the green was already in at the top of the lane, behind the last of the line, so that she could go down it once, and out at the bottom by the dye-works steps, and that would be all.
 
-There were nineteen children in the Hollow. She had been at the births of six of them. Fourteen lived on the left.
+There were nineteen children in the Hollow, and one of them was on a ship. She had been at the births of six of them. Thirteen lived on the left.
 
 She went to the left.
 
 *Down. Go back.* The sill let go of Lewin Tilling by about an inch. Rooke was already on his knees with the hush-saw.
 
-"I've no drops," he told him. He said it to every one of them, that day, and he looked at them while he said it. "I've none left. Bite on your sleeve."
+"I've no mute-drops," he told him. He said it to every one of them, that day, and he looked at them while he said it. "I've none left. Bite on your sleeve."
 
 Tilling had his arms full. He bit on the chair. The felt had come off the saw, and without it the blade sang, a high clear wet note, and it went through at the ankle in nine strokes. Tilling took his teeth out of the chair-back. "Much obliged to you, sir," he said. The foot stayed where it was on the step, in its boot. It had put out two leaves before they were past the window.
 
@@ -139,9 +139,9 @@ Rooke had stopped. He knelt on a step with the saw across his knees and watched 
 
 She went in five times. She came out with four.
 
-After that it went quiet, from the top. There had been a murmur all down the right side, and it stopped at the tannery wall, and then it stopped at the house below. It came down the lane beside them a door at a time. The tapping left off. By the time Lyra could smell the river there was only one voice over there, low and rusty and in no hurry, and it was not asking for anything. Orla Hale was humming the harvest home.
+After that it went quiet, from the top. There had been a murmur all down the right side, and it stopped at the first house, and then it stopped at the next. It came down the lane beside them a door at a time. The tapping left off. By the time Lyra could smell the river there was only one voice over there, low and rusty and in no hurry, and it was not asking for anything. Orla Hale was humming the harvest home.
 
-Lyra kept her face to the left. She had promised, and there was a line of sixty people with their hands on one another's shoulders, and the front of it was hers.
+Lyra kept her face to the left. She had promised, and there was a line of people with their hands on one another's shoulders, and the front of it was hers.
 
 ---
 
