@@ -31,6 +31,13 @@ P = {
                                    [(290, 720), (330, 720), (334, 750), (352, 780), (348, 806), (320, 806), (302, 790), (294, 770)],
                                    [(102, 720), (114, 720), (115, 778), (120, 783), (113, 798), (107, 797), (104, 783), (106, 778)]]],
                lines=[(101, 200, 109, 790, 10)], fg=[[(226, 230), (262, 230), (262, 720), (232, 720)]], flame=[(82, 10, 125, 146)]),
+  # Phase 228: the slag-ghast (570 x 993; story of it in the phase's record). His ground is grey and so is he: his outline is drawn by hand
+  'slagghast': dict(h=170, ext='.png', pale=(158, 200), holes=60, feet=[800, [[(224, 795), (306, 795), (302, 850), (299, 890), (299, 922), (268, 940), (240, 951), (212, 950), (191, 941), (192, 925), (214, 905), (232, 884), (228, 850)],
+                                                    [(338, 795), (424, 795), (419, 850), (411, 888), (436, 932), (441, 947), (420, 957), (378, 956), (368, 934), (350, 918), (351, 890), (344, 850)],
+                                                    [(144, 795), (160, 795), (175, 944), (170, 954), (158, 954), (151, 945)]]],
+                    lines=[(107, 320, 162, 930, 20)],
+                    fg=[[(60, 280), (140, 272), (142, 298), (68, 310)],
+                        [(260, 130), (268, 113), (268, 97), (276, 83), (300, 68), (318, 63), (326, 65), (349, 75), (364, 91), (374, 107), (364, 122), (369, 134), (364, 150), (352, 160), (350, 176), (385, 192), (424, 216), (446, 222), (456, 250), (458, 275), (459, 300), (461, 330), (465, 362), (479, 377), (478, 430), (476, 490), (460, 490), (440, 430), (430, 385), (412, 350), (400, 345), (385, 285), (268, 285), (246, 308), (232, 333), (219, 352), (213, 372), (209, 388), (172, 402), (142, 412), (140, 382), (160, 358), (186, 345), (190, 318), (206, 280), (206, 238), (216, 220), (250, 206), (284, 188), (300, 180), (292, 168), (282, 152), (280, 136)]]),
   'nineteen': dict(h=160, alpha=True),   # Phase 223: it comes with its own ground cut away (nineteen-mix.py)
 }
 
@@ -45,7 +52,7 @@ def cut_alpha(name, o):   # a painting that is cut out already: its haze is kept
 
 def cut(name, o):
     if o.get('alpha'): return cut_alpha(name, o)
-    im = cv2.imread(os.path.join(HERE, 'src', name + '.jpg')); h, w = im.shape[:2]
+    im = cv2.imread(os.path.join(HERE, 'src', name + o.get('ext', '.jpg'))); h, w = im.shape[:2]
     lab = cv2.cvtColor(cv2.GaussianBlur(im, (3, 3), 0), cv2.COLOR_BGR2LAB).astype(float)
     e = np.concatenate([lab[:, 4:26], lab[:, w - 26:w - 4]], 1); bg = cv2.GaussianBlur(np.median(e, 1).reshape(h, 1, 3), (1, 41), 0)
     d = np.sqrt((((lab - bg) * [0.55, 1.5, 1.5]) ** 2).sum(2))
@@ -64,6 +71,10 @@ def cut(name, o):
     row, polys = o['feet']; f = np.zeros_like(a); cv2.fillPoly(f, [np.array(q, np.int32) for q in polys], 1); a[row:] = f[row:]
     if 'red' in o: q = im[o['red']:row].astype(int); a[o['red']:row] &= ((q[..., 2] - q[..., 1] > 18) | (f[o['red']:row] > 0) | (line[o['red']:row] > 0) | (hand[o['red']:row] > 0)).astype(np.uint8)   # above the feet: the shadow behind a red hem is grey
     for q in o.get('bg', []): cv2.fillPoly(a, [np.array(q, np.int32)], 0)
+    if 'pale' in o:   # what a hand-drawn outline took in of the pale ground, eaten back from the edge (lighter than this, right of this column: the hammer's steel is as light); and pinholes shut
+        g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
+        for _ in range(9): a[(a > 0) & (cv2.erode(a, np.ones((3, 3), np.uint8)) == 0) & (g > o['pale'][0]) & (np.arange(w) > o['pale'][1]) & (np.ptp(im.astype(int), 2) < 40)] = 0
+        c, l, st, _ = cv2.connectedComponentsWithStats(1 - a, connectivity=4); a[np.isin(l, [i for i in range(1, c) if st[i, 4] < o['holes']])] = 1
     c, l, st, _ = cv2.connectedComponentsWithStats(a, connectivity=8); big = st[1:, 4].max(); a = np.isin(l, [i for i in range(1, c) if st[i, 4] > big * 0.004]).astype(np.uint8)
     ys, xs = np.where(a); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1; H = o['h']; k = H / (y1 - y0); W = round((x1 - x0) * k)
     A = a[y0:y1, x0:x1].astype(np.float32); al = cv2.resize(A, (W, H), interpolation=cv2.INTER_AREA)
@@ -79,7 +90,7 @@ def cut(name, o):
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'cut'); os.makedirs(out, exist_ok=True); ims = []
     for n, o in P.items(): s = cut(n, o); cv2.imwrite(os.path.join(out, n + '.png'), s); ims.append(s)
-    z = 4; sheet = np.full((160 * z + 40, sum(i.shape[1] * z + 20 for i in ims), 3), (70, 64, 58), np.uint8); x = 10
+    z = 4; sheet = np.full((max(i.shape[0] for i in ims) * z + 40, sum(i.shape[1] * z + 20 for i in ims), 3), (70, 64, 58), np.uint8); x = 10
     for s in ims:
         b = cv2.resize(s, None, fx=z, fy=z, interpolation=cv2.INTER_NEAREST); r = sheet[20:20 + b.shape[0], x:x + b.shape[1]]; k = b[..., 3:] > 0; r[:] = np.where(k, b[..., :3], r); x += b.shape[1] + 20
     cv2.imwrite(os.path.join(out, 'sheet.png'), sheet)

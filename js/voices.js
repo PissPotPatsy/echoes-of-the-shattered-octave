@@ -209,6 +209,7 @@ const VOICES = (() => {
     bosun:       { f0: 98,  fs: 0.9,  style: 'brass' },
     dirge:       { f0: 132, fs: 1.0,  style: 'multi' },
     warden:      { style: 'silent' },                      // (Phase 225, the owner, 25 Dec 2026) marble: it knocks and grinds (js/audio.js), and only its fork rings
+    slagghast:   { style: 'silent' },                      // (Phase 228) no line in any book gives them a voice
     deacon:      { style: 'silent' },                      // (Phase 224) his mouth is bound, and he cut out his own tongue
     outrider:    { f0: 126, fs: 0.94, style: 'brass' },
     captain:     { f0: 110, fs: 0.92, style: 'brass' },

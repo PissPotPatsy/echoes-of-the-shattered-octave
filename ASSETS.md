@@ -302,6 +302,12 @@ Phase 225: the Wearer painted new, as the book has it: made of air, stooped, wit
 |---|---|---|---|
 | `wearer` (and `_w1`, `_w2`, `_a1`, `_a2`), `wearer_solid` in js/assets.js | SpriteCook, reworked by our own tools; the source is `tools/art/wearer/wearer-raw.png` | outputs' licence unverified | in use |
 
+Phase 228: the slag-ghast painted (World Bible, Volume II, l.501). One picture made on the owner's Hugging Face (the Z-Image-Turbo Space, seed 77120, 28 Dec 2026), its seams turned to coal-red by hand; chosen by him of three on 29 Dec 2026. Kept as `tools/art/foes221/src/slagghast.png`; cut out by `cut.py`, his back put together out of his own front by `slagghast-back.py`, put in by `bake.js still slagghast` and `bake.js poses slagghast`. The crew's six tools in his hand, and the red in the cracks, are drawn by the code (`js/figs228.js`).
+
+| Files | Source | Licence | Status |
+|---|---|---|---|
+| `slagghast` (and `_w1`, `_w2`, `_a1`, `_a2`), `slagghast_big`, `slagghast_back` in js/assets.js | made with a picture-making tool, chosen by the owner | outputs' licence unverified | in use |
+
 ## App icons (assets/icons/, desktop/build/)
 
 | Files | Source | Licence | Status |

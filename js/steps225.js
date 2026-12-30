@@ -104,7 +104,7 @@ const STEPS225 = (() => {
   const SPRITES = {
     hound: 'pads', p92_bleachhound: 'pads', legionnaire: 'plate', p100_stray: 'plate', golem: 'golem', aegis: 'aegis', warden: 'marble',
     proctor: 'folk',                                               // oilcloth and a quiet trade
-    marine: 'boots', outrider: 'boots', captain: 'boots', bosun: 'loaded', pressman: 'loaded', hushwarden: 'loaded',   // a hand-press on his back; an iron bell on a staff
+    marine: 'boots', outrider: 'boots', captain: 'boots', bosun: 'loaded', pressman: 'loaded', hushwarden: 'loaded', slagghast: 'loaded',   // a hand-press on his back; an iron bell on a staff
     weaverling: 'claws', briarsprite: 'claws', broodmother: 'brood', weaver: 'weaver', requiem: 'shroud', drowned: 'drowned', ln17_hollow: 'hollow',
     miredrone: 'wallow', fretcrawler: 'shell', p85_flintback: 'bigshell', p22_woolwight: 'fleece', p22_lambkin: 'twig', p22_oldfleece: 'greatfleece',
     p92_lamplighter: 'robe', p95_sant: 'robe', p95_flambeau: 'robe', flambeau: 'robe', p94_nineteen: 'haul',
