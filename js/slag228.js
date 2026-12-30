@@ -74,10 +74,10 @@ const SLAG228 = (() => {
   const heat = (e) => (!kindOf(e) || e.dead || e.m228s ? 0 : e.m228h == null ? B.rest : e.m228h);
   function show(e) {
     if (!alive(e) || e.stun > 0) return null; const o = doing(e);
-    if (!o ? e.state === 'chase' : o.k === 'count') return { mv: 'count', u: isGuest() || e.m228b ? clamp((phase() - 1) / 2.5, 0, 1) : 0 }; if (!o) return null;   // a pull at One, at Two and at Three, whether he stands or comes on (js/figs228.js)
+    if (!o ? e.state === 'chase' : o.k === 'count') return { mv: 'count', u: (isGuest() ? o : e.m228b) ? clamp((phase() - 1) / 2.5, 0, 1) : 0 }; if (!o) return null;   // a pull at One, at Two and at Three, whether he stands or comes on (js/figs228.js)
     return { mv: o.k, u: clamp(o.t / (o.k === 'offer' ? 0.7 : o.dur), 0, 1) };
   }
-  const code = (e) => { const o = alive(e) && !(e.stun > 0) ? doing(e) : null; return o ? L.indexOf(o.k) + 1 : 0; };
+  const code = (e) => { const o = alive(e) && !(e.stun > 0) ? doing(e) : null; return o ? L.indexOf(o.k) + 1 : alive(e) && !(e.stun > 0) && e.state === 'chase' && e.m228b ? L.indexOf('count') + 1 : 0; };   // (he keeps the count as he comes on too; with no count sent, the guest's page leaves the hammer at rest)
   function heard(e, n) { const k = L[n - 1] || null, f = e._m228g; if (!k) e._m228g = null; else if (!f || f.k !== k) e._m228g = { k, T0: ANIM.T }; }
   function face(e, a, dt) { const was = Number.isFinite(e.m222f) ? e.m222f : a; e.m222f = dt == null ? normAng(a) : normAng(was + clamp(normAng(a - was), -4 * dt, 4 * dt)); e.gaze = e.m222f; }
 
