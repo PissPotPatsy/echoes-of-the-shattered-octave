@@ -32,7 +32,8 @@ TABLE = {
     neck=[(52, 46), (81, 46), (81, 54), (76, 61.4), (68, 66), (62, 65), (55, 60)],
     shawl=[(55, 45), (51, 46), (45, 48), (38, 55), (30, 59), (24, 67), (20, 76), (17, 86), (14, 92), (15, 98), (19, 99), (20, 93), (30, 92), (40, 89.6), (50, 88.4), (57, 87.2), (54.4, 97), (53.6, 112), (54, 126), (55.6, 131), (60, 136), (62, 134), (62.4, 127), (65, 122), (65, 108), (64, 97), (66, 89), (69, 96), (71, 105), (71, 118), (74, 125.6), (76, 121), (76.6, 110), (79, 100), (77, 91), (75, 86.6), (84, 88), (94, 92.4), (104, 94), (112, 98), (116, 104), (118, 101), (116, 92), (115, 80), (109, 69), (103, 60.6), (95, 55), (87, 47), (77, 44.6), (77, 48), (81, 52), (79.6, 57), (74, 65), (68.4, 76), (62, 76), (59, 71), (54, 63), (52, 56), (52, 50), (55, 47)],
     shawlBack=[(55, 44), (47, 47), (38, 55), (30, 59), (24, 67), (20, 76), (17, 86), (14, 92), (15, 98), (26, 105), (40, 122), (54, 140), (66, 152), (78, 140), (92, 122), (106, 106), (117, 102), (116, 92), (115, 80), (109, 69), (103, 60.6), (95, 55), (86, 47), (77, 44)],
-    folds=[(59, 84), (52, 94), (45, 104), (41, 114), (41, 124), (46, 131), (55, 135), (66, 136), (77, 134.6), (86, 130), (91, 122), (90, 112), (85, 102), (78, 93), (71, 84)],
+    folds=[[(40, 86), (58.6, 84), (60.6, 100), (60, 120), (61.6, 134), (58, 143), (53, 151), (49, 146), (46.6, 134), (43, 124), (39.6, 112), (38, 98)], [(73, 84), (92, 86), (94, 98), (92.4, 111), (88.6, 122), (85.4, 131), (82, 142), (77, 146.6), (73, 138), (70.6, 128), (71.6, 112), (71, 98)]],   # her hands gone into the shawl: its two ends, over the forearms
+    
     woolPatch=(27, 77, 55, 88), clothPatch=(39, 92, 53, 116),
     bodice=[(56, 50), (50, 56), (42, 60), (37.4, 66), (36.6, 76), (37.4, 92), (38.6, 108), (41, 121), (39, 128), (94, 128), (91.4, 121), (93.6, 108), (94.6, 92), (95.4, 76), (94.6, 66), (90, 60), (82, 56), (76, 50)],
     waist=119, band=[(41, 119), (91, 119), (98, 138), (34, 138)], overSkirt=[(51, 118), (80, 118), (78, 134), (70, 140), (56, 139)],   # (what lies over the front of the skirt: the ends of the shawl and their shadow)
@@ -44,8 +45,8 @@ TABLE = {
   'lyra_coat': dict(
     of='394ab92e', middle=86.4,
     head=[(60, 0), (116, 0), (116, 46), (112, 54), (106.4, 66.6), (100, 66.4), (97.6, 58), (96, 60), (90, 65), (85.6, 66), (80, 61), (75, 56), (74.6, 66), (66, 66), (61, 55)],
-    hair=[(62, 20), (111, 20), (112, 52), (107, 66), (98, 76), (86, 79), (75, 76), (66, 66), (61, 54)], hairPatch=(77, 2, 98, 8),
-    eyes=((79.4, 24.6), (92.6, 24)), mouth=(86.4, 38), chin=47.4, mark=(93, 51.4, 3.2),                                                     # mark: where the wire was, "under her jaw"
+    hair=[(70, 8), (66.4, 17), (63.4, 27), (61.6, 38), (61, 54), (66, 66), (75, 76), (86, 79), (98, 76), (107, 66), (112, 52), (111.4, 40), (109, 29), (105.6, 19), (102, 9)], hairPatch=(77, 2, 98, 8),
+    eyes=((79.4, 24.6), (92.6, 24)), mouth=(86.4, 38), chin=47.4, mark=(93, 51.4, 3.2), strands=(([(70, 40), (74, 62), (70.4, 82)], 6.4), ([(67, 46), (66.4, 62), (68.6, 74)], 5), ([(101.6, 42), (99.4, 60), (102.4, 77)], 5.4), ([(106, 46), (107.6, 66), (104.4, 87)], 6)),                                                     # mark: where the wire was, "under her jaw"
     neck=[(75, 50), (97, 50), (97, 58), (88, 67), (85, 66), (76, 58)],
     sleeves={'R': [(0, 60), (52, 60), (46.4, 76), (43, 92), (43, 112), (41.6, 132), (40.4, 153), (31, 172), (0, 192)], 'L': [(171, 60), (120, 60), (127, 76), (130, 92), (131, 112), (132.4, 132), (133.4, 153), (143, 176), (171, 196)]},
     hands={'R': [(0, 164), (9, 163.4), (14, 166.4), (19.8, 170), (21, 190), (0, 190)], 'L': [(150.6, 171), (157.6, 164), (164, 162.6), (171, 163), (171, 192), (150, 192)]},
@@ -147,20 +148,38 @@ def find(I, at, dx, dy):   # the darkest small spot near a place: an eye, or the
 def faces(I, m, t, d):
     """her face as it is when she sings, hums, is in pain, and looks down: the painted one, with the jaw let down, the mouth open, the lids shut"""
     E = [find(I, e, 3, 3) for e in t['eyes']]; X0, Y0 = t['mouth'][0], find(I, t['mouth'], 1, 4)[1]; chin = t['chin'] + (Y0 - t['mouth'][1]); y, x = grid(m.shape); print(d, 'eyes', np.round(E, 1).tolist(), 'mouth', round(X0, 1), round(Y0, 1))
-    skin = cv2.GaussianBlur(I, (0, 0), 2)[int((Y0 + 5) * S), int(X0 * S)]; lips = cv2.GaussianBlur(I, (0, 0), 1.2)[int((Y0 + 1.4) * S), int(X0 * S)] * 0.86; dark = skin * f32([0.2, 0.16, 0.26]); r = poly(m.shape, [(X0 - 13.4, E[0][1] - 5), (X0 + 13.4, E[0][1] - 5), (X0 + 11.6, chin - 3), (X0 + 10, chin + 7), (X0 - 10, chin + 7), (X0 - 11.6, chin - 3)]) & m
-    for name, jaw, shut, om in (('sing', 2.6, 0, (3.5, 2.7)), ('hum', 0.7, 0.85, (2.6, 0.9)), ('pain', 1.6, 1, (4.0, 1.8)), ('down', 0, 0.6, None)):
+    skin = cv2.GaussianBlur(I, (0, 0), 2)[int((Y0 + 5) * S), int(X0 * S)]; lips = cv2.GaussianBlur(I, (0, 0), 1.2)[int((Y0 + 1.4) * S), int(X0 * S)] * 0.86; dark = skin * f32([0.17, 0.19, 0.4]); r = poly(m.shape, [(X0 - 13.4, E[0][1] - 5), (X0 + 13.4, E[0][1] - 5), (X0 + 11.6, chin - 3), (X0 + 10, chin + 7), (X0 - 10, chin + 7), (X0 - 11.6, chin - 3)]) & m
+    for name, jaw, shut, om in (('sing', 3.0, 0.12, (2.35, 3.0)), ('hum', 0.6, 0.85, (2.3, 0.7)), ('pain', 1.2, 1, (3.0, 1.2)), ('down', 0, 0.6, None), ('whistle', 0.5, 0.3, (1.15, 0.95))):
         J = I.copy()
         if jaw: w = np.sqrt(np.clip(1 - ((x - X0) / 15) ** 2, 0, 1)); ny = np.where((y > Y0) & (y < chin + 7), y - jaw * w * np.where(y < chin, 1, np.clip(1 - (y - chin) / 7, 0, 1)), y); J = cv2.remap(J, f32(x * S), f32(ny * S), cv2.INTER_LINEAR)
-        if om: hw, hh = om; q = ((x - X0) / hw) ** 2 + ((y - Y0 - hh * 0.75) / hh) ** 2; a = (np.clip(1.75 - q, 0, 0.6) / 0.6 * 0.55)[..., None]; J = J * (1 - a) + lips * a; a = np.clip((1.12 - q) / 0.3, 0, 1)[..., None]; J = J * (1 - a) + dark * a
+        if om:   # not a hole: an opening with soft edges, the dark of it warm, taller than it is wide when she sings, the upper lip lifted off a line of teeth
+            hw, hh = om; cy = Y0 + hh * 0.72; q = np.sqrt((np.abs(x - X0) / hw) ** 2.2 + (np.abs(y - cy) / hh) ** 2.2); rim = (bell(q - 1.32, 0.34) * 0.5)[..., None]; J = J * (1 - rim) + lips * rim; a = np.clip((1.1 - q) / 0.35, 0, 1)[..., None]; deep = dark * (1 + 0.5 * np.clip((y - cy) / hh, 0, 1))[..., None]; J = J * (1 - a) + deep * a
+            if name == 'sing': te = (np.clip(1 - np.abs(x - X0) / (hw * 0.8), 0, 1) ** 0.4 * bell(y - cy + hh * 0.62, 0.55) * a[..., 0] * 0.95)[..., None]; J = J * (1 - te) + skin * f32([1.5, 1.32, 1.16]) * te
+            if name == 'whistle': pu = (bell(np.abs(x - X0) - 3.1, 0.7) * bell(y - Y0, 2.0) * 0.24)[..., None]; J = J * (1 - pu)
         for ex, ey in E if shut else []: a = (np.clip((1.25 - ((x - ex) / 5) ** 2 - ((y - ey) / 2.7) ** 2) / 0.45, 0, 1) * shut)[..., None]; lid = (I[int((ey - 5.6) * S), int(ex * S)] + I[int((ey + 5) * S), int(ex * S)]) / 2; J = J * (1 - a) + lid * (0.9 - 0.12 * (y - ey) / 2.7)[..., None] * a; J = J * (1 - 0.72 * (bell(y - ey - 1.5 + 0.05 * (x - ex) ** 2, 0.62) * (np.abs(x - ex) < 4.4) * shut))[..., None]
         put('f_' + name + d, J, r, rim=1)
     return E, (X0, Y0)
 
 
 def hair(shape, t, d):   # her hair from behind, in the colour of the hair in front: put up in a knot, or combed out
-    y, x = grid(shape); c = patch(d['I'], t['hairPatch']).reshape(-1, 3); c = c[np.argsort(c.sum(1))[:len(c) * 3 // 4]].mean(0); mid = t['middle']; n = 0.5 + 0.28 * np.sin(x * 2.1 + 2.3 * np.sin(y / 17 + x / 5)) + 0.22 * np.sin(x * 0.62 + 1.7 * np.sin(y / 23 + x / 9)); l = 0.68 + 0.22 * n + 0.8 * bell(y - 9 - 0.012 * (x - mid) ** 2, 6) * (0.6 + 0.4 * n)
-    if 'bun' in t: bx, by, rx, ry = t['bun']; q = np.hypot((x - bx) / rx, (y - by) / ry); l = np.where(q < 1, np.clip(1.15 - q * 0.7, 0, 2) * (0.95 + 0.34 * np.sin(np.arctan2(y - by, x - bx) * 3 + q * 9)), np.where(q < 1.14, l * 0.45, l))
+    y, x = grid(shape); c = patch(d['I'], t['hairPatch']).reshape(-1, 3); c = c[np.argsort(c.sum(1))[:len(c) * 3 // 4]].mean(0); mid = t['middle']; rs = np.random.RandomState(7)
+    n = cv2.GaussianBlur(f32(rs.normal(0, 1, shape[:2])), (0, 0), sigmaX=1.5, sigmaY=34); n = n / n.std(); w = x + 1.5 * np.sin(y / 15 + x / 7) + 0.8 * np.sin(y / 6.5 + x / 3); n = cv2.remap(f32(n), f32(w * S), f32(y * S), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); lock = np.sin(w * 0.42) * 0.5 + np.sin(w * 0.23 + 1) * 0.5   # locks, and in them hairs: no two alike, and none straight
+    l = 0.8 + 0.1 * n + 0.12 * lock + 0.62 * bell(y - 9 - 0.012 * (x - mid) ** 2, 6) * (0.7 + 0.15 * n)
+    if 'bun' in t: bx, by, rx, ry = t['bun']; q = np.hypot((x - bx) / rx, (y - by) / ry); l = np.where(q < 1, np.clip(1.15 - q * 0.6, 0, 2) * (0.95 + 0.16 * np.sin(np.arctan2(y - by, x - bx) * 2 + q * 7) + 0.07 * n), np.where(q < 1.14, l * 0.45, l))
     return l[..., None] * c
+
+
+def ends(shape, t, base, seed):   # where combed hair stops: a lock here lower than the one beside it, each to a point
+    y, x = grid(shape); rs = np.random.RandomState(seed); e = np.full(shape[1], -1e9, np.float32); X = np.arange(shape[1]) / S
+    for cx in np.arange(t['middle'] - 32, t['middle'] + 32, 4.6): cx = cx + rs.uniform(-1.4, 1.4); w = rs.uniform(2.6, 4.4); e = np.maximum(e, base(cx) + rs.uniform(-6.5, 5) - 7.0 * np.abs((X - cx) / w) ** 1.7)
+    return (y < np.maximum(e[None, :], base(x) - 9)).astype(np.uint8)
+
+
+def crown(I, t, a, b):
+    """the top of her head, seen from above: the parting from the brow back, the hair drawn down to either side of it. a, b: half its width and its length"""
+    h, w = int(2 * b + 2) * S, int(2 * a + 2) * S; y, x = grid((h, w)); x = x - a - 1; y = y - b - 1; c = patch(I, t['hairPatch']).reshape(-1, 3); c = c[np.argsort(c.sum(1))[:len(c) * 3 // 4]].mean(0); q = np.hypot(x / a, y / b); rs = np.random.RandomState(3); front = np.clip((y + b * 0.15) / (b * 0.6), 0, 1); u = y * 0.8 + 0.055 * x * x * np.sign(-1) + 0.6 * np.sin(x * 0.5)
+    n = cv2.GaussianBlur(f32(rs.normal(0, 1, 4096)), (0, 0), 3).ravel(); n = n / n.std(); n = n[(np.abs(u * 14 + (x > 0) * 900) % 4096).astype(int)]; l = (0.92 + 0.13 * n + 0.6 * bell(q - 0.55, 0.2) * (0.7 + 0.2 * n)) * (1 - 0.35 * np.clip(q - 0.75, 0, 1) * 4 * 0.5); I2 = l[..., None] * c
+    skin = patch(I, (t['mouth'][0] - 4, 13, t['mouth'][0] + 4, 17)).mean((0, 1)); pa = (bell(x + 0.25 * np.sin(y * 0.7), 0.55) * front * 0.7)[..., None]; return I2 * (1 - pa) + skin * 0.75 * pa, (q < 1).astype(np.uint8)
 
 
 def white(rgb, m, wool):   # the same folds in the white of the shift: how light each place is spread over all of it, and the tooth of the wool kept
@@ -173,7 +192,7 @@ if look: os.makedirs(look, exist_ok=True)
 A, a = painting('lyra', look); t = TABLE['lyra']; sh = a.shape; y, x = grid(sh); W0 = sh[1] // S
 shawl = poly(sh, t['shawl']) & a; head = poly(sh, t['head']) & a; arm = {k: poly(sh, p) & a & (1 - shawl) for k, p in t['arms'].items()}; body = a & (1 - shawl) & (1 - head) & (1 - arm['R']) & (1 - arm['L'])
 put('headA', A, head); put('shawl', A, shawl, rim=0.8); EYES, LIPS = faces(A, head, t, 'A')
-hm = poly(sh, t['hair']) & head; hm |= poly(sh, [(48, 30), (82, 30), (77, 42), (54, 42)]); put('headAr', np.where(hm[..., None] > 0, hair(sh, t, dict(I=A)), cv2.GaussianBlur(A, (0, 0), 4) * 0.8), head | hm)
+hm = poly(sh, t['hair']) & head; hm |= poly(sh, [(48, 30), (82, 30), (77, 42), (54, 42)]); put('crownA', *crown(A, t, 20.6, 19)); put('headAr', np.where(hm[..., None] > 0, hair(sh, t, dict(I=A)), cv2.GaussianBlur(A, (0, 0), 4) * 0.8), head | hm)
 # her bodice, whole: its line at the shoulders is under the shawl; drawn in at the band, full over the breast, gathered a little under the yoke
 bod = poly(sh, t['bodice']); m0, fine = tooth(A, t['clothPatch'], sh, 5); u = (x - t['middle'] - 0.2) / 28; w = t['waist']
 form = 1.12 - 0.42 * np.abs(u + 0.18) ** 1.8 + 0.1 * bell(y - w + 35, 11) * bell(np.abs(u) - 0.42, 0.3) - 0.13 * bell(y - w + 20, 6) + 0.06 * np.sin(u * 21 + 1.4 * np.sin(y / 9)) * np.clip((y - w + 23) / 20, 0, 1) - 0.2 * bell(y - w - 2.5, 1.6) - 0.22 * bell(u, 0.022) * (y > 66)
@@ -186,13 +205,20 @@ for k in 'RL':   # a boot; the leg of it goes on up under the skirt
     put('boot' + k, I, q); FOOT[k] = (I, q)
 arms(A, arm, t, 'A')
 for k in 'RL': j = t['joints'][k]; put('hand0' + k, *strip(A, arm[k], j[2], j[3], 13, 4, 6, 24))
-# from behind: the shawl's point down her back, its edge ribbed; and her two hands gone into it, "her hands in its folds" (l.2315): the wool drawn round them from under the knot
+# from behind: the shawl's point down her back, its edge ribbed; and its two ends hung over her forearms, the hands gone in under them: "her hands in its folds" (l.2315)
 m1, wool = tooth(A, t['woolPatch'], sh, 1.5); q = poly(sh, t['shawlBack']); u = (x - t['middle']) / 50; v = (y - 44) / 108; l = 0.94 * (1 - 0.28 * u ** 2 + 0.1 * np.sin((np.abs(u) * 1.25 + v) * 19) * np.clip(v * 3, 0, 1) - 0.48 * (v > 0) * np.clip(np.abs(u) + v - 0.9, 0, 1)); ed = cv2.distanceTransform(q, cv2.DIST_L2, 3) / S; l = np.where((ed < 3.4) & (y > 96), l * (0.8 + 0.24 * (np.sin((x - y) * 1.9) > 0)), l); put('shawlr', m1 * l[..., None] + wool * 1.3, q, rim=0.8)
-q = (cv2.GaussianBlur(f32(poly(sh, t['folds'])), (0, 0), 6) > 0.5).astype(np.uint8); an = np.arctan2(x - t['middle'], y - 74); rd = np.hypot(x - t['middle'], y - 74); l = 1 + 0.2 * np.sin(an * 11 + 0.05 * rd + 0.8 * np.sin(rd / 6)) * np.clip((rd - 12) / 18, 0, 1) - 0.34 * np.clip((y - 122) / 14, 0, 1) - 0.13 * (x - 60) / 24 - 0.3 * bell(an - 0.1 * np.sin(rd / 7), 0.035); put('muff', m1 * l[..., None] + wool * 1.3, q, rim=0.8)
+D2 = np.zeros(sh[:2] + (3,), np.float32); dm = np.zeros(sh[:2], np.uint8)
+for i, p in enumerate(t['folds']):   # each end of the shawl hung over a forearm: its folds fall straight, a little gathered where the arm lifts it, the edge ribbed and worn
+    q = (cv2.GaussianBlur(f32(poly(sh, p)), (0, 0), 3) > 0.5).astype(np.uint8); cx = f32(p)[:, 0].mean(); u = (x - cx) + (y - 86) * (0.1 if i else -0.1); l = 0.96 + 0.12 * np.sin(u * 0.5 + 0.9 * np.sin(y / 17) + i) + 0.05 * np.sin(u * 1.1 + 0.6 * np.sin(y / 9) + 1.3) + 0.12 * bell(y - 114, 7) - 0.24 * bell(y - 127, 5) - 0.16 * np.clip((92 - y) / 8, 0, 1); ed = cv2.distanceTransform(q, cv2.DIST_L2, 3) / S; l = np.where((ed < 2.6) & (y > 104), l * (0.76 + 0.26 * (np.sin((x + y) * 1.7) > 0)), l); l = l * (1 - 0.3 * bell(ed, 1.2)); D2 = np.where(q[..., None] > 0, m1 * l[..., None] + wool * 1.4, D2); dm |= q
+put('drape', D2, dm, rim=0.72)
 
 # ================================================================ the second: the shift and the borrowed coat
 B, b = painting('lyra_coat', look); T = TABLE['lyra_coat']; sb = b.shape; Y, X = grid(sb); mid = T['middle']
-hb = poly(sb, T['head']) & b; put('headB', B, hb); faces(B, hb, T, 'B'); q = hb | poly(sb, T['hair']); q &= (Y < 73 - 0.022 * (X - mid) ** 2 + 2.6 * np.sin(X * 0.9) + 2.2 * np.sin(X * 0.37 + 1) + 1.2 * np.sin(X * 2.3)).astype(np.uint8); put('headBr', hair(sb, T, dict(I=B)), q)
+hb = poly(sb, T['head']) & b; HR = hair(sb, T, dict(I=B)); side = np.abs(X - mid) > 11.6; low = ends(sb, T, lambda u: 66 - 0.0 * u, 11); fore = hb & (1 - ((side & (Y > 50) & (low == 0)).astype(np.uint8))); loose = np.zeros(sb[:2], np.uint8)
+for p, w0 in T['strands']:   # and a few strands that have come forward over the collar
+    p = f32(p); u = np.linspace(0, 1, 60)[:, None]; c3 = (1 - u) ** 2 * p[0] + 2 * u * (1 - u) * p[1] + u ** 2 * p[2]
+    for i in range(59): cv2.line(loose, tuple(int(v) for v in np.round(c3[i] * S)), tuple(int(v) for v in np.round(c3[i + 1] * S)), 1, max(1, int(round(w0 * S * (1 - 0.86 * (i / 59) ** 1.3)))))
+B2 = B; face_ = fore; put('headB', B, fore); put('strands', HR * 1.1, loose); faces(B, hb, T, 'B'); q = (hb | poly(sb, T['hair'], [(61.6, 40), (111.4, 40), (111, 60), (108, 84), (65, 84), (62, 60)])) & ends(sb, T, lambda u: 74 - 0.013 * (u - mid) ** 2, 5); put('crownB', *crown(B, T, 21.4, 19)); put('headBr', hair(sb, T, dict(I=B)), q)
 sl = {k: poly(sb, p) & b & (1 - hb) for k, p in T['sleeves'].items()}; hd = {k: poly(sb, p) & b for k, p in T['hands'].items()}; coat = b & (1 - hb) & (1 - sl['R']) & (1 - sl['L']); boots = poly(sb, T['below'][0]) | poly(sb, T['below'][1]) | poly(sb, T['below'][2]); w = T['waist']; opening = poly(sb, T['opening'])
 under = poly(sb, T['bodice']); tor = coat & under; nk = poly(sb, T['neck']); TB = np.where((nk & hb)[..., None] > 0, B, fill(B, under & (1 - tor) & (1 - nk), tor & (1 - opening) & (1 - cv2.dilate(nk, np.ones((31, 41), np.uint8))))); put('torsoB', TB, under); sk = coat.copy(); sk[:w * S] = 0; sk[T['foot'] * S:] = 0; sk &= 1 - boots; put('skirtB', B, sk)
 # the coat drawn shut: the cloth of its right side carried over the opening, lapped, the shift showing at the neck; and her back, one cloth, a seam down it, a half-belt
@@ -218,7 +244,7 @@ if os.path.exists(os.path.join(HERE, 'src', 'lyra_shift.png')):
 else:   # until it is painted: the first painting's folds in the white of the second one's shift, and the second one's head, before the wire
     lum = lambda z: z @ f32([0.114, 0.587, 0.299]); wb = patch(B, T['shiftPatch']).reshape(-1, 3); wool = np.percentile(wb, 80, axis=0); tw = white(plain, bod, wool); put('torsoWr', tw * (1 - 0.4 * (np.abs(y - 57 - 0.02 * (x - t['middle']) ** 2) < 0.7))[..., None], bod); put('torsoW', np.where(skin[..., None] > 0, throat, tw) * (1 - 0.45 * (cv2.dilate(skin, np.ones((7, 7), np.uint8)) & (1 - skin)))[..., None], bod)
     own = body.copy(); own[:t['waist'] * S] = 0; sk = own | poly(sh, t['band']); sk[:t['waist'] * S] = 0; sk &= 1 - poly(sh, t['below'][0]); sk &= 1 - poly(sh, t['below'][1]); put('skirtW', white(skirt, sk, wool) * (1 - 0.3 * bell(y - t['waist'] - 2, 1.2))[..., None], sk)
-    mx, my, mr = T['mark']; q = ((np.hypot(X - mx, Y - my) < mr) * 255).astype(np.uint8); HB = f32(cv2.inpaint(B.clip(0, 255).astype(np.uint8), q, 7, cv2.INPAINT_TELEA)); gy = 56.6 - 0.032 * (X - mid) ** 2; g = (np.abs(Y - gy) < 1.7) & (np.abs(X - mid) < 11.4) & (hb > 0); gold = f32([64, 148, 190]) * (0.62 + 0.55 * bell(Y - gy + 0.5, 0.8) + 0.2 * bell(X - mid + 4, 3))[..., None]; HB = np.where(g[..., None], gold, HB); put('headW', HB, hb)
+    mx, my, mr = T['mark']; q = ((np.hypot(X - mx, Y - my) < mr) * 255).astype(np.uint8); HB = f32(cv2.inpaint(B2.clip(0, 255).astype(np.uint8), q, 7, cv2.INPAINT_TELEA)); gy = 56.6 - 0.032 * (X - mid) ** 2; g = (np.abs(Y - gy) < 1.7) & (np.abs(X - mid) < 11.4) & (face_ > 0); gold = f32([64, 148, 190]) * (0.62 + 0.55 * bell(Y - gy + 0.5, 0.8) + 0.2 * bell(X - mid + 4, 3))[..., None]; HB = np.where(g[..., None], gold, HB); put('headW', HB, face_)
     faces(HB, hb, T, 'W'); cu = t['cuff']; am = {}
     for k in 'RL':
         j = t['joints'][k]; c, q = sleeve(A, arm[k], t, j); put('armU' + k + 'W', white(c, q, wool), q); c, q = strip(A, arm[k], j[1], j[2], 16, 9, 3, ARM); cf = (grid(q.shape)[0] < 9 + cu).astype(np.uint8) & q; put('armF' + k + 'W', np.where(cf[..., None] > 0, white(c, cf, wool), c), q)
