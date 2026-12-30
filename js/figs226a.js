@@ -11,9 +11,13 @@
 //  (js/enemy-fx.js keeps the moment, and throws the shards; the cracks themselves are cut into the figure here, so they stay in
 //  their place whatever it does).
 //  (u is the act's own time, 0 to 1, over the lengths js/unended226.js gives them)
-//    gone   by 0.28 the tatters are drawn in, and it goes on drawing.   close: its hands, wide at 0.25, together at 0.5
-//    left   the bell leads and the body follows it round, whichever way she is (`leftB` is the other way about). Going there is `walkleft`
-//    name   four strides, each in the first half of its quarter; then it stands up into the name. Every time the hands are nearer
+//    gone   (Phase 228) it bows its bell over its two hands, and they go down, low before it, to the floor; and then they go round and round in
+//           the air over it, as over the edge of something, for as long as it sings (`going`)
+//    left   the bell leads and the body follows it round, whichever way she is (`leftB` is the other way about). Going there is `walkleft`. No
+//           mouth in its ribs is open: it is going to hers
+//    away   (Phase 228) its bell goes down and its hands hang, with every mouth shut, in the second it takes to turn its back; and then one still picture
+//    name   (Phase 228) one pillar of the four, and the same for each: up into the name, and gone, leaning, its hands trailing out behind it; there
+//           by THERE, its arms wide on both sides of the pillar, and together round it at SHUT (js/unended226.js)
 //    lower  bows to 0.4, and is gone by 0.66.   rise: hands first; it is out at 0.3
 //    cover  arms wide by 0.27, the shroud hung from them; by 0.52 it is over, and hangs there to 0.91
 //    wait   the bell bowed by 0.1 of it, and from there one still picture. `lifts`: the once, when Lyra has sung the coda, everything lifts first
@@ -58,7 +62,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
     // (and a hair's breadth of cloth lying flat is no line along the ground)
     for (let x = 0; x < w; x++) { let y = h - 1; while (y >= 0 && !out[y * w + x]) y--; let n = 0; while (y - n >= 0 && out[(y - n) * w + x]) n++; if (n && n < 5) for (let k = 0; k < n; k++) out[(y - k) * w + x] = 0; }
     return Object.assign({}, s, { data: out, emit: em || s.emit, _mask: em || s._mask }); };
-  const LIFTS = 2.2; let WAY = null;   // (seconds everything is lifted for)
+  const LIFTS = 2.2, TURNS = 1, TELL = 1.4; let WAY = null;   // (seconds everything is lifted for)
   const LEGS = { legL: { a: 0, k: 0.04, f: 0 }, legR: { a: 0, k: 0.04, f: 0 } };
 
   // ================================================================ the Unended Office
@@ -151,24 +155,26 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
         const mk = (n, rate, keys, x) => seq(F, NUM, n, rate, keys, x), H = (q, r, l, pr, pl) => HANDS(F, q, r, l, pr, pl), OUT = [0.75, -0.35, -0.55], UPP = [0.8, -0.3, -0.2], REST = H({ sing: 0.35, lean: 0.03, headPitch: 0.05, sink: -2 }, [16, 6, -64]);
         const LUM = { also: { lum: () => 1 } };   // (the acts that must be read in the dark)
         const drift = (n, period, o, r, l) => run(F, n, 8, (u) => { const s = sin(u * 2 * PI), k = cos(u * 2 * PI); return H(Object.assign({ wv: u * 2 * PI, sing: 0.35, lean: 0.03 + 0.012 * s, headPitch: 0.05 + 0.02 * k, sink: -3 - 2 * s }, typeof o === 'function' ? o(u) : o), r ? r(u) : [16 + s, 6 + s, -64 + k], l && l(u)); }, { loop: true, period });
-        const GON = (o, r) => H(Object.assign({ inn: 1, sing: 0.7, lean: 0.06, headPitch: 0.16, sink: -5 }, o), r || [13, 40, -26], null, OUT), AJAR = H({ sing: 1, sink: -9, lean: 0.02, headPitch: -0.05, out: 0.3 }, [26, 38, -6], null, OUT), SHUT = H({ inn: 0.35, sing: 1, lean: 0.28, fwd: 7, headPitch: 0.32, sink: 1 }, [-19, 47, -24], [-19, 47, -22], OUT);
-        // the naming: a stride to each name, longer each time; then it stands up into it. The hands come nearer to one another with every one
-        const NAME = [[0, H({ sing: 0.2, headPitch: 0.1 }, [16, 8, -60])]]; for (let i = 0; i < 4; i++) { const a = [20, 15, 9, 4][i], up = H({ sing: 1, sink: -8 - 4 * i, lean: -0.04 - 0.015 * i, headPitch: -0.2 - 0.05 * i, out: 0.14 + 0.05 * i }, [a + 4, 30 + 4 * i, -30 + 8 * i], null, OUT), down = H({ sing: 0.1, sink: 3 + i, lean: 0.17 + 0.03 * i, fwd: 6 + i, headPitch: 0.2, trail: 0.85 }, [a, 32 + 4 * i, -38 + 6 * i], null, OUT); NAME.push([(i + 0.26) / 4, down], [(i + 0.62) / 4, up], [(i + 0.88) / 4, up]); } NAME.push([1, NAME[NAME.length - 1][1]]);
+        const GON = (o, r, l) => H(Object.assign({ inn: 0.45, sing: 0.7, lean: 0.26, fwd: 3, headPitch: 0.5, sink: 1 }, o), r || [6, 34, -58], l, OUT), AJAR = H({ sing: 1, sink: -7, lean: 0.08, headPitch: 0, out: 0.35 }, [30, 40, -14], null, OUT), SHUT = H({ inn: 0.35, sing: 1, lean: 0.28, fwd: 7, headPitch: 0.32, sink: 1 }, [-19, 47, -24], [-19, 47, -22], OUT);
+        // the naming, to one pillar: up into the name; away, with both hands left behind it on the air; there, and round the pillar
+        const CALL = H({ sing: 1, sink: -13, lean: -0.07, headPitch: -0.32, out: 0.25 }, [20, 24, -26], null, OUT), FLEW = H({ sing: 0.6, sink: -3, lean: 0.34, fwd: 8, headPitch: 0.1, trail: 1 }, [26, -40, -30], [30, -36, -26], [0.8, 0.3, -0.3]);
+        const NAME = [[0, CALL], [0.2, CALL], [0.32, FLEW], [0.6, FLEW], [0.74, AJAR], [0.842, SHUT], [0.93, SHUT], [1, CALL]];
         const BOW = H({ sing: 0, lean: 0.38, headPitch: 0.62, sink: 4 }, [4, 22, -56]), GONE = H({ lean: 0.2, headPitch: 0.5, sink: 236, puddle: 1 }, [4, 20, -40]);
         const REACH = H({ sing: 0.5, sink: 150, headPitch: -0.3, puddle: 1 }, [2, 10, 58], [6, 14, 52], [0.9, 0, 0.1]), BURST = H({ sing: 1, sink: -6, headPitch: -0.3, out: 0.35, up: 0.25 }, [26, 22, 34], [28, 22, 30], UPP);
         const WIDE = (o) => H(Object.assign({ sing: 0.8, wing: 1, out: 0.75, sink: -16, headPitch: -0.16, lean: -0.05 }, o), [46, 4, 6], [46, 4, 10], [0.2, -0.8, -0.5]), OVER = H({ sing: 1, wing: 1, over: 1, out: 0.6, sink: -12, headPitch: 0.1, lean: 0.2, fwd: 6 }, [10, 50, 30], [10, 50, 30], [0.8, -0.3, 0.2]);
         const HARK = (o) => H(Object.assign({ sing: 0, lean: 0.3, headPitch: 0.78, sink: 5 }, o), [3, 13, -62]), LIFT = H({ sing: 1, up: 1, sink: -26, lean: -0.1, headPitch: -0.42, out: 0.25 }, [34, 6, 2], [36, 6, -2], OUT);
         const still = (mv, from) => { mv.same = mv.keys.map(([u], i) => (u >= from ? Math.ceil(from * (mv.n - 1)) : i)); return mv; };   // (one and the same picture: it is stock still)
-        const LEFT = (d) => mk(12, 5, [[0, REST], [0.4, H({ sing: 0.6, headYaw: 1.05 * d, headPitch: 0.02, twC: -0.25 * d, sink: -4 }, [15, 6, -64])], [1, H({ sing: 0.6, headPitch: 0.12, lean: 0.08, sink: -4, trail: 0.2 }, [14, 2, -64], [2, 52, -16], null, OUT)]]);
+        const LEFT = (d) => mk(12, 5, [[0, REST], [0.4, H({ sing: 0, headYaw: 1.05 * d, headPitch: 0.02, twC: -0.25 * d, sink: -4 }, [15, 6, -64])], [1, H({ sing: 0, headPitch: 0.12, lean: 0.08, sink: -4, trail: 0.2 }, [14, 2, -64], [2, 52, -16], null, OUT)]]);
         const flinch = (o) => F.pose(4, [[0, F.G({ sing: 0.3 })], [0.35, F.G(Object.assign({ wv: 1.2, sing: 1, out: 0.3 }, o))], [1, F.G({ wv: 2, sing: 0.3 })]]);
         const FLY = H({ sing: 1, up: 0.9, out: 0.4, sink: -20, headPitch: -0.5, lean: -0.12 }, [40, 6, 18], [42, 6, 14], UPP), HEAP = H({ sing: 0, burst: 1, apart: 0.12, bell: 1, sink: 142, lean: 0.3, headPitch: 0.2, puddle: 1 }, [22, 26, -13], [30, 8, -14], [0.8, 0.2, 0.6]);
         return {
           idle: drift(8, 4.4), ready: drift(8, 3.4), alert: F.pose(3, [[0, F.G({ sing: 0.35 })], [1, F.G({ wv: 0.5, sing: 0.35 })]]), walk: drift(8, 1, { trail: 0.7, lean: 0.11 }),
-          gone: mk(26, 26, [[0, REST], [0.2, GON({ sink: -9, headPitch: -0.05, inn: 0.8 }, [24, 34, -12])], [0.29, GON()], [0.6, GON({ sway: 1.5 }, [15, 42, -23])], [0.86, GON({ sink: -7, sway: -1 }, [17, 44, -20])], [1, GON({ sink: -8 }, [20, 43, -16])]], LUM),
-          close: mk(12, 4, [[0, GON({ inn: 0.6 }, [20, 43, -16])], [0.25, AJAR], [0.5, SHUT], [0.7, SHUT], [1, REST]], LUM),
+          gone: mk(9, 5, [[0, REST], [0.45, GON({ lean: 0.1, headPitch: 0.25, inn: 0.3 }, [18, 34, -34])], [1, GON({ wv: 5 }, [12, 34, -56], [2, 38, -56])]], LUM),
+          going: run(F, 16, 8, (u) => { const a = u * 2 * PI, r = cos(a), t = sin(a); return Object.assign(GON({ wv: 5 + a * 2, sway: 1.6 * t, sink: 1 + 1.5 * r }, [7 + 5 * r, 36 + 5 * t, -56], [7 - 5 * r, 36 - 5 * t, -56]), { lum: 1 }); }, { loop: true, period: 3.2 }),
+          away: mk(9, 2, [[0, REST], [0.5, H({ sing: 0, lean: 0.16, headPitch: 0.4, sink: 0 }, [12, 6, -64])], [1, H({ sing: 0, lean: 0.2, headPitch: 0.86, sink: 3 }, [9, 5, -66])]]),
           left: LEFT(1), leftB: LEFT(-1),
-          walkleft: drift(8, 1, { trail: 0.7, lean: 0.13, sing: 0.6, headPitch: 0.12 }, (u) => [14, 2, -64], (u) => [2 + 2 * sin(u * 2 * PI), 54, -14]),
-          name: mk(40, 24, NAME, LUM), lower: mk(18, 7, [[0, REST], [0.26, BOW], [0.4, Object.assign({}, BOW, { sink: 9, puddle: 1 })], [0.66, GONE], [1, GONE]]),
+          walkleft: drift(8, 1, { trail: 0.7, lean: 0.13, sing: 0, headPitch: 0.12 }, (u) => [14, 2, -64], (u) => [2 + 2 * sin(u * 2 * PI), 54, -14]),
+          name: mk(20, 6, NAME, LUM), lower: mk(18, 7, [[0, REST], [0.26, BOW], [0.4, Object.assign({}, BOW, { sink: 9, puddle: 1 })], [0.66, GONE], [1, GONE]]),
           rise: mk(16, 9, [[0, Object.assign({}, REACH, { sink: 236 })], [0.12, REACH], [0.3, BURST], [0.5, BURST], [1, REST]], LUM),
           cover: mk(30, 22, [[0, REST], [0.14, WIDE({ wing: 0.45, out: 0.4, sink: -9 })], [0.27, WIDE()], [0.36, WIDE({ sink: -18 })], [0.52, OVER], [0.7, Object.assign({}, OVER, { sink: -9, sway: 2 })], [0.91, OVER], [0.96, WIDE({ wing: 0.3, out: 0.3, sink: -6 })], [1, REST]], LUM),
           wait: still(mk(21, 0.8, [[0, REST], [0.1, HARK()], [1, HARK()]]), 0.1),
@@ -186,6 +192,9 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.BENCH) (() => {
     const ch = F0.fig.choose; F0.fig.choose = (e, dt) => {
       const r = ch(e, dt), M = e._m; if (!r || !M) return r; e.animGlow = Math.max(e.animGlow || 0, 0.3); const d = way(e, M), sfx = /C[ab]$/.test(r.mv) ? r.mv.slice(-2) : '', mv = sfx ? r.mv.slice(0, -2) : r.mv, MV = F0.MOVES, sung = !!(G.flags && G.flags.coda_sung);
       if (sung && M.sung226 === false) M.lift226 = LIFTS; M.sung226 = sung; if (M.lift226 > 0) { M.lift226 -= dt; if (mv === 'wait') { const n = MV.lifts.n; return { mv: 'lifts' + sfx, i: clamp(Math.round((1 - M.lift226 / LIFTS) * (n - 1)), 0, n - 1) }; } }
+      const o = typeof UNENDED226 !== 'undefined' && UNENDED226 ? UNENDED226.show(e) : null, t = o ? o.u * UNENDED226.DUR[o.mv] : 0, at = (k, u) => ({ mv: k + sfx, i: clamp(Math.round(u * (MV[k].n - 1)), 0, MV[k].n - 1) });
+      if (o && mv === 'gone') { if (t < TELL) return at('gone', t / TELL); const L = MV.going; return { mv: 'going' + sfx, i: Math.floor(((t - TELL) / L.period % 1) * L.n) % L.n }; }
+      if (o && mv === 'away') return at('away', t / TURNS); if (o && mv === 'name') return at('name', Math.min(0.9999, o.u) * 4 % 1);
       if (mv === 'left') { if (r.i >= MV.left.n - 1 && (e._spd || 0) > 0.12) { M.ph = (M.ph || 0) + e._spd * dt / 1.15; const n = MV.walkleft.n; return { mv: 'walkleft' + sfx, i: Math.floor((((M.ph % 1) + 1) % 1) * n) % n }; } if (d < 0) return { mv: 'leftB' + sfx, i: r.i }; }
       return r;
     };
